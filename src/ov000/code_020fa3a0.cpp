@@ -191,18 +191,6 @@ inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
-inline HSN::HeapExp::~HeapExp() {}
-
-inline HSN::HeapExpBase::~HeapExpBase() {}
-
-inline HSN::HeapBase::~HeapBase() {}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
-    func_v8();
-}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
-
 ModeTitle::ModeTitle() : mUnk_15c(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFadeTimer(0) {
     SetMenu(30, TRUE);
     data_020f18c8->mUnk_08.func_0201e754();

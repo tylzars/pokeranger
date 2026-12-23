@@ -151,18 +151,6 @@ static inline s32 IsHpGaugeFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
-    func_v8();
-}
-
-inline HSN::HeapBase::~HeapBase() {}
-
-inline HSN::HeapExpBase::~HeapExpBase() {}
-
-inline HSN::HeapExp::~HeapExp() {}
-
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
     : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
 

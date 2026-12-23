@@ -15008,18 +15008,6 @@ inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
-inline HSN::HeapExp::~HeapExp() {}
-
-inline HSN::HeapExpBase::~HeapExpBase() {}
-
-inline HSN::HeapBase::~HeapBase() {}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
-    func_v8();
-}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
-
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {

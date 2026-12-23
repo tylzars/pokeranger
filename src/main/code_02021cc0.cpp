@@ -75,14 +75,18 @@
 #include "main/code_020b6508.h"
 #include "main/code_02020ea8.h"
 
-inline void Anchor::func_02027860_inline(s32 a) {
+inline char *func_020e3ec4_inline(s32 a) {
     static char *data_020e3ec4[17] = {
         "normal", "kakutou", "doku",  "jimen", "hikou", "musi", "iwa",    "normal", "normal",
         "honoo",  "mizu",    "denki", "kusa",  "koori", "esp",  "normal", "aku",
     };
+    return data_020e3ec4[a];
+}
+
+inline void Anchor::func_02027860_inline(s32 a) {
     char s[32];
     CachedDataFile *p;
-    sprintf(s, "anchor/anchor_%s.dat", data_020e3ec4[a]);
+    sprintf(s, "anchor/anchor_%s.dat", func_020e3ec4_inline(a));
     p = mDataFileRef->mFile;
     GetDataFileCache();
     if (p) {
@@ -300,9 +304,13 @@ Vec3 func_02027570(CaptureLine *b) {
     return w;
 }
 
-inline void LineFlash::func_020273bc_inline(s32 a) {
+inline s32 func_020dc684_inline(s32 a) {
     static const u8 data_020dc684[18] = {0, 0, 1, 0, 2, 0, 0, 3, 0, 4, 5, 6, 7, 8, 9, 0, 10, 0};
-    mUnk_87 = data_020dc684[a];
+    return data_020dc684[a];
+}
+
+inline void LineFlash::func_020273bc_inline(s32 a) {
+    mUnk_87 = func_020dc684_inline(a);
 }
 
 void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d) {

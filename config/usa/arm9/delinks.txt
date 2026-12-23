@@ -44,42 +44,17 @@ libs/NitroSDK/init/src/build_info.c:
 
 // provisional: file name and boundaries
 src/main/code_02000b88.cpp:
-    .text       start:0x02000b88 end:0x02000d88
-
-// provisional: file name and boundaries
-src/main/code_02000d88.cpp:
     complete
-    .text       start:0x02000d88 end:0x02000dd8
-
-// provisional: file name and boundaries
-src/main/code_02000dd8.cpp:
-    complete
-    .text       start:0x02000dd8 end:0x02000f90
-
-// provisional: file name and boundaries
-src/main/code_02000f90.cpp:
-    .text       start:0x02000f90 end:0x02001184
-
-// provisional: file name and boundaries
-src/main/code_02001184.cpp:
-    complete
-    .text       start:0x02001184 end:0x02001348
-
-// provisional: file name and boundaries
-src/main/code_02001348.cpp:
-    complete
-    .text       start:0x02001348 end:0x0200140c
-
-// provisional: file name and boundaries
-src/main/code_0200140c.cpp:
-    complete
-    .text       start:0x0200140c end:0x02001418
+    .text       start:0x02000b88 end:0x02001434
+    .rodata     start:0x020dc684 end:0x020dc698
+    .data       start:0x020e3e60 end:0x020e41e0
+    .bss        start:0x020f16a0 end:0x020f1860
 
 // provisional: file name and boundaries
 src/main/code_02001418.cpp:
     complete
-    .text       start:0x02001418 end:0x020015a4
-    .bss        start:0x020f1874 end:0x020f1878
+    .text       start:0x02001434 end:0x020015a4
+    .bss        start:0x020f1860 end:0x020f1878
 
 // provisional: file name and boundaries
 src/main/code_020015a4.cpp:
@@ -3023,7 +2998,10 @@ src/main/code_020a8bb4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_020a92b4.cpp:
+    complete
     .text       start:0x020a92b4 end:0x020a9470
+    .data       start:0x020ef214 end:0x020ef254
+    .bss        start:0x020f4fbc end:0x020f4fc0
 
 // provisional: file name and boundaries
 src/main/code_020a9470.cpp:

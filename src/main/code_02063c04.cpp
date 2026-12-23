@@ -81,18 +81,6 @@ static const TelopRow gTelopTable[TELOP_COUNT] = {
     {"telop/title_sp08.dat", "sp08", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
 };
 
-inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
-    func_v8();
-}
-
-inline HSN::HeapBase::~HeapBase() {}
-
-inline HSN::HeapExpBase::~HeapExpBase() {}
-
-inline HSN::HeapExp::~HeapExp() {}
-
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);

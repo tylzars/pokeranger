@@ -40,16 +40,6 @@ inline HSN::HeapExpBuf::HeapExpBuf(u32 size)
 
 #pragma thumb on
 
-inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
-    func_v8();
-}
-
-inline HSN::HeapBase::~HeapBase() {}
-
-inline HSN::HeapExpBase::~HeapExpBase() {}
-
-inline HSN::HeapExp::~HeapExp() {}
-
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
 template <class T> T ComputeLinearBlend(T startValue, T endValue, s32 ratio) {

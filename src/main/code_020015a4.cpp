@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-GameSystem::GameSystem() : mUnk_04(), mInputMgr(), mModeMgr() {
+Game::Game() : mUnk_04(), mInputMgr(), mModeMgr() {
     mResetCallback = 0;
     u32 b = (u32) AllocBlock(0x6df60);
     b = b + (0x40 - (b & 0x3f));

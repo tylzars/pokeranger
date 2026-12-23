@@ -2,6 +2,7 @@
 
 #include "main/code_020b27dc.h"
 #include "types.h"
+#include "main/hsn.h"
 #include "sound_archive_load.h"
 #include "main/code_0206fd84.h"
 #include "main/code_0201dba4.h"
@@ -19,9 +20,9 @@ typedef struct Unk020f500c {
     /* a4 */ s32 mUnk_a4;
 } Unk020f500c;
 
-struct GameSystem {
-    GameSystem();
-    ~GameSystem();
+struct Game {
+    Game();
+    ~Game();
 
     /* 00000 */ Unk020f500c *mSound;
     /* 00004 */ HSN::Controller mUnk_04;
@@ -36,25 +37,8 @@ struct GameSystem {
 
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 extern "C" void VBlankIntrWait();
-void RunGameMainLoop();
 
 extern TextureVramMgr *gTextureVramMgr;
 extern Unk020f500c *gSound;
 
-class Unk02000b88C {
-public:
-    Unk02000b88C();
-};
-
-class UnkStruct_02001184 : public Unk02000b88C {
-public:
-    UnkStruct_02001184();
-    virtual ~UnkStruct_02001184();
-    virtual void func_v2();
-};
-
-class GameMainLoop : public UnkStruct_02001184 {
-public:
-    GameMainLoop();
-    virtual ~GameMainLoop();
-};
+extern HSN::MainLoop<Game> *gMainLoop;

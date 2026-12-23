@@ -14,37 +14,140 @@
 #include "main/code_02000d88.h"
 #include "main/code_02000dd8.h"
 #include "main/code_020a2fb4.h"
+#include "main/code_02006e80.h"
+#include "main/code_02001418.h"
+#include "main/code_0206fd84.h"
+#include "code_020c39b8.h"
+#include "power_management_commands.h"
+#include "arena_cache_init_2.h"
+#include "main/code_020b5504.h"
+#include "main/code_020b7ce0.h"
+
+static const s32 data_02000b88_a[4] = {0xc00, -0xc00, -0x1000, 0x1000};
+
+struct Unk02000b88F {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ const char *mUnk_04;
+    /* 08 */ const char *mUnk_08;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+};
+
+static Unk02000b88F data_02000b88_b[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
+
+inline char *func_020e3ec4_inline(s32 a) {
+    static char *data_020e3ec4[17] = {
+        "normal", "kakutou", "doku",  "jimen", "hikou", "musi", "iwa",    "normal", "normal",
+        "honoo",  "mizu",    "denki", "kusa",  "koori", "esp",  "normal", "aku",
+    };
+    return data_020e3ec4[a];
+}
+
+inline s32 func_020dc684_inline(s32 a) {
+    static const u8 data_020dc684[18] = {0, 0, 1, 0, 2, 0, 0, 3, 0, 4, 5, 6, 7, 8, 9, 0, 10, 0};
+    return data_020dc684[a];
+}
+
+static const s32 data_02000b88_c[3] = {0};
+
+#pragma push
+#pragma thumb off
+
+inline HSN::InitializeStd::~InitializeStd() {}
+
+#pragma pop
+
+#define SOFT_RESET_KEYS 0x30c
+
+namespace HSN {
+
+template <> class Singleton<MainLoop<Game> > {
+public:
+    Singleton() {
+        gMainLoop = (MainLoop<Game> *) this;
+    }
+    ~Singleton() {
+        gMainLoop = 0;
+    }
+};
+
+// Each pass builds the game system, runs its frames, then deletes it; also handles soft reset and the closed lid.
+template <class T> void MainLoop<T>::RunGameMainLoop() {
+    u32 resetArmed = FALSE;
+    u32 lcdOff = FALSE;
+    u32 zeroArmed = 0;
+    u32 resetParameter = 0;
+    u32 zeroLcdOff = 0;
+    u32 zeroPower = 0;
+    u32 zeroSleepArg = 0;
+    T *system;
+    while (1) {
+        system = new T;
+        while (1) {
+            G3X_Reset();
+            if (gTextureVramMgr != NULL) {
+                FreeDelayedVramRefs(gTextureVramMgr);
+            }
+            if (func_020014c0(system) != 0) {
+                break;
+            }
+            func_02001494(system);
+            enum Unk020011fcA { Unk020011fcA_0 };
+            Unk020011fcA swapHighBit = (Unk020011fcA) system->mUnk_146e8;
+            reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | (swapHighBit << 1);
+            if (gSound != NULL) {
+                UpdateSound();
+            }
+            if (resetArmed != 0) {
+                if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
+                     SOFT_RESET_KEYS) == SOFT_RESET_KEYS &&
+                    func_02001464(system) != 0) {
+                    if (system->mResetCallback != NULL) {
+                        system->mResetCallback();
+                    }
+                    StopDmaSendPxiThenWaitForReset(resetParameter);
+                } else {
+                    resetArmed = zeroArmed;
+                }
+            } else {
+                if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
+                     SOFT_RESET_KEYS) != SOFT_RESET_KEYS) {
+                    resetArmed = TRUE;
+                }
+            }
+            if (((((OSSystemWork *) 0x027ffc00)->mButtonXY & PAD_DETECT_FOLD_MASK) >> 15) != 0) {
+                if (func_02001434(system) != 0) {
+                    PM_GoSleepMode(12, zeroSleepArg, zeroSleepArg);
+                } else {
+                    PM_SetLCDPower(zeroPower);
+                    lcdOff = TRUE;
+                }
+            } else if (lcdOff != 0) {
+                if (PM_SetLCDPower(1) != 0) {
+                    lcdOff = zeroLcdOff;
+                }
+            }
+            VBlankIntrWait();
+            NopAfterVBlankWait();
+        }
+        delete system;
+    }
+}
+
+} // namespace HSN
 
 #pragma thumb on
 
-Unk02000b88C *gMainLoop;
-HeapMgr *gHeapMgr;
+class GameMainLoop : public HSN::MainLoop<Game> {
+public:
+    GameMainLoop() {
+        VBlankIntrWait();
+    }
+    virtual ~GameMainLoop() {}
+};
 
-inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-}
-
-inline HSN::HeapBase::HeapBase() {}
-
-inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
-    gHeapMgr = (HeapMgr *) this;
-    mCurrentHeap = 0;
-}
-
-inline UnkStruct_02000e10::UnkStruct_02000e10() {}
-
-inline Unk02000b88C::Unk02000b88C() {
-    gMainLoop = this;
-}
-
-inline UnkStruct_02001184::UnkStruct_02001184() {}
-
-inline GameMainLoop::GameMainLoop() {
-    VBlankIntrWait();
+s32 func_02000ec0() {
+    return 0;
 }
 
 void main() {
@@ -65,9 +168,7 @@ void main() {
     previousHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &newHeap);
     static SaveFileMgr saveFileMgr;
     static GameMainLoop *mainLoop = new GameMainLoop;
-    mainLoop->func_v2();
+    mainLoop->RunGameMainLoop();
     previousHeapCopy = *(HeapView **) &previousHeap;
     ExchangeWord(&gHeapMgr->mCurrentHeap, &previousHeapCopy);
 }
-
-#pragma thumb off

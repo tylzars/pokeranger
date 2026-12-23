@@ -4,7 +4,11 @@
 #include "main/code_020b2c1c.h"
 #include "main/code_02003260.h"
 #include "main/hsn.h"
+#include "main/code_020b494c.h"
 #include "code_020c6950.h"
+
+#pragma push
+#pragma thumb off
 
 struct Unk02000b88B;
 
@@ -28,6 +32,9 @@ public:
     Singleton() {
         gInitialize = (Initialize *) this;
     }
+    ~Singleton() {
+        gInitialize = 0;
+    }
 };
 
 class Initialize : public Singleton<Initialize> {
@@ -37,8 +44,12 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    virtual ~Initialize();
-    virtual void func_02000fe0();
+    virtual ~Initialize() {
+        data_020f186c = 0;
+        ClearExceptionHandlerPointer(&mUnk_1c);
+        data_020f1870 = 0;
+    }
+    virtual void func_02000fe0() {}
     void func_020b0d20();
 
     /* 04 */ Unk020b0e6cB mUnk_04[2];
@@ -49,3 +60,5 @@ public:
 };
 
 } // namespace HSN
+
+#pragma pop

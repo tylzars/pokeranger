@@ -5,6 +5,9 @@
 #include "code_020c6950.h"
 #include "code_020cf470.h"
 
+#pragma push
+#pragma thumb off
+
 struct Unk020f4fd0;
 
 extern Unk020f4fd0 *data_020f4fd0;
@@ -58,3 +61,5 @@ public:
 };
 
 } // namespace HSN
+
+#pragma pop

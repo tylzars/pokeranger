@@ -24,12 +24,30 @@ static inline s32 func_020a92d8_inline2(CompressibleFile *compressibleFile) {
     return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
 }
 
+struct Unk020a92d8 : DataFile {
+    s32 func_020a92d8_inline3() {
+        return *(s32 *) FindDataFileEntry(this, "trial_max");
+    }
+
+    TrialTableEntry *func_020a92d8_inline4() {
+        return (TrialTableEntry *) FindDataFileEntry(this, "table");
+    }
+
+    TrialGroupEntry *func_020a92d8_inline5() {
+        return (TrialGroupEntry *) FindDataFileEntry(this, "group");
+    }
+
+    s32 func_020a92d8_inline6() {
+        return *(s32 *) FindDataFileEntry(this, "trial_group_max");
+    }
+};
+
 Unk020f4fbc *gTrialData;
 
 Unk020f4fbc *LoadTrialData(Unk020f4fbc *data) {
-    DataFile dataFile;
+    Unk020a92d8 dataFile;
     CompressibleFile file;
-    u8 *groupData;
+    TrialGroupEntry *groupData;
     s32 i;
     s32 j;
     s32 fileSize;
@@ -43,10 +61,10 @@ Unk020f4fbc *LoadTrialData(Unk020f4fbc *data) {
     fileData = (u8 *) data->mUnk_08;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, fileData, fileSize);
-    data->mUnk_0c = (TrialTableEntry *) FindDataFileEntry(&dataFile, "table");
-    groupData = FindDataFileEntry(&dataFile, "group");
-    data->mUnk_00 = *(s32 *) FindDataFileEntry(&dataFile, "trial_max");
-    data->mUnk_04 = *(s32 *) FindDataFileEntry(&dataFile, "trial_group_max");
+    data->mUnk_0c = dataFile.func_020a92d8_inline4();
+    groupData = dataFile.func_020a92d8_inline5();
+    data->mUnk_00 = dataFile.func_020a92d8_inline3();
+    data->mUnk_04 = dataFile.func_020a92d8_inline6();
     data->mUnk_10 = (TrialSummary *) AllocBlock(data->mUnk_00 << 3);
     for (i = 0; i < data->mUnk_00; i++) {
         TrialCommand *q;
@@ -73,15 +91,15 @@ Unk020f4fbc *LoadTrialData(Unk020f4fbc *data) {
         }
     }
     data->mUnk_14 = (TrialGroup *) AllocBlock((data->mUnk_04 - FIRST_SPAWN_GROUP_ID) << 3);
-    for (j = 0; ((TrialGroupEntry *) groupData)->mGroupId != data->mUnk_04; j++) {
+    for (j = 0; groupData->mGroupId != data->mUnk_04; j++) {
         u16 x = 0;
         u16 y = 0;
-        data->mUnk_14[j].mEntries = (TrialGroupEntry *) groupData;
+        data->mUnk_14[j].mEntries = groupData;
         do {
-            x += ((TrialGroupEntry *) groupData)->mWeight;
-            groupData += 12;
+            x += groupData->mWeight;
+            groupData++;
             y++;
-        } while (((TrialGroupEntry *) groupData)->mGroupId == 0);
+        } while (groupData->mGroupId == 0);
         data->mUnk_14[j].mTotalWeight = x;
         data->mUnk_14[j].mEntryCount = y;
     }

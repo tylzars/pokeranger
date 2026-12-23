@@ -1,4 +1,5 @@
 #include "main/code_02001418.h"
+#include "main/code_02000b88.h"
 #include "main/code_0201dba4.h"
 #include "main/code_02000f90.h"
 #include "main/hsn.h"
@@ -18,11 +19,16 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_020b7ce0.h"
 
+Unk020b0e6cB *data_020f1870;
+s32 *data_020f186c;
+HSN::Initialize *gInitialize;
+HeapMgr *gHeapMgr;
+HSN::MainLoop<Game> *gMainLoop;
 HSN::ControllerStd *data_020f1874;
 
 #pragma thumb on
 
-GameSystem::~GameSystem() {
+Game::~Game() {
     Unk020f500c *b = mSound;
     if (b != 0) {
         ReleaseSound(b);
@@ -31,7 +37,7 @@ GameSystem::~GameSystem() {
     FreeBlock(mUnk_146e0);
 }
 
-s32 func_020014c0(GameSystem *c) {
+s32 func_020014c0(Game *c) {
     u16 a[6];
     u16 *b;
     data_020f1874->func_v0();
@@ -58,14 +64,14 @@ s32 func_020014c0(GameSystem *c) {
 
 void Mode::func_v119() {}
 
-void func_02001494(GameSystem *a) {
+void func_02001494(Game *a) {
     if (a->mModeMgr.mUnk_00064 != 0) {
         a->mModeMgr.mUnk_00064->func_v119();
     }
     func_0201f8d4(&a->mModeMgr);
 }
 
-s32 func_02001464(GameSystem *a) {
+s32 func_02001464(Game *a) {
     if (gSaveFileMgr != 0) {
         if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
             return 0;
@@ -77,7 +83,7 @@ s32 func_02001464(GameSystem *a) {
     return 1;
 }
 
-s32 func_02001434(GameSystem *a) {
+s32 func_02001434(Game *a) {
     if (gSaveFileMgr != 0) {
         if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
             return 0;
@@ -87,13 +93,6 @@ s32 func_02001434(GameSystem *a) {
         return 0;
     }
     return 1;
-}
-
-s32 HSN::ObjLinkM<HSN::HeapBase>::func_v2() {
-    if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mUnk_08 == this) {
-        return 1;
-    }
-    return 0;
 }
 
 #pragma thumb off

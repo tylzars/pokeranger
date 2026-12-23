@@ -535,18 +535,6 @@ inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
-inline HSN::HeapExp::~HeapExp() {}
-
-inline HSN::HeapExpBase::~HeapExpBase() {}
-
-inline HSN::HeapBase::~HeapBase() {}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
-    func_v8();
-}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
-
 ModeNameselect::ModeNameselect()
     : mUnk_158(0x3d000), mUnk_190(0), mUnk_1194(0), mUnk_1198(0), mUnk_119c(0), mUnk_11c4(0) {
     DataFile u;

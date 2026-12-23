@@ -4,14 +4,6 @@
 
 #pragma thumb off
 
-inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
-
-inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-}
-
 HSN::HeapBase::HeapBase(u32 *buffer, s32 size) {
     HeapView *parent = FindContainingHeap(gHeapMgr, (u32) buffer, size, &gHeapMgr->mRootHeap);
     func_v5((Mgr *) ((u8 *) parent + 16));

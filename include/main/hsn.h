@@ -3,9 +3,10 @@
 #include "types.h"
 #include "main/code_020b20b0.h"
 
-namespace HSN {
+#pragma push
+#pragma thumb off
 
-class HeapBase;
+namespace HSN {
 
 template <class T> class Singleton {
 public:
@@ -19,34 +20,114 @@ public:
     static T *sInstance;
 };
 
-template <class T> class ObjLinkM;
-
-template <> class ObjLinkM<HeapBase> {
+template <class T> class ObjLinkM {
 public:
     class Mgr {
     public:
-        Mgr();
-        virtual ~Mgr();
+        Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
+        virtual ~Mgr() {}
 
         /* 04 */ s32 mUnk_04;
         /* 08 */ ObjLinkM *mUnk_08;
         /* 0c */ ObjLinkM *mUnk_0c;
     };
 
-    ObjLinkM();
-    virtual ~ObjLinkM();
-    virtual s32 func_v2();
+    ObjLinkM() {
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+        mUnk_0c = 0;
+    }
+    virtual ~ObjLinkM() {
+        func_v8();
+    }
+    virtual s32 func_v2() {
+        return func_02001418_inline();
+    }
     virtual ObjLinkM *func_v3();
     virtual ObjLinkM *func_v4();
     virtual void func_v5(Mgr *a);
     virtual void func_v6(Mgr *a);
     virtual void func_v7(Mgr *a);
     virtual void func_v8();
+    s32 func_02001418_inline() {
+        if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mUnk_08 == this) {
+            return 1;
+        }
+        return 0;
+    }
 
     /* 04 */ Mgr *mUnk_04;
     /* 08 */ ObjLinkM *mUnk_08;
     /* 0c */ ObjLinkM *mUnk_0c;
 };
+
+template <class T> ObjLinkM<T> *ObjLinkM<T>::func_v3() {
+    return mUnk_08;
+}
+
+template <class T> ObjLinkM<T> *ObjLinkM<T>::func_v4() {
+    return mUnk_0c;
+}
+
+template <class T> void ObjLinkM<T>::func_v5(Mgr *list) {
+    func_v7(list);
+}
+
+template <class T> void ObjLinkM<T>::func_v6(Mgr *list) {
+    mUnk_04 = list;
+    ObjLinkM *head = list->mUnk_08;
+    if (head != NULL) {
+        mUnk_0c = head;
+        list->mUnk_08->mUnk_08 = this;
+        list->mUnk_08 = this;
+    } else {
+        list->mUnk_0c = this;
+        list->mUnk_08 = list->mUnk_0c;
+    }
+    list->mUnk_04++;
+}
+
+template <class T> void ObjLinkM<T>::func_v7(Mgr *list) {
+    mUnk_04 = list;
+    if (list->mUnk_08 != NULL) {
+        mUnk_08 = list->mUnk_0c;
+        list->mUnk_0c->mUnk_0c = this;
+        list->mUnk_0c = this;
+    } else {
+        list->mUnk_0c = this;
+        list->mUnk_08 = list->mUnk_0c;
+    }
+    list->mUnk_04++;
+}
+
+template <class T> void ObjLinkM<T>::func_v8() {
+    ObjLinkM *prev = mUnk_08;
+    if (prev == NULL) {
+        mUnk_04->mUnk_08 = mUnk_0c;
+        Mgr *headList = mUnk_04;
+        ObjLinkM *head = headList->mUnk_08;
+        if (head != NULL) {
+            head->mUnk_08 = NULL;
+        }
+    } else {
+        prev->mUnk_0c = mUnk_0c;
+    }
+    ObjLinkM *next = mUnk_0c;
+    if (next == NULL) {
+        mUnk_04->mUnk_0c = mUnk_08;
+        Mgr *tailList = mUnk_04;
+        ObjLinkM *tail = tailList->mUnk_0c;
+        if (tail != NULL) {
+            tail->mUnk_0c = NULL;
+        }
+    } else {
+        next->mUnk_08 = mUnk_08;
+    }
+    mUnk_0c = NULL;
+    mUnk_08 = mUnk_0c;
+    mUnk_04->mUnk_04--;
+    mUnk_04 = NULL;
+}
 
 template <class T> class ObjLink {
 public:
@@ -73,7 +154,9 @@ public:
 template <class T> class MainLoop : public Singleton<MainLoop<T> > {
 public:
     virtual ~MainLoop() {}
-    virtual void func_v2();
+    virtual void RunGameMainLoop();
 };
 
 } // namespace HSN
+
+#pragma pop
