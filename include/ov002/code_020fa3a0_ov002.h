@@ -367,22 +367,9 @@ struct FieldPlayer {
     /* 080 */ BgAnimCommand *mUnk_80;
     /* 084 */ s16 mExitKind;
     /* 086 */ s16 mNextArrivalKind;
-    union {
-        /* 088 */ s32 mCarriedCharacter;
-        /* 088 */ CharacterHandle mUnk_88B;
-    };
-    union {
-        struct {
-            /* 090 */ s32 mExitPosX;
-            /* 094 */ s32 mExitPosY;
-            /* 098 */ s32 mExitPosZ;
-        };
-        /* 090 */ Vec3 mUnk_90B;
-    };
-    union {
-        /* 09c */ Unk0210b9d8C *mNextMapIndex;
-        /* 09c */ s32 mUnk_9cB;
-    };
+    /* 088 */ ClearedCharacterHandle mCarriedCharacter;
+    /* 090 */ Vec3 mExitPos;
+    /* 09c */ s32 mNextMapIndex;
     /* 0a0 */ s8 mNextRecordIndex;
     /* 0a1 */ u8 mArrivalDelay;
     /* 0a2 */ s16 mArrivalKind;
@@ -392,14 +379,8 @@ struct FieldPlayer {
     /* 0aa */ u8 mCompeStartRequested;
     /* 0ab */ u8 mFollowersRecalled;
     /* 0ac */ s32 mTalkMessageId;
-    union {
-        /* 0b0 */ s32 mTalkCharacter;
-        /* 0b0 */ CharacterHandle mUnk_b0B;
-    };
-    union {
-        /* 0b8 */ s32 mTalkPlayerCharacter;
-        /* 0b8 */ CharacterHandle mUnk_b8B;
-    };
+    /* 0b0 */ ClearedCharacterHandle mTalkCharacter;
+    /* 0b8 */ ClearedCharacterHandle mTalkPlayerCharacter;
     /* 0c0 */ s32 mMessagePairCount;
     /* 0c4 */ MessagePair mMessagePairs[0x18];
     /* 184 */ u8 mCancelsIdleScript;
@@ -465,10 +446,7 @@ struct FieldPlayer {
     /* 5e1 */ u8 pad_5e1;
     /* 5e2 */ s16 mRemoveMemberTimer;
     /* 5e4 */ s32 mEntryScriptId;
-    union {
-        /* 5e8 */ void *mLoadedSave;
-        /* 5e8 */ GameData *mUnk_5e8B;
-    };
+    /* 5e8 */ GameData *mLoadedSave;
     /* 5ec */ s32 mRestartScriptId;
     /* 5f0 */ u8 mUnk_5f0;
     /* 5f1 */ u8 mUnk_5f1;
@@ -476,10 +454,7 @@ struct FieldPlayer {
     /* 5f3 */ u8 pad_5f3;
     /* 5f4 */ s16 mAskedMemberIndex;
     /* 5f6 */ u8 pad_5f6[0x2];
-    union {
-        /* 5f8 */ s32 mSoloMember;
-        /* 5f8 */ CharacterHandle mUnk_5f8B;
-    };
+    /* 5f8 */ ClearedCharacterHandle mSoloMember;
     /* 600 */ Yakumono *mSoloActionObject;
     /* 604 */ s32 mCompeTimer;
     /* 608 */ s32 mCompeScriptId;
@@ -611,16 +586,6 @@ BOOL IsAllowedCharacter(Character *character);
 struct MissionState;
 struct TrialParams;
 struct MapRecord;
-
-struct Unk0210b870B {
-    Unk0210b870B() {}
-    ~Unk0210b870B() {}
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-};
 
 void DetachAllPartiesFromSpawns();
 void ModeFieldVBlank();
