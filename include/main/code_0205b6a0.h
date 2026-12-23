@@ -59,7 +59,7 @@ public:
     virtual s32 GetFlowKindMode(s32 a);
     virtual s32 GetFlowKindLock(s32 a);
     virtual s32 GetFlowKindCentering(s32 a);
-    virtual Vec3 GetTidePoint(Vec3 *a);
+    virtual Vec3 GetTidePoint(const Vec3 *a);
     virtual s32 IsTideKind0();
     virtual s32 IsTideKind1();
     virtual s32 IsTideKind2();
@@ -153,10 +153,10 @@ class MapSpecialSeaTide : public MapSpecial {
 public:
     MapSpecialSeaTide(Map *a);
     virtual ~MapSpecialSeaTide();
-    s32 FindTidePoint(Vec3 *a);
+    s32 FindTidePoint(const Vec3 *a);
     virtual void Update();
     virtual void UpdateWeather();
-    virtual Vec3 GetTidePoint(Vec3 *a);
+    virtual Vec3 GetTidePoint(const Vec3 *a);
     virtual s32 IsTideKind0() {
         if (mTideKind == 0) {
             return TRUE;

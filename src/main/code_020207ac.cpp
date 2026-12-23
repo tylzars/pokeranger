@@ -50,8 +50,8 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
     hit = FALSE;
     headHit = FALSE;
     viewOrigin = GetViewOrigin();
-    SetVec(&endPos, (s16) line->mPoints[lastPoint].mX, 0, (s16) line->mPoints[lastPoint].mY);
-    SetVec(&startPos, (s16) line->mPoints[0].mX, 0, (s16) line->mPoints[0].mY);
+    SetVec(&endPos, line->mPoints[lastPoint].mSignedX, 0, line->mPoints[lastPoint].mSignedY);
+    SetVec(&startPos, line->mPoints[0].mSignedX, 0, line->mPoints[0].mSignedY);
     for (character = gMapMgr->mCurrentMap->GetPokemonList()->mFirst; character != NULL; character = character->mNext) {
         Vec3 *worldPos;
         s32 radius;

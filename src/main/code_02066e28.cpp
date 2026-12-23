@@ -273,7 +273,7 @@ void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAd
     InitAndOpenFile(&textureFile, BuildPolygonEffectPath(path, gEffectTextureNames[textureIndex]));
     ReadFileData(&textureFile, mgr->mTextureSlots[slot].mTexelData, 0);
     DC_FlushRange(mgr->mTextureSlots[slot].mTexelData, GetFileDataSize(&textureFile));
-    Unk020b60f8 *vram = (Unk020b60f8 *) mgr->mTextureSlots[slot].mVram;
+    TextureVram *vram = &mgr->mTextureSlots[slot].mVram;
     mgr->mTextureSlots[slot].mTexAddress = UploadVramTexture(vram, 3, mgr->mTextureSlots[slot].mTexelData, 0x400, 0, 0);
     *texAddress = mgr->mTextureSlots[slot].mTexAddress;
     if (IsEffectFileOpen(&textureFile)) {

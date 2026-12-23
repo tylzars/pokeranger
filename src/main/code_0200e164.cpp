@@ -46,9 +46,9 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
             mPosY = position.y;
             mPosZ = position.z;
             position.y = 0;
-            mLandingX = position.x;
-            mLandingY = position.y;
-            mLandingZ = position.z;
+            mLandingPos.x = position.x;
+            mLandingPos.y = position.y;
+            mLandingPos.z = position.z;
             accepted = TRUE;
             break;
         }
@@ -69,9 +69,9 @@ s32 UnkStruct_02007bc4::TryEnterState(s32 state) {
             mPosY = position.y;
             mPosZ = position.z;
             position.y = 0;
-            mLandingX = position.x;
-            mLandingY = position.y;
-            mLandingZ = position.z;
+            mLandingPos.x = position.x;
+            mLandingPos.y = position.y;
+            mLandingPos.z = position.z;
             accepted = TRUE;
             break;
         }

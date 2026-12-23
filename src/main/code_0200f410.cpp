@@ -946,9 +946,9 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
         r.z = r.z + 0x1000;
     }
     if (i == 72) {
-        mLandingX = v.x;
-        mLandingY = v.y;
-        mLandingZ = v.z;
+        mLandingPos.x = v.x;
+        mLandingPos.y = v.y;
+        mLandingPos.z = v.z;
         return FALSE;
     }
     s = mProbe;
@@ -961,10 +961,10 @@ BOOL UnkStruct_02007bc4::SetupFallPastCells() {
         }
         q.z = q.z + 0x200;
     }
-    mLandingX = q.x;
-    mLandingY = q.y;
-    mLandingZ = q.z;
-    q.y = v.y + (mLandingZ - v.z);
+    mLandingPos.x = q.x;
+    mLandingPos.y = q.y;
+    mLandingPos.z = q.z;
+    q.y = v.y + (mLandingPos.z - v.z);
     mPosX = q.x;
     mPosY = q.y;
     mPosZ = q.z;
@@ -1015,9 +1015,9 @@ BOOL UnkStruct_02007bc4::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     if (i == 24) {
         return FALSE;
     }
-    mLandingX = spot.x;
-    mLandingY = spot.y;
-    mLandingZ = spot.z;
+    mLandingPos.x = spot.x;
+    mLandingPos.y = spot.y;
+    mLandingPos.z = spot.z;
     mJumpRiseSpeed = (mPlayerParams->mUnk_68[mJumpKind].mRiseSpeed << 9) / 60;
     mJumpGravity = (mPlayerParams->mUnk_68[mJumpKind].mGravity << 9) / 3600;
     mUnk_714 = DivideFixed(mJumpRiseSpeed, mJumpGravity) << 1;
@@ -1046,10 +1046,10 @@ BOOL UnkStruct_02007bc4::SetupJumpDown() {
     if (i == 72) {
         return FALSE;
     }
-    mLandingX = v3.x;
-    mLandingY = v3.y;
-    mLandingZ = v3.z;
-    v3.y = mLandingZ - v1.z;
+    mLandingPos.x = v3.x;
+    mLandingPos.y = v3.y;
+    mLandingPos.z = v3.z;
+    v3.y = mLandingPos.z - v1.z;
     mPosX = v3.x;
     mPosY = v3.y;
     mPosZ = v3.z;
@@ -1065,9 +1065,9 @@ BOOL UnkStruct_02007bc4::SetupJumpTo(Vec3 *goal) {
     mUnk_718 = p->x;
     mUnk_71c = p->y;
     mUnk_720 = p->z;
-    mLandingX = goal->x;
-    mLandingY = goal->y;
-    mLandingZ = goal->z;
+    mLandingPos.x = goal->x;
+    mLandingPos.y = goal->y;
+    mLandingPos.z = goal->z;
     mJumpRiseSpeed = 0;
     mJumpRiseSpeed = (mPlayerParams->mUnk_68[1].mRiseSpeed << 9) / 60;
     mJumpGravity = (mPlayerParams->mUnk_68[1].mGravity << 9) / 3600;
@@ -1090,9 +1090,9 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         Vec3 v14;
         Vec3 v13;
         Vec3 v12;
-        toGoal.x = mLandingX;
-        toGoal.y = mLandingY;
-        toGoal.z = mLandingZ;
+        toGoal.x = mLandingPos.x;
+        toGoal.y = mLandingPos.y;
+        toGoal.z = mLandingPos.z;
         start.x = mUnk_718;
         start.y = mUnk_71c;
         start.z = mUnk_720;
@@ -1103,9 +1103,9 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
         *(Unk02040480A *) &flatPosition = *(Unk02040480A *) vfunc_130();
         flatPosition.y = 0;
         remaining.x = remaining.y = remaining.z = 0;
-        v10.x = mLandingX;
-        v10.y = mLandingY;
-        v10.z = mLandingZ;
+        v10.x = mLandingPos.x;
+        v10.y = mLandingPos.y;
+        v10.z = mLandingPos.z;
         CopyVec(&remaining, &v10);
         v11 = flatPosition;
         SubtractFromVec(&remaining, &v11);
@@ -1134,9 +1134,9 @@ BOOL UnkStruct_02007bc4::UpdateJump() {
     }
     mVerticalVelocity = 0;
     ClearVelocity();
-    mPosX = mLandingX;
-    mPosY = mLandingY;
-    mPosZ = mLandingZ;
+    mPosX = mLandingPos.x;
+    mPosY = mLandingPos.y;
+    mPosZ = mLandingPos.z;
     return TRUE;
 }
 
@@ -1218,16 +1218,16 @@ BOOL UnkStruct_02007bc4::SetupFall() {
             v5.z = v4.z;
         }
         Vec3 *r = CopyVec(&v0, &v5);
-        mLandingX = r->x;
-        mLandingY = r->y;
-        mLandingZ = r->z;
+        mLandingPos.x = r->x;
+        mLandingPos.y = r->y;
+        mLandingPos.z = r->z;
     } else {
         b = (Vec3 *) (&v4);
-        mLandingX = b->x;
-        mLandingY = v4.y;
-        mLandingZ = v4.z;
+        mLandingPos.x = b->x;
+        mLandingPos.y = v4.y;
+        mLandingPos.z = v4.z;
     }
-    v0.y = mLandingZ - v4.z;
+    v0.y = mLandingPos.z - v4.z;
     mPosX = v0.x;
     mPosY = v0.y;
     mPosZ = v0.z;

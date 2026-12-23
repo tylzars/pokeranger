@@ -10,9 +10,8 @@ void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, s32 owner) {
     StopOwnerEffectsByIds(manager, effectId, request->mTrailEffectId, request->mEndEffectId, request->mEndHitEffectId,
                           request->mChildEffectId, owner);
     for (i = 0; i < manager->mEmitterCount; i++) {
-        u32 byteOffset = i * sizeof(Unk0206e77c);
-        u16 emitterEffectId = *(u16 *) ((u8 *) manager->mEmitters + byteOffset);
-        Unk0206e77c *emitter = (Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset);
+        u16 emitterEffectId = manager->mEmitters[i].mEffectId;
+        Unk0206e77c *emitter = &manager->mEmitters[i];
         if (effectId == emitterEffectId || request->mTrailEffectId == emitterEffectId ||
             request->mEndEffectId == emitterEffectId || request->mEndHitEffectId == emitterEffectId ||
             request->mChildEffectId == emitterEffectId) {
@@ -24,8 +23,7 @@ void StopEffectFamilyByOwner(EffectMgr *manager, u16 effectId, s32 owner) {
 void RemoveEffectEmittersByOwner(EffectMgr *manager, s32 owner) {
     s32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
-        u32 byteOffset = i * sizeof(Unk0206e77c);
-        s32 *ownerWord = &((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset))->mOwner;
+        s32 *ownerWord = &manager->mEmitters[i].mOwner;
         s32 ownerRef;
         if (IsCharacterHandleValid(ownerWord) != 0) {
             ownerRef = *ownerWord;
@@ -33,7 +31,7 @@ void RemoveEffectEmittersByOwner(EffectMgr *manager, s32 owner) {
             ownerRef = 0;
         }
         if (ownerRef == owner) {
-            ReleaseEffectEmitter((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset));
+            ReleaseEffectEmitter(&manager->mEmitters[i]);
         }
     }
 }

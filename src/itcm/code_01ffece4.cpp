@@ -37,8 +37,7 @@ static inline void WriteShadowVertexXy(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-extern "C" void DrawShadowQuad(void *record) {
-    Shadow *shadow = (Shadow *) record;
+extern "C" void DrawShadowQuad(Shadow *shadow) {
     s32 texLeft;
     s32 texTop;
     s32 texRight;

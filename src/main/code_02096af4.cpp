@@ -272,8 +272,8 @@ void MsgWindow::BuildBorder() {
         s32 leftEntry = base + 3;
         s32 rightEntry = base + 5;
         for (; j < mHeight - 1; j++) {
-            mScreenMap[j * mWidth] = (u16) leftEntry;
-            mScreenMap[right + j * mWidth] = (u16) rightEntry;
+            mScreenMap[j * mWidth] = leftEntry;
+            mScreenMap[right + j * mWidth] = rightEntry;
         }
     }
 }

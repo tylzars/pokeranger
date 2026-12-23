@@ -20,8 +20,8 @@ void NormalizePair(s32 *first, s32 *second) {
     while (reg_CP_DIVCNT & 0x8000) {
     }
     scale = (s64) reg_CP_DIV_RESULT * length;
-    *first = (s32) ((scale * *first + 0x100000000000LL) >> 45);
-    *second = (s32) ((scale * *second + 0x100000000000LL) >> 45);
+    *first = (scale * *first + 0x100000000000LL) >> 45;
+    *second = (scale * *second + 0x100000000000LL) >> 45;
 }
 
 s32 GetVecLengthSquared(Vec3 *vec) {

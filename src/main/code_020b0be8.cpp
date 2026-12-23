@@ -140,7 +140,7 @@ void ClearVideoMemory() {
 
 HSN::Initialize::Initialize(InitializeParams *a) {
     gArenaHeaps = mArenaHeaps;
-    SetExceptionHandlerPointer((s32) &mExceptionHandler);
+    SetExceptionHandlerPointer(&mExceptionHandler);
     data_020f186c = &mUnk_20;
     InitCardBackup(&mCardBackup);
     InitDevices();

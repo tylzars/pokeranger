@@ -83,6 +83,7 @@ public:
     virtual s32 GetLineTypeValue();
     virtual s32 GetLineTypeExtraValue();
     virtual s32 IsCaptured();
+    int func_020043d8();
     virtual s32 IsPointInView(Vec3 *a, s32 b);
     virtual void func_02002350();
     virtual Vec3 GetReactionPoint(s32 a);

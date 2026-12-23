@@ -68,7 +68,7 @@ void TouchLine::Draw() {
     if (mHoldTimer == 0) {
         return;
     }
-    if (((Unk02046ed8A *) &mCamera)->vfunc_0() == 0) {
+    if (mCamera.SetupView() == 0) {
         return;
     }
     Vec3 start = mStartPos;
@@ -87,7 +87,7 @@ void TouchLine::Draw() {
     reg_G3_POLYGON_ATTR = 0x001e00c0;
     deltaX = dotX - endDrawPos.x;
     deltaY = startY - endDrawPos.y;
-    lengthSquaredOrDirX = (s32) (((s64) deltaX * deltaX + 0x800) >> 12) + (s32) (((s64) deltaY * deltaY + 0x800) >> 12);
+    lengthSquaredOrDirX = MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaY, deltaY);
     if (lengthSquaredOrDirX > 40) {
         AdvanceEffectBase(&mTopBillboard);
         SetBillboardPosition(&mTopBillboard, &endDrawPos);

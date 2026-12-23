@@ -1193,8 +1193,8 @@ void UpdateMizuLine(CaptureLine *line) {
     effectPos.z = touchPos.z;
     if (line->mType == 10) {
         if (line->mHeadIndex >= 1) {
-            SetVec(&direction, (x - (s16) line->mPoints[line->mHeadIndex - 1].mX) << 9, 0,
-                   (y - (s16) line->mPoints[line->mHeadIndex - 1].mY) << 9);
+            SetVec(&direction, (x - line->mPoints[line->mHeadIndex - 1].mSignedX) << 9, 0,
+                   (y - line->mPoints[line->mHeadIndex - 1].mSignedY) << 9);
             size = VEC_Mag(&direction);
             if (size > 0) {
                 if (size < 0x800) {
@@ -1273,8 +1273,8 @@ void UpdateIwaLine(CaptureLine *line) {
     if (line->mType == 6) {
         if (line->mTouchDown != FALSE && line->mHeadIndex >= 1) {
             if (line->mPrevHeadIndex != line->mHeadIndex) {
-                SetVec(&direction, (x - (s16) line->mPoints[line->mHeadIndex - 1].mX) << 9, 0,
-                       (y - (s16) line->mPoints[line->mHeadIndex - 1].mY) << 9);
+                SetVec(&direction, (x - line->mPoints[line->mHeadIndex - 1].mSignedX) << 9, 0,
+                       (y - line->mPoints[line->mHeadIndex - 1].mSignedY) << 9);
                 length = VEC_Mag(&direction);
                 if (length > 0) {
                     line->mIwaCharge += length;
@@ -1335,8 +1335,8 @@ void UpdateMusiLine(CaptureLine *line) {
     if (line->mType == 5) {
         if (line->mTouchDown != FALSE && line->mHeadIndex >= 1) {
             if (line->mPrevHeadIndex != line->mHeadIndex) {
-                SetVec(&direction, (x - (s16) line->mPoints[line->mHeadIndex - 1].mX) << 9, 0,
-                       (y - (s16) line->mPoints[line->mHeadIndex - 1].mY) << 9);
+                SetVec(&direction, (x - line->mPoints[line->mHeadIndex - 1].mSignedX) << 9, 0,
+                       (y - line->mPoints[line->mHeadIndex - 1].mSignedY) << 9);
                 length = VEC_Mag(&direction);
                 if (length > 0) {
                     line->mMusiCharge += length;
@@ -1618,8 +1618,7 @@ void UpdateHikouLine(CaptureLine *line) {
                     ResizeVec(&direction, length);
                     steered = FindFirstEffectByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, 0);
                     while (steered != NULL) {
-                        SetEffectSteerDirection(steered, &direction,
-                                                0x1000U / (((u32) steered->mAliveFrames + 1) << 4));
+                        SetEffectSteerDirection(steered, &direction, 0x1000U / ((steered->mAliveFrames + 1) << 4));
                         steered = FindNextEffectByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, 0);
                     }
                     for (i = 0; i < 6; i++) {
@@ -1823,7 +1822,7 @@ static inline EffectScreenPoint MapVecToScreenPoint(Map *map, Vec3 *pos) {
                                            ((pos->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9));
     s32 screenX = (pos->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9;
     point.mX = screenX + 128;
-    point.mY = (s32) screenY + 96;
+    point.mY = screenY + 96;
     return point;
 }
 

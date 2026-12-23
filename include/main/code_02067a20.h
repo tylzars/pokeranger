@@ -16,7 +16,7 @@ struct EffectTextureSlot {
     /* 04 */ void *mPaletteData;
     /* 08 */ u32 mTexAddress;
     /* 0c */ u32 mPlttAddress;
-    /* 10 */ u8 mVram[0xc];
+    /* 10 */ TextureVram mVram;
     /* 1c */ s8 mTextureIndex;
     /* 1d */ u8 pad_1d[3];
 };

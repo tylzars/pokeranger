@@ -15,12 +15,8 @@ void SampleTrail(SegmentChain *chain, s32 *distance, Vec3 *outPosition, s32 *out
     span.z -= outPosition->z;
     *outOctant = ComputeOctant(span.x, span.z);
     if (fraction != 0) {
-        s64 product;
-        product = (s64) span.x * fraction;
-        outPosition->x += (s32) ((product + 0x800) >> 12) * 2;
-        product = (s64) span.y * fraction;
-        outPosition->y += (s32) ((product + 0x800) >> 12) * 2;
-        product = (s64) span.z * fraction;
-        outPosition->z += (s32) ((product + 0x800) >> 12) * 2;
+        outPosition->x += MUL_FIXED12_ROUNDED(span.x, fraction) * 2;
+        outPosition->y += MUL_FIXED12_ROUNDED(span.y, fraction) * 2;
+        outPosition->z += MUL_FIXED12_ROUNDED(span.z, fraction) * 2;
     }
 }

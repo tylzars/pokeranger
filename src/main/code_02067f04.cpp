@@ -31,7 +31,7 @@ static inline void WriteBeamTranslate(s32 x, s32 y, s32 z) {
 }
 
 static inline s32 MultiplyBeamFixed(s32 value, s32 factor) {
-    return (s32) (((s64) value * factor + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(value, factor);
 }
 
 static inline s16 GetBeamSin(s32 angle) {
@@ -156,7 +156,7 @@ void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
     jitterZ = 0;
     width = params->mHalfWidth;
     texS = ((params->mElapsedFrames << 2) & 0x3f) << 12;
-    sideX = ((s64) GetBeamSin(params->mHeading) * width + 0x800) >> 12;
+    sideX = MUL_FIXED12_ROUNDED(GetBeamSin(params->mHeading), width);
     sideZ = MultiplyBeamFixed(width, (s16) -GetBeamCos(params->mHeading));
     length = 0x1000;
     dirX = MultiplyBeamFixed(length, GetBeamCos(params->mHeading));

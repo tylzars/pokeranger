@@ -47,21 +47,21 @@ void Character::UpdateAnim() {
                 func_02003d04((Unk02003260A *) this, animIndex, 0);
             }
         }
-        billboard = (Billboard *) ((u8 *) this + 8);
+        billboard = &(Billboard &) *this;
         AdvanceBillboardAnim(billboard);
         AdvancePaletteAnim(this);
     }
 }
 
 void Character::UpdateBillboardPosition() {
-    SetBillboardPosition((u8 *) this + 8, &mPos);
+    SetBillboardPosition(&(Billboard &) *this, &mPos);
 }
 
 void Character::DrawCharacter() {
     if ((mCharacterFlags & 0xe000) == 0) {
-        SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 0, mAlpha, 0);
-        SetBillboardColor((u8 *) this + 8, 0x7fff);
-        DrawOrAddZSort((u8 *) this + 8, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(&(ZSort &) *this, 0, 0, 3, 0, mAlpha, 0);
+        SetBillboardColor(&(Billboard &) *this, 0x7fff);
+        DrawOrAddZSort(&(Billboard &) *this, vfunc_08()->z, 3);
     }
 }
 

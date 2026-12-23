@@ -10,7 +10,7 @@
 
 static const Vec3 gCameraDefaultTarget = {0, 0, 0x1000};
 static const Vec3 gCameraDefaultUp = {0, 0x1000, 0};
-static s32 gExceptionHandler;
+static s32 *gExceptionHandler;
 static s32 data_020f4ffc;
 static void (*gExceptionCallback)(ExceptionContext *a);
 
@@ -118,9 +118,9 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
         s32 sumX = -(right + left);
         s32 sumY = -(top + bottom);
         s32 sumZ = far + near;
-        s32 transX = ((s64) sumX * invWidth + 0x800) >> 12;
-        s32 transY = ((s64) sumY * invHeight + 0x800) >> 12;
-        s32 transZ = ((s64) sumZ * invDepth + 0x800) >> 12;
+        s32 transX = MUL_FIXED12_ROUNDED(sumX, invWidth);
+        s32 transY = MUL_FIXED12_ROUNDED(sumY, invHeight);
+        s32 transZ = MUL_FIXED12_ROUNDED(sumZ, invDepth);
         if (outMatrix != NULL) {
             outMatrix->mValues[12] = transX;
             outMatrix->mValues[13] = transY;
@@ -150,7 +150,7 @@ void OnUserException(ExceptionContext *context) {
     }
 }
 
-void SetExceptionHandlerPointer(s32 handler) {
+void SetExceptionHandlerPointer(s32 *handler) {
     gExceptionHandler = handler;
 }
 

@@ -42,9 +42,9 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *goal) {
     s32 deceleration = (mPlayerParams->mJumpMoveDecel << 9) / 3600;
     s64 speedSquared = (s64) (distance << 1) * deceleration;
     mJumpMoveSpeed = FX_Sqrt(speedSquared + 0x800 >> 12);
-    mLandingX = goal->x;
-    mLandingY = goal->y;
-    mLandingZ = goal->z;
+    mLandingPos.x = goal->x;
+    mLandingPos.y = goal->y;
+    mLandingPos.z = goal->z;
     mJumpRiseSpeed = mJumpMoveSpeed;
     PlayerParams *params = mPlayerParams;
     s32 maxGravity = (params->mJumpMoveDecel << 9) / 3600 * 2;

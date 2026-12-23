@@ -43,7 +43,7 @@ PolygonEffect::PolygonEffect() {
 }
 
 EffectTextureSlot::EffectTextureSlot() {
-    ConstructTextureVram(OFFSET_PTR(TextureVram, this, 0x10));
+    ConstructTextureVram(&mVram);
 }
 
 PolygonEffectMgr::PolygonEffectMgr() {
@@ -73,5 +73,5 @@ PolygonEffectMgr::~PolygonEffectMgr() {
 }
 
 EffectTextureSlot::~EffectTextureSlot() {
-    DestructTextureVram(OFFSET_PTR(Unk02007558, this, 0x10));
+    DestructTextureVram(&mVram);
 }

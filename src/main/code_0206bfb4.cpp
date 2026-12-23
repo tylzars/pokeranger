@@ -113,7 +113,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     blue = ((tint & 0x7c00) >> 10) * ((color & 0x7c00) >> 10);
     green = GetDivideQuotient();
     blue = FX_DivS32(blue, 31);
-    SetBillboardColor(effect, (u16) (red | (green << 5) | (blue << 10)));
+    SetBillboardColor(effect, red | (green << 5) | (blue << 10));
     SetZSortPolygonAttr(effect, 0, 0, 3, 0, (u8) alpha, 0);
     DrawOrAddZSort(effect, depth, 3);
 }
@@ -343,8 +343,7 @@ EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAr
     }
     mEmitters = (Unk0206e77c *) __cxa_vec_new(mEmitterCount, 0x60, 0, (void (*)(void *)) ConstructEffectEmitter, 0);
     for (j = 0; j < mEmitterCount; j++) {
-        u32 byteOffset = j * 96;
-        ((Unk0206e77c *) ((u8 *) mEmitters + byteOffset))->mEffectId = 0;
+        mEmitters[j].mEffectId = 0;
     }
     if (gMapMgr != 0) {
         mRandom = &gMapMgr->mRandom;

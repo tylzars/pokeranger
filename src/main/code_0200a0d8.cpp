@@ -37,7 +37,7 @@ static inline Vec3 ComputeSteeredVelocity(UnkStruct_02007bc4 *character, Vec3 *d
     Vec3 velocityCopy;
     Vec3 along;
     Vec3 axisAgain;
-    s32 addition = (s32) (((s64) accel * accelScale + 0x800) >> 12);
+    s32 addition = MUL_FIXED12_ROUNDED(accel, accelScale);
     s32 brake = (decel * decelScale) >> 12;
     if (brake <= 0) {
         if (decel <= 0 || decelScale <= 0) {
@@ -85,11 +85,11 @@ static inline Vec3 ComputeSteeredVelocity(UnkStruct_02007bc4 *character, Vec3 *d
 }
 
 static inline void CopyPlayerVecValue(Vec3 *dest, const PlayerVec3 &source) {
-    CopyVec(dest, (Vec3 *) &source);
+    CopyVec(dest, &source);
 }
 
 static inline void SubtractPlayerVecValue(Vec3 *vector, const PlayerVec3 &amount) {
-    SubtractFromVec(vector, (Vec3 *) &amount);
+    SubtractFromVec(vector, &amount);
 }
 
 static inline Vec3 *ScalePlayerVecValue(const PlayerVec3 &vector, s32 scale) {
@@ -98,7 +98,7 @@ static inline Vec3 *ScalePlayerVecValue(const PlayerVec3 &vector, s32 scale) {
 
 static inline Vec3 GetTidePointOrSame(Map *map, const Vec3 &position) {
     MapSpecial *special = map->mSpecial;
-    return special == NULL ? position : special->GetTidePoint((Vec3 *) &position);
+    return special == NULL ? position : special->GetTidePoint(&position);
 }
 
 static inline Vec3 GetStateHeadingVector(s32 heading) {
@@ -306,7 +306,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             } else {
                 value = VEC_Mag(&mVelocity);
                 if (value > 0) {
-                    s32 speedCap = (s32) (((s64) mRunSpeedMax * inputLength + 0x800) >> 12);
+                    s32 speedCap = MUL_FIXED12_ROUNDED(mRunSpeedMax, inputLength);
                     if (value > speedCap) {
                         ResizeVec(&mVelocity, speedCap);
                     }
@@ -421,8 +421,8 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
         case 39:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
-                u32 waitFrames = *(u16 *) ((u8 *) mPlayerParams + mJumpKind * 12 + 0x6c);
-                if ((s32) waitFrames > 0) {
+                s32 waitFrames = mPlayerParams->mUnk_68[mJumpKind].mUnk_04;
+                if (waitFrames > 0) {
                     EnterStandLandingState(waitFrames);
                 } else {
                     EnterRestState();
@@ -439,9 +439,9 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 break;
             }
             mVerticalVelocity = 0;
-            mPosX = mLandingX;
-            mPosY = mLandingY;
-            mPosZ = mLandingZ;
+            mPosX = mLandingPos.x;
+            mPosY = mLandingPos.y;
+            mPosZ = mLandingPos.z;
             EnterLandingState(mPlayerParams->mUnk_68[1].mLandingFrameCount);
             break;
         case 43:
@@ -462,9 +462,9 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             if (mState == 45) {
                 break;
             }
-            mPosX = mLandingX;
-            mPosY = mLandingY;
-            mPosZ = mLandingZ;
+            mPosX = mLandingPos.x;
+            mPosY = mLandingPos.y;
+            mPosZ = mLandingPos.z;
             if (mState == 47 && mKind == 1) {
                 ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
             }
@@ -479,7 +479,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 Map *map = mMap;
                 NopSpawnLandingEffects(map, vfunc_130());
             }
-            if ((u32) mStateFrames >= mLandingFrameCount) {
+            if (mStateFrames >= mLandingFrameCount) {
                 EnterRestState();
             }
             break;
@@ -664,7 +664,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             if (inputLength >= 0x1000) {
                 value = VEC_Mag(&mVelocity);
                 if (value > 0) {
-                    s32 speedCap = (s32) (((s64) mRunSpeedMax * inputLength + 0x800) >> 12);
+                    s32 speedCap = MUL_FIXED12_ROUNDED(mRunSpeedMax, inputLength);
                     if (value > speedCap) {
                         ResizeVec(&mVelocity, speedCap);
                         ResizeVec(&mVelocity, speedCap);
@@ -836,7 +836,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             if (mStateFrames < 120) {
-                value = (s32) (((s64) DivideFixed(mStateFrames, 120) * -1287 + 0x800) >> 12) + 0x6b3;
+                value = MUL_FIXED12_ROUNDED(DivideFixed(mStateFrames, 120), -1287) + 0x6b3;
             } else {
                 value = 428;
             }
@@ -864,7 +864,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             if (mStateFrames < 60) {
-                value = (s32) (((s64) DivideFixed(mStateFrames, 60) * 0x507 + 0x800) >> 12) + 428;
+                value = MUL_FIXED12_ROUNDED(DivideFixed(mStateFrames, 60), 0x507) + 428;
             } else {
                 value = 0x6b3;
             }
@@ -984,7 +984,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             mTerrainEnabled = FALSE;
             mJumpMoveSpeed = mJumpMoveSpeed - (mPlayerParams->mJumpMoveDecel << 9) / 3600;
             if (mJumpMoveSpeed > 0) {
-                CopyPlayerVecValue(&mVelocity, *(Vec3 *) &mLandingX);
+                CopyPlayerVecValue(&mVelocity, mLandingPos);
                 SubtractPlayerVecValue(&mVelocity, *vfunc_130());
                 mVelocity.y = 0;
                 ResizeVec(&mVelocity, mJumpMoveSpeed);
@@ -999,9 +999,9 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                         s32 gravity = mJumpGravity;
                         s32 halfGravity = gravity / 2;
                         s32 halfRise = mJumpRiseSpeed / 2;
-                        s32 leadSquared = (s32) (((s64) lead * lead + 0x800) >> 12);
-                        s32 fallDrop = (s32) (((s64) halfGravity * leadSquared + 0x800) >> 12);
-                        s32 riseGain = (s32) (((s64) halfRise * riseRatio + 0x800) >> 12);
+                        s32 leadSquared = MUL_FIXED12_ROUNDED(lead, lead);
+                        s32 fallDrop = MUL_FIXED12_ROUNDED(halfGravity, leadSquared);
+                        s32 riseGain = MUL_FIXED12_ROUNDED(halfRise, riseRatio);
                         if (fallDrop <= mJumpHeight + riseGain) {
                             mJumpRiseSpeed = mJumpRiseSpeed - gravity;
                         }
@@ -1035,9 +1035,9 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
             } else {
                 mVerticalVelocity = 0;
                 ClearVelocity();
-                mPosX = mLandingX;
-                mPosY = mLandingY;
-                mPosZ = mLandingZ;
+                mPosX = mLandingPos.x;
+                mPosY = mLandingPos.y;
+                mPosZ = mLandingPos.z;
                 s32 noHitFrames = mPlayerParams->mJumpMoveInvincibleFrameCount;
                 mInvincibleTimer = noHitFrames;
                 if (noHitFrames > 0) {
@@ -1093,7 +1093,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
                 Map *map = mMap;
                 NopSpawnLandingEffects(map, vfunc_130());
             }
-            if ((u32) mStateFrames >= mLandingFrameCount) {
+            if (mStateFrames >= mLandingFrameCount) {
                 EnterState14();
             }
             break;
@@ -1113,7 +1113,7 @@ void UnkStruct_02007bc4::UpdateCurrentState() {
         if (value == 0x1000 && mMoveSpeedEasing == 0) {
             mMoveSpeed = decelOrSpeed;
         } else if (decelOrSpeed > 0) {
-            s32 scaled = (s32) (((s64) decelOrSpeed * value + 0x800) >> 12);
+            s32 scaled = MUL_FIXED12_ROUNDED(decelOrSpeed, value);
             if (scaled < mSpeedEaseLimit) {
                 mMoveSpeed = scaled;
             }

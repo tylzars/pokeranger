@@ -158,7 +158,7 @@ public:
 struct PlayerJumpData {
     /* 0x00 */ u16 mRiseSpeed;
     /* 0x02 */ u16 mGravity;
-    /* 0x04 */ u8 pad_04[0x2];
+    /* 0x04 */ u16 mUnk_04;
     /* 0x06 */ u8 mShiftCellsZ;
     /* 0x07 */ u8 mDistanceCells;
     /* 0x08 */ u16 mUnk_08;
@@ -627,9 +627,7 @@ struct Unk02003260A {
     /* 0x718 */ s32 mUnk_718;
     /* 0x71c */ s32 mUnk_71c;
     /* 0x720 */ s32 mUnk_720;
-    /* 0x724 */ s32 mLandingX;
-    /* 0x728 */ s32 mLandingY;
-    /* 0x72c */ s32 mLandingZ;
+    /* 0x724 */ Vec3 mLandingPos;
     /* 0x730 */ u32 mLandingFrameCount;
     /* 0x734 */ s32 mRiseOffset;
     /* 0x738 */ Vec3 mLadderEndPos;
@@ -839,7 +837,7 @@ s32 IsCharacterShownOnMap(Unk02003260A *character);
 // callees without a header yet
 BOOL IsCharacterHandleValid(void *self);
 Vec3 *GetCharacterHandlePosition(CharacterHandle *handle);
-Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other);
+Vec3 *SubtractFromVec(Vec3 *vec, const Vec3 *other);
 void operator delete(void *block);
 void SetColorFadeValue(struct ColorFade *fade, u32 color, u32 alpha);
 

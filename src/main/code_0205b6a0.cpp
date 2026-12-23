@@ -1334,7 +1334,7 @@ void MapSpecialEnemybaseSensor::Update() {
     }
 }
 
-s32 MapSpecialSeaTide::FindTidePoint(Vec3 *position) {
+s32 MapSpecialSeaTide::FindTidePoint(const Vec3 *position) {
     s32 best = 0x7fffffff;
     s32 bestIndex = -1;
     s32 zero = 0;
@@ -1352,7 +1352,7 @@ s32 MapSpecialSeaTide::FindTidePoint(Vec3 *position) {
     return bestIndex;
 }
 
-Vec3 MapSpecialSeaTide::GetTidePoint(Vec3 *position) {
+Vec3 MapSpecialSeaTide::GetTidePoint(const Vec3 *position) {
     s32 i = FindTidePoint(position);
     Vec3 point;
     if (i == -1) {

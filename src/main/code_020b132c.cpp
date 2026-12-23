@@ -10,7 +10,7 @@ void SetVec(Vec3 *vec, s32 x, s32 y, s32 z) {
     vec->z = z;
 }
 
-Vec3 *CopyVec(Vec3 *vec, Vec3 *source) {
+Vec3 *CopyVec(Vec3 *vec, const Vec3 *source) {
     vec->x = source->x;
     vec->y = source->y;
     vec->z = source->z;
@@ -22,7 +22,7 @@ Vec3 *AddToVec(Vec3 *vec, Vec3 *other) {
     return vec;
 }
 
-Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other) {
+Vec3 *SubtractFromVec(Vec3 *vec, const Vec3 *other) {
     VEC_Subtract(vec, other, vec);
     return vec;
 }

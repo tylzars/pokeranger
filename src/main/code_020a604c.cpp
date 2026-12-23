@@ -511,7 +511,7 @@ void RemoveInactiveCharacters(Trial *trial) {
                 trial->mUnk_308++;
                 trial->mUnk_370++;
                 if (trial->mKeepsBestResults != 0 && character->vfunc_44() == 7) {
-                    s32 points = character->mLandingY - 1;
+                    s32 points = character->mLandingPos.y - 1;
                     if (points > 0) {
                         if (points > 10) {
                             points = 10;

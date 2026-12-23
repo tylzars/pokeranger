@@ -72,8 +72,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
 }
 
 void Yakumono::UpdateAnim() {
-    if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST &&
-        ((Pokemon *) this)->func_020043d8() == FALSE) {
+    if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST && func_020043d8() == FALSE) {
         return;
     }
     if (mObjDescs[mAnimation] == NULL) {
@@ -163,8 +162,8 @@ static inline u16 AddColors(s32 color, s32 color2) {
 void Yakumono::DrawCharacter() {
     s32 alpha;
     u32 i;
-    if (((Pokemon *) this)->func_020043d8() == FALSE) {
-        SetBillboardPosition((u8 *) this + 8, vfunc_08());
+    if (func_020043d8() == FALSE) {
+        SetBillboardPosition(&(Billboard &) *this, vfunc_08());
         return;
     }
     if ((mCharacterFlags & 0xe000) == 0) {
@@ -211,7 +210,7 @@ void Yakumono::DrawCharacter() {
             pos.z += mShakeZ;
             pos.x += mCommandRunner.mOffsetX << 9;
             pos.y += (mCommandRunner.mOffsetY - clipHeight) << 9;
-            SetBillboardPosition((u8 *) this + 8, &pos);
+            SetBillboardPosition(&(Billboard &) *this, &pos);
             if (mSecondBillboard != NULL) {
                 SetBillboardPosition(mSecondBillboard, &pos);
             }
@@ -339,7 +338,7 @@ void Yakumono::Draw() {
 void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 alpha;
     s32 shadowAlpha;
-    if (((Pokemon *) yakumono)->func_020043d8() != FALSE) {
+    if (yakumono->func_020043d8() != FALSE) {
         if ((yakumono->mCharacterFlags & 0xe000) == 0) {
             Vec3 ground = *yakumono->vfunc_08();
             ground.y = 0;

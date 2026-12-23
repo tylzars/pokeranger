@@ -688,7 +688,6 @@ public:
     void PrepareState21();
     int GetNearDistance();
     void GetStoredOrPlayerDirection(Vec3 *b, s32 *c);
-    int func_020043d8();
     ObjDescEntry *func_02005400(const char *b);
     void UpdateAimedEffectState(Vec3 *b);
     void UpdateSpawnFlanksState(Vec3 *b);

@@ -95,9 +95,9 @@ s32 RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *ov
     if (header != NULL) {
         if ((((const MapCellOverride *) override)->mSavedCell & MAP_CELL_OVERRIDE) <= 0) {
             Unk02058298A rowStart = (Unk02058298A) (header->mWidth * cell->mTerrain);
-            Unk02058298A cells = (Unk02058298A) (u32) header->mCells;
+            Unk02058298A cells = (Unk02058298A) header->mCells;
             u32 address = cell->mCollision * 2;
-            address += (u32) ((u16 *) (u32) cells + (s32) rowStart);
+            address += (u32) ((u16 *) cells + (s32) rowStart);
             *(u16 *) address = override->mSavedCell;
             return TRUE;
         }

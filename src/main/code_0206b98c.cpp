@@ -28,13 +28,12 @@ void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Pokemon *owner
     s32 ownerRef;
     s32 zero = 0;
     for (i = 0; i < manager->mEmitterCount; i++) {
-        u32 byteOffset = i * 96;
-        ownerWord = &((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset))->mOwner;
+        ownerWord = &manager->mEmitters[i].mOwner;
         ownerRef = IsCharacterHandleValid(ownerWord) != 0 ? *ownerWord : zero;
         if (ownerRef == (s32) owner) {
-            Unk0206e77c *emitter = (Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset);
+            Unk0206e77c *emitter = &manager->mEmitters[i];
             if (effectId == emitter->mEffectId) {
-                emitter->mAlphaMax = (u8) alpha;
+                emitter->mAlphaMax = alpha;
             }
         }
     }

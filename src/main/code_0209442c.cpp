@@ -274,11 +274,11 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
         switch (mDrawDesc->mTouchShape) {
             case YAKUMONO_TOUCH_NONE:
             default:
-                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
+                SetTouchListed(&(TPTarget &) *this, 0);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
                 break;
             case YAKUMONO_TOUCH_CIRCLE: {
-                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
+                SetTouchListed(&(TPTarget &) *this, 1);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 e = mDrawDesc->mTouchWidth;
                 TPTarget::mTouchShape = 0;
@@ -286,7 +286,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
                 break;
             }
             case YAKUMONO_TOUCH_RECT: {
-                SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
+                SetTouchListed(&(TPTarget &) *this, 1);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 e = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 f = (u32) mDrawDesc->mTouchWidth >> 1;
@@ -297,12 +297,12 @@ Yakumono::Yakumono(MapObjectSpawnParams *b, Map *c)
             }
         }
     } else {
-        SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
+        SetTouchListed(&(TPTarget &) *this, 0);
         TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
     }
     ClearYakumonoTotals(this);
     if (mDrawDesc != 0 && mDrawDesc->mHasShadow == 1) {
-        SetShadowSize(&mShadow, (s32) (((s64) ((mDrawDesc->mShadowSize << 9) / 2) * k + 0x800) >> 12));
+        SetShadowSize(&mShadow, MUL_FIXED12_ROUNDED((mDrawDesc->mShadowSize << 9) / 2, k));
         mShadow.mHidden = 0;
     } else {
         mShadow.mHidden = 1;

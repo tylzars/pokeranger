@@ -5,5 +5,5 @@
 
 extern "C" {
 void WriteShiftedBgOffset(s32 layer, s32 shiftX, s32 shiftY);
-void DrawShadowQuad(void *shadow);
+void DrawShadowQuad(Shadow *shadow);
 }

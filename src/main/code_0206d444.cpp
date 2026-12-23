@@ -10,17 +10,17 @@ void RefreshEffectScale(EffectControl *effect) {
     if (effect->mEffectScaleX == 0x1000) {
         sizeX = effect->mSizeX;
     } else {
-        sizeX = (s32) (((s64) effect->mSizeX * effect->mEffectScaleX + 0x800) >> 12);
+        sizeX = MUL_FIXED12_ROUNDED(effect->mSizeX, effect->mEffectScaleX);
     }
     if (effect->mEffectScaleY == 0x1000) {
         sizeY = effect->mSizeY;
     } else {
-        sizeY = (s32) (((s64) effect->mSizeY * effect->mEffectScaleY + 0x800) >> 12);
+        sizeY = MUL_FIXED12_ROUNDED(effect->mSizeY, effect->mEffectScaleY);
     }
     if (effect->mEffectScaleZ == 0x1000) {
         sizeZ = effect->mSizeZ;
     } else {
-        sizeZ = (s32) (((s64) effect->mSizeZ * effect->mEffectScaleZ + 0x800) >> 12);
+        sizeZ = MUL_FIXED12_ROUNDED(effect->mSizeZ, effect->mEffectScaleZ);
     }
     effect->mScale.x = sizeX;
     effect->mScale.y = sizeY;
