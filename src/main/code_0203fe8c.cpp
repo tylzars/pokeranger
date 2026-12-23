@@ -17,12 +17,12 @@ void Pokemon::ResetActionFields() {
     mRepeatsEffect = 0;
     mHoldRest = FALSE;
     mRepeatRemaining = mRecord->mAttackParams->mRepeatCount;
-    if (mKind == 0) {
+    if (mKind == POKEMON_KIND_FIELD) {
         mHitKind = 1;
         return;
     }
-    if (mKind == 2) {
-        if (mMoveKind == 0x22) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
+        if (mMoveKind == POKEMON_MOVE_KIND_HARMFUL_BODY) {
             mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             mHitKind = 2;
         } else {
@@ -32,7 +32,7 @@ void Pokemon::ResetActionFields() {
         mCapturable = 1;
         return;
     }
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         mClaimed = 0;
         if (mApproachActionRequested != 0) {
             mApproachActionRequested = 0;

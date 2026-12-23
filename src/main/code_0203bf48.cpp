@@ -16,7 +16,7 @@ void Pokemon::SetKind2IdleState() {
     if (state == 0) {
         state = POKEMON_STATE_MOVE;
     }
-    if (mMoveKind == 0x23 && state == POKEMON_STATE_MOVE) {
+    if (mMoveKind == POKEMON_MOVE_KIND_STAY_PUT && state == POKEMON_STATE_MOVE) {
         state = POKEMON_STATE_GROUND_REST;
     }
     SetState(state);

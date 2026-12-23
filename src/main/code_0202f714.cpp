@@ -77,12 +77,12 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
                 PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), FALSE);
             }
             if (IsCharacterHandleValid(&mOtherObject) != FALSE) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 facing = mFacing;
                 if ((mUpdateFrames & 3) == 0) {
                     facing++;
                     if (facing >= 4) {
-                        facing = 0;
+                        facing = POKEMON_FACING_DOWN_LEFT;
                     }
                 }
                 SetFacing(facing);
@@ -127,10 +127,10 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
         case 2:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 switch (GetAnimation()) {
-                    case 10:
-                        SetAnimation(5);
+                    case POKEMON_ANIM_STAND_ABILITY:
+                        SetAnimation(POKEMON_ANIM_ABILITY);
                         break;
-                    case 5:
+                    case POKEMON_ANIM_ABILITY:
                         mHeading = GetTargetHeading();
                         FaceHeading();
                         if (IsCharacterHandleValid(&mOtherObject) != FALSE) {
@@ -146,7 +146,7 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
                         SetCharacterHandle(&mOtherObject, NULL);
                         mFgmHandle[0].Play(SE_HAKU02);
                         if (mAnimData11 != 0) {
-                            SetAnimation(11);
+                            SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                             break;
                         }
                     default:
@@ -158,7 +158,7 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
                         break;
                 }
             }
-            if (GetAnimation() == 5) {
+            if (GetAnimation() == POKEMON_ANIM_ABILITY) {
                 TurnTowardTarget();
             }
             break;
@@ -237,7 +237,7 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
         case 0:
             SpawnEffectPairBelow();
             SetGroundEffect(FALSE);
-            SetAnimation(3);
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             mHidden = 0;
             SetCollisionEnabled(TRUE);
             PlaySpeciesStreamSound();
@@ -252,7 +252,7 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
                 if (timer < 180) {
                     mNoActionTimer = 180;
                 }
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
@@ -279,7 +279,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
     }
     switch (mStep) {
         case 0:
-            SetAnimation(10);
+            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
             mStep = 1;
             break;
         case 1:
@@ -304,7 +304,7 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
         case 0:
             SetGroundEffect(FALSE);
             SpawnEffectPairBelow();
-            SetAnimation(11);
+            SetAnimation(POKEMON_ANIM_ABILITY_STAND);
             mVelocityY = GetJumpVelocity();
             SetPositionCoords(GetPosition()->x, -0x8000, GetPosition()->z);
             mStep = 1;
@@ -348,9 +348,9 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (mAnimData11 != 0) {
-                SetAnimation(11);
+                SetAnimation(POKEMON_ANIM_ABILITY_STAND);
             } else {
-                SetAnimation(1);
+                SetAnimation(POKEMON_ANIM_WALK);
             }
             SetGroundEffect(FALSE);
             SpawnEffectPairBelow();
@@ -364,8 +364,8 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             break;
         case 1:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                if (GetAnimation() == 11) {
-                    SetAnimation(1);
+                if (GetAnimation() == POKEMON_ANIM_ABILITY_STAND) {
+                    SetAnimation(POKEMON_ANIM_WALK);
                 }
             }
             if (mSegmentChain != NULL) {
@@ -401,7 +401,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                     } else {
                         velocity->y = -GetPosition()->y;
                         if (mAnimData10 != 0) {
-                            SetAnimation(10);
+                            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                             mStep = 2;
                         } else {
                             mStep = 10;
@@ -525,8 +525,8 @@ void Pokemon::UpdateLandingState(Vec3 *velocity) {
             break;
     }
     // Some Pokemon steer while moving: at the player, or else at an end of the line in sight.
-    if (GetSightAction() == 35) {
-        if (mKind == 0) {
+    if (GetSightAction() == POKEMON_ACTION_LANDING) {
+        if (mKind == POKEMON_KIND_FIELD) {
             Vec3 *playerPosition = GetPlayerPosition();
             mTarget.x = playerPosition->x;
             mTarget.y = playerPosition->y;

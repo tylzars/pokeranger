@@ -76,7 +76,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         case 8:
         case 16:
             if (GetPosition()->y == 0) {
-                if (mMoveKind != 26) {
+                if (mMoveKind != POKEMON_MOVE_KIND_ABILITY_ANIM) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
                             SpawnEffect5fPair();
@@ -100,17 +100,17 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     }
     if (skipKindEffect == 0) {
         switch (mMoveKind) {
-            case 11:
-                if (mKind != 1) {
+            case POKEMON_MOVE_KIND_TRAIL_EFFECT:
+                if (mKind != POKEMON_KIND_FOLLOWER) {
                     SpawnMoveKind11Effect(velocity);
                 }
                 break;
-            case 9:
+            case POKEMON_MOVE_KIND_HIDE_WHILE_MOVING:
                 SpawnMoveKind9Effect(velocity, mUpdateFrames);
                 break;
         }
     }
-    if (mKind == 2 && mMoveKind == 39 && (mUpdateFrames & 31) == 0) {
+    if (mKind == POKEMON_KIND_CAPTURE && mMoveKind == 39 && (mUpdateFrames & 31) == 0) {
         Vec3 effectOffset;
         SetVec(&effectOffset, 0, GetEffectHeight(), 4);
         Vec3 *source = GetPosition();
@@ -122,7 +122,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
     // One species releases effect pairs at intervals that keep growing up to a limit.
-    if (mKind == 2 && GetCharacterId() == SPECIES_RAIKOU_SERIES_ON) {
+    if (mKind == POKEMON_KIND_CAPTURE && GetCharacterId() == SPECIES_RAIKOU_SERIES_ON) {
         if (mEffectSeriesTimer != 0) {
             mEffectSeriesTimer--;
             if (mEffectSeriesTimer == 0) {
@@ -146,7 +146,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     UpdateClipAndShadow(onClipTerrain);
     // One species is cut off at ground level in one animation, and stirs the surface unless well above it.
     if (GetNoInKind() == SPECIES_NO_GYARADOS_F) {
-        if (mAnimation == 12) {
+        if (mAnimation == POKEMON_ANIM_HOVER) {
             s32 depth = -GetPosition()->y << 7 >> 16;
             mClipHeight = depth;
             mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
@@ -233,7 +233,7 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
                 scatters = 1;
                 break;
             default:
-                if (mKind != 1 && mHidden != 0) {
+                if (mKind != POKEMON_KIND_FOLLOWER && mHidden != 0) {
                     scatters = 1;
                 }
                 break;
@@ -262,7 +262,7 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
 void Pokemon::UpdateShadowAlpha() {
     if (mShadow.mHidden == 0) {
         s32 height = GetPosition()->y;
-        if (mMoveKind == 20) {
+        if (mMoveKind == POKEMON_MOVE_KIND_HOVER) {
             height = 0;
         } else if (mPokemonFlags & POKEMON_FLAG_REVEAL_FALL_ATTACK) {
             height = 0;
@@ -340,7 +340,7 @@ void Pokemon::UpdateHiddenGroundEffect() {
         mShadow.mHidden = 1;
     } else {
         mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
-        if (mMoveKind != 28) {
+        if (mMoveKind != POKEMON_MOVE_KIND_HIDDEN_NO_SHADOW) {
             mShadow.mHidden = 0;
         }
     }
@@ -385,17 +385,17 @@ void Pokemon::UpdateOrbitEffects() {
 
 void Pokemon::UpdateActionEffect(Vec3 *velocity) {
     if (mActionEffectTimer != 0) {
-        if (mMoveKind == 18) {
+        if (mMoveKind == POKEMON_MOVE_KIND_WEAVE_FLY) {
             UpdateAlphaFadeOutIn();
             return;
         }
         switch (GetIdleAction()) {
-            case 8:
+            case POKEMON_IDLE_ACTION_FADE:
                 if ((mUpdateFrames & 3) == 0) {
                     AdvanceFade();
                 }
                 break;
-            case 9:
+            case POKEMON_IDLE_ACTION_ACTION_EFFECT:
                 DecrementActionEffectTimer(this);
                 break;
         }

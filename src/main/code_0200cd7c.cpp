@@ -55,13 +55,13 @@ s32 PlayerPad::func_v4() {
 void Player::UpdateMoveInput() {
     s32 x;
     s32 y;
-    if (mRideKind == 4) {
+    if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
         SetCharacterTurnEnabled(this, FALSE);
     }
     if (mKind == 1) {
         s32 memberIndex = GetMemberIndex();
         if (memberIndex == 0) {
-            if (mRideKind == 4) {
+            if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
                 y = 0;
                 x = 0;
             } else {

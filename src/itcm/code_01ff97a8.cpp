@@ -124,7 +124,7 @@ void Player::DrawCharacter() {
     s32 drawAlpha = GetCharacterDrawAlpha(player);
     s32 useDepth = 1;
     s32 atFullHeight = 0;
-    if (player->mRideKind == 3) {
+    if (player->mRideKind == PLAYER_RIDE_KIND_LAPLACE) {
         useDepth = atFullHeight;
     }
     // Behind ramped terrain or sunk in depth, the sprite's lower part is cut off and the shadow hidden.
@@ -165,7 +165,7 @@ void Player::DrawCharacter() {
     // While the character is at the terrain's full height, a surface effect is kept running.
     if (atFullHeight != 0) {
         if (IsEffectAlive(&player->mSurfaceEffect) == FALSE) {
-            SpawnSurfaceEffect(&terrainEffect, player, i, player->mRideKind != 0);
+            SpawnSurfaceEffect(&terrainEffect, player, i, player->mRideKind != PLAYER_RIDE_KIND_NONE);
             player->mSurfaceEffect.mEmitter = terrainEffect.mEmitter;
             player->mSurfaceEffect.mSerial = terrainEffect.mSerial;
         }
@@ -174,7 +174,7 @@ void Player::DrawCharacter() {
             StopEffect(&player->mSurfaceEffect);
         }
     }
-    if (player->mRideKind != 0 && player->mRideAnimator.mBillboard != NULL) {
+    if (player->mRideKind != PLAYER_RIDE_KIND_NONE && player->mRideAnimator.mBillboard != NULL) {
         k = secondPos.y >> 9;
         clipHeightOrState = i - k;
         if (clipHeightOrState > 0) {

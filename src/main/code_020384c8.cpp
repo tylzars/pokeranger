@@ -37,7 +37,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             mHeading = GetFacingHeading(GetFacing());
             mTurnOnly = FALSE;
             if (mState != POKEMON_STATE_MOVE_TO_POINT) {
-                if (mKind == 1) {
+                if (mKind == POKEMON_KIND_FOLLOWER) {
                     if (gModeMgr->IsDraggingOrHelping()) {
                         Map *view = mAccessMap;
                         if (IsBoxInMapView(view, GetPosition(), -32, -32)) {
@@ -46,7 +46,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                         }
                     }
                 }
-                if (mTargetSet == 0 && mKind != 1) {
+                if (mTargetSet == 0 && mKind != POKEMON_KIND_FOLLOWER) {
                     PickMoveTarget(this);
                 }
             }
@@ -60,11 +60,11 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             if (mTurnOnly != 0) {
                 mStep = 20;
             }
-            if (mMoveKind == 9) {
+            if (mMoveKind == POKEMON_MOVE_KIND_HIDE_WHILE_MOVING) {
                 if (mHidesWhileMoving != 0) {
                     if (mAnimData6 != 0) {
-                        if (GetAnimation() == 0) {
-                            SetAnimation(6);
+                        if (GetAnimation() == POKEMON_ANIM_STAND) {
+                            SetAnimation(POKEMON_ANIM_STAND_WALK);
                             mStep = 1;
                         }
                     }
@@ -73,18 +73,18 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     PlayWazaSound(gWazaSound, 0x205c);
                 }
             } else if (mFlying != 0) {
-                if (mAnimData15 != 0 && GetAnimation() != 13) {
-                    SetAnimation(15);
+                if (mAnimData15 != 0 && GetAnimation() != POKEMON_ANIM_FLY) {
+                    SetAnimation(POKEMON_ANIM_STAND_FLY);
                     mStep = 1;
                 } else {
-                    SetAnimation(13);
+                    SetAnimation(POKEMON_ANIM_FLY);
                 }
             } else {
-                if (mAnimData6 != 0 && GetAnimation() != 1) {
-                    SetAnimation(6);
+                if (mAnimData6 != 0 && GetAnimation() != POKEMON_ANIM_WALK) {
+                    SetAnimation(POKEMON_ANIM_STAND_WALK);
                     mStep = 1;
                 } else {
-                    SetAnimation(1);
+                    SetAnimation(POKEMON_ANIM_WALK);
                 }
             }
             ResetMoveState();
@@ -94,12 +94,12 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 TurnTowardTarget();
             }
             if (mAnim.IsAnimEnding(mData)) {
-                if (GetAnimation() == 15) {
-                    SetAnimation(13);
-                } else if (GetAnimation() == 10) {
-                    SetAnimation(5);
-                } else if (GetAnimation() != 5) {
-                    SetAnimation(1);
+                if (GetAnimation() == POKEMON_ANIM_STAND_FLY) {
+                    SetAnimation(POKEMON_ANIM_FLY);
+                } else if (GetAnimation() == POKEMON_ANIM_STAND_ABILITY) {
+                    SetAnimation(POKEMON_ANIM_ABILITY);
+                } else if (GetAnimation() != POKEMON_ANIM_ABILITY) {
+                    SetAnimation(POKEMON_ANIM_WALK);
                 }
                 if (mHidesWhileMoving != 0) {
                     mHidden = TRUE;
@@ -128,7 +128,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             }
             break;
         case 10:
-            if (mKind == 0 && mFlying == 0) {
+            if (mKind == POKEMON_KIND_FIELD && mFlying == 0) {
 
                 int heading;
                 int angle;
@@ -165,7 +165,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             }
             mStep = 11;
         case 11:
-            if (mKind == 1) {
+            if (mKind == POKEMON_KIND_FOLLOWER) {
                 s32 x = mFollowPoint.x;
                 s32 y = mFollowPoint.y;
                 s32 z = mFollowPoint.z;
@@ -185,7 +185,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 if (nextState == 0) {
                     break;
                 }
-                if (mKind == 0 || mKind == 2) {
+                if (mKind == POKEMON_KIND_FIELD || mKind == POKEMON_KIND_CAPTURE) {
                     StopActionEffect(this);
                 }
                 switch (mState) {
@@ -236,7 +236,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
         }
     }
     if (mFlying == 0) {
-        if (mMoveKind != 6 && mMoveKind != 7 && mMoveKind != 8) {
+        if (mMoveKind != 6 && mMoveKind != 7 && mMoveKind != POKEMON_MOVE_KIND_HIGH_JUMP) {
             ApplyFall(move);
         }
     }

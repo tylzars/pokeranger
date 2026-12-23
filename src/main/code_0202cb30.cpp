@@ -345,7 +345,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     }
     self->mKind = spawn->mKind;
     species = spawn->mSpecies;
-    if (self->mKind == 2) {
+    if (self->mKind == POKEMON_KIND_CAPTURE) {
         switch (species) {
             case 0x57:
                 species = SPECIES_GYARADOS_D;
@@ -361,7 +361,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     }
     Vec3 position = spawn->mPosition;
     if (self->mFlying == 0) {
-        if (self->mKind == 2) {
+        if (self->mKind == POKEMON_KIND_CAPTURE) {
             if (gModeMgr->IsTrialRequested(0) == FALSE) {
                 position.y = 0;
             }
@@ -388,12 +388,12 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
         LayOutStartTrail(self->mSegmentChain, &position);
     }
     switch (self->mKind) {
-        case 0:
+        case POKEMON_KIND_FIELD:
             self->mKindBits = 32;
             self->mTargetMask = 0;
             self->mHitKind = 1;
             break;
-        case 2:
+        case POKEMON_KIND_CAPTURE:
             self->mKindBits = 16;
             self->mTargetMask = 0;
             // The time limit is given in seconds and gets ten seconds more.
@@ -403,11 +403,11 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
             }
             self->mCapturable = 1;
             break;
-        case 1:
+        case POKEMON_KIND_FOLLOWER:
             self->mKindBits = 64;
             self->mTargetMask = 0;
             break;
-        case 3:
+        case POKEMON_KIND_ASSIST:
             self->mKindBits = 64;
             self->mTargetMask = 0;
             break;
@@ -418,16 +418,16 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mVelocityMin = 204;
     self->mTurnPerFrame = 0x860;
     self->SetHeading(spawn->mHeading);
-    SetCharacterObjDesc(self, 0);
+    SetCharacterObjDesc(self, POKEMON_ANIM_STAND);
     SetTouchListed(*self, TRUE);
     self->mTouchPriority = 4;
     TPTarget &base = *self;
     base.func_v2(self);
     self->SetTouchable(TRUE);
     switch (self->mKind) {
-        case 1:
-        case 2:
-        case 3:
+        case POKEMON_KIND_FOLLOWER:
+        case POKEMON_KIND_CAPTURE:
+        case POKEMON_KIND_ASSIST:
             self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT0_DISABLED;
             self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
             break;
@@ -436,7 +436,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
             self->mCharacterFlags &= ~CHARACTER_FLAG_MAP_TINT3_DISABLED;
             break;
     }
-    if (self->mKind != 1) {
+    if (self->mKind != POKEMON_KIND_FOLLOWER) {
         self->mPokemonFlags = spawn->mPokemonFlags;
     }
     for (i = 0; i < 2; i++) {
@@ -472,7 +472,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
             }
             break;
         case SPECIES_ENTEI_ORBIT:
-            if (self->mKind == 2) {
+            if (self->mKind == POKEMON_KIND_CAPTURE) {
                 self->mOrbitEffectCount = 10;
             }
             break;
@@ -521,7 +521,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     pokemon->mBodyRadius = pokemon->mRecord->mBodyRadius << 9;
     pokemon->mBaseFallAccel = pokemon->ComputeFallAccel(pokemon->mRecord->mFallAccelFactor);
     pokemon->mCaptureCountNeeded = pokemon->mRecord->mCaptureCountNeeded;
-    if (pokemon->mKind == 2) {
+    if (pokemon->mKind == POKEMON_KIND_CAPTURE) {
         pokemon->mAfterimageSpacing = pokemon->mRecord->mDrawParams->mAfterimageSpacing;
     }
     u8 size = pokemon->mRecord->mSize;
@@ -531,35 +531,35 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     pokemon->mFlying = pokemon->mHidesWhileMoving = pokemon->mCanHide = 0;
     pokemon->mHidden = 0;
     switch (pokemon->mMoveKind) {
-        case 2:
-        case 14:
+        case POKEMON_MOVE_KIND_STEADY_HEIGHT:
+        case POKEMON_MOVE_KIND_SWERVE:
         case 15:
-        case 16:
+        case POKEMON_MOVE_KIND_RISE_AND_FALL:
         case 17:
-        case 18:
+        case POKEMON_MOVE_KIND_WEAVE_FLY:
         case 19:
-        case 20:
-        case 21:
-        case 22:
-        case 23:
-        case 24:
-        case 37:
+        case POKEMON_MOVE_KIND_HOVER:
+        case POKEMON_MOVE_KIND_GLIDE:
+        case POKEMON_MOVE_KIND_SLOPE:
+        case POKEMON_MOVE_KIND_ZIGZAG_FLY:
+        case POKEMON_MOVE_KIND_GLIDE_RANDOM_HEIGHT:
+        case POKEMON_MOVE_KIND_RANDOM_BOB:
             pokemon->mFlying = 1;
             break;
-        case 9:
-            if (pokemon->mKind != 1) {
+        case POKEMON_MOVE_KIND_HIDE_WHILE_MOVING:
+            if (pokemon->mKind != POKEMON_KIND_FOLLOWER) {
                 pokemon->mHidesWhileMoving = 1;
             }
             break;
         case 27:
-        case 28:
+        case POKEMON_MOVE_KIND_HIDDEN_NO_SHADOW:
         case 29:
-        case 30:
-            if (pokemon->mKind == 0 || pokemon->mKind == 2) {
+        case POKEMON_MOVE_KIND_LEAP_OUT:
+            if (pokemon->mKind == POKEMON_KIND_FIELD || pokemon->mKind == POKEMON_KIND_CAPTURE) {
                 pokemon->mHidden = 1;
             }
             pokemon->mCanHide = 1;
-            if (pokemon->mKind == 2) {
+            if (pokemon->mKind == POKEMON_KIND_CAPTURE) {
                 pokemon->SetCollisionEnabled(FALSE);
             }
             break;
@@ -575,7 +575,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             pokemon->mSegmentChain->mFlags &= ~SEGMENT_CHAIN_ENABLED;
         }
         for (i = 0; i < ((const SegmentChain *) pokemon->mSegmentChain)->mData->mSegmentCount; i++) {
-            if (pokemon->mMoveKind == 30) {
+            if (pokemon->mMoveKind == POKEMON_MOVE_KIND_LEAP_OUT) {
                 SegmentChain *chain = pokemon->mSegmentChain;
                 if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
                     chain->mSegments[i].mBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
@@ -591,7 +591,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     SetCharacterObjDesc(pokemon, pokemon->mAnimation);
     Billboard &base = *pokemon;
     ResetBillboardAnim(&base);
-    pokemon->mFacing = 0;
+    pokemon->mFacing = POKEMON_FACING_DOWN_LEFT;
     pokemon->FaceHeading();
 }
 

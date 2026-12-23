@@ -4,34 +4,34 @@
 #pragma thumb on
 
 u32 Pokemon::GetSightAction() {
-    if (mKind == 0) {
+    if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mSightAction;
     }
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mSightAction;
     }
     return 0;
 }
 
 int Pokemon::GetSightActionTime() {
-    if (mKind == 0) {
+    if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mSightActionTime;
     }
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mSightActionTime;
     }
     return 0;
 }
 
 int Pokemon::GetCaptureAction() {
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mCaptureAction;
     }
     return 0;
 }
 
 u32 Pokemon::GetCaptureActionTime() {
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mCaptureActionTime;
     }
     return 0;

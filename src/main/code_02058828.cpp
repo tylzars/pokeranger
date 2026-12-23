@@ -415,7 +415,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         PlayerMemberRecord params;
         u16 zeroes[6];
         params.mPlayerKind = 2;
-        params.mRideKind = 0;
+        params.mRideKind = PLAYER_RIDE_KIND_NONE;
         __clear(zeroes, 12);
         params.mStatusValues.mValues[0] = zeroes[0];
         params.mStatusValues.mValues[1] = zeroes[1];
@@ -435,7 +435,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
     } else if (saved->mMapState.mCharacters[entryIndex].mKind == 3) {
         PokemonSpawnParams params;
         params.mSpecies = saved->mMapState.mCharacters[entryIndex].mCharacterId;
-        params.mKind = 0;
+        params.mKind = POKEMON_KIND_FIELD;
         params.mPokemonFlags = 0;
         params.mPosition = saved->mMapState.mCharacters[entryIndex].mPosition;
         params.mHeading = saved->mMapState.mCharacters[entryIndex].mHeading;
@@ -450,7 +450,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
     } else if (saved->mMapState.mCharacters[entryIndex].mKind == 4) {
         PokemonSpawnParams params;
         params.mSpecies = saved->mMapState.mCharacters[entryIndex].mCharacterId;
-        params.mKind = 1;
+        params.mKind = POKEMON_KIND_FOLLOWER;
         params.mPokemonFlags = 0;
         params.mPosition = saved->mMapState.mCharacters[entryIndex].mPosition;
         params.mHeading = saved->mMapState.mCharacters[entryIndex].mHeading;

@@ -18,7 +18,7 @@ void Pokemon::ResetGrowth() {
 BOOL Pokemon::IsBlockedPosition(Vec3 *position) {
     s32 flags = GetProbeNonFlowCollisionAt(*this, position);
     s32 mask = 6;
-    if (mKind == 0 || mKind == 2) {
+    if (mKind == POKEMON_KIND_FIELD || mKind == POKEMON_KIND_CAPTURE) {
         mask |= 0x20000000;
     }
     if ((flags & mask) != 0) {
@@ -37,10 +37,10 @@ BOOL Pokemon::IsNoRestPosition(Vec3 *position) {
 // TRUE for movers that vanish rather than moving off.
 BOOL Pokemon::DoesVanish() {
     switch (mMoveKind) {
-        case 26:
-        case 28:
+        case POKEMON_MOVE_KIND_ABILITY_ANIM:
+        case POKEMON_MOVE_KIND_HIDDEN_NO_SHADOW:
         case 29:
-        case 30:
+        case POKEMON_MOVE_KIND_LEAP_OUT:
         case 38:
             return TRUE;
     }

@@ -51,6 +51,17 @@ struct YakumonoDrawDesc {
     /* 1e */ u8 mUsesLargePalette;
 };
 
+// mReactionValue values
+#define YAKUMONO_REACTION_VALUE_ON_SPOT 1
+#define YAKUMONO_REACTION_VALUE_LEFT 2
+#define YAKUMONO_REACTION_VALUE_RIGHT 3
+#define YAKUMONO_REACTION_VALUE_ABOVE 4
+#define YAKUMONO_REACTION_VALUE_BELOW 5
+#define YAKUMONO_REACTION_VALUE_UPPER_LEFT 6
+#define YAKUMONO_REACTION_VALUE_UPPER_RIGHT 7
+#define YAKUMONO_REACTION_VALUE_LOWER_LEFT 8
+#define YAKUMONO_REACTION_VALUE_LOWER_RIGHT 9
+#define YAKUMONO_REACTION_VALUE_NEARER_SIDE 10
 struct YakumonoReaction {
     /* 00 */ s32 mNoReactionMessageId;
     /* 04 */ s32 mReactionMessageId;

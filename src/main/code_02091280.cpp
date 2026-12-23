@@ -121,34 +121,34 @@ s32 Yakumono::GetReactionValue(s32 listId) {
     if (MapAccess::mAccessMap != NULL) {
         switch (GetSpawnReactionOverride(MapAccess::mAccessMap->mSpawnMgr, mSpawnId)) {
             case 0:
-                return 4;
+                return YAKUMONO_REACTION_VALUE_ABOVE;
             case 1:
-                return 7;
+                return YAKUMONO_REACTION_VALUE_UPPER_RIGHT;
             case 2:
-                return 3;
+                return YAKUMONO_REACTION_VALUE_RIGHT;
             case 3:
-                return 9;
+                return YAKUMONO_REACTION_VALUE_LOWER_RIGHT;
             case 4:
-                return 5;
+                return YAKUMONO_REACTION_VALUE_BELOW;
             case 5:
-                return 8;
+                return YAKUMONO_REACTION_VALUE_LOWER_LEFT;
             case 6:
-                return 2;
+                return YAKUMONO_REACTION_VALUE_LEFT;
             case 7:
-                return 6;
+                return YAKUMONO_REACTION_VALUE_UPPER_LEFT;
             case 8:
                 return 0;
             case 9:
-                return 1;
+                return YAKUMONO_REACTION_VALUE_ON_SPOT;
             case 10:
-                return 10;
+                return YAKUMONO_REACTION_VALUE_NEARER_SIDE;
         }
     }
     reaction = FindYakumonoEntryById(this, listId);
     if (reaction != NULL) {
         return reaction->mReactionValue;
     }
-    return 1;
+    return YAKUMONO_REACTION_VALUE_ON_SPOT;
 }
 
 Vec3 GetYakumonoReactionOffset(Yakumono *yakumono) {

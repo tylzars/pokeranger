@@ -29,7 +29,8 @@ Pokemon *Pokemon::StateFindNearestFollower() {
     Pokemon *nearest = NULL;
     int nearestDist = 0x7fffffff;
     for (object = mList->mFirst; object != NULL; object = object->mNext) {
-        if (object != this && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && object->mKind == 1) {
+        if (object != this && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) &&
+            object->mKind == POKEMON_KIND_FOLLOWER) {
             PokemonDataTable *speciesTable = gPokemonDataTable;
             if (speciesTable->IsExcludedSpecies(object->GetCharacterId()) == FALSE) {
                 Vec3 *pos = GetPosition();
@@ -59,16 +60,16 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
             mPokemonFlags |= POKEMON_FLAG_CAPTURE_BLOCKED;
             SpawnFacingRecordEffect();
             if (mAnimData10) {
-                SetAnimation(10);
+                SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 mStep = 1;
             } else {
-                SetAnimation(5);
+                SetAnimation(POKEMON_ANIM_ABILITY);
                 mStep = 2;
             }
             break;
         case 1:
             if (mAnim.IsAnimEnding(mData)) {
-                SetAnimation(5);
+                SetAnimation(POKEMON_ANIM_ABILITY);
                 mStep = 2;
             }
             break;
@@ -79,7 +80,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
         case 3:
             if (mStateTimer == 0) {
                 if (mAnimData11) {
-                    SetAnimation(11);
+                    SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 4;
                 } else {
                     mStep = 10;
@@ -119,7 +120,7 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
                 return;
             }
             mGrown = 1;
-            SetAnimation(3);
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             mStateValue = GetNextGrowSize(x);
             mStep = 1;
             break;
@@ -213,7 +214,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
             Vec3 position;
             Vec3 direction;
             int effectId;
-            SetAnimation(3);
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             PlaySpeciesStreamSound();
             SpawnOverheadEffect();
             effectId = GetIdleActionValue();
@@ -225,7 +226,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
                 offset.x = 0;
                 SpawnKindFlagOffsetEffect(&effect, this, effectId, &position, &direction, &offset, 0xffff);
             }
-            if (mKind == 0) {
+            if (mKind == POKEMON_KIND_FIELD) {
                 Vec3 playerDirection;
                 Vec3 *selfPosition = GetPosition();
                 s32 deltaX = selfPosition->x - GetPlayerPosition()->x;
@@ -237,7 +238,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
                 mAttackDirection.y = playerDirection.y;
                 mAttackDirection.z = playerDirection.z;
                 mAttackStrength = 0x1000;
-            } else if (mKind == 2) {
+            } else if (mKind == POKEMON_KIND_CAPTURE) {
                 mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             }
             mHitKind = 2;
@@ -275,7 +276,7 @@ void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
 void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetAnimation(3);
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             PlaySpeciesStreamSound();
             SpawnOverheadEffect();
             mStateTimer = 180;
@@ -314,7 +315,7 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
 void Pokemon::UpdateStreamSoundState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetAnimation(5);
+            SetAnimation(POKEMON_ANIM_ABILITY);
             PlaySpeciesStreamSound();
             mStep = 1;
             break;
@@ -334,7 +335,7 @@ void Pokemon::UpdateAheadEffectState(Vec3 *velocity) {
         case 0: {
             Vec3 direction;
             EffectHandle effect;
-            SetAnimation(5);
+            SetAnimation(POKEMON_ANIM_ABILITY);
             PlaySpeciesStreamSound();
             SpawnOverheadEffect();
             direction = GetAngleVector(mHeading);
@@ -356,16 +357,16 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (mStandAttack1Desc) {
-                SetAnimation(8);
+                SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
                 mStep = 1;
             } else {
-                SetAnimation(3);
+                SetAnimation(POKEMON_ANIM_ATTACK1);
                 mStep = 2;
             }
             break;
         case 1:
             if (mAnim.IsAnimEnding(mData)) {
-                SetAnimation(3);
+                SetAnimation(POKEMON_ANIM_ATTACK1);
                 mStep = 2;
             }
             break;
@@ -393,7 +394,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                     break;
                 }
             }
-            if (mKind != 1) {
+            if (mKind != POKEMON_KIND_FOLLOWER) {
                 PolygonEffect *liveEffect = mPolygonEffect.mEffect;
                 if (!(liveEffect != NULL && mPolygonEffect.mId == liveEffect->mId && liveEffect->mPresent != 0)) {
                     liveEffect = NULL;
@@ -403,14 +404,14 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                 }
             }
             if (mAttack1StandDesc) {
-                SetAnimation(9);
+                SetAnimation(POKEMON_ANIM_ATTACK1_STAND);
                 mStep = 4;
             } else {
                 int noActionTime = GetNoActionTime();
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
                 }
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
@@ -421,7 +422,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
                 }
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
 // The flag that guards the spawn is always off, so it never runs.
             }
@@ -432,7 +433,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
 void Pokemon::UpdateSpawnState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetAnimation(5);
+            SetAnimation(POKEMON_ANIM_ABILITY);
             PlaySpeciesStreamSound();
             mStep = 1;
             break;
@@ -456,12 +457,12 @@ void Pokemon::UpdateSpawnState(Vec3 *velocity) {
 void Pokemon::UpdateBecomeYakumonoState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            if (GetFacing() == 0) {
-                SetAnimation(10);
+            if (GetFacing() == POKEMON_FACING_DOWN_LEFT) {
+                SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 PlaySpeciesStreamSound();
                 mStep = 1;
             } else {
-                TurnTowardHeading(GetFacingHeading(0));
+                TurnTowardHeading(GetFacingHeading(POKEMON_FACING_DOWN_LEFT));
                 SetMoveAnimation();
             }
             break;
@@ -484,7 +485,7 @@ void Pokemon::UpdateState42(Vec3 *velocity) {
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }
-        SetAnimation(0);
+        SetAnimation(POKEMON_ANIM_STAND);
         SetState(POKEMON_STATE_DECIDE);
     }
 }
@@ -523,7 +524,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             mTarget.z = followerPosition->z;
             if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
                 mOtherObject.GetPokemon()->StartFollowerJumpSpin(this);
-                SetAnimation(3);
+                SetAnimation(POKEMON_ANIM_ATTACK1);
                 PlaySpeciesStreamSound();
                 mStateTimer = 300;
                 mStep = 2;

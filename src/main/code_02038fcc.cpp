@@ -20,9 +20,9 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
     if (DecrementRetargetTimer()) {
         if (mMoveStarting != 0) {
             mMoveStarting = nextState;
-            if (GetAnimation() != 13) {
+            if (GetAnimation() != POKEMON_ANIM_FLY) {
                 if (mAnimData15 != 0) {
-                    SetAnimation(15);
+                    SetAnimation(POKEMON_ANIM_STAND_FLY);
                 }
             }
             mTargetHeading = GetTargetHeading();
@@ -82,14 +82,14 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
             move->y = 0;
         }
     }
-    if (GetAnimation() == 15) {
+    if (GetAnimation() == POKEMON_ANIM_STAND_FLY) {
         if (mAnim.IsAnimEnding(mData)) {
-            SetAnimation(13);
+            SetAnimation(POKEMON_ANIM_FLY);
         }
     } else if (move->y > 0) {
-        SetAnimation(12);
+        SetAnimation(POKEMON_ANIM_HOVER);
     } else {
-        SetAnimation(13);
+        SetAnimation(POKEMON_ANIM_FLY);
     }
     if (distance < speed * 2) {
         move->z = 0;
@@ -117,11 +117,11 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
     if (DecrementRetargetTimer()) {
         if (mMoveStarting != 0) {
             mMoveStarting = FALSE;
-            if (GetAnimation() != 13) {
+            if (GetAnimation() != POKEMON_ANIM_FLY) {
                 if (mAnimData15 != 0) {
-                    SetAnimation(15);
+                    SetAnimation(POKEMON_ANIM_STAND_FLY);
                 } else {
-                    SetAnimation(13);
+                    SetAnimation(POKEMON_ANIM_FLY);
                 }
             }
             mTargetHeading = GetTargetHeading();
@@ -136,9 +136,9 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         }
         mRetargetTimer = 60;
     }
-    if (GetAnimation() == 15) {
+    if (GetAnimation() == POKEMON_ANIM_STAND_FLY) {
         if (mAnim.IsAnimEnding(mData)) {
-            SetAnimation(13);
+            SetAnimation(POKEMON_ANIM_FLY);
         }
     }
     if (mTargetHeight > 0) {
@@ -182,11 +182,11 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
     s32 frames;
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
-        if (GetAnimation() != 13) {
+        if (GetAnimation() != POKEMON_ANIM_FLY) {
             if (mAnimData15 != 0) {
-                SetAnimation(15);
+                SetAnimation(POKEMON_ANIM_STAND_FLY);
             } else {
-                SetAnimation(13);
+                SetAnimation(POKEMON_ANIM_FLY);
             }
         }
         mTargetHeading = GetTargetHeading();
@@ -203,9 +203,9 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
                 break;
         }
     }
-    if (GetAnimation() == 15) {
+    if (GetAnimation() == POKEMON_ANIM_STAND_FLY) {
         if (mAnim.IsAnimEnding(mData)) {
-            SetAnimation(13);
+            SetAnimation(POKEMON_ANIM_FLY);
         }
     }
     frames = distance / speed;
@@ -263,11 +263,11 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             mBobAngle = 0;
             mMoveValues[0] = 0;
         }
-        if (mState != POKEMON_STATE_RUN_PAST && GetAnimation() != 13) {
+        if (mState != POKEMON_STATE_RUN_PAST && GetAnimation() != POKEMON_ANIM_FLY) {
             if (mAnimData15 != 0) {
-                SetAnimation(15);
+                SetAnimation(POKEMON_ANIM_STAND_FLY);
             } else {
-                SetAnimation(13);
+                SetAnimation(POKEMON_ANIM_FLY);
             }
         }
         mTargetHeading = GetTargetHeading();
@@ -279,15 +279,15 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         }
         mVelocityY = (mTargetHeight - GetPosition()->y) / value;
     }
-    if (GetAnimation() == 15) {
+    if (GetAnimation() == POKEMON_ANIM_STAND_FLY) {
         if (mAnim.IsAnimEnding(mData)) {
-            SetAnimation(13);
+            SetAnimation(POKEMON_ANIM_FLY);
         }
     }
     bobOffset = NextBobOffset(speed);
     // Two move kinds swerve from side to side.
     switch (mMoveKind) {
-        case 23:
+        case POKEMON_MOVE_KIND_ZIGZAG_FLY:
             value = (mMoveValues[0] & 32) ? RADIANS_EIGHTH_TURN : -RADIANS_EIGHTH_TURN;
             mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
@@ -295,7 +295,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             sine = LookupSin(value);
             AddHeadingStep(move, speed, heading + sine);
             break;
-        case 18:
+        case POKEMON_MOVE_KIND_WEAVE_FLY:
             value = FROM_FIXED12(SIN_OF_ANGLE((mMoveValues[0] << 10) & 0xffff) * RADIANS_EIGHTH_TURN);
             mMoveValues[0]++;
             move->y = mVelocityY + bobOffset;
@@ -304,12 +304,12 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             AddHeadingStep(move, speed, heading + sine);
             break;
         case 15:
-        case 16:
+        case POKEMON_MOVE_KIND_RISE_AND_FALL:
         case 17:
         case 19:
-        case 20:
-        case 21:
-        case 37:
+        case POKEMON_MOVE_KIND_HOVER:
+        case POKEMON_MOVE_KIND_GLIDE:
+        case POKEMON_MOVE_KIND_RANDOM_BOB:
         default:
             move->y = mVelocityY + bobOffset;
             AddHeadingStep(move, speed, mHeading);
@@ -327,7 +327,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         }
     }
     if (distance < speed * 2 || mHitWall != 0) {
-        if (mKind == 3) {
+        if (mKind == POKEMON_KIND_ASSIST) {
             nextState = 99;
         } else if (GetMaxRestTime() > 0) {
             nextState = POKEMON_STATE_AIR_REST;

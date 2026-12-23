@@ -25,17 +25,17 @@ int Pokemon::GetUnreactingRestState() {
     switch (mMoveKind) {
         case 15:
         case 17:
-        case 18:
+        case POKEMON_MOVE_KIND_WEAVE_FLY:
         case 19:
-        case 20:
-        case 23:
-        case 24:
-        case 0x25:
+        case POKEMON_MOVE_KIND_HOVER:
+        case POKEMON_MOVE_KIND_ZIGZAG_FLY:
+        case POKEMON_MOVE_KIND_GLIDE_RANDOM_HEIGHT:
+        case POKEMON_MOVE_KIND_RANDOM_BOB:
             return POKEMON_STATE_UNREACTING_AIR_REST;
-        case 2:
-        case 16:
-        case 21:
-        case 22:
+        case POKEMON_MOVE_KIND_STEADY_HEIGHT:
+        case POKEMON_MOVE_KIND_RISE_AND_FALL:
+        case POKEMON_MOVE_KIND_GLIDE:
+        case POKEMON_MOVE_KIND_SLOPE:
             if (GetPosition()->y > 0) {
                 return POKEMON_STATE_UNREACTING_AIR_REST;
             }
@@ -53,7 +53,7 @@ int Pokemon::GetRecordEffectState() {
     }
     switch (mMoveKind) {
         case 0x1b:
-        case 0x1c:
+        case POKEMON_MOVE_KIND_HIDDEN_NO_SHADOW:
             if (mHidden != 0) {
                 return 0;
             }
@@ -88,7 +88,7 @@ int Pokemon::StartRunToViewEdge() {
     s32 angle;
     s32 distance;
     s32 side;
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         // In a capture, where the line is seen narrows down which edge can be picked.
         if (FindLineEndInSight(this, &seenPos, &angle, &distance) != FALSE) {
             side = GetPokemonHeadingQuadrant(angle);
@@ -165,7 +165,8 @@ Pokemon *Pokemon::FindNearestFollower() {
     s32 bestDistance = 0x7fffffff;
     Pokemon *other = mList->mFirst;
     while (other != NULL) {
-        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 1) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+            other->mKind == POKEMON_KIND_FOLLOWER) {
             PokemonDataTable *table = gPokemonDataTable;
             if (table->IsExcludedSpecies(other->GetCharacterId()) == FALSE) {
                 Vec3 *positionForX = GetPosition();

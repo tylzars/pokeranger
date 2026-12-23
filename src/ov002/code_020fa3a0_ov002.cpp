@@ -2381,13 +2381,13 @@ void StartPartyRide(s32 playerIndex, Character *character) {
     party = &gGameData->mParties[playerIndex];
     species = character->GetCharacterId();
     if (species == SPECIES_DODO) {
-        rideKind = 1;
+        rideKind = PLAYER_RIDE_KIND_DODO;
     } else if (species == SPECIES_DODORIO) {
-        rideKind = 2;
+        rideKind = PLAYER_RIDE_KIND_DODORIO;
     } else if (species == SPECIES_LAPLACE) {
-        rideKind = 3;
+        rideKind = PLAYER_RIDE_KIND_LAPLACE;
     } else {
-        rideKind = 0;
+        rideKind = PLAYER_RIDE_KIND_NONE;
     }
     SetPartyRideKind(party, rideKind);
     riddenIndex = FindMemberIndex(&gGameData->mParties[playerIndex], character);
@@ -2410,15 +2410,15 @@ Pokemon *FindRidePokemon(Map *map) {
     while (pokemon != NULL) {
         s32 species = pokemon->GetCharacterId();
         if (species == SPECIES_DODO) {
-            rideKind = 1;
+            rideKind = PLAYER_RIDE_KIND_DODO;
         } else if (species == SPECIES_DODORIO) {
-            rideKind = 2;
+            rideKind = PLAYER_RIDE_KIND_DODORIO;
         } else if (species == SPECIES_LAPLACE) {
-            rideKind = 3;
+            rideKind = PLAYER_RIDE_KIND_LAPLACE;
         } else {
-            rideKind = 0;
+            rideKind = PLAYER_RIDE_KIND_NONE;
         }
-        if (rideKind != 0 && pokemon->mKind == 0) {
+        if (rideKind != PLAYER_RIDE_KIND_NONE && pokemon->mKind == POKEMON_KIND_FIELD) {
             return pokemon;
         }
         pokemon = pokemon->mNext;
@@ -2647,7 +2647,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
             }
         } else {
             usesArrivalRecord = 0;
-            if (GetPartyRideKind(&gGameData->mParties[playerIndex]) == 3) {
+            if (GetPartyRideKind(&gGameData->mParties[playerIndex]) == PLAYER_RIDE_KIND_LAPLACE) {
                 if (IsPartyRideKeptMap(map->mParams) == FALSE) {
                     usesArrivalRecord = 1;
                     StopPartyRide(playerIndex, position, 1, 1);
@@ -4515,7 +4515,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mModeField->CloseLocalMenu(fieldPlayer->mPlayerIndex);
                 {
                     Player *character = GetPlayerCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
-                    if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) != 0) {
+                    if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) !=
+                        PLAYER_RIDE_KIND_NONE) {
                         Vec3 *position = character->GetPosition();
                         StopPartyRide(fieldPlayer->mPlayerIndex, *position, 1, 0);
                     }
@@ -4621,7 +4622,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         runsFollowers = 1;
                     } else if (fieldPlayer->mMapExitKind == 105 || fieldPlayer->mExitKind == 105) {
                         if (fieldPlayer->mNextMapId == GetFieldMapId(fieldPlayer->mMap)) {
-                            if (GetPartyRideKind(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) != 3) {
+                            if (GetPartyRideKind(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) !=
+                                PLAYER_RIDE_KIND_LAPLACE) {
                                 StartPartyRide(fieldPlayer->mPlayerIndex, FindRidePokemon(fieldPlayer->mMap));
                             } else {
                                 StopPartyRide(fieldPlayer->mPlayerIndex,
@@ -4633,7 +4635,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             }
                             fieldPlayer->mStep = 0;
                             staysOnMap = 1;
-                        } else if (GetPartyRideKind(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) != 3) {
+                        } else if (GetPartyRideKind(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) !=
+                                   PLAYER_RIDE_KIND_LAPLACE) {
                             runsFollowers = 1;
                         }
                     } else if (fieldPlayer->mMapExitKind == 100) {
@@ -5264,8 +5267,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 {
                     Player *character = GetPlayerCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
                     if (character != NULL) {
-                        if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) != 0 &&
-                            GetPartyRideKind(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) != 3) {
+                        if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) !=
+                                PLAYER_RIDE_KIND_NONE &&
+                            GetPartyRideKind(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) !=
+                                PLAYER_RIDE_KIND_LAPLACE) {
                             Vec3 *position = character->GetPosition();
                             StopPartyRide(fieldPlayer->mPlayerIndex, *position, 0, 0);
                         }
@@ -5669,7 +5674,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (character != NULL && character->IsBusy() != FALSE) {
                 break;
             }
-            if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) == 0 &&
+            if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) ==
+                    PLAYER_RIDE_KIND_NONE &&
                 fieldPlayer->mFollowersRecalled != 0) {
                 ReturnRecalledFollowers(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
                 fieldPlayer->mFollowersRecalled = 0;
@@ -6110,7 +6116,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         case FIELD_PLAYER_STATE_SOLO_CARRY: {
             Player *character = GetPlayerCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
             Character *soloMember;
-            if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) != 0) {
+            if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), fieldPlayer->mPlayerIndex)) !=
+                PLAYER_RIDE_KIND_NONE) {
                 Vec3 *position = character->GetPosition();
                 StopPartyRide(fieldPlayer->mPlayerIndex, *position, 1, 0);
             }
@@ -8246,7 +8253,7 @@ BOOL FieldPlayer::RequestMemberAsk(u32 memberIndex, BOOL enabled) {
         if (character != NULL && character->GetCharacterKind() == 4) {
             s32 actionKind = character->GetWazaKind();
             if (actionKind > 32 && actionKind < 36 && mState == FIELD_PLAYER_STATE_IDLE && IsHelpRunning() == FALSE &&
-                GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->mRideKind == 0) {
+                GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->mRideKind == PLAYER_RIDE_KIND_NONE) {
                 mMemberAskRequested = 1;
                 mAskedMemberIndex = memberIndex;
                 return TRUE;
@@ -8702,7 +8709,7 @@ BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnat
         }
         PokemonSpawnParams pokemonParams;
         pokemonParams.mSpecies = mCarriedPokemonId;
-        pokemonParams.mKind = 0;
+        pokemonParams.mKind = POKEMON_KIND_FIELD;
         pokemonParams.mPokemonFlags = 0;
         pokemonParams.mPosition.x = startPos.x;
         pokemonParams.mPosition.y = startPos.y;
@@ -10467,7 +10474,7 @@ void FieldPlayer::CreateTrial() {
         {
             Pokemon *object = wipeParams.mCaptureMap->GetPokemonList()->mFirst;
             while (object != NULL) {
-                if (object->mKind != 3) {
+                if (object->mKind != POKEMON_KIND_ASSIST) {
                     wipeParams.mSpeciesNo = object->GetNameNo();
                     break;
                 }

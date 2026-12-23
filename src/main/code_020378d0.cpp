@@ -48,27 +48,28 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             if (mRecord->mAttackParams->mEffectCountRange != 0) {
                 mStateCounter = mStateCounter + (s16) MapRandomBelow(mRecord->mAttackParams->mEffectCountRange + 1);
             }
-            if (GetAnimation() == 1 && mMoveKind == 9 && mHidesWhileMoving != 0) {
+            if (GetAnimation() == POKEMON_ANIM_WALK && mMoveKind == POKEMON_MOVE_KIND_HIDE_WHILE_MOVING &&
+                mHidesWhileMoving != 0) {
                 secondValue = 1;
             } else {
                 secondValue = 0;
             }
             if (mWalkStandDesc != 0 && secondValue != 0) {
-                SetAnimation(7);
+                SetAnimation(POKEMON_ANIM_WALK_STAND);
                 mStep = 1;
                 break;
             }
-            if (GetAnimation() != 8 && mStandAttack1Desc != 0) {
-                SetAnimation(8);
+            if (GetAnimation() != POKEMON_ANIM_STAND_ATTACK1 && mStandAttack1Desc != 0) {
+                SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
                 mStep = 1;
                 break;
             }
-            SetAnimation(3);
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
             if (mRecord->mAttackParams->mSoundMode >= 1) {
                 PlaySpeciesStreamSound();
             }
-            if (mKind == 0 && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
+            if (mKind == POKEMON_KIND_FIELD && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
                 mHitKind = 0;
             }
             mStep = 10;
@@ -78,30 +79,30 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 break;
             }
             switch (GetAnimation()) {
-                case 7:
+                case POKEMON_ANIM_WALK_STAND:
                     if (mStandAttack1Desc != 0) {
-                        SetAnimation(8);
+                        SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
                     } else {
-                        SetAnimation(3);
+                        SetAnimation(POKEMON_ANIM_ATTACK1);
                     }
                     break;
-                case 8:
-                    SetAnimation(3);
+                case POKEMON_ANIM_STAND_ATTACK1:
+                    SetAnimation(POKEMON_ANIM_ATTACK1);
                     break;
             }
-            if (GetAnimation() == 3) {
+            if (GetAnimation() == POKEMON_ANIM_ATTACK1) {
                 mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
                 if (mRecord->mAttackParams->mSoundMode >= 1) {
                     PlaySpeciesStreamSound();
                 }
-                if (mKind == 0 && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
+                if (mKind == POKEMON_KIND_FIELD && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
                     mHitKind = 0;
                 }
                 mStep = 10;
             }
             break;
         case 10:
-            if (GetAnimation() == 3 && mStateTimer == 0) {
+            if (GetAnimation() == POKEMON_ANIM_ATTACK1 && mStateTimer == 0) {
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), NULL, &spawnPos);
                 if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
                     IsCharacterHandleValid(&mApproachTarget) != FALSE) {
@@ -127,19 +128,19 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
         case 11:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 switch (GetAnimation()) {
-                    case 3:
+                    case POKEMON_ANIM_ATTACK1:
                         mStateCounter = mStateCounter - 1;
                         if (mStateCounter <= 0) {
                             if (mAttack1StandDesc != 0) {
-                                SetAnimation(9);
+                                SetAnimation(POKEMON_ANIM_ATTACK1_STAND);
                             } else {
-                                SetAnimation(0);
+                                SetAnimation(POKEMON_ANIM_STAND);
                             }
                             if (mState != POKEMON_STATE_KEPT_RECORD_EFFECT &&
                                 mState != POKEMON_STATE_WEIGHTED_SMOKE_EFFECT) {
                                 StopRecordEffect();
                             }
-                            if (mKind == 0) {
+                            if (mKind == POKEMON_KIND_FIELD) {
                                 mHitKind = 1;
                             }
                         } else {
@@ -154,10 +155,10 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                         }
                         break;
                     case 9:
-                        SetAnimation(0);
+                        SetAnimation(POKEMON_ANIM_STAND);
                         break;
                 }
-                if (GetAnimation() == 0) {
+                if (GetAnimation() == POKEMON_ANIM_STAND) {
                     if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
                         IsCharacterHandleValid(&mApproachTarget) != FALSE) {
                         value = GetWazaKind();
@@ -186,7 +187,8 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     }
                     SetState(POKEMON_STATE_DECIDE);
                 }
-            } else if (mKind == 2 && GetAnimation() == 3 && mRecord->mAttackParams->mEffectId == 4) {
+            } else if (mKind == POKEMON_KIND_CAPTURE && GetAnimation() == POKEMON_ANIM_ATTACK1 &&
+                       mRecord->mAttackParams->mEffectId == 4) {
                 const Vec3 &backward = GetAngleVector(WrapRadians(mEffectHeading + RADIANS_HALF_TURN));
                 Vec3 push;
                 Vec3 scaled;

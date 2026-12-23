@@ -23,18 +23,18 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
     int speed;
     int heading;
 
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         switch (GetWazaKind()) {
             case 17:
             case 18:
             case 23:
             case 30:
             case 48:
-                if (value == 1) {
-                    value = 0;
+                if (value == POKEMON_FACING_UP_LEFT) {
+                    value = POKEMON_FACING_DOWN_LEFT;
                 }
-                if (value == 2) {
-                    value = 3;
+                if (value == POKEMON_FACING_UP_RIGHT) {
+                    value = POKEMON_FACING_DOWN_RIGHT;
                 }
                 mHeading = GetFacingHeading(value);
                 FaceHeading();
@@ -43,15 +43,15 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
         }
     }
     if (mMoveKind == 36) {
-        if (value == 1) {
-            value = 0;
+        if (value == POKEMON_FACING_UP_LEFT) {
+            value = POKEMON_FACING_DOWN_LEFT;
         }
-        if (value == 2) {
-            value = 3;
+        if (value == POKEMON_FACING_UP_RIGHT) {
+            value = POKEMON_FACING_DOWN_RIGHT;
         }
     }
     heading = WrapRadians(GetFacingHeading(value));
-    if (value == 0 || value == 2) {
+    if (value == POKEMON_FACING_DOWN_LEFT || value == POKEMON_FACING_UP_RIGHT) {
         mEffectHeading = heading - 0x429;
     } else {
         mEffectHeading = heading + 0x429;
@@ -130,7 +130,7 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
             }
         }
     }
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         u32 hitFlags = 0;
         switch (GetWazaKind()) {
             case 17:
@@ -146,7 +146,8 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
         if (hitFlags != 0) {
             Pokemon *other = mList->mFirst;
             while (other != NULL) {
-                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 0) {
+                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) &&
+                    other->mKind == POKEMON_KIND_FIELD) {
                     if (other->IsInView() != FALSE) {
                         other->ApplyHit(hitFlags, 0);
                     }

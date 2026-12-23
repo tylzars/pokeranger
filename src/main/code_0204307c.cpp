@@ -153,7 +153,7 @@ void Pokemon::GetMemberFollowPosition(s32 player, s32 member, Vec3 *output) {
 void Pokemon::ApplyPokemonFlags(u32 flags) {
     Vec3 unused;
     SetVec(&unused, 0, 0, 0);
-    if ((flags & POKEMON_FLAG_HIDDEN_WAIT) != 0 && mKind == 0) {
+    if ((flags & POKEMON_FLAG_HIDDEN_WAIT) != 0 && mKind == POKEMON_KIND_FIELD) {
         if (mUsesSpawnHeading != 0) {
             SetHiddenWaitStateWithAngle(mSpawnHeading);
         } else {
@@ -167,7 +167,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
         ApplyCondition4();
     } else if ((flags & POKEMON_FLAG_CONDITION8) != 0) {
         ApplyCondition8();
-    } else if ((flags & 0x100) != 0 && mKind == 0) {
+    } else if ((flags & 0x100) != 0 && mKind == POKEMON_KIND_FIELD) {
         Vec3 *playerPosition = GetPlayerPosition();
         mTarget.x = playerPosition->x;
         mTarget.y = playerPosition->y;
@@ -230,11 +230,11 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
             break;
         default:
             switch (GetCaptureAction()) {
-                case 0x34:
+                case POKEMON_ACTION_GROW:
                     mGrowsByStretching = 0;
                     SetState(POKEMON_STATE_GROW);
                     break;
-                case 0x35:
+                case POKEMON_ACTION_STRETCH_GROW:
                     mGrowsByStretching = 1;
                     SetState(POKEMON_STATE_GROW);
                     break;
@@ -321,7 +321,7 @@ void Pokemon::ResetCaptureCount() {
         return;
     }
     mCaptureCount = 0;
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         map = gMapMgr->mCurrentMap;
         if (map != NULL && map->mCaptureLine != NULL) {
             RemoveLineCharacter(map->mCaptureLine, this);
@@ -579,7 +579,7 @@ void Pokemon::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {
 }
 
 int Pokemon::GetNearDistance() {
-    if (mKind == 0) {
+    if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mNearDistance << 9;
     }
     return 0;
@@ -587,21 +587,21 @@ int Pokemon::GetNearDistance() {
 
 int Pokemon::GetFarDistance() {
     s32 kind = mKind;
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mFarDistance << 9;
-    } else if (kind == 1) {
+    } else if (kind == POKEMON_KIND_FOLLOWER) {
         return mRecord->mFollowerParams->mFarDistance << 9;
-    } else if (kind == 2) {
+    } else if (kind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mFarDistance << 9;
     }
     return 0;
 }
 
 int Pokemon::GetSightAngle() {
-    if (mKind == 0) {
+    if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mSightDegrees * 0x47;
     }
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mSightDegrees * 0x47;
     }
     return 0;
@@ -634,8 +634,8 @@ void Pokemon::StopCaptureReaction(s32 damageKind) {
     if (timer < 240) {
         mNoActionTimer = 240;
     }
-    if (mMoveKind == 9) {
-        SetAnimation(0);
+    if (mMoveKind == POKEMON_MOVE_KIND_HIDE_WHILE_MOVING) {
+        SetAnimation(POKEMON_ANIM_STAND);
     }
 }
 
@@ -652,7 +652,7 @@ int Pokemon::GetExperienceReward() {
 }
 
 BOOL Pokemon::StartFollowerJumpSpin(Character *target) {
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         SetCharacterHandle(&mOtherObject, target);
         SetTouchable(FALSE);
         mClaimed = 1;
@@ -663,7 +663,7 @@ BOOL Pokemon::StartFollowerJumpSpin(Character *target) {
 }
 
 BOOL Pokemon::DismissFollower(s32 unused) {
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         RemovePartyCharacter(GetCharacterPartyIndex(), this);
         SetCollisionEnabled(FALSE);
         SetState(POKEMON_STATE_FADE_OUT);
@@ -673,13 +673,13 @@ BOOL Pokemon::DismissFollower(s32 unused) {
 }
 
 void Pokemon::ClearFollowerTarget() {
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         SetCharacterHandle(&mOtherObject, NULL);
     }
 }
 
 void Pokemon::FollowGroupLeader(Character *leader) {
-    if (mKind != 1) {
+    if (mKind != POKEMON_KIND_FOLLOWER) {
         mLeadsGroup = 0;
         SetCharacterHandle(&mOtherObject, leader);
         if (mState != POKEMON_STATE_FOLLOW_LEADER) {
@@ -690,9 +690,9 @@ void Pokemon::FollowGroupLeader(Character *leader) {
 
 void Pokemon::SetState42() {
     if (mAnimData11 != 0) {
-        SetFacing(0);
+        SetFacing(POKEMON_FACING_DOWN_LEFT);
         mHeading = GetFacingHeading(GetFacing());
-        SetAnimation(0xb);
+        SetAnimation(POKEMON_ANIM_ABILITY_STAND);
         PlaySpeciesStreamSound();
         SetState(0x2a);
     }
@@ -701,7 +701,7 @@ void Pokemon::SetState42() {
 void Pokemon::StartTurnToFocusState() {
     if (mState != POKEMON_STATE_TURN_TO_FOCUS) {
         if (mStandAttack1Desc != 0) {
-            SetAnimation(8);
+            SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
         }
         mLineHitReaction = 0;
         SetState(POKEMON_STATE_TURN_TO_FOCUS);
@@ -748,7 +748,8 @@ void Pokemon::StartFadeOut() {
 void Pokemon::RequestOtherKind2Leave() {
     Pokemon *other;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+            other->mKind == POKEMON_KIND_CAPTURE) {
             if (GetCharacterId() == SPECIES_BUUBAA_FLANK) {
                 SetPokemonSpecies(this, 0x51);
             }
@@ -760,7 +761,7 @@ void Pokemon::RequestOtherKind2Leave() {
 BOOL Pokemon::StartRiseAwayState(Character *target) {
     SetCharacterHandle(&mOtherObject, target);
     mHitKind = 0;
-    SetAnimation(5);
+    SetAnimation(POKEMON_ANIM_ABILITY);
     SetState(POKEMON_STATE_RISE_AWAY);
     return TRUE;
 }
@@ -771,9 +772,9 @@ BOOL Pokemon::TryStartPlayerLaunch(Character *target) {
         mTarget = GetMapRecordOrCenter(&mAccessMap, GetSpawnId());
         mHitKind = 0;
         if (mAnimData10 != 0) {
-            SetAnimation(10);
+            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
         } else {
-            SetAnimation(5);
+            SetAnimation(POKEMON_ANIM_ABILITY);
         }
         mFgmHandle[0].Play(SE_EAT03);
         mStep = 2;
@@ -817,7 +818,11 @@ void Pokemon::PrepareHiddenWaitState() {
     mPokemonFlags |= POKEMON_FLAG_HIDDEN_WAIT;
 }
 
-static s32 gIndexedAnimationIds[14] = {0, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+static s32 gIndexedAnimationIds[14] = {
+    POKEMON_ANIM_STAND,         POKEMON_ANIM_WALK,          POKEMON_ANIM_ATTACK1,       POKEMON_ANIM_ABILITY,
+    POKEMON_ANIM_STAND_WALK,    POKEMON_ANIM_WALK_STAND,    POKEMON_ANIM_STAND_ATTACK1, POKEMON_ANIM_ATTACK1_STAND,
+    POKEMON_ANIM_STAND_ABILITY, POKEMON_ANIM_ABILITY_STAND, POKEMON_ANIM_HOVER,         POKEMON_ANIM_FLY,
+    POKEMON_ANIM_FLY_STAND,     POKEMON_ANIM_STAND_FLY};
 
 void Pokemon::StartJumpAheadState(s32 angle) {
     s32 aheadX;
@@ -1012,7 +1017,7 @@ void Pokemon::SetAttackAnimHoldState() {
 
 void Pokemon::LeaveAttackAnimHoldState() {
     if (mState == POKEMON_STATE_ATTACK_ANIM_HOLD) {
-        SetAnimation(0);
+        SetAnimation(POKEMON_ANIM_STAND);
         SetState(POKEMON_STATE_DECIDE);
     }
 }
@@ -1073,7 +1078,8 @@ s32 Pokemon::GetBestPercentAgainstSelf() {
     best = 0;
     other = mList->mFirst;
     while (other != NULL) {
-        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+            other->mKind == POKEMON_KIND_CAPTURE) {
             percent = other->GetPercentAgainstKind(kind);
             if (percent > best) {
                 best = percent;
@@ -1151,7 +1157,7 @@ void Pokemon::ApplyCondition8() {
     if ((mPokemonFlags & POKEMON_FLAG_CONDITION8) == 0) {
         PlayWazaSound(gWazaSound, 0x202f);
     }
-    SetAnimation(0);
+    SetAnimation(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION8;
     SetCondition8Effect(this, 1);
     frames = (mRecord->mHitRates->mHitType2Rate * 240) / 100;
@@ -1163,7 +1169,7 @@ void Pokemon::ApplyCondition8() {
 
 void Pokemon::ApplyCondition4() {
     s32 frames;
-    SetAnimation(0);
+    SetAnimation(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION4;
     SetCondition4Effect(this, 1);
     frames = (mRecord->mHitRates->mCondition4TimeRate * 300) / 100;
@@ -1175,7 +1181,7 @@ void Pokemon::ApplyCondition4() {
 
 void Pokemon::ApplyCondition2() {
     s32 frames;
-    SetAnimation(0);
+    SetAnimation(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION2;
     frames = (mRecord->mHitRates->mCondition2TimeRate * 180) / 100;
     if (mConditionTimer < frames) {

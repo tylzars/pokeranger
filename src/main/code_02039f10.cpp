@@ -19,20 +19,20 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
-        SetAnimation(1);
+        SetAnimation(POKEMON_ANIM_WALK);
         mTargetHeading = GetTargetHeading();
         if (GetPosition()->y <= 0) {
             mVelocityY = GetJumpVelocity();
             // One kind of move now and then jumps twice as high.
-            if (mMoveKind == 8) {
-                if (mKind == 0 || mKind == 2) {
+            if (mMoveKind == POKEMON_MOVE_KIND_HIGH_JUMP) {
+                if (mKind == POKEMON_KIND_FIELD || mKind == POKEMON_KIND_CAPTURE) {
                     if (MapRandomBelow(100) < GetIdleActionChance()) {
                         mVelocityY <<= 1;
                     }
                 }
             }
         }
-    } else if (GetAnimation() == 1) {
+    } else if (GetAnimation() == POKEMON_ANIM_WALK) {
         mVelocityY += mBaseFallAccel;
         move->y = mVelocityY;
         AddHeadingStep(move, speed, mHeading);
@@ -40,7 +40,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
             mNearTarget = TRUE;
         }
         // A party Pokemon slows as it closes in, so it does not overshoot.
-        if (mKind == 1 && mNearTarget != 0) {
+        if (mKind == POKEMON_KIND_FOLLOWER && mNearTarget != 0) {
             if (distance > 0x1000) {
                 distance = 0x1000;
             }
@@ -51,7 +51,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
             move->y = -GetPosition()->y;
             mRetargetTimer = mRecord->mLandingRetargetTime;
             if (mRetargetTimer > 1) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
             } else {
                 mRetargetTimer = 1;
             }
@@ -77,7 +77,7 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
         mMoveValues[1] = mMoveValues[0] / 30;
         mTargetHeading = GetTargetHeading();
         if (mState == POKEMON_STATE_CHASE) {
-            SetAnimation(1);
+            SetAnimation(POKEMON_ANIM_WALK);
         }
     } else {
         if (distance < speed * 2) {
@@ -95,7 +95,7 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
             mMoveValues[0] = currentSpeed - mMoveValues[1];
         }
         AddHeadingStep(move, currentSpeed, mHeading);
-        if (mKind == 1 && mNearTarget != 0) {
+        if (mKind == POKEMON_KIND_FOLLOWER && mNearTarget != 0) {
             if (distance > 0x1000) {
                 distance = 0x1000;
             }
@@ -117,11 +117,11 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
     mVelocityY = 0x200;
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
-        if (mState != POKEMON_STATE_RUN_AHEAD && GetAnimation() != 13) {
+        if (mState != POKEMON_STATE_RUN_AHEAD && GetAnimation() != POKEMON_ANIM_FLY) {
             if (mAnimData15 != 0) {
-                SetAnimation(15);
+                SetAnimation(POKEMON_ANIM_STAND_FLY);
             } else {
-                SetAnimation(13);
+                SetAnimation(POKEMON_ANIM_FLY);
             }
         }
         mRetargetTimer = MapRandomBelow(60) + 30;
@@ -134,9 +134,9 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
             mTargetHeight = GetRandomHeight();
         }
     }
-    if (GetAnimation() == 15) {
+    if (GetAnimation() == POKEMON_ANIM_STAND_FLY) {
         if (mAnim.IsAnimEnding(mData)) {
-            SetAnimation(13);
+            SetAnimation(POKEMON_ANIM_FLY);
         }
     }
     AddHeadingStep(move, speed, mHeading);

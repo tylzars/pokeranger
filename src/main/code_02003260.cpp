@@ -378,7 +378,7 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
         }
         if (characterId != 0) {
             params.mPlayerKind = 2;
-            params.mRideKind = 0;
+            params.mRideKind = PLAYER_RIDE_KIND_NONE;
             __clear(zeroes, 12);
             params.mStatusValues.mValues[0] = zeroes[0];
             params.mStatusValues.mValues[1] = zeroes[1];

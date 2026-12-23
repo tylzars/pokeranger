@@ -60,16 +60,16 @@ BOOL Player::StartRide(Character *pokemon) {
     s32 rideKind;
     s32 pokemonId = pokemon->GetCharacterId();
     if (pokemonId == SPECIES_DODO) {
-        rideKind = 1;
+        rideKind = PLAYER_RIDE_KIND_DODO;
     } else if (pokemonId == SPECIES_DODORIO) {
-        rideKind = 2;
+        rideKind = PLAYER_RIDE_KIND_DODORIO;
     } else if (pokemonId == SPECIES_LAPLACE) {
-        rideKind = 3;
+        rideKind = PLAYER_RIDE_KIND_LAPLACE;
     } else {
-        rideKind = 0;
+        rideKind = PLAYER_RIDE_KIND_NONE;
     }
     SetCharacterHandle(&mRideHandle, pokemon);
-    if (rideKind != 3) {
+    if (rideKind != PLAYER_RIDE_KIND_LAPLACE) {
         Vec3 position = *GetPosition();
         position.z -= 0x200;
         SetRunControl(gCharacterMgr, pokemon, &position);
@@ -84,7 +84,7 @@ BOOL Player::StartRide(Character *pokemon) {
     } else {
         heading = -0x25b3;
     }
-    if (rideKind != 3) {
+    if (rideKind != PLAYER_RIDE_KIND_LAPLACE) {
         EnterRideWaitState();
     } else {
         EnterLaplaceJumpOnState();
@@ -109,14 +109,14 @@ Character *Player::PlaceRidePokemon() {
     } else {
         PokemonSpawnParams spawn;
         switch (mRideKind) {
-            case 1:
+            case PLAYER_RIDE_KIND_DODO:
                 spawn.mSpecies = SPECIES_DODO;
                 break;
-            case 2:
+            case PLAYER_RIDE_KIND_DODORIO:
                 spawn.mSpecies = SPECIES_DODORIO;
                 break;
         }
-        spawn.mKind = 0;
+        spawn.mKind = POKEMON_KIND_FIELD;
         spawn.mPokemonFlags = 0;
         spawn.mPosition = *GetPosition();
         spawn.mPosition.z += 0x200;
@@ -154,7 +154,7 @@ BOOL Player::StopRide(Vec3 *goal, BOOL isAnimated, s32 ridePokemonLeaves) {
         }
     }
     if (isAnimated) {
-        if (mRideKind == 3) {
+        if (mRideKind == PLAYER_RIDE_KIND_LAPLACE) {
             EnterLaplaceJumpOffState(goal);
         } else {
             EnterRideJumpOffState();
@@ -349,13 +349,13 @@ void Player::func_v2(CollCommon *other) {
             if (IsZeroVec(&push) == FALSE) {
                 ResizeVec(&push, knockbackSpeed);
                 push.y = (self->mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
-                if (self->mRideKind != 0) {
+                if (self->mRideKind != PLAYER_RIDE_KIND_NONE) {
                     self->EnterRideDamageState(&push, (self->mPlayerParams->mKnockbackGravity << 9) / 3600);
                 } else {
                     self->EnterDamageState(&push, (self->mPlayerParams->mKnockbackGravity << 9) / 3600);
                 }
             } else {
-                if (self->mRideKind != 0) {
+                if (self->mRideKind != PLAYER_RIDE_KIND_NONE) {
                     self->EnterRideDamageStateStill();
                 } else {
                     self->EnterDamageStateStill();

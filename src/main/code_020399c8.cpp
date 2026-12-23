@@ -31,7 +31,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
             } else {
                 u32 roll = MapRandomBelow(100);
                 if (roll < GetHeightChangeChance() || mTargetHeight == 0) {
-                    if (mMoveKind == 24) {
+                    if (mMoveKind == POKEMON_MOVE_KIND_GLIDE_RANDOM_HEIGHT) {
                         mTargetHeight = GetRandomHeight();
                     } else {
                         mTargetHeight = mTargetHeight > 0 ? 0 : GetRandomHeight();
@@ -40,11 +40,11 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
             }
             if (mState == POKEMON_STATE_MOVE_ATTACK) {
                 SetMoveAttackAnim();
-            } else if (GetAnimation() != 13) {
+            } else if (GetAnimation() != POKEMON_ANIM_FLY) {
                 if (mAnimData15) {
-                    SetAnimation(15);
+                    SetAnimation(POKEMON_ANIM_STAND_FLY);
                 } else {
-                    SetAnimation(13);
+                    SetAnimation(POKEMON_ANIM_FLY);
                 }
             }
         } else if (mReachedTargetHeading == 0) {
@@ -56,8 +56,8 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetMoveAttackAnim();
             mMoveEffectFrames = 0;
-        } else if (GetAnimation() == 15) {
-            SetAnimation(13);
+        } else if (GetAnimation() == POKEMON_ANIM_STAND_FLY) {
+            SetAnimation(POKEMON_ANIM_FLY);
         }
     }
     UpdateMoveEffect();

@@ -161,7 +161,7 @@ void Player::UpdateCurrentState() {
         mKindBits = 2;
     }
     // One kind of ride steers by the camera when the camera gives a heading, and by the input otherwise.
-    if (mRideKind == 4) {
+    if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
         s32 moveHeading;
         if (TryGetCameraMoveHeading(&moveHeading) == FALSE) {
             moveHeading = GetMoveInputHeading();
@@ -170,7 +170,7 @@ void Player::UpdateCurrentState() {
     }
     heading = mCharacterHeading;
     SetCharacterHeading(this, heading);
-    if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
+    if (mRideKind != PLAYER_RIDE_KIND_NONE && mRideAnimator.mBillboard != 0) {
         SetRideHeading(heading);
     }
     if (mControl != NULL && inputLength < PLAYER_INPUT_MIN_LENGTH) {
@@ -184,7 +184,7 @@ void Player::UpdateCurrentState() {
     }
     playRate = 0x1000;
     rideRate = playRate;
-    if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
+    if (mRideKind == PLAYER_RIDE_KIND_NONE || mRideAnimator.mBillboard == 0) {
         // Try the ways of jumping, falling, climbing and sliding in turn; only the first that starts counts.
         if (TryStartJump() == FALSE && TryJumpDown() == FALSE && TryStartFall() == FALSE && TryUseLadder() == FALSE) {
             TryEnterAutoRunState();
@@ -225,7 +225,7 @@ void Player::UpdateCurrentState() {
                 }
                 ResizeVec(&mVelocity, value);
             }
-            if (mRideKind != 0) {
+            if (mRideKind != PLAYER_RIDE_KIND_NONE) {
                 EnterRideStandState();
             } else if (mStatusValues.mSleepStatus != 0) {
                 EnterSleepState();
@@ -253,7 +253,7 @@ void Player::UpdateCurrentState() {
                 }
                 ResizeVec(&mVelocity, value);
             }
-            if (mRideKind != 0) {
+            if (mRideKind != PLAYER_RIDE_KIND_NONE) {
                 EnterRideStandState();
             } else if (mStatusValues.mSleepStatus != 0) {
                 EnterSleepState();
@@ -277,7 +277,7 @@ void Player::UpdateCurrentState() {
                 decelOrSpeed = mWalkSpeedMax;
                 ResizeVec(&mVelocity, decelOrSpeed);
             }
-            if (mRideKind != 0) {
+            if (mRideKind != PLAYER_RIDE_KIND_NONE) {
                 EnterRideWalkState();
             } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH || mStatusValues.mSleepStatus != 0) {
                 EnterRestState();
@@ -296,7 +296,7 @@ void Player::UpdateCurrentState() {
             }
             CopyPlayerVecValue(
                 &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
-            if (mRideKind != 0) {
+            if (mRideKind != PLAYER_RIDE_KIND_NONE) {
                 EnterRideWalkState();
             } else if (inputLength < 0x1000 || mStatusValues.mSleepStatus != 0) {
                 EnterRunDecelState();
@@ -607,7 +607,7 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             playRate = 0x1000;
             rideRate = 0x1000;
-            if (mRideKind == 4) {
+            if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
                 if (IsAtScreenEdgeOrHit() != FALSE) {
                     EnterRideSpinState();
                     MapSpecial *special = mAccessMap->mSpecial;
@@ -660,7 +660,7 @@ void Player::UpdateCurrentState() {
             }
             CopyPlayerVecValue(
                 &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
-            if (mRideKind == 4) {
+            if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
                 if (IsAtScreenEdgeOrHit() != FALSE) {
                     EnterRideSpinState();
                 } else {
@@ -1163,7 +1163,7 @@ void Player::UpdateCurrentState() {
         mMoveSpeed = decelOrSpeed;
     }
     mAnimator.mPlayRate = playRate;
-    if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
+    if (mRideKind != PLAYER_RIDE_KIND_NONE && mRideAnimator.mBillboard != 0) {
         mRideAnimator.mPlayRate = rideRate;
     }
     UpdateSounds();

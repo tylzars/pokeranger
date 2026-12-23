@@ -3,19 +3,19 @@
 
 void Pokemon::SetMoveAttackAnim() {
     switch (GetAnimation()) {
-        case 8:
-            SetAnimation(3);
+        case POKEMON_ANIM_STAND_ATTACK1:
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             break;
-        case 3:
+        case POKEMON_ANIM_ATTACK1:
             if (mMoveKind == 36 && mStandAttack1Desc != 0) {
-                SetAnimation(8);
+                SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
             }
             break;
         default:
             if (mStandAttack1Desc != 0) {
-                SetAnimation(8);
+                SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
             } else {
-                SetAnimation(3);
+                SetAnimation(POKEMON_ANIM_ATTACK1);
             }
             break;
     }

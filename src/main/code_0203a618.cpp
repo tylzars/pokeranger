@@ -36,61 +36,61 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
         speed = speed << 2;
     }
     s32 moveKind = mMoveKind;
-    if (mKind == 1 && moveKind == 12) {
+    if (mKind == POKEMON_KIND_FOLLOWER && moveKind == POKEMON_MOVE_KIND_WEAVE) {
         moveKind = 0;
     }
     switch (moveKind) {
         case 6:
         case 7:
-        case 8:
+        case POKEMON_MOVE_KIND_HIGH_JUMP:
             nextState = AdvanceJumpMove(move, speed);
             break;
-        case 5:
+        case POKEMON_MOVE_KIND_SLOWING:
             nextState = AdvanceSlowingMove(move, speed);
             break;
-        case 14:
+        case POKEMON_MOVE_KIND_SWERVE:
             nextState = AdvanceSwerveMove(move, speed);
             break;
-        case 10:
+        case POKEMON_MOVE_KIND_WARP:
             nextState = AdvanceFacingMove(move, speed);
             break;
-        case 12:
+        case POKEMON_MOVE_KIND_WEAVE:
             nextState = AdvanceWeaveMove(move, speed);
             break;
-        case 13:
+        case POKEMON_MOVE_KIND_ZIGZAG:
             nextState = AdvanceZigzagMove(move, speed);
             break;
-        case 21:
-        case 24:
+        case POKEMON_MOVE_KIND_GLIDE:
+        case POKEMON_MOVE_KIND_GLIDE_RANDOM_HEIGHT:
             movesWhileTurning = TRUE;
             nextState = AdvanceGlideMove(move, speed);
             break;
-        case 22:
+        case POKEMON_MOVE_KIND_SLOPE:
             movesWhileTurning = TRUE;
             nextState = AdvanceSlopeMove(move, speed);
             break;
-        case 16:
+        case POKEMON_MOVE_KIND_RISE_AND_FALL:
             movesWhileTurning = TRUE;
             nextState = AdvanceRiseAndFallMove(move, speed);
             break;
-        case 20:
+        case POKEMON_MOVE_KIND_HOVER:
             movesWhileTurning = TRUE;
             nextState = AdvanceHoverMove(move, speed);
             break;
         case 15:
         case 17:
-        case 18:
+        case POKEMON_MOVE_KIND_WEAVE_FLY:
         case 19:
-        case 23:
-        case 37:
+        case POKEMON_MOVE_KIND_ZIGZAG_FLY:
+        case POKEMON_MOVE_KIND_RANDOM_BOB:
             movesWhileTurning = TRUE;
             nextState = AdvanceBobMove(move, speed);
             break;
-        case 2:
+        case POKEMON_MOVE_KIND_STEADY_HEIGHT:
             movesWhileTurning = TRUE;
             nextState = AdvanceSteadyHeightMove(move, speed);
             break;
-        case 4:
+        case POKEMON_MOVE_KIND_PLAIN:
             nextState = AdvancePlainMove(move, speed);
             break;
         default:
@@ -133,13 +133,13 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     if (nextState != 0 && mState == POKEMON_STATE_RUN_TO_VIEW_EDGE && distance < 0x1000) {
         u16 restState = mTargetHeight > 0 ? POKEMON_STATE_VIEW_EDGE_AIR_REST : POKEMON_STATE_VIEW_EDGE_GROUND_REST;
         nextState = restState;
-    } else if (nextState != 0 && mKind == 2 && GetNoInKind() == SPECIES_NO_BOOMANDA && mNoActionTimer == 0 &&
-               mSpeciesTimerExpired != 0 && mFlying != 0) {
+    } else if (nextState != 0 && mKind == POKEMON_KIND_CAPTURE && GetNoInKind() == SPECIES_NO_BOOMANDA &&
+               mNoActionTimer == 0 && mSpeciesTimerExpired != 0 && mFlying != 0) {
         mFlying = FALSE;
         nextState = POKEMON_STATE_DROP_SHAKE;
     }
     if (mState == POKEMON_STATE_MOVE_ATTACK) {
-        if (mMoveKind != 36 && GetAnimation() == 8) {
+        if (mMoveKind != 36 && GetAnimation() == POKEMON_ANIM_STAND_ATTACK1) {
             move->z = 0;
             move->x = move->z;
         }

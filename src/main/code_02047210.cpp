@@ -1535,7 +1535,7 @@ MapSnatch::MapSnatch(MapCreateParams *params)
                 PokemonSpawnParams spawnParams;
                 Character *character;
                 spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
-                spawnParams.mKind = 2;
+                spawnParams.mKind = POKEMON_KIND_CAPTURE;
                 spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
                 spawnParams.mPosition.x = spawnOrigin.x + params->mSpawns[spawnIndex].mPosX;
                 spawnParams.mPosition.y = spawnOrigin.y + params->mSpawns[spawnIndex].mPosY;
@@ -1702,7 +1702,7 @@ PokemonList *MapSnatch::GetPokemonList() {
 Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 species, Vec3 *position, Pokemon *pokemon) {
     PokemonSpawnParams params;
     params.mSpecies = species;
-    params.mKind = 3;
+    params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
     params.mPosition = *position;
     params.mHeading = RADIANS_HALF_TURN;
@@ -1739,7 +1739,7 @@ BOOL MapSnatch::IsOnlyKind3ActiveOnMap() {
 BOOL MapSnatch::AreAllPokemonCaptured() {
     Pokemon *pokemon = GetPokemonList()->mFirst;
     while (pokemon != NULL) {
-        if (pokemon->mKind != 3) {
+        if (pokemon->mKind != POKEMON_KIND_ASSIST) {
             if (pokemon->IsCaptured() == FALSE || (pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                 return FALSE;
             }
@@ -2078,7 +2078,7 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     position.x -= 0x2000;
     position.z += 0xc000;
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    params.mKind = 3;
+    params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
@@ -2106,7 +2106,7 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     position.x -= 0x2000;
     position.z += 0xc000;
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    params.mKind = 3;
+    params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
@@ -2133,7 +2133,7 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     position.x -= 0x2000;
     position.z += 0xc000;
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    params.mKind = 3;
+    params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
@@ -2181,7 +2181,7 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     position.x -= 0x2000;
     position.z += 0xc000;
     params.mSpecies = mapSnatch->mLineup[mapSnatch->mPickedIndex].mSpecies;
-    params.mKind = 3;
+    params.mKind = POKEMON_KIND_ASSIST;
     params.mPokemonFlags = 0;
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
@@ -2550,7 +2550,7 @@ void SpawnAssistRateEffects(MapSnatch *mapSnatch) {
     if (mapSnatch->mAssistType != LINE_TYPE_NORMAL) {
         Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
         while (pokemon != NULL) {
-            if (pokemon->mKind != 3) {
+            if (pokemon->mKind != POKEMON_KIND_ASSIST) {
                 if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                     pokemon->SpawnRateEffect(mapSnatch->mAssistType);
                 }
@@ -3869,7 +3869,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             PokemonSpawnParams spawnParams;
             Pokemon *pokemon;
             spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
-            spawnParams.mKind = 2;
+            spawnParams.mKind = POKEMON_KIND_CAPTURE;
             spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
             spawnParams.mPosition.x = homeLookAt.x + params->mSpawns[spawnIndex].mPosX;
             // They start high above the map.

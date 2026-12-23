@@ -2,7 +2,7 @@
 #include "main/code_0200568c.h"
 
 void Pokemon::SetCollisionEnabled(BOOL enable) {
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         mFlags &= ~COLLISION_FLAG_ENABLED;
     } else if (enable != 0) {
         mFlags |= COLLISION_FLAG_ENABLED;
@@ -29,9 +29,9 @@ BOOL Pokemon::IsLargeSize() {
 
 u8 Pokemon::GetIdleAction() {
     s32 kind = mKind;
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mIdleAction;
-    } else if (kind == 2) {
+    } else if (kind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mIdleAction;
     }
     return 0;
@@ -39,9 +39,9 @@ u8 Pokemon::GetIdleAction() {
 
 u8 Pokemon::GetIdleActionChance() {
     s32 kind = mKind;
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mIdleActionChance;
-    } else if (kind == 2) {
+    } else if (kind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mIdleActionChance;
     }
     return 0;
@@ -49,9 +49,9 @@ u8 Pokemon::GetIdleActionChance() {
 
 s16 Pokemon::GetIdleActionValue() {
     s32 kind = mKind;
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mIdleActionValue;
-    } else if (kind == 2) {
+    } else if (kind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mIdleActionValue;
     }
     return 0;

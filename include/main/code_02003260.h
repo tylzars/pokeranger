@@ -247,6 +247,12 @@ struct ClearedVec3 : public Vec3 {
 #define PLAYER_STATE_DELAYED_SLIDE_IN 61
 #define PLAYER_STATE_EXIT_WAIT 62
 #define PLAYER_STATE_AUTO_RUN 63
+// Player::mRideKind values
+#define PLAYER_RIDE_KIND_NONE 0
+#define PLAYER_RIDE_KIND_DODO 1
+#define PLAYER_RIDE_KIND_DODORIO 2
+#define PLAYER_RIDE_KIND_LAPLACE 3
+#define PLAYER_RIDE_KIND_SUBMARINE 4
 class Player : public Character {
 public:
     virtual ~Player();

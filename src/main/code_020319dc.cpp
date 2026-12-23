@@ -27,7 +27,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
     switch (mStep) {
         case 0:
             SpawnNoticeEffect();
-            if (mKind == 0) {
+            if (mKind == POKEMON_KIND_FIELD) {
 
                 for (; i < 4; i++) {
                     switch (i) {
@@ -95,7 +95,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             mAnim.mStepsPerCall = 2;
             mRunning = TRUE;
             ResetMoveState();
-            if (mMoveKind == 4) {
+            if (mMoveKind == POKEMON_MOVE_KIND_PLAIN) {
                 mStep = 10;
             } else {
                 mAnim.mStepsPerCall = 2;
@@ -119,7 +119,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             }
             break;
         case 2:
-            if (mKind == 0 && mIgnoresHomeArea == 0) {
+            if (mKind == POKEMON_KIND_FIELD && mIgnoresHomeArea == 0) {
                 position = *GetPosition();
                 if (IsInHomeArea(&position) == FALSE) {
                     i = 1;
@@ -160,7 +160,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             }
             if (angle < 0x648) {
                 mHeading = GetTargetHeading();
-                SetAnimation(5);
+                SetAnimation(POKEMON_ANIM_ABILITY);
                 mStep = 11;
             }
             break;

@@ -198,7 +198,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
             }
             break;
         case 2:
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             if (IsCharacterHandleValid(&mOtherObject) != FALSE && mOtherObject.GetPokemon()->mLeadsGroup != 0) {
                 Vec3 point2 = *GetCharacterHandlePosition(&mOtherObject);
                 position = GetPosition();
@@ -209,7 +209,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     mTarget.y = point2.y;
                     mTarget.z = point2.z;
                     mStep = 1;
-                    if (GetIdleAction() == 9 && mActionEffectTimer == 0) {
+                    if (GetIdleAction() == POKEMON_IDLE_ACTION_ACTION_EFFECT && mActionEffectTimer == 0) {
                         if (mOtherObject.GetPokemon()->mActionEffectTimer != 0) {
                             SetState(POKEMON_STATE_ACTION_EFFECT);
                         }
@@ -259,7 +259,8 @@ void Pokemon::UpdateGroupLeadership() {
     mLeadsGroup = 1;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
-            (other->mKind == 0 || other->mKind == 2) && GetCharacterId() == other->GetCharacterId()) {
+            (other->mKind == POKEMON_KIND_FIELD || other->mKind == POKEMON_KIND_CAPTURE) &&
+            GetCharacterId() == other->GetCharacterId()) {
             position = other->GetPosition();
             x = position->x;
             z = position->z;
@@ -294,7 +295,7 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mStateTimer = 0;
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             SpawnOverheadEffect();
             mStep = 1;
         case 1:
@@ -303,10 +304,10 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
                 if (distance < GetNearDistance()) {
                     if (mStateTimer == 0) {
                         if (mStandAttack1Desc != 0) {
-                            SetAnimation(8);
+                            SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
                             mStep = 2;
                         } else {
-                            SetAnimation(3);
+                            SetAnimation(POKEMON_ANIM_ATTACK1);
                             mStep = 3;
                         }
                     }
@@ -317,7 +318,7 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
             break;
         case 2:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(3);
+                SetAnimation(POKEMON_ANIM_ATTACK1);
                 mStep = 3;
             }
             break;
@@ -333,17 +334,17 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
         case 10:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 if (mAttack1StandDesc != 0) {
-                    SetAnimation(9);
+                    SetAnimation(POKEMON_ANIM_ATTACK1_STAND);
                     mStep = 11;
                 } else {
-                    SetAnimation(0);
+                    SetAnimation(POKEMON_ANIM_STAND);
                     mStep = 1;
                 }
             }
             break;
         case 11:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 mStep = 1;
             }
             break;

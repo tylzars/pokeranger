@@ -18,7 +18,7 @@ s32 Pokemon::NextBobOffset(s32 speed) {
             offset = FROM_FIXED12(speed * SIN_OF_ANGLE(mBobAngle & 0xffff));
             mBobAngle += 0x800;
             return offset;
-        case 37:
+        case POKEMON_MOVE_KIND_RANDOM_BOB:
             if ((mBobAngle & 0xffff) == 0) {
                 quarter = speed >> 2;
                 mBobHeight = quarter + MapRandomBelow(quarter);
@@ -26,7 +26,7 @@ s32 Pokemon::NextBobOffset(s32 speed) {
             offset = FROM_FIXED12(mBobHeight * SIN_OF_ANGLE(mBobAngle & 0xffff));
             mBobAngle += 0x400;
             return offset;
-        case 23:
+        case POKEMON_MOVE_KIND_ZIGZAG_FLY:
             break;
     }
     offset = FROM_FIXED12((speed >> 2) * SIN_OF_ANGLE(mBobAngle & 0xffff));

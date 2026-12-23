@@ -29,7 +29,8 @@ void Pokemon::SetKind0IdleState() {
     } else {
         state = POKEMON_STATE_MOVE;
     }
-    if ((mMoveKind == 32 || mMoveKind == 35) && state == POKEMON_STATE_MOVE) {
+    if ((mMoveKind == POKEMON_MOVE_KIND_FIELD_STAY_PUT || mMoveKind == POKEMON_MOVE_KIND_STAY_PUT) &&
+        state == POKEMON_STATE_MOVE) {
         state = POKEMON_STATE_GROUND_REST;
     }
     SetState(state);
@@ -41,7 +42,7 @@ int Pokemon::PickKind0IdleState() {
     u32 targetChance;
     if (MapRandomBelow(100) < chance) {
         switch (GetIdleAction()) {
-            case 26:
+            case POKEMON_IDLE_ACTION_TIMED_REST:
                 if (mRestOverrideState == 0) {
                     mRestOverrideState = 1;
                     mStateValue = GetIdleActionValue();
@@ -49,19 +50,19 @@ int Pokemon::PickKind0IdleState() {
                 }
                 mRestOverrideState = 0;
                 break;
-            case 27:
+            case POKEMON_IDLE_ACTION_RUN:
                 mRunning = TRUE;
                 break;
-            case 14:
+            case POKEMON_IDLE_ACTION_TARGET_OTHER:
                 return PickOtherAsTarget();
-            case 9:
+            case POKEMON_IDLE_ACTION_ACTION_EFFECT:
                 if (mActionEffectTimer == 0) {
                     return POKEMON_STATE_ACTION_EFFECT;
                 }
                 break;
-            case 11:
+            case POKEMON_IDLE_ACTION_BLOCK_CAPTURE:
                 return POKEMON_STATE_BLOCK_CAPTURE;
-            case 10: {
+            case POKEMON_IDLE_ACTION_SPAWN: {
                 s32 distance = GetPlayerDistance();
                 if (distance < GetFarDistance()) {
                     if ((s32) mSpawnsRemaining > 0) {
@@ -74,13 +75,13 @@ int Pokemon::PickKind0IdleState() {
                     }
                 }
             } break;
-            case 18:
+            case POKEMON_IDLE_ACTION_ATTACK:
                 return POKEMON_STATE_ATTACK;
-            case 12:
+            case POKEMON_IDLE_ACTION_STREAM_SOUND:
                 return POKEMON_STATE_STREAM_SOUND;
-            case 13:
+            case POKEMON_IDLE_ACTION_REACTING_STREAM_SOUND:
                 return POKEMON_STATE_REACTING_STREAM_SOUND;
-            case 4: {
+            case POKEMON_IDLE_ACTION_RETURN_HOME: {
                 s32 distance = GetHomeDistance();
                 if (distance > GetNearDistance()) {
                     Vec3 *home = &mHomePosition;
@@ -92,24 +93,24 @@ int Pokemon::PickKind0IdleState() {
                     return POKEMON_STATE_MOVE;
                 }
             } break;
-            case 5:
+            case POKEMON_IDLE_ACTION_PEEK_OUT:
                 return POKEMON_STATE_PEEK_OUT;
-            case 1:
+            case POKEMON_IDLE_ACTION_RECORD_EFFECT:
                 return POKEMON_STATE_RECORD_EFFECT;
-            case 7:
+            case POKEMON_IDLE_ACTION_SMOKE_EFFECT:
                 return POKEMON_STATE_SMOKE_EFFECT;
-            case 6:
+            case POKEMON_IDLE_ACTION_LANDING:
                 return POKEMON_STATE_LANDING;
-            case 15:
+            case POKEMON_IDLE_ACTION_SPAWN_PAIR:
                 if (mHiddenInObject == 0) {
                     return POKEMON_STATE_SPAWN_PAIR;
                 }
                 break;
-            case 16:
+            case POKEMON_IDLE_ACTION_CIRCLING:
                 return POKEMON_STATE_CIRCLING;
-            case 17:
+            case POKEMON_IDLE_ACTION_HIDDEN_RUN:
                 return POKEMON_STATE_HIDDEN_RUN;
-            case 24:
+            case POKEMON_IDLE_ACTION_WARP:
                 return POKEMON_STATE_WARP;
         }
     }
@@ -137,19 +138,19 @@ int Pokemon::PickKind0IdleState() {
 BOOL Pokemon::TryReact(BOOL turnToPlayer) {
     BOOL result = FALSE;
     switch (mKind) {
-        case 1:
+        case POKEMON_KIND_FOLLOWER:
             if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
             result = TryKind1Follow(turnToPlayer);
             break;
-        case 2:
+        case POKEMON_KIND_CAPTURE:
             if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
             result = TryKind2Reaction(turnToPlayer);
             break;
-        case 0:
+        case POKEMON_KIND_FIELD:
             if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
@@ -259,8 +260,8 @@ BOOL Pokemon::TryGroupReaction() {
         notState52Count = 0;
         inViewCount = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
-            if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2 &&
-                other->mHiddenInObject != 0) {
+            if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+                other->mKind == POKEMON_KIND_CAPTURE && other->mHiddenInObject != 0) {
                 int group = GetNoInKind();
                 if (group == other->GetNoInKind()) {
                     groupCount++;
@@ -275,8 +276,8 @@ BOOL Pokemon::TryGroupReaction() {
         }
         if (mGroupTurnBlockTimer == 0 && notState52Count >= 1 && groupCount == inViewCount) {
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
-                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 2 &&
-                    other->mHiddenInObject != 0) {
+                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+                    other->mKind == POKEMON_KIND_CAPTURE && other->mHiddenInObject != 0) {
                     int ownGroup = GetNoInKind();
                     if (ownGroup == other->GetNoInKind()) {
                         if (other->mState != POKEMON_STATE_SPAWN_PAIR) {

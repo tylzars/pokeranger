@@ -33,16 +33,16 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
                 break;
             default:
                 switch (mMoveKind) {
-                    case 26:
-                        SetAnimation(5);
+                    case POKEMON_MOVE_KIND_ABILITY_ANIM:
+                        SetAnimation(POKEMON_ANIM_ABILITY);
                         break;
                     case 36:
-                        if (mKind == 2) {
-                            SetAnimation(13);
+                        if (mKind == POKEMON_KIND_CAPTURE) {
+                            SetAnimation(POKEMON_ANIM_FLY);
                         }
                         break;
                     default:
-                        SetAnimation(1);
+                        SetAnimation(POKEMON_ANIM_WALK);
                         break;
                 }
                 break;

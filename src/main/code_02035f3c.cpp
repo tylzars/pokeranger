@@ -26,6 +26,7 @@
 #include "main/code_02042d84.h"
 #include "main/code_02047210.h"
 #include "main/code_020b7ce0.h"
+#include "main/code_02092d04.h"
 
 #pragma thumb on
 
@@ -191,13 +192,13 @@ void Pokemon::PickApproachPoint() {
     Character *character = mApproachTarget.GetCharacter();
     switch (character->GetReactionValue(GetWazaKind())) {
         // On the object's own spot.
-        case 1:
+        case YAKUMONO_REACTION_VALUE_ON_SPOT:
             mTarget.x = point.x;
             mTarget.y = point.y;
             mTarget.z = point.z;
             break;
         // Left of it.
-        case 2: {
+        case YAKUMONO_REACTION_VALUE_LEFT: {
             minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (minXCorner.x - 0x3000);
             mTarget.x = point.x;
@@ -206,7 +207,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         // Right of it.
-        case 3: {
+        case YAKUMONO_REACTION_VALUE_RIGHT: {
             maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
             point.x = point.x + (maxXCorner.x + 0x4000);
             mTarget.x = point.x;
@@ -215,7 +216,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         // Above it on screen.
-        case 4: {
+        case YAKUMONO_REACTION_VALUE_ABOVE: {
             minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.z = point.z + (minZCorner.z - 0x3000);
             mTarget.x = point.x;
@@ -224,7 +225,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         // Below it.
-        case 5: {
+        case YAKUMONO_REACTION_VALUE_BELOW: {
             maxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(0);
             point.z = point.z + (maxZCorner.z + 0x4000);
             mTarget.x = point.x;
@@ -233,7 +234,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         // The four corners.
-        case 6: {
+        case YAKUMONO_REACTION_VALUE_UPPER_LEFT: {
             minXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (minXMinZCorner.x - 0x3000);
             point.z = point.z + (minXMinZCorner.z - 0x3000);
@@ -242,7 +243,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
-        case 7: {
+        case YAKUMONO_REACTION_VALUE_UPPER_RIGHT: {
             maxXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
             point.x = point.x + (maxXMinZCorner.x + 0x4000);
             point.z = point.z + (maxXMinZCorner.z - 0x3000);
@@ -251,7 +252,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
-        case 8: {
+        case YAKUMONO_REACTION_VALUE_LOWER_LEFT: {
             minXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(0);
             point.x = point.x + (minXMaxZCorner.x - 0x3000);
             point.z = point.z + (minXMaxZCorner.z + 0x4000);
@@ -260,7 +261,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
-        case 9: {
+        case YAKUMONO_REACTION_VALUE_LOWER_RIGHT: {
             maxXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(3);
             point.x = point.x + (maxXMaxZCorner.x + 0x4000);
             point.z = point.z + (maxXMaxZCorner.z + 0x4000);
@@ -270,7 +271,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         // Left or right, whichever is nearer.
-        case 10: {
+        case YAKUMONO_REACTION_VALUE_NEARER_SIDE: {
             otherPoint = point;
             sideMinXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (sideMinXCorner.x - 0x3000);
@@ -460,18 +461,18 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
                 SpawnEffect77();
             }
             switch (mMoveKind) {
-                case 9:
+                case POKEMON_MOVE_KIND_HIDE_WHILE_MOVING:
                     PlaySpeciesStreamSound();
                     SpawnEffect9b();
-                    SetAnimation(6);
+                    SetAnimation(POKEMON_ANIM_STAND_WALK);
                     mStep = 20;
                     break;
-                case 10:
+                case POKEMON_MOVE_KIND_WARP:
                     PlaySpeciesStreamSound();
-                    SetAnimation(5);
+                    SetAnimation(POKEMON_ANIM_ABILITY);
                     mStep = 20;
                     break;
-                case 18:
+                case POKEMON_MOVE_KIND_WEAVE_FLY:
                     PlaySpeciesStreamSound();
                     mActionEffectTimer = 1;
                     mStep = 30;
@@ -594,9 +595,9 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
     ApplyFall(velocity);
     switch (mStep) {
         case 0:
-            if (mMoveKind != 9) {
+            if (mMoveKind != POKEMON_MOVE_KIND_HIDE_WHILE_MOVING) {
                 if (mMoveKind == 36) {
-                    SetAnimation(12);
+                    SetAnimation(POKEMON_ANIM_HOVER);
                 } else {
                     SetMoveAnimation();
                 }
@@ -618,7 +619,7 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
             if ((mStateTimer & 3) == 0) {
                 facing = facing + 1;
                 if (facing >= 4) {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 }
             }
             SetFacing(facing);
@@ -648,20 +649,20 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             }
             SetMoveAnimation();
             switch (mMoveKind) {
-                case 9:
+                case POKEMON_MOVE_KIND_HIDE_WHILE_MOVING:
                     mFgmHandle[0].Play(SE_RUNAWAY);
                     SpawnEffect9b();
-                    SetAnimation(6);
+                    SetAnimation(POKEMON_ANIM_STAND_WALK);
                     mStep = 20;
                     break;
-                case 18:
+                case POKEMON_MOVE_KIND_WEAVE_FLY:
                     mFgmHandle[0].Play(SE_RUNAWAY);
                     mActionEffectTimer = 1;
                     mStep = 30;
                     break;
-                case 10:
+                case POKEMON_MOVE_KIND_WARP:
                     mFgmHandle[0].Play(SE_RUNAWAY);
-                    SetAnimation(5);
+                    SetAnimation(POKEMON_ANIM_ABILITY);
                     mStep = 20;
                     break;
                 // Head for the side of the view; a kind that vanishes fades as it goes.

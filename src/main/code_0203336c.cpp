@@ -49,7 +49,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
     Vec3 effectPosition;
     switch (mStep) {
         case 0:
-            if (mKind == 1) {
+            if (mKind == POKEMON_KIND_FOLLOWER) {
                 mStep = 10;
             } else {
                 mAnim.mStepsPerCall = 2;
@@ -81,19 +81,19 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             s32 facing;
             mAnim.mStepsPerCall = 1;
             facing = GetFacing();
-            if (facing == 1) {
-                facing = 0;
+            if (facing == POKEMON_FACING_UP_LEFT) {
+                facing = POKEMON_FACING_DOWN_LEFT;
             }
-            if (facing == 2) {
-                facing = 3;
+            if (facing == POKEMON_FACING_UP_RIGHT) {
+                facing = POKEMON_FACING_DOWN_RIGHT;
             }
             mHeading = GetFacingHeading(facing);
             FaceHeading();
             if (mAnimData10 != 0) {
-                SetAnimation(10);
+                SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 mStep = 11;
             } else {
-                SetAnimation(5);
+                SetAnimation(POKEMON_ANIM_ABILITY);
                 mStep = 12;
             }
             break;
@@ -143,22 +143,22 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
                 StopEffects();
                 StopAllEffectsByOwner(&mAccessMap->mEffectMgr, this);
                 if (mAnimData11 != 0) {
-                    SetAnimation(11);
+                    SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 15;
                 } else {
-                    SetAnimation(0);
+                    SetAnimation(POKEMON_ANIM_STAND);
                     mStep = 16;
                 }
             }
             break;
         case 15:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 mStep = 16;
             }
             break;
         case 16:
-            if (mKind == 1) {
+            if (mKind == POKEMON_KIND_FOLLOWER) {
                 SetState(POKEMON_STATE_DECIDE);
             } else {
                 mStep = 20;
@@ -257,7 +257,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             break;
         case 10:
             mAnim.mStepsPerCall = 1;
-            SetAnimation(3);
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             mStateValue = GetLineTypeHpCost();
             mStateExtraValue = 0;
             mStateTimer = 0;
@@ -289,7 +289,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             break;
         case 13:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 mStep = 20;
             }
             break;
@@ -341,9 +341,9 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             mTarget.z = targetPoint.z;
             mHeading = GetTargetHeading();
             FaceHeading();
-            if (mMoveKind == 10) {
+            if (mMoveKind == POKEMON_MOVE_KIND_WARP) {
                 SetPosition(&mTarget);
-                SetAnimation(11);
+                SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                 mStep = 3;
             } else {
                 mTargetSet = 1;
@@ -367,19 +367,19 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             break;
         case 3:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 mStep = 10;
             }
             break;
         case 10:
             mAnim.mStepsPerCall = 1;
-            SetAnimation(3);
+            SetAnimation(POKEMON_ANIM_ATTACK1);
             PlaySpeciesStreamSound();
             mStep = 11;
             break;
         case 11:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 mAccessMap->StartWhiteFlash();
                 mStep = 20;
             }
@@ -387,13 +387,14 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 20: {
             Pokemon *other;
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
-                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 2 &&
-                    (other->mFlags & COLLISION_FLAG_ENABLED) && other->mCaptureOrder == 0) {
+                if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) &&
+                    other->mKind == POKEMON_KIND_CAPTURE && (other->mFlags & COLLISION_FLAG_ENABLED) &&
+                    other->mCaptureOrder == 0) {
                     other->ApplyHit(0x400, NULL);
                 }
             }
-            if (mMoveKind == 10) {
-                SetAnimation(5);
+            if (mMoveKind == POKEMON_MOVE_KIND_WARP) {
+                SetAnimation(POKEMON_ANIM_ABILITY);
                 mStep = 23;
             } else {
                 mAnim.mStepsPerCall = 2;
@@ -424,7 +425,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             break;
         case 23:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 mStep = 30;
             }
             break;
@@ -432,7 +433,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             Pokemon *held;
             for (held = mList->mFirst; held != NULL; held = held->mNext) {
                 if (held != this && (held->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) &&
-                    (held->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && held->mKind == 2) {
+                    (held->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && held->mKind == POKEMON_KIND_CAPTURE) {
                     held->RequestHeldEnd();
                 }
             }
@@ -452,7 +453,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
 
 void Pokemon::UpdateAnimThenRestState(Vec3 *velocity) {
     if (mAnim.IsAnimEnding(mData) != FALSE) {
-        SetAnimation(0);
+        SetAnimation(POKEMON_ANIM_STAND);
         SetState(POKEMON_STATE_DECIDE);
     }
 }
@@ -479,7 +480,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
                 velocity->y = -GetPosition()->y;
                 if (mStateCounter == 0) {
                     mHopHitIgnoreTimer = 60;
-                    SetAnimation(0);
+                    SetAnimation(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 } else {
                     mStateTimer = 30;
@@ -551,7 +552,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
                 mConditionTimer = 0;
             }
             mHopHitIgnoreTimer = 40;
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             SetState(POKEMON_STATE_DECIDE);
             break;
     }
@@ -563,7 +564,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             SetMoveAnimation();
             mVelocityY = 0x555;
             velocity->y = velocity->y + mVelocityY;
@@ -588,7 +589,8 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 s32 facing = GetFacing();
                 mStateTimer = 30;
-                s32 newFacing = facing == 0 ? 3 : 0;
+                s32 newFacing =
+                    facing == POKEMON_FACING_DOWN_LEFT ? POKEMON_FACING_DOWN_RIGHT : POKEMON_FACING_DOWN_LEFT;
                 SetFacing(newFacing);
                 mHeading = GetFacingHeading(newFacing);
             }
@@ -599,7 +601,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffectca(FALSE);
-                    SetAnimation(0);
+                    SetAnimation(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -624,7 +626,8 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 s32 facing = GetFacing();
                 mStateTimer = 30;
-                s32 newFacing = facing == 0 ? 3 : 0;
+                s32 newFacing =
+                    facing == POKEMON_FACING_DOWN_LEFT ? POKEMON_FACING_DOWN_RIGHT : POKEMON_FACING_DOWN_LEFT;
                 SetFacing(newFacing);
                 mHeading = GetFacingHeading(newFacing);
             }
@@ -635,7 +638,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffecte0(FALSE);
-                    SetAnimation(0);
+                    SetAnimation(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -668,7 +671,8 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 s32 facing = GetFacing();
                 mStateTimer = 30;
-                s32 newFacing = facing == 0 ? 3 : 0;
+                s32 newFacing =
+                    facing == POKEMON_FACING_DOWN_LEFT ? POKEMON_FACING_DOWN_RIGHT : POKEMON_FACING_DOWN_LEFT;
                 SetFacing(newFacing);
                 mHeading = GetFacingHeading(newFacing);
             }
@@ -679,7 +683,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffectd7(FALSE);
-                    SetAnimation(0);
+                    SetAnimation(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -702,7 +706,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
                 s32 newFacing;
                 s32 facing = GetFacing();
                 mStateTimer = 30;
-                newFacing = facing == 0 ? 3 : 0;
+                newFacing = facing == POKEMON_FACING_DOWN_LEFT ? POKEMON_FACING_DOWN_RIGHT : POKEMON_FACING_DOWN_LEFT;
                 SetFacing(newFacing);
                 mHeading = GetFacingHeading(newFacing);
             }
@@ -729,7 +733,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
     effectPosition.z = source->z;
     switch (mStep) {
         case 0: {
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             ClearCaptureBlockedFlag();
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
             mStateTimer = mStateValue;

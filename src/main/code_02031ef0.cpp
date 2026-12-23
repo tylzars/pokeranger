@@ -61,10 +61,10 @@ void Pokemon::UpdateState64(Vec3 *move) {
             if (mStateTimer == 0) {
                 s32 oldFacing = GetFacing();
                 mStateTimer = 30;
-                if (oldFacing == 0) {
-                    facing = 3;
+                if (oldFacing == POKEMON_FACING_DOWN_LEFT) {
+                    facing = POKEMON_FACING_DOWN_RIGHT;
                 } else {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 }
                 SetFacing(facing);
                 mHeading = GetFacingHeading(facing);
@@ -76,7 +76,7 @@ void Pokemon::UpdateState64(Vec3 *move) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffect152(FALSE);
-                    SetAnimation(0);
+                    SetAnimation(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -91,7 +91,7 @@ void Pokemon::UpdateState65(Vec3 *move) {
 void Pokemon::UpdateConditionWaitState(Vec3 *move) {
     if (mStep == 0) {
         ClearCaptureBlockedFlag();
-        SetAnimation(0);
+        SetAnimation(POKEMON_ANIM_STAND);
         ApplyFall(move);
         if ((mPokemonFlags & POKEMON_FLAG_CONDITION2) == 0) {
             SetState(POKEMON_STATE_DECIDE);
@@ -105,7 +105,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             mStateTimer = 20;
             mLineLoopCount = 0;
             EffectHandleResult startHandle = SpawnSizedEffectPart(0);
@@ -184,7 +184,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             mStateTimer = mStateValue / 2;
             // One that skips the hop only spins while it slides.
             if (ShouldSkipHop() != FALSE) {
@@ -205,7 +205,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             if ((mUpdateFrames & 3) == 0) {
                 facing++;
                 if (facing >= 4) {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 }
             }
             break;
@@ -224,7 +224,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             if ((mUpdateFrames & 0xf) == 0) {
                 facing++;
                 if (facing >= 4) {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 }
             }
             break;
@@ -236,7 +236,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             if ((mUpdateFrames & 3) == 0) {
                 facing++;
                 if (facing >= 4) {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 }
             }
             break;
@@ -276,7 +276,7 @@ void Pokemon::UpdatePausedState(Vec3 *move) {
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 SetSizedEffect14e(FALSE);
                 mState69HitIgnoreTimer = 60;
-                SetAnimation(0);
+                SetAnimation(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
@@ -292,7 +292,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             mStateTimer = 3;
             mStep = 1;
         case 1:
@@ -305,7 +305,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
             if ((mStateTimer & 1) == 0) {
                 facing++;
                 if (facing >= 4) {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 }
             }
             SetFacing(facing);
@@ -314,7 +314,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
             if ((mStateTimer & 3) == 0) {
                 facing++;
                 if (facing >= 4) {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 }
             }
             SetFacing(facing);
@@ -336,7 +336,7 @@ void Pokemon::UpdateHitBounceState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             mStateTimer = mStateValue;
             mStep = 1;
             mVelocityY = 0;
@@ -362,7 +362,7 @@ void Pokemon::UpdateState72(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             mStateTimer = 15;
             mStep = 1;
             break;
@@ -385,7 +385,7 @@ void Pokemon::UpdateState72(Vec3 *move) {
     if ((mUpdateFrames & 1) == 0) {
         facing++;
         if (facing >= 4) {
-            facing = 0;
+            facing = POKEMON_FACING_DOWN_LEFT;
         }
     }
     SetFacing(facing);
@@ -399,14 +399,14 @@ void Pokemon::UpdateLookAroundState(Vec3 *move) {
         case 0:
             ClearCaptureBlockedFlag();
             SpawnEffect79();
-            if (facing == 1) {
-                facing = 0;
+            if (facing == POKEMON_FACING_UP_LEFT) {
+                facing = POKEMON_FACING_DOWN_LEFT;
             }
-            if (facing == 2) {
-                facing = 3;
+            if (facing == POKEMON_FACING_UP_RIGHT) {
+                facing = POKEMON_FACING_DOWN_RIGHT;
             }
             SetFacing(facing);
-            SetAnimation(0);
+            SetAnimation(POKEMON_ANIM_STAND);
             mStateTimer = 60;
             mStep = 1;
             break;
@@ -417,7 +417,7 @@ void Pokemon::UpdateLookAroundState(Vec3 *move) {
             break;
     }
     if ((mUpdateFrames & 0xf) == 0) {
-        SetFacing(facing == 0 ? 3 : 0);
+        SetFacing(facing == POKEMON_FACING_DOWN_LEFT ? POKEMON_FACING_DOWN_RIGHT : POKEMON_FACING_DOWN_LEFT);
     }
 }
 
@@ -440,10 +440,10 @@ void Pokemon::UpdateHeldState(Vec3 *move) {
             if (mStateTimer == 0) {
                 s32 oldFacing = GetFacing();
                 mStateTimer = 30;
-                if (oldFacing == 0) {
-                    value = 3;
+                if (oldFacing == POKEMON_FACING_DOWN_LEFT) {
+                    value = POKEMON_FACING_DOWN_RIGHT;
                 } else {
-                    value = 0;
+                    value = POKEMON_FACING_DOWN_LEFT;
                 }
                 SetFacing(value);
                 mHeading = GetFacingHeading(value);
@@ -504,7 +504,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
     s32 moveResult;
     // Keep facing the target during the wind-up.
     if ((s32) mStep > 0 && (s32) mStep < 10) {
-        if (mKind == 0) {
+        if (mKind == POKEMON_KIND_FIELD) {
             TurnTowardPlayer();
         } else {
             if (mChaseEndsInEffect == 0 && FindLineEndInSight(this, &targetPos, &heading, &distance) != FALSE) {
@@ -528,22 +528,22 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                         SetMoveAnimation();
                         mStep = 10;
                     } else {
-                        SetAnimation(5);
+                        SetAnimation(POKEMON_ANIM_ABILITY);
                         mStateTimer = 60;
                         mStep = 1;
                     }
                     break;
                 case 3:
-                case 5:
+                case POKEMON_MOVE_KIND_SLOWING:
                 case 38:
                     if (mChaseEndsInEffect != 0) {
-                        SetAnimation(5);
+                        SetAnimation(POKEMON_ANIM_ABILITY);
                         mStep = 10;
                     } else if (mAnimData10 != 0) {
-                        SetAnimation(10);
+                        SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                         mStep = 2;
                     } else {
-                        SetAnimation(5);
+                        SetAnimation(POKEMON_ANIM_ABILITY);
                         mStep = 10;
                     }
                     break;
@@ -552,7 +552,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                         SetMoveAnimation();
                         mStep = 10;
                     } else if (mAnimData5 != 0) {
-                        SetAnimation(5);
+                        SetAnimation(POKEMON_ANIM_ABILITY);
                         mStep = 3;
                     } else {
                         SetMoveAnimation();
@@ -569,7 +569,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             break;
         case 2:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(5);
+                SetAnimation(POKEMON_ANIM_ABILITY);
                 mStep = 10;
             }
             break;
@@ -589,7 +589,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             mStep = 11;
         case 11:
             // Run at the target; a chase of the player stops outside the home area, unless that is ignored.
-            if (mKind == 0) {
+            if (mKind == POKEMON_KIND_FIELD) {
                 playerPos = GetPlayerPosition();
                 mTarget.x = playerPos->x;
                 mTarget.y = playerPos->y;
@@ -633,7 +633,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 if (mChaseEndsInEffect != 0) {
                     SetState(POKEMON_STATE_RECORD_EFFECT);
                 } else if (mAnimData11 != 0) {
-                    SetAnimation(11);
+                    SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 100;
                 } else {
                     SetState((u16) GetUnreactingRestState());
@@ -674,7 +674,7 @@ void Pokemon::UpdateRunToTargetState(Vec3 *move) {
             break;
         case 10:
             reach = (mRecord->mBodyRadius << 10) + 0x2000;
-            if (mKind == 0) {
+            if (mKind == POKEMON_KIND_FIELD) {
                 playerPos = GetPlayerPosition();
                 mTarget.x = playerPos->x;
                 mTarget.y = playerPos->y;
@@ -725,7 +725,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
         case 0:
             SpawnOverheadEffect();
             // The aim point lies past the player, on the side away from the Pokemon.
-            if (mKind == 0) {
+            if (mKind == POKEMON_KIND_FIELD) {
                 value = GetPosition()->x - GetPlayerPosition()->x;
                 deltaZ = GetPosition()->z - GetPlayerPosition()->z;
                 heading = WrapRadians(FX_Atan2(value, deltaZ));
@@ -751,23 +751,23 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 FaceHeading();
             }
             mFootstepsEnabled = TRUE;
-            if (mWalkStandDesc != 0 && GetAnimation() == 1) {
-                SetAnimation(7);
+            if (mWalkStandDesc != 0 && GetAnimation() == POKEMON_ANIM_WALK) {
+                SetAnimation(POKEMON_ANIM_WALK_STAND);
                 mStep = 1;
                 break;
             }
             if (mAnimData10 != 0) {
-                SetAnimation(10);
+                SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 PlaySpeciesStreamSound();
                 mStep = 1;
             } else {
-                SetAnimation(5);
+                SetAnimation(POKEMON_ANIM_ABILITY);
                 PlaySpeciesStreamSound();
                 mStep = 10;
             }
             break;
         case 1:
-            if (mKind != 0) {
+            if (mKind != POKEMON_KIND_FIELD) {
                 if (FindLineEndInSight(this, &targetPos, &heading, &distance) != FALSE) {
                     TurnTowardHeading(heading);
                 } else {
@@ -776,26 +776,26 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             }
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 switch (GetAnimation()) {
-                    case 7:
+                    case POKEMON_ANIM_WALK_STAND:
                         if (mAnimData10 != 0) {
-                            SetAnimation(10);
+                            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                             PlaySpeciesStreamSound();
                         } else {
-                            SetAnimation(5);
+                            SetAnimation(POKEMON_ANIM_ABILITY);
                         }
                         break;
-                    case 10:
-                        SetAnimation(5);
+                    case POKEMON_ANIM_STAND_ABILITY:
+                        SetAnimation(POKEMON_ANIM_ABILITY);
                         break;
                 }
-                if (GetAnimation() == 5) {
+                if (GetAnimation() == POKEMON_ANIM_ABILITY) {
                     mStep = 10;
                 }
             }
             break;
         case 10:
             PlayWazaSound(gWazaSound, 0x205a);
-            if (mKind != 0) {
+            if (mKind != POKEMON_KIND_FIELD) {
                 if (FindLineEndInSight(this, &targetPos, &heading, &distance) == FALSE) {
                     goalPtr = &mTarget;
                     CopyPosition(&targetPos, goalPtr);
@@ -825,13 +825,13 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 value *= distance;
                 value = value / 0x4000;
                 value += GetWalkSpeed();
-                if (GetAnimation() == 5 && mAnimData11 != 0) {
-                    if (mKind == 0) {
+                if (GetAnimation() == POKEMON_ANIM_ABILITY && mAnimData11 != 0) {
+                    if (mKind == POKEMON_KIND_FIELD) {
                         mHitKind = 1;
                     } else {
                         mHitKind = 0;
                     }
-                    SetAnimation(11);
+                    SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                 }
             }
             if (AdvanceMove(move, value) != 0) {

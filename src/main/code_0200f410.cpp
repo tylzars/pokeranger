@@ -283,7 +283,7 @@ void Player::SetupProbeRadius() {
 void Player::SetupMoveParams() {
     s32 rideKind = mRideKind;
     mCollisionMask.mCollision = 6;
-    if (rideKind == 1) {
+    if (rideKind == PLAYER_RIDE_KIND_DODO) {
         // The table values are in degrees, pixels and seconds; these become per-frame values.
         mBaseTurnPerFrame = (mPlayerParams->mDodoTurnDegrees * RADIANS_FULL_TURN / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mDodoSpeedEaseLimit << 9) / 0x3c;
@@ -296,7 +296,7 @@ void Player::SetupMoveParams() {
         mCollisionMask.mTerrain = 4;
         SetRadius(mPlayerParams->mDodoProbeRadius << 9);
         mBodyRadius = mPlayerParams->mDodoBodyRadius << 9;
-    } else if (rideKind == 2) {
+    } else if (rideKind == PLAYER_RIDE_KIND_DODORIO) {
         mBaseTurnPerFrame = (mPlayerParams->mDodorioTurnDegrees * RADIANS_FULL_TURN / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mDodorioSpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mDodorioWalkAccel << 9) / 0xe10;
@@ -308,7 +308,7 @@ void Player::SetupMoveParams() {
         mCollisionMask.mTerrain = 4;
         SetRadius(mPlayerParams->mDodorioProbeRadius << 9);
         mBodyRadius = mPlayerParams->mDodorioBodyRadius << 9;
-    } else if (rideKind == 3) {
+    } else if (rideKind == PLAYER_RIDE_KIND_LAPLACE) {
         mBaseTurnPerFrame = (mPlayerParams->mLaplaceTurnDegrees * RADIANS_FULL_TURN / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mLaplaceSpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mLaplaceWalkAccel << 9) / 0xe10;
@@ -320,7 +320,7 @@ void Player::SetupMoveParams() {
         mCollisionMask.mTerrain = -21;
         SetRadius(mPlayerParams->mLaplaceProbeRadius << 9);
         mBodyRadius = mPlayerParams->mLaplaceBodyRadius << 9;
-    } else if (rideKind == 4) {
+    } else if (rideKind == PLAYER_RIDE_KIND_SUBMARINE) {
         mBaseTurnPerFrame = 0xd6;
         mSpeedEaseLimit = (mPlayerParams->mRide4SpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mRide4WalkAccel << 9) / 0xe10;
@@ -400,7 +400,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
     self->mStateHeld = 0;
     self->mLadderEndPos.x = self->mLadderEndPos.y = self->mLadderEndPos.z = 0;
     self->mLadderCameraOffset.x = self->mLadderCameraOffset.y = self->mLadderCameraOffset.z = 0;
-    self->mRideKind = 0;
+    self->mRideKind = PLAYER_RIDE_KIND_NONE;
     self->mRideHandle.mCharacter = NULL;
     self->mRideDataFile = NULL;
     self->mSurfaceEffect.mEmitter = NULL;
@@ -439,7 +439,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mStatusValues.mStatusFlags = spawn->mStatusValues.mValues[5];
         characterIndex = PLAYER_CHARACTER_HERO;
         rideKind = spawn->mRideKind;
-        if (rideKind == 4) {
+        if (rideKind == PLAYER_RIDE_KIND_SUBMARINE) {
             rideKind = characterIndex;
         }
         if (self->mKind == 1) {
@@ -447,7 +447,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             self->mPartyIndex = (signed char) spawn->mPlayerIndex;
             self->mRecentPositionCount = 0;
             if (map != NULL && UsesRide4(map)) {
-                self->SetupRide(4, FALSE);
+                self->SetupRide(PLAYER_RIDE_KIND_SUBMARINE, FALSE);
                 if (self->GetPlayerKind() == 0) {
                     characterIndex = PLAYER_CHARACTER_HERO_ZERO1;
                 } else if (self->GetPlayerKind() == 1) {
@@ -456,7 +456,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
                     characterIndex = PLAYER_CHARACTER_HERO_ZERO1;
                 }
             } else {
-                if (spawn->mRideKind == 4) {
+                if (spawn->mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
                     ClearPartyRide(&gGameData->mParties[self->mPartyIndex]);
                 }
                 for (i = 0; i < 3; i++) {
@@ -559,7 +559,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mScale.y = scale.y;
         self->mScale.z = scale.z;
         SetZSortPolygonAttr(*self, 0, 0, 3, 21, 30, 0);
-        if (rideKind != 0) {
+        if (rideKind != PLAYER_RIDE_KIND_NONE) {
             self->SetupRide(rideKind, FALSE);
         }
         self->mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
@@ -750,19 +750,19 @@ BOOL Player::ApplyMotion(s32 motion) {
     s32 rideDescIndex;
     applied = 0;
     descIndex = gPlayerMotions[motion].mDescIndex;
-    if (mRideKind != 0) {
+    if (mRideKind != PLAYER_RIDE_KIND_NONE) {
         descIndex = gPlayerMotions[motion].mRidingDescIndex;
     }
     // These three have their own version for each ride.
     if (descIndex == 14) {
         switch (mRideKind) {
-            case 1:
+            case PLAYER_RIDE_KIND_DODO:
                 descIndex = 24;
                 break;
-            case 2:
+            case PLAYER_RIDE_KIND_DODORIO:
                 descIndex = 27;
                 break;
-            case 3:
+            case PLAYER_RIDE_KIND_LAPLACE:
                 descIndex = 29;
                 break;
             default:
@@ -771,13 +771,13 @@ BOOL Player::ApplyMotion(s32 motion) {
         }
     } else if (descIndex == 15) {
         switch (mRideKind) {
-            case 1:
+            case PLAYER_RIDE_KIND_DODO:
                 descIndex = 25;
                 break;
-            case 2:
+            case PLAYER_RIDE_KIND_DODORIO:
                 descIndex = 28;
                 break;
-            case 3:
+            case PLAYER_RIDE_KIND_LAPLACE:
                 descIndex = 30;
                 break;
             default:
@@ -786,13 +786,13 @@ BOOL Player::ApplyMotion(s32 motion) {
         }
     } else if (descIndex == 16) {
         switch (mRideKind) {
-            case 1:
+            case PLAYER_RIDE_KIND_DODO:
                 descIndex = 26;
                 break;
-            case 2:
+            case PLAYER_RIDE_KIND_DODORIO:
                 descIndex = 27;
                 break;
-            case 3:
+            case PLAYER_RIDE_KIND_LAPLACE:
                 descIndex = 29;
                 break;
             default:
@@ -824,7 +824,7 @@ BOOL Player::ApplyMotion(s32 motion) {
             applied = 1;
         }
         // The Pokemon being ridden changes with the player.
-        if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
+        if (mRideKind != PLAYER_RIDE_KIND_NONE && mRideAnimator.mBillboard != 0) {
             rideDescIndex = gPlayerMotions[motion].mRidePokemonDescIndex;
             if (mRideAnimator.mDirectionMode != gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode) {
                 mRideAnimator.mDirectionMode = gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode;
@@ -894,7 +894,7 @@ void Player::SetAnimUpdatesEnabled(BOOL enabled) {
     }
     if (enabled != 0) {
         SetCharacterHeading(this, mSavedHeading);
-        if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
+        if (mRideKind != PLAYER_RIDE_KIND_NONE && mRideAnimator.mBillboard != 0) {
             SetRideHeading(mSavedHeading);
         }
     } else {
@@ -1612,7 +1612,7 @@ void Player::ApplyHitArea(HitArea *area) {
             ResizeVec(&push, (mPlayerParams->mKnockbackSpeed << 12) / 100);
         }
         push.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
-        if (mRideKind != 0) {
+        if (mRideKind != PLAYER_RIDE_KIND_NONE) {
             EnterRideDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
         } else {
             EnterDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
@@ -1631,7 +1631,7 @@ void Player::ApplyHitArea(HitArea *area) {
             ResizeVec(&push, (mPlayerParams->mStatusHitSpeed << 12) / 100);
         }
         push.y = (mPlayerParams->mStatusHitRiseSpeed << 9) / 60;
-        if (mRideKind != 0) {
+        if (mRideKind != PLAYER_RIDE_KIND_NONE) {
             EnterRideDamageState(&push, (mPlayerParams->mStatusHitGravity << 9) / 3600);
         } else {
             EnterDamageState(&push, (mPlayerParams->mStatusHitGravity << 9) / 3600);
@@ -1769,7 +1769,7 @@ void StartLandingFgm(MapFgmHandle *handles) {
 }
 
 void Player::ReleaseRide() {
-    if (mRideKind != 0) {
+    if (mRideKind != PLAYER_RIDE_KIND_NONE) {
         if (mRideDataFile != NULL) {
             ReleaseDataFileRef(mRideDataFile);
             mRideDataFile = NULL;
@@ -1785,17 +1785,17 @@ void Player::ReleaseRide() {
             mDrawFlags &= ~BILLBOARD_FLAG_REVERSE_PARTS;
         }
     }
-    mRideKind = 0;
+    mRideKind = PLAYER_RIDE_KIND_NONE;
     SetupMoveParams();
 }
 
 void Player::SetupRide(s32 rideKind, BOOL loadFile) {
     Vec3 scale;
     if (loadFile != 0) {
-        if (mRideKind != 0) {
+        if (mRideKind != PLAYER_RIDE_KIND_NONE) {
             ReleaseRide();
         }
-        if (rideKind != 0) {
+        if (rideKind != PLAYER_RIDE_KIND_NONE) {
             mExtraBillboard = AllocBillboard(gBillboardPool);
             if (mExtraBillboard != NULL) {
                 const RideData *rideData = &gRideData[rideKind];

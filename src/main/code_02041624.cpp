@@ -9,46 +9,46 @@ void Pokemon::SetFacing(int facing) {
     int oldFacing = mFacing;
     // In two animations of some species, a facing is one of two sprite sets shown on one of two sides.
     if (mAnimData4 != 0) {
-        if (mAnimation == 3) {
+        if (mAnimation == POKEMON_ANIM_ATTACK1) {
             switch (facing) {
-                case 0:
+                case POKEMON_FACING_DOWN_LEFT:
                     if (oldFacing != 0) {
                         SetCharacterAnim(this, 0, TRUE);
                     }
                     break;
-                case 1:
+                case POKEMON_FACING_UP_LEFT:
                     SetCharacterAnim(this, 0, TRUE);
-                    SetCharacterObjDesc(this, 4);
+                    SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK2);
                     break;
-                case 2:
+                case POKEMON_FACING_UP_RIGHT:
                     SetCharacterAnim(this, 1, TRUE);
-                    SetCharacterObjDesc(this, 4);
+                    SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK2);
                     break;
-                case 3:
+                case POKEMON_FACING_DOWN_RIGHT:
                     if (oldFacing != 1) {
                         SetCharacterAnim(this, 1, TRUE);
                     }
                     break;
             }
-        } else if (mAnimation == 4) {
+        } else if (mAnimation == POKEMON_ANIM_ATTACK2) {
             switch (facing) {
-                case 0:
+                case POKEMON_FACING_DOWN_LEFT:
                     SetCharacterAnim(this, 0, TRUE);
-                    SetCharacterObjDesc(this, 3);
+                    SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK1);
                     break;
-                case 1:
+                case POKEMON_FACING_UP_LEFT:
                     if (oldFacing != 0) {
                         SetCharacterAnim(this, 0, TRUE);
                     }
                     break;
-                case 2:
+                case POKEMON_FACING_UP_RIGHT:
                     if (oldFacing != 1) {
                         SetCharacterAnim(this, 1, TRUE);
                     }
                     break;
-                case 3:
+                case POKEMON_FACING_DOWN_RIGHT:
                     SetCharacterAnim(this, 1, TRUE);
-                    SetCharacterObjDesc(this, 3);
+                    SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK1);
                     break;
             }
         } else if (facing != oldFacing) {

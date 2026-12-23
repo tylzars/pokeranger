@@ -212,11 +212,11 @@ void UpdateCharacterAfterMove(Player *character) {
         }
         s32 rideKind = character->mRideKind;
         switch (rideKind) {
-            case 1:
-            case 2:
+            case PLAYER_RIDE_KIND_DODO:
+            case PLAYER_RIDE_KIND_DODORIO:
                 AddSignedStat64(gPlayStats, 0x14000002, distance);
                 break;
-            case 0: {
+            case PLAYER_RIDE_KIND_NONE: {
                 u8 hasFlag = character->mPlayerPad.mSteeredByTouch;
                 AddSignedStat64(gPlayStats, 0x14000000, distance);
                 if (hasFlag != 0) {

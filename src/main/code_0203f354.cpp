@@ -64,59 +64,59 @@ BOOL Pokemon::TryStartActionState() {
     }
     if (state == 0) {
         switch (action) {
-            case 0x40:
+            case POKEMON_ACTION_TIMED_REST:
                 mRestOverrideState = 1;
                 mStateValue = GetCaptureActionTime();
                 state = (u16) GetRestState();
                 break;
-            case 0x28:
+            case POKEMON_ACTION_RANDOM_TARGET_MOVE:
                 state = TryPickRandomTarget();
                 break;
-            case 0x20:
+            case POKEMON_ACTION_RECORD_EFFECT:
                 mRepeatsEffect = 1;
                 state = GetRecordEffectState();
                 break;
-            case 0x24:
+            case POKEMON_ACTION_SMOKE_EFFECT:
                 state = GetRecordEffectState();
                 if (state == POKEMON_STATE_RECORD_EFFECT) {
                     state = POKEMON_STATE_SMOKE_EFFECT;
                 }
                 break;
-            case 0x38:
+            case POKEMON_ACTION_SPAWN_PAIR:
                 if (mHiddenInObject == 0 && mState != POKEMON_STATE_SPAWN_PAIR) {
                     state = POKEMON_STATE_SPAWN_PAIR;
                 }
                 break;
-            case 0x2a:
+            case POKEMON_ACTION_JUMP_RUN_OFF_EFFECT:
                 mSpawnsEffect7a = 1;
                 mJumpStreamSoundEnabled = 0;
                 mStateValue = GetCaptureActionTime();
                 state = POKEMON_STATE_JUMP_THEN_RUN_OFF;
                 break;
-            case 0x2b:
+            case POKEMON_ACTION_JUMP_RUN_OFF:
                 mSpawnsEffect7a = 0;
                 mJumpStreamSoundEnabled = 0;
                 mStateValue = GetCaptureActionTime();
                 state = POKEMON_STATE_JUMP_THEN_RUN_OFF;
                 break;
-            case 0x39:
+            case POKEMON_ACTION_BLOCK_CAPTURE:
                 state = POKEMON_STATE_BLOCK_CAPTURE;
                 break;
-            case 0x3a:
+            case POKEMON_ACTION_SHAKE:
                 state = POKEMON_STATE_SHAKE;
                 break;
-            case 0x3b:
+            case POKEMON_ACTION_HIDDEN_RUN:
                 state = POKEMON_STATE_HIDDEN_RUN;
                 break;
-            case 0x3c:
+            case POKEMON_ACTION_WARP:
                 state = POKEMON_STATE_WARP;
                 break;
-            case 0x3d:
+            case POKEMON_ACTION_STREAM_SOUND:
                 if (mState != POKEMON_STATE_STREAM_SOUND) {
                     state = POKEMON_STATE_STREAM_SOUND;
                 }
                 break;
-            case 0x3f:
+            case POKEMON_ACTION_POLYGON_EFFECT:
                 if (mState != POKEMON_STATE_POLYGON_EFFECT) {
                     state = mHeading;
                     Vec3 *position = GetPosition();

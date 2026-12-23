@@ -1056,7 +1056,7 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
     party->mMemberCount = 1;
     party->mMembers[0].mKind = PARTY_MEMBER_PLAYER;
     party->mMembers[0].mData.mRecord.mPlayer.mPlayerKind = 1;
-    party->mMembers[0].mData.mRecord.mPlayer.mRideKind = 0;
+    party->mMembers[0].mData.mRecord.mPlayer.mRideKind = PLAYER_RIDE_KIND_NONE;
     __clear(zeroes, 12);
     party->mMembers[0].mData.mRecord.mPlayer.mStatusValues.mValues[0] = zeroes[0];
     party->mMembers[0].mData.mRecord.mPlayer.mStatusValues.mValues[1] = zeroes[1];
@@ -1832,7 +1832,7 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
         Player *player = (Player *) character;
         spawnMgr = character->mAccessMap->mSpawnMgr;
         entry.mPlayerKind = 2;
-        entry.mRideKind = 0;
+        entry.mRideKind = PLAYER_RIDE_KIND_NONE;
         __clear(zeroes, 12);
         entry.mStatusValues.mValues[0] = zeroes[0];
         entry.mStatusValues.mValues[1] = zeroes[1];

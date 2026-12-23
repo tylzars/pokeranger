@@ -12,36 +12,36 @@ void Pokemon::SetAnimation(int animation) {
         if (mAnimData4 != 0) {
             facing = mFacing;
             // In these two animations mFacing holds one of two sides, turned back here.
-            if (oldAnimation == 3) {
+            if (oldAnimation == POKEMON_ANIM_ATTACK1) {
                 if (facing == 0) {
-                    facing = 0;
+                    facing = POKEMON_FACING_DOWN_LEFT;
                 } else {
-                    facing = 3;
+                    facing = POKEMON_FACING_DOWN_RIGHT;
                 }
-            } else if (oldAnimation == 4) {
+            } else if (oldAnimation == POKEMON_ANIM_ATTACK2) {
                 if (facing == 0) {
-                    facing = 1;
+                    facing = POKEMON_FACING_UP_LEFT;
                 } else {
-                    facing = 2;
+                    facing = POKEMON_FACING_UP_RIGHT;
                 }
             }
-            if (animation == 3) {
+            if (animation == POKEMON_ANIM_ATTACK1) {
                 switch (facing) {
-                    case 0:
+                    case POKEMON_FACING_DOWN_LEFT:
                         SetCharacterAnim(this, 0, TRUE);
-                        SetCharacterObjDesc(this, 3);
+                        SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK1);
                         break;
-                    case 1:
+                    case POKEMON_FACING_UP_LEFT:
                         SetCharacterAnim(this, 0, TRUE);
-                        SetCharacterObjDesc(this, 4);
+                        SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK2);
                         break;
-                    case 2:
+                    case POKEMON_FACING_UP_RIGHT:
                         SetCharacterAnim(this, 1, TRUE);
-                        SetCharacterObjDesc(this, 4);
+                        SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK2);
                         break;
-                    case 3:
+                    case POKEMON_FACING_DOWN_RIGHT:
                         SetCharacterAnim(this, 1, TRUE);
-                        SetCharacterObjDesc(this, 3);
+                        SetCharacterObjDesc(this, POKEMON_ANIM_ATTACK1);
                         break;
                 }
             } else {

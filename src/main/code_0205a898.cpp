@@ -429,7 +429,7 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
     Pokemon *character;
     s32 index;
     params.mSpecies = pokemonId;
-    params.mKind = 0;
+    params.mKind = POKEMON_KIND_FIELD;
     params.mPokemonFlags = 0;
     Vec3 position = GetSpawnPosition(map, x, z);
     params.mPosition.x = position.x;
@@ -465,7 +465,7 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     s32 index;
     position.y += height << 9;
     params.mSpecies = pokemonId;
-    params.mKind = 0;
+    params.mKind = POKEMON_KIND_FIELD;
     params.mPokemonFlags = 0;
     params.mPosition.x = position.x;
     params.mPosition.y = position.y;
@@ -497,7 +497,7 @@ Pokemon *SpawnJumpAheadPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, 
     Pokemon *character;
     s32 index;
     params.mSpecies = pokemonId;
-    params.mKind = 0;
+    params.mKind = POKEMON_KIND_FIELD;
     params.mPokemonFlags = 0;
     Vec3 position = GetSpawnPosition(map, x, z);
     params.mPosition.x = position.x;
@@ -611,7 +611,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
                 firstMetOrFlags = slot->mCharacterSpawn->mFlags;
             }
             params.mPlayerKind = 2;
-            params.mRideKind = 0;
+            params.mRideKind = PLAYER_RIDE_KIND_NONE;
             __clear(zeroes, 12);
             params.mStatusValues.mValues[0] = zeroes[0];
             params.mStatusValues.mValues[1] = zeroes[1];
@@ -652,7 +652,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             params.mHeading = GetAngleFromDegrees(value);
             // Spawn flags can put the character on a ride, disable it or make it hover.
             if ((firstMetOrFlags & 0x80) != 0) {
-                params.mRideKind = 2;
+                params.mRideKind = PLAYER_RIDE_KIND_DODORIO;
             }
             Player *player = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
             character = player;

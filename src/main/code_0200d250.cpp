@@ -77,7 +77,7 @@ void Player::UpdateSounds() {
         return;
     }
     s32 ground = GetProbeTerrainAt(*this, GetPosition());
-    if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
+    if (mRideKind == PLAYER_RIDE_KIND_NONE || mRideAnimator.mBillboard == 0) {
         s32 soundId;
         BOOL playStep;
         soundId = playStep = 0;
@@ -99,8 +99,8 @@ void Player::UpdateSounds() {
                 }
             } else if (motion == PLAYER_MOTION_RIDE_WALK) {
                 switch (*(s32 *) &mRideKind) {
-                    case 1:
-                    case 2:
+                    case PLAYER_RIDE_KIND_DODO:
+                    case PLAYER_RIDE_KIND_DODORIO:
                         if (PassesFrame(prevFrame, frame, playRate, 0xa000) != FALSE ||
                             PassesFrame(prevFrame, frame, playRate, 0x18000) != FALSE) {
                             playStep = TRUE;
@@ -162,7 +162,7 @@ void Player::UpdateSounds() {
         mStateFgmId = 0;
     }
     // This kind of ride has its own looping sound, plus another sound every five seconds.
-    if (mRideKind == 4) {
+    if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
         MapFgmHandle *loopSound = &mFgmHandles[1];
         if (mStateFgmId == 0) {
             mStateFgmId = SE_SUBMARINE;

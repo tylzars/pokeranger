@@ -4467,7 +4467,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         case 15: {
             position = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
             spawn.mPlayerKind = 2;
-            spawn.mRideKind = 2;
+            spawn.mRideKind = PLAYER_RIDE_KIND_DODORIO;
             __clear(zeroes, 12);
             spawn.mStatusValues.mValues[0] = zeroes[0];
             spawn.mStatusValues.mValues[1] = zeroes[1];
@@ -5126,7 +5126,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         request.mSpawnMapId = 0;
         request.mSpawnId = -1;
         request.mSourcePokemon = NULL;
-        request.mKind = 1;
+        request.mKind = POKEMON_KIND_FOLLOWER;
         request.mPartyIndex = mPartyIndex;
         request.mUnk_2a = 0;
         Pokemon *character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mAccessMap);
@@ -5179,7 +5179,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 request.mSpawnMapId = character->GetSpawnMapId();
                 request.mSpawnId = character->GetSpawnId();
                 request.mSourcePokemon = NULL;
-                request.mKind = 1;
+                request.mKind = POKEMON_KIND_FOLLOWER;
                 request.mPartyIndex = mPartyIndex;
                 request.mUnk_2a = 0;
                 u16 oldValue = character->mSpawnCharacterId;

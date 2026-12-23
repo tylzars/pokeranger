@@ -94,6 +94,11 @@ inline void MapColl::SetRadius(s32 radius) {
 #define LINE_TYPE_ESP 14
 #define LINE_TYPE_DRAGON 15
 #define LINE_TYPE_AKU 16
+// mFacing values of a Pokemon
+#define POKEMON_FACING_DOWN_LEFT 0
+#define POKEMON_FACING_UP_LEFT 1
+#define POKEMON_FACING_UP_RIGHT 2
+#define POKEMON_FACING_DOWN_RIGHT 3
 class Character : public CharacterHandleKey,
                   public Billboard,
                   public CollCommon,

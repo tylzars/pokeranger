@@ -125,8 +125,8 @@ void Player::ClearVelocity() {
 s32 Player::GetStepFgm(s32 terrain) {
     s32 fgm = GetTerrainStepFgm(&mAccessMap, terrain);
     switch (mRideKind) {
-        case 1:
-        case 2:
+        case PLAYER_RIDE_KIND_DODO:
+        case PLAYER_RIDE_KIND_DODORIO:
             if (fgm != 0x40) {
                 fgm = 0x51;
             }

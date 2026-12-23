@@ -21,7 +21,7 @@ u16 Pokemon::PickKind2IdleState() {
     }
     // Two actions only change how the Pokemon rests or runs.
     switch (GetIdleAction()) {
-        case 26:
+        case POKEMON_IDLE_ACTION_TIMED_REST:
             if (IsFullyInView(this) != FALSE) {
                 if (MapRandomBelow(100) < chance) {
                     if (mRestOverrideState == 0) {
@@ -33,7 +33,7 @@ u16 Pokemon::PickKind2IdleState() {
                 }
             }
             break;
-        case 27:
+        case POKEMON_IDLE_ACTION_RUN:
             if (IsFullyInView(this) != FALSE) {
                 if (MapRandomBelow(100) < chance) {
                     mRunning = TRUE;
@@ -43,7 +43,7 @@ u16 Pokemon::PickKind2IdleState() {
     }
     // The other actions wait until the no-action time is over.
     if (noActionTimer == 0) {
-        if (GetIdleAction() == 8) {
+        if (GetIdleAction() == POKEMON_IDLE_ACTION_FADE) {
             if (IsFullyInView(this) != FALSE && MapRandomBelow(100) < chance) {
                 mActionEffectTimer = 1;
             } else {
@@ -51,104 +51,104 @@ u16 Pokemon::PickKind2IdleState() {
             }
         }
         if (chance > MapRandomBelow(100)) {
-            if (GetIdleAction() == 22) {
+            if (GetIdleAction() == POKEMON_IDLE_ACTION_MOVE_ATTACK) {
                 return POKEMON_STATE_MOVE_ATTACK;
             }
             if (IsInView() != FALSE) {
                 switch (GetIdleAction()) {
-                    case 1:
+                    case POKEMON_IDLE_ACTION_RECORD_EFFECT:
                         if (IsFullyInView(this) != FALSE) {
                             mRepeatsEffect = TRUE;
                             return POKEMON_STATE_RECORD_EFFECT;
                         }
                         break;
-                    case 2:
+                    case POKEMON_IDLE_ACTION_RECORD_EFFECT_HEADING_IN_VIEW:
                         if (IsFullyInView(this) != FALSE && IsHeadingOutOfView(this) == FALSE) {
                             mRepeatsEffect = TRUE;
                             return POKEMON_STATE_RECORD_EFFECT;
                         }
                         break;
-                    case 3:
+                    case POKEMON_IDLE_ACTION_RECORD_EFFECT_OR_TURN:
                         if (IsFullyInView(this) != FALSE && IsHeadingOutOfView(this) == FALSE) {
                             mRepeatsEffect = TRUE;
                             return POKEMON_STATE_RECORD_EFFECT;
                         }
                         return POKEMON_STATE_TURN_TO_FOCUS;
-                    case 7:
+                    case POKEMON_IDLE_ACTION_SMOKE_EFFECT:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_SMOKE_EFFECT;
                         }
                         break;
-                    case 23:
+                    case POKEMON_IDLE_ACTION_WEIGHTED_SMOKE_EFFECT:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_WEIGHTED_SMOKE_EFFECT;
                         }
                         break;
-                    case 11:
+                    case POKEMON_IDLE_ACTION_BLOCK_CAPTURE:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_BLOCK_CAPTURE;
                         }
                         break;
-                    case 6:
+                    case POKEMON_IDLE_ACTION_LANDING:
                         return POKEMON_STATE_LANDING;
-                    case 15:
+                    case POKEMON_IDLE_ACTION_SPAWN_PAIR:
                         if (mHiddenInObject == 0 && IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_SPAWN_PAIR;
                         }
                         break;
-                    case 16:
+                    case POKEMON_IDLE_ACTION_CIRCLING:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_CIRCLING;
                         }
                         break;
-                    case 17:
+                    case POKEMON_IDLE_ACTION_HIDDEN_RUN:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_HIDDEN_RUN;
                         }
                         break;
-                    case 14:
+                    case POKEMON_IDLE_ACTION_TARGET_OTHER:
                         return PickOtherAsTarget();
-                    case 18:
+                    case POKEMON_IDLE_ACTION_ATTACK:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_ATTACK;
                         }
                         break;
-                    case 12:
+                    case POKEMON_IDLE_ACTION_STREAM_SOUND:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_STREAM_SOUND;
                         }
                         break;
-                    case 13:
+                    case POKEMON_IDLE_ACTION_REACTING_STREAM_SOUND:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_REACTING_STREAM_SOUND;
                         }
                         break;
-                    case 5:
+                    case POKEMON_IDLE_ACTION_PEEK_OUT:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_PEEK_OUT;
                         }
                         break;
-                    case 21:
+                    case POKEMON_IDLE_ACTION_SHAKE:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_SHAKE;
                         }
                         break;
-                    case 9:
+                    case POKEMON_IDLE_ACTION_ACTION_EFFECT:
                         if (mActionEffectTimer == 0 && IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_ACTION_EFFECT;
                         }
                         break;
-                    case 20:
+                    case POKEMON_IDLE_ACTION_AHEAD_EFFECT:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_AHEAD_EFFECT;
                         }
                         break;
-                    case 24:
+                    case POKEMON_IDLE_ACTION_WARP:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_WARP;
                         }
                         break;
-                    case 25:
+                    case POKEMON_IDLE_ACTION_POLYGON_EFFECT:
                         // Aim for a point straight ahead at the action's distance.
                         if (IsFullyInView(this) != FALSE) {
                             s32 heading = mHeading;
@@ -168,12 +168,12 @@ u16 Pokemon::PickKind2IdleState() {
                             return POKEMON_STATE_POLYGON_EFFECT;
                         }
                         break;
-                    case 28:
+                    case POKEMON_IDLE_ACTION_CIRCLE_POINT:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_CIRCLE_POINT;
                         }
                         break;
-                    case 29:
+                    case POKEMON_IDLE_ACTION_DROP_SHAKE:
                         if (mFlying == 0 && IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_DROP_SHAKE;
                         }

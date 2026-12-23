@@ -106,7 +106,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
         ResizeVec(&velocity, speed);
     }
     // On some maps one ride follows the camera and not its own velocity.
-    if (character->mRideKind == 4) {
+    if (character->mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
         mapParam = (character->mAccessMap)->mParams;
         mapParamFlag = mapParam != NULL ? mapParam->mUseRide4 != 0 : FALSE;
         if (mapParamFlag != 0) {
