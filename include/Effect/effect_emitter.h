@@ -7,7 +7,6 @@
 #include "Effect/effect_csv_tables.h"
 
 struct HitArea;
-class EffectMgr;
 class Character;
 
 // One spawned effect id: the slot its effect objects are made from

@@ -42,8 +42,6 @@ Vec3 GetLineTouchMapPos(CaptureLine *line);
 BOOL GetLineTailScreenPos(CaptureLine *line, s32 *screenPos);
 BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos);
 
-struct HitArea;
-
 // Left x, left y, right x and right y of the line at one point.
 struct LineEdge {
     /* 0x0 */ s32 mCoords[4];

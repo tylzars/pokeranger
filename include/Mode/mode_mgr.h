@@ -49,12 +49,10 @@ extern "C" char SDK_OVERLAY_OV002_ID[];
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 class Character;
-struct SaveData;
 struct TrialParams;
 struct TrialResult;
 struct CaptureResults;
 struct CompeResult;
-class MapCamera;
 class Pokemon;
 struct ModeBank;
 struct TrialTableEntry;
@@ -66,7 +64,6 @@ class CaptureRequest;
 void QueueClearVideoMemory(ModeBank &bank);
 
 void QueueDisableVramBanks(ModeBank *bank);
-
 
 typedef struct MicrophoneHistory {
     MicrophoneHistory();

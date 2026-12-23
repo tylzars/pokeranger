@@ -12,8 +12,6 @@
 #include "Effect/polygon_effect.h"
 #include "Character/character.h"
 
-struct HitArea;
-
 void SetEffectHitCallbackBySerial(EffectMgr *manager, EffectHandle *handle, void (*callback)(HitArea *, HitArea *));
 void SetEffectViewCullBySerial(EffectMgr *manager, EffectHandle *handle, s32 cull);
 EffectControl *FindFirstEffectBySerial(EffectMgr *manager, EffectHandle *handle);

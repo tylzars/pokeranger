@@ -8,7 +8,6 @@ struct SaveFileMgr;
 namespace HSN {
 class ControllerStd;
 }
-class ModeMgr;
 
 BOOL IsSleepAllowed(Game *system);
 BOOL IsResetAllowed(Game *system);

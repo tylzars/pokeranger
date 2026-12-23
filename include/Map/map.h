@@ -31,8 +31,6 @@ typedef struct MissionPoint {
 #include "Effect/effect_sound_queue.h"
 #include "Map/gene_list_and_conditions.h"
 
-struct MenuParams;
-
 class MapSnatch;
 
 inline BillboardPool::BillboardPool() {
@@ -76,24 +74,14 @@ struct AreaTrigger;
 
 struct MapLoadParams;
 struct MapCreateParams;
-class EffectControl;
-struct EffectEmitter;
-class MapBg;
 class MapSpecial;
 
-struct SeededRandomState;
 class Map;
 class Pokemon;
-class MapCamera;
 struct CaptureLine;
 struct SaveData;
-struct MapRecord;
-struct MapSpawnMgr;
-struct MapArrows;
 
 #include "Map/stored_map_special.h"
-
-struct MapRecord;
 
 struct MapFgmStep {
     /* 00 */ u16 mTimer;
@@ -103,8 +91,6 @@ struct MapFgmStep {
 struct MapFgmSequence {
     /* 00 */ MapFgmStep mSteps[5];
 };
-
-struct BgAnimCommand;
 
 struct MapCollEntry {
     /* 00 */ s32 mTargetMapId;
@@ -128,7 +114,6 @@ struct MissionSpawnEntry {
     /* 04 */ u8 *mSpawnList;
 };
 
-struct MapCollHeader;
 struct MapCellOverride;
 struct MapCaptureRecord;
 struct MapEnvEntry;
@@ -190,8 +175,6 @@ struct MapEnvEntry;
 #define MAP_ENEMYBASE_C2 267
 #define MAP_ENEMYBASE_G2 268
 struct Yakumono;
-
-class Item;
 
 class MapYakumonoList {
 public:
@@ -773,7 +756,6 @@ typedef struct GlobalCollisionList : public CollisionList {
 } GlobalCollisionList;
 
 extern GlobalCollisionList gCollisionList;
-
 
 u16 GetMapDarkTintColor(Map *mapSnatch);
 void StartMapExtraTint(Map *mapSnatch, u32 color, u32 frames);

@@ -9,8 +9,6 @@
 #include "Mode/mode_mgr.h"
 #include "Graphics/vblank_interrupt.h"
 
-struct StreamSound;
-
 struct Game {
     Game();
     ~Game();

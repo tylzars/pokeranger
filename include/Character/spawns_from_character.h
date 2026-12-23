@@ -25,17 +25,8 @@ void SpawnPlainEffect(EffectHandle *handle, Character *owner, u32 effectId, Vec3
 // mSightedLineEnd and mPreferredLineEnd
 #define LINE_END_TAIL 1
 #define LINE_END_HEAD 2
-class MapSpecial;
-
-struct MapArrows;
-class MapBg;
-struct BgAnimCommand;
-struct YakumonoMessage;
-struct CharacterMgr;
 
 extern CharacterMgr *gCharacterMgr;
-
-struct MapSpawnMgr;
 
 struct MapObjectSpawnParams {
     /* 00 */ s32 mObjectId;

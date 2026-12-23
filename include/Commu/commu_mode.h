@@ -51,8 +51,6 @@ public:
 #include "Effect/effect_sequence.h"
 #include "Effect/effect_emitter.h"
 
-struct ObjDescEntry;
-
 class CommuSetString::CommuCursor : public Billboard {
 public:
     static void *operator new(unsigned long size) {
@@ -118,8 +116,6 @@ inline BgMgr::~BgMgr() {
 #define CHAR_DESC_BIRIBIRI 6
 #define CHAR_DESC_YATTA 7
 #define CHAR_DESC_ZANNEN 8
-
-struct RandomState;
 
 class CommuCharCtrl {
 public:
@@ -261,13 +257,10 @@ struct TitleBodyIds {
 #include "file_open_read_and_seek.h"
 #include "Character/character_mgr.h"
 
-
 struct SubBgFileNames {
     /* 00 */ const char *mSubBg0Name;
     /* 04 */ const char *mSubBg1Name;
 };
-
-class EffectMgr;
 
 void ModeCommuVBlank();
 void ShowObjAt(Obj *obj, s8 number, s32 x, s32 y);
@@ -401,11 +394,6 @@ class ModeCommu;
 #include "Message/msg_window_and_script.h"
 #include "Message/message_window.h"
 #include "Effect/effect_csv_tables.h"
-
-struct BgDesc;
-class CursorObjBase;
-class SubTextureObj;
-class MenuTitleIcon;
 
 class CommuAntennaObj;
 

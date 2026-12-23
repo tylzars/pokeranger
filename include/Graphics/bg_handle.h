@@ -28,8 +28,6 @@ struct BgHandleTable {
 
 extern BgHandleEntry *gBgHandleEntries;
 
-class BgHandle;
-
 void SetBgHandleRegistered(BgHandle *handle, BOOL registered);
 
 void ActivateBgHandle(BgHandle &handle);

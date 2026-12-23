@@ -22,8 +22,6 @@ struct AreaTrigger {
     /* 0x28 */ Condition mConditions[4];
 };
 
-struct MapRecord;
-
 void DeleteDeliveryMission(MissionData *missionData);
 void UnloadMissionFile(MissionData *missionData);
 void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save);

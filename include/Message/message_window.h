@@ -28,7 +28,6 @@ MessageWindow *FindMessageWindowByKind(MessageWindowMgr *mgr, u8 kind);
 void RemoveMessageWindow(MessageWindowMgr *mgr, MessageWindow *window);
 
 struct MessageColors;
-struct HeapBlock;
 
 typedef void (*BgLoadFunc)(const void *source, s32 offset, s32 size);
 

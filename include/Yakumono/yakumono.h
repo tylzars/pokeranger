@@ -22,16 +22,9 @@
 // mCellRectKind: the object overrides map cells.
 #define CELL_RECT_KIND_OVERRIDE 1
 struct Billboard;
-struct ObjDescEntry;
-class Map;
-struct SegmentChain;
-struct MapCellOverride;
-struct HitArea;
-struct EffectEmitter;
 struct YakumonoRow;
 
 struct Yakumono;
-struct MapObjectSpawnParams;
 
 struct YakumonoDrawDesc {
     /* 00 */ const char *mFileName;

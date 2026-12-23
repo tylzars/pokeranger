@@ -30,9 +30,6 @@ void QueueSubBg1ScreenUpload(const void *source, s32 offset, s32 size);
 void QueueSubBg2ScreenUpload(const void *source, s32 offset, s32 size);
 void QueueSubBg3ScreenUpload(const void *source, s32 offset, s32 size);
 
-
-struct RegionBlock;
-
 // control codes in message text
 #define MSG_CODE_CLEAR 12
 #define MSG_CODE_KEY_WAIT 13
@@ -154,9 +151,6 @@ inline FontHolder::~FontHolder() {
     }
     gFontHolder = NULL;
 }
-
-
-struct HeapBlock;
 
 class ObjOpenWin : public ObjBase {
 public:

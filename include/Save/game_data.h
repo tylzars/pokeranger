@@ -47,8 +47,6 @@ typedef struct PokemonDataTable {
 
 extern PokemonDataTable *gPokemonDataTable;
 
-class Player;
-
 // mKind values of a party member
 // Spawn character ids that mark the partner and the Pokemon over the party limit
 #define SPAWN_CHARACTER_ID_PARTNER 0xff00
@@ -265,7 +263,6 @@ void InitParty(Party *party, s32 playerIndex);
 #include "Item/item_table.h"
 
 struct PlayerRecord;
-struct ItemFlagEntry;
 struct ItemDesc;
 
 void SetZukanEntryCaptured(PlayerRecord *record, s32 speciesNo);
@@ -379,8 +376,6 @@ struct PlayerRecord {
 u32 GetPartnerSpecies(PlayerRecord *record);
 
 #include "Yakumono/map_object_records.h"
-
-struct MenuMgr;
 
 // No mission: what FindFlaggedMissionByStatus gives and the menus hold without one.
 #define MISSION_ID_NONE 0x1000
@@ -835,8 +830,6 @@ BOOL IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber);
 
 BOOL IsYakumonoReactionSeen(PlayerRecord *record, u32 yakumonoId);
 BOOL IsYakumonoEntrySeen(PlayerRecord *record, u32 yakumonoId);
-
-struct PlayStats;
 
 struct MissionProgressRow {
     /* 0x0 */ u32 mProgress;

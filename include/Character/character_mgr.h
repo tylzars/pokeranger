@@ -22,8 +22,6 @@
 #include "Memory/new_and_delete.h"
 #include "Character/character_script_remove.h"
 
-struct ObjDescEntry;
-
 struct OutlineColorPulse {
     /* 0x00 */ u16 mFirstColor;
     /* 0x02 */ u16 mSecondColor;
@@ -32,14 +30,7 @@ struct OutlineColorPulse {
 
 class Map;
 class Player;
-struct MapSpawnMgr;
 struct Billboard;
-struct ObjDescEntry;
-struct MissionDataView;
-class Control;
-struct CachedDataFileRef;
-struct ScriptThread;
-struct MissionState;
 
 struct PlayerParams;
 struct NpcParams;
@@ -68,7 +59,6 @@ struct StatusValues {
 };
 
 class Pokemon;
-
 
 struct PlayerMemberRecord;
 class CharacterList;
@@ -445,7 +435,6 @@ inline void *operator new(unsigned long a, CharacterMgr *b) {
     return FindFreeControl(b);
 }
 Character *TakeFreeCharacter(CharacterMgr *mgr);
-class MapCamera;
 void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount);
 void UnlinkCharacter(CharacterMgr *mgr, Character *character);
 void AddFreeCharacter(CharacterMgr *mgr, Character *character);
@@ -478,7 +467,6 @@ class Character;
 #define WAIT_CONTROLS_SKIP_FOLLOWERS 1
 // SetAllWaitControls flag: leaves characters that have a control alone.
 #define WAIT_CONTROLS_SKIP_CONTROLLED 2
-
 
 void SetRunCurveControl(CharacterMgr *mgr, Character *character, s32 heading, s32 endHeading, s32 curveDelay);
 void SetRunPointsControl(CharacterMgr *mgr, Character *character, s32 firstPoint, s32 endPoint);

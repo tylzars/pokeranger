@@ -11,9 +11,6 @@
 #include "Mode/mode_mgr.h"
 #define DICTIONARY_ROW_COUNT 6
 
-struct BgDesc;
-class CursorObjBase;
-
 void ModeDictionaryVBlank();
 
 #define DICTIONARY_ENTRY_COUNT 80

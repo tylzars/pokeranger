@@ -34,14 +34,9 @@
 #include "Map/map.h"
 
 class Character;
-class Map;
-struct PlayerMemberRecord;
 struct YakuMessageEntry;
 struct MapEventEntry;
-struct CharacterSpawn;
-struct PlayerData;
 struct AreaTrigger;
-struct MissionPoint;
 struct MissionInfo;
 
 extern PlayerData *gPlayerData;
@@ -278,16 +273,12 @@ BOOL IsOnRecallLadder(Player *character);
 BOOL IsTouchAllowed(Player *character);
 BOOL IsMenuOpenAllowed(Player *character);
 
-
 BOOL ShouldSkipUpdate(Player *character);
 void KeepPlayerHeldInput(Player *character);
 void IgnorePlayerHeldInput(Player *character);
 BOOL IsMemberRecallAllowed(Player *character);
 
-
 void SetCharacterHeading(Player *character, s32 heading);
-
-
 
 struct RideData {
     /* 0x00 */ s32 mUnk_00;
@@ -300,11 +291,9 @@ void StartLandingFgm(MapFgmHandle *handles);
 void StartFallFgm(MapFgmHandle *handles);
 void StartJumpFgm(MapFgmHandle *handles);
 
-
 s32 FindFreeSide(Player *character, Vec3 *position, Vec3 *direction);
 s32 GetLadderStepFgm(s32 terrain);
 BOOL IsOffLadder(Player *character);
-
 
 inline s32 WrapPlayerHeading(s32 heading) {
     if (heading > RADIANS_HALF_TURN) {

@@ -10,15 +10,12 @@
 #include "Save/save_file_mgr.h"
 #include "Math/vector_math.h"
 
-class Map;
 struct MapSpawnSlot;
 struct CharacterSpawn;
 struct MapObjectSpawn;
-struct MapSpawnMgr;
 struct PlayerSpawn;
 class Character;
 class Pokemon;
-class Item;
 
 Vec3 GetPartyPosition(s32 party);
 Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId);

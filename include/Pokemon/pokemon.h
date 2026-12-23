@@ -103,12 +103,10 @@ extern HSN::ObjLink<Pokemon> *gLastPokemonLink;
 
 extern s32 gPokemonLinkCount;
 
-struct SaveData;
 struct PokemonSpawnParams;
 struct CaptureLine;
 struct PokemonRecord;
 
-class CaptureRequest;
 class Pokemon;
 struct Yakumono;
 struct SegmentChain;

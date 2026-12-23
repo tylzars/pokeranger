@@ -82,8 +82,6 @@ extern BgMgr *gBgMgr;
 #define BG_FLAG_NO_PALETTE_ALLOC 0x800
 // BG numbers from this one on are on the sub screen
 #define BG_SUB_BASE 4
-struct HeapBlock;
-struct RegionBlock;
 struct BgDesc;
 
 struct Bg {

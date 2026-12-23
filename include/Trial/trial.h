@@ -105,11 +105,7 @@ public:
     /* 2b8 */ ObjDescEntry *mStandDesc;
 };
 
-struct Yakumono;
-
 struct TrialGroup;
-
-struct MapCreateParams;
 
 // trial ids (rows of the trial table)
 #define TRIAL_PARTNER_M 20

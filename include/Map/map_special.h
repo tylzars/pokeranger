@@ -23,7 +23,6 @@ struct MapEnvEntry {
     /* 14 */ MapFgmConditions mConditions;
 };
 
-class Map;
 struct Yakumono;
 class Pokemon;
 struct DragonFireEntry;

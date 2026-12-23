@@ -11,8 +11,6 @@
 #include "memory_copy_fill_and_search.h"
 
 class Character;
-struct ScriptMgr;
-struct ScriptThread;
 
 s32 StartPartyScriptThread(ScriptMgr *mgr, s32 scriptId, s32 partyIndex, Character *owner);
 void ExecNewScriptThreads(ScriptMgr *mgr);
@@ -45,8 +43,6 @@ void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 #include "Sound/waza_sound.h"
 
 #include "Character/move_controls_and_palette_anim.h"
-
-struct ScriptThread;
 
 // First opcode of the opcode table, and the opcode that runs a command named by the next byte
 #define SCRIPT_OPCODE_BASE 0x80

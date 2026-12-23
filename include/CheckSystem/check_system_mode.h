@@ -11,8 +11,6 @@
 #include "Message/message_text_mgr.h"
 #include "Message/message_window.h"
 
-struct PixelByte;
-
 class ModeCheckSystemInit : public Mode {
 public:
     ModeCheckSystemInit();

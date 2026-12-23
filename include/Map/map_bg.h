@@ -222,8 +222,6 @@ void ClearMapBgFullUploadPending(MapBg *mapBg);
 BOOL IsMapBgPaletteUploadPending(MapBg *mapBg);
 BOOL IsMapBgFullUploadPending(MapBg *mapBg);
 
-struct LineScrollMgr;
-
 extern BgAffineMgr *gBgAffineMgr;
 
 BOOL QueueMapBgPalette(MapBg *mapBg);

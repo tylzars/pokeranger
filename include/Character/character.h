@@ -18,7 +18,6 @@ struct PaletteAnim;
 class Character;
 class Control;
 struct ScriptThread;
-struct ObjDescEntry;
 struct HitArea;
 class Map;
 struct CharacterMgr;

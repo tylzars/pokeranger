@@ -4,9 +4,6 @@
 #include "Character/character_mgr.h"
 #include "Math/vector_math.h"
 
-struct HitArea;
-struct ObjDescEntry;
-
 // Motion numbers of the player.
 #define PLAYER_MOTION_STAND 1
 #define PLAYER_MOTION_WALK 3

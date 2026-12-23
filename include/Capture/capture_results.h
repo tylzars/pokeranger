@@ -33,8 +33,6 @@ struct CaptureResult {
     /* 08 */ CharacterHandle mCharacterHandle;
 };
 
-struct TrialParams;
-
 // CaptureResults::mEndKind values
 #define CAPTURE_END_ALL_CAPTURED 0
 #define CAPTURE_END_TIME_UP 1

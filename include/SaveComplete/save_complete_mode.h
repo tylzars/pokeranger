@@ -11,7 +11,6 @@
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
 
-struct GameData;
 // Frames of the save states.
 #define ERROR_FRAME_COUNT 180
 #define SAVE_DIALOG_CLOSE_FRAME_COUNT 10

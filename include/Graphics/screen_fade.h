@@ -44,8 +44,6 @@ public:
     void DrawScreenFades();
 };
 
-class ModeBase;
-
 struct TextureVram;
 extern TextureVram gFadeIrisTexture;
 extern TextureVram gFadeWipeTexture;
@@ -71,9 +69,6 @@ struct ScreenFade {
     /* 0x12 */ s16 mFadeFrameCount;
     /* 0x14 */ s16 mDelayTimer;
 };
-
-struct StreamSound;
-class ModeMgr;
 
 struct FadeCenter {
     /* 00 */ s32 mCoords[2];

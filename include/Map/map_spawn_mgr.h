@@ -58,7 +58,6 @@ void RefreshMapFgmVolume(MapFgmHandle *handle);
 
 class Character;
 struct MapObjectSpawnParams;
-struct ObjDescEntry;
 class Map;
 struct SaveData;
 class MapItemList;

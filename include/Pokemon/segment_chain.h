@@ -18,7 +18,6 @@ void *AllocSegmentChain(u32 size);
 class Pokemon;
 struct Billboard;
 struct SegmentChain;
-struct ObjDescEntry;
 
 void FreeSegmentChain(SegmentChain *chain);
 

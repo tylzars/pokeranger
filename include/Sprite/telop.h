@@ -5,7 +5,6 @@
 #include "Camera/map_camera_class.h"
 #include "Sound/fgm_handle.h"
 
-struct CachedDataFileRef;
 struct DataFile;
 
 // One row of the telop table: what is shown, for how long, and which row follows

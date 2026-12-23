@@ -6,7 +6,6 @@
 class EffectMgr;
 class EffectControl;
 struct EffectEmitter;
-struct HitArea;
 class Character;
 
 class HitAreaPool;

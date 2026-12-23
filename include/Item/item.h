@@ -11,12 +11,7 @@
 #define ITEM_DEPTH_MODE_LOWERED 0
 #define ITEM_DEPTH_MODE_POSITION 1
 class Character;
-class Map;
-struct ObjDescEntry;
-struct ObjDescName;
-struct MapObjectSpawnParams;
 class MapItemList;
-struct ItemTable;
 class Player;
 class Item;
 

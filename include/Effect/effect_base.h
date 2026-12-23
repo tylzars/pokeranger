@@ -4,7 +4,6 @@
 #include "Sprite/billboard.h"
 
 struct CachedDataFileRef;
-struct PolygonEffectMgr;
 
 s32 GetMainBgMode();
 void GetSubBg3Offset(u32 *outX, u32 *outY);

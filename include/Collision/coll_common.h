@@ -36,8 +36,6 @@ void InitCollisionShape(CollisionShape *shape);
 
 class Character;
 
-Character *DestructCharacter(Character *a);
-
 
 // CollCommon::mFlags bit: takes part in collisions.
 #define COLLISION_FLAG_ENABLED 1

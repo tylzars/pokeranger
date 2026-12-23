@@ -1,7 +1,6 @@
 #pragma once
 
 class Map;
-struct MapRecord;
 
 #include "types.h"
 
@@ -9,9 +8,7 @@ class ModeField;
 
 class Character;
 struct FieldPlayer;
-struct MapRecord;
 struct MissionState;
-class Player;
 class Pokemon;
 
 s32 RemapMapId(s32 mapId);
@@ -84,7 +81,6 @@ struct SaveDataView {
 #include "Runtime/string_functions.h"
 
 struct Billboard;
-class Item;
 namespace HSN {
 class HeapExpBase;
 }
@@ -163,13 +159,8 @@ public:
 #include "Mode/mode_mgr.h"
 #include "Yakumono/yakumono.h"
 
-struct SaveData;
 struct SaveDataView;
-struct GameData;
-class MapSnatch;
 
-struct EffectOrbit;
-class MapCamera;
 class EncountWipe;
 
 struct HelperSlot {
@@ -505,22 +496,6 @@ void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
 void WalkPlayerBack(s32 playerIndex);
 
-class MapMgr;
-struct Party;
-struct PlayerRecord;
-struct PlayStats;
-class MapYakumonoList;
-class MapItemList;
-class EffectMgr;
-class CharacterList;
-struct InfoHpGauge;
-struct MissionData;
-struct MenuMgr;
-struct StreamSound;
-struct TrialData;
-struct InputMgr;
-class ModeMgr;
-
 StreamSound *GetStreamSound();
 ModeMgr *GetModeMgr();
 void SetMapTint0Disabled(Character *character, BOOL enabled);
@@ -564,8 +539,6 @@ BOOL IsAllowedCharacter(Character *character);
 #define MAP_EXIT_KIND_RIDE_X 2
 #define MAP_EXIT_KIND_RIDE_Z 4
 struct MissionState;
-struct TrialParams;
-struct MapRecord;
 
 void DetachAllPartiesFromSpawns();
 void ModeFieldVBlank();

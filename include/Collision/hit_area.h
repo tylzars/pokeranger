@@ -23,10 +23,6 @@ void RequestHitAreaRemoval(HitAreaList *list, HitArea *area);
 
 BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId);
 
-class EffectMgr;
-class EffectControl;
-struct HitAreaList;
-
 class Character;
 
 s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,

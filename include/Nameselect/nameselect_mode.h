@@ -124,8 +124,6 @@ public:
     ModeNameselectInit();
 };
 
-struct MenuParams;
-
 void ModeNameselectVBlank();
 
 class ModeNameselect : public ModeNameselectInit {

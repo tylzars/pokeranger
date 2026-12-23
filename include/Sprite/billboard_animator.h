@@ -4,7 +4,6 @@
 #include "Sprite/billboard.h"
 
 struct Billboard;
-struct ObjDescEntry;
 
 struct BillboardAnimator;
 

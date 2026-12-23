@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-class Map;
 struct CharacterMgr;
 
 s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point);
