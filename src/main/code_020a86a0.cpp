@@ -9,6 +9,7 @@
 #include "main/code_02098a3c.h"
 #include "main/code_02001afc.h"
 #include "main/code_0209abc0.h"
+#include "main/code_020a604c.h"
 
 #pragma thumb on
 
@@ -24,7 +25,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
     Unk02001af4 *enabledKeys;
     switch (command->mKind) {
         case 3:
-            trial->mStartPending = 1;
+            trial->mStartPending = TRUE;
             if (command->mVariant == 3) {
                 trial->mStartEffect = 8;
                 trial->mStartEffectArg = command->mArg1;
@@ -44,13 +45,13 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
         case 4:
             if (command->mVariant == 7) {
                 trial->mHoldTimer = command->mArg1;
-                trial->mHeld = 0;
+                trial->mHeld = FALSE;
             } else if (command->mVariant == 8) {
                 trial->mHoldTimer = 0;
-                trial->mHeld = 1;
+                trial->mHeld = TRUE;
             } else if (command->mVariant == 17) {
                 trial->mHoldTimer = 0;
-                trial->mHeld = 0;
+                trial->mHeld = FALSE;
             }
             command++;
             break;
@@ -61,15 +62,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             break;
 
         case 6:
-            if (command->mVariant == 9) {
-                trial->mSucceeded = 1;
-            } else if (command->mVariant == 10) {
-                trial->mFailed = 1;
+            if (command->mVariant == ACTION_SUCCEED) {
+                trial->mSucceeded = TRUE;
+            } else if (command->mVariant == ACTION_FAIL) {
+                trial->mFailed = TRUE;
             } else if (command->mVariant == 13) {
                 trial->mNextTrialId = command->mArg1;
-                trial->mEndRequested = 1;
-            } else if (command->mVariant == 12) {
-                trial->mEndRequested = 1;
+                trial->mEndRequested = TRUE;
+            } else if (command->mVariant == ACTION_END) {
+                trial->mEndRequested = TRUE;
             }
             break;
 
@@ -86,15 +87,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 11:
             if (command->mVariant == 16) {
-                trial->mUseTimer = 1;
+                trial->mUseTimer = TRUE;
                 trial->mUnk_2ec = 0;
                 trial->mMap->func_v31(command->mArg1 * 60);
                 trial->mMap->func_v27(0);
             } else if (command->mVariant == 17) {
-                trial->mUseTimer = 0;
+                trial->mUseTimer = FALSE;
                 trial->mUnk_2ec = 0;
             } else if (command->mVariant == 62) {
-                trial->mUseTimer = 0;
+                trial->mUseTimer = FALSE;
                 trial->mUnk_2ec = 1;
                 trial->mMap->func_v31(command->mArg1 * 60);
                 trial->mMap->func_v27(1);
@@ -104,7 +105,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 15:
             if (command->mVariant == 16) {
-                trial->mUseHp = 1;
+                trial->mUseHp = TRUE;
                 value = command->mArg1;
                 if (value <= 0) {
                     value = gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mHpMax;
@@ -112,7 +113,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 func_02070884(data_020f4724, value);
                 func_02070878(data_020f4724, value);
             } else if (command->mVariant == 17) {
-                trial->mUseHp = 0;
+                trial->mUseHp = FALSE;
             } else if (command->mVariant == 91) {
                 value = command->mArg1;
                 if (value == 0) {
@@ -154,54 +155,54 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
         case 24:
             slot = command->mKind - 22;
             if (command->mVariant == 66) {
-                func_020a8df0(trial, trial->mMap, slot);
+                PinCharacter(trial, trial->mMap, slot);
             } else if (command->mVariant == 67) {
                 func_020a8d60(trial, trial->mMap, slot, command->mArg1, command->mArg2, command->mArg3);
             } else if (command->mVariant == 68) {
                 func_020a8d10(trial, trial->mMap, slot);
             } else if (command->mVariant == 69) {
-                func_020a8cb4(trial, trial->mMap, slot, command->mArg1);
+                StartCharacterLeaving(trial, trial->mMap, slot, command->mArg1);
             }
             command++;
             break;
 
         case 21:
             if (command->mVariant == 17) {
-                gInputMgr->mUnk_1c.mDisabled = 1;
-                gInputMgr->mUnk_54.mDisabled = 1;
+                gInputMgr->mUnk_1c.mDisabled = TRUE;
+                gInputMgr->mUnk_54.mDisabled = TRUE;
             } else if (command->mVariant == 16) {
                 input = gInputMgr;
                 keys = &input->mUnk_1c;
-                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = 0);
+                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = FALSE);
                 input = gInputMgr;
                 keys = &input->mUnk_54;
                 enabledKeys = keys;
-                keys->mKeysDisabled = (enabledKeys->mDisabled = 0);
+                keys->mKeysDisabled = (enabledKeys->mDisabled = FALSE);
             } else if (command->mVariant == 80) {
-                gInputMgr->mUnk_1c.mKeysDisabled = 1;
-                gInputMgr->mUnk_54.mKeysDisabled = 1;
+                gInputMgr->mUnk_1c.mKeysDisabled = TRUE;
+                gInputMgr->mUnk_54.mKeysDisabled = TRUE;
             } else if (command->mVariant == 60) {
-                trial->mUseDemoPen = 0;
-                SetDemoPenEnabled(gInputMgr, 0);
+                trial->mUseDemoPen = FALSE;
+                SetDemoPenEnabled(gInputMgr, FALSE);
                 input = gInputMgr;
                 keys = &input->mUnk_1c;
-                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = 0);
+                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = FALSE);
                 input = gInputMgr;
                 keys = &input->mUnk_54;
                 offKeys = keys;
-                keys->mKeysDisabled = (offKeys->mDisabled = 0);
+                keys->mKeysDisabled = (offKeys->mDisabled = FALSE);
             } else if (command->mVariant == 61) {
-                trial->mUseDemoPen = 1;
-                trial->mUsedDemoPen = 1;
-                SetDemoPenEnabled(gInputMgr, 1);
+                trial->mUseDemoPen = TRUE;
+                trial->mUsedDemoPen = TRUE;
+                SetDemoPenEnabled(gInputMgr, TRUE);
                 StartDemoPen(gInputMgr, command->mArg1);
                 input = gInputMgr;
                 keys = &input->mUnk_1c;
-                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = 0);
+                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = FALSE);
                 input = gInputMgr;
                 keys = &input->mUnk_54;
                 onKeys = keys;
-                keys->mKeysDisabled = (onKeys->mDisabled = 0);
+                keys->mKeysDisabled = (onKeys->mDisabled = FALSE);
             }
             command++;
             break;

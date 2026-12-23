@@ -504,7 +504,7 @@ void func_02096e40(UnkStruct_02096d18 *a) {
     for (p = a->mUnk_1110; p != 0; p = p->mUnk_008) {
         func_020978d4(p);
     }
-    func_02096890(&a->mUnk_1118);
+    UpdateMessageScript(&a->mUnk_1118);
     if (a->mUnk_1114 > 0) {
         if (func_02097724(&a->mUnk_52c) == 0) {
             a->mUnk_1114 = a->mUnk_1114 - 1;

@@ -1091,7 +1091,7 @@ void Forest::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s32 hopFrame, u8 isFl
 }
 
 TitleAnimation::TitleAnimation()
-    : mElapsedFrames(TITLE_SCENERY_LAND), mSceneryKind(0), mPlaysFullCycle(TRUE), mStreamRestartBlocked(FALSE),
+    : mElapsedFrames(0), mSceneryKind(TITLE_SCENERY_LAND), mPlaysFullCycle(TRUE), mStreamRestartBlocked(FALSE),
       mStreamVolume(0), mStreamFadeTimer(0), mStreamRequested(FALSE) {
     G3X_InitMtxStack();
     reg_G2_BLDCNT = 0;
@@ -1150,7 +1150,7 @@ void TitleAnimation::Update() {
         }
         mElapsedFrames = 0;
     }
-    s32 isBehind = func_020a5a10(data_020f4fb0, 50);
+    s32 isBehind = IsMicrophoneLoud(gMicrophoneHistory, 50);
     lastFrames = mElapsedFrames;
     mElapsedFrames = mElapsedFrames + (isBehind != 0 ? 2 : 1);
     if (mPlaysFullCycle != 0) {
@@ -1165,7 +1165,7 @@ void TitleAnimation::Update() {
         }
         if (lastFrames % TITLE_CYCLE_FRAMES < TITLE_INTRO_FRAMES &&
             mElapsedFrames % TITLE_CYCLE_FRAMES >= TITLE_INTRO_FRAMES) {
-            func_020a5c0c(gWazaSound, 127);
+            SetWazaVolume(gWazaSound, 127);
             PlayWazaSound(gWazaSound, 0x2012);
         }
         if (lastFrames / TITLE_CYCLE_FRAMES != mElapsedFrames / TITLE_CYCLE_FRAMES) {
@@ -1245,7 +1245,7 @@ void TitleAnimation::Draw() {
             DrawTitleFade(FALSE, FIXED12_UNIT);
         } else {
             mScenery->Draw(frame);
-// frame is at least TITLE_SCENERY_START_FRAME here, so this branch does not run.
+            // frame is at least TITLE_SCENERY_START_FRAME here, so this branch does not run.
             if (frame < TITLE_FADE_FRAMES) {
                 DrawTitleFade(TRUE, (s16) (((TITLE_FADE_FRAMES - frame) << 12) / TITLE_FADE_FRAMES));
             } else if (frame >= TITLE_SCENERY_START_FRAME && frame < 0x1d6) {

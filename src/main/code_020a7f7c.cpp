@@ -54,7 +54,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     }
                 } else if (command->mVariant == 52) {
                     if (command->mArg2 > 0) {
-                        trial->mSpawnGroup = gTrialData->mUnk_14 + (command->mArg1 - 1000);
+                        trial->mSpawnGroup = gTrialData->mUnk_14 + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mSpawnTimer = 0;
                         trial->mSpawnInterval = command->mArg2;
                     } else {
@@ -62,7 +62,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     }
                 } else if (command->mVariant == 37) {
                     if (command->mArg2 > 0) {
-                        trial->mExtraGroup = gTrialData->mUnk_14 + (command->mArg1 - 1000);
+                        trial->mExtraGroup = gTrialData->mUnk_14 + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mExtraInterval = command->mArg2;
                         trial->mExtraRemaining = command->mArg3;
                     } else {
@@ -73,7 +73,8 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     for (j = 0; j < secondCount; j++) {
                         if (params.mSpawnCount < 32) {
                             params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = picks[j].mSpecies;
-                            params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner = command->mArg1 == 236 ? 1 : 0;
+                            params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
+                                command->mArg1 == PARTNER_SPECIES_ID ? 1 : 0;
                             params.mSecondSpawns[params.mSecondSpawnCount].mUnk_06 = -1;
                             params.mSecondSpawnCount++;
                         }

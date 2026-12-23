@@ -73,7 +73,7 @@ void SetupTrialMap(Trial *trial) {
     func_02070814(data_020f4724, 0);
     command = trial->mCommands;
     while (command->mKind != 3) {
-// runs the set-up commands up to the start command, then creates the map
+        // runs the set-up commands up to the start command, then creates the map
         switch (command->mKind) {
             case 1:
                 params.mUnk_000 = command->mArg1;
@@ -82,8 +82,8 @@ void SetupTrialMap(Trial *trial) {
 
             case 21:
                 if (command->mVariant == 17) {
-                    gInputMgr->mUnk_1c.mDisabled = 1;
-                    gInputMgr->mUnk_54.mDisabled = 1;
+                    gInputMgr->mUnk_1c.mDisabled = TRUE;
+                    gInputMgr->mUnk_54.mDisabled = TRUE;
                 } else if (command->mVariant == 16) {
                     inputMgr = gInputMgr;
                     input = &inputMgr->mUnk_1c;
@@ -93,8 +93,8 @@ void SetupTrialMap(Trial *trial) {
                     input = otherInput;
                     input->mKeysDisabled = (otherInput->mDisabled = 0);
                 } else if (command->mVariant == 80) {
-                    gInputMgr->mUnk_1c.mKeysDisabled = 1;
-                    gInputMgr->mUnk_54.mKeysDisabled = 1;
+                    gInputMgr->mUnk_1c.mKeysDisabled = TRUE;
+                    gInputMgr->mUnk_54.mKeysDisabled = TRUE;
                 }
                 command++;
                 break;
@@ -192,7 +192,7 @@ void SetupTrialMap(Trial *trial) {
 
                 } else if (command->mVariant == 52) {
                     if (command->mArg2 > 0) {
-                        trial->mSpawnGroup = gTrialData->mUnk_14 + (command->mArg1 - 1000);
+                        trial->mSpawnGroup = gTrialData->mUnk_14 + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mSpawnTimer = 0;
                         trial->mSpawnInterval = command->mArg2;
                     } else {
@@ -201,7 +201,7 @@ void SetupTrialMap(Trial *trial) {
                 } else if (command->mVariant == 37) {
                     if (command->mArg2 > 0) {
                         extraGroupId = command->mArg1;
-                        trial->mExtraGroup = gTrialData->mUnk_14 + (extraGroupId - 1000);
+                        trial->mExtraGroup = gTrialData->mUnk_14 + (extraGroupId - FIRST_SPAWN_GROUP_ID);
                         trial->mExtraInterval = command->mArg2;
                         trial->mExtraRemaining = command->mArg3;
                     } else {
@@ -213,7 +213,7 @@ void SetupTrialMap(Trial *trial) {
                         if (params.mSpawnCount < 32) {
                             params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = secondPicks[j].mSpecies;
                             params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
-                                (command->mArg1 == 236) ? (1) : (0);
+                                (command->mArg1 == PARTNER_SPECIES_ID) ? (1) : (0);
                             params.mSecondSpawns[params.mSecondSpawnCount].mUnk_06 = -1;
                             params.mSecondSpawnCount++;
                         }

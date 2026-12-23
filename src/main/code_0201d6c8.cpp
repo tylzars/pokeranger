@@ -324,7 +324,7 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     func_020b0838(&mUnk_0cec0);
     func_020a92d8(&mUnk_0ced4);
     InitLineScroll(&mUnk_0ceec);
-    func_020a5b44(&mUnk_0cf14);
+    InitMicrophoneHistory(&mUnk_0cf14);
     mUnk_0cf64.Init();
     InitMissionData(&mUnk_143e0);
     mUnk_14604 = 1;
@@ -348,7 +348,7 @@ ModeMgr::~ModeMgr() {
     data_020f18c8 = NULL;
     ReleaseMissionData(&mUnk_143e0);
     mUnk_0cf64.Release();
-    func_020a5b24(&mUnk_0cf14);
+    ReleaseMicrophoneHistory(&mUnk_0cf14);
     gLineScrollMgr = NULL;
     func_020a92b4(&mUnk_0ced4);
     func_020b0820(&mUnk_0cec0);
@@ -405,7 +405,7 @@ void ModeMgr::func_0201e8d0() {
     DrawAllObjs(&mUnk_01360.mUnk_0000);
     DrawAllObjs(&mUnk_01360.mUnk_5a78);
     func_0201ffac(this);
-    func_020a5a50(&mUnk_0cf14);
+    UpdateMicrophoneHistory(&mUnk_0cf14);
     UpdateLineScrolls(&mUnk_0ceec);
 }
 

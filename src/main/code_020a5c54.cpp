@@ -212,13 +212,13 @@ void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames) {
 
 s32 HasFreeWazaPlayer(WazaSound *waza) {
     s32 i;
-    s32 z = 0;
+    s32 zero = 0;
     for (i = 0; i < 2; i++) {
         if (waza->mPlayingSerials[i] == 0) {
             return TRUE;
         }
         NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
-        s32 playing = (waza->mSeqPlayers[i] != 0) ? 1 : z;
+        s32 playing = (waza->mSeqPlayers[i] != 0) ? 1 : zero;
         if (playing == 0) {
             return TRUE;
         }

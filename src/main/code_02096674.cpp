@@ -7,23 +7,24 @@
 
 #pragma thumb on
 
-void func_02096ab8(UnkStruct_02096674 *a) {
-    u8 r1;
-    switch (a->mUnk_242c) {
+// Set the highlighted span's text color, one of four.
+void SetMessageHighlightColor(UnkStruct_02096674 *runner) {
+    u8 textColor;
+    switch (runner->mUnk_242c) {
         case 1:
-            r1 = 5;
+            textColor = 5;
             break;
         case 2:
-            r1 = 3;
+            textColor = 3;
             break;
         case 3:
-            r1 = 7;
+            textColor = 7;
             break;
         default:
-            r1 = 1;
+            textColor = 1;
             break;
     }
-    func_02097708(a->mUnk_0000, r1, r1 + 1, 15);
+    func_02097708(runner->mUnk_0000, textColor, textColor + 1, 15);
 }
 
 static inline s32 func_02096890_inline(Unk02001af4 *p) {
@@ -40,166 +41,167 @@ static inline s32 func_02096890_inline_b(Unk02001af4 *p) {
     return 0;
 }
 
-void func_02096a98(UnkStruct_02096674 *a) {
-    a->mUnk_242c = 0;
-    func_02097708(a->mUnk_0000, 1, 2, 15);
+void SetMessageDefaultColor(UnkStruct_02096674 *runner) {
+    runner->mUnk_242c = 0;
+    func_02097708(runner->mUnk_0000, 1, 2, 15);
 }
 
-void func_02096890(UnkStruct_02096674 *a) {
-    s32 t;
-    s32 r1;
-    if (func_02096c58(&a->mUnk_2440) != 0) {
+void UpdateMessageScript(UnkStruct_02096674 *runner) {
+    s32 isHeld;
+    s32 isPressed;
+    if (func_02096c58(&runner->mUnk_2440) != 0) {
         return;
     }
-    if (a->mUnk_2423 != 8 && a->mUnk_2423 != 2) {
-        t = func_02096890_inline(&gInputMgr->mUnk_1c);
+    if (runner->mUnk_2423 != 8 && runner->mUnk_2423 != 2) {
+        isHeld = func_02096890_inline(&gInputMgr->mUnk_1c);
     } else {
-        t = func_02096890_inline(&gInputMgr->mUnk_38);
+        isHeld = func_02096890_inline(&gInputMgr->mUnk_38);
     }
-    if (t != 0) {
-        if (a->mUnk_2424 < 10) {
-            a->mUnk_2424++;
+    if (isHeld != 0) {
+        if (runner->mUnk_2424 < 10) {
+            runner->mUnk_2424++;
         } else {
-            a->mUnk_2428 = 1;
+            runner->mUnk_2428 = 1;
         }
     }
-    if (a->mUnk_240c != 0 && a->mUnk_2428 == 0) {
-        a->mUnk_240c = a->mUnk_240c - 1;
+    if (runner->mUnk_240c != 0 && runner->mUnk_2428 == 0) {
+        runner->mUnk_240c = runner->mUnk_240c - 1;
         return;
     }
-    if (a->mUnk_2423 != 8 && a->mUnk_2423 != 2) {
-        r1 = func_02096890_inline_b(&gInputMgr->mUnk_1c);
+    if (runner->mUnk_2423 != 8 && runner->mUnk_2423 != 2) {
+        isPressed = func_02096890_inline_b(&gInputMgr->mUnk_1c);
     } else {
-        r1 = func_02096890_inline_b(&gInputMgr->mUnk_38);
+        isPressed = func_02096890_inline_b(&gInputMgr->mUnk_38);
     }
-    switch (a->mUnk_2408) {
+    switch (runner->mUnk_2408) {
         case 1:
-            func_02096df4(data_020f4744, a->mUnk_0000);
-            func_0209782c(a->mUnk_0000, a->mUnk_2421, a->mUnk_2422);
-            ((HSN::FgmHandle *) &a->mUnk_2430)->func_v2(31);
-            a->mUnk_2408 = 2;
+            func_02096df4(data_020f4744, runner->mUnk_0000);
+            func_0209782c(runner->mUnk_0000, runner->mUnk_2421, runner->mUnk_2422);
+            ((HSN::FgmHandle *) &runner->mUnk_2430)->func_v2(31);
+            runner->mUnk_2408 = 2;
             break;
         case 3:
-            if (r1 != 0) {
+            if (isPressed != 0) {
                 func_02096d18(data_020f4744);
-                ((HSN::FgmHandle *) &a->mUnk_2430)->func_v2(34);
+                ((HSN::FgmHandle *) &runner->mUnk_2430)->func_v2(34);
                 StopWazaSound(gWazaSound, 0);
-                a->mUnk_2424 = 0;
-                a->mUnk_2428 = 0;
-                a->mUnk_2408 = 2;
+                runner->mUnk_2424 = 0;
+                runner->mUnk_2428 = 0;
+                runner->mUnk_2408 = 2;
             }
             break;
         case 4:
-            if (r1 != 0) {
-                a->mUnk_2408 = 5;
+            if (isPressed != 0) {
+                runner->mUnk_2408 = 5;
             }
             break;
         case 5:
-            if ((r1 & 0x100) != 0) {
-                a->mUnk_2408 = 7;
+            if ((isPressed & 0x100) != 0) {
+                runner->mUnk_2408 = 7;
             }
             break;
         case 7:
-            func_02096c60(&a->mUnk_2440);
-            func_020977d0(a->mUnk_0000);
-            a->mUnk_2408 = 8;
+            func_02096c60(&runner->mUnk_2440);
+            func_020977d0(runner->mUnk_0000);
+            runner->mUnk_2408 = 8;
             break;
         case 8:
-            func_02096dbc(data_020f4744, a->mUnk_0000);
-            ((HSN::FgmHandle *) &a->mUnk_2430)->func_v2(32);
-            a->mUnk_2408 = 0;
+            func_02096dbc(data_020f4744, runner->mUnk_0000);
+            ((HSN::FgmHandle *) &runner->mUnk_2430)->func_v2(32);
+            runner->mUnk_2408 = 0;
             break;
         case 2:
-            if (func_02097738(a->mUnk_0000) != 0) {
-                func_0209774c(a->mUnk_0000);
+            if (func_02097738(runner->mUnk_0000) != 0) {
+                func_0209774c(runner->mUnk_0000);
             } else {
-                while (func_02096674(a) != 0) {
+                while (ExecMessageCommand(runner) != 0) {
                 }
             }
             break;
     }
 }
 
-s32 func_02096674(UnkStruct_02096674 *a) {
-    s32 r6 = 0;
-    switch (a->mUnk_2004[a->mUnk_2404]) {
+// Run one script command; nonzero when the next one may run at once.
+s32 ExecMessageCommand(UnkStruct_02096674 *runner) {
+    s32 runNext = 0;
+    switch (runner->mUnk_2004[runner->mUnk_2404]) {
         case 0:
-            a->mUnk_2404 = -1;
-            a->mUnk_2408 = 4;
+            runner->mUnk_2404 = -1;
+            runner->mUnk_2408 = 4;
             break;
         case 4:
-            a->mUnk_2429 = 1;
-            a->mUnk_2404++;
-            func_02096ab8(a);
+            runner->mUnk_2429 = 1;
+            runner->mUnk_2404++;
+            SetMessageHighlightColor(runner);
             break;
         case 5:
-            a->mUnk_2429 = r6;
-            a->mUnk_2404++;
-            func_02096a98(a);
+            runner->mUnk_2429 = runNext;
+            runner->mUnk_2404++;
+            SetMessageDefaultColor(runner);
             break;
         case 10:
-            func_02097768(a->mUnk_0000);
-            if (a->mUnk_2429 != 0) {
-                a->mUnk_240c = r6;
+            func_02097768(runner->mUnk_0000);
+            if (runner->mUnk_2429 != 0) {
+                runner->mUnk_240c = runNext;
             } else {
-                a->mUnk_240c = a->mUnk_2410;
+                runner->mUnk_240c = runner->mUnk_2410;
             }
-            a->mUnk_2404++;
-            if (a->mUnk_240c == 0 || a->mUnk_2428 != 0) {
-                r6 = 1;
+            runner->mUnk_2404++;
+            if (runner->mUnk_240c == 0 || runner->mUnk_2428 != 0) {
+                runNext = 1;
             }
             break;
         case 12:
-            func_02097778(a->mUnk_0000);
-            a->mUnk_2404++;
+            func_02097778(runner->mUnk_0000);
+            runner->mUnk_2404++;
             break;
         case 13: {
-            a->mUnk_2408 = 3;
-            UnkStruct_02096d18 *r5 = data_020f4744;
-            u32 r7 = func_020976f4(a->mUnk_0000);
-            func_02096d34(r5, r7 + 8, func_020976e0(a->mUnk_0000) + 9);
-            a->mUnk_2404++;
+            runner->mUnk_2408 = 3;
+            UnkStruct_02096d18 *mgr = data_020f4744;
+            u32 cursorX = func_020976f4(runner->mUnk_0000);
+            func_02096d34(mgr, cursorX + 8, func_020976e0(runner->mUnk_0000) + 9);
+            runner->mUnk_2404++;
             break;
         }
         case 24:
-            a->mUnk_2408 = 6;
-            a->mUnk_2404++;
+            runner->mUnk_2408 = 6;
+            runner->mUnk_2404++;
             break;
         case 6:
-            a->mUnk_2404 = a->mUnk_2404 + 1;
-            a->mUnk_240c = a->mUnk_2004[a->mUnk_2404] << 4;
-            a->mUnk_2404++;
+            runner->mUnk_2404 = runner->mUnk_2404 + 1;
+            runner->mUnk_240c = runner->mUnk_2004[runner->mUnk_2404] << 4;
+            runner->mUnk_2404++;
             break;
         case 7:
-            a->mUnk_2404 = a->mUnk_2404 + 1;
-            a->mUnk_240c = a->mUnk_2004[a->mUnk_2404];
-            a->mUnk_2404++;
+            runner->mUnk_2404 = runner->mUnk_2404 + 1;
+            runner->mUnk_240c = runner->mUnk_2004[runner->mUnk_2404];
+            runner->mUnk_2404++;
             break;
         case 8:
         case 9:
         case 11:
-            a->mUnk_2404 = a->mUnk_2404 + 1;
-            a->mUnk_2404++;
+            runner->mUnk_2404 = runner->mUnk_2404 + 1;
+            runner->mUnk_2404++;
             break;
         case 0xff01:
         case 0xff02:
         case 0xff03:
         case 0xff04:
         case 0xff05:
-            a->mUnk_2404++;
+            runner->mUnk_2404++;
             break;
         default:
-            func_02097794(a->mUnk_0000, a->mUnk_2004[a->mUnk_2404]);
-            if (a->mUnk_2429 != 0) {
-                a->mUnk_240c = 0;
+            func_02097794(runner->mUnk_0000, runner->mUnk_2004[runner->mUnk_2404]);
+            if (runner->mUnk_2429 != 0) {
+                runner->mUnk_240c = 0;
             } else {
-                a->mUnk_240c = a->mUnk_240e;
+                runner->mUnk_240c = runner->mUnk_240e;
             }
-            a->mUnk_2404++;
-            if (a->mUnk_240c == 0 || a->mUnk_2428 != 0 || a->mUnk_2429 != 0) {
-                r6 = 1;
+            runner->mUnk_2404++;
+            if (runner->mUnk_240c == 0 || runner->mUnk_2428 != 0 || runner->mUnk_2429 != 0) {
+                runNext = 1;
             }
             break;
     }
-    return r6;
+    return runNext;
 }

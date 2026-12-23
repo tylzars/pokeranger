@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-s32 IsEffectFinishing(Unk0206a318C *handle) {
+BOOL IsEffectFinishing(Unk0206a318C *handle) {
     if (handle->mUnk_00 == NULL) {
         return 0;
     }

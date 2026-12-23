@@ -1105,7 +1105,7 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
     reg_GX_POWCNT;
     mUnk_0e = ((reg_GX_POWCNT & 0x8000) >> 15) == 0 ? 1 : 0;
     mUnk_0e = 1;
-    v = func_020a5a10(data_020f4fb0, 0x32);
+    v = IsMicrophoneLoud(gMicrophoneHistory, 0x32);
     r6 = mUnk_08;
     mUnk_08 = mUnk_08 + (v != 0 ? 2 : 1);
     if (mUnk_0e != 0) {
@@ -1121,7 +1121,7 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
             }
         }
         if (r6 % 0xc6c < 0x12c && mUnk_08 % 0xc6c >= 0x12c) {
-            func_020a5c0c(gWazaSound, 0x7f);
+            SetWazaVolume(gWazaSound, 0x7f);
             PlayWazaSound(gWazaSound, 0x2012);
         }
         if (r6 / 0xc6c != mUnk_08 / 0xc6c) {

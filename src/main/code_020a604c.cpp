@@ -47,13 +47,13 @@ BOOL ApplyTrialConditions(Trial *trial) {
     for (condition = trial->mConditions, i = 0; i < 16; condition++, i++) {
         if (condition->mUsed != 0 && condition->mMet != 0) {
             s32 action = condition->mAction;
-            if (action == 9) {
+            if (action == ACTION_SUCCEED) {
                 succeed = TRUE;
-            } else if (action == 10) {
+            } else if (action == ACTION_FAIL) {
                 fail = TRUE;
-            } else if (action == 11) {
+            } else if (action == ACTION_SKIP) {
                 skip = TRUE;
-            } else if (action == 12) {
+            } else if (action == ACTION_END) {
                 end = TRUE;
             }
         }
@@ -129,13 +129,13 @@ s32 GetMetConditionKind(Trial *trial) {
         if (trial->mConditions[i].mUsed != 0 && trial->mConditions[i].mMet != 0) {
             u16 variant = trial->mConditions[i].mCommand.mVariant;
             if (variant == 0x34) {
-                return 1;
+                return MET_TIME;
             }
             if (variant == 0x35) {
-                return 2;
+                return MET_HP;
             }
             if (variant == 0x27) {
-                return 3;
+                return MET_REMOVED;
             }
         }
     }
@@ -168,7 +168,7 @@ s32 CanOpenQuitPrompt(Trial *trial) {
     if (IsTrialQuitAllowed(trial) == 0) {
         return FALSE;
     }
-    if (trial->mQuitState == 0) {
+    if (trial->mQuitState == QUIT_STATE_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -249,7 +249,7 @@ void StartTrialSuccess(Trial *trial) {
     trial->mEndEffectTimer = 0x78;
     trial->mEndTimer = 0x78;
     if (trial->mUseEndEffect != 0) {
-        if (GetMetConditionKind(trial) == 1) {
+        if (GetMetConditionKind(trial) == MET_TIME) {
             trial->mEndEffect = 5;
         } else {
             trial->mEndEffect = 12;
@@ -269,7 +269,7 @@ void StartTrialFailure(Trial *trial) {
     trial->mEndEffectTimer = 0x78;
     trial->mEndTimer = 0x78;
     if (trial->mUseEndEffect != 0) {
-        if (GetMetConditionKind(trial) == 1) {
+        if (GetMetConditionKind(trial) == MET_TIME) {
             trial->mEndEffect = 10;
         } else {
             trial->mEndEffect = 11;
@@ -278,7 +278,7 @@ void StartTrialFailure(Trial *trial) {
         trial->mEndEffectTimer = 30;
         trial->mEndTimer = 30;
     }
-    if (GetMetConditionKind(trial) == 2) {
+    if (GetMetConditionKind(trial) == MET_HP) {
         trial->mMap->func_v44();
     }
 }
@@ -303,21 +303,21 @@ s32 UpdateTrialEnd(Trial *trial) {
 u8 UpdateQuitPrompt(Trial *trial) {
     u8 result = 0;
     switch (trial->mQuitState) {
-        case 0:
+        case QUIT_STATE_NONE:
             return result;
-        case 1:
+        case QUIT_STATE_REQUESTED:
             if (IsTrialQuitAllowed(trial) == 0) {
                 result = 0;
-                trial->mQuitState = 0;
+                trial->mQuitState = QUIT_STATE_NONE;
                 break;
             }
             trial->mMap->func_v79();
-            result = 1;
-            gInputMgr->mUnk_54.mKeysDisabled = 1;
+            result = QUIT_PROMPT_OPENING;
+            gInputMgr->mUnk_54.mKeysDisabled = TRUE;
             trial->mQuitStateFrames = 0;
-            trial->mQuitState = 2;
+            trial->mQuitState = QUIT_STATE_OPENING;
             break;
-        case 2:
+        case QUIT_STATE_OPENING:
             if (IsTrialQuitAllowed(trial) == 0) {
                 InputMgr *input = gInputMgr;
                 Unk02001af4 *state = &input->mUnk_54;
@@ -333,13 +333,13 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 window->mUnk_f6 = 0;
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
                 func_0201ff94(data_020f18c8, 30);
-                trial->mQuitState = 3;
-                result = 2;
+                trial->mQuitState = QUIT_STATE_ASKING;
+                result = QUIT_PROMPT_ASKED;
             } else {
-                result = 1;
+                result = QUIT_PROMPT_OPENING;
             }
             break;
-        case 3:
+        case QUIT_STATE_ASKING:
             if (IsTrialQuitAllowed(trial) == 0) {
                 Unk02001af4 *state;
                 InputMgr *input;
@@ -365,42 +365,42 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 if (choice == 0) {
                     CloseMessageWindow(3);
                     trial->mQuitStateFrames = 0;
-                    trial->mQuitState = 10;
+                    trial->mQuitState = QUIT_STATE_QUIT_WAIT;
                 } else if (choice == 1) {
                     CloseMessageWindow(3);
                     trial->mQuitStateFrames = 0;
-                    trial->mQuitState = 20;
+                    trial->mQuitState = QUIT_STATE_RESUME_WAIT;
                 }
-                result = 2;
+                result = QUIT_PROMPT_ASKED;
             }
             break;
-        case 10:
+        case QUIT_STATE_QUIT_WAIT:
             if (trial->mQuitStateFrames++ > 60) {
-                trial->mQuitState = 11;
+                trial->mQuitState = QUIT_STATE_QUIT;
             }
-            result = 2;
+            result = QUIT_PROMPT_ASKED;
             break;
-        case 11: {
+        case QUIT_STATE_QUIT: {
             InputMgr *input = gInputMgr;
             Unk02001af4 *state = &input->mUnk_54;
             state->mDisabled = result;
             state->mKeysDisabled = state->mDisabled;
             trial->mEndRequested = TRUE;
-            result = 2;
+            result = QUIT_PROMPT_ASKED;
             break;
         }
-        case 20:
+        case QUIT_STATE_RESUME_WAIT:
             if (trial->mQuitStateFrames++ > 60) {
                 Unk02001af4 *state;
                 InputMgr *input;
                 func_0201ff94(data_020f18c8, 127);
                 input = gInputMgr;
                 state = &input->mUnk_54;
-                state->mDisabled = 0;
+                state->mDisabled = FALSE;
                 state->mKeysDisabled = state->mDisabled;
-                trial->mQuitState = 0;
+                trial->mQuitState = QUIT_STATE_NONE;
             }
-            result = 2;
+            result = QUIT_PROMPT_ASKED;
             break;
     }
     return result;
@@ -411,12 +411,12 @@ s32 UpdateTrial(Trial *trial) {
     s32 held = FALSE;
     s32 prompting = FALSE;
     s32 promptResult = UpdateQuitPrompt(trial);
-    if (promptResult == 1) {
+    if (promptResult == QUIT_PROMPT_OPENING) {
         prompting = TRUE;
-    } else if (promptResult == 2) {
+    } else if (promptResult == QUIT_PROMPT_ASKED) {
         held = TRUE;
     }
-    func_020a8bf0(trial);
+    RemoveDepartedCharacters(trial);
     if (trial->mSucceeded == 0 && trial->mFailed == 0 && trial->mEndRequested == 0 && prompting == 0) {
         UpdateTrialCommands(trial);
     }
@@ -466,7 +466,7 @@ s32 UpdateTrial(Trial *trial) {
         input->mDemoPenPaused = (held != 0 || busy != 0) ? 1 : 0;
     }
     func_02066a68(&trial->mArrow);
-    func_020a8e64(trial);
+    UpdatePinnedCharacters(trial);
     if (trial->mSucceeded != 0 && trial->mEndDone != 0) {
         return 4;
     }
@@ -506,7 +506,7 @@ void RemoveInactiveCharacters(Trial *trial) {
         next = (Unk02003260A *) character->mUnk_490;
         if ((character->mUnk_418 & 0x10) == 0 && character->mUnk_4a0 != 3) {
             if (character->vfunc_90() != 0) {
-                AddRemovedRecord(trial, character, 1);
+                AddRemovedRecord(trial, character, TRUE);
                 trial->mUnk_36c++;
                 trial->mUnk_308++;
                 trial->mUnk_370++;
@@ -520,7 +520,7 @@ void RemoveInactiveCharacters(Trial *trial) {
                     }
                 }
             } else {
-                AddRemovedRecord(trial, character, 0);
+                AddRemovedRecord(trial, character, FALSE);
             }
             if (trial->mKeepsStats != 0) {
                 AddStat(gPlayStats, 0x11000006, character->mUnk_71c);

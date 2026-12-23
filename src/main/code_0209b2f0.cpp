@@ -294,7 +294,7 @@ s32 ScriptThread::func_0209c508(s32) {
             v1.mUnk_00 = mPartyIndex;
             v1.mUnk_08 = mUnk_34[mStackTop--] != 0 ? 1 : 0;
             v1.mUnk_04 = mUnk_34[mStackTop--];
-            v1.mUnk_09 = OFFSET_PTR(Unk020f4fbcB, gTrialData->mUnk_0c, v1.mUnk_04 * 40)->mUnk_16 != 0 ? 1 : 0;
+            v1.mUnk_09 = OFFSET_PTR(Unk020f4fbcB, gTrialData->mUnk_0c, v1.mUnk_04 * 40)->mUseEndEffect != 0 ? 1 : 0;
             v1.mUnk_0a = 0;
             mUnk_34[++mStackTop] = data_020f18c8->vfunc_55(&v1);
             break;

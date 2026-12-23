@@ -10,7 +10,7 @@ struct SequenceEmitterView {
     /* 0x08 */ u8 pad_08[0x32];
     /* 0x3a */ u8 mStrength;
     /* 0x3b */ u8 pad_3b[3];
-    /* 0x3e */ u8 mUnk_3e;
+    /* 0x3e */ u8 mFlags;
 };
 
 extern EffectSequencePool *gEffectSequencePool;

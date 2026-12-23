@@ -5,6 +5,8 @@
 struct TrialSpawnPick;
 struct TrialGroupEntry;
 struct Trial;
+#define PARTNER_SPECIES_ID 236
+#define FIRST_SPAWN_GROUP_ID 1000
 
 BOOL UpdateTrialConditions(Trial *trial);
 void AddTrialCondition(Trial *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, s32 arg3);

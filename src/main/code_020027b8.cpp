@@ -28,7 +28,7 @@ inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
 
 inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)
     : ControlWalk(a, CONTROL_WALK_ARRIVE_DISTANCE) {
-    mUnk_5c = 1;
+    mHomePending = 1;
     mUnk_50 = 1;
 }
 

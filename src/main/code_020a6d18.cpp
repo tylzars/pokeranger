@@ -105,7 +105,7 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
             picks[pickIndex].mSpecies = entries[j].mSpecies;
             picks[pickIndex].mUnk_04 = entries[j].mUnk_0a;
             picks[pickIndex].mUnk_08 = entries[j].mUnk_08;
-            taken[j] = 1;
+            taken[j] = TRUE;
             weightLeft -= entries[j].mWeight;
         }
     }
@@ -124,7 +124,7 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
     if (trial->mLastPickGroup != group) {
         trial->mLastPickGroup = group;
         for (flagIndex = 0; flagIndex < 16; flagIndex++) {
-            trial->mUsedEntries[flagIndex] = 0;
+            trial->mUsedEntries[flagIndex] = FALSE;
         }
     }
     entries = group->mEntries;
@@ -147,7 +147,7 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
         count = 0;
         for (j = 0; j < group->mEntryCount; j++) {
             if (trial->mUsedEntries[unused[j]] == 0) {
-                trial->mUsedEntries[unused[j]] = 1;
+                trial->mUsedEntries[unused[j]] = TRUE;
                 picks[count].mSpecies = entries[j].mSpecies;
                 picks[count].mUnk_04 = entries[j].mUnk_0a;
                 picks[count].mUnk_08 = entries[j].mUnk_08;
@@ -172,7 +172,7 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
             picks[i].mUnk_04 = entry->mUnk_0a;
             picks[i].mUnk_08 = entry->mUnk_08;
             weightSum -= entry->mWeight;
-            trial->mUsedEntries[entryCount] = 1;
+            trial->mUsedEntries[entryCount] = TRUE;
         }
     }
     return count;
@@ -190,16 +190,16 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
             picks[i].mUnk_04 = 0;
             picks[i].mUnk_08 = 0;
         }
-    } else if (spawnId < 1000) {
+    } else if (spawnId < FIRST_SPAWN_GROUP_ID) {
         for (i = 0; i < count; i++) {
             picks[i].mSpecies = spawnId;
             picks[i].mUnk_04 = 0;
             picks[i].mUnk_08 = 0;
         }
     } else if (variant == 35) {
-        PickUnusedGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - 1000), picks, count);
+        PickUnusedGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
     } else {
-        PickGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - 1000), picks, count);
+        PickGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
     }
     return count;
 }
@@ -276,11 +276,11 @@ void AddTrialCondition(Trial *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, 
     condition.mCommand.mArg1 = arg1;
     condition.mCommand.mArg2 = arg2;
     condition.mCommand.mArg3 = arg3;
-    u16 j = condition.mCommand.mKind;
-    u16 k = condition.mCommand.mVariant;
+    u16 newKind = condition.mCommand.mKind;
+    u16 newVariant = condition.mCommand.mVariant;
     for (i = 0; i < 16; i++) {
-        if (trial->mConditions[i].mUsed == 1 && j == trial->mConditions[i].mCommand.mKind &&
-            k == trial->mConditions[i].mCommand.mVariant &&
+        if (trial->mConditions[i].mUsed == 1 && newKind == trial->mConditions[i].mCommand.mKind &&
+            newVariant == trial->mConditions[i].mCommand.mVariant &&
             condition.mCommand.mArg1 == trial->mConditions[i].mCommand.mArg1 &&
             condition.mCommand.mArg2 == trial->mConditions[i].mCommand.mArg2 &&
             condition.mCommand.mArg3 == trial->mConditions[i].mCommand.mArg3) {
@@ -340,8 +340,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 1:
-                otherSpecies =
-                    gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
+                otherSpecies = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
+                                   .mRecord->mUnk_22;
                 character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && otherSpecies == character->func_020022cc()) {
@@ -411,7 +411,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 9:
                 activeCount = 0;
-                species = gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
+                species = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
+                              .mRecord->mUnk_22;
                 character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0 &&
@@ -442,7 +443,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 count = 0;
                 for (yakumono = trial->mMap->mUnk_19a0; yakumono != NULL; yakumono = yakumono->mNext) {
                     indexOrSpecies = yakumono->func_020022a4();
-                    if (indexOrSpecies == func_020a8bb4(trial, condition->mCommand.mArg1)) {
+                    if (indexOrSpecies == GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)) {
                         count++;
                     }
                 }
@@ -503,7 +504,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 10:
-                met = func_020a8c6c(trial, trial->mMap);
+                met = IsNoCharacterLeaving(trial, trial->mMap);
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
                     condition->mMet = TRUE;

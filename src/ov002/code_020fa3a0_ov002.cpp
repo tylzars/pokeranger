@@ -4676,7 +4676,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (a->mUnk_3f0 != 0) {
                 s32 h = a->mUnk_3f4.mUnk_04;
-                if (func_ov002_02106158()->mUnk_0c[h].mUnk_15 != 0) {
+                if (func_ov002_02106158()->mUnk_0c[h].mKeepsBestResults != 0) {
                     a->mUnk_00->func_ov002_0210731c(a->mUnk_0c);
                 } else {
                     a->mUnk_00->OpenPlayerCaptureMenu(a->mUnk_0c);
@@ -6473,7 +6473,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0 && CanOpenQuitPrompt(a->mUnk_428) != 0) {
-                a->mUnk_428->mQuitState = 1;
+                a->mUnk_428->mQuitState = QUIT_STATE_REQUESTED;
             }
             g = UpdateTrial(a->mUnk_428);
             SetPriorityLimit(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 7);
@@ -6542,7 +6542,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             delete a->mUnk_428;
             a->mUnk_428 = 0;
-            if (func_ov002_021001a4_inline9(func_ov002_02106158(), a->mUnk_3f4.mUnk_04)->mUnk_17 == 0) {
+            if (func_ov002_021001a4_inline9(func_ov002_02106158(), a->mUnk_3f4.mUnk_04)->mKeepsDataFiles == 0) {
                 SetDeleteOnRelease(GetDataFileCache(), 0);
             } else {
                 RemoveUnusedDataFiles(GetDataFileCache());
@@ -6581,7 +6581,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             delete a->mUnk_428;
             a->mUnk_428 = 0;
-            if (func_ov002_021001a4_inline9(func_ov002_02106158(), a->mUnk_3f4.mUnk_04)->mUnk_17 == 0) {
+            if (func_ov002_021001a4_inline9(func_ov002_02106158(), a->mUnk_3f4.mUnk_04)->mKeepsDataFiles == 0) {
                 SetDeleteOnRelease(GetDataFileCache(), 0);
             } else {
                 RemoveUnusedDataFiles(GetDataFileCache());
@@ -10395,13 +10395,13 @@ void Unk020fb90c::func_ov002_020fb350() {
     s32 r7;
     s32 r4;
     UnkStruct_020fae10 *q;
-    if (gTrialData->mUnk_0c[r6].mUnk_17 == 0) {
+    if (gTrialData->mUnk_0c[r6].mKeepsDataFiles == 0) {
         SetDeleteOnRelease(GetDataFileCache(), 1);
     }
     u8 z = 0;
     mUnk_414 = z;
     mUnk_415 = z;
-    if (gTrialData->mUnk_0c[r6].mUnk_15 != 0) {
+    if (gTrialData->mUnk_0c[r6].mKeepsBestResults != 0) {
         z = 1;
     }
     mUnk_416 = z;

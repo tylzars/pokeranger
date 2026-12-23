@@ -5,7 +5,7 @@
 class UnkStruct_02096674;
 class UnkStruct_02096d18;
 
-s32 func_02096674(UnkStruct_02096674 *a);
-void func_02096890(UnkStruct_02096674 *a);
-void func_02096a98(UnkStruct_02096674 *a);
-void func_02096ab8(UnkStruct_02096674 *a);
+s32 ExecMessageCommand(UnkStruct_02096674 *runner);
+void UpdateMessageScript(UnkStruct_02096674 *runner);
+void SetMessageDefaultColor(UnkStruct_02096674 *runner);
+void SetMessageHighlightColor(UnkStruct_02096674 *runner);

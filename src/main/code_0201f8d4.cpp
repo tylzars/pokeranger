@@ -313,7 +313,7 @@ void func_0201ffbc(void *a) {
     }
     if (data_020f1904 != 0) {
         if (r != gWazaSound->mVolume) {
-            func_020a5c0c(gWazaSound, r);
+            SetWazaVolume(gWazaSound, r);
         }
     }
     if (data_020f1908 != 0) {

@@ -50,9 +50,9 @@ typedef struct EffectEmitter {
 
 typedef struct Unk0206a318 {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ EffectEmitter *mUnk_04;
+    /* 04 */ EffectEmitter *mEmitters;
     /* 08 */ u8 pad_08[0x12];
-    /* 1a */ u16 mUnk_1a;
+    /* 1a */ u16 mEmitterCount;
 } Unk0206a318;
 
 typedef struct Unk0206a318C {

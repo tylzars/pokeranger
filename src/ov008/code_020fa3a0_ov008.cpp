@@ -453,7 +453,7 @@ FactoryBase *ModeStaffroll::func_v118() {
         r4 = &gInputMgr->mUnk_1c;
         q = MUL_FIXED12_ROUNDED(mUnk_3c + 0x180, DivideFixed((mUnk_40 - 240) << 12, 0x01770000));
         for (c = 100; c > 0; c--) {
-            if (func_020a5a10(data_020f4fb0, c) != 0) {
+            if (IsMicrophoneLoud(gMicrophoneHistory, c) != 0) {
                 break;
             }
         }

@@ -26,8 +26,8 @@ u16 GetRepeatKeys(Unk02001af4 *state) {
 }
 
 Unk02001af4::Unk02001af4() {
-    mDisabled = 0;
-    mKeysDisabled = 0;
+    mDisabled = FALSE;
+    mKeysDisabled = FALSE;
     mTouchX = 0;
     mTouchY = 0;
     mHeldKeys = 0;

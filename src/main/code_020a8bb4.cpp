@@ -34,7 +34,7 @@
 #pragma thumb on
 
 Unk020f4fbc *gTrialData;
-static char data_020ef204[] = "demo/arrow.dat";
+static char gArrowDatName[] = "demo/arrow.dat";
 
 static inline u32 func_020a92d8_inline(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
@@ -44,139 +44,139 @@ static inline s32 func_020a92d8_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-inline DemoArrow::DemoArrow(char *a) : EffectBase(a) {
-    Vec3 v;
-    mUnk_2b8 = func_02066a98(this, "standObjDesc");
-    SetBillboardDataAndRestart(this, mUnk_2b8);
-    SetVec(&v, 0, 0, 0x800);
-    SetBillboardPosition(this, &v);
+inline DemoArrow::DemoArrow(char *path) : EffectBase(path) {
+    Vec3 position;
+    mStandDesc = func_02066a98(this, "standObjDesc");
+    SetBillboardDataAndRestart(this, mStandDesc);
+    SetVec(&position, 0, 0, 0x800);
+    SetBillboardPosition(this, &position);
     func_020669d8(this, 21);
 }
 
-Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
-    DataFile c;
-    CompressibleFile f;
-    u8 *r;
+Unk020f4fbc *func_020a92d8(Unk020f4fbc *data) {
+    DataFile dataFile;
+    CompressibleFile file;
+    u8 *groupData;
     s32 i;
     s32 j;
-    s32 k;
-    u8 *m;
-    gTrialData = a;
-    InitAndOpenFile(&f, "trial/trial_csv.dat");
-    a->mUnk_08 = AllocBlock(func_020a92d8_inline(&f, 1));
-    ReadFileData(&f, a->mUnk_08, 0);
-    DC_FlushRange(a->mUnk_08, GetFileDataSize(&f));
-    k = GetFileDataSize(&f);
-    m = (u8 *) a->mUnk_08;
-    ClearDataFile(&c);
-    LoadDataFileData(&c, m, k);
-    a->mUnk_0c = (Unk020f4fbcB *) FindDataFileEntry(&c, "table");
-    r = FindDataFileEntry(&c, "group");
-    a->mUnk_00 = *(s32 *) FindDataFileEntry(&c, "trial_max");
-    a->mUnk_04 = *(s32 *) FindDataFileEntry(&c, "trial_group_max");
-    a->mUnk_10 = (Unk020f4fbcE *) AllocBlock(a->mUnk_00 << 3);
-    for (i = 0; i < a->mUnk_00; i++) {
+    s32 fileSize;
+    u8 *fileData;
+    gTrialData = data;
+    InitAndOpenFile(&file, "trial/trial_csv.dat");
+    data->mUnk_08 = AllocBlock(func_020a92d8_inline(&file, 1));
+    ReadFileData(&file, data->mUnk_08, 0);
+    DC_FlushRange(data->mUnk_08, GetFileDataSize(&file));
+    fileSize = GetFileDataSize(&file);
+    fileData = (u8 *) data->mUnk_08;
+    ClearDataFile(&dataFile);
+    LoadDataFileData(&dataFile, fileData, fileSize);
+    data->mUnk_0c = (Unk020f4fbcB *) FindDataFileEntry(&dataFile, "table");
+    groupData = FindDataFileEntry(&dataFile, "group");
+    data->mUnk_00 = *(s32 *) FindDataFileEntry(&dataFile, "trial_max");
+    data->mUnk_04 = *(s32 *) FindDataFileEntry(&dataFile, "trial_group_max");
+    data->mUnk_10 = (Unk020f4fbcE *) AllocBlock(data->mUnk_00 << 3);
+    for (i = 0; i < data->mUnk_00; i++) {
         TrialCommand *q;
-        a->mUnk_10[i].mUnk_00 = 0;
-        a->mUnk_10[i].mUnk_02 = 0;
-        a->mUnk_10[i].mUnk_04 = 0;
-        a->mUnk_10[i].mUnk_06 = 0;
-        q = a->mUnk_0c[i].mUnk_04;
-        if (q != 0) {
+        data->mUnk_10[i].mUnk_00 = 0;
+        data->mUnk_10[i].mUnk_02 = 0;
+        data->mUnk_10[i].mUnk_04 = 0;
+        data->mUnk_10[i].mUnk_06 = 0;
+        q = data->mUnk_0c[i].mCommands;
+        if (q != NULL) {
             TrialCommand *p = q;
             while (p->mKind != 6) {
                 if (p->mKind == 2) {
                     if (p->mVariant == 21) {
-                        a->mUnk_10[i].mUnk_02 = p->mArg1;
+                        data->mUnk_10[i].mUnk_02 = p->mArg1;
                     } else if (p->mVariant == 9) {
-                        a->mUnk_10[i].mUnk_04 = p->mArg1;
+                        data->mUnk_10[i].mUnk_04 = p->mArg1;
                     } else if (p->mVariant == 10) {
-                        a->mUnk_10[i].mUnk_06 = p->mArg1;
+                        data->mUnk_10[i].mUnk_06 = p->mArg1;
                     }
                 }
                 p++;
             }
-            a->mUnk_10[i].mUnk_00 = (p - q + 1) << 4;
+            data->mUnk_10[i].mUnk_00 = (p - q + 1) << 4;
         }
     }
-    a->mUnk_14 = (TrialGroup *) AllocBlock((a->mUnk_04 - 1000) << 3);
-    for (j = 0; ((TrialGroupEntry *) r)->mGroupId != a->mUnk_04; j++) {
+    data->mUnk_14 = (TrialGroup *) AllocBlock((data->mUnk_04 - FIRST_SPAWN_GROUP_ID) << 3);
+    for (j = 0; ((TrialGroupEntry *) groupData)->mGroupId != data->mUnk_04; j++) {
         u16 x = 0;
         u16 y = 0;
-        a->mUnk_14[j].mEntries = (TrialGroupEntry *) r;
+        data->mUnk_14[j].mEntries = (TrialGroupEntry *) groupData;
         do {
-            x += ((TrialGroupEntry *) r)->mWeight;
-            r += 12;
+            x += ((TrialGroupEntry *) groupData)->mWeight;
+            groupData += 12;
             y++;
-        } while (((TrialGroupEntry *) r)->mGroupId == 0);
-        a->mUnk_14[j].mTotalWeight = x;
-        a->mUnk_14[j].mEntryCount = y;
+        } while (((TrialGroupEntry *) groupData)->mGroupId == 0);
+        data->mUnk_14[j].mTotalWeight = x;
+        data->mUnk_14[j].mEntryCount = y;
     }
-    if (func_020a92d8_inline2(&f)) {
-        FS_CloseFile(&f);
+    if (func_020a92d8_inline2(&file)) {
+        FS_CloseFile(&file);
     }
-    return a;
+    return data;
 }
 
-Unk020f4fbc *func_020a92b4(Unk020f4fbc *a) {
-    gTrialData = 0;
-    FreeBlock(a->mUnk_14);
-    FreeBlock(a->mUnk_10);
-    FreeBlock(a->mUnk_08);
-    return a;
+Unk020f4fbc *func_020a92b4(Unk020f4fbc *data) {
+    gTrialData = NULL;
+    FreeBlock(data->mUnk_14);
+    FreeBlock(data->mUnk_10);
+    FreeBlock(data->mUnk_08);
+    return data;
 }
 
 inline DemoArrow::~DemoArrow() {}
 
-void func_020a9110(Trial *a) {
-    Vec3 v;
+void func_020a9110(Trial *trial) {
+    Vec3 scale;
     s32 i;
-    a->mRandom.mValue = (s32) OS_GetTick() | 1;
-    a->mRandom.mSeed = a->mRandom.mValue;
-    a->mPlayerIndex = 0;
-    a->mTrialId = 0;
-    a->mMap = 0;
-    a->mHasMap = 0;
-    a->mKeepsBestResults = 0;
-    a->mUnk_2f5 = 0;
-    a->mUnk_2e0 = 0xffff0000;
-    a->mUseDemoPen = 0;
-    a->mUsedDemoPen = 0;
-    a->mArrow.mUnk_84 |= 1;
-    SetVec(&v, 0x10000, 0x10000, 0x1000);
-    a->mArrow.mUnk_70.x = v.x;
-    a->mArrow.mUnk_70.y = v.y;
-    a->mArrow.mUnk_70.z = v.z;
+    trial->mRandom.mValue = (s32) OS_GetTick() | 1;
+    trial->mRandom.mSeed = trial->mRandom.mValue;
+    trial->mPlayerIndex = 0;
+    trial->mTrialId = 0;
+    trial->mMap = NULL;
+    trial->mHasMap = FALSE;
+    trial->mKeepsBestResults = FALSE;
+    trial->mUnk_2f5 = 0;
+    trial->mUnk_2e0 = 0xffff0000;
+    trial->mUseDemoPen = FALSE;
+    trial->mUsedDemoPen = FALSE;
+    trial->mArrow.mUnk_84 |= 1;
+    SetVec(&scale, 0x10000, 0x10000, 0x1000);
+    trial->mArrow.mUnk_70.x = scale.x;
+    trial->mArrow.mUnk_70.y = scale.y;
+    trial->mArrow.mUnk_70.z = scale.z;
     for (i = 0; i < 16; i++) {
-        a->mConditions[i].mUsed = 0;
+        trial->mConditions[i].mUsed = FALSE;
     }
-    ClearRemovedRecords(a);
-    a->mSpawnCount = 0;
-    a->mUnk_36c = 0;
-    a->mLastPickGroup = 0;
-    a->mSpawnGroup = 0;
-    a->mSpawnInterval = 0;
-    a->mUnk_344 = 0;
-    a->mIntervalCut = 0;
-    a->mMinSpawnInterval = 0;
-    a->mUnk_370 = 0;
-    a->mPendingHp = 0;
-    a->mHpTimer = 0;
-    a->mHpEffectOn = 0;
-    a->mExtraGroup = 0;
-    a->mScore = 0;
-    a->mStartHp = -1;
-    a->mStartTime = -1;
-    a->mPlayFrames = 0;
-    a->mUnk_308 = 0;
-    a->mUnk_2f6 = 0;
-    a->mEnding = 0;
-    a->mEndDone = 0;
-    a->mMapActionRunning = 0;
-    a->mStarted = 0;
-    a->mSpawnLimit = 5;
-    a->mQuitState = 0;
-    a->mNextTrialId = 0;
+    ClearRemovedRecords(trial);
+    trial->mSpawnCount = 0;
+    trial->mUnk_36c = 0;
+    trial->mLastPickGroup = NULL;
+    trial->mSpawnGroup = NULL;
+    trial->mSpawnInterval = 0;
+    trial->mUnk_344 = 0;
+    trial->mIntervalCut = 0;
+    trial->mMinSpawnInterval = 0;
+    trial->mUnk_370 = 0;
+    trial->mPendingHp = 0;
+    trial->mHpTimer = 0;
+    trial->mHpEffectOn = FALSE;
+    trial->mExtraGroup = NULL;
+    trial->mScore = 0;
+    trial->mStartHp = -1;
+    trial->mStartTime = -1;
+    trial->mPlayFrames = 0;
+    trial->mUnk_308 = 0;
+    trial->mUnk_2f6 = 0;
+    trial->mEnding = FALSE;
+    trial->mEndDone = FALSE;
+    trial->mMapActionRunning = FALSE;
+    trial->mStarted = FALSE;
+    trial->mSpawnLimit = 5;
+    trial->mQuitState = QUIT_STATE_NONE;
+    trial->mNextTrialId = 0;
 }
 
 enum Unk020a8f84A { Unk020a8f84A_0 };
@@ -184,10 +184,10 @@ enum Unk020a8f84C { Unk020a8f84C_0 };
 enum Unk020a8f84D { Unk020a8f84D_0 };
 enum Unk020a8f84E { Unk020a8f84E_0 };
 
-Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(data_020ef204), mSound() {
+Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(gArrowDatName), mSound() {
     TrialCharacter *p = mCharacters;
     do {
-        p->mRef.mCharacter = 0;
+        p->mRef.mCharacter = NULL;
         p++;
     } while (p != &mCharacters[8]);
     func_020a9110(this);
@@ -203,14 +203,14 @@ Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(data_020ef204), mSound() {
         mUnk_308 = b->mUnk_0c.mUnk_10;
     }
     Unk020a8f84A i0 = (Unk020a8f84A) b->mUnk_04;
-    mCommands = gTrialData->mUnk_0c[(s32) i0].mUnk_04;
+    mCommands = gTrialData->mUnk_0c[(s32) i0].mCommands;
     Unk020a8f84C i1 = (Unk020a8f84C) b->mUnk_04;
-    mKeepsBestResults = gTrialData->mUnk_0c[(s32) i1].mUnk_15 != 0 ? 1 : 0;
+    mKeepsBestResults = gTrialData->mUnk_0c[(s32) i1].mKeepsBestResults != 0 ? 1 : 0;
     Unk020a8f84D i2 = (Unk020a8f84D) b->mUnk_04;
-    mKeepsStats = gTrialData->mUnk_0c[(s32) i2].mUnk_12 != 0 ? 1 : 0;
+    mKeepsStats = gTrialData->mUnk_0c[(s32) i2].mKeepsStats != 0 ? 1 : 0;
     mSavedMapSeed = data_020f44bc->mUnk_04.mValue;
     Unk020a8f84E i3 = (Unk020a8f84E) b->mUnk_04;
-    if (gTrialData->mUnk_0c[(s32) i3].mUnk_11 != 0) {
+    if (gTrialData->mUnk_0c[(s32) i3].mUseFixedSeed != 0) {
         MapMgr *g = data_020f44bc;
         RandomState *t = &g->mUnk_04;
         t->mValue = 15;
@@ -227,106 +227,110 @@ Trial::~Trial() {
     a = (Unk02048accH *) t;
     t->mValue = mSavedMapSeed;
     a->mSeed = t->mValue;
-    if (mMap != 0) {
+    if (mMap != NULL) {
         func_020476d4(data_020f44bc, (Map *) mMap);
     }
     ResetTrial(this);
     data_020f18c8->vfunc_92(0, 0);
     if (mUseDemoPen != 0) {
-        SetDemoPenEnabled(gInputMgr, 0);
+        SetDemoPenEnabled(gInputMgr, FALSE);
     }
 }
 
-void func_020a8e64(Trial *a) {
+// Put every pinned character back at its stored x and z.
+void UpdatePinnedCharacters(Trial *trial) {
     s32 i;
-    for (i = 0; i < a->mCharacterCount; i++) {
-        Unk02003260A *p = IsCharacterHandleValid(&a->mCharacters[i]) != 0 ? a->mCharacters[i].mRef.mCharacter : 0;
-        if (p != 0 && a->mCharacters[i].mPinned != 0) {
-            Vec3 v = *p->vfunc_130();
-            v.x = a->mCharacters[i].mPinX;
-            v.z = a->mCharacters[i].mPinZ;
-            p->vfunc_128(&v);
+    for (i = 0; i < trial->mCharacterCount; i++) {
+        Unk02003260A *character =
+            IsCharacterHandleValid(&trial->mCharacters[i]) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
+        if (character != NULL && trial->mCharacters[i].mPinned != 0) {
+            Vec3 position = *character->vfunc_130();
+            position.x = trial->mCharacters[i].mPinX;
+            position.z = trial->mCharacters[i].mPinZ;
+            character->vfunc_128(&position);
         }
     }
 }
 
-void func_020a8df0(Trial *a, UnkStruct_0204774c *b, s32 c) {
-    TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
-    if (p != 0) {
-        func_02002e00(data_020f1884, p);
-        a->mCharacters[c - 1].mPinned = 1;
-        a->mCharacters[c - 1].mPinX = p->vfunc_130()->x;
-        a->mCharacters[c - 1].mPinZ = p->vfunc_130()->z;
+void PinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    if (character != NULL) {
+        func_02002e00(data_020f1884, character);
+        trial->mCharacters[slot - 1].mPinned = TRUE;
+        trial->mCharacters[slot - 1].mPinX = character->vfunc_130()->x;
+        trial->mCharacters[slot - 1].mPinZ = character->vfunc_130()->z;
     }
 }
 
-void func_020a8d60(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d, s32 e, s32 f) {
-    TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
-    if (p != 0) {
-        Vec3 v;
-        Vec3 t = b->mUnk_19ec;
-        v.x = t.x;
-        v.y = t.y;
-        v.z = t.z;
-        v.x += (d + 128) << 9;
-        v.z += (96 - e) << 9;
-        func_02002e6c(data_020f1884, p);
-        p->vfunc_e4(&v, f);
-        a->mCharacters[c - 1].mPinned = 0;
+void func_020a8d60(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX, s32 offsetY, s32 commandArg3) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    if (character != NULL) {
+        Vec3 position;
+        Vec3 origin = map->mUnk_19ec;
+        position.x = origin.x;
+        position.y = origin.y;
+        position.z = origin.z;
+        position.x += (offsetX + 128) << 9;
+        position.z += (96 - offsetY) << 9;
+        func_02002e6c(data_020f1884, character);
+        character->vfunc_e4(&position, commandArg3);
+        trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
 
-void func_020a8d10(Trial *a, UnkStruct_0204774c *b, s32 c) {
-    TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
-    if (p != 0) {
-        func_02002e6c(data_020f1884, p);
-        p->vfunc_ec();
-        a->mCharacters[c - 1].mPinned = 0;
+void func_020a8d10(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    if (character != NULL) {
+        func_02002e6c(data_020f1884, character);
+        character->vfunc_ec();
+        trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
 
-void func_020a8cb4(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d) {
-    TrialCharacter *g = &a->mCharacters[c - 1];
-    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mCharacter : 0;
-    if (p != 0) {
-        func_02002e6c(data_020f1884, p);
-        ((Pokemon *) p)->SetState110WithValue(d);
-        a->mCharacters[c - 1].mLeaving = 1;
-        a->mCharacters[c - 1].mPinned = 0;
+void StartCharacterLeaving(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 stateValue) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
+    if (character != NULL) {
+        func_02002e6c(data_020f1884, character);
+        ((Pokemon *) character)->SetState110WithValue(stateValue);
+        trial->mCharacters[slot - 1].mLeaving = TRUE;
+        trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
 
-s32 func_020a8c6c(Trial *a, UnkStruct_0204774c *b) {
+BOOL IsNoCharacterLeaving(Trial *trial, UnkStruct_0204774c *map) {
     s32 i;
-    for (i = 0; i < a->mCharacterCount; i++) {
-        if (IsCharacterHandleValid(&a->mCharacters[i]) != 0 && a->mCharacters[i].mLeaving != 0) {
-            return 0;
+    for (i = 0; i < trial->mCharacterCount; i++) {
+        if (IsCharacterHandleValid(&trial->mCharacters[i]) != 0 && trial->mCharacters[i].mLeaving != 0) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void func_020a8bf0(Trial *a) {
+// Delete the characters that have finished leaving.
+void RemoveDepartedCharacters(Trial *trial) {
     s32 i;
-    for (i = 0; i < a->mCharacterCount; i++) {
-        TrialCharacter *g = &a->mCharacters[i];
-        Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? a->mCharacters[i].mRef.mCharacter : 0;
-        if (p != 0 && a->mCharacters[i].mLeaving != 0 && ((Pokemon *) p)->IsNotInState110() != 0) {
-            a->mCharacters[i].mLeaving = 0;
-            if (p != 0) {
-                p->vfunc_04();
+    for (i = 0; i < trial->mCharacterCount; i++) {
+        TrialCharacter *entry = &trial->mCharacters[i];
+        Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
+        if (character != NULL && trial->mCharacters[i].mLeaving != 0 &&
+            ((Pokemon *) character)->IsNotInState110() != 0) {
+            trial->mCharacters[i].mLeaving = FALSE;
+            if (character != NULL) {
+                character->vfunc_04();
             }
-            SetCharacterHandle(&g->mRef, 0);
+            SetCharacterHandle(&entry->mRef, NULL);
         }
     }
 }
 
-u32 func_020a8bb4(Trial *a, s32 b) {
-    if (b == 236) {
-        return func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[a->mPlayerIndex]);
+u32 GetSpeciesOrPartnerSpecies(Trial *trial, s32 speciesId) {
+    if (speciesId == PARTNER_SPECIES_ID) {
+        return func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[trial->mPlayerIndex]);
     }
-    return b;
+    return speciesId;
 }
