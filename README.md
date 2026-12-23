@@ -3,8 +3,8 @@
 A matching decompilation of *Pokémon Ranger* for the Nintendo DS. Built with the original compiler, the source
 reproduces the game's code and data byte for byte. The source code was written with AI assistance.
 
-**No game content is included.** The repository holds no ROM, no assets and no disassembly. To build, you need your
-own dump of the game; see [INSTALL.md](INSTALL.md).
+**No game content is included.** The repository holds no ROM and no assets. To build, you need your own dump of the
+game; see [INSTALL.md](INSTALL.md).
 
 | Version | Game code | SHA-1 |
 | --- | --- | --- |
