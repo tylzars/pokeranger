@@ -4,12 +4,12 @@
 
 void RestartBillboardAnim(Billboard *billboard) {
     billboard->mAnim.Rewind();
-    billboard->mUnk_58 = billboard->mUnk_5c = billboard->mUnk_60 = 0;
-    billboard->mUnk_64 = billboard->mUnk_68 = billboard->mUnk_6c = 0;
+    billboard->mOffsetVelocityX = billboard->mOffsetVelocityY = billboard->mOffsetVelocityZ = 0;
+    billboard->mOffsetAccelerationX = billboard->mOffsetAccelerationY = billboard->mOffsetAccelerationZ = 0;
 }
 
 void ResetBillboardAnim(Billboard *billboard) {
     billboard->mAnim.ResetToDefaults();
-    billboard->mUnk_58 = billboard->mUnk_5c = billboard->mUnk_60 = 0;
-    billboard->mUnk_64 = billboard->mUnk_68 = billboard->mUnk_6c = 0;
+    billboard->mOffsetVelocityX = billboard->mOffsetVelocityY = billboard->mOffsetVelocityZ = 0;
+    billboard->mOffsetAccelerationX = billboard->mOffsetAccelerationY = billboard->mOffsetAccelerationZ = 0;
 }

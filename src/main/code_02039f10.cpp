@@ -131,7 +131,7 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mUnk_30)) {
+        if (IsAnimEnding(&mAnim, mData)) {
             SetAnimation(13);
         }
     }

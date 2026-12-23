@@ -152,8 +152,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     vfunc_138();
     mUnk_604 = GetProbeNonFlowCollisionAt(&mUnk_2fc, vfunc_130());
     func_02004768(this);
-    s32 moveX = func_02005208(this);
-    SetVec(&input, moveX, 0, -func_020051fc(this));
+    s32 moveX = GetCharacterMoveX(this);
+    SetVec(&input, moveX, 0, -GetCharacterMoveY(this));
     inputLength = GetVecLengthXZ(&input);
     Vec3 direction;
     direction.x = direction.y = direction.z = 0;
@@ -175,7 +175,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         if (TryGetCameraMoveHeading(&moveHeading) == 0) {
             moveHeading = func_020051a8();
         }
-        func_02005598(this, moveHeading);
+        TurnCharacterTowardHeading(this, moveHeading);
     }
     heading = mUnk_3cc;
     SetCharacterHeading(this, heading);
@@ -187,7 +187,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     }
     if ((mUnk_418 & 0x800) == 0 && inputLength > 0x2aa) {
         mUnk_3dc = 0x6488;
-        func_02005598(this, func_020051a8());
+        TurnCharacterTowardHeading(this, func_020051a8());
         mUnk_3dc = mUnk_630;
     }
     playRate = 0x1000;
@@ -210,7 +210,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             break;
         case 1:
         case 2:
-            func_02005530(this, TRUE);
+            SetCharacterTurnEnabled(this, TRUE);
             mUnk_600 = TRUE;
             mUnk_65c = 0;
             value = VEC_Mag(&mUnk_650);
@@ -397,7 +397,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_388 = mUnk_738.y;
                 mUnk_38c = mUnk_738.z;
                 EnterLadderState();
-                mUnk_508[0].func_v2(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
+                mUnk_508[0].Play(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
             }
             break;
         case 30:
@@ -496,7 +496,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             if (mUnk_65c + vfunc_130()->y > 0 && value == 0) {
                 break;
             }
-            func_02005530(this, TRUE);
+            SetCharacterTurnEnabled(this, TRUE);
             ClearVelocity();
             mUnk_65c = 0;
             {
@@ -561,7 +561,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             if (IsAnimEnding(mUnk_2a8, mUnk_38) == 0 && mUnk_68c.mAnimId != 1) {
                 break;
             }
-            func_02005530(this, TRUE);
+            SetCharacterTurnEnabled(this, TRUE);
             if (mUnk_760 != NULL) {
                 ReleaseDataFileRef(mUnk_760);
                 mUnk_760 = NULL;
@@ -582,7 +582,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         case 25:
             mUnk_600 = TRUE;
             if (UpdateJump() != 0) {
-                func_02005530(this, TRUE);
+                SetCharacterTurnEnabled(this, TRUE);
                 EnterRestState();
             }
             break;
@@ -740,10 +740,10 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             ClearVelocity();
             if ((mUnk_604 & 6) != 0) {
                 StartFallPastCells();
-                func_02005530(this, TRUE);
+                SetCharacterTurnEnabled(this, TRUE);
                 EnterState43();
             } else if (mUnk_60a > 5) {
-                func_02005530(this, TRUE);
+                SetCharacterTurnEnabled(this, TRUE);
                 EnterRestState();
             }
             break;
@@ -754,7 +754,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             CopyVec(&mUnk_650, &PlayerVec3(GetStateHeadingVector(value)));
             ScaleVec(&mUnk_650, 0x222);
             if (mUnk_60a > 60 || mUnk_5f4 != 0) {
-                func_02005530(this, TRUE);
+                SetCharacterTurnEnabled(this, TRUE);
                 ClearVelocity();
                 EnterState6();
             }
@@ -775,7 +775,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_678 = -mUnk_734;
             }
             if (mUnk_734 == 0) {
-                func_02005530(this, TRUE);
+                SetCharacterTurnEnabled(this, TRUE);
                 EnterState6();
             }
             break;
@@ -825,7 +825,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             }
             mUnk_678 = -mUnk_734;
             if (mUnk_734 == 0) {
-                func_02005530(this, TRUE);
+                SetCharacterTurnEnabled(this, TRUE);
                 EnterState6();
             }
             break;
@@ -851,7 +851,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                     value = -value;
                 }
                 if (value < 0xc91) {
-                    func_02005530(this, TRUE);
+                    SetCharacterTurnEnabled(this, TRUE);
                     SetCharacterHeading(this, 0x3244);
                     EnterRestState();
                 }
@@ -930,7 +930,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (mUnk_6fe != 0) {
                     mUnk_6fe = mUnk_6fe - 1;
                 } else {
-                    func_02005530(this, TRUE);
+                    SetCharacterTurnEnabled(this, TRUE);
                     EnterState6();
                 }
             }

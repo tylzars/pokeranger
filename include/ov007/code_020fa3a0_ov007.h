@@ -48,7 +48,7 @@ public:
     void UpdateMove();
 
     /* 2bb */ u8 pad_2bb[0x1];
-    /* 2bc */ Unk02007048B *mStandDesc;
+    /* 2bc */ ObjDescEntry *mStandDesc;
     /* 2c0 */ ColorFade mColorFade;
     /* 2d4 */ Vec3 mTargetPos;
     /* 2e0 */ s32 mMoveTimer;

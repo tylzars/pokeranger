@@ -160,12 +160,12 @@ s32 Player::func_02005668() {
 
 void UnkStruct_02007bc4::StopCondition4Timer() {
     mUnk_5fa = 0;
-    func_02004f14(this, FALSE);
+    SetCondition4Effect(this, FALSE);
 }
 
 void UnkStruct_02007bc4::StopSlowTimer() {
     mUnk_5fc = 0;
-    func_02005008(this, FALSE);
+    SetCondition8Effect(this, FALSE);
 }
 
 void UnkStruct_02007bc4::UpdateStatusTimers() {
@@ -188,5 +188,5 @@ void UnkStruct_02007bc4::UpdateStatusTimers() {
 }
 
 s32 HSN::FgmHandle::IsNotPlayingNumber(s32 number) {
-    return func_v5(number) == 0;
+    return IsPlayingNumber(number) == 0;
 }

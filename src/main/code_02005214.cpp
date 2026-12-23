@@ -1,34 +1,35 @@
 #include "main/code_02005214.h"
 #include "main/code_02005290.h"
 
-s32 func_02005214(u32 a, s32 b, u32 c) {
-    s32 r = 0;
-    switch (c) {
+// Anim index for a heading under the direction mode given.
+s32 GetDirectionAnimIndex(u32 prevIndex, s32 heading, u32 directionMode) {
+    s32 index = 0;
+    switch (directionMode) {
         case 1:
-            r = func_02005290(b);
+            index = GetEightWayAnimIndex(heading);
             break;
         case 2:
-            r = func_020052ec(b);
+            index = GetSixWayAnimIndex(heading);
             break;
         case 3:
-            r = func_020052b0(b);
+            index = GetFourWayAnimIndex(heading);
             break;
         case 4:
-            r = func_02005344(a, b);
+            index = GetFourWayAnimIndexFromPrev(prevIndex, heading);
             break;
         case 5:
-            if (b == 0 || b == 0x3244 || b == -0x3244) {
-                if (a == 1) {
-                    r = 1;
+            if (heading == 0 || heading == 0x3244 || heading == -0x3244) {
+                if (prevIndex == 1) {
+                    index = 1;
                 } else {
-                    r = 0;
+                    index = 0;
                 }
-            } else if (b <= 0) {
-                r = 1;
+            } else if (heading <= 0) {
+                index = 1;
             }
             break;
         case 6:
             break;
     }
-    return r;
+    return index;
 }

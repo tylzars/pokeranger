@@ -115,7 +115,7 @@ public:
     virtual void func_020023b8();
     virtual s32 func_02005668();
     virtual void func_020023c8(s32 a);
-    virtual Unk02007048B **func_020023fc();
+    virtual ObjDescEntry **func_020023fc();
     virtual s32 func_0200240c();
     virtual void func_02002430();
     virtual void func_0200465c();
@@ -139,8 +139,8 @@ public:
     virtual void func_020024f8(s32 a);
     virtual s32 func_02002524();
     virtual void func_v2(CollCommon *a);
-    virtual void vfunc_14();
-    virtual s32 func_v70(s32 a, s32 b);
+    virtual void UpdateTouchArea();
+    virtual s32 TryTouch(s32 a, s32 b);
 
     Player(Unk02003260D *b, Map *c);
 
@@ -164,7 +164,7 @@ public:
     /* 565 */ u8 mUnk_565;
     /* 566 */ u8 mUnk_566;
     /* 567 */ u8 mUnk_567[0xd];
-    /* 574 */ Unk02007048B *mUnk_574[31];
+    /* 574 */ ObjDescEntry *mUnk_574[31];
     /* 5f0 */ s32 mUnk_5f0;
     /* 5f4 */ u16 mUnk_5f4;
     /* 5f6 */ u16 mUnk_5f6;

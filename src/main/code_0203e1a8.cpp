@@ -15,7 +15,7 @@ void Pokemon::UpdateCurrentState() {
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     if (mCharacterFlags & 0x10) {
         if (mKind == 0 && (mCharacterFlags & 3) == 0) {
-            func_02004388((Character *) this);
+            UpdateCharacterInView((Character *) this);
             return;
         }
         func_02004a24((UnkStruct_02007bc4 *) this);

@@ -2,11 +2,11 @@
 
 #pragma thumb off
 
-AnimCommand *StartAnimLoop(AnimPlayer *player, Unk02007048B *data, AnimCommand *command) {
+AnimCommand *StartAnimLoop(AnimPlayer *player, ObjDescEntry *data, AnimCommand *command) {
     s16 *commandPos;
     commandPos = &player->mCommandPos;
     player->mLoopRemaining = command->mValue;
-    while (command != data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos]) {
+    while (command != data->mAnimList->mLists[player->mAnimIndex][player->mCommandPos]) {
         *commandPos = *commandPos + 1;
     }
 
@@ -15,31 +15,31 @@ AnimCommand *StartAnimLoop(AnimPlayer *player, Unk02007048B *data, AnimCommand *
     return command + 1;
 }
 
-AnimCommand *RepeatAnimLoop(AnimPlayer *player, Unk02007048B *data) {
+AnimCommand *RepeatAnimLoop(AnimPlayer *player, ObjDescEntry *data) {
     AnimCommand *command;
 
     player->mLoopRemaining = player->mLoopRemaining - 1;
     if (player->mLoopRemaining <= 0) {
         player->mCommandPos = player->mCommandPos + 1;
-        command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
+        command = data->mAnimList->mLists[player->mAnimIndex][player->mCommandPos];
         if (command == NULL) {
             player->mOffsetY = 0;
             player->mOffsetX = player->mOffsetY;
             player->mCommandPos = player->mOffsetX;
-            command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
+            command = data->mAnimList->mLists[player->mAnimIndex][player->mCommandPos];
         }
     } else {
         player->mCommandPos = player->mLoopStartPos;
-        command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
+        command = data->mAnimList->mLists[player->mAnimIndex][player->mCommandPos];
     }
     return command;
 }
 
-void ExecAnimCommands(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *accel) {
+void ExecAnimCommands(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32 *accel) {
     AnimCommand *command;
     s32 running;
 
-    command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
+    command = data->mAnimList->mLists[player->mAnimIndex][player->mCommandPos];
     if (command == NULL) {
         player->mFlags = player->mFlags | ANIM_FLAG_PAUSED;
         return;
@@ -87,15 +87,15 @@ void ExecAnimCommands(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32
     }
 }
 
-void AdvanceAnim(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *accel, s32 stopAtEnd) {
+void AdvanceAnim(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32 *accel, s32 stopAtEnd) {
     s32 i;
     s16 *commandPos;
 
     if (player->mFlags & ANIM_FLAG_PAUSED) {
         return;
     }
-    if (data->mUnk_00->mCount != 0) {
-        if (data->mUnk_00->mCount < player->mAnimIndex) {
+    if (data->mAnimList->mCount != 0) {
+        if (data->mAnimList->mCount < player->mAnimIndex) {
             player->mAnimIndex = 0;
         }
     }
@@ -104,7 +104,7 @@ void AdvanceAnim(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *acc
         player->mFrameTimer = player->mFrameTimer - 1;
         if (player->mFrameTimer <= 0) {
             *commandPos = *commandPos + 1;
-            if (data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos] == NULL) {
+            if (data->mAnimList->mLists[player->mAnimIndex][player->mCommandPos] == NULL) {
                 if (stopAtEnd == 0) {
                     player->mCommandPos = 0;
                     player->mOffsetY = 0;

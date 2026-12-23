@@ -567,13 +567,13 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(5);
                 mStep = 10;
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetMoveAnimation();
                 mStep = 10;
             }
@@ -638,7 +638,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
         case 100:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetState((u16) GetUnreactingRestState());
             }
             break;
@@ -777,7 +777,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                     TurnTowardTarget();
                 }
             }
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 switch (GetAnimation()) {
                     case 7:
                         if (mAnimData10 != 0) {
@@ -854,7 +854,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             }
             break;
         case 12:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mStep = 20;
             }
             break;

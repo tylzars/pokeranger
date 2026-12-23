@@ -36,20 +36,20 @@ void Character::func_0200465c() {
 }
 
 void Character::func_020045d4() {
-    Billboard *s;
-    s32 a;
-    u32 b;
+    Billboard *billboard;
+    s32 animIndex;
+    u32 prevAnimIndex;
     if ((mCharacterFlags & 0x400) != 0) {
         if (func_02002290() != 3 && func_02002290() != 4 && mUnk_3f0 == 0) {
-            b = mFacing;
-            a = func_02005214(b, func_020024a0(), mUnk_404);
-            if (a != mFacing) {
-                func_02003d04((Unk02003260A *) this, a, 0);
+            prevAnimIndex = mFacing;
+            animIndex = GetDirectionAnimIndex(prevAnimIndex, func_020024a0(), mUnk_404);
+            if (animIndex != mFacing) {
+                func_02003d04((Unk02003260A *) this, animIndex, 0);
             }
         }
-        s = (Billboard *) ((u8 *) this + 8);
-        AdvanceBillboardAnim(s);
-        func_02006c08(this);
+        billboard = (Billboard *) ((u8 *) this + 8);
+        AdvanceBillboardAnim(billboard);
+        AdvancePaletteAnim(this);
     }
 }
 
@@ -65,64 +65,64 @@ void Character::func_0200455c() {
     }
 }
 
-s32 func_0200446c(Character *a) {
-    u32 f = a->mCharacterFlags;
-    s32 k;
-    if ((f & 0x80) != 0) {
+s32 GetCharacterOutlinePalette(Character *character) {
+    u32 flags = character->mCharacterFlags;
+    s32 kind;
+    if ((flags & 0x80) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[2]);
     }
-    if ((f & 0x100) != 0) {
+    if ((flags & 0x100) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
     }
-    if ((f & 0x20) != 0) {
-        k = a->func_02002294();
-        if (k == 4 || k == 0) {
+    if ((flags & 0x20) != 0) {
+        kind = character->func_02002294();
+        if (kind == 4 || kind == 0) {
             return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[1]);
         }
-        if (k == 5) {
+        if (kind == 5) {
             return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
-        if (k == 6) {
+        if (kind == 6) {
             return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
-        if (k == 2) {
+        if (kind == 2) {
             return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
-        if ((a->mCharacterFlags & 0x80000) != 0) {
+        if ((character->mCharacterFlags & 0x80000) != 0) {
             return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
         return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[0]);
     }
-    if ((f & 0x40) != 0) {
+    if ((flags & 0x40) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[1]);
     }
-    if ((f & 0x200) != 0) {
+    if ((flags & 0x200) != 0) {
         return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[4]);
     }
     return 0;
 }
 
-s32 Character::func_020043f4(Vec3 *a, s32 b) {
+s32 Character::func_020043f4(Vec3 *position, s32 radius) {
     if (MapAccess::mUnk_00 != 0) {
-        Vec3 v = *a;
-        Vec3 p;
-        Vec3 q;
-        if (b > 0) {
-            p.x = v.x + b;
-            p.y = v.y;
-            p.z = v.z + b;
-            q.x = v.x - b;
-            q.y = v.y;
-            q.z = v.z - b;
+        Vec3 center = *position;
+        Vec3 maxCorner;
+        Vec3 minCorner;
+        if (radius > 0) {
+            maxCorner.x = center.x + radius;
+            maxCorner.y = center.y;
+            maxCorner.z = center.z + radius;
+            minCorner.x = center.x - radius;
+            minCorner.y = center.y;
+            minCorner.z = center.z - radius;
         } else {
-            p.x = v.x + 0x3000;
-            p.y = v.y;
-            p.z = v.z + 0x3000;
-            q.x = v.x - 0x3000;
-            q.y = v.y;
-            q.z = v.z - 0x3000;
+            maxCorner.x = center.x + 0x3000;
+            maxCorner.y = center.y;
+            maxCorner.z = center.z + 0x3000;
+            minCorner.x = center.x - 0x3000;
+            minCorner.y = center.y;
+            minCorner.z = center.z - 0x3000;
         }
-        if (func_0204fe18(MapAccess::mUnk_00, &p, &q) == 0) {
+        if (func_0204fe18(MapAccess::mUnk_00, &maxCorner, &minCorner) == 0) {
             return 0;
         }
     }

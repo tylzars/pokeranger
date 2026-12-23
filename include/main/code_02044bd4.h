@@ -7,7 +7,7 @@
 class Pokemon;
 struct Billboard;
 struct SegmentChain;
-struct Unk02007048B;
+struct ObjDescEntry;
 
 void FreeSegmentChain(SegmentChain *chain);
 
@@ -45,7 +45,7 @@ struct SegmentChain {
     /* 000 */ const SegmentChainData *mData;
     /* 004 */ Pokemon *mOwner;
     /* 008 */ Billboard *mBillboards[10];
-    /* 030 */ Unk02007048B *mAnimations[2][4];
+    /* 030 */ ObjDescEntry *mAnimations[2][4];
     /* 050 */ u16 mDistanceMoved;
     /* 052 */ u16 mUnk_52;
     /* 054 */ Vec3 mLastOwnerPos;

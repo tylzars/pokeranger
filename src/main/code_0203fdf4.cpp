@@ -7,13 +7,13 @@
 void Pokemon::PlayFgmByKind() {
     switch (mRecord->mUnk_30->mFgmKind) {
         case 0:
-            mFgmHandle[0].func_v2(19);
+            mFgmHandle[0].Play(19);
             break;
         case 1:
-            mFgmHandle[0].func_v2(20);
+            mFgmHandle[0].Play(20);
             break;
         case 2:
-            mFgmHandle[0].func_v2(21);
+            mFgmHandle[0].Play(21);
             break;
     }
 }

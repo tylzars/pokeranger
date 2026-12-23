@@ -19,7 +19,7 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_020b7ce0.h"
 
-Unk020b0e6cB *data_020f1870;
+ArenaHeap *gArenaHeaps;
 s32 *data_020f186c;
 HSN::Initialize *gInitialize;
 HeapMgr *gHeapMgr;

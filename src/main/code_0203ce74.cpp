@@ -91,14 +91,14 @@ int UpdateTimersAndFollow(Pokemon *object) {
         if (timeLeft == 0) {
             if (*(s32 *) &object->mPokemonFlags & 8) {
                 object->mPokemonFlags &= ~8;
-                func_02005008((Unk02003260A *) object, 0);
+                SetCondition8Effect((Unk02003260A *) object, 0);
             }
             if (*(s32 *) &object->mPokemonFlags & 2) {
                 object->mPokemonFlags &= ~2;
             }
             if (*(s32 *) &object->mPokemonFlags & 4) {
                 object->mPokemonFlags &= ~4;
-                func_02004f14((Unk02003260A *) object, 0);
+                SetCondition4Effect((Unk02003260A *) object, 0);
             }
             if (*(s32 *) &object->mPokemonFlags & 0x800) {
                 object->mPokemonFlags &= 0xfffff7ff;

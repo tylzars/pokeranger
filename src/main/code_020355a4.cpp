@@ -75,14 +75,14 @@ void Pokemon::UpdateWobble() {
     if (mUnk_714 == 0) {
         mStateValue = mStateValue + 1;
         s32 b = mRecord->mUnk_24->mUnk_0a;
-        s32 c = (s16) mUnk_80;
+        s32 c = (s16) mAngle;
         s32 d = ((mStateValue >> 2 & 1) != 0) ? (1) : (-1);
         g = b * d;
-        mUnk_80 = g + c;
+        mAngle = g + c;
         s32 e = mBodyOffsetZ;
         s32 f = mBodyOffsetX;
-        mUnk_7c = f;
-        mUnk_7e = e;
+        mPivotX = f;
+        mPivotY = e;
         if ((mStateValue - 2) % 16 == 0) {
             mUnk_714 = (u8) MapRandomBelow(20);
         }

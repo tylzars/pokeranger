@@ -67,7 +67,7 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     const char *path;
     CompressibleFile file;
     Vec3 scale;
-    Unk02007048B **billboardFiles;
+    ObjDescEntry **billboardFiles;
     s32 i;
     s32 itemId;
     mList = NULL;
@@ -117,9 +117,9 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
         FS_CloseFile(&file);
     }
     if (path != NULL) {
-        if (func_020054e0((CachedDataFileRef *) &mUnk_45c, path, gItemObjDescNames, 2, func_020023fc()) != 0) {
+        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, path, gItemObjDescNames, 2, func_020023fc()) != 0) {
             billboardFiles = func_020023fc();
-            func_02005450(this, billboardFiles, 2, 1);
+            AllocBillboardDescTexture(this, billboardFiles, 2, 1);
         } else {
             goto l1;
         }
@@ -131,19 +131,19 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
     }
     SetBillboardColor(((u8 *) this + 8), 0x7fff);
     if (mDesc != NULL && mDesc->mUnk_04 != 0) {
-        mUnk_87 = mDesc->mUnk_04;
+        mPaletteRow = mDesc->mUnk_04;
     }
     mUnk_3dc = 0x3244;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
-    mUnk_70.x = scale.x;
-    mUnk_70.y = scale.y;
-    mUnk_70.z = scale.z;
+    mScale.x = scale.x;
+    mScale.y = scale.y;
+    mScale.z = scale.z;
     func_02002474(&spawn->mUnk_04);
     mUnk_390.x = spawn->mUnk_04.x;
     mUnk_390.y = spawn->mUnk_04.y;
     mUnk_390.z = spawn->mUnk_04.z;
     mUnk_404 = 0;
-    func_020053c8(this, 0);
+    SetCharacterObjDesc(this, 0);
     mCharacterFlags |= 0x10;
     if (GetItemCollisionRadius(this) > 0) {
         mUnk_3e4 = 0x1000;
@@ -154,45 +154,45 @@ Item::Item(Unk02040018R *spawn, Map *map, Unk02003260A *collector) : Character(m
         mFlags &= ~COLLISION_FLAG_ENABLED;
     }
     ((TPTarget *) ((u8 *) this + 0x344))->func_v2((s32) this);
-    TPTarget::mUnk_14 = 4;
+    TPTarget::mTouchPriority = 4;
     if (mDesc != NULL) {
         switch (mDesc->mTouchShape) {
             case 0:
             default:
                 SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
-                TPTarget::mUnk_0c &= ~2;
+                TPTarget::mTouchFlags &= ~2;
                 break;
             case 1:
                 SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
-                TPTarget::mUnk_0c |= 2;
+                TPTarget::mTouchFlags |= 2;
                 {
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
-                    TPTarget::mUnk_10 = 0;
-                    *(s32 *) &this->TPTarget::mUnk_24 = x;
+                    TPTarget::mTouchShape = 0;
+                    *(s32 *) &this->TPTarget::mTouchExtentX = x;
                 }
                 break;
             case 2:
                 SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
-                TPTarget::mUnk_0c |= 2;
+                TPTarget::mTouchFlags |= 2;
                 {
                     s32 y = (u32) mDesc->mTouchHeight >> 1;
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
-                    TPTarget::mUnk_10 = 1;
-                    TPTarget::mUnk_24 = x;
-                    TPTarget::mUnk_26 = y;
+                    TPTarget::mTouchShape = 1;
+                    TPTarget::mTouchExtentX = x;
+                    TPTarget::mTouchExtentY = y;
                 }
                 break;
         }
     } else {
         SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
-        TPTarget::mUnk_0c &= ~2;
+        TPTarget::mTouchFlags &= ~2;
     }
     if (collector != NULL) {
         mMadeForCollector = 1;
         SetCharacterHandle(&mCollector, collector);
         mRiseVelocity = 0x200;
         mRiseOffset = 0;
-        TPTarget::mUnk_0c &= ~2;
+        TPTarget::mTouchFlags &= ~2;
         mFlags &= ~COLLISION_FLAG_ENABLED;
         mFlashes = 0;
         mState = 2;
@@ -344,8 +344,8 @@ void Item::func_0200455c() {
     if (mDesc == NULL) {
         return;
     }
-    mUnk_8c.mUnk_0e = mUnk_40c;
-    mUnk_84 |= 0x100;
+    mPaletteBlend.mUnk_0e = mUnk_40c;
+    mDrawFlags |= 0x100;
     SetBillboardColor(((u8 *) this + 8), mUnk_40e);
     if (mParam != NULL && mParam->mUnk_12 == 1) {
         color = mUnk_410;
@@ -398,9 +398,9 @@ void Item::func_0200455c() {
                 blend = (u8) listBlend;
             }
         }
-        mUnk_8c.mUnk_10 = color;
-        mUnk_8c.mUnk_0c = blend;
-        mUnk_84 |= 0x100;
+        mPaletteBlend.mUnk_10 = color;
+        mPaletteBlend.mUnk_0c = blend;
+        mDrawFlags |= 0x100;
     }
     position = vfunc_08();
     Vec3 drawPos = *position;
@@ -422,8 +422,8 @@ void Item::func_v2(CollCommon *b) {
     }
 }
 
-s32 Item::func_v70(s32 a, s32 b) {
-    Character::func_v70(a, b);
+s32 Item::TryTouch(s32 a, s32 b) {
+    Character::TryTouch(a, b);
     return 1;
 }
 
@@ -431,19 +431,19 @@ s32 Item::func_02003e88(s32 a) {
     if (Character::func_02003e88(a) != 0) {
         return 1;
     }
-    if (mParam->mUnk_18 != 0 && func_0200405c(this) != 0 && gMissionState != 0) {
+    if (mParam->mUnk_18 != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
         data_020f18c8->vfunc_30(a, mParam->mUnk_18, this);
         return 1;
     }
     return 0;
 }
 
-void Item::vfunc_14() {
+void Item::UpdateTouchArea() {
     if (MapAccess::mUnk_00 != 0) {
         Unk02040018F t = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
-        TPTarget::mUnk_18 = t.mUnk_00;
-        TPTarget::mUnk_1c = t.mUnk_04;
-        TPTarget::mUnk_20 = vfunc_08()->z;
+        TPTarget::mScreenX = t.mUnk_00;
+        TPTarget::mScreenY = t.mUnk_04;
+        TPTarget::mTouchDepth = vfunc_08()->z;
     }
 }
 
@@ -459,7 +459,7 @@ void GiveItemToPlayer(Item *item, UnkStruct_02007bc4 *player) {
         healAmount = item->mParam->mUnk_24;
         GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_130();
         HSN::FgmHandle handle;
-        handle.HSN::FgmHandle::func_v2(0x38);
+        handle.HSN::FgmHandle::Play(0x38);
         healedRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
         SetHp(healedRecord, healedRecord->mHp + healAmount);
         func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]].mHp);
@@ -550,7 +550,7 @@ void UpdateItemFlash(Unk020519ccG *list) {
     list->mUnk_0008 = 2;
 }
 
-Unk02007048B **Item::func_020023fc() {
+ObjDescEntry **Item::func_020023fc() {
     return mBillboardFiles;
 }
 
@@ -618,7 +618,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
             }
             scale = 0x1000;
             alpha = 30;
-            rotation = (u16) effectObj->mUnk_80;
+            rotation = (u16) effectObj->mAngle;
             if (frame < 30) {
                 remaining = 30 - frame;
                 angle += ((u32) (remaining * remaining) << 20) >> 16;
@@ -631,7 +631,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
                 rotation = ((u32) remaining << 27) >> 16;
                 orbit->mSpiralEndFrame = orbit->mOrbitFrames + 1;
                 if (frame == 29) {
-                    orbit->mFgm.func_v2(0x12);
+                    orbit->mFgm.Play(0x12);
                 }
             } else {
                 spiralEnd = orbit->mSpiralEndFrame;
@@ -668,7 +668,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
             SetEffectPos(effect, &position);
             SetEffectUniformScale(effect, scale);
             SetEffectAlphaMax(&orbit->mSlots[i].mUnk_00_b, alpha);
-            effectObj->mUnk_80 = rotation;
+            effectObj->mAngle = rotation;
             if (frame == orbit->mSpiralEndFrame + 100) {
                 StopEffect(effect);
             }

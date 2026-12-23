@@ -27,14 +27,14 @@ void ResetEffectFileCache(EffectFileCache *cache) {
     ClearEffectFileEntry(cache, cache->mBuffer);
 }
 
-Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
+ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
     CompressibleFile file;
     DataFile archive;
     EffectFileEntry *entry = FindEffectFile(cache, name);
     EffectFileEntry *last;
     u32 size;
     u8 *fileData;
-    Unk02007048B *data;
+    ObjDescEntry *data;
     if (entry != NULL) {
         return entry->mData;
     }
@@ -54,7 +54,7 @@ Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
             size = GetFileDataSize(&file);
             ClearDataFile(&archive);
             LoadDataFileData(&archive, fileData, size);
-            entry->mData = (Unk02007048B *) GetDataFileEntry(&archive, 0);
+            entry->mData = (ObjDescEntry *) GetDataFileEntry(&archive, 0);
             data = entry->mData;
             if (func_020648bc_inline(&file)) {
                 FS_CloseFile(&file);

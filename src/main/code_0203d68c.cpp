@@ -144,8 +144,8 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     if (func_020022cc() == 82) {
         if (mAnimation == 12) {
             s32 depth = -vfunc_08()->y << 7 >> 16;
-            mUnk_82 = depth;
-            mUnk_84 |= 2;
+            mClipHeight = depth;
+            mDrawFlags |= 2;
             if (depth >= -96 && (mUpdateFrames & 15) == 0) {
                 s32 posX = vfunc_08()->x;
                 s32 posZ = vfunc_08()->z + 0x1000;
@@ -160,7 +160,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 SpawnEffectPairAt(&rightPos);
             }
         } else {
-            mUnk_84 &= ~2;
+            mDrawFlags &= ~2;
         }
     }
 }
@@ -293,25 +293,25 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
     u8 hidden = mHidden;
     if (hidden != 0 || onClipTerrain != 0) {
         if (hidden != 0) {
-            mUnk_84 |= 1;
+            mDrawFlags |= 1;
         } else if (mRecord->mUnk_13 == 1) {
             s32 terrainHeight = GetRampedTerrainHeight(&(MapColl &) *this, vfunc_08());
             s32 clipHeight = terrainHeight - (vfunc_08()->y >> 9);
             if (clipHeight > 0) {
-                mUnk_82 = clipHeight;
-                mUnk_84 |= 2;
+                mClipHeight = clipHeight;
+                mDrawFlags |= 2;
             } else {
-                mUnk_84 &= ~2;
+                mDrawFlags &= ~2;
             }
-            mUnk_84 &= ~1;
+            mDrawFlags &= ~1;
         } else {
-            mUnk_84 |= 1;
+            mDrawFlags |= 1;
             mUnk_665 = 1;
         }
         mShadow.mHidden = 1;
     } else {
-        mUnk_84 &= ~2;
-        mUnk_84 &= ~1;
+        mDrawFlags &= ~2;
+        mDrawFlags &= ~1;
         u32 state = mState;
         if (state == 43 || state == 52 || state == 54) {
             mShadow.mHidden = 1;
@@ -319,13 +319,13 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
             mShadow.mHidden = 0;
         }
     }
-    if (mUnk_84 & 2) {
+    if (mDrawFlags & 2) {
         if (IsEffectAlive(&mUnk_554) == 0) {
             SpawnEffectBelow(&mUnk_554);
         }
         if (IsEffectAlive(&mUnk_554) != 0) {
             Vec3 offset;
-            SetVec(&offset, 0, mUnk_82 << 9, 0);
+            SetVec(&offset, 0, mClipHeight << 9, 0);
             SetEffectOffset(&mUnk_554, &offset);
         }
     } else if (IsEffectAlive(&mUnk_554) != 0) {
@@ -342,10 +342,10 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
 
 void Pokemon::UpdateHiddenGroundEffect() {
     if (mHidden != 0) {
-        mUnk_84 |= 1;
+        mDrawFlags |= 1;
         mShadow.mHidden = 1;
     } else {
-        mUnk_84 &= ~1;
+        mDrawFlags &= ~1;
         if (mMoveKind != 28) {
             mShadow.mHidden = 0;
         }

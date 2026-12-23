@@ -17,15 +17,15 @@ TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocke
     LoadEffectBaseFile(&mTopBillboard, "fieldline/top.dat");
     SetBillboardDataAndRestart(&mTopBillboard, GetEffectBaseEntry(&mTopBillboard, 1));
     SetEffectBaseAlpha(&mTopBillboard, 30);
-    mTopBillboard.mUnk_70.x = 0x1000;
-    mTopBillboard.mUnk_70.y = 0x1000;
-    mTopBillboard.mUnk_70.z = 0x1000;
+    mTopBillboard.mScale.x = 0x1000;
+    mTopBillboard.mScale.y = 0x1000;
+    mTopBillboard.mScale.z = 0x1000;
     LoadEffectBaseFile(&mBodyBillboard, "fieldline/body.dat");
     SetBillboardDataAndRestart(&mBodyBillboard, GetEffectBaseEntry(&mBodyBillboard, 0));
     SetEffectBaseAlpha(&mBodyBillboard, 30);
-    mBodyBillboard.mUnk_70.x = 0x1000;
-    mBodyBillboard.mUnk_70.y = 0x1000;
-    mBodyBillboard.mUnk_70.z = 0x1000;
+    mBodyBillboard.mScale.x = 0x1000;
+    mBodyBillboard.mScale.y = 0x1000;
+    mBodyBillboard.mScale.z = 0x1000;
     Vec3 zero = {0, 0, 0};
     mEndPos = zero;
     Vec3 *end = &mEndPos;
@@ -102,12 +102,12 @@ void TouchLine::Draw() {
         dirY = DivideFixed(deltaY, length);
         if (mHoldAfterDrag != 0) {
             if (mDragging != 0) {
-                mBodyBillboard.mUnk_87 = 0;
+                mBodyBillboard.mPaletteRow = 0;
             } else {
-                mBodyBillboard.mUnk_87 = 1;
+                mBodyBillboard.mPaletteRow = 1;
             }
         } else {
-            mBodyBillboard.mUnk_87 = 2;
+            mBodyBillboard.mPaletteRow = 2;
         }
         AdvanceEffectBase(&mBodyBillboard);
         distance = 0x400;

@@ -42,14 +42,14 @@ public:
 #include "main/code_02048acc.h"
 #include "main/code_0206a318.h"
 
-struct Unk02007048B;
+struct ObjDescEntry;
 
 class CommuSetString::CommuCursor : public Billboard {
 public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    CommuCursor(Unk02007048B *a);
+    CommuCursor(ObjDescEntry *a);
     virtual ~CommuCursor();
     void func_ov013_02104918(u8 a, s32 b, s32 c, s32 d, s8 e);
     void func_ov013_021049b0();
@@ -101,7 +101,7 @@ public:
     void func_ov013_02106b24(s32 b, s32 c, s32 d);
 
     /* 2b0 */ void *mUnk_2b0;
-    /* 2b4 */ Unk02007048B *mUnk_2b4[9];
+    /* 2b4 */ ObjDescEntry *mUnk_2b4[9];
     /* 2d8 */ s32 mUnk_2d8;
     /* 2dc */ s32 mUnk_2dc;
     /* 2e0 */ s32 mUnk_2e0;
@@ -122,7 +122,7 @@ public:
     void func_ov013_02105f6c();
 
     /* 2b0 */ void *mUnk_2b0;
-    /* 2b4 */ Unk02007048B *mUnk_2b4[2];
+    /* 2b4 */ ObjDescEntry *mUnk_2b4[2];
     /* 2bc */ s32 mUnk_2bc;
     /* 2c0 */ s32 mUnk_2c0;
     /* 2c4 */ u8 mUnk_2c4;
@@ -259,7 +259,7 @@ public:
     void func_ov013_021055fc(s32 b);
 
     /* 00 */ void *mUnk_00;
-    /* 04 */ Unk02007048B *mUnk_04[2];
+    /* 04 */ ObjDescEntry *mUnk_04[2];
     /* 0c */ CommuEggCtrl::CommuEgg *mUnk_0c[2];
     /* 14 */ u8 mUnk_14[2];
     /* 16 */ u8 mUnk_16[2];
@@ -279,7 +279,7 @@ public:
     void func_ov013_02105858();
     void func_ov013_021059c8(s32 a);
     void func_ov013_02105a88(s32 a);
-    void func_ov013_02105aac(Unk02007048B *a);
+    void func_ov013_02105aac(ObjDescEntry *a);
     void func_ov013_02105b1c();
     static void *operator new(unsigned long a) {
         return ::operator new(a);

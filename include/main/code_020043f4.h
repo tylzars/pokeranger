@@ -4,4 +4,4 @@
 
 class Character;
 
-s32 func_0200446c(Character *a);
+s32 GetCharacterOutlinePalette(Character *character);

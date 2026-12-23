@@ -27,7 +27,7 @@ void PlaceSegmentsAlongTrail(SegmentChain *chain) {
         distance += chain->mData->mSegmentDefs[i].mSpacing;
         SampleTrail(chain, &distance, &segmentPos, &octant);
         SetBillboardPosition(chain->mSegments[i].mBillboard, &segmentPos);
-        SetAnim(&chain->mSegments[i].mBillboard->mAnim, chain->mSegments[i].mBillboard->mUnk_30, octant);
+        SetAnim(&chain->mSegments[i].mBillboard->mAnim, chain->mSegments[i].mBillboard->mData, octant);
     }
     if ((chain->mFlags & 0x80) != 0) {
         Vec3 headPos;

@@ -24,5 +24,5 @@ public:
     DemoArrow();
     virtual ~DemoArrow();
 
-    /* 2b8 */ Unk02007048B *mStandDesc;
+    /* 2b8 */ ObjDescEntry *mStandDesc;
 };

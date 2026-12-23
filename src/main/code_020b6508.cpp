@@ -643,6 +643,6 @@ void FlushCallQueue(CallQueue *queue) {
 }
 
 void *AllocFromIndexedHeap(u32 size, s32 heapIndex) {
-    return func_020b0e98(data_020f1870, heapIndex, size);
+    return AllocArenaHeapBlock(gArenaHeaps, heapIndex, size);
 }
 #pragma thumb on

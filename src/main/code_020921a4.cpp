@@ -88,7 +88,7 @@ void Yakumono::func_020045d4() {
     }
     AdvanceYakumonoExtras(this);
     if (IsOneShotYakumonoAction(mActionId) != 0) {
-        if (IsAnimEnding(&mAnim, Billboard::mUnk_30) != 0) {
+        if (IsAnimEnding(&mAnim, Billboard::mData) != 0) {
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
         if (IsYakumonoSecondAnimDone(this) == 0) {
@@ -128,14 +128,14 @@ static inline u16 MultiplyYakumonoColors(s32 color, s32 color2) {
 }
 
 static inline void SetBillboardWhiteWeights(Billboard *billboard, u16 color) {
-    billboard->mUnk_8c.mUnk_0e = color;
-    billboard->mUnk_84 |= 0x100;
+    billboard->mPaletteBlend.mUnk_0e = color;
+    billboard->mDrawFlags |= 0x100;
 }
 
 static inline void SetBillboardTint(Billboard *billboard, u16 value, u8 value2) {
-    billboard->mUnk_8c.mUnk_10 = value;
-    billboard->mUnk_8c.mUnk_0c = value2;
-    billboard->mUnk_84 |= 0x100;
+    billboard->mPaletteBlend.mUnk_10 = value;
+    billboard->mPaletteBlend.mUnk_0c = value2;
+    billboard->mDrawFlags |= 0x100;
 }
 
 static inline u16 AddColors(s32 color, s32 color2) {
@@ -176,8 +176,8 @@ void Yakumono::func_0200455c() {
             s32 baseColor = mUnk_40c;
             s32 tint = mCommandRunner.mAddColorFade.mColor;
             color = AddColors(baseColor, tint);
-            Billboard::mUnk_8c.mUnk_0e = color;
-            mUnk_84 |= 0x100;
+            Billboard::mPaletteBlend.mUnk_0e = color;
+            mDrawFlags |= 0x100;
             if (mSecondBillboard != NULL) {
                 SetBillboardWhiteWeights(mSecondBillboard, color);
             }
@@ -190,19 +190,19 @@ void Yakumono::func_0200455c() {
             }
             color = mUnk_410;
             value = mUnk_412;
-            Billboard::mUnk_8c.mUnk_10 = color;
-            Billboard::mUnk_8c.mUnk_0c = value;
-            mUnk_84 |= 0x100;
+            Billboard::mPaletteBlend.mUnk_10 = color;
+            Billboard::mPaletteBlend.mUnk_0c = value;
+            mDrawFlags |= 0x100;
             if (mSecondBillboard != NULL) {
                 SetBillboardTint(mSecondBillboard, color, value);
             }
             mAlpha = (((mCommandRunner.mAlphaLevel << 8) / 30) * mDrawDesc->mAlpha) >> 8;
             clipHeight = mCommandRunner.mClipHeight;
             if (clipHeight == 0) {
-                mUnk_84 &= ~2;
+                mDrawFlags &= ~2;
             } else {
-                mUnk_84 |= 2;
-                mUnk_82 = clipHeight;
+                mDrawFlags |= 2;
+                mClipHeight = clipHeight;
             }
             Vec3 pos = *vfunc_08();
             pos.x += mDrawDesc->mOffsetX << 9;
@@ -251,9 +251,9 @@ void Yakumono::func_0200455c() {
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
                             Billboard *billboard = mSegmentChain->mSegments[i].mBillboard;
                             if (hidden != 0) {
-                                billboard->mUnk_84 |= 1;
+                                billboard->mDrawFlags |= 1;
                             } else {
-                                billboard->mUnk_84 &= ~1;
+                                billboard->mDrawFlags &= ~1;
                             }
                         }
                     }
@@ -273,8 +273,8 @@ void Yakumono::func_0200455c() {
 // draws the billboard four times around its place with the given palette
 void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) {
     u16 oldColor;
-    billboard->mUnk_48 = outlinePalette;
-    Vec3 center = billboard->mUnk_4c;
+    billboard->mPaletteOverride = outlinePalette;
+    Vec3 center = billboard->mBillboardPos;
     Vec3 shifted = center;
     oldColor = GetBillboardColor(billboard);
     SetBillboardColor(billboard, 0x7fff);
@@ -300,7 +300,7 @@ void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) 
     SetBillboardPosition(billboard, &shifted);
     billboard->Billboard::Draw();
     SetBillboardColor(billboard, oldColor);
-    billboard->mUnk_48 = 0;
+    billboard->mPaletteOverride = 0;
     SetBillboardPosition(billboard, &center);
 }
 
@@ -313,7 +313,7 @@ void Yakumono::Draw() {
     if ((mCharacterFlags & 0x3e0) == 0) {
         return;
     }
-    outlinePalette = func_0200446c(this);
+    outlinePalette = GetCharacterOutlinePalette(this);
     if (outlinePalette == 0) {
         return;
     }

@@ -7,9 +7,10 @@
 
 struct Unk020054e0B {
     /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ char *mUnk_04;
+    /* 0x04 */ char *mName;
 };
 
-s32 func_020054e0(CachedDataFileRef *a, const void *b, const Unk020054e0B *c, s32 d, Unk02007048B **e);
-void func_02005598(Unk02003260A *a, s32 b);
-void func_02005530(Unk02003260A *a, s32 b);
+BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const void *fileName, const Unk020054e0B *entryNames, s32 count,
+                        ObjDescEntry **entries);
+void TurnCharacterTowardHeading(Unk02003260A *character, s32 targetHeading);
+void SetCharacterTurnEnabled(Unk02003260A *character, s32 enabled);

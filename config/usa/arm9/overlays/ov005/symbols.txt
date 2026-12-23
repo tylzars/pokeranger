@@ -50,7 +50,7 @@ _ZN19NameselectSetString16NameselectCursor19func_ov005_020fc968Ev kind:function(
 _ZN19NameselectSetString16NameselectCursor19func_ov005_020fc9a4Ev kind:function(thumb,size=0x28) addr:0x020fc9a4
 _ZN19NameselectSetString16NameselectCursorD0Ev kind:function(thumb,size=0x34) addr:0x020fc9cc
 _ZN19NameselectSetString16NameselectCursorD1Ev kind:function(thumb,size=0x30) addr:0x020fca00
-_ZN19NameselectSetString16NameselectCursorC1EP12Unk02007048B kind:function(thumb,size=0x80) addr:0x020fca30
+_ZN19NameselectSetString16NameselectCursorC1EP12ObjDescEntry kind:function(thumb,size=0x80) addr:0x020fca30
 _Z19func_ov005_020fcab0P19NameselectSetString kind:function(thumb,size=0x18) addr:0x020fcab0
 _Z19func_ov005_020fcac8P19NameselectSetStringPt kind:function(thumb,size=0x3d6) addr:0x020fcac8
 _ZN19NameselectSetString19func_ov005_020fcea0Ei kind:function(thumb,size=0x78) addr:0x020fcea0

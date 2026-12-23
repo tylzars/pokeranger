@@ -22,7 +22,7 @@ void RefreshEffectScale(EffectControl *effect) {
     } else {
         sizeZ = (s32) (((s64) effect->mUnk_2d4 * effect->mUnk_2ec + 0x800) >> 12);
     }
-    effect->mUnk_70.x = sizeX;
-    effect->mUnk_70.y = sizeY;
-    effect->mUnk_70.z = sizeZ;
+    effect->mScale.x = sizeX;
+    effect->mScale.y = sizeY;
+    effect->mScale.z = sizeZ;
 }

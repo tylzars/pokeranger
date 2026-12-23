@@ -58,11 +58,11 @@ void AdvanceEffectSpin(EffectControl *effect) {
             break;
         case EFFECT_SPIN_SUBTRACT:
             effect->mUnk_2bc = effect->mUnk_2bc - effect->mUnk_2ee;
-            effect->mUnk_80 = effect->mUnk_2bc;
+            effect->mAngle = effect->mUnk_2bc;
             break;
         case EFFECT_SPIN_ADD:
             effect->mUnk_2bc = effect->mUnk_2bc + effect->mUnk_2ee;
-            effect->mUnk_80 = effect->mUnk_2bc;
+            effect->mAngle = effect->mUnk_2bc;
             break;
         case 3:
             break;
@@ -213,7 +213,7 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
             effect->mUnk_358 = NULL;
         }
     }
-    s32 animEnding = IsAnimEnding(&effect->mAnim, effect->mUnk_30);
+    s32 animEnding = IsAnimEnding(&effect->mAnim, effect->mData);
     if (animEnding != 0) {
         if (effect->mStopAnimAtEnd == 1) {
             effect->mAnim.mFlags |= ANIM_FLAG_PAUSED;

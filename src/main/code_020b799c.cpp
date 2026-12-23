@@ -7,43 +7,43 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-s32 HSN::FgmHandle::func_v2(s32 number) {
-    s32 isStarted = StartSoundSeqArc(gSound, &mUnk_0c, mUnk_04, number);
+s32 HSN::FgmHandle::Play(s32 number) {
+    s32 isStarted = StartSoundSeqArc(gSound, &mHandle, mSeqArcNo, number);
     if (isStarted != 0) {
-        mUnk_08 = number;
+        mFgmNumber = number;
     }
     return isStarted;
 }
 
-s32 HSN::FgmHandle::func_v3(s32 number) {
-    func_v4(0);
-    return func_v2(number);
+s32 HSN::FgmHandle::Replay(s32 number) {
+    Stop(0);
+    return Play(number);
 }
 
-void HSN::FgmHandle::func_v4(s32 fadeFrames) {
-    StopSoundHandle(gSound, &mUnk_0c, fadeFrames);
-    mUnk_08 = -1;
+void HSN::FgmHandle::Stop(s32 fadeFrames) {
+    StopSoundHandle(gSound, &mHandle, fadeFrames);
+    mFgmNumber = -1;
 }
 
-s32 HSN::FgmHandle::func_v5(s32 number) {
-    if (number != mUnk_08) {
+s32 HSN::FgmHandle::IsPlayingNumber(s32 number) {
+    if (number != mFgmNumber) {
         return 0;
     }
-    return IsSoundHandlePlaying(gSound, &mUnk_0c);
+    return IsSoundHandlePlaying(gSound, &mHandle);
 }
 
-s32 HSN::FgmHandle::func_v6(...) {
-    return IsSoundHandlePlaying(gSound, &mUnk_0c);
+s32 HSN::FgmHandle::IsPlaying(...) {
+    return IsSoundHandlePlaying(gSound, &mHandle);
 }
 
-void HSN::FgmHandle::func_v8(s32 volume) {
-    SetSoundHandleVolume(gSound, &mUnk_0c, volume);
+void HSN::FgmHandle::SetVolume(s32 volume) {
+    SetSoundHandleVolume(gSound, &mHandle, volume);
 }
 
-void HSN::FgmHandle::func_v9(s32 pitch) {
-    SetSoundHandlePitch(gSound, &mUnk_0c, pitch);
+void HSN::FgmHandle::SetPitch(s32 pitch) {
+    SetSoundHandlePitch(gSound, &mHandle, pitch);
 }
 
-void HSN::FgmHandle::func_v10(s32 pan) {
-    SetSoundHandlePan(gSound, &mUnk_0c, pan);
+void HSN::FgmHandle::SetPan(s32 pan) {
+    SetSoundHandlePan(gSound, &mHandle, pan);
 }

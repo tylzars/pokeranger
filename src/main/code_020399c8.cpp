@@ -52,7 +52,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
         }
         mRetargetTimer = 60;
     }
-    if (IsAnimEnding(&mAnim, mUnk_30)) {
+    if (IsAnimEnding(&mAnim, mData)) {
         if (mState == 11) {
             SetState11Animation();
             mMoveEffectFrames = 0;

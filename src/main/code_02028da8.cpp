@@ -56,7 +56,7 @@ void BillboardRef::SetRefPosition(Vec3 *pos) {
     }
 }
 
-void BillboardRef::SetRefData(Unk02007048B *data) {
+void BillboardRef::SetRefData(ObjDescEntry *data) {
     if (mBillboard != NULL) {
         SetBillboardDataAndRestart(mBillboard, data);
     }
@@ -64,29 +64,29 @@ void BillboardRef::SetRefData(Unk02007048B *data) {
 
 void BillboardRef::func_020291e0(s32 animIndex) {
     if (mBillboard != NULL) {
-        SetAnim(&mBillboard->mAnim, mBillboard->mUnk_30, animIndex);
+        SetAnim(&mBillboard->mAnim, mBillboard->mData, animIndex);
     }
 }
 
 s32 BillboardRef::func_020291c0() {
     if (mBillboard != NULL) {
-        return IsAnimEnding(&mBillboard->mAnim, mBillboard->mUnk_30);
+        return IsAnimEnding(&mBillboard->mAnim, mBillboard->mData);
     }
     return TRUE;
 }
 
 void BillboardRef::SetRefAngle(s16 angle) {
     if (mBillboard != NULL) {
-        mBillboard->mUnk_80 = angle;
+        mBillboard->mAngle = angle;
     }
 }
 
 void BillboardRef::SetRefScale(s32 scaleX, s32 scaleY, s32 scaleZ) {
     Billboard *billboard = mBillboard;
     if (billboard != NULL) {
-        billboard->mUnk_70.x = scaleX;
-        billboard->mUnk_70.y = scaleY;
-        billboard->mUnk_70.z = scaleZ;
+        billboard->mScale.x = scaleX;
+        billboard->mScale.y = scaleY;
+        billboard->mScale.z = scaleZ;
     }
 }
 
@@ -149,7 +149,7 @@ void TimeBonusNumber::DrawTimeBonusNumber() {
     }
 }
 
-void TimeBonusNumber::SetTimeBonusData(Unk02007048B *data) {
+void TimeBonusNumber::SetTimeBonusData(ObjDescEntry *data) {
     s32 i;
     mData = data;
     for (i = 0; i < 3; i++) {
@@ -221,7 +221,7 @@ TimeBonusMgr::TimeBonusMgr() {
         void *block = mFile;
         ClearDataFile(&dataFile);
         LoadDataFileData(&dataFile, block, size);
-        mData = (Unk02007048B *) GetDataFileEntry(&dataFile, 0);
+        mData = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
     }
     if (IsTimeBonusFileOpen(&file)) {
         FS_CloseFile(&file);

@@ -5,7 +5,7 @@
 #include "main/code_020b132c.h"
 
 struct HitArea;
-struct Unk02007048B;
+struct ObjDescEntry;
 
 // Motion numbers of the player.
 #define PLAYER_MOTION_STAND 1

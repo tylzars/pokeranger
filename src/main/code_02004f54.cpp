@@ -4,16 +4,16 @@
 
 #pragma thumb on
 
-void func_02004f54(Unk02003260A *a, int b) {
-    if (b) {
-        if ((a->mUnk_41c & 0x200) == 0) {
-            a->mUnk_41c |= 0x200;
-            a->mUnk_449 = 0;
+void SetCondition4EffectHold(Unk02003260A *character, int enabled) {
+    if (enabled) {
+        if ((character->mUnk_41c & 0x200) == 0) {
+            character->mUnk_41c |= 0x200;
+            character->mUnk_449 = 0;
         }
     } else {
-        a->mUnk_41c &= ~0x300;
-        if (IsEffectAlive(&a->mUnk_454) != 0) {
-            StopEffect(&a->mUnk_454);
+        character->mUnk_41c &= ~0x300;
+        if (IsEffectAlive(&character->mUnk_454) != 0) {
+            StopEffect(&character->mUnk_454);
         }
     }
 }

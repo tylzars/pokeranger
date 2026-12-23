@@ -40,7 +40,7 @@ Microphone::Microphone() {
     mState = MIC_STATE_OFF;
     mSkipRemaining = 0;
     gMicrophone = this;
-    mBufferBlock = (u32) func_020b0e98(data_020f1870, 0, 0x102);
+    mBufferBlock = (u32) AllocArenaHeapBlock(gArenaHeaps, 0, 0x102);
     b = 0x40 - (mBufferBlock & 0x3f);
     mAlignedBuffer = mBufferBlock + b;
     mSamplingType = 2;
@@ -112,7 +112,7 @@ BOOL PollMicReady(Microphone *mic) {
 }
 
 u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex) {
-    return (u32) func_020b0e98(data_020f1870, heapIndex, size);
+    return (u32) AllocArenaHeapBlock(gArenaHeaps, heapIndex, size);
 }
 
 FileSystem::FileSystem(u32 b, ...) {

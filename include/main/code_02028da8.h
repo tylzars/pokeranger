@@ -13,7 +13,7 @@ public:
     void SetRefAngle(s16 angle);
     s32 func_020291c0();
     void func_020291e0(s32 animIndex);
-    void SetRefData(Unk02007048B *data);
+    void SetRefData(ObjDescEntry *data);
     void SetRefPosition(Vec3 *pos);
     void DrawRefBillboard();
     void FreeRefBillboard();
@@ -30,12 +30,12 @@ public:
     void FreeTimeBonusBillboards();
     void AllocTimeBonusBillboards();
     void StartTimeBonusNumber(Vec3 *pos, s32 value);
-    void SetTimeBonusData(Unk02007048B *data);
+    void SetTimeBonusData(ObjDescEntry *data);
     void DrawTimeBonusNumber();
     void AdvanceTimeBonusNumber();
 
     /* 00 */ BillboardRef mBillboards[3];
-    /* 0c */ Unk02007048B *mData;
+    /* 0c */ ObjDescEntry *mData;
     /* 10 */ Vec3 mPos;
     /* 1c */ s32 mVelocityX;
     /* 20 */ s32 mVelocityY;
@@ -58,6 +58,6 @@ public:
 
     /* 00 */ TimeBonusNumber mNumbers[4];
     /* c0 */ void *mFile;
-    /* c4 */ Unk02007048B *mData;
+    /* c4 */ ObjDescEntry *mData;
     /* c8 */ s32 mNextIndex;
 };

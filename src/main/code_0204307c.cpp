@@ -180,7 +180,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
         SetState(3);
     } else if ((flags & 0x400) != 0) {
         mHidden = 1;
-        mUnk_84 |= 1;
+        mDrawFlags |= 1;
         mShadow.mHidden = 1;
         SetGroundEffect(1);
     }
@@ -613,7 +613,7 @@ int Pokemon::IsHidden() {
     if (mCanHide != 0 && mHidden != 0) {
         return TRUE;
     }
-    if (mUnk_665 != 0 && (mUnk_84 & 1) != 0) {
+    if (mUnk_665 != 0 && (mDrawFlags & 1) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -770,7 +770,7 @@ int Pokemon::SetState76Step2(Unk02003260A *target) {
         } else {
             SetAnimation(5);
         }
-        mFgmHandle[0].func_v2(0x41);
+        mFgmHandle[0].Play(0x41);
         mStep = 2;
         return TRUE;
     }
@@ -806,7 +806,7 @@ void Pokemon::PrepareState21() {
     SetCollisionEnabled(0);
     ResetCaptureCount();
     mHidden = 1;
-    mUnk_84 |= 1;
+    mDrawFlags |= 1;
     mShadow.mHidden = 1;
     mUnk_06 = 0;
     mPokemonFlags |= 0x20;
@@ -874,7 +874,7 @@ void Pokemon::EnterState115() {
     mPokemonFlags |= 0x200;
     SetCollisionEnabled(0);
     mHidden = 1;
-    mUnk_84 |= 1;
+    mDrawFlags |= 1;
     mShadow.mHidden = 1;
     mCharacterFlags &= ~0x10;
     mUnk_06 = 0;
@@ -886,7 +886,7 @@ void Pokemon::LeaveState115() {
     mPokemonFlags &= ~0x200;
     SetCollisionEnabled(1);
     mHidden = 0;
-    mUnk_84 &= ~1;
+    mDrawFlags &= ~1;
     mShadow.mHidden = 0;
     mCharacterFlags |= 0x10;
     SetState(0);
@@ -1154,7 +1154,7 @@ void Pokemon::ApplyCondition8() {
     }
     SetAnimation(0);
     mPokemonFlags |= 8;
-    func_02005008((Unk02003260A *) this, 1);
+    SetCondition8Effect((Unk02003260A *) this, 1);
     frames = (mRecord->mUnk_38->mUnk_00 * 240) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;
@@ -1166,7 +1166,7 @@ void Pokemon::ApplyCondition4() {
     s32 frames;
     SetAnimation(0);
     mPokemonFlags |= 4;
-    func_02004f14((Unk02003260A *) this, 1);
+    SetCondition4Effect((Unk02003260A *) this, 1);
     frames = (mRecord->mUnk_38->mUnk_09 * 300) / 100;
     if (mConditionTimer < frames) {
         mConditionTimer = frames;

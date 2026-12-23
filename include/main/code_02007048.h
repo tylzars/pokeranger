@@ -7,53 +7,53 @@
 #include "main/code_020071b0.h"
 #include "main/code_020b60f8.h"
 
-struct Unk02007048D {
-    /* 0x00 */ u16 *mUnk_00;
-    /* 0x04 */ u16 mUnk_04;
+struct ObjDescPalette {
+    /* 0x00 */ u16 *mColors;
+    /* 0x04 */ u16 mSize;
 };
 
-struct Unk02007048C {
-    /* 0x00 */ TexturePiece *mUnk_00;
-    /* 0x04 */ u16 mUnk_04;
+struct TexturePieceSet {
+    /* 0x00 */ TexturePiece *mPieces;
+    /* 0x04 */ u16 mSize;
 };
 
-struct Unk02007048B {
-    /* 0x00 */ AnimList *mUnk_00;
-    /* 0x04 */ Unk02007048C *mUnk_04;
-    /* 0x08 */ Unk02007048C *mUnk_08;
-    /* 0x0c */ Unk02007048D *mUnk_0c;
+struct ObjDescEntry {
+    /* 0x00 */ AnimList *mAnimList;
+    /* 0x04 */ TexturePieceSet *mCells;
+    /* 0x08 */ TexturePieceSet *mTextures;
+    /* 0x0c */ ObjDescPalette *mPalette;
 };
 
 struct Billboard : public ZSort {
     Billboard();
-    Billboard(Unk02007048B *data);
+    Billboard(ObjDescEntry *data);
     virtual void Draw();
     inline virtual Vec3 *vfunc_08();
     inline virtual ~Billboard();
 
-    /* 0x030 */ Unk02007048B *mUnk_30;
-    /* 0x034 */ TexturePiece *mUnk_34;
-    /* 0x038 */ TexturePiece *mUnk_38;
-    /* 0x03c */ Unk020b60f8 mUnk_3c;
-    /* 0x048 */ s32 mUnk_48;
-    /* 0x04c */ Vec3 mUnk_4c;
-    /* 0x058 */ u32 mUnk_58;
-    /* 0x05c */ u32 mUnk_5c;
-    /* 0x060 */ u32 mUnk_60;
-    /* 0x064 */ u32 mUnk_64;
-    /* 0x068 */ u32 mUnk_68;
-    /* 0x06c */ u32 mUnk_6c;
-    /* 0x070 */ Vec3 mUnk_70;
-    /* 0x07c */ s16 mUnk_7c;
-    /* 0x07e */ s16 mUnk_7e;
-    /* 0x080 */ s16 mUnk_80;
-    /* 0x082 */ s16 mUnk_82;
-    /* 0x084 */ u16 mUnk_84;
-    /* 0x086 */ u8 mUnk_86;
-    /* 0x087 */ u8 mUnk_87;
-    /* 0x088 */ u16 mUnk_88;
+    /* 0x030 */ ObjDescEntry *mData;
+    /* 0x034 */ TexturePiece *mTexturePieces;
+    /* 0x038 */ TexturePiece *mCells;
+    /* 0x03c */ Unk020b60f8 mTexture;
+    /* 0x048 */ s32 mPaletteOverride;
+    /* 0x04c */ Vec3 mBillboardPos;
+    /* 0x058 */ u32 mOffsetVelocityX;
+    /* 0x05c */ u32 mOffsetVelocityY;
+    /* 0x060 */ u32 mOffsetVelocityZ;
+    /* 0x064 */ u32 mOffsetAccelerationX;
+    /* 0x068 */ u32 mOffsetAccelerationY;
+    /* 0x06c */ u32 mOffsetAccelerationZ;
+    /* 0x070 */ Vec3 mScale;
+    /* 0x07c */ s16 mPivotX;
+    /* 0x07e */ s16 mPivotY;
+    /* 0x080 */ s16 mAngle;
+    /* 0x082 */ s16 mClipHeight;
+    /* 0x084 */ u16 mDrawFlags;
+    /* 0x086 */ u8 mLoadedCell;
+    /* 0x087 */ u8 mPaletteRow;
+    /* 0x088 */ u16 mColor;
     /* 0x08a */ u8 pad_08a[0x2];
-    /* 0x08c */ PaletteBlendBuffer mUnk_8c;
+    /* 0x08c */ PaletteBlendBuffer mPaletteBlend;
     /* 0x2a0 */ AnimPlayer mAnim;
 };
 

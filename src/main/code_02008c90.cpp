@@ -627,8 +627,8 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
             if (entryIndex != 0) {
                 entry = map->GetMapCollEntry(entryIndex);
                 if (entry->mUnk_08 != 0x69 && entry->mUnk_0b != 0x69) {
-                    moveY = func_020051fc(character);
-                    moveX = func_02005208(character);
+                    moveY = GetCharacterMoveY(character);
+                    moveX = GetCharacterMoveX(character);
                     heading = character->vfunc_138();
                     isEntryDirection = IsMovingInEntryDirection(entry->mUnk_09, moveY, moveX, heading);
                     if (isEntryDirection != 0) {

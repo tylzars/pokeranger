@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-BOOL SetAnim(void *player, Unk02007048B *table, s32 animIndex) {
+BOOL SetAnim(void *player, ObjDescEntry *table, s32 animIndex) {
     AnimPlayer *anim = (AnimPlayer *) player;
     u32 velocity[2];
     u32 accel[2];
@@ -13,7 +13,7 @@ BOOL SetAnim(void *player, Unk02007048B *table, s32 animIndex) {
     if (anim->mAnimIndex == animIndex) {
         return FALSE;
     }
-    count = table->mUnk_00->mCount;
+    count = table->mAnimList->mCount;
     if (count != 0) {
         if (count < animIndex) {
             animIndex = 0;

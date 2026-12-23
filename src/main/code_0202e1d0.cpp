@@ -55,7 +55,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mHidden = 1;
                 SetCollisionEnabled(0);
                 mStateTimer = 30;
@@ -90,7 +90,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
             }
             break;
         case 12:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(0);
                 SetCollisionEnabled(1);
                 time = mNoActionTimer;
@@ -129,7 +129,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             break;
 
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(3);
                 mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
                 mUnk_06 = 2;
@@ -180,7 +180,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             break;
 
         case 3:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 StopRecordEffect();
                 time = mNoActionTimer;
                 if (time < 240) {
@@ -205,7 +205,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 const Vec3 &point = PickWanderPoint(this);
                 mTarget.x = point.x;
                 mTarget.y = point.y;
@@ -224,7 +224,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetCollisionEnabled(1);
                 time = mNoActionTimer;
                 if (time < 240) {
@@ -245,7 +245,7 @@ void Pokemon::UpdateTransformState(Vec3 *velocity) {
             mStep = 1;
             return;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 if (IsCharacterHandleValid(&mOtherObject) != 0) {
                     SetPokemonSpecies(
                         this, (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->func_020022a4());
@@ -326,7 +326,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
             mStep = 2;
             return;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(5);
                 mStep = 2;
                 return;
@@ -340,7 +340,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
             mStep = 3;
             return;
         case 3:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(0);
                 time = mNoActionTimer;
                 if (time < 30) {
@@ -402,7 +402,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             }
             break;
         case 10:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 PlaySpeciesStreamSound();
                 SetAnimation(5);
                 StartMapShake(1);
@@ -412,7 +412,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             break;
         case 100:
             mUnk_65e = 1;
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(0);
                 time = mNoActionTimer;
                 if (time < 30) {
@@ -452,7 +452,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 weather = &mUnk_00->mUnk_0374;
                 if (weather->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(weather, 1, 60);
@@ -509,7 +509,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
                 mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
                     time = mNoActionTimer;
@@ -550,7 +550,7 @@ void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
                 mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
                     s32 time = GetNoActionTime();
@@ -686,7 +686,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
             }
             break;
         case 10:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mSpeciesTimerExpired = 0;
                 choice = MapRandomBelow(3);
                 if (choice == mUnk_6f2) {
@@ -744,7 +744,7 @@ void Pokemon::UpdateStartEffectSeriesState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mUnk_704 = 75;
                 mUnk_706 = 1;
                 SetAnimation(0);
@@ -771,7 +771,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetVec(&leftPoint, focusX - spacing, 0, focusZ);
                 spawned =
                     SpawnPokemonFromCharacter(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
@@ -850,7 +850,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 if (func_020022a4() == 141) {
                     mSpeciesTimer = 420;
                 } else {
@@ -862,11 +862,11 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
     }
 }
 
-s32 Pokemon::func_v70(s32 a, s32 b) {
+s32 Pokemon::TryTouch(s32 a, s32 b) {
     if (mKind == 2) {
         return 0;
     }
-    if (Character::func_v70(a, b) != 0) {
+    if (Character::TryTouch(a, b) != 0) {
         return 1;
     }
     switch (mState) {
@@ -880,7 +880,7 @@ s32 Pokemon::func_v70(s32 a, s32 b) {
     return 1;
 }
 
-void Pokemon::vfunc_14() {
+void Pokemon::UpdateTouchArea() {
     s32 x;
     Vec3 v;
     Vec3 w;
@@ -901,8 +901,8 @@ void Pokemon::vfunc_14() {
         } else {
             t = 16;
         }
-        TPTarget::mUnk_10 = 0;
-        *(s32 *) &this->TPTarget::mUnk_24 = t;
+        TPTarget::mTouchShape = 0;
+        *(s32 *) &this->TPTarget::mTouchExtentX = t;
     } else {
         s32 p = mRecord->mUnk_09;
         s32 q = mRecord->mUnk_0a;
@@ -915,16 +915,16 @@ void Pokemon::vfunc_14() {
         y = q - (Billboard::mAnim.mOffsetY >> 8) << 9;
         z <<= 9;
         t = mRecord->mSize;
-        TPTarget::mUnk_10 = 0;
-        *(s32 *) &this->TPTarget::mUnk_24 = t;
+        TPTarget::mTouchShape = 0;
+        *(s32 *) &this->TPTarget::mTouchExtentX = t;
     }
     SetVec(&v, x, y, z);
     w = *vfunc_08();
     AddToVec(&v, &w);
     Unk02040018F r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
-    TPTarget::mUnk_18 = r.mUnk_00;
-    TPTarget::mUnk_1c = r.mUnk_04;
-    TPTarget::mUnk_20 = v.z;
+    TPTarget::mScreenX = r.mUnk_00;
+    TPTarget::mScreenY = r.mUnk_04;
+    TPTarget::mTouchDepth = v.z;
 }
 
 #pragma thumb off

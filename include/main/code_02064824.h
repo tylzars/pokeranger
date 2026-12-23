@@ -8,7 +8,7 @@
 #define EFFECT_FILE_ENTRY_SIZE 0x28
 struct EffectFileEntry {
     /* 00 */ s8 mName[EFFECT_FILE_NAME_LENGTH];
-    /* 20 */ Unk02007048B *mData;
+    /* 20 */ ObjDescEntry *mData;
     /* 24 */ EffectFileEntry *mNext;
 };
 
@@ -24,6 +24,6 @@ EffectFileEntry *FindEffectFile(EffectFileCache *cache, const char *name);
 EffectFileEntry *TakeEffectFileEntry(EffectFileCache *cache);
 u8 *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount);
 void ClearEffectFileEntry(EffectFileCache *cache, EffectFileEntry *entry);
-Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name);
+ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name);
 void ResetEffectFileCache(EffectFileCache *cache);
 EffectFileCache *InitEffectFileCache(EffectFileCache *cache, EffectFileEntry *buffer, u32 size);

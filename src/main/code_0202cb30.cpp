@@ -375,9 +375,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mSpawnMapId = spawn->mUnk_24;
     Vec3 scale;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
-    self->mUnk_70.x = scale.x;
-    self->mUnk_70.y = scale.y;
-    self->mUnk_70.z = scale.z;
+    self->mScale.x = scale.x;
+    self->mScale.y = scale.y;
+    self->mScale.z = scale.z;
     self->mCharacterFlags |= 0x10;
     self->SetBodyOffsetAndRadius(1);
     self->mHeading = self->mSpawnHeading;
@@ -415,9 +415,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_3d8 = 204;
     self->mUnk_3dc = 0x860;
     self->func_02002494(spawn->mUnk_18);
-    func_020053c8(self, 0);
+    SetCharacterObjDesc(self, 0);
     SetTouchListed(&(TPTarget &) *self, 1);
-    self->mUnk_14 = 4;
+    self->mTouchPriority = 4;
     ((TPTarget &) *self).func_v2((s32) self);
     self->SetTouchable(1);
     switch (self->mKind) {
@@ -508,10 +508,10 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
         pokemon->mUnk_49c = 19;
     }
     const void *filePath = gPokemonDataTable->mEntries[pokemon->func_020022a4()].mDataFilePath;
-    Unk02007048B **animSlots = pokemon->func_020023fc();
+    ObjDescEntry **animSlots = pokemon->func_020023fc();
     Billboard *billboard = pokemon;
-    func_02005420((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16, animSlots,
-                  1);
+    LoadBillboardObjDescs((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16,
+                          animSlots, 1);
     pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->func_020022a4()].mRecord;
     SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mUnk_24->mUnk_02 << 9) / 2);
     pokemon->mBodyRadius = pokemon->mRecord->mBodyRadius << 9;
@@ -521,7 +521,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
         pokemon->mAfterimageSpacing = pokemon->mRecord->mUnk_24->mUnk_09;
     }
     u8 size = pokemon->mRecord->mSize;
-    pokemon->mUnk_10 = 0;
+    pokemon->mTouchShape = 0;
     pokemon->mUnk_24_w = size;
     pokemon->mMoveKind = pokemon->mRecord->mUnk_01;
     pokemon->mFlying = pokemon->mHidesWhileMoving = pokemon->mCanHide = 0;
@@ -574,17 +574,17 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             if (pokemon->mMoveKind == 30) {
                 SegmentChain *chain = pokemon->mSegmentChain;
                 if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
-                    chain->mSegments[i].mBillboard->mUnk_84 |= 1;
+                    chain->mSegments[i].mBillboard->mDrawFlags |= 1;
                 }
             } else {
                 SegmentChain *chain = pokemon->mSegmentChain;
                 if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
-                    chain->mSegments[i].mBillboard->mUnk_84 &= ~1;
+                    chain->mSegments[i].mBillboard->mDrawFlags &= ~1;
                 }
             }
         }
     }
-    func_020053c8(pokemon, pokemon->mAnimation);
+    SetCharacterObjDesc(pokemon, pokemon->mAnimation);
     ResetBillboardAnim((Billboard *) ((u8 *) pokemon + 8));
     pokemon->mFacing = 0;
     pokemon->FaceHeading();
@@ -617,15 +617,15 @@ void DrawPokemon(Pokemon *pokemon) {
     scaledGreen = GetDivideQuotient();
     s32 scaledBlue = FX_DivS32(blue, 31);
     SetBillboardColor((u8 *) pokemon + 8, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
-    pokemon->mUnk_8c.mUnk_0e = pokemon->mUnk_40c;
-    pokemon->mUnk_84 |= 0x100;
+    pokemon->mPaletteBlend.mUnk_0e = pokemon->mUnk_40c;
+    pokemon->mDrawFlags |= 0x100;
     u8 t = pokemon->mUnk_412;
-    pokemon->mUnk_8c.mUnk_10 = pokemon->mUnk_410;
-    pokemon->mUnk_8c.mUnk_0c = t;
-    pokemon->mUnk_84 |= 0x100;
+    pokemon->mPaletteBlend.mUnk_10 = pokemon->mUnk_410;
+    pokemon->mPaletteBlend.mUnk_0c = t;
+    pokemon->mDrawFlags |= 0x100;
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-        G3X_SetToonTable(func_02005c60());
+        G3X_SetToonTable(GetToonTable());
         SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 2, 3, 16, pokemon->mAlpha, 0);
     } else {
         SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 0, 3, 16, pokemon->mAlpha, 0);
@@ -637,7 +637,7 @@ void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {
     s32 historyIndex;
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-        G3X_SetToonTable(func_02005c60());
+        G3X_SetToonTable(GetToonTable());
         reg_G3_POLYGON_ATTR = (alpha << 16) | 0x100000e0;
     } else {
         reg_G3_POLYGON_ATTR = (alpha << 16) | 0x100000c0;

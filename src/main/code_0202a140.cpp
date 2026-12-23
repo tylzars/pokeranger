@@ -5,7 +5,7 @@
 #pragma thumb off
 
 void SetObjAnim(Obj *obj, int anim) {
-    SetAnim(&obj->mAnim, (Unk02007048B *) obj->mDesc, anim);
+    SetAnim(&obj->mAnim, (ObjDescEntry *) obj->mDesc, anim);
 }
 
 u8 GetObjAnim(Obj *obj) {

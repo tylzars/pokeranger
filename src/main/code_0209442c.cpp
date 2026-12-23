@@ -41,10 +41,10 @@
 #pragma thumb off
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 127;
+    mList = 0;
+    mPrevHandle = 0;
+    mNextHandle = 0;
+    mVolume = 127;
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
@@ -186,11 +186,12 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         }
     }
     if (d != 0) {
-        if (func_020054e0((CachedDataFileRef *) &mUnk_45c, d, gYakumonoObjDescNames, 19, func_020023fc()) == 0) {
-            func_020054e0((CachedDataFileRef *) &mUnk_45c, "kanban.dat", gYakumonoObjDescNames, 19, func_020023fc());
+        if (LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, d, gYakumonoObjDescNames, 19, func_020023fc()) == 0) {
+            LoadObjDescEntries((CachedDataFileRef *) &mUnk_45c, "kanban.dat", gYakumonoObjDescNames, 19,
+                               func_020023fc());
         }
-        Unk02007048B **q = func_020023fc();
-        func_02005450(this, q, 19, 1);
+        ObjDescEntry **q = func_020023fc();
+        AllocBillboardDescTexture(this, q, 19, 1);
     } else {
         for (int i = 0; i < 19; i++) {
             mObjDescs[i] = 0;
@@ -202,10 +203,10 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
             mAlpha = mDrawDesc->mAlpha;
         }
     }
-    mUnk_87 = mYakumonoData != 0 ? mYakumonoData->mUnk_14 : mListEntry != 0 ? mListEntry->mUnk_0c : 0;
+    mPaletteRow = mYakumonoData != 0 ? mYakumonoData->mUnk_14 : mListEntry != 0 ? mListEntry->mUnk_0c : 0;
     if (mDrawDesc != 0) {
         if (mDrawDesc->mUnk_1d != 0) {
-            mUnk_84 = mUnk_84 & ~4;
+            mDrawFlags = mDrawFlags & ~4;
         }
     }
     s32 k;
@@ -216,9 +217,9 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     }
     Vec3 v;
     SetVec(&v, k << 4, k << 4, 0x1000);
-    mUnk_70.x = v.x;
-    mUnk_70.y = v.y;
-    Billboard::mUnk_70.z = v.z;
+    mScale.x = v.x;
+    mScale.y = v.y;
+    Billboard::mScale.z = v.z;
     Vec3 w = b->mUnk_04;
     func_02002474(&w);
     mUnk_390.x = w.x;
@@ -226,7 +227,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     mUnk_390.z = w.z;
     if (mDrawDesc != 0) {
         if (mDrawDesc->mAngleDegrees != 0) {
-            mUnk_80 = -((mDrawDesc->mAngleDegrees << 16) / 360);
+            mAngle = -((mDrawDesc->mAngleDegrees << 16) / 360);
         }
     }
     func_02002494(0x3244);
@@ -269,36 +270,36 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         SetYakumonoAction(this, mListEntry->mRestActionId);
     }
     ((TPTargetCharacter &) *this).func_v2((s32) this);
-    TPTarget::mUnk_14 = 4;
+    TPTarget::mTouchPriority = 4;
     if (mDrawDesc != 0) {
         switch (mDrawDesc->mTouchShape) {
             case YAKUMONO_TOUCH_NONE:
             default:
                 SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
-                TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
+                TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
                 break;
             case YAKUMONO_TOUCH_CIRCLE: {
                 SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
-                TPTarget::mUnk_0c = TPTarget::mUnk_0c | 2;
+                TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 e = mDrawDesc->mTouchWidth;
-                TPTarget::mUnk_10 = 0;
-                *(s32 *) &this->TPTarget::mUnk_24 = e >> 1;
+                TPTarget::mTouchShape = 0;
+                *(s32 *) &this->TPTarget::mTouchExtentX = e >> 1;
                 break;
             }
             case YAKUMONO_TOUCH_RECT: {
                 SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 1);
-                TPTarget::mUnk_0c = TPTarget::mUnk_0c | 2;
+                TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 e = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 f = (u32) mDrawDesc->mTouchWidth >> 1;
-                TPTarget::mUnk_10 = 1;
-                TPTarget::mUnk_24 = f;
-                TPTarget::mUnk_26 = e;
+                TPTarget::mTouchShape = 1;
+                TPTarget::mTouchExtentX = f;
+                TPTarget::mTouchExtentY = e;
                 break;
             }
         }
     } else {
         SetTouchListed((TPTarget *) ((u8 *) this + 0x344), 0);
-        TPTarget::mUnk_0c = TPTarget::mUnk_0c & ~2;
+        TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
     }
     ClearYakumonoTotals(this);
     if (mDrawDesc != 0 && mDrawDesc->mHasShadow == 1) {

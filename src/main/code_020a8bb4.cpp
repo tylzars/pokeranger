@@ -58,11 +58,11 @@ void InitTrialFields(Trial *trial) {
     trial->mUnk_2e0 = 0xffff0000;
     trial->mUseDemoPen = FALSE;
     trial->mUsedDemoPen = FALSE;
-    trial->mArrow.mUnk_84 |= 1;
+    trial->mArrow.mDrawFlags |= 1;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
-    trial->mArrow.mUnk_70.x = scale.x;
-    trial->mArrow.mUnk_70.y = scale.y;
-    trial->mArrow.mUnk_70.z = scale.z;
+    trial->mArrow.mScale.x = scale.x;
+    trial->mArrow.mScale.y = scale.y;
+    trial->mArrow.mScale.z = scale.z;
     for (i = 0; i < 16; i++) {
         trial->mConditions[i].mUsed = FALSE;
     }

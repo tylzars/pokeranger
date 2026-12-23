@@ -1159,7 +1159,7 @@ void TitleAnimation::Update() {
             lastStarTime = lastFrames % TITLE_CYCLE_FRAMES + 300;
             if (starTime * starTime * starTime / 300000 / 50 !=
                 lastStarTime * lastStarTime * lastStarTime / 300000 / 50) {
-                mSoundPlayer.func_v2(80);
+                mSoundPlayer.Play(80);
             }
         }
         if (lastFrames % TITLE_CYCLE_FRAMES < TITLE_INTRO_FRAMES &&

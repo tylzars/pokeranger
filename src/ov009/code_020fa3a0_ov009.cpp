@@ -92,11 +92,11 @@ s32 UnkStruct_020fae84::func_ov009_020fae84() {
         r = func_0208ea70(&mUnk_04, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
         if ((r == 14 && (c & 0x4000) != 0) || (c & 1) != 0) {
             mUnk_00 = 1;
-            mUnk_74.func_v2(36);
+            mUnk_74.Play(36);
             func_0208e938(&mUnk_04, 14, 6, 6, 2, 10, 5);
         } else if ((r == 15 && (c & 0x4000) != 0) || (c & 2) != 0) {
             mUnk_00 = 0;
-            mUnk_74.func_v2(37);
+            mUnk_74.Play(37);
             func_0208e938(&mUnk_04, 15, 6, 6, 2, 10, 5);
         }
     }

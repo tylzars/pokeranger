@@ -312,7 +312,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(3);
                 mStep = 3;
             }
@@ -327,7 +327,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
             mStep = 10;
             break;
         case 10:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 if (mAttack1StandDesc != 0) {
                     SetAnimation(9);
                     mStep = 11;
@@ -338,7 +338,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
             }
             break;
         case 11:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetAnimation(0);
                 mStep = 1;
             }

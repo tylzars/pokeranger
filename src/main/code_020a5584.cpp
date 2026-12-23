@@ -85,7 +85,7 @@ void func_020a5b90(u32 taggedId) {
     HSN::FgmHandle handle;
     switch (taggedId & 0xf000) {
         case 0:
-            handle.HSN::FgmHandle::func_v2(taggedId & 0xffff0fff);
+            handle.HSN::FgmHandle::Play(taggedId & 0xffff0fff);
             break;
         case 0x1000:
             data_020f18c8->vfunc_84(taggedId & 0xffff0fff, 0);
@@ -247,25 +247,25 @@ void ScriptControlRandomDir::func_v2(Unk02003260A *ownerAddress) {
     } else {
         if (mFirstPick != 0) {
             s32 heading = character->vfunc_138();
-            mUnk_1c = 1;
-            mUnk_1d = 0;
-            mUnk_1e = 0;
-            mUnk_10 = heading;
+            mStartPending = 1;
+            mDone = 0;
+            mAtTargetFrames = 0;
+            mTargetHeading = heading;
             mFirstPick = FALSE;
         } else {
             s32 randomHeading = RandomSigned(&gMapMgr->mUnk_04, 4) * 0xc91;
-            mUnk_1c = 1;
-            mUnk_1d = 0;
-            mUnk_1e = 0;
-            mUnk_10 = randomHeading;
+            mStartPending = 1;
+            mDone = 0;
+            mAtTargetFrames = 0;
+            mTargetHeading = randomHeading;
         }
         mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x4b0) + 0x258;
     }
-    if (mUnk_1d == 0) {
+    if (mDone == 0) {
         ControlTurn::func_v2(ownerAddress);
     } else {
-        mUnk_08 = 0;
-        mUnk_0c = 0;
+        mMoveX = 0;
+        mMoveY = 0;
     }
 }
 
@@ -273,18 +273,18 @@ void ScriptControlLookPlayer::func_v2(Unk02003260A *ownerAddress) {
     Unk02003260A *character = ownerAddress;
     mCallCount = mCallCount + 1;
     if ((mCallCount & 1) != 0) {
-        mUnk_08 = 0;
-        mUnk_0c = 0;
+        mMoveX = 0;
+        mMoveY = 0;
         mUnk_29 = 0;
     } else {
         s32 i = FindNearestPlayerIndex(character->vfunc_130(), 0x8000);
         if (i != 1) {
-            SetCharacterHandle(&mUnk_20, (Unk02003260A *) GetPlayerCharacter(&gGameData->mParties[i]));
+            SetCharacterHandle(&mTargetHandle, (Unk02003260A *) GetPlayerCharacter(&gGameData->mParties[i]));
             ControlTurnChar::func_v2(ownerAddress);
             mUnk_29 = 1;
         } else {
-            mUnk_08 = 0;
-            mUnk_0c = 0;
+            mMoveX = 0;
+            mMoveY = 0;
             mUnk_29 = 0;
         }
     }
@@ -299,10 +299,10 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         mHomeY = position->y;
         mHomeZ = position->z;
         mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x12c) + 0x12c;
-        mUnk_18.x = mHomeX;
-        mUnk_18.y = mHomeY;
-        mUnk_18.z = mHomeZ;
-        mUnk_50 = 0;
+        mTargetPosition.x = mHomeX;
+        mTargetPosition.y = mHomeY;
+        mTargetPosition.z = mHomeZ;
+        mDone = 0;
     }
     if (mPickTimer != 0) {
         mPickTimer--;
@@ -323,13 +323,13 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
             }
             range = record->mUnk_0c << 9;
         }
-        mUnk_18.x = mHomeX;
-        mUnk_18.y = mHomeY;
-        mUnk_18.z = mHomeZ;
+        mTargetPosition.x = mHomeX;
+        mTargetPosition.y = mHomeY;
+        mTargetPosition.z = mHomeZ;
         span = range * 2 - 1;
-        mUnk_18.x += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - (range = range - 1u);
-        mUnk_18.z += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - range;
-        mUnk_50 = 0;
+        mTargetPosition.x += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - (range = range - 1u);
+        mTargetPosition.z += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - range;
+        mDone = 0;
     }
     ControlWalk::func_v2(ownerAddress);
 }

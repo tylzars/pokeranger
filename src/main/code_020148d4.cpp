@@ -1447,7 +1447,7 @@ void RecallMember(PartyMember *member) {
                 }
                 character->vfunc_cc();
             } else if (member->mKind == 2) {
-                func_0200411c((Character *) character, 1);
+                SetCharacterHidden((Character *) character, 1);
             }
         }
     L1:
@@ -1482,7 +1482,7 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
                     character->vfunc_128(&shifted.mVec);
                 }
             } else if (member->mKind == 2) {
-                func_0200411c((Character *) character, 0);
+                SetCharacterHidden((Character *) character, 0);
                 character->vfunc_128(position);
             }
         L1:

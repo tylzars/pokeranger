@@ -359,14 +359,14 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
                         scale = (percent << 12) / 100;
                     }
                     SetVec(&scaleVec, scale << 4, scale << 4, 0x1000);
-                    billboard->mUnk_70.x = scaleVec.x;
-                    billboard->mUnk_70.y = scaleVec.y;
-                    billboard->mUnk_70.z = scaleVec.z;
+                    billboard->mScale.x = scaleVec.x;
+                    billboard->mScale.y = scaleVec.y;
+                    billboard->mScale.z = scaleVec.z;
                     Vec3 position = *yakumono->vfunc_08();
                     position.x += NextRandomBelow(&gMapMgr->mUnk_04, 0x7fff) - 0x3fff;
                     position.z += NextRandomBelow(&gMapMgr->mUnk_04, 0x7fff) - 0x3fff;
                     SetBillboardPosition(billboard, &position);
-                    billboard->mUnk_87 = yakumono->mUnk_87;
+                    billboard->mPaletteRow = yakumono->mPaletteRow;
                 }
             }
             yakumono->mScatterFrames = 0;
@@ -381,7 +381,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
             Billboard *billboard = yakumono->mScatterBillboards[i];
             if (billboard != 0) {
                 AdvanceBillboardAnim(billboard);
-                if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mUnk_30) != 0) {
+                if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mData) != 0) {
                     Vec3 position = *yakumono->vfunc_08();
                     position.x += NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
                     position.z += NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
@@ -389,7 +389,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
                 }
             }
         }
-        if (IsAnimEnding(&yakumono->mAnim, yakumono->Billboard::mUnk_30) != 0) {
+        if (IsAnimEnding(&yakumono->mAnim, yakumono->Billboard::mData) != 0) {
             yakumono->mShakeX = NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
             yakumono->mShakeZ = NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
         }
@@ -425,14 +425,14 @@ void func_02093704(Yakumono *yakumono, s32 partyIndex) {
 
 void func_020936cc(Yakumono *yakumono, s32 number) {
     if (number < 200) {
-        ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->func_v2(number);
+        ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->Play(number);
     } else {
         PlaySharedStream(&yakumono->mUnk_4f0, number, 1);
     }
 }
 
 void func_02093698(Yakumono *yakumono, s32 fadeFrames) {
-    ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->func_v4(fadeFrames);
+    ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->Stop(fadeFrames);
     StopSharedStream(&yakumono->mUnk_4f0, fadeFrames);
 }
 
@@ -461,6 +461,6 @@ void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
         Unk020935ecA scale = Unk020935ecA_0;
         x = (x - 200) * 127 * scale / -1200000;
     }
-    ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->func_v8(x);
+    ((HSN::FgmHandle *) &yakumono->mUnk_4d0)->SetVolume(x);
 }
 #pragma thumb on

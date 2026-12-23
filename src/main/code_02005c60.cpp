@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-const u16 data_020dc6d4[32] = {
+const u16 gToonTable[32] = {
     0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
     0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
     0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
@@ -29,7 +29,7 @@ s32 UnkStruct_02003c88::func_v3() {
 
 void UnkStruct_02003c88::func_v2(Unk02003260A *a) {}
 
-s32 func_02005dbc() {
+s32 GetCharacterClearObjDescs() {
     return 0;
 }
 
@@ -58,22 +58,22 @@ s32 ControlWait::func_v3() {
 void ControlWait::func_v2(Unk02003260A *a) {}
 
 CharacterHandleKey::~CharacterHandleKey() {
-    mUnk_04 = 0;
+    mSerial = 0;
 }
 
-s32 TPTarget::func_v70(s32 a, s32 b) {
+s32 TPTarget::TryTouch(s32 a, s32 b) {
     return 0;
 }
 
 UnkStruct_02003c88::~UnkStruct_02003c88() {}
 
-Unk02003260A *func_02005d08(Unk02003260A *a) {
-    *(void **) a = data_020e45c4;
-    a->mUnk_08 = (u32) data_020e4768;
-    a->mUnk_2b8 = (u32) data_020e4780;
-    a->mUnk_344 = (u32) data_020e47a8;
-    func_0200568c(a);
-    return a;
+Unk02003260A *DestructCharacterClear(Unk02003260A *character) {
+    *(void **) character = data_020e45c4;
+    character->mUnk_08 = (u32) data_020e4768;
+    character->mUnk_2b8 = (u32) data_020e4780;
+    character->mUnk_344 = (u32) data_020e47a8;
+    func_0200568c(character);
+    return character;
 }
 
 ScriptControlWait::~ScriptControlWait() {}
@@ -82,6 +82,6 @@ ControlWait::~ControlWait() {}
 
 TPTargetCharacter::~TPTargetCharacter() {}
 
-const u16 *func_02005c60() {
-    return data_020dc6d4;
+const u16 *GetToonTable() {
+    return gToonTable;
 }

@@ -166,7 +166,7 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
                 break;
             }
             case 9:
-                yakumono->mUnk_80 = yakumono->mUnk_80 - (channel->mCommand->mArg1 << 16) / 360;
+                yakumono->mAngle = yakumono->mAngle - (channel->mCommand->mArg1 << 16) / 360;
                 break;
             case 10:
                 commands->mClipStart = commands->mClipHeight;

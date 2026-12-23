@@ -90,11 +90,11 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     SetBillboardColor(yakumono->mSecondBillboard, 0x7fff);
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
     billboard = yakumono->mSecondBillboard;
-    billboard->mUnk_70.x = scale.x;
-    billboard->mUnk_70.y = scale.y;
-    billboard->mUnk_70.z = scale.z;
+    billboard->mScale.x = scale.x;
+    billboard->mScale.y = scale.y;
+    billboard->mScale.z = scale.z;
     SetBillboardPosition(yakumono->mSecondBillboard, yakumono->vfunc_08());
-    yakumono->mSecondBillboard->mUnk_87 = pokemon->mUnk_87;
+    yakumono->mSecondBillboard->mPaletteRow = pokemon->mPaletteRow;
     Vec3 userPosition = *yakumono->vfunc_08();
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
         SetYakumonoAction(yakumono, 23);
@@ -113,7 +113,7 @@ void StartYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
         SetYakumonoAction(yakumono, 24);
         user->func_02002474(yakumono->vfunc_08());
-        func_0200411c(user, 1);
+        SetCharacterHidden(user, 1);
     }
 }
 
@@ -123,9 +123,9 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
-        SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mUnk_30, 1);
+        SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mData, 1);
         SetYakumonoAction(yakumono, 27);
-        func_0200411c(user, 0);
+        SetCharacterHidden(user, 0);
     } else if (yakumono->mUnk_69c == 96 || yakumono->mUnk_69c == 203) {
         SetYakumonoAction(yakumono, 25);
     }
@@ -194,8 +194,8 @@ Vec3 Yakumono::func_02002434() {
     return offset;
 }
 
-Unk02007048B **Yakumono::func_020023fc() {
-    return (Unk02007048B **) mObjDescs;
+ObjDescEntry **Yakumono::func_020023fc() {
+    return (ObjDescEntry **) mObjDescs;
 }
 
 s32 Yakumono::func_020022f0() {

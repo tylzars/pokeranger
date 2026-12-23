@@ -286,7 +286,7 @@ s32 AdvanceColorFade(ColorFade *fade) {
     return FALSE;
 }
 
-BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
+BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
     s32 hasWhite;
     s32 hasTint;
     s32 whiteRed;
@@ -323,10 +323,10 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
         tintBlue = (value & 0x7c00) >> 10;
         tintWeight = FX_DivS32(palette->mUnk_0c << 14, 31);
     }
-    size = data->mUnk_0c->mUnk_04;
+    size = data->mPalette->mSize;
     value = size >> 1;
     dest = palette->mColors;
-    source = data->mUnk_0c->mUnk_00;
+    source = data->mPalette->mColors;
     if (hasTint == 0) {
         for (i = 0; i < value; i++) {
             color = *(source++);
@@ -411,11 +411,11 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
             *(dest++) = red | green << 5 | blue << 10;
         }
     }
-    DC_FlushRange(palette->mColors, data->mUnk_0c->mUnk_04);
+    DC_FlushRange(palette->mColors, data->mPalette->mSize);
     if (GetVramPaletteOffset(palette) == 0) {
-        AllocTextureVram(palette, 0, data->mUnk_0c->mUnk_04);
+        AllocTextureVram(palette, 0, data->mPalette->mSize);
     }
-    func_020b5f7c(palette, palette->mColors, data->mUnk_0c->mUnk_04);
+    func_020b5f7c(palette, palette->mColors, data->mPalette->mSize);
     return TRUE;
 }
 
@@ -478,22 +478,24 @@ void ZSortCamera::func_v1() {
 void AdvanceBillboardAnim(Billboard *billboard) {
     s32 cell;
 
-    if (billboard->mUnk_30 == NULL) {
+    if (billboard->mData == NULL) {
         return;
     }
-    billboard->mUnk_84 = billboard->mUnk_84 | 0x100;
-    if (billboard->mUnk_84 & 0x10) {
-        AdvanceAnim(&billboard->mAnim, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
+    billboard->mDrawFlags = billboard->mDrawFlags | 0x100;
+    if (billboard->mDrawFlags & 0x10) {
+        AdvanceAnim(&billboard->mAnim, billboard->mData, &billboard->mOffsetVelocityX, &billboard->mOffsetAccelerationX,
+                    FALSE);
         cell = billboard->mAnim.mCellIndex;
-        if ((billboard->mUnk_84 & 0x40) != 0 || billboard->mUnk_86 != cell) {
+        if ((billboard->mDrawFlags & 0x40) != 0 || billboard->mLoadedCell != cell) {
             QueueBillboardCellLoad(billboard, cell);
-            billboard->mUnk_86 = cell;
+            billboard->mLoadedCell = cell;
         }
     } else {
-        AdvanceAnim(&billboard->mAnim, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
+        AdvanceAnim(&billboard->mAnim, billboard->mData, &billboard->mOffsetVelocityX, &billboard->mOffsetAccelerationX,
+                    FALSE);
     }
-    billboard->mUnk_84 = billboard->mUnk_84 & ~0x40;
-    billboard->mUnk_84 = billboard->mUnk_84 | 0x80;
+    billboard->mDrawFlags = billboard->mDrawFlags & ~0x40;
+    billboard->mDrawFlags = billboard->mDrawFlags | 0x80;
 }
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
@@ -506,18 +508,18 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     u32 irqMask;
     TexturePiece *texture;
 
-    parts = (Unk01ff8a34B *) billboard->mUnk_38[cell].mData;
+    parts = (Unk01ff8a34B *) billboard->mCells[cell].mData;
     loadedSize = 0;
-    texAddress = GetVramTextureOffset(&billboard->mUnk_3c);
-    partCount = billboard->mUnk_38[cell].mSize;
+    texAddress = GetVramTextureOffset(&billboard->mTexture);
+    partCount = billboard->mCells[cell].mSize;
     irqMask = reg_OS_IE;
     OS_SetIrqMask(irqMask & ~1);
     QueueCall(gCallQueue, 0x84);
     for (i = 0; i < partCount; i++) {
-        texture = &billboard->mUnk_34[parts[i].mUnk_00];
+        texture = &billboard->mTexturePieces[parts[i].mUnk_00];
         size = texture->mSize;
-        QueueCallThreeArgs(gCallQueue, 0x85, (s32) billboard->mUnk_34[parts[i].mUnk_00].mData, texAddress + loadedSize,
-                           size);
+        QueueCallThreeArgs(gCallQueue, 0x85, (s32) billboard->mTexturePieces[parts[i].mUnk_00].mData,
+                           texAddress + loadedSize, size);
         loadedSize += size;
     }
     QueueCall(gCallQueue, 0x86);

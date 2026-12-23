@@ -49,10 +49,10 @@ struct CaptureNumberMgr {
     CaptureNumberMgr();
     ~CaptureNumberMgr();
 
-    /* 0x00 */ Unk02007048B *mDigitData;
-    /* 0x04 */ Unk02007048B *mCurrentDigitData;
-    /* 0x08 */ Unk02007048B *mOkData;
-    /* 0x0c */ Unk02007048B *mMarkData;
+    /* 0x00 */ ObjDescEntry *mDigitData;
+    /* 0x04 */ ObjDescEntry *mCurrentDigitData;
+    /* 0x08 */ ObjDescEntry *mOkData;
+    /* 0x0c */ ObjDescEntry *mMarkData;
     /* 0x10 */ void *mDigitFile;
     /* 0x14 */ void *mOkFile;
     /* 0x18 */ void *mMarkFile;
@@ -100,7 +100,7 @@ void ClampNumberPosition(Vec3 *pos, u32 value, BOOL hasMark);
 void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, Pokemon *character);
 s32 GetNumberOffsetY(CaptureNumberMgr *mgr);
 s32 LookupOkScale(u32 timer);
-void LoadNumberData(const char *path, void **outFile, Unk02007048B **outData);
+void LoadNumberData(const char *path, void **outFile, ObjDescEntry **outData);
 void DrawNumberBillboard(Billboard *billboard);
 void DrawTimeBonuses(TimeBonusMgr *views);
 void AdvanceTimeBonuses(TimeBonusMgr *views);

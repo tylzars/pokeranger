@@ -9,6 +9,7 @@ class TPTarget;
 
 void SetTouchListed(TPTarget *object, int listed);
 
+// An object the stylus can touch.
 class TPTarget {
 public:
     TPTarget();
@@ -16,23 +17,23 @@ public:
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
     virtual s32 func_v4(s32 a, s32 b);
-    virtual void vfunc_14();
-    virtual s32 func_v70(s32 a, s32 b);
+    virtual void UpdateTouchArea();
+    virtual s32 TryTouch(s32 a, s32 b);
 
-    /* 04 */ TPTarget *mUnk_04;
-    /* 08 */ TPTarget *mUnk_08;
-    /* 0c */ u8 mUnk_0c;
+    /* 04 */ TPTarget *mNextTPTarget;
+    /* 08 */ TPTarget *mPrevTPTarget;
+    /* 0c */ u8 mTouchFlags;
     /* 0d */ u8 pad_0d[0x3];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 10 */ s32 mTouchShape;
+    /* 14 */ s32 mTouchPriority;
+    /* 18 */ s32 mScreenX;
+    /* 1c */ s32 mScreenY;
+    /* 20 */ s32 mTouchDepth;
     union {
         /* 24 */ s32 mUnk_24_w;
         struct {
-            /* 24 */ s16 mUnk_24;
-            /* 26 */ s16 mUnk_26;
+            /* 24 */ s16 mTouchExtentX;
+            /* 26 */ s16 mTouchExtentY;
         };
     };
 };
@@ -44,7 +45,7 @@ public:
     virtual void func_v2(s32 a);
     virtual s32 func_v3();
 
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ s32 mTouchOwner;
 };
 
 struct Unk020346f0D;

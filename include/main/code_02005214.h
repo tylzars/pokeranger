@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02005214(u32 a, s32 b, u32 c);
+s32 GetDirectionAnimIndex(u32 prevIndex, s32 heading, u32 directionMode);

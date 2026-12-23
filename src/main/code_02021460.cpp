@@ -230,6 +230,6 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
     if (insideCount <= 0) {
         return 0;
     }
-    line->mUnk_0178[1].func_v2(loopFgm);
+    line->mUnk_0178[1].Play(loopFgm);
     return 1;
 }

@@ -4,6 +4,6 @@
 #pragma thumb off
 
 void MarkEffectFinished(EffectControl *effect) {
-    effect->mUnk_84 |= 1;
+    effect->mDrawFlags |= 1;
     effect->mUnk_339_0 = EFFECT_STATE_ENDED;
 }

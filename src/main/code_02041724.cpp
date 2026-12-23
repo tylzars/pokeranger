@@ -27,27 +27,27 @@ void Pokemon::SetAnimation(int animation) {
                 switch (facing) {
                     case 0:
                         func_02003d04((Unk02003260A *) this, 0, 1);
-                        func_020053c8((Character *) this, 3);
+                        SetCharacterObjDesc((Character *) this, 3);
                         break;
                     case 1:
                         func_02003d04((Unk02003260A *) this, 0, 1);
-                        func_020053c8((Character *) this, 4);
+                        SetCharacterObjDesc((Character *) this, 4);
                         break;
                     case 2:
                         func_02003d04((Unk02003260A *) this, 1, 1);
-                        func_020053c8((Character *) this, 4);
+                        SetCharacterObjDesc((Character *) this, 4);
                         break;
                     case 3:
                         func_02003d04((Unk02003260A *) this, 1, 1);
-                        func_020053c8((Character *) this, 3);
+                        SetCharacterObjDesc((Character *) this, 3);
                         break;
                 }
             } else {
-                func_020053c8((Character *) this, animation);
+                SetCharacterObjDesc((Character *) this, animation);
                 func_02003d04((Unk02003260A *) this, facing, 1);
             }
         } else {
-            func_020053c8((Character *) this, animation);
+            SetCharacterObjDesc((Character *) this, animation);
         }
     }
 }

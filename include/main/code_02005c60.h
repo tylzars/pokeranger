@@ -5,22 +5,22 @@
 
 struct Unk02003260A;
 
-extern const u16 data_020dc6d4[32];
+extern const u16 gToonTable[32];
 extern u8 data_020e45c4[];
 extern u8 data_020e4768[];
 extern u8 data_020e4780[];
 extern u8 data_020e47a8[];
 
-const u16 *func_02005c60();
-Unk02003260A *func_02005d08(Unk02003260A *a);
-s32 func_02005dbc();
+const u16 *GetToonTable();
+Unk02003260A *DestructCharacterClear(Unk02003260A *character);
+s32 GetCharacterClearObjDescs();
 
 class CharacterHandleKey {
 public:
     CharacterHandleKey();
     virtual ~CharacterHandleKey();
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mSerial;
 };
 
 class UnkStruct_02003c88 : public Control {

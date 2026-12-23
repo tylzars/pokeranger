@@ -3,13 +3,13 @@
 
 #pragma thumb off
 
-void SetBillboardDataAndRestart(Billboard *billboard, Unk02007048B *data) {
+void SetBillboardDataAndRestart(Billboard *billboard, ObjDescEntry *data) {
     SetBillboardData(billboard, data);
     billboard->mAnim.ResetPlayback();
-    billboard->mUnk_60 = 0;
-    billboard->mUnk_5c = billboard->mUnk_60;
-    billboard->mUnk_58 = billboard->mUnk_5c;
-    billboard->mUnk_6c = 0;
-    billboard->mUnk_68 = billboard->mUnk_6c;
-    billboard->mUnk_64 = billboard->mUnk_68;
+    billboard->mOffsetVelocityZ = 0;
+    billboard->mOffsetVelocityY = billboard->mOffsetVelocityZ;
+    billboard->mOffsetVelocityX = billboard->mOffsetVelocityY;
+    billboard->mOffsetAccelerationZ = 0;
+    billboard->mOffsetAccelerationY = billboard->mOffsetAccelerationZ;
+    billboard->mOffsetAccelerationX = billboard->mOffsetAccelerationY;
 }

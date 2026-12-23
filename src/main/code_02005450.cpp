@@ -4,40 +4,41 @@
 
 #pragma thumb on
 
-void func_02005450(Billboard *a, Unk02007048B **b, s32 c, s32 d) {
-    u32 e = 0;
-    u32 f = 0;
-    s32 g;
-    if (d != 0) {
-        for (g = 0; g < c; g++) {
-            Unk02007048B *h = b[g];
-            if (h != 0) {
-                u32 i = h->mUnk_04->mUnk_04 << 5;
-                u32 j = h->mUnk_0c->mUnk_04;
-                if (e < i) {
-                    e = i;
+// Texture memory sized for the largest of the ObjDesc entries.
+void AllocBillboardDescTexture(Billboard *billboard, ObjDescEntry **entries, s32 count, s32 streamed) {
+    u32 textureSize = 0;
+    u32 paletteSize = 0;
+    s32 entryIndex;
+    if (streamed != 0) {
+        for (entryIndex = 0; entryIndex < count; entryIndex++) {
+            ObjDescEntry *entry = entries[entryIndex];
+            if (entry != NULL) {
+                u32 entryTextureSize = entry->mCells->mSize << 5;
+                u32 entryPaletteSize = entry->mPalette->mSize;
+                if (textureSize < entryTextureSize) {
+                    textureSize = entryTextureSize;
                 }
-                if (f < j) {
-                    f = j;
+                if (paletteSize < entryPaletteSize) {
+                    paletteSize = entryPaletteSize;
                 }
             }
         }
-        AllocTextureVram(GetBillboardTexture(a), e, f);
-        a->mUnk_84 |= 0x10;
+        AllocTextureVram(GetBillboardTexture(billboard), textureSize, paletteSize);
+        billboard->mDrawFlags |= 0x10;
     } else {
-        for (g = 0; g < c; g++) {
-            Unk02007048B *h = b[g];
-            if (h != 0) {
-                u32 i = h->mUnk_08->mUnk_04;
-                u32 j = h->mUnk_0c->mUnk_04;
-                if (e < i) {
-                    e = i;
+        for (entryIndex = 0; entryIndex < count; entryIndex++) {
+            ObjDescEntry *entry = entries[entryIndex];
+            if (entry != NULL) {
+                u32 entryTextureSize = entry->mTextures->mSize;
+                u32 entryPaletteSize = entry->mPalette->mSize;
+                if (textureSize < entryTextureSize) {
+                    textureSize = entryTextureSize;
                 }
-                if (f < j) {
-                    f = j;
+                if (paletteSize < entryPaletteSize) {
+                    paletteSize = entryPaletteSize;
                 }
             }
         }
-        AllocTextureVram(GetBillboardTexture(a), e, f);
+        AllocTextureVram(GetBillboardTexture(billboard), textureSize, paletteSize);
     }
 }

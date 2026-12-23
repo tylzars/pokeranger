@@ -154,13 +154,13 @@ void AdvanceEffectWave(EffectControl *effect) {
         effect->mUnk_348 = phase - 0x6488;
     }
     AdvanceEffectStraight(effect);
-    effect->mUnk_4c.y += offsetY;
+    effect->mBillboardPos.y += offsetY;
 }
 
 void AdvanceEffectArcToGround(EffectControl *effect) {
     AdvanceEffectArcPos(effect, TRUE);
     effect->mUnk_348 += effect->mUnk_340;
-    if (effect->mUnk_348 > 0 || effect->mUnk_4c.y > 0) {
+    if (effect->mUnk_348 > 0 || effect->mBillboardPos.y > 0) {
         effect->mUnk_340 -= effect->mUnk_344;
     } else {
         effect->mUnk_339_3 = EFFECT_FINISH_REQUESTED;

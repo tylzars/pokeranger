@@ -1361,7 +1361,7 @@ s32 ScriptThread::ScriptHideCharacter(s32) {
     Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != 0) {
         character->mUnk_418 = character->mUnk_418 | 0x200000;
-        func_02004150((Character *) character, 1);
+        SetCharacterScriptHidden((Character *) character, 1);
     }
     return 3;
 }
@@ -1370,7 +1370,7 @@ s32 ScriptThread::ScriptShowCharacter(s32) {
     Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != 0) {
         character->mUnk_418 = character->mUnk_418 & 0xffdfffff;
-        func_02004150((Character *) character, 0);
+        SetCharacterScriptHidden((Character *) character, 0);
     }
     return 3;
 }
@@ -4624,13 +4624,13 @@ s32 ScriptThread::func_0209cb24(s32) {
         }
         case 3: {
             s32 x = mStack[mStackTop--];
-            mMapFgm.func_v2(x);
+            mMapFgm.Play(x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
             s32 x = mStack[mStackTop--];
-            mMapFgm.func_v4(x);
+            mMapFgm.Stop(x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -5378,10 +5378,10 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
 }
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 127;
+    mList = 0;
+    mPrevHandle = 0;
+    mNextHandle = 0;
+    mVolume = 127;
 }
 
 inline MapFgmHandle::~MapFgmHandle() {

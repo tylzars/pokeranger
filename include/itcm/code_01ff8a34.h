@@ -13,7 +13,7 @@ struct Unk01ff8a34B {
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell);
 void AdvanceBillboardAnim(Billboard *billboard);
-BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data);
+BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data);
 s32 AdvanceColorFade(ColorFade *fade);
 Vec3 ComputeCharacterNextPos(Unk02003260A *character);
 void DrawCharacterShadow(Unk02003260A *character);

@@ -172,7 +172,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
         }
     }
     if (looped != 0) {
-        line->mUnk_0178[1].func_v2(loopFgm);
+        line->mUnk_0178[1].Play(loopFgm);
     }
 }
 

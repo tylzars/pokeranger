@@ -76,7 +76,7 @@ void Yakumono::func_020023b8() {
     SetYakumonoVolumeByDistance(this);
     if (mState == YAKUMONO_STATE_REST) {
         if ((mCharacterFlags & 3) == 0) {
-            func_02004388(this);
+            UpdateCharacterInView(this);
             return;
         }
     }
@@ -135,7 +135,7 @@ void Yakumono::func_020023b8() {
                 break;
             }
             if (mReaction->mActionId != 0) {
-                if (IsAnimEnding(&mAnim, Billboard::mUnk_30) == 0) {
+                if (IsAnimEnding(&mAnim, Billboard::mData) == 0) {
                     break;
                 }
             }

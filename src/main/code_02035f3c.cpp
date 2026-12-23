@@ -56,7 +56,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mTarget.z = p->z;
                 mHeading = GetTargetHeading();
                 FaceHeading();
-                mFgmHandle[0].func_v2(46);
+                mFgmHandle[0].Play(46);
                 SetState(15);
             } else if ((mPokemonFlags & 0x80) != 0) {
                 mVelocityY = 0;
@@ -72,7 +72,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mUnk_6a4.z = v.z;
                 mUnk_6a0 = 0;
                 mUnk_06 = 2;
-                mFgmHandle[0].func_v2(46);
+                mFgmHandle[0].Play(46);
                 SetState(15);
             } else {
                 s32 d = WrapRadians(GetPlayerHeading() + 0x3244);
@@ -554,7 +554,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
             }
             break;
         case 20:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mStep = 100;
             }
             break;
@@ -670,18 +670,18 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             SetMoveAnimation();
             switch (mMoveKind) {
                 case 9:
-                    mFgmHandle[0].func_v2(59);
+                    mFgmHandle[0].Play(59);
                     SpawnEffect9b();
                     SetAnimation(6);
                     mStep = 20;
                     break;
                 case 18:
-                    mFgmHandle[0].func_v2(59);
+                    mFgmHandle[0].Play(59);
                     mUnk_680 = 1;
                     mStep = 30;
                     break;
                 case 10:
-                    mFgmHandle[0].func_v2(59);
+                    mFgmHandle[0].Play(59);
                     SetAnimation(5);
                     mStep = 20;
                     break;
@@ -694,7 +694,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     mHeading = GetTargetHeading();
                     FaceHeading();
                     if (DoesVanish() != 0) {
-                        mFgmHandle[0].func_v2(59);
+                        mFgmHandle[0].Play(59);
                         if (mHidden == 0) {
                             SpawnEffectPairBelow();
                         }
@@ -726,7 +726,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
         case 11:
             f = AdvanceMove(velocity, d);
             if (IsNearViewSide(this) != 0) {
-                mFgmHandle[0].func_v2(59);
+                mFgmHandle[0].Play(59);
                 mAfterimageSpacing = 4;
                 mStep = 12;
             } else if (f != 0) {
@@ -741,7 +741,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             }
             break;
         case 20:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mStep = 100;
             }
             break;
@@ -752,7 +752,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             break;
         case 100:
             mHidden = 1;
-            mUnk_84 = mUnk_84 | 1;
+            mDrawFlags = mDrawFlags | 1;
             mShadow.mHidden = 1;
             mCharacterFlags = mCharacterFlags & ~0x10;
             mCanHide = 0;

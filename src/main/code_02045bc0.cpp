@@ -25,7 +25,7 @@ TPTarget::~TPTarget() {
 }
 
 void SetTouchListed(TPTarget *object, int listed) {
-    if ((object->mUnk_0c & 1) > 0) {
+    if ((object->mTouchFlags & 1) > 0) {
         if (listed == 0) {
             UnlinkTPTarget(gTPTargetList, object);
         }
@@ -33,9 +33,9 @@ void SetTouchListed(TPTarget *object, int listed) {
         LinkTPTarget(gTPTargetList, object);
     }
     if (listed != 0) {
-        object->mUnk_0c |= 1;
+        object->mTouchFlags |= 1;
     } else {
-        object->mUnk_0c &= ~1;
+        object->mTouchFlags &= ~1;
     }
 }
 
@@ -98,42 +98,42 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32
     }
     i = 1;
 found:
-    for (object = mgr->mHead, count = 0; object != NULL; object = object->mUnk_04) {
-        if ((object->mUnk_0c & 2) > 0) {
-            if (IsPriorityAllowed(*mgr, player, object->mUnk_14)) {
+    for (object = mgr->mHead, count = 0; object != NULL; object = object->mNextTPTarget) {
+        if ((object->mTouchFlags & 2) > 0) {
+            if (IsPriorityAllowed(*mgr, player, object->mTouchPriority)) {
                 if (ignorePoint != 0) {
-                    if ((object->mUnk_0c & 4) <= 0) {
+                    if ((object->mTouchFlags & 4) <= 0) {
                         continue;
                     }
                     goto add;
                 }
-                if (aheadSearch != 0 && (object->mUnk_0c & 8) <= 0) {
+                if (aheadSearch != 0 && (object->mTouchFlags & 8) <= 0) {
                     continue;
                 }
-                if (object->mUnk_10 == 0) {
-                    if ((object->mUnk_18 - point->mUnk_00) * (object->mUnk_18 - point->mUnk_00) +
-                            (object->mUnk_1c - point->mUnk_04) * (object->mUnk_1c - point->mUnk_04) >
+                if (object->mTouchShape == 0) {
+                    if ((object->mScreenX - point->mUnk_00) * (object->mScreenX - point->mUnk_00) +
+                            (object->mScreenY - point->mUnk_04) * (object->mScreenY - point->mUnk_04) >
                         object->mUnk_24_w * object->mUnk_24_w) {
                         continue;
                     }
                     goto add;
-                } else if (object->mUnk_10 == 1) {
-                    s32 offsetX = object->mUnk_18 - point->mUnk_00;
-                    s32 offsetY = object->mUnk_1c - point->mUnk_04;
+                } else if (object->mTouchShape == 1) {
+                    s32 offsetX = object->mScreenX - point->mUnk_00;
+                    s32 offsetY = object->mScreenY - point->mUnk_04;
                     if (offsetX < 0) {
                         offsetX = -offsetX;
                     }
-                    if (offsetX > object->mUnk_24) {
+                    if (offsetX > object->mTouchExtentX) {
                         continue;
                     }
                     if (offsetY < 0) {
                         offsetY = -offsetY;
                     }
-                    if (offsetY > object->mUnk_26) {
+                    if (offsetY > object->mTouchExtentY) {
                         continue;
                     }
                     goto add;
-                } else if (object->mUnk_10 == 2) {
+                } else if (object->mTouchShape == 2) {
                     if (object->func_v4(point->mUnk_00, point->mUnk_04)) {
                         goto add;
                     }
@@ -153,8 +153,9 @@ found:
             for (j = 0; j < count; j++) {
                 candidate = candidates[j];
                 if (candidate != NULL) {
-                    if (best == -1 || (bestPriority = candidates[best]->mUnk_14) > (priority = candidate->mUnk_14) ||
-                        (bestPriority == priority && candidates[best]->mUnk_20 < candidate->mUnk_20)) {
+                    if (best == -1 ||
+                        (bestPriority = candidates[best]->mTouchPriority) > (priority = candidate->mTouchPriority) ||
+                        (bestPriority == priority && candidates[best]->mTouchDepth < candidate->mTouchDepth)) {
                         best = j;
                     }
                 }
@@ -163,7 +164,7 @@ found:
                 break;
             }
             candidate = candidates[best];
-            if (candidate->func_v70(i, mode)) {
+            if (candidate->TryTouch(i, mode)) {
                 return candidate;
             }
             candidates[best] = NULL;
@@ -319,8 +320,8 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
             mgr->mPlayerStates[player].mUnk_74 = pressedHit;
             if (pressedHit != NULL) {
                 SetCharacterHandle(&mgr->mPlayerStates[player].mUnk_78, (Unk02003260A *) pressedHit->func_v3());
-                objectPoint.mUnk_00 = pressedHit->mUnk_18;
-                objectPoint.mUnk_04 = pressedHit->mUnk_1c;
+                objectPoint.mUnk_00 = pressedHit->mScreenX;
+                objectPoint.mUnk_04 = pressedHit->mScreenY;
                 pointCopy = objectPoint;
                 point->mUnk_00 = pointCopy.mUnk_00;
                 point->mUnk_04 = pointCopy.mUnk_04;

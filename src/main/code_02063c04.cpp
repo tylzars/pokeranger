@@ -82,15 +82,15 @@ static const TelopRow gTelopTable[TELOP_COUNT] = {
 };
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
 inline Billboard::~Billboard() {
-    DestructTextureVram(&mUnk_8c);
-    DestructTextureVram(&mUnk_3c);
+    DestructTextureVram(&mPaletteBlend);
+    DestructTextureVram(&mTexture);
 }
 
 static inline BOOL IsTelopFileOpen(CompressibleFile *file) {
@@ -203,16 +203,16 @@ void Telop::Update() {
                 }
             }
             s32 scale = mScale << 4;
-            mBillboard.mUnk_70.x = scale;
-            mBillboard.mUnk_70.y = scale;
-            mBillboard.mUnk_70.z = 0x1000;
+            mBillboard.mScale.x = scale;
+            mBillboard.mScale.y = scale;
+            mBillboard.mScale.z = 0x1000;
             s32 secondScale = mScale << 4;
-            mSecondBillboard.mUnk_70.x = secondScale;
-            mSecondBillboard.mUnk_70.y = secondScale;
-            mSecondBillboard.mUnk_70.z = 0x1000;
+            mSecondBillboard.mScale.x = secondScale;
+            mSecondBillboard.mScale.y = secondScale;
+            mSecondBillboard.mScale.z = 0x1000;
             if (mFullyShown == 0 && mAlpha == TELOP_ALPHA_MAX && mScale == 0x1000) {
                 if (gTelopTable[mId].mShownFgmId != 0) {
-                    mFgmHandle.func_v2(gTelopTable[mId].mShownFgmId);
+                    mFgmHandle.Play(gTelopTable[mId].mShownFgmId);
                 }
                 mFullyShown = TRUE;
             }
@@ -238,7 +238,7 @@ void Telop::Draw() {
 // Row 0 clears the telop
 void Telop::StartEx(s32 rowId, s32 variant) {
     CompressibleFile file;
-    Unk02007048B *objDesc;
+    ObjDescEntry *objDesc;
     char descName[0x20];
     Vec3 position;
     if (rowId == 0) {
@@ -281,7 +281,7 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         }
         func_020d59ac(descName, gTelopTable[rowId].mDescPrefix);
         func_020d5918(descName, "ObjDesc");
-        objDesc = (Unk02007048B *) FindDataFileEntry(mDataFile, descName);
+        objDesc = (ObjDescEntry *) FindDataFileEntry(mDataFile, descName);
         SetBillboardDataAndRestart(&mBillboard, objDesc);
         SetVec(&position, 0, gTelopTable[rowId].mPositionY << 9, 0x800);
         mPosition.x = position.x;
@@ -289,13 +289,13 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         mPosition.z = position.z;
         mPosition.y += 0x100;
         SetBillboardPosition(&mBillboard, &mPosition);
-        SetAnim(&mBillboard.mAnim, mBillboard.mUnk_30, gTelopTable[rowId].mUnk_10);
+        SetAnim(&mBillboard.mAnim, mBillboard.mData, gTelopTable[rowId].mUnk_10);
         AdvanceBillboardAnim(&mBillboard);
         s32 secondIndex = gTelopTable[rowId].mUnk_11;
         if (secondIndex != -1) {
             SetBillboardDataAndRestart(&mSecondBillboard, objDesc);
             SetBillboardPosition(&mSecondBillboard, &mPosition);
-            SetAnim(&mSecondBillboard.mAnim, mSecondBillboard.mUnk_30, variant + secondIndex);
+            SetAnim(&mSecondBillboard.mAnim, mSecondBillboard.mData, variant + secondIndex);
             AdvanceBillboardAnim(&mSecondBillboard);
             mSecondBillboardVisible = TRUE;
         } else {
@@ -315,7 +315,7 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         mDone = FALSE;
         mFullyShown = FALSE;
         if (gTelopTable[rowId].mStartFgmId != 0) {
-            mFgmHandle.func_v2(gTelopTable[rowId].mStartFgmId);
+            mFgmHandle.Play(gTelopTable[rowId].mStartFgmId);
         }
     } else {
         Start(0);

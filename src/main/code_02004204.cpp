@@ -5,11 +5,11 @@
 
 #pragma thumb on
 
-void UnkStruct_02007bc4::func_02004204(s32 b) {
-    if (b != 0) {
+void UnkStruct_02007bc4::func_02004204(s32 hidden) {
+    if (hidden != 0) {
         mUnk_418 |= 0x2000;
     } else {
         mUnk_418 &= ~0x2000;
     }
-    func_02004238((Character *) this);
+    RefreshCharacterTouchable((Character *) this);
 }

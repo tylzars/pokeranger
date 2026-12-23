@@ -4,23 +4,23 @@
 #pragma thumb off
 
 void InitBillboard(Billboard *billboard) {
-    billboard->mUnk_87 = 0;
-    billboard->mUnk_48 = 0;
-    billboard->mUnk_30 = NULL;
-    billboard->mUnk_34 = NULL;
-    billboard->mUnk_38 = NULL;
-    billboard->mUnk_4c.z = 0;
-    billboard->mUnk_4c.y = billboard->mUnk_4c.z;
-    billboard->mUnk_4c.x = billboard->mUnk_4c.y;
-    billboard->mUnk_80 = 0;
-    billboard->mUnk_7e = 0;
-    billboard->mUnk_7c = billboard->mUnk_7e;
-    billboard->mUnk_84 = 4;
-    billboard->mUnk_86 = 0xff;
-    billboard->mUnk_82 = 0;
-    billboard->mUnk_70.z = 0x1000;
-    billboard->mUnk_70.y = billboard->mUnk_70.z;
-    billboard->mUnk_70.x = billboard->mUnk_70.y;
+    billboard->mPaletteRow = 0;
+    billboard->mPaletteOverride = 0;
+    billboard->mData = NULL;
+    billboard->mTexturePieces = NULL;
+    billboard->mCells = NULL;
+    billboard->mBillboardPos.z = 0;
+    billboard->mBillboardPos.y = billboard->mBillboardPos.z;
+    billboard->mBillboardPos.x = billboard->mBillboardPos.y;
+    billboard->mAngle = 0;
+    billboard->mPivotY = 0;
+    billboard->mPivotX = billboard->mPivotY;
+    billboard->mDrawFlags = 4;
+    billboard->mLoadedCell = 0xff;
+    billboard->mClipHeight = 0;
+    billboard->mScale.z = 0x1000;
+    billboard->mScale.y = billboard->mScale.z;
+    billboard->mScale.x = billboard->mScale.y;
     RestartBillboardAnim(billboard);
     ResetBillboardColors(billboard);
 }

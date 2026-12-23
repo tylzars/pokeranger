@@ -9,8 +9,8 @@ BillboardPool *gBillboardPool;
 #pragma thumb off
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }

@@ -65,7 +65,7 @@ void Pokemon::UpdateState32(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 SetAnimation(5);
                 mStep = 2;
             }
@@ -85,7 +85,7 @@ void Pokemon::UpdateState32(Vec3 *velocity) {
             }
             break;
         case 4:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 mStep = 10;
             }
             break;
@@ -105,8 +105,8 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
         SetState(2);
         return;
     }
-    Vec3 *size = &mUnk_70;
-    s32 x = mUnk_70.x;
+    Vec3 *size = &mScale;
+    s32 x = mScale.x;
     s32 y = size->y;
     s32 z = size->z;
     switch (mStep) {
@@ -136,9 +136,9 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
                 y = mStateValue;
                 SetState(2);
             }
-            mUnk_70.x = x;
-            mUnk_70.y = y;
-            mUnk_70.z = z;
+            mScale.x = x;
+            mScale.y = y;
+            mScale.z = z;
             break;
     }
 }
@@ -172,8 +172,8 @@ int Pokemon::GetNextGrowSize(int size) {
 void Pokemon::UpdateShrinkBack() {
     if (mGrown) {
         if (mState != 33) {
-            Vec3 *size = &mUnk_70;
-            s32 x = mUnk_70.x;
+            Vec3 *size = &mScale;
+            s32 x = mScale.x;
             s32 y = size->y;
             s32 z = size->z;
             if (x > 0x10000) {
@@ -190,9 +190,9 @@ void Pokemon::UpdateShrinkBack() {
                 if (x <= 0x10000) {
                     ResetGrowth();
                 } else {
-                    mUnk_70.x = x;
-                    mUnk_70.y = y;
-                    mUnk_70.z = z;
+                    mScale.x = x;
+                    mScale.y = y;
+                    mScale.z = z;
                 }
             } else {
                 ResetGrowth();
@@ -240,7 +240,7 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
             break;
         }
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 if ((s32) mNoActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
@@ -314,7 +314,7 @@ void Pokemon::UpdateState37(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 if ((s32) mNoActionTimer < 60) {
                     mNoActionTimer = 60;
                 }
@@ -339,7 +339,7 @@ void Pokemon::UpdateState39(Vec3 *velocity) {
             break;
         }
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 SetState(2);
             }
             break;
@@ -358,7 +358,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 SetAnimation(3);
                 mStep = 2;
             }
@@ -410,7 +410,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
             break;
         }
         case 4:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 int noActionTime = GetNoActionTime();
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
@@ -432,7 +432,7 @@ void Pokemon::UpdateState40(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 Unk0203071cA enabled = Unk0203071cA_0;
                 if (enabled) {
                     if (mUnk_672 != 0) {
@@ -461,7 +461,7 @@ void Pokemon::UpdateState41(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 u16 yakumonoId = mRecord->mUnk_14;
                 if (yakumonoId != 0) {
                     SpawnYakumonoFromCharacter(this, yakumonoId, vfunc_08());
@@ -475,7 +475,7 @@ void Pokemon::UpdateState41(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateState42(Vec3 *velocity) {
-    if (IsAnimEnding(&mAnim, mUnk_30)) {
+    if (IsAnimEnding(&mAnim, mData)) {
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }

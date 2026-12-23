@@ -10,68 +10,70 @@
 #pragma thumb on
 
 s32 Control::func_v5() {
-    return 1;
+    return TRUE;
 }
 
 s32 Character::func_02005668() {
-    if (mUnk_464 != 0) {
+    if (mUnk_464 != NULL) {
         return mUnk_464->func_v5();
     }
     return 1;
 }
 
-void func_02005598(Unk02003260A *a, s32 b) {
-    s32 c = a->mUnk_3dc;
-    s32 d = a->mUnk_3cc;
-    s32 e = b - d;
-    if (e > 0x3244) {
-        e -= FX_DivS32(e + 0x3244, 0x6488) * 0x6488;
-    } else if (e < -0x3244) {
-        e += FX_DivS32((e < 0 ? -e : e) + 0x3244, 0x6488) * 0x6488;
+void TurnCharacterTowardHeading(Unk02003260A *character, s32 targetHeading) {
+    s32 turnStep = character->mUnk_3dc;
+    s32 heading = character->mUnk_3cc;
+    s32 difference = targetHeading - heading;
+    if (difference > 0x3244) {
+        difference -= FX_DivS32(difference + 0x3244, 0x6488) * 0x6488;
+    } else if (difference < -0x3244) {
+        difference += FX_DivS32((difference < 0 ? -difference : difference) + 0x3244, 0x6488) * 0x6488;
     }
-    if ((e < 0 ? -e : e) < c) {
-        d = b;
-    } else if ((e < 0 ? -e : e) == 0x3244) {
-        d += c;
-    } else if (e > 0) {
-        d += c;
-    } else if (e < 0) {
-        d -= c;
+    if ((difference < 0 ? -difference : difference) < turnStep) {
+        heading = targetHeading;
+    } else if ((difference < 0 ? -difference : difference) == 0x3244) {
+        heading += turnStep;
+    } else if (difference > 0) {
+        heading += turnStep;
+    } else if (difference < 0) {
+        heading -= turnStep;
     }
-    if (d > 0x3244) {
-        d -= FX_DivS32(d + 0x3244, 0x6488) * 0x6488;
-    } else if (d < -0x3244) {
-        d += FX_DivS32((d < 0 ? -d : d) + 0x3244, 0x6488) * 0x6488;
+    if (heading > 0x3244) {
+        heading -= FX_DivS32(heading + 0x3244, 0x6488) * 0x6488;
+    } else if (heading < -0x3244) {
+        heading += FX_DivS32((heading < 0 ? -heading : heading) + 0x3244, 0x6488) * 0x6488;
     }
-    a->mUnk_3cc = d;
+    character->mUnk_3cc = heading;
 }
 
-void func_02005530(Unk02003260A *a, s32 b) {
-    if (b) {
-        if ((a->mUnk_418 & 0x1000) == 0) {
-            a->mUnk_418 |= 0x1000;
-            func_02003d04(a, func_02005214(a->mUnk_3f4, a->mUnk_3cc, a->mUnk_404), 0);
+void SetCharacterTurnEnabled(Unk02003260A *character, s32 enabled) {
+    if (enabled) {
+        if ((character->mUnk_418 & 0x1000) == 0) {
+            character->mUnk_418 |= 0x1000;
+            func_02003d04(character,
+                          GetDirectionAnimIndex(character->mUnk_3f4, character->mUnk_3cc, character->mUnk_404), 0);
         }
     } else {
-        if ((a->mUnk_418 & 0x1000) != 0) {
-            a->mUnk_418 &= ~0x1000;
+        if ((character->mUnk_418 & 0x1000) != 0) {
+            character->mUnk_418 &= ~0x1000;
         }
     }
 }
 
-s32 func_020054e0(CachedDataFileRef *a, const void *b, const Unk020054e0B *c, s32 d, Unk02007048B **e) {
-    s32 i;
-    if (a != 0) {
-        ReleaseDataFileRef(a);
-        if (a != 0) {
-            a = LoadDataFileRef(a, b);
+BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const void *fileName, const Unk020054e0B *entryNames, s32 count,
+                        ObjDescEntry **entries) {
+    s32 entryIndex;
+    if (fileRef != NULL) {
+        ReleaseDataFileRef(fileRef);
+        if (fileRef != NULL) {
+            fileRef = LoadDataFileRef(fileRef, fileName);
         }
-        if (a != 0) {
-            for (i = 0; i < d; i++) {
-                e[i] = (Unk02007048B *) FindDataFileRefEntry(a, c[i].mUnk_04);
+        if (fileRef != NULL) {
+            for (entryIndex = 0; entryIndex < count; entryIndex++) {
+                entries[entryIndex] = (ObjDescEntry *) FindDataFileRefEntry(fileRef, entryNames[entryIndex].mName);
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

@@ -1115,8 +1115,8 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
             x = x * x * x / 0x493e0 / 50;
             y = y * y * y / 0x493e0 / 50;
             if (x != y) {
-                mUnk_20.func_v8(0x7f);
-                mUnk_20.func_v2(0x50);
+                mUnk_20.SetVolume(0x7f);
+                mUnk_20.Play(0x50);
             }
         }
         if (r6 % 0xc6c < 0x12c && mUnk_08 % 0xc6c >= 0x12c) {

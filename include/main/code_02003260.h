@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02007048B;
+struct ObjDescEntry;
 #include "main/code_02003260G.h"
 #include "main/code_020027b8.h"
 #include "fixed_vector_math_4.h"
@@ -28,7 +28,7 @@ class Map;
 class UnkStruct_02007bc4;
 struct MapSpawnMgr;
 struct Billboard;
-struct Unk02007048B;
+struct ObjDescEntry;
 struct Unk020f18b4B;
 class Control;
 struct CachedDataFileRef;
@@ -393,7 +393,7 @@ struct Unk02003260A {
     /* 0x030 */ s32 mUnk_30;
     /* 0x034 */ u8 mUnk_34;
     /* 0x035 */ u8 mUnk_35[0x3];
-    /* 0x038 */ Unk02007048B *mUnk_38;
+    /* 0x038 */ ObjDescEntry *mUnk_38;
     /* 0x03c */ u8 mUnk_3c[0x8];
     /* 0x044 */ Unk02007558 mUnk_44;
     /* 0x058 */ u8 mUnk_58[0xc];
@@ -546,7 +546,7 @@ struct Unk02003260A {
     /* 0x565 */ u8 mUnk_565;
     /* 0x566 */ u8 mUnk_566;
     /* 0x567 */ u8 mUnk_567[0xd];
-    /* 0x574 */ Unk02007048B *mUnk_574[31];
+    /* 0x574 */ ObjDescEntry *mUnk_574[31];
     /* 0x5f0 */ s32 mUnk_5f0;
     /* 0x5f4 */ u16 mUnk_5f4;
     /* 0x5f6 */ u16 mUnk_5f6;
@@ -640,7 +640,7 @@ struct Unk02003260A {
     /* 0x75d */ u8 mUnk_75d[0x3];
     /* 0x760 */ CachedDataFileRef *mUnk_760;
     /* 0x764 */ u8 mUnk_764[0x8];
-    /* 0x76c */ Unk02007048B *mUnk_76c[31];
+    /* 0x76c */ ObjDescEntry *mUnk_76c[31];
     /* 0x7e8 */ Unk0206a318C mUnk_7e8;
     /* 0x7f0 */ s32 mUnk_7f0;
     /* 0x7f4 */ s32 mUnk_7f4;

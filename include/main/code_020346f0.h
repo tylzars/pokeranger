@@ -284,17 +284,17 @@ public:
     virtual void func_02002428();
     virtual void func_0200242c();
     virtual void func_v63(s32 a, s32 b);
-    virtual s32 func_v70(s32 a, s32 b);
+    virtual s32 TryTouch(s32 a, s32 b);
     virtual void func_020024b0();
     virtual s32 func_020024b4(s32 a);
     virtual s32 func_02003e88(s32 a);
-    virtual Unk02007048B **func_020023fc();
+    virtual ObjDescEntry **func_020023fc();
     virtual void func_02002494(s32 a);
     virtual s32 func_020024a0();
     virtual void func_0200465c();
     virtual s32 vfunc_3();
     virtual s32 vfunc_7();
-    virtual void vfunc_14();
+    virtual void UpdateTouchArea();
 
     /* 48c */ PokemonList *mList;
     /* 490 */ Pokemon *mNext;
@@ -689,7 +689,7 @@ public:
     int GetNearDistance();
     void GetStoredOrPlayerDirection(Vec3 *b, s32 *c);
     int func_020043d8();
-    Unk02007048B *func_02005400(const char *b);
+    ObjDescEntry *func_02005400(const char *b);
     void UpdateAimedEffectState(Vec3 *b);
     void UpdateSpawnFlanksState(Vec3 *b);
     void UpdateStartEffectSeriesState(Vec3 *b);

@@ -44,7 +44,7 @@ public:
         static void operator delete(void *a) {
             ::operator delete(a);
         }
-        SubEffect(Unk02007048B *a);
+        SubEffect(ObjDescEntry *a);
         virtual ~SubEffect() {}
     };
 
@@ -64,7 +64,7 @@ public:
     /* 2cc */ s8 mUnk_2cc;
     /* 2cd */ u8 mUnk_2cd;
     /* 2ce */ u8 pad_2ce[0x2];
-    /* 2d0 */ Unk02007048B *mUnk_2d0[4];
+    /* 2d0 */ ObjDescEntry *mUnk_2d0[4];
 };
 
 void func_ov005_020fd03c(NameselectPlayerS::SubEffect *a);
@@ -82,7 +82,7 @@ public:
         static void operator delete(void *a) {
             ::operator delete(a);
         }
-        NameselectCursor(Unk02007048B *b);
+        NameselectCursor(ObjDescEntry *b);
         virtual ~NameselectCursor();
         void func_ov005_020fc8f0(s8 a, s32 b, s32 c, s32 d, s8 e);
         void func_ov005_020fc968();

@@ -13,7 +13,7 @@
 #include "main/code_020452a0.h"
 
 struct Billboard;
-struct Unk02007048B;
+struct ObjDescEntry;
 class Map;
 struct SegmentChain;
 struct Unk0204fc00B;
@@ -216,19 +216,19 @@ struct Yakumono : public Character {
     virtual Vec3 func_02002398();
     virtual void func_020023b8();
     virtual void func_020023f4(s32 a);
-    virtual Unk02007048B **func_020023fc();
+    virtual ObjDescEntry **func_020023fc();
     virtual s32 func_02003d78();
     virtual s32 func_0200240c();
     virtual void func_02002430();
     virtual void func_020045d4();
     virtual void func_0200455c();
     virtual void Draw();
-    virtual s32 func_v70(s32 a, s32 b);
+    virtual s32 TryTouch(s32 a, s32 b);
     virtual Vec3 func_02002434();
     virtual void func_v2(CollCommon *a);
     virtual void func_020024ac(HitArea *a);
     virtual Vec3 func_02002504(s32 a);
-    virtual void vfunc_14();
+    virtual void UpdateTouchArea();
 
     /* 480 */ Yakumono **mListHead;
     /* 484 */ Yakumono *mPrev;
@@ -267,7 +267,7 @@ struct Yakumono : public Character {
     /* 5d4 */ YakumonoReactionSpawn mUnk_5d4[4];
     /* 644 */ Unk0204fc00B *mCellOverrides;
     /* 648 */ MapCellAttr mCellAttr;
-    /* 650 */ Unk02007048B *mObjDescs[19];
+    /* 650 */ ObjDescEntry *mObjDescs[19];
     /* 69c */ s32 mUnk_69c;
-    /* 6a0 */ Unk02007048B *mAbilityObjDescs[19];
+    /* 6a0 */ ObjDescEntry *mAbilityObjDescs[19];
 };

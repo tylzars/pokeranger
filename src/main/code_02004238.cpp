@@ -9,11 +9,11 @@
 
 #pragma thumb on
 
-void func_02004388(Character *a) {
-    if (a->func_020043f4(a->vfunc_08(), a->mUnk_3ec) != 0) {
-        a->mCharacterFlags &= 0xfdffffff;
+void UpdateCharacterInView(Character *character) {
+    if (character->func_020043f4(character->vfunc_08(), character->mUnk_3ec) != 0) {
+        character->mCharacterFlags &= 0xfdffffff;
     } else {
-        a->mCharacterFlags |= 0x2000000;
+        character->mCharacterFlags |= 0x2000000;
     }
 }
 
@@ -22,10 +22,10 @@ void Character::Draw() {
     Vec3 *p;
     Billboard::Draw();
     if ((mCharacterFlags & 0x3e0) != 0) {
-        s32 r = func_0200446c(this);
+        s32 r = GetCharacterOutlinePalette(this);
         if (r != 0) {
-            mUnk_48 = r;
-            p = &mUnk_4c;
+            mPaletteOverride = r;
+            p = &mBillboardPos;
             Vec3 v = *p;
             Vec3 w = v;
             h = GetBillboardColor(&(Billboard &) *this);
@@ -53,16 +53,16 @@ void Character::Draw() {
             SetBillboardPosition(&(Billboard &) *this, &w);
             Billboard::Draw();
             SetBillboardColor(&(Billboard &) *this, h);
-            mUnk_48 = 0;
+            mPaletteOverride = 0;
             SetBillboardPosition(&(Billboard &) *this, &v);
         }
     }
 }
 
-void func_02004238(Character *a) {
-    if ((a->mCharacterFlags & 0xe000) != 0) {
-        a->TPTarget::mUnk_0c &= ~2;
+void RefreshCharacterTouchable(Character *character) {
+    if ((character->mCharacterFlags & 0xe000) != 0) {
+        character->TPTarget::mTouchFlags &= ~2;
     } else {
-        a->TPTarget::mUnk_0c |= 2;
+        character->TPTarget::mTouchFlags |= 2;
     }
 }

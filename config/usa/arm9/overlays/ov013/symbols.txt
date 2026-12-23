@@ -105,7 +105,7 @@ _ZN14CommuSetString11CommuCursor19func_ov013_021049b0Ev kind:function(thumb,size
 _ZN14CommuSetString11CommuCursor19func_ov013_021049ecEi kind:function(thumb,size=0x80) addr:0x021049ec
 _ZN14CommuSetString11CommuCursorD0Ev kind:function(thumb,size=0x34) addr:0x02104a6c
 _ZN14CommuSetString11CommuCursorD1Ev kind:function(thumb,size=0x30) addr:0x02104aa0
-_ZN14CommuSetString11CommuCursorC1EP12Unk02007048B kind:function(thumb,size=0x94) addr:0x02104ad0
+_ZN14CommuSetString11CommuCursorC1EP12ObjDescEntry kind:function(thumb,size=0x94) addr:0x02104ad0
 _ZN18UnkStruct_021048b019func_ov013_02104b64Ev kind:function(thumb,size=0xc) addr:0x02104b64
 _ZN18UnkStruct_021048b019func_ov013_02104b70EPtii kind:function(thumb,size=0x288) addr:0x02104b70
 _ZN18UnkStruct_021048b019func_ov013_02104df8Ev kind:function(thumb,size=0x14) addr:0x02104df8
@@ -136,7 +136,7 @@ _ZN12CommuEggCtrl8CommuEgg19func_ov013_021059fcEii kind:function(thumb,size=0x28
 _ZN12CommuEggCtrl8CommuEgg19func_ov013_02105a24Eiii kind:function(thumb,size=0x44) addr:0x02105a24
 _ZN12CommuEggCtrl8CommuEgg19func_ov013_02105a68Eii kind:function(thumb,size=0x20) addr:0x02105a68
 _ZN12CommuEggCtrl8CommuEgg19func_ov013_02105a88Ei kind:function(thumb,size=0x24) addr:0x02105a88
-_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105aacEP12Unk02007048B kind:function(thumb,size=0x30) addr:0x02105aac
+_ZN12CommuEggCtrl8CommuEgg19func_ov013_02105aacEP12ObjDescEntry kind:function(thumb,size=0x30) addr:0x02105aac
 _ZN12CommuEggCtrl8CommuEgg19func_ov013_02105adcEv kind:function(thumb,size=0x40) addr:0x02105adc
 _ZN12CommuEggCtrl8CommuEgg19func_ov013_02105b1cEv kind:function(thumb,size=0x164) addr:0x02105b1c
 _ZN12CommuEggCtrl8CommuEggC1Eh kind:function(thumb,size=0x108) addr:0x02105c80

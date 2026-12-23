@@ -74,7 +74,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             mStep = 10;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) == 0) {
+            if (IsAnimEnding(&mAnim, mData) == 0) {
                 break;
             }
             switch (GetAnimation()) {
@@ -126,7 +126,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 mStep = 11;
             }
         case 11:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 switch (GetAnimation()) {
                     case 3:
                         mUnk_61e = mUnk_61e - 1;

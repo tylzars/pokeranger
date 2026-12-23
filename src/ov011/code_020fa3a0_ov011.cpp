@@ -231,15 +231,15 @@ FactoryBase *ModeTravel::func_v118() {
     }
     if (mElapsedFrames == TRAVEL_SPARK_FRAME) {
         data_020f18c8->mUnk_08.func_0201e54c(41);
-        mFgmHandle.func_v2(108);
+        mFgmHandle.Play(108);
     }
     if (mElapsedFrames > TRAVEL_PLAYER_FRAME && mElapsedFrames < TRAVEL_SPARK_RETURN_FRAME) {
         if (mElapsedFrames % 49 == 20) {
-            mFgmHandle.func_v2(78);
+            mFgmHandle.Play(78);
         }
     }
     if (mElapsedFrames == TRAVEL_SPARK_RETURN_FRAME) {
-        mFgmHandle.func_v2(79);
+        mFgmHandle.Play(79);
     }
     mElapsedFrames++;
     if (mElapsedFrames >= TRAVEL_END_FRAME) {

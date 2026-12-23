@@ -8,11 +8,11 @@
 #pragma thumb off
 
 void StartLinePressOrEmptyLoopFgm(CaptureLine *line) {
-    line->mUnk_0178[1].func_v2(0x2d);
+    line->mUnk_0178[1].Play(0x2d);
 }
 
 void StartLineReleaseFgm(CaptureLine *line) {
-    line->mUnk_0178[1].func_v2(3);
+    line->mUnk_0178[1].Play(3);
 }
 
 void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
@@ -22,27 +22,27 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     switch (line->mUnk_e1f8) {
         case 16:
             if (line->mUnk_0178[0].IsNotPlayingNumber(0x62) != 0) {
-                line->mUnk_0178[0].func_v4(10);
-                line->mUnk_0178[0].func_v2(0x62);
+                line->mUnk_0178[0].Stop(10);
+                line->mUnk_0178[0].Play(0x62);
             }
             break;
 
         case 1:
             if (line->mUnk_0178[0].IsNotPlayingNumber(0x6d) != 0) {
-                line->mUnk_0178[0].func_v4(10);
-                line->mUnk_0178[0].func_v2(0x6d);
+                line->mUnk_0178[0].Stop(10);
+                line->mUnk_0178[0].Play(0x6d);
             }
             break;
 
         default:
             if (line->mUnk_0178[0].IsNotPlayingNumber(1) != 0) {
-                line->mUnk_0178[0].func_v4(10);
-                line->mUnk_0178[0].func_v2(1);
+                line->mUnk_0178[0].Stop(10);
+                line->mUnk_0178[0].Play(1);
             }
             break;
     }
 
-    line->mUnk_0178[0].func_v10(penX - 0x80);
+    line->mUnk_0178[0].SetPan(penX - 0x80);
     travelX = line->mUnk_4c88 - penX;
     if (travelX < 0) {
         travelX = -travelX;
@@ -61,7 +61,7 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     if (line->mUnk_4c90 > 0x3ff) {
         line->mUnk_4c90 = 0x3ff;
     }
-    line->mUnk_0178[0].func_v9(line->mUnk_4c90);
+    line->mUnk_0178[0].SetPitch(line->mUnk_4c90);
     if (line->mUnk_4c90 > 0) {
         line->mUnk_4c90 -= 15;
         if (line->mUnk_4c90 < 0) {
@@ -71,15 +71,15 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
 }
 
 void StopLineDrawFgm(CaptureLine *line) {
-    line->mUnk_0178[0].func_v4(1);
-    line->mUnk_0178[0].func_v4(0x6d);
-    line->mUnk_0178[0].func_v4(0x62);
-    line->mUnk_0178[0].func_v4(10);
+    line->mUnk_0178[0].Stop(1);
+    line->mUnk_0178[0].Stop(0x6d);
+    line->mUnk_0178[0].Stop(0x62);
+    line->mUnk_0178[0].Stop(10);
 }
 
 // Fades out line sound handle 2.
 void StopLineFgmHandle2(CaptureLine *line) {
-    line->mUnk_0178[2].func_v4(10);
+    line->mUnk_0178[2].Stop(10);
 }
 
 void StartLineBreakFgm(CaptureLine *line) {
@@ -88,15 +88,15 @@ void StartLineBreakFgm(CaptureLine *line) {
     if (line->mUnk_4c94 > 0) {
         if (data_020f4724->mUnk_204 > 0) {
             if (line->mUnk_4c94 <= 6) {
-                line->mUnk_0178[3].func_v2(0x3d);
+                line->mUnk_0178[3].Play(0x3d);
             } else {
-                line->mUnk_0178[3].func_v2(0x60);
+                line->mUnk_0178[3].Play(0x60);
             }
         } else {
             HSN::FgmHandle handle;
-            handle.HSN::FgmHandle::func_v2(0x3e);
+            handle.HSN::FgmHandle::Play(0x3e);
         }
     } else {
-        line->mUnk_0178[1].func_v2(0x58);
+        line->mUnk_0178[1].Play(0x58);
     }
 }

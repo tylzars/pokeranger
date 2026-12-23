@@ -6,15 +6,15 @@
 
 #pragma thumb off
 
-inline Billboard::Billboard(Unk02007048B *data) {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+inline Billboard::Billboard(ObjDescEntry *data) {
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
     SetBillboardDataAndRestart(this, data);
 }
 
-Billboard *CreateBillboard(BillboardPool *pool, Unk02007048B *data) {
+Billboard *CreateBillboard(BillboardPool *pool, ObjDescEntry *data) {
     Billboard *billboard = AllocBillboard(pool);
     if (billboard != NULL) {
         new (billboard) Billboard(data);

@@ -10,10 +10,10 @@
 #pragma thumb on
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = NULL;
-    mUnk_14 = NULL;
-    mUnk_18 = NULL;
-    mUnk_1c = 0x7f;
+    mList = NULL;
+    mPrevHandle = NULL;
+    mNextHandle = NULL;
+    mVolume = 0x7f;
 }
 
 void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {

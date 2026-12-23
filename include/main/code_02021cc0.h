@@ -157,7 +157,7 @@ public:
     virtual ~Anchor() {}
     void func_02027860_inline(s32 a);
 
-    /* 0x2b8 */ Unk02007048B *mUnk_2b8;
+    /* 0x2b8 */ ObjDescEntry *mUnk_2b8;
 };
 
 class LineFlash : public EffectBase {
@@ -166,8 +166,8 @@ public:
     virtual ~LineFlash() {}
     void func_020273bc_inline(s32 a);
 
-    /* 0x2b8 */ Unk02007048B *mUnk_2b8;
-    /* 0x2bc */ Unk02007048B *mUnk_2bc;
+    /* 0x2b8 */ ObjDescEntry *mUnk_2b8;
+    /* 0x2bc */ ObjDescEntry *mUnk_2bc;
 };
 
 struct Unk02022808O : Vec3 {
@@ -189,7 +189,7 @@ struct CaptureLine {
 
     /* 0x0004 */ HSN::CameraStd mUnk_0004;
     /* 0x0048 */ void *mUnk_48;
-    /* 0x004c */ Unk02007048B *mUnk_004c[18];
+    /* 0x004c */ ObjDescEntry *mUnk_004c[18];
     /* 0x0094 */ Unk020b63a0C mUnk_0094[19];
     /* 0x0178 */ MapFgmHandle mUnk_0178[4];
     /* 0x01f8 */ UnkStruct_0206facc mUnk_01f8;

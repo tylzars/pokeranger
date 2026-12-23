@@ -4,22 +4,22 @@
 #pragma thumb off
 
 void LinkTPTarget(TPTargetMgr *list, TPTarget *node) {
-    node->mUnk_04 = list->mHead;
-    if (node->mUnk_04 != NULL) {
-        node->mUnk_04->mUnk_08 = node;
+    node->mNextTPTarget = list->mHead;
+    if (node->mNextTPTarget != NULL) {
+        node->mNextTPTarget->mPrevTPTarget = node;
     }
-    node->mUnk_08 = NULL;
+    node->mPrevTPTarget = NULL;
     list->mHead = node;
 }
 
 void UnlinkTPTarget(TPTargetMgr *list, TPTarget *node) {
-    if (node->mUnk_04 != NULL) {
-        node->mUnk_04->mUnk_08 = node->mUnk_08;
+    if (node->mNextTPTarget != NULL) {
+        node->mNextTPTarget->mPrevTPTarget = node->mPrevTPTarget;
     }
-    if (node->mUnk_08 != NULL) {
-        node->mUnk_08->mUnk_04 = node->mUnk_04;
+    if (node->mPrevTPTarget != NULL) {
+        node->mPrevTPTarget->mNextTPTarget = node->mNextTPTarget;
     }
     if (list->mHead == node) {
-        list->mHead = node->mUnk_04;
+        list->mHead = node->mNextTPTarget;
     }
 }

@@ -56,7 +56,7 @@ void UnkStruct_02007bc4::func_0200cedc() {
     s32 x;
     s32 y;
     if (mUnk_750 == 4) {
-        func_02005530(this, FALSE);
+        SetCharacterTurnEnabled(this, FALSE);
     }
     if (mUnk_48c == 1) {
         s32 memberIndex = vfunc_18c();

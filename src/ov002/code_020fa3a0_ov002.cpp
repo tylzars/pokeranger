@@ -1845,13 +1845,13 @@ s32 ModeField::func_ov002_0210955c(s32 playerIndex, Unk02108820B *touched) {
                 if (player->func_ov002_020fc6e4(touchedCharacter) != 0) {
                     touchedCharacter->vfunc_54();
                     player->func_ov002_020fc738(touchedCharacter);
-                    player->mUnk_468.func_v2(9);
+                    player->mUnk_468.Play(9);
                 }
             } else if (player->func_ov002_020fd920() != 0) {
                 if (player->func_ov002_0210004c() == touchedCharacter->vfunc_44()) {
                     func_02002e6c(gCharacterMgr, touchedCharacter);
                     player->func_ov002_020fc784(touchedCharacter);
-                    player->mUnk_468.func_v2(0x22);
+                    player->mUnk_468.Play(0x22);
                 }
             }
         } else {
@@ -1901,7 +1901,7 @@ s32 ModeField::StartTouchState16(s32 playerIndex, Unk02108820B *touched) {
             }
         } else {
             if (touchedCharacter->vfunc_40(playerIndex) != 0) {
-                player->mUnk_468.func_v2(0x22);
+                player->mUnk_468.Play(0x22);
             } else {
                 touchedCharacter = 0;
             }
@@ -1940,7 +1940,7 @@ s32 ModeField::StartTouchState71(s32 playerIndex, Unk02108820B *touched) {
             }
         } else {
             if (touchedCharacter->vfunc_40(playerIndex) != 0) {
-                player->mUnk_468.func_v2(0x22);
+                player->mUnk_468.Play(0x22);
             } else {
                 touchedCharacter = 0;
             }
@@ -1970,10 +1970,10 @@ s32 ModeField::StartTouchState9(s32 playerIndex, Unk02108820B *touched) {
         if (touchedCharacter != 0) {
             v = player->mUnk_5dc->vfunc_21((Pokemon *) touchedCharacter);
             if (v == 3 || v == 4) {
-                player->mUnk_468.func_v2(0x22);
+                player->mUnk_468.Play(0x22);
                 result = 1;
             } else if (v == 5) {
-                player->mUnk_468.func_v2(9);
+                player->mUnk_468.Play(9);
                 result = 1;
             }
         }
@@ -3506,10 +3506,10 @@ void ModeField::UpdateHpGaugeSlide() {
 }
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 127;
+    mList = 0;
+    mPrevHandle = 0;
+    mNextHandle = 0;
+    mVolume = 127;
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
@@ -3761,7 +3761,7 @@ void Unk020fb90c::func_ov002_02106240() {
                 mUnk_640 = 0;
             } else {
                 func_02070838(data_020f4724);
-                mUnk_24[mUnk_63c % 4].func_v2(0x3a);
+                mUnk_24[mUnk_63c % 4].Play(0x3a);
                 mUnk_63c = mUnk_63c - 1;
                 if (mUnk_63c == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
                     if (mUnk_642 != 0) {
@@ -3786,7 +3786,7 @@ void Unk020fb90c::func_ov002_02106240() {
                     mUnk_640 = 0;
                 } else {
                     func_02070838(data_020f4724);
-                    mUnk_24[mUnk_63c % 4].func_v2(0x3a);
+                    mUnk_24[mUnk_63c % 4].Play(0x3a);
                     mUnk_63c = mUnk_63c - 1;
                     if (mUnk_63c == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
                         if (mUnk_642 != 0) {
@@ -9885,7 +9885,7 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
         gShadowMgr->mUnk_00 = 1;
         for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
             if (e != 0 || p->vfunc_08() == 2) {
-                func_0200411c((Character *) p, 1);
+                SetCharacterHidden((Character *) p, 1);
             }
         }
         for (q = (Unk02003260A *) mUnk_1c->vfunc_10()->mFirst; q != 0; q = (Unk02003260A *) q->mUnk_490) {
@@ -9897,25 +9897,25 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
         }
         for (p = (Unk02003260A *) mUnk_1c->mUnk_19a0.mUnk_0000; p != 0; p = p->mUnk_488) {
             if (p != c) {
-                func_0200411c((Character *) p, 1);
+                SetCharacterHidden((Character *) p, 1);
             }
         }
         for (p = mUnk_1c->mUnk_19a4.mUnk_0000; p != 0; p = p->mUnk_484) {
-            func_0200411c((Character *) p, 1);
+            SetCharacterHidden((Character *) p, 1);
         }
     } else {
         gShadowMgr->mUnk_00 = 0;
         for (p = (Unk02003260A *) mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
-            func_0200411c((Character *) p, 0);
+            SetCharacterHidden((Character *) p, 0);
         }
         for (q = (Unk02003260A *) mUnk_1c->vfunc_10()->mFirst; q != 0; q = (Unk02003260A *) q->mUnk_490) {
             q->mUnk_8c &= ~0x200;
         }
         for (p = (Unk02003260A *) mUnk_1c->mUnk_19a0.mUnk_0000; p != 0; p = p->mUnk_488) {
-            func_0200411c((Character *) p, 0);
+            SetCharacterHidden((Character *) p, 0);
         }
         for (p = mUnk_1c->mUnk_19a4.mUnk_0000; p != 0; p = p->mUnk_484) {
-            func_0200411c((Character *) p, 0);
+            SetCharacterHidden((Character *) p, 0);
         }
     }
 }
@@ -10063,7 +10063,7 @@ s32 Unk020fb90c::func_ov002_020fbca0() {
         playerCharacter = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (playerCharacter != 0) {
             if (playerCharacter->mUnk_464 == 0 && playerCharacter->mUnk_474 == 0 && playerCharacter->mUnk_468 == 0) {
-                if (func_02005208(playerCharacter) == 0 && func_020051fc(playerCharacter) == 0) {
+                if (GetCharacterMoveX(playerCharacter) == 0 && GetCharacterMoveY(playerCharacter) == 0) {
                     if (mUnk_190 != 0) {
                         mUnk_190--;
                     } else {
@@ -10363,7 +10363,7 @@ void CharacterJump::Update() {
         return;
     }
     if (mJumpIndex == 0 && mJumpFrames == 1) {
-        mUnk_30.func_v2(47);
+        mUnk_30.Play(47);
     }
     v0.z = 0;
     v0.y = 0;
@@ -10612,24 +10612,24 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
     LoadDataFileData(&h, r4, n);
     r6 = FindDataFileEntry(&h, "enc_charObjDesc");
     r4 = FindDataFileEntry(&h, "enc_bgObjDesc");
-    mBgBillboard = CreateBillboard(gBillboardPool, (Unk02007048B *) r4);
-    mBgBillboard->mUnk_84 |= 1;
+    mBgBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) r4);
+    mBgBillboard->mDrawFlags |= 1;
     mBgBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
-    mBgBillboard->mUnk_4c.x = 0x1000;
-    mBgBillboard->mUnk_4c.y = -0x1000;
-    mBgBillboard->mUnk_4c.z = 0;
-    mUnk_2c = CreateBillboard(gBillboardPool, (Unk02007048B *) r4);
-    mUnk_2c->mUnk_84 |= 1;
+    mBgBillboard->mBillboardPos.x = 0x1000;
+    mBgBillboard->mBillboardPos.y = -0x1000;
+    mBgBillboard->mBillboardPos.z = 0;
+    mUnk_2c = CreateBillboard(gBillboardPool, (ObjDescEntry *) r4);
+    mUnk_2c->mDrawFlags |= 1;
     mUnk_2c->mAnim.mFlags |= ANIM_FLAG_PAUSED;
-    mUnk_2c->mUnk_4c.x = 0x1000;
-    mUnk_2c->mUnk_4c.y = -0x1000;
-    mUnk_2c->mUnk_4c.z = 0;
-    mCharBillboard = CreateBillboard(gBillboardPool, (Unk02007048B *) r6);
-    mCharBillboard->mUnk_84 |= 1;
+    mUnk_2c->mBillboardPos.x = 0x1000;
+    mUnk_2c->mBillboardPos.y = -0x1000;
+    mUnk_2c->mBillboardPos.z = 0;
+    mCharBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) r6);
+    mCharBillboard->mDrawFlags |= 1;
     mCharBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
-    mCharBillboard->mUnk_4c.x = 0x2600;
-    mCharBillboard->mUnk_4c.y = -0x1400;
-    mCharBillboard->mUnk_4c.z = 0;
+    mCharBillboard->mBillboardPos.x = 0x2600;
+    mCharBillboard->mBillboardPos.y = -0x1400;
+    mCharBillboard->mBillboardPos.z = 0;
     if (func_ov002_020fae10_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -10642,12 +10642,12 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
     r4 = mCaptureonFile;
     ClearDataFile(&k);
     LoadDataFileData(&k, r4, n);
-    mStandBillboard = CreateBillboard(gBillboardPool, (Unk02007048B *) FindDataFileEntry(&k, gStandObjDescName));
-    mStandBillboard->mUnk_84 |= 1;
+    mStandBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) FindDataFileEntry(&k, gStandObjDescName));
+    mStandBillboard->mDrawFlags |= 1;
     mStandBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
-    mStandBillboard->mUnk_4c.x = 0x1800;
-    mStandBillboard->mUnk_4c.y = -0x1000;
-    mStandBillboard->mUnk_4c.z = 0;
+    mStandBillboard->mBillboardPos.x = 0x1800;
+    mStandBillboard->mBillboardPos.y = -0x1000;
+    mStandBillboard->mBillboardPos.z = 0;
     if (func_ov002_020fae10_inline(&g) != 0) {
         FS_CloseFile(&g);
     }
@@ -10714,36 +10714,36 @@ void EncountWipe::Update() {
     if (mWipeFrames >= 110 && mWipeFrames <= 118) {
         s32 c = (mWipeFrames - 110) * 480 + 256;
         Billboard *p;
-        mBgBillboard->mUnk_4c.x = 0x1000;
-        mBgBillboard->mUnk_4c.y = -0x1000;
+        mBgBillboard->mBillboardPos.x = 0x1000;
+        mBgBillboard->mBillboardPos.y = -0x1000;
         p = mBgBillboard;
-        p->mUnk_70.x = 0x1000;
-        p->mUnk_70.y = c;
-        p->mUnk_70.z = 0x1000;
-        mBgBillboard->mUnk_84 &= ~1;
-        mUnk_2c->mUnk_4c.x = 0x1000;
-        mUnk_2c->mUnk_4c.y = -0x1000;
+        p->mScale.x = 0x1000;
+        p->mScale.y = c;
+        p->mScale.z = 0x1000;
+        mBgBillboard->mDrawFlags &= ~1;
+        mUnk_2c->mBillboardPos.x = 0x1000;
+        mUnk_2c->mBillboardPos.y = -0x1000;
         p = mUnk_2c;
-        p->mUnk_70.x = 0x1000;
-        p->mUnk_70.y = -c;
-        p->mUnk_70.z = 0x1000;
-        mUnk_2c->mUnk_84 &= ~1;
+        p->mScale.x = 0x1000;
+        p->mScale.y = -c;
+        p->mScale.z = 0x1000;
+        mUnk_2c->mDrawFlags &= ~1;
     }
     if (mWipeFrames >= 138 && mWipeFrames <= 153) {
-        mCharBillboard->mUnk_4c.x = ((mWipeFrames - 138) * -17 + 304) << 5;
-        mCharBillboard->mUnk_4c.y = -0x1400;
-        mCharBillboard->mUnk_84 &= ~1;
+        mCharBillboard->mBillboardPos.x = ((mWipeFrames - 138) * -17 + 304) << 5;
+        mCharBillboard->mBillboardPos.y = -0x1400;
+        mCharBillboard->mDrawFlags &= ~1;
     } else if (mWipeFrames >= 203 && mWipeFrames <= 218) {
-        mCharBillboard->mUnk_4c.x = ((mWipeFrames - 203) * -17 + 48) << 5;
-        mCharBillboard->mUnk_4c.y = -0x1400;
+        mCharBillboard->mBillboardPos.x = ((mWipeFrames - 203) * -17 + 48) << 5;
+        mCharBillboard->mBillboardPos.y = -0x1400;
     }
     if (mWipeFrames == 218) {
-        mBgBillboard->mUnk_84 |= 1;
-        mUnk_2c->mUnk_84 |= 1;
-        mCharBillboard->mUnk_84 |= 1;
+        mBgBillboard->mDrawFlags |= 1;
+        mUnk_2c->mDrawFlags |= 1;
+        mCharBillboard->mDrawFlags |= 1;
     }
     if (mWipeFrames == 218) {
-        mStandBillboard->mUnk_84 |= 1;
+        mStandBillboard->mDrawFlags |= 1;
     }
     if (mWipeFrames == 118) {
         ShowMessageWithArgs(4, mTextId, mPokemonId, 0, 0, 0);
@@ -10768,7 +10768,7 @@ void EncountWipe::Update() {
         if (mWipeFrames == 155) {
             if (mConfirmPressed != 0) {
                 mCharBillboard->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-                mStandBillboard->mUnk_84 &= ~1;
+                mStandBillboard->mDrawFlags &= ~1;
                 mStandBillboard->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 mWipeFrames = mWipeFrames + 1;
             }
@@ -10785,13 +10785,13 @@ void EncountWipe::Draw() {
     }
     if (mCharBillboard != NULL) {
         AdvanceBillboardAnim(mCharBillboard);
-        if (IsAnimEnding(&mCharBillboard->mAnim, mCharBillboard->mUnk_30)) {
+        if (IsAnimEnding(&mCharBillboard->mAnim, mCharBillboard->mData)) {
             mCharBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
     if (mStandBillboard != NULL) {
         AdvanceBillboardAnim(mStandBillboard);
-        if (IsAnimEnding(&mStandBillboard->mAnim, mStandBillboard->mUnk_30)) {
+        if (IsAnimEnding(&mStandBillboard->mAnim, mStandBillboard->mData)) {
             mStandBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
@@ -10820,10 +10820,10 @@ void EncountWipe::Draw() {
 
 ModeField::TPTargetHpgauge::TPTargetHpgauge() {
     SetTouchListed(this, 1);
-    mUnk_0c |= 2;
-    mUnk_14 = 1;
-    mUnk_0c |= 4;
-    mUnk_10 = 2;
+    mTouchFlags |= 2;
+    mTouchPriority = 1;
+    mTouchFlags |= 4;
+    mTouchShape = 2;
 }
 
 ModeField::TPTargetHpgauge::~TPTargetHpgauge() {}
@@ -10832,7 +10832,7 @@ s32 ModeField::TPTargetHpgauge::func_v4(s32 a, s32 b) {
     return IsPointOnHpGaugeDisk(&data_020f4724->mUnk_0b4, a, b);
 }
 
-s32 ModeField::TPTargetHpgauge::func_v70(s32 a, s32 b) {
+s32 ModeField::TPTargetHpgauge::TryTouch(s32 a, s32 b) {
     if (b == 0) {
         s32 r;
         UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[a]);

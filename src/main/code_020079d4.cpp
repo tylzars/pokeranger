@@ -52,7 +52,7 @@ void DrawMapCharacterShadows(CharacterHandle *list) {
     }
 }
 
-Unk02007048B **Player::func_020023fc() {
+ObjDescEntry **Player::func_020023fc() {
     return mUnk_574;
 }
 

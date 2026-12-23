@@ -3,15 +3,15 @@
 
 #pragma thumb off
 
-void SetBillboardData(Billboard *billboard, Unk02007048B *data) {
-    billboard->mUnk_30 = data;
-    billboard->mUnk_34 = billboard->mUnk_30->mUnk_08->mUnk_00;
-    billboard->mUnk_38 = billboard->mUnk_30->mUnk_04->mUnk_00;
-    billboard->mUnk_84 |= 0x40;
-    billboard->mUnk_84 &= ~0x80;
-    if ((billboard->mUnk_84 & 0x10) == 0) {
-        Unk02007048C *texture = billboard->mUnk_30->mUnk_08;
-        func_020b5fcc(&billboard->mUnk_3c, 3, billboard->mUnk_34->mData, texture->mUnk_04, texture->mUnk_00, 0);
+void SetBillboardData(Billboard *billboard, ObjDescEntry *data) {
+    billboard->mData = data;
+    billboard->mTexturePieces = billboard->mData->mTextures->mPieces;
+    billboard->mCells = billboard->mData->mCells->mPieces;
+    billboard->mDrawFlags |= 0x40;
+    billboard->mDrawFlags &= ~0x80;
+    if ((billboard->mDrawFlags & 0x10) == 0) {
+        TexturePieceSet *texture = billboard->mData->mTextures;
+        func_020b5fcc(&billboard->mTexture, 3, billboard->mTexturePieces->mData, texture->mSize, texture->mPieces, 0);
     }
-    func_020b5f7c(&billboard->mUnk_3c, billboard->mUnk_30->mUnk_0c->mUnk_00, billboard->mUnk_30->mUnk_0c->mUnk_04);
+    func_020b5f7c(&billboard->mTexture, billboard->mData->mPalette->mColors, billboard->mData->mPalette->mSize);
 }

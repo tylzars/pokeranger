@@ -5,7 +5,7 @@
 #pragma thumb on
 
 inline Vec3 *Billboard::vfunc_08() {
-    return &mUnk_4c;
+    return &mBillboardPos;
 }
 
 static Vec3 *GetBillboardVec(Billboard *billboard) {

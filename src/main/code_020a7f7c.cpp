@@ -108,8 +108,8 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     upPos.x += (command->mArg1 + 128) << 9;
                     upPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(&trial->mArrow, &upPos);
-                    trial->mArrow.mUnk_80 = 0;
-                    trial->mArrow.mUnk_84 &= ~1;
+                    trial->mArrow.mAngle = 0;
+                    trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
@@ -119,8 +119,8 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     downPos.x += (command->mArg1 + 128) << 9;
                     downPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(&trial->mArrow, &downPos);
-                    trial->mArrow.mUnk_80 = -0x8000;
-                    trial->mArrow.mUnk_84 &= ~1;
+                    trial->mArrow.mAngle = -0x8000;
+                    trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
@@ -130,8 +130,8 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     rightPos.x += (command->mArg1 + 128) << 9;
                     rightPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(&trial->mArrow, &rightPos);
-                    trial->mArrow.mUnk_80 = 0x4000;
-                    trial->mArrow.mUnk_84 &= ~1;
+                    trial->mArrow.mAngle = 0x4000;
+                    trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
@@ -141,14 +141,14 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     leftPos.x += (command->mArg1 + 128) << 9;
                     leftPos.z += (96 - command->mArg2) << 9;
                     SetBillboardPosition(&trial->mArrow, &leftPos);
-                    trial->mArrow.mUnk_80 = -0x4000;
-                    trial->mArrow.mUnk_84 &= ~1;
+                    trial->mArrow.mAngle = -0x4000;
+                    trial->mArrow.mDrawFlags &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
                     AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 17) {
-                    trial->mArrow.mUnk_84 |= 1;
+                    trial->mArrow.mDrawFlags |= 1;
                 }
                 command++;
                 break;

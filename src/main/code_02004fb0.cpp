@@ -3,8 +3,8 @@
 
 #pragma thumb on
 
-void UnkStruct_02007bc4::func_02004fdc(s32 b) {
-    if (b) {
+void UnkStruct_02007bc4::func_02004fdc(s32 enabled) {
+    if (enabled) {
         if ((mUnk_41c & 0x20) == 0) {
             mUnk_41c |= 0x20;
         }
@@ -13,8 +13,8 @@ void UnkStruct_02007bc4::func_02004fdc(s32 b) {
     }
 }
 
-void UnkStruct_02007bc4::func_02004fb0(s32 b) {
-    if (b) {
+void UnkStruct_02007bc4::func_02004fb0(s32 enabled) {
+    if (enabled) {
         if ((mUnk_41c & 0x80) == 0) {
             mUnk_41c |= 0x80;
         }

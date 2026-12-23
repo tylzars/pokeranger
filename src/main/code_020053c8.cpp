@@ -4,12 +4,12 @@
 
 #pragma thumb on
 
-int func_020053c8(Character *a, int b) {
-    Unk02007048B **p = a->func_020023fc();
-    if (p != 0 && p[b] != 0) {
-        SetBillboardDataAndRestart(OFFSET_PTR(Billboard, a, 8), p[b]);
-        a->mAnimation = b;
-        return 1;
+BOOL SetCharacterObjDesc(Character *character, int descIndex) {
+    ObjDescEntry **descs = character->func_020023fc();
+    if (descs != NULL && descs[descIndex] != NULL) {
+        SetBillboardDataAndRestart(OFFSET_PTR(Billboard, character, 8), descs[descIndex]);
+        character->mAnimation = descIndex;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

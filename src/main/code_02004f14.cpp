@@ -9,14 +9,14 @@ struct Unk02004f14A {
     ~Unk02004f14A() {}
 };
 
-void func_02004f14(Unk02003260A *a, int b) {
-    Unk02004f14A c;
-    if (b) {
-        if ((*(const u16 *) &a->mUnk_41c & 0x300) <= 0) {
-            a->mUnk_41c |= 0x100;
-            a->mUnk_449 = 0;
+void SetCondition4Effect(Unk02003260A *character, int enabled) {
+    Unk02004f14A unused;
+    if (enabled) {
+        if ((*(const u16 *) &character->mUnk_41c & 0x300) <= 0) {
+            character->mUnk_41c |= 0x100;
+            character->mUnk_449 = 0;
         }
     } else {
-        func_02004f54(a, 0);
+        SetCondition4EffectHold(character, 0);
     }
 }

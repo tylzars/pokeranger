@@ -4,8 +4,9 @@
 #pragma thumb off
 
 TPTarget::TPTarget()
-    : mUnk_04(NULL), mUnk_08(0), mUnk_0c(8), mUnk_10(0), mUnk_14(6), mUnk_18(-1), mUnk_1c(-1), mUnk_20(0) {
-    *(s32 *) &mUnk_24 = 0;
-    mUnk_24 = 0;
-    mUnk_26 = 0;
+    : mNextTPTarget(NULL), mPrevTPTarget(0), mTouchFlags(8), mTouchShape(0), mTouchPriority(6), mScreenX(-1),
+      mScreenY(-1), mTouchDepth(0) {
+    *(s32 *) &mTouchExtentX = 0;
+    mTouchExtentX = 0;
+    mTouchExtentY = 0;
 }

@@ -21,15 +21,15 @@
 #pragma thumb off
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
 inline Billboard::~Billboard() {
-    DestructTextureVram(&mUnk_8c);
-    DestructTextureVram(&mUnk_3c);
+    DestructTextureVram(&mPaletteBlend);
+    DestructTextureVram(&mTexture);
 }
 
 EffectBase::EffectBase(char *b) {
@@ -88,12 +88,12 @@ void LoadEffectBaseFile(EffectBase *effect, char *path) {
     effect->mDataFileRef = newRef;
 }
 
-Unk02007048B *FindEffectBaseEntry(EffectBase *effect, char *name) {
-    return (Unk02007048B *) FindDataFileRefEntry(effect->mDataFileRef, name);
+ObjDescEntry *FindEffectBaseEntry(EffectBase *effect, char *name) {
+    return (ObjDescEntry *) FindDataFileRefEntry(effect->mDataFileRef, name);
 }
 
-Unk02007048B *GetEffectBaseEntry(EffectBase *effect, s32 index) {
-    return (Unk02007048B *) GetDataFileRefEntryByIndex(effect->mDataFileRef, index);
+ObjDescEntry *GetEffectBaseEntry(EffectBase *effect, s32 index) {
+    return (ObjDescEntry *) GetDataFileRefEntryByIndex(effect->mDataFileRef, index);
 }
 
 void AdvanceEffectBase(EffectBase *effect) {

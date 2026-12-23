@@ -4,5 +4,5 @@
 #pragma thumb off
 
 u16 GetBillboardColor(Billboard *billboard) {
-    return billboard->mUnk_88;
+    return billboard->mColor;
 }

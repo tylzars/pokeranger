@@ -562,8 +562,8 @@ Map::~Map() {
     if (mUnk_1a34 != 0) {
         FreeBlock(mUnk_1a34);
     }
-    if (mUnk_1a40.func_v6() != 0) {
-        mUnk_1a40.func_v4(0);
+    if (mUnk_1a40.IsPlaying() != 0) {
+        mUnk_1a40.Stop(0);
     }
     if (mUnk_1a70 != 0) {
         FreeBlock(mUnk_1a70);
@@ -638,9 +638,9 @@ s32 Map::vfunc_2() {
         if (mUnk_1a50.mUnk_00[0].mUnk_00 != 0) {
             mUnk_1a50.mUnk_00[0].mUnk_00 = mUnk_1a50.mUnk_00[0].mUnk_00 - 1;
         } else {
-            mUnk_1a40.func_v4(0);
+            mUnk_1a40.Stop(0);
             if (mUnk_1a50.mUnk_00[0].mUnk_02 != -1) {
-                mUnk_1a40.func_v2(mUnk_1a50.mUnk_00[0].mUnk_02);
+                mUnk_1a40.Play(mUnk_1a50.mUnk_00[0].mUnk_02);
                 for (s32 i = 0; i < 4; i++) {
                     mUnk_1a50.mUnk_00[i].mUnk_00 = mUnk_1a50.mUnk_00[i + 1].mUnk_00;
                     mUnk_1a50.mUnk_00[i].mUnk_02 = mUnk_1a50.mUnk_00[i + 1].mUnk_02;
@@ -1410,8 +1410,8 @@ s32 func_0204f810(Map *a, s32 b) {
 }
 
 void func_0204f760(Map *a, s32 b) {
-    if (a->mUnk_1a40.func_v6() != 0) {
-        a->mUnk_1a40.func_v4(0);
+    if (a->mUnk_1a40.IsPlaying() != 0) {
+        a->mUnk_1a40.Stop(0);
     }
     s32 i = 0;
     while (data_020dd9cc[i].mUnk_00 != 0) {
@@ -1425,8 +1425,8 @@ void func_0204f760(Map *a, s32 b) {
 }
 
 void func_0204f6b0(Map *a, s32 b) {
-    if (a->mUnk_1a40.func_v6() != 0) {
-        a->mUnk_1a40.func_v4(0);
+    if (a->mUnk_1a40.IsPlaying() != 0) {
+        a->mUnk_1a40.Stop(0);
     }
     s32 i = 0;
     while (data_020dd9cc[i].mUnk_00 != 0) {
@@ -2698,7 +2698,7 @@ s32 MapSnatch::vfunc_2() {
                 func_0204cff8(this);
                 mUnk_1a1c = 2;
                 mUnk_1a20 = 10;
-                (&mUnk_1b38)->func_v2(29);
+                (&mUnk_1b38)->Play(29);
                 func_0204d8e0(this);
                 mUnk_1aec = 3;
             } else if (func_020490f4(this) != 0) {
@@ -2745,7 +2745,7 @@ s32 MapSnatch::vfunc_2() {
                 func_0204cff8(this);
                 mUnk_1a1c = 1;
                 mUnk_1a20 = 10;
-                (&mUnk_1b38)->func_v2(31);
+                (&mUnk_1b38)->Play(31);
                 if (mUnk_1cb0 != -1) {
                     if (mUnk_1cbc[mUnk_1cb0].mUnk_00 != 0) {
                         mUnk_1cbc[mUnk_1cb0].mUnk_00->mCharacterFlags &= ~0x200;
@@ -4300,8 +4300,8 @@ MapMgr::MapMgr() : mUnk_56b8(0x5c) {
 }
 
 Billboard::Billboard() {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }

@@ -968,7 +968,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                     }
                     mScrolling = TRUE;
                     if (mScrollBar.mUnk_18 != 0) {
-                        mSoundPlayer.func_v2(37);
+                        mSoundPlayer.Play(37);
                     }
                 } else {
                     mTappedRow = GetTappedRow(touchX, touchY);
@@ -978,12 +978,12 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 func_0208df44(mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT], 0, 0, 1, 0, 0);
                 mEntryIndex = mEntryIds[mScroll + mTappedRow];
                 func_02019124(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mEntryIndex);
-                mSoundPlayer.func_v2(29);
+                mSoundPlayer.Play(29);
                 mStep = DICTIONARY_STEP_PICKED;
             } else {
                 if (IsBackPressed(touchX, touchY) != 0) {
                     func_0208df44(mBackButton, 0, 2, 1, 0, 0);
-                    mSoundPlayer.func_v2(32);
+                    mSoundPlayer.Play(32);
                     mStep = DICTIONARY_STEP_LEAVE;
                 }
             }
@@ -1052,7 +1052,7 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != 0) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
-                mSoundPlayer.func_v2(37);
+                mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
@@ -1096,7 +1096,7 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != 0) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
-                mSoundPlayer.func_v2(37);
+                mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
@@ -1142,7 +1142,7 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != 0) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
-                mSoundPlayer.func_v2(37);
+                mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;

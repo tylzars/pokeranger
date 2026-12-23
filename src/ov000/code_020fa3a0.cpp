@@ -616,13 +616,13 @@ s32 MenuFileSelect::func_v2() {
             }
             if (mSaveResult == 0) {
                 mState = FILE_SELECT_STATE_RESUME_FADE;
-                mUnk_0004.func_v2(33);
+                mUnk_0004.Play(33);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
                 gModeTitle->FadeVolume(0, 0x2d);
             } else {
                 mState = FILE_SELECT_STATE_MENU_OPEN;
-                mUnk_0004.func_v2(33);
+                mUnk_0004.Play(33);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
             }
@@ -692,7 +692,7 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             mState = FILE_SELECT_STATE_LEAVE;
-            mUnk_0004.func_v2(33);
+            mUnk_0004.Play(33);
             switch (mChoice) {
                 case FILE_CHOICE_NEW_GAME:
                     if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU || mMenuKind == FILE_MENU_KIND_SAVE) {
@@ -780,7 +780,7 @@ s32 MenuFileSelect::func_v2() {
             s32 t = func_v9(touchX, touchY);
             switch (t) {
                 case 14:
-                    mUnk_0004.func_v2(36);
+                    mUnk_0004.Play(36);
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
@@ -793,7 +793,7 @@ s32 MenuFileSelect::func_v2() {
                     }
                     break;
                 case 15:
-                    mUnk_0004.func_v2(37);
+                    mUnk_0004.Play(37);
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
@@ -847,7 +847,7 @@ s32 MenuFileSelect::func_v2() {
             s32 t = func_v9(touchX, touchY);
             switch (t) {
                 case 14:
-                    mUnk_0004.func_v2(36);
+                    mUnk_0004.Play(36);
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
@@ -860,7 +860,7 @@ s32 MenuFileSelect::func_v2() {
                     }
                     break;
                 case 15:
-                    mUnk_0004.func_v2(37);
+                    mUnk_0004.Play(37);
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);

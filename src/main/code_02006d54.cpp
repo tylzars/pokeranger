@@ -5,8 +5,8 @@
 #pragma thumb off
 
 inline Billboard::~Billboard() {
-    DestructTextureVram(&mUnk_8c);
-    DestructTextureVram(&mUnk_3c);
+    DestructTextureVram(&mPaletteBlend);
+    DestructTextureVram(&mTexture);
 }
 
 static void DeleteBillboard(Billboard *billboard) {

@@ -13,27 +13,27 @@
 #include "main/code_02003260.h"
 #include "main/code_020075cc.h"
 
-static u32 data_020e4210 = 1;
+static u32 gNextCharacterSerial = 1;
 
 #pragma thumb on
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
 inline CharacterHandleKey::CharacterHandleKey() {
-    mUnk_04 = data_020e4210;
-    data_020e4210++;
-    if (data_020e4210 == 0) {
-        data_020e4210++;
+    mSerial = gNextCharacterSerial;
+    gNextCharacterSerial++;
+    if (gNextCharacterSerial == 0) {
+        gNextCharacterSerial++;
     }
 }
 
 inline TPTargetCharacter::TPTargetCharacter() {
-    mUnk_28 = 0;
+    mTouchOwner = 0;
 }
 
 Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(0x1000) {
@@ -85,9 +85,9 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mBodyOffsetX = mBodyOffsetY = mBodyOffsetZ = 0;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     mUnk_3c0 = mUnk_3c4 = mUnk_3c8 = 0;
-    mUnk_70.x = 0x1000;
-    mUnk_70.y = 0x1000;
-    mUnk_70.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
     mCharacterFlags = 0x1c00;
     ClearPaletteAnim();
 }

@@ -162,24 +162,24 @@ static u8 data_020e8660[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0
 static Unk020ea5ccB data_020e878c[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
 static Unk020ea5ccB data_020e87bc[3] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}};
 static u8 data_020e883c[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1, 0x23, 0xc6, 0x4f, 0xb7, 0x84, 0x80, 0x9c};
-static u8 data_020e88ec[16] = {0x4e, 0x89, 0x38, 0x5c, 0x4e, 0x2f, 0x80, 0x1c, 0xb2, 0x2f, 0xc8, 0x5c, 0xb2, 0x89, 0x80,
-                               0x9c};
+static u8 data_020e88ec[16] = {0x4e, 0x89, 0x38, 0x5c, 0x4e, 0x2f, 0x80, 0x1c,
+                               0xb2, 0x2f, 0xc8, 0x5c, 0xb2, 0x89, 0x80, 0x9c};
 static u32 data_020e895c[4] = {0xd4002f, 0xd40035, 0xd40042, 0xd40043};
 static u32 data_020e896c[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
 static u32 data_020e897c[4] = {0xd4002f, 0xd40065, 0xd40066, 0xd40067};
 static u32 data_020e898c[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
 static Unk020ea5ccB data_020e899c[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
 static u32 data_020e89ac[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
-static u8 data_020e8a50[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99, 0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae,
-                               0x8d, 0x80, 0x9c};
+static u8 data_020e8a50[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99,
+                               0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae, 0x8d, 0x80, 0x9c};
 static u32 data_020e8bcc[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
 static u32 data_020e8bf4[5] = {0xd4002f, 0xd40030, 0xd40033, 0xd40035, 0xd40038};
 static Unk020ea5ccB data_020e8c1c[5] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
 static Unk020ea5ccB data_020e8c30[5] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}};
 static u32 data_020e8e30[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
 static Unk020ea5ccB data_020e8e60[6] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a}};
-static u8 data_020e9074[29] = {0,    4,    0xf, 6,    6,   6,    0,   0xd, 0x13, 7,   1, 2, 3, 9, 0xc, 0x12,
-                               0x11, 0x11, 5,   0x10, 0xa, 0x14, 0xb, 0xb, 0xe,  0xd, 8, 0, 0};
+static u8 data_020e9074[29] = {0,    4,    0xf,  6, 6,    6,   0,    0xd, 0x13, 7,   1,   2, 3, 9, 0xc,
+                               0x12, 0x11, 0x11, 5, 0x10, 0xa, 0x14, 0xb, 0xb,  0xe, 0xd, 8, 0, 0};
 static u32 data_020e9338[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4003d,
                                0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
 static u32 data_020e935c[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
@@ -1664,25 +1664,25 @@ void func_0208dc20(ScrollBarBase *a, s32 b, s32 c) {
                 case 1:
                     if (func_0208dba8(a, 1) != 0) {
                         a->func_v2(d, c);
-                        a->mUnk_04.func_v2(34);
+                        a->mUnk_04.Play(34);
                     }
                     break;
                 case 2:
                     if (func_0208dbd4(a, 1) != 0) {
                         a->func_v2(d, c);
-                        a->mUnk_04.func_v2(34);
+                        a->mUnk_04.Play(34);
                     }
                     break;
                 case 3:
                     if (func_0208dba8(a, a->mUnk_16) != 0) {
                         a->func_v2(d, c);
-                        a->mUnk_04.func_v2(34);
+                        a->mUnk_04.Play(34);
                     }
                     break;
                 case 4:
                     if (func_0208dbd4(a, a->mUnk_16) != 0) {
                         a->func_v2(d, c);
-                        a->mUnk_04.func_v2(34);
+                        a->mUnk_04.Play(34);
                     }
                     break;
             }
@@ -1691,22 +1691,22 @@ void func_0208dc20(ScrollBarBase *a, s32 b, s32 c) {
                 if (a->mUnk_17 == 0) {
                     if (e > a->mUnk_15) {
                         func_0208dbd4(a, 1);
-                        a->mUnk_04.func_v2(37);
+                        a->mUnk_04.Play(37);
                         a->mUnk_17 = 2;
                     } else if (e < a->mUnk_15) {
                         func_0208dba8(a, 1);
-                        a->mUnk_04.func_v2(37);
+                        a->mUnk_04.Play(37);
                         a->mUnk_17 = 1;
                     }
                 } else if (a->mUnk_17 == 2) {
                     if (e > a->mUnk_15) {
                         func_0208dbd4(a, 1);
-                        a->mUnk_04.func_v2(37);
+                        a->mUnk_04.Play(37);
                     }
                 } else if (a->mUnk_17 == 1) {
                     if (e < a->mUnk_15) {
                         func_0208dba8(a, 1);
-                        a->mUnk_04.func_v2(37);
+                        a->mUnk_04.Play(37);
                     }
                 }
             }
@@ -2435,12 +2435,12 @@ s32 MenuMiniMapFirst::func_v2() {
         switch (r) {
             case 14:
                 mUnk_08e0 = 0;
-                mUnk_0004.func_v2(36);
+                mUnk_0004.Play(36);
                 func_0208e938(&mUnk_0870, (signed char) (u8) r, 6, 6, 2, 10, 5);
                 break;
             case 15:
                 mUnk_08e0 = 1;
-                mUnk_0004.func_v2(37);
+                mUnk_0004.Play(37);
                 func_0208e938(&mUnk_0870, (signed char) (u8) r, 6, 6, 2, 10, 5);
                 break;
         }
@@ -2639,12 +2639,12 @@ s32 MenuMiniMapBase::func_v2() {
                 switch (r) {
                     case 14:
                         mUnk_599c = 0;
-                        mUnk_0004.func_v2(36);
+                        mUnk_0004.Play(36);
                         func_0208e938(&mUnk_592c, (signed char) (u8) r, 6, 6, 2, 10, 5);
                         break;
                     case 15:
                         mUnk_599c = 1;
-                        mUnk_0004.func_v2(37);
+                        mUnk_0004.Play(37);
                         func_0208e938(&mUnk_592c, (signed char) (u8) r, 6, 6, 2, 10, 5);
                         break;
                 }
@@ -2668,7 +2668,7 @@ s32 MenuMiniMapBase::func_v2() {
                     if (r != -1) {
                         if (r == 32) {
                             mUnk_599c = 1;
-                            mUnk_0004.func_v2(30);
+                            mUnk_0004.Play(30);
                             func_0208e938(&mUnk_592c, (signed char) (u8) r, 6, 6, 2, 10, 5);
                             mUnk_59a0 = 1;
                             mUnk_59b0 = 5;
@@ -2687,7 +2687,7 @@ s32 MenuMiniMapBase::func_v2() {
                                     mUnk_59a0 = 5;
                                     break;
                             }
-                            mUnk_0004.func_v2(36);
+                            mUnk_0004.Play(36);
                             func_0208e938(&mUnk_592c, (signed char) (u8) r, 6, 6, 2, 10, 5);
                             mUnk_59b0 = 5;
                         }
@@ -4060,7 +4060,7 @@ s32 MenuPlayer::func_v2() {
                     func_0208eac8(&mUnk_4d4c, (signed char) mUnk_4dbd);
                     switch (mUnk_4dbd) {
                         case 5:
-                            mUnk_0004.func_v2(31);
+                            mUnk_0004.Play(31);
                             func_0208e938(&mUnk_4d4c, (signed char) mUnk_4dbd, 6, 6, 2, 10, 5);
                             mUnk_4dbc = 6;
                             break;
@@ -4069,7 +4069,7 @@ s32 MenuPlayer::func_v2() {
                         case 8:
                         case 9:
                         case 20:
-                            mUnk_0004.func_v2(31);
+                            mUnk_0004.Play(31);
                             func_02089a0c(this);
                             mUnk_0014.mUnk_08 = 24;
                             mUnk_0014.mUnk_0a = -32;
@@ -4078,7 +4078,7 @@ s32 MenuPlayer::func_v2() {
                             break;
                         case 1:
                         case 7:
-                            mUnk_0004.func_v2(31);
+                            mUnk_0004.Play(31);
                             func_02089a0c(this);
                             mUnk_0014.mUnk_08 = 24;
                             mUnk_0014.mUnk_0a = -32;
@@ -4087,7 +4087,7 @@ s32 MenuPlayer::func_v2() {
                             break;
                         case 6:
                             if ((data_020f18c8)->vfunc_35(0) != 0) {
-                                mUnk_0004.func_v2(30);
+                                mUnk_0004.Play(30);
                                 func_0208cca4(this, 0, 1, 10, 0);
                                 func_02089a0c(this);
                                 func_0208e938(&mUnk_4d4c, (signed char) mUnk_4dbd, 6, 6, 2, 10, 5);
@@ -4163,13 +4163,13 @@ s32 MenuPlayer::func_v2() {
                 }
                 switch (r5) {
                     case 14:
-                        mUnk_0004.func_v2(36);
+                        mUnk_0004.Play(36);
                         func_0208e938(&mUnk_4d4c, (signed char) (u8) r5, 6, 6, 2, 10, 5);
                         mUnk_4dbc = 9;
                         CloseMessageWindow(6);
                         break;
                     case 15:
-                        mUnk_0004.func_v2(37);
+                        mUnk_0004.Play(37);
                         func_0208e938(&mUnk_4d4c, (signed char) (u8) r5, 6, 6, 2, 10, 5);
                         mUnk_4dbc = 11;
                         CloseMessageWindow(6);
@@ -4583,7 +4583,7 @@ s32 MenuNote::func_v2() {
                 mUnk_40a2 = 3;
                 switch (mUnk_40a1) {
                     case 8:
-                        mUnk_0004.func_v2(31);
+                        mUnk_0004.Play(31);
                         func_0208cca4(this, 1, 1, 10, 0);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
@@ -4603,7 +4603,7 @@ s32 MenuNote::func_v2() {
                     case 7:
                         func_0208cca4(this, 0, 1, 10, 0);
                     case 9:
-                        mUnk_0004.func_v2(31);
+                        mUnk_0004.Play(31);
                         r6 = &mUnk_2510.mUnk_48[r5];
                         if (*r6 != 0) {
                             r5 = (s16) GetObjY(&(*r6)->mUnk_0c24);
@@ -4623,7 +4623,7 @@ s32 MenuNote::func_v2() {
                         mUnk_2580.mUnk_0e52 = 0;
                         break;
                     case 6:
-                        mUnk_0004.func_v2(30);
+                        mUnk_0004.Play(30);
                         func_0208cca4(this, 0, 1, 10, 0);
                         mUnk_0014.mUnk_08 = 24;
                         mUnk_0014.mUnk_0a = -32;
@@ -5187,12 +5187,12 @@ s32 MenuMission::func_v26() {
                     mUnk_0014.mUnk_08 = 24;
                     mUnk_0014.mUnk_0a = -32;
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
-                    mUnk_0004.func_v2(32);
+                    mUnk_0004.Play(32);
                     break;
                 case 33:
                     mUnk_54fc = 3;
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
-                    mUnk_0004.func_v2(31);
+                    mUnk_0004.Play(31);
                     break;
             }
             break;
@@ -5213,14 +5213,14 @@ s32 MenuMission::func_v26() {
             switch (r) {
                 case 14:
                     mUnk_54fc = 6;
-                    mUnk_0004.func_v2(36);
+                    mUnk_0004.Play(36);
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     data_020f18c8->vfunc_110(0);
                     CloseMessageWindow(6);
                     break;
                 case 15:
                     mUnk_54fc = 0;
-                    mUnk_0004.func_v2(37);
+                    mUnk_0004.Play(37);
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     CloseMessageWindow(6);
                     break;
@@ -5306,12 +5306,12 @@ s32 MenuRangerTest::func_v26() {
                 switch (r) {
                     case 14:
                         mUnk_54d8 = 0;
-                        mUnk_0004.func_v2(36);
+                        mUnk_0004.Play(36);
                         func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                         break;
                     case 15:
                         mUnk_54d8 = 1;
-                        mUnk_0004.func_v2(37);
+                        mUnk_0004.Play(37);
                         func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                         break;
                 }
@@ -5566,12 +5566,12 @@ s32 MenuCaptureCompe::func_v26() {
             switch (r) {
                 case 14:
                     mUnk_54d8 = 0;
-                    mUnk_0004.func_v2(36);
+                    mUnk_0004.Play(36);
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
                 case 15:
                     mUnk_54d8 = 1;
-                    mUnk_0004.func_v2(37);
+                    mUnk_0004.Play(37);
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
             }
@@ -5611,12 +5611,12 @@ s32 MenuRankingBase::func_v2() {
             switch (r) {
                 case 14:
                     mUnk_480c = 0;
-                    mUnk_0004.func_v2(36);
+                    mUnk_0004.Play(36);
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
                 case 15:
                     mUnk_480c = 1;
-                    mUnk_0004.func_v2(37);
+                    mUnk_0004.Play(37);
                     func_0208e938(&mUnk_4798, (signed char) (u8) r, 6, 6, 2, 10, 5);
                     break;
             }
@@ -5818,13 +5818,13 @@ s32 MenuSetUpBase::func_02084ec4() {
                     case 2:
                         if (a != c) {
                             gGameData->mTextSpeed = c;
-                            mUnk_0004.func_v2(33);
+                            mUnk_0004.Play(33);
                             func_020845ac(this, a, 0);
                             func_020845ac(this, c, 1);
                         }
                         break;
                     case 3:
-                        mUnk_0004.func_v2(33);
+                        mUnk_0004.Play(33);
                         b++;
                         if (b == 11) {
                             b = 1;
@@ -5834,7 +5834,7 @@ s32 MenuSetUpBase::func_02084ec4() {
                         func_0208df44(mUnk_7044[3], 2, 2, 3, 0, 0);
                         break;
                     case 4:
-                        mUnk_0004.func_v2(30);
+                        mUnk_0004.Play(30);
                         mUnk_705c = 1;
                         mUnk_0014.mUnk_08 = 24;
                         mUnk_0014.mUnk_0a = -32;
@@ -6645,12 +6645,12 @@ s32 MenuPokemon::func_v26() {
                 switch (i) {
                     case 14:
                         mUnk_5148 = 0;
-                        mUnk_0004.func_v2(36);
+                        mUnk_0004.Play(36);
                         func_0208e938(&mUnk_5ff0, (signed char) (u8) i, 6, 6, 2, 10, 5);
                         break;
                     case 15:
                         mUnk_5148 = 1;
-                        mUnk_0004.func_v2(37);
+                        mUnk_0004.Play(37);
                         func_0208e938(&mUnk_5ff0, (signed char) (u8) i, 6, 6, 2, 10, 5);
                         break;
                 }
@@ -6666,7 +6666,7 @@ s32 MenuPokemon::func_v26() {
                     }
                     if (i != -1 && i == 24) {
                         mUnk_5148 = 8;
-                        mUnk_0004.func_v2(32);
+                        mUnk_0004.Play(32);
                         func_0208e938(&mUnk_50d8, (signed char) (u8) i, 6, 6, 2, 10, 5);
                         if (mUnk_5fe8 == 16) {
                             mUnk_60ed = 4;
@@ -6680,12 +6680,12 @@ s32 MenuPokemon::func_v26() {
                         switch (i) {
                             case 13:
                                 mUnk_5148 = 6;
-                                mUnk_0004.func_v2(35);
+                                mUnk_0004.Play(35);
                                 func_0208e938(&mUnk_6060, (signed char) (u8) i, 6, 6, 2, 10, 5);
                                 break;
                             case 34:
                                 mUnk_5148 = 0;
-                                mUnk_0004.func_v2(35);
+                                mUnk_0004.Play(35);
                                 func_0208e938(&mUnk_6060, (signed char) (u8) i, 6, 6, 2, 10, 5);
                                 func_v4();
                                 mUnk_60ed = 4;
@@ -7329,7 +7329,7 @@ s32 MenuPokemonTap::func_v26() {
                     switch (r) {
                         case 14:
                             mUnk_5148 = 0;
-                            mUnk_0004.func_v2(36);
+                            mUnk_0004.Play(36);
                             func_0208e938(&mUnk_50d8, (s8) (u8) r, 6, 6, 2, 10, 5);
                             func_0208cca4(this, 0, 1, 10, 0);
                             data_020f18c8->vfunc_35(0);
@@ -7338,7 +7338,7 @@ s32 MenuPokemonTap::func_v26() {
                             break;
                         case 15:
                             mUnk_5148 = 1;
-                            mUnk_0004.func_v2(37);
+                            mUnk_0004.Play(37);
                             func_0208e938(&mUnk_50d8, (s8) (u8) r, 6, 6, 2, 10, 5);
                             func_0208cca4(this, 0, 1, 10, 0);
                             mUnk_5fe4 = 2;
@@ -8028,12 +8028,12 @@ s32 MenuYakumono::func_v26() {
         switch (r) {
             case 14:
                 mUnk_5148 = 0;
-                mUnk_0004.func_v2(36);
+                mUnk_0004.Play(36);
                 func_0208e938(&mUnk_50d8, (s8) (u8) r, 6, 6, 2, 10, 5);
                 break;
             case 15:
                 mUnk_5148 = 1;
-                mUnk_0004.func_v2(37);
+                mUnk_0004.Play(37);
                 func_0208e938(&mUnk_50d8, (s8) (u8) r, 6, 6, 2, 10, 5);
                 break;
         }
@@ -9044,7 +9044,7 @@ void MenuFile::func_0207d270() {
                 func_0208df44(mUnk_707c[0], 0, -2, 1, 0, 0);
                 func_0207ac7c(-1);
                 func_0207acdc();
-                mUnk_0004.func_v2(34);
+                mUnk_0004.Play(34);
                 if (mUnk_81a8 != 0) {
                     mUnk_81a8--;
                 }
@@ -9059,7 +9059,7 @@ void MenuFile::func_0207d270() {
                 func_0208df44(mUnk_707c[1], 0, 2, 1, 0, 0);
                 func_0207ac7c(1);
                 func_0207acdc();
-                mUnk_0004.func_v2(33);
+                mUnk_0004.Play(33);
                 if (mUnk_81a8 != 0) {
                     mUnk_81a8--;
                 }
@@ -9081,7 +9081,7 @@ void MenuFile::func_0207d270() {
                     } else {
                         func_02078c98(4);
                     }
-                    mUnk_0004.func_v2(31);
+                    mUnk_0004.Play(31);
                 }
                 break;
             case 5:
@@ -9107,7 +9107,7 @@ void MenuFile::func_0207d270() {
                     } else {
                         func_02078c98(4);
                     }
-                    mUnk_0004.func_v2(31);
+                    mUnk_0004.Play(31);
                 }
                 break;
             case 7:
@@ -9115,7 +9115,7 @@ void MenuFile::func_0207d270() {
                 func_0207ac7c(-7);
                 mUnk_81a4 = 0;
                 func_0207acdc();
-                mUnk_0004.func_v2(34);
+                mUnk_0004.Play(34);
                 if (mUnk_81a8 != 0) {
                     mUnk_81a8--;
                 }
@@ -9134,7 +9134,7 @@ void MenuFile::func_0207d270() {
                     }
                 }
                 func_0207acdc();
-                mUnk_0004.func_v2(33);
+                mUnk_0004.Play(33);
                 if (mUnk_81a8 != 0) {
                     mUnk_81a8--;
                 }
@@ -9175,7 +9175,7 @@ void MenuFile::func_0207d198() {
                 }
                 func_02079d88();
                 func_020789b4();
-                mUnk_0004.func_v2(31);
+                mUnk_0004.Play(31);
             }
             break;
     }
@@ -10486,19 +10486,19 @@ void MenuFile::func_0207abcc(s32 a, s32 b, s32 c, s32 d, s32 e) {
     }
     switch (c) {
         case 0:
-            mUnk_0004.func_v2(31);
+            mUnk_0004.Play(31);
             break;
         case 1:
-            mUnk_0004.func_v2(30);
+            mUnk_0004.Play(30);
             break;
         case 2:
-            mUnk_0004.func_v2(31);
+            mUnk_0004.Play(31);
             break;
         case 3:
-            mUnk_0004.func_v2(32);
+            mUnk_0004.Play(32);
             break;
         case 4:
-            mUnk_0004.func_v2(36);
+            mUnk_0004.Play(36);
             break;
     }
 }
@@ -12280,7 +12280,7 @@ s32 MenuCapture::func_v2() {
                     a = func_0208ea70(&t->mUnk_3d48, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                     if (a == 34) {
                         t->mUnk_3db8 = 0;
-                        mUnk_0004.func_v2(35);
+                        mUnk_0004.Play(35);
                         func_0208e938(&t->mUnk_3d48, (s8) (u8) a, 6, 6, 2, 10, 5);
                     }
                 }
@@ -12288,12 +12288,12 @@ s32 MenuCapture::func_v2() {
                 switch (a) {
                     case 14:
                         t->mUnk_3db8 = 0;
-                        mUnk_0004.func_v2(36);
+                        mUnk_0004.Play(36);
                         func_0208e938(&t->mUnk_3d48, (s8) (u8) a, 6, 6, 2, 10, 5);
                         break;
                     case 15:
                         t->mUnk_3db8 = 1;
-                        mUnk_0004.func_v2(37);
+                        mUnk_0004.Play(37);
                         func_0208e938(&t->mUnk_3d48, (s8) (u8) a, 6, 6, 2, 10, 5);
                         break;
                 }
@@ -12937,12 +12937,12 @@ s32 MenuContest::func_v2() {
         switch (b) {
             case 14:
                 mUnk_1434 = 0;
-                mUnk_0004.func_v2(36);
+                mUnk_0004.Play(36);
                 func_0208e938(&mUnk_13c4, (s8) (u8) b, 6, 6, 2, 10, 5);
                 break;
             case 15:
                 mUnk_1434 = 1;
-                mUnk_0004.func_v2(37);
+                mUnk_0004.Play(37);
                 func_0208e938(&mUnk_13c4, (s8) (u8) b, 6, 6, 2, 10, 5);
                 break;
         }
@@ -13545,12 +13545,12 @@ s32 MenuClearChecker::func_v2() {
                     }
                     mUnk_a315 = 1;
                     if (mUnk_a2dc.mUnk_18 != 0) {
-                        mUnk_0004.func_v2(0x25);
+                        mUnk_0004.Play(0x25);
                     }
                 }
             }
             if (func_02074ad4(a, b)) {
-                mUnk_0004.func_v2(0x20);
+                mUnk_0004.Play(0x20);
                 func_0208df44(mUnk_a2c8, 0, 1, 1, 0, 0);
                 mUnk_87a0.mUnk_0e4c = 4;
                 mUnk_87a0.mUnk_0e50 = 8;
@@ -14953,7 +14953,7 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                     }
                     mUnk_764e = 1;
                     if (mUnk_75b4.mUnk_18 != 0) {
-                        mUnk_0050.func_v2(37);
+                        mUnk_0050.Play(37);
                     }
                 } else {
                     mUnk_7644 = func_0207218c(this, a, b);
@@ -14964,12 +14964,12 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                 mUnk_764b = mUnk_75f0[mUnk_764c];
                 func_02019124(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_75f0[mUnk_764c]);
                 func_0208df44(mUnk_7570[mUnk_764c % 6], 0, 0, 1, 0, 0);
-                mUnk_0050.func_v2(29);
+                mUnk_0050.Play(29);
                 mUnk_764a = 3;
             } else {
                 if (func_0207211c(this, a, b) != 0 || mUnk_0014.mUnk_22 == 1) {
                     func_0208df44(mUnk_75a0, 0, 2, 1, 0, 0);
-                    mUnk_0050.func_v2(32);
+                    mUnk_0050.Play(32);
                     mUnk_764a = 5;
                 }
             }
@@ -15038,7 +15038,7 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
         case 2:
             if (func_0207211c(a, b, c) != 0) {
                 func_0208df44(a->mUnk_75a0, 0, 2, 1, 0, 0);
-                a->mUnk_0050.func_v2(37);
+                a->mUnk_0050.Play(37);
                 a->mUnk_764a = 5;
             } else {
                 s32 d = func_0207208c(a, b, c);
@@ -15051,7 +15051,7 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
                         a->mUnk_764b = a->mUnk_75f0[a->mUnk_764c];
                         a->mUnk_764a = 3;
                         func_0208df44(a->mUnk_75a4[d], 0, 2, 1, 0, 0);
-                        a->mUnk_0050.func_v2(29);
+                        a->mUnk_0050.Play(29);
                     }
                 } else if (d == 0) {
                     if (a->mUnk_764c < a->mUnk_7640 - 1) {
@@ -15062,7 +15062,7 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
                         a->mUnk_764b = a->mUnk_75f0[a->mUnk_764c];
                         a->mUnk_764a = 3;
                         func_0208df44(a->mUnk_75a4[d], 0, 2, 1, 0, 0);
-                        a->mUnk_0050.func_v2(29);
+                        a->mUnk_0050.Play(29);
                     }
                 }
             }
@@ -15349,7 +15349,7 @@ void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 e) {
     a->mUnk_2ac.mUnk_22 = 0;
     switch (b) {
         case 1:
-            a->mUnk_08c.func_v2(29);
+            a->mUnk_08c.Play(29);
             func_020706f4(a);
             func_02070788(a);
             func_020707c8(a);

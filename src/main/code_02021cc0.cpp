@@ -179,13 +179,13 @@ CaptureLine::CaptureLine()
     ClearDataFile(&u);
     LoadDataFileData(&u, mUnk_48, GetFileDataSize(&f));
     for (i = 0; i < 18; i++) {
-        mUnk_004c[i] = data_020e62dc[i] ? (Unk02007048B *) FindDataFileEntry(&u, data_020e62dc[i]) : 0;
+        mUnk_004c[i] = data_020e62dc[i] ? (ObjDescEntry *) FindDataFileEntry(&u, data_020e62dc[i]) : 0;
     }
     for (i = 0; i < 18; i++) {
         if (mUnk_004c[i]) {
-            func_020b5f7c(&mUnk_0094[i], mUnk_004c[i]->mUnk_0c->mUnk_00, mUnk_004c[i]->mUnk_0c->mUnk_04);
-            func_020b5fcc(&mUnk_0094[i], 3, mUnk_004c[i]->mUnk_08->mUnk_00->mData,
-                          mUnk_004c[i]->mUnk_08->mUnk_00->mSize, 0, 0);
+            func_020b5f7c(&mUnk_0094[i], mUnk_004c[i]->mPalette->mColors, mUnk_004c[i]->mPalette->mSize);
+            func_020b5fcc(&mUnk_0094[i], 3, mUnk_004c[i]->mTextures->mPieces->mData,
+                          mUnk_004c[i]->mTextures->mPieces->mSize, 0, 0);
         }
     }
     func_020b5f7c(&mUnk_0094[18], data_020dd764, 0x20);
@@ -202,8 +202,8 @@ CaptureLine::CaptureLine()
     for (i = 0; i < 5; i++) {
         mUnk_4c14[i].mUnk_00 = -1;
     }
-    mUnk_55cc.mUnk_84 |= 1;
-    mUnk_5888.mUnk_84 |= 1;
+    mUnk_55cc.mDrawFlags |= 1;
+    mUnk_5888.mDrawFlags |= 1;
     ((vu8 *) &reg_G2_MOSAIC)[0] = 0;
     reg_G2_BG3CNT |= 0x40;
     mUnk_e3cc = func_020200e8(data_020f18c8);
@@ -232,8 +232,8 @@ CaptureLine::~CaptureLine() {
 }
 
 inline Billboard::~Billboard() {
-    DestructTextureVram(&mUnk_8c);
-    DestructTextureVram(&mUnk_3c);
+    DestructTextureVram(&mPaletteBlend);
+    DestructTextureVram(&mTexture);
 }
 inline CaptureNumberMgr::~CaptureNumberMgr() {
     FreeBlock(mMarkFile);
@@ -303,7 +303,7 @@ inline s32 func_020dc684_inline(s32 a) {
 }
 
 inline void LineFlash::func_020273bc_inline(s32 a) {
-    mUnk_87 = func_020dc684_inline(a);
+    mPaletteRow = func_020dc684_inline(a);
 }
 
 void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d) {
@@ -873,7 +873,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
     if (captureLine->mUnk_e200 != 0) {
         return;
     }
-    captureLine->mUnk_0178[1].func_v2(13);
+    captureLine->mUnk_0178[1].Play(13);
     if (captureLine->mUnk_e2a8 > 0) {
         func_020273bc(captureLine, captureLine->mUnk_e208[0].mUnk_00, captureLine->mUnk_e208[0].mUnk_04, 0);
         captureLine->mUnk_e2a8--;
@@ -946,8 +946,8 @@ void BreakCaptureLine(CaptureLine *line) {
         }
     }
     StartLineBreakFgm(line);
-    line->mUnk_55cc.mUnk_84 |= 1;
-    line->mUnk_5888.mUnk_84 |= 1;
+    line->mUnk_55cc.mDrawFlags |= 1;
+    line->mUnk_5888.mDrawFlags |= 1;
     line->mUnk_1008 = 0;
     line->mUnk_1000 = -1;
 }
@@ -1957,10 +1957,10 @@ void func_02023590(CaptureLine *a) {
         case 60:
         case 120:
         case 180:
-            a->mUnk_0178[1].func_v2(22);
+            a->mUnk_0178[1].Play(22);
             break;
         case 0:
-            a->mUnk_0178[1].func_v2(13);
+            a->mUnk_0178[1].Play(13);
             break;
     }
 }
@@ -2007,22 +2007,22 @@ void func_02023168(CaptureLine *a) {
         if (a->mUnk_4c81 != 0) {
             a->mUnk_55c0.x = (x - 128) << 5;
             a->mUnk_55c0.y = (y - 96) << 5;
-            a->mUnk_55cc.mUnk_84 &= ~1;
+            a->mUnk_55cc.mDrawFlags &= ~1;
             SetBillboardPosition(&a->mUnk_55cc, &a->mUnk_55c0);
             SetBillboardDataAndRestart(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
-            a->mUnk_55cc.mUnk_80 = -0x8000;
-            a->mUnk_5888.mUnk_84 &= ~1;
+            a->mUnk_55cc.mAngle = -0x8000;
+            a->mUnk_5888.mDrawFlags &= ~1;
             SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
             SetBillboardDataAndRestart(&a->mUnk_5888, a->mUnk_5888.mUnk_2b8);
-            a->mUnk_5888.mUnk_80 = -0x8000;
+            a->mUnk_5888.mAngle = -0x8000;
         }
         Vec3 w;
         SetVec(&w, (x - 128) << 5, (y - 96) << 5, 0x400);
         SetBillboardPosition(&a->mUnk_55cc, &w);
         SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
     } else if (a->mUnk_4c82 != 0) {
-        a->mUnk_55cc.mUnk_84 |= 1;
-        a->mUnk_5888.mUnk_84 |= 1;
+        a->mUnk_55cc.mDrawFlags |= 1;
+        a->mUnk_5888.mDrawFlags |= 1;
     }
 }
 

@@ -34,409 +34,412 @@ inline MapFgmHandle::~MapFgmHandle() {
     RemoveMapFgmHandleFromList(this);
 }
 
-static inline s32 func_02006984_inline(s32 c) {
-    if (c > 0x3244) {
-        c = c - FX_DivS32(c + 0x3244, 0x6488) * 0x6488;
-    } else if (c < -0x3244) {
-        s32 t = c < 0 ? -c : c;
-        c = c + FX_DivS32(t + 0x3244, 0x6488) * 0x6488;
+static inline s32 WrapHeading(s32 heading) {
+    if (heading > 0x3244) {
+        heading = heading - FX_DivS32(heading + 0x3244, 0x6488) * 0x6488;
+    } else if (heading < -0x3244) {
+        s32 magnitude = heading < 0 ? -heading : heading;
+        heading = heading + FX_DivS32(magnitude + 0x3244, 0x6488) * 0x6488;
     }
-    return c;
+    return heading;
 }
 
-inline void func_v2_inline(Vec3 *v, Unk02003260A *p) {
-    Vec3 w;
-    w = *p->vfunc_130();
-    SubtractFromVec(v, &w);
+inline void func_v2_inline(Vec3 *vec, Unk02003260A *character) {
+    Vec3 position;
+    position = *character->vfunc_130();
+    SubtractFromVec(vec, &position);
 }
 
-void func_02006c08(Character *a) {
-    Unk020065d0A *p = a->mUnk_47c;
-    if (p == 0) {
+// Steps the palette command list and copies 16-colour rows.
+void AdvancePaletteAnim(Character *character) {
+    PaletteAnim *paletteAnim = character->mUnk_47c;
+    if (paletteAnim == NULL) {
         return;
     }
-    Unk020065d0C *e = p->mUnk_00;
-    Unk020065d0B *q = p->mUnk_04;
-    if (e == 0) {
+    PaletteAnimCommand *commands = paletteAnim->mCommands;
+    PaletteAnimPlayer *player = paletteAnim->mPlayer;
+    if (commands == NULL) {
         return;
     }
-    if ((q->mUnk_04 & 5) != 0) {
+    if ((player->mFlags & 5) != 0) {
         return;
     }
     while (1) {
-        if (q->mUnk_01 != 0) {
-            q->mUnk_01 = q->mUnk_01 - 1;
+        if (player->mWaitTimer != 0) {
+            player->mWaitTimer = player->mWaitTimer - 1;
             return;
         }
-        Unk020065d0C *r = &e[q->mUnk_00];
-        switch (e[q->mUnk_00].mUnk_00) {
+        PaletteAnimCommand *command = &commands[player->mCommandPos];
+        switch (commands[player->mCommandPos].mCode) {
             case 0:
                 break;
 
             case 1:
-                q->mUnk_01 = r->mUnk_01;
+                player->mWaitTimer = command->mValue;
                 break;
 
             case 2:
-                q->mUnk_03 = q->mUnk_00;
+                player->mLoopStartPos = player->mCommandPos;
                 break;
 
             case 3:
-                if ((q->mUnk_04 & 0x10) != 0) {
-                    if (q->mUnk_02 == 1) {
-                        q->mUnk_04 = q->mUnk_04 & ~0x10;
-                        q->mUnk_02 = 0;
+                if ((player->mFlags & 0x10) != 0) {
+                    if (player->mLoopRemaining == 1) {
+                        player->mFlags = player->mFlags & ~0x10;
+                        player->mLoopRemaining = 0;
                         break;
                     }
-                    if (q->mUnk_02 != 0) {
-                        q->mUnk_02 = q->mUnk_02 - 1;
+                    if (player->mLoopRemaining != 0) {
+                        player->mLoopRemaining = player->mLoopRemaining - 1;
                     }
-                    q->mUnk_00 = q->mUnk_03;
+                    player->mCommandPos = player->mLoopStartPos;
                 } else {
-                    q->mUnk_04 = q->mUnk_04 | 0x10;
-                    q->mUnk_02 = r->mUnk_01;
-                    q->mUnk_00 = q->mUnk_03;
+                    player->mFlags = player->mFlags | 0x10;
+                    player->mLoopRemaining = command->mValue;
+                    player->mCommandPos = player->mLoopStartPos;
                 }
                 break;
 
             case 4:
-                q->mUnk_00 = r->mUnk_01;
-                q->mUnk_04 = q->mUnk_04 | 8;
+                player->mCommandPos = command->mValue;
+                player->mFlags = player->mFlags | 8;
                 break;
 
             case 5: {
-                Billboard &billboard = *a;
-                Unk020b60f8 *o = GetBillboardTexture(&billboard);
-                Unk02007048B *g = a->Billboard::mUnk_30;
-                u16 *d = g->mUnk_0c->mUnk_00 + r->mUnk_01 * 16;
-                u32 j;
-                for (j = 0; j < 16; j++) {
-                    d[j] = g->mUnk_0c->mUnk_00[(r->mUnk_02 << 4) + j];
+                Billboard &billboard = *character;
+                Unk020b60f8 *billboardTexture = GetBillboardTexture(&billboard);
+                ObjDescEntry *data = character->Billboard::mData;
+                u16 *destColors = data->mPalette->mColors + command->mValue * 16;
+                u32 colorIndex;
+                for (colorIndex = 0; colorIndex < 16; colorIndex++) {
+                    destColors[colorIndex] = data->mPalette->mColors[(command->mSourceRow << 4) + colorIndex];
                 }
 
-                DC_FlushRange(d, 32);
-                func_020b5f7c(o, g->mUnk_0c->mUnk_00, g->mUnk_0c->mUnk_04);
+                DC_FlushRange(destColors, 32);
+                func_020b5f7c(billboardTexture, data->mPalette->mColors, data->mPalette->mSize);
                 break;
             }
 
             case 6:
-                if ((q->mUnk_04 & 2) != 0) {
-                    q->mUnk_00 = 0;
-                    q->mUnk_04 = q->mUnk_04 | 8;
+                if ((player->mFlags & 2) != 0) {
+                    player->mCommandPos = 0;
+                    player->mFlags = player->mFlags | 8;
                 } else {
-                    q->mUnk_04 |= 4;
+                    player->mFlags |= 4;
                 }
                 break;
         }
 
-        if ((q->mUnk_04 & 4) != 0) {
+        if ((player->mFlags & 4) != 0) {
             return;
         }
-        if ((q->mUnk_04 & 8) != 0) {
-            q->mUnk_04 = q->mUnk_04 & ~8;
+        if ((player->mFlags & 8) != 0) {
+            player->mFlags = player->mFlags & ~8;
         } else {
-            q->mUnk_00 = q->mUnk_00 + 1;
+            player->mCommandPos = player->mCommandPos + 1;
         }
     }
 }
 
-void ControlTurn::func_v2(Unk02003260A *a) {
-    s32 c;
-    if (mUnk_1c != 0) {
-        mUnk_14 = a->vfunc_138();
-        mUnk_1c = 0;
-        c = mUnk_10;
-        c = func_02006984_inline(c);
-        if (c > 0x2bfc) {
-            c = 0x3244;
-        } else if (c > 0x1f6b) {
-            c = 0x25b3;
-        } else if (c > 0x12da) {
-            c = 0x1922;
-        } else if (c > 0x649) {
-            c = 0xc91;
-        } else if (c > -0x648) {
-            c = 0;
-        } else if (c > -0x12d9) {
-            c = -0xc91;
-        } else if (c > -0x1f6a) {
-            c = -0x1922;
-        } else if (c > -0x2bfb) {
-            c = -0x25b3;
+void ControlTurn::func_v2(Unk02003260A *owner) {
+    s32 angle;
+    if (mStartPending != 0) {
+        mHeading = owner->vfunc_138();
+        mStartPending = 0;
+        angle = mTargetHeading;
+        angle = WrapHeading(angle);
+        if (angle > 0x2bfc) {
+            angle = 0x3244;
+        } else if (angle > 0x1f6b) {
+            angle = 0x25b3;
+        } else if (angle > 0x12da) {
+            angle = 0x1922;
+        } else if (angle > 0x649) {
+            angle = 0xc91;
+        } else if (angle > -0x648) {
+            angle = 0;
+        } else if (angle > -0x12d9) {
+            angle = -0xc91;
+        } else if (angle > -0x1f6a) {
+            angle = -0x1922;
+        } else if (angle > -0x2bfb) {
+            angle = -0x25b3;
         } else {
-            c = 0x3244;
+            angle = 0x3244;
         }
-        mUnk_10 = c;
+        mTargetHeading = angle;
     }
-    c = mUnk_10 - a->vfunc_138();
-    c = func_02006984_inline(c);
-    s32 t[7] = {0x324e, 0x652, 0xc9b, 0xc9b, 0xc9b, 0x192c, 0x324e};
-    s32 i = a->mUnk_404;
-    if (c < 0) {
-        c = -c;
+    angle = mTargetHeading - owner->vfunc_138();
+    angle = WrapHeading(angle);
+    s32 doneRanges[7] = {0x324e, 0x652, 0xc9b, 0xc9b, 0xc9b, 0x192c, 0x324e};
+    s32 directionMode = owner->mUnk_404;
+    if (angle < 0) {
+        angle = -angle;
     }
-    if (c < t[i]) {
-        mUnk_1d = 1;
+    if (angle < doneRanges[directionMode]) {
+        mDone = 1;
     }
-    c = mUnk_10 - mUnk_14;
-    c = func_02006984_inline(c);
-    s32 d = mUnk_18;
-    if (c > d) {
-        mUnk_14 = mUnk_14 + d;
-    } else if (c < -d) {
-        mUnk_14 = mUnk_14 - d;
+    angle = mTargetHeading - mHeading;
+    angle = WrapHeading(angle);
+    s32 maxTurn = mTurnPerFrame;
+    if (angle > maxTurn) {
+        mHeading = mHeading + maxTurn;
+    } else if (angle < -maxTurn) {
+        mHeading = mHeading - maxTurn;
     } else {
-        mUnk_14 = mUnk_10;
-        if (mUnk_1e < 300) {
-            mUnk_1e = mUnk_1e + 1;
-        } else if (mUnk_1d == 0) {
-            mUnk_1d = 1;
+        mHeading = mTargetHeading;
+        if (mAtTargetFrames < 300) {
+            mAtTargetFrames = mAtTargetFrames + 1;
+        } else if (mDone == 0) {
+            mDone = 1;
         }
     }
-    s32 e = mUnk_14;
-    s32 s;
-    if (e >= 0) {
-        s = gSinCosTable[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    s32 heading = mHeading;
+    s32 trig;
+    if (heading >= 0) {
+        trig = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        s = -gSinCosTable[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        trig = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    mUnk_08 = -(s32) (((s64) s * 0x155 + 0x800) >> 12);
-    e = mUnk_14;
-    if (e < 0) {
-        e = -e;
+    mMoveX = -(s32) (((s64) trig * 0x155 + 0x800) >> 12);
+    heading = mHeading;
+    if (heading < 0) {
+        heading = -heading;
     }
-    s = gSinCosTable[((((e << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
-    mUnk_0c = (s32) (((s64) s * 0x155 + 0x800) >> 12);
+    trig = gSinCosTable[((((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
+    mMoveY = (s32) (((s64) trig * 0x155 + 0x800) >> 12);
 }
 
-void ControlTurnChar::func_v2(Unk02003260A *a) {
-    Vec3 v;
-    Vec3 w;
-    if (IsCharacterHandleValid(&mUnk_20) != 0) {
-        v = *a->vfunc_130();
-        w = *GetCharacterHandlePosition(&mUnk_20);
-        SubtractFromVec(&w, &v);
-        if (IsZeroVec(&w) == 0) {
-            NormalizeVec(&w);
-            mUnk_10 = FX_Atan2(-w.x, -w.z);
-            ControlTurn::func_v2(a);
-            if (mUnk_28 != 0 && mUnk_1d != 0) {
-                SetCharacterHandle(&mUnk_20, 0);
+void ControlTurnChar::func_v2(Unk02003260A *owner) {
+    Vec3 position;
+    Vec3 toTarget;
+    if (IsCharacterHandleValid(&mTargetHandle) != 0) {
+        position = *owner->vfunc_130();
+        toTarget = *GetCharacterHandlePosition(&mTargetHandle);
+        SubtractFromVec(&toTarget, &position);
+        if (IsZeroVec(&toTarget) == 0) {
+            NormalizeVec(&toTarget);
+            mTargetHeading = FX_Atan2(-toTarget.x, -toTarget.z);
+            ControlTurn::func_v2(owner);
+            if (mTurnsOnce != 0 && mDone != 0) {
+                SetCharacterHandle(&mTargetHandle, 0);
             }
         } else {
-            mUnk_1d = 1;
+            mDone = 1;
         }
     } else {
-        mUnk_1d = 1;
+        mDone = 1;
     }
 }
 
 ControlMove::~ControlMove() {
-    if (mUnk_52 == 0x5b && mUnk_51 == 0) {
-        Unk02003260A *p = IsCharacterHandleValid(&mUnk_48) ? mUnk_48.mCharacter : 0;
-        if (p != 0) {
+    if (mProbeFrames == 0x5b && mSavedProbeDisabled == 0) {
+        Unk02003260A *p = IsCharacterHandleValid(&mOwnerHandle) ? mOwnerHandle.mCharacter : NULL;
+        if (p != NULL) {
             p->mUnk_2fc.mDisabled = 0;
         }
     }
 }
 
-void ControlMove::func_0200673c(Unk02003260A *a) {
-    if (a != 0 && (a->vfunc_08() == 3 || a->vfunc_08() == 4) && a->vfunc_10() == 0x38 && a->mUnk_3f8 == 1) {
-        s32 b = mUnk_44;
-        s32 c = a->mUnk_2ac;
-        if ((b != c && c == 1) || (b != c && c == 5)) {
-            mUnk_24.func_v2(0x51);
+void ControlMove::PlayMoveFgm(Unk02003260A *character) {
+    if (character != NULL && (character->vfunc_08() == 3 || character->vfunc_08() == 4) &&
+        character->vfunc_10() == 0x38 && character->mUnk_3f8 == 1) {
+        s32 prevCommandPos = mPrevCommandPos;
+        s32 commandPos = character->mUnk_2ac;
+        if ((prevCommandPos != commandPos && commandPos == 1) || (prevCommandPos != commandPos && commandPos == 5)) {
+            mFgmHandle.Play(0x51);
         }
-        mUnk_44 = c;
+        mPrevCommandPos = commandPos;
     } else {
-        mUnk_44 = 0;
+        mPrevCommandPos = 0;
     }
 }
 
-void ControlMove::func_v2(Unk02003260A *a) {
-    Vec3 v;
-    s32 l;
-    if (a != 0) {
-        SetCharacterHandle(&mUnk_48, a);
+void ControlMove::func_v2(Unk02003260A *owner) {
+    Vec3 toTarget;
+    s32 distance;
+    if (owner != NULL) {
+        SetCharacterHandle(&mOwnerHandle, owner);
     }
-    v.x = mUnk_18.x;
-    v.y = mUnk_18.y;
-    v.z = mUnk_18.z;
-    func_v2_inline(&v, a);
-    v.y = 0;
-    l = GetVecLengthXZ(&v);
-    if (mUnk_53 < 2) {
-        mUnk_54[mUnk_53] = l;
-        mUnk_53 = mUnk_53 + 1;
+    toTarget.x = mTargetPosition.x;
+    toTarget.y = mTargetPosition.y;
+    toTarget.z = mTargetPosition.z;
+    func_v2_inline(&toTarget, owner);
+    toTarget.y = 0;
+    distance = GetVecLengthXZ(&toTarget);
+    if (mDistanceCount < 2) {
+        mPrevDistance[mDistanceCount] = distance;
+        mDistanceCount = mDistanceCount + 1;
     } else {
-        mUnk_54[0] = mUnk_54[1];
-        mUnk_54[1] = l;
+        mPrevDistance[0] = mPrevDistance[1];
+        mPrevDistance[1] = distance;
     }
-    if (mUnk_53 >= 2) {
-        s32 d = mUnk_54[1] - mUnk_54[0];
-        if (d < 0) {
-            d = -d;
+    if (mDistanceCount >= 2) {
+        s32 distanceChange = mPrevDistance[1] - mPrevDistance[0];
+        if (distanceChange < 0) {
+            distanceChange = -distanceChange;
         }
-        if (d > l) {
-            mUnk_50 = 1;
+        if (distanceChange > distance) {
+            mDone = 1;
         }
     }
-    s32 f = 0;
-    if ((u32) mUnk_14 > 0x708) {
-        f = 1;
+    s32 timedOut = 0;
+    if ((u32) mMoveFrames > 0x708) {
+        timedOut = 1;
     } else {
-        mUnk_14 = mUnk_14 + 1;
+        mMoveFrames = mMoveFrames + 1;
     }
-    if (mUnk_50 != 0 || l < mUnk_10 || f != 0) {
-        mUnk_08 = 0;
-        mUnk_0c = 0;
-        if (mUnk_50 == 0) {
-            Vec3 u = mUnk_18;
-            u.y = a->vfunc_130()->y;
-            a->vfunc_128(&u);
+    if (mDone != 0 || distance < mArriveDistance || timedOut != 0) {
+        mMoveX = 0;
+        mMoveY = 0;
+        if (mDone == 0) {
+            Vec3 endPosition = mTargetPosition;
+            endPosition.y = owner->vfunc_130()->y;
+            owner->vfunc_128(&endPosition);
         }
-        mUnk_50 = 1;
+        mDone = 1;
     } else {
-        NormalizeVec(&v);
-        mUnk_08 = v.x;
-        mUnk_0c = -v.z;
+        NormalizeVec(&toTarget);
+        mMoveX = toTarget.x;
+        mMoveY = -toTarget.z;
     }
-    if (mUnk_50 == 0) {
-        if (mUnk_52 < 0x5a) {
-            mUnk_52++;
-        } else if (mUnk_52 == 0x5a) {
-            mUnk_51 = a->mUnk_2fc.mDisabled;
-            if (mUnk_51 == 0) {
-                a->mUnk_2fc.mDisabled = 1;
+    if (mDone == 0) {
+        if (mProbeFrames < 0x5a) {
+            mProbeFrames++;
+        } else if (mProbeFrames == 0x5a) {
+            mSavedProbeDisabled = owner->mUnk_2fc.mDisabled;
+            if (mSavedProbeDisabled == 0) {
+                owner->mUnk_2fc.mDisabled = 1;
             }
-            mUnk_52 = 0x5b;
+            mProbeFrames = 0x5b;
         }
     }
-    func_0200673c(a);
+    PlayMoveFgm(owner);
 }
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0x7f;
+    mList = 0;
+    mPrevHandle = 0;
+    mNextHandle = 0;
+    mVolume = 0x7f;
 }
 
-void ControlWalk::func_v2(Unk02003260A *a) {
-    ControlMove::func_v2(a);
-    s64 t = (s64) mUnk_08 * 0x955 + 0x800;
-    mUnk_08 = (s32) (t >> 12);
-    t = (s64) mUnk_0c * 0x955 + 0x800;
-    mUnk_0c = (s32) (t >> 12);
+void ControlWalk::func_v2(Unk02003260A *owner) {
+    ControlMove::func_v2(owner);
+    s64 scaled = (s64) mMoveX * 0x955 + 0x800;
+    mMoveX = (s32) (scaled >> 12);
+    scaled = (s64) mMoveY * 0x955 + 0x800;
+    mMoveY = (s32) (scaled >> 12);
 }
 
-void ControlRun::func_v2(Unk02003260A *a) {
-    ControlMove::func_v2(a);
-    mUnk_08 = (s32) ((((s64) mUnk_08 << 12) + 0x800) >> 12);
-    mUnk_0c = (s32) ((((s64) mUnk_0c << 12) + 0x800) >> 12);
-    if (mUnk_5c != 0 && a->mUnk_3d0 != 0) {
-        s32 t = (s32) (((s64) DivideFixed(mUnk_5c, a->mUnk_3d0) * 0xd56 + 0x800) >> 12) + 0x2aa;
-        s32 q = (t << 12) / 0x1000;
-        mUnk_08 = (s32) (((s64) mUnk_08 * q + 0x800) >> 12);
-        mUnk_0c = (s32) (((s64) mUnk_0c * q + 0x800) >> 12);
+void ControlRun::func_v2(Unk02003260A *owner) {
+    ControlMove::func_v2(owner);
+    mMoveX = (s32) ((((s64) mMoveX << 12) + 0x800) >> 12);
+    mMoveY = (s32) ((((s64) mMoveY << 12) + 0x800) >> 12);
+    if (mRunSpeed != 0 && owner->mUnk_3d0 != 0) {
+        s32 scale = (s32) (((s64) DivideFixed(mRunSpeed, owner->mUnk_3d0) * 0xd56 + 0x800) >> 12) + 0x2aa;
+        s32 factor = (scale << 12) / 0x1000;
+        mMoveX = (s32) (((s64) mMoveX * factor + 0x800) >> 12);
+        mMoveY = (s32) (((s64) mMoveY * factor + 0x800) >> 12);
     }
 }
 
-ControlWalkPoints::ControlWalkPoints(s32 a, s32 b, s32 c) : ControlMove(0, c), mUnk_5c(a), mUnk_60(b) {
-    mUnk_18 = func_02047acc(gMapMgr, mUnk_5c);
+ControlWalkPoints::ControlWalkPoints(s32 a, s32 b, s32 c) : ControlMove(0, c), mPointIndex(a), mEndPointIndex(b) {
+    mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
 }
 
-void ControlWalkPoints::func_v2(Unk02003260A *a) {
+void ControlWalkPoints::func_v2(Unk02003260A *owner) {
     while (1) {
-        ControlMove::func_v2(a);
-        if (mUnk_50 == 0) {
+        ControlMove::func_v2(owner);
+        if (mDone == 0) {
             break;
         }
-        if (mUnk_5c == mUnk_60) {
+        if (mPointIndex == mEndPointIndex) {
             return;
         }
-        mUnk_50 = 0;
-        if (mUnk_60 > mUnk_5c) {
-            mUnk_5c++;
+        mDone = 0;
+        if (mEndPointIndex > mPointIndex) {
+            mPointIndex++;
         } else {
-            mUnk_5c--;
+            mPointIndex--;
         }
-        mUnk_18 = func_02047acc(gMapMgr, mUnk_5c);
+        mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
     }
-    mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
-    mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);
+    mMoveX = (s32) (((s64) mMoveX * 0x955 + 0x800) >> 12);
+    mMoveY = (s32) (((s64) mMoveY * 0x955 + 0x800) >> 12);
 }
 
-ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d) : ControlMove(0, d), mUnk_5c(c), mUnk_60(a), mUnk_64(b) {
-    mUnk_18 = func_02047acc(gMapMgr, mUnk_60);
+ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d)
+    : ControlMove(0, d), mRunSpeed(c), mPointIndex(a), mEndPointIndex(b) {
+    mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
 }
 
-void ControlRunPoints::func_v2(Unk02003260A *a) {
-    s32 t;
+void ControlRunPoints::func_v2(Unk02003260A *owner) {
+    s32 speedRatio;
     while (1) {
-        ControlMove::func_v2(a);
-        if (mUnk_50 == 0) {
+        ControlMove::func_v2(owner);
+        if (mDone == 0) {
             break;
         }
-        if (mUnk_60 == mUnk_64) {
+        if (mPointIndex == mEndPointIndex) {
             return;
         }
-        mUnk_50 = 0;
-        if (mUnk_64 > mUnk_60) {
-            mUnk_60++;
+        mDone = 0;
+        if (mEndPointIndex > mPointIndex) {
+            mPointIndex++;
         } else {
-            mUnk_60--;
+            mPointIndex--;
         }
-        mUnk_18 = func_02047acc(gMapMgr, mUnk_60);
+        mTargetPosition = func_02047acc(gMapMgr, mPointIndex);
     }
-    mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
-    mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);
-    if (mUnk_5c != 0 && a->mUnk_3d0 != 0) {
-        t = DivideFixed(mUnk_5c, a->mUnk_3d0);
-        mUnk_08 = (s32) (((s64) mUnk_08 * t + 0x800) >> 12);
-        mUnk_0c = (s32) (((s64) mUnk_0c * t + 0x800) >> 12);
+    mMoveX = (s32) (((s64) mMoveX * 0x955 + 0x800) >> 12);
+    mMoveY = (s32) (((s64) mMoveY * 0x955 + 0x800) >> 12);
+    if (mRunSpeed != 0 && owner->mUnk_3d0 != 0) {
+        speedRatio = DivideFixed(mRunSpeed, owner->mUnk_3d0);
+        mMoveX = (s32) (((s64) mMoveX * speedRatio + 0x800) >> 12);
+        mMoveY = (s32) (((s64) mMoveY * speedRatio + 0x800) >> 12);
     }
 }
 
-void ControlRunCurve::func_v2(Unk02003260A *a) {
-    if (mUnk_24 > 0) {
-        mUnk_24--;
+void ControlRunCurve::func_v2(Unk02003260A *owner) {
+    if (mCurveDelayTimer > 0) {
+        mCurveDelayTimer--;
     } else {
-        s32 b = mUnk_20;
-        s32 d = b - mUnk_10;
-        if (d > 214) {
-            mUnk_10 += 214;
-        } else if (d < -214) {
-            mUnk_10 -= 214;
+        s32 endHeading = mEndHeading;
+        s32 difference = endHeading - mTargetHeading;
+        if (difference > 214) {
+            mTargetHeading += 214;
+        } else if (difference < -214) {
+            mTargetHeading -= 214;
         } else {
-            mUnk_10 = b;
+            mTargetHeading = endHeading;
         }
     }
-    ControlTurn::func_v2(a);
-    mUnk_08 = (s32) (((s64) mUnk_08 * 0xcc33 + 0x800) >> 12);
-    mUnk_0c = (s32) (((s64) mUnk_0c * 0xcc33 + 0x800) >> 12);
+    ControlTurn::func_v2(owner);
+    mMoveX = (s32) (((s64) mMoveX * 0xcc33 + 0x800) >> 12);
+    mMoveY = (s32) (((s64) mMoveY * 0xcc33 + 0x800) >> 12);
 }
 
 s32 ControlTurn::func_v5() {
-    return mUnk_1d;
+    return mDone;
 }
 
 s32 ControlTurn::func_v4() {
-    return mUnk_0c;
+    return mMoveY;
 }
 
 s32 ControlTurn::func_v3() {
-    return mUnk_08;
+    return mMoveX;
 }
 
 s32 ControlMove::func_v5() {
-    return mUnk_50;
+    return mDone;
 }
 
 s32 ControlMove::func_v4() {
-    return mUnk_0c;
+    return mMoveY;
 }
 
 s32 ControlMove::func_v3() {
-    return mUnk_08;
+    return mMoveX;
 }

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-s32 func_02005290(s32 a);
-s32 func_020052b0(s32 a);
-s32 func_020052ec(s32 a);
-s32 func_02005344(u32 a, s32 b);
+s32 GetEightWayAnimIndex(s32 heading);
+s32 GetFourWayAnimIndex(s32 heading);
+s32 GetSixWayAnimIndex(s32 heading);
+s32 GetFourWayAnimIndexFromPrev(u32 prevIndex, s32 heading);

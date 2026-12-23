@@ -9,9 +9,9 @@ void Pokemon::ResetGrowth() {
     Vec3 start;
     mGrown = FALSE;
     SetVec(&start, 0x10000, 0x10000, 0x1000);
-    mUnk_70.x = start.x;
-    mUnk_70.y = start.y;
-    mUnk_70.z = start.z;
+    mScale.x = start.x;
+    mScale.y = start.y;
+    mScale.z = start.z;
     mBodyRadius = mRecord->mBodyRadius << 9;
 }
 

@@ -60,8 +60,8 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     player->mUnk_8c |= 0x100;
     secondBillboard = player->mUnk_6e0;
     if (secondBillboard != NULL) {
-        secondBillboard->mUnk_8c.mUnk_0e = paletteWord;
-        secondBillboard->mUnk_84 |= 0x100;
+        secondBillboard->mPaletteBlend.mUnk_0e = paletteWord;
+        secondBillboard->mDrawFlags |= 0x100;
     }
     billboardColor = player->mUnk_40e;
     SetBillboardColor(&player->mUnk_08, billboardColor);
@@ -109,9 +109,9 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     player->mUnk_8c |= 0x100;
     secondBillboard = player->mUnk_6e0;
     if (secondBillboard != NULL) {
-        secondBillboard->mUnk_8c.mUnk_10 = blendColor;
-        secondBillboard->mUnk_8c.mUnk_0c = blendStrength;
-        secondBillboard->mUnk_84 |= 0x100;
+        secondBillboard->mPaletteBlend.mUnk_10 = blendColor;
+        secondBillboard->mPaletteBlend.mUnk_0c = blendStrength;
+        secondBillboard->mDrawFlags |= 0x100;
     }
     drawPos = *player->vfunc_130();
     if ((GetProbeNonFlowCollisionAt(&player->mUnk_2fc, player->vfunc_130()) & 8) != 0) {
@@ -175,16 +175,16 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
         k = secondPos.y >> 9;
         l = i - k;
         if (l > 0) {
-            player->mUnk_6e0->mUnk_84 |= 2;
-            player->mUnk_6e0->mUnk_82 = l;
+            player->mUnk_6e0->mDrawFlags |= 2;
+            player->mUnk_6e0->mClipHeight = l;
             player->mUnk_507 = 1;
         } else if (useDepth != 0 && (j -= k) > 0) {
-            player->mUnk_6e0->mUnk_84 |= 2;
-            player->mUnk_6e0->mUnk_82 = j;
+            player->mUnk_6e0->mDrawFlags |= 2;
+            player->mUnk_6e0->mClipHeight = j;
             secondPos.y = -(j << 9);
             player->mUnk_507 = 1;
         } else {
-            player->mUnk_6e0->mUnk_84 &= ~2;
+            player->mUnk_6e0->mDrawFlags &= ~2;
         }
     }
     b = GetShadowFullAlpha(&player->mUnk_4d4) * drawAlpha >> 5;
@@ -197,7 +197,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     SetBillboardPosition(&player->mUnk_08, (Vec3 *) &(const Vec3 &) FloorVecToPixel(&drawPos));
     if (player->mUnk_614 != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-        G3X_SetToonTable(func_02005c60());
+        G3X_SetToonTable(GetToonTable());
         SetZSortPolygonAttr((ZSort *) &player->mUnk_08, 0, 2, 3, 21, drawAlpha, 0);
     } else {
         SetZSortPolygonAttr((ZSort *) &player->mUnk_08, 0, 0, 3, 21, drawAlpha, 0);
@@ -207,7 +207,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
         SetBillboardPosition(player->mUnk_6e0, (Vec3 *) &(const Vec3 &) FloorVecToPixel(&secondPos));
         if (player->mUnk_614 != 0) {
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-            G3X_SetToonTable(func_02005c60());
+            G3X_SetToonTable(GetToonTable());
             SetZSortPolygonAttr(player->mUnk_6e0, 0, 2, 3, 21, drawAlpha, 0);
         } else {
             SetZSortPolygonAttr(player->mUnk_6e0, 0, 0, 3, 21, drawAlpha, 0);

@@ -195,7 +195,7 @@ void Pokemon::HideInObject(Pokemon *b) {
     }
     mHidden = 1;
     SetCollisionEnabled(0);
-    mUnk_84 |= 1;
+    mDrawFlags |= 1;
     mShadow.mHidden = 1;
     if ((b->mCharacterFlags & 0x20000) != 0) {
         mCharacterFlags |= 0x20000;

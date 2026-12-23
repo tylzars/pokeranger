@@ -137,7 +137,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
             mStep = 2;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 SetAnimation(0);
                 if (mHidesWhileMoving) {
                     SetCollisionEnabled(1);

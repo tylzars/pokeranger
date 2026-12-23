@@ -95,18 +95,18 @@ s32 func_02002538() {
     return 1;
 }
 
-void TPTarget::vfunc_14() {}
+void TPTarget::UpdateTouchArea() {}
 
 s32 TPTarget::func_v4(s32 a, s32 b) {
     return 0;
 }
 
 s32 TPTargetCharacter::func_v3() {
-    return mUnk_28;
+    return mTouchOwner;
 }
 
 void TPTargetCharacter::func_v2(s32 a) {
-    mUnk_28 = a;
+    mTouchOwner = a;
 }
 
 s32 Character::func_02002524() {
@@ -241,7 +241,7 @@ void Character::func_02002404() {}
 
 void Character::func_02002400() {}
 
-Unk02007048B **Character::func_020023fc() {
+ObjDescEntry **Character::func_020023fc() {
     return NULL;
 }
 

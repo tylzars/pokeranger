@@ -8,7 +8,7 @@
 
 void SetSegmentAnimation(SegmentChain *chain, s32 animSet, s32 index, s32 advance) {
     Billboard *billboard;
-    Unk02007048B **animation;
+    ObjDescEntry **animation;
     BillboardAnimator *animator;
     u32 i;
     u32 stepCount;

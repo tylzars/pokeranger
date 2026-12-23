@@ -13,14 +13,14 @@
 #pragma thumb on
 
 inline CharacterHandleKey::~CharacterHandleKey() {
-    mUnk_04 = 0;
+    mSerial = 0;
 }
 
 inline TPTargetCharacter::~TPTargetCharacter() {}
 
 inline Billboard::~Billboard() {
-    DestructTextureVram(&mUnk_8c);
-    DestructTextureVram(&mUnk_3c);
+    DestructTextureVram(&mPaletteBlend);
+    DestructTextureVram(&mTexture);
 }
 
 Character::~Character() {

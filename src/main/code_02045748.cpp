@@ -17,18 +17,18 @@
 #pragma thumb on
 
 static inline void SetScaleFromVec(Billboard *billboard, Vec3 *scale) {
-    billboard->mUnk_70.x = scale->x;
-    billboard->mUnk_70.y = scale->y;
-    billboard->mUnk_70.z = scale->z;
+    billboard->mScale.x = scale->x;
+    billboard->mScale.y = scale->y;
+    billboard->mScale.z = scale->z;
 }
 
 static inline void SetScaleXy(Billboard *billboard, s32 scale) {
-    billboard->mUnk_70.x = scale;
-    billboard->mUnk_70.y = scale;
-    billboard->mUnk_70.z = 0x1000;
+    billboard->mScale.x = scale;
+    billboard->mScale.y = scale;
+    billboard->mScale.z = 0x1000;
 }
 
-static inline void InitSegmentAnimator(BillboardAnimator *animator, Billboard *billboard, Unk02007048B **dataTable) {
+static inline void InitSegmentAnimator(BillboardAnimator *animator, Billboard *billboard, ObjDescEntry **dataTable) {
     ResetBillboardAnimator(animator);
     animator->mBillboard = billboard;
     animator->mDataTable = dataTable;

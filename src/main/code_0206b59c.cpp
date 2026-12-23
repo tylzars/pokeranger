@@ -63,9 +63,9 @@ void SetEffectHiddenBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 hi
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             if (hidden != 0) {
-                effect->mUnk_84 |= 1;
+                effect->mDrawFlags |= 1;
             } else {
-                effect->mUnk_84 &= ~1;
+                effect->mDrawFlags &= ~1;
             }
         }
     }

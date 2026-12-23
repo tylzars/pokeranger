@@ -13,35 +13,35 @@ struct Unk02003260A;
 struct Unk020067acC;
 class Character;
 
-struct Unk020065d0C {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
+struct PaletteAnimCommand {
+    /* 00 */ u8 mCode;
+    /* 01 */ u8 mValue;
+    /* 02 */ u8 mSourceRow;
     /* 03 */ u8 mUnk_03;
 };
 
-struct Unk020065d0B {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
+struct PaletteAnimPlayer {
+    /* 00 */ u8 mCommandPos;
+    /* 01 */ u8 mWaitTimer;
+    /* 02 */ u8 mLoopRemaining;
+    /* 03 */ u8 mLoopStartPos;
+    /* 04 */ u8 mFlags;
 };
 
-struct Unk020065d0A {
-    /* 00 */ Unk020065d0C *mUnk_00;
-    /* 04 */ Unk020065d0B *mUnk_04;
+struct PaletteAnim {
+    /* 00 */ PaletteAnimCommand *mCommands;
+    /* 04 */ PaletteAnimPlayer *mPlayer;
 };
 
-void func_02006c08(Character *a);
+void AdvancePaletteAnim(Character *character);
 
 class ControlTurn : public Control {
 public:
-    ControlTurn(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_14(0), mUnk_18(b) {
-        mUnk_1c = 1;
-        mUnk_1d = 0;
-        mUnk_1e = 0;
-        mUnk_10 = a;
+    ControlTurn(s32 a, s32 b) : mMoveX(0), mMoveY(0), mHeading(0), mTurnPerFrame(b) {
+        mStartPending = 1;
+        mDone = 0;
+        mAtTargetFrames = 0;
+        mTargetHeading = a;
     }
     virtual ~ControlTurn() {}
     virtual void func_v2(Unk02003260A *a);
@@ -50,28 +50,28 @@ public:
     virtual s32 func_v5();
 
     /* 05 */ u8 pad_05[0x3];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
-    /* 1e */ s16 mUnk_1e;
+    /* 08 */ s32 mMoveX;
+    /* 0c */ s32 mMoveY;
+    /* 10 */ s32 mTargetHeading;
+    /* 14 */ s32 mHeading;
+    /* 18 */ s32 mTurnPerFrame;
+    /* 1c */ u8 mStartPending;
+    /* 1d */ u8 mDone;
+    /* 1e */ s16 mAtTargetFrames;
 };
 
 class ControlTurnChar : public ControlTurn {
 public:
     ControlTurnChar(Unk02003260A *a, s32 b, u8 c) : ControlTurn(0, b) {
-        mUnk_20.mCharacter = 0;
-        mUnk_28 = c;
-        SetCharacterHandle(&mUnk_20, a);
+        mTargetHandle.mCharacter = 0;
+        mTurnsOnce = c;
+        SetCharacterHandle(&mTargetHandle, a);
     }
     virtual ~ControlTurnChar() {}
     virtual void func_v2(Unk02003260A *a);
 
-    /* 20 */ CharacterHandle mUnk_20;
-    /* 28 */ u8 mUnk_28;
+    /* 20 */ CharacterHandle mTargetHandle;
+    /* 28 */ u8 mTurnsOnce;
 };
 
 class ControlMove : public Control {
@@ -82,38 +82,39 @@ public:
     virtual s32 func_v3();
     virtual s32 func_v4();
     virtual s32 func_v5();
-    void func_0200673c(Unk02003260A *a);
-    ControlMove(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_10(b), mUnk_14(0), mUnk_24() {
-        mUnk_44 = 0;
-        mUnk_48.mCharacter = 0;
-        mUnk_50 = 0;
-        mUnk_51 = 0;
-        mUnk_52 = 0;
-        mUnk_53 = 0;
+    void PlayMoveFgm(Unk02003260A *a);
+    ControlMove(s32 a, s32 b) : mMoveX(0), mMoveY(0), mArriveDistance(b), mMoveFrames(0), mFgmHandle() {
+        mPrevCommandPos = 0;
+        mOwnerHandle.mCharacter = 0;
+        mDone = 0;
+        mSavedProbeDisabled = 0;
+        mProbeFrames = 0;
+        mDistanceCount = 0;
     }
-    ControlMove(Unk020067acB *a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_10(b), mUnk_14(0), mUnk_18(*a), mUnk_24() {
-        mUnk_44 = 0;
-        mUnk_48.mCharacter = 0;
-        mUnk_50 = 0;
-        mUnk_51 = 0;
-        mUnk_52 = 0;
-        mUnk_53 = 0;
+    ControlMove(Unk020067acB *a, s32 b)
+        : mMoveX(0), mMoveY(0), mArriveDistance(b), mMoveFrames(0), mTargetPosition(*a), mFgmHandle() {
+        mPrevCommandPos = 0;
+        mOwnerHandle.mCharacter = 0;
+        mDone = 0;
+        mSavedProbeDisabled = 0;
+        mProbeFrames = 0;
+        mDistanceCount = 0;
     }
 
     /* 05 */ u8 pad_05[0x3];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ Unk020067acB mUnk_18;
-    /* 24 */ MapFgmHandle mUnk_24;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ CharacterHandle mUnk_48;
-    /* 50 */ u8 mUnk_50;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
-    /* 53 */ u8 mUnk_53;
-    /* 54 */ s32 mUnk_54[2];
+    /* 08 */ s32 mMoveX;
+    /* 0c */ s32 mMoveY;
+    /* 10 */ s32 mArriveDistance;
+    /* 14 */ s32 mMoveFrames;
+    /* 18 */ Unk020067acB mTargetPosition;
+    /* 24 */ MapFgmHandle mFgmHandle;
+    /* 44 */ s32 mPrevCommandPos;
+    /* 48 */ CharacterHandle mOwnerHandle;
+    /* 50 */ u8 mDone;
+    /* 51 */ u8 mSavedProbeDisabled;
+    /* 52 */ u8 mProbeFrames;
+    /* 53 */ u8 mDistanceCount;
+    /* 54 */ s32 mPrevDistance[2];
 };
 
 class ControlWalk : public ControlMove {
@@ -130,17 +131,17 @@ public:
     virtual ~ControlWalkPoints() {}
     virtual void func_v2(Unk02003260A *a);
 
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
+    /* 5c */ s32 mPointIndex;
+    /* 60 */ s32 mEndPointIndex;
 };
 
 class ControlRun : public ControlMove {
 public:
-    ControlRun(Unk020067acB *a, s32 b, s32 c) : ControlMove(a, b), mUnk_5c(c) {}
+    ControlRun(Unk020067acB *a, s32 b, s32 c) : ControlMove(a, b), mRunSpeed(c) {}
     virtual ~ControlRun() {}
     virtual void func_v2(Unk02003260A *a);
 
-    /* 5c */ s32 mUnk_5c;
+    /* 5c */ s32 mRunSpeed;
 };
 
 class ControlRunPoints : public ControlMove {
@@ -149,17 +150,17 @@ public:
     virtual ~ControlRunPoints() {}
     virtual void func_v2(Unk02003260A *a);
 
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+    /* 5c */ s32 mRunSpeed;
+    /* 60 */ s32 mPointIndex;
+    /* 64 */ s32 mEndPointIndex;
 };
 
 class ControlRunCurve : public ControlTurn {
 public:
-    ControlRunCurve(s32 a, s32 b, s32 c) : ControlTurn(a, 0x3244), mUnk_20(b), mUnk_24(c) {}
+    ControlRunCurve(s32 a, s32 b, s32 c) : ControlTurn(a, 0x3244), mEndHeading(b), mCurveDelayTimer(c) {}
     virtual ~ControlRunCurve() {}
     virtual void func_v2(Unk02003260A *a);
 
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ s32 mEndHeading;
+    /* 24 */ s32 mCurveDelayTimer;
 };

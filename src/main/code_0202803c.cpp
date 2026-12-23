@@ -25,8 +25,8 @@
 #pragma thumb on
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
@@ -54,7 +54,7 @@ void DrawNumberBillboard(Billboard *billboard) {
     billboard->Draw();
 }
 
-void LoadNumberData(const char *path, void **outFile, Unk02007048B **outData) {
+void LoadNumberData(const char *path, void **outFile, ObjDescEntry **outData) {
     CompressibleFile file;
     DataFile dataFile;
     u32 size;
@@ -67,7 +67,7 @@ void LoadNumberData(const char *path, void **outFile, Unk02007048B **outData) {
     bytes = (u8 *) *outFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, bytes, size);
-    *outData = (Unk02007048B *) GetDataFileEntry(&dataFile, 0);
+    *outData = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
     if (IsNumberFileOpen(&file)) {
         FS_CloseFile(&file);
     }
@@ -170,12 +170,12 @@ void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, Pokemon *c
         SetBillboardDataAndRestart(&number->mDigits[i], mgr->mCurrentDigitData);
     }
     SetBillboardDataAndRestart(&number->mOkBillboard, mgr->mOkData);
-    number->mOkBillboard.mUnk_80 = -0x8000;
-    number->mOkBillboard.mUnk_70.x = -0x1000;
-    number->mOkBillboard.mUnk_70.y = 0x1000;
-    number->mOkBillboard.mUnk_70.z = 0x1000;
+    number->mOkBillboard.mAngle = -0x8000;
+    number->mOkBillboard.mScale.x = -0x1000;
+    number->mOkBillboard.mScale.y = 0x1000;
+    number->mOkBillboard.mScale.z = 0x1000;
     SetBillboardDataAndRestart(&number->mMark, mgr->mMarkData);
-    number->mMark.mUnk_80 = -0x8000;
+    number->mMark.mAngle = -0x8000;
     number->mShowTimer = frames;
     number->mFlashTimer = 7;
     number->mScaleTimer = 0;
@@ -193,7 +193,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
             continue;
         }
         Unk020288b0A k = (Unk020288b0A) mgr->mNumbers[i].mOwnerSerial;
-        if ((s32) k == character->CharacterHandleKey::mUnk_04) {
+        if ((s32) k == character->CharacterHandleKey::mSerial) {
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0x3c);
             return;
         }
@@ -201,7 +201,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
     for (j = 0; j < 8; j++) {
         if (mgr->mNumbers[j].mOwner == NULL) {
             mgr->mNumbers[j].mOwner = character;
-            mgr->mNumbers[j].mOwnerSerial = character->CharacterHandleKey::mUnk_04;
+            mgr->mNumbers[j].mOwnerSerial = character->CharacterHandleKey::mSerial;
             mgr->mNumbers[j].mFlags = 0;
             StartCaptureNumber(mgr, &mgr->mNumbers[j], character, 0x3c);
             return;
@@ -219,7 +219,7 @@ void ShowCaptureOk(CaptureNumberMgr *mgr, Pokemon *character) {
             continue;
         }
         Unk02028814A k = (Unk02028814A) mgr->mNumbers[i].mOwnerSerial;
-        if ((s32) k == character->CharacterHandleKey::mUnk_04) {
+        if ((s32) k == character->CharacterHandleKey::mSerial) {
             mgr->mNumbers[i].mFlags = CAPTURE_NUMBER_OK;
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0xf0);
             mgr->mNumbers[i].mScaleTimer = 0x34;
@@ -266,13 +266,13 @@ void AdvanceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, s32 last
     u32 i;
     for (i = 0; i <= lastDigit; i++) {
         Billboard *billboard = &number->mDigits[i];
-        if (IsAnimEnding(&billboard->mAnim, number->mDigits[i].mUnk_30) == 0) {
+        if (IsAnimEnding(&billboard->mAnim, number->mDigits[i].mData) == 0) {
             AdvanceBillboardAnim(billboard);
         }
-        number->mDigits[i].mUnk_80 = -0x8000;
-        number->mDigits[i].mUnk_70.x = -scale;
-        number->mDigits[i].mUnk_70.y = scale;
-        number->mDigits[i].mUnk_70.z = 0x1000;
+        number->mDigits[i].mAngle = -0x8000;
+        number->mDigits[i].mScale.x = -scale;
+        number->mDigits[i].mScale.y = scale;
+        number->mDigits[i].mScale.z = 0x1000;
     }
 }
 
@@ -284,36 +284,36 @@ void SetCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center
         StartDivide(value, 1000);
         PlaceCaptureDigits(mgr, number, center, 3, hasMark);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[3].mAnim, number->mDigits[3].mUnk_30, quotient);
+        SetAnim(&number->mDigits[3].mAnim, number->mDigits[3].mData, quotient);
         StartDivide(remainder, 100);
         AdvanceCaptureDigits(mgr, number, 3, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[2].mAnim, number->mDigits[2].mUnk_30, quotient);
+        SetAnim(&number->mDigits[2].mAnim, number->mDigits[2].mData, quotient);
         StartDivide(remainder, 10);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mData, quotient);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mData, remainder);
     } else if (value > 99) {
         StartDivide(value, 100);
         PlaceCaptureDigits(mgr, number, center, 2, hasMark);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[2].mAnim, number->mDigits[2].mUnk_30, quotient);
+        SetAnim(&number->mDigits[2].mAnim, number->mDigits[2].mData, quotient);
         StartDivide(remainder, 10);
         AdvanceCaptureDigits(mgr, number, 2, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mData, quotient);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mData, remainder);
     } else if (value > 9) {
         StartDivide(value, 10);
         PlaceCaptureDigits(mgr, number, center, 1, hasMark);
         AdvanceCaptureDigits(mgr, number, 1, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mData, quotient);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mData, remainder);
     } else {
         PlaceCaptureDigits(mgr, number, center, 0, hasMark);
         AdvanceCaptureDigits(mgr, number, 0, scale);
-        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, number->mValue);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mData, number->mValue);
     }
 }
 
@@ -322,9 +322,9 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     s32 scale;
     s32 posX = number->mOkPosX;
     s32 posY = number->mOkPosY;
-    posZ = number->mDigits[0].mUnk_4c.z;
+    posZ = number->mDigits[0].mBillboardPos.z;
     Vec3 pos;
-    if (IsAnimEnding(&number->mOkBillboard.mAnim, number->mOkBillboard.mUnk_30) == 0) {
+    if (IsAnimEnding(&number->mOkBillboard.mAnim, number->mOkBillboard.mData) == 0) {
         AdvanceBillboardAnim(&number->mOkBillboard);
     }
     pos.x = posX;
@@ -332,9 +332,9 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     pos.z = posZ;
     SetBillboardPosition(&number->mOkBillboard, &pos);
     scale = AdvanceOkScale(mgr, number);
-    number->mOkBillboard.mUnk_70.x = -scale;
-    number->mOkBillboard.mUnk_70.y = scale;
-    number->mOkBillboard.mUnk_70.z = 0x1000;
+    number->mOkBillboard.mScale.x = -scale;
+    number->mOkBillboard.mScale.y = scale;
+    number->mOkBillboard.mScale.z = 0x1000;
     if (number->mShowTimer != 0) {
         number->mShowTimer = number->mShowTimer - 1;
     } else {

@@ -18,7 +18,7 @@ void RefreshMapFgmVolume(MapFgmHandle *handle);
 
 struct Unk02003260A;
 struct Unk02040018R;
-struct Unk02007048B;
+struct ObjDescEntry;
 class Map;
 struct Unk020519ccB;
 class Unk020519ccG;
@@ -69,12 +69,12 @@ public:
     virtual s32 func_020022f0();
     virtual s32 func_02003e88(s32 a);
     virtual void func_020023b8();
-    virtual Unk02007048B **func_020023fc();
+    virtual ObjDescEntry **func_020023fc();
     virtual void func_02002430();
     virtual void func_020045d4();
     virtual void func_0200455c();
-    virtual void vfunc_14();
-    virtual s32 func_v70(s32 a, s32 b);
+    virtual void UpdateTouchArea();
+    virtual s32 TryTouch(s32 a, s32 b);
     virtual void func_v2(CollCommon *b);
 
     /* 480 */ Unk020519ccG *mList;
@@ -92,5 +92,5 @@ public:
     /* 4a4 */ CharacterHandle mCollector;
     /* 4ac */ s32 mRiseVelocity;
     /* 4b0 */ s32 mRiseOffset;
-    /* 4b4 */ Unk02007048B *mBillboardFiles[2];
+    /* 4b4 */ ObjDescEntry *mBillboardFiles[2];
 };

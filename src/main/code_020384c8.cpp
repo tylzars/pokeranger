@@ -92,7 +92,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             if (mHidesWhileMoving == 0) {
                 TurnTowardTarget();
             }
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 if (GetAnimation() == 15) {
                     SetAnimation(13);
                 } else if (GetAnimation() == 10) {

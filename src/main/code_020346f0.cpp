@@ -45,9 +45,9 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 mHidden = 1;
-                mUnk_84 = mUnk_84 | 1;
+                mDrawFlags = mDrawFlags | 1;
                 mShadow.mHidden = 1;
                 mStep = 10;
             }
@@ -56,7 +56,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             UnkStruct_020f18c8 *o = data_020f18c8;
             o->vfunc_78(func_020022f4(), this);
             mHidden = 1;
-            mUnk_84 = mUnk_84 | 1;
+            mDrawFlags = mDrawFlags | 1;
             mShadow.mHidden = 1;
             SetCollisionEnabled(0);
             mCharacterFlags &= ~0x10;
@@ -87,7 +87,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 if (mKind == 0 || mKind == 2) {
                     PlayWazaSound(gWazaSound, 0x2053);
                 }
@@ -104,7 +104,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 SetAnimation(0);
                 SetState(4);
             }
@@ -342,7 +342,7 @@ void Pokemon::UpdateState106(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -363,7 +363,7 @@ void Pokemon::UpdateState107(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -460,7 +460,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             break;
         }
         case 11:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 SetAnimation(0);
                 mStep = 20;
             }

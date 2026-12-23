@@ -16,10 +16,10 @@ inline MapFgmHandle::~MapFgmHandle() {
 }
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0x7f;
+    mList = 0;
+    mPrevHandle = 0;
+    mNextHandle = 0;
+    mVolume = 0x7f;
 }
 
 inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
@@ -29,7 +29,7 @@ inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
 inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)
     : ControlWalk(a, CONTROL_WALK_ARRIVE_DISTANCE) {
     mHomePending = 1;
-    mUnk_50 = 1;
+    mDone = 1;
 }
 
 inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}

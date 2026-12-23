@@ -35,6 +35,6 @@ void SetEffectBaseAlpha(EffectBase *effect, s32 alpha);
 void SetEffectBasePolygonId(EffectBase *effect, s32 polygonId);
 void DrawEffectBase(EffectBase *effect);
 void AdvanceEffectBase(EffectBase *effect);
-Unk02007048B *GetEffectBaseEntry(EffectBase *effect, s32 index);
-Unk02007048B *FindEffectBaseEntry(EffectBase *effect, char *name);
+ObjDescEntry *GetEffectBaseEntry(EffectBase *effect, s32 index);
+ObjDescEntry *FindEffectBaseEntry(EffectBase *effect, char *name);
 void LoadEffectBaseFile(EffectBase *effect, char *path);

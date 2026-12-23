@@ -28,7 +28,7 @@ void Pokemon::SetBodyOffsetAndRadius(s32 enable) {
         y = (y + yShift) << 9;
         z = z << 9;
         if (mGrown != 0) {
-            scale = mUnk_70.x / 16;
+            scale = mScale.x / 16;
             mBodyRadius = ((scale * mRecord->mBodyRadius) >> 12) << 9;
             x = (x * scale) >> 12;
             y = (y * scale) >> 12;

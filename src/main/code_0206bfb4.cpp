@@ -255,16 +255,16 @@ void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
     if (effect->mVariant == 1) {
         if ((u32) (GetHeadingQuadrant(heading) - 2) <= 1) {
             effect->mAnimId = 1;
-            SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
+            SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
             return;
         }
         effect->mAnimId = 0;
-        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
         return;
     }
     if (effect->mVariant == 2) {
         effect->mAnimId = GetHeadingQuadrant(heading);
-        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
     }
 }
 
@@ -286,7 +286,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
                 break;
         }
         effect->mAnimId = (u8) animId;
-        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
     } else if (effect->mVariant == 2) {
         switch (directionMode) {
             case 0:
@@ -325,7 +325,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
                 break;
         }
         effect->mAnimId = (u8) animId;
-        SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
     }
 }
 

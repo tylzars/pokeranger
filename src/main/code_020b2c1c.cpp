@@ -363,7 +363,7 @@ SaveStore *InitSaveStore(SaveStore *store) {
 
 SaveStore *ReleaseSaveStore(SaveStore *store) {
     if (store->mDirectory != NULL) {
-        func_020b0e6c(data_020f1870, 0, store->mDirectory);
+        FreeArenaHeapBlock(gArenaHeaps, 0, store->mDirectory);
     }
     return store;
 }
@@ -388,7 +388,7 @@ s32 MountSaveStore(SaveStore *store, SaveStoreParams *params) {
     size = store->mEntryMax * SAVE_ENTRY_SIZE + SAVE_DIRECTORY_HEADER_SIZE;
     IdentifyCardBackup(gCardBackup, params->mBackupType);
     store->mDirectorySize = RoundUpToSector(store, size);
-    store->mDirectory = (SaveDirectory *) func_020b0e98(data_020f1870, 0, store->mDirectorySize);
+    store->mDirectory = (SaveDirectory *) AllocArenaHeapBlock(gArenaHeaps, 0, store->mDirectorySize);
     result = LoadSaveDirectory(store, 0);
     if (result != 0) {
         result = LoadSaveDirectory(store, 1);

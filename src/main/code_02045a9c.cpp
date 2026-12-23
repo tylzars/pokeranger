@@ -7,8 +7,8 @@
 
 void UpdateTouch(TPTargetMgr &mgr) {
     TPTarget *object;
-    for (object = mgr.mHead; object != NULL; object = object->mUnk_04) {
-        object->vfunc_14();
+    for (object = mgr.mHead; object != NULL; object = object->mNextTPTarget) {
+        object->UpdateTouchArea();
     }
     mgr.UpdatePlayerTouch(0);
 }

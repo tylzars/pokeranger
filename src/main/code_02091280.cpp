@@ -195,8 +195,8 @@ Vec3 Yakumono::func_02002398() {
     return position;
 }
 
-s32 Yakumono::func_v70(s32 a, s32 b) {
-    Character::func_v70(a, b);
+s32 Yakumono::TryTouch(s32 a, s32 b) {
+    Character::TryTouch(a, b);
     return 1;
 }
 
@@ -204,7 +204,7 @@ s32 Yakumono::func_02003e88(s32 a) {
     return Character::func_02003e88(a);
 }
 
-void Yakumono::vfunc_14() {
+void Yakumono::UpdateTouchArea() {
     Unk02040018F *screenView;
     if (MapAccess::mUnk_00 != NULL) {
         Unk02040018F screen = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
@@ -213,9 +213,9 @@ void Yakumono::vfunc_14() {
         s32 y = screenView->mUnk_04;
         s32 offsetX = mDrawDesc->mTouchOffsetX;
         s32 offsetY = mDrawDesc->mTouchOffsetY;
-        TPTarget::mUnk_18 = x + offsetX;
-        TPTarget::mUnk_1c = y - offsetY;
-        TPTarget::mUnk_20 = vfunc_08()->z;
+        TPTarget::mScreenX = x + offsetX;
+        TPTarget::mScreenY = y - offsetY;
+        TPTarget::mTouchDepth = vfunc_08()->z;
     }
 }
 
@@ -253,10 +253,10 @@ void StartYakumonoReactionByIndex(Yakumono *yakumono, s32 reactionIndex, s32 pla
 
 BOOL SetYakumonoObjDesc(Yakumono *yakumono, s32 descIndex) {
     s32 i;
-    if (func_020053c8(yakumono, descIndex) == 0) {
+    if (SetCharacterObjDesc(yakumono, descIndex) == 0) {
         for (i = 0; i < 19; i++) {
             if (yakumono->mObjDescs[i] != NULL) {
-                func_020053c8(yakumono, i);
+                SetCharacterObjDesc(yakumono, i);
                 break;
             }
         }
@@ -287,11 +287,11 @@ void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
         }
         SetVec(&scale, scaleFactor << 4, scaleFactor << 4, 0x1000);
         Billboard *billboard = yakumono->mSecondBillboard;
-        billboard->mUnk_70.x = scale.x;
-        billboard->mUnk_70.y = scale.y;
-        billboard->mUnk_70.z = scale.z;
+        billboard->mScale.x = scale.x;
+        billboard->mScale.y = scale.y;
+        billboard->mScale.z = scale.z;
         SetBillboardPosition(yakumono->mSecondBillboard, yakumono->vfunc_08());
-        yakumono->mSecondBillboard->mUnk_87 = yakumono->mUnk_87;
+        yakumono->mSecondBillboard->mPaletteRow = yakumono->mPaletteRow;
     }
 }
 
@@ -301,7 +301,7 @@ BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono) {
     if (billboard == NULL) {
         return TRUE;
     }
-    return IsAnimEnding(&billboard->mAnim, billboard->mUnk_30);
+    return IsAnimEnding(&billboard->mAnim, billboard->mData);
 }
 
 void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {

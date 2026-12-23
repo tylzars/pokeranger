@@ -5,9 +5,9 @@
 
 s32 UpdateBillboardPalette(Billboard *billboard) {
     s32 result;
-    if ((*(const u16 *) &billboard->mUnk_84 & 0x100) > 0) {
-        billboard->mUnk_84 &= ~0x100;
-        result = BlendBillboardPalette(&billboard->mUnk_8c, billboard->mUnk_30);
+    if ((*(const u16 *) &billboard->mDrawFlags & 0x100) > 0) {
+        billboard->mDrawFlags &= ~0x100;
+        result = BlendBillboardPalette(&billboard->mPaletteBlend, billboard->mData);
     } else {
         result = 0;
     }

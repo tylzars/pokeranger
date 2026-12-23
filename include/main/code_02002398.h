@@ -10,11 +10,11 @@
 #include "main/code_020075cc.h"
 #include "main/code_0206a318.h"
 
-struct Unk020065d0A;
+struct PaletteAnim;
 struct Unk02003260A;
 class Control;
 struct ScriptThread;
-struct Unk02007048B;
+struct ObjDescEntry;
 struct HitArea;
 class Map;
 struct CharacterMgr;
@@ -96,7 +96,7 @@ public:
     virtual void func_020023c8(s32 a);
     virtual void func_020023f4(s32 a);
     virtual s32 func_020023f8(s32 a, s32 b, s32 c);
-    virtual Unk02007048B **func_020023fc();
+    virtual ObjDescEntry **func_020023fc();
     virtual void func_02002400();
     virtual void func_02002404();
     virtual s32 func_02002408();
@@ -118,7 +118,7 @@ public:
     virtual void func_020045d4();
     virtual void func_0200455c();
     virtual void Draw();
-    virtual s32 func_v70(s32 a, s32 b);
+    virtual s32 TryTouch(s32 a, s32 b);
     virtual Vec3 func_02002434();
     virtual void func_02002474(Vec3 *a);
     virtual void func_02002458(s32 a, s32 b, s32 c);
@@ -208,5 +208,5 @@ public:
     /* 474 */ ScriptThread *mUnk_474;
     /* 478 */ u16 mUnk_478;
     /* 47a */ u8 pad_47a[0x2];
-    /* 47c */ Unk020065d0A *mUnk_47c;
+    /* 47c */ PaletteAnim *mUnk_47c;
 };

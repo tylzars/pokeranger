@@ -105,10 +105,10 @@ static const DragonFireTiming gDragonFireTimingTable[9] = {
 enum Unk0205dbd4F { Unk0205dbd4F_0 };
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = NULL;
-    mUnk_14 = 0;
-    mUnk_18 = NULL;
-    mUnk_1c = 0x7f;
+    mList = NULL;
+    mPrevHandle = 0;
+    mNextHandle = NULL;
+    mVolume = 0x7f;
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
@@ -191,9 +191,9 @@ MapSpecialFgmPoint::MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 
     mPoints = (MapFgmPoint *) AllocBlock(mPointCount * 0x30);
     for (i = 0; i < mPointCount; i++) {
         MapFgmPointParams *param;
-        mFgmHandles[i].func_v8(0);
+        mFgmHandles[i].SetVolume(0);
         param = &params[i];
-        mFgmHandles[i].func_v2(param->mFgmId);
+        mFgmHandles[i].Play(param->mFgmId);
         Vec3 originForX = map->mUnk_19ec;
         mPoints[i].mX = (param->mX << 9) + originForX.x;
         Vec3 originForZ = map->mUnk_19ec;
@@ -211,7 +211,7 @@ MapSpecialFgmPoint::MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 
 MapSpecialFgmPoint::~MapSpecialFgmPoint() {
     s32 i;
     for (i = 0; i < mPointCount; i++) {
-        mFgmHandles[i].func_v4(0);
+        mFgmHandles[i].Stop(0);
     }
     delete[] mFgmHandles;
     FreeBlock(mPoints);
@@ -242,7 +242,7 @@ void MapSpecialFgmPoint::Update() {
         s32 volume;
         s32 distance;
         if (stopped != 0) {
-            mFgmHandles[i].func_v4(noFade);
+            mFgmHandles[i].Stop(noFade);
             continue;
         }
         if (CheckCondition(gMissionState, &mPoints[i].mFirstCondition) == 0) {
@@ -251,8 +251,8 @@ void MapSpecialFgmPoint::Update() {
         if (CheckCondition(gMissionState, &mPoints[i].mSecondCondition) == 0) {
             continue;
         }
-        if (mFgmHandles[i].func_v6() == 0) {
-            mFgmHandles[i].func_v2(mPoints[i].mFgmId);
+        if (mFgmHandles[i].IsPlaying() == 0) {
+            mFgmHandles[i].Play(mPoints[i].mFgmId);
         }
         if (mPoints[i].mX == 0 && mPoints[i].mZ == 0) {
             volume = mPoints[i].mNearVolume;
@@ -287,7 +287,7 @@ void MapSpecialFgmPoint::Update() {
             volume = ((volume * mVolumeScale) << 12) / MAP_FGM_VOLUME_SCALE_FULL >> 12;
         }
         if (volume != GetMapFgmVolume(&mFgmHandles[i])) {
-            mFgmHandles[i].func_v8(volume);
+            mFgmHandles[i].SetVolume(volume);
         }
     }
 }
@@ -451,11 +451,11 @@ void MapSpecial::StopScriptFgm(s32 fgmId, s32 fadeFrames) {
     if (fgmId != 0) {
         if (fgmId == mScriptFgms[0].mFgmId) {
             mScriptFgms[0].mFgmId = 0;
-            (&mScriptFgms[0].mFgmHandle)->func_v4(fadeFrames);
+            (&mScriptFgms[0].mFgmHandle)->Stop(fadeFrames);
         }
     } else if (mScriptFgms[0].mFgmId != 0) {
         mScriptFgms[0].mFgmId = 0;
-        (&mScriptFgms[0].mFgmHandle)->func_v4(fadeFrames);
+        (&mScriptFgms[0].mFgmHandle)->Stop(fadeFrames);
     }
 }
 
@@ -467,8 +467,8 @@ void MapSpecial::UpdateScriptFgm() {
         }
         if (mScriptFgms[0].mFgmId != 0) {
             MapFgmHandle *handle = &mScriptFgms[0].mFgmHandle;
-            if (handle->func_v6() == 0) {
-                handle->func_v2(mScriptFgms[0].mFgmId);
+            if (handle->IsPlaying() == 0) {
+                handle->Play(mScriptFgms[0].mFgmId);
             }
         }
         if (g == 0) {

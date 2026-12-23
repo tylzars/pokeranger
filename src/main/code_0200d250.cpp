@@ -70,7 +70,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
     s32 angle;
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_508[i].func_v8(volume);
+        mUnk_508[i].SetVolume(volume);
     }
     if (volume == 0) {
         return;
@@ -134,15 +134,15 @@ void UnkStruct_02007bc4::UpdateSounds() {
                 soundId = GetStepFgm(ground);
             }
             if (soundId != 0) {
-                mUnk_508[0].func_v2(soundId);
+                mUnk_508[0].Play(soundId);
             }
         }
     }
     MapFgmHandle *n = &mUnk_508[1];
     if (mUnk_5f0 == 63) {
         if (n->IsNotPlayingNumber(97) != 0) {
-            n->func_v4(0);
-            n->func_v2(97);
+            n->Stop(0);
+            n->Play(97);
             mUnk_54c = 97;
         }
     } else if ((u32) (mUnk_5f0 - 3) <= 3) {
@@ -157,32 +157,32 @@ void UnkStruct_02007bc4::UpdateSounds() {
                 NormalizeVec(&move);
                 if (VEC_DotProduct(&facing, &move) < 0) {
                     if (n->IsNotPlayingNumber(99) != 0) {
-                        n->func_v4(0);
-                        n->func_v2(99);
+                        n->Stop(0);
+                        n->Play(99);
                         mUnk_54c = 99;
                     }
-                } else if (n->func_v6() != 0) {
-                    n->func_v4(0);
+                } else if (n->IsPlaying() != 0) {
+                    n->Stop(0);
                     mUnk_54c = 0;
                 }
             }
         }
-    } else if (n->func_v6() != 0) {
-        n->func_v4(0);
+    } else if (n->IsPlaying() != 0) {
+        n->Stop(0);
         mUnk_54c = 0;
     }
     if (mUnk_750 == 4) {
         MapFgmHandle *loopSound = &mUnk_508[1];
         if (mUnk_54c == 0) {
             mUnk_54c = 71;
-            loopSound->func_v2(mUnk_54c);
+            loopSound->Play(mUnk_54c);
             mUnk_548 = 0;
-        } else if (loopSound->func_v5(mUnk_54c) == 0) {
-            loopSound->func_v2(mUnk_54c);
+        } else if (loopSound->IsPlayingNumber(mUnk_54c) == 0) {
+            loopSound->Play(mUnk_54c);
             mUnk_548 = 0;
         }
         if (mUnk_548++ == 300) {
-            mUnk_508[0].func_v2(72);
+            mUnk_508[0].Play(72);
             mUnk_548 = 0;
         }
     }

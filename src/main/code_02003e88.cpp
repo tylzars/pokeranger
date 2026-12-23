@@ -35,61 +35,61 @@ s32 ModeBase::func_v30(s32 a, s32 b, Unk02003260A *c) {
 }
 
 s32 ModeMgr::func_v30(s32 a, s32 b, Unk02003260A *c) {
-    if (mUnk_00064 != 0) {
+    if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v30(a, b, c);
     }
     return 0;
 }
 
-s32 Character::func_02003e88(s32 a) {
-    s32 b;
-    s32 c;
-    Map *g;
-    MapSpawnMgr *h;
-    s32 d;
+s32 Character::func_02003e88(s32 playerIndex) {
+    s32 scriptId;
+    s32 talkScriptId;
+    Map *map;
+    MapSpawnMgr *spawns;
+    s32 mapScript;
     if ((mCharacterFlags & 0xe000) != 0 || ((func_02002290() == 3 || func_02002290() == 4) && func_02002408() != 0)) {
         return 0;
     }
     if (mUnk_46c != 0) {
-        data_020f18c8->vfunc_112(a, mUnk_46c, this, 1);
+        data_020f18c8->vfunc_112(playerIndex, mUnk_46c, this, 1);
         return 1;
     }
     if (gMissionState != 0) {
-        b = FindYakuQueuedScriptId(gMissionData, this);
-        if (b != 0) {
-            data_020f18c8->vfunc_112(a, b, this, 1);
+        scriptId = FindYakuQueuedScriptId(gMissionData, this);
+        if (scriptId != 0) {
+            data_020f18c8->vfunc_112(playerIndex, scriptId, this, 1);
             return 1;
         }
     }
     if (mUnk_470 != 0) {
-        data_020f18c8->vfunc_30(a, mUnk_470, this);
+        data_020f18c8->vfunc_30(playerIndex, mUnk_470, this);
         return 1;
     }
     if (gMissionState != 0) {
-        b = FindYakuMessageId(gMissionData, this);
-        if (b != 0) {
-            data_020f18c8->vfunc_30(a, b, this);
+        scriptId = FindYakuMessageId(gMissionData, this);
+        if (scriptId != 0) {
+            data_020f18c8->vfunc_30(playerIndex, scriptId, this);
             return 1;
         }
     }
-    g = MapAccess::mUnk_00;
-    if (g != 0) {
-        h = g->mUnk_19e4;
-        if (h != 0) {
-            b = GetCharacterTalkScriptId(h, (Unk02003260A *) this);
-            c = GetCharacterTalkMessageId(h, (Unk02003260A *) this);
-            if (b != 0) {
-                data_020f18c8->vfunc_112(a, b, this, 1);
+    map = MapAccess::mUnk_00;
+    if (map != NULL) {
+        spawns = map->mUnk_19e4;
+        if (spawns != NULL) {
+            scriptId = GetCharacterTalkScriptId(spawns, (Unk02003260A *) this);
+            talkScriptId = GetCharacterTalkMessageId(spawns, (Unk02003260A *) this);
+            if (scriptId != 0) {
+                data_020f18c8->vfunc_112(playerIndex, scriptId, this, 1);
                 return 1;
             }
-            if (c != 0) {
-                data_020f18c8->vfunc_30(a, c, this);
+            if (talkScriptId != 0) {
+                data_020f18c8->vfunc_30(playerIndex, talkScriptId, this);
                 return 1;
             }
         }
-        d = func_0204f5ec(g, (Unk02003260A *) this);
-        if (d != 0) {
-            data_020f18c8->vfunc_30(a, d, this);
+        mapScript = func_0204f5ec(map, (Unk02003260A *) this);
+        if (mapScript != 0) {
+            data_020f18c8->vfunc_30(playerIndex, mapScript, this);
             return 1;
         }
     }

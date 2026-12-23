@@ -72,16 +72,16 @@ void UpdateToonBlinkAndResetScale(Pokemon *pokemon) {
         if (pokemon->mCaptureStarted != 0) {
             Vec3 countScale;
             SetVec(&countScale, 0x10000, 0x10000, 0x1000);
-            pokemon->mUnk_70.x = countScale.x;
-            pokemon->mUnk_70.y = countScale.y;
-            pokemon->mUnk_70.z = countScale.z;
+            pokemon->mScale.x = countScale.x;
+            pokemon->mScale.y = countScale.y;
+            pokemon->mScale.z = countScale.z;
         }
     } else {
         Vec3 restScale;
         SetVec(&restScale, 0x10000, 0x10000, 0x1000);
-        pokemon->mUnk_70.x = restScale.x;
-        pokemon->mUnk_70.y = restScale.y;
-        pokemon->mUnk_70.z = restScale.z;
+        pokemon->mScale.x = restScale.x;
+        pokemon->mScale.y = restScale.y;
+        pokemon->mScale.z = restScale.z;
     }
 }
 
@@ -124,16 +124,16 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
                         volume = 127;
                     }
                     if (volume > 24) {
-                        pokemon->mFgmHandle[0].func_v2(17);
-                        pokemon->mFgmHandle[0].func_v8(volume);
+                        pokemon->mFgmHandle[0].Play(17);
+                        pokemon->mFgmHandle[0].SetVolume(volume);
                     }
                 }
             } else {
-                pokemon->mFgmHandle[0].func_v2(147);
+                pokemon->mFgmHandle[0].Play(147);
             }
             StartMapShake(1);
         }
-        if (IsAnimEnding(&pokemon->mAnim, pokemon->mUnk_30) != 0) {
+        if (IsAnimEnding(&pokemon->mAnim, pokemon->mData) != 0) {
             pokemon->mUnk_6f6 = 0;
         }
     } else {
@@ -187,7 +187,7 @@ void UpdateAfterState(Pokemon *pokemon) {
             pokemon->mUnk_724 = pokemon->mUnk_724 + 1;
         }
     } else {
-        pokemon->mUnk_84 |= 1;
+        pokemon->mDrawFlags |= 1;
         pokemon->mShadow.mHidden = TRUE;
     }
     PolygonEffect *effect = pokemon->mUnk_610.mEffect;
@@ -226,8 +226,8 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     }
     if (pokemon->mUnk_464 != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
         func_02004768((UnkStruct_02007bc4 *) pokemon);
-        inputX = func_02005208((UnkStruct_02007bc4 *) pokemon);
-        inputY = func_020051fc((UnkStruct_02007bc4 *) pokemon);
+        inputX = GetCharacterMoveX((UnkStruct_02007bc4 *) pokemon);
+        inputY = GetCharacterMoveY((UnkStruct_02007bc4 *) pokemon);
         if (inputX >= 227) {
             directionBits |= 1;
         } else if (inputX <= -227) {
@@ -261,33 +261,33 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             if (strength <= 0) {
                 if (pokemon->mFlying != 0 && pokemon->vfunc_08()->y > 0) {
                     if (pokemon->GetAnimation() != 12) {
-                        func_020053c8((Character *) pokemon, 12);
+                        SetCharacterObjDesc((Character *) pokemon, 12);
                     }
                 } else {
                     if (pokemon->GetAnimation() != 0) {
-                        func_020053c8((Character *) pokemon, 0);
+                        SetCharacterObjDesc((Character *) pokemon, 0);
                     }
                 }
             } else if (strength < 0x1000) {
                 if (pokemon->mFlying != 0) {
                     if (pokemon->GetAnimation() != 13) {
-                        func_020053c8((Character *) pokemon, 13);
+                        SetCharacterObjDesc((Character *) pokemon, 13);
                     }
                 } else {
                     if (pokemon->GetAnimation() != 1) {
-                        func_020053c8((Character *) pokemon, 1);
+                        SetCharacterObjDesc((Character *) pokemon, 1);
                     }
                 }
             } else {
                 if (pokemon->GetAnimation() != 2) {
-                    if (func_020053c8((Character *) pokemon, 2) == 0) {
+                    if (SetCharacterObjDesc((Character *) pokemon, 2) == 0) {
                         if (pokemon->mFlying != 0) {
                             if (pokemon->GetAnimation() != 13) {
-                                func_020053c8((Character *) pokemon, 13);
+                                SetCharacterObjDesc((Character *) pokemon, 13);
                             }
                         } else {
                             if (pokemon->GetAnimation() != 1) {
-                                func_020053c8((Character *) pokemon, 1);
+                                SetCharacterObjDesc((Character *) pokemon, 1);
                             }
                         }
                     }
@@ -344,12 +344,12 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
                 case 14:
                 case 15:
                     if (pokemon->mUnk_4ec != 0) {
-                        func_020053c8((Character *) pokemon, 12);
+                        SetCharacterObjDesc((Character *) pokemon, 12);
                     }
                     break;
                 default:
                     if (pokemon->mUnk_4bc != 0) {
-                        func_020053c8((Character *) pokemon, 0);
+                        SetCharacterObjDesc((Character *) pokemon, 0);
                     }
                     break;
             }
@@ -463,7 +463,7 @@ void SetupInitialState(Pokemon *pokemon) {
 }
 
 void UpdateDecideState(Pokemon *pokemon) {
-    if (pokemon->mHidden != 0 && (pokemon->mUnk_84 & 1) == 0) {
+    if (pokemon->mHidden != 0 && (pokemon->mDrawFlags & 1) == 0) {
         pokemon->SpawnEffectPairBelow();
     }
     pokemon->ResetActionFields();

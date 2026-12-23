@@ -366,7 +366,7 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     mUnk_70 = b->mUnk_30;
     mUnk_59 = 1;
     mUnk_dd = 0;
-    mUnk_f8.func_v2(31);
+    mUnk_f8.Play(31);
     mUnk_f4 = 0x22;
     mUnk_f6 = 0x20;
 }
@@ -790,7 +790,7 @@ void MessageWindow::func_02099404() {
                     mUnk_88 = 0;
                     if (mUnk_f6 != 0) {
                         HSN::FgmHandle *h = &mUnk_f8;
-                        h->func_v2(mUnk_f6);
+                        h->Play(mUnk_f6);
                     }
                     c = mUnk_4c;
                     if (c == 3 || c == 5 || c == 6) {
@@ -825,7 +825,7 @@ void MessageWindow::func_02099404() {
                     mUnk_ec = 0;
                     if (mUnk_f4 != 0) {
                         HSN::FgmHandle *h = &mUnk_f8;
-                        h->func_v2(mUnk_f4);
+                        h->Play(mUnk_f4);
                     }
                     mUnk_5b = 0;
                 } else {

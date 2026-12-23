@@ -65,8 +65,8 @@ s32 Pokemon::func_020024a0() {
     return mHeading;
 }
 
-Unk02007048B **Pokemon::func_020023fc() {
-    return (Unk02007048B **) &mUnk_4bc;
+ObjDescEntry **Pokemon::func_020023fc() {
+    return (ObjDescEntry **) &mUnk_4bc;
 }
 
 s32 Pokemon::func_020022ec() {

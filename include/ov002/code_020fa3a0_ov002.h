@@ -837,7 +837,7 @@ public:
         TPTargetHpgauge();
         virtual ~TPTargetHpgauge();
         virtual s32 func_v4(s32 a, s32 b);
-        virtual s32 func_v70(s32 a, s32 b);
+        virtual s32 TryTouch(s32 a, s32 b);
     };
 
     ModeField();

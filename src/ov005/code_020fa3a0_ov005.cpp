@@ -93,26 +93,26 @@ static inline u32 func_020fcac8_inline2(CompressibleFile *f, s32 n) {
 }
 
 inline Billboard::Billboard() {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
 inline Billboard::~Billboard() {
-    DestructTextureVram(&mUnk_8c);
-    DestructTextureVram(&mUnk_3c);
+    DestructTextureVram(&mPaletteBlend);
+    DestructTextureVram(&mTexture);
 }
 
-inline Billboard::Billboard(Unk02007048B *b) {
-    ConstructTextureVram(&mUnk_3c);
-    InitPaletteBlend(&mUnk_8c);
+inline Billboard::Billboard(ObjDescEntry *b) {
+    ConstructTextureVram(&mTexture);
+    InitPaletteBlend(&mPaletteBlend);
     InitAnimPlayer(&mAnim);
     InitBillboard(this);
     SetBillboardDataAndRestart(this, b);
 }
 
-inline NameselectPlayerS::SubEffect::SubEffect(Unk02007048B *a) : Billboard(a) {}
+inline NameselectPlayerS::SubEffect::SubEffect(ObjDescEntry *a) : Billboard(a) {}
 
 NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
     DataFile u;
@@ -128,7 +128,7 @@ NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
     ReadFileData(&f, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
-    SetBillboardDataAndRestart(this, (Unk02007048B *) FindDataFileEntry(&u, "standObjDesc"));
+    SetBillboardDataAndRestart(this, (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc"));
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -165,10 +165,10 @@ NameselectPlayerS::NameselectPlayerS(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2c8(
     ReadFileData(&f, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
-    mUnk_2d0[0] = (Unk02007048B *) FindDataFileEntry(&u, "standObjDesc");
-    mUnk_2d0[1] = (Unk02007048B *) FindDataFileEntry(&u, "stand2ObjDesc");
-    mUnk_2d0[2] = (Unk02007048B *) FindDataFileEntry(&u, "poseObjDesc");
-    mUnk_2d0[3] = (Unk02007048B *) FindDataFileEntry(&u, "pose_koObjDesc");
+    mUnk_2d0[0] = (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc");
+    mUnk_2d0[1] = (ObjDescEntry *) FindDataFileEntry(&u, "stand2ObjDesc");
+    mUnk_2d0[2] = (ObjDescEntry *) FindDataFileEntry(&u, "poseObjDesc");
+    mUnk_2d0[3] = (ObjDescEntry *) FindDataFileEntry(&u, "pose_koObjDesc");
     func_ov005_020fd08c(this, 0);
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
@@ -190,12 +190,12 @@ void func_ov005_020fd190(NameselectPlayerS *a) {
     if (a->mUnk_2cd != 0) {
         a->mUnk_2cd--;
         if (a->mUnk_2cd == 0) {
-            a->mUnk_2b8.func_v2(18);
+            a->mUnk_2b8.Play(18);
         }
     }
     if (a->mUnk_2b4 != 0) {
         AdvanceBillboardAnim(a->mUnk_2b4);
-        if (IsAnimEnding(&a->mUnk_2b4->mAnim, a->mUnk_2b4->mUnk_30) != 0) {
+        if (IsAnimEnding(&a->mUnk_2b4->mAnim, a->mUnk_2b4->mData) != 0) {
             delete a->mUnk_2b4;
             a->mUnk_2b4 = 0;
         }
@@ -241,7 +241,7 @@ void func_ov005_020fd03c(NameselectPlayerS::SubEffect *a) {
 NameselectSetString::NameselectSetString(s32 a) {
     DataFile u;
     CompressibleFile f;
-    Unk02007048B *t;
+    ObjDescEntry *t;
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;
@@ -253,7 +253,7 @@ NameselectSetString::NameselectSetString(s32 a) {
     ReadFileData(&f, mUnk_1c, 0);
     DC_FlushRange(mUnk_1c, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_1c, GetFileDataSize(&f));
-    t = (Unk02007048B *) FindDataFileEntry(&u, "standObjDesc");
+    t = (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc");
     mUnk_10 = new NameselectSetString::NameselectCursor(t);
     mUnk_14 = new NameselectSetString::NameselectCursor(t);
     mUnk_18 = new NameselectSetString::NameselectCursor(t);
@@ -342,7 +342,7 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
                     } else {
                         a->mUnk_24 = 1;
                     }
-                    a->mUnk_00.func_v2(34);
+                    a->mUnk_00.Play(34);
                     return 1;
                 }
                 if (y == 3) {
@@ -357,7 +357,7 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
                         }
                         b[a->mUnk_21] = 0;
                     }
-                    a->mUnk_00.func_v2(32);
+                    a->mUnk_00.Play(32);
                     return 0;
                 }
             }
@@ -368,7 +368,7 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
                     if (a->mUnk_21 < a->mUnk_20 - 1) {
                         a->mUnk_21 = a->mUnk_21 + 1;
                     }
-                    a->mUnk_00.func_v2(34);
+                    a->mUnk_00.Play(34);
                     a->mUnk_24 = 1;
                     return 0;
                 }
@@ -425,7 +425,7 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
                     a->mUnk_21 = a->mUnk_21 + 1;
                 }
             }
-            a->mUnk_00.func_v2(34);
+            a->mUnk_00.Play(34);
             a->mUnk_24 = 1;
         }
     }
@@ -438,12 +438,12 @@ void func_ov005_020fcab0(NameselectSetString *a) {
     a->mUnk_18->func_ov005_020fc968();
 }
 
-NameselectSetString::NameselectCursor::NameselectCursor(Unk02007048B *b) {
+NameselectSetString::NameselectCursor::NameselectCursor(ObjDescEntry *b) {
     mUnk_2b0 = 0;
     mUnk_2b2 = 15;
     SetBillboardDataAndRestart(this, b);
-    SetAnim(&mAnim, mUnk_30, mUnk_2b0);
-    mUnk_84 |= 1;
+    SetAnim(&mAnim, mData, mUnk_2b0);
+    mDrawFlags |= 1;
 }
 
 NameselectSetString::NameselectCursor::~NameselectCursor() {}
@@ -452,7 +452,7 @@ void NameselectSetString::NameselectCursor::func_ov005_020fc9a4() {
     if (mUnk_2b1 > 0) {
         mUnk_2b1--;
         if (mUnk_2b1 == 0) {
-            mUnk_84 |= 1;
+            mDrawFlags |= 1;
         }
     }
 }
@@ -468,11 +468,11 @@ void NameselectSetString::NameselectCursor::func_ov005_020fc8f0(s8 a, s32 b, s32
     Vec3 v;
     mUnk_2b0 = a;
     mUnk_2b1 = e;
-    SetAnim(&mAnim, mUnk_30, mUnk_2b0);
+    SetAnim(&mAnim, mData, mUnk_2b0);
     if (mUnk_2b1 == 0) {
-        mUnk_84 |= 1;
+        mDrawFlags |= 1;
     } else {
-        mUnk_84 &= ~1;
+        mDrawFlags &= ~1;
     }
     SetVec(&v, (b - 128) << 5, (c - 96) << 5, d);
     SetBillboardPosition(this, &v);
@@ -856,7 +856,7 @@ s32 MenuNameselectFirst::func_v26() {
             mUnk_1640--;
         } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0 ||
                    (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
-            mUnk_0004.func_v2(33);
+            mUnk_0004.Play(33);
             func_v4();
         }
     } else if (func_v5() != 0) {
@@ -924,7 +924,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     CopyVec(&mUnk_10c8.mUnk_10, &x);
     SetVec(&y, -0x800, 0x400, 0x400);
     mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
-    mUnk_1128->mUnk_84 &= ~1;
+    mUnk_1128->mDrawFlags &= ~1;
     SetBillboardPosition(mUnk_1128, &y);
     mUnk_1128->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     func_ov005_020fd08c(mUnk_1128, 0);
@@ -970,7 +970,7 @@ s32 MenuNameselectInput::func_v2() {
                 }
                 break;
             case 1:
-                if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mUnk_30) != 0) {
+                if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mData) != 0) {
                     func_ov005_020fd08c(mUnk_1128, 0);
                 }
                 break;
@@ -1025,7 +1025,7 @@ s32 MenuNameselectInput::func_v2() {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mUnk_30) != 0) {
+            if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mData) != 0) {
                 mUnk_1128->mAnim.mFlags |= ANIM_FLAG_PAUSED;
                 func_v4();
             }
@@ -1175,13 +1175,13 @@ s32 MenuNameselectConfirm::func_v2() {
             s32 r = func_ov005_020fa66c(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             switch (r) {
                 case 14:
-                    mUnk_0004.func_v2(33);
+                    mUnk_0004.Play(33);
                     mUnk_1178 = 3;
                     func_0208e938(&mUnk_10a0, (u8) r, 6, 6, 2, 10, 5);
                     mUnk_1174 = 34;
                     break;
                 case 15:
-                    mUnk_0004.func_v2(32);
+                    mUnk_0004.Play(32);
                     mUnk_1178 = 3;
                     func_0208e938(&mUnk_10a0, (u8) r, 6, 6, 2, 10, 5);
                     mUnk_1174 = 32;
@@ -1329,7 +1329,7 @@ s32 MenuNameselectFinish::func_v26() {
                     mUnk_165c = 1;
                     mUnk_1658 = 120;
                     SetObjParked(mUnk_1644, 0);
-                    mUnk_1648.func_v2(107);
+                    mUnk_1648.Play(107);
                 }
                 break;
             case 1:

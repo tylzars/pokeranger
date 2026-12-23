@@ -60,7 +60,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     s32 m;
     u8 o;
     u8 q;
-    func_02004388((Character *) a);
+    UpdateCharacterInView((Character *) a);
     a->mUnk_40c = 0;
     a->mUnk_40e = 0x7fff;
     if ((a->mUnk_418 & 0x10000) == 0) {
@@ -98,7 +98,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
         a->mUnk_412 = o;
     } else if ((m & 4) != 0) {
         if (a->mUnk_448 == 120) {
-            func_020050cc(a, 1);
+            SetCondition8EffectHold(a, 1);
         } else {
             p = a->mUnk_448 % 120;
             if (p == 0) {
@@ -126,7 +126,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     } else if ((m & 0x100) != 0) {
         a->mUnk_449++;
         if (a->mUnk_449 == 120) {
-            func_02004f54(a, 1);
+            SetCondition4EffectHold(a, 1);
         }
     }
     if ((a->mUnk_41c & 0x300) > 0) {
@@ -193,7 +193,7 @@ void func_02004768(UnkStruct_02007bc4 *a) {
     }
     if (a->mUnk_3fc != 0 || a->mUnk_400 != 0) {
         if ((a->mUnk_418 & 0x1000) != 0) {
-            func_02005598(a, a->func_020051a8());
+            TurnCharacterTowardHeading(a, a->func_020051a8());
         }
         b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
         d = a->mUnk_3cc;

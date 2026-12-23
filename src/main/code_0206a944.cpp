@@ -23,7 +23,7 @@
 
 EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) {
     EffectReqCsvRow *request;
-    Unk02007048B *data;
+    ObjDescEntry *data;
     EffectCsvRow *row;
     EffectControl *effect;
     u32 endKind;
@@ -41,10 +41,10 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             }
             SetBillboardData(effect, data);
             ResetBillboardAnim(effect);
-            effect->mUnk_84 &= ~1;
+            effect->mDrawFlags &= ~1;
             SetBillboardPosition(effect, &emitter->mPos);
             effect->mUnk_332 = 0x7fff;
-            effect->mUnk_80 = 0;
+            effect->mAngle = 0;
             effect->mUnk_2b6 = emitter->mEffectId;
             life = emitter->mLifeFrameCount;
             if (life != 0xffff) {
@@ -76,7 +76,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
                 SetEffectBaseAlpha(effect, effect->mUnk_2f0_0);
             }
             effect->mAnimId = 0;
-            SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);
+            SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
             effect->mUnk_310 = GetDivideQuotient();
             StartDivide(row->mStartSizePercent << 16, 100);
             effect->mUnk_2f6_4 = row->mColorAnimId;
@@ -180,7 +180,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
                 SetEffectAnimByOwnerAnim(effect, character->mUnk_2a8[1], character->mUnk_404);
             }
             if (emitter->mHidden != 0) {
-                effect->mUnk_84 |= 1;
+                effect->mDrawFlags |= 1;
             }
             return effect;
         }

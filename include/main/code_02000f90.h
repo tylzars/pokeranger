@@ -10,12 +10,12 @@
 #pragma push
 #pragma thumb off
 
-struct Unk02000b88B;
+struct InitializeParams;
 
-struct Unk020b0e6cB {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ OSArenaId mUnk_08;
+struct ArenaHeap {
+    /* 00 */ void *mBlock;
+    /* 04 */ s32 mHeap;
+    /* 08 */ OSArenaId mArenaId;
 };
 
 namespace HSN {
@@ -23,7 +23,7 @@ class Initialize;
 }
 extern HSN::Initialize *gInitialize;
 extern s32 *data_020f186c;
-extern Unk020b0e6cB *data_020f1870;
+extern ArenaHeap *gArenaHeaps;
 
 namespace HSN {
 
@@ -40,23 +40,23 @@ public:
 class Initialize : public Singleton<Initialize> {
 public:
     Initialize();
-    Initialize(Unk02000b88B *a);
+    Initialize(InitializeParams *a);
     static void operator delete(void *a) {
         ::operator delete(a);
     }
     virtual ~Initialize() {
         data_020f186c = 0;
-        ClearExceptionHandlerPointer(&mUnk_1c);
-        data_020f1870 = 0;
+        ClearExceptionHandlerPointer(&mExceptionHandler);
+        gArenaHeaps = 0;
     }
-    virtual void func_02000fe0() {}
-    void func_020b0d20();
+    virtual void CreateTextureVramMgr() {}
+    void InitDevices();
 
-    /* 04 */ Unk020b0e6cB mUnk_04[2];
-    /* 1c */ s32 mUnk_1c;
+    /* 04 */ ArenaHeap mArenaHeaps[2];
+    /* 1c */ s32 mExceptionHandler;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ CardBackup mUnk_24;
-    /* 34 */ s32 mUnk_34;
+    /* 24 */ CardBackup mCardBackup;
+    /* 34 */ s32 mLockId;
 };
 
 } // namespace HSN

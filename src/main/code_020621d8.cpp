@@ -605,7 +605,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
     if (gauge->mLevelFgmTimer != 0) {
         gauge->mLevelFgmTimer--;
         if (gauge->mLevelFgmTimer == 0 && gauge->mHp != 0) {
-            gauge->mFgmHandle.func_v2(gauge->mLevelFgmId);
+            gauge->mFgmHandle.Play(gauge->mLevelFgmId);
         }
     }
     if (redraw != FALSE || gauge->mPartnerGaugeMax != gauge->mPrevPartnerGaugeMax ||

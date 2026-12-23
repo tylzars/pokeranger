@@ -114,9 +114,9 @@ DistselectPlayer::DistselectPlayer(s32 isHeroine) {
     }
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     SetBillboardDataAndRestart(this, mStandDesc);
-    mUnk_84 &= ~1;
+    mDrawFlags &= ~1;
     SetBillboardPosition(this, gDistselectIconPositions[mIsHeroine]);
-    mUnk_84 |= 4;
+    mDrawFlags |= 4;
 }
 
 void DistselectPlayer::func_v4() {
@@ -207,14 +207,14 @@ void DistselectPlayer::StartMove(s32 moveKind) {
 
 void DistselectPlayer::UpdateShrink() {
     if (mShrinking != 0) {
-        Vec3 v = mUnk_70;
+        Vec3 v = mScale;
         if (mShrinkTimer != 0) {
             v.x -= mShrinkPerFrame;
             v.y -= mShrinkPerFrame;
             v.z -= mShrinkPerFrame;
-            mUnk_70.x = v.x;
-            mUnk_70.y = v.y;
-            mUnk_70.z = v.z;
+            mScale.x = v.x;
+            mScale.y = v.y;
+            mScale.z = v.z;
             mShrinkTimer--;
             if (mShrinkTimer == 0) {
                 mShrinking = FALSE;
@@ -230,18 +230,18 @@ void DistselectPlayer::StartShrink() {
     mShrinking = TRUE;
     mShrinkTimer = 150;
     mShrinkPerFrame = 16;
-    mUnk_70.x = 0x1000;
-    mUnk_70.y = 0x1000;
-    mUnk_70.z = 0x1000;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
 }
 
 void DistselectPlayer::UpdateColorFade() {
     if (AdvanceColorFade(&mColorFade) != 0) {
         u8 alpha = mColorFade.mAlpha;
         u16 color = mColorFade.mColor;
-        mUnk_8c.mUnk_10 = color;
-        mUnk_8c.mUnk_0c = alpha;
-        mUnk_84 |= 0x100;
+        mPaletteBlend.mUnk_10 = color;
+        mPaletteBlend.mUnk_0c = alpha;
+        mDrawFlags |= 0x100;
     }
 }
 
@@ -326,8 +326,8 @@ ModeDistselect::ModeDistselect()
     if (IsCharmakeBackFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
-    mHeroIcon.mUnk_84 &= ~1;
-    mHeroineIcon.mUnk_84 &= ~1;
+    mHeroIcon.mDrawFlags &= ~1;
+    mHeroineIcon.mDrawFlags &= ~1;
 }
 
 ModeDistselect::~ModeDistselect() {
@@ -380,14 +380,14 @@ FactoryBase *ModeDistselect::func_v118() {
                                     mMessageWindow = ShowMessageWithArgs(6, 0xce0004, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
                                     mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
-                                    mFgmHandle.func_v2(0x22);
+                                    mFgmHandle.Play(0x22);
                                 } else if (x >= 136 && x < 204) {
                                     mState = 3;
                                     mSaveData.mPlayerKind = 1;
                                     mMessageWindow = ShowMessageWithArgs(6, 0xce0005, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
                                     mHeroineIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
-                                    mFgmHandle.func_v2(0x22);
+                                    mFgmHandle.Play(0x22);
                                 }
                             }
                         }
@@ -408,12 +408,12 @@ FactoryBase *ModeDistselect::func_v118() {
                 s32 choice = GetPromptButton(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 switch (choice) {
                     case 14:
-                        mFgmHandle.func_v2(0x22);
+                        mFgmHandle.Play(0x22);
                         mState = 6;
                         func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;
                     case 15:
-                        mFgmHandle.func_v2(0x20);
+                        mFgmHandle.Play(0x20);
                         mState = 5;
                         func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;

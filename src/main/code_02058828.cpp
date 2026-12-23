@@ -383,7 +383,7 @@ void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *charact
     character->vfunc_134(saved->mUnk_1e60[entryIndex].mUnk_14);
     character->mUnk_478 = saved->mUnk_1e60[entryIndex].mUnk_1a;
     if ((saved->mUnk_1e60[entryIndex].mUnk_1c & 0x4000) != 0 || hadBit9 != 0) {
-        func_02004150((Character *) character, 1);
+        SetCharacterScriptHidden((Character *) character, 1);
     }
     character->mUnk_418 = (character->mUnk_418 & 0xe2161fe0) | saved->mUnk_1e60[entryIndex].mUnk_1c;
     character->mUnk_46c = saved->mUnk_1e60[entryIndex].mUnk_24;
@@ -783,9 +783,9 @@ u8 func_020589d4(MapSpawnMgr *mgr, s32 spawnId) {
 }
 
 s32 GetMapFgmScaledVolume(MapFgmHandle *handle) {
-    MapFgmList *list = handle->mUnk_10;
+    MapFgmList *list = handle->mList;
     if (list != NULL) {
-        s32 volume = (handle->mUnk_1c * list->mVolume) >> 7;
+        s32 volume = (handle->mVolume * list->mVolume) >> 7;
         if (volume < 0) {
             return 0;
         }
@@ -794,35 +794,35 @@ s32 GetMapFgmScaledVolume(MapFgmHandle *handle) {
         }
         return volume;
     }
-    return handle->mUnk_1c;
+    return handle->mVolume;
 }
 
-s32 MapFgmHandle::func_v2(s32 soundId) {
+s32 MapFgmHandle::Play(s32 soundId) {
     TryAddMapFgmHandle(this);
-    if (HSN::FgmHandle::func_v2(soundId) != 0) {
-        HSN::FgmHandle::func_v8(GetMapFgmScaledVolume(this));
+    if (HSN::FgmHandle::Play(soundId) != 0) {
+        HSN::FgmHandle::SetVolume(GetMapFgmScaledVolume(this));
         return TRUE;
     }
     return FALSE;
 }
 
-s32 MapFgmHandle::func_v3(s32 soundId) {
+s32 MapFgmHandle::Replay(s32 soundId) {
     TryAddMapFgmHandle(this);
-    if (HSN::FgmHandle::func_v3(soundId) != 0) {
-        HSN::FgmHandle::func_v8(GetMapFgmScaledVolume(this));
+    if (HSN::FgmHandle::Replay(soundId) != 0) {
+        HSN::FgmHandle::SetVolume(GetMapFgmScaledVolume(this));
         return TRUE;
     }
     return FALSE;
 }
 
 void RefreshMapFgmVolume(MapFgmHandle *handle) {
-    handle->HSN::FgmHandle::func_v8(GetMapFgmScaledVolume(handle));
+    handle->HSN::FgmHandle::SetVolume(GetMapFgmScaledVolume(handle));
 }
 
-void MapFgmHandle::func_v8(s32 volume) {
+void MapFgmHandle::SetVolume(s32 volume) {
     BOOL changed = TryAddMapFgmHandle(this);
-    if (mUnk_1c != volume) {
-        mUnk_1c = volume;
+    if (mVolume != volume) {
+        mVolume = volume;
         changed = TRUE;
     }
     if (changed != 0) {
@@ -831,7 +831,7 @@ void MapFgmHandle::func_v8(s32 volume) {
 }
 
 s32 GetMapFgmVolume(MapFgmHandle *handle) {
-    return handle->mUnk_1c;
+    return handle->mVolume;
 }
 
 MapFgmList *GetMapFgmList() {
@@ -839,7 +839,7 @@ MapFgmList *GetMapFgmList() {
 }
 
 BOOL TryAddMapFgmHandle(MapFgmHandle *handle) {
-    if (handle->mUnk_10 == NULL && gMapFgmList != NULL) {
+    if (handle->mList == NULL && gMapFgmList != NULL) {
         AddMapFgmHandle(GetMapFgmList(), handle);
         return TRUE;
     }
@@ -847,8 +847,8 @@ BOOL TryAddMapFgmHandle(MapFgmHandle *handle) {
 }
 
 void RemoveMapFgmHandleFromList(MapFgmHandle *handle) {
-    if (handle->mUnk_10) {
-        RemoveMapFgmHandle(handle->mUnk_10, handle);
+    if (handle->mList) {
+        RemoveMapFgmHandle(handle->mList, handle);
     }
 }
 
@@ -870,34 +870,34 @@ void SetMapFgmListVolume(MapFgmList *list, s32 volume) {
         handle = list->mHead;
         while (handle != NULL) {
             RefreshMapFgmVolume(handle);
-            handle = handle->mUnk_18;
+            handle = handle->mNextHandle;
         }
     }
 }
 
 void AddMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
-    handle->mUnk_14 = NULL;
-    handle->mUnk_18 = list->mHead;
-    if (handle->mUnk_18 != NULL) {
-        handle->mUnk_18->mUnk_14 = handle;
+    handle->mPrevHandle = NULL;
+    handle->mNextHandle = list->mHead;
+    if (handle->mNextHandle != NULL) {
+        handle->mNextHandle->mPrevHandle = handle;
     }
-    handle->mUnk_10 = list;
+    handle->mList = list;
     list->mHead = handle;
 }
 
 int RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
-    if (handle->mUnk_14 != NULL) {
-        handle->mUnk_14->mUnk_18 = handle->mUnk_18;
+    if (handle->mPrevHandle != NULL) {
+        handle->mPrevHandle->mNextHandle = handle->mNextHandle;
     }
-    if (handle->mUnk_18 != NULL) {
-        handle->mUnk_18->mUnk_14 = handle->mUnk_14;
+    if (handle->mNextHandle != NULL) {
+        handle->mNextHandle->mPrevHandle = handle->mPrevHandle;
     }
     if (list->mHead == handle) {
-        list->mHead = handle->mUnk_18;
+        list->mHead = handle->mNextHandle;
     }
-    handle->mUnk_18 = NULL;
-    handle->mUnk_14 = NULL;
-    handle->mUnk_10 = NULL;
+    handle->mNextHandle = NULL;
+    handle->mPrevHandle = NULL;
+    handle->mList = NULL;
     return 0;
 }
 

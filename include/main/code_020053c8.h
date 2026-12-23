@@ -5,4 +5,4 @@
 
 class Character;
 
-int func_020053c8(Character *a, int b);
+BOOL SetCharacterObjDesc(Character *character, int descIndex);

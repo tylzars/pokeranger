@@ -8,11 +8,11 @@
 
 struct HeapMgr;
 
-struct Unk02000b88B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
+struct InitializeParams {
+    /* 00 */ s32 mExtraHeapCount;
+    /* 04 */ s32 mGxDmaNo;
+    /* 08 */ s32 mFsDmaNo;
+    /* 0c */ u8 mLoadsFileTable;
 };
 
 extern "C" s32 GetAllocSize(s32 a, u32 *b);

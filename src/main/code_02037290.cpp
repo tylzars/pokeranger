@@ -54,7 +54,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
             FaceHeading();
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_30)) {
+            if (IsAnimEnding(&mAnim, mData)) {
                 mHeading = mTurnHeading;
                 FaceHeading();
                 SetState(8);
@@ -76,9 +76,9 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
                 mUsesFlyingCollision = 0;
                 flags = mPokemonFlags;
                 if (flags & 0x80) {
-                    mFgmHandle[0].func_v2(0x54);
+                    mFgmHandle[0].Play(0x54);
                 } else if (flags & 0x40) {
-                    mFgmHandle[0].func_v2(0x40);
+                    mFgmHandle[0].Play(0x40);
                 }
                 mStateTimer = 10;
                 mStep = 1;

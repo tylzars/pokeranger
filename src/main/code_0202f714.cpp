@@ -123,7 +123,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 switch (GetAnimation()) {
                     case 10:
                         SetAnimation(5);
@@ -143,7 +143,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
                                 ->func_020024d8(&position);
                         }
                         SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
-                        mFgmHandle[0].func_v2(63);
+                        mFgmHandle[0].Play(63);
                         if (mAnimData11 != 0) {
                             SetAnimation(11);
                             break;
@@ -243,7 +243,7 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 SpawnEffectPairBelow();
                 mHidden = 1;
                 SetCollisionEnabled(0);
@@ -286,12 +286,12 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
             if (velocity->y + vfunc_08()->y < -0x8000) {
                 func_02002458(vfunc_08()->x, 0, vfunc_08()->z);
                 mHidden = 1;
-                mUnk_84 &= ~2;
+                mDrawFlags &= ~2;
                 SetState(3);
             } else {
                 mHidden = 0;
-                mUnk_82 = -vfunc_08()->y >> 9;
-                mUnk_84 |= 2;
+                mClipHeight = -vfunc_08()->y >> 9;
+                mDrawFlags |= 2;
                 SetGroundEffect(1);
             }
             break;
@@ -313,10 +313,10 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             mHidden = 0;
             if (velocity->y + vfunc_08()->y < 0) {
-                mUnk_82 = -vfunc_08()->y >> 9;
-                mUnk_84 |= 2;
+                mClipHeight = -vfunc_08()->y >> 9;
+                mDrawFlags |= 2;
             } else {
-                mUnk_84 &= ~2;
+                mDrawFlags &= ~2;
                 mStep = 2;
             }
             break;
@@ -362,7 +362,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 if (GetAnimation() == 11) {
                     SetAnimation(1);
                 }
@@ -372,11 +372,11 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                     segment = GetSegmentPosition(mSegmentChain, i);
                     if (segment->y > 0) {
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                            mSegmentChain->mSegments[i].mBillboard->mUnk_84 &= ~1;
+                            mSegmentChain->mSegments[i].mBillboard->mDrawFlags &= ~1;
                         }
                     } else {
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                            mSegmentChain->mSegments[i].mBillboard->mUnk_84 |= 1;
+                            mSegmentChain->mSegments[i].mBillboard->mDrawFlags |= 1;
                         }
                         if (spawned == 0 && (mUpdateFrames & 15) == 0) {
                             spawned = 1;
@@ -410,7 +410,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
+            if (IsAnimEnding(&mAnim, mData) != 0) {
                 mStep = 10;
             }
             break;
@@ -422,7 +422,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                 if (segment->y > 0) {
                     anyAbove = 1;
                     if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                        mSegmentChain->mSegments[i].mBillboard->mUnk_84 &= ~1;
+                        mSegmentChain->mSegments[i].mBillboard->mDrawFlags &= ~1;
                     }
                     if (spawned == 0 && (mUpdateFrames & 15) == 0) {
                         spawned = 1;
@@ -433,7 +433,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                     }
                 } else {
                     if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
-                        mSegmentChain->mSegments[i].mBillboard->mUnk_84 |= 1;
+                        mSegmentChain->mSegments[i].mBillboard->mDrawFlags |= 1;
                     }
                 }
             }

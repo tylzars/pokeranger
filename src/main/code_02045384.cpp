@@ -28,7 +28,7 @@ void DrawSegmentChain(SegmentChain *chain) {
         toonAttr = plainAttr = fallbackHidden = hiddenDefault = i = 0;
         for (; i < chain->mData->mSegmentCount; i++) {
             if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
-                hidden = ((chain->mSegments[i].mBillboard->mUnk_84 & 1) == 0) ? hiddenDefault : 1;
+                hidden = ((chain->mSegments[i].mBillboard->mDrawFlags & 1) == 0) ? hiddenDefault : 1;
             } else {
                 hidden = fallbackHidden;
             }
@@ -42,17 +42,17 @@ void DrawSegmentChain(SegmentChain *chain) {
             lastPosition = position;
             SetBillboardColor(chain->mSegments[i].mBillboard, color);
             Billboard *billboard = chain->mSegments[i].mBillboard;
-            billboard->mUnk_8c.mUnk_0e = chain->mOwner->mUnk_40c;
-            billboard->mUnk_84 |= 0x100;
+            billboard->mPaletteBlend.mUnk_0e = chain->mOwner->mUnk_40c;
+            billboard->mDrawFlags |= 0x100;
             u8 alpha = chain->mOwner->mUnk_412;
             billboard = chain->mSegments[i].mBillboard;
-            billboard->mUnk_8c.mUnk_10 = chain->mOwner->mUnk_410;
-            billboard->mUnk_8c.mUnk_0c = alpha;
-            billboard->mUnk_84 |= 0x100;
+            billboard->mPaletteBlend.mUnk_10 = chain->mOwner->mUnk_410;
+            billboard->mPaletteBlend.mUnk_0c = alpha;
+            billboard->mDrawFlags |= 0x100;
             if (chain->mOwner->func_02002290() != 5 && chain->mOwner->func_02002290() != 3 &&
                 chain->mOwner->mToonShaded != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
-                G3X_SetToonTable(func_02005c60());
+                G3X_SetToonTable(GetToonTable());
                 SetZSortPolygonAttr(chain->mSegments[i].mBillboard, toonAttr, 2, 3, 16, chain->mOwner->mAlpha,
                                     toonAttr);
             } else {

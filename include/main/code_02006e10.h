@@ -4,4 +4,4 @@
 #include "main/code_02006e80.h"
 #include "main/code_020070c8.h"
 
-Billboard *CreateBillboard(BillboardPool *pool, Unk02007048B *data);
+Billboard *CreateBillboard(BillboardPool *pool, ObjDescEntry *data);

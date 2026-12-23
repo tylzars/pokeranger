@@ -566,7 +566,7 @@ void UpdateHpRecovery(Trial *trial) {
                 changed = TRUE;
             } else {
                 func_02070838(data_020f4724);
-                trial->mSound.func_v2(0x3a);
+                trial->mSound.Play(0x3a);
                 trial->mPendingHp--;
                 trial->mHpTimer = 10;
                 changed = TRUE;

@@ -4,23 +4,23 @@
 
 #pragma thumb on
 
-s32 func_02005208(UnkStruct_02007bc4 *a) {
-    return a->mUnk_3fc;
+s32 GetCharacterMoveX(UnkStruct_02007bc4 *character) {
+    return character->mUnk_3fc;
 }
 
-s32 func_020051fc(UnkStruct_02007bc4 *a) {
-    return a->mUnk_400;
+s32 GetCharacterMoveY(UnkStruct_02007bc4 *character) {
+    return character->mUnk_400;
 }
 
 s32 UnkStruct_02007bc4::func_020051a8() {
-    s32 b = mUnk_3fc;
-    s32 c = mUnk_400;
+    s32 moveX = mUnk_3fc;
+    s32 moveY = mUnk_400;
     s32 i;
-    if (b != 0 && c != 0) {
-        for (i = 0; i < 10 && (b < 0 ? -b : b) < 0x1000 && (c < 0 ? -c : c) < 0x1000; i++) {
-            b <<= 1;
-            c <<= 1;
+    if (moveX != 0 && moveY != 0) {
+        for (i = 0; i < 10 && (moveX < 0 ? -moveX : moveX) < 0x1000 && (moveY < 0 ? -moveY : moveY) < 0x1000; i++) {
+            moveX <<= 1;
+            moveY <<= 1;
         }
     }
-    return FX_Atan2(-b, c);
+    return FX_Atan2(-moveX, moveY);
 }

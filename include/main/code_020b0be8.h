@@ -12,7 +12,7 @@ struct Unk020f4fd0;
 
 extern Unk020f4fd0 *data_020f4fd0;
 
-struct Unk02000b88B;
+struct InitializeParams;
 struct CallQueue;
 class TextureVramMgr;
 class FileSystem;
@@ -24,21 +24,21 @@ u32 OS_GetLockID();
 
 extern CallQueue *gCallQueue;
 
-void func_020b0dc0();
-void func_020b0e14();
-void *func_020b0e4c(s32 a, s32 b, ...);
+void ClearVideoMemory();
+void InitHardware();
+void *AllocGlobalHeapBlock(s32 size, s32 heapIndex, ...);
 
 inline void *operator new(unsigned long a, s32 b) {
-    return func_020b0e4c(a, b);
+    return AllocGlobalHeapBlock(a, b);
 }
-void func_020b0e6c(Unk020b0e6cB *a, s32 b, void *c, ...);
-void *func_020b0e98(Unk020b0e6cB *a, s32 b, s32 c, ...);
-u32 *func_020b0ef0(Unk020b0e6cB *a, u32 b, ...);
-u32 *func_020b0f08(Unk020b0e6cB *a, u32 b, OSArenaId c, ...);
-s32 func_020b0f78(void *a, OSArenaId b, u32 c, ...);
-void func_020b0fa4(Unk020b0e6cB *a, u32 b, ...);
-void func_020b1018(void *a, Unk020b0e6cB *b, OSArenaId c, u32 d, ...);
-void func_020b104c(void *a);
+void FreeArenaHeapBlock(ArenaHeap *arenaHeaps, s32 heapIndex, void *block, ...);
+void *AllocArenaHeapBlock(ArenaHeap *arenaHeaps, s32 heapIndex, s32 size, ...);
+u32 *AllocMainArenaRegion(ArenaHeap *arenaHeaps, u32 size, ...);
+u32 *AllocArenaRegion(ArenaHeap *arenaHeaps, u32 size, OSArenaId arenaId, ...);
+s32 CreateArenaHeap(void *arenaHeaps, OSArenaId arenaId, u32 size, ...);
+void InitArenaHeaps(ArenaHeap *arenaHeaps, u32 extraHeapCount, ...);
+void InitArenaHeap(void *arenaHeaps, ArenaHeap *arenaHeap, OSArenaId arenaId, u32 size, ...);
+void ReadArenaBounds(void *arenaHeaps);
 
 namespace HSN {
 
@@ -47,17 +47,17 @@ class ControllerStd;
 class InitializeStd : public Initialize {
 public:
     InitializeStd();
-    InitializeStd(Unk02000b88B *a);
+    InitializeStd(InitializeParams *a);
     virtual ~InitializeStd();
-    virtual void func_02000fe0();
-    void func_020b0c68();
+    virtual void CreateTextureVramMgr();
+    void CreateSystemObjects();
 
-    /* 38 */ TextureVramMgr *mUnk_38;
-    /* 3c */ ControllerStd *mUnk_3c;
-    /* 40 */ FileSystem *mUnk_40;
-    /* 44 */ CallQueue *mUnk_44;
+    /* 38 */ TextureVramMgr *mTextureVramMgr;
+    /* 3c */ ControllerStd *mController;
+    /* 40 */ FileSystem *mFileSystem;
+    /* 44 */ CallQueue *mCallQueue;
     /* 48 */ u8 pad_48[0x4];
-    /* 4c */ Microphone *mUnk_4c;
+    /* 4c */ Microphone *mMicrophone;
 };
 
 } // namespace HSN
