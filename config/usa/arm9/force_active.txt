@@ -80,4 +80,3 @@ _ZN6Player17StartLaunchTowardEP4Vec3
 _ZN6Player19StopCaptureReactionEi
 _ZN6Player12ApplyHitAreaEP7HitArea
 _ZN6Player13DrawCharacterEv
-_ZN7ModeMgr6UpdateEv

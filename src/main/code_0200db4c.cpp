@@ -4,6 +4,7 @@
 #include "main/code_0205611c.h"
 #include "main/code_02047210.h"
 #include "main/code_020567c4.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 
@@ -97,7 +98,7 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, Player *character, s32 height, s32
 BOOL Player::TryGetCameraMoveHeading(s32 *heading) {
     if (mCameraLookAtSet != 0) {
         Vec3 movement;
-        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->vfunc_94(mPartyIndex), mUnk_00);
+        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->GetCamera(mPartyIndex), mUnk_00);
         movement = lookAt;
         SubtractStoredLookAt(&movement, this);
         if (GetVecLengthXZ(&movement) > 0) {

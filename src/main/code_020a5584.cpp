@@ -88,7 +88,7 @@ void func_020a5b90(u32 taggedId) {
             handle.HSN::FgmHandle::Play(taggedId & 0xffff0fff);
             break;
         case 0x1000:
-            gModeMgr->vfunc_84(taggedId & 0xffff0fff, 0);
+            gModeMgr->StartSoundSeqById(taggedId & 0xffff0fff, 0);
             break;
         case 0x2000:
             PlayWazaSound(gWazaSound, taggedId & 0xffff0fff);

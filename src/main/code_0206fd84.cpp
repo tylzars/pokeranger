@@ -2140,7 +2140,7 @@ void func_0208cf98(MenuCompeTimer *a, s32 b) {
 
 void MenuCompeTimer::func_v2() {
     if (mUnk_44[0] != 0) {
-        func_0208cf98(this, gModeMgr->vfunc_23(0));
+        func_0208cf98(this, gModeMgr->GetCompeTimer(0));
         switch (mUnk_61) {
             case 0:
                 mUnk_64 = 0;
@@ -2211,7 +2211,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
             a->mUnk_44[i] = new Obj(*a->mUnk_44[0]);
         }
     }
-    func_0208cf98(a, gModeMgr->vfunc_23(0));
+    func_0208cf98(a, gModeMgr->GetCompeTimer(0));
     func_0208cd18(a);
     v[2] = v[0];
     ExchangeWord(&gHeapMgr->mCurrentHeap, &v[2]);
@@ -3484,7 +3484,7 @@ void MenuMiniMapCapture::PrintSummary() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, x);
     PrintTextNewline(&mTextPrinter);
-    AppendMenuMessageAt(AppendNumberAt(0, buf, gModeMgr->vfunc_22(0), 6, 0, 0), buf, 0xd40018, 1);
+    AppendMenuMessageAt(AppendNumberAt(0, buf, gModeMgr->GetCompeScore(0), 6, 0, 0), buf, 0xd40018, 1);
     mTextPrinter.mPenX = 162;
     PrintText(&mTextPrinter, buf);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -4088,7 +4088,7 @@ s32 MenuPlayer::UpdateMenu() {
                             mState = 5;
                             break;
                         case 6:
-                            if ((gModeMgr)->vfunc_35(0) != 0) {
+                            if (gModeMgr->StopMenuTint(0) != 0) {
                                 mUnk_0004.Play(30);
                                 FadeOutMenuScreens(this, 0, 1, 10, 0);
                                 ClosePlayerTitleIcon(this);
@@ -4245,7 +4245,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
         enabledKind = 20;
     }
     if (GetVariable(gMissionState, 0x10006a) != 2) {
-        if (gModeMgr->vfunc_107() == 0) {
+        if (gModeMgr->IsMenuSaveEnabled() == 0) {
             g = gGameData;
             if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&menu->mMenuIcons, 1, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
@@ -4261,7 +4261,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
             }
         }
     } else {
-        if (gModeMgr->vfunc_107() == 0) {
+        if (gModeMgr->IsMenuSaveEnabled() == 0) {
             g = gGameData;
             if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&menu->mMenuIcons, 5, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
@@ -5219,7 +5219,7 @@ s32 MenuMission::UpdateScreen() {
                     mState = 6;
                     mUnk_0004.Play(36);
                     func_0208e938(&mMenuIcons, (signed char) (u8) r, 6, 6, 2, 10, 5);
-                    gModeMgr->vfunc_110(0);
+                    gModeMgr->SetRestartScript(0);
                     CloseMessageWindow(6);
                     break;
                 case 15:
@@ -6103,7 +6103,7 @@ MenuSetUp::MenuSetUp(const Unk020737c8D &a) : MenuSetUpBase(a) {
     mSampleBgIndex = 1;
     mBgIndex = 2;
     mObjFlags = 0;
-    ((ModeMgr *) gModeMgr)->SetMenuPriorityLimitRaised(0, 0);
+    gModeMgr->SetMenuPriorityLimitRaised(0, 0);
     LoadPlayerSub(this);
     PrintPlayerDataIfLoaded(this);
     OpenPlayerTitleIcon(this, 24, -32, 8);
@@ -6112,7 +6112,7 @@ MenuSetUp::MenuSetUp(const Unk020737c8D &a) : MenuSetUpBase(a) {
 MenuSetUp::~MenuSetUp() {
     QueueCallTwoArgs(gCallQueue, 96, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-    ((ModeMgr *) gModeMgr)->SetMenuPriorityLimitRaised(0, 1);
+    gModeMgr->SetMenuPriorityLimitRaised(0, 1);
     DeactivateBgHandle(*this);
 }
 
@@ -6433,7 +6433,7 @@ MenuPokemon::MenuPokemon(const Unk020737c8D &a, s32 b, s32 c)
     SetObjPosition(&mTitleIcon.mUnk_0e00, mUnk_0014.mUnk_08, mUnk_0014.mUnk_0a);
     SetObjParked(&mTitleIcon.mUnk_0e00, 0);
     if (mMenuId == 13) {
-        gModeMgr->vfunc_88(0, 0);
+        gModeMgr->RequestRemoveMember(0, 0);
     }
     if (mMenuId == 16) {
         OpenMenuIconSet(12);
@@ -6704,7 +6704,7 @@ s32 MenuPokemon::UpdateScreen() {
         case 4:
             if (IsMenuCloseDone() != 0) {
                 if (mMenuId == 16) {
-                    gModeMgr->vfunc_80(0);
+                    gModeMgr->func_v80(0);
                 }
                 mUnk_0014.mUnk_08 = 24;
                 mUnk_0014.mUnk_0a = -32;
@@ -6821,7 +6821,8 @@ void MenuPokemon::PrintProfile() {
         mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mSpecies;
         AppendMenuMessageAt(0, b,
-                            data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mLineType], 1);
+                            data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mLineType],
+                            1);
         PrintText(&mTextPrinter, b);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7123,7 +7124,7 @@ void LoadPartyCountObjs(MenuPokemon *owner) {
 }
 
 void UpdatePartyCountObjs(MenuPokemon *menu) {
-    UnkStruct_020f18c8 *g;
+    ModeMgr *g;
     s32 total;
     s32 count;
     s32 limit;
@@ -7132,7 +7133,7 @@ void UpdatePartyCountObjs(MenuPokemon *menu) {
     if (menu->mCountObjs[0] != 0) {
         g = gModeMgr;
         total = CountMenuPartyExceptPartner(menu);
-        count = total - g->vfunc_114(0);
+        count = total - g->GetReleaseCount(0);
         limit = GetMenuLimitExceptPartner(menu);
         if (menu->mShownCount != count) {
             menu->mShownCount = count;
@@ -7339,7 +7340,7 @@ s32 MenuPokemonTap::UpdateScreen() {
                             mUnk_0004.Play(36);
                             func_0208e938(&mMenuIcons, (s8) (u8) r, 6, 6, 2, 10, 5);
                             FadeOutMenuScreens(this, 0, 1, 10, 0);
-                            gModeMgr->vfunc_35(0);
+                            gModeMgr->StopMenuTint(0);
                             data_020f4724->mYesChosen = 1;
                             mState = 2;
                             break;
@@ -8413,7 +8414,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     SetObjParked(&mTitleIcon.mUnk_0e00, 0);
     mTitleIcon.mUnk_0e4c = 3;
     LoadFileScreen();
-    ((ModeMgr *) gModeMgr)->SetMenuPriorityLimitRaised(0, 0);
+    gModeMgr->SetMenuPriorityLimitRaised(0, 0);
     AddStat(gPlayStats, 0x1100000f, 1);
     StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 18, 3, 127);
@@ -8510,7 +8511,7 @@ MenuFile::~MenuFile() {
     QueueCallTwoArgs(gCallQueue, 97, 0, 0);
     QueueCallTwoArgs(gCallQueue, 128, 0, 0);
     QueueCallTwoArgs(gCallQueue, 129, 0, 0);
-    ((ModeMgr *) gModeMgr)->SetMenuPriorityLimitRaised(0, 1);
+    gModeMgr->SetMenuPriorityLimitRaised(0, 1);
     StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
 }
@@ -12276,7 +12277,7 @@ s32 MenuCapture::UpdateMenu() {
                     case 21:
                     case 23:
                     case 24:
-                        gModeMgr->vfunc_80(0);
+                        gModeMgr->func_v80(0);
                         func_0208e938(&t->mMenuIcons, (s8) (u8) t->mPickedIcon, 5, 5, 2, 4, 4);
                         t->mState = 2;
                         FadeOutMenuScreens(this, 0, 1, 8, 0);
@@ -12288,7 +12289,7 @@ s32 MenuCapture::UpdateMenu() {
                     case 22:
                         t->mState = 2;
                         func_0208e938(&t->mMenuIcons, (s8) (u8) t->mPickedIcon, 4, 4, 2, 10, 5);
-                        gModeMgr->vfunc_81(0);
+                        gModeMgr->RequestCaptureEnd(0);
                         break;
                     case 20:
                         break;
@@ -12422,7 +12423,7 @@ void MenuCapture::OpenMenuIconSet(s32 a) {
     s32 k;
     switch (a) {
         case 16:
-            if (gModeMgr->vfunc_21(0) == 0) {
+            if (gModeMgr->IsCompeRunning(0) == 0) {
                 if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
                     func_0208ee40(&t->mMenuIcons, 16, 0);
                 } else {
@@ -12947,7 +12948,7 @@ s32 MenuContest::UpdateMenu() {
             if (a == 18 || a == 22) {
                 mInputDisabled = 1;
                 func_0208e938(&mMenuIcons, (s8) (u8) a, 4, 4, 2, 10, 5);
-                gModeMgr->vfunc_81(0);
+                gModeMgr->RequestCaptureEnd(0);
             }
         }
         b = GetContestPick(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
@@ -13293,14 +13294,14 @@ void MenuContest::UpdateContestTimeDisplay() {
     a = mPendingAmount;
     if (a != 0) {
         if ((s32) a < 20) {
-            gModeMgr->vfunc_29(0, a);
+            gModeMgr->NopModeBase(0, a);
             mPendingAmount = 0;
         } else {
-            gModeMgr->vfunc_29(0, 20);
+            gModeMgr->NopModeBase(0, 20);
             mPendingAmount = mPendingAmount - 20;
         }
     }
-    v = gModeMgr->vfunc_28(0);
+    v = gModeMgr->GetPlayerTrialTime(0);
     if (v >= 0x8ca0) {
         v = 0x8c9f;
     }
@@ -13344,7 +13345,7 @@ void MenuContest::UpdateContestScoreDisplay() {
     s32 i;
     s32 f;
 
-    v = gModeMgr->vfunc_25(0);
+    v = gModeMgr->GetTrialScore(0);
     if (v >= 0x98967f) {
         v = 0x98967f;
     }
@@ -13371,7 +13372,7 @@ void MenuContest::UpdateContestRemovedDisplay() {
     s32 i;
     s32 f;
 
-    v = gModeMgr->vfunc_27(0);
+    v = gModeMgr->GetTrialRemovedCount(0);
     if (v >= 0x270f) {
         v = 0x270f;
     }
@@ -15266,7 +15267,7 @@ void func_02070c90(MenuMgr *a, s32 b, const Unk020737c8D &c) {
             a->mUnk_09c = new (::operator new(0x8e8)) MenuMiniMapFirst(c);
             break;
         case 2:
-            if (gModeMgr->vfunc_21(0)) {
+            if (gModeMgr->IsCompeRunning(0)) {
                 a->mUnk_09c = new (::operator new(0x59b4)) MenuMiniMapCapture(c);
             } else {
                 a->mUnk_09c = new (::operator new(0x59c0)) MenuMiniMapNormal(c);
@@ -15614,7 +15615,7 @@ static inline const char *GetMenuYakumonoPictureFileName(YakumonoCsv *csv, s32 y
 }
 
 void func_02070798(MenuMgr *a, s32 b) {
-    if (gModeMgr->vfunc_21(0)) {
+    if (gModeMgr->IsCompeRunning(0)) {
         func_0208cd80(&a->mUnk_208, b);
     }
 }

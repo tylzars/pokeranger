@@ -17,6 +17,7 @@
 #include "types.h"
 #include "main/code_0200cd7c.h"
 #include "main/code_0205611c.h"
+#include "main/code_0201dba4.h"
 
 // Input length that separates no movement from movement.
 #define PLAYER_INPUT_MIN_LENGTH 0x2aa
@@ -134,7 +135,7 @@ void Player::func_020023b8() {
         mPlayerPad.mHeldInputIgnored = 1;
     }
     if (mControl != 0 && mKind == 1) {
-        gModeMgr->vfunc_104(0);
+        gModeMgr->SetHpGaugeEnabled(0);
     }
     if (ShouldSkipUpdate(this) != 0) {
         return;

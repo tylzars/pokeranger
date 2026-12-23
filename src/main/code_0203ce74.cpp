@@ -24,6 +24,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02047210.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -148,7 +149,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
                     break;
                 default:
                     if ((object->mUpdateFrames & 31) == 0) {
-                        if (gModeMgr->vfunc_24(0) == 0) {
+                        if (gModeMgr->IsKeepingBestResults(0) == 0) {
                             object->SpawnTimeLimitEffect();
                         }
                     }

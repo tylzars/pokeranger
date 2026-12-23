@@ -62,7 +62,7 @@ static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     if (!IsSelfSpawningConst(yakumono)) {
         return FALSE;
     }
-    if (gModeMgr->vfunc_66() != 0) {
+    if (gModeMgr->IsDraggingOrHelping() != 0) {
         return FALSE;
     }
     return TRUE;
@@ -240,8 +240,8 @@ void Yakumono::func_020023b8() {
                     }
                     if (IsTriggeredByPlayer() != 0) {
                         if (mReaction->mUnk_1f != 0) {
-                            UnkStruct_020f18c8 *g = gModeMgr;
-                            CaptureRequest e = g->vfunc_50(vfunc_08(), newPokemon);
+                            ModeMgr *g = gModeMgr;
+                            CaptureRequest e = g->MakeCaptureRequest(vfunc_08(), newPokemon);
                             e.mPartyIndex = mPlayerIndex;
                             if (e.mPokemonCount < 7) {
                                 e.mPokemon.mEntries[e.mPokemonCount].mSpecies = pokemonId;
@@ -255,7 +255,7 @@ void Yakumono::func_020023b8() {
                                 e.mPokemon.mEntries[0].mHeading = newPokemon->GetHeading();
                                 e.mPokemon.mEntries[0].mNotRemovable = 0;
                             }
-                            gModeMgr->vfunc_53(&e);
+                            gModeMgr->RequestCapture(&e);
                         }
                     }
                 }
@@ -283,13 +283,13 @@ void Yakumono::func_020023b8() {
                 }
             }
             if (IsTriggeredByPlayer() != 0) {
-                gModeMgr->vfunc_32(mPlayerIndex, mReaction->mUnk_04, this, newYakumono, newPokemon);
+                gModeMgr->SetHelpMessage(mPlayerIndex, mReaction->mUnk_04, this, newYakumono, newPokemon);
                 if (mUnk_504 != 0) {
-                    gModeMgr->vfunc_33(mPlayerIndex, mUnk_504);
+                    gModeMgr->SetHelpDoneScript(mPlayerIndex, mUnk_504);
                 } else if (gMissionState != 0) {
                     s32 r2 = FindYakuHelpDoneScriptId(gMissionData, this);
                     if (r2 != 0) {
-                        gModeMgr->vfunc_33(mPlayerIndex, r2);
+                        gModeMgr->SetHelpDoneScript(mPlayerIndex, r2);
                     }
                 }
             }

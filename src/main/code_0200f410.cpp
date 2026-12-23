@@ -395,10 +395,11 @@ static inline s32 func_02012ef4_inline(Map *map) {
 }
 
 Player::Player(PlayerMemberRecord *spawn, Map *map)
-    : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mShadow(0), mStateFgmId(0), mTerrainEnabled(1),
-      mHitAreaEnabled(0), mCollisionBits(0), mUpdateFrames(0), mUnk_60c(0), mSpawnedOnLadder(0), mUpdateHeld(0), mUpdateHoldTimer(0), mHit(0),
-      mUnk_613(0), mToonShaded(0), mInvincible(0), mInvincibleTimerPaused(0), mHitDisabled(0), mInvincibleTimer(0), mNoHitTimer(0), mMotion(0),
-      mUnk_680(0), mUnk_684(0), mUnk_688(0) {
+    : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mShadow(0), mStateFgmId(0),
+      mTerrainEnabled(1), mHitAreaEnabled(0), mCollisionBits(0), mUpdateFrames(0), mUnk_60c(0), mSpawnedOnLadder(0),
+      mUpdateHeld(0), mUpdateHoldTimer(0), mHit(0), mUnk_613(0), mToonShaded(0), mInvincible(0),
+      mInvincibleTimerPaused(0), mHitDisabled(0), mInvincibleTimer(0), mNoHitTimer(0), mMotion(0), mUnk_680(0),
+      mUnk_684(0), mUnk_688(0) {
     Player *a = this;
     Vec3 v;
     s32 characterIndex;
@@ -810,8 +811,10 @@ BOOL Player::ApplyMotion(s32 motion) {
         applied = ApplyMotion(gPlayerMotions[motion].mFallbackMotion);
     } else {
         if (objDesc != 0) {
-            if (mAnimator.mDirectionMode != gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex]) {
-                mAnimator.mDirectionMode = gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex];
+            if (mAnimator.mDirectionMode !=
+                gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex]) {
+                mAnimator.mDirectionMode =
+                    gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex];
                 mAnimator.mIsDirectionSet = 0;
             }
             mFacingMode = gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex];
@@ -1505,13 +1508,13 @@ BOOL Player::TryUseLadder() {
             v.y = 0;
             if (mKind == 1 && (mCollisionBits & 0x80)) {
                 if (v.z > 0) {
-                    gModeMgr->vfunc_115(mPartyIndex);
+                    gModeMgr->RequestRecall(mPartyIndex);
                     EnterState31();
                 } else {
-                    if (gModeMgr->vfunc_66() != 0) {
+                    if (gModeMgr->IsDraggingOrHelping() != 0) {
                         return FALSE;
                     }
-                    gModeMgr->vfunc_115(mPartyIndex);
+                    gModeMgr->RequestRecall(mPartyIndex);
                     EnterState30();
                 }
                 return TRUE;
@@ -1750,11 +1753,11 @@ s32 Player::TryStartTalkOrScript(s32 b) {
                 e = GetSpawnTalkScriptId(d, mSpawnId);
                 f = GetSpawnTalkMessageId(d, mSpawnId);
                 if (e != 0) {
-                    gModeMgr->vfunc_112(b, e, this, 0);
+                    gModeMgr->func_v112(b, e, this, 0);
                     return 1;
                 }
                 if (f != 0) {
-                    gModeMgr->vfunc_30(b, f, this);
+                    gModeMgr->StartTalk(b, f, this);
                     return 1;
                 }
             }

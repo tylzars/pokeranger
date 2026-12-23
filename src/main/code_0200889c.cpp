@@ -103,12 +103,12 @@ s32 Player::RequestSpawnMapChange(s32 spawnId) {
         if (spawn != NULL) {
             MapChangeOption *option = spawn->mOption;
             if (option != NULL && option->mMapId != 0 && option->mRecordName != 0) {
-                requested = gModeMgr->vfunc_17(mPartyIndex, option->mMapId, option->mRecordName, 1);
+                requested = gModeMgr->RequestMapChangeWithArrival(mPartyIndex, option->mMapId, option->mRecordName, 1);
             }
         }
     }
     if (requested == 0) {
-        requested = gModeMgr->vfunc_16(mPartyIndex, map->mMapId, 1, 0);
+        requested = gModeMgr->RequestIndexedMapChange(mPartyIndex, map->mMapId, 1, 0);
     }
     if (requested != 0) {
         StartMainFadeToBlack(gModeMgr, 10);

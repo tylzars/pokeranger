@@ -10,6 +10,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_0209abc0.h"
 #include "main/code_020a604c.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -136,15 +137,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                     map = trial->mMap;
                     map->mFgmFadeState = 3;
                     map->mFgmFadeTimer = 30;
-                    gModeMgr->vfunc_43(trial->mPlayerIndex, 0);
-                    gModeMgr->vfunc_44(trial->mPlayerIndex, 0);
+                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, 0);
+                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, 0);
                 } else if (command->mVariant == 23) {
                     CloseMessageWindow(6);
                     map = trial->mMap;
                     map->mFgmFadeState = 1;
                     map->mFgmFadeTimer = 30;
-                    gModeMgr->vfunc_43(trial->mPlayerIndex, 1);
-                    gModeMgr->vfunc_44(trial->mPlayerIndex, 1);
+                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, 1);
+                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, 1);
                 }
             }
             command++;
@@ -209,9 +210,9 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 28:
             if (command->mVariant == 77) {
-                gModeMgr->vfunc_84(command->mArg2, command->mArg3);
+                gModeMgr->StartSoundSeqById(command->mArg2, command->mArg3);
             } else if (command->mVariant == 78) {
-                gModeMgr->vfunc_85(command->mArg1);
+                gModeMgr->StopCurrentSoundSeq(command->mArg1);
             }
             command++;
             break;

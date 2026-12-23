@@ -5,7 +5,7 @@
 class Player;
 
 struct MissionData;
-class UnkStruct_020f18c8;
+class ModeMgr;
 class MapCamera;
 class Character;
 struct SaveData;

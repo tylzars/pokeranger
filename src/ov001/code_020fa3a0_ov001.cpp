@@ -202,11 +202,11 @@ ModeWarning::ModeWarning() {
     if ((screenFile.mStat & 0x10) != 0 ? TRUE : FALSE) {
         FS_CloseFile(&screenFile);
     }
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
-    gModeMgr->mSoundLoad.LoadKind3SoundGroup(4);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind0SoundGroup(3);
+    gModeMgr->LoadKind0SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(6);
+    gModeMgr->LoadKind3SoundGroup(4);
     {
         WarningTitleAnimPointer m(new UnkStruct_020fb6cc);
         SetWarningTitleAnim(this, m.Detach());

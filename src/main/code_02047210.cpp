@@ -1443,7 +1443,7 @@ s32 FindMapYakumonoMessage(Map *map, Character *character) {
 void LoadMapSoundGroup(Map *map) {
     MapParams *p = map->mParams;
     if (p != 0) {
-        gModeMgr->mSoundLoad.LoadKind2SoundGroup(p->mSoundGroup);
+        gModeMgr->LoadKind2SoundGroup(p->mSoundGroup);
     }
 }
 
@@ -2054,8 +2054,8 @@ void RecreatePartnerLineupPokemon(MapSnatch *mapSnatch) {
             if (mapSnatch->mLineup[i].mPokemon != NULL) {
                 mapSnatch->mLineup[i].mPokemon->mCharacterFlags |= 4;
             }
-            e->mPokemon = CreateLineupPokemon(mapSnatch, mapSnatch->mLineup[i].mSpecies,
-                                                          &mapSnatch->mLineup[i].mPosition, 0);
+            e->mPokemon =
+                CreateLineupPokemon(mapSnatch, mapSnatch->mLineup[i].mSpecies, &mapSnatch->mLineup[i].mPosition, 0);
             return;
         }
     }
@@ -2235,11 +2235,11 @@ void StartTelopEnd(MapSnatch *mapSnatch) {
     gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
     SetCaptureLineStopping(mapSnatch, 0);
     StartMapExtraTint(mapSnatch, 0, 30);
-    gModeMgr->vfunc_92(mapSnatch->mTelopId, 0);
+    gModeMgr->StartScreenTelop(mapSnatch->mTelopId, 0);
 }
 
 void FinishTelopEnd(MapSnatch *mapSnatch) {
-    gModeMgr->vfunc_92(0, 0);
+    gModeMgr->StartScreenTelop(0, 0);
     mapSnatch->mTelopEndRequested = 0;
 }
 
@@ -2795,9 +2795,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mFlyingPokemon, q);
                 q->mCharacterFlags &= ~0x200;
-                gModeMgr->vfunc_77(mPlayerIndex, q,
-                                   mLineup[mPickedIndex].mMemberIndex != -1 ? LINEUP_ENTRY_MEMBER
-                                                                            : LINEUP_ENTRY_NOT_MEMBER);
+                gModeMgr->AddUsedPokemon(mPlayerIndex, q,
+                                         mLineup[mPickedIndex].mMemberIndex != -1 ? LINEUP_ENTRY_MEMBER
+                                                                                  : LINEUP_ENTRY_NOT_MEMBER);
                 q->StartFlyAway();
                 if (mLineup[mPickedIndex].mIsPartner == 0) {
                     mLineup[mPickedIndex].mPokemon = 0;
@@ -2958,15 +2958,15 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 SetMapIcon19Locked(1);
                 SetMapIcon18Locked(1);
                 if (GetCaptureCount() > 0) {
-                    gModeMgr->vfunc_84(0x91001, 0);
+                    gModeMgr->StartSoundSeqById(0x91001, 0);
                     mStep = 1;
                 } else {
                     mStep = 0;
-                    gModeMgr->vfunc_85(10);
+                    gModeMgr->StopCurrentSoundSeq(10);
                     mState = 29;
                 }
             } else if (mStep == 1) {
-                if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
+                if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
                     c = RecordFreshCaptures(this);
                     if (mIsCompe == 0) {
                         if (mClearMessageId != 0) {
@@ -2985,8 +2985,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     }
                 }
             } else {
-                if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
-                    gModeMgr->vfunc_84(0x2c102c, 600);
+                if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
+                    gModeMgr->StartSoundSeqById(0x2c102c, 600);
                 }
                 if (IsCaptureMessageBusy(this) == 0) {
                     CloseCaptureMessage(this);
@@ -3031,13 +3031,13 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 g = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
                 j = g->mHpMax - h->mHpMax;
                 k = g->mUnk_08 - h->mUnk_08;
-                mSavedSoundSeqId = gModeMgr->vfunc_86();
-                gModeMgr->vfunc_84(0x38103d, 0);
+                mSavedSoundSeqId = gModeMgr->GetSoundSeqId();
+                gModeMgr->StartSoundSeqById(0x38103d, 0);
                 RequestCaptureMessage(this, 0x12e000b, 0, j, k);
                 mStep = 1;
             } else {
-                if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
-                    gModeMgr->vfunc_84(0x2c102c, 600);
+                if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
+                    gModeMgr->StartSoundSeqById(0x2c102c, 600);
                 }
                 if (IsCaptureMessageBusy(this) == 0) {
                     CloseCaptureMessage(this);
@@ -3048,8 +3048,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case 11:
             mIsPlayingState = 0;
-            if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
-                gModeMgr->vfunc_84(0x2c102c, 600);
+            if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
+                gModeMgr->StartSoundSeqById(0x2c102c, 600);
             }
             if (mStep == 0) {
                 func_02070878(data_020f4724, GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex))->mHpMax);
@@ -3057,10 +3057,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
             } else if (mStep < 60) {
                 mStep = mStep + 1;
             } else if (mStep == 60) {
-                gModeMgr->vfunc_108(mPlayerIndex, data_020f4724->mUnk_0b4.mHpMax, 0);
+                gModeMgr->AddHealAmount(mPlayerIndex, data_020f4724->mUnk_0b4.mHpMax, 0);
                 mStep = 100;
             } else if (mStep == 100) {
-                if (gModeMgr->vfunc_109(mPlayerIndex) != 0) {
+                if (gModeMgr->IsHealDone(mPlayerIndex) != 0) {
                     mStep = 0;
                     mState = 14;
                 }
@@ -3084,7 +3084,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 x[1] = *x;
                 mFgmFadeState = 1;
                 mFgmFadeTimer = 45;
-                gModeMgr->vfunc_84(mSavedSoundSeqId, 120);
+                gModeMgr->StartSoundSeqById(mSavedSoundSeqId, 120);
                 mStep = 0;
                 mState = 2;
             }
@@ -3340,7 +3340,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                         j2 = j2 * d2;
                     }
                     if (j2 > 0) {
-                        gModeMgr->vfunc_26(mPlayerIndex, j2);
+                        gModeMgr->AddTrialScore(mPlayerIndex, j2);
                     }
                 }
                 SetCharacterHandle(&mPendingScores[i].mCharacter, 0);
@@ -3675,10 +3675,10 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                         }
                         pokemon->mCharacterFlags |= 0x200;
                         mPickedIndex = i;
-                        UnkStruct_020f18c8 *o = gModeMgr;
+                        ModeMgr *o = gModeMgr;
                         x = pokemon->GetCharacterId();
                         y = pokemon->GetNoInKind();
-                        o->vfunc_113(2, x, y, 0);
+                        o->RequestMenu(2, x, y, 0);
                     }
                     n = ShowPickMessage(this, f);
                     if (mState == 4) {
@@ -3725,25 +3725,25 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                     mRefusedTimer = 200;
                     mRefusedName = pokemon->GetSpeciesNo();
                     if (mPickedIndex != k) {
-                        UnkStruct_020f18c8 *o = gModeMgr;
+                        ModeMgr *o = gModeMgr;
                         l = pokemon->GetCharacterId();
                         m = pokemon->GetNoInKind();
-                        o->vfunc_113(2, l, m, 0);
+                        o->RequestMenu(2, l, m, 0);
                     }
                     return 5;
                 }
                 if ((*(s32 *) &pokemon->mCharacterFlags & 0x3e0) == 0) {
                     pokemon->mCharacterFlags |= 0x200;
                     if (mPickedIndex != k) {
-                        UnkStruct_020f18c8 *o = gModeMgr;
+                        ModeMgr *o = gModeMgr;
                         l = pokemon->GetCharacterId();
                         m = pokemon->GetNoInKind();
-                        o->vfunc_113(2, l, m, 0);
+                        o->RequestMenu(2, l, m, 0);
                     }
                     return 3;
                 }
                 pokemon->mCharacterFlags &= ~0x200;
-                gModeMgr->vfunc_113(2, 0, 0, 0);
+                gModeMgr->RequestMenu(2, 0, 0, 0);
                 ClearLineupPick(this);
                 return 4;
             }
@@ -3780,7 +3780,7 @@ void MapSnatch::StopCapture() {
     mCaptureStopped = 1;
     RemoveMapLineCharacters();
     gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
-    if (gModeMgr->vfunc_65(mPlayerIndex) == 0) {
+    if (gModeMgr->IsTrialRequested(mPlayerIndex) == 0) {
         SetCaptureLineStopping(this, 1);
     }
 }
@@ -3805,12 +3805,12 @@ void MapSnatch::SetMapIcon12Locked(s32 locked) {
 }
 
 void LockMapCaptureMenu(MapSnatch *mapSnatch) {
-    gModeMgr->vfunc_45(mapSnatch->mPlayerIndex, 1);
+    gModeMgr->SetCaptureMenuLocked(mapSnatch->mPlayerIndex, 1);
     mapSnatch->mIcon12Off = 0;
 }
 
 void UnlockMapCaptureMenu(MapSnatch *mapSnatch) {
-    gModeMgr->vfunc_45(mapSnatch->mPlayerIndex, 0);
+    gModeMgr->SetCaptureMenuLocked(mapSnatch->mPlayerIndex, 0);
     mapSnatch->mIcon19Off = 0;
     mapSnatch->mIcon12Off = 1;
     mapSnatch->SetMapIcon12Locked(1);
@@ -3871,7 +3871,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
 }
 
 void MapSnatch::StartSlowMotion() {
-    gModeMgr->vfunc_85(0);
+    gModeMgr->StopCurrentSoundSeq(0);
     mFgmFadeState = 2;
     mFgmFadeTimer = 0;
     mSlowMotion = 1;
@@ -4244,7 +4244,7 @@ void ClearReleaseSelection(MapSnatch *mapSnatch) {
             mapSnatch->mLineup[i].mPokemon->mCharacterFlags &= ~0x200;
         }
     }
-    gModeMgr->vfunc_113(2, 0, 0, 0);
+    gModeMgr->RequestMenu(2, 0, 0, 0);
     if (data_020f4724->mUnk_09c != 0) {
         data_020f4724->mUnk_09c->CloseMenuIconSet(12);
     }
@@ -4257,7 +4257,7 @@ void ClearReleaseSelection(MapSnatch *mapSnatch) {
 void Unk020f4724B::OpenMenuIconSet(s32 a) {}
 
 void ShowMapIcon12(MapSnatch *mapSnatch) {
-    gModeMgr->vfunc_113(2, 0, 0, 0);
+    gModeMgr->RequestMenu(2, 0, 0, 0);
     if (data_020f4724->mUnk_09c != 0) {
         data_020f4724->mUnk_09c->OpenMenuIconSet(12);
     }
@@ -4486,7 +4486,7 @@ void MapMgr::DrawViewMap() {
         }
     }
     if (mViewMap != 0) {
-        UnkStruct_020f18c8 *g = gModeMgr;
+        ModeMgr *g = gModeMgr;
         SetMapVolumeLimit(g, mViewMap->GetFgmVolume());
     } else {
         SetMapVolumeLimit(gModeMgr, 0x7f);

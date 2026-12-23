@@ -53,6 +53,7 @@
 #include "main/code_020b2bb8.h"
 #include "main/code_02096248.h"
 #include "main/code_020af688.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 // states of the Kiri layers of MapSpecialMountain and MapSpecialForest2
@@ -1404,7 +1405,8 @@ void MapSpecialSeaTide::Update() {
             if (point != -1) {
                 enum SeaTidePoint { Unk0205c1fcA_0 };
                 SeaTidePoint mapId = (SeaTidePoint) mMap->mMapId;
-                gModeMgr->vfunc_14(i, mapId, gSeaTidePointTable[mTidePoints[point].mRowIndex].mDestPointName, 0x68);
+                gModeMgr->RequestMapChangeByName(i, mapId,
+                                                 gSeaTidePointTable[mTidePoints[point].mRowIndex].mDestPointName, 0x68);
                 break;
             }
         }

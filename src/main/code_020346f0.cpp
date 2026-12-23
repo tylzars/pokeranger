@@ -11,6 +11,7 @@
 #include "main/code_02042d84.h"
 #include "main/code_02047210.h"
 #include "main/code_0204307c.h"
+#include "main/code_0201dba4.h"
 
 // Leave the map and report the character as gone
 void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
@@ -53,8 +54,8 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             }
             break;
         case 10: {
-            UnkStruct_020f18c8 *o = gModeMgr;
-            o->vfunc_78(GetCharacterPartyIndex(), this);
+            ModeMgr *o = gModeMgr;
+            o->func_v78(GetCharacterPartyIndex(), this);
             mHidden = 1;
             mDrawFlags = mDrawFlags | 1;
             mShadow.mHidden = 1;
@@ -486,7 +487,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             AddHeadingStep(velocity, a, mHeading);
             if (HasRisenOutOfView(this)) {
                 if (mState == 109) {
-                    gModeMgr->vfunc_79(0);
+                    gModeMgr->func_v79(0);
                     Map *b = gMapMgr->mCurrentMap;
                     if (b) {
                         if (b->mCaptureLine) {

@@ -7,9 +7,7 @@ struct SaveFileMgr;
 namespace HSN {
 class ControllerStd;
 }
-class UnkStruct_020f18c8;
-
-void Update(UnkStruct_020f18c8 *a);
+class ModeMgr;
 
 BOOL IsSleepAllowed(Game *system);
 BOOL IsResetAllowed(Game *system);

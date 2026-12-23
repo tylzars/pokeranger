@@ -460,7 +460,7 @@ void RequestScriptMode(s32 request, s32 party) {
             RequestNextFactory(gModeMgr, gFactoryModeTravel);
             break;
         case 4:
-            gModeMgr->vfunc_99(party);
+            gModeMgr->RequestStaffroll(party);
             break;
     }
 }
@@ -919,23 +919,23 @@ s32 ScriptThread::ScriptWait(s32) {
 }
 
 s32 ScriptThread::ScriptRaiseAllPriorityLimits(s32) {
-    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(1);
+    gModeMgr->SetAllPriorityLimitsRaised(1);
     return 3;
 }
 
 // Puts every player's touch priority limit back to 3.
 s32 ScriptThread::ScriptRestoreAllPriorityLimits(s32) {
-    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(0);
+    gModeMgr->SetAllPriorityLimitsRaised(0);
     return 3;
 }
 
 s32 ScriptThread::ScriptSetFreezeFlag4(s32) {
-    gModeMgr->vfunc_49(1);
+    gModeMgr->SetFreezeFlag4(1);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearFreezeFlag4(s32) {
-    gModeMgr->vfunc_49(0);
+    gModeMgr->SetFreezeFlag4(0);
     return 3;
 }
 
@@ -1087,27 +1087,27 @@ s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
 s32 ScriptThread::ScriptSetCaptureEndScript(s32) {
     s32 flag = mStack[mStackTop--];
     s32 valueIndex = mStackTop--;
-    gModeMgr->vfunc_68(mPartyIndex, mStack[valueIndex], flag != 0);
+    gModeMgr->SetCaptureEndScript(mPartyIndex, mStack[valueIndex], flag != 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearCaptureEndScript(s32) {
-    gModeMgr->vfunc_68(mPartyIndex, 0, 0);
+    gModeMgr->SetCaptureEndScript(mPartyIndex, 0, 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptSetEnabledFlag1(s32) {
-    gModeMgr->vfunc_46(1);
+    gModeMgr->SetEnabledFlag1(1);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearEnabledFlag1(s32) {
-    gModeMgr->vfunc_46(0);
+    gModeMgr->SetEnabledFlag1(0);
     return 3;
 }
 
 s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
-    CaptureResults *entries = gModeMgr->vfunc_54(0);
+    CaptureResults *entries = gModeMgr->GetCaptureResult(0);
     s32 count = 0;
     s32 i;
     for (i = 0; i < entries->mResultPokemonCount; i++) {
@@ -1121,7 +1121,7 @@ s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
 
 s32 ScriptThread::ScriptCountCapturedPokemonOfId(s32) {
     s32 entryId = mStack[mStackTop--];
-    CaptureResults *entries = gModeMgr->vfunc_54(0);
+    CaptureResults *entries = gModeMgr->GetCaptureResult(0);
     s32 count = 0;
     s32 i;
     for (i = 0; i < entries->mResultPokemonCount; i++) {
@@ -1954,14 +1954,14 @@ s32 ScriptThread::ScriptFadeMainScreenToWhiteByParam(s32) {
 s32 ScriptThread::ScriptRequestMapChange(s32) {
     s32 recordIndex = mStack[mStackTop--];
     s32 mapId = mStack[mStackTop--];
-    gModeMgr->vfunc_16(mPartyIndex, mapId, recordIndex, 0);
+    gModeMgr->RequestIndexedMapChange(mPartyIndex, mapId, recordIndex, 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptRequestMapChangeNoScript(s32) {
     s32 recordIndex = mStack[mStackTop--];
     s32 mapId = mStack[mStackTop--];
-    gModeMgr->vfunc_18(mPartyIndex, mapId, recordIndex);
+    gModeMgr->RequestIndexedMapChangeNoScript(mPartyIndex, mapId, recordIndex);
     return 3;
 }
 
@@ -2005,7 +2005,7 @@ s32 ScriptThread::ScriptForceCharacterSpawns(s32) {
 
 s32 ScriptThread::ScriptCameraFollowParty(s32) {
     s32 frameCount = mStack[mStackTop--];
-    MapCamera *camera = gModeMgr->vfunc_94(mPartyIndex);
+    MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
     camera->FollowLocalParty(frameCount);
     return 3;
 }
@@ -2015,7 +2015,7 @@ s32 ScriptThread::ScriptCameraFollowNpc(s32) {
     s32 npcId = mStack[mStackTop--];
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
-    MapCamera *camera = gModeMgr->vfunc_94(mPartyIndex);
+    MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
     if (npc != NULL && camera != NULL) {
         camera->FollowCharacter(npc, frameCount);
     }
@@ -2030,7 +2030,7 @@ s32 ScriptThread::ScriptCameraToMapPoint(s32) {
     s32 frameCount = mStack[mStackTop--];
     Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
     Vec3 position = point;
-    gModeMgr->vfunc_94(mPartyIndex)->LookAtPoint(&position, frameCount);
+    gModeMgr->GetCamera(mPartyIndex)->LookAtPoint(&position, frameCount);
     return 3;
 }
 
@@ -2039,7 +2039,7 @@ s32 ScriptThread::ScriptCameraToPlayer(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
         Vec3 position = *player->vfunc_08();
-        gModeMgr->vfunc_94(mPartyIndex)->LookAtPoint(&position, frameCount);
+        gModeMgr->GetCamera(mPartyIndex)->LookAtPoint(&position, frameCount);
     }
     return 3;
 }
@@ -2051,7 +2051,7 @@ s32 ScriptThread::ScriptCameraToNpc(s32) {
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (npc != NULL) {
         Vec3 position = *npc->vfunc_08();
-        gModeMgr->vfunc_94(mPartyIndex)->LookAtPoint(&position, frameCount);
+        gModeMgr->GetCamera(mPartyIndex)->LookAtPoint(&position, frameCount);
     }
     return 3;
 }
@@ -2061,7 +2061,7 @@ s32 ScriptThread::NopScriptCommand80(s32) {
 }
 
 s32 ScriptThread::ScriptWaitCamera(s32) {
-    MapCamera *camera = gModeMgr->vfunc_94(mPartyIndex);
+    MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
     if (camera->mBlendFrames != camera->mBlendFrameCount) {
         return 1;
     }
@@ -2069,17 +2069,17 @@ s32 ScriptThread::ScriptWaitCamera(s32) {
 }
 
 s32 ScriptThread::ScriptStartSoundSeqById(s32) {
-    gModeMgr->vfunc_84(mStack[mStackTop--], 0);
+    gModeMgr->StartSoundSeqById(mStack[mStackTop--], 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptSetBaseSoundSeq(s32) {
-    gModeMgr->vfunc_83(mStack[mStackTop--], 0);
+    gModeMgr->SetBaseSoundSeq(mStack[mStackTop--], 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptStopCurrentSoundSeq(s32) {
-    gModeMgr->vfunc_85(mStack[mStackTop--]);
+    gModeMgr->StopCurrentSoundSeq(mStack[mStackTop--]);
     return 3;
 }
 
@@ -2535,10 +2535,10 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
     }
     if (character != NULL) {
         Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
-        MapCamera *camera = gModeMgr->vfunc_94(mPartyIndex);
-        UnkStruct_020f18c8 *modeMgr = gModeMgr;
+        MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
+        ModeMgr *modeMgr = gModeMgr;
         const Vec3 &lookAt = GetCameraLookAtInMap(camera, map);
-        CaptureRequest request = modeMgr->vfunc_50(&lookAt, 0);
+        CaptureRequest request = modeMgr->MakeCaptureRequest(&lookAt, 0);
         request.mPartyIndex = mPartyIndex;
         request.mPokemonCount = 1;
         request.mPokemon.mEntries[0].mSpecies = character->GetCharacterId();
@@ -2553,7 +2553,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
             captureValue = 0x91003;
         }
         request.mCaptureSeqId = captureValue;
-        gModeMgr->vfunc_53(&request);
+        gModeMgr->RequestCapture(&request);
     }
     return 3;
 }
@@ -2580,10 +2580,10 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
         second = NULL;
     }
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00;
-    MapCamera *camera = gModeMgr->vfunc_94(mPartyIndex);
-    UnkStruct_020f18c8 *modeMgr = gModeMgr;
+    MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
+    ModeMgr *modeMgr = gModeMgr;
     const Vec3 &lookAt = GetCameraLookAtInMap(camera, map);
-    CaptureRequest request = modeMgr->vfunc_50(&lookAt, 0);
+    CaptureRequest request = modeMgr->MakeCaptureRequest(&lookAt, 0);
     request.mPartyIndex = mPartyIndex;
     request.mPokemonCount = 1;
     request.mPokemon.mEntries[0].mSpecies = first->GetCharacterId();
@@ -2606,7 +2606,7 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
         captureValue = 0x91003;
     }
     request.mCaptureSeqId = captureValue;
-    gModeMgr->vfunc_53(&request);
+    gModeMgr->RequestCapture(&request);
     return 3;
 }
 
@@ -2804,7 +2804,7 @@ s32 ScriptThread::ScriptWaitBothCharacterControls(s32) {
 
 s32 ScriptThread::ScriptResetCameraToPlayer(s32) {
     s32 frames = mStack[mStackTop--];
-    gModeMgr->vfunc_95(mPartyIndex, frames);
+    gModeMgr->ResetCameraToPlayer(mPartyIndex, frames);
     return 3;
 }
 
@@ -2813,7 +2813,7 @@ s32 ScriptThread::ScriptCameraToCharacter(s32) {
     s32 frames = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        MapCamera *camera = gModeMgr->vfunc_94(mPartyIndex);
+        MapCamera *camera = gModeMgr->GetCamera(mPartyIndex);
         if (isFollowing != 0) {
             camera->FollowCharacter(character, frames);
         } else {
@@ -2845,15 +2845,15 @@ s32 ScriptThread::ScriptGetParam(s32) {
 }
 
 s32 ScriptThread::ScriptFreezeWithLimitsRestored(s32) {
-    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(FALSE);
-    gModeMgr->vfunc_49(TRUE);
+    gModeMgr->SetAllPriorityLimitsRaised(FALSE);
+    gModeMgr->SetFreezeFlag4(TRUE);
     return 3;
 }
 
 s32 ScriptThread::ScriptUnfreezeWithLimitsRaised(s32) {
-    gModeMgr->vfunc_49(FALSE);
-    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(TRUE);
-    gModeMgr->vfunc_105(0);
+    gModeMgr->SetFreezeFlag4(FALSE);
+    gModeMgr->SetAllPriorityLimitsRaised(TRUE);
+    gModeMgr->SetHpGaugeShowNowRequested(0);
     func_020a5320(mPartyIndex, TRUE);
     return 3;
 }
@@ -3326,7 +3326,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 33:
-            gModeMgr->vfunc_102(mStack[mStackTop--] != 0);
+            gModeMgr->SetMessagesDisabled(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 34:
@@ -3395,13 +3395,13 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
             bool v = x != 0;
-            gModeMgr->vfunc_70(mPartyIndex, mStack[mStackTop--], y, v);
+            gModeMgr->SetIdleScript(mPartyIndex, mStack[mStackTop--], y, v);
             mStack[++mStackTop] = 0;
             break;
         }
 
         case 1: {
-            s32 v = gModeMgr->vfunc_71(mPartyIndex) != 0 ? 1 : 0;
+            s32 v = gModeMgr->GetIdleScript(mPartyIndex) != 0 ? 1 : 0;
             mStack[++mStackTop] = v;
             break;
         }
@@ -3409,13 +3409,13 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
         case 2: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            gModeMgr->vfunc_72(mPartyIndex, y, x);
+            gModeMgr->SetDelayedScript(mPartyIndex, y, x);
             mStack[++mStackTop] = 0;
             break;
         }
 
         case 3: {
-            s32 v = gModeMgr->vfunc_73(mPartyIndex) != 0 ? 1 : 0;
+            s32 v = gModeMgr->GetDelayedScript(mPartyIndex) != 0 ? 1 : 0;
             mStack[++mStackTop] = v;
             break;
         }
@@ -3426,7 +3426,7 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
 
 s32 ScriptThread::ScriptGetCaptureResult(s32) {
     s32 operation = mStack[mStackTop--];
-    CaptureResults *record = gModeMgr->vfunc_54(0);
+    CaptureResults *record = gModeMgr->GetCaptureResult(0);
     s32 result = 0;
     switch (operation) {
         case 0:
@@ -3538,7 +3538,7 @@ s32 ScriptThread::ScriptExecCapture(s32) {
         }
         case 8: {
             s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_75(mPartyIndex, x);
+            gModeMgr->SetCaptureBlockScript(mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -3763,20 +3763,20 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             break;
         }
         case 19:
-            gModeMgr->vfunc_74(mPartyIndex, mStack[mStackTop--]);
+            gModeMgr->SetMenuCloseScript(mPartyIndex, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 20:
-            gModeMgr->vfunc_96(0, 0);
+            gModeMgr->RequestSave(0, 0);
             mStack[++mStackTop] = 0;
         case 21:
-            if (gModeMgr->vfunc_97() == 0) {
+            if (gModeMgr->IsSaveDone() == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
             break;
         case 42:
-            gModeMgr->vfunc_96(0, mStack[mStackTop--]);
+            gModeMgr->RequestSave(0, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 22: {
@@ -3793,7 +3793,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 24:
-            gModeMgr->vfunc_100(mStack[mStackTop--]);
+            gModeMgr->SetMenuOpenMode(mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 25: {
@@ -3814,11 +3814,11 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 27:
-            gModeMgr->vfunc_101(mStack[mStackTop--] != 0);
+            gModeMgr->SetTouchDragDisabled(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 28:
-            gModeMgr->vfunc_105(mStack[mStackTop--] != 0);
+            gModeMgr->SetHpGaugeShowNowRequested(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 29: {
@@ -3840,16 +3840,16 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
                     mMessageWidth = 0;
                     mMessageLines = 0;
                 }
-                gModeMgr->vfunc_96(0, 0);
+                gModeMgr->RequestSave(0, 0);
                 return 1;
             }
-            if (gModeMgr->vfunc_97() == 0) {
+            if (gModeMgr->IsSaveDone() == 0) {
                 break;
             }
             return 1;
         }
         case 31:
-            gModeMgr->vfunc_106(mStack[mStackTop--] != 0);
+            gModeMgr->SetMenuSaveEnabled(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 32: {
@@ -3864,7 +3864,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 34:
-            gModeMgr->vfunc_36(mPartyIndex, mStack[mStackTop--] != 0);
+            gModeMgr->SetMenuBlocked(mPartyIndex, mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 35: {
@@ -4072,28 +4072,28 @@ s32 ScriptThread::func_0209dfa0(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 17:
-            gModeMgr->vfunc_3();
+            gModeMgr->FinishMission();
             mStack[++mStackTop] = 0;
             break;
         case 18: {
             s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_4(mStack[mStackTop--], x);
+            gModeMgr->FinishMissionAndChangeMap(mStack[mStackTop--], x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 19: {
             s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_5(mStack[mStackTop--], x);
+            gModeMgr->FinishAndStartMission(mStack[mStackTop--], x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 20: {
             s32 x = mStack[mStackTop--];
             if (isResumed == 0) {
-                gModeMgr->vfunc_58(mPartyIndex, x);
+                gModeMgr->RequestTelop(mPartyIndex, x);
                 return 1;
             }
-            if (gModeMgr->vfunc_59(mPartyIndex) == 0) {
+            if (gModeMgr->IsTelopDone(mPartyIndex) == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4109,7 +4109,7 @@ s32 ScriptThread::func_0209dfa0(s32 isResumed) {
             break;
         }
         case 22:
-            gModeMgr->vfunc_6();
+            gModeMgr->FinishDeliveryMission();
             mStack[++mStackTop] = 0;
             break;
         default:
@@ -4228,18 +4228,18 @@ s32 ScriptThread::ScriptExecMap(s32) {
             break;
         case 12: {
             s32 recordIndex = mStack[mStackTop--];
-            gModeMgr->vfunc_18(mPartyIndex, mStack[mStackTop--], recordIndex);
+            gModeMgr->RequestIndexedMapChangeNoScript(mPartyIndex, mStack[mStackTop--], recordIndex);
             mStack[++mStackTop] = 0;
             break;
         }
         case 13:
-            if (gModeMgr->vfunc_63(mPartyIndex) != FALSE) {
+            if (gModeMgr->IsIdle(mPartyIndex) != FALSE) {
                 mStack[++mStackTop] = 0;
                 return 3;
             }
             return 1;
         case 14:
-            mStack[++mStackTop] = gModeMgr->vfunc_63(mPartyIndex);
+            mStack[++mStackTop] = gModeMgr->IsIdle(mPartyIndex);
             break;
         case 15: {
             s32 value = mStack[mStackTop--];
@@ -4260,7 +4260,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 recordIndex = mStack[mStackTop--];
             s32 j = mStackTop--;
             bool isOn = value != 0;
-            gModeMgr->vfunc_16(mPartyIndex, mStack[j], recordIndex, isOn);
+            gModeMgr->RequestIndexedMapChange(mPartyIndex, mStack[j], recordIndex, isOn);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4275,7 +4275,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 mapId = mStack[mStackTop--];
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                gModeMgr->vfunc_15(mPartyIndex, mapId, character, value != 0, FALSE);
+                gModeMgr->RequestMapChangeWithCharacter(mPartyIndex, mapId, character, value != 0, FALSE);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4316,7 +4316,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
         }
         case 23: {
             s32 recordIndex = mStack[mStackTop--];
-            gModeMgr->vfunc_13(mPartyIndex, mStack[mStackTop--], recordIndex);
+            gModeMgr->RequestMapChangeByEntry(mPartyIndex, mStack[mStackTop--], recordIndex);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4427,10 +4427,10 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         case 10: {
             s32 x = mStack[mStackTop--];
             if (isWaiting == 0) {
-                gModeMgr->vfunc_60(mPartyIndex, x != 0 ? 1 : 0);
+                gModeMgr->RequestMissionClearTelop(mPartyIndex, x != 0 ? 1 : 0);
                 return 1;
             }
-            if (gModeMgr->vfunc_63(mPartyIndex) == 0) {
+            if (gModeMgr->IsIdle(mPartyIndex) == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4463,7 +4463,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         }
         case 14: {
             s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_62(mPartyIndex, x);
+            gModeMgr->RequestEffects(mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4561,12 +4561,12 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             if (y == -1) {
                 y = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax;
             }
-            gModeMgr->vfunc_108(mPartyIndex, y, x != 0);
+            gModeMgr->AddHealAmount(mPartyIndex, y, x != 0);
             mStack[++mStackTop] = 0;
             break;
         }
         case 25:
-            if (gModeMgr->vfunc_109(mPartyIndex) == 0) {
+            if (gModeMgr->IsHealDone(mPartyIndex) == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4576,12 +4576,12 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
 }
 
 void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames) {
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind0SoundGroup(3);
+    gModeMgr->LoadKind0SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(6);
     LoadMapSoundGroup(GetMemberCharacter(&gGameData->mParties[partyIndex], 0)->mUnk_00);
-    gModeMgr->vfunc_83(seqId, fadeFrames);
+    gModeMgr->SetBaseSoundSeq(seqId, fadeFrames);
 }
 
 s32 ScriptThread::ScriptSpawnItem(s32) {
@@ -4601,11 +4601,11 @@ s32 ScriptThread::ScriptSpawnItem(s32) {
 
 s32 ScriptThread::ScriptExecSound(s32) {
     s32 command = mStack[mStackTop--];
-    s32 baseSeqId = gModeMgr->vfunc_87();
+    s32 baseSeqId = gModeMgr->GetBaseSoundSeqId();
     switch (command) {
         case 0: {
             s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_84(x, 0);
+            gModeMgr->StartSoundSeqById(x, 0);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4620,7 +4620,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
         }
         case 2: {
             s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_85(x);
+            gModeMgr->StopCurrentSoundSeq(x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4641,24 +4641,24 @@ s32 ScriptThread::ScriptExecSound(s32) {
             if (x == 0x270f) {
                 x = 0x11000;
             }
-            gModeMgr->vfunc_82(x, 0);
+            gModeMgr->SetOverrideSoundSeq(x, 0);
             mStack[++mStackTop] = 0;
             break;
         }
         case 6:
-            gModeMgr->vfunc_82(0xffff0000, 0);
+            gModeMgr->SetOverrideSoundSeq(0xffff0000, 0);
             mStack[++mStackTop] = 0;
             break;
         case 10: {
             s32 x = mStack[mStackTop--];
-            gModeMgr->vfunc_82(0xffff0000, x);
+            gModeMgr->SetOverrideSoundSeq(0xffff0000, x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 7: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            gModeMgr->vfunc_84(x, y);
+            gModeMgr->StartSoundSeqById(x, y);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4675,13 +4675,13 @@ s32 ScriptThread::ScriptExecSound(s32) {
             if (x == -1) {
                 ReloadSoundForBaseSeq(mPartyIndex, baseSeqId, y);
             } else {
-                gModeMgr->vfunc_84(x, y);
+                gModeMgr->StartSoundSeqById(x, y);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 11:
-            gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind2();
+            gModeMgr->UnloadSoundGroupsFromKind2();
             mStack[++mStackTop] = 0;
             break;
         case 12: {
@@ -4800,8 +4800,8 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             break;
         case 4: {
             s32 x = mStack[mStackTop--];
-            UnkStruct_020f18c8 *modeMgr = gModeMgr;
-            modeMgr->vfunc_103(FindCharacter(gCharacterMgr, x));
+            ModeMgr *modeMgr = gModeMgr;
+            modeMgr->SetMessageCharacter(FindCharacter(gCharacterMgr, x));
             break;
         }
         case 5: {
@@ -4847,7 +4847,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
                 GetLeadingClearedTrialCount(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
             break;
         case 4:
-            mStack[++mStackTop] = gModeMgr->vfunc_65(mPartyIndex);
+            mStack[++mStackTop] = gModeMgr->IsTrialRequested(mPartyIndex);
             break;
         case 3: {
             TrialParams request;
@@ -4856,11 +4856,11 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             request.mTrialId = mStack[mStackTop--];
             request.mUseEndEffect = gTrialData->mTable[request.mTrialId].mUseEndEffect != 0 ? 1 : 0;
             request.mCarriesProgress = 0;
-            mStack[++mStackTop] = gModeMgr->vfunc_55(&request);
+            mStack[++mStackTop] = gModeMgr->RequestTrial(&request);
             break;
         }
         case 5: {
-            Unk020346f0F *result = gModeMgr->vfunc_56(mPartyIndex);
+            Unk020346f0F *result = gModeMgr->GetTrialResult(mPartyIndex);
             if (result->mCleared != 0) {
                 mStack[++mStackTop] = 1;
             } else if (result->mUnk_01 != 0) {
@@ -4871,7 +4871,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             break;
         }
         case 6:
-            if (gModeMgr->vfunc_65(mPartyIndex) != 0) {
+            if (gModeMgr->IsTrialRequested(mPartyIndex) != 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4885,7 +4885,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 9: {
-            Unk020346f0F *result = gModeMgr->vfunc_56(mPartyIndex);
+            Unk020346f0F *result = gModeMgr->GetTrialResult(mPartyIndex);
             switch (mStack[mStackTop--]) {
                 case 0:
                     if (result->mKeepsBestResults == 0) {
@@ -4923,7 +4923,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
 s32 ScriptThread::ScriptRequestMission(s32) {
     s32 x = mStack[mStackTop--];
     s32 y = mStack[mStackTop--];
-    gModeMgr->vfunc_2(y, x);
+    gModeMgr->RequestMission(y, x);
     return 3;
 }
 
@@ -4931,7 +4931,7 @@ s32 ScriptThread::ScriptRequestCompe(s32) {
     s32 x = mStack[mStackTop--];
     mStackTop--;
     mStackTop--;
-    gModeMgr->vfunc_19(mPartyIndex, x);
+    gModeMgr->RequestCompe(mPartyIndex, x);
     return 3;
 }
 
@@ -4956,7 +4956,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
     s32 i;
     switch (command) {
         case 0: {
-            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeTimeUp;
@@ -4968,7 +4968,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 1: {
-            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeScore;
@@ -5018,11 +5018,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 4:
-            gModeMgr->vfunc_20(mPartyIndex);
+            gModeMgr->CancelCompe(mPartyIndex);
             mStack[++mStackTop] = count;
             break;
         case 5: {
-            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeCancelled;
@@ -5034,7 +5034,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 6: {
-            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeKnockedOut;
@@ -5046,7 +5046,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 7: {
-            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeCaptureCount;
@@ -5306,10 +5306,10 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
         return;
     }
     Player *leader = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
-    MapCamera *t = gModeMgr->vfunc_94(partyIndex);
-    UnkStruct_020f18c8 *g = gModeMgr;
+    MapCamera *t = gModeMgr->GetCamera(partyIndex);
+    ModeMgr *g = gModeMgr;
     Vec3Result v = GetCameraLookAtInMap(t, leader->mUnk_00);
-    CaptureRequest request = g->vfunc_50(&v, 0);
+    CaptureRequest request = g->MakeCaptureRequest(&v, 0);
     request.mPartyIndex = partyIndex;
     request.mPokemonCount = entryCount;
     request.mEncountTextId = mgr->mUnk_458;
@@ -5372,7 +5372,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
             request.mPokemon.mEntries[i].mNotRemovable = 0;
         }
     }
-    gModeMgr->vfunc_53(&request);
+    gModeMgr->RequestCapture(&request);
     AddPokemonEntryOrReset(mgr, -1);
 }
 

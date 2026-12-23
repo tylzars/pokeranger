@@ -22,6 +22,7 @@
 #include "main/code_0204307c.h"
 #include "main/code_02067cc0.h"
 #include "main/code_020b132c.h"
+#include "main/code_0201dba4.h"
 
 Pokemon *Pokemon::StateFindNearestFollower() {
     Pokemon *object;
@@ -542,8 +543,8 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
                 mTarget.z = z + 0x1000;
                 if (AdvanceMove(velocity, GetRunSpeed())) {
                     Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
-                    UnkStruct_020f18c8 *modeMgr = gModeMgr;
-                    modeMgr->vfunc_31(GetCharacterPartyIndex(), this, follower);
+                    ModeMgr *modeMgr = gModeMgr;
+                    modeMgr->AddMessagePair(GetCharacterPartyIndex(), this, follower);
                     PlayWazaSound(gWazaSound, 0x2056);
                     (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->DismissFollower(0);
                     SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);

@@ -4,6 +4,7 @@
 #include "main/code_02097e70.h"
 #include "main/code_02098a3c.h"
 #include "main/code_0209abc0.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 
@@ -23,11 +24,11 @@ BOOL UpdateSaveMessageTask(SaveMessageTask *task) {
                 messageWindow->mKeyWaitFgmNumber = 0;
                 messageWindow->mEndFgmNumber = 0;
             }
-            gModeMgr->vfunc_96(task->mSaveKind, 0);
+            gModeMgr->RequestSave(task->mSaveKind, 0);
             task->mState = SAVE_MESSAGE_STATE_WAIT_SAVE;
             break;
         case SAVE_MESSAGE_STATE_WAIT_SAVE:
-            if (gModeMgr->vfunc_97() != FALSE) {
+            if (gModeMgr->IsSaveDone() != FALSE) {
                 task->mState = SAVE_MESSAGE_STATE_WAIT_WINDOW;
             }
             break;

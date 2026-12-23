@@ -635,7 +635,7 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
                         if (mayChangeMap == 0) {
                             return FALSE;
                         }
-                        return gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex);
+                        return gModeMgr->RequestMapChangeByEntry(character->mPartyIndex, map->mMapId, entryIndex);
                     }
                 }
             }
@@ -647,13 +647,15 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
                 if (entry->mKind == 0x69 || entry->mVariant == 0x69) {
                     if (GetVariable(gMissionState, 0x100000) > 0) {
                         if (mayChangeMap != 0) {
-                            gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex);
+                            gModeMgr->RequestMapChangeByEntry(character->mPartyIndex, map->mMapId, entryIndex);
                         }
                         return FALSE;
                     }
                 } else if (entry->mDirection == 8) {
                     if (mayChangeMap != 0 || (mayChangeKind100 != 0 && entry->mKind == 100)) {
-                        return gModeMgr->vfunc_13(character->mPartyIndex, map->mMapId, entryIndex) != 0 ? TRUE : FALSE;
+                        return gModeMgr->RequestMapChangeByEntry(character->mPartyIndex, map->mMapId, entryIndex) != 0
+                                   ? TRUE
+                                   : FALSE;
                     }
                     return FALSE;
                 }

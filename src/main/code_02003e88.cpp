@@ -52,24 +52,24 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
         return 0;
     }
     if (mTalkScriptId != 0) {
-        gModeMgr->vfunc_112(playerIndex, mTalkScriptId, this, 1);
+        gModeMgr->func_v112(playerIndex, mTalkScriptId, this, 1);
         return 1;
     }
     if (gMissionState != 0) {
         scriptId = FindYakuQueuedScriptId(gMissionData, this);
         if (scriptId != 0) {
-            gModeMgr->vfunc_112(playerIndex, scriptId, this, 1);
+            gModeMgr->func_v112(playerIndex, scriptId, this, 1);
             return 1;
         }
     }
     if (mTalkMessageId != 0) {
-        gModeMgr->vfunc_30(playerIndex, mTalkMessageId, this);
+        gModeMgr->StartTalk(playerIndex, mTalkMessageId, this);
         return 1;
     }
     if (gMissionState != 0) {
         scriptId = FindYakuMessageId(gMissionData, this);
         if (scriptId != 0) {
-            gModeMgr->vfunc_30(playerIndex, scriptId, this);
+            gModeMgr->StartTalk(playerIndex, scriptId, this);
             return 1;
         }
     }
@@ -80,17 +80,17 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
             scriptId = GetCharacterTalkScriptId(spawns, this);
             talkScriptId = GetCharacterTalkMessageId(spawns, this);
             if (scriptId != 0) {
-                gModeMgr->vfunc_112(playerIndex, scriptId, this, 1);
+                gModeMgr->func_v112(playerIndex, scriptId, this, 1);
                 return 1;
             }
             if (talkScriptId != 0) {
-                gModeMgr->vfunc_30(playerIndex, talkScriptId, this);
+                gModeMgr->StartTalk(playerIndex, talkScriptId, this);
                 return 1;
             }
         }
         mapScript = FindMapYakumonoMessage(map, this);
         if (mapScript != 0) {
-            gModeMgr->vfunc_30(playerIndex, mapScript, this);
+            gModeMgr->StartTalk(playerIndex, mapScript, this);
             return 1;
         }
     }

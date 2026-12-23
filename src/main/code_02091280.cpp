@@ -25,6 +25,7 @@
 #include "main/code_02058084.h"
 #include "main/code_020951d8.h"
 #include "main/code_020567c4.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 
@@ -86,19 +87,19 @@ s32 Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
         return 0;
     }
     if (CheckRequirement(listId, amount, 1) == -1) {
-        gModeMgr->vfunc_32(playerIndex, 0x12e0063, this, 0, 0);
+        gModeMgr->SetHelpMessage(playerIndex, 0x12e0063, this, 0, 0);
         mTriggeredByPlayer = 0;
         return 0;
     }
     reaction = AddAndFindYakumonoReaction(this, listId, amount);
     if (reaction != NULL) {
-        gModeMgr->vfunc_67(playerIndex);
+        gModeMgr->RequestHelpDone(playerIndex);
         ClearYakumonoTotals(this);
         StartYakumonoReaction(this, reaction, playerIndex);
         mTriggeredByPlayer = 1;
     } else {
         reaction = FindYakumonoEntryById(this, listId);
-        gModeMgr->vfunc_32(playerIndex, reaction->mNoReactionMessageId, this, 0, 0);
+        gModeMgr->SetHelpMessage(playerIndex, reaction->mNoReactionMessageId, this, 0, 0);
         mTriggeredByPlayer = 0;
     }
     return 1;

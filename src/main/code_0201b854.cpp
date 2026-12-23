@@ -27,6 +27,7 @@
 #include "main/code_02056854.h"
 #include "main/code_02057214.h"
 #include "main/code_020b44a0.h"
+#include "main/code_0201dba4.h"
 
 MissionData *gMissionData;
 
@@ -56,13 +57,13 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
         if (missionState->mMoveEventDistance == 0) {
             if (oldPos->x != newPos->x || oldPos->z != newPos->z) {
                 if (fire != 0) {
-                    gModeMgr->vfunc_112(playerIndex, missionState->mMoveEventId, 0, 0);
+                    gModeMgr->func_v112(playerIndex, missionState->mMoveEventId, 0, 0);
                 }
                 return TRUE;
             }
         } else if (GetVecLengthXZ(&offset) >> 9 > missionState->mMoveEventDistance) {
             if (fire != 0) {
-                gModeMgr->vfunc_112(playerIndex, missionState->mMoveEventId, 0, 0);
+                gModeMgr->func_v112(playerIndex, missionState->mMoveEventId, 0, 0);
             }
             return TRUE;
         }
@@ -78,14 +79,14 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
                     if (IsPointInTrigger(missionState, trigger, origin, oldPos) == 0 &&
                         IsPointInTrigger(missionState, trigger, origin, newPos) != 0) {
                         if (fire != 0) {
-                            gModeMgr->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
+                            gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 0);
                         }
                         return TRUE;
                     }
                 } else if (trigger->mKind == AREA_TRIGGER_INSIDE) {
                     if (IsPointInTrigger(missionState, trigger, origin, newPos) != 0) {
                         if (fire != 0) {
-                            gModeMgr->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
+                            gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 0);
                             return FALSE;
                         }
                         return TRUE;
@@ -94,7 +95,7 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
                     if (IsPointInTrigger(missionState, trigger, origin, oldPos) != 0 &&
                         IsPointInTrigger(missionState, trigger, origin, newPos) == 0) {
                         if (fire != 0) {
-                            gModeMgr->vfunc_112(playerIndex, trigger->mEventId, 0, 0);
+                            gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 0);
                         }
                         return TRUE;
                     }
@@ -121,7 +122,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
             if (trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger) &&
                 trigger->mKind == AREA_TRIGGER_TOUCH && trigger->mEventId != 0 &&
                 IsPointInTrigger(missionState, trigger, origin, position) != 0) {
-                gModeMgr->vfunc_112(playerIndex, trigger->mEventId, 0, 1);
+                gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 1);
                 return TRUE;
             }
         }
@@ -132,7 +133,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
         for (i = 0; i < count; i++, trigger++) {
             if (AreTriggerConditionsMet(missionState, trigger) && trigger->mKind == AREA_TRIGGER_TOUCH &&
                 trigger->mEventId != 0 && IsPointInTrigger(missionState, trigger, &mapOrigin, position) != 0) {
-                gModeMgr->vfunc_30(playerIndex, trigger->mEventId, 0);
+                gModeMgr->StartTalk(playerIndex, trigger->mEventId, 0);
                 return TRUE;
             }
         }

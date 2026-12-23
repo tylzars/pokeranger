@@ -1236,11 +1236,11 @@ void SetupStartAtMission1010(GameData *game) {
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
     gMissionData->mRequestedId = 0x1010;
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
-    gModeMgr->mSoundLoad.LoadKind2SoundGroup(32);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind0SoundGroup(3);
+    gModeMgr->LoadKind0SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(6);
+    gModeMgr->LoadKind2SoundGroup(32);
     nextMission.mMapId = 0;
     nextMission.mUnk_0d = 0;
     nextMission.mIsFreeMode = 0;
@@ -2994,7 +2994,7 @@ void ModeMgr::FillSaveData(SaveData *save) {
 void BuildSaveData(GameData *game, SaveData *save) {
     MI_CpuFill8(save, 0, 0x30d4);
     InitSaveData(save);
-    gModeMgr->vfunc_98(save);
+    gModeMgr->FillSaveData(save);
     SaveParty(game->mParties, save);
     SavePlayerRecord(game->mPlayerRecords, save);
     SavePlayStats(gPlayStats, save);

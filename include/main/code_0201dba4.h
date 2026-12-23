@@ -122,7 +122,7 @@ public:
     virtual BOOL StartSoloAction(s32 a, s32 b);
     virtual BOOL RequestMapChangeByEntry(s32 a, s32 b, s32 c);
     virtual BOOL RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
-    virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Pokemon *c, bool d, u8 e);
+    virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Character *c, bool d, u8 e);
     virtual BOOL RequestIndexedMapChange(s32 a, s32 b, s32 c, bool d);
     virtual BOOL RequestMapChangeWithArrival(s32 a, s32 b, const char *c, s32 d);
     virtual BOOL RequestIndexedMapChangeNoScript(s32 a, s32 b, s32 c);
@@ -139,7 +139,7 @@ public:
     virtual void NopModeBase(s32 a, s32 b);
     virtual BOOL StartTalk(s32 a, s32 b, Character *c);
     virtual BOOL AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
-    virtual BOOL SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
+    virtual BOOL SetHelpMessage(s32 a, s32 b, Character *c, Character *d, Character *e);
     virtual BOOL SetHelpDoneScript(s32 a, s32 b);
     virtual BOOL RequestMenuOpen(s32 a, s32 b);
     virtual BOOL StopMenuTint(s32 a);
@@ -157,7 +157,7 @@ public:
     virtual BOOL SetEnabledFlag2(s32 a);
     virtual BOOL SetEnabledFlag4(s32 a);
     virtual BOOL SetFreezeFlag4(s32 a);
-    virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Pokemon *b);
+    virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Character *b);
     virtual BOOL TryRequestCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL ForceCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL RequestCapture(CaptureRequest *b);
@@ -419,7 +419,7 @@ public:
     virtual BOOL StartSoloAction(s32 a, s32 b);
     virtual BOOL RequestMapChangeByEntry(s32 a, s32 b, s32 c);
     virtual BOOL RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
-    virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Pokemon *c, bool d, u8 e);
+    virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Character *c, bool d, u8 e);
     virtual BOOL RequestIndexedMapChange(s32 a, s32 b, s32 c, bool d);
     virtual BOOL RequestMapChangeWithArrival(s32 a, s32 b, const char *c, s32 d);
     virtual BOOL RequestIndexedMapChangeNoScript(s32 a, s32 b, s32 c);
@@ -436,7 +436,7 @@ public:
     virtual void NopModeBase(s32 a, s32 b);
     virtual BOOL StartTalk(s32 a, s32 b, Character *c);
     virtual BOOL AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
-    virtual BOOL SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
+    virtual BOOL SetHelpMessage(s32 a, s32 b, Character *c, Character *d, Character *e);
     virtual BOOL SetHelpDoneScript(s32 a, s32 b);
     virtual BOOL RequestMenuOpen(s32 a, s32 b);
     virtual BOOL StopMenuTint(s32 a);
@@ -454,7 +454,7 @@ public:
     virtual BOOL SetEnabledFlag2(s32 a);
     virtual BOOL SetEnabledFlag4(s32 a);
     virtual BOOL SetFreezeFlag4(s32 a);
-    virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Pokemon *b);
+    virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Character *b);
     virtual BOOL TryRequestCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL ForceCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL RequestCapture(CaptureRequest *b);
@@ -554,3 +554,5 @@ public:
 
 void ClearMemoryFast(void *dest, u32 size);
 void FillMemoryFast(void *dest, u32 value, u32 size);
+
+extern ModeMgr *gModeMgr;

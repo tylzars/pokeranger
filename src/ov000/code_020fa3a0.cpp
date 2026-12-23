@@ -193,11 +193,11 @@ inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
 ModeTitle::ModeTitle() : mUnk_15c(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFadeTimer(0) {
     SetMenu(30, TRUE);
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
-    gModeMgr->mSoundLoad.LoadKind3SoundGroup(4);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind0SoundGroup(3);
+    gModeMgr->LoadKind0SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(6);
+    gModeMgr->LoadKind3SoundGroup(4);
     FadeInMainScreen(this, 60);
     gModeTitle = this;
 }
@@ -206,10 +206,10 @@ ModeTitle::~ModeTitle() {
     SetIntrHandler(1, NULL);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2S_DB_BLDCNT = 0;
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind0SoundGroup(3);
+    gModeMgr->LoadKind0SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(6);
     if (mMenu != NULL) {
         delete mMenu;
         mMenu = NULL;

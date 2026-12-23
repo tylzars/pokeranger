@@ -18,6 +18,7 @@
 #include "main/code_020346f0.h"
 #include "main/code_0206549c.h"
 #include "main/code_0202e1d0.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -48,7 +49,7 @@ s32 Pokemon::TryStartTalkOrScript(s32 playerIndex) {
                 case 107:
                 case 108:
                 default:
-                    if (gModeMgr->vfunc_76(playerIndex, (Pokemon *) this) != 0) {
+                    if (gModeMgr->PickLineupPokemon(playerIndex, (Pokemon *) this) != 0) {
                         return 1;
                     }
                     break;

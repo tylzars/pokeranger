@@ -61,7 +61,7 @@ void UpdateScreenFades(void *fade);
 
 struct Unk020b63a0C;
 struct StreamSound;
-class UnkStruct_020f18c8;
+class ModeMgr;
 
 struct FadeCenter {
     /* 00 */ s32 mCoords[2];
@@ -82,7 +82,7 @@ void SetVolumeLimit(void *fade, s32 limit);
 void UpdateScreenFadesAndVolume(void *fade);
 void ApplyFadeVolume(void *fade);
 void SetSubVisiblePlanes(void *fade, s32 planes);
-s32 GetMainVisiblePlanes(UnkStruct_020f18c8 *fade);
+s32 GetMainVisiblePlanes(ModeMgr *fade);
 void CombineMainVisiblePlanes(ModeBase *fade, s32 planes);
 void SetMainVisiblePlanes(void *fade, s32 planes);
 void StartMainScreenWipeFadeOut(void *fade, s32 unused);

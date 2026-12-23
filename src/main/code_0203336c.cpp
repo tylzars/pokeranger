@@ -38,6 +38,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_0200568c.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 // State 111: restores HP one point at a time.
@@ -184,7 +185,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this) != 0) {
-                gModeMgr->vfunc_79(0);
+                gModeMgr->func_v79(0);
                 if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                     SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
                 }
@@ -438,7 +439,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             if (gMapMgr->mCurrentMap != NULL) {
                 gMapMgr->mCurrentMap->StopHoldOthers();
             }
-            gModeMgr->vfunc_79(0);
+            gModeMgr->func_v79(0);
             if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                 SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
             }

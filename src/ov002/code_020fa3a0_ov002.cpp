@@ -288,7 +288,7 @@ void ModeField::UpdateMenuRequest() {
             }
             s32 g = data_ov002_0210c520;
             s32 h = data_ov002_0210caa8;
-            UnkStruct_020f18c8 *d = gModeMgr;
+            ModeMgr *d = gModeMgr;
             if (h == 0) {
                 d->mPauseDelayTimer = 0;
                 d->mPauseTimer = g;
@@ -304,7 +304,7 @@ void ModeField::UpdateMenuRequest() {
     if (r != 0) {
         s32 g = data_ov002_0210c524;
         s32 h = data_ov002_0210c528;
-        UnkStruct_020f18c8 *d = gModeMgr;
+        ModeMgr *d = gModeMgr;
         if (h == 0) {
             d->mPauseDelayTimer = 0;
             d->mPauseTimer = g;
@@ -618,7 +618,7 @@ BOOL ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
                 t = 0;
             }
             if (t != 0) {
-                gModeMgr->vfunc_112(playerIndex, v, 0, 0);
+                gModeMgr->func_v112(playerIndex, v, 0, 0);
                 return FALSE;
             }
         }
@@ -1279,17 +1279,17 @@ static inline Map *FindMapAtLookAt(MapMgr *mapMgr) {
 }
 
 static inline s32 RequestCharacterMemberAsk(Character *character) {
-    UnkStruct_020f18c8 *modeMgr = gModeMgr;
+    ModeMgr *modeMgr = gModeMgr;
     s32 player = character->GetCharacterPartyIndex();
     s32 memberIndex = character->GetMemberIndex();
-    return modeMgr->vfunc_11(player, memberIndex, 1);
+    return modeMgr->RequestMemberAsk(player, memberIndex, 1);
 }
 
 static inline s32 StartCharacterSoloAction(Character *character) {
-    UnkStruct_020f18c8 *modeMgr = gModeMgr;
+    ModeMgr *modeMgr = gModeMgr;
     s32 player = character->GetCharacterPartyIndex();
     s32 memberIndex = character->GetMemberIndex();
-    return modeMgr->vfunc_12(player, memberIndex);
+    return modeMgr->StartSoloAction(player, memberIndex);
 }
 
 s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarget *touched) {
@@ -2588,7 +2588,7 @@ BOOL ModeField::SetFreezeFlag4(s32 enable) {
     if (enable != 0) {
         func_ov002_02106e98(1);
         mPlayers[0]->SetEnabledFlag32(0);
-        ((ModeMgr *) gModeMgr)->SetPlayerPriorityLimitRaised(gGameData->mLocalPlayerIndex, 0);
+        gModeMgr->SetPlayerPriorityLimitRaised(gGameData->mLocalPlayerIndex, 0);
         if ((mFreezeFlags & 4) == 0) {
             mFreezeFlags |= 4;
             SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_CONTROLLED);
@@ -2605,7 +2605,7 @@ BOOL ModeField::SetFreezeFlag4(s32 enable) {
     } else {
         func_ov002_02106e98(0);
         mPlayers[0]->SetEnabledFlag32(1);
-        ((ModeMgr *) gModeMgr)->SetPlayerPriorityLimitRaised(gGameData->mLocalPlayerIndex, 1);
+        gModeMgr->SetPlayerPriorityLimitRaised(gGameData->mLocalPlayerIndex, 1);
         ClearAllCharacterOutlines(gCharacterMgr);
         if ((mFreezeFlags & 4) != 0) {
             mFreezeFlags &= ~4;
@@ -2887,7 +2887,7 @@ void ModeField::SetBaseSoundSeq(s32 a, s32 b) {
 }
 
 void ModeField::StartSoundSeqById(s32 a, s32 b) {
-    if (mUnk_b980 != a || gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
+    if (mUnk_b980 != a || gModeMgr->IsModeSoundSeqPlaying() == 0) {
         mUnk_b980 = a;
         ModeBase::StartSoundSeqById(a, b);
     }
@@ -2898,7 +2898,7 @@ void ModeField::StopCurrentSoundSeq(s32 a) {
     mUnk_b980 = 0xffff0000;
 }
 
-CaptureRequest ModeField::MakeCaptureRequest(const Vec3 *center, Pokemon *character) {
+CaptureRequest ModeField::MakeCaptureRequest(const Vec3 *center, Character *character) {
     CaptureRequest result;
     Map *map;
     MapMgr *mapMgr;
@@ -3025,7 +3025,7 @@ BOOL ModeField::RequestMapChangeByName(s32 playerIndex, s32 b, const char *c, s3
     return TRUE;
 }
 
-BOOL ModeField::RequestMapChangeWithCharacter(s32 playerIndex, s32 b, Pokemon *c, bool d, u8 e) {
+BOOL ModeField::RequestMapChangeWithCharacter(s32 playerIndex, s32 b, Character *c, bool d, u8 e) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMapChangeWithCharacter(b, c, d, e);
@@ -3159,7 +3159,7 @@ BOOL ModeField::AddMessagePair(s32 playerIndex, Pokemon *b, Pokemon *c) {
     return FALSE;
 }
 
-BOOL ModeField::SetHelpMessage(s32 playerIndex, s32 b, Pokemon *c, Pokemon *d, Pokemon *e) {
+BOOL ModeField::SetHelpMessage(s32 playerIndex, s32 b, Character *c, Character *d, Character *e) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->SetHelpMessage(b, c, d, e);
@@ -3751,7 +3751,7 @@ void FieldPlayer::UpdateTelop() {
     if (step == 1) {
         MapSnatch *map;
         mTelopStep = step + 1;
-        gModeMgr->vfunc_85(30);
+        gModeMgr->StopCurrentSoundSeq(30);
         map = mUnk_1cC;
         map->mFgmFadeState = 2;
         map->mFgmFadeTimer = 30;
@@ -3769,12 +3769,12 @@ void FieldPlayer::UpdateTelop() {
             telopCode -= 170;
         }
         mModeField->StartScreenTelop(telopCode, 0);
-        gModeMgr->vfunc_84(0x002f102f, 0);
+        gModeMgr->StartSoundSeqById(0x002f102f, 0);
     } else if (step < 70) {
         if (mModeField->IsScreenTelopDone() != 0) {
             return;
         }
-        if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() != 0) {
+        if (gModeMgr->IsModeSoundSeqPlaying() != 0) {
             return;
         }
         mTelopStep = mTelopStep + 1;
@@ -3785,10 +3785,10 @@ void FieldPlayer::UpdateTelop() {
         mModeField->SetFreezeFlag8(0, 0);
         mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[mPlayerIndex], 1);
         SetEnabledFlag16(1);
-        gModeMgr->mSoundLoad.ResetSoundGroups();
-        gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-        gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-        gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
+        gModeMgr->ResetSoundGroups();
+        gModeMgr->LoadKind0SoundGroup(3);
+        gModeMgr->LoadKind0SoundGroup(2);
+        gModeMgr->LoadKind1SoundGroup(6);
         LoadMapSoundGroup(mUnk_1cC);
         mModeField->SetBaseSoundSeq(mModeField->GetBaseSoundSeqId(), 120);
         map = mUnk_1cC;
@@ -4051,7 +4051,7 @@ Item *Item::func_ov002_02105fc0() {
     return mNext;
 }
 
-UnkStruct_020f18c8 *GetModeMgr() {
+ModeMgr *GetModeMgr() {
     return gModeMgr;
 }
 
@@ -4995,14 +4995,14 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 } else if (a->mCaptureResults.mUnk_00 == 3) {
                     a->mState = 20;
                 }
-                gModeMgr->vfunc_85(60);
+                gModeMgr->StopCurrentSoundSeq(60);
                 a->mStep = 30;
             }
             a->mStep = 0;
             break;
         case 28:
             func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
-            if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
+            if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
                 a->mModeField->StartSoundSeqById(0x2c102c, 0x258);
             }
             if (a->mStep > 0) {
@@ -5018,7 +5018,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             s32 h;
             s32 i;
             func_ov002_021001a4_inline2(&GetInputMgr()->mCaptureLineInput, 1);
-            if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
+            if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
                 a->mModeField->StartSoundSeqById(0x2c102c, 0x258);
             }
             if (a->mStep > 0) {
@@ -5052,7 +5052,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else if (a->mCaptureResults.mUnk_00 == 3) {
                 a->mState = 20;
             }
-            gModeMgr->vfunc_85(60);
+            gModeMgr->StopCurrentSoundSeq(60);
             a->mStep = 30;
             break;
         }
@@ -5122,9 +5122,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mCaptureRequested = a->mCaptureForced;
             func_ov002_021001a4_inline15(&GetInputMgr()->mCaptureLineInput);
             SetDragEnabled(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
-            gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
-            gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
-            gModeMgr->vfunc_85(0);
+            gModeMgr->UnloadSoundGroupsFromKind1();
+            gModeMgr->LoadKind1SoundGroup(6);
+            gModeMgr->StopCurrentSoundSeq(0);
             if (a->mMap != 0) {
                 LoadMapSoundGroup(a->mMap);
             }
@@ -5136,7 +5136,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                           func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)->mHpMax);
                     SetReviveCount(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex), 1);
                     a->mCompeResult.mCompeKnockedOut = 1;
-                    gModeMgr->vfunc_111(a->mPlayerIndex, a->mCompeScriptId, 0);
+                    gModeMgr->StartScriptThread(a->mPlayerIndex, a->mCompeScriptId, 0);
                     a->mCompeScriptId = 0;
                     a->mCompeStartRequested = 0;
                     a->mModeField->SetBaseSoundSeq(0x11000, 0);
@@ -5188,7 +5188,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
         case 31: {
             Player *p;
             if (a->mCaptureEndScriptId != 0) {
-                gModeMgr->vfunc_111(a->mPlayerIndex, a->mCaptureEndScriptId, 0);
+                gModeMgr->StartScriptThread(a->mPlayerIndex, a->mCaptureEndScriptId, 0);
             } else {
                 FadeInMainScreen(a->mModeField, 30);
             }
@@ -5483,12 +5483,12 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 r = a->mEntryScriptId;
                 if (r != 0) {
                     a->mEntryScriptId = 0;
-                    gModeMgr->vfunc_111(a->mPlayerIndex, r, 0);
+                    gModeMgr->StartScriptThread(a->mPlayerIndex, r, 0);
                     q = 1;
                 } else if (func_0201af48(gMissionData, func_ov002_021001a4_inline12(a->mMap), a->mNextRecordIndex,
                                          &r) != 0 &&
                            r != 0) {
-                    gModeMgr->vfunc_111(a->mPlayerIndex, r, 0);
+                    gModeMgr->StartScriptThread(a->mPlayerIndex, r, 0);
                     q = 1;
                 }
                 if (q != 0 && a->mFollowersRecalled != 0) {
@@ -5509,13 +5509,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     v.x += 0xa0000;
                     v.z -= 0xa0000;
                     SetWalkControl(gCharacterMgr, q, &v);
-                    gModeMgr->vfunc_14(a->mPlayerIndex, 45, "A4", 0);
+                    gModeMgr->RequestMapChangeByName(a->mPlayerIndex, 45, "A4", 0);
                     a->mStep = 300;
                 } else if (a->mNextRecordIndex == 1) {
                     v.x -= 0xa0000;
                     v.z += 0xa0000;
                     SetWalkControl(gCharacterMgr, q, &v);
-                    gModeMgr->vfunc_14(a->mPlayerIndex, 100, "A7", 0);
+                    gModeMgr->RequestMapChangeByName(a->mPlayerIndex, 100, "A7", 0);
                     a->mStep = 300;
                 } else {
                     a->mStep = 0;
@@ -6029,7 +6029,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             SetWeatherLayersHidden(a->mMap, 1);
             a->mMap->SetMapSunlightPaused(1);
             a->mMap->SetMapSpecialPaused(1);
-            a->RequestMapChangeWithCharacter(0, (Pokemon *) q, 0, 0);
+            a->RequestMapChangeWithCharacter(0, q, 0, 0);
             a->mFadesOnExit = 1;
             SetCharacterHandle(&a->mUnk_5f8B, 0);
             a->mState = 68;
@@ -6070,7 +6070,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
                 a->SetEnabledFlag16(1);
                 if (a->mMenuCloseScriptId > 0) {
-                    gModeMgr->vfunc_111(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
+                    gModeMgr->StartScriptThread(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
                 }
                 a->mState = 2;
                 a->mRemoveMemberIndex = -1;
@@ -6094,7 +6094,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             if (a->mMenuCloseScriptId > 0) {
-                gModeMgr->vfunc_111(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
+                gModeMgr->StartScriptThread(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
             }
             a->mState = 2;
             break;
@@ -6123,7 +6123,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             if (a->mMenuCloseScriptId > 0) {
-                gModeMgr->vfunc_111(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
+                gModeMgr->StartScriptThread(a->mPlayerIndex, a->mMenuCloseScriptId, 0);
             }
             a->mState = 2;
             break;
@@ -6143,7 +6143,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
             if (a->mCaptureEndScriptId != 0) {
-                gModeMgr->vfunc_111(a->mPlayerIndex, a->mCaptureEndScriptId, 0);
+                gModeMgr->StartScriptThread(a->mPlayerIndex, a->mCaptureEndScriptId, 0);
             }
             a->mState = 2;
             break;
@@ -6456,7 +6456,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 s32 j;
                 Map *p;
                 Pokemon *q;
-                gModeMgr->vfunc_85(60);
+                gModeMgr->StopCurrentSoundSeq(60);
                 j = gMissionState->mRestartMessageId;
                 if (j == 0) {
                     j = 0x12e0009;
@@ -6498,7 +6498,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             StartSubFadeToBlack(a->mModeField, 1);
             SetupStartMembers(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), 1);
             a->mModeField->SetMenuSaveEnabled(1);
-            gModeMgr->vfunc_111(a->mPlayerIndex, a->mRestartScriptId, 0);
+            gModeMgr->StartScriptThread(a->mPlayerIndex, a->mRestartScriptId, 0);
             a->mRestartScriptId = 0;
             a->mState = 42;
             break;
@@ -6677,9 +6677,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             a->mTrialRequested = 0;
             SetDragEnabled(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             SetVolumeLimit(gModeMgr, 127);
-            gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
-            gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
-            gModeMgr->vfunc_85(0);
+            gModeMgr->UnloadSoundGroupsFromKind1();
+            gModeMgr->LoadKind1SoundGroup(6);
+            gModeMgr->StopCurrentSoundSeq(0);
             if (a->mMap != 0) {
                 LoadMapSoundGroup(a->mMap);
             }
@@ -6750,7 +6750,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             SetVariable(gMissionState, 0x1000cb, j);
             SetVariable(gMissionState, 0x1000cc, k);
             if (a->mCompeScriptId != 0) {
-                gModeMgr->vfunc_111(a->mPlayerIndex, a->mCompeScriptId, 0);
+                gModeMgr->StartScriptThread(a->mPlayerIndex, a->mCompeScriptId, 0);
             }
             a->mCompeScriptId = 0;
             a->mState = 2;
@@ -6835,7 +6835,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             SetVariable(gMissionState, 0x1000cb, j);
             SetVariable(gMissionState, 0x1000cc, k);
-            gModeMgr->vfunc_111(a->mPlayerIndex, a->mCompeScriptId, 0);
+            gModeMgr->StartScriptThread(a->mPlayerIndex, a->mCompeScriptId, 0);
             a->mCompeScriptId = 0;
             a->mModeField->SetPlayerDragVisible(gGameData->mPlayerInputIndices[a->mPlayerIndex], 1);
             a->SetEnabledFlag16(1);
@@ -6863,7 +6863,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mModeField->StartScreenTelop(0, 0);
                     a->mStep = a->mStep | 16;
                 }
-                if ((a->mStep & 0x100) == 0 && gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
+                if ((a->mStep & 0x100) == 0 && gModeMgr->IsModeSoundSeqPlaying() == 0) {
                     a->mStep = a->mStep | 0x100;
                 }
                 if (a->mStep != 0x111) {
@@ -6923,7 +6923,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (a->mModeField->IsScreenTelopDone() != 0) {
                     break;
                 }
-                if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() != 0) {
+                if (gModeMgr->IsModeSoundSeqPlaying() != 0) {
                     break;
                 }
                 a->mModeField->StartScreenTelop(0, 0);
@@ -7014,7 +7014,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 AddStat(GetPlayStats(), 0x11000013, 1);
                 SetVariable(gMissionState, 0x1000d7, 0);
             }
-            gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind2();
+            gModeMgr->UnloadSoundGroupsFromKind2();
             a->mUnk_64c = a->mModeField->mUnk_b980;
             a->mModeField->ModeBase::StartSoundSeqById(0x31104f, 0);
             a->mModeField->SetFreezeFlag8(1, 1);
@@ -7080,7 +7080,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mState = 85;
                 break;
             }
-            if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() != 0) {
+            if (gModeMgr->IsModeSoundSeqPlaying() != 0) {
                 break;
             }
             ::operator delete(a->mSaveCommonData);
@@ -7088,7 +7088,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             delete a->mSaveData;
             a->mSaveData = 0;
             if (a->mSaveKind == 0) {
-                gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind2();
+                gModeMgr->UnloadSoundGroupsFromKind2();
                 if (a->mMap != 0) {
                     LoadMapSoundGroup(a->mMap);
                 }
@@ -7586,7 +7586,7 @@ BOOL FieldPlayer::IsHelpIdle() {
 
 // Builds the capture parameters for a position and requests the capture.
 void FieldPlayer::RequestCaptureAt(Vec3 *pos, Character *c, u8 singlePokemon) {
-    const CaptureRequest &request = gModeMgr->vfunc_50(pos, c);
+    const CaptureRequest &request = gModeMgr->MakeCaptureRequest(pos, c);
     mCaptureOwner.mPartyIndex = request.mPartyIndex;
     mCaptureOwner.mCaptureMapId = request.mCaptureMapId;
     mCaptureOwner.mTimeLimit = request.mTimeLimit;
@@ -7843,9 +7843,9 @@ void FieldPlayer::StartCapture() {
     mCaptureMap->StartCapture();
     s32 r4 = mCaptureOwner.mCaptureSeqId;
     if (r4 != mModeField->GetSoundSeqId()) {
-        gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
-        gModeMgr->mSoundLoad.LoadKind1SoundGroup(10);
-        gModeMgr->vfunc_85(0);
+        gModeMgr->UnloadSoundGroupsFromKind1();
+        gModeMgr->LoadKind1SoundGroup(10);
+        gModeMgr->StopCurrentSoundSeq(0);
         mModeField->StartSoundSeqById(r4, 0);
     }
 }
@@ -8024,7 +8024,8 @@ void FieldPlayer::ApplyCaptureResult() {
                     }
                     mCaptureResults.mResults[i].mPokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
                     mCaptureResults.mResults[i].mCaptured = 0;
-                    mCaptureResults.mResults[i].mUnk_08B.mCharacter = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
+                    mCaptureResults.mResults[i].mUnk_08B.mCharacter =
+                        mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
                     mCaptureResults.mResults[i].mUnk_08B.mSerial = mCaptureOwner.mPokemon.mEntries[i].mHandle.mSerial;
                     if (character != 0) {
                         ((Pokemon *) character)->ApplyPokemonFlags(pokemon->mPokemonFlags);
@@ -8281,10 +8282,10 @@ BOOL FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
         if (func_0201ae9c(gMissionData, mapId, recordIndex, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
-                    gModeMgr->vfunc_111(mPlayerIndex, scriptId, 0);
+                    gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
                     ExecNewScriptThreads(gScriptMgr);
                 } else {
-                    gModeMgr->vfunc_112(mPlayerIndex, scriptId, 0, 0);
+                    gModeMgr->func_v112(mPlayerIndex, scriptId, 0, 0);
                 }
             }
             if (waitsScript == 0) {
@@ -8311,10 +8312,10 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
         if (func_0201ae9c(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
-                    gModeMgr->vfunc_111(mPlayerIndex, scriptId, 0);
+                    gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
                     ExecNewScriptThreads(gScriptMgr);
                 } else {
-                    gModeMgr->vfunc_112(mPlayerIndex, scriptId, 0, 0);
+                    gModeMgr->func_v112(mPlayerIndex, scriptId, 0, 0);
                 }
             }
             if (waitsScript == 0) {
@@ -8337,7 +8338,7 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
     return TRUE;
 }
 
-BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, bool fades, u8 setsFlag) {
+BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character, bool fades, u8 setsFlag) {
     if (mNextMapId == 0) {
         if (mapId == 0) {
             if (character->GetSpeciesId() == 16) {
@@ -8355,10 +8356,10 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, b
         if (func_0201ae9c(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
-                    gModeMgr->vfunc_111(mPlayerIndex, scriptId, 0);
+                    gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
                     ExecNewScriptThreads(gScriptMgr);
                 } else {
-                    gModeMgr->vfunc_112(mPlayerIndex, scriptId, 0, 0);
+                    gModeMgr->func_v112(mPlayerIndex, scriptId, 0, 0);
                 }
             }
             if (waitsScript == 0) {
@@ -8475,8 +8476,8 @@ BOOL FieldPlayer::AddMessagePair(Pokemon *firstCharacter, Pokemon *secondCharact
     return TRUE;
 }
 
-BOOL FieldPlayer::SetHelpMessage(s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
-                                Pokemon *thirdCharacter) {
+BOOL FieldPlayer::SetHelpMessage(s32 messageId, Character *firstCharacter, Character *secondCharacter,
+                                Character *thirdCharacter) {
     mHelpMessageId = messageId;
     mHelpMessageArg3 = firstCharacter != 0 ? firstCharacter->GetSpeciesNo() : 0;
     mHelpMessageArg4 = secondCharacter != 0 ? secondCharacter->GetSpeciesNo() : 0;
@@ -9611,7 +9612,7 @@ void FieldPlayer::UpdateHelpers() {
             mCameraMoved = 0;
         }
         if (mHelpSucceeded != 0 && mHelpDoneScriptId != 0) {
-            gModeMgr->vfunc_111(mPlayerIndex, mHelpDoneScriptId, 0);
+            gModeMgr->StartScriptThread(mPlayerIndex, mHelpDoneScriptId, 0);
         }
         mHelpDoneScriptId = 0;
         mHelpDoneRequested = 0;
@@ -10118,7 +10119,7 @@ BOOL FieldPlayer::UpdateDelayedScripts() {
         if (mDelayedScriptTimer != 0) {
             mDelayedScriptTimer--;
         } else {
-            gModeMgr->vfunc_112(mPlayerIndex, scriptId, 0, 0);
+            gModeMgr->func_v112(mPlayerIndex, scriptId, 0, 0);
             mDelayedScriptId = 0;
             return TRUE;
         }
@@ -10126,12 +10127,13 @@ BOOL FieldPlayer::UpdateDelayedScripts() {
     if (mIdleScriptId > 0) {
         playerCharacter = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (playerCharacter != 0) {
-            if (playerCharacter->mControl == 0 && playerCharacter->mScriptThread == 0 && playerCharacter->mScriptControl == 0) {
+            if (playerCharacter->mControl == 0 && playerCharacter->mScriptThread == 0 &&
+                playerCharacter->mScriptControl == 0) {
                 if (GetCharacterMoveX(playerCharacter) == 0 && GetCharacterMoveY(playerCharacter) == 0) {
                     if (mIdleScriptTimer != 0) {
                         mIdleScriptTimer--;
                     } else {
-                        gModeMgr->vfunc_112(mPlayerIndex, mIdleScriptId, 0, 0);
+                        gModeMgr->func_v112(mPlayerIndex, mIdleScriptId, 0, 0);
                         mIdleScriptId = 0;
                         return TRUE;
                     }
@@ -10507,7 +10509,7 @@ void FieldPlayer::CreateTrial() {
     }
     mTrialResult.mKeepsBestResults = z;
     mTrialResult.mUnk_03 = 0;
-    r7 = gModeMgr->vfunc_86();
+    r7 = gModeMgr->GetSoundSeqId();
     mTrial = new Trial(&mTrialParams);
     StartTrial(mTrial);
     r4 = mTrial->mUnk_2e0;
@@ -10647,7 +10649,7 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
     mConfirmPressed = 0;
     StopStream(gStreamSound, 0);
     SetVolumeLimit(gModeMgr, 0);
-    gModeMgr->vfunc_84(0x51009, 0);
+    gModeMgr->StartSoundSeqById(0x51009, 0);
     mCaptureMap->mUpdateDisabled = 1;
     const char *wipePath = "wipe/captureon.dat";
     paths = gEncountWipeNames;
@@ -10778,7 +10780,7 @@ void EncountWipe::Update() {
         pos.x = pos.x + 0x11000;
         pos.z = pos.z + 0xc800;
         camera->LookAtPoint(&pos, 0);
-        gModeMgr->vfunc_39(0);
+        gModeMgr->OpenPlayerCaptureMenu(0);
     }
     if (mWipeFrames >= 110 && mWipeFrames <= 118) {
         s32 stretch = (mWipeFrames - 110) * 480 + 256;
@@ -10820,11 +10822,11 @@ void EncountWipe::Update() {
         CloseMessageWindow(4);
     }
     if (mWipeFrames == 154) {
-        gModeMgr->mSoundLoad.UnloadSoundGroupsFromKind1();
-        gModeMgr->mSoundLoad.LoadKind1SoundGroup(10);
-        gModeMgr->vfunc_85(0);
+        gModeMgr->UnloadSoundGroupsFromKind1();
+        gModeMgr->LoadKind1SoundGroup(10);
+        gModeMgr->StopCurrentSoundSeq(0);
         SetVolumeLimit(gModeMgr, 127);
-        gModeMgr->vfunc_84(mUnk_0c, 0);
+        gModeMgr->StartSoundSeqById(mUnk_0c, 0);
     }
     if (IsDone() == 0) {
         if (mWipeFrames >= 30 && mWipeFrames <= 155) {
@@ -10913,7 +10915,7 @@ s32 ModeField::TPTargetHpgauge::TryTouch(s32 playerIndex, s32 b) {
         if (result == 0) {
             return 0;
         }
-        return gModeMgr->vfunc_34(playerIndex, 1);
+        return gModeMgr->RequestMenuOpen(playerIndex, 1);
     }
     return 0;
 }

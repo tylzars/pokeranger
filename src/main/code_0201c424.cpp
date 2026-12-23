@@ -248,7 +248,7 @@ Map *CreateMissionMap(MissionState *state) {
             }
         }
         if (info->mStartEventId != 0) {
-            gModeMgr->vfunc_111(gGameData->mLocalPlayerIndex, info->mStartEventId, 0);
+            gModeMgr->StartScriptThread(gGameData->mLocalPlayerIndex, info->mStartEventId, 0);
         }
     } else {
         Vec3 defaultPosition = FindStartPosition(map);

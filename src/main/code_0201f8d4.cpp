@@ -191,7 +191,7 @@ void CombineMainVisiblePlanes(ModeBase *fade, s32 planes) {
     QueueCallOneArg(gCallQueue, 40, gMainVisiblePlanes);
 }
 
-s32 GetMainVisiblePlanes(UnkStruct_020f18c8 *fade) {
+s32 GetMainVisiblePlanes(ModeMgr *fade) {
     return gMainVisiblePlanes;
 }
 

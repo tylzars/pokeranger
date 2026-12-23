@@ -147,7 +147,7 @@ Trial::~Trial() {
         ReleaseLoadedMap(gMapMgr, mMap);
     }
     ResetTrial(this);
-    gModeMgr->vfunc_92(0, 0);
+    gModeMgr->StartScreenTelop(0, 0);
     if (mUseDemoPen != 0) {
         SetDemoPenEnabled(gInputMgr, FALSE);
     }

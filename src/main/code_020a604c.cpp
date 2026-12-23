@@ -34,6 +34,7 @@
 #include "main/code_0209b2f0.h"
 #include "main/code_020148d4.h"
 #include "main/code_020147d4.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -183,7 +184,7 @@ BOOL UpdateTrialStart(Trial *trial) {
             func_020707c8(data_020f4724);
             trial->mMap->SetMapIcon19Locked(1);
             trial->mMap->SetMapIcon18Locked(1);
-            gModeMgr->vfunc_92(trial->mStartEffect, trial->mStartEffectArg);
+            gModeMgr->StartScreenTelop(trial->mStartEffect, trial->mStartEffectArg);
             trial->mStartEffectRunning = TRUE;
             trial->mStartTimer = 10;
         } else {
@@ -193,11 +194,11 @@ BOOL UpdateTrialStart(Trial *trial) {
         trial->mStartPending = FALSE;
     }
     if (trial->mStartEffectRunning == TRUE) {
-        if (gModeMgr->vfunc_93() == 0) {
+        if (gModeMgr->IsScreenTelopDone() == 0) {
             if (trial->mStartTimer != 0) {
                 trial->mStartTimer--;
             } else {
-                gModeMgr->vfunc_92(0, 0);
+                gModeMgr->StartScreenTelop(0, 0);
                 trial->mStartEffect = 0;
                 trial->mStartEffectRunning = FALSE;
                 started = TRUE;
@@ -212,7 +213,7 @@ BOOL UpdateTrialStart(Trial *trial) {
             if (trial->mUseHp != 0) {
                 func_020707e8(data_020f4724);
             }
-            gModeMgr->vfunc_42(trial->mPlayerIndex);
+            gModeMgr->SetupCaptureMenuButtons(trial->mPlayerIndex);
             trial->mStarted = TRUE;
         }
         trial->mMap->StartCapture();
@@ -254,7 +255,7 @@ void StartTrialSuccess(Trial *trial) {
             trial->mEndEffect = 5;
         } else {
             trial->mEndEffect = 12;
-            gModeMgr->vfunc_84(0x91001, 0);
+            gModeMgr->StartSoundSeqById(0x91001, 0);
         }
     } else {
         trial->mEndEffectTimer = 30;
@@ -288,12 +289,12 @@ s32 UpdateTrialEnd(Trial *trial) {
     if (trial->mEndEffectTimer > 0) {
         trial->mEndEffectTimer--;
         if (trial->mEndEffectTimer == 0 && trial->mUseEndEffect != 0) {
-            gModeMgr->vfunc_92(trial->mEndEffect, 0);
+            gModeMgr->StartScreenTelop(trial->mEndEffect, 0);
         }
     } else if (trial->mEndTimer > 0) {
         trial->mEndTimer--;
     } else if (trial->mEndDone == 0) {
-        if (gModeMgr->vfunc_93() == 0) {
+        if (gModeMgr->IsScreenTelopDone() == 0) {
             trial->mEndDone = TRUE;
         }
     }

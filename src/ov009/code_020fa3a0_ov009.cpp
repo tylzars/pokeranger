@@ -156,7 +156,7 @@ BOOL Saving::Update() {
             return TRUE;
         }
         if (mSaveFrames == 0x15e) {
-            gModeMgr->vfunc_85(0);
+            gModeMgr->StopCurrentSoundSeq(0);
         }
     }
     mSaveFrames++;
@@ -198,7 +198,7 @@ inline Saving::Saving(GameData *saveBuffer) : mFailed(FALSE), mSaveRequestsDone(
     SaveMessage *message = &mMessage;
     ShowSaveMessage(message, 0x012e0003);
     mSaveBuffer = saveBuffer;
-    gModeMgr->vfunc_84(0x0031104f, 0);
+    gModeMgr->StartSoundSeqById(0x0031104f, 0);
 }
 
 inline Error::Error(s32 textId) : mShownFrames(0) {
@@ -291,5 +291,5 @@ void ModeSaveComplete::DrawMode() {
 }
 
 inline Saving::~Saving() {
-    gModeMgr->vfunc_85(0);
+    gModeMgr->StopCurrentSoundSeq(0);
 }

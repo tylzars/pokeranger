@@ -22,6 +22,7 @@
 #include "main/code_020b44a0.h"
 #include "main/code_02047210.h"
 #include "main/code_0203f27c.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -367,7 +368,7 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
         number->mValue = remaining;
         number->mFlags &= ~CAPTURE_NUMBER_MARKED;
     } else {
-        if (gModeMgr->vfunc_24(0)) {
+        if (gModeMgr->IsKeepingBestResults(0)) {
             number->mValue = -remaining;
             if (number->mValue > 10) {
                 number->mValue = 10;
@@ -474,7 +475,7 @@ void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {
     u16 color;
     u32 flashTimer;
     if ((number->mFlags & CAPTURE_NUMBER_MARKED) != 0) {
-        if (gModeMgr->vfunc_24(0)) {
+        if (gModeMgr->IsKeepingBestResults(0)) {
             if (number->mOwner && number->mOwner->GetLineType() == 11) {
                 color = 0x3ff;
             } else {

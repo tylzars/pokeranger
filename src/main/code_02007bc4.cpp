@@ -330,7 +330,7 @@ void Player::func_v2(CollCommon *other) {
                 return;
             }
             Party *party = &gGameData->mParties[self->mPartyIndex];
-            gModeMgr->vfunc_51(self->mPartyIndex, &party->mCameraGoal, source);
+            gModeMgr->TryRequestCaptureAt(self->mPartyIndex, &party->mCameraGoal, source);
             self->mNoHitTimer = 60;
         } else if (hitKind == 2) {
             Unk02007bc4A i1 = (Unk02007bc4A) self->mState;
@@ -399,7 +399,7 @@ void Player::func_v2(CollCommon *other) {
             hitPos2.z = u->z;
             AddToVec(&midpoint, hitPos2);
             ScaleVec(&midpoint, 0x800);
-            gModeMgr->vfunc_52(self->mPartyIndex, &midpoint, source);
+            gModeMgr->ForceCaptureAt(self->mPartyIndex, &midpoint, source);
             self->mNoHitTimer = 3;
         } else if (hitKind == 4) {
             Unk02007bc4A i3 = (Unk02007bc4A) self->mState;
@@ -442,8 +442,8 @@ void Player::func_v2(CollCommon *other) {
         {
             Unk02007bc4A i4 = (Unk02007bc4A) self->mState;
             if (gPlayerStateFlags[i4].mFlags[7] != 0) {
-                UnkStruct_020f18c8 *g = gModeMgr;
-                g->vfunc_51(self->mPartyIndex, self->vfunc_08(), source);
+                ModeMgr *g = gModeMgr;
+                g->TryRequestCaptureAt(self->mPartyIndex, self->vfunc_08(), source);
             }
         }
     }

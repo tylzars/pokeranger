@@ -1760,10 +1760,10 @@ ModeCommuInit::ModeCommuInit() {
     SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000,
                       0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(2);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(0x46);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind1SoundGroup(3);
+    gModeMgr->LoadKind1SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(0x46);
     SetIntrHandler(1, func_ov013_02104878);
     p = ConstructCommuEffects(::operator new(0x2c));
     data_ov013_021083e4 = p;
@@ -2124,7 +2124,7 @@ FactoryBase *ModeCommu::UpdateMode() {
         if (mUnk_bd84 != 0xffff0000) {
             StopCurrentSoundSeq(mUnk_bd8c);
             mUnk_bd84 = 0xffff0000;
-        } else if (gModeMgr->mSoundLoad.IsModeSoundSeqPlaying() == 0) {
+        } else if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
             StartSoundSeqById(mUnk_bd88, 0);
             mUnk_bd84 = mUnk_bd88;
             mUnk_bd88 = 0xffff0000;

@@ -49,6 +49,7 @@
 #include "main/code_02002398.h"
 #include "main/code_02058828.h"
 #include "main/code_0206e34c.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -429,7 +430,7 @@ s32 Item::TryStartTalkOrScript(s32 a) {
         return 1;
     }
     if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
-        gModeMgr->vfunc_30(a, mParam->mTalkMessageId, this);
+        gModeMgr->StartTalk(a, mParam->mTalkMessageId, this);
         return 1;
     }
     return 0;
@@ -466,7 +467,7 @@ void GiveItemToPlayer(Item *item, Player *player) {
 void PickUpItem(Item *item, Player *player) {
     s32 pickupKind;
     s32 playerIndex;
-    UnkStruct_020f18c8 *mode;
+    ModeMgr *mode;
     item->mFlags &= ~COLLISION_FLAG_ENABLED;
     pickupKind = item->mParam->mPickUpKind;
     if (pickupKind == 0) {
@@ -487,7 +488,7 @@ void PickUpItem(Item *item, Player *player) {
         item->mStateFrames = 0;
         mode = gModeMgr;
         playerIndex = player->GetCharacterPartyIndex();
-        mode->vfunc_61(playerIndex, item->GetCharacterId());
+        mode->RequestItem(playerIndex, item->GetCharacterId());
         item->mCharacterFlags |= 4;
     }
 }

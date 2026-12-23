@@ -45,6 +45,7 @@
 #include "main/code_02044ac8.h"
 #include "main/code_020456cc.h"
 #include "main/code_02047210.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 
@@ -360,7 +361,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     Vec3 position = spawn->mPosition;
     if (self->mFlying == 0) {
         if (self->mKind == 2) {
-            if (gModeMgr->vfunc_65(0) == 0) {
+            if (gModeMgr->IsTrialRequested(0) == 0) {
                 position.y = 0;
             }
         }

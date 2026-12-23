@@ -25,6 +25,7 @@
 #include "main/code_02090a0c.h"
 #include "main/code_02092d04.h"
 #include "main/code_0206fd84.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb off
 
@@ -114,7 +115,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
         mapParam = (character->mUnk_00)->mParams;
         mapParamFlag = mapParam != NULL ? mapParam->mUseRide4 != 0 : FALSE;
         if (mapParamFlag != 0) {
-            camera = gModeMgr->vfunc_94(character->mPartyIndex);
+            camera = gModeMgr->GetCamera(character->mPartyIndex);
             if (character->mCameraLookAtSet == 0) {
                 Vec3Result firstViewPos = GetCameraLookAtInMap(camera, character->mUnk_00);
                 character->mCameraLookAtX = firstViewPos.x;

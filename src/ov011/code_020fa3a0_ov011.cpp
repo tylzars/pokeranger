@@ -179,10 +179,10 @@ ModeTravelInit::ModeTravelInit() {
     SetObjBank(*this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     SetIntrHandler(1, ModeTravelVBlank);
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind0SoundGroup(3);
+    gModeMgr->LoadKind0SoundGroup(2);
+    gModeMgr->LoadKind1SoundGroup(6);
 }
 
 void ModeTravelVBlank() {
@@ -230,7 +230,7 @@ FactoryBase *ModeTravel::UpdateMode() {
         StartMainScreenFadeToWhite(this, TRAVEL_FADE_FRAMES);
     }
     if (mElapsedFrames == TRAVEL_SPARK_FRAME) {
-        gModeMgr->mSoundLoad.LoadKind3SoundGroup(41);
+        gModeMgr->LoadKind3SoundGroup(41);
         mFgmHandle.Play(108);
     }
     if (mElapsedFrames > TRAVEL_PLAYER_FRAME && mElapsedFrames < TRAVEL_SPARK_RETURN_FRAME) {

@@ -14,6 +14,7 @@
 #include "main/code_0204307c.h"
 #include "main/code_020567c4.h"
 #include "main/code_0205683c.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -402,7 +403,7 @@ static inline s32 func_02040310_inline(Pokemon *a) {
 
 // The character's time or the map's time is running out, or it was told to leave
 BOOL ShouldLeaveMap(Pokemon *a) {
-    if (gModeMgr->vfunc_65(0) != 0) {
+    if (gModeMgr->IsTrialRequested(0) != 0) {
         return FALSE;
     }
     if (a->mUnk_00->GetTimeRemaining() < 60) {

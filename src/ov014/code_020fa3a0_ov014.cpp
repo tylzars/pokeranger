@@ -185,9 +185,9 @@ ModeDictionaryInit::ModeDictionaryInit() {
     SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x14000, 0x14000, 0x1c000, 0x4000,
                       0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(2);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind1SoundGroup(3);
+    gModeMgr->LoadKind1SoundGroup(2);
     StartSoundSeqById(0x281024, 30);
     SetIntrHandler(1, ModeDictionaryVBlank);
 }

@@ -8,6 +8,7 @@
 #include "main/code_020b12fc.h"
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -155,7 +156,7 @@ void PlayerPad::func_v2(Character *a) {
         mCountedKeys = held;
         mKeyChangeTimer = 20;
     }
-    gModeMgr->vfunc_104(held == 0);
+    gModeMgr->SetHpGaugeEnabled(held == 0);
     mPrevHeldKeys = held;
 }
 

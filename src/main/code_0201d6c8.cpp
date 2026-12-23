@@ -85,7 +85,7 @@ FactoryModeCheckSystem *gFactoryModeCheckSystem;
 FactoryModeSaveComplete *gFactoryModeSaveComplete;
 FactoryModeStaffroll *gFactoryModeStaffroll;
 FactoryModeDictionary *gFactoryModeDictionary;
-UnkStruct_020f18c8 *gModeMgr;
+ModeMgr *gModeMgr;
 
 CaptureRequest *ConstructCaptureRequest(CaptureRequest *request) {
     CaptureRequestEntry *entry = request->mPokemon.mEntries;
@@ -182,7 +182,7 @@ inline FactoryModeCommu::FactoryModeCommu() : Factory<FactoryModeCommu, ModeComm
 inline FactoryModeDictionary::FactoryModeDictionary()
     : Factory<FactoryModeDictionary, ModeDictionary>(&gFactoryModeDictionary) {}
 
-void CreateModeFactories(UnkStruct_020f18c8 *modeMgr) {
+void CreateModeFactories(ModeMgr *modeMgr) {
     new FactoryModeTitle;
     new FactoryModeField;
     new FactoryModeNameselect;
@@ -199,11 +199,11 @@ void CreateModeFactories(UnkStruct_020f18c8 *modeMgr) {
     RequestFirstFactory(modeMgr, gFactoryModeCheckSystem);
 }
 
-void RequestNextFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory) {
+void RequestNextFactory(ModeMgr *modeMgr, FactoryBase *factory) {
     modeMgr->mNextFactory = factory;
 }
 
-void RequestFirstFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory) {
+void RequestFirstFactory(ModeMgr *modeMgr, FactoryBase *factory) {
     RequestNextFactory(modeMgr, factory);
 }
 
@@ -329,7 +329,7 @@ ModeMgr::ModeMgr() : mCurrentMode(NULL), mCurrentFactory(NULL), mNextFactory(NUL
     mPauseTimer = 0;
     mPauseDelayTimer = 0;
     mPendingPauseFrameCount = 0;
-    gModeMgr = (UnkStruct_020f18c8 *) this;
+    gModeMgr = this;
     QueueCall(gCallQueue, 42);
     QueueCall(gCallQueue, 46);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 16);
@@ -604,10 +604,10 @@ void ModeSoundLoad::StartSoundSeqWithGroup(s32 groupNo, s32 seqNo, s32 fadeFrame
     LoadKind3SoundGroup(groupNo);
     seqNo &= 0xffff0fff;
     if (StartSoundSeq(gSound, seqNo, fadeFrames) == 0) {
-        gModeMgr->mSoundLoad.ResetSoundGroups();
-        gModeMgr->mSoundLoad.LoadKind0SoundGroup(3);
-        gModeMgr->mSoundLoad.LoadKind0SoundGroup(2);
-        gModeMgr->mSoundLoad.LoadKind1SoundGroup(6);
+        gModeMgr->ResetSoundGroups();
+        gModeMgr->LoadKind0SoundGroup(3);
+        gModeMgr->LoadKind0SoundGroup(2);
+        gModeMgr->LoadKind1SoundGroup(6);
         LoadKind3SoundGroup(groupNo);
         StartSoundSeq(gSound, seqNo, fadeFrames);
     }
@@ -623,22 +623,22 @@ BOOL ModeSoundLoad::IsModeSoundSeqPlaying() {
 
 void ModeBase::SetOverrideSoundSeq(s32 groupNo, s32 seqNo) {
     mSoundSeqId = groupNo;
-    gModeMgr->mSoundLoad.StartSoundSeqWithGroup(groupNo, seqNo, 0);
+    gModeMgr->StartSoundSeqWithGroup(groupNo, seqNo, 0);
 }
 
 void ModeBase::SetBaseSoundSeq(s32 groupNo, s32 seqNo) {
     mSoundSeqId = groupNo;
-    gModeMgr->mSoundLoad.StartSoundSeqWithGroup(groupNo, seqNo, 0);
+    gModeMgr->StartSoundSeqWithGroup(groupNo, seqNo, 0);
 }
 
 void ModeBase::StartSoundSeqById(s32 seqId, s32 fadeFrames) {
     mSoundSeqId = seqId;
-    gModeMgr->mSoundLoad.StartSoundSeqWithGroup((u32) seqId >> 16, seqId & 0xffff, fadeFrames);
+    gModeMgr->StartSoundSeqWithGroup((u32) seqId >> 16, seqId & 0xffff, fadeFrames);
 }
 
 void ModeBase::StopCurrentSoundSeq(s32 fadeFrames) {
     mSoundSeqId = -0x10000;
-    gModeMgr->mSoundLoad.StopModeSoundSeq(fadeFrames);
+    gModeMgr->StopModeSoundSeq(fadeFrames);
 }
 
 void ModeBase::RequestMission(s32 missionId, s32 arg) {
@@ -1045,7 +1045,7 @@ BOOL ModeMgr::RequestCapture(CaptureRequest *request) {
     return FALSE;
 }
 
-CaptureRequest ModeMgr::MakeCaptureRequest(const Vec3 *pos, Pokemon *character) {
+CaptureRequest ModeMgr::MakeCaptureRequest(const Vec3 *pos, Character *character) {
     return mCurrentMode != NULL ? mCurrentMode->MakeCaptureRequest(pos, character) : MakeCaptureRequest(pos, character);
 }
 
@@ -1167,8 +1167,8 @@ BOOL ModeMgr::SetHelpDoneScript(s32 player, s32 scriptId) {
     return FALSE;
 }
 
-BOOL ModeMgr::SetHelpMessage(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
-                            Pokemon *thirdCharacter) {
+BOOL ModeMgr::SetHelpMessage(s32 player, s32 messageId, Character *firstCharacter, Character *secondCharacter,
+                             Character *thirdCharacter) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetHelpMessage(player, messageId, firstCharacter, secondCharacter, thirdCharacter);
     }
@@ -1271,8 +1271,8 @@ BOOL ModeMgr::RequestMapChangeByName(s32 player, s32 mapId, const char *recordNa
     return FALSE;
 }
 
-BOOL ModeMgr::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, bool fades,
-                                           u8 isolatesCharacter) {
+BOOL ModeMgr::RequestMapChangeWithCharacter(s32 player, s32 mapId, Character *character, bool fades,
+                                            u8 isolatesCharacter) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->RequestMapChangeWithCharacter(player, mapId, character, fades, isolatesCharacter);
     }
@@ -1509,7 +1509,7 @@ BOOL ModeBase::RequestCapture(CaptureRequest *request) {
     return FALSE;
 }
 
-CaptureRequest ModeBase::MakeCaptureRequest(const Vec3 *pos, Pokemon *character) {
+CaptureRequest ModeBase::MakeCaptureRequest(const Vec3 *pos, Character *character) {
     return CaptureRequest();
 }
 
@@ -1579,8 +1579,8 @@ BOOL ModeBase::SetHelpDoneScript(s32 player, s32 scriptId) {
     return FALSE;
 }
 
-BOOL ModeBase::SetHelpMessage(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
-                             Pokemon *thirdCharacter) {
+BOOL ModeBase::SetHelpMessage(s32 player, s32 messageId, Character *firstCharacter, Character *secondCharacter,
+                              Character *thirdCharacter) {
     return FALSE;
 }
 
@@ -1636,7 +1636,7 @@ BOOL ModeBase::RequestMapChangeByName(s32 player, s32 mapId, const char *recordN
     return FALSE;
 }
 
-BOOL ModeBase::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, bool fades,
+BOOL ModeBase::RequestMapChangeWithCharacter(s32 player, s32 mapId, Character *character, bool fades,
                                              u8 isolatesCharacter) {
     return FALSE;
 }

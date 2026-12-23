@@ -260,7 +260,7 @@ struct FieldPlayer {
     void SetMenuBlocked(bool a);
     BOOL RequestMenuOpen(s32 a);
     BOOL SetHelpDoneScript(s32 a);
-    BOOL SetHelpMessage(s32 a, Pokemon *b, Pokemon *c, Pokemon *d);
+    BOOL SetHelpMessage(s32 a, Character *b, Character *c, Character *d);
     BOOL AddMessagePair(Pokemon *a, Pokemon *b);
     BOOL StartTalk(s32 a, Character *b);
     BOOL IsCompeRunning();
@@ -269,7 +269,7 @@ struct FieldPlayer {
     BOOL RequestIndexedMapChangeNoScript(s32 a, s32 b);
     BOOL RequestMapChangeWithArrival(s32 a, const char *b, s32 c);
     BOOL RequestIndexedMapChange(s32 a, s32 b, bool c);
-    BOOL RequestMapChangeWithCharacter(s32 a, Pokemon *b, bool c, u8 d);
+    BOOL RequestMapChangeWithCharacter(s32 a, Character *b, bool c, u8 d);
     BOOL RequestMapChangeByName(s32 a, const char *b, s32 c);
     BOOL RequestMapChangeByEntry(s32 a, s32 b);
     BOOL StartSoloAction(u32 a);
@@ -573,10 +573,10 @@ struct MenuMgr;
 struct StreamSound;
 struct TrialData;
 struct InputMgr;
-class UnkStruct_020f18c8;
+class ModeMgr;
 
 StreamSound *GetStreamSound();
-UnkStruct_020f18c8 *GetModeMgr();
+ModeMgr *GetModeMgr();
 void SetMapTint0Disabled(Character *character, s32 enabled);
 void SetWeatherLayersHidden(Map *character, u8 value);
 MenuMgr *GetMenuMgr();
@@ -662,7 +662,7 @@ public:
     virtual BOOL StartSoloAction(s32 a, s32 b);
     virtual BOOL RequestMapChangeByEntry(s32 a, s32 b, s32 c);
     virtual BOOL RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
-    virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Pokemon *c, bool d, u8 e);
+    virtual BOOL RequestMapChangeWithCharacter(s32 a, s32 b, Character *c, bool d, u8 e);
     virtual BOOL RequestIndexedMapChange(s32 a, s32 b, s32 c, bool d);
     virtual BOOL RequestMapChangeWithArrival(s32 a, s32 b, const char *c, s32 d);
     virtual BOOL RequestIndexedMapChangeNoScript(s32 a, s32 b, s32 c);
@@ -679,7 +679,7 @@ public:
     virtual void NopModeBase(s32 a, s32 b);
     virtual BOOL StartTalk(s32 a, s32 b, Character *c);
     virtual BOOL AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
-    virtual BOOL SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
+    virtual BOOL SetHelpMessage(s32 a, s32 b, Character *c, Character *d, Character *e);
     virtual BOOL SetHelpDoneScript(s32 a, s32 b);
     virtual BOOL RequestMenuOpen(s32 a, s32 b);
     virtual BOOL StopMenuTint(s32 a);
@@ -697,7 +697,7 @@ public:
     virtual BOOL SetEnabledFlag2(s32 a);
     virtual BOOL SetEnabledFlag4(s32 a);
     virtual BOOL SetFreezeFlag4(s32 a);
-    virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Pokemon *b);
+    virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Character *b);
     virtual BOOL TryRequestCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL ForceCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL RequestCapture(CaptureRequest *b);

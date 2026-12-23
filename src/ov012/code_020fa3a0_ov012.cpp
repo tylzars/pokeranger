@@ -116,9 +116,9 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     LoadSaveBlackBg();
     mBeaconDownloadWork = new PixelByte[GetBeaconDownloadWorkSize()];
     mUnk_6040 = AllocBlock(0xf000);
-    gModeMgr->mSoundLoad.ResetSoundGroups();
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(3);
-    gModeMgr->mSoundLoad.LoadKind1SoundGroup(2);
+    gModeMgr->ResetSoundGroups();
+    gModeMgr->LoadKind1SoundGroup(3);
+    gModeMgr->LoadKind1SoundGroup(2);
     gModeCheckSystem = this;
 }
 

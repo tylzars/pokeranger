@@ -5,7 +5,7 @@
 #include "main/code_0201dba4.h"
 #include "main/code_02003260G.h"
 
-class UnkStruct_020f18c8;
+class ModeMgr;
 class CaptureRequest;
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
@@ -23,9 +23,9 @@ extern "C" char SDK_OVERLAY_OV013_ID[];
 extern "C" char SDK_OVERLAY_OV014_ID[];
 extern "C" char SDK_OVERLAY_OV015_ID[];
 
-void RequestFirstFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory);
-void RequestNextFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory);
-void CreateModeFactories(UnkStruct_020f18c8 *modeMgr);
+void RequestFirstFactory(ModeMgr *modeMgr, FactoryBase *factory);
+void RequestNextFactory(ModeMgr *modeMgr, FactoryBase *factory);
+void CreateModeFactories(ModeMgr *modeMgr);
 CaptureRequest *ConstructCaptureRequest(CaptureRequest *request);
 
 struct CaptureRequestEntry {

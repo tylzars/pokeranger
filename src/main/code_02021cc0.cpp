@@ -75,6 +75,7 @@
 #include "main/code_020b6508.h"
 #include "main/code_02020ea8.h"
 #include "main/code_020e3ec4.h"
+#include "main/code_0201dba4.h"
 
 inline void Anchor::LoadNormalAnchor(s32 a) {
     char path[32];
@@ -884,7 +885,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
             captureLine->mQueuedTypes[i].mUnk_00[3] = captureLine->mQueuedTypes[i + 1].mUnk_00[3];
         }
     } else {
-        gModeMgr->vfunc_79(0);
+        gModeMgr->func_v79(0);
         SetLineType(captureLine, 0, 0, 0);
     }
 }
@@ -1100,7 +1101,7 @@ void ReadLineTouchInput(CaptureLine *line) {
     line->mTouchDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
     y = gInputMgr->mCaptureLineInput.mTouchY;
     x = gInputMgr->mCaptureLineInput.mTouchX;
-    if (gModeMgr->vfunc_91(x, y) != FALSE) {
+    if (gModeMgr->IsPointOnCaptureMenu(x, y) != FALSE) {
         if (line->mTouchPressed != FALSE) {
             line->mTouchDown = FALSE;
             line->mTouchPressed = line->mTouchDown;

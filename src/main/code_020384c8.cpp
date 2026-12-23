@@ -16,6 +16,7 @@
 #include "main/code_0203a618.h"
 #include "main/code_02042b8c.h"
 #include "main/code_02042d84.h"
+#include "main/code_0201dba4.h"
 
 #pragma thumb on
 
@@ -37,7 +38,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             mTurnOnly = FALSE;
             if (mState != 101) {
                 if (mKind == 1) {
-                    if (gModeMgr->vfunc_66()) {
+                    if (gModeMgr->IsDraggingOrHelping()) {
                         Map *view = mUnk_00;
                         if (IsBoxInMapView(view, vfunc_08(), -32, -32)) {
                             SetState(4);
