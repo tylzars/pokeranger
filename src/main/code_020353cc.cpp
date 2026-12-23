@@ -77,7 +77,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
                     mHidden = 1;
                 }
             }
-            if (GetLineType() == 0) {
+            if (GetLineType() == LINE_TYPE_NORMAL) {
                 SetState(POKEMON_STATE_LOOK_AROUND);
             } else if (TryStartActionState() == FALSE) {
                 SetState(POKEMON_STATE_DECIDE);

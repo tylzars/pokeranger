@@ -487,7 +487,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
                     Map *map = gMapMgr->mCurrentMap;
                     if (map) {
                         if (map->mCaptureLine) {
-                            SetLineType(map->mCaptureLine, 0, 0, 0);
+                            SetLineType(map->mCaptureLine, LINE_TYPE_NORMAL, 0, 0);
                         }
                     }
                 }

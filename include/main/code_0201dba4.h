@@ -94,6 +94,17 @@ typedef struct TrialData {
 // Third argument of AddUsedPokemon: whether the lineup entry is a party member.
 #define LINEUP_ENTRY_MEMBER 1
 #define LINEUP_ENTRY_NOT_MEMBER 2
+// request values of RequestMenu in the field mode
+#define FIELD_MENU_REQUEST_NONE 0
+#define FIELD_MENU_REQUEST_POKEMON_CHANGE 2
+#define FIELD_MENU_REQUEST_PLAYER_NO_MENU 3
+#define FIELD_MENU_REQUEST_POKEMON 5
+#define FIELD_MENU_REQUEST_HIDDEN_POKEMON 6
+#define FIELD_MENU_REQUEST_PARTY_POKEMON 7
+#define FIELD_MENU_REQUEST_YAKUMONO 8
+#define FIELD_MENU_REQUEST_CLOSE 9
+#define FIELD_MENU_REQUEST_PLAYER 10
+#define FIELD_MENU_REQUEST_POKEMON_FROM_MAP 11
 class ModeBase {
 public:
     ModeBase();

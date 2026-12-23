@@ -467,7 +467,7 @@ void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {
     u32 flashTimer;
     if ((number->mFlags & CAPTURE_NUMBER_MARKED) != 0) {
         if (gModeMgr->IsKeepingBestResults(0)) {
-            if (number->mOwner && number->mOwner->GetLineType() == 11) {
+            if (number->mOwner && number->mOwner->GetLineType() == LINE_TYPE_DENKI) {
                 color = 0x3ff;
             } else {
                 color = 0x3e0;

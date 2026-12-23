@@ -188,7 +188,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             if (HasRisenOutOfView(this) != FALSE) {
                 gModeMgr->func_v79(0);
                 if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
-                    SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
+                    SetLineType(gMapMgr->mCurrentMap->mCaptureLine, LINE_TYPE_NORMAL, 0, 0);
                 }
                 SetState(POKEMON_STATE_DECIDE);
             }
@@ -442,7 +442,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             }
             gModeMgr->func_v79(0);
             if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
-                SetLineType(gMapMgr->mCurrentMap->mCaptureLine, 0, 0, 0);
+                SetLineType(gMapMgr->mCurrentMap->mCaptureLine, LINE_TYPE_NORMAL, 0, 0);
             }
             SetState(POKEMON_STATE_DECIDE);
             break;

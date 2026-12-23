@@ -153,13 +153,13 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         case CHECK_STATE_READ_DATA0:
             mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), 0);
             switch (mSaveResult) {
-                case 0:
-                case 6:
+                case SAVE_FILE_RESULT_OK:
+                case SAVE_FILE_RESULT_PENDING:
                     mState = CHECK_STATE_WAIT_DATA0;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     mState = CHECK_STATE_SHOW_ERROR0;
                     FadeInMainScreen(30);
                     break;
@@ -176,13 +176,13 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         case CHECK_STATE_WAIT_DATA0:
             mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
-                case 0:
+                case SAVE_FILE_RESULT_OK:
                     SetCommonData(gGameData, &mSaveCommonData);
                     mState = CHECK_STATE_READ_DATA1;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     mState = CHECK_STATE_SHOW_ERROR0;
                     FadeInMainScreen(30);
                     break;
@@ -191,13 +191,13 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         case CHECK_STATE_SHOW_ERROR0:
             if (IsMainScreenFadeDone() != FALSE) {
                 switch (mSaveResult) {
-                    case 3:
-                    case 5:
+                    case SAVE_FILE_RESULT_FAILED:
+                    case SAVE_FILE_RESULT_BAD_DATA:
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0064, 0, 0, 0, 0);
                         mState = CHECK_STATE_CLOSE_ERROR0;
                         break;
                     // One kind of failure stops here with reset turned off.
-                    case 4:
+                    case SAVE_FILE_RESULT_UNREADABLE:
                         gModeMgr->mResetEnabled = 0;
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
@@ -228,9 +228,9 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 SetCommonData(gGameData, &mSaveCommonData);
                 result = WriteSaveFile(gSaveFileMgr, &mSaveCommonData, sizeof(CommonData), 0, 0);
                 switch (result) {
-                    case 3:
-                    case 4:
-                    case 5:
+                    case SAVE_FILE_RESULT_FAILED:
+                    case SAVE_FILE_RESULT_UNREADABLE:
+                    case SAVE_FILE_RESULT_BAD_DATA:
                         mState = CHECK_STATE_WRITE_FAILED;
                         break;
                     default:
@@ -242,16 +242,16 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         case CHECK_STATE_WAIT_WRITE0: {
             s32 result = AdvanceSaveRequests(gSaveFileMgr);
             // Fresh common data is followed by fresh game data.
-            if (result == 0) {
+            if (result == SAVE_FILE_RESULT_OK) {
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
                 result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
                 mState = CHECK_STATE_WAIT_WRITE1;
             }
             switch (result) {
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     mState = CHECK_STATE_WRITE_FAILED;
                     break;
             }
@@ -261,13 +261,13 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             gGameData->mSaveDataLoaded = 0;
             mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1);
             switch (mSaveResult) {
-                case 0:
-                case 6:
+                case SAVE_FILE_RESULT_OK:
+                case SAVE_FILE_RESULT_PENDING:
                     mState = CHECK_STATE_WAIT_DATA1;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     mState = CHECK_STATE_SHOW_ERROR1;
                     FadeInMainScreen(30);
                     break;
@@ -281,14 +281,14 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         case CHECK_STATE_WAIT_DATA1:
             mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
-                case 0:
+                case SAVE_FILE_RESULT_OK:
                     ApplySaveData(gGameData, &mSaveData1);
                     gGameData->mSaveDataLoaded = 1;
                     mState = CHECK_STATE_LEAVE;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     mState = CHECK_STATE_SHOW_ERROR1;
                     FadeInMainScreen(30);
                     break;
@@ -297,12 +297,12 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         case CHECK_STATE_SHOW_ERROR1:
             if (IsMainScreenFadeDone() != FALSE) {
                 switch (mSaveResult) {
-                    case 3:
-                    case 5:
+                    case SAVE_FILE_RESULT_FAILED:
+                    case SAVE_FILE_RESULT_BAD_DATA:
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0064, 0, 0, 0, 0);
                         mState = CHECK_STATE_CLOSE_ERROR1;
                         break;
-                    case 4:
+                    case SAVE_FILE_RESULT_UNREADABLE:
                         gModeMgr->mResetEnabled = 0;
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
@@ -333,9 +333,9 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 ApplySaveData(gGameData, &mSaveData1);
                 result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
                 switch (result) {
-                    case 3:
-                    case 4:
-                    case 5:
+                    case SAVE_FILE_RESULT_FAILED:
+                    case SAVE_FILE_RESULT_UNREADABLE:
+                    case SAVE_FILE_RESULT_BAD_DATA:
                         mState = CHECK_STATE_WRITE_FAILED;
                         break;
                     default:
@@ -348,13 +348,13 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
         case CHECK_STATE_WAIT_WRITE1:
             if (IsMessageWindowBusy(6) == FALSE) {
                 switch (AdvanceSaveRequests(gSaveFileMgr)) {
-                    case 0:
+                    case SAVE_FILE_RESULT_OK:
                         StartMainScreenFadeToWhite(30);
                         mState = CHECK_STATE_LEAVE;
                         break;
-                    case 3:
-                    case 4:
-                    case 5:
+                    case SAVE_FILE_RESULT_FAILED:
+                    case SAVE_FILE_RESULT_UNREADABLE:
+                    case SAVE_FILE_RESULT_BAD_DATA:
                         mState = CHECK_STATE_WRITE_FAILED;
                         break;
                 }

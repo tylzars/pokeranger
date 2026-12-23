@@ -74,10 +74,11 @@ BOOL ApplyTrialConditions(Trial *trial) {
         return TRUE;
     }
     if (skip != 0) {
-        while (trial->mNextCommand->mKind != 9 && trial->mNextCommand->mKind != 6) {
+        while (trial->mNextCommand->mKind != TRIAL_COMMAND_SKIP_END &&
+               trial->mNextCommand->mKind != TRIAL_COMMAND_ACTION) {
             trial->mNextCommand++;
         }
-        if (trial->mNextCommand->mKind == 9) {
+        if (trial->mNextCommand->mKind == TRIAL_COMMAND_SKIP_END) {
             if (trial->mNextCommand->mVariant == 14) {
                 s32 j;
                 TrialCondition *slot;
@@ -330,7 +331,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 MessageWindow *window = ShowMessageWithArgs(3, 0xda0015, 0, 0, 0, 0);
                 window->mKeyWaitFgmNumber = 0;
                 window->mEndFgmNumber = 0;
-                RequestMenuByKind(gMenuMgr, 7, 0x80, 0x60, 0);
+                RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 0x80, 0x60, 0);
                 gModeMgr->SetVolumeLimit(30);
                 trial->mQuitState = QUIT_STATE_ASKING;
                 result = QUIT_PROMPT_ASKED;

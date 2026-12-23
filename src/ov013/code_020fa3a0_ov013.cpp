@@ -2875,7 +2875,8 @@ void ModeCommu::PrintYesNoText() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(
         QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-        mPromptButtons.mIcons[FindMenuIcon(&mPromptButtons, 0x23)]->mObj.mCharsVram->mBlock->mStart + 0x380,
+        mPromptButtons.mIcons[FindMenuIcon(&mPromptButtons, MENU_ICON_KIND_RNET_YES)]->mObj.mCharsVram->mBlock->mStart +
+            0x380,
         mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 5, 2, mTextBuffer + 0xdf0);
     SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
@@ -2887,7 +2888,8 @@ void ModeCommu::PrintYesNoText() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(
         QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-        mPromptButtons.mIcons[FindMenuIcon(&mPromptButtons, 0x24)]->mObj.mCharsVram->mBlock->mStart + 0x380,
+        mPromptButtons.mIcons[FindMenuIcon(&mPromptButtons, MENU_ICON_KIND_RNET_NO)]->mObj.mCharsVram->mBlock->mStart +
+            0x380,
         mTextPrinter.mPixelsSize);
 }
 
@@ -3415,7 +3417,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             s32 saveResult;
             if (mSaveRunning != 0) {
                 saveResult = AdvanceSaveRequests(gSaveFileMgr);
-                if (saveResult == 0) {
+                if (saveResult == SAVE_FILE_RESULT_OK) {
                     mSaveRunning = 0;
                 }
             }
@@ -3426,9 +3428,9 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 mStep = 14;
             }
             switch (saveResult) {
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     SetSaveErrorState();
                     break;
             }
@@ -3436,7 +3438,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
         }
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
-                case 0:
+                case SAVE_FILE_RESULT_OK:
                     mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
@@ -3447,9 +3449,9 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                     }
                     mStep = 15;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     SetSaveErrorState();
                     break;
             }
@@ -4232,7 +4234,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
             s32 saveResult;
             if (mSaveRunning != 0) {
                 saveResult = AdvanceSaveRequests(gSaveFileMgr);
-                if (saveResult == 0) {
+                if (saveResult == SAVE_FILE_RESULT_OK) {
                     mSaveRunning = 0;
                 }
             }
@@ -4257,9 +4259,9 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
                 }
             }
             switch (saveResult) {
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     SetSaveErrorState();
                     break;
             }
@@ -4267,7 +4269,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
         }
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
-                case 0:
+                case SAVE_FILE_RESULT_OK:
                     mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
@@ -4282,9 +4284,9 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
                     ShowTextWindow(FALSE, 24, 49, 232, 134);
                     mStep = 10;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     SetSaveErrorState();
                     break;
             }
@@ -5226,9 +5228,9 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             BuildCommonData(gGameData, mSaveCopy);
             i = WriteSaveFile(gSaveFileMgr, mSaveCopy, sizeof(CommonData), 0, 1);
             switch (i) {
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
@@ -5241,15 +5243,15 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             break;
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
-                case 0:
+                case SAVE_FILE_RESULT_OK:
                     // Once saved, a second send confirms it; the end of the save is written after that.
                     StartTransferSend(mSendBuffer, 4, 2);
                     mStep = 15;
                     mTimer = 0xe10;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
                     }
@@ -5264,9 +5266,9 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 }
                 i = WriteSaveFileTail(gSaveFileMgr, mSaveCopy, 0);
                 switch (i) {
-                    case 3:
-                    case 4:
-                    case 5:
+                    case SAVE_FILE_RESULT_FAILED:
+                    case SAVE_FILE_RESULT_UNREADABLE:
+                    case SAVE_FILE_RESULT_BAD_DATA:
                         mStateFgmHandle.Stop(0);
                         SetSaveErrorState();
                         break;
@@ -5287,7 +5289,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         RequestWirelessEnd();
                     }
                     savedData = (GameData *) ::operator new(0x56e0);
-                    if (ReadSaveFile(gSaveFileMgr, savedData, sizeof(CommonData), 0) == 0) {
+                    if (ReadSaveFile(gSaveFileMgr, savedData, sizeof(CommonData), 0) == SAVE_FILE_RESULT_OK) {
                         SetCommonData(gGameData, savedData);
                     }
                     ::operator delete(savedData);
@@ -5577,7 +5579,7 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
         case 13:
             if (mSaveRunning != 0) {
                 saveResult = AdvanceSaveRequests(gSaveFileMgr);
-                if (saveResult == 0) {
+                if (saveResult == SAVE_FILE_RESULT_OK) {
                     mSaveRunning = 0;
                 }
             }
@@ -5588,16 +5590,16 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
                 mStep = 14;
             }
             switch (saveResult) {
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     SetSaveErrorState();
                     break;
             }
             break;
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
-                case 0:
+                case SAVE_FILE_RESULT_OK:
                     mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
@@ -5612,9 +5614,9 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
                     ShowTextWindow(FALSE, 24, 49, 232, 134);
                     mStep = 10;
                     break;
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     SetSaveErrorState();
                     break;
             }
@@ -5697,29 +5699,29 @@ BOOL ModeCommu::UpdatePrompt() {
             pressedButton = GetTouchedMenuIcon(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         } else if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
-                if (FindMenuIcon(&mPromptButtons, 14) != -1) {
-                    pressedButton = 14;
+                if (FindMenuIcon(&mPromptButtons, MENU_ICON_KIND_YES) != -1) {
+                    pressedButton = MENU_ICON_KIND_YES;
                 } else {
-                    pressedButton = 35;
+                    pressedButton = MENU_ICON_KIND_RNET_YES;
                 }
             } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
-                if (FindMenuIcon(&mPromptButtons, 15) != -1) {
-                    pressedButton = 15;
+                if (FindMenuIcon(&mPromptButtons, MENU_ICON_KIND_NO) != -1) {
+                    pressedButton = MENU_ICON_KIND_NO;
                 } else {
-                    pressedButton = 36;
+                    pressedButton = MENU_ICON_KIND_RNET_NO;
                 }
             }
         }
         switch (pressedButton) {
-            case 14:
-            case 35:
+            case MENU_ICON_KIND_YES:
+            case MENU_ICON_KIND_RNET_YES:
                 mFgmHandle.Play(SE_ENTER_A);
                 CloseMenuIcons(&mPromptButtons, (u8) pressedButton, MENU_ICON_STATE_RETURN_RELEASE,
                                MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                 mAnswer = PROMPT_ANSWER_YES;
                 return TRUE;
-            case 15:
-            case 36:
+            case MENU_ICON_KIND_NO:
+            case MENU_ICON_KIND_RNET_NO:
                 mFgmHandle.Play(SE_CLOSE_B);
                 CloseMenuIcons(&mPromptButtons, (u8) pressedButton, MENU_ICON_STATE_RETURN_RELEASE,
                                MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);

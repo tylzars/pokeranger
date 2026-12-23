@@ -52,6 +52,37 @@ struct ScriptThread;
 #define SCRIPT_OPCODE_BASE 0x80
 #define SCRIPT_OPCODE_COMMAND 0x9a
 
+// Operations of the idle and delayed script command
+#define SCRIPT_IDLE_OP_SET_IDLE 0
+#define SCRIPT_IDLE_OP_HAS_IDLE 1
+#define SCRIPT_IDLE_OP_SET_DELAYED 2
+#define SCRIPT_IDLE_OP_HAS_DELAYED 3
+// Operations of the capture result command
+#define CAPTURE_RESULT_POKEMON_COUNT 0
+#define CAPTURE_RESULT_TIME_LIMIT 1
+#define CAPTURE_RESULT_TIME_REMAINING 2
+#define CAPTURE_RESULT_SPECIES_APPEARED 3
+#define CAPTURE_RESULT_CAPTURED_COUNT 4
+#define CAPTURE_RESULT_SPECIES_CAPTURED 5
+#define CAPTURE_RESULT_MAX_AT_ONCE 6
+// Operations of the capture command
+#define SCRIPT_CAPTURE_ADD_POKEMON 0
+#define SCRIPT_CAPTURE_START 1
+#define SCRIPT_CAPTURE_ADD_FLAGS 2
+#define SCRIPT_CAPTURE_ADD_SPECIES 3
+#define SCRIPT_CAPTURE_ENCOUNT_TEXT 4
+#define SCRIPT_CAPTURE_ENCOUNT_SPECIES 5
+#define SCRIPT_CAPTURE_SEQ_ID 6
+#define SCRIPT_CAPTURE_ENCOUNT_KIND 7
+#define SCRIPT_CAPTURE_BLOCK_SCRIPT 8
+#define SCRIPT_CAPTURE_CLEAR_MESSAGE 9
+// Operations of the character script command
+#define SCRIPT_CHARACTER_OP_YAKUMONO_HELP 0
+#define SCRIPT_CHARACTER_OP_HELP_DONE 1
+#define SCRIPT_CHARACTER_OP_TALK 2
+#define SCRIPT_CHARACTER_OP_REMOVE 3
+#define SCRIPT_CHARACTER_OP_WAIT 4
+#define SCRIPT_CHARACTER_OP_SET 5
 typedef void (ScriptThread::*ScriptOpcodeFunc)();
 typedef s32 (ScriptThread::*ScriptStepFunc)(s32 step);
 

@@ -76,6 +76,24 @@ inline void MapColl::SetRadius(s32 radius) {
 #define CONDITION_FLAG_DAMAGE_FLASH 0x1000
 #define CONDITION_FLAGS_CONDITION8 (CONDITION_FLAG_CONDITION8_EFFECT | CONDITION_FLAG_CONDITION8_HOLD)
 #define CONDITION_FLAGS_CONDITION4 (CONDITION_FLAG_CONDITION4_EFFECT | CONDITION_FLAG_CONDITION4_HOLD)
+// Line types of a capture line
+#define LINE_TYPE_NORMAL 0
+#define LINE_TYPE_KAKUTOU 1
+#define LINE_TYPE_DOKU 2
+#define LINE_TYPE_JIMEN 3
+#define LINE_TYPE_HIKOU 4
+#define LINE_TYPE_MUSI 5
+#define LINE_TYPE_IWA 6
+#define LINE_TYPE_GHOST 7
+#define LINE_TYPE_HAGANE 8
+#define LINE_TYPE_HONOO 9
+#define LINE_TYPE_MIZU 10
+#define LINE_TYPE_DENKI 11
+#define LINE_TYPE_KUSA 12
+#define LINE_TYPE_KOORI 13
+#define LINE_TYPE_ESP 14
+#define LINE_TYPE_DRAGON 15
+#define LINE_TYPE_AKU 16
 class Character : public CharacterHandleKey,
                   public Billboard,
                   public CollCommon,

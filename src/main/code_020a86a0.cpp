@@ -25,7 +25,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
     InputState *offKeys;
     InputState *enabledKeys;
     switch (command->mKind) {
-        case 3:
+        case TRIAL_COMMAND_START:
             trial->mStartPending = TRUE;
             if (command->mVariant == 3) {
                 trial->mStartEffect = 8;
@@ -43,7 +43,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 4:
+        case TRIAL_COMMAND_HOLD:
             if (command->mVariant == 7) {
                 trial->mHoldTimer = command->mArg1;
                 trial->mHeld = FALSE;
@@ -57,12 +57,12 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 5:
+        case TRIAL_COMMAND_WAIT:
             trial->mCommandTimer = command->mArg1;
             command++;
             break;
 
-        case 6:
+        case TRIAL_COMMAND_ACTION:
             if (command->mVariant == ACTION_SUCCEED) {
                 trial->mSucceeded = TRUE;
             } else if (command->mVariant == ACTION_FAIL) {
@@ -75,9 +75,9 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             }
             break;
 
-        case 7:
+        case TRIAL_COMMAND_CONDITION:
 
-        case 8:
+        case TRIAL_COMMAND_CONDITION_NOT:
             AddTrialCondition(trial, command->mKind, command->mVariant, command->mArg1, command->mArg2, command->mArg3);
             command++;
             break;
@@ -86,7 +86,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 11:
+        case TRIAL_COMMAND_TIMER:
             if (command->mVariant == 16) {
                 trial->mUseTimer = TRUE;
                 trial->mTimeCountsUp = 0;
@@ -104,7 +104,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 15:
+        case TRIAL_COMMAND_HP:
             if (command->mVariant == 16) {
                 trial->mUseHp = TRUE;
                 value = command->mArg1;
@@ -130,7 +130,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             }
             command++;
 
-        case 2:
+        case TRIAL_COMMAND_MESSAGE:
             if (command->mVariant != 21 && command->mVariant != 9 && command->mVariant != 10) {
                 if (command->mVariant == 22) {
                     ShowMessageWithArgs(6, command->mArg1, 0, 0, 0, 0);
@@ -151,9 +151,9 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 23:
+        case TRIAL_COMMAND_FIRST_CHARACTER:
 
-        case 24:
+        case TRIAL_COMMAND_SECOND_CHARACTER:
             slot = command->mKind - 22;
             if (command->mVariant == 66) {
                 PinCharacter(trial, trial->mMap, slot);
@@ -167,7 +167,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 21:
+        case TRIAL_COMMAND_INPUT:
             if (command->mVariant == 17) {
                 gInputMgr->mInput.mDisabled = TRUE;
                 gInputMgr->mCaptureLineInput.mDisabled = TRUE;
@@ -208,7 +208,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 28:
+        case TRIAL_COMMAND_SOUND:
             if (command->mVariant == 77) {
                 gModeMgr->StartSoundSeqById(command->mArg2, command->mArg3);
             } else if (command->mVariant == 78) {
@@ -217,15 +217,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 29:
+        case TRIAL_COMMAND_REWIND:
             if (command->mVariant == 79) {
-                while ((command - 1)->mKind != 3) {
+                while ((command - 1)->mKind != TRIAL_COMMAND_START) {
                     command--;
                 }
             }
             break;
 
-        case 31:
+        case TRIAL_COMMAND_PICK_MESSAGE:
             if (command->mVariant == 16) {
                 trial->mMap->SetPickMessageHidden(FALSE);
             } else if (command->mVariant == 17) {
@@ -234,7 +234,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 32:
+        case TRIAL_COMMAND_LINE_TYPE_TIMER:
             if (command->mVariant == 16) {
                 trial->mMap->SetLineTypeTimerEnabled(1);
             } else if (command->mVariant == 17) {

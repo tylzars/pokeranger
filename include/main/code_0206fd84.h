@@ -538,6 +538,111 @@ BOOL MoveScrollBarDown(ScrollBarBase *scrollBar, s32 rows);
 void SetupScrollBar(ScrollBarBase *scrollBar, u8 scrollMax, u8 scroll);
 void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY);
 
+// Menu numbers, as menus are requested and report them; MENU_ID_EXIT leaves the menus
+#define MENU_ID_MINI_MAP_FIRST 1
+#define MENU_ID_MINI_MAP 2
+#define MENU_ID_PLAYER 3
+#define MENU_ID_PLAYER_NO_MENU 4
+#define MENU_ID_NOTE 5
+#define MENU_ID_NOTE_TAP 6
+#define MENU_ID_MISSION 7
+#define MENU_ID_FILE 10
+#define MENU_ID_POKEMON_FROM_PLAYER 13
+#define MENU_ID_POKEMON_TAP_PARTY 14
+#define MENU_ID_POKEMON_FROM_MAP 15
+#define MENU_ID_POKEMON_FROM_CAPTURE 16
+#define MENU_ID_POKEMON_TAP 17
+#define MENU_ID_POKEMON_NEW_ENTRY 18
+#define MENU_ID_YAKUMONO 19
+#define MENU_ID_CAPTURE 20
+#define MENU_ID_SET_UP 21
+#define MENU_ID_RANGER_TEST 22
+#define MENU_ID_CAPTURE_COMPE 23
+#define MENU_ID_RANGER_TEST_RANKING 24
+#define MENU_ID_CAPTURE_COMPE_RANKING 25
+#define MENU_ID_EXIT 26
+#define MENU_ID_CLEAR_CHECKER 27
+#define MENU_ID_CONTEST 28
+#define MENU_ID_DICTIONARY 29
+#define MENU_ID_FILE_SELECT 30
+#define MENU_ID_NAMESELECT_FIRST 31
+#define MENU_ID_NAMESELECT_INPUT 32
+#define MENU_ID_NAMESELECT_CONFIRM 33
+#define MENU_ID_NAMESELECT_FINISH 34
+// kind values of RequestMenuByKind and RequestDetailMenu
+#define MENU_KIND_PLAYER 1
+#define MENU_KIND_PLAYER_NO_MENU 2
+#define MENU_KIND_POKEMON_TAP_PARTY 3
+#define MENU_KIND_POKEMON_TAP 4
+#define MENU_KIND_YAKUMONO 5
+#define MENU_KIND_POKEMON_NEW_ENTRY 6
+#define MENU_KIND_YES_NO 7
+#define MENU_KIND_CAPTURE 8
+#define MENU_KIND_TUKAU 9
+#define MENU_KIND_POKEMON_FROM_MAP 10
+#define MENU_KIND_RANGER_TEST 11
+#define MENU_KIND_CAPTURE_COMPE 12
+#define MENU_KIND_RANGER_TEST_RANKING 13
+#define MENU_KIND_CAPTURE_COMPE_RANKING 14
+#define MENU_KIND_NOTE_TAP 15
+#define MENU_KIND_CONTEST 16
+#define MENU_KIND_TOWN_BUTTONS 17
+// Icon kinds: rows of gMenuIconDataTable
+#define MENU_ICON_KIND_MEMO 1
+#define MENU_ICON_KIND_PROFILE 2
+#define MENU_ICON_KIND_POKE2 3
+#define MENU_ICON_KIND_CONFIG 4
+#define MENU_ICON_KIND_SAVE 5
+#define MENU_ICON_KIND_RETURN 6
+#define MENU_ICON_KIND_MISSION 7
+#define MENU_ICON_KIND_JITEN 8
+#define MENU_ICON_KIND_PRIZE 9
+#define MENU_ICON_KIND_BYE 13
+#define MENU_ICON_KIND_YES 14
+#define MENU_ICON_KIND_NO 15
+#define MENU_ICON_KIND_ESCAPE 18
+#define MENU_ICON_KIND_PEN 19
+#define MENU_ICON_KIND_POKE 20
+#define MENU_ICON_KIND_MODORU 21
+#define MENU_ICON_KIND_ESCAPE2 22
+#define MENU_ICON_KIND_PEN2 23
+#define MENU_ICON_KIND_MODORU2 24
+#define MENU_ICON_KIND_RANGERMARK 25
+#define MENU_ICON_KIND_RANGERTEST 26
+#define MENU_ICON_KIND_CAPTURECOMPE 27
+#define MENU_ICON_KIND_RINGTOWN 28
+#define MENU_ICON_KIND_FOLCITY 29
+#define MENU_ICON_KIND_SAMALAND 30
+#define MENU_ICON_KIND_WINTOWN 31
+#define MENU_ICON_KIND_YAMERU 32
+#define MENU_ICON_KIND_RETIRE 33
+#define MENU_ICON_KIND_TUKAU 34
+#define MENU_ICON_KIND_RNET_YES 35
+#define MENU_ICON_KIND_RNET_NO 36
+// mListKind values of the file menu
+#define MENU_FILE_LIST_KIND_NONE 0
+#define MENU_FILE_LIST_KIND_POKEMON 1
+#define MENU_FILE_LIST_KIND_POKEMON_GROUP 2
+#define MENU_FILE_LIST_KIND_POKEMON_TYPE 3
+#define MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE 6
+#define MENU_FILE_LIST_KIND_POKEMON_WAZA 7
+#define MENU_FILE_LIST_KIND_YAKUMONO 12
+#define MENU_FILE_LIST_KIND_YAKUMONO_GROUP 13
+#define MENU_FILE_LIST_KIND_YAKUMONO_WAZA 15
+// mPage and mNextPage values of the file menu
+#define MENU_FILE_PAGE_NONE 0
+#define MENU_FILE_PAGE_POKEMON 1
+#define MENU_FILE_PAGE_POKEMON_SEARCH 2
+#define MENU_FILE_PAGE_POKEMON_GROUPS 3
+#define MENU_FILE_PAGE_LINE_TYPE_SETS 4
+#define MENU_FILE_PAGE_LINE_TYPES_FIRST 5
+#define MENU_FILE_PAGE_LINE_TYPES_SECOND 6
+#define MENU_FILE_PAGE_POKEMON_WAZA 7
+#define MENU_FILE_PAGE_POKEMON_SORT 8
+#define MENU_FILE_PAGE_YAKUMONO 11
+#define MENU_FILE_PAGE_YAKUMONO_SEARCH 12
+#define MENU_FILE_PAGE_YAKUMONO_GROUPS 13
+#define MENU_FILE_PAGE_YAKUMONO_WAZA 14
 class MenuTitleIcon {
 public:
 // State of a menu title icon
@@ -692,7 +797,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 1;
+        return MENU_ID_MINI_MAP_FIRST;
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
@@ -726,7 +831,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 2;
+        return MENU_ID_MINI_MAP;
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
@@ -850,7 +955,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 3;
+        return MENU_ID_PLAYER;
     }
 
     /* 4516 */ u8 mToumeiScreenMap[0x802];
@@ -984,7 +1089,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 4;
+        return MENU_ID_PLAYER_NO_MENU;
     }
 
     /* 4516 */ u8 mToumeiScreenMap[0x802];
@@ -1040,7 +1145,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 5;
+        return MENU_ID_NOTE;
     }
 
     /* 24e4 */ void *mToumeiFile;
@@ -1061,7 +1166,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 6;
+        return MENU_ID_NOTE_TAP;
     }
 
     /* 24e4 */ void *mUnk_24e4;
@@ -1144,7 +1249,7 @@ public:
     MenuMission(const MenuParams &params);
     virtual ~MenuMission();
     virtual s32 GetMenuId() {
-        return 5;
+        return MENU_ID_NOTE;
     }
     virtual s32 UpdateScreen();
     virtual void SetMissionId(s32 scrollDirection);
@@ -1166,7 +1271,7 @@ public:
     MenuRangerTest(const MenuParams &params);
     virtual ~MenuRangerTest() {}
     virtual s32 GetMenuId() {
-        return 22;
+        return MENU_ID_RANGER_TEST;
     }
     virtual s32 UpdateScreen();
     virtual void SetMissionId(s32 scrollDirection);
@@ -1189,7 +1294,7 @@ public:
     MenuCaptureCompe(const MenuParams &params);
     virtual ~MenuCaptureCompe() {}
     virtual s32 GetMenuId() {
-        return 23;
+        return MENU_ID_CAPTURE_COMPE;
     }
     virtual s32 UpdateScreen();
     virtual void SetMissionId(s32 scrollDirection);
@@ -1238,7 +1343,7 @@ public:
     MenuRangerTestRanking(const MenuParams &params);
     virtual ~MenuRangerTestRanking() {}
     virtual s32 GetMenuId() {
-        return 24;
+        return MENU_ID_RANGER_TEST_RANKING;
     }
     virtual void NopRankingFirstUpdate();
 };
@@ -1248,7 +1353,7 @@ public:
     MenuCaptureCompeRanking(const MenuParams &params);
     virtual ~MenuCaptureCompeRanking() {}
     virtual s32 GetMenuId() {
-        return 25;
+        return MENU_ID_CAPTURE_COMPE_RANKING;
     }
     virtual void NopRankingFirstUpdate();
 };
@@ -1292,7 +1397,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 21;
+        return MENU_ID_SET_UP;
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual s32 UpdateScreen() = 0;
@@ -1504,7 +1609,7 @@ public:
     MenuPokemonNewEntry(const MenuParams &params);
     virtual ~MenuPokemonNewEntry();
     virtual s32 GetMenuId() {
-        return 18;
+        return MENU_ID_POKEMON_NEW_ENTRY;
     }
     virtual s32 UpdateScreen() {
         return 18;
@@ -1527,7 +1632,7 @@ public:
     MenuYakumono(const MenuParams &params);
     virtual ~MenuYakumono();
     virtual s32 GetMenuId() {
-        return 19;
+        return MENU_ID_YAKUMONO;
     }
     virtual s32 UpdateScreen();
     virtual void LoadBgs();
@@ -1677,7 +1782,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 3;
+        return MENU_ID_PLAYER;
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void vfunc_2();
@@ -1886,7 +1991,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 20;
+        return MENU_ID_CAPTURE;
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
@@ -1964,7 +2069,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 28;
+        return MENU_ID_CONTEST;
     }
     virtual s32 GetMenuPick(s32 x, s32 y);
     virtual void OpenMenuIconSet(s32 setIndex);
@@ -2121,7 +2226,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 27;
+        return MENU_ID_CLEAR_CHECKER;
     }
 
     /* 4524 */ u32 mTitleTextPixels;
@@ -2175,7 +2280,7 @@ public:
     virtual void StartMenuClose();
     virtual BOOL IsMenuCloseDone();
     virtual s32 GetMenuId() {
-        return 29;
+        return MENU_ID_DICTIONARY;
     }
     virtual void vfunc_2();
     virtual void ReleaseBg();

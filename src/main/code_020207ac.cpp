@@ -63,7 +63,7 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
                 deltaX = startPos.x - charPos.x;
                 deltaZ = startPos.z - charPos.z;
                 if (DoesCircleTouchLine(charPos.x, charPos.z, radius, line->mPoints, line->mHeadIndex) != FALSE) {
-                    if (line->mType == 15) {
+                    if (line->mType == LINE_TYPE_DRAGON) {
                         angle = FX_Atan2(deltaX << 12, deltaZ << 12);
                         sine = LookupSin(angle);
                         sine = (s16) - (sine << 2 >> 2);

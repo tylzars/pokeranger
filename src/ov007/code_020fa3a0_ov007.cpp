@@ -391,13 +391,13 @@ FactoryBase *ModeDistselect::UpdateMode() {
             if (IsAnyMenuIconOpen(&mPromptButtons) != FALSE) {
                 s32 choice = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (choice) {
-                    case 14:
+                    case MENU_ICON_KIND_YES:
                         mFgmHandle.Play(SE_ENTER_B);
                         mState = DISTSELECT_STATE_CONFIRM;
                         CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
-                    case 15:
+                    case MENU_ICON_KIND_NO:
                         mFgmHandle.Play(SE_CLOSE_B);
                         mState = DISTSELECT_STATE_CANCEL;
                         CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
@@ -477,10 +477,10 @@ s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                return 14;
+                return MENU_ICON_KIND_YES;
             }
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                return 15;
+                return MENU_ICON_KIND_NO;
             }
         }
     }

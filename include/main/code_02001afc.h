@@ -24,6 +24,15 @@ typedef struct SaveRequest {
     /* 0c */ char mName[0x1c];
 } SaveRequest;
 
+// Results of the save file reads, writes and requests
+#define SAVE_FILE_RESULT_OK 0
+#define SAVE_FILE_RESULT_NEEDS_FORMAT 1
+#define SAVE_FILE_RESULT_NO_DATA 2
+#define SAVE_FILE_RESULT_FAILED 3
+#define SAVE_FILE_RESULT_UNREADABLE 4
+#define SAVE_FILE_RESULT_BAD_DATA 5
+#define SAVE_FILE_RESULT_PENDING 6
+#define SAVE_FILE_RESULT_NONE 7
 typedef struct SaveFileMgr {
     SaveFileMgr();
     ~SaveFileMgr();

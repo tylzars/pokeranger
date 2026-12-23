@@ -112,7 +112,7 @@ inline Anchor::Anchor() : EffectBase(0x898, 0) {
     AllocTextureVram(GetBillboardTexture(*this), 0x2800, 0x200);
     SetEffectBasePolygonId(this, 0x15);
     SetEffectBaseAlpha(this, 0x1e);
-    LoadNormalAnchor(0);
+    LoadNormalAnchor(LINE_TYPE_NORMAL);
     SetVec(&position, 0, 0, 0x800);
     SetBillboardPosition(*this, position);
 }
@@ -206,7 +206,7 @@ CaptureLine::CaptureLine()
     ((vu8 *) &reg_G2_MOSAIC)[0] = 0;
     reg_G2_BG3CNT |= 0x40;
     mSavedVisiblePlanes = gModeMgr->GetMainVisiblePlanes();
-    SetLineType(this, 0, 0, 0);
+    SetLineType(this, LINE_TYPE_NORMAL, 0, 0);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
@@ -309,55 +309,55 @@ void SetLineType(CaptureLine *line, s32 type, s32 duration, s32 unread) {
     line->mUnk_e204 = unread;
     // Most types last the given number of seconds; three take the number as it is.
     switch (type) {
-        case 0:
+        case LINE_TYPE_NORMAL:
             line->mTypeTimer = 0;
             break;
-        case 1:
+        case LINE_TYPE_KAKUTOU:
             line->mTypeTimer = duration * 60;
             break;
-        case 2:
+        case LINE_TYPE_DOKU:
             line->mTypeTimer = duration * 60;
             break;
-        case 3:
+        case LINE_TYPE_JIMEN:
             line->mTypeTimer = duration * 60;
             break;
-        case 4:
+        case LINE_TYPE_HIKOU:
             line->mTypeTimer = duration * 60;
             break;
-        case 5:
+        case LINE_TYPE_MUSI:
             line->mTypeTimer = duration * 60;
             break;
-        case 6:
+        case LINE_TYPE_IWA:
             line->mTypeTimer = duration * 60;
             break;
-        case 7:
+        case LINE_TYPE_GHOST:
             line->mTypeTimer = duration * 60;
             break;
-        case 8:
+        case LINE_TYPE_HAGANE:
             line->mTypeTimer = duration * 60;
             break;
-        case 9:
+        case LINE_TYPE_HONOO:
             line->mTypeTimer = duration * 60;
             break;
-        case 10:
+        case LINE_TYPE_MIZU:
             line->mTypeTimer = duration * 60;
             break;
-        case 11:
+        case LINE_TYPE_DENKI:
             line->mTypeTimer = duration * 60;
             break;
-        case 12:
+        case LINE_TYPE_KUSA:
             line->mTypeTimer = duration * 60;
             break;
-        case 13:
+        case LINE_TYPE_KOORI:
             line->mTypeTimer = duration * 60;
             break;
-        case 14:
+        case LINE_TYPE_ESP:
             line->mTypeTimer = duration;
             break;
-        case 15:
+        case LINE_TYPE_DRAGON:
             line->mTypeTimer = duration * 60;
             break;
-        case 16:
+        case LINE_TYPE_AKU:
             line->mTypeTimer = duration;
             break;
         case 17:
@@ -402,7 +402,8 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
         yAngle = (yAngle < 0) ? -yAngle : yAngle;
         velocityY = RandomBelow(yRandom, 20);
         velocityY = (gSinCosTable[RADIANS_SIN_COS_INDEX(yAngle) + 1] * AddBaseSpeed(velocityY) << 4) >> 16;
-        if (SpawnLineParticle(line, 10, screenX, screenY, velocityX * 2, velocityY * 2, 60) == ~zero) {
+        if (SpawnLineParticle(line, LINE_PARTICLE_SPIN_YELLOW, screenX, screenY, velocityX * 2, velocityY * 2, 60) ==
+            ~zero) {
             break;
         }
     }
@@ -434,7 +435,7 @@ void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
         velocityY = RandomBelow(yRandom, 20);
         velocityY =
             (s16) -FROM_FIXED12((u32) (gSinCosTable[RADIANS_SIN_COS_INDEX(yAngle) + 1] * AddBaseSpeed(velocityY)));
-        if (SpawnLineParticle(line, 11, screenX, screenY, velocityX, velocityY * 3, 60) == ~zero) {
+        if (SpawnLineParticle(line, LINE_PARTICLE_SPIN_CYAN, screenX, screenY, velocityX, velocityY * 3, 60) == ~zero) {
             break;
         }
     }
@@ -445,37 +446,37 @@ void SpawnCaptureLineTypeEffect(CaptureLine *captureLine, Character *character, 
                                 s32 duration) {
     s32 effectId = 0;
     switch (type) {
-        case 2:
+        case LINE_TYPE_DOKU:
             effectId = 0x163;
             break;
-        case 4:
+        case LINE_TYPE_HIKOU:
             effectId = 0x164;
             break;
-        case 7:
+        case LINE_TYPE_GHOST:
             effectId = 0x165;
             break;
-        case 9:
+        case LINE_TYPE_HONOO:
             effectId = 0x166;
             break;
-        case 10:
+        case LINE_TYPE_MIZU:
             effectId = 0x167;
             break;
-        case 11:
+        case LINE_TYPE_DENKI:
             effectId = 0x168;
             break;
-        case 14:
+        case LINE_TYPE_ESP:
             effectId = 0x169;
             break;
-        case 12:
+        case LINE_TYPE_KUSA:
             effectId = 0x16a;
             break;
-        case 13:
+        case LINE_TYPE_KOORI:
             effectId = 0x16b;
             break;
-        case 16:
+        case LINE_TYPE_AKU:
             effectId = 0x16c;
             break;
-        case 0:
+        case LINE_TYPE_NORMAL:
             effectId = 0x16d;
             break;
     }
@@ -539,7 +540,7 @@ void RemoveAllLineCharacters(CaptureLine *line) {
 }
 
 s32 GetLineLengthLimit(CaptureLine *line) {
-    if (line->mType == 16) {
+    if (line->mType == LINE_TYPE_AKU) {
         return line->mLengthLimit << 1;
     }
     return line->mLengthLimit;
@@ -553,9 +554,9 @@ void UpdateLineParticles(LineParticle *particles, s32 count) {
     LineParticle *particle;
     for (i = 0; i < count; i++) {
         switch (particles[i].mKind) {
-            case 1:
-            case 2:
-            case 3:
+            case LINE_PARTICLE_BREAK:
+            case LINE_PARTICLE_BREAK_WEAK_HIT:
+            case LINE_PARTICLE_BREAK_STRONG_HIT:
                 particle = &particles[i];
                 if (particle->mTimer != 0) {
                     particle->mTimer--;
@@ -563,40 +564,40 @@ void UpdateLineParticles(LineParticle *particles, s32 count) {
                 }
                 particle->mSize -= 12;
                 if (particle->mSize < 4) {
-                    particles[i].mKind = 0;
+                    particles[i].mKind = LINE_PARTICLE_FREE;
                     break;
                 }
                 particle->mX += particle->mVelocityX;
                 particle->mY += particle->mVelocityY;
                 break;
-            case 4:
-            case 5:
-            case 6:
+            case LINE_PARTICLE_HIT:
+            case LINE_PARTICLE_HIT_WEAK:
+            case LINE_PARTICLE_HIT_STRONG:
                 particle = &particles[i];
                 particle->mSize--;
                 if (particle->mSize < 1) {
-                    particles[i].mKind = 0;
+                    particles[i].mKind = LINE_PARTICLE_FREE;
                     break;
                 }
                 particle->mX += particle->mVelocityX;
                 particle->mY += particle->mVelocityY;
                 break;
-            case 7:
+            case LINE_PARTICLE_TIMED:
                 particle = &particles[i];
                 particle->mTimer--;
                 if (particle->mTimer < 1) {
-                    particles[i].mKind = 0;
+                    particles[i].mKind = LINE_PARTICLE_FREE;
                     break;
                 }
                 particle->mX += particle->mVelocityX;
                 particle->mY += particle->mVelocityY;
                 break;
-            case 8:
+            case LINE_PARTICLE_TURN_BACK:
                 particle = &particles[i];
                 particle->mTimer--;
                 // When their time runs out these turn back at half speed and shrink away.
                 if (particle->mTimer < 1) {
-                    particles[i].mKind = 9;
+                    particles[i].mKind = LINE_PARTICLE_RETURN;
                     particle->mVelocityX = -particle->mVelocityX >> 1;
                     particle->mVelocityY = -particle->mVelocityY >> 1;
                     break;
@@ -604,32 +605,32 @@ void UpdateLineParticles(LineParticle *particles, s32 count) {
                 particle->mX += particle->mVelocityX;
                 particle->mY += particle->mVelocityY;
                 break;
-            case 9:
+            case LINE_PARTICLE_RETURN:
                 particle = &particles[i];
                 particle->mSize -= 8;
                 if (particle->mSize < 1) {
-                    particles[i].mKind = 0;
+                    particles[i].mKind = LINE_PARTICLE_FREE;
                     break;
                 }
                 particle->mX += particle->mVelocityX;
                 particle->mY += particle->mVelocityY;
                 break;
-            case 10:
+            case LINE_PARTICLE_SPIN_YELLOW:
                 particle = &particles[i];
                 particle->mSize -= 12;
                 if (particle->mSize < 1) {
-                    particles[i].mKind = 0;
+                    particles[i].mKind = LINE_PARTICLE_FREE;
                     break;
                 }
                 particle->mAngle += 0x600;
                 particle->mX += particle->mVelocityX;
                 particle->mY += particle->mVelocityY;
                 break;
-            case 11:
+            case LINE_PARTICLE_SPIN_CYAN:
                 particle = &particles[i];
                 particle->mSize -= 12;
                 if (particle->mSize < 1) {
-                    particles[i].mKind = 0;
+                    particles[i].mKind = LINE_PARTICLE_FREE;
                     break;
                 }
                 particle->mAngle += 0x600;
@@ -672,10 +673,10 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
     for (i = 0; i < count; i++) {
         LineParticle *particle;
         kind = particles[i].mKind;
-        if (kind == 0) {
+        if (kind == LINE_PARTICLE_FREE) {
             continue;
         }
-        if (kind == 1 && particles[i].mTimer != 0) {
+        if (kind == LINE_PARTICLE_BREAK && particles[i].mTimer != 0) {
             continue;
         }
         particle = &particles[i];
@@ -684,9 +685,9 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
         size = particle->mSize;
         color = particle->mColor;
         switch (kind) {
-            case 4:
-            case 5:
-            case 6:
+            case LINE_PARTICLE_HIT:
+            case LINE_PARTICLE_HIT_WEAK:
+            case LINE_PARTICLE_HIT_STRONG:
                 reg_G3_POLYGON_ATTR = 0x031e00c0;
                 reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
@@ -696,12 +697,12 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                 reg_G3_VTX_XY = PACK_HALFWORDS_S16(posX + size, posY + size);
                 reg_G3_END_VTXS = 0;
                 break;
-            case 1:
-            case 2:
-            case 3:
-            case 7:
-            case 8:
-            case 9:
+            case LINE_PARTICLE_BREAK:
+            case LINE_PARTICLE_BREAK_WEAK_HIT:
+            case LINE_PARTICLE_BREAK_STRONG_HIT:
+            case LINE_PARTICLE_TIMED:
+            case LINE_PARTICLE_TURN_BACK:
+            case LINE_PARTICLE_RETURN:
                 reg_G3_POLYGON_ATTR = 0x031e00c0;
                 reg_G3_COLOR = color;
                 reg_G3_BEGIN_VTXS = 0;
@@ -713,8 +714,8 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                     PACK_HALFWORDS_S16(posX + (s16) (thirdSin * size >> 12), posY + (s16) (thirdCos * size >> 12));
                 reg_G3_END_VTXS = 0;
                 break;
-            case 10:
-            case 11:
+            case LINE_PARTICLE_SPIN_YELLOW:
+            case LINE_PARTICLE_SPIN_CYAN:
                 angleIndex = (particle->mAngle & 0xffff) >> 4 << 1;
                 reg_G3_POLYGON_ATTR = 0x031700c0;
                 reg_G3_COLOR = color;
@@ -743,7 +744,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
 s32 SpawnLineParticle(CaptureLine *line, s32 kind, s16 posX, s16 posY, s16 velocityX, s16 velocityY, u8 timer) {
     s32 i;
     for (i = line->mParticleSearchStartIndex; i < 128; i++) {
-        if (line->mParticles[i].mKind == 0) {
+        if (line->mParticles[i].mKind == LINE_PARTICLE_FREE) {
             break;
         }
     }
@@ -758,52 +759,52 @@ s32 SpawnLineParticle(CaptureLine *line, s32 kind, s16 posX, s16 posY, s16 veloc
     line->mParticles[i].mVelocityY = velocityY;
     line->mParticles[i].mTimer = timer;
     switch (kind) {
-        case 1:
-        case 2:
-        case 3:
+        case LINE_PARTICLE_BREAK:
+        case LINE_PARTICLE_BREAK_WEAK_HIT:
+        case LINE_PARTICLE_BREAK_STRONG_HIT:
             line->mParticles[i].mVelocityX >>= 1;
             line->mParticles[i].mVelocityY >>= 1;
             line->mParticles[i].mSize = 192;
             switch (kind) {
-                case 1:
+                case LINE_PARTICLE_BREAK:
                     line->mParticles[i].mColor = 0x7fff;
                     break;
-                case 2:
+                case LINE_PARTICLE_BREAK_WEAK_HIT:
                     line->mParticles[i].mColor = 0x3ff;
                     break;
-                case 3:
+                case LINE_PARTICLE_BREAK_STRONG_HIT:
                     line->mParticles[i].mColor = 0x1f;
                     break;
             }
             break;
-        case 4:
-        case 5:
-        case 6:
+        case LINE_PARTICLE_HIT:
+        case LINE_PARTICLE_HIT_WEAK:
+        case LINE_PARTICLE_HIT_STRONG:
             line->mParticles[i].mSize = 64;
             switch (kind) {
-                case 4:
+                case LINE_PARTICLE_HIT:
                     line->mParticles[i].mColor = 0x7fff;
                     break;
-                case 5:
+                case LINE_PARTICLE_HIT_WEAK:
                     line->mParticles[i].mColor = 0x3ff;
                     break;
-                case 6:
+                case LINE_PARTICLE_HIT_STRONG:
                     line->mParticles[i].mColor = 0x1f;
                     break;
             }
             break;
-        case 7:
-        case 8:
+        case LINE_PARTICLE_TIMED:
+        case LINE_PARTICLE_TURN_BACK:
             line->mParticles[i].mColor = 0x7fff;
             line->mParticles[i].mSize = 128;
             break;
-        case 10:
-        case 11:
+        case LINE_PARTICLE_SPIN_YELLOW:
+        case LINE_PARTICLE_SPIN_CYAN:
             line->mParticles[i].mX += velocityX * RandomBelow(&gMapMgr->mRandom, 8);
             line->mParticles[i].mY += velocityY * RandomBelow(&gMapMgr->mRandom, 8);
             line->mParticles[i].mAngle = NextRandom(&gMapMgr->mRandom);
             line->mParticles[i].mSize = RandomBelow(&gMapMgr->mRandom, 128) + 256;
-            if (kind == 10) {
+            if (kind == LINE_PARTICLE_SPIN_YELLOW) {
                 line->mParticles[i].mColor = 0x3ff;
             } else {
                 line->mParticles[i].mColor = 0x7fe0;
@@ -842,7 +843,7 @@ u32 GetLineFlashIndex(CaptureLine *captureLine) {
 // Counts down what is left of the mode, then starts the next queued mode or mode 0
 void AdvanceCaptureLineType(CaptureLine *captureLine) {
     s32 i;
-    if (captureLine->mType == 0) {
+    if (captureLine->mType == LINE_TYPE_NORMAL) {
         return;
     }
     if (captureLine->mTypeTimer != 0) {
@@ -865,7 +866,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
         }
     } else {
         gModeMgr->func_v79(0);
-        SetLineType(captureLine, 0, 0, 0);
+        SetLineType(captureLine, LINE_TYPE_NORMAL, 0, 0);
     }
 }
 
@@ -930,15 +931,15 @@ void BreakCaptureLine(CaptureLine *line) {
 }
 
 void SpawnLineHitParticles(CaptureLine *line) {
-    s32 kind = 4;
+    s32 kind = LINE_PARTICLE_HIT;
     s16 x;
     s16 y;
     s32 i;
     if (line->mHitStrength > 0) {
         if (line->mHitStrength <= 4) {
-            kind = 5;
+            kind = LINE_PARTICLE_HIT_WEAK;
         } else {
-            kind = 6;
+            kind = LINE_PARTICLE_HIT_STRONG;
         }
     }
     x = (line->mHitScreenPos.x - 128) << 5;
@@ -1002,12 +1003,12 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
             sideSine = LookupSin(angle);
             s32 offsetX = -(sideSine << 14) >> 12;
             s32 offsetY = -(LookupCos(angle) << 14) >> 12;
-            s32 kind = 1;
+            s32 kind = LINE_PARTICLE_BREAK;
             if (line->mHitStrength > 0) {
                 if (line->mHitStrength <= 4) {
-                    kind = 2;
+                    kind = LINE_PARTICLE_BREAK_WEAK_HIT;
                 } else {
-                    kind = 3;
+                    kind = LINE_PARTICLE_BREAK_STRONG_HIT;
                 }
             }
             s32 velocityY = offsetY << 3 >> 12;
@@ -1146,7 +1147,7 @@ void UpdateMizuLine(CaptureLine *line) {
     effectPos.x = touchPos.x;
     effectPos.y = touchPos.y;
     effectPos.z = touchPos.z;
-    if (line->mType == 10) {
+    if (line->mType == LINE_TYPE_MIZU) {
         if (line->mHeadIndex >= 1) {
             SetVec(&direction, (x - line->mPoints[line->mHeadIndex - 1].mSignedX) << 9, 0,
                    (y - line->mPoints[line->mHeadIndex - 1].mSignedY) << 9);
@@ -1225,7 +1226,7 @@ void UpdateIwaLine(CaptureLine *line) {
     Vec3 touchPos;
     s32 x = line->mTouchX;
     s32 y = line->mTouchY;
-    if (line->mType == 6) {
+    if (line->mType == LINE_TYPE_IWA) {
         if (line->mTouchDown != FALSE && line->mHeadIndex >= 1) {
             if (line->mPrevHeadIndex != line->mHeadIndex) {
                 SetVec(&direction, (x - line->mPoints[line->mHeadIndex - 1].mSignedX) << 9, 0,
@@ -1287,7 +1288,7 @@ void UpdateMusiLine(CaptureLine *line) {
     Vec3 touchPos;
     s32 x = line->mTouchX;
     s32 y = line->mTouchY;
-    if (line->mType == 5) {
+    if (line->mType == LINE_TYPE_MUSI) {
         if (line->mTouchDown != FALSE && line->mHeadIndex >= 1) {
             if (line->mPrevHeadIndex != line->mHeadIndex) {
                 SetVec(&direction, (x - line->mPoints[line->mHeadIndex - 1].mSignedX) << 9, 0,
@@ -1410,7 +1411,7 @@ void UpdateGhostLine(CaptureLine *line) {
             }
         }
     }
-    if (line->mType == 7) {
+    if (line->mType == LINE_TYPE_GHOST) {
         AdvanceCaptureLineType(line);
         UpdateLineTypeTimerFgm(line);
     }
@@ -1461,7 +1462,7 @@ void IncrementAgedEffectFrames(CaptureLine *line, AgedEffect *effects, s32 count
 
 // Kusa: grass type line.
 void UpdateKusaLine(CaptureLine *line) {
-    if (line->mType == 12) {
+    if (line->mType == LINE_TYPE_KUSA) {
         if (line->mTouchDown != FALSE && line->mPrevHeadIndex != line->mHeadIndex) {
             s16 x = line->mTouchX;
             s16 y = line->mTouchY;
@@ -1486,7 +1487,7 @@ void UpdateKusaLine(CaptureLine *line) {
 
 // Jimen: ground type line.
 void UpdateJimenLine(CaptureLine *line) {
-    if (line->mType == 3) {
+    if (line->mType == LINE_TYPE_JIMEN) {
         if (line->mTouchDown != FALSE && line->mPrevHeadIndex != line->mHeadIndex) {
             s16 x = line->mTouchX;
             s16 y = line->mTouchY;
@@ -1511,7 +1512,7 @@ void UpdateJimenLine(CaptureLine *line) {
 
 // Doku: poison type line.
 void UpdateDokuLine(CaptureLine *line) {
-    if (line->mType == 2) {
+    if (line->mType == LINE_TYPE_DOKU) {
         if (line->mTouchDown != FALSE && line->mPrevHeadIndex != line->mHeadIndex) {
             s16 x = line->mTouchX;
             s16 y = line->mTouchY;
@@ -1539,7 +1540,7 @@ void UpdateDokuLine(CaptureLine *line) {
 void UpdateHikouLine(CaptureLine *line) {
     s16 x = line->mTouchX;
     s16 y = line->mTouchY;
-    if (line->mType == 4) {
+    if (line->mType == LINE_TYPE_HIKOU) {
         if (line->mTouchDown != FALSE && line->mHeadIndex >= 1) {
             if (line->mPrevHeadIndex != line->mHeadIndex) {
                 line->mHikouPointCount++;
@@ -1598,7 +1599,7 @@ void UpdateHikouLine(CaptureLine *line) {
 
 // Kakutou: fighting type line.
 void UpdateKakutouLine(CaptureLine *line) {
-    if (line->mType == 1) {
+    if (line->mType == LINE_TYPE_KAKUTOU) {
         AdvanceCaptureLineType(line);
         UpdateLineTypeTimerFgm(line);
     }
@@ -1606,7 +1607,7 @@ void UpdateKakutouLine(CaptureLine *line) {
 
 // Dragon type line: hits on the line are ignored.
 void UpdateDragonLine(CaptureLine *line) {
-    if (line->mType == 15) {
+    if (line->mType == LINE_TYPE_DRAGON) {
         line->mNoHitTimer = 10;
         AdvanceCaptureLineType(line);
         UpdateLineTypeTimerFgm(line);
@@ -1615,7 +1616,7 @@ void UpdateDragonLine(CaptureLine *line) {
 
 // Denki: electric type line.
 void UpdateDenkiLine(CaptureLine *line) {
-    if (line->mType == 11) {
+    if (line->mType == LINE_TYPE_DENKI) {
         AdvanceCaptureLineType(line);
         UpdateLineTypeTimerFgm(line);
     }
@@ -1623,7 +1624,7 @@ void UpdateDenkiLine(CaptureLine *line) {
 
 // Honoo: fire type line.
 void UpdateHonooLine(CaptureLine *line) {
-    if (line->mType == 9) {
+    if (line->mType == LINE_TYPE_HONOO) {
         if (line->mTouchDown != FALSE && line->mPrevHeadIndex != line->mHeadIndex) {
             s32 deltaX = line->mLastEffectPos.x - line->mTouchX;
             s32 deltaY = line->mLastEffectPos.y - line->mTouchY;
@@ -1644,7 +1645,7 @@ void UpdateHonooLine(CaptureLine *line) {
 
 // Koori: ice type line.
 void UpdateKooriLine(CaptureLine *line) {
-    if (line->mType == 13) {
+    if (line->mType == LINE_TYPE_KOORI) {
         s16 x = line->mTouchX;
         s16 y = line->mTouchY;
         BOOL spawn = FALSE;
@@ -1827,7 +1828,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
                 velocityY -= 0x100;
                 if (pos.y <= 0) {
                     pos.y = 0;
-                    if (line->mTypeEffects[i].mType == 0) {
+                    if (line->mTypeEffects[i].mType == LINE_TYPE_NORMAL) {
                         velocityY = (-velocityY * 0xb2f) >> 12;
                     } else {
                         timer = 7;
@@ -1861,7 +1862,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
                 pos.y += velocityY;
                 if (pos.y > 0x18000) {
                     s32 type = line->mTypeEffects[i].mType;
-                    if (type != 0) {
+                    if (type != LINE_TYPE_NORMAL) {
                         SetLineType(line, type, line->mTypeEffects[i].mDuration, 0);
                         IsCharacterHandleValid(&line->mTypeEffects[i].mCharacterHandle);
                     }
@@ -1906,7 +1907,7 @@ void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, 
 
 // Per-frame step for the aku line type (akuObjDesc): runs its type timer and timer sounds.
 void UpdateAkuLine(CaptureLine *line) {
-    if (line->mType == 16) {
+    if (line->mType == LINE_TYPE_AKU) {
         AdvanceCaptureLineType(line);
         UpdateLineTypeTimerFgm(line);
     }
@@ -1937,7 +1938,7 @@ void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 lo
     viewOrigin = GetViewOrigin();
     SetVec(&effectPos, viewOrigin.x + ((centerX + 8) << 9), 0, viewOrigin.z + ((centerY + 3) << 9));
     switch (line->mType) {
-        case 9:
+        case LINE_TYPE_HONOO:
             if (loopLength > 0x100000) {
                 SetEffectHandle(&longLoopHonooEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x160, NULL,
                                                                   &effectPos, NULL, NULL, 0xffff, 4, 0, 6));
@@ -1946,11 +1947,11 @@ void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 lo
                                                           NULL, NULL, 0xffff, 4, 0, 6));
             }
             break;
-        case 11:
+        case LINE_TYPE_DENKI:
             SetEffectHandle(&denkiEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8b, NULL, &effectPos, NULL,
                                                       NULL, 0xffff, 4, 0, 6));
             break;
-        case 13:
+        case LINE_TYPE_KOORI:
             RequestEffectFinishByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, 0);
             for (i = 0; i < 10; i++) {
                 line->mKooriPoints[i].mPresent = 0;
@@ -1959,7 +1960,7 @@ void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 lo
                                                       NULL, 0xffff, 4, 0, 6));
             SpawnKooriPoints(line, centerX, centerY);
             break;
-        case 7:
+        case LINE_TYPE_GHOST:
             SpawnGhostEffect(line, &effectPos);
             break;
     }
@@ -2294,7 +2295,7 @@ void FinishLineCaptures(CaptureLine *line) {
             failed = 1;
         }
     }
-    specialPending = line->mType == 14;
+    specialPending = line->mType == LINE_TYPE_ESP;
     capturedCount = 0;
     for (order = 0; order < loopedCount; order++) {
         success = noSuccess;

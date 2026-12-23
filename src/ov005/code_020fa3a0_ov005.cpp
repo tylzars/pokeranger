@@ -606,7 +606,7 @@ ModeNameselect::ModeNameselect()
     SetObjPriority(mClipObj, 0);
     SetObjPosition(mClipObj, 223, 18);
     SetObjReverseParts(mClipObj, TRUE);
-    ChangeMenu(31);
+    ChangeMenu(MENU_ID_NAMESELECT_FIRST);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
@@ -650,7 +650,7 @@ FactoryBase *ModeNameselect::UpdateMode() {
     restoredHeap = previousHeap;
     ExchangeWord(&gHeapMgr->mCurrentHeap, &restoredHeap);
     if (menuId != mMenu->GetMenuId()) {
-        if (menuId == 26) {
+        if (menuId == MENU_ID_EXIT) {
             SetupStartAtMission1012(gGameData);
             return gFactoryModeField;
         }
@@ -674,16 +674,16 @@ void ModeNameselect::ChangeMenu(s32 menuId) {
     {
         HeapSwap heapScope(&mHeap);
         switch (menuId) {
-            case 31:
+            case MENU_ID_NAMESELECT_FIRST:
                 mMenu = new MenuNameselectFirst(params);
                 break;
-            case 32:
+            case MENU_ID_NAMESELECT_INPUT:
                 mMenu = new MenuNameselectInput(params);
                 break;
-            case 33:
+            case MENU_ID_NAMESELECT_CONFIRM:
                 mMenu = new MenuNameselectConfirm(params);
                 break;
-            case 34:
+            case MENU_ID_NAMESELECT_FINISH:
                 mMenu = new MenuNameselectFinish(params);
                 break;
         }
@@ -840,9 +840,9 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
             StartMenuClose();
         }
     } else if (IsMenuCloseDone() != FALSE) {
-        return 32;
+        return MENU_ID_NAMESELECT_INPUT;
     }
-    return 31;
+    return MENU_ID_NAMESELECT_FIRST;
 }
 
 BOOL MenuNameselectFirst::IsMenuCloseDone() {
@@ -930,9 +930,9 @@ MenuNameselectInput::~MenuNameselectInput() {
 s32 MenuNameselectInput::UpdateMenu() {
     if (mFadingOut != 0) {
         if (IsMenuCloseDone() != FALSE) {
-            return 33;
+            return MENU_ID_NAMESELECT_CONFIRM;
         }
-        return 32;
+        return MENU_ID_NAMESELECT_INPUT;
     }
     if (mPlayer != NULL) {
         switch (mPlayer->mDescIndex) {
@@ -1008,7 +1008,7 @@ s32 MenuNameselectInput::UpdateMenu() {
         default:
             break;
     }
-    return 32;
+    return MENU_ID_NAMESELECT_INPUT;
 }
 
 void MenuNameselectInput::DrawMenu() {
@@ -1145,19 +1145,19 @@ s32 MenuNameselectConfirm::UpdateMenu() {
         case NAMESELECT_CONFIRM_STATE_CHOOSE: {
             s32 button = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (button) {
-                case 14:
+                case MENU_ICON_KIND_YES:
                     mMenuFgm.Play(SE_ENTER_A);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
                     CloseMenuIcons(&mPromptButtons, (u8) button, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
-                    mNextMenuId = 34;
+                    mNextMenuId = MENU_ID_NAMESELECT_FINISH;
                     break;
-                case 15:
+                case MENU_ICON_KIND_NO:
                     mMenuFgm.Play(SE_CLOSE_B);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
                     CloseMenuIcons(&mPromptButtons, (u8) button, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
-                    mNextMenuId = 32;
+                    mNextMenuId = MENU_ID_NAMESELECT_INPUT;
                     break;
             }
             break;
@@ -1177,7 +1177,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             }
             break;
     }
-    return 33;
+    return MENU_ID_NAMESELECT_CONFIRM;
 }
 
 void MenuNameselectConfirm::DrawMenu() {
@@ -1243,10 +1243,10 @@ s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                return 14;
+                return MENU_ICON_KIND_YES;
             }
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                return 15;
+                return MENU_ICON_KIND_NO;
             }
         }
     }
@@ -1309,9 +1309,9 @@ s32 MenuNameselectFinish::UpdateNameselectMenu() {
                 break;
         }
     } else if (IsMenuCloseDone() != FALSE) {
-        return 26;
+        return MENU_ID_EXIT;
     }
-    return 34;
+    return MENU_ID_NAMESELECT_FINISH;
 }
 
 BOOL MenuNameselectFinish::IsMenuCloseDone() {
@@ -1332,19 +1332,19 @@ void MenuNameselectFinish::StartMenuClose() {
 void MenuNameselectBase::DrawMenu() {}
 
 s32 MenuNameselectFinish::GetMenuId() {
-    return 34;
+    return MENU_ID_NAMESELECT_FINISH;
 }
 
 s32 MenuNameselectConfirm::GetMenuId() {
-    return 33;
+    return MENU_ID_NAMESELECT_CONFIRM;
 }
 
 s32 MenuNameselectInput::GetMenuId() {
-    return 32;
+    return MENU_ID_NAMESELECT_INPUT;
 }
 
 inline s32 MenuNameselectFirst::GetMenuId() {
-    return 31;
+    return MENU_ID_NAMESELECT_FIRST;
 }
 
 inline MenuNameselectFirst::~MenuNameselectFirst() {}

@@ -30,8 +30,8 @@
 
 void StartTrial(Trial *trial) {
     TrialCommand *command = trial->mCommands;
-    while (command->mKind != 6) {
-        if (command->mKind == 1) {
+    while (command->mKind != TRIAL_COMMAND_ACTION) {
+        if (command->mKind == TRIAL_COMMAND_MAP) {
             break;
         }
         command++;
@@ -330,7 +330,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
             continue;
         }
         // kind 8 conditions are met when the test fails; the time and HP tests then compare with <=
-        negated = condition->mCommand.mKind == 8 ? 1 : 0;
+        negated = condition->mCommand.mKind == TRIAL_COMMAND_CONDITION_NOT ? 1 : 0;
         switch (condition->mCommand.mVariant - 39) {
             case 0:
                 for (speciesNo = GetTrialPokemonDataEntry((EnumInt) condition->mCommand.mArg1)->mRecord->mSpeciesNo,

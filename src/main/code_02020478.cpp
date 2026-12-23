@@ -22,14 +22,14 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     s32 travelY;
     s32 travel;
     switch (line->mType) {
-        case 16:
+        case LINE_TYPE_AKU:
             if (line->mFgmHandles[0].IsNotPlayingNumber(0x62) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
                 line->mFgmHandles[0].Play(SE_EVILL_PEN02);
             }
             break;
 
-        case 1:
+        case LINE_TYPE_KAKUTOU:
             if (line->mFgmHandles[0].IsNotPlayingNumber(0x6d) != FALSE) {
                 line->mFgmHandles[0].Stop(10);
                 line->mFgmHandles[0].Play(SE_GRAP_PEN02);

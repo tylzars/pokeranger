@@ -69,7 +69,7 @@ void DrawGameSystem(Game *system) {
 
 BOOL IsResetAllowed(Game *system) {
     if (gSaveFileMgr != NULL) {
-        if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
+        if (AdvanceSaveRequests(gSaveFileMgr) == SAVE_FILE_RESULT_PENDING) {
             return FALSE;
         }
     }
@@ -81,7 +81,7 @@ BOOL IsResetAllowed(Game *system) {
 
 BOOL IsSleepAllowed(Game *system) {
     if (gSaveFileMgr != NULL) {
-        if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
+        if (AdvanceSaveRequests(gSaveFileMgr) == SAVE_FILE_RESULT_PENDING) {
             return FALSE;
         }
     }

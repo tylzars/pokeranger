@@ -127,6 +127,19 @@ struct LineSpreadPoint {
     /* 0x12 */ u8 pad_12[2];
 };
 
+// mKind values of a line particle
+#define LINE_PARTICLE_FREE 0
+#define LINE_PARTICLE_BREAK 1
+#define LINE_PARTICLE_BREAK_WEAK_HIT 2
+#define LINE_PARTICLE_BREAK_STRONG_HIT 3
+#define LINE_PARTICLE_HIT 4
+#define LINE_PARTICLE_HIT_WEAK 5
+#define LINE_PARTICLE_HIT_STRONG 6
+#define LINE_PARTICLE_TIMED 7
+#define LINE_PARTICLE_TURN_BACK 8
+#define LINE_PARTICLE_RETURN 9
+#define LINE_PARTICLE_SPIN_YELLOW 10
+#define LINE_PARTICLE_SPIN_CYAN 11
 struct LineParticle {
     /* 0x00 */ u8 mKind;
     /* 0x01 */ u8 mTimer;

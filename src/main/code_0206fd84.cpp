@@ -439,27 +439,32 @@ static MenuIconData gMenuIconDataTable[37] = {
 };
 static u8 gMenuIconSet4Positions[16] = {0x4e, 0x89, 0x38, 0x5c, 0x4e, 0x2f, 0x80, 0x1c,
                                         0xb2, 0x2f, 0xc8, 0x5c, 0xb2, 0x89, 0x80, 0x9c};
-static u8 gMenuIconSet1Kinds[6] = {4, 1, 0x14, 8, 2, 6};
-static u8 gMenuIconSet16Kinds[3] = {0x16, 0x13, 0x18};
+static u8 gMenuIconSet1Kinds[6] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,    MENU_ICON_KIND_POKE,
+                                   MENU_ICON_KIND_JITEN,  MENU_ICON_KIND_PROFILE, MENU_ICON_KIND_RETURN};
+static u8 gMenuIconSet16Kinds[3] = {MENU_ICON_KIND_ESCAPE2, MENU_ICON_KIND_PEN, MENU_ICON_KIND_MODORU2};
 static u8 gMenuIconSet28Positions[4] = {0x38, 0x54, 0xc8, 0x54};
 static u8 gMenuIconSet26Positions[4] = {0x5a, 0x6e, 0xa4, 0x6e};
 static u8 gFilePageIconAnims[10] = {0, 0, 1, 2, 3, 4, 5, 6, 9, 0x10};
 static u8 gMenuIconSet16Positions[6] = {0x10, 0xae, 0xee, 0xae, 0xee, 0x10};
-static u8 gMenuIconSet24Kinds[2] = {0x1a, 6};
+static u8 gMenuIconSet24Kinds[2] = {MENU_ICON_KIND_RANGERTEST, MENU_ICON_KIND_RETURN};
 static u8 gMenuIconSet2Positions[14] = {0x49, 0x84, 0x3a, 0x4f, 0x5f, 0x23, 0xa1,
                                         0x23, 0xc6, 0x4f, 0xb7, 0x84, 0x80, 0x9c};
 static u32 gFilePage8ButtonTextIds[6] = {0xd4002f, 0xd40031, 0xd4005f, 0xd40037, 0xd40062, 0xd40065};
-static u8 gMenuIconSet6Kinds[8] = {4, 1, 7, 9, 0x14, 8, 2, 6};
-static u8 gMenuIconSet2Kinds[7] = {4, 1, 7, 0x14, 8, 2, 6};
+static u8 gMenuIconSet6Kinds[8] = {MENU_ICON_KIND_CONFIG,  MENU_ICON_KIND_MEMO,  MENU_ICON_KIND_MISSION,
+                                   MENU_ICON_KIND_PRIZE,   MENU_ICON_KIND_POKE,  MENU_ICON_KIND_JITEN,
+                                   MENU_ICON_KIND_PROFILE, MENU_ICON_KIND_RETURN};
+static u8 gMenuIconSet2Kinds[7] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,  MENU_ICON_KIND_MISSION,
+                                   MENU_ICON_KIND_POKE,   MENU_ICON_KIND_JITEN, MENU_ICON_KIND_PROFILE,
+                                   MENU_ICON_KIND_RETURN};
 static MenuFileButtonPosition gFilePage11ButtonPositions[3] = {{0xb0, 0x85}, {0xb0, 0x19}, {0xb0, 0x34}};
-static u8 gMenuIconSet17Kinds[3] = {0x16, 0x17, 0x18};
+static u8 gMenuIconSet17Kinds[3] = {MENU_ICON_KIND_ESCAPE2, MENU_ICON_KIND_PEN2, MENU_ICON_KIND_MODORU2};
 static u8 gMenuIconSet1Positions[12] = {0x42, 0x7c, 0x42, 0x3c, 0x80, 0x1c, 0xbe, 0x3c, 0xbe, 0x7c, 0x80, 0x9c};
 static u8 gMenuIconSet20Positions[2] = {0x10, 0xae};
 static u8 gMenuIconSet32Positions[8] = {0x80, 0x1c, 0x38, 0x5c, 0xc8, 0x5c, 0x80, 0x9c};
-static u8 gMenuIconSet15Kinds[2] = {0xe, 0xf};
-static u8 gMenuIconSet27Kinds[2] = {0x23, 0x24};
+static u8 gMenuIconSet15Kinds[2] = {MENU_ICON_KIND_YES, MENU_ICON_KIND_NO};
+static u8 gMenuIconSet27Kinds[2] = {MENU_ICON_KIND_RNET_YES, MENU_ICON_KIND_RNET_NO};
 static u8 gMenuIconSet12Positions[2] = {0xee, 0x10};
-static u8 gMenuIconSet20Kinds[1] = {0x16};
+static u8 gMenuIconSet20Kinds[1] = {MENU_ICON_KIND_ESCAPE2};
 static u8 gMenuIconSet31Positions[6] = {0x38, 0x3c, 0xc8, 0x3c, 0x80, 0x9c};
 static WazaKindAnim gWazaKindAnims[18] = {
     {2, 0},  {3, 1},   {4, 2},   {5, 3},   {6, 4},   {7, 5},   {10, 6},  {9, 7},   {13, 8},
@@ -468,25 +473,32 @@ static WazaKindAnim gWazaKindAnims[18] = {
 static u8 gMenuIconSet10Positions[4] = {0x80, 0x1c, 0x80, 0x9c};
 static u32 gFilePage0ButtonTextIds[1] = {0xd40030};
 static u8 gMenuIconSet19Positions[2] = {0xee, 0xae};
-static u8 gMenuIconSet31Kinds[3] = {0x1c, 0x1d, 0x20};
+static u8 gMenuIconSet31Kinds[3] = {MENU_ICON_KIND_RINGTOWN, MENU_ICON_KIND_FOLCITY, MENU_ICON_KIND_YAMERU};
 static u8 gMenuIconSet8Positions[18] = {0x52, 0x8d, 0x3a, 0x67, 0x42, 0x3c, 0x67, 0x20, 0x99,
                                         0x20, 0xbe, 0x3c, 0xc6, 0x67, 0xae, 0x8d, 0x80, 0x9c};
-static u8 gMenuIconSet10Kinds[2] = {0x21, 6};
+static u8 gMenuIconSet10Kinds[2] = {MENU_ICON_KIND_RETIRE, MENU_ICON_KIND_RETURN};
 static u32 gFilePage1ButtonTextIds[5] = {0xd40068, 0xd40030, 0xd40031, 0xd40036, 0xd40032};
 static const u8 data_0206fd84_a[11] = {0};
-static u8 gMenuIconSet13Kinds[1] = {0xd};
-static u8 gMenuIconSet8Kinds[9] = {4, 1, 7, 9, 0x14, 8, 2, 5, 6};
-static u8 gMenuIconSet5Kinds[7] = {4, 1, 9, 0x14, 8, 2, 6};
+static u8 gMenuIconSet13Kinds[1] = {MENU_ICON_KIND_BYE};
+static u8 gMenuIconSet8Kinds[9] = {MENU_ICON_KIND_CONFIG,  MENU_ICON_KIND_MEMO, MENU_ICON_KIND_MISSION,
+                                   MENU_ICON_KIND_PRIZE,   MENU_ICON_KIND_POKE, MENU_ICON_KIND_JITEN,
+                                   MENU_ICON_KIND_PROFILE, MENU_ICON_KIND_SAVE, MENU_ICON_KIND_RETURN};
+static u8 gMenuIconSet5Kinds[7] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,  MENU_ICON_KIND_PRIZE,
+                                   MENU_ICON_KIND_POKE,   MENU_ICON_KIND_JITEN, MENU_ICON_KIND_PROFILE,
+                                   MENU_ICON_KIND_RETURN};
 static const char *gColorPaletteFileNames[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
 static const MenuYakumonoWazaKinds gEmptyWazaKinds = {{0x32, 0x32, 0x32, 0x32}};
-static u8 gMenuIconSet32Kinds[4] = {0x1c, 0x1d, 0x1e, 0x20};
-static u8 gMenuIconSet4Kinds[8] = {4, 1, 7, 0x14, 8, 2, 5, 6};
-static u8 gMenuIconSet30Kinds[2] = {0x1c, 0x20};
+static u8 gMenuIconSet32Kinds[4] = {MENU_ICON_KIND_RINGTOWN, MENU_ICON_KIND_FOLCITY, MENU_ICON_KIND_SAMALAND,
+                                    MENU_ICON_KIND_YAMERU};
+static u8 gMenuIconSet4Kinds[8] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,  MENU_ICON_KIND_MISSION,
+                                   MENU_ICON_KIND_POKE,   MENU_ICON_KIND_JITEN, MENU_ICON_KIND_PROFILE,
+                                   MENU_ICON_KIND_SAVE,   MENU_ICON_KIND_RETURN};
+static u8 gMenuIconSet30Kinds[2] = {MENU_ICON_KIND_RINGTOWN, MENU_ICON_KIND_YAMERU};
 static MenuCaptureColor gCaptureColors[20] = {{0, -1}, {1, 8},  {0, 2}, {1, 4},  {0, 4},  {1, 2},  {1, 6},
                                               {0, 8},  {0, -1}, {0, 0}, {0, 6},  {1, 10}, {0, 10}, {0, 12},
                                               {0, 14}, {0, -1}, {1, 0}, {0, -1}, {0, -1}, {0, 0}};
-static u8 gMenuIconSet18Kinds[1] = {0x22};
-static u8 gMenuIconSet12Kinds[1] = {0x18};
+static u8 gMenuIconSet18Kinds[1] = {MENU_ICON_KIND_TUKAU};
+static u8 gMenuIconSet12Kinds[1] = {MENU_ICON_KIND_MODORU2};
 static ClearCheckerRow gClearCheckerRows[19] = {
     {0x12f0001, 0x12f0016, 0x3b9ac9ff, 0},       {0x12f0002, 0x12f0017, 0x1869f, 0x1100000b},
     {0x12f0003, 0x12f0017, 0x1869f, 0x1100000e}, {0x12f0004, 0x12f0017, 0x1869f, 0x11000000},
@@ -499,7 +511,8 @@ static ClearCheckerRow gClearCheckerRows[19] = {
     {0x12f0013, 0x12f0018, 0x270f, 0x11200019},  {0x12f0014, 0x12f001a, 0x98967f, 0x11200014},
     {0x12f0015, 0x12f0018, 0x270f, 0x11200015},
 };
-static u8 gTownMenuIconPairs[8] = {0x1b, 0x1c, 3, 0x1d, 0x16, 0x1e, 0x10, 0x1f};
+static u8 gTownMenuIconPairs[8] = {0x1b, MENU_ICON_KIND_RINGTOWN, 3,    MENU_ICON_KIND_FOLCITY,
+                                   0x16, MENU_ICON_KIND_SAMALAND, 0x10, MENU_ICON_KIND_WINTOWN};
 static u8 gMenuIconSet13Positions[2] = {0x80, 0x18};
 static const char *gCapture3PaletteFileNames[19] = {
     "menubg/menu_capture3_nPalt.dat",  "menubg/menu_capture3_fPalt.dat",  "menubg/menu_capture3_pPalt.dat",
@@ -511,7 +524,7 @@ static const char *gCapture3PaletteFileNames[19] = {
     "menubg/menu_capture3_nPalt.dat",
 };
 static u8 gMenuIconSet9Positions[2] = {0x80, 0x9c};
-static u8 gMenuIconSet21Kinds[2] = {0xd, 6};
+static u8 gMenuIconSet21Kinds[2] = {MENU_ICON_KIND_BYE, MENU_ICON_KIND_RETURN};
 MenuMgr *gMenuMgr;
 static MapIconPosition gMapIconPositions[21] = {
     {0x28, 0x7b}, {0x2c, 0x67}, {0x15, 0x5c}, {0x3d, 0x7f}, {0x5e, 0x5c}, {0x8c, 0x5c}, {0xac, 0x64},
@@ -522,7 +535,7 @@ static u16 data_020e8548[2] = {0x20, 0};
 static MenuFileButtonPosition gFilePage14ButtonPositions[12] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19}, {0x60, 0x34},
                                                                 {0x60, 0x4f}, {0x60, 0x6a}, {0x60, 0x85}, {0xb0, 0x19},
                                                                 {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}, {0xb0, 0x85}};
-static u8 gMenuIconSet25Kinds[2] = {0x1b, 6};
+static u8 gMenuIconSet25Kinds[2] = {MENU_ICON_KIND_CAPTURECOMPE, MENU_ICON_KIND_RETURN};
 static u32 gLineTypeTextIds[19] = {0xd40056, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049, 0xd4004a,
                                    0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f, 0xd40050, 0xd40051,
                                    0xd40052, 0xd40053, 0xd40054, 0xd40055, 0xd40055};
@@ -542,7 +555,9 @@ static u32 gListFilterTextIds[9] = {0xd40039, 0xd4003a, 0xd4003b, 0xd4003c, 0xd4
                                     0xd4003e, 0xd4003f, 0xd40040, 0xd40041};
 static u8 gMenuIconSet15Positions[4] = {0x38, 0x5c, 0xc8, 0x5c};
 static u32 gFilePage9ButtonTextIds[4] = {0xd4002f, 0xd40062, 0xd40063, 0xd40064};
-static u8 gMenuIconSet7Kinds[8] = {4, 1, 9, 0x14, 8, 2, 5, 6};
+static u8 gMenuIconSet7Kinds[8] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,  MENU_ICON_KIND_PRIZE,
+                                   MENU_ICON_KIND_POKE,   MENU_ICON_KIND_JITEN, MENU_ICON_KIND_PROFILE,
+                                   MENU_ICON_KIND_SAVE,   MENU_ICON_KIND_RETURN};
 static u32 gFilePage6ButtonTextIds[9] = {0xd4002f, 0xd40043, 0xd40049, 0xd40047, 0xd4004a,
                                          0xd40048, 0xd40054, 0xd4004b, 0xd40051};
 static MenuFileButtonPosition gFilePage1ButtonPositions[5] = {
@@ -554,7 +569,7 @@ static MenuFileButtonPosition gFilePage2ButtonPositions[5] = {
 static u32 gTypeNameTextIds[17] = {0xd40044, 0xd40045, 0xd40046, 0xd40047, 0xd40048, 0xd40049,
                                    0xd4004a, 0xd4004b, 0xd4004c, 0xd4004d, 0xd4004e, 0xd4004f,
                                    0xd40050, 0xd40051, 0xd40052, 0xd40053, 0xd40054};
-static u8 gMenuIconSet19Kinds[1] = {0x12};
+static u8 gMenuIconSet19Kinds[1] = {MENU_ICON_KIND_ESCAPE};
 static MenuFileButtonPosition gFilePage6ButtonPositions[9] = {{8, 0x85},    {8, 0x19},    {0x60, 0x19},
                                                               {0x60, 0x34}, {0x60, 0x4f}, {0x60, 0x6a},
                                                               {0xb0, 0x19}, {0xb0, 0x34}, {0xb0, 0x4f}};
@@ -569,7 +584,9 @@ static MenuFileButtonPosition gFilePage3ButtonPositions[11] = {{8, 0x85},    {8,
                                                                {0xb0, 0x34}, {0xb0, 0x4f}, {0xb0, 0x6a}};
 static u32 gFilePage12ButtonTextIds[4] = {0xd4002f, 0xd40030, 0xd40033, 0xd40038};
 static MenuFileButtonPosition gFilePage4ButtonPositions[4] = {{8, 0x85}, {8, 0x19}, {0x60, 0x19}, {0x60, 0x34}};
-static u8 gMenuIconSet3Kinds[7] = {4, 1, 0x14, 8, 2, 5, 6};
+static u8 gMenuIconSet3Kinds[7] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,    MENU_ICON_KIND_POKE,
+                                   MENU_ICON_KIND_JITEN,  MENU_ICON_KIND_PROFILE, MENU_ICON_KIND_SAVE,
+                                   MENU_ICON_KIND_RETURN};
 static u8 gMapStatIconIndices[29] = {0,    4,    0xf,  6, 6,    6,   0,    0xd, 0x13, 7,   1,   2, 3, 9, 0xc,
                                      0x12, 0x11, 0x11, 5, 0x10, 0xa, 0x14, 0xb, 0xb,  0xe, 0xd, 8, 0, 0};
 static u32 gFilePage16ButtonTextIds[4] = {0xd4002f, 0xd4005f, 0xd40060, 0xd40061};
@@ -594,8 +611,8 @@ static MenuFilePageLayout gFilePageLayouts[17] = {
     {15, 3, {0, 0, 0}, gFilePage15ButtonPositions, gFilePage8ButtonTextIds},
     {16, 3, {0, 0, 0}, gFilePage15ButtonPositions, gFilePage16ButtonTextIds},
 };
-static u8 gMenuIconSet9Kinds[1] = {6};
-static u8 gMenuIconSet29Kinds[1] = {0x20};
+static u8 gMenuIconSet9Kinds[1] = {MENU_ICON_KIND_RETURN};
+static u8 gMenuIconSet29Kinds[1] = {MENU_ICON_KIND_YAMERU};
 static MenuIconSet gMenuIconSetTable[33] = {
     {0, 0, 0, 1},
     {gMenuIconSet1Positions, gMenuIconSet1Kinds, 6, 1},
@@ -1280,8 +1297,8 @@ void OpenOtherTownMenuIcons(MenuIconGroup *group, s32 townStatIndex) {
             {
                 slot = FindFreeMenuIcon(group);
                 if (slot != ~zero) {
-                    if (iconSet->mKinds[iconIndex] == 32) {
-                        kind = 32;
+                    if (iconSet->mKinds[iconIndex] == MENU_ICON_KIND_YAMERU) {
+                        kind = MENU_ICON_KIND_YAMERU;
                     } else {
                         kind = townKinds[iconIndex];
                     }
@@ -2712,13 +2729,13 @@ s32 MenuMiniMapFirst::UpdateMenu() {
     if (mCloseRequested == 0) {
         r = GetMiniMapFirstIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         switch (r) {
-            case 14:
+            case MENU_ICON_KIND_YES:
                 mChoice = 0;
                 mMenuFgm.Play(SE_TAP_A);
                 CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2,
                                10, 5);
                 break;
-            case 15:
+            case MENU_ICON_KIND_NO:
                 mChoice = 1;
                 mMenuFgm.Play(SE_TAPCANCEL);
                 CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2,
@@ -2726,7 +2743,7 @@ s32 MenuMiniMapFirst::UpdateMenu() {
                 break;
         }
     }
-    return 1;
+    return MENU_ID_MINI_MAP_FIRST;
 }
 
 void MenuMiniMapFirst::StartMenuClose() {
@@ -2758,10 +2775,10 @@ s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y) {
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mOpenTimer == 0) {
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                    return 14;
+                    return MENU_ICON_KIND_YES;
                 }
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                    return 15;
+                    return MENU_ICON_KIND_NO;
                 }
             }
         }
@@ -2909,13 +2926,13 @@ s32 MenuMiniMapBase::UpdateMenu() {
             case MENU_MINI_MAP_STATE_INPUT:
                 menuPick = GetMiniMapIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (menuPick) {
-                    case 14:
+                    case MENU_ICON_KIND_YES:
                         mChoice = 0;
                         mMenuFgm.Play(SE_TAP_A);
                         CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
-                    case 15:
+                    case MENU_ICON_KIND_NO:
                         mChoice = 1;
                         mMenuFgm.Play(SE_TAPCANCEL);
                         CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -2939,7 +2956,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
                 if (IsMenuChoiceOpen() != FALSE) {
                     menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                     if (menuPick != -1) {
-                        if (menuPick == 32) {
+                        if (menuPick == MENU_ICON_KIND_YAMERU) {
                             mChoice = 1;
                             mMenuFgm.Play(SE_CLOSE_A);
                             CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -2948,16 +2965,16 @@ s32 MenuMiniMapBase::UpdateMenu() {
                             mState = MENU_MINI_MAP_STATE_PICKED;
                         } else {
                             switch (menuPick) {
-                                case 28:
+                                case MENU_ICON_KIND_RINGTOWN:
                                     mPendingChoice = 2;
                                     break;
-                                case 29:
+                                case MENU_ICON_KIND_FOLCITY:
                                     mPendingChoice = 3;
                                     break;
-                                case 30:
+                                case MENU_ICON_KIND_SAMALAND:
                                     mPendingChoice = 4;
                                     break;
-                                case 31:
+                                case MENU_ICON_KIND_WINTOWN:
                                     mPendingChoice = 5;
                                     break;
                             }
@@ -2992,7 +3009,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
                 break;
         }
     }
-    return 2;
+    return MENU_ID_MINI_MAP;
 }
 
 void MenuMiniMapBase::StartMenuClose() {
@@ -3213,7 +3230,7 @@ s32 MenuMiniMapBase::GetMenuPick(s32 x, s32 y) {
     }
     if (gMenuKeysEnabled == 1 && mMenuIcons.mOpenTimer == 0) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-            return 32;
+            return MENU_ICON_KIND_YAMERU;
         }
     }
     return -1;
@@ -3230,10 +3247,10 @@ s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1 && menu->mMenuIcons.mOpenTimer == 0) {
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                return 14;
+                return MENU_ICON_KIND_YES;
             }
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                return 15;
+                return MENU_ICON_KIND_NO;
             }
         }
     }
@@ -4020,10 +4037,10 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
 }
 
 void OpenPlayerTitleIcon(MenuPlayerSub *menu, s32 x, s32 y, u16 frames) {
-    if (menu->GetMenuId() == 3 || menu->GetMenuId() == 4) {
-        LoadMenuTitleIcon(&menu->mTitleIcon, gMenuIconDataTable[25].mFileName);
+    if (menu->GetMenuId() == MENU_ID_PLAYER || menu->GetMenuId() == MENU_ID_PLAYER_NO_MENU) {
+        LoadMenuTitleIcon(&menu->mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_RANGERMARK].mFileName);
     } else {
-        LoadMenuTitleIcon(&menu->mTitleIcon, gMenuIconDataTable[4].mFileName);
+        LoadMenuTitleIcon(&menu->mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_CONFIG].mFileName);
     }
     SetObjPosition(&menu->mTitleIcon.mObj, x, y);
     SetMenuTitleIconTarget(&menu->mTitleIcon, 25, 19);
@@ -4243,28 +4260,28 @@ s32 MenuPlayer::UpdateMenu() {
                 break;
             case MENU_PLAYER_STATE_INPUT:
                 if (mParams.mCloseRequested != 0) {
-                    mPickedIcon = 6;
+                    mPickedIcon = MENU_ICON_KIND_RETURN;
                     mParams.mCloseRequested = 0;
                 } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                     mPickedIcon = GetTouchedMenuIcon(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0 ||
                            (GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
-                    mPickedIcon = 6;
+                    mPickedIcon = MENU_ICON_KIND_RETURN;
                 }
                 if (mPickedIcon != 0) {
                     FindMenuIcon(&mMenuIcons, mPickedIcon);
                     switch (mPickedIcon) {
-                        case 5:
+                        case MENU_ICON_KIND_SAVE:
                             mMenuFgm.Play(SE_OPEN_B);
                             CloseMenuIcons(&mMenuIcons, mPickedIcon, MENU_ICON_STATE_RETURN_RELEASE,
                                            MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                             mState = MENU_PLAYER_STATE_CLOSE;
                             break;
-                        case 2:
-                        case 4:
-                        case 8:
-                        case 9:
-                        case 20:
+                        case MENU_ICON_KIND_PROFILE:
+                        case MENU_ICON_KIND_CONFIG:
+                        case MENU_ICON_KIND_JITEN:
+                        case MENU_ICON_KIND_PRIZE:
+                        case MENU_ICON_KIND_POKE:
                             mMenuFgm.Play(SE_OPEN_B);
                             ClosePlayerTitleIcon(this);
                             mParams.mTitleIconX = 24;
@@ -4273,8 +4290,8 @@ s32 MenuPlayer::UpdateMenu() {
                                            MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                             mState = MENU_PLAYER_STATE_PRESS;
                             break;
-                        case 1:
-                        case 7:
+                        case MENU_ICON_KIND_MEMO:
+                        case MENU_ICON_KIND_MISSION:
                             mMenuFgm.Play(SE_OPEN_B);
                             ClosePlayerTitleIcon(this);
                             mParams.mTitleIconX = 24;
@@ -4283,7 +4300,7 @@ s32 MenuPlayer::UpdateMenu() {
                                            MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                             mState = MENU_PLAYER_STATE_PRESS;
                             break;
-                        case 6:
+                        case MENU_ICON_KIND_RETURN:
                             if (gModeMgr->StopMenuTint(0) != 0) {
                                 mMenuFgm.Play(SE_CLOSE_A);
                                 FadeOutMenuScreens(this, 0, 1, 10, 0);
@@ -4300,17 +4317,17 @@ s32 MenuPlayer::UpdateMenu() {
                 // Once the press is over, fades out the screen or screens that go with the picked menu.
                 if (IsAnyMenuIconPressing(&mMenuIcons) == 0) {
                     switch (mPickedIcon) {
-                        case 1:
-                        case 7:
+                        case MENU_ICON_KIND_MEMO:
+                        case MENU_ICON_KIND_MISSION:
                             FadeOutMenuScreens(this, 0, 1, 10, 0);
                             break;
-                        case 20:
-                        case 2:
-                        case 8:
+                        case MENU_ICON_KIND_POKE:
+                        case MENU_ICON_KIND_PROFILE:
+                        case MENU_ICON_KIND_JITEN:
                             FadeOutMenuScreens(this, 1, 1, 10, 0);
                             break;
-                        case 4:
-                        case 9:
+                        case MENU_ICON_KIND_CONFIG:
+                        case MENU_ICON_KIND_PRIZE:
                             FadeOutMenuScreens(this, 1, 0, 10, 0);
                             break;
                     }
@@ -4320,23 +4337,23 @@ s32 MenuPlayer::UpdateMenu() {
             case MENU_PLAYER_STATE_CLOSE:
                 if (IsMenuCloseDone() != 0) {
                     switch (mPickedIcon) {
-                        case 1:
-                            return 5;
-                        case 2:
-                            return 10;
-                        case 20:
-                            return 13;
-                        case 4:
-                            return 21;
-                        case 8:
-                            return 29;
-                        case 7:
-                            return 7;
-                        case 9:
-                            return 27;
-                        case 6:
-                            return 2;
-                        case 5:
+                        case MENU_ICON_KIND_MEMO:
+                            return MENU_ID_NOTE;
+                        case MENU_ICON_KIND_PROFILE:
+                            return MENU_ID_FILE;
+                        case MENU_ICON_KIND_POKE:
+                            return MENU_ID_POKEMON_FROM_PLAYER;
+                        case MENU_ICON_KIND_CONFIG:
+                            return MENU_ID_SET_UP;
+                        case MENU_ICON_KIND_JITEN:
+                            return MENU_ID_DICTIONARY;
+                        case MENU_ICON_KIND_MISSION:
+                            return MENU_ID_MISSION;
+                        case MENU_ICON_KIND_PRIZE:
+                            return MENU_ID_CLEAR_CHECKER;
+                        case MENU_ICON_KIND_RETURN:
+                            return MENU_ID_MINI_MAP;
+                        case MENU_ICON_KIND_SAVE:
                             mState = MENU_PLAYER_STATE_SAVE_MESSAGE;
                             mMessageWindow = ShowMessageWithArgs(6, 0x12e002c, 0, 0, 0, 0);
                             break;
@@ -4357,20 +4374,20 @@ s32 MenuPlayer::UpdateMenu() {
                         if (mMenuIcons.mOpenTimer == 0) {
                             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                                 mParams.mCloseRequested = 1;
-                                menuPick = 15;
+                                menuPick = MENU_ICON_KIND_NO;
                             }
                         }
                     }
                 }
                 switch (menuPick) {
-                    case 14:
+                    case MENU_ICON_KIND_YES:
                         mMenuFgm.Play(SE_TAP_A);
                         CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         mState = MENU_PLAYER_STATE_SAVE_ACCEPT;
                         CloseMessageWindow(6);
                         break;
-                    case 15:
+                    case MENU_ICON_KIND_NO:
                         mMenuFgm.Play(SE_TAPCANCEL);
                         CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -4411,7 +4428,7 @@ s32 MenuPlayer::UpdateMenu() {
                 break;
         }
     }
-    return 3;
+    return MENU_ID_PLAYER;
 }
 
 void MenuPlayer::StartMenuClose() {
@@ -4435,7 +4452,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
     GameData *gameData;
     u8 enabledKind = 0;
     if (menu->mParams.mPokeIconOnly != 0) {
-        enabledKind = 20;
+        enabledKind = MENU_ICON_KIND_POKE;
     }
     if (GetVariable(gMissionState, 0x10006a) != 2) {
         if (gModeMgr->IsMenuSaveEnabled() == 0) {
@@ -4493,10 +4510,10 @@ u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y) {
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mOpenTimer == 0) {
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                    return 14;
+                    return MENU_ICON_KIND_YES;
                 }
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                    return 15;
+                    return MENU_ICON_KIND_NO;
                 }
             }
         }
@@ -4542,7 +4559,7 @@ s32 MenuPlayerNoMenu::UpdateMenu() {
     } else {
         UpdatePlayerSub(this);
     }
-    return 4;
+    return MENU_ID_PLAYER_NO_MENU;
 }
 
 void MenuPlayerNoMenu::StartMenuClose() {
@@ -4739,7 +4756,7 @@ MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[1].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_MEMO].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -4776,15 +4793,15 @@ s32 MenuNote::UpdateMenu() {
                 mPickedIcon = GetTouchedMenuIcon(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                 mParams.mCloseRequested = 1;
-                mPickedIcon = 6;
+                mPickedIcon = MENU_ICON_KIND_RETURN;
             } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                mPickedIcon = 6;
+                mPickedIcon = MENU_ICON_KIND_RETURN;
             }
             if (mPickedIcon != 0) {
                 indexOrY = FindMenuIcon(&mMenuIcons, mPickedIcon);
                 mState = MENU_NOTE_STATE_CLOSE;
                 switch (mPickedIcon) {
-                    case 8:
+                    case MENU_ICON_KIND_JITEN:
                         mMenuFgm.Play(SE_OPEN_B);
                         FadeOutMenuScreens(this, 1, 1, 10, 0);
                         iconSlot = &mMenuIcons.mIcons[indexOrY];
@@ -4804,9 +4821,9 @@ s32 MenuNote::UpdateMenu() {
                         CloseMenuIcons(&mMenuIcons, mPickedIcon, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
-                    case 7:
+                    case MENU_ICON_KIND_MISSION:
                         FadeOutMenuScreens(this, 0, 1, 10, 0);
-                    case 9:
+                    case MENU_ICON_KIND_PRIZE:
                         mMenuFgm.Play(SE_OPEN_B);
                         iconSlot = &mMenuIcons.mIcons[indexOrY];
                         if (*iconSlot != 0) {
@@ -4827,7 +4844,7 @@ s32 MenuNote::UpdateMenu() {
                         mTitleIcon.mMoveTimer = 8;
                         mTitleIcon.mDelayTimer = 0;
                         break;
-                    case 6:
+                    case MENU_ICON_KIND_RETURN:
                         mMenuFgm.Play(SE_CLOSE_A);
                         FadeOutMenuScreens(this, 0, 1, 10, 0);
                         mParams.mTitleIconX = 24;
@@ -4841,18 +4858,18 @@ s32 MenuNote::UpdateMenu() {
         case MENU_NOTE_STATE_CLOSE:
             if (IsMenuCloseDone() != 0) {
                 switch (mPickedIcon) {
-                    case 7:
-                    case 8:
-                        return 7;
-                    case 9:
-                        return 27;
-                    case 6:
-                        return 3;
+                    case MENU_ICON_KIND_MISSION:
+                    case MENU_ICON_KIND_JITEN:
+                        return MENU_ID_MISSION;
+                    case MENU_ICON_KIND_PRIZE:
+                        return MENU_ID_CLEAR_CHECKER;
+                    case MENU_ICON_KIND_RETURN:
+                        return MENU_ID_PLAYER;
                 }
             }
             break;
     }
-    return 5;
+    return MENU_ID_NOTE;
 }
 
 void MenuNote::StartMenuClose() {
@@ -4871,7 +4888,7 @@ BOOL MenuNote::IsMenuCloseDone() {
 }
 
 MenuNoteTap::MenuNoteTap(const MenuParams &params) : MenuNoteBase(params), mUnk_24e4(0), mUnk_24e8(0) {
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[1].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_MEMO].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -4887,7 +4904,7 @@ MenuNoteTap::~MenuNoteTap() {
 
 s32 MenuNoteTap::UpdateMenu() {
     UpdateMenuTitleIcon(&mTitleIcon);
-    return 6;
+    return MENU_ID_NOTE_TAP;
 }
 
 void MenuNoteTap::StartMenuClose() {
@@ -5221,10 +5238,10 @@ s32 MenuMissionQuestBase::GetMissionBaseIconInput(u16 x, u16 y) {
         if (gMenuKeysEnabled == 1) {
             if (mMenuIcons.mOpenTimer == 0) {
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                    return 14;
+                    return MENU_ICON_KIND_YES;
                 }
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                    return 15;
+                    return MENU_ICON_KIND_NO;
                 }
             }
         }
@@ -5269,7 +5286,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
         SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     }
     SetSubVisiblePlanes(22);
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_MISSION].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     SetMenuTitleIconTarget(&mTitleIcon, 22, 21);
@@ -5305,7 +5322,7 @@ s32 MenuMission::UpdateScreen() {
                 OpenMenuIcons(&mMenuIcons, 10, mParams.mIconOriginX, mParams.mIconOriginY, 0, 0);
                 // The restart button is switched off and hidden when there is no mission or no restart script.
                 if (mMissionId == 0x1000 || gMissionState->mRestartScriptId <= 0) {
-                    iconSlot = &mMenuIcons.mIcons[FindMenuIcon(&mMenuIcons, 33)];
+                    iconSlot = &mMenuIcons.mIcons[FindMenuIcon(&mMenuIcons, MENU_ICON_KIND_RETIRE)];
                     if (*iconSlot != 0) {
                         SetMenuIconEnabled(*iconSlot, 0);
                     }
@@ -5325,13 +5342,13 @@ s32 MenuMission::UpdateScreen() {
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                 menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
-                menuPick = 6;
+                menuPick = MENU_ICON_KIND_RETURN;
                 mParams.mCloseRequested = 1;
             } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                menuPick = 6;
+                menuPick = MENU_ICON_KIND_RETURN;
             }
             switch (menuPick) {
-                case 6:
+                case MENU_ICON_KIND_RETURN:
                     mState = MENU_MISSION_STATE_CLOSE;
                     FadeOutMenuScreens(this, 0, 1, 10, 0);
                     mParams.mTitleIconX = 24;
@@ -5340,7 +5357,7 @@ s32 MenuMission::UpdateScreen() {
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mMenuFgm.Play(SE_CLOSE_B);
                     break;
-                case 33:
+                case MENU_ICON_KIND_RETIRE:
                     mState = MENU_MISSION_STATE_RESTART_PRESS;
                     CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -5363,7 +5380,7 @@ s32 MenuMission::UpdateScreen() {
         case MENU_MISSION_STATE_RESTART_ASK:
             menuPick = GetMissionBaseIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (menuPick) {
-                case 14:
+                case MENU_ICON_KIND_YES:
                     mState = MENU_MISSION_STATE_RESTART;
                     mMenuFgm.Play(SE_TAP_A);
                     CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -5371,7 +5388,7 @@ s32 MenuMission::UpdateScreen() {
                     gModeMgr->SetRestartScript(0);
                     CloseMessageWindow(6);
                     break;
-                case 15:
+                case MENU_ICON_KIND_NO:
                     mState = MENU_MISSION_STATE_OPEN;
                     mMenuFgm.Play(SE_TAPCANCEL);
                     CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -5388,11 +5405,11 @@ s32 MenuMission::UpdateScreen() {
             break;
         case MENU_MISSION_STATE_CLOSE:
             if (IsMenuCloseDone() != 0) {
-                return 3;
+                return MENU_ID_PLAYER;
             }
             break;
     }
-    return 7;
+    return MENU_ID_MISSION;
 }
 
 void MenuMission::SetMissionId(s32 scrollDirection) {
@@ -5437,7 +5454,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     SetSubVisiblePlanes(22);
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[26].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_RANGERTEST].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -5456,13 +5473,13 @@ s32 MenuRangerTest::UpdateScreen() {
             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                 menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (menuPick) {
-                    case 14:
+                    case MENU_ICON_KIND_YES:
                         mChoice = 0;
                         mMenuFgm.Play(SE_TAP_A);
                         CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
-                    case 15:
+                    case MENU_ICON_KIND_NO:
                         mChoice = 1;
                         mMenuFgm.Play(SE_TAPCANCEL);
                         CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -5472,7 +5489,7 @@ s32 MenuRangerTest::UpdateScreen() {
             }
         }
     }
-    return 22;
+    return MENU_ID_RANGER_TEST;
 }
 
 void MenuRangerTest::SetMissionId(s32 scrollDirection) {
@@ -5556,7 +5573,7 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     SetSubVisiblePlanes(22);
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[27].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_CAPTURECOMPE].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -5621,13 +5638,13 @@ s32 MenuCaptureCompe::UpdateScreen() {
         if (IsSubScreenFadeDone() != FALSE) {
             menuPick = GetMissionBaseIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (menuPick) {
-                case 14:
+                case MENU_ICON_KIND_YES:
                     mChoice = 0;
                     mMenuFgm.Play(SE_TAP_A);
                     CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     break;
-                case 15:
+                case MENU_ICON_KIND_NO:
                     mChoice = 1;
                     mMenuFgm.Play(SE_TAPCANCEL);
                     CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -5636,7 +5653,7 @@ s32 MenuCaptureCompe::UpdateScreen() {
             }
         }
     }
-    return 23;
+    return MENU_ID_CAPTURE_COMPE;
 }
 
 void MenuCaptureCompe::SetMissionId(s32 scrollDirection) {
@@ -5668,13 +5685,13 @@ s32 MenuRankingBase::UpdateMenu() {
         if (IsSubScreenFadeDone() != FALSE) {
             r = GetRankingIconInput(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (r) {
-                case 14:
+                case MENU_ICON_KIND_YES:
                     mChoice = 0;
                     mMenuFgm.Play(SE_TAP_A);
                     CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE,
                                    2, 10, 5);
                     break;
-                case 15:
+                case MENU_ICON_KIND_NO:
                     mChoice = 1;
                     mMenuFgm.Play(SE_TAPCANCEL);
                     CloseMenuIcons(&mMenuIcons, (u8) r, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE,
@@ -5722,10 +5739,10 @@ s32 MenuRankingBase::GetRankingIconInput(u16 x, u16 y) {
         if (gMenuKeysEnabled == 1) {
             if (mMenuIcons.mOpenTimer == 0) {
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                    return 14;
+                    return MENU_ICON_KIND_YES;
                 }
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                    return 15;
+                    return MENU_ICON_KIND_NO;
                 }
             }
         }
@@ -5760,7 +5777,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const MenuParams &params) : MenuRan
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     SetSubVisiblePlanes(22);
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_MISSION].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -5801,7 +5818,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const MenuParams &params) : Men
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     SetSubVisiblePlanes(22);
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_MISSION].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -5818,7 +5835,7 @@ void MenuCaptureCompeRanking::NopRankingFirstUpdate() {}
 MenuSetUpBase::MenuSetUpBase(const MenuParams &params)
     : MenuPlayerSub(params), mSampleBgFile(0), mBgFile(0), mSampleBg(0), mCreateBg(0), mBgDesc(0), mButtonFile(0),
       mSampleBgIndex(1), mBgIndex(2), mObjFlags(0), mState(MENU_SET_UP_STATE_INIT),
-      mInputStep(MENU_SET_UP_INPUT_STEP_CHOOSE), mReturnMenuId(3) {}
+      mInputStep(MENU_SET_UP_INPUT_STEP_CHOOSE), mReturnMenuId(MENU_ID_PLAYER) {}
 
 MenuSetUpBase::~MenuSetUpBase() {
     s32 i;
@@ -5916,11 +5933,11 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
             }
             break;
     }
-    return 21;
+    return MENU_ID_SET_UP;
 }
 
 void MenuSetUpBase::StartMenuClose() {
-    if (mReturnMenuId == 3) {
+    if (mReturnMenuId == MENU_ID_PLAYER) {
         FadeOutMenuScreens(this, 1, 0, 10, 0);
         ClosePlayerTitleIcon(this);
     } else {
@@ -6151,7 +6168,7 @@ s32 MenuSetUpBase::GetMenuPick(s32 x, s32 y) {
 
 MenuSetUp::MenuSetUp(const MenuParams &params) : MenuSetUpBase(params) {
     SetBgHandleBg(*this, 2);
-    mReturnMenuId = 3;
+    mReturnMenuId = MENU_ID_PLAYER;
     mSampleBgIndex = 1;
     mBgIndex = 2;
     mObjFlags = 0;
@@ -6212,7 +6229,7 @@ s32 MenuSetUp::UpdateScreen() {
         case MENU_SET_UP_STATE_INPUT:
             return UpdateSetUpButtons();
     }
-    return 21;
+    return MENU_ID_SET_UP;
 }
 
 void MenuSetUp::LoadSetUpBgs() {
@@ -6244,7 +6261,7 @@ MenuSetUpSub::MenuSetUpSub(const MenuParams &params) : MenuSetUpBase(params) {
     mSampleBgIndex = 5;
     mBgIndex = 7;
     mObjFlags = 32;
-    mReturnMenuId = 30;
+    mReturnMenuId = MENU_ID_FILE_SELECT;
     LoadSetUpSubBgs();
 }
 
@@ -6258,7 +6275,7 @@ s32 MenuSetUpSub::UpdateScreen() {
         case MENU_SET_UP_STATE_INPUT:
             return UpdateSetUpButtons();
     }
-    return 21;
+    return MENU_ID_SET_UP;
 }
 
 void MenuSetUpSub::LoadSetUpSubBgs() {
@@ -6480,18 +6497,18 @@ MenuPokemon::MenuPokemon(const MenuParams &params, s32 menuId, s32 returnMenuId)
     }
     LoadZukanList(&mZukanList, 10);
     LoadBgs();
-    if (mMenuId != 16) {
+    if (mMenuId != MENU_ID_POKEMON_FROM_CAPTURE) {
         LoadPartyCountObjs(this);
     }
     SetupWazaIcons();
     ShowPicture();
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_POKE2].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
     SetObjParked(&mTitleIcon.mObj, FALSE);
-    if (mMenuId == 13) {
+    if (mMenuId == MENU_ID_POKEMON_FROM_PLAYER) {
         gModeMgr->RequestRemoveMember(0, 0);
     }
-    if (mMenuId == 16) {
+    if (mMenuId == MENU_ID_POKEMON_FROM_CAPTURE) {
         OpenMenuIconSet(12);
     }
     OpenLineScrollSplit(gLineScrollMgr, 16);
@@ -6536,7 +6553,7 @@ void MenuPokemon::OpenMenuIconSet(s32 setIndex) {
     s32 iconIndex;
     switch (setIndex) {
         case 12:
-            iconIndex = FindMenuIcon(&mMenuIcons, 24);
+            iconIndex = FindMenuIcon(&mMenuIcons, MENU_ICON_KIND_MODORU2);
             if (iconIndex == -1) {
                 OpenMenuIcons(&mMenuIcons, 12, 0x116, -24, 0, 0);
             } else {
@@ -6549,7 +6566,7 @@ void MenuPokemon::OpenMenuIconSet(s32 setIndex) {
             mChoice = -1;
             break;
         case 13:
-            iconIndex = FindMenuIcon(&mActionIcons, 13);
+            iconIndex = FindMenuIcon(&mActionIcons, MENU_ICON_KIND_BYE);
             if (iconIndex == -1) {
                 OpenMenuIcons(&mActionIcons, 13, 128, 96, 0, 0);
             } else {
@@ -6558,7 +6575,7 @@ void MenuPokemon::OpenMenuIconSet(s32 setIndex) {
             mChoice = -1;
             break;
         case 18:
-            iconIndex = FindMenuIcon(&mActionIcons, 34);
+            iconIndex = FindMenuIcon(&mActionIcons, MENU_ICON_KIND_TUKAU);
             if (iconIndex == -1) {
                 OpenMenuIcons(&mActionIcons, 18, 128, 96, 0, 0);
             } else {
@@ -6654,13 +6671,13 @@ s32 MenuPokemon::UpdateScreen() {
             if (IsAnyMenuIconUsed(&mYesNoIcons)) {
                 iconKind = GetPokemonIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (iconKind) {
-                    case 14:
+                    case MENU_ICON_KIND_YES:
                         mChoice = 0;
                         mMenuFgm.Play(SE_TAP_A);
                         CloseMenuIcons(&mYesNoIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
-                    case 15:
+                    case MENU_ICON_KIND_NO:
                         mChoice = 1;
                         mMenuFgm.Play(SE_TAPCANCEL);
                         CloseMenuIcons(&mYesNoIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
@@ -6673,17 +6690,17 @@ s32 MenuPokemon::UpdateScreen() {
                         iconKind =
                             GetTouchedMenuIcon(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                     } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_START) {
-                        iconKind = 24;
+                        iconKind = MENU_ICON_KIND_MODORU2;
                         mParams.mCloseRequested = 1;
                     } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
-                        iconKind = 24;
+                        iconKind = MENU_ICON_KIND_MODORU2;
                     }
-                    if (iconKind != -1 && iconKind == 24) {
+                    if (iconKind != -1 && iconKind == MENU_ICON_KIND_MODORU2) {
                         mChoice = 8;
                         mMenuFgm.Play(SE_CLOSE_B);
                         CloseMenuIcons(&mMenuIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
-                        if (mMenuId == 16) {
+                        if (mMenuId == MENU_ID_POKEMON_FROM_CAPTURE) {
                             mState = MENU_POKEMON_STATE_CLOSE;
                             StartMenuClose();
                         }
@@ -6694,13 +6711,13 @@ s32 MenuPokemon::UpdateScreen() {
                         iconKind =
                             GetTouchedMenuIcon(&mActionIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                         switch (iconKind) {
-                            case 13:
+                            case MENU_ICON_KIND_BYE:
                                 mChoice = 6;
                                 mMenuFgm.Play(SE_ENTER_D);
                                 CloseMenuIcons(&mActionIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
                                                MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                                 break;
-                            case 34:
+                            case MENU_ICON_KIND_TUKAU:
                                 mChoice = 0;
                                 mMenuFgm.Play(SE_ENTER_D);
                                 CloseMenuIcons(&mActionIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
@@ -6715,7 +6732,7 @@ s32 MenuPokemon::UpdateScreen() {
             break;
         case MENU_POKEMON_STATE_CLOSE:
             if (IsMenuCloseDone() != 0) {
-                if (mMenuId == 16) {
+                if (mMenuId == MENU_ID_POKEMON_FROM_CAPTURE) {
                     gModeMgr->func_v80(0);
                 }
                 mParams.mTitleIconX = 24;
@@ -7163,10 +7180,10 @@ s32 GetPokemonIconInput(MenuPokemon *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1 && menu->mYesNoIcons.mOpenTimer == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
-                return 14;
+                return MENU_ICON_KIND_YES;
             }
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
-                return 15;
+                return MENU_ICON_KIND_NO;
             }
         }
     }
@@ -7191,7 +7208,7 @@ MenuPokemonTap::MenuPokemonTap(const MenuParams &params, s32 menuId) : MenuPokem
     LoadBgs();
     SetupWazaIcons();
     ShowPicture();
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_POKE2].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -7262,7 +7279,7 @@ s32 MenuPokemonTap::UpdateScreen() {
                 } else {
                     iconKind = GetPokemonTapIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                     switch (iconKind) {
-                        case 14:
+                        case MENU_ICON_KIND_YES:
                             mChoice = 0;
                             mMenuFgm.Play(SE_TAP_A);
                             CloseMenuIcons(&mMenuIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
@@ -7272,7 +7289,7 @@ s32 MenuPokemonTap::UpdateScreen() {
                             gMenuMgr->mYesChosen = 1;
                             mState = MENU_POKEMON_TAP_STATE_CHOSEN;
                             break;
-                        case 15:
+                        case MENU_ICON_KIND_NO:
                             mChoice = 1;
                             mMenuFgm.Play(SE_TAPCANCEL);
                             CloseMenuIcons(&mMenuIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
@@ -7294,7 +7311,7 @@ s32 MenuPokemonTap::UpdateScreen() {
             if (IsMenuCloseDone() != 0) {
                 mParams.mTitleIconX = 24;
                 mParams.mTitleIconY = -32;
-                return 2;
+                return MENU_ID_MINI_MAP;
             }
             break;
     }
@@ -7588,7 +7605,7 @@ void MenuPokemonTap::SetupSpeciesNo() {
     s32 i;
     s32 species;
     ChangeSelectedMember(this, 0);
-    if (mMenuId == 14) {
+    if (mMenuId == MENU_ID_POKEMON_TAP_PARTY) {
         memberCount = CountPokemonMembers(gGameData->mParties);
         for (i = 0; i < memberCount; i++) {
             if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -7614,7 +7631,7 @@ void MenuPokemonTap::SetupSpeciesNo() {
 
 void MenuPokemonTap::SetupSpecies() {
     s32 species;
-    if (mMenuId == 14) {
+    if (mMenuId == MENU_ID_POKEMON_TAP_PARTY) {
         if (CountPokemonMembers(gGameData->mParties) != 0) {
             species = gGameData->mParties[0].mMembers[mMemberIndex].mData.mRecord.mPokemon.mSpecies;
         } else {
@@ -7637,10 +7654,10 @@ s32 GetPokemonTapIconInput(MenuPokemonTap *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1 && menu->mMenuIcons.mOpenTimer == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
-                return 14;
+                return MENU_ICON_KIND_YES;
             }
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
-                return 15;
+                return MENU_ICON_KIND_NO;
             }
         }
     }
@@ -7657,7 +7674,7 @@ MenuPokemonNewEntry::MenuPokemonNewEntry(const MenuParams &params) : MenuPokemon
     LoadBgs();
     SetupWazaIcons();
     ShowPicture();
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_POKE2].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -7900,7 +7917,7 @@ MenuYakumono::MenuYakumono(const MenuParams &params) : MenuPokemonBase(params) {
     LoadBgs();
     SetupWazaIcons();
     ShowPicture();
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_POKE2].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -7925,13 +7942,13 @@ s32 MenuYakumono::UpdateScreen() {
     if (IsAnyMenuIconUsed(&mMenuIcons)) {
         iconKind = GetPokemonBaseIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         switch (iconKind) {
-            case 14:
+            case MENU_ICON_KIND_YES:
                 mChoice = 0;
                 mMenuFgm.Play(SE_TAP_A);
                 CloseMenuIcons(&mMenuIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
                                MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                 break;
-            case 15:
+            case MENU_ICON_KIND_NO:
                 mChoice = 1;
                 mMenuFgm.Play(SE_TAPCANCEL);
                 CloseMenuIcons(&mMenuIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
@@ -7941,7 +7958,7 @@ s32 MenuYakumono::UpdateScreen() {
     } else {
         mChoiceOpen = 0;
     }
-    return 19;
+    return MENU_ID_YAKUMONO;
 }
 
 void MenuYakumono::LoadBgs() {
@@ -8165,10 +8182,10 @@ s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mOpenTimer == 0) {
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
-                    return 14;
+                    return MENU_ICON_KIND_YES;
                 }
                 if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
-                    return 15;
+                    return MENU_ICON_KIND_NO;
                 }
             }
         }
@@ -8189,12 +8206,12 @@ MenuFile::MenuFile(const MenuParams &params)
     mRepeatKeys = 0;
     mRepeatedKeys = 0;
     mRepeatTimer = 60;
-    mListKind = 1;
+    mListKind = MENU_FILE_LIST_KIND_POKEMON;
     mListFilter = 46;
     mPageState = MENU_FILE_PAGE_STATE_SLIDE_IN;
     mNextPageState = MENU_FILE_PAGE_STATE_SLIDE_IN;
-    mPage = 0;
-    mNextPage = 1;
+    mPage = MENU_FILE_PAGE_NONE;
+    mNextPage = MENU_FILE_PAGE_POKEMON;
     mListScrollX = 0;
     mDetailScrollX = 0;
     mPickedButton = -1;
@@ -8375,12 +8392,12 @@ s32 MenuFile::UpdateMenu() {
                 if (IsMenuCloseDone() != 0) {
                     mParams.mTitleIconX = 24;
                     mParams.mTitleIconY = -32;
-                    return 3;
+                    return MENU_ID_PLAYER;
                 }
             }
             break;
     }
-    return 10;
+    return MENU_ID_FILE;
 }
 
 void MenuFile::StartMenuClose() {
@@ -8723,7 +8740,7 @@ void MenuFile::StartPageSlideIn() {
                         StartCursorObjMove(&mPageButtons[i]->mObj, layout->mButtonPositions[i].mX,
                                            layout->mButtonPositions[i].mY, (i - 1) << 2, 18);
                     } else {
-                        if (mNextPage == 2) {
+                        if (mNextPage == MENU_FILE_PAGE_POKEMON_SEARCH) {
                             SetZukanIconAnim(mPageButtons[i], 7);
                             SetTouchObjArea(&mPageButtons[i]->mObj, TOUCH_AREA_AT_OBJ, wideAreaOffset, wideAreaOffset,
                                             74, 28);
@@ -8797,28 +8814,28 @@ void MenuFile::UpdatePageInput() {
         return;
     }
     switch (mPage) {
-        case 1:
+        case MENU_FILE_PAGE_POKEMON:
             UpdateFilePage1();
             break;
-        case 2:
+        case MENU_FILE_PAGE_POKEMON_SEARCH:
             UpdateFilePage2();
             break;
-        case 3:
+        case MENU_FILE_PAGE_POKEMON_GROUPS:
             UpdateFilePage3();
             break;
-        case 4:
+        case MENU_FILE_PAGE_LINE_TYPE_SETS:
             UpdateFilePage4();
             break;
-        case 5:
+        case MENU_FILE_PAGE_LINE_TYPES_FIRST:
             UpdateFilePage5();
             break;
-        case 6:
+        case MENU_FILE_PAGE_LINE_TYPES_SECOND:
             UpdateFilePage6();
             break;
-        case 7:
+        case MENU_FILE_PAGE_POKEMON_WAZA:
             UpdateFilePage7();
             break;
-        case 8:
+        case MENU_FILE_PAGE_POKEMON_SORT:
             UpdateFilePage8();
             break;
         case 9:
@@ -8827,16 +8844,16 @@ void MenuFile::UpdatePageInput() {
         case 10:
             UpdateFilePage10();
             break;
-        case 11:
+        case MENU_FILE_PAGE_YAKUMONO:
             UpdateFilePage11();
             break;
-        case 12:
+        case MENU_FILE_PAGE_YAKUMONO_SEARCH:
             UpdateFilePage12();
             break;
-        case 13:
+        case MENU_FILE_PAGE_YAKUMONO_GROUPS:
             UpdateFilePage13();
             break;
-        case 14:
+        case MENU_FILE_PAGE_YAKUMONO_WAZA:
             UpdateFilePage14();
             break;
         case 15:
@@ -8855,7 +8872,8 @@ void MenuFile::UpdatePageInput() {
 void MenuFile::UpdateFileListInput() {
     s32 action;
     s32 row;
-    if ((mPage == 1 || mPage == 11) && (mNextPage == 1 || mNextPage == 11)) {
+    if ((mPage == MENU_FILE_PAGE_POKEMON || mPage == MENU_FILE_PAGE_YAKUMONO) &&
+        (mNextPage == MENU_FILE_PAGE_POKEMON || mNextPage == MENU_FILE_PAGE_YAKUMONO)) {
         action = -1;
         if (GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             if (mRepeatedKeys & KEY_TOUCH) {
@@ -8998,23 +9016,24 @@ void MenuFile::UpdateFileListInput() {
 void MenuFile::UpdateFilePage1() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_SLIDE_OUT, 0, 1, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_SLIDE_OUT, MENU_FILE_PAGE_NONE, 1, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 1:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 2, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_SEARCH, 2, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 8, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_SORT, 2, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_INPUT, mPage, 0, 1, 46);
+            RequestPageChange(MENU_FILE_PAGE_STATE_INPUT, mPage, 0, MENU_FILE_LIST_KIND_POKEMON, 46);
             mDetailPage = 0;
             OpenFileList(10);
             PrintFileTitle();
             break;
         case 4:
             if (mDetailSlideState == MENU_FILE_DETAIL_SLIDE_STATE_NONE) {
-                RequestPageChange(MENU_FILE_PAGE_STATE_INPUT, mPage, 0, 0, 0);
+                RequestPageChange(MENU_FILE_PAGE_STATE_INPUT, mPage, 0, MENU_FILE_LIST_KIND_NONE, 0);
                 if (mDetailPage == 0) {
                     mDetailPage = 1;
                 } else {
@@ -9031,16 +9050,18 @@ void MenuFile::UpdateFilePage1() {
 void MenuFile::UpdateFilePage2() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 3, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 3, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_GROUPS, 2, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 4, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_LINE_TYPE_SETS, 2, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 7, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_WAZA, 2, MENU_FILE_LIST_KIND_NONE, 0);
             break;
     }
 }
@@ -9049,42 +9070,52 @@ void MenuFile::UpdateFilePage2() {
 void MenuFile::UpdateFilePage3() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 2, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_SEARCH, 3, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 1);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              1);
             OpenFileList(10);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 2);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              2);
             OpenFileList(10);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 3);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              3);
             OpenFileList(10);
             break;
         case 5:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 4);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              4);
             OpenFileList(10);
             break;
         case 6:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 5);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              5);
             OpenFileList(10);
             break;
         case 7:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 6);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              6);
             OpenFileList(10);
             break;
         case 8:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 7);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              7);
             OpenFileList(10);
             break;
         case 9:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 8);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              8);
             OpenFileList(10);
             break;
         case 10:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 2, 9);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_GROUP,
+                              9);
             OpenFileList(10);
             break;
     }
@@ -9093,15 +9124,18 @@ void MenuFile::UpdateFilePage3() {
 void MenuFile::UpdateFilePage4() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 2, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_SEARCH, 3, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 1:
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 5, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_LINE_TYPES_FIRST, 2, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 6, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_LINE_TYPES_SECOND, 2,
+                              MENU_FILE_LIST_KIND_NONE, 0);
             break;
     }
 }
@@ -9109,38 +9143,47 @@ void MenuFile::UpdateFilePage4() {
 void MenuFile::UpdateFilePage5() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 4, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_LINE_TYPE_SETS, 3, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 19);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 19);
             OpenFileList(10);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 21);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 21);
             OpenFileList(10);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 20);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 20);
             OpenFileList(10);
             break;
         case 5:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 22);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 22);
             OpenFileList(10);
             break;
         case 6:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 11);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 11);
             OpenFileList(10);
             break;
         case 7:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 12);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 12);
             OpenFileList(10);
             break;
         case 8:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 24);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 24);
             OpenFileList(10);
             break;
         case 9:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 27);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 27);
             OpenFileList(10);
             break;
     }
@@ -9149,34 +9192,42 @@ void MenuFile::UpdateFilePage5() {
 void MenuFile::UpdateFilePage6() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 4, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_LINE_TYPE_SETS, 3, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 15);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 15);
             OpenFileList(10);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 13);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 13);
             OpenFileList(10);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 16);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 16);
             OpenFileList(10);
             break;
         case 5:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 14);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 14);
             OpenFileList(10);
             break;
         case 6:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 26);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 26);
             OpenFileList(10);
             break;
         case 7:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 17);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 17);
             OpenFileList(10);
             break;
         case 8:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 6, 23);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4,
+                              MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE, 23);
             OpenFileList(10);
             break;
     }
@@ -9186,42 +9237,52 @@ void MenuFile::UpdateFilePage6() {
 void MenuFile::UpdateFilePage7() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 2, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_SEARCH, 3, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 28);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              28);
             OpenFileList(10);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 29);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              29);
             OpenFileList(10);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 30);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              30);
             OpenFileList(10);
             break;
         case 5:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 31);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              31);
             OpenFileList(10);
             break;
         case 6:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 32);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              32);
             OpenFileList(10);
             break;
         case 7:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 33);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              33);
             OpenFileList(10);
             break;
         case 8:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 34);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              34);
             OpenFileList(10);
             break;
         case 9:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 37);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              37);
             OpenFileList(10);
             break;
         case 10:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 7, 44);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON_WAZA,
+                              44);
             OpenFileList(10);
             break;
     }
@@ -9230,21 +9291,21 @@ void MenuFile::UpdateFilePage7() {
 void MenuFile::UpdateFilePage8() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 3, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 1, 46);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, MENU_FILE_LIST_KIND_POKEMON, 46);
             OpenFileList(10);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 10, 48);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, 10, 48);
             OpenFileList(10);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 9, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 9, 2, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 5:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 10, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 10, 2, MENU_FILE_LIST_KIND_NONE, 0);
             break;
     }
 }
@@ -9252,16 +9313,16 @@ void MenuFile::UpdateFilePage8() {
 void MenuFile::UpdateFilePage9() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 8, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_SORT, 3, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 1:
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 8, 49);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, 8, 49);
             OpenFileList(10);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 8, 50);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, 8, 50);
             OpenFileList(10);
             break;
     }
@@ -9270,16 +9331,16 @@ void MenuFile::UpdateFilePage9() {
 void MenuFile::UpdateFilePage10() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 8, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON_SORT, 3, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 1:
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 9, 51);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, 9, 51);
             OpenFileList(10);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 1, 4, 9, 52);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_POKEMON, 4, 9, 52);
             OpenFileList(10);
             break;
     }
@@ -9288,13 +9349,14 @@ void MenuFile::UpdateFilePage10() {
 void MenuFile::UpdateFilePage11() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_SLIDE_OUT, 0, 1, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_SLIDE_OUT, MENU_FILE_PAGE_NONE, 1, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 1:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 12, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO_SEARCH, 2, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 15, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 15, 2, MENU_FILE_LIST_KIND_NONE, 0);
             break;
     }
 }
@@ -9302,15 +9364,17 @@ void MenuFile::UpdateFilePage11() {
 void MenuFile::UpdateFilePage12() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 3, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 1:
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 13, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO_GROUPS, 2, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 14, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO_WAZA, 2, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
     }
 }
@@ -9319,42 +9383,52 @@ void MenuFile::UpdateFilePage12() {
 void MenuFile::UpdateFilePage13() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 12, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO_SEARCH, 3, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 1);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 1);
             OpenFileList(12);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 2);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 2);
             OpenFileList(12);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 3);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 3);
             OpenFileList(12);
             break;
         case 5:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 4);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 4);
             OpenFileList(12);
             break;
         case 6:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 5);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 5);
             OpenFileList(12);
             break;
         case 7:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 6);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 6);
             OpenFileList(12);
             break;
         case 8:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 7);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 7);
             OpenFileList(12);
             break;
         case 9:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 8);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 8);
             OpenFileList(12);
             break;
         case 10:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 13, 9);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_GROUP, 9);
             OpenFileList(12);
             break;
     }
@@ -9363,38 +9437,47 @@ void MenuFile::UpdateFilePage13() {
 void MenuFile::UpdateFilePage14() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 12, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO_SEARCH, 3, MENU_FILE_LIST_KIND_NONE,
+                              0);
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 28);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 28);
             OpenFileList(12);
             break;
         case 3:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 29);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 29);
             OpenFileList(12);
             break;
         case 4:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 30);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 30);
             OpenFileList(12);
             break;
         case 5:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 31);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 31);
             OpenFileList(12);
             break;
         case 6:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 32);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 32);
             OpenFileList(12);
             break;
         case 7:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 33);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 33);
             OpenFileList(12);
             break;
         case 8:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 34);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 34);
             OpenFileList(12);
             break;
         case 9:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 4, 15, 37);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 4,
+                              MENU_FILE_LIST_KIND_YAKUMONO_WAZA, 37);
             OpenFileList(12);
             break;
     }
@@ -9403,19 +9486,19 @@ void MenuFile::UpdateFilePage14() {
 void MenuFile::UpdateFilePage15() {
     switch (mPickedButton) {
         case 0:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 11, 3, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, MENU_FILE_PAGE_YAKUMONO, 3, MENU_FILE_LIST_KIND_NONE, 0);
             break;
         case 1:
             break;
         case 2:
-            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 16, 2, 0, 0);
+            RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 16, 2, MENU_FILE_LIST_KIND_NONE, 0);
             break;
     }
 }
 
 void MenuFile::UpdateFilePage16() {
     if (mPickedButton == 0) {
-        RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 15, 3, 0, 0);
+        RequestPageChange(MENU_FILE_PAGE_STATE_RETURN, 15, 3, MENU_FILE_LIST_KIND_NONE, 0);
     }
 }
 
@@ -9430,7 +9513,7 @@ void MenuFile::SwapPickedPageButton() {
     s32 targetAnim;
     button = mPickedButton;
     if (button != 0) {
-        if (mPage == 1 || mPage == 11) {
+        if (mPage == MENU_FILE_PAGE_POKEMON || mPage == MENU_FILE_PAGE_YAKUMONO) {
             if ((u32) (button - 3) <= 1) {
                 mPickedButton = ~0;
             } else if (button == 1) {
@@ -9454,7 +9537,7 @@ void MenuFile::SwapPickedPageButton() {
         } else if (button == 1) {
             return;
         } else if (button == 2) {
-            if (mPage == 2) {
+            if (mPage == MENU_FILE_PAGE_POKEMON_SEARCH) {
                 SetZukanIconAnim(mPageButtons[button], 6);
                 SetTouchObjArea(&mPageButtons[mPickedButton]->mObj, TOUCH_AREA_AT_OBJ, 0, 0, 74, 28);
             } else {
@@ -9471,7 +9554,7 @@ void MenuFile::SwapPickedPageButton() {
             SetZukanIconPosition(mPageButtons[mPickedButton], (s16) targetX, (s16) targetY);
             SetObjAnim(mPageButtons[mPickedButton]->mObj.mFollowObj, targetAnim);
             SetZukanIconPosition(mPageButtons[2], (s16) x, (s16) y);
-            if (mPage == 2) {
+            if (mPage == MENU_FILE_PAGE_POKEMON_SEARCH) {
                 SetZukanIconAnim(mPageButtons[2], 6);
                 SetTouchObjArea(&mPageButtons[2]->mObj, TOUCH_AREA_AT_OBJ, 0, 0, 74, 28);
             } else {
@@ -9522,7 +9605,7 @@ void MenuFile::GatherPageButtons() {
                 if (targetX > x) {
                     x = targetX;
                 }
-            } else if (mNextPage == 1 || mNextPage == 11) {
+            } else if (mNextPage == MENU_FILE_PAGE_POKEMON || mNextPage == MENU_FILE_PAGE_YAKUMONO) {
                 mPageState = MENU_FILE_PAGE_STATE_SLIDE_SIDEWAYS;
                 mListSlideState = MENU_FILE_LIST_SLIDE_STATE_IN;
             } else {
@@ -9547,8 +9630,8 @@ void MenuFile::SetupNextPage() {
                     SetZukanIconPosition(mPageButtons[i], layout->mButtonPositions[i].mX,
                                          layout->mButtonPositions[i].mY);
                 } else {
-                    if (i == 1 && mNextPage != 1 && mNextPage != 11) {
-                        if (mPage == 2 || mNextPage == 4) {
+                    if (i == 1 && mNextPage != MENU_FILE_PAGE_POKEMON && mNextPage != MENU_FILE_PAGE_YAKUMONO) {
+                        if (mPage == MENU_FILE_PAGE_POKEMON_SEARCH || mNextPage == MENU_FILE_PAGE_LINE_TYPE_SETS) {
                             SetZukanIconAnim(mPageButtons[i], 6);
                             SetTouchObjArea(&mPageButtons[i]->mObj, TOUCH_AREA_AT_OBJ, 0, 0, 74, 28);
                         } else {
@@ -9556,12 +9639,13 @@ void MenuFile::SetupNextPage() {
                             SetTouchObjArea(&mPageButtons[i]->mObj, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
                         }
                         SetFileShadowOffset(mPageButtons[i]->mObj.mShadowObj, 0);
-                    } else if (i == 4 && (mNextPage == 1 || mNextPage == 11)) {
+                    } else if (i == 4 &&
+                               (mNextPage == MENU_FILE_PAGE_POKEMON || mNextPage == MENU_FILE_PAGE_YAKUMONO)) {
                         SetZukanIconAnim(mPageButtons[i], 0);
                         SetTouchObjArea(&mPageButtons[i]->mObj, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
                         SetFileShadowOffset(mPageButtons[i]->mObj.mShadowObj, 2);
                     } else {
-                        if (mNextPage == 2) {
+                        if (mNextPage == MENU_FILE_PAGE_POKEMON_SEARCH) {
                             SetZukanIconAnim(mPageButtons[i], 7);
                             SetTouchObjArea(&mPageButtons[i]->mObj, TOUCH_AREA_AT_OBJ, 0, 0, 74, 28);
                         } else {
@@ -9609,7 +9693,7 @@ void MenuFile::WaitNextPageSlide() {
 }
 
 void MenuFile::StartFourthButtonSlide() {
-    if (mNextPage == 1) {
+    if (mNextPage == MENU_FILE_PAGE_POKEMON) {
         SetZukanIconPosition(mPageButtons[4], 0x102, 106);
         SetZukanIconAnim(mPageButtons[4], 4);
         SetTouchObjArea(&mPageButtons[4]->mObj, TOUCH_AREA_AT_OBJ, 0, 0, 64, 28);
@@ -9646,13 +9730,15 @@ void MenuFile::StartPageButtonsReturn() {
                 StartCursorObjMove(&mPageButtons[i]->mObj, (u16) GetObjX(&mPageButtons[i]->mObj), (u16) y, 0, 18);
             } else {
                 delayTimer = 0;
-                if (mPickedButton > 0 && i == 2 && mPage != 1 && mPage != 11) {
+                if (mPickedButton > 0 && i == 2 && mPage != MENU_FILE_PAGE_POKEMON &&
+                    mPage != MENU_FILE_PAGE_YAKUMONO) {
                     delayTimer = 20;
                 }
                 if (mPickedButton == 0) {
                     StartCursorObjMove(&mPageButtons[i]->mObj, layout->mButtonPositions[1].mX,
                                        layout->mButtonPositions[1].mY, delayTimer, 18);
-                } else if (mPickedButton == 1 && (mPage == 1 || mPage == 11)) {
+                } else if (mPickedButton == 1 &&
+                           (mPage == MENU_FILE_PAGE_POKEMON || mPage == MENU_FILE_PAGE_YAKUMONO)) {
                     StartCursorObjMove(&mPageButtons[i]->mObj, layout->mButtonPositions[1].mX,
                                        layout->mButtonPositions[1].mY, delayTimer, 18);
                 } else if (i == 1) {
@@ -9679,14 +9765,14 @@ void MenuFile::WaitPageButtonsReturn() {
                 i == layout->mButtonCount - 1 && mPageButtons[1]->mObj.mDelayed == 0 &&
                 mPageButtons[1]->mObj.mMoving == 0 && mPageButtons[2]->mObj.mDelayed == 0 &&
                 mPageButtons[2]->mObj.mMoving == 0) {
-                if (mPage == 1 || mPage == 11) {
-                    if (mNextPage == 1 || mNextPage == 11) {
+                if (mPage == MENU_FILE_PAGE_POKEMON || mPage == MENU_FILE_PAGE_YAKUMONO) {
+                    if (mNextPage == MENU_FILE_PAGE_POKEMON || mNextPage == MENU_FILE_PAGE_YAKUMONO) {
                         mPageState = MENU_FILE_PAGE_STATE_SETUP_NEXT;
                     } else {
                         mPageState = MENU_FILE_PAGE_STATE_SLIDE_SIDEWAYS;
                         mListSlideState = MENU_FILE_LIST_SLIDE_STATE_OUT;
                     }
-                } else if (mNextPage == 1 || mNextPage == 11) {
+                } else if (mNextPage == MENU_FILE_PAGE_POKEMON || mNextPage == MENU_FILE_PAGE_YAKUMONO) {
                     if (mPickedButton == 1) {
                         mPageState = MENU_FILE_PAGE_STATE_SLIDE_SIDEWAYS;
                     } else {
@@ -9711,7 +9797,7 @@ void MenuFile::SlidePageButtonsSideways() {
     s16 x;
     s16 y;
     buttonCount = gFilePageLayouts[mPage].mButtonCount;
-    if (mPage == 1 || mPage == 11) {
+    if (mPage == MENU_FILE_PAGE_POKEMON || mPage == MENU_FILE_PAGE_YAKUMONO) {
         targetX = gFilePageLayouts[mNextPage].mButtonPositions[1].mX;
         for (i = 0; i < buttonCount; i++) {
             if (mPageButtons[i]->mObj.mDelayed == 0 && mPageButtons[i]->mObj.mMoving == 0) {
@@ -9877,13 +9963,13 @@ void MenuFile::AttachPageIcons(s32 page) {
     s32 i;
     s32 hiddenX;
     switch (page) {
-        case 7:
+        case MENU_FILE_PAGE_POKEMON_WAZA:
             for (i = 1; i < 10; i++) {
                 SetObjAnim(mPageIconObjs[i], gFilePageIconAnims[i]);
                 SetCursorObjFollowObj(&mPageButtons[i + 1]->mObj, mPageIconObjs[i], 24, 8);
             }
             break;
-        case 14:
+        case MENU_FILE_PAGE_YAKUMONO_WAZA:
             for (i = 1; i < 10; i++) {
                 SetObjAnim(mPageIconObjs[i], gFilePageIconAnims[i]);
                 SetCursorObjFollowObj(&mPageButtons[i + 1]->mObj, mPageIconObjs[i], 24, 8);
@@ -9904,7 +9990,8 @@ void MenuFile::RefreshFileListMarks() {
     s32 touchEnabled;
     s32 row;
     u16 entryNo;
-    if ((mPage == 1 || mPage == 11) && (mNextPage == 1 || mNextPage == 11)) {
+    if ((mPage == MENU_FILE_PAGE_POKEMON || mPage == MENU_FILE_PAGE_YAKUMONO) &&
+        (mNextPage == MENU_FILE_PAGE_POKEMON || mNextPage == MENU_FILE_PAGE_YAKUMONO)) {
         if (mScroll != 0) {
             SetCursorObjPosition(&mCursors[0]->mCursorObj, 64, 9);
             SetCursorObjParked(&mCursors[0]->mCursorObj, 0);
@@ -9974,7 +10061,7 @@ void MenuFile::PrintFileTitle() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     textBuffer = (u16 *) AllocBlock(200);
     switch (mListKind) {
-        case 1:
+        case MENU_FILE_LIST_KIND_POKEMON:
             switch (mListFilter) {
                 case 46:
                     AppendMenuMessageAt(0, textBuffer, 0xd4005f, 1);
@@ -9984,7 +10071,7 @@ void MenuFile::PrintFileTitle() {
                     break;
             }
             break;
-        case 12:
+        case MENU_FILE_LIST_KIND_YAKUMONO:
             switch (mListFilter) {
                 case 46:
                     AppendMenuMessageAt(AppendMenuMessageAt(0, textBuffer, 0xd40060, 0), textBuffer, 0xd4005f, 1);
@@ -9994,22 +10081,22 @@ void MenuFile::PrintFileTitle() {
                     break;
             }
             break;
-        case 2:
-        case 13:
+        case MENU_FILE_LIST_KIND_POKEMON_GROUP:
+        case MENU_FILE_LIST_KIND_YAKUMONO_GROUP:
             AppendMenuMessageAt(
                 AppendMenuMessageAt(AppendMenuMessageAt(0, textBuffer, 0xd40033, 0), textBuffer, 0xd40071, 0),
                 textBuffer, gListFilterTextIds[mListFilter - 1], 1);
             break;
-        case 3:
+        case MENU_FILE_LIST_KIND_POKEMON_TYPE:
             AppendMenuMessageAt(
                 AppendMenuMessageAt(AppendMenuMessageAt(0, textBuffer, 0xd40034, 0), textBuffer, 0xd40071, 0),
                 textBuffer, gTypeNameTextIds[mListFilter - 10], 1);
             break;
-        case 6:
+        case MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE:
             AppendMenuMessageAt(0, textBuffer, gLineTypeTextIds[mListFilter - 10], 1);
             break;
-        case 7:
-        case 15:
+        case MENU_FILE_LIST_KIND_POKEMON_WAZA:
+        case MENU_FILE_LIST_KIND_YAKUMONO_WAZA:
             AppendMenuMessageAt(AppendMenuMessageAt(0, textBuffer, 0xd40038, 0), textBuffer, 0xd40071, 1);
             SetObjPosition(mPageIconObjs[0], 220, 4);
             SetObjAnim(mPageIconObjs[0], mListFilter - 28);
@@ -10050,7 +10137,7 @@ void MenuFile::PrintFileTitle() {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     if ((u32) mPage <= 1) {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007b);
-    } else if (mPage == 11) {
+    } else if (mPage == MENU_FILE_PAGE_YAKUMONO) {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007c);
     } else {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007d);
@@ -10192,7 +10279,7 @@ void MenuFile::RequestPageChange(s32 nextState, s32 nextPage, s32 soundKind, s32
     mPageState = MENU_FILE_PAGE_STATE_PRESS_WAIT;
     mNextPageState = nextState;
     mNextPage = nextPage;
-    if (listKind != 0) {
+    if (listKind != MENU_FILE_LIST_KIND_NONE) {
         mListKind = listKind;
         gMenuMgr->mListKind = listKind;
     }
@@ -10237,7 +10324,7 @@ void MenuFile::BuildFileList() {
     CompressibleFile file;
     void *buffer;
     ZukanSortRow *sortRows;
-    if (mListKind == 0) {
+    if (mListKind == MENU_FILE_LIST_KIND_NONE) {
         return;
     }
     ClearDataFile(&dataFile);
@@ -10262,10 +10349,10 @@ void MenuFile::BuildFileList() {
     mListCount = 0;
     mRow = 0;
     switch (mListKind) {
-        case 1:
+        case MENU_FILE_LIST_KIND_POKEMON:
             BuildListKind1(sortRows);
             break;
-        case 2:
+        case MENU_FILE_LIST_KIND_POKEMON_GROUP:
             BuildListKind2(sortRows);
             break;
         case 8:
@@ -10274,25 +10361,25 @@ void MenuFile::BuildFileList() {
         case 9:
             BuildListKind9(sortRows);
             break;
-        case 3:
+        case MENU_FILE_LIST_KIND_POKEMON_TYPE:
             BuildListKind3();
             break;
-        case 6:
+        case MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE:
             BuildListKind6();
             break;
-        case 7:
+        case MENU_FILE_LIST_KIND_POKEMON_WAZA:
             BuildListKind7();
             break;
         case 10:
             BuildListKind10(sortRows);
             break;
-        case 12:
+        case MENU_FILE_LIST_KIND_YAKUMONO:
             BuildListKind12();
             break;
-        case 13:
+        case MENU_FILE_LIST_KIND_YAKUMONO_GROUP:
             BuildListKind13(sortRows);
             break;
-        case 15:
+        case MENU_FILE_LIST_KIND_YAKUMONO_WAZA:
             BuildListKind15();
             break;
         case 16:
@@ -11589,11 +11676,11 @@ void CaptureTimeWinObj::ShowContents() {
 
 void CaptureTimeWinObj::OpenTimeWindowForKind(s32 x, s32 y, s32 delayTimer, u32 lineType, u8 animated) {
     switch (lineType) {
-        case 0:
-        case 8:
-        case 11:
-        case 14:
-        case 15:
+        case LINE_TYPE_NORMAL:
+        case LINE_TYPE_HAGANE:
+        case LINE_TYPE_DENKI:
+        case LINE_TYPE_ESP:
+        case LINE_TYPE_DRAGON:
         case 17:
         case 18:
             return;
@@ -11692,30 +11779,30 @@ void CaptureExpWinObj::LoadExpWindow() {
 
 void CaptureExpWinObj::OpenExpWindowForKind(s32 x, s32 y, s32 delayTimer, s32 lineType, u8 animated) {
     switch (lineType) {
-        case 0:
-        case 8:
-        case 11:
-        case 14:
-        case 15:
-        case 16:
+        case LINE_TYPE_NORMAL:
+        case LINE_TYPE_HAGANE:
+        case LINE_TYPE_DENKI:
+        case LINE_TYPE_ESP:
+        case LINE_TYPE_DRAGON:
+        case LINE_TYPE_AKU:
         case 17:
         case 18:
             return;
-        case 5:
-        case 6:
-        case 10:
+        case LINE_TYPE_MUSI:
+        case LINE_TYPE_IWA:
+        case LINE_TYPE_MIZU:
             SetObjAnim(mIconObj, 4);
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 12:
+        case LINE_TYPE_DOKU:
+        case LINE_TYPE_JIMEN:
+        case LINE_TYPE_HIKOU:
+        case LINE_TYPE_KUSA:
             SetObjAnim(mIconObj, 0);
             break;
-        case 1:
-        case 7:
-        case 9:
-        case 13:
+        case LINE_TYPE_KAKUTOU:
+        case LINE_TYPE_GHOST:
+        case LINE_TYPE_HONOO:
+        case LINE_TYPE_KOORI:
             SetObjAnim(mIconObj, 1);
             break;
     }
@@ -11890,33 +11977,33 @@ s32 MenuCapture::UpdateMenu() {
                 iconKind = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 menu->mPickedIcon = iconKind;
                 switch (menu->mPickedIcon) {
-                    case 19:
-                    case 21:
-                    case 23:
-                    case 24:
+                    case MENU_ICON_KIND_PEN:
+                    case MENU_ICON_KIND_MODORU:
+                    case MENU_ICON_KIND_PEN2:
+                    case MENU_ICON_KIND_MODORU2:
                         gModeMgr->func_v80(0);
                         CloseMenuIcons(&menu->mMenuIcons, (u8) menu->mPickedIcon, MENU_ICON_STATE_RETURN_UNSCALED,
                                        MENU_ICON_STATE_RETURN_UNSCALED, 2, 4, 4);
                         menu->mState = MENU_CAPTURE_STATE_CLOSE;
                         FadeOutMenuScreens(this, 0, 1, 8, 0);
-                        menu->mNextMenuId = 16;
+                        menu->mNextMenuId = MENU_ID_POKEMON_FROM_CAPTURE;
                         SetupLineScrollSplit(gLineScrollMgr, 16, 11, 5, 127);
                         OpenLineScrollSplit(gLineScrollMgr, 16);
                         break;
-                    case 18:
-                    case 22:
+                    case MENU_ICON_KIND_ESCAPE:
+                    case MENU_ICON_KIND_ESCAPE2:
                         menu->mState = MENU_CAPTURE_STATE_CLOSE;
                         CloseMenuIcons(&menu->mMenuIcons, (u8) menu->mPickedIcon, MENU_ICON_STATE_RETURN,
                                        MENU_ICON_STATE_RETURN, 2, 10, 5);
                         gModeMgr->RequestCaptureEnd(0);
                         break;
-                    case 20:
+                    case MENU_ICON_KIND_POKE:
                         break;
                 }
                 if (IsMenuChoiceOpen() != FALSE) {
                     iconKind =
                         GetTouchedMenuIcon(&menu->mYesNoIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-                    if (iconKind == 34) {
+                    if (iconKind == MENU_ICON_KIND_TUKAU) {
                         menu->mChoice = 0;
                         mMenuFgm.Play(SE_ENTER_D);
                         CloseMenuIcons(&menu->mYesNoIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
@@ -11925,13 +12012,13 @@ s32 MenuCapture::UpdateMenu() {
                 }
                 iconKind = GetTouchedMenuIcon(&menu->mYesNoIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (iconKind) {
-                    case 14:
+                    case MENU_ICON_KIND_YES:
                         menu->mChoice = 0;
                         mMenuFgm.Play(SE_TAP_A);
                         CloseMenuIcons(&menu->mYesNoIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
-                    case 15:
+                    case MENU_ICON_KIND_NO:
                         menu->mChoice = 1;
                         mMenuFgm.Play(SE_TAPCANCEL);
                         CloseMenuIcons(&menu->mYesNoIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
@@ -11948,7 +12035,7 @@ s32 MenuCapture::UpdateMenu() {
             }
             break;
     }
-    return 20;
+    return MENU_ID_CAPTURE;
 }
 
 void MenuCapture::StartMenuClose() {
@@ -12002,12 +12089,12 @@ void MenuCapture::OpenMenuIconSet(s32 setIndex) {
             } else {
                 ShowMenuIcons(&menu->mMenuIcons, 20, 0);
             }
-            bottomRightIndex = FindMenuIcon(&menu->mMenuIcons, 23);
-            bottomLeftIndex = FindMenuIcon(&menu->mMenuIcons, 22);
-            topRightIndex = FindMenuIcon(&menu->mMenuIcons, 24);
+            bottomRightIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_PEN2);
+            bottomLeftIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_ESCAPE2);
+            topRightIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_MODORU2);
             if (bottomRightIndex == -1) {
                 // Three icons leave to points just past the screen's corners; two of them also enter from there.
-                bottomRightIndex = FindMenuIcon(&menu->mMenuIcons, 19);
+                bottomRightIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_PEN);
             }
             if (bottomRightIndex != -1) {
                 if (menu->mMenuIcons.mIcons[bottomRightIndex] != 0) {
@@ -12061,12 +12148,12 @@ void MenuCapture::SlideInMenuIcon(s32 iconKind) {
     MenuIcon **iconSlot;
     MenuIcon *icon;
     if (iconIndex == -1) {
-        if (iconKind == 18) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 22);
-        } else if (iconKind == 19) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 23);
-        } else if (iconKind == 21) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 24);
+        if (iconKind == MENU_ICON_KIND_ESCAPE) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_ESCAPE2);
+        } else if (iconKind == MENU_ICON_KIND_PEN) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_PEN2);
+        } else if (iconKind == MENU_ICON_KIND_MODORU) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_MODORU2);
         }
     }
     if (iconIndex != -1) {
@@ -12090,12 +12177,12 @@ void MenuCapture::SlideOutMenuIcon(s32 iconKind) {
     MenuIcon **iconSlot;
     MenuIcon *icon;
     if (iconIndex == -1) {
-        if (iconKind == 18) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 22);
-        } else if (iconKind == 19) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 23);
-        } else if (iconKind == 21) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 24);
+        if (iconKind == MENU_ICON_KIND_ESCAPE) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_ESCAPE2);
+        } else if (iconKind == MENU_ICON_KIND_PEN) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_PEN2);
+        } else if (iconKind == MENU_ICON_KIND_MODORU) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_MODORU2);
         }
     }
     if (iconIndex != -1) {
@@ -12111,14 +12198,14 @@ void MenuCapture::SlideOutMenuIcon(s32 iconKind) {
 }
 
 void MenuCapture::SlideOutMenuEscapeIcons() {
-    SlideOutMenuIcon(18);
-    SlideOutMenuIcon(19);
+    SlideOutMenuIcon(MENU_ICON_KIND_ESCAPE);
+    SlideOutMenuIcon(MENU_ICON_KIND_PEN);
 }
 
 void MenuCapture::ShowMenuEscapeIcons() {
     OpenMenuIconSet(16);
-    SlideInMenuIcon(19);
-    SlideOutMenuIcon(21);
+    SlideInMenuIcon(MENU_ICON_KIND_PEN);
+    SlideOutMenuIcon(MENU_ICON_KIND_MODORU);
 }
 
 void MenuCapture::SetMenuShownTime(s32 shownTime) {
@@ -12131,12 +12218,12 @@ void MenuCapture::SetMenuIconKindParked(s32 iconKind, BOOL parked) {
     s32 iconIndex = FindMenuIcon(&menu->mMenuIcons, iconKind);
     MenuIcon **iconSlot;
     if (iconIndex == -1) {
-        if (iconKind == 18) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 22);
-        } else if (iconKind == 19) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 23);
-        } else if (iconKind == 21) {
-            iconIndex = FindMenuIcon(&menu->mMenuIcons, 24);
+        if (iconKind == MENU_ICON_KIND_ESCAPE) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_ESCAPE2);
+        } else if (iconKind == MENU_ICON_KIND_PEN) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_PEN2);
+        } else if (iconKind == MENU_ICON_KIND_MODORU) {
+            iconIndex = FindMenuIcon(&menu->mMenuIcons, MENU_ICON_KIND_MODORU2);
         }
     }
     if (iconIndex != -1) {
@@ -12525,7 +12612,7 @@ s32 MenuContest::UpdateMenu() {
     if (mInputDisabled == 0) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-            if (menuPick == 18 || menuPick == 22) {
+            if (menuPick == MENU_ICON_KIND_ESCAPE || menuPick == MENU_ICON_KIND_ESCAPE2) {
                 mInputDisabled = 1;
                 CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN, MENU_ICON_STATE_RETURN, 2, 10, 5);
                 gModeMgr->RequestCaptureEnd(0);
@@ -12533,13 +12620,13 @@ s32 MenuContest::UpdateMenu() {
         }
         contestPick = GetContestPick(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         switch (contestPick) {
-            case 14:
+            case MENU_ICON_KIND_YES:
                 mChoice = 0;
                 mMenuFgm.Play(SE_TAP_A);
                 CloseMenuIcons(&mYesNoIcons, (u8) contestPick, MENU_ICON_STATE_RETURN_RELEASE,
                                MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                 break;
-            case 15:
+            case MENU_ICON_KIND_NO:
                 mChoice = 1;
                 mMenuFgm.Play(SE_TAPCANCEL);
                 CloseMenuIcons(&mYesNoIcons, (u8) contestPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -12547,7 +12634,7 @@ s32 MenuContest::UpdateMenu() {
                 break;
         }
     }
-    return 28;
+    return MENU_ID_CONTEST;
 }
 
 void MenuContest::StartMenuClose() {
@@ -12591,10 +12678,10 @@ s32 GetContestPick(MenuContest *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1 && menu->mYesNoIcons.mOpenTimer == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
-                return 14;
+                return MENU_ICON_KIND_YES;
             }
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
-                return 15;
+                return MENU_ICON_KIND_NO;
             }
         }
     }
@@ -12607,7 +12694,7 @@ void MenuContest::OpenMenuIconSet(s32 setIndex) {
     switch (setIndex) {
         case 19:
             ShowMenuIcons(&mMenuIcons, 20, 0);
-            iconIndex = FindMenuIcon(&mMenuIcons, 22);
+            iconIndex = FindMenuIcon(&mMenuIcons, MENU_ICON_KIND_ESCAPE2);
             iconSlot = &mMenuIcons.mIcons[iconIndex];
             if (mMenuIcons.mIcons[iconIndex] != 0) {
                 SetMenuIconPosition(mMenuIcons.mIcons[iconIndex], -24, 214);
@@ -12637,8 +12724,8 @@ void MenuContest::CloseMenuIconSet(s32 setIndex) {
 void MenuContest::SlideInMenuIcon(s32 iconKind) {
     s32 iconIndex = FindMenuIcon(&mMenuIcons, iconKind);
     MenuIcon **iconSlot;
-    if (iconIndex == -1 && iconKind == 18) {
-        iconIndex = FindMenuIcon(&mMenuIcons, 22);
+    if (iconIndex == -1 && iconKind == MENU_ICON_KIND_ESCAPE) {
+        iconIndex = FindMenuIcon(&mMenuIcons, MENU_ICON_KIND_ESCAPE2);
     }
     if (iconIndex != -1) {
         MenuIcon *icon;
@@ -12659,8 +12746,8 @@ void MenuContest::SlideInMenuIcon(s32 iconKind) {
 void MenuContest::SlideOutMenuIcon(s32 iconKind) {
     s32 iconIndex = FindMenuIcon(&mMenuIcons, iconKind);
     MenuIcon **iconSlot;
-    if (iconIndex == -1 && iconKind == 18) {
-        iconIndex = FindMenuIcon(&mMenuIcons, 22);
+    if (iconIndex == -1 && iconKind == MENU_ICON_KIND_ESCAPE) {
+        iconIndex = FindMenuIcon(&mMenuIcons, MENU_ICON_KIND_ESCAPE2);
     }
     if (iconIndex != -1) {
         MenuIcon *icon;
@@ -12676,7 +12763,7 @@ void MenuContest::SlideOutMenuIcon(s32 iconKind) {
 }
 
 void MenuContest::SlideOutMenuEscapeIcons() {
-    SlideOutMenuIcon(18);
+    SlideOutMenuIcon(MENU_ICON_KIND_ESCAPE);
 }
 
 void MenuContest::AddMenuContestAmount(s32 amount) {
@@ -12935,7 +13022,7 @@ MenuClearChecker::MenuClearChecker(const MenuParams &params)
     SetBgHandleBg(*this, 2);
     LoadPlayerSub(this);
     PrintPlayerDataIfLoaded(this);
-    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[9].mFileName);
+    LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_PRIZE].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
@@ -13123,12 +13210,12 @@ s32 MenuClearChecker::UpdateMenu() {
             if (IsMenuCloseDone()) {
                 mParams.mTitleIconX = 24;
                 mParams.mTitleIconY = -32;
-                return 3;
+                return MENU_ID_PLAYER;
             }
             break;
     }
     UpdateClearCheckerScroll(this);
-    return 27;
+    return MENU_ID_CLEAR_CHECKER;
 }
 
 void MenuClearChecker::StartMenuClose() {
@@ -14285,11 +14372,11 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             break;
         case MENU_DICTIONARY_STATE_CLOSE:
             if (IsMenuCloseDone() != 0) {
-                return 3;
+                return MENU_ID_PLAYER;
             }
             break;
     }
-    return 29;
+    return MENU_ID_DICTIONARY;
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
@@ -14391,7 +14478,7 @@ s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y) {
             }
             break;
     }
-    return 29;
+    return MENU_ID_DICTIONARY;
 }
 
 void SetDictionaryView(MenuDictionary *menu, s32 view) {
@@ -14412,7 +14499,7 @@ MenuMgr::MenuMgr()
     HSN::HeapExpBase *menuHeap;
     HSN::HeapExpBase *restoreHeap;
     mMenuRequested = 0;
-    mListKind = 1;
+    mListKind = MENU_FILE_LIST_KIND_POKEMON;
     mListFilter = 46;
     mYesChosen = 0;
     mDictionaryScroll = 0;
@@ -14490,11 +14577,11 @@ void RequestNextMenu(MenuMgr *mgr, s32 menuId) {
     if (mgr->mMenu != NULL) {
         mgr->mMenu->StartMenuClose();
     }
-    if (menuId == 1 || menuId == 2) {
+    if (menuId == MENU_ID_MINI_MAP_FIRST || menuId == MENU_ID_MINI_MAP) {
         if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
-            mgr->mNextMenuId = 1;
+            mgr->mNextMenuId = MENU_ID_MINI_MAP_FIRST;
         } else {
-            mgr->mNextMenuId = 2;
+            mgr->mNextMenuId = MENU_ID_MINI_MAP;
         }
     } else {
         mgr->mNextMenuId = menuId;
@@ -14522,80 +14609,80 @@ void ChangeOpenMenu(MenuMgr *mgr, s32 menuId) {
 // Makes the menu object for a menu number and records it as the current menu.
 void CreateMenu(MenuMgr *mgr, s32 menuId, const MenuParams &params) {
     switch (menuId) {
-        case 1:
+        case MENU_ID_MINI_MAP_FIRST:
             mgr->mMenu = new MenuMiniMapFirst(params);
             break;
-        case 2:
+        case MENU_ID_MINI_MAP:
             if (gModeMgr->IsCompeRunning(0)) {
                 mgr->mMenu = new MenuMiniMapCapture(params);
             } else {
                 mgr->mMenu = new MenuMiniMapNormal(params);
             }
             break;
-        case 3:
+        case MENU_ID_PLAYER:
             mgr->mMenu = new MenuPlayer(params);
             break;
-        case 4:
+        case MENU_ID_PLAYER_NO_MENU:
             mgr->mMenu = new MenuPlayerNoMenu(params);
             break;
-        case 5:
+        case MENU_ID_NOTE:
             mgr->mMenu = new MenuNote(params);
             break;
-        case 6:
+        case MENU_ID_NOTE_TAP:
             mgr->mMenu = new MenuNoteTap(params);
             break;
-        case 7:
+        case MENU_ID_MISSION:
             mgr->mMenu = new MenuMission(params);
             break;
-        case 10:
+        case MENU_ID_FILE:
             mgr->mMenu = new MenuFile(params);
             break;
-        case 13:
-            mgr->mMenu = new MenuPokemon(params, 13, 3);
+        case MENU_ID_POKEMON_FROM_PLAYER:
+            mgr->mMenu = new MenuPokemon(params, MENU_ID_POKEMON_FROM_PLAYER, MENU_ID_PLAYER);
             break;
-        case 14:
-            mgr->mMenu = new MenuPokemonTap(params, 14);
+        case MENU_ID_POKEMON_TAP_PARTY:
+            mgr->mMenu = new MenuPokemonTap(params, MENU_ID_POKEMON_TAP_PARTY);
             break;
-        case 15:
-            mgr->mMenu = new MenuPokemon(params, 15, 2);
+        case MENU_ID_POKEMON_FROM_MAP:
+            mgr->mMenu = new MenuPokemon(params, MENU_ID_POKEMON_FROM_MAP, MENU_ID_MINI_MAP);
             break;
-        case 16:
-            mgr->mMenu = new MenuPokemon(params, 16, 20);
+        case MENU_ID_POKEMON_FROM_CAPTURE:
+            mgr->mMenu = new MenuPokemon(params, MENU_ID_POKEMON_FROM_CAPTURE, MENU_ID_CAPTURE);
             break;
-        case 17:
-            mgr->mMenu = new MenuPokemonTap(params, 17);
+        case MENU_ID_POKEMON_TAP:
+            mgr->mMenu = new MenuPokemonTap(params, MENU_ID_POKEMON_TAP);
             break;
-        case 18:
+        case MENU_ID_POKEMON_NEW_ENTRY:
             mgr->mMenu = new MenuPokemonNewEntry(params);
             break;
-        case 19:
+        case MENU_ID_YAKUMONO:
             mgr->mMenu = new MenuYakumono(params);
             break;
-        case 20:
+        case MENU_ID_CAPTURE:
             mgr->mMenu = new MenuCapture(params);
             break;
-        case 21:
+        case MENU_ID_SET_UP:
             mgr->mMenu = new MenuSetUp(params);
             break;
-        case 27:
+        case MENU_ID_CLEAR_CHECKER:
             mgr->mMenu = new MenuClearChecker(params);
             break;
-        case 28:
+        case MENU_ID_CONTEST:
             mgr->mMenu = new MenuContest(params);
             break;
-        case 22:
+        case MENU_ID_RANGER_TEST:
             mgr->mMenu = new MenuRangerTest(params);
             break;
-        case 23:
+        case MENU_ID_CAPTURE_COMPE:
             mgr->mMenu = new MenuCaptureCompe(params);
             break;
-        case 24:
+        case MENU_ID_RANGER_TEST_RANKING:
             mgr->mMenu = new MenuRangerTestRanking(params);
             break;
-        case 25:
+        case MENU_ID_CAPTURE_COMPE_RANKING:
             mgr->mMenu = new MenuCaptureCompeRanking(params);
             break;
-        case 29:
+        case MENU_ID_DICTIONARY:
             mgr->mMenu = new MenuDictionary(params);
             break;
     }
@@ -14606,30 +14693,30 @@ void CreateMenu(MenuMgr *mgr, s32 menuId, const MenuParams &params) {
 void RequestMapMenu(MenuMgr *mgr, s32 mapId) {
     mgr->mParams.mMapId = mapId;
     mgr->mParams.mReturnMenuId = 0;
-    RequestNextMenu(mgr, 2);
+    RequestNextMenu(mgr, MENU_ID_MINI_MAP);
 }
 
 void RequestNoteTapMenu(MenuMgr *mgr, s32 mapId) {
     mgr->mParams.mMapId = mapId;
     mgr->mParams.mReturnMenuId = 0;
-    RequestMenuByKind(mgr, 15, 128, 96, 0);
+    RequestMenuByKind(mgr, MENU_KIND_NOTE_TAP, 128, 96, 0);
 }
 
 void RequestPlayerMenu(MenuMgr *mgr) {
-    if (mgr->mMenuId != 3) {
+    if (mgr->mMenuId != MENU_ID_PLAYER) {
         mgr->mParams.mTitleIconX = 24;
         mgr->mParams.mTitleIconY = -32;
         mgr->mParams.mDetailsHidden = 0;
         mgr->mParams.mPokeIconOnly = 0;
         mgr->mParams.mReturnMenuId = 0;
         mgr->mParams.mCloseRequested = 0;
-        RequestNextMenu(mgr, 3);
+        RequestNextMenu(mgr, MENU_ID_PLAYER);
     }
 }
 
 // Takes a menu request from the game: switches the menu or opens buttons in it; the player menu ignores all.
 void RequestMenuByKind(MenuMgr *mgr, s32 kind, s32 x, s32 y, u8 pokeIconOnly) {
-    if (mgr->mMenuId == 3) {
+    if (mgr->mMenuId == MENU_ID_PLAYER) {
         return;
     }
     mgr->mParams.mIconOriginX = x;
@@ -14641,51 +14728,51 @@ void RequestMenuByKind(MenuMgr *mgr, s32 kind, s32 x, s32 y, u8 pokeIconOnly) {
     mgr->mParams.mReturnMenuId = 0;
     mgr->mParams.mCloseRequested = 0;
     switch (kind) {
-        case 1:
+        case MENU_KIND_PLAYER:
             mgr->mFgm.Play(SE_OPEN_A);
             ClearMenuYesChosen(mgr);
             DeleteMenuCompeTimer(mgr);
             ReleaseMenuHpGauge(mgr);
-            RequestNextMenu(mgr, 3);
+            RequestNextMenu(mgr, MENU_ID_PLAYER);
             break;
-        case 2:
-            RequestNextMenu(mgr, 4);
+        case MENU_KIND_PLAYER_NO_MENU:
+            RequestNextMenu(mgr, MENU_ID_PLAYER_NO_MENU);
             break;
-        case 8:
-            if (mgr->mMenuId != 20) {
-                RequestNextMenu(mgr, 20);
+        case MENU_KIND_CAPTURE:
+            if (mgr->mMenuId != MENU_ID_CAPTURE) {
+                RequestNextMenu(mgr, MENU_ID_CAPTURE);
             }
             break;
-        case 7:
+        case MENU_KIND_YES_NO:
             mgr->mMenu->OpenMenuIconSet(15);
             break;
-        case 9:
+        case MENU_KIND_TUKAU:
             mgr->mMenu->OpenMenuIconSet(18);
             break;
-        case 10:
-            RequestNextMenu(mgr, 15);
+        case MENU_KIND_POKEMON_FROM_MAP:
+            RequestNextMenu(mgr, MENU_ID_POKEMON_FROM_MAP);
             break;
-        case 11:
-            RequestNextMenu(mgr, 22);
+        case MENU_KIND_RANGER_TEST:
+            RequestNextMenu(mgr, MENU_ID_RANGER_TEST);
             break;
-        case 12:
-            RequestNextMenu(mgr, 23);
+        case MENU_KIND_CAPTURE_COMPE:
+            RequestNextMenu(mgr, MENU_ID_CAPTURE_COMPE);
             break;
-        case 13:
-            RequestNextMenu(mgr, 24);
+        case MENU_KIND_RANGER_TEST_RANKING:
+            RequestNextMenu(mgr, MENU_ID_RANGER_TEST_RANKING);
             break;
-        case 14:
-            RequestNextMenu(mgr, 25);
+        case MENU_KIND_CAPTURE_COMPE_RANKING:
+            RequestNextMenu(mgr, MENU_ID_CAPTURE_COMPE_RANKING);
             break;
-        case 15:
-            RequestNextMenu(mgr, 6);
+        case MENU_KIND_NOTE_TAP:
+            RequestNextMenu(mgr, MENU_ID_NOTE_TAP);
             break;
-        case 16:
-            RequestNextMenu(mgr, 28);
+        case MENU_KIND_CONTEST:
+            RequestNextMenu(mgr, MENU_ID_CONTEST);
             break;
-        case 17:
+        case MENU_KIND_TOWN_BUTTONS:
             // The town buttons open in the mini map, which is opened first when another menu is up.
-            if (mgr->mMenuId == 2) {
+            if (mgr->mMenuId == MENU_ID_MINI_MAP) {
                 mgr->mMenu->OpenMenuIconSet(29);
             } else {
                 RequestMapMenu(mgr, mgr->mParams.mMapId);
@@ -14696,7 +14783,7 @@ void RequestMenuByKind(MenuMgr *mgr, s32 kind, s32 x, s32 y, u8 pokeIconOnly) {
 }
 
 void RequestDetailMenuIfAllowed(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 detailsHidden) {
-    if (mgr->mMenuId != 3 && mgr->mMenuId != 20) {
+    if (mgr->mMenuId != MENU_ID_PLAYER && mgr->mMenuId != MENU_ID_CAPTURE) {
         RequestDetailMenu(mgr, kind, species, noInKind, detailsHidden);
     }
 }
@@ -14713,44 +14800,44 @@ void RequestDetailMenu(MenuMgr *mgr, s32 kind, s32 species, s32 noInKind, u8 det
     mgr->mParams.mReturnMenuId = 0;
     mgr->mParams.mCloseRequested = 0;
     switch (kind) {
-        case 3:
-            RequestNextMenu(mgr, 14);
+        case MENU_KIND_POKEMON_TAP_PARTY:
+            RequestNextMenu(mgr, MENU_ID_POKEMON_TAP_PARTY);
             break;
-        case 4:
-            RequestNextMenu(mgr, 17);
+        case MENU_KIND_POKEMON_TAP:
+            RequestNextMenu(mgr, MENU_ID_POKEMON_TAP);
             break;
-        case 5:
-            RequestNextMenu(mgr, 19);
+        case MENU_KIND_YAKUMONO:
+            RequestNextMenu(mgr, MENU_ID_YAKUMONO);
             break;
-        case 6:
-            RequestNextMenu(mgr, 18);
+        case MENU_KIND_POKEMON_NEW_ENTRY:
+            RequestNextMenu(mgr, MENU_ID_POKEMON_NEW_ENTRY);
             break;
     }
 }
 
 void RequestRangerTestMenu(MenuMgr *mgr, s32 trialIndex) {
     mgr->mParams.mTrialIndex = trialIndex;
-    RequestMenuByKind(mgr, 11, 128, 96, 0);
+    RequestMenuByKind(mgr, MENU_KIND_RANGER_TEST, 128, 96, 0);
 }
 
 BOOL IsMenuClosable(MenuMgr *mgr) {
     s32 menuId = mgr->mMenuId;
     if (mgr->mNextMenuId == menuId) {
         switch (menuId) {
-            case 3:
-            case 4:
-            case 6:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
+            case MENU_ID_PLAYER:
+            case MENU_ID_PLAYER_NO_MENU:
+            case MENU_ID_NOTE_TAP:
+            case MENU_ID_POKEMON_TAP_PARTY:
+            case MENU_ID_POKEMON_FROM_MAP:
+            case MENU_ID_POKEMON_FROM_CAPTURE:
+            case MENU_ID_POKEMON_TAP:
+            case MENU_ID_POKEMON_NEW_ENTRY:
+            case MENU_ID_YAKUMONO:
+            case MENU_ID_CAPTURE:
+            case MENU_ID_RANGER_TEST:
+            case MENU_ID_CAPTURE_COMPE:
+            case MENU_ID_RANGER_TEST_RANKING:
+            case MENU_ID_CAPTURE_COMPE_RANKING:
                 return TRUE;
         }
     }
@@ -14759,7 +14846,7 @@ BOOL IsMenuClosable(MenuMgr *mgr) {
 
 void CloseMenuToMap(MenuMgr *mgr) {
     if (IsMenuClosable(mgr)) {
-        RequestNextMenu(mgr, 2);
+        RequestNextMenu(mgr, MENU_ID_MINI_MAP);
     }
 }
 
@@ -14776,10 +14863,12 @@ BOOL IsNonDetailMenuOpen(MenuMgr *mgr) {
 }
 
 BOOL IsDetailMenuOpen(MenuMgr *mgr) {
-    if (mgr->mMenuId == 17 || mgr->mMenuId == 14 || mgr->mMenuId == 19) {
+    if (mgr->mMenuId == MENU_ID_POKEMON_TAP || mgr->mMenuId == MENU_ID_POKEMON_TAP_PARTY ||
+        mgr->mMenuId == MENU_ID_YAKUMONO) {
         return TRUE;
     }
-    if (mgr->mNextMenuId == 17 || mgr->mNextMenuId == 14 || mgr->mNextMenuId == 19) {
+    if (mgr->mNextMenuId == MENU_ID_POKEMON_TAP || mgr->mNextMenuId == MENU_ID_POKEMON_TAP_PARTY ||
+        mgr->mNextMenuId == MENU_ID_YAKUMONO) {
         return TRUE;
     }
     return FALSE;

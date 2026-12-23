@@ -47,26 +47,26 @@ SaveFileMgr::~SaveFileMgr() {
 s32 ReadSaveFileByName(SaveFileMgr *manager, void *buffer, u32 size, const char *name) {
     SaveFileRef file;
     s32 status = manager->OpenSaveStore();
-    if (status == 5) {
+    if (status == SAVE_FILE_RESULT_BAD_DATA) {
         manager->mOpenState = SAVE_OPEN_NEEDS_FORMAT;
     }
-    if (status == 0) {
+    if (status == SAVE_FILE_RESULT_OK) {
         InitSaveFileRefByName(&file, name);
         if (IsSaveFileFound(&file) != FALSE) {
             if (GetSaveFileRefSize(&file) > size) {
-                return 2;
+                return SAVE_FILE_RESULT_NO_DATA;
             }
             switch (ReadSaveFileRef(&file, buffer)) {
                 case 0:
                     DC_FlushRange(buffer, size);
-                    return 0;
+                    return SAVE_FILE_RESULT_OK;
                 case 3:
-                    return 2;
+                    return SAVE_FILE_RESULT_NO_DATA;
                 default:
-                    return 5;
+                    return SAVE_FILE_RESULT_BAD_DATA;
             }
         } else {
-            return 2;
+            return SAVE_FILE_RESULT_NO_DATA;
         }
     }
     return status;
@@ -77,9 +77,9 @@ s32 EraseSaveFile(SaveFileMgr *manager, const char *name) {
     InitSaveFileRefByName(&file, name);
     if (IsSaveFileFound(&file) != FALSE) {
         if (EraseSaveFileRef(&file) != FALSE) {
-            return 0;
+            return SAVE_FILE_RESULT_OK;
         }
-        return 3;
+        return SAVE_FILE_RESULT_FAILED;
     }
     return 1;
 }
@@ -99,7 +99,7 @@ s32 ReadSaveFile(SaveFileMgr *manager, void *buffer, u32 size, u32 fileNumber) {
 
 s32 SaveFileMgr::OpenSaveForWrite() {
     s32 status = OpenSaveStore();
-    if (status == 5) {
+    if (status == SAVE_FILE_RESULT_BAD_DATA) {
         mOpenState = SAVE_OPEN_NEEDS_FORMAT;
     }
     return status;
@@ -109,36 +109,37 @@ s32 WriteSaveFileTail(SaveFileMgr *manager, void *buffer, u32 fileNumber) {
     SaveFileRef file;
     InitSaveFileRefByName(&file, GetSaveFileName(fileNumber));
     if (WriteSaveFileRefTail(&file, buffer) != FALSE) {
-        return 0;
+        return SAVE_FILE_RESULT_OK;
     }
-    return 3;
+    return SAVE_FILE_RESULT_FAILED;
 }
 
 s32 SaveFileMgr::WriteExistingSaveFile(void *data, u32 size, const char *name, u8 holdTail) {
     SaveFileRef file;
     s32 status = OpenSaveForWrite();
-    if (status == 0 || status == 1 || status == 5) {
+    if (status == SAVE_FILE_RESULT_OK || status == SAVE_FILE_RESULT_NEEDS_FORMAT ||
+        status == SAVE_FILE_RESULT_BAD_DATA) {
         status = FormatSaveStoreIfNeeded();
-        if (status == 0) {
+        if (status == SAVE_FILE_RESULT_OK) {
             InitSaveFileRefByName(&file, name);
             DC_FlushRange(data, size);
             if (IsSaveFileFound(&file) != FALSE) {
                 if (IsSaveFileReadable(&file) == FALSE) {
-                    return 4;
+                    return SAVE_FILE_RESULT_UNREADABLE;
                 }
                 if (holdTail == 0) {
                     if (WriteSaveFileRef(&file, data, 1) != FALSE) {
-                        return 0;
+                        return SAVE_FILE_RESULT_OK;
                     }
-                    return 3;
+                    return SAVE_FILE_RESULT_FAILED;
                 } else {
                     if (WriteSaveFileRefExceptTail(&file, data) != FALSE) {
-                        return 0;
+                        return SAVE_FILE_RESULT_OK;
                     }
-                    return 3;
+                    return SAVE_FILE_RESULT_FAILED;
                 }
             } else {
-                return 2;
+                return SAVE_FILE_RESULT_NO_DATA;
             }
         }
     }
@@ -149,24 +150,24 @@ s32 SaveFileMgr::QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kin
     s32 busy = GetSaveStoreStatus(&mStore);
     if (busy == 1) {
         if (AddSaveRequest(data, size, name, kind) != FALSE) {
-            return 6;
+            return SAVE_FILE_RESULT_PENDING;
         }
-        return 3;
+        return SAVE_FILE_RESULT_FAILED;
     } else if (busy == 0) {
-        return 0;
+        return SAVE_FILE_RESULT_OK;
     }
-    return 3;
+    return SAVE_FILE_RESULT_FAILED;
 }
 
 s32 WriteSaveFile(SaveFileMgr *manager, void *data, u32 size, s32 fileNumber, u8 holdTail) {
     u32 created;
     SaveFileRef file;
     s32 status = manager->QueueSaveIfBusy(data, size, NULL, fileNumber);
-    if (status != 0) {
+    if (status != SAVE_FILE_RESULT_OK) {
         return status;
     }
     status = manager->WriteExistingSaveFile(data, size, GetSaveFileName(fileNumber), holdTail);
-    if (status != 2) {
+    if (status != SAVE_FILE_RESULT_NO_DATA) {
         return status;
     }
     InitSaveFileRef(&file);
@@ -182,26 +183,26 @@ s32 WriteSaveFile(SaveFileMgr *manager, void *data, u32 size, s32 fileNumber, u8
             break;
     }
     if (created != 0) {
-        return 0;
+        return SAVE_FILE_RESULT_OK;
     }
-    return 3;
+    return SAVE_FILE_RESULT_FAILED;
 }
 
 s32 WriteSaveFileByName(SaveFileMgr *manager, void *data, u32 size, const char *name) {
     s32 status = manager->QueueSaveIfBusy(data, size, name, SAVE_REQUEST_NAMED);
-    if (status != 0) {
+    if (status != SAVE_FILE_RESULT_OK) {
         return status;
     }
     status = manager->WriteExistingSaveFile(data, size, name, FALSE);
-    if (status != 2) {
+    if (status != SAVE_FILE_RESULT_NO_DATA) {
         return status;
     }
     SaveFileRef file;
     InitSaveFileRef(&file);
     if (CreateSaveFileRef(&file, name, data, size, 1, 0, 1) != FALSE) {
-        return 0;
+        return SAVE_FILE_RESULT_OK;
     }
-    return 3;
+    return SAVE_FILE_RESULT_FAILED;
 }
 
 s32 EraseHazelSaveFile(SaveFileMgr *manager) {
@@ -224,14 +225,14 @@ u32 AdvanceSaveRequests(SaveFileMgr *manager) {
                 }
                 request->mKind = SAVE_REQUEST_NONE;
                 request->mName[0] = 0;
-                return 6;
+                return SAVE_FILE_RESULT_PENDING;
             }
-            return 0;
+            return SAVE_FILE_RESULT_OK;
         }
         case 1:
-            return 6;
+            return SAVE_FILE_RESULT_PENDING;
         default:
-            return 3;
+            return SAVE_FILE_RESULT_FAILED;
     }
 }
 
@@ -240,7 +241,7 @@ s32 SaveFileMgr::FormatSaveStoreIfNeeded() {
         switch (FormatSaveStore(&mStore)) {
             case 0:
                 mOpenState = SAVE_OPEN_READY;
-                return 0;
+                return SAVE_FILE_RESULT_OK;
             case 1:
             case 2:
             case 3:
@@ -251,10 +252,10 @@ s32 SaveFileMgr::FormatSaveStoreIfNeeded() {
             case 8:
             default:
                 mOpenState = SAVE_OPEN_READY;
-                return 3;
+                return SAVE_FILE_RESULT_FAILED;
         }
     }
-    return 0;
+    return SAVE_FILE_RESULT_OK;
 }
 
 s32 SaveFileMgr::OpenSaveStore() {
@@ -264,29 +265,29 @@ s32 SaveFileMgr::OpenSaveStore() {
         switch (MountSaveStore(&mStore, &params)) {
             case 0:
                 mOpenState = SAVE_OPEN_READY;
-                return 0;
+                return SAVE_FILE_RESULT_OK;
 
             case 2:
                 mOpenState = SAVE_OPEN_NEEDS_FORMAT;
-                return 1;
+                return SAVE_FILE_RESULT_NEEDS_FORMAT;
 
             case 6:
-                return 5;
+                return SAVE_FILE_RESULT_BAD_DATA;
 
             case 4:
-                return 4;
+                return SAVE_FILE_RESULT_UNREADABLE;
 
             default:
-                return 5;
+                return SAVE_FILE_RESULT_BAD_DATA;
         }
     }
     state = mOpenState;
     switch (state) {
         case SAVE_OPEN_READY:
-            return 0;
+            return SAVE_FILE_RESULT_OK;
 
         default:
-            return 1;
+            return SAVE_FILE_RESULT_NEEDS_FORMAT;
     }
 }
 

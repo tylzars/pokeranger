@@ -417,16 +417,16 @@ static s32 gPokemonChangePauseDelayFrameCount;
 BOOL ModeField::RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 flag) {
     mMenuRequest = request;
     switch (request) {
-        case 2:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case FIELD_MENU_REQUEST_POKEMON_CHANGE:
+        case FIELD_MENU_REQUEST_POKEMON:
+        case FIELD_MENU_REQUEST_HIDDEN_POKEMON:
+        case FIELD_MENU_REQUEST_PARTY_POKEMON:
+        case FIELD_MENU_REQUEST_YAKUMONO:
             mMenuRequestSpecies = requestArg1;
             mMenuRequestNoInKind = requestArg2;
             break;
-        case 10:
-        case 11:
+        case FIELD_MENU_REQUEST_PLAYER:
+        case FIELD_MENU_REQUEST_POKEMON_FROM_MAP:
             mMenuRequestPos[0] = requestArg1;
             mMenuRequestPos[1] = requestArg2;
             mMenuRequestPokeIconOnly = flag != 0 ? 1 : 0;
@@ -442,48 +442,49 @@ void ModeField::UpdateMenuRequest() {
         mMenuRequestTimer--;
         return;
     }
-    if (mMenuRequest == 0) {
+    if (mMenuRequest == FIELD_MENU_REQUEST_NONE) {
         return;
     }
     pauseOrIconOnly = 0;
     switch (mMenuRequest) {
-        case 5:
-            RequestDetailMenuIfAllowed(gMenuMgr, 4, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
+        case FIELD_MENU_REQUEST_POKEMON:
+            RequestDetailMenuIfAllowed(gMenuMgr, MENU_KIND_POKEMON_TAP, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
             pauseOrIconOnly = 1;
             break;
-        case 6:
-            RequestDetailMenuIfAllowed(gMenuMgr, 4, mMenuRequestSpecies, mMenuRequestNoInKind, 1);
+        case FIELD_MENU_REQUEST_HIDDEN_POKEMON:
+            RequestDetailMenuIfAllowed(gMenuMgr, MENU_KIND_POKEMON_TAP, mMenuRequestSpecies, mMenuRequestNoInKind, 1);
             pauseOrIconOnly = 1;
             break;
-        case 7:
-            RequestDetailMenuIfAllowed(gMenuMgr, 3, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
+        case FIELD_MENU_REQUEST_PARTY_POKEMON:
+            RequestDetailMenuIfAllowed(gMenuMgr, MENU_KIND_POKEMON_TAP_PARTY, mMenuRequestSpecies, mMenuRequestNoInKind,
+                                       0);
             pauseOrIconOnly = 1;
             break;
-        case 8:
-            RequestDetailMenuIfAllowed(gMenuMgr, 5, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
+        case FIELD_MENU_REQUEST_YAKUMONO:
+            RequestDetailMenuIfAllowed(gMenuMgr, MENU_KIND_YAKUMONO, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
             pauseOrIconOnly = 1;
             break;
         case 1:
-        case 9:
+        case FIELD_MENU_REQUEST_CLOSE:
             CloseMenuToMap(gMenuMgr);
             pauseOrIconOnly = 1;
             break;
-        case 3:
-            RequestMenuByKind(gMenuMgr, 2, 0x80, 0x60, 0);
+        case FIELD_MENU_REQUEST_PLAYER_NO_MENU:
+            RequestMenuByKind(gMenuMgr, MENU_KIND_PLAYER_NO_MENU, 0x80, 0x60, 0);
             pauseOrIconOnly = 1;
             break;
-        case 10:
+        case FIELD_MENU_REQUEST_PLAYER:
             if (mMenuRequestPokeIconOnly != 0) {
                 pauseOrIconOnly = 1;
             }
-            RequestMenuByKind(gMenuMgr, 1, mMenuRequestPos[0], mMenuRequestPos[1], pauseOrIconOnly);
+            RequestMenuByKind(gMenuMgr, MENU_KIND_PLAYER, mMenuRequestPos[0], mMenuRequestPos[1], pauseOrIconOnly);
             pauseOrIconOnly = 1;
             break;
-        case 11:
-            RequestMenuByKind(gMenuMgr, 10, mMenuRequestPos[0], mMenuRequestPos[1], 0);
+        case FIELD_MENU_REQUEST_POKEMON_FROM_MAP:
+            RequestMenuByKind(gMenuMgr, MENU_KIND_POKEMON_FROM_MAP, mMenuRequestPos[0], mMenuRequestPos[1], 0);
             pauseOrIconOnly = 1;
             break;
-        case 2: {
+        case FIELD_MENU_REQUEST_POKEMON_CHANGE: {
             s32 noInKind = mMenuRequestNoInKind;
             s32 species = mMenuRequestSpecies;
             MenuBase *menu = gMenuMgr->mMenu;
@@ -503,7 +504,7 @@ void ModeField::UpdateMenuRequest() {
             break;
         }
     }
-    mMenuRequest = 0;
+    mMenuRequest = FIELD_MENU_REQUEST_NONE;
     mMenuRequestTimer = 20;
     if (pauseOrIconOnly != 0) {
         s32 pauseFrameCount = gMenuPauseFrameCount;
@@ -520,7 +521,7 @@ void ModeField::UpdateMenuRequest() {
 }
 
 BOOL ModeField::IsMenuRequestDone() {
-    if (mMenuRequestTimer == 0 && mMenuRequest == 0) {
+    if (mMenuRequestTimer == 0 && mMenuRequest == FIELD_MENU_REQUEST_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -587,7 +588,7 @@ ModeField::ModeField()
     gameDataWords[1] = gameDataWords[7];
     mMenuMgr = new MenuMgr();
     SetMenuStatus(&gGameData->mParties[0]);
-    mMenuRequest = 0;
+    mMenuRequest = FIELD_MENU_REQUEST_NONE;
     mMenuRequestTimer = 0;
     LoadDefaultMsgWindowKind(&mMsgWindowMgr);
     mPlayers[0] = 0;
@@ -1182,7 +1183,7 @@ FactoryBase *ModeField::UpdateMode() {
             mSaveBuffer = new CommonData;
             BuildCommonData(gGameData, mSaveBuffer);
             DC_FlushRange(mSaveBuffer, sizeof(CommonData));
-            if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(CommonData), 0, 0) == 0) {
+            if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(CommonData), 0, 0) == SAVE_FILE_RESULT_OK) {
                 mSaveStep = MODE_FIELD_SAVE_STEP_WAIT_WRITE;
             } else {
                 delete mSaveBuffer;
@@ -1191,8 +1192,8 @@ FactoryBase *ModeField::UpdateMode() {
             }
         } else if (saveStep == MODE_FIELD_SAVE_STEP_WAIT_WRITE) {
             s32 saveResult = AdvanceSaveRequests(gSaveFileMgr);
-            if (saveResult != 6) {
-                if (saveResult == 0) {
+            if (saveResult != SAVE_FILE_RESULT_PENDING) {
+                if (saveResult == SAVE_FILE_RESULT_OK) {
                     mSaveStep = MODE_FIELD_SAVE_STEP_READ_BACK;
                 } else {
                     mSaveStep = MODE_FIELD_SAVE_STEP_WRITE_ERROR;
@@ -1202,7 +1203,7 @@ FactoryBase *ModeField::UpdateMode() {
             }
         } else if (saveStep == MODE_FIELD_SAVE_STEP_READ_BACK) {
             mSaveData = new SaveData;
-            if (ReadSaveFile(gSaveFileMgr, mSaveData, sizeof(SaveData), 1) == 0) {
+            if (ReadSaveFile(gSaveFileMgr, mSaveData, sizeof(SaveData), 1) == SAVE_FILE_RESULT_OK) {
                 ApplySaveData(gGameData, mSaveData);
                 mSaveStep = MODE_FIELD_SAVE_STEP_CLOSE;
             } else {
@@ -3338,16 +3339,16 @@ BOOL ModeField::ShowCharacterInMenu(s32 playerIndex, Character *character) {
             }
             if (shownId != 0 && zukanNo != 0) {
                 if (showsPokemon != 0) {
-                    RequestMenu(5, shownId, zukanNo, 0);
+                    RequestMenu(FIELD_MENU_REQUEST_POKEMON, shownId, zukanNo, 0);
                 } else if (showsWithoutDetails != 0) {
-                    RequestMenu(6, shownId, zukanNo, 0);
+                    RequestMenu(FIELD_MENU_REQUEST_HIDDEN_POKEMON, shownId, zukanNo, 0);
                 } else if (showsMemberPokemon != 0) {
-                    RequestMenu(7, shownId, zukanNo, 0);
+                    RequestMenu(FIELD_MENU_REQUEST_PARTY_POKEMON, shownId, zukanNo, 0);
                 } else if (showsYakumono != 0) {
-                    RequestMenu(8, shownId, zukanNo, 0);
+                    RequestMenu(FIELD_MENU_REQUEST_YAKUMONO, shownId, zukanNo, 0);
                 }
             } else {
-                RequestMenu(9, 0, 0, 0);
+                RequestMenu(FIELD_MENU_REQUEST_CLOSE, 0, 0, 0);
             }
         }
     }
@@ -3356,14 +3357,14 @@ BOOL ModeField::ShowCharacterInMenu(s32 playerIndex, Character *character) {
 
 BOOL ModeField::OpenPlayerCaptureMenu(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        RequestMenuByKind(mMenuMgr, 8, 128, 96, 0);
+        RequestMenuByKind(mMenuMgr, MENU_KIND_CAPTURE, 128, 96, 0);
     }
     return TRUE;
 }
 
 s32 ModeField::OpenPlayerContestMenu(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        RequestMenuByKind(mMenuMgr, 16, 128, 96, 0);
+        RequestMenuByKind(mMenuMgr, MENU_KIND_CONTEST, 128, 96, 0);
     }
     return 1;
 }
@@ -3384,7 +3385,7 @@ BOOL ModeField::OpenPlayerNoteTapMenu(s32 playerIndex) {
 
 BOOL ModeField::CloseLocalMenu(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        RequestMenu(9, 0, 0, 0);
+        RequestMenu(FIELD_MENU_REQUEST_CLOSE, 0, 0, 0);
     }
     return TRUE;
 }
@@ -3474,15 +3475,15 @@ void ModeField::OpenPlayerMenu(u8 playerIndex, BOOL isOverLimit) {
         SetItemObtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], 12);
         if (GetPlayerCharacter(&gGameData->mParties[playerIndex]) != NULL) {
             if (isOverLimit != 0) {
-                RequestMenu(11, 0, 0, 0);
+                RequestMenu(FIELD_MENU_REQUEST_POKEMON_FROM_MAP, 0, 0, 0);
             } else {
-                RequestMenu(10, 0, 0, mMenuOpenMode == 1);
+                RequestMenu(FIELD_MENU_REQUEST_PLAYER, 0, 0, mMenuOpenMode == 1);
             }
         } else {
             if (isOverLimit != 0) {
-                RequestMenuByKind(mMenuMgr, 10, 128, 96, 0);
+                RequestMenuByKind(mMenuMgr, MENU_KIND_POKEMON_FROM_MAP, 128, 96, 0);
             } else {
-                RequestMenuByKind(mMenuMgr, 1, 128, 96, 0);
+                RequestMenuByKind(mMenuMgr, MENU_KIND_PLAYER, 128, 96, 0);
             }
         }
     }
@@ -3490,7 +3491,7 @@ void ModeField::OpenPlayerMenu(u8 playerIndex, BOOL isOverLimit) {
 
 void ModeField::ClosePlayerMenu(u8 playerIndex) {
     if (IsPlayerMenuOpen(playerIndex) != FALSE) {
-        RequestMenu(9, 0, 0, 0);
+        RequestMenu(FIELD_MENU_REQUEST_CLOSE, 0, 0, 0);
     }
 }
 
@@ -4815,7 +4816,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     fieldPlayer->mCaptureRequested = fieldPlayer->mCaptureForced;
                     SetCharacterHandle(&fieldPlayer->mSoloMember, NULL);
                     if (fieldPlayer->mMap->mIsCompe != 0) {
-                        fieldPlayer->mModeField->RequestMenu(9, 0, 0, 0);
+                        fieldPlayer->mModeField->RequestMenu(FIELD_MENU_REQUEST_CLOSE, 0, 0, 0);
                         fieldPlayer->mState = FIELD_PLAYER_STATE_COMPE_QUIT_ASK;
                     } else {
                         fieldPlayer->mModeField->OpenPlayerMenu(fieldPlayer->mPlayerIndex, FALSE);
@@ -4991,13 +4992,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             SetPartnerGaugeFraction(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex), partnerGaugeFraction);
             if (hitPoints <= 0 || fieldPlayer->mCaptureMap->IsTimeUp() != FALSE) {
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_ESCAPE);
                 }
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_PEN);
                 }
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_RETURN);
                 }
                 fieldPlayer->mCaptureMap->StopCapture();
                 if (fieldPlayer->mModeField->mMenuMgr->mHp <= 0) {
@@ -5037,13 +5038,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mCaptureMap->IsCaptureFinished() != FALSE &&
                 fieldPlayer->mCaptureMap->AreAllPokemonCaptured() != FALSE) {
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_ESCAPE);
                 }
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_PEN);
                 }
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_RETURN);
                 }
                 fieldPlayer->mCaptureMap->SetTimerEnabled(FALSE);
                 fieldPlayer->mCaptureMap->StopCapture();
@@ -5055,13 +5056,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mCaptureMap->IsCaptureFinished() != FALSE &&
                 fieldPlayer->mCaptureMap->IsOnlyKind3ActiveOnMap() != FALSE) {
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_ESCAPE);
                 }
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_PEN);
                 }
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_RETURN);
                 }
                 fieldPlayer->mCaptureMap->StopCapture();
                 fieldPlayer->mCaptureResults.mEndKind = CAPTURE_END_ONLY_KIND3;
@@ -5073,13 +5074,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
+                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_ESCAPE);
             }
             if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
+                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_PEN);
             }
             if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
-                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
+                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_RETURN);
             }
             fieldPlayer->mModeField->StopCurrentSoundSeq(30);
             fieldPlayer->mCaptureMap->StopCapture();
@@ -5121,9 +5122,9 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            RequestDetailMenu(fieldPlayer->mModeField->mMenuMgr, 6, fieldPlayer->mNewPokemonIds[0],
-                              GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewPokemonIds[0])),
-                              0);
+            RequestDetailMenu(
+                fieldPlayer->mModeField->mMenuMgr, MENU_KIND_POKEMON_NEW_ENTRY, fieldPlayer->mNewPokemonIds[0],
+                GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewPokemonIds[0])), 0);
             fieldPlayer->mStep = 40;
             fieldPlayer->mState = FIELD_PLAYER_STATE_NEW_POKEMON_MESSAGE;
             break;
@@ -5770,7 +5771,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMessageWindowBusy(3) != FALSE) {
                 break;
             }
-            RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
+            RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
             fieldPlayer->mState = FIELD_PLAYER_STATE_MEMBER_ASK_ANSWER;
             break;
         case FIELD_PLAYER_STATE_MEMBER_ASK_ANSWER: {
@@ -5893,7 +5894,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMessageWindowBusy(3) != FALSE) {
                 break;
             }
-            RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
+            RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
             fieldPlayer->mStep = 0;
             fieldPlayer->mState = FIELD_PLAYER_STATE_SOLO_ANSWER;
             break;
@@ -6257,7 +6258,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMessageWindowBusy(3) != FALSE) {
                 break;
             }
-            RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
+            RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
             fieldPlayer->mStep = 0;
             fieldPlayer->mState = FIELD_PLAYER_STATE_MAP_CHANGE_ANSWER;
             break;
@@ -6387,16 +6388,16 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     statOrMissionId = GetStat(gPlayStats, 0x11000013);
                     fieldPlayer->mLoadedSave = (GameData *) ::operator new(0x56e0);
                     readResult = ReadSaveFile(gSaveFileMgr, fieldPlayer->mLoadedSave, sizeof(CommonData), 0);
-                    if (readResult == 0) {
+                    if (readResult == SAVE_FILE_RESULT_OK) {
                         DC_FlushRange(fieldPlayer->mLoadedSave, sizeof(CommonData));
                         fieldPlayer->mLoadedSave->mDeliveryFlags = gGameData->mDeliveryFlags;
                         SetCommonData(gGameData, fieldPlayer->mLoadedSave);
-                    } else if ((u32) (readResult - 1) <= 1) {
+                    } else if ((u32) (readResult - SAVE_FILE_RESULT_NEEDS_FORMAT) <= 1) {
                         InitCommonData(fieldPlayer->mLoadedSave);
                         SetCommonData(gGameData, fieldPlayer->mLoadedSave);
                         ::operator delete(fieldPlayer->mLoadedSave);
                         fieldPlayer->mLoadedSave = NULL;
-                    } else if ((u32) (readResult - 3) <= 2) {
+                    } else if ((u32) (readResult - SAVE_FILE_RESULT_FAILED) <= 2) {
                         ::operator delete(fieldPlayer->mLoadedSave);
                         fieldPlayer->mLoadedSave = NULL;
                         fieldPlayer->mStep = 0;
@@ -6405,16 +6406,16 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     }
                     if (fieldPlayer->mLoadedSave != NULL) {
                         readResult = ReadSaveFile(gSaveFileMgr, &fieldPlayer->mLoadedSave->mSaveData, 0x30d4, 1);
-                        if (readResult == 0) {
+                        if (readResult == SAVE_FILE_RESULT_OK) {
                             DC_FlushRange(&fieldPlayer->mLoadedSave->mSaveData, 0x30d4);
                             ApplySaveData(gGameData, &fieldPlayer->mLoadedSave->mSaveData);
                             ::operator delete(fieldPlayer->mLoadedSave);
-                        } else if ((u32) (readResult - 1) <= 1) {
+                        } else if ((u32) (readResult - SAVE_FILE_RESULT_NEEDS_FORMAT) <= 1) {
                             InitSaveData(&fieldPlayer->mLoadedSave->mSaveData);
                             ApplySaveData(gGameData, &fieldPlayer->mLoadedSave->mSaveData);
                             ::operator delete(fieldPlayer->mLoadedSave);
                             fieldPlayer->mLoadedSave = NULL;
-                        } else if ((u32) (readResult - 3) <= 2) {
+                        } else if ((u32) (readResult - SAVE_FILE_RESULT_FAILED) <= 2) {
                             ::operator delete(fieldPlayer->mLoadedSave);
                             fieldPlayer->mLoadedSave = NULL;
                             fieldPlayer->mStep = 0;
@@ -6445,7 +6446,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         window = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
-                        RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
+                        RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
                         fieldPlayer->mStep = 2000;
                     }
                 }
@@ -6491,7 +6492,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         window = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
-                        RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
+                        RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
                         fieldPlayer->mStep = 4100;
                     }
                 }
@@ -6883,7 +6884,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 window = ShowMessageWithArgs(3, messageIdOrScore, 0, 0, 0, 0);
                 window->mKeyWaitFgmNumber = 0;
                 window->mEndFgmNumber = 0;
-                RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
+                RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
                 fieldPlayer->mStep = 1;
                 break;
             }
@@ -7152,14 +7153,15 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fileNumber = 2;
             }
             DC_FlushRange(fieldPlayer->mSaveCommonData, sizeof(CommonData));
-            if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) != 0) {
+            if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) !=
+                SAVE_FILE_RESULT_OK) {
                 fieldPlayer->mStep = 0;
                 fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                 break;
             }
             DC_FlushRange(fieldPlayer->mSaveData, sizeof(SaveData));
             status = WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), fileNumber, 0);
-            if (status != 0 && status != 6) {
+            if (status != SAVE_FILE_RESULT_OK && status != SAVE_FILE_RESULT_PENDING) {
                 fieldPlayer->mStep = 0;
                 fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                 break;
@@ -7171,10 +7173,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
         case FIELD_PLAYER_STATE_SAVE_WAIT: {
             if (fieldPlayer->mStep == 0) {
                 status = AdvanceSaveRequests(gSaveFileMgr);
-                if (status == 6) {
+                if (status == SAVE_FILE_RESULT_PENDING) {
                     break;
                 }
-                if (status == 0) {
+                if (status == SAVE_FILE_RESULT_OK) {
                     fieldPlayer->mStep = 1;
                     fieldPlayer->mModeField->ModeBase::StopCurrentSoundSeq(30);
                     break;
@@ -7404,7 +7406,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 SetVariable(gMissionState, 0x1000d7, 0);
                 ResetPendingCount(gGameData);
                 BuildCommonData(gGameData, fieldPlayer->mSaveCommonData);
-                if (ReadSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), 1) != 0) {
+                if (ReadSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), 1) != SAVE_FILE_RESULT_OK) {
                     delete fieldPlayer->mSaveCommonData;
                     fieldPlayer->mSaveCommonData = NULL;
                     delete fieldPlayer->mSaveData;
@@ -7417,14 +7419,15 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 CopyProgressToSaveData(gGameData, fieldPlayer->mSaveData);
                 ApplySaveData(gGameData, fieldPlayer->mSaveData);
                 DC_FlushRange(fieldPlayer->mSaveCommonData, sizeof(CommonData));
-                if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) != 0) {
+                if (WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveCommonData, sizeof(CommonData), 0, 0) !=
+                    SAVE_FILE_RESULT_OK) {
                     fieldPlayer->mStep = 0;
                     fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                     break;
                 }
                 DC_FlushRange(fieldPlayer->mSaveData, sizeof(SaveData));
                 status = WriteSaveFile(gSaveFileMgr, fieldPlayer->mSaveData, sizeof(SaveData), 1, 0);
-                if (status != 0 && status != 6) {
+                if (status != SAVE_FILE_RESULT_OK && status != SAVE_FILE_RESULT_PENDING) {
                     fieldPlayer->mStep = 0;
                     fieldPlayer->mState = FIELD_PLAYER_STATE_SAVE_ERROR;
                     break;
@@ -7432,12 +7435,12 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = 3;
             } else if (step == 3) {
                 status = AdvanceSaveRequests(gSaveFileMgr);
-                if (status != 6) {
+                if (status != SAVE_FILE_RESULT_PENDING) {
                     delete fieldPlayer->mSaveCommonData;
                     fieldPlayer->mSaveCommonData = NULL;
                     delete fieldPlayer->mSaveData;
                     fieldPlayer->mSaveData = NULL;
-                    if (status == 0) {
+                    if (status == SAVE_FILE_RESULT_OK) {
                         fieldPlayer->mStep = 4;
                     } else {
                         fieldPlayer->mStep = 0;
@@ -7476,7 +7479,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 fieldPlayer->CreatePartyMap();
-                fieldPlayer->mModeField->RequestMenu(11, 0, 0, 0);
+                fieldPlayer->mModeField->RequestMenu(FIELD_MENU_REQUEST_POKEMON_FROM_MAP, 0, 0, 0);
                 fieldPlayer->mStep = 1;
                 break;
             }
@@ -7499,7 +7502,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->mModeField->StartMainFadeToBlack(20);
             fieldPlayer->mState = FIELD_PLAYER_STATE_PARTY_MAP_DELETE;
             if (fieldPlayer->mPartyOverLimit != 0) {
-                fieldPlayer->mModeField->RequestMenu(9, 0, 0, 0);
+                fieldPlayer->mModeField->RequestMenu(FIELD_MENU_REQUEST_CLOSE, 0, 0, 0);
                 break;
             }
             RequestPlayerMenu(fieldPlayer->mModeField->mMenuMgr);
@@ -8178,7 +8181,7 @@ Map *FieldPlayer::CreateCaptureMap() {
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 1;
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
                     mapParams.mSecondSpawnCount++;
-                } else if (memberCharacter->GetLineType() != 0 && memberCharacter->GetLineType() != 17 &&
+                } else if (memberCharacter->GetLineType() != LINE_TYPE_NORMAL && memberCharacter->GetLineType() != 17 &&
                            memberCharacter->GetLineType() != 18 && IsAllowedCharacter(memberCharacter) != FALSE) {
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies = memberCharacter->GetSpeciesId();
                     mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 0;
@@ -9134,7 +9137,7 @@ void FieldPlayer::UpdateHelpers() {
                     window->mEndFgmNumber = 0;
                 }
             } else if (IsMessageWindowBusy(3) == FALSE) {
-                RequestMenuByKind(gMenuMgr, 7, 0x80, 0x60, 0);
+                RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 0x80, 0x60, 0);
                 mHelpState = FIELD_HELP_ASK;
             }
         }
@@ -9824,14 +9827,14 @@ BOOL FieldPlayer::SetMenuItem19Enabled(BOOL enabled) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mNoPartners == 0) || mTrialRequested != 0) {
             x = mModeField->mMenuMgr->mMenu;
             if (x != NULL) {
-                x->SetMenuIconKindParked(19, FALSE);
+                x->SetMenuIconKindParked(MENU_ICON_KIND_PEN, FALSE);
             }
             return TRUE;
         }
     } else {
         x = mModeField->mMenuMgr->mMenu;
         if (x != NULL) {
-            x->SetMenuIconKindParked(19, TRUE);
+            x->SetMenuIconKindParked(MENU_ICON_KIND_PEN, TRUE);
         }
         return TRUE;
     }
@@ -9847,14 +9850,14 @@ BOOL FieldPlayer::SetMenuItem18Enabled(BOOL enabled) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mIcon18Forbidden == 0) || mTrialRequested != 0) {
             x = mModeField->mMenuMgr->mMenu;
             if (x != NULL) {
-                x->SetMenuIconKindParked(18, FALSE);
+                x->SetMenuIconKindParked(MENU_ICON_KIND_ESCAPE, FALSE);
             }
             return TRUE;
         }
     } else {
         x = mModeField->mMenuMgr->mMenu;
         if (x != NULL) {
-            x->SetMenuIconKindParked(18, TRUE);
+            x->SetMenuIconKindParked(MENU_ICON_KIND_ESCAPE, TRUE);
         }
         return TRUE;
     }

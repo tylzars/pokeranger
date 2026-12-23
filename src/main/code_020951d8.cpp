@@ -114,116 +114,116 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
         switch (channel->mCommand->mOp) {
             case 0:
                 break;
-            case 1:
+            case YAKUMONO_OP_WAIT:
                 channel->mWaitTimer = channel->mCommand->mArg1;
                 break;
-            case 2:
+            case YAKUMONO_OP_STOP:
                 channel->mWaitTimer = -1;
                 channel->mCommand--;
                 break;
-            case 24:
+            case YAKUMONO_OP_STOP_AND_CARRY:
                 commands->mCarriedCommands = channel->mCommand + 1;
                 channel->mWaitTimer = -1;
                 channel->mCommand--;
                 break;
-            case 3:
+            case YAKUMONO_OP_LOOP_START:
                 channel->mLoopCount = 0;
                 channel->mLoopLimit = channel->mCommand->mArg1;
                 break;
-            case 4:
+            case YAKUMONO_OP_LOOP_END:
                 if (channel->mLoopLimit != -1) {
                     channel->mLoopCount = channel->mLoopCount + 1;
                     if (channel->mLoopCount >= channel->mLoopLimit) {
                         break;
                     }
                 }
-                while (channel->mCommand->mOp != 3) {
+                while (channel->mCommand->mOp != YAKUMONO_OP_LOOP_START) {
                     channel->mCommand--;
                 }
                 break;
-            case 5:
+            case YAKUMONO_OP_OFFSET:
                 commands->mOffsetX = channel->mCommand->mArg1;
                 commands->mOffsetY = channel->mCommand->mArg2;
                 break;
-            case 6:
+            case YAKUMONO_OP_RANDOM_OFFSET_X:
                 commands->mOffsetX =
                     channel->mCommand->mArg1 +
                     RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
-            case 7:
+            case YAKUMONO_OP_RANDOM_OFFSET_Y:
                 commands->mOffsetY =
                     channel->mCommand->mArg1 +
                     RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
-            case 8:
+            case YAKUMONO_OP_ADD_OFFSET:
                 commands->mOffsetX = commands->mOffsetX + channel->mCommand->mArg1;
                 commands->mOffsetY = commands->mOffsetY + channel->mCommand->mArg2;
                 break;
-            case 25: {
+            case YAKUMONO_OP_MOVE_Z: {
                 Vec3 position = *GetYakumonoMovePosition(yakumono);
                 position.z += channel->mCommand->mArg1 << 9;
                 SetYakumonoMovePosition(yakumono, &position);
                 break;
             }
-            case 9:
+            case YAKUMONO_OP_TURN:
                 yakumono->mAngle = yakumono->mAngle - (channel->mCommand->mArg1 << 16) / 360;
                 break;
-            case 10:
+            case YAKUMONO_OP_CLIP:
                 commands->mClipStart = commands->mClipHeight;
                 commands->mClipEnd = channel->mCommand->mArg2;
                 commands->mClipFrames = 0;
                 commands->mClipFrameCount = channel->mCommand->mArg1;
                 break;
-            case 11:
+            case YAKUMONO_OP_ADD_COLOR_FADE:
                 StartColorFade(&commands->mAddColorFade, 0x7fff, 31, channel->mCommand->mArg1);
                 break;
-            case 12:
+            case YAKUMONO_OP_DARKEN:
                 StartColorFade(&commands->mMultiplyColorFade, 0, 31, channel->mCommand->mArg1);
                 break;
-            case 13:
+            case YAKUMONO_OP_RESTORE_COLOR:
                 StartColorFade(&commands->mMultiplyColorFade, 0x7fff, 31, channel->mCommand->mArg1);
                 StartColorFade(&commands->mAddColorFade, 0, 31, channel->mCommand->mArg1);
                 break;
-            case 14:
+            case YAKUMONO_OP_ALPHA:
                 commands->mAlphaStart = commands->mAlphaLevel;
                 commands->mAlphaEnd = channel->mCommand->mArg2;
                 commands->mAlphaFrames = 0;
                 commands->mAlphaFrameCount = channel->mCommand->mArg1;
                 break;
-            case 23:
+            case YAKUMONO_OP_EFFECT_OFFSET:
                 commands->mEffectOffsetX = channel->mCommand->mArg1;
                 commands->mEffectOffsetY = channel->mCommand->mArg2;
                 break;
-            case 15:
+            case YAKUMONO_OP_RANDOM_EFFECT_OFFSET_X:
                 commands->mEffectOffsetX =
                     channel->mCommand->mArg1 +
                     RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
-            case 16:
+            case YAKUMONO_OP_RANDOM_EFFECT_OFFSET_Y:
                 commands->mEffectOffsetY =
                     channel->mCommand->mArg1 +
                     RandomBelow(&gMapMgr->mRandom, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
-            case 17:
+            case YAKUMONO_OP_SPAWN_EFFECT:
                 SpawnYakumonoEffect(commands, yakumono, channel->mCommand->mArg1);
                 break;
-            case 18:
+            case YAKUMONO_OP_SHRINK_EFFECTS:
                 commands->mShrinkFrames = 0;
                 commands->mShrinkFrameCount = channel->mCommand->mArg1;
                 break;
-            case 19:
+            case YAKUMONO_OP_STOP_EFFECTS:
                 StopYakumonoEffects(commands, channel->mCommand->mArg1);
                 break;
-            case 20:
+            case YAKUMONO_OP_ACTION:
                 SetYakumonoAction(yakumono, channel->mCommand->mArg1);
                 break;
-            case 21:
+            case YAKUMONO_OP_PAUSE_ANIM:
                 SetCharacterAnimPaused(yakumono, TRUE);
                 break;
-            case 22:
+            case YAKUMONO_OP_RESUME_ANIM:
                 SetCharacterAnimPaused(yakumono, FALSE);
                 break;
-            case 26:
+            case YAKUMONO_OP_SOUND:
                 if (channel->mCommand->mArg1 == 0) {
                     StopYakumonoSound(yakumono, channel->mCommand->mArg2);
                 } else {

@@ -73,15 +73,15 @@ void SetupTrialMap(Trial *trial) {
     SetMenuHpGaugePartnerFraction(gMenuMgr, 0);
     SetMenuHpGaugePartnerMax(gMenuMgr, 0);
     command = trial->mCommands;
-    while (command->mKind != 3) {
+    while (command->mKind != TRIAL_COMMAND_START) {
         // runs the set-up commands up to the start command, then creates the map
         switch (command->mKind) {
-            case 1:
+            case TRIAL_COMMAND_MAP:
                 params.mMapId = command->mArg1;
                 command++;
                 break;
 
-            case 21:
+            case TRIAL_COMMAND_INPUT:
                 if (command->mVariant == 17) {
                     gInputMgr->mInput.mDisabled = TRUE;
                     gInputMgr->mCaptureLineInput.mDisabled = TRUE;
@@ -100,7 +100,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 28:
+            case TRIAL_COMMAND_SOUND:
                 if (command->mVariant == 77) {
                     trial->mSoundSeqId = command->mArg2;
                 } else if (command->mVariant == 78) {
@@ -109,7 +109,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 11:
+            case TRIAL_COMMAND_TIMER:
                 if (command->mVariant == 16) {
                     trial->mUseTimer = TRUE;
                     trial->mTimeCountsUp = FALSE;
@@ -127,7 +127,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 27:
+            case TRIAL_COMMAND_SCORE:
                 if (command->mVariant == 16) {
                     params.mScoringEnabled = 1;
                 } else {
@@ -136,7 +136,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 15:
+            case TRIAL_COMMAND_HP:
                 if (command->mVariant == 16) {
                     trial->mUseHp = TRUE;
                     k = command->mArg1;
@@ -162,7 +162,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 16:
+            case TRIAL_COMMAND_PEN_ICON:
                 if (command->mVariant == 16) {
                     params.mIcon19Allowed = 1;
                     trial->mIcon19Allowed = TRUE;
@@ -173,7 +173,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 12:
+            case TRIAL_COMMAND_SPAWN:
                 if (command->mVariant == 2 || command->mVariant == 35) {
                     pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
                     for (j = 0; j < pickCount; j++) {
@@ -238,7 +238,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 17:
+            case TRIAL_COMMAND_ESCAPE_ICON:
                 if (command->mVariant == 16) {
                     params.mIcon18Allowed = 1;
                 } else if (command->mVariant == 17) {
@@ -247,7 +247,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 25:
+            case TRIAL_COMMAND_LINE_AND_PARTNER:
                 if (command->mVariant == 70) {
                     if (command->mArg1 > 0) {
                         lineParam = command->mArg1;
@@ -265,7 +265,7 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 26:
+            case TRIAL_COMMAND_TIME_PENALTY:
                 if (command->mVariant == 53) {
                     params.mTimePenaltyEnabled = 0;
                 } else if (command->mArg1 == 52) {
@@ -274,9 +274,9 @@ void SetupTrialMap(Trial *trial) {
                 command++;
                 break;
 
-            case 23:
+            case TRIAL_COMMAND_FIRST_CHARACTER:
 
-            case 24:
+            case TRIAL_COMMAND_SECOND_CHARACTER:
                 i = command->mKind - 22;
                 if (command->mVariant == 66) {
                     trial->mCharacters[i - 1].mPinned = TRUE;

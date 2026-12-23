@@ -95,7 +95,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             }
             // A save store that will not open gives one result; a missing or bad save file gives another.
             switch (ReadSaveFileByName(gSaveFileMgr, missionData->mMissionFile, saveSize, name)) {
-                case 0:
+                case SAVE_FILE_RESULT_OK:
                     if (saveSize > 0) {
                         DC_FlushRange(missionData->mMissionFile, saveSize);
                         loaded = 1;
@@ -104,13 +104,13 @@ s32 LoadMissionFile(MissionData *missionData) {
                         result = 2;
                     }
                     break;
-                case 1:
-                case 3:
-                case 4:
+                case SAVE_FILE_RESULT_NEEDS_FORMAT:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
                     result = 2;
                     break;
-                case 2:
-                case 5:
+                case SAVE_FILE_RESULT_NO_DATA:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     result = 3;
                     break;
             }

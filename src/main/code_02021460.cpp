@@ -37,7 +37,7 @@ void SetupLineDraw(CaptureLine *line) {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     type = line->mType;
     if (line->mTypeDescs[type] == 0) {
-        type = 0;
+        type = LINE_TYPE_NORMAL;
     }
     texture = &line->mTextures[type];
     reg_G3_TEXIMAGE_PARAM = 0x4c920000 | (GetVramTextureOffset(texture) >> 3);
@@ -67,7 +67,7 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
     LineEdge *edge;
     // A scrolling line shifts its texture every frame, though two line types keep it still.
     if (scrolls != 0) {
-        if (line->mType != 3 && line->mType != 6) {
+        if (line->mType != LINE_TYPE_JIMEN && line->mType != LINE_TYPE_IWA) {
             texturePosition = ((line->mTextureScroll >> 12 & 15) << 12) - 0x800;
         }
         line->mTextureScroll = line->mTextureScroll - 0x1000;
@@ -216,7 +216,7 @@ BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCoun
     for (i = 0; i < insideCount; i++) {
         Pokemon *looped = inside[i];
         AddCharacterLoop(line, TRUE, looped, &loopFgm, insideCount);
-        if (line->mType == 1) {
+        if (line->mType == LINE_TYPE_KAKUTOU) {
             AddRepeatLoops(line, looped, insideCount);
         }
     }

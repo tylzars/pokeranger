@@ -229,7 +229,7 @@ FactoryBase *ModeTitle::UpdateMode() {
     }
     menu = mMenu->GetMenuId();
     if (nextMenu != menu) {
-        if (nextMenu == 26) {
+        if (nextMenu == MENU_ID_EXIT) {
             switch (mMenu->GetMenuExitChoice()) {
                 case 0:
                 case FILE_CHOICE_SET_UP:
@@ -309,10 +309,11 @@ void ModeTitle::UpdateVolumeFade() {
 // Builds the file select menu: the player summary, the menu kind and the item windows.
 MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     : MenuBase(params), mSaveFrontFile(0), mSaveBgFile(0), mSaveFrontBg(0), mSaveBg(0), mCharsBlock(0),
-      mPaletteBlock(0), mMessageWindow(0), mPromptButtons(32, 2), mSaveResult(7), mMessageArgText(0), mRankIconFile(0),
-      mSaveIconFile(0), mSaveSelectIconFile(0), mWirelessIconFile(0), mRnetIconFile(0), mSaveIcon(0),
-      mSaveSelectIcon(0), mWirelessIcon(0), mRnetIcon(0), mInputDelayTimer(0), mReturnTimer(1200), mUnk_7008(0),
-      mBlinkTimer(60), mMenuKind(FILE_MENU_KIND_NEW), mChoice(0), mState(FILE_SELECT_STATE_ENTER), mShowsTitleFirst(1) {
+      mPaletteBlock(0), mMessageWindow(0), mPromptButtons(32, 2), mSaveResult(SAVE_FILE_RESULT_NONE),
+      mMessageArgText(0), mRankIconFile(0), mSaveIconFile(0), mSaveSelectIconFile(0), mWirelessIconFile(0),
+      mRnetIconFile(0), mSaveIcon(0), mSaveSelectIcon(0), mWirelessIcon(0), mRnetIcon(0), mInputDelayTimer(0),
+      mReturnTimer(1200), mUnk_7008(0), mBlinkTimer(60), mMenuKind(FILE_MENU_KIND_NEW), mChoice(0),
+      mState(FILE_SELECT_STATE_ENTER), mShowsTitleFirst(1) {
     vu16 fillValue;
     SaveData *saveData;
     s32 i;
@@ -367,13 +368,13 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     if (isFirstMenu != 0) {
         mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData, 0x30d4, 2);
         switch (mSaveResult) {
-            case 0:
-            case 6:
+            case SAVE_FILE_RESULT_OK:
+            case SAVE_FILE_RESULT_PENDING:
                 mState = FILE_SELECT_STATE_LOAD_WAIT;
                 break;
-            case 3:
-            case 4:
-            case 5:
+            case SAVE_FILE_RESULT_FAILED:
+            case SAVE_FILE_RESULT_UNREADABLE:
+            case SAVE_FILE_RESULT_BAD_DATA:
                 mState = FILE_SELECT_STATE_ERROR_FADE;
                 break;
         }
@@ -497,7 +498,7 @@ s32 MenuFileSelect::UpdateMenu() {
         case FILE_SELECT_STATE_LOAD_WAIT:
             mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
-                case 0: {
+                case SAVE_FILE_RESULT_OK: {
                     u16 *argText;
                     if (mSaveData.mScenarioNameId != 0) {
                         argText = GetKindText(gMessageTextMgr, 7, mSaveData.mScenarioNameId);
@@ -512,9 +513,9 @@ s32 MenuFileSelect::UpdateMenu() {
                     mState = FILE_SELECT_STATE_ENTER;
                     break;
                 }
-                case 3:
-                case 4:
-                case 5:
+                case SAVE_FILE_RESULT_FAILED:
+                case SAVE_FILE_RESULT_UNREADABLE:
+                case SAVE_FILE_RESULT_BAD_DATA:
                     mState = FILE_SELECT_STATE_ERROR_FADE;
                     break;
             }
@@ -542,7 +543,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
-            if (mSaveResult == 4) {
+            if (mSaveResult == SAVE_FILE_RESULT_UNREADABLE) {
                 mMessageWindow = ShowMessageWithArgs(6, 0x012e0066, 0, 0, 0, 0);
             } else {
                 mMessageWindow = ShowMessageWithArgs(6, 0x012e006e, 0, 0, 0, 0);
@@ -557,7 +558,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             // One kind of failure stops here for good, with reset turned off.
-            if (mSaveResult == 4) {
+            if (mSaveResult == SAVE_FILE_RESULT_UNREADABLE) {
                 gModeMgr->mResetEnabled = 0;
                 break;
             }
@@ -571,7 +572,7 @@ s32 MenuFileSelect::UpdateMenu() {
             // Otherwise the suspend data is erased once the message is closed, and the menu opens.
             StartSubFadeToBlack(30);
             EraseHazelSaveFile(gSaveFileMgr);
-            mSaveResult = 7;
+            mSaveResult = SAVE_FILE_RESULT_NONE;
             mState = FILE_SELECT_STATE_MENU_OPEN;
             gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
             gModeTitle->mAnimation.RequestStream();
@@ -621,7 +622,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             // Suspend data loaded correctly: offer to resume before the menu.
-            if (mSaveResult == 0) {
+            if (mSaveResult == SAVE_FILE_RESULT_OK) {
                 mState = FILE_SELECT_STATE_RESUME_FADE;
                 mMenuFgm.Play(SE_ENTER_A);
                 StartMainFadeToBlack(30);
@@ -746,9 +747,9 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             if (mChoice == FILE_CHOICE_SET_UP) {
-                return 21;
+                return MENU_ID_SET_UP;
             }
-            return 26;
+            return MENU_ID_EXIT;
         case FILE_SELECT_STATE_RESUME_FADE:
             if (IsMainScreenFadeDone() == FALSE) {
                 break;
@@ -790,7 +791,7 @@ s32 MenuFileSelect::UpdateMenu() {
         case FILE_SELECT_STATE_RESUME_ANSWER: {
             s32 menuPick = GetMenuPick(touchX, touchY);
             switch (menuPick) {
-                case 14:
+                case MENU_ICON_KIND_YES:
                     mMenuFgm.Play(SE_TAP_A);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -800,7 +801,7 @@ s32 MenuFileSelect::UpdateMenu() {
                         delete mMessageWindow;
                     }
                     break;
-                case 15:
+                case MENU_ICON_KIND_NO:
                     mMenuFgm.Play(SE_TAPCANCEL);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -853,7 +854,7 @@ s32 MenuFileSelect::UpdateMenu() {
         case FILE_SELECT_STATE_DISCARD_ANSWER: {
             s32 menuPick = GetMenuPick(touchX, touchY);
             switch (menuPick) {
-                case 14:
+                case MENU_ICON_KIND_YES:
                     mMenuFgm.Play(SE_TAP_A);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -863,7 +864,7 @@ s32 MenuFileSelect::UpdateMenu() {
                         delete mMessageWindow;
                     }
                     break;
-                case 15:
+                case MENU_ICON_KIND_NO:
                     mMenuFgm.Play(SE_TAPCANCEL);
                     CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -882,7 +883,7 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_MENU_OPEN;
             StartSubFadeToBlack(30);
             EraseHazelSaveFile(gSaveFileMgr);
-            mSaveResult = 7;
+            mSaveResult = SAVE_FILE_RESULT_NONE;
             gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
             gModeTitle->mAnimation.RequestStream();
             break;
@@ -924,7 +925,7 @@ s32 MenuFileSelect::UpdateMenu() {
             StartSubFadeToBlack(60);
             break;
     }
-    return 30;
+    return MENU_ID_FILE_SELECT;
 }
 
 static inline FontHolder *LoadFileSelectFont() {
@@ -951,10 +952,10 @@ s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
-                return 14;
+                return MENU_ICON_KIND_YES;
             }
             if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
-                return 15;
+                return MENU_ICON_KIND_NO;
             }
         }
     }
@@ -1227,7 +1228,7 @@ s32 MenuFileSelect::GetMenuExitChoice() {
 }
 
 s32 MenuFileSelect::GetMenuId() {
-    return 30;
+    return MENU_ID_FILE_SELECT;
 }
 
 void MenuFileSelect::DrawMenu() {}

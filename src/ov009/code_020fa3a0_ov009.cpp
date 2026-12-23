@@ -90,16 +90,16 @@ BOOL ConfirmPrompt::UpdateConfirmPrompt() {
     pressed = GetPressedKeys(&gInputMgr->mInput);
     if (IsAnyMenuIconOpen(&mPromptButtons) != FALSE && (pressed & (KEY_A | KEY_B | KEY_TOUCH)) != 0) {
         icon = GetTouchedMenuIcon(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-        if ((icon == 14 && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_A) != 0) {
+        if ((icon == MENU_ICON_KIND_YES && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_A) != 0) {
             mConfirmed = TRUE;
             mFgmHandle.Play(SE_TAP_A);
-            CloseMenuIcons(&mPromptButtons, 14, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,
-                           5);
-        } else if ((icon == 15 && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_B) != 0) {
+            CloseMenuIcons(&mPromptButtons, MENU_ICON_KIND_YES, MENU_ICON_STATE_RETURN_RELEASE,
+                           MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
+        } else if ((icon == MENU_ICON_KIND_NO && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_B) != 0) {
             mConfirmed = FALSE;
             mFgmHandle.Play(SE_TAPCANCEL);
-            CloseMenuIcons(&mPromptButtons, 15, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,
-                           5);
+            CloseMenuIcons(&mPromptButtons, MENU_ICON_KIND_NO, MENU_ICON_STATE_RETURN_RELEASE,
+                           MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
         }
     }
     if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
@@ -134,7 +134,7 @@ BOOL SaveDialog::Update() {
 BOOL Saving::Update() {
     if (mSaveFrames == SAVING_WRITE_FRAME) {
         DC_FlushRange(mSaveBuffer, sizeof(GameDataCopy));
-        if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), 0, FALSE) == 0) {
+        if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), 0, FALSE) == SAVE_FILE_RESULT_OK) {
             s32 result;
             DC_FlushRange(&mSaveBuffer->mSaveData, sizeof(SaveDataCopy));
             result = WriteSaveFile(gSaveFileMgr, &mSaveBuffer->mSaveData, sizeof(SaveDataCopy), 1, FALSE);
@@ -148,8 +148,8 @@ BOOL Saving::Update() {
         if (mFailed == FALSE) {
             if (mSaveRequestsDone == FALSE) {
                 u32 requestResult = AdvanceSaveRequests(gSaveFileMgr);
-                if (requestResult != 6) {
-                    if (requestResult != 0) {
+                if (requestResult != SAVE_FILE_RESULT_PENDING) {
+                    if (requestResult != SAVE_FILE_RESULT_OK) {
                         mFailed = TRUE;
                         return TRUE;
                     }

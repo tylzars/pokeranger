@@ -38,7 +38,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
     params.mIsReleaseMap = 0;
     while (running) {
         switch (command->mKind) {
-            case 12:
+            case TRIAL_COMMAND_SPAWN:
                 // Spawns placed at random around the middle of the map.
                 if (command->mVariant == 2 || command->mVariant == 35) {
                     pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
@@ -109,7 +109,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 }
                 command++;
                 break;
-            case 22:
+            case TRIAL_COMMAND_ARROW:
                 // Show the arrow at a screen position, turned to point the way the command says.
                 if (command->mVariant == 62) {
                     Vec3 upPos = trial->mMap->mOrigin;
@@ -160,7 +160,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 }
                 command++;
                 break;
-            case 17:
+            case TRIAL_COMMAND_ESCAPE_ICON:
                 if (command->mVariant == 16) {
                     trial->mMap->SetMapIcon18Allowed(TRUE);
                     trial->mMap->SetMapIcon18Locked(FALSE);
@@ -170,7 +170,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 }
                 command++;
                 break;
-            case 25:
+            case TRIAL_COMMAND_LINE_AND_PARTNER:
                 if (command->mVariant == 70) {
                     maxLineLength = command->mArg1;
                     if (maxLineLength == 0) {
@@ -190,7 +190,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 }
                 command++;
                 break;
-            case 26:
+            case TRIAL_COMMAND_TIME_PENALTY:
                 if (command->mVariant == 53) {
                     trial->mMap->SetTimePenaltyEnabled(0);
                 } else if (command->mVariant == 52) {
@@ -198,7 +198,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 }
                 command++;
                 break;
-            case 30:
+            case TRIAL_COMMAND_MAP_EVENT:
                 // Commands that wait: ask the map to act, then come back to this command until it is done.
                 if (command->mVariant == 81) {
                     if (trial->mMapActionRunning == 0) {
