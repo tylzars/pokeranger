@@ -96,7 +96,7 @@ static inline Vec3 *ScalePlayerVecValue(const PlayerVec3 &vector, s32 scale) {
 
 static inline Vec3 GetTidePointOrSame(Map *map, const Vec3 &position) {
     MapSpecial *special = map->mUnk_1ae0;
-    return special == NULL ? position : special->func_v22((Vec3 *) &position);
+    return special == NULL ? position : special->GetTidePoint((Vec3 *) &position);
 }
 
 static inline Vec3 GetStateHeadingVector(s32 heading) {
@@ -596,7 +596,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                     EnterState28();
                     MapSpecial *special = mUnk_2f8->mUnk_1ae0;
                     if (special != NULL) {
-                        special->func_v28(1);
+                        special->SlowDownScroll(1);
                     }
                 } else {
                     Unk02003260P *link = mUnk_2f8->mUnk_1a68;

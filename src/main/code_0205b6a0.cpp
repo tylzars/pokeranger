@@ -56,16 +56,39 @@
 #include "main/code_020af688.h"
 
 #pragma thumb on
+// states of the Kiri layers of MapSpecialMountain and MapSpecialForest2
+#define KIRI_STATE_HIDDEN 0
+#define KIRI_STATE_SHOWING 1
+#define KIRI_STATE_SHOWN 2
+#define KIRI_STATE_HIDING 3
+#define DRAGON_WIND_STATE_START 0
+#define DRAGON_WIND_STATE_CALM 1
+#define DRAGON_WIND_STATE_RISE 2
+#define DRAGON_WIND_STATE_FULL 3
+#define DRAGON_WIND_STATE_FALL 4
+#define SENSOR_STATE_OFF 0
+#define SENSOR_STATE_STARTING 1
+#define SENSOR_STATE_ON 2
+#define SENSOR_YAKUMONO_OFF 79
+#define SENSOR_YAKUMONO_ON 80
+#define MAP_FGM_VOLUME_SCALE_FULL 127
+// mission state variables the map specials read and set
+#define VARIABLE_MAP_FGM_STOPPED 0x100078
+#define VARIABLE_KIRI_WHITE_SHOWN 0x100064
+#define VARIABLE_KIRI_BLACK_SHOWN 0x100073
+#define VARIABLE_ENEMYBASE_SENSOR_STATE 0x1000f
 
-static const Unk0205ceb0A data_020ddb28[2] = {{0x1ca, 0xfd}, {0, 0}};
+static const SunlightCell gSunlightCellsMap262[2] = {{0x1ca, 0xfd}, {0, 0}};
 
-static const Unk0205ceb0A data_020ddb38[2] = {{0x474, 0x288}, {0, 0}};
+static const SunlightCell gSunlightCellsMap29[2] = {{0x474, 0x288}, {0, 0}};
 
-static const Unk0205ceb0A data_020ddb30[2] = {{0x80, 0xa4}, {0, 0}};
+static const SunlightCell gSunlightCellsMap74[2] = {{0x80, 0xa4}, {0, 0}};
 
-static const Unk0205c1fcB data_020ddb4c[1] = {{0, 0, 0, 0, 0}};
+// The only row is all zero, so no tide point is built.
+static const SeaTidePointRow gSeaTidePointTable[1] = {{0, 0, 0, 0, 0}};
 
-static const Unk0205b6a0A data_020ddb5c[5] = {
+// Every row has a starting frame count of 0, so the starting state is skipped.
+static const EnemybaseSensorRow gEnemybaseSensorTable[5] = {
     {0x4000, 0, {0}, 120, 150, 210, 0},
     {0x4001, 0, {0}, 210, 150, 210, 0},
     {0x4002, 1, {0}, 90, 150, 210, 0},
@@ -73,7 +96,7 @@ static const Unk0205b6a0A data_020ddb5c[5] = {
     {0, 0, {0}, 0, 0, 0, 0},
 };
 
-static const Unk0205d34cC data_020ddb98[9] = {
+static const DragonFireTiming gDragonFireTimingTable[9] = {
     {0, 120, 120, 30, 60},   {30, 120, 120, 30, 60},  {60, 120, 120, 30, 60},
     {110, 120, 120, 30, 60}, {140, 120, 120, 30, 60}, {170, 120, 120, 30, 60},
     {220, 120, 120, 30, 60}, {250, 120, 120, 30, 60}, {280, 120, 120, 30, 60},
@@ -82,9 +105,9 @@ static const Unk0205d34cC data_020ddb98[9] = {
 enum Unk0205dbd4F { Unk0205dbd4F_0 };
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = 0;
+    mUnk_10 = NULL;
     mUnk_14 = 0;
-    mUnk_18 = 0;
+    mUnk_18 = NULL;
     mUnk_1c = 0x7f;
 }
 
@@ -94,242 +117,245 @@ inline MapFgmHandle::~MapFgmHandle() {
 
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
-static inline s32 func_0205e488_inline(Map *a) {
-    if (a->mUnk_1a68 != 0) {
-        if (a->mUnk_1a68->mUnk_0d != 0) {
-            return 1;
+static inline s32 func_0205e488_inline(Map *map) {
+    if (map->mUnk_1a68 != NULL) {
+        if (map->mUnk_1a68->mUnk_0d != 0) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-MapSpecial *func_0205e488(Map *a, Unk020519ccB *b) {
-    MapSpecial *r = 0;
-    switch (a->mUnk_04) {
+MapSpecial *CreateMapSpecial(Map *map, Unk020519ccB *savedMap) {
+    MapSpecial *mapSpecial = NULL;
+    switch (map->mUnk_04) {
         case 80:
-            r = new MapSpecialDragonWind(a);
+            mapSpecial = new MapSpecialDragonWind(map);
             break;
         case 106:
-            r = new MapSpecialDragonFire(a, func_0205e7d8(), func_0205e7d4());
+            mapSpecial = new MapSpecialDragonFire(map, func_0205e7d8(), func_0205e7d4());
             break;
         case 71:
-            r = new MapSpecialDragonFire(a, func_0205e7e4(), func_0205e7e0());
+            mapSpecial = new MapSpecialDragonFire(map, func_0205e7e4(), func_0205e7e0());
             break;
         case 29:
         case 74:
         case 262:
-            r = new MapSpecialForestSunlight(a);
+            mapSpecial = new MapSpecialForestSunlight(map);
             break;
         case 136:
-            r = new MapSpecialMountain(a);
+            mapSpecial = new MapSpecialMountain(map);
             break;
         case 263:
-            r = new MapSpecialForest2(a);
+            mapSpecial = new MapSpecialForest2(map);
             break;
         case 158:
         case 162:
-            r = new MapSpecialEnemybaseSensor(a);
+            mapSpecial = new MapSpecialEnemybaseSensor(map);
             break;
         case 45:
-            r = new MapSpecialHarbor(a);
+            mapSpecial = new MapSpecialHarbor(map);
             break;
         case 100:
-            r = new MapSpecialSouth(a);
+            mapSpecial = new MapSpecialSouth(map);
             break;
         case 28:
         case 48:
-            r = new MapSpecialZero1(a);
+            mapSpecial = new MapSpecialZero1(map);
             break;
         case 259:
-            r = new MapSpecialSeaTide(a);
+            mapSpecial = new MapSpecialSeaTide(map);
             break;
         case 204:
-            r = new MapSpecialSubmarine(a, 0, 0x3000, 0);
+            mapSpecial = new MapSpecialSubmarine(map, 0, 0x3000, 0);
             break;
         default:
-            if (func_0205e488_inline(a) == 0) {
-                r = new MapSpecial(a);
+            if (func_0205e488_inline(map) == 0) {
+                mapSpecial = new MapSpecial(map);
             }
             break;
     }
-    if (r != 0 && b != 0 && b->mUnk_1e48 != 0 && b->mUnk_1e4c == a->mUnk_04) {
-        r->func_v3(&b->mUnk_3060);
+    if (mapSpecial != NULL && savedMap != NULL && savedMap->mUnk_1e48 != 0 && savedMap->mUnk_1e4c == map->mUnk_04) {
+        mapSpecial->RestoreState(&savedMap->mUnk_3060);
     }
-    return r;
+    return mapSpecial;
 }
 
-MapSpecialFgmPoint::MapSpecialFgmPoint(Map *a, Unk0205e2d0B *b, s32 c) {
+MapSpecialFgmPoint::MapSpecialFgmPoint(Map *map, MapFgmPointParams *params, s32 count) {
     s32 i;
-    mUnk_04 = a;
-    mUnk_10 = c;
-    mUnk_12 = 127;
-    mUnk_08 = new MapFgmHandle[mUnk_10];
-    mUnk_0c = (Unk0205e2d0A *) AllocBlock(mUnk_10 * 0x30);
-    for (i = 0; i < mUnk_10; i++) {
-        Unk0205e2d0B *p;
-        mUnk_08[i].func_v8(0);
-        p = &b[i];
-        mUnk_08[i].func_v2(p->mUnk_04);
-        Vec3 v = a->mUnk_19ec;
-        mUnk_0c[i].mUnk_00 = (p->mUnk_00 << 9) + v.x;
-        Vec3 u = a->mUnk_19ec;
-        mUnk_0c[i].mUnk_04 = (p->mUnk_02 << 9) + u.z;
-        mUnk_0c[i].mUnk_08 = p->mUnk_08 << 9;
-        mUnk_0c[i].mUnk_0c = p->mUnk_0a << 9;
-        mUnk_0c[i].mUnk_10 = p->mUnk_0c;
-        mUnk_0c[i].mUnk_11 = p->mUnk_0e;
-        mUnk_0c[i].mUnk_14 = p->mUnk_04;
-        mUnk_0c[i].mUnk_18 = p->mUnk_10.mUnk_00[0];
-        mUnk_0c[i].mUnk_24 = p->mUnk_10.mUnk_00[1];
+    mMap = map;
+    mPointCount = count;
+    mVolumeScale = MAP_FGM_VOLUME_SCALE_FULL;
+    mFgmHandles = new MapFgmHandle[mPointCount];
+    mPoints = (MapFgmPoint *) AllocBlock(mPointCount * 0x30);
+    for (i = 0; i < mPointCount; i++) {
+        MapFgmPointParams *param;
+        mFgmHandles[i].func_v8(0);
+        param = &params[i];
+        mFgmHandles[i].func_v2(param->mFgmId);
+        Vec3 originForX = map->mUnk_19ec;
+        mPoints[i].mX = (param->mX << 9) + originForX.x;
+        Vec3 originForZ = map->mUnk_19ec;
+        mPoints[i].mZ = (param->mZ << 9) + originForZ.z;
+        mPoints[i].mNearExtent = param->mNearExtent << 9;
+        mPoints[i].mFarExtent = param->mFarExtent << 9;
+        mPoints[i].mNearVolume = param->mNearVolume;
+        mPoints[i].mFarVolume = param->mFarVolume;
+        mPoints[i].mFgmId = param->mFgmId;
+        mPoints[i].mFirstCondition = param->mConditions.mUnk_00[0];
+        mPoints[i].mSecondCondition = param->mConditions.mUnk_00[1];
     }
 }
 
 MapSpecialFgmPoint::~MapSpecialFgmPoint() {
     s32 i;
-    for (i = 0; i < mUnk_10; i++) {
-        mUnk_08[i].func_v4(0);
+    for (i = 0; i < mPointCount; i++) {
+        mFgmHandles[i].func_v4(0);
     }
-    delete[] mUnk_08;
-    FreeBlock(mUnk_0c);
+    delete[] mFgmHandles;
+    FreeBlock(mPoints);
 }
 
-void MapSpecialFgmPoint::func_0205e2bc(s32 a) {
-    if (a < 0) {
-        a = 0;
-    } else if (a > 127) {
-        a = 127;
+void MapSpecialFgmPoint::SetVolumeScale(s32 scale) {
+    if (scale < 0) {
+        scale = 0;
+    } else if (scale > MAP_FGM_VOLUME_SCALE_FULL) {
+        scale = MAP_FGM_VOLUME_SCALE_FULL;
     }
-    mUnk_12 = a;
+    mVolumeScale = scale;
 }
 
-void MapSpecialFgmPoint::func_0205e140() {
+void MapSpecialFgmPoint::Update() {
     s32 i;
-    s32 f = GetVariable(gMissionState, 0x100078) > 0 ? 1 : 0;
-    s32 v1 = mUnk_04->vfunc_15()->x;
-    s32 v2 = mUnk_04->vfunc_15()->z;
-    Vec3 w;
-    s32 t;
-    w.z = 0;
-    w.y = 0;
-    w.x = 0;
-    w.y = 0;
-    t = 0;
-    for (i = 0; i < mUnk_10; i++) {
-        s32 v;
-        s32 d;
-        if (f != 0) {
-            mUnk_08[i].func_v4(t);
+    s32 stopped = GetVariable(gMissionState, VARIABLE_MAP_FGM_STOPPED) > 0 ? 1 : 0;
+    s32 listenerX = mMap->vfunc_15()->x;
+    s32 listenerZ = mMap->vfunc_15()->z;
+    Vec3 delta;
+    s32 noFade;
+    delta.z = 0;
+    delta.y = 0;
+    delta.x = 0;
+    delta.y = 0;
+    noFade = 0;
+    for (i = 0; i < mPointCount; i++) {
+        s32 volume;
+        s32 distance;
+        if (stopped != 0) {
+            mFgmHandles[i].func_v4(noFade);
             continue;
         }
-        if (CheckCondition(gMissionState, &mUnk_0c[i].mUnk_18) == 0) {
+        if (CheckCondition(gMissionState, &mPoints[i].mFirstCondition) == 0) {
             continue;
         }
-        if (CheckCondition(gMissionState, &mUnk_0c[i].mUnk_24) == 0) {
+        if (CheckCondition(gMissionState, &mPoints[i].mSecondCondition) == 0) {
             continue;
         }
-        if (mUnk_08[i].func_v6() == 0) {
-            mUnk_08[i].func_v2(mUnk_0c[i].mUnk_14);
+        if (mFgmHandles[i].func_v6() == 0) {
+            mFgmHandles[i].func_v2(mPoints[i].mFgmId);
         }
-        if (mUnk_0c[i].mUnk_00 == 0 && mUnk_0c[i].mUnk_04 == 0) {
-            v = mUnk_0c[i].mUnk_10;
+        if (mPoints[i].mX == 0 && mPoints[i].mZ == 0) {
+            volume = mPoints[i].mNearVolume;
         } else {
-            if (mUnk_0c[i].mUnk_04 == 0) {
-                d = mUnk_0c[i].mUnk_00 - v1;
-                if (d < 0) {
-                    d = -d;
+            if (mPoints[i].mZ == 0) {
+                distance = mPoints[i].mX - listenerX;
+                if (distance < 0) {
+                    distance = -distance;
                 }
-            } else if (mUnk_0c[i].mUnk_00 == 0) {
-                d = mUnk_0c[i].mUnk_04 - v2;
-                if (d < 0) {
-                    d = -d;
+            } else if (mPoints[i].mX == 0) {
+                distance = mPoints[i].mZ - listenerZ;
+                if (distance < 0) {
+                    distance = -distance;
                 }
             } else {
-                w.x = mUnk_0c[i].mUnk_00 - v1;
-                w.z = mUnk_0c[i].mUnk_04 - v2;
-                d = GetVecLengthXZ(&w);
+                delta.x = mPoints[i].mX - listenerX;
+                delta.z = mPoints[i].mZ - listenerZ;
+                distance = GetVecLengthXZ(&delta);
             }
-            if (d <= mUnk_0c[i].mUnk_08) {
-                v = mUnk_0c[i].mUnk_10;
-            } else if (d >= mUnk_0c[i].mUnk_0c) {
-                v = mUnk_0c[i].mUnk_11;
+            if (distance <= mPoints[i].mNearExtent) {
+                volume = mPoints[i].mNearVolume;
+            } else if (distance >= mPoints[i].mFarExtent) {
+                volume = mPoints[i].mFarVolume;
             } else {
-                s32 q = DivideFixed(d - mUnk_0c[i].mUnk_08, mUnk_0c[i].mUnk_0c - mUnk_0c[i].mUnk_08);
-                v = ((mUnk_0c[i].mUnk_10 << 12) + q * (mUnk_0c[i].mUnk_11 - mUnk_0c[i].mUnk_10)) >> 12;
+                s32 ratio =
+                    DivideFixed(distance - mPoints[i].mNearExtent, mPoints[i].mFarExtent - mPoints[i].mNearExtent);
+                volume =
+                    ((mPoints[i].mNearVolume << 12) + ratio * (mPoints[i].mFarVolume - mPoints[i].mNearVolume)) >> 12;
             }
         }
-        if (mUnk_12 != 127) {
-            v = ((v * mUnk_12) << 12) / 127 >> 12;
+        if (mVolumeScale != MAP_FGM_VOLUME_SCALE_FULL) {
+            volume = ((volume * mVolumeScale) << 12) / MAP_FGM_VOLUME_SCALE_FULL >> 12;
         }
-        if (v != GetMapFgmVolume(&mUnk_08[i])) {
-            mUnk_08[i].func_v8(v);
+        if (volume != GetMapFgmVolume(&mFgmHandles[i])) {
+            mFgmHandles[i].func_v8(volume);
         }
     }
 }
 
-MapSpecial::MapSpecial(Map *a) : mUnk_04(0), mUnk_05(0), mUnk_06(0), mUnk_08(a), mUnk_0c(7), mUnk_10(7), mUnk_14(0) {
+MapSpecial::MapSpecial(Map *map)
+    : mDisabled(0), mPaused(0), mSunlightPaused(0), mMap(map), mUnk_0c(7), mUnk_10(7), mFgmPoints(NULL) {
     s32 i;
-    Unk02003260P *p;
-    Unk0205dbd4F k;
-    k = (Unk0205dbd4F) mUnk_08->mUnk_04;
-    p = &data_020f44bc->mUnk_6f38[k];
-    mUnk_3c.x = mUnk_3c.y = mUnk_3c.z = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 2;
-    if (p != 0) {
-        s32 t = p->mUnk_30 * 71;
-        s32 c;
-        s32 s;
-        Vec3 v;
-        if (t < 0) {
-            t += 0x6488;
-        } else if (t > 0x6488) {
-            t -= 0x6488;
+    Unk02003260P *record;
+    Unk0205dbd4F mapId;
+    mapId = (Unk0205dbd4F) mMap->mUnk_04;
+    record = &data_020f44bc->mUnk_6f38[mapId];
+    mBaseFlowX.x = mBaseFlowX.y = mBaseFlowX.z = 0;
+    mBaseFlowSpeed = 0;
+    mBaseFlowMode = 2;
+    if (record != NULL) {
+        s32 angle = record->mUnk_30 * 71;
+        s32 cosine;
+        s32 sine;
+        Vec3 direction;
+        if (angle < 0) {
+            angle += 0x6488;
+        } else if (angle > 0x6488) {
+            angle -= 0x6488;
         }
-        c = gSinCosTable[((((t < 0 ? -t : t) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        if (t >= 0) {
-            s = gSinCosTable[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        cosine = gSinCosTable[((((angle < 0 ? -angle : angle) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        if (angle >= 0) {
+            sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            s = -gSinCosTable[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        SetVec(&v, -s, 0, -c);
-        func_v11(&v);
-        func_v12((p->mUnk_34 << 9) / 60);
+        SetVec(&direction, -sine, 0, -cosine);
+        SetBaseFlowDirection(&direction);
+        SetBaseFlowSpeed((record->mUnk_34 << 9) / 60);
     }
-    if (p != 0) {
+    if (record != NULL) {
         for (i = 0; i < 4; i++) {
-            if (p->mUnk_3c[i].mUnk_04 == 1) {
-                mUnk_50[i].mUnk_04 = 2;
-            } else if (p->mUnk_3c[i].mUnk_04 == 2) {
-                mUnk_50[i].mUnk_04 = 3;
+            if (record->mUnk_3c[i].mUnk_04 == 1) {
+                mFlowKinds[i].mUnk_04 = 2;
+            } else if (record->mUnk_3c[i].mUnk_04 == 2) {
+                mFlowKinds[i].mUnk_04 = 3;
             } else {
-                mUnk_50[i].mUnk_04 = 1;
+                mFlowKinds[i].mUnk_04 = 1;
             }
-            mUnk_50[i].mUnk_08 = p->mUnk_3c[i].mUnk_05 != 0;
-            mUnk_50[i].mUnk_09 = p->mUnk_3c[i].mUnk_06 != 0;
-            func_v18(i);
+            mFlowKinds[i].mUnk_08 = record->mUnk_3c[i].mUnk_05 != 0;
+            mFlowKinds[i].mUnk_09 = record->mUnk_3c[i].mUnk_06 != 0;
+            ResetFlowKindSpeed(i);
         }
     } else {
         for (i = 0; i < 4; i++) {
-            mUnk_50[i].mUnk_04 = 2;
-            mUnk_50[i].mUnk_08 = 0;
-            mUnk_50[i].mUnk_09 = 0;
-            func_v17(i, 0);
+            mFlowKinds[i].mUnk_04 = 2;
+            mFlowKinds[i].mUnk_08 = FALSE;
+            mFlowKinds[i].mUnk_09 = FALSE;
+            SetFlowKindSpeed(i, 0);
         }
     }
-    Unk02048accN *q = data_020f44bc->mUnk_73bc;
-    if (q != 0) {
-        Unk0205e2d0B e[4];
-        for (i = 0; q->mUnk_00 != 0; q++) {
-            if (q->mUnk_00 == mUnk_08->mUnk_04) {
-                e[i].mUnk_00 = q->mUnk_04;
-                e[i].mUnk_02 = q->mUnk_06;
-                e[i].mUnk_04 = q->mUnk_08;
-                e[i].mUnk_08 = q->mUnk_0c;
-                e[i].mUnk_0a = q->mUnk_0e;
-                e[i].mUnk_0c = q->mUnk_10;
-                e[i].mUnk_0e = q->mUnk_12;
-                e[i].mUnk_10 = q->mUnk_14;
+    Unk02048accN *source = data_020f44bc->mUnk_73bc;
+    if (source != NULL) {
+        MapFgmPointParams params[4];
+        for (i = 0; source->mUnk_00 != 0; source++) {
+            if (source->mUnk_00 == mMap->mUnk_04) {
+                params[i].mX = source->mUnk_04;
+                params[i].mZ = source->mUnk_06;
+                params[i].mFgmId = source->mUnk_08;
+                params[i].mNearExtent = source->mUnk_0c;
+                params[i].mFarExtent = source->mUnk_0e;
+                params[i].mNearVolume = source->mUnk_10;
+                params[i].mFarVolume = source->mUnk_12;
+                params[i].mConditions = source->mUnk_14;
                 i++;
                 if (i == 4) {
                     break;
@@ -337,855 +363,855 @@ MapSpecial::MapSpecial(Map *a) : mUnk_04(0), mUnk_05(0), mUnk_06(0), mUnk_08(a),
             }
         }
         if (i > 0) {
-            mUnk_14 = new MapSpecialFgmPoint(a, e, i);
+            mFgmPoints = new MapSpecialFgmPoint(map, params, i);
         }
     }
-    mUnk_18[0].mUnk_00 = 0;
+    mScriptFgms[0].mFgmId = 0;
 }
 
 MapSpecial::~MapSpecial() {
-    if (mUnk_14 != 0) {
-        delete mUnk_14;
+    if (mFgmPoints != NULL) {
+        delete mFgmPoints;
     }
 }
 
-void MapSpecial::func_v4() {
-    if (mUnk_14 != 0) {
-        mUnk_14->func_0205e140();
+void MapSpecial::Update() {
+    if (mFgmPoints != NULL) {
+        mFgmPoints->Update();
     }
-    func_0205d9e0();
+    UpdateScriptFgm();
 }
 
-void MapSpecial::func_v18(s32 a) {
-    Unk0205dbd4F k = (Unk0205dbd4F) mUnk_08->mUnk_04;
-    Unk02003260P *p = &data_020f44bc->mUnk_6f38[k];
-    if (p != 0) {
-        func_v17(a, (p->mUnk_3c[a].mUnk_00 << 9) / 60);
+void MapSpecial::ResetFlowKindSpeed(s32 kind) {
+    Unk0205dbd4F mapId = (Unk0205dbd4F) mMap->mUnk_04;
+    Unk02003260P *record = &data_020f44bc->mUnk_6f38[mapId];
+    if (record != NULL) {
+        SetFlowKindSpeed(kind, (record->mUnk_3c[kind].mUnk_00 << 9) / 60);
     }
 }
 
-void MapSpecial::func_v2(Unk0205dbd4A *a) {
+void MapSpecial::SaveState(Unk0205dbd4A *saved) {
     s32 i;
-    a->mUnk_00 = mUnk_05;
-    a->mUnk_01 = mUnk_04;
-    a->mUnk_02 = mUnk_06;
-    a->mUnk_08 = mUnk_10;
-    a->mUnk_0c = mUnk_3c.x;
-    a->mUnk_10 = mUnk_3c.y;
-    a->mUnk_14 = mUnk_3c.z;
-    a->mUnk_18 = mUnk_48;
-    a->mUnk_1c = mUnk_4c;
+    saved->mUnk_00 = mPaused;
+    saved->mUnk_01 = mDisabled;
+    saved->mUnk_02 = mSunlightPaused;
+    saved->mUnk_08 = mUnk_10;
+    saved->mUnk_0c = mBaseFlowX.x;
+    saved->mUnk_10 = mBaseFlowX.y;
+    saved->mUnk_14 = mBaseFlowX.z;
+    saved->mUnk_18 = mBaseFlowSpeed;
+    saved->mUnk_1c = mBaseFlowMode;
     for (i = 0; i < 4; i++) {
-        a->mUnk_20[i].mUnk_00 = mUnk_50[i].mUnk_00;
-        a->mUnk_20[i].mUnk_04 = mUnk_50[i].mUnk_04;
-        a->mUnk_20[i].mUnk_08 = mUnk_50[i].mUnk_08;
-        a->mUnk_20[i].mUnk_09 = mUnk_50[i].mUnk_09;
+        saved->mUnk_20[i].mUnk_00 = mFlowKinds[i].mUnk_00;
+        saved->mUnk_20[i].mUnk_04 = mFlowKinds[i].mUnk_04;
+        saved->mUnk_20[i].mUnk_08 = mFlowKinds[i].mUnk_08;
+        saved->mUnk_20[i].mUnk_09 = mFlowKinds[i].mUnk_09;
     }
-    a->mUnk_04 = mUnk_18[0].mUnk_00;
+    saved->mUnk_04 = mScriptFgms[0].mFgmId;
 }
 
-void MapSpecial::func_v3(Unk0205dbd4A *a) {
+void MapSpecial::RestoreState(Unk0205dbd4A *saved) {
     s32 i;
-    mUnk_04 = a->mUnk_01;
-    mUnk_06 = a->mUnk_02;
-    mUnk_10 = a->mUnk_08;
+    mDisabled = saved->mUnk_01;
+    mSunlightPaused = saved->mUnk_02;
+    mUnk_10 = saved->mUnk_08;
     mUnk_0c = mUnk_10;
-    mUnk_3c.x = a->mUnk_0c;
-    mUnk_3c.y = a->mUnk_10;
-    mUnk_3c.z = a->mUnk_14;
-    mUnk_48 = a->mUnk_18;
-    mUnk_4c = a->mUnk_1c;
+    mBaseFlowX.x = saved->mUnk_0c;
+    mBaseFlowX.y = saved->mUnk_10;
+    mBaseFlowX.z = saved->mUnk_14;
+    mBaseFlowSpeed = saved->mUnk_18;
+    mBaseFlowMode = saved->mUnk_1c;
     for (i = 0; i < 4; i++) {
-        mUnk_50[i].mUnk_00 = a->mUnk_20[i].mUnk_00;
-        mUnk_50[i].mUnk_04 = a->mUnk_20[i].mUnk_04;
-        mUnk_50[i].mUnk_08 = a->mUnk_20[i].mUnk_08;
-        mUnk_50[i].mUnk_09 = a->mUnk_20[i].mUnk_09;
+        mFlowKinds[i].mUnk_00 = saved->mUnk_20[i].mUnk_00;
+        mFlowKinds[i].mUnk_04 = saved->mUnk_20[i].mUnk_04;
+        mFlowKinds[i].mUnk_08 = saved->mUnk_20[i].mUnk_08;
+        mFlowKinds[i].mUnk_09 = saved->mUnk_20[i].mUnk_09;
     }
-    mUnk_18[0].mUnk_00 = a->mUnk_04;
+    mScriptFgms[0].mFgmId = saved->mUnk_04;
 }
 
-void MapSpecial::func_0205da78(s32 a) {
+void MapSpecial::AddScriptFgm(s32 fgmId) {
     s32 i;
-    s32 j;
+    s32 slot;
     for (i = 0; i < 1; i++) {
-        if (a == mUnk_18[i].mUnk_00) {
+        if (fgmId == mScriptFgms[i].mFgmId) {
             return;
         }
     }
-    for (j = 0; j < 1; j++) {
-        if (mUnk_18[j].mUnk_00 == 0) {
-            mUnk_18[j].mUnk_00 = a;
-            func_0205d9e0();
+    for (slot = 0; slot < 1; slot++) {
+        if (mScriptFgms[slot].mFgmId == 0) {
+            mScriptFgms[slot].mFgmId = fgmId;
+            UpdateScriptFgm();
             return;
         }
     }
 }
 
-void MapSpecial::func_0205da40(s32 a, s32 b) {
-    if (a != 0) {
-        if (a == mUnk_18[0].mUnk_00) {
-            mUnk_18[0].mUnk_00 = 0;
-            (&mUnk_18[0].mUnk_04)->func_v4(b);
+void MapSpecial::StopScriptFgm(s32 fgmId, s32 fadeFrames) {
+    if (fgmId != 0) {
+        if (fgmId == mScriptFgms[0].mFgmId) {
+            mScriptFgms[0].mFgmId = 0;
+            (&mScriptFgms[0].mFgmHandle)->func_v4(fadeFrames);
         }
-    } else if (mUnk_18[0].mUnk_00 != 0) {
-        mUnk_18[0].mUnk_00 = 0;
-        (&mUnk_18[0].mUnk_04)->func_v4(b);
+    } else if (mScriptFgms[0].mFgmId != 0) {
+        mScriptFgms[0].mFgmId = 0;
+        (&mScriptFgms[0].mFgmHandle)->func_v4(fadeFrames);
     }
 }
 
-void MapSpecial::func_0205d9e0() {
-    if (mUnk_08 != 0) {
+void MapSpecial::UpdateScriptFgm() {
+    if (mMap != NULL) {
         s32 g = (s32) data_020f44bc->mUnk_6f2c;
         if (g == 0) {
-            mUnk_08->vfunc_82();
+            mMap->vfunc_82();
         }
-        if (mUnk_18[0].mUnk_00 != 0) {
-            MapFgmHandle *o = &mUnk_18[0].mUnk_04;
-            if (o->func_v6() == 0) {
-                o->func_v2(mUnk_18[0].mUnk_00);
+        if (mScriptFgms[0].mFgmId != 0) {
+            MapFgmHandle *handle = &mScriptFgms[0].mFgmHandle;
+            if (handle->func_v6() == 0) {
+                handle->func_v2(mScriptFgms[0].mFgmId);
             }
         }
         if (g == 0) {
-            mUnk_08->vfunc_83();
+            mMap->vfunc_83();
         }
     }
 }
 
-void MapSpecialDragonWind::func_0205d9c4() {
-    mUnk_84 = 0;
-    mUnk_80 = 0;
-    mUnk_86 = 0;
-    mUnk_88 = 0;
+void MapSpecialDragonWind::ResetWind() {
+    mDirectionIndex = 0;
+    mState = DRAGON_WIND_STATE_START;
+    mStateFrames = 0;
+    mWindLevel = 0;
 }
 
-MapSpecialDragonWind::MapSpecialDragonWind(Map *a) : MapSpecial(a) {
-    Vec3 v;
-    SetVec(&v, 0x1000, 0, 0);
-    func_v11(&v);
-    func_v12(0);
-    func_0205d9c4();
+MapSpecialDragonWind::MapSpecialDragonWind(Map *map) : MapSpecial(map) {
+    Vec3 direction;
+    SetVec(&direction, 0x1000, 0, 0);
+    SetBaseFlowDirection(&direction);
+    SetBaseFlowSpeed(0);
+    ResetWind();
 }
 
 MapSpecialDragonWind::~MapSpecialDragonWind() {}
 
-void MapSpecialDragonWind::func_v2(Unk0205dbd4A *a) {
-    MapSpecial::func_v2(a);
-    a->mUnk_50 = mUnk_80;
-    ((u16 *) a)[0x29] = mUnk_84;
-    ((u16 *) a)[0x2c] = mUnk_86;
-    a->mUnk_54[0].mUnk_00 = mUnk_88;
+void MapSpecialDragonWind::SaveState(Unk0205dbd4A *saved) {
+    MapSpecial::SaveState(saved);
+    saved->mUnk_50 = mState;
+    ((u16 *) saved)[0x29] = mDirectionIndex;
+    ((u16 *) saved)[0x2c] = mStateFrames;
+    saved->mUnk_54[0].mUnk_00 = mWindLevel;
 }
 
-void MapSpecialDragonWind::func_v3(Unk0205dbd4A *a) {
-    MapSpecial::func_v3(a);
-    mUnk_80 = ((u16 *) a)[0x28];
-    mUnk_84 = ((u16 *) a)[0x29];
-    mUnk_86 = ((u16 *) a)[0x2c];
-    mUnk_88 = a->mUnk_54[0].mUnk_00;
+void MapSpecialDragonWind::RestoreState(Unk0205dbd4A *saved) {
+    MapSpecial::RestoreState(saved);
+    mState = ((u16 *) saved)[0x28];
+    mDirectionIndex = ((u16 *) saved)[0x29];
+    mStateFrames = ((u16 *) saved)[0x2c];
+    mWindLevel = saved->mUnk_54[0].mUnk_00;
 }
 
-void MapSpecialDragonWind::func_v4() {
-    s32 r;
-    MapWeatherSet *p;
-    MapSpecial::func_v4();
-    if (mUnk_05 == 0 && mUnk_04 == 0) {
-        r = 0;
-        p = &mUnk_08->mUnk_0374;
-        mUnk_86 = mUnk_86 + 1;
-        switch (mUnk_80) {
-            case 0:
-                mUnk_88 = 0;
-                if (mUnk_86 == 60) {
-                    mUnk_80 = 2;
-                    mUnk_86 = 0;
-                    r = 1;
+void MapSpecialDragonWind::Update() {
+    s32 blowing;
+    MapWeatherSet *weather;
+    MapSpecial::Update();
+    if (mPaused == 0 && mDisabled == 0) {
+        blowing = FALSE;
+        weather = &mMap->mUnk_0374;
+        mStateFrames = mStateFrames + 1;
+        switch (mState) {
+            case DRAGON_WIND_STATE_START:
+                mWindLevel = 0;
+                if (mStateFrames == 60) {
+                    mState = DRAGON_WIND_STATE_RISE;
+                    mStateFrames = 0;
+                    blowing = TRUE;
                 }
                 break;
-            case 2:
-                if (mUnk_86 == 300) {
-                    mUnk_80 = 3;
-                    mUnk_86 = 0;
-                    mUnk_88 = 0x1000;
+            case DRAGON_WIND_STATE_RISE:
+                if (mStateFrames == 300) {
+                    mState = DRAGON_WIND_STATE_FULL;
+                    mStateFrames = 0;
+                    mWindLevel = 0x1000;
                 } else {
-                    mUnk_88 = (mUnk_86 << 12) / 300;
+                    mWindLevel = (mStateFrames << 12) / 300;
                 }
-                r = 1;
+                blowing = TRUE;
                 break;
-            case 3:
-                mUnk_88 = 0x1000;
-                if (mUnk_86 >= 180) {
-                    mUnk_80 = 4;
-                    mUnk_86 = 0;
+            case DRAGON_WIND_STATE_FULL:
+                mWindLevel = 0x1000;
+                if (mStateFrames >= 180) {
+                    mState = DRAGON_WIND_STATE_FALL;
+                    mStateFrames = 0;
                 }
-                r = 1;
+                blowing = TRUE;
                 break;
-            case 4:
-                if (mUnk_86 >= 300) {
-                    mUnk_80 = 1;
-                    mUnk_86 = 0;
-                    mUnk_88 = 0;
+            case DRAGON_WIND_STATE_FALL:
+                if (mStateFrames >= 300) {
+                    mState = DRAGON_WIND_STATE_CALM;
+                    mStateFrames = 0;
+                    mWindLevel = 0;
                 } else {
-                    mUnk_88 = 0x1000 - (mUnk_86 << 12) / 300;
-                    r = 1;
+                    mWindLevel = 0x1000 - (mStateFrames << 12) / 300;
+                    blowing = TRUE;
                 }
                 break;
-            case 1:
-                if (mUnk_86 >= 60) {
-                    s32 t = mUnk_84;
-                    mUnk_84++;
-                    if (mUnk_84 == 4) {
-                        mUnk_84 = 0;
+            case DRAGON_WIND_STATE_CALM:
+                if (mStateFrames >= 60) {
+                    s32 turn = mDirectionIndex;
+                    mDirectionIndex++;
+                    if (mDirectionIndex == 4) {
+                        mDirectionIndex = 0;
                     }
-                    switch (t) {
+                    switch (turn) {
                         case 0: {
                             Vec3 v;
                             SetVec(&v, 0, 0, 0x1000);
-                            if (mUnk_08->mUnk_1ae0 != 0) {
-                                mUnk_08->mUnk_1ae0->func_v11(&v);
+                            if (mMap->mUnk_1ae0 != NULL) {
+                                mMap->mUnk_1ae0->SetBaseFlowDirection(&v);
                             }
                             break;
                         }
                         case 1: {
                             Vec3 v;
                             SetVec(&v, -0x1000, 0, 0);
-                            if (mUnk_08->mUnk_1ae0 != 0) {
-                                mUnk_08->mUnk_1ae0->func_v11(&v);
+                            if (mMap->mUnk_1ae0 != NULL) {
+                                mMap->mUnk_1ae0->SetBaseFlowDirection(&v);
                             }
                             break;
                         }
                         case 2: {
                             Vec3 v;
                             SetVec(&v, 0, 0, -0x1000);
-                            if (mUnk_08->mUnk_1ae0 != 0) {
-                                mUnk_08->mUnk_1ae0->func_v11(&v);
+                            if (mMap->mUnk_1ae0 != NULL) {
+                                mMap->mUnk_1ae0->SetBaseFlowDirection(&v);
                             }
                             break;
                         }
                     }
-                    mUnk_80 = 2;
-                    mUnk_86 = 0;
-                    mUnk_88 = 0;
-                    r = 1;
+                    mState = DRAGON_WIND_STATE_RISE;
+                    mStateFrames = 0;
+                    mWindLevel = 0;
+                    blowing = TRUE;
                 }
                 break;
         }
-        if (mUnk_88 > 0) {
-            s32 k = ((s64) mUnk_88 * 0x133 + 0x800) >> 12;
-            if (mUnk_08->mUnk_1ae0 != 0) {
-                mUnk_08->mUnk_1ae0->func_v12(k);
+        if (mWindLevel > 0) {
+            s32 speed = ((s64) mWindLevel * 0x133 + 0x800) >> 12;
+            if (mMap->mUnk_1ae0 != NULL) {
+                mMap->mUnk_1ae0->SetBaseFlowSpeed(speed);
             }
         } else {
-            if (mUnk_08->mUnk_1ae0 != 0) {
-                mUnk_08->mUnk_1ae0->func_v12(0);
+            if (mMap->mUnk_1ae0 != NULL) {
+                mMap->mUnk_1ae0->SetBaseFlowSpeed(0);
             }
         }
-        if (r != 0) {
+        if (blowing != 0) {
             s32 x;
-            s32 t;
-            if (p->mKazeOn == 0) {
-                SetMapWeatherKaze(p, 1, 0);
+            s32 angle;
+            if (weather->mKazeOn == 0) {
+                SetMapWeatherKaze(weather, TRUE, 0);
             }
-            x = func_v13()->x;
-            t = FX_Atan2(func_v13()->z, x);
-            p->mKaze.mAngle = t;
-            p->mKaze.mSin = t >= 0 ? gSinCosTable[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                   : -gSinCosTable[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
-            if (t < 0) {
-                t = -t;
+            x = GetBaseFlowDirection()->x;
+            angle = FX_Atan2(GetBaseFlowDirection()->z, x);
+            weather->mKaze.mAngle = angle;
+            weather->mKaze.mSin = angle >= 0 ? gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2]
+                                             : -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            if (angle < 0) {
+                angle = -angle;
             }
-            p->mKaze.mCos = gSinCosTable[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+            weather->mKaze.mCos = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         } else {
-            if (p->mKazeOn != 0) {
-                SetMapWeatherKaze(p, 0, 0);
+            if (weather->mKazeOn != 0) {
+                SetMapWeatherKaze(weather, FALSE, 0);
             }
         }
     }
 }
 
-void MapSpecialDragonWind::func_v5() {
-    if (mUnk_05 == 0 && mUnk_04 == 0) {
-        UnkStruct_02053f40 *g = data_020f44bc->mUnk_6f18;
-        if (g != 0) {
-            Vec3 t;
-            s32 m;
-            s32 l;
-            s32 k;
-            const Vec3 &r = func_v10(&func_02053e88(g));
-            t.x = r.x;
-            t.y = r.y;
-            t.z = r.z;
-            m = VEC_Mag(&t);
-            l = func_v14();
-            if (m == 0 || l == 0) {
-                k = 0;
-            } else if (m >= l) {
-                k = 30;
+void MapSpecialDragonWind::UpdateWeather() {
+    if (mPaused == 0 && mDisabled == 0) {
+        UnkStruct_02053f40 *camera = data_020f44bc->mUnk_6f18;
+        if (camera != NULL) {
+            Vec3 flow;
+            s32 localSpeed;
+            s32 baseSpeed;
+            s32 strength;
+            const Vec3 &flowAtView = GetBaseFlowVelocity(&func_02053e88(camera));
+            flow.x = flowAtView.x;
+            flow.y = flowAtView.y;
+            flow.z = flowAtView.z;
+            localSpeed = VEC_Mag(&flow);
+            baseSpeed = GetBaseFlowSpeed();
+            if (localSpeed == 0 || baseSpeed == 0) {
+                strength = 0;
+            } else if (localSpeed >= baseSpeed) {
+                strength = 30;
             } else {
-                k = DivideFixed(m * 30, l) >> 12;
+                strength = DivideFixed(localSpeed * 30, baseSpeed) >> 12;
             }
-            mUnk_08->mUnk_0374.mKaze.mStrength = (k * mUnk_88) >> 12;
+            mMap->mUnk_0374.mKaze.mStrength = (strength * mWindLevel) >> 12;
         }
     }
 }
 
-Vec3 MapSpecialDragonWind::func_v10(const Vec3 *a) {
-    Vec3 v = mUnk_08->mUnk_19ec;
-    Vec3 s;
-    Vec3 w;
-    Vec3 r;
-    Vec3 p;
-    Vec3 q;
-    s32 lo = v.x + 0x24400;
-    s32 hi = v.x + 0x32000;
-    s32 z0 = v.z + 0x19000;
-    s32 z1 = v.z + 0x1e000;
-    if (a->x > lo && a->x < hi) {
-        if (a->z < z0) {
-            w.z = 0;
-            w.y = 0;
-            w.x = 0;
-            return w;
+Vec3 MapSpecialDragonWind::GetBaseFlowVelocity(const Vec3 *position) {
+    Vec3 origin = mMap->mUnk_19ec;
+    Vec3 ramped;
+    Vec3 still;
+    Vec3 copy;
+    Vec3 flow;
+    Vec3 fullFlow;
+    s32 minX = origin.x + 0x24400;
+    s32 maxX = origin.x + 0x32000;
+    s32 zoneStart = origin.z + 0x19000;
+    s32 zoneEnd = origin.z + 0x1e000;
+    if (position->x > minX && position->x < maxX) {
+        if (position->z < zoneStart) {
+            still.z = 0;
+            still.y = 0;
+            still.x = 0;
+            return still;
         }
-        if (a->z < z1) {
-            s32 t = DivideFixed(a->z - z0, z1 - z0);
-            if (t < 0) {
-                t = 0;
-            } else if (t > 0x1000) {
-                t = 0x1000;
+        if (position->z < zoneEnd) {
+            s32 ratio = DivideFixed(position->z - zoneStart, zoneEnd - zoneStart);
+            if (ratio < 0) {
+                ratio = 0;
+            } else if (ratio > 0x1000) {
+                ratio = 0x1000;
             }
-            q.x = mUnk_3c.x;
-            q.y = mUnk_3c.y;
-            q.z = mUnk_3c.z;
-            ScaleVec(&q, mUnk_48);
-            *(Unk02040480A *) &r = *(Unk02040480A *) &q;
-            s.x = r.x;
-            s.y = r.y;
-            s.z = r.z;
-            ScaleVec(&s, t);
-            return s;
+            fullFlow.x = mBaseFlowX.x;
+            fullFlow.y = mBaseFlowX.y;
+            fullFlow.z = mBaseFlowX.z;
+            ScaleVec(&fullFlow, mBaseFlowSpeed);
+            *(Unk02040480A *) &copy = *(Unk02040480A *) &fullFlow;
+            ramped.x = copy.x;
+            ramped.y = copy.y;
+            ramped.z = copy.z;
+            ScaleVec(&ramped, ratio);
+            return ramped;
         }
     }
-    p.x = mUnk_3c.x;
-    p.y = mUnk_3c.y;
-    p.z = mUnk_3c.z;
-    ScaleVec(&p, mUnk_48);
-    return p;
+    flow.x = mBaseFlowX.x;
+    flow.y = mBaseFlowX.y;
+    flow.z = mBaseFlowX.z;
+    ScaleVec(&flow, mBaseFlowSpeed);
+    return flow;
 }
 
-MapSpecialDragonFire::MapSpecialDragonFire(Map *a, const Unk0205d34cA *b, s32 c) : MapSpecial(a) {
-    Unk020f18b4 *q;
+MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const Unk0205d34cA *entries, s32 count) : MapSpecial(map) {
+    Unk020f18b4 *mission;
     s32 i;
-    s32 t;
-    s32 v;
-    func_v6(1);
-    Unk020f18b4 *const r = gMissionData;
-    q = r;
-    v = q->mUnk_000;
-    if (v >= 0x1000) {
-        t = v - 0x1000;
-        if (t < 0) {
-            t = 0;
+    s32 recordIndex;
+    s32 missionId;
+    SetDisabled(TRUE);
+    Unk020f18b4 *const missionData = gMissionData;
+    mission = missionData;
+    missionId = mission->mUnk_000;
+    if (missionId >= 0x1000) {
+        recordIndex = missionId - 0x1000;
+        if (recordIndex < 0) {
+            recordIndex = 0;
         }
-        v = q->mUnk_144[t].mUnk_2a;
+        missionId = mission->mUnk_144[recordIndex].mUnk_2a;
     }
-    if (v < 1) {
-        func_v6(0);
+    if (missionId < 1) {
+        SetDisabled(FALSE);
     }
-    mUnk_80 = c;
-    mUnk_84 = b;
-    mUnk_88 = (CharacterHandle *) __cxa_vec_new(mUnk_80, 8, 0, (void (*)(void *)) func_02003ca0, 0);
-    for (i = 0; i < mUnk_80; i++) {
-        SetCharacterHandle(&mUnk_88[i], func_02003758(data_020f1884, mUnk_84[i].mUnk_00));
+    mEntryCount = count;
+    mEntries = entries;
+    mEntryHandles = (CharacterHandle *) __cxa_vec_new(mEntryCount, 8, 0, (void (*)(void *)) func_02003ca0, NULL);
+    for (i = 0; i < mEntryCount; i++) {
+        SetCharacterHandle(&mEntryHandles[i], func_02003758(data_020f1884, mEntries[i].mUnk_00));
     }
     for (i = 0; i < 9; i++) {
-        mUnk_8c[i].mUnk_04 = data_020ddb98[i].mUnk_00;
-        mUnk_8c[i].mUnk_00 = 0;
+        mFires[i].mUnk_04 = gDragonFireTimingTable[i].mStartDelayFrameCount;
+        mFires[i].mUnk_00 = 0;
     }
 }
 
 MapSpecialDragonFire::~MapSpecialDragonFire() {
-    FreeBlock(mUnk_88);
+    FreeBlock(mEntryHandles);
 }
 
-void MapSpecialDragonFire::func_v2(Unk0205dbd4A *a) {
+void MapSpecialDragonFire::SaveState(Unk0205dbd4A *saved) {
     s32 i;
-    MapSpecial::func_v2(a);
+    MapSpecial::SaveState(saved);
     for (i = 0; i < 9; i++) {
-        u8 *p = (u8 *) this + i * 8;
-        u8 *q = (u8 *) a + i * 2;
-        *(u16 *) (q + 0x50) = *(s32 *) (p + 0x90);
-        *(u16 *) (q + 0x56) = *(s32 *) (p + 0x8c);
+        u8 *fire = (u8 *) this + i * 8;
+        u8 *slot = (u8 *) saved + i * 2;
+        *(u16 *) (slot + 0x50) = *(s32 *) (fire + 0x90);
+        *(u16 *) (slot + 0x56) = *(s32 *) (fire + 0x8c);
     }
 }
 
-void MapSpecialDragonFire::func_v3(Unk0205dbd4A *a) {
+void MapSpecialDragonFire::RestoreState(Unk0205dbd4A *saved) {
     s32 i;
-    MapSpecial::func_v3(a);
+    MapSpecial::RestoreState(saved);
     for (i = 0; i < 9; i++) {
-        u8 *q = (u8 *) a + i * 2;
-        mUnk_8c[i].mUnk_04 = *(u16 *) (q + 0x50);
-        mUnk_8c[i].mUnk_00 = *(u16 *) (q + 0x56);
-        func_0205d254(i);
+        u8 *slot = (u8 *) saved + i * 2;
+        mFires[i].mUnk_04 = *(u16 *) (slot + 0x50);
+        mFires[i].mUnk_00 = *(u16 *) (slot + 0x56);
+        ApplyFireState(i);
     }
 }
 
-void MapSpecialDragonFire::func_0205d254(s32 a) {
-    s32 n = 0;
-    Unk02003260A *z = 0;
+void MapSpecialDragonFire::ApplyFireState(s32 fire) {
+    s32 anim = 0;
+    Unk02003260A *noObject = NULL;
     s32 i;
-    if (mUnk_8c[a].mUnk_00 == 1) {
-        n = 2;
-    } else if (mUnk_8c[a].mUnk_00 == 2) {
-        n = 3;
-    } else if (mUnk_8c[a].mUnk_00 == 3) {
-        n = 4;
-    } else if (mUnk_8c[a].mUnk_00 == 4) {
-        n = 5;
+    if (mFires[fire].mUnk_00 == 1) {
+        anim = 2;
+    } else if (mFires[fire].mUnk_00 == 2) {
+        anim = 3;
+    } else if (mFires[fire].mUnk_00 == 3) {
+        anim = 4;
+    } else if (mFires[fire].mUnk_00 == 4) {
+        anim = 5;
     }
-    if (n != 0) {
-        for (i = 0; i < mUnk_80; i++) {
-            if (a == mUnk_84[i].mUnk_02) {
-                if (IsCharacterHandleValid(&mUnk_88[i]) != 0) {
-                    CharacterHandle *g = &mUnk_88[i];
-                    Unk02003260A *o = IsCharacterHandleValid(g) != 0 ? g->mCharacter : z;
-                    TryStartYakumonoAnim((Yakumono *) o, 1, n);
+    if (anim != 0) {
+        for (i = 0; i < mEntryCount; i++) {
+            if (fire == mEntries[i].mUnk_02) {
+                if (IsCharacterHandleValid(&mEntryHandles[i]) != 0) {
+                    CharacterHandle *handle = &mEntryHandles[i];
+                    Unk02003260A *object = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noObject;
+                    TryStartYakumonoAnim((Yakumono *) object, 1, anim);
                 }
             }
         }
     }
 }
 
-void MapSpecialDragonFire::func_v4() {
+void MapSpecialDragonFire::Update() {
     s32 i;
-    MapSpecial::func_v4();
-    if (mUnk_05 == 0 && mUnk_04 == 0) {
+    MapSpecial::Update();
+    if (mPaused == 0 && mDisabled == 0) {
         for (i = 0; i < 9; i++) {
-            if (mUnk_8c[i].mUnk_04 > 0) {
-                mUnk_8c[i].mUnk_04--;
+            if (mFires[i].mUnk_04 > 0) {
+                mFires[i].mUnk_04--;
             } else {
-                s32 t = mUnk_8c[i].mUnk_00 + 1;
-                if (t == 5) {
-                    t = 1;
+                s32 state = mFires[i].mUnk_00 + 1;
+                if (state == 5) {
+                    state = 1;
                 }
-                mUnk_8c[i].mUnk_00 = t;
-                if (mUnk_8c[i].mUnk_00 == 1) {
-                    mUnk_8c[i].mUnk_04 = data_020ddb98[i].mUnk_02;
-                } else if (mUnk_8c[i].mUnk_00 == 2) {
-                    mUnk_8c[i].mUnk_04 = data_020ddb98[i].mUnk_04;
-                } else if (mUnk_8c[i].mUnk_00 == 3) {
-                    mUnk_8c[i].mUnk_04 = data_020ddb98[i].mUnk_06;
-                } else if (mUnk_8c[i].mUnk_00 == 4) {
-                    mUnk_8c[i].mUnk_04 = data_020ddb98[i].mUnk_08;
+                mFires[i].mUnk_00 = state;
+                if (mFires[i].mUnk_00 == 1) {
+                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState1FrameCount;
+                } else if (mFires[i].mUnk_00 == 2) {
+                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState2FrameCount;
+                } else if (mFires[i].mUnk_00 == 3) {
+                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState3FrameCount;
+                } else if (mFires[i].mUnk_00 == 4) {
+                    mFires[i].mUnk_04 = gDragonFireTimingTable[i].mState4FrameCount;
                 }
-                func_0205d254(i);
+                ApplyFireState(i);
             }
         }
     }
 }
 
-void MapSpecialDragonFire::func_v5() {}
+void MapSpecialDragonFire::UpdateWeather() {}
 
-s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
-    s32 r = 0;
+s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *offset) {
+    s32 level = 0;
     s32 i;
-    d->z = 0;
-    d->y = d->z;
-    d->x = d->y;
-    for (i = 0; i < c; i++) {
-        Unk0205d0d4A *e = &b[i];
-        s32 x0 = e->mUnk_00;
-        s32 x4 = e->mUnk_04;
-        Vec3 w;
-        Vec3 p;
-        s32 m;
-        w.x = e->mUnk_08;
-        w.y = e->mUnk_0c;
-        w.z = e->mUnk_10;
-        p.x = a->x;
-        p.y = a->y;
-        p.z = a->z;
-        SubtractFromVec(&w, &p);
-        m = VEC_Mag(&w);
-        if (m < x0) {
-            if (m < x4) {
-                r = 0x1000;
+    offset->z = 0;
+    offset->y = offset->z;
+    offset->x = offset->y;
+    for (i = 0; i < count; i++) {
+        SunlightSpot *spot = &spots[i];
+        s32 outer = spot->mOuterExtent;
+        s32 inner = spot->mInnerExtent;
+        Vec3 toCenter;
+        Vec3 from;
+        s32 distance;
+        toCenter.x = spot->mX;
+        toCenter.y = spot->mY;
+        toCenter.z = spot->mZ;
+        from.x = position->x;
+        from.y = position->y;
+        from.z = position->z;
+        SubtractFromVec(&toCenter, &from);
+        distance = VEC_Mag(&toCenter);
+        if (distance < outer) {
+            if (distance < inner) {
+                level = 0x1000;
             } else {
-                r = 0x1000 - DivideFixed(m - x4, x0 - x4);
-                if (r > 0x1000) {
-                    r = 0x1000;
-                } else if (r < 0) {
-                    r = 0;
+                level = 0x1000 - DivideFixed(distance - inner, outer - inner);
+                if (level > 0x1000) {
+                    level = 0x1000;
+                } else if (level < 0) {
+                    level = 0;
                 }
             }
-            if (m > 0) {
-                s32 q = DivideFixed(m, x0);
-                if (q > 0x1000) {
-                    q = 0x1000;
+            if (distance > 0) {
+                s32 ratio = DivideFixed(distance, outer);
+                if (ratio > 0x1000) {
+                    ratio = 0x1000;
                 }
-                ResizeVec(&w, q * 24);
-                d->x = w.x;
-                d->y = w.y;
-                d->z = w.z;
+                ResizeVec(&toCenter, ratio * 24);
+                offset->x = toCenter.x;
+                offset->y = toCenter.y;
+                offset->z = toCenter.z;
             }
             break;
         }
     }
-    return r;
+    return level;
 }
 
-MapSpecialForestSunlight::MapSpecialForestSunlight(Map *a) : MapSpecial(a) {
-    const Unk0205ceb0A *t = 0;
-    s32 k = mUnk_08->mUnk_04;
+MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
+    const SunlightCell *cells = NULL;
+    s32 mapId = mMap->mUnk_04;
     s32 i;
-    s32 l;
+    s32 first;
     s32 j;
-    s32 h;
-    if (k == 29) {
-        t = data_020ddb38;
-    } else if (k == 74) {
-        t = data_020ddb30;
-    } else if (k == 0x106) {
-        t = data_020ddb28;
+    s32 value;
+    if (mapId == 29) {
+        cells = gSunlightCellsMap29;
+    } else if (mapId == 74) {
+        cells = gSunlightCellsMap74;
+    } else if (mapId == 0x106) {
+        cells = gSunlightCellsMap262;
     }
     i = 0;
-    mUnk_84 = 0;
+    mSpotCount = 0;
     for (;;) {
-        if (t[i].mUnk_00 == 0 && t[i].mUnk_02 == 0) {
+        if (cells[i].mX == 0 && cells[i].mZ == 0) {
             break;
         }
         i++;
-        mUnk_84++;
+        mSpotCount++;
     }
-    Vec3 v = mUnk_08->mUnk_19ec;
-    mUnk_80 = (Unk0205d0d4A *) AllocBlock(mUnk_84 * 20);
-    for (h = 0; h < mUnk_84; h++) {
-        mUnk_80[h].mUnk_08 = v.x + (t[h].mUnk_00 << 9);
-        mUnk_80[h].mUnk_0c = 0;
-        mUnk_80[h].mUnk_10 = v.z + (t[h].mUnk_02 << 9);
-        mUnk_80[h].mUnk_00 = 0x18000;
-        mUnk_80[h].mUnk_04 = 0x5000;
+    Vec3 origin = mMap->mUnk_19ec;
+    mSpots = (SunlightSpot *) AllocBlock(mSpotCount * 20);
+    for (value = 0; value < mSpotCount; value++) {
+        mSpots[value].mX = origin.x + (cells[value].mX << 9);
+        mSpots[value].mY = 0;
+        mSpots[value].mZ = origin.z + (cells[value].mZ << 9);
+        mSpots[value].mOuterExtent = 0x18000;
+        mSpots[value].mInnerExtent = 0x5000;
     }
-    for (l = 0; l < mUnk_84 - 1; l++) {
-        for (j = l + 1; j < mUnk_84; j++) {
-            Vec3 p;
-            Vec3 q;
-            s32 m;
-            s32 *s = &mUnk_80[l].mUnk_08;
-            s32 *u;
-            p.x = s[0];
-            p.y = s[1];
-            p.z = s[2];
-            u = &mUnk_80[j].mUnk_08;
-            q.x = u[0];
-            q.y = u[1];
-            q.z = u[2];
-            SubtractFromVec(&p, &q);
-            m = VEC_Mag(&p) - 0x1000;
-            if (m < mUnk_80[l].mUnk_00 + mUnk_80[j].mUnk_00) {
-                h = m / 2;
-                if (mUnk_80[l].mUnk_00 > h) {
-                    mUnk_80[l].mUnk_00 = h;
+    for (first = 0; first < mSpotCount - 1; first++) {
+        for (j = first + 1; j < mSpotCount; j++) {
+            Vec3 delta;
+            Vec3 other;
+            s32 gap;
+            s32 *center = &mSpots[first].mX;
+            s32 *otherCenter;
+            delta.x = center[0];
+            delta.y = center[1];
+            delta.z = center[2];
+            otherCenter = &mSpots[j].mX;
+            other.x = otherCenter[0];
+            other.y = otherCenter[1];
+            other.z = otherCenter[2];
+            SubtractFromVec(&delta, &other);
+            gap = VEC_Mag(&delta) - 0x1000;
+            if (gap < mSpots[first].mOuterExtent + mSpots[j].mOuterExtent) {
+                value = gap / 2;
+                if (mSpots[first].mOuterExtent > value) {
+                    mSpots[first].mOuterExtent = value;
                 }
-                if (mUnk_80[j].mUnk_00 > h) {
-                    mUnk_80[j].mUnk_00 = h;
+                if (mSpots[j].mOuterExtent > value) {
+                    mSpots[j].mOuterExtent = value;
                 }
             }
         }
     }
-    for (i = 0; i < mUnk_84; i++) {
-        h = mUnk_80[i].mUnk_00 / 2;
-        if (mUnk_80[i].mUnk_04 > h) {
-            mUnk_80[i].mUnk_04 = h;
+    for (i = 0; i < mSpotCount; i++) {
+        value = mSpots[i].mOuterExtent / 2;
+        if (mSpots[i].mInnerExtent > value) {
+            mSpots[i].mInnerExtent = value;
         }
     }
 }
 
 MapSpecialForestSunlight::~MapSpecialForestSunlight() {
-    FreeBlock(mUnk_80);
+    FreeBlock(mSpots);
 }
 
-void MapSpecialForestSunlight::func_v4() {
-    MapSpecial::func_v4();
+void MapSpecialForestSunlight::Update() {
+    MapSpecial::Update();
 }
 
-void MapSpecialForestSunlight::func_v5() {
-    if (mUnk_06 == 0) {
-        void *g = data_020f44bc->mUnk_6f18;
-        MapWeatherLayers *p = &mUnk_08->mUnk_0374;
-        if (g != 0 && p != 0) {
-            Vec3 b = func_02053e88(g);
-            Vec3 o;
-            s32 r = func_0205d0d4(&b, mUnk_80, mUnk_84, &o);
-            SetMapWeatherKomorebiLevel(p, r);
-            SetMapWeatherKomorebiOffset(p, o.x >> 12, -(o.z >> 12));
+void MapSpecialForestSunlight::UpdateWeather() {
+    if (mSunlightPaused == 0) {
+        void *camera = data_020f44bc->mUnk_6f18;
+        MapWeatherLayers *weather = &mMap->mUnk_0374;
+        if (camera != NULL && weather != NULL) {
+            Vec3 lookAt = func_02053e88(camera);
+            Vec3 offset;
+            s32 level = ComputeSunlightLevel(&lookAt, mSpots, mSpotCount, &offset);
+            SetMapWeatherKomorebiLevel(weather, level);
+            SetMapWeatherKomorebiOffset(weather, offset.x >> 12, -(offset.z >> 12));
         }
     }
 }
 
-MapSpecialMountain::MapSpecialMountain(Map *a) : MapSpecial(a) {
-    if (GetVariable(gMissionState, 0x100064) > 0) {
-        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 1);
-        mUnk_80 = 2;
+MapSpecialMountain::MapSpecialMountain(Map *map) : MapSpecial(map) {
+    if (GetVariable(gMissionState, VARIABLE_KIRI_WHITE_SHOWN) > 0) {
+        SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, TRUE);
+        mState = KIRI_STATE_SHOWN;
     } else {
-        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 0);
-        mUnk_80 = 0;
+        SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, FALSE);
+        mState = KIRI_STATE_HIDDEN;
     }
 }
 
 MapSpecialMountain::~MapSpecialMountain() {}
 
-void MapSpecialMountain::func_v29(s32 a) {
-    if (mUnk_80 == 0) {
-        if (a == 0) {
-            mUnk_80 = 2;
+void MapSpecialMountain::ShowKiriWhite(s32 frames) {
+    if (mState == KIRI_STATE_HIDDEN) {
+        if (frames == 0) {
+            mState = KIRI_STATE_SHOWN;
         } else {
-            mUnk_80 = 1;
-            mUnk_86 = a;
-            mUnk_84 = 0;
+            mState = KIRI_STATE_SHOWING;
+            mFadeFrameCount = frames;
+            mFadeFrames = 0;
         }
-        SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 1);
-        SetVariable(gMissionState, 0x100064, 1);
+        SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, TRUE);
+        SetVariable(gMissionState, VARIABLE_KIRI_WHITE_SHOWN, 1);
     }
 }
 
-void MapSpecialMountain::func_v30(s32 a) {
-    if (mUnk_80 == 2) {
-        if (a == 0) {
-            mUnk_80 = 0;
-            SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 0);
+void MapSpecialMountain::HideKiriWhite(s32 frames) {
+    if (mState == KIRI_STATE_SHOWN) {
+        if (frames == 0) {
+            mState = KIRI_STATE_HIDDEN;
+            SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, FALSE);
         } else {
-            mUnk_80 = 3;
-            mUnk_86 = a;
-            mUnk_84 = 0;
+            mState = KIRI_STATE_HIDING;
+            mFadeFrameCount = frames;
+            mFadeFrames = 0;
         }
-        SetVariable(gMissionState, 0x100064, 0);
+        SetVariable(gMissionState, VARIABLE_KIRI_WHITE_SHOWN, 0);
     }
 }
 
-void MapSpecialMountain::func_v4() {
-    MapSpecial::func_v4();
-    switch (mUnk_80) {
-        case 3:
-            if (mUnk_84 < mUnk_86) {
-                mUnk_84++;
+void MapSpecialMountain::Update() {
+    MapSpecial::Update();
+    switch (mState) {
+        case KIRI_STATE_HIDING:
+            if (mFadeFrames < mFadeFrameCount) {
+                mFadeFrames++;
             } else {
-                SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 0);
-                mUnk_80 = 0;
+                SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, FALSE);
+                mState = KIRI_STATE_HIDDEN;
             }
             break;
-        case 1:
-            if (mUnk_84 < mUnk_86) {
-                mUnk_84++;
+        case KIRI_STATE_SHOWING:
+            if (mFadeFrames < mFadeFrameCount) {
+                mFadeFrames++;
             } else {
-                mUnk_80 = 2;
+                mState = KIRI_STATE_SHOWN;
             }
             break;
     }
 }
 
-void MapSpecialMountain::func_v5() {
-    if (data_020f44bc->mUnk_6f18 != 0) {
-        s32 r;
+void MapSpecialMountain::UpdateWeather() {
+    if (data_020f44bc->mUnk_6f18 != NULL) {
+        s32 level;
         func_02053e88(data_020f44bc->mUnk_6f18);
-        if (mUnk_80 == 0) {
-            r = 0;
-        } else if (mUnk_80 == 3) {
-            r = 0x1000 - (mUnk_84 << 12) / mUnk_86;
-        } else if (mUnk_80 == 1) {
-            r = (mUnk_84 << 12) / mUnk_86;
+        if (mState == KIRI_STATE_HIDDEN) {
+            level = 0;
+        } else if (mState == KIRI_STATE_HIDING) {
+            level = 0x1000 - (mFadeFrames << 12) / mFadeFrameCount;
+        } else if (mState == KIRI_STATE_SHOWING) {
+            level = (mFadeFrames << 12) / mFadeFrameCount;
         } else {
-            r = 0x1000;
+            level = 0x1000;
         }
-        SetMapWeatherKiriWhiteLevel(&mUnk_08->mUnk_0374, ((s64) r * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriWhiteLevel(&mMap->mUnk_0374, ((s64) level * 0x1000 + 0x800) >> 12);
     }
 }
 
-MapSpecialForest2::MapSpecialForest2(Map *a) : MapSpecial(a) {
-    if (GetVariable(gMissionState, 0x100073) > 0) {
-        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 1);
-        mUnk_80 = 2;
+MapSpecialForest2::MapSpecialForest2(Map *map) : MapSpecial(map) {
+    if (GetVariable(gMissionState, VARIABLE_KIRI_BLACK_SHOWN) > 0) {
+        SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, TRUE);
+        mState = KIRI_STATE_SHOWN;
     } else {
-        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 0);
-        mUnk_80 = 0;
+        SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, FALSE);
+        mState = KIRI_STATE_HIDDEN;
     }
 }
 
 MapSpecialForest2::~MapSpecialForest2() {}
 
-void MapSpecialForest2::func_v31(s32 a) {
-    if (mUnk_80 == 0) {
-        if (a == 0) {
-            mUnk_80 = 2;
+void MapSpecialForest2::ShowKiriBlack(s32 frames) {
+    if (mState == KIRI_STATE_HIDDEN) {
+        if (frames == 0) {
+            mState = KIRI_STATE_SHOWN;
         } else {
-            mUnk_80 = 1;
-            mUnk_86 = a;
-            mUnk_84 = 0;
+            mState = KIRI_STATE_SHOWING;
+            mFadeFrameCount = frames;
+            mFadeFrames = 0;
         }
-        SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 1);
-        SetVariable(gMissionState, 0x100073, 1);
+        SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, TRUE);
+        SetVariable(gMissionState, VARIABLE_KIRI_BLACK_SHOWN, 1);
     }
 }
 
-void MapSpecialForest2::func_v32(s32 a) {
-    if (mUnk_80 == 2) {
-        if (a == 0) {
-            mUnk_80 = 0;
-            SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 0);
+void MapSpecialForest2::HideKiriBlack(s32 frames) {
+    if (mState == KIRI_STATE_SHOWN) {
+        if (frames == 0) {
+            mState = KIRI_STATE_HIDDEN;
+            SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, FALSE);
         } else {
-            mUnk_80 = 3;
-            mUnk_86 = a;
-            mUnk_84 = 0;
+            mState = KIRI_STATE_HIDING;
+            mFadeFrameCount = frames;
+            mFadeFrames = 0;
         }
-        SetVariable(gMissionState, 0x100073, 0);
+        SetVariable(gMissionState, VARIABLE_KIRI_BLACK_SHOWN, 0);
     }
 }
 
-void MapSpecialForest2::func_v4() {
-    MapSpecial::func_v4();
-    switch (mUnk_80) {
-        case 3:
-            if (mUnk_84 < mUnk_86) {
-                mUnk_84++;
+void MapSpecialForest2::Update() {
+    MapSpecial::Update();
+    switch (mState) {
+        case KIRI_STATE_HIDING:
+            if (mFadeFrames < mFadeFrameCount) {
+                mFadeFrames++;
             } else {
-                SetMapWeatherKiriBlackVisible(&mUnk_08->mUnk_0374, 0);
-                mUnk_80 = 0;
+                SetMapWeatherKiriBlackVisible(&mMap->mUnk_0374, FALSE);
+                mState = KIRI_STATE_HIDDEN;
             }
             break;
-        case 1:
-            if (mUnk_84 < mUnk_86) {
-                mUnk_84++;
+        case KIRI_STATE_SHOWING:
+            if (mFadeFrames < mFadeFrameCount) {
+                mFadeFrames++;
             } else {
-                mUnk_80 = 2;
+                mState = KIRI_STATE_SHOWN;
             }
             break;
     }
 }
 
-void MapSpecialForest2::func_v5() {
-    if (data_020f44bc->mUnk_6f18 != 0) {
-        s32 r;
+void MapSpecialForest2::UpdateWeather() {
+    if (data_020f44bc->mUnk_6f18 != NULL) {
+        s32 level;
         func_02053e88(data_020f44bc->mUnk_6f18);
-        if (mUnk_80 == 0) {
-            r = 0;
-        } else if (mUnk_80 == 3) {
-            r = 0x1000 - (mUnk_84 << 12) / mUnk_86;
-        } else if (mUnk_80 == 1) {
-            r = (mUnk_84 << 12) / mUnk_86;
+        if (mState == KIRI_STATE_HIDDEN) {
+            level = 0;
+        } else if (mState == KIRI_STATE_HIDING) {
+            level = 0x1000 - (mFadeFrames << 12) / mFadeFrameCount;
+        } else if (mState == KIRI_STATE_SHOWING) {
+            level = (mFadeFrames << 12) / mFadeFrameCount;
         } else {
-            r = 0x1000;
+            level = 0x1000;
         }
-        SetMapWeatherKiriBlackLevel(&mUnk_08->mUnk_0374, ((s64) r * 0x1000 + 0x800) >> 12);
+        SetMapWeatherKiriBlackLevel(&mMap->mUnk_0374, ((s64) level * 0x1000 + 0x800) >> 12);
     }
 }
 
-MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Map *a) : MapSpecial(a) {
+MapSpecialEnemybaseSensor::MapSpecialEnemybaseSensor(Map *map) : MapSpecial(map) {
     s32 i;
-    mUnk_80 = -1;
-    if (GetVariable(gMissionState, 0x1000f) == 2) {
-        mUnk_84 = 1;
+    mTriggeredSpawnId = -1;
+    if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE) == 2) {
+        mSensorsDisabled = TRUE;
     } else {
-        mUnk_84 = 0;
+        mSensorsDisabled = FALSE;
     }
     for (i = 0; i < 4; i++) {
-        const Unk0205b6a0A *t = &data_020ddb5c[i];
-        if (t->mUnk_00 != 0) {
-            mUnk_88[i].mUnk_04 = t->mUnk_04;
-            if (mUnk_84 == 0 && t->mUnk_02 != 0) {
-                mUnk_88[i].mUnk_00 = 2;
+        const EnemybaseSensorRow *row = &gEnemybaseSensorTable[i];
+        if (row->mCharacterId != 0) {
+            mSensors[i].mUnk_04 = row->mStartDelayFrameCount;
+            if (mSensorsDisabled == 0 && row->mStartsOn != 0) {
+                mSensors[i].mUnk_00 = SENSOR_STATE_ON;
             } else {
-                mUnk_88[i].mUnk_00 = 0;
+                mSensors[i].mUnk_00 = SENSOR_STATE_OFF;
             }
-            func_0205c70c(i, mUnk_88[i].mUnk_00);
+            ApplySensorState(i, mSensors[i].mUnk_00);
         }
     }
 }
 
-void MapSpecialEnemybaseSensor::func_v2(Unk0205dbd4A *a) {
+void MapSpecialEnemybaseSensor::SaveState(Unk0205dbd4A *saved) {
     s32 i;
-    MapSpecial::func_v2(a);
-    a->mUnk_50 = mUnk_80;
-    a->mUnk_52 = mUnk_84;
+    MapSpecial::SaveState(saved);
+    saved->mUnk_50 = mTriggeredSpawnId;
+    saved->mUnk_52 = mSensorsDisabled;
     for (i = 0; i < 4; i++) {
-        a->mUnk_54[i].mUnk_00 = mUnk_88[i].mUnk_00;
-        a->mUnk_54[i].mUnk_04 = mUnk_88[i].mUnk_04;
+        saved->mUnk_54[i].mUnk_00 = mSensors[i].mUnk_00;
+        saved->mUnk_54[i].mUnk_04 = mSensors[i].mUnk_04;
     }
 }
 
-void MapSpecialEnemybaseSensor::func_v3(Unk0205dbd4A *a) {
+void MapSpecialEnemybaseSensor::RestoreState(Unk0205dbd4A *saved) {
     s32 i;
-    MapSpecial::func_v3(a);
-    mUnk_80 = a->mUnk_50;
-    mUnk_84 = a->mUnk_52;
+    MapSpecial::RestoreState(saved);
+    mTriggeredSpawnId = saved->mUnk_50;
+    mSensorsDisabled = saved->mUnk_52;
     for (i = 0; i < 4; i++) {
-        mUnk_88[i].mUnk_00 = a->mUnk_54[i].mUnk_00;
-        mUnk_88[i].mUnk_04 = a->mUnk_54[i].mUnk_04;
-        func_0205c70c(i, mUnk_88[i].mUnk_00);
+        mSensors[i].mUnk_00 = saved->mUnk_54[i].mUnk_00;
+        mSensors[i].mUnk_04 = saved->mUnk_54[i].mUnk_04;
+        ApplySensorState(i, mSensors[i].mUnk_00);
     }
 }
 
-Yakumono *MapSpecialEnemybaseSensor::func_0205c7c8(Yakumono *a, s32 b) {
-    MapSpawnMgr *k = mUnk_08->mUnk_19e4;
-    u16 v1 = a->mUnk_478;
-    Unk02040018R s;
-    Vec3 *p;
-    Yakumono *t;
-    YakumonoObjectData *q;
-    s.mUnk_00 = b;
-    p = a->vfunc_08();
-    s.mUnk_04.x = p->x;
-    s.mUnk_04.y = p->y;
-    s.mUnk_04.z = p->z;
-    s.mUnk_10 = mUnk_08->mUnk_04;
-    s.mUnk_12 = FindSpawnId(k, (Unk02003260A *) a);
-    q = FindMapObjectData(gMapObjectRecords, s.mUnk_10, s.mUnk_12);
-    if (q != 0 && b != q->mYakumonoId) {
-        q->mYakumonoId = b;
+Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumonoId) {
+    MapSpawnMgr *spawnMgr = mMap->mUnk_19e4;
+    u16 characterId = object->mUnk_478;
+    Unk02040018R spawn;
+    Vec3 *position;
+    Yakumono *created;
+    YakumonoObjectData *objectData;
+    spawn.mUnk_00 = yakumonoId;
+    position = object->vfunc_08();
+    spawn.mUnk_04.x = position->x;
+    spawn.mUnk_04.y = position->y;
+    spawn.mUnk_04.z = position->z;
+    spawn.mUnk_10 = mMap->mUnk_04;
+    spawn.mUnk_12 = FindSpawnId(spawnMgr, (Unk02003260A *) object);
+    objectData = FindMapObjectData(gMapObjectRecords, spawn.mUnk_10, spawn.mUnk_12);
+    if (objectData != NULL && yakumonoId != objectData->mYakumonoId) {
+        objectData->mYakumonoId = yakumonoId;
     }
-    delete a;
-    t = ::new (func_020038b0(data_020f1884)) Yakumono(&s, mUnk_08);
-    t->mUnk_478 = v1;
-    SetSpawnSlotCharacter(k, (Unk02003260A *) t, s.mUnk_12);
-    return t;
+    delete object;
+    created = ::new (func_020038b0(data_020f1884)) Yakumono(&spawn, mMap);
+    created->mUnk_478 = characterId;
+    SetSpawnSlotCharacter(spawnMgr, (Unk02003260A *) created, spawn.mUnk_12);
+    return created;
 }
 
-void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
-    u16 v1;
-    s32 t;
-    s32 u;
-    Yakumono **v2;
-    Yakumono *v3;
-    MapSpawnMgr *k;
-    Yakumono *r6;
-    Yakumono *r4;
-    k = mUnk_08->mUnk_19e4;
-    v2 = &mUnk_08->mUnk_19a0.mUnk_0000;
-    r6 = 0;
-    if (mUnk_80 != -1) {
-        r6 = (Yakumono *) GetSpawnedCharacter(k, mUnk_80);
+void MapSpecialEnemybaseSensor::ApplySensorState(s32 sensor, s32 state) {
+    u16 characterId;
+    s32 yakumonoId;
+    s32 anim;
+    Yakumono **listHead;
+    Yakumono *next;
+    MapSpawnMgr *spawnMgr;
+    Yakumono *triggered;
+    Yakumono *object;
+    spawnMgr = mMap->mUnk_19e4;
+    listHead = &mMap->mUnk_19a0.mUnk_0000;
+    triggered = NULL;
+    if (mTriggeredSpawnId != -1) {
+        triggered = (Yakumono *) GetSpawnedCharacter(spawnMgr, mTriggeredSpawnId);
     }
-    v1 = data_020ddb5c[a].mUnk_00;
-    r4 = *v2;
-    while (r4 != 0) {
-        v3 = r4->mNext;
-        if (v1 == r4->mUnk_478) {
-            if (b == 2 || r4 == r6) {
-                t = 80;
-                u = 0;
-            } else if (b == 0) {
-                t = 79;
-                u = 0;
-            } else if (b == 1) {
-                t = 79;
-                u = 6;
+    characterId = gEnemybaseSensorTable[sensor].mCharacterId;
+    object = *listHead;
+    while (object != NULL) {
+        next = object->mNext;
+        if (characterId == object->mUnk_478) {
+            if (state == SENSOR_STATE_ON || object == triggered) {
+                yakumonoId = SENSOR_YAKUMONO_ON;
+                anim = 0;
+            } else if (state == SENSOR_STATE_OFF) {
+                yakumonoId = SENSOR_YAKUMONO_OFF;
+                anim = 0;
+            } else if (state == SENSOR_STATE_STARTING) {
+                yakumonoId = SENSOR_YAKUMONO_OFF;
+                anim = 6;
             }
-            if (t != r4->func_020022a4()) {
-                r4 = func_0205c7c8(r4, t);
+            if (yakumonoId != object->func_020022a4()) {
+                object = RespawnSensor(object, yakumonoId);
             }
-            if (u != 0) {
-                StartYakumonoAnim(r4, u);
+            if (anim != 0) {
+                StartYakumonoAnim(object, anim);
             }
         }
-        r4 = v3;
+        object = next;
     }
 }
 
@@ -1193,314 +1219,315 @@ s32 Yakumono::func_020022a4() {
     return mYakumonoId;
 }
 
-void MapSpecialEnemybaseSensor::func_v4() {
-    s32 f0;
-    s32 f1;
-    u16 id;
-    Yakumono *r6;
-    MapSpawnMgr *k;
-    MapSpecial::func_v4();
-    r6 = 0;
-    k = mUnk_08->mUnk_19e4;
-    if (mUnk_80 != -1) {
-        r6 = (Yakumono *) GetSpawnedCharacter(k, mUnk_80);
+void MapSpecialEnemybaseSensor::Update() {
+    s32 found;
+    s32 sameSensor;
+    u16 characterId;
+    Yakumono *triggered;
+    MapSpawnMgr *spawnMgr;
+    MapSpecial::Update();
+    triggered = NULL;
+    spawnMgr = mMap->mUnk_19e4;
+    if (mTriggeredSpawnId != -1) {
+        triggered = (Yakumono *) GetSpawnedCharacter(spawnMgr, mTriggeredSpawnId);
     }
-    if (r6 != 0) {
-        if (GetVariable(gMissionState, 0x1000f) == 0) {
-            if (r6->func_020022a4() == 80) {
-                r6 = func_0205c7c8(r6, 79);
+    if (triggered != NULL) {
+        if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE) == 0) {
+            if (triggered->func_020022a4() == SENSOR_YAKUMONO_ON) {
+                triggered = RespawnSensor(triggered, SENSOR_YAKUMONO_OFF);
             }
         }
     }
-    if (mUnk_05 == 0 && mUnk_04 == 0 && mUnk_84 == 0) {
+    if (mPaused == 0 && mDisabled == 0 && mSensorsDisabled == 0) {
         s32 i;
-        s32 z = 0;
+        s32 zero = 0;
         for (i = 0; i < 4; i++) {
-            if (mUnk_88[i].mUnk_04 > 0) {
-                mUnk_88[i].mUnk_04--;
+            if (mSensors[i].mUnk_04 > 0) {
+                mSensors[i].mUnk_04--;
             } else {
-                if (mUnk_88[i].mUnk_00 == 0) {
-                    const Unk0205b6a0A *t = &data_020ddb5c[i];
-                    u16 w = t->mUnk_0a;
-                    if (w != 0) {
-                        mUnk_88[i].mUnk_00 = 1;
-                        mUnk_88[i].mUnk_04 = w;
+                if (mSensors[i].mUnk_00 == SENSOR_STATE_OFF) {
+                    const EnemybaseSensorRow *row = &gEnemybaseSensorTable[i];
+                    u16 startingFrames = row->mStartingFrameCount;
+                    if (startingFrames != 0) {
+                        mSensors[i].mUnk_00 = SENSOR_STATE_STARTING;
+                        mSensors[i].mUnk_04 = startingFrames;
                     } else {
-                        mUnk_88[i].mUnk_00 = 2;
-                        mUnk_88[i].mUnk_04 = t->mUnk_06;
+                        mSensors[i].mUnk_00 = SENSOR_STATE_ON;
+                        mSensors[i].mUnk_04 = row->mOnFrameCount;
                     }
-                } else if (mUnk_88[i].mUnk_00 == 1) {
-                    mUnk_88[i].mUnk_00 = 2;
-                    mUnk_88[i].mUnk_04 = data_020ddb5c[i].mUnk_06;
-                } else if (mUnk_88[i].mUnk_00 == 2) {
-                    mUnk_88[i].mUnk_00 = z;
-                    mUnk_88[i].mUnk_04 = data_020ddb5c[i].mUnk_08;
+                } else if (mSensors[i].mUnk_00 == SENSOR_STATE_STARTING) {
+                    mSensors[i].mUnk_00 = SENSOR_STATE_ON;
+                    mSensors[i].mUnk_04 = gEnemybaseSensorTable[i].mOnFrameCount;
+                } else if (mSensors[i].mUnk_00 == SENSOR_STATE_ON) {
+                    mSensors[i].mUnk_00 = zero;
+                    mSensors[i].mUnk_04 = gEnemybaseSensorTable[i].mOffFrameCount;
                 }
-                func_0205c70c(i, mUnk_88[i].mUnk_00);
+                ApplySensorState(i, mSensors[i].mUnk_00);
             }
         }
-        if (GetVariable(gMissionState, 0x1000f) == 0) {
-            f0 = 0;
-            f1 = 0;
-            Vec3 v = gGameData->mParties[gGameData->mLocalPlayerIndex].mPosition;
-            Yakumono **lp = &mUnk_08->mUnk_19a0.mUnk_0000;
-            s32 j = f0;
-            s32 c = v.z;
-            for (; j < 4; j++) {
-                if (mUnk_88[j].mUnk_00 == 2) {
-                    id = data_020ddb5c[j].mUnk_00;
-                    Yakumono *r5 = *lp;
-                    while (r5 != 0) {
-                        if (id == r5->mUnk_478 && r5->func_020022a4() == 80) {
-                            Vec3 *p = r5->vfunc_08();
-                            s32 dx = v.x - p->x;
-                            s32 d = c - p->z;
-                            s32 ok;
-                            if (dx < 0) {
-                                dx = -dx;
+        if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE) == 0) {
+            found = FALSE;
+            sameSensor = FALSE;
+            Vec3 playerPos = gGameData->mParties[gGameData->mLocalPlayerIndex].mPosition;
+            Yakumono **listHead = &mMap->mUnk_19a0.mUnk_0000;
+            s32 sensor = found;
+            s32 playerZ = playerPos.z;
+            for (; sensor < 4; sensor++) {
+                if (mSensors[sensor].mUnk_00 == SENSOR_STATE_ON) {
+                    characterId = gEnemybaseSensorTable[sensor].mCharacterId;
+                    Yakumono *object = *listHead;
+                    while (object != NULL) {
+                        if (characterId == object->mUnk_478 && object->func_020022a4() == SENSOR_YAKUMONO_ON) {
+                            Vec3 *view = object->vfunc_08();
+                            s32 deltaX = playerPos.x - view->x;
+                            s32 deltaZ = playerZ - view->z;
+                            s32 isNear;
+                            if (deltaX < 0) {
+                                deltaX = -deltaX;
                             }
-                            if (dx < 0x2000 && (d < 0 ? -d : d) < 0x2000) {
-                                ok = 1;
+                            if (deltaX < 0x2000 && (deltaZ < 0 ? -deltaZ : deltaZ) < 0x2000) {
+                                isNear = TRUE;
                             } else {
-                                ok = z;
+                                isNear = zero;
                             }
-                            if (ok != 0) {
-                                f0 = 1;
-                                if (r6 == r5) {
-                                    f1 = 1;
+                            if (isNear != 0) {
+                                found = TRUE;
+                                if (triggered == object) {
+                                    sameSensor = TRUE;
                                     break;
                                 }
-                                mUnk_80 = FindSpawnId(k, (Unk02003260A *) r5);
+                                mTriggeredSpawnId = FindSpawnId(spawnMgr, (Unk02003260A *) object);
                                 break;
                             }
                         }
-                        if (r6 == r5) {
-                            Vec3 *p = r5->vfunc_08();
-                            s32 dx = v.x - p->x;
-                            s32 d = c - p->z;
-                            s32 ok;
-                            if (dx < 0) {
-                                dx = -dx;
+                        if (triggered == object) {
+                            Vec3 *objectPos = object->vfunc_08();
+                            s32 keptDeltaX = playerPos.x - objectPos->x;
+                            s32 keptDeltaZ = playerZ - objectPos->z;
+                            s32 isStillNear;
+                            if (keptDeltaX < 0) {
+                                keptDeltaX = -keptDeltaX;
                             }
-                            if (dx < 0x2000 && (d < 0 ? -d : d) < 0x2000) {
-                                ok = 1;
+                            if (keptDeltaX < 0x2000 && (keptDeltaZ < 0 ? -keptDeltaZ : keptDeltaZ) < 0x2000) {
+                                isStillNear = TRUE;
                             } else {
-                                ok = 0;
+                                isStillNear = FALSE;
                             }
-                            if (ok == 0) {
-                                mUnk_80 = -1;
+                            if (isStillNear == 0) {
+                                mTriggeredSpawnId = -1;
                             }
                         }
-                        r5 = r5->mNext;
+                        object = object->mNext;
                     }
                 }
-                if (f0 != 0) {
+                if (found != 0) {
                     break;
                 }
             }
-            if (f0 != 0 && f1 == 0) {
-                SetVariable(gMissionState, 0x1000f, 1);
+            if (found != 0 && sameSensor == 0) {
+                SetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE, 1);
             }
         }
     }
 }
 
-s32 MapSpecialSeaTide::func_0205c3f4(Vec3 *a) {
-    s32 v1 = 0x7fffffff;
-    s32 v2 = -1;
-    s32 z = 0;
+s32 MapSpecialSeaTide::FindTidePoint(Vec3 *position) {
+    s32 best = 0x7fffffff;
+    s32 bestIndex = -1;
+    s32 zero = 0;
     s32 i;
-    for (i = 0; i < mUnk_84; i++) {
-        Vec3 d;
-        s32 m;
-        SetVec(&d, mUnk_80[i].mUnk_00 - a->x, z, mUnk_80[i].mUnk_04 - a->z);
-        m = GetVecLengthXZ(&d);
-        if (m < v1 && m < data_020ddb4c[mUnk_80[i].mUnk_08].mUnk_04) {
-            v1 = m;
-            v2 = i;
+    for (i = 0; i < mTidePointCount; i++) {
+        Vec3 delta;
+        s32 distance;
+        SetVec(&delta, mTidePoints[i].mX - position->x, zero, mTidePoints[i].mZ - position->z);
+        distance = GetVecLengthXZ(&delta);
+        if (distance < best && distance < gSeaTidePointTable[mTidePoints[i].mRowIndex].mExtent) {
+            best = distance;
+            bestIndex = i;
         }
     }
-    return v2;
+    return bestIndex;
 }
 
-Vec3 MapSpecialSeaTide::func_v22(Vec3 *a) {
-    s32 i = func_0205c3f4(a);
-    Vec3 r;
+Vec3 MapSpecialSeaTide::GetTidePoint(Vec3 *position) {
+    s32 i = FindTidePoint(position);
+    Vec3 point;
     if (i == -1) {
-        return *a;
+        return *position;
     }
-    SetVec(&r, mUnk_80[i].mUnk_00, 0, mUnk_80[i].mUnk_04);
-    return r;
+    SetVec(&point, mTidePoints[i].mX, 0, mTidePoints[i].mZ);
+    return point;
 }
 
-MapSpecialSeaTide::MapSpecialSeaTide(Map *a) {
-    s32 f = gMissionState->mUnk_0c;
-    s32 n = 0;
+MapSpecialSeaTide::MapSpecialSeaTide(Map *map) {
+    s32 freeMode = gMissionState->mUnk_0c;
+    s32 rows = 0;
     enum Unk0205c24cA { Unk0205c24cA_0 } i;
     enum Unk0205c24cA j;
     s32 k;
     for (i = Unk0205c24cA_0; (u32) i < 1; i = (Unk0205c24cA) (i + 1)) {
-        const Unk0205c1fcB *e = &data_020ddb4c[i];
-        if (e->mUnk_0c == 0 || f == 0) {
-            if (e->mUnk_00 != 0 || e->mUnk_02 != 0) {
-                n++;
+        const SeaTidePointRow *row = &gSeaTidePointTable[i];
+        if (row->mSkippedInFreeMode == 0 || freeMode == 0) {
+            if (row->mX != 0 || row->mZ != 0) {
+                rows++;
             }
         }
     }
-    mUnk_84 = n;
-    if (mUnk_84 > 0) {
-        mUnk_80 = (Unk0205c1fcA *) AllocBlock(mUnk_84 * 12);
+    mTidePointCount = rows;
+    if (mTidePointCount > 0) {
+        mTidePoints = (SeaTidePoint *) AllocBlock(mTidePointCount * 12);
         k = 0;
         for (j = Unk0205c24cA_0; (u32) j < 1; j = (Unk0205c24cA) (j + 1)) {
-            const Unk0205c1fcB *e = &data_020ddb4c[j];
-            if (e->mUnk_0c == 0 || f == 0) {
-                s32 x = e->mUnk_00;
-                if (x != 0 || e->mUnk_02 != 0) {
-                    Vec3 v = a->mUnk_19ec;
-                    mUnk_80[k].mUnk_00 = (x << 9) + v.x;
-                    Vec3 w = a->mUnk_19ec;
-                    mUnk_80[k].mUnk_04 = (e->mUnk_02 << 9) + w.z;
-                    mUnk_80[k].mUnk_08 = j;
+            const SeaTidePointRow *source = &gSeaTidePointTable[j];
+            if (source->mSkippedInFreeMode == 0 || freeMode == 0) {
+                s32 x = source->mX;
+                if (x != 0 || source->mZ != 0) {
+                    Vec3 originForX = map->mUnk_19ec;
+                    mTidePoints[k].mX = (x << 9) + originForX.x;
+                    Vec3 originForZ = map->mUnk_19ec;
+                    mTidePoints[k].mZ = (source->mZ << 9) + originForZ.z;
+                    mTidePoints[k].mRowIndex = j;
                     k++;
                 }
             }
         }
     } else {
-        mUnk_80 = 0;
+        mTidePoints = NULL;
     }
-    if (f != 0 && a->mUnk_1a2b != 0) {
-        mUnk_88 = RandomBelow(&data_020f44bc->mUnk_04, 3);
+    if (freeMode != 0 && map->mUnk_1a2b != 0) {
+        mTideKind = RandomBelow(&data_020f44bc->mUnk_04, 3);
     } else {
-        mUnk_88 = 1;
+        mTideKind = 1;
     }
-    SetMapWeatherKiriWhiteVisible(&mUnk_08->mUnk_0374, 1);
+    SetMapWeatherKiriWhiteVisible(&mMap->mUnk_0374, TRUE);
 }
 
 MapSpecialSeaTide::~MapSpecialSeaTide() {
-    if (mUnk_80 != 0) {
-        FreeBlock(mUnk_80);
+    if (mTidePoints != NULL) {
+        FreeBlock(mTidePoints);
     }
 }
 
-void MapSpecialSeaTide::func_v4() {
+void MapSpecialSeaTide::Update() {
     s32 i;
-    MapSpecial::func_v4();
-    if (mUnk_05 == 0 && mUnk_04 == 0) {
-        s32 n = gGameData->mPlayerCount;
+    MapSpecial::Update();
+    if (mPaused == 0 && mDisabled == 0) {
+        s32 playerCount = gGameData->mPlayerCount;
         i = 0;
-        for (; i < n; i++) {
+        for (; i < playerCount; i++) {
             Party *party = &gGameData->mParties[i];
-            s32 k = func_0205c3f4(&party->mPosition);
-            if (k != -1) {
-                enum Unk0205c1fcA { Unk0205c1fcA_0 };
-                Unk0205c1fcA t = (Unk0205c1fcA) mUnk_08->mUnk_04;
-                data_020f18c8->vfunc_14(i, t, data_020ddb4c[mUnk_80[k].mUnk_08].mUnk_08, 0x68);
+            s32 point = FindTidePoint(&party->mPosition);
+            if (point != -1) {
+                enum SeaTidePoint { Unk0205c1fcA_0 };
+                SeaTidePoint mapId = (SeaTidePoint) mMap->mUnk_04;
+                data_020f18c8->vfunc_14(i, mapId, gSeaTidePointTable[mTidePoints[point].mRowIndex].mDestPointName,
+                                        0x68);
                 break;
             }
         }
     }
 }
 
-void MapSpecialSeaTide::func_v5() {
-    if (data_020f44bc->mUnk_6f18 != 0) {
-        const Vec3 &a = func_02053e88(data_020f44bc->mUnk_6f18);
-        Map *e = mUnk_08;
-        Vec3 u;
-        u = a;
-        Vec3 b = {0xd8c00, 0, 0x9d200};
-        Vec3 w;
-        Vec3 c = e->mUnk_19ec;
-        w = c;
-        Vec3 z;
-        s32 m;
-        s32 r;
-        SubtractFromVec(&u, &w);
-        z = b;
-        SubtractFromVec(&u, &z);
-        m = GetVecLengthXZ(&u);
-        if (m < 0x8000) {
-            r = 0x1000;
-        } else if (m > 0x40000) {
-            r = 0;
+void MapSpecialSeaTide::UpdateWeather() {
+    if (data_020f44bc->mUnk_6f18 != NULL) {
+        const Vec3 &lookAt = func_02053e88(data_020f44bc->mUnk_6f18);
+        Map *map = mMap;
+        Vec3 delta;
+        delta = lookAt;
+        Vec3 offset = {0xd8c00, 0, 0x9d200};
+        Vec3 origin;
+        Vec3 originCopy = map->mUnk_19ec;
+        origin = originCopy;
+        Vec3 offsetCopy;
+        s32 distance;
+        s32 level;
+        SubtractFromVec(&delta, &origin);
+        offsetCopy = offset;
+        SubtractFromVec(&delta, &offsetCopy);
+        distance = GetVecLengthXZ(&delta);
+        if (distance < 0x8000) {
+            level = 0x1000;
+        } else if (distance > 0x40000) {
+            level = 0;
         } else {
-            r = 0x1000 - DivideFixed(m - 0x8000, 0x38000);
-            r = ((s64) r * 0x1000 + 0x800) >> 12;
-            if (r > 0x1000) {
-                r = 0x1000;
-            } else if (r < 0) {
-                r = 0;
+            level = 0x1000 - DivideFixed(distance - 0x8000, 0x38000);
+            level = ((s64) level * 0x1000 + 0x800) >> 12;
+            if (level > 0x1000) {
+                level = 0x1000;
+            } else if (level < 0) {
+                level = 0;
             }
         }
-        SetMapWeatherKiriWhiteLevel(&mUnk_08->mUnk_0374, r);
+        SetMapWeatherKiriWhiteLevel(&mMap->mUnk_0374, level);
     }
 }
 
-Pokemon *func_0205bfa4(Map *a, Vec3 *b) {
-    Pokemon *r = 0;
-    Pokemon *p;
-    for (p = a->vfunc_10()->mFirst; p != 0; p = p->mNext) {
-        if (p->func_020022a4() == 90) {
-            r = p;
+Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
+    Pokemon *laplace = NULL;
+    Pokemon *object;
+    for (object = map->vfunc_10()->mFirst; object != NULL; object = object->mNext) {
+        if (object->func_020022a4() == 90) {
+            laplace = object;
             break;
         }
     }
-    if (r == 0) {
-        Unk02040018S s;
-        s.mUnk_00 = 90;
-        s.mUnk_04 = 0;
-        s.mUnk_08 = 0;
-        s.mUnk_0c.x = b->x;
-        s.mUnk_0c.y = b->y;
-        s.mUnk_0c.z = b->z;
-        s.mUnk_18 = 0x3244;
-        s.mUnk_1c = 0;
-        s.mUnk_20 = 1;
-        s.mUnk_24 = a->mUnk_04;
-        s.mUnk_26 = -1;
-        s.mUnk_28 = 1;
-        s.mUnk_2c = 0;
-        s.mUnk_2a = 0;
-        r = (Pokemon *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
+    if (laplace == NULL) {
+        Unk02040018S spawn;
+        spawn.mUnk_00 = 90;
+        spawn.mUnk_04 = 0;
+        spawn.mUnk_08 = 0;
+        spawn.mUnk_0c.x = position->x;
+        spawn.mUnk_0c.y = position->y;
+        spawn.mUnk_0c.z = position->z;
+        spawn.mUnk_18 = 0x3244;
+        spawn.mUnk_1c = 0;
+        spawn.mUnk_20 = 1;
+        spawn.mUnk_24 = map->mUnk_04;
+        spawn.mUnk_26 = -1;
+        spawn.mUnk_28 = 1;
+        spawn.mUnk_2c = 0;
+        spawn.mUnk_2a = 0;
+        laplace = (Pokemon *) new (func_020038b0(data_020f1884)) Pokemon(&spawn, map);
     } else {
-        r->func_02002474(b);
+        laplace->func_02002474(position);
     }
-    r->mDisabled = 1;
-    r->mCharacterFlags |= 0x80000;
-    r->mUnk_470 = 0x12e0025;
-    SetCharacterScript(data_020f1884, (Unk02003260A *) r, CHARACTER_SCRIPT_RANDOM_DIR);
-    return r;
+    laplace->mDisabled = TRUE;
+    laplace->mCharacterFlags |= 0x80000;
+    laplace->mUnk_470 = 0x12e0025;
+    SetCharacterScript(data_020f1884, (Unk02003260A *) laplace, CHARACTER_SCRIPT_RANDOM_DIR);
+    return laplace;
 }
 
 MapSpecialLaplace::MapSpecialLaplace(Map *a, s32 b) {
     if (GetPartyRideKind(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
         Vec3 w = func_0205032c(a, b);
         w.x += 0x6000;
-        func_0205bfa4(a, &w);
+        SpawnOrMoveLaplace(a, &w);
     }
 }
 
-Pokemon *func_0205bea8(Map *a, Vec3 *b) {
-    Unk02040018R s;
-    Pokemon *o;
-    s.mUnk_00 = 0x59;
-    s.mUnk_04.x = b->x;
-    s.mUnk_04.y = b->y;
-    s.mUnk_04.z = b->z;
-    s.mUnk_10 = 0;
-    s.mUnk_12 = -1;
-    o = (Pokemon *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
-    o->mDisabled = 1;
-    o->mCharacterFlags |= 0x80000;
-    o->mCharacterFlags |= 0x200000;
-    o->mUnk_470 = 0x12e002b;
-    SetCharacterScript(data_020f1884, (Unk02003260A *) o, CHARACTER_SCRIPT_RANDOM_DIR);
-    return o;
+Pokemon *SpawnZero1Yakumono(Map *map, Vec3 *position) {
+    Unk02040018R spawn;
+    Pokemon *object;
+    spawn.mUnk_00 = 0x59;
+    spawn.mUnk_04.x = position->x;
+    spawn.mUnk_04.y = position->y;
+    spawn.mUnk_04.z = position->z;
+    spawn.mUnk_10 = 0;
+    spawn.mUnk_12 = -1;
+    object = (Pokemon *) new (func_020038b0(data_020f1884)) Yakumono(&spawn, map);
+    object->mDisabled = TRUE;
+    object->mCharacterFlags |= 0x80000;
+    object->mCharacterFlags |= 0x200000;
+    object->mUnk_470 = 0x12e002b;
+    SetCharacterScript(data_020f1884, (Unk02003260A *) object, CHARACTER_SCRIPT_RANDOM_DIR);
+    return object;
 }
 
-MapSpecialZero1::MapSpecialZero1(Map *a) : MapSpecial(a) {
-    mUnk_80.mCharacter = 0;
-    if (mUnk_08->mUnk_04 == 100) {
-        func_v26();
+MapSpecialZero1::MapSpecialZero1(Map *map) : MapSpecial(map) {
+    mYakumonoHandle.mCharacter = 0;
+    if (mMap->mUnk_04 == 100) {
+        FindOrSpawnYakumono();
     }
 }
 
@@ -1508,271 +1535,272 @@ static inline BOOL func_0205bd74_inline() {
     return GetVariable(gMissionState, 0x100002) > 0;
 }
 
-Unk02003260A *MapSpecialZero1::func_v26() {
-    if (IsCharacterHandleValid(&mUnk_80) != 0) {
-        if (IsCharacterHandleValid(&mUnk_80) != 0) {
-            return mUnk_80.mCharacter;
+Unk02003260A *MapSpecialZero1::FindOrSpawnYakumono() {
+    if (IsCharacterHandleValid(&mYakumonoHandle) != 0) {
+        if (IsCharacterHandleValid(&mYakumonoHandle) != 0) {
+            return mYakumonoHandle.mCharacter;
         }
-        return 0;
+        return NULL;
     }
     if (func_0205bd74_inline()) {
-        Vec3 w;
-        Vec3 v = mUnk_08->mUnk_19ec;
-        w.x = v.x;
-        w.y = v.y;
-        w.z = v.z;
-        Unk02003260A *o;
-        if (mUnk_08->mUnk_04 == 100) {
-            w.x += 0x44000;
-            w.z += 0x75000;
-        } else if (mUnk_08->mUnk_04 == 48) {
-            w.x += 0x1f000;
-            w.z += 0x49800;
-        } else if (mUnk_08->mUnk_04 == 28) {
-            w.x += 0x2e400;
-            w.z += 0x12800;
+        Vec3 place;
+        Vec3 origin = mMap->mUnk_19ec;
+        place.x = origin.x;
+        place.y = origin.y;
+        place.z = origin.z;
+        Unk02003260A *object;
+        if (mMap->mUnk_04 == 100) {
+            place.x += 0x44000;
+            place.z += 0x75000;
+        } else if (mMap->mUnk_04 == 48) {
+            place.x += 0x1f000;
+            place.z += 0x49800;
+        } else if (mMap->mUnk_04 == 28) {
+            place.x += 0x2e400;
+            place.z += 0x12800;
         } else {
-            return 0;
+            return NULL;
         }
-        o = (Unk02003260A *) func_0205bea8(mUnk_08, &w);
-        SetCharacterHandle(&mUnk_80, o);
-        return o;
+        object = (Unk02003260A *) SpawnZero1Yakumono(mMap, &place);
+        SetCharacterHandle(&mYakumonoHandle, object);
+        return object;
     }
-    return 0;
+    return NULL;
 }
 
-MapSpecialHarbor::MapSpecialHarbor(Map *a) : MapSpecial(a), MapSpecialLaplace(a, 5) {}
+MapSpecialHarbor::MapSpecialHarbor(Map *map) : MapSpecial(map), MapSpecialLaplace(map, 5) {}
 
-void MapSpecialHarbor::func_v4() {
-    MapSpecial::func_v4();
+void MapSpecialHarbor::Update() {
+    MapSpecial::Update();
 }
 
-MapSpecialSouth::MapSpecialSouth(Map *a) : MapSpecialZero1(a), MapSpecialLaplace(a, 1) {}
+MapSpecialSouth::MapSpecialSouth(Map *map) : MapSpecialZero1(map), MapSpecialLaplace(map, 1) {}
 
-MapSpecialScroll::MapSpecialScroll(Map *a, s32 b, s32 c) : MapSpecial(a) {
-    ScrollPath *p;
-    mUnk_80 = 0;
-    p = (ScrollPath *) ::operator new(0x44);
-    if (p != 0) {
-        p = InitScrollPath(p, a);
+MapSpecialScroll::MapSpecialScroll(Map *map, s32 rootIndex, s32 speed) : MapSpecial(map) {
+    ScrollPath *path;
+    mScrolling = FALSE;
+    path = (ScrollPath *) ::operator new(0x44);
+    if (path != NULL) {
+        path = InitScrollPath(path, map);
     }
-    mUnk_98 = p;
-    func_0205bafc(b);
-    func_0205ba44();
-    mUnk_84 = c;
-    mUnk_80 = 1;
-    mUnk_88 = 0;
+    mPath = path;
+    StartPath(rootIndex);
+    UpdatePathPosition();
+    mScrollSpeed = speed;
+    mScrolling = TRUE;
+    mScrollDistance = 0;
 }
 
 MapSpecialScroll::~MapSpecialScroll() {
-    ::operator delete(mUnk_98);
+    ::operator delete(mPath);
 }
 
-void MapSpecialScroll::func_v2(Unk0205dbd4A *a) {
-    MapSpecial::func_v2(a);
-    *((u8 *) a + 0x50) = mUnk_80;
-    a->mUnk_54[0].mUnk_00 = mUnk_84;
-    a->mUnk_54[0].mUnk_04 = mUnk_88;
-    a->mUnk_54[1].mUnk_00 = mUnk_8c;
-    a->mUnk_54[1].mUnk_04 = mUnk_90;
-    a->mUnk_54[2].mUnk_00 = mUnk_94;
+void MapSpecialScroll::SaveState(Unk0205dbd4A *saved) {
+    MapSpecial::SaveState(saved);
+    *((u8 *) saved + 0x50) = mScrolling;
+    saved->mUnk_54[0].mUnk_00 = mScrollSpeed;
+    saved->mUnk_54[0].mUnk_04 = mScrollDistance;
+    saved->mUnk_54[1].mUnk_00 = mPathX;
+    saved->mUnk_54[1].mUnk_04 = mPathY;
+    saved->mUnk_54[2].mUnk_00 = mPathZ;
 }
 
-void MapSpecialScroll::func_v3(Unk0205dbd4A *a) {
-    MapSpecial::func_v3(a);
-    mUnk_80 = *((u8 *) a + 0x50);
-    mUnk_84 = a->mUnk_54[0].mUnk_00;
-    mUnk_88 = a->mUnk_54[0].mUnk_04;
-    mUnk_8c = a->mUnk_54[1].mUnk_00;
-    mUnk_90 = a->mUnk_54[1].mUnk_04;
-    mUnk_94 = a->mUnk_54[2].mUnk_00;
+void MapSpecialScroll::RestoreState(Unk0205dbd4A *saved) {
+    MapSpecial::RestoreState(saved);
+    mScrolling = *((u8 *) saved + 0x50);
+    mScrollSpeed = saved->mUnk_54[0].mUnk_00;
+    mScrollDistance = saved->mUnk_54[0].mUnk_04;
+    mPathX = saved->mUnk_54[1].mUnk_00;
+    mPathY = saved->mUnk_54[1].mUnk_04;
+    mPathZ = saved->mUnk_54[2].mUnk_00;
 }
 
-s32 MapSpecialScroll::func_v9(UnkStruct_02053f40 *a, s32 b) {
-    if (mUnk_80 != 0) {
-        AdvanceScrollPath(mUnk_98, mUnk_88);
-        func_0205ba44();
-        a->func_02053aa0((s32) &mUnk_8c, b);
-        return 1;
+s32 MapSpecialScroll::TryFollowWithCamera(UnkStruct_02053f40 *camera, s32 frames) {
+    if (mScrolling != 0) {
+        AdvanceScrollPath(mPath, mScrollDistance);
+        UpdatePathPosition();
+        camera->func_02053aa0((s32) &mPathX, frames);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void MapSpecialScroll::func_v27(s32 a) {
-    mUnk_84 = mUnk_84 + (a << 11);
-    if (mUnk_84 > 0x3000) {
-        mUnk_84 = 0x3000;
-    }
-}
-
-void MapSpecialScroll::func_v28(s32 a) {
-    mUnk_84 = mUnk_84 - (a << 11);
-    if (mUnk_84 < 0x1000) {
-        mUnk_84 = 0x1000;
+void MapSpecialScroll::SpeedUpScroll(s32 steps) {
+    mScrollSpeed = mScrollSpeed + (steps << 11);
+    if (mScrollSpeed > 0x3000) {
+        mScrollSpeed = 0x3000;
     }
 }
 
-void MapSpecialScroll::func_0205bafc(s32 a) {
-    ScrollPath *p = mUnk_98;
-    p->mRootIndex = a;
-    p->mNode = p->mPathSet->mRoots[p->mRootIndex];
-    p->mPoints = p->mNode->mPoints;
-    p->mFlags = 0;
-    p->mPosition.x = p->mPoints->mUnk_04;
-    p->mPosition.y = p->mPoints->mUnk_08;
-    p->mPosition.z = 0;
+void MapSpecialScroll::SlowDownScroll(s32 steps) {
+    mScrollSpeed = mScrollSpeed - (steps << 11);
+    if (mScrollSpeed < 0x1000) {
+        mScrollSpeed = 0x1000;
+    }
 }
 
-void MapSpecialScroll::func_0205ba44() {
-    Vec3 a = mUnk_08->mUnk_19ec;
-    Vec3 b = *ComputeScrollPathPosition(mUnk_98);
-    Vec3 c;
-    Vec3 e;
-    Party *p;
-    a.x += b.x;
-    a.z += b.y;
-    mUnk_8c = a.x;
-    mUnk_90 = a.y;
-    mUnk_94 = a.z;
-    p = &gGameData->mParties[gGameData->mLocalPlayerIndex];
-    Vec3 *q = &p->mPosition;
-    c.x = p->mPosition.x;
-    c.y = q->y;
-    c.z = q->z;
-    Vec3 d = mUnk_08->mUnk_19ec;
-    e.x = d.x;
-    e.y = d.y;
-    e.z = d.z;
-    SubtractFromVec(&c, &e);
-    SetScrollPathFocus(mUnk_98, &c);
+void MapSpecialScroll::StartPath(s32 rootIndex) {
+    ScrollPath *path = mPath;
+    path->mRootIndex = rootIndex;
+    path->mNode = path->mPathSet->mRoots[path->mRootIndex];
+    path->mPoints = path->mNode->mPoints;
+    path->mFlags = 0;
+    path->mPosition.x = path->mPoints->mUnk_04;
+    path->mPosition.y = path->mPoints->mUnk_08;
+    path->mPosition.z = 0;
 }
 
-void MapSpecialScroll::func_v4() {
-    MapSpecial::func_v4();
-    if (mUnk_05 == 0 && mUnk_04 == 0 && mUnk_80 != 0) {
-        mUnk_88 = mUnk_88 + mUnk_84;
-        AdvanceScrollPath(mUnk_98, mUnk_88);
-        func_0205ba44();
-        if ((mUnk_98->mFlags & SCROLL_PATH_FINISHED) != 0) {
-            mUnk_80 = 0;
+void MapSpecialScroll::UpdatePathPosition() {
+    Vec3 point = mMap->mUnk_19ec;
+    Vec3 pathPos = *ComputeScrollPathPosition(mPath);
+    Vec3 focus;
+    Vec3 originCopy;
+    Party *party;
+    point.x += pathPos.x;
+    point.z += pathPos.y;
+    mPathX = point.x;
+    mPathY = point.y;
+    mPathZ = point.z;
+    party = &gGameData->mParties[gGameData->mLocalPlayerIndex];
+    Vec3 *partyPos = &party->mPosition;
+    focus.x = party->mPosition.x;
+    focus.y = partyPos->y;
+    focus.z = partyPos->z;
+    Vec3 origin = mMap->mUnk_19ec;
+    originCopy.x = origin.x;
+    originCopy.y = origin.y;
+    originCopy.z = origin.z;
+    SubtractFromVec(&focus, &originCopy);
+    SetScrollPathFocus(mPath, &focus);
+}
+
+void MapSpecialScroll::Update() {
+    MapSpecial::Update();
+    if (mPaused == 0 && mDisabled == 0 && mScrolling != 0) {
+        mScrollDistance = mScrollDistance + mScrollSpeed;
+        AdvanceScrollPath(mPath, mScrollDistance);
+        UpdatePathPosition();
+        if ((mPath->mFlags & SCROLL_PATH_FINISHED) != 0) {
+            mScrolling = FALSE;
         }
     }
 }
 
-void MapSpecialScroll::func_v5() {}
+void MapSpecialScroll::UpdateWeather() {}
 
-MapSpecialSubmarine::MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d) : MapSpecialScroll(a, b, c) {
-    MapBg *p;
-    MapBg *q;
-    mUnk_9c = d;
+MapSpecialSubmarine::MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 kiriOn)
+    : MapSpecialScroll(map, rootIndex, speed) {
+    MapBg *firstBg;
+    MapBg *secondBg;
+    mKiriZentaiOn = kiriOn;
     mUnk_a0 = 0x1000;
-    mUnk_a4 = 0;
-    p = a->mUnk_19dc;
-    q = a->mUnk_19e0;
-    if (p != 0) {
-        p->mUnk_8c = 8;
-        p->mUnk_90 = 2;
-        p->mUnk_94 = 1;
+    mEffectTimer = 0;
+    firstBg = map->mUnk_19dc;
+    secondBg = map->mUnk_19e0;
+    if (firstBg != NULL) {
+        firstBg->mUnk_8c = 8;
+        firstBg->mUnk_90 = 2;
+        firstBg->mUnk_94 = 1;
     }
-    if (q != 0) {
-        q->mUnk_8c = 8;
-        q->mUnk_90 = 2;
-        q->mUnk_94 = 1;
+    if (secondBg != NULL) {
+        secondBg->mUnk_8c = 8;
+        secondBg->mUnk_90 = 2;
+        secondBg->mUnk_94 = 1;
     }
-    if (d != 0) {
-        MapWeatherSet *t = &mUnk_08->mUnk_0374;
-        t->mKiriZentaiOn = 1;
-        ShowMapWeatherKiriZentai(&t->mKiriZentai);
+    if (kiriOn != 0) {
+        MapWeatherSet *weather = &mMap->mUnk_0374;
+        weather->mKiriZentaiOn = TRUE;
+        ShowMapWeatherKiriZentai(&weather->mKiriZentai);
     }
 }
 
-void MapSpecialSubmarine::func_v2(Unk0205dbd4A *a) {
-    MapSpecialScroll::func_v2(a);
-    *((u8 *) a + 0x50) = mUnk_9c;
-    a->mUnk_54[0].mUnk_00 = mUnk_a0;
+void MapSpecialSubmarine::SaveState(Unk0205dbd4A *saved) {
+    MapSpecialScroll::SaveState(saved);
+    *((u8 *) saved + 0x50) = mKiriZentaiOn;
+    saved->mUnk_54[0].mUnk_00 = mUnk_a0;
 }
 
-void MapSpecialSubmarine::func_v3(Unk0205dbd4A *a) {
-    MapSpecialScroll::func_v3(a);
-    mUnk_9c = *((u8 *) a + 0x50);
-    mUnk_a0 = a->mUnk_54[0].mUnk_00;
-    u8 c = mUnk_9c;
-    MapWeatherSet *t = &mUnk_08->mUnk_0374;
-    t->mKiriZentaiOn = c;
-    if (c != 0) {
-        ShowMapWeatherKiriZentai(&t->mKiriZentai);
+void MapSpecialSubmarine::RestoreState(Unk0205dbd4A *saved) {
+    MapSpecialScroll::RestoreState(saved);
+    mKiriZentaiOn = *((u8 *) saved + 0x50);
+    mUnk_a0 = saved->mUnk_54[0].mUnk_00;
+    u8 kiriOn = mKiriZentaiOn;
+    MapWeatherSet *weather = &mMap->mUnk_0374;
+    weather->mKiriZentaiOn = kiriOn;
+    if (kiriOn != 0) {
+        ShowMapWeatherKiriZentai(&weather->mKiriZentai);
     } else {
-        HideMapWeatherKiriZentai(&t->mKiriZentai);
+        HideMapWeatherKiriZentai(&weather->mKiriZentai);
     }
 }
 
-void MapSpecialSubmarine::func_v4() {
-    Vec3 v;
-    Unk0206a318C d;
-    MapSpecial::func_v4();
-    MapSpecialScroll::func_v4();
-    if (mUnk_05 == 0 && mUnk_04 == 0) {
-        if (mUnk_a4 > 0) {
-            mUnk_a4 = mUnk_a4 - 1;
+void MapSpecialSubmarine::Update() {
+    Vec3 position;
+    Unk0206a318C effect;
+    MapSpecial::Update();
+    MapSpecialScroll::Update();
+    if (mPaused == 0 && mDisabled == 0) {
+        if (mEffectTimer > 0) {
+            mEffectTimer = mEffectTimer - 1;
         } else {
-            Vec3 *p = mUnk_08->vfunc_15();
+            Vec3 *listener = mMap->vfunc_15();
             s32 x;
             s32 y;
-            v.x = p->x;
-            v.y = p->y;
-            v.z = p->z;
+            position.x = listener->x;
+            position.y = listener->y;
+            position.z = listener->z;
             x = RandomSigned(&data_020f44bc->mUnk_04, 0x100);
             y = RandomSigned(&data_020f44bc->mUnk_04, 0xc0);
-            v.x += x << 9;
-            v.z += y << 9;
-            SetEffectHandle(&d, SpawnEffect(&mUnk_08->mUnk_19b0, 0x143, 0, &v, 0, 0, 0xffff, 0, 0, 6));
-            mUnk_a4 = 30;
+            position.x += x << 9;
+            position.z += y << 9;
+            SetEffectHandle(&effect, SpawnEffect(&mMap->mUnk_19b0, 0x143, 0, &position, 0, 0, 0xffff, 0, 0, 6));
+            mEffectTimer = 30;
         }
     }
 }
 
-void MapSpecialSubmarine::func_v5() {
-    MapSpecialScroll::func_v5();
+void MapSpecialSubmarine::UpdateWeather() {
+    MapSpecialScroll::UpdateWeather();
 }
 
-void MapSpecial::func_v32(s32 a) {}
+void MapSpecial::HideKiriBlack(s32 a) {}
 
-void MapSpecial::func_v31(s32 a) {}
+void MapSpecial::ShowKiriBlack(s32 a) {}
 
-void MapSpecial::func_v30(s32 a) {}
+void MapSpecial::HideKiriWhite(s32 a) {}
 
-void MapSpecial::func_v29(s32 a) {}
+void MapSpecial::ShowKiriWhite(s32 a) {}
 
-Unk02003260A *MapSpecial::func_v26() {
-    return 0;
+Unk02003260A *MapSpecial::FindOrSpawnYakumono() {
+    return NULL;
 }
 
-s32 MapSpecial::func_v14() {
-    return mUnk_48;
+s32 MapSpecial::GetBaseFlowSpeed() {
+    return mBaseFlowSpeed;
 }
 
-Vec3 *MapSpecial::func_v13() {
-    return &mUnk_3c;
+Vec3 *MapSpecial::GetBaseFlowDirection() {
+    return &mBaseFlowX;
 }
 
-void MapSpecial::func_v12(s32 a) {
-    mUnk_48 = a;
+void MapSpecial::SetBaseFlowSpeed(s32 speed) {
+    mBaseFlowSpeed = speed;
 }
 
-void MapSpecial::func_v11(Vec3 *a) {
-    mUnk_3c.x = a->x;
-    mUnk_3c.y = a->y;
-    mUnk_3c.z = a->z;
+void MapSpecial::SetBaseFlowDirection(Vec3 *direction) {
+    mBaseFlowX.x = direction->x;
+    mBaseFlowX.y = direction->y;
+    mBaseFlowX.z = direction->z;
 }
 
-void MapSpecial::func_v8(s32 a) {
-    mUnk_06 = a;
+void MapSpecial::SetSunlightPaused(s32 paused) {
+    mSunlightPaused = paused;
 }
 
-void MapSpecial::func_v7(s32 a) {
-    mUnk_05 = a;
+void MapSpecial::SetPaused(s32 paused) {
+    mPaused = paused;
 }
 
-void MapSpecial::func_v6(s32 a) {
-    mUnk_04 = a;
+void MapSpecial::SetDisabled(s32 disabled) {
+    mDisabled = disabled;
 }

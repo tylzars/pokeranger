@@ -2486,7 +2486,7 @@ s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Map *d, s32 e, s32 f) {
         }
     }
     if (c->mUnk_0f != 0 && d->mUnk_1ae0 != 0) {
-        d->mUnk_1ae0->func_v26();
+        d->mUnk_1ae0->FindOrSpawnYakumono();
     }
     if (f == 0) {
         for (i = 0; i < n; i++) {
@@ -2521,7 +2521,7 @@ s32 ModeField::func_v49(s32 a) {
             if (mUnk_bfa4[0] != 0) {
                 MapSpecial *p = mUnk_bfa4[0]->mUnk_1c->mUnk_1ae0;
                 if (p != 0) {
-                    p->func_v7(1);
+                    p->SetPaused(1);
                 }
             }
         }
@@ -2541,7 +2541,7 @@ s32 ModeField::func_v49(s32 a) {
             if (mUnk_bfa4[0] != 0) {
                 MapSpecial *p = mUnk_bfa4[0]->mUnk_1c->mUnk_1ae0;
                 if (p != 0) {
-                    p->func_v7(0);
+                    p->SetPaused(0);
                 }
             }
         }
@@ -2629,7 +2629,7 @@ s32 ModeField::func_ov002_02107f2c(s32 b) {
                 (*s)->mUnk_1c->mUnk_0374.mUpdateDisabled = 1;
                 p = (*s)->mUnk_1c->mUnk_1ae0;
                 if (p != 0) {
-                    p->func_v7(1);
+                    p->SetPaused(1);
                 }
             }
         }
@@ -2644,7 +2644,7 @@ s32 ModeField::func_ov002_02107f2c(s32 b) {
                 (*s)->mUnk_1c->mUnk_0374.mUpdateDisabled = 0;
                 p = (*s)->mUnk_1c->mUnk_1ae0;
                 if (p != 0) {
-                    p->func_v7(0);
+                    p->SetPaused(0);
                 }
             }
         }
@@ -3819,13 +3819,13 @@ u8 Pokemon::func_ov002_0210619c() {
 
 void Map::func_ov002_02106180(s32 b) {
     if (mUnk_1ae0 != 0) {
-        mUnk_1ae0->func_v8(b);
+        mUnk_1ae0->SetSunlightPaused(b);
     }
 }
 
 void Map::func_ov002_02106164(s32 b) {
     if (mUnk_1ae0 != 0) {
-        mUnk_1ae0->func_v7(b);
+        mUnk_1ae0->SetPaused(b);
     }
 }
 
@@ -4740,7 +4740,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->func_ov002_020ffbe8() != 0) {
                     a->func_ov002_020ff9c8();
                     if (a->mUnk_1c->mUnk_1ae0 != 0) {
-                        a->mUnk_1c->mUnk_1ae0->func_v7(1);
+                        a->mUnk_1c->mUnk_1ae0->SetPaused(1);
                     }
                     a->mUnk_04 = 14;
                     break;
@@ -5113,7 +5113,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 FadeInMainScreen(a->mUnk_00, 30);
             }
             if (a->mUnk_1c->mUnk_1ae0 != 0) {
-                a->mUnk_1c->mUnk_1ae0->func_v7(0);
+                a->mUnk_1c->mUnk_1ae0->SetPaused(0);
             }
             p = GetPlayerCharacter(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c));
             if (p != 0) {
@@ -8715,7 +8715,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
             r1 = 1;
         }
         if (mUnk_1cC->mUnk_1ae0 != 0) {
-            mUnk_1cC->mUnk_1ae0->func_v27(r1);
+            mUnk_1cC->mUnk_1ae0->SpeedUpScroll(r1);
         }
         return 0;
     }
@@ -8981,10 +8981,10 @@ void Unk020fb90c::func_ov002_020fc814() {
         }
         mUnk_00->func_ov002_02106ea4(1);
         if (mUnk_1c->mUnk_1ae0 != 0) {
-            mUnk_1c->mUnk_1ae0->func_v8(1);
+            mUnk_1c->mUnk_1ae0->SetSunlightPaused(1);
         }
         if (mUnk_1c->mUnk_1ae0 != 0) {
-            mUnk_1c->mUnk_1ae0->func_v7(1);
+            mUnk_1c->mUnk_1ae0->SetPaused(1);
         }
         q = GetPlayerCharacter(&gGameData->mParties[mUnk_0c]);
         if (q != 0) {
@@ -9147,10 +9147,10 @@ void Unk020fb90c::func_ov002_020fc814() {
             }
             mUnk_00->func_ov002_02106ea4(0);
             if (mUnk_1c->mUnk_1ae0 != 0) {
-                mUnk_1c->mUnk_1ae0->func_v8(0);
+                mUnk_1c->mUnk_1ae0->SetSunlightPaused(0);
             }
             if (mUnk_1c->mUnk_1ae0 != 0) {
-                mUnk_1c->mUnk_1ae0->func_v7(0);
+                mUnk_1c->mUnk_1ae0->SetPaused(0);
             }
             func_ov002_02108e3c(0);
             mUnk_4df = 0;
@@ -9503,10 +9503,10 @@ void Unk020fb90c::func_ov002_020fc814() {
         func_ov002_020fc014(0, 0, 0, 0, 0);
         mUnk_1c->mUnk_0374.mLayersHidden = 0;
         if (mUnk_1c->mUnk_1ae0 != 0) {
-            mUnk_1c->mUnk_1ae0->func_v8(0);
+            mUnk_1c->mUnk_1ae0->SetSunlightPaused(0);
         }
         if (mUnk_1c->mUnk_1ae0 != 0) {
-            mUnk_1c->mUnk_1ae0->func_v7(0);
+            mUnk_1c->mUnk_1ae0->SetPaused(0);
         }
         if (mUnk_4de != 0) {
             func_ov002_02106d04(20);

@@ -124,8 +124,8 @@ static const Unk020dd9cc data_020dd9cc[7] = {
 Unk020f4584 gCollisionList;
 MapMgr *data_020f44bc = 0;
 
-inline void MapSpecial::func_v17(s32 a, s32 b) {
-    mUnk_50[a].mUnk_00 = b;
+inline void MapSpecial::SetFlowKindSpeed(s32 a, s32 b) {
+    mFlowKinds[a].mUnk_00 = b;
 }
 
 static inline s32 func_020519cc_inline(Unk02003260P *a) {
@@ -445,19 +445,19 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         y = ConstructMapSpawnMgr(y, this, (MapObjectSpawnList *) x, b);
     }
     mUnk_19e4 = y;
-    mUnk_1ae0 = func_0205e488(this, b);
+    mUnk_1ae0 = CreateMapSpecial(this, b);
     if (h != 0 || i != 0) {
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->func_v17(0, 0);
+            mUnk_1ae0->SetFlowKindSpeed(0, 0);
         }
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->func_v17(1, 0);
+            mUnk_1ae0->SetFlowKindSpeed(1, 0);
         }
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->func_v17(2, 0);
+            mUnk_1ae0->SetFlowKindSpeed(2, 0);
         }
         if (mUnk_1ae0 != 0) {
-            mUnk_1ae0->func_v17(3, 0);
+            mUnk_1ae0->SetFlowKindSpeed(3, 0);
         }
     }
     g = data_020f44bc->mUnk_73c0;
@@ -591,7 +591,7 @@ void Map::func_02051260(Unk020519ccB *a) {
         SaveMapCharacters(mUnk_19e4, a, this);
     }
     if (mUnk_1ae0 != 0) {
-        mUnk_1ae0->func_v2(&a->mUnk_3060);
+        mUnk_1ae0->SaveState(&a->mUnk_3060);
     }
     if (mUnk_1a2e != 0) {
         a->mUnk_1e49 = 1;
@@ -716,7 +716,7 @@ s32 Map::vfunc_2() {
         func_020541b8(mUnk_19e0, c);
     }
     if (mUnk_1ae0 != 0) {
-        mUnk_1ae0->func_v4();
+        mUnk_1ae0->Update();
     }
     if (mUnk_0364 != 0) {
         UpdateMapArrowFacing(mUnk_0364);
@@ -862,7 +862,7 @@ void Map::func_0205088c(s32 a, s32 b) {
     func_020542f8(p, (((a - 128) * x) >> 12) + 128, (((b - 96) * y) >> 12) + 96);
 }
 
-void MapSpecial::func_v5() {}
+void MapSpecial::UpdateWeather() {}
 
 void Map::vfunc_7(UnkStruct_02053f40 *a) {
     s32 d = mUnk_1a10.x >> 9;
@@ -901,7 +901,7 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
         func_02050970();
         if ((mUnk_1a30 == 0 && mUnk_1a2f == 0) || mUnk_0374.mWCircle.mRunning != 0) {
             if (mUnk_1ae0 != 0) {
-                mUnk_1ae0->func_v5();
+                mUnk_1ae0->UpdateWeather();
             }
             DrawMapWeather(&mUnk_0374);
         }
@@ -1001,8 +1001,8 @@ void func_020503b4(Map *a, s32 b) {
         } else if (c > 127) {
             c = 127;
         }
-        if (p->mUnk_14 != 0) {
-            p->mUnk_14->func_0205e2bc(c);
+        if (p->mFgmPoints != 0) {
+            p->mFgmPoints->SetVolumeScale(c);
         }
     }
 }
@@ -4806,7 +4806,7 @@ void Map::vfunc_14(const Vec3 *a) {
     VEC_Subtract(&mUnk_1a04, &mUnk_19ec, &mUnk_1a10);
 }
 
-s32 MapSpecial::func_v9(UnkStruct_02053f40 *a, s32 b) {
+s32 MapSpecial::TryFollowWithCamera(UnkStruct_02053f40 *a, s32 b) {
     return 0;
 }
 
@@ -4814,7 +4814,7 @@ s32 Map::vfunc_12(UnkStruct_02053f40 *a, s32 b) {
     if (mUnk_1ae0 == 0) {
         return 0;
     }
-    return mUnk_1ae0->func_v9(a, b);
+    return mUnk_1ae0->TryFollowWithCamera(a, b);
 }
 
 s32 MapSnatch::vfunc_57() {

@@ -92,7 +92,7 @@ s32 GetMapCollisionAt(Vec3 *pos) {
 static inline Vec3 func_02057314_inline(MapSpecial *mapSpecial, Vec3 *pos) {
     Vec3 zero;
     if (mapSpecial != NULL) {
-        return mapSpecial->func_v10(pos);
+        return mapSpecial->GetBaseFlowVelocity(pos);
     }
     zero.z = 0;
     zero.y = 0;
@@ -363,7 +363,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             mode = 0;
         } else {
-            mode = mapSpecial->func_v15();
+            mode = mapSpecial->GetBaseFlowMode();
         }
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
             mapSpecial = probe->mMap->mUnk_1ae0;
@@ -380,7 +380,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             mode = 0;
         } else {
-            mode = mapSpecial->func_v19(kind);
+            mode = mapSpecial->GetFlowKindMode(kind);
         }
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
         } else {
@@ -390,7 +390,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             value = 0;
         } else {
-            value = mapSpecial->func_v16(kind);
+            value = mapSpecial->GetFlowKindSpeed(kind);
         }
         if (value == 0) {
             goto end;
@@ -411,7 +411,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (mapSpecial == NULL) {
             value = 0;
         } else {
-            value = mapSpecial->func_v21(kind);
+            value = mapSpecial->GetFlowKindCentering(kind);
         }
         if (value != 0) {
             center = *pos;
@@ -454,7 +454,7 @@ s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos) {
             if (mapSpecial == NULL) {
                 locked = 0;
             } else {
-                locked = mapSpecial->func_v20(kind);
+                locked = mapSpecial->GetFlowKindLock(kind);
             }
         } else {
             locked = 0;

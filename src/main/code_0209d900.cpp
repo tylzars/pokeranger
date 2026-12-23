@@ -32,44 +32,44 @@ s32 ScriptThread::func_0209d900(s32) {
         case 2: {
             s32 x = mUnk_34[mStackTop--];
             if (r->mUnk_1ae0 != 0) {
-                r->mUnk_1ae0->func_v18(x);
+                r->mUnk_1ae0->ResetFlowKindSpeed(x);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 3: {
             s32 x = mUnk_34[mStackTop--];
-            s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->func_v16(x) : 0;
+            s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
             if (y < 0) {
                 y = -y;
             }
             if (r->mUnk_1ae0 != 0) {
-                r->mUnk_1ae0->func_v18(y);
+                r->mUnk_1ae0->ResetFlowKindSpeed(y);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 4: {
             s32 x = mUnk_34[mStackTop--];
-            s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->func_v16(x) : 0;
+            s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
             if (y < 0) {
                 y = -y;
             }
             if (r->mUnk_1ae0 != 0) {
-                r->mUnk_1ae0->func_v18(y);
+                r->mUnk_1ae0->ResetFlowKindSpeed(y);
             }
-            s32 z = -(r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->func_v16(x) : 0);
+            s32 z = -(r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0);
             if (r->mUnk_1ae0 != 0) {
-                r->mUnk_1ae0->func_v17(x, z);
+                r->mUnk_1ae0->SetFlowKindSpeed(x, z);
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 5: {
             s32 x = mUnk_34[mStackTop--];
-            s32 z = -(r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->func_v16(x) : 0);
+            s32 z = -(r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0);
             if (r->mUnk_1ae0 != 0) {
-                r->mUnk_1ae0->func_v17(x, z);
+                r->mUnk_1ae0->SetFlowKindSpeed(x, z);
             }
             mUnk_34[++mStackTop] = 0;
             break;
@@ -78,7 +78,7 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
             if (r->mUnk_1ae0 != 0) {
-                r->mUnk_1ae0->func_v17(y, (x << 9) / 60);
+                r->mUnk_1ae0->SetFlowKindSpeed(y, (x << 9) / 60);
             }
             break;
         }
@@ -108,7 +108,7 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 x = mUnk_34[mStackTop--];
             s32 y = x != 0 ? 1 : 0;
             if (r->mUnk_1ae0 != 0) {
-                r->mUnk_1ae0->func_v6(y);
+                r->mUnk_1ae0->SetDisabled(y);
             }
             mUnk_34[++mStackTop] = 0;
             break;
@@ -183,12 +183,12 @@ s32 ScriptThread::func_0209d900(s32) {
             switch (mUnk_34[mStackTop--]) {
                 case 0:
                     if (r->mUnk_1ae0 != 0) {
-                        r->mUnk_1ae0->func_v29(x);
+                        r->mUnk_1ae0->ShowKiriWhite(x);
                     }
                     break;
                 case 1:
                     if (r->mUnk_1ae0 != 0) {
-                        r->mUnk_1ae0->func_v31(x);
+                        r->mUnk_1ae0->ShowKiriBlack(x);
                     }
                     break;
             }
@@ -200,12 +200,12 @@ s32 ScriptThread::func_0209d900(s32) {
             switch (mUnk_34[mStackTop--]) {
                 case 0:
                     if (r->mUnk_1ae0 != 0) {
-                        r->mUnk_1ae0->func_v30(x);
+                        r->mUnk_1ae0->HideKiriWhite(x);
                     }
                     break;
                 case 1:
                     if (r->mUnk_1ae0 != 0) {
-                        r->mUnk_1ae0->func_v32(x);
+                        r->mUnk_1ae0->HideKiriBlack(x);
                     }
                     break;
             }

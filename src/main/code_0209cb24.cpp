@@ -145,7 +145,7 @@ s32 ScriptThread::func_0209cb24(s32) {
             s32 x = mUnk_34[mStackTop--];
             Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
             if (q->mUnk_1ae0 != 0) {
-                q->mUnk_1ae0->func_0205da78(x);
+                q->mUnk_1ae0->AddScriptFgm(x);
             }
             mUnk_34[++mStackTop] = 0;
             break;
@@ -155,7 +155,7 @@ s32 ScriptThread::func_0209cb24(s32) {
             Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
             s32 y = mUnk_34[mStackTop--];
             if (q->mUnk_1ae0 != 0) {
-                q->mUnk_1ae0->func_0205da40(x, y);
+                q->mUnk_1ae0->StopScriptFgm(x, y);
             }
             mUnk_34[++mStackTop] = 0;
             break;

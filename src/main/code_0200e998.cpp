@@ -32,7 +32,7 @@ void UnkStruct_02007bc4::EnterState25(Vec3 *goal) {
         mUnk_388 = start.y;
         mUnk_38c = start.z;
     }
-    func_0205bfa4(mUnk_2f8, &start);
+    SpawnOrMoveLaplace(mUnk_2f8, &start);
     SetupJumpTo(goal);
 }
 

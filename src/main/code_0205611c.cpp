@@ -201,17 +201,17 @@ void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {
             }
             if (row->mTideCondition == 1) {
                 MapSpecial *o = map->mUnk_1ae0;
-                if ((o != NULL ? o->func_v25() : 0) == 0) {
+                if ((o != NULL ? o->IsTideKind2() : 0) == 0) {
                     met = 0;
                 }
             } else if (row->mTideCondition == 2) {
                 MapSpecial *o = map->mUnk_1ae0;
-                if ((o != NULL ? o->func_v24() : 0) == 0) {
+                if ((o != NULL ? o->IsTideKind1() : 0) == 0) {
                     met = 0;
                 }
             } else if (row->mTideCondition == 3) {
                 MapSpecial *o = map->mUnk_1ae0;
-                if ((o != NULL ? o->func_v23() : 0) == 0) {
+                if ((o != NULL ? o->IsTideKind0() : 0) == 0) {
                     met = 0;
                 }
             }
