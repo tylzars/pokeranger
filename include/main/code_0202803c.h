@@ -15,7 +15,7 @@ class LineFlash;
 #include "main/code_0204307c.h"
 #include "main/code_020b1064.h"
 
-class UnkStruct_02028da8;
+class TimeBonusMgr;
 
 class CaptureEffect : public Billboard {
 public:
@@ -23,42 +23,47 @@ public:
     virtual ~CaptureEffect();
 };
 
-struct Unk02027124C {
-    Unk02027124C();
-    ~Unk02027124C();
+#define CAPTURE_NUMBER_VISIBLE 1
+#define CAPTURE_NUMBER_MARKED 2
+#define CAPTURE_NUMBER_OK 4
+// One popup of a CaptureNumberMgr: decimal digits over a character, or the OK mark.
+struct CaptureNumber {
+    CaptureNumber();
+    ~CaptureNumber();
 
-    /* 0x000 */ s32 mUnk_000;
-    /* 0x004 */ UnkStruct_020346f0 *mUnk_004;
-    /* 0x008 */ u32 mUnk_008a : 3;
-    u32 mUnk_008b : 3;
-    u32 mUnk_008c : 6;
-    u32 mUnk_008d : 8;
-    u32 mUnk_008e : 12;
-    /* 0x00c */ u16 mUnk_00c;
-    /* 0x00e */ s16 mUnk_00e;
-    /* 0x010 */ s32 mUnk_010a : 10;
+    /* 0x000 */ s32 mOwnerSerial;
+    /* 0x004 */ UnkStruct_020346f0 *mOwner;
+    /* 0x008 */ u32 mFlags : 3;
+    u32 mFlashTimer : 3;
+    u32 mScaleTimer : 6;
+    u32 mCountLimit : 8;
+    u32 mShowTimer : 12;
+    /* 0x00c */ u16 mValue;
+    /* 0x00e */ s16 mBounceHeight;
+    /* 0x010 */ s32 mBounceSpeed : 10;
     u32 mUnk_010b : 22;
-    /* 0x014 */ s32 mUnk_014;
-    /* 0x018 */ s32 mUnk_018;
-    /* 0x01c */ CaptureEffect mUnk_01c[4];
-    /* 0xadc */ CaptureEffect mUnk_adc;
-    /* 0xd8c */ CaptureEffect mUnk_d8c;
+    /* 0x014 */ s32 mOkPosY;
+    /* 0x018 */ s32 mOkPosX;
+    /* 0x01c */ CaptureEffect mDigits[4];
+    /* 0xadc */ CaptureEffect mOkBillboard;
+    /* 0xd8c */ CaptureEffect mMark;
 };
 
-struct Unk02028004 {
-    Unk02028004();
-    ~Unk02028004();
+// Number popups shown over characters on a CaptureLine.
+struct CaptureNumberMgr {
+    CaptureNumberMgr();
+    ~CaptureNumberMgr();
 
-    /* 0x00 */ Unk02007048B *mUnk_00;
-    /* 0x04 */ Unk02007048B *mUnk_04;
-    /* 0x08 */ Unk02007048B *mUnk_08;
-    /* 0x0c */ Unk02007048B *mUnk_0c;
-    /* 0x10 */ void *mUnk_10;
-    /* 0x14 */ void *mUnk_14;
-    /* 0x18 */ void *mUnk_18;
-    /* 0x1c */ u16 mUnk_1c;
-    /* 0x1e */ u16 mUnk_1e;
-    /* 0x20 */ Unk02027124C mUnk_20[8];
+    /* 0x00 */ Unk02007048B *mDigitData;
+    /* 0x04 */ Unk02007048B *mCurrentDigitData;
+    /* 0x08 */ Unk02007048B *mOkData;
+    /* 0x0c */ Unk02007048B *mMarkData;
+    /* 0x10 */ void *mDigitFile;
+    /* 0x14 */ void *mOkFile;
+    /* 0x18 */ void *mMarkFile;
+    /* 0x1c */ u16 mColor;
+    /* 0x1e */ u16 mMarkedColor;
+    /* 0x20 */ CaptureNumber mNumbers[8];
 };
 
 struct Unk0202817cC {
@@ -76,31 +81,31 @@ struct Unk0202817c {
     /* 0x4b8 */ Unk0202817cB *mUnk_4b8;
 };
 
-void func_0202803c(Unk02028004 *a);
-void func_02028064(Unk02028004 *a, Unk02027124C *b);
-void func_020280a4(Unk02028004 *a, Unk02027124C *b, u16 c);
-void func_020280dc(Unk02028004 *a, Unk02027124C *b);
-void func_020280f8(Unk02028004 *a, Unk02027124C *b);
+void ResetCaptureNumbers(CaptureNumberMgr *mgr);
+void ResetCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number);
+void SetCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number, u16 color);
+void StartNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number);
+void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number);
 u8 func_0202817c(Unk0202817c *a);
-s32 func_0202818c(Unk02028004 *a, Unk02027124C *b);
-s32 func_020281c4(Unk02028004 *a, Unk02027124C *b);
-void func_02028228(Unk02028004 *a);
-void func_020282c0(Unk02028004 *a, Unk02027124C *b, s32 c);
-void func_02028320(Unk02028004 *a);
-void func_02028370(Unk02028004 *a, Unk02027124C *b);
-void func_020284d4(Unk02028004 *a, Unk02027124C *b);
-void func_0202857c(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e);
-void func_02028710(Unk02028004 *a, Unk02027124C *b, s32 c, s32 d);
-void func_02028780(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e);
-s32 func_020287fc(u32 a, s32 b);
-void func_02028814(Unk02028004 *a, UnkStruct_020346f0 *b);
-void func_020288b0(Unk02028004 *a, UnkStruct_020346f0 *b);
-void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d);
-void func_02028a14(Vec3 *a, u32 b, s32 c);
-void func_02028a74(Unk02028004 *a, Vec3 *b, UnkStruct_020346f0 *c);
-s32 func_02028b14(Unk02028004 *a);
-s32 func_02028c7c(u32 a);
-void func_02028cd4(const char *a, void **b, Unk02007048B **c);
-void func_02028d54(Billboard *a);
-void func_02028d70(UnkStruct_02028da8 *a);
-void func_02028d8c(UnkStruct_02028da8 *a);
+s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number);
+s32 AdvanceNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number);
+void DrawCaptureNumbers(CaptureNumberMgr *mgr);
+void DrawCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, BOOL hasMark);
+void AdvanceCaptureNumbers(CaptureNumberMgr *mgr);
+void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number);
+void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number);
+void SetCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center, s32 scale, u8 hasMark);
+void AdvanceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, s32 lastDigit, s32 scale);
+void PlaceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center, s32 lastDigit, u8 hasMark);
+s32 ComputeDigitOffsetX(u32 lastIndex, s32 index);
+void ShowCaptureOk(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character);
+void ShowCaptureNumber(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character);
+void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, UnkStruct_020346f0 *character, s32 frames);
+void ClampNumberPosition(Vec3 *pos, u32 value, BOOL hasMark);
+void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, UnkStruct_020346f0 *character);
+s32 GetNumberOffsetY(CaptureNumberMgr *mgr);
+s32 LookupOkScale(u32 timer);
+void LoadNumberData(const char *path, void **outFile, Unk02007048B **outData);
+void DrawNumberBillboard(Billboard *billboard);
+void DrawTimeBonuses(TimeBonusMgr *views);
+void AdvanceTimeBonuses(TimeBonusMgr *views);

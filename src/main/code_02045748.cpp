@@ -16,78 +16,79 @@
 
 #pragma thumb on
 
-static inline void func_02045748_inline(Billboard *a, Vec3 *b) {
-    a->mUnk_70 = b->x;
-    a->mUnk_74 = b->y;
-    a->mUnk_78 = b->z;
+static inline void SetScaleFromVec(Billboard *billboard, Vec3 *scale) {
+    billboard->mUnk_70 = scale->x;
+    billboard->mUnk_74 = scale->y;
+    billboard->mUnk_78 = scale->z;
 }
 
-static inline void func_02045748_inline2(Billboard *a, s32 b) {
-    a->mUnk_70 = b;
-    a->mUnk_74 = b;
-    a->mUnk_78 = 0x1000;
+static inline void SetScaleXy(Billboard *billboard, s32 scale) {
+    billboard->mUnk_70 = scale;
+    billboard->mUnk_74 = scale;
+    billboard->mUnk_78 = 0x1000;
 }
 
-static inline void func_02045748_inline3(Unk02045748B *a, Billboard *b, u8 **c) {
-    ResetBillboardAnimator((BillboardAnimator *) a);
-    a->mUnk_00 = b;
-    a->mUnk_04 = c;
+static inline void InitSegmentAnimator(Unk02045748B *animator, Billboard *billboard, u8 **dataTable) {
+    ResetBillboardAnimator((BillboardAnimator *) animator);
+    animator->mBillboard = billboard;
+    animator->mDataTable = dataTable;
 }
 
-static inline void func_02045748_inline4(Unk02045748B *a) {
-    if (a->mUnk_00 != 0 && *a->mUnk_04 != 0) {
-        SetBillboardDataAndRestart(a->mUnk_00, (Unk02007048B *) *a->mUnk_04);
-        a->mUnk_0a = 0;
-        a->mUnk_10 = -1;
-        a->mUnk_0e = 0;
-        a->mUnk_18 = 0;
-        UpdateBillboardDirection((BillboardAnimator *) a);
+static inline void StartSegmentAnimator(Unk02045748B *animator) {
+    if (animator->mBillboard != NULL && *animator->mDataTable != NULL) {
+        SetBillboardDataAndRestart(animator->mBillboard, (Unk02007048B *) *animator->mDataTable);
+        animator->mAnimId = 0;
+        animator->mPrevFrameIndex = -1;
+        animator->mFrameIndex = 0;
+        animator->mFrameFraction = 0;
+        UpdateBillboardDirection((BillboardAnimator *) animator);
     }
 }
 
-Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
-    : mUnk_04(b), mUnk_50(0), mUnk_52(0), mUnk_64(0), mUnk_65(0), mUnk_66(0), mUnk_67(1), mUnk_68(0) {
+Unk02045748::Unk02045748(UnkStruct_020346f0 *character, s32 kind)
+    : mOwner(character), mDistanceMoved(0), mUnk_52(0), mTrailHead(0), mFlags(0), mAnimSet(0), mHitTargetMask(1),
+      mHitTypeBits(0) {
     unsigned long i;
     u32 j;
-    Vec3 v;
-    if (c == 0) {
-        c = b->vfunc_4();
+    Vec3 scale;
+    if (kind == 0) {
+        kind = character->vfunc_4();
     }
-    mUnk_00 = GetSegmentChainData(c);
-    mUnk_65 = mUnk_00->mUnk_02;
-    mUnk_65 |= 0x40;
-    if (mUnk_00 == 0) {
-        mUnk_65 &= ~1;
+    mData = GetSegmentChainData(kind);
+    mFlags = mData->mFlags;
+    mFlags |= 0x40;
+    if (mData == NULL) {
+        mFlags &= ~1;
         return;
     }
-    mUnk_65 |= 0x10;
+    mFlags |= 0x10;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            mUnk_30[i][j] = b->func_02005400(BuildSegmentDescName(i, j));
+            mAnimations[i][j] = character->func_02005400(BuildSegmentDescName(i, j));
         }
     }
-    SetVec(&v, 0x10000, 0x10000, 0x1000);
-    for (i = 0; i < mUnk_00->mUnk_00; i++) {
-        u32 n;
-        u32 k;
-        mUnk_08[i] = AllocBillboard(data_020f1888);
-        func_02045748_inline(mUnk_08[i], &v);
-        func_02045748_inline3(&mUnk_214[i], mUnk_08[i], &mUnk_30[mUnk_66][mUnk_00->mUnk_08[i].mUnk_00]);
-        func_02045748_inline2(mUnk_214[i].mUnk_00, mUnk_00->mUnk_08[i].mUnk_08);
-        func_02045748_inline4(&mUnk_214[i]);
-        n = func_020459a4();
-        UpdateBillboardDirection((BillboardAnimator *) &mUnk_214[i]);
-        for (k = 0; k < n; k++) {
-            AdvanceBillboardAnimator((BillboardAnimator *) &mUnk_214[i]);
+    SetVec(&scale, 0x10000, 0x10000, 0x1000);
+    for (i = 0; i < mData->mSegmentCount; i++) {
+        u32 advanceCount;
+        u32 step;
+        mBillboards[i] = AllocBillboard(data_020f1888);
+        SetScaleFromVec(mBillboards[i], &scale);
+        InitSegmentAnimator(&mSegments[i], mBillboards[i], &mAnimations[mAnimSet][mData->mSegmentDefs[i].mPart]);
+        SetScaleXy(mSegments[i].mBillboard, mData->mSegmentDefs[i].mScale);
+        StartSegmentAnimator(&mSegments[i]);
+        advanceCount = func_020459a4();
+        UpdateBillboardDirection((BillboardAnimator *) &mSegments[i]);
+        for (step = 0; step < advanceCount; step++) {
+            AdvanceBillboardAnimator((BillboardAnimator *) &mSegments[i]);
         }
     }
     for (i = 0; i < 32; i++) {
-        mUnk_6c[i] = 0;
+        mHitAreaIds[i] = 0;
     }
     {
-        Vec3 *p = b->vfunc_76();
-        mUnk_54.x = p->x;
-        mUnk_54.y = p->y;
-        mUnk_54.z = p->z;
+        Vec3 *ownerPos = character->vfunc_76();
+        mLastOwnerPos.x = ownerPos->x;
+        mLastOwnerPos.y = ownerPos->y;
+        mLastOwnerPos.z = ownerPos->z;
     }
 }

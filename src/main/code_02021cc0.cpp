@@ -152,7 +152,7 @@ void CaptureLine::Draw() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    func_02028228(&mUnk_5b48);
+    DrawCaptureNumbers(&mUnk_5b48);
     s32 t = func_020669bc(&mUnk_55cc);
     if (t != 0) {
         reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_55cc) << 24) | 0xc0 | ((t & 0xff) << 16);

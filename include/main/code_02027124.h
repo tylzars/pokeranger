@@ -4,7 +4,7 @@
 
 struct Billboard;
 struct CaptureLine;
-struct Unk02027124C;
+struct CaptureNumber;
 
 extern u8 data_020e6338[];
 

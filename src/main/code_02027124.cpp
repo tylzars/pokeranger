@@ -211,13 +211,13 @@ inline Billboard::~Billboard() {
 }
 inline CaptureEffect::~CaptureEffect() {}
 
-inline Unk02028004::~Unk02028004() {
-    FreeBlock(mUnk_18);
-    FreeBlock(mUnk_14);
-    FreeBlock(mUnk_10);
+inline CaptureNumberMgr::~CaptureNumberMgr() {
+    FreeBlock(mMarkFile);
+    FreeBlock(mOkFile);
+    FreeBlock(mDigitFile);
 }
 
-Unk02027124C::~Unk02027124C() {}
+CaptureNumber::~CaptureNumber() {}
 
 s32 func_02027668(CaptureLine *a, s32 *b) {
     s32 d;

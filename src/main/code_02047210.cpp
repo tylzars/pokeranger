@@ -1522,7 +1522,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
     mUnk_2024 = 0;
     mUnk_1bbc = func_020200e8(data_020f18c8);
     if (mUnk_1b03 != 0) {
-        mUnk_1b48 = new UnkStruct_02028da8;
+        mUnk_1b48 = new TimeBonusMgr;
     }
     vfunc_8();
     mUnk_1b88.x = mUnk_1a04.x;
@@ -1611,10 +1611,10 @@ MapSnatch::~MapSnatch() {
             ::operator delete(p);
         }
     }
-    UnkStruct_02028da8 *q = mUnk_1b48;
+    TimeBonusMgr *q = mUnk_1b48;
     if (q != 0) {
         if (q != 0) {
-            q->~UnkStruct_02028da8();
+            q->~TimeBonusMgr();
             ::operator delete(q);
         }
     }
@@ -3367,7 +3367,7 @@ s32 MapSnatch::vfunc_2() {
                         mUnk_1b18 = 0x14996ff;
                     }
                     if (d2 > 1) {
-                        mUnk_1b48->func_02028da8(r2->vfunc_76(), d2);
+                        mUnk_1b48->SpawnTimeBonus(r2->vfunc_76(), d2);
                         j2 = j2 * d2;
                     }
                     if (j2 > 0) {
@@ -3482,12 +3482,12 @@ void MapSnatch::vfunc_6() {
     }
     AnimateMapWeather(&mUnk_0374);
     if (mUnk_1b48 != 0) {
-        func_02028d8c(mUnk_1b48);
+        AdvanceTimeBonuses(mUnk_1b48);
     }
     if (mUnk_1aec == 2 || mUnk_1aec == 8 || mUnk_1aec == 19 || mUnk_1aec == 21 || mUnk_1aec == 22 || mUnk_1aec == 29) {
         if (mUnk_1afd != 0) {
             p = mUnk_19e8;
-            func_02028320(&p->mUnk_5b48);
+            AdvanceCaptureNumbers(&p->mUnk_5b48);
             func_02066a68(&p->mUnk_55cc);
             func_02066a68(&p->mUnk_5888);
         }
@@ -3570,7 +3570,7 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
         }
         if (a->func_02053b5c(this) != 0) {
             if (mUnk_1b48 != 0) {
-                func_02028d70(mUnk_1b48);
+                DrawTimeBonuses(mUnk_1b48);
             }
             a->func_02053b44();
         }

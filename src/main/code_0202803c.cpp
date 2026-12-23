@@ -32,50 +32,50 @@ inline Billboard::Billboard() {
     InitBillboard(this);
 }
 
-static inline s32 func_02028cd4_inline(CompressibleFile *f) {
+static inline s32 IsNumberFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_02028d8c(UnkStruct_02028da8 *a) {
+void AdvanceTimeBonuses(TimeBonusMgr *views) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        a->mUnk_00[i].func_02029078();
+        views->mNumbers[i].AdvanceTimeBonusNumber();
     }
 }
 
-void func_02028d70(UnkStruct_02028da8 *a) {
+void DrawTimeBonuses(TimeBonusMgr *views) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        a->mUnk_00[i].func_0202904c();
+        views->mNumbers[i].DrawTimeBonusNumber();
     }
 }
 
-void func_02028d54(Billboard *a) {
+void DrawNumberBillboard(Billboard *billboard) {
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    a->vfunc_0c();
+    billboard->vfunc_0c();
 }
 
-void func_02028cd4(const char *a, void **b, Unk02007048B **c) {
-    CompressibleFile f;
-    DataFile d;
-    u32 s;
-    u8 *p;
-    InitAndOpenFile(&f, a);
-    *b = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
-    ReadFileData(&f, *b, 0);
-    DC_FlushRange(*b, GetFileDataSize(&f));
-    s = GetFileDataSize(&f);
-    p = (u8 *) *b;
-    ClearDataFile(&d);
-    LoadDataFileData(&d, p, s);
-    *c = (Unk02007048B *) GetDataFileEntry(&d, 0);
-    if (func_02028cd4_inline(&f)) {
-        FS_CloseFile(&f);
+void LoadNumberData(const char *path, void **outFile, Unk02007048B **outData) {
+    CompressibleFile file;
+    DataFile dataFile;
+    u32 size;
+    u8 *bytes;
+    InitAndOpenFile(&file, path);
+    *outFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, *outFile, 0);
+    DC_FlushRange(*outFile, GetFileDataSize(&file));
+    size = GetFileDataSize(&file);
+    bytes = (u8 *) *outFile;
+    ClearDataFile(&dataFile);
+    LoadDataFileData(&dataFile, bytes, size);
+    *outData = (Unk02007048B *) GetDataFileEntry(&dataFile, 0);
+    if (IsNumberFileOpen(&file)) {
+        FS_CloseFile(&file);
     }
 }
 
-s32 func_02028c7c(u32 a) {
-    switch (a) {
+s32 LookupOkScale(u32 timer) {
+    switch (timer) {
         case 15:
             return 5242;
         case 14:
@@ -95,116 +95,116 @@ s32 func_02028c7c(u32 a) {
 
 inline CaptureEffect::CaptureEffect() {}
 
-Unk02027124C::Unk02027124C() {}
+CaptureNumber::CaptureNumber() {}
 
-Unk02028004::Unk02028004() : mUnk_1c(0x7dc0), mUnk_1e(0x25f) {
-    func_0202803c(this);
-    func_02028cd4("num.dat", &mUnk_10, &mUnk_00);
-    func_02028cd4("num_ok.dat", &mUnk_14, &mUnk_08);
-    func_02028cd4("num_mark.dat", &mUnk_18, &mUnk_0c);
-    mUnk_04 = mUnk_00;
+CaptureNumberMgr::CaptureNumberMgr() : mColor(0x7dc0), mMarkedColor(0x25f) {
+    ResetCaptureNumbers(this);
+    LoadNumberData("num.dat", &mDigitFile, &mDigitData);
+    LoadNumberData("num_ok.dat", &mOkFile, &mOkData);
+    LoadNumberData("num_mark.dat", &mMarkFile, &mMarkData);
+    mCurrentDigitData = mDigitData;
 }
 
-s32 func_02028b14(Unk02028004 *a) {
+s32 GetNumberOffsetY(CaptureNumberMgr *mgr) {
     return -1024;
 }
 
-static inline Vec3 func_02028a74_inline(Unk02003260C *p) {
+static inline Vec3 GetNumberMapOrigin(Unk02003260C *p) {
     return p->mUnk_19ec;
 }
 
-void func_02028a74(Unk02028004 *a, Vec3 *b, UnkStruct_020346f0 *c) {
-    Vec3 v;
-    Vec3 *p;
-    if (c) {
-        v = func_02028a74_inline(data_020f44bc->mUnk_6f30);
-        p = c->vfunc_76();
-        b->x = p->x;
-        b->y = p->y;
-        b->z = p->z;
-        b->x = (b->x - v.x) >> 9;
-        b->y = ((b->z - v.z) - b->y) >> 9;
-        b->z = 10;
-        b->x = (b->x - 128) << 5;
-        b->y = (b->y - 96) << 5;
-        b->y = b->y + func_02028b14(a);
-        b->x = b->x - 0x100;
+void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, UnkStruct_020346f0 *character) {
+    Vec3 mapOrigin;
+    Vec3 *worldPos;
+    if (character) {
+        mapOrigin = GetNumberMapOrigin(data_020f44bc->mUnk_6f30);
+        worldPos = character->vfunc_76();
+        outPos->x = worldPos->x;
+        outPos->y = worldPos->y;
+        outPos->z = worldPos->z;
+        outPos->x = (outPos->x - mapOrigin.x) >> 9;
+        outPos->y = ((outPos->z - mapOrigin.z) - outPos->y) >> 9;
+        outPos->z = 10;
+        outPos->x = (outPos->x - 128) << 5;
+        outPos->y = (outPos->y - 96) << 5;
+        outPos->y = outPos->y + GetNumberOffsetY(mgr);
+        outPos->x = outPos->x - 0x100;
     } else {
-        b->z = 0;
-        b->y = b->z;
-        b->x = b->y;
+        outPos->z = 0;
+        outPos->y = outPos->z;
+        outPos->x = outPos->y;
     }
 }
 
-void func_02028a14(Vec3 *a, u32 b, s32 c) {
-    s32 d;
-    s32 e;
-    s32 f;
-    if (b > 999) {
-        d = 4;
-    } else if (b > 99) {
-        d = 3;
-    } else if (b > 9) {
-        d = 2;
+void ClampNumberPosition(Vec3 *pos, u32 value, BOOL hasMark) {
+    s32 glyphCount;
+    s32 posX;
+    s32 halfWidth;
+    if (value > 999) {
+        glyphCount = 4;
+    } else if (value > 99) {
+        glyphCount = 3;
+    } else if (value > 9) {
+        glyphCount = 2;
     } else {
-        d = 1;
+        glyphCount = 1;
     }
-    if (c) {
-        d++;
+    if (hasMark) {
+        glyphCount++;
     }
-    e = a->x;
-    f = d << 8;
-    if (e - f < -0x1000) {
-        a->x = f - 0x1000;
-    } else if (e + f > 0x1000) {
-        a->x = 0x1000 - f;
+    posX = pos->x;
+    halfWidth = glyphCount << 8;
+    if (posX - halfWidth < -0x1000) {
+        pos->x = halfWidth - 0x1000;
+    } else if (posX + halfWidth > 0x1000) {
+        pos->x = 0x1000 - halfWidth;
     }
-    if (a->y < -0xa00) {
-        a->y = -0xa00;
+    if (pos->y < -0xa00) {
+        pos->y = -0xa00;
     }
 }
 
-void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d) {
+void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, UnkStruct_020346f0 *character, s32 frames) {
     u32 i;
-    b->mUnk_008a |= 1;
+    number->mFlags |= CAPTURE_NUMBER_VISIBLE;
     for (i = 0; i < 4; i++) {
-        SetBillboardDataAndRestart(&b->mUnk_01c[i], a->mUnk_04);
+        SetBillboardDataAndRestart(&number->mDigits[i], mgr->mCurrentDigitData);
     }
-    SetBillboardDataAndRestart(&b->mUnk_adc, a->mUnk_08);
-    b->mUnk_adc.mUnk_80 = -0x8000;
-    b->mUnk_adc.mUnk_70 = -0x1000;
-    b->mUnk_adc.mUnk_74 = 0x1000;
-    b->mUnk_adc.mUnk_78 = 0x1000;
-    SetBillboardDataAndRestart(&b->mUnk_d8c, a->mUnk_0c);
-    b->mUnk_d8c.mUnk_80 = -0x8000;
-    b->mUnk_008e = d;
-    b->mUnk_008b = 7;
-    b->mUnk_008c = 0;
-    b->mUnk_008d = (u8) c->GetRecordCaptureCountNeeded();
-    func_020280dc(a, b);
+    SetBillboardDataAndRestart(&number->mOkBillboard, mgr->mOkData);
+    number->mOkBillboard.mUnk_80 = -0x8000;
+    number->mOkBillboard.mUnk_70 = -0x1000;
+    number->mOkBillboard.mUnk_74 = 0x1000;
+    number->mOkBillboard.mUnk_78 = 0x1000;
+    SetBillboardDataAndRestart(&number->mMark, mgr->mMarkData);
+    number->mMark.mUnk_80 = -0x8000;
+    number->mShowTimer = frames;
+    number->mFlashTimer = 7;
+    number->mScaleTimer = 0;
+    number->mCountLimit = (u8) character->GetRecordCaptureCountNeeded();
+    StartNumberBounce(mgr, number);
 }
 
 enum Unk020288b0A { Unk020288b0A_0 };
 
-void func_020288b0(Unk02028004 *a, UnkStruct_020346f0 *b) {
+void ShowCaptureNumber(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
     u32 i;
     u32 j;
     for (i = 0; i < 8; i++) {
-        if (a->mUnk_20[i].mUnk_004 == 0) {
+        if (mgr->mNumbers[i].mOwner == NULL) {
             continue;
         }
-        Unk020288b0A k = (Unk020288b0A) a->mUnk_20[i].mUnk_000;
-        if ((s32) k == *(s32 *) b->mUnk_04) {
-            func_02028924(a, &a->mUnk_20[i], b, 0x3c);
+        Unk020288b0A k = (Unk020288b0A) mgr->mNumbers[i].mOwnerSerial;
+        if ((s32) k == *(s32 *) character->mUnk_04) {
+            StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0x3c);
             return;
         }
     }
     for (j = 0; j < 8; j++) {
-        if (a->mUnk_20[j].mUnk_004 == 0) {
-            a->mUnk_20[j].mUnk_004 = b;
-            a->mUnk_20[j].mUnk_000 = *(s32 *) b->mUnk_04;
-            a->mUnk_20[j].mUnk_008a = 0;
-            func_02028924(a, &a->mUnk_20[j], b, 0x3c);
+        if (mgr->mNumbers[j].mOwner == NULL) {
+            mgr->mNumbers[j].mOwner = character;
+            mgr->mNumbers[j].mOwnerSerial = *(s32 *) character->mUnk_04;
+            mgr->mNumbers[j].mFlags = 0;
+            StartCaptureNumber(mgr, &mgr->mNumbers[j], character, 0x3c);
             return;
         }
     }
@@ -212,134 +212,134 @@ void func_020288b0(Unk02028004 *a, UnkStruct_020346f0 *b) {
 
 enum Unk02028814A { Unk02028814A_0 };
 
-void func_02028814(Unk02028004 *a, UnkStruct_020346f0 *b) {
+void ShowCaptureOk(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
     u32 i;
-    Vec3 v;
+    Vec3 pos;
     for (i = 0; i < 8; i++) {
-        if (a->mUnk_20[i].mUnk_004 == 0) {
+        if (mgr->mNumbers[i].mOwner == NULL) {
             continue;
         }
-        Unk02028814A k = (Unk02028814A) a->mUnk_20[i].mUnk_000;
-        if ((s32) k == *(s32 *) b->mUnk_04) {
-            a->mUnk_20[i].mUnk_008a = 4;
-            func_02028924(a, &a->mUnk_20[i], b, 0xf0);
-            a->mUnk_20[i].mUnk_008c = 0x34;
-            func_02028a74(a, &v, b);
-            func_02028a14(&v, 999, 0);
-            a->mUnk_20[i].mUnk_018 = v.x;
-            a->mUnk_20[i].mUnk_014 = v.y;
-            func_020280a4(a, &a->mUnk_20[i], 0x25f);
+        Unk02028814A k = (Unk02028814A) mgr->mNumbers[i].mOwnerSerial;
+        if ((s32) k == *(s32 *) character->mUnk_04) {
+            mgr->mNumbers[i].mFlags = CAPTURE_NUMBER_OK;
+            StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0xf0);
+            mgr->mNumbers[i].mScaleTimer = 0x34;
+            GetNumberPosition(mgr, &pos, character);
+            ClampNumberPosition(&pos, 999, FALSE);
+            mgr->mNumbers[i].mOkPosX = pos.x;
+            mgr->mNumbers[i].mOkPosY = pos.y;
+            SetCaptureNumberColor(mgr, &mgr->mNumbers[i], 0x25f);
             break;
         }
     }
 }
 
-s32 func_020287fc(u32 a, s32 b) {
-    u32 c = a + 1;
-    s32 d = (b - (c >> 1)) << 1;
-    if ((c & 1) == 0) {
-        d++;
+s32 ComputeDigitOffsetX(u32 lastIndex, s32 index) {
+    u32 count = lastIndex + 1;
+    s32 halfSteps = (index - (count >> 1)) << 1;
+    if ((count & 1) == 0) {
+        halfSteps++;
     }
-    return d << 8;
+    return halfSteps << 8;
 }
 
-void func_02028780(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
-    Vec3 v = *c;
-    u32 n = d;
-    s32 f = d;
+void PlaceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center, s32 lastDigit, u8 hasMark) {
+    Vec3 pos = *center;
+    u32 lastIndex = lastDigit;
+    s32 digit = lastDigit;
     u32 i;
-    n++;
-    if (e) {
+    lastIndex++;
+    if (hasMark) {
         i = 1;
-        v.x = c->x + func_020287fc(n, 0);
-        SetBillboardPosition(&b->mUnk_d8c, &v);
+        pos.x = center->x + ComputeDigitOffsetX(lastIndex, 0);
+        SetBillboardPosition(&number->mMark, &pos);
     } else {
         i = 0;
-        n--;
+        lastIndex--;
     }
-    for (; i <= n; i++) {
-        v.x = c->x + func_020287fc(n, i);
-        SetBillboardPosition(&b->mUnk_01c[f--], &v);
+    for (; i <= lastIndex; i++) {
+        pos.x = center->x + ComputeDigitOffsetX(lastIndex, i);
+        SetBillboardPosition(&number->mDigits[digit--], &pos);
     }
 }
 
-void func_02028710(Unk02028004 *a, Unk02027124C *b, s32 c, s32 d) {
+void AdvanceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, s32 lastDigit, s32 scale) {
     u32 i;
-    for (i = 0; i <= c; i++) {
-        Billboard *e = &b->mUnk_01c[i];
-        if (IsAnimEnding(&e->mUnk_2a0, b->mUnk_01c[i].mUnk_30) == 0) {
-            AdvanceBillboardAnim(e);
+    for (i = 0; i <= lastDigit; i++) {
+        Billboard *billboard = &number->mDigits[i];
+        if (IsAnimEnding(&billboard->mUnk_2a0, number->mDigits[i].mUnk_30) == 0) {
+            AdvanceBillboardAnim(billboard);
         }
-        b->mUnk_01c[i].mUnk_80 = -0x8000;
-        b->mUnk_01c[i].mUnk_70 = -d;
-        b->mUnk_01c[i].mUnk_74 = d;
-        b->mUnk_01c[i].mUnk_78 = 0x1000;
+        number->mDigits[i].mUnk_80 = -0x8000;
+        number->mDigits[i].mUnk_70 = -scale;
+        number->mDigits[i].mUnk_74 = scale;
+        number->mDigits[i].mUnk_78 = 0x1000;
     }
 }
 
-void func_0202857c(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
-    u32 f = b->mUnk_00c;
-    u32 q;
-    u32 r;
-    if (f > 999) {
-        StartDivide(f, 1000);
-        func_02028780(a, b, c, 3, e);
-        GetDivideResults(&q, &r);
-        SetAnim(&b->mUnk_01c[3].mUnk_2a0, (u32) b->mUnk_01c[3].mUnk_30, q);
-        StartDivide(r, 100);
-        func_02028710(a, b, 3, d);
-        GetDivideResults(&q, &r);
-        SetAnim(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
-        StartDivide(r, 10);
-        GetDivideResults(&q, &r);
-        SetAnim(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
-        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
-    } else if (f > 99) {
-        StartDivide(f, 100);
-        func_02028780(a, b, c, 2, e);
-        GetDivideResults(&q, &r);
-        SetAnim(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
-        StartDivide(r, 10);
-        func_02028710(a, b, 2, d);
-        GetDivideResults(&q, &r);
-        SetAnim(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
-        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
-    } else if (f > 9) {
-        StartDivide(f, 10);
-        func_02028780(a, b, c, 1, e);
-        func_02028710(a, b, 1, d);
-        GetDivideResults(&q, &r);
-        SetAnim(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
-        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
+void SetCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center, s32 scale, u8 hasMark) {
+    u32 value = number->mValue;
+    u32 quotient;
+    u32 remainder;
+    if (value > 999) {
+        StartDivide(value, 1000);
+        PlaceCaptureDigits(mgr, number, center, 3, hasMark);
+        GetDivideResults(&quotient, &remainder);
+        SetAnim(&number->mDigits[3].mUnk_2a0, (u32) number->mDigits[3].mUnk_30, quotient);
+        StartDivide(remainder, 100);
+        AdvanceCaptureDigits(mgr, number, 3, scale);
+        GetDivideResults(&quotient, &remainder);
+        SetAnim(&number->mDigits[2].mUnk_2a0, (u32) number->mDigits[2].mUnk_30, quotient);
+        StartDivide(remainder, 10);
+        GetDivideResults(&quotient, &remainder);
+        SetAnim(&number->mDigits[1].mUnk_2a0, (u32) number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, remainder);
+    } else if (value > 99) {
+        StartDivide(value, 100);
+        PlaceCaptureDigits(mgr, number, center, 2, hasMark);
+        GetDivideResults(&quotient, &remainder);
+        SetAnim(&number->mDigits[2].mUnk_2a0, (u32) number->mDigits[2].mUnk_30, quotient);
+        StartDivide(remainder, 10);
+        AdvanceCaptureDigits(mgr, number, 2, scale);
+        GetDivideResults(&quotient, &remainder);
+        SetAnim(&number->mDigits[1].mUnk_2a0, (u32) number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, remainder);
+    } else if (value > 9) {
+        StartDivide(value, 10);
+        PlaceCaptureDigits(mgr, number, center, 1, hasMark);
+        AdvanceCaptureDigits(mgr, number, 1, scale);
+        GetDivideResults(&quotient, &remainder);
+        SetAnim(&number->mDigits[1].mUnk_2a0, (u32) number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, remainder);
     } else {
-        func_02028780(a, b, c, 0, e);
-        func_02028710(a, b, 0, d);
-        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, b->mUnk_00c);
+        PlaceCaptureDigits(mgr, number, center, 0, hasMark);
+        AdvanceCaptureDigits(mgr, number, 0, scale);
+        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, number->mValue);
     }
 }
 
-void func_020284d4(Unk02028004 *a, Unk02027124C *b) {
-    s32 e;
-    s32 f;
-    s32 d = b->mUnk_018;
-    s32 c = b->mUnk_014;
-    e = b->mUnk_01c[0].mUnk_4c.z;
-    Vec3 v;
-    if (IsAnimEnding(&b->mUnk_adc.mUnk_2a0, b->mUnk_adc.mUnk_30) == 0) {
-        AdvanceBillboardAnim(&b->mUnk_adc);
+void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
+    s32 posZ;
+    s32 scale;
+    s32 posX = number->mOkPosX;
+    s32 posY = number->mOkPosY;
+    posZ = number->mDigits[0].mUnk_4c.z;
+    Vec3 pos;
+    if (IsAnimEnding(&number->mOkBillboard.mUnk_2a0, number->mOkBillboard.mUnk_30) == 0) {
+        AdvanceBillboardAnim(&number->mOkBillboard);
     }
-    v.x = d;
-    v.y = c - func_020281c4(a, b);
-    v.z = e;
-    SetBillboardPosition(&b->mUnk_adc, &v);
-    f = func_0202818c(a, b);
-    b->mUnk_adc.mUnk_70 = -f;
-    b->mUnk_adc.mUnk_74 = f;
-    b->mUnk_adc.mUnk_78 = 0x1000;
-    if (b->mUnk_008e != 0) {
-        b->mUnk_008e = b->mUnk_008e - 1;
+    pos.x = posX;
+    pos.y = posY - AdvanceNumberBounce(mgr, number);
+    pos.z = posZ;
+    SetBillboardPosition(&number->mOkBillboard, &pos);
+    scale = AdvanceOkScale(mgr, number);
+    number->mOkBillboard.mUnk_70 = -scale;
+    number->mOkBillboard.mUnk_74 = scale;
+    number->mOkBillboard.mUnk_78 = 0x1000;
+    if (number->mShowTimer != 0) {
+        number->mShowTimer = number->mShowTimer - 1;
     } else {
-        func_02028064(a, b);
+        ResetCaptureNumber(mgr, number);
     }
 }
 
@@ -347,121 +347,121 @@ u8 UnkStruct_020346f0::func_020284c8() {
     return mUnk_635;
 }
 
-void func_02028370(Unk02028004 *a, Unk02027124C *b) {
-    Vec3 v;
-    s32 c;
-    s32 d;
-    UnkStruct_020346f0 *p = b->mUnk_004;
-    if (p->mUnk_63d == 0 || p->vfunc_36() != 0) {
-        func_02028064(a, b);
+void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
+    Vec3 pos;
+    s32 remaining;
+    s32 timer;
+    UnkStruct_020346f0 *owner = number->mOwner;
+    if (owner->mUnk_63d == 0 || owner->vfunc_36() != 0) {
+        ResetCaptureNumber(mgr, number);
         return;
     }
-    d = b->mUnk_008e;
-    b->mUnk_008e = d - 1;
-    if (d != 0 && b->mUnk_008e == 0) {
-        b->mUnk_008a &= ~1;
+    timer = number->mShowTimer;
+    number->mShowTimer = timer - 1;
+    if (timer != 0 && number->mShowTimer == 0) {
+        number->mFlags &= ~CAPTURE_NUMBER_VISIBLE;
         return;
     }
-    c = b->mUnk_008d - b->mUnk_004->mUnk_63d;
-    if (c > 0) {
-        b->mUnk_00c = c;
-        b->mUnk_008a &= ~2;
+    remaining = number->mCountLimit - number->mOwner->mUnk_63d;
+    if (remaining > 0) {
+        number->mValue = remaining;
+        number->mFlags &= ~CAPTURE_NUMBER_MARKED;
     } else {
         if (data_020f18c8->vfunc_24(0)) {
-            b->mUnk_00c = -c;
-            if (b->mUnk_00c > 10) {
-                b->mUnk_00c = 10;
+            number->mValue = -remaining;
+            if (number->mValue > 10) {
+                number->mValue = 10;
             }
         } else {
-            b->mUnk_00c = b->mUnk_004->GetExperienceReward();
+            number->mValue = number->mOwner->GetExperienceReward();
         }
-        b->mUnk_008a |= 2;
+        number->mFlags |= CAPTURE_NUMBER_MARKED;
     }
-    if (b->mUnk_00c > 9999) {
-        b->mUnk_00c = 9999;
+    if (number->mValue > 9999) {
+        number->mValue = 9999;
     }
-    func_020280f8(a, b);
-    func_02028a74(a, &v, b->mUnk_004);
-    v.y = v.y - func_020281c4(a, b);
-    if ((b->mUnk_008a & 2) == 0) {
-        func_02028a14(&v, b->mUnk_00c, 0);
-        func_0202857c(a, b, &v, 0x1000, 0);
+    AdvanceCaptureNumberColor(mgr, number);
+    GetNumberPosition(mgr, &pos, number->mOwner);
+    pos.y = pos.y - AdvanceNumberBounce(mgr, number);
+    if ((number->mFlags & CAPTURE_NUMBER_MARKED) == 0) {
+        ClampNumberPosition(&pos, number->mValue, FALSE);
+        SetCaptureDigits(mgr, number, &pos, 0x1000, FALSE);
     } else {
-        func_02028a14(&v, b->mUnk_00c, 1);
-        func_0202857c(a, b, &v, 0x1000, 1);
+        ClampNumberPosition(&pos, number->mValue, TRUE);
+        SetCaptureDigits(mgr, number, &pos, 0x1000, TRUE);
     }
 }
 
-void func_02028320(Unk02028004 *a) {
+void AdvanceCaptureNumbers(CaptureNumberMgr *mgr) {
     u32 i;
     for (i = 0; i < 8; i++) {
-        u32 f = a->mUnk_20[i].mUnk_008a;
-        if ((f & 1) != 0) {
-            if ((f & 4) != 0) {
-                func_020284d4(a, &a->mUnk_20[i]);
+        u32 flags = mgr->mNumbers[i].mFlags;
+        if ((flags & CAPTURE_NUMBER_VISIBLE) != 0) {
+            if ((flags & CAPTURE_NUMBER_OK) != 0) {
+                AdvanceCaptureOk(mgr, &mgr->mNumbers[i]);
             } else {
-                func_02028370(a, &a->mUnk_20[i]);
+                AdvanceCaptureCountNumber(mgr, &mgr->mNumbers[i]);
             }
         }
     }
 }
 
-void func_020282c0(Unk02028004 *a, Unk02027124C *b, s32 c) {
-    if (b->mUnk_00c > 999) {
-        func_02028d54(&b->mUnk_01c[3]);
+void DrawCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, BOOL hasMark) {
+    if (number->mValue > 999) {
+        DrawNumberBillboard(&number->mDigits[3]);
     }
-    if (b->mUnk_00c > 99) {
-        func_02028d54(&b->mUnk_01c[2]);
+    if (number->mValue > 99) {
+        DrawNumberBillboard(&number->mDigits[2]);
     }
-    if (b->mUnk_00c > 9) {
-        func_02028d54(&b->mUnk_01c[1]);
+    if (number->mValue > 9) {
+        DrawNumberBillboard(&number->mDigits[1]);
     }
-    func_02028d54(&b->mUnk_01c[0]);
-    if (c) {
-        func_02028d54(&b->mUnk_d8c);
+    DrawNumberBillboard(&number->mDigits[0]);
+    if (hasMark) {
+        DrawNumberBillboard(&number->mMark);
     }
 }
 
-void func_02028228(Unk02028004 *a) {
+void DrawCaptureNumbers(CaptureNumberMgr *mgr) {
     u32 i;
-    u32 j = 0;
+    u32 hasMark = FALSE;
     for (i = 0; i < 8; i++) {
-        u32 f = a->mUnk_20[i].mUnk_008a;
-        if ((f & 1) != 0) {
-            if ((f & 4) != 0) {
-                func_02028d54(&a->mUnk_20[i].mUnk_adc);
-            } else if ((f & 2) != 0) {
-                if (data_020f44bc->mUnk_6f30->mUnk_1a2b == 0 && a->mUnk_20[i].mUnk_00c != 0) {
-                    func_020282c0(a, &a->mUnk_20[i], 1);
+        u32 flags = mgr->mNumbers[i].mFlags;
+        if ((flags & CAPTURE_NUMBER_VISIBLE) != 0) {
+            if ((flags & CAPTURE_NUMBER_OK) != 0) {
+                DrawNumberBillboard(&mgr->mNumbers[i].mOkBillboard);
+            } else if ((flags & CAPTURE_NUMBER_MARKED) != 0) {
+                if (data_020f44bc->mUnk_6f30->mUnk_1a2b == 0 && mgr->mNumbers[i].mValue != 0) {
+                    DrawCaptureDigits(mgr, &mgr->mNumbers[i], TRUE);
                 }
-            } else if (a->mUnk_20[i].mUnk_00c != 0) {
-                func_020282c0(a, &a->mUnk_20[i], j);
+            } else if (mgr->mNumbers[i].mValue != 0) {
+                DrawCaptureDigits(mgr, &mgr->mNumbers[i], hasMark);
             }
         }
     }
 }
 
-s32 func_020281c4(Unk02028004 *a, Unk02027124C *b) {
-    s32 c = 0;
-    if (b->mUnk_00e != 0) {
-        s32 d = -func_02028b14(a);
-        b->mUnk_010a = b->mUnk_010a - 56;
-        b->mUnk_00e = b->mUnk_00e + b->mUnk_010a;
-        if (b->mUnk_010a < 0 && b->mUnk_00e <= d) {
-            b->mUnk_00e = c;
+s32 AdvanceNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number) {
+    s32 offset = 0;
+    if (number->mBounceHeight != 0) {
+        s32 floor = -GetNumberOffsetY(mgr);
+        number->mBounceSpeed = number->mBounceSpeed - 56;
+        number->mBounceHeight = number->mBounceHeight + number->mBounceSpeed;
+        if (number->mBounceSpeed < 0 && number->mBounceHeight <= floor) {
+            number->mBounceHeight = offset;
         } else {
-            c = b->mUnk_00e - d;
+            offset = number->mBounceHeight - floor;
         }
     }
-    return c;
+    return offset;
 }
 
-s32 func_0202818c(Unk02028004 *a, Unk02027124C *b) {
-    s32 c;
-    if (b->mUnk_008c != 0) {
-        c = func_02028c7c(b->mUnk_008c);
-        b->mUnk_008c = b->mUnk_008c - 1;
-        return c;
+s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number) {
+    s32 scale;
+    if (number->mScaleTimer != 0) {
+        scale = LookupOkScale(number->mScaleTimer);
+        number->mScaleTimer = number->mScaleTimer - 1;
+        return scale;
     }
     return 0x1000;
 }
@@ -470,60 +470,60 @@ u8 func_0202817c(Unk0202817c *a) {
     return a->mUnk_4b8->mUnk_30->mUnk_0c;
 }
 
-void func_020280f8(Unk02028004 *a, Unk02027124C *b) {
-    u16 c;
-    u32 d;
-    if ((b->mUnk_008a & 2) != 0) {
+void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {
+    u16 color;
+    u32 flashTimer;
+    if ((number->mFlags & CAPTURE_NUMBER_MARKED) != 0) {
         if (data_020f18c8->vfunc_24(0)) {
-            if (b->mUnk_004 && b->mUnk_004->vfunc_33() == 11) {
-                c = 0x3ff;
+            if (number->mOwner && number->mOwner->vfunc_33() == 11) {
+                color = 0x3ff;
             } else {
-                c = 0x3e0;
+                color = 0x3e0;
             }
         } else {
-            c = a->mUnk_1e;
+            color = mgr->mMarkedColor;
         }
     } else {
-        c = a->mUnk_1c;
+        color = mgr->mColor;
     }
-    d = b->mUnk_008b;
-    if (d != 0) {
-        if (d < 5) {
-            c = 0x7fff;
+    flashTimer = number->mFlashTimer;
+    if (flashTimer != 0) {
+        if (flashTimer < 5) {
+            color = 0x7fff;
         }
-        b->mUnk_008b = d - 1;
+        number->mFlashTimer = flashTimer - 1;
     }
-    func_020280a4(a, b, c);
+    SetCaptureNumberColor(mgr, number, color);
 }
 
-void func_020280dc(Unk02028004 *a, Unk02027124C *b) {
-    b->mUnk_00e = 1;
-    b->mUnk_010a = 0x1b8;
+void StartNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number) {
+    number->mBounceHeight = 1;
+    number->mBounceSpeed = 0x1b8;
 }
 
-void func_020280a4(Unk02028004 *a, Unk02027124C *b, u16 c) {
+void SetCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number, u16 color) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        SetBillboardColor((Unk02006fc8 *) &b->mUnk_01c[i], c);
+        SetBillboardColor((Unk02006fc8 *) &number->mDigits[i], color);
     }
-    SetBillboardColor((Unk02006fc8 *) &b->mUnk_d8c, c);
+    SetBillboardColor((Unk02006fc8 *) &number->mMark, color);
 }
 
-void func_02028064(Unk02028004 *a, Unk02027124C *b) {
-    b->mUnk_004 = 0;
-    b->mUnk_000 = 0;
-    b->mUnk_008a = 0;
-    b->mUnk_00c = 0;
-    b->mUnk_008c = 0;
-    b->mUnk_008b = 0;
-    b->mUnk_008e = 0;
-    b->mUnk_010a = 0;
-    b->mUnk_00e = 0;
+void ResetCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
+    number->mOwner = NULL;
+    number->mOwnerSerial = 0;
+    number->mFlags = 0;
+    number->mValue = 0;
+    number->mScaleTimer = 0;
+    number->mFlashTimer = 0;
+    number->mShowTimer = 0;
+    number->mBounceSpeed = 0;
+    number->mBounceHeight = 0;
 }
 
-void func_0202803c(Unk02028004 *a) {
+void ResetCaptureNumbers(CaptureNumberMgr *mgr) {
     u32 i;
     for (i = 0; i < 8; i++) {
-        func_02028064(a, &a->mUnk_20[i]);
+        ResetCaptureNumber(mgr, &mgr->mNumbers[i]);
     }
 }

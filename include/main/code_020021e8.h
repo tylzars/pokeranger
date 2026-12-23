@@ -23,7 +23,7 @@ struct AnimList {
 };
 
 struct Unk020021e8 {
-    /* 0x00 */ AnimList *mUnk_00;
+    /* 0x00 */ AnimList *mAnimList;
 };
 
 BOOL SetAnim(void *player, u32 source, s32 animIndex);

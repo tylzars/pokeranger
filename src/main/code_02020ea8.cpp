@@ -21,17 +21,17 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
     Unk02026ff0B *freeEntry;
     s32 value;
     if (loopCharacterCount > 1) {
-        line->mUnk_5b48.mUnk_1e = 0x3e0;
+        line->mUnk_5b48.mMarkedColor = 0x3e0;
     } else {
-        line->mUnk_5b48.mUnk_1e = 0x25f;
+        line->mUnk_5b48.mMarkedColor = 0x25f;
     }
     if (character->func_02043e38() != 0) {
         if (line->mUnk_e1f8 == 1 && character->GetCapturePercent() < 100) {
-            line->mUnk_5b48.mUnk_1c = 0x51df;
+            line->mUnk_5b48.mColor = 0x51df;
         } else {
-            line->mUnk_5b48.mUnk_1c = 0x7dc0;
+            line->mUnk_5b48.mColor = 0x7dc0;
         }
-        func_020288b0(&line->mUnk_5b48, character);
+        ShowCaptureNumber(&line->mUnk_5b48, character);
     }
     slot = -1;
     ignored = character->IgnoresLoops();
@@ -88,7 +88,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *ch
         } else {
             character->SetCaptureRoll(0);
             character->mUnk_639 = slot + 1;
-            func_02028814(&line->mUnk_5b48, character);
+            ShowCaptureOk(&line->mUnk_5b48, character);
             character->mUnk_72c = 1;
             UnkStruct_020f44bc_2 *map = data_020f44bc->mUnk_6f2c;
             map->vfunc_50(character, 1);

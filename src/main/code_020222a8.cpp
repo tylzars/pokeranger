@@ -162,7 +162,7 @@ void FinishLineCaptures(CaptureLine *line) {
         if (handled == 0) {
             character->mUnk_639 = order + 1;
             if (character->IsCaptureRollWon() != 0) {
-                func_02028814(&line->mUnk_5b48, character);
+                ShowCaptureOk(&line->mUnk_5b48, character);
             }
         }
     }

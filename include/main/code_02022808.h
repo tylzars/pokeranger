@@ -203,7 +203,7 @@ struct CaptureLine {
     /* 0x55c0 */ Unk02022808O mUnk_55c0;
     /* 0x55cc */ Anchor mUnk_55cc;
     /* 0x5888 */ LineFlash mUnk_5888;
-    /* 0x5b48 */ Unk02028004 mUnk_5b48;
+    /* 0x5b48 */ CaptureNumberMgr mUnk_5b48;
     /* 0xdd48 */ s32 mUnk_dd48;
     /* 0xdd4c */ s32 mUnk_dd4c;
     /* 0xdd50 */ Unk02022808O mUnk_dd50;

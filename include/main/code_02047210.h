@@ -577,7 +577,7 @@ public:
 
 extern Unk020519ccU *data_020f44d4;
 
-class UnkStruct_02028da8;
+class TimeBonusMgr;
 
 struct Unk02049e1cC {
     /* 00 */ Unk02003260G mUnk_00;
@@ -742,7 +742,7 @@ public:
     /* 1b34 */ u16 mUnk_1b34;
     /* 1b36 */ u8 pad_1b36[0x2];
     /* 1b38 */ UnkStruct_020b7ac8 mUnk_1b38;
-    /* 1b48 */ UnkStruct_02028da8 *mUnk_1b48;
+    /* 1b48 */ TimeBonusMgr *mUnk_1b48;
     /* 1b4c */ PokemonList mUnk_1b4c;
     /* 1b70 */ UnkStruct_020346f0 *mUnk_1b70;
     /* 1b74 */ u8 mUnk_1b74;
