@@ -22,14 +22,14 @@ namespace HSN {
 
 class Camera {
 public:
-    virtual s32 SetupView();
+    virtual BOOL SetupView();
     virtual void ReleaseView();
 };
 
 class CameraStd : public Camera {
 public:
     CameraStd();
-    virtual s32 SetupView();
+    virtual BOOL SetupView();
     virtual void ReleaseView();
 
     /* 04 */ Vec3 mPosition;

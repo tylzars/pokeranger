@@ -20,8 +20,8 @@ static inline u32 GetTrialFileBytes(CompressibleFile *file, s32 n) {
     return GetFileDataSize(file) * n;
 }
 
-static inline s32 func_020a92d8_inline2(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL func_020a92d8_inline2(CompressibleFile *compressibleFile) {
+    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 struct Unk020a92d8 : DataFile {

@@ -27,18 +27,18 @@ void SetMessageHighlightColor(MessageScript *runner) {
     SetMsgWindowTextColors(runner->mWindow, textColor, textColor + 1, 15);
 }
 
-static inline s32 func_02096890_inline(Unk02001af4 *p) {
+static inline BOOL func_02096890_inline(Unk02001af4 *p) {
     if ((GetHeldKeys(p) & GetTouchOrKeyMask(p)) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_02096890_inline_b(Unk02001af4 *p) {
+static inline BOOL func_02096890_inline_b(Unk02001af4 *p) {
     if ((GetPressedKeys(p) & GetTouchOrKeyMask(p)) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void SetMessageDefaultColor(MessageScript *runner) {
@@ -47,8 +47,8 @@ void SetMessageDefaultColor(MessageScript *runner) {
 }
 
 void UpdateMessageScript(MessageScript *runner) {
-    s32 isHeld;
-    s32 isPressed;
+    BOOL isHeld;
+    BOOL isPressed;
     if (IsObjOpenWinBusy(&runner->mOpenWin) != 0) {
         return;
     }

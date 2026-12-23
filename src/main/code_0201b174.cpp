@@ -16,8 +16,8 @@
 
 #pragma thumb on
 
-static inline s32 IsMissionFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsMissionFileOpen(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 GetDeliveryFileBytes(CompressibleFile *file, s32 count) {

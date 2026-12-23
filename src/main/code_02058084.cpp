@@ -40,7 +40,7 @@ static inline MapCellAttr GetProbeCellPos(Map *map, Vec3 *pos) {
     return cell;
 }
 
-s32 IsProbeCellOverridden(MapColl &probe, Vec3 *pos) {
+BOOL IsProbeCellOverridden(MapColl &probe, Vec3 *pos) {
     if (probe.mMap != NULL) {
         MapCellAttr cell = GetProbeCellPos(probe.mMap, pos);
         MapCollHeader *header;
@@ -90,7 +90,7 @@ void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *
     *cellPtr = (u16) (override - map->mCellOverrides) | MAP_CELL_OVERRIDE;
 }
 
-s32 RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *override) {
+BOOL RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *override) {
     MapCollHeader *header = map->mCollHeader;
     if (header != NULL) {
         if ((((const MapCellOverride *) override)->mSavedCell & MAP_CELL_OVERRIDE) <= 0) {
@@ -144,7 +144,7 @@ s32 GetProbeTerrainHeight(MapColl &probe, Vec3 *pos) {
     return LookupProbeTerrainHeight(probe, terrain);
 }
 
-s32 IsAtFullTerrainHeight(MapColl &probe, Vec3 *pos) {
+BOOL IsAtFullTerrainHeight(MapColl &probe, Vec3 *pos) {
     s32 height = GetProbeTerrainHeight(probe, pos);
     if (height == 0) {
         return FALSE;

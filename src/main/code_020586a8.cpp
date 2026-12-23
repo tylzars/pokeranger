@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-s32 SetProbeMap(MapColl &probe, Map *map) {
+BOOL SetProbeMap(MapColl &probe, Map *map) {
     probe.mMap = map;
     return probe.mMap->mCollHeader != NULL;
 }
@@ -17,11 +17,11 @@ BOOL SetProbeCurrentMap(MapColl &probe) {
 
 void NopMapCollProbe(MapColl &probe) {}
 
-s32 IsProbePointFree(MapColl &probe, Vec3 *pos) {
+BOOL IsProbePointFree(MapColl &probe, Vec3 *pos) {
     return IsProbeFreeAt(probe, pos, 0);
 }
 
-s32 IsProbeAreaFree(MapColl &probe, Vec3 *pos) {
+BOOL IsProbeAreaFree(MapColl &probe, Vec3 *pos) {
     return IsProbeFreeAt(probe, pos, probe.mRadius);
 }
 

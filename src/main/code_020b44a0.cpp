@@ -8,8 +8,8 @@
 #pragma optimization_level 0
 #define FILE_READ_CHUNK_SIZE 0x200
 
-static inline s32 IsSizedFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsSizedFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 u32 GetFileDataSize(CompressibleFile *file) {

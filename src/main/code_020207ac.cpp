@@ -31,7 +31,7 @@ static inline void CopyPosition(Vec3 *dst, Vec3 *src) {
 }
 
 // Tests the drawn line against the characters and records where it is hit.
-s32 CollideLineWithCharacters(CaptureLine *line) {
+BOOL CollideLineWithCharacters(CaptureLine *line) {
     BOOL hit;
     BOOL headHit;
     s32 lastPoint = line->mHeadIndex;
@@ -137,7 +137,7 @@ static inline Vec3 GetViewOriginOf(MapMgr *mapMgr) {
 }
 
 // The same test against the circles placed on the map.
-s32 CollideLineWithHitAreas(CaptureLine *line) {
+BOOL CollideLineWithHitAreas(CaptureLine *line) {
     BOOL hit;
     MapMgr *mapMgr;
     Vec3 viewOrigin;

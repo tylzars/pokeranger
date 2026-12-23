@@ -18,7 +18,7 @@ void HSN::Camera::ReleaseView() {
     reg_G3_MTX_POP = 1;
 }
 
-s32 HSN::Camera::SetupView() {
+BOOL HSN::Camera::SetupView() {
     Vec3 eye = {0, 0, 0};
     Vec3 target = gCameraDefaultTarget;
     Vec3 upVector = gCameraDefaultUp;
@@ -28,7 +28,7 @@ s32 HSN::Camera::SetupView() {
     G3i_LookAt_(&eye, &upVector, &target, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_MTX_PUSH = 0;
-    return 1;
+    return TRUE;
 }
 
 HSN::CameraStd::CameraStd() {
@@ -44,7 +44,7 @@ HSN::CameraStd::CameraStd() {
     mFovCosOrRight = 0xddb;
 }
 
-s32 HSN::CameraStd::SetupView() {
+BOOL HSN::CameraStd::SetupView() {
     reg_G3_VIEWPORT = 0xbfff0000;
     switch (mProjectionMode) {
         case CAMERA_PROJECTION_PERSPECTIVE:
@@ -57,7 +57,7 @@ s32 HSN::CameraStd::SetupView() {
     G3i_LookAt_(&mPosition, &mUpVector, &mLookAt, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_MTX_PUSH = 0;
-    return 1;
+    return TRUE;
 }
 
 // Loads an orthographic projection matrix and copies it to outMatrix when one is given.

@@ -40,7 +40,7 @@ BOOL AreTriggerConditionsMet(void *missionState, AreaTrigger *trigger) {
     return FALSE;
 }
 
-s32 CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
+BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
     s32 mapId;
     s32 i;
     Vec3 *origin;
@@ -105,7 +105,7 @@ s32 CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec
     return FALSE;
 }
 
-s32 CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position) {
+BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position) {
     s32 mapId;
     s32 i;
     s32 count;
@@ -239,8 +239,8 @@ void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) 
     }
 }
 
-static inline s32 func_0201b944_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL func_0201b944_inline(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 func_0201b944_inline2(CompressibleFile *f, s32 n) {

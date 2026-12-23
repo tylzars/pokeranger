@@ -120,32 +120,32 @@ static const MapFgmSequenceParams gMapFgmSequences[7] = {
 GlobalCollisionList gCollisionList;
 MapMgr *gMapMgr = 0;
 
-static inline s32 IsMapParamsArrowsOff(MapParams *a) {
+static inline BOOL IsMapParamsArrowsOff(MapParams *a) {
     if (a != 0) {
         return a->mExtrasDisabled != 0;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsMapParamsFgmKept(MapParams *a) {
+static inline BOOL IsMapParamsFgmKept(MapParams *a) {
     if (a != 0) {
         return a->mPlayerActionsDisabled != 0;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsMapMissionVariableSet(u32 variableId) {
+static inline BOOL IsMapMissionVariableSet(u32 variableId) {
     if (GetVariable(gMissionState, variableId) > 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsMapSpeciesCaptured(u8 *p, s32 i) {
+static inline BOOL IsMapSpeciesCaptured(u8 *p, s32 i) {
     if (p != 0) {
         return (p[i] & 1) > 0;
     }
-    return 0;
+    return FALSE;
 }
 
 Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
@@ -788,7 +788,7 @@ void Map::DrawWhiteDimPolygon() {
     }
 }
 
-s32 Map::DrawCoverPolygon() {
+BOOL Map::DrawCoverPolygon() {
     s32 b = mColorFades[4].mAlpha;
     if (b > 0) {
         u32 d = 0x160000c0 | (b << 16);
@@ -810,9 +810,9 @@ s32 Map::DrawCoverPolygon() {
         reg_G3_VTX_XY = 0xf0001000;
         reg_G3_VTX_XY = 0xf000f000;
         reg_G3_END_VTXS = 0;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void Map::SetFirstMapBgScroll(s32 a, s32 b) {
@@ -1125,7 +1125,7 @@ void Map::SetBgColorsInverted(u8 a) {
     }
 }
 
-int IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight) {
+BOOL IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight) {
     s32 x = center->x - map->mLookAt.x;
     s32 y = (center->z + center->y) - (map->mLookAt.z + map->mLookAt.y);
     if (x < 0) {
@@ -1136,10 +1136,10 @@ int IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight) {
             y = -y;
         }
         if (y - (halfHeight << 9) < 0xc000) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 struct Unk0204fe18A {
@@ -1155,7 +1155,7 @@ static inline Unk0204fe18A ProjectToMapView(Vec3 *p) {
     return r;
 }
 
-int IsSpanInMapView(Map *map, Vec3 *fromPoint, Vec3 *toPoint) {
+BOOL IsSpanInMapView(Map *map, Vec3 *fromPoint, Vec3 *toPoint) {
     Unk0204fe18A p = ProjectToMapView(fromPoint);
     Unk0204fe18A q = ProjectToMapView(toPoint);
     Vec3 v;
@@ -1631,9 +1631,9 @@ void CloseCaptureMessage(MapSnatch *mapSnatch) {
     mapSnatch->mMessageDelayTimer = 4;
 }
 
-int IsCaptureMessageBusy(MapSnatch *mapSnatch) {
+BOOL IsCaptureMessageBusy(MapSnatch *mapSnatch) {
     if (mapSnatch->mMessageId > 0) {
-        return 1;
+        return TRUE;
     }
     return IsMessageWindowBusy(3);
 }
@@ -1723,21 +1723,21 @@ void MapSnatch::UpdateFgmVolume() {
     Map::UpdateFgmVolume();
 }
 
-s32 MapSnatch::IsOnlyKind3ActiveOnMap() {
+BOOL MapSnatch::IsOnlyKind3ActiveOnMap() {
     return IsOnlyKind3Active(&mPokemonList);
 }
 
-s32 MapSnatch::AreAllPokemonCaptured() {
+BOOL MapSnatch::AreAllPokemonCaptured() {
     Pokemon *p = GetPokemonList()->mFirst;
     while (p != NULL) {
         if (p->mKind != 3) {
             if (p->IsCaptured() == 0 || (p->mCharacterFlags & 0x10) != 0) {
-                return 0;
+                return FALSE;
             }
         }
         p = p->mNext;
     }
-    return 1;
+    return TRUE;
 }
 
 struct Unk0204e0a4C {
@@ -1975,25 +1975,25 @@ s32 MapSnatch::CountPendingScores() {
     return n;
 }
 
-s32 MapSnatch::IsCaptureActive() {
+BOOL MapSnatch::IsCaptureActive() {
     if (mTimerEnabled != 0) {
         if (mIsPlayingState != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 MapSnatch::IsTimerRunning() {
+BOOL MapSnatch::IsTimerRunning() {
     if (mTimerEnabled != 0) {
         if (mIsPlayingState != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 MapSnatch::IsCapturePlaying() {
+BOOL MapSnatch::IsCapturePlaying() {
     return mState == 2;
 }
 
@@ -2521,7 +2521,7 @@ void UpdateWhiteFlash(MapSnatch *mapSnatch) {
     mapSnatch->mFlashStateFrames++;
 }
 
-int IsWhiteFlashRunning(MapSnatch *mapSnatch) {
+BOOL IsWhiteFlashRunning(MapSnatch *mapSnatch) {
     return mapSnatch->mFlashState != 0;
 }
 
@@ -3350,13 +3350,13 @@ s32 MapSnatch::UpdateEffectsAndState() {
     return 0;
 }
 
-int IsSlowMotionSkipFrame(MapSnatch *mapSnatch) {
+BOOL IsSlowMotionSkipFrame(MapSnatch *mapSnatch) {
     if (mapSnatch->mSlowMotion != 0) {
         if (mapSnatch->mSlowMotionFrames % 5 > 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 MapSnatch::UpdateAll() {
@@ -3480,17 +3480,17 @@ void UpdateLineStopFrames(MapSnatch *mapSnatch) {
     }
 }
 
-s32 IsCaptureLineStopped(MapSnatch *mapSnatch) {
+BOOL IsCaptureLineStopped(MapSnatch *mapSnatch) {
     return mapSnatch->mLineStopFrames == 20;
 }
 
-s32 ShouldDrawCaptureLine(MapSnatch *mapSnatch) {
+BOOL ShouldDrawCaptureLine(MapSnatch *mapSnatch) {
     if (mapSnatch->mState == 2 || mapSnatch->mState == 8 || mapSnatch->mState == 9 || mapSnatch->mState == 10 ||
         mapSnatch->mState == 11 || mapSnatch->mState == 12 || mapSnatch->mState == 13 || mapSnatch->mState == 14 ||
         mapSnatch->mState == 29) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void MapSnatch::DrawAll(MapCamera *a) {
@@ -3785,7 +3785,7 @@ void MapSnatch::StopCapture() {
     }
 }
 
-s32 MapSnatch::IsCaptureFinished() {
+BOOL MapSnatch::IsCaptureFinished() {
     return mState == 29;
 }
 
@@ -4022,9 +4022,9 @@ void MapSnatch::RequestShakeEvent() {
     mShakeEventRequested = 1;
 }
 
-s32 MapSnatch::IsShakeEventActive() {
+BOOL MapSnatch::IsShakeEventActive() {
     if (mShakeEventRequested != 0) {
-        return 1;
+        return TRUE;
     }
     return mState == 21;
 }
@@ -4034,9 +4034,9 @@ void MapSnatch::RequestTelopEnd(s16 telopId) {
     mTelopId = telopId;
 }
 
-s32 MapSnatch::IsTelopEndActive() {
+BOOL MapSnatch::IsTelopEndActive() {
     if (mTelopEndRequested != 0) {
-        return 1;
+        return TRUE;
     }
     return mState == 22;
 }
@@ -4118,8 +4118,8 @@ static inline u32 GetMapCsvBufferSize(CompressibleFile *file, s32 n) {
     return GetFileDataSize(file) * n;
 }
 
-static inline s32 IsMapCsvFileOpen(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsMapCsvFileOpen(CompressibleFile *compressibleFile) {
+    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 int RecordFreshCaptures(MapSnatch *mapSnatch) {
@@ -4139,16 +4139,16 @@ int RecordFreshCaptures(MapSnatch *mapSnatch) {
     return r;
 }
 
-int IsCaptureInLevelUp(MapSnatch *mapSnatch) {
-    return (u32) (mapSnatch->mState - 9) <= 5 ? 1 : 0;
+BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch) {
+    return (u32) (mapSnatch->mState - 9) <= 5 ? TRUE : FALSE;
 }
 
-int ShouldEndCapture(MapSnatch *mapSnatch) {
+BOOL ShouldEndCapture(MapSnatch *mapSnatch) {
     if (mapSnatch->mEndCheckDisabled != 0) {
-        return 0;
+        return FALSE;
     }
     if (mapSnatch->AreAllPokemonCaptured() != 0) {
-        return 1;
+        return TRUE;
     }
     return mapSnatch->IsOnlyKind3ActiveOnMap();
 }
@@ -4272,7 +4272,7 @@ void MapSnatch::StartReleaseSelection() {
     }
 }
 
-s32 MapSnatch::IsReleaseSelectionDone() {
+BOOL MapSnatch::IsReleaseSelectionDone() {
     return mState == 0x1d;
 }
 
@@ -4687,9 +4687,9 @@ void ForceMapSpawns(MapMgr *mapMgr) {
     }
 }
 
-s32 AreMapsInSameGroup(MapMgr *mapMgr, s32 b, s32 c) {
+BOOL AreMapsInSameGroup(MapMgr *mapMgr, s32 b, s32 c) {
     if ((u32) (gMissionState->mMissionId - 0x101f) <= 7) {
-        return 1;
+        return TRUE;
     }
     return mapMgr->mMapParams[b].mMapGroup == mapMgr->mMapParams[c].mMapGroup;
 }
@@ -4782,22 +4782,22 @@ void Map::SetLookAt(const Vec3 &a) {
     VEC_Subtract(&mLookAt, &mOrigin, &mLookAtInMap);
 }
 
-s32 Map::TryMapFollowWithCamera(MapCamera *a, s32 b) {
+BOOL Map::TryMapFollowWithCamera(MapCamera *a, s32 b) {
     if (mSpecial == 0) {
-        return 0;
+        return FALSE;
     }
     return mSpecial->TryFollowWithCamera(a, b);
 }
 
-s32 MapSnatch::IsMapIcon12Locked() {
+BOOL MapSnatch::IsMapIcon12Locked() {
     return mIcon12Unlocked == 0;
 }
 
-s32 MapSnatch::IsMapIcon18Locked() {
+BOOL MapSnatch::IsMapIcon18Locked() {
     return mIcon18Unlocked == 0;
 }
 
-s32 MapSnatch::IsMapIcon19Locked() {
+BOOL MapSnatch::IsMapIcon19Locked() {
     return mIcon19Unlocked == 0;
 }
 
@@ -4848,13 +4848,13 @@ void MapSnatch::SetCaptureLineEnabled(s32 a) {
     mCaptureLineEnabled = a;
 }
 
-s32 MapSnatch::IsTimeUp() {
+BOOL MapSnatch::IsTimeUp() {
     if (HasTimeLimit()) {
         if (GetTimeRemaining() == 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void MapSnatch::SetTimeLimit(s32 frames) {
@@ -4890,7 +4890,7 @@ void MapSnatch::SetTimerEnabled(s32 enabled) {
     mTimerEnabled = enabled;
 }
 
-s32 MapSnatch::HasTimeLimit() {
+BOOL MapSnatch::HasTimeLimit() {
     return mTimeLimit != -1;
 }
 
@@ -4905,18 +4905,18 @@ s32 Map::GetCaptureRecords(MapCaptureRecord **a) {
     return 0;
 }
 void Map::RemoveMapLineCharacters() {}
-s32 Map::IsCapturePlaying() {
-    return 0;
+BOOL Map::IsCapturePlaying() {
+    return FALSE;
 }
-s32 Map::IsTimerRunning() {
-    return 0;
+BOOL Map::IsTimerRunning() {
+    return FALSE;
 }
 void Map::SetLineTypeTimerEnabled(u8 a) {}
 s32 Map::GetReleaseCount() {
     return 0;
 }
-s32 Map::IsReleaseSelectionDone() {
-    return 1;
+BOOL Map::IsReleaseSelectionDone() {
+    return TRUE;
 }
 void Map::StartReleaseSelection() {}
 void Map::SetPickMessageHidden(s32 a) {}
@@ -4926,12 +4926,12 @@ Character *Map::GetTarget(s32 a) {
 s64 Map::GetTotalLineLength() {
     return 0;
 }
-s32 Map::IsTelopEndActive() {
-    return 0;
+BOOL Map::IsTelopEndActive() {
+    return FALSE;
 }
 void Map::RequestTelopEnd(s16 a) {}
-s32 Map::IsShakeEventActive() {
-    return 0;
+BOOL Map::IsShakeEventActive() {
+    return FALSE;
 }
 void Map::RequestShakeEvent() {}
 s32 Map::GetCaptureCount() {
@@ -4940,16 +4940,16 @@ s32 Map::GetCaptureCount() {
 s32 Map::GetMaxCapturedAtOnce() {
     return 0;
 }
-s32 Map::IsMapIcon12Locked() {
-    return 0;
+BOOL Map::IsMapIcon12Locked() {
+    return FALSE;
 }
 void Map::SetMapIcon12Locked(s32 a) {}
-s32 Map::IsMapIcon18Locked() {
-    return 0;
+BOOL Map::IsMapIcon18Locked() {
+    return FALSE;
 }
 void Map::SetMapIcon18Locked(s32 a) {}
-s32 Map::IsMapIcon19Locked() {
-    return 0;
+BOOL Map::IsMapIcon19Locked() {
+    return FALSE;
 }
 void Map::SetMapIcon19Locked(s32 a) {}
 void Map::SetLineNeedsAllAtOnce(u8 a) {}
@@ -4968,14 +4968,14 @@ s32 Map::CountPendingScores() {
 s32 Map::CountLineupPokemon() {
     return 0;
 }
-s32 Map::IsCaptureFinished() {
-    return 0;
+BOOL Map::IsCaptureFinished() {
+    return FALSE;
 }
 void Map::StopCapture() {}
 void Map::SetCaptureLineEnabled(s32 a) {}
 void Map::StartCapture() {}
-s32 Map::IsTimeUp() {
-    return 0;
+BOOL Map::IsTimeUp() {
+    return FALSE;
 }
 void Map::SetTimeLimit(s32 a) {}
 s32 Map::GetClockFrames() {
@@ -4986,14 +4986,14 @@ s32 Map::GetTimeLimit() {
 }
 void Map::SetTimeCountsUp(u8 a) {}
 void Map::SetTimerEnabled(s32 a) {}
-s32 Map::HasTimeLimit() {
-    return 0;
+BOOL Map::HasTimeLimit() {
+    return FALSE;
 }
-s32 Map::AreAllPokemonCaptured() {
-    return 0;
+BOOL Map::AreAllPokemonCaptured() {
+    return FALSE;
 }
-s32 Map::IsOnlyKind3ActiveOnMap() {
-    return 0;
+BOOL Map::IsOnlyKind3ActiveOnMap() {
+    return FALSE;
 }
 void Map::RequestLineupToggle() {}
 s32 Map::PickPokemon(Pokemon *a) {

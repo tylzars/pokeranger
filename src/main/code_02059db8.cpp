@@ -8,7 +8,7 @@
 
 #pragma thumb on
 
-static inline s32 IsCharacterPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
+static inline BOOL IsCharacterPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
         Vec3 point = map->mOrigin;
         point.x += offsetX << 9;
@@ -18,7 +18,7 @@ static inline s32 IsCharacterPointNearScreen(Map *map, s32 offsetX, s32 offsetZ)
     }
     return FALSE;
 }
-static inline s32 IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ) {
+static inline BOOL IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
         Vec3 point = map->mOrigin;
         point.x += offsetX << 9;

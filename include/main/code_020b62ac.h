@@ -24,7 +24,7 @@ u32 RemoveVramRefUse(VramRef *ref);
 u32 AddVramRefUse(VramRef *ref);
 void InitVramRef(VramRef *ref, HeapBlock *block);
 
-u32 AllocTextureVram(TextureVram *handle, u32 textureSize, u32 paletteSize);
+BOOL AllocTextureVram(TextureVram *handle, u32 textureSize, u32 paletteSize);
 
 struct Unk020b63a0C : TextureVram {
     Unk020b63a0C();

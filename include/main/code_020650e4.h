@@ -4,5 +4,5 @@
 
 struct CollisionShape;
 
-s32 IsOverlappingWithHeightSlack(CollisionShape *shape, CollisionShape *other, s32 heightSlack);
-s32 IsOverlappingFlat(CollisionShape *shape, CollisionShape *other);
+BOOL IsOverlappingWithHeightSlack(CollisionShape *shape, CollisionShape *other, s32 heightSlack);
+BOOL IsOverlappingFlat(CollisionShape *shape, CollisionShape *other);

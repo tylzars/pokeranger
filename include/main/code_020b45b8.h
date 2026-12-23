@@ -8,4 +8,4 @@ struct CompressibleFile : FSFile {
     /* 44 */ u32 mIsCompressed : 1;
 };
 
-u32 OpenCompressibleFile(CompressibleFile *file, const char *path, ...);
+BOOL OpenCompressibleFile(CompressibleFile *file, const char *path, ...);

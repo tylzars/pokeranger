@@ -11,7 +11,7 @@ public:
     ~BillboardRef();
     void SetRefScale(s32 scaleX, s32 scaleY, s32 scaleZ);
     void SetRefAngle(s16 angle);
-    s32 func_020291c0();
+    BOOL func_020291c0();
     void func_020291e0(s32 animIndex);
     void SetRefData(ObjDescEntry *data);
     void SetRefPosition(Vec3 *pos);

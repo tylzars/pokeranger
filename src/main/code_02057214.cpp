@@ -134,16 +134,16 @@ s32 GetMapTerrainAt(Vec3 *pos) {
     return 0;
 }
 
-static inline s32 IsCellPosOverridden(Map *map, MapCellAttr *cell) {
+static inline BOOL IsCellPosOverridden(Map *map, MapCellAttr *cell) {
     MapCollHeader *header = map->mCollHeader;
     if (header != NULL) {
         u16 *row = header->mCells + header->mWidth * cell->mTerrain;
         return (row[cell->mCollision] & MAP_CELL_OVERRIDE) > 0;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 IsMapCellOverridden(Vec3 *pos) {
+BOOL IsMapCellOverridden(Vec3 *pos) {
     Map *map = FindCollMapAtPosition(pos);
     if (map != NULL) {
         MapCellAttr cell = GetMapCellPos(map, pos);
@@ -160,7 +160,7 @@ BOOL IsAreaFreeAtCellOffset(MapColl &probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
     return IsProbeAreaFree(probe, &target);
 }
 
-s32 FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *direction) {
+BOOL FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *direction) {
     s32 stepX;
     s32 stepZ;
     Vec3 dir;
@@ -298,7 +298,7 @@ s32 FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *direction
     return TRUE;
 }
 
-s32 MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
+BOOL MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     if (SetProbeCurrentMap(probe) != 0) {
         NopMapCollProbe(probe);
     }
@@ -306,7 +306,7 @@ s32 MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) 
     return FALSE;
 }
 
-s32 MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
+BOOL MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     Vec3 moved = *target;
     s32 height = moved.y;
     BOOL blocked = FALSE;

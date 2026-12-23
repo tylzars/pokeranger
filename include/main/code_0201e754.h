@@ -10,7 +10,7 @@ struct LoadedSoundGroup {
 class ModeSoundLoad {
 public:
     virtual ~ModeSoundLoad();
-    s32 IsModeSoundSeqPlaying();
+    BOOL IsModeSoundSeqPlaying();
     s32 StopModeSoundSeq(s32 b);
     void StartSoundSeqWithGroup(s32 b, s32 c, s32 d);
     void LoadKind3SoundGroup(s32 b);

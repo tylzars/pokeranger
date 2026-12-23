@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-static inline s32 IsObjectPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
+static inline BOOL IsObjectPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
         Vec3 point = map->mOrigin;
         point.x += offsetX << 9;
@@ -17,7 +17,7 @@ static inline s32 IsObjectPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
     }
     return FALSE;
 }
-static inline s32 IsObjectNearPlayer(Map *map, MapObjectSpawn *spawn) {
+static inline BOOL IsObjectNearPlayer(Map *map, MapObjectSpawn *spawn) {
     if (map != NULL) {
         Vec3 point = map->mOrigin;
         point.x += spawn->mX << 9;
@@ -27,7 +27,7 @@ static inline s32 IsObjectNearPlayer(Map *map, MapObjectSpawn *spawn) {
     }
     return FALSE;
 }
-static inline s32 IsGeneListSpawnNearPlayer(Map *map, MapObjectSpawn *spawn) {
+static inline BOOL IsGeneListSpawnNearPlayer(Map *map, MapObjectSpawn *spawn) {
     if (map != NULL) {
         Vec3 point = map->mOrigin;
         point.x += spawn->mX << 9;

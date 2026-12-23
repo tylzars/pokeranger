@@ -1144,7 +1144,7 @@ s32 GetLinkLevelUnlessFinished() {
     return GetLinkLevel();
 }
 
-BOOL CountPeers() {
+u32 CountPeers() {
     switch (GetWirelessRole()) {
         case WIRELESS_ROLE_CHILD:
             return CountFoundParents();
@@ -1155,7 +1155,7 @@ BOOL CountPeers() {
     }
 }
 
-BOOL CountReadyPeers() {
+u32 CountReadyPeers() {
     switch (GetWirelessRole()) {
         case WIRELESS_ROLE_CHILD:
             return 0;

@@ -88,7 +88,7 @@ s32 GetAngleFromDegrees(s32 degrees) {
 }
 
 // Disables the slot when the map rejects its position.
-s32 CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z) {
+BOOL CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z) {
     Vec3 position = GetSpawnPosition(map, x, z);
     if (map->ContainsPoint(&position) == 0) {
         slot->mEnabled = 0;
@@ -275,9 +275,8 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         }
         if (allMet != 0) {
             if (spawn->mPokemonId != 0) {
-                Pokemon *pokemon =
-                    SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map, slotId,
-                                 (spawn->mFlags & 1) != 0 ? 1 : 0, 0);
+                Pokemon *pokemon = SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees,
+                                                map, slotId, (spawn->mFlags & 1) != 0 ? 1 : 0, 0);
                 character = pokemon;
                 if (pokemon != NULL) {
                     if ((spawn->mFlags & 2) != 0) {

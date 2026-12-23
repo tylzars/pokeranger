@@ -20,7 +20,7 @@ public:
     virtual void func_v2(Character *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-    virtual s32 func_v5();
+    virtual BOOL func_v5();
 
     /* 05 */ u8 pad_05[0x3];
     /* 08 */ s32 mMoveX;

@@ -100,7 +100,7 @@ public:
     }
     void func_ov013_02106be8();
     void func_ov013_02106c2c();
-    s32 func_ov013_02106a84(s32 a, s32 b);
+    BOOL func_ov013_02106a84(s32 a, s32 b);
     void func_ov013_02106b24(s32 b, s32 c, s32 d);
 
     /* 2b0 */ void *mUnk_2b0;
@@ -226,7 +226,7 @@ public:
     UnkStruct_021048b0(u8 a);
     ~UnkStruct_021048b0();
     void func_ov013_02104b64();
-    s32 func_ov013_02104b70(u16 *a, s32 b, s32 c);
+    BOOL func_ov013_02104b70(u16 *a, s32 b, s32 c);
     void func_ov013_02104df8();
 
     /* 00 */ HSN::FgmHandle mUnk_00;
@@ -327,7 +327,7 @@ public:
     UnkStruct_02106a30();
     ~UnkStruct_02106a30();
     void func_ov013_02106840(s32 a);
-    s32 func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+    BOOL func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
     void func_ov013_02106340(s32 a, s32 b);
     void func_ov013_0210685c();
     void func_ov013_02106878(s32 a, s32 b);
@@ -376,17 +376,17 @@ public:
     void func_ov013_020fa420(s32 a, s32 b);
     void func_ov013_020fa500(Unk020fa500B *a);
     s32 func_ov013_020fa55c(u8 *a);
-    s32 func_ov013_020fa598(s32 a);
+    BOOL func_ov013_020fa598(s32 a);
     s32 func_ov013_020fa5d0(s32 a, s32 b, s32 c);
     void func_ov013_020fa704(s32 a);
     void func_ov013_020fa758();
-    s32 func_ov013_020fac8c();
+    BOOL func_ov013_020fac8c();
     void func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e);
     void func_ov013_020faeac();
     void func_ov013_020faf54();
     void func_ov013_020faf98(u8 a);
     void func_ov013_020fafb4(u8 a);
-    s32 func_ov013_020ff9e4(s32 a, s32 b);
+    BOOL func_ov013_020ff9e4(s32 a, s32 b);
     void func_ov013_02100398(u16 *a);
     void func_ov013_021009ac(u16 *a);
     void func_ov013_02100f94();

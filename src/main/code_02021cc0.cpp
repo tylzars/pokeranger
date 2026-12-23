@@ -2405,8 +2405,8 @@ void func_020222a4() {}
 #pragma thumb off
 
 void UpdateCaptureLine(CaptureLine *line) {
-    s32 hitCharacter;
-    s32 hitArea;
+    BOOL hitCharacter;
+    BOOL hitArea;
     line->mPrevHeadIndex = line->mHeadIndex;
     line->mParticleSearchStartIndex = 0;
     line->mLineDropped = 0;

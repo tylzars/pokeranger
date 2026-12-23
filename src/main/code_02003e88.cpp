@@ -30,15 +30,15 @@ void ModeMgr::func_v112(s32 b, s32 c, Character *d, u8 e) {
     }
 }
 
-s32 ModeBase::StartTalk(s32 a, s32 b, Character *c) {
-    return 0;
+BOOL ModeBase::StartTalk(s32 a, s32 b, Character *c) {
+    return FALSE;
 }
 
-s32 ModeMgr::StartTalk(s32 a, s32 b, Character *c) {
+BOOL ModeMgr::StartTalk(s32 a, s32 b, Character *c) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->StartTalk(a, b, c);
     }
-    return 0;
+    return FALSE;
 }
 
 s32 Character::TryStartTalkOrScript(s32 playerIndex) {

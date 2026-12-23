@@ -9,7 +9,7 @@
 
 #pragma thumb on
 
-static inline s32 IsCachedFileOpen(CompressibleFile *file) {
+static inline BOOL IsCachedFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 

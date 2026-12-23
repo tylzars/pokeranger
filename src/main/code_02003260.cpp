@@ -24,16 +24,16 @@ const OutlineColorPulse data_020dc6ac[5] = {
     {0x7fff, 0x001f, 60}, {0x7fff, 0x7fe0, 60}, {0x7fff, 0x027f, 30}, {0x7fff, 0x03e0, 60}, {0x280a, 0x7fff, 30},
 };
 
-s32 IsCharacterShownOnMap(Character *character) {
+BOOL IsCharacterShownOnMap(Character *character) {
     if (gMissionState != NULL) {
         if (GetVariable(gMissionState, 0x1000d6) == 1) {
-            return 0;
+            return FALSE;
         }
     }
     if ((character->mCharacterFlags & 0x200000) == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 Character::GetMapIconKind() {

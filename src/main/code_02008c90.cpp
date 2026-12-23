@@ -585,13 +585,13 @@ void Player::func_0200465c() {
     mPos.z = resultPos.z;
 }
 
-s32 ModeBase::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
-    return 0;
+BOOL ModeBase::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
+    return FALSE;
 }
 
-s32 ModeMgr::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
+BOOL ModeMgr::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
     if (mCurrentMode == NULL) {
-        return 0;
+        return FALSE;
     }
     return mCurrentMode->RequestMapChangeByEntry(a, b, c);
 }

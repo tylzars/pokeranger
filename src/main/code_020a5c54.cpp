@@ -94,8 +94,8 @@ void SetStreamVolume(StreamSound *stream, s32 volume) {
     MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
 }
 
-static inline s32 func_020a5ec8_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL func_020a5ec8_inline(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 func_020a5ec8_inline2(CompressibleFile *f, s32 n) {
@@ -209,7 +209,7 @@ void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames) {
 
 #pragma thumb on
 
-s32 HasFreeWazaPlayer(WazaSound *waza) {
+BOOL HasFreeWazaPlayer(WazaSound *waza) {
     s32 i;
     s32 zero = 0;
     for (i = 0; i < 2; i++) {

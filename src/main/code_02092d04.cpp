@@ -52,20 +52,20 @@ static inline int IsSelfSpawningConst(const Yakumono *yakumono) {
     return result;
 }
 
-static inline int CanCountSelfSpawnTimer(const Yakumono *yakumono) {
+static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     if (yakumono == 0) {
-        return 0;
+        return FALSE;
     }
     if (yakumono->mControl != 0) {
-        return 0;
+        return FALSE;
     }
     if (!IsSelfSpawningConst(yakumono)) {
-        return 0;
+        return FALSE;
     }
     if (gModeMgr->vfunc_66() != 0) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void Yakumono::func_020023b8() {

@@ -9,5 +9,5 @@ extern char *gCharacterObjDescNames[];
 
 void SetYakumonoMovePosition(Yakumono *yakumono, Vec3 *position);
 Vec3 *GetYakumonoMovePosition(Yakumono *yakumono);
-s32 IsMapSpawnYakumono(Map *map, s32 spawnId);
+BOOL IsMapSpawnYakumono(Map *map, s32 spawnId);
 MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId);

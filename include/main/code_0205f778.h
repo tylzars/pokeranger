@@ -223,5 +223,5 @@ void ShowMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
 void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
 void AnimateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
 void UpdateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
-s32 IsMapWeatherWCircleWhite(MapWeatherWCircle *circle);
+BOOL IsMapWeatherWCircleWhite(MapWeatherWCircle *circle);
 void StartMapWeatherWCircle(MapWeatherWCircle *circle);

@@ -922,6 +922,6 @@ static inline int func_02035760_inline(Pokemon *a, const Vec3 &b) {
 
 Vec3 GetViewSidePoint(Pokemon *character, int farSide);
 Vec3 PickWanderPoint(Pokemon *character);
-int HasRisenOutOfView(Pokemon *character);
-int IsNearViewSide(Pokemon *character);
+BOOL HasRisenOutOfView(Pokemon *character);
+BOOL IsNearViewSide(Pokemon *character);
 void PickMoveTarget(Pokemon *a);

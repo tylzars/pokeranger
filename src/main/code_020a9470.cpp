@@ -64,7 +64,7 @@ public:
 class Com {
 public:
     Com(s32 a) : mFrameCount(a) {}
-    virtual s32 AdvancePen(u32 step, Vec3 *point) = 0;
+    virtual BOOL AdvancePen(u32 step, Vec3 *point) = 0;
 
     /* 04 */ s32 mFrameCount;
 };
@@ -72,9 +72,9 @@ public:
 class ComDebug : public Com {
 public:
     ComDebug(s32 a, const char *const &b) : Com(a), mLabel(b) {}
-    virtual s32 AdvancePen(u32 step, Vec3 *point) {
+    virtual BOOL AdvancePen(u32 step, Vec3 *point) {
         gDemoPenDebugFrames = gDemoPenScriptFrames;
-        return 1;
+        return TRUE;
     }
     static void *operator new(unsigned long a) {
         return ::operator new(a);
@@ -86,12 +86,12 @@ public:
 class ComWait : public Com {
 public:
     ComWait(s32 a, s32 b) : Com(a), mPenState(b) {}
-    virtual s32 AdvancePen(u32 step, Vec3 *point) {
+    virtual BOOL AdvancePen(u32 step, Vec3 *point) {
         point->z = mPenState;
         if (step >= mFrameCount) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
     static void *operator new(unsigned long a) {
         return ::operator new(a);
@@ -103,7 +103,7 @@ public:
 class ComLinear : public Com {
 public:
     ComLinear(s32 a, s32 b, s32 c, s32 d) : Com(a), mPenState(b), mEndX(c), mEndY(d) {}
-    virtual s32 AdvancePen(u32 step, Vec3 *point);
+    virtual BOOL AdvancePen(u32 step, Vec3 *point);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
@@ -119,7 +119,7 @@ class ComArc : public Com {
 public:
     ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
         : Com(a), mPenState(b), mCenterX(c), mCenterY(d), mInnerRadius(e), mInnerSweep(f), mOuterSweep(g) {}
-    virtual s32 AdvancePen(u32 step, Vec3 *point);
+    virtual BOOL AdvancePen(u32 step, Vec3 *point);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
@@ -283,7 +283,7 @@ BOOL Unk020aef18C::IsDemoPenHandleFinished() {
     return FALSE;
 }
 
-s32 ComLinear::AdvancePen(u32 step, Vec3 *point) {
+BOOL ComLinear::AdvancePen(u32 step, Vec3 *point) {
     s32 ratio;
     if (step == 0) {
         mStartX = point->x;
@@ -295,12 +295,12 @@ s32 ComLinear::AdvancePen(u32 step, Vec3 *point) {
     }
     point->z = mPenState;
     if (step >= mFrameCount) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ComArc::AdvancePen(u32 step, Vec3 *point) {
+BOOL ComArc::AdvancePen(u32 step, Vec3 *point) {
     s32 offsetX;
     s32 offsetY;
     s64 ratio;
@@ -331,9 +331,9 @@ s32 ComArc::AdvancePen(u32 step, Vec3 *point) {
     }
     point->z = mPenState;
     if (step >= mFrameCount) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void AddHayateDemo(void *pen, PtrTable *list) {

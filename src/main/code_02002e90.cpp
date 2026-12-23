@@ -166,7 +166,7 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     return -1;
 }
 
-s32 Map::ContainsPoint(const Vec3 *a) {
+BOOL Map::ContainsPoint(const Vec3 *a) {
     Vec3 v = *a;
     v.x -= mOrigin.x;
     v.z -= mOrigin.z;

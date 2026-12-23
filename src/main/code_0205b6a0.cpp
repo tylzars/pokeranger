@@ -116,7 +116,7 @@ inline MapFgmHandle::~MapFgmHandle() {
 
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
-static inline s32 func_0205e488_inline(Map *map) {
+static inline BOOL func_0205e488_inline(Map *map) {
     if (map->mParams != NULL) {
         if (map->mParams->mExtrasDisabled != 0) {
             return TRUE;
@@ -1593,7 +1593,7 @@ void MapSpecialScroll::RestoreState(StoredMapSpecial *saved) {
     mPathX.z = saved->mKindData[2].mState;
 }
 
-s32 MapSpecialScroll::TryFollowWithCamera(MapCamera *camera, s32 frames) {
+BOOL MapSpecialScroll::TryFollowWithCamera(MapCamera *camera, s32 frames) {
     if (mScrolling != 0) {
         mPath->AdvanceScrollPath(mScrollDistance);
         UpdatePathPosition();

@@ -1469,13 +1469,13 @@ void ModeMgr::RequestRecall(s32 value) {
     }
 }
 
-s32 ModeBase::IsDraggingOrHelping() {
-    return 0;
+BOOL ModeBase::IsDraggingOrHelping() {
+    return FALSE;
 }
 
-s32 ModeMgr::IsDraggingOrHelping() {
+BOOL ModeMgr::IsDraggingOrHelping() {
     if (mCurrentMode == NULL) {
-        return 0;
+        return FALSE;
     }
     return mCurrentMode->IsDraggingOrHelping();
 }

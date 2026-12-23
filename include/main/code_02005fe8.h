@@ -46,7 +46,7 @@ public:
     virtual void func_v2(Character *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-    virtual s32 func_v5();
+    virtual BOOL func_v5();
 
     /* 05 */ u8 pad_05[0x3];
     /* 08 */ s32 mMoveX;
@@ -80,7 +80,7 @@ public:
     virtual void func_v2(Character *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-    virtual s32 func_v5();
+    virtual BOOL func_v5();
     void PlayMoveFgm(Character *a);
     ControlMove(s32 a, s32 b) : mMoveX(0), mMoveY(0), mArriveDistance(b), mMoveFrames(0), mFgmHandle() {
         mPrevCommandPos = 0;

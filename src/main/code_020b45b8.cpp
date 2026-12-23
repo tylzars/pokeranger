@@ -11,15 +11,15 @@ static char gCatExtension[] = ".cat";
 #pragma thumb on
 #pragma optimization_level 0
 
-static inline s32 IsCompressibleFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsCompressibleFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline void *AllocPathBuffer(u32 count, u32 unit) {
     return AllocBlock(count * unit);
 }
 
-u32 OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
+BOOL OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
     u8 *fullPath;
     char *extension;
     u32 isOpened;
@@ -52,5 +52,5 @@ u32 OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
         isOpened = FS_OpenFile(file, fullPath);
     }
     FreeBlock(fullPath);
-    return isOpened != 0 ? 1 : 0;
+    return isOpened != 0 ? TRUE : FALSE;
 }

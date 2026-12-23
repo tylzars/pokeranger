@@ -168,7 +168,7 @@ static inline void SubtractVec(Vec3 *vec, const Vec3 *subtracted) {
     SubtractFromVec(vec, copy);
 }
 
-static inline s32 IsNearAnyPlayer(const Vec3 *pos) {
+static inline BOOL IsNearAnyPlayer(const Vec3 *pos) {
     s32 i;
     s32 playerCount = gGameData->mPlayerCount;
     for (i = 0; i < playerCount; i++) {
@@ -192,11 +192,11 @@ static inline s32 IsNearAnyPlayer(const Vec3 *pos) {
     return FALSE;
 }
 
-static inline s32 IsNearAnyPlayerWrapper(const Vec3 *pos) {
+static inline BOOL IsNearAnyPlayerWrapper(const Vec3 *pos) {
     return IsNearAnyPlayer(pos);
 }
 
-static inline s32 IsNearAnyPlayerOuterWrapper(const Vec3 *pos) {
+static inline BOOL IsNearAnyPlayerOuterWrapper(const Vec3 *pos) {
     return IsNearAnyPlayerWrapper(pos);
 }
 
@@ -216,14 +216,14 @@ static inline BOOL IsPointNearScreen(const MapScreenPoint &point) {
     return TRUE;
 }
 
-static inline s32 IsXyzNearScreen(Map *map, s32 x, s32 y, s32 z) {
+static inline BOOL IsXyzNearScreen(Map *map, s32 x, s32 y, s32 z) {
     if (map != NULL) {
         return IsPointNearScreen(MapToScreenPoint(map, x, y, z));
     }
     return FALSE;
 }
 
-static inline s32 IsVecNearScreen(Map *map, const Vec3 *pos) {
+static inline BOOL IsVecNearScreen(Map *map, const Vec3 *pos) {
     if (map != NULL) {
         return IsPointNearScreen(MapToScreenPoint(map, pos->x, pos->y, pos->z));
     }

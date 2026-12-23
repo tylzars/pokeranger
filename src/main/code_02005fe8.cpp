@@ -420,7 +420,7 @@ void ControlRunCurve::func_v2(Character *owner) {
     mMoveY = MUL_FIXED12_ROUNDED(mMoveY, 0xcc33);
 }
 
-s32 ControlTurn::func_v5() {
+BOOL ControlTurn::func_v5() {
     return mDone;
 }
 
@@ -432,7 +432,7 @@ s32 ControlTurn::func_v3() {
     return mMoveX;
 }
 
-s32 ControlMove::func_v5() {
+BOOL ControlMove::func_v5() {
     return mDone;
 }
 

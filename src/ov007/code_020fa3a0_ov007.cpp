@@ -280,7 +280,7 @@ ModeDistselectInit::ModeDistselectInit() {
     SetIntrHandler(1, ModeDistselectVBlank);
 }
 
-static inline s32 IsCharmakeBackFileOpen(CompressibleFile *file) {
+static inline BOOL IsCharmakeBackFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
@@ -342,7 +342,7 @@ ModeDistselect::~ModeDistselect() {
     SetIntrHandler(1, NULL);
 }
 
-static inline s32 IsDistselectPlayerMoving(DistselectPlayer *player) {
+static inline BOOL IsDistselectPlayerMoving(DistselectPlayer *player) {
     return player->mMoveTimer != 0 ? TRUE : FALSE;
 }
 

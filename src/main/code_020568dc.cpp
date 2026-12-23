@@ -12,7 +12,7 @@
 
 #pragma thumb on
 
-static inline s32 IsMapFileOpen(CompressibleFile *file) {
+static inline BOOL IsMapFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 

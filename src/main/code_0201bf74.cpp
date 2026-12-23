@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 *point) {
+BOOL IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 *point) {
     Vec3 a;
     Vec3 b;
     Vec3 c;

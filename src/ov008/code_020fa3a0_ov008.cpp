@@ -58,8 +58,8 @@ static MenuFontRow gStaffrollFontTable[1] = {{0, gStaffrollFontDatName, gStaffro
 
 #pragma thumb off
 
-static inline s32 IsStaffrollFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsStaffrollFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline FontHolder *LoadStaffrollFont() {

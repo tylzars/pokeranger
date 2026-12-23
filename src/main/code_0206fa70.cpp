@@ -7,7 +7,7 @@
 
 EffectSoundRequest *gEffectSoundQueue;
 
-s32 TryTakeArrivedEffect(FlyingEffectSet *flyingEffects) {
+BOOL TryTakeArrivedEffect(FlyingEffectSet *flyingEffects) {
     if (flyingEffects->mArrivedCount != 0) {
         flyingEffects->mArrivedCount = flyingEffects->mArrivedCount - 1;
         return TRUE;

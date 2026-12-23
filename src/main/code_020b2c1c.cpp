@@ -89,7 +89,7 @@ s32 WriteSaveCopyData(SaveStore *store, SaveFileEntry *entry, void *data, u32 co
     return 0;
 }
 
-s32 WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...) {
+BOOL WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...) {
     SaveWriteJob *job = jobArg;
     s32 result;
     if (job->mWriteDirectory == 0) {
@@ -522,7 +522,7 @@ SaveFileEntry *FindSaveFileEntry(SaveStore *store, const char *name, ...) {
     return NULL;
 }
 
-s32 IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...) {
+BOOL IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...) {
     if (func_020d57d8(directory, store->mMagic, SAVE_MAGIC_SIZE) != 0) {
         return TRUE;
     }
@@ -740,7 +740,7 @@ u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...) {
     return FALSE;
 }
 
-s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...) {
+BOOL WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...) {
     s32 done;
     CARD_LockBackup(backup->mLockId);
     switch (backup->mType) {

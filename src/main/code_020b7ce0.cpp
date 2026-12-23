@@ -36,7 +36,7 @@ Unk020f500c *ReleaseSound(Unk020f500c *sound) {
     return sound;
 }
 
-s32 LoadSoundArchive(Unk020f500c *sound, const u8 *path, ...) {
+BOOL LoadSoundArchive(Unk020f500c *sound, const u8 *path, ...) {
     BOOL isSetUp;
     ArcInit(&sound->mUnk_00, path, sound->mUnk_8c, 0);
     isSetUp = NNS_SndArcPlayerSetup(sound->mUnk_8c) != 0;
@@ -48,7 +48,7 @@ void ReloadSoundArchive(Unk020f500c *sound) {
     ArcSetup(&sound->mUnk_00, sound->mUnk_8c, 0);
 }
 
-s32 LoadSoundGroup(Unk020f500c *sound, s32 groupNo, ...) {
+BOOL LoadSoundGroup(Unk020f500c *sound, s32 groupNo, ...) {
     BOOL isLoaded;
     SetCurrentSoundArchive(&sound->mUnk_00);
     isLoaded = NNS_SndArcLoadGroup(groupNo, sound->mUnk_8c);
@@ -80,7 +80,7 @@ void UpdateSound() {
     NNS_SndMain();
 }
 
-s32 StartSoundSeq(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
+BOOL StartSoundSeq(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
     BOOL isLoaded;
     BOOL isStarted;
     SetCurrentSoundArchive(&sound->mUnk_00);

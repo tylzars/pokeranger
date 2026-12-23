@@ -211,7 +211,7 @@ static u16 data_ov002_0210caa0;
 static s32 data_ov002_0210caa4;
 static s32 data_ov002_0210caa8;
 
-s32 ModeField::RequestMenu(s32 request, s32 arg, s32 arg2, s32 flag) {
+BOOL ModeField::RequestMenu(s32 request, s32 arg, s32 arg2, s32 flag) {
     mMenuRequest = request;
     switch (request) {
         case 2:
@@ -229,7 +229,7 @@ s32 ModeField::RequestMenu(s32 request, s32 arg, s32 arg2, s32 flag) {
             mUnk_bfa0B = flag != 0 ? 1 : 0;
             break;
     }
-    return 1;
+    return TRUE;
 }
 
 void ModeField::UpdateMenuRequest() {
@@ -315,11 +315,11 @@ void ModeField::UpdateMenuRequest() {
     }
 }
 
-s32 ModeField::IsMenuRequestDone() {
+BOOL ModeField::IsMenuRequestDone() {
     if (mMenuRequestTimer == 0 && mMenuRequest == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeFieldVBlank() {
@@ -602,7 +602,7 @@ void ModeField::RequestPlayerMapLoads() {
     }
 }
 
-s32 ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
+BOOL ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
     FieldPlayer **playerSlot = &mPlayers[playerIndex];
     s32 v;
     s32 t;
@@ -619,40 +619,40 @@ s32 ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
             }
             if (t != 0) {
                 gModeMgr->vfunc_112(playerIndex, v, 0, 0);
-                return 0;
+                return FALSE;
             }
         }
         (*playerSlot)->RequestCaptureAt(c, d, 0);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::ForceCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
+BOOL ModeField::ForceCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
     FieldPlayer **playerSlot = &mPlayers[playerIndex];
     if (*playerSlot != 0 && (*playerSlot)->mDisabledFlags == 0 && (*playerSlot)->IsDraggingOrHelping() == 0) {
         (*playerSlot)->RequestCaptureAt(c, d, 1);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestCapture(CaptureRequest *b) {
+BOOL ModeField::RequestCapture(CaptureRequest *b) {
     FieldPlayer *player = mPlayers[b->mPartyIndex];
     if (player != 0) {
         player->RequestCapture(b, 1);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestTrial(TrialParams *b) {
+BOOL ModeField::RequestTrial(TrialParams *b) {
     FieldPlayer *player = mPlayers[b->mPlayerIndex];
     if (player != 0) {
         player->RequestTrial(b);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeField::StartScriptThread(s32 playerIndex, s32 script, Character *owner) {
@@ -1084,19 +1084,19 @@ void ModeField::DrawMode() {
     mTelop.Draw();
 }
 
-s32 IsAllowedCharacter(Character *character) {
+BOOL IsAllowedCharacter(Character *character) {
     PokemonDataTable *pokemonDataTable;
     if (character != 0 && (character->mCharacterFlags & 0x1000000) == 0) {
         if (character->GetCharacterKind() == 3) {
             pokemonDataTable = gPokemonDataTable;
             if (IsAllowedSpecies(pokemonDataTable, character->GetCharacterId()) != 0) {
-                return 1;
+                return TRUE;
             }
         } else if (character->GetCharacterKind() == 4) {
             return IsRemovableCharacter(&gGameData->mParties[character->GetCharacterPartyIndex()], character);
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline void CopyWordsToVec(Vec3 *dest, const Unk020ffd24A &words) {
@@ -1196,68 +1196,68 @@ s32 ModeField::SetPlayerPriorityLimit(s32 b, s32 c) {
     return 1;
 }
 
-static inline s32 IsTouchableInDarkTint(Character *character) {
+static inline BOOL IsTouchableInDarkTint(Character *character) {
     if (character != 0) {
         s32 kind = character->GetCharacterKind();
         if (kind == 5 || kind == 3 || (kind == 2 && character->GetMemberIndex() == 255)) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-static inline s32 IsTouchablePokemon(Character *character) {
+static inline BOOL IsTouchablePokemon(Character *character) {
     if (character == 0) {
-        return 0;
+        return FALSE;
     }
     if (character->GetCharacterKind() != 4) {
-        return 0;
+        return FALSE;
     }
     if (character->HasEnteredState115() != 0) {
-        return 0;
+        return FALSE;
     }
     if (((Pokemon *) character)->mClaimed != 0) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-static inline s32 IsSoloWazaKind(s32 wazaKind) {
+static inline BOOL IsSoloWazaKind(s32 wazaKind) {
     if (wazaKind == 23) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 24) {
-        return 0;
+        return FALSE;
     }
     if (wazaKind == 29) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 30) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 48) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 49) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 7) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind > 16 && wazaKind < 21) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsYakumonoWazaKind(s32 wazaKind) {
+static inline BOOL IsYakumonoWazaKind(s32 wazaKind) {
     if (wazaKind == 7) {
-        return 0;
+        return FALSE;
     }
     if (wazaKind > 1 && wazaKind < 15) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline Vec3 GetMapTouchPosition(Map *map, Unk020346f0D *touchPos) {
@@ -1503,68 +1503,68 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarge
     return r | (t != 0 ? 2 : 0);
 }
 
-static inline s32 IsHeldTouchableInDarkTint(Character *character) {
+static inline BOOL IsHeldTouchableInDarkTint(Character *character) {
     if (character != 0) {
         s32 kind = character->GetCharacterKind();
         if (kind == 5 || kind == 3 || (kind == 2 && character->GetMemberIndex() == 255)) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-static inline s32 IsHeldTouchablePokemon(Character *character) {
+static inline BOOL IsHeldTouchablePokemon(Character *character) {
     if (character != 0) {
         if (character->GetCharacterKind() != 4) {
-            return 0;
+            return FALSE;
         }
         if (character->HasEnteredState115() != 0) {
-            return 0;
+            return FALSE;
         }
         if (((Pokemon *) character)->mClaimed != 0) {
-            return 0;
+            return FALSE;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsHeldSoloWazaKind(s32 wazaKind) {
+static inline BOOL IsHeldSoloWazaKind(s32 wazaKind) {
     if (wazaKind == 23) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 24) {
-        return 0;
+        return FALSE;
     }
     if (wazaKind == 29) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 30) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 48) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 49) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind == 7) {
-        return 1;
+        return TRUE;
     }
     if (wazaKind > 16 && wazaKind < 21) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsHeldYakumonoWazaKind(s32 wazaKind) {
+static inline BOOL IsHeldYakumonoWazaKind(s32 wazaKind) {
     if (wazaKind == 7) {
-        return 0;
+        return FALSE;
     }
     if (wazaKind > 1 && wazaKind < 15) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
@@ -2377,24 +2377,24 @@ s32 RemapMapId(s32 mapId) {
     return mapId;
 }
 
-static inline s32 IsRidingSpawnMap(MapParams *params) {
+static inline BOOL IsRidingSpawnMap(MapParams *params) {
     if (params != 0) {
         if (params->mUseRide4 != 0) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsPartyRideKeptMap(MapParams *params) {
+static inline BOOL IsPartyRideKeptMap(MapParams *params) {
     if (params != 0) {
         if (params->mUseSideFollowPoints != 0) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline PartyMember *GetPartyMember(Party *party, s32 index) {
@@ -2584,7 +2584,7 @@ void ModeField::ClearFreezeFlags() {
     RemoveAllActionControls(gCharacterMgr);
 }
 
-s32 ModeField::SetFreezeFlag4(s32 enable) {
+BOOL ModeField::SetFreezeFlag4(s32 enable) {
     if (enable != 0) {
         func_ov002_02106e98(1);
         mPlayers[0]->SetEnabledFlag32(0);
@@ -2621,9 +2621,9 @@ s32 ModeField::SetFreezeFlag4(s32 enable) {
         }
     }
     if (mFreezeFlags != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL ModeField::SetFreezeFlag8(s32 enable, s32 c) {
@@ -2729,26 +2729,26 @@ BOOL ModeField::SetFreezeFlag16(s32 enable) {
     return 0;
 }
 
-s32 ModeField::PickLineupPokemon(s32 playerIndex, Pokemon *character) {
+BOOL ModeField::PickLineupPokemon(s32 playerIndex, Pokemon *character) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         if (player->mState == 16) {
             if (player->mCaptureMap->PickPokemon(character) != 0) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         }
         if (player->mState == 71) {
             if (func_020a6954(player->mTrial, character) != 0) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind) {
+BOOL ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind) {
     FieldPlayer *player = mPlayers[playerIndex];
     Party *party;
     PartyMember *member;
@@ -2782,7 +2782,7 @@ s32 ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind) 
                                     player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId =
                                         pokemon->GetSpeciesId();
                                     player->mUsedPokemonCount++;
-                                    return 1;
+                                    return TRUE;
                                 }
                             }
                         }
@@ -2792,18 +2792,18 @@ s32 ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind) 
                 player->mUsedPokemon[player->mUsedPokemonCount].mMemberIndex = -1;
                 player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId = pokemon->GetSpeciesId();
                 player->mUsedPokemonCount++;
-                return 1;
+                return TRUE;
             }
         } else if (player->mState == 71) {
             if (entryKind == LINEUP_ENTRY_MEMBER || entryKind == LINEUP_ENTRY_NOT_MEMBER) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::func_v78(s32 playerIndex, Pokemon *pokemon) {
+BOOL ModeField::func_v78(s32 playerIndex, Pokemon *pokemon) {
     FieldPlayer *player = mPlayers[playerIndex];
     s32 kindNo;
     s32 speciesNumber;
@@ -2818,13 +2818,13 @@ s32 ModeField::func_v78(s32 playerIndex, Pokemon *pokemon) {
                     menu->ShowMenuCapturePokemon(speciesNumber, kindNo);
                 }
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::func_v79(s32 playerIndex) {
+BOOL ModeField::func_v79(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     MenuBase *menu;
     if (player != 0) {
@@ -2835,10 +2835,10 @@ s32 ModeField::func_v79(s32 playerIndex) {
                     menu->HideMenuCapturePokemon();
                 }
             }
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeField::func_v80(s32 playerIndex) {
@@ -2993,92 +2993,92 @@ found:
     return result;
 }
 
-s32 ModeField::RequestMemberAsk(s32 playerIndex, u32 b, s32 c) {
+BOOL ModeField::RequestMemberAsk(s32 playerIndex, u32 b, s32 c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMemberAsk(b, c);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::StartSoloAction(s32 playerIndex, s32 b) {
+BOOL ModeField::StartSoloAction(s32 playerIndex, s32 b) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->StartSoloAction(b);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestMapChangeByEntry(s32 playerIndex, s32 b, s32 c) {
+BOOL ModeField::RequestMapChangeByEntry(s32 playerIndex, s32 b, s32 c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMapChangeByEntry(b, c);
     }
-    return 1;
+    return TRUE;
 }
 
-s32 ModeField::RequestMapChangeByName(s32 playerIndex, s32 b, const char *c, s32 d) {
+BOOL ModeField::RequestMapChangeByName(s32 playerIndex, s32 b, const char *c, s32 d) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMapChangeByName(b, c, d);
     }
-    return 1;
+    return TRUE;
 }
 
-s32 ModeField::RequestMapChangeWithCharacter(s32 playerIndex, s32 b, Pokemon *c, bool d, u8 e) {
+BOOL ModeField::RequestMapChangeWithCharacter(s32 playerIndex, s32 b, Pokemon *c, bool d, u8 e) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMapChangeWithCharacter(b, c, d, e);
     }
-    return 1;
+    return TRUE;
 }
 
-s32 ModeField::RequestIndexedMapChange(s32 playerIndex, s32 b, s32 c, bool d) {
+BOOL ModeField::RequestIndexedMapChange(s32 playerIndex, s32 b, s32 c, bool d) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestIndexedMapChange(b, c, d);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestMapChangeWithArrival(s32 playerIndex, s32 b, const char *c, s32 d) {
+BOOL ModeField::RequestMapChangeWithArrival(s32 playerIndex, s32 b, const char *c, s32 d) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMapChangeWithArrival(b, c, d);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestIndexedMapChangeNoScript(s32 playerIndex, s32 b, s32 c) {
+BOOL ModeField::RequestIndexedMapChangeNoScript(s32 playerIndex, s32 b, s32 c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestIndexedMapChangeNoScript(b, c);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestCompe(s32 playerIndex, s32 b) {
+BOOL ModeField::RequestCompe(s32 playerIndex, s32 b) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestCompe(b);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::CancelCompe(s32 playerIndex) {
+BOOL ModeField::CancelCompe(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->CancelCompe();
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::IsCompeRunning(s32 playerIndex) {
+BOOL ModeField::IsCompeRunning(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->IsCompeRunning();
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeField::GetCompeScore(s32 playerIndex) {
@@ -3143,44 +3143,44 @@ void ModeField::NopModeBase(s32 playerIndex, s32 b) {
     }
 }
 
-s32 ModeField::StartTalk(s32 playerIndex, s32 b, Character *c) {
+BOOL ModeField::StartTalk(s32 playerIndex, s32 b, Character *c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->StartTalk(b, c);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::AddMessagePair(s32 playerIndex, Pokemon *b, Pokemon *c) {
+BOOL ModeField::AddMessagePair(s32 playerIndex, Pokemon *b, Pokemon *c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->AddMessagePair(b, c);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::SetHelpMessage(s32 playerIndex, s32 b, Pokemon *c, Pokemon *d, Pokemon *e) {
+BOOL ModeField::SetHelpMessage(s32 playerIndex, s32 b, Pokemon *c, Pokemon *d, Pokemon *e) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->SetHelpMessage(b, c, d, e);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::SetHelpDoneScript(s32 playerIndex, s32 b) {
+BOOL ModeField::SetHelpDoneScript(s32 playerIndex, s32 b) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->SetHelpDoneScript(b);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestMenuOpen(s32 playerIndex, s32 b) {
+BOOL ModeField::RequestMenuOpen(s32 playerIndex, s32 b) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMenuOpen(b);
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeField::SetMenuBlocked(s32 playerIndex, bool b) {
@@ -3190,23 +3190,23 @@ void ModeField::SetMenuBlocked(s32 playerIndex, bool b) {
     }
 }
 
-s32 ModeField::StopMenuTint(s32 playerIndex) {
+BOOL ModeField::StopMenuTint(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->StopMenuTint();
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::RequestReload(s32 playerIndex) {
+BOOL ModeField::RequestReload(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestReload();
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::ShowCharacterInMenu(s32 playerIndex, Character *b) {
+BOOL ModeField::ShowCharacterInMenu(s32 playerIndex, Character *b) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], 12) != 0 &&
             b != 0) {
@@ -3257,14 +3257,14 @@ s32 ModeField::ShowCharacterInMenu(s32 playerIndex, Character *b) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 ModeField::OpenPlayerCaptureMenu(s32 playerIndex) {
+BOOL ModeField::OpenPlayerCaptureMenu(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         func_02070aac(mMenuMgr, 8, 128, 96, 0);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ModeField::OpenPlayerContestMenu(s32 playerIndex) {
@@ -3274,7 +3274,7 @@ s32 ModeField::OpenPlayerContestMenu(s32 playerIndex) {
     return 1;
 }
 
-s32 ModeField::OpenPlayerNoteTapMenu(s32 playerIndex) {
+BOOL ModeField::OpenPlayerNoteTapMenu(s32 playerIndex) {
     FieldPlayer *player;
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         player = mPlayers[playerIndex];
@@ -3285,14 +3285,14 @@ s32 ModeField::OpenPlayerNoteTapMenu(s32 playerIndex) {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 ModeField::CloseLocalMenu(s32 playerIndex) {
+BOOL ModeField::CloseLocalMenu(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         RequestMenu(9, 0, 0, 0);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 ModeField::OpenMenuMiniMap(s32 playerIndex, Map *map) {
@@ -3302,7 +3302,7 @@ s32 ModeField::OpenMenuMiniMap(s32 playerIndex, Map *map) {
     return 1;
 }
 
-s32 ModeField::SetupCaptureMenuButtons(s32 playerIndex) {
+BOOL ModeField::SetupCaptureMenuButtons(s32 playerIndex) {
     MenuBase *x;
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         x = mMenuMgr->mUnk_09c;
@@ -3310,10 +3310,10 @@ s32 ModeField::SetupCaptureMenuButtons(s32 playerIndex) {
             x->OpenMenuIconSet(16);
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 ModeField::SetMenuItem19Enabled(s32 playerIndex, s32 b) {
+BOOL ModeField::SetMenuItem19Enabled(s32 playerIndex, s32 b) {
     FieldPlayer *player;
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         player = mPlayers[playerIndex];
@@ -3324,10 +3324,10 @@ s32 ModeField::SetMenuItem19Enabled(s32 playerIndex, s32 b) {
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::SetMenuItem18Enabled(s32 playerIndex, s32 b) {
+BOOL ModeField::SetMenuItem18Enabled(s32 playerIndex, s32 b) {
     FieldPlayer *player;
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         player = mPlayers[playerIndex];
@@ -3338,10 +3338,10 @@ s32 ModeField::SetMenuItem18Enabled(s32 playerIndex, s32 b) {
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::SetCaptureMenuLocked(s32 playerIndex, s32 b) {
+BOOL ModeField::SetCaptureMenuLocked(s32 playerIndex, s32 b) {
     FieldPlayer *player;
     MenuBase *x;
     if (playerIndex == gGameData->mLocalPlayerIndex) {
@@ -3360,11 +3360,11 @@ s32 ModeField::SetCaptureMenuLocked(s32 playerIndex, s32 b) {
                         x->ShowMenuEscapeIcons();
                     }
                 }
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeField::RequestRemoveMember(s32 playerIndex, u32 b) {
@@ -3451,11 +3451,11 @@ void ModeField::StartScreenTelop(s32 a, s32 b) {
     (&mTelop)->StartEx(a, b);
 }
 
-s32 ModeField::IsScreenTelopDone() {
+BOOL ModeField::IsScreenTelopDone() {
     if ((&mTelop)->IsDone() == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeField::ClearHpGaugeHidden() {
@@ -3565,20 +3565,20 @@ s32 FieldPlayer::ResetCameraToPlayer(s32 b) {
     mCamera->FollowLocalParty(b);
 }
 
-s32 ModeField::RequestSave(s32 b, s32 c) {
+BOOL ModeField::RequestSave(s32 b, s32 c) {
     FieldPlayer *player = mPlayers[gGameData->mLocalPlayerIndex];
     if (player != 0) {
         return player->RequestSave(b, c);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::IsSaveDone() {
+BOOL ModeField::IsSaveDone() {
     FieldPlayer *player = mPlayers[gGameData->mLocalPlayerIndex];
     if (player != 0) {
         return player->IsSaveDone();
     }
-    return 0;
+    return FALSE;
 }
 
 CharacterJump::CharacterJump() : mDone(1) {}
@@ -4082,25 +4082,25 @@ inline MapParams *func_ov002_021001a4_inline5(MapMgr *mapMgr, s32 b) {
     return &mapMgr->mMapParams[b];
 }
 
-inline s32 IsIrisInAfterFlaggedMap(MapParams *params) {
+inline BOOL IsIrisInAfterFlaggedMap(MapParams *params) {
     if (params != 0) {
         return params->mIrisFadeGroup == 0;
     }
-    return 1;
+    return TRUE;
 }
 
-inline s32 IsIrisInAfterPlainMap(MapParams *params) {
+inline BOOL IsIrisInAfterPlainMap(MapParams *params) {
     if (params != 0) {
         return params->mIrisFadeGroup != 0;
     }
-    return 1;
+    return TRUE;
 }
 
-inline s32 IsIrisInMap(MapParams *params) {
+inline BOOL IsIrisInMap(MapParams *params) {
     if (params != 0) {
         return params->mUseIrisFade != 0;
     }
-    return 0;
+    return FALSE;
 }
 
 inline TrialTableEntry *func_ov002_021001a4_inline9(TrialData *a, s32 b) {
@@ -4162,7 +4162,7 @@ static inline void func_ov002_021001a4_inline20(Vec3 &v, const Vec3Result &a) {
     v.z = a.z;
 }
 
-inline s32 func_ov002_021001a4_inline21(CharacterHandle *a) {
+inline BOOL func_ov002_021001a4_inline21(CharacterHandle *a) {
     Character *p;
     if (IsCharacterHandleValid(a) != 0) {
         p = a->mCharacter;
@@ -4170,18 +4170,18 @@ inline s32 func_ov002_021001a4_inline21(CharacterHandle *a) {
         p = 0;
     }
     if (p == 0) {
-        return 0;
+        return FALSE;
     }
     if (p->GetCharacterKind() != 4) {
-        return 0;
+        return FALSE;
     }
     if (p->HasEnteredState115() != 0) {
-        return 0;
+        return FALSE;
     }
     if (((Pokemon *) p)->IsClaimed() != 0) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 inline void func_ov002_021001a4_inline22(Map *p, s32 b, s32 c) {
@@ -7537,20 +7537,20 @@ s32 FieldPlayer::GetHelpActionKind() {
     return 0;
 }
 
-static inline s32 IsReadyHelper(Pokemon *x) {
+static inline BOOL IsReadyHelper(Pokemon *x) {
     if (x == 0) {
-        return 0;
+        return FALSE;
     }
     if (x->GetCharacterKind() != 4) {
-        return 0;
+        return FALSE;
     }
     if (x->HasEnteredState115() != 0) {
-        return 0;
+        return FALSE;
     }
     if (x->mClaimed != 0) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 static inline Pokemon *GetHelperCharacter(FieldPlayer *fieldPlayer, s32 i, HelperSlot *slot) {
@@ -7649,7 +7649,7 @@ void FieldPlayer::RequestCapture(CaptureRequest *request, u8 forced) {
 }
 
 // Drops capture Pokemon that are gone and readies the ones left and the player for the capture.
-s32 FieldPlayer::StartCapturePokemon() {
+BOOL FieldPlayer::StartCapturePokemon() {
     s32 i;
     s32 j;
     Pokemon *nullCharacter = 0;
@@ -7674,7 +7674,7 @@ s32 FieldPlayer::StartCapturePokemon() {
         }
     }
     if (mCaptureOwner.mPokemonCount == 0) {
-        return 0;
+        return FALSE;
     }
     {
         Character *noCharacter = 0;
@@ -7697,7 +7697,7 @@ s32 FieldPlayer::StartCapturePokemon() {
             SetWaitControl(gCharacterMgr, playerCharacter);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void FieldPlayer::EndCapturePokemon(s32 b) {
@@ -7866,7 +7866,7 @@ void MakeRoomInParty(s32 playerIndex) {
     }
 }
 
-s32 FieldPlayer::RecordNewPokemon() {
+BOOL FieldPlayer::RecordNewPokemon() {
     mNewPokemonCount = 0;
     if (mCaptureOwner.mRecordsNewPokemon != 0) {
         MapCaptureRecord *entries;
@@ -7884,11 +7884,11 @@ s32 FieldPlayer::RecordNewPokemon() {
         }
 
         if (mNewPokemonCount != 0) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline Party *GetPartyOfPlayer(u8 i) {
@@ -8199,7 +8199,7 @@ Map *FieldPlayer::CreateCaptureMap() {
     return LoadCaptureMap(gMapMgr, &mapParams);
 }
 
-s32 FieldPlayer::RequestMemberAsk(u32 memberIndex, s32 enabled) {
+BOOL FieldPlayer::RequestMemberAsk(u32 memberIndex, s32 enabled) {
     if (enabled != 0) {
         Player *character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
         if (character != 0 && character->GetCharacterKind() == 4) {
@@ -8208,14 +8208,14 @@ s32 FieldPlayer::RequestMemberAsk(u32 memberIndex, s32 enabled) {
                 GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->mRideKind == 0) {
                 mMemberAskRequested = 1;
                 mAskedMemberIndex = memberIndex;
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::StartSoloAction(u32 memberIndex) {
+BOOL FieldPlayer::StartSoloAction(u32 memberIndex) {
     Player *character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], memberIndex);
     if (character != 0 && character->GetCharacterKind() == 4) {
         s32 canAct;
@@ -8241,10 +8241,10 @@ s32 FieldPlayer::StartSoloAction(u32 memberIndex) {
         }
         if (canAct != 0 && mState == 1 && IsHelpRunning() == 0) {
             SetCharacterHandle(&mUnk_5f8B, character);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline Map *FindLoadedMap(MapMgr *mapMgr, s32 mapId) {
@@ -8274,7 +8274,7 @@ static inline void StoreMapChange(FieldPlayer *fieldPlayer, s32 mapId, const cha
     fieldPlayer->mFadesOnExit = 1;
 }
 
-s32 FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
+BOOL FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
     if (mNextMapId == 0) {
         u8 waitsScript;
         u32 scriptId;
@@ -8288,7 +8288,7 @@ s32 FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
                 }
             }
             if (waitsScript == 0) {
-                return 0;
+                return FALSE;
             }
         }
         Map *map = FindLoadedMap(gMapMgr, mapId);
@@ -8299,10 +8299,10 @@ s32 FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
                            record->mFgmSequenceId);
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 exitKind) {
+BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 exitKind) {
     if (mNextMapId == 0) {
         u8 waitsScript;
         u32 scriptId;
@@ -8318,7 +8318,7 @@ s32 FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 e
                 }
             }
             if (waitsScript == 0) {
-                return 0;
+                return FALSE;
             }
         }
         mNextMapId = mapId;
@@ -8334,10 +8334,10 @@ s32 FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 e
         mExitPosZ = 0;
         mFadesOnExit = 1;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, bool fades, u8 setsFlag) {
+BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, bool fades, u8 setsFlag) {
     if (mNextMapId == 0) {
         if (mapId == 0) {
             if (character->GetSpeciesId() == 16) {
@@ -8362,7 +8362,7 @@ s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, bo
                 }
             }
             if (waitsScript == 0) {
-                return 0;
+                return FALSE;
             }
         }
         if (setsFlag != 0) {
@@ -8380,10 +8380,10 @@ s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, bo
         mUnk_7f = fades;
         mFadesOnExit = fades;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 FieldPlayer::RequestIndexedMapChange(s32 mapIndex, s32 recordIndex, bool usesRecord) {
+BOOL FieldPlayer::RequestIndexedMapChange(s32 mapIndex, s32 recordIndex, bool usesRecord) {
     if (mNextMapId == 0) {
         mUnk_9cB = mapIndex;
         mNextRecordIndex = recordIndex;
@@ -8391,12 +8391,12 @@ s32 FieldPlayer::RequestIndexedMapChange(s32 mapIndex, s32 recordIndex, bool use
         mRunsEntryScript = 1;
         mArrivalKind = 0;
         mFadesOnExit = 0;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::RequestMapChangeWithArrival(s32 mapId, const char *recordName, s32 arrivalKind) {
+BOOL FieldPlayer::RequestMapChangeWithArrival(s32 mapId, const char *recordName, s32 arrivalKind) {
     if (mNextMapId == 0) {
         mNextMapId = mapId;
         func_020d59ac(mNextRecordName, recordName);
@@ -8410,12 +8410,12 @@ s32 FieldPlayer::RequestMapChangeWithArrival(s32 mapId, const char *recordName, 
         mExitPosY = 0;
         mExitPosZ = 0;
         mFadesOnExit = 1;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::RequestIndexedMapChangeNoScript(s32 mapIndex, s32 recordIndex) {
+BOOL FieldPlayer::RequestIndexedMapChangeNoScript(s32 mapIndex, s32 recordIndex) {
     if (mNextMapId == 0) {
         mUnk_9cB = mapIndex;
         mNextRecordIndex = recordIndex;
@@ -8423,21 +8423,21 @@ s32 FieldPlayer::RequestIndexedMapChangeNoScript(s32 mapIndex, s32 recordIndex) 
         mRunsEntryScript = 0;
         mArrivalKind = 0;
         mFadesOnExit = 0;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::RequestCompe(s32 scriptId) {
+BOOL FieldPlayer::RequestCompe(s32 scriptId) {
     if (mNextMapId == 0) {
         mCompeStartRequested = 1;
         mCompeScriptId = scriptId;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::CancelCompe() {
+BOOL FieldPlayer::CancelCompe() {
     func_02070788(mModeField->mMenuMgr);
     mCompeResult.mCompeCancelled = 1;
     mCompeStartRequested = 0;
@@ -8445,7 +8445,7 @@ s32 FieldPlayer::CancelCompe() {
     GameData *gameData = gGameData;
     PlayerRecord *record = &gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]];
     SetHp(record, record->mHpMax);
-    return 1;
+    return TRUE;
 }
 
 BOOL FieldPlayer::IsCompeRunning() {
@@ -8459,74 +8459,74 @@ BOOL FieldPlayer::IsCompeRunning() {
     return FALSE;
 }
 
-s32 FieldPlayer::StartTalk(s32 messageId, Character *character) {
+BOOL FieldPlayer::StartTalk(s32 messageId, Character *character) {
     if (mTalkMessageId == 0) {
         mTalkMessageId = messageId;
         SetCharacterHandle(&mUnk_b0B, character);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::AddMessagePair(Pokemon *firstCharacter, Pokemon *secondCharacter) {
+BOOL FieldPlayer::AddMessagePair(Pokemon *firstCharacter, Pokemon *secondCharacter) {
     mMessagePairs[mMessagePairCount].mFirstNameId = firstCharacter->GetSpeciesNo();
     mMessagePairs[mMessagePairCount].mSecondNameId = secondCharacter->GetSpeciesNo();
     mMessagePairCount++;
-    return 1;
+    return TRUE;
 }
 
-s32 FieldPlayer::SetHelpMessage(s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
+BOOL FieldPlayer::SetHelpMessage(s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
                                 Pokemon *thirdCharacter) {
     mHelpMessageId = messageId;
     mHelpMessageArg3 = firstCharacter != 0 ? firstCharacter->GetSpeciesNo() : 0;
     mHelpMessageArg4 = secondCharacter != 0 ? secondCharacter->GetSpeciesNo() : 0;
     mHelpMessageArg2 = thirdCharacter != 0 ? thirdCharacter->GetSpeciesNo() : 0;
-    return 1;
+    return TRUE;
 }
 
-s32 FieldPlayer::SetHelpDoneScript(s32 scriptId) {
+BOOL FieldPlayer::SetHelpDoneScript(s32 scriptId) {
     mHelpDoneScriptId = scriptId;
-    return 1;
+    return TRUE;
 }
 
-s32 FieldPlayer::RequestMenuOpen(s32 open) {
+BOOL FieldPlayer::RequestMenuOpen(s32 open) {
     if (open != 0) {
         if (HasQueuedScript() != 0) {
-            return 0;
+            return FALSE;
         }
         if (mMenuBlocked != 0) {
-            return 0;
+            return FALSE;
         }
         if (mModeField->mFreezeFlags != 0) {
-            return 0;
+            return FALSE;
         }
         if (mState == 1) {
             mMenuOpenRequested = 1;
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
     mMenuOpenRequested = 0;
-    return 1;
+    return TRUE;
 }
 
 void FieldPlayer::SetMenuBlocked(bool blocked) {
     mMenuBlocked = blocked;
 }
 
-s32 FieldPlayer::StopMenuTint() {
+BOOL FieldPlayer::StopMenuTint() {
     if (mMenuOpenRequested != 0) {
         StartMapExtraTint(mUnk_1cC, 0x7fff, 10);
         MapSnatch *map = mUnk_1cC;
         map->mFgmFadeState = 1;
         map->mFgmFadeTimer = 10;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 FieldPlayer::RequestReload() {
+BOOL FieldPlayer::RequestReload() {
     mReloadRequested = 1;
-    return 1;
+    return TRUE;
 }
 
 void FieldPlayer::RequestTelop(s32 telopCode) {
@@ -8551,7 +8551,7 @@ void FieldPlayer::RequestMissionClearTelop(s32 requested) {
 
 void FieldPlayer::NopMissionClearTelop() {}
 
-s32 FieldPlayer::SetEnabledFlag1(s32 enabled) {
+BOOL FieldPlayer::SetEnabledFlag1(s32 enabled) {
     if (enabled != 0) {
         mDisabledFlags &= ~1;
     } else {
@@ -8560,7 +8560,7 @@ s32 FieldPlayer::SetEnabledFlag1(s32 enabled) {
     return mDisabledFlags == 0;
 }
 
-s32 FieldPlayer::SetEnabledFlag32(s32 enabled) {
+BOOL FieldPlayer::SetEnabledFlag32(s32 enabled) {
     if (enabled != 0) {
         mDisabledFlags &= ~32;
     } else {
@@ -8569,7 +8569,7 @@ s32 FieldPlayer::SetEnabledFlag32(s32 enabled) {
     return mDisabledFlags == 0;
 }
 
-s32 FieldPlayer::SetEnabledFlag2(s32 enabled) {
+BOOL FieldPlayer::SetEnabledFlag2(s32 enabled) {
     if (enabled != 0) {
         mDisabledFlags &= ~2;
     } else {
@@ -8578,7 +8578,7 @@ s32 FieldPlayer::SetEnabledFlag2(s32 enabled) {
     return mDisabledFlags == 0;
 }
 
-s32 FieldPlayer::SetEnabledFlag4(s32 enabled) {
+BOOL FieldPlayer::SetEnabledFlag4(s32 enabled) {
     if (enabled != 0) {
         mDisabledFlags &= ~4;
     } else {
@@ -8587,7 +8587,7 @@ s32 FieldPlayer::SetEnabledFlag4(s32 enabled) {
     return mDisabledFlags == 0;
 }
 
-s32 FieldPlayer::SetEnabledFlag8(s32 enabled) {
+BOOL FieldPlayer::SetEnabledFlag8(s32 enabled) {
     if (enabled != 0) {
         mDisabledFlags &= ~8;
     } else {
@@ -8596,7 +8596,7 @@ s32 FieldPlayer::SetEnabledFlag8(s32 enabled) {
     return mDisabledFlags == 0;
 }
 
-s32 FieldPlayer::SetEnabledFlag16(s32 enabled) {
+BOOL FieldPlayer::SetEnabledFlag16(s32 enabled) {
     if (enabled != 0) {
         mDisabledFlags &= ~16;
     } else {
@@ -8625,7 +8625,7 @@ static inline void SetPartySecondPosition(Party *party, const Vec3 &pos) {
     party->mCameraGoal.z = pos.z;
 }
 
-s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatch) {
+BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatch) {
     if (mCarriedPokemonId != 0) {
         Player *leader = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], 0);
         if (leader == 0) {
@@ -8680,9 +8680,9 @@ s32 FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatc
         leader->SetPosition(&startPos);
         RecallFollowers(&gGameData->mParties[mPlayerIndex], 0);
         mFollowersRecalled = 1;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 // Reads the kind of each Pokemon outside the party and does nothing with it.
@@ -8718,7 +8718,7 @@ static inline ScreenPoint GetScreenPointOfPos(Vec3 *pos, MapSnatch *mapSnatch) {
 }
 
 // Runs the field action of the member used alone; returns 0 once it is over.
-s32 FieldPlayer::UpdateSoloAction() {
+BOOL FieldPlayer::UpdateSoloAction() {
     s32 actionCode = func_020077b8(&mUnk_5f8B);
     func_02007794(&mUnk_5f8B);
     if (actionCode == 17) {
@@ -8729,7 +8729,7 @@ s32 FieldPlayer::UpdateSoloAction() {
         } else if (mStep == 90) {
             SetMapDim(mUnk_1cC, 1, 0);
         } else if (mStep > 120) {
-            return 0;
+            return FALSE;
         }
         mStep++;
     } else if (actionCode == 18) {
@@ -8740,13 +8740,13 @@ s32 FieldPlayer::UpdateSoloAction() {
         } else if (mStep == 120) {
             StopLineScrollWaves(gLineScrollMgr, 255);
         } else if (mStep > 120) {
-            return 0;
+            return FALSE;
         }
         mStep++;
     } else if (actionCode == 48) {
-        return 0;
+        return FALSE;
     } else if (actionCode == 29) {
-        return 0;
+        return FALSE;
     } else if (actionCode == 23) {
         MapWeatherSet *weather = &mUnk_1cC->mWeather;
         if (mStep == 0) {
@@ -8771,7 +8771,7 @@ s32 FieldPlayer::UpdateSoloAction() {
             mStep = 2;
         } else if (mStep == 2) {
             if (weather->mWCircle.mRunning == 0) {
-                return 0;
+                return FALSE;
             }
         }
     } else if (actionCode == 30) {
@@ -8786,7 +8786,7 @@ s32 FieldPlayer::UpdateSoloAction() {
             SetHp(record, maxHp);
             func_02070884(mModeField->mMenuMgr, maxHp);
         } else if (mStep > 120) {
-            return 0;
+            return FALSE;
         }
         mStep++;
     } else if (actionCode == 7) {
@@ -8797,7 +8797,7 @@ s32 FieldPlayer::UpdateSoloAction() {
         } else {
             GameData *gameData = gGameData;
             SetHp(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]], data_020f4724->mUnk_204);
-            return 0;
+            return FALSE;
         }
     } else if (actionCode == 49) {
         s32 value = func_020077a8(&mUnk_5f8B);
@@ -8807,9 +8807,9 @@ s32 FieldPlayer::UpdateSoloAction() {
         if (mUnk_1cC->mSpecial != 0) {
             mUnk_1cC->mSpecial->SpeedUpScroll(value);
         }
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 // Sends a character toward another, stopping short of it or at a wall.
@@ -8912,7 +8912,7 @@ void StartFieldYakumonoAbility(Yakumono *yakumono, Character *character) {
     StartYakumonoAbility(yakumono, character);
 }
 
-s32 IsFieldYakumonoAbilityDone(Yakumono *yakumono) {
+BOOL IsFieldYakumonoAbilityDone(Yakumono *yakumono) {
     return IsYakumonoAbilityDone(yakumono);
 }
 
@@ -9746,7 +9746,7 @@ s32 FieldPlayer::RequestRemoveMember(u32 memberIndex) {
     return 0;
 }
 
-s32 FieldPlayer::TryRemoveMember(u32 memberIndex, s32 c) {
+BOOL FieldPlayer::TryRemoveMember(u32 memberIndex, s32 c) {
     Party *party = &gGameData->mParties[mPlayerIndex];
     if (memberIndex < party->mMemberCount) {
         PartyMember *members = party->mMembers;
@@ -9767,11 +9767,11 @@ s32 FieldPlayer::TryRemoveMember(u32 memberIndex, s32 c) {
                     character->func_0200232c();
                 }
                 AddStat(gPlayStats, 0x11000011, 1);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void FieldPlayer::AddLeavingMember(u32 memberIndex) {
@@ -9844,7 +9844,7 @@ static inline Party *GetRemovalPlayerParty(s32 playerIndex) {
     return &gGameData->mParties[playerIndex];
 }
 
-s32 FieldPlayer::PickRandomMember(s32 *removedIndex, s32 c) {
+BOOL FieldPlayer::PickRandomMember(s32 *removedIndex, s32 c) {
     s32 candidateCount = 0;
     s32 i;
     s32 candidates[24];
@@ -9885,17 +9885,17 @@ s32 FieldPlayer::PickRandomMember(s32 *removedIndex, s32 c) {
             s32 memberIndex = candidates[k];
             if (TryRemoveMember(memberIndex, c) != 0) {
                 *removedIndex = memberIndex;
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::SetMenuItem19Enabled(s32 enabled) {
+BOOL FieldPlayer::SetMenuItem19Enabled(s32 enabled) {
     MenuBase *x;
     if (mPlayerIndex != gGameData->mLocalPlayerIndex) {
-        return 0;
+        return FALSE;
     }
     if (enabled != 0) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mNoPartners == 0) || mTrialRequested != 0) {
@@ -9903,22 +9903,22 @@ s32 FieldPlayer::SetMenuItem19Enabled(s32 enabled) {
             if (x != 0) {
                 x->SetMenuIconKindParked(19, 0);
             }
-            return 1;
+            return TRUE;
         }
     } else {
         x = mModeField->mMenuMgr->mUnk_09c;
         if (x != 0) {
             x->SetMenuIconKindParked(19, 1);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::SetMenuItem18Enabled(s32 enabled) {
+BOOL FieldPlayer::SetMenuItem18Enabled(s32 enabled) {
     MenuBase *x;
     if (mPlayerIndex != gGameData->mLocalPlayerIndex) {
-        return 0;
+        return FALSE;
     }
     if (enabled != 0) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mIcon18Forbidden == 0) || mTrialRequested != 0) {
@@ -9926,16 +9926,16 @@ s32 FieldPlayer::SetMenuItem18Enabled(s32 enabled) {
             if (x != 0) {
                 x->SetMenuIconKindParked(18, 0);
             }
-            return 1;
+            return TRUE;
         }
     } else {
         x = mModeField->mMenuMgr->mUnk_09c;
         if (x != 0) {
             x->SetMenuIconKindParked(18, 1);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void FieldPlayer::SetOtherCharactersHidden(s32 set, Character *keptObject, Character *keptCharacter, s32 unused,
@@ -10042,7 +10042,7 @@ Character *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
     return nearest;
 }
 
-s32 FieldPlayer::TryStartMemberAction() {
+BOOL FieldPlayer::TryStartMemberAction() {
     s32 i;
     s32 memberCount;
     s32 actionKind;
@@ -10050,19 +10050,19 @@ s32 FieldPlayer::TryStartMemberAction() {
     Player *memberCharacter;
     Character *object;
     if (IsAutoMode() == 0) {
-        return 0;
+        return FALSE;
     }
     if (mModeField->IsPlayerMenuOpen(mPlayerIndex) != 0) {
-        return 0;
+        return FALSE;
     }
     if (IsHelpIdle() == 0) {
-        return 0;
+        return FALSE;
     }
     if (IsPriorityAllowed(*mModeField, gGameData->mPlayerInputIndices[mPlayerIndex], 5) == 0) {
-        return 0;
+        return FALSE;
     }
     if (IsHelpRunning() != 0 || mState != 1) {
-        return 0;
+        return FALSE;
     }
     memberCount = gGameData->mParties[mPlayerIndex].mMemberCount;
     for (i = 0; i < memberCount; i++) {
@@ -10093,25 +10093,25 @@ s32 FieldPlayer::TryStartMemberAction() {
                 }
                 if (canAct != 0) {
                     StartSoloAction(i);
-                    return 1;
+                    return TRUE;
                 }
                 object = FindActionObject(actionKind, actionParam);
                 if (object != 0) {
                     SetCharacterHandle(&mActionObject, object);
                     SetCharacterHandle(&mSelectedMember, memberCharacter);
                     AddHelper(memberCharacter);
-                    return 1;
+                    return TRUE;
                 }
                 RequestRemoveMember(i);
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 // Runs the delayed script, or the idle script once the player stands still.
-s32 FieldPlayer::UpdateDelayedScripts() {
+BOOL FieldPlayer::UpdateDelayedScripts() {
     Player *playerCharacter;
     s32 scriptId = mDelayedScriptId;
     if (scriptId > 0) {
@@ -10120,7 +10120,7 @@ s32 FieldPlayer::UpdateDelayedScripts() {
         } else {
             gModeMgr->vfunc_112(mPlayerIndex, scriptId, 0, 0);
             mDelayedScriptId = 0;
-            return 1;
+            return TRUE;
         }
     }
     if (mIdleScriptId > 0) {
@@ -10133,7 +10133,7 @@ s32 FieldPlayer::UpdateDelayedScripts() {
                     } else {
                         gModeMgr->vfunc_112(mPlayerIndex, mIdleScriptId, 0, 0);
                         mIdleScriptId = 0;
-                        return 1;
+                        return TRUE;
                     }
                 } else if (mCancelsIdleScript != 0) {
                     mIdleScriptId = 0;
@@ -10143,22 +10143,22 @@ s32 FieldPlayer::UpdateDelayedScripts() {
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 FieldPlayer::UpdateSelectionTimer() {
+BOOL FieldPlayer::UpdateSelectionTimer() {
     if (IsIdle() != 0 && mSelectionTimer != 0) {
         if (IsPriorityAllowed(*mModeField, gGameData->mPlayerInputIndices[mPlayerIndex], 5) != 0) {
             if (IsHelpRunning() == 0) {
                 mSelectionTimer -= 1;
                 if (mSelectionTimer == 0) {
                     ClearSelectionsIfIdle(0);
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void FieldPlayer::RequestTrial(TrialParams *params) {
@@ -10166,11 +10166,11 @@ void FieldPlayer::RequestTrial(TrialParams *params) {
     mTrialRequested = 1;
 }
 
-s32 FieldPlayer::RequestSave(s32 saveKind, s32 saveArgument) {
+BOOL FieldPlayer::RequestSave(s32 saveKind, s32 saveArgument) {
     mSaveKind = saveKind;
     mUnk_648 = saveArgument;
     mState = 82;
-    return 1;
+    return TRUE;
 }
 
 BOOL FieldPlayer::IsSaveDone() {
@@ -10210,12 +10210,12 @@ void FieldPlayer::AddCompeScore(s32 geneId) {
     mCompeResult.mCompeCaptureCount += 1;
 }
 
-s32 FieldPlayer::UpdateCompeTimer() {
+BOOL FieldPlayer::UpdateCompeTimer() {
     if ((mModeField->mFreezeFlags & 4) > 0) {
-        return 0;
+        return FALSE;
     }
     if (mEncountWipe != 0) {
-        return 0;
+        return FALSE;
     }
     if (mMap != 0 && mMap->mIsCompe != 0) {
         switch (mState) {
@@ -10235,12 +10235,12 @@ s32 FieldPlayer::UpdateCompeTimer() {
                 } else {
                     mCompeTimer = 0;
                 }
-                return 1;
+                return TRUE;
             default:
-                return 0;
+                return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 u8 FieldPlayer::IsKeepingBestResults() {
@@ -10286,8 +10286,8 @@ s32 FieldPlayer::GetPlayerTrialTime() {
     return 0;
 }
 
-static inline s32 IsFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void FieldPlayer::NopFieldPlayer(s32 unused) {}
@@ -11092,7 +11092,7 @@ void ModeField::RequestMissionClearTelop(s32 playerIndex, s32 b) {
     mPlayers[playerIndex]->RequestMissionClearTelop(b);
 }
 
-s32 ModeField::IsTelopDone(s32 playerIndex) {
+BOOL ModeField::IsTelopDone(s32 playerIndex) {
     return mPlayers[playerIndex]->IsTelopDone();
 }
 
@@ -11104,7 +11104,7 @@ Unk020346f0J *ModeField::GetCompeResult(s32 playerIndex) {
     return &mPlayers[playerIndex]->mCompeResult;
 }
 
-u8 ModeField::IsTrialRequested(s32 playerIndex) {
+BOOL ModeField::IsTrialRequested(s32 playerIndex) {
     return mPlayers[playerIndex]->mTrialRequested;
 }
 
@@ -11112,11 +11112,11 @@ Unk020346f0F *ModeField::GetTrialResult(s32 playerIndex) {
     return &mPlayers[playerIndex]->mTrialResult;
 }
 
-s32 ModeField::IsDraggingOrHelping() {
+BOOL ModeField::IsDraggingOrHelping() {
     return mPlayers[0]->IsDraggingOrHelping();
 }
 
-u8 ModeField::IsCaptureRequested(s32 playerIndex) {
+BOOL ModeField::IsCaptureRequested(s32 playerIndex) {
     return mPlayers[playerIndex]->mCaptureRequested;
 }
 
@@ -11128,15 +11128,15 @@ void ModeField::RequestExit() {
     mExitRequested = 1;
 }
 
-s32 ModeField::SetEnabledFlag4(s32 a) {
+BOOL ModeField::SetEnabledFlag4(s32 a) {
     return mPlayers[0]->SetEnabledFlag4(a);
 }
 
-s32 ModeField::SetEnabledFlag2(s32 a) {
+BOOL ModeField::SetEnabledFlag2(s32 a) {
     return mPlayers[0]->SetEnabledFlag2(a);
 }
 
-s32 ModeField::SetEnabledFlag1(s32 a) {
+BOOL ModeField::SetEnabledFlag1(s32 a) {
     return mPlayers[0]->SetEnabledFlag1(a);
 }
 
@@ -11148,7 +11148,7 @@ MapCamera *ModeField::GetCamera(s32 playerIndex) {
     return mPlayers[playerIndex]->mCamera;
 }
 
-s32 ModeField::IsIdle(s32 playerIndex) {
+BOOL ModeField::IsIdle(s32 playerIndex) {
     return mPlayers[playerIndex]->IsIdle();
 }
 

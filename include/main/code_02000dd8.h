@@ -25,10 +25,10 @@ public:
         mAllocFromLow = 1;
         mMarkBlocks = 0;
     }
-    virtual s32 HasFreedSpace() = 0;
-    virtual s32 HasBlockWithSpan(u32 span) = 0;
+    virtual BOOL HasFreedSpace() = 0;
+    virtual BOOL HasBlockWithSpan(u32 span) = 0;
     virtual s32 IsHeapEndBlock(u32 block) = 0;
-    virtual s32 IsAddressInUse(u32 address) = 0;
+    virtual BOOL IsAddressInUse(u32 address) = 0;
 
     /* 20 */ u8 mAlignment;
     /* 21 */ u8 mReuseFreed;
@@ -55,16 +55,16 @@ public:
         mStart = (s32) buffer;
         mSize = size;
     }
-    virtual s32 HasFreedSpace() {
+    virtual BOOL HasFreedSpace() {
         return HasFreedBlock(&mTwoEndHeap);
     }
-    virtual s32 HasBlockWithSpan(u32 span) {
+    virtual BOOL HasBlockWithSpan(u32 span) {
         return HasBlockOfSpan(&mTwoEndHeap, span);
     }
     virtual s32 IsHeapEndBlock(u32 block) {
         return IsEndBlock(&mTwoEndHeap, block);
     }
-    virtual s32 IsAddressInUse(u32 address) {
+    virtual BOOL IsAddressInUse(u32 address) {
         return IsInUsedBlock(&mTwoEndHeap, address);
     }
     virtual s32 GetStart() {

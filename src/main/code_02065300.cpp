@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-int RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId) {
+BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId) {
     HitArea *area = FindHitArea(list, areaId);
     if (area) {
         area->mFlags = 4;

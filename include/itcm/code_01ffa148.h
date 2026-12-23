@@ -16,9 +16,9 @@ void DrawPokemonShadow(Pokemon *pokemon);
 void QueueObjFrameChars(Obj *obj, s32 frameIndex);
 void DrawObjTileParts(Obj *obj);
 void DrawObjAttrParts(Obj *obj);
-s32 DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY, s32 otherEndX,
-                     s32 otherEndY);
-s32 ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY, s32 otherEndX,
-                          s32 otherEndY, s32 *outX, s32 *outY);
+BOOL DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY, s32 otherEndX,
+                      s32 otherEndY);
+BOOL ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY, s32 otherEndX,
+                           s32 otherEndY, s32 *outX, s32 *outY);
 void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon);
 }

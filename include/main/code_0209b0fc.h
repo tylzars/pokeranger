@@ -374,7 +374,7 @@ struct ScriptThread {
 void SetThreadScript(ScriptMgr *mgr, ScriptThread *thread, s32 scriptId);
 
 s32 GetScriptParam(ScriptMgr *mgr, s32 index);
-s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo);
+BOOL IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo);
 
 void StopScriptThread(ScriptMgr *mgr, ScriptThread *thread);
 ScriptThread *StartScriptThread(ScriptMgr *mgr, s32 scriptId, Character *owner, u32 runByMgr);

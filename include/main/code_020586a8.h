@@ -5,8 +5,8 @@
 
 MapCellAttr GetMaskedCellAttr(MapColl &probe, s32 column, s32 row);
 MapCellAttr MaskCellAttr(MapColl &probe, MapCellAttr attr);
-s32 IsProbeAreaFree(MapColl &probe, Vec3 *pos);
-s32 IsProbePointFree(MapColl &probe, Vec3 *pos);
+BOOL IsProbeAreaFree(MapColl &probe, Vec3 *pos);
+BOOL IsProbePointFree(MapColl &probe, Vec3 *pos);
 void NopMapCollProbe(MapColl &probe);
 BOOL SetProbeCurrentMap(MapColl &probe);
-s32 SetProbeMap(MapColl &probe, Map *map);
+BOOL SetProbeMap(MapColl &probe, Map *map);

@@ -13,7 +13,7 @@
 
 void SetupEffectWave(EffectControl *effect);
 
-s32 IsEffectInViewOrCull(EffectControl *effect);
+BOOL IsEffectInViewOrCull(EffectControl *effect);
 void AdvanceEffectAnimAndEnd(EffectControl *effect);
 void ShiftEffectHitArea(EffectControl *effect);
 void FinishEffect(EffectControl *effect);

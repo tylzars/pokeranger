@@ -30,6 +30,6 @@ MapSpawnSlot *InitPlayerSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Play
 MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map,
                                   s32 slotId);
 void InitEmptySpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 slotId);
-s32 CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z);
+BOOL CheckSpawnSlotPosition(MapSpawnSlot *slot, Map *map, s32 x, s32 z);
 s32 GetAngleFromDegrees(s32 degrees);
 s32 GetDirectionAngle(s32 direction);

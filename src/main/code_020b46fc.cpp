@@ -123,7 +123,7 @@ FileSystem::FileSystem(u32 b, ...) {
     }
 }
 
-u32 LoadFileSystemTable(FileSystem *table) {
+BOOL LoadFileSystemTable(FileSystem *table) {
     u32 size;
     size = FS_TryLoadTable(0, 0);
     table->mBuffer = FileSystemAllocFromIndexedHeap((size / 4) << 2, 0);

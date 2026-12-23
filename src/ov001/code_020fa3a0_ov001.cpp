@@ -35,7 +35,7 @@
 #include "main/code_020a5584.h"
 
 // Third page: held for 270 frames, faded to white and finished after 300.
-inline s32 State2::Update() {
+inline BOOL State2::Update() {
     mShownFrames++;
     if (mShownFrames == 270) {
         StartMainScreenFadeToWhite(gModeMgr, 30);
@@ -45,7 +45,7 @@ inline s32 State2::Update() {
 }
 
 // Second page: fades out on a press or after 3600 frames, not before 90.
-inline s32 State1::Update() {
+inline BOOL State1::Update() {
     if (mFadeOutFrames == 0) {
         mShownFrames++;
         if (mShownFrames > 120 && ((mShownFrames / 30) & 1)) {
@@ -60,15 +60,15 @@ inline s32 State1::Update() {
     } else {
         mFadeOutFrames++;
         if (mFadeOutFrames > 30) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 // First page: a window blinks until a press, then the sub screen fades out.
-inline s32 State0::Update() {
+inline BOOL State0::Update() {
     if (mFadeOutFrames == 0) {
         mShownFrames++;
         if ((mShownFrames / 30) & 1) {
@@ -83,11 +83,11 @@ inline s32 State0::Update() {
     } else {
         mFadeOutFrames++;
         if (mFadeOutFrames > 30) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 inline State0::State0() : mShownFrames(0), mFadeOutFrames(0) {

@@ -73,24 +73,24 @@ s32 Player::StopAndEnterState11() {
     return 1;
 }
 
-s32 ModeBase::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
-    return 0;
+BOOL ModeBase::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
+    return FALSE;
 }
 
-s32 ModeMgr::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
+BOOL ModeMgr::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
     if (mCurrentMode == NULL) {
-        return 0;
+        return FALSE;
     }
     return mCurrentMode->RequestMapChangeWithArrival(playerIndex, mapId, recordName, arrivalKind);
 }
 
-s32 ModeBase::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordIndex, bool usesRecord) {
-    return 0;
+BOOL ModeBase::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordIndex, bool usesRecord) {
+    return FALSE;
 }
 
-s32 ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordIndex, bool usesRecord) {
+BOOL ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordIndex, bool usesRecord) {
     if (mCurrentMode == NULL) {
-        return 0;
+        return FALSE;
     }
     return mCurrentMode->RequestIndexedMapChange(playerIndex, mapIndex, recordIndex, usesRecord);
 }

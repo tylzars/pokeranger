@@ -25,7 +25,7 @@ public:
     ~ObjPlttVramMainMgr() {
         gObjPlttVramMainMgr = NULL;
     }
-    virtual s32 HasExtPaletteBank() {
+    virtual BOOL HasExtPaletteBank() {
         return GetObjExtPlttBank() != 0;
     }
 };
@@ -38,7 +38,7 @@ public:
     ~ObjPlttVramSubMgr() {
         gObjPlttVramSubMgr = NULL;
     }
-    virtual s32 HasExtPaletteBank() {
+    virtual BOOL HasExtPaletteBank() {
         return GetSubObjExtPlttBank() != 0;
     }
 };

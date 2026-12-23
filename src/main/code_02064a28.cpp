@@ -95,7 +95,7 @@ void CollideWithFollowing(CollCommon *object) {
     }
 }
 
-s32 PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosition) {
+BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosition) {
     s32 pushX[2];
     s32 pushZ[2];
     s32 i;

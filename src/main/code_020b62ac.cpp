@@ -99,7 +99,7 @@ u32 GetVramPaletteOffset(TextureVram *handle) {
 
 #pragma thumb off
 
-u32 AllocTextureVram(TextureVram *handle, u32 textureSize, u32 paletteSize) {
+BOOL AllocTextureVram(TextureVram *handle, u32 textureSize, u32 paletteSize) {
     VramRef *ref;
     if ((handle->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
         if (paletteSize > 0x80) {

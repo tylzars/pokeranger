@@ -68,7 +68,7 @@ void BillboardRef::func_020291e0(s32 animIndex) {
     }
 }
 
-s32 BillboardRef::func_020291c0() {
+BOOL BillboardRef::func_020291c0() {
     if (mBillboard != NULL) {
         return IsAnimEnding(&mBillboard->mAnim, mBillboard->mData);
     }

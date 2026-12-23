@@ -19,7 +19,7 @@ static inline BOOL HasSeqPlayer(NNSSndSeqPlayer **handle) {
     return FALSE;
 }
 
-s32 StartSoundSeqArc(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...) {
+BOOL StartSoundSeqArc(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...) {
     s32 isLoaded;
     SetCurrentSoundArchive(&sound->mUnk_00);
     if (HasSeqPlayer(handle) != 0) {
@@ -37,7 +37,7 @@ void StopSoundHandle(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 fadeFrame
     NNS_SndPlayerStopSeq(handle, fadeFrames);
 }
 
-s32 IsSoundHandlePlaying(Unk020f500c *sound, NNSSndSeqPlayer **handle) {
+BOOL IsSoundHandlePlaying(Unk020f500c *sound, NNSSndSeqPlayer **handle) {
     return HasSeqPlayer(handle) != 0;
 }
 

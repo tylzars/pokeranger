@@ -40,7 +40,7 @@ typedef struct CardBackup {
 
 void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size, void (*callback)(void *, ...),
                           void *callbackArg, ...);
-s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...);
+BOOL WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...);
 u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...);
 void IdentifyCardBackup(CardBackup *backup, u32 type);
 void SetupCardBackup(CardBackup *backup);
@@ -55,7 +55,7 @@ SaveFileEntry *GetSaveFileEntries(SaveStore *store, ...);
 SaveDirectory *GetSaveDirectory(SaveStore *store);
 u32 ComputeSaveDirectoryCrc(SaveStore *store, SaveDirectory *directory, ...);
 u32 RoundUpToSector(void *store, u32 size, ...);
-s32 IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...);
+BOOL IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...);
 SaveFileEntry *FindSaveFileEntry(SaveStore *store, const char *name, ...);
 s32 EraseSaveFileEntry(SaveStore *store, SaveFileEntry *entry, ...);
 s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data, u32 copies, u16 flags, u8 async,
@@ -104,7 +104,7 @@ struct SaveStore {
 
 void OnSavePrimaryWritten(SaveWriteJob *jobArg);
 void OnSaveMirrorWritten(SaveWriteJob *jobArg, ...);
-s32 WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...);
+BOOL WriteSaveDirectoryIfAsked(SaveWriteJob *jobArg, ...);
 s32 WriteSaveCopyData(SaveStore *store, SaveFileEntry *entry, void *data, u32 copy, u32 key, ...);
 s32 WriteSaveCopyHeader(SaveStore *store, u32 offset, u32 crc, u32 saveCount, u32 sequence, u32 *outKey, u16 hasData,
                         SaveCopyHeader *outHeader, ...);

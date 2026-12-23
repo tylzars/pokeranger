@@ -32,6 +32,6 @@ void UnloadMissionFile(MissionData *missionData);
 void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save);
 void ClearMissionVariables(MissionData *missionData);
 Vec3 FindStartPosition(Map *map);
-s32 CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position);
-s32 CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire);
+BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position);
+BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire);
 BOOL AreTriggerConditionsMet(void *missionState, AreaTrigger *trigger);

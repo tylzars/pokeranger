@@ -431,18 +431,18 @@ void CommuCharCtrl::CommuChar::func_ov013_02106b00(s32 a) {
     }
 }
 
-s32 CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
+BOOL CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
     if (mUnk_2ea == 1) {
         if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
             Vec3 v = *vfunc_08();
             v.x = (v.x >> 5) + 128;
             v.y = 96 - (v.y >> 5);
             if (a >= v.x - 16 && a <= v.x + 16 && b >= v.y - 48 && b <= v.y) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 UnkStruct_02106a30::UnkStruct_02106a30() {
@@ -730,7 +730,7 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
     }
 }
 
-s32 UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
+BOOL UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
     s32 i;
     s32 j;
     s32 k;
@@ -739,24 +739,24 @@ s32 UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s
     s32 r;
     u32 s;
     if (c == g || d == h) {
-        return 1;
+        return TRUE;
     }
     if (a >= c) {
         if (a < e && a < g || c > e && c > g) {
-            return 0;
+            return FALSE;
         }
     } else {
         if (c < e && c < g || a > e && a > g) {
-            return 0;
+            return FALSE;
         }
     }
     if (b >= d) {
         if (b < f && b < h || d > f && d > h) {
-            return 0;
+            return FALSE;
         }
     } else {
         if (d < f && d < h || b > f && b > h) {
-            return 0;
+            return FALSE;
         }
     }
     i = b - d;
@@ -774,7 +774,7 @@ s32 UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s
     i *= a - e;
     r = j + i;
     if (r * m != 0) {
-        return 1;
+        return TRUE;
     }
     {
         s32 n = f - h;
@@ -788,9 +788,9 @@ s32 UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s
         }
         s = o * (b - f) + n * (e - a);
         if (s * q != 0) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
 }
 
@@ -1545,7 +1545,7 @@ static inline EffectMgr *ConstructCommuEffects(void *memory) {
     return new (memory) EffectMgr(0x2e, 14, 0x19000, 0);
 }
 
-s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
+BOOL UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
     InputMgr *s;
     s32 x;
     s32 y;
@@ -1569,7 +1569,7 @@ s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
     }
     func_ov013_02104890(mUnk_1c, 15, 136 - c, 81);
     if (mUnk_2a == 0) {
-        return 0;
+        return FALSE;
     }
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         s = gInputMgr;
@@ -1599,7 +1599,7 @@ s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
                         mUnk_2b = 1;
                     }
                     mUnk_00.Play(34);
-                    return 1;
+                    return TRUE;
                 } else if (y == 3) {
                     mUnk_10->func_ov013_02104918(9, 195, 158 - (y + 1) * 15, 0x400, 15);
                     mUnk_2b = 1;
@@ -1613,7 +1613,7 @@ s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
                         a[mUnk_29] = 0;
                     }
                     mUnk_00.Play(32);
-                    return 0;
+                    return FALSE;
                 }
             }
             {
@@ -1632,7 +1632,7 @@ s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void UnkStruct_021048b0::func_ov013_02104b64() {
@@ -3217,16 +3217,16 @@ s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
     return r;
 }
 
-s32 ModeCommu::func_ov013_020ff9e4(s32 a, s32 b) {
+BOOL ModeCommu::func_ov013_020ff9e4(s32 a, s32 b) {
     if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
         if (IsPointInTouchArea(mUnk_b600, a, b)) {
-            return 1;
+            return TRUE;
         }
     }
     if (GetPressedKeys(&gInputMgr->mInput) & 2) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeCommu::func_ov013_020ff940() {
@@ -5409,7 +5409,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
 }
 
 FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
-    s32 e = 0;
+    BOOL e = FALSE;
     vu16 z;
     vu16 y;
     if (mUnk_bc34 != 0) {
@@ -5719,7 +5719,7 @@ void ModeCommu::func_ov013_020fade4(s32 a, s32 b, s32 c, s32 d, s32 e) {
     }
 }
 
-s32 ModeCommu::func_ov013_020fac8c() {
+BOOL ModeCommu::func_ov013_020fac8c() {
     s32 r;
     if (func_0208e8bc(&mUnk_b540) && (mUnk_bd80 == -1)) {
         r = -1;
@@ -5746,16 +5746,16 @@ s32 ModeCommu::func_ov013_020fac8c() {
                 mUnk_008c.Play(33);
                 func_0208e938(&mUnk_b540, (u8) r, 6, 6, 2, 10, 5);
                 mUnk_bd80 = 0;
-                return 1;
+                return TRUE;
             case 15:
             case 36:
                 mUnk_008c.Play(32);
                 func_0208e938(&mUnk_b540, (u8) r, 6, 6, 2, 10, 5);
                 mUnk_bd80 = 1;
-                return 1;
+                return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeCommu::func_ov013_020fabac(s32 b, u16 **c) {
@@ -5983,17 +5983,17 @@ s32 ModeCommu::func_ov013_020fa5d0(s32 a, s32 b, s32 c) {
     return r;
 }
 
-s32 ModeCommu::func_ov013_020fa598(s32 a) {
+BOOL ModeCommu::func_ov013_020fa598(s32 a) {
     if ((a & 3) == 0) {
         if (a % 100 == 0) {
             if (a % 400 == 0) {
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeCommu::func_ov013_020fa55c(u8 *a) {

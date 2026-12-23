@@ -11,8 +11,8 @@
 
 #pragma thumb on
 
-static inline s32 func_020648bc_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL func_020648bc_inline(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 EffectFileCache *InitEffectFileCache(EffectFileCache *cache, EffectFileEntry *buffer, u32 size) {

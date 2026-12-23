@@ -6,7 +6,7 @@ void SetObjAttrBits(Obj *obj, s32 bits) {
     obj->mAttrBits = bits;
 }
 
-s32 IsObjParked(Obj *obj) {
+BOOL IsObjParked(Obj *obj) {
     if (obj->mFlags & OBJ_FLAG_PARKED) {
         return TRUE;
     }

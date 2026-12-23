@@ -25,28 +25,28 @@ ModeFade::ModeFade() {}
 
 ModeFade::~ModeFade() {}
 
-s32 IsMainScreenFadedOut(void *fade) {
+BOOL IsMainScreenFadedOut(void *fade) {
     if (gScreenFades[0].mState == SCREEN_FADE_OUT && gScreenFades[0].mLevel == 0x1000) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsSubScreenFadedOut(void *fade) {
+BOOL IsSubScreenFadedOut(void *fade) {
     if (gScreenFades[1].mState == SCREEN_FADE_OUT && gScreenFades[1].mLevel == 0x1000) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsMainScreenFadedIn(void *fade) {
+BOOL IsMainScreenFadedIn(void *fade) {
     if (gScreenFades[0].mState == SCREEN_FADE_IN && gScreenFades[0].mLevel == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsSubScreenFadedIn(void *fade) {
+BOOL IsSubScreenFadedIn(void *fade) {
     if (gScreenFades[1].mState == SCREEN_FADE_IN && gScreenFades[1].mLevel == 0) {
         return TRUE;
     }

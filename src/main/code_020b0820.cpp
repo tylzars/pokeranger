@@ -11,8 +11,8 @@
 
 #pragma thumb on
 
-static inline s32 IsItemTableFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsItemTableFileOpen(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 GetItemTableFileSize(CompressibleFile *f, s32 n) {

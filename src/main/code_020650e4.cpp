@@ -5,7 +5,7 @@
 
 #pragma thumb off
 
-s32 IsOverlappingFlat(CollisionShape *shape, CollisionShape *other) {
+BOOL IsOverlappingFlat(CollisionShape *shape, CollisionShape *other) {
     Vec3 delta;
     s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
     if (TryGetShapeOffset(shape, &delta, other, extentSum) == 0) {
@@ -15,7 +15,7 @@ s32 IsOverlappingFlat(CollisionShape *shape, CollisionShape *other) {
     return GetVecLengthSquared(&delta) < MUL_FIXED12_ROUNDED(extentSum, extentSum);
 }
 
-s32 IsOverlappingWithHeightSlack(CollisionShape *shape, CollisionShape *other, s32 heightSlack) {
+BOOL IsOverlappingWithHeightSlack(CollisionShape *shape, CollisionShape *other, s32 heightSlack) {
     Vec3 delta;
     s32 extentSum = shape->mScaledExtent + other->mScaledExtent;
     if (TryGetShapeOffset(shape, &delta, other, extentSum) == 0) {

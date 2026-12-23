@@ -20,13 +20,13 @@ public:
 class ModeWarning::State {
 public:
     virtual ~State() {}
-    virtual s32 Update() = 0;
+    virtual BOOL Update() = 0;
 };
 
 class State0 : public ModeWarning::State {
 public:
     State0();
-    virtual s32 Update();
+    virtual BOOL Update();
 
     /* 04 */ u32 mShownFrames;
     /* 08 */ u32 mFadeOutFrames;
@@ -35,7 +35,7 @@ public:
 class State1 : public ModeWarning::State {
 public:
     State1();
-    virtual s32 Update();
+    virtual BOOL Update();
 
     /* 04 */ u32 mShownFrames;
     /* 08 */ u32 mFadeOutFrames;
@@ -44,7 +44,7 @@ public:
 class State2 : public ModeWarning::State {
 public:
     State2();
-    virtual s32 Update();
+    virtual BOOL Update();
 
     /* 04 */ u32 mShownFrames;
 };

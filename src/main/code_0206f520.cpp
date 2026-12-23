@@ -18,8 +18,8 @@ static inline u32 GetEffectSeqFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline s32 IsEffectSeqFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsEffectSeqFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 EffectSequenceMgr::EffectSequenceMgr() {

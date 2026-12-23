@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-s32 IsObjAnimFinished(Obj *obj) {
+BOOL IsObjAnimFinished(Obj *obj) {
     return IsAnimEnding(&obj->mAnim, obj->mDesc);
 }

@@ -41,7 +41,7 @@ Vec3 GetPointPastFocus(Pokemon *a) {
 }
 
 // Find the capture line end in sight, keeping to one already seen
-int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance) {
+BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance) {
     s32 v3 = character->GetFarDistance();
     s32 d1;
     s32 d2;
@@ -92,7 +92,7 @@ int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s
                 *outHeading = g1;
                 *outDistance = d1;
                 character->mSightedLineEnd = m;
-                return 1;
+                return TRUE;
             }
             break;
         case 2:
@@ -103,7 +103,7 @@ int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s
                 *outHeading = g2;
                 *outDistance = d2;
                 character->mSightedLineEnd = m;
-                return 1;
+                return TRUE;
             }
             break;
         default:
@@ -123,7 +123,7 @@ int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s
                     *outDistance = d2;
                     character->mSightedLineEnd = 2;
                 }
-                return 1;
+                return TRUE;
             } else if (f1 != 0) {
                 outPosition->x = v1.x;
                 outPosition->y = v1.y;
@@ -131,7 +131,7 @@ int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s
                 *outHeading = g1;
                 *outDistance = d1;
                 character->mSightedLineEnd = 1;
-                return 1;
+                return TRUE;
             } else if (f2 != 0) {
                 outPosition->x = v2.x;
                 outPosition->y = v2.y;
@@ -139,11 +139,11 @@ int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s
                 *outHeading = g2;
                 *outDistance = d2;
                 character->mSightedLineEnd = 2;
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 Vec3 PickWanderPoint(Pokemon *character) {
@@ -317,15 +317,15 @@ Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
     return position;
 }
 
-int IsNearViewSide(Pokemon *character) {
+BOOL IsNearViewSide(Pokemon *character) {
     Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
     if (screenPos.mX < 0x40 || screenPos.mX > 0xc0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int HasRisenOutOfView(Pokemon *character) {
+BOOL HasRisenOutOfView(Pokemon *character) {
     s32 margin = character->mRecord->mSize << 9;
     if (character->GetNoInKind() == 0x52) {
         margin = 0xc0;
@@ -335,30 +335,30 @@ int HasRisenOutOfView(Pokemon *character) {
     Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
     if (screenPos.mY << 9 < -margin) {
         if (character->vfunc_08()->y > 0xc000) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-int IsHeadingOutOfView(Pokemon *character) {
+BOOL IsHeadingOutOfView(Pokemon *character) {
     Vec3 origin = GetMapOrigin(&character->mUnk_00);
     Vec3 position = *character->vfunc_08();
     if (position.x > origin.x + 0x5000 && position.x < origin.x + 0x1b000 && position.z > origin.z + 0x5000 &&
         position.z < origin.z + 0x13000) {
-        return 0;
+        return FALSE;
     }
     s32 turn = ComputeTurnStep(character->mHeading, WrapRadians(func_02040310_inline(character)), 0x3243);
     if (turn < 0) {
         turn = -turn;
     }
     if (turn < 0x10c1) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-int IsFullyInView(Pokemon *character) {
+BOOL IsFullyInView(Pokemon *character) {
     Vec3 origin = GetMapOrigin(&character->mUnk_00);
     Vec3 position = *character->vfunc_08();
     s32 radius = character->mRecord->mSize << 9;
@@ -367,22 +367,22 @@ int IsFullyInView(Pokemon *character) {
         if (position.x < origin.x - margin + 0x20000) {
             if (position.z - position.y > origin.z + margin) {
                 if (position.z - position.y < origin.z - margin + 0x18000) {
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-int IsFlyingOrGrounded(Pokemon *a) {
+BOOL IsFlyingOrGrounded(Pokemon *a) {
     if (a->mFlying != 0) {
-        return 1;
+        return TRUE;
     }
     if (a->vfunc_08()->y == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 u32 Map::GetTimeRemaining() {
@@ -401,46 +401,46 @@ static inline s32 func_02040310_inline(Pokemon *a) {
 }
 
 // The character's time or the map's time is running out, or it was told to leave
-int ShouldLeaveMap(Pokemon *a) {
+BOOL ShouldLeaveMap(Pokemon *a) {
     if (gModeMgr->vfunc_65(0) != 0) {
-        return 0;
+        return FALSE;
     }
     if (a->mUnk_00->GetTimeRemaining() < 60) {
-        return 1;
+        return TRUE;
     }
     if (a->mTimeLimitTimer == 0) {
         if (a->GetTimeLimitSeconds() != 0) {
-            return 1;
+            return TRUE;
         }
     }
     if (a->mLeaveRequested != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int IsNotInHiddenWait(Pokemon *a) {
+BOOL IsNotInHiddenWait(Pokemon *a) {
     switch (a->mState) {
         case 21:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void RequestStopFollowing(Pokemon *a) {
     a->mStopFollowingRequested = 1;
 }
 
-int IsSpecies231Or233Or235Captured(Pokemon *a) {
+BOOL IsSpecies231Or233Or235Captured(Pokemon *a) {
     int v = a->GetCharacterId();
     if (v == 0xe7 || v == 0xe9 || v == 0xeb) {
         if (a->mCaptureOrder != 0) {
             if (a->GetCapturePercent() >= 100) {
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *position, int heading) {

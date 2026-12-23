@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-int IsPointInCurrentView(Vec3 *point);
+BOOL IsPointInCurrentView(Vec3 *point);

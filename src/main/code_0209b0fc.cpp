@@ -41,7 +41,7 @@ void SetThreadScript(ScriptMgr *mgr, ScriptThread *thread, s32 scriptId) {
 
 #pragma thumb on
 
-s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo) {
+BOOL IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo) {
     ScriptThread *thread = mgr->mFirst;
     s32 i;
     for (i = 0; i < mgr->mCount; i++) {

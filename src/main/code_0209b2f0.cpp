@@ -5414,8 +5414,8 @@ void JumpThreadToScript(ScriptThread *thread, s32 scriptId) {
     SetThreadScript(thread->mScriptMgr, thread, scriptId);
 }
 
-static inline s32 IsScriptFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsScriptFileOpen(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {

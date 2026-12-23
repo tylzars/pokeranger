@@ -21,8 +21,8 @@ s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 
 s32 CountRemovableMembers(Party *party);
 void SetCharacterRemovable(Party *party, Character *character, s32 enabled);
 void SetMemberRemovable(Party *party, s32 index, s32 removable);
-s32 IsRemovableCharacter(Party *party, Character *character);
-s32 IsRemovableMember(Party *party, u32 index);
+BOOL IsRemovableCharacter(Party *party, Character *character);
+BOOL IsRemovableMember(Party *party, u32 index);
 s32 GetPokemonSpeciesId(Pokemon *pokemon);
 s32 CountPokemonTowardLimit(Party *party);
 s32 CountPokemonMembers(Party *party);
@@ -174,8 +174,8 @@ struct Party {
     Vec3 GetMemberSkipPosition(s32 b);
     BOOL CanMemberSkipAhead(s32 b);
     BOOL IsMemberTrailClear(s32 b);
-    s32 GetFlyingTrailPosition(s32 b, Vec3 *c);
-    s32 GetGroundTrailPosition(s32 b, Vec3 *c);
+    BOOL GetFlyingTrailPosition(s32 b, Vec3 *c);
+    BOOL GetGroundTrailPosition(s32 b, Vec3 *c);
     void CutTrailLoops();
     s32 InsertPlayerMember(PlayerMemberRecord *b, u16 c, s32 d);
     void AssignMemberIndices();
@@ -197,16 +197,16 @@ struct Party {
     /* 0x1300 */ s8 mTrailLinks[TRAIL_LENGTH];
 };
 
-s32 IsExtraPokemonMember(Party *party, u32 index);
+BOOL IsExtraPokemonMember(Party *party, u32 index);
 BOOL IsPartnerMember(Party *party, u32 index);
 
 void UpdateFollowSpacing(Party *party);
 void UpdateTrailTargets(Party *party);
-s32 GetFlyingSidePosition(Party *party, s32 member, Vec3 *output);
-s32 GetGroundSidePosition(Party *party, s32 member, Vec3 *output);
+BOOL GetFlyingSidePosition(Party *party, s32 member, Vec3 *output);
+BOOL GetGroundSidePosition(Party *party, s32 member, Vec3 *output);
 // member index of the place behind the last member
 #define FOLLOW_MEMBER_REAR 255
-s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep);
+BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep);
 void ResetTrail(Party *party);
 s32 GetTrailLength(Party *party);
 void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e);
@@ -740,7 +740,7 @@ typedef struct DeliveryMissions {
 } DeliveryMissions;
 
 typedef struct GameData {
-    s32 func_020148d4();
+    BOOL func_020148d4();
     GameData();
     ~GameData();
     void AddPendingCountToStat();
@@ -790,7 +790,7 @@ typedef struct GameData {
     /* 7450 */ TuningValues mUnk_7450;
 } GameData;
 
-s32 AreFollowerControlsDone(Party *party);
+BOOL AreFollowerControlsDone(Party *party);
 void RecallFollowers(Party *party, s32 plainOnly);
 void StartFollowerRunsToPosition(Party *party, s32 paceByDistance);
 void ReturnRecalledFollowers(Party *party);
@@ -800,29 +800,29 @@ void BuildSaveData(GameData *game, SaveData *save);
 void BuildCommonData(GameData *game, GameData *destination);
 void SetCommonData(GameData *game, GameData *source);
 s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file);
-s32 IsDeliveryMissionUnlocked(GameData *game, s32 missionId);
-s32 IsDeliveryMissionNew(GameData *game, s32 missionId);
+BOOL IsDeliveryMissionUnlocked(GameData *game, s32 missionId);
+BOOL IsDeliveryMissionNew(GameData *game, s32 missionId);
 void SetDeliveryMissionNew(GameData *game, s32 missionId, s32 isNew);
-s32 HasDeliveryUnlockBit(GameData *game, s32 missionId);
+BOOL HasDeliveryUnlockBit(GameData *game, s32 missionId);
 void UnlockDeliveryMission(GameData *game, s32 missionId);
 u16 *GetDeliveryMissionTitle(GameData *a, s32 b);
 u16 *GetDeliveryMissionText(GameData *a, s32 b);
 u16 *GetDeliveryMissionClient(GameData *a, s32 b);
 u32 GetDeliveryMissionPlaceId(GameData *a, s32 b);
-s32 IsRengerNetUnlocked(GameData *a);
+BOOL IsRengerNetUnlocked(GameData *a);
 void SetRengerNetUnlocked(GameData *a, s32 b);
-s32 IsPasswordUnlocked(GameData *a);
+BOOL IsPasswordUnlocked(GameData *a);
 void SetPasswordUnlocked(GameData *a, s32 b);
 void GetStampDate(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e);
 void ClearStampState(GameData *a);
 void SetStampDate(GameData *a);
 void SetStampSent(GameData *a);
-s32 IsStampUndated(GameData *a);
-s32 IsStampDated(GameData *a);
-s32 IsStampSent(GameData *a);
+BOOL IsStampUndated(GameData *a);
+BOOL IsStampDated(GameData *a);
+BOOL IsStampSent(GameData *a);
 void SetStampStateByPassword(GameData *a);
-s32 IsStampStateSet(GameData *a);
-s32 IsExcludedVariable(u32 variableId);
+BOOL IsStampStateSet(GameData *a);
+BOOL IsExcludedVariable(u32 variableId);
 void CopyProgressToSaveData(GameData *game, SaveData *save);
 void ResetPendingCount(GameData *gameData);
 void IncrementPendingCount(GameData *gameData);
@@ -837,8 +837,8 @@ void CompleteEarlierMissions(PlayerRecord *record, s32 missionId);
 s32 func_02018fcc(PlayerRecord *record);
 s32 GetLeadingClearedTrialCount(PlayerRecord *record);
 s32 GetFirstUnclearedTrial(PlayerRecord *record);
-s32 IsDictionaryEntryRead(PlayerRecord *record, s32 entry);
-s32 IsDictionaryEntryUnread(PlayerRecord *record, s32 entry);
+BOOL IsDictionaryEntryRead(PlayerRecord *record, s32 entry);
+BOOL IsDictionaryEntryUnread(PlayerRecord *record, s32 entry);
 void SetDictionaryEntryRead(PlayerRecord *record, s32 entry);
 void AddDictionaryEntry(PlayerRecord *record, s32 entry);
 u32 IsZukanComplete(PlayerRecord *record);
@@ -850,11 +850,11 @@ void NopRecordYakumonoSeen(PlayerRecord *record, s32 yakumonoId);
 
 extern PlayStats *gPlayStats;
 
-s32 IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber);
-s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber);
+BOOL IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber);
+BOOL IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber);
 
-s32 IsYakumonoReactionSeen(PlayerRecord *record, u32 yakumonoId);
-s32 IsYakumonoEntrySeen(PlayerRecord *record, u32 yakumonoId);
+BOOL IsYakumonoReactionSeen(PlayerRecord *record, u32 yakumonoId);
+BOOL IsYakumonoEntrySeen(PlayerRecord *record, u32 yakumonoId);
 
 struct PlayStats;
 

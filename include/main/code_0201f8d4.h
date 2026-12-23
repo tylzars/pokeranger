@@ -39,11 +39,11 @@ void FadeInMainScreen(void *fade, s32 frames);
 #define SCREEN_FADE_OUT 2
 void SetScreenFadeMode(void *fade, s32 screen, s32 mode);
 
-s32 IsSubScreenFadedIn(void *fade);
-s32 IsMainScreenFadedIn(void *fade);
-s32 IsSubScreenFadedOut(void *fade);
-s32 IsMainScreenFadedOut(void *fade);
-s32 IsMainScreenFadedIn(void *fade);
+BOOL IsSubScreenFadedIn(void *fade);
+BOOL IsMainScreenFadedIn(void *fade);
+BOOL IsSubScreenFadedOut(void *fade);
+BOOL IsMainScreenFadedOut(void *fade);
+BOOL IsMainScreenFadedIn(void *fade);
 
 #include "main/code_020346f0.h"
 

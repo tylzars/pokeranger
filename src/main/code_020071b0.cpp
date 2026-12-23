@@ -125,7 +125,7 @@ void SetZSortPolygonAttr(ZSort &entry, s32 light, s32 polygonMode, s32 cullMode,
 }
 
 // Sets up the camera and, if that succeeds, empties the sorted list.
-s32 ZSortCamera::SetupView() {
+BOOL ZSortCamera::SetupView() {
     if (CameraStd::SetupView() != 0) {
         while (1) {
             if (gZSortHead == NULL) {

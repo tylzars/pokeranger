@@ -83,7 +83,7 @@ static inline Vec3 GetProbeMapOrigin(Map *map) {
     return map->mOrigin;
 }
 
-extern "C" s32 IsProbeFreeAt(MapColl &probe, Vec3 *position, s32 radius) {
+extern "C" BOOL IsProbeFreeAt(MapColl &probe, Vec3 *position, s32 radius) {
     s32 localPos[2];
     s32 cell[2];
     Map *map = probe.mMap;
@@ -147,7 +147,7 @@ extern "C" s32 IsProbeFreeAt(MapColl &probe, Vec3 *position, s32 radius) {
 }
 
 // Like MoveAndSlideAlongWalls, but a head-on hit steers diagonally ahead when a cell there is free.
-extern "C" s32 MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result) {
+extern "C" BOOL MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;
@@ -156,7 +156,7 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target,
     Vec3 move;
     s32 height;
     s32 tries;
-    s32 hit;
+    BOOL hit;
     s32 length;
     s32 crossLength;
     s32 sidestepped;
@@ -252,7 +252,7 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target,
     return hit;
 }
 
-extern "C" s32 MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result) {
+extern "C" BOOL MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;
@@ -261,7 +261,7 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target,
     Vec3 move;
     s32 height;
     s32 tries;
-    s32 hit;
+    BOOL hit;
     s32 length;
     s32 along;
     s32 slid;

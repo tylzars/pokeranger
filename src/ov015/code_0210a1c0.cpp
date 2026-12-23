@@ -66,7 +66,7 @@ void UnscrambleWirelessPacket(WirelessPacketView *packet) {
     }
 }
 
-s32 IsPacketCrcOk(WirelessPacket *packet) {
+BOOL IsPacketCrcOk(WirelessPacket *packet) {
     if (packet->mCrc == GetCRC16(0, (u8 *) packet + packet->mHeaderSize, packet->mDataSize)) {
         return TRUE;
     }

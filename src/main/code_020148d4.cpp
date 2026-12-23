@@ -681,7 +681,7 @@ void SetZukanEntryCaptured(PlayerRecord *record, s32 entry) {
     record->UpdateZukanAllCapturedFlag();
 }
 
-s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber) {
+BOOL IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber) {
     if (record->mZukanStates[pokemonNumber] != ZUKAN_STATE_SEEN) {
         return FALSE;
     }
@@ -691,7 +691,7 @@ s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber) {
     return FALSE;
 }
 
-s32 IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber) {
+BOOL IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber) {
     if (record->mZukanStates[pokemonNumber] != ZUKAN_STATE_CAPTURED) {
         return FALSE;
     }
@@ -705,12 +705,12 @@ void NopRecordYakumonoSeen(PlayerRecord *record, s32 yakumonoId) {}
 
 void NopRecordYakumonoReaction(PlayerRecord *record, s32 yakumonoId) {}
 
-s32 IsYakumonoEntrySeen(PlayerRecord *record, u32 yakumonoId) {
+BOOL IsYakumonoEntrySeen(PlayerRecord *record, u32 yakumonoId) {
     return TRUE;
 }
 
 // Always TRUE: a Yakumono's reaction is counted as seen without a record.
-s32 IsYakumonoReactionSeen(PlayerRecord *record, u32 yakumonoId) {
+BOOL IsYakumonoReactionSeen(PlayerRecord *record, u32 yakumonoId) {
     return TRUE;
 }
 
@@ -758,7 +758,7 @@ void SetDictionaryEntryRead(PlayerRecord *record, s32 entry) {
     }
 }
 
-s32 IsDictionaryEntryUnread(PlayerRecord *record, s32 entry) {
+BOOL IsDictionaryEntryUnread(PlayerRecord *record, s32 entry) {
     if (entry >= 0 && entry < 80) {
         if (record->mDictionaryStates[entry] == 1) {
             return TRUE;
@@ -768,7 +768,7 @@ s32 IsDictionaryEntryUnread(PlayerRecord *record, s32 entry) {
     return FALSE;
 }
 
-s32 IsDictionaryEntryRead(PlayerRecord *record, s32 entry) {
+BOOL IsDictionaryEntryRead(PlayerRecord *record, s32 entry) {
     if (entry >= 0 && entry < 80) {
         if (record->mDictionaryStates[entry] == 2) {
             return TRUE;
@@ -1590,7 +1590,7 @@ BOOL IsPartnerMember(Party *party, u32 index) {
 }
 
 // Member 0xff02 raises the party's Pokemon limit by one and does not count toward it.
-s32 IsExtraPokemonMember(Party *party, u32 index) {
+BOOL IsExtraPokemonMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
@@ -1686,7 +1686,7 @@ static inline Unk020177fcA IsPokemonMemberWithId(Party *party, u32 b, u32 c) {
     return r;
 }
 
-s32 IsRemovableMember(Party *party, u32 index) {
+BOOL IsRemovableMember(Party *party, u32 index) {
     PartyMember *member = &party->mMembers[index];
     s32 kind = member->mKind;
     if (kind == PARTY_MEMBER_POKEMON) {
@@ -1726,7 +1726,7 @@ s32 IsRemovableMember(Party *party, u32 index) {
     return FALSE;
 }
 
-s32 IsRemovableCharacter(Party *party, Character *character) {
+BOOL IsRemovableCharacter(Party *party, Character *character) {
     s32 memberIndex = FindMemberIndex(party, character);
     if (memberIndex != -1) {
         return IsRemovableMember(party, memberIndex);
@@ -2383,7 +2383,7 @@ static inline Vec3 *GetTrailTargetPosition(TrailTarget *trailTarget) {
 }
 
 // Point of the trail where the member belongs; FOLLOW_MEMBER_REAR asks for the place behind the last one.
-s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep) {
+BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep) {
     s32 spacingOrValid = party->mSpacing;
     s32 distance = member * spacingOrValid;
     if (member == FOLLOW_MEMBER_REAR) {
@@ -2418,7 +2418,7 @@ s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBou
                 *output = *GetTrailPointPosition(GetTrailPointBack(party, length - 1));
             }
         }
-        return 1;
+        return TRUE;
     }
     party->mMembers[member].mGroundBound = groundBound;
     TrailTarget *trailTarget = &party->mMembers[member].mTrailTarget;
@@ -2479,22 +2479,22 @@ s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBou
             *output = *GetPartyPositionPtr(party);
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 GetGroundSidePosition(Party *party, s32 member, Vec3 *output) {
+BOOL GetGroundSidePosition(Party *party, s32 member, Vec3 *output) {
     return GetFollowPosition(party, member, output, 0, 1, 1);
 }
 
-s32 GetFlyingSidePosition(Party *party, s32 member, Vec3 *output) {
+BOOL GetFlyingSidePosition(Party *party, s32 member, Vec3 *output) {
     return GetFollowPosition(party, member, output, 0, 0, 1);
 }
 
-s32 Party::GetGroundTrailPosition(s32 member, Vec3 *output) {
+BOOL Party::GetGroundTrailPosition(s32 member, Vec3 *output) {
     return GetFollowPosition(this, member, output, 0, 1, 0);
 }
 
-s32 Party::GetFlyingTrailPosition(s32 member, Vec3 *output) {
+BOOL Party::GetFlyingTrailPosition(s32 member, Vec3 *output) {
     return GetFollowPosition(this, member, output, 0, 0, 0);
 }
 
@@ -2774,7 +2774,7 @@ static inline BOOL IsGameDataFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-s32 AreFollowerControlsDone(Party *party) {
+BOOL AreFollowerControlsDone(Party *party) {
     enum Unk02015c08A { Unk02015c08A_0 };
     Vec3 origin = party->mPosition;
     s32 count = party->mMemberCount;
@@ -3125,7 +3125,7 @@ void GameData::ClearDeliveryMission(s32 missionId) {
     }
 }
 
-s32 IsDeliveryMissionUnlocked(GameData *game, s32 missionId) {
+BOOL IsDeliveryMissionUnlocked(GameData *game, s32 missionId) {
     s32 isDelivery = 0;
     if (missionId < DELIVERY_MISSION_FIRST_ID) {
     } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
@@ -3140,7 +3140,7 @@ s32 IsDeliveryMissionUnlocked(GameData *game, s32 missionId) {
     return FALSE;
 }
 
-s32 IsDeliveryMissionNew(GameData *game, s32 missionId) {
+BOOL IsDeliveryMissionNew(GameData *game, s32 missionId) {
     if (IsDeliveryMissionUnlocked(game, missionId) == 0) {
         return FALSE;
     }
@@ -3179,7 +3179,7 @@ void SetDeliveryMissionNew(GameData *game, s32 missionId, s32 isNew) {
     }
 }
 
-s32 HasDeliveryUnlockBit(GameData *game, s32 missionId) {
+BOOL HasDeliveryUnlockBit(GameData *game, s32 missionId) {
     s32 isDelivery = 0;
     if (missionId < DELIVERY_MISSION_FIRST_ID) {
     } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
@@ -3259,7 +3259,7 @@ u32 GetDeliveryMissionPlaceId(GameData *a, s32 b) {
     return a->mDeliveryMissions.mEntries[d].mPlaceId;
 }
 
-s32 IsRengerNetUnlocked(GameData *a) {
+BOOL IsRengerNetUnlocked(GameData *a) {
     return (a->mUnlockFlags & 1) > 0 ? TRUE : FALSE;
 }
 
@@ -3271,7 +3271,7 @@ void SetRengerNetUnlocked(GameData *a, s32 b) {
     }
 }
 
-s32 IsPasswordUnlocked(GameData *a) {
+BOOL IsPasswordUnlocked(GameData *a) {
     if ((a->mUnlockFlags & 2) > 0) {
         return TRUE;
     }
@@ -3318,23 +3318,23 @@ void SetStampSent(GameData *a) {
 }
 
 // TRUE with no stamp yet, or with the state the password save set.
-s32 IsStampUndated(GameData *a) {
-    s32 r = 1;
+BOOL IsStampUndated(GameData *a) {
+    BOOL r = TRUE;
     u8 s = a->mStampState;
     if (s != STAMP_STATE_NONE && s != STAMP_STATE_PASSWORD) {
-        r = 0;
+        r = FALSE;
     }
     return r;
 }
 
-s32 IsStampDated(GameData *a) {
+BOOL IsStampDated(GameData *a) {
     if (a->mStampState == STAMP_STATE_DATED) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsStampSent(GameData *a) {
+BOOL IsStampSent(GameData *a) {
     if (a->mStampState == STAMP_STATE_SENT) {
         return TRUE;
     }
@@ -3347,7 +3347,7 @@ void SetStampStateByPassword(GameData *a) {
     }
 }
 
-s32 IsStampStateSet(GameData *a) {
+BOOL IsStampStateSet(GameData *a) {
     if (a->mStampState != STAMP_STATE_NONE) {
         return TRUE;
     }
@@ -3473,7 +3473,7 @@ void GameData::SetupForMission(s32 missionId) {
     ::operator delete(save);
 }
 
-s32 IsExcludedVariable(u32 variableId) {
+BOOL IsExcludedVariable(u32 variableId) {
     u32 i;
     for (i = 0; i < 4; i++) {
         if (variableId == gExcludedVariableIds[i]) {
@@ -3642,7 +3642,7 @@ s32 ComputeLineLengthLimit(LevelRow *a) {
     return a->mLineLength * 43 / 100;
 }
 
-s32 GameData::func_020148d4() {
+BOOL GameData::func_020148d4() {
     if (mSaveDataLoaded == 0) {
         return FALSE;
     }

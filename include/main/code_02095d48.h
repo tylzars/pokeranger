@@ -49,7 +49,7 @@ class ObjPlttVramMgrBase {
 public:
     ObjPlttVramMgrBase();
     ~ObjPlttVramMgrBase() {}
-    virtual s32 HasExtPaletteBank() = 0;
+    virtual BOOL HasExtPaletteBank() = 0;
 
     /* 0004 */ PaletteVramEntry *mFirstEntry;
     /* 0008 */ PaletteVramEntry *mFirstExtEntry;

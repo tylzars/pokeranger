@@ -42,7 +42,7 @@ void DC_FlushRange(const void *a, u32 b);
 u64 _ll_mul(u64 a, u64 b);
 }
 
-u32 LoadFileSystemTable(FileSystem *table);
+BOOL LoadFileSystemTable(FileSystem *table);
 u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex);
 BOOL PollMicReady(Microphone *mic);
 u32 SampleMicrophone(Microphone *mic);

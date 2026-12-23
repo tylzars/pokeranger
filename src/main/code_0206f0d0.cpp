@@ -37,8 +37,8 @@ static inline u32 GetEffectAnimFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline s32 IsEffectAnimFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsEffectAnimFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 EffectColorAnim::EffectColorAnim() {
@@ -82,7 +82,7 @@ u8 BlendColorChannel(s32 ratio, s32 target, s32 start) {
 }
 
 // Steps the fades and script commands; FALSE on the call that ends the script.
-s32 AdvanceEffectColorAnim(EffectColorAnim *anim) {
+BOOL AdvanceEffectColorAnim(EffectColorAnim *anim) {
     u8 *command;
     s32 ratio;
     if (anim->mScript != NULL && (anim->mFlags & 5) == 0) {

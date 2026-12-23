@@ -56,7 +56,7 @@ u16 *GetArchiveText(SignedArchive *archive) {
     return (u16 *) (table + *(s32 *) table);
 }
 
-s32 VerifySignedArchive(SignedArchive *archive) {
+BOOL VerifySignedArchive(SignedArchive *archive) {
     return VerifySignature(archive->mData + SIGNATURE_SIZE, archive->mSize - SIGNATURE_SIZE, archive->mData);
 }
 

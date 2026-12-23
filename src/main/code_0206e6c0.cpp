@@ -3,7 +3,7 @@
 #pragma thumb off
 
 // TRUE while a small box around the point is on screen, or without a map.
-int IsPointInMapView(Map *map, Vec3 *point) {
+BOOL IsPointInMapView(Map *map, Vec3 *point) {
     Vec3 highCorner;
     Vec3 lowCorner;
     if (map != NULL) {

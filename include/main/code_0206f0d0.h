@@ -6,5 +6,5 @@
 
 void ResetEffectColorAnim(EffectColorAnim *anim);
 u8 BlendColorChannel(s32 ratio, s32 target, s32 start);
-s32 AdvanceEffectColorAnim(EffectColorAnim *anim);
+BOOL AdvanceEffectColorAnim(EffectColorAnim *anim);
 EffectColorAnim *StartEffectColorAnim(EffectColorAnimPool *pool, s32 scriptId);

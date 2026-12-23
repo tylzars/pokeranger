@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-int IsPointInCurrentView(Vec3 *point) {
+BOOL IsPointInCurrentView(Vec3 *point) {
     if (gMapMgr == NULL) {
         return TRUE;
     }

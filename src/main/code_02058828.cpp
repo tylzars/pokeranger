@@ -172,7 +172,7 @@ static inline StatusValues func_0205978c_inline(Player *character) {
     return character->mUnk_5f4;
 }
 
-s32 TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character) {
+BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character) {
     BOOL needsSave;
     s32 spawnId;
     s32 kind;
@@ -794,7 +794,7 @@ s32 GetMapFgmScaledVolume(MapFgmHandle *handle) {
     return handle->mVolume;
 }
 
-s32 MapFgmHandle::Play(s32 soundId) {
+BOOL MapFgmHandle::Play(s32 soundId) {
     TryAddMapFgmHandle(this);
     if (HSN::FgmHandle::Play(soundId) != 0) {
         HSN::FgmHandle::SetVolume(GetMapFgmScaledVolume(this));
@@ -803,7 +803,7 @@ s32 MapFgmHandle::Play(s32 soundId) {
     return FALSE;
 }
 
-s32 MapFgmHandle::Replay(s32 soundId) {
+BOOL MapFgmHandle::Replay(s32 soundId) {
     TryAddMapFgmHandle(this);
     if (HSN::FgmHandle::Replay(soundId) != 0) {
         HSN::FgmHandle::SetVolume(GetMapFgmScaledVolume(this));

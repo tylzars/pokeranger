@@ -154,7 +154,7 @@ void SetLineScrollEnabled(LineScrollMgr *mgr, s32 enabled) {
     mgr->mHBlankEnabled = enabled;
 }
 
-s32 IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer) {
+BOOL IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer) {
     if (layer == 2) {
         s32 bgMode = GetMainBgMode();
         if (bgMode != 0 && bgMode != 1 && bgMode != 3) {

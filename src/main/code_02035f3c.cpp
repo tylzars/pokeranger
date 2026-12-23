@@ -762,6 +762,6 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
     }
 }
 
-s32 Map::IsCaptureActive() {
-    return 0;
+BOOL Map::IsCaptureActive() {
+    return FALSE;
 }

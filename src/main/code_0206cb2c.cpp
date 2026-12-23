@@ -238,7 +238,7 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
 }
 
 // FALSE also marks the object to end
-s32 IsEffectInViewOrCull(EffectControl *effect) {
+BOOL IsEffectInViewOrCull(EffectControl *effect) {
     if (gMapMgr == NULL) {
         return TRUE;
     }

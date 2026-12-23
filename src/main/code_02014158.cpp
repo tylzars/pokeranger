@@ -240,8 +240,8 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     }
 }
 
-s32 PlayerPad::func_v5() {
-    return 0;
+BOOL PlayerPad::func_v5() {
+    return FALSE;
 }
 
 inline PlayerPad::~PlayerPad() {}

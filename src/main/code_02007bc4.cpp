@@ -248,26 +248,26 @@ void Player::StartPendingLadderClimb() {
     }
 }
 
-s32 ModeBase::TryRequestCaptureAt(s32 player, Vec3 *position, Character *character) {
-    return 0;
+BOOL ModeBase::TryRequestCaptureAt(s32 player, Vec3 *position, Character *character) {
+    return FALSE;
 }
 
-s32 ModeMgr::TryRequestCaptureAt(s32 player, Vec3 *position, Character *character) {
+BOOL ModeMgr::TryRequestCaptureAt(s32 player, Vec3 *position, Character *character) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->TryRequestCaptureAt(player, position, character);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeBase::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
-    return 0;
+BOOL ModeBase::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
+    return FALSE;
 }
 
-s32 ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
+BOOL ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->ForceCaptureAt(player, position, character);
     }
-    return 0;
+    return FALSE;
 }
 
 enum Unk02007bc4A { Unk02007bc4A_0 };

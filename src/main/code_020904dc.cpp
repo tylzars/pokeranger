@@ -86,8 +86,8 @@ void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass) {
     }
 }
 
-static inline s32 IsShadowFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsShadowFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void LoadShadowTextures(Unk020f4730 *mgr) {

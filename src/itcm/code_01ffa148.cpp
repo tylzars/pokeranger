@@ -440,8 +440,8 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
 }
 
 // Whether two segments cross; on one level or upright line, also when the second has an end inside the first.
-extern "C" s32 DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
-                                s32 otherEndX, s32 otherEndY) {
+extern "C" BOOL DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
+                                 s32 otherEndX, s32 otherEndY) {
     s32 i;
     s32 j;
     s32 l;
@@ -508,8 +508,8 @@ extern "C" s32 DoesSegmentCross(s32 startX, s32 startY, s32 endX, s32 endY, s32 
     return FALSE;
 }
 
-extern "C" s32 ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
-                                     s32 otherEndX, s32 otherEndY, s32 *outX, s32 *outY) {
+extern "C" BOOL ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY, s32 otherStartX, s32 otherStartY,
+                                      s32 otherEndX, s32 otherEndY, s32 *outX, s32 *outY) {
     s32 k, l, m, n, o, p, q, r, t;
 
     k = endX - startX;

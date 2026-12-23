@@ -9,7 +9,7 @@
 
 #pragma thumb on
 
-s32 Control::func_v5() {
+BOOL Control::func_v5() {
     return TRUE;
 }
 
@@ -50,9 +50,9 @@ void SetCharacterTurnEnabled(Character *character, s32 enabled) {
     if (enabled) {
         if ((character->mCharacterFlags & 0x1000) == 0) {
             character->mCharacterFlags |= 0x1000;
-            func_02003d04(character,
-                          GetDirectionAnimIndex(character->mFacing, character->mCharacterHeading, character->mFacingMode),
-                          0);
+            func_02003d04(
+                character,
+                GetDirectionAnimIndex(character->mFacing, character->mCharacterHeading, character->mFacingMode), 0);
         }
     } else {
         if ((character->mCharacterFlags & 0x1000) != 0) {

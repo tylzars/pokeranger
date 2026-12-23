@@ -5,4 +5,4 @@
 
 struct MissionState;
 
-s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 *point);
+BOOL IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 *point);

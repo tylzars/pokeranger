@@ -164,7 +164,7 @@ static inline Vec3 GetLoopViewOrigin() {
     return zero;
 }
 
-s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount) {
+BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount) {
     Vec3 viewOrigin;
     Pokemon *inside[10];
     Pokemon *character;
@@ -228,8 +228,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount
     }
 
     if (insideCount <= 0) {
-        return 0;
+        return FALSE;
     }
     line->mFgmHandles[1].Play(loopFgm);
-    return 1;
+    return TRUE;
 }

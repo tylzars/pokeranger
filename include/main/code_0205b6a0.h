@@ -86,8 +86,8 @@ public:
     virtual void SetSunlightPaused(s32 a) {
         mSunlightPaused = a;
     }
-    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b) {
-        return 0;
+    virtual BOOL TryFollowWithCamera(MapCamera *a, s32 b) {
+        return FALSE;
     }
     virtual Vec3 GetBaseFlowVelocity(const Vec3 *a) {
         Vec3 velocity;
@@ -133,13 +133,13 @@ public:
     virtual Vec3 GetTidePoint(const Vec3 *a) {
         return *a;
     }
-    virtual s32 IsTideKind0() {
+    virtual BOOL IsTideKind0() {
         return 0;
     }
-    virtual s32 IsTideKind1() {
+    virtual BOOL IsTideKind1() {
         return 0;
     }
-    virtual s32 IsTideKind2() {
+    virtual BOOL IsTideKind2() {
         return 0;
     }
     virtual Character *FindOrSpawnYakumono() {
@@ -281,19 +281,19 @@ public:
     virtual void Update();
     virtual void UpdateWeather();
     virtual Vec3 GetTidePoint(const Vec3 *a);
-    virtual s32 IsTideKind0() {
+    virtual BOOL IsTideKind0() {
         if (mTideKind == 0) {
             return TRUE;
         }
         return FALSE;
     }
-    virtual s32 IsTideKind1() {
+    virtual BOOL IsTideKind1() {
         if (mTideKind == 1) {
             return TRUE;
         }
         return FALSE;
     }
-    virtual s32 IsTideKind2() {
+    virtual BOOL IsTideKind2() {
         if (mTideKind == 2) {
             return TRUE;
         }
@@ -343,7 +343,7 @@ public:
     virtual void RestoreState(StoredMapSpecial *a);
     virtual void Update();
     virtual void UpdateWeather();
-    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b);
+    virtual BOOL TryFollowWithCamera(MapCamera *a, s32 b);
     virtual void SpeedUpScroll(s32 a);
     virtual void SlowDownScroll(s32 a);
 

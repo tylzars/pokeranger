@@ -101,8 +101,8 @@ BOOL ApplyTrialConditions(Trial *trial) {
     return FALSE;
 }
 
-static inline s32 func_020a6084_inline(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL func_020a6084_inline(CompressibleFile *compressibleFile) {
+    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void UpdateTrialCommands(Trial *trial) {
@@ -165,7 +165,7 @@ BOOL IsTrialQuitAllowed(Trial *trial) {
     return FALSE;
 }
 
-s32 CanOpenQuitPrompt(Trial *trial) {
+BOOL CanOpenQuitPrompt(Trial *trial) {
     if (IsTrialQuitAllowed(trial) == 0) {
         return FALSE;
     }
@@ -593,7 +593,7 @@ void PlaySharedStream(void *owner, s32 number, s32 isStreamNo) {
     PlayStream(gStreamSound, number, isStreamNo);
 }
 
-s32 IsSharedStreamPlaying(void *owner) {
+BOOL IsSharedStreamPlaying(void *owner) {
     return IsStreamPlaying(gStreamSound);
 }
 

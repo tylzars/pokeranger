@@ -1633,7 +1633,7 @@ void StartMapWeatherWCircle(MapWeatherWCircle *circle) {
     circle->mFrames = 0;
 }
 
-s32 IsMapWeatherWCircleWhite(MapWeatherWCircle *circle) {
+BOOL IsMapWeatherWCircleWhite(MapWeatherWCircle *circle) {
     if (circle->mRunning != 0) {
         if (circle->mFrames >= WCIRCLE_WHITE_FRAME && circle->mFrames <= WCIRCLE_WHITE_FADE_FRAME) {
             return TRUE;

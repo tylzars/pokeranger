@@ -3,5 +3,5 @@
 #include "types.h"
 #include "main/code_0202a3f0.h"
 
-int IsObjPaletteShared(Obj *obj);
-int IsObjCharsShared(Obj *obj);
+BOOL IsObjPaletteShared(Obj *obj);
+BOOL IsObjCharsShared(Obj *obj);

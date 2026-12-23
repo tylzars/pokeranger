@@ -134,7 +134,7 @@ public:
         ::operator delete(a);
     }
     virtual ~State() {}
-    virtual s32 Update();
+    virtual BOOL Update();
 };
 
 class ConfirmPrompt {
@@ -143,7 +143,7 @@ public:
         func_0208ee58(&mPromptButtons, 15, 128, 96, 30, 0);
     }
     ~ConfirmPrompt() {}
-    s32 UpdateConfirmPrompt();
+    BOOL UpdateConfirmPrompt();
 
     /* 00 */ u8 mConfirmed;
     /* 04 */ UnkStruct_0208eebc mPromptButtons;
@@ -154,7 +154,7 @@ class SaveDialog : public State {
 public:
     SaveDialog(s32 textId);
     virtual ~SaveDialog();
-    virtual s32 Update();
+    virtual BOOL Update();
 
     /* 04 */ u32 mAnsweredFrames;
     /* 08 */ SaveMessagePointer mMessage;
@@ -165,7 +165,7 @@ class Saving : public State {
 public:
     Saving(GameData *saveBuffer);
     virtual ~Saving();
-    virtual s32 Update();
+    virtual BOOL Update();
 
     /* 04 */ u8 mFailed;
     /* 05 */ u8 mSaveRequestsDone;
@@ -175,7 +175,7 @@ public:
     /* 10 */ GameData *mSaveBuffer;
 };
 
-s32 ShouldShowSaveDialog();
+BOOL ShouldShowSaveDialog();
 
 struct GameDataCopy {
     /* 00 */ u32 pad_00[0x983];
@@ -188,7 +188,7 @@ struct SaveDataCopy {
 class RengerNet : public State {
 public:
     RengerNet();
-    virtual s32 Update();
+    virtual BOOL Update();
 
     union {
         /* 04 */ u8 pad_04[0x4];
@@ -215,7 +215,7 @@ public:
 class Error : public State {
 public:
     Error(s32 textId);
-    virtual s32 Update();
+    virtual BOOL Update();
 
     /* 04 */ u32 mShownFrames;
     /* 08 */ SaveMessage mMessage;

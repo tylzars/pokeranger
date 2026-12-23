@@ -50,7 +50,7 @@ extern "C" void ApplyLineScrollsAtHBlank(u32 unused) {
     }
 }
 
-extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionShape *second, s32 range) {
+extern "C" BOOL TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionShape *second, s32 range) {
     offset->x = first->mPos.x - second->mPos.x;
     if (offset->x > 0) {
         if (offset->x > range) {
@@ -71,7 +71,7 @@ extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionS
     return TRUE;
 }
 
-extern "C" s32 DoShapesOverlap(CollisionShape *shape, CollisionShape *other) {
+extern "C" BOOL DoShapesOverlap(CollisionShape *shape, CollisionShape *other) {
     Vec3 offset;
     s32 reach = shape->mScaledExtent + other->mScaledExtent;
     if (TryGetShapeOffset(shape, &offset, other, reach) == 0) {
@@ -97,8 +97,8 @@ extern "C" s32 DoShapesOverlap(CollisionShape *shape, CollisionShape *other) {
 }
 
 // Stores how far along the move from the start point the circle first reaches the point.
-extern "C" s32 ComputeCornerHitTime(s32 pointX, s32 pointZ, s32 radius, s32 startX, s32 startZ, s32 endX, s32 endZ,
-                                    s32 *time) {
+extern "C" BOOL ComputeCornerHitTime(s32 pointX, s32 pointZ, s32 radius, s32 startX, s32 startZ, s32 endX, s32 endZ,
+                                     s32 *time) {
     s32 moveX = endX - startX;
     s32 relX = pointX - startX;
     s32 relZ = pointZ - startZ;

@@ -21,7 +21,7 @@ struct ArchiveEntry {
 BOOL VerifySignature(u8 *data, s32 size, u8 *signature);
 void FreeSignatureWork(void *block);
 void *AllocSignatureWork(u32 size);
-s32 VerifySignedArchive(SignedArchive *archive);
+BOOL VerifySignedArchive(SignedArchive *archive);
 u16 *GetArchiveText(SignedArchive *archive);
 const char *GetArchiveEntryName(SignedArchive *archive, s32 index);
 u8 *GetArchiveEntryData(SignedArchive *archive, s32 index);

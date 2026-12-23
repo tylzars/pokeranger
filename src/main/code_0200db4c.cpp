@@ -187,6 +187,6 @@ void Player::UpdateStatusTimers() {
     }
 }
 
-s32 HSN::FgmHandle::IsNotPlayingNumber(s32 number) {
+BOOL HSN::FgmHandle::IsNotPlayingNumber(s32 number) {
     return IsPlayingNumber(number) == 0;
 }

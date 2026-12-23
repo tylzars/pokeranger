@@ -7,15 +7,15 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-s32 HSN::FgmHandle::Play(s32 number) {
-    s32 isStarted = StartSoundSeqArc(gSound, &mHandle, mSeqArcNo, number);
+BOOL HSN::FgmHandle::Play(s32 number) {
+    BOOL isStarted = StartSoundSeqArc(gSound, &mHandle, mSeqArcNo, number);
     if (isStarted != 0) {
         mFgmNumber = number;
     }
     return isStarted;
 }
 
-s32 HSN::FgmHandle::Replay(s32 number) {
+BOOL HSN::FgmHandle::Replay(s32 number) {
     Stop(0);
     return Play(number);
 }
@@ -25,14 +25,14 @@ void HSN::FgmHandle::Stop(s32 fadeFrames) {
     mFgmNumber = -1;
 }
 
-s32 HSN::FgmHandle::IsPlayingNumber(s32 number) {
+BOOL HSN::FgmHandle::IsPlayingNumber(s32 number) {
     if (number != mFgmNumber) {
-        return 0;
+        return FALSE;
     }
     return IsSoundHandlePlaying(gSound, &mHandle);
 }
 
-s32 HSN::FgmHandle::IsPlaying(...) {
+BOOL HSN::FgmHandle::IsPlaying(...) {
     return IsSoundHandlePlaying(gSound, &mHandle);
 }
 

@@ -49,11 +49,11 @@ public:
     virtual void func_v6(Mgr *a);
     virtual void func_v7(Mgr *a);
     virtual void func_v8();
-    s32 func_02001418_inline() {
+    BOOL func_02001418_inline() {
         if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mUnk_08 == this) {
-            return 1;
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
 
     /* 04 */ Mgr *mUnk_04;

@@ -31,7 +31,7 @@ void StopLineScrollsOfKind(LineScrollMgr *mgr, u32 layerMask, s32 type) {
     }
 }
 
-s32 CanStartLineScroll(LineScrollMgr *mgr, s32 layer, u32 priority) {
+BOOL CanStartLineScroll(LineScrollMgr *mgr, s32 layer, u32 priority) {
     if (GetLineScrollLayerState(layer) == LINE_SCROLL_STATE_IDLE) {
         return TRUE;
     }

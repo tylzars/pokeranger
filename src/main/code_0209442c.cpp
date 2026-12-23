@@ -88,11 +88,11 @@ MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId) {
     return 0;
 }
 
-s32 IsMapSpawnYakumono(Map *map, s32 spawnId) {
+BOOL IsMapSpawnYakumono(Map *map, s32 spawnId) {
     if (spawnId != -1 && map->mSpawnMgr != 0) {
         return IsYakumonoSpawn(map->mSpawnMgr, spawnId);
     }
-    return 0;
+    return FALSE;
 }
 
 inline Shadow::Shadow(s32 a) {

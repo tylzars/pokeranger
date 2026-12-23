@@ -57,8 +57,8 @@ static const StaffrollKomaTable gStaffrollKomaTable = {
 
 #pragma thumb on
 
-static inline s32 IsStaffrollEndFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsStaffrollEndFileOpen(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void *InitStaffrollEnd(void *end) {
@@ -422,8 +422,8 @@ s32 GetAbsoluteValue(s32 a) {
 
 extern s16 gSinCosTable[];
 
-static inline s32 IsStaffrollBackFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsStaffrollBackFileOpen(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 #pragma thumb off

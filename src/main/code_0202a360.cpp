@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-int IsObjCharsShared(Obj *obj) {
+BOOL IsObjCharsShared(Obj *obj) {
     if (ListHasSameChars(obj, *GetParkedObjHead(obj)) == 0) {
         if (ListHasSameChars(obj, *GetObjHead(obj)) == 0) {
             return FALSE;
@@ -12,7 +12,7 @@ int IsObjCharsShared(Obj *obj) {
     return TRUE;
 }
 
-int IsObjPaletteShared(Obj *obj) {
+BOOL IsObjPaletteShared(Obj *obj) {
     if (ListHasSamePalette(obj, *GetParkedObjHead(obj)) == 0) {
         if (ListHasSamePalette(obj, *GetObjHead(obj)) == 0) {
             return FALSE;

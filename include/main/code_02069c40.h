@@ -15,4 +15,5 @@ struct SequenceEmitterView {
 
 extern EffectSequencePool *gEffectSequencePool;
 
-int StartEffectSequenceById(void *manager, u32 effectId, Character *owner, u8 hitTargets, SequenceEmitterView *emitter);
+BOOL StartEffectSequenceById(void *manager, u32 effectId, Character *owner, u8 hitTargets,
+                             SequenceEmitterView *emitter);

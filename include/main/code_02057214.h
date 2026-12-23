@@ -9,11 +9,11 @@
 
 s32 IsFlowLockedAt(MapColl &probe, Vec3 *pos);
 Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll);
-s32 MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result);
-s32 MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result);
-s32 FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *direction);
+BOOL MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result);
+BOOL MoveWithoutCollision(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result);
+BOOL FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *direction);
 BOOL IsAreaFreeAtCellOffset(MapColl &probe, Vec3 *pos, s32 cellsX, s32 cellsZ);
-s32 IsMapCellOverridden(Vec3 *pos);
+BOOL IsMapCellOverridden(Vec3 *pos);
 s32 GetMapTerrainAt(Vec3 *pos);
 s32 GetMapNonFlowCollisionBitsAt(Vec3 *pos, s32 mask);
 s32 GetMapNonFlowCollisionAt(Vec3 *pos);

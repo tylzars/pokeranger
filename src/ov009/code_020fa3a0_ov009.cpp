@@ -31,7 +31,7 @@
 
 inline SaveDialog::~SaveDialog() {}
 
-inline s32 Error::Update() {
+inline BOOL Error::Update() {
     mShownFrames++;
     if (mShownFrames > ERROR_FRAME_COUNT) {
         return TRUE;
@@ -39,7 +39,7 @@ inline s32 Error::Update() {
     return FALSE;
 }
 
-inline s32 RengerNet::Update() {
+inline BOOL RengerNet::Update() {
     if ((mMessage.mMessage->mWindow->mWindowFlags & MESSAGE_WINDOW_HIDDEN) > 0) {
         return TRUE;
     }
@@ -81,7 +81,7 @@ ModeSaveComplete::~ModeSaveComplete() {
     ::operator delete(mSaveBuffer);
 }
 
-s32 ConfirmPrompt::UpdateConfirmPrompt() {
+BOOL ConfirmPrompt::UpdateConfirmPrompt() {
     u32 pressed;
     u8 icon;
     func_0208ea0c(&mPromptButtons);
@@ -104,8 +104,8 @@ s32 ConfirmPrompt::UpdateConfirmPrompt() {
     return FALSE;
 }
 
-s32 SaveDialog::Update() {
-    s32 answered = mUnk_0c.UpdateConfirmPrompt();
+BOOL SaveDialog::Update() {
+    BOOL answered = mUnk_0c.UpdateConfirmPrompt();
     if (mAnsweredFrames == 60) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x100;
     }
@@ -127,7 +127,7 @@ s32 SaveDialog::Update() {
     return FALSE;
 }
 
-s32 Saving::Update() {
+BOOL Saving::Update() {
     if (mSaveFrames == SAVING_WRITE_FRAME) {
         DC_FlushRange(mSaveBuffer, sizeof(GameDataCopy));
         if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), 0, FALSE) == 0) {
@@ -167,7 +167,7 @@ s32 Saving::Update() {
 }
 
 // Whether the save starts by asking with a dialog.
-s32 ShouldShowSaveDialog() {
+BOOL ShouldShowSaveDialog() {
     if (gGameData->mSaveDataLoaded == 0) {
         return FALSE;
     }
@@ -179,7 +179,7 @@ s32 ShouldShowSaveDialog() {
 
 SaveDialog::SaveDialog(s32 textId) : mAnsweredFrames(0), mMessage(textId) {}
 
-inline s32 State::Update() {
+inline BOOL State::Update() {
     return TRUE;
 }
 

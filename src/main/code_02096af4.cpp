@@ -32,7 +32,7 @@ static FontTableRow gFontTable[] = {
     {0, "font10x11.dat", "ptbl10x11.dat", 10, 14},
 };
 
-static inline s32 func_02097160_inline(CompressibleFile *compressibleFile) {
+static inline BOOL func_02097160_inline(CompressibleFile *compressibleFile) {
     return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 

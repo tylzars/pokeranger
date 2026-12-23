@@ -54,8 +54,8 @@
 
 static const ObjDescName gItemObjDescNames[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
 
-static inline s32 func_020b0838_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL func_020b0838_inline(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 enum Unk020b0364A { Unk020b0364A_0 };

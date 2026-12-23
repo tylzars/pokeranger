@@ -31,7 +31,7 @@ s32 GetTwoEndFreeSize(TwoEndHeap *heap, s32 alignment) {
     return space;
 }
 
-s32 HasFreedBlock(TwoEndHeap *heap) {
+BOOL HasFreedBlock(TwoEndHeap *heap) {
     u32 link = *(u32 *) (*heap->mLowEnd & ~BLOCK_TAG_MASK);
     while (link != 0) {
         if (link & BLOCK_FREE) {
@@ -49,7 +49,7 @@ s32 HasFreedBlock(TwoEndHeap *heap) {
     return FALSE;
 }
 
-s32 HasBlockOfSpan(TwoEndHeap *heap, u32 span) {
+BOOL HasBlockOfSpan(TwoEndHeap *heap, u32 span) {
     u32 *next;
     u32 *header = heap->mLowEnd;
     u32 link;
@@ -86,7 +86,7 @@ s32 IsEndBlock(TwoEndHeap *heap, u32 block) {
     return result;
 }
 
-s32 IsInUsedBlock(TwoEndHeap *heap, u32 address) {
+BOOL IsInUsedBlock(TwoEndHeap *heap, u32 address) {
     u32 *header = heap->mLowEnd;
     u32 *next = (u32 *) (*header & ~BLOCK_TAG_MASK);
     while (next != NULL) {

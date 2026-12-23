@@ -24,7 +24,7 @@ struct WazaSound {
     /* 150 */ u8 mUseFullVolume;
 };
 
-s32 HasFreeWazaPlayer(WazaSound *waza);
+BOOL HasFreeWazaPlayer(WazaSound *waza);
 
 void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames);
 

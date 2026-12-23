@@ -13,8 +13,8 @@ YakumonoCsv *gYakumonoCsv;
 
 #pragma thumb on
 
-static inline s32 IsYakumonoFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsYakumonoFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 GetYakumonoFileSize(CompressibleFile *file, s32 count) {
