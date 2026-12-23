@@ -2,6 +2,7 @@
 #include "Save/game_data.h"
 #include "Collision/hit_area.h"
 #include "Effect/polygon_effect.h"
+#include "Effect/effect_ids.h"
 
 // Percent rate for a hit type, 0 for none.
 u32 Pokemon::GetHitRate(u32 hitType) {
@@ -274,7 +275,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (ignoreHits != 0 || time10 == 0 || source == NULL) {
                 break;
             }
-            if (GetHitEffectId(source) != 0x157) {
+            if (GetHitEffectId(source) != EFFECT_ID_MIZU_AWA_L_LINE_BURST) {
                 if (IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }

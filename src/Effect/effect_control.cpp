@@ -1,4 +1,5 @@
 #include "Effect/effect_control.h"
+#include "Effect/effect_ids.h"
 #include "fixed_arctangent.h"
 #include "Math/arc_cosine.h"
 #include "Effect/emitter_functions.h"
@@ -381,7 +382,7 @@ void AdvanceEffectWave(EffectControl *effect) {
     s32 wave;
     s32 offsetY;
     s32 phase;
-    if (effect->mEffectId != 0x127) {
+    if (effect->mEffectId != EFFECT_ID_KAENHOUSYA_M) {
         wave = LookupCos(effect->mUnk_348);
     } else {
         wave = LookupSin(effect->mUnk_348);
@@ -828,27 +829,32 @@ void DrawEffect(EffectControl *effect, s32 tint) {
             // Some species leave one effect of their own undrawn while a draw flag is set on them.
             ownerNumber = owner->GetCharacterId();
             if (ownerNumber == SPECIES_DIGDA || ownerNumber == SPECIES_DAGTRIO || ownerNumber == SPECIES_TUTININ) {
-                if (effect->mEffectId == 101 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
+                if (effect->mEffectId == EFFECT_ID_DIGFOOTMARK_E &&
+                    (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == SPECIES_BETBETER) {
-                if (effect->mEffectId == 100 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
+                if (effect->mEffectId == EFFECT_ID_BETO_ASHIATO_L_BETBETER &&
+                    (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == SPECIES_BETBETON) {
-                if (effect->mEffectId == 0x176 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
+                if (effect->mEffectId == EFFECT_ID_BETO_ASHIATO_L_BETBETON &&
+                    (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == SPECIES_MAGUMAGGU) {
-                if (effect->mEffectId == 0x13f && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
+                if (effect->mEffectId == EFFECT_ID_MAGU_ASHIATO_L_MAGUMAGGU &&
+                    (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }
             if (ownerNumber == SPECIES_MAGUKARUGO) {
-                if (effect->mEffectId == 0x179 && (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
+                if (effect->mEffectId == EFFECT_ID_MAGU_ASHIATO_L_MAGUKARUGO &&
+                    (owner->mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {
                     return;
                 }
             }

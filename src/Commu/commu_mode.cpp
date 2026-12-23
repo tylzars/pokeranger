@@ -1485,7 +1485,7 @@ BOOL CommuSetString::Update(u16 *text, s32 scrollY, s32 scrollX) {
             }
             {
                 u32 letter;
-                u16 *keys = GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_KEY_CHARS) + (x + y * 18);
+                u16 *keys = GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_KEY_CHARS) + (x + y * 18);
                 letter = *keys;
                 mKeyCursor->Place(8, x * 13 + 14, 157 - (y + 1) * 15, 0x400, 15);
                 // Keys that hold either of two special characters type nothing.
@@ -2089,8 +2089,8 @@ void ModeCommu::LoadMainBg2(u32 guideTextId) {
     SetBgScreenMap(&mMainBg2, mMainBg2ScreenMap);
     InitBg(&mMainBg2, 2, 0x4000, 0x40, 0x400);
     SetupBg(&mMainBg2, mMainBg2Desc, 2, 0, 0);
-    PrintTitleText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_RANGER_NET));
-    PrintGuideText(GetKindText(gMessageTextMgr, 17, guideTextId));
+    PrintTitleText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_RANGER_NET));
+    PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, guideTextId));
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
@@ -2353,7 +2353,8 @@ void ModeCommu::InitMenuButtons() {
         SetTouchObjArea(&mMenuButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
         mMenuButtons[0]->mCursorObj.mTouchEnabled = 1;
         SetCursorObjParked(&mMenuButtons[0]->mCursorObj, 1);
-        PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_PLAY_DELIVERY_MISSION), FALSE);
+        PrintMenuButtonText(0, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_PLAY_DELIVERY_MISSION),
+                            FALSE);
     }
     if (mPasswordUnlocked != 0 && IsStampUndated(gGameData) != FALSE && IsStampStateSet(gGameData) == FALSE) {
         if (mMenuButtons[1] == 0) {
@@ -2365,7 +2366,8 @@ void ModeCommu::InitMenuButtons() {
             SetTouchObjArea(&mMenuButtons[1]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
             mMenuButtons[1]->mCursorObj.mTouchEnabled = 1;
             SetCursorObjParked(&mMenuButtons[1]->mCursorObj, 1);
-            PrintMenuButtonText(1, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_ENTER_THE_PASSWORD), FALSE);
+            PrintMenuButtonText(1, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_ENTER_THE_PASSWORD),
+                                FALSE);
         }
     } else {
         mMenuButtons[1] = 0;
@@ -2385,7 +2387,8 @@ void ModeCommu::InitEggMenuButtons() {
         SetTouchObjArea(&mMenuButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
         mMenuButtons[0]->mCursorObj.mTouchEnabled = 1;
         SetCursorObjParked(&mMenuButtons[0]->mCursorObj, 1);
-        PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_PLAY_DELIVERY_MISSION), FALSE);
+        PrintMenuButtonText(0, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_PLAY_DELIVERY_MISSION),
+                            FALSE);
     }
     if (mMenuButtons[1] == 0) {
         button = new WhitePaletteCursorObj(mMenuButtons[0]->mCursorObj);
@@ -2396,7 +2399,7 @@ void ModeCommu::InitEggMenuButtons() {
         SetTouchObjArea(&mMenuButtons[1]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
         mMenuButtons[1]->mCursorObj.mTouchEnabled = 1;
         SetCursorObjParked(&mMenuButtons[1]->mCursorObj, 1);
-        PrintMenuButtonText(1, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_CHECK_THE_EGG), FALSE);
+        PrintMenuButtonText(1, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_CHECK_THE_EGG), FALSE);
     }
     mMenuButtons[2] = 0;
 }
@@ -2700,7 +2703,7 @@ void ModeCommu::PrintBackButtonText(u32 textId) {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, textId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels,
                                   mBackButton->mCursorObj.mCharsVram->mBlock->mStart + 0x3c0, mTextPrinter.mPixelsSize);
@@ -2748,7 +2751,7 @@ void ModeCommu::PrintConfirmButtonText(u32 textId) {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, textId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels,
                                   mConfirmButton->mCursorObj.mCharsVram->mBlock->mStart + 0x600,
@@ -2762,7 +2765,7 @@ void ModeCommu::PrintStartButtonText() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_SEND_MESSAGE));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_SEND_MESSAGE));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels,
                                   mStartButton->mCursorObj.mCharsVram->mBlock->mStart + 0x900,
@@ -2776,7 +2779,7 @@ void ModeCommu::PrintDayCountText() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_DAYS_UNDER_CARE));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_DAYS_UNDER_CARE));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels,
                                   mDayCountObj->mCharsVram->mBlock->mStart, mTextPrinter.mPixelsSize);
@@ -2791,7 +2794,7 @@ void ModeCommu::PrintDayCountText() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_DAY_COUNT_NUMBER));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_DAY_COUNT_NUMBER));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels,
                                   mDayCountObj->mCharsVram->mBlock->mStart + 0x380, mTextPrinter.mPixelsSize);
@@ -2804,7 +2807,7 @@ void ModeCommu::PrintYesNoText() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_YES));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_YES));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(
         QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
@@ -2817,7 +2820,7 @@ void ModeCommu::PrintYesNoText() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_NO));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_NO));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(
         QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
@@ -2899,7 +2902,7 @@ void ModeCommu::PrintPeerInfoText(s32 peer) {
     ClearTextBuffer(&mTextPrinter);
     gMessageTextMgr->mText1 = mReceiveBuffer->mIdText;
     gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(peer));
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_TRAINER_ID_APPLICATION_NO));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TRAINER_ID_APPLICATION_NO));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg1)) + 0x40, mTextPrinter.mPixelsSize);
@@ -2908,7 +2911,7 @@ void ModeCommu::PrintPeerInfoText(s32 peer) {
     SetTextSpacing(&mTextPrinter, 0, 0);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_ASK_EGG_TRANSFER));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_ASK_EGG_TRANSFER));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mMainBg1)) + 0x15e0, mTextPrinter.mPixelsSize);
@@ -2961,13 +2964,14 @@ void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
         SetTextBuffer(&mTextPrinter, 15, 2, mTextBuffer);
         SetTextColors(&mTextPrinter, 2, 4, 0);
         ClearTextBuffer(&mTextPrinter);
-        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 5, GetDeliveryMissionPlaceId(gGameData, deliveryId)));
+        PrintText(&mTextPrinter,
+                  GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME, GetDeliveryMissionPlaceId(gGameData, deliveryId)));
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         LoadBG0CharSub(mTextPrinter.mPixels, 0x5e0, mTextPrinter.mPixelsSize);
         SetTextBuffer(&mTextPrinter, 15, 2, mTextBuffer);
         SetTextColors(&mTextPrinter, 2, 4, 0);
         ClearTextBuffer(&mTextPrinter);
-        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_CLIENT));
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_CLIENT));
         mTextPrinter.mPenX = 40;
         PrintText(&mTextPrinter, GetDeliveryMissionClient(gGameData, deliveryId));
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -2989,7 +2993,7 @@ void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
     SetTextStart(&mTextPrinter, 0, 4);
     SetTextSpacing(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, gTitleBodyIds[pairIndex].mTitleId));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, gTitleBodyIds[pairIndex].mTitleId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
     gMessageTextMgr->mNumber1 = number;
@@ -2998,7 +3002,7 @@ void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, gTitleBodyIds[pairIndex].mBodyId));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, gTitleBodyIds[pairIndex].mBodyId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 0x9e0, mTextPrinter.mPixelsSize);
 }
@@ -3011,7 +3015,7 @@ void ModeCommu::PrintPeerSendText(s32 peer) {
     SetTextStart(&mTextPrinter, 0, 4);
     SetTextSpacing(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_EGG_TRANSFER));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_EGG_TRANSFER));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 28, 6, mTextBuffer);
@@ -3021,11 +3025,11 @@ void ModeCommu::PrintPeerSendText(s32 peer) {
     ClearTextBuffer(&mTextPrinter);
     gMessageTextMgr->mText1 = mReceiveBuffer->mIdText;
     gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(peer));
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_SINNOH_TRAINER_ID));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_SINNOH_TRAINER_ID));
     mTextPrinter.mPenX = 100;
     PrintText(&mTextPrinter, mReceiveBuffer->mIdText);
     PrintTextNewline(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_APPLICATION_NO_LABEL));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_APPLICATION_NO_LABEL));
     mTextPrinter.mPenX = 100;
     PrintText(&mTextPrinter, BuildPeerIdText(GetReadyPeerId(peer)));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -3034,7 +3038,7 @@ void ModeCommu::PrintPeerSendText(s32 peer) {
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_FIORE_RANGER));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_FIORE_RANGER));
     mTextPrinter.mPenX = 100;
     PlayerRecord *playerRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
     PrintText(&mTextPrinter, playerRecord->mName);
@@ -3050,7 +3054,7 @@ void ModeCommu::PrintPasswordTitle() {
     SetTextStart(&mTextPrinter, 0, 4);
     SetTextSpacing(&mTextPrinter, 0, 0);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_PASSWORD_ENTRY));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_PASSWORD_ENTRY));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 32, mTextPrinter.mPixelsSize);
 }
@@ -3193,7 +3197,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                         SetCursorObjPaletteOffset(&mMenuButtons[0]->mCursorObj, 1);
                     }
                     PrintBackButtonText(TEXT_ID_COMMU_BACK);
-                    PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_TO_SELECT));
+                    PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_TO_SELECT));
                     mStep = 1;
                 }
             }
@@ -3226,9 +3230,11 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                             SetPasswordUnlocked(gGameData, TRUE);
                             mPasswordUnlocked = 1;
                             mStateFgmHandle.Play(SE_CON_FIND);
-                            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
+                            PrintGuideText(
+                                GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
                             LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                            PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_ENTER_PASSWORD_ADDED));
+                            PrintMessageText(
+                                GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_ENTER_PASSWORD_ADDED));
                             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
                             mStep = 5;
                         }
@@ -3240,7 +3246,8 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 // Delivery cannot be opened with nothing to deliver: say so, but not on every touch.
                 if (mEntryIndex == 0 && mHasAnyDelivery == 0) {
                     if (mTimer == 0) {
-                        PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_NO_DELIVERY_MISSIONS));
+                        PrintGuideText(
+                            GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_NO_DELIVERY_MISSIONS));
                         mFgmHandle.Play(SE_CLOSE_B);
                         mTimer = 90;
                     }
@@ -3448,7 +3455,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                 SetMenuTitleIconTarget(mHaishinIcon, 22, 21);
             }
             LoadSubBg0And1(1);
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_TO_SELECT_MISSION));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_TO_SELECT_MISSION));
             if (mListNames == NULL) {
                 mListNames = (u16 **) AllocBlock(0x1c);
             }
@@ -3525,7 +3532,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                     mSubScrollState = SCROLL_STATE_IN;
                     mStep = 8;
                 } else if (mTimer == 0) {
-                    PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_MISSIONS_AFTER_ENDING));
+                    PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_MISSIONS_AFTER_ENDING));
                     mFgmHandle.Play(SE_CLOSE_B);
                     mTimer = 90;
                 }
@@ -3539,7 +3546,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             s32 buttonIndex = (mScroll + mEntryIndex) % 5;
             if (mListButtons[buttonIndex]->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_ASK_START_MISSION));
+                PrintMessageText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_ASK_START_MISSION));
                 ShowTextWindow(TRUE, 24, 49, 232, 134);
                 mStep = 9;
             }
@@ -3629,7 +3636,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                 StopBeaconDownload();
             } else {
                 mStateFgmHandle.Play(SE_CON_SEARCH);
-                PrintGuideText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_SCANNING_FOR_MISSION));
+                PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_SCANNING_FOR_MISSION));
                 PrintBackButtonText(TEXT_ID_COMMU_CANCEL);
                 SetObjPosition(mAntennaIcon, 0xf0, 0xb4);
                 mAntennaIcon->mKind = COMMU_ANTENNA_BEACON;
@@ -3652,7 +3659,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             } else if (mTimer == 0) {
                 if (mBeaconStatus == BEACON_STATUS_FOUND || mBeaconStatus == BEACON_STATUS_DONE) {
                     if (GetBeaconInfoChunk()) {
-                        PrintGuideText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_MISSION_FOUND));
+                        PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_MISSION_FOUND));
                         mCommuChars.SetAllStates(CHAR_STATE_MITSUKETA);
                         mMachines.Lower(FALSE);
                         mTimer = 60;
@@ -3675,7 +3682,8 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
         case 10:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                PrintMessageText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
+                PrintMessageText(
+                    GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
                 ShowTextWindow(TRUE, 24, 49, 232, 134);
                 mStep = 11;
             }
@@ -3714,7 +3722,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             mStep = 4;
             LoadMainBg1(gMenuRnet1DatName, 0, 7);
             PrintMessageText(info->mDeliveryText);
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_MISSION_CAN_BE_UNLOCKED));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_MISSION_CAN_BE_UNLOCKED));
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
             InitConfirmButton(TEXT_ID_COMMU_DOWNLOAD, 0x80, 0x68, 0);
             break;
@@ -3750,7 +3758,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
                 if (IsDeliveryMissionUnlocked(gGameData, ParseDeliveryIndex(info->mDeliveryNumberText) +
                                                              DELIVERY_MISSION_FIRST_ID)) {
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                    PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_ASK_DOWNLOAD_AGAIN));
+                    PrintMessageText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_ASK_DOWNLOAD_AGAIN));
                     ShowTextWindow(TRUE, 24, 49, 232, 134);
                     mStep = 6;
                 } else {
@@ -3784,7 +3792,8 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
         case 10:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
+                PrintMessageText(
+                    GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
                 ShowTextWindow(TRUE, 24, 49, 232, 134);
                 SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 mStep = 11;
@@ -3825,7 +3834,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             // The download gives up after two minutes.
             mDownloadTimer = 0x1c20;
             mStep = 4;
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_DATA));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_DATA));
             mMachines.SetMachineDesc(1);
             mCommuChars.SetAllStates(CHAR_STATE_BIRIBIRI);
             mGaugeLevel = 0;
@@ -3880,7 +3889,8 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
         case 10:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
+                PrintMessageText(
+                    GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
                 ShowTextWindow(TRUE, 24, 49, 232, 134);
                 mStep = 11;
             }
@@ -3949,7 +3959,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             mMachines.Lower(FALSE);
             LoadMainBg1(gMenuRnet1DatName, 0, 7);
             PrintMessageText(mDeliveryText);
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_MISSION_CAN_BE_UNLOCKED));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_MISSION_CAN_BE_UNLOCKED));
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
             InitConfirmButton(TEXT_ID_COMMU_DOWNLOAD, 0x80, 0x68, 0);
             mStep = 1;
@@ -3992,7 +4002,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
                 SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 // A delivery already unlocked is asked about once more first.
                 if (mHasCartridgeDelivery != 0) {
-                    PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_ASK_DOWNLOAD_AGAIN));
+                    PrintMessageText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_ASK_DOWNLOAD_AGAIN));
                     ShowTextWindow(TRUE, 24, 49, 232, 134);
                     mStep = 6;
                 } else {
@@ -4028,7 +4038,8 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
         case 10:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
+                PrintMessageText(
+                    GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
                 ShowTextWindow(TRUE, 24, 49, 232, 134);
                 SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 mStep = 11;
@@ -4062,7 +4073,7 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
             mStep = 4;
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_DATA));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_DATA));
             mMachines.SetMachineDesc(1);
             mCommuChars.SetAllStates(CHAR_STATE_BIRIBIRI);
             mGaugeLevel = 0;
@@ -4095,7 +4106,8 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
         case 10:
             if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
+                PrintMessageText(
+                    GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_WILL_BE_CANCELED));
                 ShowTextWindow(TRUE, 24, 49, 232, 134);
                 mStep = 11;
             }
@@ -4140,7 +4152,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
             mMachines.SetMachineDesc(0);
             mMachines.mHyouji.SetDescAndLevel(1, 0);
             PrintBackButtonText(TEXT_ID_COMMU_EXIT);
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_COMPLETE));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_COMPLETE));
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
             SetWindow0Planes(0x1f, TRUE);
@@ -4214,7 +4226,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
                     }
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
                     gMessageTextMgr->mText1 = mDeliveryText;
-                    PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_EGG_MISSION_ASSIGNED));
+                    PrintMessageText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_EGG_MISSION_ASSIGNED));
                     ShowTextWindow(FALSE, 24, 49, 232, 134);
                     mStep = 10;
                     break;
@@ -4246,14 +4258,14 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
             mWeakLinkTimer = 0x1c20;
             mStep = 4;
             LoadMainBg1(gMenuRnet1DatName, 0, 7);
-            PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_SIGNAL_WEAK));
+            PrintMessageText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_SIGNAL_WEAK));
             ShowTextWindow(FALSE, 24, 49, 232, 134);
             SetObjPosition(mWeakLinkIcon, 200, 104);
             mWeakLinkIcon->SetVisible(TRUE);
             break;
         case 4:
             if (GetReceivedChunkCount() * 7 / GetDownloadChunkCount() == 7 || GetBeaconLinkLevel() > 1) {
-                PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_SCREEN_MESSAGE));
+                PrintMessageText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_SCREEN_MESSAGE));
                 mTimer = 60;
                 mStep = 10;
             } else {
@@ -4292,7 +4304,7 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
             mStep = 4;
             mMachines.SetMachineDesc(0);
             mCommuChars.SetAllStates(CHAR_STATE_ZANNEN);
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, gErrorTextIds[mErrorIndex]));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, gErrorTextIds[mErrorIndex]));
             PrintBackButtonText(TEXT_ID_COMMU_CANCEL);
             mTimer = 60;
             break;
@@ -4382,7 +4394,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
             mStep = 1;
             break;
         case 1:
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
             PrintTitleAndBody(mEggKind, 0);
             mStep = 2;
             break;
@@ -4460,10 +4472,10 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
             PrintTitleAndBody(9, 0);
             // Coming back from the confirm screen, wait for the old link to close first.
             if (mPrevState == COMMU_STATE_PEER_CONFIRM) {
-                PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_FOLLOW_DIAMOND_OR_PEARL));
+                PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_FOLLOW_DIAMOND_OR_PEARL));
                 mStep = 1;
             } else {
-                PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_SEND_MESSAGE));
+                PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_SEND_MESSAGE));
                 InitStartButton();
                 mTimer = 30;
                 mStep = 4;
@@ -4510,8 +4522,8 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
         case 6:
             mTimer -= 1;
             if (mTimer == 0) {
-                PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_FOLLOW_DIAMOND_OR_PEARL));
-                PrintStatusText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_SENDING_RECRUITMENT));
+                PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_FOLLOW_DIAMOND_OR_PEARL));
+                PrintStatusText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_SENDING_RECRUITMENT));
                 QueueSubBgPalettes(2);
                 PrintTitleAndBody(10, 0);
                 mSubScrollState = SCROLL_STATE_IN;
@@ -4545,7 +4557,8 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                         if (CountPeers()) {
                             mPeerStep = COMMU_PEER_STEP_CONNECTED;
                             StartReadyReceive();
-                            PrintStatusText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TRAINER_RESPONDED));
+                            PrintStatusText(
+                                GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TRAINER_RESPONDED));
                             PrintTitleAndBody(11, 0);
                             // A peer connected: give it a couple of minutes to say it is ready.
                             mFgmHandle.Play(SE_CON_FIND);
@@ -4554,8 +4567,10 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                         } else {
                             mTimer -= 1;
                             if (mTimer == 0) {
-                                PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
-                                PrintStatusText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_NO_RESPONSE));
+                                PrintGuideText(
+                                    GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
+                                PrintStatusText(
+                                    GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_NO_RESPONSE));
                                 mPeerStep = COMMU_PEER_STEP_NONE_FOUND;
                                 mTimer = 60;
                                 mStateFgmHandle.Stop(0);
@@ -4568,8 +4583,9 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                     case COMMU_PEER_STEP_READY_WAIT:
                         mTimer -= 1;
                         if (mTimer == 0 || HasConnectedPeer() == FALSE) {
-                            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
-                            PrintStatusText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_LINK_FAILED));
+                            PrintGuideText(
+                                GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
+                            PrintStatusText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_LINK_FAILED));
                             mPeerStep = COMMU_PEER_STEP_READY_FAILED;
                             mTimer = 60;
                             mStateFgmHandle.Stop(0);
@@ -4578,7 +4594,8 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                             }
                         } else if (CountReadyPeers()) {
                             mFgmHandle.Play(SE_HEAL03);
-                            PrintStatusText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_LINK_ESTABLISHED));
+                            PrintStatusText(
+                                GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_LINK_ESTABLISHED));
                             mTimer = 30;
                             mPeerStep = COMMU_PEER_STEP_READY_PRESS_WAIT;
                         }
@@ -4604,8 +4621,9 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                                 mSubScrollState = SCROLL_STATE_OUT;
                             }
                         } else {
-                            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
-                            PrintStatusText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_LINK_FAILED));
+                            PrintGuideText(
+                                GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_SCREEN_GUIDE));
+                            PrintStatusText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_LINK_FAILED));
                             mPeerStep = COMMU_PEER_STEP_READY_FAILED;
                             mTimer = 60;
                             mStateFgmHandle.Stop(0);
@@ -4680,8 +4698,8 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
         case 0:
             mListCount = CountReadyPeers();
             if (mListCount != 0) {
-                PrintTitleText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_APPLICATION_NO_TITLE));
-                PrintGuideText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_SELECT_APPLICATION_NO));
+                PrintTitleText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_APPLICATION_NO_TITLE));
+                PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_SELECT_APPLICATION_NO));
                 QueueSubBgPalettes(2);
                 PrintTitleAndBody(12, mListCount);
                 mSubScrollState = SCROLL_STATE_IN;
@@ -4780,7 +4798,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                         FreeBlock(mPeerIds);
                         mPeerIds = NULL;
                     }
-                    PrintTitleText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_RANGER_NET));
+                    PrintTitleText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_RANGER_NET));
                     SetState(COMMU_STATE_PEER_CONFIRM);
                 }
             }
@@ -4829,13 +4847,13 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                         FreeBlock(mPeerIds);
                         mPeerIds = NULL;
                     }
-                    PrintTitleText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_RANGER_NET));
+                    PrintTitleText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_RANGER_NET));
                     ReturnToTopMenu();
                 }
             }
             break;
         case 18:
-            PrintStatusText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_LINK_BROKEN));
+            PrintStatusText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_LINK_BROKEN));
             mStep = 20;
             break;
         case 20:
@@ -4891,7 +4909,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 if (IsTransferReceiveDone()) {
                     LoadMainBg1("mainmenu/menu_rnet7.dat", 0x80, 0);
                     mMainScrollState = SCROLL_STATE_IN;
-                    PrintGuideText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_TOUCH_TRANSFER));
+                    PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TOUCH_TRANSFER));
                     QueueSubBgPalettes(2);
                     PrintTitleAndBody(13, 0);
                     mSubScrollState = SCROLL_STATE_IN;
@@ -4944,7 +4962,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             if (mConfirmButton->mCursorObj.mPressTimer == 0) {
                 // Ask yes or no over a dimmed screen.
                 mStep = 8;
-                PrintGuideText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_SELECT_YES_TO_TRANSFER));
+                PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_SELECT_YES_TO_TRANSFER));
                 reg_G2_WIN0H = 0x18e8;
                 reg_G2_WIN0V = 0x548f;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
@@ -4985,7 +5003,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             }
             break;
         case 19:
-            PrintStatusText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_LINK_BROKEN));
+            PrintStatusText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_LINK_BROKEN));
             mStep = 20;
             break;
         case 20:
@@ -5098,7 +5116,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             mEggs.SetAllStates(COMMU_EGG_STATE_MOVE_IN);
             LoadMainBg1("mainmenu/menu_rnet5.dat", 0x80, 0);
             mMainScrollState = SCROLL_STATE_IN;
-            PrintGuideText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_TRANSFERRING_EGG));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_TRANSFERRING_EGG));
             LoadSubBg0And1(4);
             PrintPeerSendText(0);
             mSubScrollState = SCROLL_STATE_IN;
@@ -5243,7 +5261,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             }
             break;
         case 19:
-            PrintStatusText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_EGG_TRANSFER_FAILED));
+            PrintStatusText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_EGG_TRANSFER_FAILED));
             PrintGuideText(gBlankText);
             mStep = 20;
             break;
@@ -5275,7 +5293,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 // Done: show the closing text before a press is accepted.
                 if (mTimer != 0) {
                     if (mTimer == 30) {
-                        PrintGuideText(GetKindText(gMessageTextMgr, 0x11, TEXT_ID_COMMU_EGG_TRANSFERRED));
+                        PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_EGG_TRANSFERRED));
                     }
                     if (--mTimer != 0) {
                         reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
@@ -5346,7 +5364,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
             PrintPasswordText(mPassword);
             break;
         case 1:
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_PLEASE_ENTER_PASSWORD));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_PLEASE_ENTER_PASSWORD));
             PrintPasswordTitle();
             mStep = 2;
             break;
@@ -5371,11 +5389,11 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
                     // The text is checked against a stored digest, not the password itself.
                     mPasswordKeys->mEnabled = 0;
                     if (DoesTextMatchDigest(mPassword, 12)) {
-                        PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_PASSWORD_CONFIRMED));
+                        PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_PASSWORD_CONFIRMED));
                         mStep = 6;
                         mTimer = 10;
                     } else {
-                        PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_INCORRECT_PASSWORD));
+                        PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_INCORRECT_PASSWORD));
                         mStep = 5;
                     }
                 }
@@ -5398,7 +5416,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
                 mPasswordKeys->Reset();
                 mPasswordKeys->mEnabled = 1;
                 PrintPasswordText(mPassword);
-                PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_PLEASE_ENTER_PASSWORD));
+                PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_PLEASE_ENTER_PASSWORD));
                 mStep = 4;
             }
             break;
@@ -5454,7 +5472,7 @@ FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
             if (mCommuChars.mCommuChars[0]->mMoving == 0 && mCommuChars.mCommuChars[1]->mMoving == 0) {
                 if (--mTimer == 0) {
                     mMachines.SetMachineDesc(1);
-                    PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_DATA));
+                    PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_DATA));
                     mStateFgmHandle.Play(SE_CON_DOWNLOAD);
                     mTimer = 0;
                     mStep = 4;
@@ -5493,7 +5511,7 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
             mCommuChars.SetAllStates(CHAR_STATE_YATTA);
             mMachines.SetMachineDesc(0);
             mMachines.mHyouji.SetDescAndLevel(1, 0);
-            PrintGuideText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_UNLOCKING_COMPLETE));
+            PrintGuideText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_UNLOCKING_COMPLETE));
             SetStampStateByPassword(gGameData);
             mTimer = 120;
             mStep = 12;
@@ -5545,7 +5563,7 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
                     }
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
                     gMessageTextMgr->mText1 = gRecoverEggText;
-                    PrintMessageText(GetKindText(gMessageTextMgr, 17, TEXT_ID_COMMU_EGG_MISSION_ASSIGNED));
+                    PrintMessageText(GetKindText(gMessageTextMgr, TEXT_KIND_COMMU, TEXT_ID_COMMU_EGG_MISSION_ASSIGNED));
                     ShowTextWindow(FALSE, 24, 49, 232, 134);
                     mStep = 10;
                     break;

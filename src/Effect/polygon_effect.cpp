@@ -1,6 +1,7 @@
 #pragma thumb off
 
 #include "Effect/polygon_effect.h"
+#include "Effect/effect_ids.h"
 #include "vector_by_matrix_multiply.h"
 #include "Map/map.h"
 #include "Graphics/geometry_commands.h"
@@ -922,7 +923,7 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
                 }
             }
         }
-        SetEffectHandle(&handle, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x105, owner,
+        SetEffectHandle(&handle, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, EFFECT_ID_TURUNOMUCHI_M, owner,
                                              &effect->mCurveBeamParams.mAttachedEffectPosition, 0, 0, 0, hitMask, 0,
                                              EFFECT_END_ANIM_LOOPS));
         effect->mEffectHandle.mEmitter = handle.mEmitter;

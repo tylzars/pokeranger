@@ -46,7 +46,7 @@ s32 AppendTextAt(s32 pos, u16 *dest, u16 *text, BOOL addsTerminator) {
 }
 
 s32 AppendMenuMessageAt(s32 pos, u16 *dest, u32 messageId, BOOL addsTerminator) {
-    return AppendTextAt(pos, dest, GetKindText(gMessageTextMgr, 22, messageId), addsTerminator);
+    return AppendTextAt(pos, dest, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, messageId), addsTerminator);
 }
 
 // Decimal of digitCount places; leading zeros become spaces unless kept.
@@ -3296,7 +3296,7 @@ void MenuMiniMapNormal::PrintSummary() {
 
     buf = (u16 *) AllocBlock(200);
     mapParams = &gMapMgr->mMapParams[mParams.mMapId];
-    text = GetKindText(gMessageTextMgr, 5, mapParams->mNameTextIndex);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME, mapParams->mNameTextIndex);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, pixels);
     holder = gFontHolder;
@@ -3348,7 +3348,7 @@ void MenuMiniMapNormal::PrintSummary() {
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_FRIENDS);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_FRIENDS);
     PrintText(&mTextPrinter, text);
     // The line with how many Pokemon are held and how many can be.
     AppendMenuMessageAt(AppendNumberAt(AppendMenuMessageAt(AppendPokemonLimitCount(0, buf), buf,
@@ -3402,7 +3402,7 @@ void MenuMiniMapNormal::PrintSummary() {
     if ((secondTextIndex & 0xffff) == 13 && GetVariable(gMissionState, VARIABLE_VOLCANO_B_REPLACED) == 1) {
         secondTextIndex = 14;
     }
-    secondText = GetKindText(gMessageTextMgr, 6, secondTextIndex);
+    secondText = GetKindText(gMessageTextMgr, TEXT_KIND_MAP_TEXT, secondTextIndex);
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -3642,7 +3642,7 @@ void MenuMiniMapCapture::PrintSummary() {
     CompressibleFile secondFile;
     u32 *textPixels;
     buf = (u16 *) AllocBlock(200);
-    text = GetKindText(gMessageTextMgr, 5, gMapMgr->mMapParams[mParams.mMapId].mNameTextIndex);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME, gMapMgr->mMapParams[mParams.mMapId].mNameTextIndex);
     textPixels = mTextPixels;
     pixels = textPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, pixels);
@@ -3697,7 +3697,7 @@ void MenuMiniMapCapture::PrintSummary() {
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_CAPTURED_LABEL);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_CAPTURED_LABEL);
     PrintText(&mTextPrinter, text);
     mTextPrinter.mPenX = 92;
     PrintText(&mTextPrinter, buf);
@@ -3705,7 +3705,7 @@ void MenuMiniMapCapture::PrintSummary() {
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x500;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
-    scoreLabel = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_CURRENT_SCORE);
+    scoreLabel = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_CURRENT_SCORE);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 4, pixels + 0x1c0);
     secondHolder = gFontHolder;
@@ -4055,7 +4055,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     SetTextStart(&menu->mTextPrinter, 30, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 3);
     ClearTextBuffer(&menu->mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_RANGER_ID);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_RANGER_ID);
     PrintText(&menu->mTextPrinter, text);
     // The ID is shown as two groups of four digits.
     AppendNumberAt(
@@ -4072,7 +4072,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 8, 0);
     ClearTextBuffer(&menu->mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_PLAYER_NAME);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_PLAYER_NAME);
     PrintText(&menu->mTextPrinter, text);
     AppendTextAt(0, textBuffer, (u16 *) (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) + 1, 1);
     menu->mTextPrinter.mPenX = 100;
@@ -4085,14 +4085,14 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x2b0);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     ClearTextBuffer(&menu->mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_STATUS);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_STATUS);
     PrintText(&menu->mTextPrinter, text);
     menu->mTextPrinter.mPenX = 100;
     if (FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) == MISSION_ID_NONE) {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_STATUS_PATROL);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_STATUS_PATROL);
         PrintText(&menu->mTextPrinter, text);
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_STATUS_MISSION);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_STATUS_MISSION);
         PrintText(&menu->mTextPrinter, text);
     }
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
@@ -4102,7 +4102,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x3e0);
     ClearTextBuffer(&menu->mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_STYLER_LEVEL);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_STYLER_LEVEL);
     PrintText(&menu->mTextPrinter, text);
     AppendUnpaddedNumberAt(0, textBuffer, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mLevel, 1);
     menu->mTextPrinter.mPenX = 100;
@@ -4146,7 +4146,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
                        textBuffer, nextExperience, 5, 0, 1);
         text = textBuffer;
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_BLANK);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_BLANK);
     }
     ClearTextBuffer(&menu->mTextPrinter);
     menu->mTextPrinter.mPenX = 60;
@@ -4158,7 +4158,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x640);
     ClearTextBuffer(&menu->mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_LINE_LENGTH);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_LINE_LENGTH);
     PrintText(&menu->mTextPrinter, text);
     AppendNumberAt(0, textBuffer, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mShownLineLength, 3, 0,
                    1);
@@ -4700,7 +4700,7 @@ void MenuNoteBase::PrintPlaceName() {
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 3, 2, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    u16 *text = GetKindText(gMessageTextMgr, 5, mapParams->mNameTextIndex);
+    u16 *text = GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME, mapParams->mNameTextIndex);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -5016,7 +5016,8 @@ void MenuMissionQuestBase::PrintDetail() {
     missionText = (u16 *) AllocBlock(0x200);
     if (mMissionId >= DELIVERY_MISSION_FIRST_ID && mMissionId < 0x1040) {
         CopyDetailText(titleText, GetDeliveryMissionTitle(gGameData, mMissionId));
-        CopyDetailText(placeText, GetKindText(gMessageTextMgr, 5, GetDeliveryMissionPlaceId(gGameData, mMissionId)));
+        CopyDetailText(placeText, GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME,
+                                              GetDeliveryMissionPlaceId(gGameData, mMissionId)));
         CopyDetailText(clientText, GetDeliveryMissionClient(gGameData, mMissionId));
         CopyDetailText(missionText, GetDeliveryMissionText(gGameData, mMissionId));
         AppendMenuMessageAt(0, labelBuffer, TEXT_ID_MENU_CLIENT, 1);
@@ -5028,13 +5029,15 @@ void MenuMissionQuestBase::PrintDetail() {
         if (missionIndex < 0) {
             missionIndex = 0;
         }
-        CopyDetailText(titleText, GetKindText(gMessageTextMgr, 7, missionData->mScenarioList[missionIndex].mTitleId));
+        CopyDetailText(titleText, GetKindText(gMessageTextMgr, TEXT_KIND_SCENARIO_NAME,
+                                              missionData->mScenarioList[missionIndex].mTitleId));
         missionData = gMissionData;
         missionIndex = mMissionId - 0x1000;
         if (missionIndex < 0) {
             missionIndex = 0;
         }
-        CopyDetailText(placeText, GetKindText(gMessageTextMgr, 5, missionData->mScenarioList[missionIndex].mPlaceId));
+        CopyDetailText(placeText, GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME,
+                                              missionData->mScenarioList[missionIndex].mPlaceId));
         missionData = gMissionData;
         i = mMissionId;
         rawIndex = i - 0x1000;
@@ -5047,8 +5050,8 @@ void MenuMissionQuestBase::PrintDetail() {
             if (missionIndex < 0) {
                 missionIndex = 0;
             }
-            CopyDetailText(clientText,
-                           GetKindText(gMessageTextMgr, 9, missionData->mScenarioList[missionIndex].mClientId));
+            CopyDetailText(clientText, GetKindText(gMessageTextMgr, TEXT_KIND_NPC_NAME,
+                                                   missionData->mScenarioList[missionIndex].mClientId));
             AppendMenuMessageAt(0, labelBuffer, TEXT_ID_MENU_CLIENT, 1);
             clientLabel = labelBuffer;
         } else {
@@ -5061,7 +5064,8 @@ void MenuMissionQuestBase::PrintDetail() {
         if (missionIndex < 0) {
             missionIndex = 0;
         }
-        CopyDetailText(missionText, GetKindText(gMessageTextMgr, 8, missionData->mScenarioList[missionIndex].mTextId));
+        CopyDetailText(missionText, GetKindText(gMessageTextMgr, TEXT_KIND_SCENARIO_TEXT,
+                                                missionData->mScenarioList[missionIndex].mTextId));
     }
     SetTextBuffer(&mTextPrinter, 23, 2, mTextPixels);
     holder = LoadFont(0);
@@ -5488,7 +5492,7 @@ void MenuRangerTest::PrintDetail() {
     SetTextColors(&mTextPrinter, 1, 3, 2);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     EnumInt trialIndex1 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 12, gTrialData->mTable[trialIndex1].mNameTextId != 0);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_TRIAL_NAME, gTrialData->mTable[trialIndex1].mNameTextId != 0);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -5498,7 +5502,7 @@ void MenuRangerTest::PrintDetail() {
     LoadBG1CharSub(mTextPrinter.mPixels, 0x20, pixelsSize1);
     SetTextBuffer(&mTextPrinter, 15, 2, mTextPixels);
     EnumInt trialIndex2 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 13, gTrialData->mTable[trialIndex2].mRankNameTextId != 0);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_TRIAL_RANKNAME, gTrialData->mTable[trialIndex2].mRankNameTextId != 0);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -5506,14 +5510,14 @@ void MenuRangerTest::PrintDetail() {
     LoadBG1CharSub(mTextPrinter.mPixels, 0x5e0, pixelsSize2);
     SetTextBuffer(&mTextPrinter, 15, 2, mTextPixels);
     EnumInt trialIndex3 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 14, gTrialData->mTable[trialIndex3].mTypeNameTextId != 0);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_TRIAL_TYPENAME, gTrialData->mTable[trialIndex3].mTypeNameTextId != 0);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG1CharSub(mTextPrinter.mPixels, 0x9a0, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 26, 10, mTextPixels);
     EnumInt trialIndex4 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 15, gTrialData->mTable[trialIndex4].mTextId != 0);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_TRIAL_TEXT, gTrialData->mTable[trialIndex4].mTextId != 0);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -5954,7 +5958,7 @@ void MenuSetUpBase::PrintBgLabels() {
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_CHANGE_GAME_SETTINGS));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_CHANGE_GAME_SETTINGS));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
@@ -5971,7 +5975,8 @@ void MenuSetUpBase::PrintBgLabels() {
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TOUCH_TO_CHANGE_SETTINGS));
+    PrintTextCentered(&mTextPrinter,
+                      GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_TOUCH_TO_CHANGE_SETTINGS));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
@@ -6788,17 +6793,17 @@ void MenuPokemon::PrintProfile() {
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x100);
     ClearTextBuffer(&mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_GROUP_LABEL);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_GROUP_LABEL);
     PrintText(&mTextPrinter, text);
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         EnumInt typeSpecies = (EnumInt) mSpecies;
-        text = GetKindText(gMessageTextMgr, 22,
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU,
                            gTypeNameTextIds[gPokemonDataTable->mEntries[typeSpecies].mRecord->mTypeIndex]);
         PrintText(&mTextPrinter, text);
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -6806,17 +6811,17 @@ void MenuPokemon::PrintProfile() {
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x200);
     ClearTextBuffer(&mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_WAZA_LABEL);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_WAZA_LABEL);
     PrintText(&mTextPrinter, text);
     if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE ||
         mParams.mDetailsHidden == 1) {
         mTextPrinter.mPenX = 75;
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
         PrintText(&mTextPrinter, text);
     } else if (mSpecies != 0 && gPokemonDataTable->mEntries[mSpecies].mRecord->mFieldParams->mWazaKind == 0) {
         // Text is written for the Waza only when the Pokemon has none; otherwise icons show it.
         mTextPrinter.mPenX = 75;
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_NONE);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_NONE);
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -6824,7 +6829,7 @@ void MenuPokemon::PrintProfile() {
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x300);
     ClearTextBuffer(&mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_LINE_TYPE_LABEL);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_LINE_TYPE_LABEL);
     PrintText(&mTextPrinter, text);
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
@@ -6835,7 +6840,7 @@ void MenuPokemon::PrintProfile() {
             gLineTypeTextIds[gPokemonDataTable->mEntries[lineTypeSpecies].mRecord->mCaptureParams->mLineType], 1);
         PrintText(&mTextPrinter, textBuffer);
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -6845,7 +6850,7 @@ void MenuPokemon::PrintProfile() {
     if (mParams.mDetailsHidden == 0) {
         text = GetPokemonName(gMessageTextMgr, (u16) mSpeciesNo, 0);
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
     }
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, text);
@@ -6894,7 +6899,7 @@ void MenuPokemon::PrintDescription() {
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_FRIENDS);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_FRIENDS);
     PrintText(&mTextPrinter, text);
     length = AppendPokemonLimitCount(0, textBuffer);
     length = AppendMenuMessageAt(length, textBuffer, TEXT_ID_MENU_POKEMON_COUNT_SEPARATOR, 0);
@@ -6914,9 +6919,9 @@ void MenuPokemon::PrintDescription() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
-        text = GetKindText(gMessageTextMgr, 20, mSpeciesNo);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_POKEWAZA, mSpeciesNo);
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
     }
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
@@ -7365,32 +7370,32 @@ void MenuPokemonTap::PrintProfile() {
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x100);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_GROUP_LABEL));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_GROUP_LABEL));
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         species = (EnumInt) mSpecies;
         PrintText(&mTextPrinter,
-                  GetKindText(gMessageTextMgr, 22,
+                  GetKindText(gMessageTextMgr, TEXT_KIND_MENU,
                               gTypeNameTextIds[gPokemonDataTable->mEntries[species].mRecord->mTypeIndex]));
     } else {
-        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS));
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x13a0,
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x200);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_WAZA_LABEL));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_WAZA_LABEL));
     if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE ||
         mParams.mDetailsHidden == 1) {
         mTextPrinter.mPenX = 75;
-        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS));
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS));
     } else {
         species = (EnumInt) mSpecies;
         if (gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind == 0) {
             mTextPrinter.mPenX = 75;
-            PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_NONE));
+            PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_NONE));
         }
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -7398,7 +7403,7 @@ void MenuPokemonTap::PrintProfile() {
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x300);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_LINE_TYPE_LABEL));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_LINE_TYPE_LABEL));
     mTextPrinter.mPenX = 75;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
@@ -7408,7 +7413,7 @@ void MenuPokemonTap::PrintProfile() {
                             1);
         PrintText(&mTextPrinter, textBuffer);
     } else {
-        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS));
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1ba0,
@@ -7417,7 +7422,7 @@ void MenuPokemonTap::PrintProfile() {
     if (mParams.mDetailsHidden == 0) {
         text = GetPokemonName(gMessageTextMgr, (u16) mSpeciesNo, 0);
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
     }
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, text);
@@ -7437,7 +7442,7 @@ void MenuPokemonTap::PrintDescription() {
     FontHolder *holder;
     SetTextBuffer(&mTextPrinter, 15, 2, mDescriptionTextPixels);
     ClearTextBuffer(&mTextPrinter);
-    text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_FRIENDS);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_FRIENDS);
     PrintText(&mTextPrinter, text);
     length = AppendPokemonLimitCount(0, textBuffer);
     length = AppendMenuMessageAt(length, textBuffer, TEXT_ID_MENU_POKEMON_COUNT_SEPARATOR, 0);
@@ -7457,9 +7462,9 @@ void MenuPokemonTap::PrintDescription() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
-        text = GetKindText(gMessageTextMgr, 20, mSpeciesNo);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_POKEWAZA, mSpeciesNo);
     } else {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
     }
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
@@ -7730,11 +7735,11 @@ void MenuPokemonNewEntry::PrintProfile() {
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x100);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_GROUP_LABEL));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_GROUP_LABEL));
     mTextPrinter.mPenX = 75;
     EnumInt typeSpecies = (EnumInt) mParams.mSpecies;
     PrintText(&mTextPrinter,
-              GetKindText(gMessageTextMgr, 22,
+              GetKindText(gMessageTextMgr, TEXT_KIND_MENU,
                           gTypeNameTextIds[gPokemonDataTable->mEntries[typeSpecies].mRecord->mTypeIndex]));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x13a0,
@@ -7743,18 +7748,18 @@ void MenuPokemonNewEntry::PrintProfile() {
     SetTextColors(&mTextPrinter, 2, 3, 1);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x200);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_WAZA_LABEL));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_WAZA_LABEL));
     EnumInt wazaSpecies = (EnumInt) mParams.mSpecies;
     if (gPokemonDataTable->mEntries[wazaSpecies].mRecord->mFieldParams->mWazaKind == 0) {
         mTextPrinter.mPenX = 75;
-        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_NONE));
+        PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_NONE));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x17a0,
                                    mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, GetTextPixels() + 0x300);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_LINE_TYPE_LABEL));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_LINE_TYPE_LABEL));
     EnumInt lineTypeSpecies = (EnumInt) mParams.mSpecies;
     AppendMenuMessageAt(
         0, textBuffer,
@@ -7784,7 +7789,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     SetTextColors(&mTextPrinter, 2, 4, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_ENTRIES));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_ENTRIES));
     AppendNumberAt(0, textBuffer, mZukanList.mCapturedCount, 3, 0, 1);
     mTextPrinter.mPenX = 95;
     PrintText(&mTextPrinter, textBuffer);
@@ -7795,7 +7800,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, printedPixels, dest, pixelsSize);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
-    u16 *text = GetKindText(gMessageTextMgr, 20, mParams.mNoInKind);
+    u16 *text = GetKindText(gMessageTextMgr, TEXT_KIND_POKEWAZA, mParams.mNoInKind);
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
     SetTextColors(&mTextPrinter, 2, 4, 1);
@@ -7986,9 +7991,9 @@ void MenuYakumono::PrintProfile() {
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_REQUIRED));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_REQUIRED));
     PrintTextNewline(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_WAZA_HEADING));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_WAZA_HEADING));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     u16 labelSize = mTextPrinter.mPixelsSize;
     u32 labelDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1560;
@@ -8002,8 +8007,8 @@ void MenuYakumono::PrintProfile() {
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
     EnumInt yakumonoIndex = (EnumInt) mParams.mNoInKind;
-    PrintTextCentered(&mTextPrinter,
-                      GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[yakumonoIndex].mNameTextId));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_YAKUMONO_NAME,
+                                                 gYakumonoCsv->mYakumono[yakumonoIndex].mNameTextId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     u16 nameSize = mTextPrinter.mPixelsSize;
     u32 nameDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1c60;
@@ -8022,7 +8027,7 @@ void MenuYakumono::PrintDescription() {
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    text = GetKindText(gMessageTextMgr, 5, mapParams->mNameTextIndex);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME, mapParams->mNameTextIndex);
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -8041,7 +8046,8 @@ void MenuYakumono::PrintDescription() {
     SetTextSpacing(&mTextPrinter, 0, 5);
     ClearTextBuffer(&mTextPrinter);
     EnumInt yakumonoIndex = (EnumInt) mParams.mNoInKind;
-    text = GetKindText(gMessageTextMgr, 2, gYakumonoCsv->mYakumono[yakumonoIndex].mDescriptionTextId);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_YAKUMONO_TEXT,
+                       gYakumonoCsv->mYakumono[yakumonoIndex].mDescriptionTextId);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     printedPixels = mTextPrinter.mPixels;
@@ -9923,7 +9929,7 @@ void MenuFile::PrintPageLabel(s32 page, s32 button) {
         SetTextStart(&mTextPrinter, 0, 0);
         SetTextSpacing(&mTextPrinter, 0, 0);
         ClearTextBuffer(&mTextPrinter);
-        text = GetKindText(gMessageTextMgr, 22, layout->mButtonTextIds[button]);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, layout->mButtonTextIds[button]);
         PrintTextCentered(&mTextPrinter, text);
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         pixels = mTextPrinter.mPixels;
@@ -10126,11 +10132,11 @@ void MenuFile::PrintFileTitle() {
     dest = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x260;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     if (mPage == MENU_FILE_PAGE_NONE || mPage == MENU_FILE_PAGE_POKEMON) {
-        pageText = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TOUCH_HEADING_TOP_PAGE);
+        pageText = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_TOUCH_HEADING_TOP_PAGE);
     } else if (mPage == MENU_FILE_PAGE_YAKUMONO) {
-        pageText = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_SELECT_TARGET);
+        pageText = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_SELECT_TARGET);
     } else {
-        pageText = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TOUCH_HEADING_SUB_PAGE);
+        pageText = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_TOUCH_HEADING_SUB_PAGE);
     }
     buf = mListTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 2, buf + 0xc0);
@@ -10212,8 +10218,8 @@ void MenuFile::PrintFileRows() {
                 if (entryNo != 0) {
                     length = AppendMenuMessageAt(AppendNumberAt(0, textBuffer, entryNo, 2, 1, 0), textBuffer,
                                                  TEXT_ID_MENU_COLON, 0);
-                    name =
-                        GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[yakumonoEntry.mYakumonoId].mNameTextId);
+                    name = GetKindText(gMessageTextMgr, TEXT_KIND_YAKUMONO_NAME,
+                                       gYakumonoCsv->mYakumono[yakumonoEntry.mYakumonoId].mNameTextId);
                     AppendTextAt(length, textBuffer, name, 1);
                 } else {
                     AppendTextAt(0, textBuffer, gMenuBlankText, 1);
@@ -11012,7 +11018,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         SetTextStart(&mTextPrinter, 2, 0);
         ClearTextBuffer(&mTextPrinter);
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_HEIGHT_LABEL);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_HEIGHT_LABEL);
         PrintText(&mTextPrinter, text);
         if (IsFilePokemonCaptured(entry) == FALSE) {
             AppendMenuMessageAt(0, textBuffer, TEXT_ID_MENU_QUESTION_MARKS, 1);
@@ -11030,7 +11036,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         SetTextStart(&mTextPrinter, 2, 0);
         ClearTextBuffer(&mTextPrinter);
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_WEIGHT_LABEL);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_WEIGHT_LABEL);
         PrintText(&mTextPrinter, text);
         if (IsFilePokemonCaptured(entry) == FALSE) {
             textPos = AppendMenuMessageAt(0, textBuffer, TEXT_ID_MENU_QUESTION_MARKS, 0);
@@ -11047,7 +11053,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         LoadBG1CharSub(mTextPrinter.mPixels, 0x17a0, mTextPrinter.mPixelsSize);
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         ClearTextBuffer(&mTextPrinter);
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TYPE_LABEL);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_TYPE_LABEL);
         PrintText(&mTextPrinter, text);
         mTextPrinter.mPenX = 40;
         if (IsFilePokemonCaptured(entry) == FALSE) {
@@ -11089,14 +11095,14 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         LoadBG1CharSub(mTextPrinter.mPixels, 0xfa0, mTextPrinter.mPixelsSize);
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         ClearTextBuffer(&mTextPrinter);
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_GROUP_LABEL);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_GROUP_LABEL);
         PrintText(&mTextPrinter, text);
         mTextPrinter.mPenX = 75;
         if (IsFilePokemonCaptured(entry) == FALSE) {
-            text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+            text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
             PrintText(&mTextPrinter, text);
         } else {
-            text = GetKindText(gMessageTextMgr, 22,
+            text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU,
                                gTypeNameTextIds[gPokemonDataTable->mEntries[zukanEntry.mSpecies].mRecord->mTypeIndex]);
             PrintText(&mTextPrinter, text);
         }
@@ -11104,22 +11110,22 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         LoadBG1CharSub(mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         ClearTextBuffer(&mTextPrinter);
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_WAZA_LABEL);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_WAZA_LABEL);
         PrintText(&mTextPrinter, text);
         if (IsFilePokemonCaptured(entry) == FALSE) {
             mTextPrinter.mPenX = 75;
-            text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+            text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
             PrintText(&mTextPrinter, text);
         } else if (gPokemonDataTable->mEntries[zukanEntry.mSpecies].mRecord->mFieldParams->mWazaKind == 0) {
             mTextPrinter.mPenX = 75;
-            text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_NONE);
+            text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_NONE);
             PrintText(&mTextPrinter, text);
         }
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         LoadBG1CharSub(mTextPrinter.mPixels, 0x17a0, mTextPrinter.mPixelsSize);
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
         ClearTextBuffer(&mTextPrinter);
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_LINE_TYPE_LABEL);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_LINE_TYPE_LABEL);
         PrintText(&mTextPrinter, text);
         if (IsFilePokemonCaptured(entry) == FALSE) {
             AppendMenuMessageAt(0, textBuffer, TEXT_ID_MENU_QUESTION_MARKS, 1);
@@ -11146,7 +11152,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
             PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, speciesNo, 0));
         }
     } else {
-        PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS));
+        PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG1CharSub(mTextPrinter.mPixels, nameTile << 5, mTextPrinter.mPixelsSize);
@@ -11154,7 +11160,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     SetTextColors(&mTextPrinter, 2, 4, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_ENTRIES));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_ENTRIES));
     AppendNumberAt(0, textBuffer, mListData.mCapturedCount, 3, 0, 1);
     mTextPrinter.mPenX = 80;
     PrintText(&mTextPrinter, textBuffer);
@@ -11163,9 +11169,9 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     LoadBG0CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 28, 5, &mDetailTextPixels);
     if (IsFilePokemonCaptured(entry) == FALSE) {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_QUESTION_MARKS);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_QUESTION_MARKS);
     } else {
-        text = GetKindText(gMessageTextMgr, 20, speciesNo);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_POKEWAZA, speciesNo);
     }
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
@@ -11194,9 +11200,9 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_REQUIRED));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_REQUIRED));
     PrintTextNewline(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_WAZA_HEADING));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_WAZA_HEADING));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG1CharSub(mTextPrinter.mPixels, 0x1060, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 14, 2, &mDetailTextPixels);
@@ -11217,7 +11223,8 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
-    text = GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[zukanEntry.mYakumonoId].mNameTextId);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_YAKUMONO_NAME,
+                       gYakumonoCsv->mYakumono[zukanEntry.mYakumonoId].mNameTextId);
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -11235,7 +11242,8 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     SetTextBuffer(&mTextPrinter, 28, 5, &mDetailTextPixels);
     SetTextStart(&mTextPrinter, 2, 3);
     SetTextSpacing(&mTextPrinter, 0, 5);
-    text = GetKindText(gMessageTextMgr, 2, gYakumonoCsv->mYakumono[zukanEntry.mYakumonoId].mDescriptionTextId);
+    text = GetKindText(gMessageTextMgr, TEXT_KIND_YAKUMONO_TEXT,
+                       gYakumonoCsv->mYakumono[zukanEntry.mYakumonoId].mDescriptionTextId);
     SetTextColors(&mTextPrinter, 2, 4, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     ClearTextBuffer(&mTextPrinter);
@@ -12405,7 +12413,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     SetTextStart(&menu->mTextPrinter, 0, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 2);
     if (menu->mShownSpecies != 0) {
-        text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TIME_LEFT_CAPTURE);
+        text = GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_TIME_LEFT_CAPTURE);
     } else {
         text = gMenuBlankText;
     }
@@ -12858,35 +12866,36 @@ void PrintContestLabels(MenuContest *menu) {
     SetTextStart(&menu->mTextPrinter, 0, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 2);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TIME_LEFT_CONTEST));
+    PrintTextCentered(&menu->mTextPrinter,
+                      GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_TIME_LEFT_CONTEST));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1280;
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
                                   menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 8, 2, menu->GetLabelPixels() + 0xc0);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_SCORE));
+    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_SCORE));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1580;
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
                                   menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 5, 2, menu->GetLabelPixels() + 0x140);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_POINTS_LABEL));
+    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_POINTS_LABEL));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1780;
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
                                   menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 13, 2, menu->GetLabelPixels() + 0x190);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_CAPTURED_COUNT));
+    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_CAPTURED_COUNT));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x18c0;
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
                                   menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 5, 2, menu->GetLabelPixels() + 0x260);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002c));
+    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, 0xd4002c));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1c00;
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
@@ -13382,7 +13391,7 @@ void PrintClearCheckerTitle(MenuClearChecker *menu) {
     SetTextStart(&menu->mTextPrinter, 0, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 2);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_RANGER_RECORD));
+    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_RANGER_RECORD));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixels = menu->mTextPrinter.mPixels;
     LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mRecord1Bg)) + 0xb20, menu->mTextPrinter.mPixelsSize);
@@ -13398,7 +13407,8 @@ void PrintClearCheckerButtonLabel(MenuClearChecker *menu) {
     SetTextStart(&menu->mTextPrinter, 0, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 2);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_BACK_CLEAR_CHECKER));
+    PrintTextCentered(&menu->mTextPrinter,
+                      GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_BACK_CLEAR_CHECKER));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, menu->mTextPrinter.mPixels,
                                   menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x480,
@@ -13473,7 +13483,8 @@ void PrintClearCheckerValue(MenuClearChecker *menu, s32 row, signed char lineInd
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 0, 0);
     ClearTextBuffer(&menu->mTextPrinter);
-    PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mTitleTextId));
+    PrintTextCentered(&menu->mTextPrinter,
+                      GetKindText(gMessageTextMgr, TEXT_KIND_RECORD, gClearCheckerRows[lineIndex].mTitleTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                                   titleOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
@@ -13488,7 +13499,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, s32 row, signed char lineInd
     SetTextStart(&menu->mTextPrinter, 0, 0);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextRightAligned(&menu->mTextPrinter,
-                          GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mValueTextId));
+                          GetKindText(gMessageTextMgr, TEXT_KIND_RECORD, gClearCheckerRows[lineIndex].mValueTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                                   valueOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
@@ -14071,7 +14082,7 @@ void PrintDictionaryButtonLabel(MenuDictionary *menu) {
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart((&menu->mTextPrinter), 0, 0);
     ClearTextBuffer((&menu->mTextPrinter));
-    PrintText((&menu->mTextPrinter), GetKindText(gMessageTextMgr, 18, TEXT_ID_DICTIONARY_BACK));
+    PrintText((&menu->mTextPrinter), GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY, TEXT_ID_DICTIONARY_BACK));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, menu->mTextPrinter.mPixels,
                                   menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400,
@@ -14170,12 +14181,14 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
     switch (mState) {
         case MENU_DICTIONARY_STATE_INIT:
             CreateDictionaryRowButtons(this);
-            PrintDictionaryTitle(this, GetKindText(gMessageTextMgr, 18, TEXT_ID_DICTIONARY_RANGER_GLOSSARY));
+            PrintDictionaryTitle(
+                this, GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY, TEXT_ID_DICTIONARY_RANGER_GLOSSARY));
             firstButtonIndex = mScroll % 6;
             for (i = 0; i < 6; i++) {
                 buttonIndex = (firstButtonIndex + i) % 6;
                 PrintDictionaryRow(this, buttonIndex,
-                                   GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
+                                   GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY,
+                                               mEntries[mListEntries[mScroll + i]].mTitleTextId));
                 SetCursorObjParked(&mRowButtons[buttonIndex]->mCursorObj, 0);
                 SetCursorObjPosition(&mRowButtons[buttonIndex]->mCursorObj, GetObjX(&mRowButtons[0]->mCursorObj),
                                      i * 30 + 49);
@@ -14190,7 +14203,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             } else {
                 SetupScrollBar(&mScrollBar, 0, 0);
             }
-            PrintDictionaryListText(this, GetKindText(gMessageTextMgr, 18, mEntries->mListTextId));
+            PrintDictionaryListText(this, GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY, mEntries->mListTextId));
             LoadDictionaryPicture(this, mEntries->mPictureIndex);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x600;
@@ -14231,9 +14244,9 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                             mScroll = barScroll - 1;
                             for (i = 0; i < 6; i++) {
                                 buttonIndex = (mScroll + i) % 6;
-                                PrintDictionaryRow(
-                                    this, buttonIndex,
-                                    GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
+                                PrintDictionaryRow(this, buttonIndex,
+                                                   GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY,
+                                                               mEntries[mListEntries[mScroll + i]].mTitleTextId));
                                 SetCursorObjParked(&mRowButtons[buttonIndex]->mCursorObj, 0);
                                 SetCursorObjPosition(&mRowButtons[buttonIndex]->mCursorObj,
                                                      GetObjX(&mRowButtons[0]->mCursorObj), i * 30 + 49);
@@ -14247,9 +14260,9 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                                       -93, 0);
                             }
                         } else {
-                            PrintDictionaryRow(
-                                this, reusedIndex,
-                                GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[oldScroll + 5]].mTitleTextId));
+                            PrintDictionaryRow(this, reusedIndex,
+                                               GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY,
+                                                           mEntries[mListEntries[oldScroll + 5]].mTitleTextId));
                             SetObjParked(
                                 mRowMarkObjs[reusedIndex],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
@@ -14278,9 +14291,9 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                             mScroll = barScroll;
                             for (i = 0; i < 6; i++) {
                                 buttonIndex = (mScroll + i) % 6;
-                                PrintDictionaryRow(
-                                    this, buttonIndex,
-                                    GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[mScroll + i]].mTitleTextId));
+                                PrintDictionaryRow(this, buttonIndex,
+                                                   GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY,
+                                                               mEntries[mListEntries[mScroll + i]].mTitleTextId));
                                 SetCursorObjParked(&mRowButtons[buttonIndex]->mCursorObj, 0);
                                 SetCursorObjPosition(&mRowButtons[buttonIndex]->mCursorObj,
                                                      GetObjX(&mRowButtons[0]->mCursorObj), (i - 1) * 30 + 49);
@@ -14294,9 +14307,9 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                                       -93, 0);
                             }
                         } else {
-                            PrintDictionaryRow(
-                                this, reusedIndex,
-                                GetKindText(gMessageTextMgr, 18, mEntries[mListEntries[oldScroll - 1]].mTitleTextId));
+                            PrintDictionaryRow(this, reusedIndex,
+                                               GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY,
+                                                           mEntries[mListEntries[oldScroll - 1]].mTitleTextId));
                             SetCursorObjPosition(&mRowButtons[reusedIndex]->mCursorObj,
                                                  (s16) GetDictionaryRowButtonX(&mRowButtons[0]->mCursorObj), 19);
                             SetObjParked(
@@ -14393,9 +14406,10 @@ inline BgMgr::~BgMgr() {
 s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y) {
     switch (menu->mState) {
         case MENU_DICTIONARY_STATE_INIT:
-            PrintDictionaryBody(menu, GetKindText(gMessageTextMgr, 18, menu->mEntries[menu->mEntryIndex].mBodyTextId));
-            PrintDictionaryTitle(menu,
-                                 GetKindText(gMessageTextMgr, 18, menu->mEntries[menu->mEntryIndex].mTitleTextId));
+            PrintDictionaryBody(menu, GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY,
+                                                  menu->mEntries[menu->mEntryIndex].mBodyTextId));
+            PrintDictionaryTitle(menu, GetKindText(gMessageTextMgr, TEXT_KIND_DICTIONARY,
+                                                   menu->mEntries[menu->mEntryIndex].mTitleTextId));
             LoadDictionaryPicture(menu, menu->mEntries[menu->mEntryIndex].mPictureIndex);
             CreateDictionaryArrows(menu);
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x400;

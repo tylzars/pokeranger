@@ -3,6 +3,7 @@
 #include "Graphics/color_fade.h"
 #include "Character/control_stubs_and_toon_table.h"
 #include "Effect/effect_mgr_picked_effects.h"
+#include "Effect/effect_ids.h"
 #include "Player/player.h"
 #include "Script/script_commands.h"
 #include "Sprite/anim_command_runner.h"
@@ -590,8 +591,8 @@ void UpdateCharacterTintAndEffects(Character *character) {
             if (character->mEffectsHidden == 0) {
                 emitOffset = character->GetEffectOffset();
                 emitPos = *character->GetPosition();
-                SetEffectHandle(&handle2, SpawnEffect(&character->mAccessMap->mEffectMgr, 0x7e, character, &emitPos,
-                                                      NULL, &emitOffset, 0xffff, 0, 0, 6));
+                SetEffectHandle(&handle2, SpawnEffect(&character->mAccessMap->mEffectMgr, EFFECT_ID_CHAOS_M, character,
+                                                      &emitPos, NULL, &emitOffset, 0xffff, 0, 0, 6));
                 character->mCondition4Effect.mEmitter = handle2.mEmitter;
                 character->mCondition4Effect.mSerial = handle2.mSerial;
             }

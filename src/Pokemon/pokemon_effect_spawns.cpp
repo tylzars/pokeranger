@@ -1,5 +1,6 @@
 #include "Pokemon/pokemon_effect_spawns.h"
 #include "Effect/effect_mgr_picked_effects.h"
+#include "Effect/effect_ids.h"
 #include "Collision/map_collision.h"
 
 void Pokemon::StopRecordEffect() {
@@ -54,9 +55,9 @@ void Pokemon::SpawnRateEffect(s32 kind) {
         position = *GetPosition();
         rate = GetPercentAgainstKind(kind);
         if (rate > 100) {
-            SpawnPlainEffect(&effectUp, this, 0x18a, &position, 0, &offset, 0xffff);
+            SpawnPlainEffect(&effectUp, this, EFFECT_ID_MANPU_UP_M, &position, 0, &offset, 0xffff);
         } else if (rate < 100) {
-            SpawnPlainEffect(&effectDown, this, 0x18b, &position, 0, &offset, 0xffff);
+            SpawnPlainEffect(&effectDown, this, EFFECT_ID_MANPU_DOWN_M, &position, 0, &offset, 0xffff);
         }
     }
 }
@@ -71,15 +72,15 @@ void Pokemon::SpawnEffect53Pair() {
     Vec3 sizedPosition;
     Vec3 *source = GetPosition();
     SetVec(&basePosition, source->x, 0, GetPosition()->z);
-    SpawnPlainEffect(&baseHandle, this, 0x53, &basePosition, 0, 0, 0xffff);
+    SpawnPlainEffect(&baseHandle, this, EFFECT_ID_HIDELEAF_E, &basePosition, 0, 0, 0xffff);
     source = GetPosition();
     SetVec(&sizedPosition, source->x, 0, GetPosition()->z + 1);
     if (IsLargeSize()) {
-        SpawnPlainEffect(&largeHandle, this, 0x5d, &sizedPosition, 0, 0, 0xffff);
+        SpawnPlainEffect(&largeHandle, this, EFFECT_ID_GRASS_E_LARGE, &sizedPosition, 0, 0, 0xffff);
     } else if (IsSmallSize()) {
-        SpawnPlainEffect(&smallHandle, this, 0x5b, &sizedPosition, 0, 0, 0xffff);
+        SpawnPlainEffect(&smallHandle, this, EFFECT_ID_GRASS_E_SMALL, &sizedPosition, 0, 0, 0xffff);
     } else {
-        SpawnPlainEffect(&middleHandle, this, 0x5c, &sizedPosition, 0, 0, 0xffff);
+        SpawnPlainEffect(&middleHandle, this, EFFECT_ID_GRASS_E_MIDDLE, &sizedPosition, 0, 0, 0xffff);
     }
 }
 
@@ -95,8 +96,8 @@ void Pokemon::SpawnEffect5fPair() {
     Vec3 *source = GetPosition();
     SetVec(&position, source->x, 0, GetPosition()->z + 1);
     if (IsLargeSize()) {
-        SpawnPlainEffect(&largeHandle, this, 0x60, &position, 0, 0, 0xffff);
-        SpawnPlainEffect(&largeSecondHandle, this, 0x63, &position, 0, 0, 0xffff);
+        SpawnPlainEffect(&largeHandle, this, EFFECT_ID_SHIRO_TUBU_M_LARGE, &position, 0, 0, 0xffff);
+        SpawnPlainEffect(&largeSecondHandle, this, EFFECT_ID_RIPPLE_P_LARGE, &position, 0, 0, 0xffff);
     } else if (IsSmallSize()) {
         SpawnPlainEffect(&smallHandle, this, 0x5f, &position, 0, 0, 0xffff);
         SpawnPlainEffect(&smallSecondHandle, this, 0x62, &position, 0, 0, 0xffff);
@@ -119,7 +120,7 @@ void Pokemon::SpawnNoticeEffect() {
         }
         SetVec(&offset, 0, height, 6);
         position = *GetPosition();
-        SpawnPlainEffect(&effect, this, 0xbd, &position, 0, &offset, 0xffff);
+        SpawnPlainEffect(&effect, this, EFFECT_ID_MANPU_HATTO_L, &position, 0, &offset, 0xffff);
         mNoticeEffectTimer = 60;
     }
 }
@@ -130,7 +131,7 @@ void Pokemon::SpawnEffect77() {
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 5);
     position = *GetPosition();
-    SpawnPlainEffect(&effect, this, 0x77, &position, 0, &offset, 0xffff);
+    SpawnPlainEffect(&effect, this, EFFECT_ID_MANPU_BIKKURI_M, &position, 0, &offset, 0xffff);
 }
 
 void Pokemon::SpawnEffect79() {
@@ -139,7 +140,7 @@ void Pokemon::SpawnEffect79() {
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 5);
     position = *GetPosition();
-    SpawnPlainEffect(&effect, this, 0x79, &position, 0, &offset, 0xffff);
+    SpawnPlainEffect(&effect, this, EFFECT_ID_MANPU_HATENA_M, &position, 0, &offset, 0xffff);
 }
 
 void Pokemon::SpawnOverheadEffect() {
@@ -148,7 +149,7 @@ void Pokemon::SpawnOverheadEffect() {
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 10);
     position = *GetPosition();
-    SpawnPlainEffect(&effect, this, 0x7f, &position, 0, &offset, 0xffff);
+    SpawnPlainEffect(&effect, this, EFFECT_ID_MANPU_KOUGEKI_L, &position, 0, &offset, 0xffff);
 }
 
 void Pokemon::SpawnEffect78() {
@@ -157,7 +158,7 @@ void Pokemon::SpawnEffect78() {
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 7);
     position = *GetPosition();
-    SpawnPlainEffect(&effect, this, 0x78, &position, 0, &offset, 0xffff);
+    SpawnPlainEffect(&effect, this, EFFECT_ID_ANGRY_E, &position, 0, &offset, 0xffff);
 }
 
 void Pokemon::SpawnEffect7a() {
@@ -191,7 +192,7 @@ void Pokemon::SpawnTimeLimitEffect() {
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
-    SpawnPlainEffect(&handle, this, 0x111, &position, NULL, &offset, 0xffff);
+    SpawnPlainEffect(&handle, this, EFFECT_ID_ASE_BIKKURI_L, &position, NULL, &offset, 0xffff);
 }
 
 void Pokemon::SpawnSlowedEffect() {
@@ -217,11 +218,11 @@ void Pokemon::SpawnSizedEffectfb() {
     EffectHandle effectMid;
     SetVec(&spawnPos, posX->x, posY->y, posZ->z + 0x400);
     if (IsLargeSize() != FALSE) {
-        SpawnPlainEffect(&effectLarge, this, 0xfd, &spawnPos, 0, 0, 0xffff);
+        SpawnPlainEffect(&effectLarge, this, EFFECT_ID_KUMO_MOKOMOKO_L_LARGE, &spawnPos, 0, 0, 0xffff);
     } else if (IsSmallSize() != FALSE) {
-        SpawnPlainEffect(&effectSmall, this, 0xfb, &spawnPos, 0, 0, 0xffff);
+        SpawnPlainEffect(&effectSmall, this, EFFECT_ID_KUMO_MOKOMOKO_L_SMALL, &spawnPos, 0, 0, 0xffff);
     } else {
-        SpawnPlainEffect(&effectMid, this, 0xfc, &spawnPos, 0, 0, 0xffff);
+        SpawnPlainEffect(&effectMid, this, EFFECT_ID_KUMO_MOKOMOKO_L_MIDDLE, &spawnPos, 0, 0, 0xffff);
     }
 }
 
@@ -235,11 +236,11 @@ void Pokemon::SpawnFootstepEffect() {
     EffectHandle middleHandle;
     SetVec(&position, forX->x, 0, forZ->z + 3);
     if (IsLargeSize() != FALSE) {
-        SpawnPlainEffect(&largeHandle, this, 0x5a, &position, NULL, NULL, 0xffff);
+        SpawnPlainEffect(&largeHandle, this, EFFECT_ID_KEMURI_L_FOOTSTEP_LARGE, &position, NULL, NULL, 0xffff);
     } else if (IsSmallSize() != FALSE) {
-        SpawnPlainEffect(&smallHandle, this, 0x59, &position, NULL, NULL, 0xffff);
+        SpawnPlainEffect(&smallHandle, this, EFFECT_ID_KEMURI_L_FOOTSTEP, &position, NULL, NULL, 0xffff);
     } else {
-        SpawnPlainEffect(&middleHandle, this, 0x59, &position, NULL, NULL, 0xffff);
+        SpawnPlainEffect(&middleHandle, this, EFFECT_ID_KEMURI_L_FOOTSTEP, &position, NULL, NULL, 0xffff);
     }
 }
 
@@ -259,51 +260,51 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     if (IsLargeSize() != FALSE) {
         if (part == 0) {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf7, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_L_START_LARGE, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         } else if (part == 1) {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf8, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_L_FLOAT_LARGE, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         } else {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf9, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_PACHIN_L_LARGE, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         }
     } else if (IsSmallSize() != FALSE) {
         if (part == 0) {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf1, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_L_START_SMALL, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         } else if (part == 1) {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf2, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_L_FLOAT_SMALL, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         } else {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf3, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_PACHIN_L_SMALL, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         }
     } else {
         if (part == 0) {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf4, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_L_START_MIDDLE, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         } else if (part == 1) {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf5, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_L_FLOAT_MIDDLE, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         } else {
             EffectHandle handle;
-            SpawnPlainEffect(&handle, this, 0xf6, &position, NULL, &offset, 0xffff);
+            SpawnPlainEffect(&handle, this, EFFECT_ID_MIZU_AWA_PACHIN_L_MIDDLE, &position, NULL, &offset, 0xffff);
             result.mEmitter = handle.mEmitter;
             result.mSerial = handle.mSerial;
         }
@@ -380,16 +381,16 @@ void Pokemon::SetGroundEffect(BOOL enable) {
         SetVec(&position, xSource->x, 0, zSource->z);
         if (IsLargeSize() != FALSE) {
             if (IsEffectAlive(&mGroundEffect) == FALSE) {
-                SpawnPlainEffect(&largeEffect, this, 0xc1, &position, 0, 0, 0xffff);
+                SpawnPlainEffect(&largeEffect, this, EFFECT_ID_HIDE_E_LARGE, &position, 0, 0, 0xffff);
                 mGroundEffect = largeEffect;
             }
         } else if (IsSmallSize() != FALSE) {
             if (IsEffectAlive(&mGroundEffect) == FALSE) {
-                SpawnPlainEffect(&smallEffect, this, 0xbf, &position, 0, 0, 0xffff);
+                SpawnPlainEffect(&smallEffect, this, EFFECT_ID_HIDE_E_SMALL, &position, 0, 0, 0xffff);
                 mGroundEffect = smallEffect;
             }
         } else if (IsEffectAlive(&mGroundEffect) == FALSE) {
-            SpawnPlainEffect(&effect, this, 0xc0, &position, 0, 0, 0xffff);
+            SpawnPlainEffect(&effect, this, EFFECT_ID_HIDE_E_MIDDLE, &position, 0, 0, 0xffff);
             mGroundEffect = effect;
         }
     } else if (IsEffectAlive(&mGroundEffect) != FALSE) {
@@ -400,11 +401,11 @@ void Pokemon::SetGroundEffect(BOOL enable) {
 // Passes the fade level on to the ground effect.
 void Pokemon::SetGroundEffectLevel(s32 level) {
     if (IsLargeSize() != FALSE) {
-        SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, 0xc1, this, level);
+        SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, EFFECT_ID_HIDE_E_LARGE, this, level);
     } else if (IsSmallSize() != FALSE) {
-        SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, 0xbf, this, level);
+        SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, EFFECT_ID_HIDE_E_SMALL, this, level);
     } else {
-        SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, 0xc0, this, level);
+        SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, EFFECT_ID_HIDE_E_MIDDLE, this, level);
     }
 }
 
@@ -425,7 +426,7 @@ void Pokemon::SpawnEffectBelow(EffectHandle *outHandle) {
     EffectHandle handle;
     SetVec(&position, forX->x, 0, forZ->z);
     SetVec(&direction, 0, 0, 1);
-    SpawnPlainEffect(&handle, this, 0xc3, &position, NULL, &direction, 0xffff);
+    SpawnPlainEffect(&handle, this, EFFECT_ID_KUSA_YURE_M, &position, NULL, &direction, 0xffff);
     outHandle->mEmitter = handle.mEmitter;
     outHandle->mSerial = handle.mSerial;
 }
@@ -446,5 +447,5 @@ void Pokemon::SpawnFadeOutEffect() {
     Vec3 position;
     EffectHandle handle;
     SetVec(&position, forX->x, forY->y, forZ->z + 1);
-    SpawnPlainEffect(&handle, this, 0x68, &position, NULL, NULL, 0xffff);
+    SpawnPlainEffect(&handle, this, EFFECT_ID_KEMURI_L_FADE_OUT, &position, NULL, NULL, 0xffff);
 }

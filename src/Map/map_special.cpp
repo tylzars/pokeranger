@@ -7,6 +7,7 @@
 #include "Map/scroll_path.h"
 #include "Mode/mode_mgr.h"
 #include "Message/text_ids.h"
+#include "Effect/effect_ids.h"
 
 #pragma thumb on
 // states of the Kiri layers of MapSpecialMountain and MapSpecialForest2
@@ -1681,7 +1682,8 @@ void MapSpecialSubmarine::Update() {
             y = RandomSigned(&gMapMgr->mRandom, 0xc0);
             position.x += x << 9;
             position.z += y << 9;
-            SetEffectHandle(&effect, SpawnEffect(&mMap->mEffectMgr, 0x143, 0, &position, 0, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(
+                &effect, SpawnEffect(&mMap->mEffectMgr, EFFECT_ID_SUICYU_AWA_L, 0, &position, 0, 0, 0xffff, 0, 0, 6));
             mEffectTimer = 30;
         }
     }

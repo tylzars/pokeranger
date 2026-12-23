@@ -2,9 +2,10 @@
 #include "Math/wrap_radians.h"
 #include "Map/map.h"
 #include "Pokemon/pokemon_data_table.h"
+#include "Effect/effect_ids.h"
 
 static const EffectWeight gEffectWeights[8] = {
-    {50, 15}, {52, 5}, {53, 5}, {74, 20}, {276, 20}, {75, 20}, {77, 15}, {0, 0},
+    {50, 15}, {52, 5}, {53, 5}, {74, 20}, {EFFECT_ID_HOSI_L, 20}, {75, 20}, {EFFECT_ID_KUCHIBIRU_L, 15}, {0, 0},
 };
 
 // Spawns the record's effect in front of the object and returns its handle.
@@ -98,7 +99,7 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, s32 value, Vec3 *offset, V
         raisedPos.y = position.y;
         raisedPos.z = position.z;
         raisedPos.y = position.y + 0x8000;
-        SpawnKindFlagEffect(&raisedHandle, this, 0x164, &raisedPos, &velocity, 0xffff);
+        SpawnKindFlagEffect(&raisedHandle, this, EFFECT_ID_REGIATTACK, &raisedPos, &velocity, 0xffff);
     }
     switch (mState) {
         case POKEMON_STATE_SMOKE_EFFECT:

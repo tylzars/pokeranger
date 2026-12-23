@@ -1,4 +1,5 @@
 #include "Effect/flying_effect.h"
+#include "Effect/effect_ids.h"
 #include "Map/map.h"
 
 FlyingEffect::FlyingEffect() {
@@ -72,7 +73,8 @@ void FlyingEffect::StartFlight(EffectMgr *mgr, Vec3 *startPos, Vec3 *targetPos) 
     mArc.x = MUL_FIXED12_ROUNDED(arcExtent, COS_OF_ANGLE(angle));
     mArc.z = MUL_FIXED12_ROUNDED(arcExtent, SIN_OF_ANGLE(angle));
     mArc.y = 0;
-    SetEffectHandle(&effect, SpawnEffect(mEffectMgr, 0x145, NULL, NULL, NULL, NULL, 0xffff, 0, 0, 6));
+    SetEffectHandle(&effect,
+                    SpawnEffect(mEffectMgr, EFFECT_ID_DEKAI_KIRA_L_FLIGHT, NULL, NULL, NULL, NULL, 0xffff, 0, 0, 6));
     mEffect.mEmitter = effect.mEmitter;
     mEffect.mSerial = effect.mSerial;
     if (IsEffectAlive(&mEffect)) {

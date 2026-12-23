@@ -4,6 +4,7 @@
 #include "Collision/map_collision.h"
 #include "Map/map.h"
 #include "Effect/effect_mgr_picked_effects.h"
+#include "Effect/effect_ids.h"
 
 void Pokemon::SpawnOrbitEffects() {
     for (s32 slot = 0; slot < mOrbitEffectCount; slot++) {
@@ -14,7 +15,7 @@ void Pokemon::SpawnOrbitEffects() {
         position.z = source->z;
         if (IsEffectAlive(&mOrbitEffects[slot]) == FALSE) {
             EffectHandle effect;
-            SpawnKindFlagEffect(&effect, this, 0x127, &position, 0, 0xffff);
+            SpawnKindFlagEffect(&effect, this, EFFECT_ID_KAENHOUSYA_M, &position, 0, 0xffff);
             mOrbitEffects[slot].mEmitter = effect.mEmitter;
             mOrbitEffects[slot].mSerial = effect.mSerial;
         }
@@ -116,7 +117,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 seriesPos.y = seriesSource->y;
                 seriesPos.z = seriesSource->z;
                 EffectHandle seriesEffect;
-                SpawnKindFlagEffect(&seriesEffect, this, 0x11e, &seriesPos, 0, 0xffff);
+                SpawnKindFlagEffect(&seriesEffect, this, EFFECT_ID_DENKI_THUNDER_RAIKOU, &seriesPos, 0, 0xffff);
                 EffectHandle secondEffect;
                 SpawnKindFlagEffect(&secondEffect, this, 0x187, &seriesPos, 0, 0xffff);
             }
@@ -153,16 +154,16 @@ void Pokemon::SpawnMoveTrailEffect(Vec3 *velocity) {
     s32 effectId = 0;
     switch (GetNoInKind()) {
         case SPECIES_NO_BETBETER:
-            effectId = 100;
+            effectId = EFFECT_ID_BETO_ASHIATO_L_BETBETER;
             break;
         case SPECIES_NO_BETBETON:
-            effectId = 0x176;
+            effectId = EFFECT_ID_BETO_ASHIATO_L_BETBETON;
             break;
         case SPECIES_NO_MAGUMAGGU:
-            effectId = 0x13f;
+            effectId = EFFECT_ID_MAGU_ASHIATO_L_MAGUMAGGU;
             break;
         case SPECIES_NO_MAGUKARUGO:
-            effectId = 0x179;
+            effectId = EFFECT_ID_MAGU_ASHIATO_L_MAGUKARUGO;
             break;
     }
     if (effectId != 0) {
@@ -233,7 +234,7 @@ void Pokemon::SpawnHideWhileMovingEffect(Vec3 *velocity, s32 frames) {
             position.x += -(distance * sine) >> 12;
             position.z += -(distance * LookupCos(angle)) >> 12;
             EffectHandle effect;
-            SpawnPlainEffect(&effect, this, 0x65, &position, 0, 0, 0xffff);
+            SpawnPlainEffect(&effect, this, EFFECT_ID_DIGFOOTMARK_E, &position, 0, 0, 0xffff);
         }
     }
 }

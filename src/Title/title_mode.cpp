@@ -446,9 +446,9 @@ s32 MenuFileSelect::UpdateMenu() {
                 case SAVE_FILE_RESULT_OK: {
                     u16 *argText;
                     if (mSaveData.mScenarioNameId != 0) {
-                        argText = GetKindText(gMessageTextMgr, 7, mSaveData.mScenarioNameId);
+                        argText = GetKindText(gMessageTextMgr, TEXT_KIND_SCENARIO_NAME, mSaveData.mScenarioNameId);
                     } else {
-                        argText = GetKindText(gMessageTextMgr, 5, mSaveData.mMapNameId);
+                        argText = GetKindText(gMessageTextMgr, TEXT_KIND_MAP_NAME, mSaveData.mMapNameId);
                     }
                     if (mMessageArgText == NULL) {
                         mMessageArgText = (u16 *) AllocBlock(0x50);
@@ -1132,7 +1132,8 @@ void MenuFileSelect::PrintMenuHeader() {
     SetTextStart(&mTextPrinter, 0, 3);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TOUCH_HEADING_FILE_SELECT));
+    PrintTextCentered(&mTextPrinter,
+                      GetKindText(gMessageTextMgr, TEXT_KIND_MENU, TEXT_ID_MENU_TOUCH_HEADING_FILE_SELECT));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     LoadBG1CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mSaveFrontBg)) + 0x60, mTextPrinter.mPixelsSize);

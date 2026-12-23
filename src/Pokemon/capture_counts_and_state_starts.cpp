@@ -4,6 +4,7 @@
 #include "Yakumono/yakumono.h"
 #include "Sound/sound_mgr.h"
 #include "Map/map_access_queries.h"
+#include "Effect/effect_ids.h"
 
 s32 gFacingHeadings[4] = {9651, RADIANS_EIGHTH_TURN, -RADIANS_EIGHTH_TURN, -9651};
 
@@ -402,11 +403,11 @@ void Pokemon::SpawnCaptureFullEffect() {
     EffectHandle effect;
     s32 effectId;
     if (IsLargeSize() != FALSE) {
-        effectId = 0xeb;
+        effectId = EFFECT_ID_KAKOMIEFFECT_LARGE;
     } else if (IsSmallSize() != FALSE) {
-        effectId = 0xe9;
+        effectId = EFFECT_ID_KAKOMIEFFECT_SMALL;
     } else {
-        effectId = 0xea;
+        effectId = EFFECT_ID_KAKOMIEFFECT_MIDDLE;
     }
     SetEffectHandle(&effect,
                     SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, effectId, 0, &position, 0, 0, 0xffff, 0, 0, 6));

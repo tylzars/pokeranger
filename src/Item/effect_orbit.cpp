@@ -1,5 +1,6 @@
 #include "Sound/sound_mgr.h"
 #include "Effect/effect_mgr_picked_effects.h"
+#include "Effect/effect_ids.h"
 
 #pragma thumb on
 
@@ -142,8 +143,8 @@ void StartEffectOrbit(EffectOrbit *orbit, Character *character, u32 count) {
     alphaMax = 0;
     viewCullAgain = 0;
     for (; i < count; i++) {
-        spawned = SpawnEffect(&GetCharacterHandleMap(&orbit->mCharacter)->mEffectMgr, 0x132, NULL, NULL, NULL, NULL,
-                              0xffff, spawnArg, spawnArg, 6);
+        spawned = SpawnEffect(&GetCharacterHandleMap(&orbit->mCharacter)->mEffectMgr, EFFECT_ID_RANGER_HOSHI_L, NULL,
+                              NULL, NULL, NULL, 0xffff, spawnArg, spawnArg, 6);
         SetEffectHandle(&effect, spawned);
         slot = &orbit->mSlots[i];
         slot->mEffect = effect;

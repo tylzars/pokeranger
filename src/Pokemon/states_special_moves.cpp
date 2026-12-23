@@ -1,6 +1,7 @@
 #include "Math/wrap_radians.h"
 #include "Map/map_access_queries.h"
 #include "Effect/effect_mgr_picked_effects.h"
+#include "Effect/effect_ids.h"
 #include "Sound/sound_mgr.h"
 
 #pragma thumb on
@@ -540,7 +541,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
         case 1:
             position = *GetShapePosition();
             SetVec(&offset, 0, 0, 1);
-            SpawnPlainEffect(&effect, this, 301, &position, 0, &offset, 0xffff);
+            SpawnPlainEffect(&effect, this, EFFECT_ID_DEOXYS_BALL_L, &position, 0, &offset, 0xffff);
             mStateTimer = 60;
             mStep = 2;
             break;

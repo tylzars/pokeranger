@@ -1,5 +1,6 @@
 #include "Capture/capture_line_collision.h"
 #include "Player/player.h"
+#include "Effect/effect_ids.h"
 
 #pragma thumb off
 
@@ -65,8 +66,8 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
                         effectPos.x = worldPos->x;
                         effectPos.y = worldPos->y;
                         effectPos.z = worldPos->z;
-                        SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0xbc, 0, &effectPos, 0,
-                                                             0, 0xffff, 0, 0, 6));
+                        SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, EFFECT_ID_LINE_HIT2_L,
+                                                             0, &effectPos, 0, 0, 0xffff, 0, 0, 6));
                     } else {
                         character->RequestLineHitReaction();
                     }

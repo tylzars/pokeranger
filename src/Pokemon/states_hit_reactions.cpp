@@ -3,6 +3,7 @@
 #include "Map/map.h"
 #include "Sound/sound_mgr.h"
 #include "Map/map_access_queries.h"
+#include "Effect/effect_ids.h"
 
 // Hops once, then runs between picked points until the count ends.
 void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
@@ -197,8 +198,8 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
         position.y = source->y;
         position.z = source->z;
         EffectHandle effectHandle;
-        SetEffectHandle(&effectHandle,
-                        SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0xa5, 0, &position, 0, 0, 0xffff, 0, 0, 6));
+        SetEffectHandle(&effectHandle, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, EFFECT_ID_LEAFFALL_E, 0,
+                                                   &position, 0, 0, 0xffff, 0, 0, 6));
     }
 }
 
@@ -287,7 +288,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
             mStateTimer = mStateValue;
             StopEffects();
             EffectHandle effectHandle;
-            SpawnPlainEffect(&effectHandle, this, 0x172, &effectPosition, NULL, NULL, 0xffff);
+            SpawnPlainEffect(&effectHandle, this, EFFECT_ID_GHOST_EYE_ORBIT, &effectPosition, NULL, NULL, 0xffff);
             mStateEffect.mEmitter = effectHandle.mEmitter;
             mStateEffect.mSerial = effectHandle.mSerial;
             mStateExtraValue = GetFacingHeading(mFacing);

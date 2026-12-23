@@ -18,6 +18,7 @@
 #include "Sprite/billboard_draw.h"
 #include "File/data_file_load.h"
 #include "Sound/stream_sound.h"
+#include "Effect/effect_ids.h"
 
 // ModeField.mState: build the field from the save data or a new mission
 #define MODE_FIELD_STATE_LOAD 1
@@ -4446,8 +4447,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     if (character != NULL) {
                         Vec3 position = *character->GetPosition();
                         Vec3 effectOffset = character->GetEffectOffset();
-                        SetUnusedEffectHandle(SpawnEffect(fieldPlayer->mMap->GetEffectMgr(), 119, character, &position,
-                                                          NULL, &effectOffset, 0xffff, 0, 0, 6));
+                        SetUnusedEffectHandle(SpawnEffect(fieldPlayer->mMap->GetEffectMgr(), EFFECT_ID_MANPU_BIKKURI_M,
+                                                          character, &position, NULL, &effectOffset, 0xffff, 0, 0, 6));
                     }
                     fieldPlayer->mState = FIELD_PLAYER_STATE_MAP_CHANGE_MESSAGE;
                     fieldPlayer->mCaptureForced = 0;
@@ -8723,8 +8724,8 @@ BOOL FieldPlayer::UpdateSoloAction() {
         if (mStep == 60) {
             Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->GetPosition();
             EffectHandle effect;
-            SetEffectHandle(&effect,
-                            SpawnEffect(&mMapSnatch->mEffectMgr, 0x10c, NULL, &playerPos, NULL, NULL, 0xffff, 0, 0, 6));
+            SetEffectHandle(&effect, SpawnEffect(&mMapSnatch->mEffectMgr, EFFECT_ID_KOORI_PIKA_M_HEAL_FULL, NULL,
+                                                 &playerPos, NULL, NULL, 0xffff, 0, 0, 6));
         } else if (mStep == 90) {
             GameData *gameData = gGameData;
             PlayerRecord *record = &gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]];

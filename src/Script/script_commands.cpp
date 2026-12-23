@@ -12,6 +12,7 @@
 #include "Runtime/memory_clear.h"
 #include "Map/map_point_spawns.h"
 #include "Effect/effect_mgr_picked_effects.h"
+#include "Effect/effect_ids.h"
 #include "terminate_by_endless_halt.h"
 #include "Input/input_mgr.h"
 #include "File/data_file_load.h"
@@ -349,7 +350,16 @@ ScriptStepFunc gScriptCommandTable[234] = {&ScriptThread::ScriptAdd,
                                            &ScriptThread::ScriptPushMidpoint};
 
 static const s32 gScriptEffectIds[10] = {
-    0x0, 0x77, 0x78, 0x79, 0x148, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f,
+    0x0,
+    EFFECT_ID_MANPU_BIKKURI_M,
+    EFFECT_ID_ANGRY_E,
+    EFFECT_ID_MANPU_HATENA_M,
+    0x148,
+    EFFECT_ID_MANPU_HART_M,
+    EFFECT_ID_SLEEP_M,
+    0x7d,
+    EFFECT_ID_CHAOS_M,
+    EFFECT_ID_MANPU_KOUGEKI_L,
 };
 
 static s32 gEightWayHeadings[8] = {0x0,     RADIANS_EIGHTH_TURN,   RADIANS_QUARTER_TURN, 0x25b3, RADIANS_HALF_TURN,

@@ -324,7 +324,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                     return FALSE;
                 }
             }
-            keyText = GetKindText(gMessageTextMgr, 21, gNameselectKeyTextIds[keys->mPage]);
+            keyText = GetKindText(gMessageTextMgr, TEXT_KIND_NAMESELECT, gNameselectKeyTextIds[keys->mPage]);
             // One page has some of its keys replaced for one setting.
             if (gGameData->mUnk_0003 == 1 && keys->mPage == 2) {
                 for (k = 0; k < gNameselectKeyOverrides[k]; k++) {
@@ -751,7 +751,7 @@ void MenuNameselectBase::PrintLines() {
         SetTextFont(&mTextPrinter, fontSlot->mFont);
         SetTextColors(&mTextPrinter, textColor, 2, backColor);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-        lineText = GetKindText(gMessageTextMgr, 21, gNameselectLineTextIds[i]);
+        lineText = GetKindText(gMessageTextMgr, TEXT_KIND_NAMESELECT, gNameselectLineTextIds[i]);
         SetTextStart(&mTextPrinter, 2, textY);
         SetTextSpacing(&mTextPrinter, charSpacing, 3);
         ClearTextBuffer(&mTextPrinter);
@@ -912,9 +912,9 @@ s32 MenuNameselectInput::UpdateMenu() {
                     u16 *defaultName;
                     s32 i;
                     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
-                        defaultName = GetKindText(gMessageTextMgr, 21, TEXT_ID_NAMESELECT_LUNICK);
+                        defaultName = GetKindText(gMessageTextMgr, TEXT_KIND_NAMESELECT, TEXT_ID_NAMESELECT_LUNICK);
                     } else {
-                        defaultName = GetKindText(gMessageTextMgr, 21, TEXT_ID_NAMESELECT_SOLANA);
+                        defaultName = GetKindText(gMessageTextMgr, TEXT_KIND_NAMESELECT, TEXT_ID_NAMESELECT_SOLANA);
                     }
                     for (i = 0; defaultName[i] != 0; i++) {
                         mName[i] = defaultName[i];
