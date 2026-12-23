@@ -54,7 +54,7 @@ struct PokemonList {
         : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
           mLastStaggerNumber(0), mOddStaggerCount(0), mEvenStaggerCount(0) {}
 
-    Pokemon *func_ov002_02105fe8();
+    Pokemon *GetFirstMapPokemon();
 
     /* 0x00 */ Pokemon *mFirst;
     /* 0x04 */ s32 mUnk_04;
@@ -498,12 +498,12 @@ public:
     void UpdateWarpState(Vec3 *p);
     void UpdateFadeOutState(Vec3 *p);
     void UpdateFlyAwayState(Vec3 *p);
-    void func_ov002_020fdb6c(Yakumono *b);
-    Vec3 func_ov002_020fdb98(Yakumono *b);
+    void ReleasePokemonYakumonoAbility(Yakumono *b);
+    Vec3 InitPokemonYakumonoAbility(Yakumono *b);
     s32 func_ov002_02105fc0();
-    Pokemon *func_ov002_02105fdc();
-    s32 func_ov002_02105fec();
-    u8 func_ov002_0210619c();
+    Pokemon *GetNextMapPokemon();
+    s32 GetNextCharacter();
+    u8 IsClaimed();
     Pokemon *func_ov002_021061a8();
     void UpdateFollowerTargetState(Vec3 *p);
     void UpdateState42(Vec3 *p);
@@ -888,7 +888,7 @@ public:
         }
     }
 
-    Pokemon *func_ov002_02106024();
+    Pokemon *GetFirstCharacter();
 
     /* 00 */ Pokemon *mUnk_00;
 };

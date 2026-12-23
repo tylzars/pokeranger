@@ -37,7 +37,7 @@ InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &a) : InfoHpGaugeOb
     mTimer = a.mTimer;
 }
 
-void InfoHpGaugePointObj::vfunc_08() {
+void InfoHpGaugePointObj::UpdateObj() {
     s32 b[4];
     switch (mState) {
         case HP_POINT_EMPTY:

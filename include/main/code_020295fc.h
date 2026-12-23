@@ -90,8 +90,8 @@ struct Obj {
     Obj(u32 a);
     Obj(Obj &a);
     virtual ~Obj();
-    virtual void vfunc_08();
-    virtual void vfunc_0c();
+    virtual void UpdateObj();
+    virtual void AnimateObj();
     virtual void DrawObj();
     /* 0x04 */ s32 mX;
     /* 0x08 */ s32 mY;

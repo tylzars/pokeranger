@@ -383,7 +383,7 @@ class MapItemList {
 public:
     MapItemList();
     ~MapItemList();
-    Unk02003260A *func_ov002_02105fcc();
+    Unk02003260A *GetFirstItem();
 
     /* 0000 */ Unk02003260A *mUnk_0000;
     /* 0004 */ u16 mUnk_0004;
@@ -492,13 +492,13 @@ public:
     s32 GetFgmVolume();
     void UpdateMosaicShake();
     void SaveMapState(Unk020519ccB *a);
-    MapItemList *func_ov002_02105fd0();
-    Unk020519ccK *func_ov002_02106028();
-    u8 func_ov002_0210605c();
-    void func_ov002_02106164(s32 b);
-    void func_ov002_02106180(s32 b);
-    MapYakumonoList *func_ov002_021061b8();
-    Unk020519ccH *func_ov002_021061c4();
+    MapItemList *GetItemList();
+    Unk020519ccK *GetCharacterList();
+    u8 GetMapStatIndex();
+    void SetMapSpecialPaused(s32 b);
+    void SetMapSunlightPaused(s32 b);
+    MapYakumonoList *GetYakumonoList();
+    Unk020519ccH *GetEffectMgr();
 
     /* 036c */ MapFgmList mFgmList;
     /* 0374 */ MapWeatherSet mWeather;
@@ -675,8 +675,8 @@ public:
     virtual void RemoveMapLineCharacters();
     virtual s32 GetCaptureRecords(Unk02049e1cG **a);
     virtual s32 RecordCapture(Pokemon *a);
-    void func_ov002_020fe204();
-    void func_ov002_020fe244();
+    void NopWaveEffectPokemon();
+    void NopTintEffectPokemon();
 
     /* 1aec */ s32 mState;
     /* 1af0 */ s16 mPlayerIndex;

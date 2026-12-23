@@ -1272,12 +1272,12 @@ CursorObjBase::CursorObjBase(CursorObjBase &a) : TouchObj(a) {
     mUnk_7c = a.mUnk_7c;
 }
 
-void CursorObjBase::vfunc_08() {
+void CursorObjBase::UpdateObj() {
     s16 b;
     s16 c;
     s32 d;
     s32 e;
-    TouchObj::vfunc_08();
+    TouchObj::UpdateObj();
     if (mUnk_7c == 1) {
         if (mUnk_7a != 0) {
             mUnk_7a--;
@@ -1626,7 +1626,7 @@ void func_0208de00(SubTextureObj *a, s32 b) {
     SetObjDesc(a, a->mUnk_50, b, 1);
 }
 
-void SubTextureObj::vfunc_0c() {
+void SubTextureObj::AnimateObj() {
     if (IsObjParked(this) == 0) {
         AdvanceObjAnim(this);
     }
@@ -1769,8 +1769,8 @@ u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d) {
     return 0;
 }
 
-void ScrollBarBase::ArrowObj::vfunc_08() {
-    TouchObj::vfunc_08();
+void ScrollBarBase::ArrowObj::UpdateObj() {
+    TouchObj::UpdateObj();
     if (mPressTimer == 0) {
         SetObjAnim(this, mUnk_6c);
     }
@@ -2966,7 +2966,7 @@ s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y) {
 void MenuMiniMapBase::OpenMenuIconSet(s32 a) {
     if (a == 29) {
         func_020707c8(data_020f4724);
-        func_0208eb20(&mMenuIcons, gMapMgr->mMapParams[mUnk_0014.mUnk_00].mUnk_1c);
+        func_0208eb20(&mMenuIcons, gMapMgr->mMapParams[mUnk_0014.mUnk_00].mStatIndex);
         mState = 2;
         mChoice = -1;
     } else if (a == 15) {
@@ -4411,7 +4411,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mTextPrinter(),
             } else {
                 SetObjAnim(mMapIconObjs[i], 22);
             }
-            s32 k = gMapStatIconIndices[gMapMgr->mMapParams[mUnk_0014.mUnk_00].mUnk_1c];
+            s32 k = gMapStatIconIndices[gMapMgr->mMapParams[mUnk_0014.mUnk_00].mStatIndex];
             SetObjPosition(mMapIconObjs[i], gMapIconPositions[k].mX, gMapIconPositions[k].mY);
             SetObjParked(mMapIconObjs[i], 0);
         } else {

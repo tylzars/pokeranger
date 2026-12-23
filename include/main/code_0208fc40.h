@@ -18,7 +18,7 @@ public:
     }
     virtual ~TouchObj() {}
     virtual void DrawObj();
-    virtual void vfunc_08();
+    virtual void UpdateObj();
 
     /* 4c */ s32 mTouchLeft;
     /* 50 */ s32 mTouchTop;

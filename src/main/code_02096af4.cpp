@@ -615,7 +615,7 @@ u8 IsObjOpenWinBusy(ObjOpenWin *openWin) {
     return openWin->mIsBusy;
 }
 
-void ObjOpenWin::vfunc_08() {
+void ObjOpenWin::UpdateObj() {
     if (mIsBusy != 0) {
         mTimer = mTimer - 1;
         if (mTimer > 10) {

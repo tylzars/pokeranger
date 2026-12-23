@@ -93,12 +93,15 @@ typedef struct TrialData {
     /* 14 */ TrialGroup *mGroups;
 } TrialData;
 
+// Third argument of AddUsedPokemon: whether the lineup entry is a party member.
+#define LINEUP_ENTRY_MEMBER 1
+#define LINEUP_ENTRY_NOT_MEMBER 2
 class ModeBase {
 public:
     ModeBase();
     virtual s32 SetPlayerDragVisible(s32 b, u8 c);
     virtual s32 SetPlayerPriorityLimit(s32 b, s32 c);
-    virtual void func_v2(s32 b, s32 c);
+    virtual void RequestMission(s32 b, s32 c);
     virtual void FinishMission();
     virtual void FinishMissionAndChangeMap(s32 b, u8 c);
     virtual void FinishAndStartMission(s32 b, s32 c);
@@ -123,7 +126,7 @@ public:
     virtual s32 IsKeepingBestResults(s32 a);
     virtual s32 GetTrialScore(s32 a);
     virtual void AddTrialScore(s32 a, s32 b);
-    virtual s32 func_v27(s32 a);
+    virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
     virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
@@ -131,7 +134,7 @@ public:
     virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
     virtual s32 SetHelpDoneScript(s32 a, s32 b);
     virtual s32 RequestMenuOpen(s32 a, s32 b);
-    virtual s32 func_v35(s32 a);
+    virtual s32 StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, u8 b);
     virtual s32 RequestReload(s32 a);
     virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
@@ -172,8 +175,8 @@ public:
     virtual s32 GetDelayedScript(s32 a);
     virtual void SetMenuCloseScript(s32 a, s32 b);
     virtual void SetCaptureBlockScript(s32 a, s32 b);
-    virtual s32 func_v76(s32 a, Pokemon *b);
-    virtual s32 func_v77(s32 a, Pokemon *b, s32 c);
+    virtual s32 PickLineupPokemon(s32 a, Pokemon *b);
+    virtual s32 AddUsedPokemon(s32 a, Pokemon *b, s32 c);
     virtual s32 func_v78(s32 a, Pokemon *b);
     virtual s32 func_v79(s32 a);
     virtual void func_v80(s32 a);
@@ -202,15 +205,15 @@ public:
     virtual void SetMessageCharacter(Unk02003260A *a);
     virtual void SetHpGaugeEnabled(u8 a);
     virtual void SetHpGaugeShowNowRequested(u8 a);
-    virtual void func_v106(u8 a);
-    virtual u8 func_v107();
+    virtual void SetMenuSaveEnabled(u8 a);
+    virtual u8 IsMenuSaveEnabled();
     virtual void AddHealAmount(s32 a, s32 b, u8 c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
     virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
     virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
-    virtual s32 func_v114(s32 b);
+    virtual s32 GetReleaseCount(s32 b);
     virtual void RequestRecall(s32 b);
 
     /* 04 */ s32 mSoundSeqId;
@@ -393,7 +396,7 @@ class ModeMgr : public ModeBase, public ModeFade, public ModeSoundLoad {
 public:
     ModeMgr();
     virtual s32 SetPlayerDragVisible(s32 b, u8 c);
-    virtual void func_v2(s32 b, s32 c);
+    virtual void RequestMission(s32 b, s32 c);
     virtual void FinishMission();
     virtual void FinishMissionAndChangeMap(s32 b, u8 c);
     virtual void FinishAndStartMission(s32 b, s32 c);
@@ -418,7 +421,7 @@ public:
     virtual s32 IsKeepingBestResults(s32 a);
     virtual s32 GetTrialScore(s32 a);
     virtual void AddTrialScore(s32 a, s32 b);
-    virtual s32 func_v27(s32 a);
+    virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
     virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
@@ -426,7 +429,7 @@ public:
     virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
     virtual s32 SetHelpDoneScript(s32 a, s32 b);
     virtual s32 RequestMenuOpen(s32 a, s32 b);
-    virtual s32 func_v35(s32 a);
+    virtual s32 StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, u8 b);
     virtual s32 RequestReload(s32 a);
     virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
@@ -467,8 +470,8 @@ public:
     virtual s32 GetDelayedScript(s32 a);
     virtual void SetMenuCloseScript(s32 a, s32 b);
     virtual void SetCaptureBlockScript(s32 a, s32 b);
-    virtual s32 func_v76(s32 a, Pokemon *b);
-    virtual s32 func_v77(s32 a, Pokemon *b, s32 c);
+    virtual s32 PickLineupPokemon(s32 a, Pokemon *b);
+    virtual s32 AddUsedPokemon(s32 a, Pokemon *b, s32 c);
     virtual s32 func_v78(s32 a, Pokemon *b);
     virtual s32 func_v79(s32 a);
     virtual void func_v80(s32 a);
@@ -497,15 +500,15 @@ public:
     virtual void SetMessageCharacter(Unk02003260A *a);
     virtual void SetHpGaugeEnabled(u8 a);
     virtual void SetHpGaugeShowNowRequested(u8 a);
-    virtual void func_v106(u8 a);
-    virtual u8 func_v107();
+    virtual void SetMenuSaveEnabled(u8 a);
+    virtual u8 IsMenuSaveEnabled();
     virtual void AddHealAmount(s32 a, s32 b, u8 c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
     virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
     virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
-    virtual s32 func_v114(s32 b);
+    virtual s32 GetReleaseCount(s32 b);
     virtual void RequestRecall(s32 b);
     virtual ~ModeMgr();
     void Update();

@@ -120,7 +120,7 @@ void func_ov013_02106f20(u32 a) {
     data_ov013_021083e0->func_ov013_020fa704(a);
 }
 
-void CommuAntennaObj::vfunc_08() {
+void CommuAntennaObj::UpdateObj() {
     s32 a = -1;
     if (mUnk_4d != 0) {
         switch (mUnk_4c) {
@@ -1294,8 +1294,8 @@ void UnkStruct_02105784::func_ov013_021054e4(s32 a) {
     }
 }
 
-void CommuScrollBarCtrl::CommuArrowObj::vfunc_08() {
-    ScrollBarBase::ArrowObj::vfunc_08();
+void CommuScrollBarCtrl::CommuArrowObj::UpdateObj() {
+    ScrollBarBase::ArrowObj::UpdateObj();
     if (mUnk_70 != 0) {
         mUnk_70 -= 1;
         if (mUnk_70 == 0) {

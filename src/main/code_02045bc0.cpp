@@ -469,5 +469,5 @@ found:
                           FALSE, FALSE);
         }
     }
-    vfunc_10(player);
+    NopAfterPlayerTouch(player);
 }

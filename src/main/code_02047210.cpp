@@ -2816,7 +2816,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mFlyingPokemon, (Unk02003260A *) q);
                 q->mCharacterFlags &= ~0x200;
-                gModeMgr->vfunc_77(mPlayerIndex, q, mLineup[mPickedIndex].mUnk_10 != -1 ? 1 : 2);
+                gModeMgr->vfunc_77(mPlayerIndex, q,
+                                   mLineup[mPickedIndex].mUnk_10 != -1 ? LINEUP_ENTRY_MEMBER : LINEUP_ENTRY_NOT_MEMBER);
                 q->StartFlyAway();
                 if (mLineup[mPickedIndex].mUnk_12 == 0) {
                     mLineup[mPickedIndex].mUnk_00 = 0;

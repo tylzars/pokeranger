@@ -5,7 +5,7 @@
 #pragma thumb on
 
 // Stays where the object rests, so that a press moves the object over its shadow.
-void TouchShadowObj::vfunc_08() {
+void TouchShadowObj::UpdateObj() {
     TouchObj *touchObj = mTouchObj;
     signed char pressOffsetY = touchObj->mPressOffsetY;
     signed char pressOffsetX = touchObj->mPressOffsetX;

@@ -68,8 +68,8 @@ s32 func_0201a7b0(s64 value);
 
 typedef struct Unk020f18b4 {
     s32 GetMapMissionId(s32 b);
-    s32 func_ov002_02106090();
-    s32 func_ov002_021060d0();
+    s32 IsMissionNonFreeBySecondFlag();
+    s32 IsMissionNonFreeByIdOrFirstFlag();
     /* 000 */ s16 mMissionId;
     /* 002 */ s16 mUnk_002;
     /* 004 */ u32 mUnk_004[1];

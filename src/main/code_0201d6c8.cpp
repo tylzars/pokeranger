@@ -649,7 +649,7 @@ void ModeBase::StopCurrentSoundSeq(s32 fadeFrames) {
     gModeMgr->mUnk_08.StopModeSoundSeq(fadeFrames);
 }
 
-void ModeBase::func_v2(s32 missionId, s32 arg) {
+void ModeBase::RequestMission(s32 missionId, s32 arg) {
     volatile Unk0201e330 request;
     GameData *game;
     PlayerRecord *record;
@@ -688,9 +688,9 @@ s32 ModeBase::SetPlayerPriorityLimit(s32 player, s32 limit) {
     return 1;
 }
 
-s32 ModeMgr::func_v114(s32 player) {
+s32 ModeMgr::GetReleaseCount(s32 player) {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v114(player);
+        return mCurrentMode->GetReleaseCount(player);
     }
     return 0;
 }
@@ -721,16 +721,16 @@ void ModeMgr::AddHealAmount(s32 player, s32 amount, u8 showsEffect) {
     }
 }
 
-u8 ModeMgr::func_v107() {
+u8 ModeMgr::IsMenuSaveEnabled() {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v107();
+        return mCurrentMode->IsMenuSaveEnabled();
     }
     return 1;
 }
 
-void ModeMgr::func_v106(u8 value) {
+void ModeMgr::SetMenuSaveEnabled(u8 value) {
     if (mCurrentMode != NULL) {
-        mCurrentMode->func_v106(value);
+        mCurrentMode->SetMenuSaveEnabled(value);
     }
 }
 
@@ -895,16 +895,16 @@ s32 ModeMgr::func_v78(s32 player, Pokemon *character) {
     return 0;
 }
 
-s32 ModeMgr::func_v77(s32 player, Pokemon *character, s32 entryKind) {
+s32 ModeMgr::AddUsedPokemon(s32 player, Pokemon *character, s32 entryKind) {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v77(player, character, entryKind);
+        return mCurrentMode->AddUsedPokemon(player, character, entryKind);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v76(s32 player, Pokemon *character) {
+s32 ModeMgr::PickLineupPokemon(s32 player, Pokemon *character) {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v76(player, character);
+        return mCurrentMode->PickLineupPokemon(player, character);
     }
     return 0;
 }
@@ -1154,9 +1154,9 @@ void ModeMgr::SetMenuBlocked(s32 player, u8 blocked) {
     }
 }
 
-s32 ModeMgr::func_v35(s32 player) {
+s32 ModeMgr::StopMenuTint(s32 player) {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v35(player);
+        return mCurrentMode->StopMenuTint(player);
     }
     return 0;
 }
@@ -1203,9 +1203,9 @@ s32 ModeMgr::GetPlayerTrialTime(s32 player) {
     return 0;
 }
 
-s32 ModeMgr::func_v27(s32 player) {
+s32 ModeMgr::GetTrialRemovedCount(s32 player) {
     if (mCurrentMode != NULL) {
-        return mCurrentMode->func_v27(player);
+        return mCurrentMode->GetTrialRemovedCount(player);
     }
     return 0;
 }
@@ -1348,13 +1348,13 @@ void ModeMgr::FinishMissionAndChangeMap(s32 mapIndex, u8 recordIndex) {
     }
 }
 
-void ModeMgr::func_v2(s32 missionId, s32 arg) {
+void ModeMgr::RequestMission(s32 missionId, s32 missionInfoIndex) {
     if (mCurrentMode != NULL) {
-        mCurrentMode->func_v2(missionId, arg);
+        mCurrentMode->RequestMission(missionId, missionInfoIndex);
     }
 }
 
-s32 ModeBase::func_v114(s32 player) {
+s32 ModeBase::GetReleaseCount(s32 player) {
     return 0;
 }
 
@@ -1370,11 +1370,11 @@ BOOL ModeBase::IsHealDone(s32 player) {
 
 void ModeBase::AddHealAmount(s32 player, s32 amount, u8 showsEffect) {}
 
-u8 ModeBase::func_v107() {
+u8 ModeBase::IsMenuSaveEnabled() {
     return 1;
 }
 
-void ModeBase::func_v106(u8 value) {}
+void ModeBase::SetMenuSaveEnabled(u8 value) {}
 
 void ModeBase::SetHpGaugeShowNowRequested(u8 requested) {}
 
@@ -1440,11 +1440,11 @@ s32 ModeBase::func_v78(s32 player, Pokemon *character) {
     return 0;
 }
 
-s32 ModeBase::func_v77(s32 player, Pokemon *character, s32 entryKind) {
+s32 ModeBase::AddUsedPokemon(s32 player, Pokemon *character, s32 entryKind) {
     return 0;
 }
 
-s32 ModeBase::func_v76(s32 player, Pokemon *character) {
+s32 ModeBase::PickLineupPokemon(s32 player, Pokemon *character) {
     return 0;
 }
 
@@ -1574,7 +1574,7 @@ s32 ModeBase::RequestReload(s32 player) {
 
 void ModeBase::SetMenuBlocked(s32 player, u8 blocked) {}
 
-s32 ModeBase::func_v35(s32 player) {
+s32 ModeBase::StopMenuTint(s32 player) {
     return 1;
 }
 
@@ -1601,7 +1601,7 @@ s32 ModeBase::GetPlayerTrialTime(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v27(s32 player) {
+s32 ModeBase::GetTrialRemovedCount(s32 player) {
     return 0;
 }
 
@@ -1675,10 +1675,10 @@ s32 ModeBase::SetPlayerDragVisible(s32 player, u8 visible) {
     return 1;
 }
 
-void Obj::vfunc_0c() {
+void Obj::AnimateObj() {
     AdvanceObjAnim(this);
 }
 
-void Obj::vfunc_08() {}
+void Obj::UpdateObj() {}
 
 #pragma thumb off

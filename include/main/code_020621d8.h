@@ -18,7 +18,7 @@ struct InfoHpGaugePointObj : public InfoHpGaugeObj {
     InfoHpGaugePointObj(u16 a);
     InfoHpGaugePointObj(InfoHpGaugePointObj &a);
     virtual ~InfoHpGaugePointObj() {}
-    virtual void vfunc_08();
+    virtual void UpdateObj();
     /* 4c */ s32 mScale;
     /* 50 */ u8 mUnk_50;
     /* 51 */ u8 mState;

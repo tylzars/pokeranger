@@ -41,7 +41,7 @@ TouchObj::TouchObj(TouchObj &source) : Obj(source) {
     mPressHold = source.mPressHold;
 }
 
-void TouchObj::vfunc_08() {
+void TouchObj::UpdateObj() {
     if (mPressTimer != 0) {
         if (mPressHold == FALSE || mPressTimer > mReturnFrameCount) {
             mPressTimer--;

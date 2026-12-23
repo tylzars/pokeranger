@@ -80,7 +80,7 @@ u8 *ObjBase::FindDesc(const char *name) {
 void UpdateAllObjs(ObjMgrBase *mgr) {
     Obj *obj = mgr->mObjHead;
     while (obj != NULL) {
-        obj->vfunc_08();
+        obj->UpdateObj();
         obj = obj->mNext;
     }
 }
@@ -88,7 +88,7 @@ void UpdateAllObjs(ObjMgrBase *mgr) {
 void AnimateAllObjs(ObjMgrBase *mgr) {
     Obj *obj = mgr->mObjHead;
     while (obj != NULL) {
-        obj->vfunc_0c();
+        obj->AnimateObj();
         obj = obj->mNext;
     }
 }

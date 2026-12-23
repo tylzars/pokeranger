@@ -17,10 +17,10 @@ class Pokemon;
 
 s32 RemapMapId(s32 mapId);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
-void func_ov002_021088dc(s32 playerIndex);
-UnkStruct_02007bc4 *func_ov002_0210893c(Map *map);
-void func_ov002_02108994(s32 playerIndex, Vec3 pos, u8 c, u8 d);
-void func_ov002_021089dc(s32 playerIndex, Unk02003260A *character);
+void SetPartnerState107(s32 playerIndex);
+UnkStruct_02007bc4 *FindRidePokemon(Map *map);
+void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon);
+void StartPartyRide(s32 playerIndex, Unk02003260A *character);
 s32 IsPlayerControlDone(s32 playerIndex);
 void RunPlayerInCurve(s32 playerIndex, Vec3 *b);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
@@ -66,35 +66,35 @@ struct Unk0210b130B {
 };
 
 struct SaveDataView {
-    void func_ov002_0210b130(s32 b);
+    void ResetForNextMission(s32 b);
     /* 0000 */ u8 pad_0000[0xec4];
-    /* 0ec4 */ u8 mUnk_0ec4;
+    /* 0ec4 */ u8 mIsPartyWritten;
     /* 0ec5 */ u8 pad_0ec5[0x1];
     /* 0ec6 */ u16 mMemberCount;
     /* 0ec8 */ u8 pad_0ec8[0x18];
     /* 0ee0 */ Unk0210b130B mMembers[24];
-    /* 14e0 */ u8 mUnk_14e0;
+    /* 14e0 */ u8 mIsFieldPlayerWritten;
     /* 14e1 */ u8 pad_14e1[0x2b];
-    /* 150c */ u8 mUnk_150c;
+    /* 150c */ u8 mIsSoundSeqsWritten;
     /* 150d */ u8 pad_150d[0xf];
-    /* 151c */ u8 mUnk_151c;
+    /* 151c */ u8 mIsMissionStateWritten;
     /* 151d */ u8 pad_151d[0x3];
-    /* 1520 */ s32 mUnk_1520;
-    /* 1524 */ s32 mUnk_1524;
-    /* 1528 */ s32 mUnk_1528;
-    /* 152c */ u8 mUnk_152c;
+    /* 1520 */ s32 mMissionId;
+    /* 1524 */ s32 mMissionInfoIndex;
+    /* 1528 */ s32 mMapId;
+    /* 152c */ u8 mIsFreeMode;
     /* 152d */ u8 mUnk_152d;
     /* 152e */ u8 pad_152e[0x2];
     /* 1530 */ s32 mUnk_1530;
     /* 1534 */ s32 mUnk_1534;
     /* 1538 */ s32 mUnk_1538;
-    /* 153c */ s32 mUnk_153c;
-    /* 1540 */ s32 mUnk_1540;
+    /* 153c */ s32 mRestartScriptId;
+    /* 1540 */ s32 mRestartMessageId;
     /* 1544 */ s32 mVariables[32];
     /* 15c4 */ s32 mUnk_15c4[32];
-    /* 1644 */ u8 mUnk_1644;
+    /* 1644 */ u8 mHasMapObjectRecords;
     /* 1645 */ u8 pad_1645[0x803];
-    /* 1e48 */ u8 mUnk_1e48;
+    /* 1e48 */ u8 mIsMapStateWritten;
 };
 
 #include "main/code_02003260G.h"
@@ -264,15 +264,15 @@ struct FieldPlayer {
     FieldPlayer(s32 b, ModeField *c);
     ~FieldPlayer();
 
-    void func_ov002_020fe8b8_inline() {
+    void ClearNextRecordName() {
         func_020d59ac(mNextRecordName, "");
     }
     void SetRestartScript();
     void NopFieldPlayer(s32 b);
-    s32 func_ov002_020fb128();
+    s32 GetReleaseCount();
     void CreatePartyMap();
     void CreateTrial();
-    void func_ov002_020fb74c();
+    void RequestAllStopFollowing();
     void RequestRecall();
     BOOL StartQueuedScripts();
     BOOL HasQueuedScript();
@@ -291,7 +291,7 @@ struct FieldPlayer {
     BOOL IsTelopDone();
     void RequestTelop(s32 a);
     s32 RequestReload();
-    s32 func_ov002_020fe5dc();
+    s32 StopMenuTint();
     void SetMenuBlocked(u8 a);
     s32 RequestMenuOpen(s32 a);
     s32 SetHelpDoneScript(s32 a);
@@ -315,7 +315,7 @@ struct FieldPlayer {
     void EndEncountWipe();
     BOOL UpdateEncountWipe();
     s32 GetPlayerTrialTime();
-    s32 func_ov002_020fb948();
+    s32 GetTrialRemovedCount();
     void AddTrialScore(s32 b);
     s32 GetTrialScore();
     u8 IsKeepingBestResults();
@@ -329,19 +329,19 @@ struct FieldPlayer {
     s32 UpdateDelayedScripts();
     s32 TryStartMemberAction();
     Unk02003260A *FindActionObject(s32 b, s32 c);
-    void func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s32 f, s32 e);
+    void SetOtherCharactersHidden(s32 b, Unk02003260A *c, Unk02003260A *d, s32 f, s32 e);
     s32 SetMenuItem18Enabled(s32 b);
     s32 SetMenuItem19Enabled(s32 b);
     s32 PickRandomMember(s32 *b, s32 c);
     void AddLeavingMember(u32 b);
     s32 TryRemoveMember(u32 b, s32 c);
     s32 RequestRemoveMember(u32 b);
-    void func_ov002_020fc654(s32 b);
-    s32 func_ov002_020fc6e4(Unk02003260A *b);
+    void SetPartyCyanOutline(s32 b);
+    BOOL CanRemoveHelper(Unk02003260A *b);
     BOOL IsHelper(Unk02003260A *b);
     void RemoveHelper(Unk02003260A *b);
     s32 AddHelper(Unk02003260A *b);
-    s32 func_ov002_020fd920();
+    BOOL CanAddHelper();
     BOOL IsNotHelping();
     BOOL IsHelpRunning();
     void ApplyCaptureResult();
@@ -356,14 +356,14 @@ struct FieldPlayer {
     BOOL IsDraggingOrHelping();
     BOOL IsIdle();
     void Draw();
-    void func_ov002_021000f0();
+    void PrepareDraw();
     void NopByState();
     ModeField *func_ov002_02106034();
     ModeField *func_ov002_021061b4();
-    s32 func_ov002_0210623c();
+    BOOL IsAutoMode();
     void UpdateHealing();
     void UpdateTelop();
-    s32 func_ov002_02106558();
+    BOOL IsMosaicShakeRequested();
     void RequestMapLoad();
     void ReleaseMap();
     void LoadScriptFields(Unk020519ccB *b);
@@ -591,9 +591,9 @@ Vec3 RoundDownVec(Vec3 *pos);
 #include "main/code_02040018.h"
 
 Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center);
-void func_ov002_020fdb80(Yakumono *yakumono, Character *character);
-s32 func_ov002_020fdb88(Yakumono *yakumono);
-void func_ov002_020fdb90(Yakumono *yakumono, Character *character);
+void FinishFieldYakumonoAbility(Yakumono *yakumono, Character *character);
+s32 IsFieldYakumonoAbilityDone(Yakumono *yakumono);
+void StartFieldYakumonoAbility(Yakumono *yakumono, Character *character);
 void MoveCharacterTo(void *unused, Unk02003260A *character, Unk02003260A *anchor);
 void MoveCharacterNear(void *unused, Unk02003260A *character, Unk02003260A *anchor);
 
@@ -707,7 +707,7 @@ class Unk0210b9d8C;
 
 s32 func_ov002_021001a4(FieldPlayer *a);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
-void func_ov002_021088dc(s32 playerIndex);
+void SetPartnerState107(s32 playerIndex);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
 void RunPlayerToOffsetX(s32 playerIndex, Vec3 *pos);
 void WalkPlayerForward(s32 playerIndex);
@@ -728,27 +728,27 @@ struct TrialData;
 struct InputMgr;
 class UnkStruct_020f18c8;
 
-StreamSound *func_ov002_02105fa8();
-UnkStruct_020f18c8 *func_ov002_02105fb4();
-void func_ov002_02105ff8(Unk02003260A *character, s32 enabled);
-void func_ov002_02106038(Map *character, u8 value);
+StreamSound *GetStreamSound();
+UnkStruct_020f18c8 *GetModeMgr();
+void SetMapTint0Disabled(Unk02003260A *character, s32 enabled);
+void SetWeatherLayersHidden(Map *character, u8 value);
 MenuMgr *GetMenuMgr();
 MapMgr *GetMapMgr();
 Unk020f18b4 *GetMissionData();
 MissionState *GetMissionState();
 PlayStats *GetPlayStats();
 TrialData *GetTrialData();
-void func_ov002_021061d0(Unk02003260A *character, u8 value);
+void SetHitDisabled(Unk02003260A *character, u8 value);
 Party *GetPartyAt(Party *parties, s32 playerIndex);
 Party *GetParties(GameData *gameData);
-u16 func_ov002_021061f4(GameData *gameData, s32 playerIndex);
+u16 GetPlayerInputIndex(GameData *gameData, s32 playerIndex);
 InputMgr *GetInputMgr();
 PlayerRecord *GetPlayerRecord(GameData *gameData, s32 playerIndex);
 GameData *GetGameData();
 void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData);
 
 BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *character);
-s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *character);
+s32 IsAllowedCharacter(UnkStruct_02007bc4 *character);
 
 #include "main/code_02003260.h"
 #include "main/code_02014158.h"
@@ -785,7 +785,7 @@ struct Unk0210b870B {
     /* 0d */ u8 mUnk_0d;
 };
 
-void func_ov002_0210b2c0();
+void DetachAllPartiesFromSpawns();
 void ModeFieldVBlank();
 
 class ModeFieldInit : public Mode {
@@ -844,7 +844,7 @@ public:
     virtual ~ModeField();
     virtual s32 SetPlayerDragVisible(s32 b, u8 c);
     virtual s32 SetPlayerPriorityLimit(s32 b, s32 c);
-    virtual void func_v2(s32 b, s32 c);
+    virtual void RequestMission(s32 b, s32 c);
     virtual void FinishMission();
     virtual void FinishMissionAndChangeMap(s32 b, u8 c);
     virtual void FinishAndStartMission(s32 b, s32 c);
@@ -869,7 +869,7 @@ public:
     virtual s32 IsKeepingBestResults(s32 a);
     virtual s32 GetTrialScore(s32 a);
     virtual void AddTrialScore(s32 a, s32 b);
-    virtual s32 func_v27(s32 a);
+    virtual s32 GetTrialRemovedCount(s32 a);
     virtual s32 GetPlayerTrialTime(s32 a);
     virtual void NopModeBase(s32 a, s32 b);
     virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
@@ -877,7 +877,7 @@ public:
     virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
     virtual s32 SetHelpDoneScript(s32 a, s32 b);
     virtual s32 RequestMenuOpen(s32 a, s32 b);
-    virtual s32 func_v35(s32 a);
+    virtual s32 StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, u8 b);
     virtual s32 RequestReload(s32 a);
     virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
@@ -918,8 +918,8 @@ public:
     virtual s32 GetDelayedScript(s32 a);
     virtual void SetMenuCloseScript(s32 a, s32 b);
     virtual void SetCaptureBlockScript(s32 a, s32 b);
-    virtual s32 func_v76(s32 a, Pokemon *b);
-    virtual s32 func_v77(s32 a, Pokemon *b, s32 c);
+    virtual s32 PickLineupPokemon(s32 a, Pokemon *b);
+    virtual s32 AddUsedPokemon(s32 a, Pokemon *b, s32 c);
     virtual s32 func_v78(s32 a, Pokemon *b);
     virtual s32 func_v79(s32 a);
     virtual void func_v80(s32 a);
@@ -948,27 +948,27 @@ public:
     virtual void SetMessageCharacter(Unk02003260A *a);
     virtual void SetHpGaugeEnabled(u8 a);
     virtual void SetHpGaugeShowNowRequested(u8 a);
-    virtual void func_v106(u8 a);
-    virtual u8 func_v107();
+    virtual void SetMenuSaveEnabled(u8 a);
+    virtual u8 IsMenuSaveEnabled();
     virtual void AddHealAmount(s32 a, s32 b, u8 c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
     virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
     virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
-    virtual s32 func_v114(s32 b);
+    virtual s32 GetReleaseCount(s32 b);
     virtual void RequestRecall(s32 b);
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
     virtual void StartDrag(s32 a);
-    virtual void vfunc_3(s32 a, u8 b);
+    virtual void SetHoldAfterDrag(s32 a, u8 b);
     virtual void StopDrag(s32 a);
     virtual void FinishDrag(s32 a);
     virtual void SetDragLocked(s32 a, u8 b);
     virtual void SetDragStartPoint(s32 a, Vec3 *b);
     virtual void SetDragEndPoint(s32 a, Vec3 *b);
     virtual void DrawDrag(s32 a);
-    virtual void vfunc_10(s32 a);
+    virtual void NopAfterPlayerTouch(s32 a);
     virtual void SetDragHidden(s32 a, u8 b);
     virtual s32 OnTouchPressed(s32 b, Unk020346f0D *c0, TPTarget *d0);
     virtual s32 OnTouchReleased(s32 b, TPTarget *c0);
@@ -978,12 +978,12 @@ public:
     void func_ov002_02106e98(u8 b);
     void SetHpGaugeHideRequested(u8 b);
     void ClearHpGaugeHidden();
-    s32 func_ov002_02106fb8(u8 b);
+    s32 IsFieldDetailMenuOpen(u8 b);
     s32 IsPlayerMenuOpen(u8 b);
     void ClosePlayerMenu(u8 b);
     void OpenPlayerMenu(u8 b, s32 c);
     s32 OpenMenuMiniMap(s32 b, Map *c);
-    s32 func_ov002_0210731c(s32 b);
+    s32 OpenPlayerContestMenu(s32 b);
     BOOL SetFreezeFlag16(s32 b);
     BOOL SetFreezeFlag2(s32 b);
     BOOL SetFreezeFlag1(s32 b);
@@ -996,7 +996,7 @@ public:
     void ApplyPlayerSaveData(SaveData *b);
     void CreatePlayers();
     void ResetPlayerValues(s32 b);
-    void func_ov002_0210b854(s32 b, s32 c);
+    void RequestMissionReload(s32 b, s32 c);
     s32 IsMenuRequestDone();
     void UpdateMenuRequest();
     s32 StartTouchState9(s32 b, Unk02108820B *c);
@@ -1006,9 +1006,9 @@ public:
     s32 StopTouchState16(s32 b, Unk02108820B *c);
     s32 UpdateTouchState16(s32 b, Unk02108820B *c);
     s32 StartTouchState16(s32 b, Unk02108820B *c);
-    s32 func_ov002_021094b8(s32 b, Unk02108820B *c);
-    s32 func_ov002_021094d4(s32 b, Unk02108820B *c);
-    s32 func_ov002_0210955c(s32 b, Unk02108820B *c);
+    s32 StopTouchWhileHelping(s32 b, Unk02108820B *c);
+    s32 UpdateTouchWhileHelping(s32 b, Unk02108820B *c);
+    s32 StartTouchWhileHelping(s32 b, Unk02108820B *c);
     s32 StopTouchState1(s32 b, Unk02108820B *c);
     s32 UpdateTouchState1(s32 b, Unk02108820B *c);
     s32 StartTouchState1(s32 b, Unk020346f0D *c, Unk02108820B *d);
@@ -1026,8 +1026,8 @@ public:
     /* b320 */ Unk020f4754B mWindowMgr;
     /* b38c */ Telop mTelop;
     /* b974 */ s32 mUnk_b974;
-    /* b978 */ s32 mUnk_b978;
-    /* b97c */ s32 mUnk_b97c;
+    /* b978 */ s32 mReloadPlayer;
+    /* b97c */ s32 mReloadMapId;
     /* b980 */ s32 mUnk_b980;
     /* b984 */ s32 mUnk_b984;
     /* b988 */ s32 mUnk_b988;
@@ -1038,7 +1038,7 @@ public:
     /* b990 */ Unk0210b9d8I mMessageCharacter;
     /* b998 */ u8 mMessagesDisabled;
     /* b999 */ u8 mTouchDragDisabled;
-    /* b99a */ u8 mUnk_b99a;
+    /* b99a */ u8 mMenuSaveEnabled;
     /* b99b */ u8 mHpGaugeHidden;
     /* b99c */ u8 mHpGaugeHideRequested;
     /* b99d */ u8 mUnk_b99d;

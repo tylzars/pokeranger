@@ -1248,7 +1248,7 @@ public:
     CursorObjBase(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
     CursorObjBase(CursorObjBase &a);
     virtual ~CursorObjBase();
-    virtual void vfunc_08();
+    virtual void UpdateObj();
 
     /* 6c */ Obj *mUnk_6c;
     /* 70 */ s16 mUnk_70;
@@ -1297,7 +1297,7 @@ class SubTextureObj : public Obj {
 public:
     SubTextureObj();
     virtual ~SubTextureObj();
-    virtual void vfunc_0c();
+    virtual void AnimateObj();
     virtual void DrawObj();
 
     /* 4c */ void *mUnk_4c;
@@ -1315,7 +1315,7 @@ public:
         mUnk_6c = a.mUnk_6c;
     }
     virtual ~ArrowObj() {}
-    virtual void vfunc_08();
+    virtual void UpdateObj();
 
     /* 6c */ s32 mUnk_6c;
 };
@@ -2009,7 +2009,7 @@ public:
         mTouchObj = &a;
     }
     virtual ~TouchShadowObj();
-    virtual void vfunc_08();
+    virtual void UpdateObj();
 
     static void *operator new(unsigned long a) {
         return ::operator new(a);

@@ -77,7 +77,7 @@ public:
     }
     virtual ~CommuAntennaObj() {}
     void func_ov013_02106eb8(u8 a);
-    virtual void vfunc_08();
+    virtual void UpdateObj();
 
     /* 4c */ u8 mUnk_4c;
     /* 4d */ u8 mUnk_4d;
@@ -146,7 +146,7 @@ public:
             mUnk_70 = a.mUnk_70;
         }
         virtual ~CommuArrowObj() {}
-        virtual void vfunc_08();
+        virtual void UpdateObj();
         void func_ov013_021054b0();
 
         /* 70 */ s32 mUnk_70;

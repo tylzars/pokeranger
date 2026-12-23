@@ -155,7 +155,7 @@ class ObjOpenWin : public ObjBase {
 public:
     ObjOpenWin();
     virtual ~ObjOpenWin();
-    virtual void vfunc_08();
+    virtual void UpdateObj();
     virtual void DrawObj();
 
     /* 50 */ u8 *mStandDesc;
