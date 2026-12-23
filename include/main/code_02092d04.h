@@ -107,11 +107,11 @@ struct YakumonoListSlot {
 
 struct YakumonoReactionSpawn {
     /* 00 */ s32 mTotals[4];
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mSpecies;
     /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 mUnk_1a;
+    /* 14 */ s32 mTriggerDistance;
+    /* 18 */ u16 mDirection;
+    /* 1a */ u8 mStartKind;
     /* 1b */ u8 mUnk_1b;
 };
 
@@ -249,7 +249,7 @@ struct Yakumono : public Character {
     /* 5c4 */ Billboard *mScatterBillboards[3];
     /* 5d0 */ u16 mScatterFrames;
     /* 5d2 */ u8 pad_5d2[0x2];
-    /* 5d4 */ YakumonoReactionSpawn mUnk_5d4[4];
+    /* 5d4 */ YakumonoReactionSpawn mReactionSpawns[4];
     /* 644 */ MapCellOverride *mCellOverrides;
     /* 648 */ MapCellAttr mCellAttr;
     /* 650 */ ObjDescEntry *mObjDescs[19];

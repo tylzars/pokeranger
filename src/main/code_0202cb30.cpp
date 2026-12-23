@@ -526,7 +526,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     }
     u8 size = pokemon->mRecord->mSize;
     pokemon->mTouchShape = 0;
-    pokemon->mUnk_24_w = size;
+    pokemon->mTouchExtent = size;
     pokemon->mMoveKind = pokemon->mRecord->mMoveKind;
     pokemon->mFlying = pokemon->mHidesWhileMoving = pokemon->mCanHide = 0;
     pokemon->mHidden = 0;

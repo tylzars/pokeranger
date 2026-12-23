@@ -286,7 +286,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 touchWidth = mDrawDesc->mTouchWidth;
                 TPTarget::mTouchShape = 0;
-                TPTarget::mUnk_24_w = touchWidth >> 1;
+                TPTarget::mTouchExtent = touchWidth >> 1;
                 break;
             }
             case YAKUMONO_TOUCH_RECT: {

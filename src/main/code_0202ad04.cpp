@@ -128,41 +128,41 @@ void BgMgr::RefreshMainBg01Sizes() {
     BgCntWord bg1Read;
     BgCntWord bg1Cnt;
     bg0Read.mRaw = reg_G2_BG0CNT;
-    bg0Read.mUnk_00S;
+    bg0Read.mSignedRaw;
     bg0Cnt.mRaw = bg0Read.mRaw;
-    LookupBg32To64Size(bg0Cnt.mUnk_00C.mScreenSize, &mBgSizes[0]);
+    LookupBg32To64Size(bg0Cnt.mFields.mScreenSize, &mBgSizes[0]);
     bg1Read.mRaw = reg_G2_BG1CNT;
-    ((volatile BgCntWord &) bg1Read).mUnk_00S;
+    ((volatile BgCntWord &) bg1Read).mSignedRaw;
     bg1Cnt = bg1Read;
-    LookupBg32To64Size(bg1Cnt.mUnk_00C.mScreenSize, &mBgSizes[1]);
+    LookupBg32To64Size(bg1Cnt.mFields.mScreenSize, &mBgSizes[1]);
 }
 
 void BgMgr::RefreshMainBg2Size() {
     BgCntWord cnt;
     volatile BgCntWord read;
     read.mRaw = reg_G2_BG2CNT;
-    read.mUnk_00S;
+    read.mSignedRaw;
     cnt.mRaw = read.mRaw;
-    LookupBg32To64Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[2]);
+    LookupBg32To64Size(cnt.mFields.mScreenSize, &mBgSizes[2]);
 }
 
 void BgMgr::RefreshMainBg3Size() {
     BgCntWord cnt = MakeBgCntWord(reg_G2_BG3CNT);
-    LookupBg32To64Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[3]);
+    LookupBg32To64Size(cnt.mFields.mScreenSize, &mBgSizes[3]);
 }
 
 void BgMgr::RefreshMainBg2SquareSize() {
     BgCntWord cnt;
     volatile BgCntWord read;
     read.mRaw = reg_G2_BG2CNT;
-    read.mUnk_00S;
+    read.mSignedRaw;
     cnt.mRaw = read.mRaw;
-    LookupBg16To128Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[2]);
+    LookupBg16To128Size(cnt.mFields.mScreenSize, &mBgSizes[2]);
 }
 
 void BgMgr::RefreshMainBg3SquareSize() {
     BgCntWord cnt = MakeBgCntWord(reg_G2_BG3CNT);
-    LookupBg16To128Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[3]);
+    LookupBg16To128Size(cnt.mFields.mScreenSize, &mBgSizes[3]);
 }
 
 void BgMgr::RefreshMainBg2SizeByCnt() {
@@ -172,14 +172,14 @@ void BgMgr::RefreshMainBg2SizeByCnt() {
     volatile BgCntWord otherRead;
     if ((reg_G2_BG2CNT & 0x84) == 0) {
         squareRead.mRaw = reg_G2_BG2CNT;
-        squareRead.mUnk_00S;
+        squareRead.mSignedRaw;
         squareCnt.mRaw = squareRead.mRaw;
-        BgMgrLookupBg16To128Size(squareCnt.mUnk_00C.mScreenSize, &mBgSizes[2]);
+        BgMgrLookupBg16To128Size(squareCnt.mFields.mScreenSize, &mBgSizes[2]);
     } else {
         otherRead.mRaw = reg_G2_BG2CNT;
-        otherRead.mUnk_00S;
+        otherRead.mSignedRaw;
         otherCnt.mRaw = otherRead.mRaw;
-        LookupBg16To64Size(otherCnt.mUnk_00C.mScreenSize, &mBgSizes[2]);
+        LookupBg16To64Size(otherCnt.mFields.mScreenSize, &mBgSizes[2]);
     }
 }
 
@@ -188,10 +188,10 @@ void BgMgr::RefreshMainBg3SizeByCnt() {
     BgCntWord otherCnt;
     if ((reg_G2_BG3CNT & 0x84) == 0) {
         squareCnt = MakeBgCntWord(reg_G2_BG3CNT);
-        BgMgrLookupBg16To128Size(squareCnt.mUnk_00C.mScreenSize, &mBgSizes[3]);
+        BgMgrLookupBg16To128Size(squareCnt.mFields.mScreenSize, &mBgSizes[3]);
     } else {
         otherCnt = MakeBgCntWord(reg_G2_BG3CNT);
-        LookupBg16To64Size(otherCnt.mUnk_00C.mScreenSize, &mBgSizes[3]);
+        LookupBg16To64Size(otherCnt.mFields.mScreenSize, &mBgSizes[3]);
     }
 }
 
@@ -202,39 +202,39 @@ void BgMgr::RefreshSubBg01Sizes() {
     BgCntWord bg1Cnt;
     bg0Read.mRaw = reg_G2S_DB_BG0CNT;
     bg0Cnt.mRaw = bg0Read.mRaw;
-    LookupBg32To64Size(bg0Cnt.mUnk_00C.mScreenSize, &mBgSizes[4]);
+    LookupBg32To64Size(bg0Cnt.mFields.mScreenSize, &mBgSizes[4]);
     bg1Read.mRaw = reg_G2S_DB_BG1CNT;
-    ((volatile BgCntWord &) bg1Read).mUnk_00S;
+    ((volatile BgCntWord &) bg1Read).mSignedRaw;
     bg1Cnt = bg1Read;
-    LookupBg32To64Size(bg1Cnt.mUnk_00C.mScreenSize, &mBgSizes[5]);
+    LookupBg32To64Size(bg1Cnt.mFields.mScreenSize, &mBgSizes[5]);
 }
 
 void BgMgr::RefreshSubBg2Size() {
     BgCntWord cnt;
     volatile BgCntWord read;
     read.mRaw = reg_G2S_DB_BG2CNT;
-    read.mUnk_00S;
+    read.mSignedRaw;
     cnt.mRaw = read.mRaw;
-    LookupBg32To64Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[6]);
+    LookupBg32To64Size(cnt.mFields.mScreenSize, &mBgSizes[6]);
 }
 
 void BgMgr::RefreshSubBg3Size() {
     BgCntWord cnt = MakeBgCntWord(reg_G2S_DB_BG3CNT);
-    LookupBg32To64Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[7]);
+    LookupBg32To64Size(cnt.mFields.mScreenSize, &mBgSizes[7]);
 }
 
 void BgMgr::RefreshSubBg2SquareSize() {
     BgCntWord cnt;
     volatile BgCntWord read;
     read.mRaw = reg_G2S_DB_BG2CNT;
-    read.mUnk_00S;
+    read.mSignedRaw;
     cnt.mRaw = read.mRaw;
-    LookupBg16To128Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[6]);
+    LookupBg16To128Size(cnt.mFields.mScreenSize, &mBgSizes[6]);
 }
 
 void BgMgr::RefreshSubBg3SquareSize() {
     BgCntWord cnt = MakeBgCntWord(reg_G2S_DB_BG3CNT);
-    LookupBg16To128Size(cnt.mUnk_00C.mScreenSize, &mBgSizes[7]);
+    LookupBg16To128Size(cnt.mFields.mScreenSize, &mBgSizes[7]);
 }
 
 void BgMgr::RefreshSubBg2SizeByCnt() {
@@ -244,14 +244,14 @@ void BgMgr::RefreshSubBg2SizeByCnt() {
     volatile BgCntWord otherRead;
     if ((reg_G2S_DB_BG2CNT & 0x84) == 0) {
         squareRead.mRaw = reg_G2S_DB_BG2CNT;
-        squareRead.mUnk_00S;
+        squareRead.mSignedRaw;
         squareCnt.mRaw = squareRead.mRaw;
-        BgMgrLookupBg16To128Size(squareCnt.mUnk_00C.mScreenSize, &mBgSizes[6]);
+        BgMgrLookupBg16To128Size(squareCnt.mFields.mScreenSize, &mBgSizes[6]);
     } else {
         otherRead.mRaw = reg_G2S_DB_BG2CNT;
-        otherRead.mUnk_00S;
+        otherRead.mSignedRaw;
         otherCnt.mRaw = otherRead.mRaw;
-        LookupBg16To64Size(otherCnt.mUnk_00C.mScreenSize, &mBgSizes[6]);
+        LookupBg16To64Size(otherCnt.mFields.mScreenSize, &mBgSizes[6]);
     }
 }
 
@@ -260,10 +260,10 @@ void BgMgr::RefreshSubBg3SizeByCnt() {
     BgCntWord otherCnt;
     if ((reg_G2S_DB_BG3CNT & 0x84) == 0) {
         squareCnt = MakeBgCntWord(reg_G2S_DB_BG3CNT);
-        BgMgrLookupBg16To128Size(squareCnt.mUnk_00C.mScreenSize, &mBgSizes[7]);
+        BgMgrLookupBg16To128Size(squareCnt.mFields.mScreenSize, &mBgSizes[7]);
     } else {
         otherCnt = MakeBgCntWord(reg_G2S_DB_BG3CNT);
-        LookupBg16To64Size(otherCnt.mUnk_00C.mScreenSize, &mBgSizes[7]);
+        LookupBg16To64Size(otherCnt.mFields.mScreenSize, &mBgSizes[7]);
     }
 }
 
@@ -278,7 +278,7 @@ void BgMgr::RefreshBgSizes() {
     subRead;
     mSubDispCnt.mRaw = subValue;
     // The BG mode decides what kind of layers two and three are.
-    switch (mMainDispCnt.mUnk_00C.mBgMode) {
+    switch (mMainDispCnt.mFields.mBgMode) {
         case 0:
             RefreshMainBg01Sizes();
             RefreshMainBg2Size();
@@ -310,7 +310,7 @@ void BgMgr::RefreshBgSizes() {
             RefreshMainBg3SizeByCnt();
             break;
     }
-    switch (mSubDispCnt.mUnk_00C.mBgMode) {
+    switch (mSubDispCnt.mFields.mBgMode) {
         case 0:
             RefreshSubBg01Sizes();
             RefreshSubBg2Size();

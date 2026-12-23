@@ -338,7 +338,7 @@ Unk0206e77c::Unk0206e77c() {
 }
 
 EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas)
-    : mHitAreas(hitAreas), mUnk_0008(0), mActiveList(0), mLastActive(0), mFindMatchIndex(0), mEffectCount(effectCount),
+    : mHitAreas(hitAreas), mFreeList(0), mActiveList(0), mLastActive(0), mFindMatchIndex(0), mEffectCount(effectCount),
       mEmitterCount(emitterCount), mSpawnRequestCount(0), mFreeCount(mEffectCount), mFileCache(fileCacheSize) {
     u32 i;
     u32 j;
@@ -369,7 +369,7 @@ EffectMgr::~EffectMgr() {
         next = effect->mNextEffect;
         delete effect;
     }
-    for (effect = mUnk_0008; effect != 0; effect = next) {
+    for (effect = mFreeList; effect != 0; effect = next) {
         next = effect->mNextEffect;
         delete effect;
     }
@@ -391,7 +391,7 @@ void UpdateEffectMgr(EffectMgr *mgr) {
         if (effect->mState == EFFECT_STATE_ENDED) {
             effect->mState = EFFECT_STATE_FREE;
             RemoveEffectFromList(effect, &mgr->mActiveList);
-            AddEffectToList(effect, &mgr->mUnk_0008);
+            AddEffectToList(effect, &mgr->mFreeList);
             mgr->mFreeCount++;
         }
     }

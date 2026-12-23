@@ -46,7 +46,7 @@ public:
     /* a4 */ s32 mGoalKind;
     union {
         /* a8 */ s32 mSourceOrGoalX;
-        /* a8 */ Vec3 *mUnk_a8B;
+        /* a8 */ Vec3 *mFollowedPoint;
     };
     /* ac */ s32 mGoalY;
     /* b0 */ s32 mGoalZ;

@@ -922,7 +922,7 @@ void Pokemon::UpdateTouchArea() {
             extent = 16;
         }
         TPTarget::mTouchShape = 0;
-        TPTarget::mUnk_24_w = extent;
+        TPTarget::mTouchExtent = extent;
     } else {
         s32 offsetX = mRecord->mTouchOffsetX;
         s32 offsetY = mRecord->mTouchOffsetY;
@@ -936,7 +936,7 @@ void Pokemon::UpdateTouchArea() {
         z <<= 9;
         extent = mRecord->mSize;
         TPTarget::mTouchShape = 0;
-        TPTarget::mUnk_24_w = extent;
+        TPTarget::mTouchExtent = extent;
     }
     SetVec(&touchPoint, x, y, z);
     position = *GetPosition();

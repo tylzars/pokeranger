@@ -205,8 +205,8 @@ void Yakumono::UpdateCurrentState() {
                 } else {
                     i = 0;
                 }
-                if (mUnk_5d4[i].mUnk_10 != 0) {
-                    pokemonId = mUnk_5d4[i].mUnk_10;
+                if (mReactionSpawns[i].mSpecies != 0) {
+                    pokemonId = mReactionSpawns[i].mSpecies;
                 }
                 spawnId = mSpawnId;
                 // Take a spawn slot so that the same Pokemon is not released twice.
@@ -241,10 +241,10 @@ void Yakumono::UpdateCurrentState() {
                     newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, MapAccess::mAccessMap);
                     if (IsSelfSpawning(this)) {
                         newPokemon->SetState42();
-                    } else if (mUnk_5d4[i].mUnk_1a == 1) {
-                        newPokemon->StartJumpAheadStateWithAngle(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
-                    } else if (mUnk_5d4[i].mUnk_1a == 2) {
-                        newPokemon->StartFallStateAhead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
+                    } else if (mReactionSpawns[i].mStartKind == 1) {
+                        newPokemon->StartJumpAheadStateWithAngle(GetDirectionAngle(mReactionSpawns[i].mDirection));
+                    } else if (mReactionSpawns[i].mStartKind == 2) {
+                        newPokemon->StartFallStateAhead(GetDirectionAngle(mReactionSpawns[i].mDirection));
                     }
                     // When a player caused it, the Pokemon can go straight into a capture.
                     if (IsTriggeredByPlayer() != FALSE) {

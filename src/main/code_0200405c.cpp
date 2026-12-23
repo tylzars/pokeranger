@@ -73,7 +73,7 @@ BOOL IsCharacterOnScreen(Character *character) {
         position = GetMapScreenPosition(&character->MapAccess::mAccessMap, character->GetPosition());
     }
     if (character->TPTarget::mTouchShape == 0) {
-        extent = character->TPTarget::mUnk_24_w;
+        extent = character->TPTarget::mTouchExtent;
         top = position.mY - extent;
         bottom = position.mY + extent;
         left = position.mX - extent;

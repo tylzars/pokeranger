@@ -424,7 +424,7 @@ void Player::UpdateCurrentState() {
         case PLAYER_STATE_JUMP:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != FALSE) {
-                s32 waitFrames = mPlayerParams->mJumpData[mJumpKind].mUnk_08;
+                s32 waitFrames = mPlayerParams->mJumpData[mJumpKind].mLandingFrameCount;
                 if (waitFrames > 0) {
                     EnterStandLandingState(waitFrames);
                 } else {

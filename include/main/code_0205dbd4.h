@@ -35,16 +35,16 @@ struct StoredMapSpecial {
             /* 53 */ u8 pad_53[0x1];
             /* 54 */ MapSpecialTimedState mKindData[4];
         };
-        /* 50 */ u8 mUnk_50B;
+        /* 50 */ u8 mScrollingOrKiriZentaiOn;
         struct {
-            /* 50 */ u16 mUnk_50C;
-            /* 52 */ u16 mUnk_52C;
-            /* 54 */ s32 mUnk_54C;
-            /* 58 */ u16 mUnk_58C;
+            /* 50 */ u16 mWindState;
+            /* 52 */ u16 mWindDirectionIndex;
+            /* 54 */ s32 mWindLevel;
+            /* 58 */ u16 mWindStateFrames;
         };
         struct {
-            /* 50 */ u16 mUnk_50D[3];
-            /* 56 */ u16 mUnk_56D[9];
+            /* 50 */ u16 mFireTimers[3];
+            /* 56 */ u16 mFireStates[9];
         };
     };
 };

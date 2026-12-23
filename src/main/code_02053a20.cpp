@@ -130,7 +130,7 @@ void MapCamera::AdvanceLookAt() {
             z = mGoalZ;
             break;
         case CAMERA_GOAL_POINTER: {
-            Vec3 *point = mUnk_a8B;
+            Vec3 *point = mFollowedPoint;
             x = point->x;
             y = point->y;
             z = point->z;
@@ -230,7 +230,7 @@ void MapCamera::LookAtPoint(Vec3 *point, s32 frameCount) {
 
 void MapCamera::FollowPoint(Vec3 *point, s32 frameCount) {
     mGoalKind = CAMERA_GOAL_POINTER;
-    mUnk_a8B = point;
+    mFollowedPoint = point;
     mStartLookAtX.x = mLookAtX.x;
     mStartLookAtX.y = mLookAtX.y;
     mStartLookAtX.z = mLookAtX.z;

@@ -187,12 +187,12 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
         spawn = FindMapObjectSpawn(map, yakumono->mSpawnId);
     }
     for (i = 0; i < 4; i++) {
-        yakumono->mUnk_5d4[i].mUnk_10 = 0;
-        yakumono->mUnk_5d4[i].mUnk_12 = 0;
-        yakumono->mUnk_5d4[i].mUnk_14 = 0;
-        yakumono->mUnk_5d4[i].mUnk_18 = 0;
-        yakumono->mUnk_5d4[i].mUnk_1b = 0;
-        yakumono->mUnk_5d4[i].mUnk_1a = 0;
+        yakumono->mReactionSpawns[i].mSpecies = 0;
+        yakumono->mReactionSpawns[i].mUnk_12 = 0;
+        yakumono->mReactionSpawns[i].mTriggerDistance = 0;
+        yakumono->mReactionSpawns[i].mDirection = 0;
+        yakumono->mReactionSpawns[i].mUnk_1b = 0;
+        yakumono->mReactionSpawns[i].mStartKind = 0;
         if (yakumono->mListEntry != 0) {
             YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
             if (action->mSpawnsPokemon != 0) {
@@ -205,12 +205,12 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                             if (roll > entry->mWeight) {
                                 roll -= entry->mWeight;
                             } else {
-                                yakumono->mUnk_5d4[i].mUnk_10 = entry->mPokemonId;
-                                yakumono->mUnk_5d4[i].mUnk_12 = entry->mUnk_02;
-                                yakumono->mUnk_5d4[i].mUnk_14 = table->mTriggerDistance << 9;
-                                yakumono->mUnk_5d4[i].mUnk_18 = entry->mDirection;
-                                yakumono->mUnk_5d4[i].mUnk_1b = entry->mUnk_09;
-                                yakumono->mUnk_5d4[i].mUnk_1a = entry->mStartKind;
+                                yakumono->mReactionSpawns[i].mSpecies = entry->mPokemonId;
+                                yakumono->mReactionSpawns[i].mUnk_12 = entry->mUnk_02;
+                                yakumono->mReactionSpawns[i].mTriggerDistance = table->mTriggerDistance << 9;
+                                yakumono->mReactionSpawns[i].mDirection = entry->mDirection;
+                                yakumono->mReactionSpawns[i].mUnk_1b = entry->mUnk_09;
+                                yakumono->mReactionSpawns[i].mStartKind = entry->mStartKind;
                                 break;
                             }
                         }
@@ -218,11 +218,11 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                 } else {
                     s32 fixedId = action->mSpecies;
                     if (fixedId != 0) {
-                        yakumono->mUnk_5d4[i].mUnk_10 = fixedId;
+                        yakumono->mReactionSpawns[i].mSpecies = fixedId;
                     }
                 }
-                if (yakumono->mUnk_5d4[i].mUnk_10 != 0) {
-                    PokemonRecord *record = gPokemonDataTable->mEntries[yakumono->mUnk_5d4[i].mUnk_10].mRecord;
+                if (yakumono->mReactionSpawns[i].mSpecies != 0) {
+                    PokemonRecord *record = gPokemonDataTable->mEntries[yakumono->mReactionSpawns[i].mSpecies].mRecord;
                     if (yakumono->MapAccess::mAccessMap != 0) {
                         u16 speciesNo = record->mSpeciesNo;
                         u8 *speciesNoCounts = yakumono->MapAccess::mAccessMap->mSpeciesNoCaptureCounts;
@@ -292,7 +292,7 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono) {
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
-        if (yakumono->mUnk_5d4[i].mUnk_14 > 0 && yakumono->mUnk_5d4[i].mUnk_10 != 0) {
+        if (yakumono->mReactionSpawns[i].mTriggerDistance > 0 && yakumono->mReactionSpawns[i].mSpecies != 0) {
             s32 playerCount = gGameData->mPlayerCount;
             for (j = 0; j < playerCount; j++) {
                 Vec3 offset;
@@ -308,7 +308,7 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono) {
                 position.y = source->y;
                 position.z = source->z;
                 SubtractFromVec(&offset, position);
-                if (VEC_Mag(&offset) < yakumono->mUnk_5d4[i].mUnk_14) {
+                if (VEC_Mag(&offset) < yakumono->mReactionSpawns[i].mTriggerDistance) {
                     YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
                     ClearYakumonoTotals(yakumono);
                     StartYakumonoReaction(yakumono, action, j);

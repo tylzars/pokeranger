@@ -1824,7 +1824,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
         }
         slots[j].mPokemon = mapSnatch->mLineup[i].mPokemon;
         slots[j].mLineupIndex = i;
-        slots[j].mExtent = slots[j].mPokemon->mUnk_24_w + 4;
+        slots[j].mExtent = slots[j].mPokemon->mTouchExtent + 4;
         slotCount++;
     }
     groupCount = 0;
@@ -1899,7 +1899,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
         Pokemon *pokemon = mapSnatch->mLineup[partnerIndex].mPokemon;
         slots[slotCount].mPokemon = pokemon;
         slots[slotCount].mLineupIndex = partnerIndex;
-        slots[slotCount].mExtent = pokemon->mUnk_24_w + 4;
+        slots[slotCount].mExtent = pokemon->mTouchExtent + 4;
         slots[slotCount].mX = slots[slotCount].mExtent;
         slots[slotCount].mZ = 0;
         halfOrShiftX = totalWidth >> 1;

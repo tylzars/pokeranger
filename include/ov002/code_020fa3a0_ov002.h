@@ -178,10 +178,10 @@ class EncountWipe;
 
 struct HelperSlot {
     HelperSlot() {
-        mUnk_00.mCharacter = 0;
+        mCharacter.mCharacter = 0;
     }
 
-    /* 00 */ CharacterHandle mUnk_00;
+    /* 00 */ CharacterHandle mCharacter;
     /* 08 */ s32 mStartDelay;
 };
 

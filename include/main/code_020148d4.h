@@ -131,7 +131,7 @@ struct PlayerMemberRecord {
 
 union MemberRecord {
     /* 0x00 */ PokemonMemberRecord mPokemon;
-    /* 0x00 */ PlayerMemberRecord mUnk_00B;
+    /* 0x00 */ PlayerMemberRecord mPlayer;
 };
 
 struct TrailTarget {
@@ -444,7 +444,7 @@ struct StoredPartyMember {
     /* 0x02 */ u8 pad_02[0x2];
     /* 0x04 */ union {
         s16 mPlayerIndex;
-        s32 mUnk_04w;
+        s32 mSpecies;
     };
     /* 0x08 */ u32 mKind;
     /* 0x0c */ union {
@@ -453,7 +453,7 @@ struct StoredPartyMember {
     };
     /* 0x10 */ union {
         Unk020175a8B mStatusValues;
-        MemberPosition mUnk_10D;
+        MemberPosition mPokemonPosition;
     };
     /* 0x1c */ union {
         MemberPosition mPlayerPosition;

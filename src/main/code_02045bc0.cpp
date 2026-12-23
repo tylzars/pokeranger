@@ -117,7 +117,7 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32
                     if (object->mTouchShape == 0) {
                         if ((object->mScreenX - point->mX) * (object->mScreenX - point->mX) +
                                 (object->mScreenY - point->mY) * (object->mScreenY - point->mY) >
-                            object->mUnk_24_w * object->mUnk_24_w) {
+                            object->mTouchExtent * object->mTouchExtent) {
                             continue;
                         }
                     } else if (object->mTouchShape == 1) {

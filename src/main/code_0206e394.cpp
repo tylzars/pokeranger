@@ -117,5 +117,5 @@ EffectControl::EffectControl(EffectMgr *system) {
     mSerial = 0;
     mColorAnim = NULL;
     mPrevEffect = NULL;
-    AddEffectToList(this, &system->mUnk_0008);
+    AddEffectToList(this, &system->mFreeList);
 }

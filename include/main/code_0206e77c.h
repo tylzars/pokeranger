@@ -40,7 +40,7 @@ public:
 
     /* 0000 */ HitAreaPool *mHitAreas;
     /* 0004 */ Unk0206e77c *mEmitters;
-    /* 0008 */ EffectControl *mUnk_0008;
+    /* 0008 */ EffectControl *mFreeList;
     /* 000c */ EffectControl *mActiveList;
     /* 0010 */ EffectControl *mLastActive;
     /* 0014 */ s32 mFindMatchIndex;

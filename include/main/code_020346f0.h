@@ -93,7 +93,7 @@ struct CaptureResult {
     /* 05 */ u8 pad_05[0x3];
     union {
         /* 08 */ s32 mCharacter;
-        /* 08 */ CharacterHandle mUnk_08B;
+        /* 08 */ CharacterHandle mCharacterHandle;
     };
 };
 

@@ -5306,7 +5306,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mCaptureOwner.mForcedCapture != 0 &&
                 (u32) (fieldPlayer->mCaptureResults.mEndKind - 1) <= 2) {
                 Character *captured;
-                captured = fieldPlayer->mCaptureResults.mResults[0].mUnk_08B.GetCharacter();
+                captured = fieldPlayer->mCaptureResults.mResults[0].mCharacterHandle.GetCharacter();
                 if (captured != NULL) {
                     Player *character = GetPlayerCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
                     if (captured->StartRiseAwayState(character) != FALSE) {
@@ -7662,7 +7662,7 @@ s32 FieldPlayer::GetHelpActionKind() {
     for (i = 0; i < FIELD_HELPER_MAX; i++) {
         HelperSlot *slot = &mHelpers[i];
         if (IsCharacterHandleValid(slot) != FALSE) {
-            return GetCharacterWazaKind(&slot->mUnk_00);
+            return GetCharacterWazaKind(&slot->mCharacter);
         }
     }
     return 0;
@@ -7686,7 +7686,7 @@ static inline BOOL IsReadyHelper(Pokemon *x) {
 
 static inline Pokemon *GetHelperCharacter(FieldPlayer *fieldPlayer, s32 i, HelperSlot *slot) {
     if (IsCharacterHandleValid(slot) != FALSE) {
-        return (Pokemon *) fieldPlayer->mHelpers[i].mUnk_00.mCharacter;
+        return (Pokemon *) fieldPlayer->mHelpers[i].mCharacter.mCharacter;
     }
     return NULL;
 }
@@ -8074,7 +8074,7 @@ void FieldPlayer::ApplyCaptureResult() {
                     character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
                     mCaptureResults.mResults[i].mPokemonId = pokemonId;
                     mCaptureResults.mResults[i].mCaptured = 1;
-                    SetCharacterHandle(&mCaptureResults.mResults[i].mUnk_08B, NULL);
+                    SetCharacterHandle(&mCaptureResults.mResults[i].mCharacterHandle, NULL);
                     if (mMap->mIsCompe != 0) {
                         AddCompeScore(pokemonId);
                         removesCharacter = 1;
@@ -8136,9 +8136,10 @@ void FieldPlayer::ApplyCaptureResult() {
                     character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
                     mCaptureResults.mResults[i].mPokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
                     mCaptureResults.mResults[i].mCaptured = 0;
-                    mCaptureResults.mResults[i].mUnk_08B.mCharacter =
+                    mCaptureResults.mResults[i].mCharacterHandle.mCharacter =
                         mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
-                    mCaptureResults.mResults[i].mUnk_08B.mSerial = mCaptureOwner.mPokemon.mEntries[i].mHandle.mSerial;
+                    mCaptureResults.mResults[i].mCharacterHandle.mSerial =
+                        mCaptureOwner.mPokemon.mEntries[i].mHandle.mSerial;
                     if (character != NULL) {
                         ((Pokemon *) character)->ApplyPokemonFlags(pokemon->mPokemonFlags);
                     }
@@ -9199,7 +9200,7 @@ void FieldPlayer::UpdateHelpers() {
         if (AreHelpersReady() == FALSE) {
             noCharacter = NULL;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                SetCharacterHandle(&mHelpers[i].mUnk_00, noCharacter);
+                SetCharacterHandle(&mHelpers[i].mCharacter, noCharacter);
             }
             CloseMessageWindow(3);
             mHelpState = FIELD_HELP_END;
@@ -9210,7 +9211,7 @@ void FieldPlayer::UpdateHelpers() {
                 mHelpFrames--;
                 if (mHelpFrames == 0) {
                     MessageWindow *window;
-                    window = ShowMessageWithArgs(3, 0x012e0043, GetCharacterNameNo(&mHelpers[0].mUnk_00), 0, 0, 0);
+                    window = ShowMessageWithArgs(3, 0x012e0043, GetCharacterNameNo(&mHelpers[0].mCharacter), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                 }
@@ -9282,9 +9283,9 @@ void FieldPlayer::UpdateHelpers() {
                 } else {
                     ClearYakumonoTotals(mActionYakumono);
                     for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                        if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE) {
+                        if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE) {
                             x = mActionObject.GetCharacter();
-                            StartCharacterApproach(&mHelpers[i].mUnk_00, x, i);
+                            StartCharacterApproach(&mHelpers[i].mCharacter, x, i);
                         }
                     }
                     x = mActionObject.GetCharacter();
@@ -9302,7 +9303,7 @@ void FieldPlayer::UpdateHelpers() {
             CloseMessageWindow(3);
             noCharacter = NULL;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                SetCharacterHandle(&mHelpers[i].mUnk_00, noCharacter);
+                SetCharacterHandle(&mHelpers[i].mCharacter, noCharacter);
             }
             mModeField->SetHpGaugeHideRequested(0);
             if (mMap->mSpecial != NULL) {
@@ -9320,19 +9321,19 @@ void FieldPlayer::UpdateHelpers() {
         if (IsCharacterHandleValid(&mActionObject) == FALSE) {
             noCharacter = NULL;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE) {
-                    CancelCharacterApproach(&mHelpers[i].mUnk_00);
+                if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE) {
+                    CancelCharacterApproach(&mHelpers[i].mCharacter);
                 }
-                SetCharacterHandle(&mHelpers[i].mUnk_00, noCharacter);
+                SetCharacterHandle(&mHelpers[i].mCharacter, noCharacter);
             }
             mHelpSucceeded = 0;
             mHelpState = FIELD_HELP_END;
         } else if (mHelpDoneRequested != 0) {
             s32 i;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE && mHelpers[i].mStartDelay > 0) {
-                    CancelCharacterApproach(&mHelpers[i].mUnk_00);
-                    SetCharacterHandle(&mHelpers[i].mUnk_00, NULL);
+                if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE && mHelpers[i].mStartDelay > 0) {
+                    CancelCharacterApproach(&mHelpers[i].mCharacter);
+                    SetCharacterHandle(&mHelpers[i].mCharacter, NULL);
                 }
             }
             mHelpSucceeded = 1;
@@ -9342,12 +9343,12 @@ void FieldPlayer::UpdateHelpers() {
             allDone = 1;
             helperCount = 0;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE) {
+                if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE) {
                     helperCount++;
                     if (mHelpers[i].mStartDelay > 0) {
-                        if (HasCharacterFinishedApproach(&mHelpers[i].mUnk_00) != FALSE) {
+                        if (HasCharacterFinishedApproach(&mHelpers[i].mCharacter) != FALSE) {
                             if (--mHelpers[i].mStartDelay == 0) {
-                                StartCharacterApproachAction(&mHelpers[i].mUnk_00);
+                                StartCharacterApproachAction(&mHelpers[i].mCharacter);
                                 if (mCameraMoved == 0) {
                                     mCamera->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
                                     mCameraMoved = 1;
@@ -9355,8 +9356,8 @@ void FieldPlayer::UpdateHelpers() {
                             }
                         }
                         allDone = 0;
-                    } else if (HasCharacterFinishedApproachAction(&mHelpers[i].mUnk_00) != FALSE) {
-                        x = mHelpers[i].mUnk_00.GetCharacter();
+                    } else if (HasCharacterFinishedApproachAction(&mHelpers[i].mCharacter) != FALSE) {
+                        x = mHelpers[i].mCharacter.GetCharacter();
                         SetWaitControl(gCharacterMgr, x);
                     } else {
                         allDone = 0;
@@ -9534,8 +9535,8 @@ void FieldPlayer::UpdateHelpers() {
         } else {
             noCharacter = NULL;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE) {
-                    x = mHelpers[i].mUnk_00.GetCharacter();
+                if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE) {
+                    x = mHelpers[i].mCharacter.GetCharacter();
                     RemoveActionControl(gCharacterMgr, x);
                 }
             }
@@ -9543,14 +9544,14 @@ void FieldPlayer::UpdateHelpers() {
                 AddStat(gPlayStats, 0x11000012, 1);
                 helperCount = 0;
                 for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                    if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE) {
-                        StartCharacterForcedLeave(&mHelpers[i].mUnk_00);
-                        SetCharacterKindOutline(&mHelpers[i].mUnk_00, 0);
-                        SetCharacterCyanOutline(&mHelpers[i].mUnk_00, 0);
-                        SetCharacterOrangeOutline(&mHelpers[i].mUnk_00, 0);
+                    if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE) {
+                        StartCharacterForcedLeave(&mHelpers[i].mCharacter);
+                        SetCharacterKindOutline(&mHelpers[i].mCharacter, 0);
+                        SetCharacterCyanOutline(&mHelpers[i].mCharacter, 0);
+                        SetCharacterOrangeOutline(&mHelpers[i].mCharacter, 0);
                         AddStat(gPlayStats, 0x11000011, 1);
                         if (helperCount == 0) {
-                            x = mHelpers[i].mUnk_00.GetCharacter();
+                            x = mHelpers[i].mCharacter.GetCharacter();
                             TurnPlayerTo(mPlayerIndex, x);
                         }
                         helperCount++;
@@ -9583,11 +9584,11 @@ void FieldPlayer::UpdateHelpers() {
         allDone = 1;
         if (mHelpSucceeded != 0) {
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE) {
-                    if (HasCharacterFinishedForcedLeave(&mHelpers[i].mUnk_00) != FALSE) {
-                        x = mHelpers[i].mUnk_00.GetCharacter();
+                if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE) {
+                    if (HasCharacterFinishedForcedLeave(&mHelpers[i].mCharacter) != FALSE) {
+                        x = mHelpers[i].mCharacter.GetCharacter();
                         RemoveMemberCharacter(&gGameData->mParties[mPlayerIndex], x);
-                        x = mHelpers[i].mUnk_00.GetCharacter();
+                        x = mHelpers[i].mCharacter.GetCharacter();
                         delete x;
                     }
                     allDone = 0;
@@ -9602,8 +9603,8 @@ void FieldPlayer::UpdateHelpers() {
             }
         } else {
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != FALSE &&
-                    IsCharacterStillBusy(&mHelpers[i].mUnk_00) != FALSE) {
+                if (IsCharacterHandleValid(&mHelpers[i].mCharacter) != FALSE &&
+                    IsCharacterStillBusy(&mHelpers[i].mCharacter) != FALSE) {
                     allDone = 0;
                 }
             }
@@ -9611,7 +9612,7 @@ void FieldPlayer::UpdateHelpers() {
         if (allDone != 0) {
             noCharacter = NULL;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
-                SetCharacterHandle(&mHelpers[i].mUnk_00, noCharacter);
+                SetCharacterHandle(&mHelpers[i].mCharacter, noCharacter);
             }
             mHelpState = FIELD_HELP_END;
         }
@@ -9663,7 +9664,7 @@ s32 FieldPlayer::AddHelper(Character *character) {
         for (i = 0; i < FIELD_HELPER_MAX; i++) {
             HelperSlot *slot = &mHelpers[i];
             if (IsCharacterHandleValid(slot) == FALSE) {
-                SetCharacterHandle(&slot->mUnk_00, character);
+                SetCharacterHandle(&slot->mCharacter, character);
                 mHelpers[i].mStartDelay = 20;
                 if (mHelpState == FIELD_HELP_ACTING) {
                     Character *x;
@@ -9684,12 +9685,12 @@ void FieldPlayer::RemoveHelper(Character *character) {
         HelperSlot *slot = &mHelpers[i];
         Character *x;
         if (IsCharacterHandleValid(slot) != FALSE) {
-            x = mHelpers[i].mUnk_00.mCharacter;
+            x = mHelpers[i].mCharacter.mCharacter;
         } else {
             x = noCharacter;
         }
         if (x == character) {
-            SetCharacterHandle(&slot->mUnk_00, NULL);
+            SetCharacterHandle(&slot->mCharacter, NULL);
             break;
         }
     }
@@ -9703,7 +9704,7 @@ BOOL FieldPlayer::IsHelper(Character *character) {
         if (IsCharacterHandleValid(slot) != FALSE) {
             Character *x;
             if (IsCharacterHandleValid(slot) != FALSE) {
-                x = mHelpers[i].mUnk_00.mCharacter;
+                x = mHelpers[i].mCharacter.mCharacter;
             } else {
                 x = noCharacter;
             }

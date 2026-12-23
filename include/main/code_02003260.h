@@ -45,7 +45,7 @@ struct PlayerJumpData {
     /* 0x02 */ u16 mStartDelayFrameCount;
     /* 0x04 */ u16 mRiseSpeed;
     /* 0x06 */ u16 mGravity;
-    /* 0x08 */ u16 mUnk_08;
+    /* 0x08 */ u16 mLandingFrameCount;
     /* 0x0a */ u8 mShiftCellsZ;
     /* 0x0b */ u8 mDistanceCells;
 };
@@ -436,7 +436,7 @@ public:
     /* 558 */ s16 mPartyIndex;
     union {
         /* 55a */ s16 mCharacterId;
-        /* 55a */ u8 mUnk_55aB;
+        /* 55a */ u8 mRecentPositionCount;
     };
     union {
         struct {
@@ -448,7 +448,7 @@ public:
             /* 566 */ u8 mWallPassTimer;
             /* 567 */ u8 mUnk_567[0xd];
         };
-        /* 55c */ RecentPosition mUnk_55cB[3];
+        /* 55c */ RecentPosition mRecentPositions[3];
     };
     /* 574 */ ObjDescEntry *mObjDescs[31];
     /* 5f0 */ s32 mState;

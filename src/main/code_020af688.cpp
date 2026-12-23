@@ -164,7 +164,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
                 {
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
                     TPTarget::mTouchShape = 0;
-                    TPTarget::mUnk_24_w = x;
+                    TPTarget::mTouchExtent = x;
                 }
                 break;
             case 2:

@@ -459,7 +459,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if (self->mKind == 1) {
             self->mPlayerIdOrData = *(NpcParams **) &spawn->mIds;
             self->mPartyIndex = (signed char) spawn->mPlayerIndex;
-            self->mUnk_55aB = 0;
+            self->mRecentPositionCount = 0;
             if (map != NULL && UsesRide4(map)) {
                 self->SetupRide(4, FALSE);
                 if (self->GetPlayerKind() == 0) {
@@ -590,7 +590,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             self->mTouchFlags |= 2;
             halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
             self->mTouchShape = 0;
-            self->mUnk_24_w = halfWidth;
+            self->mTouchExtent = halfWidth;
         } else if (self->mCharacterData->mTouchShapeKind == 2) {
             SetTouchListed(*self, 1);
             self->mTouchFlags |= 2;

@@ -413,32 +413,32 @@ void PushRecentPosition(Player *character, Vec3 *position) {
     if (character->mKind != 1) {
         return;
     }
-    count = character->mUnk_55aB;
-    if (count != 0 && position->x == character->mUnk_55cB[count - 1].mX &&
-        position->z == character->mUnk_55cB[count - 1].mZ) {
+    count = character->mRecentPositionCount;
+    if (count != 0 && position->x == character->mRecentPositions[count - 1].mX &&
+        position->z == character->mRecentPositions[count - 1].mZ) {
         return;
     }
     if (count < 3) {
-        character->mUnk_55cB[count].mX = position->x;
-        character->mUnk_55cB[character->mUnk_55aB].mZ = position->z;
-        character->mUnk_55aB = character->mUnk_55aB + 1;
+        character->mRecentPositions[count].mX = position->x;
+        character->mRecentPositions[character->mRecentPositionCount].mZ = position->z;
+        character->mRecentPositionCount = character->mRecentPositionCount + 1;
         return;
     }
     for (i = 0; i < 2; i++) {
-        character->mUnk_55cB[i].mX = character->mUnk_55cB[i + 1].mX;
-        character->mUnk_55cB[i].mZ = character->mUnk_55cB[i + 1].mZ;
+        character->mRecentPositions[i].mX = character->mRecentPositions[i + 1].mX;
+        character->mRecentPositions[i].mZ = character->mRecentPositions[i + 1].mZ;
     }
-    character->mUnk_55cB[2].mX = position->x;
-    character->mUnk_55cB[2].mZ = position->z;
+    character->mRecentPositions[2].mX = position->x;
+    character->mRecentPositions[2].mZ = position->z;
 }
 
 BOOL PopRecentPosition(Player *character, Vec3 *position) {
-    if (character->mUnk_55aB == 0) {
+    if (character->mRecentPositionCount == 0) {
         return FALSE;
     }
-    character->mUnk_55aB = character->mUnk_55aB - 1;
-    position->x = character->mUnk_55cB[character->mUnk_55aB].mX;
-    position->z = character->mUnk_55cB[character->mUnk_55aB].mZ;
+    character->mRecentPositionCount = character->mRecentPositionCount - 1;
+    position->x = character->mRecentPositions[character->mRecentPositionCount].mX;
+    position->z = character->mRecentPositions[character->mRecentPositionCount].mZ;
     position->y = 0;
     return TRUE;
 }

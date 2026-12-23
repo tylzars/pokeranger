@@ -31,7 +31,7 @@ public:
     /* 1c */ s32 mScreenY;
     /* 20 */ s32 mTouchDepth;
     union {
-        /* 24 */ s32 mUnk_24_w;
+        /* 24 */ s32 mTouchExtent;
         struct {
             /* 24 */ s16 mTouchExtentX;
             /* 26 */ s16 mTouchExtentY;

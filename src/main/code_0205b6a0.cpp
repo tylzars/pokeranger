@@ -496,18 +496,18 @@ MapSpecialDragonWind::~MapSpecialDragonWind() {}
 
 void MapSpecialDragonWind::SaveState(StoredMapSpecial *saved) {
     MapSpecial::SaveState(saved);
-    saved->mUnk_50C = mState;
-    saved->mUnk_52C = mDirectionIndex;
-    saved->mUnk_58C = mStateFrames;
-    saved->mUnk_54C = mWindLevel;
+    saved->mWindState = mState;
+    saved->mWindDirectionIndex = mDirectionIndex;
+    saved->mWindStateFrames = mStateFrames;
+    saved->mWindLevel = mWindLevel;
 }
 
 void MapSpecialDragonWind::RestoreState(StoredMapSpecial *saved) {
     MapSpecial::RestoreState(saved);
-    mState = saved->mUnk_50C;
-    mDirectionIndex = saved->mUnk_52C;
-    mStateFrames = saved->mUnk_58C;
-    mWindLevel = saved->mUnk_54C;
+    mState = saved->mWindState;
+    mDirectionIndex = saved->mWindDirectionIndex;
+    mStateFrames = saved->mWindStateFrames;
+    mWindLevel = saved->mWindLevel;
 }
 
 // Runs the gusting wind: builds, holds, dies down, then starts again, mostly from a new direction.
@@ -722,8 +722,8 @@ void MapSpecialDragonFire::SaveState(StoredMapSpecial *saved) {
     s32 i;
     MapSpecial::SaveState(saved);
     for (i = 0; i < 9; i++) {
-        saved->mUnk_50D[i] = mFires[i].mTimer;
-        saved->mUnk_56D[i] = mFires[i].mState;
+        saved->mFireTimers[i] = mFires[i].mTimer;
+        saved->mFireStates[i] = mFires[i].mState;
     }
 }
 
@@ -731,8 +731,8 @@ void MapSpecialDragonFire::RestoreState(StoredMapSpecial *saved) {
     s32 i;
     MapSpecial::RestoreState(saved);
     for (i = 0; i < 9; i++) {
-        mFires[i].mTimer = saved->mUnk_50D[i];
-        mFires[i].mState = saved->mUnk_56D[i];
+        mFires[i].mTimer = saved->mFireTimers[i];
+        mFires[i].mState = saved->mFireStates[i];
         ApplyFireState(i);
     }
 }
@@ -1580,7 +1580,7 @@ MapSpecialScroll::~MapSpecialScroll() {
 
 void MapSpecialScroll::SaveState(StoredMapSpecial *saved) {
     MapSpecial::SaveState(saved);
-    saved->mUnk_50B = mScrolling;
+    saved->mScrollingOrKiriZentaiOn = mScrolling;
     saved->mKindData[0].mState = mScrollSpeed;
     saved->mKindData[0].mTimer = mScrollDistance;
     saved->mKindData[1].mState = mPathX.x;
@@ -1590,7 +1590,7 @@ void MapSpecialScroll::SaveState(StoredMapSpecial *saved) {
 
 void MapSpecialScroll::RestoreState(StoredMapSpecial *saved) {
     MapSpecial::RestoreState(saved);
-    mScrolling = saved->mUnk_50B;
+    mScrolling = saved->mScrollingOrKiriZentaiOn;
     mScrollSpeed = saved->mKindData[0].mState;
     mScrollDistance = saved->mKindData[0].mTimer;
     mPathX.x = saved->mKindData[1].mState;
@@ -1699,13 +1699,13 @@ MapSpecialSubmarine::MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 
 
 void MapSpecialSubmarine::SaveState(StoredMapSpecial *saved) {
     MapSpecialScroll::SaveState(saved);
-    saved->mUnk_50B = mKiriZentaiOn;
+    saved->mScrollingOrKiriZentaiOn = mKiriZentaiOn;
     saved->mKindData[0].mState = mUnk_a0;
 }
 
 void MapSpecialSubmarine::RestoreState(StoredMapSpecial *saved) {
     MapSpecialScroll::RestoreState(saved);
-    mKiriZentaiOn = saved->mUnk_50B;
+    mKiriZentaiOn = saved->mScrollingOrKiriZentaiOn;
     mUnk_a0 = saved->mKindData[0].mState;
     u8 kiriOn = mKiriZentaiOn;
     MapWeatherSet *weather = &mMap->mWeather;

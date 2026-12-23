@@ -11,8 +11,8 @@ struct BgCntBits {
 
 union BgCntWord {
     /* 00 */ u16 mRaw;
-    /* 00 */ BgCntBits mUnk_00C;
-    /* 00 */ s16 mUnk_00S;
+    /* 00 */ BgCntBits mFields;
+    /* 00 */ s16 mSignedRaw;
 };
 
 typedef struct BgMapSize {
@@ -41,7 +41,7 @@ struct DispCntBits {
 
 union DispCntWord {
     /* 00 */ u32 mRaw;
-    /* 00 */ DispCntBits mUnk_00C;
+    /* 00 */ DispCntBits mFields;
 };
 
 class BgMgr : public BgMgrBase {
