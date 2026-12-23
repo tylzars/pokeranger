@@ -9,7 +9,6 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
     s32 count;
     s32 i;
     s32 firstFrame;
-    s32 frameOffset;
     s16 *frameIndex;
 
     if (anim->mBillboard != NULL) {
@@ -37,14 +36,13 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
         if (steps > 0) {
             count = 0;
             firstFrame = 0;
-            frameOffset = 0;
             frameIndex = &anim->mFrameIndex;
             for (; count < steps; count++) {
                 AdvanceBillboardAnim(anim->mBillboard);
                 if (IsAnimEnding(&anim->mBillboard->mAnim, anim->mBillboard->mData) != 0) {
                     anim->mFrameIndex = firstFrame;
                 } else {
-                    *(s16 *) ((u8 *) frameIndex + frameOffset) = *(s16 *) ((u8 *) frameIndex + frameOffset) + 1;
+                    *frameIndex = *frameIndex + 1;
                 }
             }
         } else {

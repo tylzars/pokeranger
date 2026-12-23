@@ -417,12 +417,12 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
     ReadFileData(&f, &mUnk_0004, 0);
     DC_FlushRange(&mUnk_0004, GetFileDataSize(&f));
     LoadDataFileData(&g, &mUnk_0004, GetFileDataSize(&f));
-    mUnk_0000 = (Unk0208fbf8B *) FindDataFileEntry(&g, "standObjDesc");
+    mUnk_0000 = (Unk020295fcE *) FindDataFileEntry(&g, "standObjDesc");
     SetObjDesc(&mUnk_0c24, (u8 *) mUnk_0000, 1, 0);
     if ((mUnk_0cc4 & 0x20) != 0) {
-        QueueSubObjChars(&mUnk_0c24, mUnk_0000->mUnk_08->mUnk_00, mUnk_0000->mUnk_08->mUnk_04);
+        QueueSubObjChars(&mUnk_0c24, mUnk_0000->mChars->mData, mUnk_0000->mChars->mSize);
     } else {
-        QueueMainObjChars(&mUnk_0c24, mUnk_0000->mUnk_08->mUnk_00, mUnk_0000->mUnk_08->mUnk_04);
+        QueueMainObjChars(&mUnk_0c24, mUnk_0000->mChars->mData, mUnk_0000->mChars->mSize);
     }
     SetObjAnim(&mUnk_0c24, 0);
     FreeObjMatrix(&mUnk_0c24);
@@ -431,7 +431,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
     k = e;
     func_02029ee4(&mUnk_0c24, k);
     SetObjReverseParts(&mUnk_0c24, 1);
-    MIi_CpuCopy16(mUnk_0000->mUnk_0c->mUnk_00, &mUnk_0c04, 0x20);
+    MIi_CpuCopy16(mUnk_0000->mPalette->mData, &mUnk_0c04, 0x20);
     for (i = 0; i < 16; i++) {
         u16 w = mUnk_0c04[i];
         mUnk_0c04[i] = (((w & 0x7c00) >> 11) << 10) | (((w & 0x1f) >> 1) | (((w & 0x3e0) >> 6) << 5));
@@ -554,13 +554,13 @@ void func_0208f674(UnkStruct_0208fbf8 *a, u8 b) {
             if (b == 0) {
                 QueueSubObjPalette(&a->mUnk_0c24, a->mUnk_0c04, 0x20);
             } else {
-                QueueSubObjPalette(&a->mUnk_0c24, a->mUnk_0000->mUnk_0c->mUnk_00, 0x20);
+                QueueSubObjPalette(&a->mUnk_0c24, a->mUnk_0000->mPalette->mData, 0x20);
             }
         } else {
             if (b == 0) {
                 QueueMainObjPalette(&a->mUnk_0c24, a->mUnk_0c04, 0x20);
             } else {
-                QueueMainObjPalette(&a->mUnk_0c24, a->mUnk_0000->mUnk_0c->mUnk_00, 0x20);
+                QueueMainObjPalette(&a->mUnk_0c24, a->mUnk_0000->mPalette->mData, 0x20);
             }
         }
     }

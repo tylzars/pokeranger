@@ -866,21 +866,6 @@ void func_0208fbcc(UnkStruct_0208fbf8 *p, s32 q, s32 r);
 
 typedef TouchObj UnkStruct_0208fffc;
 
-struct Unk0208fbf8D {
-    /* 0x00 */ void *mUnk_00;
-};
-
-struct Unk0208fbf8C {
-    /* 0x00 */ void *mUnk_00;
-    /* 0x04 */ u16 mUnk_04;
-};
-
-struct Unk0208fbf8B {
-    /* 0x00 */ u8 pad_00[8];
-    /* 0x08 */ Unk0208fbf8C *mUnk_08;
-    /* 0x0c */ Unk0208fbf8D *mUnk_0c;
-};
-
 class UnkStruct_0208fbf8 {
 public:
     static void *operator new(unsigned long a) {
@@ -930,7 +915,7 @@ public:
     void func_0208fb60();
     void func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e);
 
-    /* 000 */ Unk0208fbf8B *mUnk_0000;
+    /* 000 */ Unk020295fcE *mUnk_0000;
     /* 004 */ u8 mUnk_0004[0xc00];
     /* c04 */ u16 mUnk_0c04[16];
     /* c24 */ TouchObj mUnk_0c24;

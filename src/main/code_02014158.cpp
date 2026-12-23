@@ -28,7 +28,7 @@ BOOL IsFastWalkEnabled() {
 }
 
 static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
-    return &gInputMgr->mPlayerPadInputs[0] + *(u16 *) ((u8 *) gGameData + pad->mPlayerIndex * 2 + 0x56e8);
+    return &gInputMgr->mPlayerPadInputs[0] + (&gGameData->mPlayerInputIndices)[pad->mPlayerIndex];
 }
 
 // Turns the pad keys or the stylus position into this call's move.

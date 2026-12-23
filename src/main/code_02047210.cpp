@@ -153,8 +153,7 @@ static inline s32 IsMapSpeciesCaptured(u8 *p, s32 i) {
 }
 
 Map::Map(MapCreateParams *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
-    : MapData(a->mMapId), mFgmList(0, 127), mWeather(this), mCharacterList(0), mPokemonList(0), mUnk_1928(0),
-      mUnk_192c(0), mIcon18Enabled(0), mUnk_1934(0), mUnk_1938(0), mUnk_193c(0), mUnk_1940(0), mUnk_1944(0),
+    : MapData(a->mMapId), mFgmList(0, 127), mWeather(this), mCharacterList(0), mPokemonList(0),
       mEffectMgr(c, d, e, &mHitAreas), mMapBg(0), mSecondMapBg(0), mCaptureLine(0), mFgmFadeState(0), mFgmFadeTimer(0),
       mFgmFadeDelayTimer(0), mFgmVolume(0x7f000), mDrawHidden(0), mMosaicShakeActive(0), mRevealsHiddenPokemon(0),
       mIsCompe(a->mIsCompe), mDarkTintRequested(0), mDarkTintActive(0), mGrayTintOn(0), mDimRequested(0), mDimActive(0),
@@ -749,7 +748,7 @@ s32 Map::UpdateAll() {
     if (mSecondMapBg != 0) {
         NopMapBg(mSecondMapBg);
     }
-    UpdatePokemonList((PokemonList *) &mPokemonList);
+    UpdatePokemonList(&mPokemonList);
     AdvanceAllYakumono(&mYakumonoList);
     UpdateAllItems(&mItemList);
     UpdateEffectMgr(&mEffectMgr);
@@ -757,15 +756,15 @@ s32 Map::UpdateAll() {
     UpdateCollisions(&gCollisionList);
     UpdateScreenShake(&mScreenShake);
     MoveMapCharacters((CharacterHandle *) &mCharacterList);
-    UpdatePokemonMovement((PokemonList *) &mPokemonList);
+    UpdatePokemonMovement(&mPokemonList);
     UpdateMapCharactersAfterMove((CharacterHandle *) &mCharacterList);
-    PlacePokemonSprites((PokemonList *) &mPokemonList);
+    PlacePokemonSprites(&mPokemonList);
     return r;
 }
 
 void Map::Animate() {
     AnimateMapCharacters((CharacterHandle *) &mCharacterList);
-    AnimatePokemonList((PokemonList *) &mPokemonList);
+    AnimatePokemonList(&mPokemonList);
     AnimateAllYakumono(&mYakumonoList);
     func_020afacc(&mItemList);
     AdvanceAllEffectsAtPlayRate(&mEffectMgr);
@@ -876,7 +875,7 @@ void Map::DrawAll(MapCamera *a) {
             if (a->SetupMapView(this) != 0) {
                 SetupShadowDraw(gShadowMgr);
                 DrawMapCharacterShadows((CharacterHandle *) &mCharacterList);
-                DrawPokemonShadows((PokemonList *) &mPokemonList);
+                DrawPokemonShadows(&mPokemonList);
                 DrawAllYakumonoShadows(&mYakumonoList);
                 DrawQueuedShadows(gShadowMgr);
                 a->ReleaseMapView();
@@ -884,14 +883,14 @@ void Map::DrawAll(MapCamera *a) {
         }
         if (a->SetupMapView(this) != 0) {
             DrawMapCharacters((CharacterHandle *) &mCharacterList);
-            DrawPokemonList((PokemonList *) &mPokemonList);
+            DrawPokemonList(&mPokemonList);
             DrawAllYakumono(&mYakumonoList);
             DrawAllItems(&mItemList);
             DrawAllEffects(&mEffectMgr, 0x7fff);
             a->ReleaseMapView();
         }
         if (a->SetupMapView(this) != 0) {
-            DrawPokemonDiscs((PokemonList *) &mPokemonList);
+            DrawPokemonDiscs(&mPokemonList);
             DrawParticleEffects(&mEffectMgr, 0x7fff);
             a->ReleaseMapView();
         }
@@ -912,7 +911,7 @@ void Map::DrawAll(MapCamera *a) {
         }
         if (DrawCoverPolygon() != 0) {
             if (a->SetupMapView(this) != 0) {
-                DrawFlaggedPokemon((PokemonList *) &mPokemonList);
+                DrawFlaggedPokemon(&mPokemonList);
                 a->ReleaseMapView();
             }
         }
@@ -1615,7 +1614,6 @@ MapSnatch::~MapSnatch() {
             r = r->mNext;
         }
     }
-    ((Unk020519ccK *) &mLineupList)->~Unk020519ccK();
 }
 
 void UpdateCaptureMessage(MapSnatch *mapSnatch) {
@@ -1711,7 +1709,7 @@ PokemonList *MapSnatch::GetPokemonList() {
     if (mSpawningLineup != 0) {
         return &mLineupList;
     }
-    return (PokemonList *) &mPokemonList;
+    return &mPokemonList;
 }
 
 Unk02003260A *CreateLineupPokemon(MapSnatch *mapSnatch, s32 b, Vec3 *c, Unk02003260A *d) {
@@ -1748,7 +1746,7 @@ void MapSnatch::UpdateFgmVolume() {
 }
 
 s32 MapSnatch::IsOnlyKind3ActiveOnMap() {
-    return IsOnlyKind3Active((PokemonList *) &mPokemonList);
+    return IsOnlyKind3Active(&mPokemonList);
 }
 
 s32 MapSnatch::AreAllPokemonCaptured() {
@@ -2368,7 +2366,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
         c = 1;
         d = c;
     } else {
-        if (mapSnatch->mIcon18Enabled != 0) {
+        if (mapSnatch->mPokemonList.mDiscLatch != 0) {
             c = 0;
         } else {
             c = 1;
@@ -3422,7 +3420,7 @@ s32 MapSnatch::UpdateAll() {
                 b = 0;
             }
             if (b != 0) {
-                UpdatePokemonList((PokemonList *) &mPokemonList);
+                UpdatePokemonList(&mPokemonList);
             }
             if (b != 0) {
                 UpdatePokemonList(&mLineupList);
@@ -3432,13 +3430,13 @@ s32 MapSnatch::UpdateAll() {
             UpdateHitAreas(&mHitAreas);
             UpdateScreenShake(&mScreenShake);
             if (b != 0) {
-                UpdatePokemonMovement((PokemonList *) &mPokemonList);
+                UpdatePokemonMovement(&mPokemonList);
             }
             if (b != 0) {
                 UpdatePokemonMovement(&mLineupList);
             }
             if (b != 0) {
-                PlacePokemonSprites((PokemonList *) &mPokemonList);
+                PlacePokemonSprites(&mPokemonList);
             }
             if (b != 0) {
                 PlacePokemonSprites(&mLineupList);
@@ -3471,7 +3469,7 @@ void MapSnatch::Animate() {
     if (mShowingLineup != 0) {
         AnimatePokemonList(&mLineupList);
     } else {
-        AnimatePokemonList((PokemonList *) &mPokemonList);
+        AnimatePokemonList(&mPokemonList);
         AdvanceAllEffectsAtPlayRate(&mEffectMgr);
     }
     AnimateMapWeather(&mWeather);
@@ -3532,19 +3530,19 @@ void MapSnatch::DrawAll(MapCamera *a) {
     if (mDrawHidden == 0) {
         if (a->SetupMapView(this) != 0) {
             SetupShadowDraw(gShadowMgr);
-            DrawPokemonShadows((PokemonList *) &mPokemonList);
+            DrawPokemonShadows(&mPokemonList);
             DrawPokemonShadows(&mLineupList);
             DrawQueuedShadows(gShadowMgr);
             a->ReleaseMapView();
         }
         if (a->SetupMapView(this) != 0) {
-            DrawPokemonList((PokemonList *) &mPokemonList);
+            DrawPokemonList(&mPokemonList);
             DrawPokemonList(&mLineupList);
             DrawAllEffects(&mEffectMgr, 0x7fff);
             a->ReleaseMapView();
         }
         if (a->SetupMapView(this) != 0) {
-            DrawPokemonDiscs((PokemonList *) &mPokemonList);
+            DrawPokemonDiscs(&mPokemonList);
             DrawPokemonDiscs(&mLineupList);
             a->ReleaseMapView();
         }

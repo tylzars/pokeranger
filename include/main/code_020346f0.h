@@ -53,6 +53,7 @@ struct PokemonList {
     PokemonList(Pokemon *a)
         : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
           mLastStaggerNumber(0), mOddStaggerCount(0), mEvenStaggerCount(0) {}
+    ~PokemonList();
 
     Pokemon *GetFirstMapPokemon();
 
@@ -877,6 +878,12 @@ public:
 };
 
 template <> void HSN::ObjLink<Pokemon>::func_v5();
+
+inline PokemonList::~PokemonList() {
+    while (mFirst != 0) {
+        delete mFirst;
+    }
+}
 
 class Unk020519ccK {
 public:

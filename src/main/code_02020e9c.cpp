@@ -3,7 +3,7 @@
 #pragma thumb on
 
 PokemonList *Map::GetPokemonList() {
-    return (PokemonList *) &mPokemonList;
+    return &mPokemonList;
 }
 
 #pragma thumb off

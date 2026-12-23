@@ -504,16 +504,7 @@ public:
     /* 0374 */ MapWeatherSet mWeather;
     /* 0798 */ HitAreaPool mHitAreas;
     /* 1920 */ Unk020519ccK mCharacterList;
-    /* 1924 */ Unk020519ccK mPokemonList;
-    /* 1928 */ s32 mUnk_1928;
-    /* 192c */ s32 mUnk_192c;
-    /* 1930 */ u8 mIcon18Enabled;
-    /* 1931 */ u8 pad_1931[0x3];
-    /* 1934 */ s32 mUnk_1934;
-    /* 1938 */ s32 mUnk_1938;
-    /* 193c */ s32 mUnk_193c;
-    /* 1940 */ s32 mUnk_1940;
-    /* 1944 */ s32 mUnk_1944;
+    /* 1924 */ PokemonList mPokemonList;
     /* 1948 */ MapScreenShake mScreenShake;
     /* 19a0 */ MapYakumonoList mYakumonoList;
     /* 19a4 */ MapItemList mItemList;
