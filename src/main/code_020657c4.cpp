@@ -136,6 +136,7 @@ void ResetScreenShake(MapScreenShake *shake) {
     shake->mDriveEnabled = 0;
 }
 
+// Moves the map camera's offset each frame for shaking, shake patterns and drive pushes.
 void UpdateScreenShake(MapScreenShake *shake) {
     Vec3 patternOffset;
     Vec3 noPatternOffset;
@@ -153,6 +154,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
         }
         {
             s32 jitter;
+            // The sideways jitter alternates sides.
             if (shake->mRandomOffset.x > 0) {
                 s32 halfExtent = shake->mRandomExtent / 2;
                 s32 roll = RandomBelow(&gMapMgr->mRandom, 0x1000);
@@ -191,6 +193,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
         view->mOffsetX.y = offset->y;
         view->mOffsetX.z = offset->z;
     }
+    // A pattern plays a list of offsets, ending or looping at its markers.
     if (shake->mPatternId != 0) {
         const ShakeStep *steps = gShakePatternTable[shake->mPatternId];
         u16 step = steps[shake->mPatternIndex].mX;
@@ -236,6 +239,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
             ClearHpGaugeShakeOffset(&gMenuMgr->mHpGauge);
         }
     }
+    // A drive push springs back towards the centre and weakens over time.
     if (shake->mDriveEnabled != 0) {
         s32 keepScale;
         s32 offsetLength;

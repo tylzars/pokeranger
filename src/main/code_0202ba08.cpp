@@ -4,6 +4,7 @@
 
 #pragma thumb off
 
+// Queues a copy of tile data into the character memory of a background on either screen.
 void QueueBgChars(Bg *background, u32 bgNumber, void *src, u32 size, s32 offset) {
     s32 dest;
 

@@ -42,6 +42,7 @@
 
 #pragma thumb on
 
+// Vanishes, reappears elsewhere with two more Pokemon hiding in it, then shows itself again.
 void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
     s32 time;
     Pokemon *spawned;
@@ -67,6 +68,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
                 SetPosition(&PickWanderPoint(this));
                 for (i = 0; i < 2; i++) {
                     species = GetCharacterId();
+                    // One species spawns the next one in the list instead of its own.
                     if (species == 142) {
                         species = 143;
                     }
@@ -103,6 +105,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
     }
 }
 
+// Attacks by running in loops that drift toward a wander point, for three seconds.
 void Pokemon::UpdateCirclingState(Vec3 *velocity) {
     s32 time;
     Vec3 offset;
@@ -144,6 +147,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             break;
 
         case 2:
+            // The running direction turns a little each frame, plus a drift at half speed.
             speed = GetRunSpeed();
             heading = &mStateValue;
             *heading = WrapRadians(*heading - 428);
@@ -193,6 +197,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
     }
 }
 
+// Runs to a wander point unseen and untouchable, then shows itself again.
 void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
     s32 time;
     u16 *unused;
@@ -261,6 +266,7 @@ void Pokemon::UpdateTransformState(Vec3 *velocity) {
     }
 }
 
+// Darts to random points around its starting place and back until three seconds are up.
 void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
     Vec3 target;
     Vec3 homePoint;
@@ -309,6 +315,7 @@ void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
     }
 }
 
+// Attacks by shaking the map, after a wind-up animation when the Pokemon has one.
 void Pokemon::UpdateShakeState(Vec3 *velocity) {
     s32 time;
     u16 *unused;
@@ -348,6 +355,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
                 SetState(POKEMON_STATE_DECIDE);
                 return;
             }
+            // While the animation lasts it hits the line wherever it is drawn.
             mHitsLineAnywhere = 1;
             time = mStateTimer;
             if (time == 0) {
@@ -358,6 +366,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
     }
 }
 
+// Attacks by slamming the ground, after a hop when in the air, and keeps the map shaking.
 void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
     s32 time;
     s32 *velocityY;
@@ -417,6 +426,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
                 if (time < 30) {
                     mNoActionTimer = 30;
                 }
+                // The species timer restarts, much sooner for a flying one.
                 mSpeciesTimerExpired = 0;
                 if (mFlying != 0) {
                     mSpeciesTimer = MapRandomBelow(60) + 600;
@@ -468,6 +478,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
     }
 }
 
+// Walks to a fixed spot, turns off the Pulse Kiri (mist) weather and spins there.
 void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
     Vec3 origin;
     EffectHandle effect;
@@ -494,6 +505,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
             }
             break;
         case 2:
+            // Every twenty frames it turns to the next of the four facings.
             if (mStateTimer == 0) {
                 PlaySpeciesStreamSound();
                 facing = GetFacing();
@@ -564,6 +576,7 @@ void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
     }
 }
 
+// Changes this Pokemon into another of a set of four species and restarts its species timer.
 void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
     Vec3 position;
     Vec3 offset;
@@ -585,6 +598,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 SetMoveAnimation();
                 species = GetCharacterId();
+                // A set state value gives the first of the four, else one of the other three, never the current one.
                 if (mStateValue == 0) {
                     switch (species) {
                         case 229:
@@ -645,6 +659,7 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
     }
 }
 
+// Lands if in the air, then casts one of three effects, never the same one twice running.
 void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
     EffectHandle recordEffect;
     EffectHandle effect;
@@ -695,6 +710,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                     }
                 }
                 mPrevEffectChoice = choice;
+                // The set of effects and the wait for the next one depend on the species.
                 if (GetCharacterId() == 7) {
                     mSpeciesTimer = MapRandomBelow(60) + 600;
                     switch (choice) {
@@ -753,6 +769,7 @@ void Pokemon::UpdateStartEffectSeriesState(Vec3 *velocity) {
     }
 }
 
+// Calls in two Pokemon, one on each side of the focused spot, half a second apart.
 void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
     Vec3 leftPoint;
     Vec3 rightPoint;
@@ -761,6 +778,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
     s32 focusX = focus.x;
     focusX = (s64) focusX;
     s32 focusZ = focus.z;
+    // The spacing grows with this Pokemon's size.
     s32 spacing = mRecord->mSize;
     spacing = (spacing + spacing / 2 + 128) << 9;
     switch (mStep) {
@@ -806,6 +824,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
     }
 }
 
+// Casts one of three effects along its heading and waits for its animation to end.
 void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
     Vec3 direction;
     EffectHandle effect;
@@ -879,6 +898,7 @@ BOOL Pokemon::TryTouch(s32 playerIndex, s32 mode) {
     return TRUE;
 }
 
+// Places the touch circle on the screen where the Pokemon is drawn.
 void Pokemon::UpdateTouchArea() {
     s32 x;
     Vec3 touchPoint;
@@ -889,6 +909,7 @@ void Pokemon::UpdateTouchArea() {
     if (MapAccess::mAccessMap == NULL) {
         return;
     }
+    // A hidden one that can hide itself has a plain circle at its own position, sized by its size class.
     if (mCanHide != 0 && mHidden != 0) {
         x = 0;
         y = 0;

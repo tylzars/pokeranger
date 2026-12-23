@@ -37,6 +37,7 @@ InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &source) : InfoHpGa
     mTimer = source.mTimer;
 }
 
+// Animates one HP point while it empties or fills.
 void InfoHpGaugePointObj::UpdateObj() {
     s32 matrix[4];
     switch (mState) {
@@ -62,6 +63,7 @@ void InfoHpGaugePointObj::UpdateObj() {
                     SetObjAnim(this, mRestAnimId);
                 }
             } else {
+                // It shrinks until ten frames remain, then grows back with the new picture.
                 if (mTimer >= 10) {
                     mScale = mScale - 0x200;
                     if (mScale < 0x800) {
@@ -241,6 +243,7 @@ void UpdateHpGaugePositions(InfoHpGauge *gauge) {
     diskX = diskX + 20;
     SetObjPosition(gauge->mDiskObj, diskX, diskY);
     SetObjPosition(gauge->mEffectObj, diskX, diskY);
+    // A leading zero is hidden: the first digit moves off the left and the second is centered.
     if (GetObjAnim(gauge->mHpDigitObjs[0]) != 1) {
         i = 0;
         hpY = y;
@@ -351,7 +354,9 @@ static s8 gHpGaugeColorFrames[8][4] = {{8, 14, 22, 28}, {10, 18, 28, 36}, {8, 18
 
 static signed char gHpGaugePointBaseAnims[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4};
 
+// Creates whichever of the gauge's sprites are missing and lays them out.
 void SetupHpGaugeObjs(InfoHpGauge *gauge) {
+    // The sprites are allocated from the gauge's own heap.
     Unk02062ea0A previousHeap;
     HSN::HeapExpBase *heapWord = &gauge->mHeap;
     previousHeap.v = ExchangeWord(&gHeapMgr->mCurrentHeap, &heapWord);
@@ -504,6 +509,7 @@ BOOL IsPointOnHpGaugeDisk(InfoHpGauge *gauge, s32 pointX, s32 pointY) {
     return FALSE;
 }
 
+// Updates the HP gauge each frame: the shown HP, the partner gauge and the gauge's sliding.
 void UpdateHpGauge(InfoHpGauge *gauge) {
     BOOL parked = TRUE;
     BOOL redraw = FALSE;
@@ -515,6 +521,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
     if (gauge->mBaseObj != NULL) {
         parked = IsObjParked(gauge->mBaseObj);
     }
+    // Each partner segment has its own timer for flashing and hopping.
     for (i = 0; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
         if (gauge->mPartnerGaugeTimers[i] != 0) {
             gauge->mPartnerGaugeTimers[i]--;
@@ -544,6 +551,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
     if (gauge->mHpStepTimer != 0) {
         gauge->mHpStepTimer--;
     } else {
+        // Stay marked as dropping while any point is still animating its loss.
         if (gauge->mDropping != FALSE) {
             gauge->mDropping = FALSE;
             for (i = 0; i < HP_GAUGE_POINT_COUNT; i++) {
@@ -555,6 +563,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
                 }
             }
         }
+        // HP moves one point at a time, faster going down than up.
         if (gauge->mHp != gauge->mShownHp) {
             if (gauge->mShownHp == -1) {
                 gauge->mShownHp = gauge->mHp;
@@ -579,6 +588,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
                     RefreshHpGaugePoints(gauge, prevHp, gauge->mShownHp, TRUE);
                 }
                 copyColors = TRUE;
+                // Falling to a low level starts its warning sound after a short delay.
                 if (gauge->mShownHp > 1) {
                     prevLevel = gauge->mLevel;
                     gauge->mLevel = GetHpGaugeLevel(gauge, gauge->mShownHp - 1);
@@ -612,6 +622,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
             RefreshHpGaugePartner(gauge, gauge->mPartnerGauge);
         }
     }
+    // Slide up and left out of the way, all or part, and back.
     switch (gauge->mSlideState) {
         case HP_GAUGE_SLIDE_NONE:
             gauge->mSlideY = 0;
@@ -795,6 +806,7 @@ BOOL IsHpGaugeParked(InfoHpGauge *gauge) {
     return TRUE;
 }
 
+// Fills and empties the gauge's points to show the HP, one bar at a time.
 void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s32 gradual) {
     u16 barHp = hitPoints;
     s32 count;
@@ -809,11 +821,13 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s
     if (count > HP_GAUGE_POINT_COUNT) {
         count = HP_GAUGE_POINT_COUNT;
     }
+    // Past one bar only the remainder shows, and a full bar when there is none.
     if (hitPoints >= HP_GAUGE_POINT_COUNT) {
         barHp = hitPoints % HP_GAUGE_POINT_COUNT;
         if (barHp == 0) {
             barHp = HP_GAUGE_POINT_COUNT;
         }
+        // Passing into the next or previous bar first resets the points.
         if (prevHitPoints / HP_GAUGE_POINT_COUNT == hitPoints / HP_GAUGE_POINT_COUNT) {
             if (prevHitPoints < hitPoints && barHp == 1) {
                 for (i = 0; i < count; i++) {
@@ -849,6 +863,7 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s
     SetObjAnim(view->mHpDigitObjs[1], hitPoints % 10 + 1);
 }
 
+// Sets the HP points' colors for the HP level and steps their color cycle.
 void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy) {
     s32 colorSource;
     s32 secondSource;
@@ -900,6 +915,7 @@ void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy) {
     if (view->mDropping != FALSE) {
         view->mColorFrames = 0;
     }
+    // Each level changes color on its own frames and has its own cycle length.
     if (view->mColorFrames >= gHpGaugeColorFrames[level][3]) {
         view->mColorFrames = 0;
     } else {

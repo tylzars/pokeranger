@@ -103,6 +103,7 @@ PaletteVramRef *FindFreePaletteVramRef(ObjPlttVramMgrBase *mgr) {
 
 #pragma thumb off
 
+// Returns a new reference to a palette in video memory, reusing one with the same colours if loaded.
 PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size) {
     PaletteVramEntry *entry;
     BOOL isExt = FALSE;
@@ -111,6 +112,7 @@ PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32
     signed char *other;
     signed char *wanted;
     u32 i;
+    // A full palette goes to extended palette memory when a bank is set aside for that.
     if (colorCount == 0x100) {
         if (mgr->HasExtPaletteBank() != 0) {
             isExt = TRUE;

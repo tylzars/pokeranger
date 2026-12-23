@@ -41,6 +41,7 @@ BOOL AreTriggerConditionsMet(void *missionState, AreaTrigger *trigger) {
     return FALSE;
 }
 
+// Checks a move against the event areas of the mission; with fire set it also starts the event met.
 BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
     s32 mapId;
     s32 i;
@@ -50,6 +51,7 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
     Vec3 position;
     AreaTrigger *trigger;
 
+    // A pending move event goes off after any step, or once far enough from where the count began.
     if (missionState->mMoveEventId > 0) {
         offset = missionState->mMoveStartPosition;
         position = *newPos;
@@ -141,6 +143,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
     return FALSE;
 }
 
+// Gives a start position when no start point is set: the first map record, else an open spot, middle first.
 Vec3 FindStartPosition(Map *map) {
     Vec3 result;
     s32 offsetX;
@@ -185,6 +188,7 @@ Vec3 FindStartPosition(Map *map) {
     if (GetMapNonFlowCollisionBitsAt(&result, -7) == 0) {
         return result;
     }
+    // Tries the middle third of the map before the whole of it.
     i = areaSize.x / 3;
     thirdDepth = depth / 3;
     endZ = thirdDepth * 2;
@@ -240,6 +244,7 @@ void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) 
     }
 }
 
+// Starts with no mission loaded and reads the table of scenarios from its file.
 MissionData::MissionData() {
     CompressibleFile file;
     DataFile dataFile;

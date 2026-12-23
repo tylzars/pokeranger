@@ -517,6 +517,7 @@ s32 GetMessageCodeLength(void *args, s32 code) {
 
 #pragma thumb on
 
+// Copies message text and fills in its tags; returns the end of the output.
 u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     s32 inTag;
     u16 *start;
@@ -534,6 +535,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
             if (code == MESSAGE_TAG_BEGIN) {
                 inTag = 1;
             } else {
+                // Outside a tag, copy each code together with its arguments.
                 s32 length = GetMessageCodeLength(args, code);
                 for (i = 0; i < length; i++) {
                     *dest++ = *source++;
@@ -548,6 +550,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     break;
                 case MESSAGE_TAG_NAME:
                     entry = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
+                    // The player's name may itself hold tags.
                     dest = ExpandMessageTags(args, entry->mName, dest);
                     break;
                 case MESSAGE_TAG_POKEMON_1:
@@ -583,6 +586,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     if (args->mNoZeroPad == 1) {
                         sprintf(numberText, "%d", args->mNumber1);
                     } else {
+                        // Pad the number with zeros to the set digit count.
                         strcpy(format, "%01d");
                         format[2] = args->mDigitCount + 48;
                         sprintf(numberText, format, args->mNumber1);

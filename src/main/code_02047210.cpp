@@ -148,6 +148,7 @@ static inline BOOL IsMapSpeciesNoCaptured(u8 *captureCounts, s32 i) {
     return FALSE;
 }
 
+// Builds a map from its load parameters: backgrounds, arrows, spawns, events and saved state.
 Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 emitterCount, s32 fileCacheSize)
     : MapData(loadParams->mMapId), mFgmList(0, 127), mWeather(this), mCharacterList(0), mPokemonList(0),
       mEffectMgr(effectCount, emitterCount, fileCacheSize, &mHitAreas), mMapBg(0), mSecondMapBg(0), mCaptureLine(0),
@@ -207,6 +208,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
                 break;
         }
     }
+    // Cell overrides come from a pool linked both ways, needed only where there is collision data.
     if (mCollHeader != 0) {
         mCellOverrides = (MapCellOverride *) AllocBlock(0xa000);
         cellOverride = mCellOverrides;
@@ -263,6 +265,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         bgParams.mPriority = 3;
     }
     mSecondMapBg = new MapBg(&bgParams);
+    // On two maps the background animations and the flows stay still once a mission variable is set.
     s32 isMap112Still = 0;
     if (mMapId == 112) {
         if (IsMapMissionVariableSet(0x100071)) {
@@ -391,6 +394,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         mSpeciesNoCaptureCounts = 0;
     }
     u8 *spawnList = 0;
+    // The spawn list depends on how the map is entered: free play, a mission or the common list.
     if (loadParams->mUnk_0e != 0) {
         if (loadParams->mIsFreeMode != 0) {
             spawnList = FindDataFileEntry(mData, "freemode");
@@ -614,7 +618,9 @@ s32 Map::GetFgmVolume() {
     return mFgmList.mVolume;
 }
 
+// Advances the map's color fades and sound queue and gives the combined tint to its backgrounds.
 s32 Map::UpdateEffectsAndState() {
+    // Each step of the queued sounds starts when the wait before it runs out.
     if (mFgmSequenceActive != 0) {
         if (mFgmSequence.mSteps[0].mTimer != 0) {
             mFgmSequence.mSteps[0].mTimer = mFgmSequence.mSteps[0].mTimer - 1;
@@ -649,6 +655,7 @@ s32 Map::UpdateEffectsAndState() {
     s32 red;
     s32 green;
     s32 blue;
+    // The tint is the first four color fades multiplied together, channel by channel.
     StartDivide((blendColor & 31) * (fadeColor & 31), 31);
     greenProduct = (blendColor & 0x3e0) >> 5;
     greenProduct *= (fadeColor & 0x3e0) >> 5;
@@ -839,6 +846,7 @@ void Map::SetSecondMapBgScroll(s32 scrollX, s32 scrollY) {
     SetMapBgScroll(mapBg, (((scrollX - 128) * scaleX) >> 12) + 128, (((scrollY - 96) * scaleY) >> 12) + 96);
 }
 
+// Draws the map's backgrounds, shadows, sprites, effects, weather and arrows.
 void Map::DrawAll(MapCamera *camera) {
     s32 scrollX = mLookAtInMap.x >> 9;
     s32 scrollY = mLookAtInMap.z >> 9;
@@ -888,6 +896,7 @@ void Map::DrawAll(MapCamera *camera) {
                 camera->ReleaseMapView();
             }
         }
+        // The flagged Pokemon are drawn once more, over the cover.
         if (DrawCoverPolygon() != 0) {
             if (camera->SetupMapView(this) != 0) {
                 DrawFlaggedPokemon(&mPokemonList);
@@ -906,6 +915,7 @@ void Map::UnbindFgmList() {
     gMapFgmList = 0;
 }
 
+// Moves the map's volume toward full, half or silent over the fade's frames and applies it.
 void Map::UpdateFgmVolume() {
     if (mFgmFadeState == MAP_FGM_FADE_STATE_OUT) {
         if (mFgmFadeTimer <= 0) {
@@ -949,6 +959,7 @@ void Map::UpdateFgmVolume() {
             }
         }
     }
+    // The alpha of the fifth color fade turns the sound down further.
     s32 listVolume = mFgmList.mVolume;
     s32 coverAlpha = mColorFades[4].mAlpha;
     s32 volume;
@@ -1454,6 +1465,7 @@ s32 GetPartyExcessCount(s32 playerIndex) {
     return CountPokemonTowardLimit(&gameData->mParties[playerIndex]) - limit;
 }
 
+// Sets up a capture map: the line, the Pokemon to capture, the lineup and the screen state.
 MapSnatch::MapSnatch(MapCreateParams *params)
     : Map(params, 0, 0x2e, 14, params->mUsesSmallEffectStore != 0 ? 0xfc00 : 0x1c800), mState(MAP_SNATCH_STATE_IDLE),
       mLineStopFrames(0), mRefusedTimer(0), mIsReleaseMap(params->mIsReleaseMap), mIcon13Shown(0), mSlowMotion(0),
@@ -1503,6 +1515,7 @@ MapSnatch::MapSnatch(MapCreateParams *params)
     if (params->mStartsGrayTinted != 0) {
         SetMapGrayTint(this, 1, 0, 0xffff);
     }
+    // A release map has no capture line and no Pokemon to capture.
     if (params->mIsReleaseMap == 0) {
         s32 lineLengthLimit =
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[params->mPlayerIndex]].mLineLengthLimit;
@@ -1749,6 +1762,7 @@ struct Unk0204e0a4C {
     Vec3 m;
 };
 
+// Places the party lineup in a row by line type and species, with the partner near the middle.
 void ArrangeLineup(MapSnatch *mapSnatch) {
     RandomState randomState;
     Vec3 groupStart;
@@ -1773,6 +1787,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
     s32 placeEnd;
     s32 sizeGroupIndex;
     s32 padIndex;
+    // A fixed seed, so the same party always lines up the same way.
     randomState.mSeed = 1;
     randomState.mValue = 1;
     if (mapSnatch->mLineupCount == 0) {
@@ -1788,6 +1803,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
             partnerIndex = i;
             continue;
         }
+        // Insert by line type, then species.
         for (j = 0; j < slotCount; j++) {
             Pokemon *pokemon = slots[j].mPokemon;
             if (pokemon->GetLineType() > mapSnatch->mLineup[i].mPokemon->GetLineType()) {
@@ -1827,6 +1843,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
         groups[groupCount].mLastIndex = slotCount - 1;
         groupCount++;
     }
+    // Neighbours in a group zigzag up and down, spaced by their sizes.
     for (sizeGroupIndex = 0; sizeGroupIndex < groupCount; sizeGroupIndex++) {
         s32 span = groups[sizeGroupIndex].mLastIndex;
         span -= groups[sizeGroupIndex].mFirstIndex;
@@ -1857,6 +1874,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
                 if (prevOrMaxExtent < extent) {
                     prevOrMaxExtent = extent;
                 }
+                // The zigzag already separates them in depth, so less sideways room is needed.
                 if (extentSum > 36) {
                     spacing = FX_Sqrt((extentSum * extentSum << 12) - 0x510000) >> 12;
                     if (spacing < prevOrMaxExtent) {
@@ -1876,6 +1894,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
     for (j = 0; j < groupCount; j++) {
         totalWidth += groups[j].mWidth;
     }
+    // The partner gets a group of its own where the running width passes half.
     if (partnerIndex != -1) {
         Pokemon *pokemon = mapSnatch->mLineup[partnerIndex].mPokemon;
         slots[slotCount].mPokemon = pokemon;
@@ -1913,6 +1932,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
         groups[j].mWidth += 4;
         totalWidth += groups[j].mWidth;
     }
+    // Squeeze a long row to fit, centre a medium one and spread a short one out.
     if (totalWidth > 224) {
         scale = 0xe0000 / totalWidth;
         halfOrShiftX = 0x2000;
@@ -2250,6 +2270,7 @@ void FinishTelopEnd(MapSnatch *mapSnatch) {
     mapSnatch->mTelopEndRequested = 0;
 }
 
+// Every five seconds, lights up the lineup Pokemon of the next line type that is ready.
 void UpdateLineupHighlight(MapSnatch *mapSnatch) {
     s32 typeMarks[18];
     s32 found;
@@ -2270,6 +2291,7 @@ void UpdateLineupHighlight(MapSnatch *mapSnatch) {
     for (j = 0; j < 18; j++) {
         typeMarks[j] = 0;
     }
+    // Only the first lineup Pokemon of each line type decides whether that type takes part.
     for (i = 0; i < mapSnatch->mLineupCount; i++) {
         if (mapSnatch->mLineup[i].mIsPartner == 0) {
             if (mapSnatch->mLineup[i].mPokemon != NULL) {
@@ -2335,6 +2357,7 @@ void ClearLineupHighlight(MapSnatch *mapSnatch) {
     }
 }
 
+// Decides which of three capture menu icons are usable, and shows or hides them on a change.
 void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
     s32 isIcon18Off;
     s32 isIcon19Off;
@@ -2355,6 +2378,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
         isIcon19Off = 0;
         isIcon12Off = isIcon19Off;
     }
+    // Two of the icons need an uncaptured Pokemon in play.
     hasUncaptured = 0;
     for (pokemon = mapSnatch->mPokemonList.mFirst; pokemon != NULL; pokemon = pokemon->mNext) {
         if ((pokemon->mCharacterFlags & 0x10) != 0) {
@@ -2392,6 +2416,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
     if (mapSnatch->mIcon12Unlocked == 0) {
         isIcon12Off = 1;
     }
+    // The end or a level-up switches all three off; an open message only one of them.
     if (mapSnatch->mCaptureStopped != 0) {
         isIcon12Off = 1;
         isIcon19Off = isIcon12Off;
@@ -2573,6 +2598,7 @@ static inline PlayerRecord *GetMapPlayerRecord(s16 playerIndex) {
     return gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[playerIndex];
 }
 
+// Runs the capture mission each frame: play, lineup, assists, level up, release and the end.
 s32 MapSnatch::UpdateEffectsAndState() {
     s32 flag;
     s32 menuChoice;
@@ -2591,6 +2617,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     LevelRow *newLevelRow;
     PlayerRecord *playerRecord;
     Map::UpdateEffectsAndState();
+    // A back choice from the menu is remembered until the current state reads it.
     menu = gMenuMgr->mMenu;
     if (menu == 0) {
         menuChoice = -1;
@@ -2604,6 +2631,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         mSlowMotionFrames++;
         SetCaptureLineStopping(this, 0);
     }
+    // Set when the player asked to open or close the party lineup this frame.
     flag = 0;
     if (mUpdateDisabled == 0) {
         if (IsMainScreenFadedIn(gModeMgr) != 0) {
@@ -2621,6 +2649,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_IDLE:
             mIsPlayingState = 0;
             break;
+        // Wait for the fade, then fade back in and start a waiting assist or resume play.
         case MAP_SNATCH_STATE_RESUME:
             flag = 0;
             mIsPlayingState = 0;
@@ -2658,6 +2687,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
             }
             break;
+        // Normal play: check for the ways it can end or be interrupted, in order of priority.
         case MAP_SNATCH_STATE_PLAY:
             mIsPlayingState = 1;
             if (CountLineupPokemon() > 0) {
@@ -2697,6 +2727,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             MoveDoneTargetToLineup(this);
             break;
+        // Fading out: once dark, stop the music and show the lineup.
         case MAP_SNATCH_STATE_LINEUP_OPEN:
             mIsPlayingState = 0;
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
@@ -2716,6 +2747,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mState = MAP_SNATCH_STATE_LINEUP;
             }
             break;
+        // The lineup is up: leave it on request, or on its own when play can no longer go on.
         case MAP_SNATCH_STATE_LINEUP:
             mIsPlayingState = 0;
             UpdateLineupHighlight(this);
@@ -2740,6 +2772,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mState = MAP_SNATCH_STATE_RESUME;
             }
             break;
+        // Wait until the sent-out Pokemon is gone, and a little longer, before fading back.
         case MAP_SNATCH_STATE_FLY_AWAY:
             mIsPlayingState = 0;
             pokemon = (Pokemon *) mFlyingPokemon.GetCharacter();
@@ -2783,6 +2816,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mState = MAP_SNATCH_STATE_LINEUP;
             }
             break;
+        // After the confirmation closes, send the picked Pokemon out as an assist.
         case MAP_SNATCH_STATE_LINEUP_USE:
             mIsPlayingState = 0;
             if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
@@ -2798,6 +2832,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     mLineup[mPickedIndex].mPokemon = 0;
                 }
                 SetMapIcon19Locked(1);
+                // The partner has its own assist; for any other Pokemon the line type decides.
                 mAssistType = pickedPokemon->GetLineType();
                 if (mAssistType != 0) {
                     AddStatEntry(gPlayStats, 0x21000000, mAssistType, 1);
@@ -2895,6 +2930,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_SHAKE_EVENT:
             flag = 0;
             mIsPlayingState = 0;
+            // Shake event: targets with no line on them are sent away, then play resumes.
             if (mStep < 120) {
                 mStep = mStep + 1;
                 if (mStep == 30) {
@@ -2927,6 +2963,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_TELOP_END:
             mIsPlayingState = 0;
+            // End telop: wait a moment, show the message, then finish.
             if (mStep < 60) {
                 mStep = mStep + 1;
             } else if (mStep == 60) {
@@ -2941,6 +2978,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             break;
         case MAP_SNATCH_STATE_CLEAR:
+            // Cleared: freeze play and start the jingle, or end at once when nothing was caught.
             if (mStep == 0) {
                 RemoveMapLineCharacters();
                 gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
@@ -2958,6 +2996,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
             } else if (mStep == 1) {
                 if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
+                    // Record the captures, then report the experience gained.
                     value = RecordFreshCaptures(this);
                     if (mIsCompe == 0) {
                         if (mClearMessageId != 0) {
@@ -3002,6 +3041,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 mFgmFadeTimer = 45;
             }
+            // A short pause before the level up is shown.
             mStep = mStep + 1;
             if (mStep > 60) {
                 mStep = 0;
@@ -3011,6 +3051,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_LEVEL_UP_MESSAGE:
             mIsPlayingState = 0;
             if (mStep == 0) {
+                // Level up: the message says how much the maximum HP and one other level value grew.
                 LevelRow *oldLevelRow;
                 levelOrClock = GetMapPlayerRecord(mPlayerIndex)->mLevel;
                 if (levelOrClock < 1) {
@@ -3043,6 +3084,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 gModeMgr->StartSoundSeqById(0x2c102c, 600);
             }
             if (mStep == 0) {
+                // Show the gauge at its new size, then refill it.
                 SetMenuHpGaugeHpMax(gMenuMgr, GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex))->mHpMax);
                 mStep = 1;
             } else if (mStep < 60) {
@@ -3059,6 +3101,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_LEVEL_UP_APPLY:
             mIsPlayingState = 0;
+            // Store the new level and HP, then end or carry on playing.
             newLevelRow = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
             playerRecord = GetMapPlayerRecord(mPlayerIndex);
             playerRecord->mLevel = newLevelRow->mLevel;
@@ -3083,6 +3126,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_RELEASE_ASK:
             mShowingLineup = 1;
             mCameraOffsetZ = 0x60000;
+            // Over the party limit: show how many must go.
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
             } else if (IsMainScreenFadedIn(gModeMgr) != 0) {
@@ -3095,6 +3139,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_RELEASE_ASK_WAIT:
             mCameraOffsetZ = 0x60000;
+            // Wait for the choice: pick by hand, or have the last removable members marked.
             menu = gMenuMgr->mMenu;
             if (menu == 0) {
                 menuChoice = -1;
@@ -3139,6 +3184,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             break;
         case MAP_SNATCH_STATE_RELEASE_SELECT:
+            // Choosing by hand: a refusal shows its message for a while before the usual prompt returns.
             mMenuBackPressed = 0;
             if (mRefusedTimer != 0) {
                 if (mRefusedTimer == 200) {
@@ -3197,6 +3243,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             break;
         case MAP_SNATCH_STATE_RELEASE_LEAVE:
+            // Once the confirmation closes, send every marked Pokemon away; the message names it if there is only one.
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
             } else if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
@@ -3239,6 +3286,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mState = MAP_SNATCH_STATE_RELEASE_LEAVE_WAIT;
             }
             break;
+        // When all have left, delete them and close the gaps in the member numbering.
         case MAP_SNATCH_STATE_RELEASE_LEAVE_WAIT: {
             s32 isWaiting = 0;
             for (s32 i = 0; i < mLineupCount; i++) {
@@ -3299,6 +3347,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
         cameraPoint.z += mCameraOffsetZ + 0xc800;
         gMapMgr->mMainCamera->LookAtPoint(&cameraPoint, 0);
     }
+    // The weather stands still while the lineup, assists and level up are shown.
     if (mState == MAP_SNATCH_STATE_PLAY || mState == MAP_SNATCH_STATE_CLEAR || mState == 19 ||
         mState == MAP_SNATCH_STATE_SHAKE_EVENT || mState == MAP_SNATCH_STATE_TELOP_END ||
         mState == MAP_SNATCH_STATE_DONE) {
@@ -3310,6 +3359,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     for (s32 i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mPendingScores[i]) != 0) {
             Pokemon *scoredPokemon = (Pokemon *) mPendingScores[i].mCharacter.GetCharacter();
+            // A finished capture adds to the clock and score; extra loops add time, joint ones score.
             if (scoredPokemon->mCaptureFinished != 0) {
                 if (mScoringEnabled != 0) {
                     s32 score = mPendingScores[i].mScore;
@@ -3352,6 +3402,7 @@ BOOL IsSlowMotionSkipFrame(MapSnatch *mapSnatch) {
     return FALSE;
 }
 
+// Updates a capture map for a frame; slow motion, a white flash or a level up hold most of it back.
 s32 MapSnatch::UpdateAll() {
     s32 result;
     s32 updatesPokemon;
@@ -3384,6 +3435,7 @@ s32 MapSnatch::UpdateAll() {
             UpdatePokemonMovement(&mLineupList);
             PlacePokemonSprites(&mLineupList);
         } else {
+            // One state freezes the Pokemon while the effects and the line go on.
             updatesPokemon = 1;
             if (mState == 19) {
                 updatesPokemon = 0;
@@ -3491,6 +3543,7 @@ BOOL ShouldDrawCaptureLine(MapSnatch *mapSnatch) {
     return FALSE;
 }
 
+// Draws a capture map: Pokemon, effects, weather, the capture line and the time bonuses.
 void MapSnatch::DrawAll(MapCamera *camera) {
     s32 x = mLookAtInMap.x >> 9;
     s32 z = mLookAtInMap.z >> 9;
@@ -3549,6 +3602,7 @@ void MapSnatch::DrawAll(MapCamera *camera) {
     }
 }
 
+// Returns whether the picked lineup Pokemon can be used now and, unless only checking, shows its message.
 int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
     s32 isUsable;
     Pokemon *pokemon;
@@ -3563,6 +3617,7 @@ int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
         hpCost = 0;
         messageId = 0xd60000;
         typeSpeciesOrCost = pokemon->GetLineType();
+        // A partner is told apart by species and needs some of the partner gauge.
         if (mapSnatch->mLineup[mapSnatch->mPickedIndex].mIsPartner != 0) {
             typeSpeciesOrCost = pokemon->GetCharacterId();
             if (gMenuMgr->mHpGauge.mPartnerGauge < 1) {
@@ -3578,6 +3633,7 @@ int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
                 messageId = 0xd6001f;
             }
         } else if (typeSpeciesOrCost == 16) {
+            // This line type costs a share of HP, so it cannot be used with 1 HP or less.
             typeSpeciesOrCost = pokemon->GetLineTypeHpCost();
             if (typeSpeciesOrCost == 0) {
                 messageId = 0xd60015;
@@ -3622,6 +3678,7 @@ int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
     return isUsable;
 }
 
+// Handles a lineup touch while picking an assist or releasing; the result says what it did.
 s32 MapSnatch::PickPokemon(Character *pokemon) {
     s32 memberIndex;
     s32 i;
@@ -3636,6 +3693,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
         return 0;
     }
     if (mCaptureStopped == 0 && mLineupToggleRequested == 0 && mMenuBackPressed == 0 && mStopRequested == 0) {
+        // Touching nothing backs out of the pick.
         if (pokemon == 0) {
             if (mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
                 if (gMenuMgr->mMenu != 0) {
@@ -3661,6 +3719,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
             }
             return 0;
         }
+        // Picking an assist: a touch selects it and, if it can be used, offers to confirm it.
         if (mState == MAP_SNATCH_STATE_LINEUP || mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
             for (i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon == pokemon) {
@@ -3711,6 +3770,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                 }
             }
         } else if (mState == MAP_SNATCH_STATE_RELEASE_SELECT) {
+            // Releasing members: a touch marks or unmarks one, unless it may not be released.
             isUsableOrLineupCount = mLineupCount;
             memberIndex = -1;
             for (i = 0; i < isUsableOrLineupCount; i++) {
@@ -3816,6 +3876,7 @@ void UnlockMapCaptureMenu(MapSnatch *mapSnatch) {
     mapSnatch->SetMapIcon12Locked(1);
 }
 
+// Drops more Pokemon to capture into the running map and adds more to the lineup.
 void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
     s32 spawnIndex;
     s32 j;
@@ -3830,6 +3891,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             spawnParams.mKind = 2;
             spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
             spawnParams.mPosition.x = homeLookAt.x + params->mSpawns[spawnIndex].mPosX;
+            // They start high above the map.
             spawnParams.mPosition.y = 0x19000;
             spawnParams.mPosition.z = homeLookAt.z + params->mSpawns[spawnIndex].mPosZ;
             spawnParams.mHeading = 0x3244;
@@ -4051,6 +4113,7 @@ s32 MapSnatch::GetCaptureRecords(MapCaptureRecord **records) {
     return mRecordCount;
 }
 
+// Records a capture and grants its experience; returns nonzero when that reaches the next level.
 s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
     s32 leveledUp;
     s32 targetIndex;
@@ -4314,6 +4377,7 @@ void MapMgr::LoadMapCsv() {
             break;
         }
     }
+    // Each terrain bit takes its own row, or the default row when the table has none.
     for (i = 0; i < 32; i++) {
         u32 terrainBit = 1 << i;
         s32 j;
@@ -4366,12 +4430,14 @@ MapMgr::~MapMgr() {
     gMapMgr = 0;
 }
 
+// Updates the loaded maps and their cameras, volume and characters for a frame.
 void MapMgr::UpdateMaps(s32 updateFlags) {
     u8 isInView[4];
     s32 zero = 0;
     s32 i;
     s32 j;
     s32 index;
+    // A map is in view when any camera looks at a point inside it.
     for (i = 0; i < 4; i++) {
         if (mMaps[i] != 0) {
             isInView[i] = zero;
@@ -4395,6 +4461,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
                     } else {
                         mMaps[index]->SetLookAt(GetCameraLookAt(mMainCamera));
                     }
+                    // Maps of one update mode rest while they are out of view.
                     if (isInView[index] != 0 || mMaps[index]->mUpdateMode != 2) {
                         mCurrentMap = mMaps[index];
                         if (mCurrentMap->BindFgmList() != 0) {
@@ -4511,6 +4578,7 @@ void MapMgr::FreeCamera(MapCamera *camera) {
     }
 }
 
+// The first grid position where a map of this size overlaps no loaded map, else the grid's start.
 Vec3 MapMgr::FindFreeMapOrigin(Vec3 *size) {
     s32 startX = 0;
     s32 firstMapIndex = 0;
@@ -4620,6 +4688,7 @@ Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId) {
     return position;
 }
 
+// Load parameters for a capture map, picked by the ground at the position when one is given.
 MapCreateParams MakeCaptureMapParams(s16 playerIndex, Map *map, Vec3 *pos) {
     MapCreateParams params;
     params.mMapId = 2;

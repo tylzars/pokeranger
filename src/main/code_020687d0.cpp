@@ -50,6 +50,7 @@ void DrawWhiteQuadEffect(void) {
     reg_G3_END_VTXS = 0;
 }
 
+// Draws the beam as a strip of textured pieces along a curve from its start to its end.
 void DrawCurveBeamEffect(PolygonEffect *effect) {
     CurveBeamParams *params;
     u32 texAddress;
@@ -105,6 +106,7 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     for (segment = 1; segment <= 16; segment++) {
         ComputeCurveBeamPoint((params->mElapsedFrames << 12) / 69, segment << 12 >> 4, &nextPoint);
         MTX_MultVec33(&nextPoint, &matrix, &nextPoint);
+        // The strip is widened square to the way the curve runs.
         side.x = point.z - nextPoint.z;
         side.z = nextPoint.x - point.x;
         side.y = zero;
@@ -130,6 +132,7 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     reg_G3_MTX_POP = 1;
 }
 
+// Draws each particle as a small tilted, spinning four cornered flake placed around the character.
 void DrawParticleEffect(PolygonEffect *effect) {
     ParticleEffectParams *params;
     s32 index;
@@ -169,6 +172,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
                                position.y + (params->mParticles[index].mOffsetY << 4), position.z + 1);
         WriteScale(params->mParticles[index].mScale, params->mParticles[index].mScale,
                            params->mParticles[index].mScale);
+        // The colour pulses with the spin, paler in one half of the turn and darker in the other.
         brightness = (gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;
         if (brightness > 0) {
             green = (params->mParticles[index].mColor & 0x3e0) ? 31 : brightness;

@@ -93,6 +93,7 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
     }
 }
 
+// Runs at the player for a while; once it has hold of the player, turns round and throws them.
 void Pokemon::UpdateState76(Vec3 *velocity) {
     s32 timer;
     Vec3 *playerPosition;
@@ -493,6 +494,7 @@ void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
     }
 }
 
+// Heads through the air to a wandering point and takes up rest once it is down.
 void Pokemon::UpdateLandingState(Vec3 *velocity) {
     s32 i;
     s32 j;
@@ -521,6 +523,7 @@ void Pokemon::UpdateLandingState(Vec3 *velocity) {
             }
             break;
     }
+    // Some Pokemon steer while moving: at the player, or else at an end of the line in sight.
     if (GetSightAction() == 35) {
         if (mKind == 0) {
             Vec3 *playerPosition = GetPlayerPosition();

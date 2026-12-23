@@ -99,6 +99,7 @@ void Pokemon::UpdateState66(Vec3 *move) {
     }
 }
 
+// Floats inside an effect for a set time, bobbing for most species, then lets go of it and falls.
 void Pokemon::UpdateFloatState(Vec3 *move) {
     Vec3 effectPos;
     switch (mStep) {
@@ -124,6 +125,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
         case 2:
             if (mStateTimer != 0) {
                 if (ShouldSkipHop() == 0) {
+                    // The line loop count serves as the bob's angle here.
                     move->y += gSinCosTable[((mLineLoopCount & 0xffff) >> 4) * 2] / 32;
                     mLineLoopCount += 0x222;
                     if (move->y < 0) {
@@ -165,6 +167,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
     }
 }
 
+// Slides back with a fading hit velocity, hopping and spinning, then recovers.
 void Pokemon::UpdateKnockbackState(Vec3 *move) {
     u32 facing = mFacing;
     Vec3 velocity;
@@ -183,6 +186,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = mStateValue / 2;
+            // One that skips the hop only spins while it slides.
             if (ShouldSkipHop() != 0) {
                 mStep = 10;
                 break;
@@ -279,6 +283,7 @@ void Pokemon::UpdateState69(Vec3 *move) {
     }
 }
 
+// Slides away spinning, then drifts in small circles with a slower spin before deciding again.
 void Pokemon::UpdatePushSpinState(Vec3 *move) {
     u32 facing;
     s32 value;
@@ -416,6 +421,7 @@ void Pokemon::UpdateState73(Vec3 *move) {
     }
 }
 
+// Turns from side to side in place, hovering for most species, and is nudged back from the screen edges.
 void Pokemon::UpdateState74(Vec3 *move) {
     Vec3 focus;
     Vec3 focusOut;
@@ -445,6 +451,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
             if ((mUpdateFrames & 0x1f) == 0) {
                 SpawnEffect7a();
             }
+            // The countdown that ends this state runs only in the second phase.
             if ((s32) mStep >= 10) {
                 if (mStateCounter != 0) {
                     mStateCounter--;
@@ -483,6 +490,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
     }
 }
 
+// Runs a chase: a short wind-up, then a run at the player or the line.
 void Pokemon::UpdateChaseState(Vec3 *move) {
     s32 heading;
     s32 distance;
@@ -494,6 +502,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
     Vec3 *goal;
     s32 value;
     s32 moveResult;
+    // Keep facing the target during the wind-up.
     if ((s32) mStep > 0 && (s32) mStep < 10) {
         if (mKind == 0) {
             TurnTowardPlayer();
@@ -512,6 +521,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             SpawnOverheadEffect();
             PlaySpeciesStreamSound();
             ResetMoveState();
+            // The wind-up animation depends on how the Pokemon moves.
             switch (mMoveKind) {
                 case 15:
                     if (mChaseEndsInEffect != 0) {
@@ -578,6 +588,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             mStep = 11;
         case 11:
+            // Run at the target; a chase of the player stops outside the home area, unless that is ignored.
             if (mKind == 0) {
                 playerPos = GetPlayerPosition();
                 mTarget.x = playerPos->x;
@@ -604,6 +615,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             moveResult = AdvanceMove(move, GetRunSpeed());
             mStateCounter++;
+            // A chase that ends in an effect counts as arrived from farther away the longer it has run.
             if (mChaseEndsInEffect != 0) {
                 value = (mStateCounter >> 5) << 9;
                 value = value + (GetShapeExtent() + 0x2000);
@@ -634,6 +646,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
     }
+    // Some move kinds leave a trail of effects while chasing.
     if ((s32) mStep < 100) {
         if (mMoveKind == 3 || mMoveKind == 38) {
             if ((mUpdateFrames & 0x1f) == 0) {
@@ -643,6 +656,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
     }
 }
 
+// Runs at the player or the end of the line until it gets there or time is up, then rests.
 void Pokemon::UpdateRunToTargetState(Vec3 *move) {
     s32 heading;
     s32 distance;
@@ -690,6 +704,7 @@ void Pokemon::UpdateRunToTargetState(Vec3 *move) {
     }
 }
 
+// Runs a charge: aim at a point past the player or line, rush it, then rest.
 void Pokemon::UpdateRunPastState(Vec3 *move) {
     s32 heading;
     s32 distance;
@@ -711,6 +726,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
     switch (mStep) {
         case 0:
             SpawnOverheadEffect();
+            // The aim point lies past the player, on the side away from the Pokemon.
             if (mKind == 0) {
                 value = GetPosition()->x - GetPlayerPosition()->x;
                 deltaZ = GetPosition()->z - GetPlayerPosition()->z;
@@ -725,6 +741,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 mTarget.z = goal.z;
                 SetVec(&direction, -value, 0, -deltaZ);
                 NormalizeVec(&direction);
+                // The idle action's value sets how strong the hit is, never below one.
                 value = (u32) GetIdleActionValue() / 10 << 12;
                 if (value < 0x1000) {
                     value = 0x1000;
@@ -805,6 +822,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
         case 11:
             value = GetRunSpeed();
             distance = GetTargetDistance();
+            // Close to the goal, ease down to walking speed and start the closing animation, if there is one.
             if (distance < 0x4000) {
                 value = GetRunSpeed();
                 value -= GetWalkSpeed();

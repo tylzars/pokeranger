@@ -4,6 +4,7 @@
 
 #pragma thumb on
 
+// Whether a point lies inside a trigger's four-cornered area, seen from above.
 BOOL IsPointInTrigger(MissionState *missionState, AreaTrigger *trigger, Vec3 *origin, Vec3 *point) {
     Vec3 side;
     Vec3 sideCross;
@@ -44,6 +45,7 @@ BOOL IsPointInTrigger(MissionState *missionState, AreaTrigger *trigger, Vec3 *or
     firstOffset = *SubtractFromVec(&firstPoint, firstCorner);
     CopyVec(&sideCross, &firstOffset);
     VEC_CrossProduct(&sideCross, &side, &sideCross);
+    // Outside as soon as the point is on the wrong side of an edge, so the area must be convex.
     if (sideCross.y < 0) {
         return FALSE;
     }

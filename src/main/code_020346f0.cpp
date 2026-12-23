@@ -214,6 +214,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
     }
 }
 
+// Chases the tail of the line in circles; once the line is gone it circles on for eight seconds.
 void Pokemon::UpdateChaseLineTailState(Vec3 *velocity) {
     switch (mStep) {
         case 0:

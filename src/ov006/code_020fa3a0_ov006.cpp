@@ -72,6 +72,7 @@ static inline void SetLetterTextPixels(ModeLetter *mode, LetterBufferRef ref) {
     }
 }
 
+// Builds the letter screen: the scrolling text, the intro lines and the letter picture.
 ModeLetter::ModeLetter() {
     s32 i;
     mPressFrame = 0;
@@ -99,6 +100,7 @@ ModeLetter::ModeLetter() {
     GXS_LoadBGPltt(gLetterPalette, 0, 8);
     u16 *screen1 = (u16 *) G2_GetBG1ScrPtr();
     u16 *screen0 = (u16 *) G2S_GetBG0ScrPtr();
+    // Fill both screen maps with the tiles in order, so text drawn into tile memory shows up.
     for (u32 tile = 0; tile < 0x400; tile++) {
         u16 *source = screen0;
         *screen0++ = tile;
@@ -123,6 +125,7 @@ ModeLetter::ModeLetter() {
         font.mFont = CreateFont(fontEntry);
     }
     SetTextFont(&printer, font.mFont);
+    // One strip of text pixels per line of the scrolling text.
     mLineCount = 1;
     for (i = 0; scrollText[i] != 0; i++) {
         if (scrollText[i] == 10) {
@@ -148,6 +151,7 @@ ModeLetter::ModeLetter() {
     DC_FlushRange(mTextPixels, mLineCount * 0xc00);
     SetTextBuffer(&printer, 0x20, 0x18, (u32 *) G2_GetBG1CharPtr());
     ClearTextBuffer(&printer);
+    // The intro lines go straight into tile memory.
     i = 0;
     u16 *introText = (u16 *) ReadBufferedMessageText(&messageFiles, 0xd00005, 0xd0);
     for (;;) {
@@ -204,11 +208,13 @@ ModeLetter::~ModeLetter() {
     ::operator delete(mTextPixels);
 }
 
+// Advances the letter: fades, its picture, the scrolling text, then on to the next mode.
 FactoryBase *ModeLetter::UpdateMode() {
     u32 oldFrames = mLetterFrames++;
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4001) != 0) {
         mPressFrame = mLetterFrames;
     }
+    // Holding the button or stylus speeds up the text scroll, once either was pressed during the letter.
     if (mLetterFrames >= LETTER_SCROLL_FRAME && mLetterFrames < LETTER_FADE_OUT_FRAME && mPressFrame != 0) {
         if ((GetHeldKeys(&gInputMgr->mInput) & 0x4001) != 0) {
             mLetterFrames += 4;
@@ -234,6 +240,7 @@ FactoryBase *ModeLetter::UpdateMode() {
         StartMainFadeToBlack(this, LETTER_FADE_FRAMES);
         StartSubFadeToBlack(this, LETTER_FADE_FRAMES);
     }
+    // The text is loaded a row at a time as it scrolls into view on each screen.
     if (mLetterFrames >= LETTER_SCROLL_FRAME) {
         u32 textHeight = mLineCount * 24 + 0xc0;
         u32 scroll = textHeight * (mLetterFrames - LETTER_SCROLL_FRAME) / 0xcf8;
@@ -264,6 +271,7 @@ FactoryBase *ModeLetter::UpdateMode() {
     return NULL;
 }
 
+// Draws the letter's picture, darkened before the text scrolls, with a mosaic at the start.
 void ModeLetter::DrawMode() {
     if (mLetterFrames >= LETTER_END_FRAME) {
         return;

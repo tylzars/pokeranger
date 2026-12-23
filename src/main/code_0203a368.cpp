@@ -12,6 +12,7 @@
 
 #pragma thumb on
 
+// One frame of moving to the target; returns a rest state once there or stopped by a wall, else zero.
 u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
@@ -64,6 +65,7 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
         if (turnStep < 0) {
             turnStep = -turnStep;
         }
+        // Near the target but facing well away from it, it stands still while it turns.
         if (turnStep >= 0xc91) {
             move->z = 0;
             move->x = move->z;

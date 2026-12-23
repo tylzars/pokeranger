@@ -153,6 +153,7 @@ static inline void SetWarningTitleAnim(ModeWarning *mode, WarningTitleAnimRef re
     }
 }
 
+// Loads the warning picture onto the sub screen and starts the title animation on the main one.
 ModeWarning::ModeWarning() {
     State0 *state;
     CompressibleFile charsFile;

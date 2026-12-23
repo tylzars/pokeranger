@@ -29,6 +29,7 @@ BgAffineMgr *gBgAffineMgr;
 
 enum BlankTileIndex { BLANK_TILE_INDEX_FIRST };
 
+// Sets up one map background from its parameters: blank, fully loaded, or streamed in cells.
 MapBg::MapBg(MapBgParams *params) {
     s32 value;
     s32 colsOrCell;
@@ -70,6 +71,7 @@ MapBg::MapBg(MapBgParams *params) {
         anim++;
     } while (anim != &mAnims[MAP_BG_ANIM_COUNT]);
     SetMapBgLayout(this, params->mBgNumber, 0x40, 0x40, 0x10000);
+    // A blank layer needs only one black colour and an empty screen row.
     if (mParams.mIsBlank != 0) {
         mPaletteCopy = (u16 *) AllocBlock(2);
         *mPaletteCopy = 0;
@@ -92,6 +94,7 @@ MapBg::MapBg(MapBgParams *params) {
         mAnimBounds.mMapRect[0] = mAnimBounds.mMapRect[1];
         mAnimBounds.mMapRect[2] = mParams.mMapWidth - 1;
         mAnimBounds.mMapRect[3] = mParams.mMapHeight - 1;
+        // Copy only the parts the animations change, or everything when they write to copies.
         if (mParams.mAnimsWriteCopies != 0) {
             bounds = mAnimBounds;
         } else {
@@ -167,6 +170,7 @@ MapBg::MapBg(MapBgParams *params) {
             mCurrentScreenMap = mParams.mScreenMap;
         }
     } else {
+        // A streamed map keeps a window of cells a little larger than the screen.
         value = mParams.mCellTiles * 8;
         mWindowCellWidth = 256 / value;
         mWindowCellHeight = 192 / value;
@@ -188,6 +192,7 @@ MapBg::MapBg(MapBgParams *params) {
     }
     blankColor = 0;
     if (mParams.mIsBlank == 0) {
+        // Find the darkest colour in the palette to fill the blank tile with.
         if (mParams.mCellTiles == 0 || mParams.mCellTiles > 0) {
             s32 darkest;
             s32 brightest;
@@ -297,6 +302,7 @@ BOOL QueuePlainMapBgChars(MapBg *mapBg) {
     return FALSE;
 }
 
+// Queues the tiles of the map cells in the window into video memory, all or only changed slots.
 BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
     void (*queueChars)(s32, s32, s32);
     s32 bgNumber = mapBg->mBgNumber;
@@ -320,6 +326,7 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
     cellBytes = (cellTiles * cellTiles) << 6;
     slotCount = mapBg->mWindowCellWidth * mapBg->mWindowCellHeight;
     limit = mapBg->mCharsVramSize;
+    // With too little video memory only as many slots as fit are filled.
     if (slotCount * cellBytes + 64 > limit) {
         slotCount = limit / cellBytes;
     }
@@ -337,6 +344,7 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
             s32 y = vramOffset + 64 + i * cellBytes;
             s32 z = cellBytes;
             j = i;
+            // Slots whose cells are neighbors in the source are sent as one copy.
             while (j < slotCount - 1 && mapBg->mSlotCells[j] + 1 == mapBg->mSlotCells[j + 1]) {
                 z += cellBytes;
                 i++;
@@ -475,6 +483,7 @@ void ClearMapBgPaletteUploadPending(MapBg *mapBg) {
     mapBg->mPaletteUploadPending = FALSE;
 }
 
+// Queues the part of the screen map around a scroll position into the background's video memory.
 void QueuePlainMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
     u16 *screenMap;
     s32 skippedCols;
@@ -712,6 +721,7 @@ BOOL QueueMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
 
 void NopMapBg(MapBg *mapBg) {}
 
+// Sets up this background on the main screen and queues its screen map, tiles, palette and wave.
 void MapBg::vfunc_2() {
     DispCntBgWord dispCnt;
     volatile DispCntBgWord dispCntRead;
@@ -749,6 +759,7 @@ void MapBg::vfunc_2() {
     if (QueueMapBgPalette(this) == 0) {
         queuedOrAmplitude = FALSE;
     }
+    // A full tile upload stays pending until all three parts have been queued.
     if (queuedOrAmplitude != 0) {
         ClearMapBgFullUploadPending(this);
     }

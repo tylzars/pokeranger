@@ -58,6 +58,7 @@ MapArrows::~MapArrows() {
     DestructTextureVram(&mTexture);
 }
 
+// Sets up each arrow of the map from its collision record: the area it covers and where it shows.
 void BuildMapArrows(MapArrows *arrows) {
     s32 i;
     s32 count = arrows->mArrowCount;
@@ -223,6 +224,7 @@ void AnimateMapArrows(MapArrows *arrows) {
     }
 }
 
+// Draws the map's direction arrows as see-through quads that slide the way each one points.
 void DrawMapArrows(MapArrows *arrows) {
     s32 i = 0;
     s32 k = 0;
@@ -272,6 +274,7 @@ void DrawMapArrows(MapArrows *arrows) {
             continue;
         }
         reg_G3_POLYGON_ATTR = 0x150000c0 | (alpha << 16);
+        // The direction decides how the picture is turned and which way it slides.
         if (arrow->mDirection == MAP_ARROW_NEG_Z) {
             leftS = zeroMinusZ;
             topT = zeroMinusZ;

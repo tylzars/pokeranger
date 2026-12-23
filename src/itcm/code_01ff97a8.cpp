@@ -39,6 +39,7 @@ static inline Unk01ff97a8A GetDrawOffset(Player *character) {
     return x;
 }
 
+// Draws the player each frame: tint, terrain clipping, shadow and any second sprite.
 void Player::DrawCharacter() {
     Player *player = this;
     Billboard *secondBillboard;
@@ -72,6 +73,7 @@ void Player::DrawCharacter() {
     level = player->mColorBlend;
     blendColor = player->mTintColor;
     blendStrength = player->mTintAlpha;
+    // Mix an extra whitening into the tint: push the tint colour toward white and keep the stronger weight.
     if (level != 0) {
         mixWeight = (level << 14) / (level + blendStrength);
         i = blendColor & 0x1f;
@@ -114,6 +116,7 @@ void Player::DrawCharacter() {
         secondBillboard->mPaletteBlend.mTintWeight = blendStrength;
         secondBillboard->mDrawFlags |= 0x100;
     }
+    // One collision kind nudges the sprite up on every other pixel row.
     drawPos = *player->GetPosition();
     if ((GetProbeNonFlowCollisionAt(*player, player->GetPosition()) & 8) != 0) {
         if ((drawPos.z / 0x1000 & 1) > 0) {
@@ -128,6 +131,7 @@ void Player::DrawCharacter() {
     if (player->mRideKind == 3) {
         useDepth = atFullHeight;
     }
+    // Behind ramped terrain or sunk in depth, the sprite's lower part is cut off and the shadow hidden.
     i = GetRampedTerrainHeight(*player, &drawPos);
     j = GetProbeTerrainDepth(*player, &drawPos);
     k = drawPos.y >> 9;
@@ -145,6 +149,7 @@ void Player::DrawCharacter() {
         drawPos.y = -(depthClipHeight << 9);
         player->mShadow.mHidden = 1;
     } else {
+        // A few states have no shadow.
         player->mDrawFlags &= ~2;
         clipHeightOrState = player->mState;
         if (clipHeightOrState == PLAYER_STATE_LADDER) {
@@ -161,6 +166,7 @@ void Player::DrawCharacter() {
             player->mShadow.mHidden = 0;
         }
     }
+    // While the character is at the terrain's full height, a surface effect is kept running.
     if (atFullHeight != 0) {
         if (IsEffectAlive(&player->mSurfaceEffect) == 0) {
             SpawnSurfaceEffect(&terrainEffect, player, i, player->mRideKind != 0);
@@ -188,6 +194,7 @@ void Player::DrawCharacter() {
             player->mExtraBillboard->mDrawFlags &= ~2;
         }
     }
+    // Fade the shadow with the character.
     level = GetShadowFullAlpha(&player->mShadow) * drawAlpha >> 5;
     if (level > 31) {
         level = 31;

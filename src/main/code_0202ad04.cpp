@@ -267,6 +267,7 @@ void BgMgr::RefreshSubBg3SizeByCnt() {
     }
 }
 
+// Rereads both display controls and works out each background's size.
 void BgMgr::RefreshBgSizes() {
     u32 mainValue = reg_GX_DISPCNT;
     volatile u32 mainRead = mainValue;
@@ -276,6 +277,7 @@ void BgMgr::RefreshBgSizes() {
     volatile u32 subRead = subValue;
     subRead;
     mSubDispCnt.mRaw = subValue;
+    // The BG mode decides what kind of layers two and three are.
     switch (mMainDispCnt.mUnk_00C.mBgMode) {
         case 0:
             RefreshMainBg01Sizes();

@@ -42,6 +42,7 @@ s32 GetLayerSortDepth(s32 layer) {
     return 0;
 }
 
+// Draws one effect, sorted by depth, unless it is free, out of view or fully clear.
 void DrawEffect(EffectControl *effect, s32 tint) {
     CharacterHandle ownerRef;
     CharacterHandle *ownerRefPtr;
@@ -71,6 +72,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     if (owner != 0) {
         s32 kind = owner->GetCharacterKind();
         if (kind == 3 || kind == 4) {
+            // Some species leave one effect of their own undrawn while a draw flag is set on them.
             ownerNumber = owner->GetCharacterId();
             if (ownerNumber == 30 || ownerNumber == 31 || ownerNumber == 178) {
                 if (effect->mEffectId == 101 && (owner->mDrawFlags & 0x200) != 0) {
@@ -104,6 +106,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     } else {
         depth = effect->GetPosition()->z;
     }
+    // The tint and the colour of the effect are multiplied channel by channel.
     color = effect->mTintColor;
     StartDivide((tint & 31) * (color & 31), 31);
     greenProduct = (EnumInt) (((tint & 0x3e0) >> 5) * ((color & 0x3e0) >> 5));
@@ -268,6 +271,7 @@ void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
     }
 }
 
+// Picks the animation of a directional effect to suit the way its owner is facing.
 void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 directionMode) {
     s32 animId = 0;
     if (effect->mVariant == 1) {

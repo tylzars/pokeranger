@@ -280,6 +280,7 @@ ModeDistselectInit::ModeDistselectInit() {
     SetIntrHandler(1, ModeDistselectVBlank);
 }
 
+// Sets up district selection: fresh save data, the camera, the background and both icons.
 ModeDistselect::ModeDistselect()
     : mHeroIcon(0), mHeroineIcon(1), mPromptButtons(0, 2), mMessageWindow(0), mCharmakeBackFile(0), mCharmakeBackBg(0) {
     Vec3 cameraPosition;
@@ -338,6 +339,7 @@ static inline BOOL IsDistselectPlayerMoving(DistselectPlayer *player) {
     return player->mMoveTimer != 0 ? TRUE : FALSE;
 }
 
+// Runs the screen for choosing boy or girl: fade in, pick by touch, confirm, then start the game.
 FactoryBase *ModeDistselect::UpdateMode() {
     UpdateMessageWindows(&mWindowMgr);
     switch (mState) {
@@ -415,6 +417,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case DISTSELECT_STATE_CANCEL:
+            // A refusal slides the two back and asks again.
             if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
                 if (mSaveData.mPlayerKind == 0) {
                     mHeroIcon.StartMove(DISTSELECT_MOVE_BACK);
@@ -442,6 +445,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                 delete mMessageWindow;
             }
+            // Darken the background while the chosen character shrinks, then fade out.
             if (mBrightness > -0x10000) {
                 mBrightness -= 0x222;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 30, mBrightness >> 12);

@@ -15,6 +15,7 @@ void StartLineReleaseFgm(CaptureLine *line) {
     line->mFgmHandles[1].Play(3);
 }
 
+// Runs while a line is drawn: keeps the drawing sound going, panned to the pen and pitched by its speed.
 void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     s32 travelX;
     s32 travelY;
@@ -57,6 +58,7 @@ void UpdateLineDrawFgm(CaptureLine *line, s32 penX, s32 penY) {
     }
     line->mPrevTouchX = penX;
     line->mPrevTouchY = penY;
+    // The pitch level builds up with pen travel and falls off by itself.
     line->mTouchMoveLevel += travel;
     if (line->mTouchMoveLevel > 0x3ff) {
         line->mTouchMoveLevel = 0x3ff;

@@ -35,6 +35,7 @@ static inline void InitHeapBlock(HeapBlock *block, u32 start, u32 size, HeapBloc
     block->mHeap = heap;
 }
 
+// Reserves room in the lowest gap that is large enough and returns the new block, or NULL.
 HeapBlock *AllocHeapBlockFromStart(BlockHeap *heap, HeapBlock *node, u32 size, u32 alignment) {
     HeapBlock *block;
     HeapBlock *nextBlock;
@@ -103,6 +104,7 @@ HeapBlock *AllocHeapBlockFromStart(BlockHeap *heap, HeapBlock *node, u32 size, u
     return node;
 }
 
+// Reserves room in the highest gap that is large enough and returns the new block, or NULL.
 HeapBlock *AllocHeapBlockFromEnd(BlockHeap *heap, HeapBlock *node, u32 size, u32 alignment) {
     HeapBlock *prevBlock;
     HeapBlock *block;

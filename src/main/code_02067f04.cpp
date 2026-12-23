@@ -53,8 +53,10 @@ static inline void WriteBeamMatrixPop(s32 count) {
     reg_G3_MTX_POP = count;
 }
 
+// Draws a beam as a chain of textured pieces with randomly offset, jagged joints.
 void DrawJaggedBeamEffect(PolygonEffect *effect) {
     JaggedBeamParams *params = &effect->mParams;
+    // Seeded from the effect, so the shape stays the same until the seed changes.
     RandomState random(params->mRandomSeed);
     u32 texAddress;
     s32 stepZ;
@@ -80,6 +82,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
     effects = gPolygonEffectMgr;
     one = 1;
 
+    // Each kind picks its texture and the texture's size settings.
     switch (params->mTextureKind) {
         case 0:
             textureIndex = one;
@@ -150,6 +153,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
     jitterX = 0;
     jitterZ = 0;
     width = params->mHalfWidth;
+    // The texture scrolls along the beam as time passes.
     texS = ((params->mElapsedFrames << 2) & 0x3f) << 12;
     sideX = MUL_FIXED12_ROUNDED(GetBeamSin(params->mHeading), width);
     sideZ = MultiplyBeamFixed(width, (s16) -GetBeamCos(params->mHeading));
@@ -157,6 +161,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
     dirX = MultiplyBeamFixed(length, GetBeamCos(params->mHeading));
     dirZ = MultiplyBeamFixed(length, GetBeamSin(params->mHeading));
     texT = (texHeight << 12) + 0x800;
+    // The first piece narrows to a point at the start.
     WriteBeamMatrixPush();
     WriteBeamBeginVertices(1);
     WriteTranslation(posX, params->mStart.y, posZ);
@@ -177,6 +182,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
     WriteBeamVertexXZ(0, 0);
     WriteBeamEndVertices();
     WriteBeamMatrixPop(1);
+    // Middle pieces have random lengths.
     while (length < *(s32 *) &params->mLength - 0x2000) {
         roll = RandomBelow(&random, 16);
         stepLength = (roll << 11 >> 4) + 0x1000;
@@ -203,6 +209,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
         WriteBeamEndVertices();
         WriteBeamMatrixPop(1);
     }
+    // The last piece narrows to a point at the end.
     rest = params->mLength - length;
     if (rest > 0) {
         angle = params->mHeading;

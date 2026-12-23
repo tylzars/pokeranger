@@ -41,6 +41,7 @@ BOOL ModeMgr::StartTalk(s32 playerIndex, s32 messageId, Character *character) {
     return FALSE;
 }
 
+// Starts the first talk or script this character has for a player; FALSE when blocked or there is none.
 BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
     s32 scriptId;
     s32 talkScriptId;
@@ -51,6 +52,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
         ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && HasEnteredState115() != 0)) {
         return FALSE;
     }
+    // Only the first found runs: own script, queued mission script, own message, then the others.
     if (mTalkScriptId != 0) {
         gModeMgr->func_v112(playerIndex, mTalkScriptId, this, 1);
         return TRUE;

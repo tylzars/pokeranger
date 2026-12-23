@@ -8,15 +8,18 @@
 
 #pragma thumb on
 
+// Picks an idle Pokemon's next state from its idle action and chance; zero means no change.
 u16 Pokemon::PickKind2IdleState() {
     u32 chance = GetIdleActionChance();
     u32 noActionTimer = mNoActionTimer;
+    // A newly set up Pokemon always acts; outside a capture it never does.
     if (mState == POKEMON_STATE_INITIAL) {
         chance = 100;
         noActionTimer = 0;
     } else if (mAccessMap->IsCaptureActive() == 0) {
         chance = 0;
     }
+    // Two actions only change how the Pokemon rests or runs.
     switch (GetIdleAction()) {
         case 26:
             if (IsFullyInView(this) != 0) {
@@ -38,6 +41,7 @@ u16 Pokemon::PickKind2IdleState() {
             }
             break;
     }
+    // The other actions wait until the no-action time is over.
     if (noActionTimer == 0) {
         if (GetIdleAction() == 8) {
             if (IsFullyInView(this) != 0 && MapRandomBelow(100) < chance) {
@@ -145,6 +149,7 @@ u16 Pokemon::PickKind2IdleState() {
                         }
                         break;
                     case 25:
+                        // Aim for a point straight ahead at the action's distance.
                         if (IsFullyInView(this) != 0) {
                             s32 heading = mHeading;
                             Vec3 *position = GetPosition();

@@ -416,6 +416,7 @@ UnkStruct_02106a30::~UnkStruct_02106a30() {
     delete mRandom;
 }
 
+// Runs the two characters each frame: moves each on when its animation ends or when it is tapped.
 void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
     s32 i;
     s32 stopState = 0;
@@ -427,6 +428,7 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
                     SetState(CHAR_STATE_HURIMUKI, i);
                     break;
                 }
+            // A wandering character that was not tapped goes on like an entering one.
             case CHAR_STATE_ENTER:
                 if (mCommuChars[i]->mUnk_2e9 == 0) {
                     if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_KYOROKYORO ||
@@ -498,6 +500,7 @@ void UnkStruct_02106a30::SetAllStates(s32 state) {
     }
 }
 
+// Gives one of the two connection screen characters a new action, animation and movement.
 void UnkStruct_02106a30::SetState(s32 state, s32 index) {
     s32 endY;
     s32 otherEndX;
@@ -516,6 +519,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
         case CHAR_STATE_STOP:
             mCommuChars[index]->mUnk_2e9 = 0;
             break;
+        // The first comes in from the left, the second from the right.
         case CHAR_STATE_ENTER:
             if (index == 0) {
                 pos.x = -0x1000;
@@ -544,6 +548,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 otherEndY = mCommuChars[0]->mUnk_2dc;
                 CopyPosition(&otherPos, mCommuChars[0]->GetPosition());
             }
+            // Try a few random spots for one whose path does not cross the other character's.
             for (i = 0; i < 10; i++) {
                 endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
                 endY = (RandomBelow(mRandom, 4) * 24 - 44) << 5;
@@ -559,6 +564,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 if (distance < 0) {
                     distance = -distance;
                 }
+                // Run if the new spot is far to the side, walk if it is near.
                 if (distance > 0x800) {
                     mCommuChars[index]->StartMove(endX, endY, 32);
                     mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
@@ -573,6 +579,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             mCommuChars[index]->mUnk_2e9 = 0;
             break;
         case CHAR_STATE_KYOROKYORO:
+            // The first request only looks around; asking again sets off running.
             if ((s8) mCommuChars[index]->mUnk_2e8 != CHAR_DESC_KYOROKYORO) {
                 mCommuChars[index]->mUnk_2e9 = 0;
                 mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
@@ -610,6 +617,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
         case CHAR_STATE_JUNBI:
             CopyPosition(&pos, mCommuChars[index]->GetPosition());
             if (index == 0) {
+                // Return to its own side first; it strikes the pose once there.
                 if (pos.x != -0x700) {
                     mCommuChars[index]->StartMove(-0x700, -0x400, 64);
                     mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
@@ -655,6 +663,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             mCommuChars[index]->mUnk_2e9 = 0;
             mCommuChars[index]->SetDesc(CHAR_DESC_ZANNEN);
             break;
+        // Run off toward the nearest corner.
         case CHAR_STATE_LEAVE:
             CopyPosition(&pos, mCommuChars[index]->GetPosition());
             if (pos.x < 0) {
@@ -909,6 +918,7 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2
     GetBillboardTexture(*this)->mFlags |= 0x20;
 }
 
+// Advances the egg one frame: its script, then any move, resize, fade or turn under way.
 void CommuEggCtrl::CommuEgg::Update() {
     ExecScript();
     AdvanceBillboardAnim(this);
@@ -1014,6 +1024,7 @@ void CommuEggCtrl::CommuEgg::SetScript(s32 scriptIndex) {
     mUnk_302 = 0;
 }
 
+// Runs the script of the egg until it reaches a wait or the script ends.
 void CommuEggCtrl::CommuEgg::ExecScript() {
     EffectHandle effect;
     if (mUnk_2b0 == 0) {
@@ -1035,6 +1046,7 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
                     StartScale(command->mFirstArg, command->mSecondArg, command->mFrameCount);
                     mUnk_300++;
                     break;
+                // Some commands differ, or are skipped, by which of the eggs this is.
                 case 2:
                     if (mUnk_304 == 0) {
                         StartAlpha(command->mFirstArg, command->mFrameCount);
@@ -1177,6 +1189,7 @@ void UnkStruct_02105784::SetAllStates(s32 state) {
     }
 }
 
+// Puts one egg in a state and starts the script or movement that goes with it.
 void UnkStruct_02105784::SetState(s32 state, s32 index) {
     mPrevStates[index] = mStates[index];
     mStates[index] = state;
@@ -1286,6 +1299,7 @@ void CommuScrollBarCtrl::UpdateParts(s32 a, s32 b) {
     }
 }
 
+// Loads the four scroll arrows of the list, building only those that are missing.
 void CommuScrollBarCtrl::InitArrows() {
     DataFile data;
     CompressibleFile file;
@@ -1471,6 +1485,7 @@ static inline EffectMgr *ConstructCommuEffects(void *memory) {
     return new (memory) EffectMgr(0x2e, 14, 0x19000, 0);
 }
 
+// Runs the on-screen keyboard: shows its cursors and types or erases on a touch. TRUE when done is touched.
 BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
     InputMgr *input;
     s32 x;
@@ -1507,6 +1522,7 @@ BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
                     mKeyCursor->Place(9, 195, 158 - (y + 1) * 15, 0x400, 15);
                     i = mPos;
                     if (i != 0) {
+                        // Text of nothing but spaces is emptied first.
                         s32 k = i;
                         while (k >= 0) {
                             if (text[k] != 0 && text[k] != 32) {
@@ -1547,6 +1563,7 @@ BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
                 u16 *keys = GetKindText(gMessageTextMgr, 17, 0xd50051) + (x + y * 18);
                 letter = *keys;
                 mKeyCursor->Place(8, x * 13 + 14, 157 - (y + 1) * 15, 0x400, 15);
+                // Keys that hold either of two special characters type nothing.
                 if (letter != 0x144 && letter != 0x145) {
                     text[mPos] = *keys;
                     if (mPos < mMaxLength - 1) {
@@ -1639,6 +1656,7 @@ void ModeCommuVBlank() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
+// Loads the wireless overlay and sets up video memory, both screens and sounds for the link screen.
 ModeCommuInit::ModeCommuInit() {
     EffectMgr *effects;
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
@@ -1700,6 +1718,7 @@ static inline u32 GetCommuBeaconWorkSize(s32 count) {
     return GetBeaconDownloadWorkSize() * count;
 }
 
+// Seeds the random numbers, sets up the cameras and decides between reading a cartridge and wireless.
 ModeCommu::ModeCommu()
     : mMessageWindow(0), mMainBg1File(0), mMainBg2File(0), mMainBg3File(0), mSubBg0File(0), mSubBg1File(0),
       mSubBg2File(0), mSubBg3File(0), mMainBg1(0), mMainBg2(0), mMainBg3(0), mSubBg0(0), mSubBg1(0), mSubBg2(0),
@@ -1758,6 +1777,7 @@ ModeCommu::ModeCommu()
     mSaveRunning = 0;
     mHasAnyDelivery = 0;
     mPasswordUnlocked = IsPasswordUnlocked(gGameData);
+    // The seed mixes the clock with the address of the console.
     seed = OS_GetTickLo();
     OS_GetMacAddress(macAddress);
     seed *= macAddress[3] * (macAddress[2] * (macAddress[0] * macAddress[1]));
@@ -1834,6 +1854,7 @@ ModeCommu::ModeCommu()
         mSendBuffer = new PeerPlayerInfo;
         mBeaconWork = AllocBlock(GetCommuBeaconWorkSize(1));
         mDataBuffer = (u8 *) AllocBlock(0xf000);
+        // Which eggs can come up depends on the days passed since a stored date.
         if (IsStampDated(gGameData) != 0) {
             mDayCount = CountDaysSinceStoredDate();
             if (mDayCount < 22) {
@@ -1883,6 +1904,7 @@ ModeCommu::ModeCommu()
     gModeCommu = this;
 }
 
+// Frees what the connection screen loaded, turns sleep and reset on again, unloads an overlay.
 ModeCommu::~ModeCommu() {
     CursorObjBase *backButton;
     Obj *obj;
@@ -2015,6 +2037,7 @@ ModeCommu::~ModeCommu() {
     FS_UnloadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
 }
 
+// Runs the connection screen each frame: animations, wireless, music, then the current state.
 FactoryBase *ModeCommu::UpdateMode() {
     FactoryBase *nextFactory = 0;
     u16 touchY;
@@ -2036,6 +2059,7 @@ FactoryBase *ModeCommu::UpdateMode() {
             mAntennaIcon->SetVisible(0);
         }
     }
+    // Fade the old music out before starting the requested one.
     if (mNextSeqId != 0xffff0000) {
         if (mSeqId != 0xffff0000) {
             StopCurrentSoundSeq(mSeqFadeFrameCount);
@@ -2314,6 +2338,7 @@ void ModeCommu::QueueSubBgPalettes(s32 row) {
                        (*GetBgPaletteBlock(&mSubBg1))->mStart + 0x40, 0x20);
 }
 
+// Loads the buttons and icons of the link screen, most of them parked until needed.
 void ModeCommu::InitIcons() {
     DataFile data;
     CompressibleFile file;
@@ -3207,10 +3232,12 @@ void ModeCommu::UpdateSubBlend() {
     }
 }
 
+// Runs the connection top menu: shows the buttons, acts on the choice, handles the unlock.
 FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
     s32 i;
     switch (mStep) {
         case 0:
+            // Once faded in, set up the buttons; they differ when there is a day count.
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
                     gModeMgr->mSleepEnabled = 0;
@@ -3249,6 +3276,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 }
             }
             break;
+        // Wait until the buttons stop moving.
         case 1:
             for (i = 0; i < 3; i++) {
                 CursorObjBase *button = mMenuButtons[i];
@@ -3268,6 +3296,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 mTimer -= 1;
             }
             if (mPasswordUnlocked == 0) {
+                // A held special key combination unlocks password entry, once and only while the stamp is unused.
                 if (IsStampUndated(gGameData)) {
                     if (IsStampStateSet(gGameData) == 0) {
                         if ((GetHeldKeys(&gInputMgr->mInput) & 0x520) == 0x520) {
@@ -3285,6 +3314,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             }
             mEntryIndex = GetTouchedMenuButton(touchX, touchY);
             if (mEntryIndex != -1) {
+                // Delivery cannot be opened with nothing to deliver: say so, but not on every touch.
                 if (mEntryIndex == 0 && mHasAnyDelivery == 0) {
                     if (mTimer == 0) {
                         PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50047));
@@ -3328,6 +3358,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 mStep = 9;
             }
             break;
+        // Once the buttons are gone, open the chosen screen.
         case 9: {
             s32 parked = 1;
             for (i = 0; i < 3; i++) {
@@ -3383,6 +3414,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 mStep = 12;
             }
             break;
+        // Write the unlock to the save before going on.
         case 12:
             gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
             mMessageWindow = SetupMessageWindow(7);
@@ -3473,6 +3505,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Runs the list of unlocked delivery missions: shows a picked one and starts it if confirmed.
 FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
     s32 rowsStill = 1;
     if (mHaishinIcon != 0) {
@@ -3506,6 +3539,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                 }
             }
             SetupList(mListCount, mListNames);
+            // Mark the missions that are new.
             for (i = 0; i < 5; i++) {
                 if (IsDeliveryMissionNew(gGameData, mDeliveryIndices[i] + DELIVERY_MISSION_FIRST_ID)) {
                     SetObjParked(mNewMarks[i], parked);
@@ -3553,6 +3587,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             }
             UpdateList(touchX, touchY, mListNames);
             if (mEntryIndex != -1) {
+                // A pick opens the mission only if the player's record allows it; otherwise it shows a notice.
                 if (GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
                     MenuTitleIcon *icon;
                     s32 buttonIndex = (mScroll + mEntryIndex) % 5;
@@ -3599,6 +3634,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                 }
             }
             break;
+        // Going back: slide the rows out, then free everything the list made.
         case 10:
             if (mBackButton->mPressTimer == 0) {
                 s32 i;
@@ -3658,6 +3694,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Waits for a delivery being broadcast until it is found, it fails or the player backs out.
 FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
@@ -3746,6 +3783,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Runs the screen showing a found delivery's text and asks whether to download it.
 FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
     BeaconInfoChunk *info = GetBeaconInfoChunk();
     switch (mStep) {
@@ -3785,6 +3823,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
         case 5:
             if (mConfirmButton->mPressTimer == 0) {
                 SetCursorObjParked(mConfirmButton, 1);
+                // A delivery already unlocked is asked about once more first.
                 if (IsDeliveryMissionUnlocked(gGameData, ParseDeliveryIndex(info->mDeliveryNumberText) +
                                                              DELIVERY_MISSION_FIRST_ID)) {
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
@@ -3853,12 +3892,14 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Runs the download: fills the gauge as parts arrive, then checks the data or shows an error.
 FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
     if (mDownloadTimer != 0) {
         mDownloadTimer -= 1;
     }
     switch (mStep) {
         case 0:
+            // The download gives up after two minutes.
             mDownloadTimer = 0x1c20;
             mStep = 4;
             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50009));
@@ -3880,6 +3921,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             } else {
+                // The gauge climbs one step at a time towards the share of parts received.
                 s32 level = GetReceivedChunkCount() * 7 / GetDownloadChunkCount();
                 if (mTimer != 0) {
                     mTimer -= 1;
@@ -3946,6 +3988,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Reads a delivery from an inserted cartridge, checks it and asks before taking it.
 FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0: {
@@ -4024,6 +4067,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
         case 5:
             if (mConfirmButton->mPressTimer == 0) {
                 SetCursorObjParked(mConfirmButton, 1);
+                // A delivery already unlocked is asked about once more first.
                 if (mHasCartridgeDelivery != 0) {
                     PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50013));
                     ShowTextWindow(1, 24, 49, 232, 134);
@@ -4090,6 +4134,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// After a good cartridge read, fills the gauge and goes on to save the delivery; a bad read is an error.
 FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
@@ -4163,6 +4208,7 @@ static inline void SetWindow0Planes(s32 planes, BOOL useEffect) {
     reg_G2_WININ = value;
 }
 
+// Saves a downloaded delivery: each mission file, then the common data, then shows the result.
 FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
@@ -4195,6 +4241,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
             }
             break;
         case 13: {
+            // One file per pass, waiting for the card between writes.
             s32 saveResult;
             if (mSaveRunning != 0) {
                 saveResult = AdvanceSaveRequests(gSaveFileMgr);
@@ -4269,6 +4316,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Warns of a weak link and waits for it to improve, giving up after two minutes.
 FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
@@ -4314,6 +4362,7 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Shows the error that occurred and returns to the title when the player goes on.
 FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
@@ -4390,6 +4439,7 @@ FactoryBase *ModeCommu::UpdateSaveErrorState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Shows the eggs of the kind chosen for today until the player backs out or goes on to find a friend.
 FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
     PlaceDayCountObj();
     switch (mStep) {
@@ -4473,6 +4523,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Waits, as the hosting side, for another player to connect and be ready.
 FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
     PlaceStartButton();
     PlaceAntennaIcon();
@@ -4484,6 +4535,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
             mSubScrollState = SCROLL_STATE_IN;
             QueueSubBgPalettes(1);
             PrintTitleAndBody(9, 0);
+            // Coming back from the confirm screen, wait for the old link to close first.
             if (mPrevState == COMMU_STATE_PEER_CONFIRM) {
                 PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50030));
                 mStep = 1;
@@ -4572,6 +4624,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                             StartReadyReceive();
                             PrintStatusText(GetKindText(gMessageTextMgr, 17, 0x00d50032));
                             PrintTitleAndBody(11, 0);
+                            // A peer connected: give it a couple of minutes to say it is ready.
                             mFgmHandle.Play(0x86);
                             mTimer = 0x1c20;
                             mPeerStep = 4;
@@ -4612,6 +4665,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                             if (mTimer != 0) {
                                 mTimer -= 1;
                             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                                // With one ready peer that peer is taken; with several, the player picks from a list.
                                 s32 readyPeerCount;
                                 mFgmHandle.Play(29);
                                 readyPeerCount = CountReadyPeers();
@@ -4637,6 +4691,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                             }
                         }
                         break;
+                    // Failed: the message stays a moment before a press leaves.
                     case 6:
                     case 7:
                         if (mTimer != 0) {
@@ -4686,6 +4741,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Runs the list of ready peers, from which the player picks one.
 FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
     s32 rowsStill = 1;
     s32 i;
@@ -4712,6 +4768,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                 if (mPeerIds == 0) {
                     mPeerIds = (u32 *) AllocBlock(mListCount * 4);
                 }
+                // Show each peer by its ID written as text.
                 for (i = 0; i < mListCount; i++) {
                     mPeerIds[i] = GetReadyPeerId(i);
                     idText = BuildPeerIdText(mPeerIds[i]);
@@ -4727,6 +4784,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                 mTimer = 30;
                 mStep = 1;
             } else {
+                // Every peer has gone, so end the link and say so.
                 if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
@@ -4762,6 +4820,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             StartTransferReceive(mReceiveBuffer);
             mStep = 8;
             break;
+        // After the press animation, slide the rows away.
         case 8:
             if (mListButtons[(mScroll + mEntryIndex) % 5]->mPressTimer == 0) {
                 visibleCount = 4;
@@ -4898,6 +4957,7 @@ static inline void SetPeerConfirmOutsidePlanes(s32 planes, BOOL useEffect) {
     reg_G2_WINOUT = value;
 }
 
+// Runs the screen that confirms the chosen peer before anything is sent.
 FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
     s32 windowTop;
     PlaceConfirmButton(0x80, 0x6e);
@@ -4929,6 +4989,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             if (mTimer == 30) {
                 PrintPeerInfoText(0);
             }
+            // The text window follows the screen as it scrolls.
             windowTop = 0x50 - mMainScrollY;
             if (windowTop < 0) {
                 windowTop = 0;
@@ -4939,6 +5000,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 mStep = 4;
             }
             break;
+        // The peer can leave while the player is deciding.
         case 4:
             if (HasReadyPeer() == 0) {
                 mMainScrollState = SCROLL_STATE_OUT;
@@ -4957,6 +5019,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             break;
         case 5:
             if (mConfirmButton->mPressTimer == 0) {
+                // Ask yes or no over a dimmed screen.
                 mStep = 8;
                 PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd5003e));
                 reg_G2_WIN0H = 0x18e8;
@@ -5095,6 +5158,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Sends the player's name and ID to the peer, and saves the stamp once it is marked as sent.
 FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
     vu16 zero;
     s32 i;
@@ -5107,6 +5171,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
     PlaceAntennaIcon();
     switch (mStep) {
         case 0:
+            // Set up both screens and dim everything outside the text window.
             mEggs.SetAllStates(1);
             LoadMainBg1("mainmenu/menu_rnet5.dat", 0x80, 0);
             mMainScrollState = SCROLL_STATE_IN;
@@ -5128,6 +5193,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
         case 1:
             if (mMainScrollState == 0) {
                 if (--mTimer == 0) {
+                    // Build the packet: the name, and the random player ID written as decimal digits.
                     mStateFgmHandle.Play(0x85);
                     zero = 0;
                     MIi_CpuClear16(zero, mSendBuffer, 4);
@@ -5155,6 +5221,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 SetStampSent(gGameData);
                 mStep = 12;
             } else {
+                // Give up after a minute or when the other side is gone.
                 if (--mTimer == 0 || !HasReadyPeer()) {
                     if (mWirelessRunning != 0) {
                         RequestWirelessEnd();
@@ -5166,6 +5233,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 }
             }
             break;
+        // The first send finished and the stamp is marked as sent: start the save.
         case 12:
             mSaveCopy = (GameData *) ::operator new(0x260c);
             BuildCommonData(gGameData, mSaveCopy);
@@ -5187,6 +5255,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
+                    // Once saved, a second send confirms it; the end of the save is written after that.
                     StartTransferSend(mSendBuffer, 4, 2);
                     mStep = 15;
                     mTimer = 0xe10;
@@ -5224,6 +5293,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         break;
                 }
             } else {
+                // No confirmation in time: load the common data back from the save.
                 if (--mTimer == 0) {
                     mStateFgmHandle.Stop(0);
                     if (mWirelessRunning != 0) {
@@ -5278,6 +5348,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             break;
         case 10:
             if (mMainScrollState == 0) {
+                // Done: show the closing text before a press is accepted.
                 if (mTimer != 0) {
                     if (mTimer == 30) {
                         PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd50043));
@@ -5324,6 +5395,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Runs password entry: type on the keys, check the text, then accept it or ask again.
 FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
     BOOL done = FALSE;
     vu16 z;
@@ -5372,6 +5444,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
                 mFgmHandle.Play(0x20);
             } else {
                 if (done != 0) {
+                    // The text is checked against a stored digest, not the password itself.
                     mPasswordKeys->mEnabled = 0;
                     if (DoesTextMatchDigest(mPassword, 12)) {
                         PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50050));
@@ -5433,6 +5506,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Plays the scene for an accepted password, filling the gauge before the save.
 FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
     if (mPasswordKeys != 0) {
         mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
@@ -5482,6 +5556,7 @@ FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
     return 0;
 }
 
+// Records what the password earned and writes the save file.
 FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
     s32 saveResult;
     if (mPasswordKeys != 0) {
@@ -5697,6 +5772,7 @@ void ModeCommu::SetupList(u32 count, u16 **names) {
     mListMoving = 0;
 }
 
+// Scrolls a list of five buttons after the scroll bar, or notes which button is touched.
 void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
     s32 pos = 1;
     s32 i;
@@ -5721,6 +5797,7 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
     }
     pos = (u8) mScrollBar.mScroll;
     oldScroll = mScroll;
+    // A jump of several rows redraws all five buttons; a single step reuses the one that leaves.
     if (pos != oldScroll) {
         edgeRow = (oldScroll + 4) % 5;
         if (oldScroll < (u32) pos) {

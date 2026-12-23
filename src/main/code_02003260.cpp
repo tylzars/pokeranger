@@ -117,6 +117,7 @@ ClearedCharacterHandle::ClearedCharacterHandle() {
     mCharacter = 0;
 }
 
+// Destroys a ControlClear in place and marks its slot unused.
 void DeleteControlClear(Unk02003260B *control) {
     *(const void **) control = gControlClearVtable;
     *(const void **) control = gControlVtable;
@@ -404,6 +405,7 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
     return -1;
 }
 
+// Returns the handle index of a match, from the handles or else the characters, adding one if needed; or -1.
 s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
     CharacterHandle *handle;
     u32 i;
@@ -411,6 +413,7 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
     u32 j;
     Player *characters;
 
+    // High ids name one spawned character; low ids are a character id, which several can share.
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
         handle = mgr->mCharacterHandles;
@@ -448,6 +451,7 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
     return -1;
 }
 
+// Returns the handle index of a match, from the handles or else the characters, adding one if needed; or -1.
 s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
     CharacterHandle *handle;
     u32 i;
@@ -455,6 +459,7 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
     u32 j;
     Player *characters;
 
+    // High ids name one spawned character; low ids are a character id, which several can share.
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
         handle = mgr->mCharacterHandles;
@@ -492,9 +497,11 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
     return -1;
 }
 
+// Returns the handle index of the first matching Yakumono closer to the point than the radius, or -1.
 s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius) {
     if (characterId >= 0x4000) {
         u32 spawnId = (u16) characterId;
+        // The radius is given in eighths of a map unit.
         s32 limit = radius << 9;
         CharacterHandle *handle = mgr->mCharacterHandles;
         u32 i;

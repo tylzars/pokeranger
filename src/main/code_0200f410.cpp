@@ -284,11 +284,13 @@ void Player::SetupProbeRadius() {
     mRadius = AdjustProbeRadius(*this, radius);
 }
 
+// Loads turn, speed and body size values for the kind of ride, or for being on foot.
 void Player::SetupMoveParams() {
     s32 rideKind = mRideKind;
     s32 radius;
     mCollisionMask.mCollision = 6;
     if (rideKind == 1) {
+        // The table values are in degrees, pixels and seconds; these become per-frame values.
         mBaseTurnPerFrame = (mPlayerParams->mDodoTurnDegrees * 0x6488 / 0x168) / 0x3c;
         mSpeedEaseLimit = (mPlayerParams->mDodoSpeedEaseLimit << 9) / 0x3c;
         mWalkAccel = (mPlayerParams->mDodoWalkAccel << 9) / 0xe10;
@@ -358,6 +360,7 @@ void Player::SetupMoveParams() {
         SetupBodyRadius();
     }
     mTurnPerFrame = mBaseTurnPerFrame;
+    // A mission character in the party walks at its own speed and runs at twice that.
     if (mKind == 2 && GetMemberIndex() != 0xff && mPlayerIdOrData != NULL) {
         mWalkSpeedMax = (mPlayerIdOrData->mWalkSpeedMax << 9) / 0x3c;
         mRunSpeedMax = mWalkSpeedMax << 1;
@@ -392,6 +395,7 @@ static inline s32 UsesRide4(Map *map) {
     return usesRide4;
 }
 
+// Sets up a player or NPC character from its record: conditions, sprites, touch area and position.
 Player::Player(PlayerMemberRecord *spawn, Map *map)
     : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mShadow(0), mStateFgmId(0),
       mTerrainEnabled(1), mHitAreaEnabled(0), mCollisionBits(0), mUpdateFrames(0), mFallDisabled(0),
@@ -500,6 +504,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
                     self->mPaletteRow = self->mPlayerIdOrData->mPaletteRow;
                 }
                 self->mSpawnId = spawn->mIds.mSpawnId;
+                // A member that is one of the mission's NPCs also gets that NPC's script.
                 if (spawn->mIds.mSpawnId >= 0x1000) {
                     s32 npcIndex = spawn->mIds.mSpawnId - 0x1000;
                     s32 scriptId = 0;
@@ -547,6 +552,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             self->mFacingMode = 2;
         }
         const char *path = self->mCharacterData->mPath;
+        // On all but a few maps the hero and heroine load the sprites without a ride.
         if (map != NULL && map->mMapId != 45 && map->mMapId != 100 && map->mMapId != 127 && map->mMapId != 0x102 &&
             map->mMapId != 0x103 && map->mMapId != 0x109 && map->mMapId != 37 && map->mMapId != 203) {
             if (characterIndex == 0) {
@@ -749,6 +755,7 @@ void Player::SetPosition(Vec3 *position) {
     }
 }
 
+// Switches the player and any ride to the pictures of a motion; TRUE when the player's was set.
 BOOL Player::ApplyMotion(s32 motion) {
     s32 applied;
     s32 descIndex;
@@ -759,6 +766,7 @@ BOOL Player::ApplyMotion(s32 motion) {
     if (mRideKind != 0) {
         descIndex = gPlayerMotions[motion].mRidingDescIndex;
     }
+    // These three have their own version for each ride.
     if (descIndex == 14) {
         switch (mRideKind) {
             case 1:
@@ -806,6 +814,7 @@ BOOL Player::ApplyMotion(s32 motion) {
         }
     }
     objDesc = mObjDescs[descIndex];
+    // A missing picture falls back to another motion.
     if (objDesc == 0 && descIndex != gPlayerMotions[motion].mFallbackMotion) {
         applied = ApplyMotion(gPlayerMotions[motion].mFallbackMotion);
     } else {
@@ -827,6 +836,7 @@ BOOL Player::ApplyMotion(s32 motion) {
             }
             applied = 1;
         }
+        // The Pokemon being ridden changes with the player.
         if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
             rideDescIndex = gPlayerMotions[motion].mRidePokemonDescIndex;
             if (mRideAnimator.mDirectionMode != gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode) {
@@ -923,6 +933,7 @@ void Player::SetupRiseOffset() {
     mRiseOffset = GetPosition()->z - probe.z;
 }
 
+// Finds a spot past the blocked cells along Z and puts the player in the air above it to fall there.
 BOOL Player::SetupFallPastCells() {
     Vec3 startPosition = *GetPosition();
     Vec3 unusedOffset;
@@ -966,6 +977,7 @@ BOOL Player::SetupFallPastCells() {
     mLandingPos.x = landingSpot.x;
     mLandingPos.y = landingSpot.y;
     mLandingPos.z = landingSpot.z;
+    // Height grows by the distance moved, so the player is drawn where it was.
     landingSpot.y = startPosition.y + (mLandingPos.z - startPosition.z);
     mPos.x = landingSpot.x;
     mPos.y = landingSpot.y;
@@ -980,6 +992,7 @@ BOOL Player::StartFallPastCells() {
     return isSetUp;
 }
 
+// Looks for a free landing spot and sets the jump's speed, gravity and length; FALSE when none.
 BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     mJumpKind = jumpKind;
     s32 stepX = (cellsX << 12) / 2;
@@ -999,6 +1012,7 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     target.z += (cellsZ * mPlayerParams->mJumpData[mJumpKind].mDistanceCells) << 12;
     spot.x = spot.y = spot.z = 0;
     s32 i;
+    // Each try also looks at two spots shifted along Z, then moves on by half a cell.
     for (i = 0; i < 24; i++) {
         CopyVec(&spot, &target);
         if (IsProbeAreaFree(*this, &spot) != 0) {
@@ -1079,6 +1093,7 @@ BOOL Player::SetupJumpTo(Vec3 *goal) {
     return TRUE;
 }
 
+// Moves a jump along its arc for a frame; TRUE once the player has landed.
 BOOL Player::UpdateJump() {
     if (mStateFrames < (mJumpFrameCount >> 12)) {
         s32 angle;
@@ -1111,6 +1126,7 @@ BOOL Player::UpdateJump() {
         CopyVec(&remaining, &goalCopy);
         positionCopy = flatPosition;
         SubtractFromVec(&remaining, positionCopy);
+        // The speed spreads the distance still left over the frames still left.
         speed = DivideFixed(VEC_Mag(&remaining), mJumpFrameCount - (mStateFrames << 12));
         angle = GetHeading();
         s32 sine;
@@ -1135,6 +1151,7 @@ BOOL Player::UpdateJump() {
     return TRUE;
 }
 
+// Finds where a fall off a ledge will end and sets up the drop.
 BOOL Player::SetupFall() {
     Vec3 position;
     Vec3 leftEdge;
@@ -1145,6 +1162,7 @@ BOOL Player::SetupFall() {
     position.x = current->x;
     position.y = current->y;
     position.z = current->z;
+    // Centre on the ledge by feeling for its two edges.
     leftEdge.x = position.x;
     leftEdge.y = position.y;
     leftEdge.z = position.z;
@@ -1172,6 +1190,7 @@ BOOL Player::SetupFall() {
     checkSpot.x = position.x;
     checkSpot.y = position.y;
     checkSpot.z = position.z;
+    // Where the same kind of ground goes on below, follow it to its end; otherwise land on the spot.
     s32 continuesDown = 1;
     for (i = 1; i < 3; i++) {
         checkSpot.z += 0x1000;
@@ -1222,6 +1241,7 @@ BOOL Player::SetupFall() {
         mLandingPos.y = topSpot.y;
         mLandingPos.z = topSpot.z;
     }
+    // The height to fall is the distance between the ledge and the landing point.
     position.y = mLandingPos.z - topSpot.z;
     mPos.x = position.x;
     mPos.y = position.y;
@@ -1284,11 +1304,13 @@ s32 Player::FaceDownAndEnableTurn() {
     return TRUE;
 }
 
+// Starts a jump from a jump cell when the player faces and pushes the way the cell leads.
 BOOL Player::TryStartJump() {
     s32 angleDiff;
     s32 cellFlags;
     if (mTerrainEnabled != 0 && mState != PLAYER_STATE_JUMP_START && mState != PLAYER_STATE_LANDING) {
         cellFlags = mCollisionBits;
+        // Each direction has two cell flags, one for each of the two kinds of jump.
         if (cellFlags & 0x100) {
             angleDiff = WrapPlayerHeading(0x3244 - GetHeading());
             if (angleDiff < 0) {
@@ -1447,6 +1469,7 @@ BOOL ModeMgr::IsDraggingOrHelping() {
     return mCurrentMode->IsDraggingOrHelping();
 }
 
+// Takes hold of a ladder the player is on; unless it appeared there, its movement picks up or down.
 BOOL Player::TryUseLadder() {
     if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LADDER && mState != PLAYER_STATE_LADDER_UP &&
         mState != PLAYER_STATE_LADDER_DOWN && mState != PLAYER_STATE_LADDER_WAIT &&
@@ -1472,6 +1495,7 @@ BOOL Player::TryUseLadder() {
             lastPositionCopy.z = lastPosition->z;
             SubtractFromVec(&movement, lastPositionCopy);
             movement.y = 0;
+            // On this kind of ladder cell the rest of the party is called back first.
             if (mKind == 1 && (mCollisionBits & 0x80)) {
                 if (movement.z > 0) {
                     gModeMgr->RequestRecall(mPartyIndex);
@@ -1569,6 +1593,7 @@ void Player::StartSlowTimer() {
     }
 }
 
+// Applies a hit area to the player: its conditions, then a knock back, a status hit or a short push.
 void Player::ApplyHitArea(HitArea *area) {
     s32 knockedBack;
     s32 statused;

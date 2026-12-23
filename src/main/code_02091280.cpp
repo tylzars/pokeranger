@@ -317,6 +317,7 @@ void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
     }
 }
 
+// Switches a yakumono to an action, setting its sprite set, heading or second sprite.
 void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     yakumono->mActionId = actionId;
     yakumono->mFacingMode = 0;

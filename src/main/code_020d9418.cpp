@@ -4,6 +4,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
+// Finds the catch block being handled and makes its exception current again, for a rethrow.
 CatchRecord *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
     Unk020da588E walk;
     s32 offset;
@@ -80,6 +81,7 @@ void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec
     RestoreSavedRegistersAndJump(state, info, info->mUnk_00 + spec->mCodeOffset);
 }
 
+// Walks the unwind actions until a catch clause takes the thrown type.
 u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset) {
     u8 *cursor;
     Unk020da588 catchBlock;
@@ -105,6 +107,7 @@ u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset) 
                     ReadPackedSigned(ReadPackedUnsigned(ReadPackedUnsigned(walk.mUnk_00.mUnk_08 + 1, &spec.mTypeCount),
                                                         &spec.mCodeOffset),
                                      &spec.mRecordOffset);
+                // A throw the specification does not allow goes to the unexpected handler instead.
                 if (IsTypeListed(state->mUnk_00, &spec) == 0) {
                     EnterUnexpectedBlock(state, info, &spec, walk.mUnk_00.mUnk_08);
                 }

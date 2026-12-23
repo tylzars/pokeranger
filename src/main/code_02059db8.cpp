@@ -18,6 +18,7 @@ static inline BOOL IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ
     }
     return FALSE;
 }
+// Updates one spawn point: spawns when its conditions hold and removes what should be gone.
 void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 ignoreScreen, u8 force) {
     CharacterSpawn *spawn;
     Pokemon *character;
@@ -49,6 +50,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
     thirdMet = FALSE;
     secondMet = FALSE;
     firstMet = FALSE;
+    // The four conditions are checked in order; all must hold.
     if (gMissionState != NULL) {
         if (CheckCondition(gMissionState, &spawn->mFirstCondition) != 0) {
             firstMet = TRUE;
@@ -77,6 +79,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             slot->mRespawnTimer--;
             return;
         }
+        // Unless told otherwise, nothing appears while its spot is on screen.
         if (ignoreScreen == 0 && force == 0) {
             if (IsMapPointNearScreen(map, slot->mCharacterSpawn->mX, slot->mCharacterSpawn->mZ) != 0) {
                 return;
@@ -87,6 +90,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             SpawnYakumono(slot, spawn->mYakumonoId, spawn->mX, spawn->mZ, map, slot->mSpawnId, manager);
             slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
         } else if (kind == SPAWN_KIND_POKEMON) {
+            // A Pokemon also waits until a player is near, unless forced.
             u16 offsetZ = slot->mCharacterSpawn->mZ;
             u16 offsetX = slot->mCharacterSpawn->mX;
             if (IsCharacterPointNearPlayer(map, offsetX, offsetZ) != 0 || force != 0) {
@@ -134,6 +138,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (slot->mCharacterSpawn->mSpawnCharacterId != 0) {
             object->mSpawnCharacterId = slot->mCharacterSpawn->mSpawnCharacterId;
         }
+        // A script from the mission data wins over the one in the spawn entry.
         scriptId = FindYakuScriptId(gMissionData, object);
         if (scriptId == 0) {
             scriptId = slot->mCharacterSpawn->mScriptId;
@@ -153,6 +158,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         SetCharacterHandle(&slot->mCharacter, NULL);
         slot->mRespawnTimer = 0;
     } else {
+        // Still there: once far off screen and from every player, remove it so it can spawn afresh.
         Vec3 *position = GetCharacterHandlePosition(&slot->mCharacter);
         if (IsVecNearScreen(map, position) != 0) {
             return;
@@ -161,6 +167,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (IsNearAnyPlayer(position) != 0) {
             return;
         }
+        // Some kinds are never removed this way.
         if (GetCharacterHandleKind(&slot->mCharacter) == 5) {
             return;
         }

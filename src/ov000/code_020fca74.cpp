@@ -539,6 +539,7 @@ void SetWaveTexCoord(s32 frame, s16 column, s16 row) {
     reg_G3_TEXCOORD = (u16) (texS << 8 >> 16) | (u16) (clampedT << 8 >> 16) << 16;
 }
 
+// Draws one frame of the sea title scene: waves, a shaft of light, the swimmers and rising bubbles.
 void Sea::DrawScenery(u32 frame) {
     u32 bubblePhase;
     s32 bubbleX;
@@ -592,6 +593,7 @@ void Sea::DrawScenery(u32 frame) {
     reg_G3_BEGIN_VTXS = 1;
     mLight.Draw(0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
+    // The fixed seed gives every swimmer and bubble the same numbers each frame, so each keeps its own path.
     RandomState random(13);
     swimAngle = frame * 16;
     cosine = TitleCos(swimAngle);
@@ -732,6 +734,7 @@ static inline s32 GetForestSway(s32 angle, s32 swingAngle, s32 divisor) {
     return MUL_FIXED12_ROUNDED(swing, amplitude);
 }
 
+// Draws a frame of the forest title scene: backdrop, flyer, trees, leaf, sunlight and Manky.
 void Forest::DrawScenery(u32 frame) {
     SetForestTexParam((TitleTexFormat) mPokemonC.mFormat, GetHighestBit(mPokemonC.mWidth - 1) - 2,
                       GetHighestBit(mPokemonC.mHeight - 1) - 2, mPokemonC.mTexOffset, 0x000f0000);
@@ -744,6 +747,7 @@ void Forest::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_POLYGON_ATTR = 0x001f00c0;
+    // The flyer moves round a loop and tilts as it goes.
     s32 scaledFrame = frame * 0x50;
     reg_G3_POLYGON_ATTR = 0x041f00c0;
     reg_G3_MTX_MODE = 2;
@@ -765,6 +769,7 @@ void Forest::DrawScenery(u32 frame) {
     DrawTitleBillboardPart(&mOnidrill2, 0, 0, 0x20, 0x20, TITLE_CENTER_X, TITLE_CENTER_Y, -4);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
+    // Most trees sway, each with its own phase and speed.
     sway = GetForestSway(frame * 0x190, frame * 0x7d0, 0x3c);
     SetTitleTexParamWrap((TitleTexFormat) mTreeA00.mFormat, GetHighestBit(mTreeA00.mWidth - 1) - 2,
                          GetHighestBit(mTreeA00.mHeight - 1) - 2, mTreeA00.mTexOffset, 0xf);
@@ -823,6 +828,7 @@ void Forest::DrawScenery(u32 frame) {
         reg_G3_TEXPLTT_BASE = mTreeD00.mPlttOffset >> (4 - (mTreeD00.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
+    // This tree picture is drawn in parts, and each part rocks about its own pivot.
     sway = GetForestSway(frame * 100, frame * 0x1f40, 50) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0xe74);
@@ -972,6 +978,7 @@ void Forest::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 
+    // A leaf drifts across and down with a wobble, wrapping round the screen.
     s32 leafTime = frame + 0x9c;
     u32 leafX, leafY;
     s32 amplitudeX = TitleCos(leafTime * 200) / 0x100 + 8;
@@ -989,12 +996,14 @@ void Forest::DrawScenery(u32 frame) {
     if (mSunLight.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mSunLight.mPlttOffset >> (4 - (mSunLight.mFormat == 2));
     }
+    // The sunlight's opacity pulses.
     reg_G3_POLYGON_ATTR = (((TitleCos(frame * 0x1f40) + FIXED12_UNIT) / 2 * 7) / FIXED12_UNIT + 24) << 16 | 0xc0;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_COLOR = COLOR15_WHITE;
     mSunLight.Draw(0x8c000, 0x6e000, -5);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x011f00c0;
+    // Three Manky hop in front, each at a different point of its hop.
     s32 hopX;
     s32 hopY;
     s32 hopFrame;

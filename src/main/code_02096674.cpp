@@ -46,6 +46,7 @@ void SetMessageDefaultColor(MessageScript *runner) {
     SetMsgWindowTextColors(runner->mWindow, 1, 2, 15);
 }
 
+// Runs a message each frame: opens its window, prints it with delays and key waits, then closes it.
 void UpdateMessageScript(MessageScript *runner) {
     BOOL isHeld;
     BOOL isPressed;
@@ -57,6 +58,7 @@ void UpdateMessageScript(MessageScript *runner) {
     } else {
         isHeld = IsTouchOrKeyHeld(&gInputMgr->mDirectInput);
     }
+    // Holding a key or the screen long enough skips the print delays.
     if (isHeld != 0) {
         if (runner->mKeyDownFrames < MSG_SKIP_KEY_DOWN_FRAMES) {
             runner->mKeyDownFrames++;

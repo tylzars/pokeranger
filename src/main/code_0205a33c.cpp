@@ -28,6 +28,7 @@ static inline BOOL IsGeneListSpawnNearPlayer(Map *map, MapObjectSpawn *spawn) {
     }
     return FALSE;
 }
+// Runs an object's spawn slot: spawns when the mission allows, removes it once far away.
 void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 force) {
     Character *object;
     Character *character;
@@ -38,6 +39,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         return;
     }
     progress = manager->mMissionProgress;
+    // A range that wraps round excludes only the middle part.
     if (spawn->mProgressBounds == (SPAWN_HAS_START | SPAWN_HAS_END) && spawn->mStartProgress >= spawn->mEndProgress) {
         if (spawn->mStartProgress > progress && spawn->mEndProgress <= progress) {
             return;
@@ -50,6 +52,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
             return;
         }
     }
+    // Nothing there: after the respawn delay, spawn by kind, out of sight unless forced.
     if (IsCharacterHandleValid(&slot->mCharacter) == 0) {
         if (slot->mRespawnTimer != 0) {
             slot->mRespawnTimer--;
@@ -84,6 +87,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                         height = option->mHeight;
                     }
                 }
+                // A forced spawn ignores the start mode and the raised mode.
                 if (force != 0 && useState18 == 0) {
                     SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, 0, 0);
                 } else if (raisedMode != 0) {
@@ -124,6 +128,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         slot->mSpawnCharacterId = object->mSpawnCharacterId;
         slot->mScriptId = value;
     } else {
+        // Still there: delete it once off screen and away from the players; some kinds always stay.
         if (spawn->mKind == 0 || spawn->mKind == 5) {
             return;
         }

@@ -77,6 +77,7 @@ static const StaffrollKomaTable gStaffrollKomaTable = {
      {81, 11},   {81, 11}},
     189860689};
 
+// Loads the textures and palettes of the staff roll's end picture and small animated picture.
 void *InitStaffrollEnd(void *end) {
     CompressibleFile endTexFile;
     CompressibleFile endPlttFile;
@@ -94,6 +95,7 @@ void *InitStaffrollEnd(void *end) {
     InitAndOpenFile(&endPlttFile, "/staffroll/staffroll_end_p");
     palette = (u16 *) AllocBlock(((GetFileDataSize(&endPlttFile) >> 1) + 1) << 1);
     ReadFileData(&endPlttFile, palette, 0);
+    // The palette colors are baked into the texels, four bits each of green and red.
     for (i = 0; i < GetFileDataSize(&endTexFile); i++) {
         pixel = pixels + i;
         value = pixels[i];
@@ -291,6 +293,7 @@ u32 ComputeByteTableCapacity(ByteTable *vector, u32 extraSize) {
     return 0xffffffff;
 }
 
+// Appends zero bytes by building a larger buffer and swapping it with the vector's own.
 void ReallocateAndAppendBytes(ByteTable *vector, u32 count) {
     ByteTableTag tags[5];
     ByteTableGrowBuffer buffer;
@@ -509,6 +512,7 @@ void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed,
     }
 }
 
+// Loads the tiles, palette and screen map of one staff roll background.
 StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     ByteTableTag tags[9];
     char path[67];
@@ -651,6 +655,7 @@ static inline void PrintStaffrollChar(TextPrinter *printer, u32 character) {
     PrintChar(printer, (u16) character);
 }
 
+// Builds the staff roll screen: character sprites, frame picture, names and their layout.
 ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     ByteTableTag fillValues[3];
     u32 *data;
@@ -700,6 +705,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     CompressibleFile nameFile;
     FontHolder *defaultFont = LoadStaffrollFont();
     SetTextFont(&printer, defaultFont->mFont);
+    // Each character is drawn once, then copies shifted to its neighbours are added as an outline.
     for (i = 0; i < 0x131; i++) {
         SetTextBuffer(&printer, 1, 2, data + i * 32);
         ClearTextBuffer(&printer);
@@ -739,6 +745,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     u16 palette[4] = {0, 0x7fff, 0x318c, 0x7fff};
     QueueCallThreeArgs(gCallQueue, 55, (s32) palette, 0, 8);
     QueueCallThreeArgs(gCallQueue, 104, (s32) palette, 0, 8);
+    // Fill the sprite rotation matrices for both screens, each one a step further round.
     for (i = 0; i < 128; i += 4) {
         s32 angleIndex = (s32) (i << 9) >> 4;
         sine = gSinCosTable[angleIndex * 2];
@@ -786,8 +793,10 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     length = GetFileDataSize(&nameFile);
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, nameData, length);
+    // Two tables: the job titles and the names under each.
     postTable = (u16 **) FindDataFileEntry(&dataFile, "table_post");
     nameTable = (u16 **) FindDataFileEntry(&dataFile, "table_name");
+    // Count the visible characters first, so their objects can be made in one go.
     glyphCount = 0;
     i = 0;
     while (postTable[i] != 0 && *postTable[i] != 0) {
@@ -818,6 +827,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
         x = (256 - lineWidth) / 2;
         for (j = 0; postTable[i][j] != 0; j++) {
             charCode = postTable[i][j];
+            // An underscore is a space that does not split text; the last title's letters are flagged.
             if (charCode != 32 && charCode != 95) {
                 u8 isPinned = 1;
                 if ((postTable + i)[1] != 0 && *(postTable + i)[1] != 0) {
@@ -840,6 +850,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
             for (j = 0; text[j] != 10 && text[j] != 32 && text[j] != 0; j++) {
                 partWidth += GetGlyphWidth(&printer, text[j]) + 1;
             }
+            // A space in a name splits it into two columns meeting at the middle.
             if (text[j] == 32) {
                 partX = 123 - partWidth;
                 for (j = 0; text[j] != 32; j++) {
@@ -881,6 +892,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     if (IsFileOpen(&nameFile) != 0) {
         FS_CloseFile(&nameFile);
     }
+    // Set the list of backgrounds to its fixed size and fill it.
     fillValues[1] = *(ByteTableTag *) __clear(&fillValues[0], 1);
     length = mBacks.mCount;
     if (length < STAFFROLL_BACK_COUNT) {
@@ -944,6 +956,7 @@ ModeStaffroll::~ModeStaffroll() {
     gModeStaffroll = 0;
 }
 
+// Runs the staff roll: music, scroll, the letters' answer to input, then the fade out.
 FactoryBase *ModeStaffroll::UpdateMode() {
     Unk02001af4 *input;
     s32 scrollY;
@@ -965,6 +978,7 @@ FactoryBase *ModeStaffroll::UpdateMode() {
         input = &gInputMgr->mInput;
         scrollY = MUL_FIXED12_ROUNDED(mTextHeight + 0x180,
                                       DivideFixed((mStaffrollFrames - STAFFROLL_SCROLL_FRAME) << 12, 0x01770000));
+        // Finds the highest level that the recent microphone input reaches.
         for (loudness = 100; loudness > 0; loudness--) {
             if (IsMicrophoneLoud(gMicrophoneHistory, loudness) != 0) {
                 break;
@@ -973,6 +987,7 @@ FactoryBase *ModeStaffroll::UpdateMode() {
         micStrength = (loudness << 12) / 100;
         isPressed = GetPressedKeys(input) != 0;
         isHeld = GetHeldKeys(input) != 0;
+        // Near the end, a new press no longer pushes harder and the microphone is ignored.
         if (mStaffrollFrames > 0x17e8) {
             isPressed = 0;
             micStrength = 0;
@@ -990,6 +1005,7 @@ FactoryBase *ModeStaffroll::UpdateMode() {
     return mStaffrollFrames >= STAFFROLL_EXIT_FRAME ? gFactoryModeSaveComplete : 0;
 }
 
+// Draws the background pictures behind the scrolling staff roll, then the end picture.
 void ModeStaffroll::DrawMode() {
     u32 backFrames;
     u32 alpha;
@@ -1018,6 +1034,7 @@ void ModeStaffroll::DrawMode() {
         reg_G3_TEXCOORD = 0x0c000000;
         reg_G3_VTX_XY = 0xf000f000;
         reg_G3_END_VTXS = 0;
+        // A black quad over the picture fades it in and out at the ends of its turn.
         alpha = (mStaffrollFrames - STAFFROLL_BACK_FRAME) % STAFFROLL_BACK_FRAME_COUNT;
         alpha = alpha > 0x1bd ? ((alpha - 0x1bd) * 31) / 30 : (alpha >= 30 ? 0 : 31 - (alpha * 31) / 30);
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
@@ -1077,6 +1094,7 @@ void OamEntry::SetOamEntry(s16 x, s16 y, u32 attr2Bits, u32 attr0Bits, u32 flag2
     mTileAndPalette = tile | (attr2Bits << 10) | (palette << 12);
 }
 
+// Builds the sprites of the visible letters for both screens and loads them.
 void ModeStaffrollVBlank() {
     u32 frames;
     u32 i;
@@ -1102,6 +1120,7 @@ void ModeStaffrollVBlank() {
                                       0, (glyph->mAngle >> 7) & 31);
             }
         } else {
+            // A pinned letter stops at a fixed height near the top instead of scrolling off.
             y = glyph->mY + (glyph->mOffsetY >> 12);
             if (384 - scrollY + y <= 192 && topCount < 128) {
                 if (y + 384 - scrollY > 66) {
@@ -1135,6 +1154,7 @@ void ModeStaffrollVBlank() {
     for (; topCount < 128; topCount++) {
         gModeStaffroll->mTopOam[topCount].mAttrs = (gModeStaffroll->mTopOam[topCount].mAttrs & 0xc1fffcff) | 0x200;
     }
+    // From the end picture on the engines swap screens, so each sprite list goes to the other engine.
     if (frames == STAFFROLL_END_FRAME) {
         reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     }

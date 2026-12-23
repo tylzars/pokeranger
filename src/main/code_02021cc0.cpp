@@ -134,6 +134,7 @@ inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     SetBillboardPosition(*this, position);
 }
 
+// Sets up an empty line: a flat camera over the screen, the pictures of every line type and cleared buffers.
 CaptureLine::CaptureLine()
     : mLineDat(0), mHeadIndex(-1), mPrevHeadIndex(-1), mLength(0), mLengthUnit(0xb000), mLengthLimit(100),
       mLoopIndex(0), mLoopCount(5), mTouchDown(0), mTouchPressed(0), mTouchReleased(0), mLineDropped(0), mPrevTouchX(0),
@@ -309,10 +310,12 @@ inline void LineFlash::SetFlashPaletteRow(s32 flashIndex) {
     mPaletteRow = LookupFlashPaletteNumber(flashIndex);
 }
 
+// Changes the type of the line: starts its timer, swaps the anchor and flash pictures and tells the menu.
 void SetLineType(CaptureLine *line, s32 type, s32 duration, s32 unread) {
     line->mType = type;
     line->mTypeDuration = duration;
     line->mUnk_e204 = unread;
+    // Most types last the given number of seconds; three take the number as it is.
     switch (type) {
         case 0:
             line->mTypeTimer = 0;
@@ -554,6 +557,7 @@ s32 GetLineLengthLimit(CaptureLine *line) {
 
 #pragma thumb off
 
+// Moves and ages the particles of the line each frame; a spent particle has its slot freed.
 void UpdateLineParticles(LineParticle *particles, s32 count) {
     s32 i;
     LineParticle *particle;
@@ -600,6 +604,7 @@ void UpdateLineParticles(LineParticle *particles, s32 count) {
             case 8:
                 particle = &particles[i];
                 particle->mTimer--;
+                // When their time runs out these turn back at half speed and shrink away.
                 if (particle->mTimer < 1) {
                     particles[i].mKind = 9;
                     particle->mVelocityX = -particle->mVelocityX >> 1;
@@ -646,6 +651,7 @@ void UpdateLineParticles(LineParticle *particles, s32 count) {
     }
 }
 
+// Draws each live particle of a capture line as a small shape that depends on its kind.
 void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
     s32 i;
     s32 posX;
@@ -662,6 +668,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
     s32 size;
     s32 color;
     s32 kind;
+    // Three corners a third of a turn apart, turning with the frame count.
     angleIndex = (frame << 13 & 0xffff) >> 4 << 1;
     secondAngleIndex = ((frame << 13) + 0x5555 & 0xffff) >> 4 << 1;
     thirdAngleIndex = ((frame << 13) + 0xaaaa & 0xffff) >> 4 << 1;
@@ -742,6 +749,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
     }
 }
 
+// Puts a particle into the next free slot with the size and colour of its kind; -1 when all are taken.
 s32 SpawnLineParticle(CaptureLine *line, s32 kind, s16 posX, s16 posY, s16 velocityX, s16 velocityY, u8 timer) {
     s32 i;
     for (i = line->mParticleSearchStartIndex; i < 128; i++) {
@@ -881,6 +889,7 @@ void Map::ApplyLineBreakPenalty() {}
 
 #pragma thumb off
 
+// Runs when something hits the line: charges the damage, lets the looped Pokemon react and empties the line.
 void BreakCaptureLine(CaptureLine *line) {
     s32 i;
     s32 j;
@@ -967,6 +976,7 @@ void SpawnLineHitParticles(CaptureLine *line) {
     }
 }
 
+// Scatters particles along a line as it breaks, thrown to its two sides in turn.
 void SpawnBrokenLineParticles(CaptureLine *line) {
     s32 walked = 0;
     s32 side = 0;
@@ -1024,6 +1034,7 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
                     walked -= 0x4000;
                     s32 hitDeltaX = line->mHitScreenPos.x - ((x >> 17) + 128);
                     s32 hitDeltaY = line->mHitScreenPos.z - ((y >> 17) + 96);
+                    // Particles far from the hit start later, so the break runs along the line.
                     u8 delay = (u16) (FX_Sqrt((hitDeltaX * hitDeltaX + hitDeltaY * hitDeltaY) << 12) >> 12) >> 3;
                     if (side != 0) {
                         if (SpawnLineParticle(line, kind, x + offsetX >> 12, y + offsetY >> 12, velocityX, velocityY,
@@ -1133,6 +1144,7 @@ void BounceMizuEffect(HitArea *area, HitArea *other) {
     }
 }
 
+// The effect of the water line appears at the pen, grows while the pen is held and bursts when it is let go.
 void UpdateMizuLine(CaptureLine *line) {
     s32 x = line->mTouchX;
     s32 y = line->mTouchY;
@@ -2173,6 +2185,7 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
     }
 }
 
+// Drops the oldest points once the line is longer than allowed or its point buffer is nearly full.
 void TrimLineToLimit(CaptureLine *line) {
     s32 length;
     s32 limit;
@@ -2194,6 +2207,7 @@ void TrimLineToLimit(CaptureLine *line) {
         }
         s32 firstLength = line->mPoints[0].mLength;
         line->mLength -= firstLength;
+        // The scroll takes up what was dropped, so the texture of the line stays where it was.
         line->mTextureScroll += firstLength;
         FX_DivS32(line->mLength, line->mLengthUnit);
         for (i = 1; i <= line->mHeadIndex; i++) {
@@ -2334,6 +2348,7 @@ void FinishLineCaptures(CaptureLine *line) {
     }
 }
 
+// The per-frame update of the line: pen input, points and loops, captures, hits, then each type's own effect.
 void UpdateCaptureLine(CaptureLine *line) {
     BOOL hitCharacter;
     BOOL hitArea;
@@ -2378,6 +2393,7 @@ void UpdateCaptureLine(CaptureLine *line) {
     UpdateDenkiLine(line);
     UpdateHonooLine(line);
     UpdateKooriLine(line);
+    // This one runs twice every frame.
     UpdateLineTypeEffects(line);
     UpdateLineTypeEffects(line);
     UpdateAkuLine(line);

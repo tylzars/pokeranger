@@ -141,11 +141,13 @@ void AdvancePaletteAnim(Character *character) {
     }
 }
 
+// Runs every frame: turns the character toward a heading a step at a time, drifting a little the way it faces.
 void ControlTurn::func_v2(Character *owner) {
     s32 angle;
     if (mStartPending != 0) {
         mHeading = owner->GetHeading();
         mStartPending = 0;
+        // The heading asked for is rounded to one of eight directions on the first frame.
         angle = mTargetHeading;
         angle = WrapHeading(angle);
         if (angle > 0x2bfc) {
@@ -171,6 +173,7 @@ void ControlTurn::func_v2(Character *owner) {
     }
     angle = mTargetHeading - owner->GetHeading();
     angle = WrapHeading(angle);
+    // How close counts as done depends on the facing mode of the character.
     s32 doneRanges[7] = {0x324e, 0x652, 0xc9b, 0xc9b, 0xc9b, 0x192c, 0x324e};
     s32 directionMode = owner->mFacingMode;
     if (angle < 0) {
@@ -247,6 +250,7 @@ void ControlMove::PlayMoveFgm(Character *character) {
     }
 }
 
+// Runs every frame: walks the character straight to a point and finishes there.
 void ControlMove::func_v2(Character *owner) {
     Vec3 toTarget;
     s32 distance;
@@ -271,6 +275,7 @@ void ControlMove::func_v2(Character *owner) {
         if (distanceChange < 0) {
             distanceChange = -distanceChange;
         }
+        // A step longer than the distance left also ends the walk.
         if (distanceChange > distance) {
             mDone = 1;
         }
@@ -296,6 +301,7 @@ void ControlMove::func_v2(Character *owner) {
         mMoveY = -toTarget.z;
     }
     if (mDone == 0) {
+        // A walk that goes on too long turns the wall test of the character off.
         if (mProbeFrames < 0x5a) {
             mProbeFrames++;
         } else if (mProbeFrames == 0x5a) {

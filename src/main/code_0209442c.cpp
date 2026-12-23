@@ -122,6 +122,7 @@ static inline YakumonoRow *GetYakumonoRow(YakumonoCsv *csv, EnumInt index) {
     return &csv->mYakumono[index];
 }
 
+// Builds a map object from its tables: pictures, size, collision, touch shape, commands and first action.
 Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     : Character(map), mListHead(0), mPrev(0), mNext(0), mShadow(0), mHitEnabled(0), mTriggeredByPlayer(0),
       mSpawnsChosen(0), mAutoReactTimerDisabled(0), mSegmentChain(0), mActionId(0), mHelpDoneScriptId(0),
@@ -143,6 +144,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         mListHead = head;
         *head = this;
     }
+    // What is already on record for this spot wins over the id asked for.
     mObjectData = FindMapObjectData(gMapObjectRecords, mSpawnMapId, mSpawnId);
     if (mObjectData != 0) {
         if (mYakumonoId != mObjectData->mYakumonoId) {
@@ -184,6 +186,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         }
     }
     if (fileName != 0) {
+        // The signboard pictures stand in when the file of the object gives none.
         if (LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, fileName, gYakumonoObjDescNames, 19,
                                GetObjDescs()) == 0) {
             LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, "kanban.dat", gYakumonoObjDescNames, 19,
@@ -311,11 +314,13 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     OverrideYakumonoCells(this);
 }
 
+// Frees what the object owns, takes it off the map's list and gives back the cells it overrode.
 Yakumono::~Yakumono() {
     Yakumono **listHead;
     s32 hasRestoredCells;
     YakumonoObjectData *objectData = mObjectData;
     listHead = mListHead;
+    // A record that was never changed, from an object outside the spawn slots, is dropped.
     if (objectData != 0 && objectData->mYakumonoStatus == 0) {
         s32 yakumonoId = objectData->mYakumonoId;
         if (yakumonoId == GetCharacterId() && mObjectData->mSpawnSlotId == -1) {
@@ -347,6 +352,7 @@ Yakumono::~Yakumono() {
         }
         mListHead = 0;
     }
+    // Objects still on the map put their own cells back over the restored ones.
     if (hasRestoredCells != 0 && listHead != 0) {
         for (Yakumono *other = *listHead; other != 0; other = other->mNext) {
             OverrideYakumonoCells(other);

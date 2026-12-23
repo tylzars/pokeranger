@@ -12,6 +12,7 @@
 
 #pragma thumb on
 
+// Returns the handle index of a Pokemon with the id, giving it a handle if it has none yet, or -1.
 s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
     CharacterHandle *handle;
     u32 i;
@@ -20,6 +21,7 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
     u32 tag;
     Character *character;
 
+    // High ids name one spawned character; low ids are a character id, which several can share.
     if (characterId >= 0x4000) {
         tag = (u16) characterId;
         handle = mgr->mCharacterHandles;

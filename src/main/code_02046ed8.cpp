@@ -38,6 +38,7 @@ TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocke
     mCamera.mFovCosOrRight = values.wComponent;
 }
 
+// Draws the line dragged on the touch screen: moving dots from its start to a tip at its end.
 void TouchLine::Draw() {
     s32 deltaX;
     s32 deltaY;
@@ -88,6 +89,7 @@ void TouchLine::Draw() {
     deltaX = dotX - endDrawPos.x;
     deltaY = startY - endDrawPos.y;
     lengthSquaredOrDirX = MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaY, deltaY);
+    // A very short drag shows nothing, and a short one only the tip.
     if (lengthSquaredOrDirX > 40) {
         AdvanceEffectBase(&mTopBillboard);
         SetBillboardPosition(mTopBillboard, endDrawPos);
@@ -100,6 +102,7 @@ void TouchLine::Draw() {
         s32 unusedBodyValue;
         lengthSquaredOrDirX = DivideFixed(deltaX, length);
         dirY = DivideFixed(deltaY, length);
+        // The dots' colour shows the kind of line, and whether a lasting one is still being dragged.
         if (mHoldAfterDrag != 0) {
             if (mDragging != 0) {
                 mBodyBillboard.mPaletteRow = 0;
@@ -127,6 +130,7 @@ void TouchLine::Draw() {
             SetBillboardPosition(mBodyBillboard, dotPos);
             mBodyBillboard.Billboard::Draw();
         }
+        // Advance the dots along the line.
         mDotPhase += 4;
         if (mDotPhase > 32) {
             mDotPhase -= 32;

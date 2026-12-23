@@ -29,6 +29,7 @@ void DrawOrAddZSort(ZSort &entry, s32 sortKey, s32 unused) {
     }
 }
 
+// Inserts an entry into the draw order by its sort key and widens the list's X bounds.
 void AddZSort(ZSort *entry) {
     ZSort *prev;
     ZSort *next;

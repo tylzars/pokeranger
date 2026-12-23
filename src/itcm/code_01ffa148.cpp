@@ -47,6 +47,7 @@ u8 gObjWidths[3][4] = {
     {8, 8, 16, 32},
 };
 
+// Draws the pulsing disc at a Pokemon while its capture ring or shrink ring is visible.
 extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
     Vec3 *position;
     s32 posZ, offsetY, posY;
@@ -77,6 +78,7 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
         }
         reg_G3_BEGIN_VTXS = 0;
         negRadius = -radius;
+        // Each slice is a triangle shading from a white center to the rim color.
         for (segment = 0; segment < 32; segment++) {
             reg_G3_COLOR = 0x7fff;
             tableIndex = ((angle & 0xffff) >> 4) * 2;
@@ -118,6 +120,7 @@ extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
     }
 }
 
+// Gathers one frame's tiles in the staging buffer and queues their copy into OBJ video memory.
 extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
     ObjDescStreamView *desc;
     ObjStreamFrame *frame;
@@ -152,6 +155,7 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
         } else {
             width = 1;
         }
+        // The source holds full-width pixel rows; each pass picks out the eight rows of one tile.
         for (row = 0; row < height; row++) {
             column = 0;
             rowStart = width * (row * 8);
@@ -161,6 +165,7 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
                 if (pending == NULL) {
                     pending = staging;
                 }
+                // The staging buffer wrapped around, so what was gathered before is queued first.
                 if (staging == gStagingWords && size != 0) {
                     size <<= 2;
                     DC_FlushRange(pending, size);
@@ -207,6 +212,7 @@ static inline void WriteObjTileEntry(ObjEntry *entry, u32 x, u32 y, u32 attr2Bit
     entry->mAttr2 = tile | (attr2Bits << 10) | (palette << 12);
 }
 
+// Writes a sprite entry for each part of the current frame, the parts' tiles following one another.
 extern "C" void DrawObjTileParts(Obj *obj) {
     s32 tile;
     s32 palette;
@@ -241,6 +247,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
     }
     frame = &(*((ObjDescStreamView *) obj->mDesc)->mFrameTable)[cellIndex];
     tileOffset = 0;
+    // In reverse order the tile offset starts past the last part and counts down.
     if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
         for (i = 0; i < partCount; i++) {
             part = &frame->mParts[i];
@@ -288,6 +295,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
             width = 1;
         }
         attrBits = *(u32 *) &obj->mAttrBits;
+        // Without a rotation matrix the part's own flip bits apply.
         if (attrBits != 0x100 && attrBits != 0x300) {
             switch (part->mFlipBits & 3) {
                 case 1:
@@ -322,6 +330,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
     }
 }
 
+// Writes the sprite entries of a frame whose parts come as ready attribute values.
 extern "C" void DrawObjAttrParts(Obj *obj) {
     ObjPartAttr *part;
     s32 partCount;
@@ -372,6 +381,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
         entry = TakeObjOamEntry(obj);
         x = 0;
         y = x;
+        // With a matrix each part's center follows the matrix scale, so the parts stay joined.
         if (obj->mMatrixIndex != -1) {
             matrix = &GetObjMgr(obj)->mOamBuffer[obj->mMatrixIndex];
             elementX = matrix->mEntries[0].mMatrixElement << 4;
@@ -548,6 +558,7 @@ static inline Vec3 GetParticleViewOrigin() {
     return zeroVec;
 }
 
+// Sends particles from a newly drawn loop toward the Pokemon inside it.
 extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     Vec3 pokemonPos, destPos;
     Vec3 *worldPos;
@@ -578,6 +589,7 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     pokemonY = viewY << 5;
     walkedLength = 0;
     startSpawnLength = 0x10000;
+    // One particle for every 16 pixels of the loop's length.
     for (k = 1; k <= line->mLoops[loopIndex].mPointCount; k++) {
         segmentEnd = walkedLength + line->mLoopPoints[loopIndex][k].mLength;
         if (segmentEnd >= 0x10000) {
@@ -617,6 +629,7 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
             walkedLength = segmentEnd;
         }
     }
+    // A Pokemon that counts loops also sends a flying effect to the HP gauge.
     if (pokemon->IgnoresLoops() == 0) {
         GetHpGaugeDiskPosition(&gMenuMgr->mHpGauge, &destX, &destY);
         destX = originX + ((destX + 8) << 9);

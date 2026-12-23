@@ -10,6 +10,7 @@
 #include "main/code_02002398.h"
 
 #pragma thumb on
+// Runs a Pokemon's current state once a frame, then the effects that go with its movement.
 void Pokemon::UpdateCurrentState() {
     Vec3 velocity;
     mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
@@ -22,8 +23,10 @@ void Pokemon::UpdateCurrentState() {
         if (mOrbitEffectCount != 0) {
             SpawnOrbitEffects();
         }
+        // The checks run first can take over the frame, and then the state is skipped.
         if (UpdateBeforeState(this) == 0) {
             SetVec(&velocity, 0, 0, 0);
+            // Each state fills in this frame's velocity; some first look for something to react to.
             switch (mState) {
                 case POKEMON_STATE_INITIAL:
                     SetupInitialState(this);

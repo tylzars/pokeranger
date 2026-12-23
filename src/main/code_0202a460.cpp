@@ -59,6 +59,7 @@ Obj::Obj(u32 flags) {
     }
 }
 
+// Copies an object, sharing its video memory, and links the copy into the object lists.
 Obj::Obj(Obj &source) {
     s32 matrix[4];
     BOOL isActive;
@@ -76,6 +77,7 @@ Obj::Obj(Obj &source) {
     mDesc = source.mDesc;
     mCharsVram = source.mCharsVram;
     mPaletteVram = source.mPaletteVram;
+    // The source is flagged before its flags are copied, so both end up marked as sharing.
     if (source.mPaletteVram != NULL || source.mCharsVram != NULL) {
         mFlags |= OBJ_FLAG_SHARES_VRAM;
         source.mFlags |= OBJ_FLAG_SHARES_VRAM;

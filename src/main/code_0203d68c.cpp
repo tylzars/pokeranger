@@ -57,10 +57,12 @@ void Pokemon::UpdateMoveEffects(Vec3 *velocity) {
     }
 }
 
+// Runs each frame: spawns footstep and other effects for the ground and the species.
 void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     s32 onClipTerrain = 0;
     s32 skipKindEffect = 0;
     s32 terrain = GetProbeTerrainAt(*this, GetPosition());
+    // Effects depend on the terrain underfoot, at ground level only.
     switch (terrain) {
         case 0x100:
             if (GetPosition()->y == 0) {
@@ -119,6 +121,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         EffectHandle effect;
         SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
+    // One species releases effect pairs at intervals that keep growing up to a limit.
     if (mKind == 2 && GetCharacterId() == 137) {
         if (mEffectSeriesTimer != 0) {
             mEffectSeriesTimer--;
@@ -141,6 +144,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         }
     }
     UpdateClipAndShadow(onClipTerrain);
+    // One species is cut off at ground level in one animation, and stirs the surface unless well above it.
     if (GetNoInKind() == 82) {
         if (mAnimation == 12) {
             s32 depth = -GetPosition()->y << 7 >> 16;
@@ -165,6 +169,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     }
 }
 
+// Some species leave effects on or beside their path while they move along the ground.
 void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
     s32 effectId = 0;
     switch (GetNoInKind()) {
@@ -274,10 +279,12 @@ void Pokemon::UpdateShadowAlpha() {
     }
 }
 
+// Hides or clips the sprite when hidden or on covering terrain and decides whether its shadow shows.
 void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
     mHiddenByTerrain = 0;
     u8 hidden = mHidden;
     if (hidden != 0 || onClipTerrain != 0) {
+        // A hidden one vanishes; on covering terrain some species are cut off at its height and others vanish too.
         if (hidden != 0) {
             mDrawFlags |= 1;
         } else if (mRecord->mClipsAtTerrainHeight == 1) {

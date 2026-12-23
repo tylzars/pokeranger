@@ -115,6 +115,7 @@ void InitEmptySpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 
     slot->mScriptId = 0;
 }
 
+// Fills a map object's slot and, if position and progress allow, spawns it or picks its gene list Pokemon.
 MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map,
                                   s32 slotId) {
     MapObjectSpawnOption *option;
@@ -136,6 +137,7 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
         return slot;
     }
     progress = manager->mMissionProgress;
+    // A start that is not before the end means the range of progress wraps around.
     if (spawn->mProgressBounds == (SPAWN_HAS_START | SPAWN_HAS_END) && spawn->mStartProgress >= spawn->mEndProgress) {
         if (spawn->mStartProgress > progress && spawn->mEndProgress <= progress) {
             return slot;
@@ -219,6 +221,7 @@ MapSpawnSlot *InitPlayerSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Play
     return slot;
 }
 
+// Fills a character spawn's slot with a player or, if its conditions hold, what the spawn names.
 MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, CharacterSpawn *spawn, Map *map,
                                      s32 slotId) {
     Character *character;
@@ -302,6 +305,7 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
             character->mSpawnCharacterId = spawn->mSpawnCharacterId;
         }
         scriptId = FindYakuScriptId(gMissionData, character);
+        // A mission script comes before the one the spawn names.
         if (scriptId == 0) {
             scriptId = spawn->mScriptId;
         }
@@ -332,6 +336,7 @@ void InitGeneListSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
     slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
 }
 
+// Spawns the slot's gene list Pokemon while its gene condition is in effect, repicking if asked.
 Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 slotId) {
     MapObjectSpawnOption *option;
     Character *character;
@@ -386,12 +391,14 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
     return NULL;
 }
 
+// Creates a yakumono at a spawn position, unless its saved record keeps it away.
 Character *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Map *map, s32 slotId, MapSpawnMgr *manager) {
     MapObjectSpawnParams params;
     Character *object;
     YakumonoObjectData *record;
     if (yakumonoId != 0) {
         record = FindMapObjectData(gMapObjectRecords, map->mMapId, slotId);
+        // A saved record can keep the object away, or switch on the spawn slot it names.
         if (record != NULL) {
             if (record->mYakumonoStatus == 5) {
                 return NULL;
@@ -531,6 +538,7 @@ Item *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Map *map, s32 slot
     return item;
 }
 
+// Spawns a spawn point's extra player character while its conditions hold; returns a new one.
 Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
     BOOL allMet;
     BOOL thirdMet;
@@ -612,6 +620,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             params.mPlayerIndex = -1;
             params.mIds.mCharacterIndex = -1;
             params.mIds.mSpawnId = slotId;
+            // The spot comes from the player entry or the character entry, whichever the slot has.
             if (slot->mPlayerSpawn != NULL) {
                 params.mIds.mPlayerIdOrDataIndex = slot->mPlayerSpawn->mPlayerId;
                 playerSpawn = slot->mPlayerSpawn;
@@ -639,6 +648,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
                 value = slot->mCharacterSpawn->mHeadingDegrees;
             }
             params.mHeading = GetAngleFromDegrees(value);
+            // Spawn flags can put the character on a ride, disable it or make it hover.
             if ((firstMetOrFlags & 0x80) != 0) {
                 params.mRideKind = 2;
             }
@@ -675,6 +685,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             return character;
         }
     } else if (allMet == 0) {
+        // When the conditions stop holding, one that is in no party is removed.
         if (IsCharacterHandleValid(&slot->mCharacter) != 0) {
             character = slot->mCharacter.GetCharacter();
             if (character->GetCharacterPartyIndex() == -1) {

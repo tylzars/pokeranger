@@ -204,6 +204,7 @@ BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
     return FALSE;
 }
 
+// Tries the reactions to others and to the drawn line in order of priority; TRUE once one starts.
 BOOL Pokemon::TryKind2Reaction(int turnToPlayer) {
     Vec3 targetPos;
     s32 angle;

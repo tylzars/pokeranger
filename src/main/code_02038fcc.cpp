@@ -248,6 +248,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
     return nextState;
 }
 
+// Flies a Pokemon toward its target, bobbing; returns a next state on arrival or at a wall.
 s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
@@ -255,6 +256,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
     s32 value;
     s32 sine;
     s32 heading;
+    // When a new target is due, pick a height and the climb rate to reach it on the way.
     if (DecrementRetargetTimer()) {
         if (mMoveStarting != 0) {
             mMoveStarting = FALSE;
@@ -283,6 +285,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         }
     }
     bobOffset = NextBobOffset(speed);
+    // Two move kinds swerve from side to side.
     switch (mMoveKind) {
         case 23:
             value = (mMoveValues[0] & 32) ? 0xc91 : -0xc91;
@@ -312,6 +315,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             AddHeadingStep(move, speed, mHeading);
             break;
     }
+    // Do not rise above the chosen height or sink below the ground.
     if (move->y > 0) {
         if (move->y + GetPosition()->y > mTargetHeight) {
             move->y = 0;
@@ -331,6 +335,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             nextState = POKEMON_STATE_DECIDE;
         }
     } else if (distance < speed * 60) {
+        // Close but badly aimed: turn on the spot.
         s32 turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
         if (turnStep < 0) {
             turnStep = -turnStep;

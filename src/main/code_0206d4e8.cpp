@@ -10,6 +10,7 @@
 
 #pragma thumb off
 
+// Keeps the hit area of an effect at its place, with its current size and speed.
 void UpdateEffectHitArea(EffectControl *effect) {
     HitArea *area;
     s32 extent;
@@ -209,6 +210,7 @@ void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
     }
 }
 
+// Moves an effect one frame by its kind of motion and lays a shadow under it if it uses one.
 void AdvanceEffectMotion(EffectControl *effect) {
     u32 i;
     s32 size;

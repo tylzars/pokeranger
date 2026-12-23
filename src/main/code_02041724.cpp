@@ -4,12 +4,14 @@
 
 #pragma thumb on
 
+// Switches the animation and keeps the facing.
 void Pokemon::SetAnimation(int animation) {
     int oldAnimation = mAnimation;
     int facing;
     if (animation != oldAnimation) {
         if (mAnimData4 != 0) {
             facing = mFacing;
+            // In these two animations mFacing holds one of two sides, turned back here.
             if (oldAnimation == 3) {
                 if (facing == 0) {
                     facing = 0;

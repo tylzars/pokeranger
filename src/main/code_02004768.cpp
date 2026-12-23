@@ -44,6 +44,7 @@ static inline u16 MultiplyColors(s32 first, s32 second) {
     return (blue << 10) | (red | green << 5);
 }
 
+// Rebuilds a character's tint each frame from the map and any flashes, and keeps condition effects.
 void UpdateCharacterTintAndEffects(Character *character) {
     u16 frame;
     u16 elapsed;
@@ -73,6 +74,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
     character->mTintAlpha = 0;
     alpha = 0;
     flags = character->mConditionFlags;
+    // The tint pulses in a slow cycle: wait, fade in, hold, fade out.
     if ((flags & 8) != 0) {
         character->mConditionFrames++;
         character->mTintColor = 0x5014;
@@ -95,6 +97,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
         }
         character->mTintAlpha = alpha;
     } else if ((flags & 4) != 0) {
+        // This condition blinks once, for two seconds, then turns into the pulsing one above.
         if (character->mConditionFrames == 120) {
             SetCondition8EffectHold(character, 1);
         } else {
@@ -110,6 +113,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
             character->mTintAlpha = character->mConditionFade.mAlpha;
         }
     }
+    // A small effect is spawned at regular intervals while either lasts.
     if ((character->mConditionFlags & 0xc) > 0 && (character->mConditionFrames & 31) == 0 &&
         character->mEffectsHidden == 0) {
         offset = character->GetEffectOffset();
@@ -129,6 +133,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
             SetCondition4EffectHold(character, 1);
         }
     }
+    // The other pair of conditions keeps one effect alive that follows the character.
     if ((character->mConditionFlags & 0x300) > 0) {
         if (IsEffectAlive(&character->mCondition4Effect) == 0) {
             if (character->mEffectsHidden == 0) {
@@ -143,6 +148,7 @@ void UpdateCharacterTintAndEffects(Character *character) {
             SetEffectOffset(&character->mCondition4Effect, character->GetEffectOffset());
         }
     }
+    // A short run of flashes after damage.
     if ((character->mConditionFlags & 0x1000) != 0) {
         if (character->mDamageFlashFrames == 0x20) {
             character->SetDamageFlash(FALSE);
@@ -167,11 +173,13 @@ void UpdateCharacterTintAndEffects(Character *character) {
     }
 }
 
+// Sets this frame's velocity from whatever steers the character, within its speed limits.
 void Character::UpdateVelocity() {
     s32 speed;
     s32 value;
     s32 heading;
     mCharacterVelocity.x = mCharacterVelocity.y = mCharacterVelocity.z = 0;
+    // A control object comes first; a script steers only a character outside the party.
     if (*(s32 *) &mControl != 0) {
         mControl->func_v2(this);
         mMoveInputX = mControl->func_v3();

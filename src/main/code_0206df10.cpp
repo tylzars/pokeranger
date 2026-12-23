@@ -41,6 +41,7 @@ static inline s32 MulByInverseLength(s32 dot, s32 inverse) {
     return MUL_FIXED12_ROUNDED(dot, inverse);
 }
 
+// Turns or moves an effect's velocity toward its steering direction or point.
 void AdvanceEffectSteering(EffectControl *effect) {
     s32 invLenOrRate;
     s32 crossOrDist;
@@ -56,6 +57,7 @@ void AdvanceEffectSteering(EffectControl *effect) {
             if (effect->mTurnPerFrame == 0) {
                 return;
             }
+            // The angle to turn comes from the dot product and its side from the cross product.
             invLenOrRate = ComputeInverseSqrt(MUL_FIXED12_ROUNDED(effect->mVelocity.x, effect->mVelocity.x) +
                                               MUL_FIXED12_ROUNDED(effect->mVelocity.z, effect->mVelocity.z));
             crossOrDist = MUL_FIXED12_ROUNDED(effect->mSteerDirection.x, effect->mVelocity.z) -
@@ -98,6 +100,7 @@ void AdvanceEffectSteering(EffectControl *effect) {
                 pos.x = effect->mSteerDirection.x - pos.x;
                 pos.z = effect->mSteerDirection.z - pos.z;
                 crossOrDist = FX_Sqrt(MUL_FIXED12_ROUNDED(pos.x, pos.x) + MUL_FIXED12_ROUNDED(pos.z, pos.z));
+                // When steering to a point the turn value serves as the speed.
                 invLenOrRate = effect->mTurnPerFrame;
                 if (crossOrDist < invLenOrRate) {
                     pos.x = effect->mSteerDirection.x;

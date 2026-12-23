@@ -2,6 +2,7 @@
 
 #pragma thumb off
 
+// The sprite attribute shape and size bits for a part's width and height codes.
 u32 GetObjSizeBits(u32 firstCode, u32 secondCode) {
     switch (firstCode) {
         case 0:

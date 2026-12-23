@@ -7,6 +7,7 @@
 
 #pragma optimize_for_size off
 
+// Writes an integer as printf text, backwards from the buffer's end; returns where the text starts.
 u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
     u8 conversion;
     u32 base;
@@ -28,6 +29,7 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
     precision = spec.mPrec;
     text = bufferEnd;
     *--text = 0;
+    // Zero with zero precision prints nothing, except octal with the alternate form.
     if (value == 0) {
         if (precision == 0) {
             if (alternate == 0 || conversion != 'o') {
@@ -75,6 +77,7 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
         *--text = '0';
         digitCount++;
     }
+    // Zero padding is done as a precision that fills the width, less the sign and prefix.
     if (spec.mJustify == 2) {
         precision = width;
         if (isNegative != 0 || signMode != 0) {
@@ -84,6 +87,7 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
             precision -= 2;
         }
     }
+    // Too long for the buffer.
     if (precision + (bufferEnd - text) > 0x1fd) {
         return NULL;
     }
@@ -105,6 +109,7 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
     return text;
 }
 
+// The same integer formatting for 64-bit values.
 u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec) {
     s32 digit;
     u8 conversion;
@@ -203,6 +208,7 @@ u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec) {
     return text;
 }
 
+// Writes a double in hexadecimal notation, backwards from the end of the buffer.
 u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     s32 precision;
     u8 conversion;
@@ -278,6 +284,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     expSpec.mWidth = 0;
     expSpec.mPrec = 1;
     expSpec.mConv = 'd';
+    // Reverse the bytes so the exponent and fraction can be read from the top down.
     u8 *swapBytes = (u8 *) &value;
     for (index = 0; index < 4; index++) {
         swapped = swapBytes[index];
@@ -295,6 +302,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     left = precision;
     bit = precision * 4 + 11;
     bytes = (u8 *) &value;
+    // One hex digit per four bits of the fraction; past the end of the number they are zeros.
     if (precision >= 1) {
         do {
             if (bit < 64) {
@@ -402,6 +410,7 @@ void RoundDecimal(Unk020d4618 *number, s32 keep) {
 
 #pragma optimize_for_size off
 
+// Writes a double for the e, f and g conversions, backwards from the end of the buffer.
 u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     Unk020d4738 request;
     Unk020d4618 number;
@@ -429,11 +438,13 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     request.mUnk_00 = 0;
     request.mDigitCount = 32;
     ComputeDoubleDigits(&request, value, &number);
+    // Trim trailing zero digits.
     digit = number.mDigits + number.mDigitCount;
     while (number.mDigitCount > 1 && *--digit == '0') {
         number.mDigitCount--;
         number.mExponent++;
     }
+    // Zero, infinity and not-a-number are marked by the first digit.
     switch (number.mDigits[0]) {
         case '0':
             number.mExponent = 0;
@@ -478,6 +489,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     text = bufferEnd;
     number.mExponent = number.mExponent + (number.mDigitCount - 1);
     *--text = 0;
+    // The g form picks the exponent or fixed layout from the size of the exponent.
     switch (conversion) {
         case 'g':
         case 'G':
@@ -504,6 +516,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
                 goto L_fixed;
             }
         case 'e':
+        // Exponent form: exponent first, then the fraction, then the leading digit.
         case 'E':
             if (number.mDigitCount > precision + 1) {
                 RoundDecimal(&number, precision + 1);
@@ -548,6 +561,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             break;
         case 'f':
         case 'F':
+        // Fixed form: round to the precision, then write fraction and whole part.
         L_fixed:
             intDigits = number.mExponent;
             fracDigits = number.mDigitCount - intDigits - 1;

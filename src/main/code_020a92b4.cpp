@@ -36,6 +36,7 @@ struct TrialDataFile : DataFile {
 
 TrialData *gTrialData;
 
+// Loads the trial tables and sums up each trial and each spawn group.
 TrialData::TrialData() {
     TrialDataFile dataFile;
     CompressibleFile file;
@@ -83,6 +84,7 @@ TrialData::TrialData() {
         }
     }
     mGroups = (TrialGroup *) AllocBlock((mGroupIdLimit - FIRST_SPAWN_GROUP_ID) << 3);
+    // A group's entries run on until the next one that carries a group id.
     for (j = 0; groupData->mGroupId != mGroupIdLimit; j++) {
         u16 totalWeight = 0;
         u16 entryCount = 0;

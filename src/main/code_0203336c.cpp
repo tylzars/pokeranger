@@ -507,6 +507,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
     }
 }
 
+// Turns away and hops back, or slides back where it should not hop, flickering as it goes.
 void Pokemon::UpdateHopBackState(Vec3 *velocity) {
     s32 speed = ScaleBySpeedRate(this, 0x100);
     switch (mStep) {
@@ -556,6 +557,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
     mToonShaded = (mUpdateFrames & 3) == 0 ? 1 : 0;
 }
 
+// Is tossed up by a hit, lands, then thrashes from side to side until the time runs out.
 void Pokemon::UpdateState59(Vec3 *velocity) {
     switch (mStep) {
         case 0:
@@ -605,6 +607,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
     mToonShaded = (mUpdateFrames & 3) == 0 ? 1 : 0;
 }
 
+// Thrashes from side to side on the ground until the time runs out, without being tossed first.
 void Pokemon::UpdateState60(Vec3 *velocity) {
     switch (mStep) {
         case 0:

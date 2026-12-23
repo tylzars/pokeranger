@@ -679,6 +679,7 @@ void MenuIcon::ReleaseIcon() {
     mLoaded = 0;
 }
 
+// Loads the icon file of one kind and builds the icon's objects, with a shadow if asked, then turns it on or off.
 void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enabled, u8 priority) {
     u8 priorityCopy;
     DataFile data;
@@ -705,12 +706,14 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enab
     SetObjPriority(&mObj, priorityCopy);
     SetObjReverseParts(&mObj, 1);
     MIi_CpuCopy16(mStandObjDesc->mPalette->mData, &mDimPalette, 0x20);
+    // A dimmed copy of the palette, each colour channel at half strength, is used while the icon is turned off.
     for (i = 0; i < 16; i++) {
         u16 color = mDimPalette[i];
         mDimPalette[i] = (((color & 0x7c00) >> 11) << 10) | (((color & 0x1f) >> 1) | (((color & 0x3e0) >> 6) << 5));
     }
     {
         HeapReuseFreedScope v;
+        // The table says whether this kind has an animated second object; if not, that object is paused and hidden.
         mCopyVisible = gMenuIconDataTable[kind].mCopyVisible;
         if (mCopyObj == 0) {
             mCopyObj = new Obj(mObj);
@@ -867,12 +870,14 @@ void SetMenuIconOrigin(MenuIcon *icon, s16 x, s16 y) {
     icon->mOriginY = y;
 }
 
+// Steps one menu icon each frame: scales it and moves it by its state; returns 1 when the motion or wait ends.
 BOOL UpdateMenuIcon(MenuIcon *icon) {
     s32 scalePerFrame = icon->mScalePerFrame;
     s32 matrix[4];
     s32 targetScale;
     s32 scaleOrX;
     s32 y;
+    // The scale stops exactly at its end value once the next step would reach or pass it.
     if (scalePerFrame != 0) {
         targetScale = icon->mTargetScale;
         scaleOrX = icon->mScale;
@@ -894,6 +899,7 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
         }
     }
     switch (icon->mState) {
+        // Opening: moves out to the icon's place; only after that can it be picked.
         case MENU_ICON_STATE_OPENING:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
                 scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mTargetX, icon->mMoveTimer);
@@ -913,6 +919,7 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
                 icon->mMoveTimer -= 1;
             }
             break;
+        // Flies up off the screen toward the top left after a delay and is released.
         case MENU_ICON_STATE_FLY_UP:
             scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), 24, icon->mMoveTimer);
             y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), -205, icon->mMoveTimer);
@@ -939,6 +946,7 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
                 return TRUE;
             }
             break;
+        // Goes back to where it came from after a delay, shrinking as it goes, and is hidden.
         case MENU_ICON_STATE_RETURN:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
                 scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
@@ -967,6 +975,7 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
                 }
             }
             break;
+        // Goes back the same way without shrinking.
         case MENU_ICON_STATE_RETURN_UNSCALED:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
                 scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
@@ -992,6 +1001,7 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
                 }
             }
             break;
+        // Goes back shrinking as well, but then releases the icon.
         case MENU_ICON_STATE_RETURN_RELEASE:
             if (&gMenuIconSetTable[icon->mSetIndex] != 0) {
                 scaleOrX = ComputeNextTowardTarget((s16) GetObjX(&icon->mObj), icon->mOriginX, icon->mMoveTimer);
@@ -1023,6 +1033,7 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
                 }
             }
             break;
+        // Stays put while a count runs down, then is released; the second object and shadow are hidden just before.
         case MENU_ICON_STATE_RELEASE_WAIT:
             if (icon->mMoveTimer == 0) {
                 if (icon->mLoaded == 1) {
@@ -1043,6 +1054,8 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
     return FALSE;
 }
 
+// Makes the given number of icons and loads a row of dark grey and a row of white colours on the screen the
+// flags pick. The icons start hidden.
 MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
     s32 i;
     s32 j;
@@ -1142,6 +1155,8 @@ void LoadMenuIconSlot(MenuIconGroup *group, s32 slot, s32 kind, u8 enabled, u8 p
     }
 }
 
+// Loads the icons of one set into free slots, either fanning out from the given point or placed where they belong.
+// Only the given kind is turned on, or every icon when no kind is given.
 void SetupMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY, s32 moveOut, s32 enabledKind) {
     s32 iconIndex;
     s32 delayTimer;
@@ -1182,6 +1197,7 @@ void SetupMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY
                 if (group->mIcons[slot] != 0) {
                     SetMenuIconKind(group->mIcons[slot], kind);
                 }
+                // Opening: start small at the shared point and grow while moving to each icon's place.
                 if (moveOut != 0) {
                     if (group->mIcons[slot] != 0) {
                         SetMenuIconPosition(group->mIcons[slot], originX, originY);
@@ -1230,6 +1246,8 @@ void SetupMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY
     }
 }
 
+// Opens the set of icons for picking a town: one for each town but the given one, plus the set's fixed icon.
+// They fan out from the middle of the screen.
 void OpenOtherTownMenuIcons(MenuIconGroup *group, s32 townStatIndex) {
     u8 townKinds[3];
     u8 townCount = 0;
@@ -1368,6 +1386,7 @@ s32 UpdateMenuIcons(MenuIconGroup *group) {
     return finishedState;
 }
 
+// Starts the icons leaving: the icon of the given kind is pressed and leaves one way, all others another.
 void CloseMenuIcons(MenuIconGroup *group, signed char kind, s32 chosenState, s32 otherState, signed char pressOffset,
                     signed char pressFrames, signed char returnFrames) {
     s32 chosenIndex;
@@ -1386,6 +1405,7 @@ void CloseMenuIcons(MenuIconGroup *group, signed char kind, s32 chosenState, s32
     for (i = 0; i < 9; i++) {
         icon = group->mIcons[i];
         if (icon != 0) {
+            // The pressed icon flashes the white palette row; how long it waits and moves depends on how it leaves.
             if (i == chosenIndex) {
                 if (group->mWhitePaletteRef != 0) {
                     paletteRow = group->mWhitePaletteRef->mEntry->mBlock->mStart /
@@ -1548,6 +1568,7 @@ CursorObjBase::CursorObjBase(CursorObjBase &source) : TouchObj(source) {
     mDelayed = source.mDelayed;
 }
 
+// Each frame, after any delay, moves the cursor toward its target and keeps the attached object at its offset.
 void CursorObjBase::UpdateObj() {
     s16 x;
     s16 y;
@@ -1567,6 +1588,7 @@ void CursorObjBase::UpdateObj() {
         x = GetObjX(this);
         y = GetObjY(this);
         if (mTargetX != x || mTargetY != y) {
+            // Each axis moves by the speed and stops at the target instead of passing it.
             if (mTargetX > x) {
                 x = x + mMoveSpeed;
                 if (mTargetX < x) {
@@ -1705,6 +1727,7 @@ void InitZukanIcon(ZukanIcon *icon, u8 *desc, s32 paletteCount) {
     SetZukanIconPriority(icon, 1);
 }
 
+// Gives the icon a shadow just below and to the right of it, if it has none yet.
 void CreateZukanIconShadow(ZukanIcon *icon) {
     s32 y;
     s32 x;
@@ -1910,6 +1933,7 @@ void ReleaseSubTextureObj(SubTextureObj *obj) {
     obj->mLoaded = 0;
 }
 
+// Reads the stylus and keys on a scroll bar each frame: a held knob follows the stylus, arrows and keys step the list.
 void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
     s32 input;
     s32 draggedScroll;
@@ -1921,6 +1945,7 @@ void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
             scrollBar->UpdateParts(0, touchY);
         } else {
             input = scrollBar->GetInput(touchX, touchY);
+            // The inputs: the knob, one row up, one row down, one page up and one page down.
             switch (input) {
                 case 0:
                     scrollBar->mKnobGrabbed = 1;
@@ -1951,6 +1976,7 @@ void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
                     }
                     break;
             }
+            // Holding the stylus on the bar steps one row at a time toward it, only in the direction it first went.
             draggedScroll = scrollBar->GetDraggedScroll(touchX, touchY);
             if (draggedScroll != -1) {
                 if (scrollBar->mDragDirection == 0) {
@@ -2601,6 +2627,7 @@ s32 GetMenuLimitExceptPartner(void *menu) {
     return limit;
 }
 
+// Moves the selected party member: to the first, the next or the previous one, skipping members that are not Pokemon.
 void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
     s32 memberCount = gGameData->mParties[0].mMemberCount;
     s32 i;
@@ -2748,6 +2775,7 @@ void MenuMiniMapFirst::OpenMenuIconSet(s32 setIndex) {
     mChoice = -1;
 }
 
+// Sets up the radar screen: its three layers, the move and map icons, then draws the map.
 MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     : MenuBase(params), mUnk_57a8(0), mRadarMesFile(0), mRadarFile(0), mRadarGridFile(0), mUnk_57b8(0), mRadarMesBg(0),
       mRadarBg(0), mRadarGridBg(0), mMenuIcons(0, 4), mChoice(-1), mPendingChoice(-1), mShownPokemonCount(0),
@@ -2863,6 +2891,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
     }
 }
 
+// Each frame of the mini map menu: draws its text on the first frame, then redraws the map and handles the buttons.
 s32 MenuMiniMapBase::UpdateMenu() {
     s32 menuPick;
     UpdateMenuIcons(&mMenuIcons);
@@ -2894,6 +2923,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
                         break;
                 }
                 break;
+            // Waits for the buttons to leave before showing the ones for picking another town.
             case MENU_MINI_MAP_STATE_TOWN_WAIT:
                 if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                     mState = MENU_MINI_MAP_STATE_TOWN_INPUT;
@@ -2907,6 +2937,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
                     }
                 }
                 break;
+            // The back icon or a town's icon: each one is reported as its own choice.
             case MENU_MINI_MAP_STATE_TOWN_INPUT:
                 if (IsMenuChoiceOpen() != 0) {
                     menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
@@ -2941,6 +2972,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
                     }
                 }
                 break;
+            // The result is only given once the buttons are gone.
             case MENU_MINI_MAP_STATE_PICKED:
                 if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                     if (IsHpGaugeParked(&gMenuMgr->mHpGauge) != 0) {
@@ -2981,6 +3013,7 @@ BOOL MenuMiniMapBase::IsMenuCloseDone() {
     return IsSubScreenFadedOut(this);
 }
 
+// Redraws the mini map around the player: scrolls it, turns the player's icon and places the icons of things nearby.
 void UpdateMiniMap(MenuMiniMapBase *menu) {
     MiniMapIcon entries[74];
     Vec3 centerCopy;
@@ -3010,12 +3043,14 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
     playerMapZ = (u32) playerPos.z << 7 >> 16;
     QueueCallTwoArgs(gCallQueue, 129, (u16) (playerMapX >> 2 & 255), (u16) (playerMapZ >> 2 & 255));
     if (menu->mMapIconFile != 0) {
+        // The heading picks one of eight animations of the player's icon.
         SetObjAnim(menu->mMapIconObjs[0],
                    ((0x388c - GetPlayerCharacter(gGameData->mParties)->GetHeading()) / 0xc91 & 7) + 5);
         SetObjParked(menu->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == 0);
         entryCount = 0;
         map = GetPlayerCharacter(gGameData->mParties)->mAccessMap;
         collEntryCount = map->mCollEntryCount;
+        // Gather what may get an icon: enabled map collision entries, then Pokemon and Yakumono with an icon kind.
         for (i = 1; i < collEntryCount; i++) {
             if (IsMapCollEntryEnabled(map, i) != 0) {
                 entryCenter = GetMapCollEntryCenter(map, i);
@@ -3069,6 +3104,7 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
         maxX = playerMapX + 256;
         minY = playerMapZ - 256;
         maxY = playerMapZ + 256;
+        // Only those within range of the player are shown, placed around the player's icon at a quarter of map scale.
         for (; i < entryCount; i++) {
             y = entries[i].mPosZ;
             x = entries[i].mPosX;
@@ -3247,6 +3283,7 @@ void MenuMiniMapNormal::UpdateRadarAnim() {
     }
 }
 
+// Prints the mini map's texts: the map's name, how many Pokemon are held of the limit and a second map text.
 void MenuMiniMapNormal::PrintSummary() {
     u16 *buf;
     const char *widthFileName;
@@ -3330,6 +3367,7 @@ void MenuMiniMapNormal::PrintSummary() {
     ClearTextBuffer(&mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40014);
     PrintText(&mTextPrinter, text);
+    // The line with how many Pokemon are held and how many can be.
     AppendMenuMessageAt(AppendNumberAt(AppendMenuMessageAt(AppendPokemonLimitCount(this, 0, buf), buf, 0xd40015, 0),
                                        buf, GetMenuLimitExceptPartner(this), 1, 0, 0),
                         buf, 0xd40016, 1);
@@ -3376,6 +3414,7 @@ void MenuMiniMapNormal::PrintSummary() {
     }
     SetTextFont(&mTextPrinter, secondHolder->mFont);
     secondTextIndex = mapParams->mSecondTextIndex;
+    // One of these texts is swapped for another once a mission variable is set.
     if ((secondTextIndex & 0xffff) == 13 && GetVariable(gMissionState, 0x100001) == 1) {
         secondTextIndex = 14;
     }
@@ -3391,6 +3430,7 @@ void MenuMiniMapNormal::PrintSummary() {
     FreeBlock(buf);
 }
 
+// Redraws the rows of held Pokemon when the count or limit changed, or when asked to; returns 0 when it drew nothing.
 s32 MenuMiniMapNormal::PrintList(s32 forced) {
     s32 printed = 1;
     u16 charTile;
@@ -3422,6 +3462,7 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
     pixelsTile = 0;
     mShownPokemonCount = CountMenuPartyExceptPartner(this);
     mShownPokemonLimit = GetMenuLimitExceptPartner(this);
+    // A new limit plays a short animation beside the last row it allows.
     if (mShownPokemonLimit != limitOrSpecies) {
         StartRadarAnim(mShownPokemonLimit - 1);
     }
@@ -3434,6 +3475,7 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
     } else {
         limitOrSpecies = 0;
     }
+    // The partner is left out of the list.
     if (limitOrSpecies == GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0])) {
         ChangeSelectedMember(this, 1);
     }
@@ -3478,6 +3520,7 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mTextPrinter, 2, 0);
         SetTextSpacing(&mTextPrinter, 0, 3);
+        // A used row shows the Pokemon's name and up to three Waza icons; the others are empty.
         if (i < mShownPokemonCount) {
             memberIndex = mMemberIndex;
             if (memberIndex == FindExtraPokemonIndex(gGameData->mParties)) {
@@ -3588,6 +3631,7 @@ void MenuMiniMapCapture::UpdateRadarAnim() {}
 
 void MenuMiniMapCapture::NopMiniMapClose() {}
 
+// Prints the capture mini map's texts: the map's name, how many captures were counted and the competition score.
 void MenuMiniMapCapture::PrintSummary() {
     const char *widthFileName;
     const char *secondWidthFileName;
@@ -3731,6 +3775,7 @@ void MenuMiniMapCapture::PrintSummary() {
     FreeBlock(buf);
 }
 
+// Redraws the list of the last seven captured Pokemon, newest first, when it changed or when asked to.
 s32 MenuMiniMapCapture::PrintList(s32 forced) {
     s32 printed = 1;
     u16 charTile;
@@ -3761,6 +3806,7 @@ s32 MenuMiniMapCapture::PrintList(s32 forced) {
             mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
             SetTextStart(&mTextPrinter, 2, 0);
             SetTextSpacing(&mTextPrinter, 0, 3);
+            // Each row shows the name and the gene score.
             if (gMenuMgr->mCapturedSpeciesNos[i] != 0) {
                 text = GetPokemonName(gMessageTextMgr, gMenuMgr->mCapturedSpeciesNos[i], 0);
                 AppendTwoSpacePaddedNumberAt(0, buf, gMenuMgr->mCapturedScores[i], 4, 0, 1);
@@ -3895,6 +3941,7 @@ void LoadPlayerSubBgs(MenuPlayerSub *menu) {
     }
 }
 
+// Makes the player page's icons: ten rank marks (earned ones shown), the player's picture, the complete-Zukan mark.
 void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     DataFile data;
     CompressibleFile file;
@@ -4003,6 +4050,7 @@ void PrintPlayerDataIfLoaded(MenuPlayerSub *menu) {
     }
 }
 
+// Prints the player's card: ID, name, whether there is a flagged mission, level, experience and one more count.
 void PrintPlayerData(MenuPlayerSub *menu) {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     u32 randomPlayerId = gGameData->mRandomPlayerId;
@@ -4026,6 +4074,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     ClearTextBuffer(&menu->mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd4001d);
     PrintText(&menu->mTextPrinter, text);
+    // The ID is shown as two groups of four digits.
     AppendNumberAt(AppendMenuMessageAt(AppendNumberAt(0, textBuffer, idHigh, 4, 1, 0), textBuffer, 0xd4001e, 0),
                    textBuffer, idLow, 4, 1, 1);
     menu->mTextPrinter.mPenX = 100;
@@ -4083,6 +4132,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
         ((PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mPlayerRecordIndices[0] * 0x9f0))->mExperience;
     nextExperience = GetNextLevelExperience(
         (PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mPlayerRecordIndices[0] * 0x9f0));
+    // Experience is counted from the start of the current level, against the amount that level needs.
     if (nextExperience != 0) {
         if (experience >= levelStartExperience) {
             experience -= levelStartExperience;
@@ -4105,6 +4155,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     }
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x510);
+    // At level twenty and above a fixed text replaces the two numbers.
     if ((s32) gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mLevel < 20) {
         AppendNumberAt(AppendMenuMessageAt(AppendNumberAt(0, textBuffer, experience, 8, 0, 0), textBuffer, 0xd40025, 0),
                        textBuffer, nextExperience, 5, 0, 1);
@@ -4177,6 +4228,7 @@ MenuPlayer::~MenuPlayer() {
     }
 }
 
+// Each frame of the player menu: waits for its icons, takes the pick, then goes to that menu or asks about saving.
 s32 MenuPlayer::UpdateMenu() {
     if (mState == MENU_PLAYER_STATE_INIT) {
         PrintPlayerDataIfLoaded(this);
@@ -4252,6 +4304,7 @@ s32 MenuPlayer::UpdateMenu() {
                 }
                 break;
             case MENU_PLAYER_STATE_PRESS:
+                // Once the press is over, fades out the screen or screens that go with the picked menu.
                 if (IsAnyMenuIconPressing(&mMenuIcons) == 0) {
                     switch (mPickedIcon) {
                         case 1:
@@ -4298,6 +4351,7 @@ s32 MenuPlayer::UpdateMenu() {
                 }
                 break;
             case MENU_PLAYER_STATE_SAVE_MESSAGE:
+                // The save question gets its yes and no buttons once its text is out.
                 if (IsMessageWindowBusy(6) == 0) {
                     mState = MENU_PLAYER_STATE_SAVE_ASK;
                     OpenMenuIcons(&mMenuIcons, 15, mParams.mIconOriginX, mParams.mIconOriginY, 30, 0);
@@ -4433,6 +4487,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
     }
 }
 
+// Returns the icon picked this frame by touch, or by the A or B button when buttons are on; 0 for none.
 u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y) {
     u8 icon;
     if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
@@ -4511,6 +4566,7 @@ BOOL MenuPlayerNoMenu::IsMenuCloseDone() {
     return FALSE;
 }
 
+// Builds the note's world map: two backgrounds, the current map's name and the icons over the places.
 MenuNoteBase::MenuNoteBase(const MenuParams &params)
     : MenuBase(params), mTextPrinter(), mWorldMapBg(0), mWorldMap2Bg(0) {
     DataFile data;
@@ -4559,6 +4615,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     SetObjParked(mMapIconObjs[0], 1);
     for (i = 1; i < 22; i++) {
         mMapIconObjs[i] = new Obj(*mMapIconObjs[0]);
+        // The last icon is the player, put on the icon of the current map.
         if (i == 21) {
             GameData *gameData = gGameData;
             if (gameData->mPlayerRecords[gameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
@@ -4574,6 +4631,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
             SetObjPosition(mMapIconObjs[i], gMapIconPositions[i].mX, gMapIconPositions[i].mY);
         }
     }
+    // A place's icon is shown once the play statistics have an entry for it.
     for (i = 0; i < 29; i++) {
         s32 iconIndex = gMapStatIconIndices[i];
         if (IsObjParked(mMapIconObjs[iconIndex]) == 1) {
@@ -4704,6 +4762,7 @@ MenuNote::~MenuNote() {
     }
 }
 
+// Each frame of the note menu: waits for a touched icon or a key, then leaves once the screens have faded.
 s32 MenuNote::UpdateMenu() {
     s32 indexOrY;
     MenuIcon **iconSlot;
@@ -4746,6 +4805,7 @@ s32 MenuNote::UpdateMenu() {
                         } else {
                             iconX = 0;
                         }
+                        // The next menu gets the picked icon's place, where its title icon starts from.
                         mParams.mTitleIconX = iconX;
                         mParams.mTitleIconY = indexOrY;
                         CloseMenuIcons(&mMenuIcons, mPickedIcon, MENU_ICON_STATE_RETURN_RELEASE,
@@ -4944,6 +5004,7 @@ void MenuMissionQuestBase::CopyDetailText(u16 *dest, const u16 *source) {
     }
 }
 
+// Prints the mission's title, place, client and description; delivery missions take them from the saved game.
 void MenuMissionQuestBase::PrintDetail() {
     u16 *labelBuffer;
     u16 *clientLabel;
@@ -4974,6 +5035,7 @@ void MenuMissionQuestBase::PrintDetail() {
         AppendMenuMessageAt(0, labelBuffer, 0xd40003, 1);
         clientLabel = labelBuffer;
     } else {
+        // The others take their text numbers from the mission list.
         missionData = gMissionData;
         missionIndex = mMissionId - 0x1000;
         if (missionIndex < 0) {
@@ -5003,6 +5065,7 @@ void MenuMissionQuestBase::PrintDetail() {
             AppendMenuMessageAt(0, labelBuffer, 0xd40003, 1);
             clientLabel = labelBuffer;
         } else {
+            // A mission without a client shows a single space and no label.
             CopyDetailText(clientText, data_020e8548);
             clientLabel = clientText;
         }
@@ -5060,6 +5123,7 @@ static inline BOOL IsMissionBaseFileOpen(CompressibleFile *file, s32 closedResul
     return (file->mStat & 0x10) != 0 ? TRUE : closedResult;
 }
 
+// Slides the page off to one side, changes the mission while it is out of sight, then slides the new page in.
 void MenuMissionQuestBase::UpdatePageScroll() {
     switch (mScrollState) {
         case MENU_MISSION_SCROLL_STATE_OUT_RIGHT:
@@ -5179,6 +5243,7 @@ s32 MenuMissionQuestBase::GetMissionBaseIconInput(u16 x, u16 y) {
     return 0;
 }
 
+// Sets up the mission page: looks up the flagged mission, loads both backgrounds and flies in the title icon.
 MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params) {
     DataFile data;
     CompressibleFile file;
@@ -5239,6 +5304,7 @@ MenuMission::~MenuMission() {
     }
 }
 
+// Runs the mission page's buttons: leave, or ask for a yes and then start the mission's restart script.
 s32 MenuMission::UpdateScreen() {
     s32 menuPick;
     MenuIcon **iconSlot;
@@ -5254,6 +5320,7 @@ s32 MenuMission::UpdateScreen() {
                     }
                 }
                 OpenMenuIcons(&mMenuIcons, 10, mParams.mIconOriginX, mParams.mIconOriginY, 0, 0);
+                // The restart button is switched off and hidden when there is no mission or no restart script.
                 if (mMissionId == 0x1000 || gMissionState->mRestartScriptId <= 0) {
                     iconSlot = &mMenuIcons.mIcons[FindMenuIcon(&mMenuIcons, 33)];
                     if (*iconSlot != 0) {
@@ -5359,6 +5426,7 @@ BOOL MenuMission::HasMission() {
     return FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0x1000;
 }
 
+// Sets up the ranger test page: loads both backgrounds and flies in the title icon.
 MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(params) {
     DataFile data;
     CompressibleFile file;
@@ -5435,6 +5503,7 @@ BOOL MenuRangerTest::HasMission() {
     return TRUE;
 }
 
+// Prints four texts for the chosen trial; each has two versions, picked by its own value in the trial's record.
 void MenuRangerTest::PrintDetail() {
     FontHolder *holder;
     u16 *text;
@@ -5476,6 +5545,7 @@ void MenuRangerTest::PrintDetail() {
     LoadBG1CharSub(mTextPrinter.mPixels, 0xd60, mTextPrinter.mPixelsSize);
 }
 
+// Sets up the capture competition page: loads both backgrounds and flies in the title icon.
 MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestBase(params) {
     DataFile data;
     CompressibleFile file;
@@ -5522,6 +5592,7 @@ static inline BOOL IsSetUpLabelFontFileOpen(CompressibleFile *file, s32 closedRe
     return (file->mStat & 0x10) != 0 ? TRUE : closedResult;
 }
 
+// Returns the shared font holder, loading the menu font the first time.
 static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32 widthMaxSize, s32 closedResult) {
     CompressibleFile file;
     FontTableRow *fontRow;
@@ -5806,6 +5877,7 @@ s32 MenuSetUpBase::UpdateMenu() {
     return UpdateScreen();
 }
 
+// Handles the settings buttons: three text speeds, the next message window style, and leave.
 s32 MenuSetUpBase::UpdateSetUpButtons() {
     u8 windowStyle;
     u8 textSpeed;
@@ -5837,6 +5909,7 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
                         break;
                     case 3:
                         mMenuFgm.Play(33);
+                        // Styles are numbered from one to ten and wrap round.
                         windowStyle++;
                         if (windowStyle == 11) {
                             windowStyle = 1;
@@ -5937,6 +6010,7 @@ void MenuSetUpBase::PrintBgLabels() {
     }
 }
 
+// Draws the ten button labels into the buttons' object graphics, one after another.
 void MenuSetUpBase::PrintButtonLabels() {
     u16 vramTile = 0;
     u16 bufferTile = 0;
@@ -5963,6 +6037,7 @@ void MenuSetUpBase::PrintButtonLabels() {
         SetTextFont(&mTextPrinter, holder->mFont);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextColors(&mTextPrinter, label->mTextColor, label->mSecondColor, label->mBackColor);
+        // One label also carries the number of the window style.
         if (i == 8) {
             AppendNumberAt(AppendMenuMessageAt(zero, text, label->mTextId, zero), text, windowStyle, 2, 1, 1);
         } else {
@@ -5984,6 +6059,7 @@ void MenuSetUpBase::PrintButtonLabels() {
         tileCount = label->mWidth * label->mHeight;
         vramTile = vramTile + tileCount;
         bufferTile = bufferTile + tileCount;
+        // Some labels leave a gap before the next one in graphics memory.
         if (i == 2) {
             vramTile += 18;
         }
@@ -5994,6 +6070,7 @@ void MenuSetUpBase::PrintButtonLabels() {
     FreeBlock(text);
 }
 
+// Loads the button art once, makes the five buttons and the two marks, then shows the saved text speed as pressed.
 void MenuSetUpBase::CreateButtons() {
     DataFile data;
     CompressibleFile file;
@@ -6248,6 +6325,7 @@ ZukanList::~ZukanList() {
     }
 }
 
+// Loads the Zukan list of Pokemon or Yakumono and counts the entries seen and captured (for Yakumono: reactions seen).
 BOOL LoadZukanList(ZukanList *list, s32 menuId) {
     DataFile data;
     CompressibleFile file;
@@ -6268,6 +6346,7 @@ BOOL LoadZukanList(ZukanList *list, s32 menuId) {
             list->mSeenCount = 0;
             list->mCapturedCount = 0;
             for (i = 1; i < 214; i++) {
+                // Entries only seen and entries captured both count as seen.
                 if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                          list->mPokemonEntries[i].mSpeciesNo) == 1) {
                     list->mSeenCount++;
@@ -6284,6 +6363,7 @@ BOOL LoadZukanList(ZukanList *list, s32 menuId) {
             return TRUE;
         }
     }
+    // The Yakumono list shares the buffer, so it is read again after the other list.
     if (menuId == 12) {
         if (list->mYakumonoEntries == 0 || list->mHoldsPokemonList == 1) {
             list->mHoldsPokemonList = 0;
@@ -6551,12 +6631,14 @@ s32 MenuPokemon::GetMenuPick(s32 x, s32 y) {
     return -1;
 }
 
+// Each frame of the Pokemon menu: swaps the shown page when another is picked, then handles its icons.
 s32 MenuPokemon::UpdateScreen() {
     s32 iconKind;
     UpdateMenuIcons(&mYesNoIcons);
     UpdateMenuIcons(&mActionIcons);
     UpdatePokemonScroll(this);
     UpdatePartyCountObjs(this);
+    // A new pick: the old page scrolls off, the new one is filled in and scrolls on. A pick of nothing leaves it off.
     if (mNextSpeciesNo != 214) {
         switch (mScrollState) {
             case MENU_POKEMON_SCROLL_STATE_NONE:
@@ -6591,6 +6673,7 @@ s32 MenuPokemon::UpdateScreen() {
                 mState = MENU_POKEMON_STATE_INPUT;
             }
             break;
+        // A yes or no question takes the input before the other icons.
         case MENU_POKEMON_STATE_INPUT:
             iconKind = -1;
             if (IsAnyMenuIconUsed(&mYesNoIcons)) {
@@ -6711,6 +6794,7 @@ void MenuPokemon::LoadBgs() {
     }
 }
 
+// Prints the Pokemon's entry number, type, Waza, capture line and name; what is not known yet gets a stand-in.
 void MenuPokemon::PrintProfile() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mSpeciesNo);
@@ -6760,6 +6844,7 @@ void MenuPokemon::PrintProfile() {
         text = GetKindText(gMessageTextMgr, 22, 0xd40070);
         PrintText(&mTextPrinter, text);
     } else if (mSpecies != 0 && gPokemonDataTable->mEntries[mSpecies].mRecord->mFieldParams->mWazaKind == 0) {
+        // Text is written for the Waza only when the Pokemon has none; otherwise icons show it.
         mTextPrinter.mPenX = 75;
         text = GetKindText(gMessageTextMgr, 22, 0xd40056);
         PrintText(&mTextPrinter, text);
@@ -6822,6 +6907,7 @@ static inline void ReopenPokemonMenuIcon(MenuIconGroup *group, s32 index, s32 st
     }
 }
 
+// Prints the count of held Pokemon against the limit, then the description of a captured Pokemon.
 void MenuPokemon::PrintDescription() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     u32 *pixels;
@@ -6898,6 +6984,7 @@ void MenuPokemon::ShowPicture() {
     }
 }
 
+// Makes the Waza icons once and shows up to three for a captured Pokemon.
 void MenuPokemon::SetupWazaIcons() {
     DataFile data;
     CompressibleFile file;
@@ -7028,6 +7115,7 @@ void MenuPokemon::RequestMenuPokemonChange(s32 species, s32 speciesNo) {
     mNextSpeciesNo = speciesNo;
 }
 
+// Moves the page sideways a step each frame and swaps the Pokemon while the page is out of view.
 void UpdatePokemonScroll(MenuPokemon *menu) {
     switch (menu->mScrollState) {
         case MENU_POKEMON_SCROLL_STATE_OUT:
@@ -7060,6 +7148,7 @@ void UpdatePokemonScroll(MenuPokemon *menu) {
             }
             break;
         case MENU_POKEMON_SCROLL_STATE_HIDE:
+            // Scrolling off with nothing to show next: the page stays off.
             menu->mScrollX -= 32;
             if (menu->mScrollX <= 0) {
                 menu->mScrollX += 0x200;
@@ -7177,6 +7266,7 @@ void MenuPokemonTap::CloseMenuIconSet(s32 setIndex) {
     mState = MENU_POKEMON_TAP_STATE_IDLE;
 }
 
+// When asked, shows yes and no buttons, records the answer and leaves once the buttons and screens are gone.
 s32 MenuPokemonTap::UpdateScreen() {
     s32 iconKind;
     switch (mState) {
@@ -7274,6 +7364,7 @@ void MenuPokemonTap::LoadBgs() {
     }
 }
 
+// Like the Pokemon menu's page, but the number is withheld too when details are hidden.
 void MenuPokemonTap::PrintProfile() {
     u32 *buf;
     u16 *textBuffer = (u16 *) AllocBlock(200);
@@ -7363,6 +7454,7 @@ void MenuPokemonTap::PrintProfile() {
     FreeBlock(textBuffer);
 }
 
+// Prints the count of held Pokemon against the limit, then the description of a captured Pokemon.
 void MenuPokemonTap::PrintDescription() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     u32 *pixels;
@@ -7417,6 +7509,7 @@ void MenuPokemonTap::ShowPicture() {
     }
 }
 
+// Also makes the icon that stands in for the picture when details are hidden.
 void MenuPokemonTap::SetupWazaIcons() {
     DataFile data;
     CompressibleFile file;
@@ -7643,6 +7736,7 @@ void MenuPokemonNewEntry::LoadBgs() {
     }
 }
 
+// A newly entered Pokemon's page: every detail is shown, taken from the menu's parameters.
 void MenuPokemonNewEntry::PrintProfile() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mParams.mNoInKind);
@@ -8015,6 +8109,7 @@ void MenuYakumono::SetupWazaIcons() {
     u8 amount;
     ClearDataFile(&data);
     InitFile(&file);
+    // Collect the different Waza kinds the Yakumono needs, each with the smallest amount any requirement asks of it.
     wazaKinds = gEmptyWazaKinds;
     __clear(amounts, 4);
     i = 0;
@@ -8052,6 +8147,7 @@ void MenuYakumono::SetupWazaIcons() {
             mWazaIconObjs[i] = new (::operator new(0x4c)) Obj(*mWazaIconObjs[0]);
         }
     }
+    // Show one icon for each point of the amount, up to three per kind.
     for (i = 0; i < 4; i++) {
         animId = LookupWazaKindAnim(this, wazaKinds.mWazaKinds[i]);
         for (j = 0; j < 3; j++) {
@@ -8069,6 +8165,7 @@ void MenuYakumono::SetupWazaIcons() {
     }
 }
 
+// Returns the icon picked this frame by touch, or by the A or B button when buttons are on; -1 for none.
 s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
     if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
         u8 icon;
@@ -8092,6 +8189,7 @@ s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
     return -1;
 }
 
+// Sets up the file screen with its list, detail page and icons, restoring the last list and filter.
 MenuFile::MenuFile(const MenuParams &params)
     : MenuBase(params), mPageBgFile(0), mListBgFile(0), mDetailBgFile(0), mMesBgFile(0), mPageBg(0), mListBg(0),
       mDetailBg(0), mMesBg(0) {
@@ -8445,6 +8543,7 @@ s32 MenuFile::GetFileKeyInput() {
     return -1;
 }
 
+// Loads the file screen's background and all its objects: labels, page buttons, icons, check marks and list arrows.
 void MenuFile::LoadFileScreen() {
     DataFile data;
     CompressibleFile file;
@@ -8557,6 +8656,7 @@ void MenuFile::LoadFileScreen() {
     }
 }
 
+// Runs the current step of a page change, or the input while no change is running.
 void MenuFile::UpdatePageState() {
     switch (mPageState) {
         case MENU_FILE_PAGE_STATE_NONE:
@@ -8608,6 +8708,7 @@ void MenuFile::UpdatePageState() {
     }
 }
 
+// The new page's buttons fly in from the right edge, one after another.
 void MenuFile::StartPageSlideIn() {
     MenuFilePageLayout *layout;
     s32 i;
@@ -8680,12 +8781,14 @@ void MenuFile::WaitPageSlideIn() {
     }
 }
 
+// Takes a button of the page first; with none picked, the list and its arrows get the input.
 void MenuFile::UpdatePageInput() {
     s32 action;
     if (mDetailSlideState == MENU_FILE_DETAIL_SLIDE_STATE_NONE) {
         mPickedButton = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
     }
     if (mPickedButton == -1) {
+        // The list gets input while the side panel is at rest or kept away.
         if (mDetailMovesRemaining != 2) {
             action = GetFileKeyInput();
             if (action != -1) {
@@ -8763,6 +8866,7 @@ void MenuFile::UpdatePageInput() {
     }
 }
 
+// Moves through the list by arrows, keys or touch, and slides the side panel out while the list is moving.
 void MenuFile::UpdateFileListInput() {
     s32 action;
     s32 row;
@@ -8826,6 +8930,7 @@ void MenuFile::UpdateFileListInput() {
                     StartDetailSlide(MENU_FILE_DETAIL_SLIDE_STATE_HIDE);
                 }
                 break;
+            // The touched row becomes the selected one.
             case 2:
                 row = (gInputMgr->mInput.mTouchY - 32) / 16;
                 mDetailMovesRemaining = 2;
@@ -8955,6 +9060,7 @@ void MenuFile::UpdateFilePage2() {
     }
 }
 
+// The first button goes back; each of the others lists one group from the sort file.
 void MenuFile::UpdateFilePage3() {
     switch (mPickedButton) {
         case 0:
@@ -9091,6 +9197,7 @@ void MenuFile::UpdateFilePage6() {
     }
 }
 
+// The Waza page: one button goes back, the others list the Pokemon with one Waza each.
 void MenuFile::UpdateFilePage7() {
     switch (mPickedButton) {
         case 0:
@@ -9223,6 +9330,7 @@ void MenuFile::UpdateFilePage12() {
     }
 }
 
+// The Yakumono's group buttons: the first goes back, each of the others lists one group.
 void MenuFile::UpdateFilePage13() {
     switch (mPickedButton) {
         case 0:
@@ -9326,6 +9434,7 @@ void MenuFile::UpdateFilePage16() {
     }
 }
 
+// Trades the picked button's place with the current choice's where needed, then shows it pressed.
 void MenuFile::SwapPickedPageButton() {
     s32 button;
     s32 x;
@@ -9439,6 +9548,7 @@ void MenuFile::GatherPageButtons() {
     }
 }
 
+// Sets up the next page's buttons; all after the first start where the second belongs and move out from there.
 void MenuFile::SetupNextPage() {
     MenuFilePageLayout *layout;
     s32 i;
@@ -9607,6 +9717,7 @@ void MenuFile::WaitPageButtonsReturn() {
     }
 }
 
+// Moves the buttons sideways between their column on the list pages and their column on the other pages.
 void MenuFile::SlidePageButtonsSideways() {
     s32 buttonCount;
     s16 targetX;
@@ -9706,6 +9817,7 @@ void MenuFile::PrintPageLabels(s32 page) {
     }
 }
 
+// Draws one button's text into its label object and attaches the label to the button.
 void MenuFile::PrintPageLabel(s32 page, s32 button) {
     s32 labelAnim;
     MenuFilePageLayout *layout;
@@ -9800,6 +9912,7 @@ void MenuFile::AttachPageIcons(s32 page) {
     }
 }
 
+// Shows list arrows and row marker as needed; checks rows that are captured or whose reaction has been seen.
 void MenuFile::RefreshFileListMarks() {
     s32 i;
     s32 parked;
@@ -9860,6 +9973,7 @@ void MenuFile::RefreshFileListMarks() {
     }
 }
 
+// Prints the list's title, built from its kind and filter, and the heading that belongs to the page.
 void MenuFile::PrintFileTitle() {
     u32 *buf;
     u16 *textBuffer;
@@ -9987,6 +10101,7 @@ static inline s32 BuildFileEntryNumber(u16 *text, s32 number) {
     return length;
 }
 
+// Draws the seven visible rows: number and name, or a stand-in text for one not yet seen.
 void MenuFile::PrintFileRows() {
     FontHolder *holder;
     u16 *name;
@@ -10131,6 +10246,7 @@ void MenuFile::OpenFileList(s32 menuId) {
     StartDetailSlide(MENU_FILE_DETAIL_SLIDE_STATE_OUT);
 }
 
+// Rebuilds the list of entries to show for the current kind and filter and returns to its top.
 void MenuFile::BuildFileList() {
     DataFile dataFile;
     CompressibleFile file;
@@ -10243,6 +10359,7 @@ u16 MenuFile::GetSortedFileEntry(ZukanSortRow *sortRows, u16 rowIndex) {
     }
 }
 
+// Lists Pokemon by number, gaps and all, up to the last known one, or only the known ones in sorted order.
 void MenuFile::BuildListKind1(ZukanSortRow *sortRows) {
     s32 seenRemaining = mListData.mSeenCount;
     u16 k = 0;
@@ -10383,6 +10500,7 @@ void MenuFile::BuildListKind3() {
     }
 }
 
+// Lists the captured Pokemon with the capture line type the filter picks.
 void MenuFile::BuildListKind6() {
     u16 k;
     s32 j;
@@ -10391,6 +10509,7 @@ void MenuFile::BuildListKind6() {
         return;
     }
     k = 0;
+    // One filter value stands for two particular species instead of a line type.
     if (mListFilter == 27) {
         for (j = 0; j < 214; j++) {
             while (k < 213) {
@@ -10426,6 +10545,7 @@ void MenuFile::BuildListKind6() {
     }
 }
 
+// Lists the captured Pokemon that have the Waza the filter picks.
 void MenuFile::BuildListKind7() {
     s32 wazaKind;
     u16 k;
@@ -10568,6 +10688,7 @@ void MenuFile::BuildListKind13(ZukanSortRow *sortRows) {
     }
 }
 
+// Lists the known Yakumono that ask for the Waza the filter picks.
 void MenuFile::BuildListKind15() {
     s32 wazaKind;
     u16 k;
@@ -10792,6 +10913,7 @@ void MenuFile::PrintSelectedDetail() {
     }
 }
 
+// Fills the side panel for a Pokemon, page one or two; details of one not yet captured show a stand-in text.
 void MenuFile::PrintFilePokemonDetail(s32 entry) {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     u16 nameTile = 125;
@@ -10993,6 +11115,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     FreeBlock(textBuffer);
 }
 
+// Fills the side panel for a Yakumono: its name, its description and the count of reactions seen.
 void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     YakumonoZukanEntry zukanEntry = mListData.mYakumonoEntries[entry];
@@ -11058,6 +11181,7 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     FreeBlock(textBuffer);
 }
 
+// Slides the side panel out of view, refills it there and slides it back, or keeps it away while the list moves.
 void MenuFile::UpdateDetailSlide() {
     switch (mDetailSlideState) {
         case MENU_FILE_DETAIL_SLIDE_STATE_OUT:
@@ -11206,6 +11330,7 @@ CaptureWinObj::~CaptureWinObj() {
     }
 }
 
+// Steps one capture window: waits, slides it in, plays its opening, runs it, then closes it and slides it out.
 void CaptureWinObj::UpdateWindow() {
     Obj *windowObj = mWindowObj;
     if (windowObj != 0) {
@@ -11221,6 +11346,7 @@ void CaptureWinObj::UpdateWindow() {
                 }
                 break;
             case CAPTURE_WIN_STATE_SLIDE_IN:
+                // Sliding in; once there it counts down before the opening animation plays.
                 if (mX > mTargetX) {
                     mX = mX - 16;
                     if (mX < mTargetX) {
@@ -11278,6 +11404,7 @@ void CaptureWinObj::UpdateWindow() {
                 if (mDelayTimer != 0) {
                     mDelayTimer = mDelayTimer - 1;
                 } else {
+                    // Closing is done: after a short wait it slides back off.
                     if (mX > mTargetX) {
                         mX = mX - 16;
                         if (mX < mTargetX) {
@@ -11617,6 +11744,7 @@ void CaptureExpWinObj::HideContents() {
     SetObjPosition(mIconObj, -64, -200);
 }
 
+// Runs each frame: holds the first colours of the window for a second, then flickers between its three sets.
 void CaptureExpWinObj::UpdateContents() {
     if (mFlashFrames == 0) {
         QueueSubObjPalette(mWindowObj, *mPalettes, 32);
@@ -11640,6 +11768,7 @@ void CaptureExpWinObj::UpdateContents() {
     mFlashFrames = mFlashFrames + 1;
 }
 
+// Loads the three layers of the capture screen and shows the Pokemon it was opened for, if any.
 MenuCapture::MenuCapture(const MenuParams &params)
     : MenuBase(params), mUnk_3b68(0), mCapture1File(0), mCapture3File(0), mCapture2File(0), mUnk_3b78(0),
       mCapture1Bg(0), mCapture3Bg(0), mCapture2Bg(0), mUnk_3c18(0), mCapture3PaletteFile(0), mColorPaletteFile(0),
@@ -11739,6 +11868,7 @@ MenuCapture::~MenuCapture() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
 }
 
+// Each frame of the capture screen: steps the icons, windows, palette cycle and picture, then handles the touches.
 s32 MenuCapture::UpdateMenu() {
     MenuCapture *menu = this;
     s32 iconKind;
@@ -11747,6 +11877,7 @@ s32 MenuCapture::UpdateMenu() {
     menu->mNameWindow.UpdateWindow();
     menu->mTimeWindow.UpdateWindow();
     menu->mExpWindow.UpdateWindow();
+    // The background palette moves on a row every fifteen frames.
     menu->mPaletteFrames += 1;
     if (menu->mPaletteFrames >= 15) {
         menu->mPaletteFrames = 0;
@@ -11866,6 +11997,7 @@ s32 MenuCapture::GetMenuPick(s32 x, s32 y) {
     return -1;
 }
 
+// Opens the capture screen's icon sets; which icons show depends on a running competition and the player.
 void MenuCapture::OpenMenuIconSet(s32 setIndex) {
     MenuCapture *menu = this;
     MenuIcon **iconSlot;
@@ -11887,6 +12019,7 @@ void MenuCapture::OpenMenuIconSet(s32 setIndex) {
             bottomLeftIndex = FindMenuIcon(&menu->mMenuIcons, 22);
             topRightIndex = FindMenuIcon(&menu->mMenuIcons, 24);
             if (bottomRightIndex == -1) {
+                // Three icons leave to points just past the screen's corners; two of them also enter from there.
                 bottomRightIndex = FindMenuIcon(&menu->mMenuIcons, 19);
             }
             if (bottomRightIndex != -1) {
@@ -12095,6 +12228,7 @@ void MenuCapture::HideMenuCapturePokemon() {
     }
 }
 
+// Animates the captured Pokemon's picture: in from the right, a hop, standing and bobbing, then away again.
 void UpdateCapturePicture(MenuCapture *owner) {
     MenuCapture *menu = owner;
     s32 x;
@@ -12108,6 +12242,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
                 PrintCaptureNames(owner);
             }
             break;
+        // Flying in: moves left while falling faster each step.
         case MENU_CAPTURE_PICTURE_STATE_ENTER:
             menu->mPictureFrames += 1;
             x = (s16) GetMenuPictureX(gMenuMgr);
@@ -12127,6 +12262,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
             }
             SetMenuPicturePosition(gMenuMgr, 78, 130 - menu->mPictureBobY);
             break;
+        // A small hop on landing.
         case MENU_CAPTURE_PICTURE_STATE_HOP: {
             menu->mPictureFrames += 1;
             if (menu->mPictureFrames < 5) {
@@ -12144,6 +12280,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
                 owner->HideMenuCapturePokemon();
             }
             break;
+        // Flying off to the left, after which the next Pokemon can be shown.
         case MENU_CAPTURE_PICTURE_STATE_LEAVE:
             menu->mPictureFrames += 1;
             x = (s16) GetMenuPictureX(gMenuMgr);
@@ -12296,6 +12433,7 @@ void LoadCaptureColorPalette(MenuCapture *owner, s32 lineType) {
     }
 }
 
+// Bobs the picture a pixel at a time, slow then fast then slow, pauses and turns back.
 void UpdateCapturePictureBob(MenuCapture *owner) {
     MenuCapture *menu = owner;
     u16 bobFrames = menu->mBobFrames;
@@ -12577,6 +12715,7 @@ void LoadContestBg(MenuContest *menu) {
     }
 }
 
+// Loads the contest screen's art once and makes the label, the time digits and marks, the score and the removed count.
 void LoadContestObjs(MenuContest *owner) {
     DataFile data;
     CompressibleFile file;
@@ -12681,6 +12820,7 @@ void PrintContestLabels(MenuContest *menu) {
                       menu->mTextPrinter.mPixelsSize);
 }
 
+// Draws the trial time as minutes, seconds and hundredths, in a second palette for the last ten seconds.
 void MenuContest::UpdateContestTimeDisplay() {
     u32 time;
     s32 pendingAmount;
@@ -12689,6 +12829,7 @@ void MenuContest::UpdateContestTimeDisplay() {
     u32 hundredths;
     s32 i;
 
+    // The pending amount drops by at most twenty a frame; each step goes to the mode, which does nothing with it.
     pendingAmount = mPendingAmount;
     if (pendingAmount != 0) {
         if (pendingAmount < 20) {
@@ -12699,6 +12840,7 @@ void MenuContest::UpdateContestTimeDisplay() {
             mPendingAmount = mPendingAmount - 20;
         }
     }
+    // The time shown is capped just under ten minutes.
     time = gModeMgr->GetPlayerTrialTime(0);
     if (time >= 0x8ca0) {
         time = 0x8c9f;
@@ -12765,6 +12907,7 @@ void MenuContest::UpdateContestScoreDisplay() {
     }
 }
 
+// Redraws the count of removed things when it changes, without leading zeros.
 void MenuContest::UpdateContestRemovedDisplay() {
     u32 removedCount;
     s32 i;
@@ -12841,6 +12984,7 @@ MenuClearChecker::~MenuClearChecker() {
     QueueCallOneArg(gCallQueue, 0x56, 1);
 }
 
+// Each frame of the record screen: moves its four rows with the scroll bar and leaves on the close button or a key.
 s32 MenuClearChecker::UpdateMenu() {
     s32 touchX;
     s32 touchY;
@@ -12882,6 +13026,7 @@ s32 MenuClearChecker::UpdateMenu() {
             touchX = gInputMgr->mInput.mTouchX;
             touchY = gInputMgr->mInput.mTouchY;
             UpdateScrollBar(&mScrollBar, touchX, touchY);
+            // The next scroll step waits until the rows have stopped.
             if (mRowsMoving == 1) {
                 for (i = 0; i < 4; i++) {
                     if (mRowObjs[i]->mCursorObj.mDelayed != 0) {
@@ -12902,6 +13047,7 @@ s32 MenuClearChecker::UpdateMenu() {
                     lastRow = oldScroll + 3;
                     reusedIndex = lastRow % 4;
                     if (oldScroll < barScroll) {
+                        // A jump of several lines redraws all four rows; one step redraws only the row coming in.
                         if (barScroll - oldScroll > 1) {
                             mScroll = barScroll - 1;
                             jumpDownParked = 0;
@@ -13070,6 +13216,7 @@ void MenuClearChecker::ReleaseBg() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
 }
 
+// Loads the close button and the four reused rows, fills the first four lines and sets the scroll bar's range.
 void LoadClearCheckerIcons(MenuClearChecker *owner) {
     DataFile data;
     CompressibleFile file;
@@ -13185,12 +13332,14 @@ void PrintClearCheckerButtonLabel(MenuClearChecker *menu) {
                       menu->mTextPrinter.mPixelsSize);
 }
 
+// Draws one line of the record list into a row: its title and its value, capped at the line's maximum.
 void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineIndex) {
     u32 value;
     u32 statId;
     u32 valueMax;
     u32 titleOffset;
     u32 valueOffset;
+    // This line's text names one of two Pokemon, by the kind of player.
     if (lineIndex == 9) {
         if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
             gMessageTextMgr->mSpeciesNo1 = 180;
@@ -13199,6 +13348,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
         }
     }
     value = 0;
+    // Most lines name a single statistic to read; the others get their value here.
     statId = gClearCheckerRows[lineIndex].mStatId;
     if (statId != 0) {
         u32 statGroup = statId & 0x0f000000;
@@ -13220,6 +13370,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
                 break;
 
             case 6:
+                // The total line length, converted to the unit shown.
                 value = ConvertLineLength(GetSignedStat64(gPlayStats, 0x14000003)) * 33 / 10 / 100;
                 break;
 
@@ -13301,6 +13452,7 @@ void StartClearCheckerScroll(MenuClearChecker *menu, int scrollState) {
     QueueCallTwoArgs(gCallQueue, 0x61, 0, menu->mScrollY);
 }
 
+// Lists the dictionary entries the player has unlocked, then loads the screen at its last scroll.
 MenuDictionary::MenuDictionary(const MenuParams &params)
     : MenuBase(params), mTitleBgFile(0), mListBgFile(0), mEntryBgFile(0), mZitenBgFile(0), mPictureFile(0), mTitleBg(0),
       mViewBg(0), mZitenBg(0), mPictureBg(0), mRowButtonFile(0), mRowMarkFile(0), mCloseButtonFile(0),
@@ -13347,6 +13499,7 @@ MenuDictionary::MenuDictionary(const MenuParams &params)
 
 MenuDictionary::~MenuDictionary() {
     WhitePaletteCursorObj *closeButton;
+    // The list opens at the same place next time.
     gMenuMgr->mDictionaryScroll = mScroll;
     DeleteDictionaryRowButtons(this);
     DeleteDictionaryArrows(this);
@@ -13566,6 +13719,7 @@ void LoadDictionaryPicture(MenuDictionary *menu, s32 pictureIndex) {
     }
 }
 
+// Loads the art for the rows, row marks, arrows and close button, makes the button and sets up the scroll bar.
 void LoadDictionaryIcons(MenuDictionary *menu) {
     DataFile data;
     CompressibleFile file;
@@ -13621,6 +13775,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
     }
 }
 
+// Makes the six row buttons and their marks; five rows show at a time and the sixth slides in.
 void CreateDictionaryRowButtons(MenuDictionary *menu) {
     DataFile data;
     CompressibleFile file;
@@ -13750,6 +13905,7 @@ void PrintDictionaryTitle(MenuDictionary *menu, u16 *text) {
     LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mTitleBg)) + 0x400, menu->mTextPrinter.mPixelsSize);
 }
 
+// Breaks the entry's text at line ends or at full width into eight rows of alternating colour.
 void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
     u16 *line;
     s32 i;
@@ -13790,6 +13946,7 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
             }
         }
     }
+    // Rows past the end of the text are drawn blank.
     line[0] = 0;
     for (; k < 8; k++) {
         SetTextBuffer((&menu->mTextPrinter), 30, 2, menu->mTextPixels);
@@ -13846,6 +14003,7 @@ void PrintDictionaryButtonLabel(MenuDictionary *menu) {
                       menu->mTextPrinter.mPixelsSize);
 }
 
+// Draws an entry's title into the object graphics of one of the six row buttons.
 void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
     FontHolder *holder;
     s32 dest;
@@ -13926,6 +14084,7 @@ static inline s32 GetDictionaryRowButtonX(Obj *rowButton) {
     return GetObjX(rowButton);
 }
 
+// Runs the dictionary list: builds it, scrolls with the scroll bar, opens a picked entry or closes.
 s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
     s32 i;
     s32 firstButtonIndex;
@@ -13950,6 +14109,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                                      mListEntries[mScroll + i]) == 0);
                 SetCursorObjFollowObj(&mRowButtons[buttonIndex]->mCursorObj, mRowMarkObjs[buttonIndex], -93, 0);
             }
+            // The scroll bar only has a range when more entries are known than fit.
             if (mEntryCount > 5) {
                 SetupScrollBar(&mScrollBar, mEntryCount - 5, mScroll);
             } else {
@@ -13988,6 +14148,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             if (mRowsMoving == 0) {
                 barScroll = mScrollBar.mScroll;
                 oldScroll = mScroll;
+                // A jump of more than one row redraws every button; one step redraws only the one coming into view.
                 if (barScroll != oldScroll) {
                     reusedIndex = (oldScroll + 5) % 6;
                     if (oldScroll < barScroll) {
@@ -14153,6 +14314,7 @@ inline BgMgr::~BgMgr() {
     gBgMgr = 0;
 }
 
+// Each frame of one dictionary entry: draws it, steps to the entry before or after, or goes back to the list.
 s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y) {
     switch (menu->mState) {
         case MENU_DICTIONARY_STATE_INIT:
@@ -14368,6 +14530,7 @@ void ChangeOpenMenu(MenuMgr *mgr, s32 menuId) {
     CreateMenu(mgr, menuId, mgr->mParams);
 }
 
+// Makes the menu object for a menu number and records it as the current menu.
 void CreateMenu(MenuMgr *mgr, s32 menuId, const MenuParams &params) {
     switch (menuId) {
         case 1:
@@ -14475,6 +14638,7 @@ void RequestPlayerMenu(MenuMgr *mgr) {
     }
 }
 
+// Takes a menu request from the game: switches the menu or opens buttons in it; the player menu ignores all.
 void RequestMenuByKind(MenuMgr *mgr, s32 kind, s32 x, s32 y, u8 pokeIconOnly) {
     if (mgr->mMenuId == 3) {
         return;
@@ -14531,6 +14695,7 @@ void RequestMenuByKind(MenuMgr *mgr, s32 kind, s32 x, s32 y, u8 pokeIconOnly) {
             RequestNextMenu(mgr, 28);
             break;
         case 17:
+            // The town buttons open in the mini map, which is opened first when another menu is up.
             if (mgr->mMenuId == 2) {
                 mgr->mMenu->OpenMenuIconSet(29);
             } else {
@@ -14750,6 +14915,7 @@ void ClearMenuYesChosen(MenuMgr *mgr) {
     mgr->mYesChosen = 0;
 }
 
+// Shows a Pokemon's picture in the menus; a picture number of zero hides it.
 void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
     DataFile data;
     CompressibleFile file;
@@ -14761,6 +14927,7 @@ void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
         }
         SetObjParked(mgr->mPicture, 1);
     } else {
+        // The same picture is not loaded again, only restarted.
         if (mgr->mPokemonPictureId == pokemonPictureId && reload == 0) {
             if (mgr->mPicture->mLoaded != 0) {
                 ReleaseSubTextureObj(mgr->mPicture);
@@ -14779,6 +14946,7 @@ void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
             DC_FlushRange(buffer, GetFileDataSize(&file));
             LoadDataFileData(&data, buffer, GetFileDataSize(&file));
             fileNames = FindDataFileEntry(&data, "pokemon_filename");
+            // These two pictures pick their standing animation by name.
             if ((u32) (pokemonPictureId - 28) <= 1) {
                 LoadSubTextureObjEntry(mgr->mPicture, ((char **) fileNames)[pokemonPictureId], "standObjDesc", 1);
             } else {
@@ -14799,6 +14967,7 @@ void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
     mgr->mYakumonoPictureId = 0;
 }
 
+// Like the plain picture display, but with the animation given by name.
 void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char *entryName, s32 reload) {
     DataFile data;
     CompressibleFile file;

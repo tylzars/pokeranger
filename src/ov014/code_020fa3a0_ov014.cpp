@@ -74,6 +74,7 @@ static const char *gDictionarySubBgNames[66] = {"mainmenu/ziten_hyousi_BG.dat", 
 
 #pragma thumb on
 
+// Returns the shared font holder, loading the menu font into it if it holds none.
 static inline FontHolder *LoadDictionaryFont() {
     FontHolder *font;
     font = LoadFont(0);
@@ -84,6 +85,7 @@ void ModeDictionaryVBlank() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
+// Sets up video memory, both screens, sounds and music for the dictionary.
 ModeDictionaryInit::ModeDictionaryInit() {
     QueueClearVideoMemory(*this);
     SetTexBank(*this, 3);
@@ -130,6 +132,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     SetIntrHandler(1, ModeDictionaryVBlank);
 }
 
+// Lists the entries the player has unlocked and loads the list screen.
 ModeDictionary::ModeDictionary()
     : mRangerDict1File(0), mRangerDict2File(0), mRangerDict3File(0), mZitenTXFile(0), mSubBgFile(0), mRangerDict1Bg(0),
       mPageBg(0), mSubTextBg(0), mSubBg(0), mRowButtonFile(0), mUnreadMarkFile(0), mBackButtonFile(0),
@@ -163,6 +166,7 @@ ModeDictionary::ModeDictionary()
     LoadZitenObjs();
 }
 
+// Frees the buttons, marks and every file the dictionary loaded.
 ModeDictionary::~ModeDictionary() {
     s32 i;
     CursorObjBase *button;
@@ -295,6 +299,7 @@ void ModeDictionary::LoadSubBgs() {
     }
 }
 
+// Loads the main screen backgrounds, reading only the files not yet held.
 void ModeDictionary::LoadMainBgs() {
     DataFile pack;
     CompressibleFile file;
@@ -378,6 +383,7 @@ void ModeDictionary::LoadSubBgByIndex(u32 index) {
     }
 }
 
+// Loads the list screen's row buttons, unread marks and back button, creating each only once.
 void ModeDictionary::LoadListObjs() {
     DataFile pack;
     CompressibleFile file;
@@ -388,6 +394,7 @@ void ModeDictionary::LoadListObjs() {
     Obj *mark;
     ClearDataFile(&pack);
     InitFile(&file);
+    // The key layout moves the buttons.
     if (gGameData->mKeyLayout == 0) {
         buttonX = 142;
         markX = 22;
@@ -471,6 +478,7 @@ void ModeDictionary::LoadListObjs() {
     }
 }
 
+// Loads the frame and icon that one kind of entry page shows, leaving both parked.
 void ModeDictionary::LoadZitenObjs() {
     DataFile pack;
     CompressibleFile file;
@@ -530,6 +538,7 @@ void ModeDictionary::PrintTitle() {
     LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mRangerDict1Bg)) + 0x4c0, mTextPrinter.mPixelsSize);
 }
 
+// Splits an entry's text into lines, prints each on the page and blanks the lines left over.
 void ModeDictionary::PrintBody(u16 *text) {
     u16 *lineText;
     s32 line;
@@ -543,6 +552,7 @@ void ModeDictionary::PrintBody(u16 *text) {
     pos = 0;
     length = 0;
     line = 0;
+    // A line ends at a newline, at the end of the text or when it is full.
     while (text[pos] != 0 && line < DICTIONARY_BODY_LINE_COUNT) {
         lineText[length++] = text[pos++];
         if (length == DICTIONARY_BODY_LINE_CHARS || text[pos] == '\n' || text[pos] == 0) {
@@ -550,6 +560,7 @@ void ModeDictionary::PrintBody(u16 *text) {
             SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
             font = LoadFont(0);
             SetTextFont(&mTextPrinter, font->mFont);
+            // Alternate lines use a different colour.
             if ((line & 1) != 0) {
                 SetTextColors(&mTextPrinter, 1, 4, 3);
             } else {
@@ -570,6 +581,7 @@ void ModeDictionary::PrintBody(u16 *text) {
             }
         }
     }
+    // Draw empty lines to erase what was there.
     lineText[0] = 0;
     for (; line < DICTIONARY_BODY_LINE_COUNT; line++) {
         SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
@@ -675,6 +687,7 @@ BOOL ModeDictionary::IsBackPressed(s32 touchX, s32 touchY) {
     return FALSE;
 }
 
+// Runs every frame on the dictionary's list: scrolls the rows and opens a tapped entry, marking it read.
 FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
     s32 i;
     s32 rowButton;
@@ -684,6 +697,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
     u8 oldScroll;
     switch (mStep) {
         case DICTIONARY_STEP_SETUP:
+            // The row buttons are reused in a ring as the list scrolls.
             rowButton = mScroll % DICTIONARY_ROW_COUNT;
             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                 button = (rowButton + i) % DICTIONARY_ROW_COUNT;
@@ -718,6 +732,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             break;
         case DICTIONARY_STEP_INPUT:
             UpdateScrollBar(&mScrollBar, touchX, touchY);
+            // Ignore the scroll bar until the rows have stopped sliding.
             if (mScrolling == TRUE) {
                 for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                     if (mRowButtons[i]->mDelayed != 0) {
@@ -737,6 +752,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 if (newScroll != oldScroll) {
                     button = (oldScroll + 5) % DICTIONARY_ROW_COUNT;
                     if (oldScroll < newScroll) {
+                        // A jump of several entries redraws every row and slides them in from one row away.
                         if (newScroll - oldScroll > 1) {
                             mScroll = newScroll - 1;
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
@@ -755,6 +771,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                                  : FALSE);
                             }
                         } else {
+                            // A single step only fills the row that comes into view.
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
                                                              mParamTable[mEntryIds[oldScroll + 5]].mNameId));
                             SetObjParked(
@@ -883,6 +900,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
     }
+    // The unread marks follow their rows.
     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
         coord = GetObjY(mRowButtons[i]);
         SetObjPosition(mUnreadMarks[i], GetObjX(mUnreadMarks[i]), coord);
@@ -890,6 +908,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
     return NULL;
 }
 
+// Shows an entry page until the player goes back to the list.
 FactoryBase *ModeDictionary::UpdateDetailState1() {
     s32 touchX;
     s32 touchY;
@@ -934,6 +953,7 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
     return NULL;
 }
 
+// Shows an entry page until the player goes back to the list.
 FactoryBase *ModeDictionary::UpdateDetailState2() {
     s32 touchX;
     s32 touchY;
@@ -978,6 +998,7 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
     return NULL;
 }
 
+// Shows an entry page, with a frame and icon over it, until the player goes back to the list.
 FactoryBase *ModeDictionary::UpdateDetailState3() {
     s32 touchX;
     s32 touchY;

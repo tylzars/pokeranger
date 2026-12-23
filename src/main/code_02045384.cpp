@@ -11,6 +11,7 @@
 
 #pragma thumb on
 
+// Draws the chain's segments with their owner's tint and alpha.
 void DrawSegmentChain(SegmentChain *chain) {
     u16 color;
     s32 hiddenDefault;

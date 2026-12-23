@@ -55,6 +55,7 @@ void DrawLineStripIfPoints(CaptureLine *line, LinePoint *points, s32 segmentCoun
     }
 }
 
+// Draws a line as a chain of textured quads between the left and right edge points.
 void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 depth, u8 scrolls) {
     s32 texturePosition = 0xf800;
     s32 polygonId;
@@ -64,6 +65,7 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
     s32 previousRightY;
     s32 point;
     Unk02022808D *edge;
+    // A scrolling line shifts its texture every frame, though two line types keep it still.
     if (scrolls != 0) {
         if (line->mType != 3 && line->mType != 6) {
             texturePosition = ((line->mTextureScroll >> 12 & 15) << 12) - 0x800;
@@ -164,6 +166,7 @@ static inline Vec3 GetLoopViewOrigin() {
     return zero;
 }
 
+// Counts a loop for every capturable Pokemon the drawn loop surrounds; TRUE when there is one.
 BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount) {
     Vec3 viewOrigin;
     Pokemon *inside[10];
@@ -185,6 +188,7 @@ BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCoun
             s32 crossings = 0;
             s32 isInside;
             s32 segment;
+            // Inside means that rays to the left and upward both cross the loop an odd number of times.
             for (segment = 0; segment < pointCount - 1; segment++) {
                 point = &points[segment];
                 if (DoesSegmentCross(x, z, -100, z, point->mSignedX, point->mSignedY, points[segment + 1].mSignedX,

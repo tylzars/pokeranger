@@ -83,6 +83,7 @@ static inline Vec3 GetProbeMapOrigin(Map *map) {
     return map->mOrigin;
 }
 
+// Tells whether a circle can stand at the position: an open cell of the map with no wall inside the radius.
 extern "C" BOOL IsProbeFreeAt(MapColl &probe, Vec3 *position, s32 radius) {
     s32 localPos[2];
     s32 cell[2];
@@ -102,6 +103,7 @@ extern "C" BOOL IsProbeFreeAt(MapColl &probe, Vec3 *position, s32 radius) {
     s32 minZ = localPos[1];
     s32 maxX = localPos[0];
     s32 maxZ = localPos[1];
+    // The box of cells to test reaches a little past the radius.
     s32 margin = radius + 0x800;
     minX -= margin;
     minZ -= margin;
@@ -252,6 +254,7 @@ extern "C" BOOL MoveAndSidestepAtWalls(MapColl &probe, Vec3 *start, Vec3 *target
     return hit;
 }
 
+// Sweeps from start to target; after a wall hit the move slides once along the wall. TRUE if a wall was hit.
 extern "C" BOOL MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
@@ -308,6 +311,7 @@ extern "C" BOOL MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target
             VEC_CrossProduct(&normalCopy, &slide, &normalCopy);
             cross = normalCopy;
             along = VEC_Mag(&cross);
+            // No direction along the wall is left when the hit is head on.
             if (along == 0) {
                 Vec3 headOnStop;
                 headOnStop = from;
@@ -347,12 +351,14 @@ extern "C" BOOL MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target
     return hit;
 }
 
+// Steps the animations of a map background and marks its palette or screen map for upload when they change.
 extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
     s32 i;
     u32 changed;
     if (mapBg->mCharsBlock != 0) {
         for (i = 0; i < MAP_BG_ANIM_COUNT; i++) {
             BgAnimSlotSetup setup;
+            // Animations read one set of the graphics and write the other; a flag picks which is which.
             if (mapBg->mParams.mAnimsWriteCopies != 0) {
                 setup.mSourcePalette = mapBg->mParams.mPalette;
                 setup.mSourceScreenMap = mapBg->mParams.mScreenMap;
@@ -393,6 +399,7 @@ extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
     }
 }
 
+// Follows the scroll position of a map background: queues the uploads that are due and places the layer.
 extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
     s32 scrollX;
     s32 scrollY;
@@ -441,6 +448,7 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         }
         mapBg->mWindowOffsetX = scrollX - mapBg->mLoadedScrollX;
         mapBg->mWindowOffsetY = scrollY - mapBg->mLoadedScrollY;
+        // A new window of the map is loaded when the screen map is marked for upload or the view has moved too far.
         if (mapBg->mParams.mIsBlank != 0 || GetBgCellTiles(&mapBg->mParams) == 0) {
             if (mapBg->mScreenMapUploadPending != 0 ||
                 ComputeAbs(mapBg->mWindowOffsetX) > (mapBg->mVramMapWidth << 2) - 128 ||
@@ -469,6 +477,7 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         scrollX = mapBg->mWindowOffsetX + ((mapBg->mWindowCellWidth * cellTiles) << 2);
         scrollY = mapBg->mWindowOffsetY + ((mapBg->mWindowCellHeight * cellTiles) << 2);
     }
+    // Only BG2 and BG3, the affine layers, are placed here, together with their scale.
     if (mapBg->mBgNumber == 2) {
         SetScaleMatrix2x2(gBg2Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
         QueueCallFiveArgs(gCallQueue, 99, (s32) &gBg2Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);

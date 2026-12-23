@@ -31,6 +31,7 @@ LineScrollMgr::LineScrollMgr() {
     SetLineScrollEnabled(this, TRUE);
 }
 
+// Steps the strength of a wave line scroll: it swells, holds for its time and dies away.
 void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer) {
     u32 *params = (u32 *) &gLineScrollLayers[layer].mOffset;
     switch (GetLineScrollLayerState(layer)) {

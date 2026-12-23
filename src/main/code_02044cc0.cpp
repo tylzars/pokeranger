@@ -8,6 +8,7 @@
 
 #pragma thumb on
 
+// Keeps a hit area at each set spot along the chain, on only while its owner can be captured.
 void UpdateSegmentHitAreas(SegmentChain *chain) {
     if (chain->mOwner->GetCharacterKind() == 5) {
         return;

@@ -126,6 +126,7 @@ MessageWindowObject::MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc) : Obj
             SetObjParked(this, FALSE);
             SetObjDesc(this, mDesc, mPaletteCount, TRUE);
             break;
+        // The other kinds pick an animation from the sprite set handed in.
         default:
             mPaletteCount = 4;
             SetObjDesc(this, desc, mPaletteCount, TRUE);
@@ -221,6 +222,7 @@ MessageWindow::~MessageWindow() {
     mSourceObject = NULL;
     RemoveMessageWindow(gMessageWindowMgr, this);
 }
+// Sets up a new message window: placement, speeds, colours, buffers, font and sounds.
 void MessageWindow::InitWindow(MessageWindowParams *params) {
     CompressibleFile file;
     MissionState *missionState;
@@ -257,6 +259,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     mObjects = NULL;
     mNextCode = NULL;
     mPrintTimer = 0;
+    // A faster text setting means a shorter delay per character.
     mCharDelay = 3 - gGameData->mTextSpeed;
     mNewlineDelay = 7;
     mSavedCharDelay = 0;
@@ -274,6 +277,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     InitMessageBitmap(this, params->mWidth, params->mHeight, 0);
     fonts = gFontHolder;
     fontId = params->mFontId;
+    // The font is loaded on first use and then kept.
     if (fonts[fontId].mFont == NULL) {
         entry = gMenuFontTable;
         for (i = 0; i < 1; i++) {
@@ -369,6 +373,7 @@ void MessageWindow::LoadStyle() {
         bgNum = mBgNumber;
         gMessageBgLoadFuncs[bgNum][1]((s32) mBorderCharsFile, GetBlockOffset(mBorderCharsBlock), size);
     }
+    // The style picks one palette row of each of the two files.
     if (OpenCompressibleFile(&file, gMessageWindowStyles[mStyle].mFirstPaletteFileName)) {
         if (mFirstPaletteData != NULL) {
             FreeBlock(mFirstPaletteData);
@@ -671,6 +676,7 @@ static inline s32 GetAllowedPressedKeys(InputMgr *inputMgr) {
     return GetPressedKeys(input) & GetTouchOrKeyMask(input);
 }
 
+// Prints message text each frame, obeying its embedded codes until the next delay or wait.
 void MessageWindow::ExecCodes() {
     MessageColorsView words1;
     MessageColorsView words2;
@@ -681,6 +687,7 @@ void MessageWindow::ExecCodes() {
     s32 x;
     s32 y;
     Unk02001af4 *keys;
+    // Holding a key or the screen speeds printing up, but only while text is at the normal speed.
     if (mCharDelay == (u16) (3 - gGameData->mTextSpeed) &&
         (keys = &gInputMgr->mDirectInput, (GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0)) {
         if (mKeyDownEnabled != FALSE && mKeyDownFrames < 250) {
@@ -698,8 +705,10 @@ void MessageWindow::ExecCodes() {
     while (mPrintTimer == 0) {
         code = *mNextCode;
         switch (code) {
+            // End of the text: wait for a press, then stop or hide the window, depending on its kind.
             case MSG_CODE_END:
                 isPressed = GetAllowedPressedKeys(gInputMgr) ? TRUE : FALSE;
+                // No press is taken in the same frame as text was printed.
                 if (printedCount != 0) {
                     isPressed = FALSE;
                 }
@@ -729,6 +738,7 @@ void MessageWindow::ExecCodes() {
             case MSG_CODE_CLEAR:
                 Reset();
                 break;
+            // Show the prompt icon after the text and wait for a press.
             case MSG_CODE_KEY_WAIT:
                 x = mPenX;
                 y = mPenY;
@@ -755,6 +765,7 @@ void MessageWindow::ExecCodes() {
                 mPrintTimer = 1;
                 mWindowFlags = mWindowFlags | MESSAGE_WINDOW_STOPPED;
                 break;
+            // Highlighted text is printed all at once; the previous speed is kept for later.
             case MSG_CODE_HIGHLIGHT_ON:
                 if (mSavedCharDelay == 0) {
                     mSavedCharDelay = mCharDelay;
@@ -886,6 +897,7 @@ void MessageWindow::ExecCodes() {
                 }
                 break;
         }
+        // A waiting code is read again next frame.
         if (isWaiting == FALSE && mNextCode != NULL) {
             mNextCode = mNextCode + 1;
         }
@@ -1195,6 +1207,7 @@ void UploadNonBlankCells(MessageWindowMgr *mgr, s32 bgNum, u32 blankTile) {
     }
 }
 
+// Updates every message window, redraws a changed layer and deletes the windows marked for it.
 void UpdateMessageWindows(MessageWindowMgr *mgr) {
     s32 i;
     s32 dirtyIndex;
@@ -1208,6 +1221,7 @@ void UpdateMessageWindows(MessageWindowMgr *mgr) {
             UpdateMessageWindow(mgr->mWindows[i]);
         }
     }
+    // Only one background layer is rebuilt per call.
     for (j = 0; j < 8; j++) {
         MessageWindow *window = mgr->mWindows[j];
         if (window != NULL && (window->mWindowFlags & MESSAGE_WINDOW_DIRTY) != 0 && window->mTextCharsBlock != NULL) {

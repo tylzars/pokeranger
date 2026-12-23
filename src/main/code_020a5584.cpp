@@ -289,6 +289,7 @@ void ScriptControlLookPlayer::func_v2(Character *ownerAddress) {
     }
 }
 
+// Wanders about the spot it started from, picking a new point there every few seconds.
 void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
     Character *character = ownerAddress;
     if (mHomePending != 0) {
@@ -310,6 +311,7 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
         s32 range;
         u32 span;
         mPickTimer = RandomBelow(&gMapMgr->mRandom, 0x12c) + 0x12c;
+        // Characters listed by the mission have their own walking range.
         range = 0x4000;
         if (character->GetCharacterKind() == 2) {
             s32 i = character->GetCharacterId();

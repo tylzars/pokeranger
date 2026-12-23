@@ -216,6 +216,7 @@ inline SaveDialog1::SaveDialog1(s32 textId) : SaveDialog(textId) {}
 
 inline SaveDialog0::SaveDialog0(s32 textId) : SaveDialog(textId) {}
 
+// Walks the steps after the staff roll: the Ranger Net unlock, save dialogs and saving.
 FactoryBase *ModeSaveComplete::UpdateMode() {
     UpdateMessageWindows(gMessageWindowMgr);
     if (mCurrentState == NULL) {
@@ -258,6 +259,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
                 mCurrentState = new SaveDialog2(0x012e008f);
             }
         } else if (dynamic_cast<SaveDialog2 *>(mCurrentState) != NULL) {
+            // Every refusal leads here, which leaves for the title or starts the prompts over.
             u8 confirmed = dynamic_cast<SaveDialog2 *>(mCurrentState)->mUnk_0c.mConfirmed;
             delete mCurrentState;
             if (confirmed != FALSE) {

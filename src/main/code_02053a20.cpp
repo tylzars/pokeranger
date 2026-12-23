@@ -107,6 +107,7 @@ void MapCamera::PlaceInMap(Map *map) {
     CopyPosition(&mCamera.mLookAt, &lookAt);
 }
 
+// Moves the look-at to the camera's goal, blending from the start point while a blend runs.
 void MapCamera::AdvanceLookAt() {
     if (mEnabled == 0) {
         return;

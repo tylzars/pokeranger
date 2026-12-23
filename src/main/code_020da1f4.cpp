@@ -12,6 +12,7 @@ static inline u8 GetActionCode(u8 *cursor) {
     return *cursor & EXCEPTION_ACTION_CODE_MASK;
 }
 
+// Moves to the next cleanup action of an unwinding exception, going up a frame when needed.
 u8 AdvanceUnwindAction(Unk020da588E *walk) {
     Unk020da588D *state;
     u8 code;
@@ -33,6 +34,7 @@ u8 AdvanceUnwindAction(Unk020da588E *walk) {
             }
             break;
         }
+        // Skip over the current action's packed operands, whose layout depends on its kind.
         switch (((ActionByte *) cursor)->mCodeFlags & EXCEPTION_ACTION_CODE_MASK) {
             case EXCEPTION_ACTION_DESTROY_LOCAL:
                 cursor = ReadPackedSigned(cursor + 1, &operands.mUnk_00);
@@ -130,6 +132,7 @@ u8 AdvanceUnwindAction(Unk020da588E *walk) {
         }
         break;
     }
+    // Branch actions only jump elsewhere in the table.
     info = &walk->mUnk_00;
     while ((code = GetActionCode(info->mUnk_08)) == EXCEPTION_ACTION_BRANCH) {
         ReadPackedSigned(info->mUnk_08 + 1, &operands.mBranchOffset);

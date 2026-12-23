@@ -68,12 +68,14 @@ static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     return TRUE;
 }
 
+// Runs once a frame: the object's commands, its own timed reactions and the end of a reaction.
 void Yakumono::UpdateCurrentState() {
     int isControlled = mControl != 0;
     if (mSpawnsChosen == 0) {
         InitYakumonoSpawns(this);
     }
     SetYakumonoVolumeByDistance(this);
+    // At rest, unless flagged to keep running, it only updates whether it is in view.
     if (mState == YAKUMONO_STATE_REST) {
         if ((mCharacterFlags & 3) == 0) {
             UpdateCharacterInView(this);
@@ -89,6 +91,7 @@ void Yakumono::UpdateCurrentState() {
         AdvanceSegmentChain(mSegmentChain);
     }
     AdvanceYakumonoExtraSpawn(this);
+    // An object under control takes no state action.
     if (isControlled != 0) {
         return;
     }
@@ -97,6 +100,7 @@ void Yakumono::UpdateCurrentState() {
         case YAKUMONO_STATE_DONE:
             break;
         case YAKUMONO_STATE_REST: {
+            // Some objects react on their own after a timer, unless a spawn point of the map placed them.
             if (IsSelfSpawning(this)) {
                 if (CanCountSelfSpawnTimer(this)) {
                     if (mAutoReactTimerDisabled == 0) {
@@ -119,6 +123,7 @@ void Yakumono::UpdateCurrentState() {
         case YAKUMONO_STATE_REACTION_3: {
             int isCommandDone;
             AnimChannelCommand *command = mCommandRunner.mChannels[1].mCommand;
+            // Wait until the reaction's commands are over, then its animation.
             if (command == NULL) {
                 isCommandDone = 1;
             } else if (mCommandRunner.mChannels[1].mWaitTimer == -1) {
@@ -145,6 +150,7 @@ void Yakumono::UpdateCurrentState() {
             if (mPlayerIndex != -1) {
                 RecordPlayerYakumonoReaction(this, mPlayerIndex);
             }
+            // Then remove the object, or swap another one in its place.
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REMOVE) {
                 if (!IsSelfSpawning(this)) {
                     if (mObjectData != 0) {
@@ -185,6 +191,7 @@ void Yakumono::UpdateCurrentState() {
             }
             s16 spawnId;
             MapSpawnMgr *spawnManager = MapAccess::mAccessMap->mSpawnMgr;
+            // Some reactions release a Pokemon, chosen by which of the four reactions played.
             if (mReaction->mSpawnsPokemon != 0) {
                 int i;
                 if (mState == YAKUMONO_STATE_REACTION_0) {
@@ -202,6 +209,7 @@ void Yakumono::UpdateCurrentState() {
                     pokemonId = mUnk_5d4[i].mUnk_10;
                 }
                 spawnId = mSpawnId;
+                // Take a spawn slot so that the same Pokemon is not released twice.
                 if ((mCharacterFlags & 4) == 0) {
                     if (spawnManager != 0) {
                         if (mObjectData != 0) {
@@ -238,6 +246,7 @@ void Yakumono::UpdateCurrentState() {
                     } else if (mUnk_5d4[i].mUnk_1a == 2) {
                         newPokemon->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     }
+                    // When a player caused it, the Pokemon can go straight into a capture.
                     if (IsTriggeredByPlayer() != 0) {
                         if (mReaction->mStartsCapture != 0) {
                             ModeMgr *modeMgr = gModeMgr;
@@ -260,6 +269,7 @@ void Yakumono::UpdateCurrentState() {
                         }
                     }
                 }
+                // Give the new character the spawn slot, inheriting this one's when the object is being removed.
                 Character *spawned = newYakumono != 0 ? (Character *) newYakumono : newPokemon;
                 if (spawned != 0) {
                     if (spawnManager != 0) {
@@ -283,6 +293,7 @@ void Yakumono::UpdateCurrentState() {
                     }
                 }
             }
+            // Show the player the reaction's message and set the script that is to run after it.
             if (IsTriggeredByPlayer() != 0) {
                 gModeMgr->SetHelpMessage(mPlayerIndex, mReaction->mReactionMessageId, this, newYakumono, newPokemon);
                 if (mHelpDoneScriptId != 0) {
@@ -295,6 +306,7 @@ void Yakumono::UpdateCurrentState() {
                 }
             }
             mPlayerIndex = -1;
+            // Rest again, or stay finished.
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REST) {
                 if (mYakumonoData != 0) {
                     SetYakumonoAction(this, mYakumonoData->mActionId);

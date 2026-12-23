@@ -311,6 +311,7 @@ void LoadDefaultMsgWindowKind(MsgWindowMgr *mgr) {
     LoadMsgWindowKind(mgr, 1);
 }
 
+// Loads the border tiles and window palettes of a kind, unless it is already loaded.
 void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
     CompressibleFile charsFile;
     CompressibleFile palFile;
@@ -361,6 +362,7 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
             "window/msgwin9_cl.dat",
             "window/msgwin10_cl.dat",
         };
+        // Some kinds share a file and take different rows of it.
         s32 palRows[MSG_WINDOW_KIND_COUNT] = {
             0, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         };

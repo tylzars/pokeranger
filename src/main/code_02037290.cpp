@@ -21,6 +21,7 @@
 
 #pragma thumb on
 
+// Turns toward the focused spot, then moves on to its effect.
 void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
     Vec3 point;
     Vec3 focus;
@@ -34,6 +35,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
             point.y = focus.y;
             point.z = focus.z;
             mTurnHeading = WrapRadians(GetPointHeading(&point));
+            // A certain animation is let finish first, then it snaps round.
             if (GetAnimation() == 8) {
                 mStep = 2;
             } else {
@@ -102,6 +104,7 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
     }
 }
 
+// Leaps toward its target; after a jump ahead it also turns the way the player faces.
 void Pokemon::UpdateJumpState(Vec3 *velocity) {
     s32 difference;
 

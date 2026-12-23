@@ -18,6 +18,7 @@ static inline void WriteShadowPaletteBase(u32 addr) {
     reg_G3_TEXPLTT_BASE = addr >> 4;
 }
 
+// Draws a shadow as one textured quad, unless it or all shadows are hidden.
 extern "C" void DrawShadowQuad(Shadow *shadow) {
     s32 texLeft;
     s32 texTop;
@@ -34,6 +35,7 @@ extern "C" void DrawShadowQuad(Shadow *shadow) {
     if (gShadowMgr != NULL && gShadowMgr->mHidden != 0) {
         return;
     }
+    // Alpha and texture are only written again when they differ from the last shadow's.
     if (gLastShadowAlpha != alpha) {
         reg_G3_POLYGON_ATTR = 0x130000c0 | (alpha << 16);
         gLastShadowAlpha = shadow->mAlpha;

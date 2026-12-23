@@ -573,6 +573,7 @@ void AnimateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
     }
 }
 
+// Draws a scrolling fog picture over the whole view, as strong as the fade level allows.
 void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY) {
     u32 texels;
     u32 palette;
@@ -614,6 +615,7 @@ void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxA
                 reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
                 reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
                 reg_G3_TEXPLTT_BASE = palette >> 4;
+                // The scroll follows the camera, so the fog stays put on the map.
                 x = ((view.x >> 9) % 128 << 12) + offsetX;
                 y = ((view.z >> 9) % 128 << 12) + offsetY;
                 reg_G3_BEGIN_VTXS = 1;
@@ -721,12 +723,14 @@ void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     }
 }
 
+// Advances the pulsing fog each frame: its pulse, with a rest after each full one, and its scroll.
 void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     s32 angle;
     s32 speedX;
     s32 speedY;
     s32 extra;
 
+    // While the fog fades in or out the pulse runs at double speed and does not rest.
     if (kiri->mFadeLevel != kiri->mFadeTargetLevel) {
         angle = (s32) gPulseAnglePerFrame;
         angle = (s32) (kiri->mPulseAngle + angle);
@@ -780,6 +784,7 @@ void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     }
 }
 
+// Draws the pulsing fog and a white tint over it, both fading and swelling with the pulse.
 void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     s32 swing;
     s32 alpha;
@@ -900,6 +905,7 @@ void MapWeatherSmoke::Update() {
     }
 }
 
+// Advances the pulse and the scroll of the smoke each frame.
 void MapWeatherSmoke::Animate() {
     s32 angle;
 
@@ -943,6 +949,7 @@ void MapWeatherSmoke::Animate() {
     }
 }
 
+// Draws the smoke and its tint, pulsing if set to, and weaker the lower the proximity level is.
 void MapWeatherSmoke::Draw() {
     s32 blend;
     s32 alpha;
@@ -1366,6 +1373,7 @@ void AnimateMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     }
 }
 
+// Draws the sandstorm as one scrolling, slanted sheet, faded by its state and strength.
 void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     s32 alpha;
     s32 ratio;
@@ -1401,6 +1409,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     } else {
         alpha = 0;
     }
+    // Strength below full thins it further.
     if (sandstorm->mStrength < 1) {
         alpha = 0;
     } else if (sandstorm->mStrength < 31) {
@@ -1507,6 +1516,7 @@ void SetupWCircleDraw(MapWeatherWCircle *circle, s32 color) {
     reg_G3_MTX_IDENTITY = 0;
 }
 
+// Draws the circle transition: wipe to white, hold, fade back, then a brief slight darkening.
 void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
     s32 level;
     s32 color;
@@ -1530,6 +1540,7 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
             circle->mLoaded = TRUE;
             LoadWipeTexture(&circle->mMap->mWeather, &circle->mWCircleDat, "wipe/w_circle.dat", 6);
         }
+        // The circle is four mirrored quarters that change size each frame.
         level = 0x1000 - circle->mFrames * 0x88;
         SetupWCircleDraw(circle, 0x7fff);
         texels = GetVramTextureOffset(&circle->mWCircleDat);
@@ -1577,6 +1588,7 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
         reg_G3_END_VTXS = 0;
         return;
     }
+    // After the circle, a full-screen plane carries the white and black fades.
     if (frame < WCIRCLE_WHITE_FADE_FRAME) {
         level = 31;
         color = 0x7fff;
@@ -1667,6 +1679,7 @@ void AnimateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     }
 }
 
+// Draws the fog that covers everything, shifted against the camera.
 void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     MapCamera *camera;
     u32 texels;
@@ -1705,6 +1718,7 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     cornerTex = kiri->mCornerTexOffset + 0x80000;
     x = -((view.x - focus.x) >> 9) << 5;
     z = ((view.z - focus.z) >> 9) << 5;
+    // Four squares meet in the middle, each a mirror image of the next.
     reg_G3_BEGIN_VTXS = 1;
     texEdge = -cornerTex >> 8;
     WriteTexCoord(texEdge, texEdge);
@@ -1800,6 +1814,7 @@ void AnimateMapWeatherNoise(MapWeatherNoise *noise) {
     }
 }
 
+// Draws the noise picture over the whole view, loading it the first time.
 void DrawMapWeatherNoise(MapWeatherNoise *layer) {
     u32 texels;
     u32 palette;

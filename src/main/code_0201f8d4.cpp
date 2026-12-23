@@ -200,6 +200,7 @@ void SetSubVisiblePlanes(void *fade, s32 planes) {
     QueueCallOneArg(gCallQueue, 0x2c, planes);
 }
 
+// Steps the fade of each screen once a frame, after its delay has run out.
 void UpdateScreenFades(void *unused) {
     s32 i;
     s32 levelZero;
@@ -364,6 +365,7 @@ void DrawWhiteFade(void *fade, s32 screen) {
     QueueScreenBrightness(fade, screen, (gScreenFades[screen].mLevel << 4) >> 12);
 }
 
+// Draws the iris fade around the player: its texture is scaled by the fade level.
 void DrawIrisFade(void *fade, s32 screen) {
     FadeCenter center;
     FadeCenter chosenCenter;
@@ -410,6 +412,7 @@ void DrawIrisFade(void *fade, s32 screen) {
             reg_G3_POLYGON_ATTR = 0x161f0080;
             reg_G3_TEXIMAGE_PARAM = (texture >> 3) | 0x59200000;
             reg_G3_TEXPLTT_BASE = palette >> 4;
+            // Centre on the player's screen position, or mid screen without one.
             chosenCenter.mCoords[0] = 0x80;
             chosenCenter.mCoords[1] = 0x60;
             player = GetPlayerCharacter(&gGameData->mParties[gIrisPlayerIndex]);
@@ -485,6 +488,7 @@ void DrawIrisFade(void *fade, s32 screen) {
                 ReleaseTextureVram(&gFadeIrisTexture);
             }
         }
+        // At high fade levels the whole screen is darkened to black as well.
         if (level < 0xe00) {
             QueueScreenBrightness(fade, screen, 0);
         } else if (level < 0xf00) {
@@ -495,6 +499,7 @@ void DrawIrisFade(void *fade, s32 screen) {
     }
 }
 
+// Draws the wipe fade: darken to black, sweep a texture across the screen, then end on white.
 void DrawWipeFade(void *fade, s32 screen) {
     s32 frames;
     s32 progress;

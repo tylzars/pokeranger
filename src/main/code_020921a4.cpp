@@ -70,7 +70,9 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     }
 }
 
+// Advances the pictures of a map object and moves a finished one-time action on to what follows it.
 void Yakumono::UpdateAnim() {
+    // Some objects hold still while they rest out of view.
     if (mListEntry != NULL && mListEntry->mAnimInViewOnly != 0 && mState == YAKUMONO_STATE_REST &&
         IsInView() == FALSE) {
         return;
@@ -157,6 +159,7 @@ static inline u16 AddColors(s32 color, s32 color2) {
     return red | (green << 5) | (blue << 10);
 }
 
+// Draws a field object with its colour, fade and offset effects, depth order and segments.
 void Yakumono::DrawCharacter() {
     s32 alpha;
     u32 i;
@@ -193,6 +196,7 @@ void Yakumono::DrawCharacter() {
             if (mSecondBillboard != NULL) {
                 SetBillboardTint(mSecondBillboard, color, value);
             }
+            // Opacity is the script's level out of 30, scaled by the object's own.
             mAlpha = (((mCommandRunner.mAlphaLevel << 8) / 30) * mDrawDesc->mAlpha) >> 8;
             clipHeight = mCommandRunner.mClipHeight;
             if (clipHeight == 0) {
@@ -223,6 +227,7 @@ void Yakumono::DrawCharacter() {
                 if (mSecondBillboard != NULL) {
                     SetZSortPolygonAttr(*mSecondBillboard, 0, 0, 3, 1, alpha, 0);
                 }
+                // Some objects sort as if far behind or far in front of where they stand.
                 if (mDrawDesc->mSortMode == YAKUMONO_SORT_BY_Z) {
                     DrawOrAddZSort(*this, pos.z, 3);
                     if (mSecondBillboard != NULL) {

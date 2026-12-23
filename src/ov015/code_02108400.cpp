@@ -214,6 +214,7 @@ void ReceiveSetParentReply(WirelessMessage *message) {
     }
 }
 
+// Handles a reply while hosting: starts the exchange and keeps the list of connected children.
 void ReceiveParentModeReply(WirelessMessage *message) {
     NopWirelessState(message->mReplyState);
     if (message->mResultCode == 0) {
@@ -237,6 +238,7 @@ void ReceiveParentModeReply(WirelessMessage *message) {
                 break;
             case 7:
                 NopChildTable(GetChildTable());
+                // Only a child whose tags match this game is taken in.
                 if (table->mParentState == 2) {
                     WirelessTag *tags = (WirelessTag *) message->mPeerBytes;
                     if (tags[0].mProtocolId == GetLinkTagProtocolId() && tags[0].mVersion <= GetLinkTagVersion() &&
@@ -303,6 +305,7 @@ void ContinueParentScan() {
     }
 }
 
+// Looks at one scan result and lists a matching host. TRUE once scanning is over.
 BOOL CheckFoundBeacon(WirelessMessage *message) {
     ScannedBeacon *beacon = GetBeaconBuffer();
     ParentTable *table = GetParentTable();
@@ -866,6 +869,7 @@ u32 GetWirelessWorkSize() {
 
 enum BeaconTagWord {};
 
+// Lays out the work memory of the link and fills in what its beacon announces; returns a group id.
 u16 InitWireless(WirelessGameParameter *gameParameter, u32 workMemory) {
     u8 ownMac[8];
     GetParentParameter();
@@ -1340,6 +1344,7 @@ BOOL StartBeaconSearch() {
     return TRUE;
 }
 
+// Starts a scan on one channel for a delivery, stepping through the allowed channels.
 BOOL StartBeaconScan() {
     if (gBeaconDownload->mState != BEACON_STATE_SCANNING) {
         OS_Terminate();
@@ -1356,6 +1361,7 @@ BOOL StartBeaconScan() {
     }
     u16 *cursor = &gBeaconDownload->mChannelCursor;
     s32 channel = *cursor;
+    // A cursor above the channel numbers means no host yet: move on to the next allowed channel.
     if ((u32) channel >= 16) {
         channel -= 16;
         for (i = 0; i < 13; i++) {
@@ -1386,6 +1392,7 @@ BOOL StartBeaconScan() {
     return TRUE;
 }
 
+// Handles one scan result: takes up a host with the right id and stores the chunk it sends.
 void ReceiveBeaconScanReply(WirelessMessage *message) {
     if (message->mResultCode != 0) {
         SetBeaconError(message->mResultCode);
@@ -1423,6 +1430,7 @@ void ReceiveBeaconScanReply(WirelessMessage *message) {
                     for (i = 0; i < 6; i++) {
                         gBeaconDownload->mParentMacAddress[i] = message->mMacAddress[i];
                     }
+                    // From now on the scan stays on the channel of this host.
                     gBeaconDownload->mChannelCursor -= 15;
                     if (gBeaconDownload->mEventCallback != NULL) {
                         gBeaconDownload->mEventCallback(BEACON_EVENT_PARENT_FOUND);
@@ -1593,9 +1601,11 @@ void ResetBeaconDownload(UserGameInfo *info) {
     }
 }
 
+// Stores one chunk of the delivery. TRUE once every chunk has arrived.
 BOOL StoreBeaconChunk(UserGameInfo *info) {
     BeaconDownload *work = gBeaconDownload;
     if (work->mChecksum != info->mUnk_00_h || work->mDataSize != info->mUnk_04_w) {
+        // Only after many chunks of another delivery does it start over with that one.
         u32 mismatches = work->mMismatchCount++;
         if (mismatches >= 16) {
             ResetBeaconDownload(info);

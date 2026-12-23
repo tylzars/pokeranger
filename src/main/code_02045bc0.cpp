@@ -89,6 +89,7 @@ static inline s32 FindInputPartyIndex(GameData *gameData, s32 player) {
     return 1;
 }
 
+// Finds the target that takes a touch, trying those it lands on by priority and depth; one mode skips that test.
 TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,
                             u8 aheadSearch) {
     TPTarget *candidates[16];
@@ -183,6 +184,7 @@ static inline Unk020346f0D MakeScreenPoint(s32 x, EnumInt y) {
     return point;
 }
 
+// The screen point some way in front of the party leader, for touching without the stylus.
 BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     s32 heading;
     s32 snapped;
@@ -202,6 +204,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     if (map == NULL) {
         return FALSE;
     }
+    // The heading is snapped to the nearest of eight directions.
     heading = character->GetHeading();
     if (heading < 0) {
         heading += 0x6488;
@@ -370,6 +373,7 @@ static inline s32 FindTouchPartyIndex(s32 player) {
     return 1;
 }
 
+// Reads a player's touch, or the key standing in for it, and passes it to the touch targets.
 void TPTargetMgr::UpdatePlayerTouch(s32 player) {
     u32 pressed;
     u32 released;
@@ -384,6 +388,7 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
         Unk020346f0D aheadPos;
         u32 blocked = IsPlayerTouchAllowed(this, player) == 0;
         s32 recordOffset = player * 0x8c;
+        // Once touch is blocked, only a release of the held touch passes until the stylus is lifted.
         if (mPlayerStates[player].mTouchBlockLatch == 0) {
             if (blocked) {
                 mPlayerStates[player].mTouchBlockLatch = TRUE;
@@ -430,6 +435,7 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
             } else {
                 Unk02001af4 *pressInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
                 u32 pressedKeys = GetPressedKeys(pressInput);
+                // The substitute key tries points farther and farther ahead until one takes it.
                 if ((pressedKeys & GetTouchSubstituteKeyMask(pressInput)) && blocked == 0) {
                     u32 attempt;
                     for (attempt = 0; attempt < 5; attempt++) {

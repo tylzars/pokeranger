@@ -21,6 +21,7 @@
 
 #pragma thumb off
 
+// Makes a live effect from an emitter and the effect tables; NULL if none is free or the file fails.
 EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) {
     EffectReqCsvRow *request;
     ObjDescEntry *data;
@@ -46,6 +47,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             effect->mTintColor = 0x7fff;
             effect->mAngle = 0;
             effect->mEffectId = emitter->mEffectId;
+            // A lifetime given by the emitter wins over the table's.
             life = emitter->mLifeFrameCount;
             if (life != 0xffff) {
                 effect->mLifeTimer = life;
@@ -119,6 +121,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             effect->mFinishRequested = 0;
             effect->mResizeKind = row->mResizeKind;
             effect->mEndSize = GetDivideQuotient();
+            // The emitter may also override what happens when the effect ends.
             endKind = emitter->mEndKind;
             if (endKind != 6) {
                 effect->mEndKind = (u8) endKind;
@@ -184,6 +187,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             return effect;
         }
     }
+    // The effect was not made, so its sound must not keep playing.
     if (emitter->mPlayingSoundId != 0) {
         StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, 0);
         emitter->mPlayingSoundId = 0;

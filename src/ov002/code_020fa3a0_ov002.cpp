@@ -434,6 +434,7 @@ BOOL ModeField::RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 f
     return TRUE;
 }
 
+// Runs each frame: hands a waiting request to the menu screen and pauses the game for it.
 void ModeField::UpdateMenuRequest() {
     u8 pauseOrIconOnly;
     if (mMenuRequestTimer != 0) {
@@ -531,6 +532,7 @@ void ModeFieldVBlank() {
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
 
+// Sets up video memory, both screens and the frame interrupt for the field.
 ModeFieldInit::ModeFieldInit() {
     QueueClearVideoMemory(*this);
     SetTexBank(*this, 3);
@@ -992,6 +994,7 @@ static inline s32 IsNonFreeModeMission(MissionData *missionData) {
     return result;
 }
 
+// Runs field play each frame: loads or restarts the mission, plays it and handles load errors.
 FactoryBase *ModeField::UpdateMode() {
     s32 mapFrozen = 0;
     s32 mapUpdateFrozen = 0;
@@ -1001,6 +1004,7 @@ FactoryBase *ModeField::UpdateMode() {
     if (mState == 0) {
         return 0;
     }
+    // Entering the field: drop the old data, then build players and the mission from the save.
     if (mState == MODE_FIELD_STATE_LOAD) {
         GameData *gameData = gGameData;
         Unk0210a8c0B request;
@@ -1030,6 +1034,7 @@ FactoryBase *ModeField::UpdateMode() {
         }
         CreatePlayers();
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
+        // Two results mean the mission is usable; anything else goes to the error screens.
         mLoadResult = LoadRequestedMission(gMissionData);
         if (mLoadResult != 1 && mLoadResult != 0) {
             mSaveStep = 0;
@@ -1058,6 +1063,7 @@ FactoryBase *ModeField::UpdateMode() {
             }
             SetMenuStatus(gGameData->mParties);
             ResetSaveData(gGameData);
+            // Resume the saved music, or pick it from the map and the mission.
             if (hasSavedSoundSeqs != 0) {
                 StartSoundSeqById(mCurrentSoundSeqId, 0);
             } else {
@@ -1089,6 +1095,7 @@ FactoryBase *ModeField::UpdateMode() {
             mState = MODE_FIELD_STATE_PLAY;
         }
     }
+    // A mission reload keeps a few values from the old mission state.
     if (mState == MODE_FIELD_STATE_RELOAD) {
         MissionState *missionState = gMissionState;
         Unk0210a8c0B request;
@@ -1150,6 +1157,7 @@ FactoryBase *ModeField::UpdateMode() {
             mState = 0;
         }
     }
+    // Load errors run one step per frame; one kind deletes the delivery and rewrites the save.
     if (mState == MODE_FIELD_STATE_LOAD_ERROR) {
     L5:
         u8 saveStep = mSaveStep;
@@ -1178,6 +1186,7 @@ FactoryBase *ModeField::UpdateMode() {
                 mSaveStep = 2;
             }
         } else if (saveStep >= 2 && saveStep < MODE_FIELD_SAVE_STEP_WRITE) {
+            // A few frames pass before the write starts.
             mSaveStep = saveStep + 1;
         } else if (saveStep == MODE_FIELD_SAVE_STEP_WRITE) {
             DeleteDeliveryMission(gMissionData);
@@ -1239,6 +1248,7 @@ FactoryBase *ModeField::UpdateMode() {
             mSaveStep = MODE_FIELD_SAVE_STEP_END;
         }
     }
+    // The first player's update, or a freeze flag, decides how much of the map still runs.
     if (mPlayers[0] != 0) {
         s32 playerResult = UpdateFieldPlayer(mPlayers[0]);
         if (playerResult == 1) {
@@ -1495,6 +1505,7 @@ static inline s32 StartCharacterSoloAction(Character *character) {
     return modeMgr->StartSoloAction(player, memberIndex);
 }
 
+// Handles a new touch: selects and outlines what was touched; the result says drag or handled.
 s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarget *touched) {
     FieldPlayer *player;
     s32 startsDrag;
@@ -1532,12 +1543,14 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarge
         }
         isPathBlocked = IsTouchPathBlocked(playerIndex, touchPos, touchedCharacter);
         isTalkOrScriptStarted = 0;
+        // A darkened map allows only some things to be touched.
         if (isDarkTint != 0) {
             if (IsTouchableInDarkTint(touchedCharacter) == 0) {
                 touchedCharacter = 0;
             }
         }
         if (touchedCharacter == 0) {
+            // Nothing touched: the map position may set off a touch trigger.
             if (touched == 0 && isPathBlocked == 0) {
                 if (IsPriorityAllowed(*this, gGameData->mPlayerInputIndices[player->mPlayerIndex], 5) != 0 &&
                     isDarkTint == 0) {
@@ -1572,6 +1585,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarge
                 if (IsTouchablePokemon(touchedCharacter) != 0) {
                     AddStat(gPlayStats, 0x1100000d, 1);
                     wazaKind = touchedCharacter->GetWazaKind();
+                    // Some of the party's Pokemon ask a question or act on their own as soon as they are touched.
                     if (wazaKind > 32 && wazaKind < 36 && playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
                         (IsAllowedCharacter(touchedCharacter) != 0 || GetVariable(gMissionState, 0x10007b) != 0) &&
                         RequestCharacterMemberAsk(touchedCharacter) != 0) {
@@ -1676,6 +1690,7 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarge
     if (mTouchDragDisabled != 0) {
         startsDrag = 0;
     }
+    // A drag starts for members whose field move is aimed at an object.
     if (startsDrag != 0) {
         player->mDraggingMember = 1;
         UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[playerIndex]]);
@@ -1699,6 +1714,7 @@ static inline BOOL IsHeldTouchablePokemon(Character *character) {
     return FALSE;
 }
 
+// While the touch is held: follows the pointer from the pressed character to a possible target.
 s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player;
     s32 isSoloWazaDrag;
@@ -1744,6 +1760,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
         if (mTouchDragDisabled != 0) {
             touchedCharacter = 0;
         }
+        // Once the pointer leaves the pressed character, work out what it may be aimed at.
         if (heldCharacter == 0) {
             nextPointedCharacter = 0;
         } else if (heldCharacter != 0 && heldCharacter == touchedCharacter) {
@@ -1765,6 +1782,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
                             isSoloWazaDrag = 1;
                         }
                     } else if (touchedCharacter->GetCharacterKind() == 5) {
+                        // Aiming at an object the move can work on sends the member over to help.
                         if (IsYakumonoWazaKind(heldCharacter->GetWazaKind()) != 0) {
                             wazaKind = heldCharacter->GetWazaKind();
                             levelOrInputIndex = heldCharacter->GetWazaLevel();
@@ -1801,6 +1819,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
                     nextPointedCharacter = touchedCharacter;
                 }
             }
+            // The result says whether this held touch may still become a drag.
             result = 1;
             if (mTouchDragDisabled != 0) {
                 result = 0;
@@ -1855,6 +1874,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
             SetCharacterHandle(&player->mPointedCharacter, nextPointedCharacter);
         }
         SetCharacterKindOutline(&player->mPointedCharacter, 1);
+        // While something is aimed at, lock the drag and outline both ends in orange.
         levelOrInputIndex = gGameData->mPlayerInputIndices[player->mPlayerIndex];
         if (IsCharacterHandleValid(&player->mPointedCharacter) != 0 || isSoloWazaDrag != 0) {
             SetHoldAfterDrag(levelOrInputIndex, 1);
@@ -1880,6 +1900,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
     return result;
 }
 
+// Handles the pen lifting: a tap selects a character, a drag that ends on a partner adds it as a helper.
 s32 ModeField::StopTouchState1(s32 playerIndex, TPTarget *touched) {
     s32 result = 0;
     FieldPlayer *player = mPlayers[playerIndex];
@@ -2107,6 +2128,7 @@ s32 ModeField::StartTouchState9(s32 playerIndex, TPTarget *touched) {
     return result != 0 ? 2 : 0;
 }
 
+// Routes a new touch to its player, once the menu and the HP gauge have had their claim on it.
 s32 ModeField::OnTouchPressed(s32 inputIndex, Unk020346f0D *touchPos, TPTarget *touched) {
     s32 result;
     s32 playerIndex;
@@ -2227,6 +2249,7 @@ found:
     return result;
 }
 
+// Drops what the player has selected; one mode leaves the open menu up, another keeps selected map objects.
 void FieldPlayer::ClearSelections(u32 mode) {
     if (mode <= 1) {
         SetCharacterKindOutline(&mActionObject, 0);
@@ -2487,6 +2510,7 @@ static inline Party *GetPlayerParty(u32 playerIndex) {
     return &gGameData->mParties[playerIndex];
 }
 
+// Puts the party where an arrival record says and starts its way in. TRUE if followers were recalled.
 s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *map, s32 arrivalKind,
                                s32 usesArrivalRecord) {
     s32 memberIndex;
@@ -2497,6 +2521,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
     followersRecalled = 0;
     leaderOnly = 0;
     memberCount = gGameData->mParties[playerIndex].mMemberCount;
+    // In a contest only the leader is spawned.
     if (map->mIsCompe != 0) {
         leaderOnly = 1;
     }
@@ -2557,6 +2582,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                 if (memberCharacter != 0) {
                     position = *memberCharacter->GetPosition();
                     if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
+                        // They come from above, each member higher than the one before.
                         position.y += (memberIndex * 40 + 92) << 9;
                         ReturnRecalledMember(GetPartyMember(&gGameData->mParties[playerIndex], memberIndex), &position);
                         memberCharacter->SetPosition(&position);
@@ -2667,6 +2693,7 @@ void ModeField::ClearFreezeFlags() {
     RemoveAllActionControls(gCharacterMgr);
 }
 
+// Freezes or releases the field for one of the reasons to freeze it; TRUE while any reason remains.
 BOOL ModeField::SetFreezeFlag4(s32 enable) {
     if (enable != 0) {
         SetHpGaugeHideRequestedByFreeze(1);
@@ -2831,6 +2858,7 @@ BOOL ModeField::PickLineupPokemon(s32 playerIndex, Pokemon *character) {
     return FALSE;
 }
 
+// Notes a Pokemon as used in the running capture, counting each party member only once.
 BOOL ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind) {
     FieldPlayer *player = mPlayers[playerIndex];
     Party *party;
@@ -2977,6 +3005,7 @@ void ModeField::StopCurrentSoundSeq(s32 fadeFrames) {
     mCurrentSoundSeqId = 0xffff0000;
 }
 
+// Builds a capture request at a point: the given Pokemon and others close by, up to eight.
 CaptureRequest ModeField::MakeCaptureRequest(const Vec3 *center, Character *character) {
     CaptureRequest result;
     Map *map;
@@ -3030,6 +3059,7 @@ found:
         result.mPokemon.mEntries[0].mSpecies = character->GetSpeciesId();
         result.mPokemon.mEntries[0].mHasCharacter = 1;
         SetCharacterHandle(&result.mPokemon.mEntries[0].mHandle, character);
+        // A heading within a quarter turn of zero is replaced by half a turn.
         heading = character != 0 ? character->GetHeading() : foundCount;
         if (ABS(heading) < 0x1922) {
             heading = 0x3244;
@@ -3040,6 +3070,7 @@ found:
     }
     other = map->GetPokemonList()->mFirst;
     while (other != 0) {
+        // Skips party members, hidden ones and any marked to be left out.
         if (other != character) {
             if (other->GetMemberIndex() == 255 && (other->mCharacterFlags & 0x80000) == 0) {
                 if (IsNotInHiddenWait(other) != 0) {
@@ -3287,6 +3318,7 @@ BOOL ModeField::RequestReload(s32 playerIndex) {
     return FALSE;
 }
 
+// Tells the menu screen what was pointed at, a Pokemon, a member or an object, and marks a Pokemon as seen.
 BOOL ModeField::ShowCharacterInMenu(s32 playerIndex, Character *character) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], 12) != 0 &&
@@ -3300,6 +3332,7 @@ BOOL ModeField::ShowCharacterInMenu(s32 playerIndex, Character *character) {
             s32 shownKind;
             shownKind = character->GetShownKind();
             if (shownKind == 3) {
+                // A hidden Pokemon is shown without details and is not marked as seen.
                 if (character->IsHidden() != 0) {
                     showsWithoutDetails = 1;
                     shownId = character->GetShownId();
@@ -3881,6 +3914,7 @@ void FieldPlayer::UpdateTelop() {
     }
 }
 
+// Runs each frame: restores HP a point at a time, with a sound, until the amount is used or HP is full.
 void FieldPlayer::UpdateHealing() {
     if (mHealAmount > 0) {
         if (mHealTimer == 0) {
@@ -7806,6 +7840,7 @@ void FieldPlayer::EndCapturePokemon(s32 captureResult) {
     }
 }
 
+// Builds the capture map and the transition that leads into the capture.
 void FieldPlayer::StartEncountWipe() {
     EncountHeapSettings k;
     EncountWipeParams wipeParams;
@@ -7850,6 +7885,7 @@ void FieldPlayer::StartEncountWipe() {
     } else {
         wipeParams.mTextId = 0x012e004a;
     }
+    // The transition is allocated from the high end of the heap.
     k.mAllocFromLow = 0;
     heap = gHeapMgr->mCurrentHeap;
     k.mHeap = heap;
@@ -8403,8 +8439,10 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
     return TRUE;
 }
 
+// Asks for a change of map that takes a character along, after letting any exit script have its say.
 BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character, bool fades, u8 setsFlag) {
     if (mNextMapId == 0) {
+        // Three species have a destination of their own when none is given.
         if (mapId == 0) {
             if (character->GetSpeciesId() == 16) {
                 mapId = 87;
@@ -8690,6 +8728,7 @@ static inline void SetPartySecondPosition(Party *party, const Vec3 &pos) {
     party->mCameraGoal.z = pos.z;
 }
 
+// On arrival, spawns the Pokemon being carried along and lets it bring the leader in from the air.
 BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatch) {
     if (mCarriedPokemonId != NULL) {
         Player *leader = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], 0);
@@ -9802,6 +9841,7 @@ static inline Party *GetRemovalPlayerParty(s32 playerIndex) {
     return &gGameData->mParties[playerIndex];
 }
 
+// Removes a randomly chosen member that may be removed, and gives back which one.
 BOOL FieldPlayer::PickRandomMember(s32 *removedIndex, s32 withEffect) {
     s32 candidateCount = 0;
     s32 i;
@@ -9815,6 +9855,7 @@ BOOL FieldPlayer::PickRandomMember(s32 *removedIndex, s32 withEffect) {
                 if (memberCharacter->GetCharacterKind() == 4) {
                     parties = gGameData->mParties;
                     Party *party = &parties[mPlayerIndex];
+                    // A ridden member ends the ride here and is not among the choices.
                     s32 isRidden = 0;
                     if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
                         if (party->mMembers[i].mData.mRidden != 0) {
@@ -9949,6 +9990,7 @@ struct Unk020fbf24A : Vec3 {
     }
 };
 
+// Returns the nearest object near the middle of the view that the given move can be used on.
 Character *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
     s32 nearestDistance;
     Character *nearest;
@@ -10000,6 +10042,7 @@ Character *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
     return nearest;
 }
 
+// In auto mode, has the first partner in the party use its move.
 BOOL FieldPlayer::TryStartMemberAction() {
     s32 i;
     s32 memberCount;
@@ -10053,6 +10096,7 @@ BOOL FieldPlayer::TryStartMemberAction() {
                     StartSoloAction(i);
                     return TRUE;
                 }
+                // A move that needs an object and finds none sends its member off.
                 object = FindActionObject(actionKind, actionParam);
                 if (object != NULL) {
                     SetCharacterHandle(&mActionObject, object);
@@ -10581,6 +10625,7 @@ s32 FieldPlayer::GetReleaseCount() {
     return 0;
 }
 
+// Loads the capture transition for its kind, stops the music and starts the capture tune.
 EncountWipe::EncountWipe(EncountWipeParams *params)
     : EncountWipeParams(*params), mCharBillboard(NULL), mBgBillboard(NULL), mMirroredBgBillboard(NULL),
       mStandBillboard(NULL), mEncountFile(NULL), mCaptureonFile(NULL) {

@@ -27,6 +27,7 @@ static inline MapTerrainRecord *GetTerrainRecord(s32 terrainIndex) {
     return NULL;
 }
 
+// Finds the tiles, palette and screen inside graphics files that were stored whole, headers and all.
 inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFile, const u8 *paletteFile) {
     const u8 *chunk;
     s32 k;
@@ -46,6 +47,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
                 u32 widthTiles = (chunk[8] + ((chunk[9] << 8) + ((chunk[11] << 24) + (chunk[10] << 16))));
                 u32 heightTiles = (chunk[12] + ((chunk[13] << 8) + ((chunk[15] << 24) + (chunk[14] << 16))));
                 charData = (u8 *) (chunk + 20);
+                // The colour depth of the tiles decides their size in bytes.
                 if ((chunk[16] + ((chunk[17] << 8) + ((chunk[19] << 24) + (chunk[18] << 16)))) == 0) {
                     charSize = (widthTiles * heightTiles) << 5;
                 } else {
@@ -119,6 +121,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
     mCollHeader = NULL;
 }
 
+// Loads a map's file: terrain settings, backgrounds, animation scripts and collision.
 MapData::MapData(s32 mapId) {
     CompressibleFile mapFile;
     const u8 *charFile;
@@ -132,6 +135,7 @@ MapData::MapData(s32 mapId) {
     s32 fileSize;
     s32 blockPixelsOrRows;
     mMapId = mapId;
+    // An ID out of range falls back to a fixed map.
     if (mMapId < 0 || mMapId >= 278) {
         mMapId = 29;
     }
@@ -161,6 +165,7 @@ MapData::MapData(s32 mapId) {
         LoadDataFileData(dataFile, dataBuffer, fileSize);
     }
     mData = dataFile;
+    // Start from the common terrain settings, then apply this map's overrides.
     for (i = 0; i < 32; i++) {
         MapTerrainParams *record = &GetTerrainRecord(i)->mParams;
         mTerrainParams[i].mCaptureMapId = record->mCaptureMapId;
@@ -172,6 +177,7 @@ MapData::MapData(s32 mapId) {
     overrides = mapRecord->mTerrainOverrides;
     if (overrides != NULL) {
         for (i = 0; overrides[i].mTerrainBit != 0; i++) {
+            // The first set bit picks the terrain to override.
             u32 bits = overrides[i].mTerrainBit;
             s32 j;
             for (j = 0; j < 32; j++) {
@@ -195,6 +201,7 @@ MapData::MapData(s32 mapId) {
     } else {
         mArrowCount = 0;
     }
+    // Backgrounds come as a streamed bitmap, ready-made tile data or separate graphics blocks.
     if (mapRecord->mUseBmpData == 1) {
         MapBmpData *bmpData = (MapBmpData *) FindDataFileEntry(mData, "bmpdata");
         mBgParts[0].mCharsSize = 0;
@@ -248,6 +255,7 @@ MapData::MapData(s32 mapId) {
     if (header == NULL || header->mCollEntries == NULL) {
         mCollEntryCount = 0;
     } else {
+        // The entries run up to where the cell data starts.
         for (entry = header->mCollEntries; entry != NULL; entry++) {
             if (entry >= (MapCollEntry *) header->mCells) {
                 mCollEntryCount = entry - header->mCollEntries;

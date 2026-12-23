@@ -9,6 +9,7 @@
 
 #pragma thumb off
 
+// Counts a loop around a Pokemon, with its number, sound and effects, and captures it when due.
 void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s32 *loopFgm, s32 loopCharacterCount) {
     s32 slot;
     s32 ignored;
@@ -19,6 +20,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     LineCharacter *freeEntry;
     s32 value;
     Character *current;
+    // Looping several at once changes the number's colour.
     if (loopCharacterCount > 1) {
         line->mNumberMgr.mMarkedColor = 0x3e0;
     } else {
@@ -32,6 +34,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         }
         ShowCaptureNumber(&line->mNumberMgr, character);
     }
+    // Find its entry, or take a free one of the ten.
     slot = -1;
     ignored = character->IgnoresLoops();
     for (i = 0; i < 10; i++) {
@@ -81,6 +84,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
             }
             value = GetLoopFgm(line, value, needed);
         } else {
+            // A hundred loops capture it outright.
             character->SetCaptureRoll(0);
             character->mCaptureOrder = slot + 1;
             ShowCaptureOk(&line->mNumberMgr, character);

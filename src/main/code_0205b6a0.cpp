@@ -125,6 +125,7 @@ static inline BOOL IsMapWithoutExtras(Map *map) {
     return FALSE;
 }
 
+// Makes the object that runs the special features of a map and restores what was saved of it.
 MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap) {
     MapSpecial *mapSpecial = NULL;
     switch (map->mMapId) {
@@ -225,6 +226,7 @@ void MapSpecialFgmPoint::SetVolumeScale(s32 scale) {
     mVolumeScale = scale;
 }
 
+// Runs each frame: keeps the sounds tied to places on the map playing, with volume set by distance.
 void MapSpecialFgmPoint::Update() {
     s32 i;
     s32 stopped = GetVariable(gMissionState, VARIABLE_MAP_FGM_STOPPED) > 0 ? 1 : 0;
@@ -253,6 +255,7 @@ void MapSpecialFgmPoint::Update() {
         if (mFgmHandles[i].IsPlaying() == 0) {
             mFgmHandles[i].Play(mPoints[i].mFgmId);
         }
+        // A zero coordinate is left out of the distance; with both zero the volume is fixed.
         if (mPoints[i].mX == 0 && mPoints[i].mZ == 0) {
             volume = mPoints[i].mNearVolume;
         } else {
@@ -291,6 +294,7 @@ void MapSpecialFgmPoint::Update() {
     }
 }
 
+// Takes the flows and the sound places of the map from the game's tables.
 MapSpecial::MapSpecial(Map *map)
     : mDisabled(0), mPaused(0), mSunlightPaused(0), mMap(map), mUnk_0c(7), mUnk_10(7), mFgmPoints(NULL) {
     s32 i;
@@ -302,6 +306,7 @@ MapSpecial::MapSpecial(Map *map)
     mBaseFlowSpeed = 0;
     mBaseFlowMode = 2;
     if (record != NULL) {
+        // Degrees to fixed point radians.
         s32 angle = record->mBaseFlowDegrees * 71;
         s32 cosine;
         s32 sine;
@@ -505,6 +510,7 @@ void MapSpecialDragonWind::RestoreState(StoredMapSpecial *saved) {
     mWindLevel = saved->mUnk_54C;
 }
 
+// Runs the gusting wind: builds, holds, dies down, then starts again, mostly from a new direction.
 void MapSpecialDragonWind::Update() {
     s32 blowing;
     MapWeatherSet *weather;
@@ -552,6 +558,7 @@ void MapSpecialDragonWind::Update() {
                 break;
             case DRAGON_WIND_STATE_CALM:
                 if (mStateFrames >= 60) {
+                    // Move on through a round of four directions; the fourth step leaves the wind as it was.
                     s32 turn = mDirectionIndex;
                     mDirectionIndex++;
                     if (mDirectionIndex == 4) {
@@ -600,6 +607,7 @@ void MapSpecialDragonWind::Update() {
                 mMap->mSpecial->SetBaseFlowSpeed(0);
             }
         }
+        // Show the wind weather while blowing, turned to the wind's direction.
         if (blowing != 0) {
             s32 x;
             s32 angle;
@@ -785,6 +793,7 @@ void MapSpecialDragonFire::Update() {
 
 void MapSpecialDragonFire::UpdateWeather() {}
 
+// Returns the light strength at a position and an offset toward the middle of the spot it stands in.
 s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *offset) {
     s32 level = 0;
     s32 i;
@@ -833,6 +842,7 @@ s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *o
     return level;
 }
 
+// Places the sunlight spots of this map and shrinks them where neighbours would overlap.
 MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
     const SunlightCell *cells = NULL;
     s32 mapId = mMap->mMapId;
@@ -1193,6 +1203,7 @@ s32 Yakumono::GetCharacterId() {
     return mYakumonoId;
 }
 
+// Runs the base's sensors: switches each on and off on a timer; the player at a live one trips it.
 void MapSpecialEnemybaseSensor::Update() {
     s32 found;
     s32 sameSensor;
@@ -1205,6 +1216,7 @@ void MapSpecialEnemybaseSensor::Update() {
     if (mTriggeredSpawnId != -1) {
         triggered = (Yakumono *) GetSpawnedCharacter(spawnMgr, mTriggeredSpawnId);
     }
+    // A cleared alarm turns the tripped sensor back off.
     if (triggered != NULL) {
         if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE) == 0) {
             if (triggered->GetCharacterId() == SENSOR_YAKUMONO_ON) {
@@ -1219,6 +1231,7 @@ void MapSpecialEnemybaseSensor::Update() {
             if (mSensors[i].mTimer > 0) {
                 mSensors[i].mTimer--;
             } else {
+                // Each sensor cycles through off, a warm-up where the table gives one, and on.
                 if (mSensors[i].mState == SENSOR_STATE_OFF) {
                     const EnemybaseSensorRow *row = &gEnemybaseSensorTable[i];
                     u16 startingFrames = row->mStartingFrameCount;
@@ -1239,6 +1252,7 @@ void MapSpecialEnemybaseSensor::Update() {
                 ApplySensorState(i, mSensors[i].mState);
             }
         }
+        // While no alarm is up, look for a live sensor within reach of the player.
         if (GetVariable(gMissionState, VARIABLE_ENEMYBASE_SENSOR_STATE) == 0) {
             found = FALSE;
             sameSensor = FALSE;
@@ -1334,6 +1348,7 @@ Vec3 MapSpecialSeaTide::GetTidePoint(const Vec3 *position) {
     return point;
 }
 
+// Places the tide points of the map and picks the kind of tide.
 MapSpecialSeaTide::MapSpecialSeaTide(Map *map) : MapSpecial(map) {
     s32 freeMode = gMissionState->mIsFreeMode;
     s32 rows = 0;
@@ -1369,6 +1384,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Map *map) : MapSpecial(map) {
     } else {
         mTidePoints = NULL;
     }
+    // Only a free mode contest picks the kind at random.
     if (freeMode != 0 && map->mIsCompe != 0) {
         mTideKind = RandomBelow(&gMapMgr->mRandom, 3);
     } else {

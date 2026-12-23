@@ -404,6 +404,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
     return result;
 }
 
+// Runs a trial for a frame and returns whether it plays, waits, is held or has ended.
 s32 UpdateTrial(Trial *trial) {
     s32 busy = FALSE;
     s32 held = FALSE;

@@ -55,6 +55,7 @@
 
 static const ObjDescName gItemObjDescNames[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
 
+// Creates an item from its spawn entry; given a collector, it is just the pickup shown rising.
 Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Character(map) {
     MapItemList *list;
     ItemTable *table;
@@ -107,6 +108,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     }
     InitFile(&file);
     if (OpenCompressibleFile(&file, path) == 0) {
+        // A missing data file falls back to a test one.
         path = "item/test.dat";
     }
     if (IsFileOpen(&file) != 0) {
@@ -148,6 +150,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     TPTarget &base = *this;
     base.func_v2(this);
     TPTarget::mTouchPriority = 4;
+    // The item's description gives its touch area: none, round or rectangular.
     if (mDesc != NULL) {
         switch (mDesc->mTouchShape) {
             case 0:
@@ -217,6 +220,7 @@ s32 GetItemCollisionRadius(Item *item) {
     return 0;
 }
 
+// Updates an item's touch collision and, once it is collected, its flight to the collector.
 void Item::UpdateCurrentState() {
     Vec3 flyPos;
     Vec3 homePos;
@@ -242,6 +246,7 @@ void Item::UpdateCurrentState() {
     UpdateCharacterTintAndEffects(this);
     Character::UpdateVelocity();
     switch (mState) {
+        // It rises over the collector first, closing half the remaining way each frame.
         case ITEM_STATE_RISE_TO_COLLECTOR: {
             if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
                 mRiseOffset += mRiseVelocity;
@@ -272,6 +277,7 @@ void Item::UpdateCurrentState() {
         }
         case ITEM_STATE_FLY_TO_COLLECTOR: {
             if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
+                // Dividing by the frames left makes it arrive on the last one.
                 divisor = (60 - mStateFrames) << 12;
                 position = GetCharacterHandlePosition(&mCollector);
                 homePos.x = position->x;
@@ -309,6 +315,7 @@ void Item::UpdateAnim() {
     }
 }
 
+// Draws an item in view, mixing the item list's flash colour into its tint where it flashes.
 void Item::DrawCharacter() {
     Vec3 *position;
     u32 flags;
@@ -346,6 +353,7 @@ void Item::DrawCharacter() {
         if (mFlashes != 0 && (MapAccess::mAccessMap != 0 ? MapAccess::mAccessMap->mDarkTintActive : 0) == 0) {
             list = mList;
             listBlend = list->mFlashBlend;
+            // Weigh the two tints by their strengths.
             mixWeight = (listBlend << 14) / (listBlend + blend);
             red = color & 0x1f;
             green = (color & 0x3e0) >> 5;
@@ -400,6 +408,7 @@ void Item::DrawCharacter() {
     drawPos.y += mRiseOffset;
     SetBillboardPosition(*this, drawPos);
     SetZSortPolygonAttr(*this, 0, 0, 3, 1, mAlpha, 0);
+    // A lying item sorts by its depth mode.
     if (mState != ITEM_STATE_IDLE) {
         DrawOrAddZSort(*this, drawPos.z, 3);
     } else if (mDesc->mDepthMode == 1) {
@@ -568,6 +577,7 @@ EffectOrbit::~EffectOrbit() {
     StopEffectOrbit(this);
 }
 
+// Moves a character's orbiting effects: spiral in, circle, swell, fall in, ten frames apart.
 void UpdateEffectOrbit(EffectOrbit *orbit) {
     s32 frame = orbit->mOrbitFrames;
     s32 remaining;
@@ -610,6 +620,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
             scale = 0x1000;
             alpha = 30;
             rotation = (u16) effectObj->mAngle;
+            // Spiral inward while fading in.
             if (frame < 30) {
                 remaining = 30 - frame;
                 angle += ((u32) (remaining * remaining) << 20) >> 16;
@@ -626,6 +637,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
             } else {
                 spiralEnd = orbit->mSpiralEndFrame;
                 if (frame < spiralEnd + 50) {
+                    // Hold the circle.
                     tableIndex = (angle >> 4) << 1;
                     position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
                     position.z -= (s32) ((((s64) gSinCosTable[tableIndex + 1] << 15) + 0x800) >> 12);
@@ -637,12 +649,14 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
                         tableIndex = (angle >> 4) << 1;
                         position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);
                         position.z -= (s32) ((((s64) gSinCosTable[tableIndex + 1] << 15) + 0x800) >> 12);
+                        // Swell once and shrink back.
                         growAngle = (u16) ((((s32) orbitEnd - frame) << 15) / 10);
                         growAngle = growAngle >> 4;
                         scale = 0x1000;
                         scale += gSinCosTable[growAngle * 2];
                         rotation = (u16) (rotation - 0x800);
                     } else if (frame < spiralEnd + 100) {
+                        // Close in on the character and shrink.
                         framesLeft = (spiralEnd + 100) - frame;
                         tableIndex = (angle >> 4) << 1;
                         position.x += (s32) ((((s64) gSinCosTable[tableIndex] << 15) + 0x800) >> 12);

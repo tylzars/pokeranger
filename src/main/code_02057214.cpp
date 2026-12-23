@@ -146,10 +146,12 @@ BOOL IsAreaFreeAtCellOffset(MapColl &probe, Vec3 *pos, s32 cellsX, s32 cellsZ) {
     return IsProbeAreaFree(probe, &target);
 }
 
+// Finds a free diagonal way around an obstacle in the way of a movement; TRUE with that direction.
 BOOL FindSidestepDirection(MapColl &probe, Vec3 *pos, Vec3 *move, Vec3 *direction) {
     s32 stepX;
     s32 stepZ;
     Vec3 dir;
+    // Try cells ahead and to both sides, nearest first; sideways movement decides before up or down.
     do {
         if (move->x > 0x800) {
             if (IsAreaFreeAtCellOffset(probe, pos, 1, 1) != 0) {
@@ -309,6 +311,7 @@ BOOL MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     return blocked;
 }
 
+// Returns the push of the flow at a point: what covers the whole map plus what the cell itself has.
 Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
     Vec3 push;
     Vec3 cellPush;
@@ -368,6 +371,7 @@ Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
                     } else {
                         value = mapSpecial->GetFlowKindCentering(kind);
                     }
+                    // A centring flow also draws toward its middle line.
                     if (value != 0) {
                         center = *pos;
                         if (direction == FLOW_DIR_NEG_Z || direction == FLOW_DIR_POS_Z) {

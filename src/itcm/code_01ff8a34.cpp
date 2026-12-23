@@ -89,6 +89,7 @@ static inline s32 GetCharacterFlowCollisionBitsAt(MapColl &probe, Vec3 *point) {
 
 enum MapHeightValue { MAP_HEIGHT_ZERO };
 
+// Where a character will be next frame, with its velocity, flow push and the map's edges applied.
 Vec3 ComputeCharacterNextPos(Player *character) {
     Vec3 position;
     Vec3 velocity;
@@ -112,6 +113,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
     if (VEC_Mag(&velocity) > 0) {
         ResizeVec(&velocity, speed);
     }
+    // On some maps one ride follows the camera and not its own velocity.
     if (character->mRideKind == 4) {
         mapParam = (character->mAccessMap)->mParams;
         mapParamFlag = mapParam != NULL ? mapParam->mUseRide4 != 0 : FALSE;
@@ -151,6 +153,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
                 onFlow = PROBE_FLAG_ON;
             }
         }
+        // A locked flow takes away the character's own movement.
         if (onFlow != 0) {
             if (IsFlowLockedAt(*character, &position) != 0) {
                 flowLocked = PROBE_FLAG_ON;
@@ -165,6 +168,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
             if (speed > pushLength) {
                 AddToVec(&velocity, push);
             } else {
+                // When the push is not the weaker, the movement loses as much speed as it has along the push.
                 kept = velocity;
                 if (VEC_Mag(&kept) > 0) {
                     pushDir = push;
@@ -221,6 +225,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
     return position;
 }
 
+// Steps a fade one frame, blending color and alpha from start to end; FALSE when none is running.
 BOOL AdvanceColorFade(ColorFade *fade) {
     s32 startRed;
     s32 red;
@@ -240,6 +245,7 @@ BOOL AdvanceColorFade(ColorFade *fade) {
     remaining = fade->mFadeTimer;
     if (remaining > 0) {
         total = fade->mFadeFrameCount;
+        // The blend factor has 14 fraction bits and comes from the hardware divider.
         StartDivide(0x4000, total);
         startColor = fade->mStartColor;
         startAlpha = fade->mStartAlpha;
@@ -288,6 +294,7 @@ BOOL AdvanceColorFade(ColorFade *fade) {
     return FALSE;
 }
 
+// Builds a whitened or tinted copy of a sprite's palette and uploads it; FALSE when neither is on.
 BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
     BOOL hasWhite;
     BOOL hasTint;
@@ -314,6 +321,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
         return FALSE;
     }
     if (hasWhite != 0) {
+        // Whitening weights are per channel; the tint mixes toward one colour.
         whiteRed = FX_DivS32((palette->mWhiteWeights & 0x1f) << 14, 31);
         whiteGreen = FX_DivS32((palette->mWhiteWeights & 0x3e0) >> 5 << 14, 31);
         whiteBlue = FX_DivS32((palette->mWhiteWeights & 0x7c00) >> 10 << 14, 31);
@@ -329,6 +337,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
     value = size >> 1;
     dest = palette->mColors;
     source = data->mPalette->mColors;
+    // Separate loops for whitening alone, tint alone and both.
     if (hasTint == 0) {
         for (i = 0; i < value; i++) {
             color = *(source++);

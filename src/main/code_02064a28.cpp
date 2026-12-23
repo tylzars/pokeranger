@@ -49,6 +49,7 @@ void RefreshCollisionShape(CollCommon &object) {
     object.mFlags |= COLLISION_FLAG_REFRESHED;
 }
 
+// Tests an object against each one after it in the list and tells whichever side reacts.
 void CollideWithFollowing(CollCommon *object) {
     CollCommon *other;
     CollisionShape *shape;
@@ -61,6 +62,7 @@ void CollideWithFollowing(CollCommon *object) {
             continue;
         }
         s32 typeBits = object->mKindBits | other->mKindBits;
+        // Two pairs of object kinds allow some slack in height.
         if (typeBits == 0x21) {
             if (IsOverlappingWithHeightSlack(shape, &other->mShape, COLLISION_HEIGHT_SLACK) == 0) {
                 continue;
@@ -95,6 +97,7 @@ void CollideWithFollowing(CollCommon *object) {
     }
 }
 
+// Where a solid object ends up when pushed out of at most two characters it runs into.
 BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosition) {
     s32 pushX[2];
     s32 pushZ[2];
@@ -146,6 +149,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         Vec3 ownerPrevPosition = owner->mPrevPos;
         Vec3 toNew;
         Vec3 otherPosition;
+        // A character that moved this frame does not push.
         if (ownerPosition.x - ownerPrevPosition.x != 0) {
             continue;
         }

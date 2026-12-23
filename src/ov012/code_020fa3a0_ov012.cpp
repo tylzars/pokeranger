@@ -148,9 +148,11 @@ ModeCheckSystem::~ModeCheckSystem() {
 
 #pragma thumb on
 
+// Runs every frame at start-up: reads both parts of the save and rebuilds a damaged one.
 FactoryBase *ModeCheckSystem::UpdateMode() {
     UpdateMessageWindows(&mWindowMgr);
     switch (mState) {
+        // First the common data, then the game data.
         case CHECK_STATE_READ_DATA0:
             mSaveResult = ReadSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0);
             switch (mSaveResult) {
@@ -164,6 +166,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                     mState = CHECK_STATE_SHOW_ERROR0;
                     FadeInMainScreen(this, 30);
                     break;
+                // Nothing to read: start with fresh data.
                 default:
                     InitCommonData((GameData *) mSaveData0);
                     InitSaveData(&mSaveData1);
@@ -196,6 +199,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0064, 0, 0, 0, 0);
                         mState = CHECK_STATE_CLOSE_ERROR0;
                         break;
+                    // One kind of failure stops here with reset turned off.
                     case 4:
                         gModeMgr->mResetEnabled = 0;
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
@@ -211,6 +215,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 mDelayTimer = 2;
             }
             break;
+        // Show the second message after a short wait, then write fresh common data over the bad copy.
         case CHECK_STATE_REWRITE_DATA0:
             if (mDelayTimer != 0) {
                 mDelayTimer = mDelayTimer - 1;
@@ -239,6 +244,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             break;
         case CHECK_STATE_WAIT_WRITE0: {
             s32 result = AdvanceSaveRequests(gSaveFileMgr);
+            // Fresh common data is followed by fresh game data.
             if (result == 0) {
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
@@ -314,6 +320,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 mDelayTimer = 2;
             }
             break;
+        // The same for the game data alone.
         case CHECK_STATE_REWRITE_DATA1:
             if (mDelayTimer != 0) {
                 mDelayTimer = mDelayTimer - 1;
@@ -363,6 +370,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             mMessageWindow = ShowMessageWithArgs(6, 0x12e0069, 0, 0, 0, 0);
             mState = CHECK_STATE_STOPPED;
             break;
+        // A cartridge with data on it leads to the connection screen instead of the usual start.
         case CHECK_STATE_LEAVE:
             if (IsMainScreenFadeDone(this) != 0) {
                 if (GetCartridgeDataSize() != 0) {
@@ -371,6 +379,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 return gFactoryModeCopyright;
             }
             break;
+        // These two wait for a beacon download to stop before moving on.
         case CHECK_STATE_STOP_BEACON:
             if (mDelayTimer != 0) {
                 if (mUnk_6038 == 2) {

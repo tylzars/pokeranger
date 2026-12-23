@@ -193,6 +193,7 @@ s32 Pokemon::IsCapturableNow() {
     return mCapturable;
 }
 
+// Takes a new loop count while capturing: reaction, experience bonuses and circling effects.
 void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
     u8 previousCount;
     if (mCaptureOrder != 0) {
@@ -238,6 +239,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
                     break;
             }
     }
+    // Loops beyond the number needed add a percentage of the spare experience.
     PokemonRecord *record = mRecord;
     s32 baseExperience = record->mBaseExperience;
     if (loopCount > 0) {
@@ -260,6 +262,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
                     }
                 }
             }
+            // More characters looped together give a bigger bonus.
             s32 bonus;
             switch (loopCharacterCount) {
                 case 0:
@@ -282,6 +285,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
         mSurplusExperienceBonus = 0;
         mTargetCountExperienceBonus = 0;
     }
+    // Each new loop removes one circling effect.
     if (mOrbitEffectCount != 0 && previousCount < loopCount) {
         s32 offset = mOrbitEffectCount - 1;
         if (IsEffectAlive(&mOrbitEffects[offset]) != 0) {
@@ -298,6 +302,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
             PlayWazaSound(gWazaSound, 0x201b);
             SpawnPlainEffect(&newEffect, this, 0x129, &position, 0, 0, 0xffff);
         }
+        // One species changes form when the last is gone.
         mOrbitEffectCount--;
         if (mOrbitEffectCount == 0) {
             if (GetCharacterId() == 0x8c) {
@@ -460,6 +465,7 @@ BOOL Pokemon::IsCaptureRollWon() {
     return FALSE;
 }
 
+// Flags a reaction to a line hit, unless the Pokemon is already reacting, protected or busy.
 void Pokemon::RequestLineHitReaction() {
     if ((s32) mLineHitReaction > 0) {
         return;
@@ -529,6 +535,7 @@ void Pokemon::RequestLineHitReaction() {
         case POKEMON_STATE_AIMED_EFFECT:
             return;
     }
+    // One species only reacts while off the ground.
     if (GetCharacterId() == 0xdb) {
         if (GetPosition()->y == 0) {
             return;

@@ -2,6 +2,7 @@
 
 #pragma thumb on
 
+// Whether a mission condition holds; a condition without a variable always does.
 BOOL CheckCondition(void *missionState, Condition *condition) {
     if (condition->mVariableId == 0) {
         return TRUE;

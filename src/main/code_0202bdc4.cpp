@@ -44,6 +44,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     if (tileY + height < 0) {
         return;
     }
+    // Split the rectangle into the parts falling in each 32-tile screen block, and the parts off the map.
     k = 0;
     __clear(rowSpans, 16);
     __clear(colSpans, 16);
@@ -123,11 +124,13 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
         } else {
             rowMap = GetBgScreenRow(background, i);
         }
+        // Each entry gets the background's palette and tile base.
         for (j = 0; j < width; j++) {
             paletteOffset = (*background->mPaletteBlock)->mStart;
             rowMap[j] = MakeScreenEntry(entries[k], paletteOffset >> 5, GetBlockOffset(background->mCharsBlock) >> 5);
             k++;
         }
+        // Rows above the map are consumed but not uploaded.
         if (i >= rowSpans[0]) {
             __clear(byteCounts, 8);
             if (colSpans[1] != 0) {

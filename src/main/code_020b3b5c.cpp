@@ -219,12 +219,14 @@ s32 ReadSaveBytes(SaveStore *store, s32 offset, s32 size, void *buffer, ...) {
     return 0;
 }
 
+// Reads and checks the header of one copy of a save file, and gives back the key for its data.
 s32 LoadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, u32 *dataKey, s32 copy, ...) {
     s32 result;
     result = ReadSaveCopyHeader(store, entry, header, copy);
     if (result != 0) {
         return result;
     }
+    // A copy with no key or no data counts as empty; other unexpected values mean it is damaged.
     if (header->mKey == 0) {
         return 3;
     }

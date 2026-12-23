@@ -6,6 +6,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
+// Looks up the table entry and the action list that cover a code address, for unwinding.
 void LookupUnwindInfo(u32 address, Unk020da588B *info) {
     Unk020da588 *entry;
     u32 offset;
@@ -33,6 +34,7 @@ void LookupUnwindInfo(u32 address, Unk020da588B *info) {
     offset = address - entry->mUnk_00;
     cursor = SkipFrameHeader(info->mUnk_04);
     position = 0;
+    // The ranges are stored as gaps and lengths; an address inside a gap has no actions.
     for (;;) {
         cursor = ReadPackedUnsigned(cursor, &gap);
         if (gap == 0) {

@@ -9,6 +9,7 @@ static inline s32 ComputeDistanceSquared(s32 pointX, s32 centerX, s32 pointZ, s3
     return MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaZ, deltaZ);
 }
 
+// Returns the sides of a circle that overlap wall cells near it.
 extern "C" s32 GetWallOverlapSides(MapColl &probe, s32 *pos, s32 *bounds, s32 *cell, s32 radius) {
     s32 maxZ, minZ, maxX, minX;
     s32 sides, row, col, radiusSquared, centerX, centerZ;
@@ -35,6 +36,7 @@ extern "C" s32 GetWallOverlapSides(MapColl &probe, s32 *pos, s32 *bounds, s32 *c
             s32 lowX = (col * 64) << 12;
             {
                 s32 highX = (col + 1) << 18;
+                // A solid cell counts by its place around the centre cell; a diagonal one only by its corner.
                 if ((bits & ~CELL_EDGE_MASK) != 0) {
                     if (col == cell[0] && row == cell[1]) {
                         continue;
@@ -81,6 +83,7 @@ extern "C" s32 GetWallOverlapSides(MapColl &probe, s32 *pos, s32 *bounds, s32 *c
                         }
                     }
                 } else {
+                    // A wall on a single edge counts only when the centre lies on the cell's own side of that edge.
                     if (bits & CELL_EDGE_MIN_Z) {
                         if (lowZ < centerZ) {
                             if (lowX > centerX) {

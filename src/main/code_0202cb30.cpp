@@ -166,6 +166,7 @@ inline Shadow::Shadow(s32 size) {
     InitShadow(this, size);
 }
 
+// Sets up a Pokemon from its spawn parameters: species, place, touch target and first state.
 Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     : Character(map), mList(0), mNext(0), mPrev(0), mSegmentChain(0), mPokemonFlags(0), mPartyIndex(0),
       mStaggerNumber(0), mShadow(0) {
@@ -395,6 +396,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
         case 2:
             self->mKindBits = 16;
             self->mTargetMask = 0;
+            // The time limit is given in seconds and gets ten seconds more.
             self->mTimeLimitTimer = self->GetTimeLimitSeconds() * 60;
             if (self->mTimeLimitTimer != 0) {
                 self->mTimeLimitTimer = self->mTimeLimitTimer + 600;

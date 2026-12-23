@@ -4,6 +4,7 @@
 
 enum PlayerOffset { PLAYER_OFFSET_ZERO };
 
+// Steps the billboard's animation by the play rate, carrying fractions of a frame between calls.
 void AdvanceBillboardAnimator(BillboardAnimator *anim) {
     s32 steps;
     s32 count;
@@ -26,6 +27,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
                 anim->mFrameFraction += 0x1000;
             }
         }
+        // A new animation shows its first frame even before a whole frame has passed.
         if (anim->mPrevAnimId != anim->mAnimId && steps == 0) {
             anim->mFrameFraction = 0;
             steps = 1;
@@ -46,6 +48,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
                 }
             }
         } else {
+            // Animations cannot step back, so this restarts and replays up to the right frame.
             count = anim->mFrameIndex;
             if (count + steps >= 0) {
                 anim->mFrameIndex = count + steps;
@@ -54,6 +57,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
                     AdvanceBillboardAnim(anim->mBillboard);
                 }
             } else {
+                // Stepping back past the start runs to the end first, to learn the length.
                 PlayerOffset playerOffset = (PlayerOffset) 0x2a0;
                 for (; IsAnimEnding((u8 *) anim->mBillboard + playerOffset, anim->mBillboard->mData) == 0; count++) {
                     AdvanceBillboardAnim(anim->mBillboard);

@@ -74,6 +74,7 @@ void UpdatePolygonEffectLifeTimer(PolygonEffect *effect) {
     }
 }
 
+// Moves a curve beam's effect along the curve and drags its hit areas after it.
 void UpdateCurveBeamEffect(PolygonEffect *effect) {
     CurveBeamParams *params;
     CurveBeamParams *hitParams;
@@ -99,6 +100,7 @@ void UpdateCurveBeamEffect(PolygonEffect *effect) {
     flatDirection.y = negatedY;
     flatDirection.z = z;
     flatDirection.x = x;
+    // The curve is laid from start to end as the screen shows it, with height folded into depth.
     matrix.mElements[6] = x;
     matrix.mElements[8] = negatedY + z;
     flatDirection.y = 0;
@@ -116,6 +118,7 @@ void UpdateCurveBeamEffect(PolygonEffect *effect) {
     SetEffectPos(&effect->mEffectHandle, &point);
     hitParams = &effect->mCurveBeamParams;
     if (hitParams->mUseHitAreas != 0 && gMapMgr->mCurrentMap != NULL) {
+        // The hit areas are spread from the start to the effect's point and keep sliding outward.
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
             HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, hitParams->mHitAreaIds[i]);
             if (area != NULL) {
@@ -181,6 +184,7 @@ void TurnJaggedBeam(PolygonEffect *effect) {
     }
 }
 
+// Steps a jagged beam: growth, flicker, turning, fading near the end and its hit areas.
 void UpdateJaggedBeamEffect(PolygonEffect *effect) {
     JaggedBeamParams *params = &effect->mParams;
     RandomState *random = &gMapMgr->mRandom;
@@ -215,6 +219,7 @@ void UpdateJaggedBeamEffect(PolygonEffect *effect) {
     }
     TurnJaggedBeam(effect);
     if (params->mUseHitAreas != 0 && gMapMgr->mCurrentMap != NULL) {
+        // The hit areas sit eight cells apart and creep outward; those past the beam's length are off.
         distance = (params->mElapsedFrames & 7) << 12;
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
             HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, params->mHitAreaIds[i]);

@@ -104,6 +104,7 @@ static inline Vec3 GetTidePointOrSame(Map *map, const Vec3 &position) {
     return special == NULL ? position : special->GetTidePoint(&position);
 }
 
+// Runs once a frame: carries out the current state, then updates speed, sounds and the follow trail.
 void Player::UpdateCurrentState() {
     s32 rideRate;
     s32 value;
@@ -140,6 +141,7 @@ void Player::UpdateCurrentState() {
     GetHeading();
     mCollisionBits = GetProbeNonFlowCollisionAt(*this, GetPosition());
     Character::UpdateVelocity();
+    // Turn the move input into a flat direction, ignoring input that is too small.
     s32 moveX = GetCharacterMoveX(this);
     SetVec(&input, moveX, 0, -GetCharacterMoveY(this));
     inputLength = GetVecLengthXZ(&input);
@@ -158,6 +160,7 @@ void Player::UpdateCurrentState() {
     } else {
         mKindBits = 2;
     }
+    // One kind of ride steers by the camera when the camera gives a heading, and by the input otherwise.
     if (mRideKind == 4) {
         s32 moveHeading;
         if (TryGetCameraMoveHeading(&moveHeading) == 0) {
@@ -173,6 +176,7 @@ void Player::UpdateCurrentState() {
     if (mControl != 0 && inputLength < PLAYER_INPUT_MIN_LENGTH) {
         ClearVelocity();
     }
+    // Face the input direction at once, then restore the normal turn rate.
     if ((mCharacterFlags & 0x800) == 0 && inputLength > PLAYER_INPUT_MIN_LENGTH) {
         mTurnPerFrame = 0x6488;
         TurnCharacterTowardHeading(this, GetMoveInputHeading());
@@ -181,6 +185,7 @@ void Player::UpdateCurrentState() {
     playRate = 0x1000;
     rideRate = playRate;
     if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
+        // Try the ways of jumping, falling, climbing and sliding in turn; only the first that starts counts.
         if (TryStartJump() == 0 && TryJumpDown() == 0 && TryStartFall() == 0 && TryUseLadder() == 0) {
             TryEnterState63();
         }
@@ -191,11 +196,13 @@ void Player::UpdateCurrentState() {
     decelOrSpeed = GetTerrainDecelScale(&mAccessMap, terrain);
     s32 prevState = mState;
     switch (prevState) {
+        // Held still.
         case 0:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
             break;
+        // Standing: slow to a stop, then get on the ride, fall asleep or set off.
         case PLAYER_STATE_REST:
         case PLAYER_STATE_SECOND_POSE:
             SetCharacterTurnEnabled(this, TRUE);
@@ -203,6 +210,7 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             value = VEC_Mag(&mVelocity);
             if (value > 0) {
+                // Braking that rounds to nothing still takes off the smallest step.
                 s32 decelAmount = (mWalkDecel * decelOrSpeed) >> 12;
                 if (decelAmount <= 0) {
                     if (mWalkDecel <= 0 || decelOrSpeed <= 0) {
@@ -225,6 +233,7 @@ void Player::UpdateCurrentState() {
                 EnterState3();
             }
             break;
+        // Setting off: walking starts once the character has turned to face the input.
         case PLAYER_STATE_TURN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -257,6 +266,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
+        // Walking: a full push at top walking speed breaks into a run.
         case PLAYER_STATE_WALK:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -275,6 +285,7 @@ void Player::UpdateCurrentState() {
                 EnterState5();
             }
             break;
+        // Running: steps throw up effects at regular intervals; easing off the input slows down.
         case PLAYER_STATE_RUN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -299,6 +310,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
+        // Slowing from a run: walk once slow enough, or run again on a full push.
         case PLAYER_STATE_RUN_DECEL:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -326,6 +338,7 @@ void Player::UpdateCurrentState() {
                 EnterState5();
             }
             break;
+        // On a ladder: climb, or step off at either end.
         case PLAYER_STATE_LADDER:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -362,6 +375,7 @@ void Player::UpdateCurrentState() {
                 playRate = (mPlayerParams->mLadderAnimRatePercent << 12) / 100;
             }
             break;
+        // Getting off a ladder: move to the end spot once the animation finishes.
         case PLAYER_STATE_LADDER_UP:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -376,6 +390,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
+        // Getting onto a ladder.
         case PLAYER_STATE_LADDER_DOWN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -394,6 +409,7 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             break;
+        // Jump wind-up.
         case PLAYER_STATE_JUMP_START:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -404,6 +420,7 @@ void Player::UpdateCurrentState() {
                 EnterState39();
             }
             break;
+        // In the air from a jump; some jumps pause on landing.
         case PLAYER_STATE_JUMP:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
@@ -415,6 +432,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
+        // Jumping down: fall straight onto the landing spot.
         case PLAYER_STATE_JUMP_DOWN:
         case 42:
             mTerrainEnabled = FALSE;
@@ -430,6 +448,7 @@ void Player::UpdateCurrentState() {
             mPos.z = mLandingPos.z;
             EnterLandingState(mPlayerParams->mLandingFrameCount);
             break;
+        // Falling: one of these states stops at the ground without landing.
         case 43:
         case 44:
         case PLAYER_STATE_FALL:
@@ -456,6 +475,7 @@ void Player::UpdateCurrentState() {
             }
             EnterLandingState(mPlayerParams->mLandingFrameCount);
             break;
+        // Landing: wait out the landing frames.
         case PLAYER_STATE_LANDING:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -469,6 +489,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
+        // Thrown by a hit: fly until reaching the ground or running into something.
         case PLAYER_STATE_RIDE_DAMAGE:
         case PLAYER_STATE_DAMAGE:
         case 48:
@@ -480,6 +501,7 @@ void Player::UpdateCurrentState() {
             mVelocity.x = mPushVelocityX;
             mVelocity.y = 0;
             mVelocity.z = mPushVelocityZ;
+            // Keep only the collision bits that end the flight.
             value = mCollisionBits & 0xf6;
             if (mVerticalVelocity + GetPosition()->y > 0 && value == 0) {
                 break;
@@ -496,6 +518,7 @@ void Player::UpdateCurrentState() {
             }
             if (value != 0) {
                 if ((value & 64) != 0) {
+                    // Running into something starts a fall; which kind depends on what was hit.
                     SetupFall();
                     EnterState45();
                 } else {
@@ -508,6 +531,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
+        // Recovering on the ground.
         case PLAYER_STATE_PUSH_BACK_WAIT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -516,6 +540,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
+        // Wait for the ride to be ready, for five seconds at most.
         case PLAYER_STATE_RIDE_WAIT: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -531,6 +556,7 @@ void Player::UpdateCurrentState() {
             EnterState19();
             break;
         }
+        // Jumping onto the ride.
         case PLAYER_STATE_LAPLACE_JUMP_ON:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
@@ -542,6 +568,7 @@ void Player::UpdateCurrentState() {
                 EnterState19();
             }
             break;
+        // Getting on: once the animation ends, free the mounting data and take over the ride.
         case PLAYER_STATE_RIDE_MOUNT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -574,6 +601,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
+        // Riding, not steering: slow down.
         case PLAYER_STATE_RIDE_STAND:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -619,6 +647,7 @@ void Player::UpdateCurrentState() {
                 EnterState21();
             }
             break;
+        // Riding and steering: top speed depends on whether the input is pushed all the way.
         case PLAYER_STATE_RIDE_WALK:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -669,6 +698,7 @@ void Player::UpdateCurrentState() {
                 EnterState20();
             }
             break;
+        // Spinning out: turn round and round, drifting back to where the camera looks for two seconds.
         case PLAYER_STATE_RIDE_SPIN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -693,6 +723,7 @@ void Player::UpdateCurrentState() {
                 ClearVelocity();
             }
             break;
+        // Asleep.
         case PLAYER_STATE_SLEEP:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -701,6 +732,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
+        // Striking a pose.
         case PLAYER_STATE_POSE:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -717,6 +749,7 @@ void Player::UpdateCurrentState() {
                 mAnim.mFlags = mAnim.mFlags | ANIM_FLAG_PAUSED;
             }
             break;
+        // A short pause; with no ground underneath, the character falls instead.
         case PLAYER_STATE_ARRIVE_WAIT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -730,6 +763,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
+        // Walking straight ahead on its own for a second.
         case PLAYER_STATE_WALK_IN: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -743,6 +777,7 @@ void Player::UpdateCurrentState() {
             }
             break;
         }
+        // Coming down into view after a short wait.
         case PLAYER_STATE_SLIDE_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -762,6 +797,7 @@ void Player::UpdateCurrentState() {
                 EnterState6();
             }
             break;
+        // Leaving: tint the character, then fade it out.
         case PLAYER_STATE_FADE_OUT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -778,6 +814,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
+        // Arriving: fade in, lose the tint, then walk down into place.
         case PLAYER_STATE_FADE_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -812,6 +849,7 @@ void Player::UpdateCurrentState() {
                 EnterState6();
             }
             break;
+        // Spinning, ever more slowly, until facing down the screen.
         case PLAYER_STATE_SPIN_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -835,6 +873,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
+        // Spinning ever faster while the tide draws the player in.
         case PLAYER_STATE_SPIN_OUT: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -854,6 +893,7 @@ void Player::UpdateCurrentState() {
             }
             break;
         }
+        // Rising up and away: wait, climb, then hide, while leaning toward the target spot.
         case PLAYER_STATE_EXIT_WALK:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -885,6 +925,7 @@ void Player::UpdateCurrentState() {
                 mDrawOffsetX = value;
             }
             break;
+        // Coming back down after a delay, with another short wait before control returns.
         case PLAYER_STATE_DELAYED_SLIDE_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -914,6 +955,7 @@ void Player::UpdateCurrentState() {
             }
             mDrawOffsetZ = -mRiseOffset;
             break;
+        // Sliding: the heading is kept pointing down the screen and the slide picks up speed up to a limit.
         case PLAYER_STATE_AUTO_RUN: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -926,6 +968,7 @@ void Player::UpdateCurrentState() {
             } else if (value > -0x1c47) {
                 value = -0x1c47;
             }
+            // Without input the heading eases back to straight down.
             if (inputLength < PLAYER_INPUT_MIN_LENGTH) {
                 if (value > 0) {
                     value = value + 214;
@@ -948,6 +991,7 @@ void Player::UpdateCurrentState() {
             mVelocity.z = mState63VelocityZ;
             break;
         }
+        // Vanishes after half a second.
         case PLAYER_STATE_FALL_HIDE:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -956,6 +1000,7 @@ void Player::UpdateCurrentState() {
                 SetHiddenByState(TRUE);
             }
             break;
+        // Leaping to a set spot: speed drains away, and the arc is timed to end when the travel does.
         case PLAYER_STATE_LAUNCH:
             mTerrainEnabled = FALSE;
             mJumpMoveSpeed = mJumpMoveSpeed - (mPlayerParams->mJumpMoveDecel << 9) / 3600;
@@ -964,6 +1009,7 @@ void Player::UpdateCurrentState() {
                 SubtractPlayerVecValue(&mVelocity, *GetPosition());
                 mVelocity.y = 0;
                 ResizeVec(&mVelocity, mJumpMoveSpeed);
+                // While rising, gravity is held back as long as the jump would land before the travel ends.
                 if (mJumpRiseSpeed > 0) {
                     s32 leftRatio = DivideFixed(mJumpMoveSpeed, (mPlayerParams->mJumpMoveDecel << 9) / 3600);
                     s32 riseRatio = DivideFixed(mJumpRiseSpeed, mJumpGravity);
@@ -1009,6 +1055,7 @@ void Player::UpdateCurrentState() {
                     }
                 }
             } else {
+                // Arrived: land, with a short time of being safe from hits.
                 mVerticalVelocity = 0;
                 ClearVelocity();
                 mPos.x = mLandingPos.x;
@@ -1024,6 +1071,7 @@ void Player::UpdateCurrentState() {
                 EnterLandingState(mPlayerParams->mLandingFrameCount);
             }
             break;
+        // Held in place off the ground.
         case PLAYER_STATE_STAND_HOLD:
             mTerrainEnabled = FALSE;
             mVerticalVelocity = 0;
@@ -1035,6 +1083,7 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             break;
+        // Wait to be lifted above the ground before falling.
         case PLAYER_STATE_DROP_WAIT:
             mTerrainEnabled = FALSE;
             mVerticalVelocity = 0;
@@ -1043,6 +1092,7 @@ void Player::UpdateCurrentState() {
                 EnterState15();
             }
             break;
+        // Fall back to the ground.
         case PLAYER_STATE_DROP_FALL:
             mTerrainEnabled = FALSE;
             value = mVerticalVelocity + GetPosition()->y;
@@ -1081,8 +1131,10 @@ void Player::UpdateCurrentState() {
     }
     mStateFrames = mStateFrames + 1;
     decelOrSpeed = VEC_Mag(&mVelocity);
+    // Where terrain applies, scale the speed by it and ease toward the new value in steps.
     if (mTerrainEnabled != 0) {
         value = GetTerrainSpeedScale(&mAccessMap, terrain);
+        // A slowed player moves at a quarter speed.
         if (mStatusValues.mSlowTimer != 0) {
             value = (value * 25) / 100;
         }
@@ -1120,9 +1172,11 @@ void Player::UpdateCurrentState() {
     if (value == -1) {
         return;
     }
+    // Only the party leader leaves a trail for the others to follow.
     if (GetMemberCharacter(&gGameData->mParties[value], 0) != this) {
         return;
     }
+    // A jump or ladder counts if either this state or the one before it has the flag.
     BOOL isJumping = TRUE;
     if (gPlayerStateFlags[mState].mFlags[12] == 0 && gPlayerStateFlags[prevState].mFlags[12] == 0) {
         isJumping = FALSE;
@@ -1132,6 +1186,7 @@ void Player::UpdateCurrentState() {
         isOnLadder = FALSE;
     }
     Vec3 trailPosition = *GetPosition();
+    // For two falling states the point is where the player is seen on screen, not straight below.
     if (mState == PLAYER_STATE_JUMP_DOWN || mState == PLAYER_STATE_DAMAGE_FALL) {
         if (trailPosition.y > 0) {
             trailPosition.z = trailPosition.z - trailPosition.y;

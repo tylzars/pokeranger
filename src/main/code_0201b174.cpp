@@ -16,6 +16,7 @@
 
 #pragma thumb on
 
+// Loads a mission's file and finds its sections; the result tells success or why it failed.
 s32 LoadMissionFile(MissionData *missionData) {
     CompressibleFile file;
     CompressibleFile deliveryFile;
@@ -43,6 +44,7 @@ s32 LoadMissionFile(MissionData *missionData) {
     s32 oldCount;
     s32 i;
 
+    // Missions outside the delivery range are a plain file.
     if (missionData->mMissionId < DELIVERY_MISSION_FIRST_ID || missionData->mMissionId > DELIVERY_MISSION_LAST_ID) {
         InitFile(&file);
         if (OpenCompressibleFile(&file, missionData->mFilePath)) {
@@ -65,6 +67,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             FS_CloseFile(&file);
         }
     } else {
+        // A delivery mission is looked for as a file first, then in the save data under the same name.
         InitFile(&deliveryFile);
         if (OpenCompressibleFile(&deliveryFile, missionData->mFilePath)) {
             missionData->mMissionFile = (u8 *) AllocBlock(GetFileTotalSize(&deliveryFile, 1));
@@ -90,6 +93,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             } else {
                 missionData->mMissionFile = (u8 *) AllocBlock(saveSize);
             }
+            // A save store that will not open gives one result; a missing or bad save file gives another.
             switch (ReadSaveFileByName(gSaveFileMgr, missionData->mMissionFile, saveSize, name)) {
                 case 0:
                     if (saveSize > 0) {
@@ -111,6 +115,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                     break;
             }
         }
+        // A delivery file starts with a table of offset and size pairs for its parts.
         if (loaded != 0) {
             offsets = (u32 *) missionData->mMissionFile;
             missionData->mScriptData = missionData->mMissionFile + offsets[0];
@@ -122,6 +127,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             size = offsets[5];
         }
     }
+    // Look up each named list; counts come from the matching end markers.
     if (loaded != 0) {
         ClearDataFile(&dataFile);
         LoadDataFileData(&dataFile, bytes, size);
@@ -134,6 +140,7 @@ s32 LoadMissionFile(MissionData *missionData) {
         listEnd = FindDataFileEntry(&dataFile, "npclistend");
         missionData->mNpcCount = listEnd != 0 ? (listEnd - missionData->mNpcList) / 0x5c : 0;
         listCount = missionData->mNpcCount;
+        // Older NPC lists have shorter records; the layout is guessed from which record sizes fit.
         if (listCount != 0) {
             list = missionData->mNpcList;
             listBytes = listEnd - list;
@@ -145,6 +152,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                 fitsStride50 = listBytes % 0x50 == 0 ? 1 : 0;
                 fitsStride54 = listBytes % 0x54 == 0 ? 1 : 0;
                 fitsStride5c = listBytes % 0x5c == 0 ? 1 : 0;
+                // When two sizes fit, zero positions in the records decide between them.
                 if (fitsStride50 && fitsStride54 && fitsStride5c) {
                 } else if (fitsStride50 && !fitsStride54 && !fitsStride5c) {
                     format = 1;
@@ -180,6 +188,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                     }
                 }
             }
+            // Convert the older layouts to the current record.
             if (format == 0) {
                 zero0 = 0;
                 count0 = listBytes / 0x50;

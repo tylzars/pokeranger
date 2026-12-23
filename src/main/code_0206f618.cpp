@@ -143,6 +143,7 @@ void QueueSequenceSound(EffectSequence *sequence, u8 *command) {
     QueueEffectSound(gEffectSoundQueue, (s8) command[1] + ((s8) command[2] << 7));
 }
 
+// Runs a sequence's script until it has to wait or the sequence ends.
 void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
     u8 *command;
     u8 *flags;
@@ -210,6 +211,7 @@ void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
         if ((sequence->mFlags & EFFECT_SEQ_DONE) != 0) {
             return;
         }
+        // A jump has set the command index itself, so it is not stepped.
         if ((sequence->mFlags & EFFECT_SEQ_JUMPED) != 0) {
             sequence->mFlags &= ~EFFECT_SEQ_JUMPED;
         } else {

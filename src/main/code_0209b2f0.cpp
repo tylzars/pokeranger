@@ -2521,6 +2521,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
     return 3;
 }
 
+// Starts a capture against one or two characters of the field, seen from where the camera looks.
 s32 ScriptThread::ScriptRequestPairCapture(s32) {
     s32 captureValue = mStack[mStackTop--];
     s32 requestValue = mStack[mStackTop--];
@@ -3023,6 +3024,7 @@ s32 ScriptThread::ScriptFindCharacterIndex(s32) {
     return 3;
 }
 
+// Pushes one coordinate of a character or a map point, in the units scripts use; zero if there is none.
 s32 ScriptThread::ScriptGetCoordinate(s32) {
     s32 coordinate = mStack[mStackTop--];
     s32 targetId = mStack[mStackTop--];
@@ -3069,6 +3071,7 @@ s32 ScriptThread::ScriptGetCoordinate(s32) {
     return 3;
 }
 
+// Script commands on a character given by handle: flags, party, movement and reactions.
 s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
     s32 operand;
     PokemonMemberRecord spawnData;
@@ -3080,6 +3083,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
     s32 subCommand = mStack[mStackTop--];
     operand = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, operand);
+    // A handle that no longer leads to a character answers zero.
     if (character == NULL) {
         mStack[++mStackTop] = 0;
         return 3;
@@ -3131,6 +3135,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             character->mCharacterFlags |= 0x00800000;
             mStack[++mStackTop] = 0;
             break;
+        // Join the party; a character of one kind is rebuilt as a party member first.
         case 11:
             if (character->GetCharacterKind() == 3) {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
@@ -3180,6 +3185,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             if (character != NULL && other != NULL) {
                 fromPosition = *character->GetPosition();
                 toPosition = *other->GetPosition();
+                // Distance between two characters in map pixels.
                 s32 distance = VEC_Distance(&fromPosition, &toPosition) >> 9;
                 mStack[++mStackTop] = distance;
                 break;
@@ -3247,6 +3253,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             }
             mStack[++mStackTop] = 1;
             break;
+        // Drop every follower of this species except the leader; two species are never dropped.
         case 27: {
             s32 removedCount = 0;
             s32 i = gGameData->mParties[mPartyIndex].mMemberCount - 1;
@@ -3280,6 +3287,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             }
             mStack[++mStackTop] = 0;
             break;
+        // Send the character toward a map point at the given speed.
         case 32:
             pointPosition = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
             pointCopy = pointPosition;
@@ -3387,6 +3395,7 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
     return 3;
 }
 
+// Pushes one figure from the last capture: a count, a time or how often one Pokemon turns up.
 s32 ScriptThread::ScriptGetCaptureResult(s32) {
     s32 operation = mStack[mStackTop--];
     CaptureResults *record = gModeMgr->GetCaptureResult(0);
@@ -3445,6 +3454,7 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
     return 3;
 }
 
+// Prepares a capture one setting at a time and starts it; the first value says which step this is.
 s32 ScriptThread::ScriptExecCapture(s32) {
     s32 operation = mStack[mStackTop--];
     switch (operation) {
@@ -3521,6 +3531,7 @@ s32 ScriptThread::ScriptSetMessagePosition(s32) {
     return 3;
 }
 
+// Sets or takes away the help, talk or behaviour script of a character.
 s32 ScriptThread::ScriptExecCharacterScript(s32) {
     s32 operation = mStack[mStackTop--];
     s32 value = mStack[mStackTop--];
@@ -3577,6 +3588,7 @@ s32 ScriptThread::ScriptExecCharacterScript(s32) {
     return 3;
 }
 
+// Script commands for the party, the player's records, saving and menus.
 s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
@@ -3584,6 +3596,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = memberCount;
             break;
         }
+        // Get a handle to a party member.
         case 30: {
             u32 x = mStack[mStackTop--];
             mStackTop--;
@@ -3595,6 +3608,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, GetMemberCharacter(party, x));
             break;
         }
+        // Mark a species as seen and bring up its entry.
         case 1: {
             s32 x = mStack[mStackTop--];
             s32 y = GetSpeciesNo(x);
@@ -3640,6 +3654,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = freeSlotCount;
             break;
         }
+        // For a scenario, give the mission of its map.
         case 6: {
             s32 missionId = gMissionData->mMissionId;
             if (missionId >= 0x1000) {
@@ -3679,6 +3694,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
         case 11:
             mStack[++mStackTop] = 0;
             break;
+        // One random number is drawn and kept, so every later request gets the same value.
         case 12:
             if (gScriptMgr->mRandomValue == 0) {
                 gScriptMgr->mRandomValue = RandomBelow(&gMapMgr->mRandom, 0x00010000);
@@ -3692,6 +3708,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = 19;
             break;
         case 14: {
+            // Count the captured species.
             s32 capturedCount = 0;
             s32 i = 0;
             for (; i < 214; i++) {
@@ -3731,6 +3748,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             gModeMgr->SetMenuCloseScript(mPartyIndex, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
+        // Start a save, then wait here until it is done.
         case 20:
             gModeMgr->RequestSave(0, 0);
             mStack[++mStackTop] = 0;
@@ -3761,6 +3779,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             gModeMgr->SetMenuOpenMode(mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
+        // Play a recorded pen demonstration and wait for it to end.
         case 25: {
             s32 x = mStack[mStackTop--];
             if (isResumed == 0) {
@@ -3786,6 +3805,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             gModeMgr->SetHpGaugeShowNowRequested(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
+        // Show a message while the game saves.
         case 29: {
             s32 x = mStack[mStackTop--];
             mStack[++mStackTop] = 0;
@@ -3832,6 +3852,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             gModeMgr->SetMenuBlocked(mPartyIndex, mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
+        // Open a menu choice and wait for the player to answer.
         case 35: {
             if (isResumed == 0) {
                 RequestMenuByKind(gMenuMgr, 17, 128, 96, 0);
@@ -3844,6 +3865,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = menuChoice;
             return 3;
         }
+        // Refresh the party's menu status and make the last partner gauge segment hop.
         case 37: {
             SetMenuStatus(&gGameData->mParties[mPartyIndex]);
             s32 segment = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPartnerGaugeMax - 1;
@@ -3864,6 +3886,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         }
+        // Change or read the state of the stamp.
         case 40: {
             s32 x = mStack[mStackTop--];
             if (x == 0) {
@@ -3898,6 +3921,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
     return 3;
 }
 
+// Script commands for missions: restart values, mission status and finishing the current mission.
 s32 ScriptThread::ScriptExecMission(s32 isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
@@ -3918,6 +3942,7 @@ s32 ScriptThread::ScriptExecMission(s32 isResumed) {
         case 2: {
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
+            // Only numbers past the first scenario number reach a record; others read false and ignore writes.
             s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mStatus == 0 ? 1 : 0) : 0;
             mStack[++mStackTop] = result;
             break;
@@ -4011,6 +4036,7 @@ s32 ScriptThread::ScriptExecMission(s32 isResumed) {
             s32 x = mStack[mStackTop--];
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
+                // The last status also marks the mission as completed.
                 record->mMissionRecords[x - 0x1000].mStatus = 5;
                 if (x > 0x1000) {
                     record->mMissionRecords[x - 0x1000].mIsCompleted = 1;
@@ -4054,6 +4080,7 @@ s32 ScriptThread::ScriptExecMission(s32 isResumed) {
         }
         case 20: {
             s32 x = mStack[mStackTop--];
+            // Start a telop and wait for it to finish.
             if (isResumed == 0) {
                 gModeMgr->RequestTelop(mPartyIndex, x);
                 return 1;
@@ -4084,6 +4111,7 @@ s32 ScriptThread::ScriptExecMission(s32 isResumed) {
     return 3;
 }
 
+// Script commands for the leader's map: animations, flows, fades, collision entries and map changes.
 s32 ScriptThread::ScriptExecMap(s32) {
     s32 command = mStack[mStackTop--];
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
@@ -4105,6 +4133,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             break;
         }
         case 3: {
+            // The reset is handed the flow's present speed, without its sign, as the flow number.
             s32 flowKind = mStack[mStackTop--];
             s32 speed = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0;
             if (speed < 0) {
@@ -4117,6 +4146,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             break;
         }
         case 4: {
+            // Negate the flow's speed, after a reset that is handed that speed as the flow number.
             s32 flowKind = mStack[mStackTop--];
             s32 speed = map->mSpecial != NULL ? map->mSpecial->GetFlowKindSpeed(flowKind) : 0;
             if (speed < 0) {
@@ -4141,6 +4171,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             mStack[++mStackTop] = 0;
             break;
         }
+        // The script gives the speed in pixels per second.
         case 24: {
             s32 speedPerSecond = mStack[mStackTop--];
             s32 flowKind = mStack[mStackTop--];
@@ -4289,6 +4320,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 fadeFrames = mStack[mStackTop--];
             s32 isFadeOut = mStack[mStackTop--];
             if (isFadeOut == 1) {
+                // Cover or uncover the map while fading the sound and the sub screen with it.
                 SetMapBlackCover(map, TRUE, fadeFrames);
                 map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 map->mFgmFadeTimer = fadeFrames;
@@ -4306,6 +4338,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
     return 3;
 }
 
+// Script commands for the player: pose, position, rank, level, riding, damage and healing.
 s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
     Vec3 position;
     PlayerMemberRecord spawn;
@@ -4321,6 +4354,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             mStack[++mStackTop] = 0;
             break;
         }
+        // Put the leader on a map point.
         case 1: {
             s32 x = mStack[mStackTop--];
             Player *character = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
@@ -4329,6 +4363,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
             break;
         }
+        // Reuse the character of this ID if it is on the map, else spawn it, then move it to the point.
         case 2: {
             s32 x = mStack[mStackTop--];
             u32 y = mStack[mStackTop--];
@@ -4389,6 +4424,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->TryEnterState(PLAYER_STATE_PUSH_BACK);
             mStack[++mStackTop] = 0;
             break;
+        // Show the mission clear telop and wait for it to finish.
         case 10: {
             s32 x = mStack[mStackTop--];
             if (isWaiting == 0) {
@@ -4401,6 +4437,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             mStack[++mStackTop] = 0;
             break;
         }
+        // Watch for the leader travelling a set distance from here.
         case 11: {
             s32 x = mStack[mStackTop--];
             position = *GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->GetPosition();
@@ -4432,6 +4469,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             mStack[++mStackTop] = 0;
             break;
         }
+        // Spawn an extra player character at a map point.
         case 15: {
             position = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
             spawn.mPlayerKind = 2;
@@ -4493,6 +4531,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             mStack[++mStackTop] =
                 GetNextLevelExperience(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
             break;
+        // Make one character, or the whole party, solid or not.
         case 22: {
             s32 x = mStack[mStackTop--];
             if (x != -1) {
@@ -4564,6 +4603,7 @@ s32 ScriptThread::ScriptSpawnItem(s32) {
     return 3;
 }
 
+// Script sound commands: play, stop and change music and sounds.
 s32 ScriptThread::ScriptExecSound(s32) {
     s32 command = mStack[mStackTop--];
     s32 baseSeqId = gModeMgr->GetBaseSoundSeqId();
@@ -4650,6 +4690,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 12: {
+            // The script gives a percentage, turned into a fixed-point scale.
             s32 x = mStack[mStackTop--];
             if (x > 100) {
                 x = 100;
@@ -4685,6 +4726,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
     return 3;
 }
 
+// Script message command: sets text arguments, shows or changes message windows and waits for them.
 s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
     switch (mStack[mStackTop--]) {
         case 0: {
@@ -4708,6 +4750,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             (&gMessageTextMgr->mSpeciesNo3)[mStack[mStackTop--]] = x;
             break;
         }
+        // A line spoken by a character: open it on the first pass, then wait until it is closed or stopped.
         case 1: {
             s32 textIndex = mStack[mStackTop--];
             s32 textFile = mStack[mStackTop--];
@@ -4736,6 +4779,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             }
             return 3;
         }
+        // The same without a speaker.
         case 2: {
             s32 textIndex = mStack[mStackTop--];
             s32 textFile = mStack[mStackTop--];
@@ -4783,6 +4827,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             }
             break;
         }
+        // Size for the next window.
         case 9:
             mMessageLines = mStack[mStackTop--];
             mMessageWidth = mStack[mStackTop--];
@@ -4791,6 +4836,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
     return 3;
 }
 
+// Script trial command: asks which trials are cleared, starts one and reads back its result.
 s32 ScriptThread::ScriptExecTrial(s32) {
     switch (mStack[mStackTop--]) {
         case 0:
@@ -4824,6 +4870,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             mStack[++mStackTop] = gModeMgr->RequestTrial(&request);
             break;
         }
+        // Cleared, an end requested, or neither.
         case 5: {
             Unk020346f0F *result = gModeMgr->GetTrialResult(mPartyIndex);
             if (result->mCleared != 0) {
@@ -4914,6 +4961,7 @@ s32 ScriptThread::ScriptStartMoveToMapPoint(s32) {
     return 3;
 }
 
+// Script competition commands: read a result or a count of captured species, or cancel.
 s32 ScriptThread::ScriptExecCompe(s32) {
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mAccessMap;
     s32 command = mStack[mStackTop--];
@@ -4945,6 +4993,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 2:
+            // Clear each species' capture count, keeping its captured flag, then count the flags.
             if (map->mSpeciesNoCaptureCounts != NULL) {
                 for (i = 0; i < 214; i++) {
                     map->mSpeciesNoCaptureCounts[i] =
@@ -4960,6 +5009,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             }
             mStack[++mStackTop] = count;
             break;
+        // Counts flagged species with no captures recorded besides the flag.
         case 3: {
             u8 *isSpeciesNoCaptured = (u8 *) AllocBlock(214);
             memset(isSpeciesNoCaptured, count, 214);
@@ -5070,6 +5120,7 @@ s32 GetEightWayHeading(s32 direction) {
     return gEightWayHeadings[direction & 7];
 }
 
+// Script commands for Pokemon and followers: spawn one by the leader or drive existing ones.
 s32 ScriptThread::ScriptProcessCharacter(s32) {
     PokemonSpawnParams request;
     s32 command = mStack[mStackTop--];
@@ -5091,6 +5142,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         character->mSpawnCharacterId = 0;
         return 3;
     }
+    // The commands on one Pokemon take its handle and answer zero when it is not a Pokemon.
     Pokemon *character;
     if (command <= 8) {
         character = (Pokemon *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
@@ -5124,6 +5176,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
             case 4:
                 mStack[++mStackTop] = character->IsNotInState15To18();
                 break;
+            // Rebuild the Pokemon as the party's own, keeping its place and spawn slot.
             case 6: {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 request.mSpecies = character->GetCharacterId();
@@ -5263,6 +5316,7 @@ BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 species) {
     return FALSE;
 }
 
+// Starts a capture with the Pokemon the script has collected, then empties that list.
 void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 captureSeqId) {
     s32 entryCount = 0;
     s32 i;
@@ -5324,6 +5378,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
     }
     for (i = 0; i < entryCount; i++) {
         s32 entry = mgr->mPokemonEntries[i];
+        // A listed entry is a character in the field, or with its high byte set just a species.
         if ((entry & 0xff000000) == 0) {
             Character *character = FindCharacter(gCharacterMgr, entry);
             request.mPokemon.mEntries[i].mSpecies = character->GetCharacterId();
@@ -5381,6 +5436,7 @@ void JumpThreadToScript(ScriptThread *thread, s32 scriptId) {
     SetThreadScript(thread->mScriptMgr, thread, scriptId);
 }
 
+// Sets up the script manager: the mission's script and parameters, and the pool of threads.
 ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
     CompressibleFile file;
     DataFile scriptPack;
@@ -5406,7 +5462,9 @@ ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
     ClearMapPoints(mgr);
     fileNameIndex = missionId;
     if (missionId > 0) {
+        // Delivery missions bring their script in memory; the rest are read from files.
         if (missionId < DELIVERY_MISSION_FIRST_ID || missionId > DELIVERY_MISSION_LAST_ID) {
+            // Numbers below the scenarios use the file name table, a few moved to another row.
             if (missionId < 0x1000) {
                 if (missionId == 100) {
                     fileNameIndex = 0;

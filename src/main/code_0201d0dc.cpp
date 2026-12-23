@@ -43,6 +43,7 @@ void ActivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
     }
 }
 
+// Takes a BG away from the handle and gives it to the best other handle waiting for the same one.
 void DeactivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
     s32 best;
     s32 i;
@@ -63,6 +64,7 @@ void DeactivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
             break;
         }
     }
+    // The highest priority wins; between equals, the one with the lowest rank.
     best = -1;
     for (j = 0; j < BG_HANDLE_ENTRY_COUNT; j++) {
         BgHandle *other = table[j].mHandle;

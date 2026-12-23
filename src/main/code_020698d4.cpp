@@ -24,6 +24,7 @@ s16 GetBeamWidthByKind(s32 kind) {
     }
 }
 
+// Creates the jagged beam of an effect id and ties the emitter to it; FALSE when that fails.
 BOOL CreateJaggedBeamEffect(EffectMgr *manager, s32 effectId, Character *owner, Vec3 *position, Vec3 *direction,
                             s32 lifetime, u16 hitTargets, EffectEmitter *emitter, EffectReqCsvRow *request) {
     EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
@@ -33,6 +34,7 @@ BOOL CreateJaggedBeamEffect(EffectMgr *manager, s32 effectId, Character *owner, 
     s32 extent;
 
     StartDivide(row->mHitExtentPercent << 12, 100);
+    // Some ids have their own texture and width; the rest take the width their row names.
     switch (effectId) {
         case 1:
             widthScale = 0x1000;

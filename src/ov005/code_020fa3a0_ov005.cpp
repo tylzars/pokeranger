@@ -300,6 +300,7 @@ void NameselectSetString::Reset(s32 maxLength) {
     mEnabled = FALSE;
 }
 
+// Handles a touch on the name entry keys and edits the text; TRUE when confirm is touched.
 BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
     s32 x;
     s32 y;
@@ -326,12 +327,14 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
     if (keys->mEnabled == 0) {
         return FALSE;
     }
+    // Work out which key of the grid was touched.
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
         input = gInputMgr;
         x = (u32) (input->mInput.mTouchX - 12) / 13;
         y = (u32) (input->mInput.mTouchY - 99) / 15;
         if (x >= 0 && x < 18 && y >= 0 && y < 5) {
             if (x >= 14 && x <= 17) {
+                // Confirm: a name made only of spaces is emptied first.
                 if (y == 4) {
                     keys->mKeyCursor->Place(9, 195, 106 - (y + 1) * 15, 0x400, 15);
                     textPos = keys->mPos;
@@ -354,6 +357,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                     keys->mFgm.Play(34);
                     return TRUE;
                 }
+                // Delete: remove the last character, also when the name is full.
                 if (y == 3) {
                     keys->mKeyCursor->Place(9, 195, 106 - (y + 1) * 15, 0x400, 15);
                     keys->mTextChanged = TRUE;
@@ -383,6 +387,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
                 }
             }
             keyText = GetKindText(gMessageTextMgr, 21, gNameselectKeyTextIds[keys->mPage]);
+            // One page has some of its keys replaced for one setting.
             if (gGameData->mUnk_0003 == 1 && keys->mPage == 2) {
                 for (k = 0; k < gNameselectKeyOverrides[k]; k++) {
                     keyText[k + 57] = gNameselectKeyOverrides[k];
@@ -391,6 +396,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
             keyChar = &keyText[x + y * 18];
             keyCode = *keyChar;
             keys->mKeyCursor->Place(8, x * 13 + 14, 105 - (y + 1) * 15, 0x400, 15);
+            // Two special keys turn the previous character into a variant form instead of adding one.
             if ((u16) (keyCode + 0xfebc) <= 1) {
                 textPos = keys->mPos;
                 if (textPos != 0) {
@@ -494,6 +500,7 @@ void ModeNameselectVBlank() {
     *(u32 *) ((u8 *) &data_027c0000 + 0x3ff8) |= 1;
 }
 
+// Sets up video memory, the background layers and the VBlank handler for name selection.
 ModeNameselectInit::ModeNameselectInit() {
     QueueClearVideoMemory(*this);
     SetTexBank(*this, 1);
@@ -547,6 +554,7 @@ inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
+// Loads the background and icons of name selection and opens its first menu.
 ModeNameselect::ModeNameselect()
     : mHeap(0x3d000), mMenu(NULL), mSyoumei2File(NULL), mSyoumei1File(NULL), mSyoumei2Bg(0), mSyoumei1Bg(0) {
     DataFile data;
@@ -662,6 +670,7 @@ void ModeNameselect::DrawMode() {
     mMenu->DrawMenu();
 }
 
+// Replaces the current menu, handing its settings on to the new one.
 void ModeNameselect::ChangeMenu(s32 menuId) {
     MenuParams params;
     ClearMenuParams(&params);
@@ -739,6 +748,7 @@ s32 MenuNameselectBase::UpdateMenu() {
     return UpdateNameselectMenu();
 }
 
+// Draws the screen's eight lines of text and then the player's name into the background's tiles.
 void MenuNameselectBase::PrintLines() {
     s32 i = 0;
     s32 firstRow = 0;
@@ -765,6 +775,7 @@ void MenuNameselectBase::PrintLines() {
     u16 *lineText;
     for (i = 0; i < 8; i++) {
         SetTextBuffer(&mTextPrinter, 22, 2, mTextPixels);
+        // The font is loaded on first use and then kept.
         fontSlot = gFontHolder;
         if (fontSlot->mFont == NULL) {
             fontRow = gMenuFontTable;
@@ -811,6 +822,7 @@ void MenuNameselectBase::PrintLines() {
         LoadBG2Char(pixels, tileIndex * 32 + GetBlockOffset(GetBgCharsBlock(&mSyoumei4Bg)), mTextPrinter.mPixelsSize);
         tileIndex += 44;
     }
+    // The name has its own, narrower text buffer.
     SetTextBuffer(&mTextPrinter, 9, 2, mTextPixels);
     nameFontSlot = LoadFont(0);
     SetTextFont(&mTextPrinter, nameFontSlot->mFont);
@@ -849,6 +861,7 @@ void MenuNameselectFirst::StartMenuClose() {
     mFadingOut = TRUE;
 }
 
+// Builds the name entry screen: keyboard backgrounds, name window, camera and player figure.
 MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     : MenuBase(params), mToumeiFile(NULL), mKeyBgFile(NULL), mToumeiBg(0), mKeyBg(0), mNameWindow(NULL), mKeys(7),
       mPlayer(NULL), mStandTimer(600), mState(NAMESELECT_INPUT_STATE_FADE_IN), mFadingOut(FALSE) {
@@ -928,6 +941,7 @@ MenuNameselectInput::~MenuNameselectInput() {
     QueueCallOneArg(gCallQueue, 87, 2);
 }
 
+// Runs name entry: the player figure's idle motions, typing, then a pose before closing.
 s32 MenuNameselectInput::UpdateMenu() {
     if (mFadingOut != 0) {
         if (IsMenuCloseDone() != 0) {
@@ -962,6 +976,7 @@ s32 MenuNameselectInput::UpdateMenu() {
             break;
         case NAMESELECT_INPUT_STATE_TYPE:
             if (isDecided != 0) {
+                // An empty name gets the default one for the player's kind.
                 if (mName[0] == 0) {
                     u16 *defaultName;
                     s32 i;
@@ -1030,6 +1045,7 @@ void MenuNameselectInput::StartMenuClose() {
     mFadingOut = TRUE;
 }
 
+// Loads the keyboard background of a page, and the shared background the first time.
 void MenuNameselectInput::LoadBgs(s32 page) {
     DataFile data;
     CompressibleFile file;
@@ -1049,6 +1065,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
         InitBg(&mToumeiBg, 2, 0x2c00, 32, 0x800);
         SetupBg(&mToumeiBg, desc, 2, 0, 0);
     }
+    // The buffer is sized by the first page's file and used for every page.
     if (mKeyBgFile == NULL) {
         maxSize = 0;
         if (OpenCompressibleFile(&file, gNameselectKeyBgFiles[0].mPath) != 0) {
@@ -1126,6 +1143,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
     QueueCallOneArg(gCallQueue, 87, 2);
 }
 
+// Asks to confirm the name and returns the menu to show once an answer is given.
 s32 MenuNameselectConfirm::UpdateMenu() {
     UpdateNameselectPlayer(mPlayer);
     UpdateMenuIcons(&mPromptButtons);

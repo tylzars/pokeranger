@@ -102,6 +102,7 @@ u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index) {
     return NULL;
 }
 
+// Sets up a telop with a flat camera of its own and two pictures, then starts the asked row.
 Telop::Telop(s32 rowId)
     : mDataFile(NULL), mFileData(NULL), mScale(0x1000), mAlpha(0), mOffsetYPerFrame(0), mOffsetY(0), mTimer(0),
       mVariant(0), mSecondBillboardVisible(FALSE), mId(0), mFgmHandle() {
@@ -165,6 +166,7 @@ BOOL Telop::IsDone() {
     return FALSE;
 }
 
+// Runs each frame: times the caption, then goes on or ends; fades it in, shrinking some, and plays its sound.
 void Telop::Update() {
     if (mId != 0) {
         AdvanceBillboardAnim(&mBillboard);

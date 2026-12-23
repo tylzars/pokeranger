@@ -13,6 +13,7 @@
 
 #pragma thumb on
 
+// Runs a trial's map commands until another kind or a wait; returns the command it stopped at.
 TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
     MapCreateParams params;
     TrialSpawnPick picks[32];
@@ -23,6 +24,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
     s32 secondCount;
     s32 maxLineLength;
 
+    // Spawns asked for by consecutive commands are collected and added together at the end.
     running = TRUE;
     params.mSpawnCount = 0;
     params.mSecondSpawnCount = 0;
@@ -37,6 +39,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
     while (running) {
         switch (command->mKind) {
             case 12:
+                // Spawns placed at random around the middle of the map.
                 if (command->mVariant == 2 || command->mVariant == 35) {
                     pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
                     for (j = 0; j < pickCount; j++) {
@@ -54,6 +57,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                         }
                     }
                 } else if (command->mVariant == 52) {
+                    // Start or stop a group that keeps spawning on an interval.
                     if (command->mArg2 > 0) {
                         trial->mSpawnGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mSpawnTimer = 0;
@@ -70,6 +74,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                         trial->mExtraGroup = NULL;
                     }
                 } else if (command->mVariant == 30) {
+                    // Pokemon for the lineup.
                     secondCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
                     for (j = 0; j < secondCount; j++) {
                         if (params.mSpawnCount < 32) {
@@ -81,6 +86,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                         }
                     }
                 } else if (command->mVariant == 31) {
+                    // Move the spawn just added to a given position.
                     if (params.mSpawnCount != 0) {
                         params.mSpawns[params.mSpawnCount - 1].mPosX = command->mArg1 << 9;
                         params.mSpawns[params.mSpawnCount - 1].mPosY = command->mArg2 << 9;
@@ -104,6 +110,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 command++;
                 break;
             case 22:
+                // Show the arrow at a screen position, turned to point the way the command says.
                 if (command->mVariant == 62) {
                     Vec3 upPos = trial->mMap->mOrigin;
                     upPos.x += (command->mArg1 + 128) << 9;
@@ -192,6 +199,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 command++;
                 break;
             case 30:
+                // Commands that wait: ask the map to act, then come back to this command until it is done.
                 if (command->mVariant == 81) {
                     if (trial->mMapActionRunning == 0) {
                         trial->mMap->RequestShakeEvent();

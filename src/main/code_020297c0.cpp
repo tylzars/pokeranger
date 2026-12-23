@@ -7,10 +7,12 @@
 
 #pragma thumb off
 
+// Gives a main screen object new graphics, taking video memory for them and queueing the upload if asked.
 void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
     obj->mFlags |= OBJ_FLAG_CHARS_DIRTY;
     obj->mDesc = (Unk020295fcE *) desc;
     if (obj->mCharsVram != NULL) {
+        // Memory kept by flag or shared with a copy of the object is not freed.
         if ((obj->mFlags & OBJ_FLAG_KEEP_CHARS_VRAM) == 0) {
             if (IsObjCharsShared(obj) == FALSE) {
                 if (obj->mCharsVram != NULL) {

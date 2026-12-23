@@ -19,6 +19,7 @@ static inline s32 GetBillboardStreamBit(const Billboard *billboard) {
     return billboard->mDrawFlags & 0x10;
 }
 
+// Draws one sprite as textured quads, one for each part of the current animation cell.
 void Billboard::Draw() {
     TexParamBit texParamBit;
     u32 texAddress, paletteAddress;
@@ -51,6 +52,7 @@ void Billboard::Draw() {
     reg_G3_COLOR = mColor;
     parts = (ObjStreamPart *) mCells[mAnim.mCellIndex].mData;
     partCount = mCells[mAnim.mCellIndex].mSize;
+    // With the parts drawn in reverse, find where the last part's texture starts.
     if ((mDrawFlags & 4) != 0) {
         reverseOffset = 0;
         for (i = 0; i < partCount - 1; i++) {
@@ -63,6 +65,7 @@ void Billboard::Draw() {
     for (i = 0; i < partCount; i++) {
         s32 j = (mDrawFlags & 4) != 0 ? partCount - i - 1 : i;
         ObjStreamPart *part;
+        // Parts either share one running texture stream or each have their own fixed place.
         if ((mDrawFlags & 0x10) != 0) {
             if ((mDrawFlags & 4) != 0) {
                 texOffset = reverseOffset;
@@ -82,6 +85,7 @@ void Billboard::Draw() {
                 (texParamBit << 29) | (((texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
                                        (part->mSizeShiftT << 23) | 0xf0000);
         }
+        // Each quad takes its size from the part's shape and its own place; flip bits mirror the texture.
         reg_G3_TEXPLTT_BASE = (paletteAddress + part->mPaletteByteOffset + (mPaletteRow << 5)) >> 4;
         texFarS = 0;
         texFarT = 0;
@@ -114,6 +118,7 @@ void Billboard::Draw() {
         texEndT -= 0x1000;
         s32 partX = (part->mX + (mAnim.mOffsetX >> 8)) << 5;
         s32 partY = (part->mY + (mAnim.mOffsetY >> 8)) << 5;
+        // Cut off what lies below the clip line.
         if ((mDrawFlags & 2) != 0) {
             s32 clipHeight = mClipHeight;
             if ((partY >> 5) >= -clipHeight) {
@@ -129,6 +134,7 @@ void Billboard::Draw() {
         reg_G3_MTX_MODE = 2;
         s32 shiftX = MUL_FIXED12_ROUNDED(partX, mScale.x);
         s32 shiftY = MUL_FIXED12_ROUNDED(partY, mScale.y);
+        // A rotated sprite turns about its pivot.
         if (mAngle == 0) {
             WriteTranslation(position.x + shiftX, position.y - shiftY, position.z);
         } else {

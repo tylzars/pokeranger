@@ -50,6 +50,7 @@ Pokemon *Pokemon::StateFindNearestFollower() {
     return nearest;
 }
 
+// Blocks capture for a few seconds, then lets the Pokemon decide what to do next.
 void Pokemon::UpdateState32(Vec3 *velocity) {
     ApplyFall(velocity);
     switch (mStep) {
@@ -100,6 +101,7 @@ void Pokemon::UpdateState32(Vec3 *velocity) {
     }
 }
 
+// Swells a looped Pokemon up to its next size step.
 void Pokemon::UpdateGrowState(Vec3 *velocity) {
     u8 amount = mCaptureCount;
     if (amount == 0) {
@@ -123,6 +125,7 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
             break;
         case 1:
             if (mGrowsByStretching) {
+                // A species that stretches grows in width and height by turns.
                 if (mUpdateFrames & 2) {
                     x += 0x8000;
                 } else {
@@ -202,6 +205,7 @@ void Pokemon::UpdateShrinkBack() {
     }
 }
 
+// Attacks once: plays its animation and sound, shows any effect and can do harm until the animation ends.
 void Pokemon::UpdateState34(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
@@ -347,6 +351,7 @@ void Pokemon::UpdateState39(Vec3 *velocity) {
     }
 }
 
+// Winds up, shoots a curved beam at the target and waits for it to finish before deciding again.
 void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
@@ -483,6 +488,7 @@ void Pokemon::UpdateState42(Vec3 *velocity) {
     }
 }
 
+// Runs up to the party follower it picked, holds it a while, then removes it from the party as both leave.
 void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
     if (mStopFollowingRequested) {
         if (IsCharacterHandleValid(&mOtherObject)) {

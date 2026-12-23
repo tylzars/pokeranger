@@ -49,7 +49,9 @@ void SetLineEdgePoints(CaptureLine *captureLine, LinePoint *points, s32 index, s
     }
 }
 
+// Whether a circle on the screen touches a line of points, or its one point when it has no segments.
 BOOL DoesCircleTouchLine(s32 centerX, s32 centerY, s32 radius, LinePoint *points, s32 segmentCount) {
+    // A circle wholly off the screen touches nothing.
     if (centerX < -radius) {
         return FALSE;
     }
@@ -80,6 +82,7 @@ BOOL DoesCircleTouchLine(s32 centerX, s32 centerY, s32 radius, LinePoint *points
             s32 relY = centerY - endY;
             s32 segmentX = startX - endX;
             s32 segmentY = startY - endY;
+            // Past either end the distance is to that end point, otherwise to the segment itself.
             if (segmentX * relX + segmentY * relY < 0) {
                 distance = FX_Sqrt(relX * relX + relY * relY << 12) >> 12;
             } else {

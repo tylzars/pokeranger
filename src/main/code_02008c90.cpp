@@ -29,6 +29,7 @@
 
 #pragma thumb off
 
+// TRUE when movement and facing both point the given way; only the four straight directions can pass.
 static inline BOOL IsMovingInEntryDirection(u8 direction, s32 moveY, s32 moveX, s32 heading) {
     s32 difference;
     if (direction == 0) {
@@ -451,6 +452,7 @@ BOOL PushPlayerOutOfCharacters(Player *character, Vec3 *newPosition, Vec3 *pushe
     return FALSE;
 }
 
+// Moves a player one frame, stopping at characters and walls and firing map triggers.
 void Player::UpdateMovement() {
     BOOL flag;
     s32 state;
@@ -482,6 +484,7 @@ void Player::UpdateMovement() {
     Vec3 pushedPos;
     Vec3 recentPos;
     mPushedByCharacter = PushPlayerOutOfCharacters(this, &nextPos, &wantedPos);
+    // Walls are skipped for a non-player character standing still outside the party, or a stuck member.
     flag = FALSE;
     if (mKind == 2) {
         skipsCollision = TRUE;
@@ -523,6 +526,7 @@ void Player::UpdateMovement() {
     if (flag != 0) {
         MoveWithoutCollision(*this, &oldPos, &wantedPos, &resultPos);
     } else {
+        // How walls are handled depends on the state: slide, step around, stop, or ignore them.
         state = mState;
         if (state == PLAYER_STATE_REST || state == PLAYER_STATE_TURN || state == PLAYER_STATE_WALK ||
             state == PLAYER_STATE_RUN || state == PLAYER_STATE_RUN_DECEL || state == PLAYER_STATE_LADDER ||
@@ -544,6 +548,7 @@ void Player::UpdateMovement() {
             MoveWithoutCollision(*this, &oldPos, &wantedPos, &resultPos);
         }
     }
+    // Squeezed between a wall and a character: stay put, or step back if not moving anyway.
     flag = PushPlayerOutOfCharacters(this, &oldPos, &pushedPos);
     if (mHit != 0 && (mPushedByCharacter != 0 || flag != 0)) {
         if (oldPos.x == nextPos.x && oldPos.z == nextPos.z && PopRecentPosition(this, &recentPos) != 0) {

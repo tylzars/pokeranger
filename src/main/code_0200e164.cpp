@@ -15,6 +15,7 @@ static inline Vec3 GetPushHeadingVector(Player *character) {
     return direction;
 }
 
+// Puts the player into the asked-for state with its setup; FALSE for a state not handled here.
 s32 Player::TryEnterState(s32 state) {
     BOOL accepted = FALSE;
     switch (state) {
@@ -28,6 +29,7 @@ s32 Player::TryEnterState(s32 state) {
             break;
         case PLAYER_STATE_JUMP_DOWN:
         case 42: {
+            // Keep the player where it is and make that spot the landing point.
             Vec3 position = *GetPosition();
             SetupJumpDown();
             if (state == PLAYER_STATE_JUMP_DOWN) {
@@ -69,6 +71,7 @@ s32 Player::TryEnterState(s32 state) {
             break;
         }
         case PLAYER_STATE_DAMAGE: {
+            // The next four states start with a knockback; only the last ignores the player's settings.
             Vec3 push;
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -((mPlayerParams->mKnockbackSpeed << 12) / 100));

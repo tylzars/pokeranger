@@ -4,6 +4,7 @@
 
 #pragma thumb on
 
+// Allocates a block in a region and returns its record, or NULL when the region has no room for it.
 RegionBlock *AllocInRegion(RegionAllocator *allocator, s32 region, u32 size, u32 alignment) {
     HeapBlock *node = allocator->mFreeNodes.mHead;
     HeapBlock *block;
@@ -15,6 +16,7 @@ RegionBlock *AllocInRegion(RegionAllocator *allocator, s32 region, u32 size, u32
     if (node == NULL) {
         return NULL;
     }
+    // One node is taken off the free list to describe the new block.
     RemoveHeapBlock(node);
     if (allocator->mRegionFromStart[region] != 0) {
         block = AllocHeapBlockFromStart(&allocator->mRanges[allocator->mRegionRanges[region]], node, size, alignment);

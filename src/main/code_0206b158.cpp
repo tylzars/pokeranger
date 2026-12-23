@@ -50,6 +50,7 @@ EffectControl *FindFirstEffectBySerial(EffectMgr *manager, EffectHandle *handle)
     return NULL;
 }
 
+// Gives a new effect a hit area in the name of the emitter's owner, if the emitter can hit anything.
 void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectControl *effect) {
     HitArea *area;
     effect->mTargetMask = emitter->mTargetMask;

@@ -6,6 +6,7 @@
 
 #pragma thumb on
 
+// Keeps count of how far the owner has travelled and animates every body segment.
 void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
     u8 flags = chain->mFlags;
     BOOL enabled;
@@ -38,6 +39,7 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             }
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
             chain->mLastOwnerPos = position;
+            // One species also counts its animation steps, starting over with each loop.
             if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetNoInKind() == 0x52) {
                 chain->mOwnerAnimStepCount = chain->mOwnerAnimStepCount + chain->mOwner->mAnim.mStepsPerCall;
                 Billboard &ownerBillboard = *chain->mOwner;

@@ -19,6 +19,7 @@
 
 #pragma thumb off
 
+// Runs every live effect emitter for a frame and frees those that are done.
 void AdvanceEffectEmitters(void *mgrPtr) {
     Unk0206a944 *mgr = (Unk0206a944 *) mgrPtr;
     s32 i;
@@ -39,6 +40,7 @@ void AdvanceEffectEmitters(void *mgrPtr) {
         }
         emitter->mAliveFrames++;
         if (IsSequenceEffectId(emitter->mEffectId)) {
+            // A sequence emitter keeps a pointer to its sequence in X and ends with its script.
             if (emitter->mPos.x != 0) {
                 hasScript = *(s32 *) emitter->mPos.x != 0 ? 1 : noScript;
                 if (hasScript == 0) {
@@ -61,6 +63,7 @@ void AdvanceEffectEmitters(void *mgrPtr) {
                 polygon->mParams.mStart.z = emitter->mPos.z;
             }
         } else {
+            // Other emitters emit at their interval, or only once when it is zero.
             if (emitter->mIntervalTimer != 0) {
                 emitter->mIntervalTimer--;
             } else {

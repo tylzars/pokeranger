@@ -57,6 +57,7 @@ inline TravelTitleVramOffsets::~TravelTitleVramOffsets() {
     gTravelTitleVramOffsets = NULL;
 }
 
+// Copies a billboard's texture and palette from memory to the next free video memory.
 TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(s32 format, const u8 *texels, s32 width, s32 height,
                                                            const u16 *palette, s32 paletteSize) {
     u32 texSize;
@@ -66,6 +67,7 @@ TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(s32 format, const u8 
     mTexOffset = gTravelTitleVramOffsets->mNextTexOffset;
     mPlttOffset = palette != NULL ? gTravelTitleVramOffsets->mNextPlttOffset : -1;
     VBlankIntrWait();
+    // The table holds half the bits per texel of each format.
     u32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     texSize = (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
     GX_BeginLoadTex();
@@ -80,6 +82,7 @@ TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(s32 format, const u8 
     gTravelTitleVramOffsets->mNextTexOffset += texSize;
 }
 
+// Loads a billboard's texture and palette files into the next free video memory.
 TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(s32 format, const char *texPath, s32 width, s32 height,
                                                        const char *plttPath, s32 plttSize) {
     u32 texSize;
@@ -245,6 +248,7 @@ FactoryBase *ModeTravel::UpdateMode() {
     return NULL;
 }
 
+// Draws the travel scene: background, player, sparkle and logo, each during its own span of frames.
 void ModeTravel::DrawMode() {
     u32 frame;
     s32 playerX;
@@ -263,6 +267,7 @@ void ModeTravel::DrawMode() {
         reg_G3_END_VTXS = 0;
         frame = mElapsedFrames;
         if (frame > TRAVEL_PLAYER_FRAME && frame < TRAVEL_SPARK_RETURN_FRAME) {
+            // The player drifts across on a wave.
             SetObjParked(&mPlayerObj, FALSE);
             playerX = (s32) ((240 - (frame - TRAVEL_PLAYER_FRAME)) << 9) / 240;
             SetObjPosition(&mPlayerObj, playerX - 128,
@@ -290,6 +295,7 @@ void ModeTravel::DrawMode() {
                 SetObjParked(&mSparkObj, FALSE);
             }
         } else if (frame > TRAVEL_SPARK_RETURN_FRAME && frame < TRAVEL_FADE_OUT_FRAME) {
+            // The sparkle spirals in on a shrinking circle.
             s32 i;
             s32 j;
             remaining = 0x1000 - (s32) ((frame - TRAVEL_SPARK_RETURN_FRAME) << 12) / 240;
@@ -313,6 +319,7 @@ void ModeTravel::DrawMode() {
             if (logoFrames == 60) {
                 PlaySharedStream(&mStreamSoundOwner, 0xe3, TRUE);
             }
+            // The logo fades in, holds and fades out.
             if (logoFrames <= 120) {
                 alpha = 0;
             } else if (logoFrames > 120 && logoFrames < 240) {
@@ -337,6 +344,7 @@ void ModeTravel::DrawMode() {
                 reg_G3_END_VTXS = 0;
                 mShine.SetTexture(0, 1, 1);
                 reg_G3_POLYGON_ATTR = alphaBits | 0x40c0;
+                // The shine sweeps from side to side, in one step out of every sixteen.
                 if (((logoFrames - 80) / 40) % 16 == 0) {
                     reg_G3_BEGIN_VTXS = 1;
                     logoFrames -= 80;

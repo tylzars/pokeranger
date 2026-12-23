@@ -4,8 +4,10 @@
 
 #pragma thumb on
 
+// Turns to a facing, changing the animation only when the picture for it differs.
 void Pokemon::SetFacing(int facing) {
     int oldFacing = mFacing;
+    // In two animations of some species, a facing is one of two sprite sets shown on one of two sides.
     if (mAnimData4 != 0) {
         if (mAnimation == 3) {
             switch (facing) {

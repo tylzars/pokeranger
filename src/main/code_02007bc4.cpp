@@ -262,6 +262,7 @@ BOOL ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
     return FALSE;
 }
 
+// Reacts to a shape that touches the player; what happens depends on the attack's hit kind.
 void Player::func_v2(CollCommon *other) {
     Player *self = this;
     u8 type = other->mKindBits;
@@ -281,6 +282,7 @@ void Player::func_v2(CollCommon *other) {
         if (self->mNoHitTimer != 0) {
             return;
         }
+        // Only an attack shape that is allowed to hit players counts.
         if (type == 2) {
             if (other->CanCollideWithPlayer() != 0) {
                 return;
@@ -307,6 +309,7 @@ void Player::func_v2(CollCommon *other) {
         }
         u8 hitKind = other->mHitKind;
         Character *source = other->mOwner;
+        // Each kind of hit is taken only in the states that allow it.
         if (hitKind == 1) {
             EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[7] == 0) {
@@ -329,6 +332,7 @@ void Player::func_v2(CollCommon *other) {
             push.z = 0;
             push.y = 0;
             push.x = 0;
+            // Push away along the attacker's direction, or from the shape when there is no attacker.
             if (source) {
                 source->GetStoredOrPlayerDirection(&push, &knockbackSpeed);
                 knockbackSpeed =
@@ -387,6 +391,7 @@ void Player::func_v2(CollCommon *other) {
             hitPos2.x = otherShapePos->x;
             hitPos2.y = otherShapePos->y;
             hitPos2.z = otherShapePos->z;
+            // Start the capture halfway between the player and the shape.
             AddToVec(&midpoint, hitPos2);
             ScaleVec(&midpoint, 0x800);
             gModeMgr->ForceCaptureAt(self->mPartyIndex, &midpoint, source);
@@ -404,6 +409,7 @@ void Player::func_v2(CollCommon *other) {
             }
         }
     } else if (self->mKind == 2) {
+        // A non-player character only starts captures, and only when flagged for it.
         if ((self->mCharacterFlags & 0x80000) == 0) {
             return;
         }

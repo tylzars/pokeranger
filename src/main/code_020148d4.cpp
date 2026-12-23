@@ -177,6 +177,7 @@ void InitSaveData(SaveData *save) {
     save->mReviveMaxBonus = 0;
     save->mHpMaxBonus = 0;
     save->mPokemonMaxBonus = 0;
+    // An odd value, so it is never zero.
     s32 tick = OS_GetTick();
     save->mMapRandomValue = tick | 1;
     for (i = 0; i < 0x41; i++) {
@@ -273,6 +274,7 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     record->mReviveMaxBonus = save->mReviveMaxBonus;
     record->mHpMaxBonus = save->mHpMaxBonus;
     record->mPokemonMaxBonus = save->mPokemonMaxBonus;
+    // Stats and variables that follow from the saved values are worked out again.
     RefreshLevelStats(record);
     SyncStatusVariables(record);
     SetProgressVariable(record);
@@ -815,7 +817,9 @@ s32 FindFlaggedMissionByStatus(PlayerRecord *record) {
     return 0x1000;
 }
 
+// Fills the record as if all missions before this one were done, progress variables included.
 void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
+    // Each case falls into the next, so starting further on completes everything listed below it.
     switch (missionId) {
         default:
             record->mMissionRecords[14].mStatus = 5;
@@ -974,6 +978,7 @@ void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
         case 0x1040:
             break;
     }
+    // The same fall-through for the progress variables.
     switch (missionId) {
         default:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[103] = 1;
@@ -1304,6 +1309,7 @@ void ResetPartyMember(PartyMember *member) {
     member->mRecalled = FALSE;
 }
 
+// Creates a party member's map character, replacing the map's own copy of the same spawn.
 Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
     Player *character = NULL;
     if (member->mKind == 2) {
@@ -1813,6 +1819,7 @@ s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 
     return index;
 }
 
+// Takes a player-class character on the map into the party and returns its member index.
 s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
     PlayerMemberRecord entry;
     u16 zeroes[6];
@@ -2151,6 +2158,7 @@ static inline Vec3 *GetTrailPointPosition(TrailPoint *point) {
     return &point->mPosition;
 }
 
+// Adds the leader's position to the trail the followers walk, once it has moved far enough.
 void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 hasFlag8) {
     Vec3 delta;
     Vec3 previousDelta;
@@ -2180,9 +2188,11 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 h
         if (moved < 0x200) {
             return;
         }
+        // Only the first point of a jump is recorded.
         if (newest->mFlags & TRAIL_POINT_JUMP && jumping) {
             return;
         }
+        // A new point starts when the kind of movement changes or the step gets long; otherwise the newest one moves.
         if (length == 1) {
             addPoint = 1;
         } else {
@@ -2234,6 +2244,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 h
     s32 noLink = ~0;
     party->mTrailLinks[party->mTrailHeadIndex] = noLink;
     party->CutTrailLoops();
+    // Recompute each point's distance from the head and find a nearby older point to link to this one.
     s32 headDistance = 0;
     s32 bestSlot = -1;
     s32 bestLength = 0x2000;
@@ -2562,6 +2573,7 @@ void Party::SkipMemberAhead(s32 member) {
     }
 }
 
+// Moves each follower's target point along the leader's trail, keeping the members spaced out.
 void UpdateTrailTargets(Party *party) {
     Vec3 delta, current, newerPosition, currentCopy;
     s32 length = GetTrailLength(party);
@@ -2587,6 +2599,7 @@ void UpdateTrailTargets(Party *party) {
                     isValid = one;
                 }
             }
+            // The target is still valid: move it one point on if that still leaves this member's gap.
             if (isValid != 0) {
                 TrailPoint *newer = point->mNewer;
                 if (point->mHeadDistance != 0) {
@@ -2604,6 +2617,7 @@ void UpdateTrailTargets(Party *party) {
                     s32 newerDistance = GetVecLengthXZ(&delta);
                     s32 isPokemon = member->mKind == PARTY_MEMBER_POKEMON ? one : 0;
                     flags = &point->mFlags;
+                    // A jump point is passed once the next one is nearer.
                     s32 jumpFlag = *flags & TRAIL_POINT_JUMP;
                     if (jumpFlag != 0 && distance > newerDistance) {
                         member->mTrailTarget.mPoint = newer;
@@ -2641,6 +2655,7 @@ void UpdateTrailTargets(Party *party) {
                 }
                 member->mSnapToHead = 0;
             } else {
+                // The target was lost: search back from the head for a point at the right distance.
                 if (member->mTrailTarget.mHasPosition != 0) {
                     wanted = member->mTrailTarget.mHeadDistance;
                 }
@@ -2773,6 +2788,7 @@ void RecallFollowers(Party *party, s32 plainOnly) {
     }
 }
 
+// Sends every follower that has not been recalled running to the party's position.
 void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
     Vec3 target = party->mPosition;
     u32 i;
@@ -2794,6 +2810,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     followerPos.z = followerPosPtr->z;
                     SubtractFromVec(&offset, followerPos);
                     offset.y = 0;
+                    // Far followers get a run speed that grows with their distance; near ones keep their own.
                     if (GetVecLengthXZ(&offset) < 0x2000) {
                         runSpeed = 0;
                     } else {
@@ -2844,6 +2861,7 @@ void ReturnRecalledFollowers(Party *party) {
     }
 }
 
+// Updates the follow spacing and trail each frame and counts the frames the party has stood still.
 void UpdateParty(Party *party) {
     s32 count = party->mMemberCount;
     if (count > 0) {
@@ -2881,6 +2899,7 @@ void UpdateParty(Party *party) {
             y = pos->y;
             z = pos->z;
         }
+        // Compared in pixels, so a move inside one pixel counts as still.
         cellX = x >> 9;
         cellY = y >> 9;
         cellZ = z >> 9;
@@ -2961,6 +2980,7 @@ void SetCommonData(GameData *game, GameData *source) {
     CopyDeliveriesToScenarioList(gMissionData);
 }
 
+// Stores a delivery mission and its texts in the slot picked by the number in its name.
 s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
     u8 *scenarioData = (u8 *) file + file->mDataOffset;
     u32 scenarioSize = file->mDataSize;
@@ -3293,6 +3313,7 @@ BOOL IsStampStateSet(GameData *gameData) {
     return FALSE;
 }
 
+// Resets the game data to begin a mission: progress is kept, the party and mission start over.
 void GameData::SetupForMission(s32 missionId) {
     Unk02014de0A blank;
     SaveData *save = new SaveData;
@@ -3331,6 +3352,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mMissionState = current->mMissionState;
     save->mMapObjectRecords = current->mMapObjectRecords;
     save->mMapState = current->mMapState;
+    // Saved script, sound and map states are dropped.
     save->mScriptFields.mIsWritten = 0;
     save->mSoundSeqs.mIsWritten = 0;
     save->mMapObjectRecords.mHasRecords = 0;
@@ -3339,6 +3361,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mPartnerGauge = 0;
     save->mPartnerGaugeFraction = 0;
     __clear(&blank, 12);
+    // The party is just the player and a partner; which partner depends on the chosen character.
     save->mParty.mIsWritten = 1;
     save->mParty.mMemberCount = 1;
     save->mParty.mFirstIsPlayer = 1;
@@ -3422,6 +3445,7 @@ BOOL IsExcludedVariable(u32 variableId) {
     return FALSE;
 }
 
+// Writes only the progress parts of the current game into a save and keeps the rest of it.
 void CopyProgressToSaveData(GameData *game, SaveData *save) {
     SaveData *built = new SaveData;
     s32 i;

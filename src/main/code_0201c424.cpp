@@ -23,6 +23,7 @@ MissionState *gMissionState;
 
 #pragma thumb on
 
+// Sets up the state of a starting mission: its script manager and its variables.
 MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveData *save) {
     state->mScriptMgr = NULL;
     state->mUnk_18 = 0;
@@ -42,6 +43,7 @@ MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveD
     state->mMapId = request->mMapId;
     state->mIsFreeMode = request->mIsFreeMode;
     state->mUnk_0d = request->mUnk_0d;
+    // Scenario numbers take their mission details from the scenario list.
     if (request->mMissionId >= 0x1000) {
         MissionData *missionData = gMissionData;
         s32 scenarioIndex = request->mMissionId - 0x1000;
@@ -75,6 +77,7 @@ MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveD
     } else if (state->mIsFreeMode == 0) {
         ClearMissionVariables(gMissionData);
     }
+    // Some missions report another mission's number to the script.
     u32 variableMissionId = request->mMissionId;
     switch (request->mMissionId) {
         case 0x1027:
@@ -177,6 +180,7 @@ void ModeMgr::StartScriptThread(s32 b, s32 c, Character *d) {
     }
 }
 
+// Loads the field map a mission starts on, puts every player at a start point and runs any start event.
 Map *CreateMissionMap(MissionState *state) {
     Party *party;
     Vec3 zero;

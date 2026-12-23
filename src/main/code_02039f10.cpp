@@ -13,6 +13,7 @@
 #include "main/code_02044aa0.h"
 #include "main/code_02044ab4.h"
 
+// Hops one frame toward the target; returns a rest state once it has arrived or hit a wall.
 u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
@@ -22,6 +23,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
         mTargetHeading = GetTargetHeading();
         if (GetPosition()->y <= 0) {
             mVelocityY = GetJumpVelocity();
+            // One kind of move now and then jumps twice as high.
             if (mMoveKind == 8) {
                 if (mKind == 0 || mKind == 2) {
                     if (MapRandomBelow(100) < GetIdleActionChance()) {
@@ -37,6 +39,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
         if (distance < 0x1000) {
             mNearTarget = TRUE;
         }
+        // A party Pokemon slows as it closes in, so it does not overshoot.
         if (mKind == 1 && mNearTarget != 0) {
             if (distance > 0x1000) {
                 distance = 0x1000;
@@ -63,6 +66,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
     return nextState;
 }
 
+// Starts at run speed and slows to the given speed; returns a rest state when the move is over.
 u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();

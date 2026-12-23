@@ -61,6 +61,7 @@
 
 #pragma thumb on
 
+// Runs a Pokemon back to its home spot and hops it into place; gives up if the way is barred.
 void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
     s32 speed = GetRunSpeed();
     s32 value;
@@ -71,6 +72,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SpawnNoticeEffect();
+            // Only head home if the player is not facing roughly from the home spot toward the Pokemon.
             result = GetPlayerHeading();
             offsetZ = GetPosition()->z - mHomePosition.z;
             offsetX = GetPosition()->x - mHomePosition.x;
@@ -114,6 +116,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
                 mVelocityY = 0x1000;
                 mStep = 10;
             } else if (result != 0) {
+                // Blocked: turn about and give up.
                 mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                 mStep = 3;
             }
@@ -134,6 +137,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
+        // Jump the last stretch and settle on landing.
         case 10:
             result = ScaleBySpeedRate(this, 0x400);
             if (GetHomeDistance() > result * 2) {
@@ -268,6 +272,7 @@ void Pokemon::UpdateGroupLeadership() {
     }
 }
 
+// Attacks while the player is close; an attack that runs long enough also sends away the nearest follower.
 void Pokemon::UpdateState28(Vec3 *velocity) {
     Pokemon *follower;
     s32 distance;
@@ -277,6 +282,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
     EffectHandle effect;
     TurnTowardPlayer();
     step = mStep;
+    // The countdown to that only runs after the shot, while the attack animations still play.
     if (step >= 10 && mStateCounter > 0) {
         mStateCounter = mStateCounter - 1;
         if (mStateCounter == 0) {

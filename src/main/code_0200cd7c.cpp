@@ -52,6 +52,7 @@ s32 PlayerPad::func_v4() {
     return mMoveY;
 }
 
+// Sets the move input: the leader reads the pad and the other party members steer to follow.
 void Player::UpdateMoveInput() {
     s32 x;
     s32 y;
@@ -69,6 +70,7 @@ void Player::UpdateMoveInput() {
                 x = mPlayerPad.func_v3();
                 y = mPlayerPad.func_v4();
             }
+            // While this timer runs the two axes are swapped or flipped by the chosen rotation.
             if (mStatusValues.mCondition4Timer != 0) {
                 if (mInputRotation == 0) {
                     x = mPlayerPad.func_v4();

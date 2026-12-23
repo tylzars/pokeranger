@@ -8,6 +8,7 @@
 #include "main/code_0203a91c.h"
 #include "main/code_0204487c.h"
 
+// One frame of walking in zigzags to the target; returns a rest state once there or stopped, else zero.
 u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     int distance = GetTargetDistance();
@@ -22,6 +23,7 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
+    // Each leg has a fixed length, after which the slant flips to the other side.
     if (mMoveValues[1] > 0x4000) {
         if (mNearTarget) {
             nextState = GetRestState();

@@ -82,12 +82,14 @@ void Pokemon::StartSpinState() {
     }
 }
 
+// Sends the Pokemon running to a random point near one edge of the view.
 int Pokemon::StartRunToViewEdge() {
     Vec3 seenPos;
     s32 angle;
     s32 distance;
     s32 side;
     if (mKind == 2) {
+        // In a capture, where the line is seen narrows down which edge can be picked.
         if (FindLineEndInSight(this, &seenPos, &angle, &distance) != 0) {
             side = GetPokemonHeadingQuadrant(angle);
             switch (side) {

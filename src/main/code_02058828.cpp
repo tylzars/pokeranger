@@ -30,6 +30,7 @@ void RefreshMissionProgress(MapSpawnMgr *mgr) {
         GetMissionProgress(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]]);
 }
 
+// Builds a map's spawn slots from its objects and mission characters, restoring saved state.
 MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved) : mMissionProgress(0) {
     u32 i;
     u32 emptyIndex;
@@ -52,6 +53,7 @@ MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *s
     }
     mUsedObjectSlotCount = mObjectSpawnCount;
     mObjectSlotCount = mObjectSpawnCount + 32;
+    // One mission changes the kind of one map's object spawns, all but a block at the end.
     if (map != NULL && map->mMapId == 29) {
         MissionData *missionData = gMissionData;
         if (missionData != NULL) {
@@ -70,6 +72,7 @@ MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *s
             }
         }
     }
+    // A saved seed is used again, so the gene list comes out the same.
     if (saved != NULL && saved->mMapState.mIsWritten != 0) {
         mGeneListSeed = saved->mMapState.mGeneListSeed;
     } else {
@@ -102,6 +105,7 @@ MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *s
         MissionDataView *loadedData = gMissionData->mLoadedData;
         mCharacterSpawnCount = loadedData != NULL ? loadedData->mNpcCount : 0;
     }
+    // A first entry without a position means the list is in the player layout.
     if (mCharacterSpawns != NULL && mCharacterSpawns->mX != 0 && mCharacterSpawns->mZ != 0) {
         usesPlayerSpawns = FALSE;
         mPlayerSpawns = NULL;
@@ -113,6 +117,7 @@ MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *s
         mCharacterSpawns = NULL;
         mCharacterSpawnCount = 0;
     }
+    // Only entries for this map get a slot.
     mCharacterSlotCount = 0;
     for (j = 0; j < mPlayerSpawnCount; j++) {
         s32 mapId = mPlayerSpawns[j].mMapId;
@@ -172,6 +177,7 @@ static inline StatusValues GetStatusValues(Player *character) {
     return character->mStatusValues;
 }
 
+// Writes a character into the map state when its spawn would not recreate it; TRUE if written.
 BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character) {
     BOOL needsSave;
     s32 spawnId;
@@ -262,6 +268,7 @@ s32 Item::GetCharacterKind() {
     return 6;
 }
 
+// Writes into the map state every character that has to come back when the map is loaded again.
 void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     u32 count = 0;
     u32 j;
@@ -305,6 +312,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
             }
         }
     }
+    // Then come those that no spawn slot holds.
     for (player = map->mCharacterList.mFirst; player != NULL; player = player->mNextCharacter) {
         if (player->GetSpawnId() == -1 && player->GetCharacterKind() == 2) {
             if (TrySaveCharacter(mgr, saved, count, NULL, player) != 0) {
@@ -344,6 +352,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     saved->mMapState.mCharacterCount = count;
 }
 
+// Puts a saved character's place, flags, scripts and kind data back onto a new one of its kind.
 void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
     u32 kind = saved->mMapState.mCharacters[entryIndex].mKind;
     BOOL hadBit9;
@@ -355,6 +364,7 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
         ((Player *) character)->SetStatusValues(saved->mMapState.mCharacters[entryIndex].mKindValue);
     } else if (kind == 3) {
         u32 flags = *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue;
+        // One Pokemon flag is not restored as it is: it hides the character instead.
         if ((flags & 0x200) != 0) {
             flags &= ~0x200;
             hadBit9 = TRUE;

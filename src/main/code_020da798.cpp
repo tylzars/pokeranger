@@ -3,6 +3,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
+// Tells whether a handler's type takes the thrown type, and gives the base class offset.
 BOOL DoesCatchTypeMatch(const u8 *thrownName, const u8 *catchName, u32 *offsetOut) {
     const u8 *cursor;
     u8 charOne;
@@ -22,6 +23,7 @@ BOOL DoesCatchTypeMatch(const u8 *thrownName, const u8 *catchName, u32 *offsetOu
         if (*cursor == 'K') {
             cursor++;
         }
+        // A handler for a pointer to void takes any pointer.
         if (*cursor == 'v') {
             if (*thrownName == 'P' || *thrownName == '*') {
                 return TRUE;
@@ -29,6 +31,7 @@ BOOL DoesCatchTypeMatch(const u8 *thrownName, const u8 *catchName, u32 *offsetOu
         }
         cursor = catchName;
     }
+    // A class lists its bases, each with an offset: look for the handler's among them.
     if (*(u8 *) thrownName == '!' || *(u8 *) thrownName == '*') {
         charTwo = *thrownName;
         charOne = *cursor;
@@ -63,6 +66,7 @@ BOOL DoesCatchTypeMatch(const u8 *thrownName, const u8 *catchName, u32 *offsetOu
         cursor = catchName + 1;
         goto L840;
     }
+    // Pointers and references: the handler may add qualifiers but not drop them.
     while (((charOne = *thrownName) == 'P' || charOne == 'R') && charOne == *cursor) {
         cursor++;
         thrownName++;

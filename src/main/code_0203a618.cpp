@@ -21,6 +21,7 @@
 
 #pragma thumb on
 
+// Moves a Pokemon one frame by its move kind and turns it to its target; returns the next state.
 s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     s32 nextState;
     BOOL movesWhileTurning = FALSE;
@@ -29,6 +30,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
         speed = GetRunSpeed();
     }
     s32 turnSpeed = GetTurnSpeed();
+    // One move kind goes four times as fast while out of view.
     if (IsInView() == 0 && mMoveKind == 36) {
         turnSpeed = turnSpeed << 2;
         speed = speed << 2;
@@ -96,6 +98,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
             nextState = AdvanceWalkMove(move, speed);
             break;
     }
+    // Turn gradually; the picture's direction changes only after a short hold.
     if (mSteersToTarget != 0 && mNearTarget == 0) {
         mTargetHeading = GetTargetHeading();
         s32 angle = ComputeTurnStep(mHeading, mTargetHeading, turnSpeed);
@@ -117,6 +120,7 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
             mReachedTargetHeading = TRUE;
         } else {
             mReachedTargetHeading = FALSE;
+            // A Pokemon that may not move while turning stands until the heading is reached.
             if (movesWhileTurning == 0 || mTurnInPlaceTimer != 0) {
                 move->z = 0;
                 move->x = move->z;

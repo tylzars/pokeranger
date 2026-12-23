@@ -220,6 +220,7 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
     return 0;
 }
 
+// The queued script of the first mission entry that fits this character and map and whose conditions hold.
 s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
     s32 i;
     s32 noMapId = 0;
@@ -240,6 +241,7 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
+            // High ids name one spawned character, low ids every character of a kind.
             if (!(entry->mPokemonId != 0 &&
                   (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) &&
                   (entry->mPokemonId >= 0x4000
@@ -263,6 +265,7 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
     return 0;
 }
 
+// The script an entry names for when a yakumono's help is done, or 0 when none applies.
 s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
     s32 i;
     s32 noMapId = 0;

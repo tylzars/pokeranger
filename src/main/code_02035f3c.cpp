@@ -109,6 +109,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
     }
 }
 
+// Runs up to the object it was sent to and waits there to be told to act.
 void Pokemon::UpdateApproachState(Vec3 *velocity) {
     if (IsCharacterHandleValid(&mApproachTarget) == 0 || mApproachCancelled != 0) {
         SetState(POKEMON_STATE_DECIDE);
@@ -116,6 +117,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
     }
     switch (mStep) {
         case 0:
+            // One kind of move acts from where the Pokemon stands.
             if (GetWazaKind() == 14) {
                 mStep = 10;
             } else {
@@ -170,6 +172,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
     }
 }
 
+// Picks where to stand before using a field move on an object; the object says which side.
 void Pokemon::PickApproachPoint() {
     Vec3 point;
     Vec3 otherPoint;
@@ -186,11 +189,13 @@ void Pokemon::PickApproachPoint() {
     point = *GetCharacterHandlePosition(&mApproachTarget);
     Character *character = mApproachTarget.GetCharacter();
     switch (character->GetReactionValue(GetWazaKind())) {
+        // On the object's own spot.
         case 1:
             mTarget.x = point.x;
             mTarget.y = point.y;
             mTarget.z = point.z;
             break;
+        // Left of it.
         case 2: {
             minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (minXCorner.x - 0x3000);
@@ -199,6 +204,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
+        // Right of it.
         case 3: {
             maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
             point.x = point.x + (maxXCorner.x + 0x4000);
@@ -207,6 +213,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
+        // Above it on screen.
         case 4: {
             minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.z = point.z + (minZCorner.z - 0x3000);
@@ -215,6 +222,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
+        // Below it.
         case 5: {
             maxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(0);
             point.z = point.z + (maxZCorner.z + 0x4000);
@@ -223,6 +231,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
+        // The four corners.
         case 6: {
             minXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (minXMinZCorner.x - 0x3000);
@@ -259,6 +268,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         }
+        // Left or right, whichever is nearer.
         case 10: {
             otherPoint = point;
             sideMinXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
@@ -431,12 +441,14 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
     return FALSE;
 }
 
+// Runs a Pokemon forced to leave the map; how it goes depends on how it moves.
 void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
     s32 speed = (gGameData->mTuningValues.mSpeedRate * 1000) >> 12;
     switch (mStep) {
         case 0:
         case 1:
             mViewWarpDisabled = 1;
+            // One that cannot fly drops to the ground first.
             if (mFlying == 0) {
                 if (GetPosition()->y > 0) {
                     ApplyFall(velocity);
@@ -493,6 +505,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
                 mStep = 10;
             }
             break;
+        // Head for the side of the view, then rise out of it or vanish.
         case 10:
             AdvanceMove(velocity, speed);
             if (IsNearViewSide(this) != 0) {
@@ -575,6 +588,7 @@ void Pokemon::UpdateHopState(Vec3 *velocity) {
     }
 }
 
+// Spins on the spot for a short while, then decides again unless it has grown.
 void Pokemon::UpdateSpinState(Vec3 *velocity) {
     ApplyFall(velocity);
     switch (mStep) {
@@ -618,11 +632,13 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
     }
 }
 
+// Runs a Pokemon leaving the map on its own, in a way that suits how it moves, then hides it.
 void Pokemon::UpdateLeaveState(Vec3 *velocity) {
     s32 speed = (gGameData->mTuningValues.mSpeedRate * 1000) >> 12;
     s32 hasArrived;
     switch (mStep) {
         case 0:
+            // One that cannot fly drops to the ground first.
             if (mFlying == 0) {
                 if (GetPosition()->y > 0) {
                     ApplyFall(velocity);
@@ -647,6 +663,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     SetAnimation(5);
                     mStep = 20;
                     break;
+                // Head for the side of the view; a kind that vanishes fades as it goes.
                 default:
                     const Vec3 &sidePoint = GetViewSidePoint(this, 1);
                     mTarget.x = sidePoint.x;

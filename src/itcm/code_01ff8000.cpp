@@ -35,6 +35,7 @@ AnimCommand *RepeatAnimLoop(AnimPlayer *player, ObjDescEntry *data) {
     return command;
 }
 
+// Runs an animation's commands up to the next frame wait; a missing command or a stop pauses it.
 void ExecAnimCommands(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32 *accel) {
     AnimCommand *command;
     BOOL running;

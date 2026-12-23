@@ -57,6 +57,7 @@ static const TitleStems gTitleStems = {{"pokemonco", "nintendo", "creatures", "h
 
 #pragma thumb on
 
+// Sets up both screens and loads the tiles, palette and screen map of each company logo.
 ModeCopyright::ModeCopyright() {
     u32 i;
     u32 kind;

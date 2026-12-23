@@ -140,6 +140,7 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
     return FALSE;
 }
 
+// Picks where to wander next: round home, at the follow spot or in a fixed part of the view, by kind.
 Vec3 PickWanderPoint(Pokemon *character) {
     Vec3 point;
     if (character->mKind == 0) {

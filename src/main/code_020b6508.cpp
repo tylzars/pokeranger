@@ -28,8 +28,10 @@ CallQueue *gCallQueue;
 #pragma optimize_for_size off
 #pragma thumb off
 
+// Carries out one queued call: mostly video changes asked for earlier, done when the queue is run.
 void RunQueuedCall(void *queue, QueuedCall *call) {
     switch (call->mCode) {
+        // Video memory bank setup, reset and release.
         case 1:
             GX_SetBankForBG(call->mArg);
             return;
@@ -144,6 +146,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
         case 38:
             DisableBankForLCDC();
             return;
+        // Graphics mode, display on or off, and the display control bits of both screens.
         case 39:
             GX_SetGraphicsMode(call->mArg, call->mArgTwo, call->mArgThree);
             return;
@@ -187,6 +190,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | bits;
         }
             return;
+        // Palette, object, map and tile data uploads for the main screen.
         case 54:
             GX_LoadBGPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
@@ -247,6 +251,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
         case 71:
             EndLoadOBJExtPltt();
             return;
+        // Background layer settings, scroll, mosaic and affine matrices of the main screen.
         case 72:
             reg_G2_BG0CNT = (call->mArg << 14) | (reg_G2_BG0CNT & 0x43) | (call->mArgTwo << 7) |
                             (call->mArgThree << 8) | (call->mArgFour << 2) | (call->mArgFive << 13);
@@ -376,6 +381,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
             G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) call->mArg, call->mArgTwo, call->mArgThree, call->mArgFour,
                               call->mArgFive);
             return;
+        // The same uploads and layer settings for the sub screen.
         case 103:
             GXS_LoadBGPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
@@ -482,6 +488,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
         case 130:
             reg_G2S_DB_BG3OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
+        // Texture and clear image uploads.
         case 132:
             GX_BeginLoadTex();
             return;
@@ -518,12 +525,14 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
         case 143:
             EndLoadClearImage();
             return;
+        // Screen brightness.
         case 145:
             GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, call->mArg);
             return;
         case 146:
             GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, call->mArg);
             return;
+        // Any other function, with up to four arguments.
         case 147:
             ((void (*)(void)) call->mArg)();
             return;

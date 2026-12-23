@@ -400,6 +400,7 @@ void Back2::Draw(s32 frame) {
     }
 }
 
+// Draws one frame of this title scene: the backdrop, twinkling stars, drifting clouds and a circling bird.
 void Land2::DrawScenery(u32 frame) {
     RandomState random;
     u32 i;
@@ -425,6 +426,7 @@ void Land2::DrawScenery(u32 frame) {
     DrawWarningTitleBillboardAlpha(this, &mStarB, 0xf0, 0xf,
                                    FIXED12_UNIT - (WarningTitleCos(frame * 0xfa0) + FIXED12_UNIT) / 4);
     drift = frame * 4;
+    // Seeded the same every frame, so each cloud keeps its kind and path.
     random.mSeed = 1;
     random.mValue = 1;
     for (i = 0; i < 12; i++) {
@@ -435,6 +437,7 @@ void Land2::DrawScenery(u32 frame) {
     }
     angle = frame * 0x30;
     onidrillFrame = (frame >> 3) & 3;
+    // It flaps only in spells and holds one picture in between.
     if (((frame >> 7) & 1) == 0) {
         onidrillFrame = 4;
     }
@@ -502,6 +505,7 @@ void SetWarningWaveTexCoord(s32 frame, s16 column, s16 row) {
     reg_G3_TEXCOORD = texSBits | texTBits;
 }
 
+// Draws the sea scene: waving water, a pulsing light, swimming Pokemon and bubbles.
 void Sea2::DrawScenery(u32 frame) {
     u32 bubblePhase;
     s32 bubbleX;
@@ -557,6 +561,7 @@ void Sea2::DrawScenery(u32 frame) {
     reg_G3_BEGIN_VTXS = 1;
     mLight.Draw(0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
+    // A fixed seed gives the same layout every frame, so only the motion changes.
     random.mSeed = 13;
     random.mValue = 13;
     swimAngle = frame * 16;
@@ -572,6 +577,7 @@ void Sea2::DrawScenery(u32 frame) {
     bubblePhase = frame * 8;
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     bubble = 0;
+    // Each bubble drifts off into the depth over a repeating cycle, with a few small ones around it.
     while (bubble < 32) {
         phase = (bubblePhase + RandomBelow(&random, 0x8000)) & 0xfff;
         randomA = NextRandomBelow(&random, 0x1f4000);
@@ -648,11 +654,13 @@ void Sea2::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s
     G3X_InitMtxStack();
 }
 
+// Gives the position and picture of a Manky at a moment of its hopping between two points.
 void ComputeWarningTitleMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *outX, s32 *outY,
                                  s32 *outFrame) {
     s32 progress = time;
     s32 fraction;
     s32 arc;
+    // The pictures follow a squeezed phase, so the first and last ones are held longer.
     fraction = DivideFixed((time & 0xfff) - 0x200, 0xc00);
     time = (time & 0xfffff000) | Max(Min(gWarningHopPhaseMax, fraction), gWarningHopPhaseMin);
     *outX = startX + ((_ll_mul(endX - startX, progress) + 0x800) >> 12);
@@ -697,6 +705,7 @@ static inline s32 GetWarningForestSway(s32 angle, s32 swingAngle, s32 divisor) {
     return MUL_FIXED12_ROUNDED(swing, amplitude);
 }
 
+// Draws one frame of the forest scene in layers: background, a circling flyer, trees, leaf and sun.
 void Forest2::DrawScenery(u32 frame) {
     SetWarningForestTexParam(mPokemonC.mFormat, GetHighestBit(mPokemonC.mWidth - 1) - 2,
                              GetHighestBit(mPokemonC.mHeight - 1) - 2, mPokemonC.mTexOffset, 0x000f0000);
@@ -709,6 +718,7 @@ void Forest2::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_POLYGON_ATTR = 0x001f00c0;
+    // The flyer circles and tilts on a clock driven by the frame count.
     s32 circleClock = frame * 0x50;
     reg_G3_POLYGON_ATTR = 0x041f00c0;
     reg_G3_MTX_MODE = 2;
@@ -730,6 +740,7 @@ void Forest2::DrawScenery(u32 frame) {
     DrawWarningTitleBillboardPart(&mOnidrill2, 0, 0, 0x20, 0x20, 0x80000, 0x60000, -4);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
+    // The swaying trees each have their own phase and speed.
     sway = GetWarningForestSway(frame * 0x190, frame * 0x7d0, 0x3c);
     SetWarningTitleTexParamWrap(mTreeA00.mFormat, GetHighestBit(mTreeA00.mWidth - 1) - 2,
                                 GetHighestBit(mTreeA00.mHeight - 1) - 2, mTreeA00.mTexOffset, 0xf);
@@ -788,6 +799,7 @@ void Forest2::DrawScenery(u32 frame) {
         reg_G3_TEXPLTT_BASE = mTreeD00.mPlttOffset >> (4 - (mTreeD00.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
+    // One tree picture is cut into parts that each rock about their own pivot.
     sway = GetWarningForestSway(frame * 100, frame * 0x1f40, 50) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0xe74);
@@ -937,6 +949,7 @@ void Forest2::DrawScenery(u32 frame) {
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 
+    // A leaf drifts across and down with a wobble, wrapping round the screen.
     s32 leafTime = frame + 0x9c;
     u32 leafX, leafY;
     s32 amplitudeX = WarningTitleCos(leafTime * 200) / 0x100 + 8;
@@ -954,12 +967,14 @@ void Forest2::DrawScenery(u32 frame) {
     if (mSunLight.mPlttOffset != -1) {
         reg_G3_TEXPLTT_BASE = mSunLight.mPlttOffset >> (4 - (mSunLight.mFormat == 2));
     }
+    // The sunlight's opacity pulses.
     reg_G3_POLYGON_ATTR = (((WarningTitleCos(frame * 0x1f40) + FIXED12_UNIT) / 2 * 7) / FIXED12_UNIT + 24) << 16 | 0xc0;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_COLOR = COLOR15_WHITE;
     mSunLight.Draw(0x8c000, 0x6e000, -5);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x011f00c0;
+    // Three Mankey hop in front, each on its own timing.
     s32 hopX;
     s32 hopY;
     s32 hopFrame;

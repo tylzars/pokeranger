@@ -340,6 +340,7 @@ s32 Pokemon::IsCaptured() {
     return mCaptured;
 }
 
+// Updates the number over a looped Pokemon each frame: loops still needed, then a marked number past that.
 void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
     Vec3 pos;
     s32 remaining;
@@ -360,6 +361,7 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
         number->mValue = remaining;
         number->mFlags &= ~CAPTURE_NUMBER_MARKED;
     } else {
+        // The marked number is the loops to spare where best results are kept, else the experience.
         if (gModeMgr->IsKeepingBestResults(0)) {
             number->mValue = -remaining;
             if (number->mValue > 10) {

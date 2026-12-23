@@ -34,6 +34,7 @@ u32 WalkTwoEndHeap(TwoEndHeap *heap) {
     return link;
 }
 
+// Allocates a block from the low or the high end of a heap; NULL when it does not fit.
 u32 *AllocTwoEndBlock(TwoEndHeap *heap, u32 size, s32 fromLow, u32 alignment, u8 reuseFreed, u8 mark) {
     size = (size + 3) & ~3;
     u32 *end;
@@ -45,6 +46,7 @@ u32 *AllocTwoEndBlock(TwoEndHeap *heap, u32 size, s32 fromLow, u32 alignment, u8
         return NULL;
     }
     if (fromLow != 0) {
+        // A freed block of exactly this size is used again first.
         if (reuseFreed != 0) {
             end = heap->mLowEnd;
             header = (u32 *) ((u32) end & ~BLOCK_TAG_MASK);
@@ -62,6 +64,7 @@ u32 *AllocTwoEndBlock(TwoEndHeap *heap, u32 size, s32 fromLow, u32 alignment, u8
                 } while (header != NULL);
             }
         }
+        // Each block has a header word that holds its flags and links to its neighbor.
         end = heap->mLowEnd;
         value = (u32) (end + 1) + alignment;
         payload = (u32 *) ((value - 1) & ~(alignment - 1));

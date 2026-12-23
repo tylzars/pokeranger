@@ -29,6 +29,7 @@ static inline BOOL PassesFrame(s32 prevFrame, s32 frame, s32 playRate, s32 mark)
     return passed;
 }
 
+// Sets the player's sound volume by distance from the screen centre and plays step and loop sounds.
 void Player::UpdateSounds() {
     ScreenPoint screenPos = GetMapScreenPosition(&mAccessMap, GetPosition());
     s32 dist = screenPos.mX - 128;
@@ -43,6 +44,7 @@ void Player::UpdateSounds() {
         dist = distY;
     }
     s32 volume;
+    // Full volume near the centre, fading to silent farther out.
     if (dist < 80) {
         volume = 127;
     } else if (dist > 200) {
@@ -79,6 +81,7 @@ void Player::UpdateSounds() {
         BOOL playStep;
         soundId = playStep = 0;
         if (mState != PLAYER_STATE_EXIT_WAIT) {
+            // Steps sound when the animation passes set frames, which differ per motion.
             s32 prevFrame = mAnimator.mPrevFrameIndex << 12;
             s32 frame = mAnimator.mFrameIndex << 12;
             s32 motion = mMotion;
@@ -123,6 +126,7 @@ void Player::UpdateSounds() {
         }
     }
     MapFgmHandle *stateFgmHandle = &mFgmHandles[1];
+    // A second channel holds the sound that goes with the current state.
     if (mState == PLAYER_STATE_AUTO_RUN) {
         if (stateFgmHandle->IsNotPlayingNumber(97) != 0) {
             stateFgmHandle->Stop(0);
@@ -130,6 +134,7 @@ void Player::UpdateSounds() {
             mStateFgmId = 97;
         }
     } else if ((u32) (mState - PLAYER_STATE_TURN) <= 3) {
+        // While moving on some terrain, a sound plays only when the movement is against the facing direction.
         if ((ground & 0x3800) != 0) {
             Vec3 facing;
             Vec3 move;
@@ -155,6 +160,7 @@ void Player::UpdateSounds() {
         stateFgmHandle->Stop(0);
         mStateFgmId = 0;
     }
+    // This kind of ride has its own looping sound, plus another sound every five seconds.
     if (mRideKind == 4) {
         MapFgmHandle *loopSound = &mFgmHandles[1];
         if (mStateFgmId == 0) {

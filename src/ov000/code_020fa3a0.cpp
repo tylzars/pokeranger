@@ -304,6 +304,7 @@ void ModeTitle::UpdateVolumeFade() {
     }
 }
 
+// Builds the file select menu: the player summary, the menu kind and the item windows.
 MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     : MenuBase(params), mSaveFrontFile(0), mSaveBgFile(0), mSaveFrontBg(0), mSaveBg(0), mCharsBlock(0),
       mPaletteBlock(0), mMessageWindow(0), mPromptButtons(32, 2), mSaveResult(7), mMessageArgText(0), mRankIconFile(0),
@@ -334,6 +335,7 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     mRankIconCount = saveData->mRank;
     mPlaySeconds = *(u64 *) &saveData->mPlayStats.mStatValues / 60;
     MI_CpuFill8(&mPlayerName, 0, 0x38);
+    // The name is padded with spaces.
     for (i = 0; i < 27; i++) {
         if (i < 16) {
             u16 nameChar = saveData->mName.mChars[i];
@@ -359,6 +361,7 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
             mMenuKind = FILE_MENU_KIND_NEW_COMMU;
         }
     }
+    // Only the mode's first menu reads the save; the result picks the next state.
     if (isFirstMenu != 0) {
         mSaveResult = ReadSaveFile(gSaveFileMgr, &mUnk_3edc, 0x30d4, 2);
         switch (mSaveResult) {
@@ -481,12 +484,14 @@ MenuFileSelect::~MenuFileSelect() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffff1fff;
 }
 
+// Runs every frame on the file select screen; returns the next mode once the player has made a choice.
 s32 MenuFileSelect::UpdateMenu() {
     u32 pressed = GetPressedKeys(&gInputMgr->mInput);
     u16 touchX = gInputMgr->mInput.mTouchX;
     u16 touchY = gInputMgr->mInput.mTouchY;
     UpdateMenuIcons(&mPromptButtons);
     switch (mState) {
+        // Wait for the save to load, keeping the place name to show if there is a game to resume.
         case FILE_SELECT_STATE_LOAD_WAIT:
             mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
@@ -512,6 +517,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     break;
             }
             break;
+        // A failed load gets its own screen with an error message.
         case FILE_SELECT_STATE_ERROR_FADE:
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
@@ -548,6 +554,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 mInputDelayTimer--;
                 break;
             }
+            // One kind of failure stops here for good, with reset turned off.
             if (mSaveResult == 4) {
                 gModeMgr->mResetEnabled = 0;
                 break;
@@ -563,6 +570,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     ::operator delete(window);
                 }
             }
+            // Otherwise the suspend data is erased once the message is closed, and the menu opens.
             StartSubFadeToBlack(this, 30);
             EraseHazelSaveFile(gSaveFileMgr);
             mSaveResult = 7;
@@ -590,6 +598,7 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             SetSubVisiblePlanes(this, 30);
             break;
+        // Title: blink the prompt until a confirming press.
         case FILE_SELECT_STATE_TITLE:
             if (mBlinkTimer != 0) {
                 mBlinkTimer--;
@@ -613,6 +622,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (pressed == 0) {
                 break;
             }
+            // Suspend data loaded correctly: offer to resume before the menu.
             if (mSaveResult == 0) {
                 mState = FILE_SELECT_STATE_RESUME_FADE;
                 mMenuFgm.Play(33);
@@ -658,6 +668,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 mInputDelayTimer--;
                 break;
             }
+            // After a while on the menu without a choice, the screen goes back to the title.
             mReturnTimer--;
             if (mReturnTimer == 0) {
                 mState = FILE_SELECT_STATE_MENU_CLOSE;
@@ -673,6 +684,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 if (mItemWindows[i] != 0 && mItemWindows[i]->ContainsPoint(touchX, touchY) != 0) {
                     mChoice = mItemWindows[i]->mChoice;
                     SetupItemWindow(i, TRUE);
+                    // Darken the band of the screen that the table gives for this item.
                     FileMenuItem *row = &gFileMenuTables[mMenuKind][i];
                     u32 dimTop = row->mDimTop;
                     if (dimTop != 0 || row->mDimBottom != 0) {
@@ -694,6 +706,7 @@ s32 MenuFileSelect::UpdateMenu() {
             mMenuFgm.Play(33);
             switch (mChoice) {
                 case FILE_CHOICE_NEW_GAME:
+                    // With a save already there, a new game shows a warning first.
                     if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU || mMenuKind == FILE_MENU_KIND_SAVE) {
                         FadeOutMenuScreens(this, 0, 1, 30, 0);
                         mState = FILE_SELECT_STATE_NEW_GAME_FADE;
@@ -754,6 +767,7 @@ s32 MenuFileSelect::UpdateMenu() {
             FadeInMainScreen(this, 30);
             FadeInSubScreen(this, 30);
             break;
+        // Resume question, then its yes or no answer.
         case FILE_SELECT_STATE_RESUME_ASK:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
@@ -824,11 +838,13 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
+            // Resume: apply the suspend data and erase it, so it can be used only once.
             ApplySaveData(gGameData, &mUnk_3edc);
             EraseHazelSaveFile(gSaveFileMgr);
             mChoice = FILE_CHOICE_CONTINUE;
             mState = FILE_SELECT_STATE_LEAVE;
             break;
+        // Declined: confirm that the suspend data should be thrown away.
         case FILE_SELECT_STATE_DISCARD_ASK:
             if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
                 break;
@@ -888,6 +904,7 @@ s32 MenuFileSelect::UpdateMenu() {
             gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
             gModeTitle->mAnimation.RequestStream();
             break;
+        // Warning before a new game, then wait for a press.
         case FILE_SELECT_STATE_NEW_GAME_FADE:
             if (IsMainScreenFadeDone(this) == 0) {
                 break;
@@ -962,6 +979,7 @@ s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
     return -1;
 }
 
+// Writes a menu entry's text into its window, with name and play time for the save entry.
 void MenuFileSelect::SetupItemWindow(s32 item, s32 isPicked) {
     FileMenuItem *items = gFileMenuTables[mMenuKind];
     u16 totalMinutes;
@@ -973,6 +991,7 @@ void MenuFileSelect::SetupItemWindow(s32 item, s32 isPicked) {
     s8 *textIndexCopy;
     s32 offset;
     MessageArgs *args;
+    // The play time shown stops at 99 hours 59 minutes.
     if (mPlaySeconds >= 0x57e40) {
         hours = 99;
         minutes = 59;
@@ -1062,6 +1081,7 @@ void MenuFileSelect::LoadMenuSaveBg() {
     }
 }
 
+// Loads the icons this kind of file menu needs, each file only once, and leaves them parked.
 void MenuFileSelect::LoadIcons() {
     DataFile data;
     CompressibleFile file;
@@ -1112,6 +1132,7 @@ void MenuFileSelect::LoadIcons() {
             }
             SetObjParked(mWirelessIcon, TRUE);
         }
+        // The net icon is loaded only when some unlocked delivery mission is new.
         for (i = 0; i < 7; i++) {
             missionId = i + DELIVERY_MISSION_FIRST_ID;
             if (IsDeliveryMissionUnlocked(gGameData, missionId) != 0 &&

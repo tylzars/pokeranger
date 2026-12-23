@@ -432,6 +432,7 @@ SaveFileEntry *FindFreeSaveFileEntry(SaveStore *store, ...) {
     return NULL;
 }
 
+// Adds a file to the save store and writes its copies; returns an error code when that fails.
 s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data, u32 copies, u16 flags, u8 async,
                         SaveCopyHeader *outHeader, ...) {
     SaveFileEntry *entry;
@@ -467,6 +468,7 @@ s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data
         entry->mDataSize = size;
         entry->mAreaSize = span;
         entry->mUnk_2c = 0;
+        // Later copies get a blank header; only the first copy gets the data.
         for (copy = 1; copy < copies; copy++) {
             blockOffset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE);
             result = WriteSaveCopyHeader(store, blockOffset, 0, 0, copy, &blankKey, 0, outHeader);

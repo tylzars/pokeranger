@@ -63,6 +63,7 @@ static inline MapCellAttr *GetProbeCellAttr(MapColl &probe, s32 x, s32 z) {
     return &map->mDefaultCellAttr;
 }
 
+// Unit vector leading away from the overlapped sides of a circle; straight sides count before corners.
 static inline VecXz GetPushDirection(s32 sides) {
     VecXz direction;
     if (sides & WALL_SIDE_POS_Z) {
@@ -144,6 +145,7 @@ static inline s32 ToSweepUnits(s32 value) {
     return value;
 }
 
+// Sweeps a circle from start to target and records the first wall it meets. TRUE on a hit.
 extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target) {
     Vec3 delta;
     VecXz startLocal;
@@ -201,6 +203,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
         probe.mStuck = TRUE;
         return TRUE;
     }
+    // A circle already overlapping a wall sweeps out of it instead of along its own move.
     if (pushSides != 0) {
         move = GetPushDirection(pushSides);
         endLocal = AddVecXz(startLocal, ScaleVecXz(move, probe.mRadius));
@@ -258,6 +261,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
     SetCellFromPos(startCell, startLocal);
     ClampCellToMap(probe, &bounds[0], &bounds[1]);
     ClampCellToMap(probe, &bounds[2], &bounds[3]);
+    // The sweep works in a finer fixed point than the positions, so a cell spans 1 << 18 units.
     move.mX <<= 6;
     move.mZ <<= 6;
     startLocal.mX <<= 6;
@@ -293,6 +297,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                 cellMinX = i << 18;
                 cellMaxX = (i + 1) << 18;
                 edgePos = 0;
+                // A solid cell is tested only on the sides and corners that face the move.
                 if ((GetCollisionBits(cellAttr) & ~CELL_EDGE_MASK) != 0) {
                     if (i == startCell[0] && j == startCell[1]) {
                         continue;
@@ -633,6 +638,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
                         continue;
                     }
                 }
+                // The time is the share of the move; only the earliest hit within it is kept.
                 if (time < 0) {
                     continue;
                 }
@@ -684,6 +690,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
         }
         restX = (endLocal.mX << 6) - hitX;
         restZ = (endLocal.mZ << 6) - hitZ;
+        // The rest of the move is mirrored off an edge; at a corner it is bent away from the corner point.
         if (bestKind == WALL_HIT_EDGE_MIN_X) {
             contactZ = hitZ;
             slideX = hitX - restX;
@@ -720,6 +727,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
             }
             contactX = cornerCol << 18;
             contactZ = cornerRow << 18;
+            // Backs the hit up until the circle is clear of the corner.
             while (1) {
                 gapX = hitX - contactX;
                 gapZ = hitZ - contactZ;

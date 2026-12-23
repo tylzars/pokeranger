@@ -96,6 +96,7 @@ BOOL Pokemon::TryCloseReaction(int distance) {
     return FALSE;
 }
 
+// Starts the sight actions that cut in on other behaviour; a jump is aimed at the point. TRUE if one began.
 BOOL Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
     int state;
 
@@ -152,6 +153,7 @@ BOOL Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
     return FALSE;
 }
 
+// Reacts to a sighted target with this Pokemon's sight action; TRUE when it changes state.
 BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
     Vec3 point;
     Vec3 *source;
@@ -268,6 +270,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                 }
             }
             break;
+        // This action's beam reaches the target, or further when the action's own reach is longer.
         case 63:
             if (mState != POKEMON_STATE_POLYGON_EFFECT) {
                 if (IsFullyInView(this) != 0) {
@@ -389,6 +392,7 @@ BOOL Pokemon::TryReactToFollower() {
     return FALSE;
 }
 
+// Starts the sight actions that cut in on other behaviour; a jump is aimed at the player. TRUE if one began.
 BOOL Pokemon::TryUrgentSightAction() {
     Vec3 *playerPos;
 
@@ -408,6 +412,7 @@ BOOL Pokemon::TryUrgentSightAction() {
             }
             break;
         case 33:
+            // Only from the ground: home when free to act, otherwise a retreat.
             if (GetPosition()->y == 0) {
                 if (mState != POKEMON_STATE_RETREAT && mState != POKEMON_STATE_RETURN_HOME) {
                     if (mNoActionTimer == 0) {
@@ -459,6 +464,7 @@ BOOL Pokemon::TryAnyRangeSightAction() {
     return FALSE;
 }
 
+// Starts the state that the sight action calls for at close range. TRUE if one began.
 BOOL Pokemon::TryNearSightAction() {
     switch (GetSightAction()) {
         case 46:

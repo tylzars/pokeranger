@@ -85,6 +85,7 @@ void UpdateToonBlinkAndResetScale(Pokemon *pokemon) {
     }
 }
 
+// Shakes the map with a thud in time with the steps of a few species.
 BOOL UpdateFootstepShake(Pokemon *pokemon) {
     BOOL isFootstepFrame = FALSE;
     u32 kind = pokemon->mKind;
@@ -113,6 +114,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
         pokemon->mFootstepShakeFrames = pokemon->mFootstepShakeFrames + 1;
         if (isFootstepFrame != 0) {
             if (pokemon->mKind == 0) {
+                // In the field the thud gets quieter the farther the player is.
                 Vec3 *playerPos = GetPlayerPosition();
                 s32 deltaX = playerPos->x - pokemon->GetPosition()->x;
                 playerPos = GetPlayerPosition();
@@ -142,6 +144,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
     return TRUE;
 }
 
+// Housekeeping after the state has run: timers, hiding, fading out, its beam and shrinking back.
 void UpdateAfterState(Pokemon *pokemon) {
     pokemon->mUnk_656 = 0;
     pokemon->mUnk_657 = 0;
@@ -152,6 +155,7 @@ void UpdateAfterState(Pokemon *pokemon) {
         case POKEMON_STATE_KEPT_RECORD_EFFECT:
         case POKEMON_STATE_SMOKE_EFFECT:
         case POKEMON_STATE_WEIGHTED_SMOKE_EFFECT:
+            // These effect states hold the timers up instead of letting them run down.
             if ((s32) pokemon->mNoActionTimer < 60) {
                 pokemon->mNoActionTimer = 60;
             }
@@ -210,6 +214,7 @@ void UpdateAfterState(Pokemon *pokemon) {
     }
 }
 
+// Moves a steered Pokemon from the keys, its controller or a script, and picks its animation.
 void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     s32 directionBits = 0;
     s32 inputX;
@@ -218,11 +223,13 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     s32 pressed = 0;
     s32 inputY;
     s32 direction;
+    // With nothing steering it, it goes back to deciding.
     if (gGameData->mTuningValues.mSteerPokemonByKeys == 0 && pokemon->mControl == 0 && pokemon->mScriptThread == 0 &&
         pokemon->mScriptControl == 0) {
         pokemon->SetState(POKEMON_STATE_DECIDE);
         return;
     }
+    // Turn the movement input into direction bits and a strength.
     if (pokemon->mControl != 0 || pokemon->mScriptThread != 0 || pokemon->mScriptControl != 0) {
         pokemon->Character::UpdateVelocity();
         inputX = GetCharacterMoveX(pokemon);
@@ -247,11 +254,13 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
         strength = 0x955;
     }
     pressed &= 2;
+    // One button uses the attack instead of moving.
     if (pressed != 0) {
         if (pokemon->mAttack1Desc != 0) {
             pokemon->SetState(POKEMON_STATE_RECORD_EFFECT);
         }
     } else {
+        // The table gives no direction when nothing is held or opposite directions cancel.
         facing = pokemon->mFacing;
         direction = gMoveDirectionByKeys[directionBits];
         if (direction >= 0) {
@@ -293,6 +302,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
                 }
             }
             speed = pokemon->GetWalkSpeed();
+            // Diagonals are slower on each axis so the pace stays even.
             diagonalSpeed = speed * 7 / 10;
             switch (direction) {
                 case 0:
@@ -335,6 +345,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             velocity->x = MUL_FIXED12_ROUNDED(velocity->x, strength);
             velocity->z = MUL_FIXED12_ROUNDED(velocity->z, strength);
         } else {
+            // No direction: drop from a moving animation to standing or hovering.
             switch (pokemon->GetAnimation()) {
                 case 0:
                 case 12:
@@ -357,12 +368,14 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     pokemon->mHeading = GetFacingHeading(pokemon->GetFacing());
 }
 
+// Readies a newly placed Pokemon: collision, species timers, first animation and state.
 void SetupInitialState(Pokemon *pokemon) {
     if (pokemon->mCanHide != 0 && pokemon->mHidden != 0 && pokemon->mKind == 2) {
         pokemon->SetCollisionEnabled(FALSE);
     } else {
         pokemon->SetCollisionEnabled(TRUE);
     }
+    // Some species start a timer or a special state.
     switch (pokemon->GetNoInKind()) {
         case 6:
             if (pokemon->mKind == 2) {
@@ -437,6 +450,7 @@ void SetupInitialState(Pokemon *pokemon) {
         pokemon->mHitKind = 2;
     }
     pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
+    // A Pokemon still without a state gets its starting one, partly chosen by its record.
     if (pokemon->mState == POKEMON_STATE_INITIAL) {
         if (pokemon->mKind == 2) {
             switch (pokemon->mRecord->mCaptureParams->mStartStateKind) {
@@ -461,6 +475,7 @@ void SetupInitialState(Pokemon *pokemon) {
     }
 }
 
+// Chooses what comes next: leaving, a species special, outside control, a condition or the usual idling.
 void UpdateDecideState(Pokemon *pokemon) {
     if (pokemon->mHidden != 0 && (pokemon->mDrawFlags & 1) == 0) {
         pokemon->SpawnEffectPairBelow();
@@ -498,6 +513,7 @@ void UpdateDecideState(Pokemon *pokemon) {
     if (pokemon->mKind == 3) {
         pokemon->SetState(0x63);
     } else if (pokemon->mKind == 1) {
+        // A follower rests once it has reached the spot it keeps to.
         s32 followX = pokemon->mFollowPoint.x;
         s32 followZ = pokemon->mFollowPoint.z;
         Vec3 *posForX = pokemon->GetPosition();
@@ -514,7 +530,9 @@ void UpdateDecideState(Pokemon *pokemon) {
     }
 }
 
+// Runs a species' own special behaviour or change of form; TRUE if it set a state.
 BOOL TryStartSpeciesState(Pokemon *pokemon) {
+    // These happen when the species timer runs out.
     if (pokemon->mSpeciesTimerExpired != 0) {
         pokemon->mSpeciesTimerExpired = FALSE;
         switch (pokemon->GetCharacterId()) {
@@ -596,6 +614,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
                 return TRUE;
         }
     }
+    // These do not wait for the timer.
     if (pokemon->IsInView() != 0 && pokemon->mMoveKind == 30) {
         pokemon->SetState(POKEMON_STATE_LEAP_OUT);
         return TRUE;

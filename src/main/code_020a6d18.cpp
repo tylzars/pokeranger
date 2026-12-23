@@ -113,6 +113,7 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
     return count;
 }
 
+// Picks entries of a group by weight, without a repeat until another group is asked for.
 s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32 count) {
     s32 unused[16];
     TrialGroupEntry *entries;
@@ -144,6 +145,7 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
     if (count > countOrRoll) {
         count = countOrRoll;
     }
+    // When the whole group is asked for, all its entries are simply taken.
     if (count >= entryCount) {
         count = 0;
         for (j = 0; j < group->mEntryCount; j++) {
@@ -206,6 +208,7 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
     return count;
 }
 
+// Keeps adding Pokemon to the trial's map at an interval, up to its limit of targets.
 void UpdateTrialSpawns(Trial *trial) {
     TrialSpawnPick pick;
     MapCreateParams params;
@@ -228,6 +231,7 @@ void UpdateTrialSpawns(Trial *trial) {
             TrialGroup *extraGroup;
             trial->mSpawnTimer = trial->mSpawnInterval;
             extraGroup = trial->mExtraGroup;
+            // Every so many spawns one comes from the extra group instead.
             if (extraGroup != NULL && trial->mExtraRemaining != 0 &&
                 (trial->mSpawnCount + 1) % trial->mExtraInterval == 0) {
                 number = PickGroupEntries(trial, extraGroup, &pick, 1);
@@ -258,6 +262,7 @@ void UpdateTrialSpawns(Trial *trial) {
             }
         }
     }
+    // Each batch of captures shortens the interval, down to a minimum.
     if (trial->mRemovedPerCut != 0) {
         if (trial->mCapturedSinceCutCount >= trial->mRemovedPerCut) {
             trial->mCapturedSinceCutCount -= trial->mRemovedPerCut;
