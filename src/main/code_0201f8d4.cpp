@@ -316,7 +316,7 @@ void ApplyFadeVolume(void *fade) {
         }
     }
     if (data_020f1908 != 0) {
-        if (volume != (s32) gStreamSound->mVolume) {
+        if (volume != gStreamSound->mVolume) {
             SetStreamVolume(gStreamSound, volume);
         }
     }

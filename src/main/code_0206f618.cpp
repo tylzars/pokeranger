@@ -81,7 +81,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
     }
     if (emitter != NULL) {
         emitter->mCullDisabled = 1;
-        if (sequence->mEffectAngle != 0 && IsPolygonEffectId((u32) (u16) sequence->mEffectId) != 0) {
+        if (sequence->mEffectAngle != 0 && IsPolygonEffectId((u16) sequence->mEffectId) != 0) {
             PolygonEffect *polygon = FindPolygonEffectById(gPolygonEffectMgr->mEffects, emitter->mOffset.x);
             s16 angle = sequence->mEffectAngle;
             if (polygon->mKind == POLYGON_EFFECT_JAGGED_BEAM) {

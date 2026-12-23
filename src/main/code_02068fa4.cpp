@@ -30,26 +30,26 @@ void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
     s16 cosine;
     s64 firstSine;
     if (progress < 0x800) {
-        along = (s64) fraction * (progress << 1) + 0x800 >> 12;
+        along = MUL_FIXED12_ROUNDED(fraction, progress << 1);
         radius = gSinCosTable[(along << 3 >> 4) * 2];
         index = ((along << 6 & 0xffff) >> 4) * 2;
         firstCosine = gSinCosTable[index + 1];
-        firstSine = (s64) gSinCosTable[index];
+        firstSine = gSinCosTable[index];
         point->x = firstSine * radius + 0x800 >> 12;
-        point->y = (s64) firstCosine * radius + 0x800 >> 12;
+        point->y = MUL_FIXED12_ROUNDED(firstCosine, radius);
         point->z = along;
         return;
     }
     if (progress < 0xc00) {
         s32 remaining = 0x1000 - (progress - 0x800 << 2);
         s32 turn = ((s64) remaining << 18) + 0x800 >> 12;
-        s32 bend = (s64) turn * fraction + 0x800 >> 12;
+        s32 bend = MUL_FIXED12_ROUNDED(turn, fraction);
         radius = gSinCosTable[(fraction << 3 >> 4) * 2];
         index = ((0x40000 - turn + bend & 0xffff) >> 4) * 2;
         sine = gSinCosTable[index];
         cosine = gSinCosTable[index + 1];
-        point->x = (s64) sine * radius + 0x800 >> 12;
-        point->y = (s64) cosine * radius + 0x800 >> 12;
+        point->x = MUL_FIXED12_ROUNDED(sine, radius);
+        point->y = MUL_FIXED12_ROUNDED(cosine, radius);
         point->z = fraction;
         return;
     }
@@ -58,8 +58,8 @@ void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
         s32 reach;
         index = ((shifted << 6 & 0xffff) >> 4) * 2;
         radius = gSinCosTable[(fraction << 3 >> 4) * 2];
-        reach = (s64) radius * gSinCosTable[index] + 0x800 >> 12;
-        point->x = (s64) reach * (0x1000 - shifted) + 0x800 >> 12;
+        reach = MUL_FIXED12_ROUNDED(radius, gSinCosTable[index]);
+        point->x = MUL_FIXED12_ROUNDED(reach, 0x1000 - shifted);
         point->y = 0;
         point->z = fraction;
     }
@@ -87,11 +87,11 @@ void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
     s32 negatedY;
     s32 i;
 
-    u32 frames = effect->mElapsedFrames;
+    u32 frames = effect->mParams.mElapsedFrames;
     if (frames < CURVE_BEAM_FRAME_COUNT) {
-        effect->mElapsedFrames = frames + 1;
+        effect->mParams.mElapsedFrames = frames + 1;
     }
-    params = (Unk02068fa4_G *) &effect->mElapsedFrames;
+    params = &effect->mParams;
     y = params->mEnd.y - params->mStart.y;
     z = params->mEnd.z - params->mStart.z;
     negatedY = -y;
@@ -110,18 +110,19 @@ void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
     matrix.mElements[2] = 0;
     matrix.mElements[1] = 0;
     matrix.mElements[5] = 0x1000;
-    ComputeCurveBeamPoint(_u32_div_f(effect->mElapsedFrames << 12, 69), 0x1000, &point);
+    ComputeCurveBeamPoint(_u32_div_f(effect->mParams.mElapsedFrames << 12, 69), 0x1000, &point);
     MTX_MultVec33(&point, &matrix, &point);
     VEC_Add(&point, &params->mStart, &point);
     SetEffectPos(&effect->mEffectHandle, &point);
-    hitParams = (Unk02068fa4_G *) &effect->mElapsedFrames;
+    hitParams = &effect->mParams;
     if (hitParams->mUseHitAreas != 0 && gMapMgr->mCurrentMap != NULL) {
         for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
             HitArea *area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, hitParams->mHitAreaIds[i]);
             if (area != NULL) {
                 area->mFlags |= 1;
                 VEC_Subtract(&point, &params->mStart, &areaPosition);
-                VEC_MultAdd((((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mElapsedFrames << 8)) & 0xfff,
+                VEC_MultAdd((((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mParams.mElapsedFrames << 8)) &
+                                0xfff,
                             &areaPosition, &params->mStart, &areaPosition);
                 area->mPosX = areaPosition.x;
                 area->mPosY = areaPosition.y;
@@ -143,18 +144,17 @@ void UpdateParticleEffect(Unk02068fa4_F *effect) {
     params->mSwayAngle += RandomBelow(random, 0x300) + 0x500;
     params->mSecondTiltAngle += RandomBelow(random, 0x400) + 0x700;
     for (i = 0; i < EFFECT_PARTICLE_COUNT; i++) {
-        Unk02068fa4_E *particle = (Unk02068fa4_E *) ((u8 *) params + i * 14);
-        particle->mOffsetX += particle->mVelocityX;
-        particle->mOffsetY -= particle->mVelocityY;
-        if (particle->mShape != 0) {
-            if (particle->mShape == 1) {
-                particle->mOffsetY -= 16;
+        params->mUnk_14[i].mOffsetX += params->mUnk_14[i].mVelocityX;
+        params->mUnk_14[i].mOffsetY -= params->mUnk_14[i].mVelocityY;
+        if (params->mUnk_14[i].mShape != 0) {
+            if (params->mUnk_14[i].mShape == 1) {
+                params->mUnk_14[i].mOffsetY -= 16;
             }
         } else {
             sway = gSinCosTable[(params->mSwayAngle >> 4) * 2];
-            particle->mOffsetX += sway >> 8;
+            params->mUnk_14[i].mOffsetX += sway >> 8;
             fall = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
-            particle->mOffsetY -= ((fall + 0x1800 + RandomSigned(random, 0x800)) << 8) >> 16;
+            params->mUnk_14[i].mOffsetY -= ((fall + 0x1800 + RandomSigned(random, 0x800)) << 8) >> 16;
         }
     }
 }
@@ -167,8 +167,7 @@ void UpdateRepeatingParticleEffect(Unk020691fc *effect) {
     if (effect->mRepeatFrames == 20) {
         *frames = 0;
         SpawnParticleEffect(&ref, gPolygonEffectMgr,
-                            (Unk02003260A *) (IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter : NULL),
-                            300);
+                            IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter.mCharacter : NULL, 300);
     }
 }
 
@@ -194,7 +193,7 @@ void UpdateJaggedBeamEffect(Unk02068fa4 *effect) {
     if (!(params->mElapsedFrames & 1)) {
         params->mHalfWidth += (RandomSigned(random, 16) << 23) >> 16;
     }
-    params->mHalfWidth = ((s64) params->mHalfWidth * params->mWidthScale + 0x800) >> 12;
+    params->mHalfWidth = MUL_FIXED12_ROUNDED(params->mHalfWidth, params->mWidthScale);
     params->mFlashing = FALSE;
     if (RandomBelow(random, 16) == 0) {
         params->mFlashing = TRUE;

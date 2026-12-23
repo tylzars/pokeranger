@@ -967,8 +967,8 @@ void SpawnLineHitParticles(CaptureLine *line) {
             kind = 6;
         }
     }
-    x = (s16) ((line->mHitScreenPos.x - 128) << 5);
-    y = (s16) ((line->mHitScreenPos.z - 96) << 5);
+    x = (line->mHitScreenPos.x - 128) << 5;
+    y = (line->mHitScreenPos.z - 96) << 5;
     for (i = 0; i < 32; i++) {
         s32 velocity;
         s16 velocityX;
@@ -983,14 +983,14 @@ void SpawnLineHitParticles(CaptureLine *line) {
             velocity = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         velocity *= RandomBelow(random, 20) + 20;
-        velocityX = (s16) (velocity >> 12);
+        velocityX = velocity >> 12;
         otherRandom = &gMapMgr->mRandom;
         velocityY = RandomBelow(otherRandom, 0x6488);
         velocityY = (velocityY < 0) ? -velocityY : velocityY;
         speed = RandomBelow(otherRandom, 20);
         velocityY = gSinCosTable[(((velocityY << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         velocityY *= speed + 20;
-        if (SpawnLineParticle(line, kind, x, y, velocityX, (s16) (velocityY >> 12), 0) == -1) {
+        if (SpawnLineParticle(line, kind, x, y, velocityX, velocityY >> 12, 0) == -1) {
             break;
         }
     }
@@ -1065,13 +1065,11 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
                     s32 b = line->mHitScreenPos.z - ((y >> 17) + 96);
                     u8 c = (u16) (FX_Sqrt((w * w + b * b) << 12) >> 12) >> 3;
                     if (side != 0) {
-                        if (SpawnLineParticle(line, kind, (s16) (x + r >> 12), (s16) (y + s >> 12), (s16) c1, (s16) c0,
-                                              c) == -1) {
+                        if (SpawnLineParticle(line, kind, x + r >> 12, y + s >> 12, c1, c0, c) == -1) {
                             break;
                         }
                     } else {
-                        if (SpawnLineParticle(line, kind, (s16) (x - r >> 12), (s16) (y - s >> 12), (s16) c3, (s16) c2,
-                                              c) == -1) {
+                        if (SpawnLineParticle(line, kind, x - r >> 12, y - s >> 12, c3, c2, c) == -1) {
                             break;
                         }
                     }

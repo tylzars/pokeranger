@@ -187,8 +187,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount
             s32 segment;
             for (segment = 0; segment < pointCount - 1; segment++) {
                 point = &points[segment];
-                if (DoesSegmentCross(x, z, -100, z, (s16) point->mX, (s16) point->mY, (s16) points[segment + 1].mX,
-                                     (s16) points[segment + 1].mY)) {
+                if (DoesSegmentCross(x, z, -100, z, point->mSignedX, point->mSignedY, points[segment + 1].mSignedX,
+                                     points[segment + 1].mSignedY)) {
                     crossings++;
                 }
             }
@@ -199,8 +199,8 @@ s32 AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount
                 crossings = 0;
                 for (segment = 0; segment < pointCount - 1; segment++) {
                     point = &points[segment];
-                    if (DoesSegmentCross(x, z, x, -100, (s16) point->mX, (s16) point->mY, (s16) points[segment + 1].mX,
-                                         (s16) points[segment + 1].mY)) {
+                    if (DoesSegmentCross(x, z, x, -100, point->mSignedX, point->mSignedY, points[segment + 1].mSignedX,
+                                         points[segment + 1].mSignedY)) {
                         crossings++;
                     }
                 }

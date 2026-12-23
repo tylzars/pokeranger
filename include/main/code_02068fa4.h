@@ -43,13 +43,12 @@ typedef struct Unk02068fa4 {
 } Unk02068fa4;
 
 typedef struct Unk02068fa4_E {
-    /* 00 */ u8 mUnk_00[0x14];
-    /* 14 */ s16 mOffsetX;
-    /* 16 */ s16 mOffsetY;
-    /* 18 */ s16 mVelocityX;
-    /* 1a */ s16 mVelocityY;
-    /* 1c */ u8 mUnk_1c[4];
-    /* 20 */ s16 mShape;
+    /* 00 */ s16 mOffsetX;
+    /* 02 */ s16 mOffsetY;
+    /* 04 */ s16 mVelocityX;
+    /* 06 */ s16 mVelocityY;
+    /* 08 */ u8 mUnk_08[4];
+    /* 0c */ s16 mShape;
 } Unk02068fa4_E;
 
 typedef struct Unk02068fa4_C {
@@ -58,6 +57,7 @@ typedef struct Unk02068fa4_C {
     /* 0e */ u16 mFirstTiltAngle;
     /* 10 */ u16 mSwayAngle;
     /* 12 */ u16 mSecondTiltAngle;
+    /* 14 */ Unk02068fa4_E mUnk_14[16];
 } Unk02068fa4_C;
 
 typedef struct Unk02068fa4_F {
@@ -79,8 +79,7 @@ typedef struct Unk02068fa4_G {
 
 typedef struct Unk02068fa4_H {
     /* 000 */ u8 mUnk_00[0x3c];
-    /* 03c */ u32 mElapsedFrames;
-    /* 40 */ u8 mUnk_40[0x84];
+    /* 03c */ Unk02068fa4_G mParams;
     /* c4 */ u8 mUnk_c4[0x6c];
     /* 130 */ Unk020655e0C mEffectHandle;
 } Unk02068fa4_H;
@@ -106,7 +105,7 @@ typedef struct Unk020691fc {
     /* 00 */ u8 mUnk_00[0x3c];
     /* 3c */ u16 mRepeatFrames;
     /* 3e */ u8 mUnk_3e[0xfa];
-    /* 138 */ void *mCharacter;
+    /* 138 */ CharacterHandle mCharacter;
 } Unk020691fc;
 
 extern s16 gSinCosTable[];

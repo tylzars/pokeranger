@@ -28,16 +28,16 @@ Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other) {
 }
 
 Vec3 *ScaleVec(Vec3 *vec, s32 scale) {
-    vec->x = (s32) (((s64) vec->x * scale + 0x800) >> 12);
-    vec->y = (s32) (((s64) vec->y * scale + 0x800) >> 12);
-    vec->z = (s32) (((s64) vec->z * scale + 0x800) >> 12);
+    vec->x = MUL_FIXED12_ROUNDED(vec->x, scale);
+    vec->y = MUL_FIXED12_ROUNDED(vec->y, scale);
+    vec->z = MUL_FIXED12_ROUNDED(vec->z, scale);
 }
 
 Vec3 *DivideVec(Vec3 *vec, s32 divisor) {
     s32 inverse = FX_DivS32(0x1000000, divisor);
-    vec->x = (s32) (((s64) vec->x * inverse + 0x800) >> 12);
-    vec->y = (s32) (((s64) vec->y * inverse + 0x800) >> 12);
-    vec->z = (s32) (((s64) vec->z * inverse + 0x800) >> 12);
+    vec->x = MUL_FIXED12_ROUNDED(vec->x, inverse);
+    vec->y = MUL_FIXED12_ROUNDED(vec->y, inverse);
+    vec->z = MUL_FIXED12_ROUNDED(vec->z, inverse);
     return vec;
 }
 

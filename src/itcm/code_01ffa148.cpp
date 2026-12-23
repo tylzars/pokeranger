@@ -265,8 +265,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
         if (obj->mPaletteVram == NULL) {
             paletteBase = 0;
         } else {
-            paletteBase =
-                (u32) obj->mPaletteVram->mEntry->mBlock->mStart / (obj->mPaletteVram->mEntry->mColorCount << 1);
+            paletteBase = obj->mPaletteVram->mEntry->mBlock->mStart / (obj->mPaletteVram->mEntry->mColorCount << 1);
         }
         entry = TakeObjOamEntry(obj);
         if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {
@@ -311,7 +310,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
             tileOffset -= height * width;
         }
         palette = obj->mPaletteOffset + (paletteBase + ((u32) part->mPaletteByteOffset >> 5));
-        tile = tileOffset + ((u32) obj->mCharsVram->mBlock->mStart >> 5);
+        tile = tileOffset + (obj->mCharsVram->mBlock->mStart >> 5);
         sizeBits = GetObjSizeBits(part->mSizeShiftS, part->mSizeShiftT);
         s32 n = part->mY + obj->mY;
         s32 p = part->mX + obj->mX;
@@ -362,7 +361,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
     if (obj->mPaletteVram == NULL) {
         paletteBase = 0;
     } else {
-        paletteBase = (u32) obj->mPaletteVram->mEntry->mBlock->mStart / (obj->mPaletteVram->mEntry->mColorCount << 1);
+        paletteBase = obj->mPaletteVram->mEntry->mBlock->mStart / (obj->mPaletteVram->mEntry->mColorCount << 1);
     }
     if ((flags & OBJ_FLAG_REVERSE_PARTS) != 0) {
         part = (ObjPartAttr *) ((u16 *) part + (partCount - 1) * 3);
@@ -394,17 +393,17 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
             if (centerX != 0) {
                 adjustX = (float) (centerX * (elementX - 0x1000)) / (float) elementX;
                 if (adjustX >= z1) {
-                    x = (s32) (1.0f + adjustX);
+                    x = 1.0f + adjustX;
                 } else {
-                    x = (s32) (adjustX - 1.0f);
+                    x = adjustX - 1.0f;
                 }
             }
             if (centerY != 0) {
                 adjustY = (float) (centerY * (elementY - 0x1000)) / (float) elementY;
                 if (adjustY >= z2) {
-                    y = (s32) (1.0f + adjustY);
+                    y = 1.0f + adjustY;
                 } else {
-                    y = (s32) (adjustY - 1.0f);
+                    y = adjustY - 1.0f;
                 }
             }
         }
@@ -530,11 +529,10 @@ extern "C" s32 ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY,
     t = FX_Sqrt((s32) (((s64) r * r + 0x800) >> 12) + (s32) (((s64) q * q + 0x800) >> 12));
     r = DivideFixed(r, t);
     q = DivideFixed(q, t);
-    t = DivideFixed((s32) (((s64) (l << 12) * (o << 12) + 0x800) >> 12) -
-                        (s32) (((s64) (k << 12) * (p << 12) + 0x800) >> 12),
-                    (s32) (((s64) (k << 12) * q + 0x800) >> 12) - (s32) (((s64) (l << 12) * r + 0x800) >> 12));
-    *outX = otherStartX + ((s32) (((s64) r * t + 0x800) >> 12) >> 12);
-    *outY = otherStartY + ((s32) (((s64) q * t + 0x800) >> 12) >> 12);
+    t = DivideFixed(MUL_FIXED12_ROUNDED(l << 12, o << 12) - MUL_FIXED12_ROUNDED(k << 12, p << 12),
+                    MUL_FIXED12_ROUNDED(k << 12, q) - MUL_FIXED12_ROUNDED(l << 12, r));
+    *outX = otherStartX + (MUL_FIXED12_ROUNDED(r, t) >> 12);
+    *outY = otherStartY + (MUL_FIXED12_ROUNDED(q, t) >> 12);
     return TRUE;
 }
 
@@ -621,6 +619,6 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
         destX = originX + ((destX + 8) << 9);
         destY = originZ + ((destY + 3) << 9);
         SetVec(&destPos, destX, 0, destY);
-        ((UnkStruct_0206facc *) &line->mFlyingEffects)->func_0206facc(&pokemonPos, &destPos);
+        line->mFlyingEffects.func_0206facc(&pokemonPos, &destPos);
     }
 }

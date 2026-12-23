@@ -70,8 +70,8 @@ void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount);
 
 u8 GetHpGaugeLevel(InfoHpGauge *view, u16 index);
 
-void UpdateHpGaugeColors(InfoHpGauge *view, s32 hitPoints, s32 copy);
-void RefreshHpGaugePoints(InfoHpGauge *view, u32 prevHitPoints, u32 hitPoints, s32 gradual);
+void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy);
+void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s32 gradual);
 
 void SetHpGaugeParked(InfoHpGauge *view, s32 parked);
 

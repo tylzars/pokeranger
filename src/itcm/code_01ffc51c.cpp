@@ -272,7 +272,7 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
     startLocal.mZ <<= 6;
     bestTime = 0x18c0000;
     sweepRadius = radius << 6;
-    radiusSquared = (((s64) sweepRadius * sweepRadius + 0x800) >> 12);
+    radiusSquared = MUL_FIXED12_ROUNDED(sweepRadius, sweepRadius);
     bestKind = WALL_HIT_NONE;
     moveZ = move.mZ;
     moveX = move.mX;
@@ -451,9 +451,9 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         time = DivideFixed((cellMinX - chordOffset - startLocal.mX) << 6, move.mX);
                     } else if (moveOctant == MOVE_DIR_NEG_X_NEG_Z) {
                         s32 edgeZ = cellMaxZ + ToSweepUnits(radius);
-                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        crossX = startLocal.mX + MUL_FIXED12_ROUNDED(xPerZ, edgeZ - startLocal.mZ);
                         s32 maxEdgeX = cellMaxX + ToSweepUnits(radius);
-                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (maxEdgeX - startLocal.mX) + 0x800) >> 12);
+                        crossZ = startLocal.mZ + MUL_FIXED12_ROUNDED(zPerX, maxEdgeX - startLocal.mX);
                         if (crossZ < cellMaxZ) {
                             if (crossZ > cellMinZ) {
                                 hitKind = WALL_HIT_EDGE_MAX_X;
@@ -492,9 +492,9 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         }
                     } else if (moveOctant == MOVE_DIR_POS_X_NEG_Z) {
                         s32 edgeZ = cellMaxZ + ToSweepUnits(radius);
-                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        crossX = startLocal.mX + MUL_FIXED12_ROUNDED(xPerZ, edgeZ - startLocal.mZ);
                         s32 minEdgeX = cellMinX - ToSweepUnits(radius);
-                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (minEdgeX - startLocal.mX) + 0x800) >> 12);
+                        crossZ = startLocal.mZ + MUL_FIXED12_ROUNDED(zPerX, minEdgeX - startLocal.mX);
                         if (crossZ < cellMaxZ) {
                             if (crossZ > cellMinZ) {
                                 hitKind = WALL_HIT_EDGE_MIN_X;
@@ -534,9 +534,9 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         }
                     } else if (moveOctant == MOVE_DIR_NEG_X_POS_Z) {
                         s32 edgeZ = cellMinZ - ToSweepUnits(radius);
-                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        crossX = startLocal.mX + MUL_FIXED12_ROUNDED(xPerZ, edgeZ - startLocal.mZ);
                         s32 maxEdgeX = cellMaxX + ToSweepUnits(radius);
-                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (maxEdgeX - startLocal.mX) + 0x800) >> 12);
+                        crossZ = startLocal.mZ + MUL_FIXED12_ROUNDED(zPerX, maxEdgeX - startLocal.mX);
                         if (crossZ > cellMinZ) {
                             if (crossZ < cellMaxZ) {
                                 hitKind = WALL_HIT_EDGE_MAX_X;
@@ -581,9 +581,9 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                         }
                     } else if (moveOctant == MOVE_DIR_POS_X_POS_Z) {
                         s32 edgeZ = cellMinZ - ToSweepUnits(radius);
-                        crossX = startLocal.mX + (s32) (((s64) xPerZ * (edgeZ - startLocal.mZ) + 0x800) >> 12);
+                        crossX = startLocal.mX + MUL_FIXED12_ROUNDED(xPerZ, edgeZ - startLocal.mZ);
                         s32 minEdgeX = cellMinX - ToSweepUnits(radius);
-                        crossZ = startLocal.mZ + (s32) (((s64) zPerX * (minEdgeX - startLocal.mX) + 0x800) >> 12);
+                        crossZ = startLocal.mZ + MUL_FIXED12_ROUNDED(zPerX, minEdgeX - startLocal.mX);
                         if (crossZ > cellMinZ) {
                             if (crossZ < cellMaxZ) {
                                 hitKind = WALL_HIT_EDGE_MIN_X;
@@ -683,12 +683,12 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
             hitX = startLocal.mX;
         } else if (bestKind == WALL_HIT_EDGE_MIN_X || bestKind == WALL_HIT_EDGE_MAX_X) {
             hitX = hitZ;
-            hitZ = startLocal.mZ + (((s32) ((moveZ * bestTime + 0x800) >> 12) >> 6) & ~63);
+            hitZ = startLocal.mZ + ((MUL_FIXED12_ROUNDED(moveZ, bestTime) >> 6) & ~63);
         } else if (bestKind == WALL_HIT_EDGE_MAX_Z || bestKind == WALL_HIT_EDGE_MIN_Z) {
-            hitX = startLocal.mX + (((s32) ((moveX * bestTime + 0x800) >> 12) >> 6) & ~63);
+            hitX = startLocal.mX + ((MUL_FIXED12_ROUNDED(moveX, bestTime) >> 6) & ~63);
         } else {
-            hitX = startLocal.mX + (((s32) ((moveX * bestTime + 0x800) >> 12) >> 6) & ~63);
-            hitZ = startLocal.mZ + (((s32) ((moveZ * bestTime + 0x800) >> 12) >> 6) & ~63);
+            hitX = startLocal.mX + ((MUL_FIXED12_ROUNDED(moveX, bestTime) >> 6) & ~63);
+            hitZ = startLocal.mZ + ((MUL_FIXED12_ROUNDED(moveZ, bestTime) >> 6) & ~63);
         }
         restX = (endLocal.mX << 6) - hitX;
         restZ = (endLocal.mZ << 6) - hitZ;
@@ -743,13 +743,13 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                 if (bestTime < 0) {
                     bestTime = 0;
                 }
-                hitX = startLocal.mX + (((s32) ((moveX * bestTime + 0x800) >> 12) >> 6) & ~63);
-                hitZ = startLocal.mZ + (((s32) ((moveZ * bestTime + 0x800) >> 12) >> 6) & ~63);
+                hitX = startLocal.mX + ((MUL_FIXED12_ROUNDED(moveX, bestTime) >> 6) & ~63);
+                hitZ = startLocal.mZ + ((MUL_FIXED12_ROUNDED(moveZ, bestTime) >> 6) & ~63);
             }
             normalX = DivideFixed(gapX << 6, gapLength);
             normalZ = DivideFixed(gapZ << 6, gapLength);
-            alongX = (s32) (((s64) restX * normalX + 0x800) >> 12) >> 6;
-            alongZ = (s32) (((s64) restZ * normalZ + 0x800) >> 12) >> 6;
+            alongX = MUL_FIXED12_ROUNDED(restX, normalX) >> 6;
+            alongZ = MUL_FIXED12_ROUNDED(restZ, normalZ) >> 6;
             alongLength =
                 FX_Sqrt((s32) (((s64) alongX * alongX + 0x800) >> 12) + (s32) (((s64) alongZ * alongZ + 0x800) >> 12));
             if (alongLength < 64) {
@@ -757,8 +757,8 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
                 slideZ = hitZ + restZ;
             } else {
                 pushLength = alongLength << 1;
-                slideX = hitX + restX + ((s32) (((s64) normalX * pushLength + 0x800) >> 12) >> 6);
-                slideZ = hitZ + restZ + ((s32) (((s64) normalZ * pushLength + 0x800) >> 12) >> 6);
+                slideX = hitX + restX + (MUL_FIXED12_ROUNDED(normalX, pushLength) >> 6);
+                slideZ = hitZ + restZ + (MUL_FIXED12_ROUNDED(normalZ, pushLength) >> 6);
             }
         }
         probe->mContactPos.x = origin.x + (contactX >> 6);

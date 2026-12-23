@@ -470,11 +470,11 @@ s32 GetScriptPlayStat(s32 stat) {
             result = 0;
             break;
         case 1:
-            result = (s32) (GetStat64(gPlayStats, 0x13000000) / 60);
+            result = GetStat64(gPlayStats, 0x13000000) / 60;
             break;
         case 2: {
             s64 total = GetSignedStat64(gPlayStats, 0x14000000);
-            result = (s32) (total / 0x4000);
+            result = total / 0x4000;
             if (total > 0 && result == 0) {
                 result = 1;
             }
@@ -482,7 +482,7 @@ s32 GetScriptPlayStat(s32 stat) {
         }
         case 3: {
             s64 total = GetSignedStat64(gPlayStats, 0x14000001);
-            result = (s32) (total / 0x4000);
+            result = total / 0x4000;
             if (total > 0 && result == 0) {
                 result = 1;
             }
@@ -1258,8 +1258,8 @@ s32 ScriptThread::ScriptWalkTowardHeading(s32) {
         }
         offset.z = -gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         Vec3 position = *character->vfunc_130();
-        position.x = position.x + (s32) (((s64) offset.x * 0x2000 + 0x800) >> 12);
-        position.z = position.z + (s32) (((s64) offset.z * 0x2000 + 0x800) >> 12);
+        position.x = position.x + MUL_FIXED12_ROUNDED(offset.x, 0x2000);
+        position.z = position.z + MUL_FIXED12_ROUNDED(offset.z, 0x2000);
         SetWalkControl(gCharacterMgr, character, &position);
         character->mCharacterFlags = character->mCharacterFlags | 2;
     }
@@ -1431,13 +1431,13 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
                     Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
                     Unk0206a318C pointEffect;
                     SetEffectHandle(&pointEffect, SpawnEffect(effects, effectId, (Pokemon *) character, NULL, NULL,
-                                                              &point, (u16) duration, 0, 0, 6));
+                                                              &point, duration, 0, 0, 6));
                 } else {
                     Vec3 position = *character->vfunc_130();
                     Vec3 offset = character->vfunc_124();
                     Unk0206a318C positionEffect;
                     SetEffectHandle(&positionEffect, SpawnEffect(effects, effectId, (Pokemon *) character, &position,
-                                                                 NULL, &offset, (u16) duration, 0, 0, 6));
+                                                                 NULL, &offset, duration, 0, 0, 6));
                 }
             } else {
                 StopAllEffectsByOwner(effects, (s32) character);
@@ -1749,8 +1749,8 @@ s32 ScriptThread::ScriptWalkPlayerInDirection(s32) {
         }
         forward.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         Vec3 point = *player->vfunc_130();
-        point.x = point.x + (s32) (((s64) forward.x * 0x2000 + 0x800) >> 12);
-        point.z = point.z + (s32) (((s64) forward.z * 0x2000 + 0x800) >> 12);
+        point.x = point.x + MUL_FIXED12_ROUNDED(forward.x, 0x2000);
+        point.z = point.z + MUL_FIXED12_ROUNDED(forward.z, 0x2000);
         SetWalkControl(gCharacterMgr, player, &point);
         player->mCharacterFlags = player->mCharacterFlags | 2;
     }
@@ -1775,8 +1775,8 @@ s32 ScriptThread::ScriptWalkPlayerBack(s32) {
         }
         backward.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         Vec3 point = *player->vfunc_130();
-        point.x = point.x + (s32) (((s64) backward.x * 0x2000 + 0x800) >> 12);
-        point.z = point.z + (s32) (((s64) backward.z * 0x2000 + 0x800) >> 12);
+        point.x = point.x + MUL_FIXED12_ROUNDED(backward.x, 0x2000);
+        point.z = point.z + MUL_FIXED12_ROUNDED(backward.z, 0x2000);
         SetWalkControl(gCharacterMgr, player, &point);
         player->mCharacterFlags = player->mCharacterFlags | 2;
     }

@@ -223,18 +223,16 @@ void LoadHpGaugeFiles(InfoHpGauge *gauge) {
     }
 }
 
-enum Unk02063384A { Unk02063384A_0 };
-
 void UpdateHpGaugePositions(InfoHpGauge *gauge) {
-    Unk02063384A segmentY;
-    Unk02063384A pointY;
-    Unk02063384A hpMaxY;
-    Unk02063384A hpMaxWideY;
-    Unk02063384A hpY;
-    Unk02063384A hpWideY;
-    Unk02063384A diskX;
+    u32 segmentY;
+    u32 pointY;
+    u32 hpMaxY;
+    u32 hpMaxWideY;
+    u32 hpY;
+    u32 hpWideY;
+    u32 diskX;
     s32 diskY;
-    Unk02063384A pointX;
+    u32 pointX;
     s32 x = gauge->mSlideX + gauge->mShakeOffsetX;
     s32 y = gauge->mSlideY + gauge->mShakeOffsetY;
     u32 i;
@@ -243,51 +241,51 @@ void UpdateHpGaugePositions(InfoHpGauge *gauge) {
     }
     SetObjPosition(gauge->mBaseObj, x + 26, y + 19);
     diskY = y + 21;
-    diskX = (Unk02063384A) x;
-    diskX = (Unk02063384A) (diskX + 20);
+    diskX = x;
+    diskX = diskX + 20;
     SetObjPosition(gauge->mDiskObj, diskX, diskY);
     SetObjPosition(gauge->mEffectObj, diskX, diskY);
     if (GetObjAnim(gauge->mHpDigitObjs[0]) != 1) {
         i = 0;
-        hpY = (Unk02063384A) y;
-        hpY = (Unk02063384A) (hpY + 17);
+        hpY = y;
+        hpY = hpY + 17;
         for (; i < 2; i++) {
             SetObjPosition(gauge->mHpDigitObjs[i], x + (i * 10 + 15), hpY);
         }
     } else {
         i = 0;
-        hpWideY = (Unk02063384A) y;
-        hpWideY = (Unk02063384A) (hpWideY + 17);
+        hpWideY = y;
+        hpWideY = hpWideY + 17;
         for (; i < 2; i++) {
             SetObjPosition(gauge->mHpDigitObjs[i], x + (i * 36 - 16), hpWideY);
         }
     }
     if (GetObjAnim(gauge->mHpMaxDigitObjs[0]) != 11) {
         i = 0;
-        hpMaxY = (Unk02063384A) y;
-        hpMaxY = (Unk02063384A) (hpMaxY + 31);
+        hpMaxY = y;
+        hpMaxY = hpMaxY + 31;
         for (; i < 2; i++) {
             SetObjPosition(gauge->mHpMaxDigitObjs[i], x + (i * 6 + 20), hpMaxY);
         }
     } else {
         i = 0;
-        hpMaxWideY = (Unk02063384A) y;
-        hpMaxWideY = (Unk02063384A) (hpMaxWideY + 31);
+        hpMaxWideY = y;
+        hpMaxWideY = hpMaxWideY + 31;
         for (; i < 2; i++) {
             SetObjPosition(gauge->mHpMaxDigitObjs[i], x + (i * 40 - 16), hpMaxWideY);
         }
     }
     i = 0;
-    pointY = (Unk02063384A) y;
-    pointY = (Unk02063384A) (pointY + 10);
+    pointY = y;
+    pointY = pointY + 10;
     for (; i < HP_GAUGE_POINT_COUNT; i++) {
-        pointX = (Unk02063384A) (x + (i * 12 + 50));
+        pointX = x + (i * 12 + 50);
         SetObjPosition(gauge->mPointObjs[i], pointX, pointY);
         SetObjPosition(gauge->mPointBaseObjs[i], pointX, pointY);
     }
     i = 0;
-    segmentY = (Unk02063384A) y;
-    segmentY = (Unk02063384A) (segmentY + 28);
+    segmentY = y;
+    segmentY = segmentY + 28;
     for (; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
         if (gauge->mPartnerGaugeHopMask & (1 << i)) {
             SetObjPosition(gauge->mPartnerGaugeObjs[i], x + (i * 36 + 57), y + 28 + gauge->mPartnerGaugeHopOffset);
@@ -516,7 +514,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
     BOOL copyColors;
     s32 i;
     u8 prevLevel;
-    s32 prevHp;
+    u16 prevHp;
 
     if (gauge->mBaseObj != NULL) {
         parked = IsObjParked(gauge->mBaseObj);
@@ -566,11 +564,11 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
                 gauge->mShownHp = gauge->mHp;
                 gauge->mLevel = GetHpGaugeLevel(gauge, gauge->mShownHp - 1);
                 if (parked == FALSE) {
-                    RefreshHpGaugePoints(gauge, (u16) gauge->mShownHp, (u16) gauge->mShownHp, TRUE);
+                    RefreshHpGaugePoints(gauge, gauge->mShownHp, gauge->mShownHp, TRUE);
                 }
                 copyColors = TRUE;
             } else {
-                prevHp = (u16) gauge->mShownHp;
+                prevHp = gauge->mShownHp;
                 if (gauge->mHp > gauge->mShownHp) {
                     gauge->mShownHp = gauge->mShownHp + 1;
                     gauge->mHpStepTimer = 6;
@@ -582,7 +580,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
                     gauge->mHpStepTimer = 3;
                 }
                 if (parked == FALSE) {
-                    RefreshHpGaugePoints(gauge, prevHp, (u16) gauge->mShownHp, TRUE);
+                    RefreshHpGaugePoints(gauge, prevHp, gauge->mShownHp, TRUE);
                 }
                 copyColors = TRUE;
                 if (gauge->mShownHp > 1) {
@@ -601,7 +599,7 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
             }
         }
     }
-    UpdateHpGaugeColors(gauge, (u16) gauge->mShownHp, copyColors);
+    UpdateHpGaugeColors(gauge, gauge->mShownHp, copyColors);
     if (gauge->mLevelFgmTimer != 0) {
         gauge->mLevelFgmTimer--;
         if (gauge->mLevelFgmTimer == 0 && gauge->mHp != 0) {
@@ -670,9 +668,9 @@ void SetHpGaugeHpNow(InfoHpGauge *gauge, s32 hitPoints, s32 hpMax) {
     gauge->mShownHp = gauge->mHp;
     if (parked == FALSE) {
         RefreshHpMaxDigits(gauge);
-        RefreshHpGaugePoints(gauge, (u16) gauge->mShownHp, (u16) gauge->mShownHp, TRUE);
+        RefreshHpGaugePoints(gauge, gauge->mShownHp, gauge->mShownHp, TRUE);
     }
-    UpdateHpGaugeColors(gauge, (u16) gauge->mShownHp, TRUE);
+    UpdateHpGaugeColors(gauge, gauge->mShownHp, TRUE);
 }
 
 void SetHpGaugeHp(InfoHpGauge *gauge, s32 hitPoints) {
@@ -786,8 +784,8 @@ void SetHpGaugeParked(InfoHpGauge *view, s32 parked) {
             }
             SetObjParked(view->mEffectObj, TRUE);
         } else {
-            RefreshHpGaugePoints(view, (u16) view->mHp, (u16) view->mHp, FALSE);
-            UpdateHpGaugeColors(view, (u16) view->mHp, TRUE);
+            RefreshHpGaugePoints(view, view->mHp, view->mHp, FALSE);
+            UpdateHpGaugeColors(view, view->mHp, TRUE);
             RefreshHpGaugePartner(view, view->mPartnerGauge);
             RefreshHpMaxDigits(view);
         }
@@ -801,8 +799,8 @@ BOOL IsHpGaugeParked(InfoHpGauge *gauge) {
     return TRUE;
 }
 
-void RefreshHpGaugePoints(InfoHpGauge *view, u32 prevHitPoints, u32 hitPoints, s32 gradual) {
-    u32 barHp = hitPoints;
+void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s32 gradual) {
+    u16 barHp = hitPoints;
     s32 count;
     u32 i;
     u32 topIndex;
@@ -816,11 +814,11 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u32 prevHitPoints, u32 hitPoints, s
         count = HP_GAUGE_POINT_COUNT;
     }
     if (hitPoints >= HP_GAUGE_POINT_COUNT) {
-        barHp = (u16) ((s32) hitPoints % HP_GAUGE_POINT_COUNT);
+        barHp = hitPoints % HP_GAUGE_POINT_COUNT;
         if (barHp == 0) {
             barHp = HP_GAUGE_POINT_COUNT;
         }
-        if ((s32) prevHitPoints / HP_GAUGE_POINT_COUNT == (s32) hitPoints / HP_GAUGE_POINT_COUNT) {
+        if (prevHitPoints / HP_GAUGE_POINT_COUNT == hitPoints / HP_GAUGE_POINT_COUNT) {
             if (prevHitPoints < hitPoints && barHp == 1) {
                 for (i = 0; i < count; i++) {
                     EmptyHpPoint(view->mPointObjs[i], zero, zero);
@@ -851,11 +849,11 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u32 prevHitPoints, u32 hitPoints, s
         SetObjParked(view->mPointBaseObjs[i], TRUE);
         SetObjParked(view->mPointObjs[i], TRUE);
     }
-    SetObjAnim(view->mHpDigitObjs[0], (s32) hitPoints / 10 + 1);
-    SetObjAnim(view->mHpDigitObjs[1], (s32) hitPoints % 10 + 1);
+    SetObjAnim(view->mHpDigitObjs[0], hitPoints / 10 + 1);
+    SetObjAnim(view->mHpDigitObjs[1], hitPoints % 10 + 1);
 }
 
-void UpdateHpGaugeColors(InfoHpGauge *view, s32 hitPoints, s32 copy) {
+void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy) {
     s32 colorSource;
     s32 secondSource;
     s32 paletteBase;
@@ -944,7 +942,7 @@ void UpdateHpGaugeColors(InfoHpGauge *view, s32 hitPoints, s32 copy) {
 
 u8 GetHpGaugeLevel(InfoHpGauge *view, u16 index) {
     s32 half;
-    if ((u32) index >= HP_GAUGE_POINT_COUNT) {
+    if (index >= HP_GAUGE_POINT_COUNT) {
         return index / HP_GAUGE_POINT_COUNT + HP_LEVEL_FIRST_BAR;
     }
     half = view->mHpMax;
@@ -964,25 +962,23 @@ u8 GetHpGaugeLevel(InfoHpGauge *view, u16 index) {
 
 static signed char data_020e7d60[20] = {0, 4, 8, 12, 0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15};
 
-enum Unk02062280A { Unk02062280A_0 };
-
 void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
-    Unk02062280A filledSize;
-    Unk02062280A destPalette;
-    Unk02062280A filledSource;
-    Unk02062280A restSize;
-    Unk02062280A restDest;
-    Unk02062280A restSource;
+    u32 filledSize;
+    u32 destPalette;
+    u32 filledSource;
+    u32 restSize;
+    u32 restDest;
+    u32 restSource;
     s32 filledColors = view->mPartnerGaugeFraction / 10 + 1;
     s32 boostPalette = view->mBoostDesc->mPalette->mData;
-    destPalette = (Unk02062280A) view->mPartnerGaugeObjs[0]->mPaletteVram->mEntry->mBlock->mStart;
+    destPalette = view->mPartnerGaugeObjs[0]->mPaletteVram->mEntry->mBlock->mStart;
     s32 i = view->mPartnerGaugeMax - 1;
-    filledSize = (Unk02062280A) (filledColors * 2);
-    filledSource = (Unk02062280A) boostPalette;
-    filledSource = (Unk02062280A) (filledSource + 0x20);
-    restSize = (Unk02062280A) ((16 - filledColors) * 2);
-    restDest = (Unk02062280A) (destPalette + filledSize);
-    restSource = (Unk02062280A) (boostPalette + 0x40 + filledSize);
+    filledSize = filledColors * 2;
+    filledSource = boostPalette;
+    filledSource = filledSource + 0x20;
+    restSize = (16 - filledColors) * 2;
+    restDest = destPalette + filledSize;
+    restSource = boostPalette + 0x40 + filledSize;
     s32 row;
 
     for (; i >= 0; i--) {

@@ -32,7 +32,7 @@ static inline s32 GetBillboardStreamBit(const Billboard *billboard) {
 
 void Billboard::Draw() {
     TexParamBit texParamBit;
-    s32 texAddress, paletteAddress;
+    u32 texAddress, paletteAddress;
     ObjStreamPart *parts;
     s32 partCount, reverseOffset, texOffset, i, texFarS, texEndS, texFarT, texEndT, quadWidth, quadHeight;
 
@@ -83,17 +83,17 @@ void Billboard::Draw() {
             }
             part = &parts[j];
             reg_G3_TEXIMAGE_PARAM =
-                (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
+                (texParamBit << 29) | (((texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
                                        (part->mSizeShiftT << 23) | 0xf0000);
             texOffset += mTexturePieces[part->mTileIndex].mSize;
         } else {
             part = &parts[j];
             texOffset = mTexturePieces[part->mTileIndex].mOffset;
             reg_G3_TEXIMAGE_PARAM =
-                (texParamBit << 29) | (((u32) (texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
+                (texParamBit << 29) | (((texAddress + texOffset) >> 3) | 0x4c000000 | (part->mSizeShiftS << 20) |
                                        (part->mSizeShiftT << 23) | 0xf0000);
         }
-        reg_G3_TEXPLTT_BASE = (u32) (paletteAddress + part->mPaletteByteOffset + (mPaletteRow << 5)) >> 4;
+        reg_G3_TEXPLTT_BASE = (paletteAddress + part->mPaletteByteOffset + (mPaletteRow << 5)) >> 4;
         texFarS = 0;
         texFarT = 0;
         s32 angleIndex = (mAngle & 0xffff) >> 4;
