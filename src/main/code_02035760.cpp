@@ -29,7 +29,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
     int timerOrHeading;
     int value;
     int pivotY;
-    int i;
+    u32 i;
     Vec3 *position;
     switch (mStep) {
         case 0:
@@ -266,9 +266,9 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             position = GetPosition();
             if (position->y > 0x1a000 && HasRisenOutOfView(this) != FALSE) {
                 if (mSegmentChain != NULL) {
-                    for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
+                    for (i = 0; i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
                         SegmentChain *chain = mSegmentChain;
-                        if (chain->mData != 0 && (u32) i <= chain->mData->mSegmentCount) {
+                        if (chain->mData != 0 && i <= chain->mData->mSegmentCount) {
                             chain->mSegments[i].mBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
                         }
                     }

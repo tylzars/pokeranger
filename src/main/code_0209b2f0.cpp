@@ -1280,7 +1280,7 @@ static inline s32 SetFlagIfOnScreen(ScreenPixel pixel, s32 &flag) {
 static inline ScreenPixel MakeScreenPixel(EnumInt y, s32 x) {
     ScreenPixel pixel;
     pixel.x = x + 128;
-    pixel.y = (s32) y + 96;
+    pixel.y = y + 96;
     return pixel;
 }
 

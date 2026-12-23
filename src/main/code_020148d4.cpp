@@ -1171,8 +1171,8 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
             party->mMembers[i].mData.mRecord.mPlayer.mHeading = save->mParty.mUnk_rows[i].mPlayerHeading;
             EnumInt x = (EnumInt) save->mParty.mUnk_rows[i].mPlayerType;
             EnumInt y = (EnumInt) save->mParty.mUnk_rows[i].mPlayerSpawnId;
-            party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerType = (s32) x;
-            party->mMembers[i].mData.mRecord.mPlayer.mIds.mSpawnId = (s32) y;
+            party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerType = x;
+            party->mMembers[i].mData.mRecord.mPlayer.mIds.mSpawnId = y;
         } else {
             party->mMembers[i].mKind = PARTY_MEMBER_POKEMON;
             party->mMembers[i].mData.mRecord.mPokemon.mSpecies = save->mParty.mUnk_rows[i].mSpecies;

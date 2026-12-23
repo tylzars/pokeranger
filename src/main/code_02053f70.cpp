@@ -535,7 +535,7 @@ void QueuePlainMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
     rowCount = bottom - top;
     if (colCount > 0 && rowCount > 0) {
         for (i = 0; i < rowCount; i++) {
-            s32 src = (s32) (screenMap + mapBg->mParams.mMapWidth * (top + i) + left);
+            const u16 *src = screenMap + mapBg->mParams.mMapWidth * (top + i) + left;
             s32 destOffset = (skippedCols + mapBg->mVramMapWidth * (skippedRows + i)) * 2;
             if (mapBg->mBgNumber == 2) {
                 gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG2_SCREEN_MAP, src, destOffset, colCount * 2);

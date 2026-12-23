@@ -89,7 +89,7 @@ BOOL MapColl::RestoreMapCell(Map *map, MapCellAttr *cell, MapCellOverride *overr
             EnumInt rowStart = (EnumInt) (header->mWidth * cell->mTerrain);
             EnumInt cells = (EnumInt) header->mCells;
             u32 address = cell->mCollision * 2;
-            address += (u32) ((u16 *) cells + (s32) rowStart);
+            address += (u32) ((u16 *) cells + rowStart);
             *(u16 *) address = override->mSavedCell;
             return TRUE;
         }

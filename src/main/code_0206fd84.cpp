@@ -2070,7 +2070,7 @@ u8 ComputeScrollFromTouch(ScrollBarBase *scrollBar, u32 touchY, s32 top, s32 bot
     }
     scrollMax = scrollBar->mScrollMax;
     if (scrollMax != 0) {
-        scroll = (s32) ((float) scrollMax * ((float) (touchY - top) / (float) (bottom - top)));
+        scroll = (float) scrollMax * ((float) (touchY - top) / (float) (bottom - top));
         if (scrollMax >= scroll) {
             return scroll;
         }
@@ -3551,7 +3551,7 @@ s32 MenuMiniMapNormal::PrintList(BOOL forced) {
                     } else {
                         limitOrSpecies = 0;
                     }
-                    if (j < (s32) GetWazaIconCount(gPokemonDataTable, limitOrSpecies)) {
+                    if (j < GetWazaIconCount(gPokemonDataTable, limitOrSpecies)) {
                         SetObjAnim(mWazaIconObjs[j + i * 3], animId);
                         SetObjParked(mWazaIconObjs[j + i * 3], FALSE);
                     } else {
@@ -3984,7 +3984,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
         }
     }
     EnumInt storedRank = (EnumInt) gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mRank;
-    rank = (u16) storedRank;
+    rank = storedRank;
     for (i = 0; i < rank; i++) {
         SetObjParked(owner->mRankIconObjs[i], FALSE);
     }
@@ -4814,7 +4814,7 @@ s32 MenuNote::UpdateMenu() {
                             indexOrY = 0;
                         }
                         if (*iconSlot != 0) {
-                            iconX = (s16) GetObjX(&(*iconSlot)->mObj);
+                            iconX = GetObjX(&(*iconSlot)->mObj);
                         } else {
                             iconX = 0;
                         }
@@ -4835,7 +4835,7 @@ s32 MenuNote::UpdateMenu() {
                             indexOrY = 0;
                         }
                         if (*iconSlot != 0) {
-                            iconX = (s16) GetObjX(&(*iconSlot)->mObj);
+                            iconX = GetObjX(&(*iconSlot)->mObj);
                         } else {
                             iconX = 0;
                         }
@@ -6822,7 +6822,7 @@ void MenuPokemon::PrintProfile() {
         mParams.mDetailsHidden == 0) {
         EnumInt typeSpecies = (EnumInt) mSpecies;
         text = GetKindText(gMessageTextMgr, 22,
-                           gTypeNameTextIds[gPokemonDataTable->mEntries[(s32) typeSpecies].mRecord->mTypeIndex]);
+                           gTypeNameTextIds[gPokemonDataTable->mEntries[typeSpecies].mRecord->mTypeIndex]);
         PrintText(&mTextPrinter, text);
     } else {
         text = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6861,7 +6861,7 @@ void MenuPokemon::PrintProfile() {
         EnumInt lineTypeSpecies = (EnumInt) mSpecies;
         AppendMenuMessageAt(
             0, textBuffer,
-            gLineTypeTextIds[gPokemonDataTable->mEntries[(s32) lineTypeSpecies].mRecord->mCaptureParams->mLineType], 1);
+            gLineTypeTextIds[gPokemonDataTable->mEntries[lineTypeSpecies].mRecord->mCaptureParams->mLineType], 1);
         PrintText(&mTextPrinter, textBuffer);
     } else {
         text = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7887,7 +7887,7 @@ void MenuPokemonNewEntry::SetupWazaIcons() {
         }
     }
     EnumInt species = (EnumInt) mParams.mSpecies;
-    animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[(s32) species].mRecord->mFieldParams->mWazaKind);
+    animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
     i = 0;
     if (animId != -1) {
         iconCount = GetWazaIconCount(gPokemonDataTable, mParams.mSpecies);
@@ -8024,7 +8024,7 @@ void MenuYakumono::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     EnumInt labelSize = (EnumInt) mTextPrinter.mPixelsSize;
     u32 labelDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1560;
-    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, labelDest, (u16) labelSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, labelDest, labelSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 13, 2, buf + 0x1c0);
     holder = LoadFont(0);
@@ -8036,11 +8036,11 @@ void MenuYakumono::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     EnumInt yakumonoIndex = (EnumInt) mParams.mNoInKind;
     PrintTextCentered(&mTextPrinter,
-                      GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[(s32) yakumonoIndex].mNameTextId));
+                      GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[yakumonoIndex].mNameTextId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     EnumInt nameSize = (EnumInt) mTextPrinter.mPixelsSize;
     u32 nameDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1c60;
-    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, nameDest, (u16) nameSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, nameDest, nameSize);
 }
 
 void MenuYakumono::PrintDescription() {
@@ -11708,7 +11708,7 @@ void CaptureTimeWinObj::PlaceTimeDigits() {
     s32 y;
     s32 offsetX;
     offsetX = mOffsetX;
-    y = (s32) mOffsetY;
+    y = mOffsetY;
     SetObjAnim(mDigitObjs[0], mShownTime / 600 % 10);
     y = (s32) (y + 125);
     SetObjPosition(mDigitObjs[0], offsetX + 166, y);

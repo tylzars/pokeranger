@@ -185,7 +185,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
         if (mgr->mNumbers[i].mOwner == NULL) {
             continue;
         }
-        s32 k = (s32) mgr->mNumbers[i].mOwnerSerial;
+        s32 k = mgr->mNumbers[i].mOwnerSerial;
         if (k == character->CharacterHandleKey::mSerial) {
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0x3c);
             return;
@@ -209,7 +209,7 @@ void ShowCaptureOk(CaptureNumberMgr *mgr, Pokemon *character) {
         if (mgr->mNumbers[i].mOwner == NULL) {
             continue;
         }
-        s32 k = (s32) mgr->mNumbers[i].mOwnerSerial;
+        s32 k = mgr->mNumbers[i].mOwnerSerial;
         if (k == character->CharacterHandleKey::mSerial) {
             mgr->mNumbers[i].mFlags = CAPTURE_NUMBER_OK;
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0xf0);

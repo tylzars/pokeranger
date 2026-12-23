@@ -125,10 +125,10 @@ EffectControl *SpawnEmitterEffect(EffectMgr *manager, EffectEmitter *emitter) {
             // The emitter may also override what happens when the effect ends.
             endKind = emitter->mEndKind;
             if (endKind != 6) {
-                effect->mEndKind = (u8) endKind;
+                effect->mEndKind = endKind;
             } else {
                 endKind = row->mEndKind;
-                effect->mEndKind = (u8) endKind;
+                effect->mEndKind = endKind;
             }
             effect->mSpinKind = row->mSpinKind;
             effect->mVariant = row->mBeamWidthKind;

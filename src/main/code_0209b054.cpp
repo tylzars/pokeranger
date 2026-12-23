@@ -33,7 +33,7 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     SetVec(&pos, 0, 0, 0);
     mapMgr = gMapMgr;
     point = &mgr->mPoints[index];
-    mapId = (s32) point->mMapId;
+    mapId = point->mMapId;
     map = FindMapPointMapById(mapMgr, mapId);
     if (map) {
         Vec3 origin;

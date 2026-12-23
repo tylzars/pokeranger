@@ -225,7 +225,7 @@ BOOL Player::StartHover(s32 param_1) {
 }
 
 void Player::StartPendingLadderClimb() {
-    s32 state = (s32) mState;
+    s32 state = mState;
     if (state == PLAYER_STATE_LADDER_WAIT) {
         FaceDownAndDisableTurn();
         EnterLadderState();

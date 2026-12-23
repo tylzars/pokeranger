@@ -21,8 +21,8 @@ void SetVariable(MissionState *missionState, u32 variableId, u32 value) {
     } else if (scope == VARIABLE_SCOPE_FIRST_PLAYER) {
         gMissionData->mPlayerVariables[0][index & 0xffff] = value;
     } else if (scope == 0x00080000) {
-        s32 offset = (s32) ((index & 0xffff) * 4);
-        *(u32 *) ((s32) offset + (u32) gMissionData + 0x84) = value;
+        s32 offset = (index & 0xffff) * 4;
+        *(u32 *) (offset + (u32) gMissionData + 0x84) = value;
     } else if (scope == VARIABLE_SCOPE_RECORD) {
         gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]]
             .mVariables[index & 0xffff] = value;

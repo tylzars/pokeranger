@@ -4,4 +4,4 @@
 
 struct PokemonDataTable;
 
-u32 GetWazaIconCount(PokemonDataTable *table, s32 species);
+s32 GetWazaIconCount(PokemonDataTable *table, s32 species);

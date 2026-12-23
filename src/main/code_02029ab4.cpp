@@ -23,7 +23,7 @@ void QueueSubObjChars(Obj *obj, void *data, u32 size) {
     }
 }
 
-void QueueMainObjPalette(Obj *obj, void *data, u32 size) {
+void QueueMainObjPalette(Obj *obj, void *data, u16 size) {
     if (obj->mPaletteVram != NULL) {
         DC_FlushRange(data, size);
         gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, data,
@@ -31,7 +31,7 @@ void QueueMainObjPalette(Obj *obj, void *data, u32 size) {
     }
 }
 
-void QueueSubObjPalette(Obj *obj, void *data, u32 size) {
+void QueueSubObjPalette(Obj *obj, void *data, u16 size) {
     if (obj->mPaletteVram != NULL) {
         DC_FlushRange(data, size);
         gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, data,

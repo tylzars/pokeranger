@@ -5,7 +5,7 @@
 #include "main/code_0203f27c.h"
 
 // Icons to show for a species waza (the move drawn by icon_zukanwaza): kind 7 gives 1 to 3 by level.
-u32 GetWazaIconCount(PokemonDataTable *table, s32 species) {
+s32 GetWazaIconCount(PokemonDataTable *table, s32 species) {
     PokemonFieldParams *record = table->mEntries[species].mRecord->mFieldParams;
     u32 level = record->mWazaLevel;
     if (record->mWazaKind == WAZA_KIND_HEAL) {

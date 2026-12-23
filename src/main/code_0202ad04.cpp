@@ -138,7 +138,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     __clear(colSpans, 16);
     if (tileX < 0) {
         colSpans[0] = -tileX;
-        if ((u32) (width - colSpans[0]) <= 32) {
+        if ((width - colSpans[0]) <= 32) {
             colSpans[1] = width - colSpans[0];
         } else {
             colSpans[1] = 32;
@@ -170,7 +170,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     }
     if (tileY < 0) {
         rowSpans[0] = -tileY;
-        if ((u32) (height - rowSpans[0]) <= 32) {
+        if ((height - rowSpans[0]) <= 32) {
             rowSpans[1] = height - rowSpans[0];
         } else {
             rowSpans[1] = 32;

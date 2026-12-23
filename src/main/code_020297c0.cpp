@@ -52,7 +52,7 @@ void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, BOOL upload) {
             AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, obj->mDesc->mPalette->mColors, 0x10, paletteCount);
     }
     if (upload != 0) {
-        QueueMainObjPalette(obj, obj->mDesc->mPalette->mColors, (u16) paletteCount);
+        QueueMainObjPalette(obj, obj->mDesc->mPalette->mColors, paletteCount);
     }
 }
 
@@ -84,6 +84,6 @@ void SetSubObjDesc(Obj *obj, u8 *desc, u32 paletteCount, BOOL upload) {
     }
     obj->mPaletteVram = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, obj->mDesc->mPalette->mColors, 0x10, paletteCount);
     if (upload != 0) {
-        QueueSubObjPalette(obj, obj->mDesc->mPalette->mColors, (u16) paletteCount);
+        QueueSubObjPalette(obj, obj->mDesc->mPalette->mColors, paletteCount);
     }
 }
