@@ -100,10 +100,6 @@ static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
 static u16 gNameselectKeyOverrides[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
 static const OrthoBounds gNameselectOrthoBounds = {0xc00, -0xc00, -0x1000, 0x1000};
 
-static inline u32 GetNameselectBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 inline Billboard::Billboard() {
     ConstructTextureVram(&mTexture);
     InitPaletteBlend(&mPaletteBlend);
@@ -136,7 +132,7 @@ NameselectPlayer::NameselectPlayer(u8 playerKind) : mFile(NULL) {
     } else {
         OpenCompressibleFile(&file, "mainmenu/icon_heroine.dat");
     }
-    mFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
@@ -174,7 +170,7 @@ NameselectPlayerS::NameselectPlayerS(u8 playerKind)
     } else {
         OpenCompressibleFile(&file, "player/heroine");
     }
-    mFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
@@ -262,7 +258,7 @@ NameselectSetString::NameselectSetString(s32 maxLength) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/charmake_cursor.dat");
-    mCursorFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mCursorFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mCursorFile, 0);
     DC_FlushRange(mCursorFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mCursorFile, GetFileDataSize(&file));
@@ -562,7 +558,7 @@ ModeNameselect::ModeNameselect()
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_syoumei2.dat");
-    mSyoumei2File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mSyoumei2File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mSyoumei2File, 0);
     DC_FlushRange(mSyoumei2File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei2File, GetFileDataSize(&file));
@@ -572,7 +568,7 @@ ModeNameselect::ModeNameselect()
     InitBg(&mSyoumei2Bg, 5, 0x4000, 0x100, 0x400);
     SetupBg(&mSyoumei2Bg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "mainmenu/menu_syoumei1.dat");
-    mSyoumei1File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mSyoumei1File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mSyoumei1File, 0);
     DC_FlushRange(mSyoumei1File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei1File, GetFileDataSize(&file));
@@ -586,7 +582,7 @@ ModeNameselect::ModeNameselect()
     } else {
         OpenCompressibleFile(&file, "mainmenu/icon_heroine2.dat");
     }
-    mIconFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mIconFile, 0);
     DC_FlushRange(mIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mIconFile, GetFileDataSize(&file));
@@ -598,7 +594,7 @@ ModeNameselect::ModeNameselect()
     SetObjPosition(mIconObj, 204, 115);
     SetObjReverseParts(mIconObj, TRUE);
     OpenCompressibleFile(&file, "mainmenu/icon_clip.dat");
-    mClipFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mClipFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mClipFile, 0);
     DC_FlushRange(mClipFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mClipFile, GetFileDataSize(&file));
@@ -702,7 +698,7 @@ MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_syoumei4.dat");
-    mSyoumei4File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mSyoumei4File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mSyoumei4File, 0);
     DC_FlushRange(mSyoumei4File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei4File, GetFileDataSize(&file));
@@ -713,7 +709,7 @@ MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     InitBg(&mSyoumei4Bg, 2, 0x8000, 0x20, 0x400);
     SetupBg(&mSyoumei4Bg, desc, 2, 0, 0);
     OpenCompressibleFile(&file, "mainmenu/menu_syoumei3.dat");
-    mSyoumei3File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mSyoumei3File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mSyoumei3File, 0);
     DC_FlushRange(mSyoumei3File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei3File, GetFileDataSize(&file));
@@ -1043,7 +1039,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     InitFile(&file);
     if (mToumeiFile == NULL) {
         OpenCompressibleFile(&file, "menubg/menu_toumei.dat");
-        mToumeiFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+        mToumeiFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mToumeiFile, 0);
         DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
@@ -1216,7 +1212,7 @@ void MenuNameselectConfirm::LoadBgs() {
     InitFile(&file);
     if (mToumeiFile == NULL) {
         OpenCompressibleFile(&file, "menubg/menu_toumei.dat");
-        mToumeiFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+        mToumeiFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mToumeiFile, 0);
         DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
@@ -1228,7 +1224,7 @@ void MenuNameselectConfirm::LoadBgs() {
     }
     if (mCharmakeBackFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/charmake_back.dat");
-        mCharmakeBackFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+        mCharmakeBackFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mCharmakeBackFile, 0);
         DC_FlushRange(mCharmakeBackFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mCharmakeBackFile, GetFileDataSize(&file));
@@ -1273,7 +1269,7 @@ MenuNameselectFinish::MenuNameselectFinish(const MenuParams &params) : MenuNames
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/icon_syoumei.dat");
-    mIconFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    mIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mIconFile, 0);
     DC_FlushRange(mIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mIconFile, GetFileDataSize(&file));

@@ -260,10 +260,6 @@ void CommuAntennaObj::SetVisible(u8 visible) {
     }
 }
 
-static inline u32 GetCommuCharBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     DataFile data;
     CompressibleFile file;
@@ -282,7 +278,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     } else {
         OpenCompressibleFile(&file, "mainmenu/DLminun.dat");
     }
-    mUnk_2b0 = AllocBlock(GetCommuCharBufferSize(&file, 1));
+    mUnk_2b0 = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
     LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
@@ -502,14 +498,6 @@ void UnkStruct_02106a30::SetAllStates(s32 state) {
     }
 }
 
-static inline void CopyCommuCharPosition(Vec3 *dest, Vec3 *source) {
-    Vec3 copy;
-    copy.x = source->x;
-    copy.y = source->y;
-    copy.z = source->z;
-    CopyVec(dest, &copy);
-}
-
 void UnkStruct_02106a30::SetState(s32 state, s32 index) {
     s32 endY;
     s32 otherEndX;
@@ -546,15 +534,15 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             mCommuChars[index]->mUnk_2ea = 1;
             break;
         case CHAR_STATE_WANDER:
-            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            CopyPosition(&pos, mCommuChars[index]->GetPosition());
             if (index == 0) {
                 otherEndX = mCommuChars[1]->mUnk_2d8;
                 otherEndY = mCommuChars[1]->mUnk_2dc;
-                CopyCommuCharPosition(&otherPos, mCommuChars[1]->GetPosition());
+                CopyPosition(&otherPos, mCommuChars[1]->GetPosition());
             } else {
                 otherEndX = mCommuChars[0]->mUnk_2d8;
                 otherEndY = mCommuChars[0]->mUnk_2dc;
-                CopyCommuCharPosition(&otherPos, mCommuChars[0]->GetPosition());
+                CopyPosition(&otherPos, mCommuChars[0]->GetPosition());
             }
             for (i = 0; i < 10; i++) {
                 endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
@@ -589,15 +577,15 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 mCommuChars[index]->mUnk_2e9 = 0;
                 mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
             } else {
-                CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+                CopyPosition(&pos, mCommuChars[index]->GetPosition());
                 if (index == 0) {
                     lookOtherEndX = mCommuChars[1]->mUnk_2d8;
                     lookOtherEndY = mCommuChars[1]->mUnk_2dc;
-                    CopyCommuCharPosition(&otherPos, mCommuChars[1]->GetPosition());
+                    CopyPosition(&otherPos, mCommuChars[1]->GetPosition());
                 } else {
                     lookOtherEndX = mCommuChars[0]->mUnk_2d8;
                     lookOtherEndY = mCommuChars[0]->mUnk_2dc;
-                    CopyCommuCharPosition(&otherPos, mCommuChars[0]->GetPosition());
+                    CopyPosition(&otherPos, mCommuChars[0]->GetPosition());
                 }
                 for (i = 0; i < 10; i++) {
                     endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
@@ -620,7 +608,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             mCommuChars[index]->SetDesc(CHAR_DESC_MITSUKETA);
             break;
         case CHAR_STATE_JUNBI:
-            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            CopyPosition(&pos, mCommuChars[index]->GetPosition());
             if (index == 0) {
                 if (pos.x != -0x700) {
                     mCommuChars[index]->StartMove(-0x700, -0x400, 64);
@@ -639,7 +627,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             mCommuChars[index]->SetDesc(CHAR_DESC_JUNBI);
             break;
         case CHAR_STATE_BIRIBIRI:
-            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            CopyPosition(&pos, mCommuChars[index]->GetPosition());
             if (index == 0) {
                 if (pos.x != -0x700) {
                     mCommuChars[index]->StartMove(-0x700, -0x400, 32);
@@ -668,7 +656,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             mCommuChars[index]->SetDesc(CHAR_DESC_ZANNEN);
             break;
         case CHAR_STATE_LEAVE:
-            CopyCommuCharPosition(&pos, mCommuChars[index]->GetPosition());
+            CopyPosition(&pos, mCommuChars[index]->GetPosition());
             if (pos.x < 0) {
                 endX = -0x1000;
             } else {
@@ -751,10 +739,6 @@ BOOL UnkStruct_02106a30::DoPathsCross(s32 fromX, s32 fromY, s32 toX, s32 toY, s3
     }
 }
 
-static inline u32 GetCommuMachineBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
     DataFile data;
     CompressibleFile file;
@@ -768,7 +752,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
     InitFile(&file);
     if (machineKind == 0) {
         OpenCompressibleFile(&file, "mainmenu/DLmachine.dat");
-        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&file, 1));
+        mUnk_2b0 = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mUnk_2b0, 0);
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
         LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
@@ -777,7 +761,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
         }
     } else {
         OpenCompressibleFile(&file, "mainmenu/DLmachine_hyouji.dat");
-        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&file, 1));
+        mUnk_2b0 = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mUnk_2b0, 0);
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
         LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
@@ -1030,10 +1014,6 @@ void CommuEggCtrl::CommuEgg::SetScript(s32 scriptIndex) {
     mUnk_302 = 0;
 }
 
-static inline u32 GetCommuEggBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void CommuEggCtrl::CommuEgg::ExecScript() {
     EffectHandle effect;
     if (mUnk_2b0 == 0) {
@@ -1106,7 +1086,7 @@ UnkStruct_02105784::UnkStruct_02105784() {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/tamago.dat");
-    mFile = AllocBlock(GetCommuEggBufferSize(&file, 1));
+    mFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
@@ -1283,10 +1263,6 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
     }
 }
 
-static inline u32 GetCommuInputBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void CommuScrollBarCtrl::UpdateParts(s32 a, s32 b) {
     switch (a) {
         case 0:
@@ -1319,7 +1295,7 @@ void CommuScrollBarCtrl::InitArrows() {
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/icon_rnet_obj.dat");
     if (mFile == 0) {
-        mFile = AllocBlock(GetCommuInputBufferSize(&file, 1));
+        mFile = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
@@ -1441,14 +1417,14 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 maxLength) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/charmake_cursor.dat");
-    mCursorFile = AllocBlock(GetCommuInputBufferSize(&file, 1));
+    mCursorFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mCursorFile, 0);
     DC_FlushRange(mCursorFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mCursorFile, GetFileDataSize(&file));
     desc = FindDataFileEntry(&data, gCommuStandObjDescName);
     mKeyCursor = new CommuSetString::CommuCursor((ObjDescEntry *) desc);
     OpenCompressibleFile(&file, "mainmenu/password_cursor.dat");
-    mPasswordCursorFile = AllocBlock(GetCommuInputBufferSize(&file, 1));
+    mPasswordCursorFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mPasswordCursorFile, 0);
     DC_FlushRange(mPasswordCursorFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mPasswordCursorFile, GetFileDataSize(&file));
@@ -1720,14 +1696,6 @@ ModeCommuInit::ModeCommuInit() {
     FindOrLoadEffectFile(effects->mFileCache.mCache, "ef/koori_pika_m.dat");
 }
 
-static inline void SetCommuCameraLookAt(Vec3 *dest, Vec3 *source) {
-    Vec3 copy;
-    copy.x = source->x;
-    copy.y = source->y;
-    copy.z = source->z;
-    CopyVec(dest, &copy);
-}
-
 static inline u32 GetCommuBeaconWorkSize(s32 count) {
     return GetBeaconDownloadWorkSize() * count;
 }
@@ -1808,7 +1776,7 @@ ModeCommu::ModeCommu()
     SetCameraPosition(&mBillboardCamera, &cameraPos);
     Vec3 lookAt;
     SetVec(&lookAt, 0, 0, 0);
-    SetCommuCameraLookAt(&mBillboardCamera.mLookAt, &lookAt);
+    CopyPosition(&mBillboardCamera.mLookAt, &lookAt);
     Vec4 effectBounds = {0x10f81, 0, 0, 0x20000};
     mEffectCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mEffectCamera.mAspectOrTop = effectBounds.x;
@@ -1823,7 +1791,7 @@ ModeCommu::ModeCommu()
     effectCameraPos.y += 0x40000;
     effectCameraPos.z += 0x40000;
     SetCameraPosition(&mEffectCamera, &effectCameraPos);
-    SetCommuCameraLookAt(&mEffectCamera.mLookAt, &effectLookAt);
+    CopyPosition(&mEffectCamera.mLookAt, &effectLookAt);
     for (i = 0; i < 3; i++) {
         mMenuButtons[i] = 0;
     }
@@ -1913,10 +1881,6 @@ ModeCommu::ModeCommu()
     FadeInMainScreen(this, 0x3c);
     FadeInSubScreen(this, 0x3c);
     gModeCommu = this;
-}
-
-static inline u32 GetCommuMainBgBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 ModeCommu::~ModeCommu() {
@@ -2168,7 +2132,7 @@ void ModeCommu::LoadMainBg2(u32 guideTextId) {
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_rnet2.dat");
     if (mMainBg2File == 0) {
-        mMainBg2File = AllocBlock(GetCommuMainBgBufferSize(&file, 1));
+        mMainBg2File = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mMainBg2File, 0);
     DC_FlushRange(mMainBg2File, GetFileDataSize(&file));
@@ -2271,10 +2235,6 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
     }
 }
 
-static inline u32 GetCommuFileBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void ModeCommu::LoadSubBg2And3() {
     DataFile data;
     CompressibleFile file;
@@ -2283,7 +2243,7 @@ void ModeCommu::LoadSubBg2And3() {
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_rnet4.dat");
     if (mSubBg2File == 0) {
-        mSubBg2File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+        mSubBg2File = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mSubBg2File, 0);
     DC_FlushRange(mSubBg2File, GetFileDataSize(&file));
@@ -2295,7 +2255,7 @@ void ModeCommu::LoadSubBg2And3() {
     SetupBg(&mSubBg2, desc, 6, 0, 0);
     OpenCompressibleFile(&file, "mainmenu/menu_rnet_up.dat");
     if (mSubBg3File == 0) {
-        mSubBg3File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+        mSubBg3File = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mSubBg3File, 0);
     DC_FlushRange(mSubBg3File, GetFileDataSize(&file));
@@ -2325,7 +2285,7 @@ void ModeCommu::LoadSubBgPalettes() {
         mSubBg1Palettes = AllocBlock(0xc0);
     }
     OpenCompressibleFile(&file, gMenuRnet5Up1DatName);
-    buffer = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    buffer = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, buffer, 0);
     DC_FlushRange(buffer, GetFileDataSize(&file));
     LoadDataFileData(&data, buffer, GetFileDataSize(&file));
@@ -2334,7 +2294,7 @@ void ModeCommu::LoadSubBgPalettes() {
     MIi_CpuCopy16(palette->mData, mSubBg0Palettes, palette->mSize);
     FreeBlock(buffer);
     OpenCompressibleFile(&file, gMenuRnet5Up2DatName);
-    buffer = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    buffer = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, buffer, 0);
     DC_FlushRange(buffer, GetFileDataSize(&file));
     LoadDataFileData(&data, buffer, GetFileDataSize(&file));
@@ -2365,19 +2325,19 @@ void ModeCommu::InitIcons() {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/icon_rnet_base1.dat");
-    mRnetBase1File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    mRnetBase1File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mRnetBase1File, 0);
     DC_FlushRange(mRnetBase1File, GetFileDataSize(&file));
     LoadDataFileData(&data, mRnetBase1File, GetFileDataSize(&file));
     mRnetBase1Desc = GetDataFileEntry(&data, 0);
     OpenCompressibleFile(&file, "mainmenu/icon_rnet_base2.dat");
-    mRnetBase2File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    mRnetBase2File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mRnetBase2File, 0);
     DC_FlushRange(mRnetBase2File, GetFileDataSize(&file));
     LoadDataFileData(&data, mRnetBase2File, GetFileDataSize(&file));
     mRnetBase2Desc = GetDataFileEntry(&data, 0);
     OpenCompressibleFile(&file, "mainmenu/icon_rnet_base3.dat");
-    mRnetBase3File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    mRnetBase3File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mRnetBase3File, 0);
     DC_FlushRange(mRnetBase3File, 4);
     LoadDataFileData(&data, mRnetBase3File, GetFileDataSize(&file));
@@ -2399,7 +2359,7 @@ void ModeCommu::InitIcons() {
         SetObjParked(mNewMarks[i], 1);
     }
     OpenCompressibleFile(&file, "mainmenu/wireless_on.dat");
-    mWirelessOnFile = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    mWirelessOnFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mWirelessOnFile, 0);
     DC_FlushRange(mWirelessOnFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mWirelessOnFile, GetFileDataSize(&file));
@@ -2410,7 +2370,7 @@ void ModeCommu::InitIcons() {
     SetObjPriority(mWirelessOnIcon, 2);
     SetObjParked(mWirelessOnIcon, 1);
     OpenCompressibleFile(&file, "mainmenu/wireless_strength.dat");
-    mWirelessStrengthFile = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    mWirelessStrengthFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mWirelessStrengthFile, 0);
     DC_FlushRange(mWirelessStrengthFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mWirelessStrengthFile, GetFileDataSize(&file));
@@ -2529,7 +2489,7 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet_base4.dat");
-        mRnetBase4File = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        mRnetBase4File = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRnetBase4File, 0);
         DC_FlushRange(mRnetBase4File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnetBase4File, GetFileDataSize(&file));
@@ -2561,7 +2521,7 @@ void ModeCommu::InitStartButton() {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet6.dat");
-        mRnet6File = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        mRnet6File = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRnet6File, 0);
         DC_FlushRange(mRnet6File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet6File, GetFileDataSize(&file));
@@ -2598,7 +2558,7 @@ void ModeCommu::InitDayCountObj() {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet5.dat");
-        mRnet5File = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        mRnet5File = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRnet5File, 0);
         DC_FlushRange(mRnet5File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet5File, GetFileDataSize(&file));
@@ -2627,7 +2587,7 @@ void ModeCommu::InitRnet9UpObj() {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet9_up.dat");
-        mRnet9UpFile = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        mRnet9UpFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRnet9UpFile, 0);
         DC_FlushRange(mRnet9UpFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet9UpFile, GetFileDataSize(&file));
@@ -4195,7 +4155,7 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
     return 0;
 }
 
-static inline void SetDeliverySaveWindow0Planes(s32 planes, BOOL useEffect) {
+static inline void SetWindow0Planes(s32 planes, BOOL useEffect) {
     u32 value = (reg_G2_WININ & ~0x3f) | planes;
     if (useEffect) {
         value |= 0x20;
@@ -4214,7 +4174,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
-            SetDeliverySaveWindow0Planes(0x1f, TRUE);
+            SetWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
@@ -5134,14 +5094,6 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
     return 0;
 }
 
-static inline void SetPeerSendWindow0Planes(s32 planes, BOOL useEffect) {
-    u32 value = (reg_G2_WININ & ~0x3f) | planes;
-    if (useEffect) {
-        value |= 0x20;
-    }
-    reg_G2_WININ = value;
-}
-
 FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
     vu16 zero;
     s32 i;
@@ -5165,7 +5117,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             InitDayCountObj();
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
-            SetPeerSendWindow0Planes(0x1f, TRUE);
+            SetWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
@@ -5480,14 +5432,6 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
     return 0;
 }
 
-static inline void SetPasswordAcceptWindow0Planes(s32 planes, BOOL useEffect) {
-    u32 value = (reg_G2_WININ & ~0x3f) | planes;
-    if (useEffect) {
-        value |= 0x20;
-    }
-    reg_G2_WININ = value;
-}
-
 FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
     if (mPasswordKeys != 0) {
         mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
@@ -5498,7 +5442,7 @@ FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
-            SetPasswordAcceptWindow0Planes(0x1f, TRUE);
+            SetWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);

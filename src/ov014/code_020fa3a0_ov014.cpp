@@ -74,14 +74,6 @@ static const char *gDictionarySubBgNames[66] = {"mainmenu/ziten_hyousi_BG.dat", 
 
 #pragma thumb on
 
-static inline u32 GetBgOrParamBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
-static inline u32 GetIconBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 static inline FontHolder *LoadDictionaryFont() {
     FontHolder *font;
     font = LoadFont(0);
@@ -267,7 +259,7 @@ void ModeDictionary::LoadParams() {
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/dictionary_csv.dat");
         if (mParamFile == NULL) {
-            mParamFile = AllocBlock(GetBgOrParamBufferSize(&file, 1));
+            mParamFile = AllocBlock(GetFileBufferSize(&file, 1));
         }
         ReadFileData(&file, mParamFile, 0);
         DC_FlushRange(mParamFile, GetFileDataSize(&file));
@@ -286,7 +278,7 @@ void ModeDictionary::LoadSubBgs() {
     ClearDataFile(&pack);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/ziten_TX.dat");
-    mZitenTXFile = AllocBlock(GetBgOrParamBufferSize(&file, 1));
+    mZitenTXFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mZitenTXFile, 0);
     DC_FlushRange(mZitenTXFile, GetFileDataSize(&file));
     LoadDataFileData(&pack, mZitenTXFile, GetFileDataSize(&file));
@@ -311,7 +303,7 @@ void ModeDictionary::LoadMainBgs() {
     InitFile(&file);
     if (mRangerDict1File == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict1.dat");
-        mRangerDict1File = AllocBlock(GetBgOrParamBufferSize(&file, 1));
+        mRangerDict1File = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRangerDict1File, 0);
         DC_FlushRange(mRangerDict1File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict1File, GetFileDataSize(&file));
@@ -325,7 +317,7 @@ void ModeDictionary::LoadMainBgs() {
     }
     if (mRangerDict2File == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict2.dat");
-        mRangerDict2File = AllocBlock(GetBgOrParamBufferSize(&file, 1));
+        mRangerDict2File = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRangerDict2File, 0);
         DC_FlushRange(mRangerDict2File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict2File, GetFileDataSize(&file));
@@ -333,7 +325,7 @@ void ModeDictionary::LoadMainBgs() {
     }
     if (mRangerDict3File == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict3.dat");
-        mRangerDict3File = AllocBlock(GetBgOrParamBufferSize(&file, 1));
+        mRangerDict3File = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRangerDict3File, 0);
         DC_FlushRange(mRangerDict3File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict3File, GetFileDataSize(&file));
@@ -405,7 +397,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mRowButtonFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict1.dat");
-        mRowButtonFile = AllocBlock(GetIconBufferSize(&file, 1));
+        mRowButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRowButtonFile, 0);
         DC_FlushRange(mRowButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRowButtonFile, GetFileDataSize(&file));
@@ -434,7 +426,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mUnreadMarkFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict4.dat");
-        mUnreadMarkFile = AllocBlock(GetIconBufferSize(&file, 1));
+        mUnreadMarkFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mUnreadMarkFile, 0);
         DC_FlushRange(mUnreadMarkFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mUnreadMarkFile, GetFileDataSize(&file));
@@ -456,7 +448,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mBackButtonFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict2.dat");
-        mBackButtonFile = AllocBlock(GetIconBufferSize(&file, 1));
+        mBackButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mBackButtonFile, 0);
         DC_FlushRange(mBackButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mBackButtonFile, GetFileDataSize(&file));
@@ -486,7 +478,7 @@ void ModeDictionary::LoadZitenObjs() {
     InitFile(&file);
     if (mZitenFrameFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/ziten_ICN_frame.dat");
-        mZitenFrameFile = AllocBlock(GetIconBufferSize(&file, 1));
+        mZitenFrameFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mZitenFrameFile, 0);
         DC_FlushRange(mZitenFrameFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mZitenFrameFile, GetFileDataSize(&file));
@@ -502,7 +494,7 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenICNFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/ziten_ICN.dat");
-        mZitenICNFile = AllocBlock(GetIconBufferSize(&file, 1));
+        mZitenICNFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mZitenICNFile, 0);
         DC_FlushRange(mZitenICNFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mZitenICNFile, GetFileDataSize(&file));

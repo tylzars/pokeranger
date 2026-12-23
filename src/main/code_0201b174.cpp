@@ -16,10 +16,6 @@
 
 #pragma thumb on
 
-static inline u32 GetDeliveryFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 s32 LoadMissionFile(MissionData *missionData) {
     CompressibleFile file;
     CompressibleFile deliveryFile;
@@ -71,7 +67,7 @@ s32 LoadMissionFile(MissionData *missionData) {
     } else {
         InitFile(&deliveryFile);
         if (OpenCompressibleFile(&deliveryFile, missionData->mFilePath)) {
-            missionData->mMissionFile = (u8 *) AllocBlock(GetDeliveryFileBytes(&deliveryFile, 1));
+            missionData->mMissionFile = (u8 *) AllocBlock(GetFileTotalSize(&deliveryFile, 1));
             if (ReadFileData(&deliveryFile, missionData->mMissionFile, 0)) {
                 DC_FlushRange(missionData->mMissionFile, GetFileDataSize(&deliveryFile));
                 loaded = 1;

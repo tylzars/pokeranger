@@ -13,10 +13,6 @@ YakumonoCsv *gYakumonoCsv;
 
 #pragma thumb on
 
-static inline u32 GetYakumonoFileSize(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 // yakumono: the objects placed on a map; their tables come from one csv file
 YakumonoCsv::YakumonoCsv() {
     CompressibleFile file;
@@ -27,7 +23,7 @@ YakumonoCsv::YakumonoCsv() {
     mKindMax = 0xa1;
     gYakumonoCsv = this;
     InitAndOpenFile(&file, "yakumono/yakumono_csv");
-    mFile = AllocBlock(GetYakumonoFileSize(&file, 1));
+    mFile = AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     size = GetFileDataSize(&file);

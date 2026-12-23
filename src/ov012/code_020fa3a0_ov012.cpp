@@ -400,10 +400,6 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
 
 #pragma thumb on
 
-static inline u32 GetSaveBlackBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void ModeCheckSystem::LoadSaveBlackBg() {
     DataFile pack;
     CompressibleFile file;
@@ -411,7 +407,7 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_saveblack.dat");
     if (mSaveBlackFile == NULL) {
-        mSaveBlackFile = AllocBlock(GetSaveBlackBufferSize(&file, 1));
+        mSaveBlackFile = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mSaveBlackFile, 0);
     DC_FlushRange(mSaveBlackFile, GetFileDataSize(&file));

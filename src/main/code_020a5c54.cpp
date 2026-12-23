@@ -94,15 +94,11 @@ void SetStreamVolume(StreamSound *stream, s32 volume) {
     MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
 }
 
-static inline u32 GetWazaSoundFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 WazaSound::WazaSound() {
     CompressibleFile file;
     InitFile(&file);
     OpenCompressibleFile(&file, "snd_waza.sad");
-    mBankNos = (u8 *) AllocBlock(GetWazaSoundFileBytes(&file, 1));
+    mBankNos = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mBankNos, 0);
     mVolume = 0x7f;
     mUseFullVolume = FALSE;

@@ -4115,10 +4115,6 @@ s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
 
 inline MapBase::~MapBase() {}
 
-static inline u32 GetMapCsvBufferSize(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 int RecordFreshCaptures(MapSnatch *mapSnatch) {
     s32 leveledUp = 0;
     Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
@@ -4296,7 +4292,7 @@ void MapMgr::LoadMapCsv() {
     CompressibleFile compressibleFile;
     DataFile dataFile;
     InitAndOpenFile(&compressibleFile, "map/map_csv");
-    mMapCsv = AllocBlock(GetMapCsvBufferSize(&compressibleFile, 1));
+    mMapCsv = AllocBlock(GetFileTotalSize(&compressibleFile, 1));
     ReadFileData(&compressibleFile, mMapCsv, 0);
     DC_FlushRange(mMapCsv, GetFileDataSize(&compressibleFile));
     {

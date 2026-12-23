@@ -32,6 +32,7 @@
 #include "main/code_020a604c.h"
 #include "main/code_02047210.h"
 #include "main/code_0203f27c.h"
+#include "main/code_020b2bfc.h"
 
 #pragma thumb off
 
@@ -116,14 +117,6 @@ static inline int IsStartSelfSpawning(Yakumono *yakumono) {
         }
     }
     return result;
-}
-
-static inline s32 NextRandomBelow(RandomState *random, u32 limit) {
-    u32 high;
-    random->mValue *= RANDOM_MULTIPLIER;
-    high = random->mValue;
-    random->mValue *= RANDOM_MULTIPLIER;
-    return ((u64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
 }
 
 // Points behind the depth set with the segment chain are not shown

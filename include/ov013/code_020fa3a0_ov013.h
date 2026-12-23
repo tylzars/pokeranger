@@ -220,10 +220,6 @@ struct TitleBodyIds {
 
 #include "sound_archive_load.h"
 
-static inline u32 GetCommuObjBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 struct SubBgFileNames {
     /* 00 */ const char *mSubBg0Name;
     /* 04 */ const char *mSubBg1Name;

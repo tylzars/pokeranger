@@ -13,3 +13,11 @@ BOOL ReadFileData(CompressibleFile *file, void *buffer, s32 maxSize, ...);
 u32 GetFileDataSize(CompressibleFile *file);
 
 extern u32 gCompressionHeader;
+
+static inline u32 GetFileBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
+}
+
+static inline u32 GetFileTotalSize(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
+}

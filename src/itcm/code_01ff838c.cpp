@@ -6,6 +6,7 @@
 #include "main/code_02007048.h"
 #include "main/code_0209b2f0.h"
 #include "main/code_020295fc.h"
+#include "main/geometry_commands.h"
 
 #pragma thumb off
 
@@ -13,18 +14,6 @@ enum TexParamBit {
     TEX_PARAM_BIT_CLEAR,
     TEX_PARAM_BIT_SET,
 };
-
-static inline void WriteBillboardTranslation(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
-
-static inline void WriteBillboardScale(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_SCALE = x;
-    reg_G3_MTX_SCALE = y;
-    reg_G3_MTX_SCALE = z;
-}
 
 static inline s32 GetBillboardStreamBit(const Billboard *billboard) {
     return billboard->mDrawFlags & 0x10;
@@ -141,11 +130,11 @@ void Billboard::Draw() {
         s32 shiftX = MUL_FIXED12_ROUNDED(partX, mScale.x);
         s32 shiftY = MUL_FIXED12_ROUNDED(partY, mScale.y);
         if (mAngle == 0) {
-            WriteBillboardTranslation(position.x + shiftX, position.y - shiftY, position.z);
+            WriteTranslation(position.x + shiftX, position.y - shiftY, position.z);
         } else {
-            WriteBillboardTranslation(mBillboardPos.x + mPivotX, mBillboardPos.y - mPivotY, mBillboardPos.z);
+            WriteTranslation(mBillboardPos.x + mPivotX, mBillboardPos.y - mPivotY, mBillboardPos.z);
             G3_RotZ(sinAngle, cosAngle);
-            WriteBillboardTranslation(shiftX - mPivotX, mPivotY - shiftY, 0);
+            WriteTranslation(shiftX - mPivotX, mPivotY - shiftY, 0);
         }
         s32 topT = (texEndT << 8) >> 16;
         s32 nearS = ((texEndS - 0x1000) << 8) >> 16;
@@ -153,8 +142,8 @@ void Billboard::Draw() {
         s32 bottomY = (s16) (quadHeight - 8);
         s32 farS = ((texFarS - 0x1000) << 8) >> 16;
         reg_G3_MTX_MODE = 1;
-        WriteBillboardTranslation(-16, 16, 0);
-        WriteBillboardScale(mScale.x, mScale.y, mScale.z);
+        WriteTranslation(-16, 16, 0);
+        WriteScale(mScale.x, mScale.y, mScale.z);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = PACK_HALFWORDS(nearS, topT);
         reg_G3_VTX_10 = 0;

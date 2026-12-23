@@ -69,28 +69,13 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
     return -1;
 }
 
-static inline Map *FindPokemonSpawnMap(Vec3 *point) {
-    MapMgr *mapMgr;
-    s32 i;
-
-    mapMgr = gMapMgr;
-    for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL) {
-            if (mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
-                return mapMgr->mMaps[i];
-            }
-        }
-    }
-    return NULL;
-}
-
 s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
     PokemonSpawnParams init;
     u16 tag;
     Character *pokemon;
 
-    map = FindPokemonSpawnMap(point);
+    map = FindMapAtPosition(point);
     if (map != NULL) {
         tag = 0;
         if (characterId >= 0x4000) {
@@ -120,21 +105,6 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     return -1;
 }
 
-static inline Map *FindYakumonoSpawnMap(Vec3 *point) {
-    MapMgr *mapMgr;
-    s32 i;
-
-    mapMgr = gMapMgr;
-    for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL) {
-            if (mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
-                return mapMgr->mMaps[i];
-            }
-        }
-    }
-    return NULL;
-}
-
 s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
     MapObjectSpawnParams init;
@@ -142,7 +112,7 @@ s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Character *unused;
     Character *yakumono;
 
-    map = FindYakumonoSpawnMap(point);
+    map = FindMapAtPosition(point);
     if (map != NULL) {
         tag = 0;
         if (characterId >= 0x4000) {
@@ -176,28 +146,13 @@ BOOL Map::ContainsPoint(const Vec3 *point) {
     return FALSE;
 }
 
-static inline Map *FindItemSpawnMap(Vec3 *point) {
-    MapMgr *mapMgr;
-    s32 i;
-
-    mapMgr = gMapMgr;
-    for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL) {
-            if (mapMgr->mMaps[i]->ContainsPoint(point) != 0) {
-                return mapMgr->mMaps[i];
-            }
-        }
-    }
-    return NULL;
-}
-
 s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
     Map *map;
     MapObjectSpawnParams init;
     u16 tag;
     Character *item;
 
-    map = FindItemSpawnMap(point);
+    map = FindMapAtPosition(point);
     if (map != NULL) {
         tag = 0;
         if (characterId >= 0x4000) {

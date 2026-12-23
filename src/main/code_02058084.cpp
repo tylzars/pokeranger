@@ -34,15 +34,9 @@ s32 GetProbeTerrainBitsAt(MapColl &probe, Vec3 *pos, s32 mask) {
     return mask & GetProbeTerrainAt(probe, pos);
 }
 
-static inline MapCellAttr GetProbeCellPos(Map *map, Vec3 *pos) {
-    MapCellAttr cell;
-    ComputeMapCellPos(&cell, map, pos);
-    return cell;
-}
-
 BOOL IsProbeCellOverridden(MapColl &probe, Vec3 *pos) {
     if (probe.mMap != NULL) {
-        MapCellAttr cell = GetProbeCellPos(probe.mMap, pos);
+        MapCellAttr cell = GetMapCellPos(probe.mMap, pos);
         MapCollHeader *header;
         header = probe.mMap->mCollHeader;
         if (header != NULL) {

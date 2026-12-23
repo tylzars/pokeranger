@@ -56,13 +56,6 @@
 
 static const s32 gDirectionAngles[8] = {0, -3217, -6434, -9651, 12868, 9651, 6434, 3217};
 
-static inline Vec3 GetPlayerSpawnPosition(Map *map, s32 x, s32 z) {
-    Vec3 position = map->mOrigin;
-    position.x += x << 9;
-    position.z += z << 9;
-    return position;
-}
-
 static inline Vec3 GetSpawnPosition(Map *map, s32 x, s32 z) {
     Vec3 position = map->mOrigin;
     position.x += x << 9;
@@ -622,14 +615,14 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if (slot->mPlayerSpawn != NULL) {
                 params.mIds.mPlayerIdOrDataIndex = slot->mPlayerSpawn->mPlayerId;
                 playerSpawn = slot->mPlayerSpawn;
-                Vec3 position = GetPlayerSpawnPosition(map, playerSpawn->mX, playerSpawn->mZ);
+                Vec3 position = GetSpawnPosition(map, playerSpawn->mX, playerSpawn->mZ);
                 params.mPosition.mVec.x = position.x;
                 params.mPosition.mVec.y = position.y;
                 params.mPosition.mVec.z = position.z;
             } else if (slot->mCharacterSpawn != NULL) {
                 params.mIds.mPlayerIdOrDataIndex = slot->mCharacterSpawn->mPlayerId;
                 characterSpawn = slot->mCharacterSpawn;
-                Vec3 position = GetPlayerSpawnPosition(map, characterSpawn->mX, characterSpawn->mZ);
+                Vec3 position = GetSpawnPosition(map, characterSpawn->mX, characterSpawn->mZ);
                 params.mPosition.mVec.x = position.x;
                 params.mPosition.mVec.y = position.y;
                 params.mPosition.mVec.z = position.z;

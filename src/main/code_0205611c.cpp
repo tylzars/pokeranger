@@ -59,10 +59,6 @@ s32 GetTerrainStepFgm(Map **map, u32 mask) {
     return GetMapTerrainStepFgm(*map, mask);
 }
 
-static inline u32 GetGeneListFileSize(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 GeneList::GeneList() {
     CompressibleFile file;
     DataFile dataFile;
@@ -73,7 +69,7 @@ GeneList::GeneList() {
     mFileData = 0;
     gGeneList = this;
     InitAndOpenFile(&file, "map/gene_csv");
-    mFileData = (u8 *) AllocBlock(GetGeneListFileSize(&file, 1));
+    mFileData = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mFileData, 0);
     DC_FlushRange(mFileData, GetFileDataSize(&file));
     size = GetFileDataSize(&file);

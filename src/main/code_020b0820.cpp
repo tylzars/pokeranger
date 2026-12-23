@@ -11,10 +11,6 @@
 
 #pragma thumb on
 
-static inline u32 GetItemTableFileSize(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 ItemTable::ItemTable() {
     DataFile dataFile;
     CompressibleFile file;
@@ -24,7 +20,7 @@ ItemTable::ItemTable() {
     mParams = 0;
     gItemTable = this;
     InitAndOpenFile(&file, "item/item_csv.dat");
-    mFile = AllocBlock(GetItemTableFileSize(&file, 1));
+    mFile = AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     size = GetFileDataSize(&file);

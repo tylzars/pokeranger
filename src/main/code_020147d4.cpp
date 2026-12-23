@@ -43,10 +43,6 @@ PlayerData *gPlayerData;
 
 #pragma thumb on
 
-static inline u32 GetGameDataFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 PlayerData *LoadPlayerData(PlayerData *data) {
     CompressibleFile playerFile;
     DataFile playerArchive;
@@ -54,7 +50,7 @@ PlayerData *LoadPlayerData(PlayerData *data) {
     DataFile myCharArchive;
     gPlayerData = data;
     InitAndOpenFile(&playerFile, "player/player_csv");
-    data->mPlayerFile = AllocBlock(GetGameDataFileBytes(&playerFile, 1));
+    data->mPlayerFile = AllocBlock(GetFileTotalSize(&playerFile, 1));
     ReadFileData(&playerFile, data->mPlayerFile, 0);
     DC_FlushRange(data->mPlayerFile, GetFileDataSize(&playerFile));
     {
@@ -68,7 +64,7 @@ PlayerData *LoadPlayerData(PlayerData *data) {
         FS_CloseFile(&playerFile);
     }
     InitAndOpenFile(&myCharFile, "player/mychar_csv");
-    data->mMyCharFile = AllocBlock(GetGameDataFileBytes(&myCharFile, 1));
+    data->mMyCharFile = AllocBlock(GetFileTotalSize(&myCharFile, 1));
     ReadFileData(&myCharFile, data->mMyCharFile, 0);
     DC_FlushRange(data->mMyCharFile, GetFileDataSize(&myCharFile));
     {

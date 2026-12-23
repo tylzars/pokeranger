@@ -14,22 +14,9 @@
 #include "main/code_0204307c.h"
 #include "main/code_02044934.h"
 #include "main/code_020448bc.h"
+#include "main/sin_cos.h"
 
 #pragma thumb on
-
-static inline void SightAddHeadingStep(Vec3 *move, int length, int angle) {
-    s32 trig;
-    s32 index;
-
-    trig = LookupSin(angle);
-    move->x = move->x + (-(length * trig) >> 12);
-    if (angle < 0) {
-        angle = -angle;
-    }
-    index = (((angle << 16) / 0x6488) & 0xffff) >> 4;
-    trig = gSinCosTable[(index << 1) + 1];
-    move->z = move->z + (-(length * trig) >> 12);
-}
 
 // Sight action 62: aims at another object in sight and enters the state for it.
 BOOL Pokemon::TryReactToOtherInSight() {
@@ -294,7 +281,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     point.x = source->x;
                     point.y = source->y;
                     point.z = source->z;
-                    SightAddHeadingStep(&point, reach, angle);
+                    MoveAlongHeading(&point, reach, angle);
                     mTarget.x = point.x;
                     mTarget.y = point.y;
                     mTarget.z = point.z;

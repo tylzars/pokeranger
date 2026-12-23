@@ -4,6 +4,7 @@
 #include "main/code_020b2bb8.h"
 #include "main/code_020b2bd4.h"
 #include "registers.h"
+#include "main/geometry_commands.h"
 
 #pragma thumb off
 
@@ -22,12 +23,6 @@ static inline void WriteBeamVertex(s16 x, s16 y, s16 z) {
 
 static inline void WriteBeamVertexXZ(s16 x, s16 z) {
     reg_G3_VTX_XZ = PACK_HALFWORDS_S16(x, z);
-}
-
-static inline void WriteBeamTranslate(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
 }
 
 static inline s32 MultiplyBeamFixed(s32 value, s32 factor) {
@@ -164,7 +159,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
     texT = (texHeight << 12) + 0x800;
     WriteBeamMatrixPush();
     WriteBeamBeginVertices(1);
-    WriteBeamTranslate(posX, params->mStart.y, posZ);
+    WriteTranslation(posX, params->mStart.y, posZ);
     WriteBeamTexCoord(texS, -0x800);
     s32 edgeX = sideX;
     s32 edgeZ = sideZ;
@@ -189,7 +184,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
         stepZ = MultiplyBeamFixed(GetBeamSin(params->mHeading), stepLength);
         WriteBeamMatrixPush();
         WriteBeamBeginVertices(1);
-        WriteBeamTranslate(posX, params->mStart.y, segmentZ);
+        WriteTranslation(posX, params->mStart.y, segmentZ);
         WriteBeamTexCoord(texS, -0x800);
         WriteBeamVertex(sideX + jitterX, 0, sideZ + jitterZ);
         WriteBeamTexCoord(texS, texT);
@@ -214,7 +209,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
         stepZ = MultiplyBeamFixed(GetBeamSin(angle), rest);
         WriteBeamMatrixPush();
         WriteBeamBeginVertices(1);
-        WriteBeamTranslate(posX, params->mStart.y, segmentZ);
+        WriteTranslation(posX, params->mStart.y, segmentZ);
         WriteBeamTexCoord(texS, -0x800);
         WriteBeamVertex(sideX + jitterX, 0, sideZ + jitterZ);
         WriteBeamTexCoord(texS, texT);

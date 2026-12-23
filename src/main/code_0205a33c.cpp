@@ -4,19 +4,10 @@
 #include "main/code_02007818.h"
 #include "main/code_02007bc4.h"
 #include "main/code_02003e88.h"
+#include "main/code_02059db8.h"
 
 #pragma thumb on
 
-static inline BOOL IsObjectPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
-    if (map != NULL) {
-        Vec3 point = map->mOrigin;
-        point.x += offsetX << 9;
-        point.y = 0;
-        point.z += offsetZ << 9;
-        return IsXyzNearScreen(map, point.x, point.y, point.z);
-    }
-    return FALSE;
-}
 static inline BOOL IsObjectNearPlayer(Map *map, MapObjectSpawn *spawn) {
     if (map != NULL) {
         Vec3 point = map->mOrigin;
@@ -64,7 +55,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
             slot->mRespawnTimer--;
             return;
         }
-        value = IsObjectPointNearScreen(map, spawn->mX, spawn->mZ);
+        value = IsMapPointNearScreen(map, spawn->mX, spawn->mZ);
         if (value != 0 && force == 0) {
             return;
         }

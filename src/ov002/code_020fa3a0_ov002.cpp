@@ -1683,16 +1683,6 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarge
     return startsDrag | (isHandled != 0 ? 2 : 0);
 }
 
-static inline BOOL IsHeldTouchableInDarkTint(Character *character) {
-    if (character != 0) {
-        s32 kind = character->GetCharacterKind();
-        if (kind == 5 || kind == 3 || (kind == 2 && character->GetMemberIndex() == 255)) {
-            return FALSE;
-        }
-    }
-    return TRUE;
-}
-
 static inline BOOL IsHeldTouchablePokemon(Character *character) {
     if (character != 0) {
         if (character->GetCharacterKind() != 4) {
@@ -1704,44 +1694,6 @@ static inline BOOL IsHeldTouchablePokemon(Character *character) {
         if (((Pokemon *) character)->mClaimed != 0) {
             return FALSE;
         }
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static inline BOOL IsHeldSoloWazaKind(s32 wazaKind) {
-    if (wazaKind == 23) {
-        return TRUE;
-    }
-    if (wazaKind == 24) {
-        return FALSE;
-    }
-    if (wazaKind == 29) {
-        return TRUE;
-    }
-    if (wazaKind == 30) {
-        return TRUE;
-    }
-    if (wazaKind == 48) {
-        return TRUE;
-    }
-    if (wazaKind == 49) {
-        return TRUE;
-    }
-    if (wazaKind == 7) {
-        return TRUE;
-    }
-    if (wazaKind > 16 && wazaKind < 21) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static inline BOOL IsHeldYakumonoWazaKind(s32 wazaKind) {
-    if (wazaKind == 7) {
-        return FALSE;
-    }
-    if (wazaKind > 1 && wazaKind < 15) {
         return TRUE;
     }
     return FALSE;
@@ -1785,7 +1737,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
             touchedCharacter = 0;
         }
         if (isDarkTint != 0) {
-            if (IsHeldTouchableInDarkTint(touchedCharacter) == 0) {
+            if (IsTouchableInDarkTint(touchedCharacter) == 0) {
                 touchedCharacter = 0;
             }
         }
@@ -1807,13 +1759,13 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
                     nextActionObject = 0;
                 } else if (IsAllowedCharacter(heldCharacter) != 0 || GetVariable(gMissionState, 0x10007b) != 0) {
                     if (touchedCharacter == 0) {
-                        if (IsHeldSoloWazaKind(heldCharacter->GetWazaKind()) != 0) {
+                        if (IsSoloWazaKind(heldCharacter->GetWazaKind()) != 0) {
                             nextActionObject = touchedCharacter;
                             nextPointedCharacter = touchedCharacter;
                             isSoloWazaDrag = 1;
                         }
                     } else if (touchedCharacter->GetCharacterKind() == 5) {
-                        if (IsHeldYakumonoWazaKind(heldCharacter->GetWazaKind()) != 0) {
+                        if (IsYakumonoWazaKind(heldCharacter->GetWazaKind()) != 0) {
                             wazaKind = heldCharacter->GetWazaKind();
                             levelOrInputIndex = heldCharacter->GetWazaLevel();
                             if (touchedCharacter->CheckRequirement(wazaKind, levelOrInputIndex, 1) != -1) {
@@ -1871,7 +1823,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
                         ((testedKind = heldCharacter->GetWazaKind()) > 32 && testedKind < 36)) {
                         result = 0;
                     }
-                    if (IsHeldYakumonoWazaKind(wazaKind) == 0) {
+                    if (IsYakumonoWazaKind(wazaKind) == 0) {
                         result = 0;
                     }
                 }

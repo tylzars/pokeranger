@@ -22,14 +22,6 @@ static inline Vec3 GetViewOrigin() {
     return offset;
 }
 
-static inline void CopyPosition(Vec3 *dst, Vec3 *src) {
-    Vec3 copy;
-    copy.x = src->x;
-    copy.y = src->y;
-    copy.z = src->z;
-    CopyVec(dst, &copy);
-}
-
 // Tests the drawn line against the characters and records where it is hit.
 BOOL CollideLineWithCharacters(CaptureLine *line) {
     BOOL hit;

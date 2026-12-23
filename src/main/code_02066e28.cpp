@@ -58,15 +58,6 @@ static const char *gEffectPaletteNames[EFFECT_TEXTURE_COUNT] = {
     gLsThunderPDatName, gLsThunderPinkPDatName, gLsThunderYellowPDatName, gLsPurplePDatName,
 };
 
-static inline void SetPolygonEffectEmitterHandle(EffectHandle *handle, EffectEmitter *emitter) {
-    handle->mEmitter = emitter;
-    if (emitter != NULL) {
-        handle->mUnk_04 = emitter->mSerial;
-    } else {
-        handle->mUnk_04 = 0;
-    }
-}
-
 // Starts an effect that spawns particles round the character at intervals
 void SpawnRepeatingParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Character *character, s32 lifetime) {
     PolygonEffect *effect;
@@ -82,7 +73,7 @@ void SpawnRepeatingParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, 
         effect->mKind = POLYGON_EFFECT_PARTICLE_REPEATER;
         effect->mDepthLayer = 1;
         effect->mLifeTimer = lifetime;
-        SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
+        StoreEffectHandle(&effect->mEffectHandle, NULL);
         SetCharacterHandle(&effect->mCharacter, NULL);
         SetCharacterHandle(&effect->mCharacter, character);
         effect->mRepeatFrames = 0;
@@ -105,7 +96,7 @@ void SpawnParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Character
         effect->mKind = POLYGON_EFFECT_PARTICLES;
         effect->mDepthLayer = 1;
         effect->mLifeTimer = lifetime;
-        SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
+        StoreEffectHandle(&effect->mEffectHandle, NULL);
         SetCharacterHandle(&effect->mCharacter, NULL);
         for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
             effect->mParticleParams.mParticles[index].mOffsetX = RandomSigned(random, 64) << 6;
@@ -174,7 +165,7 @@ void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *p
         effect->mKind = POLYGON_EFFECT_JAGGED_BEAM;
         effect->mDepthLayer = 1;
         effect->mLifeTimer = lifetime;
-        SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
+        StoreEffectHandle(&effect->mEffectHandle, NULL);
         SetCharacterHandle(&effect->mCharacter, NULL);
         SetCharacterHandle(&effect->mCharacter, owner);
         params = &effect->mParams;

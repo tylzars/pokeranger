@@ -924,10 +924,6 @@ s32 MenuFileSelect::UpdateMenu() {
     return 30;
 }
 
-static inline u32 GetFileSelectBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 static inline FontHolder *LoadFileSelectFont() {
     FontHolder *holder;
     holder = LoadFont(0);
@@ -1047,7 +1043,7 @@ void MenuFileSelect::LoadMenuSaveBg() {
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_save.dat");
     if (mSaveBgFile == NULL) {
-        mSaveBgFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
+        mSaveBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mSaveBgFile, 0);
     DC_FlushRange(mSaveBgFile, GetFileDataSize(&file));
@@ -1074,7 +1070,7 @@ void MenuFileSelect::LoadIcons() {
         if (mRankIconCount != 0) {
             if (mRankIconFile == NULL) {
                 OpenCompressibleFile(&file, "menu/icon_rangerrank.dat");
-                mRankIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
+                mRankIconFile = AllocBlock(GetFileBufferSize(&file, 1));
                 ReadFileData(&file, mRankIconFile, 0);
                 DC_FlushRange(mRankIconFile, GetFileDataSize(&file));
                 LoadDataFileData(&data, mRankIconFile, GetFileDataSize(&file));
@@ -1096,7 +1092,7 @@ void MenuFileSelect::LoadIcons() {
     if (mMenuKind <= FILE_MENU_KIND_SAVE_COMMU) {
         if (mWirelessIconFile == NULL) {
             OpenCompressibleFile(&file, "mainmenu/wireless_on.dat");
-            mWirelessIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
+            mWirelessIconFile = AllocBlock(GetFileBufferSize(&file, 1));
             ReadFileData(&file, mWirelessIconFile, 0);
             DC_FlushRange(mWirelessIconFile, GetFileDataSize(&file));
             LoadDataFileData(&data, mWirelessIconFile, GetFileDataSize(&file));
@@ -1118,7 +1114,7 @@ void MenuFileSelect::LoadIcons() {
                 IsDeliveryMissionNew(gGameData, missionId) != 0) {
                 if (mRnetIconFile == NULL) {
                     OpenCompressibleFile(&file, "mainmenu/icon_rnet_obj.dat");
-                    mRnetIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
+                    mRnetIconFile = AllocBlock(GetFileBufferSize(&file, 1));
                     ReadFileData(&file, mRnetIconFile, 0);
                     DC_FlushRange(mRnetIconFile, GetFileDataSize(&file));
                     LoadDataFileData(&data, mRnetIconFile, GetFileDataSize(&file));
@@ -1140,7 +1136,7 @@ void MenuFileSelect::LoadIcons() {
     }
     if (mSaveIconFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_save.dat");
-        mSaveIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
+        mSaveIconFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mSaveIconFile, 0);
         DC_FlushRange(mSaveIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mSaveIconFile, GetFileDataSize(&file));
@@ -1154,7 +1150,7 @@ void MenuFileSelect::LoadIcons() {
     }
     if (mSaveSelectIconFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_save_select.dat");
-        mSaveSelectIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
+        mSaveSelectIconFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mSaveSelectIconFile, 0);
         DC_FlushRange(mSaveSelectIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mSaveSelectIconFile, GetFileDataSize(&file));

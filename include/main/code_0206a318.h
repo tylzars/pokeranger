@@ -63,3 +63,12 @@ typedef struct EffectHandle {
 EffectEmitter *AllocEffectEmitter(Unk0206a318 *manager);
 void SetEmitterUniformScale(EffectHandle *handle, s32 scale);
 void SetEffectHandle(EffectHandle *handle, EffectEmitter *emitter);
+
+static inline void StoreEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
+    handle->mEmitter = emitter;
+    if (emitter != NULL) {
+        handle->mUnk_04 = emitter->mSerial;
+    } else {
+        handle->mUnk_04 = 0;
+    }
+}

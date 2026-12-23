@@ -76,6 +76,7 @@
 #include "main/code_02020ea8.h"
 #include "main/code_020e3ec4.h"
 #include "main/code_0201dba4.h"
+#include "main/code_0206a318.h"
 
 inline void Anchor::LoadNormalAnchor(s32 type) {
     char path[32];
@@ -1048,15 +1049,6 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
     }
 }
 
-static inline void SetLineEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
-    handle->mEmitter = emitter;
-    if (emitter != NULL) {
-        handle->mUnk_04 = emitter->mSerial;
-    } else {
-        handle->mUnk_04 = 0;
-    }
-}
-
 void ReadLineTouchInput(CaptureLine *line) {
     s16 x;
     s16 y;
@@ -1179,7 +1171,7 @@ void UpdateMizuLine(CaptureLine *line) {
         } else if (line->mTouchDown != FALSE) {
             if (IsEffectAlive(&line->mMizuEffect)) {
                 if (IsEffectFinishing(&line->mMizuEffect)) {
-                    SetLineEffectHandle(&line->mMizuEffect, NULL);
+                    StoreEffectHandle(&line->mMizuEffect, NULL);
                 } else if (line->mHeadIndex >= 0) {
                     SetEffectPos(&line->mMizuEffect, &effectPos);
                     size = GetEffectScaleX(&line->mMizuEffect) + 0x5b;
@@ -1189,7 +1181,7 @@ void UpdateMizuLine(CaptureLine *line) {
                     SetEffectUniformScale(&line->mMizuEffect, size);
                 } else {
                     RequestEffectFinish(&line->mMizuEffect);
-                    SetLineEffectHandle(&line->mMizuEffect, NULL);
+                    StoreEffectHandle(&line->mMizuEffect, NULL);
                 }
             }
         } else {
@@ -1208,11 +1200,11 @@ void SpawnMizuBurst(CaptureLine *line, Vec3 *pos, Vec3 *velocity) {
     EffectHandle burst;
     if (IsEffectAlive(&line->mMizuEffect)) {
         if (IsEffectFinishing(&line->mMizuEffect)) {
-            SetLineEffectHandle(&line->mMizuEffect, NULL);
+            StoreEffectHandle(&line->mMizuEffect, NULL);
         } else {
             scale = GetEffectScaleX(&line->mMizuEffect);
             StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mMizuEffect);
-            SetLineEffectHandle(&line->mMizuEffect, NULL);
+            StoreEffectHandle(&line->mMizuEffect, NULL);
             pos->y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x157);
             SpawnAgedEffect(&burst, line, 0x157, pos, line->mMizuBursts, 6, velocity, 0x44);
             if (IsEffectAlive(&burst)) {
@@ -1413,7 +1405,7 @@ void UpdateGhostLine(CaptureLine *line) {
                 if (IsEffectAlive(&line->mGhostEffects[i].mEffect)) {
                     StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mGhostEffects[i].mEffect);
                 }
-                SetLineEffectHandle(&line->mGhostEffects[i].mEffect, NULL);
+                StoreEffectHandle(&line->mGhostEffects[i].mEffect, NULL);
             }
         }
     }
@@ -1790,15 +1782,6 @@ static inline EffectScreenPoint MapVecToScreenPointOrZeroX(Map *map, Vec3 *pos) 
     return point;
 }
 
-static inline void SetTypeEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
-    handle->mEmitter = emitter;
-    if (emitter != NULL) {
-        handle->mUnk_04 = emitter->mSerial;
-    } else {
-        handle->mUnk_04 = 0;
-    }
-}
-
 // Flies the thrown effects: one with a line type squashes on landing, rises and gives it; others bounce.
 void UpdateLineTypeEffects(CaptureLine *line) {
     s32 i;
@@ -1883,7 +1866,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
                         IsCharacterHandleValid(&line->mTypeEffects[i].mCharacterHandle);
                     }
                     StopEffectBySerial(&gMapMgr->mCurrentMap->mEffectMgr, &line->mTypeEffects[i].mEffect);
-                    SetTypeEffectHandle(&line->mTypeEffects[i].mEffect, NULL);
+                    StoreEffectHandle(&line->mTypeEffects[i].mEffect, NULL);
                 }
                 break;
             }

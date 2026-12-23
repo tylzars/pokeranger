@@ -21,22 +21,9 @@
 #include "main/code_020a5c54.h"
 #include "main/code_020043d8.h"
 #include "code_020c1b28.h"
+#include "main/sin_cos.h"
 
 #pragma thumb on
-
-static inline void RestAddHeadingStep(Vec3 *position, int step, int heading) {
-    s32 trig;
-    s32 index;
-
-    trig = LookupSin(heading);
-    position->x = position->x + (-(step * trig) >> 12);
-    if (heading < 0) {
-        heading = -heading;
-    }
-    index = (((heading << 16) / 0x6488) & 0xffff) >> 4;
-    trig = gSinCosTable[(index << 1) + 1];
-    position->z = position->z + (-(step * trig) >> 12);
-}
 
 // Keeps the sight action 48 target point beyond the found target.
 void Pokemon::UpdateOvershootTargetAndClearCount() {
@@ -52,7 +39,7 @@ void Pokemon::UpdateOvershootTargetAndClearCount() {
             deltaZ = GetPosition()->z - targetPos.z;
             angle = WrapRadians(FX_Atan2(angle, deltaZ));
             Vec3 position = targetPos;
-            RestAddHeadingStep(&position, 0xa000, angle);
+            MoveAlongHeading(&position, 0xa000, angle);
             mTarget.x = position.x;
             mTarget.y = position.y;
             mTarget.z = position.z;

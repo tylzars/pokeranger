@@ -33,9 +33,6 @@ EffectColorAnimPool *gEffectColorAnimPool;
 #define EFFECT_ANIM_IN_LOOP 0x10
 #define EFFECT_ANIM_COLOR_FADING 0x20
 #define EFFECT_ANIM_LEVEL_FADING 0x40
-static inline u32 GetEffectAnimFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
 
 EffectColorAnim::EffectColorAnim() {
     mScript = NULL;
@@ -203,7 +200,7 @@ EffectColorAnimMgr::EffectColorAnimMgr() {
     mScriptFile = NULL;
     gEffectColorAnimPool = this;
     InitAndOpenFile(&file, "ef/effect_anim_csv.dat");
-    mScriptFile = AllocBlock(GetEffectAnimFileBytes(&file, 1));
+    mScriptFile = AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mScriptFile, 0);
     table = (DataFile *) ::operator new(60);
     if (table != NULL) {

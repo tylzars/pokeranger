@@ -4,29 +4,9 @@
 #include "main/code_02066e28.h"
 #include "registers.h"
 #include "matrix_3x3_basic_3.h"
+#include "main/geometry_commands.h"
 
 #pragma thumb off
-
-static inline void WriteParticleVertex(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = PACK_HALFWORDS_S16(x, y);
-    reg_G3_VTX_16 = z;
-}
-
-static inline void WriteParticleVertexXY(s16 x, s16 y) {
-    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x, y);
-}
-
-static inline void WriteParticleTranslate(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
-
-static inline void WriteParticleScale(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_SCALE = x;
-    reg_G3_MTX_SCALE = y;
-    reg_G3_MTX_SCALE = z;
-}
 
 void UpdatePolygonEffect(PolygonEffect *effect) {
     if (effect->mPresent == 0) {
@@ -185,9 +165,9 @@ void DrawParticleEffect(PolygonEffect *effect) {
         reg_G3_MTX_PUSH = 0;
         target = effect->mCharacter.GetCharacter();
         Vec3 position = *target->GetPosition();
-        WriteParticleTranslate(position.x + (params->mParticles[index].mOffsetX << 4),
+        WriteTranslation(position.x + (params->mParticles[index].mOffsetX << 4),
                                position.y + (params->mParticles[index].mOffsetY << 4), position.z + 1);
-        WriteParticleScale(params->mParticles[index].mScale, params->mParticles[index].mScale,
+        WriteScale(params->mParticles[index].mScale, params->mParticles[index].mScale,
                            params->mParticles[index].mScale);
         brightness = (gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;
         if (brightness > 0) {
@@ -206,16 +186,16 @@ void DrawParticleEffect(PolygonEffect *effect) {
         reg_G3_BEGIN_VTXS = 1;
         switch (params->mParticles[index].mShape) {
             case 0:
-                WriteParticleVertex(halfSin, outline1, 0);
-                WriteParticleVertexXY(halfCos, -quarterSin);
-                WriteParticleVertexXY(-halfSin, -outline1);
-                WriteParticleVertexXY(-halfCos, quarterSin);
+                WriteVertex(halfSin, outline1, 0);
+                WriteVertexXY(halfCos, -quarterSin);
+                WriteVertexXY(-halfSin, -outline1);
+                WriteVertexXY(-halfCos, quarterSin);
                 break;
             case 1:
-                WriteParticleVertex(outline2, halfSin, 0);
-                WriteParticleVertexXY(quarterSin, -halfCos);
-                WriteParticleVertexXY(-outline2, -halfSin);
-                WriteParticleVertexXY(-quarterSin, halfCos);
+                WriteVertex(outline2, halfSin, 0);
+                WriteVertexXY(quarterSin, -halfCos);
+                WriteVertexXY(-outline2, -halfSin);
+                WriteVertexXY(-quarterSin, halfCos);
                 break;
         }
         reg_G3_END_VTXS = 0;

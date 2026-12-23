@@ -20,10 +20,6 @@ PokemonDataTable *gPokemonDataTable;
 
 #pragma thumb on
 
-static inline u32 GetPokemonDataFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 s32 Pokemon::CanCollideWithPlayer() {
     return 1;
 }
@@ -109,7 +105,7 @@ PokemonDataTable::PokemonDataTable() {
     void *buffer;
     gPokemonDataTable = this;
     InitAndOpenFile(&file, "pokemon/pokemon_csv");
-    mPokemonCsv = AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    mPokemonCsv = AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mPokemonCsv, 0);
     size = GetFileDataSize(&file);
     buffer = mPokemonCsv;
@@ -117,10 +113,10 @@ PokemonDataTable::PokemonDataTable() {
     LoadDataFileData(&parsed, buffer, size);
     mEntries = (PokemonDataEntry *) FindDataFileEntry(&parsed, "pokemon");
     OpenCompressibleFile(&file, "pokemon/typeline_csv.dat");
-    mTypeLines = (u8 *) AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    mTypeLines = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mTypeLines, 0);
     OpenCompressibleFile(&file, "pokemon/experience_csv.dat");
-    mExperienceData = AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    mExperienceData = AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mExperienceData, 0);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);

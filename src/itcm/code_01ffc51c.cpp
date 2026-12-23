@@ -144,14 +144,6 @@ static inline s32 ToSweepUnits(s32 value) {
     return value;
 }
 
-static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
-    Vec3 copy;
-    copy.x = source->x;
-    copy.y = source->y;
-    copy.z = source->z;
-    SubtractFromVec(target, copy);
-}
-
 extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target) {
     Vec3 delta;
     VecXz startLocal;

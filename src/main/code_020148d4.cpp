@@ -98,10 +98,6 @@ static const MissionProgressRow gMissionProgressTable[13] = {
     {6, 0x1005},  {5, 0x1004},  {4, 0x1003},  {3, 0x1002},  {1, 0x1001}, {0, 0},
 };
 
-static inline u32 GetDeliveryMissionFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 void RefreshAllTotalStats(PlayStats *stats) {
     UpdateTotalStats(stats, 0x21000000, 0);
     UpdateTotalStats(stats, 0x13000000, 0);
@@ -115,7 +111,7 @@ void LoadDeliveryMissions() {
         InitFile(&compressibleFile);
         if (OpenCompressibleFile(&compressibleFile, paths.mPaths[i])) {
             DeliveryMissionFile *data =
-                (DeliveryMissionFile *) AllocBlock(GetDeliveryMissionFileBytes(&compressibleFile, 1));
+                (DeliveryMissionFile *) AllocBlock(GetFileTotalSize(&compressibleFile, 1));
             ReadFileData(&compressibleFile, data, 0);
             DC_FlushRange(data, GetFileDataSize(&compressibleFile));
             RegisterDeliveryMission(gGameData, data);
@@ -2325,18 +2321,6 @@ void ResetTrail(Party *party) {
     }
 }
 
-static inline void SubtractTrailVecCopy(Vec3 *vec, const Vec3 &other) {
-    Vec3 copy;
-    copy = other;
-    SubtractFromVec(vec, copy);
-}
-
-static inline void AddTrailVecCopy(Vec3 *vec, const Vec3 &other) {
-    Vec3 copy;
-    copy = other;
-    AddToVec(vec, copy);
-}
-
 static inline Vec3 *GetPartyPositionPtr(Party *party) {
     return &party->mPosition;
 }
@@ -2369,9 +2353,9 @@ BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 unused, u8 gro
                     } else {
                         Vec3 between;
                         between = *GetTrailPointPosition(olderPoint);
-                        SubtractTrailVecCopy(&between, *GetTrailPointPosition(newerPoint));
+                        SubtractVecCopy(&between, *GetTrailPointPosition(newerPoint));
                         ResizeVec(&between, ratio);
-                        AddTrailVecCopy(&between, *GetTrailPointPosition(newerPoint));
+                        AddCopyToVec(&between, *GetTrailPointPosition(newerPoint));
                         *output = between;
                     }
                     break;
@@ -2406,15 +2390,15 @@ BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 unused, u8 gro
             } else {
                 Vec3 between;
                 between = *GetTrailPointPosition(point);
-                SubtractTrailVecCopy(&between, *GetTrailPointPosition(newer));
+                SubtractVecCopy(&between, *GetTrailPointPosition(newer));
                 ResizeVec(&between, distance);
-                AddTrailVecCopy(&between, *GetTrailPointPosition(newer));
+                AddCopyToVec(&between, *GetTrailPointPosition(newer));
                 *output = between;
             }
             if (sideStep != 0 && member > 0) {
                 Vec3 direction;
                 direction = *GetTrailPointPosition(newer);
-                SubtractTrailVecCopy(&direction, *GetTrailPointPosition(point));
+                SubtractVecCopy(&direction, *GetTrailPointPosition(point));
                 if (GetVecLengthXZ(&direction) > 0) {
                     NormalizeVecXZ(&direction);
                     direction.x = MUL_FIXED12_ROUNDED(direction.x, 0x1000);
@@ -2725,10 +2709,6 @@ void UpdateFollowSpacing(Party *party) {
             party->mSpacing = FOLLOW_SPACING_MAX;
         }
     }
-}
-
-static inline u32 GetGameDataFileBytes(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
 }
 
 BOOL AreFollowerControlsDone(Party *party) {
@@ -3565,7 +3545,7 @@ GameData::GameData() {
     mSaveDataLoaded = 0;
     mUnk_56e1 = 2;
     InitAndOpenFile(&compressibleFile, "player/global_csv.dat");
-    mGlobalFile = AllocBlock(GetGameDataFileBytes(&compressibleFile, 1));
+    mGlobalFile = AllocBlock(GetFileTotalSize(&compressibleFile, 1));
     ReadFileData(&compressibleFile, mGlobalFile, 0);
     DC_FlushRange(mGlobalFile, GetFileDataSize(&compressibleFile));
     fileDataSize = GetFileDataSize(&compressibleFile);

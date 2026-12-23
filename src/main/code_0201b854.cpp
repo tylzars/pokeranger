@@ -240,10 +240,6 @@ void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) 
     }
 }
 
-static inline u32 GetScenarioFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 MissionData::MissionData() {
     CompressibleFile file;
     DataFile dataFile;
@@ -266,7 +262,7 @@ MissionData::MissionData() {
     gMissionData = this;
     InitFile(&file);
     if (OpenCompressibleFile(&file, "scenario/scenario_csv.dat") != 0) {
-        mScenarioFile = (u8 *) AllocBlock(GetScenarioFileBytes(&file, 1));
+        mScenarioFile = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));
         ReadFileData(&file, mScenarioFile, 0);
         DC_FlushRange(mScenarioFile, GetFileDataSize(&file));
         size = GetFileDataSize(&file);

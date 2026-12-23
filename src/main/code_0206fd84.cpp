@@ -647,8 +647,6 @@ static inline YakumonoRow *GetMenuYakumonoRow(EnumInt yakumonoIndex);
 
 static inline void SetFileShadowOffset(TouchShadowObj *shadow, s16 offset);
 
-static inline u32 GetClearCheckerBufferSize(CompressibleFile *file, s32 count);
-
 MenuIcon::~MenuIcon() {
     if (mCopyObj != 0) {
         delete mCopyObj;
@@ -1913,10 +1911,6 @@ void ReleaseSubTextureObj(SubTextureObj *obj) {
     obj->mLoaded = 0;
 }
 
-static inline u32 GetScrollBarBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
     s32 input;
     s32 draggedScroll;
@@ -2115,7 +2109,7 @@ void ScrollBarCtrl::InitArrows() {
     InitFile(&file);
     if (mFile == 0) {
         OpenCompressibleFile(&file, "menu/icon_record3.dat");
-        mFile = AllocBlock(GetScrollBarBufferSize(&file, 1));
+        mFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mFile, 0);
         DC_FlushRange(mFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mFile, GetFileDataSize(&file));
@@ -2197,10 +2191,6 @@ s32 ScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     return -1;
 }
 
-static inline u32 GetDictionaryScrollBarBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 s32 ScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
     if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
@@ -2269,7 +2259,7 @@ void DictionaryScrollBarCtrl::InitArrows() {
     InitFile(&file);
     if (mFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict3.dat");
-        mFile = AllocBlock(GetDictionaryScrollBarBufferSize(&file, 1));
+        mFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mFile, 0);
         DC_FlushRange(mFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mFile, GetFileDataSize(&file));
@@ -2450,7 +2440,7 @@ void LoadMenuCompeTimer(MenuCompeTimer *timer) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "menu/icon_capcompe.dat");
-        timer->mFile = AllocBlock(GetDictionaryScrollBarBufferSize(&file, 1));
+        timer->mFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, timer->mFile, 0);
         DC_FlushRange(timer->mFile, GetFileDataSize(&file));
         LoadDataFileData(&data, timer->mFile, GetFileDataSize(&file));
@@ -2681,10 +2671,6 @@ void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
 MenuMiniMapFirst::MenuMiniMapFirst(const MenuParams &a)
     : MenuBase(a), mFile(0), mUnk_0848(0), mMenuIcons(0, 2), mChoice(-1), mCloseRequested(0) {}
 
-static inline u32 GetMiniMapBaseBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 MenuMiniMapFirst::~MenuMiniMapFirst() {
     if (mFile != 0) {
         FreeBlock(mFile);
@@ -2771,7 +2757,7 @@ MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_radarmes.dat");
-    mRadarMesFile = AllocBlock(GetMiniMapBaseBufferSize(&file, 1));
+    mRadarMesFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mRadarMesFile, 0);
     DC_FlushRange(mRadarMesFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mRadarMesFile, GetFileDataSize(&file));
@@ -2781,7 +2767,7 @@ MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     InitBg(&mRadarMesBg, 4, 0x4000, 32, 0x400);
     SetupBg(&mRadarMesBg, bgDesc, 4, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_radar.dat");
-    mRadarFile = AllocBlock(GetMiniMapBaseBufferSize(&file, 1));
+    mRadarFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mRadarFile, 0);
     DC_FlushRange(mRadarFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mRadarFile, GetFileDataSize(&file));
@@ -2874,10 +2860,6 @@ MenuMiniMapBase::~MenuMiniMapBase() {
             ::operator delete(window);
         }
     }
-}
-
-static inline u32 GetMiniMapBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 s32 MenuMiniMapBase::UpdateMenu() {
@@ -3136,7 +3118,7 @@ void LoadMiniMapWazaIcons(MenuMiniMapBase *owner) {
     InitFile(&file);
     ClearDataFile(&data);
     OpenCompressibleFile(&file, "menu/icon_zukanwaza.dat");
-    owner->mWazaIconFile = AllocBlock(GetMiniMapBufferSize(&file, 1));
+    owner->mWazaIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, owner->mWazaIconFile, 0);
     DC_FlushRange(owner->mWazaIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, owner->mWazaIconFile, GetFileDataSize(&file));
@@ -3167,7 +3149,7 @@ void LoadMiniMapIcons(MenuMiniMapBase *owner) {
     InitFile(&file);
     ClearDataFile(&data);
     OpenCompressibleFile(&file, "menu/icon_minimap.dat");
-    owner->mMapIconFile = AllocBlock(GetMiniMapBufferSize(&file, 1));
+    owner->mMapIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, owner->mMapIconFile, 0);
     DC_FlushRange(owner->mMapIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, owner->mMapIconFile, GetFileDataSize(&file));
@@ -3552,10 +3534,6 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
     return printed;
 }
 
-static inline u32 GetPlayerSubBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuMiniMapNormal::StartRadarAnim(s32 row) {
     DataFile data;
     CompressibleFile file;
@@ -3565,7 +3543,7 @@ void MenuMiniMapNormal::StartRadarAnim(s32 row) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "menu/icon_radar.dat");
-        mRadarIconFile = AllocBlock(GetPlayerSubBufferSize(&file, 1));
+        mRadarIconFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mRadarIconFile, 0);
         DC_FlushRange(mRadarIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mRadarIconFile, GetFileDataSize(&file));
@@ -3882,7 +3860,7 @@ void LoadPlayerSubBgs(MenuPlayerSub *menu) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/player_menu.dat");
-    menu->mPlayerMenuFile = AllocBlock(GetPlayerSubBufferSize(&file, 1));
+    menu->mPlayerMenuFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, menu->mPlayerMenuFile, 0);
     DC_FlushRange(menu->mPlayerMenuFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mPlayerMenuFile, GetFileDataSize(&file));
@@ -3896,7 +3874,7 @@ void LoadPlayerSubBgs(MenuPlayerSub *menu) {
         QueueBgPaletteWrapper(&menu->mPlayerMenuBg, 5, bgDesc->mPalette->mData + 32, 32);
     }
     OpenCompressibleFile(&file, "menubg/menu_back.dat");
-    menu->mBackFile = AllocBlock(GetPlayerSubBufferSize(&file, 1));
+    menu->mBackFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, menu->mBackFile, 0);
     DC_FlushRange(menu->mBackFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mBackFile, GetFileDataSize(&file));
@@ -3922,7 +3900,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menu/icon_rangerrank.dat");
-    owner->mRankIconFile = AllocBlock(GetPlayerSubBufferSize(&file, 1));
+    owner->mRankIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, owner->mRankIconFile, 0);
     DC_FlushRange(owner->mRankIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, owner->mRankIconFile, GetFileDataSize(&file));
@@ -3952,7 +3930,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     } else {
         OpenCompressibleFile(&file, "menu/icon_heroine.dat");
     }
-    owner->mPlayerIconFile = AllocBlock(GetPlayerSubBufferSize(&file, 1));
+    owner->mPlayerIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, owner->mPlayerIconFile, 0);
     DC_FlushRange(owner->mPlayerIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, owner->mPlayerIconFile, GetFileDataSize(&file));
@@ -3972,7 +3950,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     } else {
         OpenCompressibleFile(&file, "menu/icon_complete2.dat");
     }
-    owner->mCompleteIconFile = AllocBlock(GetPlayerSubBufferSize(&file, 1));
+    owner->mCompleteIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, owner->mCompleteIconFile, 0);
     DC_FlushRange(owner->mCompleteIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, owner->mCompleteIconFile, GetFileDataSize(&file));
@@ -4151,10 +4129,6 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     FreeBlock(textBuffer);
 }
 
-static inline u32 GetPlayerBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 MenuPlayer::MenuPlayer(const MenuParams &params)
     : MenuPlayerSub(params), mToumeiFile(0), mToumeiBg(0), mSaveTask(0), mMessageWindow(0), mMenuIcons(0, 9) {
     DataFile data;
@@ -4165,7 +4139,7 @@ MenuPlayer::MenuPlayer(const MenuParams &params)
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_toumei.dat");
-    mToumeiFile = AllocBlock(GetPlayerBufferSize(&file, 1));
+    mToumeiFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mToumeiFile, 0);
     DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
@@ -4382,10 +4356,6 @@ s32 MenuPlayer::UpdateMenu() {
     return 3;
 }
 
-static inline u32 GetNoteBaseBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuPlayer::StartMenuClose() {
     FadeOutMenuScreens(this, 0, 1, 10, 0);
     ClosePlayerTitleIcon(this);
@@ -4483,7 +4453,7 @@ MenuPlayerNoMenu::MenuPlayerNoMenu(const MenuParams &params)
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_toumei.dat");
-    mToumeiFile = AllocBlock(GetNoteBaseBufferSize(&file, 1));
+    mToumeiFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mToumeiFile, 0);
     DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
@@ -4541,7 +4511,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_worldmap2.dat");
-    mWorldMap2File = AllocBlock(GetNoteBaseBufferSize(&file, 1));
+    mWorldMap2File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mWorldMap2File, 0);
     DC_FlushRange(mWorldMap2File, GetFileDataSize(&file));
     LoadDataFileData(&data, mWorldMap2File, GetFileDataSize(&file));
@@ -4551,7 +4521,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     InitBg(&mWorldMap2Bg, 6, 0x4c00, 0x100, 0x400);
     SetupBg(&mWorldMap2Bg, mWorldMap2BgDesc, 6, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_worldmap.dat");
-    mWorldMapFile = AllocBlock(GetNoteBaseBufferSize(&file, 1));
+    mWorldMapFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mWorldMapFile, 0);
     DC_FlushRange(mWorldMapFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mWorldMapFile, GetFileDataSize(&file));
@@ -4565,7 +4535,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     OpenCompressibleFile(&file, "menu/icon_worldmap.dat");
-    mMapIconFile = AllocBlock(GetNoteBaseBufferSize(&file, 1));
+    mMapIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mMapIconFile, 0);
     DC_FlushRange(mMapIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMapIconFile, GetFileDataSize(&file));
@@ -4686,10 +4656,6 @@ void MenuNoteBase::PrintPlaceName() {
     QueueCallThreeArgs(gCallQueue, 0x70, (s32) pixels, dest, pixelsSize);
 }
 
-static inline u32 GetNoteBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile(0), mToumeiBg(0), mMenuIcons(0, 3) {
     DataFile data;
     CompressibleFile file;
@@ -4699,7 +4665,7 @@ MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_toumei.dat");
-    mToumeiFile = AllocBlock(GetNoteBufferSize(&file, 1));
+    mToumeiFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mToumeiFile, 0);
     DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
@@ -5091,10 +5057,6 @@ static inline BOOL IsMissionBaseFileOpen(CompressibleFile *file, s32 closedResul
     return (file->mStat & 0x10) != 0 ? TRUE : closedResult;
 }
 
-static inline u32 GetMissionBaseBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuMissionQuestBase::UpdatePageScroll() {
     switch (mScrollState) {
         case 1:
@@ -5228,7 +5190,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
     InitFile(&file);
     if (mBgFile == 0) {
         OpenCompressibleFile(&file, "menubg/menu_mission.dat");
-        mBgFile = AllocBlock(GetMissionBaseBufferSize(&file, 1));
+        mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mBgFile, 0);
         DC_FlushRange(mBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
@@ -5240,7 +5202,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
     }
     if (mBackBgFile == 0) {
         OpenCompressibleFile(&file, "menubg/menu_mission_b.dat");
-        mBackBgFile = AllocBlock(GetMissionBaseBufferSize(&file, 1));
+        mBackBgFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mBackBgFile, 0);
         DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
@@ -5401,7 +5363,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_rangertest.dat");
-    mBgFile = AllocBlock(GetMissionBaseBufferSize(&file, 1));
+    mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
@@ -5411,7 +5373,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_rangertest_b.dat");
-    mBackBgFile = AllocBlock(GetMissionBaseBufferSize(&file, 1));
+    mBackBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
@@ -5516,7 +5478,7 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_capturecompe.dat");
-    mBgFile = AllocBlock(GetMissionBaseBufferSize(&file, 1));
+    mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
@@ -5526,7 +5488,7 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_capturecompe_b.dat");
-    mBackBgFile = AllocBlock(GetMissionBaseBufferSize(&file, 1));
+    mBackBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
@@ -5550,10 +5512,6 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
 
 static inline BOOL IsSetUpLabelFontFileOpen(CompressibleFile *file, s32 closedResult) {
     return (file->mStat & 0x10) != 0 ? TRUE : closedResult;
-}
-
-static inline u32 GetRankingBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32 widthMaxSize, s32 closedResult) {
@@ -5723,7 +5681,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const MenuParams &params) : MenuRan
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_rangertest.dat");
-    mBgFile = AllocBlock(GetRankingBufferSize(&file, 1));
+    mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
@@ -5733,7 +5691,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const MenuParams &params) : MenuRan
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_rangertest_b.dat");
-    mBackBgFile = AllocBlock(GetRankingBufferSize(&file, 1));
+    mBackBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
@@ -5764,7 +5722,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const MenuParams &params) : Men
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_capturecompe.dat");
-    mBgFile = AllocBlock(GetRankingBufferSize(&file, 1));
+    mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
@@ -5774,7 +5732,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const MenuParams &params) : Men
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_capturecompe_b.dat");
-    mBackBgFile = AllocBlock(GetRankingBufferSize(&file, 1));
+    mBackBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
@@ -6023,10 +5981,6 @@ void MenuSetUpBase::PrintButtonLabels() {
     FreeBlock(text);
 }
 
-static inline u32 GetSetUpBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuSetUpBase::CreateButtons() {
     DataFile data;
     CompressibleFile file;
@@ -6045,7 +5999,7 @@ void MenuSetUpBase::CreateButtons() {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "menu/icon_create.dat");
-        mButtonFile = AllocBlock(GetSetUpBufferSize(&file, 1));
+        mButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mButtonFile, 0);
         DC_FlushRange(mButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mButtonFile, GetFileDataSize(&file));
@@ -6157,7 +6111,7 @@ void MenuSetUp::vfunc_2() {
     QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_create.dat");
-    mBgFile = AllocBlock(GetSetUpBufferSize(&file, 1));
+    mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
@@ -6202,7 +6156,7 @@ void MenuSetUp::LoadSetUpBgs() {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_create2.dat");
-    mSampleBgFile = AllocBlock(GetSetUpBufferSize(&file, 1));
+    mSampleBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mSampleBgFile, 0);
     DC_FlushRange(mSampleBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mSampleBgFile, GetFileDataSize(&file));
@@ -6248,7 +6202,7 @@ void MenuSetUpSub::LoadSetUpSubBgs() {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_create2.dat");
-    mSampleBgFile = AllocBlock(GetSetUpBufferSize(&file, 1));
+    mSampleBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mSampleBgFile, 0);
     DC_FlushRange(mSampleBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mSampleBgFile, GetFileDataSize(&file));
@@ -6259,7 +6213,7 @@ void MenuSetUpSub::LoadSetUpSubBgs() {
     InitBg(&mSampleBg, mSampleBgIndex, 0x1000, 32, 0x400);
     SetupBg(&mSampleBg, mSampleBgDesc, mSampleBgIndex, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_create.dat");
-    mBgFile = AllocBlock(GetSetUpBufferSize(&file, 1));
+    mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
@@ -6474,10 +6428,6 @@ MenuPokemon::MenuPokemon(const MenuParams &params, s32 menuId, s32 returnMenuId)
     OpenLineScrollSplit(gLineScrollMgr, 16);
     FadeInMenuScreens(this, 10);
     mFirstDrawPending = 0;
-}
-
-static inline u32 GetPokemonMenuBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 MenuPokemon::~MenuPokemon() {
@@ -6707,7 +6657,7 @@ void MenuPokemon::LoadBgs() {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_mes3x.dat");
-    mMesBgFile = AllocBlock(GetPokemonMenuBufferSize(&file, 1));
+    mMesBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
@@ -6717,7 +6667,7 @@ void MenuPokemon::LoadBgs() {
     InitBg(&mMesBg, 4, 0x4000, 32, 0x400);
     SetupBg(&mMesBg, bgDesc, 4, 0, 0);
     OpenCompressibleFile(&file, "menubg/poke_menu.dat");
-    mListBgFile = AllocBlock(GetPokemonMenuBufferSize(&file, 1));
+    mListBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
@@ -6728,7 +6678,7 @@ void MenuPokemon::LoadBgs() {
     InitBg(&mListBg, 5, 0x3c00, 64, 0x800);
     SetupBg(&mListBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_back.dat");
-    mBackBgFile = AllocBlock(GetPokemonMenuBufferSize(&file, 1));
+    mBackBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
@@ -6942,7 +6892,7 @@ void MenuPokemon::SetupWazaIcons() {
     InitFile(&file);
     if (mWazaIconFile == 0) {
         OpenCompressibleFile(&file, "menu/icon_zukanwaza.dat");
-        mWazaIconFile = AllocBlock(GetPokemonMenuBufferSize(&file, 1));
+        mWazaIconFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mWazaIconFile, 0);
         DC_FlushRange(mWazaIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
@@ -7967,10 +7917,6 @@ void MenuYakumono::PrintProfile() {
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, nameDest, (u16) nameSize);
 }
 
-static inline u32 GetYakumonoMenuBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuYakumono::PrintDescription() {
     FontHolder *holder;
     u32 *printedPixels;
@@ -8071,7 +8017,7 @@ void MenuYakumono::SetupWazaIcons() {
     }
     if (mWazaIconFile == 0) {
         OpenCompressibleFile(&file, "menu/icon_zukanwaza.dat");
-        mWazaIconFile = AllocBlock(GetYakumonoMenuBufferSize(&file, count));
+        mWazaIconFile = AllocBlock(GetFileBufferSize(&file, count));
         ReadFileData(&file, mWazaIconFile, 0);
         DC_FlushRange(mWazaIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
@@ -8168,7 +8114,7 @@ MenuFile::MenuFile(const MenuParams &params)
     BuildFileList();
     SetSubVisiblePlanes(this, 31);
     OpenCompressibleFile(&file, "menubg/menu_mes3x.dat");
-    mMesBgFile = AllocBlock(GetYakumonoMenuBufferSize(&file, count));
+    mMesBgFile = AllocBlock(GetFileBufferSize(&file, count));
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
@@ -8180,7 +8126,7 @@ MenuFile::MenuFile(const MenuParams &params)
     mDetailBgFile = 0;
     LoadFileDetailBg();
     OpenCompressibleFile(&file, "menu/icon_zukanwaza.dat");
-    mWazaIconFile = AllocBlock(GetYakumonoMenuBufferSize(&file, count));
+    mWazaIconFile = AllocBlock(GetFileBufferSize(&file, count));
     ReadFileData(&file, mWazaIconFile, 0);
     DC_FlushRange(mWazaIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
@@ -8381,7 +8327,7 @@ void MenuFile::vfunc_2() {
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_zukan3.dat");
     if (mListBgFile == 0) {
-        mListBgFile = AllocBlock(GetYakumonoMenuBufferSize(&file, count));
+        mListBgFile = AllocBlock(GetFileBufferSize(&file, count));
     }
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
@@ -8476,10 +8422,6 @@ s32 MenuFile::GetFileKeyInput() {
     return -1;
 }
 
-static inline u32 GetFileScreenBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuFile::LoadFileScreen() {
     DataFile data;
     CompressibleFile file;
@@ -8493,7 +8435,7 @@ void MenuFile::LoadFileScreen() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
     QueueCallTwoArgs(gCallQueue, 96, 0, 4);
     OpenCompressibleFile(&file, "menubg/menu_zukan2.dat");
-    mPageBgFile = AllocBlock(GetFileScreenBufferSize(&file, 1));
+    mPageBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mPageBgFile, 0);
     DC_FlushRange(mPageBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mPageBgFile, GetFileDataSize(&file));
@@ -8505,7 +8447,7 @@ void MenuFile::LoadFileScreen() {
     QueueCallOneArg(gCallQueue, 86, 1);
     ActivateBgHandle(*this);
     OpenCompressibleFile(&file, "menu/icon_zukanmoji.dat");
-    mLabelFile = AllocBlock(GetFileScreenBufferSize(&file, 1));
+    mLabelFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mLabelFile, 0);
     DC_FlushRange(mLabelFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mLabelFile, GetFileDataSize(&file));
@@ -8515,7 +8457,7 @@ void MenuFile::LoadFileScreen() {
     SetObjPosition(mLabelObjs[0], 0, 200);
     SetObjPriority(mLabelObjs[0], 1);
     OpenCompressibleFile(&file, "menu/icon_zukanwaza.dat");
-    mPageIconFile = AllocBlock(GetFileScreenBufferSize(&file, 1));
+    mPageIconFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mPageIconFile, 0);
     DC_FlushRange(mPageIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mPageIconFile, GetFileDataSize(&file));
@@ -8526,7 +8468,7 @@ void MenuFile::LoadFileScreen() {
     SetObjPriority(mPageIconObjs[0], 1);
     SetObjParked(mPageIconObjs[0], 0);
     OpenCompressibleFile(&file, "menu/icon_zukanbase.dat");
-    mButtonFile = AllocBlock(GetFileScreenBufferSize(&file, 1));
+    mButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mButtonFile, 0);
     DC_FlushRange(mButtonFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mButtonFile, GetFileDataSize(&file));
@@ -8553,7 +8495,7 @@ void MenuFile::LoadFileScreen() {
         SetZukanIconPosition(mPageButtons[i], 0, 200);
     }
     OpenCompressibleFile(&file, "menu/icon_check.dat");
-    mCheckFile = AllocBlock(GetFileScreenBufferSize(&file, 1));
+    mCheckFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mCheckFile, 0);
     DC_FlushRange(mCheckFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mCheckFile, GetFileDataSize(&file));
@@ -8565,7 +8507,7 @@ void MenuFile::LoadFileScreen() {
         mCheckObjs[i] = new Obj(*mCheckObjs[0]);
     }
     OpenCompressibleFile(&file, "menu/icon_zukanarrow.dat");
-    mArrowFile = AllocBlock(GetFileScreenBufferSize(&file, 1));
+    mArrowFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mArrowFile, 0);
     DC_FlushRange(mArrowFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mArrowFile, GetFileDataSize(&file));
@@ -10097,10 +10039,6 @@ void MenuFile::PrintFileRows() {
     FreeBlock(textBuffer);
 }
 
-static inline u32 GetFileListBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuFile::ScrollFileList(s32 amount) {
     s32 listCount;
     s32 endIndex;
@@ -10183,14 +10121,14 @@ void MenuFile::BuildFileList() {
     InitFile(&file);
     if (mListKind < 11) {
         OpenCompressibleFile(&file, "menu/pokemon_sort.dat");
-        buffer = AllocBlock(GetFileListBufferSize(&file, 1));
+        buffer = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, buffer, 0);
         DC_FlushRange(buffer, GetFileDataSize(&file));
         LoadDataFileData(&dataFile, buffer, GetFileDataSize(&file));
         sortRows = (ZukanSortRow *) FindDataFileEntry(&dataFile, "pokemon_sort");
     } else {
         OpenCompressibleFile(&file, "menu/yakumono_sort.dat");
-        buffer = AllocBlock(GetFileListBufferSize(&file, 1));
+        buffer = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, buffer, 0);
         DC_FlushRange(buffer, GetFileDataSize(&file));
         LoadDataFileData(&dataFile, buffer, GetFileDataSize(&file));
@@ -11246,10 +11184,6 @@ CaptureWinObj::~CaptureWinObj() {
     }
 }
 
-static inline u32 GetCaptureWinBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void CaptureWinObj::UpdateWindow() {
     Obj *windowObj = mWindowObj;
     if (windowObj != 0) {
@@ -11380,7 +11314,7 @@ void CaptureWinObj::LoadWindow(const char *fileName) {
     InitFile(&file);
     if (mFile == 0) {
         OpenCompressibleFile(&file, fileName);
-        mFile = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+        mFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mFile, 0);
         DC_FlushRange(mFile, GetFileDataSize(&file));
         LoadDataFileData(&dataFile, mFile, GetFileDataSize(&file));
@@ -11426,7 +11360,7 @@ void CaptureNameWinObj::LoadNameWindow() {
         ClearDataFile(&dataFile);
         InitFile(&file);
         OpenCompressibleFile(&file, "menubg/menu_capwin1_paPalt.dat");
-        mPaletteFile = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+        mPaletteFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mPaletteFile, 0);
         DC_FlushRange(mPaletteFile, GetFileDataSize(&file));
         LoadDataFileData(&dataFile, mPaletteFile, GetFileDataSize(&file));
@@ -11492,7 +11426,7 @@ void CaptureTimeWinObj::LoadTimeWindow() {
         ClearDataFile(&dataFile);
         InitFile(&file);
         OpenCompressibleFile(&file, "menu/menu_capture.dat");
-        mFile = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+        mFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mFile, 0);
         DC_FlushRange(mFile, GetFileDataSize(&file));
         LoadDataFileData(&dataFile, mFile, GetFileDataSize(&file));
@@ -11595,7 +11529,7 @@ void CaptureExpWinObj::LoadExpWindow() {
     InitFile(&file);
     if (mIconFile == 0) {
         OpenCompressibleFile(&file, "menu/menu_capicon.dat");
-        mIconFile = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+        mIconFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mIconFile, 0);
         DC_FlushRange(mIconFile, GetFileDataSize(&file));
         LoadDataFileData(&dataFile, mIconFile, GetFileDataSize(&file));
@@ -11609,7 +11543,7 @@ void CaptureExpWinObj::LoadExpWindow() {
     }
     if (mPaletteFile == 0) {
         OpenCompressibleFile(&file, "menubg/menu_capwin2_paPalt.dat");
-        mPaletteFile = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+        mPaletteFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, mPaletteFile, 0);
         DC_FlushRange(mPaletteFile, GetFileDataSize(&file));
         LoadDataFileData(&dataFile, mPaletteFile, GetFileDataSize(&file));
@@ -11706,7 +11640,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     OpenCompressibleFile(&file, "menubg/menu_capture1.dat");
-    mCapture1File = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+    mCapture1File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mCapture1File, 0);
     DC_FlushRange(mCapture1File, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mCapture1File, GetFileDataSize(&file));
@@ -11716,7 +11650,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     InitBg(&mCapture1Bg, 4, 0x4000, 32, 0x400);
     SetupBg(&mCapture1Bg, bgDesc, 4, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_capture3.dat");
-    mCapture3File = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+    mCapture3File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mCapture3File, 0);
     DC_FlushRange(mCapture3File, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mCapture3File, GetFileDataSize(&file));
@@ -11726,7 +11660,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     InitBg(&mCapture3Bg, 5, 0x2400, 0x60, 0x800);
     SetupBg(&mCapture3Bg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_capture2.dat");
-    mCapture2File = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+    mCapture2File = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mCapture2File, 0);
     DC_FlushRange(mCapture2File, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mCapture2File, GetFileDataSize(&file));
@@ -11736,7 +11670,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     InitBg(&mCapture2Bg, 6, 0x1c00, 0x40, 0x400);
     SetupBg(&mCapture2Bg, mCapture2BgDesc, 6, 0, 0);
     OpenCompressibleFile(&file, gColorPaletteFileNames[0]);
-    mColorPaletteFile = AllocBlock(GetCaptureWinBufferSize(&file, 1));
+    mColorPaletteFile = AllocBlock(GetFileBufferSize(&file, 1));
     if (params.mCaptureSpeciesNo != 0) {
         ShowCapturePokemon(this, params.mCaptureCharacterId, params.mCaptureSpeciesNo, 0);
         PrintCaptureNames(this);
@@ -11869,10 +11803,6 @@ s32 MenuCapture::UpdateMenu() {
             break;
     }
     return 20;
-}
-
-static inline u32 GetCaptureBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 void MenuCapture::StartMenuClose() {
@@ -12303,7 +12233,7 @@ void LoadCaptureBgPalette(MenuCapture *owner, s32 lineType) {
     InitFile(&file);
     OpenCompressibleFile(&file, gCapture3PaletteFileNames[lineType]);
     if (menu->mCapture3PaletteFile == 0) {
-        menu->mCapture3PaletteFile = AllocBlock(GetCaptureBufferSize(&file, 1));
+        menu->mCapture3PaletteFile = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, menu->mCapture3PaletteFile, 0);
     DC_FlushRange(menu->mCapture3PaletteFile, GetFileDataSize(&file));
@@ -12461,10 +12391,6 @@ s32 MenuContest::UpdateMenu() {
     return 28;
 }
 
-static inline u32 GetContestBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void MenuContest::StartMenuClose() {
     FadeOutMenuScreens(this, 1, 1, 10, 0);
     mInputDisabled = 1;
@@ -12605,7 +12531,7 @@ void LoadContestBg(MenuContest *menu) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/capture_taikai_BG.dat");
-    menu->mBgFile = AllocBlock(GetContestBufferSize(&file, 1));
+    menu->mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, menu->mBgFile, 0);
     DC_FlushRange(menu->mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mBgFile, GetFileDataSize(&file));
@@ -12628,7 +12554,7 @@ void LoadContestObjs(MenuContest *owner) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "menu/capture_taikai.dat");
-        owner->mObjFile = AllocBlock(GetContestBufferSize(&file, 1));
+        owner->mObjFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, owner->mObjFile, 0);
         DC_FlushRange(owner->mObjFile, GetFileDataSize(&file));
         LoadDataFileData(&data, owner->mObjFile, GetFileDataSize(&file));
@@ -13089,7 +13015,7 @@ void MenuClearChecker::vfunc_2() {
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_record2_R.dat");
     if (mRecord2BgFile == 0) {
-        mRecord2BgFile = AllocBlock(GetClearCheckerBufferSize(&file, 1));
+        mRecord2BgFile = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mRecord2BgFile, 0);
     DC_FlushRange(mRecord2BgFile, GetFileDataSize(&file));
@@ -13123,7 +13049,7 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
     InitFile(&file);
     if (owner->mRecord2IconFile == 0) {
         OpenCompressibleFile(&file, "menu/icon_record2.dat");
-        owner->mRecord2IconFile = AllocBlock(GetClearCheckerBufferSize(&file, 1));
+        owner->mRecord2IconFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, owner->mRecord2IconFile, 0);
         DC_FlushRange(owner->mRecord2IconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, owner->mRecord2IconFile, GetFileDataSize(&file));
@@ -13138,7 +13064,7 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
     }
     if (owner->mRecord1IconFile == 0) {
         OpenCompressibleFile(&file, "menu/icon_record1.dat");
-        owner->mRecord1IconFile = AllocBlock(GetClearCheckerBufferSize(&file, 1));
+        owner->mRecord1IconFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, owner->mRecord1IconFile, 0);
         DC_FlushRange(owner->mRecord1IconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, owner->mRecord1IconFile, GetFileDataSize(&file));
@@ -13166,10 +13092,6 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
     }
 }
 
-static inline u32 GetClearCheckerBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void LoadClearCheckerBg(MenuClearChecker *menu) {
     DataFile data;
     CompressibleFile file;
@@ -13178,7 +13100,7 @@ void LoadClearCheckerBg(MenuClearChecker *menu) {
     InitFile(&file);
     OpenCompressibleFile(&file, "menubg/menu_record1_R.dat");
     if (menu->mRecord1BgFile == 0) {
-        menu->mRecord1BgFile = AllocBlock(GetClearCheckerBufferSize(&file, 1));
+        menu->mRecord1BgFile = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, menu->mRecord1BgFile, 0);
     DC_FlushRange(menu->mRecord1BgFile, GetFileDataSize(&file));
@@ -13315,10 +13237,6 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       valueOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
                       menu->mTextPrinter.mPixelsSize);
-}
-
-static inline u32 GetDictionaryBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 void UpdateClearCheckerScroll(MenuClearChecker *menu) {
@@ -13503,7 +13421,7 @@ void LoadDictionaryData(MenuDictionary *menu) {
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/dictionary_csv.dat");
         if (menu->mDictionaryCsvFile == 0) {
-            menu->mDictionaryCsvFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+            menu->mDictionaryCsvFile = AllocBlock(GetFileBufferSize(&file, 1));
         }
         ReadFileData(&file, menu->mDictionaryCsvFile, 0);
         DC_FlushRange(menu->mDictionaryCsvFile, GetFileDataSize(&file));
@@ -13525,7 +13443,7 @@ void LoadDictionaryZitenBg(MenuDictionary *menu) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/ziten_TX.dat");
-    menu->mZitenBgFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+    menu->mZitenBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, menu->mZitenBgFile, 0);
     DC_FlushRange(menu->mZitenBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mZitenBgFile, GetFileDataSize(&file));
@@ -13547,7 +13465,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
     InitFile(&file);
     if (menu->mTitleBgFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict1.dat");
-        menu->mTitleBgFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+        menu->mTitleBgFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, menu->mTitleBgFile, 0);
         DC_FlushRange(menu->mTitleBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mTitleBgFile, GetFileDataSize(&file));
@@ -13560,7 +13478,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
     }
     if (menu->mListBgFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict2.dat");
-        menu->mListBgFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+        menu->mListBgFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, menu->mListBgFile, 0);
         DC_FlushRange(menu->mListBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mListBgFile, GetFileDataSize(&file));
@@ -13568,7 +13486,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
     }
     if (menu->mEntryBgFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict3.dat");
-        menu->mEntryBgFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+        menu->mEntryBgFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, menu->mEntryBgFile, 0);
         DC_FlushRange(menu->mEntryBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mEntryBgFile, GetFileDataSize(&file));
@@ -13601,7 +13519,7 @@ void LoadDictionaryPicture(MenuDictionary *menu, s32 pictureIndex) {
         InitBg(&menu->mPictureBg, 6, 0x5000, 0x1e0, 0x400);
     }
     OpenCompressibleFile(&file, "mainmenu/dictionary_filename_csv.dat");
-    nameData = AllocBlock(GetDictionaryBufferSize(&file, 1));
+    nameData = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, nameData, 0);
     DC_FlushRange(nameData, GetFileDataSize(&file));
     LoadDataFileData(&data, nameData, GetFileDataSize(&file));
@@ -13624,7 +13542,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
     InitFile(&file);
     if (menu->mRowButtonFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict1.dat");
-        menu->mRowButtonFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+        menu->mRowButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, menu->mRowButtonFile, 0);
         DC_FlushRange(menu->mRowButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mRowButtonFile, GetFileDataSize(&file));
@@ -13632,7 +13550,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
     }
     if (menu->mRowMarkFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict4.dat");
-        menu->mRowMarkFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+        menu->mRowMarkFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, menu->mRowMarkFile, 0);
         DC_FlushRange(menu->mRowMarkFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mRowMarkFile, GetFileDataSize(&file));
@@ -13640,7 +13558,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
     }
     if (menu->mCloseButtonFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict2.dat");
-        menu->mCloseButtonFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+        menu->mCloseButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, menu->mCloseButtonFile, 0);
         DC_FlushRange(menu->mCloseButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mCloseButtonFile, GetFileDataSize(&file));
@@ -13659,7 +13577,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
     PrintDictionaryButtonLabel(menu);
     if (menu->mArrowButtonFile == 0) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict5.dat");
-        menu->mArrowButtonFile = AllocBlock(GetDictionaryBufferSize(&file, 1));
+        menu->mArrowButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
         ReadFileData(&file, menu->mArrowButtonFile, 0);
         DC_FlushRange(menu->mArrowButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mArrowButtonFile, GetFileDataSize(&file));
@@ -14747,10 +14665,6 @@ void ShowMenuHpGauge(MenuMgr *mgr) {
     UpdateHpGaugePositions(&mgr->mHpGauge);
 }
 
-static inline u32 GetMenuPictureBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 void ReleaseMenuHpGauge(MenuMgr *mgr) {
     SetHpGaugeParked(OFFSET_PTR(InfoHpGauge, mgr, 0xb4), 1);
     PlaceHpGaugeOffScreen(&mgr->mHpGauge);
@@ -14828,7 +14742,7 @@ void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
             ClearDataFile(&data);
             InitFile(&file);
             OpenCompressibleFile(&file, "menu/pokemon_filename.dat");
-            buffer = AllocBlock(GetMenuPictureBufferSize(&file, 1));
+            buffer = AllocBlock(GetFileBufferSize(&file, 1));
             ReadFileData(&file, buffer, 0);
             DC_FlushRange(buffer, GetFileDataSize(&file));
             LoadDataFileData(&data, buffer, GetFileDataSize(&file));
@@ -14876,7 +14790,7 @@ void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char 
             ClearDataFile(&data);
             InitFile(&file);
             OpenCompressibleFile(&file, "menu/pokemon_filename.dat");
-            buffer = AllocBlock(GetMenuPictureBufferSize(&file, 1));
+            buffer = AllocBlock(GetFileBufferSize(&file, 1));
             ReadFileData(&file, buffer, 0);
             DC_FlushRange(buffer, GetFileDataSize(&file));
             LoadDataFileData(&data, buffer, GetFileDataSize(&file));
@@ -14908,7 +14822,7 @@ void ShowMenuDeoxysPicture(MenuMgr *mgr, s32 deoxysIndex) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "menu/pokemon_filename.dat");
-    buffer = AllocBlock(GetMenuPictureBufferSize(&file, 1));
+    buffer = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, buffer, 0);
     DC_FlushRange(buffer, GetFileDataSize(&file));
     LoadDataFileData(&data, buffer, GetFileDataSize(&file));

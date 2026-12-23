@@ -4,6 +4,7 @@
 #include "registers.h"
 #include "main/code_020904dc.h"
 #include "main/code_020f4730.h"
+#include "main/geometry_commands.h"
 
 #pragma thumb off
 
@@ -15,26 +16,6 @@ static inline void WriteShadowTexImageParam(s32 format, s32 field30, s32 sizeShi
 
 static inline void WriteShadowPaletteBase(u32 addr) {
     reg_G3_TEXPLTT_BASE = addr >> 4;
-}
-
-static inline void WriteShadowTranslation(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
-
-static inline void WriteShadowScale(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_SCALE = x;
-    reg_G3_MTX_SCALE = y;
-    reg_G3_MTX_SCALE = z;
-}
-
-static inline void WriteShadowTexCoord(s16 coordS, s16 coordT) {
-    reg_G3_TEXCOORD = PACK_HALFWORDS_S16(coordS, coordT);
-}
-
-static inline void WriteShadowVertexXy(s16 x, s16 y) {
-    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x, y);
 }
 
 extern "C" void DrawShadowQuad(Shadow *shadow) {
@@ -68,19 +49,19 @@ extern "C" void DrawShadowQuad(Shadow *shadow) {
     texBottom = gShadowMgr->mSizeClasses[shadow->mSizeClass].mTexBottom >> 8;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
-    WriteShadowTranslation(shadow->mPosition.x + shadow->mOffsetX, shadow->mPosition.y - shadow->mOffsetY,
+    WriteTranslation(shadow->mPosition.x + shadow->mOffsetX, shadow->mPosition.y - shadow->mOffsetY,
                            shadow->mPosition.z);
     reg_G3_MTX_MODE = 1;
-    WriteShadowScale(shadow->mScaleX, shadow->mScaleY, shadow->mScaleZ);
+    WriteScale(shadow->mScaleX, shadow->mScaleY, shadow->mScaleZ);
     reg_G3_BEGIN_VTXS = 1;
-    WriteShadowTexCoord(texRight, texBottom);
+    WriteTexCoord(texRight, texBottom);
     reg_G3_VTX_10 = 0;
-    WriteShadowTexCoord(texRight, texTop);
-    WriteShadowVertexXy(0, shadow->mQuadHeight);
-    WriteShadowTexCoord(texLeft, texTop);
-    WriteShadowVertexXy(shadow->mQuadWidth, shadow->mQuadHeight);
-    WriteShadowTexCoord(texLeft, texBottom);
-    WriteShadowVertexXy(shadow->mQuadWidth, 0);
+    WriteTexCoord(texRight, texTop);
+    WriteVertexXY(0, shadow->mQuadHeight);
+    WriteTexCoord(texLeft, texTop);
+    WriteVertexXY(shadow->mQuadWidth, shadow->mQuadHeight);
+    WriteTexCoord(texLeft, texBottom);
+    WriteVertexXY(shadow->mQuadWidth, 0);
     reg_G3_END_VTXS = 0;
     reg_G3_MTX_POP = 1;
 }

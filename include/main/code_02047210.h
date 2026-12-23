@@ -974,3 +974,18 @@ static inline Vec3 GetGhostViewOrigin() {
     z.x = 0;
     return z;
 }
+
+static inline Map *FindMapAtPosition(Vec3 *position) {
+    MapMgr *mapMgr;
+    s32 i;
+
+    mapMgr = gMapMgr;
+    for (i = 0; i < 4; i++) {
+        if (mapMgr->mMaps[i] != NULL) {
+            if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
+                return mapMgr->mMaps[i];
+            }
+        }
+    }
+    return NULL;
+}

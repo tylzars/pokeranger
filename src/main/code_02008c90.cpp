@@ -123,18 +123,6 @@ static inline Party *GetCharacterPlayerParty(s32 index) {
     return &gGameData->mParties[index];
 }
 
-static inline void AddCharacterVecCopy(Vec3 *vec, const Vec3 &value) {
-    Vec3 copy;
-    copy = value;
-    AddToVec(vec, copy);
-}
-
-static inline void SubtractCharacterVecCopy(Vec3 *vec, const Vec3 &value) {
-    Vec3 copy;
-    copy = value;
-    SubtractFromVec(vec, copy);
-}
-
 static inline void SetFlooredPartyCameraGoal(Player *character, const Vec3 &position) {
     SetPartyCameraGoal(&gGameData->mParties[character->mPartyIndex], FloorCharacterVecToPixel(position));
 }
@@ -186,7 +174,7 @@ void UpdateCharacterAfterMove(Player *character) {
                 Vec3 origin = GetMapOrigin(&character->mAccessMap);
                 Vec3 mapEnd;
                 mapEnd = GetMapSize(&character->mAccessMap);
-                AddCharacterVecCopy(&mapEnd, origin);
+                AddCopyToVec(&mapEnd, origin);
                 if (position.z < origin.z + 0x800) {
                     position.z = origin.z + 0x800;
                 } else if (position.z > mapEnd.z - 0x800) {
@@ -216,7 +204,7 @@ void UpdateCharacterAfterMove(Player *character) {
         Vec3 *previous = &character->mPrevPos;
         Vec3 moved;
         moved = *previous;
-        SubtractCharacterVecCopy(&moved, *character->GetPosition());
+        SubtractVecCopy(&moved, *character->GetPosition());
         s32 distance = GetVecLengthXZ(&moved);
         if (distance <= 0) {
             return;

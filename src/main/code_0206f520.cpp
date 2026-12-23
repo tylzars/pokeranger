@@ -14,17 +14,13 @@
 
 EffectSequencePool *gEffectSequencePool;
 
-static inline u32 GetEffectSeqFileBytes(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 EffectSequenceMgr::EffectSequenceMgr() {
     CompressibleFile file;
     DataFile *table;
     mScriptFile = NULL;
     gEffectSequencePool = this;
     InitAndOpenFile(&file, "ef/effect_sequence_csv.dat");
-    mScriptFile = AllocBlock(GetEffectSeqFileBytes(&file, 1));
+    mScriptFile = AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mScriptFile, 0);
     table = (DataFile *) ::operator new(60);
     if (table != NULL) {

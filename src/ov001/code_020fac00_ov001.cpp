@@ -46,6 +46,7 @@
 #include "code_020d3544.h"
 #include "main/code_020a5584.h"
 #include "highest_bit.h"
+#include "main/min_max.h"
 
 #pragma thumb on
 
@@ -196,14 +197,6 @@ void WarningTitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
-static inline const s32 &WarningTitleMin(const s32 &first, const s32 &second) {
-    return first < second ? first : second;
-}
-
-static inline const s32 &WarningTitleMax(const s32 &first, const s32 &second) {
-    return first < second ? second : first;
-}
-
 static inline void SetWarningTitleBillboardTexture(WarningTitleBillboard *billboard, u32 params) {
     reg_G3_TEXIMAGE_PARAM =
         MakeWarningTitleTexParam(billboard->mFormat, GetHighestBit(billboard->mWidth - 1) - 2,
@@ -268,15 +261,6 @@ void DrawWarningTitleBillboardPartScaled(WarningTitleBillboard *billboard, s32 l
     reg_G3_VTX_XY = leftX | bottomBits;
 }
 
-// A random number below limit, from two steps of the generator.
-static inline s32 WarningTitleRandom(RandomState *random, u32 limit) {
-    u32 high;
-    random->mValue *= RANDOM_MULTIPLIER;
-    high = random->mValue;
-    random->mValue *= RANDOM_MULTIPLIER;
-    return ((u64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
-}
-
 // One intro frame: stars burst out around the pokemonD picture.
 void WarningTitleIntro::Draw(s32 frame) {
     RandomState random;
@@ -298,13 +282,13 @@ void WarningTitleIntro::Draw(s32 frame) {
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     burstClock = (frame + 300) * (frame + 300) * (frame + 300) / 0x493e0;
     first = (burstClock - 250) / 50;
-    star = WarningTitleMax(first, gWarningFirstStarMin);
+    star = Max(first, gWarningFirstStarMin);
     work = burstClock / 50;
     for (; star <= work; star++) {
         random.mSeed = star * 130 + 0x10e1;
         random.mValue = star * 130 + 0x10e1;
         __clear(&position, 12);
-        value = WarningTitleRandom(&random, 0x10000);
+        value = NextRandomBelow(&random, 0x10000);
         axis.x = WarningTitleCos(value);
         axis.y = WarningTitleSin(value);
         axis.z = RandomBelow(&random, FIXED12_UNIT) - 0x800;
@@ -336,7 +320,7 @@ void WarningTitleIntro::Draw(s32 frame) {
         scale = InvertFixed(scale);
     }
     SetWarningTitleBillboardTexture(&mPokemonD, 0x200f0000);
-    scale = WarningTitleMin(gWarningIntroScaleMax, scale);
+    scale = Min(gWarningIntroScaleMax, scale);
     zoom = scale - FIXED12_UNIT;
     reg_G3_MTX_SCALE = zoom / 4;
     reg_G3_MTX_SCALE = zoom / 8;
@@ -351,8 +335,8 @@ void WarningTitleIntro::Draw(s32 frame) {
 // One star in one of four colours; a greater depth draws it smaller.
 void WarningTitleIntro::DrawStar(s32 kind, s32 x, s32 y, s32 depth, s32 scale) {
     u32 color;
-    depth = WarningTitleMax(depth, gWarningStarDepthMin);
-    depth = WarningTitleMin(gWarningStarDepthMax, depth);
+    depth = Max(depth, gWarningStarDepthMin);
+    depth = Min(gWarningStarDepthMax, depth);
     switch (kind) {
         case 0:
             color = COLOR15_WHITE;
@@ -512,7 +496,7 @@ void SetWarningWaveTexCoord(s32 frame, s16 column, s16 row) {
     s32 angle = frame * 200 + (column + row) * 0x960;
     s32 amplitude = row + 5;
     s32 texT = (row << 16) + (amplitude * WarningTitleSin(angle) << 12) / 0x2800;
-    s32 clampedT = WarningTitleMin(gWarningWaveTexTMax, texT);
+    s32 clampedT = Min(gWarningWaveTexTMax, texT);
     u32 texSBits = (u16) (s16) (((column << 16) + (amplitude * WarningTitleCos(angle) << 12) / 0x2800) >> 8);
     u32 texTBits = (u16) (s16) (clampedT >> 8) << 16;
     reg_G3_TEXCOORD = texSBits | texTBits;
@@ -579,8 +563,8 @@ void Sea2::DrawScenery(u32 frame) {
     cosine = WarningTitleCos(swimAngle);
     DrawMantainOrLovecass(0, cosine * 2, -WarningTitleSin(swimAngle) / 2, -2, FIXED12_UNIT, ANGLE_QUARTER_TURN);
     for (swimmer = 0; swimmer < 8; swimmer++) {
-        randomA = WarningTitleRandom(&random, 0x9c4);
-        randomB = WarningTitleRandom(&random, 0x9c4);
+        randomA = NextRandomBelow(&random, 0x9c4);
+        randomB = NextRandomBelow(&random, 0x9c4);
         offsetX = WarningTitleSin(swimAngle);
         offsetY = -WarningTitleCos(swimAngle) / 2;
         DrawMantainOrLovecass(1, randomB + offsetX * 2, offsetY + randomA, -1, FIXED12_UNIT, ANGLE_MINUS_QUARTER_TURN);
@@ -590,18 +574,18 @@ void Sea2::DrawScenery(u32 frame) {
     bubble = 0;
     while (bubble < 32) {
         phase = (bubblePhase + RandomBelow(&random, 0x8000)) & 0xfff;
-        randomA = WarningTitleRandom(&random, 0x1f4000);
+        randomA = NextRandomBelow(&random, 0x1f4000);
         swayAngle = phase * 500;
         bubbleX = randomA + WarningTitleCos(swayAngle) * 2;
-        randomB = WarningTitleRandom(&random, 0x1f4000);
+        randomB = NextRandomBelow(&random, 0x1f4000);
         bubbleY = randomB + WarningTitleSin(swayAngle) * 2;
         DrawBubble(bubbleX, bubbleY, phase, FIXED12_UNIT - RandomBelow(&random, 0x800));
         extraBubble = 0;
         driftAngle = phase * 800;
         for (; extraBubble < RandomBelow(&random, 4); extraBubble++) {
-            randomA = WarningTitleRandom(&random, 0x40);
-            randomB = WarningTitleRandom(&random, 0x40000);
-            offsetX = WarningTitleRandom(&random, 0x40000);
+            randomA = NextRandomBelow(&random, 0x40);
+            randomB = NextRandomBelow(&random, 0x40000);
+            offsetX = NextRandomBelow(&random, 0x40000);
             cosine = WarningTitleCos(driftAngle);
             sine = WarningTitleSin(driftAngle);
             DrawBubble(bubbleX + offsetX - 0x20000 + cosine * 5, bubbleY + randomB - 0x20000 + sine * 5,
@@ -664,21 +648,13 @@ void Sea2::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s
     G3X_InitMtxStack();
 }
 
-static inline const s32 &WarningHopMin(const s32 &first, const s32 &second) {
-    return first < second ? first : second;
-}
-
-static inline const s32 &WarningHopMax(const s32 &first, const s32 &second) {
-    return first < second ? second : first;
-}
-
 void ComputeWarningTitleMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *outX, s32 *outY,
                                  s32 *outFrame) {
     s32 progress = time;
     s32 fraction;
     s32 arc;
     fraction = DivideFixed((time & 0xfff) - 0x200, 0xc00);
-    time = (time & 0xfffff000) | WarningHopMax(WarningHopMin(gWarningHopPhaseMax, fraction), gWarningHopPhaseMin);
+    time = (time & 0xfffff000) | Max(Min(gWarningHopPhaseMax, fraction), gWarningHopPhaseMin);
     *outX = startX + ((_ll_mul(endX - startX, progress) + 0x800) >> 12);
     arc = (s32) ((_ll_mul((progress & 0xfff) << 2, (progress & 0xfff) - FIXED12_UNIT) + 0x800) >> 12) / 0x100;
     *outY = startY + (arc + ((_ll_mul(endY - startY, progress) + 0x800) >> 12));

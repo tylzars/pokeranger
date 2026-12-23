@@ -94,10 +94,6 @@ void QueueMessagePlttLoad(s32 bgNumber, void *source, u32 offset, s32 size) {
     }
 }
 
-static inline u32 GetPaddedFileSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 MessageWindowObject::MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc) : Obj(0) {
     DataFile dataFile;
     CompressibleFile file;
@@ -109,7 +105,7 @@ MessageWindowObject::MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc) : Obj
         case MESSAGE_OBJECT_NEXT_MSG:
             mPaletteCount = 1;
             OpenCompressibleFile(&file, "obj_next_msg.dat");
-            mFileData = AllocBlock(GetPaddedFileSize(&file, 1));
+            mFileData = AllocBlock(GetFileBufferSize(&file, 1));
             ReadFileData(&file, mFileData, 0);
             DC_FlushRange(mFileData, GetFileDataSize(&file));
             LoadDataFileData(&dataFile, mFileData, GetFileDataSize(&file));
@@ -121,7 +117,7 @@ MessageWindowObject::MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc) : Obj
         case MESSAGE_OBJECT_MSG_ICON:
             mPaletteCount = 1;
             OpenCompressibleFile(&file, "obj_msg_icon.dat");
-            mFileData = AllocBlock(GetPaddedFileSize(&file, 1));
+            mFileData = AllocBlock(GetFileBufferSize(&file, 1));
             ReadFileData(&file, mFileData, 0);
             DC_FlushRange(mFileData, GetFileDataSize(&file));
             LoadDataFileData(&dataFile, mFileData, GetFileDataSize(&file));
@@ -433,7 +429,7 @@ void MessageWindow::LoadIconFile(s32 kind) {
                 }
             } else {
                 OpenCompressibleFile(&file, "menu/icon_zukanwaza.dat");
-                mIconFile = AllocBlock(GetPaddedFileSize(&file, 1));
+                mIconFile = AllocBlock(GetFileBufferSize(&file, 1));
                 ReadFileData(&file, mIconFile, 0);
                 DC_FlushRange(mIconFile, GetFileDataSize(&file));
                 LoadDataFileData(&dataFile, mIconFile, GetFileDataSize(&file));

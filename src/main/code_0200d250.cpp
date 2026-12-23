@@ -3,6 +3,7 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_02002e6c.h"
 #include "main/code_020567c4.h"
+#include "main/sin_cos.h"
 
 #pragma thumb off
 
@@ -26,16 +27,6 @@ static inline BOOL PassesFrame(s32 prevFrame, s32 frame, s32 playRate, s32 mark)
         }
     }
     return passed;
-}
-
-static inline Vec3 GetFacingVector(s32 angle) {
-    s32 sine;
-    sine = LookupSin(angle);
-    Vec3 direction;
-    direction.x = -sine;
-    direction.y = 0;
-    direction.z = -LookupCos(angle);
-    return direction;
 }
 
 void Player::UpdateSounds() {

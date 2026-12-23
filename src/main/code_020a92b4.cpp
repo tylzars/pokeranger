@@ -16,10 +16,6 @@
 
 #pragma thumb on
 
-static inline u32 GetTrialFileBytes(CompressibleFile *file, s32 fileCount) {
-    return GetFileDataSize(file) * fileCount;
-}
-
 struct TrialDataFile : DataFile {
     s32 GetTrialCount() {
         return *(s32 *) FindDataFileEntry(this, "trial_max");
@@ -50,7 +46,7 @@ TrialData::TrialData() {
     const void *fileData;
     gTrialData = this;
     InitAndOpenFile(&file, "trial/trial_csv.dat");
-    mFile = AllocBlock(GetTrialFileBytes(&file, 1));
+    mFile = AllocBlock(GetFileTotalSize(&file, 1));
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     fileSize = GetFileDataSize(&file);

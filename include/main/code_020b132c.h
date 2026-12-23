@@ -9,3 +9,31 @@ Vec3 *SubtractFromVec(Vec3 *vec, const Vec3 &other);
 Vec3 *AddToVec(Vec3 *vec, const Vec3 &other);
 Vec3 *CopyVec(Vec3 *vec, const Vec3 *source);
 void SetVec(Vec3 *vec, s32 x, s32 y, s32 z);
+
+static inline void CopyPosition(Vec3 *dst, Vec3 *src) {
+    Vec3 copy;
+    copy.x = src->x;
+    copy.y = src->y;
+    copy.z = src->z;
+    CopyVec(dst, &copy);
+}
+
+static inline void SubtractVecCopy(Vec3 *vec, const Vec3 &value) {
+    Vec3 copy;
+    copy = value;
+    SubtractFromVec(vec, copy);
+}
+
+static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
+    Vec3 copy;
+    copy.x = source->x;
+    copy.y = source->y;
+    copy.z = source->z;
+    SubtractFromVec(target, copy);
+}
+
+static inline void AddCopyToVec(Vec3 *vec, const Vec3 &value) {
+    Vec3 copy;
+    copy = value;
+    AddToVec(vec, copy);
+}

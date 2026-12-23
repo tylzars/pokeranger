@@ -8,16 +8,6 @@
 
 #pragma thumb on
 
-static inline BOOL IsCharacterPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
-    if (map != NULL) {
-        Vec3 point = map->mOrigin;
-        point.x += offsetX << 9;
-        point.y = 0;
-        point.z += offsetZ << 9;
-        return IsXyzNearScreen(map, point.x, point.y, point.z);
-    }
-    return FALSE;
-}
 static inline BOOL IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ) {
     if (map != NULL) {
         Vec3 point = map->mOrigin;
@@ -88,7 +78,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             return;
         }
         if (ignoreScreen == 0 && force == 0) {
-            if (IsCharacterPointNearScreen(map, slot->mCharacterSpawn->mX, slot->mCharacterSpawn->mZ) != 0) {
+            if (IsMapPointNearScreen(map, slot->mCharacterSpawn->mX, slot->mCharacterSpawn->mZ) != 0) {
                 return;
             }
         }

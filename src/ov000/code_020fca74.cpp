@@ -31,6 +31,7 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_020a5584.h"
 #include "highest_bit.h"
+#include "main/min_max.h"
 
 // Two white colours and the 16x8 alpha ramp of the shine.
 static const u16 gShinePalette[2] = {COLOR15_WHITE, COLOR15_WHITE};
@@ -247,14 +248,6 @@ static inline void SetTitleSpriteTexture(TitleBillboard *sprite, u32 params) {
     }
 }
 
-static inline const s32 &TitleMin(const s32 &first, const s32 &second) {
-    return first < second ? first : second;
-}
-
-static inline const s32 &TitleMax(const s32 &first, const s32 &second) {
-    return first < second ? second : first;
-}
-
 // Draws a texel rectangle of the texture centred on (x, y).
 void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right, s16 bottom, s32 x, s32 y, s32 z) {
     x = (x - TITLE_CENTER_X) / 0x80;
@@ -328,7 +321,7 @@ void TitleIntro::Draw(s32 frame) {
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     burstClock = (frame + 300) * (frame + 300) * (frame + 300) / 0x493e0;
     first = (burstClock - 250) / 50;
-    star = TitleMax(first, gFirstStarMin);
+    star = Max(first, gFirstStarMin);
     work = burstClock / 50;
     for (; star <= work; star++) {
         random.mSeed = star * 130 + 0x10e1;
@@ -366,7 +359,7 @@ void TitleIntro::Draw(s32 frame) {
         scale = InvertFixed(scale);
     }
     SetTitleSpriteTexture(&mPokemonD, 0x200f0000);
-    scale = TitleMin(gIntroScaleMax, scale);
+    scale = Min(gIntroScaleMax, scale);
     zoom = scale - FIXED12_UNIT;
     reg_G3_MTX_SCALE = zoom / 4;
     reg_G3_MTX_SCALE = zoom / 8;
@@ -381,8 +374,8 @@ void TitleIntro::Draw(s32 frame) {
 // One star in one of four colours; a greater depth draws it smaller.
 void TitleIntro::DrawStar(s32 kind, s32 x, s32 y, s32 depth, s32 scale) {
     u32 color;
-    depth = TitleMax(depth, gStarDepthMin);
-    depth = TitleMin(gStarDepthMax, depth);
+    depth = Max(depth, gStarDepthMin);
+    depth = Min(gStarDepthMax, depth);
     switch (kind) {
         case 0:
             color = COLOR15_WHITE;
@@ -541,7 +534,7 @@ void SetWaveTexCoord(s32 frame, s16 column, s16 row) {
     s32 angle = frame * 200 + (column + row) * 0x960;
     s32 amplitude = row + 5;
     s32 texT = (row << 16) + ((amplitude * TitleSin(angle)) << 12) / 0x2800;
-    s32 clampedT = TitleMin(gWaveTexTMax, texT);
+    s32 clampedT = Min(gWaveTexTMax, texT);
     s32 texS = (column << 16) + ((amplitude * TitleCos(angle)) << 12) / 0x2800;
     reg_G3_TEXCOORD = (u16) (texS << 8 >> 16) | (u16) (clampedT << 8 >> 16) << 16;
 }
@@ -695,21 +688,13 @@ void Sea::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s3
     G3X_InitMtxStack();
 }
 
-static inline const s32 &HopMin(const s32 &first, const s32 &second) {
-    return first < second ? first : second;
-}
-
-static inline const s32 &HopMax(const s32 &first, const s32 &second) {
-    return first < second ? second : first;
-}
-
 // x and y go from start to end as time goes from 0 to 0x1000, y with an arc added; outFrame picks the pose.
 void ComputeMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *outX, s32 *outY, s32 *outFrame) {
     s32 progress = time;
     s32 fraction;
     s32 arc;
     fraction = DivideFixed((time & 0xfff) - 0x200, 0xc00);
-    time = (time & 0xfffff000) | HopMax(HopMin(gHopPhaseMax, fraction), gHopPhaseMin);
+    time = (time & 0xfffff000) | Max(Min(gHopPhaseMax, fraction), gHopPhaseMin);
     *outX = startX + (s32) ((_ll_mul(endX - startX, progress) + 0x800) >> 12);
     arc = (s32) ((_ll_mul((progress & 0xfff) << 2, (progress & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
     *outY = startY + (arc + (s32) ((_ll_mul(endY - startY, progress) + 0x800) >> 12));
@@ -1202,7 +1187,7 @@ void DrawTitleFade(BOOL isBlack, s16 strength) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     s32 alpha = MUL_FIXED12_ROUNDED(strength, 31);
-    s16 clamped = TitleMin(gFadeAlphaMax, alpha);
+    s16 clamped = Min(gFadeAlphaMax, alpha);
     if (clamped != 0) {
         reg_G3_POLYGON_ATTR = (clamped << 16) | 0x0a0000c0;
         reg_G3_BEGIN_VTXS = 1;

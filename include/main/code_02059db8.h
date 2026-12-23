@@ -229,3 +229,14 @@ static inline BOOL IsVecNearScreen(Map *map, const Vec3 *pos) {
     }
     return FALSE;
 }
+
+static inline BOOL IsMapPointNearScreen(Map *map, s32 offsetX, s32 offsetZ) {
+    if (map != NULL) {
+        Vec3 point = map->mOrigin;
+        point.x += offsetX << 9;
+        point.y = 0;
+        point.z += offsetZ << 9;
+        return IsXyzNearScreen(map, point.x, point.y, point.z);
+    }
+    return FALSE;
+}

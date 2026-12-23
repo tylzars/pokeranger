@@ -29,12 +29,6 @@ static inline Map *FindCollMapAtPosition(Vec3 *pos) {
     return NULL;
 }
 
-static inline MapCellAttr GetMapCellPos(Map *map, Vec3 *pos) {
-    MapCellAttr cell;
-    ComputeMapCellPos(&cell, map, pos);
-    return cell;
-}
-
 u16 *FindBaseMapCell(Vec3 *pos) {
     Map *map = FindCollMapAtPosition(pos);
     if (map != NULL) {
@@ -98,14 +92,6 @@ static inline Vec3 GetMapSpecialBaseFlow(MapSpecial *mapSpecial, Vec3 *pos) {
     zero.y = 0;
     zero.x = 0;
     return zero;
-}
-
-static inline void SubtractFlowVecCopy(Vec3 *vec, Vec3 *subtracted) {
-    Vec3 copy;
-    copy.x = subtracted->x;
-    copy.y = subtracted->y;
-    copy.z = subtracted->z;
-    SubtractFromVec(vec, copy);
 }
 
 s32 GetMapNonFlowCollisionAt(Vec3 *pos) {
@@ -391,7 +377,7 @@ Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
                             center.z = (center.z / 0x2000) << 13;
                             center.z += 0x1000;
                         }
-                        SubtractFlowVecCopy(&center, pos);
+                        SubtractCopyFromVec(&center, pos);
                         center.y = 0;
                         if (GetVecLengthXZ(&center) > 0x200) {
                             ResizeVec(&center, 0x200);

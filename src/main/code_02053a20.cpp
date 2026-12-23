@@ -88,14 +88,6 @@ Vec3Result GetCameraLookAtInMap(MapCamera *camera, Map *map) {
 
 #pragma thumb on
 
-static inline void CopyLookAtPoint(Vec3 *dest, Vec3 *source) {
-    Vec3 copy;
-    copy.x = source->x;
-    copy.y = source->y;
-    copy.z = source->z;
-    CopyVec(dest, &copy);
-}
-
 void MapCamera::PlaceInMap(Map *map) {
     Vec3 lookAt = GetCameraLookAtInMap(this, map);
     lookAt.x &= 0xfffffe00;
@@ -112,7 +104,7 @@ void MapCamera::PlaceInMap(Map *map) {
     position.y += 0x100000;
     position.z += 0x100000;
     SetCameraPosition(&mCamera, &position);
-    CopyLookAtPoint(&mCamera.mLookAt, &lookAt);
+    CopyPosition(&mCamera.mLookAt, &lookAt);
 }
 
 void MapCamera::AdvanceLookAt() {

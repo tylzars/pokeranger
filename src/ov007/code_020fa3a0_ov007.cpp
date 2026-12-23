@@ -280,10 +280,6 @@ ModeDistselectInit::ModeDistselectInit() {
     SetIntrHandler(1, ModeDistselectVBlank);
 }
 
-static inline u32 GetCharmakeBackBufferSize(CompressibleFile *file, s32 count) {
-    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
 ModeDistselect::ModeDistselect()
     : mHeroIcon(0), mHeroineIcon(1), mPromptButtons(0, 2), mMessageWindow(0), mCharmakeBackFile(0), mCharmakeBackBg(0) {
     Vec3 cameraPosition;
@@ -310,7 +306,7 @@ ModeDistselect::ModeDistselect()
     ClearDataFile(&pack);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/charmake_back.dat");
-    mCharmakeBackFile = AllocBlock(GetCharmakeBackBufferSize(&file, 1));
+    mCharmakeBackFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mCharmakeBackFile, 0);
     DC_FlushRange(mCharmakeBackFile, GetFileDataSize(&file));
     LoadDataFileData(&pack, mCharmakeBackFile, GetFileDataSize(&file));

@@ -364,21 +364,6 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
     return NULL;
 }
 
-static inline Map *FindMapAtPosition(Vec3 *position) {
-    MapMgr *mapMgr;
-    s32 i;
-
-    mapMgr = gMapMgr;
-    for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != NULL) {
-            if (mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
-                return mapMgr->mMaps[i];
-            }
-        }
-    }
-    return NULL;
-}
-
 s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
     Map *map;
     PlayerMemberRecord params;

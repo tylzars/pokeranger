@@ -5,6 +5,7 @@
 #include "main/code_02047210.h"
 #include "main/code_020567c4.h"
 #include "main/code_0201dba4.h"
+#include "main/sin_cos.h"
 
 #pragma thumb off
 
@@ -14,16 +15,6 @@ inline void SubtractStoredLookAt(Vec3 *vector, Player *character) {
     lookAt.y = character->mCameraLookAtY;
     lookAt.z = character->mCameraLookAtZ;
     SubtractFromVec(vector, lookAt);
-}
-
-static inline Vec3 GetStepHeadingVector(s32 heading) {
-    s32 sine;
-    sine = LookupSin(heading);
-    Vec3 direction;
-    direction.x = -sine;
-    direction.y = 0;
-    direction.z = -LookupCos(heading);
-    return direction;
 }
 
 void Player::UpdateNoHitTimers() {
@@ -60,7 +51,7 @@ void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
     if (effects.mFirstEffectId != 0 || effects.mSecondEffectId != 0) {
         Vec3 start = *position;
         Vec3 velocity;
-        Vec3 forward = GetStepHeadingVector(heading);
+        Vec3 forward = GetFacingVector(heading);
         velocity = forward;
         EffectHandle first;
         EffectHandle second;

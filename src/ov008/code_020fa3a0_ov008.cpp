@@ -624,10 +624,6 @@ static inline FontHolder *LoadStaffrollFont() {
     return holder;
 }
 
-static inline u32 GetStaffrollFileSize(CompressibleFile *file, s32 count) {
-    return GetFileDataSize(file) * count;
-}
-
 static inline u32 GetStaffrollPaddedSize(CompressibleFile *file, s32 count) {
     return RoundUpToWord(GetFileDataSize(file)) * count;
 }
@@ -763,7 +759,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     }
     VBlankIntrWait();
     InitAndOpenFile(&frameFile, "/staffroll/staffroll_frame_t");
-    data = (u32 *) AllocBlock(GetStaffrollFileSize(&frameFile, 1));
+    data = (u32 *) AllocBlock(GetFileTotalSize(&frameFile, 1));
     ReadFileData(&frameFile, data, 0);
     DC_FlushRange(data, GetFileDataSize(&frameFile));
     GX_BeginLoadTex();
@@ -785,7 +781,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
         FS_CloseFile(&frameFile);
     }
     InitAndOpenFile(&nameFile, "/staffroll/staffroll_name");
-    nameData = AllocBlock(GetStaffrollFileSize(&nameFile, 1));
+    nameData = AllocBlock(GetFileTotalSize(&nameFile, 1));
     ReadFileData(&nameFile, nameData, 0);
     length = GetFileDataSize(&nameFile);
     ClearDataFile(&dataFile);

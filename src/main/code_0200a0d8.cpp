@@ -18,6 +18,7 @@
 #include "main/code_0200cd7c.h"
 #include "main/code_0205611c.h"
 #include "main/code_0201dba4.h"
+#include "main/sin_cos.h"
 
 // Input length that separates no movement from movement.
 #define PLAYER_INPUT_MIN_LENGTH 0x2aa
@@ -101,16 +102,6 @@ static inline Vec3 *ScalePlayerVecValue(const PlayerVec3 &vector, s32 scale) {
 static inline Vec3 GetTidePointOrSame(Map *map, const Vec3 &position) {
     MapSpecial *special = map->mSpecial;
     return special == NULL ? position : special->GetTidePoint(&position);
-}
-
-static inline Vec3 GetStateHeadingVector(s32 heading) {
-    s32 sine;
-    sine = LookupSin(heading);
-    Vec3 direction;
-    direction.x = -sine;
-    direction.y = 0;
-    direction.z = -LookupCos(heading);
-    return direction;
 }
 
 void Player::UpdateCurrentState() {
@@ -743,7 +734,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             value = GetHeading();
-            CopyVec(&mVelocity, &PlayerVec3(GetStateHeadingVector(value)));
+            CopyVec(&mVelocity, &PlayerVec3(GetFacingVector(value)));
             ScaleVec(&mVelocity, 0x222);
             if (mStateFrames > 60 || mStatusValues.mSleepStatus != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
@@ -948,7 +939,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             SetCharacterHeading(this, value);
-            CopyVec(&mVelocity, &PlayerVec3(GetStateHeadingVector(value)));
+            CopyVec(&mVelocity, &PlayerVec3(GetFacingVector(value)));
             ScaleVec(&mVelocity, (mPlayerParams->mRunSpeedMax << 9) / 60);
             mState63VelocityZ = mState63VelocityZ + 142;
             if (mState63VelocityZ > 1280) {
