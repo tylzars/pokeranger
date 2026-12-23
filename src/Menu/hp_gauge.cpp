@@ -551,7 +551,8 @@ void UpdateHpGauge(InfoHpGauge *gauge) {
             gauge->mDropping = FALSE;
             for (i = 0; i < HP_GAUGE_POINT_COUNT; i++) {
                 if (gauge->mPointObjs[i] != NULL) {
-                    if ((u8) (gauge->mPointObjs[i]->mState + 252) <= 1) {
+                    if (gauge->mPointObjs[i]->mState == HP_POINT_DROP_EMPTYING ||
+                        gauge->mPointObjs[i]->mState == HP_POINT_DROP_EMPTIED) {
                         gauge->mDropping = TRUE;
                         break;
                     }

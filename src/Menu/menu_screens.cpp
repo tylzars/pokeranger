@@ -3336,7 +3336,8 @@ void MenuMiniMapNormal::PrintSummary() {
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x180;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
-    SetTextBuffer(&mTextPrinter, 14, 2, (u32 *) ((u8 *) mTextPixels + 0x380));
+    u32 *radarPixels = mTextPixels;
+    SetTextBuffer(&mTextPrinter, 14, 2, radarPixels + 0xe0);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -7975,7 +7976,7 @@ void MenuYakumono::PrintProfile() {
     PrintTextNewline(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40005));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    EnumInt labelSize = (EnumInt) mTextPrinter.mPixelsSize;
+    u16 labelSize = mTextPrinter.mPixelsSize;
     u32 labelDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1560;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, labelDest, labelSize);
     SetTextBuffer(&mTextPrinter, 13, 2, GetTextPixels() + 0x1c0);
@@ -7990,7 +7991,7 @@ void MenuYakumono::PrintProfile() {
     PrintTextCentered(&mTextPrinter,
                       GetKindText(gMessageTextMgr, 1, gYakumonoCsv->mYakumono[yakumonoIndex].mNameTextId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    EnumInt nameSize = (EnumInt) mTextPrinter.mPixelsSize;
+    u16 nameSize = mTextPrinter.mPixelsSize;
     u32 nameDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1c60;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, nameDest, nameSize);
 }
@@ -8750,7 +8751,8 @@ void MenuFile::UpdatePageInput() {
         if (mDetailMovesRemaining != 2) {
             action = GetFileKeyInput();
             if (action != -1) {
-                if (mLastListAction == MENU_FILE_ACTION_KEY_ROW && (u32) (action - MENU_FILE_ACTION_SCROLL_UP) <= 1) {
+                if (mLastListAction == MENU_FILE_ACTION_KEY_ROW &&
+                    (action == MENU_FILE_ACTION_SCROLL_UP || action == MENU_FILE_ACTION_SCROLL_DOWN)) {
                     mLastListAction = action;
                 }
             } else {
@@ -9470,7 +9472,7 @@ void MenuFile::SwapPickedPageButton() {
     button = mPickedButton;
     if (button != 0) {
         if (mPage == MENU_FILE_PAGE_POKEMON || mPage == MENU_FILE_PAGE_YAKUMONO) {
-            if ((u32) (button - 3) <= 1) {
+            if (button == 3 || button == 4) {
                 mPickedButton = ~0;
             } else if (button == 1) {
                 SetZukanIconAnim(mPageButtons[button], 3);
@@ -9762,7 +9764,7 @@ void MenuFile::SlidePageButtonsSideways() {
                 objX = GetObjX(&mPageButtons[i]->mObj);
                 x = objX;
                 y = GetObjY(&mPageButtons[i]->mObj);
-                if ((s16) objX > targetX) {
+                if (x > targetX) {
                     x -= 18;
                     if (x < targetX) {
                         x = targetX;
@@ -9779,7 +9781,7 @@ void MenuFile::SlidePageButtonsSideways() {
                 objX = GetObjX(&mPageButtons[i]->mObj);
                 x = objX;
                 y = GetObjY(&mPageButtons[i]->mObj);
-                if ((s16) objX < 176) {
+                if (x < 176) {
                     x += 18;
                     if (x > 176) {
                         x = 176;
@@ -10012,7 +10014,7 @@ void MenuFile::PrintFileTitle() {
     u32 dest;
     FontHolder *holder;
     SetObjPosition(mPageIconObjs[0], 0, 200);
-    SetTextBuffer(&mTextPrinter, 12, 2, &mListTextPixels);
+    SetTextBuffer(&mTextPrinter, 12, 2, mListTextPixels);
     holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
@@ -10093,14 +10095,14 @@ void MenuFile::PrintFileTitle() {
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x260;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
-    if ((u32) mPage <= 1) {
+    if (mPage == MENU_FILE_PAGE_NONE || mPage == MENU_FILE_PAGE_POKEMON) {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007b);
     } else if (mPage == MENU_FILE_PAGE_YAKUMONO) {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007c);
     } else {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007d);
     }
-    buf = &mListTextPixels;
+    buf = mListTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 2, buf + 0xc0);
     holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
@@ -10118,10 +10120,9 @@ void MenuFile::PrintFileTitle() {
     FreeBlock(textBuffer);
 }
 
-static inline void SetFileRowTextBuffer(TextPrinter *printer, u8 *buffer, u32 tile) {
+static inline void SetFileRowTextBuffer(TextPrinter *printer, u32 *buffer, u32 tile) {
     tile = tile << 5;
-    tile &= ~3;
-    SetTextBuffer(printer, 19, 2, (u32 *) (buffer + tile));
+    SetTextBuffer(printer, 19, 2, buffer + (tile >> 2));
 }
 
 static inline s32 BuildFileEntryNumber(u16 *text, s32 number) {
@@ -10148,7 +10149,7 @@ void MenuFile::PrintFileRows() {
     destTile = 63;
     bufferTile = 0;
     for (i = 0; i < 7; i++) {
-        SetFileRowTextBuffer(&mTextPrinter, (u8 *) this + 0x1bd0, bufferTile);
+        SetFileRowTextBuffer(&mTextPrinter, mListTextPixels + 0x280, bufferTile);
         holder = LoadFont(0);
         SetTextFont(&mTextPrinter, holder->mFont);
         if (((mScroll + i) & 1) != 0) {
@@ -12213,7 +12214,7 @@ void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 ani
     if (menu->mShownPokemonId == 0) {
         menu->mShownSpeciesNo = speciesNo;
         menu->mShownPokemonId = pokemonId;
-        if ((u16) (menu->mShownSpeciesNo + 0xffe4) <= 1) {
+        if (menu->mShownSpeciesNo == SPECIES_NO_DIGDA || menu->mShownSpeciesNo == SPECIES_NO_DAGTRIO) {
             if (animated == 0) {
                 ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "standObjDesc", FALSE);
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_SHOWN;
@@ -12245,7 +12246,7 @@ void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 ani
 
 void MenuCapture::HideMenuCapturePokemon() {
     MenuCapture *menu = this;
-    if ((u16) (menu->mShownSpeciesNo + 0xffe4) <= 1) {
+    if (menu->mShownSpeciesNo == SPECIES_NO_DIGDA || menu->mShownSpeciesNo == SPECIES_NO_DAGTRIO) {
         ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "stand_walkObjDesc", TRUE);
         SetMenuPicturePosition(gMenuMgr, 78, 130 - menu->mPictureBobY);
         menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_TO_WALK;
@@ -12268,7 +12269,7 @@ void MenuCapture::HideMenuCapturePokemon() {
 void UpdateCapturePicture(MenuCapture *owner) {
     MenuCapture *menu = owner;
     s32 x;
-    s32 y;
+    s16 y;
     switch (menu->mPictureState) {
         case MENU_CAPTURE_PICTURE_STATE_NONE:
             if (menu->mPendingPokemonId != 0) {
@@ -12282,8 +12283,8 @@ void UpdateCapturePicture(MenuCapture *owner) {
         case MENU_CAPTURE_PICTURE_STATE_ENTER:
             menu->mPictureFrames += 1;
             x = (s16) GetMenuPictureX(gMenuMgr);
-            y = (s16) GetMenuPictureY(gMenuMgr);
-            y = (s16) (y + menu->mPictureFrames / 3 * 2);
+            y = GetMenuPictureY(gMenuMgr);
+            y = y + menu->mPictureFrames / 3 * 2;
             SetMenuPicturePosition(gMenuMgr, (s16) (x - 4), y);
             if ((s16) (x - 4) <= 78) {
                 menu->mPictureFrames = 0;
@@ -12320,8 +12321,8 @@ void UpdateCapturePicture(MenuCapture *owner) {
         case MENU_CAPTURE_PICTURE_STATE_LEAVE:
             menu->mPictureFrames += 1;
             x = (s16) GetMenuPictureX(gMenuMgr);
-            y = (s16) GetMenuPictureY(gMenuMgr);
-            y = (s16) (y - (4 - menu->mPictureFrames / 3));
+            y = GetMenuPictureY(gMenuMgr);
+            y = y - (4 - menu->mPictureFrames / 3);
             SetMenuPicturePosition(gMenuMgr, (s16) (x - 2), y);
             if ((s16) (x - 2) <= -8) {
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_NONE;
@@ -13219,8 +13220,8 @@ static inline u32 GetClearCheckerRowOffset(u32 row) {
     return row;
 }
 
-static inline u32 GetClearCheckerLabelOffset(u32 rowOffset) {
-    return (u32) rowOffset;
+static inline u32 GetClearCheckerLabelOffset(s32 rowOffset) {
+    return rowOffset;
 }
 
 void MenuClearChecker::SetupHandleBg() {
@@ -14992,7 +14993,7 @@ void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, BOOL reload) {
             LoadDataFileData(&data, buffer, GetFileDataSize(&file));
             fileNames = FindDataFileEntry(&data, "pokemon_filename");
             // These two pictures pick their standing animation by name.
-            if ((u32) (pokemonPictureId - 28) <= 1) {
+            if (pokemonPictureId == SPECIES_NO_DIGDA || pokemonPictureId == SPECIES_NO_DAGTRIO) {
                 LoadSubTextureObjEntry(mgr->mPicture, ((char **) fileNames)[pokemonPictureId], "standObjDesc", 1);
             } else {
                 LoadSubTextureObj(mgr->mPicture, ((char **) fileNames)[pokemonPictureId], 1);

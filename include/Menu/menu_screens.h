@@ -1747,8 +1747,7 @@ public:
 
     /* 0050 */ u32 mDetailTextPixels;
     /* 0054 */ u8 pad_0054[0x117c];
-    /* 11d0 */ u32 mListTextPixels;
-    /* 11d4 */ u8 pad_11d4[0x2b3c];
+    /* 11d0 */ u32 mListTextPixels[0xad0];
     /* 3d10 */ u32 mLabelTextPixels[0xa0];
     /* 3f90 */ TextPrinter mTextPrinter;
     /* 3fb4 */ u32 mPageScreenMap;
