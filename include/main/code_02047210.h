@@ -964,7 +964,7 @@ public:
     /* 0x73cc */ YakumonoMessage *mYakumonoMessages;
 };
 
-static inline Vec3 GetGhostViewOrigin() {
+static inline Vec3 GetViewOrigin() {
     if (gMapMgr->mCurrentMap) {
         return gMapMgr->mCurrentMap->mOrigin;
     }

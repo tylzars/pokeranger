@@ -108,17 +108,6 @@ static inline BOOL HasYakumonoExtras(Yakumono *yakumono) {
     return result;
 }
 
-static inline BOOL IsStartSelfSpawning(Yakumono *yakumono) {
-    int result = 0;
-    YakumonoListEntry *info = *(YakumonoListEntry *const *) &yakumono->mListEntry;
-    if (info != NULL) {
-        if (info->mAutoReacts != 0) {
-            result = 1;
-        }
-    }
-    return result;
-}
-
 // Points behind the depth set with the segment chain are not shown
 BOOL IsYakumonoPointHidden(Yakumono *yakumono, Vec3 *point) {
     return point->z < yakumono->mClipZ;
@@ -246,7 +235,7 @@ void Yakumono::UpdateMoveInput() {
 void StartYakumonoSpawnAction(Yakumono *yakumono) {
     s32 i;
     if (yakumono->mState == YAKUMONO_STATE_REST && yakumono->mListEntry != NULL && yakumono->mYakumonoData != NULL) {
-        if (IsStartSelfSpawning(yakumono) != FALSE) {
+        if (IsInitSelfSpawning(yakumono) != FALSE) {
             for (i = 0; i < 4; i++) {
                 YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
                 if (action->mSpecies != 0) {
@@ -302,7 +291,7 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono) {
                 offset.x = partyPosition->x;
                 offset.y = partyPosition->y;
                 offset.z = partyPosition->z;
-                SubtractCopyFromVec(&offset, yakumono->GetPosition());
+                SubtractVec(&offset, yakumono->GetPosition());
                 if (VEC_Mag(&offset) < yakumono->mReactionSpawns[i].mTriggerDistance) {
                     YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
                     ClearYakumonoTotals(yakumono);

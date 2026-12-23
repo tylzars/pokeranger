@@ -41,17 +41,6 @@ static inline BOOL IsSelfSpawning(Yakumono *yakumono) {
     return result;
 }
 
-static inline BOOL IsSelfSpawningConst(const Yakumono *yakumono) {
-    int result = 0;
-    YakumonoListEntry *info = yakumono->mListEntry;
-    if (info != NULL) {
-        if (info->mAutoReacts != 0) {
-            result = 1;
-        }
-    }
-    return result;
-}
-
 static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     if (yakumono == NULL) {
         return FALSE;
@@ -59,7 +48,7 @@ static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     if (yakumono->mControl != NULL) {
         return FALSE;
     }
-    if (!IsSelfSpawningConst(yakumono)) {
+    if (!IsInitSelfSpawning(yakumono)) {
         return FALSE;
     }
     if (gModeMgr->IsDraggingOrHelping() != FALSE) {

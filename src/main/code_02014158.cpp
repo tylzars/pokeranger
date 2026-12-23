@@ -195,7 +195,7 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     toTarget.x = control->mFollowPoint.x;
     toTarget.y = control->mFollowPoint.y;
     toTarget.z = control->mFollowPoint.z;
-    SubtractCopyFromVec(&toTarget, &followerPos);
+    SubtractVec(&toTarget, &followerPos);
     distance = VEC_Mag(&toTarget);
     if (control->mFollowMoving != 0) {
         if (distance < 0x800) {

@@ -79,14 +79,6 @@ void DrawCharacterShadow(Player *character) {
 
 enum ProbeFlag { PROBE_FLAG_OFF, PROBE_FLAG_ON };
 
-static inline s32 GetCharacterFlowCollisionBitsAt(MapColl &probe, Vec3 *point) {
-    s32 bits = GetProbeCollisionBitsAt(probe, point, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
-    if ((bits & MAP_ATTR_FLOW) == 0) {
-        bits = 0;
-    }
-    return bits;
-}
-
 enum MapHeightValue { MAP_HEIGHT_ZERO };
 
 // Where a character will be next frame, with its velocity, flow push and the map's edges applied.
@@ -149,7 +141,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
         flowLocked = PROBE_FLAG_OFF;
         onFlow = PROBE_FLAG_OFF;
         if (pushLength > 0) {
-            if (GetCharacterFlowCollisionBitsAt(*character, &position) & MAP_ATTR_FLOW) {
+            if (GetProbeFlowBits(*character, &position) & MAP_ATTR_FLOW) {
                 onFlow = PROBE_FLAG_ON;
             }
         }

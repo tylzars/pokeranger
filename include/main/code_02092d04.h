@@ -256,3 +256,14 @@ struct Yakumono : public Character {
     /* 69c */ s32 mAbilityPokemonId;
     /* 6a0 */ ObjDescEntry *mAbilityObjDescs[19];
 };
+
+static inline BOOL IsInitSelfSpawning(const Yakumono *yakumono) {
+    int result = 0;
+    YakumonoListEntry *info = yakumono->mListEntry;
+    if (info != NULL) {
+        if (info->mAutoReacts != 0) {
+            result = 1;
+        }
+    }
+    return result;
+}

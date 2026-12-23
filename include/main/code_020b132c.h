@@ -24,12 +24,12 @@ static inline void SubtractVecCopy(Vec3 *vec, const Vec3 &value) {
     SubtractFromVec(vec, copy);
 }
 
-static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
+static inline void SubtractVec(Vec3 *vec, const Vec3 *subtracted) {
     Vec3 copy;
-    copy.x = source->x;
-    copy.y = source->y;
-    copy.z = source->z;
-    SubtractFromVec(target, copy);
+    copy.x = subtracted->x;
+    copy.y = subtracted->y;
+    copy.z = subtracted->z;
+    SubtractFromVec(vec, copy);
 }
 
 static inline void AddCopyToVec(Vec3 *vec, const Vec3 &value) {

@@ -1393,7 +1393,7 @@ void UpdateGhostLine(CaptureLine *line) {
                 } else {
                     if (GetGhostWanderDistance(&line->mGhostEffects[i].mWanderPos, &pos) < 0x800) {
                         Vec3 origin;
-                        origin = GetGhostViewOrigin();
+                        origin = GetViewOrigin();
                         s32 x = RandomBelow(&gMapMgr->mRandom, 256);
                         value = RandomBelow(&gMapMgr->mRandom, 192);
                         SetVec(&wanderPos, origin.x + ((x + 8) << 9), 0, origin.z + ((value + 3) << 9));
@@ -1688,7 +1688,7 @@ void UpdateKooriPoints(CaptureLine *line) {
         Vec3 effectPos;
         s32 x;
         s32 z;
-        const Vec3 &viewOrigin = GetGhostViewOrigin();
+        const Vec3 &viewOrigin = GetViewOrigin();
         x = viewOrigin.x;
         z = viewOrigin.z;
         if (line->mKooriPoints[i].mPresent != FALSE) {
@@ -1940,7 +1940,7 @@ void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 lo
     EffectHandle denkiEffect;
     EffectHandle kooriEffect;
     s32 i;
-    viewOrigin = GetGhostViewOrigin();
+    viewOrigin = GetViewOrigin();
     SetVec(&effectPos, viewOrigin.x + ((centerX + 8) << 9), 0, viewOrigin.z + ((centerY + 3) << 9));
     switch (line->mType) {
         case 9:

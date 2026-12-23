@@ -26,10 +26,6 @@ MessageBitmap::~MessageBitmap() {
 
 #pragma thumb on
 
-static inline void *AllocMessageBytes(s32 count, s32 size) {
-    return AllocBlock(count * size);
-}
-
 void SetMessageProportional(MessageBitmap *bitmap, s32 proportional) {
     if (proportional != 0) {
         bitmap->mFlags |= MESSAGE_BITMAP_PROPORTIONAL;

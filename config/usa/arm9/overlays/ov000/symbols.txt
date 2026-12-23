@@ -70,8 +70,8 @@ _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x02100fa0 local
 gFileMenuTextColors kind:data(any) addr:0x02100fac local
 gFileMenuHighlightColors kind:data(any) addr:0x02100fb8 local
 gShinePalette kind:data(any) addr:0x02100fc4 local
-@6645 kind:data(any) addr:0x02100fc8 local
-@6664 kind:data(any) addr:0x02100fe8 local
+@6655 kind:data(any) addr:0x02100fc8 local
+@6674 kind:data(any) addr:0x02100fe8 local
 gShineTexels kind:data(any) addr:0x02101008 local
 _ZTS9ModeTitle kind:data(any) addr:0x021010a0 weak
 _ZTI13ModeTitleInit kind:data(any) addr:0x021010ac weak
@@ -92,16 +92,16 @@ _ZTV14MenuFileSelect kind:data(any) addr:0x02101214
 data_ov000_0210121c kind:data(any) addr:0x0210121c
 _ZTV9ModeTitle kind:data(any) addr:0x02101284
 data_ov000_0210128c kind:data(any) addr:0x0210128c
-@8064 kind:data(any) addr:0x0210146c local
-@8065 kind:data(any) addr:0x02101488 local
-@8066 kind:data(any) addr:0x02101498 local
-@8067 kind:data(any) addr:0x021014b4 local
-@8068 kind:data(any) addr:0x021014d0 local
-@8069 kind:data(any) addr:0x021014e8 local
-@8091 kind:data(any) addr:0x02101508 local
-@8092 kind:data(any) addr:0x02101520 local
-@8114 kind:data(any) addr:0x02101530 local
-@8115 kind:data(any) addr:0x0210154c local
+@8074 kind:data(any) addr:0x0210146c local
+@8075 kind:data(any) addr:0x02101488 local
+@8076 kind:data(any) addr:0x02101498 local
+@8077 kind:data(any) addr:0x021014b4 local
+@8078 kind:data(any) addr:0x021014d0 local
+@8079 kind:data(any) addr:0x021014e8 local
+@8101 kind:data(any) addr:0x02101508 local
+@8102 kind:data(any) addr:0x02101520 local
+@8124 kind:data(any) addr:0x02101530 local
+@8125 kind:data(any) addr:0x0210154c local
 _ZTV13ModeTitleInit kind:data(any) addr:0x02101564 weak
 data_ov000_0210156c kind:data(any) addr:0x0210156c
 _ZTV18ModeTitleMsgWindow kind:data(any) addr:0x0210174c weak

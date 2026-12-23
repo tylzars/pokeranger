@@ -2728,7 +2728,7 @@ BOOL AreFollowerControlsDone(Party *party) {
                 offset.x = (s32) originX;
                 offset.y = (s32) originY;
                 offset.z = (s32) originZ;
-                SubtractCopyFromVec(&offset, follower->GetPosition());
+                SubtractVec(&offset, follower->GetPosition());
                 if (GetVecLengthXZ(&offset) >= 0x1000) {
                     if (follower->mControl == NULL) {
                         return TRUE;
@@ -2783,7 +2783,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     offset.x = target.x;
                     offset.y = target.y;
                     offset.z = target.z;
-                    SubtractCopyFromVec(&offset, memberCharacter->GetPosition());
+                    SubtractVec(&offset, memberCharacter->GetPosition());
                     offset.y = 0;
                     // Far followers get a run speed that grows with their distance; near ones keep their own.
                     if (GetVecLengthXZ(&offset) < 0x2000) {

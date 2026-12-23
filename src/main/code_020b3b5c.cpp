@@ -92,17 +92,12 @@ BOOL WriteSaveFileRef(SaveFileRef *ref, void *data, u8 isAsync, ...) {
     return FALSE;
 }
 
-static inline s32 CallSplitWriteSaveFileEntry(SaveStore *store, SaveFileRef *ref, void *data, u8 isAsync, u8 isSplit,
-                                              SaveCopyHeader *header) {
-    return WriteSaveFileEntry(store, ref->mEntry, data, isAsync, isSplit, header);
-}
-
 // Leaves the last 64 bytes out; WriteSaveFileRefTail writes them.
 BOOL WriteSaveFileRefExceptTail(SaveFileRef *ref, void *data, ...) {
     s32 result;
     SaveCopyHeader header;
     if (ref->mEntry != NULL) {
-        result = CallSplitWriteSaveFileEntry(gSaveStore, ref, data, TRUE, TRUE, &header);
+        result = CallWriteSaveFileEntry(gSaveStore, ref, data, TRUE, TRUE, &header);
         if (result == 0) {
             ref->mHasSavedStamp = 1;
             ref->mSavedTime = header.mTime;

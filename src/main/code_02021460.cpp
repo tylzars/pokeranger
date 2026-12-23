@@ -155,17 +155,6 @@ void DrawLineLoops(CaptureLine *line) {
     }
 }
 
-static inline Vec3 GetLoopViewOrigin() {
-    Vec3 zero;
-    if (gMapMgr->mCurrentMap != NULL) {
-        return gMapMgr->mCurrentMap->mOrigin;
-    }
-    zero.z = 0;
-    zero.y = 0;
-    zero.x = 0;
-    return zero;
-}
-
 // Counts a loop for every capturable Pokemon the drawn loop surrounds; TRUE when there is one.
 BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount) {
     Vec3 viewOrigin;
@@ -176,7 +165,7 @@ BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCoun
     s32 i;
     s32 k;
     LinePoint *point;
-    viewOrigin = GetLoopViewOrigin();
+    viewOrigin = GetViewOrigin();
     insideCount = 0;
     for (character = ((const MapMgr *) gMapMgr)->mCurrentMap->GetPokemonList()->mFirst; character != NULL;
          character = character->mNext) {

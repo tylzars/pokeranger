@@ -547,17 +547,6 @@ extern "C" BOOL ComputeLineCrossPoint(s32 startX, s32 startY, s32 endX, s32 endY
     return TRUE;
 }
 
-static inline Vec3 GetParticleViewOrigin() {
-    Vec3 zeroVec;
-    if (gMapMgr->mCurrentMap != NULL) {
-        return gMapMgr->mCurrentMap->mOrigin;
-    }
-    zeroVec.z = 0;
-    zeroVec.y = 0;
-    zeroVec.x = 0;
-    return zeroVec;
-}
-
 // Sends particles from a newly drawn loop toward the Pokemon inside it.
 extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
     Vec3 pokemonPos, destPos;
@@ -576,7 +565,7 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
 
     loopIndex = line->mLoopIndex;
     particleKind = pokemon->IgnoresLoops() == 1 ? 8 : 7;
-    const Vec3 &viewOrigin = GetParticleViewOrigin();
+    const Vec3 &viewOrigin = GetViewOrigin();
     originX = viewOrigin.x;
     originZ = viewOrigin.z;
     worldPos = pokemon->GetShapePosition();

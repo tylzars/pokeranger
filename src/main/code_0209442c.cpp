@@ -103,17 +103,6 @@ inline YakumonoCommandRunner::YakumonoCommandRunner() {
     ResetYakumonoCommands(this);
 }
 
-static inline BOOL IsInitSelfSpawning(const Yakumono *yakumono) {
-    int result = 0;
-    YakumonoListEntry *info = yakumono->mListEntry;
-    if (info != NULL) {
-        if (info->mAutoReacts != 0) {
-            result = 1;
-        }
-    }
-    return result;
-}
-
 static inline YakumonoListEntry *GetYakumonoListEntry(YakumonoCsv *csv, EnumInt index) {
     return csv->mYakumonoList[index].mEntry;
 }

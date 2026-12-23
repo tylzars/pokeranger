@@ -252,7 +252,7 @@ void Item::UpdateCurrentState() {
                 flyPos.y = position->y;
                 flyPos.z = position->z;
                 flyPos.y += 0x4000;
-                SubtractCopyFromVec(&flyPos, GetPosition());
+                SubtractVec(&flyPos, GetPosition());
                 DivideVec(&flyPos, 0x2000);
                 AddCopyToVec(&flyPos, *GetPosition());
                 SetPosition(&flyPos);
@@ -272,7 +272,7 @@ void Item::UpdateCurrentState() {
                 homePos.y = position->y;
                 homePos.z = position->z;
                 homePos.y += 0x5000;
-                SubtractCopyFromVec(&homePos, GetPosition());
+                SubtractVec(&homePos, GetPosition());
                 DivideVec(&homePos, divisor);
                 AddCopyToVec(&homePos, *GetPosition());
                 SetPosition(&homePos);

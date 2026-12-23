@@ -5131,10 +5131,6 @@ void MenuMissionQuestBase::PrintDetail() {
     FreeBlock(labelBuffer);
 }
 
-static inline BOOL IsMissionBaseFileOpen(CompressibleFile *file, s32 closedResult) {
-    return (file->mStat & 0x10) != 0 ? TRUE : closedResult;
-}
-
 // Slides the page off to one side, changes the mission while it is out of sight, then slides the new page in.
 void MenuMissionQuestBase::UpdatePageScroll() {
     switch (mScrollState) {
@@ -5300,7 +5296,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
     mTitleIcon.mMoveTimer = 8;
     zero = 0;
     mTitleIcon.mDelayTimer = zero;
-    if (IsMissionBaseFileOpen(&file, zero)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }
@@ -5476,7 +5472,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     mTitleIcon.mMoveTimer = 30;
     zero = 0;
     mTitleIcon.mDelayTimer = zero;
-    if (IsMissionBaseFileOpen(&file, zero)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }
@@ -5595,17 +5591,13 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     mTitleIcon.mMoveTimer = 30;
     zero = 0;
     mTitleIcon.mDelayTimer = zero;
-    if (IsMissionBaseFileOpen(&file, zero)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }
 
-static inline BOOL IsSetUpLabelFontFileOpen(CompressibleFile *file, s32 closedResult) {
-    return (file->mStat & 0x10) != 0 ? TRUE : closedResult;
-}
-
 // Returns the shared font holder, loading the menu font the first time.
-static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32 widthMaxSize, s32 closedResult) {
+static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32 widthMaxSize) {
     CompressibleFile file;
     FontTableRow *fontRow;
     const char *widthFileName;
@@ -5642,7 +5634,7 @@ static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, widthMaxSize);
             DC_FlushRange(font->mWidths, size);
-            if (IsSetUpLabelFontFileOpen(&file, closedResult) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -6032,7 +6024,6 @@ void MenuSetUpBase::PrintButtonLabels() {
     s32 firstRow = 0;
     s32 glyphMaxSize = 0;
     s32 widthMaxSize = 0;
-    s32 closedResult = 0;
     s32 appendPos = 0;
     s32 zero = 0;
     s32 textStart = 0;
@@ -6045,7 +6036,7 @@ void MenuSetUpBase::PrintButtonLabels() {
         s32 dest;
         s32 tileCount;
         SetTextBuffer(&mTextPrinter, label->mWidth, label->mHeight, (u32 *) (mLabelPixels + pixelOffset));
-        holder = LoadSetUpLabelFont(firstRow, glyphMaxSize, widthMaxSize, closedResult);
+        holder = LoadSetUpLabelFont(firstRow, glyphMaxSize, widthMaxSize);
         SetTextFont(&mTextPrinter, holder->mFont);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextColors(&mTextPrinter, label->mTextColor, label->mSecondColor, label->mBackColor);

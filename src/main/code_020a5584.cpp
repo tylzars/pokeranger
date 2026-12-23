@@ -48,19 +48,12 @@
 #include "main/code_0201a104.h"
 #include "main/code_0209abc0.h"
 #include "main/code_020d93b4.h"
+#include "main/code_020b2bfc.h"
 
 #pragma thumb on
 
 StreamSound *gStreamSound;
 MicrophoneHistory *gMicrophoneHistory;
-
-static inline s32 RandomWalkNextRandomBelow(RandomState *random, u32 limit) {
-    u32 high;
-    random->mValue *= RANDOM_MULTIPLIER;
-    high = random->mValue;
-    random->mValue *= RANDOM_MULTIPLIER;
-    return (u64) ((s64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
-}
 
 inline Control::~Control() {
     mInUse = 0;
@@ -225,7 +218,7 @@ s32 FindNearestPlayerIndex(Vec3 *position, s32 range) {
         delta.x = partyPosition->x;
         delta.y = partyPosition->y;
         delta.z = partyPosition->z;
-        SubtractCopyFromVec(&delta, position);
+        SubtractVec(&delta, position);
         distance = GetVecLengthXZ(&delta);
         if (range > distance) {
             range = distance;
@@ -324,8 +317,8 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
         mTargetPosition.y = mHomeY;
         mTargetPosition.z = mHomeZ;
         span = range * 2 - 1;
-        mTargetPosition.x += RandomWalkNextRandomBelow(&gMapMgr->mRandom, span) - (range = range - 1u);
-        mTargetPosition.z += RandomWalkNextRandomBelow(&gMapMgr->mRandom, span) - range;
+        mTargetPosition.x += NextRandomBelow(&gMapMgr->mRandom, span) - (range = range - 1u);
+        mTargetPosition.z += NextRandomBelow(&gMapMgr->mRandom, span) - range;
         mDone = 0;
     }
     ControlWalk::func_v2(ownerAddress);

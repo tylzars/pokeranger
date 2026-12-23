@@ -43,8 +43,6 @@ static s32 gPulseKiriAlphaMin = 30;
 static s32 gPulsePauseFrameCount = 180;
 static s32 gPulseAnglePerFrame = 364;
 
-static inline void WriteZentaiVtxXY(s16 x, s16 y);
-
 // Returns the buffer for a wipe file name, evicting the least recently used of five when full.
 void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     s32 i;
@@ -686,9 +684,6 @@ void FadeOutMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
     view->mFastScroll = FALSE;
 }
 
-static inline void WriteCircleVtxXY(s16 x, s16 y) {
-    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x, y);
-}
 // The fast scroll does not run: mFastScroll is only ever set to FALSE.
 void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     s32 start;
@@ -1549,35 +1544,35 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
         WriteTexCoord(texEdge, texEdge);
         WriteVertex(x - 0x2d00, x + 0x2d00, 0);
         WriteTexCoord(texEdge, 0);
-        WriteCircleVtxXY(x - 0x2d00, y);
+        WriteVertexXY(x - 0x2d00, y);
         WriteTexCoord(0, 0);
-        WriteCircleVtxXY(x, y);
+        WriteVertexXY(x, y);
         WriteTexCoord(0, texEdge);
-        WriteCircleVtxXY(x, y + 0x2d00);
+        WriteVertexXY(x, y + 0x2d00);
         WriteTexCoord(texEdge, 0);
         WriteVertex(x - 0x2d00, y, 0);
         WriteTexCoord(texEdge, texEdge);
-        WriteCircleVtxXY(x - 0x2d00, y - 0x2d00);
+        WriteVertexXY(x - 0x2d00, y - 0x2d00);
         WriteTexCoord(0, texEdge);
-        WriteCircleVtxXY(x, y - 0x2d00);
+        WriteVertexXY(x, y - 0x2d00);
         WriteTexCoord(0, 0);
-        WriteCircleVtxXY(x, y);
+        WriteVertexXY(x, y);
         WriteTexCoord(0, texEdge);
         WriteVertex(x, y + 0x2d00, 0);
         WriteTexCoord(0, 0);
-        WriteCircleVtxXY(x, y);
+        WriteVertexXY(x, y);
         WriteTexCoord(texEdge, 0);
-        WriteCircleVtxXY(x + 0x2d00, y);
+        WriteVertexXY(x + 0x2d00, y);
         WriteTexCoord(texEdge, texEdge);
-        WriteCircleVtxXY(x + 0x2d00, y + 0x2d00);
+        WriteVertexXY(x + 0x2d00, y + 0x2d00);
         WriteTexCoord(0, 0);
         WriteVertex(x, y, 0);
         WriteTexCoord(0, texEdge);
-        WriteCircleVtxXY(x, y - 0x2d00);
+        WriteVertexXY(x, y - 0x2d00);
         WriteTexCoord(texEdge, texEdge);
-        WriteCircleVtxXY(x + 0x2d00, y - 0x2d00);
+        WriteVertexXY(x + 0x2d00, y - 0x2d00);
         WriteTexCoord(texEdge, 0);
-        WriteCircleVtxXY(x + 0x2d00, y);
+        WriteVertexXY(x + 0x2d00, y);
         reg_G3_END_VTXS = 0;
         return;
     }
@@ -1717,35 +1712,35 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     WriteTexCoord(texEdge, texEdge);
     WriteVertex(x - 0x2000, z + 0x2000, 0);
     WriteTexCoord(0x800, texEdge);
-    WriteZentaiVtxXY(x, z + 0x2000);
+    WriteVertexXY(x, z + 0x2000);
     WriteTexCoord(0x800, 0x800);
-    WriteZentaiVtxXY(x, z);
+    WriteVertexXY(x, z);
     WriteTexCoord(texEdge, 0x800);
-    WriteZentaiVtxXY(x - 0x2000, z);
+    WriteVertexXY(x - 0x2000, z);
     WriteTexCoord(0x800, texEdge);
     WriteVertex(x, z + 0x2000, 0);
     WriteTexCoord(texEdge, texEdge);
-    WriteZentaiVtxXY(x + 0x2000, z + 0x2000);
+    WriteVertexXY(x + 0x2000, z + 0x2000);
     WriteTexCoord(texEdge, 0x800);
-    WriteZentaiVtxXY(x + 0x2000, z);
+    WriteVertexXY(x + 0x2000, z);
     WriteTexCoord(0x800, 0x800);
-    WriteZentaiVtxXY(x, z);
+    WriteVertexXY(x, z);
     WriteTexCoord(texEdge, 0x800);
     WriteVertex(x - 0x2000, z, 0);
     WriteTexCoord(0x800, 0x800);
-    WriteZentaiVtxXY(x, z);
+    WriteVertexXY(x, z);
     WriteTexCoord(0x800, texEdge);
-    WriteZentaiVtxXY(x, z - 0x2000);
+    WriteVertexXY(x, z - 0x2000);
     WriteTexCoord(texEdge, texEdge);
-    WriteZentaiVtxXY(x - 0x2000, z - 0x2000);
+    WriteVertexXY(x - 0x2000, z - 0x2000);
     WriteTexCoord(0x800, 0x800);
     WriteVertex(x, z, 0);
     WriteTexCoord(texEdge, 0x800);
-    WriteZentaiVtxXY(x + 0x2000, z);
+    WriteVertexXY(x + 0x2000, z);
     WriteTexCoord(texEdge, texEdge);
-    WriteZentaiVtxXY(x + 0x2000, z - 0x2000);
+    WriteVertexXY(x + 0x2000, z - 0x2000);
     WriteTexCoord(0x800, texEdge);
-    WriteZentaiVtxXY(x, z - 0x2000);
+    WriteVertexXY(x, z - 0x2000);
     reg_G3_END_VTXS = 0;
 }
 
@@ -1875,9 +1870,6 @@ MapWeatherSet::~MapWeatherSet() {
     mFileCount = 0;
 }
 
-static inline void WriteZentaiVtxXY(s16 x, s16 y) {
-    reg_G3_VTX_XY = PACK_HALFWORDS_S16(x, y);
-}
 void SetMapWeatherKomorebiLevel(MapWeatherLayers *view, s32 level) {
     view->mKomorebi.mLevel = level;
 }

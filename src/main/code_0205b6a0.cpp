@@ -809,7 +809,7 @@ s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *o
         toCenter.x = spot->mX;
         toCenter.y = spot->mY;
         toCenter.z = spot->mZ;
-        SubtractCopyFromVec(&toCenter, position);
+        SubtractVec(&toCenter, position);
         distance = VEC_Mag(&toCenter);
         if (distance < outer) {
             if (distance < inner) {

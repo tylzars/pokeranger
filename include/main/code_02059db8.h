@@ -9,6 +9,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
+#include "main/code_020b132c.h"
 #define SPAWN_RESPAWN_FRAMES 0x708
 #define SPAWN_KIND_YAKUMONO 0
 #define SPAWN_KIND_POKEMON 1
@@ -164,14 +165,6 @@ struct MapSpawnMgr {
 };
 
 void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 ignoreScreen, u8 force);
-
-static inline void SubtractVec(Vec3 *vec, const Vec3 *subtracted) {
-    Vec3 copy;
-    copy.x = subtracted->x;
-    copy.y = subtracted->y;
-    copy.z = subtracted->z;
-    SubtractFromVec(vec, copy);
-}
 
 static inline BOOL IsNearAnyPlayer(const Vec3 *pos) {
     s32 i;

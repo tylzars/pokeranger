@@ -32,6 +32,7 @@
 #include "main/code_020a5584.h"
 #include "highest_bit.h"
 #include "main/min_max.h"
+#include "main/code_020b2bfc.h"
 
 // Two white colours and the 16x8 alpha ramp of the shine.
 static const u16 gShinePalette[2] = {COLOR15_WHITE, COLOR15_WHITE};
@@ -291,15 +292,6 @@ void DrawTitleBillboardPartScaled(TitleBillboard *sprite, s32 left, s16 top, s32
     reg_G3_VTX_XY = leftX | bottomBits;
 }
 
-// A random number below limit, from two steps of the generator.
-static inline s32 TitleRandom(RandomState *random, u32 limit) {
-    u32 high;
-    random->mValue *= RANDOM_MULTIPLIER;
-    high = random->mValue;
-    random->mValue *= RANDOM_MULTIPLIER;
-    return (u64) ((s64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
-}
-
 // One intro frame: stars burst out around the pokemonD picture.
 void TitleIntro::Draw(s32 frame) {
     RandomState random;
@@ -327,7 +319,7 @@ void TitleIntro::Draw(s32 frame) {
         random.mSeed = star * 130 + 0x10e1;
         random.mValue = star * 130 + 0x10e1;
         __clear(&position, 12);
-        value = TitleRandom(&random, 0x10000);
+        value = NextRandomBelow(&random, 0x10000);
         axis.x = TitleCos(value);
         axis.y = TitleSin(value);
         axis.z = RandomBelow(&random, 0x1000) - 0x800;
@@ -599,8 +591,8 @@ void Sea::DrawScenery(u32 frame) {
     cosine = TitleCos(swimAngle);
     DrawMantainOrLovecass(0, cosine * 2, -TitleSin(swimAngle) / 2, -2, FIXED12_UNIT, ANGLE_QUARTER_TURN);
     for (swimmer = 0; swimmer < 8; swimmer++) {
-        randomA = TitleRandom(&random, 0x9c4);
-        randomB = TitleRandom(&random, 0x9c4);
+        randomA = NextRandomBelow(&random, 0x9c4);
+        randomB = NextRandomBelow(&random, 0x9c4);
         offsetX = TitleSin(swimAngle);
         offsetY = -TitleCos(swimAngle) / 2;
         DrawMantainOrLovecass(1, randomB + offsetX * 2, offsetY + randomA, -1, FIXED12_UNIT, ANGLE_MINUS_QUARTER_TURN);
@@ -609,18 +601,18 @@ void Sea::DrawScenery(u32 frame) {
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     for (bubble = 0; bubble < 32; bubble++) {
         phase = (bubblePhase + RandomBelow(&random, 0x8000)) & 0xfff;
-        randomA = TitleRandom(&random, 0x1f4000);
+        randomA = NextRandomBelow(&random, 0x1f4000);
         swayAngle = phase * 500;
         bubbleX = randomA + TitleCos(swayAngle) * 2;
-        randomB = TitleRandom(&random, 0x1f4000);
+        randomB = NextRandomBelow(&random, 0x1f4000);
         bubbleY = randomB + TitleSin(swayAngle) * 2;
         DrawBubble(bubbleX, bubbleY, phase, FIXED12_UNIT - RandomBelow(&random, 0x800));
         extraBubble = 0;
         driftAngle = phase * 800;
         for (; extraBubble < RandomBelow(&random, 4); extraBubble++) {
-            randomA = TitleRandom(&random, 0x40);
-            randomB = TitleRandom(&random, 0x40000);
-            offsetX = TitleRandom(&random, 0x40000);
+            randomA = NextRandomBelow(&random, 0x40);
+            randomB = NextRandomBelow(&random, 0x40000);
+            offsetX = NextRandomBelow(&random, 0x40000);
             cosine = TitleCos(driftAngle);
             sine = TitleSin(driftAngle);
             DrawBubble(bubbleX + offsetX - 0x20000 + cosine * 5, bubbleY + randomB - 0x20000 + sine * 5,

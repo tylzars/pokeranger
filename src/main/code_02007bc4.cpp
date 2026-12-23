@@ -33,7 +33,7 @@ s32 Player::StartLaunchToward(Vec3 *goal) {
     offset.x = goal->x;
     offset.y = goal->y;
     offset.z = goal->z;
-    SubtractCopyFromVec(&offset, GetPosition());
+    SubtractVec(&offset, GetPosition());
     offset.y = 0;
     s32 distance = VEC_Mag(&offset);
     s32 deceleration = (mPlayerParams->mJumpMoveDecel << 9) / 3600;

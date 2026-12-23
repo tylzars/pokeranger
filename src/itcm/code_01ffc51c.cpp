@@ -165,7 +165,7 @@ extern "C" BOOL SweepProbeAgainstWalls(MapColl &probe, Vec3 *start, Vec3 *target
     delta.x = start->x;
     delta.y = start->y;
     delta.z = start->z;
-    SubtractCopyFromVec(&delta, target);
+    SubtractVec(&delta, target);
     GetVecLengthXZ(&delta);
     probe.mHit = FALSE;
     probe.mStuck = FALSE;

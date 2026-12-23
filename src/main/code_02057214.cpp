@@ -10,14 +10,6 @@
 #include "main/code_02058510.h"
 #include "main/code_020586a8.h"
 
-static inline s32 GetProbeFlowBits(MapColl &probe, Vec3 *pos) {
-    s32 collision = GetProbeCollisionBitsAt(probe, pos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
-    if ((collision & MAP_ATTR_FLOW) == 0) {
-        collision = 0;
-    }
-    return collision;
-}
-
 static inline Map *FindCollMapAtPosition(Vec3 *pos) {
     MapMgr *mapMgr = gMapMgr;
     s32 i;
@@ -381,7 +373,7 @@ Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
                             center.z = (center.z / 0x2000) << 13;
                             center.z += 0x1000;
                         }
-                        SubtractCopyFromVec(&center, pos);
+                        SubtractVec(&center, pos);
                         center.y = 0;
                         if (GetVecLengthXZ(&center) > 0x200) {
                             ResizeVec(&center, 0x200);

@@ -8,19 +8,9 @@
 #include "main/code_0206a390.h"
 #include "fixed_vector_math.h"
 #include "code_020c1b28.h"
+#include "main/code_02047210.h"
 
 #pragma thumb off
-
-static inline Vec3 GetViewOrigin() {
-    Vec3 offset;
-    if (gMapMgr->mCurrentMap != NULL) {
-        return gMapMgr->mCurrentMap->mOrigin;
-    }
-    offset.z = 0;
-    offset.y = 0;
-    offset.x = 0;
-    return offset;
-}
 
 // Tests the drawn line against the characters and records where it is hit.
 BOOL CollideLineWithCharacters(CaptureLine *line) {

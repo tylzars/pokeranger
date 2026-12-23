@@ -28,6 +28,7 @@
 #include "main/code_02090a0c.h"
 #include "main/code_02044bd4.h"
 #include "main/code_0206fd84.h"
+#include "main/code_02004768.h"
 
 #pragma thumb off
 
@@ -115,17 +116,6 @@ void Yakumono::UpdateAnim() {
     }
 }
 
-static inline u16 MultiplyYakumonoColors(s32 color, s32 color2) {
-    StartDivide((color & 31) * (color2 & 31), 31);
-    EnumInt green = (EnumInt) (((color & 0x3e0) >> 5) * ((color2 & 0x3e0) >> 5));
-    s32 red = GetDivideQuotient();
-    StartDivide(green, 31);
-    EnumInt blue = (EnumInt) (((color & 0x7c00) >> 10) * ((color2 & 0x7c00) >> 10));
-    s32 greenOut = GetDivideQuotient();
-    s32 blueOut = FX_DivS32(blue, 31);
-    return (blueOut << 10) | (red | greenOut << 5);
-}
-
 static inline void SetBillboardWhiteWeights(Billboard *billboard, u16 color) {
     billboard->mPaletteBlend.mWhiteWeights = color;
     billboard->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
@@ -183,7 +173,7 @@ void Yakumono::DrawCharacter() {
             }
             s32 vertexBase = mVertexColor;
             s32 vertexTint = mCommandRunner.mMultiplyColorFade.mColor;
-            vertexColor = MultiplyYakumonoColors(vertexBase, vertexTint);
+            vertexColor = MultiplyColors(vertexBase, vertexTint);
             SetBillboardColor(*this, vertexColor);
             if (mSecondBillboard != NULL) {
                 SetBillboardColor(*mSecondBillboard, vertexColor);

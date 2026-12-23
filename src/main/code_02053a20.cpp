@@ -152,7 +152,7 @@ void MapCamera::AdvanceLookAt() {
         blended.z = z;
         mBlendFrames = mBlendFrames + 1;
         s32 weight = (mBlendFrames << 12) / mBlendFrameCount;
-        SubtractCopyFromVec(&blended, &mStartLookAtX);
+        SubtractVec(&blended, &mStartLookAtX);
         ScaleVec(&blended, weight);
         AddCopyToVec(&blended, mStartLookAtX);
         x = blended.x;
