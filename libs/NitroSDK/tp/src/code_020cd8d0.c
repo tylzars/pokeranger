@@ -12,8 +12,8 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     u32 f;
     u32 g;
     u16 h;
-    Unk020cd8d0 d;
-    Unk020cd8d0 e;
+    SPITpData touchData;
+    SPITpData bufferedData;
     TPData *i;
 
     h = data;
@@ -30,13 +30,13 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
         if (gTouchPanelState.mSampleIndex >= gTouchPanelState.mBufferSize) {
             gTouchPanelState.mSampleIndex = 0;
         }
-        d.mUnk_00 = *(u16 *) 0x027fffaa;
+        touchData.halfs[0] = *(u16 *) 0x027fffaa;
         i = &gTouchPanelState.mSamplingBuffer[gTouchPanelState.mSampleIndex];
-        d.mUnk_02 = *(u16 *) 0x027fffac;
-        i->mX = d.mUnk_00_0;
-        i->mY = d.mUnk_00_12;
-        i->mTouch = (u8) d.mUnk_00_24;
-        i->mValidity = (u8) d.mUnk_00_25;
+        touchData.halfs[1] = *(u16 *) 0x027fffac;
+        i->mX = touchData.e.mX;
+        i->mY = touchData.e.mY;
+        i->mTouch = (u8) touchData.e.mTouch;
+        i->mValidity = (u8) touchData.e.mValidity;
         if (gTouchPanelState.mCallback != 0) {
             gTouchPanelState.mCallback(f, 0, (u8) gTouchPanelState.mSampleIndex);
         }
@@ -49,13 +49,13 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
         case 0:
             switch (f) {
             case 0:
-                e.mUnk_00 = *(u16 *) 0x027fffaa;
-                e.mUnk_02 = *(u16 *) 0x027fffac;
+                bufferedData.halfs[0] = *(u16 *) 0x027fffaa;
+                bufferedData.halfs[1] = *(u16 *) 0x027fffac;
                 gTouchPanelState.mUnk_32 = 0;
-                gTouchPanelState.mX = e.mUnk_00_0;
-                gTouchPanelState.mY = e.mUnk_00_12;
-                gTouchPanelState.mTouch = (u8) e.mUnk_00_24;
-                gTouchPanelState.mValidity = (u8) e.mUnk_00_25;
+                gTouchPanelState.mX = bufferedData.e.mX;
+                gTouchPanelState.mY = bufferedData.e.mY;
+                gTouchPanelState.mTouch = (u8) bufferedData.e.mTouch;
+                gTouchPanelState.mValidity = (u8) bufferedData.e.mValidity;
                 break;
             case 1:
                 gTouchPanelState.mUnk_32 = 2;

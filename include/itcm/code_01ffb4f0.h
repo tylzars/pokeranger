@@ -9,8 +9,8 @@ struct HitNormal : Vec3 {
     HitNormal() {}
 };
 
-extern Unk020c1404 gBg2Matrix;
-extern Unk020c1404 gBg3Matrix;
+extern Matrix2x2 gBg2Matrix;
+extern Matrix2x2 gBg3Matrix;
 
 extern "C" {
 void AdvanceMapBgScroll(MapBg *mapBg);

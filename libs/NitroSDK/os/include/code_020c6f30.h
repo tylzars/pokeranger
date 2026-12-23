@@ -3,14 +3,13 @@
 #include "types.h"
 #include "sound_archive_load.h"
 
-// The mutex (0x14 bytes); this was a 12-byte view of its first three words.
-typedef struct OSMutex Unk020c6f30;
+typedef struct OSMutex OSMutex;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void InitMutex(Unk020c6f30 *a);
+void InitMutex(OSMutex *a);
 
 #ifdef __cplusplus
 }

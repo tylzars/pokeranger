@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-extern void *(*data_020f5010)(u32);
-extern void (*data_020f5014)(void *);
+extern void *(*gSignatureAlloc)(u32);
+extern void (*gSignatureFree)(void *);
 
 void SetSignatureWorkAllocator(void *(*alloc)(u32), void (*free)(void *));
 void FreeSignatureMemory(void *a);

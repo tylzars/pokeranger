@@ -21,46 +21,46 @@ s32 FormatPutFwrite(void *a, u8 *b, s32 c) {
 }
 
 s32 FormatPutBuffer(void *a, u8 *b, s32 c) {
-    Unk020d3544 *s = a;
-    u32 p = s->mUnk_08;
+    FormatPutTarget *s = a;
+    u32 p = s->mWrittenCount;
     u32 n = c;
-    if (p + n > s->mUnk_04) {
-        n = s->mUnk_04 - p;
+    if (p + n > s->mSize) {
+        n = s->mSize - p;
     }
-    memcpy(s->mUnk_00 + p, b, n);
-    s->mUnk_08 = s->mUnk_08 + n;
+    memcpy(s->mBuffer + p, b, n);
+    s->mWrittenCount = s->mWrittenCount + n;
     return 1;
 }
 
 int printf(u8 *a, ...) {
     int r;
-    if (fwide(&data_020f123c, -1) >= 0) {
+    if (fwide(&gStdioFiles[1], -1) >= 0) {
         return -1;
     }
-    if (TryLockMutex(&data_020f9f98[3].mMutex) == 0) {
-        data_020f9f50.mUnk_0c = gThreadSystem.mUnk_04B->mId;
-        data_020f9f74.mUnk_0c = 1;
-    } else if (data_020f9f50.mUnk_0c == gThreadSystem.mUnk_04B->mId) {
-        data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c + 1;
+    if (TryLockMutex(&gLockMutexes[3].mMutex) == 0) {
+        gLockOwnerThreadIds[3] = gThreadSystem.mUnk_04B->mId;
+        gLockHoldCounts[3] = 1;
+    } else if (gLockOwnerThreadIds[3] == gThreadSystem.mUnk_04B->mId) {
+        gLockHoldCounts[3] = gLockHoldCounts[3] + 1;
     } else {
-        LockMutex(&data_020f9f98[3].mMutex);
-        data_020f9f50.mUnk_0c = gThreadSystem.mUnk_04B->mId;
-        data_020f9f74.mUnk_0c = 1;
+        LockMutex(&gLockMutexes[3].mMutex);
+        gLockOwnerThreadIds[3] = gThreadSystem.mUnk_04B->mId;
+        gLockHoldCounts[3] = 1;
     }
-    r = FormatToWriter(FormatPutFwrite, &data_020f123c, a, (u8 *) (((int) &a & ~3) + 4));
-    data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c - 1;
-    if (data_020f9f74.mUnk_0c == 0) {
-        UnlockMutex(&data_020f9f98[3].mMutex);
+    r = FormatToWriter(FormatPutFwrite, &gStdioFiles[1], a, (u8 *) (((int) &a & ~3) + 4));
+    gLockHoldCounts[3] = gLockHoldCounts[3] - 1;
+    if (gLockHoldCounts[3] == 0) {
+        UnlockMutex(&gLockMutexes[3].mMutex);
     }
     return r;
 }
 
 int vsnprintf(char *a, u32 b, const char *c, u8 *d) {
-    Unk020d3544 s;
+    FormatPutTarget s;
     int r;
-    s.mUnk_00 = a;
-    s.mUnk_04 = b;
-    s.mUnk_08 = 0;
+    s.mBuffer = a;
+    s.mSize = b;
+    s.mWrittenCount = 0;
     r = FormatToWriter(FormatPutBuffer, &s, (u8 *) c, d);
     if (a != 0) {
         if ((u32) r < b) {

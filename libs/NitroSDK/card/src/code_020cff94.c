@@ -221,7 +221,7 @@ void ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *dma), vo
     common->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(enabled);
     common->mDma = dma;
-    common->mSrc = (u8 *) (src + gCardThreadStack);
+    common->mSrc = (u8 *) (src + gCardRomBase);
     common->mDst = dst;
     common->mLen = len;
     if (dma <= ROM_CARD_LAST_DMA_CHANNEL) {

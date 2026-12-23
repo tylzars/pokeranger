@@ -22,4 +22,4 @@ s32 SND_CountWaitingCommand(void);
 }
 #endif
 
-extern Unk020c6f30 sSndMutex;
+extern OSMutex sSndMutex;

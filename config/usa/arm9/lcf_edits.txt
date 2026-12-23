@@ -5040,12 +5040,12 @@ alias WriteSwiBytes _Z13WriteSwiBytesiPhPj 0
 alias ReadSwiLine _Z11ReadSwiLineiPhPj 0
 alias ReadPackedUnsigned _Z18ReadPackedUnsignedPhPj 0
 alias ReadPackedSigned _Z16ReadPackedSignedPhPi 0
-alias DispatchThrow _Z13DispatchThrowP12Unk020da588D 0
-alias StoreCaughtException _Z20StoreCaughtExceptionP12Unk020da588Dij 0
-alias FindMatchingCatch _Z17FindMatchingCatchP12Unk020da588DP12Unk020da588BPj 0
-alias EnterUnexpectedBlock _Z20EnterUnexpectedBlockP12Unk020da588DP12Unk020da588BP13ExceptionSpecPh 0
+alias DispatchThrow _Z13DispatchThrowP10ThrowState 0
+alias StoreCaughtException _Z20StoreCaughtExceptionP10ThrowStateij 0
+alias FindMatchingCatch _Z17FindMatchingCatchP10ThrowStateP10UnwindInfoPj 0
+alias EnterUnexpectedBlock _Z20EnterUnexpectedBlockP10ThrowStateP10UnwindInfoP13ExceptionSpecPh 0
 alias IsTypeListed _Z12IsTypeListedPKhP13ExceptionSpec 0
-alias FindActiveCatch _Z15FindActiveCatchP12Unk020da588DP12Unk020da588B 0
+alias FindActiveCatch _Z15FindActiveCatchP10ThrowStateP10UnwindInfo 0
 alias func_020b799c _ZN3HSN9FgmHandle6SetPanEi 0
 alias func_020b79bc _ZN3HSN9FgmHandle8SetPitchEi 0
 alias func_020b79dc _ZN3HSN9FgmHandle9SetVolumeEi 0
@@ -5062,8 +5062,8 @@ alias func_020afb4c _ZN11MapItemListC1Ev 0
 alias func_020b0a5c _ZN17MessageTextReaderD1Ev 0
 alias func_020b0a74 _ZN17MessageTextReaderC1Ei 0
 alias _Z15SkipFrameHeaderPh SkipFrameHeader 0
-alias _Z15ReadFrameHeaderP12Unk020da588DP12Unk020da588B ReadFrameHeader 0
-alias _Z11UnwindFrameP12Unk020da588DP12Unk020da588B UnwindFrame 0
+alias _Z15ReadFrameHeaderP10ThrowStateP10UnwindInfo ReadFrameHeader 0
+alias _Z11UnwindFrameP10ThrowStateP10UnwindInfo UnwindFrame 0
 alias func_020db178 _ZN3abi21__vmi_class_type_infoD0Ev 0
 alias func_020db1a0 _ZN3abi21__vmi_class_type_infoD1Ev 0
 alias func_020db1c0 _ZN3abi20__si_class_type_infoD0Ev 0
@@ -5851,8 +5851,8 @@ alias data_020e820c _ZTV10CollCommon 8
 alias data_020e8494 _ZTV13EffectControl 8
 alias _ZN10CollCommon7func_v2EPS_ _Z13NopCollCommonv 0
 alias _ZN10CollCommon14GetShapeExtentEv _Z25GetDefaultCollisionExtentv 0
-alias data_020f9fe0 data_020f9f98 0x48
-alias gSignalMutex data_020f9f98 0xa8
+alias data_020f9fe0 gLockMutexes 0x48
+alias gSignalMutex gLockMutexes 0xa8
 alias func_020af21c _ZN12GrowingArrayIP3ComED2Ev 0
 alias func_020af244 _ZN12GrowingArrayIP3ComE10AppendSlowERKS1_8ArrayTag 0
 alias func_020af26c _ZN12GrowingArrayIP3ComE10ReallocateEj 0
@@ -6090,8 +6090,8 @@ alias data_020e68a8 _ZTV7Pokemon 452
 alias data_020e68d0 _ZTV7Pokemon 492
 alias data_020e6900 _ZTV7Pokemon 540
 # the autoload list bounds in BuildInfo fall inside the card thread stack at run time (bss overlaps the list in the image)
-alias data_020f8e60 data_020f8c80 0x1e0
-alias data_020f8e78 data_020f8c80 0x1f8
+alias gAutoloadListStart gCardThreadStack 0x1e0
+alias gAutoloadListEnd gCardThreadStack 0x1f8
 alias data_020f54cc sPlayer 0x1c
 alias data_020ebc40 _ZTV8Yakumono 428
 alias data_020ebc58 _ZTV8Yakumono 452

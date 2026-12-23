@@ -888,7 +888,7 @@ void StartMapBgAnimWrapper(MapBg *mapBg, BgAnimCommand *script) {
 }
 
 BgAffineMgr::BgAffineMgr() {
-    Unk020c1404 identity;
+    Matrix2x2 identity;
     gBgAffineMgr = this;
     MTX_Identity22_(&identity);
     s32 i;

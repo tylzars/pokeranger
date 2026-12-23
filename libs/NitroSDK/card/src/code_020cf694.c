@@ -22,7 +22,7 @@ static CardCommandArg gCardCommandBlock __attribute__((aligned(32)));
 
 s32 gCardEnabled;
 CARDiCommon gAccessState;
-u64 data_020f8c80[0x80];
+u64 gCardThreadStack[0x80];
 
 u32 GetBackupPageSize(void *a) {
     return gAccessState.mCmd->mPageSize;
@@ -215,7 +215,8 @@ void InitCommon(void) {
     p->mLockQueue = 0;
     p->mBusyQ = 0;
     p->mPriority = 4;
-    CreateThread(&p->mThread, (void (*)(void *)) TaskThread, 0, &gCardThreadStack, 0x400, p->mPriority);
+    CreateThread(&p->mThread, (void (*)(void *)) TaskThread, 0, &gCardThreadStack[0x80], sizeof(gCardThreadStack),
+                 p->mPriority);
     OS_WakeupThreadDirect(&p->mThread);
     PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b)) OnFifoRecv);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {

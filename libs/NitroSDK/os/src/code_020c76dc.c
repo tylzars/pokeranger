@@ -1,9 +1,9 @@
 #include "code_020c76dc.h"
 #include "callees_020ca000.h"
 
-Unk020c7530N *DLInsert(Unk020c7530N *a, Unk020c7530N *b) {
-    Unk020c7530N *q = 0;
-    Unk020c7530N *p = a;
+Cell *DLInsert(Cell *a, Cell *b) {
+    Cell *q = 0;
+    Cell *p = a;
 
     while (p != 0) {
         if (b <= p) {
@@ -47,9 +47,9 @@ void *OS_AllocFromHeap(OSArenaId id, OSHeapHandle heap, u32 size) {
     u32 enabled = DisableHeapInterrupts();
     OSHeapInfo *heapInfo = gHeapInfos[id];
     HeapDesc *hd;
-    Unk020c7530N *freeList;
-    Unk020c7530N *cell;
-    Unk020c7530N *newCell;
+    Cell *freeList;
+    Cell *cell;
+    Cell *newCell;
     u32 leftoverSize;
     if (heapInfo == 0) {
         OS_RestoreInterrupts(enabled);
@@ -77,7 +77,7 @@ void *OS_AllocFromHeap(OSArenaId id, OSHeapHandle heap, u32 size) {
         hd->mFree = DLExtract(freeList, cell);
     } else {
         cell->size = size;
-        newCell = (Unk020c7530N *) ((u8 *) cell + size);
+        newCell = (Cell *) ((u8 *) cell + size);
         newCell->size = leftoverSize;
         newCell->prev = cell->prev;
         newCell->next = cell->next;
@@ -152,7 +152,7 @@ OSHeapHandle OS_CreateHeap(OSArenaId id, void *start, void *end) {
     u32 enabled = OS_DisableInterrupts();
     OSHeapInfo *heapInfo = gHeapInfos[id];
     HeapDesc *hd;
-    Unk020c7530N *cell;
+    Cell *cell;
     s32 i;
     s32 numHeaps;
 

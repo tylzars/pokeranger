@@ -6,104 +6,104 @@
 #include "code_020c615c.h"
 #include "code_020c6258.h"
 
-static s32 data_020f9e48;
-static s32 data_020f9e4c;
-static void (*data_020f9e44)(void);
-static void (*data_020f9e40)(void);
-static void (*data_020f9e50[64])(void);
+static void (*gExitTailCallback)(void);
+static s32 gAborted;
+static void (*gExitCallback)(void);
+static s32 gExitFunctionCount;
+static void (*gExitFunctions[64])(void);
 
-extern u8 data_020fa070[];
-extern u8 data_020fa170[];
-extern u8 data_020fa270[];
+extern u8 gStderrBuffer[];
+extern u8 gStdoutBuffer[];
+extern u8 gStdinBuffer[];
 
 int _Z11ReadSwiLineiPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
 int _Z13WriteSwiBytesiPhPj(s32 fileHandle, u8 *buffer, u32 *countPtr);
 int _Z14CloseSwiStreamv(void);
 
-FILE data_020f1288 = {
-    2,
-    0,
-    FILE_MODE_WRITE,
-    FILE_BUFFER_MODE_NONE,
-    FILE_KIND_WITH_WRITE_HOOK,
-    0,
-    0,
-    0,
-    FILE_STATE_IDLE,
-    0,
-    0,
-    0,
-    {0},
-    0,
-    data_020fa070,
-    0x100,
-    data_020fa070,
-    0,
-    0,
-    0,
-    0,
-    0,
-    (FileReadFunc) _Z11ReadSwiLineiPhPj,
-    (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
-    (FileCloseFunc) _Z14CloseSwiStreamv,
-    0,
-};
-FILE data_020f123c = {
-    1,
-    0,
-    FILE_MODE_WRITE,
-    FILE_BUFFER_MODE_LINE,
-    FILE_KIND_WITH_WRITE_HOOK,
-    0,
-    0,
-    0,
-    FILE_STATE_IDLE,
-    0,
-    0,
-    0,
-    {0},
-    0,
-    data_020fa170,
-    0x100,
-    data_020fa170,
-    0,
-    0,
-    0,
-    0,
-    0,
-    (FileReadFunc) _Z11ReadSwiLineiPhPj,
-    (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
-    (FileCloseFunc) _Z14CloseSwiStreamv,
-    0,
-};
-FILE data_020f11f0[1] = {{
-    0,
-    0,
-    FILE_MODE_READ,
-    FILE_BUFFER_MODE_LINE,
-    FILE_KIND_WITH_WRITE_HOOK,
-    0,
-    0,
-    0,
-    FILE_STATE_IDLE,
-    0,
-    0,
-    0,
-    {0},
-    0,
-    data_020fa270,
-    0x100,
-    data_020fa270,
-    0,
-    0,
-    0,
-    0,
-    0,
-    (FileReadFunc) _Z11ReadSwiLineiPhPj,
-    (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
-    (FileCloseFunc) _Z14CloseSwiStreamv,
-    0,
-}};
+FILE gStdioFiles[3] = {{
+                           0,
+                           0,
+                           FILE_MODE_READ,
+                           FILE_BUFFER_MODE_LINE,
+                           FILE_KIND_WITH_WRITE_HOOK,
+                           0,
+                           0,
+                           0,
+                           FILE_STATE_IDLE,
+                           0,
+                           0,
+                           0,
+                           {0},
+                           0,
+                           gStdinBuffer,
+                           0x100,
+                           gStdinBuffer,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           (FileReadFunc) _Z11ReadSwiLineiPhPj,
+                           (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
+                           (FileCloseFunc) _Z14CloseSwiStreamv,
+                           0,
+                       },
+                       {
+                           1,
+                           0,
+                           FILE_MODE_WRITE,
+                           FILE_BUFFER_MODE_LINE,
+                           FILE_KIND_WITH_WRITE_HOOK,
+                           0,
+                           0,
+                           0,
+                           FILE_STATE_IDLE,
+                           0,
+                           0,
+                           0,
+                           {0},
+                           0,
+                           gStdoutBuffer,
+                           0x100,
+                           gStdoutBuffer,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           (FileReadFunc) _Z11ReadSwiLineiPhPj,
+                           (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
+                           (FileCloseFunc) _Z14CloseSwiStreamv,
+                           0,
+                       },
+                       {
+                           2,
+                           0,
+                           FILE_MODE_WRITE,
+                           FILE_BUFFER_MODE_NONE,
+                           FILE_KIND_WITH_WRITE_HOOK,
+                           0,
+                           0,
+                           0,
+                           FILE_STATE_IDLE,
+                           0,
+                           0,
+                           0,
+                           {0},
+                           0,
+                           gStderrBuffer,
+                           0x100,
+                           gStderrBuffer,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           (FileReadFunc) _Z11ReadSwiLineiPhPj,
+                           (FileWriteFunc) _Z13WriteSwiBytesiPhPj,
+                           (FileCloseFunc) _Z14CloseSwiStreamv,
+                           0,
+                       }};
 
 void ExitBySwi(void);
 void RunGlobalDestructors(void);
@@ -116,55 +116,55 @@ s32 FflushAll(void) {
 
     r = 0;
     i = 1;
-    p = data_020f11f0;
+    p = gStdioFiles;
     do {
         if (p->mKind != 0) {
             if (fflush(p) != 0) {
                 r = -1;
             }
         }
-        p = (i < 3) ? &data_020f11f0[i++] : 0;
+        p = (i < 3) ? &gStdioFiles[i++] : 0;
     } while (p != 0);
     return r;
 }
 
 void abort(void) {
     raise(1);
-    data_020f9e4c = 1;
+    gAborted = 1;
     exit(1);
 }
 
 void exit(s32 a) {
-    if (data_020f9e4c == 0) {
+    if (gAborted == 0) {
         RunGlobalDestructors();
-        if (data_020f9e44 != 0) {
-            data_020f9e44();
-            data_020f9e44 = 0;
+        if (gExitCallback != 0) {
+            gExitCallback();
+            gExitCallback = 0;
         }
     }
-    RunExitHandlers(a);
+    ExitTail(a);
 }
 
-void RunExitHandlers(s32 a) {
-    if (TryLockMutex(&data_020f9f98[0].mMutex) == 0) {
-        data_020f9f50.mUnk_00 = gThreadSystem.mUnk_04B->mId;
-        data_020f9f74.mUnk_00 = 1;
-    } else if (data_020f9f50.mUnk_00 == gThreadSystem.mUnk_04B->mId) {
-        data_020f9f74.mUnk_00++;
+void ExitTail(s32 a) {
+    if (TryLockMutex(&gLockMutexes[0].mMutex) == 0) {
+        gLockOwnerThreadIds[0] = gThreadSystem.mUnk_04B->mId;
+        gLockHoldCounts[0] = 1;
+    } else if (gLockOwnerThreadIds[0] == gThreadSystem.mUnk_04B->mId) {
+        gLockHoldCounts[0]++;
     } else {
-        LockMutex(&data_020f9f98[0].mMutex);
-        data_020f9f50.mUnk_00 = gThreadSystem.mUnk_04B->mId;
-        data_020f9f74.mUnk_00 = 1;
+        LockMutex(&gLockMutexes[0].mMutex);
+        gLockOwnerThreadIds[0] = gThreadSystem.mUnk_04B->mId;
+        gLockHoldCounts[0] = 1;
     }
-    while (data_020f9e48 > 0) {
-        data_020f9e50[--data_020f9e48]();
+    while (gExitFunctionCount > 0) {
+        gExitFunctions[--gExitFunctionCount]();
     }
-    if (--data_020f9f74.mUnk_00 == 0) {
-        UnlockMutex(&data_020f9f98[0].mMutex);
+    if (--gLockHoldCounts[0] == 0) {
+        UnlockMutex(&gLockMutexes[0].mMutex);
     }
-    if (data_020f9e40 != 0) {
-        data_020f9e40();
-        data_020f9e40 = 0;
+    if (gExitTailCallback != 0) {
+        gExitTailCallback();
+        gExitTailCallback = 0;
     }
     fflush(0);
     ExitBySwi();

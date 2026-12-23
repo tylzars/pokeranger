@@ -24,12 +24,12 @@
 #define EXCEPTION_ACTION_CODE_MASK 31
 
 typedef struct CatchRecord {
-    /* 0x00 */ s32 mObject;
+    /* 0x00 */ u8 *mObject;
     /* 0x04 */ const u8 *mTypeName;
-    /* 0x08 */ void (*mDestructor)(s32, s32);
-    /* 0x0c */ u32 mUnk_0c;
-    /* 0x10 */ u32 mUnk_10;
-    /* 0x14 */ u8 *mUnk_14;
+    /* 0x08 */ void (*mDestructor)(void *, s32);
+    /* 0x0c */ void *mObjectPointer;
+    /* 0x10 */ u8 *mAdjustedPointer;
+    /* 0x14 */ u8 *mAction;
 } CatchRecord;
 
-void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target);
+void RunUnwindActions(ThrowState *state, UnwindInfo *info, u8 *target);

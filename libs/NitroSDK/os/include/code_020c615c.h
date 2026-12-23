@@ -14,7 +14,7 @@ SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback a);
 #ifdef __cplusplus
 }
 #endif
-typedef struct Unk020f699c {
+typedef struct ThreadSystem {
     /* 00 */ u16 mIsNeedRescheduling;
     /* 02 */ u16 mUnk_02;
     union {
@@ -25,4 +25,4 @@ typedef struct Unk020f699c {
     /* 0c */ OSThread *mList;
     /* 10 */ SwitchThreadCallback mSwitchCallback;
     /* 14 */ OSThread *mThreadTable[16];
-} Unk020f699c;
+} ThreadSystem;

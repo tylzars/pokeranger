@@ -58,8 +58,6 @@ typedef union FileCommandData {
     } p;
 } FileCommandData;
 
-typedef FileCommandData Unk020f88cc;
-
 typedef struct FSFileLink {
     /* 00 */ FSFile *mPrev;
     /* 04 */ FSFile *mNext;

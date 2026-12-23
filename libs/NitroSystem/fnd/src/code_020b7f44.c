@@ -4,8 +4,8 @@
 #include "code_020b9328.h"
 #include "hash_digest_and_scan_match.h"
 
-void (*data_020f5014)(void *);
-void *(*data_020f5010)(u32);
+void (*gSignatureFree)(void *);
+void *(*gSignatureAlloc)(u32);
 
 s32 ComputeModPowFromBytes(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g) {
     BigNumber h;
@@ -206,21 +206,21 @@ s32 DoesSignatureMatchData(u8 *data, s32 size, u8 *signature, const u8 *key) {
 }
 
 void *AllocSignatureMemory(u32 a) {
-    if (data_020f5010 != 0) {
-        return data_020f5010(a);
+    if (gSignatureAlloc != 0) {
+        return gSignatureAlloc(a);
     }
     return OS_AllocFromHeap(ARENA_SLOT_MAIN_RAM, -1, a);
 }
 
 void FreeSignatureMemory(void *a) {
-    if (data_020f5014 != 0) {
-        data_020f5014(a);
+    if (gSignatureFree != 0) {
+        gSignatureFree(a);
         return;
     }
     OS_FreeToHeap(ARENA_SLOT_MAIN_RAM, -1, a);
 }
 
 void SetSignatureWorkAllocator(void *(*alloc)(u32), void (*free)(void *)) {
-    data_020f5010 = alloc;
-    data_020f5014 = free;
+    gSignatureAlloc = alloc;
+    gSignatureFree = free;
 }

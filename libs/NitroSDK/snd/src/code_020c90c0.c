@@ -10,7 +10,7 @@ static u32 sSndInitialized;
 #include "callees_020ca000.h"
 #include "arm_fifo_messaging.h"
 
-Unk020c6f30 sSndMutex;
+OSMutex sSndMutex;
 
 // Counts the records that were sent and not yet taken back.
 s32 SND_CountWaitingCommand(void) {

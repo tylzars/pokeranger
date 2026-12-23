@@ -50,4 +50,4 @@ struct ActionByte {
     /* 00 */ u8 mCodeFlags;
 };
 
-extern "C" u8 AdvanceUnwindAction(Unk020da588E *a);
+extern "C" u8 AdvanceUnwindAction(UnwindWalk *a);

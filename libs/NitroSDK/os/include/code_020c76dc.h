@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-Unk020c7530N *DLInsert(Unk020c7530N *a, Unk020c7530N *b);
+Cell *DLInsert(Cell *a, Cell *b);
 void *OS_AllocFromHeap(OSArenaId id, OSHeapHandle heap, u32 size);
 void OS_FreeToHeap(OSArenaId id, OSHeapHandle heap, void *ptr);
 OSHeapHandle OS_SetCurrentHeap(OSArenaId id, OSHeapHandle heap);

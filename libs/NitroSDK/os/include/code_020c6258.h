@@ -4,7 +4,7 @@
 #include "sound_archive_load.h"
 #include "code_020c615c.h"
 
-extern Unk020f699c gThreadSystem;
+extern ThreadSystem gThreadSystem;
 extern OSThread gIdleThread;
 
 #ifdef __cplusplus

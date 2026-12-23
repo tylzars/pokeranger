@@ -4,58 +4,58 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-extern "C" Unk020da588 __exception_table_start__;
-extern "C" Unk020da588 __exception_table_end__;
+extern "C" UnwindEntry __exception_table_start__;
+extern "C" UnwindEntry __exception_table_end__;
 
-u32 UnwindFrame(Unk020da588D *state, Unk020da588B *info) {
+u32 UnwindFrame(ThrowState *state, UnwindInfo *info) {
     s32 frameSize;
     u32 *stack;
     s32 reg;
-    frameSize = state->mUnk_1c.mUnk_44;
+    frameSize = state->mFrame.mFrameSize;
     reg = 15;
-    stack = (u32 *) (state->mUnk_18 + frameSize - ((state->mUnk_1c.mUnk_4e != 0) ? (16) : (0)));
+    stack = (u32 *) (state->mFramePointer + frameSize - ((state->mFrame.mHasSavedArgs != 0) ? (16) : (0)));
     do {
-        if (state->mUnk_1c.mUnk_4c & 1 << reg) {
-            state->mUnk_1c.mUnk_00[reg] = *(--stack);
+        if (state->mFrame.mSavedRegisters & 1 << reg) {
+            state->mFrame.mRegisters[reg] = *(--stack);
         }
     } while (--reg >= 0);
-    state->mUnk_14 = state->mUnk_18 + frameSize;
-    return state->mUnk_1c.mUnk_00[14];
+    state->mStackPointer = state->mFramePointer + frameSize;
+    return state->mFrame.mRegisters[14];
 }
 
-void ReadFrameHeader(Unk020da588D *state, Unk020da588B *info) {
+void ReadFrameHeader(ThrowState *state, UnwindInfo *info) {
     u8 *cursor;
     u32 flags;
     u32 hasFramePointer;
     u32 frameInLowReg;
 
-    cursor = info->mUnk_04;
+    cursor = info->mFrameHeader;
     flags = *cursor;
     hasFramePointer = flags & 0x40;
-    state->mUnk_1c.mUnk_4f = hasFramePointer != 0;
-    state->mUnk_1c.mUnk_4e = (flags & 0x20) != 0;
+    state->mFrame.mHasFramePointer = hasFramePointer != 0;
+    state->mFrame.mHasSavedArgs = (flags & 0x20) != 0;
     frameInLowReg = flags & 0x80;
-    state->mUnk_1c.mUnk_50 = frameInLowReg != 0;
-    state->mUnk_1c.mUnk_4c = cursor[1] << 4;
-    state->mUnk_1c.mUnk_4c |= 0x4000;
-    cursor = ReadPackedUnsigned(cursor + 2, &state->mUnk_1c.mUnk_44);
+    state->mFrame.mFrameInLowRegister = frameInLowReg != 0;
+    state->mFrame.mSavedRegisters = cursor[1] << 4;
+    state->mFrame.mSavedRegisters |= 0x4000;
+    cursor = ReadPackedUnsigned(cursor + 2, &state->mFrame.mFrameSize);
     if (hasFramePointer != 0) {
-        ReadPackedUnsigned(cursor, &state->mUnk_1c.mUnk_48);
+        ReadPackedUnsigned(cursor, &state->mFrame.mFramePointerOffset);
     }
     if (hasFramePointer != 0) {
         if (frameInLowReg != 0) {
-            state->mUnk_18 = (u8 *) state->mUnk_1c.mUnk_00[7];
+            state->mFramePointer = (u8 *) state->mFrame.mRegisters[7];
         } else {
-            state->mUnk_18 = (u8 *) state->mUnk_1c.mUnk_00[11];
+            state->mFramePointer = (u8 *) state->mFrame.mRegisters[11];
         }
     } else {
-        state->mUnk_18 = state->mUnk_14;
+        state->mFramePointer = state->mStackPointer;
     }
 }
 
-extern "C" s32 __FindExceptionTable(Unk020da588B *info, u32 address) {
-    info->mUnk_0c = &__exception_table_start__;
-    info->mUnk_10 = &__exception_table_end__;
+extern "C" s32 __FindExceptionTable(UnwindInfo *info, u32 address) {
+    info->mTableStart = &__exception_table_start__;
+    info->mTableEnd = &__exception_table_end__;
     return TRUE;
 }
 

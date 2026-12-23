@@ -9,7 +9,7 @@ struct BgAnimCommand;
 class MapBg;
 
 typedef struct BgAffineMatrices {
-    /* 00 */ Unk020c1404 mMatrices[4];
+    /* 00 */ Matrix2x2 mMatrices[4];
 } BgAffineMatrices;
 
 typedef struct BgScrollValues {

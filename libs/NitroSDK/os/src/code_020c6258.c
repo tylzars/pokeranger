@@ -12,7 +12,7 @@ static u32 gRescheduleDisabled;
 static CurrentThreadRef *gCurrentThreadRef;
 static SwitchThreadCallback gThreadSwitchCallback;
 static u32 gThreadSystemInitialized;
-Unk020f699c gThreadSystem;
+ThreadSystem gThreadSystem;
 static OSThread gMainThread;
 OSThread gIdleThread;
 static u32 gIdleThreadStack[50];
@@ -173,7 +173,7 @@ void OS_LoadContext(OSThread *thread);
 void RescheduleThread(void) {
     OSThread *a;
     OSThread *b;
-    Unk020f699c *p = &gThreadSystem;
+    ThreadSystem *p = &gThreadSystem;
 
     if (gRescheduleDisabled != 0) {
         return;

@@ -16,20 +16,20 @@ s32 raise(s32 signalNo) {
         return -1;
     }
     if (TryLockMutex(gSignalMutex) == 0) {
-        data_020f9f50.mUnk_1c = gThreadSystem.mUnk_04B->mId;
-        data_020f9f74.mUnk_1c = 1;
-    } else if (data_020f9f50.mUnk_1c == gThreadSystem.mUnk_04B->mId) {
-        data_020f9f74.mUnk_1c++;
+        gLockOwnerThreadIds[7] = gThreadSystem.mUnk_04B->mId;
+        gLockHoldCounts[7] = 1;
+    } else if (gLockOwnerThreadIds[7] == gThreadSystem.mUnk_04B->mId) {
+        gLockHoldCounts[7]++;
     } else {
         LockMutex(gSignalMutex);
-        data_020f9f50.mUnk_1c = gThreadSystem.mUnk_04B->mId;
-        data_020f9f74.mUnk_1c = 1;
+        gLockOwnerThreadIds[7] = gThreadSystem.mUnk_04B->mId;
+        gLockHoldCounts[7] = 1;
     }
     handler = gSignalHandlers[signalNo - 1];
     if (handler != SIGNAL_HANDLER_IGNORE) {
         gSignalHandlers[signalNo - 1] = NULL;
     }
-    if (--data_020f9f74.mUnk_1c == 0) {
+    if (--gLockHoldCounts[7] == 0) {
         UnlockMutex(gSignalMutex);
     }
     if (handler == SIGNAL_HANDLER_IGNORE || (handler == NULL && signalNo == SIGNAL_ABORT)) {

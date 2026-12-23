@@ -6022,7 +6022,7 @@ CTRDGi_CallbackForInitModuleInfo kind:function(arm,size=0x3c) addr:0x020d281c
 InitModuleInfo kind:function(arm,size=0x1cc) addr:0x020d2858
 InitCartridge kind:function(arm,size=0x9c) addr:0x020d2a24
 ComputeHashDigest kind:function(arm,size=0x44) addr:0x020d2ac0
-RunExitHandlers kind:function(arm,size=0x130) addr:0x020d2b04
+ExitTail kind:function(arm,size=0x130) addr:0x020d2b04
 exit kind:function(arm,size=0x50) addr:0x020d2c34
 abort kind:function(arm,size=0x2c) addr:0x020d2c84
 FflushAll kind:function(arm,size=0x6c) addr:0x020d2cb0
@@ -6153,18 +6153,18 @@ _Z18ReadPackedUnsignedPhPj kind:function(arm,size=0x98) addr:0x020d9284
 _Z16ReadPackedSignedPhPi kind:function(arm,size=0x98) addr:0x020d931c
 __clear kind:function(arm,size=0x28) addr:0x020d93b4
 __end__catch kind:function(arm,size=0x3c) addr:0x020d93dc
-_Z13DispatchThrowP12Unk020da588D kind:function(arm,size=0xe0) addr:0x020d9418
-_Z20StoreCaughtExceptionP12Unk020da588Dij kind:function(arm,size=0x68) addr:0x020d94f8
-_Z17FindMatchingCatchP12Unk020da588DP12Unk020da588BPj kind:function(arm,size=0x1dc) addr:0x020d9560
-_Z20EnterUnexpectedBlockP12Unk020da588DP12Unk020da588BP13ExceptionSpecPh kind:function(arm,size=0x68) addr:0x020d973c
+_Z13DispatchThrowP10ThrowState kind:function(arm,size=0xe0) addr:0x020d9418
+_Z20StoreCaughtExceptionP10ThrowStateij kind:function(arm,size=0x68) addr:0x020d94f8
+_Z17FindMatchingCatchP10ThrowStateP10UnwindInfoPj kind:function(arm,size=0x1dc) addr:0x020d9560
+_Z20EnterUnexpectedBlockP10ThrowStateP10UnwindInfoP13ExceptionSpecPh kind:function(arm,size=0x68) addr:0x020d973c
 _Z12IsTypeListedPKhP13ExceptionSpec kind:function(arm,size=0x84) addr:0x020d97a4
-_Z15FindActiveCatchP12Unk020da588DP12Unk020da588B kind:function(arm,size=0x150) addr:0x020d9828
-_Z16RunUnwindActionsP12Unk020da588DP12Unk020da588BPh kind:function(arm,size=0x87c) addr:0x020d9978
+_Z15FindActiveCatchP10ThrowStateP10UnwindInfo kind:function(arm,size=0x150) addr:0x020d9828
+_Z16RunUnwindActionsP10ThrowStateP10UnwindInfoPh kind:function(arm,size=0x87c) addr:0x020d9978
 .L_020da1ec kind:label(arm) addr:0x020da1ec
 AdvanceUnwindAction kind:function(arm,size=0x394) addr:0x020da1f4
 GetCurrentCode kind:function(arm,size=0x1c) addr:0x020da588
 LookupUnwindInfo kind:function(arm,size=0x110) addr:0x020da5a4
-_Z17SearchUnwindTableP11Unk020da588ij kind:function(arm,size=0x64) addr:0x020da6b4
+_Z17SearchUnwindTableP11UnwindEntryij kind:function(arm,size=0x64) addr:0x020da6b4
 _Z20RunGlobalDestructorsv kind:function(arm,size=0x50) addr:0x020da718
 _Z26__call_static_initializersv kind:function(arm,size=0x30) addr:0x020da768
 DoesCatchTypeMatch kind:function(arm,size=0x1ec) addr:0x020da798
@@ -6351,7 +6351,7 @@ sExponent65537Code kind:data(any) addr:0x020df550 local
 sExponent3Code kind:data(any) addr:0x020df55c local
 sExponent17Code kind:data(any) addr:0x020df568 local
 sNibbleBitLength kind:data(any) addr:0x020df574 local
-data_020df584 kind:data(any) addr:0x020df584
+gTrailingZeroCounts kind:data(any) addr:0x020df584
 sStepIndexDeltas kind:data(any) addr:0x020df5c4 local
 sStepSizes kind:data(any) addr:0x020df5d4 local
 gSinCosTable kind:data(any) addr:0x020df688
@@ -8521,9 +8521,7 @@ fsi_digest_key_ptr kind:data(any) addr:0x020f11e0 local
 fsi_digest_key_len kind:data(any) addr:0x020f11e4 local
 gHash2BlockFunc kind:data(any) addr:0x020f11e8 local
 tgid_bak kind:data(any) addr:0x020f11ec local
-data_020f11f0 kind:data(any) addr:0x020f11f0
-data_020f123c kind:data(any) addr:0x020f123c
-data_020f1288 kind:data(any) addr:0x020f1288
+gStdioFiles kind:data(any) addr:0x020f11f0
 @83 kind:data(any) addr:0x020f12d4 local
 sTimeFormat kind:data(any) addr:0x020f12d8 local
 sAmPmNames kind:data(any) addr:0x020f12dc local
@@ -8724,8 +8722,8 @@ gExceptionHandler kind:bss addr:0x020f5000 local
 gTextureVramMgr kind:bss addr:0x020f5004
 gCallQueue kind:bss addr:0x020f5008
 gSound kind:bss addr:0x020f500c
-data_020f5010 kind:bss addr:0x020f5010
-data_020f5014 kind:bss addr:0x020f5014
+gSignatureAlloc kind:bss addr:0x020f5010
+gSignatureFree kind:bss addr:0x020f5014
 gHeapListInitialized kind:bss addr:0x020f5018 local
 gHeapList kind:bss addr:0x020f501c local
 sCurDriverInfo kind:bss addr:0x020f5028 local
@@ -8745,7 +8743,7 @@ sStrmListInitialized kind:bss addr:0x020f5930 local
 sStrmList kind:bss addr:0x020f5934 local
 sStrmBufferPtrs kind:bss addr:0x020f5940 local
 sStrmChannel kind:bss addr:0x020f5980 local
-data_020f5a00 kind:bss addr:0x020f5a00 local
+sCaptureClearedWord kind:bss addr:0x020f5a00 local
 sMesgQ kind:bss addr:0x020f5a04 local
 sCapParam kind:bss addr:0x020f5a18 local
 sCurrent kind:bss addr:0x020f5a6c
@@ -8852,10 +8850,10 @@ rtcWork kind:bss addr:0x020f8a00
 gCardEnabled kind:bss addr:0x020f8a24
 gCardCommandBlock kind:bss addr:0x020f8a40 local
 gAccessState kind:bss addr:0x020f8a80
-data_020f8c80 kind:bss addr:0x020f8c80
-data_020f8e60 kind:bss addr:0x020f8e60
-data_020f8e78 kind:bss addr:0x020f8e78
-gCardThreadStack kind:bss addr:0x020f9080
+gCardThreadStack kind:bss addr:0x020f8c80
+gAutoloadListStart kind:bss addr:0x020f8e60
+gAutoloadListEnd kind:bss addr:0x020f8e78
+gCardRomBase kind:bss addr:0x020f9080
 gCardRomStat kind:bss addr:0x020f90a0
 gRemovalSeen kind:bss addr:0x020f92c0 local
 gRemovalCallback kind:bss addr:0x020f92c4 local
@@ -8870,18 +8868,18 @@ gCartridgeInfoLoaded kind:bss addr:0x020f9d64 local
 gCartridgeInitialized kind:bss addr:0x020f9d68 local
 gCartridgePulledOutCallback kind:bss addr:0x020f9d6c
 gCartridgeHeaderBuffer kind:bss(size=0xc0) addr:0x020f9d80 local
-data_020f9e40 kind:bss addr:0x020f9e40 local
-data_020f9e44 kind:bss addr:0x020f9e44 local
-data_020f9e48 kind:bss addr:0x020f9e48 local
-data_020f9e4c kind:bss addr:0x020f9e4c local
-data_020f9e50 kind:bss addr:0x020f9e50 local
-data_020f9f50 kind:bss addr:0x020f9f50
-data_020f9f74 kind:bss addr:0x020f9f74
-data_020f9f98 kind:bss addr:0x020f9f98
+gExitTailCallback kind:bss addr:0x020f9e40 local
+gExitCallback kind:bss addr:0x020f9e44 local
+gExitFunctionCount kind:bss addr:0x020f9e48 local
+gAborted kind:bss addr:0x020f9e4c local
+gExitFunctions kind:bss addr:0x020f9e50 local
+gLockOwnerThreadIds kind:bss addr:0x020f9f50
+gLockHoldCounts kind:bss addr:0x020f9f74
+gLockMutexes kind:bss addr:0x020f9f98
 data_020f9fe0 kind:bss addr:0x020f9fe0
 gSignalMutex kind:bss addr:0x020fa040
-data_020fa070 kind:bss addr:0x020fa070
-data_020fa170 kind:bss addr:0x020fa170
-data_020fa270 kind:bss addr:0x020fa270
+gStderrBuffer kind:bss addr:0x020fa070
+gStdoutBuffer kind:bss addr:0x020fa170
+gStdinBuffer kind:bss addr:0x020fa270
 gSignalHandlers kind:bss addr:0x020fa370 local
 gGlobalDestructorChain kind:bss addr:0x020fa38c

@@ -6,11 +6,11 @@
 extern "C" {
 #endif
 
-typedef struct Unk020d3544 {
-    char *mUnk_00;
-    u32 mUnk_04;
-    u32 mUnk_08;
-} Unk020d3544;
+typedef struct FormatPutTarget {
+    /* 00 */ char *mBuffer;
+    /* 04 */ u32 mSize;
+    /* 08 */ u32 mWrittenCount;
+} FormatPutTarget;
 
 int vsnprintf(char *a, u32 b, const char *c, u8 *d);
 int printf(u8 *a, ...);

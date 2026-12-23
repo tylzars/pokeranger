@@ -3,7 +3,7 @@
 
 OSHeapInfo *gHeapInfos[9];
 
-static inline Unk020c7530N *GetFreeBlocks(HeapDesc *e) {
+static inline Cell *GetFreeBlocks(HeapDesc *e) {
     return e->mFree;
 }
 
@@ -13,10 +13,10 @@ s32 CheckHeap(s32 a, s32 b) {
     s32 result = -1;
     u32 s;
     OSHeapInfo *h;
-    Unk020c7530N *k;
+    Cell *k;
     HeapDesc *e;
-    Unk020c7530N *n;
-    Unk020c7530N *m;
+    Cell *n;
+    Cell *m;
     s32 size;
 
     s = OS_DisableInterrupts();

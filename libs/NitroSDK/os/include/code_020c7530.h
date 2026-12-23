@@ -6,12 +6,10 @@
 
 typedef s32 OSHeapHandle;
 
-typedef Cell Unk020c7530N;
-
 typedef struct HeapDesc {
     /* 00 */ s32 mSize;
-    /* 04 */ Unk020c7530N *mFree;
-    /* 08 */ Unk020c7530N *mAllocated;
+    /* 04 */ Cell *mFree;
+    /* 08 */ Cell *mAllocated;
 } HeapDesc;
 
 typedef struct OSHeapInfo {

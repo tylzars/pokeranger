@@ -98,30 +98,30 @@ u32 fwrite(const u8 *source, u32 size, u32 count, FILE *file) {
     FileLock *lock;
     u32 result;
     s32 owner;
-    if (file == &data_020f123c) {
+    if (file == &gStdioFiles[1]) {
         slot = 3;
-    } else if (file == &data_020f1288) {
+    } else if (file == &gStdioFiles[2]) {
         slot = 4;
     } else {
         slot = 5;
     }
-    lock = &data_020f9f98[slot];
+    lock = &gLockMutexes[slot];
     if (TryLockMutex(&lock->mMutex) == 0) {
-        (&data_020f9f50.mUnk_00)[slot] = gThreadSystem.mUnk_04B->mId;
-        (&data_020f9f74.mUnk_00)[slot] = 1;
+        gLockOwnerThreadIds[slot] = gThreadSystem.mUnk_04B->mId;
+        gLockHoldCounts[slot] = 1;
     } else {
-        owner = (&data_020f9f50.mUnk_00)[slot];
+        owner = gLockOwnerThreadIds[slot];
         if (owner == gThreadSystem.mUnk_04B->mId) {
-            (&data_020f9f74.mUnk_00)[slot]++;
+            gLockHoldCounts[slot]++;
         } else {
             LockMutex(&lock->mMutex);
-            (&data_020f9f50.mUnk_00)[slot] = gThreadSystem.mUnk_04B->mId;
-            (&data_020f9f74.mUnk_00)[slot] = 1;
+            gLockOwnerThreadIds[slot] = gThreadSystem.mUnk_04B->mId;
+            gLockHoldCounts[slot] = 1;
         }
     }
     result = FwriteBody(source, size, count, file);
-    (&data_020f9f74.mUnk_00)[slot]--;
-    if ((&data_020f9f74.mUnk_00)[slot] == 0) {
+    gLockHoldCounts[slot]--;
+    if (gLockHoldCounts[slot] == 0) {
         UnlockMutex(&lock->mMutex);
     }
     return result;

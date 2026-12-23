@@ -38,10 +38,8 @@ typedef struct LocaleTables {
     /* 08 */ EncodingTable *mEncoding;
 } LocaleTables;
 
-extern FileLock data_020f9f98[];
-extern FILE data_020f11f0[];
-extern FILE data_020f123c;
-extern FILE data_020f1288;
+extern FileLock gLockMutexes[];
+extern FILE gStdioFiles[3];
 
 #ifdef __cplusplus
 extern "C" {

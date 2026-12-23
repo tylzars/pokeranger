@@ -49,4 +49,4 @@ s32 GetWordBitLength(u32 value);
 }
 #endif
 
-extern const u8 data_020df584[0x40];
+extern const u8 gTrailingZeroCounts[0x40];

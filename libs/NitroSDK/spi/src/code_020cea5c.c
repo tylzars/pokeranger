@@ -10,7 +10,7 @@ u32 PMi_LCDCount;
 PMSleepCallbackInfo *PMi_PreSleepCallbackList;
 s32 PMi_SyncFlag;
 PMiWork PMi_Work;
-Unk020c6f30 gPowerMutex;
+OSMutex gPowerMutex;
 
 PMData16 PMi_RegisterBuffer[4];
 

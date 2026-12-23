@@ -20,12 +20,12 @@ typedef struct ListedType {
     /* 04 */ u32 mBaseOffset;
 } ListedType;
 
-extern "C" void ReadFrameHeader(Unk020da588D *a, Unk020da588B *b);
-extern "C" void RestoreSavedRegistersAndJump(Unk020da588D *a, Unk020da588B *b, u32 c);
+extern "C" void ReadFrameHeader(ThrowState *a, UnwindInfo *b);
+extern "C" void RestoreSavedRegistersAndJump(ThrowState *a, UnwindInfo *b, u32 c);
 
-void DispatchThrow(Unk020da588D *state);
-void StoreCaughtException(Unk020da588D *state, s32 recordOffset, u32 baseOffset);
-u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset);
-void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec *spec, u8 *action);
+void DispatchThrow(ThrowState *state);
+void StoreCaughtException(ThrowState *state, s32 recordOffset, u32 baseOffset);
+u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset);
+void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, ExceptionSpec *spec, u8 *action);
 BOOL IsTypeListed(const u8 *typeName, ExceptionSpec *spec);
-CatchRecord *FindActiveCatch(Unk020da588D *state, Unk020da588B *info);
+CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info);

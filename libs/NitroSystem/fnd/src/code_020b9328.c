@@ -9,8 +9,8 @@ static const u8 sExponent3Code[12] = {0, 8, 1, 1, 1, 1, 1, 0};
 static const u8 sExponent65537Code[12] = {0, 8, 1, 1, 1, 16, 1, 0};
 
 static const u8 *sTrailingZeroTables[7] = {
-    data_020df584 + 63, data_020df584 + 62, data_020df584 + 60, data_020df584 + 56,
-    data_020df584 + 48, data_020df584 + 32, data_020df584,
+    gTrailingZeroCounts + 63, gTrailingZeroCounts + 62, gTrailingZeroCounts + 60, gTrailingZeroCounts + 56,
+    gTrailingZeroCounts + 48, gTrailingZeroCounts + 32, gTrailingZeroCounts,
 };
 
 s32 BigNumberMod(BigNumber *remainder, BigNumber *dividend, BigNumber *divisor, BigNumberPool *pool) {

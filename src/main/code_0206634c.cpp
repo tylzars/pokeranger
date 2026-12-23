@@ -62,7 +62,7 @@ void ResetLineScrollBgOffset(s32 layer) {
 
 void WriteShiftedBgAffineX(s32 layer, s32 shift) {
     vu32 *reg = &reg_G2_BG3X;
-    Unk020c1404 matrix;
+    Matrix2x2 matrix;
     s32 refX;
     switch (layer) {
         case 0:

@@ -196,7 +196,7 @@ s32 FindEntryByPath(FSFile *a) {
 
 s32 BuildFullPath(FSFile *a) {
     struct FSDirEntry b;
-    Unk020ca5c8A g;
+    FSFile g;
     FSArchive *c;
     FileCommandData *d;
     u32 h;

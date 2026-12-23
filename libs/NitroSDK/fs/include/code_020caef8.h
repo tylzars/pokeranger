@@ -20,5 +20,5 @@ u32 RegisterArchiveName(FSArchive *arc, const u8 *name, s32 nameLen);
 }
 #endif
 
-extern Unk020f88cc gCurrentDirectory;
+extern FileCommandData gCurrentDirectory;
 extern FSArchive *arc_list;

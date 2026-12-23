@@ -22,6 +22,6 @@ u32 GetBackupPageSize(void *a);
 #endif
 
 extern s32 gCardEnabled;
-extern s32 gCardThreadStack;
+extern s32 gCardRomBase;
 extern CARDiCommon gAccessState;
-extern u64 data_020f8c80[0x80];
+extern u64 gCardThreadStack[0x80];

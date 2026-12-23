@@ -14,7 +14,7 @@
 #include "sound_archive_load.h"
 
 FSArchive *arc_list;
-Unk020f88cc gCurrentDirectory;
+FileCommandData gCurrentDirectory;
 
 u32 RegisterArchiveName(FSArchive *a, const u8 *b, s32 c) {
     u32 d;

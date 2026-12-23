@@ -14,7 +14,7 @@
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void DC_WaitWriteBufferEmpty(void);
 
-s32 gCardThreadStack __attribute__((aligned(32)));
+s32 gCardRomBase __attribute__((aligned(32)));
 RomStat gCardRomStat __attribute__((aligned(32)));
 
 void InitCardAccess(void) {
@@ -27,7 +27,7 @@ void InitCardAccess(void) {
     p->mDma = -1;
     p->mCallback = 0;
     p->mCallbackArg = 0;
-    gCardThreadStack = 0;
+    gCardRomBase = 0;
     InitCommon();
     gCardRomStat.mReadFunc = (s32) GetCardReadFunc();
     CARD_InitPulledOutCallback();

@@ -7,8 +7,8 @@
 #pragma optimize_for_size off
 
 // Looks up the table entry and the action list that cover a code address, for unwinding.
-void LookupUnwindInfo(u32 address, Unk020da588B *info) {
-    Unk020da588 *entry;
+void LookupUnwindInfo(u32 address, UnwindInfo *info) {
+    UnwindEntry *entry;
     u32 offset;
     u32 position;
     u32 gap;
@@ -16,23 +16,23 @@ void LookupUnwindInfo(u32 address, Unk020da588B *info) {
     u32 actions;
     u8 *cursor;
 
-    info->mUnk_04 = NULL;
-    info->mUnk_08 = NULL;
+    info->mFrameHeader = NULL;
+    info->mAction = NULL;
     if (__FindExceptionTable(info, address) == 0) {
         return;
     }
-    entry = SearchUnwindTable(info->mUnk_0c, info->mUnk_10 - info->mUnk_0c, address);
+    entry = SearchUnwindTable(info->mTableStart, info->mTableEnd - info->mTableStart, address);
     if (entry == NULL) {
         return;
     }
-    if ((entry->mUnk_04 & 1) != 0) {
-        info->mUnk_04 = (u8 *) entry + 8;
+    if ((entry->mSizeFlags & 1) != 0) {
+        info->mFrameHeader = (u8 *) entry + 8;
     } else {
-        info->mUnk_04 = (u8 *) entry->mUnk_08;
+        info->mFrameHeader = (u8 *) entry->mData;
     }
-    info->mUnk_00 = entry->mUnk_00;
-    offset = address - entry->mUnk_00;
-    cursor = SkipFrameHeader(info->mUnk_04);
+    info->mFunction = entry->mFunction;
+    offset = address - entry->mFunction;
+    cursor = SkipFrameHeader(info->mFrameHeader);
     position = 0;
     // The ranges are stored as gaps and lengths; an address inside a gap has no actions.
     for (;;) {
@@ -51,5 +51,5 @@ void LookupUnwindInfo(u32 address, Unk020da588B *info) {
             break;
         }
     }
-    info->mUnk_08 = info->mUnk_04 + actions;
+    info->mAction = info->mFrameHeader + actions;
 }

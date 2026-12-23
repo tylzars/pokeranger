@@ -9,12 +9,12 @@
 #include "code_020bc990.h"
 #include "code_020c6fb0.h"
 
-static s32 data_020f5a00;
+static s32 sCaptureClearedWord;
 static OSMessageQueue sMesgQ;
 static CaptureParam sCapParam;
 
 void InitCaptureState(void) {
-    data_020f5a00 = 0;
+    sCaptureClearedWord = 0;
     sCapParam.mActiveFlag = 0;
 }
 

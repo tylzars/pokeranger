@@ -504,8 +504,8 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
                                  ".bss" abs32 RWX
 #pragma section ITCM_DATA begin
 
-Unk020c1404 gBg2Matrix = {0, 0, 0, 0};
-Unk020c1404 gBg3Matrix = {0, 0, 0, 0};
+Matrix2x2 gBg2Matrix = {0, 0, 0, 0};
+Matrix2x2 gBg3Matrix = {0, 0, 0, 0};
 
 #pragma section ITCM_DATA end
 #pragma explicit_zero_data off

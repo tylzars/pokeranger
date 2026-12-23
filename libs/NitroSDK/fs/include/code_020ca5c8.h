@@ -15,22 +15,6 @@ struct FSDirEntry {
     /* 14 */ u8 mUnk_14[0x80];
 };
 
-// An FSFile up to mResult; BuildFullPath keeps one on its stack.
-typedef struct Unk020ca5c8A {
-    /* 00 */ FSFileLink mLink;
-    /* 08 */ FSArchive *mArc;
-    /* 0c */ u32 mStat;
-    /* 10 */ u32 mCommand;
-    /* 14 */ s32 mError;
-    /* 18 */ u32 mQueue;
-    /* 1c */ FileCommandData mProp;
-    /* 28 */ u32 mPosition;
-    /* 2c */ FileCommandData mArg;
-    /* 38 */ const u8 *mPath;
-    /* 3c */ u32 mFindDirectory;
-    /* 40 */ FileCommandData *mResult;
-} Unk020ca5c8A;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

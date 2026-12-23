@@ -3,19 +3,16 @@
 #include "types.h"
 #include "touch_panel_sampling.h"
 
-typedef union Unk020cd8d0 {
+typedef union SPITpData {
+    u16 halfs[2];
     struct {
-        /* 00 */ u16 mUnk_00;
-        /* 02 */ u16 mUnk_02;
-    };
-    struct {
-        /* 00 */ u32 mUnk_00_0 : 12;
-        /* 00 */ u32 mUnk_00_12 : 12;
-        /* 00 */ u32 mUnk_00_24 : 1;
-        /* 00 */ u32 mUnk_00_25 : 2;
-        /* 00 */ u32 mUnk_00_27 : 5;
-    };
-} Unk020cd8d0;
+        /* 00 */ u32 mX : 12;
+        /* 00 */ u32 mY : 12;
+        /* 00 */ u32 mTouch : 1;
+        /* 00 */ u32 mValidity : 2;
+        /* 00 */ u32 : 5;
+    } e;
+} SPITpData;
 
 #ifdef __cplusplus
 extern "C" {

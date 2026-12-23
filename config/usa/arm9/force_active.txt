@@ -61,7 +61,7 @@ _ZN7Pokemon19StopCaptureReactionEi
 _ZN7Pokemon14GetCharacterIdEv
 _ZN9Character14UpdateVelocityEv
 data_020f470c
-data_020f8c80
+gCardThreadStack
 _ZN6Player13TryEnterStateEi
 _ZN6Player20TryStartTalkOrScriptEi
 _ZN6Player18UpdateCurrentStateEv
