@@ -2927,23 +2927,23 @@ void UpdateParty(Party *party) {
 
 void SetMenuStatus(Party *party) {
     GameData *game = gGameData;
-    func_02070884(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mHp);
+    SetMenuHpGaugeHp(gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mHp);
     game = gGameData;
-    func_02070878(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mHpMax);
+    SetMenuHpGaugeHpMax(gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mHpMax);
     if (FindPartnerIndex(party) != -1) {
         game = gGameData;
-        func_0207082c(data_020f4724,
-                      (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGauge);
+        SetMenuHpGaugePartnerValue(
+            gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGauge);
         game = gGameData;
-        func_02070820(data_020f4724,
-                      (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGaugeFraction);
+        SetMenuHpGaugePartnerFraction(
+            gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGaugeFraction);
         game = gGameData;
-        func_02070814(data_020f4724,
-                      (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGaugeMax);
+        SetMenuHpGaugePartnerMax(
+            gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPartnerGaugeMax);
     } else {
-        func_0207082c(data_020f4724, 0);
-        func_02070820(data_020f4724, 0);
-        func_02070814(data_020f4724, 0);
+        SetMenuHpGaugePartnerValue(gMenuMgr, 0);
+        SetMenuHpGaugePartnerFraction(gMenuMgr, 0);
+        SetMenuHpGaugePartnerMax(gMenuMgr, 0);
     }
 }
 

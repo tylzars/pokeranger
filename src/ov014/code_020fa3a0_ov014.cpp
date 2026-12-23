@@ -232,7 +232,7 @@ ModeDictionary::~ModeDictionary() {
         button = mRowButtons[i];
         if (button != NULL) {
             if (button != NULL) {
-                func_0208e19c(button);
+                DestructWhitePaletteCursorObj(button);
                 ::operator delete(button);
             }
             mRowButtons[i] = NULL;
@@ -245,7 +245,7 @@ ModeDictionary::~ModeDictionary() {
     button = mBackButton;
     if (button != NULL) {
         if (button != NULL) {
-            func_0208e19c(button);
+            DestructWhitePaletteCursorObj(button);
             ::operator delete(button);
         }
     }
@@ -466,8 +466,8 @@ void ModeDictionary::LoadListObjs() {
     if (mRowButtons[0] == NULL) {
         button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mRowButtons[0] = button;
-        func_0208e074(mRowButtons[0], mRowButtonDesc, 0, 0, 2, 1, 0);
-        func_0208e140(mRowButtons[0], buttonX, 49);
+        InitCursorObjWithWhitePalette(mRowButtons[0], mRowButtonDesc, 0, 0, 2, 1, 0);
+        SetCursorObjPosition(mRowButtons[0], buttonX, 49);
         SetCursorObjAnim(mRowButtons[0], 0);
         SetCursorObjPriority(mRowButtons[0], 3, 1);
         SetTouchObjArea(mRowButtons[0], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
@@ -477,7 +477,7 @@ void ModeDictionary::LoadListObjs() {
         if (mRowButtons[i] == NULL) {
             button = &(new WhitePaletteCursorObj(*mRowButtons[0]))->mCursorObj;
             mRowButtons[i] = button;
-            func_0208e140(mRowButtons[i], buttonX, i * 30 + 49);
+            SetCursorObjPosition(mRowButtons[i], buttonX, i * 30 + 49);
             SetCursorObjAnim(mRowButtons[i], i);
             SetCursorObjPriority(mRowButtons[i], 3, 1);
             SetTouchObjArea(mRowButtons[i], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
@@ -517,8 +517,8 @@ void ModeDictionary::LoadListObjs() {
     if (mBackButton == NULL) {
         button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mBackButton = button;
-        func_0208e074(mBackButton, mBackButtonDesc, 0, 2, 2, 1, 1);
-        func_0208e140(mBackButton, 215, 20);
+        InitCursorObjWithWhitePalette(mBackButton, mBackButtonDesc, 0, 2, 2, 1, 1);
+        SetCursorObjPosition(mBackButton, 215, 20);
         SetCursorObjAnim(mBackButton, 0);
         SetCursorObjPriority(mBackButton, 0, 1);
         SetTouchObjArea(mBackButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
@@ -828,8 +828,8 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                 button = (rowButton + i) % DICTIONARY_ROW_COUNT;
                 PrintRowName(button, GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIds[mScroll + i]].mNameId));
-                func_0208e020(mRowButtons[button], FALSE);
-                func_0208e140(mRowButtons[button], GetObjX(mRowButtons[0]), i * 30 + 49);
+                SetCursorObjParked(mRowButtons[button], FALSE);
+                SetCursorObjPosition(mRowButtons[button], GetObjX(mRowButtons[0]), i * 30 + 49);
                 SetObjParked(mUnreadMarks[button],
                              IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                      mEntryIds[mScroll + i]) == 0
@@ -837,9 +837,9 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                  : FALSE);
             }
             if (mEntryCount > DICTIONARY_ROW_COUNT) {
-                func_0208dc04(&mScrollBar, mEntryCount - DICTIONARY_ROW_COUNT, mScroll);
+                SetupScrollBar(&mScrollBar, mEntryCount - DICTIONARY_ROW_COUNT, mScroll);
             } else {
-                func_0208dc04(&mScrollBar, 0, 0);
+                SetupScrollBar(&mScrollBar, 0, 0);
             }
             PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable->mCaptionId));
             SetupListPage();
@@ -857,13 +857,13 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_INPUT:
-            func_0208dc20(&mScrollBar, touchX, touchY);
+            UpdateScrollBar(&mScrollBar, touchX, touchY);
             if (mScrolling == TRUE) {
                 for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
-                    if (mRowButtons[i]->mUnk_7c != 0) {
+                    if (mRowButtons[i]->mDelayed != 0) {
                         break;
                     }
-                    if (mRowButtons[i]->mUnk_7b != 0) {
+                    if (mRowButtons[i]->mMoving != 0) {
                         break;
                     }
                 }
@@ -872,7 +872,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 }
             }
             if (mScrolling == FALSE) {
-                newScroll = mScrollBar.mUnk_15;
+                newScroll = mScrollBar.mScroll;
                 oldScroll = mScroll;
                 if (newScroll != oldScroll) {
                     button = (oldScroll + 5) % DICTIONARY_ROW_COUNT;
@@ -883,10 +883,10 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
                                                                     mParamTable[mEntryIds[mScroll + i]].mNameId));
-                                func_0208e020(mRowButtons[rowButton], FALSE);
-                                func_0208e140(mRowButtons[rowButton], GetObjX(mRowButtons[0]), i * 30 + 49);
-                                func_0208e468(mRowButtons[rowButton], GetObjX(mRowButtons[i]), (i - 1) * 30 + 49, 0,
-                                              10);
+                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
+                                SetCursorObjPosition(mRowButtons[rowButton], GetObjX(mRowButtons[0]), i * 30 + 49);
+                                StartCursorObjMove(mRowButtons[rowButton], GetObjX(mRowButtons[i]), (i - 1) * 30 + 49,
+                                                   0, 10);
                                 SetObjParked(mUnreadMarks[rowButton],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
@@ -902,12 +902,12 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                         mEntryIds[mScroll + 5]) == 0);
                             coord = GetObjX(mRowButtons[0]);
-                            func_0208e140(mRowButtons[button], (s16) coord, 199);
+                            SetCursorObjPosition(mRowButtons[button], (s16) coord, 199);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 coord = GetObjX(mRowButtons[i]);
-                                func_0208e468(mRowButtons[rowButton], coord, (i - 1) * 30 + 49, 0, 10);
-                                func_0208e020(mRowButtons[rowButton], FALSE);
+                                StartCursorObjMove(mRowButtons[rowButton], coord, (i - 1) * 30 + 49, 0, 10);
+                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
                                 if (button != rowButton) {
                                     SetObjParked(mUnreadMarks[rowButton],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
@@ -926,9 +926,10 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
                                                                     mParamTable[mEntryIds[mScroll + i]].mNameId));
-                                func_0208e020(mRowButtons[rowButton], FALSE);
-                                func_0208e140(mRowButtons[rowButton], GetObjX(mRowButtons[0]), (i - 1) * 30 + 49);
-                                func_0208e468(mRowButtons[rowButton], GetObjX(mRowButtons[i]), i * 30 + 49, 0, 10);
+                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
+                                SetCursorObjPosition(mRowButtons[rowButton], GetObjX(mRowButtons[0]),
+                                                     (i - 1) * 30 + 49);
+                                StartCursorObjMove(mRowButtons[rowButton], GetObjX(mRowButtons[i]), i * 30 + 49, 0, 10);
                                 SetObjParked(mUnreadMarks[rowButton],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
@@ -940,7 +941,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
                                                              mParamTable[mEntryIds[oldScroll - 1]].mNameId));
                             coord = GetObjX(mRowButtons[0]);
-                            func_0208e140(mRowButtons[button], (s16) coord, 19);
+                            SetCursorObjPosition(mRowButtons[button], (s16) coord, 19);
                             SetObjParked(
                                 mUnreadMarks[button],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
@@ -950,9 +951,9 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 coord = GetObjX(mRowButtons[i]);
-                                func_0208e468(mRowButtons[rowButton], coord, ((i + 1) % DICTIONARY_ROW_COUNT) * 30 + 49,
-                                              0, 10);
-                                func_0208e020(mRowButtons[rowButton], FALSE);
+                                StartCursorObjMove(mRowButtons[rowButton], coord,
+                                                   ((i + 1) % DICTIONARY_ROW_COUNT) * 30 + 49, 0, 10);
+                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
                                 if (button != rowButton) {
                                     SetObjParked(mUnreadMarks[rowButton],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
@@ -966,7 +967,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                         }
                     }
                     mScrolling = TRUE;
-                    if (mScrollBar.mUnk_18 != 0) {
+                    if (mScrollBar.mKnobGrabbed != 0) {
                         mSoundPlayer.Play(37);
                     }
                 } else {
@@ -974,14 +975,14 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 }
             }
             if (mTappedRow != -1) {
-                func_0208df44(mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT], 0, 0, 1, 0, 0);
+                PressCursorObj(mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT], 0, 0, 1, 0, 0);
                 mEntryIndex = mEntryIds[mScroll + mTappedRow];
                 SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mEntryIndex);
                 mSoundPlayer.Play(29);
                 mStep = DICTIONARY_STEP_PICKED;
             } else {
                 if (IsBackPressed(touchX, touchY) != 0) {
-                    func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                    PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                     mSoundPlayer.Play(32);
                     mStep = DICTIONARY_STEP_LEAVE;
                 }
@@ -998,7 +999,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             if (IsMainScreenFadeDone(this) != 0) {
                 if (IsSubScreenFadeDone(this) != 0) {
                     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
-                        func_0208e020(mRowButtons[i], TRUE);
+                        SetCursorObjParked(mRowButtons[i], TRUE);
                         SetObjParked(mUnreadMarks[i], TRUE);
                     }
                     mScrollBar.SetParked(TRUE);
@@ -1050,7 +1051,7 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             break;
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != 0) {
-                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
@@ -1094,7 +1095,7 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             break;
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != 0) {
-                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
@@ -1140,7 +1141,7 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             break;
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != 0) {
-                func_0208df44(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }

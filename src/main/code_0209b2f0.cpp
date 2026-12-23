@@ -1072,10 +1072,10 @@ s32 ScriptThread::ScriptCloseOwnMessage(s32 step) {
 
 s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
     if (step == 0) {
-        func_02070aac(data_020f4724, 7, 128, 96, 0);
+        RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
         return 1;
     }
-    MenuBase *menu = data_020f4724->mUnk_09c;
+    MenuBase *menu = gMenuMgr->mMenu;
     s32 choice = menu != NULL ? menu->GetMenuChoice() : -1;
     if (choice == -1) {
         return 1;
@@ -2929,9 +2929,9 @@ s32 ScriptThread::ScriptSetPlayerHpOrRevives(s32) {
                 SetHp(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex], value);
             }
             GameData *game = gGameData;
-            func_02070884(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHp);
+            SetMenuHpGaugeHp(gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHp);
             game = gGameData;
-            func_02070878(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHpMax);
+            SetMenuHpGaugeHpMax(gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHpMax);
             break;
         }
         case SCRIPT_PLAYER_VALUE_REVIVES: {
@@ -3599,7 +3599,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             s32 x = mStack[mStackTop--];
             s32 y = GetSpeciesNo(x);
             SetZukanEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], y);
-            func_020709e4(data_020f4724, 6, x, y, 0);
+            RequestDetailMenu(gMenuMgr, 6, x, y, 0);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -3819,13 +3819,13 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             break;
         case 32: {
             Character *character = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-            MenuMgr *menuMgr = data_020f4724;
-            func_02070c4c(menuMgr, character->GetSpawnMapId());
+            MenuMgr *menuMgr = gMenuMgr;
+            RequestNoteTapMenu(menuMgr, character->GetSpawnMapId());
             mStack[++mStackTop] = 0;
             break;
         }
         case 33:
-            func_02070950(data_020f4724);
+            CloseMenuToMap(gMenuMgr);
             mStack[++mStackTop] = 0;
             break;
         case 34:
@@ -3834,10 +3834,10 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             break;
         case 35: {
             if (isResumed == 0) {
-                func_02070aac(data_020f4724, 17, 128, 96, 0);
+                RequestMenuByKind(gMenuMgr, 17, 128, 96, 0);
                 return 1;
             }
-            s32 menuChoice = data_020f4724->mUnk_09c != NULL ? data_020f4724->mUnk_09c->GetMenuChoice() : -1;
+            s32 menuChoice = gMenuMgr->mMenu != NULL ? gMenuMgr->mMenu->GetMenuChoice() : -1;
             if (menuChoice == -1) {
                 return 1;
             }
@@ -3847,9 +3847,9 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
         case 37: {
             SetMenuStatus(&gGameData->mParties[mPartyIndex]);
             s32 segment = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPartnerGaugeMax - 1;
-            MenuMgr *menuMgr = data_020f4724;
+            MenuMgr *menuMgr = gMenuMgr;
             if (segment >= 0) {
-                StartHpGaugePartnerHop(&menuMgr->mUnk_0b4, segment);
+                StartHpGaugePartnerHop(&menuMgr->mHpGauge, segment);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -3857,9 +3857,9 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
         case 39: {
             s32 x = mStack[mStackTop--];
             if (x == 1) {
-                func_02070aac(data_020f4724, 2, 128, 96, 0);
+                RequestMenuByKind(gMenuMgr, 2, 128, 96, 0);
             } else {
-                func_02070950(data_020f4724);
+                CloseMenuToMap(gMenuMgr);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4356,8 +4356,8 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             record->mRank = x;
             RefreshLevelStats(record);
             SyncStatusVariables(record);
-            func_02070878(data_020f4724,
-                          gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
+            SetMenuHpGaugeHpMax(gMenuMgr,
+                                gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
             mStack[++mStackTop] = oldRank;
             break;
         }
@@ -4368,8 +4368,8 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             record->mRank = newRank;
             RefreshLevelStats(record);
             SyncStatusVariables(record);
-            func_02070878(data_020f4724,
-                          gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
+            SetMenuHpGaugeHpMax(gMenuMgr,
+                                gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
             mStack[++mStackTop] = newRank;
             break;
         }
@@ -4759,7 +4759,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             return 3;
         }
         case 3:
-            if (IsMenuMgrChoiceOpen(data_020f4724) == 1) {
+            if (IsMenuMgrChoiceOpen(gMenuMgr) == 1) {
                 return 1;
             }
             break;
@@ -4842,11 +4842,11 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 7:
-            func_020709c4(data_020f4724, mStack[mStackTop--]);
+            RequestRangerTestMenu(gMenuMgr, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 8:
-            func_02070950(data_020f4724);
+            CloseMenuToMap(gMenuMgr);
             mStack[++mStackTop] = 0;
             break;
         case 9: {

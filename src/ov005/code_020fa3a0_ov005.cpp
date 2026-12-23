@@ -671,7 +671,7 @@ void ModeNameselect::DrawMode() {
 }
 
 void ModeNameselect::ChangeMenu(s32 menuId) {
-    Unk020737c8D params;
+    MenuParams params;
     ClearMenuParams(&params);
     if (mMenu != NULL) {
         mMenu->WriteParams(&params);
@@ -696,7 +696,7 @@ void ModeNameselect::ChangeMenu(s32 menuId) {
     }
 }
 
-MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &params)
+MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     : MenuBase(params), mSyoumei4File(NULL), mSyoumei3File(NULL), mSyoumei4Bg(0), mSyoumei3Bg(0) {
     DataFile data;
     CompressibleFile file;
@@ -876,7 +876,7 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
             mTimer--;
         } else if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0 ||
                    (GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
-            mUnk_0004.Play(33);
+            mMenuFgm.Play(33);
             StartMenuClose();
         }
     } else if (IsMenuCloseDone() != 0) {
@@ -894,7 +894,7 @@ void MenuNameselectFirst::StartMenuClose() {
     mFadingOut = TRUE;
 }
 
-MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &params)
+MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     : MenuBase(params), mToumeiFile(NULL), mKeyBgFile(NULL), mToumeiBg(0), mKeyBg(0), mNameWindow(NULL), mKeys(7),
       mPlayer(NULL), mStandTimer(600), mState(NAMESELECT_INPUT_STATE_FADE_IN), mFadingOut(FALSE) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
@@ -1123,7 +1123,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     }
 }
 
-MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &params)
+MenuNameselectConfirm::MenuNameselectConfirm(const MenuParams &params)
     : MenuBase(params), mToumeiFile(NULL), mCharmakeBackFile(NULL), mToumeiBg(0), mCharmakeBackBg(0),
       mMessageWindow(NULL), mPromptButtons(0, 2), mNextMenuId(0), mState(NAMESELECT_CONFIRM_STATE_FADE_IN) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
@@ -1173,7 +1173,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
 
 s32 MenuNameselectConfirm::UpdateMenu() {
     UpdateNameselectPlayer(mPlayer);
-    func_0208ea0c(&mPromptButtons);
+    UpdateMenuIcons(&mPromptButtons);
     switch (mState) {
         case NAMESELECT_CONFIRM_STATE_FADE_IN:
             if (IsMainScreenFadeDone(this) != 0) {
@@ -1187,7 +1187,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             break;
         case NAMESELECT_CONFIRM_STATE_MESSAGE:
             if (IsMessageWindowBusy(6) == 0) {
-                func_0208ee58(&mPromptButtons, 28, 128, 96, 30, 0);
+                OpenMenuIcons(&mPromptButtons, 28, 128, 96, 30, 0);
                 mState = NAMESELECT_CONFIRM_STATE_CHOOSE;
             }
             break;
@@ -1195,22 +1195,22 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             s32 button = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             switch (button) {
                 case 14:
-                    mUnk_0004.Play(33);
+                    mMenuFgm.Play(33);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
-                    func_0208e938(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
                     mNextMenuId = 34;
                     break;
                 case 15:
-                    mUnk_0004.Play(32);
+                    mMenuFgm.Play(32);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
-                    func_0208e938(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
                     mNextMenuId = 32;
                     break;
             }
             break;
         }
         case NAMESELECT_CONFIRM_STATE_CHOSEN:
-            if (func_0208e8e8(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
                 CloseMessageWindow(6);
                 StartMenuClose();
             }
@@ -1285,14 +1285,14 @@ void MenuNameselectConfirm::LoadBgs() {
 }
 
 s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
-    if (func_0208e8bc(&mPromptButtons) != 0) {
+    if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
         if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
-            s32 button = func_0208ea70(&mPromptButtons, x, y);
+            s32 button = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (button != -1) {
                 return button;
             }
         }
-        if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
             if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                 return 14;
             }
@@ -1304,7 +1304,7 @@ s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
     return -1;
 }
 
-MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &params) : MenuNameselectBase(params) {
+MenuNameselectFinish::MenuNameselectFinish(const MenuParams &params) : MenuNameselectBase(params) {
     DataFile data;
     CompressibleFile file;
     u8 *objDesc;

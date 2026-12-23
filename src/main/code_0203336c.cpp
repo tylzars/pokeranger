@@ -118,20 +118,20 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
         }
         case 13:
             if (mStateTimer == 0) {
-                if (mStateCounter > 0 && data_020f4724->mUnk_204 < data_020f4724->mUnk_0b4.mHpMax) {
-                    func_02070838(data_020f4724);
+                if (mStateCounter > 0 && gMenuMgr->mHp < gMenuMgr->mHpGauge.mHpMax) {
+                    IncrementMenuHpGaugeHp(gMenuMgr);
                     mFgmHandle[0].Play(0x3a);
                     mStateCounter--;
                 } else {
                     mStateCounter = 0;
                 }
                 if (mStateCounter <= 0) {
-                    SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
+                    SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 0);
                     mStep = 14;
                 } else {
                     if (mStateValue == 0) {
                         mStateValue = 1;
-                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 1);
+                        SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 1);
                     }
                     mStateTimer = 10;
                 }
@@ -198,7 +198,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
 // The share of the current HP that setting the line type takes.
 s32 Pokemon::GetLineTypeHpCost() {
     s16 costKind = GetLineTypeValue();
-    s32 cost = data_020f4724->mUnk_204;
+    s32 cost = gMenuMgr->mHp;
     if (cost <= 1) {
         return 0;
     }
@@ -265,7 +265,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
         case 11:
             if (mStateTimer == 0) {
                 mStateTimer = 10;
-                func_0207085c(data_020f4724);
+                DecrementMenuHpGaugeHp(gMenuMgr);
                 PlayWazaSound(gWazaSound, 0x2051);
                 mStateExtraValue = mStateExtraValue + 0x168;
                 mStateValue = mStateValue - 1;

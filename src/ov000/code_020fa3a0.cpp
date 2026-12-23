@@ -252,7 +252,7 @@ void ModeTitle::DrawMode() {
 }
 
 void ModeTitle::SetMenu(s32 menu, s32 isFirstMenu) {
-    Unk020737c8D carried;
+    MenuParams carried;
     ClearMenuParams(&carried);
     if (mMenu != NULL) {
         mMenu->WriteParams(&carried);
@@ -304,7 +304,7 @@ void ModeTitle::UpdateVolumeFade() {
     }
 }
 
-MenuFileSelect::MenuFileSelect(const Unk020737c8D &params, s32 isFirstMenu)
+MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     : MenuBase(params), mSaveFrontFile(0), mSaveBgFile(0), mSaveFrontBg(0), mSaveBg(0), mCharsBlock(0),
       mPaletteBlock(0), mMessageWindow(0), mPromptButtons(32, 2), mSaveResult(7), mMessageArgText(0), mRankIconFile(0),
       mSaveIconFile(0), mSaveSelectIconFile(0), mWirelessIconFile(0), mRnetIconFile(0), mSaveIcon(0),
@@ -485,7 +485,7 @@ s32 MenuFileSelect::UpdateMenu() {
     u32 pressed = GetPressedKeys(&gInputMgr->mInput);
     u16 touchX = gInputMgr->mInput.mTouchX;
     u16 touchY = gInputMgr->mInput.mTouchY;
-    func_0208ea0c(&mPromptButtons);
+    UpdateMenuIcons(&mPromptButtons);
     switch (mState) {
         case FILE_SELECT_STATE_LOAD_WAIT:
             mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
@@ -615,13 +615,13 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             if (mSaveResult == 0) {
                 mState = FILE_SELECT_STATE_RESUME_FADE;
-                mUnk_0004.Play(33);
+                mMenuFgm.Play(33);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
                 gModeTitle->FadeVolume(0, 0x2d);
             } else {
                 mState = FILE_SELECT_STATE_MENU_OPEN;
-                mUnk_0004.Play(33);
+                mMenuFgm.Play(33);
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
             }
@@ -691,7 +691,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             mState = FILE_SELECT_STATE_LEAVE;
-            mUnk_0004.Play(33);
+            mMenuFgm.Play(33);
             switch (mChoice) {
                 case FILE_CHOICE_NEW_GAME:
                     if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU || mMenuKind == FILE_MENU_KIND_SAVE) {
@@ -761,7 +761,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsSubScreenFadeDone(this) == 0) {
                 break;
             }
-            if (func_0208e8e8(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
                 break;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x012e002f, 0, 0, 0, 0);
@@ -772,15 +772,15 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsMessageWindowBusy(6) == 0) {
                 break;
             }
-            func_0208ee58(&mPromptButtons, 15, 128, 96, 30, 0);
+            OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
             mState = FILE_SELECT_STATE_RESUME_ANSWER;
             break;
         case FILE_SELECT_STATE_RESUME_ANSWER: {
             s32 menuPick = GetMenuPick(touchX, touchY);
             switch (menuPick) {
                 case 14:
-                    mUnk_0004.Play(36);
-                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    mMenuFgm.Play(36);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
@@ -792,8 +792,8 @@ s32 MenuFileSelect::UpdateMenu() {
                     }
                     break;
                 case 15:
-                    mUnk_0004.Play(37);
-                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    mMenuFgm.Play(37);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
@@ -807,7 +807,7 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         }
         case FILE_SELECT_STATE_RESUME_YES_FADE:
-            if (func_0208e8e8(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
                 break;
             }
             gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
@@ -828,7 +828,7 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_LEAVE;
             break;
         case FILE_SELECT_STATE_DISCARD_ASK:
-            if (func_0208e8e8(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
                 break;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x012e0031, 0, 0, 0, 0);
@@ -839,15 +839,15 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsMessageWindowBusy(6) == 0) {
                 break;
             }
-            func_0208ee58(&mPromptButtons, 15, 128, 96, 30, 0);
+            OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
             mState = FILE_SELECT_STATE_DISCARD_ANSWER;
             break;
         case FILE_SELECT_STATE_DISCARD_ANSWER: {
             s32 menuPick = GetMenuPick(touchX, touchY);
             switch (menuPick) {
                 case 14:
-                    mUnk_0004.Play(36);
-                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    mMenuFgm.Play(36);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
@@ -859,8 +859,8 @@ s32 MenuFileSelect::UpdateMenu() {
                     }
                     break;
                 case 15:
-                    mUnk_0004.Play(37);
-                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    mMenuFgm.Play(37);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
@@ -874,7 +874,7 @@ s32 MenuFileSelect::UpdateMenu() {
             break;
         }
         case FILE_SELECT_STATE_DISCARD:
-            if (func_0208e8e8(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) != 0) {
                 break;
             }
             mState = FILE_SELECT_STATE_MENU_OPEN;
@@ -987,14 +987,14 @@ void MenuFileSelect::StartMenuClose() {
 }
 
 s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
-    if (func_0208e8bc(&mPromptButtons)) {
+    if (IsAnyMenuIconOpen(&mPromptButtons)) {
         if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-            s32 pick = func_0208ea70(&mPromptButtons, x, y);
+            s32 pick = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (pick != NULL) {
                 return pick;
             }
         }
-        if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & 1) {
                 return 14;
             }

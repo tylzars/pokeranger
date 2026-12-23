@@ -20,7 +20,7 @@ void ReleaseMapPartyCharacter(void *mapMgr, s32 playerIndex, u32 index);
 #include "main/code_0200a0d8.h"
 #include "main/code_0206e77c.h"
 
-struct Unk020737c8D;
+struct MenuParams;
 
 class MapSnatch;
 

@@ -29,7 +29,7 @@ public:
 
 class MenuFileSelect : private MenuBase {
 public:
-    MenuFileSelect(const Unk020737c8D &a, s32 b);
+    MenuFileSelect(const MenuParams &a, s32 b);
     virtual ~MenuFileSelect();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -64,7 +64,7 @@ public:
     /* 1848 */ HeapBlock **mPaletteBlock;
     /* 184c */ ModeTitleMsgWindow *mItemWindows[4];
     /* 185c */ MessageWindow *mMessageWindow;
-    /* 1860 */ UnkStruct_0208eebc mPromptButtons;
+    /* 1860 */ MenuIconGroup mPromptButtons;
     /* 18d0 */ u8 pad_18d0[0x260c];
     /* 3edc */ SaveData mUnk_3edc;
     /* 6fb0 */ s32 mSaveResult;

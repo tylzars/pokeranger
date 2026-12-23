@@ -459,7 +459,7 @@ void GiveItemToPlayer(Item *item, Player *player) {
         handle.HSN::FgmHandle::Play(0x38);
         healedRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
         SetHp(healedRecord, healedRecord->mHp + healAmount);
-        func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]].mHp);
+        SetMenuHpGaugeHp(gMenuMgr, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]].mHp);
     }
 }
 

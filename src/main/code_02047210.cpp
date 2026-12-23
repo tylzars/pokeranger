@@ -2088,9 +2088,9 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
-    mapSnatch->mAssistPokemon->SetState109WithValue(data_020f4724->mUnk_0b4.mPartnerGauge);
-    func_0207082c(data_020f4724, 0);
-    func_02070820(data_020f4724, 0);
+    mapSnatch->mAssistPokemon->SetState109WithValue(gMenuMgr->mHpGauge.mPartnerGauge);
+    SetMenuHpGaugePartnerValue(gMenuMgr, 0);
+    SetMenuHpGaugePartnerFraction(gMenuMgr, 0);
     mapSnatch->SetMapIcon19Locked(1);
     mapSnatch->SetMapIcon18Locked(1);
     StartAssistTint(mapSnatch, 0);
@@ -2117,7 +2117,7 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetState111();
-    func_020707e8(data_020f4724);
+    ShowMenuHpGauge(gMenuMgr);
     mapSnatch->SetMapIcon19Locked(1);
     mapSnatch->SetMapIcon18Locked(1);
     StartAssistTint(mapSnatch, 1);
@@ -2144,9 +2144,9 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetState112();
-    mapSnatch->mOldHp = data_020f4724->mUnk_204;
+    mapSnatch->mOldHp = gMenuMgr->mHp;
     mapSnatch->mHpCost = mapSnatch->mAssistPokemon->GetLineTypeHpCost();
-    func_020707e8(data_020f4724);
+    ShowMenuHpGauge(gMenuMgr);
     mapSnatch->SetMapIcon19Locked(1);
     mapSnatch->SetMapIcon18Locked(1);
     StartAssistTint(mapSnatch, 1);
@@ -2158,7 +2158,7 @@ void RefreshPartnerHighlight(MapSnatch *mapSnatch) {
         Pokemon *pokemon = mapSnatch->mLineup[i].mPokemon;
         if (pokemon != NULL) {
             if (mapSnatch->mLineup[i].mIsPartner != 0) {
-                if (data_020f4724->mUnk_0b4.mPartnerGauge > 0) {
+                if (gMenuMgr->mHpGauge.mPartnerGauge > 0) {
                     pokemon->SetState108();
                 } else {
                     pokemon->LeaveState108();
@@ -2411,46 +2411,46 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
         isIcon19Off = 1;
     }
     if (mapSnatch->CountLineupPokemon() > 0 || isIcon18Off == 0) {
-        if (data_020f4724->mUnk_09c != 0) {
-            data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 0);
+        if (gMenuMgr->mMenu != 0) {
+            gMenuMgr->mMenu->SetMenuIconKindParked(19, 0);
         }
     } else {
-        if (data_020f4724->mUnk_09c != 0) {
-            data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 1);
+        if (gMenuMgr->mMenu != 0) {
+            gMenuMgr->mMenu->SetMenuIconKindParked(19, 1);
         }
     }
     if (mapSnatch->mIcon18Off != isIcon18Off) {
         if (isIcon18Off != 0) {
-            if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->SlideOutMenuIcon(18);
+            if (gMenuMgr->mMenu != 0) {
+                gMenuMgr->mMenu->SlideOutMenuIcon(18);
             }
         } else {
-            if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->SlideInMenuIcon(18);
+            if (gMenuMgr->mMenu != 0) {
+                gMenuMgr->mMenu->SlideInMenuIcon(18);
             }
         }
         mapSnatch->mIcon18Off = isIcon18Off;
     }
     if (mapSnatch->mIcon19Off != isIcon19Off) {
         if (isIcon19Off != 0) {
-            if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->SlideOutMenuIcon(19);
+            if (gMenuMgr->mMenu != 0) {
+                gMenuMgr->mMenu->SlideOutMenuIcon(19);
             }
         } else {
-            if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->SlideInMenuIcon(19);
+            if (gMenuMgr->mMenu != 0) {
+                gMenuMgr->mMenu->SlideInMenuIcon(19);
             }
         }
         mapSnatch->mIcon19Off = isIcon19Off;
     }
     if (mapSnatch->mIcon12Off != isIcon12Off) {
         if (isIcon12Off != 0) {
-            if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->CloseMenuIconSet(12);
+            if (gMenuMgr->mMenu != 0) {
+                gMenuMgr->mMenu->CloseMenuIconSet(12);
             }
         } else {
-            if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->OpenMenuIconSet(12);
+            if (gMenuMgr->mMenu != 0) {
+                gMenuMgr->mMenu->OpenMenuIconSet(12);
             }
         }
         mapSnatch->mIcon12Off = isIcon12Off;
@@ -2591,7 +2591,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     LevelRow *newLevelRow;
     PlayerRecord *playerRecord;
     Map::UpdateEffectsAndState();
-    menu = data_020f4724->mUnk_09c;
+    menu = gMenuMgr->mMenu;
     if (menu == 0) {
         menuChoice = -1;
     } else {
@@ -2649,7 +2649,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     StartHoldOthersAssist(this);
                     mState = MAP_SNATCH_STATE_HOLD_OTHERS_ASSIST;
                 } else {
-                    func_020707e8(data_020f4724);
+                    ShowMenuHpGauge(gMenuMgr);
                     if (CountLineupPokemon() > 0) {
                         SetMapIcon19Locked(0);
                     }
@@ -2678,7 +2678,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             } else if (flag != 0) {
                 mUnk_1ba8 = 0;
                 mStep = 10;
-                func_020707c8(data_020f4724);
+                ReleaseMenuHpGauge(gMenuMgr);
                 StartMainFadeToBlack(gModeMgr, 10);
                 StartMosaicIncrease(this);
                 mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
@@ -2760,15 +2760,15 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_LINEUP_CONFIRM:
             mIsPlayingState = 0;
-            menu = data_020f4724->mUnk_09c;
+            menu = gMenuMgr->mMenu;
             if (menu == 0) {
                 menuChoice = -1;
             } else {
                 menuChoice = menu->GetMenuChoice();
             }
             if (flag != 0) {
-                if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->CloseMenuIconSet(15);
+                if (gMenuMgr->mMenu != 0) {
+                    gMenuMgr->mMenu->CloseMenuIconSet(15);
                 }
                 CloseCaptureMessage(this);
                 goto L_case4;
@@ -2776,8 +2776,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (menuChoice == 0) {
                 mState = MAP_SNATCH_STATE_LINEUP_USE;
             } else if (mCaptureStopped != 0 || ShouldEndCapture(this) != 0) {
-                if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->CloseMenuIconSet(15);
+                if (gMenuMgr->mMenu != 0) {
+                    gMenuMgr->mMenu->CloseMenuIconSet(15);
                 }
                 CloseCaptureMessage(this);
                 mState = MAP_SNATCH_STATE_LINEUP;
@@ -2785,7 +2785,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_LINEUP_USE:
             mIsPlayingState = 0;
-            if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
+            if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
                 pickedPokemon = mLineup[mPickedIndex].mPokemon;
                 gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mFlyingPokemon, pickedPokemon);
@@ -2829,7 +2829,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
                 RecreatePartnerLineupPokemon(this);
-                func_020707e8(data_020f4724);
+                ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
                     SetMapIcon19Locked(0);
                 }
@@ -2844,7 +2844,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mHealAssistPending = 0;
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
-                func_020707e8(data_020f4724);
+                ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
                     SetMapIcon19Locked(0);
                 }
@@ -2868,7 +2868,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (IsCaptureMessageBusy(this) == 0) {
                 CloseCaptureMessage(this);
                 mHpToLineTypeAssistPending = 0;
-                func_020707e8(data_020f4724);
+                ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
                     SetMapIcon19Locked(0);
                 }
@@ -2883,7 +2883,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mHoldOthersAssistPending = 0;
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
-                func_020707e8(data_020f4724);
+                ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
                     SetMapIcon19Locked(0);
                 }
@@ -3043,12 +3043,12 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 gModeMgr->StartSoundSeqById(0x2c102c, 600);
             }
             if (mStep == 0) {
-                func_02070878(data_020f4724, GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex))->mHpMax);
+                SetMenuHpGaugeHpMax(gMenuMgr, GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex))->mHpMax);
                 mStep = 1;
             } else if (mStep < 60) {
                 mStep = mStep + 1;
             } else if (mStep == 60) {
-                gModeMgr->AddHealAmount(mPlayerIndex, data_020f4724->mUnk_0b4.mHpMax, 0);
+                gModeMgr->AddHealAmount(mPlayerIndex, gMenuMgr->mHpGauge.mHpMax, 0);
                 mStep = 100;
             } else if (mStep == 100) {
                 if (gModeMgr->IsHealDone(mPlayerIndex) != 0) {
@@ -3064,7 +3064,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             playerRecord->mLevel = newLevelRow->mLevel;
             RefreshLevelStats(playerRecord);
             SyncStatusVariables(playerRecord);
-            SetHp(GetMapPlayerRecord(mPlayerIndex), data_020f4724->mUnk_204);
+            SetHp(GetMapPlayerRecord(mPlayerIndex), gMenuMgr->mHp);
             if (AreAllPokemonCaptured() != 0) {
                 mStep = 0;
                 mState = MAP_SNATCH_STATE_DONE;
@@ -3087,7 +3087,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mWaitTimer = mWaitTimer - 1;
             } else if (IsMainScreenFadedIn(gModeMgr) != 0) {
                 ClearReleaseSelection(this);
-                func_02070aac(data_020f4724, 7, 128, 96, 0);
+                RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
                 CloseCaptureMessage(this);
                 RequestCaptureInstantMessage(this, 0x12e0005, 0, GetPartyExcessCount(mPlayerIndex), 0);
                 mState = MAP_SNATCH_STATE_RELEASE_ASK_WAIT;
@@ -3095,7 +3095,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_RELEASE_ASK_WAIT:
             mCameraOffsetZ = 0x60000;
-            menu = data_020f4724->mUnk_09c;
+            menu = gMenuMgr->mMenu;
             if (menu == 0) {
                 menuChoice = -1;
             } else {
@@ -3128,7 +3128,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
             } else if (IsMainScreenFadedIn(gModeMgr) != 0) {
-                if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
+                if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
                     ShowMapIcon12(this);
                     CloseCaptureMessage(this);
                     RequestCaptureSizedInstantMessage(this, 0x12e0004, 0);
@@ -3153,19 +3153,19 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             if (CountMarkedLineupPokemon(this) > 0) {
                 if (mIcon13Shown == 0) {
-                    if (data_020f4724->mUnk_09c != 0) {
-                        data_020f4724->mUnk_09c->OpenMenuIconSet(13);
+                    if (gMenuMgr->mMenu != 0) {
+                        gMenuMgr->mMenu->OpenMenuIconSet(13);
                     }
                     mIcon13Shown = 1;
                 }
             } else if (mIcon13Shown != 0) {
-                if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->CloseMenuIconSet(13);
+                if (gMenuMgr->mMenu != 0) {
+                    gMenuMgr->mMenu->CloseMenuIconSet(13);
                 }
                 mIcon13Shown = 0;
             }
             mCameraOffsetZ = 0x60000;
-            menu = data_020f4724->mUnk_09c;
+            menu = gMenuMgr->mMenu;
             if (menu == 0) {
                 menuChoice = -1;
             } else {
@@ -3185,11 +3185,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     mWaitTimer = 2;
                     mState = MAP_SNATCH_STATE_RELEASE_ASK;
                 } else {
-                    if (data_020f4724->mUnk_09c != 0) {
-                        data_020f4724->mUnk_09c->CloseMenuIconSet(12);
+                    if (gMenuMgr->mMenu != 0) {
+                        gMenuMgr->mMenu->CloseMenuIconSet(12);
                     }
-                    if (data_020f4724->mUnk_09c != 0) {
-                        data_020f4724->mUnk_09c->CloseMenuIconSet(13);
+                    if (gMenuMgr->mMenu != 0) {
+                        gMenuMgr->mMenu->CloseMenuIconSet(13);
                     }
                     mIcon13Shown = 0;
                     mState = MAP_SNATCH_STATE_DONE;
@@ -3199,12 +3199,12 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_RELEASE_LEAVE:
             if (mWaitTimer != 0) {
                 mWaitTimer = mWaitTimer - 1;
-            } else if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
-                if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->CloseMenuIconSet(12);
+            } else if (IsMenuMgrChoiceOpen(gMenuMgr) == 0) {
+                if (gMenuMgr->mMenu != 0) {
+                    gMenuMgr->mMenu->CloseMenuIconSet(12);
                 }
-                if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->CloseMenuIconSet(13);
+                if (gMenuMgr->mMenu != 0) {
+                    gMenuMgr->mMenu->CloseMenuIconSet(13);
                 }
                 mIcon13Shown = 0;
                 Pokemon *soleMarkedPokemon = 0;
@@ -3565,7 +3565,7 @@ int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
         typeSpeciesOrCost = pokemon->GetLineType();
         if (mapSnatch->mLineup[mapSnatch->mPickedIndex].mIsPartner != 0) {
             typeSpeciesOrCost = pokemon->GetCharacterId();
-            if (data_020f4724->mUnk_0b4.mPartnerGauge < 1) {
+            if (gMenuMgr->mHpGauge.mPartnerGauge < 1) {
                 if (typeSpeciesOrCost == 191) {
                     messageId = 0xd6001e;
                 } else if (typeSpeciesOrCost == 193) {
@@ -3585,7 +3585,7 @@ int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
             } else {
                 hpCost = typeSpeciesOrCost;
                 messageId = 0xd60012;
-                currentHp = data_020f4724->mUnk_204;
+                currentHp = gMenuMgr->mHp;
             }
         } else if (typeSpeciesOrCost == 9) {
             messageId = 0xd60001;
@@ -3638,8 +3638,8 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
     if (mCaptureStopped == 0 && mLineupToggleRequested == 0 && mMenuBackPressed == 0 && mStopRequested == 0) {
         if (pokemon == 0) {
             if (mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
-                if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->CloseMenuIconSet(0x12);
+                if (gMenuMgr->mMenu != 0) {
+                    gMenuMgr->mMenu->CloseMenuIconSet(0x12);
                 }
                 SetMapIcon12Locked(0);
                 if (mPickedIndex != -1) {
@@ -3685,7 +3685,7 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                     isUsableOrLineupCount = ShowPickMessage(this, isAlreadyPicked);
                     if (mState == MAP_SNATCH_STATE_LINEUP) {
                         if (isUsableOrLineupCount != 0) {
-                            func_02070aac(data_020f4724, 9, 0x80, 0x60, 0);
+                            RequestMenuByKind(gMenuMgr, 9, 0x80, 0x60, 0);
                             SetMapIcon12Locked(1);
                             mState = MAP_SNATCH_STATE_LINEUP_CONFIRM;
                             if (mLineup[i].mMemberIndex != -1) {
@@ -3701,8 +3701,8 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                             }
                             return 2;
                         }
-                        if (data_020f4724->mUnk_09c != 0) {
-                            data_020f4724->mUnk_09c->CloseMenuIconSet(0x12);
+                        if (gMenuMgr->mMenu != 0) {
+                            gMenuMgr->mMenu->CloseMenuIconSet(0x12);
                         }
                         SetMapIcon12Locked(0);
                         mState = MAP_SNATCH_STATE_LINEUP;
@@ -3766,8 +3766,8 @@ void MapSnatch::StartCapture() {
     if (CountLineupPokemon() > 0 && mIcon19Forbidden == 0) {
         SetMapIcon19Locked(0);
     }
-    if (mIcon19Forbidden != 0 && data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 1);
+    if (mIcon19Forbidden != 0 && gMenuMgr->mMenu != 0) {
+        gMenuMgr->mMenu->SetMenuIconKindParked(19, 1);
     }
     if (mIcon18Forbidden == 0) {
         SetMapIcon18Locked(0);
@@ -3934,8 +3934,8 @@ void MapSnatch::ApplyLineHitPenalty() {
         } else {
             mClock = 0;
         }
-    } else if (data_020f4724->mUnk_204 > 0) {
-        func_0207085c(data_020f4724);
+    } else if (gMenuMgr->mHp > 0) {
+        DecrementMenuHpGaugeHp(gMenuMgr);
         AddStat(gPlayStats, 0x11000009, 1);
     }
 }
@@ -4247,19 +4247,19 @@ void ClearReleaseSelection(MapSnatch *mapSnatch) {
         }
     }
     gModeMgr->RequestMenu(2, 0, 0, 0);
-    if (data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->CloseMenuIconSet(12);
+    if (gMenuMgr->mMenu != 0) {
+        gMenuMgr->mMenu->CloseMenuIconSet(12);
     }
-    if (data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->CloseMenuIconSet(13);
+    if (gMenuMgr->mMenu != 0) {
+        gMenuMgr->mMenu->CloseMenuIconSet(13);
     }
     mapSnatch->mIcon13Shown = 0;
 }
 
 void ShowMapIcon12(MapSnatch *mapSnatch) {
     gModeMgr->RequestMenu(2, 0, 0, 0);
-    if (data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->OpenMenuIconSet(12);
+    if (gMenuMgr->mMenu != 0) {
+        gMenuMgr->mMenu->OpenMenuIconSet(12);
     }
 }
 

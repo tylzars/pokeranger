@@ -86,7 +86,7 @@ void StartLineBreakFgm(CaptureLine *line) {
     StopLineFgmHandle2(line);
     StopLineDrawFgm(line);
     if (line->mHitStrength > 0) {
-        if (data_020f4724->mUnk_204 > 0) {
+        if (gMenuMgr->mHp > 0) {
             if (line->mHitStrength <= 6) {
                 line->mFgmHandles[3].Play(0x3d);
             } else {

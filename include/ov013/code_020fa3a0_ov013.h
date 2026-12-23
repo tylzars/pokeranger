@@ -407,7 +407,7 @@ class ModeCommu;
 struct BgDesc;
 class CursorObjBase;
 class SubTextureObj;
-class UnkStruct_0208e818;
+class MenuTitleIcon;
 
 class CommuAntennaObj;
 
@@ -555,8 +555,8 @@ public:
     /* b534 */ BgDesc *mMainBg2Desc;
     /* b538 */ void *mSubBg0Palettes;
     /* b53c */ void *mSubBg1Palettes;
-    /* b540 */ UnkStruct_0208eebc mPromptButtons;
-    /* b5b0 */ UnkStruct_0208e818 *mHaishinIcon;
+    /* b540 */ MenuIconGroup mPromptButtons;
+    /* b5b0 */ MenuTitleIcon *mHaishinIcon;
     /* b5b4 */ void *mRnetBase3File;
     /* b5b8 */ void *mRnetBase1File;
     /* b5bc */ void *mRnetBase2File;

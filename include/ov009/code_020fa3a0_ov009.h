@@ -140,13 +140,13 @@ public:
 class ConfirmPrompt {
 public:
     ConfirmPrompt() : mConfirmed(0), mPromptButtons(0, 9) {
-        func_0208ee58(&mPromptButtons, 15, 128, 96, 30, 0);
+        OpenMenuIcons(&mPromptButtons, 15, 128, 96, 30, 0);
     }
     ~ConfirmPrompt() {}
     BOOL UpdateConfirmPrompt();
 
     /* 00 */ u8 mConfirmed;
-    /* 04 */ UnkStruct_0208eebc mPromptButtons;
+    /* 04 */ MenuIconGroup mPromptButtons;
     /* 74 */ HSN::FgmHandle mFgmHandle;
 };
 

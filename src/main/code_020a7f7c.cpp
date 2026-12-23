@@ -176,10 +176,10 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 } else if (command->mVariant == 75) {
                     trial->mMap->SetLineNeedsAllAtOnce(0);
                 } else if (command->mVariant == 71) {
-                    func_0207082c(data_020f4724, command->mArg1);
-                    func_02070820(data_020f4724, command->mArg2);
+                    SetMenuHpGaugePartnerValue(gMenuMgr, command->mArg1);
+                    SetMenuHpGaugePartnerFraction(gMenuMgr, command->mArg2);
                 } else if (command->mVariant == 72) {
-                    func_02070814(data_020f4724, command->mArg1);
+                    SetMenuHpGaugePartnerMax(gMenuMgr, command->mArg1);
                 }
                 command++;
                 break;

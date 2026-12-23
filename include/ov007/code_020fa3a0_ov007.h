@@ -97,7 +97,7 @@ public:
     /* 3acc */ BillboardPool mBillboardPool;
     /* 90d4 */ DistselectPlayer mHeroIcon;
     /* 93c4 */ DistselectPlayer mHeroineIcon;
-    /* 96b4 */ UnkStruct_0208eebc mPromptButtons;
+    /* 96b4 */ MenuIconGroup mPromptButtons;
     /* 9724 */ s32 mBrightness;
     /* 9728 */ u8 mState;
 };

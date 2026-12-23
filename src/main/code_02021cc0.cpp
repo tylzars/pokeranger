@@ -371,7 +371,7 @@ void SetLineType(CaptureLine *line, s32 type, s32 duration, s32 unread) {
     line->mAnchor.LoadNormalAnchor(line->mType);
     line->mLineFlash.SetFlashPaletteRow(GetLineFlashIndex(line));
     s32 timer = line->mTypeTimer;
-    MenuBase *listener = data_020f4724->mUnk_09c;
+    MenuBase *listener = gMenuMgr->mMenu;
     if (listener) {
         listener->SetMenuShownTime(timer);
     }
@@ -1071,7 +1071,7 @@ void ReadLineTouchInput(CaptureLine *line) {
             line->mTouchPressed = line->mTouchDown;
         }
     }
-    if (data_020f4724->mUnk_204 <= 0) {
+    if (gMenuMgr->mHp <= 0) {
         line->mTouchDown = FALSE;
         line->mTouchPressed = line->mTouchDown;
     }
@@ -2042,14 +2042,14 @@ void UpdateLineTouch(CaptureLine *line) {
         StopLineDrawFgm(line);
     }
     if (line->mHeadIndex >= 0) {
-        data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_PART_OUT;
-        if (data_020f4724->mUnk_208.mShowMode != -1) {
-            data_020f4724->mUnk_208.mUnk_61 = 3;
+        gMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_PART_OUT;
+        if (gMenuMgr->mCompeTimer.mShowMode != -1) {
+            gMenuMgr->mCompeTimer.mState = 3;
         }
     } else {
-        data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_BACK;
-        if (data_020f4724->mUnk_208.mShowMode != -1) {
-            data_020f4724->mUnk_208.mUnk_61 = 1;
+        gMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_BACK;
+        if (gMenuMgr->mCompeTimer.mShowMode != -1) {
+            gMenuMgr->mCompeTimer.mState = 1;
         }
     }
 }
@@ -2404,9 +2404,9 @@ void UpdateCaptureLine(CaptureLine *line) {
     UpdateLineMosaic(line);
     UpdateFlyingEffects(&line->mFlyingEffects);
     if (TryTakeArrivedEffect(&line->mFlyingEffects) != 0) {
-        func_02070808(data_020f4724, 5);
+        AddMenuHpGaugePartnerFraction(gMenuMgr, 5);
     }
-    MenuBase *menu = data_020f4724->mUnk_09c;
+    MenuBase *menu = gMenuMgr->mMenu;
     s32 typeTimer = line->mTypeTimer;
     if (menu != 0) {
         menu->SetMenuShownTime(typeTimer);

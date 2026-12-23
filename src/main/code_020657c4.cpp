@@ -220,8 +220,8 @@ void UpdateScreenShake(MapScreenShake *shake) {
             view->mOffsetX.y = patternOffset.y;
             view->mOffsetX.z = patternOffset.z;
         }
-        if (data_020f4724 != 0) {
-            SetHpGaugeShakeOffset(&data_020f4724->mUnk_0b4, &patternOffset);
+        if (gMenuMgr != 0) {
+            SetHpGaugeShakeOffset(&gMenuMgr->mHpGauge, &patternOffset);
         }
     } else {
         SetVec(&noPatternOffset, 0, 0, 0);
@@ -232,8 +232,8 @@ void UpdateScreenShake(MapScreenShake *shake) {
             view->mOffsetX.y = noPatternOffset.y;
             view->mOffsetX.z = noPatternOffset.z;
         }
-        if (data_020f4724 != 0) {
-            ClearHpGaugeShakeOffset(&data_020f4724->mUnk_0b4);
+        if (gMenuMgr != 0) {
+            ClearHpGaugeShakeOffset(&gMenuMgr->mHpGauge);
         }
     }
     if (shake->mDriveEnabled != 0) {

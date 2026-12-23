@@ -473,7 +473,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 14:
-                count = trial->mPendingHp + data_020f4724->mUnk_204;
+                count = trial->mPendingHp + gMenuMgr->mHp;
                 if (negated == 0) {
                     if (count >= condition->mCommand.mArg1) {
                         newlyMet = TRUE;

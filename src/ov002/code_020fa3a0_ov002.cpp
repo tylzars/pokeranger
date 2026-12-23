@@ -446,45 +446,45 @@ void ModeField::UpdateMenuRequest() {
     pauseOrIconOnly = 0;
     switch (mMenuRequest) {
         case 5:
-            func_02070a8c(data_020f4724, 4, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
+            RequestDetailMenuIfAllowed(gMenuMgr, 4, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
             pauseOrIconOnly = 1;
             break;
         case 6:
-            func_02070a8c(data_020f4724, 4, mMenuRequestSpecies, mMenuRequestNoInKind, 1);
+            RequestDetailMenuIfAllowed(gMenuMgr, 4, mMenuRequestSpecies, mMenuRequestNoInKind, 1);
             pauseOrIconOnly = 1;
             break;
         case 7:
-            func_02070a8c(data_020f4724, 3, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
+            RequestDetailMenuIfAllowed(gMenuMgr, 3, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
             pauseOrIconOnly = 1;
             break;
         case 8:
-            func_02070a8c(data_020f4724, 5, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
+            RequestDetailMenuIfAllowed(gMenuMgr, 5, mMenuRequestSpecies, mMenuRequestNoInKind, 0);
             pauseOrIconOnly = 1;
             break;
         case 1:
         case 9:
-            func_02070950(data_020f4724);
+            CloseMenuToMap(gMenuMgr);
             pauseOrIconOnly = 1;
             break;
         case 3:
-            func_02070aac(data_020f4724, 2, 0x80, 0x60, 0);
+            RequestMenuByKind(gMenuMgr, 2, 0x80, 0x60, 0);
             pauseOrIconOnly = 1;
             break;
         case 10:
             if (mUnk_bfa0B != 0) {
                 pauseOrIconOnly = 1;
             }
-            func_02070aac(data_020f4724, 1, mUnk_bf9cB[0], mUnk_bf9cB[1], pauseOrIconOnly);
+            RequestMenuByKind(gMenuMgr, 1, mUnk_bf9cB[0], mUnk_bf9cB[1], pauseOrIconOnly);
             pauseOrIconOnly = 1;
             break;
         case 11:
-            func_02070aac(data_020f4724, 10, mUnk_bf9cB[0], mUnk_bf9cB[1], 0);
+            RequestMenuByKind(gMenuMgr, 10, mUnk_bf9cB[0], mUnk_bf9cB[1], 0);
             pauseOrIconOnly = 1;
             break;
         case 2: {
             s32 noInKind = mMenuRequestNoInKind;
             s32 species = mMenuRequestSpecies;
-            MenuBase *menu = data_020f4724->mUnk_09c;
+            MenuBase *menu = gMenuMgr->mMenu;
             if (menu != 0) {
                 menu->RequestMenuPokemonChange(species, noInKind);
             }
@@ -1257,7 +1257,7 @@ FactoryBase *ModeField::UpdateMode() {
     UpdateHpGaugeSlide();
     if (mState == MODE_FIELD_STATE_PLAY) {
         UpdateMenuRequest();
-        func_02071104(mMenuMgr);
+        UpdateMenuMgr(mMenuMgr);
         if (gModeMgr->mPauseTimer == 0) {
             mTelop.Update();
         }
@@ -2161,10 +2161,10 @@ s32 ModeField::OnTouchPressed(s32 inputIndex, Unk020346f0D *touchPos, TPTarget *
     GameData *gameData;
     FieldPlayer *player;
     s32 playerCount;
-    if (func_020708cc(mMenuMgr, touchPos->mX, touchPos->mY) != 0) {
+    if (IsPointOnMenu(mMenuMgr, touchPos->mX, touchPos->mY) != 0) {
         return 0;
     }
-    if (IsPointOnHpGaugeDisk(&mMenuMgr->mUnk_0b4, touchPos->mX, touchPos->mY) != 0) {
+    if (IsPointOnHpGaugeDisk(&mMenuMgr->mHpGauge, touchPos->mX, touchPos->mY) != 0) {
         return 0;
     }
     result = 0;
@@ -2940,7 +2940,7 @@ BOOL ModeField::func_v78(s32 playerIndex, Pokemon *pokemon) {
             if (playerIndex == gGameData->mLocalPlayerIndex) {
                 speciesNo = pokemon->GetNoInKind();
                 species = pokemon->GetCharacterId();
-                menu = mMenuMgr->mUnk_09c;
+                menu = mMenuMgr->mMenu;
                 if (menu != 0) {
                     menu->ShowMenuCapturePokemon(species, speciesNo);
                 }
@@ -2957,7 +2957,7 @@ BOOL ModeField::func_v79(s32 playerIndex) {
     if (player != 0) {
         if (player->mState == FIELD_PLAYER_STATE_CAPTURE || player->mState == FIELD_PLAYER_STATE_TRIAL) {
             if (playerIndex == gGameData->mLocalPlayerIndex) {
-                menu = mMenuMgr->mUnk_09c;
+                menu = mMenuMgr->mMenu;
                 if (menu != 0) {
                     menu->HideMenuCapturePokemon();
                 }
@@ -3394,14 +3394,14 @@ BOOL ModeField::ShowCharacterInMenu(s32 playerIndex, Character *character) {
 
 BOOL ModeField::OpenPlayerCaptureMenu(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        func_02070aac(mMenuMgr, 8, 128, 96, 0);
+        RequestMenuByKind(mMenuMgr, 8, 128, 96, 0);
     }
     return TRUE;
 }
 
 s32 ModeField::OpenPlayerContestMenu(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        func_02070aac(mMenuMgr, 16, 128, 96, 0);
+        RequestMenuByKind(mMenuMgr, 16, 128, 96, 0);
     }
     return 1;
 }
@@ -3413,7 +3413,7 @@ BOOL ModeField::OpenPlayerNoteTapMenu(s32 playerIndex) {
         if (player != 0) {
             Map *map = player->mMap;
             if (map != 0) {
-                func_02070c4c(mMenuMgr, map->mMapId);
+                RequestNoteTapMenu(mMenuMgr, map->mMapId);
             }
         }
     }
@@ -3429,7 +3429,7 @@ BOOL ModeField::CloseLocalMenu(s32 playerIndex) {
 
 s32 ModeField::OpenMenuMiniMap(s32 playerIndex, Map *map) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        func_02070c74(mMenuMgr, map->mMapId);
+        RequestMapMenu(mMenuMgr, map->mMapId);
     }
     return 1;
 }
@@ -3437,7 +3437,7 @@ s32 ModeField::OpenMenuMiniMap(s32 playerIndex, Map *map) {
 BOOL ModeField::SetupCaptureMenuButtons(s32 playerIndex) {
     MenuBase *x;
     if (playerIndex == gGameData->mLocalPlayerIndex) {
-        x = mMenuMgr->mUnk_09c;
+        x = mMenuMgr->mMenu;
         if (x != 0) {
             x->OpenMenuIconSet(16);
         }
@@ -3482,12 +3482,12 @@ BOOL ModeField::SetCaptureMenuLocked(s32 playerIndex, s32 locked) {
             s32 state = player->mState;
             if (state == 15 || state == 16 || state == 69 || state == 71) {
                 if (locked != 0) {
-                    menu = mMenuMgr->mUnk_09c;
+                    menu = mMenuMgr->mMenu;
                     if (menu != 0) {
                         menu->SlideOutMenuEscapeIcons();
                     }
                 } else {
-                    menu = mMenuMgr->mUnk_09c;
+                    menu = mMenuMgr->mMenu;
                     if (menu != 0) {
                         menu->ShowMenuEscapeIcons();
                     }
@@ -3518,9 +3518,9 @@ void ModeField::OpenPlayerMenu(u8 playerIndex, s32 isOverLimit) {
             }
         } else {
             if (isOverLimit != 0) {
-                func_02070aac(mMenuMgr, 10, 128, 96, 0);
+                RequestMenuByKind(mMenuMgr, 10, 128, 96, 0);
             } else {
-                func_02070aac(mMenuMgr, 1, 128, 96, 0);
+                RequestMenuByKind(mMenuMgr, 1, 128, 96, 0);
             }
         }
     }
@@ -3542,7 +3542,7 @@ s32 ModeField::IsPlayerMenuOpen(u8 playerIndex) {
 }
 
 s32 ModeField::IsFieldDetailMenuOpen(u8 playerIndex) {
-    return func_020708f0(mMenuMgr);
+    return IsDetailMenuOpen(mMenuMgr);
 }
 
 s32 ModeField::GetCaptureTime(s32 playerIndex) {
@@ -3574,7 +3574,7 @@ s32 ModeField::IsCaptureTimed(s32 playerIndex) {
 s32 ModeField::IsPointOnCaptureMenu(s32 x, s32 y) {
     FieldPlayer *player = mPlayers[gGameData->mLocalPlayerIndex];
     if (player != 0 && (player->mCaptureMap != 0 || player->mTrial != 0)) {
-        return func_020708cc(mMenuMgr, x, y);
+        return IsPointOnMenu(mMenuMgr, x, y);
     }
     return 0;
 }
@@ -3613,7 +3613,7 @@ void ModeField::SetHpGaugeEnabled(u8 enabled) {
 void ModeField::SetHpGaugeShowNowRequested(bool requested) {
     mHpGaugeShowNowRequested = requested;
     if (requested != 0) {
-        func_020707e8(data_020f4724);
+        ShowMenuHpGauge(gMenuMgr);
     }
 }
 
@@ -3650,7 +3650,7 @@ void ModeField::UpdateHpGaugeSlide() {
         if (mHpGaugeDeleteTimer != 0) {
             mHpGaugeDeleteTimer--;
             if (mHpGaugeDeleteTimer == 0) {
-                func_020707c8(mMenuMgr);
+                ReleaseMenuHpGauge(mMenuMgr);
             }
         }
     }
@@ -3658,7 +3658,7 @@ void ModeField::UpdateHpGaugeSlide() {
         mHpGaugeShowTimer = 20;
         if (mHpGaugeHidden == 0) {
             hideOrSlideState = 1;
-            mMenuMgr->mUnk_0b4.mSlideState = hideOrSlideState;
+            mMenuMgr->mHpGauge.mSlideState = hideOrSlideState;
             mHpGaugeHidden = hideOrSlideState;
             mHpGaugeDeleteTimer = 20;
         }
@@ -3667,9 +3667,9 @@ void ModeField::UpdateHpGaugeSlide() {
             if (mHpGaugeShowTimer == 0) {
                 if (mPlayers[playerIndex]->mMenuOpenRequested == 0) {
                     hideOrSlideState = HP_GAUGE_SLIDE_BACK;
-                    mMenuMgr->mUnk_0b4.mSlideState = hideOrSlideState;
+                    mMenuMgr->mHpGauge.mSlideState = hideOrSlideState;
                     mHpGaugeHidden = 0;
-                    func_020707e8(mMenuMgr);
+                    ShowMenuHpGauge(mMenuMgr);
                 }
             }
         }
@@ -3932,21 +3932,21 @@ void FieldPlayer::UpdateTelop() {
 void FieldPlayer::UpdateHealing() {
     if (mHealAmount > 0) {
         if (mHealTimer == 0) {
-            if (data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
+            if (gMenuMgr->mHp >= gMenuMgr->mHpGauge.mHpMax) {
                 mHealAmount = 0;
                 mHealTimer = 0;
             } else {
-                func_02070838(data_020f4724);
+                IncrementMenuHpGaugeHp(gMenuMgr);
                 mFgmHandles[mHealAmount % 4].Play(0x3a);
                 mHealAmount = mHealAmount - 1;
-                if (mHealAmount == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
+                if (mHealAmount == 0 || gMenuMgr->mHp >= gMenuMgr->mHpGauge.mHpMax) {
                     if (mHealShowsEffect != 0) {
-                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
+                        SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 0);
                     }
                     mHealTimer = 0;
                 } else {
                     if (mHealShowsEffect != 0) {
-                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 1);
+                        SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 1);
                     }
                     mHealTimer = 10;
                 }
@@ -3954,19 +3954,19 @@ void FieldPlayer::UpdateHealing() {
         } else {
             mHealTimer = mHealTimer - 1;
             if (mHealTimer == 0) {
-                if (data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
+                if (gMenuMgr->mHp >= gMenuMgr->mHpGauge.mHpMax) {
                     if (mHealShowsEffect != 0) {
-                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
+                        SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 0);
                     }
                     mHealAmount = 0;
                     mHealTimer = 0;
                 } else {
-                    func_02070838(data_020f4724);
+                    IncrementMenuHpGaugeHp(gMenuMgr);
                     mFgmHandles[mHealAmount % 4].Play(0x3a);
                     mHealAmount = mHealAmount - 1;
-                    if (mHealAmount == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
+                    if (mHealAmount == 0 || gMenuMgr->mHp >= gMenuMgr->mHpGauge.mHpMax) {
                         if (mHealShowsEffect != 0) {
-                            SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
+                            SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 0);
                         }
                         mHealTimer = 0;
                     } else {
@@ -3975,7 +3975,7 @@ void FieldPlayer::UpdateHealing() {
                 }
             }
         }
-        SetHp(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]], data_020f4724->mUnk_204);
+        SetHp(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]], gMenuMgr->mHp);
     }
 }
 
@@ -4131,7 +4131,7 @@ MapMgr *GetMapMgr() {
 }
 
 MenuMgr *GetMenuMgr() {
-    return data_020f4724;
+    return gMenuMgr;
 }
 
 void SetWeatherLayersHidden(Map *character, u8 value) {
@@ -4243,8 +4243,8 @@ inline void SetTrialClearFlag(PlayerRecord *playerRecord, s32 trialId, s32 clear
 }
 
 inline void CloseMgrMenuIconSet(MenuMgr *menuMgr, s32 iconSet) {
-    if (menuMgr->mUnk_09c != NULL) {
-        menuMgr->mUnk_09c->CloseMenuIconSet(iconSet);
+    if (menuMgr->mMenu != NULL) {
+        menuMgr->mMenu->CloseMenuIconSet(iconSet);
     }
 }
 
@@ -4903,7 +4903,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 } else {
                     fieldPlayer->mModeField->OpenPlayerCaptureMenu(fieldPlayer->mPlayerIndex);
                 }
-                func_020707c8(fieldPlayer->mModeField->mMenuMgr);
+                ReleaseMenuHpGauge(fieldPlayer->mModeField->mMenuMgr);
                 fieldPlayer->CreateTrial();
                 fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL_PREPARE;
                 break;
@@ -5010,35 +5010,35 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->mState = FIELD_PLAYER_STATE_CAPTURE;
             break;
         case FIELD_PLAYER_STATE_CAPTURE: {
-            s32 hitPoints = fieldPlayer->mModeField->mMenuMgr->mUnk_204;
-            s32 partnerGauge = fieldPlayer->mModeField->mMenuMgr->mUnk_0b4.GetPartnerGauge();
-            s32 partnerGaugeFraction = fieldPlayer->mModeField->mMenuMgr->mUnk_0b4.GetPartnerGaugeFraction();
+            s32 hitPoints = fieldPlayer->mModeField->mMenuMgr->mHp;
+            s32 partnerGauge = fieldPlayer->mModeField->mMenuMgr->mHpGauge.GetPartnerGauge();
+            s32 partnerGaugeFraction = fieldPlayer->mModeField->mMenuMgr->mHpGauge.GetPartnerGaugeFraction();
             if (fieldPlayer->mCaptureOwner.mUsesRevive != 0 && hitPoints <= 0) {
                 if (GetRecordReviveCount(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)) > 0) {
                     SetReviveCount(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex),
                                    GetRecordReviveCount(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)) -
                                        1);
                     hitPoints = GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mHpMax;
-                    func_02070884(fieldPlayer->mModeField->mMenuMgr, hitPoints);
-                    func_02070878(fieldPlayer->mModeField->mMenuMgr,
-                                  GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mHpMax);
+                    SetMenuHpGaugeHp(fieldPlayer->mModeField->mMenuMgr, hitPoints);
+                    SetMenuHpGaugeHpMax(fieldPlayer->mModeField->mMenuMgr,
+                                        GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mHpMax);
                 }
             }
             SetHp(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex), hitPoints);
             SetPartnerGauge(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex), partnerGauge);
             SetPartnerGaugeFraction(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex), partnerGaugeFraction);
             if (hitPoints <= 0 || fieldPlayer->mCaptureMap->IsTimeUp() != 0) {
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
                 }
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
                 }
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
                 }
                 fieldPlayer->mCaptureMap->StopCapture();
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_204 <= 0) {
+                if (fieldPlayer->mModeField->mMenuMgr->mHp <= 0) {
                     SetReviveCount(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex),
                                    GetRecordReviveCount(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)) -
                                        1);
@@ -5046,7 +5046,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                           GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mHpMax);
                 }
                 if (GetRecordReviveCount(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)) == 0) {
-                    func_02070788(fieldPlayer->mModeField->mMenuMgr);
+                    DeleteMenuCompeTimer(fieldPlayer->mModeField->mMenuMgr);
                     fieldPlayer->mCaptureMap->StartSlowMotion();
                     fieldPlayer->mState = FIELD_PLAYER_STATE_KNOCKOUT_FADE;
                     fieldPlayer->mStep = 120;
@@ -5074,14 +5074,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             if (fieldPlayer->mCaptureMap->IsCaptureFinished() != 0 &&
                 fieldPlayer->mCaptureMap->AreAllPokemonCaptured() != 0) {
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
                 }
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
                 }
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
                 }
                 fieldPlayer->mCaptureMap->SetTimerEnabled(0);
                 fieldPlayer->mCaptureMap->StopCapture();
@@ -5092,14 +5092,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             if (fieldPlayer->mCaptureMap->IsCaptureFinished() != 0 &&
                 fieldPlayer->mCaptureMap->IsOnlyKind3ActiveOnMap() != 0) {
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
                 }
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
                 }
-                if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                    fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
+                if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                    fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
                 }
                 fieldPlayer->mCaptureMap->StopCapture();
                 fieldPlayer->mCaptureResults.mEndKind = CAPTURE_END_ONLY_KIND3;
@@ -5110,14 +5110,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mCaptureMap->IsCaptureFinished() == 0) {
                 break;
             }
-            if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
+            if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(18);
             }
-            if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
+            if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(19);
             }
-            if (fieldPlayer->mModeField->mMenuMgr->mUnk_09c != NULL) {
-                fieldPlayer->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
+            if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
+                fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(6);
             }
             fieldPlayer->mModeField->StopCurrentSoundSeq(30);
             fieldPlayer->mCaptureMap->StopCapture();
@@ -5159,8 +5159,9 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            func_020709e4(fieldPlayer->mModeField->mMenuMgr, 6, fieldPlayer->mNewPokemonIds[0],
-                          GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewPokemonIds[0])), 0);
+            RequestDetailMenu(fieldPlayer->mModeField->mMenuMgr, 6, fieldPlayer->mNewPokemonIds[0],
+                              GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewPokemonIds[0])),
+                              0);
             fieldPlayer->mStep = 40;
             fieldPlayer->mState = FIELD_PLAYER_STATE_NEW_POKEMON_MESSAGE;
             break;
@@ -5807,16 +5808,16 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMessageWindowBusy(3) != 0) {
                 break;
             }
-            func_02070aac(data_020f4724, 7, 128, 96, 0);
+            RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
             fieldPlayer->mState = FIELD_PLAYER_STATE_MEMBER_ASK_ANSWER;
             break;
         case FIELD_PLAYER_STATE_MEMBER_ASK_ANSWER: {
             s32 choice;
-            if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
+            if (IsMenuMgrChoiceOpen(gMenuMgr) != 0) {
                 break;
             }
-            if (data_020f4724->mUnk_09c != NULL) {
-                choice = data_020f4724->mUnk_09c->GetMenuChoice();
+            if (gMenuMgr->mMenu != NULL) {
+                choice = gMenuMgr->mMenu->GetMenuChoice();
             } else {
                 choice = -1;
             }
@@ -5930,7 +5931,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMessageWindowBusy(3) != 0) {
                 break;
             }
-            func_02070aac(data_020f4724, 7, 128, 96, 0);
+            RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
             fieldPlayer->mStep = 0;
             fieldPlayer->mState = FIELD_PLAYER_STATE_SOLO_ANSWER;
             break;
@@ -5955,8 +5956,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 if (fieldPlayer->IsAutoMode() != 0) {
                     choice = 0;
-                } else if (data_020f4724->mUnk_09c != NULL) {
-                    choice = data_020f4724->mUnk_09c->GetMenuChoice();
+                } else if (gMenuMgr->mMenu != NULL) {
+                    choice = gMenuMgr->mMenu->GetMenuChoice();
                 } else {
                     choice = -1;
                 }
@@ -5991,7 +5992,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     fieldPlayer->mStep = step + 1;
                     break;
                 }
-                if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
+                if (IsMenuMgrChoiceOpen(gMenuMgr) != 0) {
                     break;
                 }
                 {
@@ -6057,7 +6058,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep + 1;
                 break;
             }
-            if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
+            if (IsMenuMgrChoiceOpen(gMenuMgr) != 0) {
                 break;
             }
             SetCharacterOrangeOutline(&fieldPlayer->mSoloMember, 0);
@@ -6294,7 +6295,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMessageWindowBusy(3) != 0) {
                 break;
             }
-            func_02070aac(data_020f4724, 7, 128, 96, 0);
+            RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
             fieldPlayer->mStep = 0;
             fieldPlayer->mState = FIELD_PLAYER_STATE_MAP_CHANGE_ANSWER;
             break;
@@ -6302,8 +6303,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             s32 step = fieldPlayer->mStep;
             if (step == 0) {
                 s32 choice;
-                if (data_020f4724->mUnk_09c != NULL) {
-                    choice = data_020f4724->mUnk_09c->GetMenuChoice();
+                if (gMenuMgr->mMenu != NULL) {
+                    choice = gMenuMgr->mMenu->GetMenuChoice();
                 } else {
                     choice = -1;
                 }
@@ -6324,7 +6325,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     fieldPlayer->mStep = step + 1;
                     break;
                 }
-                if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
+                if (IsMenuMgrChoiceOpen(gMenuMgr) != 0) {
                     break;
                 }
                 fieldPlayer->mState = FIELD_PLAYER_STATE_MAP_CHANGE_DISMISS;
@@ -6339,7 +6340,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep + 1;
                 break;
             }
-            if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
+            if (IsMenuMgrChoiceOpen(gMenuMgr) != 0) {
                 break;
             }
             WalkPlayerForward(fieldPlayer->mPlayerIndex);
@@ -6482,14 +6483,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         window = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
-                        func_02070aac(data_020f4724, 7, 128, 96, 0);
+                        RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
                         fieldPlayer->mStep = 2000;
                     }
                 }
             } else if (step == 2000) {
                 s32 choice;
-                if (data_020f4724->mUnk_09c != NULL) {
-                    choice = data_020f4724->mUnk_09c->GetMenuChoice();
+                if (gMenuMgr->mMenu != NULL) {
+                    choice = gMenuMgr->mMenu->GetMenuChoice();
                 } else {
                     choice = -1;
                 }
@@ -6528,14 +6529,14 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         window = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
-                        func_02070aac(data_020f4724, 7, 128, 96, 0);
+                        RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
                         fieldPlayer->mStep = 4100;
                     }
                 }
             } else if (step == 4100) {
                 s32 choice;
-                if (data_020f4724->mUnk_09c != NULL) {
-                    choice = data_020f4724->mUnk_09c->GetMenuChoice();
+                if (gMenuMgr->mMenu != NULL) {
+                    choice = gMenuMgr->mMenu->GetMenuChoice();
                 } else {
                     choice = -1;
                 }
@@ -6744,7 +6745,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->mTrialParams.mCarriesProgress = 1;
             fieldPlayer->mTrialParams.mCarriedProgress.mStartTime = GetTrialTime(fieldPlayer->mTrial);
             fieldPlayer->mTrialParams.mCarriedProgress.mPlayFrames = fieldPlayer->mTrial->mPlayFrames;
-            fieldPlayer->mTrialParams.mCarriedProgress.mStartHp = fieldPlayer->mModeField->mMenuMgr->mUnk_204;
+            fieldPlayer->mTrialParams.mCarriedProgress.mStartHp = fieldPlayer->mModeField->mMenuMgr->mHp;
             fieldPlayer->mTrialParams.mCarriedProgress.mScore = fieldPlayer->mTrial->mScore;
             fieldPlayer->mTrialParams.mCarriedProgress.mCaptureCount = fieldPlayer->mTrial->mCaptureCount;
             if (fieldPlayer->mTrial->mUsedDemoPen == 0) {
@@ -6758,8 +6759,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else {
                 RemoveUnusedDataFiles(GetDataFileCache());
             }
-            func_020707c8(fieldPlayer->mModeField->mMenuMgr);
-            func_02070788(fieldPlayer->mModeField->mMenuMgr);
+            ReleaseMenuHpGauge(fieldPlayer->mModeField->mMenuMgr);
+            DeleteMenuCompeTimer(fieldPlayer->mModeField->mMenuMgr);
             fieldPlayer->CreateTrial();
             fieldPlayer->mState = FIELD_PLAYER_STATE_TRIAL_PREPARE;
             break;
@@ -6804,8 +6805,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->SetMenuItem19Enabled(0);
             fieldPlayer->SetMenuItem18Enabled(0);
             SetMenuStatus(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
-            func_020707c8(fieldPlayer->mModeField->mMenuMgr);
-            func_02070788(fieldPlayer->mModeField->mMenuMgr);
+            ReleaseMenuHpGauge(fieldPlayer->mModeField->mMenuMgr);
+            DeleteMenuCompeTimer(fieldPlayer->mModeField->mMenuMgr);
             fieldPlayer->mModeField->ClearHpGaugeHidden();
             SetDemoPenEnabled(gInputMgr, 0);
             fieldPlayer->mTrialRequested = 0;
@@ -6867,7 +6868,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             SetHp(GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex),
                   GetFieldPlayerRecord(gGameData, fieldPlayer->mPlayerIndex)->mHpMax);
             fieldPlayer->mModeField->StartScreenTelop(TELOP_ID_NONE, 0);
-            func_02070788(fieldPlayer->mModeField->mMenuMgr);
+            DeleteMenuCompeTimer(fieldPlayer->mModeField->mMenuMgr);
             score = fieldPlayer->mCompeResult.mCompeScore;
             captureCount = fieldPlayer->mCompeResult.mCompeCaptureCount;
             statIndex = fieldPlayer->mMap->mParams->mStatIndex;
@@ -6918,13 +6919,13 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 window = ShowMessageWithArgs(3, messageIdOrScore, 0, 0, 0, 0);
                 window->mKeyWaitFgmNumber = 0;
                 window->mEndFgmNumber = 0;
-                func_02070aac(data_020f4724, 7, 128, 96, 0);
+                RequestMenuByKind(gMenuMgr, 7, 128, 96, 0);
                 fieldPlayer->mStep = 1;
                 break;
             }
             if (fieldPlayer->mStep == 1) {
-                if (data_020f4724->mUnk_09c != NULL) {
-                    choiceOrCaptureCount = data_020f4724->mUnk_09c->GetMenuChoice();
+                if (gMenuMgr->mMenu != NULL) {
+                    choiceOrCaptureCount = gMenuMgr->mMenu->GetMenuChoice();
                 } else {
                     choiceOrCaptureCount = -1;
                 }
@@ -6952,7 +6953,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (IsMainScreenFadeDone(fieldPlayer->mModeField) == 0) {
                 break;
             }
-            func_02070788(fieldPlayer->mModeField->mMenuMgr);
+            DeleteMenuCompeTimer(fieldPlayer->mModeField->mMenuMgr);
             fieldPlayer->mCompeResult.mCompeCancelled = 1;
             fieldPlayer->mCompeStartRequested = 0;
             messageIdOrScore = fieldPlayer->mCompeResult.mCompeScore;
@@ -7535,7 +7536,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mModeField->RequestMenu(9, 0, 0, 0);
                 break;
             }
-            func_02070bfc(fieldPlayer->mModeField->mMenuMgr);
+            RequestPlayerMenu(fieldPlayer->mModeField->mMenuMgr);
             fieldPlayer->mMenuOpenRequested = 1;
             break;
         case FIELD_PLAYER_STATE_PARTY_MAP_DELETE:
@@ -7957,11 +7958,11 @@ void FieldPlayer::StartCapture() {
     }
     mUsedPokemonCount = 0;
     mEndRequested = 0;
-    func_02070798(mModeField->mMenuMgr, gGameData->mKeyLayout);
-    func_020707e8(mModeField->mMenuMgr);
-    mModeField->mMenuMgr->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_BACK;
-    if (mModeField->mMenuMgr->mUnk_208.mShowMode != -1) {
-        mModeField->mMenuMgr->mUnk_208.mUnk_61 = 1;
+    ShowMenuCompeTimer(mModeField->mMenuMgr, gGameData->mKeyLayout);
+    ShowMenuHpGauge(mModeField->mMenuMgr);
+    mModeField->mMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_BACK;
+    if (mModeField->mMenuMgr->mCompeTimer.mShowMode != -1) {
+        mModeField->mMenuMgr->mCompeTimer.mState = 1;
     }
     mModeField->SetupCaptureMenuButtons(mPlayerIndex);
     mCaptureMap->SetTimerEnabled(1);
@@ -8170,7 +8171,7 @@ void FieldPlayer::ApplyCaptureResult() {
     ((vu8 *) &reg_G2_MOSAIC)[0] = 0;
     mModeField->SetMenuItem19Enabled(mPlayerIndex, 0);
     mModeField->SetMenuItem18Enabled(mPlayerIndex, 0);
-    func_02070788(data_020f4724);
+    DeleteMenuCompeTimer(gMenuMgr);
     if (mMap->mIsCompe == 0) {
         i = IsOnRecallLadder(GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]));
         for (k = 0; party = &gGameData->mParties[mPlayerIndex], k < party->mMemberCount; k++) {
@@ -8550,7 +8551,7 @@ BOOL FieldPlayer::RequestCompe(s32 scriptId) {
 }
 
 BOOL FieldPlayer::CancelCompe() {
-    func_02070788(mModeField->mMenuMgr);
+    DeleteMenuCompeTimer(mModeField->mMenuMgr);
     mCompeResult.mCompeCancelled = 1;
     mCompeStartRequested = 0;
     mCompeScriptId = 0;
@@ -8895,7 +8896,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
             PlayerRecord *record = &gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]];
             u16 maxHp = record->mHpMax;
             SetHp(record, maxHp);
-            func_02070884(mModeField->mMenuMgr, maxHp);
+            SetMenuHpGaugeHp(mModeField->mMenuMgr, maxHp);
         } else if (mStep > 120) {
             return FALSE;
         }
@@ -8907,7 +8908,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
             }
         } else {
             GameData *gameData = gGameData;
-            SetHp(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]], data_020f4724->mUnk_204);
+            SetHp(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]], gMenuMgr->mHp);
             return FALSE;
         }
     } else if (actionCode == 49) {
@@ -9217,7 +9218,7 @@ void FieldPlayer::UpdateHelpers() {
                     window->mEndFgmNumber = 0;
                 }
             } else if (IsMessageWindowBusy(3) == 0) {
-                func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
+                RequestMenuByKind(gMenuMgr, 7, 0x80, 0x60, 0);
                 mHelpState = FIELD_HELP_ASK;
             }
         }
@@ -9225,15 +9226,15 @@ void FieldPlayer::UpdateHelpers() {
     if (mHelpState == FIELD_HELP_ASK) {
         if (IsAutoMode() != 0) {
             choice = 0;
-        } else if (data_020f4724->mUnk_09c != NULL) {
-            choice = data_020f4724->mUnk_09c->GetMenuChoice();
+        } else if (gMenuMgr->mMenu != NULL) {
+            choice = gMenuMgr->mMenu->GetMenuChoice();
         } else {
             choice = -1;
         }
         if (AreHelpersReady() == 0) {
             CloseMessageWindow(3);
-            if (data_020f4724->mUnk_09c != NULL) {
-                data_020f4724->mUnk_09c->CloseMenuIconSet(15);
+            if (gMenuMgr->mMenu != NULL) {
+                gMenuMgr->mMenu->CloseMenuIconSet(15);
             }
             mHelpFrames = 0;
             mHelpState = FIELD_HELP_CANCELLED;
@@ -9904,14 +9905,14 @@ BOOL FieldPlayer::SetMenuItem19Enabled(s32 enabled) {
     }
     if (enabled != 0) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mNoPartners == 0) || mTrialRequested != 0) {
-            x = mModeField->mMenuMgr->mUnk_09c;
+            x = mModeField->mMenuMgr->mMenu;
             if (x != NULL) {
                 x->SetMenuIconKindParked(19, 0);
             }
             return TRUE;
         }
     } else {
-        x = mModeField->mMenuMgr->mUnk_09c;
+        x = mModeField->mMenuMgr->mMenu;
         if (x != NULL) {
             x->SetMenuIconKindParked(19, 1);
         }
@@ -9927,14 +9928,14 @@ BOOL FieldPlayer::SetMenuItem18Enabled(s32 enabled) {
     }
     if (enabled != 0) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mIcon18Forbidden == 0) || mTrialRequested != 0) {
-            x = mModeField->mMenuMgr->mUnk_09c;
+            x = mModeField->mMenuMgr->mMenu;
             if (x != NULL) {
                 x->SetMenuIconKindParked(18, 0);
             }
             return TRUE;
         }
     } else {
-        x = mModeField->mMenuMgr->mUnk_09c;
+        x = mModeField->mMenuMgr->mMenu;
         if (x != NULL) {
             x->SetMenuIconKindParked(18, 1);
         }
@@ -10204,14 +10205,14 @@ void FieldPlayer::InitCompe(s32 mapId) {
             mCompeTimer = FIELD_COMPE_FRAME_COUNT;
             break;
     }
-    func_02070750(data_020f4724);
+    ClearMenuCaptureList(gMenuMgr);
     record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]];
     SetHp(record, record->mHpMax);
 }
 
 void FieldPlayer::AddCompeScore(s32 geneId) {
     s32 geneScore = GetGeneScore(gGeneList, geneId);
-    func_02070700(data_020f4724, gPokemonDataTable->mEntries[geneId].mRecord->mSpeciesNo, geneScore);
+    AddMenuCaptureListEntry(gMenuMgr, gPokemonDataTable->mEntries[geneId].mRecord->mSpeciesNo, geneScore);
     mCompeResult.mCompeScore += geneScore;
     mCompeResult.mCompeCaptureCount += 1;
 }
@@ -10588,7 +10589,7 @@ void FieldPlayer::CreatePartyMap() {
     StopStream(gStreamSound, 0);
     gStreamSoundVolumeFollowsFade = 1;
     gWazaVolumeFollowsFade = 0;
-    func_020707c8(mModeField->mMenuMgr);
+    ReleaseMenuHpGauge(mModeField->mMenuMgr);
     Vec3 pos = gGameData->mParties[mPlayerIndex].mPosition;
     MapCreateParams mapParams = MakeCaptureMapParams(mPlayerIndex, mMap, &pos);
     mapParams.mIcon18Allowed = 0;
@@ -10770,9 +10771,9 @@ void EncountWipe::Update() {
         map = mMap;
         map->mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
         map->mFgmFadeTimer = 20;
-        data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_OUT;
-        if (data_020f4724->mUnk_208.mShowMode != -1) {
-            data_020f4724->mUnk_208.mUnk_61 = 3;
+        gMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_OUT;
+        if (gMenuMgr->mCompeTimer.mShowMode != -1) {
+            gMenuMgr->mCompeTimer.mState = 3;
         }
     }
     if (mWipeFrames == 60) {
@@ -10904,7 +10905,7 @@ ModeField::TPTargetHpgauge::TPTargetHpgauge() {
 ModeField::TPTargetHpgauge::~TPTargetHpgauge() {}
 
 s32 ModeField::TPTargetHpgauge::func_v4(s32 touchX, s32 touchY) {
-    return IsPointOnHpGaugeDisk(&data_020f4724->mUnk_0b4, touchX, touchY);
+    return IsPointOnHpGaugeDisk(&gMenuMgr->mHpGauge, touchX, touchY);
 }
 
 s32 ModeField::TPTargetHpgauge::TryTouch(s32 playerIndex, s32 mode) {

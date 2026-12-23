@@ -111,8 +111,8 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 if (value <= 0) {
                     value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHpMax;
                 }
-                func_02070884(data_020f4724, value);
-                func_02070878(data_020f4724, value);
+                SetMenuHpGaugeHp(gMenuMgr, value);
+                SetMenuHpGaugeHpMax(gMenuMgr, value);
             } else if (command->mVariant == 17) {
                 trial->mUseHp = FALSE;
             } else if (command->mVariant == 91) {
@@ -120,13 +120,13 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 if (value == 0) {
                     value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHpMax;
                 }
-                func_02070878(data_020f4724, value);
+                SetMenuHpGaugeHpMax(gMenuMgr, value);
             } else if (command->mVariant == 76) {
                 value = command->mArg1;
                 if (value == 0) {
                     value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHp;
                 }
-                func_02070884(data_020f4724, value);
+                SetMenuHpGaugeHp(gMenuMgr, value);
             }
             command++;
 

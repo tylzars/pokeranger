@@ -398,30 +398,30 @@ FactoryBase *ModeDistselect::UpdateMode() {
         case DISTSELECT_STATE_MOVE_WAIT:
             if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
                 if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
-                    func_0208ee58(&mPromptButtons, 0x1c, 0x80, 0x60, 30, 0);
+                    OpenMenuIcons(&mPromptButtons, 0x1c, 0x80, 0x60, 30, 0);
                     mState = DISTSELECT_STATE_ASK;
                 }
             }
             break;
         case DISTSELECT_STATE_ASK:
-            if (func_0208e8bc(&mPromptButtons) != 0) {
+            if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
                 s32 choice = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (choice) {
                     case 14:
                         mFgmHandle.Play(0x22);
                         mState = DISTSELECT_STATE_CONFIRM;
-                        func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
+                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;
                     case 15:
                         mFgmHandle.Play(0x20);
                         mState = DISTSELECT_STATE_CANCEL;
-                        func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
+                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;
                 }
             }
             break;
         case DISTSELECT_STATE_CANCEL:
-            if (func_0208e8e8(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
                 if (mSaveData.mPlayerKind == 0) {
                     mHeroIcon.StartMove(DISTSELECT_MOVE_BACK);
                     mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_IN);
@@ -434,7 +434,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case DISTSELECT_STATE_CONFIRM:
-            if (func_0208e8e8(&mPromptButtons) == 0) {
+            if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
                 CloseMessageWindow(6);
                 if (mSaveData.mPlayerKind == 0) {
                     mHeroIcon.StartShrink();
@@ -467,7 +467,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
     }
     mHeroIcon.Update();
     mHeroineIcon.Update();
-    func_0208ea0c(&mPromptButtons);
+    UpdateMenuIcons(&mPromptButtons);
     return NULL;
 }
 
@@ -480,14 +480,14 @@ void ModeDistselect::DrawMode() {
 }
 
 s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
-    if (func_0208e8bc(&mPromptButtons) != 0) {
+    if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
         if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
-            u8 button = func_0208ea70(&mPromptButtons, x, y);
+            u8 button = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (button != 0) {
                 return button;
             }
         }
-        if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
             if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
                 return 14;
             }

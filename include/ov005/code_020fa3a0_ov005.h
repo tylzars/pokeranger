@@ -124,7 +124,7 @@ public:
     ModeNameselectInit();
 };
 
-struct Unk020737c8D;
+struct MenuParams;
 
 void ModeNameselectVBlank();
 
@@ -160,7 +160,7 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    MenuNameselectBase(const Unk020737c8D &a);
+    MenuNameselectBase(const MenuParams &a);
     virtual ~MenuNameselectBase();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -199,7 +199,7 @@ struct CharVariantRange {
 
 class MenuNameselectFirst : public MenuNameselectBase {
 public:
-    MenuNameselectFirst(const Unk020737c8D &a) : MenuNameselectBase(a), mTimer(120), mFadingOut(FALSE) {}
+    MenuNameselectFirst(const MenuParams &a) : MenuNameselectBase(a), mTimer(120), mFadingOut(FALSE) {}
     virtual ~MenuNameselectFirst();
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();
@@ -212,7 +212,7 @@ public:
 
 class MenuNameselectInput : public MenuBase {
 public:
-    MenuNameselectInput(const Unk020737c8D &a);
+    MenuNameselectInput(const MenuParams &a);
     virtual ~MenuNameselectInput();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -239,7 +239,7 @@ public:
 
 class MenuNameselectConfirm : public MenuBase {
 public:
-    MenuNameselectConfirm(const Unk020737c8D &a);
+    MenuNameselectConfirm(const MenuParams &a);
     virtual ~MenuNameselectConfirm();
     virtual s32 UpdateMenu();
     virtual void DrawMenu();
@@ -256,7 +256,7 @@ public:
     /* 104c */ Bg mToumeiBg;
     /* 1074 */ Bg mCharmakeBackBg;
     /* 109c */ MessageWindow *mMessageWindow;
-    /* 10a0 */ UnkStruct_0208eebc mPromptButtons;
+    /* 10a0 */ MenuIconGroup mPromptButtons;
     /* 1110 */ ZSortCamera mCamera;
     /* 1170 */ NameselectPlayer *mPlayer;
     /* 1174 */ s32 mNextMenuId;
@@ -265,7 +265,7 @@ public:
 
 class MenuNameselectFinish : public MenuNameselectBase {
 public:
-    MenuNameselectFinish(const Unk020737c8D &a);
+    MenuNameselectFinish(const MenuParams &a);
     virtual ~MenuNameselectFinish();
     virtual void StartMenuClose();
     virtual s32 IsMenuCloseDone();

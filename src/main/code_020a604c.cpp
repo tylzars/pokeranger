@@ -181,7 +181,7 @@ BOOL UpdateTrialStart(Trial *trial) {
     s32 started = FALSE;
     if (trial->mStartPending != 0) {
         if (trial->mStartEffect != 0) {
-            func_020707c8(data_020f4724);
+            ReleaseMenuHpGauge(gMenuMgr);
             trial->mMap->SetMapIcon19Locked(1);
             trial->mMap->SetMapIcon18Locked(1);
             gModeMgr->StartScreenTelop(trial->mStartEffect, trial->mStartEffectArg);
@@ -211,7 +211,7 @@ BOOL UpdateTrialStart(Trial *trial) {
         }
         if (trial->mStarted == 0) {
             if (trial->mUseHp != 0) {
-                func_020707e8(data_020f4724);
+                ShowMenuHpGauge(gMenuMgr);
             }
             gModeMgr->SetupCaptureMenuButtons(trial->mPlayerIndex);
             trial->mStarted = TRUE;
@@ -333,7 +333,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 MessageWindow *window = ShowMessageWithArgs(3, 0xda0015, 0, 0, 0, 0);
                 window->mKeyWaitFgmNumber = 0;
                 window->mEndFgmNumber = 0;
-                func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
+                RequestMenuByKind(gMenuMgr, 7, 0x80, 0x60, 0);
                 SetVolumeLimit(gModeMgr, 30);
                 trial->mQuitState = QUIT_STATE_ASKING;
                 result = QUIT_PROMPT_ASKED;
@@ -346,8 +346,8 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 Unk02001af4 *state;
                 InputMgr *input;
                 CloseMessageWindow(3);
-                if (data_020f4724->mUnk_09c != NULL) {
-                    data_020f4724->mUnk_09c->CloseMenuIconSet(15);
+                if (gMenuMgr->mMenu != NULL) {
+                    gMenuMgr->mMenu->CloseMenuIconSet(15);
                 }
                 SetVolumeLimit(gModeMgr, 127);
                 input = gInputMgr;
@@ -359,8 +359,8 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 break;
             } else {
                 s32 choice;
-                if (data_020f4724->mUnk_09c != NULL) {
-                    choice = data_020f4724->mUnk_09c->GetMenuChoice();
+                if (gMenuMgr->mMenu != NULL) {
+                    choice = gMenuMgr->mMenu->GetMenuChoice();
                 } else {
                     choice = -1;
                 }
@@ -441,9 +441,9 @@ s32 UpdateTrial(Trial *trial) {
         }
     }
     if (trial->mUseHp == 0) {
-        func_02070884(data_020f4724, 10);
-        func_02070878(data_020f4724, 10);
-        func_020707e8(data_020f4724);
+        SetMenuHpGaugeHp(gMenuMgr, 10);
+        SetMenuHpGaugeHpMax(gMenuMgr, 10);
+        ShowMenuHpGauge(gMenuMgr);
     }
     if (IsMessageWindowClosed(6) == 0) {
         busy = TRUE;
@@ -559,13 +559,13 @@ void UpdateHpRecovery(Trial *trial) {
         if (trial->mHpTimer != 0) {
             trial->mHpTimer--;
         } else {
-            MenuMgr *menu = data_020f4724;
-            if (menu->mUnk_204 == menu->mUnk_0b4.mHpMax) {
+            MenuMgr *menu = gMenuMgr;
+            if (menu->mHp == menu->mHpGauge.mHpMax) {
                 trial->mPendingHp = 0;
                 trial->mHpTimer = 0;
                 changed = TRUE;
             } else {
-                func_02070838(data_020f4724);
+                IncrementMenuHpGaugeHp(gMenuMgr);
                 trial->mSound.Play(0x3a);
                 trial->mPendingHp--;
                 trial->mHpTimer = 10;
@@ -576,11 +576,11 @@ void UpdateHpRecovery(Trial *trial) {
     if (changed != 0) {
         if (trial->mPendingHp > 0) {
             if (trial->mHpEffectOn == 0) {
-                SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 1);
+                SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 1);
                 trial->mHpEffectOn = TRUE;
             }
         } else if (trial->mHpEffectOn != 0) {
-            SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
+            SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 0);
             trial->mHpEffectOn = FALSE;
         }
     }

@@ -84,21 +84,21 @@ ModeSaveComplete::~ModeSaveComplete() {
 BOOL ConfirmPrompt::UpdateConfirmPrompt() {
     u32 pressed;
     u8 icon;
-    func_0208ea0c(&mPromptButtons);
+    UpdateMenuIcons(&mPromptButtons);
     pressed = GetPressedKeys(&gInputMgr->mInput);
-    if (func_0208e8bc(&mPromptButtons) != 0 && (pressed & 0x4003) != 0) {
-        icon = func_0208ea70(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+    if (IsAnyMenuIconOpen(&mPromptButtons) != 0 && (pressed & 0x4003) != 0) {
+        icon = GetTouchedMenuIcon(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         if ((icon == 14 && (pressed & 0x4000) != 0) || (pressed & 1) != 0) {
             mConfirmed = TRUE;
             mFgmHandle.Play(36);
-            func_0208e938(&mPromptButtons, 14, 6, 6, 2, 10, 5);
+            CloseMenuIcons(&mPromptButtons, 14, 6, 6, 2, 10, 5);
         } else if ((icon == 15 && (pressed & 0x4000) != 0) || (pressed & 2) != 0) {
             mConfirmed = FALSE;
             mFgmHandle.Play(37);
-            func_0208e938(&mPromptButtons, 15, 6, 6, 2, 10, 5);
+            CloseMenuIcons(&mPromptButtons, 15, 6, 6, 2, 10, 5);
         }
     }
-    if (func_0208e8e8(&mPromptButtons) == 0) {
+    if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {
         return TRUE;
     }
     return FALSE;

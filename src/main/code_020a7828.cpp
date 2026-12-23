@@ -66,11 +66,11 @@ void SetupTrialMap(Trial *trial) {
     if (trial->mTrialId == 20 || trial->mTrialId == 21 || trial->mTrialId == 23) {
         params.mExperienceEnabled = 1;
     }
-    func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
-    func_02070878(data_020f4724, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
-    func_0207082c(data_020f4724, 0);
-    func_02070820(data_020f4724, 0);
-    func_02070814(data_020f4724, 0);
+    SetMenuHpGaugeHp(gMenuMgr, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
+    SetMenuHpGaugeHpMax(gMenuMgr, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
+    SetMenuHpGaugePartnerValue(gMenuMgr, 0);
+    SetMenuHpGaugePartnerFraction(gMenuMgr, 0);
+    SetMenuHpGaugePartnerMax(gMenuMgr, 0);
     command = trial->mCommands;
     while (command->mKind != 3) {
         // runs the set-up commands up to the start command, then creates the map
@@ -142,7 +142,7 @@ void SetupTrialMap(Trial *trial) {
                     if (k <= 0) {
                         k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHpMax;
                     }
-                    func_0207089c(data_020f4724, k, k);
+                    SetMenuHpGaugeHpNow(gMenuMgr, k, k);
                 } else if (command->mVariant == 17) {
                     trial->mUseHp = FALSE;
                 } else if (command->mVariant == 91) {
@@ -150,13 +150,13 @@ void SetupTrialMap(Trial *trial) {
                     if (k == 0) {
                         k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHpMax;
                     }
-                    func_02070878(data_020f4724, k);
+                    SetMenuHpGaugeHpMax(gMenuMgr, k);
                 } else if (command->mVariant == 76) {
                     k = command->mArg1;
                     if (k == 0) {
                         k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHp;
                     }
-                    func_02070884(data_020f4724, k);
+                    SetMenuHpGaugeHp(gMenuMgr, k);
                 }
                 command++;
                 break;
@@ -256,10 +256,10 @@ void SetupTrialMap(Trial *trial) {
                 } else if (command->mVariant == 75) {
                     params.mNeedsAllAtOnce = 0;
                 } else if (command->mVariant == 71) {
-                    func_0207082c(data_020f4724, command->mArg1);
-                    func_02070820(data_020f4724, command->mArg2);
+                    SetMenuHpGaugePartnerValue(gMenuMgr, command->mArg1);
+                    SetMenuHpGaugePartnerFraction(gMenuMgr, command->mArg2);
                 } else if (command->mVariant == 72) {
-                    func_02070814(data_020f4724, command->mArg1);
+                    SetMenuHpGaugePartnerMax(gMenuMgr, command->mArg1);
                 }
                 command++;
                 break;
@@ -301,7 +301,7 @@ void SetupTrialMap(Trial *trial) {
 
     trial->mNextCommand = command;
     if (trial->mStartHp != -1) {
-        func_02070884(data_020f4724, trial->mStartHp);
+        SetMenuHpGaugeHp(gMenuMgr, trial->mStartHp);
     }
     if (trial->mStartTime != -1) {
         params.mTime = trial->mStartTime;
