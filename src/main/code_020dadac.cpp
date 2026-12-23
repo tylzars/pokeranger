@@ -10,9 +10,9 @@ static inline BOOL HasSameTypeName(VtablePrefix *prefix, VtablePrefix *other) {
 
     if (prefix != NULL) {
         std::type_info *typeInfo = prefix->mTypeInfo;
-        s32 otherType = (s32) otherPrefix->mTypeInfo;
+        std::type_info *otherType = otherPrefix->mTypeInfo;
         if (typeInfo != NULL) {
-            return func_020d580c(typeInfo->mUnk_04, ((std::type_info *) otherType)->mUnk_04) == 0;
+            return func_020d580c(typeInfo->mUnk_04, otherType->mUnk_04) == 0;
         }
     }
     return FALSE;

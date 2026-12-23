@@ -8103,7 +8103,7 @@ Map *Unk020fb90c::func_ov002_020fed34() {
     }
     if (mUnk_1ec.mPokemonCount == 0) {
         s.mUnk_2e = 1;
-        s.mUnk_34[0].mUnk_00 = gGameData->mDefaultSpecies;
+        s.mUnk_34[0].mUnk_00 = gGameData->mUnk_7450.mDefaultSpecies;
         s.mUnk_34[0].mUnk_04 = 0;
         s.mUnk_34[0].mUnk_08 = 0;
         s.mUnk_34[0].mUnk_0c = 0;

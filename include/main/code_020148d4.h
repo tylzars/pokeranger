@@ -230,26 +230,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map);
 
 #include "main/code_02003260.h"
 
-struct Unk02017fd0 {
-    /* 0x00 */ u32 mKind;
-    /* 0x04 */ CharacterHandle mCharacter;
-    /* 0x0c */ u16 mUnk_0c;
-    /* 0x0e */ u16 mUnk_0e;
-    /* 0x10 */ u32 mUnk_10;
-    /* 0x14 */ u32 mTrailPoint;
-    /* 0x18 */ u8 pad_18[4];
-    /* 0x1c */ u8 mHasTrailPosition;
-    /* 0x1d */ u8 pad_1d[3];
-    /* 0x20 */ u32 mTrailHeadDistance;
-    /* 0x24 */ u32 mTrailPosX;
-    /* 0x28 */ u32 mTrailPosY;
-    /* 0x2c */ u32 mTrailPosZ;
-    /* 0x30 */ u8 mUnk_30;
-    /* 0x31 */ u8 mRecalled;
-    /* 0x32 */ u8 mSnapToHead;
-};
-
-void ResetPartyMember(Unk02017fd0 *member);
+void ResetPartyMember(PartyMember *member);
 
 struct SaveData;
 struct GameData;
@@ -268,57 +249,6 @@ struct TuningValues {
     /* 0x28 */ s32 mSpeedRate;
 };
 
-struct Unk0201800cB {
-    /* 0x00 */ u8 mUnk_00;
-    /* 0x01 */ u8 mUnk_01;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ MemberPosition mUnk_10;
-    /* 0x1c */ s32 mUnk_1c;
-    /* 0x20 */ s32 mUnk_20;
-    /* 0x24 */ s32 mUnk_24;
-    /* 0x28 */ s16 mUnk_28;
-    /* 0x2a */ s16 mUnk_2a;
-    /* 0x2c */ s16 mUnk_2c;
-    /* 0x2e */ u8 mUnk_2e;
-    /* 0x30 */ s32 mUnk_30;
-    /* 0x34 */ u8 mUnk_34;
-    /* 0x35 */ u8 mUnk_35;
-    /* 0x36 */ s16 mUnk_36;
-    /* 0x38 */ s16 mUnk_38;
-    /* 0x3a */ u16 mUnk_3a;
-    /* 0x3c */ s32 mUnk_3c;
-};
-
-struct Unk0201800cC {
-    /* 0x00 */ u8 mUnk_00;
-    /* 0x01 */ u8 mUnk_01;
-    /* 0x02 */ u8 pad_02[0x2];
-    /* 0x04 */ s16 mUnk_04;
-    /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ Unk020175a8B mUnk_10;
-    /* 0x1c */ MemberPosition mUnk_1c;
-    /* 0x28 */ s32 mUnk_28;
-    /* 0x2c */ Unk020175a8C mUnk_2c;
-    /* 0x34 */ u8 pad_34[0xc];
-};
-
-struct Unk0201800cE {
-    /* 0x000 */ u8 pad_000[0xec4];
-    /* 0xec4 */ u8 mUnk_ec4;
-    /* 0xec5 */ u8 pad_ec5;
-    /* 0xec6 */ u16 mUnk_ec6;
-    /* 0xec8 */ Vec3 mUnk_ec8;
-    /* 0xed4 */ Vec3 mUnk_ed4;
-    union {
-        /* 0xee0 */ Unk0201800cB mUnk_ee0[24];
-        /* 0xee0 */ Unk0201800cC mUnk_ee0B[24];
-    };
-};
-
 struct Unk0201800cD {
     Unk0201800cD() {}
     ~Unk0201800cD() {}
@@ -330,7 +260,7 @@ struct Unk0201800cD {
 };
 
 void SetLocalRecordIndex(GameData *game);
-void InitTuningValues(u8 *values);
+void InitTuningValues(TuningValues *values);
 void SetupStartAtMission1012(GameData *game);
 void SetupStartAtMission1011(GameData *game);
 void SetupStartAtMission1010(GameData *game);
@@ -803,14 +733,7 @@ typedef struct GameData {
     /* 7444 */ u32 mPendingCount;
     /* 7448 */ s32 mUnk_7448;
     /* 744c */ s32 mUnk_744c;
-    /* 7450 */ u8 mUnk_7450[0x10];
-    /* 7460 */ s32 mUnk_7460;
-    /* 7464 */ s32 mUnk_7464;
-    /* 7468 */ u8 mUnk_7468;
-    /* 7469 */ u8 pad_7469[0x7];
-    /* 7470 */ s32 mDefaultSpecies;
-    /* 7474 */ u8 pad_7474[0x4];
-    /* 7478 */ s32 mSpeedRate;
+    /* 7450 */ TuningValues mUnk_7450;
 } GameData;
 
 s32 AreFollowerControlsDone(Party *party);

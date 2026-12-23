@@ -9,5 +9,5 @@ s32 ComputeFallAccel(void *object, s32 value) {
 
 // Scales a step length by the global speed rate.
 s32 ScaleBySpeedRate(void *object, s32 speed) {
-    return (speed * gGameData->mSpeedRate) >> 12;
+    return (speed * gGameData->mUnk_7450.mSpeedRate) >> 12;
 }

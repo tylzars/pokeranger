@@ -229,13 +229,13 @@ void ClearMissionVariables(MissionData *missionData) {
     }
 }
 
-void CopyMissionVariablesFromSaveData(MissionData *missionData, SavedVariablesView *save) {
+void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        missionData->mVariables[i] = save->mVariables[i];
+        missionData->mVariables[i] = save->mMissionState.mVariables[i];
     }
     for (i = 0; i < 32; i++) {
-        missionData->mUnk_084[i] = save->mUnk_15c4[i];
+        missionData->mUnk_084[i] = save->mMissionState.mUnk_a8[i];
     }
 }
 
@@ -324,7 +324,7 @@ void DeleteDeliveryMission(MissionData *missionData) {
     if (missionData->mMissionId >= DELIVERY_MISSION_FIRST_ID && missionData->mMissionId <= DELIVERY_MISSION_LAST_ID) {
         slash = func_020d579c(missionData->mFilePath, 0x2f);
         func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mFilePath);
-        EraseSaveFile(gSaveFileMgr, (const char *) name);
+        EraseSaveFile(gSaveFileMgr, name);
         gGameData->ClearDeliveryMission(missionData->mMissionId);
         SetDeliveryMissionNew(gGameData, missionData->mMissionId, 0);
     }

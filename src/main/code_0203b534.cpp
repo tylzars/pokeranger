@@ -165,7 +165,7 @@ int Pokemon::TryKind1Follow(int turnToPlayer) {
     s32 followZ;
     Vec3 *posForX;
     Vec3 *posForZ;
-    if (gGameData->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
+    if (gGameData->mUnk_7450.mUnk_18 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
         if (mFlying != 0 || vfunc_08()->y <= 0) {
             if (mState != 1) {
                 ResetActionFields();

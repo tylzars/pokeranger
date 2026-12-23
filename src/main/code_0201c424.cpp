@@ -72,7 +72,7 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
         state->mUnk_20 = save->mMissionState.mUnk_1c;
         state->mRestartScriptId = save->mMissionState.mRestartScriptId;
         state->mRestartMessageId = save->mMissionState.mRestartMessageId;
-        CopyMissionVariablesFromSaveData((MissionData *) gMissionData, (SavedVariablesView *) save);
+        CopyMissionVariablesFromSaveData((MissionData *) gMissionData, save);
     } else if (state->mIsFreeMode == 0) {
         ClearMissionVariables((MissionData *) gMissionData);
     }
@@ -225,7 +225,7 @@ Map *CreateMissionMap(MissionState *state) {
         params.mUnk_04 = number;
         params.mUnk_10 = 0;
     }
-    map = func_02047814(gMapMgr, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
+    map = func_02047814(gMapMgr, (Unk0204efa8A *) &params, 0);
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;

@@ -146,7 +146,7 @@ void StoreCaughtException(Unk020da588D *state, s32 recordOffset, u32 baseOffset)
 
     frame = state->mUnk_18;
     record = (u32 *) (frame + recordOffset);
-    *(u32 *) (frame + recordOffset) = state->mUnk_04;
+    record[0] = state->mUnk_04;
     record[1] = state->mUnk_00;
     record[2] = state->mUnk_08;
     if (*(u8 *) state->mUnk_00 != '*') {

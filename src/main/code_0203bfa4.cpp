@@ -219,7 +219,8 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     s32 pressed = 0;
     s32 inputY;
     s32 direction;
-    if (gGameData->mUnk_7468 == 0 && pokemon->mUnk_464 == 0 && pokemon->mUnk_474 == 0 && pokemon->mUnk_468 == 0) {
+    if (gGameData->mUnk_7450.mUnk_18 == 0 && pokemon->mUnk_464 == 0 && pokemon->mUnk_474 == 0 &&
+        pokemon->mUnk_468 == 0) {
         pokemon->SetState(2);
         return;
     }
@@ -475,7 +476,8 @@ void UpdateDecideState(Pokemon *pokemon) {
     if (TryStartSpeciesState(pokemon) != 0) {
         return;
     }
-    if (gGameData->mUnk_7468 != 0 || pokemon->mUnk_464 != 0 || pokemon->mUnk_474 != 0 || pokemon->mUnk_468 != 0) {
+    if (gGameData->mUnk_7450.mUnk_18 != 0 || pokemon->mUnk_464 != 0 || pokemon->mUnk_474 != 0 ||
+        pokemon->mUnk_468 != 0) {
         if (pokemon->mState != 1) {
             pokemon->SetState(1);
         }
