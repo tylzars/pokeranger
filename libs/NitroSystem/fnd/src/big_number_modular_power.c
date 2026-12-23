@@ -580,7 +580,7 @@ s32 BigNumberComputeReciprocal(BigNumber *result, BigNumberReciprocal *reciproca
     BigNumberInit(&power);
     BigNumberSetWord(&power, 0);
     if (BigNumberSetBit(&power, bits) != 0) {
-        if (BigNumberDivide(result, 0, &power, (BigNumber *) reciprocal, pool) != 0) {
+        if (BigNumberDivide(result, 0, &power, &reciprocal->mModulus, pool) != 0) {
             shift = bits;
         }
     }

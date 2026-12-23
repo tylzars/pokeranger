@@ -326,7 +326,7 @@ void DoubleToDigits(DecimalDigits *out, double x) {
     int zeroBits;
     int shift;
 
-    sign = (*((u32 *) &x + 1) & 0x80000000) != 0;
+    sign = (__HI(x) & 0x80000000) != 0;
     if (x == 0.0) {
         out->mSign[0] = sign;
         out->mExponent = 0;
@@ -348,7 +348,7 @@ void DoubleToDigits(DecimalDigits *out, double x) {
     zeroBits = CountLowZeroMantissaBits(mantissa);
     shift = 53 - zeroBits;
     DigitsPowerOfTwo(&powerDigits, binaryExponent - shift);
-    DigitsFromU64(&mantissaDigits, (u64) ldexp(mantissa, shift));
+    DigitsFromU64(&mantissaDigits, ldexp(mantissa, shift));
     DigitsMultiply(out, &mantissaDigits, &powerDigits);
     out->mSign[0] = sign;
 }

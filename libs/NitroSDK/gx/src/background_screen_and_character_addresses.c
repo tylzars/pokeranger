@@ -14,11 +14,11 @@ void *G2_GetBG0ScrPtr(void) {
 }
 
 void *G2S_GetBG0ScrPtr(void) {
-    u32 control;
+    s32 control;
 
     control = reg_G2S_DB_BG0CNT;
     control &= 0x1f00;
-    control = (s32) control >> 8;
+    control = control >> 8;
     return (void *) ((control << 11) + 0x6200000);
 }
 
@@ -35,11 +35,11 @@ void *G2_GetBG1ScrPtr(void) {
 }
 
 void *G2S_GetBG1ScrPtr(void) {
-    u32 control;
+    s32 control;
 
     control = reg_G2S_DB_BG1CNT;
     control &= 0x1f00;
-    control = (s32) control >> 8;
+    control = control >> 8;
     return (void *) ((control << 11) + 0x6200000);
 }
 
@@ -168,11 +168,11 @@ void *G2_GetBG0CharPtr(void) {
 }
 
 void *G2S_GetBG0CharPtr(void) {
-    u32 control;
+    s32 control;
 
     control = reg_G2S_DB_BG0CNT;
     control &= 0x3c;
-    control = (s32) control >> 2;
+    control = control >> 2;
     return (void *) ((control << 14) + 0x6200000);
 }
 
@@ -189,11 +189,11 @@ void *G2_GetBG1CharPtr(void) {
 }
 
 void *G2S_GetBG1CharPtr(void) {
-    u32 control;
+    s32 control;
 
     control = reg_G2S_DB_BG1CNT;
     control &= 0x3c;
-    control = (s32) control >> 2;
+    control = control >> 2;
     return (void *) ((control << 14) + 0x6200000);
 }
 

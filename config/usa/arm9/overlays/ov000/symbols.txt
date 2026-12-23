@@ -92,16 +92,16 @@ _ZTV14MenuFileSelect kind:data(any) addr:0x02101214
 data_ov000_0210121c kind:data(any) addr:0x0210121c
 _ZTV9ModeTitle kind:data(any) addr:0x02101284
 data_ov000_0210128c kind:data(any) addr:0x0210128c
-@9656 kind:data(any) addr:0x0210146c local
-@9657 kind:data(any) addr:0x02101488 local
-@9658 kind:data(any) addr:0x02101498 local
-@9659 kind:data(any) addr:0x021014b4 local
-@9660 kind:data(any) addr:0x021014d0 local
-@9661 kind:data(any) addr:0x021014e8 local
-@9685 kind:data(any) addr:0x02101508 local
-@9686 kind:data(any) addr:0x02101520 local
-@9710 kind:data(any) addr:0x02101530 local
-@9711 kind:data(any) addr:0x0210154c local
+@9659 kind:data(any) addr:0x0210146c local
+@9660 kind:data(any) addr:0x02101488 local
+@9661 kind:data(any) addr:0x02101498 local
+@9662 kind:data(any) addr:0x021014b4 local
+@9663 kind:data(any) addr:0x021014d0 local
+@9664 kind:data(any) addr:0x021014e8 local
+@9688 kind:data(any) addr:0x02101508 local
+@9689 kind:data(any) addr:0x02101520 local
+@9713 kind:data(any) addr:0x02101530 local
+@9714 kind:data(any) addr:0x0210154c local
 _ZTV13ModeTitleInit kind:data(any) addr:0x02101564 weak
 data_ov000_0210156c kind:data(any) addr:0x0210156c
 _ZTV18ModeTitleMsgWindow kind:data(any) addr:0x0210174c weak

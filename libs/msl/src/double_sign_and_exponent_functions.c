@@ -9,7 +9,7 @@ double ldexp(double value, int exponentDelta) {
     if (__fpclassifyd(value) <= 2 || 0.0 == value) {
         return value;
     }
-    highWord = *((int *) &value + 1);
+    highWord = __HI(value);
     lowWord = *(int *) &value;
     exponentField = (highWord & DOUBLE_EXPONENT_MASK) >> 20;
     if (exponentField == 0) {
@@ -17,7 +17,7 @@ double ldexp(double value, int exponentDelta) {
             return value;
         }
         value *= 18014398509481984.0;
-        highWord = *((int *) &value + 1);
+        highWord = __HI(value);
         exponentField = ((highWord & DOUBLE_EXPONENT_MASK) >> 20) - 54;
         if (exponentDelta < -50000) {
             return 1e-300 * value;
@@ -31,7 +31,7 @@ double ldexp(double value, int exponentDelta) {
         return 1e300 * copysign(1e300, value);
     }
     if (exponentField > 0) {
-        *((int *) &value + 1) = (highWord & 0x800fffff) | (exponentField << 20);
+        __HI(value) = (highWord & 0x800fffff) | (exponentField << 20);
         return value;
     }
     if (exponentField <= -54) {
@@ -41,7 +41,7 @@ double ldexp(double value, int exponentDelta) {
         return 1e-300 * copysign(1e-300, value);
     }
     exponentField += 54;
-    *((int *) &value + 1) = (highWord & 0x800fffff) | (exponentField << 20);
+    __HI(value) = (highWord & 0x800fffff) | (exponentField << 20);
     return value * 5.551115123125783e-17;
 }
 
@@ -51,7 +51,7 @@ double frexp(double value, int *exponentOut) {
     int highWord;
     int lowWord;
 
-    highWord = *((int *) &value + 1);
+    highWord = __HI(value);
     lowWord = *(int *) &value;
     absHigh = highWord & 0x7fffffff;
     *exponentOut = 0;
@@ -60,18 +60,18 @@ double frexp(double value, int *exponentOut) {
     }
     if (absHigh < 0x100000) {
         value *= 18014398509481984.0;
-        highWord = *((int *) &value + 1);
+        highWord = __HI(value);
         absHigh = highWord & 0x7fffffff;
         *exponentOut = -54;
     }
     *exponentOut += (absHigh >> 20) - 1022;
-    *((int *) &value + 1) = (highWord & 0x800fffff) | 0x3fe00000;
+    __HI(value) = (highWord & 0x800fffff) | 0x3fe00000;
     return value;
 }
 
 // Clears the sign bit of value.
 double fabs(double value) {
-    *((u32 *) &value + 1) &= 0x7fffffff;
+    __HI(value) &= 0x7fffffff;
     return value;
 }
 

@@ -3,6 +3,7 @@
 #include "dma_transfer_start_and_card_reboot.h"
 #include "interrupt_callbacks_and_enable_mask.h"
 #include "terminate_by_endless_halt.h"
+#include "color_blend_and_background_affine.h"
 
 // Copies size bytes from srcp to destp, a halfword at a time.
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size) {
@@ -13,7 +14,7 @@ void MIi_CpuCopy16(const void *srcp, void *destp, s32 size) {
         if (offset >= size) {
             break;
         }
-        *(u16 *) ((u32) destp + offset) = *(const u16 *) ((u32) srcp + offset);
+        *(u16 *) (destp + offset) = *(const u16 *) (srcp + offset);
         offset += 2;
     } while (1);
 }
@@ -27,7 +28,7 @@ void MIi_CpuClear16(u16 data, void *destp, s32 size) {
         if (offset >= size) {
             break;
         }
-        *(u16 *) ((u32) destp + offset) = data;
+        *(u16 *) (destp + offset) = data;
         offset += 2;
     } while (1);
 }
@@ -134,11 +135,11 @@ void MI_StopDma(u32 dmaNo) {
 
 void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
     s32 channel;
-    u32 *control;
+    vu32 *control;
     u32 timing;
     u32 value;
 
-    control = (u32 *) &reg_MI_DMA0CNT;
+    control = &reg_MI_DMA0CNT;
     for (channel = 0; channel < 3; channel++, control += 3) {
         if (channel == dmaNo) {
             continue;
@@ -188,5 +189,5 @@ void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
 
 // Writes bank to the WRAM bank control byte at 0x4000247.
 void MI_SetWramBank(u32 bank) {
-    *(u8 *) 0x4000247 = bank;
+    reg_GX_VRAMCNT_WRAM = bank;
 }

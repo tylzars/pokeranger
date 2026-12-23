@@ -66,7 +66,7 @@ void VEC_Normalize(const Vec3 *src, Vec3 *dst) {
     root = reg_CP_SQRT_RESULT;
     while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
     }
-    scale = (s64) reg_CP_DIV_RESULT * root;
+    scale = reg_CP_DIV_RESULT * root;
     dst->x = (scale * src->x + 0x100000000000LL) >> 45;
     dst->y = (scale * src->y + 0x100000000000LL) >> 45;
     dst->z = (scale * src->z + 0x100000000000LL) >> 45;

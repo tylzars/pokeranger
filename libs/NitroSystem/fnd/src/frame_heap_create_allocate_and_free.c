@@ -1,7 +1,6 @@
 #include "frame_heap_create_allocate_and_free.h"
 #include "common_heap_header_and_child_lists.h"
-
-void FillWords(u32 data, void *destp, u32 size);
+#include "processor_copy_and_fill_loops.h"
 
 // Sets up a frame heap over startAddress to endAddress with nothing allocated.
 NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag) {

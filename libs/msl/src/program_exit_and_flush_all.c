@@ -2,6 +2,9 @@
 #include "stream_write_and_wide_string_conversion.h"
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
+#include "Runtime/program_exit_call.h"
+#include "Runtime/static_init_and_destroy.h"
+#include "Runtime/signal_raise.h"
 
 static void (*gExitTailCallback)(void);
 static s32 gAborted;
@@ -101,10 +104,6 @@ FILE gStdioFiles[3] = {{
                            (FileCloseFunc) _Z14CloseSwiStreamv,
                            0,
                        }};
-
-void ExitBySwi(void);
-void RunGlobalDestructors(void);
-s32 raise(s32 a);
 
 s32 FflushAll(void) {
     s32 result;

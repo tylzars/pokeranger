@@ -9,7 +9,7 @@
 void LoadOrWriteMatrix44(s32 fovSine, s32 fovCosine, s32 aspect, s32 nearPlane, s32 farPlane, s32 scaleW, s32 draw,
                          MtxFx44 *mtx) {
     vu32 *loadReg;
-    s64 twiceNearFar;
+    s32 twiceNearFar;
     s64 inverseDepth;
     s32 translateZ;
     s32 k;
@@ -19,7 +19,7 @@ void LoadOrWriteMatrix44(s32 fovSine, s32 fovCosine, s32 aspect, s32 nearPlane, 
     if (scaleW != 0x1000) {
         i = i * scaleW / 0x1000;
     }
-    reg_CP_DIV_NUMER = (u64) ((u32) i) << 32;
+    reg_CP_DIV_NUMER = (u64) i << 32;
     reg_CP_DIV_DENOM = (u32) aspect;
     if (draw != 0) {
         reg_G3_MTX_MODE = 0;
@@ -64,7 +64,7 @@ void LoadOrWriteMatrix44(s32 fovSine, s32 fovCosine, s32 aspect, s32 nearPlane, 
     }
     twiceNearFar = (s64) (nearPlane << 1) * farPlane + 0x800 >> 12;
     k = inverseDepth * (farPlane + nearPlane) + 0x80000000 >> 32;
-    translateZ = inverseDepth * (s32) twiceNearFar + 0x80000000 >> 32;
+    translateZ = inverseDepth * twiceNearFar + 0x80000000 >> 32;
     if (draw != 0) {
         *loadReg = k;
         *loadReg = -scaleW;
