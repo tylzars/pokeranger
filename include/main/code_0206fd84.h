@@ -322,7 +322,7 @@ public:
     virtual s32 func_v4(s32 a, s32 b) = 0;
     virtual s32 func_v5(u32 a, u32 b) = 0;
 
-    /* 04 */ UnkStruct_020b7ac8 mUnk_04;
+    /* 04 */ HSN::FgmHandle mUnk_04;
     /* 14 */ signed char mUnk_14;
     /* 15 */ signed char mUnk_15;
     /* 16 */ u8 mUnk_16;
@@ -397,7 +397,7 @@ public:
     virtual inline void func_v24();
     virtual inline void func_v25(s32 a);
 
-    /* 04 */ UnkStruct_020b7ac8 mUnk_0004;
+    /* 04 */ HSN::FgmHandle mUnk_0004;
     /* 14 */ Unk020737c8D mUnk_0014;
     /* 38 */ s32 mUnk_0038;
     /* 3c */ s32 mUnk_003c;
@@ -417,7 +417,7 @@ public:
     virtual void vfunc_2();
     virtual void ReleaseBg();
 
-    /* 0050 */ UnkStruct_020b7ac8 mUnk_0050;
+    /* 0050 */ HSN::FgmHandle mUnk_0050;
     /* 0060 */ u32 mUnk_0060[0x1100];
     /* 4460 */ TextPrinter mUnk_4460;
     /* 4484 */ u8 mUnk_4484[0x800];
@@ -1967,7 +1967,7 @@ typedef struct MenuMgr : public ModeFade {
 
     /* 004 */ HSN::HeapExpBuf mUnk_004;
     /* 03c */ BgMgr mUnk_03c;
-    /* 08c */ UnkStruct_020b7ac8 mUnk_08c;
+    /* 08c */ HSN::FgmHandle mUnk_08c;
     /* 09c */ MenuBase *mUnk_09c;
     /* 0a0 */ s32 mUnk_0a0;
     /* 0a4 */ s32 mUnk_0a4;

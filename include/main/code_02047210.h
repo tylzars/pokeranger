@@ -538,7 +538,7 @@ public:
     /* 1a38 */ u8 *mUnk_1a38;
     /* 1a3c */ u8 mUnk_1a3c;
     /* 1a3d */ u8 pad_1a3d[0x3];
-    /* 1a40 */ UnkStruct_020b7ac8 mUnk_1a40;
+    /* 1a40 */ HSN::FgmHandle mUnk_1a40;
     /* 1a50 */ Unk020519ccJ mUnk_1a50[5];
     /* 1a64 */ s32 mUnk_1a64;
     /* 1a68 */ Unk02003260P *mUnk_1a68;
@@ -718,7 +718,7 @@ public:
     /* 1b32 */ u16 mUnk_1b32;
     /* 1b34 */ u16 mUnk_1b34;
     /* 1b36 */ u8 pad_1b36[0x2];
-    /* 1b38 */ UnkStruct_020b7ac8 mUnk_1b38;
+    /* 1b38 */ HSN::FgmHandle mUnk_1b38;
     /* 1b48 */ TimeBonusMgr *mUnk_1b48;
     /* 1b4c */ PokemonList mUnk_1b4c;
     /* 1b70 */ UnkStruct_020346f0 *mUnk_1b70;

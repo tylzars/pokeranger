@@ -5798,8 +5798,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 v4.mUnk_10 = 0;
                 v4.mUnk_12 = -1;
                 {
-                    UnkStruct_020b7ac8 *w =
-                        (UnkStruct_020b7ac8 *) new (func_020038b0(data_020f1884)) Yakumono(&v4, a->mUnk_1c);
+                    HSN::FgmHandle *w =
+                        (HSN::FgmHandle *) new (func_020038b0(data_020f1884)) Yakumono(&v4, a->mUnk_1c);
                     a->mUnk_600 = w;
                 }
                 func_02007784(&a->mUnk_5f8B, (s32) a->mUnk_600, 0);

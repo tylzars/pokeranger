@@ -168,7 +168,7 @@ public:
     /* 18 */ u32 mStreamFadeTimer;
     /* 1c */ u8 mStreamRequested;
     /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ UnkStruct_020b7ac8 mSoundPlayer;
+    /* 20 */ HSN::FgmHandle mSoundPlayer;
 };
 
 void DrawTitleFade(BOOL isBlack, s16 strength);

@@ -145,7 +145,7 @@ public:
     /* 1c */ Vec3 mUnk_1c;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ UnkStruct_020b7ac8 mUnk_30;
+    /* 30 */ HSN::FgmHandle mUnk_30;
 };
 
 struct Unk020fae10B {
@@ -398,7 +398,7 @@ struct Unk020fb90c {
         /* 020 */ UnkStruct_02053f40 *mUnk_20B;
         /* 020 */ UnkStruct_02053f40 *mUnk_20C;
     };
-    /* 024 */ UnkStruct_020b7ac8 mUnk_24[4];
+    /* 024 */ HSN::FgmHandle mUnk_24[4];
     /* 064 */ s32 mUnk_64;
     /* 068 */ s32 mUnk_68;
     /* 06c */ char mUnk_6c[0x10];
@@ -545,7 +545,7 @@ struct Unk020fb90c {
         /* 5f8 */ s32 mUnk_5f8;
         /* 5f8 */ Unk02003260G mUnk_5f8B;
     };
-    /* 600 */ UnkStruct_020b7ac8 *mUnk_600;
+    /* 600 */ HSN::FgmHandle *mUnk_600;
     /* 604 */ s32 mUnk_604;
     /* 608 */ s32 mUnk_608;
     /* 60c */ u8 mUnk_60c;

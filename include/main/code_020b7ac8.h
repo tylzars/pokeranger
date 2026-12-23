@@ -3,10 +3,12 @@
 #include "types.h"
 #include "code_020bc990.h"
 
-class UnkStruct_020b7ac8 {
+namespace HSN {
+
+class FgmHandle {
 public:
-    UnkStruct_020b7ac8();
-    virtual ~UnkStruct_020b7ac8();
+    FgmHandle();
+    virtual ~FgmHandle();
     virtual s32 func_v2(s32 a, ...);
     virtual s32 func_v3(s32 a, ...);
     virtual void func_v4(s32 a, ...);
@@ -21,3 +23,5 @@ public:
     /* 08 */ s32 mUnk_08;
     /* 0c */ NNSSndSeqPlayer *mUnk_0c;
 };
+
+} // namespace HSN

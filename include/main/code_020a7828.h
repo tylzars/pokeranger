@@ -273,7 +273,7 @@ struct Trial {
     /* 34c */ u8 mHpTimer;
     /* 34d */ u8 mHpEffectOn;
     /* 34e */ u8 pad_34e[0x2];
-    /* 350 */ UnkStruct_020b7ac8 mSound;
+    /* 350 */ HSN::FgmHandle mSound;
     /* 360 */ TrialGroup *mExtraGroup;
     /* 364 */ u16 mExtraInterval;
     /* 366 */ u16 mExtraRemaining;

@@ -421,14 +421,14 @@ void func_02093704(Yakumono *a, s32 b) {
 
 void func_020936cc(Yakumono *a, s32 b) {
     if (b < 200) {
-        ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v2(b);
+        ((HSN::FgmHandle *) &a->mUnk_4d0)->func_v2(b);
     } else {
         PlaySharedStream(&a->mUnk_4f0, b, 1);
     }
 }
 
 void func_02093698(Yakumono *a, s32 b) {
-    ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v4(b);
+    ((HSN::FgmHandle *) &a->mUnk_4d0)->func_v4(b);
     StopSharedStream(&a->mUnk_4f0, b);
 }
 
@@ -456,6 +456,6 @@ void func_020935ec(Yakumono *a) {
         Unk020935ecA t = Unk020935ecA_0;
         x = (x - 200) * 127 * t / -1200000;
     }
-    ((UnkStruct_020b7ac8 *) &a->mUnk_4d0)->func_v8(x);
+    ((HSN::FgmHandle *) &a->mUnk_4d0)->func_v8(x);
 }
 #pragma thumb on

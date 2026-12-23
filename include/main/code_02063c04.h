@@ -53,7 +53,7 @@ public:
     /* 5d1 */ u8 mUnk_5d1;
     /* 5d2 */ u8 pad_5d2[2];
     /* 5d4 */ s32 mUnk_5d4;
-    /* 5d8 */ UnkStruct_020b7ac8 mUnk_5d8;
+    /* 5d8 */ HSN::FgmHandle mUnk_5d8;
 };
 
 u8 *func_02064400(Unk02064420 *a, u32 b);

@@ -60,6 +60,6 @@ public:
     /* 0bc */ ObjBase mUnk_0bc;
     /* 10c */ ObjBase mUnk_10c;
     /* 15c */ u32 mUnk_15c;
-    /* 160 */ UnkStruct_020b7ac8 mUnk_160;
+    /* 160 */ HSN::FgmHandle mUnk_160;
     /* 170 */ u8 mUnk_170;
 };

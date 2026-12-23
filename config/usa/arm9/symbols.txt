@@ -5114,19 +5114,19 @@ _Z16QueueCallTwoArgsP9CallQueueiii kind:function(arm,size=0x4c) addr:0x020b66c8
 _Z15QueueCallOneArgP9CallQueueii kind:function(arm,size=0x3c) addr:0x020b6714
 _Z9QueueCallP9CallQueuei kind:function(arm,size=0x30) addr:0x020b6750
 _Z13RunQueuedCallPvP10QueuedCall kind:function(arm,size=0x121c) addr:0x020b6780
-_ZN18UnkStruct_020b7ac88func_v10Eiz kind:function(thumb,size=0x20) addr:0x020b799c
-_ZN18UnkStruct_020b7ac87func_v9Eiz kind:function(thumb,size=0x20) addr:0x020b79bc
-_ZN18UnkStruct_020b7ac87func_v8Eiz kind:function(thumb,size=0x20) addr:0x020b79dc
-_ZN18UnkStruct_020b7ac87func_v6Ez kind:function(thumb,size=0x20) addr:0x020b79fc
-_ZN18UnkStruct_020b7ac87func_v5Eiz kind:function(thumb,size=0x2c) addr:0x020b7a1c
-_ZN18UnkStruct_020b7ac87func_v4Eiz kind:function(thumb,size=0x28) addr:0x020b7a48
-_ZN18UnkStruct_020b7ac87func_v3Eiz kind:function(thumb,size=0x22) addr:0x020b7a70
-_ZN18UnkStruct_020b7ac87func_v2Eiz kind:function(thumb,size=0x34) addr:0x020b7a94
-_ZN18UnkStruct_020b7ac8D2Ev kind:function(thumb,size=0x20) addr:0x020b7ac8
-_ZN18UnkStruct_020b7ac8D0Ev kind:function(thumb,size=0x28) addr:0x020b7ae8
-_ZN18UnkStruct_020b7ac8D1Ev kind:function(thumb,size=0x20) addr:0x020b7b10
-_ZN18UnkStruct_020b7ac8C1Ev kind:function(thumb,size=0x2c) addr:0x020b7b30
-_ZN18UnkStruct_020b7ac8C2Ev kind:function(thumb,size=0x2c) addr:0x020b7b5c
+_ZN3HSN9FgmHandle8func_v10Eiz kind:function(thumb,size=0x20) addr:0x020b799c
+_ZN3HSN9FgmHandle7func_v9Eiz kind:function(thumb,size=0x20) addr:0x020b79bc
+_ZN3HSN9FgmHandle7func_v8Eiz kind:function(thumb,size=0x20) addr:0x020b79dc
+_ZN3HSN9FgmHandle7func_v6Ez kind:function(thumb,size=0x20) addr:0x020b79fc
+_ZN3HSN9FgmHandle7func_v5Eiz kind:function(thumb,size=0x2c) addr:0x020b7a1c
+_ZN3HSN9FgmHandle7func_v4Eiz kind:function(thumb,size=0x28) addr:0x020b7a48
+_ZN3HSN9FgmHandle7func_v3Eiz kind:function(thumb,size=0x22) addr:0x020b7a70
+_ZN3HSN9FgmHandle7func_v2Eiz kind:function(thumb,size=0x34) addr:0x020b7a94
+_ZN3HSN9FgmHandleD2Ev kind:function(thumb,size=0x20) addr:0x020b7ac8
+_ZN3HSN9FgmHandleD0Ev kind:function(thumb,size=0x28) addr:0x020b7ae8
+_ZN3HSN9FgmHandleD1Ev kind:function(thumb,size=0x20) addr:0x020b7b10
+_ZN3HSN9FgmHandleC1Ev kind:function(thumb,size=0x2c) addr:0x020b7b30
+_ZN3HSN9FgmHandleC2Ev kind:function(thumb,size=0x2c) addr:0x020b7b5c
 _Z22SetCurrentSoundArchiveP9NNSSndArcz kind:function(thumb,size=0x14) addr:0x020b7b88
 _Z17SetSoundHandlePanP11Unk020f500cPP15NNSSndSeqPlayeriz kind:function(thumb,size=0x30) addr:0x020b7b9c
 _Z19SetSoundHandlePitchP11Unk020f500cPP15NNSSndSeqPlayeriz kind:function(thumb,size=0x24) addr:0x020b7bcc
@@ -6984,10 +6984,10 @@ _ZZN7MapData20LocateGraphicsBlocksEPKhS1_S1_Es_2 kind:data(any) addr:0x020e7140 
 _ZZN7MapData20LocateGraphicsBlocksEPKhS1_S1_Es_1 kind:data(any) addr:0x020e7148 weak
 _ZZN7MapData20LocateGraphicsBlocksEPKhS1_S1_Es_0 kind:data(any) addr:0x020e7150 weak
 _ZZN7MapData20LocateGraphicsBlocksEPKhS1_S1_Es kind:data(any) addr:0x020e7158 weak
-_ZTI18UnkStruct_020b7ac8 kind:data(any) addr:0x020e7160
-data_020e7168 kind:data(any) addr:0x020e7168
-data_020e7174 kind:data(any) addr:0x020e7174
-_ZTS18UnkStruct_020b7ac8 kind:data(any) addr:0x020e7184
+_ZTIN3HSN9FgmHandleE kind:data(any) addr:0x020e7160 weak
+_ZTI12MapFgmHandle kind:data(any) addr:0x020e7168 weak
+_ZTS12MapFgmHandle kind:data(any) addr:0x020e7174 weak
+_ZTSN3HSN9FgmHandleE kind:data(any) addr:0x020e7184 weak
 _ZTV12MapFgmHandle kind:data(any) addr:0x020e7198
 data_020e71a0 kind:data(any) addr:0x020e71a0
 data_020e71cc kind:data(any) addr:0x020e71cc
@@ -8498,7 +8498,7 @@ _ZTVN3HSN9CameraStdE kind:data(any) addr:0x020f114c
 data_020f1154 kind:data(any) addr:0x020f1154
 _ZTVN3HSN6CameraE kind:data(any) addr:0x020f115c
 data_020f1164 kind:data(any) addr:0x020f1164
-_ZTV18UnkStruct_020b7ac8 kind:data(any) addr:0x020f116c
+_ZTVN3HSN9FgmHandleE kind:data(any) addr:0x020f116c
 data_020f1174 kind:data(any) addr:0x020f1174
 sTrailingZeroTables kind:data(any) addr:0x020f11a0 local
 gDispOn kind:data(any) addr:0x020f11bc

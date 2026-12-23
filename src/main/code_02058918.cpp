@@ -789,8 +789,8 @@ s32 func_020589b0(MapFgmHandle *a) {
 
 s32 func_02058980(MapFgmHandle *a, s32 b) {
     func_020588e0(a);
-    if (a->UnkStruct_020b7ac8::func_v2(b) != 0) {
-        a->UnkStruct_020b7ac8::func_v8(func_020589b0(a));
+    if (a->HSN::FgmHandle::func_v2(b) != 0) {
+        a->HSN::FgmHandle::func_v8(func_020589b0(a));
         return 1;
     }
     return 0;
@@ -798,15 +798,15 @@ s32 func_02058980(MapFgmHandle *a, s32 b) {
 
 s32 func_02058950(MapFgmHandle *a, s32 b) {
     func_020588e0(a);
-    if (a->UnkStruct_020b7ac8::func_v3(b) != 0) {
-        a->UnkStruct_020b7ac8::func_v8(func_020589b0(a));
+    if (a->HSN::FgmHandle::func_v3(b) != 0) {
+        a->HSN::FgmHandle::func_v8(func_020589b0(a));
         return 1;
     }
     return 0;
 }
 
 void func_0205893c(MapFgmHandle *a) {
-    a->UnkStruct_020b7ac8::func_v8(func_020589b0(a));
+    a->HSN::FgmHandle::func_v8(func_020589b0(a));
 }
 
 void func_02058918(MapFgmHandle *a, s32 b) {

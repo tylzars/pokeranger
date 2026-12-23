@@ -6,10 +6,10 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-UnkStruct_020b7ac8::UnkStruct_020b7ac8() : mUnk_04(0), mUnk_08(-1) {
+HSN::FgmHandle::FgmHandle() : mUnk_04(0), mUnk_08(-1) {
     InitSoundHandle((s32) data_020f500c, &mUnk_0c);
 }
 
-UnkStruct_020b7ac8::~UnkStruct_020b7ac8() {
+HSN::FgmHandle::~FgmHandle() {
     ReleaseSoundHandle((s32) data_020f500c, &mUnk_0c);
 }

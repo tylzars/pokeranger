@@ -76,13 +76,13 @@ void func_02096890(UnkStruct_02096674 *a) {
         case 1:
             func_02096df4(data_020f4744, a->mUnk_0000);
             func_0209782c(a->mUnk_0000, a->mUnk_2421, a->mUnk_2422);
-            ((UnkStruct_020b7ac8 *) &a->mUnk_2430)->func_v2(31);
+            ((HSN::FgmHandle *) &a->mUnk_2430)->func_v2(31);
             a->mUnk_2408 = 2;
             break;
         case 3:
             if (r1 != 0) {
                 func_02096d18(data_020f4744);
-                ((UnkStruct_020b7ac8 *) &a->mUnk_2430)->func_v2(34);
+                ((HSN::FgmHandle *) &a->mUnk_2430)->func_v2(34);
                 StopWazaSound(gWazaSound, 0);
                 a->mUnk_2424 = 0;
                 a->mUnk_2428 = 0;
@@ -106,7 +106,7 @@ void func_02096890(UnkStruct_02096674 *a) {
             break;
         case 8:
             func_02096dbc(data_020f4744, a->mUnk_0000);
-            ((UnkStruct_020b7ac8 *) &a->mUnk_2430)->func_v2(32);
+            ((HSN::FgmHandle *) &a->mUnk_2430)->func_v2(32);
             a->mUnk_2408 = 0;
             break;
         case 2:

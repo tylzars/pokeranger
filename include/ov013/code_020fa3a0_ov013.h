@@ -232,7 +232,7 @@ public:
     s32 func_ov013_02104b70(u16 *a, s32 b, s32 c);
     void func_ov013_02104df8();
 
-    /* 00 */ UnkStruct_020b7ac8 mUnk_00;
+    /* 00 */ HSN::FgmHandle mUnk_00;
     /* 10 */ CommuSetString::CommuCursor *mUnk_10;
     /* 14 */ CommuSetString::CommuCursorSub *mUnk_14;
     /* 18 */ CommuSetString::CommuCursorSub *mUnk_18;
@@ -291,7 +291,7 @@ public:
     /* 2b0 */ Unk0210570cB *mUnk_2b0;
     /* 2b4 */ Unk0206a318B *mUnk_2b4;
     /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ UnkStruct_020b7ac8 mUnk_2bc;
+    /* 2bc */ HSN::FgmHandle mUnk_2bc;
     /* 2cc */ s32 mUnk_2cc;
     /* 2d0 */ s32 mUnk_2d0;
     /* 2d4 */ s32 mUnk_2d4;
@@ -484,8 +484,8 @@ public:
 
     /* 0034 */ DataFileCache mUnk_0034;
     /* 003c */ BgMgr mUnk_003c;
-    /* 008c */ UnkStruct_020b7ac8 mUnk_008c;
-    /* 009c */ UnkStruct_020b7ac8 mUnk_009c;
+    /* 008c */ HSN::FgmHandle mUnk_008c;
+    /* 009c */ HSN::FgmHandle mUnk_009c;
     /* 00ac */ ZSortCamera mUnk_00ac;
     /* 010c */ ZSortCamera mUnk_010c;
     /* 016c */ Unk020f46b4C mUnk_016c;

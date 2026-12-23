@@ -788,7 +788,7 @@ void MessageWindow::func_02099404() {
                 if (t != 0) {
                     mUnk_88 = 0;
                     if (mUnk_f6 != 0) {
-                        UnkStruct_020b7ac8 *h = &mUnk_f8;
+                        HSN::FgmHandle *h = &mUnk_f8;
                         h->func_v2(mUnk_f6);
                     }
                     c = mUnk_4c;
@@ -823,7 +823,7 @@ void MessageWindow::func_02099404() {
                     mUnk_e8 = 0;
                     mUnk_ec = 0;
                     if (mUnk_f4 != 0) {
-                        UnkStruct_020b7ac8 *h = &mUnk_f8;
+                        HSN::FgmHandle *h = &mUnk_f8;
                         h->func_v2(mUnk_f4);
                     }
                     mUnk_5b = 0;

@@ -457,8 +457,8 @@ void func_020afc34(Item *a, UnkStruct_02007bc4 *b) {
     if (a->mUnk_494->mUnk_22 == 1) {
         e = a->mUnk_494->mUnk_24;
         GetPlayerCharacter(&gGameData->mParties[i])->vfunc_130();
-        UnkStruct_020b7ac8 o;
-        o.UnkStruct_020b7ac8::func_v2(0x38);
+        HSN::FgmHandle o;
+        o.HSN::FgmHandle::func_v2(0x38);
         n = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]];
         SetHp(n, n->mHp + e);
         func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[i]].mHp);

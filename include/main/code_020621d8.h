@@ -107,7 +107,7 @@ struct Unk02063384 {
     /* 12c */ s32 mUnk_12c;
     /* 130 */ u16 mUnk_130;
     /* 132 */ u8 pad_132[2];
-    /* 134 */ UnkStruct_020b7ac8 mUnk_134;
+    /* 134 */ HSN::FgmHandle mUnk_134;
     /* 144 */ s32 mUnk_144;
     /* 148 */ u8 mUnk_148;
     /* 149 */ u8 mUnk_149;

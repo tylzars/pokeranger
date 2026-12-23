@@ -92,8 +92,8 @@ void func_02020478(CaptureLine *a) {
                 a->mUnk_0178[3].func_v2(0x60);
             }
         } else {
-            UnkStruct_020b7ac8 t;
-            t.UnkStruct_020b7ac8::func_v2(0x3e);
+            HSN::FgmHandle t;
+            t.HSN::FgmHandle::func_v2(0x3e);
         }
     } else {
         a->mUnk_0178[1].func_v2(0x58);

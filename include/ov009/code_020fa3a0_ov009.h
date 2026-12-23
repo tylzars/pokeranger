@@ -142,7 +142,7 @@ public:
 
     /* 00 */ u8 mUnk_00;
     /* 04 */ UnkStruct_0208eebc mUnk_04;
-    /* 74 */ UnkStruct_020b7ac8 mUnk_74;
+    /* 74 */ HSN::FgmHandle mUnk_74;
 };
 
 class SaveDialog : public State {

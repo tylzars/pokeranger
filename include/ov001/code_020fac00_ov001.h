@@ -130,7 +130,7 @@ public:
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
-    /* 20 */ UnkStruct_020b7ac8 mUnk_20;
+    /* 20 */ HSN::FgmHandle mUnk_20;
 };
 
 void func_ov001_020fce5c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 *h);

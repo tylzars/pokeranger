@@ -73,7 +73,7 @@ public:
 
     /* 0034 */ DataFileCache mUnk_0034;
     /* 003c */ ZSortCamera mUnk_003c;
-    /* 009c */ UnkStruct_020b7ac8 mUnk_009c;
+    /* 009c */ HSN::FgmHandle mUnk_009c;
     /* 00ac */ SaveData mUnk_00ac;
     /* 3180 */ BgMgr mUnk_3180;
     /* 31d0 */ Unk020f4fd0 mUnk_31d0;

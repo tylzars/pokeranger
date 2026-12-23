@@ -83,10 +83,10 @@ void func_020a5c0c(WazaSound *a, s32 b) {
 }
 
 void func_020a5b90(u32 a) {
-    UnkStruct_020b7ac8 s;
+    HSN::FgmHandle s;
     switch (a & 0xf000) {
         case 0:
-            s.UnkStruct_020b7ac8::func_v2(a & 0xffff0fff);
+            s.HSN::FgmHandle::func_v2(a & 0xffff0fff);
             break;
         case 0x1000:
             data_020f18c8->vfunc_84(a & 0xffff0fff, 0);

@@ -190,7 +190,7 @@ public:
     /* 2429 */ u8 mUnk_2429;
     /* 242a */ u8 pad_242a[0x2];
     /* 242c */ s32 mUnk_242c;
-    /* 2430 */ UnkStruct_020b7ac8 mUnk_2430;
+    /* 2430 */ HSN::FgmHandle mUnk_2430;
     /* 2440 */ ObjOpenWin mUnk_2440;
 };
 

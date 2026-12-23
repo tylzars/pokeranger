@@ -114,7 +114,7 @@ struct Unk020af558A {
 
     /* 00 */ Unk020af558B mUnk_00[20];
     /* a0 */ Unk020af558C mUnk_a0;
-    /* a8 */ UnkStruct_020b7ac8 mUnk_a8;
+    /* a8 */ HSN::FgmHandle mUnk_a8;
     /* b8 */ u32 mUnk_b8;
     /* bc */ s16 mUnk_bc;
     /* be */ u16 mUnk_be;

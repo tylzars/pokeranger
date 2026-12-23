@@ -59,7 +59,7 @@ public:
 
     /* 2b0 */ void *mUnk_2b0;
     /* 2b4 */ SubEffect *mUnk_2b4;
-    /* 2b8 */ UnkStruct_020b7ac8 mUnk_2b8;
+    /* 2b8 */ HSN::FgmHandle mUnk_2b8;
     /* 2c8 */ s32 mUnk_2c8;
     /* 2cc */ s8 mUnk_2cc;
     /* 2cd */ u8 mUnk_2cd;
@@ -97,7 +97,7 @@ public:
     ~NameselectSetString();
     void func_ov005_020fcea0(s32 a);
 
-    /* 00 */ UnkStruct_020b7ac8 mUnk_00;
+    /* 00 */ HSN::FgmHandle mUnk_00;
     /* 10 */ NameselectCursor *mUnk_10;
     /* 14 */ NameselectCursor *mUnk_14;
     /* 18 */ NameselectCursor *mUnk_18;
@@ -284,7 +284,7 @@ public:
 
     /* 1640 */ void *mUnk_1640;
     /* 1644 */ Obj *mUnk_1644;
-    /* 1648 */ UnkStruct_020b7ac8 mUnk_1648;
+    /* 1648 */ HSN::FgmHandle mUnk_1648;
     /* 1658 */ s32 mUnk_1658;
     /* 165c */ s32 mUnk_165c;
     /* 1660 */ u8 mUnk_1660;

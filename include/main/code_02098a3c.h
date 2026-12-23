@@ -196,7 +196,7 @@ public:
     /* f0 */ u8 mUnk_f0[0x4];
     /* f4 */ u16 mUnk_f4;
     /* f6 */ u16 mUnk_f6;
-    /* f8 */ UnkStruct_020b7ac8 mUnk_f8;
+    /* f8 */ HSN::FgmHandle mUnk_f8;
 };
 
 extern const Unk0209a610B data_020df1a8;

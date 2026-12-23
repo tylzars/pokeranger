@@ -70,7 +70,7 @@ public:
 
     /* 0034 */ DataFileCache mUnk_34;
     /* 003c */ BgMgr mBgMgr;
-    /* 008c */ UnkStruct_020b7ac8 mSoundPlayer;
+    /* 008c */ HSN::FgmHandle mSoundPlayer;
     /* 009c */ u32 mTextPixels;
     /* 00a0 */ u8 pad_00a0[0x207c];
     /* 211c */ u32 mBackLabelPixels;

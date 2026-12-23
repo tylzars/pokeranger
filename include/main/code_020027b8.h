@@ -5,7 +5,7 @@
 
 struct Unk02058848A;
 
-class MapFgmHandle : public UnkStruct_020b7ac8 {
+class MapFgmHandle : public HSN::FgmHandle {
 public:
     MapFgmHandle();
     virtual ~MapFgmHandle();
