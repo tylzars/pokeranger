@@ -1,8 +1,47 @@
 #include "main/code_020020d4.h"
+#include "main/code_02002274.h"
 #include "main/code_020021e8.h"
+#include "main/code_020d93b4.h"
+#include "itcm/code_01ff8000.h"
 #include "main/code_02007048.h"
 
+AnimPlayer::AnimPlayer() {
+    mCellIndex = 0;
+    mAnimIndex = 0;
+    mLoopRemaining = 0;
+    mLoopStartPos = 0;
+    mStepsPerCall = 1;
+    mFlags = 0;
+    Rewind();
+}
+
 #pragma thumb off
+
+BOOL SetAnim(AnimPlayer *anim, ObjDescEntry *table, s32 animIndex) {
+    u32 velocity[2];
+    u32 accel[2];
+    s32 count;
+    s16 timer;
+    if (anim->mAnimIndex == animIndex) {
+        return FALSE;
+    }
+    count = table->mAnimList->mCount;
+    if (count != 0) {
+        if (count < animIndex) {
+            animIndex = 0;
+        }
+    }
+    anim->mAnimIndex = animIndex;
+    if (anim->mCommandPos >= 0) {
+        __clear(velocity, 8);
+        __clear(accel, 8);
+        timer = anim->mFrameTimer;
+        ExecAnimCommands(anim, table, velocity, accel);
+        anim->mFrameTimer = timer;
+        return TRUE;
+    }
+    return FALSE;
+}
 
 void AnimPlayer::Rewind() {
     mFrameTimer = 0;
@@ -63,3 +102,5 @@ BOOL AnimPlayer::IsAnimEnding(ObjDescEntry *data) {
     }
     return FALSE;
 }
+
+#pragma thumb on

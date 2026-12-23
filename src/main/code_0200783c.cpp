@@ -1,7 +1,42 @@
 #include "main/code_0200783c.h"
+#include "main/code_020079b0.h"
+#include "main/code_02005214.h"
+#include "main/code_02007960.h"
+#include "main/code_02007048.h"
+#include "main/code_020021e8.h"
 #include "main/code_01ff8000.h"
 #include "main/code_020346f0.h"
 
+void ResetBillboardAnimator(BillboardAnimator *anim) {
+    anim->mBillboard = 0;
+    anim->mIsDirectionSet = FALSE;
+    anim->mAnimId = -1;
+    anim->mPrevAnimId = -1;
+    anim->mFrameIndex = 0;
+    anim->mPrevFrameIndex = 0;
+    anim->mPlayRate = 0x1000;
+    anim->mFrameFraction = 0;
+    anim->mAngle = 0;
+    anim->mDirectionMode = FACING_MODE_NONE;
+    anim->mUnk_24 = 0;
+}
+
+void UpdateBillboardDirection(BillboardAnimator *anim) {
+    u8 current;
+    s32 wanted;
+    Billboard *billboard = anim->mBillboard;
+    if (billboard != NULL) {
+        if (anim->mIsDirectionSet != 0 && anim->mPrevAnimId == anim->mAnimId) {
+            return;
+        }
+        current = billboard->mAnim.mAnimIndex;
+        wanted = GetDirectionAnimIndex(current, anim->mAngle, anim->mDirectionMode);
+        if (current != wanted) {
+            SetAnim(&anim->mBillboard->mAnim, anim->mBillboard->mData, wanted);
+            anim->mIsDirectionSet = TRUE;
+        }
+    }
+}
 
 // Steps the billboard's animation by the play rate, carrying fractions of a frame between calls.
 void AdvanceBillboardAnimator(BillboardAnimator *anim) {
