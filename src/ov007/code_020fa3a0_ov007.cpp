@@ -136,24 +136,24 @@ void DistselectPlayer::DrawEffect() {
 }
 
 void DistselectPlayer::UpdateMove() {
-    Vec3 v;
+    Vec3 position;
     if (mMoveTimer != 0) {
         Vec3 *current = GetPosition();
-        v.x = current->x;
-        v.y = current->y;
-        v.z = current->z;
-        if (mTargetPos.x > v.x) {
-            v.x += (mTargetPos.x - v.x) / mMoveTimer;
-        } else if (mTargetPos.x < v.x) {
-            v.x -= (v.x - mTargetPos.x) / mMoveTimer;
+        position.x = current->x;
+        position.y = current->y;
+        position.z = current->z;
+        if (mTargetPos.x > position.x) {
+            position.x += (mTargetPos.x - position.x) / mMoveTimer;
+        } else if (mTargetPos.x < position.x) {
+            position.x -= (position.x - mTargetPos.x) / mMoveTimer;
         }
-        if (mTargetPos.y > v.y) {
-            v.y += (mTargetPos.y - v.y) / mMoveTimer;
-        } else if (mTargetPos.y < v.y) {
-            v.y -= (v.y - mTargetPos.y) / mMoveTimer;
+        if (mTargetPos.y > position.y) {
+            position.y += (mTargetPos.y - position.y) / mMoveTimer;
+        } else if (mTargetPos.y < position.y) {
+            position.y -= (position.y - mTargetPos.y) / mMoveTimer;
         }
         mMoveTimer--;
-        SetBillboardPosition(*this, v);
+        SetBillboardPosition(*this, position);
     }
 }
 
@@ -163,10 +163,10 @@ void DistselectPlayer::StartMove(s32 moveKind) {
     mMoveTimer = 30;
     positions = gDistselectIconPositions[mIsHeroine];
     Vec3 position = *GetPosition();
-    Vec3 w;
-    Vec3 x;
-    Vec3 y;
-    Vec3 z;
+    Vec3 backTarget;
+    Vec3 fadeInTarget;
+    Vec3 fadeOutTarget;
+    Vec3 centerTarget;
     switch (moveKind) {
         // Nothing passes 0; it moves as DISTSELECT_MOVE_FADE_IN does
         case 0:
@@ -175,20 +175,20 @@ void DistselectPlayer::StartMove(s32 moveKind) {
             mFadeFrameCount = frames;
             mFadeIn = TRUE;
         case DISTSELECT_MOVE_BACK:
-            w = positions[0];
-            CopyVec(&mTargetPos, &w);
+            backTarget = positions[0];
+            CopyVec(&mTargetPos, &backTarget);
             break;
         case DISTSELECT_MOVE_FADE_IN:
-            x = positions[0];
-            CopyVec(&mTargetPos, &x);
+            fadeInTarget = positions[0];
+            CopyVec(&mTargetPos, &fadeInTarget);
             frames = mMoveTimer;
             mFadeTimer = frames;
             mFadeFrameCount = frames;
             mFadeIn = TRUE;
             break;
         case DISTSELECT_MOVE_FADE_OUT:
-            y = positions[0];
-            CopyVec(&mTargetPos, &y);
+            fadeOutTarget = positions[0];
+            CopyVec(&mTargetPos, &fadeOutTarget);
             position.z = 0x800;
             SetBillboardPosition(*this, position);
             frames = mMoveTimer;
@@ -197,8 +197,8 @@ void DistselectPlayer::StartMove(s32 moveKind) {
             mFadeIn = FALSE;
             break;
         case DISTSELECT_MOVE_TO_CENTER:
-            z = positions[1];
-            CopyVec(&mTargetPos, &z);
+            centerTarget = positions[1];
+            CopyVec(&mTargetPos, &centerTarget);
             position.z = 0x400;
             SetBillboardPosition(*this, position);
             break;
@@ -207,14 +207,14 @@ void DistselectPlayer::StartMove(s32 moveKind) {
 
 void DistselectPlayer::UpdateShrink() {
     if (mShrinking != 0) {
-        Vec3 v = mScale;
+        Vec3 scale = mScale;
         if (mShrinkTimer != 0) {
-            v.x -= mShrinkPerFrame;
-            v.y -= mShrinkPerFrame;
-            v.z -= mShrinkPerFrame;
-            mScale.x = v.x;
-            mScale.y = v.y;
-            mScale.z = v.z;
+            scale.x -= mShrinkPerFrame;
+            scale.y -= mShrinkPerFrame;
+            scale.z -= mShrinkPerFrame;
+            mScale.x = scale.x;
+            mScale.y = scale.y;
+            mScale.z = scale.z;
             mShrinkTimer--;
             if (mShrinkTimer == 0) {
                 mShrinking = FALSE;

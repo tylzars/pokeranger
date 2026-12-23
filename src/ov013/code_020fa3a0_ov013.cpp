@@ -314,9 +314,9 @@ static inline u32 GetCommuCharBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-CommuCharCtrl::CommuChar::CommuChar(s32 a) {
-    DataFile u;
-    CompressibleFile f;
+CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
+    DataFile data;
+    CompressibleFile file;
     s32 i;
     mUnk_2b0 = 0;
     mUnk_2d8 = 0;
@@ -325,24 +325,24 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     mUnk_2e4 = 0;
     mUnk_2e8 = 0;
     mUnk_2e9 = 0;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (a == 0) {
-        OpenCompressibleFile(&f, "mainmenu/DLplusle.dat");
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (charIndex == 0) {
+        OpenCompressibleFile(&file, "mainmenu/DLplusle.dat");
     } else {
-        OpenCompressibleFile(&f, "mainmenu/DLminun.dat");
+        OpenCompressibleFile(&file, "mainmenu/DLminun.dat");
     }
-    mUnk_2b0 = AllocBlock(GetCommuCharBufferSize(&f, 1));
-    ReadFileData(&f, mUnk_2b0, 0);
-    DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
+    mUnk_2b0 = AllocBlock(GetCommuCharBufferSize(&file, 1));
+    ReadFileData(&file, mUnk_2b0, 0);
+    DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
+    LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
     for (i = 0; i < 9; i++) {
-        mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, gCharDescNames[i]);
+        mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gCharDescNames[i]);
     }
     GetBillboardTexture(*this)->mFlags |= 0x20;
     SetDesc(mUnk_2e8);
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -354,33 +354,33 @@ CommuCharCtrl::CommuChar::~CommuChar() {
 
 void CommuCharCtrl::CommuChar::Update() {
     if (mUnk_2e9 != 0) {
-        Vec3 v = *GetPosition();
-        if (v.x > mUnk_2d8) {
-            v.x -= mUnk_2e0;
-            if (v.x <= mUnk_2d8) {
-                v.x = mUnk_2d8;
+        Vec3 pos = *GetPosition();
+        if (pos.x > mUnk_2d8) {
+            pos.x -= mUnk_2e0;
+            if (pos.x <= mUnk_2d8) {
+                pos.x = mUnk_2d8;
             }
-        } else if (v.x < mUnk_2d8) {
-            v.x += mUnk_2e0;
-            if (v.x >= mUnk_2d8) {
-                v.x = mUnk_2d8;
-            }
-        }
-        if (v.y > mUnk_2dc) {
-            v.y -= mUnk_2e4;
-            if (v.y <= mUnk_2dc) {
-                v.y = mUnk_2dc;
-            }
-        } else if (v.y < mUnk_2dc) {
-            v.y += mUnk_2e4;
-            if (v.y >= mUnk_2dc) {
-                v.y = mUnk_2dc;
+        } else if (pos.x < mUnk_2d8) {
+            pos.x += mUnk_2e0;
+            if (pos.x >= mUnk_2d8) {
+                pos.x = mUnk_2d8;
             }
         }
-        if (v.x == mUnk_2d8 && v.y == mUnk_2dc) {
+        if (pos.y > mUnk_2dc) {
+            pos.y -= mUnk_2e4;
+            if (pos.y <= mUnk_2dc) {
+                pos.y = mUnk_2dc;
+            }
+        } else if (pos.y < mUnk_2dc) {
+            pos.y += mUnk_2e4;
+            if (pos.y >= mUnk_2dc) {
+                pos.y = mUnk_2dc;
+            }
+        }
+        if (pos.x == mUnk_2d8 && pos.y == mUnk_2dc) {
             mUnk_2e9 = 0;
         }
-        SetBillboardPosition(*this, v);
+        SetBillboardPosition(*this, pos);
     }
     AdvanceBillboardAnim(this);
 }
@@ -399,27 +399,27 @@ void CommuCharCtrl::CommuChar::SetDesc(s8 descIndex) {
 }
 
 void CommuCharCtrl::CommuChar::StartMove(s32 endX, s32 endY, s32 speed) {
-    Vec3 v = *GetPosition();
-    if (v.x >= endX) {
+    Vec3 posOrDistance = *GetPosition();
+    if (posOrDistance.x >= endX) {
         SetMirrored(0);
     } else {
         SetMirrored(1);
     }
-    s32 distance = v.x - endX;
+    s32 distance = posOrDistance.x - endX;
     if (distance < 0) {
         distance = -distance;
     }
-    v.x = distance;
-    distance = v.y - endY;
+    posOrDistance.x = distance;
+    distance = posOrDistance.y - endY;
     if (distance < 0) {
         distance = -distance;
     }
-    v.y = distance;
+    posOrDistance.y = distance;
     mUnk_2e9 = 1;
     mUnk_2d8 = endX;
     mUnk_2dc = endY;
-    mUnk_2e0 = speed * v.x / (v.x + v.y) + 1;
-    mUnk_2e4 = speed * v.y / (v.x + v.y) + 1;
+    mUnk_2e0 = speed * posOrDistance.x / (posOrDistance.x + posOrDistance.y) + 1;
+    mUnk_2e4 = speed * posOrDistance.y / (posOrDistance.x + posOrDistance.y) + 1;
 }
 
 void CommuCharCtrl::CommuChar::SetMirrored(s32 mirrored) {
@@ -437,10 +437,11 @@ void CommuCharCtrl::CommuChar::SetMirrored(s32 mirrored) {
 BOOL CommuCharCtrl::CommuChar::IsTapped(s32 touchX, s32 touchY) {
     if (mUnk_2ea == 1) {
         if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
-            Vec3 v = *GetPosition();
-            v.x = (v.x >> 5) + 128;
-            v.y = 96 - (v.y >> 5);
-            if (touchX >= v.x - 16 && touchX <= v.x + 16 && touchY >= v.y - 48 && touchY <= v.y) {
+            Vec3 screenPos = *GetPosition();
+            screenPos.x = (screenPos.x >> 5) + 128;
+            screenPos.y = 96 - (screenPos.y >> 5);
+            if (touchX >= screenPos.x - 16 && touchX <= screenPos.x + 16 && touchY >= screenPos.y - 48 &&
+                touchY <= screenPos.y) {
                 return TRUE;
             }
         }
@@ -450,8 +451,8 @@ BOOL CommuCharCtrl::CommuChar::IsTapped(s32 touchX, s32 touchY) {
 
 UnkStruct_02106a30::UnkStruct_02106a30() {
     s32 i;
-    s32 t = OS_GetTickLo();
-    mRandom = new RandomState(t | 1);
+    s32 tick = OS_GetTickLo();
+    mRandom = new RandomState(tick | 1);
     for (i = 0; i < 2; i++) {
         mCommuChars[i] = new CommuCharCtrl::CommuChar(i);
         mStates[i] = 0;
@@ -737,13 +738,13 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
 // true when the walking paths look crossed or both end at the same x or y
 BOOL UnkStruct_02106a30::DoPathsCross(s32 fromX, s32 fromY, s32 toX, s32 toY, s32 otherFromX, s32 otherFromY,
                                       s32 otherToX, s32 otherToY) {
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 l;
-    s32 m;
-    s32 r;
-    u32 s;
+    s32 deltaY;
+    s32 deltaX;
+    s32 crossTermX;
+    s32 crossTermY;
+    s32 isOtherEndNegative;
+    s32 otherStartCross;
+    u32 startCross;
     if (toX == otherToX || toY == otherToY) {
         return TRUE;
     }
@@ -765,35 +766,35 @@ BOOL UnkStruct_02106a30::DoPathsCross(s32 fromX, s32 fromY, s32 toX, s32 toY, s3
             return FALSE;
         }
     }
-    i = fromY - toY;
-    j = fromX - toX;
-    k = j;
-    k *= otherToY - fromY;
-    l = i;
-    l *= fromX - otherToX;
-    if (k + l < 0) {
-        m = 1;
+    deltaY = fromY - toY;
+    deltaX = fromX - toX;
+    crossTermX = deltaX;
+    crossTermX *= otherToY - fromY;
+    crossTermY = deltaY;
+    crossTermY *= fromX - otherToX;
+    if (crossTermX + crossTermY < 0) {
+        isOtherEndNegative = 1;
     } else {
-        m = 0;
+        isOtherEndNegative = 0;
     }
-    j *= otherFromY - fromY;
-    i *= fromX - otherFromX;
-    r = j + i;
-    if (r * m != 0) {
+    deltaX *= otherFromY - fromY;
+    deltaY *= fromX - otherFromX;
+    otherStartCross = deltaX + deltaY;
+    if (otherStartCross * isOtherEndNegative != 0) {
         return TRUE;
     }
     {
-        s32 n = otherFromY - otherToY;
-        s32 o = otherFromX - otherToX;
-        s32 p = o * (toY - otherFromY) + n * (otherFromX - toX);
-        s32 q;
-        if (p < 0) {
-            q = 1;
+        s32 otherDeltaY = otherFromY - otherToY;
+        s32 otherDeltaX = otherFromX - otherToX;
+        s32 endCross = otherDeltaX * (toY - otherFromY) + otherDeltaY * (otherFromX - toX);
+        s32 isEndNegative;
+        if (endCross < 0) {
+            isEndNegative = 1;
         } else {
-            q = 0;
+            isEndNegative = 0;
         }
-        s = o * (fromY - otherFromY) + n * (otherFromX - fromX);
-        if (s * q != 0) {
+        startCross = otherDeltaX * (fromY - otherFromY) + otherDeltaY * (otherFromX - fromX);
+        if (startCross * isEndNegative != 0) {
             return TRUE;
         }
         return FALSE;
@@ -804,40 +805,40 @@ static inline u32 GetCommuMachineBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
-    DataFile u;
-    CompressibleFile f;
+CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
+    DataFile data;
+    CompressibleFile file;
     s32 i;
     mUnk_2b0 = 0;
     mUnk_2bc = 0;
     mUnk_2c0 = 0;
     mUnk_2c4 = 0;
     mUnk_2c5 = 0;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (a == 0) {
-        OpenCompressibleFile(&f, "mainmenu/DLmachine.dat");
-        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&f, 1));
-        ReadFileData(&f, mUnk_2b0, 0);
-        DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (machineKind == 0) {
+        OpenCompressibleFile(&file, "mainmenu/DLmachine.dat");
+        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&file, 1));
+        ReadFileData(&file, mUnk_2b0, 0);
+        DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
+        LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
         for (i = 0; i < 2; i++) {
-            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, gMachineDescNames[i]);
+            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gMachineDescNames[i]);
         }
     } else {
-        OpenCompressibleFile(&f, "mainmenu/DLmachine_hyouji.dat");
-        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&f, 1));
-        ReadFileData(&f, mUnk_2b0, 0);
-        DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
-        LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
+        OpenCompressibleFile(&file, "mainmenu/DLmachine_hyouji.dat");
+        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&file, 1));
+        ReadFileData(&file, mUnk_2b0, 0);
+        DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
+        LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
         for (i = 0; i < 2; i++) {
-            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&u, gHyoujiDescNames[i]);
+            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gHyoujiDescNames[i]);
         }
     }
     GetBillboardTexture(*this)->mFlags |= 0x20;
     SetDesc(mUnk_2c4);
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -895,16 +896,16 @@ void CommuMachineCtrl::CommuMachine::StartMove(s32 endY) {
 }
 
 UnkStruct_02105e88::UnkStruct_02105e88() : mHyouji(1), mMachine(0) {
-    Vec3 v;
-    v.z = 0;
-    v.y = 0;
-    v.x = 0;
-    v.x = 0;
-    v.y = 0xc00;
-    v.z = 0x400;
-    SetBillboardPosition(mHyouji, v);
+    Vec3 pos;
+    pos.z = 0;
+    pos.y = 0;
+    pos.x = 0;
+    pos.x = 0;
+    pos.y = 0xc00;
+    pos.z = 0x400;
+    SetBillboardPosition(mHyouji, pos);
     mHyouji.mAnim.mFlags |= ANIM_FLAG_PAUSED;
-    SetBillboardPosition(mMachine, v);
+    SetBillboardPosition(mMachine, pos);
     mMachine.mAnim.mFlags |= ANIM_FLAG_PAUSED;
 }
 
@@ -923,15 +924,15 @@ void UnkStruct_02105e88::Lower(s32 atOnce) {
         mHyouji.StartMove(0xfffffc00);
         mMachine.StartMove(0xfffffc00);
     } else {
-        Vec3 v;
-        v.z = 0;
-        v.y = 0;
-        v.x = 0;
-        v.x = 0;
-        v.y = 0xfffffc00;
-        v.z = 0x400;
-        SetBillboardPosition(mHyouji, v);
-        SetBillboardPosition(mMachine, v);
+        Vec3 pos;
+        pos.z = 0;
+        pos.y = 0;
+        pos.x = 0;
+        pos.x = 0;
+        pos.y = 0xfffffc00;
+        pos.z = 0x400;
+        SetBillboardPosition(mHyouji, pos);
+        SetBillboardPosition(mMachine, pos);
     }
 }
 
@@ -953,7 +954,7 @@ void CommuMachineCtrl::CommuMachine::SetDescAndLevel(s32 descIndex, s32 level) {
     SetAnim(&mAnim, mData, level);
 }
 
-CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
+CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
     mUnk_2cc = 0;
     mUnk_2d0 = 0;
     mUnk_2d4 = 0x1000;
@@ -969,7 +970,7 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
     mUnk_2fc = 0;
     mUnk_300 = 0;
     mUnk_302 = 0;
-    mUnk_304 = a;
+    mUnk_304 = eggIndex;
     mUnk_305 = 0;
     GetBillboardTexture(*this)->mFlags |= 0x20;
 }
@@ -1151,23 +1152,23 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
 }
 
 UnkStruct_02105784::UnkStruct_02105784() {
-    DataFile u;
-    CompressibleFile f;
+    DataFile data;
+    CompressibleFile file;
     u8 i;
     s32 j;
     mFile = 0;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/tamago.dat");
-    mFile = AllocBlock(GetCommuEggBufferSize(&f, 1));
-    ReadFileData(&f, mFile, 0);
-    DC_FlushRange(mFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mFile, GetFileDataSize(&f));
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/tamago.dat");
+    mFile = AllocBlock(GetCommuEggBufferSize(&file, 1));
+    ReadFileData(&file, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mFile, GetFileDataSize(&file));
     for (j = 0; j < 2; j++) {
-        mDescs[j] = (ObjDescEntry *) FindDataFileEntry(&u, gEggDescNames[j]);
+        mDescs[j] = (ObjDescEntry *) FindDataFileEntry(&data, gEggDescNames[j]);
     }
-    if (IsCommuEggFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsCommuEggFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
     for (i = 0; i < 2; i++) {
         mEggs[i] = new CommuEggCtrl::CommuEgg(i);
@@ -1227,20 +1228,20 @@ void UnkStruct_02105784::Draw() {
 }
 
 void UnkStruct_02105784::ResetPosition(s32 index) {
-    Vec3 v;
-    v.z = 0;
-    v.y = 0;
-    v.x = 0;
+    Vec3 pos;
+    pos.z = 0;
+    pos.y = 0;
+    pos.x = 0;
     if (index == 0) {
-        v.x = -128;
-        v.y = 0x1200;
-        v.z = 0x200;
+        pos.x = -128;
+        pos.y = 0x1200;
+        pos.z = 0x200;
     } else {
-        v.x = -128;
-        v.y = 0x1200;
-        v.z = 0x400;
+        pos.x = -128;
+        pos.y = 0x1200;
+        pos.z = 0x400;
     }
-    SetBillboardPosition(*mEggs[index], v);
+    SetBillboardPosition(*mEggs[index], pos);
 }
 
 void UnkStruct_02105784::SetAllStates(s32 state) {
@@ -1316,7 +1317,7 @@ void CommuScrollBarCtrl::CommuArrowObj::ShowBriefly() {
     SetTouchObjParked(this, FALSE);
 }
 
-CommuScrollBarCtrl::CommuScrollBarCtrl(s32 a) : ScrollBarBase(a) {
+CommuScrollBarCtrl::CommuScrollBarCtrl(s32 pageRows) : ScrollBarBase(pageRows) {
     s32 i;
     mFile = 0;
     for (i = 0; i < 4; i++) {
@@ -1484,40 +1485,40 @@ s32 CommuScrollBarCtrl::func_v5(u32 a, u32 b) {
     return -1;
 }
 
-UnkStruct_021048b0::UnkStruct_021048b0(u8 a) {
-    DataFile u;
-    CompressibleFile f;
-    u8 *q;
+UnkStruct_021048b0::UnkStruct_021048b0(u8 maxLength) {
+    DataFile data;
+    CompressibleFile file;
+    u8 *desc;
     mKeyCursor = 0;
     mPosCursor = 0;
     mPosObj = 0;
     mTextObj = 0;
     mCursorFile = 0;
     mPasswordCursorFile = 0;
-    mMaxLength = a;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/charmake_cursor.dat");
-    mCursorFile = AllocBlock(GetCommuInputBufferSize(&f, 1));
-    ReadFileData(&f, mCursorFile, 0);
-    DC_FlushRange(mCursorFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mCursorFile, GetFileDataSize(&f));
-    q = FindDataFileEntry(&u, gCommuStandObjDescName);
-    mKeyCursor = new CommuSetString::CommuCursor((ObjDescEntry *) q);
-    OpenCompressibleFile(&f, "mainmenu/password_cursor.dat");
-    mPasswordCursorFile = AllocBlock(GetCommuInputBufferSize(&f, 1));
-    ReadFileData(&f, mPasswordCursorFile, 0);
-    DC_FlushRange(mPasswordCursorFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mPasswordCursorFile, GetFileDataSize(&f));
-    q = FindDataFileEntry(&u, gCommuStandObjDescName);
-    mPosCursor = new CommuSetString::CommuCursorSub(q);
-    mPosObj = new CommuSetString::CommuCursorSub(q);
+    mMaxLength = maxLength;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/charmake_cursor.dat");
+    mCursorFile = AllocBlock(GetCommuInputBufferSize(&file, 1));
+    ReadFileData(&file, mCursorFile, 0);
+    DC_FlushRange(mCursorFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mCursorFile, GetFileDataSize(&file));
+    desc = FindDataFileEntry(&data, gCommuStandObjDescName);
+    mKeyCursor = new CommuSetString::CommuCursor((ObjDescEntry *) desc);
+    OpenCompressibleFile(&file, "mainmenu/password_cursor.dat");
+    mPasswordCursorFile = AllocBlock(GetCommuInputBufferSize(&file, 1));
+    ReadFileData(&file, mPasswordCursorFile, 0);
+    DC_FlushRange(mPasswordCursorFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mPasswordCursorFile, GetFileDataSize(&file));
+    desc = FindDataFileEntry(&data, gCommuStandObjDescName);
+    mPosCursor = new CommuSetString::CommuCursorSub(desc);
+    mPosObj = new CommuSetString::CommuCursorSub(desc);
     SetObjPriority(mPosObj, 1);
-    mTextObj = new CommuSetString::CommuCursorSub(q);
+    mTextObj = new CommuSetString::CommuCursorSub(desc);
     Reset();
     mEnabled = 0;
-    if (IsCommuScrollBarFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsCommuScrollBarFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -1646,13 +1647,13 @@ void UnkStruct_021048b0::Draw() {
     mKeyCursor->DrawWithAlpha();
 }
 
-CommuSetString::CommuCursor::CommuCursor(ObjDescEntry *a) {
+CommuSetString::CommuCursor::CommuCursor(ObjDescEntry *desc) {
     mUnk_2b0 = 0;
     mUnk_2b2 = 0;
     mUnk_2b4 = 0;
     mUnk_2b6 = 0;
     mUnk_2b8 = 15;
-    SetBillboardDataAndRestart(*this, a);
+    SetBillboardDataAndRestart(*this, desc);
     SetAnim(&mAnim, mData, 0);
     mDrawFlags |= 1;
 }
@@ -1686,7 +1687,7 @@ void CommuSetString::CommuCursor::DrawWithAlpha() {
 }
 
 void CommuSetString::CommuCursor::Place(u8 animId, s32 x, s32 y, s32 z, s8 frames) {
-    Vec3 v;
+    Vec3 pos;
     mUnk_2b0 = x;
     mUnk_2b2 = y;
     mUnk_2b4 = z;
@@ -1698,12 +1699,12 @@ void CommuSetString::CommuCursor::Place(u8 animId, s32 x, s32 y, s32 z, s8 frame
     } else {
         mDrawFlags &= ~1;
     }
-    SetVec(&v, (mUnk_2b0 - 128) << 5, (mUnk_2b2 - 96) << 5, mUnk_2b4);
-    SetBillboardPosition(*this, v);
+    SetVec(&pos, (mUnk_2b0 - 128) << 5, (mUnk_2b2 - 96) << 5, mUnk_2b4);
+    SetBillboardPosition(*this, pos);
 }
 
-CommuSetString::CommuCursorSub::CommuCursorSub(u8 *a) : Obj(32) {
-    SetObjDesc(this, a, 0, 1);
+CommuSetString::CommuCursorSub::CommuCursorSub(u8 *desc) : Obj(32) {
+    SetObjDesc(this, desc, 0, 1);
     SetObjAnim(this, 0);
     SetObjParked(this, 1);
 }
@@ -1721,7 +1722,7 @@ void ModeCommuVBlank() {
 }
 
 ModeCommuInit::ModeCommuInit() {
-    EffectMgr *p;
+    EffectMgr *effects;
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();
     IC_InvalidateAll();
@@ -1772,9 +1773,9 @@ ModeCommuInit::ModeCommuInit() {
     gModeMgr->LoadKind1SoundGroup(2);
     gModeMgr->LoadKind1SoundGroup(0x46);
     SetIntrHandler(1, ModeCommuVBlank);
-    p = ConstructCommuEffects(::operator new(0x2c));
-    gCommuEffects = p;
-    FindOrLoadEffectFile(p->mFileCache.mCache, "ef/koori_pika_m.dat");
+    effects = ConstructCommuEffects(::operator new(0x2c));
+    gCommuEffects = effects;
+    FindOrLoadEffectFile(effects->mFileCache.mCache, "ef/koori_pika_m.dat");
 }
 
 static inline void SetCommuCameraLookAt(Vec3 *dest, Vec3 *source) {
@@ -1798,8 +1799,8 @@ ModeCommu::ModeCommu()
       mBackButton(0), mAntennaIcon(0), mWeakLinkIcon(0), mWirelessOnIcon(0), mDayCountObj(0), mRnet9UpObj(0),
       mCharacterObj(0), mRnetBase1Desc(0), mRnetBase2Desc(0), mRnetBase4Desc(0), mRnet6Desc(0), mRnet5Desc(0),
       mRnet9UpDesc(0), mScrollBar(4) {
-    u8 m[6];
-    u32 s;
+    u8 macAddress[6];
+    u32 seed;
     s32 i;
     mRandom = 0;
     mPasswordKeys = 0;
@@ -1847,40 +1848,40 @@ ModeCommu::ModeCommu()
     mSaveRunning = 0;
     mHasAnyDelivery = 0;
     mPasswordUnlocked = IsPasswordUnlocked(gGameData);
-    s = OS_GetTickLo();
-    OS_GetMacAddress(m);
-    s *= m[3] * (m[2] * (m[0] * m[1]));
-    mRandom = new RandomState(s | 1);
+    seed = OS_GetTickLo();
+    OS_GetMacAddress(macAddress);
+    seed *= macAddress[3] * (macAddress[2] * (macAddress[0] * macAddress[1]));
+    mRandom = new RandomState(seed | 1);
     for (i = 0; i < reg_GX_VCOUNT; i++) {
         NextRandom(mRandom);
     }
-    Vec4 t = {0xc00, -0xc00, -0x1000, 0x1000};
+    Vec4 billboardBounds = {0xc00, -0xc00, -0x1000, 0x1000};
     mBillboardCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mBillboardCamera.mAspectOrTop = t.x;
-    mBillboardCamera.mBottom = t.y;
-    mBillboardCamera.mFovSinOrLeft = t.z;
-    mBillboardCamera.mFovCosOrRight = t.wComponent;
-    Vec3 v;
-    SetVec(&v, 0, 0, 0x1000);
-    SetCameraPosition(&mBillboardCamera, &v);
-    Vec3 w;
-    SetVec(&w, 0, 0, 0);
-    SetCommuCameraLookAt(&mBillboardCamera.mLookAt, &w);
-    Vec4 u = {0x10f81, 0, 0, 0x20000};
+    mBillboardCamera.mAspectOrTop = billboardBounds.x;
+    mBillboardCamera.mBottom = billboardBounds.y;
+    mBillboardCamera.mFovSinOrLeft = billboardBounds.z;
+    mBillboardCamera.mFovCosOrRight = billboardBounds.wComponent;
+    Vec3 cameraPos;
+    SetVec(&cameraPos, 0, 0, 0x1000);
+    SetCameraPosition(&mBillboardCamera, &cameraPos);
+    Vec3 lookAt;
+    SetVec(&lookAt, 0, 0, 0);
+    SetCommuCameraLookAt(&mBillboardCamera.mLookAt, &lookAt);
+    Vec4 effectBounds = {0x10f81, 0, 0, 0x20000};
     mEffectCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
-    mEffectCamera.mAspectOrTop = u.x;
-    mEffectCamera.mBottom = u.y;
-    mEffectCamera.mFovSinOrLeft = u.z;
-    mEffectCamera.mFovCosOrRight = u.wComponent;
-    Vec3 y;
-    y.x = 0xffff0000;
-    y.y = 0;
-    y.z = 0xc000;
-    Vec3 z = y;
-    z.y += 0x40000;
-    z.z += 0x40000;
-    SetCameraPosition(&mEffectCamera, &z);
-    SetCommuCameraLookAt(&mEffectCamera.mLookAt, &y);
+    mEffectCamera.mAspectOrTop = effectBounds.x;
+    mEffectCamera.mBottom = effectBounds.y;
+    mEffectCamera.mFovSinOrLeft = effectBounds.z;
+    mEffectCamera.mFovCosOrRight = effectBounds.wComponent;
+    Vec3 effectLookAt;
+    effectLookAt.x = 0xffff0000;
+    effectLookAt.y = 0;
+    effectLookAt.z = 0xc000;
+    Vec3 effectCameraPos = effectLookAt;
+    effectCameraPos.y += 0x40000;
+    effectCameraPos.z += 0x40000;
+    SetCameraPosition(&mEffectCamera, &effectCameraPos);
+    SetCommuCameraLookAt(&mEffectCamera.mLookAt, &effectLookAt);
     for (i = 0; i < 3; i++) {
         mMenuButtons[i] = 0;
     }
@@ -2333,37 +2334,37 @@ static inline u32 GetCommuFileBufferSize(CompressibleFile *file, s32 count) {
 }
 
 void ModeCommu::LoadSubBg2And3() {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *p;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/menu_rnet4.dat");
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/menu_rnet4.dat");
     if (mSubBg2File == 0) {
-        mSubBg2File = AllocBlock(GetCommuFileBufferSize(&f, 1));
+        mSubBg2File = AllocBlock(GetCommuFileBufferSize(&file, 1));
     }
-    ReadFileData(&f, mSubBg2File, 0);
-    DC_FlushRange(mSubBg2File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mSubBg2File, GetFileDataSize(&f));
-    p = (BgDesc *) GetDataFileEntry(&u, 0);
+    ReadFileData(&file, mSubBg2File, 0);
+    DC_FlushRange(mSubBg2File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSubBg2File, GetFileDataSize(&file));
+    desc = (BgDesc *) GetDataFileEntry(&data, 0);
     SetBgScreenEntryCount(&mSubBg2, 0x400);
     SetBgScreenMap(&mSubBg2, mSubBg2ScreenMap);
     InitBg(&mSubBg2, 6, 0x4000, 0x20, 0x400);
-    SetupBg(&mSubBg2, p, 6, 0, 0);
-    OpenCompressibleFile(&f, "mainmenu/menu_rnet_up.dat");
+    SetupBg(&mSubBg2, desc, 6, 0, 0);
+    OpenCompressibleFile(&file, "mainmenu/menu_rnet_up.dat");
     if (mSubBg3File == 0) {
-        mSubBg3File = AllocBlock(GetCommuFileBufferSize(&f, 1));
+        mSubBg3File = AllocBlock(GetCommuFileBufferSize(&file, 1));
     }
-    ReadFileData(&f, mSubBg3File, 0);
-    DC_FlushRange(mSubBg3File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mSubBg3File, GetFileDataSize(&f));
-    p = (BgDesc *) GetDataFileEntry(&u, 0);
+    ReadFileData(&file, mSubBg3File, 0);
+    DC_FlushRange(mSubBg3File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSubBg3File, GetFileDataSize(&file));
+    desc = (BgDesc *) GetDataFileEntry(&data, 0);
     SetBgScreenEntryCount(&mSubBg3, 0x400);
     SetBgScreenMap(&mSubBg3, mSubBg3ScreenMap);
     InitBg(&mSubBg3, 7, 0x4400, 0x80, 0x400);
-    SetupBg(&mSubBg3, p, 7, 0, 0);
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    SetupBg(&mSubBg3, desc, 7, 0, 0);
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -2412,36 +2413,36 @@ void ModeCommu::QueueSubBgPalettes(s32 row) {
 }
 
 void ModeCommu::InitIcons() {
-    DataFile u;
-    CompressibleFile f;
-    CursorObjBase *p;
-    Obj *q;
-    CommuAntennaObj *r;
-    u8 *t;
+    DataFile data;
+    CompressibleFile file;
+    CursorObjBase *button;
+    Obj *obj;
+    CommuAntennaObj *antennaIcon;
+    u8 *desc;
     s32 i;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/icon_rnet_base1.dat");
-    mRnetBase1File = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mRnetBase1File, 0);
-    DC_FlushRange(mRnetBase1File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mRnetBase1File, GetFileDataSize(&f));
-    mRnetBase1Desc = GetDataFileEntry(&u, 0);
-    OpenCompressibleFile(&f, "mainmenu/icon_rnet_base2.dat");
-    mRnetBase2File = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mRnetBase2File, 0);
-    DC_FlushRange(mRnetBase2File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mRnetBase2File, GetFileDataSize(&f));
-    mRnetBase2Desc = GetDataFileEntry(&u, 0);
-    OpenCompressibleFile(&f, "mainmenu/icon_rnet_base3.dat");
-    mRnetBase3File = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mRnetBase3File, 0);
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/icon_rnet_base1.dat");
+    mRnetBase1File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    ReadFileData(&file, mRnetBase1File, 0);
+    DC_FlushRange(mRnetBase1File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mRnetBase1File, GetFileDataSize(&file));
+    mRnetBase1Desc = GetDataFileEntry(&data, 0);
+    OpenCompressibleFile(&file, "mainmenu/icon_rnet_base2.dat");
+    mRnetBase2File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    ReadFileData(&file, mRnetBase2File, 0);
+    DC_FlushRange(mRnetBase2File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mRnetBase2File, GetFileDataSize(&file));
+    mRnetBase2Desc = GetDataFileEntry(&data, 0);
+    OpenCompressibleFile(&file, "mainmenu/icon_rnet_base3.dat");
+    mRnetBase3File = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    ReadFileData(&file, mRnetBase3File, 0);
     DC_FlushRange(mRnetBase3File, 4);
-    LoadDataFileData(&u, mRnetBase3File, GetFileDataSize(&f));
-    t = GetDataFileEntry(&u, 0);
-    p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-    mBackButton = p;
-    func_0208e074(mBackButton, t, 0, 2, 2, 1, 1);
+    LoadDataFileData(&data, mRnetBase3File, GetFileDataSize(&file));
+    desc = GetDataFileEntry(&data, 0);
+    button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+    mBackButton = button;
+    func_0208e074(mBackButton, desc, 0, 2, 2, 1, 1);
     func_0208e140(mBackButton, 210, 13);
     SetTouchObjArea(mBackButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
     mBackButton->mTouchEnabled = 1;
@@ -2449,52 +2450,52 @@ void ModeCommu::InitIcons() {
     PrintBackButtonText(0x00d50015);
     mScrollBar.func_v0();
     for (i = 0; i < 5; i++) {
-        q = new Obj(*mScrollBar.mArrowObjs[0]);
-        mNewMarks[i] = q;
+        obj = new Obj(*mScrollBar.mArrowObjs[0]);
+        mNewMarks[i] = obj;
         SetObjAnim(mNewMarks[i], 2);
         SetObjPriority(mNewMarks[i], 2);
         SetObjParked(mNewMarks[i], 1);
     }
-    OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
-    mWirelessOnFile = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mWirelessOnFile, 0);
-    DC_FlushRange(mWirelessOnFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mWirelessOnFile, GetFileDataSize(&f));
-    t = GetDataFileEntry(&u, 0);
+    OpenCompressibleFile(&file, "mainmenu/wireless_on.dat");
+    mWirelessOnFile = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    ReadFileData(&file, mWirelessOnFile, 0);
+    DC_FlushRange(mWirelessOnFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mWirelessOnFile, GetFileDataSize(&file));
+    desc = GetDataFileEntry(&data, 0);
     mWirelessOnIcon = new Obj(0);
-    SetObjDesc(mWirelessOnIcon, t, 1, 1);
+    SetObjDesc(mWirelessOnIcon, desc, 1, 1);
     SetObjAnim(mWirelessOnIcon, 0);
     SetObjPriority(mWirelessOnIcon, 2);
     SetObjParked(mWirelessOnIcon, 1);
-    OpenCompressibleFile(&f, "mainmenu/wireless_strength.dat");
-    mWirelessStrengthFile = AllocBlock(GetCommuFileBufferSize(&f, 1));
-    ReadFileData(&f, mWirelessStrengthFile, 0);
-    DC_FlushRange(mWirelessStrengthFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mWirelessStrengthFile, GetFileDataSize(&f));
-    t = GetDataFileEntry(&u, 0);
-    r = new CommuAntennaObj(32);
-    mAntennaIcon = r;
-    SetObjDesc(mAntennaIcon, t, 1, 1);
+    OpenCompressibleFile(&file, "mainmenu/wireless_strength.dat");
+    mWirelessStrengthFile = AllocBlock(GetCommuFileBufferSize(&file, 1));
+    ReadFileData(&file, mWirelessStrengthFile, 0);
+    DC_FlushRange(mWirelessStrengthFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mWirelessStrengthFile, GetFileDataSize(&file));
+    desc = GetDataFileEntry(&data, 0);
+    antennaIcon = new CommuAntennaObj(32);
+    mAntennaIcon = antennaIcon;
+    SetObjDesc(mAntennaIcon, desc, 1, 1);
     SetObjAnim(mAntennaIcon, 0);
     SetObjPriority(mAntennaIcon, 0);
     SetObjPosition(mAntennaIcon, 0, 0xe0);
-    r = new CommuAntennaObj(0);
-    mWeakLinkIcon = r;
-    SetObjDesc(mWeakLinkIcon, t, 1, 1);
+    antennaIcon = new CommuAntennaObj(0);
+    mWeakLinkIcon = antennaIcon;
+    SetObjDesc(mWeakLinkIcon, desc, 1, 1);
     SetObjAnim(mWeakLinkIcon, 0);
     SetObjPriority(mWeakLinkIcon, 0);
     SetObjPosition(mWeakLinkIcon, 0, 0xe0);
     mCommuChars.SetAllStates(CHAR_STATE_ENTER);
-    if (IsCommuFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsCommuFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
 void ModeCommu::InitMenuButtons() {
-    CursorObjBase *p;
+    CursorObjBase *button;
     if (mMenuButtons[0] == 0) {
-        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mMenuButtons[0] = p;
+        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        mMenuButtons[0] = button;
         func_0208e074(mMenuButtons[0], mRnetBase1Desc, 0, 0, 3, 1, 0);
         func_0208e140(mMenuButtons[0], 0xd2, 13);
         SetCursorObjAnim(mMenuButtons[0], 0);
@@ -2506,8 +2507,8 @@ void ModeCommu::InitMenuButtons() {
     }
     if (mPasswordUnlocked != 0 && IsStampUndated(gGameData) != 0 && IsStampStateSet(gGameData) == 0) {
         if (mMenuButtons[1] == 0) {
-            p = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
-            mMenuButtons[1] = p;
+            button = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
+            mMenuButtons[1] = button;
             func_0208e140(mMenuButtons[1], 0, 0xe0);
             SetCursorObjAnim(mMenuButtons[1], 1);
             SetCursorObjPriority(mMenuButtons[1], 2, 1);
@@ -2523,10 +2524,10 @@ void ModeCommu::InitMenuButtons() {
 }
 
 void ModeCommu::InitEggMenuButtons() {
-    CursorObjBase *p;
+    CursorObjBase *button;
     if (mMenuButtons[0] == 0) {
-        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mMenuButtons[0] = p;
+        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        mMenuButtons[0] = button;
         func_0208e074(mMenuButtons[0], mRnetBase1Desc, 0, 0, 3, 1, 0);
         func_0208e140(mMenuButtons[0], 0xd2, 13);
         SetCursorObjAnim(mMenuButtons[0], 0);
@@ -2537,8 +2538,8 @@ void ModeCommu::InitEggMenuButtons() {
         PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
     if (mMenuButtons[1] == 0) {
-        p = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
-        mMenuButtons[1] = p;
+        button = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
+        mMenuButtons[1] = button;
         func_0208e140(mMenuButtons[1], 0, 0xe0);
         SetCursorObjAnim(mMenuButtons[1], 1);
         SetCursorObjPriority(mMenuButtons[1], 2, 1);
@@ -2552,10 +2553,10 @@ void ModeCommu::InitEggMenuButtons() {
 
 void ModeCommu::InitListButtons() {
     s32 i;
-    CursorObjBase *p;
+    CursorObjBase *button;
     if (mListButtons[0] == 0) {
-        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mListButtons[0] = p;
+        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        mListButtons[0] = button;
         func_0208e074(mListButtons[0], mRnetBase2Desc, 0, 0, 3, 1, 0);
         func_0208e140(mListButtons[0], 0xd2, 13);
         SetCursorObjAnim(mListButtons[0], 0);
@@ -2566,8 +2567,8 @@ void ModeCommu::InitListButtons() {
     }
     for (i = 1; i < 5; i++) {
         if (mListButtons[i] == 0) {
-            p = &(new WhitePaletteCursorObj(*mListButtons[0]))->mCursorObj;
-            mListButtons[i] = p;
+            button = &(new WhitePaletteCursorObj(*mListButtons[0]))->mCursorObj;
+            mListButtons[i] = button;
             func_0208e140(mListButtons[i], 0, 0xe0);
             SetCursorObjAnim(mListButtons[i], i);
             SetCursorObjPriority(mListButtons[i], 2, 1);
@@ -2579,25 +2580,25 @@ void ModeCommu::InitListButtons() {
 }
 
 void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
-    DataFile u;
-    CompressibleFile f;
-    CursorObjBase *p;
+    DataFile data;
+    CompressibleFile file;
+    CursorObjBase *button;
     if (mRnetBase4File == 0) {
-        ClearDataFile(&u);
-        InitFile(&f);
-        OpenCompressibleFile(&f, "mainmenu/icon_rnet_base4.dat");
-        mRnetBase4File = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mRnetBase4File, 0);
-        DC_FlushRange(mRnetBase4File, GetFileDataSize(&f));
-        LoadDataFileData(&u, mRnetBase4File, GetFileDataSize(&f));
-        mRnetBase4Desc = GetDataFileEntry(&u, 0);
-        if (IsCommuFileOpen(&f) != 0) {
-            FS_CloseFile(&f);
+        ClearDataFile(&data);
+        InitFile(&file);
+        OpenCompressibleFile(&file, "mainmenu/icon_rnet_base4.dat");
+        mRnetBase4File = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        ReadFileData(&file, mRnetBase4File, 0);
+        DC_FlushRange(mRnetBase4File, GetFileDataSize(&file));
+        LoadDataFileData(&data, mRnetBase4File, GetFileDataSize(&file));
+        mRnetBase4Desc = GetDataFileEntry(&data, 0);
+        if (IsCommuFileOpen(&file) != 0) {
+            FS_CloseFile(&file);
         }
     }
     if (mConfirmButton == 0) {
-        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mConfirmButton = p;
+        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        mConfirmButton = button;
         func_0208e074(mConfirmButton, mRnetBase4Desc, 0, 2, 2, 1, 1);
         func_0208df64(mConfirmButton, 2, 2, -1);
         func_0208e140(mConfirmButton, x, y);
@@ -2611,25 +2612,25 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
 }
 
 void ModeCommu::InitStartButton() {
-    DataFile u;
-    CompressibleFile f;
-    CursorObjBase *p;
+    DataFile data;
+    CompressibleFile file;
+    CursorObjBase *button;
     if (mRnet6File == 0) {
-        ClearDataFile(&u);
-        InitFile(&f);
-        OpenCompressibleFile(&f, "mainmenu/icon_rnet6.dat");
-        mRnet6File = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mRnet6File, 0);
-        DC_FlushRange(mRnet6File, GetFileDataSize(&f));
-        LoadDataFileData(&u, mRnet6File, GetFileDataSize(&f));
-        mRnet6Desc = GetDataFileEntry(&u, 0);
-        if (IsCommuFileOpen(&f) != 0) {
-            FS_CloseFile(&f);
+        ClearDataFile(&data);
+        InitFile(&file);
+        OpenCompressibleFile(&file, "mainmenu/icon_rnet6.dat");
+        mRnet6File = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        ReadFileData(&file, mRnet6File, 0);
+        DC_FlushRange(mRnet6File, GetFileDataSize(&file));
+        LoadDataFileData(&data, mRnet6File, GetFileDataSize(&file));
+        mRnet6Desc = GetDataFileEntry(&data, 0);
+        if (IsCommuFileOpen(&file) != 0) {
+            FS_CloseFile(&file);
         }
     }
     if (mStartButton == 0) {
-        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
-        mStartButton = p;
+        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        mStartButton = button;
         func_0208e074(mStartButton, mRnet6Desc, 0, 2, 2, 1, 1);
         func_0208df64(mStartButton, 2, 2, -1);
         func_0208e140(mStartButton, 0x80, 0x58 - mMainScrollY);
@@ -2648,25 +2649,25 @@ void ModeCommu::InitStartButton() {
 }
 
 void ModeCommu::InitDayCountObj() {
-    DataFile u;
-    CompressibleFile f;
-    Obj *p;
+    DataFile data;
+    CompressibleFile file;
+    Obj *obj;
     if (mRnet5File == 0) {
-        ClearDataFile(&u);
-        InitFile(&f);
-        OpenCompressibleFile(&f, "mainmenu/icon_rnet5.dat");
-        mRnet5File = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mRnet5File, 0);
-        DC_FlushRange(mRnet5File, GetFileDataSize(&f));
-        LoadDataFileData(&u, mRnet5File, GetFileDataSize(&f));
-        mRnet5Desc = GetDataFileEntry(&u, 0);
-        if (IsCommuFileOpen(&f) != 0) {
-            FS_CloseFile(&f);
+        ClearDataFile(&data);
+        InitFile(&file);
+        OpenCompressibleFile(&file, "mainmenu/icon_rnet5.dat");
+        mRnet5File = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        ReadFileData(&file, mRnet5File, 0);
+        DC_FlushRange(mRnet5File, GetFileDataSize(&file));
+        LoadDataFileData(&data, mRnet5File, GetFileDataSize(&file));
+        mRnet5Desc = GetDataFileEntry(&data, 0);
+        if (IsCommuFileOpen(&file) != 0) {
+            FS_CloseFile(&file);
         }
     }
     if (mDayCountObj == 0) {
-        p = new Obj(0);
-        mDayCountObj = p;
+        obj = new Obj(0);
+        mDayCountObj = obj;
         SetObjDesc(mDayCountObj, mRnet5Desc, 0, 1);
         SetObjPosition(mDayCountObj, 0xa1, 0x84 - mMainScrollY);
         SetObjAnim(mDayCountObj, 0);
@@ -2677,25 +2678,25 @@ void ModeCommu::InitDayCountObj() {
 }
 
 void ModeCommu::InitRnet9UpObj() {
-    DataFile u;
-    CompressibleFile f;
-    Obj *p;
+    DataFile data;
+    CompressibleFile file;
+    Obj *obj;
     if (mRnet9UpFile == 0) {
-        ClearDataFile(&u);
-        InitFile(&f);
-        OpenCompressibleFile(&f, "mainmenu/icon_rnet9_up.dat");
-        mRnet9UpFile = AllocBlock(GetCommuObjBufferSize(&f, 1));
-        ReadFileData(&f, mRnet9UpFile, 0);
-        DC_FlushRange(mRnet9UpFile, GetFileDataSize(&f));
-        LoadDataFileData(&u, mRnet9UpFile, GetFileDataSize(&f));
-        mRnet9UpDesc = GetDataFileEntry(&u, 0);
-        if (IsCommuFileOpen(&f) != 0) {
-            FS_CloseFile(&f);
+        ClearDataFile(&data);
+        InitFile(&file);
+        OpenCompressibleFile(&file, "mainmenu/icon_rnet9_up.dat");
+        mRnet9UpFile = AllocBlock(GetCommuObjBufferSize(&file, 1));
+        ReadFileData(&file, mRnet9UpFile, 0);
+        DC_FlushRange(mRnet9UpFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mRnet9UpFile, GetFileDataSize(&file));
+        mRnet9UpDesc = GetDataFileEntry(&data, 0);
+        if (IsCommuFileOpen(&file) != 0) {
+            FS_CloseFile(&file);
         }
     }
     if (mRnet9UpObj == 0) {
-        p = new Obj(32);
-        mRnet9UpObj = p;
+        obj = new Obj(32);
+        mRnet9UpObj = obj;
         SetObjDesc(mRnet9UpObj, mRnet9UpDesc, 0, 1);
         SetObjPosition(mRnet9UpObj, 0x80 - mSubScrollX, 0x7c);
         SetObjAnim(mRnet9UpObj, 0);
@@ -2705,8 +2706,8 @@ void ModeCommu::InitRnet9UpObj() {
 }
 
 void ModeCommu::PlaceConfirmButton(s32 x, s32 y) {
-    CursorObjBase *p = mConfirmButton;
-    if (p != 0) {
+    CursorObjBase *button = mConfirmButton;
+    if (button != 0) {
         y = y - mMainScrollY;
         if (y < 0) {
             y += 0x200;
@@ -2714,70 +2715,70 @@ void ModeCommu::PlaceConfirmButton(s32 x, s32 y) {
         if (y > 0xc0) {
             y = 0xc0;
         }
-        func_0208e140(p, x, y);
+        func_0208e140(button, x, y);
     }
 }
 
 void ModeCommu::PlaceStartButton() {
-    CursorObjBase *p = mStartButton;
-    s32 c;
-    if (p != 0) {
-        c = 0x58 - mMainScrollY;
-        if (c < 0) {
-            c += 0x200;
+    CursorObjBase *button = mStartButton;
+    s32 y;
+    if (button != 0) {
+        y = 0x58 - mMainScrollY;
+        if (y < 0) {
+            y += 0x200;
         }
-        func_0208e140(p, 0x80, c);
+        func_0208e140(button, 0x80, y);
     }
 }
 
 void ModeCommu::PlaceDayCountObj() {
-    Obj *p = mDayCountObj;
-    s32 c;
-    if (p != 0) {
-        c = 0x84 - mMainScrollY;
-        if (c < 0) {
-            c += 0x200;
+    Obj *obj = mDayCountObj;
+    s32 y;
+    if (obj != 0) {
+        y = 0x84 - mMainScrollY;
+        if (y < 0) {
+            y += 0x200;
         }
-        if (c > 0xc0) {
-            c = 0xc0;
+        if (y > 0xc0) {
+            y = 0xc0;
         }
-        SetObjPosition(p, 0xa1, c);
+        SetObjPosition(obj, 0xa1, y);
     }
 }
 
 void ModeCommu::PlaceRnet9UpObj() {
-    Obj *p = mRnet9UpObj;
-    s32 c;
-    if (p != 0) {
-        c = 0x80 - mSubScrollX;
-        if (c < 0) {
-            c += 0x200;
+    Obj *obj = mRnet9UpObj;
+    s32 x;
+    if (obj != 0) {
+        x = 0x80 - mSubScrollX;
+        if (x < 0) {
+            x += 0x200;
         }
-        SetObjPosition(p, c, 0x7c);
+        SetObjPosition(obj, x, 0x7c);
     }
 }
 
 void ModeCommu::PlaceAntennaIcon() {
-    CommuAntennaObj *p = mAntennaIcon;
-    s32 c;
-    if (p != 0 && p->mVisible != 0) {
-        c = 0xe4 - mSubScrollX;
-        if (c < 0) {
-            c += 0x200;
+    CommuAntennaObj *antennaIcon = mAntennaIcon;
+    s32 x;
+    if (antennaIcon != 0 && antennaIcon->mVisible != 0) {
+        x = 0xe4 - mSubScrollX;
+        if (x < 0) {
+            x += 0x200;
         }
-        SetObjPosition(p, c, 0x14);
+        SetObjPosition(antennaIcon, x, 0x14);
     }
 }
 
 void ModeCommu::ReleaseMenuButtons() {
     s32 i;
-    CursorObjBase *p;
+    CursorObjBase *button;
     for (i = 0; i < 3; i++) {
-        p = mMenuButtons[i];
-        if (p != 0) {
-            if (p != 0) {
-                func_0208e19c(p);
-                ::operator delete(p);
+        button = mMenuButtons[i];
+        if (button != 0) {
+            if (button != 0) {
+                func_0208e19c(button);
+                ::operator delete(button);
             }
             mMenuButtons[i] = 0;
         }
@@ -2786,13 +2787,13 @@ void ModeCommu::ReleaseMenuButtons() {
 
 void ModeCommu::ReleaseListButtons() {
     s32 i;
-    CursorObjBase *p;
+    CursorObjBase *button;
     for (i = 0; i < 5; i++) {
-        p = mListButtons[i];
-        if (p != 0) {
-            if (p != 0) {
-                func_0208e19c(p);
-                ::operator delete(p);
+        button = mListButtons[i];
+        if (button != 0) {
+            if (button != 0) {
+                func_0208e19c(button);
+                ::operator delete(button);
             }
             mListButtons[i] = 0;
         }
@@ -2800,11 +2801,11 @@ void ModeCommu::ReleaseListButtons() {
 }
 
 void ModeCommu::ReleaseConfirmButton() {
-    CursorObjBase *p = mConfirmButton;
-    if (p != 0) {
-        if (p != 0) {
-            func_0208e19c(p);
-            ::operator delete(p);
+    CursorObjBase *button = mConfirmButton;
+    if (button != 0) {
+        if (button != 0) {
+            func_0208e19c(button);
+            ::operator delete(button);
         }
         mConfirmButton = 0;
     }
@@ -2815,11 +2816,11 @@ void ModeCommu::ReleaseConfirmButton() {
 }
 
 void ModeCommu::ReleaseStartButton() {
-    CursorObjBase *p = mStartButton;
-    if (p != 0) {
-        if (p != 0) {
-            func_0208e19c(p);
-            ::operator delete(p);
+    CursorObjBase *button = mStartButton;
+    if (button != 0) {
+        if (button != 0) {
+            func_0208e19c(button);
+            ::operator delete(button);
         }
         mStartButton = 0;
     }
@@ -3186,8 +3187,8 @@ void ModeCommu::PrintPeerSendText(s32 peer) {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 0x11, 0xd50041));
     mTextPrinter.mPenX = 100;
-    PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-    PrintText(&mTextPrinter, g->mName);
+    PlayerRecord *playerRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
+    PrintText(&mTextPrinter, playerRecord->mName);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG0CharSub(mTextPrinter.mPixels, 0x1ee0, mTextPrinter.mPixelsSize);
 }
@@ -3348,9 +3349,9 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             break;
         case 1:
             for (i = 0; i < 3; i++) {
-                CursorObjBase *p = mMenuButtons[i];
-                if (p != 0) {
-                    if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
+                CursorObjBase *button = mMenuButtons[i];
+                if (button != 0) {
+                    if (button->mUnk_7c != 0 || button->mUnk_7b != 0) {
                         break;
                     }
                 }
@@ -3426,14 +3427,14 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             }
             break;
         case 9: {
-            s32 t = 1;
+            s32 parked = 1;
             for (i = 0; i < 3; i++) {
-                CursorObjBase *p = mMenuButtons[i];
-                if (p != 0) {
-                    if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
+                CursorObjBase *button = mMenuButtons[i];
+                if (button != 0) {
+                    if (button->mUnk_7c != 0 || button->mUnk_7b != 0) {
                         break;
                     }
-                    func_0208e020(p, t);
+                    func_0208e020(button, parked);
                 }
             }
             if (i == 3) {
@@ -3490,20 +3491,20 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             mSaveRunning = 0;
             break;
         case 13: {
-            s32 s;
+            s32 saveResult;
             if (mSaveRunning != 0) {
-                s = AdvanceSaveRequests(gSaveFileMgr);
-                if (s == 0) {
+                saveResult = AdvanceSaveRequests(gSaveFileMgr);
+                if (saveResult == 0) {
                     mSaveRunning = 0;
                 }
             }
             if (mSaveRunning == 0) {
                 mSaveCopy = (GameData *) ::operator new(0x260c);
                 BuildCommonData(gGameData, mSaveCopy);
-                s = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
                 mStep = 14;
             }
-            switch (s) {
+            switch (saveResult) {
                 case 3:
                 case 4:
                 case 5:
@@ -3549,14 +3550,14 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             }
             break;
         case 17: {
-            s32 t = 1;
+            s32 parked = 1;
             for (i = 0; i < 3; i++) {
-                CursorObjBase *p = mMenuButtons[i];
-                if (p != 0) {
-                    if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
+                CursorObjBase *button = mMenuButtons[i];
+                if (button != 0) {
+                    if (button->mUnk_7c != 0 || button->mUnk_7b != 0) {
                         break;
                     }
-                    func_0208e020(p, t);
+                    func_0208e020(button, parked);
                 }
             }
             if (i == 3) {
@@ -3578,9 +3579,9 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0: {
             s32 i;
-            s32 e = 0;
-            s32 f = -0x56;
-            s32 g = 0;
+            s32 parked = 0;
+            s32 offsetX = -0x56;
+            s32 offsetY = 0;
             if (mHaishinIcon == 0) {
                 mHaishinIcon = new UnkStruct_0208e818;
                 func_0208e818(mHaishinIcon, "mainmenu/icon_haishin.dat");
@@ -3595,9 +3596,9 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             }
             mListCount = 0;
             for (i = 0; i < DELIVERY_MISSION_COUNT; i++) {
-                s32 h = i + DELIVERY_MISSION_FIRST_ID;
-                if (IsDeliveryMissionUnlocked(gGameData, h)) {
-                    mListNames[mListCount] = GetDeliveryMissionTitle(gGameData, h);
+                s32 missionId = i + DELIVERY_MISSION_FIRST_ID;
+                if (IsDeliveryMissionUnlocked(gGameData, missionId)) {
+                    mListNames[mListCount] = GetDeliveryMissionTitle(gGameData, missionId);
                     mDeliveryIndices[mListCount] = i;
                     mListCount += 1;
                 }
@@ -3605,11 +3606,11 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             SetupList(mListCount, mListNames);
             for (i = 0; i < 5; i++) {
                 if (IsDeliveryMissionNew(gGameData, mDeliveryIndices[i] + DELIVERY_MISSION_FIRST_ID)) {
-                    SetObjParked(mNewMarks[i], e);
+                    SetObjParked(mNewMarks[i], parked);
                 } else {
                     SetObjParked(mNewMarks[i], 1);
                 }
-                func_0208e448(mListButtons[i], mNewMarks[i], f, g);
+                func_0208e448(mListButtons[i], mNewMarks[i], offsetX, offsetY);
                 if (!GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
                     func_0208df34(mListButtons[i], 1);
                 }
@@ -3620,8 +3621,8 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
         case 1: {
             s32 i;
             for (i = 0; i < 4; i++) {
-                CursorObjBase *p = mListButtons[i];
-                if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
+                CursorObjBase *button = mListButtons[i];
+                if (button->mUnk_7c != 0 || button->mUnk_7b != 0) {
                     rowsStill = 0;
                 }
             }
@@ -3631,15 +3632,15 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             break;
         }
         case 3: {
-            UnkStruct_0208e818 *p;
+            UnkStruct_0208e818 *icon;
             if (func_0208e8e8(&mPromptButtons) == 0) {
                 HideTextWindow();
                 mStep = 4;
                 mTimer = 0;
                 mHaishinIcon->mUnk_0e4c = 4;
-                p = mHaishinIcon;
-                p->mUnk_0e50 = 8;
-                p->mUnk_0e52 = 0;
+                icon = mHaishinIcon;
+                icon->mUnk_0e50 = 8;
+                icon->mUnk_0e52 = 0;
                 mSubScrollState = SCROLL_STATE_OUT;
             }
             break;
@@ -3651,16 +3652,16 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             UpdateList(touchX, touchY, mListNames);
             if (mEntryIndex != -1) {
                 if (GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
-                    UnkStruct_0208e818 *p;
-                    s32 r = (mScroll + mEntryIndex) % 5;
-                    func_0208df44(mListButtons[r], 0, 2, 2, 0, 0);
+                    UnkStruct_0208e818 *icon;
+                    s32 buttonIndex = (mScroll + mEntryIndex) % 5;
+                    func_0208df44(mListButtons[buttonIndex], 0, 2, 2, 0, 0);
                     mFgmHandle.Play(0x23);
                     PrintDeliveryDetail(mDeliveryIndices[mScroll + mEntryIndex]);
                     ShowCharacterObj(mDeliveryIndices[mScroll + mEntryIndex]);
                     mHaishinIcon->mUnk_0e4c = 3;
-                    p = mHaishinIcon;
-                    p->mUnk_0e50 = 8;
-                    p->mUnk_0e52 = 0;
+                    icon = mHaishinIcon;
+                    icon->mUnk_0e50 = 8;
+                    icon->mUnk_0e52 = 0;
                     mSubScrollState = SCROLL_STATE_IN;
                     mStep = 8;
                 } else if (mTimer == 0) {
@@ -3675,8 +3676,8 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             }
             break;
         case 8: {
-            s32 r = (mScroll + mEntryIndex) % 5;
-            if (mListButtons[r]->mPressTimer == 0) {
+            s32 buttonIndex = (mScroll + mEntryIndex) % 5;
+            if (mListButtons[buttonIndex]->mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000c));
                 ShowTextWindow(1, 24, 49, 232, 134);
@@ -3699,14 +3700,14 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
         case 10:
             if (mBackButton->mPressTimer == 0) {
                 s32 i;
-                s32 h = 4;
+                s32 visibleCount = 4;
                 s32 z = 0;
                 if (mListCount < 5) {
-                    h = mListCount;
+                    visibleCount = mListCount;
                 }
-                for (i = 0; i < h; i++) {
-                    s32 v = GetObjX(mListButtons[i]);
-                    func_0208e468(mListButtons[(mScroll + i) % 5], v, i * 28 + 156, z, 8);
+                for (i = 0; i < visibleCount; i++) {
+                    s32 buttonX = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], buttonX, i * 28 + 156, z, 8);
                 }
                 func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
                 mScrollBar.func_v1(1);
@@ -3715,11 +3716,11 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             break;
         case 11: {
             s32 i = 0;
-            s32 h = mScroll;
+            s32 firstRow = mScroll;
             s32 z = 0;
             for (; i < 4; i++) {
-                CursorObjBase *p = mListButtons[(h + i) % 5];
-                if (p->mUnk_7c != 0 || p->mUnk_7b != 0) {
+                CursorObjBase *button = mListButtons[(firstRow + i) % 5];
+                if (button->mUnk_7c != 0 || button->mUnk_7b != 0) {
                     rowsStill = z;
                 }
             }
@@ -3986,12 +3987,12 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
                     mMachines.mHyouji.SetDescAndLevel(0, mGaugeLevel);
                 }
                 if (mGaugeLevel == 7 && mBeaconStatus == BEACON_STATUS_DONE) {
-                    SignedArchive s;
+                    SignedArchive archive;
                     mDataSize = GetDownloadSize();
                     mAntennaIcon->SetVisible(0);
-                    SetSignedArchive(&s, mDataBuffer, mDataSize);
-                    if (VerifySignedArchive(&s) && IsDownloadChecksumOk()) {
-                        CopyDeliveryText((DeliveryMissionFile *) GetArchiveEntryData(&s, 0));
+                    SetSignedArchive(&archive, mDataBuffer, mDataSize);
+                    if (VerifySignedArchive(&archive) && IsDownloadChecksumOk()) {
+                        CopyDeliveryText((DeliveryMissionFile *) GetArchiveEntryData(&archive, 0));
                         StopBeaconDownload();
                         SetState(COMMU_STATE_DELIVERY_SAVE);
                     } else {
@@ -4046,27 +4047,28 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
 FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0: {
-            SignedArchive s;
-            DataFile t;
+            SignedArchive archive;
+            DataFile dataFile;
             mCartridgeReadOk = ReadCartridgeData(mDataBuffer, 0);
             if (mCartridgeReadOk == 0) {
                 SetErrorState(0);
                 break;
             }
-            SetSignedArchive(&s, mDataBuffer, mDataSize);
-            if (VerifySignedArchive(&s)) {
-                ArchiveEntry *p = (ArchiveEntry *) GetArchiveEntryData(&s, 0);
-                u8 *q = GetArchiveEntryData(&s, 0) + p->mDataFileOffset;
-                s32 r = p->mDataFileSize;
-                u16 *u;
+            SetSignedArchive(&archive, mDataBuffer, mDataSize);
+            if (VerifySignedArchive(&archive)) {
+                ArchiveEntry *entry = (ArchiveEntry *) GetArchiveEntryData(&archive, 0);
+                u8 *dataFileData = GetArchiveEntryData(&archive, 0) + entry->mDataFileOffset;
+                s32 dataFileSize = entry->mDataFileSize;
+                u16 *text;
                 s32 i;
-                ClearDataFile(&t);
-                LoadDataFileData(&t, q, r);
+                ClearDataFile(&dataFile);
+                LoadDataFileData(&dataFile, dataFileData, dataFileSize);
                 mHasCartridgeDelivery = IsDeliveryMissionUnlocked(
-                    gGameData, ParseDeliveryIndex(FindDataFileEntry(&t, "scenariolist")) + DELIVERY_MISSION_FIRST_ID);
-                u = GetArchiveText(&s);
+                    gGameData,
+                    ParseDeliveryIndex(FindDataFileEntry(&dataFile, "scenariolist")) + DELIVERY_MISSION_FIRST_ID);
+                text = GetArchiveText(&archive);
                 for (i = 0;; i++) {
-                    mDeliveryText[i] = u[i];
+                    mDeliveryText[i] = text[i];
                     if (mDeliveryText[i] == 0) {
                         break;
                     }
@@ -4259,7 +4261,7 @@ static inline void SetDeliverySaveWindow0Planes(s32 planes, BOOL useEffect) {
     reg_G2_WININ = value;
 }
 
-FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
             mFgmHandle.Play(0x88);
@@ -4291,33 +4293,34 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 b, s32 c) {
             }
             break;
         case 13: {
-            s32 s;
+            s32 saveResult;
             if (mSaveRunning != 0) {
-                s = AdvanceSaveRequests(gSaveFileMgr);
-                if (s == 0) {
+                saveResult = AdvanceSaveRequests(gSaveFileMgr);
+                if (saveResult == 0) {
                     mSaveRunning = 0;
                 }
             }
             if (mSaveRunning == 0) {
-                SignedArchive t;
-                SetSignedArchive(&t, mDataBuffer, mDataSize);
-                if (mSaveEntryIndex != CountArchiveEntries(&t)) {
-                    GameData *g = gGameData;
-                    SaveFileMgr *h;
-                    RegisterDeliveryMission(g, (DeliveryMissionFile *) GetArchiveEntryData(&t, mSaveEntryIndex));
-                    h = gSaveFileMgr;
-                    s = WriteSaveFileByName(h, GetArchiveEntryData(&t, mSaveEntryIndex),
-                                            GetArchiveEntrySize(&t, mSaveEntryIndex),
-                                            GetArchiveEntryName(&t, mSaveEntryIndex));
+                SignedArchive archive;
+                SetSignedArchive(&archive, mDataBuffer, mDataSize);
+                if (mSaveEntryIndex != CountArchiveEntries(&archive)) {
+                    GameData *gameData = gGameData;
+                    SaveFileMgr *saveFileMgr;
+                    RegisterDeliveryMission(gameData,
+                                            (DeliveryMissionFile *) GetArchiveEntryData(&archive, mSaveEntryIndex));
+                    saveFileMgr = gSaveFileMgr;
+                    saveResult = WriteSaveFileByName(saveFileMgr, GetArchiveEntryData(&archive, mSaveEntryIndex),
+                                                     GetArchiveEntrySize(&archive, mSaveEntryIndex),
+                                                     GetArchiveEntryName(&archive, mSaveEntryIndex));
                     mSaveEntryIndex += 1;
                 } else {
                     mSaveCopy = (GameData *) ::operator new(0x260c);
                     BuildCommonData(gGameData, mSaveCopy);
-                    s = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                    saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
                     mStep = 14;
                 }
             }
-            switch (s) {
+            switch (saveResult) {
                 case 3:
                 case 4:
                 case 5:
@@ -4364,7 +4367,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::UpdateWeakLinkState(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
             mWeakLinkTimer = 0x1c20;
@@ -4409,7 +4412,7 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::UpdateErrorState(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
             mStep = 4;
@@ -4424,7 +4427,7 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 b, s32 c) {
                 mTimer -= 1;
                 break;
             }
-            if (IsBackPressed(b, c)) {
+            if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mFgmHandle.Play(0x20);
                 mStep = 10;
@@ -4452,7 +4455,7 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::UpdateSaveErrorState(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdateSaveErrorState(s32 touchX, s32 touchY) {
     switch (mStep) {
         case 0:
             if (IsMainScreenFadeDone(this)) {
@@ -4485,7 +4488,7 @@ FactoryBase *ModeCommu::UpdateSaveErrorState(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::UpdateEggReportState(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
     PlaceDayCountObj();
     switch (mStep) {
         case 0:
@@ -4537,7 +4540,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 b, s32 c) {
             }
             break;
         case 4:
-            if (IsBackPressed(b, c)) {
+            if (IsBackPressed(touchX, touchY)) {
                 func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                 mEggs.SetAllStates(8);
                 mMainScrollState = SCROLL_STATE_OUT;
@@ -4568,7 +4571,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
     PlaceStartButton();
     PlaceAntennaIcon();
     switch (mStep) {
@@ -4601,14 +4604,14 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                     mTimer -= 1;
                     break;
                 }
-                if (IsBackPressed(b, c)) {
+                if (IsBackPressed(touchX, touchY)) {
                     func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                     mMainScrollState = SCROLL_STATE_OUT;
                     mSubScrollState = SCROLL_STATE_OUT;
                     mStep = 10;
                     mFgmHandle.Play(0x20);
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                    if (IsPointInTouchArea(mStartButton, b, c)) {
+                    if (IsPointInTouchArea(mStartButton, touchX, touchY)) {
                         func_0208df44(mStartButton, 0, 2, 1, 0, 0);
                         mSubScrollState = SCROLL_STATE_OUT;
                         mStep = 5;
@@ -4648,7 +4651,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
             }
             break;
         case 7:
-            if (IsBackPressed(b, c)) {
+            if (IsBackPressed(touchX, touchY)) {
                 if (mSubScrollState == 0) {
                     func_0208df44(mBackButton, 0, 2, 1, 0, 0);
                     mMainScrollState = SCROLL_STATE_OUT;
@@ -4707,15 +4710,15 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
                             if (mTimer != 0) {
                                 mTimer -= 1;
                             } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-                                s32 r;
+                                s32 readyPeerCount;
                                 mFgmHandle.Play(29);
-                                r = CountReadyPeers();
-                                if (r == 1) {
+                                readyPeerCount = CountReadyPeers();
+                                if (readyPeerCount == 1) {
                                     mPeerCount = 0;
                                     DisconnectOtherPeers(GetReadyPeerId(0));
                                     mStep = 8;
                                 } else {
-                                    mPeerCount = r;
+                                    mPeerCount = readyPeerCount;
                                     mStep = 9;
                                 }
                                 mMainScrollState = SCROLL_STATE_OUT;
@@ -4747,8 +4750,8 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
             }
             break;
         case 8: {
-            vu16 d = 0;
-            MIi_CpuClear16(d, mReceiveBuffer, 4);
+            vu16 fillValue = 0;
+            MIi_CpuClear16(fillValue, mReceiveBuffer, 4);
             StartTransferReceive(mReceiveBuffer);
             mStep = 9;
             break;
@@ -4781,16 +4784,16 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
-    s32 f = 1;
+FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
+    s32 rowsStill = 1;
     s32 i;
     s32 j;
-    s32 n;
-    s32 k;
-    vu16 z;
-    u8 z2;
-    u16 *e;
-    CursorObjBase *o;
+    s32 visibleCount;
+    s32 firstRow;
+    vu16 fillValue;
+    u8 delayTimer;
+    u16 *idText;
+    CursorObjBase *button;
     PlaceAntennaIcon();
     switch (mStep) {
         case 0:
@@ -4809,9 +4812,9 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
                 }
                 for (i = 0; i < mListCount; i++) {
                     mPeerIds[i] = GetReadyPeerId(i);
-                    e = BuildPeerIdText(mPeerIds[i]);
+                    idText = BuildPeerIdText(mPeerIds[i]);
                     for (j = 0;; j++) {
-                        mPeerIdTexts[i][j] = e[j];
+                        mPeerIdTexts[i][j] = idText[j];
                         if (mPeerIdTexts[i][j] == 0) {
                             break;
                         }
@@ -4837,36 +4840,36 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
             }
             break;
         case 4:
-            UpdateList(b, c, mListNames);
+            UpdateList(touchX, touchY, mListNames);
             if (mEntryIndex != -1) {
                 mPeerCount = mScroll + mEntryIndex;
                 DisconnectOtherPeers(mPeerIds[mPeerCount]);
                 func_0208df44(mListButtons[(mScroll + mEntryIndex) % 5], 0, 2, 2, 0, 0);
                 mStep = 5;
                 mFgmHandle.Play(0x23);
-            } else if (IsBackPressed(b, c)) {
-                func_0208df44(mBackButton, 0, 2, f, 0, 0);
-                mSubScrollState = f;
+            } else if (IsBackPressed(touchX, touchY)) {
+                func_0208df44(mBackButton, 0, 2, rowsStill, 0, 0);
+                mSubScrollState = rowsStill;
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             }
             break;
         case 5:
-            z = 0;
-            MIi_CpuClear16(z, mReceiveBuffer, 4);
+            fillValue = 0;
+            MIi_CpuClear16(fillValue, mReceiveBuffer, 4);
             StartTransferReceive(mReceiveBuffer);
             mStep = 8;
             break;
         case 8:
             if (mListButtons[(mScroll + mEntryIndex) % 5]->mPressTimer == 0) {
-                n = 4;
+                visibleCount = 4;
                 if (mListCount < 5) {
-                    n = mListCount;
+                    visibleCount = mListCount;
                 }
-                z2 = 0;
-                for (i = 0; i < n; i++) {
+                delayTimer = 0;
+                for (i = 0; i < visibleCount; i++) {
                     j = GetObjX(mListButtons[i]);
-                    func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, z2, 8);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, delayTimer, 8);
                 }
                 func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
                 mScrollBar.func_v1(1);
@@ -4875,14 +4878,14 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
             break;
         case 9:
             i = 0;
-            k = mScroll;
+            firstRow = mScroll;
             for (; i < 4; i++) {
-                o = mListButtons[(k + i) % 5];
-                if (o->mUnk_7c != 0 || o->mUnk_7b != 0) {
-                    f = 0;
+                button = mListButtons[(firstRow + i) % 5];
+                if (button->mUnk_7c != 0 || button->mUnk_7b != 0) {
+                    rowsStill = 0;
                 }
             }
-            if (f == 1) {
+            if (rowsStill == 1) {
                 if (mSubScrollState == 0) {
                     ReleaseListButtons();
                     if (mListNames != 0) {
@@ -4903,14 +4906,14 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
                 if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
-                n = 4;
+                visibleCount = 4;
                 if (mListCount < 5) {
-                    n = mListCount;
+                    visibleCount = mListCount;
                 }
-                z2 = 0;
-                for (i = 0; i < n; i++) {
+                delayTimer = 0;
+                for (i = 0; i < visibleCount; i++) {
                     j = GetObjX(mListButtons[i]);
-                    func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, z2, 8);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, delayTimer, 8);
                 }
                 func_0208e020(mListButtons[(mScroll + 4) % 5], 1);
                 mScrollBar.func_v1(1);
@@ -4918,20 +4921,20 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
             }
             break;
         case 11:
-            k = 0;
+            firstRow = 0;
             for (i = 0; i < 4; i++) {
                 if (mListButtons != 0) {
-                    o = mListButtons[(mScroll + i) % 5];
-                    if (o != 0) {
-                        if (o->mUnk_7c != 0 || o->mUnk_7b != 0) {
-                            f = k;
+                    button = mListButtons[(mScroll + i) % 5];
+                    if (button != 0) {
+                        if (button->mUnk_7c != 0 || button->mUnk_7b != 0) {
+                            rowsStill = firstRow;
                         }
                     } else {
-                        f = 1;
+                        rowsStill = 1;
                     }
                 }
             }
-            if (f == 1) {
+            if (rowsStill == 1) {
                 if (mSubScrollState == 0) {
                     ReleaseListButtons();
                     if (mListNames != 0) {
@@ -4955,19 +4958,19 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 b, s32 c) {
             if (mMainScrollState == 0) {
                 if (mTimer != 0) {
                     mTimer--;
-                } else if (IsBackPressed(b, c)) {
-                    func_0208df44(mBackButton, 0, 2, f, 0, 0);
+                } else if (IsBackPressed(touchX, touchY)) {
+                    func_0208df44(mBackButton, 0, 2, rowsStill, 0, 0);
                     mFgmHandle.Play(0x20);
-                    mMainScrollState = f;
+                    mMainScrollState = rowsStill;
                     if (mSubScrollX != 0x100) {
-                        mSubScrollState = f;
+                        mSubScrollState = rowsStill;
                     }
                     mStep = 11;
                 } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
                     mFgmHandle.Play(0x20);
-                    mMainScrollState = f;
+                    mMainScrollState = rowsStill;
                     if (mSubScrollX != 0x100) {
-                        mSubScrollState = f;
+                        mSubScrollState = rowsStill;
                     }
                     mStep = 11;
                 }
@@ -5543,7 +5546,7 @@ static inline void SetPasswordAcceptWindow0Planes(s32 planes, BOOL useEffect) {
     reg_G2_WININ = value;
 }
 
-FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 b, s32 c) {
+FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
     if (mPasswordKeys != 0) {
         mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
@@ -5592,8 +5595,8 @@ FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 b, s32 c) {
     return 0;
 }
 
-FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 b, s32 c) {
-    s32 s;
+FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
+    s32 saveResult;
     if (mPasswordKeys != 0) {
         mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
@@ -5624,18 +5627,18 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 b, s32 c) {
             break;
         case 13:
             if (mSaveRunning != 0) {
-                s = AdvanceSaveRequests(gSaveFileMgr);
-                if (s == 0) {
+                saveResult = AdvanceSaveRequests(gSaveFileMgr);
+                if (saveResult == 0) {
                     mSaveRunning = 0;
                 }
             }
             if (mSaveRunning == 0) {
                 mSaveCopy = (GameData *) ::operator new(0x260c);
                 BuildCommonData(gGameData, mSaveCopy);
-                s = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
+                saveResult = WriteSaveFile(gSaveFileMgr, mSaveCopy, 0x260c, 0, 0);
                 mStep = 14;
             }
-            switch (s) {
+            switch (saveResult) {
                 case 3:
                 case 4:
                 case 5:
@@ -5725,9 +5728,9 @@ void ModeCommu::ShowTextWindow(s32 showButtons, s32 left, s32 top, s32 right, s3
     reg_G2_WIN0H = ((left << 8) & 0xff00) | (right & 0xff);
     reg_G2_WIN0V = ((top << 8) & 0xff00) | (bottom & 0xff);
     reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
-    u32 t = (reg_G2_WINOUT & ~0x3f) | 0x1d;
-    t |= 0x20;
-    reg_G2_WINOUT = t;
+    u32 winOut = (reg_G2_WINOUT & ~0x3f) | 0x1d;
+    winOut |= 0x20;
+    reg_G2_WINOUT = winOut;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 31, -8);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1f00;
@@ -5738,37 +5741,37 @@ void ModeCommu::ShowTextWindow(s32 showButtons, s32 left, s32 top, s32 right, s3
 }
 
 BOOL ModeCommu::UpdatePrompt() {
-    s32 r;
+    s32 pressedButton;
     if (func_0208e8bc(&mPromptButtons) && (mAnswer == PROMPT_ANSWER_NONE)) {
-        r = -1;
+        pressedButton = -1;
         if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-            r = func_0208ea70(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
+            pressedButton = func_0208ea70(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         } else if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
             if (GetPressedKeys(&gInputMgr->mInput) & 1) {
                 if (func_0208eac8(&mPromptButtons, 14) != -1) {
-                    r = 14;
+                    pressedButton = 14;
                 } else {
-                    r = 35;
+                    pressedButton = 35;
                 }
             } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
                 if (func_0208eac8(&mPromptButtons, 15) != -1) {
-                    r = 15;
+                    pressedButton = 15;
                 } else {
-                    r = 36;
+                    pressedButton = 36;
                 }
             }
         }
-        switch (r) {
+        switch (pressedButton) {
             case 14:
             case 35:
                 mFgmHandle.Play(33);
-                func_0208e938(&mPromptButtons, (u8) r, 6, 6, 2, 10, 5);
+                func_0208e938(&mPromptButtons, (u8) pressedButton, 6, 6, 2, 10, 5);
                 mAnswer = PROMPT_ANSWER_YES;
                 return TRUE;
             case 15:
             case 36:
                 mFgmHandle.Play(32);
-                func_0208e938(&mPromptButtons, (u8) r, 6, 6, 2, 10, 5);
+                func_0208e938(&mPromptButtons, (u8) pressedButton, 6, 6, 2, 10, 5);
                 mAnswer = PROMPT_ANSWER_NO;
                 return TRUE;
         }
@@ -5809,7 +5812,7 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
     s32 pos = 1;
     s32 i;
     s32 oldScroll;
-    s32 g;
+    s32 buttonX;
     s32 edgeRow;
     s32 z;
     s32 y;
@@ -5839,20 +5842,20 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
                 for (i = 0; i < 5; i++) {
                     PrintListButtonText((mScroll + i) % 5, names[mScroll + i]);
                     func_0208e020(mListButtons[(mScroll + i) % 5], z);
-                    g = GetObjX(mListButtons[0]);
-                    func_0208e140(mListButtons[(mScroll + i) % 5], g, i * 28 + 44);
-                    g = GetObjX(mListButtons[i]);
-                    func_0208e468(mListButtons[(mScroll + i) % 5], g, (i - 1) * 28 + 44, y, 8);
+                    buttonX = GetObjX(mListButtons[0]);
+                    func_0208e140(mListButtons[(mScroll + i) % 5], buttonX, i * 28 + 44);
+                    buttonX = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], buttonX, (i - 1) * 28 + 44, y, 8);
                 }
             } else {
-                g = GetObjX(mListButtons[0]);
-                func_0208e140(mListButtons[edgeRow], (s16) g, 156);
+                buttonX = GetObjX(mListButtons[0]);
+                func_0208e140(mListButtons[edgeRow], (s16) buttonX, 156);
                 PrintListButtonText(edgeRow, names[mScroll + 4]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    g = GetObjX(mListButtons[i]);
-                    func_0208e468(mListButtons[(mScroll + i) % 5], g, (i - 1) * 28 + 44, z, 8);
+                    buttonX = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], buttonX, (i - 1) * 28 + 44, z, 8);
                     func_0208e020(mListButtons[(mScroll + i) % 5], y);
                 }
             }
@@ -5865,20 +5868,20 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
                 for (i = 0; i < 5; i++) {
                     PrintListButtonText((mScroll + i) % 5, names[mScroll + i]);
                     func_0208e020(mListButtons[(mScroll + i) % 5], z);
-                    g = GetObjX(mListButtons[0]);
-                    func_0208e140(mListButtons[(mScroll + i) % 5], g, (i - 1) * 28 + 44);
-                    g = GetObjX(mListButtons[i]);
-                    func_0208e468(mListButtons[(mScroll + i) % 5], g, i * 28 + 44, y, 8);
+                    buttonX = GetObjX(mListButtons[0]);
+                    func_0208e140(mListButtons[(mScroll + i) % 5], buttonX, (i - 1) * 28 + 44);
+                    buttonX = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], buttonX, i * 28 + 44, y, 8);
                 }
             } else {
-                g = GetObjX(mListButtons[0]);
-                func_0208e140(mListButtons[edgeRow], (s16) g, 16);
+                buttonX = GetObjX(mListButtons[0]);
+                func_0208e140(mListButtons[edgeRow], (s16) buttonX, 16);
                 PrintListButtonText(edgeRow, names[mScroll - 1]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    g = GetObjX(mListButtons[i]);
-                    func_0208e468(mListButtons[(mScroll + i) % 5], g, ((i + 1) % 5) * 28 + 44, z, 8);
+                    buttonX = GetObjX(mListButtons[i]);
+                    func_0208e468(mListButtons[(mScroll + i) % 5], buttonX, ((i + 1) % 5) * 28 + 44, z, 8);
                     func_0208e020(mListButtons[(mScroll + i) % 5], y);
                 }
                 mScroll--;
@@ -5952,7 +5955,7 @@ inline SubTextureObj::SubTextureObj() : Obj(0x60) {
 
 // today's day number counted from the stored date: 1 on that day or before it, at most 999
 s32 ModeCommu::CountDaysSinceStoredDate() {
-    s32 r = 1;
+    s32 dayCount = 1;
     u32 year;
     s32 month;
     u32 day;
@@ -5968,21 +5971,21 @@ s32 ModeCommu::CountDaysSinceStoredDate() {
             return 1;
         }
         if (year != today[0]) {
-            u32 h = year + 3 >> 2;
-            u32 k = today[0] + 3 >> 2;
-            days += h * 366 + (year - h) * 365;
-            todayDays += k * 366 + (today[0] - k) * 365;
+            u32 stampLeapYearCount = year + 3 >> 2;
+            u32 currentLeapYearCount = today[0] + 3 >> 2;
+            days += stampLeapYearCount * 366 + (year - stampLeapYearCount) * 365;
+            todayDays += currentLeapYearCount * 366 + (today[0] - currentLeapYearCount) * 365;
         }
         days += CountDaysInMonths(year, 1, month);
         todayDays += CountDaysInMonths(today[0], 1, today[1]);
         todayDays -= days;
         if (todayDays > 998) {
-            r = 999;
+            dayCount = 999;
         } else if (todayDays > 0) {
-            r += todayDays;
+            dayCount += todayDays;
         }
     }
-    return r;
+    return dayCount;
 }
 
 s32 ModeCommu::CountDaysInMonths(s32 year, s32 month, s32 endMonth) {
@@ -6059,8 +6062,8 @@ void ModeCommu::SetupWireless() {
     u32 lowGroup;
     s32 i;
     s32 j;
-    PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-    u16 *name = g->mName;
+    PlayerRecord *playerRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
+    u16 *name = playerRecord->mName;
     __clear(idText, 20);
     SplitIntoFourDigitGroups(gGameData->mRandomPlayerId, &highGroup, &lowGroup);
     for (i = 3; i >= 0; i--) {

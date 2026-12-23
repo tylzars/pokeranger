@@ -61,14 +61,14 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
 }
 
 ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
-    GameData *d;
-    GameData *e;
+    GameData *saveCopy;
+    GameData *gameData;
     mCurrentStateWord = 0;
     mSaveBuffer = (GameData *) ::operator new((sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
-    d = mSaveBuffer;
-    e = gGameData;
-    *(GameDataCopy *) d = *(GameDataCopy *) e;
-    *(SaveDataCopy *) &d->mSaveData = *(SaveDataCopy *) &e->mSaveData;
+    saveCopy = mSaveBuffer;
+    gameData = gGameData;
+    *(GameDataCopy *) saveCopy = *(GameDataCopy *) gameData;
+    *(SaveDataCopy *) &saveCopy->mSaveData = *(SaveDataCopy *) &gameData->mSaveData;
     DC_FlushRange(&mSaveBuffer, (sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
     FadeInMainScreen(this, 1);
     FadeInSubScreen(this, 1);

@@ -304,62 +304,62 @@ void ModeTitle::UpdateVolumeFade() {
     }
 }
 
-MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
-    : MenuBase(a), mSaveFrontFile(0), mSaveBgFile(0), mSaveFrontBg(0), mSaveBg(0), mCharsBlock(0), mPaletteBlock(0),
-      mMessageWindow(0), mPromptButtons(32, 2), mSaveResult(7), mMessageArgText(0), mRankIconFile(0), mSaveIconFile(0),
-      mSaveSelectIconFile(0), mWirelessIconFile(0), mRnetIconFile(0), mSaveIcon(0), mSaveSelectIcon(0),
-      mWirelessIcon(0), mRnetIcon(0), mInputDelayTimer(0), mReturnTimer(1200), mUnk_7008(0), mBlinkTimer(60),
-      mMenuKind(FILE_MENU_KIND_NEW), mChoice(0), mState(FILE_SELECT_STATE_ENTER), mShowsTitleFirst(1) {
-    vu16 z;
-    SaveData *g;
+MenuFileSelect::MenuFileSelect(const Unk020737c8D &params, s32 isFirstMenu)
+    : MenuBase(params), mSaveFrontFile(0), mSaveBgFile(0), mSaveFrontBg(0), mSaveBg(0), mCharsBlock(0),
+      mPaletteBlock(0), mMessageWindow(0), mPromptButtons(32, 2), mSaveResult(7), mMessageArgText(0), mRankIconFile(0),
+      mSaveIconFile(0), mSaveSelectIconFile(0), mWirelessIconFile(0), mRnetIconFile(0), mSaveIcon(0),
+      mSaveSelectIcon(0), mWirelessIcon(0), mRnetIcon(0), mInputDelayTimer(0), mReturnTimer(1200), mUnk_7008(0),
+      mBlinkTimer(60), mMenuKind(FILE_MENU_KIND_NEW), mChoice(0), mState(FILE_SELECT_STATE_ENTER), mShowsTitleFirst(1) {
+    vu16 fillValue;
+    SaveData *saveData;
     s32 i;
-    MessageWindowParams t;
-    FileMenuItem *p;
+    MessageWindowParams windowParams;
+    FileMenuItem *menuItems;
     FileMenuItem *row;
-    ModeTitleMsgWindow *o;
-    ModeTitleMsgWindow *x;
-    u8 c1 = 0;
-    ModeTitleMsgWindow *c2 = 0;
-    s32 c3 = 0;
-    s32 c4 = 0;
+    ModeTitleMsgWindow *itemWindow;
+    ModeTitleMsgWindow *storedWindow;
+    u8 touchDisabled = 0;
+    ModeTitleMsgWindow *noWindow = 0;
+    s32 textOrigin = 0;
+    s32 zero = 0;
     mBlankPalette = AllocBlock(32);
-    z = 0;
-    MIi_CpuClear16(z, mBlankPalette, 32);
+    fillValue = 0;
+    MIi_CpuClear16(fillValue, mBlankPalette, 32);
     mPaletteBlock = AllocInRange(gRangeAllocator, 32, 0);
     QueueCallThreeArgs(gCallQueue, 103, (s32) mBlankPalette, (*mPaletteBlock)->mStart, 32);
     for (i = 0; i < 10; i++) {
         mRankIcons[i] = NULL;
     }
-    g = GetSaveData(gGameData);
-    mRankIconCount = g->mRank;
-    mPlaySeconds = *(u64 *) &g->mPlayStats.mStatValues / 60;
+    saveData = GetSaveData(gGameData);
+    mRankIconCount = saveData->mRank;
+    mPlaySeconds = *(u64 *) &saveData->mPlayStats.mStatValues / 60;
     MI_CpuFill8(&mPlayerName, 0, 0x38);
     for (i = 0; i < 27; i++) {
         if (i < 16) {
-            u16 c = g->mName.mChars[i];
-            if (c == 0 && i < 27) {
+            u16 nameChar = saveData->mName.mChars[i];
+            if (nameChar == 0 && i < 27) {
                 mPlayerName[i] = 32;
             } else {
-                mPlayerName[i] = c;
+                mPlayerName[i] = nameChar;
             }
         } else {
             mPlayerName[i] = 32;
         }
     }
     if (IsRengerNetUnlocked(gGameData) == 0) {
-        if (g->mPlayStats.mIsWritten != 0) {
+        if (saveData->mPlayStats.mIsWritten != 0) {
             mMenuKind = FILE_MENU_KIND_SAVE;
         } else {
             mMenuKind = FILE_MENU_KIND_NEW;
         }
     } else {
-        if (g->mPlayStats.mIsWritten != 0) {
+        if (saveData->mPlayStats.mIsWritten != 0) {
             mMenuKind = FILE_MENU_KIND_SAVE_COMMU;
         } else {
             mMenuKind = FILE_MENU_KIND_NEW_COMMU;
         }
     }
-    if (b != 0) {
+    if (isFirstMenu != 0) {
         mSaveResult = ReadSaveFile(gSaveFileMgr, &mUnk_3edc, 0x30d4, 2);
         switch (mSaveResult) {
             case 0:
@@ -373,42 +373,42 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
                 break;
         }
     }
-    t.mBgNumber = 6;
-    t.mCol = 1;
-    t.mRow = 1;
-    t.mWidth = 30;
-    t.mHeight = 3;
-    MessageColors t1 = gFileMenuTextColors;
-    t.mTextColors = t1;
-    MessageColors t2 = gFileMenuHighlightColors;
-    t.mHighlightColors = t2;
-    t.mFontId = 0;
-    t.mStyle = gGameData->mMessageWindowStyle;
-    p = gFileMenuTables[mMenuKind];
+    windowParams.mBgNumber = 6;
+    windowParams.mCol = 1;
+    windowParams.mRow = 1;
+    windowParams.mWidth = 30;
+    windowParams.mHeight = 3;
+    MessageColors textColors = gFileMenuTextColors;
+    windowParams.mTextColors = textColors;
+    MessageColors highlightColors = gFileMenuHighlightColors;
+    windowParams.mHighlightColors = highlightColors;
+    windowParams.mFontId = 0;
+    windowParams.mStyle = gGameData->mMessageWindowStyle;
+    menuItems = gFileMenuTables[mMenuKind];
     for (i = 0; i < 4; i++) {
-        row = &p[i];
+        row = &menuItems[i];
         if (row->mHeight != 0) {
-            t.mRow += row->mMarginTop;
-            t.mHeight = row->mHeight - 2;
-            o = new ModeTitleMsgWindow(&t, row->mChoice, c1);
-            mItemWindows[i] = o;
-            SetMessageTextOrigin(mItemWindows[i], c3, c3);
-            x = mItemWindows[i];
-            x->mCharSpacing = 3;
-            x->mLineSpacing = c4;
-            mItemWindows[i]->mCharDelay = c4;
-            x = mItemWindows[i];
-            x->mKeyWaitFgmNumber = c4;
-            x->mEndFgmNumber = c4;
-            SetupItemWindow(i, c4);
-            t.mRow += row->mHeight;
+            windowParams.mRow += row->mMarginTop;
+            windowParams.mHeight = row->mHeight - 2;
+            itemWindow = new ModeTitleMsgWindow(&windowParams, row->mChoice, touchDisabled);
+            mItemWindows[i] = itemWindow;
+            SetMessageTextOrigin(mItemWindows[i], textOrigin, textOrigin);
+            storedWindow = mItemWindows[i];
+            storedWindow->mCharSpacing = 3;
+            storedWindow->mLineSpacing = zero;
+            mItemWindows[i]->mCharDelay = zero;
+            storedWindow = mItemWindows[i];
+            storedWindow->mKeyWaitFgmNumber = zero;
+            storedWindow->mEndFgmNumber = zero;
+            SetupItemWindow(i, zero);
+            windowParams.mRow += row->mHeight;
         } else {
-            mItemWindows[i] = c2;
+            mItemWindows[i] = noWindow;
         }
     }
     LoadMenuSaveBg();
     LoadIcons();
-    if (b == 0) {
+    if (isFirstMenu == 0) {
         mShowsTitleFirst = FALSE;
     }
 }
@@ -491,16 +491,16 @@ s32 MenuFileSelect::UpdateMenu() {
             mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
                 case 0: {
-                    u16 *p;
+                    u16 *argText;
                     if (mUnk_3edc.mScenarioNameId != 0) {
-                        p = GetKindText(gMessageTextMgr, 7, mUnk_3edc.mScenarioNameId);
+                        argText = GetKindText(gMessageTextMgr, 7, mUnk_3edc.mScenarioNameId);
                     } else {
-                        p = GetKindText(gMessageTextMgr, 5, mUnk_3edc.mMapNameId);
+                        argText = GetKindText(gMessageTextMgr, 5, mUnk_3edc.mMapNameId);
                     }
                     if (mMessageArgText == NULL) {
                         mMessageArgText = (u16 *) AllocBlock(0x50);
                     }
-                    MIi_CpuCopy16(p, mMessageArgText, 0x28);
+                    MIi_CpuCopy16(argText, mMessageArgText, 0x28);
                     gMessageTextMgr->mText1 = mMessageArgText;
                     mState = FILE_SELECT_STATE_ENTER;
                     break;
@@ -557,10 +557,10 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             CloseMessageWindow(6);
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-                MessageWindow *p = mMessageWindow;
-                if (p != NULL) {
-                    p->MessageWindow::~MessageWindow();
-                    ::operator delete(p);
+                MessageWindow *window = mMessageWindow;
+                if (window != NULL) {
+                    window->MessageWindow::~MessageWindow();
+                    ::operator delete(window);
                 }
             }
             StartSubFadeToBlack(this, 30);
@@ -674,13 +674,13 @@ s32 MenuFileSelect::UpdateMenu() {
                     mChoice = mItemWindows[i]->mChoice;
                     SetupItemWindow(i, TRUE);
                     FileMenuItem *row = &gFileMenuTables[mMenuKind][i];
-                    u32 a = row->mDimTop;
-                    if (a != 0 || row->mDimBottom != 0) {
-                        u32 b = row->mDimBottom;
+                    u32 dimTop = row->mDimTop;
+                    if (dimTop != 0 || row->mDimBottom != 0) {
+                        u32 dimBottom = row->mDimBottom;
                         reg_G2S_DB_WIN0H = 255;
-                        reg_G2S_DB_WIN0V = ((a << 8) & 0xff00) | (b & 255);
-                        u32 w = (reg_G2S_DB_WININ & ~0x3f) | 0x1f;
-                        reg_G2S_DB_WININ = w | 0x20;
+                        reg_G2S_DB_WIN0V = ((dimTop << 8) & 0xff00) | (dimBottom & 255);
+                        u32 winIn = (reg_G2S_DB_WININ & ~0x3f) | 0x1f;
+                        reg_G2S_DB_WININ = winIn | 0x20;
                         reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x1f;
                         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffff1fff) | 0x2000;
                         G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 16, -8);
@@ -776,31 +776,31 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_RESUME_ANSWER;
             break;
         case FILE_SELECT_STATE_RESUME_ANSWER: {
-            s32 t = GetMenuPick(touchX, touchY);
-            switch (t) {
+            s32 menuPick = GetMenuPick(touchX, touchY);
+            switch (menuPick) {
                 case 14:
                     mUnk_0004.Play(36);
-                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-                        MessageWindow *p = mMessageWindow;
-                        if (p != NULL) {
-                            p->MessageWindow::~MessageWindow();
-                            ::operator delete(p);
+                        MessageWindow *window = mMessageWindow;
+                        if (window != NULL) {
+                            window->MessageWindow::~MessageWindow();
+                            ::operator delete(window);
                         }
                     }
                     break;
                 case 15:
                     mUnk_0004.Play(37);
-                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-                        MessageWindow *p = mMessageWindow;
-                        if (p != NULL) {
-                            p->MessageWindow::~MessageWindow();
-                            ::operator delete(p);
+                        MessageWindow *window = mMessageWindow;
+                        if (window != NULL) {
+                            window->MessageWindow::~MessageWindow();
+                            ::operator delete(window);
                         }
                     }
             }
@@ -843,31 +843,31 @@ s32 MenuFileSelect::UpdateMenu() {
             mState = FILE_SELECT_STATE_DISCARD_ANSWER;
             break;
         case FILE_SELECT_STATE_DISCARD_ANSWER: {
-            s32 t = GetMenuPick(touchX, touchY);
-            switch (t) {
+            s32 menuPick = GetMenuPick(touchX, touchY);
+            switch (menuPick) {
                 case 14:
                     mUnk_0004.Play(36);
-                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-                        MessageWindow *p = mMessageWindow;
-                        if (p != NULL) {
-                            p->MessageWindow::~MessageWindow();
-                            ::operator delete(p);
+                        MessageWindow *window = mMessageWindow;
+                        if (window != NULL) {
+                            window->MessageWindow::~MessageWindow();
+                            ::operator delete(window);
                         }
                     }
                     break;
                 case 15:
                     mUnk_0004.Play(37);
-                    func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
+                    func_0208e938(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-                        MessageWindow *p = mMessageWindow;
-                        if (p != NULL) {
-                            p->MessageWindow::~MessageWindow();
-                            ::operator delete(p);
+                        MessageWindow *window = mMessageWindow;
+                        if (window != NULL) {
+                            window->MessageWindow::~MessageWindow();
+                            ::operator delete(window);
                         }
                     }
             }
@@ -989,9 +989,9 @@ void MenuFileSelect::StartMenuClose() {
 s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
     if (func_0208e8bc(&mPromptButtons)) {
         if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
-            s32 r = func_0208ea70(&mPromptButtons, x, y);
-            if (r != NULL) {
-                return r;
+            s32 pick = func_0208ea70(&mPromptButtons, x, y);
+            if (pick != NULL) {
+                return pick;
             }
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {

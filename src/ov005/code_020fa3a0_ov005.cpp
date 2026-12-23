@@ -130,23 +130,23 @@ inline Billboard::Billboard(ObjDescEntry *b) {
 
 inline NameselectPlayerS::SubEffect::SubEffect(ObjDescEntry *a) : Billboard(a) {}
 
-NameselectPlayer::NameselectPlayer(u8 a) : mFile(NULL) {
-    DataFile u;
-    CompressibleFile f;
-    ClearDataFile(&u);
-    InitFile(&f);
-    if (a == 0) {
-        OpenCompressibleFile(&f, "mainmenu/icon_hero.dat");
+NameselectPlayer::NameselectPlayer(u8 playerKind) : mFile(NULL) {
+    DataFile data;
+    CompressibleFile file;
+    ClearDataFile(&data);
+    InitFile(&file);
+    if (playerKind == 0) {
+        OpenCompressibleFile(&file, "mainmenu/icon_hero.dat");
     } else {
-        OpenCompressibleFile(&f, "mainmenu/icon_heroine.dat");
+        OpenCompressibleFile(&file, "mainmenu/icon_heroine.dat");
     }
-    mFile = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mFile, 0);
-    DC_FlushRange(mFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mFile, GetFileDataSize(&f));
-    SetBillboardDataAndRestart(*this, (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc"));
-    if (IsNameselectFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    mFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mFile, GetFileDataSize(&file));
+    SetBillboardDataAndRestart(*this, (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc"));
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -167,28 +167,28 @@ void DrawNameselectPlayer(NameselectPlayer *player) {
     player->Draw();
 }
 
-NameselectPlayerS::NameselectPlayerS(u8 a)
-    : mFile(NULL), mEffect(NULL), mPlayerKind(a), mDescIndex(NAMESELECT_PLAYER_DESC_STAND), mFgmTimer(0) {
-    DataFile u;
-    CompressibleFile f;
-    ClearDataFile(&u);
-    InitFile(&f);
+NameselectPlayerS::NameselectPlayerS(u8 playerKind)
+    : mFile(NULL), mEffect(NULL), mPlayerKind(playerKind), mDescIndex(NAMESELECT_PLAYER_DESC_STAND), mFgmTimer(0) {
+    DataFile data;
+    CompressibleFile file;
+    ClearDataFile(&data);
+    InitFile(&file);
     if (mPlayerKind == 0) {
-        OpenCompressibleFile(&f, "player/hero");
+        OpenCompressibleFile(&file, "player/hero");
     } else {
-        OpenCompressibleFile(&f, "player/heroine");
+        OpenCompressibleFile(&file, "player/heroine");
     }
-    mFile = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mFile, 0);
-    DC_FlushRange(mFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mFile, GetFileDataSize(&f));
-    mDescs[NAMESELECT_PLAYER_DESC_STAND] = (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc");
-    mDescs[NAMESELECT_PLAYER_DESC_STAND2] = (ObjDescEntry *) FindDataFileEntry(&u, "stand2ObjDesc");
-    mDescs[NAMESELECT_PLAYER_DESC_POSE] = (ObjDescEntry *) FindDataFileEntry(&u, "poseObjDesc");
-    mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] = (ObjDescEntry *) FindDataFileEntry(&u, "pose_koObjDesc");
+    mFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mFile, GetFileDataSize(&file));
+    mDescs[NAMESELECT_PLAYER_DESC_STAND] = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_STAND2] = (ObjDescEntry *) FindDataFileEntry(&data, "stand2ObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_POSE] = (ObjDescEntry *) FindDataFileEntry(&data, "poseObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] = (ObjDescEntry *) FindDataFileEntry(&data, "pose_koObjDesc");
     SetNameselectPlayerSDesc(this, NAMESELECT_PLAYER_DESC_STAND);
-    if (IsNameselectFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -255,28 +255,28 @@ void DrawNameselectPlayerSEffect(NameselectPlayerS::SubEffect *effect) {
     effect->Draw();
 }
 
-NameselectSetString::NameselectSetString(s32 a) {
-    DataFile u;
-    CompressibleFile f;
-    ObjDescEntry *t;
+NameselectSetString::NameselectSetString(s32 maxLength) {
+    DataFile data;
+    CompressibleFile file;
+    ObjDescEntry *desc;
     mKeyCursor = NULL;
     mPosCursor = NULL;
     mPosBillboard = NULL;
     mCursorFile = NULL;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/charmake_cursor.dat");
-    mCursorFile = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mCursorFile, 0);
-    DC_FlushRange(mCursorFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mCursorFile, GetFileDataSize(&f));
-    t = (ObjDescEntry *) FindDataFileEntry(&u, "standObjDesc");
-    mKeyCursor = new NameselectSetString::NameselectCursor(t);
-    mPosCursor = new NameselectSetString::NameselectCursor(t);
-    mPosBillboard = new NameselectSetString::NameselectCursor(t);
-    Reset(a);
-    if (IsNameselectFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/charmake_cursor.dat");
+    mCursorFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mCursorFile, 0);
+    DC_FlushRange(mCursorFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mCursorFile, GetFileDataSize(&file));
+    desc = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
+    mKeyCursor = new NameselectSetString::NameselectCursor(desc);
+    mPosCursor = new NameselectSetString::NameselectCursor(desc);
+    mPosBillboard = new NameselectSetString::NameselectCursor(desc);
+    Reset(maxLength);
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -458,10 +458,10 @@ void DrawNameselectSetString(NameselectSetString *keys) {
     keys->mPosBillboard->DrawWithAlpha();
 }
 
-NameselectSetString::NameselectCursor::NameselectCursor(ObjDescEntry *b) {
+NameselectSetString::NameselectCursor::NameselectCursor(ObjDescEntry *desc) {
     mAnimId = 0;
     mAlpha = 15;
-    SetBillboardDataAndRestart(*this, b);
+    SetBillboardDataAndRestart(*this, desc);
     SetAnim(&mAnim, mData, mAnimId);
     mDrawFlags |= 1;
 }
@@ -557,65 +557,65 @@ inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
 ModeNameselect::ModeNameselect()
     : mHeap(0x3d000), mMenu(NULL), mSyoumei2File(NULL), mSyoumei1File(NULL), mSyoumei2Bg(0), mSyoumei1Bg(0) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *x;
-    u8 *y;
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *bgDesc;
+    u8 *objDesc;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
-    HeapSwap l(&mHeap);
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/menu_syoumei2.dat");
-    mSyoumei2File = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mSyoumei2File, 0);
-    DC_FlushRange(mSyoumei2File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mSyoumei2File, GetFileDataSize(&f));
-    x = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei2Desc");
+    HeapSwap heapScope(&mHeap);
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/menu_syoumei2.dat");
+    mSyoumei2File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mSyoumei2File, 0);
+    DC_FlushRange(mSyoumei2File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSyoumei2File, GetFileDataSize(&file));
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei2Desc");
     SetBgScreenEntryCount(&mSyoumei2Bg, 0x400);
     SetBgScreenMap(&mSyoumei2Bg, mScreenMaps);
     InitBg(&mSyoumei2Bg, 5, 0x4000, 0x100, 0x400);
-    SetupBg(&mSyoumei2Bg, x, 5, 0, 0);
-    OpenCompressibleFile(&f, "mainmenu/menu_syoumei1.dat");
-    mSyoumei1File = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mSyoumei1File, 0);
-    DC_FlushRange(mSyoumei1File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mSyoumei1File, GetFileDataSize(&f));
-    x = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei1Desc");
+    SetupBg(&mSyoumei2Bg, bgDesc, 5, 0, 0);
+    OpenCompressibleFile(&file, "mainmenu/menu_syoumei1.dat");
+    mSyoumei1File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mSyoumei1File, 0);
+    DC_FlushRange(mSyoumei1File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSyoumei1File, GetFileDataSize(&file));
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei1Desc");
     SetBgScreenEntryCount(&mSyoumei1Bg, 0x400);
     SetBgScreenMap(&mSyoumei1Bg, mScreenMaps + 0x800);
     InitBg(&mSyoumei1Bg, 7, 0x8000, 0xc0, 0x400);
-    SetupBg(&mSyoumei1Bg, x, 7, 0, 0);
+    SetupBg(&mSyoumei1Bg, bgDesc, 7, 0, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
-        OpenCompressibleFile(&f, "mainmenu/icon_hero2.dat");
+        OpenCompressibleFile(&file, "mainmenu/icon_hero2.dat");
     } else {
-        OpenCompressibleFile(&f, "mainmenu/icon_heroine2.dat");
+        OpenCompressibleFile(&file, "mainmenu/icon_heroine2.dat");
     }
-    mIconFile = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mIconFile, 0);
-    DC_FlushRange(mIconFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mIconFile, GetFileDataSize(&f));
-    y = FindDataFileEntry(&u, "standObjDesc");
+    mIconFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mIconFile, 0);
+    DC_FlushRange(mIconFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mIconFile, GetFileDataSize(&file));
+    objDesc = FindDataFileEntry(&data, "standObjDesc");
     mIconObj = new Obj(32);
-    SetObjDesc(mIconObj, y, 2, 1);
+    SetObjDesc(mIconObj, objDesc, 2, 1);
     SetObjAnim(mIconObj, 0);
     SetObjPriority(mIconObj, 1);
     SetObjPosition(mIconObj, 204, 115);
     SetObjReverseParts(mIconObj, TRUE);
-    OpenCompressibleFile(&f, "mainmenu/icon_clip.dat");
-    mClipFile = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mClipFile, 0);
-    DC_FlushRange(mClipFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mClipFile, GetFileDataSize(&f));
-    y = FindDataFileEntry(&u, "standObjDesc");
+    OpenCompressibleFile(&file, "mainmenu/icon_clip.dat");
+    mClipFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mClipFile, 0);
+    DC_FlushRange(mClipFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mClipFile, GetFileDataSize(&file));
+    objDesc = FindDataFileEntry(&data, "standObjDesc");
     mClipObj = new Obj(32);
-    SetObjDesc(mClipObj, y, 1, 1);
+    SetObjDesc(mClipObj, objDesc, 1, 1);
     SetObjAnim(mClipObj, 0);
     SetObjPriority(mClipObj, 0);
     SetObjPosition(mClipObj, 223, 18);
     SetObjReverseParts(mClipObj, TRUE);
     ChangeMenu(31);
-    if (IsNameselectFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -696,41 +696,41 @@ void ModeNameselect::ChangeMenu(s32 menuId) {
     }
 }
 
-MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &a)
-    : MenuBase(a), mSyoumei4File(NULL), mSyoumei3File(NULL), mSyoumei4Bg(0), mSyoumei3Bg(0) {
-    DataFile u;
-    CompressibleFile f;
-    BgDesc *q;
+MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &params)
+    : MenuBase(params), mSyoumei4File(NULL), mSyoumei3File(NULL), mSyoumei4Bg(0), mSyoumei3Bg(0) {
+    DataFile data;
+    CompressibleFile file;
+    BgDesc *desc;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/menu_syoumei4.dat");
-    mSyoumei4File = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mSyoumei4File, 0);
-    DC_FlushRange(mSyoumei4File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mSyoumei4File, GetFileDataSize(&f));
-    q = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei4Desc");
-    q->mChars->mSize = 0x20;
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/menu_syoumei4.dat");
+    mSyoumei4File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mSyoumei4File, 0);
+    DC_FlushRange(mSyoumei4File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSyoumei4File, GetFileDataSize(&file));
+    desc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei4Desc");
+    desc->mChars->mSize = 0x20;
     SetBgScreenEntryCount(&mSyoumei4Bg, 0x400);
     SetBgScreenMap(&mSyoumei4Bg, mSyoumei4ScreenMap);
     InitBg(&mSyoumei4Bg, 2, 0x8000, 0x20, 0x400);
-    SetupBg(&mSyoumei4Bg, q, 2, 0, 0);
-    OpenCompressibleFile(&f, "mainmenu/menu_syoumei3.dat");
-    mSyoumei3File = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mSyoumei3File, 0);
-    DC_FlushRange(mSyoumei3File, GetFileDataSize(&f));
-    LoadDataFileData(&u, mSyoumei3File, GetFileDataSize(&f));
-    q = (BgDesc *) FindDataFileEntry(&u, "menu_syoumei3Desc");
+    SetupBg(&mSyoumei4Bg, desc, 2, 0, 0);
+    OpenCompressibleFile(&file, "mainmenu/menu_syoumei3.dat");
+    mSyoumei3File = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mSyoumei3File, 0);
+    DC_FlushRange(mSyoumei3File, GetFileDataSize(&file));
+    LoadDataFileData(&data, mSyoumei3File, GetFileDataSize(&file));
+    desc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei3Desc");
     SetBgScreenEntryCount(&mSyoumei3Bg, 0x400);
     SetBgScreenMap(&mSyoumei3Bg, mSyoumei3ScreenMap);
     InitBg(&mSyoumei3Bg, 3, 0x8000, 0xc0, 0x400);
-    SetupBg(&mSyoumei3Bg, q, 3, 0, 0);
+    SetupBg(&mSyoumei3Bg, desc, 3, 0, 0);
     PrintLines();
     FadeInMainScreen(this, 30);
     FadeInSubScreen(this, 30);
-    if (IsNameselectFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 
@@ -749,18 +749,18 @@ s32 MenuNameselectBase::UpdateMenu() {
 
 void MenuNameselectBase::PrintLines() {
     s32 i = 0;
-    s32 a24 = 0;
-    s32 a32 = 0;
-    s32 a40 = 0;
-    s32 a48 = 0;
-    s32 a44 = 1;
-    s32 a52 = 1;
-    s32 a56 = 0;
-    s32 a60 = 0;
-    s32 a64 = 0;
-    u16 m = 1;
-    CompressibleFile f;
-    CompressibleFile f2;
+    s32 firstRow = 0;
+    s32 glyphMaxSize = 0;
+    s32 widthMaxSize = 0;
+    s32 falseValue = 0;
+    s32 trueValue = 1;
+    s32 textColor = 1;
+    s32 backColor = 0;
+    s32 textY = 0;
+    s32 charSpacing = 0;
+    u16 tileIndex = 1;
+    CompressibleFile file;
+    CompressibleFile nameFile;
     FontHolder *fontSlot;
     FontHolder *nameFontSlot;
     FontTableRow *fontRow;
@@ -781,7 +781,7 @@ void MenuNameselectBase::PrintLines() {
         fontSlot = gFontHolder;
         if (fontSlot->mFont == NULL) {
             fontRow = gNameselectFontTable;
-            for (j = a24; j < 1; j++) {
+            for (j = firstRow; j < 1; j++) {
                 row = &gNameselectFontTable[j];
                 if (row->mId == 0) {
                     fontRow = row;
@@ -790,39 +790,39 @@ void MenuNameselectBase::PrintLines() {
             }
             fontData = new FontData;
             if (fontData != NULL) {
-                u8 b = fontRow->mGlyphHeight;
+                u8 glyphHeight = fontRow->mGlyphHeight;
                 widthPath = fontRow->mWidthFileName;
                 glyphPath = fontRow->mGlyphFileName;
                 fontData->mCellWidth = fontRow->mCellWidth;
-                fontData->mGlyphHeight = b;
-                InitAndOpenFile(&f, glyphPath);
-                glyphSize = GetFileDataSize(&f);
+                fontData->mGlyphHeight = glyphHeight;
+                InitAndOpenFile(&file, glyphPath);
+                glyphSize = GetFileDataSize(&file);
                 fontData->mGlyphs = (u8 *) AllocBlock(glyphSize);
-                ReadFileData(&f, fontData->mGlyphs, a32);
+                ReadFileData(&file, fontData->mGlyphs, glyphMaxSize);
                 DC_FlushRange(fontData->mGlyphs, glyphSize);
-                OpenCompressibleFile(&f, widthPath);
-                widthSize = GetFileDataSize(&f);
+                OpenCompressibleFile(&file, widthPath);
+                widthSize = GetFileDataSize(&file);
                 fontData->mWidths = (u8 *) AllocBlock(widthSize);
-                ReadFileData(&f, fontData->mWidths, a40);
+                ReadFileData(&file, fontData->mWidths, widthMaxSize);
                 DC_FlushRange(fontData->mWidths, widthSize);
-                if ((f.mStat & 0x10) != 0 ? a44 : a48) {
-                    FS_CloseFile(&f);
+                if ((file.mStat & 0x10) != 0 ? trueValue : falseValue) {
+                    FS_CloseFile(&file);
                 }
             }
             fontSlot->mFont = fontData;
         }
         SetTextFont(&mTextPrinter, fontSlot->mFont);
-        SetTextColors(&mTextPrinter, a52, 2, a56);
+        SetTextColors(&mTextPrinter, textColor, 2, backColor);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         lineText = GetKindText(gMessageTextMgr, 21, gNameselectLineTextIds[i]);
-        SetTextStart(&mTextPrinter, 2, a60);
-        SetTextSpacing(&mTextPrinter, a64, 3);
+        SetTextStart(&mTextPrinter, 2, textY);
+        SetTextSpacing(&mTextPrinter, charSpacing, 3);
         ClearTextBuffer(&mTextPrinter);
         PrintText(&mTextPrinter, lineText);
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-        u32 *w = mTextPrinter.mPixels;
-        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mSyoumei4Bg)), mTextPrinter.mPixelsSize);
-        m += 44;
+        u32 *pixels = mTextPrinter.mPixels;
+        LoadBG2Char(pixels, tileIndex * 32 + GetBlockOffset(GetBgCharsBlock(&mSyoumei4Bg)), mTextPrinter.mPixelsSize);
+        tileIndex += 44;
     }
     SetTextBuffer(&mTextPrinter, 9, 2, mTextPixels);
     nameFontSlot = gFontHolder;
@@ -837,23 +837,23 @@ void MenuNameselectBase::PrintLines() {
         }
         nameFontData = new FontData;
         if (nameFontData != NULL) {
-            u8 b = nameFontRow->mGlyphHeight;
+            u8 nameGlyphHeight = nameFontRow->mGlyphHeight;
             nameWidthPath = nameFontRow->mWidthFileName;
             glyphPath = nameFontRow->mGlyphFileName;
             nameFontData->mCellWidth = nameFontRow->mCellWidth;
-            nameFontData->mGlyphHeight = b;
-            InitAndOpenFile(&f2, glyphPath);
-            glyphSize = GetFileDataSize(&f2);
+            nameFontData->mGlyphHeight = nameGlyphHeight;
+            InitAndOpenFile(&nameFile, glyphPath);
+            glyphSize = GetFileDataSize(&nameFile);
             nameFontData->mGlyphs = (u8 *) AllocBlock(glyphSize);
-            ReadFileData(&f2, nameFontData->mGlyphs, 0);
+            ReadFileData(&nameFile, nameFontData->mGlyphs, 0);
             DC_FlushRange(nameFontData->mGlyphs, glyphSize);
-            OpenCompressibleFile(&f2, nameWidthPath);
-            widthSize = GetFileDataSize(&f2);
+            OpenCompressibleFile(&nameFile, nameWidthPath);
+            widthSize = GetFileDataSize(&nameFile);
             nameFontData->mWidths = (u8 *) AllocBlock(widthSize);
-            ReadFileData(&f2, nameFontData->mWidths, 0);
+            ReadFileData(&nameFile, nameFontData->mWidths, 0);
             DC_FlushRange(nameFontData->mWidths, widthSize);
-            if (IsNameselectFileOpen(&f2) != 0) {
-                FS_CloseFile(&f2);
+            if (IsNameselectFileOpen(&nameFile) != 0) {
+                FS_CloseFile(&nameFile);
             }
         }
         nameFontSlot->mFont = nameFontData;
@@ -865,8 +865,8 @@ void MenuNameselectBase::PrintLines() {
     PrintText(&mTextPrinter, (u16 *) &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]] + 1);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     {
-        u32 *w = mTextPrinter.mPixels;
-        LoadBG2Char(w, m * 32 + GetBlockOffset(GetBgCharsBlock(&mSyoumei4Bg)), mTextPrinter.mPixelsSize);
+        u32 *pixels = mTextPrinter.mPixels;
+        LoadBG2Char(pixels, tileIndex * 32 + GetBlockOffset(GetBgCharsBlock(&mSyoumei4Bg)), mTextPrinter.mPixelsSize);
     }
 }
 
@@ -894,35 +894,35 @@ void MenuNameselectFirst::StartMenuClose() {
     mFadingOut = TRUE;
 }
 
-MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
-    : MenuBase(a), mToumeiFile(NULL), mKeyBgFile(NULL), mToumeiBg(0), mKeyBg(0), mNameWindow(NULL), mKeys(7),
+MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &params)
+    : MenuBase(params), mToumeiFile(NULL), mKeyBgFile(NULL), mToumeiBg(0), mKeyBg(0), mNameWindow(NULL), mKeys(7),
       mPlayer(NULL), mStandTimer(600), mState(NAMESELECT_INPUT_STATE_FADE_IN), mFadingOut(FALSE) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     QueueCallOneArg(gCallQueue, 87, 0);
-    vu16 z = 0;
-    MIi_CpuClear16(z, mName, 32);
+    vu16 fillValue = 0;
+    MIi_CpuClear16(fillValue, mName, 32);
     LoadBgs(0);
-    MessageWindowParams s;
-    s.mBgNumber = 2;
-    s.mCol = 12;
-    s.mRow = 5;
-    s.mWidth = 10;
-    s.mHeight = 2;
-    MessageColors t = {1, 5, 15};
-    s.mTextColors = t;
-    MessageColors u = {3, 5, 15};
-    s.mHighlightColors = u;
-    s.mFontId = 0;
-    s.mStyle = 0;
-    mNameWindow = ::new (::operator new(0x10c)) MessageWindow(&s);
+    MessageWindowParams windowParams;
+    windowParams.mBgNumber = 2;
+    windowParams.mCol = 12;
+    windowParams.mRow = 5;
+    windowParams.mWidth = 10;
+    windowParams.mHeight = 2;
+    MessageColors textColors = {1, 5, 15};
+    windowParams.mTextColors = textColors;
+    MessageColors highlightColors = {3, 5, 15};
+    windowParams.mHighlightColors = highlightColors;
+    windowParams.mFontId = 0;
+    windowParams.mStyle = 0;
+    mNameWindow = ::new (::operator new(0x10c)) MessageWindow(&windowParams);
     SetMessageTextOrigin(mNameWindow, 1, 0);
-    MessageWindow *p = mNameWindow;
-    p->mCharSpacing = 1;
-    p->mLineSpacing = 0;
+    MessageWindow *spacingWindow = mNameWindow;
+    spacingWindow->mCharSpacing = 1;
+    spacingWindow->mLineSpacing = 0;
     mNameWindow->mCharDelay = 0;
-    MessageWindow *q = mNameWindow;
-    q->mKeyWaitFgmNumber = 0;
-    q->mEndFgmNumber = 0;
+    MessageWindow *fgmWindow = mNameWindow;
+    fgmWindow->mKeyWaitFgmNumber = 0;
+    fgmWindow->mEndFgmNumber = 0;
     SetMessageColors(mNameWindow, (MessageColors){1, 7, 0});
     mNameWindow->Reset();
     SetMessageProportional(mNameWindow, 0);
@@ -931,21 +931,21 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     mCamera.mBottom = gNameselectOrthoBounds.mBottom;
     mCamera.mFovSinOrLeft = gNameselectOrthoBounds.mLeft;
     mCamera.mFovCosOrRight = gNameselectOrthoBounds.mRight;
-    Vec3 v;
-    Vec3 w;
-    Vec3 y;
-    Vec3 x;
-    SetVec(&v, 0, 0, 0x1000);
-    SetCameraPosition(&mCamera, &v);
-    SetVec(&w, 0, 0, 0);
-    x.x = w.x;
-    x.y = w.y;
-    x.z = w.z;
-    CopyVec(&mCamera.mLookAt, &x);
-    SetVec(&y, -0x800, 0x400, 0x400);
+    Vec3 cameraPos;
+    Vec3 origin;
+    Vec3 playerPos;
+    Vec3 lookAt;
+    SetVec(&cameraPos, 0, 0, 0x1000);
+    SetCameraPosition(&mCamera, &cameraPos);
+    SetVec(&origin, 0, 0, 0);
+    lookAt.x = origin.x;
+    lookAt.y = origin.y;
+    lookAt.z = origin.z;
+    CopyVec(&mCamera.mLookAt, &lookAt);
+    SetVec(&playerPos, -0x800, 0x400, 0x400);
     mPlayer = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     mPlayer->mDrawFlags &= ~1;
-    SetBillboardPosition(*mPlayer, y);
+    SetBillboardPosition(*mPlayer, playerPos);
     mPlayer->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
     FadeInMainScreen(this, 10);
@@ -1008,15 +1008,15 @@ s32 MenuNameselectInput::UpdateMenu() {
         case NAMESELECT_INPUT_STATE_TYPE:
             if (isDecided != 0) {
                 if (mName[0] == 0) {
-                    u16 *p;
+                    u16 *defaultName;
                     s32 i;
                     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
-                        p = GetKindText(gMessageTextMgr, 21, 0xce0011);
+                        defaultName = GetKindText(gMessageTextMgr, 21, 0xce0011);
                     } else {
-                        p = GetKindText(gMessageTextMgr, 21, 0xce0012);
+                        defaultName = GetKindText(gMessageTextMgr, 21, 0xce0012);
                     }
-                    for (i = 0; p[i] != 0; i++) {
-                        mName[i] = p[i];
+                    for (i = 0; defaultName[i] != 0; i++) {
+                        mName[i] = defaultName[i];
                     }
                     mKeys.mPos = 6;
                 }
@@ -1097,8 +1097,8 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     if (mKeyBgFile == NULL) {
         maxSize = 0;
         if (OpenCompressibleFile(&file, gNameselectKeyBgFiles[0].mPath) != 0) {
-            u32 z = 0;
-            if (GetFileDataSize(&file) > z) {
+            u32 zero = 0;
+            if (GetFileDataSize(&file) > zero) {
                 maxSize = GetFileDataSize(&file);
             }
         }
@@ -1115,17 +1115,17 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     InitBg(&mKeyBg, 3, 0x8000, 128, 0x400);
     SetupBg(&mKeyBg, keyDesc, 3, 0, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 1) {
-        s32 t = (s32) keyDesc->mPalette->mData;
-        QueueCallThreeArgs(gCallQueue, 54, t + 32, (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
+        s32 paletteData = (s32) keyDesc->mPalette->mData;
+        QueueCallThreeArgs(gCallQueue, 54, paletteData + 32, (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
     }
     if (IsNameselectFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
 
-MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
-    : MenuBase(a), mToumeiFile(NULL), mCharmakeBackFile(NULL), mToumeiBg(0), mCharmakeBackBg(0), mMessageWindow(NULL),
-      mPromptButtons(0, 2), mNextMenuId(0), mState(NAMESELECT_CONFIRM_STATE_FADE_IN) {
+MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &params)
+    : MenuBase(params), mToumeiFile(NULL), mCharmakeBackFile(NULL), mToumeiBg(0), mCharmakeBackBg(0),
+      mMessageWindow(NULL), mPromptButtons(0, 2), mNextMenuId(0), mState(NAMESELECT_CONFIRM_STATE_FADE_IN) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     QueueCallOneArg(gCallQueue, 87, 0);
     LoadBgs();
@@ -1134,20 +1134,20 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     mCamera.mBottom = gNameselectOrthoBounds.mBottom;
     mCamera.mFovSinOrLeft = gNameselectOrthoBounds.mLeft;
     mCamera.mFovCosOrRight = gNameselectOrthoBounds.mRight;
-    Vec3 v;
-    Vec3 w;
-    Vec3 y;
-    Vec3 x;
-    SetVec(&v, 0, 0, 0x1000);
-    SetCameraPosition(&mCamera, &v);
-    SetVec(&w, 0, 0, 0);
-    x.x = w.x;
-    x.y = w.y;
-    x.z = w.z;
-    CopyVec(&mCamera.mLookAt, &x);
+    Vec3 cameraPos;
+    Vec3 origin;
+    Vec3 playerPos;
+    Vec3 lookAt;
+    SetVec(&cameraPos, 0, 0, 0x1000);
+    SetCameraPosition(&mCamera, &cameraPos);
+    SetVec(&origin, 0, 0, 0);
+    lookAt.x = origin.x;
+    lookAt.y = origin.y;
+    lookAt.z = origin.z;
+    CopyVec(&mCamera.mLookAt, &lookAt);
     mPlayer = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
-    SetVec(&y, 0, -0x3e0, 0x400);
-    SetBillboardPosition(*mPlayer, y);
+    SetVec(&playerPos, 0, -0x3e0, 0x400);
+    SetBillboardPosition(*mPlayer, playerPos);
     FadeInMainScreen(this, 10);
 }
 
@@ -1179,9 +1179,9 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             if (IsMainScreenFadeDone(this) != 0) {
                 mMessageWindow = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
                 SetupMessageWindowBg(mMessageWindow, 2);
-                MessageWindow *q = mMessageWindow;
-                q->mKeyWaitFgmNumber = 0;
-                q->mEndFgmNumber = 0;
+                MessageWindow *window = mMessageWindow;
+                window->mKeyWaitFgmNumber = 0;
+                window->mEndFgmNumber = 0;
                 mState = NAMESELECT_CONFIRM_STATE_MESSAGE;
             }
             break;
@@ -1217,10 +1217,10 @@ s32 MenuNameselectConfirm::UpdateMenu() {
             break;
         case NAMESELECT_CONFIRM_STATE_FADE_OUT:
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
-                MessageWindow *p = mMessageWindow;
-                if (p != NULL) {
-                    p->MessageWindow::~MessageWindow();
-                    ::operator delete(p);
+                MessageWindow *window = mMessageWindow;
+                if (window != NULL) {
+                    window->MessageWindow::~MessageWindow();
+                    ::operator delete(window);
                 }
             }
             if (IsMenuCloseDone() != 0) {
@@ -1304,30 +1304,30 @@ s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
     return -1;
 }
 
-MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNameselectBase(a) {
-    DataFile u;
-    CompressibleFile f;
-    u8 *x;
+MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &params) : MenuNameselectBase(params) {
+    DataFile data;
+    CompressibleFile file;
+    u8 *objDesc;
     mTimer = 120;
     mState = NAMESELECT_FINISH_STATE_WAIT;
     mFadingOut = FALSE;
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/icon_syoumei.dat");
-    mIconFile = AllocBlock(GetNameselectBufferSize(&f, 1));
-    ReadFileData(&f, mIconFile, 0);
-    DC_FlushRange(mIconFile, GetFileDataSize(&f));
-    LoadDataFileData(&u, mIconFile, GetFileDataSize(&f));
-    x = FindDataFileEntry(&u, "standObjDesc");
+    ClearDataFile(&data);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/icon_syoumei.dat");
+    mIconFile = AllocBlock(GetNameselectBufferSize(&file, 1));
+    ReadFileData(&file, mIconFile, 0);
+    DC_FlushRange(mIconFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mIconFile, GetFileDataSize(&file));
+    objDesc = FindDataFileEntry(&data, "standObjDesc");
     mIconObj = new Obj(64);
-    SetObjDesc(mIconObj, x, 1, 1);
+    SetObjDesc(mIconObj, objDesc, 1, 1);
     SetObjAnim(mIconObj, 0);
     SetObjPriority(mIconObj, 3);
     SetObjPosition(mIconObj, 210, 148);
     SetObjParked(mIconObj, TRUE);
     FadeInMainScreen(this, 10);
-    if (IsNameselectFileOpen(&f) != 0) {
-        FS_CloseFile(&f);
+    if (IsNameselectFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
 }
 

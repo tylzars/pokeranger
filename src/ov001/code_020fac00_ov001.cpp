@@ -476,7 +476,7 @@ void DrawWarningTitleBillboardAlpha(Land2 *owner, WarningTitleBillboard *billboa
 
 // One cloud; phase sets how far out and how large it is drawn.
 void Land2::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
-    WarningTitleBillboard *s;
+    WarningTitleBillboard *unusedBillboard;
     s32 perspective;
     switch (kind) {
         case 0:
