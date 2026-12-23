@@ -62,8 +62,8 @@ void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
         Vec3 velocity;
         Vec3 forward = GetStepHeadingVector(heading);
         velocity = forward;
-        Unk0206a318C first;
-        Unk0206a318C second;
+        EffectHandle first;
+        EffectHandle second;
         ScaleVec(&velocity, -256);
         if (effects.mFirstEffectId != 0) {
             SetEffectHandle(&first, SpawnEffect(&map->mEffectMgr, effects.mFirstEffectId, 0, &start, &velocity, 0,
@@ -79,7 +79,7 @@ void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
 void NopSpawnLandingEffects(Map *map, Vec3 *position) {}
 
 // Spawns the surface effect of the terrain under a character.
-void SpawnSurfaceEffect(Unk0206a318C *handle, Player *character, s32 height, s32 isRiding) {
+void SpawnSurfaceEffect(EffectHandle *handle, Player *character, s32 height, s32 isRiding) {
     Map *map = character->mAccessMap;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);

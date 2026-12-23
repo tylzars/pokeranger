@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void SetEffectPosBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *pos) {
+void SetEffectPosBySerial(EffectMgr *manager, EffectHandle *handle, Vec3 *pos) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial) {

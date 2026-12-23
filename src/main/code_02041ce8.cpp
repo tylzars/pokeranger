@@ -8,9 +8,9 @@
 void Pokemon::SpawnCondition2Effect() {
     Vec3 offset;
     Vec3 position;
-    Unk0206a318C largeHandle;
-    Unk0206a318C smallHandle;
-    Unk0206a318C middleHandle;
+    EffectHandle largeHandle;
+    EffectHandle smallHandle;
+    EffectHandle middleHandle;
     SetVec(&offset, 0, 0, 8);
     position = *GetPosition();
     if (IsLargeSize() != 0) {

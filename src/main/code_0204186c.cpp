@@ -11,7 +11,7 @@ void Pokemon::SetEffectc9(int enable) {
         Vec3 *position = GetPosition();
         Vec3 spawnPos;
         Vec3 offset;
-        Unk0206a318C effect;
+        EffectHandle effect;
         spawnPos.x = position->x;
         spawnPos.y = position->y;
         spawnPos.z = position->z;
@@ -28,7 +28,7 @@ void Pokemon::SetEffectca(int enable) {
         Vec3 *position = GetPosition();
         Vec3 spawnPos;
         Vec3 offset;
-        Unk0206a318C effect;
+        EffectHandle effect;
         spawnPos.x = position->x;
         spawnPos.y = position->y;
         spawnPos.z = position->z;

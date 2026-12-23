@@ -4,6 +4,6 @@
 #pragma thumb on
 
 void Pokemon::SpawnEffecte0At(Vec3 *position) {
-    Unk0206a318C effect;
+    EffectHandle effect;
     SpawnPlainEffect(&effect, this, 0xe0, position, 0, 0, 0xffff);
 }

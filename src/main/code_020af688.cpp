@@ -584,7 +584,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
     s32 characterX;
     s32 characterZ;
     s32 framesLeft;
-    Unk0206a318C *effect;
+    EffectHandle *effect;
     u32 orbitEnd;
     s32 tableIndex;
     s32 growAngle;
@@ -677,7 +677,7 @@ void UpdateEffectOrbit(EffectOrbit *orbit) {
 void StartEffectOrbit(EffectOrbit *orbit, Character *character, u32 count) {
     u32 i;
     s32 spawnArg;
-    Unk0206a318C effect;
+    EffectHandle effect;
     EffectEmitter *spawned;
     EffectOrbitSlot *slot;
     s32 viewCull;

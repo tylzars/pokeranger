@@ -96,9 +96,9 @@
 #include "main/code_0200db4c.h"
 
 inline Unk02048accH::Unk02048accH() {
-    u32 t = OS_GetTick() | 1;
-    mSeed = t;
-    mValue = t;
+    u32 seed = OS_GetTick() | 1;
+    mSeed = seed;
+    mValue = seed;
 }
 
 inline GlobalCollisionList::~GlobalCollisionList() {
@@ -127,9 +127,9 @@ static inline BOOL IsMapParamsArrowsOff(MapParams *params) {
     return FALSE;
 }
 
-static inline BOOL IsMapParamsFgmKept(MapParams *a) {
-    if (a != 0) {
-        return a->mPlayerActionsDisabled != 0;
+static inline BOOL IsMapParamsFgmKept(MapParams *params) {
+    if (params != 0) {
+        return params->mPlayerActionsDisabled != 0;
     }
     return FALSE;
 }
@@ -148,18 +148,19 @@ static inline BOOL IsMapSpeciesCaptured(u8 *captureCounts, s32 i) {
     return FALSE;
 }
 
-Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
-    : MapData(a->mMapId), mFgmList(0, 127), mWeather(this), mCharacterList(0), mPokemonList(0),
-      mEffectMgr(c, d, e, &mHitAreas), mMapBg(0), mSecondMapBg(0), mCaptureLine(0), mFgmFadeState(0), mFgmFadeTimer(0),
-      mFgmFadeDelayTimer(0), mFgmVolume(0x7f000), mDrawHidden(0), mMosaicShakeActive(0), mRevealsHiddenPokemon(0),
-      mIsCompe(a->mIsCompe), mDarkTintRequested(0), mDarkTintActive(0), mGrayTintOn(0), mDimRequested(0), mDimActive(0),
-      mUpdateDisabled(0), mRefCount(1), mMosaicShakeFrames(0), mFgmSequenceActive(0), mUpdateMode(a->mUpdateMode),
-      mEventCount(0), mEvents(0), mYakumonoMessageCount(0), mYakumonoMessages(0) {
-    s32 f;
-    MapCellOverride *p;
-    s32 g;
+Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 emitterCount, s32 fileCacheSize)
+    : MapData(loadParams->mMapId), mFgmList(0, 127), mWeather(this), mCharacterList(0), mPokemonList(0),
+      mEffectMgr(effectCount, emitterCount, fileCacheSize, &mHitAreas), mMapBg(0), mSecondMapBg(0), mCaptureLine(0),
+      mFgmFadeState(0), mFgmFadeTimer(0), mFgmFadeDelayTimer(0), mFgmVolume(0x7f000), mDrawHidden(0),
+      mMosaicShakeActive(0), mRevealsHiddenPokemon(0), mIsCompe(loadParams->mIsCompe), mDarkTintRequested(0),
+      mDarkTintActive(0), mGrayTintOn(0), mDimRequested(0), mDimActive(0), mUpdateDisabled(0), mRefCount(1),
+      mMosaicShakeFrames(0), mFgmSequenceActive(0), mUpdateMode(loadParams->mUpdateMode), mEventCount(0), mEvents(0),
+      mYakumonoMessageCount(0), mYakumonoMessages(0) {
+    s32 mapMessageCount;
+    MapCellOverride *cellOverride;
+    s32 indexOrCount;
     s32 k;
-    MapBgParams s;
+    MapBgParams bgParams;
     ConstructColorFadeEx(&mColorFades[0], 0x7fff, 31);
     ConstructColorFadeEx(&mColorFades[1], 0x7fff, 31);
     ConstructColorFadeEx(&mColorFades[2], 0x7fff, 0);
@@ -167,14 +168,14 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
     ConstructColorFadeEx(&mColorFades[4], 0x7fff, 0);
     mSpecial = 0;
     BindFgmList();
-    if (a->mUnk_0e == 0) {
+    if (loadParams->mUnk_0e == 0) {
         if (mMapId == 264) {
             if (GetVariable(gMissionState, 0x100069) > 0) {
                 SetMapDarkTint(this, 1, 0, 0xffff);
             }
         }
     }
-    if (a->mUnk_0e == 0) {
+    if (loadParams->mUnk_0e == 0) {
         switch (mMapId) {
             case 108:
                 break;
@@ -208,11 +209,11 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
     }
     if (mCollHeader != 0) {
         mCellOverrides = (MapCellOverride *) AllocBlock(0xa000);
-        p = mCellOverrides;
-        for (g = 0; g < 0x800; g++) {
-            p->mPrev = p - 1;
-            p->mNext = p + 1;
-            p++;
+        cellOverride = mCellOverrides;
+        for (indexOrCount = 0; indexOrCount < 0x800; indexOrCount++) {
+            cellOverride->mPrev = cellOverride - 1;
+            cellOverride->mNext = cellOverride + 1;
+            cellOverride++;
         }
         mCellOverrides->mPrev = 0;
         mCellOverrides[0x7ff].mNext = 0;
@@ -221,109 +222,109 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
         mCellOverrides = 0;
         mFreeCellOverrides = 0;
     }
-    mParams = &gMapMgr->mMapParams[a->mMapId];
-    s.mIsBlank = 0;
-    s.mBgNumber = 3;
-    s.mPriority = 2;
-    s.mChars = mBgParts[0].mChars;
-    s.mCharsSize = mBgParts[0].mCharsSize;
-    s.mTileBytes = 0x40;
-    s.mPalette = mBgParts[0].mPalette;
-    s.mPaletteSize = mBgParts[0].mPaletteSize;
-    s.mScreenMap = mBgParts[0].mScreenMap;
-    s.mMapWidth = mBgParts[0].mMapWidth;
-    s.mMapHeight = mBgParts[0].mMapHeight;
-    s.mMapCellWidth = mMapCellWidth;
-    s.mMapCellHeight = mMapCellHeight;
-    s.mCellTiles = mCellTiles;
-    s.mAnimScripts = mAnimScripts;
-    s32 v = gGameData->mPlayerCount;
-    s.mAnimsWriteCopies = v > 1 && a->mReusesLoadedMap == 0;
-    mMapBg = new MapBg(&s);
+    mParams = &gMapMgr->mMapParams[loadParams->mMapId];
+    bgParams.mIsBlank = 0;
+    bgParams.mBgNumber = 3;
+    bgParams.mPriority = 2;
+    bgParams.mChars = mBgParts[0].mChars;
+    bgParams.mCharsSize = mBgParts[0].mCharsSize;
+    bgParams.mTileBytes = 0x40;
+    bgParams.mPalette = mBgParts[0].mPalette;
+    bgParams.mPaletteSize = mBgParts[0].mPaletteSize;
+    bgParams.mScreenMap = mBgParts[0].mScreenMap;
+    bgParams.mMapWidth = mBgParts[0].mMapWidth;
+    bgParams.mMapHeight = mBgParts[0].mMapHeight;
+    bgParams.mMapCellWidth = mMapCellWidth;
+    bgParams.mMapCellHeight = mMapCellHeight;
+    bgParams.mCellTiles = mCellTiles;
+    bgParams.mAnimScripts = mAnimScripts;
+    s32 playerCount = gGameData->mPlayerCount;
+    bgParams.mAnimsWriteCopies = playerCount > 1 && loadParams->mReusesLoadedMap == 0;
+    mMapBg = new MapBg(&bgParams);
     if (mParams->mSecondBgKind != 0 && mBgParts[1].mChars != 0) {
-        s.mIsBlank = 0;
-        s.mBgNumber = 2;
+        bgParams.mIsBlank = 0;
+        bgParams.mBgNumber = 2;
         if (mParams->mSecondBgKind == 1) {
-            s.mPriority = 1;
+            bgParams.mPriority = 1;
         } else {
-            s.mPriority = 3;
+            bgParams.mPriority = 3;
         }
-        s.mChars = mBgParts[1].mChars;
-        s.mCharsSize = mBgParts[1].mCharsSize;
-        s.mTileBytes = 0x40;
-        s.mPalette = mBgParts[1].mPalette;
-        s.mPaletteSize = mBgParts[1].mPaletteSize;
-        s.mScreenMap = mBgParts[1].mScreenMap;
-        s.mMapWidth = mBgParts[1].mMapWidth;
-        s.mMapHeight = mBgParts[1].mMapHeight;
+        bgParams.mChars = mBgParts[1].mChars;
+        bgParams.mCharsSize = mBgParts[1].mCharsSize;
+        bgParams.mTileBytes = 0x40;
+        bgParams.mPalette = mBgParts[1].mPalette;
+        bgParams.mPaletteSize = mBgParts[1].mPaletteSize;
+        bgParams.mScreenMap = mBgParts[1].mScreenMap;
+        bgParams.mMapWidth = mBgParts[1].mMapWidth;
+        bgParams.mMapHeight = mBgParts[1].mMapHeight;
     } else {
-        s.mIsBlank = 1;
-        s.mBgNumber = 2;
-        s.mPriority = 3;
+        bgParams.mIsBlank = 1;
+        bgParams.mBgNumber = 2;
+        bgParams.mPriority = 3;
     }
-    mSecondMapBg = new MapBg(&s);
-    s32 h = 0;
+    mSecondMapBg = new MapBg(&bgParams);
+    s32 isMap112Still = 0;
     if (mMapId == 112) {
         if (IsMapMissionVariableSet(0x100071)) {
-            h = 1;
+            isMap112Still = 1;
         }
     }
-    s32 i = 0;
+    s32 isMap115Still = 0;
     if (mMapId == 115) {
         if (IsMapMissionVariableSet(0x100072)) {
-            i = 1;
+            isMap115Still = 1;
         }
     }
-    if (h == 0 && i == 0) {
-        u8 *x = FindDataFileEntry(mData, "BgAnimDefault");
-        if (x == 0) {
-            x = FindDataFileEntry(mData, "DEFAULT");
+    if (isMap112Still == 0 && isMap115Still == 0) {
+        u8 *bgAnim = FindDataFileEntry(mData, "BgAnimDefault");
+        if (bgAnim == 0) {
+            bgAnim = FindDataFileEntry(mData, "DEFAULT");
         }
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "BgAnimDefault2");
-        if (x == 0) {
-            x = FindDataFileEntry(mData, "DEFAULT2");
+        bgAnim = FindDataFileEntry(mData, "BgAnimDefault2");
+        if (bgAnim == 0) {
+            bgAnim = FindDataFileEntry(mData, "DEFAULT2");
         }
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT3");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT3");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT4");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT4");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT5");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT5");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT6");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT6");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT7");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT7");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT8");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT8");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT9");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT9");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT10");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT10");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
-        x = FindDataFileEntry(mData, "DEFAULT11");
-        if (x != 0) {
-            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) x);
+        bgAnim = FindDataFileEntry(mData, "DEFAULT11");
+        if (bgAnim != 0) {
+            StartMapBgAnimWrapper(mMapBg, (BgAnimCommand *) bgAnim);
         }
     }
     if (mMapId == 199) {
@@ -357,10 +358,10 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
     } else {
         mArrows = 0;
     }
-    g = mCollEntryCount;
-    if (g > 0) {
-        mCollEntryEnabled = (u8 *) AllocBlock(g);
-        for (s32 j = 0; j < g; j++) {
+    indexOrCount = mCollEntryCount;
+    if (indexOrCount > 0) {
+        mCollEntryEnabled = (u8 *) AllocBlock(indexOrCount);
+        for (s32 j = 0; j < indexOrCount; j++) {
             mCollEntryEnabled[j] = 1;
         }
     } else {
@@ -370,10 +371,10 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
         if (mMapId == 45) {
             mCollEntryEnabled[1] = 0;
         }
-        for (k = 0; k < g; k++) {
-            MapCollEntry *m = GetMapCollEntry(k);
-            if (m != 0) {
-                if (m->mKind == 100) {
+        for (k = 0; k < indexOrCount; k++) {
+            MapCollEntry *collEntry = GetMapCollEntry(k);
+            if (collEntry != 0) {
+                if (collEntry->mKind == 100) {
                     mCollEntryEnabled[k] = 0;
                 }
             }
@@ -389,48 +390,48 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
     } else {
         mSpeciesCaptureCounts = 0;
     }
-    u8 *x = 0;
-    if (a->mUnk_0e != 0) {
-        if (a->mIsFreeMode != 0) {
-            x = FindDataFileEntry(mData, "freemode");
-        } else if (a->mUsesCommonEntry != 0) {
-            x = FindDataFileEntry(mData, "common");
-        } else if (a->mMapMissionId != -1) {
-            MissionSpawnEntry *t = (MissionSpawnEntry *) FindDataFileEntry(mData, "mission");
-            if (t != 0) {
-                for (; t->mMissionId != -1; t++) {
-                    if (t->mMissionId == a->mMapMissionId) {
-                        x = t->mSpawnList;
+    u8 *spawnList = 0;
+    if (loadParams->mUnk_0e != 0) {
+        if (loadParams->mIsFreeMode != 0) {
+            spawnList = FindDataFileEntry(mData, "freemode");
+        } else if (loadParams->mUsesCommonEntry != 0) {
+            spawnList = FindDataFileEntry(mData, "common");
+        } else if (loadParams->mMapMissionId != -1) {
+            MissionSpawnEntry *missionEntry = (MissionSpawnEntry *) FindDataFileEntry(mData, "mission");
+            if (missionEntry != 0) {
+                for (; missionEntry->mMissionId != -1; missionEntry++) {
+                    if (missionEntry->mMissionId == loadParams->mMapMissionId) {
+                        spawnList = missionEntry->mSpawnList;
                         break;
                     }
                 }
             }
         }
     } else {
-        s32 w = a->mMapMissionId;
-        if (w == 0) {
-            x = FindDataFileEntry(mData, "freemode");
-        } else if (w != -1) {
-            MissionSpawnEntry *t = (MissionSpawnEntry *) FindDataFileEntry(mData, "mission");
-            if (t != 0) {
-                for (; t->mMissionId != -1; t++) {
-                    if (t->mMissionId == w) {
-                        x = t->mSpawnList;
+        s32 missionId = loadParams->mMapMissionId;
+        if (missionId == 0) {
+            spawnList = FindDataFileEntry(mData, "freemode");
+        } else if (missionId != -1) {
+            MissionSpawnEntry *missionEntry = (MissionSpawnEntry *) FindDataFileEntry(mData, "mission");
+            if (missionEntry != 0) {
+                for (; missionEntry->mMissionId != -1; missionEntry++) {
+                    if (missionEntry->mMissionId == missionId) {
+                        spawnList = missionEntry->mSpawnList;
                         break;
                     }
                 }
             }
         }
-        if (x == 0) {
-            x = FindDataFileEntry(mData, "common");
+        if (spawnList == 0) {
+            spawnList = FindDataFileEntry(mData, "common");
         }
     }
-    if (NopGetSpawnSection(a->mMapId) != 0) {
-        x = NopGetSpawnSection(a->mMapId);
+    if (NopGetSpawnSection(loadParams->mMapId) != 0) {
+        spawnList = NopGetSpawnSection(loadParams->mMapId);
     }
-    mSpawnMgr = new MapSpawnMgr(this, (MapObjectSpawnList *) x, b);
-    mSpecial = CreateMapSpecial(this, b);
-    if (h != 0 || i != 0) {
+    mSpawnMgr = new MapSpawnMgr(this, (MapObjectSpawnList *) spawnList, reloadState);
+    mSpecial = CreateMapSpecial(this, reloadState);
+    if (isMap112Still != 0 || isMap115Still != 0) {
         if (mSpecial != 0) {
             mSpecial->SetFlowKindSpeed(0, 0);
         }
@@ -444,73 +445,73 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
             mSpecial->SetFlowKindSpeed(3, 0);
         }
     }
-    g = gMapMgr->mEventCount;
-    if (g > 0) {
-        s32 f1 = 0;
-        Unk02003260Q *k = gMapMgr->mEvents;
-        for (s32 j = 0; j < g; j++) {
-            Unk02003260Q *m = &k[j];
-            if (m->mMapId == mMapId) {
-                f1++;
+    indexOrCount = gMapMgr->mEventCount;
+    if (indexOrCount > 0) {
+        s32 mapEventCount = 0;
+        Unk02003260Q *allEvents = gMapMgr->mEvents;
+        for (s32 j = 0; j < indexOrCount; j++) {
+            Unk02003260Q *event = &allEvents[j];
+            if (event->mMapId == mMapId) {
+                mapEventCount++;
             }
         }
-        if (f1 > 0) {
-            s32 q = 0;
-            Unk02003260Q *l = (Unk02003260Q *) AllocBlock(f1 * 0x58);
-            for (s32 j = 0; j < g; j++) {
-                Unk02003260Q *m = &k[j];
-                if (m->mMapId == mMapId) {
-                    Unk02003260Q *n = &l[q];
-                    n->mEventId = m->mEventId;
-                    n->mMapId = m->mMapId;
-                    n->mKind = m->mKind;
-                    n->mCorners = m->mCorners;
-                    q++;
-                    n->mConditions = m->mConditions;
+        if (mapEventCount > 0) {
+            s32 eventIndex = 0;
+            Unk02003260Q *mapEvents = (Unk02003260Q *) AllocBlock(mapEventCount * 0x58);
+            for (s32 j = 0; j < indexOrCount; j++) {
+                Unk02003260Q *sourceEvent = &allEvents[j];
+                if (sourceEvent->mMapId == mMapId) {
+                    Unk02003260Q *destEvent = &mapEvents[eventIndex];
+                    destEvent->mEventId = sourceEvent->mEventId;
+                    destEvent->mMapId = sourceEvent->mMapId;
+                    destEvent->mKind = sourceEvent->mKind;
+                    destEvent->mCorners = sourceEvent->mCorners;
+                    eventIndex++;
+                    destEvent->mConditions = sourceEvent->mConditions;
                 }
             }
-            mEvents = l;
-            mEventCount = f1;
+            mEvents = mapEvents;
+            mEventCount = mapEventCount;
         }
     }
-    g = gMapMgr->mYakumonoMessageCount;
-    if (g > 0) {
-        YakumonoMessage *k = gMapMgr->mYakumonoMessages;
-        f = 0;
-        for (s32 j = 0; j < g; j++) {
-            YakumonoMessage *m = &k[j];
-            if (m->mMapId == mMapId) {
-                f++;
+    indexOrCount = gMapMgr->mYakumonoMessageCount;
+    if (indexOrCount > 0) {
+        YakumonoMessage *allMessages = gMapMgr->mYakumonoMessages;
+        mapMessageCount = 0;
+        for (s32 j = 0; j < indexOrCount; j++) {
+            YakumonoMessage *message = &allMessages[j];
+            if (message->mMapId == mMapId) {
+                mapMessageCount++;
             }
         }
-        if (f > 0) {
-            s32 q = 0;
-            YakumonoMessage *l = (YakumonoMessage *) AllocBlock(f * 0x3c);
-            for (s32 j = 0; j < g; j++) {
-                YakumonoMessage *m = &k[j];
-                if (m->mMapId == mMapId) {
-                    YakumonoMessage *n = &l[q];
-                    n->mMessageId = m->mMessageId;
-                    n->mMapId = m->mMapId;
-                    n->mYakumonoId = m->mYakumonoId;
-                    n->mCharacterId = m->mCharacterId;
-                    n->mUnk_0a = m->mUnk_0a;
-                    q++;
-                    n->mUnk_0c = m->mUnk_0c;
+        if (mapMessageCount > 0) {
+            s32 messageIndex = 0;
+            YakumonoMessage *mapMessages = (YakumonoMessage *) AllocBlock(mapMessageCount * 0x3c);
+            for (s32 j = 0; j < indexOrCount; j++) {
+                YakumonoMessage *sourceMessage = &allMessages[j];
+                if (sourceMessage->mMapId == mMapId) {
+                    YakumonoMessage *destMessage = &mapMessages[messageIndex];
+                    destMessage->mMessageId = sourceMessage->mMessageId;
+                    destMessage->mMapId = sourceMessage->mMapId;
+                    destMessage->mYakumonoId = sourceMessage->mYakumonoId;
+                    destMessage->mCharacterId = sourceMessage->mCharacterId;
+                    destMessage->mUnk_0a = sourceMessage->mUnk_0a;
+                    messageIndex++;
+                    destMessage->mUnk_0c = sourceMessage->mUnk_0c;
                 }
             }
-            mYakumonoMessages = l;
-            mYakumonoMessageCount = f;
+            mYakumonoMessages = mapMessages;
+            mYakumonoMessageCount = mapMessageCount;
         }
     }
-    if (b != 0 && b->mMapState.mIsWritten != 0 && b->mMapState.mGrayTintOn != 0) {
-        SetMapGrayTint(this, 1, 0, b->mMapState.mGrayTintColor);
+    if (reloadState != 0 && reloadState->mMapState.mIsWritten != 0 && reloadState->mMapState.mGrayTintOn != 0) {
+        SetMapGrayTint(this, 1, 0, reloadState->mMapState.mGrayTintColor);
     }
-    if (b != 0 && b->mMapState.mShakePatternId != 0) {
-        StartShakePattern(&mScreenShake, b->mMapState.mShakePatternId);
+    if (reloadState != 0 && reloadState->mMapState.mShakePatternId != 0) {
+        StartShakePattern(&mScreenShake, reloadState->mMapState.mShakePatternId);
     }
-    MapParams *z = mParams;
-    if (!IsMapParamsArrowsOff(z) && !IsMapParamsFgmKept(z)) {
+    MapParams *mapParams = mParams;
+    if (!IsMapParamsArrowsOff(mapParams) && !IsMapParamsFgmKept(mapParams)) {
         mFgmFadeState = 2;
         mFgmFadeTimer = 0;
     }
@@ -553,28 +554,28 @@ Map::~Map() {
     }
 }
 
-void Map::SaveMapState(SaveData *a) {
-    a->mMapState.mIsWritten = 1;
-    a->mMapState.mMapId = mMapId;
-    a->mMapState.mShakePatternId = 0;
+void Map::SaveMapState(SaveData *saveData) {
+    saveData->mMapState.mIsWritten = 1;
+    saveData->mMapState.mMapId = mMapId;
+    saveData->mMapState.mShakePatternId = 0;
     if (mScreenShake.mRandomShakeEnabled != 0 || mScreenShake.mPatternId != 0) {
-        s32 t = mScreenShake.mPatternId;
-        if ((u32) (t - 5) <= 3) {
-            a->mMapState.mShakePatternId = t;
+        s32 shakePatternId = mScreenShake.mPatternId;
+        if ((u32) (shakePatternId - 5) <= 3) {
+            saveData->mMapState.mShakePatternId = shakePatternId;
         }
     }
     if (mSpawnMgr != 0) {
-        SaveMapCharacters(mSpawnMgr, a, this);
+        SaveMapCharacters(mSpawnMgr, saveData, this);
     }
     if (mSpecial != 0) {
-        mSpecial->SaveState(&a->mMapState.mSpecialState);
+        mSpecial->SaveState(&saveData->mMapState.mSpecialState);
     }
     if (mGrayTintOn != 0) {
-        a->mMapState.mGrayTintOn = 1;
-        a->mMapState.mGrayTintColor = mColorFades[1].mEndColor;
+        saveData->mMapState.mGrayTintOn = 1;
+        saveData->mMapState.mGrayTintColor = mColorFades[1].mEndColor;
     } else {
-        a->mMapState.mGrayTintOn = 0;
-        a->mMapState.mGrayTintColor = 0x7fff;
+        saveData->mMapState.mGrayTintOn = 0;
+        saveData->mMapState.mGrayTintColor = 0x7fff;
     }
 }
 
@@ -589,19 +590,19 @@ void Map::UpdateMosaicShake() {
     if (mMosaicShakeActive != 0) {
         reg_G2_BG3CNT |= 0x40;
         if (mMosaicShakeFrames < 43) {
-            s32 q = (mMosaicShakeFrames / 3) & 7;
-            QueueCallTwoArgs(gCallQueue, 93, q, q);
+            s32 mosaicSize = (mMosaicShakeFrames / 3) & 7;
+            QueueCallTwoArgs(gCallQueue, 93, mosaicSize, mosaicSize);
         } else {
             QueueCallTwoArgs(gCallQueue, 93, 0, 0);
         }
-        u8 t = mMosaicShakeFrames;
-        if (t == 0) {
+        u8 frames = mMosaicShakeFrames;
+        if (frames == 0) {
             StartShakePattern3(&mScreenShake);
-        } else if (t == 50) {
+        } else if (frames == 50) {
             mRevealsHiddenPokemon = 1;
-        } else if (t == 60) {
+        } else if (frames == 60) {
             ResetScreenShake(&mScreenShake);
-        } else if (t > 60) {
+        } else if (frames > 60) {
             mMosaicShakeActive = 0;
             mRevealsHiddenPokemon = 0;
         }
@@ -640,56 +641,56 @@ s32 Map::UpdateEffectsAndState() {
     if (mColorFades[0].mFadeTimer == 0) {
         mDarkTintActive = mDarkTintRequested;
     }
-    u16 f = mColorFades[0].mColor;
+    u16 blendColor = mColorFades[0].mColor;
     AdvanceColorFade(&mColorFades[1]);
-    u16 g = mColorFades[1].mColor;
-    s32 h;
-    s32 i;
-    s32 m;
-    s32 n;
-    s32 o;
-    StartDivide((f & 31) * (g & 31), 31);
-    h = (f & 0x3e0) >> 5;
-    h *= (g & 0x3e0) >> 5;
-    m = GetDivideQuotient();
-    StartDivide(h, 31);
-    i = (f & 0x7c00) >> 10;
-    i *= (g & 0x7c00) >> 10;
-    n = GetDivideQuotient();
-    o = FX_DivS32(i, 31);
-    u16 f2 = m | (n << 5) | (o << 10);
+    u16 fadeColor = mColorFades[1].mColor;
+    s32 greenProduct;
+    s32 blueProduct;
+    s32 red;
+    s32 green;
+    s32 blue;
+    StartDivide((blendColor & 31) * (fadeColor & 31), 31);
+    greenProduct = (blendColor & 0x3e0) >> 5;
+    greenProduct *= (fadeColor & 0x3e0) >> 5;
+    red = GetDivideQuotient();
+    StartDivide(greenProduct, 31);
+    blueProduct = (blendColor & 0x7c00) >> 10;
+    blueProduct *= (fadeColor & 0x7c00) >> 10;
+    green = GetDivideQuotient();
+    blue = FX_DivS32(blueProduct, 31);
+    u16 firstBlend = red | (green << 5) | (blue << 10);
     AdvanceColorFade(&mColorFades[2]);
     if (mColorFades[2].mFadeTimer == 0) {
         mDimActive = mDimRequested;
     }
-    g = mColorFades[2].mColor;
-    StartDivide((f2 & 31) * (g & 31), 31);
-    h = (f2 & 0x3e0) >> 5;
-    h *= (g & 0x3e0) >> 5;
-    m = GetDivideQuotient();
-    StartDivide(h, 31);
-    i = (f2 & 0x7c00) >> 10;
-    i *= (g & 0x7c00) >> 10;
-    n = GetDivideQuotient();
-    o = FX_DivS32(i, 31);
+    fadeColor = mColorFades[2].mColor;
+    StartDivide((firstBlend & 31) * (fadeColor & 31), 31);
+    greenProduct = (firstBlend & 0x3e0) >> 5;
+    greenProduct *= (fadeColor & 0x3e0) >> 5;
+    red = GetDivideQuotient();
+    StartDivide(greenProduct, 31);
+    blueProduct = (firstBlend & 0x7c00) >> 10;
+    blueProduct *= (fadeColor & 0x7c00) >> 10;
+    green = GetDivideQuotient();
+    blue = FX_DivS32(blueProduct, 31);
     AdvanceColorFade(&mColorFades[3]);
-    f = m | (n << 5) | (o << 10);
-    g = mColorFades[3].mColor;
-    StartDivide((f & 31) * (g & 31), 31);
-    h = (f & 0x3e0) >> 5;
-    h *= (g & 0x3e0) >> 5;
-    m = GetDivideQuotient();
-    StartDivide(h, 31);
-    i = (f & 0x7c00) >> 10;
-    i *= (g & 0x7c00) >> 10;
-    n = GetDivideQuotient();
-    o = FX_DivS32(i, 31);
-    u16 c = m | (n << 5) | (o << 10);
+    blendColor = red | (green << 5) | (blue << 10);
+    fadeColor = mColorFades[3].mColor;
+    StartDivide((blendColor & 31) * (fadeColor & 31), 31);
+    greenProduct = (blendColor & 0x3e0) >> 5;
+    greenProduct *= (fadeColor & 0x3e0) >> 5;
+    red = GetDivideQuotient();
+    StartDivide(greenProduct, 31);
+    blueProduct = (blendColor & 0x7c00) >> 10;
+    blueProduct *= (fadeColor & 0x7c00) >> 10;
+    green = GetDivideQuotient();
+    blue = FX_DivS32(blueProduct, 31);
+    u16 tintColor = red | (green << 5) | (blue << 10);
     if (mMapBg != 0) {
-        SetMapBgTintColor(mMapBg, c);
+        SetMapBgTintColor(mMapBg, tintColor);
     }
     if (mSecondMapBg != 0) {
-        SetMapBgTintColor(mSecondMapBg, c);
+        SetMapBgTintColor(mSecondMapBg, tintColor);
     }
     if (mSpecial != 0) {
         mSpecial->Update();
@@ -702,12 +703,12 @@ s32 Map::UpdateEffectsAndState() {
 }
 
 s32 Map::UpdateSpawns() {
-    Map *p = gMapMgr->mCurrentMap;
+    Map *previousMap = gMapMgr->mCurrentMap;
     gMapMgr->mCurrentMap = this;
     if (mSpawnMgr != 0) {
         UpdateSpawnSlots(mSpawnMgr, this, 0);
     }
-    gMapMgr->mCurrentMap = p;
+    gMapMgr->mCurrentMap = previousMap;
     return 0;
 }
 
@@ -718,10 +719,10 @@ void Map::AdvanceSpawnConditions() {
 }
 
 s32 Map::UpdateAll() {
-    s32 r = UpdateEffectsAndState();
+    s32 result = UpdateEffectsAndState();
     UpdateMapWeather(&mWeather);
     if (mUpdateDisabled != 0) {
-        return r;
+        return result;
     }
     UpdateMapCharacters(&mCharacterList);
     NopMapBg(mMapBg);
@@ -739,7 +740,7 @@ s32 Map::UpdateAll() {
     UpdatePokemonMovement(&mPokemonList);
     UpdateMapCharactersAfterMove(&mCharacterList);
     PlacePokemonSprites(&mPokemonList);
-    return r;
+    return result;
 }
 
 void Map::Animate() {
@@ -759,15 +760,15 @@ s32 Map::UsesBlackDim() {
 }
 
 void Map::DrawWhiteDimPolygon() {
-    s32 b = 0;
-    u16 c;
+    s32 alpha = 0;
+    u16 color;
     if (mDimActive != 0 || mDimRequested != 0) {
         if (UsesBlackDim() == 0) {
-            b = mColorFades[2].mAlpha;
-            c = mColorFades[2].mColor;
+            alpha = mColorFades[2].mAlpha;
+            color = mColorFades[2].mColor;
         }
     }
-    if (b > 0) {
+    if (alpha > 0) {
         reg_G3_VIEWPORT = 0xbfff0000;
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_IDENTITY = 0;
@@ -775,8 +776,8 @@ void Map::DrawWhiteDimPolygon() {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
         reg_G3_MTX_IDENTITY = 0;
-        reg_G3_COLOR = c;
-        reg_G3_POLYGON_ATTR = 0x010000c0 | (b << 16);
+        reg_G3_COLOR = color;
+        reg_G3_POLYGON_ATTR = 0x010000c0 | (alpha << 16);
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = 0x1000f000;
@@ -789,10 +790,10 @@ void Map::DrawWhiteDimPolygon() {
 }
 
 BOOL Map::DrawCoverPolygon() {
-    s32 b = mColorFades[4].mAlpha;
-    if (b > 0) {
-        u32 d = 0x160000c0 | (b << 16);
-        u16 c = mColorFades[4].mColor;
+    s32 alpha = mColorFades[4].mAlpha;
+    if (alpha > 0) {
+        u32 polygonAttr = 0x160000c0 | (alpha << 16);
+        u16 color = mColorFades[4].mColor;
         reg_G3_VIEWPORT = 0xbfff0000;
         reg_G3_MTX_MODE = 0;
         reg_G3_MTX_IDENTITY = 0;
@@ -800,8 +801,8 @@ BOOL Map::DrawCoverPolygon() {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
         reg_G3_MTX_IDENTITY = 0;
-        reg_G3_COLOR = c;
-        reg_G3_POLYGON_ATTR = d;
+        reg_G3_COLOR = color;
+        reg_G3_POLYGON_ATTR = polygonAttr;
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_VTX_16 = 0x1000f000;
@@ -815,34 +816,34 @@ BOOL Map::DrawCoverPolygon() {
     return FALSE;
 }
 
-void Map::SetFirstMapBgScroll(s32 a, s32 b) {
+void Map::SetFirstMapBgScroll(s32 scrollX, s32 scrollY) {
     if (mMapBg != 0) {
-        SetMapBgScroll(mMapBg, a, b);
+        SetMapBgScroll(mMapBg, scrollX, scrollY);
     }
 }
 
-void Map::SetSecondMapBgScroll(s32 a, s32 b) {
-    MapBg *p = mSecondMapBg;
-    if (p == 0) {
+void Map::SetSecondMapBgScroll(s32 scrollX, s32 scrollY) {
+    MapBg *mapBg = mSecondMapBg;
+    if (mapBg == 0) {
         return;
     }
-    MapParams *q = mParams;
-    u16 c = q->mSecondBgWidthTiles;
-    u16 d;
-    if (c == 0 || (d = q->mSecondBgHeightTiles) == 0) {
-        SetMapBgScroll(p, a, b);
+    MapParams *mapParams = mParams;
+    u16 widthTiles = mapParams->mSecondBgWidthTiles;
+    u16 heightTiles;
+    if (widthTiles == 0 || (heightTiles = mapParams->mSecondBgHeightTiles) == 0) {
+        SetMapBgScroll(mapBg, scrollX, scrollY);
         return;
     }
-    s32 x = ((c * 8 - 256) << 12) / (mBgParts[0].mMapWidth * 8 - 256);
-    s32 y = ((d * 8 - 192) << 12) / (mBgParts[0].mMapHeight * 8 - 192);
-    SetMapBgScroll(p, (((a - 128) * x) >> 12) + 128, (((b - 96) * y) >> 12) + 96);
+    s32 scaleX = ((widthTiles * 8 - 256) << 12) / (mBgParts[0].mMapWidth * 8 - 256);
+    s32 scaleY = ((heightTiles * 8 - 192) << 12) / (mBgParts[0].mMapHeight * 8 - 192);
+    SetMapBgScroll(mapBg, (((scrollX - 128) * scaleX) >> 12) + 128, (((scrollY - 96) * scaleY) >> 12) + 96);
 }
 
-void Map::DrawAll(MapCamera *a) {
-    s32 d = mLookAtInMap.x >> 9;
-    s32 e = mLookAtInMap.z >> 9;
-    SetFirstMapBgScroll(d, e);
-    SetSecondMapBgScroll(d, e);
+void Map::DrawAll(MapCamera *camera) {
+    s32 scrollX = mLookAtInMap.x >> 9;
+    s32 scrollY = mLookAtInMap.z >> 9;
+    SetFirstMapBgScroll(scrollX, scrollY);
+    SetSecondMapBgScroll(scrollX, scrollY);
     AdvanceMapBgAnims(mMapBg);
     if (mSecondMapBg != 0) {
         AdvanceMapBgAnims(mSecondMapBg);
@@ -850,27 +851,27 @@ void Map::DrawAll(MapCamera *a) {
     if (mDrawHidden == 0) {
         DrawWhiteDimPolygon();
         if (mDarkTintActive == 0) {
-            if (a->SetupMapView(this) != 0) {
+            if (camera->SetupMapView(this) != 0) {
                 SetupShadowDraw(gShadowMgr);
                 DrawMapCharacterShadows(&mCharacterList);
                 DrawPokemonShadows(&mPokemonList);
                 DrawAllYakumonoShadows(&mYakumonoList);
                 DrawQueuedShadows(gShadowMgr);
-                a->ReleaseMapView();
+                camera->ReleaseMapView();
             }
         }
-        if (a->SetupMapView(this) != 0) {
+        if (camera->SetupMapView(this) != 0) {
             DrawMapCharacters(&mCharacterList);
             DrawPokemonList(&mPokemonList);
             DrawAllYakumono(&mYakumonoList);
             DrawAllItems(&mItemList);
             DrawAllEffects(&mEffectMgr, 0x7fff);
-            a->ReleaseMapView();
+            camera->ReleaseMapView();
         }
-        if (a->SetupMapView(this) != 0) {
+        if (camera->SetupMapView(this) != 0) {
             DrawPokemonDiscs(&mPokemonList);
             DrawParticleEffects(&mEffectMgr, 0x7fff);
-            a->ReleaseMapView();
+            camera->ReleaseMapView();
         }
         DrawCoverPolygon();
         if ((mDimActive == 0 && mDimRequested == 0) || mWeather.mWCircle.mRunning != 0) {
@@ -880,17 +881,17 @@ void Map::DrawAll(MapCamera *a) {
             DrawMapWeather(&mWeather);
         }
         if (mDimActive == 0 && mDimRequested == 0) {
-            if (a->SetupMapView(this) != 0) {
+            if (camera->SetupMapView(this) != 0) {
                 if (mArrows != 0) {
                     DrawMapArrows(mArrows);
                 }
-                a->ReleaseMapView();
+                camera->ReleaseMapView();
             }
         }
         if (DrawCoverPolygon() != 0) {
-            if (a->SetupMapView(this) != 0) {
+            if (camera->SetupMapView(this) != 0) {
                 DrawFlaggedPokemon(&mPokemonList);
-                a->ReleaseMapView();
+                camera->ReleaseMapView();
             }
         }
     }
@@ -948,21 +949,21 @@ void Map::UpdateFgmVolume() {
             }
         }
     }
-    s32 r = mFgmList.mVolume;
-    s32 b = mColorFades[4].mAlpha;
-    s32 v;
-    if (b <= 0) {
-        v = mFgmVolume >> 12;
+    s32 listVolume = mFgmList.mVolume;
+    s32 coverAlpha = mColorFades[4].mAlpha;
+    s32 volume;
+    if (coverAlpha <= 0) {
+        volume = mFgmVolume >> 12;
     } else {
-        v = (mFgmVolume * (30 - b) / 30) >> 12;
+        volume = (mFgmVolume * (30 - coverAlpha) / 30) >> 12;
     }
-    if (v < 0) {
-        v = 0;
-    } else if (v > 127) {
-        v = 127;
+    if (volume < 0) {
+        volume = 0;
+    } else if (volume > 127) {
+        volume = 127;
     }
-    if (r != v) {
-        SetMapFgmListVolume(&mFgmList, v);
+    if (listVolume != volume) {
+        SetMapFgmListVolume(&mFgmList, volume);
     }
 }
 
@@ -1119,9 +1120,9 @@ u16 GetMapDarkTintColor(Map *mapSnatch) {
     return mapSnatch->mColorFades[0].mColor;
 }
 
-void Map::SetBgColorsInverted(u8 a) {
+void Map::SetBgColorsInverted(u8 inverted) {
     if (mMapBg != 0) {
-        SetMapBgColorsInverted(mMapBg, a);
+        SetMapBgColorsInverted(mMapBg, inverted);
     }
 }
 
@@ -1453,35 +1454,35 @@ s32 GetPartyExcessCount(s32 playerIndex) {
     return CountPokemonTowardLimit(&gameData->mParties[playerIndex]) - limit;
 }
 
-MapSnatch::MapSnatch(MapCreateParams *a)
-    : Map(a, 0, 0x2e, 14, a->mUsesSmallEffectStore != 0 ? 0xfc00 : 0x1c800), mState(0), mLineStopFrames(0),
-      mRefusedTimer(0), mIsReleaseMap(a->mIsReleaseMap), mIcon13Shown(0), mSlowMotion(0), mCaptureLineEnabled(0),
-      mCaptureStopped(0), mTimeCountsUp(a->mTimeCountsUp), mTimerEnabled(0), mIsPlayingState(1),
-      mTimePenaltyEnabled(a->mTimePenaltyEnabled), mScoringEnabled(a->mScoringEnabled), mLineupToggleRequested(0),
-      mMenuBackPressed(0), mStopRequested(0), mIcon18Forbidden(a->mIcon18Allowed == 0),
-      mIcon19Forbidden(a->mIcon19Allowed == 0), mExperienceDisabled(a->mExperienceEnabled == 0),
-      mEndCheckDisabled(a->mEndCheckDisabled), mCountsLoopStat(a->mCountsLoopStat),
-      mAddsTargetsToLineup(a->mAddsTargetsToLineup), mIcon19Unlocked(0), mIcon18Unlocked(0), mIcon12Unlocked(0),
-      mIsLineDrawing(0), mIcon18Off(0), mIcon19Off(0), mIcon12Off(0), mTimeLimit(a->mTime), mClock(a->mTime),
+MapSnatch::MapSnatch(MapCreateParams *params)
+    : Map(params, 0, 0x2e, 14, params->mUsesSmallEffectStore != 0 ? 0xfc00 : 0x1c800), mState(0), mLineStopFrames(0),
+      mRefusedTimer(0), mIsReleaseMap(params->mIsReleaseMap), mIcon13Shown(0), mSlowMotion(0), mCaptureLineEnabled(0),
+      mCaptureStopped(0), mTimeCountsUp(params->mTimeCountsUp), mTimerEnabled(0), mIsPlayingState(1),
+      mTimePenaltyEnabled(params->mTimePenaltyEnabled), mScoringEnabled(params->mScoringEnabled),
+      mLineupToggleRequested(0), mMenuBackPressed(0), mStopRequested(0), mIcon18Forbidden(params->mIcon18Allowed == 0),
+      mIcon19Forbidden(params->mIcon19Allowed == 0), mExperienceDisabled(params->mExperienceEnabled == 0),
+      mEndCheckDisabled(params->mEndCheckDisabled), mCountsLoopStat(params->mCountsLoopStat),
+      mAddsTargetsToLineup(params->mAddsTargetsToLineup), mIcon19Unlocked(0), mIcon18Unlocked(0), mIcon12Unlocked(0),
+      mIsLineDrawing(0), mIcon18Off(0), mIcon19Off(0), mIcon12Off(0), mTimeLimit(params->mTime), mClock(params->mTime),
       mHighlightType(0), mHighlightTimer(0), mWaitTimer(0), mMosaicRamping(0), mMosaicLevel(0), mUnk_1b2c(0),
       mUnk_1b2d(0), mSpawningLineup(0), mShowingLineup(0), mFlashState(0), mCaptureCount(0), mTimeBonusMgr(0),
       mLineupList(0), mPartnerAssistPending(0), mHealAssistPending(0), mHpToLineTypeAssistPending(0),
       mHoldOthersAssistPending(0), mShakeEventRequested(0), mTelopEndRequested(0), mGainedExperience(0),
-      mClearMessageId(a->mClearMessageId), mCameraOffsetZ(0), mDamageEffectLevel(0), mDamageEffectTimer(0),
+      mClearMessageId(params->mClearMessageId), mCameraOffsetZ(0), mDamageEffectLevel(0), mDamageEffectTimer(0),
       mDamageMosaicTimer(0), mMosaicSize(0), mDamageMosaicSize(0) {
-    s32 d;
-    s32 e;
-    s32 f;
-    MapTarget *q = mTargets;
+    s32 targetIndex;
+    s32 spawnIndex;
+    s32 lineupIndex;
+    MapTarget *target = mTargets;
     do {
-        q->mCharacter.mCharacter = 0;
-        q++;
-    } while (q != &mTargets[8]);
-    MapPendingScore *q2 = mPendingScores;
+        target->mCharacter.mCharacter = 0;
+        target++;
+    } while (target != &mTargets[8]);
+    MapPendingScore *pendingScore = mPendingScores;
     do {
-        q2->mCharacter.mCharacter = 0;
-        q2++;
-    } while (q2 != &mPendingScores[8]);
+        pendingScore->mCharacter.mCharacter = 0;
+        pendingScore++;
+    } while (pendingScore != &mPendingScores[8]);
     mFlyingPokemon.mCharacter = 0;
     mPickedIndex = -1;
     mAssistType = 0;
@@ -1495,71 +1496,73 @@ MapSnatch::MapSnatch(MapCreateParams *a)
     mHomeLookAt.x = mLookAt.x;
     mHomeLookAt.y = mLookAt.y;
     mHomeLookAt.z = mLookAt.z;
-    mPlayerIndex = a->mPlayerIndex;
-    if (a->mStartsDarkTinted != 0) {
+    mPlayerIndex = params->mPlayerIndex;
+    if (params->mStartsDarkTinted != 0) {
         SetMapDarkTint(this, 1, 0, 0xffff);
     }
-    if (a->mStartsGrayTinted != 0) {
+    if (params->mStartsGrayTinted != 0) {
         SetMapGrayTint(this, 1, 0, 0xffff);
     }
-    if (a->mIsReleaseMap == 0) {
-        s32 h = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[a->mPlayerIndex]].mLineLengthLimit;
+    if (params->mIsReleaseMap == 0) {
+        s32 lineLengthLimit =
+            gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[params->mPlayerIndex]].mLineLengthLimit;
         mCaptureLine = CreateMapCaptureLine(this);
-        mCaptureLine->mLengthLimit = h;
-        mCaptureLine->mNeedsAllAtOnce = a->mNeedsAllAtOnce;
-        for (d = 0; d < 8; d++) {
-            SetCharacterHandle(&mTargets[d].mCharacter, 0);
-            mTargets[d].mScore = 0;
-            mTargets[d].mTimeBonus = 0;
-            mTargets[d].mStaysCounted = 0;
-            mTargets[d].mCaptureRecorded = 0;
-            mTargets[d].mFinished = 0;
+        mCaptureLine->mLengthLimit = lineLengthLimit;
+        mCaptureLine->mNeedsAllAtOnce = params->mNeedsAllAtOnce;
+        for (targetIndex = 0; targetIndex < 8; targetIndex++) {
+            SetCharacterHandle(&mTargets[targetIndex].mCharacter, 0);
+            mTargets[targetIndex].mScore = 0;
+            mTargets[targetIndex].mTimeBonus = 0;
+            mTargets[targetIndex].mStaysCounted = 0;
+            mTargets[targetIndex].mCaptureRecorded = 0;
+            mTargets[targetIndex].mFinished = 0;
         }
-        if (a->mSpawnCount != 0) {
-            Vec3 v = mOrigin;
-            v.x += 0x11000;
-            v.z += 0xc800;
-            for (e = 0; e < a->mSpawnCount; e++) {
-                PokemonSpawnParams s;
-                Character *p;
-                s.mSpecies = a->mSpawns[e].mSpecies;
-                s.mKind = 2;
-                s.mPokemonFlags = a->mSpawns[e].mPokemonFlags;
-                s.mPosition.x = v.x + a->mSpawns[e].mPosX;
-                s.mPosition.y = v.y + a->mSpawns[e].mPosY;
-                s.mPosition.z = v.z + a->mSpawns[e].mPosZ;
-                s.mHeading = a->mSpawns[e].mHeading;
-                s.mSpawnMapId = 0;
-                s.mSpawnId = -1;
-                s.mPartyIndex = mPlayerIndex;
-                s.mSourcePokemon = 0;
-                s.mUnk_2a = 0;
-                p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
-                UpdateCharacterTintAndEffects(p);
-                SetCharacterHandle(&mTargets[e].mCharacter, p);
-                mTargets[e].mScore = a->mSpawns[e].mScore;
-                mTargets[e].mTimeBonus = a->mSpawns[e].mTimeBonus;
-                mTargets[e].mStaysCounted = a->mSpawns[e].mStaysCounted;
-                mTargets[e].mCaptureRecorded = 0;
-                mTargets[e].mFinished = 0;
+        if (params->mSpawnCount != 0) {
+            Vec3 spawnOrigin = mOrigin;
+            spawnOrigin.x += 0x11000;
+            spawnOrigin.z += 0xc800;
+            for (spawnIndex = 0; spawnIndex < params->mSpawnCount; spawnIndex++) {
+                PokemonSpawnParams spawnParams;
+                Character *character;
+                spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
+                spawnParams.mKind = 2;
+                spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
+                spawnParams.mPosition.x = spawnOrigin.x + params->mSpawns[spawnIndex].mPosX;
+                spawnParams.mPosition.y = spawnOrigin.y + params->mSpawns[spawnIndex].mPosY;
+                spawnParams.mPosition.z = spawnOrigin.z + params->mSpawns[spawnIndex].mPosZ;
+                spawnParams.mHeading = params->mSpawns[spawnIndex].mHeading;
+                spawnParams.mSpawnMapId = 0;
+                spawnParams.mSpawnId = -1;
+                spawnParams.mPartyIndex = mPlayerIndex;
+                spawnParams.mSourcePokemon = 0;
+                spawnParams.mUnk_2a = 0;
+                character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawnParams, this);
+                UpdateCharacterTintAndEffects(character);
+                SetCharacterHandle(&mTargets[spawnIndex].mCharacter, character);
+                mTargets[spawnIndex].mScore = params->mSpawns[spawnIndex].mScore;
+                mTargets[spawnIndex].mTimeBonus = params->mSpawns[spawnIndex].mTimeBonus;
+                mTargets[spawnIndex].mStaysCounted = params->mSpawns[spawnIndex].mStaysCounted;
+                mTargets[spawnIndex].mCaptureRecorded = 0;
+                mTargets[spawnIndex].mFinished = 0;
             }
         }
         FindOrLoadEffectFile(mEffectMgr.mFileCache.mCache, "ef/dekai_kira_l.dat");
     }
     {
-        Vec3 w;
-        w.z = 0;
-        w.y = 0;
-        w.x = 0;
-        mLineupCount = a->mSecondSpawnCount;
-        for (f = 0; f < mLineupCount; f++) {
-            mLineup[f].mPokemon = CreateLineupPokemon(this, a->mSecondSpawns[f].mSpecies, &w, 0);
-            mLineup[f].mPosition.x = w.x;
-            mLineup[f].mPosition.y = w.y;
-            mLineup[f].mPosition.z = w.z;
-            mLineup[f].mMemberIndex = a->mSecondSpawns[f].mMemberIndex;
-            mLineup[f].mIsPartner = a->mSecondSpawns[f].mIsPartner;
-            mLineup[f].mSpecies = a->mSecondSpawns[f].mSpecies;
+        Vec3 lineupPosition;
+        lineupPosition.z = 0;
+        lineupPosition.y = 0;
+        lineupPosition.x = 0;
+        mLineupCount = params->mSecondSpawnCount;
+        for (lineupIndex = 0; lineupIndex < mLineupCount; lineupIndex++) {
+            mLineup[lineupIndex].mPokemon =
+                CreateLineupPokemon(this, params->mSecondSpawns[lineupIndex].mSpecies, &lineupPosition, 0);
+            mLineup[lineupIndex].mPosition.x = lineupPosition.x;
+            mLineup[lineupIndex].mPosition.y = lineupPosition.y;
+            mLineup[lineupIndex].mPosition.z = lineupPosition.z;
+            mLineup[lineupIndex].mMemberIndex = params->mSecondSpawns[lineupIndex].mMemberIndex;
+            mLineup[lineupIndex].mIsPartner = params->mSecondSpawns[lineupIndex].mIsPartner;
+            mLineup[lineupIndex].mSpecies = params->mSecondSpawns[lineupIndex].mSpecies;
         }
     }
     ArrangeLineup(this);
@@ -1567,29 +1570,29 @@ MapSnatch::MapSnatch(MapCreateParams *a)
 
 MapSnatch::~MapSnatch() {
     reg_G2_BG3CNT &= ~0x40;
-    Unk02001af4 *t = &gInputMgr->mCaptureLineInput;
-    t->mKeysDisabled = t->mDisabled = 0;
-    Unk02001af4 *u = &gInputMgr->mInput;
-    u->mKeysDisabled = u->mDisabled = 0;
-    CaptureLine *p = mCaptureLine;
-    if (p != 0) {
-        if (p != 0) {
-            p->~CaptureLine();
-            ::operator delete(p);
+    Unk02001af4 *captureLineInput = &gInputMgr->mCaptureLineInput;
+    captureLineInput->mKeysDisabled = captureLineInput->mDisabled = 0;
+    Unk02001af4 *input = &gInputMgr->mInput;
+    input->mKeysDisabled = input->mDisabled = 0;
+    CaptureLine *captureLine = mCaptureLine;
+    if (captureLine != 0) {
+        if (captureLine != 0) {
+            captureLine->~CaptureLine();
+            ::operator delete(captureLine);
         }
     }
-    TimeBonusMgr *q = mTimeBonusMgr;
-    if (q != 0) {
-        if (q != 0) {
-            q->~TimeBonusMgr();
-            ::operator delete(q);
+    TimeBonusMgr *timeBonusMgr = mTimeBonusMgr;
+    if (timeBonusMgr != 0) {
+        if (timeBonusMgr != 0) {
+            timeBonusMgr->~TimeBonusMgr();
+            ::operator delete(timeBonusMgr);
         }
     }
     if (mCountsLoopStat != 0) {
-        Pokemon *r = GetPokemonList()->mFirst;
-        while (r != 0) {
-            AddStat(gPlayStats, 0x11000006, r->mTotalLoopCount);
-            r = r->mNext;
+        Pokemon *pokemon = GetPokemonList()->mFirst;
+        while (pokemon != 0) {
+            AddStat(gPlayStats, 0x11000006, pokemon->mTotalLoopCount);
+            pokemon = pokemon->mNext;
         }
     }
 }
@@ -1730,14 +1733,14 @@ BOOL MapSnatch::IsOnlyKind3ActiveOnMap() {
 }
 
 BOOL MapSnatch::AreAllPokemonCaptured() {
-    Pokemon *p = GetPokemonList()->mFirst;
-    while (p != NULL) {
-        if (p->mKind != 3) {
-            if (p->IsCaptured() == 0 || (p->mCharacterFlags & 0x10) != 0) {
+    Pokemon *pokemon = GetPokemonList()->mFirst;
+    while (pokemon != NULL) {
+        if (pokemon->mKind != 3) {
+            if (pokemon->IsCaptured() == 0 || (pokemon->mCharacterFlags & 0x10) != 0) {
                 return FALSE;
             }
         }
-        p = p->mNext;
+        pokemon = pokemon->mNext;
     }
     return TRUE;
 }
@@ -1833,20 +1836,20 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
             slot->mX = slot->mExtent;
             slot->mZ = RandomSigned(&randomState, 18);
         } else {
-            for (s32 m0 = 0; m0 < groupSize; m0++) {
-                if (m0 & 1) {
-                    slots[m0 + groups[sizeGroupIndex].mFirstIndex].mZ = 18;
+            for (s32 indexInGroup = 0; indexInGroup < groupSize; indexInGroup++) {
+                if (indexInGroup & 1) {
+                    slots[indexInGroup + groups[sizeGroupIndex].mFirstIndex].mZ = 18;
                 } else {
-                    slots[m0 + groups[sizeGroupIndex].mFirstIndex].mZ = -18;
+                    slots[indexInGroup + groups[sizeGroupIndex].mFirstIndex].mZ = -18;
                 }
             }
             slots[groups[sizeGroupIndex].mFirstIndex].mX =
                 ((LineupPlacement *) slots)[groups[sizeGroupIndex].mFirstIndex].mExtent;
-            for (s32 m0 = 1; m0 < groupSize; m0++) {
+            for (s32 indexInGroup = 1; indexInGroup < groupSize; indexInGroup++) {
                 LineupPlacement *previous;
                 LineupPlacement *slot;
-                slot = &slots[m0 + groups[sizeGroupIndex].mFirstIndex];
-                previous = &slots[m0 + groups[sizeGroupIndex].mFirstIndex - 1];
+                slot = &slots[indexInGroup + groups[sizeGroupIndex].mFirstIndex];
+                previous = &slots[indexInGroup + groups[sizeGroupIndex].mFirstIndex - 1];
                 s32 extent = slot->mExtent;
                 prevOrMaxExtent = previous->mExtent;
                 s32 extentSum = prevOrMaxExtent + extent;
@@ -1944,39 +1947,39 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
 }
 
 s32 MapSnatch::CountLineupPokemon() {
-    s32 n = 0;
+    s32 count = 0;
     s32 i;
-    s32 c = mLineupCount;
-    for (i = 0; i < c; i++) {
+    s32 lineupCount = mLineupCount;
+    for (i = 0; i < lineupCount; i++) {
         if (mLineup[i].mPokemon != NULL || mLineup[i].mIsPartner != 0) {
-            n++;
+            count++;
         }
     }
-    return n;
+    return count;
 }
 
 s32 MapSnatch::CountTargets() {
-    s32 n = 0;
+    s32 count = 0;
     s32 i = 0;
     for (; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
             if (mTargets[i].mFinished == 0) {
-                n++;
+                count++;
             }
         }
     }
-    return n;
+    return count;
 }
 
 s32 MapSnatch::CountPendingScores() {
-    s32 n = 0;
+    s32 count = 0;
     s32 i = 0;
     for (; i < 8; i++) {
         if (IsCharacterHandleValid(&mPendingScores[i])) {
-            n++;
+            count++;
         }
     }
-    return n;
+    return count;
 }
 
 BOOL MapSnatch::IsCaptureActive() {
@@ -2571,55 +2574,55 @@ static inline PlayerRecord *GetMapPlayerRecord(s16 playerIndex) {
 }
 
 s32 MapSnatch::UpdateEffectsAndState() {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
-    s32 j;
+    s32 flag;
+    s32 menuChoice;
+    s32 value;
+    s32 lineTypeExtraValue;
+    s32 levelOrClock;
+    s32 previousCameraOffsetZ;
+    s32 hpGainOrMemberIndex;
     s32 k;
-    s32 l;
-    s32 m;
-    Pokemon *p;
-    Pokemon *q;
+    s32 otherIndex;
+    s32 otherMemberIndex;
+    Pokemon *pokemon;
+    Pokemon *pickedPokemon;
     Pokemon *r;
-    MenuBase *o;
-    LevelRow *g;
-    PlayerRecord *x;
+    MenuBase *menu;
+    LevelRow *newLevelRow;
+    PlayerRecord *playerRecord;
     Map::UpdateEffectsAndState();
-    o = data_020f4724->mUnk_09c;
-    if (o == 0) {
-        b = -1;
+    menu = data_020f4724->mUnk_09c;
+    if (menu == 0) {
+        menuChoice = -1;
     } else {
-        b = o->GetMenuChoice();
+        menuChoice = menu->GetMenuChoice();
     }
-    if (b == 8) {
+    if (menuChoice == 8) {
         mMenuBackPressed = 1;
     }
     if (mSlowMotion != 0) {
         mSlowMotionFrames++;
         SetCaptureLineStopping(this, 0);
     }
-    a = 0;
+    flag = 0;
     if (mUpdateDisabled == 0) {
         if (IsMainScreenFadedIn(gModeMgr) != 0) {
             if (mLineupToggleRequested != 0) {
                 if (CountLineupPokemon() > 0) {
-                    a = 1;
+                    flag = 1;
                 }
                 mLineupToggleRequested = 0;
                 mMenuBackPressed = 0;
             }
         }
     }
-    f = mCameraOffsetZ;
+    previousCameraOffsetZ = mCameraOffsetZ;
     switch (mState) {
         case 0:
             mIsPlayingState = 0;
             break;
         case 1:
-            a = 0;
+            flag = 0;
             mIsPlayingState = 0;
             if (IsMainScreenFadeDone(gModeMgr) != 0) {
                 gStreamSoundVolumeFollowsFade = 1;
@@ -2627,9 +2630,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 FadeInMainScreen(gModeMgr, 10);
                 StartMosaicDecrease(this);
                 mCameraOffsetZ = 0;
-                a = 1;
+                flag = 1;
             }
-            if (a != 0) {
+            if (flag != 0) {
                 mShowingLineup = 0;
                 UnlockMapCaptureMenu(this);
                 SpawnAssistRateEffects(this);
@@ -2672,7 +2675,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             } else if (mTelopEndRequested != 0) {
                 StartTelopEnd(this);
                 mState = 22;
-            } else if (a != 0) {
+            } else if (flag != 0) {
                 mUnk_1ba8 = 0;
                 mStep = 10;
                 func_020707c8(data_020f4724);
@@ -2720,7 +2723,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 RequestLineupToggle();
             }
         L_case4:
-            if (a != 0) {
+            if (flag != 0) {
                 mUnk_1ba8 = 0;
                 mStep = 10;
                 StartMainFadeToBlack(gModeMgr, 10);
@@ -2739,8 +2742,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case 7:
             mIsPlayingState = 0;
-            p = (Pokemon *) mFlyingPokemon.GetCharacter();
-            if (p == 0 || p->IsOutOfPlay() != 0) {
+            pokemon = (Pokemon *) mFlyingPokemon.GetCharacter();
+            if (pokemon == 0 || pokemon->IsOutOfPlay() != 0) {
                 mStep = mStep - 1;
                 if (mStep < 0) {
                     gWazaSound->mUseFullVolume = 0;
@@ -2757,20 +2760,20 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case 5:
             mIsPlayingState = 0;
-            o = data_020f4724->mUnk_09c;
-            if (o == 0) {
-                b = -1;
+            menu = data_020f4724->mUnk_09c;
+            if (menu == 0) {
+                menuChoice = -1;
             } else {
-                b = o->GetMenuChoice();
+                menuChoice = menu->GetMenuChoice();
             }
-            if (a != 0) {
+            if (flag != 0) {
                 if (data_020f4724->mUnk_09c != 0) {
                     data_020f4724->mUnk_09c->CloseMenuIconSet(15);
                 }
                 CloseCaptureMessage(this);
                 goto L_case4;
             }
-            if (b == 0) {
+            if (menuChoice == 0) {
                 mState = 6;
             } else if (mCaptureStopped != 0 || ShouldEndCapture(this) != 0) {
                 if (data_020f4724->mUnk_09c != 0) {
@@ -2783,19 +2786,19 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case 6:
             mIsPlayingState = 0;
             if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
-                q = mLineup[mPickedIndex].mPokemon;
+                pickedPokemon = mLineup[mPickedIndex].mPokemon;
                 gWazaSound->mUseFullVolume = 1;
-                SetCharacterHandle(&mFlyingPokemon, q);
-                q->mCharacterFlags &= ~0x200;
-                gModeMgr->AddUsedPokemon(mPlayerIndex, q,
+                SetCharacterHandle(&mFlyingPokemon, pickedPokemon);
+                pickedPokemon->mCharacterFlags &= ~0x200;
+                gModeMgr->AddUsedPokemon(mPlayerIndex, pickedPokemon,
                                          mLineup[mPickedIndex].mMemberIndex != -1 ? LINEUP_ENTRY_MEMBER
                                                                                   : LINEUP_ENTRY_NOT_MEMBER);
-                q->StartFlyAway();
+                pickedPokemon->StartFlyAway();
                 if (mLineup[mPickedIndex].mIsPartner == 0) {
                     mLineup[mPickedIndex].mPokemon = 0;
                 }
                 SetMapIcon19Locked(1);
-                mAssistType = q->GetLineType();
+                mAssistType = pickedPokemon->GetLineType();
                 if (mAssistType != 0) {
                     AddStatEntry(gPlayStats, 0x21000000, mAssistType, 1);
                 }
@@ -2806,14 +2809,14 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 } else if (mAssistType == 14) {
                     mHoldOthersAssistPending = 1;
                 } else if (mAssistType == 16) {
-                    c = q->GetLineTypeValue();
-                    d = q->GetLineTypeExtraValue();
-                    SetLineType(mCaptureLine, mAssistType, c, d);
+                    value = pickedPokemon->GetLineTypeValue();
+                    lineTypeExtraValue = pickedPokemon->GetLineTypeExtraValue();
+                    SetLineType(mCaptureLine, mAssistType, value, lineTypeExtraValue);
                     mHpToLineTypeAssistPending = 1;
                 } else {
-                    c = q->GetLineTypeValue();
-                    d = q->GetLineTypeExtraValue();
-                    SetLineType(mCaptureLine, mAssistType, c, d);
+                    value = pickedPokemon->GetLineTypeValue();
+                    lineTypeExtraValue = pickedPokemon->GetLineTypeExtraValue();
+                    SetLineType(mCaptureLine, mAssistType, value, lineTypeExtraValue);
                 }
                 mStep = 40;
                 mState = 7;
@@ -2853,8 +2856,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case 17:
             mIsPlayingState = 0;
             if (mAssistPokemon->IsNotInState112() != 0) {
-                c = mAssistPokemon->GetSpeciesNo();
-                RequestCaptureMessage(this, 0xd60017, c, mOldHp, mHpCost);
+                value = mAssistPokemon->GetSpeciesNo();
+                RequestCaptureMessage(this, 0xd60017, value, mOldHp, mHpCost);
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
                 mState = 18;
@@ -2890,7 +2893,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             break;
         case 21:
-            a = 0;
+            flag = 0;
             mIsPlayingState = 0;
             if (mStep < 120) {
                 mStep = mStep + 1;
@@ -2901,26 +2904,26 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 for (s32 i = 0; i < 8; i++) {
                     if (IsCharacterHandleValid(&mTargets[i]) != 0) {
                         if (IsCharacterHandleValid(&mTargets[i]) != 0) {
-                            p = (Pokemon *) mTargets[i].mCharacter.mCharacter;
+                            pokemon = (Pokemon *) mTargets[i].mCharacter.mCharacter;
                         } else {
-                            p = 0;
+                            pokemon = 0;
                         }
-                        if (p != 0) {
-                            if ((p->mCharacterFlags & 0x10) != 0) {
-                                if (p->mCaptureStarted == 0) {
-                                    if (p->IsCaptured() == 0) {
-                                        if (p->HasFinishedForcedLeave() == 0) {
-                                            p->StartForcedLeaveWithEffect();
+                        if (pokemon != 0) {
+                            if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                                if (pokemon->mCaptureStarted == 0) {
+                                    if (pokemon->IsCaptured() == 0) {
+                                        if (pokemon->HasFinishedForcedLeave() == 0) {
+                                            pokemon->StartForcedLeaveWithEffect();
                                         }
                                     }
                                 }
                             }
                         }
-                        a = 1;
+                        flag = 1;
                         break;
                     }
                 }
-                if (a == 0) {
+                if (flag == 0) {
                     FinishShakeEvent(this);
                     mState = 2;
                 }
@@ -2959,7 +2962,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
             } else if (mStep == 1) {
                 if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
-                    c = RecordFreshCaptures(this);
+                    value = RecordFreshCaptures(this);
                     if (mIsCompe == 0) {
                         if (mClearMessageId != 0) {
                             RequestCaptureMessage(this, mClearMessageId, 0, mGainedExperience, 0);
@@ -2970,7 +2973,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                             RequestCaptureMessage(this, 0x12e000a, 0, mGainedExperience, 0);
                         }
                     }
-                    if (c != 0) {
+                    if (value != 0) {
                         mStep = 2;
                     } else {
                         mStep = 3;
@@ -3012,20 +3015,20 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case 10:
             mIsPlayingState = 0;
             if (mStep == 0) {
-                LevelRow *h;
-                e = GetMapPlayerRecord(mPlayerIndex)->mLevel;
-                if (e < 1) {
-                    e = 1;
-                } else if (e > gGameData->mLevelMax) {
-                    e = gGameData->mLevelMax;
+                LevelRow *oldLevelRow;
+                levelOrClock = GetMapPlayerRecord(mPlayerIndex)->mLevel;
+                if (levelOrClock < 1) {
+                    levelOrClock = 1;
+                } else if (levelOrClock > gGameData->mLevelMax) {
+                    levelOrClock = gGameData->mLevelMax;
                 }
-                h = gGameData->mLevelTable + e - 1;
-                g = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
-                j = g->mHpMax - h->mHpMax;
-                k = g->mUnk_08 - h->mUnk_08;
+                oldLevelRow = gGameData->mLevelTable + levelOrClock - 1;
+                newLevelRow = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
+                hpGainOrMemberIndex = newLevelRow->mHpMax - oldLevelRow->mHpMax;
+                k = newLevelRow->mUnk_08 - oldLevelRow->mUnk_08;
                 mSavedSoundSeqId = gModeMgr->GetSoundSeqId();
                 gModeMgr->StartSoundSeqById(0x38103d, 0);
-                RequestCaptureMessage(this, 0x12e000b, 0, j, k);
+                RequestCaptureMessage(this, 0x12e000b, 0, hpGainOrMemberIndex, k);
                 mStep = 1;
             } else {
                 if (gModeMgr->IsModeSoundSeqPlaying() == 0) {
@@ -3060,20 +3063,20 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case 14:
             mIsPlayingState = 0;
-            g = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
-            x = GetMapPlayerRecord(mPlayerIndex);
-            x->mLevel = g->mLevel;
-            RefreshLevelStats(x);
-            SyncStatusVariables(x);
+            newLevelRow = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
+            playerRecord = GetMapPlayerRecord(mPlayerIndex);
+            playerRecord->mLevel = newLevelRow->mLevel;
+            RefreshLevelStats(playerRecord);
+            SyncStatusVariables(playerRecord);
             SetHp(GetMapPlayerRecord(mPlayerIndex), data_020f4724->mUnk_204);
             if (AreAllPokemonCaptured() != 0) {
                 mStep = 0;
                 mState = 29;
             } else {
                 SetCaptureLineStopping(this, 0);
-                u8 *x = &gInputMgr->mCaptureLineInput.mDisabled;
-                *x = 0;
-                x[1] = *x;
+                u8 *disabledFlags = &gInputMgr->mCaptureLineInput.mDisabled;
+                *disabledFlags = 0;
+                disabledFlags[1] = *disabledFlags;
                 mFgmFadeState = 1;
                 mFgmFadeTimer = 45;
                 gModeMgr->StartSoundSeqById(mSavedSoundSeqId, 120);
@@ -3096,23 +3099,23 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case 23:
             mCameraOffsetZ = 0x60000;
-            o = data_020f4724->mUnk_09c;
-            if (o == 0) {
-                b = -1;
+            menu = data_020f4724->mUnk_09c;
+            if (menu == 0) {
+                menuChoice = -1;
             } else {
-                b = o->GetMenuChoice();
+                menuChoice = menu->GetMenuChoice();
             }
-            if (b == 0) {
+            if (menuChoice == 0) {
                 CloseCaptureMessage(this);
                 mWaitTimer = 2;
                 mState = 26;
-            } else if (b == 1) {
-                s32 n = GetPartyExcessCount(mPlayerIndex);
+            } else if (menuChoice == 1) {
+                s32 excessCount = GetPartyExcessCount(mPlayerIndex);
                 s32 i = mLineupCount - 1;
-                while (n > 0) {
+                while (excessCount > 0) {
                     if (mLineup[i].mPokemon != 0) {
                         if (IsRemovableMember(&gGameData->mParties[mPlayerIndex], mLineup[i].mMemberIndex) != 0) {
-                            n = n - 1;
+                            excessCount = excessCount - 1;
                             mLineup[i].mPokemon->mCharacterFlags |= 0x200;
                         }
                     }
@@ -3166,13 +3169,13 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mIcon13Shown = 0;
             }
             mCameraOffsetZ = 0x60000;
-            o = data_020f4724->mUnk_09c;
-            if (o == 0) {
-                b = -1;
+            menu = data_020f4724->mUnk_09c;
+            if (menu == 0) {
+                menuChoice = -1;
             } else {
-                b = o->GetMenuChoice();
+                menuChoice = menu->GetMenuChoice();
             }
-            if (b == 6 && CountMarkedLineupPokemon(this) > 0) {
+            if (menuChoice == 6 && CountMarkedLineupPokemon(this) > 0) {
                 CloseCaptureMessage(this);
                 if (CountMarkedLineupPokemon(this) <= 0) {
                     mState = 26;
@@ -3180,7 +3183,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     mWaitTimer = 60;
                     mState = 27;
                 }
-            } else if (b == 8) {
+            } else if (menuChoice == 8) {
                 CloseCaptureMessage(this);
                 if (GetPartyExcessCount(mPlayerIndex) > 0) {
                     mWaitTimer = 2;
@@ -3208,15 +3211,15 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     data_020f4724->mUnk_09c->CloseMenuIconSet(13);
                 }
                 mIcon13Shown = 0;
-                Pokemon *n = 0;
+                Pokemon *soleMarkedPokemon = 0;
                 for (s32 i = 0; i < mLineupCount; i++) {
-                    p = mLineup[i].mPokemon;
-                    if (p != 0) {
-                        if ((p->mCharacterFlags & 0x3e0) != 0) {
-                            if (n == 0) {
-                                n = p;
+                    pokemon = mLineup[i].mPokemon;
+                    if (pokemon != 0) {
+                        if ((pokemon->mCharacterFlags & 0x3e0) != 0) {
+                            if (soleMarkedPokemon == 0) {
+                                soleMarkedPokemon = pokemon;
                             } else {
-                                n = 0;
+                                soleMarkedPokemon = 0;
                                 break;
                             }
                         }
@@ -3232,8 +3235,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     }
                 }
                 CloseCaptureMessage(this);
-                if (n != 0) {
-                    RequestCaptureSizedInstantMessage(this, 0x12e0006, n->GetSpeciesNo());
+                if (soleMarkedPokemon != 0) {
+                    RequestCaptureSizedInstantMessage(this, 0x12e0006, soleMarkedPokemon->GetSpeciesNo());
                 } else {
                     RequestCaptureSizedInstantMessage(this, 0x12e0007, 0);
                 }
@@ -3241,35 +3244,36 @@ s32 MapSnatch::UpdateEffectsAndState() {
             }
             break;
         case 28: {
-            s32 n = 0;
+            s32 isWaiting = 0;
             for (s32 i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon != 0) {
                     if (mLineup[i].mSpecies == 0) {
                         if (mLineup[i].mPokemon->HasFinishedForcedLeave() == 0) {
-                            n = 1;
+                            isWaiting = 1;
                             break;
                         }
                     }
                 }
             }
-            if (n == 0) {
+            if (isWaiting == 0) {
                 for (s32 i = 0; i < mLineupCount; i++) {
                     if (mLineup[i].mPokemon != 0) {
                         if (mLineup[i].mSpecies == 0) {
-                            Player *t;
-                            j = mLineup[i].mMemberIndex;
-                            t = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], j);
-                            if (t != 0) {
-                                delete t;
+                            Player *memberCharacter;
+                            hpGainOrMemberIndex = mLineup[i].mMemberIndex;
+                            memberCharacter =
+                                GetMemberCharacter(&gGameData->mParties[mPlayerIndex], hpGainOrMemberIndex);
+                            if (memberCharacter != 0) {
+                                delete memberCharacter;
                             }
-                            RemoveMemberAt(&gGameData->mParties[mPlayerIndex], j);
+                            RemoveMemberAt(&gGameData->mParties[mPlayerIndex], hpGainOrMemberIndex);
                             delete mLineup[i].mPokemon;
                             mLineup[i].mPokemon = 0;
                             mLineup[i].mMemberIndex = -1;
-                            for (l = 0; l < mLineupCount; l++) {
-                                m = mLineup[l].mMemberIndex;
-                                if (m != -1 && m > j) {
-                                    mLineup[l].mMemberIndex = m - 1;
+                            for (otherIndex = 0; otherIndex < mLineupCount; otherIndex++) {
+                                otherMemberIndex = mLineup[otherIndex].mMemberIndex;
+                                if (otherMemberIndex != -1 && otherMemberIndex > hpGainOrMemberIndex) {
+                                    mLineup[otherIndex].mMemberIndex = otherMemberIndex - 1;
                                 }
                             }
                         }
@@ -3293,11 +3297,11 @@ s32 MapSnatch::UpdateEffectsAndState() {
         default:
             break;
     }
-    if (f != mCameraOffsetZ) {
-        Vec3 v = mOrigin;
-        v.x += 0x11000;
-        v.z += mCameraOffsetZ + 0xc800;
-        gMapMgr->mMainCamera->LookAtPoint(&v, 0);
+    if (previousCameraOffsetZ != mCameraOffsetZ) {
+        Vec3 cameraPoint = mOrigin;
+        cameraPoint.x += 0x11000;
+        cameraPoint.z += mCameraOffsetZ + 0xc800;
+        gMapMgr->mMainCamera->LookAtPoint(&cameraPoint, 0);
     }
     if (mState == 2 || mState == 8 || mState == 19 || mState == 21 || mState == 22 || mState == 29) {
         UpdateMapWeather(&mWeather);
@@ -3307,32 +3311,32 @@ s32 MapSnatch::UpdateEffectsAndState() {
     UpdateCaptureClock(this);
     for (s32 i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mPendingScores[i]) != 0) {
-            Pokemon *r2 =
+            Pokemon *scoredPokemon =
                 IsCharacterHandleValid(&mPendingScores[i]) ? (Pokemon *) mPendingScores[i].mCharacter.mCharacter : 0;
-            if (r2->mCaptureFinished != 0) {
+            if (scoredPokemon->mCaptureFinished != 0) {
                 if (mScoringEnabled != 0) {
-                    s32 j2 = mPendingScores[i].mScore;
-                    s32 k2 = mPendingScores[i].mTimeBonus;
-                    s32 c2 = r2->mExtraLoopCount - 1;
-                    s32 d2 = r2->mJointCaptureCount;
-                    if (c2 < 0) {
-                        c2 = 0;
-                    } else if (c2 > 10) {
-                        c2 = 10;
+                    s32 score = mPendingScores[i].mScore;
+                    s32 timeBonus = mPendingScores[i].mTimeBonus;
+                    s32 bonusLoopCount = scoredPokemon->mExtraLoopCount - 1;
+                    s32 jointCaptureCount = scoredPokemon->mJointCaptureCount;
+                    if (bonusLoopCount < 0) {
+                        bonusLoopCount = 0;
+                    } else if (bonusLoopCount > 10) {
+                        bonusLoopCount = 10;
                     }
-                    e = c2 * 60 + k2;
-                    e = mClock + e;
-                    if ((u32) e < 0x14996ff) {
-                        mClock = e;
+                    levelOrClock = bonusLoopCount * 60 + timeBonus;
+                    levelOrClock = mClock + levelOrClock;
+                    if ((u32) levelOrClock < 0x14996ff) {
+                        mClock = levelOrClock;
                     } else {
                         mClock = 0x14996ff;
                     }
-                    if (d2 > 1) {
-                        mTimeBonusMgr->SpawnTimeBonus(r2->GetPosition(), d2);
-                        j2 = j2 * d2;
+                    if (jointCaptureCount > 1) {
+                        mTimeBonusMgr->SpawnTimeBonus(scoredPokemon->GetPosition(), jointCaptureCount);
+                        score = score * jointCaptureCount;
                     }
-                    if (j2 > 0) {
-                        gModeMgr->AddTrialScore(mPlayerIndex, j2);
+                    if (score > 0) {
+                        gModeMgr->AddTrialScore(mPlayerIndex, score);
                     }
                 }
                 SetCharacterHandle(&mPendingScores[i].mCharacter, 0);
@@ -3352,16 +3356,16 @@ BOOL IsSlowMotionSkipFrame(MapSnatch *mapSnatch) {
 }
 
 s32 MapSnatch::UpdateAll() {
-    s32 r;
-    s32 b;
+    s32 result;
+    s32 updatesPokemon;
     UpdateCaptureMessage(this);
-    r = UpdateEffectsAndState();
+    result = UpdateEffectsAndState();
     UpdateLineStopFrames(this);
     if (IsSlowMotionSkipFrame(this) != 0) {
-        return r;
+        return result;
     }
     if (IsWhiteFlashRunning(this) != 0) {
-        return r;
+        return result;
     }
     if (IsCaptureInLevelUp(this) != 0) {
         if (mCaptureLineEnabled != 0) {
@@ -3369,7 +3373,7 @@ s32 MapSnatch::UpdateAll() {
                 UpdateCaptureLine(mCaptureLine);
             }
         }
-        return r;
+        return result;
     }
     if (mUpdateDisabled != 0) {
         UpdateEffectMgr(&mEffectMgr);
@@ -3383,30 +3387,30 @@ s32 MapSnatch::UpdateAll() {
             UpdatePokemonMovement(&mLineupList);
             PlacePokemonSprites(&mLineupList);
         } else {
-            b = 1;
+            updatesPokemon = 1;
             if (mState == 19) {
-                b = 0;
+                updatesPokemon = 0;
             }
-            if (b != 0) {
+            if (updatesPokemon != 0) {
                 UpdatePokemonList(&mPokemonList);
             }
-            if (b != 0) {
+            if (updatesPokemon != 0) {
                 UpdatePokemonList(&mLineupList);
             }
             UpdateEffectMgr(&mEffectMgr);
             UpdateCollisions(&gCollisionList);
             UpdateHitAreas(&mHitAreas);
             UpdateScreenShake(&mScreenShake);
-            if (b != 0) {
+            if (updatesPokemon != 0) {
                 UpdatePokemonMovement(&mPokemonList);
             }
-            if (b != 0) {
+            if (updatesPokemon != 0) {
                 UpdatePokemonMovement(&mLineupList);
             }
-            if (b != 0) {
+            if (updatesPokemon != 0) {
                 PlacePokemonSprites(&mPokemonList);
             }
-            if (b != 0) {
+            if (updatesPokemon != 0) {
                 PlacePokemonSprites(&mLineupList);
             }
             if (mState == 2 || mState == 8 || mState == 19 || mState == 21 || mState == 22 || mState == 29) {
@@ -3419,11 +3423,11 @@ s32 MapSnatch::UpdateAll() {
         }
         UpdateDamageMosaic(this);
     }
-    return r;
+    return result;
 }
 
 void MapSnatch::Animate() {
-    CaptureLine *p;
+    CaptureLine *captureLine;
     UpdateCaptureMenuButtons(this);
     if (IsSlowMotionSkipFrame(this) != 0) {
         return;
@@ -3446,10 +3450,10 @@ void MapSnatch::Animate() {
     }
     if (mState == 2 || mState == 8 || mState == 19 || mState == 21 || mState == 22 || mState == 29) {
         if (mCaptureLineEnabled != 0) {
-            p = mCaptureLine;
-            AdvanceCaptureNumbers(&p->mNumberMgr);
-            AdvanceEffectBase(&p->mAnchor);
-            AdvanceEffectBase(&p->mLineFlash);
+            captureLine = mCaptureLine;
+            AdvanceCaptureNumbers(&captureLine->mNumberMgr);
+            AdvanceEffectBase(&captureLine->mAnchor);
+            AdvanceEffectBase(&captureLine->mLineFlash);
         }
     }
 }
@@ -3485,7 +3489,7 @@ BOOL ShouldDrawCaptureLine(MapSnatch *mapSnatch) {
     return FALSE;
 }
 
-void MapSnatch::DrawAll(MapCamera *a) {
+void MapSnatch::DrawAll(MapCamera *camera) {
     s32 x = mLookAtInMap.x >> 9;
     s32 z = mLookAtInMap.z >> 9;
     QueueCaptureMosaic(this);
@@ -3496,23 +3500,23 @@ void MapSnatch::DrawAll(MapCamera *a) {
         AdvanceMapBgAnims(mSecondMapBg);
     }
     if (mDrawHidden == 0) {
-        if (a->SetupMapView(this) != 0) {
+        if (camera->SetupMapView(this) != 0) {
             SetupShadowDraw(gShadowMgr);
             DrawPokemonShadows(&mPokemonList);
             DrawPokemonShadows(&mLineupList);
             DrawQueuedShadows(gShadowMgr);
-            a->ReleaseMapView();
+            camera->ReleaseMapView();
         }
-        if (a->SetupMapView(this) != 0) {
+        if (camera->SetupMapView(this) != 0) {
             DrawPokemonList(&mPokemonList);
             DrawPokemonList(&mLineupList);
             DrawAllEffects(&mEffectMgr, 0x7fff);
-            a->ReleaseMapView();
+            camera->ReleaseMapView();
         }
-        if (a->SetupMapView(this) != 0) {
+        if (camera->SetupMapView(this) != 0) {
             DrawPokemonDiscs(&mPokemonList);
             DrawPokemonDiscs(&mLineupList);
-            a->ReleaseMapView();
+            camera->ReleaseMapView();
         }
         if (mState != 1 && mState != 4 && mState != 5 && mState != 6 && mState != 7 && mState != 23 && mState != 24 &&
             mState != 25 && mState != 26 && mState != 27 && mState != 28) {
@@ -3529,11 +3533,11 @@ void MapSnatch::DrawAll(MapCamera *a) {
                 mCaptureLine->Draw();
             }
         }
-        if (a->SetupMapView(this) != 0) {
+        if (camera->SetupMapView(this) != 0) {
             if (mTimeBonusMgr != 0) {
                 DrawTimeBonuses(mTimeBonusMgr);
             }
-            a->ReleaseMapView();
+            camera->ReleaseMapView();
         }
         DrawCoverPolygon();
     }
@@ -3613,15 +3617,15 @@ int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
 }
 
 s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
-    s32 j;
+    s32 memberIndex;
     s32 i;
-    s32 n;
-    s32 k;
-    s32 l;
-    s32 m;
-    s32 f;
-    s32 x;
-    s32 y;
+    s32 isUsableOrLineupCount;
+    s32 previousPickedIndex;
+    s32 releaseCharacterId;
+    s32 releaseNoInKind;
+    s32 isAlreadyPicked;
+    s32 pickedCharacterId;
+    s32 pickedNoInKind;
     if (IsMainScreenFadedIn(gModeMgr) == 0) {
         return 0;
     }
@@ -3655,11 +3659,11 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
             for (i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon == pokemon) {
                     if (mPickedIndex == i) {
-                        f = 1;
+                        isAlreadyPicked = 1;
                     } else {
-                        f = 0;
+                        isAlreadyPicked = 0;
                     }
-                    if (f == 0) {
+                    if (isAlreadyPicked == 0) {
                         if (mPickedIndex != -1) {
                             if (mLineup[mPickedIndex].mPokemon != 0) {
                                 mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~0x200;
@@ -3667,14 +3671,14 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                         }
                         pokemon->mCharacterFlags |= 0x200;
                         mPickedIndex = i;
-                        ModeMgr *o = gModeMgr;
-                        x = pokemon->GetCharacterId();
-                        y = pokemon->GetNoInKind();
-                        o->RequestMenu(2, x, y, 0);
+                        ModeMgr *modeMgr = gModeMgr;
+                        pickedCharacterId = pokemon->GetCharacterId();
+                        pickedNoInKind = pokemon->GetNoInKind();
+                        modeMgr->RequestMenu(2, pickedCharacterId, pickedNoInKind, 0);
                     }
-                    n = ShowPickMessage(this, f);
+                    isUsableOrLineupCount = ShowPickMessage(this, isAlreadyPicked);
                     if (mState == 4) {
-                        if (n != 0) {
+                        if (isUsableOrLineupCount != 0) {
                             func_02070aac(data_020f4724, 9, 0x80, 0x60, 0);
                             SetMapIcon12Locked(1);
                             mState = 5;
@@ -3685,7 +3689,7 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                         }
                         return 0;
                     } else if (mState == 5) {
-                        if (n != 0) {
+                        if (isUsableOrLineupCount != 0) {
                             if (mLineup[i].mMemberIndex != -1) {
                                 return 1;
                             }
@@ -3701,36 +3705,36 @@ s32 MapSnatch::PickPokemon(Pokemon *pokemon) {
                 }
             }
         } else if (mState == 25) {
-            n = mLineupCount;
-            j = -1;
-            for (i = 0; i < n; i++) {
+            isUsableOrLineupCount = mLineupCount;
+            memberIndex = -1;
+            for (i = 0; i < isUsableOrLineupCount; i++) {
                 if (mLineup[i].mPokemon == pokemon) {
-                    j = mLineup[i].mMemberIndex;
+                    memberIndex = mLineup[i].mMemberIndex;
                     break;
                 }
             }
-            if (j != -1) {
-                k = mPickedIndex;
-                mPickedIndex = j;
-                if (IsRemovableMember(&gGameData->mParties[mPlayerIndex], j) == 0) {
+            if (memberIndex != -1) {
+                previousPickedIndex = mPickedIndex;
+                mPickedIndex = memberIndex;
+                if (IsRemovableMember(&gGameData->mParties[mPlayerIndex], memberIndex) == 0) {
                     pokemon->mCharacterFlags &= ~0x200;
                     mRefusedTimer = 200;
                     mRefusedName = pokemon->GetSpeciesNo();
-                    if (mPickedIndex != k) {
-                        ModeMgr *o = gModeMgr;
-                        l = pokemon->GetCharacterId();
-                        m = pokemon->GetNoInKind();
-                        o->RequestMenu(2, l, m, 0);
+                    if (mPickedIndex != previousPickedIndex) {
+                        ModeMgr *modeMgr = gModeMgr;
+                        releaseCharacterId = pokemon->GetCharacterId();
+                        releaseNoInKind = pokemon->GetNoInKind();
+                        modeMgr->RequestMenu(2, releaseCharacterId, releaseNoInKind, 0);
                     }
                     return 5;
                 }
                 if ((*(s32 *) &pokemon->mCharacterFlags & 0x3e0) == 0) {
                     pokemon->mCharacterFlags |= 0x200;
-                    if (mPickedIndex != k) {
-                        ModeMgr *o = gModeMgr;
-                        l = pokemon->GetCharacterId();
-                        m = pokemon->GetNoInKind();
-                        o->RequestMenu(2, l, m, 0);
+                    if (mPickedIndex != previousPickedIndex) {
+                        ModeMgr *modeMgr = gModeMgr;
+                        releaseCharacterId = pokemon->GetCharacterId();
+                        releaseNoInKind = pokemon->GetNoInKind();
+                        modeMgr->RequestMenu(2, releaseCharacterId, releaseNoInKind, 0);
                     }
                     return 3;
                 }
@@ -3807,35 +3811,35 @@ void UnlockMapCaptureMenu(MapSnatch *mapSnatch) {
 }
 
 void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
-    s32 e;
+    s32 spawnIndex;
     s32 j;
-    s32 n;
+    s32 lineupCount;
     s32 k;
     if (params->mSpawnCount != 0) {
-        Vec3 v = mHomeLookAt;
-        for (e = 0; e < params->mSpawnCount; e++) {
-            PokemonSpawnParams s;
-            Pokemon *p;
-            s.mSpecies = params->mSpawns[e].mSpecies;
-            s.mKind = 2;
-            s.mPokemonFlags = params->mSpawns[e].mPokemonFlags;
-            s.mPosition.x = v.x + params->mSpawns[e].mPosX;
-            s.mPosition.y = 0x19000;
-            s.mPosition.z = v.z + params->mSpawns[e].mPosZ;
-            s.mHeading = 0x3244;
-            s.mSpawnMapId = 0;
-            s.mSpawnId = -1;
-            s.mPartyIndex = mPlayerIndex;
-            s.mSourcePokemon = 0;
-            s.mUnk_2a = 0;
-            p = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
-            p->SetState15();
+        Vec3 homeLookAt = mHomeLookAt;
+        for (spawnIndex = 0; spawnIndex < params->mSpawnCount; spawnIndex++) {
+            PokemonSpawnParams spawnParams;
+            Pokemon *pokemon;
+            spawnParams.mSpecies = params->mSpawns[spawnIndex].mSpecies;
+            spawnParams.mKind = 2;
+            spawnParams.mPokemonFlags = params->mSpawns[spawnIndex].mPokemonFlags;
+            spawnParams.mPosition.x = homeLookAt.x + params->mSpawns[spawnIndex].mPosX;
+            spawnParams.mPosition.y = 0x19000;
+            spawnParams.mPosition.z = homeLookAt.z + params->mSpawns[spawnIndex].mPosZ;
+            spawnParams.mHeading = 0x3244;
+            spawnParams.mSpawnMapId = 0;
+            spawnParams.mSpawnId = -1;
+            spawnParams.mPartyIndex = mPlayerIndex;
+            spawnParams.mSourcePokemon = 0;
+            spawnParams.mUnk_2a = 0;
+            pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawnParams, this);
+            pokemon->SetState15();
             for (j = 0; j < 8; j++) {
                 if (IsCharacterHandleValid(&mTargets[j]) == 0) {
-                    SetCharacterHandle(&mTargets[j].mCharacter, p);
-                    mTargets[j].mScore = params->mSpawns[e].mScore;
-                    mTargets[j].mTimeBonus = params->mSpawns[e].mTimeBonus;
-                    mTargets[j].mStaysCounted = params->mSpawns[e].mStaysCounted;
+                    SetCharacterHandle(&mTargets[j].mCharacter, pokemon);
+                    mTargets[j].mScore = params->mSpawns[spawnIndex].mScore;
+                    mTargets[j].mTimeBonus = params->mSpawns[spawnIndex].mTimeBonus;
+                    mTargets[j].mStaysCounted = params->mSpawns[spawnIndex].mStaysCounted;
                     mTargets[j].mCaptureRecorded = 0;
                     break;
                 }
@@ -3843,19 +3847,20 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
         }
     }
     if (params->mSecondSpawnCount != 0) {
-        n = mLineupCount;
+        lineupCount = mLineupCount;
         for (k = 0; k < params->mSecondSpawnCount; k++) {
-            if (n < 32) {
-                Vec3 w;
-                SetVec(&w, 0, 0, 0);
-                mLineup[n].mPokemon = CreateLineupPokemon(this, params->mSecondSpawns[k].mSpecies, &w, 0);
-                mLineup[n].mSpecies = params->mSecondSpawns[k].mSpecies;
-                mLineup[n].mMemberIndex = -1;
-                mLineup[n].mIsPartner = 0;
-                n++;
+            if (lineupCount < 32) {
+                Vec3 position;
+                SetVec(&position, 0, 0, 0);
+                mLineup[lineupCount].mPokemon =
+                    CreateLineupPokemon(this, params->mSecondSpawns[k].mSpecies, &position, 0);
+                mLineup[lineupCount].mSpecies = params->mSecondSpawns[k].mSpecies;
+                mLineup[lineupCount].mMemberIndex = -1;
+                mLineup[lineupCount].mIsPartner = 0;
+                lineupCount++;
             }
         }
-        mLineupCount = n;
+        mLineupCount = lineupCount;
         ArrangeLineup(this);
     }
 }
@@ -3868,20 +3873,20 @@ void MapSnatch::StartSlowMotion() {
     mSlowMotionFrames = 0;
 }
 
-void MapSnatch::SetBgColorsInverted(u8 a) {
-    Map::SetBgColorsInverted(a);
+void MapSnatch::SetBgColorsInverted(u8 inverted) {
+    Map::SetBgColorsInverted(inverted);
 }
 
 void MapSnatch::DeleteTargetsOfSpecies(s32 species) {
     s32 i;
-    Pokemon *p;
+    Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            p = IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0;
-            if (species == p->GetSpeciesId()) {
-                if ((p->mCharacterFlags & 0x10) != 0) {
-                    if (p->IsCaptured() == 0) {
-                        delete p;
+            pokemon = IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0;
+            if (species == pokemon->GetSpeciesId()) {
+                if ((pokemon->mCharacterFlags & 0x10) != 0) {
+                    if (pokemon->IsCaptured() == 0) {
+                        delete pokemon;
                         SetCharacterHandle(&mTargets[i].mCharacter, 0);
                     }
                 }
@@ -3892,11 +3897,11 @@ void MapSnatch::DeleteTargetsOfSpecies(s32 species) {
 
 void MapSnatch::DeleteAllTargets() {
     s32 i;
-    Pokemon *p;
+    Pokemon *pokemon;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            p = IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0;
-            delete p;
+            pokemon = IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0;
+            delete pokemon;
             SetCharacterHandle(&mTargets[i].mCharacter, 0);
         }
     }
@@ -3933,58 +3938,58 @@ s32 MapSnatch::GetMaxCapturedAtOnce() {
     return mCaptureLine->mMaxCapturedAtOnce;
 }
 
-void MapSnatch::SetLineNeedsAllAtOnce(u8 a) {
-    mCaptureLine->mNeedsAllAtOnce = a;
+void MapSnatch::SetLineNeedsAllAtOnce(u8 needsAllAtOnce) {
+    mCaptureLine->mNeedsAllAtOnce = needsAllAtOnce;
 }
 
-void MapSnatch::AddCapture(Character *character, s32 b) {
-    s16 x;
-    s16 y;
-    s32 k;
+void MapSnatch::AddCapture(Character *character, s32 capturedCount) {
+    s16 score;
+    s16 timeBonus;
+    s32 targetIndex;
     s32 i;
     s32 j;
-    k = -1;
+    targetIndex = -1;
     for (i = 0; i < 8; i++) {
         if ((IsCharacterHandleValid(&mTargets[i]) ? mTargets[i].mCharacter.mCharacter : 0) == character) {
-            k = i;
+            targetIndex = i;
             break;
         }
     }
     mCaptureCount++;
     if (mScoringEnabled != 0 && mCaptureStopped == 0) {
-        if (k != -1) {
-            x = mTargets[k].mScore;
-            y = mTargets[k].mTimeBonus;
+        if (targetIndex != -1) {
+            score = mTargets[targetIndex].mScore;
+            timeBonus = mTargets[targetIndex].mTimeBonus;
         } else {
-            x = 0;
-            y = 0;
+            score = 0;
+            timeBonus = 0;
         }
         for (j = 0; j < 8; j++) {
             if (IsCharacterHandleValid(&mPendingScores[j]) == 0) {
                 SetCharacterHandle(&mPendingScores[j].mCharacter, character);
-                mPendingScores[j].mScore = x;
-                mPendingScores[j].mTimeBonus = y;
+                mPendingScores[j].mScore = score;
+                mPendingScores[j].mTimeBonus = timeBonus;
                 break;
             }
         }
     }
 }
 
-void MapSnatch::StartHoldOthers(Pokemon *a) {
-    Pokemon *p;
+void MapSnatch::StartHoldOthers(Pokemon *exceptPokemon) {
+    Pokemon *pokemon;
     StartMapExtraTint(this, 0x294a, 40);
-    for (p = mPokemonList.mFirst; p != 0; p = p->mNext) {
-        if (p != a) {
-            SetWaitControl(gCharacterMgr, p);
+    for (pokemon = mPokemonList.mFirst; pokemon != 0; pokemon = pokemon->mNext) {
+        if (pokemon != exceptPokemon) {
+            SetWaitControl(gCharacterMgr, pokemon);
         }
     }
 }
 
 void MapSnatch::StopHoldOthers() {
-    Pokemon *p;
+    Pokemon *pokemon;
     StartMapExtraTint(this, 0x5294, 40);
-    for (p = mPokemonList.mFirst; p != 0; p = p->mNext) {
-        RemoveActionControl(gCharacterMgr, p);
+    for (pokemon = mPokemonList.mFirst; pokemon != 0; pokemon = pokemon->mNext) {
+        RemoveActionControl(gCharacterMgr, pokemon);
     }
 }
 
@@ -4035,57 +4040,57 @@ void MapSnatch::RequestStopCapture() {
     mStopRequested = 1;
 }
 
-s32 MapSnatch::GetCaptureRecords(MapCaptureRecord **a) {
-    *a = mRecords;
+s32 MapSnatch::GetCaptureRecords(MapCaptureRecord **records) {
+    *records = mRecords;
     return mRecordCount;
 }
 
-s32 MapSnatch::RecordCapture(Pokemon *a) {
-    s32 r;
-    s32 j;
+s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
+    s32 leveledUp;
+    s32 targetIndex;
     s32 i;
-    r = 0;
-    j = -1;
+    leveledUp = 0;
+    targetIndex = -1;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
-            if ((IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0) == a) {
-                j = i;
+            if ((IsCharacterHandleValid(&mTargets[i]) ? (Pokemon *) mTargets[i].mCharacter.mCharacter : 0) == pokemon) {
+                targetIndex = i;
                 break;
             }
         }
     }
-    if (j != -1) {
-        if (mTargets[j].mCaptureRecorded != 0) {
+    if (targetIndex != -1) {
+        if (mTargets[targetIndex].mCaptureRecorded != 0) {
             return 0;
         }
     }
-    if (j != -1) {
-        mTargets[j].mCaptureRecorded = 1;
+    if (targetIndex != -1) {
+        mTargets[targetIndex].mCaptureRecorded = 1;
         if (mRecordCount < 8) {
-            mRecords[mRecordCount].mPokemon = a;
-            mRecords[mRecordCount].mTargetIndex = j;
-            mRecords[mRecordCount].mSpecies = a->GetCharacterId();
+            mRecords[mRecordCount].mPokemon = pokemon;
+            mRecords[mRecordCount].mTargetIndex = targetIndex;
+            mRecords[mRecordCount].mSpecies = pokemon->GetCharacterId();
             mRecordCount++;
         }
     } else {
-        a->mCharacterFlags |= 4;
+        pokemon->mCharacterFlags |= 4;
         if (mRecordCount < 8) {
             mRecords[mRecordCount].mPokemon = 0;
             mRecords[mRecordCount].mTargetIndex = -1;
-            mRecords[mRecordCount].mSpecies = a->GetCharacterId();
+            mRecords[mRecordCount].mSpecies = pokemon->GetCharacterId();
             mRecordCount++;
         }
     }
     if (mExperienceDisabled == 0) {
-        s32 t = a->GetGrantedExperience();
-        PlayerRecord *q;
+        s32 experience = pokemon->GetGrantedExperience();
+        PlayerRecord *playerRecord;
         u32 nextLevelExperience;
-        AddExperience(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]], t);
-        mGainedExperience += t;
-        q = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]];
+        AddExperience(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]], experience);
+        mGainedExperience += experience;
+        playerRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]];
         {
-            u16 h = q->mLevel;
-            if (h == GetLevelCap(q)) {
+            u16 level = playerRecord->mLevel;
+            if (level == GetLevelCap(playerRecord)) {
                 return 0;
             }
         }
@@ -4096,10 +4101,10 @@ s32 MapSnatch::RecordCapture(Pokemon *a) {
         }
         if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]].mExperience >=
             nextLevelExperience) {
-            r = 1;
+            leveledUp = 1;
         }
     }
-    return r;
+    return leveledUp;
 }
 
 inline MapBase::~MapBase() {}
@@ -4151,21 +4156,21 @@ void MapSnatch::StartDamageEffect(s32 level) {
         mDamageMosaicTimer = 0;
         return;
     }
-    u32 c = gDamageEffectParams[level].mShakePatternId;
-    u32 d = gDamageEffectParams[level].mFrameCount;
-    u32 e = gDamageEffectParams[level].mMosaicFrameCount;
-    StartShakePattern(&mScreenShake, c);
+    u32 shakePatternId = gDamageEffectParams[level].mShakePatternId;
+    u32 frameCount = gDamageEffectParams[level].mFrameCount;
+    u32 mosaicFrameCount = gDamageEffectParams[level].mMosaicFrameCount;
+    StartShakePattern(&mScreenShake, shakePatternId);
     if (mDamageEffectLevel < level) {
         mDamageEffectLevel = level;
-        mDamageEffectTimer = d;
+        mDamageEffectTimer = frameCount;
         mDamageFlashFrames = 0;
-        mDamageMosaicTimer = e;
+        mDamageMosaicTimer = mosaicFrameCount;
     } else if (mDamageEffectLevel == level) {
-        if (mDamageEffectTimer < d) {
-            mDamageEffectTimer = d;
+        if (mDamageEffectTimer < frameCount) {
+            mDamageEffectTimer = frameCount;
         }
         mDamageFlashFrames = 0;
-        mDamageMosaicTimer = e;
+        mDamageMosaicTimer = mosaicFrameCount;
     }
 }
 
@@ -4263,11 +4268,11 @@ BOOL MapSnatch::IsReleaseSelectionDone() {
 }
 
 s32 MapSnatch::GetReleaseCount() {
-    s32 r = 0;
+    s32 count = 0;
     if (mIsReleaseMap != 0) {
-        r = CountMarkedLineupPokemon(this);
+        count = CountMarkedLineupPokemon(this);
     }
-    return r;
+    return count;
 }
 
 MapMgr::MapMgr() : mCharacterMgr(0x5c) {
@@ -4291,48 +4296,48 @@ void MapMgr::LoadMapCsv() {
     DC_FlushRange(mMapCsv, GetFileDataSize(&compressibleFile));
     {
         u32 fileDataSize = GetFileDataSize(&compressibleFile);
-        void *t = mMapCsv;
+        void *csvData = mMapCsv;
         ClearDataFile(&dataFile);
-        LoadDataFileData(&dataFile, t, fileDataSize);
+        LoadDataFileData(&dataFile, csvData, fileDataSize);
     }
     mMapParams = (MapParams *) FindDataFileEntry(&dataFile, "mapparam");
     MapTerrainRecord *attrRows = (MapTerrainRecord *) FindDataFileEntry(&dataFile, "attrparam");
     MapTerrainRecord *attrRowsEnd = (MapTerrainRecord *) FindDataFileEntry(&dataFile, "attrparamend");
-    s32 n = attrRowsEnd - attrRows;
-    MapTerrainRecord *m = attrRows;
+    s32 rowCount = attrRowsEnd - attrRows;
+    MapTerrainRecord *defaultRow = attrRows;
     s32 i;
     s32 k;
-    for (k = 0; k < n; k++) {
+    for (k = 0; k < rowCount; k++) {
         if (attrRows[k].mTerrainBit <= 1) {
-            m = &attrRows[k];
+            defaultRow = &attrRows[k];
             break;
         }
     }
     for (i = 0; i < 32; i++) {
-        u32 b = 1 << i;
+        u32 terrainBit = 1 << i;
         s32 j;
-        mAttrParams[i] = *m;
-        for (j = 0; j < n; j++) {
-            if (b == attrRows[j].mTerrainBit) {
+        mAttrParams[i] = *defaultRow;
+        for (j = 0; j < rowCount; j++) {
+            if (terrainBit == attrRows[j].mTerrainBit) {
                 mAttrParams[i] = attrRows[j];
                 break;
             }
         }
     }
     u8 *sectionStart = FindDataFileEntry(&dataFile, "mapeventlist");
-    u8 *b = FindDataFileEntry(&dataFile, "mapeventlistend");
-    if (sectionStart != 0 && b != 0) {
+    u8 *sectionEnd = FindDataFileEntry(&dataFile, "mapeventlistend");
+    if (sectionStart != 0 && sectionEnd != 0) {
         mEvents = (Unk02003260Q *) sectionStart;
-        mEventCount = (b - sectionStart) / 0x58;
+        mEventCount = (sectionEnd - sectionStart) / 0x58;
     } else {
         mEvents = 0;
         mEventCount = 0;
     }
     sectionStart = FindDataFileEntry(&dataFile, "yakumsg");
-    b = FindDataFileEntry(&dataFile, "yakumsgend");
-    if (sectionStart != 0 && b != 0) {
+    sectionEnd = FindDataFileEntry(&dataFile, "yakumsgend");
+    if (sectionStart != 0 && sectionEnd != 0) {
         mYakumonoMessages = (YakumonoMessage *) sectionStart;
-        mYakumonoMessageCount = (b - sectionStart) / 0x3c;
+        mYakumonoMessageCount = (sectionEnd - sectionStart) / 0x3c;
     } else {
         mYakumonoMessages = 0;
         mYakumonoMessageCount = 0;
@@ -4360,20 +4365,20 @@ MapMgr::~MapMgr() {
     gMapMgr = 0;
 }
 
-void MapMgr::UpdateMaps(s32 a) {
-    u8 f[4];
-    s32 z = 0;
+void MapMgr::UpdateMaps(s32 updateFlags) {
+    u8 isInView[4];
+    s32 zero = 0;
     s32 i;
     s32 j;
-    s32 b;
+    s32 index;
     for (i = 0; i < 4; i++) {
         if (mMaps[i] != 0) {
-            f[i] = z;
+            isInView[i] = zero;
             for (j = 0; j < 5; j++) {
                 if (mCameras[j].mEnabled != 0) {
-                    Vec3 v = GetCameraLookAt(&mCameras[j]);
-                    if (mMaps[i]->ContainsPoint(&v) != 0) {
-                        f[i] = 1;
+                    Vec3 lookAt = GetCameraLookAt(&mCameras[j]);
+                    if (mMaps[i]->ContainsPoint(&lookAt) != 0) {
+                        isInView[i] = 1;
                         break;
                     }
                 }
@@ -4381,16 +4386,16 @@ void MapMgr::UpdateMaps(s32 a) {
         }
     }
     if (mMainCamera != 0) {
-        if ((a & 1) != 0) {
-            for (b = 0; b < 4; b++) {
-                if (mMaps[b] != 0) {
-                    if (f[b] != 0) {
-                        mMaps[b]->SetLookAt(GetCameraLookAtInMap(mMainCamera, mMaps[b]));
+        if ((updateFlags & 1) != 0) {
+            for (index = 0; index < 4; index++) {
+                if (mMaps[index] != 0) {
+                    if (isInView[index] != 0) {
+                        mMaps[index]->SetLookAt(GetCameraLookAtInMap(mMainCamera, mMaps[index]));
                     } else {
-                        mMaps[b]->SetLookAt(GetCameraLookAt(mMainCamera));
+                        mMaps[index]->SetLookAt(GetCameraLookAt(mMainCamera));
                     }
-                    if (f[b] != 0 || mMaps[b]->mUpdateMode != 2) {
-                        mCurrentMap = mMaps[b];
+                    if (isInView[index] != 0 || mMaps[index]->mUpdateMode != 2) {
+                        mCurrentMap = mMaps[index];
                         if (mCurrentMap->BindFgmList() != 0) {
                             mCurrentMap->UpdateAll();
                             mCurrentMap->UnbindFgmList();
@@ -4400,16 +4405,16 @@ void MapMgr::UpdateMaps(s32 a) {
                 }
             }
         }
-        for (b = 0; b < 5; b++) {
-            if (mCameras[b].mEnabled != 0) {
-                mCameras[b].AdvanceLookAt();
+        for (index = 0; index < 5; index++) {
+            if (mCameras[index].mEnabled != 0) {
+                mCameras[index].AdvanceLookAt();
             }
         }
-        if (gModeMgr->mPauseTimer == 0 && (a & 2) != 0) {
-            for (b = 0; b < 4; b++) {
-                if (mMaps[b] != 0) {
-                    if (f[b] != 0 || mMaps[b]->mUpdateMode != 2) {
-                        mCurrentMap = mMaps[b];
+        if (gModeMgr->mPauseTimer == 0 && (updateFlags & 2) != 0) {
+            for (index = 0; index < 4; index++) {
+                if (mMaps[index] != 0) {
+                    if (isInView[index] != 0 || mMaps[index]->mUpdateMode != 2) {
+                        mCurrentMap = mMaps[index];
                         if (mCurrentMap->BindFgmList() != 0) {
                             mCurrentMap->Animate();
                             mCurrentMap->UnbindFgmList();
@@ -4419,9 +4424,9 @@ void MapMgr::UpdateMaps(s32 a) {
                 }
             }
         }
-        for (b = 0; b < 4; b++) {
-            if (mMaps[b] != 0) {
-                mCurrentMap = mMaps[b];
+        for (index = 0; index < 4; index++) {
+            if (mMaps[index] != 0) {
+                mCurrentMap = mMaps[index];
                 if (mCurrentMap->BindFgmList() != 0) {
                     mCurrentMap->UpdateFgmVolume();
                     mCurrentMap->UnbindFgmList();
@@ -4460,97 +4465,97 @@ static inline Map *FindLoadedMapAtPosition(MapMgr *mapMgr, Vec3 *position) {
 void MapMgr::DrawViewMap() {
     mViewMap = 0;
     if (mMainCamera != 0) {
-        Vec3 v = GetCameraLookAt(mMainCamera);
-        mViewMap = FindLoadedMapAtPosition(this, &v);
+        Vec3 lookAt = GetCameraLookAt(mMainCamera);
+        mViewMap = FindLoadedMapAtPosition(this, &lookAt);
         if (mViewMap != 0) {
             if (mViewMap->BindFgmList() != 0) {
-                Vec3 w = GetCameraLookAtInMap(mMainCamera, mViewMap);
-                mViewMap->SetLookAt(w);
+                Vec3 lookAtInMap = GetCameraLookAtInMap(mMainCamera, mViewMap);
+                mViewMap->SetLookAt(lookAtInMap);
                 mViewMap->DrawAll(mMainCamera);
                 mViewMap->UnbindFgmList();
             }
         }
     }
     if (mViewMap != 0) {
-        ModeMgr *g = gModeMgr;
-        SetMapVolumeLimit(g, mViewMap->GetFgmVolume());
+        ModeMgr *modeMgr = gModeMgr;
+        SetMapVolumeLimit(modeMgr, mViewMap->GetFgmVolume());
     } else {
         SetMapVolumeLimit(gModeMgr, 0x7f);
     }
 }
 
-MapCamera *MapMgr::AllocCamera(s32 a) {
+MapCamera *MapMgr::AllocCamera(s32 partyIndex) {
     s32 i;
     for (i = 0; i < 5; i++) {
         if (mCameras[i].mEnabled == 0) {
-            MapCamera *p = &mCameras[i];
-            p->FollowParty(a, 0);
+            MapCamera *camera = &mCameras[i];
+            camera->FollowParty(partyIndex, 0);
             mCameras[i].mEnabled = 1;
-            return p;
+            return camera;
         }
     }
     return 0;
 }
 
-void MapMgr::FreeCamera(MapCamera *a) {
+void MapMgr::FreeCamera(MapCamera *camera) {
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (&mCameras[i] == a) {
+        if (&mCameras[i] == camera) {
             mCameras[i].mEnabled = 0;
             break;
         }
     }
-    if (mMainCamera == a) {
+    if (mMainCamera == camera) {
         mMainCamera = 0;
     }
 }
 
-Vec3 MapMgr::FindFreeMapOrigin(Vec3 *a) {
-    s32 b = 0;
-    s32 c = 0;
-    Vec3 r;
-    s32 v1 = a->x >> 1;
-    s32 v2 = a->z >> 1;
-    for (s32 y = 0; y < 0x200000; y += 0x20000) {
+Vec3 MapMgr::FindFreeMapOrigin(Vec3 *size) {
+    s32 startX = 0;
+    s32 firstMapIndex = 0;
+    Vec3 origin;
+    s32 halfWidth = size->x >> 1;
+    s32 halfDepth = size->z >> 1;
+    for (s32 originZ = 0; originZ < 0x200000; originZ += 0x20000) {
         s32 x;
-        for (x = b; x < 0x200000; x += 0x20000) {
-            s32 u = x + v1;
+        for (x = startX; x < 0x200000; x += 0x20000) {
+            s32 centerX = x + halfWidth;
             s32 i;
-            for (i = c; i < 4; i++) {
+            for (i = firstMapIndex; i < 4; i++) {
                 if (mMaps[i] != 0) {
-                    Vec3 p = mMaps[i]->mOrigin;
-                    Vec3 q = mMaps[i]->mSize;
-                    s32 v4;
-                    s32 v3;
-                    s32 v5 = (a->x + q.x) >> 1;
-                    v3 = u - (p.x + (q.x >> 1));
-                    v4 = y + v2 - (p.z + (q.z >> 1));
-                    s32 v6 = (*(const s32 *) &a->z + q.z) >> 1;
-                    if (v3 < 0) {
-                        v3 = -v3;
+                    Vec3 otherOrigin = mMaps[i]->mOrigin;
+                    Vec3 otherSize = mMaps[i]->mSize;
+                    s32 distanceZ;
+                    s32 distanceX;
+                    s32 minDistanceX = (size->x + otherSize.x) >> 1;
+                    distanceX = centerX - (otherOrigin.x + (otherSize.x >> 1));
+                    distanceZ = originZ + halfDepth - (otherOrigin.z + (otherSize.z >> 1));
+                    s32 minDistanceZ = (*(const s32 *) &size->z + otherSize.z) >> 1;
+                    if (distanceX < 0) {
+                        distanceX = -distanceX;
                     }
-                    if (v3 < v5) {
-                        if (v4 < 0) {
-                            v4 = -v4;
+                    if (distanceX < minDistanceX) {
+                        if (distanceZ < 0) {
+                            distanceZ = -distanceZ;
                         }
-                        if (v4 < v6) {
+                        if (distanceZ < minDistanceZ) {
                             break;
                         }
                     }
                 }
             }
             if (i == 4) {
-                r.x = x;
-                r.y = 0;
-                r.z = y;
-                return r;
+                origin.x = x;
+                origin.y = 0;
+                origin.z = originZ;
+                return origin;
             }
         }
     }
-    r.z = 0;
-    r.y = 0;
-    r.x = 0;
-    return r;
+    origin.z = 0;
+    origin.y = 0;
+    origin.x = 0;
+    return origin;
 }
 
 void SpawnMapPartyCharacter(void *mapMgr, s32 playerIndex, s32 index, Map *map) {
@@ -4581,7 +4586,7 @@ void ReleaseMapPartyCharacters(void *mapMgr, s32 playerIndex) {
     }
 }
 
-static inline Map *func_02047acc_inline(MapMgr *mapMgr, s32 mapId) {
+static inline Map *FindLoadedMapById(MapMgr *mapMgr, s32 mapId) {
     int i;
     for (i = 0; i < 4; i++) {
         Map *map = mapMgr->mMaps[i];
@@ -4599,7 +4604,7 @@ Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId) {
     MissionPoint *points = loadedData ? loadedData->mPointList : 0;
     if (points) {
         Map *map;
-        map = func_02047acc_inline(gMapMgr, points[pointId].mMapId);
+        map = FindLoadedMapById(gMapMgr, points[pointId].mMapId);
         if (map) {
             Vec3 originCopy;
             Vec3 origin = map->mOrigin;
@@ -4684,7 +4689,7 @@ void SaveMapRandomValue(MapMgr *mapMgr, SaveData *saveData) {
     saveData->mMapRandomValue = mapMgr->mRandom.mValue;
 }
 
-Map *LoadFieldMap(MapMgr *mapMgr, Unk0201c46cA *params, SaveData *reloadState) {
+Map *LoadFieldMap(MapMgr *mapMgr, MapLoadParams *params, SaveData *reloadState) {
     s32 i;
     if (params->mReusesLoadedMap != 0) {
         for (i = 0; i < 4; i++) {
@@ -4754,8 +4759,8 @@ s32 GetMapSoundSeqId(MapMgr *mapMgr, s32 missionId, Map *map) {
     return mapMgr->mMapParams[missionId].mSoundSeqId;
 }
 
-void Map::SetLookAtInMap(Vec3 *a) {
-    mLookAtInMap = *a;
+void Map::SetLookAtInMap(Vec3 *lookAtInMap) {
+    mLookAtInMap = *lookAtInMap;
     VEC_Add(&mLookAtInMap, &mOrigin, &mLookAt);
 }
 
@@ -4763,16 +4768,16 @@ Vec3 *Map::GetLookAt() {
     return &mLookAt;
 }
 
-void Map::SetLookAt(const Vec3 &a) {
-    mLookAt = a;
+void Map::SetLookAt(const Vec3 &lookAt) {
+    mLookAt = lookAt;
     VEC_Subtract(&mLookAt, &mOrigin, &mLookAtInMap);
 }
 
-BOOL Map::TryMapFollowWithCamera(MapCamera *a, s32 b) {
+BOOL Map::TryMapFollowWithCamera(MapCamera *camera, s32 frames) {
     if (mSpecial == 0) {
         return FALSE;
     }
-    return mSpecial->TryFollowWithCamera(a, b);
+    return mSpecial->TryFollowWithCamera(camera, frames);
 }
 
 BOOL MapSnatch::IsMapIcon12Locked() {
@@ -4795,9 +4800,9 @@ void MapSnatch::SetLineTypeTimerEnabled(u8 enabled) {
     mCaptureLine->mTypeTimerEnabled = enabled;
 }
 
-Character *MapSnatch::GetTarget(s32 a) {
-    if (IsCharacterHandleValid(&mTargets[a])) {
-        return mTargets[a].mCharacter.mCharacter;
+Character *MapSnatch::GetTarget(s32 targetIndex) {
+    if (IsCharacterHandleValid(&mTargets[targetIndex])) {
+        return mTargets[targetIndex].mCharacter.mCharacter;
     }
     return 0;
 }
@@ -4830,8 +4835,8 @@ void MapSnatch::RequestLineupToggle() {
     mLineupToggleRequested = 1;
 }
 
-void MapSnatch::SetCaptureLineEnabled(s32 a) {
-    mCaptureLineEnabled = a;
+void MapSnatch::SetCaptureLineEnabled(s32 enabled) {
+    mCaptureLineEnabled = enabled;
 }
 
 BOOL MapSnatch::IsTimeUp() {
@@ -4884,10 +4889,10 @@ Vec3 *MapSnatch::GetHomeLookAt() {
     return &mHomeLookAt;
 }
 
-s32 Map::RecordCapture(Pokemon *a) {
+s32 Map::RecordCapture(Pokemon *pokemon) {
     return 0;
 }
-s32 Map::GetCaptureRecords(MapCaptureRecord **a) {
+s32 Map::GetCaptureRecords(MapCaptureRecord **records) {
     return 0;
 }
 void Map::RemoveMapLineCharacters() {}
@@ -4906,7 +4911,7 @@ BOOL Map::IsReleaseSelectionDone() {
 }
 void Map::StartReleaseSelection() {}
 void Map::SetPickMessageHidden(s32 a) {}
-Character *Map::GetTarget(s32 a) {
+Character *Map::GetTarget(s32 targetIndex) {
     return 0;
 }
 s64 Map::GetTotalLineLength() {
@@ -4982,7 +4987,7 @@ BOOL Map::IsOnlyKind3ActiveOnMap() {
     return FALSE;
 }
 void Map::RequestLineupToggle() {}
-s32 Map::PickPokemon(Pokemon *a) {
+s32 Map::PickPokemon(Pokemon *pokemon) {
     return 0;
 }
 void Map::DeleteAllTargets() {}

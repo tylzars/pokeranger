@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void SetEffectUniformScale(Unk0206a318C *handle, s32 scale) {
+void SetEffectUniformScale(EffectHandle *handle, s32 scale) {
     SetEmitterUniformScale(handle, scale);
     if (handle->mEmitter != NULL) {
         SetEffectUniformScaleBySerial(handle->mEmitter->mManager, handle, scale);

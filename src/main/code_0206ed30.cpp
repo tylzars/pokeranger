@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void SetEmitterScale(Unk0206a318C *handle, Vec3 *scale) {
+void SetEmitterScale(EffectHandle *handle, Vec3 *scale) {
     EffectEmitter *emitter;
     BOOL isSame;
     BOOL isUsed;
@@ -27,7 +27,7 @@ void SetEmitterScale(Unk0206a318C *handle, Vec3 *scale) {
     }
 }
 
-void SetEmitterAlphaMax(Unk0206a318C *handle, s32 alpha) {
+void SetEmitterAlphaMax(EffectHandle *handle, s32 alpha) {
     EffectEmitter *emitter;
     BOOL isSame;
     BOOL isUsed;

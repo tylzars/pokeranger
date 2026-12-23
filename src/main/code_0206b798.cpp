@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-Vec3 *GetEffectPosBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+Vec3 *GetEffectPosBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial && effect->mState != EFFECT_STATE_FREE) {
@@ -14,7 +14,7 @@ Vec3 *GetEffectPosBySerial(EffectMgr *manager, Unk0206a318C *handle) {
     return NULL;
 }
 
-void PlaceFollowEffectBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *anchor) {
+void PlaceFollowEffectBySerial(EffectMgr *manager, EffectHandle *handle, Vec3 *anchor) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial && effect->mMoveKind == EFFECT_MOVE_FOLLOW_OWNER) {
@@ -28,7 +28,7 @@ void PlaceFollowEffectBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *a
     }
 }
 
-void SetEffectOffsetBySerial(EffectMgr *manager, Unk0206a318C *handle, const Vec3 *offset) {
+void SetEffectOffsetBySerial(EffectMgr *manager, EffectHandle *handle, const Vec3 *offset) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial) {

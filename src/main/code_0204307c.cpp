@@ -286,7 +286,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
         s32 offset = mOrbitEffectCount - 1;
         if (IsEffectAlive(&mOrbitEffects[offset]) != 0) {
             Vec3 position = *GetEffectPos(&mOrbitEffects[offset]);
-            Unk0206a318C newEffect;
+            EffectHandle newEffect;
             StopEffect(&mOrbitEffects[offset]);
             EffectEmitter *cleared = 0;
             mOrbitEffects[offset].mEmitter = cleared;
@@ -435,7 +435,7 @@ void Pokemon::SpawnCaptureFullEffect() {
     position.x = current->x;
     position.y = current->y;
     position.z = current->z;
-    Unk0206a318C effect;
+    EffectHandle effect;
     s32 effectId;
     if (IsLargeSize() != 0) {
         effectId = 0xeb;

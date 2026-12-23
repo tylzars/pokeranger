@@ -6,7 +6,7 @@
 #pragma thumb on
 
 void Pokemon::SpawnOverheadEffect() {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 10);

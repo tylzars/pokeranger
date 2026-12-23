@@ -10,8 +10,8 @@
 
 // Shows one of two effects for a rate above or below 100 percent.
 void Pokemon::SpawnRateEffect(s32 kind) {
-    Unk0206a318C effectUp;
-    Unk0206a318C effectDown;
+    EffectHandle effectUp;
+    EffectHandle effectDown;
     Vec3 offset;
     Vec3 position;
     s32 rate;
@@ -28,10 +28,10 @@ void Pokemon::SpawnRateEffect(s32 kind) {
 }
 
 void Pokemon::SpawnEffect53Pair() {
-    Unk0206a318C baseHandle;
-    Unk0206a318C largeHandle;
-    Unk0206a318C smallHandle;
-    Unk0206a318C middleHandle;
+    EffectHandle baseHandle;
+    EffectHandle largeHandle;
+    EffectHandle smallHandle;
+    EffectHandle middleHandle;
     Vec3 basePosition;
     Vec3 sizedPosition;
     Vec3 *source = GetPosition();
@@ -49,12 +49,12 @@ void Pokemon::SpawnEffect53Pair() {
 }
 
 void Pokemon::SpawnEffect5fPair() {
-    Unk0206a318C largeHandle;
-    Unk0206a318C largeSecondHandle;
-    Unk0206a318C smallHandle;
-    Unk0206a318C smallSecondHandle;
-    Unk0206a318C middleHandle;
-    Unk0206a318C middleSecondHandle;
+    EffectHandle largeHandle;
+    EffectHandle largeSecondHandle;
+    EffectHandle smallHandle;
+    EffectHandle smallSecondHandle;
+    EffectHandle middleHandle;
+    EffectHandle middleSecondHandle;
     Vec3 position;
     Vec3 *source = GetPosition();
     SetVec(&position, source->x, 0, GetPosition()->z + 1);
@@ -71,7 +71,7 @@ void Pokemon::SpawnEffect5fPair() {
 }
 
 void Pokemon::SpawnNoticeEffect() {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 offset;
     Vec3 position;
     s32 height;
@@ -89,7 +89,7 @@ void Pokemon::SpawnNoticeEffect() {
 }
 
 void Pokemon::SpawnEffect77() {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 5);
@@ -98,7 +98,7 @@ void Pokemon::SpawnEffect77() {
 }
 
 void Pokemon::SpawnEffect79() {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 5);

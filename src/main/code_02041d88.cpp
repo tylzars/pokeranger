@@ -26,17 +26,17 @@ void Pokemon::SpawnGroundEffect() {
     Vec3 *forX = GetPosition();
     Vec3 *forZ = GetPosition();
     Vec3 position;
-    Unk0206a318C handle;
+    EffectHandle handle;
     SetVec(&position, forX->x, 0, forZ->z);
     SpawnPlainEffect(&handle, this, 0x21, &position, NULL, NULL, 0xffff);
 }
 
-void Pokemon::SpawnEffectBelow(Unk0206a318C *outHandle) {
+void Pokemon::SpawnEffectBelow(EffectHandle *outHandle) {
     Vec3 *forX = GetPosition();
     Vec3 *forZ = GetPosition();
     Vec3 position;
     Vec3 direction;
-    Unk0206a318C handle;
+    EffectHandle handle;
     SetVec(&position, forX->x, 0, forZ->z);
     SetVec(&direction, 0, 0, 1);
     SpawnPlainEffect(&handle, this, 0xc3, &position, NULL, &direction, 0xffff);
@@ -47,7 +47,7 @@ void Pokemon::SpawnEffectBelow(Unk0206a318C *outHandle) {
 void Pokemon::SpawnFacingRecordEffect() {
     if (IsSpecies230To235() == 0) {
         Vec3 position;
-        Unk0206a318C handle;
+        EffectHandle handle;
         position = GetFacingPointPosition(GetFacing());
         SpawnPlainEffect(&handle, this, mRecord->mAttackParams->mEffectId, &position, NULL, NULL, 0xffff);
     }
@@ -58,7 +58,7 @@ void Pokemon::SpawnFadeOutEffect() {
     Vec3 *forY = GetPosition();
     Vec3 *forZ = GetPosition();
     Vec3 position;
-    Unk0206a318C handle;
+    EffectHandle handle;
     SetVec(&position, forX->x, forY->y, forZ->z + 1);
     SpawnPlainEffect(&handle, this, 0x68, &position, NULL, NULL, 0xffff);
 }

@@ -13,7 +13,7 @@ void SetCondition8Effect(Character *character, int enabled) {
             Vec3 offset;
             Vec3 position;
             Vec3 *characterPosition;
-            Unk0206a318C effectHandle;
+            EffectHandle effectHandle;
             character->mConditionFlags |= 4;
             character->mConditionFrames = 0;
             offset = character->GetEffectOffset();

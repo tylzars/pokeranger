@@ -96,7 +96,7 @@ struct PolygonEffect : public ZSort {
         /* 03c */ ParticleEffectParams mParticleParams;
         /* 03c */ u16 mRepeatFrames;
     };
-    /* 130 */ Unk0206a318C mEffectHandle;
+    /* 130 */ EffectHandle mEffectHandle;
     /* 138 */ CharacterHandle mCharacter;
 };
 

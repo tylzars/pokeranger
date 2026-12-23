@@ -205,7 +205,7 @@ void Pokemon::UpdateShrinkBack() {
 void Pokemon::UpdateState34(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
-            Unk0206a318C effect;
+            EffectHandle effect;
             Vec3 position;
             Vec3 direction;
             int effectId;
@@ -253,7 +253,7 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 direction;
     Vec3 position;
     PlaySpeciesStreamSound();
@@ -289,7 +289,7 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
             mTarget.y = point.y;
             mTarget.z = point.z;
             if ((mUpdateFrames & 0x3f) == 0) {
-                Unk0206a318C effect;
+                EffectHandle effect;
                 effect.mEmitter = 0;
                 effect.mUnk_04 = 0;
                 SpawnRecordEffect(&effect, GetFacing(), 0, 0);
@@ -329,7 +329,7 @@ void Pokemon::UpdateState39(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             Vec3 direction;
-            Unk0206a318C effect;
+            EffectHandle effect;
             SetAnimation(5);
             PlaySpeciesStreamSound();
             SpawnOverheadEffect();

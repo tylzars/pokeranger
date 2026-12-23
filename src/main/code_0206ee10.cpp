@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale) {
+void SetEmitterUniformScale(EffectHandle *handle, s32 scale) {
     s32 serial;
     EffectEmitter *emitter;
     BOOL isSame = FALSE;

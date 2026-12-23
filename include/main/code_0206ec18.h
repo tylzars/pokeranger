@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_020655e0.h"
 
-void SetEffectPos(Unk0206a318C *handle, Vec3 *position);
+void SetEffectPos(EffectHandle *handle, Vec3 *position);

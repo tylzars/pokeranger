@@ -17,7 +17,7 @@ public:
     void StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos);
     BOOL UpdateFlight();
 
-    /* 00 */ Unk0206a318C mEffect;
+    /* 00 */ EffectHandle mEffect;
     /* 08 */ s32 mArcX;
     /* 0c */ s32 mArcY;
     /* 10 */ s32 mArcZ;

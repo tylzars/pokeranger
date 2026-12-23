@@ -7,14 +7,14 @@
 #pragma thumb off
 
 // A handle outlives its emitter slot: the effects it made are still found by serial.
-void SetEffectScale(Unk0206a318C *handle, Vec3 *scale) {
+void SetEffectScale(EffectHandle *handle, Vec3 *scale) {
     SetEmitterScale(handle, scale);
     if (handle->mEmitter != NULL) {
         SetEffectScaleBySerial(handle->mEmitter->mManager, handle, scale);
     }
 }
 
-s32 GetEffectScaleX(Unk0206a318C *handle) {
+s32 GetEffectScaleX(EffectHandle *handle) {
     BOOL isSame;
     BOOL isUsed;
     EffectEmitter *emitter;
@@ -44,7 +44,7 @@ s32 GetEffectScaleX(Unk0206a318C *handle) {
     return GetEffectScaleXBySerial(emitter->mManager, handle);
 }
 
-s32 GetEffectScaleY(Unk0206a318C *handle) {
+s32 GetEffectScaleY(EffectHandle *handle) {
     BOOL isSame;
     BOOL isUsed;
     EffectEmitter *emitter;
@@ -74,7 +74,7 @@ s32 GetEffectScaleY(Unk0206a318C *handle) {
     return GetEffectScaleYBySerial(emitter->mManager, handle);
 }
 
-s32 GetEffectScaleZ(Unk0206a318C *handle) {
+s32 GetEffectScaleZ(EffectHandle *handle) {
     BOOL isSame;
     BOOL isUsed;
     EffectEmitter *emitter;
@@ -104,26 +104,26 @@ s32 GetEffectScaleZ(Unk0206a318C *handle) {
     return GetEffectScaleZBySerial(emitter->mManager, handle);
 }
 
-void SetEffectAlphaMax(Unk0206a318C *handle, s32 alpha) {
+void SetEffectAlphaMax(EffectHandle *handle, s32 alpha) {
     SetEmitterAlphaMax(handle, alpha);
     if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
         SetEffectAlphaMaxBySerial(handle->mEmitter->mManager, handle, alpha);
     }
 }
 
-void SetEffectHidden(Unk0206a318C *handle, BOOL hidden) {
+void SetEffectHidden(EffectHandle *handle, BOOL hidden) {
     if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
         SetEffectHiddenBySerial(handle->mEmitter->mManager, handle, hidden);
     }
 }
 
-void SetEffectViewCull(Unk0206a318C *handle, BOOL canCull) {
+void SetEffectViewCull(EffectHandle *handle, BOOL canCull) {
     if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
         SetEffectViewCullBySerial(handle->mEmitter->mManager, handle, canCull);
     }
 }
 
-void RequestEffectFinish(Unk0206a318C *handle) {
+void RequestEffectFinish(EffectHandle *handle) {
     if (handle->mEmitter != NULL && handle->mEmitter->mManager != NULL) {
         RequestEffectFinishBySerial(handle->mEmitter->mManager, handle);
     }

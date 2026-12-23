@@ -440,7 +440,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
 
 void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
     s32 time;
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 position;
     MapWeatherLayers *weather;
     u16 *p;
@@ -470,7 +470,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
 
 void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
     Vec3 origin;
-    Unk0206a318C effect;
+    EffectHandle effect;
     u32 facing;
     u16 *p;
     s32 time;
@@ -524,7 +524,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 direction;
     u32 facing;
     switch (mStep) {
@@ -567,7 +567,7 @@ void Pokemon::UpdateTurningEffectState(Vec3 *velocity) {
 void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
     Vec3 position;
     Vec3 offset;
-    Unk0206a318C effect;
+    EffectHandle effect;
     s32 species;
     switch (mStep) {
         case 0:
@@ -646,8 +646,8 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
-    Unk0206a318C recordEffect;
-    Unk0206a318C effect;
+    EffectHandle recordEffect;
+    EffectHandle effect;
     Vec3 position;
     u32 choice;
     switch (mStep) {
@@ -808,7 +808,7 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
 
 void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
     Vec3 direction;
-    Unk0206a318C effect;
+    EffectHandle effect;
     u32 effectId;
     switch (mStep) {
         case 0:

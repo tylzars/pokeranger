@@ -181,7 +181,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mRecordEffect.mUnk_04 = 0;
     self->mStateEffect.mEmitter = 0;
     self->mStateEffect.mUnk_04 = 0;
-    Unk0206a318C *slot = self->mOrbitEffects;
+    EffectHandle *slot = self->mOrbitEffects;
     do {
         slot->mEmitter = 0;
         slot->mUnk_04 = 0;

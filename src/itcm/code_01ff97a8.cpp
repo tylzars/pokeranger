@@ -43,7 +43,7 @@ void Player::DrawCharacter() {
     Player *player = this;
     Billboard *secondBillboard;
     Vec3 drawPos;
-    Unk0206a318C terrainEffect;
+    EffectHandle terrainEffect;
     u8 blendStrength;
     u16 blendColor;
     u16 paletteWord, billboardColor;

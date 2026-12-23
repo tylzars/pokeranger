@@ -18,13 +18,13 @@ void Pokemon::SetSizedEffect14e(int enable) {
         spawnPos.z = position->z;
         SetVec(&offset, 0, 0, 1);
         if (IsLargeSize()) {
-            Unk0206a318C largeHandle;
+            EffectHandle largeHandle;
             SpawnPlainEffect(&largeHandle, this, 0x150, &spawnPos, 0, &offset, 0xffff);
         } else if (IsSmallSize()) {
-            Unk0206a318C smallHandle;
+            EffectHandle smallHandle;
             SpawnPlainEffect(&smallHandle, this, 0x14e, &spawnPos, 0, &offset, 0xffff);
         } else {
-            Unk0206a318C middleHandle;
+            EffectHandle middleHandle;
             SpawnPlainEffect(&middleHandle, this, 0x14f, &spawnPos, 0, &offset, 0xffff);
         }
     } else if (IsLargeSize()) {

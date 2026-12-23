@@ -77,10 +77,10 @@
 #include "main/code_020e3ec4.h"
 #include "main/code_0201dba4.h"
 
-inline void Anchor::LoadNormalAnchor(s32 a) {
+inline void Anchor::LoadNormalAnchor(s32 type) {
     char path[32];
     CachedDataFile *file;
-    sprintf(path, "anchor/anchor_%s.dat", func_020e3ec4_inline(a));
+    sprintf(path, "anchor/anchor_%s.dat", func_020e3ec4_inline(type));
     file = mDataFileRef->mFile;
     GetDataFileCache();
     if (file) {
@@ -112,25 +112,25 @@ static inline void CopyVecByValue(Vec3 *dest, Vec3 *source) {
 }
 
 inline Anchor::Anchor() : EffectBase(0x898, 0) {
-    Vec3 v0;
+    Vec3 position;
     AllocTextureVram(GetBillboardTexture(*this), 0x2800, 0x200);
     SetEffectBasePolygonId(this, 0x15);
     SetEffectBaseAlpha(this, 0x1e);
     LoadNormalAnchor(0);
-    SetVec(&v0, 0, 0, 0x800);
-    SetBillboardPosition(*this, v0);
+    SetVec(&position, 0, 0, 0x800);
+    SetBillboardPosition(*this, position);
 }
 
 inline LineFlash::LineFlash() : EffectBase("flash.dat") {
-    Vec3 v1;
+    Vec3 position;
     GetBillboardTexture(*this)->mFlags |= 0x20;
     SetEffectBasePolygonId(this, 0x15);
     SetEffectBaseAlpha(this, 0x1e);
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     mHideDesc = FindEffectBaseEntry(this, "hideObjDesc");
     SetBillboardDataAndRestart(*this, mStandDesc);
-    SetVec(&v1, 0, 0, 0x800);
-    SetBillboardPosition(*this, v1);
+    SetVec(&position, 0, 0, 0x800);
+    SetBillboardPosition(*this, position);
 }
 
 CaptureLine::CaptureLine()
@@ -162,7 +162,7 @@ CaptureLine::CaptureLine()
     mUnk_e3b4 = 3;
     mUnk_e3b8 = 0;
     mUnk_e3bc = 0;
-    mUnk_e3c0 = 1;
+    mUseAntiAlias = 1;
     mUsePolygonIds = 0;
     mUnk_e3c8 = 4;
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
@@ -299,13 +299,13 @@ Vec3 GetLineTouchMapPos(CaptureLine *line) {
     return touchPos;
 }
 
-inline s32 func_020dc684_inline(s32 a) {
+inline s32 LookupFlashPaletteNumber(s32 flashIndex) {
     static const u8 gFlashPaletteNumbers[18] = {0, 0, 1, 0, 2, 0, 0, 3, 0, 4, 5, 6, 7, 8, 9, 0, 10, 0};
-    return gFlashPaletteNumbers[a];
+    return gFlashPaletteNumbers[flashIndex];
 }
 
-inline void LineFlash::func_020273bc_inline(s32 a) {
-    mPaletteRow = func_020dc684_inline(a);
+inline void LineFlash::SetFlashPaletteRow(s32 flashIndex) {
+    mPaletteRow = LookupFlashPaletteNumber(flashIndex);
 }
 
 void SetLineType(CaptureLine *line, s32 type, s32 duration, s32 unread) {
@@ -369,7 +369,7 @@ void SetLineType(CaptureLine *line, s32 type, s32 duration, s32 unread) {
             break;
     }
     line->mAnchor.LoadNormalAnchor(line->mType);
-    line->mLineFlash.func_020273bc_inline(GetLineFlashIndex(line));
+    line->mLineFlash.SetFlashPaletteRow(GetLineFlashIndex(line));
     s32 timer = line->mTypeTimer;
     MenuBase *listener = data_020f4724->mUnk_09c;
     if (listener) {
@@ -871,13 +871,13 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
     }
     captureLine->mFgmHandles[1].Play(13);
     if (captureLine->mQueuedTypeCount > 0) {
-        SetLineType(captureLine, captureLine->mQueuedTypes[0].mUnk_00[0], captureLine->mQueuedTypes[0].mUnk_00[1], 0);
+        SetLineType(captureLine, captureLine->mQueuedTypes[0].mType, captureLine->mQueuedTypes[0].mDuration, 0);
         captureLine->mQueuedTypeCount--;
         for (i = 0; i < captureLine->mQueuedTypeCount; i++) {
-            captureLine->mQueuedTypes[i].mUnk_00[0] = captureLine->mQueuedTypes[i + 1].mUnk_00[0];
-            captureLine->mQueuedTypes[i].mUnk_00[1] = captureLine->mQueuedTypes[i + 1].mUnk_00[1];
-            captureLine->mQueuedTypes[i].mUnk_00[2] = captureLine->mQueuedTypes[i + 1].mUnk_00[2];
-            captureLine->mQueuedTypes[i].mUnk_00[3] = captureLine->mQueuedTypes[i + 1].mUnk_00[3];
+            captureLine->mQueuedTypes[i].mType = captureLine->mQueuedTypes[i + 1].mType;
+            captureLine->mQueuedTypes[i].mDuration = captureLine->mQueuedTypes[i + 1].mDuration;
+            captureLine->mQueuedTypes[i].mUnk_08[0] = captureLine->mQueuedTypes[i + 1].mUnk_08[0];
+            captureLine->mQueuedTypes[i].mUnk_08[1] = captureLine->mQueuedTypes[i + 1].mUnk_08[1];
         }
     } else {
         gModeMgr->func_v79(0);
@@ -899,8 +899,8 @@ void BreakCaptureLine(CaptureLine *line) {
     s32 i;
     s32 j;
     s32 k;
-    Unk0206a318C effect;
-    Unk0206a318C secondEffect;
+    EffectHandle effect;
+    EffectHandle secondEffect;
     Vec3 hitPos;
     LineCharacter *entry;
     LineCharacter *otherEntry;
@@ -1067,7 +1067,7 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
     }
 }
 
-static inline void SetLineEffectHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
+static inline void SetLineEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
     handle->mEmitter = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mSerial;
@@ -1163,7 +1163,7 @@ void BounceMizuEffect(HitArea *area, HitArea *other) {
 void UpdateMizuLine(CaptureLine *line) {
     s32 x = line->mTouchX;
     s32 y = line->mTouchY;
-    Unk0206a318C spawned;
+    EffectHandle spawned;
     Vec3 effectPos;
     Vec3 direction;
     Vec3 touchPos;
@@ -1224,7 +1224,7 @@ void UpdateMizuLine(CaptureLine *line) {
 
 void SpawnMizuBurst(CaptureLine *line, Vec3 *pos, Vec3 *velocity) {
     s32 scale;
-    Unk0206a318C burst;
+    EffectHandle burst;
     if (IsEffectAlive(&line->mMizuEffect)) {
         if (IsEffectFinishing(&line->mMizuEffect)) {
             SetLineEffectHandle(&line->mMizuEffect, NULL);
@@ -1245,7 +1245,7 @@ void SpawnMizuBurst(CaptureLine *line, Vec3 *pos, Vec3 *velocity) {
 void UpdateIwaLine(CaptureLine *line) {
     s32 i;
     s32 length;
-    Unk0206a318C spawned;
+    EffectHandle spawned;
     Vec3 direction;
     Vec3 spawnPos;
     Vec3 touchPos;
@@ -1307,7 +1307,7 @@ void UpdateIwaLine(CaptureLine *line) {
 void UpdateMusiLine(CaptureLine *line) {
     s32 i;
     s32 length;
-    Unk0206a318C spawned;
+    EffectHandle spawned;
     Vec3 direction;
     Vec3 spawnPos;
     Vec3 touchPos;
@@ -1368,7 +1368,7 @@ void UpdateMusiLine(CaptureLine *line) {
 void SpawnGhostEffect(CaptureLine *line, Vec3 *pos) {
     s32 i;
     Vec3 spawnPos;
-    Unk0206a318C spawned;
+    EffectHandle spawned;
     spawnPos.x = pos->x;
     spawnPos.y = pos->y;
     spawnPos.z = pos->z;
@@ -1443,12 +1443,12 @@ void UpdateGhostLine(CaptureLine *line) {
 }
 
 // Spawns an effect into a list, stopping the oldest one when the list is full.
-void SpawnAgedEffect(Unk0206a318C *handle, CaptureLine *line, s32 effectId, Vec3 *pos, AgedEffect *effects, s32 count,
+void SpawnAgedEffect(EffectHandle *handle, CaptureLine *line, s32 effectId, Vec3 *pos, AgedEffect *effects, s32 count,
                      Vec3 *direction, u16 targetMask) {
     s32 i;
     s32 oldest;
     s32 oldestFrames;
-    Unk0206a318C spawned;
+    EffectHandle spawned;
     SetEffectHandle(handle, 0);
     oldest = -1;
     oldestFrames = -1;
@@ -1496,7 +1496,7 @@ void UpdateKusaLine(CaptureLine *line) {
             if (FX_Sqrt((deltaX * deltaX + deltaY * deltaY) << 12) >= 0x10000) {
                 Vec3 effectPos;
                 Vec3 touchPos;
-                Unk0206a318C effect;
+                EffectHandle effect;
                 line->mLastEffectPos.x = x;
                 line->mLastEffectPos.y = y;
                 touchPos = GetLineTouchMapPos(line);
@@ -1521,7 +1521,7 @@ void UpdateJimenLine(CaptureLine *line) {
             if (FX_Sqrt((deltaX * deltaX + deltaY * deltaY) << 12) >= 0x10000) {
                 Vec3 effectPos;
                 Vec3 touchPos;
-                Unk0206a318C effect;
+                EffectHandle effect;
                 line->mLastEffectPos.x = x;
                 line->mLastEffectPos.y = y;
                 touchPos = GetLineTouchMapPos(line);
@@ -1546,7 +1546,7 @@ void UpdateDokuLine(CaptureLine *line) {
             if (FX_Sqrt((deltaX * deltaX + deltaY * deltaY) << 12) >= 0x10000) {
                 Vec3 effectPos;
                 Vec3 touchPos;
-                Unk0206a318C effect;
+                EffectHandle effect;
                 line->mLastEffectPos.x = x;
                 line->mLastEffectPos.y = y;
                 touchPos = GetLineTouchMapPos(line);
@@ -1599,7 +1599,7 @@ void UpdateHikouLine(CaptureLine *line) {
                         if (IsEffectAlive(&line->mHikouEffects[i]) == FALSE) {
                             Vec3 spawnPos;
                             Vec3 touchPos;
-                            Unk0206a318C spawned;
+                            EffectHandle spawned;
                             touchPos = GetLineTouchMapPos(line);
                             spawnPos = touchPos;
                             spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x84);
@@ -1656,7 +1656,7 @@ void UpdateHonooLine(CaptureLine *line) {
             if (FX_Sqrt((deltaX * deltaX + deltaY * deltaY) << 12) >= 0x18000) {
                 Vec3 effectPos;
                 Vec3 touchPos;
-                Unk0206a318C effect;
+                EffectHandle effect;
                 touchPos = GetLineTouchMapPos(line);
                 effectPos = touchPos;
                 SpawnAgedEffect(&effect, line, 0x162, &effectPos, line->mHonooEffects, 10, NULL, 4);
@@ -1691,7 +1691,7 @@ void UpdateKooriLine(CaptureLine *line) {
         if (spawn) {
             Vec3 effectPos;
             Vec3 touchPos;
-            Unk0206a318C effect;
+            EffectHandle effect;
             touchPos = GetLineTouchMapPos(line);
             effectPos = touchPos;
             SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x15e, NULL, &effectPos, NULL, NULL,
@@ -1721,7 +1721,7 @@ void UpdateKooriPoints(CaptureLine *line) {
                 deltaX = line->mKooriPoints[i].mEndX - line->mKooriPoints[i].mX;
                 deltaY = line->mKooriPoints[i].mEndY - line->mKooriPoints[i].mY;
                 if (deltaX * deltaX + deltaY * deltaY >= 0x900) {
-                    Unk0206a318C effect;
+                    EffectHandle effect;
                     s32 angle = FX_Atan2Idx(deltaX << 12, deltaY << 12);
                     s32 angleIndex = (u16) (angle + RandomSigned(&gMapMgr->mRandom, 0x4000)) >> 4;
                     line->mKooriPoints[i].mX += (s16) ((gSinCosTable[angleIndex * 2] * 16) >> 12);
@@ -1811,7 +1811,7 @@ static inline EffectScreenPoint MapVecToScreenPointOrZeroX(Map *map, Vec3 *pos) 
     return point;
 }
 
-static inline void SetTypeEffectHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
+static inline void SetTypeEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
     handle->mEmitter = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mSerial;
@@ -1922,7 +1922,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
 
 void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, Vec3 *pos, s32 lineType, s32 duration) {
     Vec3 spawnPos = *pos;
-    Unk0206a318C effect;
+    EffectHandle effect;
     s32 i;
     for (i = 0; i < 4; i++) {
         if (IsEffectAlive(&line->mTypeEffects[i].mEffect) == 0) {
@@ -1967,10 +1967,10 @@ void UpdateLineTypeTimerFgm(CaptureLine *line) {
 void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 loopLength) {
     Vec3 effectPos;
     Vec3 viewOrigin;
-    Unk0206a318C longLoopHonooEffect;
-    Unk0206a318C honooEffect;
-    Unk0206a318C denkiEffect;
-    Unk0206a318C kooriEffect;
+    EffectHandle longLoopHonooEffect;
+    EffectHandle honooEffect;
+    EffectHandle denkiEffect;
+    EffectHandle kooriEffect;
     s32 i;
     viewOrigin = GetGhostViewOrigin();
     SetVec(&effectPos, viewOrigin.x + ((centerX + 8) << 9), 0, viewOrigin.z + ((centerY + 3) << 9));

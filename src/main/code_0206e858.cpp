@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void StopEffect(Unk0206a318C *handle) {
+void StopEffect(EffectHandle *handle) {
     EffectEmitter *emitter = handle->mEmitter;
     if (emitter != NULL) {
         if (emitter->mManager != NULL) {

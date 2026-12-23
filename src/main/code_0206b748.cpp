@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void SetEffectUniformScaleBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 scale) {
+void SetEffectUniformScaleBySerial(EffectMgr *manager, EffectHandle *handle, s32 scale) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect; effect = effect->mNextEffect) {
         if (handle->mUnk_04 == effect->mSerial) {

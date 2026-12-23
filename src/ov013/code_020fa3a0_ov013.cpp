@@ -1089,7 +1089,7 @@ static inline BOOL IsCommuEggFileOpen(CompressibleFile *file) {
 }
 
 void CommuEggCtrl::CommuEgg::ExecScript() {
-    Unk0206a318C effect;
+    EffectHandle effect;
     if (mUnk_2b0 == 0) {
         return;
     }

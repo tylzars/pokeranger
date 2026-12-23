@@ -115,7 +115,7 @@ struct YakumonoReactionSpawn {
     /* 1b */ u8 mUnk_1b;
 };
 
-struct YakumonoEffect : Unk0206a318C {
+struct YakumonoEffect : EffectHandle {
     YakumonoEffect() {
         mEmitter = NULL;
         mUnk_04 = 0;

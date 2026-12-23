@@ -198,8 +198,8 @@ public:
     /* 449 */ u8 mCondition4Frames;
     /* 44a */ u8 mDamageFlashFrames;
     /* 44b */ u8 mEffectsHidden;
-    /* 44c */ Unk0206a318C mCondition8Effect;
-    /* 454 */ Unk0206a318C mCondition4Effect;
+    /* 44c */ EffectHandle mCondition8Effect;
+    /* 454 */ EffectHandle mCondition4Effect;
     /* 45c */ s32 mDataFileRef;
     /* 460 */ u8 mUnk_460[0x4];
     /* 464 */ Control *mControl;

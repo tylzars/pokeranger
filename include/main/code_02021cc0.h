@@ -52,7 +52,9 @@ struct Unk02022808D {
 };
 
 struct QueuedLineType {
-    /* 0x0 */ s32 mUnk_00[4];
+    /* 0x0 */ s32 mType;
+    s32 mDuration;
+    s32 mUnk_08[2];
 };
 
 struct LinePoint {
@@ -84,7 +86,7 @@ struct Unk02022808F {
     virtual void vfunc_04();
 };
 
-struct Unk02022808P : Unk0206a318C {
+struct Unk02022808P : EffectHandle {
     Unk02022808P() {
         mEmitter = 0;
         mUnk_04 = 0;
@@ -104,7 +106,7 @@ struct LineTypeEffect {
     /* 0x10 */ s32 mDuration;
     /* 0x14 */ s32 mTimer;
     /* 0x18 */ CharacterHandle mUnk_18;
-    /* 0x20 */ Unk0206a318C mEffect;
+    /* 0x20 */ EffectHandle mEffect;
 };
 
 struct LineSpreadPoint {
@@ -137,7 +139,7 @@ struct AgedEffect {
         mEffect.mUnk_04 = 0;
     }
     /* 0x00 */ s32 mFrames;
-    /* 0x04 */ Unk0206a318C mEffect;
+    /* 0x04 */ EffectHandle mEffect;
 };
 
 struct GhostEffect {
@@ -149,14 +151,14 @@ struct GhostEffect {
     /* 0x00 */ s32 mUnk_00;
     /* 0x04 */ s32 mTimer;
     /* 0x08 */ Vec3 mWanderPos;
-    /* 0x14 */ Unk0206a318C mEffect;
+    /* 0x14 */ EffectHandle mEffect;
 };
 
 class Anchor : public EffectBase {
 public:
     Anchor();
     virtual ~Anchor() {}
-    void LoadNormalAnchor(s32 a);
+    void LoadNormalAnchor(s32 type);
 
     /* 0x2b8 */ ObjDescEntry *mStandDesc;
 };
@@ -165,7 +167,7 @@ class LineFlash : public EffectBase {
 public:
     LineFlash();
     virtual ~LineFlash() {}
-    void func_020273bc_inline(s32 a);
+    void SetFlashPaletteRow(s32 flashIndex);
 
     /* 0x2b8 */ ObjDescEntry *mStandDesc;
     /* 0x2bc */ ObjDescEntry *mHideDesc;
@@ -273,7 +275,7 @@ struct CaptureLine {
     /* 0xe3b4 */ s32 mUnk_e3b4;
     /* 0xe3b8 */ s32 mUnk_e3b8;
     /* 0xe3bc */ s32 mUnk_e3bc;
-    /* 0xe3c0 */ s32 mUnk_e3c0;
+    /* 0xe3c0 */ s32 mUseAntiAlias;
     /* 0xe3c4 */ s32 mUsePolygonIds;
     /* 0xe3c8 */ s32 mUnk_e3c8;
     /* 0xe3cc */ s32 mSavedVisiblePlanes;
@@ -310,7 +312,7 @@ void UpdateDokuLine(CaptureLine *line);
 void UpdateJimenLine(CaptureLine *line);
 void UpdateKusaLine(CaptureLine *line);
 void IncrementAgedEffectFrames(CaptureLine *line, AgedEffect *effects, s32 count);
-void SpawnAgedEffect(Unk0206a318C *handle, CaptureLine *line, s32 effectId, Vec3 *pos, AgedEffect *effects, s32 count,
+void SpawnAgedEffect(EffectHandle *handle, CaptureLine *line, s32 effectId, Vec3 *pos, AgedEffect *effects, s32 count,
                      Vec3 *direction, u16 targetMask);
 
 void ReadLineTouchInput(CaptureLine *line);

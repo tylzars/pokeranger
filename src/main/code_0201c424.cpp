@@ -180,7 +180,7 @@ void ModeMgr::StartScriptThread(s32 b, s32 c, Character *d) {
 Map *CreateMissionMap(MissionState *state) {
     Party *party;
     Vec3 zero;
-    Unk0201c46cA params;
+    MapLoadParams params;
     Map *map;
     MissionInfo *info;
     s32 player;

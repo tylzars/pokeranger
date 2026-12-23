@@ -385,7 +385,7 @@ void Pokemon::UpdateState108(Vec3 *velocity) {
 
 // Move to the middle of the view, set off the effect for mStateValue and leave
 void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 centerPosition;
     Vec3 effectPosition;
     int speed = GetRunSpeed() * 2;

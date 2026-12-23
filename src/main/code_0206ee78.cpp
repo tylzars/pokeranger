@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void SetEmitterOffset(Unk0206a318C *handle, const Vec3 *offset) {
+void SetEmitterOffset(EffectHandle *handle, const Vec3 *offset) {
     BOOL isSame;
     BOOL isUsed;
     EffectEmitter *emitter;

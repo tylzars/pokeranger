@@ -65,7 +65,7 @@ BOOL FlyingEffect::UpdateFlight() {
 }
 
 void FlyingEffect::StartFlight(void *mgr, Vec3 *startPos, Vec3 *targetPos) {
-    Unk0206a318C effect;
+    EffectHandle effect;
     u16 angle;
     s32 arcExtent;
     RandomState *random;

@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void SetEffectHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
+void SetEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
     handle->mEmitter = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mSerial;

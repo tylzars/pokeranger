@@ -58,7 +58,7 @@ static const char *gEffectPaletteNames[EFFECT_TEXTURE_COUNT] = {
     gLsThunderPDatName, gLsThunderPinkPDatName, gLsThunderYellowPDatName, gLsPurplePDatName,
 };
 
-static inline void SetPolygonEffectEmitterHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
+static inline void SetPolygonEffectEmitterHandle(EffectHandle *handle, EffectEmitter *emitter) {
     handle->mEmitter = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mSerial;

@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-BOOL IsEffectFinishingBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+BOOL IsEffectFinishingBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial && effect->mFinishRequested != 0) {

@@ -53,8 +53,8 @@ void UpdateCharacterTintAndEffects(Character *character) {
     Vec3 pos;
     Vec3 emitOffset;
     Vec3 emitPos;
-    Unk0206a318C handle;
-    Unk0206a318C handle2;
+    EffectHandle handle;
+    EffectHandle handle2;
     s32 cycleFrame;
     s32 color;
     s32 flags;

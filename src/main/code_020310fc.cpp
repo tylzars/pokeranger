@@ -274,7 +274,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
     s32 step;
     Vec3 position;
     Vec3 direction;
-    Unk0206a318C effect;
+    EffectHandle effect;
     TurnTowardPlayer();
     step = mStep;
     if (step >= 10 && mStateCounter > 0) {

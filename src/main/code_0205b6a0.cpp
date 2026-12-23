@@ -1705,7 +1705,7 @@ void MapSpecialSubmarine::RestoreState(StoredMapSpecial *saved) {
 
 void MapSpecialSubmarine::Update() {
     Vec3 position;
-    Unk0206a318C effect;
+    EffectHandle effect;
     MapSpecial::Update();
     MapSpecialScroll::Update();
     if (mPaused == 0 && mDisabled == 0) {

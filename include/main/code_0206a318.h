@@ -55,11 +55,11 @@ typedef struct Unk0206a318 {
     /* 1a */ u16 mEmitterCount;
 } Unk0206a318;
 
-typedef struct Unk0206a318C {
+typedef struct EffectHandle {
     /* 00 */ EffectEmitter *mEmitter;
     /* 04 */ s32 mUnk_04;
-} Unk0206a318C;
+} EffectHandle;
 
 EffectEmitter *AllocEffectEmitter(Unk0206a318 *manager);
-void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale);
-void SetEffectHandle(Unk0206a318C *handle, EffectEmitter *emitter);
+void SetEmitterUniformScale(EffectHandle *handle, s32 scale);
+void SetEffectHandle(EffectHandle *handle, EffectEmitter *emitter);

@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void SetEffectPos(Unk0206a318C *handle, Vec3 *position) {
+void SetEffectPos(EffectHandle *handle, Vec3 *position) {
     SetEmitterPos(handle, position);
     if (handle->mEmitter != NULL) {
         SetEffectPosBySerial(handle->mEmitter->mManager, handle, position);

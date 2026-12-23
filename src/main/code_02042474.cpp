@@ -10,9 +10,9 @@ void Pokemon::SpawnSizedEffectfb() {
     Vec3 *posY = GetPosition();
     Vec3 *posZ = GetPosition();
     Vec3 spawnPos;
-    Unk0206a318C effectLarge;
-    Unk0206a318C effectSmall;
-    Unk0206a318C effectMid;
+    EffectHandle effectLarge;
+    EffectHandle effectSmall;
+    EffectHandle effectMid;
     SetVec(&spawnPos, posX->x, posY->y, posZ->z + 0x400);
     if (IsLargeSize() != 0) {
         SpawnPlainEffect(&effectLarge, this, 0xfd, &spawnPos, 0, 0, 0xffff);

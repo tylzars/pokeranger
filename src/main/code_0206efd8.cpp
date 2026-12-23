@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-BOOL IsEffectAlive(Unk0206a318C *handle) {
+BOOL IsEffectAlive(EffectHandle *handle) {
     BOOL isSame = FALSE;
     BOOL isUsed = FALSE;
     EffectEmitter *emitter = handle->mEmitter;

@@ -9,7 +9,7 @@
 void Pokemon::SpawnTimeLimitEffect() {
     Vec3 offset;
     Vec3 position;
-    Unk0206a318C handle;
+    EffectHandle handle;
     Vec3 *source;
     s32 height;
     if (mCanHide != 0 && mHidden != 0) {
@@ -28,7 +28,7 @@ void Pokemon::SpawnTimeLimitEffect() {
 void Pokemon::SpawnSlowedEffect() {
     Vec3 offset;
     Vec3 position;
-    Unk0206a318C handle;
+    EffectHandle handle;
     Vec3 *source;
     SetVec(&offset, 0, GetEffectHeight(), 8);
     source = GetPosition();

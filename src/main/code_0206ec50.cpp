@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void AimEffectAtPoint(Unk0206a318C *handle, Vec3 *point) {
+void AimEffectAtPoint(EffectHandle *handle, Vec3 *point) {
     EffectEmitter *emitter;
     BOOL isSame;
     BOOL isUsed;

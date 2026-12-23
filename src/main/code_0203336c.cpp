@@ -44,7 +44,7 @@
 // State 111: restores HP one point at a time.
 void Pokemon::UpdateHealState(Vec3 *velocity) {
     s32 speed = GetRunSpeed() * 2;
-    Unk0206a318C effectHandle;
+    EffectHandle effectHandle;
     Vec3 effectPosition;
     switch (mStep) {
         case 0:
@@ -643,7 +643,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
         position.x = source->x;
         position.y = source->y;
         position.z = source->z;
-        Unk0206a318C effectHandle;
+        EffectHandle effectHandle;
         SetEffectHandle(&effectHandle,
                         SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0xa5, 0, &position, 0, 0, 0xffff, 0, 0, 6));
     }
@@ -730,7 +730,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
             mStateTimer = mStateValue;
             StopEffects();
-            Unk0206a318C effectHandle;
+            EffectHandle effectHandle;
             SpawnPlainEffect(&effectHandle, this, 0x172, &effectPosition, NULL, NULL, 0xffff);
             mStateEffect.mEmitter = effectHandle.mEmitter;
             mStateEffect.mUnk_04 = effectHandle.mUnk_04;

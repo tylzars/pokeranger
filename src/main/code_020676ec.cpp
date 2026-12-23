@@ -19,7 +19,7 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
     CurveBeamParams *words;
     EffectEmitter *emitter;
     Vec3 direction;
-    Unk0206a318C handle;
+    EffectHandle handle;
     HitArea *area;
     HitAreaList *areas;
     s32 index;

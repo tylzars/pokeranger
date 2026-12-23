@@ -53,7 +53,7 @@ void ResetYakumonoCommands(YakumonoCommandRunner *commands) {
 void SpawnYakumonoEffect(YakumonoCommandRunner *commands, Yakumono *yakumono, u32 effectId) {
     Vec3 position = *yakumono->GetPosition();
     Vec3 offset = GetYakumonoReactionOffset(yakumono);
-    Unk0206a318C handle;
+    EffectHandle handle;
     position.z -= 0x200;
     position.y -= 0x200;
     position.x += commands->mEffectOffsetX << 9;

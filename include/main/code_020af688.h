@@ -24,7 +24,7 @@ struct EffectOrbitSlot {
         mEffect.mUnk_04 = 0;
     }
 
-    /* 00 */ Unk0206a318C mEffect;
+    /* 00 */ EffectHandle mEffect;
 };
 
 struct EffectOrbitCharacterHandle : public CharacterHandle {

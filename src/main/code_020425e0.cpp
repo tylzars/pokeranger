@@ -7,7 +7,7 @@
 #pragma thumb on
 
 void Pokemon::SpawnEffect78() {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 7);
@@ -16,7 +16,7 @@ void Pokemon::SpawnEffect78() {
 }
 
 void Pokemon::SpawnEffect7a() {
-    Unk0206a318C effect;
+    EffectHandle effect;
     Vec3 offset;
     Vec3 position;
     s32 height;

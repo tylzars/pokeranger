@@ -15,13 +15,13 @@ void Pokemon::SetSizedEffect158(int enable) {
         spawnPos.y = position->y;
         spawnPos.z = position->z;
         if (IsLargeSize()) {
-            Unk0206a318C largeHandle;
+            EffectHandle largeHandle;
             SpawnPlainEffect(&largeHandle, this, 0x15a, &spawnPos, 0, 0, 0xffff);
         } else if (IsSmallSize()) {
-            Unk0206a318C smallHandle;
+            EffectHandle smallHandle;
             SpawnPlainEffect(&smallHandle, this, 0x158, &spawnPos, 0, 0, 0xffff);
         } else {
-            Unk0206a318C middleHandle;
+            EffectHandle middleHandle;
             SpawnPlainEffect(&middleHandle, this, 0x159, &spawnPos, 0, 0, 0xffff);
         }
     } else if (IsLargeSize()) {

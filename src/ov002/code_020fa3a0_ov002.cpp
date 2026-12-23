@@ -3825,7 +3825,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
     ResetTrail(&gGameData->mParties[fieldPlayer->mPlayerIndex]);
     CopyPartyFromSaveData(&gGameData->mParties[fieldPlayer->mPlayerIndex], saveData);
     if (saveData != NULL && saveData->mMapState.mIsWritten != 0) {
-        Unk0201c46cA mapParams;
+        MapLoadParams mapParams;
         mapParams.mMapId = saveData->mMapState.mMapId;
         mapParams.mMapMissionId = GetCurrentMapMissionId(gMissionData);
         mapParams.mUpdateMode = 2;
@@ -4278,7 +4278,7 @@ inline s32 GetMaskedHeldKeys(Unk02001af4 *keyState) {
 }
 
 inline void SetUnusedEffectHandle(EffectEmitter *emitter) {
-    Unk0206a318C handle;
+    EffectHandle handle;
     SetEffectHandle(&handle, emitter);
 }
 
@@ -5476,7 +5476,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
         block_46:
         case FIELD_PLAYER_STATE_MAP_LOAD: {
             s32 n;
-            Unk0201c46cA v4;
+            MapLoadParams v4;
             MapRecord *rec;
             a->ClearQueuedScripts(FALSE);
             n = gMissionState->mMissionId;
@@ -8824,7 +8824,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
     } else if (actionCode == FIELD_ACTION_HEAL) {
         if (mStep == 60) {
             Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->GetPosition();
-            Unk0206a318C effect;
+            EffectHandle effect;
             SetEffectHandle(&effect,
                             SpawnEffect(&mUnk_1cC->mEffectMgr, 0x10c, NULL, &playerPos, NULL, NULL, 0xffff, 0, 0, 6));
         } else if (mStep == 90) {

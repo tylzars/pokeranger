@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void SetEffectHitCallbackBySerial(EffectMgr *manager, Unk0206a318C *handle, void (*callback)(HitArea *, HitArea *)) {
+void SetEffectHitCallbackBySerial(EffectMgr *manager, EffectHandle *handle, void (*callback)(HitArea *, HitArea *)) {
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
@@ -21,7 +21,7 @@ void SetEffectHitCallbackBySerial(EffectMgr *manager, Unk0206a318C *handle, void
     }
 }
 
-void SetEffectViewCullBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 cull) {
+void SetEffectViewCullBySerial(EffectMgr *manager, EffectHandle *handle, s32 cull) {
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
@@ -39,7 +39,7 @@ void SetEffectViewCullBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 cul
     }
 }
 
-EffectControl *FindFirstEffectBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+EffectControl *FindFirstEffectBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (handle->mUnk_04 == effect->mSerial) {

@@ -34,7 +34,7 @@ void Pokemon::SpawnOrbitEffects() {
         position.y = source->y;
         position.z = source->z;
         if (IsEffectAlive(&mOrbitEffects[slot]) == 0) {
-            Unk0206a318C effect;
+            EffectHandle effect;
             SpawnKindFlagEffect(&effect, this, 0x127, &position, 0, 0xffff);
             mOrbitEffects[slot].mEmitter = effect.mEmitter;
             mOrbitEffects[slot].mUnk_04 = effect.mUnk_04;
@@ -116,7 +116,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         position.x = source->x;
         position.y = source->y;
         position.z = source->z;
-        Unk0206a318C effect;
+        EffectHandle effect;
         SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
     if (mKind == 2 && GetCharacterId() == 137) {
@@ -133,9 +133,9 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 seriesPos.x = seriesSource->x;
                 seriesPos.y = seriesSource->y;
                 seriesPos.z = seriesSource->z;
-                Unk0206a318C seriesEffect;
+                EffectHandle seriesEffect;
                 SpawnKindFlagEffect(&seriesEffect, this, 0x11e, &seriesPos, 0, 0xffff);
-                Unk0206a318C secondEffect;
+                EffectHandle secondEffect;
                 SpawnKindFlagEffect(&secondEffect, this, 0x187, &seriesPos, 0, 0xffff);
             }
         }
@@ -197,7 +197,7 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
                     sine = LookupSin(angle);
                     position.x += -(distance * sine) >> 12;
                     position.z += -(distance * LookupCos(angle)) >> 12;
-                    Unk0206a318C effect;
+                    EffectHandle effect;
                     SpawnKindFlagEffect(&effect, this, effectId, &position, 0, 0xffff);
                 }
             }
@@ -247,7 +247,7 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
             sine = LookupSin(angle);
             position.x += -(distance * sine) >> 12;
             position.z += -(distance * LookupCos(angle)) >> 12;
-            Unk0206a318C effect;
+            EffectHandle effect;
             SpawnPlainEffect(&effect, this, 0x65, &position, 0, 0, 0xffff);
         }
     }
@@ -367,7 +367,7 @@ void Pokemon::UpdateOrbitEffects() {
             sine = LookupSin(angle);
             position.x += -(sine * 0x3000) >> 12;
             position.z += -(LookupCos(angle) * 0x1800) >> 12;
-            Unk0206a318C *effect = (Unk0206a318C *) ((u8 *) mOrbitEffects + slot * 8);
+            EffectHandle *effect = (EffectHandle *) ((u8 *) mOrbitEffects + slot * 8);
             position.y = GetEffectPos(effect)->y;
             SetEffectPos(effect, &position);
         }

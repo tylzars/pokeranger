@@ -7,5 +7,5 @@ class Character;
 #include "main/code_0206a318.h"
 #include "main/code_0206a390.h"
 
-void SpawnPlainEffect(Unk0206a318C *handle, Character *owner, u32 effectId, Vec3 *position, Vec3 *direction,
+void SpawnPlainEffect(EffectHandle *handle, Character *owner, u32 effectId, Vec3 *position, Vec3 *direction,
                       Vec3 *offset, u16 duration);

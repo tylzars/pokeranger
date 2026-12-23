@@ -484,7 +484,7 @@ public:
     /* 760 */ CachedDataFileRef *mRideDataFile;
     /* 764 */ u8 mRideDataFileStorage[0x8];
     /* 76c */ ObjDescEntry *mRideObjDescs[31];
-    /* 7e8 */ Unk0206a318C mSurfaceEffect;
+    /* 7e8 */ EffectHandle mSurfaceEffect;
     /* 7f0 */ s32 mCameraLookAtX;
     /* 7f4 */ s32 mCameraLookAtY;
     /* 7f8 */ s32 mCameraLookAtZ;

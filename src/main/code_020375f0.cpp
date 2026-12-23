@@ -16,10 +16,10 @@ static const EffectWeight gEffectWeights[8] = {
 };
 
 // Spawns the record's effect in front of the object and returns its handle.
-void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, Vec3 *spawnPos) {
-    Unk0206a318C offsetHandle;
-    Unk0206a318C plainHandle;
-    Unk0206a318C raisedHandle;
+void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, Vec3 *spawnPos) {
+    EffectHandle offsetHandle;
+    EffectHandle plainHandle;
+    EffectHandle raisedHandle;
     int speed;
     int heading;
 

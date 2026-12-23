@@ -26,7 +26,7 @@ void NopCaptureLine() {}
 void SetupLineDraw(CaptureLine *line) {
     TextureVram *texture;
     s32 type;
-    s32 enabled = line->mUnk_e3c0 != 0;
+    s32 enabled = line->mUseAntiAlias != 0;
     if (enabled != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
     } else {

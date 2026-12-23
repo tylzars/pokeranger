@@ -475,7 +475,7 @@ u16 GetCharacterEffectFlags(Pokemon *pokemon) {
     return flags;
 }
 
-void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
+void SpawnCharacterEffect(EffectHandle *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
                           Vec3 *offset, u16 duration) {
     u16 flags = GetCharacterEffectFlags(character);
     if (effectId == 0x123) {

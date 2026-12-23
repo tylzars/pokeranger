@@ -1410,13 +1410,13 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
             if (effectNumber != 0) {
                 if (pointId != -1) {
                     Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
-                    Unk0206a318C pointEffect;
+                    EffectHandle pointEffect;
                     SetEffectHandle(&pointEffect,
                                     SpawnEffect(effects, effectId, character, NULL, NULL, &point, duration, 0, 0, 6));
                 } else {
                     Vec3 position = *character->GetPosition();
                     Vec3 offset = character->GetEffectOffset();
-                    Unk0206a318C positionEffect;
+                    EffectHandle positionEffect;
                     SetEffectHandle(&positionEffect, SpawnEffect(effects, effectId, character, &position, NULL, &offset,
                                                                  duration, 0, 0, 6));
                 }
@@ -2685,7 +2685,7 @@ s32 ScriptThread::ScriptSpawnEffect(s32) {
         Map *map = player->mAccessMap;
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
-            Unk0206a318C effect;
+            EffectHandle effect;
             SetEffectHandle(&effect,
                             SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, duration, 0, 0, 6));
         }
@@ -2702,7 +2702,7 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
         Map *map = player->mAccessMap;
         if (map != NULL) {
             Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
-            Unk0206a318C effect;
+            EffectHandle effect;
             SetEffectHandle(&effect, SpawnEffect(&map->mEffectMgr, effectId, NULL, &position, NULL, NULL, loops, 0, 0,
                                                  EFFECT_END_ANIM_LOOPS));
         }

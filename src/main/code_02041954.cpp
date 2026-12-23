@@ -6,7 +6,7 @@
 
 void Pokemon::SpawnEffect152At(Vec3 *position) {
     Vec3 offset;
-    Unk0206a318C effect;
+    EffectHandle effect;
     SetVec(&offset, 0, 0, 1);
     SpawnPlainEffect(&effect, this, 0x152, position, 0, &offset, 0xffff);
 }

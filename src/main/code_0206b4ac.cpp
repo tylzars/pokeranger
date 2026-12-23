@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void StopEffectBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+void StopEffectBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {

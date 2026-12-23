@@ -63,7 +63,7 @@ int RecordFreshCaptures(MapSnatch *mapSnatch);
 #include "main/code_020b7ac8.h"
 #include "main/code_020346f0.h"
 
-struct Unk0201c46cA;
+struct MapLoadParams;
 struct MapCreateParams;
 class EffectControl;
 struct Unk0206e77c;
@@ -303,21 +303,21 @@ public:
     virtual s32 UpdateSpawns();
     virtual void AdvanceSpawnConditions();
     virtual void Animate();
-    virtual void DrawAll(MapCamera *a);
+    virtual void DrawAll(MapCamera *camera);
     virtual void InitSizeAndOrigin();
     virtual void UpdateFgmVolume();
     virtual PokemonList *GetPokemonList();
     virtual PokemonList *GetLineupList();
-    virtual BOOL TryMapFollowWithCamera(MapCamera *a, s32 b);
+    virtual BOOL TryMapFollowWithCamera(MapCamera *camera, s32 frames);
     virtual BOOL ContainsPoint(const Vec3 *a);
-    virtual void SetLookAt(const Vec3 &a);
+    virtual void SetLookAt(const Vec3 &lookAt);
     virtual Vec3 *GetLookAt();
-    virtual void SetLookAtInMap(Vec3 *a);
+    virtual void SetLookAtInMap(Vec3 *lookAtInMap);
     virtual Vec3 *GetHomeLookAt();
-    virtual void SetBgColorsInverted(u8 a);
+    virtual void SetBgColorsInverted(u8 inverted);
     virtual void DeleteTargetsOfSpecies(s32 a);
     virtual void DeleteAllTargets();
-    virtual s32 PickPokemon(Pokemon *a);
+    virtual s32 PickPokemon(Pokemon *pokemon);
     virtual void RequestLineupToggle();
     virtual BOOL IsOnlyKind3ActiveOnMap();
     virtual BOOL AreAllPokemonCaptured();
@@ -367,7 +367,7 @@ public:
     virtual BOOL IsTelopEndActive();
     virtual s64 GetTotalLineLength();
     virtual void StartDamageEffect(s32 a);
-    virtual Character *GetTarget(s32 a);
+    virtual Character *GetTarget(s32 targetIndex);
     virtual void SetPickMessageHidden(s32 a);
     virtual void StartReleaseSelection();
     virtual BOOL IsReleaseSelectionDone();
@@ -376,24 +376,24 @@ public:
     virtual BOOL IsTimerRunning();
     virtual BOOL IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
-    virtual s32 GetCaptureRecords(MapCaptureRecord **a);
-    virtual s32 RecordCapture(Pokemon *a);
+    virtual s32 GetCaptureRecords(MapCaptureRecord **records);
+    virtual s32 RecordCapture(Pokemon *pokemon);
     virtual s32 BindFgmList();
     virtual void UnbindFgmList();
 
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e);
+    Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 emitterCount, s32 fileCacheSize);
     Vec3 FindRecordPosBelow(Vec3 *b);
-    void SetSecondMapBgScroll(s32 a, s32 b);
-    void SetFirstMapBgScroll(s32 a, s32 b);
+    void SetSecondMapBgScroll(s32 scrollX, s32 scrollY);
+    void SetFirstMapBgScroll(s32 scrollX, s32 scrollY);
     BOOL DrawCoverPolygon();
     void DrawWhiteDimPolygon();
     s32 UsesBlackDim();
     s32 GetFgmVolume();
     void UpdateMosaicShake();
-    void SaveMapState(SaveData *a);
+    void SaveMapState(SaveData *saveData);
     MapItemList *GetItemList();
     CharacterList *GetCharacterList();
     u8 GetMapStatIndex();
@@ -493,34 +493,34 @@ public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
-    MapSnatch(MapCreateParams *a);
+    MapSnatch(MapCreateParams *params);
     virtual ~MapSnatch();
     virtual s32 UpdateEffectsAndState();
     virtual s32 UpdateAll();
     virtual void Animate();
-    virtual void DrawAll(MapCamera *a);
+    virtual void DrawAll(MapCamera *camera);
     virtual void InitSizeAndOrigin();
     virtual void UpdateFgmVolume();
     virtual PokemonList *GetPokemonList();
     virtual PokemonList *GetLineupList();
     virtual Vec3 *GetHomeLookAt();
-    virtual void SetBgColorsInverted(u8 a);
-    virtual void DeleteTargetsOfSpecies(s32 a);
+    virtual void SetBgColorsInverted(u8 inverted);
+    virtual void DeleteTargetsOfSpecies(s32 species);
     virtual void DeleteAllTargets();
-    virtual s32 PickPokemon(Pokemon *a);
+    virtual s32 PickPokemon(Pokemon *pokemon);
     virtual void RequestLineupToggle();
     virtual BOOL IsOnlyKind3ActiveOnMap();
     virtual BOOL AreAllPokemonCaptured();
     virtual BOOL HasTimeLimit();
-    virtual void SetTimerEnabled(s32 a);
-    virtual void SetTimeCountsUp(u8 a);
+    virtual void SetTimerEnabled(s32 enabled);
+    virtual void SetTimeCountsUp(u8 countsUp);
     virtual s32 GetTimeLimit();
     virtual s32 GetClockFrames();
     virtual u32 GetTimeRemaining();
-    virtual void SetTimeLimit(s32 a);
+    virtual void SetTimeLimit(s32 frames);
     virtual BOOL IsTimeUp();
     virtual void StartCapture();
-    virtual void SetCaptureLineEnabled(s32 a);
+    virtual void SetCaptureLineEnabled(s32 enabled);
     virtual void StopCapture();
     virtual BOOL IsCaptureFinished();
     virtual void StartLineDrawing();
@@ -529,45 +529,45 @@ public:
     virtual s32 CountPendingScores();
     virtual s32 CountTargets();
     virtual BOOL IsCaptureActive();
-    virtual void AddCaptureSpawns(MapCreateParams *a);
+    virtual void AddCaptureSpawns(MapCreateParams *params);
     virtual void StartSlowMotion();
-    virtual void SetMapIcon18Allowed(s32 a);
-    virtual void SetLineLengthLimit(s32 a);
-    virtual void SetTimePenaltyEnabled(u8 a);
-    virtual void SetScoringEnabled(u8 a);
-    virtual void SetLineNeedsAllAtOnce(u8 a);
-    virtual void AddCapture(Character *a, s32 b);
+    virtual void SetMapIcon18Allowed(s32 allowed);
+    virtual void SetLineLengthLimit(s32 lengthLimit);
+    virtual void SetTimePenaltyEnabled(u8 enabled);
+    virtual void SetScoringEnabled(u8 enabled);
+    virtual void SetLineNeedsAllAtOnce(u8 needsAllAtOnce);
+    virtual void AddCapture(Character *character, s32 capturedCount);
     virtual void RequestStopCapture();
-    virtual void SetMapIcon19Locked(s32 a);
+    virtual void SetMapIcon19Locked(s32 locked);
     virtual BOOL IsMapIcon19Locked();
-    virtual void SetMapIcon18Locked(s32 a);
+    virtual void SetMapIcon18Locked(s32 locked);
     virtual BOOL IsMapIcon18Locked();
-    virtual void SetMapIcon12Locked(s32 a);
+    virtual void SetMapIcon12Locked(s32 locked);
     virtual BOOL IsMapIcon12Locked();
     virtual s32 GetMaxCapturedAtOnce();
     virtual s32 GetCaptureCount();
     virtual void ApplyLineBreakPenalty();
     virtual void ApplyLineHitPenalty();
-    virtual void StartHoldOthers(Pokemon *a);
+    virtual void StartHoldOthers(Pokemon *exceptPokemon);
     virtual void StopHoldOthers();
     virtual void StartWhiteFlash();
     virtual void RequestShakeEvent();
     virtual BOOL IsShakeEventActive();
-    virtual void RequestTelopEnd(s16 a);
+    virtual void RequestTelopEnd(s16 telopId);
     virtual BOOL IsTelopEndActive();
     virtual s64 GetTotalLineLength();
-    virtual void StartDamageEffect(s32 a);
-    virtual Character *GetTarget(s32 a);
-    virtual void SetPickMessageHidden(s32 a);
+    virtual void StartDamageEffect(s32 level);
+    virtual Character *GetTarget(s32 targetIndex);
+    virtual void SetPickMessageHidden(s32 hidden);
     virtual void StartReleaseSelection();
     virtual BOOL IsReleaseSelectionDone();
     virtual s32 GetReleaseCount();
-    virtual void SetLineTypeTimerEnabled(u8 a);
+    virtual void SetLineTypeTimerEnabled(u8 enabled);
     virtual BOOL IsTimerRunning();
     virtual BOOL IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
-    virtual s32 GetCaptureRecords(MapCaptureRecord **a);
-    virtual s32 RecordCapture(Pokemon *a);
+    virtual s32 GetCaptureRecords(MapCaptureRecord **records);
+    virtual s32 RecordCapture(Pokemon *pokemon);
     void NopWaveEffectPokemon();
     void NopTintEffectPokemon();
 
@@ -758,7 +758,7 @@ struct TrialSecondSpawn {
     /* 6 */ s16 mMemberIndex;
 };
 
-struct Unk0201c46cA {
+struct MapLoadParams {
     /* 00 */ s32 mMapId;
     /* 04 */ s16 mMapMissionId;
     /* 06 */ u8 pad_06[0x2];
@@ -771,7 +771,7 @@ struct Unk0201c46cA {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct MapCreateParams : Unk0201c46cA {
+struct MapCreateParams : MapLoadParams {
     /* 014 */ u16 mPlayerIndex;
     /* 016 */ u8 pad_016[0x2];
     /* 018 */ s32 mClearMessageId;
@@ -802,7 +802,7 @@ void ForceMapSpawns(MapMgr *mapMgr);
 BOOL AreMapsInSameGroup(MapMgr *mapMgr, s32 firstMapId, s32 secondMapId);
 struct SaveData;
 void SaveMapRandomValue(MapMgr *mapMgr, SaveData *saveData);
-Map *LoadFieldMap(MapMgr *mapMgr, Unk0201c46cA *params, SaveData *reloadState);
+Map *LoadFieldMap(MapMgr *mapMgr, MapLoadParams *params, SaveData *reloadState);
 Map *LoadCaptureMap(MapMgr *mapMgr, MapCreateParams *params);
 void ReleaseLoadedMap(MapMgr *mapMgr, Map *map);
 s32 GetMapSoundSeqId(MapMgr *mapMgr, s32 missionId, Map *map);
@@ -895,14 +895,14 @@ class MapMgr : public MapBase {
 public:
     MapMgr();
     virtual ~MapMgr();
-    Vec3 FindFreeMapOrigin(Vec3 *a);
-    void FreeCamera(MapCamera *a);
-    MapCamera *AllocCamera(s32 a);
+    Vec3 FindFreeMapOrigin(Vec3 *size);
+    void FreeCamera(MapCamera *camera);
+    MapCamera *AllocCamera(s32 partyIndex);
     void DrawViewMap();
     void UpdateMapCamerasAndVolume();
     void AnimateMapsOnly();
     void UpdateAndAnimateMaps();
-    void UpdateMaps(s32 a);
+    void UpdateMaps(s32 updateFlags);
     void LoadMapCsv();
 
     /* 0x0004 */ Unk02048accH mRandom;

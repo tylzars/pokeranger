@@ -212,11 +212,11 @@ public:
     /* 51c */ u8 mStreamSoundOwner;
     /* 51d */ u8 mUnk_51d[0x3];
     /* 520 */ Shadow mShadow;
-    /* 554 */ Unk0206a318C mClipEffect;
-    /* 55c */ Unk0206a318C mGroundEffect;
-    /* 564 */ Unk0206a318C mRecordEffect;
-    /* 56c */ Unk0206a318C mStateEffect;
-    /* 574 */ Unk0206a318C mOrbitEffects[15];
+    /* 554 */ EffectHandle mClipEffect;
+    /* 55c */ EffectHandle mGroundEffect;
+    /* 564 */ EffectHandle mRecordEffect;
+    /* 56c */ EffectHandle mStateEffect;
+    /* 574 */ EffectHandle mOrbitEffects[15];
     /* 5ec */ s32 mOrbitAngle;
     /* 5f0 */ u8 mOrbitEffectCount;
     /* 5f1 */ u8 mUnk_5f1[0x3];
@@ -518,7 +518,7 @@ public:
     void SpawnEffectd7At(Vec3 *b);
     void SpawnEffecte0At(Vec3 *b);
     void SpawnFacingRecordEffect();
-    void SpawnEffectBelow(Unk0206a318C *b);
+    void SpawnEffectBelow(EffectHandle *b);
     void SetGroundEffectLevel(int b);
     void SpawnTerrainEffect();
     void SpawnEffectPairAt(Vec3 *b);
@@ -578,7 +578,7 @@ public:
     void SetRecordAnim();
     void EndCapturedState();
     void UpdateCapturedState(Vec3 *b);
-    void SpawnRecordEffect(Unk0206a318C *b, int c, Vec3 *d, Vec3 *e);
+    void SpawnRecordEffect(EffectHandle *b, int c, Vec3 *d, Vec3 *e);
     void ResetMoveState();
     s32 AdvanceMove(Vec3 *b, s32 c);
     void AddHeadingStep(Vec3 *b, int c, int d);

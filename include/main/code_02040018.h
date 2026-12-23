@@ -62,7 +62,7 @@ struct MapObjectSpawnParams {
 };
 
 u16 GetCharacterEffectFlags(Pokemon *pokemon);
-void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
+void SpawnCharacterEffect(EffectHandle *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
                           Vec3 *offset, u16 duration);
 struct Yakumono;
 Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position);

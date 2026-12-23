@@ -9,7 +9,7 @@
 
 struct HitArea;
 
-void SetEffectHitCallbackBySerial(EffectMgr *manager, Unk0206a318C *handle, void (*callback)(HitArea *, HitArea *));
-void SetEffectViewCullBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 cull);
-EffectControl *FindFirstEffectBySerial(EffectMgr *manager, Unk0206a318C *handle);
+void SetEffectHitCallbackBySerial(EffectMgr *manager, EffectHandle *handle, void (*callback)(HitArea *, HitArea *));
+void SetEffectViewCullBySerial(EffectMgr *manager, EffectHandle *handle, s32 cull);
+EffectControl *FindFirstEffectBySerial(EffectMgr *manager, EffectHandle *handle);
 void AddEffectHitArea(Unk0206a944 *manager, EffectEmitter *emitter, EffectControl *effect);

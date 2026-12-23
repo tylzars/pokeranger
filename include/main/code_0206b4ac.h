@@ -5,4 +5,4 @@
 #include "main/code_0206a318.h"
 #include "main/code_0206e77c.h"
 
-void StopEffectBySerial(EffectMgr *manager, Unk0206a318C *handle);
+void StopEffectBySerial(EffectMgr *manager, EffectHandle *handle);

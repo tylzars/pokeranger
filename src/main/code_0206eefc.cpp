@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void SetEmitterPos(Unk0206a318C *handle, Vec3 *position) {
+void SetEmitterPos(EffectHandle *handle, Vec3 *position) {
     EffectEmitter *emitter;
     BOOL isSame;
     BOOL isUsed;

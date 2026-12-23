@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void RequestEffectFinishBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+void RequestEffectFinishBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial) {

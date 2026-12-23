@@ -14,7 +14,7 @@ void SetCondition8EffectHold(Character *character, int enabled) {
             Vec3 offset;
             Vec3 position;
             Vec3 *characterPosition;
-            Unk0206a318C effectHandle;
+            EffectHandle effectHandle;
             character->mConditionFlags |= 8;
             character->mConditionFrames = 0;
             offset = character->GetEffectOffset();

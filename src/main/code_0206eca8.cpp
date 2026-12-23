@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-BOOL IsEffectTimerZero(Unk0206a318C *handle) {
+BOOL IsEffectTimerZero(EffectHandle *handle) {
     BOOL isUsed;
     BOOL isSame;
     EffectEmitter *emitter;

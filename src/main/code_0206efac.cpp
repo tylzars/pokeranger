@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-BOOL IsEffectFinishing(Unk0206a318C *handle) {
+BOOL IsEffectFinishing(EffectHandle *handle) {
     if (handle->mEmitter == NULL) {
         return 0;
     }

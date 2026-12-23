@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void SetEffectScaleBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *scale) {
+void SetEffectScaleBySerial(EffectMgr *manager, EffectHandle *handle, Vec3 *scale) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial) {
@@ -16,7 +16,7 @@ void SetEffectScaleBySerial(EffectMgr *manager, Unk0206a318C *handle, Vec3 *scal
     }
 }
 
-s32 GetEffectScaleXBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+s32 GetEffectScaleXBySerial(EffectMgr *manager, EffectHandle *handle) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mSerial) {
@@ -30,7 +30,7 @@ s32 GetEffectScaleXBySerial(EffectMgr *manager, Unk0206a318C *handle) {
 }
 
 // Always 1.0: the walk reads no object
-s32 GetEffectAxisScaleBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 axis) {
+s32 GetEffectAxisScaleBySerial(EffectMgr *manager, EffectHandle *handle, s32 axis) {
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         effect = effect->mNextEffect;
@@ -38,15 +38,15 @@ s32 GetEffectAxisScaleBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 axi
     return 0x1000;
 }
 
-s32 GetEffectScaleYBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+s32 GetEffectScaleYBySerial(EffectMgr *manager, EffectHandle *handle) {
     return GetEffectAxisScaleBySerial(manager, handle, EFFECT_AXIS_Y);
 }
 
-s32 GetEffectScaleZBySerial(EffectMgr *manager, Unk0206a318C *handle) {
+s32 GetEffectScaleZBySerial(EffectMgr *manager, EffectHandle *handle) {
     return GetEffectAxisScaleBySerial(manager, handle, EFFECT_AXIS_Z);
 }
 
-void SetEffectAlphaMaxBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 alpha) {
+void SetEffectAlphaMaxBySerial(EffectMgr *manager, EffectHandle *handle, s32 alpha) {
     u8 alphaByte = alpha;
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
@@ -57,7 +57,7 @@ void SetEffectAlphaMaxBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 alp
     }
 }
 
-void SetEffectHiddenBySerial(EffectMgr *manager, Unk0206a318C *handle, BOOL hidden) {
+void SetEffectHiddenBySerial(EffectMgr *manager, EffectHandle *handle, BOOL hidden) {
     EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {

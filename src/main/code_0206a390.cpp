@@ -19,8 +19,8 @@ EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Character *owner, Vec
     Vec3 zeroVec;
     Vec3 scaled;
     Vec3 *rawDirection;
-    Unk0206a318C childHandle;
-    Unk0206a318C childHandle2;
+    EffectHandle childHandle;
+    EffectHandle childHandle2;
     u16 emitFrames;
     u16 lifeFrames;
     if (effectId == 0) {

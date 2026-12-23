@@ -41,7 +41,7 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
     Vec3 push;
     Vec3 effectPos;
     Vec3 viewOrigin;
-    Unk0206a318C effect;
+    EffectHandle effect;
     Pokemon *character;
     s32 strength;
     if (lastPoint < 0) {
