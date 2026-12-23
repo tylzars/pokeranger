@@ -6,34 +6,37 @@
 #include "main/code_02007558.h"
 #include "main/code_020b62ac.h"
 
-struct Unk02067a20 {
-    Unk02067a20();
-    ~Unk02067a20();
+#define EFFECT_TEXTURE_SLOT_COUNT 3
+// A cached effect texture and its palette
+struct EffectTextureSlot {
+    EffectTextureSlot();
+    ~EffectTextureSlot();
 
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 mUnk_10[0xc];
-    /* 1c */ s8 mUnk_1c;
+    /* 00 */ void *mTexelData;
+    /* 04 */ void *mPaletteData;
+    /* 08 */ u32 mTexAddress;
+    /* 0c */ u32 mPlttAddress;
+    /* 10 */ u8 mVram[0xc];
+    /* 1c */ s8 mTextureIndex;
     /* 1d */ u8 pad_1d[3];
 };
 
-typedef struct Unk020f46b0 Unk020f46b0;
-extern Unk020f46b0 *data_020f46b0;
+typedef struct PolygonEffectMgr PolygonEffectMgr;
+extern PolygonEffectMgr *gPolygonEffectMgr;
 
-struct Unk020f46b0 {
-    Unk020f46b0();
-    ~Unk020f46b0();
+// Owns the polygon effects (beams and particles) and their textures
+struct PolygonEffectMgr {
+    PolygonEffectMgr();
+    ~PolygonEffectMgr();
 
-    /* 0000 */ PolygonEffect mUnk_0000[12];
-    /* 0f00 */ Unk02067a20 mUnk_0f00[3];
-    /* 0f60 */ void *mUnk_0f60;
-    /* 0f64 */ void *mUnk_0f64;
-    /* 0f68 */ u32 mUnk_0f68;
-    /* 0f6c */ u32 mUnk_0f6c;
-    /* 0f70 */ u8 mUnk_0f70[0x18];
+    /* 0000 */ PolygonEffect mEffects[POLYGON_EFFECT_COUNT];
+    /* 0f00 */ EffectTextureSlot mTextureSlots[EFFECT_TEXTURE_SLOT_COUNT];
+    /* 0f60 */ void *mWhitePaletteData;
+    /* 0f64 */ void *mRedPaletteData;
+    /* 0f68 */ u32 mWhitePlttAddress;
+    /* 0f6c */ u32 mRedPlttAddress;
+    /* 0f70 */ u8 mFlashVram[0x18];
 };
 
-void func_02067c20(PolygonEffectRef *a, Vec3 *b);
-BOOL func_02067c70(PolygonEffectRef *a);
+void SetCurveBeamStart(PolygonEffectRef *ref, Vec3 *start);
+BOOL IsCurveBeamComplete(PolygonEffectRef *ref);

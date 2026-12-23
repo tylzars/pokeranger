@@ -14,228 +14,231 @@
 
 #pragma thumb off
 
-char *func_02069788(char *p, const char *q) {
-    func_020d59ac(p, "/pe/pe_");
-    func_020d5918(p, q);
-    return p;
+char *BuildPolygonEffectPath(char *path, const char *name) {
+    func_020d59ac(path, "/pe/pe_");
+    func_020d5918(path, name);
+    return path;
 }
 
-void func_020695b0(s32 a, s32 b, Vec3 *c) {
-    s32 t;
-    s32 m;
-    s32 i;
-    s16 d;
-    s16 e;
-    s16 h;
-    s64 j;
-    if (a < 0x800) {
-        t = (s64) b * (a << 1) + 0x800 >> 12;
-        m = gSinCosTable[(t << 3 >> 4) * 2];
-        i = ((t << 6 & 0xffff) >> 4) * 2;
-        e = gSinCosTable[i + 1];
-        j = (s64) gSinCosTable[i];
-        c->x = j * m + 0x800 >> 12;
-        c->y = (s64) e * m + 0x800 >> 12;
-        c->z = t;
+// A point on a curve beam: progress picks the beam's stage, fraction the place along it
+void ComputeCurveBeamPoint(s32 progress, s32 fraction, Vec3 *point) {
+    s32 along;
+    s32 radius;
+    s32 index;
+    s16 sine;
+    s16 firstCosine;
+    s16 cosine;
+    s64 firstSine;
+    if (progress < 0x800) {
+        along = (s64) fraction * (progress << 1) + 0x800 >> 12;
+        radius = gSinCosTable[(along << 3 >> 4) * 2];
+        index = ((along << 6 & 0xffff) >> 4) * 2;
+        firstCosine = gSinCosTable[index + 1];
+        firstSine = (s64) gSinCosTable[index];
+        point->x = firstSine * radius + 0x800 >> 12;
+        point->y = (s64) firstCosine * radius + 0x800 >> 12;
+        point->z = along;
         return;
     }
-    if (a < 0xc00) {
-        s32 u = 0x1000 - (a - 0x800 << 2);
-        s32 f = ((s64) u << 18) + 0x800 >> 12;
-        s32 g = (s64) f * b + 0x800 >> 12;
-        m = gSinCosTable[(b << 3 >> 4) * 2];
-        i = ((0x40000 - f + g & 0xffff) >> 4) * 2;
-        d = gSinCosTable[i];
-        h = gSinCosTable[i + 1];
-        c->x = (s64) d * m + 0x800 >> 12;
-        c->y = (s64) h * m + 0x800 >> 12;
-        c->z = b;
+    if (progress < 0xc00) {
+        s32 remaining = 0x1000 - (progress - 0x800 << 2);
+        s32 turn = ((s64) remaining << 18) + 0x800 >> 12;
+        s32 bend = (s64) turn * fraction + 0x800 >> 12;
+        radius = gSinCosTable[(fraction << 3 >> 4) * 2];
+        index = ((0x40000 - turn + bend & 0xffff) >> 4) * 2;
+        sine = gSinCosTable[index];
+        cosine = gSinCosTable[index + 1];
+        point->x = (s64) sine * radius + 0x800 >> 12;
+        point->y = (s64) cosine * radius + 0x800 >> 12;
+        point->z = fraction;
         return;
     }
     {
-        s32 u = a - 0x3000 & ~3;
-        s32 f;
-        i = ((u << 6 & 0xffff) >> 4) * 2;
-        m = gSinCosTable[(b << 3 >> 4) * 2];
-        f = (s64) m * gSinCosTable[i] + 0x800 >> 12;
-        c->x = (s64) f * (0x1000 - u) + 0x800 >> 12;
-        c->y = 0;
-        c->z = b;
+        s32 shifted = progress - 0x3000 & ~3;
+        s32 reach;
+        index = ((shifted << 6 & 0xffff) >> 4) * 2;
+        radius = gSinCosTable[(fraction << 3 >> 4) * 2];
+        reach = (s64) radius * gSinCosTable[index] + 0x800 >> 12;
+        point->x = (s64) reach * (0x1000 - shifted) + 0x800 >> 12;
+        point->y = 0;
+        point->z = fraction;
     }
 }
 
-void func_0206957c(Unk02068fa4 *p) {
-    if (p->mUnk_38 != 0) {
-        p->mUnk_38 -= 1;
-        if (p->mUnk_38 == 0) {
-            RemovePolygonEffect(p);
+void UpdatePolygonEffectLifeTimer(Unk02068fa4 *effect) {
+    if (effect->mLifeTimer != 0) {
+        effect->mLifeTimer -= 1;
+        if (effect->mLifeTimer == 0) {
+            RemovePolygonEffect(effect);
         }
     }
 }
 
-void func_020693b8(Unk02068fa4_H *p) {
-    Unk02068fa4_G *q;
-    Unk02068fa4_G *q2;
-    MtxFx33 m;
-    Vec3 v24;
-    Vec3 v30;
-    Vec3 v1;
+void UpdateCurveBeamEffect(Unk02068fa4_H *effect) {
+    Unk02068fa4_G *params;
+    Unk02068fa4_G *hitParams;
+    MtxFx33 matrix;
+    Vec3 flatDirection;
+    Vec3 point;
+    Vec3 areaPosition;
     s32 x;
     s32 y;
     s32 z;
-    s32 w;
+    s32 negatedY;
     s32 i;
 
-    u32 c = p->mUnk_3c;
-    if (c < 70) {
-        p->mUnk_3c = c + 1;
+    u32 frames = effect->mElapsedFrames;
+    if (frames < CURVE_BEAM_FRAME_COUNT) {
+        effect->mElapsedFrames = frames + 1;
     }
-    q = (Unk02068fa4_G *) &p->mUnk_3c;
-    y = q->mUnk_2c.y - q->mUnk_14.y;
-    z = q->mUnk_2c.z - q->mUnk_14.z;
-    w = -y;
-    x = q->mUnk_2c.x - q->mUnk_14.x;
-    v24.y = w;
-    v24.z = z;
-    v24.x = x;
-    m.mElements[6] = x;
-    m.mElements[8] = w + z;
-    v24.y = 0;
-    VEC_Normalize(&v24, &v24);
-    m.mElements[0] = -v24.z;
-    m.mElements[7] = 0;
-    m.mElements[4] = 0;
-    m.mElements[3] = 0;
-    m.mElements[2] = 0;
-    m.mElements[1] = 0;
-    m.mElements[5] = 0x1000;
-    func_020695b0(_u32_div_f(p->mUnk_3c << 12, 69), 0x1000, &v30);
-    MTX_MultVec33(&v30, &m, &v30);
-    VEC_Add(&v30, &q->mUnk_14, &v30);
-    SetEffectPos(&p->mUnk_130, &v30);
-    q2 = (Unk02068fa4_G *) &p->mUnk_3c;
-    if (q2->mUnk_74 != 0 && gMapMgr->mUnk_6f2c != 0) {
-        for (i = 0; i < 4; i++) {
-            HitArea *e = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, q2->mUnk_78[i]);
-            if (e != 0) {
-                e->mFlags |= 1;
-                VEC_Subtract(&v30, &q->mUnk_14, &v1);
-                VEC_MultAdd((((i << 12) / 4) + (p->mUnk_3c << 8)) & 0xfff, &v1, &q->mUnk_14, &v1);
-                e->mPosX = v1.x;
-                e->mPosY = v1.y;
-                e->mPosZ = v1.z;
+    params = (Unk02068fa4_G *) &effect->mElapsedFrames;
+    y = params->mEnd.y - params->mStart.y;
+    z = params->mEnd.z - params->mStart.z;
+    negatedY = -y;
+    x = params->mEnd.x - params->mStart.x;
+    flatDirection.y = negatedY;
+    flatDirection.z = z;
+    flatDirection.x = x;
+    matrix.mElements[6] = x;
+    matrix.mElements[8] = negatedY + z;
+    flatDirection.y = 0;
+    VEC_Normalize(&flatDirection, &flatDirection);
+    matrix.mElements[0] = -flatDirection.z;
+    matrix.mElements[7] = 0;
+    matrix.mElements[4] = 0;
+    matrix.mElements[3] = 0;
+    matrix.mElements[2] = 0;
+    matrix.mElements[1] = 0;
+    matrix.mElements[5] = 0x1000;
+    ComputeCurveBeamPoint(_u32_div_f(effect->mElapsedFrames << 12, 69), 0x1000, &point);
+    MTX_MultVec33(&point, &matrix, &point);
+    VEC_Add(&point, &params->mStart, &point);
+    SetEffectPos(&effect->mEffectHandle, &point);
+    hitParams = (Unk02068fa4_G *) &effect->mElapsedFrames;
+    if (hitParams->mUseHitAreas != 0 && gMapMgr->mUnk_6f2c != NULL) {
+        for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
+            HitArea *area = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, hitParams->mHitAreaIds[i]);
+            if (area != NULL) {
+                area->mFlags |= 1;
+                VEC_Subtract(&point, &params->mStart, &areaPosition);
+                VEC_MultAdd((((i << 12) / POLYGON_EFFECT_HIT_AREA_COUNT) + (effect->mElapsedFrames << 8)) & 0xfff,
+                            &areaPosition, &params->mStart, &areaPosition);
+                area->mPosX = areaPosition.x;
+                area->mPosY = areaPosition.y;
+                area->mPosZ = areaPosition.z;
             }
         }
     }
 }
 
-void func_02069260(Unk02068fa4_F *p) {
-    Unk02068fa4_C *q = &p->mUnk_3c;
+void UpdateParticleEffect(Unk02068fa4_F *effect) {
+    Unk02068fa4_C *params = &effect->mParams;
     s32 i;
-    RandomState *r = &gMapMgr->mUnk_04;
-    s32 a;
-    s32 b;
+    RandomState *random = &gMapMgr->mUnk_04;
+    s32 sway;
+    s32 fall;
 
-    q->mUnk_0c += RandomBelow(r, 0x100) + 0x300;
-    q->mUnk_0e += RandomBelow(r, 0x200) + 0x400;
-    q->mUnk_10 += RandomBelow(r, 0x300) + 0x500;
-    q->mUnk_12 += RandomBelow(r, 0x400) + 0x700;
-    for (i = 0; i < 16; i++) {
-        Unk02068fa4_E *e = (Unk02068fa4_E *) ((u8 *) q + i * 14);
-        e->mUnk_14 += e->mUnk_18;
-        e->mUnk_16 -= e->mUnk_1a;
-        if (e->mUnk_20 != 0) {
-            if (e->mUnk_20 == 1) {
-                e->mUnk_16 -= 16;
+    params->mSpinAngle += RandomBelow(random, 0x100) + 0x300;
+    params->mFirstTiltAngle += RandomBelow(random, 0x200) + 0x400;
+    params->mSwayAngle += RandomBelow(random, 0x300) + 0x500;
+    params->mSecondTiltAngle += RandomBelow(random, 0x400) + 0x700;
+    for (i = 0; i < EFFECT_PARTICLE_COUNT; i++) {
+        Unk02068fa4_E *particle = (Unk02068fa4_E *) ((u8 *) params + i * 14);
+        particle->mOffsetX += particle->mVelocityX;
+        particle->mOffsetY -= particle->mVelocityY;
+        if (particle->mShape != 0) {
+            if (particle->mShape == 1) {
+                particle->mOffsetY -= 16;
             }
         } else {
-            a = gSinCosTable[(q->mUnk_10 >> 4) * 2];
-            e->mUnk_14 += a >> 8;
-            b = gSinCosTable[(q->mUnk_12 >> 4) * 2 + 1];
-            e->mUnk_16 -= ((b + 0x1800 + RandomSigned(r, 0x800)) << 8) >> 16;
+            sway = gSinCosTable[(params->mSwayAngle >> 4) * 2];
+            particle->mOffsetX += sway >> 8;
+            fall = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
+            particle->mOffsetY -= ((fall + 0x1800 + RandomSigned(random, 0x800)) << 8) >> 16;
         }
     }
 }
 
-void func_020691fc(Unk020691fc *p) {
-    PolygonEffectRef r;
-    u16 *q = &p->mUnk_3c;
+void UpdateRepeatingParticleEffect(Unk020691fc *effect) {
+    PolygonEffectRef ref;
+    u16 *frames = &effect->mRepeatFrames;
 
-    p->mUnk_3c += 1;
-    if (p->mUnk_3c == 20) {
-        *q = 0;
-        func_02067418(&r, data_020f46b0, (Unk02003260A *) (IsCharacterHandleValid(&p->mUnk_138) ? p->mUnk_138 : 0),
-                      300);
+    effect->mRepeatFrames += 1;
+    if (effect->mRepeatFrames == 20) {
+        *frames = 0;
+        SpawnParticleEffect(&ref, gPolygonEffectMgr,
+                            (Unk02003260A *) (IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter : NULL),
+                            300);
     }
 }
 
-void func_020691d4(Unk02068fa4 *p) {
-    Unk02068fa4_B *q = &p->mUnk_3c;
-    if (q->mUnk_0e == 0) {
+void TurnJaggedBeam(Unk02068fa4 *effect) {
+    JaggedBeamParams *params = &effect->mParams;
+    if (params->mHeadingPerFrame == 0) {
         return;
     }
-    if (q->mUnk_1c >= 0x30000) {
-        q->mUnk_12 += q->mUnk_0e;
+    if (params->mLength >= 0x30000) {
+        params->mHeading += params->mHeadingPerFrame;
     }
 }
 
-void func_02068fa4(Unk02068fa4 *p) {
-    Unk02068fa4_B *q = &p->mUnk_3c;
-    RandomState *r = &gMapMgr->mUnk_04;
-    u16 n;
-    s32 t;
+void UpdateJaggedBeamEffect(Unk02068fa4 *effect) {
+    JaggedBeamParams *params = &effect->mParams;
+    RandomState *random = &gMapMgr->mUnk_04;
+    u16 framesRemaining;
+    s32 distance;
     s32 i;
 
-    q->mUnk_10 = NextRandom(r) | 1;
-    q->mUnk_16 = 0x1000;
-    if (!(q->mUnk_0d & 1)) {
-        q->mUnk_16 += (RandomSigned(r, 16) << 23) >> 16;
+    params->mRandomSeed = NextRandom(random) | 1;
+    params->mHalfWidth = 0x1000;
+    if (!(params->mElapsedFrames & 1)) {
+        params->mHalfWidth += (RandomSigned(random, 16) << 23) >> 16;
     }
-    q->mUnk_16 = ((s64) q->mUnk_16 * q->mUnk_18 + 0x800) >> 12;
-    q->mUnk_c_4 = 0;
-    if (RandomBelow(r, 16) == 0) {
-        q->mUnk_c_4 = 1;
+    params->mHalfWidth = ((s64) params->mHalfWidth * params->mWidthScale + 0x800) >> 12;
+    params->mFlashing = FALSE;
+    if (RandomBelow(random, 16) == 0) {
+        params->mFlashing = TRUE;
     }
-    if (q->mUnk_1c < 0x30000) {
-        q->mUnk_1c += q->mUnk_14;
+    if (params->mLength < 0x30000) {
+        params->mLength += params->mLengthPerFrame;
     }
-    q->mUnk_1a = 30;
-    n = p->mUnk_38;
-    if (n != 0 && n < 16) {
-        switch (q->mUnk_c_0) {
+    params->mAlpha = 30;
+    framesRemaining = effect->mLifeTimer;
+    if (framesRemaining != 0 && framesRemaining < 16) {
+        switch (params->mTextureKind) {
             case 1:
-                q->mUnk_1a = n * 2;
+                params->mAlpha = framesRemaining * 2;
                 break;
             default:
-                q->mUnk_16 = (q->mUnk_16 * n) >> 4;
+                params->mHalfWidth = (params->mHalfWidth * framesRemaining) >> 4;
                 break;
         }
     }
-    func_020691d4(p);
-    if (q->mUnk_1b != 0 && gMapMgr->mUnk_6f2c != 0) {
-        t = (q->mUnk_0d & 7) << 12;
-        for (i = 0; i < 4; i++) {
-            HitArea *e = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, q->mUnk_20[i]);
-            if (e != 0) {
-                if (t >= q->mUnk_1c) {
-                    e->mFlags &= ~1;
+    TurnJaggedBeam(effect);
+    if (params->mUseHitAreas != 0 && gMapMgr->mUnk_6f2c != NULL) {
+        distance = (params->mElapsedFrames & 7) << 12;
+        for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
+            HitArea *area = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, params->mHitAreaIds[i]);
+            if (area != NULL) {
+                if (distance >= params->mLength) {
+                    area->mFlags &= ~1;
                 } else {
-                    e->mFlags |= 1;
-                    s32 x = q->mUnk_00;
-                    s32 y = q->mUnk_04;
-                    s32 z = q->mUnk_08;
-                    s32 k = (q->mUnk_12 >> 4) * 2;
-                    s32 c = gSinCosTable[k + 1];
-                    s32 d = gSinCosTable[k];
-                    x += MUL_FIXED12_ROUNDED(c, t);
-                    z += MUL_FIXED12_ROUNDED(d, t);
-                    e->mPosX = x;
-                    e->mPosY = y;
-                    e->mPosZ = z;
-                    t += 0x8000;
+                    area->mFlags |= 1;
+                    s32 x = params->mStartX;
+                    s32 y = params->mStartY;
+                    s32 z = params->mStartZ;
+                    s32 tableIndex = (params->mHeading >> 4) * 2;
+                    s32 cosine = gSinCosTable[tableIndex + 1];
+                    s32 sine = gSinCosTable[tableIndex];
+                    x += MUL_FIXED12_ROUNDED(cosine, distance);
+                    z += MUL_FIXED12_ROUNDED(sine, distance);
+                    area->mPosX = x;
+                    area->mPosY = y;
+                    area->mPosZ = z;
+                    distance += 0x8000;
                 }
             }
         }
     }
-    q->mUnk_0d++;
+    params->mElapsedFrames++;
 }

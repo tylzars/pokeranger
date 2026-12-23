@@ -29,287 +29,293 @@
 #include "main/code_02067d10.h"
 #include "main/code_02047210.h"
 
-static char data_020e8288[] = "anivy_p.dat";
-static char data_020e82c4[] = "ls_water_t.dat";
-static char data_020e8324[] = "ls_rainbow_p.dat";
-static char data_020e834c[] = "ls_rainbow_t.dat";
-static char data_020e82b4[] = "ls_green_p.dat";
-static char data_020e83a4[] = "ls_thunder_yellow_p.dat";
-static char data_020e82a4[] = "ls_fire_p.dat";
-static char data_020e8304[] = "ls_purple_t.dat";
-static char data_020e82d4[] = "ls_green_t.dat";
-static char data_020e838c[] = "ls_thunder_pink_t.dat";
-static char data_020e827c[] = "anivy_t.dat";
-static char data_020e8374[] = "ls_thunder_pink_p.dat";
-static char data_020e8294[] = "ls_fire_t.dat";
-static char data_020e82f4[] = "ls_purple_p.dat";
-static char data_020e8338[] = "ls_thunder_p.dat";
-static char data_020e82e4[] = "ls_water_p.dat";
-static char data_020e83bc[] = "ls_thunder_yellow_t.dat";
-s32 data_020e826c = 1;
-static char data_020e8360[] = "ls_thunder_t.dat";
-static const char *data_020e83ec[9] = {
-    data_020e827c, data_020e82c4, data_020e8294, data_020e82d4, data_020e834c,
-    data_020e8360, data_020e838c, data_020e83bc, data_020e8304,
+static char gAnivyPDatName[] = "anivy_p.dat";
+static char gLsWaterTDatName[] = "ls_water_t.dat";
+static char gLsRainbowPDatName[] = "ls_rainbow_p.dat";
+static char gLsRainbowTDatName[] = "ls_rainbow_t.dat";
+static char gLsGreenPDatName[] = "ls_green_p.dat";
+static char gLsThunderYellowPDatName[] = "ls_thunder_yellow_p.dat";
+static char gLsFirePDatName[] = "ls_fire_p.dat";
+static char gLsPurpleTDatName[] = "ls_purple_t.dat";
+static char gLsGreenTDatName[] = "ls_green_t.dat";
+static char gLsThunderPinkTDatName[] = "ls_thunder_pink_t.dat";
+static char gAnivyTDatName[] = "anivy_t.dat";
+static char gLsThunderPinkPDatName[] = "ls_thunder_pink_p.dat";
+static char gLsFireTDatName[] = "ls_fire_t.dat";
+static char gLsPurplePDatName[] = "ls_purple_p.dat";
+static char gLsThunderPDatName[] = "ls_thunder_p.dat";
+static char gLsWaterPDatName[] = "ls_water_p.dat";
+static char gLsThunderYellowTDatName[] = "ls_thunder_yellow_t.dat";
+s32 gLastPolygonEffectId = 1;
+static char gLsThunderTDatName[] = "ls_thunder_t.dat";
+#define EFFECT_TEXTURE_COUNT 9
+static const char *gEffectTextureNames[EFFECT_TEXTURE_COUNT] = {
+    gAnivyTDatName,     gLsWaterTDatName,       gLsFireTDatName,          gLsGreenTDatName,  gLsRainbowTDatName,
+    gLsThunderTDatName, gLsThunderPinkTDatName, gLsThunderYellowTDatName, gLsPurpleTDatName,
 };
-static const char *data_020e8410[9] = {
-    data_020e8288, data_020e82e4, data_020e82a4, data_020e82b4, data_020e8324,
-    data_020e8338, data_020e8374, data_020e83a4, data_020e82f4,
+static const char *gEffectPaletteNames[EFFECT_TEXTURE_COUNT] = {
+    gAnivyPDatName,     gLsWaterPDatName,       gLsFirePDatName,          gLsGreenPDatName,  gLsRainbowPDatName,
+    gLsThunderPDatName, gLsThunderPinkPDatName, gLsThunderYellowPDatName, gLsPurplePDatName,
 };
 
-static inline void func_02067214_inline(Unk0206a318C *e, EffectEmitter *x) {
-    e->mUnk_00 = x;
-    if (x != 0) {
-        e->mUnk_04 = x->mSerial;
+static inline void SetPolygonEffectEmitterHandle(Unk0206a318C *handle, EffectEmitter *emitter) {
+    handle->mUnk_00 = emitter;
+    if (emitter != NULL) {
+        handle->mUnk_04 = emitter->mSerial;
     } else {
-        e->mUnk_04 = 0;
+        handle->mUnk_04 = 0;
     }
 }
 
-void func_0206763c(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
-    PolygonEffect *p;
+// Starts an effect that spawns particles round the character at intervals
+void SpawnRepeatingParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Unk02003260A *character, s32 lifetime) {
+    PolygonEffect *effect;
 
-    p = FindFreePolygonEffect(b->mUnk_0000);
-    if (p != 0) {
-        data_020e826c++;
-        if (data_020e826c == 0) {
-            data_020e826c = 1;
+    effect = FindFreePolygonEffect(mgr->mEffects);
+    if (effect != NULL) {
+        gLastPolygonEffectId++;
+        if (gLastPolygonEffectId == 0) {
+            gLastPolygonEffectId = 1;
         }
-        p->mId = data_020e826c;
-        p->mPresent = 1;
-        p->mKind = 4;
-        p->mDepthLayer = 1;
-        p->mLifeTimer = d;
-        func_02067214_inline(&p->mUnk_130, 0);
-        SetCharacterHandle(&p->mUnk_138, 0);
-        SetCharacterHandle(&p->mUnk_138, c);
-        ((Unk02066ea4C *) &p->mUnk_3c)->mUnk_00 = 0;
+        effect->mId = gLastPolygonEffectId;
+        effect->mPresent = TRUE;
+        effect->mKind = POLYGON_EFFECT_PARTICLE_REPEATER;
+        effect->mDepthLayer = 1;
+        effect->mLifeTimer = lifetime;
+        SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
+        SetCharacterHandle(&effect->mCharacter, NULL);
+        SetCharacterHandle(&effect->mCharacter, character);
+        ((RepeatingParticleParams *) &effect->mParams)->mRepeatFrames = 0;
     }
-    SetPolygonEffectRef(a, p);
+    SetPolygonEffectRef(ref, effect);
 }
 
-void func_02067418(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) {
-    PolygonEffect *p;
-    s32 n;
-    Unk02066ea4D *s;
-    RandomState *r = &gMapMgr->mUnk_04;
-    p = FindFreePolygonEffect(b->mUnk_0000);
-    if (p != 0) {
-        data_020e826c++;
-        if (data_020e826c == 0) {
-            data_020e826c = 1;
+void SpawnParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Unk02003260A *character, s32 lifetime) {
+    PolygonEffect *effect;
+    s32 index;
+    Unk02066ea4D *view;
+    RandomState *random = &gMapMgr->mUnk_04;
+    effect = FindFreePolygonEffect(mgr->mEffects);
+    if (effect != NULL) {
+        gLastPolygonEffectId++;
+        if (gLastPolygonEffectId == 0) {
+            gLastPolygonEffectId = 1;
         }
-        p->mId = data_020e826c;
-        p->mPresent = 1;
-        p->mKind = 3;
-        p->mDepthLayer = 1;
-        p->mLifeTimer = d;
-        func_02067214_inline(&p->mUnk_130, 0);
-        SetCharacterHandle(&p->mUnk_138, 0);
-        s = (Unk02066ea4D *) p;
-        for (n = 0; n < 16; n++) {
-            s->mUnk_50[n].mUnk_00 = RandomSigned(r, 64) << 6;
-            s->mUnk_50[n].mUnk_02 = (RandomSigned(r, 64) << 4) + 3584;
-            s->mUnk_50[n].mUnk_04 = RandomSigned(r, 16);
-            s->mUnk_50[n].mUnk_06 = RandomSigned(r, 24) + 16;
-            s->mUnk_50[n].mUnk_0a = RandomBelow(r, 0x1000) + 2048;
-            switch (RandomBelow(r, 6)) {
+        effect->mId = gLastPolygonEffectId;
+        effect->mPresent = TRUE;
+        effect->mKind = POLYGON_EFFECT_PARTICLES;
+        effect->mDepthLayer = 1;
+        effect->mLifeTimer = lifetime;
+        SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
+        SetCharacterHandle(&effect->mCharacter, NULL);
+        view = (Unk02066ea4D *) effect;
+        for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
+            view->mParticles[index].mOffsetX = RandomSigned(random, 64) << 6;
+            view->mParticles[index].mOffsetY = (RandomSigned(random, 64) << 4) + 3584;
+            view->mParticles[index].mVelocityX = RandomSigned(random, 16);
+            view->mParticles[index].mVelocityY = RandomSigned(random, 24) + 16;
+            view->mParticles[index].mScale = RandomBelow(random, 0x1000) + 2048;
+            switch (RandomBelow(random, 6)) {
                 case 0:
-                    s->mUnk_50[n].mUnk_08 = 31;
+                    view->mParticles[index].mColor = 31;
                     break;
 
                 case 1:
-                    s->mUnk_50[n].mUnk_08 = 992;
+                    view->mParticles[index].mColor = 992;
                     break;
 
                 case 2:
-                    s->mUnk_50[n].mUnk_08 = 31744;
+                    view->mParticles[index].mColor = 31744;
                     break;
 
                 case 3:
-                    s->mUnk_50[n].mUnk_08 = 0x3ff;
+                    view->mParticles[index].mColor = 0x3ff;
                     break;
 
                 case 4:
-                    s->mUnk_50[n].mUnk_08 = 0x7fe0;
+                    view->mParticles[index].mColor = 0x7fe0;
                     break;
 
                 case 5:
-                    s->mUnk_50[n].mUnk_08 = 0x7c1f;
+                    view->mParticles[index].mColor = 0x7c1f;
                     break;
 
                 default:
-                    s->mUnk_50[n].mUnk_08 = 0x7fff;
+                    view->mParticles[index].mColor = 0x7fff;
                     break;
             }
 
-            s->mUnk_50[n].mUnk_0c = 0;
+            view->mParticles[index].mShape = 0;
         }
 
-        s->mUnk_48[0] = NextRandom(r);
-        s->mUnk_48[1] = NextRandom(r);
-        s->mUnk_48[2] = NextRandom(r);
-        s->mUnk_48[3] = NextRandom(r);
-        SetCharacterHandle(&p->mUnk_138, c);
+        view->mAngles[0] = NextRandom(random);
+        view->mAngles[1] = NextRandom(random);
+        view->mAngles[2] = NextRandom(random);
+        view->mAngles[3] = NextRandom(random);
+        SetCharacterHandle(&effect->mCharacter, character);
     }
-    SetPolygonEffectRef(a, p);
+    SetPolygonEffectRef(ref, effect);
 }
 
-void func_02067214(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, s16 f, Unk02003260A *g, s32 h, u16 i,
-                   s32 j, s32 k, s32 l, s32 m) {
-    PolygonEffect *p;
-    Unk02066ea4B *s;
-    Vec3 *z = 0;
-    s32 n;
-    u32 t;
-    p = FindFreePolygonEffect(b->mUnk_0000);
-    if (p != 0) {
-        data_020e826c++;
-        if (data_020e826c == 0) {
-            data_020e826c = 1;
+void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *position, Vec3 *direction,
+                           u8 textureKind, s16 widthScale, Unk02003260A *owner, s32 typeBits, u16 hitMask,
+                           s32 depthLayer, s32 extent, s32 lifetime, s32 strength) {
+    PolygonEffect *effect;
+    Unk02066ea4B *params;
+    Vec3 *noVector = NULL;
+    s32 index;
+    u32 mask;
+    effect = FindFreePolygonEffect(mgr->mEffects);
+    if (effect != NULL) {
+        gLastPolygonEffectId++;
+        if (gLastPolygonEffectId == 0) {
+            gLastPolygonEffectId = 1;
         }
-        p->mId = data_020e826c;
-        p->mPresent = 1;
-        p->mKind = 5;
-        p->mDepthLayer = 1;
-        p->mLifeTimer = l;
-        func_02067214_inline(&p->mUnk_130, 0);
-        SetCharacterHandle(&p->mUnk_138, 0);
-        SetCharacterHandle(&p->mUnk_138, g);
-        s = (Unk02066ea4B *) &p->mUnk_3c;
-        p->mDepthLayer = j;
-        s->mUnk_0c_0 = e;
-        s->mUnk_0d = 0;
-        s->mUnk_1b = i;
-        s->mUnk_1c = 0;
-        s->mUnk_12 = FX_Atan2Idx(d->z, d->x);
-        s->mUnk_14 = FX_Sqrt(MUL_FIXED12_ROUNDED(d->x, d->x) + MUL_FIXED12_ROUNDED(d->z, d->z));
-        s->mUnk_00 = c->x;
-        s->mUnk_04 = c->y;
-        s->mUnk_08 = c->z;
-        s->mUnk_18 = f;
-        s->mUnk_0e = 0;
-        if (i != 0 && gMapMgr->mUnk_6f2c != 0) {
-            t = i;
-            for (n = 0; n < 4; n++) {
-                HitAreaList *q = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
-                s->mUnk_20[n] = AddHitArea(q, (Pokemon *) g, z, z, k, 0x1000, m);
-                HitArea *r = FindHitArea(q, s->mUnk_20[n]);
-                if (r != 0) {
-                    r->mKindBits = h;
-                    r->mTargetMask = t;
+        effect->mId = gLastPolygonEffectId;
+        effect->mPresent = TRUE;
+        effect->mKind = POLYGON_EFFECT_JAGGED_BEAM;
+        effect->mDepthLayer = 1;
+        effect->mLifeTimer = lifetime;
+        SetPolygonEffectEmitterHandle(&effect->mEffectHandle, NULL);
+        SetCharacterHandle(&effect->mCharacter, NULL);
+        SetCharacterHandle(&effect->mCharacter, owner);
+        params = (Unk02066ea4B *) &effect->mParams;
+        effect->mDepthLayer = depthLayer;
+        params->mTextureKind = textureKind;
+        params->mElapsedFrames = 0;
+        params->mUseHitAreas = hitMask;
+        params->mLength = 0;
+        params->mHeading = FX_Atan2Idx(direction->z, direction->x);
+        params->mLengthPerFrame =
+            FX_Sqrt(MUL_FIXED12_ROUNDED(direction->x, direction->x) + MUL_FIXED12_ROUNDED(direction->z, direction->z));
+        params->mStartX = position->x;
+        params->mStartY = position->y;
+        params->mStartZ = position->z;
+        params->mWidthScale = widthScale;
+        params->mHeadingPerFrame = 0;
+        if (hitMask != 0 && gMapMgr->mUnk_6f2c != NULL) {
+            mask = hitMask;
+            for (index = 0; index < POLYGON_EFFECT_HIT_AREA_COUNT; index++) {
+                HitAreaList *areas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
+                params->mHitAreaIds[index] =
+                    AddHitArea(areas, (Pokemon *) owner, noVector, noVector, extent, 0x1000, strength);
+                HitArea *area = FindHitArea(areas, params->mHitAreaIds[index]);
+                if (area != NULL) {
+                    area->mKindBits = typeBits;
+                    area->mTargetMask = mask;
                 }
             }
         }
     }
-    SetPolygonEffectRef(a, p);
+    SetPolygonEffectRef(ref, effect);
 }
 
 Vec3 *PolygonEffect::vfunc_08() {
     switch (mKind) {
-        case 2:
-            return &mUnk_74;
-        case 5:
-            return (Vec3 *) &mUnk_3c;
+        case POLYGON_EFFECT_CURVE_BEAM:
+            return &mSortPosition;
+        case POLYGON_EFFECT_JAGGED_BEAM:
+            return (Vec3 *) &mParams;
         default:
-            return (Vec3 *) &mUnk_3c;
+            return (Vec3 *) &mParams;
     }
 }
 
-void func_020671b0(Unk020f46b0 *a) {
-    for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mPresent != 0) {
-            UpdatePolygonEffect(&a->mUnk_0000[i]);
+void UpdatePolygonEffects(PolygonEffectMgr *mgr) {
+    for (u32 i = 0; i < POLYGON_EFFECT_COUNT; i++) {
+        if (mgr->mEffects[i].mPresent != 0) {
+            UpdatePolygonEffect(&mgr->mEffects[i]);
         }
     }
 }
 
-void func_02067164(Unk020f46b0 *a) {
+void AddPolygonEffectsToZSort(PolygonEffectMgr *mgr) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mPresent != 0) {
-            AddPolygonEffectToZSort(&a->mUnk_0000[i]);
+    for (u32 i = 0; i < POLYGON_EFFECT_COUNT; i++) {
+        if (mgr->mEffects[i].mPresent != 0) {
+            AddPolygonEffectToZSort(&mgr->mEffects[i]);
         }
     }
 }
 
-void func_02067118(Unk020f46b0 *a) {
+void DrawParticlePolygonEffects(PolygonEffectMgr *mgr) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mPresent != 0) {
-            DrawPolygonEffectIfParticles(&a->mUnk_0000[i]);
+    for (u32 i = 0; i < POLYGON_EFFECT_COUNT; i++) {
+        if (mgr->mEffects[i].mPresent != 0) {
+            DrawPolygonEffectIfParticles(&mgr->mEffects[i]);
         }
     }
 }
 
-static inline s32 func_02066f78_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsEffectFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d) {
-    s32 r = 2;
+// VRAM addresses of a texture and its palette; loads them into a slot if no slot holds them
+void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAddress, u32 *plttAddress) {
+    s32 slot = 2;
     s32 i = 0;
-    for (; i < 3; i++) {
-        s32 t = a->mUnk_0f00[i].mUnk_1c;
-        if (b == t) {
-            *c = a->mUnk_0f00[i].mUnk_08;
-            *d = a->mUnk_0f00[i].mUnk_0c;
+    for (; i < EFFECT_TEXTURE_SLOT_COUNT; i++) {
+        s32 heldIndex = mgr->mTextureSlots[i].mTextureIndex;
+        if (textureIndex == heldIndex) {
+            *texAddress = mgr->mTextureSlots[i].mTexAddress;
+            *plttAddress = mgr->mTextureSlots[i].mPlttAddress;
             return;
         }
-        if (t == -1) {
-            r = i;
+        if (heldIndex == -1) {
+            slot = i;
         }
     }
-    CompressibleFile f;
-    CompressibleFile g;
-    char s[0x28];
-    a->mUnk_0f00[r].mUnk_1c = b;
-    InitAndOpenFile(&f, func_02069788(s, data_020e83ec[b]));
-    ReadFileData(&f, a->mUnk_0f00[r].mUnk_00, 0);
-    DC_FlushRange(a->mUnk_0f00[r].mUnk_00, GetFileDataSize(&f));
-    Unk020b60f8 *q = (Unk020b60f8 *) a->mUnk_0f00[r].mUnk_10;
-    a->mUnk_0f00[r].mUnk_08 = func_020b5fcc(q, 3, a->mUnk_0f00[r].mUnk_00, 0x400, 0, 0);
-    *c = a->mUnk_0f00[r].mUnk_08;
-    if (func_02066f78_inline(&f)) {
-        FS_CloseFile(&f);
+    CompressibleFile textureFile;
+    CompressibleFile paletteFile;
+    char path[0x28];
+    mgr->mTextureSlots[slot].mTextureIndex = textureIndex;
+    InitAndOpenFile(&textureFile, BuildPolygonEffectPath(path, gEffectTextureNames[textureIndex]));
+    ReadFileData(&textureFile, mgr->mTextureSlots[slot].mTexelData, 0);
+    DC_FlushRange(mgr->mTextureSlots[slot].mTexelData, GetFileDataSize(&textureFile));
+    Unk020b60f8 *vram = (Unk020b60f8 *) mgr->mTextureSlots[slot].mVram;
+    mgr->mTextureSlots[slot].mTexAddress = func_020b5fcc(vram, 3, mgr->mTextureSlots[slot].mTexelData, 0x400, 0, 0);
+    *texAddress = mgr->mTextureSlots[slot].mTexAddress;
+    if (IsEffectFileOpen(&textureFile)) {
+        FS_CloseFile(&textureFile);
     }
-    InitAndOpenFile(&g, func_02069788(s, data_020e8410[b]));
-    ReadFileData(&g, a->mUnk_0f00[r].mUnk_04, 0);
-    DC_FlushRange(a->mUnk_0f00[r].mUnk_04, 32);
-    a->mUnk_0f00[r].mUnk_0c = func_020b5f7c(q, a->mUnk_0f00[r].mUnk_04, 32);
-    *d = a->mUnk_0f00[r].mUnk_0c;
-    if (func_02066f78_inline(&g)) {
-        FS_CloseFile(&g);
+    InitAndOpenFile(&paletteFile, BuildPolygonEffectPath(path, gEffectPaletteNames[textureIndex]));
+    ReadFileData(&paletteFile, mgr->mTextureSlots[slot].mPaletteData, 0);
+    DC_FlushRange(mgr->mTextureSlots[slot].mPaletteData, 32);
+    mgr->mTextureSlots[slot].mPlttAddress = func_020b5f7c(vram, mgr->mTextureSlots[slot].mPaletteData, 32);
+    *plttAddress = mgr->mTextureSlots[slot].mPlttAddress;
+    if (IsEffectFileOpen(&paletteFile)) {
+        FS_CloseFile(&paletteFile);
     }
 }
 
-void func_02066efc(Unk020f46b0 *a) {
-    vu32 m = 0x7fff7fff;
-    MIi_CpuClearFast(m, a->mUnk_0f60, 32);
-    a->mUnk_0f68 = func_020b5f7c((TextureVram *) a->mUnk_0f70, a->mUnk_0f60, 32);
-    vu32 n = 0x00570057;
-    MIi_CpuClearFast(n, a->mUnk_0f64, 32);
-    a->mUnk_0f6c = func_020b5f7c((TextureVram *) (a->mUnk_0f70 + 0xc), a->mUnk_0f64, 32);
+void InitFlashPalettes(PolygonEffectMgr *mgr) {
+    vu32 white = 0x7fff7fff;
+    MIi_CpuClearFast(white, mgr->mWhitePaletteData, 32);
+    mgr->mWhitePlttAddress = func_020b5f7c((TextureVram *) mgr->mFlashVram, mgr->mWhitePaletteData, 32);
+    vu32 red = 0x00570057;
+    MIi_CpuClearFast(red, mgr->mRedPaletteData, 32);
+    mgr->mRedPlttAddress = func_020b5f7c((TextureVram *) (mgr->mFlashVram + 0xc), mgr->mRedPaletteData, 32);
 }
 
-u32 func_02066ef0(Unk020f46b0 *a, s32 b) {
-    return (&a->mUnk_0f68)[b];
+u32 GetFlashPlttAddress(PolygonEffectMgr *mgr, s32 index) {
+    return (&mgr->mWhitePlttAddress)[index];
 }
 
-PolygonEffect *func_02066ea4(PolygonEffect *p, s32 q) {
+PolygonEffect *FindPolygonEffectById(PolygonEffect *effects, s32 effectId) {
     u32 i;
-    for (i = 0; i < 12; i++) {
-        if (q == p[i].mId && p[i].mPresent != 0) {
-            return &p[i];
+    for (i = 0; i < POLYGON_EFFECT_COUNT; i++) {
+        if (effectId == effects[i].mId && effects[i].mPresent != 0) {
+            return &effects[i];
         }
     }
-    return 0;
+    return NULL;
 }
 
-void func_02066e70(Unk020f46b0 *a) {
-    for (u32 i = 0; i < 12; i++) {
-        if (a->mUnk_0000[i].mPresent != 0) {
-            RemovePolygonEffect((Unk02068fa4 *) &a->mUnk_0000[i]);
+void RemoveAllPolygonEffects(PolygonEffectMgr *mgr) {
+    for (u32 i = 0; i < POLYGON_EFFECT_COUNT; i++) {
+        if (mgr->mEffects[i].mPresent != 0) {
+            RemovePolygonEffect((Unk02068fa4 *) &mgr->mEffects[i]);
         }
     }
 }

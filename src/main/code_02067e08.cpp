@@ -8,18 +8,18 @@
 
 void PolygonEffect::Draw() {
     switch (mKind) {
-        case 0:
+        case POLYGON_EFFECT_NONE:
             break;
-        case 1:
+        case POLYGON_EFFECT_WHITE_QUAD:
             DrawWhiteQuadEffect();
             break;
-        case 2:
+        case POLYGON_EFFECT_CURVE_BEAM:
             DrawCurveBeamEffect(this);
             break;
-        case 3:
-        case 4:
+        case POLYGON_EFFECT_PARTICLES:
+        case POLYGON_EFFECT_PARTICLE_REPEATER:
             break;
-        case 5:
+        case POLYGON_EFFECT_JAGGED_BEAM:
             DrawJaggedBeamEffect((Unk02068fa4 *) this);
             break;
     }
@@ -27,7 +27,7 @@ void PolygonEffect::Draw() {
 
 void AddPolygonEffectToZSort(PolygonEffect *effect) {
     s32 depth;
-    if (effect->mKind == 2 || effect->mKind == 5) {
+    if (effect->mKind == POLYGON_EFFECT_CURVE_BEAM || effect->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
         if (effect->mDepthLayer != 1) {
             depth = GetLayerSortDepth(effect->mDepthLayer);
         } else {
@@ -41,7 +41,7 @@ void AddPolygonEffectToZSort(PolygonEffect *effect) {
 }
 
 void DrawPolygonEffectIfParticles(PolygonEffect *effect) {
-    if (effect->mKind == 3) {
+    if (effect->mKind == POLYGON_EFFECT_PARTICLES) {
         DrawParticleEffect(effect);
     }
 }

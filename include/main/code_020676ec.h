@@ -6,4 +6,5 @@
 #include "main/code_02067a20.h"
 #include "main/code_020346f0.h"
 
-void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, Pokemon *e, s32 f, u16 g, s32 h, s32 i);
+void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *start, Vec3 *end, Pokemon *owner,
+                          s32 typeBits, u16 hitMask, s32 lifetime, s32 strength);

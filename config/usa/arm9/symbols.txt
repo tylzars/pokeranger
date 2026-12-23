@@ -2967,16 +2967,16 @@ _ZN19InfoHpGaugePointObjC1ERS_ kind:function(thumb,size=0x48) addr:0x02063b84
 _ZN19InfoHpGaugePointObjC1Et kind:function(thumb,size=0x38) addr:0x02063bcc
 _ZN3HSN10HeapExpBufD0Ev kind:function(thumb,size=0x4c) addr:0x02063c04 weak
 _ZN14InfoHpGaugeObjD1Ev kind:function(thumb,size=0x14) addr:0x02063c50 weak
-_ZN18UnkStruct_02063c0413func_02063c64Ei kind:function(thumb,size=0xc) addr:0x02063c64
-_ZN18UnkStruct_02063c0413func_02063c70Eii kind:function(thumb,size=0x2cc) addr:0x02063c70
-_ZN18UnkStruct_02063c0413func_02063f3cEv kind:function(thumb,size=0x80) addr:0x02063f3c
-_ZN18UnkStruct_02063c0413func_02063fbcEv kind:function(thumb,size=0x1a8) addr:0x02063fbc
-_ZN18UnkStruct_02063c0413func_02064164Ev kind:function(thumb,size=0x20) addr:0x02064164
-_ZN18UnkStruct_02063c0413func_02064184Ev kind:function(thumb,size=0x20) addr:0x02064184
-_ZN18UnkStruct_02063c0413func_020641a4Ev kind:function(thumb,size=0x26) addr:0x020641a4
-_ZN18UnkStruct_02063c04D1Ev kind:function(thumb,size=0x64) addr:0x020641cc
-_ZN18UnkStruct_02063c04C1Ei kind:function(thumb,size=0x1d0) addr:0x02064230
-_Z13func_02064400P17CachedDataFileRefj kind:function(thumb,size=0x20) addr:0x02064400
+_ZN5Telop5StartEi kind:function(thumb,size=0xc) addr:0x02063c64
+_ZN5Telop7StartExEii kind:function(thumb,size=0x2cc) addr:0x02063c70
+_ZN5Telop4DrawEv kind:function(thumb,size=0x80) addr:0x02063f3c
+_ZN5Telop6UpdateEv kind:function(thumb,size=0x1a8) addr:0x02063fbc
+_ZN5Telop6IsDoneEv kind:function(thumb,size=0x20) addr:0x02064164
+_ZN5Telop11ReleaseVramEv kind:function(thumb,size=0x20) addr:0x02064184
+_ZN5Telop11ReleaseDataEv kind:function(thumb,size=0x26) addr:0x020641a4
+_ZN5TelopD1Ev kind:function(thumb,size=0x64) addr:0x020641cc
+_ZN5TelopC1Ei kind:function(thumb,size=0x1d0) addr:0x02064230
+_Z26GetDataFileRefEntryByIndexP17CachedDataFileRefj kind:function(thumb,size=0x20) addr:0x02064400
 _Z20FindDataFileRefEntryP17CachedDataFileRefPKc kind:function(thumb,size=0x20) addr:0x02064420
 _Z18ReleaseDataFileRefP17CachedDataFileRef kind:function(thumb,size=0x1c) addr:0x02064440
 _Z22CreateEmptyDataFileRefP17CachedDataFileRefPKvi kind:function(thumb,size=0x1a) addr:0x0206445c
@@ -3101,27 +3101,27 @@ _ZN10EffectBaseC2EPKvi kind:function(arm,size=0x7c) addr:0x02066d40
 _ZN10EffectBaseC2EPc kind:function(arm,size=0x6c) addr:0x02066dbc
 _ZN13PolygonEffectD1Ev kind:function(arm,size=0x20) addr:0x02066e28 weak
 _ZN13PolygonEffectD0Ev kind:function(arm,size=0x28) addr:0x02066e48 weak
-_Z13func_02066e70P11Unk020f46b0 kind:function(arm,size=0x34) addr:0x02066e70
-_Z13func_02066ea4P13PolygonEffecti kind:function(arm,size=0x4c) addr:0x02066ea4
-_Z13func_02066ef0P11Unk020f46b0i kind:function(arm,size=0xc) addr:0x02066ef0
-_Z13func_02066efcP11Unk020f46b0 kind:function(arm,size=0x7c) addr:0x02066efc
-_Z13func_02066f78P11Unk020f46b0iPjS1_ kind:function(arm,size=0x1a0) addr:0x02066f78
-_Z13func_02067118P11Unk020f46b0 kind:function(arm,size=0x4c) addr:0x02067118
-_Z13func_02067164P11Unk020f46b0 kind:function(arm,size=0x4c) addr:0x02067164
-_Z13func_020671b0P11Unk020f46b0 kind:function(arm,size=0x34) addr:0x020671b0
+_Z23RemoveAllPolygonEffectsP16PolygonEffectMgr kind:function(arm,size=0x34) addr:0x02066e70
+_Z21FindPolygonEffectByIdP13PolygonEffecti kind:function(arm,size=0x4c) addr:0x02066ea4
+_Z19GetFlashPlttAddressP16PolygonEffectMgri kind:function(arm,size=0xc) addr:0x02066ef0
+_Z17InitFlashPalettesP16PolygonEffectMgr kind:function(arm,size=0x7c) addr:0x02066efc
+_Z23FindOrLoadEffectTextureP16PolygonEffectMgriPjS1_ kind:function(arm,size=0x1a0) addr:0x02066f78
+_Z26DrawParticlePolygonEffectsP16PolygonEffectMgr kind:function(arm,size=0x4c) addr:0x02067118
+_Z24AddPolygonEffectsToZSortP16PolygonEffectMgr kind:function(arm,size=0x4c) addr:0x02067164
+_Z20UpdatePolygonEffectsP16PolygonEffectMgr kind:function(arm,size=0x34) addr:0x020671b0
 _ZN13PolygonEffect8vfunc_08Ev kind:function(arm,size=0x30) addr:0x020671e4
-_Z13func_02067214P16PolygonEffectRefP11Unk020f46b0P4Vec3S4_hsP12Unk02003260Aitiiii kind:function(arm,size=0x204) addr:0x02067214
-_Z13func_02067418P16PolygonEffectRefP11Unk020f46b0P12Unk02003260Ai kind:function(arm,size=0x224) addr:0x02067418
-_Z13func_0206763cP16PolygonEffectRefP11Unk020f46b0P12Unk02003260Ai kind:function(arm,size=0xb0) addr:0x0206763c
-_Z13func_020676ecP16PolygonEffectRefP11Unk020f46b0P4Vec3S4_P7Pokemonitii kind:function(arm,size=0x300) addr:0x020676ec
+_Z21SpawnJaggedBeamEffectP16PolygonEffectRefP16PolygonEffectMgrP4Vec3S4_hsP12Unk02003260Aitiiii kind:function(arm,size=0x204) addr:0x02067214
+_Z19SpawnParticleEffectP16PolygonEffectRefP16PolygonEffectMgrP12Unk02003260Ai kind:function(arm,size=0x224) addr:0x02067418
+_Z28SpawnRepeatingParticleEffectP16PolygonEffectRefP16PolygonEffectMgrP12Unk02003260Ai kind:function(arm,size=0xb0) addr:0x0206763c
+_Z20SpawnCurveBeamEffectP16PolygonEffectRefP16PolygonEffectMgrP4Vec3S4_P7Pokemonitii kind:function(arm,size=0x300) addr:0x020676ec
 _Z21FindFreePolygonEffectP13PolygonEffect kind:function(arm,size=0x34) addr:0x020679ec
-_ZN11Unk02067a20D1Ev kind:function(arm,size=0x18) addr:0x02067a20
-_ZN11Unk020f46b0D1Ev kind:function(arm,size=0xa8) addr:0x02067a38
-_ZN11Unk020f46b0C1Ev kind:function(arm,size=0xec) addr:0x02067ae0
-_ZN11Unk02067a20C1Ev kind:function(arm,size=0x18) addr:0x02067bcc
+_ZN17EffectTextureSlotD1Ev kind:function(arm,size=0x18) addr:0x02067a20
+_ZN16PolygonEffectMgrD1Ev kind:function(arm,size=0xa8) addr:0x02067a38
+_ZN16PolygonEffectMgrC1Ev kind:function(arm,size=0xec) addr:0x02067ae0
+_ZN17EffectTextureSlotC1Ev kind:function(arm,size=0x18) addr:0x02067bcc
 _ZN13PolygonEffectC1Ev kind:function(arm,size=0x3c) addr:0x02067be4
-_Z13func_02067c20P16PolygonEffectRefP4Vec3 kind:function(arm,size=0x50) addr:0x02067c20
-_Z13func_02067c70P16PolygonEffectRef kind:function(arm,size=0x50) addr:0x02067c70
+_Z17SetCurveBeamStartP16PolygonEffectRefP4Vec3 kind:function(arm,size=0x50) addr:0x02067c20
+_Z19IsCurveBeamCompleteP16PolygonEffectRef kind:function(arm,size=0x50) addr:0x02067c70
 _Z24RemovePolygonEffectByRefP16PolygonEffectRef kind:function(arm,size=0x34) addr:0x02067cc0
 _Z19SetPolygonEffectRefP16PolygonEffectRefP13PolygonEffect kind:function(arm,size=0x1c) addr:0x02067cf4
 _Z19RemovePolygonEffectP11Unk02068fa4 kind:function(arm,size=0xf8) addr:0x02067d10
@@ -3133,14 +3133,14 @@ _Z18DrawParticleEffectP13PolygonEffect kind:function(arm,size=0x3c4) addr:0x0206
 _Z19DrawCurveBeamEffectP13PolygonEffect kind:function(arm,size=0x2e4) addr:0x02068b94
 _Z19DrawWhiteQuadEffectv kind:function(arm,size=0xb0) addr:0x02068e78
 _Z19UpdatePolygonEffectP13PolygonEffect kind:function(arm,size=0x7c) addr:0x02068f28
-_Z13func_02068fa4P11Unk02068fa4 kind:function(arm,size=0x230) addr:0x02068fa4
-_Z13func_020691d4P11Unk02068fa4 kind:function(arm,size=0x28) addr:0x020691d4
-_Z13func_020691fcP11Unk020691fc kind:function(arm,size=0x64) addr:0x020691fc
-_Z13func_02069260P13Unk02068fa4_F kind:function(arm,size=0x158) addr:0x02069260
-_Z13func_020693b8P13Unk02068fa4_H kind:function(arm,size=0x1c4) addr:0x020693b8
-_Z13func_0206957cP11Unk02068fa4 kind:function(arm,size=0x34) addr:0x0206957c
-_Z13func_020695b0iiP4Vec3 kind:function(arm,size=0x1d8) addr:0x020695b0
-_Z13func_02069788PcPKc kind:function(arm,size=0x34) addr:0x02069788
+_Z22UpdateJaggedBeamEffectP11Unk02068fa4 kind:function(arm,size=0x230) addr:0x02068fa4
+_Z14TurnJaggedBeamP11Unk02068fa4 kind:function(arm,size=0x28) addr:0x020691d4
+_Z29UpdateRepeatingParticleEffectP11Unk020691fc kind:function(arm,size=0x64) addr:0x020691fc
+_Z20UpdateParticleEffectP13Unk02068fa4_F kind:function(arm,size=0x158) addr:0x02069260
+_Z21UpdateCurveBeamEffectP13Unk02068fa4_H kind:function(arm,size=0x1c4) addr:0x020693b8
+_Z28UpdatePolygonEffectLifeTimerP11Unk02068fa4 kind:function(arm,size=0x34) addr:0x0206957c
+_Z21ComputeCurveBeamPointiiP4Vec3 kind:function(arm,size=0x1d8) addr:0x020695b0
+_Z22BuildPolygonEffectPathPcPKc kind:function(arm,size=0x34) addr:0x02069788
 _Z19BuildEffectFilePathP15EffectCsvTablesPKc kind:function(thumb,size=0x28) addr:0x020697bc
 _Z18GetEffectReqCsvRowP15EffectCsvTablesi kind:function(thumb,size=0x8) addr:0x020697e4
 _Z15GetEffectCsvRowP15EffectCsvTablesi kind:function(thumb,size=0xa) addr:0x020697ec
@@ -6316,7 +6316,7 @@ data_020ddca8 kind:data(any) addr:0x020ddca8
 gMapArrowPalette kind:data(any) addr:0x020ddcf4 local
 gMapArrowTexels kind:data(any) addr:0x020ddcfc local
 @3308 kind:data(any) addr:0x020dddfc local
-data_020dde0c kind:data(any) addr:0x020dde0c local
+gTelopTable kind:data(any) addr:0x020dde0c local
 gShakePattern1Steps kind:data(any) addr:0x020de250 local
 gShakePattern2Steps kind:data(any) addr:0x020de29c local
 gShakePattern3Steps kind:data(any) addr:0x020de324 local
@@ -7117,7 +7117,7 @@ _ZTISt8auto_ptrIhE kind:data(any) addr:0x020e7ec0 weak
 @3235 kind:data(any) addr:0x020e7f2c local
 @3229 kind:data(any) addr:0x020e7f34 local
 @3233 kind:data(any) addr:0x020e7f3c local
-data_020e7f44 kind:data(any) addr:0x020e7f44 local
+gStandDescPrefix kind:data(any) addr:0x020e7f44 local
 @3191 kind:data(any) addr:0x020e7f4c local
 @3197 kind:data(any) addr:0x020e7f60 local
 @3194 kind:data(any) addr:0x020e7f74 local
@@ -7147,7 +7147,7 @@ data_020e7f44 kind:data(any) addr:0x020e7f44 local
 @3238 kind:data(any) addr:0x020e816c local
 @3242 kind:data(any) addr:0x020e8184 local
 @3195 kind:data(any) addr:0x020e819c local
-data_020e81b4 kind:data(any) addr:0x020e81b4 local
+gIconCapcountDatName kind:data(any) addr:0x020e81b4 local
 @3196 kind:data(any) addr:0x020e81cc local
 @3190 kind:data(any) addr:0x020e81e4 local
 @3499 kind:data(any) addr:0x020e81fc local
@@ -7156,31 +7156,31 @@ data_020e820c kind:data(any) addr:0x020e820c
 gShakePatternTable kind:data(any) addr:0x020e822c local
 _ZTV10EffectBase kind:data(any) addr:0x020e8254
 data_020e825c kind:data(any) addr:0x020e825c
-data_020e826c kind:data(any) addr:0x020e826c
+gLastPolygonEffectId kind:data(any) addr:0x020e826c
 _ZTI13PolygonEffect kind:data(any) addr:0x020e8270 weak
-data_020e827c kind:data(any) addr:0x020e827c local
-data_020e8288 kind:data(any) addr:0x020e8288 local
-data_020e8294 kind:data(any) addr:0x020e8294 local
-data_020e82a4 kind:data(any) addr:0x020e82a4 local
-data_020e82b4 kind:data(any) addr:0x020e82b4 local
-data_020e82c4 kind:data(any) addr:0x020e82c4 local
-data_020e82d4 kind:data(any) addr:0x020e82d4 local
-data_020e82e4 kind:data(any) addr:0x020e82e4 local
-data_020e82f4 kind:data(any) addr:0x020e82f4 local
-data_020e8304 kind:data(any) addr:0x020e8304 local
+gAnivyTDatName kind:data(any) addr:0x020e827c local
+gAnivyPDatName kind:data(any) addr:0x020e8288 local
+gLsFireTDatName kind:data(any) addr:0x020e8294 local
+gLsFirePDatName kind:data(any) addr:0x020e82a4 local
+gLsGreenPDatName kind:data(any) addr:0x020e82b4 local
+gLsWaterTDatName kind:data(any) addr:0x020e82c4 local
+gLsGreenTDatName kind:data(any) addr:0x020e82d4 local
+gLsWaterPDatName kind:data(any) addr:0x020e82e4 local
+gLsPurplePDatName kind:data(any) addr:0x020e82f4 local
+gLsPurpleTDatName kind:data(any) addr:0x020e8304 local
 _ZTS13PolygonEffect kind:data(any) addr:0x020e8314 weak
-data_020e8324 kind:data(any) addr:0x020e8324 local
-data_020e8338 kind:data(any) addr:0x020e8338 local
-data_020e834c kind:data(any) addr:0x020e834c local
-data_020e8360 kind:data(any) addr:0x020e8360 local
-data_020e8374 kind:data(any) addr:0x020e8374 local
-data_020e838c kind:data(any) addr:0x020e838c local
-data_020e83a4 kind:data(any) addr:0x020e83a4 local
-data_020e83bc kind:data(any) addr:0x020e83bc local
+gLsRainbowPDatName kind:data(any) addr:0x020e8324 local
+gLsThunderPDatName kind:data(any) addr:0x020e8338 local
+gLsRainbowTDatName kind:data(any) addr:0x020e834c local
+gLsThunderTDatName kind:data(any) addr:0x020e8360 local
+gLsThunderPinkPDatName kind:data(any) addr:0x020e8374 local
+gLsThunderPinkTDatName kind:data(any) addr:0x020e838c local
+gLsThunderYellowPDatName kind:data(any) addr:0x020e83a4 local
+gLsThunderYellowTDatName kind:data(any) addr:0x020e83bc local
 _ZTV13PolygonEffect kind:data(any) addr:0x020e83d4
 data_020e83dc kind:data(any) addr:0x020e83dc
-data_020e83ec kind:data(any) addr:0x020e83ec local
-data_020e8410 kind:data(any) addr:0x020e8410 local
+gEffectTextureNames kind:data(any) addr:0x020e83ec local
+gEffectPaletteNames kind:data(any) addr:0x020e8410 local
 @2561 kind:data(any) addr:0x020e8434 local
 @3180 kind:data(any) addr:0x020e843c local
 @3213 kind:data(any) addr:0x020e8440 local
@@ -8671,7 +8671,7 @@ gLastHitAreaId kind:bss addr:0x020f4588
 gLineScrollMgr kind:bss addr:0x020f458c
 gLineScrollLayers kind:bss addr:0x020f4590
 data_020f4598 kind:bss addr:0x020f4598
-data_020f46b0 kind:bss addr:0x020f46b0
+gPolygonEffectMgr kind:bss addr:0x020f46b0
 gEffectCsvTables kind:bss addr:0x020f46b4
 data_020f46b8 kind:bss addr:0x020f46b8
 data_020f470c kind:bss addr:0x020f470c

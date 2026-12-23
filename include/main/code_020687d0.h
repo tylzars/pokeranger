@@ -18,7 +18,7 @@ struct ParticleEffectParams {
     /* 0e */ u16 mFirstTiltAngle;
     /* 10 */ u8 pad_10[2];
     /* 12 */ u16 mSecondTiltAngle;
-    /* 14 */ EffectParticle mParticles[16];
+    /* 14 */ EffectParticle mParticles[EFFECT_PARTICLE_COUNT];
 };
 
 struct CurveBeamParams {

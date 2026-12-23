@@ -492,7 +492,7 @@ public:
     /* 0198 */ EffectColorAnimMgr mUnk_0198;
     /* 01ac */ EffectSequenceMgr mUnk_01ac;
     /* 0294 */ EffectSoundQueue mUnk_0294;
-    /* 02a0 */ Unk020f46b0 mUnk_02a0;
+    /* 02a0 */ PolygonEffectMgr mUnk_02a0;
     /* 1228 */ Unk020f1898B mUnk_1228;
     /* 1238 */ u32 mUnk_1238[0x13e0];
     /* 61b8 */ TextPrinter mUnk_61b8;

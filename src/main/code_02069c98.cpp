@@ -49,14 +49,14 @@ void AdvanceEffectEmitters(void *mgrPtr) {
                 emitter->mEffectId = z2;
             }
         } else if (IsPolygonEffectId(emitter->mEffectId)) {
-            polygon = func_02066ea4(data_020f46b0->mUnk_0000, emitter->mPolygonEffectId);
+            polygon = FindPolygonEffectById(gPolygonEffectMgr->mEffects, emitter->mPolygonEffectId);
             if (polygon == NULL) {
                 emitter->mEffectId = z1;
                 if (emitter->mPlayingSoundId != 0) {
                     StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, z1);
                 }
-            } else if (polygon->mKind == 5) {
-                polygon->mUnk_3c = emitter->mPos.x;
+            } else if (polygon->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
+                polygon->mParams = emitter->mPos.x;
                 polygon->mUnk_40 = emitter->mPos.y;
                 polygon->mUnk_44 = emitter->mPos.z;
             }

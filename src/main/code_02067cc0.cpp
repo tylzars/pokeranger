@@ -6,7 +6,7 @@
 #pragma thumb off
 
 void RemovePolygonEffectByRef(PolygonEffectRef *ref) {
-    PolygonEffect *effect = func_02066ea4(data_020f46b0->mUnk_0000, ref->mId);
+    PolygonEffect *effect = FindPolygonEffectById(gPolygonEffectMgr->mEffects, ref->mId);
     if (effect != NULL) {
         RemovePolygonEffect((Unk02068fa4 *) effect);
     }

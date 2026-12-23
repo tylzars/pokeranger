@@ -4,7 +4,7 @@
 
 PolygonEffect *FindFreePolygonEffect(PolygonEffect *effects) {
     s32 i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < POLYGON_EFFECT_COUNT; i++) {
         if (effects[i].mPresent == 0) {
             return &effects[i];
         }

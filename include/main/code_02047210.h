@@ -1037,7 +1037,7 @@ public:
     /* 0x5adc */ EffectColorAnimMgr mUnk_5adc;
     /* 0x5af0 */ EffectSoundQueue mUnk_5af0;
     /* 0x5afc */ EffectSequenceMgr mUnk_5afc;
-    /* 0x5be4 */ Unk020f46b0 mUnk_5be4;
+    /* 0x5be4 */ PolygonEffectMgr mUnk_5be4;
     /* 0x6b6c */ UnkStruct_02053f40 mUnk_6b6c[5];
     /* 0x6f18 */ UnkStruct_02053f40 *mUnk_6f18;
     /* 0x6f1c */ Map *mUnk_6f1c[4];

@@ -7,22 +7,22 @@
 
 #pragma thumb off
 
-static inline void func_020687d0_inline(s16 x, s16 y, s16 z) {
+static inline void WriteParticleVertex(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = (u16) z;
 }
 
-static inline void func_020687d0_inline2(s16 x, s16 y) {
+static inline void WriteParticleVertexXY(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-static inline void func_020687d0_inline3(s32 x, s32 y, s32 z) {
+static inline void WriteParticleTranslate(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
 }
 
-static inline void func_020687d0_inline4(s32 x, s32 y, s32 z) {
+static inline void WriteParticleScale(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = x;
     reg_G3_MTX_SCALE = y;
     reg_G3_MTX_SCALE = z;
@@ -33,24 +33,24 @@ void UpdatePolygonEffect(PolygonEffect *effect) {
         return;
     }
     switch (effect->mKind) {
-        case 0:
-        case 1:
+        case POLYGON_EFFECT_NONE:
+        case POLYGON_EFFECT_WHITE_QUAD:
             break;
-        case 2:
-            func_020693b8((Unk02068fa4_H *) effect);
-            func_0206957c((Unk02068fa4 *) effect);
+        case POLYGON_EFFECT_CURVE_BEAM:
+            UpdateCurveBeamEffect((Unk02068fa4_H *) effect);
+            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
             break;
-        case 3:
-            func_02069260((Unk02068fa4_F *) effect);
-            func_0206957c((Unk02068fa4 *) effect);
+        case POLYGON_EFFECT_PARTICLES:
+            UpdateParticleEffect((Unk02068fa4_F *) effect);
+            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
             break;
-        case 4:
-            func_020691fc((Unk020691fc *) effect);
-            func_0206957c((Unk02068fa4 *) effect);
+        case POLYGON_EFFECT_PARTICLE_REPEATER:
+            UpdateRepeatingParticleEffect((Unk020691fc *) effect);
+            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
             break;
-        case 5:
-            func_02068fa4((Unk02068fa4 *) effect);
-            func_0206957c((Unk02068fa4 *) effect);
+        case POLYGON_EFFECT_JAGGED_BEAM:
+            UpdateJaggedBeamEffect((Unk02068fa4 *) effect);
+            UpdatePolygonEffectLifeTimer((Unk02068fa4 *) effect);
             break;
     }
 }
@@ -87,7 +87,7 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     s32 vtxX;
     s32 vtxZ;
 
-    func_02066f78(data_020f46b0, 0, &texAddress, &plttAddress);
+    FindOrLoadEffectTexture(gPolygonEffectMgr, 0, &texAddress, &plttAddress);
     reg_G3_TEXIMAGE_PARAM = 0x0c0f0000 | (texAddress >> 3);
     reg_G3_TEXPLTT_BASE = plttAddress >> 4;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
@@ -119,11 +119,11 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     reg_G3_MTX_SCALE = 0x4000;
     reg_G3_MTX_SCALE = 0x4000;
     reg_G3_MTX_SCALE = 0x4000;
-    func_020695b0(_u32_div_f(params->mElapsedFrames << 12, 69), zero, &point);
+    ComputeCurveBeamPoint(_u32_div_f(params->mElapsedFrames << 12, 69), zero, &point);
     MTX_MultVec33(&point, &matrix, &point);
     reg_G3_BEGIN_VTXS = 3;
     for (segment = 1; segment <= 16; segment++) {
-        func_020695b0(_u32_div_f(params->mElapsedFrames << 12, 69), segment << 12 >> 4, &nextPoint);
+        ComputeCurveBeamPoint(_u32_div_f(params->mElapsedFrames << 12, 69), segment << 12 >> 4, &nextPoint);
         MTX_MultVec33(&nextPoint, &matrix, &nextPoint);
         side.x = point.z - nextPoint.z;
         side.z = nextPoint.x - point.x;
@@ -181,14 +181,14 @@ void DrawParticleEffect(PolygonEffect *effect) {
     quarterSin = sinSpin >> 2;
     outline1 = (cosSpin >> 7) * (sinTilt1 >> 7) + 0x400;
     outline2 = (cosSpin >> 7) * (cosTilt2 >> 6);
-    for (index = 0; index < 16; index++) {
+    for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
         reg_G3_MTX_PUSH = 0;
-        target = IsCharacterHandleValid(&effect->mUnk_138) ? effect->mUnk_138.mCharacter : NULL;
+        target = IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter.mCharacter : NULL;
         Vec3 v = *target->vfunc_130();
-        func_020687d0_inline3(v.x + (params->mParticles[index].mOffsetX << 4),
-                              v.y + (params->mParticles[index].mOffsetY << 4), v.z + 1);
-        func_020687d0_inline4(params->mParticles[index].mScale, params->mParticles[index].mScale,
-                              params->mParticles[index].mScale);
+        WriteParticleTranslate(v.x + (params->mParticles[index].mOffsetX << 4),
+                               v.y + (params->mParticles[index].mOffsetY << 4), v.z + 1);
+        WriteParticleScale(params->mParticles[index].mScale, params->mParticles[index].mScale,
+                           params->mParticles[index].mScale);
         brightness = (gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;
         if (brightness > 0) {
             green = (params->mParticles[index].mColor & 0x3e0) ? 31 : brightness;
@@ -206,16 +206,16 @@ void DrawParticleEffect(PolygonEffect *effect) {
         reg_G3_BEGIN_VTXS = 1;
         switch (params->mParticles[index].mShape) {
             case 0:
-                func_020687d0_inline(halfSin, outline1, 0);
-                func_020687d0_inline2(halfCos, -quarterSin);
-                func_020687d0_inline2(-halfSin, -outline1);
-                func_020687d0_inline2(-halfCos, quarterSin);
+                WriteParticleVertex(halfSin, outline1, 0);
+                WriteParticleVertexXY(halfCos, -quarterSin);
+                WriteParticleVertexXY(-halfSin, -outline1);
+                WriteParticleVertexXY(-halfCos, quarterSin);
                 break;
             case 1:
-                func_020687d0_inline(outline2, halfSin, 0);
-                func_020687d0_inline2(quarterSin, -halfCos);
-                func_020687d0_inline2(-outline2, -halfSin);
-                func_020687d0_inline2(-quarterSin, halfCos);
+                WriteParticleVertex(outline2, halfSin, 0);
+                WriteParticleVertexXY(quarterSin, -halfCos);
+                WriteParticleVertexXY(-outline2, -halfSin);
+                WriteParticleVertexXY(-quarterSin, halfCos);
                 break;
         }
         reg_G3_END_VTXS = 0;

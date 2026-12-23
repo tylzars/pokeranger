@@ -1024,7 +1024,7 @@ public:
     /* b2c4 */ ModeMessageArgs mUnk_b2c4;
     /* b2f0 */ MessageTextMgr mUnk_b2f0;
     /* b320 */ Unk020f4754B mUnk_b320;
-    /* b38c */ UnkStruct_02063c04 mUnk_b38c;
+    /* b38c */ Telop mUnk_b38c;
     /* b974 */ s32 mUnk_b974;
     /* b978 */ s32 mUnk_b978;
     /* b97c */ s32 mUnk_b97c;

@@ -17,7 +17,7 @@ public:
 
 } // namespace std
 
-s32 func_020db270(std::type_info *a, std::type_info *b);
+BOOL func_020db270(std::type_info *type, std::type_info *other);
 
 namespace abi {
 

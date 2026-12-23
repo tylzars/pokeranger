@@ -10,68 +10,68 @@
 
 #pragma thumb off
 
-Unk020f46b0 *data_020f46b0;
+PolygonEffectMgr *gPolygonEffectMgr;
 
-BOOL func_02067c70(PolygonEffectRef *a) {
-    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mId);
-    if (p != 0 && p->mKind == 2 && p->mUnk_3c >= 70) {
+BOOL IsCurveBeamComplete(PolygonEffectRef *ref) {
+    PolygonEffect *effect = FindPolygonEffectById(gPolygonEffectMgr->mEffects, ref->mId);
+    if (effect != NULL && effect->mKind == POLYGON_EFFECT_CURVE_BEAM && effect->mParams >= CURVE_BEAM_FRAME_COUNT) {
         return TRUE;
     }
     return FALSE;
 }
 
-void func_02067c20(PolygonEffectRef *a, Vec3 *b) {
-    PolygonEffect *p = func_02066ea4(data_020f46b0->mUnk_0000, a->mId);
-    if (p == 0) {
+void SetCurveBeamStart(PolygonEffectRef *ref, Vec3 *start) {
+    PolygonEffect *effect = FindPolygonEffectById(gPolygonEffectMgr->mEffects, ref->mId);
+    if (effect == NULL) {
         return;
     }
-    if (p->mKind != 2) {
+    if (effect->mKind != POLYGON_EFFECT_CURVE_BEAM) {
         return;
     }
-    p->mUnk_50.x = b->x;
-    p->mUnk_50.y = b->y;
-    p->mUnk_50.z = b->z;
+    effect->mCurveStart.x = start->x;
+    effect->mCurveStart.y = start->y;
+    effect->mCurveStart.z = start->z;
 }
 
 PolygonEffect::PolygonEffect() {
     mId = 0;
-    mPresent = 0;
-    mKind = 0;
-    mUnk_130.mUnk_00 = 0;
-    mUnk_130.mUnk_04 = 0;
-    mUnk_138.mCharacter = 0;
+    mPresent = FALSE;
+    mKind = POLYGON_EFFECT_NONE;
+    mEffectHandle.mUnk_00 = NULL;
+    mEffectHandle.mUnk_04 = 0;
+    mCharacter.mCharacter = NULL;
 }
 
-Unk02067a20::Unk02067a20() {
+EffectTextureSlot::EffectTextureSlot() {
     ConstructTextureVram(OFFSET_PTR(TextureVram, this, 0x10));
 }
 
-Unk020f46b0::Unk020f46b0() {
+PolygonEffectMgr::PolygonEffectMgr() {
     s32 i;
-    __cxa_vec_ctor(mUnk_0f70, 2, 12, (void (*)(void *)) ConstructTextureVram, (void (*)(void *)) DestructTextureVram);
-    data_020f46b0 = this;
-    mUnk_0f60 = AllocBlock(32);
-    mUnk_0f64 = AllocBlock(32);
-    for (i = 0; i < 3; i++) {
-        mUnk_0f00[i].mUnk_00 = AllocBlock(1024);
-        mUnk_0f00[i].mUnk_04 = AllocBlock(32);
-        mUnk_0f00[i].mUnk_1c = -1;
+    __cxa_vec_ctor(mFlashVram, 2, 12, (void (*)(void *)) ConstructTextureVram, (void (*)(void *)) DestructTextureVram);
+    gPolygonEffectMgr = this;
+    mWhitePaletteData = AllocBlock(32);
+    mRedPaletteData = AllocBlock(32);
+    for (i = 0; i < EFFECT_TEXTURE_SLOT_COUNT; i++) {
+        mTextureSlots[i].mTexelData = AllocBlock(1024);
+        mTextureSlots[i].mPaletteData = AllocBlock(32);
+        mTextureSlots[i].mTextureIndex = -1;
     }
-    func_02066efc(this);
+    InitFlashPalettes(this);
 }
 
-Unk020f46b0::~Unk020f46b0() {
+PolygonEffectMgr::~PolygonEffectMgr() {
     s32 i;
-    for (i = 0; i < 3; i++) {
-        FreeBlock(mUnk_0f00[i].mUnk_00);
-        FreeBlock(mUnk_0f00[i].mUnk_04);
+    for (i = 0; i < EFFECT_TEXTURE_SLOT_COUNT; i++) {
+        FreeBlock(mTextureSlots[i].mTexelData);
+        FreeBlock(mTextureSlots[i].mPaletteData);
     }
-    FreeBlock(mUnk_0f64);
-    FreeBlock(mUnk_0f60);
-    data_020f46b0 = 0;
-    __cxa_vec_cleanup(mUnk_0f70, 2, 12, (void (*)(void *)) DestructTextureVram);
+    FreeBlock(mRedPaletteData);
+    FreeBlock(mWhitePaletteData);
+    gPolygonEffectMgr = NULL;
+    __cxa_vec_cleanup(mFlashVram, 2, 12, (void (*)(void *)) DestructTextureVram);
 }
 
-Unk02067a20::~Unk02067a20() {
+EffectTextureSlot::~EffectTextureSlot() {
     DestructTextureVram(OFFSET_PTR(Unk02007558, this, 0x10));
 }

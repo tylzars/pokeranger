@@ -4,35 +4,37 @@
 #include "main/code_0206e858.h"
 #include "main/code_020346f0.h"
 #include "main/code_02047210.h"
+#include "main/code_02066e28.h"
 
 #pragma thumb off
 
 void RemovePolygonEffect(Unk02068fa4 *effect) {
     s32 i;
 
-    if (effect->mUnk_35 != 2) {
-        if (effect->mUnk_35 == 5) {
-            if (effect->mUnk_3c.mUnk_1b != 0) {
+    if (effect->mKind != POLYGON_EFFECT_CURVE_BEAM) {
+        if (effect->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
+            if (effect->mParams.mUseHitAreas != 0) {
                 if (gMapMgr->mUnk_6f2c != NULL) {
-                    for (i = 0; i < 4; i++) {
+                    for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
                         RequestHitAreaRemovalBySerial(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList,
-                                                      effect->mUnk_3c.mUnk_20[i]);
+                                                      effect->mParams.mHitAreaIds[i]);
                     }
                 }
             }
         }
     } else {
-        if (effect->mUnk_b0 != 0) {
+        if (effect->mUseHitAreas != 0) {
             if (gMapMgr->mUnk_6f2c != NULL) {
-                for (i = 0; i < 4; i++) {
-                    if (effect->mUnk_b4[i] != 0) {
-                        RequestHitAreaRemovalBySerial(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, effect->mUnk_b4[i]);
+                for (i = 0; i < POLYGON_EFFECT_HIT_AREA_COUNT; i++) {
+                    if (effect->mHitAreaIds[i] != 0) {
+                        RequestHitAreaRemovalBySerial(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList,
+                                                      effect->mHitAreaIds[i]);
                     }
                 }
             }
         }
     }
-    StopEffect(&effect->mUnk_130);
-    effect->mUnk_34 = 0;
-    effect->mUnk_35 = 0;
+    StopEffect(&effect->mEffectHandle);
+    effect->mPresent = 0;
+    effect->mKind = POLYGON_EFFECT_NONE;
 }

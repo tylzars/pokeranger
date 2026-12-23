@@ -196,7 +196,7 @@ void UpdateAfterState(Pokemon *pokemon) {
     }
     if (effect != NULL) {
         Vec3 point = pokemon->GetFacingPointPosition(pokemon->GetFacing());
-        func_02067c20(&pokemon->mUnk_610, &point);
+        SetCurveBeamStart(&pokemon->mUnk_610, &point);
     }
     pokemon->UpdateShrinkBack();
     u8 *flag = &pokemon->mUnk_65f;

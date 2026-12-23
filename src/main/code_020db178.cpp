@@ -6,11 +6,11 @@
 
 std::type_info::~type_info() {}
 
-s32 func_020db270(std::type_info *a, std::type_info *b) {
-    if (a == b || func_020d580c(a->mUnk_04, b->mUnk_04) == 0) {
-        return 1;
+BOOL func_020db270(std::type_info *type, std::type_info *other) {
+    if (type == other || func_020d580c(type->mUnk_04, other->mUnk_04) == 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 abi::__class_type_info::~__class_type_info() {}

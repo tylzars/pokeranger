@@ -93,7 +93,7 @@ Unk02007048B *func_02066a98(EffectBase *a, char *b) {
 }
 
 Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
-    return (Unk02007048B *) func_02064400(a->mUnk_2b0, b);
+    return (Unk02007048B *) GetDataFileRefEntryByIndex(a->mUnk_2b0, b);
 }
 
 void func_02066a68(EffectBase *a) {

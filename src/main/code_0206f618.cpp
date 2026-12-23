@@ -82,9 +82,9 @@ void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
     if (emitter != NULL) {
         emitter->mCullDisabled = 1;
         if (sequence->mEffectAngle != 0 && IsPolygonEffectId((u32) (u16) sequence->mEffectId) != 0) {
-            PolygonEffect *polygon = func_02066ea4(data_020f46b0->mUnk_0000, emitter->mOffset.x);
+            PolygonEffect *polygon = FindPolygonEffectById(gPolygonEffectMgr->mEffects, emitter->mOffset.x);
             s16 angle = sequence->mEffectAngle;
-            if (polygon->mKind == 5) {
+            if (polygon->mKind == POLYGON_EFFECT_JAGGED_BEAM) {
                 polygon->mUnk_48_h[1] = angle;
             }
         }

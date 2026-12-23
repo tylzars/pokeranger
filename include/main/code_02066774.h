@@ -4,7 +4,7 @@
 #include "main/code_02007048.h"
 
 struct CachedDataFileRef;
-struct Unk020f46b0;
+struct PolygonEffectMgr;
 
 s32 func_02066774();
 void func_02066784(u32 *a, u32 *b);

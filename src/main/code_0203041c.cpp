@@ -369,8 +369,9 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
             func_020426a4();
             Vec3 position = GetFacingPointPosition(GetFacing());
             Vec3 targetPoint = mTarget;
-            Unk020f46b0 *effectMgr = data_020f46b0;
-            func_020676ec(&ref, effectMgr, &position, &targetPoint, this, 16, GetCharacterEffectFlags(this), 0, 10);
+            PolygonEffectMgr *effectMgr = gPolygonEffectMgr;
+            SpawnCurveBeamEffect(&ref, effectMgr, &position, &targetPoint, this, 16, GetCharacterEffectFlags(this), 0,
+                                 10);
             mUnk_610.mEffect = ref.mEffect;
             mUnk_610.mId = ref.mId;
             mStep = 3;
@@ -382,7 +383,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                 polygonEffect = NULL;
             }
             if (polygonEffect != NULL) {
-                if (func_02067c70(&mUnk_610) == 0) {
+                if (IsCurveBeamComplete(&mUnk_610) == 0) {
                     break;
                 }
             }

@@ -360,7 +360,7 @@ Unk020519ccH::~Unk020519ccH() {
     if (gMapMgr == 0) {
         ::operator delete(mRandom);
     }
-    func_02066e70(data_020f46b0);
+    RemoveAllPolygonEffects(gPolygonEffectMgr);
     FreeBlock(mEmitters);
     for (effect = mActiveList; effect != 0; effect = next) {
         next = effect->mUnk_360;
@@ -378,8 +378,8 @@ void UpdateEffectMgr(Unk020519ccH *mgr) {
     if (gEffectSequencePool != 0) {
         AdvanceEffectSequences(gEffectSequencePool, mgr);
     }
-    if (data_020f46b0 != 0) {
-        func_020671b0(data_020f46b0);
+    if (gPolygonEffectMgr != 0) {
+        UpdatePolygonEffects(gPolygonEffectMgr);
     }
     AdvanceEffectEmitters(mgr);
     for (effect = mgr->mActiveList; effect != 0; effect = nextEffect) {
@@ -411,13 +411,13 @@ void DrawAllEffects(Unk020519ccH *mgr, s32 tint) {
     for (effect = mgr->mLastActive; effect != 0; effect = effect->mUnk_35c) {
         DrawEffect(effect, tint);
     }
-    if (data_020f46b0 != 0) {
-        func_02067164(data_020f46b0);
+    if (gPolygonEffectMgr != 0) {
+        AddPolygonEffectsToZSort(gPolygonEffectMgr);
     }
 }
 
 void DrawParticleEffects(Unk020519ccH *mgr, s32 tint) {
-    func_02067118(data_020f46b0);
+    DrawParticlePolygonEffects(gPolygonEffectMgr);
 }
 
 Unk020f46b8 data_020f46b8;

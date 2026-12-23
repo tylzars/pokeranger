@@ -81,8 +81,8 @@ BOOL CreateJaggedBeamEffect(Unk020519ccH *manager, s32 effectId, Unk02003260A *o
     }
     extent = GetDivideQuotient();
     Vec3 beamPosition = *position;
-    func_02067214(&ref, data_020f46b0, &beamPosition, direction, textureKind, widthScale, owner, request->mHitTypeBits,
-                  hitTargets, row->mDepthLayer, extent, lifetime, emitter->mStrength);
+    SpawnJaggedBeamEffect(&ref, gPolygonEffectMgr, &beamPosition, direction, textureKind, widthScale, owner,
+                          request->mHitTypeBits, hitTargets, row->mDepthLayer, extent, lifetime, emitter->mStrength);
     s32 polygonEffectId = ref.mId;
     if (polygonEffectId != 0) {
         emitter->mPos.x = beamPosition.x;

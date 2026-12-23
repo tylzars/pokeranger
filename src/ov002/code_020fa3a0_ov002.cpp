@@ -988,7 +988,7 @@ FactoryBase *ModeField::func_v118() {
         func_ov002_0210c0f4();
         func_02071104(mUnk_bfa8);
         if (data_020f18c8->mUnk_14606 == 0) {
-            mUnk_b38c.func_02063fbc();
+            mUnk_b38c.Update();
         }
     }
     if (mUnk_bf90 == 3 || mUnk_bf90 == 5) {
@@ -1013,7 +1013,7 @@ void ModeField::func_v119() {
         (*p)->func_ov002_021000ac();
     }
     DrawTouchDrag(*this);
-    mUnk_b38c.func_02063f3c();
+    mUnk_b38c.Draw();
 }
 
 s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a) {
@@ -3373,11 +3373,11 @@ s32 ModeField::func_v91(s32 a, s32 b) {
 }
 
 void ModeField::func_v92(s32 a, s32 b) {
-    (&mUnk_b38c)->func_02063c70(a, b);
+    (&mUnk_b38c)->StartEx(a, b);
 }
 
 s32 ModeField::func_v93() {
-    if ((&mUnk_b38c)->func_02064164() == 0) {
+    if ((&mUnk_b38c)->IsDone() == 0) {
         return 1;
     }
     return 0;

@@ -198,7 +198,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 PolygonEffectRef r;
-                func_0206763c(&r, data_020f46b0, o, mUnk_34[mStackTop--]);
+                SpawnRepeatingParticleEffect(&r, gPolygonEffectMgr, o, mUnk_34[mStackTop--]);
             }
             mUnk_34[++mStackTop] = 0;
             break;

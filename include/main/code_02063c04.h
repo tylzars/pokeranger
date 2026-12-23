@@ -8,52 +8,55 @@
 struct CachedDataFileRef;
 struct DataFile;
 
-struct Unk02063c04B {
-    /* 00 */ const char *mUnk_00;
-    /* 04 */ const char *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+// One row of the telop table: what is shown, for how long, and which row follows
+struct TelopRow {
+    /* 00 */ const char *mPath;
+    /* 04 */ const char *mDescPrefix;
+    // Effect sound at the row's start; 0 (none) in every row of the table
+    /* 08 */ s32 mStartFgmId;
+    /* 0c */ s32 mShownFgmId;
     /* 10 */ s8 mUnk_10;
     /* 11 */ s8 mUnk_11;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ s8 mUnk_15;
-    /* 16 */ s8 mUnk_16;
+    /* 12 */ u16 mShowFrameCount;
+    /* 14 */ u8 mShrinksIn;
+    /* 15 */ s8 mPositionY;
+    /* 16 */ s8 mRiseHeight;
     /* 17 */ u8 pad_17[1];
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mNextId;
 };
 
-class UnkStruct_02063c04 {
+// Telop: a title or icon shown over play, loaded from telop/ and menu/icon_ files
+class Telop {
 public:
-    UnkStruct_02063c04(s32 a);
-    ~UnkStruct_02063c04();
-    void func_02063c64(s32 a);
-    void func_02063c70(s32 a, s32 b);
-    void func_02063f3c();
-    void func_02063fbc();
-    s32 func_02064164();
-    void func_02064184();
-    void func_020641a4();
+    Telop(s32 a);
+    ~Telop();
+    void Start(s32 a);
+    void StartEx(s32 a, s32 b);
+    void Draw();
+    void Update();
+    BOOL IsDone();
+    void ReleaseVram();
+    void ReleaseData();
 
-    /* 000 */ DataFile *mUnk_000;
-    /* 004 */ void *mUnk_004;
-    /* 008 */ u32 mUnk_008;
-    /* 00c */ Billboard mUnk_00c;
-    /* 2bc */ Billboard mUnk_2bc;
-    /* 56c */ HSN::CameraStd mUnk_56c;
-    /* 5b0 */ s32 mUnk_5b0;
-    /* 5b4 */ s32 mUnk_5b4;
-    /* 5b8 */ s32 mUnk_5b8;
-    /* 5bc */ s32 mUnk_5bc;
-    /* 5c0 */ Vec3 mUnk_5c0;
-    /* 5cc */ u16 mUnk_5cc;
-    /* 5ce */ u8 mUnk_5ce;
-    /* 5cf */ u8 mUnk_5cf;
-    /* 5d0 */ u8 mUnk_5d0;
-    /* 5d1 */ u8 mUnk_5d1;
+    /* 000 */ DataFile *mDataFile;
+    /* 004 */ void *mFileData;
+    /* 008 */ u32 mFileDataSize;
+    /* 00c */ Billboard mBillboard;
+    /* 2bc */ Billboard mSecondBillboard;
+    /* 56c */ HSN::CameraStd mCamera;
+    /* 5b0 */ s32 mScale;
+    /* 5b4 */ s32 mAlpha;
+    /* 5b8 */ s32 mOffsetYPerFrame;
+    /* 5bc */ s32 mOffsetY;
+    /* 5c0 */ Vec3 mPosition;
+    /* 5cc */ u16 mTimer;
+    /* 5ce */ u8 mVariant;
+    /* 5cf */ u8 mDone;
+    /* 5d0 */ u8 mSecondBillboardVisible;
+    /* 5d1 */ u8 mFullyShown;
     /* 5d2 */ u8 pad_5d2[2];
-    /* 5d4 */ s32 mUnk_5d4;
-    /* 5d8 */ HSN::FgmHandle mUnk_5d8;
+    /* 5d4 */ s32 mId;
+    /* 5d8 */ HSN::FgmHandle mFgmHandle;
 };
 
-u8 *func_02064400(CachedDataFileRef *a, u32 b);
+u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index);

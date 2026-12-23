@@ -32,28 +32,31 @@
 #include "main/code_020b44a0.h"
 #include "main/code_020b494c.h"
 
-static char data_020e81b4[] = "menu/icon_capcount.dat";
-static char data_020e7f44[] = "stand";
+static char gIconCapcountDatName[] = "menu/icon_capcount.dat";
+static char gStandDescPrefix[] = "stand";
 
 #pragma thumb on
 
-static const Unk02063c04B data_020dde0c[39] = {
+#define TELOP_COUNT 39
+// Full alpha, 30 in fx12
+#define TELOP_ALPHA_MAX 0x1e000
+static const TelopRow gTelopTable[TELOP_COUNT] = {
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, {0}, 0},
-    {data_020e81b4, data_020e7f44, 0, 138, 2, -1, 60, 1, 0, 0, {0}, 2},
-    {data_020e81b4, data_020e7f44, 0, 138, 1, -1, 60, 1, 0, 0, {0}, 3},
-    {data_020e81b4, data_020e7f44, 0, 138, 0, -1, 60, 1, 0, 0, {0}, 4},
-    {data_020e81b4, data_020e7f44, 0, 139, 3, -1, 60, 1, 0, 0, {0}, 0},
-    {data_020e81b4, data_020e7f44, 0, 137, 4, -1, 120, 1, 0, 0, {0}, 0},
-    {"telop/mission_clear.dat", data_020e7f44, 0, 0, 0, -1, 180, 1, 40, 0, {0}, 0},
-    {"telop/classup.dat", data_020e7f44, 0, 0, 0, -1, 30, 0, 40, 20, {0}, 0},
-    {"menu/icon_round.dat", data_020e7f44, 0, 0, 0, 1, 30, 1, 0, 0, {0}, 9},
-    {data_020e81b4, data_020e7f44, 0, 139, 3, -1, 30, 1, 0, 0, {0}, 0},
-    {data_020e81b4, data_020e7f44, 0, 137, 4, -1, 60, 1, 0, 0, {0}, 11},
-    {"menu/icon_fail.dat", data_020e7f44, 0, 28, 0, -1, 60, 1, 0, 0, {0}, 0},
-    {"menu/icon_pass.dat", data_020e7f44, 0, 16, 0, -1, 60, 1, 0, 0, {0}, 0},
-    {"menu/icon_levelup.dat", data_020e7f44, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
-    {"menu/icon_levelmax.dat", data_020e7f44, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
-    {"telop/title10.dat", data_020e7f44, 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
+    {gIconCapcountDatName, gStandDescPrefix, 0, 138, 2, -1, 60, 1, 0, 0, {0}, 2},
+    {gIconCapcountDatName, gStandDescPrefix, 0, 138, 1, -1, 60, 1, 0, 0, {0}, 3},
+    {gIconCapcountDatName, gStandDescPrefix, 0, 138, 0, -1, 60, 1, 0, 0, {0}, 4},
+    {gIconCapcountDatName, gStandDescPrefix, 0, 139, 3, -1, 60, 1, 0, 0, {0}, 0},
+    {gIconCapcountDatName, gStandDescPrefix, 0, 137, 4, -1, 120, 1, 0, 0, {0}, 0},
+    {"telop/mission_clear.dat", gStandDescPrefix, 0, 0, 0, -1, 180, 1, 40, 0, {0}, 0},
+    {"telop/classup.dat", gStandDescPrefix, 0, 0, 0, -1, 30, 0, 40, 20, {0}, 0},
+    {"menu/icon_round.dat", gStandDescPrefix, 0, 0, 0, 1, 30, 1, 0, 0, {0}, 9},
+    {gIconCapcountDatName, gStandDescPrefix, 0, 139, 3, -1, 30, 1, 0, 0, {0}, 0},
+    {gIconCapcountDatName, gStandDescPrefix, 0, 137, 4, -1, 60, 1, 0, 0, {0}, 11},
+    {"menu/icon_fail.dat", gStandDescPrefix, 0, 28, 0, -1, 60, 1, 0, 0, {0}, 0},
+    {"menu/icon_pass.dat", gStandDescPrefix, 0, 16, 0, -1, 60, 1, 0, 0, {0}, 0},
+    {"menu/icon_levelup.dat", gStandDescPrefix, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
+    {"menu/icon_levelmax.dat", gStandDescPrefix, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
+    {"telop/title10.dat", gStandDescPrefix, 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
     {"telop/title_m00.dat", "m00", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
     {"telop/title_m01.dat", "m01", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
     {"telop/title_m02.dat", "m02", 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},
@@ -103,236 +106,237 @@ inline Billboard::~Billboard() {
     DestructTextureVram(&mUnk_3c);
 }
 
-static inline s32 func_02063c70_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsTelopFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-u8 *func_02064400(CachedDataFileRef *a, u32 b) {
-    CachedDataFile *p = a->mFile;
+u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index) {
+    CachedDataFile *file = ref->mFile;
     GetDataFileCache();
-    if (p != 0) {
-        return GetDataEntryByIndex(p, b);
+    if (file != NULL) {
+        return GetDataEntryByIndex(file, index);
     }
-    return 0;
+    return NULL;
 }
 
-UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
-    : mUnk_000(0), mUnk_004(0), mUnk_5b0(0x1000), mUnk_5b4(0), mUnk_5b8(0), mUnk_5bc(0), mUnk_5cc(0), mUnk_5ce(0),
-      mUnk_5d0(0), mUnk_5d4(0), mUnk_5d8() {
-    Vec4 l = {0xc000, -0xc000, -0x10000, 0x10000};
-    Vec3 t1;
-    Vec3 t2;
-    Vec3 t3;
-    Vec3 t4;
-    Vec3 u;
-    SetVec(&t1, 0, 0, 0x1000);
-    SetVec(&t2, 0, 0, 0);
-    l.x += 0x7d0;
-    l.y += 0x7d0;
-    t2.y += 0x7d0;
-    t1.y += 0x7d0;
-    mUnk_56c.mUnk_40 = 2;
-    mUnk_56c.mUnk_30 = l.x;
-    mUnk_56c.mUnk_34 = l.y;
-    mUnk_56c.mUnk_38 = l.z;
-    mUnk_56c.mUnk_3c = l.wComponent;
-    SetCameraPosition(&mUnk_56c, &t1);
-    u.x = t2.x;
-    u.y = t2.y;
-    u.z = t2.z;
-    CopyVec(&mUnk_56c.mUnk_10, &u);
-    SetVec(&t3, 0, 0, 0x800);
-    SetBillboardPosition(&mUnk_00c, &t3);
-    SetVec(&t4, 0, 0, 0x800);
-    SetBillboardPosition(&mUnk_2bc, &t4);
-    GetBillboardTexture(&mUnk_00c)->mFlags |= 0x20;
-    GetBillboardTexture(&mUnk_2bc)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
-    func_02063c64(a);
+Telop::Telop(s32 rowId)
+    : mDataFile(NULL), mFileData(NULL), mScale(0x1000), mAlpha(0), mOffsetYPerFrame(0), mOffsetY(0), mTimer(0),
+      mVariant(0), mSecondBillboardVisible(FALSE), mId(0), mFgmHandle() {
+    Vec4 bounds = {0xc000, -0xc000, -0x10000, 0x10000};
+    Vec3 cameraPosition;
+    Vec3 lookAt;
+    Vec3 billboardPosition;
+    Vec3 secondPosition;
+    Vec3 lookAtCopy;
+    SetVec(&cameraPosition, 0, 0, 0x1000);
+    SetVec(&lookAt, 0, 0, 0);
+    bounds.x += 0x7d0;
+    bounds.y += 0x7d0;
+    lookAt.y += 0x7d0;
+    cameraPosition.y += 0x7d0;
+    mCamera.mUnk_40 = 2;
+    mCamera.mUnk_30 = bounds.x;
+    mCamera.mUnk_34 = bounds.y;
+    mCamera.mUnk_38 = bounds.z;
+    mCamera.mUnk_3c = bounds.wComponent;
+    SetCameraPosition(&mCamera, &cameraPosition);
+    lookAtCopy.x = lookAt.x;
+    lookAtCopy.y = lookAt.y;
+    lookAtCopy.z = lookAt.z;
+    CopyVec(&mCamera.mUnk_10, &lookAtCopy);
+    SetVec(&billboardPosition, 0, 0, 0x800);
+    SetBillboardPosition(&mBillboard, &billboardPosition);
+    SetVec(&secondPosition, 0, 0, 0x800);
+    SetBillboardPosition(&mSecondBillboard, &secondPosition);
+    GetBillboardTexture(&mBillboard)->mFlags |= 0x20;
+    GetBillboardTexture(&mSecondBillboard)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
+    Start(rowId);
 }
 
-UnkStruct_02063c04::~UnkStruct_02063c04() {
-    func_020641a4();
+Telop::~Telop() {
+    ReleaseData();
 }
 
-void UnkStruct_02063c04::func_020641a4() {
-    if (mUnk_004 != 0) {
-        FreeBlock(mUnk_004);
-        mUnk_004 = 0;
+void Telop::ReleaseData() {
+    if (mFileData != NULL) {
+        FreeBlock(mFileData);
+        mFileData = NULL;
     }
-    if (mUnk_000 != 0) {
-        if (mUnk_000 != 0) {
-            ::operator delete(mUnk_000);
+    if (mDataFile != NULL) {
+        if (mDataFile != NULL) {
+            ::operator delete(mDataFile);
         }
-        mUnk_000 = 0;
+        mDataFile = NULL;
     }
 }
 
-void UnkStruct_02063c04::func_02064184() {
-    ReleaseTextureVram(GetBillboardTexture(&mUnk_00c));
-    ReleaseTextureVram(GetBillboardTexture(&mUnk_2bc));
+void Telop::ReleaseVram() {
+    ReleaseTextureVram(GetBillboardTexture(&mBillboard));
+    ReleaseTextureVram(GetBillboardTexture(&mSecondBillboard));
 }
 
-s32 UnkStruct_02063c04::func_02064164() {
-    if (mUnk_5d4 == 0 || mUnk_5cf != 0) {
-        return 1;
+BOOL Telop::IsDone() {
+    if (mId == 0 || mDone != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_02063c04::func_02063fbc() {
-    if (mUnk_5d4 != 0) {
-        AdvanceBillboardAnim(&mUnk_00c);
-        AdvanceBillboardAnim(&mUnk_2bc);
-        if (mUnk_5cf == 0) {
-            if (mUnk_5cc != 0) {
-                mUnk_5cc = mUnk_5cc - 1;
-            } else if (data_020dde0c[mUnk_5d4].mUnk_18 != 0) {
-                func_02063c70(data_020dde0c[mUnk_5d4].mUnk_18, mUnk_5ce);
+void Telop::Update() {
+    if (mId != 0) {
+        AdvanceBillboardAnim(&mBillboard);
+        AdvanceBillboardAnim(&mSecondBillboard);
+        if (mDone == 0) {
+            if (mTimer != 0) {
+                mTimer = mTimer - 1;
+            } else if (gTelopTable[mId].mNextId != 0) {
+                StartEx(gTelopTable[mId].mNextId, mVariant);
             } else {
-                mUnk_5cf = 1;
+                mDone = TRUE;
             }
-            if (mUnk_5b8 != 0) {
-                mUnk_5bc += mUnk_5b8;
+            if (mOffsetYPerFrame != 0) {
+                mOffsetY += mOffsetYPerFrame;
             }
-            Vec3 v = mUnk_5c0;
-            v.y = v.y + mUnk_5bc;
-            SetBillboardPosition(&mUnk_00c, &v);
-            SetBillboardPosition(&mUnk_2bc, &v);
-            if (mUnk_5b4 < 0x1e000) {
-                mUnk_5b4 = mUnk_5b4 + 0x1e00;
+            Vec3 position = mPosition;
+            position.y = position.y + mOffsetY;
+            SetBillboardPosition(&mBillboard, &position);
+            SetBillboardPosition(&mSecondBillboard, &position);
+            if (mAlpha < TELOP_ALPHA_MAX) {
+                mAlpha = mAlpha + 0x1e00;
             }
-            if (mUnk_5b4 > 0x1e000) {
-                mUnk_5b4 = 0x1e000;
+            if (mAlpha > TELOP_ALPHA_MAX) {
+                mAlpha = TELOP_ALPHA_MAX;
             }
-            if (data_020dde0c[mUnk_5d4].mUnk_14 != 0) {
-                if (mUnk_5b0 > 0x1000) {
-                    mUnk_5b0 = mUnk_5b0 - 0x100;
+            if (gTelopTable[mId].mShrinksIn != 0) {
+                if (mScale > 0x1000) {
+                    mScale = mScale - 0x100;
                 }
-                if (mUnk_5b0 < 0x1000) {
-                    mUnk_5b0 = 0x1000;
+                if (mScale < 0x1000) {
+                    mScale = 0x1000;
                 }
             }
-            s32 e = mUnk_5b0 << 4;
-            mUnk_00c.mUnk_70.x = e;
-            mUnk_00c.mUnk_70.y = e;
-            mUnk_00c.mUnk_70.z = 0x1000;
-            s32 g = mUnk_5b0 << 4;
-            mUnk_2bc.mUnk_70.x = g;
-            mUnk_2bc.mUnk_70.y = g;
-            mUnk_2bc.mUnk_70.z = 0x1000;
-            if (mUnk_5d1 == 0 && mUnk_5b4 == 0x1e000 && mUnk_5b0 == 0x1000) {
-                if (data_020dde0c[mUnk_5d4].mUnk_0c != 0) {
-                    mUnk_5d8.func_v2(data_020dde0c[mUnk_5d4].mUnk_0c);
+            s32 scale = mScale << 4;
+            mBillboard.mUnk_70.x = scale;
+            mBillboard.mUnk_70.y = scale;
+            mBillboard.mUnk_70.z = 0x1000;
+            s32 secondScale = mScale << 4;
+            mSecondBillboard.mUnk_70.x = secondScale;
+            mSecondBillboard.mUnk_70.y = secondScale;
+            mSecondBillboard.mUnk_70.z = 0x1000;
+            if (mFullyShown == 0 && mAlpha == TELOP_ALPHA_MAX && mScale == 0x1000) {
+                if (gTelopTable[mId].mShownFgmId != 0) {
+                    mFgmHandle.func_v2(gTelopTable[mId].mShownFgmId);
                 }
-                mUnk_5d1 = 1;
+                mFullyShown = TRUE;
             }
         }
     }
 }
 
-void UnkStruct_02063c04::func_02063f3c() {
-    if (mUnk_5d4 != 0) {
-        s32 d = mUnk_5b4 >> 12;
-        if (d != 0) {
-            mUnk_56c.func_v0();
-            reg_G3_POLYGON_ATTR = (d << 16) | 0x030000c0;
+void Telop::Draw() {
+    if (mId != 0) {
+        s32 alpha = mAlpha >> 12;
+        if (alpha != 0) {
+            mCamera.func_v0();
+            reg_G3_POLYGON_ATTR = (alpha << 16) | 0x030000c0;
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-            mUnk_00c.Draw();
-            if (mUnk_5d0 != 0) {
-                mUnk_2bc.Draw();
+            mBillboard.Draw();
+            if (mSecondBillboardVisible != 0) {
+                mSecondBillboard.Draw();
             }
         }
     }
 }
 
-void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
-    CompressibleFile f;
-    Unk02007048B *v;
-    char s[0x20];
-    Vec3 t;
-    if (a == 0) {
-        mUnk_5b4 = 0;
-        mUnk_5d4 = a;
-        mUnk_5ce = 0;
-        mUnk_5cc = 0;
-        mUnk_5b8 = 0;
-        mUnk_5bc = 0;
-        mUnk_5d0 = 0;
-        mUnk_5cf = 1;
-        mUnk_5d1 = 0;
-        func_020641a4();
-        func_02064184();
-    } else if (a < 39) {
-        if (mUnk_5d4 == 0 || func_020d580c(data_020dde0c[mUnk_5d4].mUnk_00, data_020dde0c[a].mUnk_00) != 0) {
-            func_020641a4();
-            InitAndOpenFile(&f, data_020dde0c[a].mUnk_00);
-            mUnk_008 = GetFileDataSize(&f);
+// Row 0 clears the telop
+void Telop::StartEx(s32 rowId, s32 variant) {
+    CompressibleFile file;
+    Unk02007048B *objDesc;
+    char descName[0x20];
+    Vec3 position;
+    if (rowId == 0) {
+        mAlpha = 0;
+        mId = rowId;
+        mVariant = 0;
+        mTimer = 0;
+        mOffsetYPerFrame = 0;
+        mOffsetY = 0;
+        mSecondBillboardVisible = FALSE;
+        mDone = TRUE;
+        mFullyShown = FALSE;
+        ReleaseData();
+        ReleaseVram();
+    } else if (rowId < TELOP_COUNT) {
+        if (mId == 0 || func_020d580c(gTelopTable[mId].mPath, gTelopTable[rowId].mPath) != 0) {
+            ReleaseData();
+            InitAndOpenFile(&file, gTelopTable[rowId].mPath);
+            mFileDataSize = GetFileDataSize(&file);
             {
                 HeapSettingsScope g;
-                mUnk_004 = AllocBlock(mUnk_008);
-                ReadFileData(&f, mUnk_004, 0);
-                DC_FlushRange(mUnk_004, mUnk_008);
-                DataFile *p = (DataFile *) ::operator new(0x3c);
-                if (p != 0) {
-                    void *q;
-                    u32 n;
-                    n = mUnk_008;
-                    q = mUnk_004;
-                    ClearDataFile(p);
-                    LoadDataFileData(p, q, n);
+                mFileData = AllocBlock(mFileDataSize);
+                ReadFileData(&file, mFileData, 0);
+                DC_FlushRange(mFileData, mFileDataSize);
+                DataFile *dataFile = (DataFile *) ::operator new(0x3c);
+                if (dataFile != NULL) {
+                    void *data;
+                    u32 size;
+                    size = mFileDataSize;
+                    data = mFileData;
+                    ClearDataFile(dataFile);
+                    LoadDataFileData(dataFile, data, size);
                 }
-                mUnk_000 = p;
+                mDataFile = dataFile;
             }
-            func_02064184();
-            if (func_02063c70_inline(&f)) {
-                FS_CloseFile(&f);
+            ReleaseVram();
+            if (IsTelopFileOpen(&file)) {
+                FS_CloseFile(&file);
             }
         }
-        func_020d59ac(s, data_020dde0c[a].mUnk_04);
-        func_020d5918(s, "ObjDesc");
-        v = (Unk02007048B *) FindDataFileEntry(mUnk_000, s);
-        SetBillboardDataAndRestart(&mUnk_00c, v);
-        SetVec(&t, 0, data_020dde0c[a].mUnk_15 << 9, 0x800);
-        mUnk_5c0.x = t.x;
-        mUnk_5c0.y = t.y;
-        mUnk_5c0.z = t.z;
-        mUnk_5c0.y += 0x100;
-        SetBillboardPosition(&mUnk_00c, &mUnk_5c0);
-        SetAnim(&mUnk_00c.mAnim, mUnk_00c.mUnk_30, data_020dde0c[a].mUnk_10);
-        AdvanceBillboardAnim(&mUnk_00c);
-        s32 r = data_020dde0c[a].mUnk_11;
-        if (r != -1) {
-            SetBillboardDataAndRestart(&mUnk_2bc, v);
-            SetBillboardPosition(&mUnk_2bc, &mUnk_5c0);
-            SetAnim(&mUnk_2bc.mAnim, mUnk_2bc.mUnk_30, b + r);
-            AdvanceBillboardAnim(&mUnk_2bc);
-            mUnk_5d0 = 1;
+        func_020d59ac(descName, gTelopTable[rowId].mDescPrefix);
+        func_020d5918(descName, "ObjDesc");
+        objDesc = (Unk02007048B *) FindDataFileEntry(mDataFile, descName);
+        SetBillboardDataAndRestart(&mBillboard, objDesc);
+        SetVec(&position, 0, gTelopTable[rowId].mPositionY << 9, 0x800);
+        mPosition.x = position.x;
+        mPosition.y = position.y;
+        mPosition.z = position.z;
+        mPosition.y += 0x100;
+        SetBillboardPosition(&mBillboard, &mPosition);
+        SetAnim(&mBillboard.mAnim, mBillboard.mUnk_30, gTelopTable[rowId].mUnk_10);
+        AdvanceBillboardAnim(&mBillboard);
+        s32 secondIndex = gTelopTable[rowId].mUnk_11;
+        if (secondIndex != -1) {
+            SetBillboardDataAndRestart(&mSecondBillboard, objDesc);
+            SetBillboardPosition(&mSecondBillboard, &mPosition);
+            SetAnim(&mSecondBillboard.mAnim, mSecondBillboard.mUnk_30, variant + secondIndex);
+            AdvanceBillboardAnim(&mSecondBillboard);
+            mSecondBillboardVisible = TRUE;
         } else {
-            mUnk_5d0 = 0;
+            mSecondBillboardVisible = FALSE;
         }
-        mUnk_5b4 = 0;
-        if (data_020dde0c[a].mUnk_14 != 0) {
-            mUnk_5b0 = 0x2000;
+        mAlpha = 0;
+        if (gTelopTable[rowId].mShrinksIn != 0) {
+            mScale = 0x2000;
         } else {
-            mUnk_5b0 = 0x1000;
+            mScale = 0x1000;
         }
-        mUnk_5d4 = a;
-        mUnk_5ce = b;
-        mUnk_5cc = data_020dde0c[a].mUnk_12;
-        mUnk_5b8 = (data_020dde0c[a].mUnk_16 << 9) / mUnk_5cc;
-        mUnk_5bc = 0;
-        mUnk_5cf = 0;
-        mUnk_5d1 = 0;
-        if (data_020dde0c[a].mUnk_08 != 0) {
-            mUnk_5d8.func_v2(data_020dde0c[a].mUnk_08);
+        mId = rowId;
+        mVariant = variant;
+        mTimer = gTelopTable[rowId].mShowFrameCount;
+        mOffsetYPerFrame = (gTelopTable[rowId].mRiseHeight << 9) / mTimer;
+        mOffsetY = 0;
+        mDone = FALSE;
+        mFullyShown = FALSE;
+        if (gTelopTable[rowId].mStartFgmId != 0) {
+            mFgmHandle.func_v2(gTelopTable[rowId].mStartFgmId);
         }
     } else {
-        func_02063c64(0);
+        Start(0);
     }
 }
 
-void UnkStruct_02063c04::func_02063c64(s32 a) {
-    func_02063c70(a, 0);
+void Telop::Start(s32 rowId) {
+    StartEx(rowId, 0);
 }
 
 #pragma thumb off
