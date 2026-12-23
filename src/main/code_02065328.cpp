@@ -13,7 +13,7 @@ s32 func_02065328(Unk0206549cB *list, void *owner, Vec3 *position, Vec3 *velocit
     if (area != NULL) {
         UnlinkHitArea(area, &list[1]);
         LinkHitArea(area, list);
-        func_02007830(&area->mUnk_2c, (Unk02003260A *) owner);
+        SetCharacterHandle(&area->mUnk_2c, (Unk02003260A *) owner);
         area->mUnk_34 = NULL;
         area->mUnk_40 = NULL;
         if (position != NULL) {

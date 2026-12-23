@@ -74,7 +74,7 @@ void UnkStruct_020346f0::func_02030308(Vec3 *b) {
                 mUnk_61c = 120;
                 func_020a60ec(&mUnk_51c, vfunc_4(), 0);
             }
-            if (func_02007818(&mUnk_608) != 0) {
+            if (IsCharacterHandleValid(&mUnk_608) != 0) {
                 SetAnimation(0);
                 k = mFacing;
                 if ((mUnk_620 & 3) == 0) {
@@ -85,7 +85,7 @@ void UnkStruct_020346f0::func_02030308(Vec3 *b) {
                 }
                 SetFacing(k);
             } else {
-                func_02007830((Unk02003260G *) &mUnk_608, 0);
+                SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
                 SetState(2);
             }
             break;
@@ -129,17 +129,17 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
                     case 5:
                         mHeading = GetTargetHeading();
                         FaceHeading();
-                        if (func_02007818(&mUnk_608) != 0) {
+                        if (IsCharacterHandleValid(&mUnk_608) != 0) {
                             Vec3 w = GetFacingPointPosition(GetFacing());
-                            (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_74(w);
+                            (IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_74(w);
                             Vec3 u;
                             q = (Vec3 *) &mTargetX;
                             u.x = q->x;
                             u.y = q->y;
                             u.z = q->z;
-                            (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_94(&u);
+                            (IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_94(&u);
                         }
-                        func_02007830((Unk02003260G *) &mUnk_608, 0);
+                        SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
                         mUnk_4fc[0].func_v2(63);
                         if (mUnk_4e8 != 0) {
                             SetAnimation(11);
@@ -187,7 +187,7 @@ void UnkStruct_020346f0::func_0203007c(Vec3 *b) {
 }
 
 void UnkStruct_020346f0::func_0202ffc4(Vec3 *b) {
-    UnkStruct_020346f0 *p = func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0;
+    UnkStruct_020346f0 *p = IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0;
     UnkStruct_020346f0 *q;
     p->vfunc_74(*vfunc_76());
     b->y += 0x400;
@@ -195,11 +195,11 @@ void UnkStruct_020346f0::func_0202ffc4(Vec3 *b) {
         mUnk_2be = 0;
         mUnk_418 &= ~0x10;
         SetState(115);
-        if (func_02007818(&mUnk_608) != 0) {
-            q = func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0;
+        if (IsCharacterHandleValid(&mUnk_608) != 0) {
+            q = IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0;
             q->vfunc_87(vfunc_10());
         }
-        func_02007830((Unk02003260G *) &mUnk_608, 0);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
     }
 }
 

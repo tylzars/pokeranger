@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_02006f38(Billboard *billboard) {
+void InitBillboard(Billboard *billboard) {
     billboard->mUnk_87 = 0;
     billboard->mUnk_48 = 0;
     billboard->mUnk_30 = NULL;
@@ -21,6 +21,6 @@ void func_02006f38(Billboard *billboard) {
     billboard->mUnk_78 = 0x1000;
     billboard->mUnk_74 = billboard->mUnk_78;
     billboard->mUnk_70 = billboard->mUnk_74;
-    func_02007088(billboard);
+    RestartBillboardAnim(billboard);
     ResetBillboardColors(billboard);
 }

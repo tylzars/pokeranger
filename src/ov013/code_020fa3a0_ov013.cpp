@@ -109,9 +109,9 @@ static Unk020519ccH *data_ov013_021083e4;
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574(&mUnk_8c);
+    InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
-    func_02006f38(this);
+    InitBillboard(this);
 }
 
 inline Billboard::~Billboard() {
@@ -339,7 +339,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     for (i = 0; i < 9; i++) {
         mUnk_2b4[i] = (Unk02007048B *) func_020b4fb0(&u, data_ov013_02107460[i]);
     }
-    func_02006fb8(this)->mUnk_00 |= 0x20;
+    GetBillboardTexture(this)->mUnk_00 |= 0x20;
     func_ov013_02106bc0(mUnk_2e8);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -380,7 +380,7 @@ void CommuCharCtrl::CommuChar::func_ov013_02106c2c() {
         if (v.x == mUnk_2d8 && v.y == mUnk_2dc) {
             mUnk_2e9 = 0;
         }
-        func_0200702c(this, &v);
+        SetBillboardPosition(this, &v);
     }
     func_01ff8b04(this);
 }
@@ -389,13 +389,13 @@ void CommuCharCtrl::CommuChar::func_ov013_02106be8() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    func_02007484(this, -vfunc_08()->y, 3);
+    DrawOrAddZSort(this, -vfunc_08()->y, 3);
 }
 
 void CommuCharCtrl::CommuChar::func_ov013_02106bc0(s8 a) {
     mUnk_2e8 = a;
-    func_02007048(this);
-    func_020070c8(this, mUnk_2b4[mUnk_2e8]);
+    ResetBillboardAnim(this);
+    SetBillboardDataAndRestart(this, mUnk_2b4[mUnk_2e8]);
 }
 
 void CommuCharCtrl::CommuChar::func_ov013_02106b24(s32 b, s32 c, s32 d) {
@@ -582,13 +582,13 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
                 v.x = -0x1000;
                 v.y = -0x400;
                 v.z = 0x400;
-                func_0200702c(mUnk_04[b], &v);
+                SetBillboardPosition(mUnk_04[b], &v);
                 mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 32);
             } else {
                 v.x = 0x1000;
                 v.y = -0x400;
                 v.z = 0x400;
-                func_0200702c(mUnk_04[b], &v);
+                SetBillboardPosition(mUnk_04[b], &v);
                 mUnk_04[b]->func_ov013_02106b24(0x700, -0x400, 32);
             }
             mUnk_04[b]->func_ov013_02106bc0(1);
@@ -832,7 +832,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
             mUnk_2b4[i] = (Unk02007048B *) func_020b4fb0(&u, data_ov013_0210706c[i]);
         }
     }
-    func_02006fb8(this)->mUnk_00 |= 0x20;
+    GetBillboardTexture(this)->mUnk_00 |= 0x20;
     func_ov013_02105f08(mUnk_2c4);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
@@ -869,7 +869,7 @@ void CommuMachineCtrl::CommuMachine::func_ov013_02105f6c() {
                 }
             }
         }
-        func_0200702c(this, &v);
+        SetBillboardPosition(this, &v);
     }
     func_01ff8b04(this);
 }
@@ -883,8 +883,8 @@ void CommuMachineCtrl::CommuMachine::func_ov013_02105f34() {
 
 void CommuMachineCtrl::CommuMachine::func_ov013_02105f08(s8 a) {
     mUnk_2c4 = a;
-    func_02007048(this);
-    func_020070c8(this, mUnk_2b4[a]);
+    ResetBillboardAnim(this);
+    SetBillboardDataAndRestart(this, mUnk_2b4[a]);
 }
 
 void CommuMachineCtrl::CommuMachine::func_ov013_02105ef4(s32 a) {
@@ -900,9 +900,9 @@ UnkStruct_02105e88::UnkStruct_02105e88() : mUnk_00(1), mUnk_2c8(0) {
     v.x = 0;
     v.y = 0xc00;
     v.z = 0x400;
-    func_0200702c(&mUnk_00, &v);
+    SetBillboardPosition(&mUnk_00, &v);
     mUnk_00.mUnk_2a0.mUnk_0f |= 1;
-    func_0200702c(&mUnk_2c8, &v);
+    SetBillboardPosition(&mUnk_2c8, &v);
     mUnk_2c8.mUnk_2a0.mUnk_0f |= 1;
 }
 
@@ -928,8 +928,8 @@ void UnkStruct_02105e88::func_ov013_02105e08(s32 a) {
         v.x = 0;
         v.y = 0xfffffc00;
         v.z = 0x400;
-        func_0200702c(&mUnk_00, &v);
-        func_0200702c(&mUnk_2c8, &v);
+        SetBillboardPosition(&mUnk_00, &v);
+        SetBillboardPosition(&mUnk_2c8, &v);
     }
 }
 
@@ -969,7 +969,7 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
     mUnk_302 = 0;
     mUnk_304 = a;
     mUnk_305 = 0;
-    func_02006fb8(this)->mUnk_00 |= 0x20;
+    GetBillboardTexture(this)->mUnk_00 |= 0x20;
 }
 
 void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
@@ -992,7 +992,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
                 }
             }
         }
-        func_0200702c(this, &v);
+        SetBillboardPosition(this, &v);
     }
     if (mUnk_2e4 != 0) {
         s32 q = (mUnk_2e0 - mUnk_2d8) / mUnk_2e4;
@@ -1018,14 +1018,14 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
 void CommuEggCtrl::CommuEgg::func_ov013_02105adc() {
     s32 a = mUnk_2e8 >> 12;
     if (a != 0) {
-        func_020071f8(this, 0, 0, 3, 21, a, 0);
-        func_02007484(this, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(this, 0, 0, 3, 21, a, 0);
+        DrawOrAddZSort(this, vfunc_08()->z, 3);
     }
 }
 
 void CommuEggCtrl::CommuEgg::func_ov013_02105aac(Unk02007048B *a) {
-    func_02007048(this);
-    func_020070c8(this, a);
+    ResetBillboardAnim(this);
+    SetBillboardDataAndRestart(this, a);
     func_020021e8(&mUnk_2a0, (u32) mUnk_30, mUnk_304);
 }
 
@@ -1237,7 +1237,7 @@ void UnkStruct_02105784::func_ov013_02105618(s32 a) {
         v.y = 0x1200;
         v.z = 0x400;
     }
-    func_0200702c(mUnk_0c[a], &v);
+    SetBillboardPosition(mUnk_0c[a], &v);
 }
 
 void UnkStruct_02105784::func_ov013_021055fc(s32 b) {
@@ -1649,7 +1649,7 @@ CommuSetString::CommuCursor::CommuCursor(Unk02007048B *a) {
     mUnk_2b4 = 0;
     mUnk_2b6 = 0;
     mUnk_2b8 = 15;
-    func_020070c8(this, a);
+    SetBillboardDataAndRestart(this, a);
     func_020021e8(&mUnk_2a0, (u32) mUnk_30, 0);
     mUnk_84 |= 1;
 }
@@ -1672,13 +1672,13 @@ void CommuSetString::CommuCursor::func_ov013_021049ec(s32 a) {
         b += 0x200;
     }
     func_020b1468(&v, (mUnk_2b0 - 128) << 5, (b - 96) << 5, mUnk_2b4);
-    func_0200702c(this, &v);
+    SetBillboardPosition(this, &v);
 }
 
 void CommuSetString::CommuCursor::func_ov013_021049b0() {
     if (mUnk_2b8 != 0) {
-        func_020071f8(this, 0, 0, 3, 21, mUnk_2b8, 0);
-        func_02007484(this, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(this, 0, 0, 3, 21, mUnk_2b8, 0);
+        DrawOrAddZSort(this, vfunc_08()->z, 3);
     }
 }
 
@@ -1696,7 +1696,7 @@ void CommuSetString::CommuCursor::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d,
         mUnk_84 &= ~1;
     }
     func_020b1468(&v, (mUnk_2b0 - 128) << 5, (mUnk_2b2 - 96) << 5, mUnk_2b4);
-    func_0200702c(this, &v);
+    SetBillboardPosition(this, &v);
 }
 
 CommuSetString::CommuCursorSub::CommuCursorSub(u8 *a) : Obj(32) {

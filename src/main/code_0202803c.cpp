@@ -27,9 +27,9 @@
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574(&mUnk_8c);
+    InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
-    func_02006f38(this);
+    InitBillboard(this);
 }
 
 static inline s32 func_02028cd4_inline(FSFile *f) {
@@ -168,14 +168,14 @@ void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d
     u32 i;
     b->mUnk_008a |= 1;
     for (i = 0; i < 4; i++) {
-        func_020070c8(&b->mUnk_01c[i], a->mUnk_04);
+        SetBillboardDataAndRestart(&b->mUnk_01c[i], a->mUnk_04);
     }
-    func_020070c8(&b->mUnk_adc, a->mUnk_08);
+    SetBillboardDataAndRestart(&b->mUnk_adc, a->mUnk_08);
     b->mUnk_adc.mUnk_80 = -0x8000;
     b->mUnk_adc.mUnk_70 = -0x1000;
     b->mUnk_adc.mUnk_74 = 0x1000;
     b->mUnk_adc.mUnk_78 = 0x1000;
-    func_020070c8(&b->mUnk_d8c, a->mUnk_0c);
+    SetBillboardDataAndRestart(&b->mUnk_d8c, a->mUnk_0c);
     b->mUnk_d8c.mUnk_80 = -0x8000;
     b->mUnk_008e = d;
     b->mUnk_008b = 7;
@@ -252,14 +252,14 @@ void func_02028780(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
     if (e) {
         i = 1;
         v.x = c->x + func_020287fc(n, 0);
-        func_0200702c(&b->mUnk_d8c, &v);
+        SetBillboardPosition(&b->mUnk_d8c, &v);
     } else {
         i = 0;
         n--;
     }
     for (; i <= n; i++) {
         v.x = c->x + func_020287fc(n, i);
-        func_0200702c(&b->mUnk_01c[f--], &v);
+        SetBillboardPosition(&b->mUnk_01c[f--], &v);
     }
 }
 
@@ -331,7 +331,7 @@ void func_020284d4(Unk02028004 *a, Unk02027124C *b) {
     v.x = d;
     v.y = c - func_020281c4(a, b);
     v.z = e;
-    func_0200702c(&b->mUnk_adc, &v);
+    SetBillboardPosition(&b->mUnk_adc, &v);
     f = func_0202818c(a, b);
     b->mUnk_adc.mUnk_70 = -f;
     b->mUnk_adc.mUnk_74 = f;
@@ -504,9 +504,9 @@ void func_020280dc(Unk02028004 *a, Unk02027124C *b) {
 void func_020280a4(Unk02028004 *a, Unk02027124C *b, u16 c) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        func_02006fc8((Unk02006fc8 *) &b->mUnk_01c[i], c);
+        SetBillboardColor((Unk02006fc8 *) &b->mUnk_01c[i], c);
     }
-    func_02006fc8((Unk02006fc8 *) &b->mUnk_d8c, c);
+    SetBillboardColor((Unk02006fc8 *) &b->mUnk_d8c, c);
 }
 
 void func_02028064(Unk02028004 *a, Unk02027124C *b) {

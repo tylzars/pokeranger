@@ -10,7 +10,7 @@ int GetSegmentAnimSet(int kind) {
     return 0;
 }
 
-Unk020079b0 *InitBillboardAnimator(Unk020079b0 *animator) {
-    func_020079b0(animator);
+BillboardAnimator *InitBillboardAnimator(BillboardAnimator *animator) {
+    ResetBillboardAnimator(animator);
     return animator;
 }

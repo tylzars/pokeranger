@@ -39,7 +39,7 @@ public:
 class ZSortCamera : public HSN::CameraStd {
 public:
     ZSortCamera() {
-        func_02007340(mUnk_44);
+        InitPolygonAttr(mUnk_44);
     }
     virtual s32 func_v0();
     virtual void func_v1();

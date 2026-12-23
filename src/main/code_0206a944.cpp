@@ -39,12 +39,12 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             row = (Unk0206a944C *) GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
             func_020b11e8(row->mHitExtentPercent << 12, 100);
             if (emitter->mUnk_00 == 0x12a || emitter->mUnk_00 == 300) {
-                func_02006fb8((Billboard *) effect)->mUnk_00 |= 0x20;
+                GetBillboardTexture((Billboard *) effect)->mUnk_00 |= 0x20;
             }
             SetBillboardData((Billboard *) effect, chars);
-            func_02007048((Billboard *) effect);
+            ResetBillboardAnim((Billboard *) effect);
             effect->mUnk_84 &= ~1;
-            func_0200702c(effect, &emitter->mUnk_04);
+            SetBillboardPosition(effect, &emitter->mUnk_04);
             effect->mUnk_332 = 0x7fff;
             effect->mUnk_80 = 0;
             effect->mUnk_2b6 = emitter->mUnk_00;
@@ -176,8 +176,8 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             AddEffectHitArea(manager, emitter, effect);
             if (emitter->mUnk_3d_7 != 0) {
                 func_0206c440(effect, emitter->mUnk_30);
-            } else if (func_02007818(&emitter->mUnk_50) != 0) {
-                Unk02003260A *character = func_02007818(&emitter->mUnk_50) != 0 ? emitter->mUnk_50.mUnk_00 : 0;
+            } else if (IsCharacterHandleValid(&emitter->mUnk_50) != 0) {
+                Unk02003260A *character = IsCharacterHandleValid(&emitter->mUnk_50) != 0 ? emitter->mUnk_50.mUnk_00 : 0;
                 func_0206c2fc(effect, character->mUnk_2a8[1], character->mUnk_404);
             }
             if (emitter->mUnk_3e_5 != 0) {

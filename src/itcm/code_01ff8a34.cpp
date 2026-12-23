@@ -224,7 +224,7 @@ Vec3 func_01ff91f0(Unk02003260A *character) {
     return position;
 }
 
-s32 func_01ff90a0(Unk020075cc *fade) {
+s32 func_01ff90a0(ColorFade *fade) {
     s32 startRed;
     s32 red;
     s32 startGreen;
@@ -240,7 +240,7 @@ s32 func_01ff90a0(Unk020075cc *fade) {
     s32 endColor;
     s32 green;
 
-    remaining = fade->mUnk_0c;
+    remaining = fade->mFadeTimer;
     if (remaining > 0) {
         total = fade->mFadeFrameCount;
         func_020b11e8(0x4000, total);
@@ -250,7 +250,7 @@ s32 func_01ff90a0(Unk020075cc *fade) {
         startRed = startColor & 0x1f;
         startGreen = (startColor & 0x3e0) >> 5;
         startBlue = (startColor & 0x7c00) >> 10;
-        endColor = fade->mUnk_04;
+        endColor = fade->mEndColor;
         ratio = (total - remaining) * func_020b11c4();
         s32 redDelta = (endColor & 0x1f) - startRed;
         s32 greenDelta = ((endColor & 0x3e0) >> 5) - startGreen;
@@ -279,12 +279,12 @@ s32 func_01ff90a0(Unk020075cc *fade) {
         } else if (alpha < 0) {
             alpha = 0;
         }
-        fade->mUnk_00 = red | (green << 5) | (blue << 10);
-        fade->mUnk_06 = alpha;
-        fade->mUnk_0c = fade->mUnk_0c - 1;
-        if (fade->mUnk_0c == 0) {
-            fade->mUnk_00 = fade->mUnk_04;
-            fade->mUnk_06 = fade->mEndAlpha;
+        fade->mColor = red | (green << 5) | (blue << 10);
+        fade->mAlpha = alpha;
+        fade->mFadeTimer = fade->mFadeTimer - 1;
+        if (fade->mFadeTimer == 0) {
+            fade->mColor = fade->mEndColor;
+            fade->mAlpha = fade->mEndAlpha;
         }
         return TRUE;
     }
@@ -436,16 +436,16 @@ void DrawZSortList(Unk01ff8bbc *camera) {
     ZSort *entry;
     s32 k;
 
-    func_020b11e8(data_020f1890 + data_020f188c, 3);
-    func_02007330(&camera->mUnk_44);
+    func_020b11e8(gZSortMinX + gZSortMaxX, 3);
+    ClearPolygonAttr(&camera->mUnk_44);
     leftBound = func_020b11c4();
     rightBound = leftBound * 2;
     rightId = 23;
     leftId = 23;
     middleId = 63;
-    entry = data_020f1894;
+    entry = gZSortHead;
     while (entry != NULL) {
-        polygonId = entry->mUnk_2c;
+        polygonId = entry->mPolygonId;
         if (polygonId == -1) {
             posX = entry->vfunc_08()->x;
             if (posX > rightBound) {
@@ -468,14 +468,14 @@ void DrawZSortList(Unk01ff8bbc *camera) {
                 }
             }
         }
-        func_02007230((Unk02007230 *) &camera->mUnk_44, (Unk02007230 *) &entry->mUnk_0c, polygonId);
+        WritePolygonAttr((PolygonAttr *) &camera->mUnk_44, (PolygonAttr *) &entry->mAttr, polygonId);
         entry->vfunc_0c();
-        next = entry->mUnk_04;
-        entry->mUnk_04 = NULL;
-        entry->mUnk_08 = NULL;
+        next = entry->mNext;
+        entry->mNext = NULL;
+        entry->mPrev = NULL;
         entry = next;
     }
-    data_020f1894 = NULL;
+    gZSortHead = NULL;
     reg_G3_MTX_POP = 1;
 }
 

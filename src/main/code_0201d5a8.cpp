@@ -5,6 +5,6 @@
 
 #pragma thumb off
 
-void func_0201d5a8(BgHandle &a) {
-    DeactivateBgHandleInTable(gBgHandleEntries, &a);
+void DeactivateBgHandle(BgHandle &handle) {
+    DeactivateBgHandleInTable(gBgHandleEntries, &handle);
 }

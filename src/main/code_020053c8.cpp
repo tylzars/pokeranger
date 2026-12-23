@@ -7,7 +7,7 @@
 int func_020053c8(Character *a, int b) {
     Unk02007048B **p = a->func_020023fc();
     if (p != 0 && p[b] != 0) {
-        func_020070c8(OFFSET_PTR(Billboard, a, 8), p[b]);
+        SetBillboardDataAndRestart(OFFSET_PTR(Billboard, a, 8), p[b]);
         a->mUnk_3f8 = b;
         return 1;
     }

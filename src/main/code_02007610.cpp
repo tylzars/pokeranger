@@ -56,7 +56,7 @@ s32 func_020076f8(Unk02003260G *a) {
 }
 
 void func_020076c0(Unk02003260G *a, s32 b) {
-    if (func_02007818(a) != 0) {
+    if (IsCharacterHandleValid(a) != 0) {
         Unk02003260A *p = a->mUnk_00;
         if (b != 0) {
             p->mUnk_418 |= 0x20;
@@ -67,7 +67,7 @@ void func_020076c0(Unk02003260G *a, s32 b) {
 }
 
 void func_02007688(Unk02003260G *a, s32 b) {
-    if (func_02007818(a) != 0) {
+    if (IsCharacterHandleValid(a) != 0) {
         Unk02003260A *p = a->mUnk_00;
         if (b != 0) {
             p->mUnk_418 |= 0x40;
@@ -78,7 +78,7 @@ void func_02007688(Unk02003260G *a, s32 b) {
 }
 
 void func_02007650(Unk02003260G *a, s32 b) {
-    if (func_02007818(a) != 0) {
+    if (IsCharacterHandleValid(a) != 0) {
         Unk02003260A *p = a->mUnk_00;
         if (b != 0) {
             p->mUnk_418 |= 0x80;
@@ -89,13 +89,13 @@ void func_02007650(Unk02003260G *a, s32 b) {
 }
 
 void func_02007634(Unk02003260G *a, s32 b) {
-    if (func_02007818(a) != 0) {
+    if (IsCharacterHandleValid(a) != 0) {
         a->mUnk_00->mUnk_34 = b;
     }
 }
 
-s32 func_02007610(Unk02003260G *a) {
-    if (func_02007818(a) == 0 || a->mUnk_00->vfunc_b0() != 0) {
+BOOL func_02007610(Unk02003260G *a) {
+    if (IsCharacterHandleValid(a) == 0 || a->mUnk_00->vfunc_b0() != 0) {
         return TRUE;
     }
     return FALSE;

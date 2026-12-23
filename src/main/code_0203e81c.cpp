@@ -37,7 +37,7 @@ int UnkStruct_020346f0::func_0203e81c() {
         }
     }
     if (b != 0) {
-        func_02007830((Unk02003260G *) &mUnk_608, (Unk02003260A *) b);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, (Unk02003260A *) b);
         return 55;
     }
     return 0;

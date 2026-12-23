@@ -94,7 +94,7 @@ inline void EffectFadeBase::func_v4() {
 }
 
 DistselectPlayer::DistselectPlayer(s32 b) {
-    func_020075f0(&mUnk_2c0, 0, 0);
+    ConstructColorFadeEx(&mUnk_2c0, 0, 0);
     mUnk_2d4.z = 0;
     mUnk_2d4.y = mUnk_2d4.z;
     mUnk_2d4.x = mUnk_2d4.y;
@@ -111,9 +111,9 @@ DistselectPlayer::DistselectPlayer(s32 b) {
         func_02066aa8(this, "mainmenu/icon_heroine.dat");
     }
     mUnk_2bc = func_02066a98(this, "standObjDesc");
-    func_020070c8(this, mUnk_2bc);
+    SetBillboardDataAndRestart(this, mUnk_2bc);
     mUnk_84 &= ~1;
-    func_0200702c(this, data_ov007_020fb500[mUnk_2e4]);
+    SetBillboardPosition(this, data_ov007_020fb500[mUnk_2e4]);
     mUnk_84 |= 4;
 }
 
@@ -128,8 +128,8 @@ void DistselectPlayer::func_v6() {
     s32 a = func_020669bc(this);
     s8 b = func_020669c4(this);
     if (a != 0) {
-        func_020071f8(this, 0, 0, 3, b, a, 0);
-        func_02007484(this, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(this, 0, 0, 3, b, a, 0);
+        DrawOrAddZSort(this, vfunc_08()->z, 3);
     }
 }
 
@@ -151,7 +151,7 @@ void DistselectPlayer::func_020fb1e4() {
             v.y -= (v.y - mUnk_2d4.y) / mUnk_2e0;
         }
         mUnk_2e0--;
-        func_0200702c(this, &v);
+        SetBillboardPosition(this, &v);
     }
 }
 
@@ -187,7 +187,7 @@ void DistselectPlayer::func_020fb0c0(s32 b) {
             y = t[0];
             func_020b144c(&mUnk_2d4, &y);
             v.z = 0x800;
-            func_0200702c(this, &v);
+            SetBillboardPosition(this, &v);
             c = mUnk_2e0;
             mUnk_2b6 = c;
             mUnk_2b8 = c;
@@ -197,7 +197,7 @@ void DistselectPlayer::func_020fb0c0(s32 b) {
             z = t[1];
             func_020b144c(&mUnk_2d4, &z);
             v.z = 0x400;
-            func_0200702c(this, &v);
+            SetBillboardPosition(this, &v);
             break;
     }
 }
@@ -217,7 +217,7 @@ void DistselectPlayer::func_020fb038() {
                 mUnk_2ec = 0;
             }
             if (mUnk_2ed == 90) {
-                func_020075cc(&mUnk_2c0, 0x7fff, 31, 30);
+                StartColorFade(&mUnk_2c0, 0x7fff, 31, 30);
             }
         }
     }
@@ -234,8 +234,8 @@ void DistselectPlayer::func_020fb00c() {
 
 void DistselectPlayer::func_020fafcc() {
     if (func_01ff90a0(&mUnk_2c0) != 0) {
-        u8 b = mUnk_2c0.mUnk_06;
-        u16 a = mUnk_2c0.mUnk_00;
+        u8 b = mUnk_2c0.mAlpha;
+        u16 a = mUnk_2c0.mColor;
         mUnk_8c.mUnk_10 = a;
         mUnk_8c.mUnk_0c = b;
         mUnk_84 |= 0x100;

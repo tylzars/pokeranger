@@ -53,7 +53,7 @@ void AddEffectHitArea(Unk0206a944 *manager, Unk0206a318B *emitter, Unk020655e0B 
     Unk0206549c *area;
     effect->mUnk_302 = emitter->mUnk_2e;
     if (emitter->mUnk_2e != 0 && manager->mHitAreas != NULL) {
-        Unk02003260A *character = func_02007818(&emitter->mUnk_50) != 0 ? emitter->mUnk_50.mUnk_00 : 0;
+        Unk02003260A *character = IsCharacterHandleValid(&emitter->mUnk_50) != 0 ? emitter->mUnk_50.mUnk_00 : 0;
         s32 extent;
         s32 holeExtent;
         s32 size;

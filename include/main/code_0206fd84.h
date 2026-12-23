@@ -416,7 +416,7 @@ public:
     virtual s32 func_v5();
     virtual s32 func_v6();
     virtual void vfunc_2();
-    virtual void vfunc_3();
+    virtual void ReleaseBg();
 
     /* 0050 */ UnkStruct_020b7ac8 mUnk_0050;
     /* 0060 */ u32 mUnk_0060[0x1100];
@@ -1451,7 +1451,7 @@ public:
     void func_0208405c();
     virtual s32 func_v26();
     virtual void vfunc_2();
-    virtual void vfunc_3();
+    virtual void ReleaseBg();
 
     /* 7070 */ UnkStruct_0208fbf8 mUnk_7070;
 };
@@ -1563,7 +1563,7 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9(s32 a, s32 b);
     virtual void vfunc_2();
-    virtual void vfunc_3();
+    virtual void ReleaseBg();
 
     /* 0050 */ u32 mUnk_0050;
     /* 0054 */ u8 pad_0054[0x117c];
@@ -1915,7 +1915,7 @@ public:
     MenuClearChecker(const Unk020737c8D &a);
     virtual ~MenuClearChecker();
     virtual void vfunc_2();
-    virtual void vfunc_3();
+    virtual void ReleaseBg();
 
     int func_02074ad4(int a, int b);
     virtual s32 func_v2();
@@ -1956,7 +1956,7 @@ int func_02020278(void *a);
 int func_0202025c(void *a);
 void func_0208cc78(MenuBase *a, int b);
 void operator delete(void *a);
-void func_0201d5a8(BgHandle &a);
+void DeactivateBgHandle(BgHandle &handle);
 void func_0202a148(void *a, int b);
 
 #include "main/code_0202ad04.h"

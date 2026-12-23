@@ -105,7 +105,7 @@ public:
     ControlTurnChar(Unk02003260A *a, s32 b, u8 c) : ControlTurn(0, b) {
         mUnk_20.mUnk_00 = 0;
         mUnk_28 = c;
-        func_02007830(&mUnk_20, a);
+        SetCharacterHandle(&mUnk_20, a);
     }
     virtual ~ControlTurnChar() {}
     virtual void func_v2(Unk02003260A *a);

@@ -8,14 +8,14 @@
 
 inline Billboard::Billboard(Unk02007048B *data) {
     func_020b6494(&mUnk_3c);
-    func_02007574(&mUnk_8c);
+    InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
-    func_02006f38(this);
-    func_020070c8(this, data);
+    InitBillboard(this);
+    SetBillboardDataAndRestart(this, data);
 }
 
-Billboard *func_02006e10(Unk02006e80 *pool, Unk02007048B *data) {
-    Billboard *billboard = func_02006e80(pool);
+Billboard *CreateBillboard(BillboardPool *pool, Unk02007048B *data) {
+    Billboard *billboard = AllocBillboard(pool);
     if (billboard != NULL) {
         new (billboard) Billboard(data);
         return billboard;

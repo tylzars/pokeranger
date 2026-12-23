@@ -164,7 +164,8 @@ void func_020691fc(Unk020691fc *p) {
     p->mUnk_3c += 1;
     if (p->mUnk_3c == 20) {
         *q = 0;
-        func_02067418(&r, data_020f46b0, (Unk02003260A *) (func_02007818(&p->mUnk_138) ? p->mUnk_138 : 0), 300);
+        func_02067418(&r, data_020f46b0, (Unk02003260A *) (IsCharacterHandleValid(&p->mUnk_138) ? p->mUnk_138 : 0),
+                      300);
     }
 }
 

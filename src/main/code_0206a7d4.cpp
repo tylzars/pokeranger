@@ -6,7 +6,7 @@
 void InitEffectEmitter(s32 manager, u32 effectId, Unk02003260A *owner, u16 targetMask, u16 strength,
                        EffectEmitter *emitter, Unk0206a7d4B *request) {
     emitter->mEffectId = effectId;
-    func_02007830(&emitter->mOwner, owner);
+    SetCharacterHandle(&emitter->mOwner, owner);
     emitter->mTargetMask = targetMask;
     emitter->mManager = manager;
     emitter->mAliveFrames = 0;

@@ -5,6 +5,6 @@
 #pragma thumb off
 
 ZSort::ZSort() {
-    func_02007340(&mUnk_0c);
+    InitPolygonAttr(&mAttr);
     ResetZSort(this);
 }

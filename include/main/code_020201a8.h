@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020201a8(void *mgr, s32 frames);
+void StartSubScreenFadeToWhite(void *mgr, s32 frames);

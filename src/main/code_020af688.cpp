@@ -132,7 +132,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
             mUnk_4b4[i] = 0;
         }
     }
-    func_02006fc8(((u8 *) this + 8), 0x7fff);
+    SetBillboardColor(((u8 *) this + 8), 0x7fff);
     if (mUnk_498 != 0 && mUnk_498->mUnk_04 != 0) {
         mUnk_87 = mUnk_498->mUnk_04;
     }
@@ -192,7 +192,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     }
     if (d != 0) {
         mUnk_4a3 = 1;
-        func_02007830(&mUnk_4a4, d);
+        SetCharacterHandle(&mUnk_4a4, d);
         mUnk_4ac = 0x200;
         mUnk_4b0 = 0;
         TPTarget::mUnk_0c &= ~2;
@@ -253,10 +253,10 @@ void Item::func_020023b8() {
     func_02004768((UnkStruct_02007bc4 *) this);
     switch (mUnk_490) {
         case 1: {
-            if (mUnk_4a0 < 60 && func_02007818(&mUnk_4a4) != 0) {
+            if (mUnk_4a0 < 60 && IsCharacterHandleValid(&mUnk_4a4) != 0) {
                 mUnk_4b0 += mUnk_4ac;
                 mUnk_4ac -= 17;
-                p = func_020077c8(&mUnk_4a4);
+                p = GetCharacterHandlePosition(&mUnk_4a4);
                 v.x = p->x;
                 v.y = p->y;
                 v.z = p->z;
@@ -281,9 +281,9 @@ void Item::func_020023b8() {
             break;
         }
         case 2: {
-            if (mUnk_4a0 < 60 && func_02007818(&mUnk_4a4) != 0) {
+            if (mUnk_4a0 < 60 && IsCharacterHandleValid(&mUnk_4a4) != 0) {
                 e = (60 - mUnk_4a0) << 12;
-                p = func_020077c8(&mUnk_4a4);
+                p = GetCharacterHandlePosition(&mUnk_4a4);
                 u.x = p->x;
                 u.y = p->y;
                 u.z = p->z;
@@ -349,7 +349,7 @@ void Item::func_0200455c() {
     }
     mUnk_8c.mUnk_0e = mUnk_40c;
     mUnk_84 |= 0x100;
-    func_02006fc8(((u8 *) this + 8), mUnk_40e);
+    SetBillboardColor(((u8 *) this + 8), mUnk_40e);
     if (mUnk_494 != 0 && mUnk_494->mUnk_12 == 1) {
         c = mUnk_410;
         n = mUnk_412;
@@ -408,14 +408,14 @@ void Item::func_0200455c() {
     p = vfunc_08();
     Vec3 v = *p;
     v.y += mUnk_4b0;
-    func_0200702c(((u8 *) this + 8), &v);
-    func_020071f8(((u8 *) this + 8), 0, 0, 3, 1, mUnk_41f, 0);
+    SetBillboardPosition(((u8 *) this + 8), &v);
+    SetZSortPolygonAttr(((u8 *) this + 8), 0, 0, 3, 1, mUnk_41f, 0);
     if (mUnk_490 != 0) {
-        func_02007484(((u8 *) this + 8), v.z, 3);
+        DrawOrAddZSort(((u8 *) this + 8), v.z, 3);
     } else if (mUnk_498->mUnk_10 == 1) {
-        func_02007484(((u8 *) this + 8), v.z, 3);
+        DrawOrAddZSort(((u8 *) this + 8), v.z, 3);
     } else if (mUnk_498->mUnk_10 == 0) {
-        func_02007484(((u8 *) this + 8), v.z - 0x1f4000, 3);
+        DrawOrAddZSort(((u8 *) this + 8), v.z - 0x1f4000, 3);
     }
 }
 
@@ -482,7 +482,7 @@ void func_020afb60(Item *a, UnkStruct_02007bc4 *b) {
         a->mUnk_4a0 = 0;
     } else if (v == 1) {
         func_020afc34(a, b);
-        func_02007830(&a->mUnk_4a4, b);
+        SetCharacterHandle(&a->mUnk_4a4, b);
         a->mUnk_4ac = 0x200;
         a->mUnk_4b0 = 0;
         a->mUnk_490 = 1;
@@ -610,7 +610,7 @@ void func_020af688(Unk020af558A *a) {
             v.x = p->x;
             v.y = p->y;
             v.z = p->z;
-            p = func_020077c8(&a->mUnk_a0);
+            p = GetCharacterHandlePosition(&a->mUnk_a0);
             v1 = p->x;
             v2 = p->z;
             v.z -= 0x1000;

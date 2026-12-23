@@ -140,7 +140,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
             break;
         case 1:
             if (AdvanceMove(p, 0x600)) {
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_88();
+                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : 0)->vfunc_88();
                 Vec3 *r = func_02044934();
                 v.x = r->x;
                 v.y = r->y;
@@ -156,14 +156,14 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
             break;
         case 2:
             if (AdvanceMove(p, 0x600) || !func_020043d8()) {
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_91(this);
+                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : 0)->vfunc_91(this);
                 mUnk_418 &= ~0x10;
                 SetState(115);
             } else {
                 v.x = vfunc_76()->x;
                 v.y = vfunc_76()->y - 0x2000;
                 v.z = vfunc_76()->z + 1;
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(v);
+                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(v);
             }
             break;
     }
@@ -182,7 +182,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
             break;
         case 1:
             if (AdvanceMove(p, 0x600)) {
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_89();
+                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : 0)->vfunc_89();
                 Vec3 *r = func_02044934();
                 v.x = r->x;
                 v.y = r->y;
@@ -198,12 +198,12 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
                 v.x = vfunc_76()->x;
                 v.y = vfunc_76()->y - 0x2000;
                 v.z = vfunc_76()->z + 1;
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(v);
+                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(v);
             }
             break;
         case 2:
             if (AdvanceMove(p, 0x600) || !func_020043d8()) {
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_90(this);
+                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : 0)->vfunc_90(this);
                 mUnk_418 &= ~0x10;
                 SetState(115);
             }

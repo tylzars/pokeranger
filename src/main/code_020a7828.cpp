@@ -312,7 +312,7 @@ void func_020a7828(UnkStruct_020a7828 *a) {
     q = *a->mUnk_318->func_v10();
     while (q != NULL) {
         k = a->mUnk_374 - j - 1;
-        func_02007830(&a->mUnk_378[k].mUnk_00, q);
+        SetCharacterHandle(&a->mUnk_378[k].mUnk_00, q);
         a->mUnk_378[k].mUnk_08 = FALSE;
         if (a->mUnk_378[k].mUnk_09 != 0) {
             func_02002e00(data_020f1884, q);

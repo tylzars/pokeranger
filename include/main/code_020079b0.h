@@ -7,9 +7,9 @@ struct Billboard;
 struct Unk02007048B;
 
 // Steps a billboard's animation at its own rate and picks the direction from an angle.
-struct Unk020079b0 {
+struct BillboardAnimator {
     /* 0x00 */ Billboard *mBillboard;
-    /* 0x04 */ Unk02007048B **mUnk_04;
+    /* 0x04 */ Unk02007048B **mDataTable;
     /* 0x08 */ u8 mIsDirectionSet;
     /* 0x09 */ u8 pad_09;
     /* 0x0a */ s16 mAnimId;
@@ -24,4 +24,4 @@ struct Unk020079b0 {
     /* 0x24 */ s32 mUnk_24;
 };
 
-void func_020079b0(Unk020079b0 *anim);
+void ResetBillboardAnimator(BillboardAnimator *anim);

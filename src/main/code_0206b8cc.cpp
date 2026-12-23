@@ -6,7 +6,7 @@ void SetEffectPosBySerial(Unk020655e0 *manager, Unk0206a318C *handle, Vec3 *pos)
     Unk020655e0B *effect = manager->mUnk_0c;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
-            func_0200702c(effect, pos);
+            SetBillboardPosition(effect, pos);
         }
         effect = effect->mUnk_360;
     }

@@ -642,7 +642,7 @@ int UnkStruct_020346f0::func_02043c40() {
 
 int UnkStruct_020346f0::func_02043c00(Unk02003260A *b) {
     if (mKind == 1) {
-        func_02007830((Unk02003260G *) &mUnk_608, b);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, b);
         func_02040fe0(0);
         mUnk_65c = 1;
         SetState(0x4f);
@@ -663,14 +663,14 @@ int UnkStruct_020346f0::func_02043bcc(s32 b) {
 
 void UnkStruct_020346f0::func_02043ba8() {
     if (mKind == 1) {
-        func_02007830((Unk02003260G *) &mUnk_608, 0);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
     }
 }
 
 void UnkStruct_020346f0::func_02043b6c(Unk02003260A *b) {
     if (mKind != 1) {
         mUnk_65b = 0;
-        func_02007830((Unk02003260G *) &mUnk_608, b);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, b);
         if (mState != 0x1e) {
             SetState(0x1e);
         }
@@ -746,7 +746,7 @@ void UnkStruct_020346f0::func_020439cc() {
 }
 
 int UnkStruct_020346f0::func_0204399c(Unk02003260A *b) {
-    func_02007830((Unk02003260G *) &mUnk_608, b);
+    SetCharacterHandle((Unk02003260G *) &mUnk_608, b);
     mUnk_2be = 0;
     SetAnimation(5);
     SetState(0x4e);
@@ -755,7 +755,7 @@ int UnkStruct_020346f0::func_0204399c(Unk02003260A *b) {
 
 int UnkStruct_020346f0::func_020438f4(Unk02003260A *b) {
     if (mState == 0x4c && mStep == 1) {
-        func_02007830((Unk02003260G *) &mUnk_608, b);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, b);
         *(Vec3 *) &mTargetX = func_0205675c(&mUnk_2f8, vfunc_10());
         mUnk_2be = 0;
         if (mUnk_4e4 != 0) {
@@ -1105,9 +1105,9 @@ s32 UnkStruct_020346f0::func_02043270(s32 b) {
 void UnkStruct_020346f0::func_0204321c(Unk02003260A *b) {
     Vec3 *c;
     if (mState != 0x66) {
-        func_02007830((Unk02003260G *) &mUnk_608, b);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, b);
         Vec3 d;
-        c = func_020077c8((Unk02003260G *) &mUnk_608);
+        c = GetCharacterHandlePosition((Unk02003260G *) &mUnk_608);
         d = *c;
         mTargetHeight = d.y;
         mTargetX = d.x;
@@ -1119,7 +1119,7 @@ void UnkStruct_020346f0::func_0204321c(Unk02003260A *b) {
 
 void UnkStruct_020346f0::func_020431d0(Unk02003260A *b, Vec3 *c) {
     if (mState != 0x67) {
-        func_02007830((Unk02003260G *) &mUnk_608, b);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, b);
         mTargetX = c->x;
         mTargetY = c->y;
         mTargetZ = c->z;

@@ -77,7 +77,7 @@ static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
 inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     Vec3 v0;
     Unk02027124B *p;
-    func_020b62ac(func_02006fb8(this), 0x2800, 0x200);
+    func_020b62ac(GetBillboardTexture(this), 0x2800, 0x200);
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     func_02027860_inline(this);
@@ -87,21 +87,21 @@ inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
         p->mUnk_52 &= ~1;
     }
     mUnk_2b8 = func_02066a98(this, data_020e6404);
-    func_020070c8(this, mUnk_2b8);
+    SetBillboardDataAndRestart(this, mUnk_2b8);
     func_020b1468(&v0, 0, 0, 0x800);
-    func_0200702c(this, &v0);
+    SetBillboardPosition(this, &v0);
 }
 
 inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     Vec3 v1;
-    func_02006fb8(this)->mUnk_00 |= 0x20;
+    GetBillboardTexture(this)->mUnk_00 |= 0x20;
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
     mUnk_2b8 = func_02066a98(this, "standObjDesc");
     mUnk_2bc = func_02066a98(this, "hideObjDesc");
-    func_020070c8(this, mUnk_2b8);
+    SetBillboardDataAndRestart(this, mUnk_2b8);
     func_020b1468(&v1, 0, 0, 0x800);
-    func_0200702c(this, &v1);
+    SetBillboardPosition(this, &v1);
 }
 
 CaptureLine::CaptureLine()
@@ -349,7 +349,7 @@ void func_020273bc(CaptureLine *a, s32 b, s32 c, s32 d) {
         p->mUnk_52 &= ~1;
     }
     a->mUnk_55cc.mUnk_2b8 = func_02066a98(&a->mUnk_55cc, data_020e6404);
-    func_020070c8(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
+    SetBillboardDataAndRestart(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
     a->mUnk_5888.mUnk_87 = data_020dc684[func_02026558(a)];
     s32 e = a->mUnk_e200;
     MenuBase *q = data_020f4724->mUnk_09c;

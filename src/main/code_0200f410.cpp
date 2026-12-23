@@ -397,8 +397,8 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
     a->mUnk_680 = 0;
     a->mUnk_684 = 0;
     a->mUnk_688 = 0;
-    func_020079b0(&a->mUnk_68c);
-    func_020079b0(&a->mUnk_6b8);
+    ResetBillboardAnimator(&a->mUnk_68c);
+    ResetBillboardAnimator(&a->mUnk_6b8);
     a->mUnk_6e0 = 0;
     a->mUnk_702 = 0;
     a->mUnk_703 = 0;
@@ -561,14 +561,14 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         }
         func_02005420(&a->mUnk_45c, this, y, data_020dc784, 31, a->mUnk_574, 1);
         Billboard *z = this;
-        func_020079b0(&a->mUnk_68c);
+        ResetBillboardAnimator(&a->mUnk_68c);
         a->mUnk_68c.mBillboard = z;
-        a->mUnk_68c.mUnk_04 = a->mUnk_574;
+        a->mUnk_68c.mDataTable = a->mUnk_574;
         func_020b1468(&v, 0x10000, 0x10000, 0x1000);
         a->mUnk_78 = v.x;
         a->mUnk_7c = v.y;
         a->mUnk_80 = v.z;
-        func_020071f8(&a->mUnk_08, 0, 0, 3, 21, 30, 0);
+        SetZSortPolygonAttr(&a->mUnk_08, 0, 0, 3, 21, 30, 0);
         if (f != 0) {
             a->func_020102f4(f, 0);
         }
@@ -607,7 +607,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         a->mUnk_390.x = w.x;
         a->mUnk_390.y = w.y;
         a->mUnk_390.z = w.z;
-        func_0200702c(&a->mUnk_08, &w);
+        SetBillboardPosition(&a->mUnk_08, &w);
         a->mUnk_3d0 = 0;
         a->mUnk_3dc = a->mUnk_630;
         Vec3 x;
@@ -673,7 +673,7 @@ Player::~Player() {
         a->mUnk_760 = 0;
     }
     if (a->mUnk_6e0 != 0) {
-        func_02006dbc(data_020f1888, a->mUnk_6e0);
+        FreeBillboard(data_020f1888, a->mUnk_6e0);
     }
 }
 
@@ -817,13 +817,13 @@ s32 UnkStruct_02007bc4::func_02012810(s32 b) {
                 mUnk_68c.mIsDirectionSet = 0;
             }
             mUnk_404 = data_020dc87c[c].mUnk_14[mUnk_550->mUnk_04];
-            if (mUnk_68c.mBillboard != 0 && mUnk_68c.mUnk_04[c] != 0) {
-                func_020070c8(mUnk_68c.mBillboard, mUnk_68c.mUnk_04[c]);
+            if (mUnk_68c.mBillboard != 0 && mUnk_68c.mDataTable[c] != 0) {
+                SetBillboardDataAndRestart(mUnk_68c.mBillboard, mUnk_68c.mDataTable[c]);
                 mUnk_68c.mAnimId = c;
                 mUnk_68c.mPrevFrameIndex = -1;
                 mUnk_68c.mFrameIndex = 0;
                 mUnk_68c.mFrameFraction = 0;
-                func_02007960(&mUnk_68c);
+                UpdateBillboardDirection(&mUnk_68c);
             }
             f = 1;
         }
@@ -833,13 +833,13 @@ s32 UnkStruct_02007bc4::func_02012810(s32 b) {
                 mUnk_6b8.mDirectionMode = data_020dc87c[e].mUnk_24;
                 mUnk_6b8.mIsDirectionSet = 0;
             }
-            if (mUnk_6b8.mBillboard != 0 && mUnk_6b8.mUnk_04[e] != 0) {
-                func_020070c8(mUnk_6b8.mBillboard, mUnk_6b8.mUnk_04[e]);
+            if (mUnk_6b8.mBillboard != 0 && mUnk_6b8.mDataTable[e] != 0) {
+                SetBillboardDataAndRestart(mUnk_6b8.mBillboard, mUnk_6b8.mDataTable[e]);
                 mUnk_6b8.mAnimId = e;
                 mUnk_6b8.mPrevFrameIndex = -1;
                 mUnk_6b8.mFrameIndex = 0;
                 mUnk_6b8.mFrameFraction = 0;
-                func_02007960(&mUnk_6b8);
+                UpdateBillboardDirection(&mUnk_6b8);
             }
         }
     }
@@ -1527,7 +1527,7 @@ s32 UnkStruct_02007bc4::func_02010d84() {
 s32 UnkStruct_02007bc4::func_02010d18() {
     if (mUnk_2f8 != 0 && mUnk_2f8->mUnk_08 == 61 && mUnk_600 != 0 && (mUnk_5f0 == 1 || ((u32) (mUnk_5f0 - 3) <= 3)) &&
         func_020117bc() != 0) {
-        func_0200ee28();
+        EnterState63();
         return 1;
     }
     return 0;
@@ -1800,10 +1800,10 @@ void UnkStruct_02007bc4::func_0201044c() {
             mUnk_760 = 0;
         }
         if (mUnk_6e0 != 0) {
-            func_02006dbc(data_020f1888, mUnk_6e0);
+            FreeBillboard(data_020f1888, mUnk_6e0);
             mUnk_6e0 = 0;
         }
-        func_020079b0(&mUnk_6b8);
+        ResetBillboardAnimator(&mUnk_6b8);
         if (mUnk_550->mUnk_05 != 0) {
             mUnk_8c |= 4;
         } else {
@@ -1821,7 +1821,7 @@ void UnkStruct_02007bc4::func_020102f4(s32 b, s32 c) {
             func_0201044c();
         }
         if (b != 0) {
-            mUnk_6e0 = func_02006e80(data_020f1888);
+            mUnk_6e0 = AllocBillboard(data_020f1888);
             if (mUnk_6e0 != 0) {
                 const Unk0200f410 *e = &data_020dc748[b];
                 const void *d = e->mUnk_04;
@@ -1834,11 +1834,11 @@ void UnkStruct_02007bc4::func_020102f4(s32 b, s32 c) {
                 q->mUnk_70 = v.x;
                 q->mUnk_74 = v.y;
                 q->mUnk_78 = v.z;
-                func_020071f8(mUnk_6e0, 0, 0, 3, 21, 30, 0);
+                SetZSortPolygonAttr(mUnk_6e0, 0, 0, 3, 21, 30, 0);
                 Billboard *p = mUnk_6e0;
-                func_020079b0(&mUnk_6b8);
+                ResetBillboardAnimator(&mUnk_6b8);
                 mUnk_6b8.mBillboard = p;
-                mUnk_6b8.mUnk_04 = mUnk_76c;
+                mUnk_6b8.mDataTable = mUnk_76c;
             }
         }
     }
@@ -1849,10 +1849,10 @@ void UnkStruct_02007bc4::func_020102f4(s32 b, s32 c) {
 
 void UnkStruct_02007bc4::func_020102b4() {
     if (mUnk_6e0 != 0) {
-        func_02006dbc(data_020f1888, mUnk_6e0);
+        FreeBillboard(data_020f1888, mUnk_6e0);
         mUnk_6e0 = 0;
     }
-    func_020079b0(&mUnk_6b8);
+    ResetBillboardAnimator(&mUnk_6b8);
 }
 
 void UnkStruct_02007bc4::func_02010184() {
@@ -1861,7 +1861,7 @@ void UnkStruct_02007bc4::func_02010184() {
         func_020102b4();
     }
     if (mUnk_574[19] != 0) {
-        mUnk_6e0 = func_02006e80(data_020f1888);
+        mUnk_6e0 = AllocBillboard(data_020f1888);
         if (mUnk_6e0 != 0) {
             func_02005450(mUnk_6e0, mUnk_574, 31, 1);
             func_020b1468(&v, 0x10000, 0x10000, 0x1000);
@@ -1869,20 +1869,20 @@ void UnkStruct_02007bc4::func_02010184() {
             q->mUnk_70 = v.x;
             q->mUnk_74 = v.y;
             q->mUnk_78 = v.z;
-            func_020071f8(mUnk_6e0, 0, 0, 3, 21, 30, 0);
+            SetZSortPolygonAttr(mUnk_6e0, 0, 0, 3, 21, 30, 0);
             Billboard *p = mUnk_6e0;
-            func_020079b0(&mUnk_6b8);
+            ResetBillboardAnimator(&mUnk_6b8);
             mUnk_6b8.mBillboard = p;
-            mUnk_6b8.mUnk_04 = mUnk_574;
+            mUnk_6b8.mDataTable = mUnk_574;
             if (mUnk_6b8.mBillboard != 0) {
-                Unk02007048B *r = mUnk_6b8.mUnk_04[19];
+                Unk02007048B *r = mUnk_6b8.mDataTable[19];
                 if (r != 0) {
-                    func_020070c8(mUnk_6b8.mBillboard, r);
+                    SetBillboardDataAndRestart(mUnk_6b8.mBillboard, r);
                     mUnk_6b8.mAnimId = 19;
                     mUnk_6b8.mPrevFrameIndex = -1;
                     mUnk_6b8.mFrameIndex = 0;
                     mUnk_6b8.mFrameFraction = 0;
-                    func_02007960(&mUnk_6b8);
+                    UpdateBillboardDirection(&mUnk_6b8);
                 }
             }
         }

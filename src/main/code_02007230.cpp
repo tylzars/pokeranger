@@ -8,7 +8,7 @@ static inline void WritePolygonAttrRegister(u32 light, u32 polygonMode, u32 cull
     reg_G3_POLYGON_ATTR = (polygonMode << 4) | light | (cullMode << 6) | miscFlags | (polygonId << 24) | (alpha << 16);
 }
 
-void func_02007230(Unk02007230 *current, Unk02007230 *attr, u32 polygonId) {
+void WritePolygonAttr(PolygonAttr *current, PolygonAttr *attr, u32 polygonId) {
     if (attr->mIsSet != 0) {
         WritePolygonAttrRegister(current->mLight = attr->mLight, current->mPolygonMode = attr->mPolygonMode,
                                  current->mCullMode = attr->mCullMode, current->mPolygonId = polygonId,

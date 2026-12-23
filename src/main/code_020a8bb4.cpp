@@ -47,9 +47,9 @@ static inline s32 func_020a92d8_inline2(FSFile *f) {
 inline DemoArrow::DemoArrow(char *a) : EffectBase(a) {
     Vec3 v;
     mUnk_2b8 = func_02066a98(this, "standObjDesc");
-    func_020070c8(this, mUnk_2b8);
+    SetBillboardDataAndRestart(this, mUnk_2b8);
     func_020b1468(&v, 0, 0, 0x800);
-    func_0200702c(this, &v);
+    SetBillboardPosition(this, &v);
     func_020669d8(this, 21);
 }
 
@@ -240,7 +240,7 @@ UnkStruct_020a7828::~UnkStruct_020a7828() {
 void func_020a8e64(UnkStruct_020a7828 *a) {
     s32 i;
     for (i = 0; i < a->mUnk_374; i++) {
-        Unk02003260A *p = func_02007818(&a->mUnk_378[i]) != 0 ? a->mUnk_378[i].mUnk_00.mUnk_00 : 0;
+        Unk02003260A *p = IsCharacterHandleValid(&a->mUnk_378[i]) != 0 ? a->mUnk_378[i].mUnk_00.mUnk_00 : 0;
         if (p != 0 && a->mUnk_378[i].mUnk_09 != 0) {
             Vec3 v = *p->vfunc_130();
             v.x = a->mUnk_378[i].mUnk_0c;
@@ -252,7 +252,7 @@ void func_020a8e64(UnkStruct_020a7828 *a) {
 
 void func_020a8df0(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c) {
     Unk020a7828G *g = &a->mUnk_378[c - 1];
-    Unk02003260A *p = func_02007818(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
     if (p != 0) {
         func_02002e00(data_020f1884, p);
         a->mUnk_378[c - 1].mUnk_09 = 1;
@@ -263,7 +263,7 @@ void func_020a8df0(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c) {
 
 void func_020a8d60(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c, s32 d, s32 e, s32 f) {
     Unk020a7828G *g = &a->mUnk_378[c - 1];
-    Unk02003260A *p = func_02007818(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
     if (p != 0) {
         Vec3 v;
         Vec3 t = b->mUnk_19ec;
@@ -280,7 +280,7 @@ void func_020a8d60(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c, s32 d, s
 
 void func_020a8d10(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c) {
     Unk020a7828G *g = &a->mUnk_378[c - 1];
-    Unk02003260A *p = func_02007818(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
     if (p != 0) {
         func_02002e6c(data_020f1884, p);
         p->vfunc_ec();
@@ -290,7 +290,7 @@ void func_020a8d10(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c) {
 
 void func_020a8cb4(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c, s32 d) {
     Unk020a7828G *g = &a->mUnk_378[c - 1];
-    Unk02003260A *p = func_02007818(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
+    Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mUnk_00.mUnk_00 : 0;
     if (p != 0) {
         func_02002e6c(data_020f1884, p);
         ((UnkStruct_020346f0 *) p)->func_020434d4(d);
@@ -302,7 +302,7 @@ void func_020a8cb4(UnkStruct_020a7828 *a, UnkStruct_0204774c *b, s32 c, s32 d) {
 s32 func_020a8c6c(UnkStruct_020a7828 *a, UnkStruct_0204774c *b) {
     s32 i;
     for (i = 0; i < a->mUnk_374; i++) {
-        if (func_02007818(&a->mUnk_378[i]) != 0 && a->mUnk_378[i].mUnk_08 != 0) {
+        if (IsCharacterHandleValid(&a->mUnk_378[i]) != 0 && a->mUnk_378[i].mUnk_08 != 0) {
             return 0;
         }
     }
@@ -313,13 +313,13 @@ void func_020a8bf0(UnkStruct_020a7828 *a) {
     s32 i;
     for (i = 0; i < a->mUnk_374; i++) {
         Unk020a7828G *g = &a->mUnk_378[i];
-        Unk02003260A *p = func_02007818(g) != 0 ? a->mUnk_378[i].mUnk_00.mUnk_00 : 0;
+        Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? a->mUnk_378[i].mUnk_00.mUnk_00 : 0;
         if (p != 0 && a->mUnk_378[i].mUnk_08 != 0 && ((UnkStruct_020346f0 *) p)->func_020434c0() != 0) {
             a->mUnk_378[i].mUnk_08 = 0;
             if (p != 0) {
                 p->vfunc_04();
             }
-            func_02007830(&g->mUnk_00, 0);
+            SetCharacterHandle(&g->mUnk_00, 0);
         }
     }
 }

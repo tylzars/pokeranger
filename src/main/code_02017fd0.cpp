@@ -3,7 +3,7 @@
 
 void func_02017fd0(Unk02017fd0 *member) {
     member->mUnk_00 = 0;
-    func_02007830(&member->mUnk_04, 0);
+    SetCharacterHandle(&member->mUnk_04, 0);
     member->mUnk_0c = 0;
     member->mUnk_0e = 0;
     member->mUnk_10 = 0;

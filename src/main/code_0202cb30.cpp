@@ -360,7 +360,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
         }
     }
     a->vfunc_74(v);
-    func_0200702c(&a->mUnk_08, &v);
+    SetBillboardPosition(&a->mUnk_08, &v);
     a->mUnk_5f4 = b->mUnk_18;
     a->mHomePosition.x = v.x;
     a->mHomePosition.y = v.y;
@@ -583,7 +583,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         }
     }
     func_020053c8((Character *) a, a->mAnimation);
-    func_02007048((Billboard *) ((u8 *) a + 8));
+    ResetBillboardAnim((Billboard *) ((u8 *) a + 8));
     a->mFacing = 0;
     a->FaceHeading();
 }
@@ -613,7 +613,7 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     n *= (c & 0x7c00) >> 10;
     d = func_020b11c4();
     s32 q = FX_DivS32(n, 31);
-    func_02006fc8((u8 *) a + 8, (u16) ((q << 10) | (r | (d << 5))));
+    SetBillboardColor((u8 *) a + 8, (u16) ((q << 10) | (r | (d << 5))));
     a->mUnk_a2 = a->mUnk_40c;
     a->mUnk_8c |= 0x100;
     u8 t = a->mUnk_412;
@@ -623,11 +623,11 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     if (a->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        func_020071f8((Unk020071f8 *) ((u8 *) a + 8), 0, 2, 3, 16, a->mUnk_41f, 0);
+        SetZSortPolygonAttr((Unk020071f8 *) ((u8 *) a + 8), 0, 2, 3, 16, a->mUnk_41f, 0);
     } else {
-        func_020071f8((u8 *) a + 8, 0, 0, 3, 16, a->mUnk_41f, 0);
+        SetZSortPolygonAttr((u8 *) a + 8, 0, 0, 3, 16, a->mUnk_41f, 0);
     }
-    func_02007484((u8 *) a + 8, a->vfunc_76()->z, 3);
+    DrawOrAddZSort((u8 *) a + 8, a->vfunc_76()->z, 3);
 }
 
 void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
@@ -645,9 +645,9 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     }
     Vec3 v = a->mPositionHistory[i];
     Vec3 w = *a->vfunc_76();
-    func_0200702c((u8 *) a + 8, &v);
+    SetBillboardPosition((u8 *) a + 8, &v);
     func_01ff838c((Billboard *) ((u8 *) a + 8));
-    func_0200702c((u8 *) a + 8, &w);
+    SetBillboardPosition((u8 *) a + 8, &w);
 }
 
 #pragma thumb off

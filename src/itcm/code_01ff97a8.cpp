@@ -65,9 +65,9 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         p->mUnk_84 |= 0x100;
     }
     n3 = a->mUnk_40e;
-    func_02006fc8(&a->mUnk_08, n3);
+    SetBillboardColor(&a->mUnk_08, n3);
     if (a->mUnk_6e0 != 0) {
-        func_02006fc8(a->mUnk_6e0, n3);
+        SetBillboardColor(a->mUnk_6e0, n3);
     }
     b = a->mUnk_702;
     n = a->mUnk_410;
@@ -195,24 +195,24 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         b = 0;
     }
     a->mUnk_505 = b;
-    func_0200702c(&a->mUnk_08, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&q));
+    SetBillboardPosition(&a->mUnk_08, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&q));
     if (a->mUnk_614 != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        func_020071f8(&a->mUnk_08, 0, 2, 3, 21, u, 0);
+        SetZSortPolygonAttr(&a->mUnk_08, 0, 2, 3, 21, u, 0);
     } else {
-        func_020071f8(&a->mUnk_08, 0, 0, 3, 21, u, 0);
+        SetZSortPolygonAttr(&a->mUnk_08, 0, 0, 3, 21, u, 0);
     }
-    func_02007484(&a->mUnk_08, q.z, 3);
+    DrawOrAddZSort(&a->mUnk_08, q.z, 3);
     if (a->mUnk_6e0 != 0) {
-        func_0200702c(a->mUnk_6e0, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&w));
+        SetBillboardPosition(a->mUnk_6e0, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline(&w));
         if (a->mUnk_614 != 0) {
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
             G3X_SetToonTable(func_02005c60());
-            func_020071f8(a->mUnk_6e0, 0, 2, 3, 21, u, 0);
+            SetZSortPolygonAttr(a->mUnk_6e0, 0, 2, 3, 21, u, 0);
         } else {
-            func_020071f8(a->mUnk_6e0, 0, 0, 3, 21, u, 0);
+            SetZSortPolygonAttr(a->mUnk_6e0, 0, 0, 3, 21, u, 0);
         }
-        func_02007484(a->mUnk_6e0, a->vfunc_130()->z - 10, 3);
+        DrawOrAddZSort(a->mUnk_6e0, a->vfunc_130()->z - 10, 3);
     }
 }

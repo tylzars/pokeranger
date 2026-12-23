@@ -800,13 +800,13 @@ void func_0209b7a8(UnkStruct_020a2fb4 *a, s32 b, s32 c, s32 d) {
             Unk02003260A *o = func_02003758(data_020f1884, r);
             e.mUnk_30.mUnk_00[i].mUnk_00 = o->vfunc_10();
             e.mUnk_30.mUnk_00[i].mUnk_09 = 1;
-            func_02007830(&e.mUnk_30.mUnk_00[i].mUnk_0c, o);
+            SetCharacterHandle(&e.mUnk_30.mUnk_00[i].mUnk_0c, o);
             e.mUnk_30.mUnk_00[i].mUnk_04 = o->vfunc_138();
             e.mUnk_30.mUnk_00[i].mUnk_08 = (o->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
         } else {
             e.mUnk_30.mUnk_00[i].mUnk_00 = r & 0xffffff;
             e.mUnk_30.mUnk_00[i].mUnk_09 = 0;
-            func_02007830(&e.mUnk_30.mUnk_00[i].mUnk_0c, 0);
+            SetCharacterHandle(&e.mUnk_30.mUnk_00[i].mUnk_0c, 0);
             e.mUnk_30.mUnk_00[i].mUnk_04 = 0x3244;
             e.mUnk_30.mUnk_00[i].mUnk_08 = 0;
         }
@@ -831,7 +831,7 @@ void func_0209b7a0(Unk0209b244B *a) {
 }
 
 void func_0209b788(Unk0209b244B *a, Unk02003260A *b) {
-    func_02007830(&a->mUnk_154, b);
+    SetCharacterHandle(&a->mUnk_154, b);
     func_020a52fc((UnkStruct_020a2fb4 *) a);
 }
 
@@ -1033,7 +1033,7 @@ s32 func_0209b2f0(Unk0209b1a4 *a, s32 b, s32 c, Unk02003260A *d) {
     Unk0209b244B *e = (Unk0209b244B *) func_0209b0fc(a, &a->mUnk_0c);
     if (e != 0) {
         e->mUnk_160 = c;
-        func_02007830(&e->mUnk_154, d);
+        SetCharacterHandle(&e->mUnk_154, d);
         e->mUnk_0c = 1;
         func_0209b244(a, e, b);
         func_0209b108(a, a, (Unk0209b118 *) e);

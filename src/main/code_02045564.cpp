@@ -58,8 +58,8 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
                 if (setChanged != 0) {
                     SetSegmentAnimation(chain, animSet, index, (chain->mFlags & 2) != 0 ? 1 : noAdvance);
                 }
-                func_02007960((Unk020079b0 *) &chain->mUnk_214[index]);
-                func_0200783c((Unk020079b0 *) &chain->mUnk_214[index]);
+                UpdateBillboardDirection((BillboardAnimator *) &chain->mUnk_214[index]);
+                AdvanceBillboardAnimator((BillboardAnimator *) &chain->mUnk_214[index]);
             }
         }
     }

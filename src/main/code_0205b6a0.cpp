@@ -700,7 +700,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *
     mUnk_84 = b;
     mUnk_88 = (Unk02003260G *) __cxa_vec_new(mUnk_80, 8, 0, (void (*)(void *)) func_02003ca0, 0);
     for (i = 0; i < mUnk_80; i++) {
-        func_02007830(&mUnk_88[i], func_02003758(data_020f1884, mUnk_84[i].mUnk_00));
+        SetCharacterHandle(&mUnk_88[i], func_02003758(data_020f1884, mUnk_84[i].mUnk_00));
     }
     for (i = 0; i < 9; i++) {
         mUnk_8c[i].mUnk_04 = data_020ddb98[i].mUnk_00;
@@ -750,9 +750,9 @@ void MapSpecialDragonFire::func_0205d254(s32 a) {
     if (n != 0) {
         for (i = 0; i < mUnk_80; i++) {
             if (a == mUnk_84[i].mUnk_02) {
-                if (func_02007818(&mUnk_88[i]) != 0) {
+                if (IsCharacterHandleValid(&mUnk_88[i]) != 0) {
                     Unk02003260G *g = &mUnk_88[i];
-                    Unk02003260A *o = func_02007818(g) != 0 ? g->mUnk_00 : z;
+                    Unk02003260A *o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : z;
                     func_020914f8((Yakumono *) o, 1, n);
                 }
             }
@@ -1515,8 +1515,8 @@ static inline BOOL func_0205bd74_inline() {
 }
 
 Unk02003260A *MapSpecialZero1::func_v26() {
-    if (func_02007818(&mUnk_80) != 0) {
-        if (func_02007818(&mUnk_80) != 0) {
+    if (IsCharacterHandleValid(&mUnk_80) != 0) {
+        if (IsCharacterHandleValid(&mUnk_80) != 0) {
             return mUnk_80.mUnk_00;
         }
         return 0;
@@ -1541,7 +1541,7 @@ Unk02003260A *MapSpecialZero1::func_v26() {
             return 0;
         }
         o = (Unk02003260A *) func_0205bea8(mUnk_08, &w);
-        func_02007830(&mUnk_80, o);
+        SetCharacterHandle(&mUnk_80, o);
         return o;
     }
     return 0;

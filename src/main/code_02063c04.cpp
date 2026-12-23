@@ -93,9 +93,9 @@ inline HSN::HeapExp::~HeapExp() {}
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574(&mUnk_8c);
+    InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
-    func_02006f38(this);
+    InitBillboard(this);
 }
 
 inline Billboard::~Billboard() {
@@ -142,11 +142,11 @@ UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
     u.z = t2.z;
     func_020b144c(&mUnk_56c.mUnk_10, &u);
     func_020b1468(&t3, 0, 0, 0x800);
-    func_0200702c(&mUnk_00c, &t3);
+    SetBillboardPosition(&mUnk_00c, &t3);
     func_020b1468(&t4, 0, 0, 0x800);
-    func_0200702c(&mUnk_2bc, &t4);
-    func_02006fb8(&mUnk_00c)->mUnk_00 |= 0x20;
-    func_02006fb8(&mUnk_2bc)->mUnk_00 |= 0x20;
+    SetBillboardPosition(&mUnk_2bc, &t4);
+    GetBillboardTexture(&mUnk_00c)->mUnk_00 |= 0x20;
+    GetBillboardTexture(&mUnk_2bc)->mUnk_00 |= 0x20;
     func_02063c64(a);
 }
 
@@ -168,8 +168,8 @@ void UnkStruct_02063c04::func_020641a4() {
 }
 
 void UnkStruct_02063c04::func_02064184() {
-    func_020b6468(func_02006fb8(&mUnk_00c));
-    func_020b6468(func_02006fb8(&mUnk_2bc));
+    func_020b6468(GetBillboardTexture(&mUnk_00c));
+    func_020b6468(GetBillboardTexture(&mUnk_2bc));
 }
 
 s32 UnkStruct_02063c04::func_02064164() {
@@ -196,8 +196,8 @@ void UnkStruct_02063c04::func_02063fbc() {
             }
             Vec3 v = mUnk_5c0;
             v.y = v.y + mUnk_5bc;
-            func_0200702c(&mUnk_00c, &v);
-            func_0200702c(&mUnk_2bc, &v);
+            SetBillboardPosition(&mUnk_00c, &v);
+            SetBillboardPosition(&mUnk_2bc, &v);
             if (mUnk_5b4 < 0x1e000) {
                 mUnk_5b4 = mUnk_5b4 + 0x1e00;
             }
@@ -291,19 +291,19 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
         func_020d59ac(s, data_020dde0c[a].mUnk_04);
         func_020d5918(s, "ObjDesc");
         v = (Unk02007048B *) func_020b4fb0(mUnk_000, s);
-        func_020070c8(&mUnk_00c, v);
+        SetBillboardDataAndRestart(&mUnk_00c, v);
         func_020b1468(&t, 0, data_020dde0c[a].mUnk_15 << 9, 0x800);
         mUnk_5c0.x = t.x;
         mUnk_5c0.y = t.y;
         mUnk_5c0.z = t.z;
         mUnk_5c0.y += 0x100;
-        func_0200702c(&mUnk_00c, &mUnk_5c0);
+        SetBillboardPosition(&mUnk_00c, &mUnk_5c0);
         func_020021e8(&mUnk_00c.mUnk_2a0, (u32) mUnk_00c.mUnk_30, data_020dde0c[a].mUnk_10);
         func_01ff8b04(&mUnk_00c);
         s32 r = data_020dde0c[a].mUnk_11;
         if (r != -1) {
-            func_020070c8(&mUnk_2bc, v);
-            func_0200702c(&mUnk_2bc, &mUnk_5c0);
+            SetBillboardDataAndRestart(&mUnk_2bc, v);
+            SetBillboardPosition(&mUnk_2bc, &mUnk_5c0);
             func_020021e8(&mUnk_2bc.mUnk_2a0, (u32) mUnk_2bc.mUnk_30, b + r);
             func_01ff8b04(&mUnk_2bc);
             mUnk_5d0 = 1;

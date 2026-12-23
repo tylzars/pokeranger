@@ -20,7 +20,7 @@
 #pragma thumb on
 
 static inline UnkStruct_02007bc4 *func_02017b74_inline(Unk02017a30 *a, u32 b) {
-    if (func_02007818((u8 *) &a->mUnk_24[b] + 4)) {
+    if (IsCharacterHandleValid((u8 *) &a->mUnk_24[b] + 4)) {
         return a->mUnk_24[b].mUnk_04.mUnk_00;
     }
     return 0;
@@ -55,13 +55,13 @@ s32 func_020178c4(Unk02017a30 *party) {
     for (i = 0; i < party->mUnk_20; i++) {
         if (party->mUnk_24[i].mUnk_00 == 1) {
             u16 tag;
-            if (func_02007818((u8 *) &party->mUnk_24[i] + 4)) {
+            if (IsCharacterHandleValid((u8 *) &party->mUnk_24[i] + 4)) {
                 tag = func_02017b74_inline(party, i)->mUnk_478;
             } else {
                 tag = party->mUnk_24[i].mUnk_0e;
             }
             if (tag != 0xff00) {
-                if (func_02007818((u8 *) &party->mUnk_24[i] + 4)) {
+                if (IsCharacterHandleValid((u8 *) &party->mUnk_24[i] + 4)) {
                     tag = func_02017b74_inline(party, i)->mUnk_478;
                 } else {
                     tag = party->mUnk_24[i].mUnk_0e;
@@ -160,7 +160,7 @@ void func_0201772c(Unk02017a30 *a, s32 b, s32 c) {
         }
         a->mUnk_24[b].mUnk_34.mUnk_31 = f;
         p = &a->mUnk_24[b].mUnk_04.mUnk_00;
-        o = func_02007818(p) ? *p : 0;
+        o = IsCharacterHandleValid(p) ? *p : 0;
         if (o != 0) {
             if (f) {
                 o->mUnk_418 |= 0x01000000;
@@ -290,7 +290,7 @@ s32 AddPlayerCharacter(Unk02017a30 *party, Unk02003260A *character, s32 index) {
         entry.mUnk_18.mUnk_00.z = 0;
         entry.mUnk_24 = 0;
         i = party->InsertPlayerMember(&entry, character->mUnk_478, index);
-        func_02007830((Unk02003260G *) &party->mUnk_24[i].mUnk_04, character);
+        SetCharacterHandle((Unk02003260G *) &party->mUnk_24[i].mUnk_04, character);
         ((UnkStruct_02007bc4 *) character)->vfunc_190(i);
         character->vfunc_38(party->mUnk_00);
         return i;

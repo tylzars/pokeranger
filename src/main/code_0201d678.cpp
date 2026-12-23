@@ -4,7 +4,7 @@
 #pragma thumb off
 void ResetBgHandle(BgHandle *handle) {
     SetBgHandleRegistered(handle, FALSE);
-    handle->mUnk_06 = -1;
-    handle->mUnk_08 = 0x1000;
+    handle->mBg = -1;
+    handle->mPriority = 0x1000;
 }
 #pragma thumb on

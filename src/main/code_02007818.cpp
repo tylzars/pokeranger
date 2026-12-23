@@ -1,19 +1,19 @@
 #include "main/code_02007818.h"
 
-void func_02007830(Unk02003260G *handle, Unk02003260A *object) {
+void SetCharacterHandle(Unk02003260G *handle, Unk02003260A *object) {
     handle->mUnk_00 = object;
     if (object != NULL) {
         handle->mUnk_04 = object->mUnk_04;
     }
 }
 
-s32 func_02007818(void *a) {
-    Unk02003260G *x = (Unk02003260G *) a;
-    BOOL r = FALSE;
-    if (x->mUnk_00 != NULL) {
-        if (x->mUnk_04 == x->mUnk_00->mUnk_04) {
-            r = TRUE;
+BOOL IsCharacterHandleValid(void *self) {
+    Unk02003260G *handle = (Unk02003260G *) self;
+    BOOL valid = FALSE;
+    if (handle->mUnk_00 != NULL) {
+        if (handle->mUnk_04 == handle->mUnk_00->mUnk_04) {
+            valid = TRUE;
         }
     }
-    return r;
+    return valid;
 }

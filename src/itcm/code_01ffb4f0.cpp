@@ -399,7 +399,7 @@ extern "C" void func_01ffb8b4(MapBg *mapBg) {
 extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
     s32 scrollX;
     s32 scrollY;
-    if ((mapBg->mUnk_04 != 0) ? mapBg->mUnk_05 : 0) {
+    if ((mapBg->mIsRegistered != 0) ? mapBg->mIsSetUp : 0) {
         Unk02053f70D dispCnt;
         volatile Unk02053f70D dispCntRead;
         dispCntRead.mUnk_00 = reg_GX_DISPCNT;
@@ -419,10 +419,10 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
     }
     if (func_02054d94(mapBg)) {
         if (mapBg->mUnk_40 == 0) {
-            func_0201d5c4(mapBg);
+            ActivateBgHandle(mapBg);
             mapBg->mUnk_40 = TRUE;
         }
-        if ((mapBg->mUnk_04 != 0) ? mapBg->mUnk_05 : 0) {
+        if ((mapBg->mIsRegistered != 0) ? mapBg->mIsSetUp : 0) {
             s32 loaded = TRUE;
             if (func_0205459c(mapBg, scrollX, scrollY) == 0) {
                 loaded = FALSE;

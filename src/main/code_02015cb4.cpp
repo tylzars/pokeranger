@@ -528,8 +528,8 @@ s32 GetFollowPosition(Unk02017a30 *party, s32 member, Vec3 *output, u8 d, u8 e, 
         *output = *func_020162ac_inline4(s);
     } else {
         void *h = &party->mUnk_24[member].mUnk_04;
-        if (func_02007818(h)) {
-            *output = *func_020077c8((Unk02003260G *) h);
+        if (IsCharacterHandleValid(h)) {
+            *output = *GetCharacterHandlePosition((Unk02003260G *) h);
         } else {
             *output = *func_020162ac_inline3(party);
         }
@@ -604,7 +604,7 @@ s32 Unk02017a30::func_02016144(s32 b) {
                 if ((f & 2) == 0 && (f & 4) == 0) {
                     r = 1;
                     Unk02003260A **h = (Unk02003260A **) &mUnk_24[b].mUnk_04;
-                    Unk02003260A *o = func_02007818(h) ? *h : 0;
+                    Unk02003260A *o = IsCharacterHandleValid(h) ? *h : 0;
                     if (o != 0) {
                         if (o->vfunc_94(&n->mUnk_0c, o->mUnk_3ec)) {
                             r = 0;
@@ -687,7 +687,7 @@ void func_02015d6c(Unk02017a30 *party) {
     Unk02017a30C *v5 = (Unk02017a30C *) t5;
     for (i = 1; i < party->mUnk_20; i++) {
         Unk02017a30B *e = &party->mUnk_24[i];
-        if (func_02007818(&e->mUnk_04)) {
+        if (IsCharacterHandleValid(&e->mUnk_04)) {
             wanted = i * party->mSpacing;
             s32 v8 = 0;
             Unk02017a30C *v9 = e->mUnk_14.mUnk_00;
@@ -700,7 +700,7 @@ void func_02015d6c(Unk02017a30 *party) {
             if (v8 != 0) {
                 Unk02017a30C *m = v9->mNewer;
                 if (v9->mUnk_1c != 0) {
-                    Vec3 *p = func_020077c8((Unk02003260G *) &e->mUnk_04);
+                    Vec3 *p = GetCharacterHandlePosition((Unk02003260G *) &e->mUnk_04);
                     Vec3 *q = &v9->mUnk_0c;
                     v1 = *q;
                     v2 = *p;
@@ -796,7 +796,8 @@ void func_02015cb4(Unk02017a30 *party) {
     Unk02003260A *z = 0;
     for (u32 i = 0; i < party->mUnk_20; i++) {
         if (party->mUnk_24[i].mUnk_00 == 1) {
-            Unk02003260A *o = func_02007818((u8 *) &party->mUnk_24[i] + 4) ? party->mUnk_24[i].mUnk_04.mUnk_00 : z;
+            Unk02003260A *o =
+                IsCharacterHandleValid((u8 *) &party->mUnk_24[i] + 4) ? party->mUnk_24[i].mUnk_04.mUnk_00 : z;
             if (o) {
                 Unk02040018E *p = o->mUnk_2f8;
                 if (p) {

@@ -46,7 +46,7 @@ extern "C" void func_01ff838c(Billboard *billboard) {
     if ((billboard->mUnk_84 & 0x80) == 0) {
         func_01ff8b04(billboard);
     }
-    func_02006fd0(billboard);
+    UpdateBillboardPalette(billboard);
     texAddress = func_020b63b8((Unk020b63a0 *) &billboard->mUnk_3c);
     paletteAddress = billboard->mUnk_48;
     if (paletteAddress == 0) {

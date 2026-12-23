@@ -37,8 +37,8 @@ void func_02067e28(PolygonEffect *effect) {
     } else {
         depth = 0;
     }
-    func_020071f8((Unk020071f8 *) effect, 0, 0, 3, 0, 30, 0);
-    func_02007484(effect, depth, 3);
+    SetZSortPolygonAttr((Unk020071f8 *) effect, 0, 0, 3, 0, 30, 0);
+    DrawOrAddZSort(effect, depth, 3);
 }
 
 void func_02067e08(PolygonEffect *effect) {

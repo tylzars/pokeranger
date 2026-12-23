@@ -8,17 +8,17 @@
 
 void SetBgHandleRegistered(BgHandle *handle, int registered) {
     if (registered) {
-        if (handle->mUnk_04 == 0) {
+        if (handle->mIsRegistered == 0) {
             AddBgHandle(gBgHandleEntries, handle);
         }
-        handle->mUnk_04 = TRUE;
+        handle->mIsRegistered = TRUE;
     } else {
-        if (handle->mUnk_04 != 0) {
-            if (handle->mUnk_04 != 0 ? handle->mUnk_05 : 0) {
-                func_0201d5a8(*handle);
+        if (handle->mIsRegistered != 0) {
+            if (handle->mIsRegistered != 0 ? handle->mIsSetUp : 0) {
+                DeactivateBgHandle(*handle);
             }
             RemoveBgHandle(gBgHandleEntries, handle);
         }
-        handle->mUnk_04 = FALSE;
+        handle->mIsRegistered = FALSE;
     }
 }

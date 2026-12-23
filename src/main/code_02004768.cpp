@@ -102,14 +102,14 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
         } else {
             p = a->mUnk_448 % 120;
             if (p == 0) {
-                func_020075cc(&a->mUnk_420, 0x5014, 31, 60);
+                StartColorFade(&a->mUnk_420, 0x5014, 31, 60);
             } else if (p == 60) {
-                func_020075cc(&a->mUnk_420, 0x5014, 0, 60);
+                StartColorFade(&a->mUnk_420, 0x5014, 0, 60);
             }
             func_01ff90a0(&a->mUnk_420);
             a->mUnk_448++;
-            a->mUnk_410 = a->mUnk_420.mUnk_04;
-            a->mUnk_412 = a->mUnk_420.mUnk_06;
+            a->mUnk_410 = a->mUnk_420.mEndColor;
+            a->mUnk_412 = a->mUnk_420.mAlpha;
         }
     }
     if ((a->mUnk_41c & 0xc) > 0 && (a->mUnk_448 & 31) == 0 && a->mUnk_44b == 0) {
@@ -150,14 +150,14 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
         } else {
             p = a->mUnk_44a % 16;
             if (p == 0) {
-                func_020075cc(&a->mUnk_434, 31, 31, 8);
+                StartColorFade(&a->mUnk_434, 31, 31, 8);
             } else if (p == 8) {
-                func_020075cc(&a->mUnk_434, 31, 0, 8);
+                StartColorFade(&a->mUnk_434, 31, 0, 8);
             }
             func_01ff90a0(&a->mUnk_434);
             a->mUnk_44a++;
-            a->mUnk_410 = a->mUnk_434.mUnk_04;
-            a->mUnk_412 = a->mUnk_434.mUnk_06;
+            a->mUnk_410 = a->mUnk_434.mEndColor;
+            a->mUnk_412 = a->mUnk_434.mAlpha;
         }
     }
     if (a->mUnk_44b != ((a->mUnk_418 & 0xe000) != 0)) {

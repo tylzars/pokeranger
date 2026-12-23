@@ -147,7 +147,7 @@ void SpawnTrailEffect(Unk020655e0B *effect) {
             Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
             pos.x += func_020b2bb8(effect->mUnk_364->mUnk_20, 0x1000);
             pos.z += func_020b2bb8(effect->mUnk_364->mUnk_20, 0x1000);
-            owner = (UnkStruct_020346f0 *) (func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+            owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
             func_0206a390(effect->mUnk_364, effect->mUnk_2fc, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }
     }
@@ -159,7 +159,7 @@ void SpawnEffectAtObject(Unk020655e0B *effect, u32 effectId, u16 targetMask) {
     Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
     Vec3 direction;
     GetQuadrantDirection(&direction, effect->mUnk_2f6_0);
-    owner = (UnkStruct_020346f0 *) (func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     child = func_0206a390(effect->mUnk_364, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
         if (effect->mUnk_33b_4 == 1) {

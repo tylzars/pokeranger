@@ -485,13 +485,13 @@ void UnkStruct_020346f0::UpdateState42(Vec3 *step) {
 
 void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
     if (mUnk_66f) {
-        if (func_02007818(&mUnk_608)) {
-            (func_02007818(&mUnk_608) ? mUnk_608 : NULL)->func_02043ba8();
+        if (IsCharacterHandleValid(&mUnk_608)) {
+            (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL)->func_02043ba8();
         }
-        func_02007830((Unk02003260G *) &mUnk_608, 0);
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
     }
-    if (func_02007818(&mUnk_608) == 0) {
-        func_02007830((Unk02003260G *) &mUnk_608, 0);
+    if (IsCharacterHandleValid(&mUnk_608) == 0) {
+        SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
         if ((s32) mUnk_682 < 240) {
             mUnk_682 = 240;
         }
@@ -505,17 +505,17 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
             mStep = 1;
             break;
         case 1: {
-            UnkStruct_020346f0 *q = func_02007818(&mUnk_608) ? mUnk_608 : NULL;
+            UnkStruct_020346f0 *q = IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL;
             if (q->mUnk_65c) {
-                func_02007830((Unk02003260G *) &mUnk_608, 0);
+                SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
                 return;
             }
-            Vec3 *v = func_020077c8((Unk02003260G *) &mUnk_608);
+            Vec3 *v = GetCharacterHandlePosition((Unk02003260G *) &mUnk_608);
             mTargetX = v->x;
             mTargetY = v->y;
             mTargetZ = v->z;
             if (GetTargetDistance() < (mUnk_4b8->mBodyRadius << 9) + 0x1000) {
-                (func_02007818(&mUnk_608) ? mUnk_608 : NULL)->func_02043c00((Unk02003260A *) this);
+                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL)->func_02043c00((Unk02003260A *) this);
                 SetAnimation(3);
                 func_02042e7c();
                 mUnk_61c = 300;
@@ -531,8 +531,8 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
             }
             break;
         case 3:
-            if (func_02007818(&mUnk_608)) {
-                Vec3 *v = func_020077c8((Unk02003260G *) &mUnk_608);
+            if (IsCharacterHandleValid(&mUnk_608)) {
+                Vec3 *v = GetCharacterHandlePosition((Unk02003260G *) &mUnk_608);
                 s32 y = v->y;
                 s32 z = v->z;
                 s32 x = v->x;
@@ -540,12 +540,12 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
                 mTargetY = y;
                 mTargetZ = z + 0x1000;
                 if (AdvanceMove(step, GetRunSpeed())) {
-                    UnkStruct_020346f0 *q = func_02007818(&mUnk_608) ? mUnk_608 : NULL;
+                    UnkStruct_020346f0 *q = IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL;
                     UnkStruct_020f18c8 *o = data_020f18c8;
                     o->vfunc_31(vfunc_13(), this, q);
                     func_020a5d28(data_020f4fb8, 0x2056);
-                    (func_02007818(&mUnk_608) ? mUnk_608 : NULL)->func_02043bcc(0);
-                    func_02007830((Unk02003260G *) &mUnk_608, 0);
+                    (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL)->func_02043bcc(0);
+                    SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
                     func_02043a2c();
                 }
             }

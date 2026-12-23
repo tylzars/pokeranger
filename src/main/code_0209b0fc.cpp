@@ -10,7 +10,7 @@
 Unk0209b244B *func_0209b2a4(Unk0209b1a4 *mgr, s32 scriptId, Unk02003260A *owner, u32 runByMgr) {
     Unk0209b244B *thread = (Unk0209b244B *) func_0209b0fc(mgr, &mgr->mUnk_0c);
     if (thread != NULL) {
-        func_02007830(&thread->mUnk_154, owner);
+        SetCharacterHandle(&thread->mUnk_154, owner);
         thread->mUnk_0c = runByMgr;
         func_0209b244(mgr, thread, scriptId);
         func_0209b108(mgr, mgr, (Unk0209b118 *) thread);

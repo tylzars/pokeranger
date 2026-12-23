@@ -4,7 +4,7 @@
 
 BgHandleEntry *gBgHandleEntries;
 
-Unk0201d4f8A::Unk0201d4f8A() {
+BgHandleTable::BgHandleTable() {
     s32 i;
     gBgHandleEntries = mEntries;
     for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
@@ -13,6 +13,6 @@ Unk0201d4f8A::Unk0201d4f8A() {
     }
 }
 
-Unk0201d4f8A::~Unk0201d4f8A() {
+BgHandleTable::~BgHandleTable() {
     gBgHandleEntries = NULL;
 }

@@ -11,12 +11,12 @@ BgHandle::~BgHandle() {
     ResetBgHandle(this);
 }
 
-void func_0201d5e0(BgHandle &handle, int bgNumber) {
+void SetBgHandleBg(BgHandle &handle, int bgNumber) {
     SetBgHandleRegistered(&handle, FALSE);
-    handle.mUnk_06 = bgNumber;
+    handle.mBg = bgNumber;
     SetBgHandleRegistered(&handle, TRUE);
 }
 
-void func_0201d5c4(BgHandle *handle) {
+void ActivateBgHandle(BgHandle *handle) {
     ActivateBgHandleInTable(gBgHandleEntries, handle);
 }

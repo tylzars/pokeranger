@@ -976,8 +976,8 @@ FactoryBase *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
             break;
         case 3:
             if (mUnk_9bb8[(mUnk_9c90 + mUnk_9c84) % 6]->mUnk_64 == 0) {
-                func_020201cc(this, 10);
-                func_020201a8(this, 10);
+                StartMainScreenFadeToWhite(this, 10);
+                StartSubScreenFadeToWhite(this, 10);
                 mUnk_9c8a = 4;
             }
             break;
@@ -995,8 +995,8 @@ FactoryBase *ModeDictionary::func_ov014_020fa744(s32 a, s32 b) {
             break;
         case 5:
             if (mUnk_9be8->mUnk_64 == 0) {
-                func_020201cc(this, 10);
-                func_020201a8(this, 10);
+                StartMainScreenFadeToWhite(this, 10);
+                StartSubScreenFadeToWhite(this, 10);
                 func_v85(30);
                 mUnk_9c8a = 6;
             }
@@ -1044,8 +1044,8 @@ FactoryBase *ModeDictionary::func_ov014_020fa628() {
             break;
         case 5:
             if (mUnk_9be8->mUnk_64 == 0) {
-                func_020201cc(this, 10);
-                func_020201a8(this, 10);
+                StartMainScreenFadeToWhite(this, 10);
+                StartSubScreenFadeToWhite(this, 10);
                 mUnk_9c8a = 6;
             }
             break;
@@ -1088,8 +1088,8 @@ FactoryBase *ModeDictionary::func_ov014_020fa50c() {
             break;
         case 5:
             if (mUnk_9be8->mUnk_64 == 0) {
-                func_020201cc(this, 10);
-                func_020201a8(this, 10);
+                StartMainScreenFadeToWhite(this, 10);
+                StartSubScreenFadeToWhite(this, 10);
                 mUnk_9c8a = 6;
             }
             break;
@@ -1134,8 +1134,8 @@ FactoryBase *ModeDictionary::func_ov014_020fa3c0() {
             break;
         case 5:
             if (mUnk_9be8->mUnk_64 == 0) {
-                func_020201cc(this, 10);
-                func_020201a8(this, 10);
+                StartMainScreenFadeToWhite(this, 10);
+                StartSubScreenFadeToWhite(this, 10);
                 mUnk_9c8a = 6;
             }
             break;

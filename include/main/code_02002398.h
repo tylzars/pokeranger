@@ -172,7 +172,7 @@ public:
     virtual void func_020024f8(s32 a);
     virtual Vec3 func_02002504(s32 a);
     virtual s32 func_02002524();
-    void func_02006d48();
+    void ClearPaletteAnim();
 
     /* 370 */ s32 mUnk_370;
     /* 374 */ s32 mUnk_374;
@@ -218,8 +218,8 @@ public:
     /* 41c */ u16 mUnk_41c;
     /* 41e */ u8 mUnk_41e;
     /* 41f */ u8 mUnk_41f;
-    /* 420 */ Unk020075cc mUnk_420;
-    /* 434 */ Unk020075cc mUnk_434;
+    /* 420 */ ColorFade mUnk_420;
+    /* 434 */ ColorFade mUnk_434;
     /* 448 */ u8 mUnk_448;
     /* 449 */ u8 mUnk_449;
     /* 44a */ u8 mUnk_44a;

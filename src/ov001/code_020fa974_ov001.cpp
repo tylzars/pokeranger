@@ -43,8 +43,8 @@ template struct Unk020af304B<u8>;
 s32 State2::func_v2() {
     mUnk_04++;
     if (mUnk_04 == 270) {
-        func_020201cc(data_020f18c8, 30);
-        func_020201a8(data_020f18c8, 30);
+        StartMainScreenFadeToWhite(data_020f18c8, 30);
+        StartSubScreenFadeToWhite(data_020f18c8, 30);
     }
     return mUnk_04 > 300;
 }
@@ -59,7 +59,7 @@ s32 State1::func_v2() {
         }
         if (mUnk_04 > 90 && (mUnk_04 > 0xe10 || data_020f1874->mUnk_10 != 0)) {
             mUnk_08 = 1;
-            func_020201a8(data_020f18c8, 30);
+            StartSubScreenFadeToWhite(data_020f18c8, 30);
         }
     } else {
         mUnk_08++;
@@ -81,7 +81,7 @@ s32 State0::func_v2() {
         }
         if (data_020f1874->mUnk_10 != 0) {
             mUnk_08 = 1;
-            func_020201a8(data_020f18c8, 30);
+            StartSubScreenFadeToWhite(data_020f18c8, 30);
         }
     } else {
         mUnk_08++;

@@ -102,7 +102,7 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
                 if (crossOrDist < invLenOrRate) {
                     pos.x = effect->mUnk_318.x;
                     pos.z = effect->mUnk_318.z;
-                    func_0200702c(effect, &pos);
+                    SetBillboardPosition(effect, &pos);
                     effect->mUnk_2c8 = 0;
                     effect->mUnk_2c0 = effect->mUnk_2c8;
                     effect->mUnk_324 = 0;

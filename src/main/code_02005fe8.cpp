@@ -104,7 +104,7 @@ void func_02006c08(Character *a) {
                 break;
 
             case 5: {
-                Unk020b60f8 *o = func_02006fb8((Billboard *) ((u8 *) a + 8));
+                Unk020b60f8 *o = GetBillboardTexture((Billboard *) ((u8 *) a + 8));
                 Unk02007048B *g = a->mUnk_30;
                 u16 *d = (u16 *) (*((u32 *) (&g->mUnk_0c->mUnk_00)) + r->mUnk_01 * 32);
                 u32 j;
@@ -212,16 +212,16 @@ void ControlTurnChar::func_v2(Unk02003260A *a) {
     Unk02003260A *p = a;
     Vec3 v;
     Vec3 w;
-    if (func_02007818(&mUnk_20) != 0) {
+    if (IsCharacterHandleValid(&mUnk_20) != 0) {
         v = *p->vfunc_130();
-        w = *func_020077c8(&mUnk_20);
+        w = *GetCharacterHandlePosition(&mUnk_20);
         func_020b141c(&w, &v);
         if (func_020b1228(&w) == 0) {
             func_020b132c(&w);
             mUnk_10 = FX_Atan2(-w.x, -w.z);
             ControlTurn::func_v2(a);
             if (mUnk_28 != 0 && mUnk_1d != 0) {
-                func_02007830(&mUnk_20, 0);
+                SetCharacterHandle(&mUnk_20, 0);
             }
         } else {
             mUnk_1d = 1;
@@ -233,7 +233,7 @@ void ControlTurnChar::func_v2(Unk02003260A *a) {
 
 ControlMove::~ControlMove() {
     if (mUnk_52 == 0x5b && mUnk_51 == 0) {
-        Unk02003260A *p = func_02007818(&mUnk_48) ? mUnk_48.mUnk_00 : 0;
+        Unk02003260A *p = IsCharacterHandleValid(&mUnk_48) ? mUnk_48.mUnk_00 : 0;
         if (p != 0) {
             p->mUnk_2fc.mUnk_00 = 0;
         }
@@ -258,7 +258,7 @@ void ControlMove::func_v2(Unk02003260A *a) {
     Vec3 v;
     s32 l;
     if (p != 0) {
-        func_02007830(&mUnk_48, p);
+        SetCharacterHandle(&mUnk_48, p);
     }
     v.x = mUnk_18.x;
     v.y = mUnk_18.y;

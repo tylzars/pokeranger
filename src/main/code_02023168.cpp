@@ -30,7 +30,7 @@ void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f
                 a->mUnk_ddd8[i].mUnk_00 = 0;
                 a->mUnk_ddd8[i].mUnk_0c = e;
                 a->mUnk_ddd8[i].mUnk_10 = f;
-                func_02007830(&a->mUnk_ddd8[i].mUnk_18, b);
+                SetCharacterHandle(&a->mUnk_ddd8[i].mUnk_18, b);
                 func_0206e8b8(&t, 0);
             }
             break;
@@ -106,18 +106,18 @@ void func_02023168(CaptureLine *a) {
             a->mUnk_55c0.x = (x - 128) << 5;
             a->mUnk_55c0.y = (y - 96) << 5;
             a->mUnk_55cc.mUnk_84 &= ~1;
-            func_0200702c(&a->mUnk_55cc, &a->mUnk_55c0);
-            func_020070c8(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
+            SetBillboardPosition(&a->mUnk_55cc, &a->mUnk_55c0);
+            SetBillboardDataAndRestart(&a->mUnk_55cc, a->mUnk_55cc.mUnk_2b8);
             a->mUnk_55cc.mUnk_80 = -0x8000;
             a->mUnk_5888.mUnk_84 &= ~1;
-            func_0200702c(&a->mUnk_5888, &a->mUnk_55c0);
-            func_020070c8(&a->mUnk_5888, a->mUnk_5888.mUnk_2b8);
+            SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
+            SetBillboardDataAndRestart(&a->mUnk_5888, a->mUnk_5888.mUnk_2b8);
             a->mUnk_5888.mUnk_80 = -0x8000;
         }
         Vec3 w;
         func_020b1468(&w, (x - 128) << 5, (y - 96) << 5, 0x400);
-        func_0200702c(&a->mUnk_55cc, &w);
-        func_0200702c(&a->mUnk_5888, &a->mUnk_55c0);
+        SetBillboardPosition(&a->mUnk_55cc, &w);
+        SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
     } else if (a->mUnk_4c82 != 0) {
         a->mUnk_55cc.mUnk_84 |= 1;
         a->mUnk_5888.mUnk_84 |= 1;

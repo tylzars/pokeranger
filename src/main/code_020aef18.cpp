@@ -47,7 +47,7 @@ void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c) {
     func_020af558(a);
     a->mUnk_bc = c;
     a->mUnk_be = 0x10000 / c;
-    func_02007830(&a->mUnk_a0, b);
+    SetCharacterHandle(&a->mUnk_a0, b);
     i = 0;
     a->mUnk_b8 = i;
     a->mUnk_c0 = i;

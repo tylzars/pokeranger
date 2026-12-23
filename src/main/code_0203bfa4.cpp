@@ -175,8 +175,8 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
     }
     if ((a->mUnk_418 & 0x10) != 0) {
         if (a->mUnk_632 != 0 && a->mState != 31) {
-            if (func_02007818(&a->mUnk_608) == 0 ||
-                ((func_02007818(&a->mUnk_608) != 0 ? a->mUnk_608 : 0)->mUnk_418 & 0x10) == 0) {
+            if (IsCharacterHandleValid(&a->mUnk_608) == 0 ||
+                ((IsCharacterHandleValid(&a->mUnk_608) != 0 ? a->mUnk_608 : 0)->mUnk_418 & 0x10) == 0) {
                 a->func_02043a2c();
             }
         }

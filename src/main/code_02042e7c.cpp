@@ -17,7 +17,7 @@ int UnkStruct_020346f0::func_02043040() {
 }
 
 int UnkStruct_020346f0::func_02042ff4(Unk02003260A *b, u8 c) {
-    func_02007830(&mUnk_648, b);
+    SetCharacterHandle(&mUnk_648, b);
     mUnk_645 = c;
     mUnk_641 = 0;
     mUnk_642 = 0;

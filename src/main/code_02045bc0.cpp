@@ -317,7 +317,7 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
             Vec3 v;
             a->mUnk_08[b].mUnk_74 = x;
             if (x != 0) {
-                func_02007830(&a->mUnk_08[b].mUnk_78, (Unk02003260A *) x->func_v3());
+                SetCharacterHandle(&a->mUnk_08[b].mUnk_78, (Unk02003260A *) x->func_v3());
                 t1.mUnk_00 = x->mUnk_18;
                 t1.mUnk_04 = x->mUnk_1c;
                 t2 = t1;
@@ -347,8 +347,8 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
                 }
             }
             Unk02003260G *v1 = &a->mUnk_08[b].mUnk_78;
-            if (func_02007818(v1) != 0) {
-                Unk02003260A *y = func_02007818(v1) != 0 ? v1->mUnk_00 : 0;
+            if (IsCharacterHandleValid(v1) != 0) {
+                Unk02003260A *y = IsCharacterHandleValid(v1) != 0 ? v1->mUnk_00 : 0;
                 Vec3 v;
                 s1.mUnk_00 = y->mUnk_35c;
                 s1.mUnk_04 = y->mUnk_360;
@@ -376,7 +376,7 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
                 a->vfunc_4(b);
             }
         }
-        func_02007830(&a->mUnk_08[b].mUnk_78, 0);
+        SetCharacterHandle(&a->mUnk_08[b].mUnk_78, 0);
     }
     return r4;
 }

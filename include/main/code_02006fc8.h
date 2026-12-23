@@ -7,4 +7,4 @@ struct Unk02006fc8 {
     /* 0x88 */ u16 mColor;
 };
 
-void func_02006fc8(void *billboard, u16 color);
+void SetBillboardColor(void *billboard, u16 color);

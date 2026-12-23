@@ -14,29 +14,29 @@ void func_02026ff0(CaptureLine *a, void *b) {
 
     for (i = 0; i < 10; i++) {
         p = &a->mUnk_4cb8[i];
-        if (func_02007818(p) != 0) {
+        if (IsCharacterHandleValid(p) != 0) {
             s32 x;
-            if (func_02007818(p) != 0) {
+            if (IsCharacterHandleValid(p) != 0) {
                 x = (s32) p->mUnk_00.mUnk_00;
             } else {
                 x = t;
             }
             if ((s32) b == x) {
-                func_02007830(&p->mUnk_00, u);
+                SetCharacterHandle(&p->mUnk_00, u);
             }
         }
     }
     for (j = 0; j < 10; j++) {
         q = &a->mUnk_4d30[j];
-        if (func_02007818(q) != 0) {
+        if (IsCharacterHandleValid(q) != 0) {
             s32 x;
-            if (func_02007818(q) != 0) {
+            if (IsCharacterHandleValid(q) != 0) {
                 x = (s32) q->mUnk_00.mUnk_00;
             } else {
                 x = v;
             }
             if ((s32) b == x) {
-                func_02007830(&q->mUnk_00, w);
+                SetCharacterHandle(&q->mUnk_00, w);
             }
         }
     }

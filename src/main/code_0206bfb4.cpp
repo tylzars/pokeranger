@@ -69,7 +69,7 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     p = &g;
     g.mUnk_00 = (Unk02003260A *) a->mUnk_34c;
     g.mUnk_04 = a->mUnk_350;
-    x = func_02007818(p) != 0 ? p->mUnk_00 : 0;
+    x = IsCharacterHandleValid(p) != 0 ? p->mUnk_00 : 0;
     if (x != 0) {
         if ((u32) (x->vfunc_08() - 3) <= 1) {
             r = x->vfunc_10();
@@ -113,9 +113,9 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     e = ((b & 0x7c00) >> 10) * ((c & 0x7c00) >> 10);
     m = func_020b11c4();
     e = FX_DivS32(e, 31);
-    func_02006fc8(a, (u16) (d | (m << 5) | (e << 10)));
-    func_020071f8(a, 0, 0, 3, 0, (u8) h, 0);
-    func_02007484(a, s, 3);
+    SetBillboardColor(a, (u16) (d | (m << 5) | (e << 10)));
+    SetZSortPolygonAttr(a, 0, 0, 3, 0, (u8) h, 0);
+    DrawOrAddZSort(a, s, 3);
 }
 
 void func_0206c7d0(Unk020655e0B *a) {

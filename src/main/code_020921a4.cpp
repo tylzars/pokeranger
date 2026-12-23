@@ -58,7 +58,7 @@ void func_02092c24(Yakumono *yakumono) {
     for (area = list->mUnk_00; area != NULL; area = func_020655d8(area)) {
         if ((area->mUnk_44 & 1) != 0) {
             if ((area->mUnk_45 & 8) != 0) {
-                if (((func_02007818(&area->mUnk_2c) != 0) ? ((Yakumono *) area->mUnk_2c.mUnk_00) : (none)) !=
+                if (((IsCharacterHandleValid(&area->mUnk_2c) != 0) ? ((Yakumono *) area->mUnk_2c.mUnk_00) : (none)) !=
                     yakumono) {
                     CollCommon &coll = *yakumono;
                     func_02064e58(&coll);
@@ -165,7 +165,7 @@ void Yakumono::func_0200455c() {
     s32 alpha;
     u32 i;
     if (((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
-        func_0200702c((u8 *) this + 8, vfunc_08());
+        SetBillboardPosition((u8 *) this + 8, vfunc_08());
         return;
     }
     if ((mUnk_418 & 0xe000) == 0) {
@@ -175,7 +175,7 @@ void Yakumono::func_0200455c() {
             u8 value;
             s16 clipHeight;
             s32 baseColor = mUnk_40c;
-            s32 tint = mUnk_520.mUnk_68.mUnk_00;
+            s32 tint = mUnk_520.mUnk_68.mColor;
             color = AddColors(baseColor, tint);
             Billboard::mUnk_8c.mUnk_0e = color;
             mUnk_84 |= 0x100;
@@ -183,11 +183,11 @@ void Yakumono::func_0200455c() {
                 func_020925bc_inline2(mUnk_5c0, color);
             }
             s32 vertexBase = mUnk_40e;
-            s32 vertexTint = mUnk_520.mUnk_54.mUnk_00;
+            s32 vertexTint = mUnk_520.mUnk_54.mColor;
             vertexColor = MultiplyYakumonoColors(vertexBase, vertexTint);
-            func_02006fc8(&(Billboard &) *this, vertexColor);
+            SetBillboardColor(&(Billboard &) *this, vertexColor);
             if (mUnk_5c0 != NULL) {
-                func_02006fc8(mUnk_5c0, vertexColor);
+                SetBillboardColor(mUnk_5c0, vertexColor);
             }
             color = mUnk_410;
             value = mUnk_412;
@@ -212,9 +212,9 @@ void Yakumono::func_0200455c() {
             pos.z += mUnk_5bc;
             pos.x += mUnk_520.mUnk_48 << 9;
             pos.y += (mUnk_520.mUnk_4a - clipHeight) << 9;
-            func_0200702c((u8 *) this + 8, &pos);
+            SetBillboardPosition((u8 *) this + 8, &pos);
             if (mUnk_5c0 != NULL) {
-                func_0200702c(mUnk_5c0, &pos);
+                SetBillboardPosition(mUnk_5c0, &pos);
             }
             alpha = mUnk_41f;
             if (mUnk_4f8 != NULL) {
@@ -223,24 +223,24 @@ void Yakumono::func_0200455c() {
                 }
             }
             if (alpha > 0) {
-                func_020071f8(&(Billboard &) *this, 0, 0, 3, 1, alpha, 0);
+                SetZSortPolygonAttr(&(Billboard &) *this, 0, 0, 3, 1, alpha, 0);
                 if (mUnk_5c0 != NULL) {
-                    func_020071f8(mUnk_5c0, 0, 0, 3, 1, alpha, 0);
+                    SetZSortPolygonAttr(mUnk_5c0, 0, 0, 3, 1, alpha, 0);
                 }
                 if (mUnk_498->mUnk_0d == 0) {
-                    func_02007484(&(Billboard &) *this, pos.z, 3);
+                    DrawOrAddZSort(&(Billboard &) *this, pos.z, 3);
                     if (mUnk_5c0 != NULL) {
-                        func_02007484(mUnk_5c0, pos.z, 3);
+                        DrawOrAddZSort(mUnk_5c0, pos.z, 3);
                     }
                 } else if (mUnk_498->mUnk_0d == 1) {
-                    func_02007484(&(Billboard &) *this, pos.z - 0x1f4000, 3);
+                    DrawOrAddZSort(&(Billboard &) *this, pos.z - 0x1f4000, 3);
                     if (mUnk_5c0 != NULL) {
-                        func_02007484(mUnk_5c0, pos.z - 0x1f4000, 3);
+                        DrawOrAddZSort(mUnk_5c0, pos.z - 0x1f4000, 3);
                     }
                 } else if (mUnk_498->mUnk_0d == 2) {
-                    func_02007484(&(Billboard &) *this, pos.z + 0x1f4000, 3);
+                    DrawOrAddZSort(&(Billboard &) *this, pos.z + 0x1f4000, 3);
                     if (mUnk_5c0 != NULL) {
-                        func_02007484(mUnk_5c0, pos.z + 0x1f4000, 3);
+                        DrawOrAddZSort(mUnk_5c0, pos.z + 0x1f4000, 3);
                     }
                 }
             }
@@ -277,32 +277,32 @@ void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) 
     billboard->mUnk_48 = outlinePalette;
     Vec3 center = billboard->mUnk_4c;
     Vec3 shifted = center;
-    oldColor = func_02006fc0(billboard);
-    func_02006fc8(billboard, 0x7fff);
+    oldColor = GetBillboardColor(billboard);
+    SetBillboardColor(billboard, 0x7fff);
     shifted.x += offset;
-    func_0200702c(billboard, &shifted);
+    SetBillboardPosition(billboard, &shifted);
     func_01ff838c(billboard);
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y += offset;
-    func_0200702c(billboard, &shifted);
+    SetBillboardPosition(billboard, &shifted);
     func_01ff838c(billboard);
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.x -= offset;
-    func_0200702c(billboard, &shifted);
+    SetBillboardPosition(billboard, &shifted);
     func_01ff838c(billboard);
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y -= offset;
-    func_0200702c(billboard, &shifted);
+    SetBillboardPosition(billboard, &shifted);
     func_01ff838c(billboard);
-    func_02006fc8(billboard, oldColor);
+    SetBillboardColor(billboard, oldColor);
     billboard->mUnk_48 = 0;
-    func_0200702c(billboard, &center);
+    SetBillboardPosition(billboard, &center);
 }
 
 void Yakumono::vfunc_0c() {

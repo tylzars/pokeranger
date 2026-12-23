@@ -6099,7 +6099,7 @@ s32 MenuSetUpBase::func_v9(s32 a, s32 b) {
 }
 
 MenuSetUp::MenuSetUp(const Unk020737c8D &a) : MenuSetUpBase(a) {
-    func_0201d5e0(*this, 2);
+    SetBgHandleBg(*this, 2);
     mUnk_7060 = 3;
     mUnk_7058 = 1;
     mUnk_7059 = 2;
@@ -6114,7 +6114,7 @@ MenuSetUp::~MenuSetUp() {
     func_020b66c8(data_020f5008, 96, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 1);
-    func_0201d5a8(*this);
+    DeactivateBgHandle(*this);
 }
 
 void MenuSetUp::vfunc_2() {
@@ -6139,7 +6139,7 @@ void MenuSetUp::vfunc_2() {
     }
 }
 
-void MenuSetUp::vfunc_3() {
+void MenuSetUp::ReleaseBg() {
     func_020b6674(data_020f5008, 39, 1, 5, 1);
     func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
 }
@@ -6180,7 +6180,7 @@ void MenuSetUp::func_0208405c() {
     SetBgScreenMap(&mUnk_6fe0, mUnk_57d8);
     InitBg(&mUnk_6fe0, mUnk_7058, 0x1000, 32, 0x400);
     SetupBg(&mUnk_6fe0, mUnk_7030, mUnk_7058, 0, 0);
-    func_0201d5c4(&(BgHandle &) *this);
+    ActivateBgHandle(&(BgHandle &) *this);
     func_02084e0c();
     func_020845f4();
     if (func_020834ec_inline(&d) != 0) {
@@ -8401,7 +8401,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     func_02078ac0();
     func_020789b4();
     func_02078b74();
-    func_0201d5e0(*this, 2);
+    SetBgHandleBg(*this, 2);
     func_0208e818(&mUnk_7168, data_020ea990[10].mUnk_00);
     func_02029f10(&mUnk_7168.mUnk_0e00, 24, -32);
     mUnk_7168.mUnk_0e50 = 4;
@@ -8500,7 +8500,7 @@ MenuFile::~MenuFile() {
     if (mUnk_6fc0 != 0) {
         func_020b20b0(mUnk_6fc0);
     }
-    func_0201d5a8(*this);
+    DeactivateBgHandle(*this);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
     func_020b6714(data_020f5008, 86, 1);
     func_020b66c8(data_020f5008, 97, 0, 0);
@@ -8614,7 +8614,7 @@ static inline Unk02003260P *func_0207e270_inline5(s32 n) {
     return &data_020f44bc->mUnk_6f38[n];
 }
 
-void MenuFile::vfunc_3() {
+void MenuFile::ReleaseBg() {
     func_020b6674(data_020f5008, 39, 1, 5, 1);
     func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
     reg_G2_BG1OFS = 0;
@@ -8716,7 +8716,7 @@ void MenuFile::func_0207dae0() {
     InitBg(&mUnk_6fc4, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mUnk_6fc4, b, 1, 0, 0);
     func_020b6714(data_020f5008, 86, 1);
-    func_0201d5c4(&(BgHandle &) *this);
+    ActivateBgHandle(&(BgHandle &) *this);
     func_020b45b8(&f, "menu/icon_zukanmoji.dat");
     mUnk_706c = func_020b20e8(func_0207dae0_inline2(&f, 1));
     func_020b44a0(&f, mUnk_706c, 0);
@@ -13379,7 +13379,7 @@ MenuClearChecker::MenuClearChecker(const Unk020737c8D &a)
     mUnk_a313 = 0;
     mUnk_a314 = 0;
     mUnk_a315 = 0;
-    func_0201d5e0(*this, 2);
+    SetBgHandleBg(*this, 2);
     func_0208a028(this);
     func_020899f4(this);
     func_0208e818(&mUnk_87a0, data_020ea990[9].mUnk_00);
@@ -13422,7 +13422,7 @@ MenuClearChecker::~MenuClearChecker() {
     if (mUnk_874c != 0) {
         func_020b20b0(mUnk_874c);
     }
-    func_0201d5a8(*this);
+    DeactivateBgHandle(*this);
     func_020b6714(data_020f5008, 0x56, 1);
 }
 
@@ -13692,7 +13692,7 @@ void MenuClearChecker::vfunc_2() {
     }
 }
 
-void MenuClearChecker::vfunc_3() {
+void MenuClearChecker::ReleaseBg() {
     func_020b66c8(data_020f5008, 97, 0, 0);
     func_020b6674(data_020f5008, 39, 1, 5, 1);
     func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
@@ -13778,7 +13778,7 @@ void func_020745ec(MenuClearChecker *a) {
     SetupBg(&a->mUnk_8750, b, 1, 0, 0);
     func_020b6714(data_020f5008, 86, 0);
     func_02074480(a);
-    func_0201d5c4(&(BgHandle &) *a);
+    ActivateBgHandle(&(BgHandle &) *a);
     if (func_02073eb8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -13955,7 +13955,7 @@ MenuDictionary::MenuDictionary(const Unk020737c8D &a)
     mUnk_764c = 0;
     mUnk_764d = 0;
     mUnk_764e = 0;
-    func_0201d5e0(*this, 2);
+    SetBgHandleBg(*this, 2);
     for (i = 0; i < 6; i++) {
         mUnk_7570[i] = 0;
         mUnk_7588[i] = 0;
@@ -14037,7 +14037,7 @@ MenuDictionary::~MenuDictionary() {
         func_020b20b0(mUnk_75e8);
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-    func_0201d5a8(*this);
+    DeactivateBgHandle(*this);
 }
 
 void MenuDictionary::vfunc_2() {
@@ -14055,7 +14055,7 @@ void MenuDictionary::vfunc_2() {
     }
 }
 
-void MenuDictionary::vfunc_3() {
+void MenuDictionary::ReleaseBg() {
     func_020b6674(data_020f5008, 0x27, 1, 5, 1);
     func_020b6618(data_020f5008, 0x4c, 2, 0, 1, 4);
 }
@@ -14164,7 +14164,7 @@ void func_02073320(MenuDictionary *a) {
         func_020b5148(&u, a->mUnk_748c, func_020b4554(&f));
         a->mUnk_753c = func_020b4fb0(&u, "menu_rangerdict3Desc");
     }
-    func_0201d5c4(OFFSET_PTR(BgHandle, a, 0x44));
+    ActivateBgHandle(OFFSET_PTR(BgHandle, a, 0x44));
     if (func_02072d54_inline(&f) != 0) {
         FS_CloseFile(&f);
     }

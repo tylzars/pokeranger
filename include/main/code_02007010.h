@@ -6,4 +6,4 @@
 typedef Billboard Unk02007010;
 
 void ResetBillboardColors(Unk02007010 *billboard);
-void func_0200702c(void *self, Vec3 *position);
+void SetBillboardPosition(void *self, Vec3 *position);

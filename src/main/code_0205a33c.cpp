@@ -59,7 +59,7 @@ void func_0205a33c(Unk02059db8 *slot, Unk02059db8E *manager, Unk02059db8D *spawn
             return;
         }
     }
-    if (func_02007818(&slot->mUnk_1c) == 0) {
+    if (IsCharacterHandleValid(&slot->mUnk_1c) == 0) {
         if (slot->mUnk_0e != 0) {
             slot->mUnk_0e--;
             return;
@@ -120,7 +120,7 @@ void func_0205a33c(Unk02059db8 *slot, Unk02059db8E *manager, Unk02059db8D *spawn
         } else if (spawn->mUnk_06 == 5) {
             func_0205abc8(slot, spawn->mUnk_0c, spawn->mUnk_00, spawn->mUnk_02, map, slot->mUnk_10);
         }
-        object = func_02007818(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
+        object = IsCharacterHandleValid(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
         if (object == NULL) {
             return;
         }
@@ -137,22 +137,22 @@ void func_0205a33c(Unk02059db8 *slot, Unk02059db8E *manager, Unk02059db8D *spawn
         if (spawn->mUnk_06 == 0 || spawn->mUnk_06 == 5) {
             return;
         }
-        Vec3 *position = func_020077c8(&slot->mUnk_1c);
+        Vec3 *position = GetCharacterHandlePosition(&slot->mUnk_1c);
         if (IsVecNearScreen(map, position) != 0) {
             return;
         }
-        position = func_020077c8(&slot->mUnk_1c);
+        position = GetCharacterHandlePosition(&slot->mUnk_1c);
         if (IsNearAnyPlayer(position) != 0) {
             return;
         }
         if (func_020077fc(&slot->mUnk_1c) == 4) {
             return;
         }
-        object = func_02007818(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
+        object = IsCharacterHandleValid(&slot->mUnk_1c) != 0 ? slot->mUnk_1c.mUnk_00 : NULL;
         if (object != NULL) {
             object->vfunc_04();
         }
-        func_02007830(&slot->mUnk_1c, NULL);
+        SetCharacterHandle(&slot->mUnk_1c, NULL);
         slot->mUnk_0e = 0;
     }
 }

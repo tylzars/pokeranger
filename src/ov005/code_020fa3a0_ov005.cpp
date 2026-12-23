@@ -98,9 +98,9 @@ static inline u32 func_020fcac8_inline2(FSFile *f, s32 n) {
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574(&mUnk_8c);
+    InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
-    func_02006f38(this);
+    InitBillboard(this);
 }
 
 inline Billboard::~Billboard() {
@@ -110,10 +110,10 @@ inline Billboard::~Billboard() {
 
 inline Billboard::Billboard(Unk02007048B *b) {
     func_020b6494(&mUnk_3c);
-    func_02007574(&mUnk_8c);
+    InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
-    func_02006f38(this);
-    func_020070c8(this, b);
+    InitBillboard(this);
+    SetBillboardDataAndRestart(this, b);
 }
 
 inline NameselectPlayerS::SubEffect::SubEffect(Unk02007048B *a) : Billboard(a) {}
@@ -132,7 +132,7 @@ NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
     func_020b44a0(&f, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, func_020b4554(&f));
     func_020b5148(&u, mUnk_2b0, func_020b4554(&f));
-    func_020070c8(this, (Unk02007048B *) func_020b4fb0(&u, "standObjDesc"));
+    SetBillboardDataAndRestart(this, (Unk02007048B *) func_020b4fb0(&u, "standObjDesc"));
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -219,7 +219,7 @@ void func_ov005_020fd148(NameselectPlayerS *a) {
 void func_ov005_020fd08c(NameselectPlayerS *a, s32 b) {
     NameselectPlayerS::SubEffect *p;
     a->mUnk_2cc = b;
-    func_020070c8(a, a->mUnk_2d0[a->mUnk_2cc]);
+    SetBillboardDataAndRestart(a, a->mUnk_2d0[a->mUnk_2cc]);
     if (b == 2) {
         if (a->mUnk_2c8 == 0) {
             a->mUnk_2cd = 150;
@@ -229,7 +229,7 @@ void func_ov005_020fd08c(NameselectPlayerS *a, s32 b) {
         if (a->mUnk_2d0[3] != 0) {
             p = new NameselectPlayerS::SubEffect(a->mUnk_2d0[3]);
             a->mUnk_2b4 = p;
-            func_0200702c(a->mUnk_2b4, a->vfunc_08());
+            SetBillboardPosition(a->mUnk_2b4, a->vfunc_08());
         }
     }
 }
@@ -445,7 +445,7 @@ void func_ov005_020fcab0(NameselectSetString *a) {
 NameselectSetString::NameselectCursor::NameselectCursor(Unk02007048B *b) {
     mUnk_2b0 = 0;
     mUnk_2b2 = 15;
-    func_020070c8(this, b);
+    SetBillboardDataAndRestart(this, b);
     func_020021e8(&mUnk_2a0, (u32) mUnk_30, mUnk_2b0);
     mUnk_84 |= 1;
 }
@@ -463,8 +463,8 @@ void NameselectSetString::NameselectCursor::func_ov005_020fc9a4() {
 
 void NameselectSetString::NameselectCursor::func_ov005_020fc968() {
     if (mUnk_2b2 != 0) {
-        func_020071f8(this, 0, 0, 3, 21, mUnk_2b2, 0);
-        func_02007484(this, vfunc_08()->z, 3);
+        SetZSortPolygonAttr(this, 0, 0, 3, 21, mUnk_2b2, 0);
+        DrawOrAddZSort(this, vfunc_08()->z, 3);
     }
 }
 
@@ -479,7 +479,7 @@ void NameselectSetString::NameselectCursor::func_ov005_020fc8f0(s8 a, s32 b, s32
         mUnk_84 &= ~1;
     }
     func_020b1468(&v, (b - 128) << 5, (c - 96) << 5, d);
-    func_0200702c(this, &v);
+    SetBillboardPosition(this, &v);
 }
 
 void func_ov005_020fc8d8() {
@@ -940,7 +940,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     func_020b1468(&y, -0x800, 0x400, 0x400);
     mUnk_1128 = new NameselectPlayerS(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
     mUnk_1128->mUnk_84 &= ~1;
-    func_0200702c(mUnk_1128, &y);
+    SetBillboardPosition(mUnk_1128, &y);
     mUnk_1128->mUnk_2a0.mUnk_0f &= ~1;
     func_ov005_020fd08c(mUnk_1128, 0);
     func_020202dc(this, 10);
@@ -1142,7 +1142,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     func_020b144c(&mUnk_1110.mUnk_10, &x);
     mUnk_1170 = new NameselectPlayer(data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000);
     func_020b1468(&y, 0, -0x3e0, 0x400);
-    func_0200702c(mUnk_1170, &y);
+    SetBillboardPosition(mUnk_1170, &y);
     func_020202dc(this, 10);
 }
 

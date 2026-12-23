@@ -103,9 +103,9 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
         case 10:
             if (GetAnimation() == 3 && mUnk_61c == 0) {
                 SpawnRecordEffect(&mUnk_564, GetFacing(), NULL, &spawnPos);
-                if (mUnk_643 != 0 && mUnk_641 == 0 && func_02007818(&mUnk_648) != 0) {
+                if (mUnk_643 != 0 && mUnk_641 == 0 && IsCharacterHandleValid(&mUnk_648) != 0) {
                     UnkStruct_020346f0 *other =
-                        func_02007818(&mUnk_648) ? (UnkStruct_020346f0 *) mUnk_648.mUnk_00 : NULL;
+                        IsCharacterHandleValid(&mUnk_648) ? (UnkStruct_020346f0 *) mUnk_648.mUnk_00 : NULL;
                     const Vec3 &otherPoint = other->vfunc_39(vfunc_17());
                     otherPos = otherPoint;
                     if (func_0206efd8(&mUnk_564) != 0) {
@@ -157,7 +157,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                         break;
                 }
                 if (GetAnimation() == 0) {
-                    if (mUnk_643 != 0 && mUnk_641 == 0 && func_02007818(&mUnk_648) != 0) {
+                    if (mUnk_643 != 0 && mUnk_641 == 0 && IsCharacterHandleValid(&mUnk_648) != 0) {
                         value = vfunc_17();
                         secondValue = vfunc_18();
                         thirdValue = vfunc_13();

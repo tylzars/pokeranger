@@ -24,7 +24,7 @@ s32 func_02003128(CharacterMgr *a, u32 b) {
         c = (u16) b;
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (func_02007818(p) != 0) {
+            if (IsCharacterHandleValid(p) != 0) {
                 if (func_020077fc(p) == 3 || func_020077fc(p) == 4) {
                     if (c == func_020077e0(p)) {
                         return i;
@@ -46,7 +46,7 @@ s32 func_02003128(CharacterMgr *a, u32 b) {
     } else {
         p = a->mUnk_10;
         for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (func_02007818(p) != 0) {
+            if (IsCharacterHandleValid(p) != 0) {
                 if (func_020077fc(p) == 3 || func_020077fc(p) == 4) {
                     if (b == func_020077ec(p)) {
                         return i;

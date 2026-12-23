@@ -89,7 +89,7 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
         emitter->mPosZ = v.z;
         emitter->mPolygonEffectId = refId;
         emitter->mManager = manager;
-        func_02007830(&emitter->mOwner, owner);
+        SetCharacterHandle(&emitter->mOwner, owner);
         emitter->mStrength = request->mStrength;
         emitter->mUnk_44 = request->mUnk_3e;
         emitter->mUnk_48 = 0;
@@ -106,7 +106,7 @@ void StopOwnerEffectsByIds(Unk020698d4 *manager, s32 id0, s32 id1, s32 id2, s32 
 
     while (node != NULL) {
         if (node->mUnk_339_0 == 1) {
-            s32 nodeOwner = func_02007818(&node->mUnk_34c) ? node->mUnk_34c : 0;
+            s32 nodeOwner = IsCharacterHandleValid(&node->mUnk_34c) ? node->mUnk_34c : 0;
             if (nodeOwner == owner) {
                 s32 nodeId = node->mUnk_2b6;
                 if (nodeId == id0 || nodeId == id1 || nodeId == id2 || nodeId == id3 || nodeId == id4) {

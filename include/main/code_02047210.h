@@ -23,7 +23,7 @@ struct Unk020737c8D;
 
 class MapSnatch;
 
-inline Unk02006e80::Unk02006e80() {
+inline BillboardPool::BillboardPool() {
     s32 i;
     for (i = 0; i < 2; i++) {
         mUnk_00[i] = 0;
@@ -31,7 +31,7 @@ inline Unk02006e80::Unk02006e80() {
     data_020f1888 = this;
 }
 
-inline Unk02006e80::~Unk02006e80() {
+inline BillboardPool::~BillboardPool() {
     data_020f1888 = 0;
 }
 
@@ -579,7 +579,7 @@ public:
     /* 1a70 */ Unk02003260Q *mUnk_1a70;
     /* 1a74 */ s32 mUnk_1a74;
     /* 1a78 */ Unk02003260R *mUnk_1a78;
-    /* 1a7c */ Unk020075cc mUnk_1a7c[5];
+    /* 1a7c */ ColorFade mUnk_1a7c[5];
     /* 1ae0 */ MapSpecial *mUnk_1ae0;
     /* 1ae4 */ Unk020519ccI *mUnk_1ae4;
     /* 1ae8 */ Unk020519ccI *mUnk_1ae8;
@@ -1111,7 +1111,7 @@ public:
     void func_020486f4();
 
     /* 0x0004 */ Unk02048accH mUnk_04;
-    /* 0x000c */ Unk02006e80 mUnk_0c;
+    /* 0x000c */ BillboardPool mUnk_0c;
     /* 0x5614 */ Unk02048accB mUnk_5614;
     /* 0x56b8 */ CharacterMgr mUnk_56b8;
     /* 0x5a08 */ Unk020f44cc mUnk_5a08;

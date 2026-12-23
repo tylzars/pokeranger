@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-s32 func_02006fd0(Billboard *billboard) {
+s32 UpdateBillboardPalette(Billboard *billboard) {
     s32 result;
     if ((*(const u16 *) &billboard->mUnk_84 & 0x100) > 0) {
         billboard->mUnk_84 &= ~0x100;

@@ -17,7 +17,7 @@ EffectSequence *StartEffectSequence(Unk0206f4cc *pool, u32 scriptId, u8 hitMask,
             sequence = &sequences[i];
             sequence->mHitTargetMask = hitMask;
             sequence->mHitStrength = hitStrength;
-            func_02007830(&sequence->mOwner, owner);
+            SetCharacterHandle(&sequence->mOwner, owner);
             SetEffectScript(&sequence->mScript, script);
             ResetEffectSequence(sequence);
             return sequence;

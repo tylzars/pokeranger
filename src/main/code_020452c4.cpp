@@ -26,7 +26,7 @@ void PlaceSegmentsAlongTrail(Unk02044bd4 *chain) {
         Vec3 segmentPos;
         distance += chain->mUnk_00->mSegmentDefs[i].mUnk_04;
         SampleTrail(chain, &distance, &segmentPos, &octant);
-        func_0200702c(chain->mUnk_214[i].mUnk_00, &segmentPos);
+        SetBillboardPosition(chain->mUnk_214[i].mUnk_00, &segmentPos);
         func_020021e8(&chain->mUnk_214[i].mUnk_00->mUnk_2a0, (u32) chain->mUnk_214[i].mUnk_00->mUnk_30, octant);
     }
     if ((chain->mUnk_65 & 0x80) != 0) {

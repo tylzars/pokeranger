@@ -82,7 +82,7 @@ void AdvanceEffectStraight(Unk020655e0B *effect) {
     pos.x += effect->mUnk_2c0;
     pos.y += effect->mUnk_2c4;
     pos.z += effect->mUnk_2c8;
-    func_0200702c(effect, &pos);
+    SetBillboardPosition(effect, &pos);
 }
 
 void AdvanceEffectArcPos(Unk020655e0B *effect, s32 isUp) {
@@ -94,7 +94,7 @@ void AdvanceEffectArcPos(Unk020655e0B *effect, s32 isUp) {
     } else {
         pos.y -= effect->mUnk_340;
     }
-    func_0200702c(effect, &pos);
+    SetBillboardPosition(effect, &pos);
 }
 
 void AdvanceEffectArcUp(Unk020655e0B *effect) {
@@ -112,7 +112,7 @@ void AdvanceEffectOutAndBack(Unk020655e0B *effect) {
     pos.x += effect->mUnk_2c0;
     pos.y += effect->mUnk_2c4;
     pos.z += effect->mUnk_2c8;
-    func_0200702c(effect, &pos);
+    SetBillboardPosition(effect, &pos);
     if (effect->mUnk_2b8 == effect->mUnk_2ba) {
         effect->mUnk_2c0 = effect->mUnk_340;
         effect->mUnk_2c4 = effect->mUnk_344;
@@ -189,20 +189,22 @@ void AddEffectAnimOffset(Unk020655e0B *effect, UnkStruct_020346f0 *owner, Vec3 *
 }
 
 void AdvanceEffectFollowOwner(Unk020655e0B *effect) {
-    UnkStruct_020346f0 *owner = (UnkStruct_020346f0 *) (func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    UnkStruct_020346f0 *owner =
+        (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     if (owner != NULL) {
         Vec3 pos = *owner->vfunc_76();
         pos.x += effect->mUnk_2d8.x;
         pos.y += effect->mUnk_2d8.y;
         pos.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, owner, &pos);
-        func_0200702c(effect, &pos);
+        SetBillboardPosition(effect, &pos);
         func_0206c2fc(effect, owner->mUnk_2a8[1], owner->mUnk_404);
     }
 }
 
 void AdvanceEffectFollowOwnerXz(Unk020655e0B *effect) {
-    UnkStruct_020346f0 *owner = (UnkStruct_020346f0 *) (func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    UnkStruct_020346f0 *owner =
+        (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     if (owner != NULL) {
         Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
         Vec3 target = *owner->vfunc_76();
@@ -210,7 +212,7 @@ void AdvanceEffectFollowOwnerXz(Unk020655e0B *effect) {
         target.y = pos.y;
         target.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, NULL, &target);
-        func_0200702c(effect, &target);
+        SetBillboardPosition(effect, &target);
         func_0206c2fc(effect, owner->mUnk_2a8[1], owner->mUnk_404);
     }
 }

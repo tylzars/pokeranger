@@ -6,7 +6,7 @@
 #pragma thumb on
 
 static inline UnkStruct_02007bc4 *func_02017b74_inline(Unk02017a30 *a, u32 b) {
-    if (func_02007818((u8 *) &a->mUnk_24[b] + 4)) {
+    if (IsCharacterHandleValid((u8 *) &a->mUnk_24[b] + 4)) {
         return a->mUnk_24[b].mUnk_04.mUnk_00;
     }
     return NULL;

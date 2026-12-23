@@ -14,4 +14,4 @@ struct Unk020071f8 {
     /* 0x24 */ s32 mMiscFlags;
 };
 
-void func_020071f8(void *self, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha, s32 miscFlags);
+void SetZSortPolygonAttr(void *self, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha, s32 miscFlags);

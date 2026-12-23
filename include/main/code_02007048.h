@@ -60,5 +60,5 @@ struct Billboard : public ZSort {
     /* 0x2a0 */ AnimPlayer mUnk_2a0;
 };
 
-void func_02007048(Billboard *billboard);
-void func_02007088(Billboard *billboard);
+void ResetBillboardAnim(Billboard *billboard);
+void RestartBillboardAnim(Billboard *billboard);

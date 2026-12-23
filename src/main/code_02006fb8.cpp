@@ -3,6 +3,6 @@
 
 #pragma thumb off
 
-Unk020b60f8 *func_02006fb8(Billboard *billboard) {
+Unk020b60f8 *GetBillboardTexture(Billboard *billboard) {
     return &billboard->mUnk_3c;
 }

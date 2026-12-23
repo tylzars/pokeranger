@@ -133,9 +133,9 @@ struct Unk02092d04C : Unk0206a318C {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk02092d04D : public Unk020075cc {
+struct Unk02092d04D : public ColorFade {
     Unk02092d04D() {
-        func_020075fc(this);
+        ConstructColorFade(this);
     }
     ~Unk02092d04D() {}
 };

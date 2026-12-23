@@ -118,7 +118,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
 }
 
 void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
-    if (func_02007818(&mUnk_648) == 0 || mUnk_641 != 0) {
+    if (IsCharacterHandleValid(&mUnk_648) == 0 || mUnk_641 != 0) {
         SetState(2);
         return;
     }
@@ -149,7 +149,7 @@ void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
         }
         case 10: {
             mUnk_642 = 1;
-            Vec3 *c = func_020077c8(&mUnk_648);
+            Vec3 *c = GetCharacterHandlePosition(&mUnk_648);
             mTargetX = c->x;
             mTargetY = c->y;
             mTargetZ = c->z;
@@ -191,8 +191,8 @@ void UnkStruct_020346f0::func_02036a8c() {
     Vec3 t9;
     Vec3 t10;
     Vec3 u;
-    v = *func_020077c8(&mUnk_648);
-    Unk02003260H *p = func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0;
+    v = *GetCharacterHandlePosition(&mUnk_648);
+    Unk02003260H *p = IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0;
     switch (p->vfunc_32(vfunc_17())) {
         case 1:
             mTargetX = v.x;
@@ -200,7 +200,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             mTargetZ = v.z;
             break;
         case 2: {
-            t2 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t2 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
             v.x = v.x + (t2.x - 0x3000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -208,7 +208,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 3: {
-            t3 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
+            t3 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
             v.x = v.x + (t3.x + 0x4000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -216,7 +216,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 4: {
-            t4 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t4 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
             v.z = v.z + (t4.z - 0x3000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -224,7 +224,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 5: {
-            t5 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(0);
+            t5 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(0);
             v.z = v.z + (t5.z + 0x4000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -232,7 +232,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 6: {
-            t6 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t6 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
             v.x = v.x + (t6.x - 0x3000);
             v.z = v.z + (t6.z - 0x3000);
             mTargetX = v.x;
@@ -241,7 +241,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 7: {
-            t7 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
+            t7 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
             v.x = v.x + (t7.x + 0x4000);
             v.z = v.z + (t7.z - 0x3000);
             mTargetX = v.x;
@@ -250,7 +250,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 8: {
-            t8 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(0);
+            t8 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(0);
             v.x = v.x + (t8.x - 0x3000);
             v.z = v.z + (t8.z + 0x4000);
             mTargetX = v.x;
@@ -259,7 +259,7 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 9: {
-            t9 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(3);
+            t9 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(3);
             v.x = v.x + (t9.x + 0x4000);
             v.z = v.z + (t9.z + 0x4000);
             mTargetX = v.x;
@@ -269,10 +269,10 @@ void UnkStruct_020346f0::func_02036a8c() {
         }
         case 10: {
             w = v;
-            t10 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t10 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
             v.x = v.x + (t10.x - 0x3000);
             s32 c = GetPointDistance(&v);
-            u = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
+            u = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
             w.x = w.x + (u.x + 0x4000);
             if (c <= GetPointDistance(&w)) {
                 mTargetX = v.x;
@@ -341,7 +341,7 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
     c = c & 2;
     for (i = 0; i < 4; i++) {
         if (f == 0) {
-            t = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n1)->vfunc_101(i & 3);
+            t = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n1)->vfunc_101(i & 3);
             k = (Unk02036684A) (i & 3);
             u = t;
             m = i * 12;
@@ -386,22 +386,26 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
             func_020b144c(&v1[i], b);
             switch (i & 3) {
                 case 0:
-                    t0 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n2)->vfunc_101(z0);
+                    t0 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n2)
+                             ->vfunc_101(z0);
                     v1[i].z = v1[i].z + t0.z;
                     v1[i].z = (v1[i].z + 0x1000) & 0xfffff000;
                     break;
                 case 1:
-                    t1 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n3)->vfunc_101(1);
+                    t1 =
+                        (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n3)->vfunc_101(1);
                     v1[i].x = v1[i].x + t1.x;
                     v1[i].x = v1[i].x & 0xfffff000;
                     break;
                 case 2:
-                    t2 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n4)->vfunc_101(2);
+                    t2 =
+                        (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n4)->vfunc_101(2);
                     v1[i].z = v1[i].z + t2.z;
                     v1[i].z = v1[i].z & 0xfffff000;
                     break;
                 case 3:
-                    t3 = (func_02007818(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n5)->vfunc_101(3);
+                    t3 =
+                        (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n5)->vfunc_101(3);
                     v1[i].x = v1[i].x + t3.x;
                     v1[i].x = (v1[i].x + 0x1000) & 0xfffff000;
                     break;

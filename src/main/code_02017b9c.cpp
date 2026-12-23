@@ -53,7 +53,7 @@ UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
             o->mUnk_418 |= 0x01000000;
         }
     }
-    func_02007830((Unk02003260G *) &a->mUnk_04, o);
+    SetCharacterHandle((Unk02003260G *) &a->mUnk_04, o);
     o->mUnk_46c = a->mUnk_0c;
     o->mUnk_478 = a->mUnk_0e;
     if (a->mUnk_31 != 0) {
@@ -66,9 +66,9 @@ UnkStruct_02007bc4 *func_02017ea0(Unk02017a30B *a, Unk02040018E *b) {
 void func_02017e9c(Unk02017a30B *a) {}
 
 void func_02017d88(Unk02017a30B *a) {
-    if (func_02007818(&a->mUnk_04)) {
+    if (IsCharacterHandleValid(&a->mUnk_04)) {
         UnkStruct_02007bc4 *o;
-        if (func_02007818(&a->mUnk_04)) {
+        if (IsCharacterHandleValid(&a->mUnk_04)) {
             o = a->mUnk_04.mUnk_00;
         } else {
             o = 0;
@@ -106,9 +106,9 @@ void func_02017d88(Unk02017a30B *a) {
 
 void func_02017d4c(Unk02017a30B *a) {
     func_02017d88(a);
-    if (func_02007818(&a->mUnk_04)) {
+    if (IsCharacterHandleValid(&a->mUnk_04)) {
         UnkStruct_02007bc4 *o;
-        if (func_02007818(&a->mUnk_04)) {
+        if (IsCharacterHandleValid(&a->mUnk_04)) {
             o = a->mUnk_04.mUnk_00;
         } else {
             o = 0;
@@ -118,14 +118,14 @@ void func_02017d4c(Unk02017a30B *a) {
                 o->vfunc_04();
             }
         }
-        func_02007830((Unk02003260G *) &a->mUnk_04, 0);
+        SetCharacterHandle((Unk02003260G *) &a->mUnk_04, 0);
     }
 }
 
 void func_02017ce8(Unk02017a30B *a) {
     if (a->mUnk_31 == 0) {
         UnkStruct_02007bc4 *o;
-        if (func_02007818(&a->mUnk_04)) {
+        if (IsCharacterHandleValid(&a->mUnk_04)) {
             o = a->mUnk_04.mUnk_00;
         } else {
             o = 0;
@@ -154,7 +154,7 @@ void func_02017ce8(Unk02017a30B *a) {
 void func_02017c34(Unk02017a30B *a, Vec3 *b) {
     if (a->mUnk_31 != 0) {
         UnkStruct_02007bc4 *o;
-        if (func_02007818(&a->mUnk_04)) {
+        if (IsCharacterHandleValid(&a->mUnk_04)) {
             o = a->mUnk_04.mUnk_00;
         } else {
             o = 0;

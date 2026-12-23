@@ -189,7 +189,7 @@ Unk02059db8 *func_0205b3ec(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8D *c, Map
     } else if (c->mUnk_06 == 5) {
         func_0205abc8(a, c->mUnk_0c, c->mUnk_00, c->mUnk_02, (Unk02040018E *) d, e);
     }
-    o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
+    o = IsCharacterHandleValid(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
     if (o != 0) {
         if (c->mUnk_04 != 0) {
             o->mUnk_478 = c->mUnk_04;
@@ -324,8 +324,8 @@ Unk02059db8 *func_0205b184(Unk02059db8 *a, Unk02059db8E *b, Unk02059db8B *c, Map
 void *func_0205b154(void *a) {
     Unk02059db8 *t = (Unk02059db8 *) a;
     Unk02003260A *o;
-    if (func_02007818(&t->mUnk_1c) != 0) {
-        o = func_02007818(&t->mUnk_1c) != 0 ? t->mUnk_1c.mUnk_00 : 0;
+    if (IsCharacterHandleValid(&t->mUnk_1c) != 0) {
+        o = IsCharacterHandleValid(&t->mUnk_1c) != 0 ? t->mUnk_1c.mUnk_00 : 0;
         if (o != 0) {
             o->vfunc_04();
         }
@@ -415,7 +415,7 @@ Unk02003260A *func_0205af0c(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
         s.mUnk_10 = e->mUnk_08;
         s.mUnk_12 = f;
         o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, e);
-        func_02007830(&a->mUnk_1c, o);
+        SetCharacterHandle(&a->mUnk_1c, o);
         return o;
     }
     return 0;
@@ -450,7 +450,7 @@ Unk02003260A *func_0205ae30(Unk02059db8 *a, s32 b, s32 c, s32 d, s32 e, Unk02040
     if (f->mUnk_1a38 != 0) {
         f->mUnk_1a38[n] = f->mUnk_1a38[n] & 1;
     }
-    func_02007830(&a->mUnk_1c, o);
+    SetCharacterHandle(&a->mUnk_1c, o);
     return o;
 }
 
@@ -484,7 +484,7 @@ Unk02003260A *func_0205ad54(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     if (e->mUnk_1a38 != 0) {
         e->mUnk_1a38[n] = e->mUnk_1a38[n] & 1;
     }
-    func_02007830(&a->mUnk_1c, o);
+    SetCharacterHandle(&a->mUnk_1c, o);
     return o;
 }
 
@@ -513,7 +513,7 @@ Unk02003260A *func_0205ac88(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     if (e->mUnk_1a38 != 0) {
         e->mUnk_1a38[n] = e->mUnk_1a38[n] & 1;
     }
-    func_02007830(&a->mUnk_1c, o);
+    SetCharacterHandle(&a->mUnk_1c, o);
     return o;
 }
 
@@ -531,7 +531,7 @@ Unk02003260A *func_0205abc8(Unk02059db8 *a, s32 b, s32 c, s32 d, Unk02040018E *e
     s.mUnk_10 = e->mUnk_08;
     s.mUnk_12 = f;
     o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, (Unk02003260C *) e, 0);
-    func_02007830(&a->mUnk_1c, o);
+    SetCharacterHandle(&a->mUnk_1c, o);
     return o;
 }
 
@@ -597,7 +597,7 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
     } else {
         v = 0;
     }
-    if (func_02007818(&a->mUnk_1c) == 0) {
+    if (IsCharacterHandleValid(&a->mUnk_1c) == 0) {
         if (v != 0) {
             g = 0;
             if (a->mUnk_04 != 0) {
@@ -667,19 +667,19 @@ Unk02003260A *func_0205a898(Unk02059db8 *a, Unk02040018E *b, s32 c) {
             }
             a->mUnk_16 = o->mUnk_478;
             a->mUnk_18 = f;
-            func_02007830(&a->mUnk_1c, o);
+            SetCharacterHandle(&a->mUnk_1c, o);
             func_02003810(data_020f1884, (s32) o);
             return o;
         }
     } else if (v == 0) {
-        if (func_02007818(&a->mUnk_1c) != 0) {
-            o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
+        if (IsCharacterHandleValid(&a->mUnk_1c) != 0) {
+            o = IsCharacterHandleValid(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
             if (o->vfunc_34() == -1) {
-                o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
+                o = IsCharacterHandleValid(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
                 if (o != 0) {
                     o->vfunc_04();
                 }
-                func_02007830(&a->mUnk_1c, 0);
+                SetCharacterHandle(&a->mUnk_1c, 0);
             }
         }
     }

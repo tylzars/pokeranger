@@ -4,7 +4,7 @@
 
 enum PlayerOffset { PLAYER_OFFSET_ZERO };
 
-void func_0200783c(Unk020079b0 *anim) {
+void AdvanceBillboardAnimator(BillboardAnimator *anim) {
     s32 steps;
     s32 count;
     s32 i;
@@ -51,7 +51,7 @@ void func_0200783c(Unk020079b0 *anim) {
             count = anim->mFrameIndex;
             if (count + steps >= 0) {
                 anim->mFrameIndex = count + steps;
-                func_02007088(anim->mBillboard);
+                RestartBillboardAnim(anim->mBillboard);
                 for (i = 1; i < anim->mFrameIndex; i++) {
                     func_01ff8b04(anim->mBillboard);
                 }
@@ -62,7 +62,7 @@ void func_0200783c(Unk020079b0 *anim) {
                 }
                 anim->mFrameIndex = anim->mFrameIndex + steps;
                 anim->mFrameIndex = anim->mFrameIndex + count;
-                func_02007088(anim->mBillboard);
+                RestartBillboardAnim(anim->mBillboard);
                 for (i = 1; i < anim->mFrameIndex; i++) {
                     func_01ff8b04(anim->mBillboard);
                 }

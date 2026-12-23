@@ -6,12 +6,12 @@
 BOOL SetupZSortCamera(s32 camera) {
     if (func_020b4c78(camera) != 0) {
         while (1) {
-            if (data_020f1894 == NULL) {
+            if (gZSortHead == NULL) {
                 break;
             }
-            RemoveZSort(data_020f1894);
+            RemoveZSort(gZSortHead);
         }
-        data_020f1894 = NULL;
+        gZSortHead = NULL;
         return TRUE;
     }
     return FALSE;

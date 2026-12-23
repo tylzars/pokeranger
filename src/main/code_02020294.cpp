@@ -17,7 +17,7 @@ void func_02020294(void *fade, s32 frames) {
             func_020201f0(fade, frames);
             break;
         case 2:
-            func_020201a8(fade, frames);
+            StartSubScreenFadeToWhite(fade, frames);
             break;
     }
     func_02020388((s32) fade, 1, 1, frames, 0);

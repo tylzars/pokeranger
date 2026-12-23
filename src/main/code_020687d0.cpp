@@ -184,7 +184,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
     outline2 = (cosSpin >> 7) * (cosTilt2 >> 6);
     for (index = 0; index < 16; index++) {
         reg_G3_MTX_PUSH = 0;
-        target = func_02007818(&effect->mUnk_138) ? effect->mUnk_138.mUnk_00 : NULL;
+        target = IsCharacterHandleValid(&effect->mUnk_138) ? effect->mUnk_138.mUnk_00 : NULL;
         Vec3 v = *target->vfunc_130();
         view = (EffectParticleView *) ((u8 *) params + index * 14);
         func_020687d0_inline3(v.x + (view->mParticle.mOffsetX << 4), v.y + (view->mParticle.mOffsetY << 4), v.z + 1);

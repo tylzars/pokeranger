@@ -242,13 +242,13 @@ void Yakumono::func_020023b8() {
                             e.mUnk_00 = mUnk_51a;
                             if (e.mUnk_06 < 7) {
                                 e.mUnk_30.mUnk_00[e.mUnk_06].mUnk_00 = r7;
-                                func_02007830(&e.mUnk_30.mUnk_00[e.mUnk_06].mUnk_0c, v1);
+                                SetCharacterHandle(&e.mUnk_30.mUnk_00[e.mUnk_06].mUnk_0c, v1);
                                 e.mUnk_30.mUnk_00[e.mUnk_06].mUnk_04 = v1->vfunc_138();
                                 e.mUnk_30.mUnk_00[e.mUnk_06].mUnk_08 = 0;
                                 e.mUnk_06 = e.mUnk_06 + 1;
                             } else {
                                 e.mUnk_30.mUnk_00[0].mUnk_00 = r7;
-                                func_02007830(&e.mUnk_30.mUnk_00[0].mUnk_0c, v1);
+                                SetCharacterHandle(&e.mUnk_30.mUnk_00[0].mUnk_0c, v1);
                                 e.mUnk_30.mUnk_00[0].mUnk_04 = v1->vfunc_138();
                                 e.mUnk_30.mUnk_00[0].mUnk_08 = 0;
                             }

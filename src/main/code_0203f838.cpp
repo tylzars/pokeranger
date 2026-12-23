@@ -150,7 +150,7 @@ int UnkStruct_020346f0::func_0203f9d0() {
     if (mState != 0x4b) {
         UnkStruct_020346f0 *p = func_0203f908();
         if (p != 0) {
-            func_02007830((Unk02003260G *) &mUnk_608, (Unk02003260A *) p);
+            SetCharacterHandle((Unk02003260G *) &mUnk_608, (Unk02003260A *) p);
             return 0x4b;
         }
     }
@@ -186,7 +186,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::func_0203f908() {
 
 void UnkStruct_020346f0::func_0203f858(UnkStruct_020346f0 *b) {
     mUnk_632 = 1;
-    func_02007830((Unk02003260G *) &mUnk_608, (Unk02003260A *) b);
+    SetCharacterHandle((Unk02003260G *) &mUnk_608, (Unk02003260A *) b);
     if (vfunc_7() == 0x83) {
         mUnk_630 = 0x1770;
     } else {

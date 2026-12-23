@@ -61,7 +61,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
     Unk0206a318B *emitter;
     Vec3 ownerPosition;
     Vec3 *position;
-    if (func_02007818(&sequence->mOwner) != 0) {
+    if (IsCharacterHandleValid(&sequence->mOwner) != 0) {
         owner = sequence->mOwner.mUnk_00;
     } else {
         owner = NULL;

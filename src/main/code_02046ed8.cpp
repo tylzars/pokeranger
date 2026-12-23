@@ -15,13 +15,13 @@ static const Vec4 data_020dd980 = {-0xc00, 0xc00, 0x1000, -0x1000};
 
 UnkStruct_02047104::UnkStruct_02047104() : mUnk_00(0), mUnk_01(0), mUnk_02(0), mUnk_03(0), mUnk_04(16), mUnk_64(0) {
     func_02066aa8(&mUnk_320, "fieldline/top.dat");
-    func_020070c8(&mUnk_320, func_02066a88(&mUnk_320, 1));
+    SetBillboardDataAndRestart(&mUnk_320, func_02066a88(&mUnk_320, 1));
     func_020669d0(&mUnk_320, 30);
     mUnk_320.mUnk_70 = 0x1000;
     mUnk_320.mUnk_74 = 0x1000;
     mUnk_320.mUnk_78 = 0x1000;
     func_02066aa8(&mUnk_68, "fieldline/body.dat");
-    func_020070c8(&mUnk_68, func_02066a88(&mUnk_68, 0));
+    SetBillboardDataAndRestart(&mUnk_68, func_02066a88(&mUnk_68, 0));
     func_020669d0(&mUnk_68, 30);
     mUnk_68.mUnk_70 = 0x1000;
     mUnk_68.mUnk_74 = 0x1000;
@@ -90,7 +90,7 @@ void UnkStruct_02047104::func_02046ed8() {
     o = (s32) (((s64) j * j + 0x800) >> 12) + (s32) (((s64) k * k + 0x800) >> 12);
     if (o > 40) {
         func_02066a68(&mUnk_320);
-        func_0200702c(&mUnk_320, &c);
+        SetBillboardPosition(&mUnk_320, &c);
         func_01ff838c(&mUnk_320);
     }
     Vec3 d;
@@ -124,7 +124,7 @@ void UnkStruct_02047104::func_02046ed8() {
             d.z = 0;
             p -= f;
             t -= g;
-            func_0200702c(&mUnk_68, &d);
+            SetBillboardPosition(&mUnk_68, &d);
             func_01ff838c(&mUnk_68);
         }
         mUnk_64 += 4;

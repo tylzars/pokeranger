@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_020070c8(Billboard *billboard, Unk02007048B *data) {
+void SetBillboardDataAndRestart(Billboard *billboard, Unk02007048B *data) {
     SetBillboardData(billboard, data);
     billboard->mUnk_2a0.ResetPlayback();
     billboard->mUnk_60 = 0;

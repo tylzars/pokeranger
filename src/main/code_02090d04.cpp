@@ -85,14 +85,14 @@ Vec3 func_02090f98(Yakumono *a, UnkStruct_020346f0 *b) {
     for (i = 0; i < 8; i++) {
         a->mUnk_6a0[i] = (Unk02007048B *) b->func_02005400(data_020eba74[i]);
     }
-    a->mUnk_5c0 = func_02006e10(data_020f1888, a->mUnk_6a0[0]);
-    func_02006fc8(a->mUnk_5c0, 0x7fff);
+    a->mUnk_5c0 = CreateBillboard(data_020f1888, a->mUnk_6a0[0]);
+    SetBillboardColor(a->mUnk_5c0, 0x7fff);
     func_020b1468(&t, 0x10000, 0x10000, 0x1000);
     w = a->mUnk_5c0;
     w->mUnk_70 = t.x;
     w->mUnk_74 = t.y;
     w->mUnk_78 = t.z;
-    func_0200702c(a->mUnk_5c0, a->vfunc_08());
+    SetBillboardPosition(a->mUnk_5c0, a->vfunc_08());
     a->mUnk_5c0->mUnk_87 = b->mUnk_8e[1];
     Vec3 u = *a->vfunc_08();
     if (a->mUnk_69c == 47 || a->mUnk_69c == 48) {
@@ -132,7 +132,7 @@ void func_02090eb8(Yakumono *a, Character *b) {
 
 void func_02090e88(Yakumono *a) {
     if (a->mUnk_5c0 != 0) {
-        func_02006dbc(data_020f1888, a->mUnk_5c0);
+        FreeBillboard(data_020f1888, a->mUnk_5c0);
         a->mUnk_5c0 = 0;
     }
 }

@@ -269,7 +269,7 @@ void func_0205539c(MapBg *a, s32 b, s32 c, s32 d, s32 e) {
     a->mUnk_48 = c;
     a->mUnk_4a = d;
     a->mUnk_4c = e;
-    func_0201d5e0(*a, a->mUnk_46);
+    SetBgHandleBg(*a, a->mUnk_46);
 }
 
 s32 func_020552dc(MapBg *a) {
@@ -754,7 +754,7 @@ void MapBg::vfunc_2() {
     }
 }
 
-void MapBg::vfunc_3() {
+void MapBg::ReleaseBg() {
     mUnk_41 = 1;
     func_0201c970(data_020f18bc, &mUnk_0c->mUnk_00);
     mUnk_0c = 0;

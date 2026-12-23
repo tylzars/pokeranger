@@ -188,12 +188,12 @@ s32 UnkStruct_020a2fb4::func_020a2acc(s32) {
 }
 
 s32 UnkStruct_020a2fb4::func_020a2aa8(s32) {
-    func_020201cc(data_020f18c8, mUnk_34[mUnk_28--]);
+    StartMainScreenFadeToWhite(data_020f18c8, mUnk_34[mUnk_28--]);
     return 3;
 }
 
 s32 UnkStruct_020a2fb4::func_020a2a7c(s32) {
-    func_020201cc(data_020f18c8, func_0209b1dc(mUnk_08, mUnk_34[mUnk_28--]));
+    StartMainScreenFadeToWhite(data_020f18c8, func_0209b1dc(mUnk_08, mUnk_34[mUnk_28--]));
     return 3;
 }
 

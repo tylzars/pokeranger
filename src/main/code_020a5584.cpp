@@ -279,8 +279,8 @@ void ScriptControlLookPlayer::func_v2(Unk02003260A *a) {
     } else {
         s32 i = func_020a5938(p->vfunc_130(), 0x8000);
         if (i != 1) {
-            func_02007830(&mUnk_20,
-                          (Unk02003260A *) func_02017b34((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + i * 0x1340)));
+            SetCharacterHandle(
+                &mUnk_20, (Unk02003260A *) func_02017b34((Unk02017a30 *) ((u8 *) data_020f18ac + 0x60dc + i * 0x1340)));
             ControlTurnChar::func_v2(a);
             mUnk_29 = 1;
         } else {

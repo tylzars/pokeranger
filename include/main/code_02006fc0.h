@@ -5,4 +5,4 @@
 
 struct Billboard;
 
-u16 func_02006fc0(Billboard *billboard);
+u16 GetBillboardColor(Billboard *billboard);

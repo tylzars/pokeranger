@@ -3,7 +3,7 @@
 #include "types.h"
 
 // Values written to the polygon attribute register; the set bit says they hold values.
-struct Unk02007230 {
+struct PolygonAttr {
     /* 0x00 */ u32 mIsSet : 1;
     /* 0x04 */ u32 mLight;
     /* 0x08 */ u32 mPolygonMode;
@@ -14,4 +14,4 @@ struct Unk02007230 {
 };
 
 // Writes the given attributes, else the kept ones, else defaults.
-void func_02007230(Unk02007230 *current, Unk02007230 *attr, u32 polygonId);
+void WritePolygonAttr(PolygonAttr *current, PolygonAttr *attr, u32 polygonId);

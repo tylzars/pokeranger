@@ -345,7 +345,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             if (func_0209ac08(6) == 0) {
                 switch (func_02001d0c(data_020f187c)) {
                     case 0:
-                        func_020201cc(this, 30);
+                        StartMainScreenFadeToWhite(this, 30);
                         mState = CHECK_STATE_LEAVE;
                         break;
                     case 3:

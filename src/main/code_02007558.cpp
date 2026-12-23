@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_02007558(void *self) {
+void ResetPaletteBlend(void *self) {
     Unk02007558 *blend = (Unk02007558 *) self;
     blend->mUnk_0e = 0;
     blend->mUnk_10 = 0;

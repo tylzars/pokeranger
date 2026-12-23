@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_02006dbc(Unk02006e80 *pool, Billboard *billboard) {
+void FreeBillboard(BillboardPool *pool, Billboard *billboard) {
     s32 slot;
     s32 word;
 

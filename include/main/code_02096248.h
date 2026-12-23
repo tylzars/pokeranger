@@ -96,7 +96,7 @@ public:
     MapBg(Unk02096248C *b);
     virtual ~MapBg();
     virtual void vfunc_2();
-    virtual void vfunc_3();
+    virtual void ReleaseBg();
     /* 00c */ Unk0201c9c4B *mUnk_0c;
     /* 010 */ Unk02096248C mUnk_10;
     /* 040 */ u8 mUnk_40;

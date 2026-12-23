@@ -241,8 +241,8 @@ void UnkStruct_020346f0::func_0202f15c(Vec3 *b) {
             return;
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
-                if (func_02007818(&mUnk_608) != 0) {
-                    func_0202cd68(this, (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_4());
+                if (IsCharacterHandleValid(&mUnk_608) != 0) {
+                    func_0202cd68(this, (IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_4());
                     SetAnimation(0);
                     mUnk_633 = 1;
                     k = mUnk_682;

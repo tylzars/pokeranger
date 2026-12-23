@@ -606,7 +606,7 @@ public:
     /* 00064 */ Mode *mUnk_00064;
     /* 00068 */ FactoryBase *mUnk_00068;
     /* 0006c */ FactoryBase *mUnk_0006c;
-    /* 00070 */ Unk0201d4f8A mUnk_00070;
+    /* 00070 */ BgHandleTable mUnk_00070;
     /* 00170 */ Unk0201c9c4 mUnk_00170;
     /* 01030 */ Unk0201cf54 mUnk_01030;
     /* 01360 */ Unk0201ecd4A mUnk_01360;

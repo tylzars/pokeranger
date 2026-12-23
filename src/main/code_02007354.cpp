@@ -4,14 +4,14 @@
 #pragma thumb off
 
 void RemoveZSort(ZSort *entry) {
-    if (entry->mUnk_04 != NULL) {
-        entry->mUnk_04->mUnk_08 = entry->mUnk_08;
+    if (entry->mNext != NULL) {
+        entry->mNext->mPrev = entry->mPrev;
     }
-    if (entry->mUnk_08 != NULL) {
-        entry->mUnk_08->mUnk_04 = entry->mUnk_04;
+    if (entry->mPrev != NULL) {
+        entry->mPrev->mNext = entry->mNext;
     }
-    if (data_020f1894 == entry) {
-        data_020f1894 = entry->mUnk_04;
+    if (gZSortHead == entry) {
+        gZSortHead = entry->mNext;
     }
-    entry->mUnk_04 = entry->mUnk_08 = NULL;
+    entry->mNext = entry->mPrev = NULL;
 }

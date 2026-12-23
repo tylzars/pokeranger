@@ -223,9 +223,9 @@ s32 UnkStruct_020a2fb4::func_020a02a0(s32) {
 }
 
 s32 UnkStruct_020a2fb4::func_020a0238(s32) {
-    s32 v = func_02007818(&mUnk_34[72]) ? mUnk_34[72] : 0;
+    s32 v = IsCharacterHandleValid(&mUnk_34[72]) ? mUnk_34[72] : 0;
     if (v != 0) {
-        s32 w = func_02007818(&mUnk_34[72]) ? mUnk_34[72] : 0;
+        s32 w = IsCharacterHandleValid(&mUnk_34[72]) ? mUnk_34[72] : 0;
         mUnk_34[++mUnk_28] = func_02003810(data_020f1884, w);
     } else {
         mUnk_34[++mUnk_28] = -1;

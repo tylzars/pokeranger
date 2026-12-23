@@ -36,8 +36,8 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
     f = c->func_02044070();
     for (i = 0; i < 10; i++) {
         p = &a->mUnk_4cb8[i];
-        if (func_02007818(p) != 0) {
-            if (func_02007818(p) != 0) {
+        if (IsCharacterHandleValid(p) != 0) {
+            if (IsCharacterHandleValid(p) != 0) {
                 x = (s32) p->mUnk_00.mUnk_00;
             } else {
                 x = t;
@@ -54,8 +54,8 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
     if (k < 0) {
         for (j = 0; j < 10; j++) {
             q = &a->mUnk_4cb8[j];
-            if (func_02007818(q) == 0) {
-                func_02007830(&q->mUnk_00, (Unk02003260A *) c);
+            if (IsCharacterHandleValid(q) == 0) {
+                SetCharacterHandle(&q->mUnk_00, (Unk02003260A *) c);
                 if (f == 0) {
                     a->mUnk_4cb8[j].mUnk_08 = 1;
                 } else {
@@ -91,7 +91,7 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
             c->mUnk_72c = 1;
             UnkStruct_020f44bc_2 *m = data_020f44bc->mUnk_6f2c;
             m->vfunc_50(c, 1);
-            func_02007830(&a->mUnk_4cb8[k].mUnk_00, u);
+            SetCharacterHandle(&a->mUnk_4cb8[k].mUnk_00, u);
             x = 53;
         }
         if (*d < x) {
@@ -100,9 +100,9 @@ void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) 
     }
     if (c->func_02044060() != 0) {
         Unk02026ff0B *r = &a->mUnk_4cb8[k];
-        if (func_02007818(r) != 0) {
+        if (IsCharacterHandleValid(r) != 0) {
             c->mUnk_639 = k + 1;
-            func_02007830(&r->mUnk_00, u);
+            SetCharacterHandle(&r->mUnk_00, u);
             if (*d < 53) {
                 *d = 53;
             }
@@ -144,14 +144,14 @@ void func_02020f68(CaptureLine *a) {
     for (i = 0; i < 10; i++) {
         s32 k = i * 12;
         p = &a->mUnk_4d30[i];
-        if (func_02007818(p) != 0) {
+        if (IsCharacterHandleValid(p) != 0) {
             r = (u8 *) a + k;
             q = r + 0x4d38;
             if (r[0x4d38] != 0) {
                 *q = r[0x4d38] - 1;
                 if (*q == 0) {
                     UnkStruct_020346f0 *c;
-                    if (func_02007818(p) != 0) {
+                    if (IsCharacterHandleValid(p) != 0) {
                         c = (UnkStruct_020346f0 *) p->mUnk_00.mUnk_00;
                     } else {
                         c = (UnkStruct_020346f0 *) t;
@@ -165,7 +165,7 @@ void func_02020f68(CaptureLine *a) {
                     if (r[0x4d39] != 0) {
                         *q = 15;
                     } else {
-                        func_02007830(&p->mUnk_00, u);
+                        SetCharacterHandle(&p->mUnk_00, u);
                     }
                 }
             }
@@ -180,14 +180,14 @@ void func_02020ea8(CaptureLine *a, UnkStruct_020346f0 *b, s32 c) {
     s32 i;
     for (i = 0; i < 10; i++) {
         Unk02026ff0B *e = &a->mUnk_4d30[i];
-        if (func_02007818(e) == 0) {
+        if (IsCharacterHandleValid(e) == 0) {
             enum Unk02020ea8A { Unk02020ea8A_0 };
             Unk02020ea8A k = (Unk02020ea8A) b->mUnk_4b8->mUnk_02;
             u8 *q = data_020f398c->mUnk_08;
             s32 n = (q + k)[20];
             s32 r = b->func_0203f27c(1);
             if (n >= 2 && r >= 100) {
-                func_02007830(&e->mUnk_00, (Unk02003260A *) b);
+                SetCharacterHandle(&e->mUnk_00, (Unk02003260A *) b);
                 a->mUnk_4d30[i].mUnk_08 = 15;
                 a->mUnk_4d30[i].mUnk_09 = n - 1;
                 a->mUnk_4d30[i].mUnk_0a = c;

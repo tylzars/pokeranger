@@ -179,7 +179,7 @@ public:
     /* 1a70 */ Unk0201b854D *mUnk_1a70;
     /* 1a74 */ s32 mUnk_1a74;
     /* 1a78 */ Unk02003260R *mUnk_1a78;
-    /* 1a7c */ Unk020075cc mUnk_1a7c[5];
+    /* 1a7c */ ColorFade mUnk_1a7c[5];
     /* 1ae0 */ MapSpecial *mUnk_1ae0;
     /* 1ae4 */ Unk0204fc00B *mUnk_1ae4;
 };

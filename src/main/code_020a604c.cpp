@@ -491,7 +491,7 @@ void func_020a6364(UnkStruct_020a7828 *trial) {
         if (camera != NULL) {
             if (camera->func_02053b5c((Map *) trial->mUnk_318) != 0) {
                 Vec3 *position = trial->mUnk_01c.vfunc_08();
-                func_02007484(&trial->mUnk_01c, position->z, 3);
+                DrawOrAddZSort(&trial->mUnk_01c, position->z, 3);
                 camera->func_02053b44();
             }
         }

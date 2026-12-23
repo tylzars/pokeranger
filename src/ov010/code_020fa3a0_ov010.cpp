@@ -154,8 +154,8 @@ FactoryBase *ModeCopyright::func_v118() {
             func_02020214(this, COPYRIGHT_FADE_FRAMES);
             func_020201f0(this, COPYRIGHT_FADE_FRAMES);
         } else {
-            func_020201cc(this, COPYRIGHT_FADE_FRAMES);
-            func_020201a8(this, COPYRIGHT_FADE_FRAMES);
+            StartMainScreenFadeToWhite(this, COPYRIGHT_FADE_FRAMES);
+            StartSubScreenFadeToWhite(this, COPYRIGHT_FADE_FRAMES);
         }
     }
     return NULL;

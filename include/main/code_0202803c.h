@@ -78,7 +78,6 @@ struct Unk02028d70 {
     /* 0x00 */ u8 pad_00[0x30];
 };
 
-
 void func_0202803c(Unk02028004 *a);
 void func_02028064(Unk02028004 *a, Unk02027124C *b);
 void func_020280a4(Unk02028004 *a, Unk02027124C *b, u16 c);

@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-void func_02007330(u32 *flags) {
+void ClearPolygonAttr(u32 *flags) {
     *flags = *flags & ~1;
 }

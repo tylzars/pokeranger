@@ -223,7 +223,7 @@ FactoryBase *ModeTravel::func_v118() {
     if (mUnk_15c == 90) {
         func_020202dc(this, 60);
     } else if (mUnk_15c == 0x582) {
-        func_020201cc(this, 60);
+        StartMainScreenFadeToWhite(this, 60);
     }
     if (mUnk_15c == 150) {
         data_020f18c8->mUnk_08.func_0201e54c(41);

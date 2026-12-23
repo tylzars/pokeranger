@@ -50,7 +50,7 @@ void func_020225a0(CaptureLine *a) {
         a->mUnk_0400[0].mUnk_14 = 0;
         a->mUnk_55c0.x = (s16) a->mUnk_0400[0].mUnk_00 - 128 << 5;
         a->mUnk_55c0.y = (s16) a->mUnk_0400[0].mUnk_02 - 96 << 5;
-        func_0200702c(&a->mUnk_5888, &a->mUnk_55c0);
+        SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
         a->mUnk_1000--;
     } else {
         k = 0;
@@ -76,7 +76,7 @@ void func_020225a0(CaptureLine *a) {
         a->mUnk_0400[0].mUnk_14 = 0;
         a->mUnk_55c0.x = (s16) a->mUnk_0400[0].mUnk_00 - 128 << 5;
         a->mUnk_55c0.y = (s16) a->mUnk_0400[0].mUnk_02 - 96 << 5;
-        func_0200702c(&a->mUnk_5888, &a->mUnk_55c0);
+        SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
         a->mUnk_1000 -= k;
     }
 }
@@ -104,8 +104,8 @@ void func_020222a8(CaptureLine *a) {
     s32 b;
     for (i = 0; i < 10; i++) {
         Unk02026ff0B *p = &a->mUnk_4cb8[i];
-        if (func_02007818(p) != 0) {
-            if (func_02007818(p) != 0) {
+        if (IsCharacterHandleValid(p) != 0) {
+            if (IsCharacterHandleValid(p) != 0) {
                 e = (UnkStruct_020346f0 *) p->mUnk_00.mUnk_00;
             } else {
                 e = t;
@@ -120,7 +120,7 @@ void func_020222a8(CaptureLine *a) {
                         f = o;
                     }
                 }
-                func_02007830(&p->mUnk_00, u);
+                SetCharacterHandle(&p->mUnk_00, u);
             } else {
                 e->func_020441fc();
             }

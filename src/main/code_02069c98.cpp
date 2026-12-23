@@ -213,7 +213,7 @@ void EmitFallingEffects(Unk0206a944 *manager, Unk0206a318B *emitter) {
         position.z += func_020b2bb8(manager->mRandom, 0x1000) << 4;
         position.y += 0x18000;
         if (effect != NULL) {
-            func_0200702c(effect, &position);
+            SetBillboardPosition(effect, &position);
             effect->mUnk_2c0 = zero;
             effect->mUnk_2c4 = velocityY;
             effect->mUnk_2c8 = zero;

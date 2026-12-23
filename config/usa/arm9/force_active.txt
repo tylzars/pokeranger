@@ -1,7 +1,7 @@
 # Data symbols the original link kept although nothing references them.
 _ZN18UnkStruct_0206fb6c13func_0206fc5cEv
 _ZTV13EffectControl
-_Z21InitBillboardAnimatorP11Unk020079b0
+_Z21InitBillboardAnimatorP17BillboardAnimator
 _Z13NopCollCommonv
 _Z25GetDefaultCollisionExtentv
 NopAlwaysBitThirtyUncalled

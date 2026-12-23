@@ -2,7 +2,8 @@
 
 #pragma thumb off
 
-void func_020071f8(void *self, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha, s32 miscFlags) {
+void SetZSortPolygonAttr(void *self, s32 light, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha,
+                         s32 miscFlags) {
     Unk020071f8 *zsort = (Unk020071f8 *) self;
     zsort->mLight = light;
     zsort->mPolygonMode = polygonMode;

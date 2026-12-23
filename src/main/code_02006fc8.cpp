@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-void func_02006fc8(void *billboard, u16 color) {
+void SetBillboardColor(void *billboard, u16 color) {
     ((Unk02006fc8 *) billboard)->mColor = color;
 }

@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void func_020201a8(void *mgr, s32 frames) {
+void StartSubScreenFadeToWhite(void *mgr, s32 frames) {
     func_02020378(mgr, 1, 2);
     func_02020388((s32) mgr, 1, 2, frames, 0);
 }

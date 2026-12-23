@@ -43,7 +43,7 @@ void func_020676ec(Unk02067cf4 *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_0
         } else {
             p->mUnk_130.mUnk_04 = 0;
         }
-        func_02007830(&p->mUnk_138, 0);
+        SetCharacterHandle(&p->mUnk_138, 0);
         p->mUnk_50.x = c->x;
         p->mUnk_50.y = c->y;
         p->mUnk_50.z = c->z;

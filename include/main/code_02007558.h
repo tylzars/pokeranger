@@ -11,4 +11,4 @@ struct Unk02007558 : Unk020b6494 {
 };
 
 void func_020b6468(Unk020b6494 *handle);
-void func_02007558(void *self);
+void ResetPaletteBlend(void *self);

@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-Unk02007558 *func_02007574(Unk02007558 *handle) {
+Unk02007558 *InitPaletteBlend(Unk02007558 *handle) {
     func_020b6494(handle);
-    func_02007558(handle);
+    ResetPaletteBlend(handle);
     return handle;
 }

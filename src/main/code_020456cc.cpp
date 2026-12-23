@@ -22,7 +22,7 @@ Unk02044bd4 *func_020456cc(Unk02044bd4 *chain) {
         }
     }
     for (i = 0; i < chain->mUnk_00->mUnk_00; i++) {
-        func_02006dbc(data_020f1888, chain->mBillboards[i]);
+        FreeBillboard(data_020f1888, chain->mBillboards[i]);
     }
     __cxa_vec_cleanup((u8 *) chain->mUnk_214, 10, 40, (void (*)(void *)) func_020138e8);
     return chain;

@@ -32,13 +32,13 @@ static inline s32 func_02028e28_inline(FSFile *f) {
 
 void UnkStruct_0202914c::func_02029268() {
     if (mUnk_00 == 0) {
-        mUnk_00 = func_02006e80(data_020f1888);
+        mUnk_00 = AllocBillboard(data_020f1888);
     }
 }
 
 void UnkStruct_0202914c::func_0202924c() {
     if (mUnk_00 != 0) {
-        func_02006dbc(data_020f1888, mUnk_00);
+        FreeBillboard(data_020f1888, mUnk_00);
         mUnk_00 = 0;
     }
 }
@@ -52,13 +52,13 @@ void UnkStruct_0202914c::func_02029228() {
 
 void UnkStruct_0202914c::func_02029214(Vec3 *a) {
     if (mUnk_00 != 0) {
-        func_0200702c(mUnk_00, a);
+        SetBillboardPosition(mUnk_00, a);
     }
 }
 
 void UnkStruct_0202914c::func_02029200(Unk02007048B *a) {
     if (mUnk_00 != 0) {
-        func_020070c8(mUnk_00, a);
+        SetBillboardDataAndRestart(mUnk_00, a);
     }
 }
 

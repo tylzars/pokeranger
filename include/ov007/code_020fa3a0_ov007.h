@@ -48,7 +48,7 @@ public:
 
     /* 2bb */ u8 pad_2bb[0x1];
     /* 2bc */ Unk02007048B *mUnk_2bc;
-    /* 2c0 */ Unk020075cc mUnk_2c0;
+    /* 2c0 */ ColorFade mUnk_2c0;
     /* 2d4 */ Vec3 mUnk_2d4;
     /* 2e0 */ s32 mUnk_2e0;
     /* 2e4 */ s32 mUnk_2e4;
@@ -84,7 +84,7 @@ public:
     /* 32a0 */ u8 mUnk_32a0[0x800];
     /* 3aa0 */ void *mUnk_3aa0;
     /* 3aa4 */ Bg mUnk_3aa4;
-    /* 3acc */ Unk02006e80 mUnk_3acc;
+    /* 3acc */ BillboardPool mUnk_3acc;
     /* 90d4 */ DistselectPlayer mUnk_90d4;
     /* 93c4 */ DistselectPlayer mUnk_93c4;
     /* 96b4 */ UnkStruct_0208eebc mUnk_96b4;

@@ -173,10 +173,11 @@ void UnkStruct_020346f0::func_02031444(Vec3 *b) {
             mStep = 1;
         case 1:
             func_02041584();
-            if (func_02007818(&mUnk_608) != 0 && (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->mUnk_65b != 0) {
+            if (IsCharacterHandleValid(&mUnk_608) != 0 &&
+                (IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0)->mUnk_65b != 0) {
                 if (mUnk_61c == 0) {
                     mUnk_61c = 120;
-                    Vec3 v = *func_020077c8((Unk02003260G *) &mUnk_608);
+                    Vec3 v = *GetCharacterHandlePosition((Unk02003260G *) &mUnk_608);
                     v.x += func_02044aa0(d);
                     v.z += func_02044aa0(d);
                     mTargetX = v.x;
@@ -188,14 +189,15 @@ void UnkStruct_020346f0::func_02031444(Vec3 *b) {
                     mStep = 2;
                 }
             } else {
-                func_02007830((Unk02003260G *) &mUnk_608, 0);
+                SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
                 SetState(3);
             }
             break;
         case 2:
             SetAnimation(0);
-            if (func_02007818(&mUnk_608) != 0 && (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->mUnk_65b != 0) {
-                Vec3 w = *func_020077c8((Unk02003260G *) &mUnk_608);
+            if (IsCharacterHandleValid(&mUnk_608) != 0 &&
+                (IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0)->mUnk_65b != 0) {
+                Vec3 w = *GetCharacterHandlePosition((Unk02003260G *) &mUnk_608);
                 t = vfunc_76();
                 if (func_020446f0(t->x - w.x, vfunc_76()->z - w.z) > d) {
                     w.x += func_02044aa0(d);
@@ -205,13 +207,13 @@ void UnkStruct_020346f0::func_02031444(Vec3 *b) {
                     mTargetZ = w.z;
                     mStep = 1;
                     if (GetIdleAction() == 9 && mUnk_680 == 0) {
-                        if ((func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->mUnk_680 != 0) {
+                        if ((IsCharacterHandleValid(&mUnk_608) != 0 ? mUnk_608 : 0)->mUnk_680 != 0) {
                             SetState(35);
                         }
                     }
                 }
             } else {
-                func_02007830((Unk02003260G *) &mUnk_608, 0);
+                SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
                 SetState(4);
             }
             break;

@@ -661,8 +661,8 @@ struct Unk02003260A {
     /* 0x41c */ u16 mUnk_41c;
     /* 0x41e */ u8 mUnk_41e;
     /* 0x41f */ u8 mUnk_41f;
-    /* 0x420 */ Unk020075cc mUnk_420;
-    /* 0x434 */ Unk020075cc mUnk_434;
+    /* 0x420 */ ColorFade mUnk_420;
+    /* 0x434 */ ColorFade mUnk_434;
     /* 0x448 */ u8 mUnk_448;
     /* 0x449 */ u8 mUnk_449;
     /* 0x44a */ u8 mUnk_44a;
@@ -787,9 +787,9 @@ struct Unk02003260A {
     /* 0x684 */ s32 mUnk_684;
     /* 0x688 */ u16 mUnk_688;
     /* 0x68a */ u8 mUnk_68a[0x2];
-    /* 0x68c */ Unk020079b0 mUnk_68c;
+    /* 0x68c */ BillboardAnimator mUnk_68c;
     /* 0x6b4 */ s32 mUnk_6b4;
-    /* 0x6b8 */ Unk020079b0 mUnk_6b8;
+    /* 0x6b8 */ BillboardAnimator mUnk_6b8;
     /* 0x6e0 */ Billboard *mUnk_6e0;
     /* 0x6e4 */ u16 mUnk_6e4;
     /* 0x6e6 */ u16 mUnk_6e6;
@@ -861,7 +861,7 @@ struct CharacterMgr {
     /* 0x0024 */ s32 mUnk_24;
     /* 0x0028 */ s32 mUnk_28;
     /* 0x002c */ u32 mUnk_2c;
-    /* 0x0030 */ Unk020075cc mUnk_30[5];
+    /* 0x0030 */ ColorFade mUnk_30[5];
     /* 0x0094 */ Unk020b63a0 mUnk_94[5];
     /* 0x00d0 */ u16 mUnk_d0[5][64];
 };
@@ -1022,11 +1022,11 @@ void func_02003d4c(Unk02003260A *a, s32 b);
 s32 func_02003e48(Unk02003260A *a);
 
 // callees without a header yet
-s32 func_02007818(void *a);
-Vec3 *func_020077c8(Unk02003260G *a);
+BOOL IsCharacterHandleValid(void *self);
+Vec3 *GetCharacterHandlePosition(Unk02003260G *handle);
 Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
 void operator delete(void *a);
-void func_02007590(void *a, u32 b, u32 c);
+void SetColorFadeValue(void *self, u32 color, u32 alpha);
 
 #include "main/code_020077e0.h"
 #include "main/code_02053a20.h"

@@ -529,7 +529,7 @@ s32 UnkStruct_020a2fb4::func_020a4a60(s32) {
 
 s32 UnkStruct_020a2fb4::func_020a4a10(s32) {
     s32 x = mUnk_34[mUnk_28--];
-    Unk02003260A *r = func_02007818(&mUnk_154) != 0 ? mUnk_154.mUnk_00 : 0;
+    Unk02003260A *r = IsCharacterHandleValid(&mUnk_154) != 0 ? mUnk_154.mUnk_00 : 0;
     mUnk_34[++mUnk_28] = func_0209b2f0(mUnk_08, x, mUnk_160, r);
     return 3;
 }

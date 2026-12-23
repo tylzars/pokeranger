@@ -43,18 +43,18 @@ void func_020025a0(CharacterMgr *a) {
     u16 d;
     a->mUnk_2c = 0x600;
     for (i = 0; i < 5; i++) {
-        if (a->mUnk_30[i].mUnk_0c == 0) {
-            if (data_020dc6ac[i].mUnk_00 == a->mUnk_30[i].mUnk_04) {
-                func_020075cc(&a->mUnk_30[i], data_020dc6ac[i].mUnk_02, 30, data_020dc6ac[i].mUnk_04);
+        if (a->mUnk_30[i].mFadeTimer == 0) {
+            if (data_020dc6ac[i].mUnk_00 == a->mUnk_30[i].mEndColor) {
+                StartColorFade(&a->mUnk_30[i], data_020dc6ac[i].mUnk_02, 30, data_020dc6ac[i].mUnk_04);
             } else {
-                func_020075cc(&a->mUnk_30[i], data_020dc6ac[i].mUnk_00, 30, data_020dc6ac[i].mUnk_04);
+                StartColorFade(&a->mUnk_30[i], data_020dc6ac[i].mUnk_00, 30, data_020dc6ac[i].mUnk_04);
             }
         }
     }
     for (i = 0; i < 5; i++) {
-        c = a->mUnk_30[i].mUnk_00;
+        c = a->mUnk_30[i].mColor;
         func_01ff90a0(&a->mUnk_30[i]);
-        d = a->mUnk_30[i].mUnk_00;
+        d = a->mUnk_30[i].mColor;
         if (func_020b63a0(&a->mUnk_94[i]) == 0) {
             func_020b62ac(&a->mUnk_94[i], 0, 128);
         }

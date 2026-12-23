@@ -1,6 +1,6 @@
 #include "main/code_020079b0.h"
 
-void func_020079b0(Unk020079b0 *anim) {
+void ResetBillboardAnimator(BillboardAnimator *anim) {
     anim->mBillboard = 0;
     anim->mIsDirectionSet = FALSE;
     anim->mAnimId = -1;

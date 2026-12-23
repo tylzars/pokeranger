@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-u32 *func_02007340(u32 *attr) {
-    func_02007330(attr);
+u32 *InitPolygonAttr(u32 *attr) {
+    ClearPolygonAttr(attr);
     return attr;
 }

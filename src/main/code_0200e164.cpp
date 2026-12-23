@@ -116,69 +116,69 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 b) {
             break;
         }
         case 52:
-            func_0200f1cc();
+            EnterState52();
             r = 1;
             break;
         case 53:
-            func_0200f184();
+            EnterState53();
             r = 1;
             break;
         case 54:
-            func_0200f13c();
+            EnterState54();
             r = 1;
             break;
         case 55:
-            func_0200f0a4();
+            EnterState55();
             r = 1;
             break;
         case 56:
-            func_0200f064();
+            EnterState56();
             r = 1;
             break;
         case 57:
-            func_0200f004();
+            EnterState57();
             r = 1;
             break;
         case 58:
-            func_0200efbc();
+            EnterState58();
             r = 1;
             break;
         case 61:
-            func_0200ee64(this, 0, 0);
+            EnterState61(this, 0, 0);
             r = 1;
             break;
         case 60:
-            func_0200eed4(this, vfunc_130(), 0, 0, 0);
+            EnterState60(this, vfunc_130(), 0, 0, 0);
             r = 1;
             break;
         case 59:
-            func_0200ef74();
+            EnterState59();
             r = 1;
             break;
         case 62:
             if (mUnk_5f0 != 13) {
-                func_0200f0fc();
+                EnterState62();
             }
             r = 1;
             break;
         case 9:
-            func_0200f254();
+            EnterState9();
             r = 1;
             break;
         case 10:
-            func_0200f20c();
+            EnterState10();
             r = 1;
             break;
         case 27:
-            func_0200ea90();
+            EnterState27();
             r = 1;
             break;
         case 28:
-            func_0200ea34();
+            EnterState28();
             r = 1;
             break;
         case 29:
-            func_0200e9dc();
+            EnterState29();
             r = 1;
             break;
     }

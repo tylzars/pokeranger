@@ -29,19 +29,19 @@ static inline void func_02045748_inline2(Billboard *a, s32 b) {
 }
 
 static inline void func_02045748_inline3(Unk02045748B *a, Billboard *b, u8 **c) {
-    func_020079b0((Unk020079b0 *) a);
+    ResetBillboardAnimator((BillboardAnimator *) a);
     a->mUnk_00 = b;
     a->mUnk_04 = c;
 }
 
 static inline void func_02045748_inline4(Unk02045748B *a) {
     if (a->mUnk_00 != 0 && *a->mUnk_04 != 0) {
-        func_020070c8(a->mUnk_00, (Unk02007048B *) *a->mUnk_04);
+        SetBillboardDataAndRestart(a->mUnk_00, (Unk02007048B *) *a->mUnk_04);
         a->mUnk_0a = 0;
         a->mUnk_10 = -1;
         a->mUnk_0e = 0;
         a->mUnk_18 = 0;
-        func_02007960((Unk020079b0 *) a);
+        UpdateBillboardDirection((BillboardAnimator *) a);
     }
 }
 
@@ -70,15 +70,15 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
     for (i = 0; i < mUnk_00->mUnk_00; i++) {
         u32 n;
         u32 k;
-        mUnk_08[i] = func_02006e80(data_020f1888);
+        mUnk_08[i] = AllocBillboard(data_020f1888);
         func_02045748_inline(mUnk_08[i], &v);
         func_02045748_inline3(&mUnk_214[i], mUnk_08[i], &mUnk_30[mUnk_66][mUnk_00->mUnk_08[i].mUnk_00]);
         func_02045748_inline2(mUnk_214[i].mUnk_00, mUnk_00->mUnk_08[i].mUnk_08);
         func_02045748_inline4(&mUnk_214[i]);
         n = func_020459a4();
-        func_02007960((Unk020079b0 *) &mUnk_214[i]);
+        UpdateBillboardDirection((BillboardAnimator *) &mUnk_214[i]);
         for (k = 0; k < n; k++) {
-            func_0200783c((Unk020079b0 *) &mUnk_214[i]);
+            AdvanceBillboardAnimator((BillboardAnimator *) &mUnk_214[i]);
         }
     }
     for (i = 0; i < 32; i++) {

@@ -19,9 +19,9 @@ static u32 data_020e4210 = 1;
 
 inline Billboard::Billboard() {
     func_020b6494(&mUnk_3c);
-    func_02007574(&mUnk_8c);
+    InitPaletteBlend(&mUnk_8c);
     func_02002274(&mUnk_2a0);
-    func_02006f38(this);
+    InitBillboard(this);
 }
 
 inline CharacterHandleKey::CharacterHandleKey() {
@@ -64,8 +64,8 @@ Character::Character(Unk02040018E *b) : CollCommon(0, (s32) this), UnkStruct_020
     mUnk_41c = 0;
     mUnk_41e = 0xff;
     mUnk_41f = 0x1e;
-    func_020075f0((Unk020075cc *) &mUnk_420, 0, 0);
-    func_020075f0((Unk020075cc *) &mUnk_434, 0, 0);
+    ConstructColorFadeEx((ColorFade *) &mUnk_420, 0, 0);
+    ConstructColorFadeEx((ColorFade *) &mUnk_434, 0, 0);
     mUnk_44b = 0;
     mUnk_44c.mUnk_00 = 0;
     mUnk_44c.mUnk_04 = 0;
@@ -89,5 +89,5 @@ Character::Character(Unk02040018E *b) : CollCommon(0, (s32) this), UnkStruct_020
     mUnk_74 = 0x1000;
     mUnk_78 = 0x1000;
     mUnk_418 = 0x1c00;
-    func_02006d48();
+    ClearPaletteAnim();
 }

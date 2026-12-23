@@ -4,9 +4,9 @@
 
 #pragma thumb off
 
-s32 data_020f1890;
-s32 data_020f188c;
-ZSort *data_020f1894;
+s32 gZSortMinX;
+s32 gZSortMaxX;
+ZSort *gZSortHead;
 
 void AddZSort(ZSort *entry) {
     ZSort *prev;
@@ -16,37 +16,37 @@ void AddZSort(ZSort *entry) {
 
     RemoveZSort(entry);
     prev = NULL;
-    next = data_020f1894;
+    next = gZSortHead;
     while (next != NULL) {
-        if (entry->mUnk_28 < next->mUnk_28) {
+        if (entry->mSortKey < next->mSortKey) {
             break;
         }
         prev = next;
-        next = next->mUnk_04;
+        next = next->mNext;
     }
     posX = entry->vfunc_08()->x;
-    head = data_020f1894;
+    head = gZSortHead;
     if (head == NULL) {
-        data_020f188c = posX;
-        data_020f1890 = posX;
+        gZSortMaxX = posX;
+        gZSortMinX = posX;
     } else {
-        if (data_020f1890 > posX) {
-            data_020f1890 = posX;
+        if (gZSortMinX > posX) {
+            gZSortMinX = posX;
         }
-        if (data_020f188c < posX) {
-            data_020f188c = posX;
+        if (gZSortMaxX < posX) {
+            gZSortMaxX = posX;
         }
     }
     if (prev == NULL) {
-        entry->mUnk_04 = head;
-        entry->mUnk_08 = NULL;
-        data_020f1894 = entry;
+        entry->mNext = head;
+        entry->mPrev = NULL;
+        gZSortHead = entry;
     } else {
-        entry->mUnk_04 = prev->mUnk_04;
-        entry->mUnk_08 = prev;
-        prev->mUnk_04 = entry;
-        if (entry->mUnk_04 != NULL) {
-            entry->mUnk_04->mUnk_08 = entry;
+        entry->mNext = prev->mNext;
+        entry->mPrev = prev;
+        prev->mNext = entry;
+        if (entry->mNext != NULL) {
+            entry->mNext->mPrev = entry;
         }
     }
 }

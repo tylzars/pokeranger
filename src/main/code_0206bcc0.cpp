@@ -5,7 +5,7 @@
 void func_0206bcc0(Unk020698d4 *manager, UnkStruct_020346f0 *owner) {
     Unk020655e0B *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
-        s32 ownerRef = func_02007818(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
+        s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
         if (ownerRef == (s32) owner) {
             if ((u32) (effect->mUnk_337_4 - 9) <= 1) {
                 StopActiveEffect(effect);

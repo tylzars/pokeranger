@@ -166,7 +166,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         mUnk_498 = 0;
     }
     if (mUnk_498 != 0 && mUnk_498->mUnk_1e != 0) {
-        func_02006fb8((Billboard *) ((u8 *) this + 8))->mUnk_00 |= 0x20;
+        GetBillboardTexture((Billboard *) ((u8 *) this + 8))->mUnk_00 |= 0x20;
     }
     Unk02092d04I *i2 = ((Unk02092d04N *) data_020f4734->mUnk_08)[mUnk_48c].mUnk_00;
     const void *d;
@@ -191,7 +191,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
             mUnk_650[i] = 0;
         }
     }
-    func_02006fc8(((u8 *) this + 8), 0x7fff);
+    SetBillboardColor(((u8 *) this + 8), 0x7fff);
     if (mUnk_498 != 0) {
         if (mUnk_498->mUnk_0c != 31) {
             mUnk_41f = mUnk_498->mUnk_0c;
@@ -317,7 +317,7 @@ Yakumono::~Yakumono() {
         }
     }
     if (mUnk_5c0 != 0) {
-        func_02006dbc(data_020f1888, mUnk_5c0);
+        FreeBillboard(data_020f1888, mUnk_5c0);
     }
     Unk02044bd4 *p = mUnk_4f8;
     if (p != 0) {
@@ -328,7 +328,7 @@ Yakumono::~Yakumono() {
     }
     for (s32 i = 0; i < 3; i++) {
         if (mUnk_5c4[i] != 0) {
-            func_02006dbc(data_020f1888, mUnk_5c4[i]);
+            FreeBillboard(data_020f1888, mUnk_5c4[i]);
         }
     }
     r = func_02091160(this);

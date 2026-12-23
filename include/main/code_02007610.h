@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02003260.h"
 
-s32 func_02007610(Unk02003260G *a);
+BOOL func_02007610(Unk02003260G *a);
 void func_02007634(Unk02003260G *a, s32 b);
 void func_02007650(Unk02003260G *a, s32 b);
 void func_02007688(Unk02003260G *a, s32 b);

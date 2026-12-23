@@ -21,7 +21,7 @@ void PlaceFollowEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 
             pos.x += anchor->x;
             pos.y += anchor->y;
             pos.z += anchor->z;
-            func_0200702c(effect, &pos);
+            SetBillboardPosition(effect, &pos);
         }
         effect = effect->mUnk_360;
     }

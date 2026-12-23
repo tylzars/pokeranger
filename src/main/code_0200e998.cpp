@@ -3,18 +3,18 @@
 
 #pragma thumb off
 
-void UnkStruct_02007bc4::func_0200f3a0() {
+void UnkStruct_02007bc4::EnterState24() {
     mUnk_5f0 = 24;
     mUnk_60a = 0;
     func_020127d0(7);
     func_0201014c();
     mUnk_601 = FALSE;
     mUnk_600 = TRUE;
-    Vec3 position = *func_020077c8(&mUnk_754);
+    Vec3 position = *GetCharacterHandlePosition(&mUnk_754);
     func_02011f04(&position);
 }
 
-void UnkStruct_02007bc4::func_0200f29c(Vec3 *goal) {
+void UnkStruct_02007bc4::EnterState25(Vec3 *goal) {
     Vec3 start;
     func_0201044c();
     mUnk_5f0 = 25;
@@ -36,7 +36,7 @@ void UnkStruct_02007bc4::func_0200f29c(Vec3 *goal) {
     func_02011f04(goal);
 }
 
-void UnkStruct_02007bc4::func_0200f254() {
+void UnkStruct_02007bc4::EnterState9() {
     mUnk_5f0 = 9;
     mUnk_60a = 0;
     func_020127d0(18);
@@ -46,7 +46,7 @@ void UnkStruct_02007bc4::func_0200f254() {
     func_02010184();
 }
 
-void UnkStruct_02007bc4::func_0200f20c() {
+void UnkStruct_02007bc4::EnterState10() {
     mUnk_5f0 = 10;
     mUnk_60a = 0;
     func_020127d0(18);
@@ -56,7 +56,7 @@ void UnkStruct_02007bc4::func_0200f20c() {
     func_02010184();
 }
 
-void UnkStruct_02007bc4::func_0200f1cc() {
+void UnkStruct_02007bc4::EnterState52() {
     mUnk_5f0 = 52;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -65,7 +65,7 @@ void UnkStruct_02007bc4::func_0200f1cc() {
     mUnk_600 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200f184() {
+void UnkStruct_02007bc4::EnterState53() {
     mUnk_5f0 = 53;
     mUnk_60a = 0;
     func_020127d0(3);
@@ -75,7 +75,7 @@ void UnkStruct_02007bc4::func_0200f184() {
     mUnk_600 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200f13c() {
+void UnkStruct_02007bc4::EnterState54() {
     mUnk_5f0 = 54;
     mUnk_60a = 0;
     func_020127d0(3);
@@ -85,7 +85,7 @@ void UnkStruct_02007bc4::func_0200f13c() {
     mUnk_600 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200f0fc() {
+void UnkStruct_02007bc4::EnterState62() {
     mUnk_5f0 = 62;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -94,7 +94,7 @@ void UnkStruct_02007bc4::func_0200f0fc() {
     mUnk_600 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200f0a4() {
+void UnkStruct_02007bc4::EnterState55() {
     mUnk_5f0 = 55;
     mUnk_60a = 0;
     func_020127d0(3);
@@ -106,7 +106,7 @@ void UnkStruct_02007bc4::func_0200f0a4() {
     func_02012574();
 }
 
-void UnkStruct_02007bc4::func_0200f064() {
+void UnkStruct_02007bc4::EnterState56() {
     mUnk_5f0 = 56;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -115,7 +115,7 @@ void UnkStruct_02007bc4::func_0200f064() {
     mUnk_600 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200f004() {
+void UnkStruct_02007bc4::EnterState57() {
     mUnk_5f0 = 57;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -128,7 +128,7 @@ void UnkStruct_02007bc4::func_0200f004() {
     mUnk_41f = 0;
 }
 
-void UnkStruct_02007bc4::func_0200efbc() {
+void UnkStruct_02007bc4::EnterState58() {
     mUnk_5f0 = 58;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -138,7 +138,7 @@ void UnkStruct_02007bc4::func_0200efbc() {
     mUnk_600 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200ef74() {
+void UnkStruct_02007bc4::EnterState59() {
     mUnk_5f0 = 59;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -148,7 +148,7 @@ void UnkStruct_02007bc4::func_0200ef74() {
     mUnk_600 = TRUE;
 }
 
-void func_0200eed4(UnkStruct_02007bc4 *self, Vec3 *goal, s32 c, s32 d, s32 e) {
+void EnterState60(UnkStruct_02007bc4 *self, Vec3 *goal, s32 c, s32 d, s32 e) {
     self->mUnk_5f0 = 60;
     self->mUnk_60a = 0;
     self->func_020127d0(1);
@@ -168,7 +168,7 @@ void func_0200eed4(UnkStruct_02007bc4 *self, Vec3 *goal, s32 c, s32 d, s32 e) {
     self->mUnk_700 = e;
 }
 
-void func_0200ee64(UnkStruct_02007bc4 *self, s32 b, s32 c) {
+void EnterState61(UnkStruct_02007bc4 *self, s32 b, s32 c) {
     self->mUnk_5f0 = 61;
     self->mUnk_60a = 0;
     self->func_020127d0(3);
@@ -184,7 +184,7 @@ void func_0200ee64(UnkStruct_02007bc4 *self, s32 b, s32 c) {
     self->mUnk_6fe = c;
 }
 
-void UnkStruct_02007bc4::func_0200ee28() {
+void UnkStruct_02007bc4::EnterState63() {
     mUnk_5f0 = 63;
     mUnk_60a = 0;
     func_020127d0(4);
@@ -193,7 +193,7 @@ void UnkStruct_02007bc4::func_0200ee28() {
     mUnk_600 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200edec() {
+void UnkStruct_02007bc4::EnterState11() {
     mUnk_5f0 = 11;
     mUnk_60a = 0;
     func_020127d0(6);
@@ -202,7 +202,7 @@ void UnkStruct_02007bc4::func_0200edec() {
     mUnk_600 = FALSE;
 }
 
-void UnkStruct_02007bc4::func_0200eda4() {
+void UnkStruct_02007bc4::EnterState12() {
     mUnk_5f0 = 12;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -212,7 +212,7 @@ void UnkStruct_02007bc4::func_0200eda4() {
     mUnk_600 = FALSE;
 }
 
-void UnkStruct_02007bc4::func_0200ed4c() {
+void UnkStruct_02007bc4::EnterState13() {
     mUnk_5f0 = 13;
     mUnk_60a = 0;
     func_020127d0(22);
@@ -223,7 +223,7 @@ void UnkStruct_02007bc4::func_0200ed4c() {
     func_020140ac(this, -0x25b3);
 }
 
-void UnkStruct_02007bc4::func_0200ecf4() {
+void UnkStruct_02007bc4::EnterState14() {
     mUnk_5f0 = 14;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -234,7 +234,7 @@ void UnkStruct_02007bc4::func_0200ecf4() {
     func_020140ac(this, 0x3244);
 }
 
-void UnkStruct_02007bc4::func_0200ec98() {
+void UnkStruct_02007bc4::EnterState15() {
     mUnk_5f0 = 15;
     mUnk_60a = 0;
     func_020127d0(7);
@@ -246,7 +246,7 @@ void UnkStruct_02007bc4::func_0200ec98() {
     func_020140ac(this, 0x3244);
 }
 
-void UnkStruct_02007bc4::func_0200ec30(s32 b) {
+void UnkStruct_02007bc4::EnterState16(s32 b) {
     mUnk_5f0 = 16;
     mUnk_60a = 0;
     func_020127d0(11);
@@ -258,7 +258,7 @@ void UnkStruct_02007bc4::func_0200ec30(s32 b) {
     func_020140ac(this, 0x3244);
 }
 
-void UnkStruct_02007bc4::func_0200ebf4() {
+void UnkStruct_02007bc4::EnterState17() {
     mUnk_5f0 = 17;
     mUnk_60a = 0;
     func_020127d0(6);
@@ -267,7 +267,7 @@ void UnkStruct_02007bc4::func_0200ebf4() {
     mUnk_600 = FALSE;
 }
 
-void UnkStruct_02007bc4::func_0200eb30(Vec3 *goal) {
+void UnkStruct_02007bc4::EnterState37(Vec3 *goal) {
     Vec3 offset;
     Vec3 position;
     mUnk_5f0 = 37;
@@ -285,7 +285,7 @@ void UnkStruct_02007bc4::func_0200eb30(Vec3 *goal) {
     }
 }
 
-void UnkStruct_02007bc4::func_0200eae8() {
+void UnkStruct_02007bc4::EnterState26() {
     mUnk_5f0 = 26;
     mUnk_60a = 0;
     func_020127d0(17);
@@ -295,7 +295,7 @@ void UnkStruct_02007bc4::func_0200eae8() {
     func_02005530(this, 0);
 }
 
-void UnkStruct_02007bc4::func_0200ea90() {
+void UnkStruct_02007bc4::EnterState27() {
     mUnk_5f0 = 27;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -306,7 +306,7 @@ void UnkStruct_02007bc4::func_0200ea90() {
     func_020140ac(this, 0x3244);
 }
 
-void UnkStruct_02007bc4::func_0200ea34() {
+void UnkStruct_02007bc4::EnterState28() {
     mUnk_5f0 = 28;
     mUnk_60a = 0;
     func_020127d0(1);
@@ -318,7 +318,7 @@ void UnkStruct_02007bc4::func_0200ea34() {
     mUnk_615 = TRUE;
 }
 
-void UnkStruct_02007bc4::func_0200e9dc() {
+void UnkStruct_02007bc4::EnterState29() {
     mUnk_5f0 = 29;
     mUnk_60a = 0;
     func_020127d0(23);
@@ -330,7 +330,7 @@ void UnkStruct_02007bc4::func_0200e9dc() {
     mUnk_5fe = mUnk_5fe | 1;
 }
 
-s32 UnkStruct_02007bc4::func_0200e998() {
+s32 UnkStruct_02007bc4::EnterState32() {
     mUnk_5f0 = 32;
     mUnk_60a = 0;
     func_020127d0(6);

@@ -345,8 +345,8 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     func_020b6750(data_020f5008, 46);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 16);
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, 16);
-    func_020201cc(this, 0);
-    func_020201a8(this, 0);
+    StartMainScreenFadeToWhite(this, 0);
+    StartSubScreenFadeToWhite(this, 0);
 }
 
 ModeMgr::~ModeMgr() {

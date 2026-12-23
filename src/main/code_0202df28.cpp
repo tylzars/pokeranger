@@ -104,7 +104,8 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
     if (&data_020f44bc->mUnk_6f2c->mUnk_798 != 0) {
         for (p = data_020f44bc->mUnk_6f2c->mUnk_798.mUnk_00; p != 0; p = func_020655d8(p)) {
             if ((p->mUnk_44 & 1) != 0) {
-                f = (((func_02007818(&p->mUnk_2c) != 0) ? ((UnkStruct_020346f0 *) p->mUnk_2c.mUnk_00) : (z)) == a)
+                f = (((IsCharacterHandleValid(&p->mUnk_2c) != 0) ? ((UnkStruct_020346f0 *) p->mUnk_2c.mUnk_00) : (z)) ==
+                     a)
                         ? (1)
                         : (y);
                 b = p->mUnk_45;

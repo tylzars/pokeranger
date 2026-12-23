@@ -266,18 +266,18 @@ s32 func_02091a38(Yakumono *a, s32 b) {
 void func_0209193c(Yakumono *a, s32 b) {
     if (a->mUnk_5c0 == 0) {
         if (a->mUnk_650[b] != 0) {
-            a->mUnk_5c0 = func_02006e10(data_020f1888, a->mUnk_650[b]);
+            a->mUnk_5c0 = CreateBillboard(data_020f1888, a->mUnk_650[b]);
         }
     }
     if (a->mUnk_69c != 0) {
         if (a->mUnk_6a0[b] != 0) {
-            func_020070c8(a->mUnk_5c0, a->mUnk_6a0[b]);
+            SetBillboardDataAndRestart(a->mUnk_5c0, a->mUnk_6a0[b]);
         }
     }
     if (a->mUnk_5c0 != 0) {
         Vec3 v;
         s32 d;
-        func_02006fc8(a->mUnk_5c0, 0x7fff);
+        SetBillboardColor(a->mUnk_5c0, 0x7fff);
         d = a->mUnk_498->mUnk_04;
         if (d == 100) {
             d = 0x1000;
@@ -289,7 +289,7 @@ void func_0209193c(Yakumono *a, s32 b) {
         p->mUnk_70 = v.x;
         p->mUnk_74 = v.y;
         p->mUnk_78 = v.z;
-        func_0200702c(a->mUnk_5c0, a->vfunc_08());
+        SetBillboardPosition(a->mUnk_5c0, a->vfunc_08());
         a->mUnk_5c0->mUnk_87 = a->mUnk_87;
     }
 }

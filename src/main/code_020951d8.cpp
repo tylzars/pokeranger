@@ -24,8 +24,8 @@ void func_0209587c(Unk02092d04B *a) {
     a->mUnk_4c = 0;
     a->mUnk_4a = a->mUnk_4c;
     a->mUnk_48 = a->mUnk_4a;
-    func_020075cc(&a->mUnk_54, 0x7fff, 31, 0);
-    func_020075cc(&a->mUnk_68, 0, 31, 0);
+    StartColorFade(&a->mUnk_54, 0x7fff, 31, 0);
+    StartColorFade(&a->mUnk_68, 0, 31, 0);
     a->mUnk_7c = 30;
     a->mUnk_84 = 0x1000;
     a->mUnk_8c = 0;
@@ -170,14 +170,14 @@ void func_020953ec(Unk02092d04B *a, Unk02095940 *b, Yakumono *c) {
                 a->mUnk_94 = b->mUnk_00->mUnk_04;
                 break;
             case 11:
-                func_020075cc(&a->mUnk_68, 0x7fff, 31, b->mUnk_00->mUnk_04);
+                StartColorFade(&a->mUnk_68, 0x7fff, 31, b->mUnk_00->mUnk_04);
                 break;
             case 12:
-                func_020075cc(&a->mUnk_54, 0, 31, b->mUnk_00->mUnk_04);
+                StartColorFade(&a->mUnk_54, 0, 31, b->mUnk_00->mUnk_04);
                 break;
             case 13:
-                func_020075cc(&a->mUnk_54, 0x7fff, 31, b->mUnk_00->mUnk_04);
-                func_020075cc(&a->mUnk_68, 0, 31, b->mUnk_00->mUnk_04);
+                StartColorFade(&a->mUnk_54, 0x7fff, 31, b->mUnk_00->mUnk_04);
+                StartColorFade(&a->mUnk_68, 0, 31, b->mUnk_00->mUnk_04);
                 break;
             case 14:
                 a->mUnk_7d = a->mUnk_7c;

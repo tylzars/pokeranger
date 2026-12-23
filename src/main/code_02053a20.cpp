@@ -143,8 +143,8 @@ void UnkStruct_02053f40::func_02053c00() {
             break;
         }
         case 4:
-            if (func_02007818(&mUnk_b4) != 0) {
-                Vec3 *p = func_020077c8(&mUnk_b4);
+            if (IsCharacterHandleValid(&mUnk_b4) != 0) {
+                Vec3 *p = GetCharacterHandlePosition(&mUnk_b4);
                 x = p->x;
                 y = p->y;
                 z = p->z;
@@ -264,7 +264,7 @@ void UnkStruct_02053f40::func_02053a64(s32 a, s32 b) {
 
 void UnkStruct_02053f40::func_02053a20(Unk02003260A *a, s32 b) {
     mUnk_a4 = 4;
-    func_02007830(&mUnk_b4, a);
+    SetCharacterHandle(&mUnk_b4, a);
     mUnk_70 = mUnk_64;
     mUnk_74 = mUnk_68;
     mUnk_78 = mUnk_6c;

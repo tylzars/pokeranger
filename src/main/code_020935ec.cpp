@@ -344,13 +344,13 @@ void func_02093a2c(Yakumono *a) {
                 }
             }
             if (i < 3) {
-                p = func_02006e10(data_020f1888, a->mUnk_650[0]);
+                p = CreateBillboard(data_020f1888, a->mUnk_650[0]);
                 a->mUnk_5c4[i] = p;
                 if (p != 0) {
                     s32 d;
                     s32 e;
                     Vec3 f;
-                    func_02006fc8(p, 0x7fff);
+                    SetBillboardColor(p, 0x7fff);
                     d = a->mUnk_498->mUnk_04;
                     if (d == 100) {
                         e = 0x1000;
@@ -364,7 +364,7 @@ void func_02093a2c(Yakumono *a) {
                     Vec3 w = *a->vfunc_08();
                     w.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;
                     w.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;
-                    func_0200702c(p, &w);
+                    SetBillboardPosition(p, &w);
                     p->mUnk_87 = a->mUnk_87;
                 }
             }
@@ -384,7 +384,7 @@ void func_02093818(Yakumono *a) {
                     Vec3 v = *a->vfunc_08();
                     v.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
                     v.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
-                    func_0200702c(p, &v);
+                    SetBillboardPosition(p, &v);
                 }
             }
         }

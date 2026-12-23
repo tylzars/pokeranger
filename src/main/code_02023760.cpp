@@ -467,7 +467,7 @@ void func_02023760(CaptureLine *a) {
                     s32 q = a->mUnk_ddd8[i].mUnk_0c;
                     if (q != 0) {
                         func_020273bc(a, q, a->mUnk_ddd8[i].mUnk_10, 0);
-                        func_02007818(&a->mUnk_ddd8[i].mUnk_18);
+                        IsCharacterHandleValid(&a->mUnk_ddd8[i].mUnk_18);
                     }
                     func_0206b4ac(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_ddd8[i].mUnk_20);
                     func_02023760_inline3(&a->mUnk_ddd8[i].mUnk_20, 0);

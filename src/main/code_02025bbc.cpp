@@ -41,22 +41,22 @@ void func_020261d0(CaptureLine *a) {
     func_02025bbc(a);
     for (j = 0; j < 10; j++) {
         r = &a->mUnk_4cb8[j];
-        if (func_02007818(r) != 0) {
+        if (IsCharacterHandleValid(r) != 0) {
             UnkStruct_020346f0 *x;
-            if (func_02007818(r) != 0) {
+            if (IsCharacterHandleValid(r) != 0) {
                 x = (UnkStruct_020346f0 *) r->mUnk_00.mUnk_00;
             } else {
                 x = 0;
             }
             x->func_02044160();
             x->func_020441fc();
-            func_02007830(&r->mUnk_00, 0);
+            SetCharacterHandle(&r->mUnk_00, 0);
         }
     }
     for (k = 0; k < 10; k++) {
         u = &a->mUnk_4d30[k];
-        if (func_02007818(u) != 0) {
-            func_02007830(&u->mUnk_00, 0);
+        if (IsCharacterHandleValid(u) != 0) {
+            SetCharacterHandle(&u->mUnk_00, 0);
         }
     }
     func_02020478(a);

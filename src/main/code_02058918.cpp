@@ -284,7 +284,7 @@ void func_020594d8(Unk02059db8E *a, Unk020519ccB *b, Map *c) {
         Unk02059db8 *p = &a->mUnk_254[j];
         if (p->mUnk_0d != 0) {
             Unk02003260G *g = &p->mUnk_1c;
-            o = func_02007818(g) != 0 ? g->mUnk_00 : z;
+            o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : z;
             if (func_0205978c(a, b, i, &a->mUnk_254[j], o) != 0) {
                 i++;
             }
@@ -294,7 +294,7 @@ void func_020594d8(Unk02059db8E *a, Unk020519ccB *b, Map *c) {
         Unk02059db8 *p = &a->mUnk_254[k];
         if (p->mUnk_0d != 0) {
             Unk02003260G *g = &p->mUnk_1c;
-            o = func_02007818(g) != 0 ? g->mUnk_00 : 0;
+            o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : 0;
             if (func_0205978c(a, b, i, &a->mUnk_254[k], o) != 0) {
                 i++;
             }
@@ -304,7 +304,7 @@ void func_020594d8(Unk02059db8E *a, Unk020519ccB *b, Map *c) {
         Unk02059db8 *p = &a->mUnk_264[n];
         if (p->mUnk_0d != 0) {
             Unk02003260G *g = &p->mUnk_1c;
-            o = func_02007818(g) != 0 ? g->mUnk_00 : y;
+            o = IsCharacterHandleValid(g) != 0 ? g->mUnk_00 : y;
             if (func_0205978c(a, b, i, &a->mUnk_264[n], o) != 0) {
                 i++;
             }
@@ -393,7 +393,7 @@ void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c) {
 }
 
 void func_020592d4(Unk02059db8 *a, Unk020519ccB *b, u32 c, Map *d) {
-    Unk02003260A *o = func_02007818(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
+    Unk02003260A *o = IsCharacterHandleValid(&a->mUnk_1c) != 0 ? a->mUnk_1c.mUnk_00 : 0;
     if (o != 0) {
         func_020592fc(b, c, o);
     }
@@ -484,7 +484,7 @@ void func_02058f54(Unk02059db8E *a, Unk020519ccB *b, Map *c) {
         } else if (k < 0x1000) {
             if (k < a->mUnk_258) {
                 p = &a->mUnk_254[k];
-                o = func_02007818(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
+                o = IsCharacterHandleValid(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
                 if (o != 0) {
                     if (o != 0) {
                         o->vfunc_04();
@@ -499,7 +499,7 @@ void func_02058f54(Unk02059db8E *a, Unk020519ccB *b, Map *c) {
             for (j = 0; j < a->mUnk_268; j++) {
                 if (k == a->mUnk_264[j].mUnk_10) {
                     p = &a->mUnk_264[j];
-                    o = func_02007818(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
+                    o = IsCharacterHandleValid(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
                     if (o != 0) {
                         if (o != 0) {
                             o->vfunc_04();
@@ -585,14 +585,14 @@ s32 func_02058cf0(Unk02059db8E *a, Unk02003260A *b) {
     Unk02003260A *z = 0;
     for (i = 0; i < a->mUnk_25c; i++) {
         Unk02059db8 *p = &a->mUnk_254[i];
-        Unk02003260A *o = func_02007818(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
+        Unk02003260A *o = IsCharacterHandleValid(&p->mUnk_1c) != 0 ? p->mUnk_1c.mUnk_00 : z;
         if (b == o) {
             return i;
         }
     }
     for (j = 0; j < a->mUnk_268; j++) {
         Unk02059db8 *q = &a->mUnk_264[j];
-        Unk02003260A *o = func_02007818(&q->mUnk_1c) != 0 ? q->mUnk_1c.mUnk_00 : z;
+        Unk02003260A *o = IsCharacterHandleValid(&q->mUnk_1c) != 0 ? q->mUnk_1c.mUnk_00 : z;
         if (b == o) {
             Unk02059db8 *t = &a->mUnk_264[j];
             Unk02059db8H *h = a->mUnk_264[j].mUnk_00;
@@ -617,7 +617,7 @@ Unk02003260A *func_02058c70(Unk02059db8E *a, s32 b) {
         r = 0;
     } else if (b < 0x1000) {
         Unk02059db8 *p = &a->mUnk_254[b];
-        if (func_02007818(&p->mUnk_1c) != 0) {
+        if (IsCharacterHandleValid(&p->mUnk_1c) != 0) {
             r = p->mUnk_1c.mUnk_00;
         } else {
             r = 0;
@@ -630,7 +630,7 @@ Unk02003260A *func_02058c70(Unk02059db8E *a, s32 b) {
             Unk02059db8 *q = &a->mUnk_264[i];
             Unk02059db8 *c = a->mUnk_264;
             if (b == q->mUnk_10) {
-                r = func_02007818(&c[i].mUnk_1c) != 0 ? q->mUnk_1c.mUnk_00 : 0;
+                r = IsCharacterHandleValid(&c[i].mUnk_1c) != 0 ? q->mUnk_1c.mUnk_00 : 0;
                 break;
             }
         }
@@ -642,12 +642,12 @@ void func_02058c0c(Unk02059db8E *a, Unk02003260A *b, s32 c) {
     s32 i;
     if (c >= 0) {
         if (c < 0x1000) {
-            func_02007830(&a->mUnk_254[c].mUnk_1c, b);
+            SetCharacterHandle(&a->mUnk_254[c].mUnk_1c, b);
         } else {
             for (i = 0; i < a->mUnk_268; i++) {
                 Unk02059db8 *p = &a->mUnk_264[i];
                 if (c == p->mUnk_10) {
-                    func_02007830(&p->mUnk_1c, b);
+                    SetCharacterHandle(&p->mUnk_1c, b);
                 }
             }
         }

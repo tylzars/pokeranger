@@ -3,6 +3,6 @@
 
 #pragma thumb off
 
-u16 func_02006fc0(Billboard *billboard) {
+u16 GetBillboardColor(Billboard *billboard) {
     return billboard->mUnk_88;
 }
