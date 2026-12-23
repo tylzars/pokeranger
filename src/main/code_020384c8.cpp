@@ -51,7 +51,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
             }
             if (mState == 11) {
                 func_020426a4();
-                func_02042e7c();
+                PlaySpeciesStreamSound();
                 StopRecordEffect();
             }
             mTargetSet = FALSE;
@@ -67,7 +67,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                             mStep = 1;
                         }
                     }
-                    func_02042e3c(0);
+                    SetCollisionEnabled(0);
                     func_020421ec();
                     PlayWazaSound(gWazaSound, 0x205c);
                 }
@@ -92,7 +92,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
             if (mUnk_625 == 0) {
                 TurnTowardTarget();
             }
-            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mAnim, mUnk_38)) {
                 if (GetAnimation() == 15) {
                     SetAnimation(13);
                 } else if (GetAnimation() == 10) {
@@ -180,7 +180,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                 mTargetZ = z;
             }
             if (mState == 101) {
-                speed = mUnk_6f8;
+                speed = mMoveToSpeed;
             } else if (mRunning != 0) {
                 speed = GetRunSpeed();
             } else {

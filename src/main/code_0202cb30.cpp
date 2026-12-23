@@ -196,7 +196,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mUnk_621 = 0;
     self->mFacesPlayer = 0;
     self->mUnk_623 = 0;
-    self->mUnk_624 = 0;
+    self->mUsesFlyingCollision = 0;
     self->mUnk_625 = 0;
     self->mUnk_626 = 0;
     self->mUnk_627 = 0;
@@ -221,14 +221,14 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mUnk_63e = 0;
     self->mUnk_63f = 0;
     self->mUnk_640 = 0;
-    self->mUnk_641 = 0;
-    self->mUnk_642 = 0;
-    self->mUnk_643 = 0;
-    self->mUnk_644 = 0;
+    self->mApproachCancelled = 0;
+    self->mApproachFinished = 0;
+    self->mApproachActionRequested = 0;
+    self->mApproachActionDone = 0;
     self->mUnk_645 = 0;
-    self->mUnk_648.mUnk_00 = 0;
-    self->mUnk_650 = 0;
-    self->mUnk_651 = 0;
+    self->mApproachTarget.mUnk_00 = 0;
+    self->mForcedLeaveFinished = 0;
+    self->mRemoveAfterLeave = 0;
     self->mRunning = 0;
     self->mTargetSet = 0;
     self->mTurnOnly = 0;
@@ -271,7 +271,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mRepeatRemaining = 0;
     self->mNoticeEffectTimer = 0;
     self->mIdleActionTimer = 0;
-    self->mUnk_67e = 0;
+    self->mConditionTimer = 0;
     self->mUnk_680 = 0;
     self->mNoActionTimer = 0;
     self->mUnk_684 = 0;
@@ -300,7 +300,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mUnk_6f4 = 0;
     self->mUnk_6f5 = 0;
     self->mUnk_6f6 = 0;
-    self->mUnk_6f8 = 0;
+    self->mMoveToSpeed = 0;
     self->mBobAngle = 0;
     self->mBobHeight = 0;
     self->mUnk_704 = 0;
@@ -316,25 +316,25 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->mUnk_72c = 0;
     if (map != NULL) {
         list = map->vfunc_10();
-        if (self->mUnk_48c != NULL) {
+        if (self->mList != NULL) {
             if (self->mUnk_494 != NULL) {
-                self->mUnk_494->mUnk_490 = self->mUnk_490;
+                self->mUnk_494->mNext = self->mNext;
             }
-            if (self->mUnk_490 != NULL) {
-                self->mUnk_490->mUnk_494 = self->mUnk_494;
+            if (self->mNext != NULL) {
+                self->mNext->mUnk_494 = self->mUnk_494;
             }
-            if (self->mUnk_48c->mFirst == self) {
-                self->mUnk_48c->mFirst = self->mUnk_490;
+            if (self->mList->mFirst == self) {
+                self->mList->mFirst = self->mNext;
             }
-            self->mUnk_48c = NULL;
+            self->mList = NULL;
         }
-        self->mUnk_490 = list->mFirst;
+        self->mNext = list->mFirst;
         self->mUnk_494 = NULL;
         if (list->mFirst != NULL) {
             list->mFirst->mUnk_494 = self;
         }
         list->mFirst = self;
-        self->mUnk_48c = list;
+        self->mList = list;
     }
     self->mKind = spawn->mUnk_04;
     species = spawn->mUnk_00;
@@ -349,8 +349,8 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
         }
     }
     SetPokemonSpecies(self, species);
-    if (self->mUnk_48c != NULL) {
-        self->mUnk_4b4 = AllocStaggerNumber(self->mUnk_48c);
+    if (self->mList != NULL) {
+        self->mUnk_4b4 = AllocStaggerNumber(self->mList);
     }
     Vec3 position = spawn->mUnk_0c;
     if (self->mUnk_623 == 0) {
@@ -377,8 +377,8 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
     self->SetBodyOffsetAndRadius(1);
     self->mHeading = self->mUnk_5f4;
     self->FaceHeading();
-    if (self->mUnk_498 != NULL) {
-        LayOutStartTrail(self->mUnk_498, &position);
+    if (self->mSegmentChain != NULL) {
+        LayOutStartTrail(self->mSegmentChain, &position);
     }
     switch (self->mKind) {
         case 0:
@@ -428,7 +428,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
             break;
     }
     if (self->mKind != 1) {
-        self->mUnk_4a8 = spawn->mUnk_08;
+        self->mPokemonFlags = spawn->mUnk_08;
     }
     for (i = 0; i < 2; i++) {
         self->mUnk_6e4[i] = 0;
@@ -458,8 +458,8 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
         case 0x88:
         case 0x8b:
         case 0x8e:
-            if (self->mUnk_48c != NULL) {
-                self->mUnk_48c->mUnk_04 = 1;
+            if (self->mList != NULL) {
+                self->mList->mUnk_04 = 1;
             }
             break;
         case 0x8c:
@@ -556,28 +556,28 @@ void SetPokemonSpecies(UnkStruct_020346f0 *pokemon, s32 species) {
             }
             pokemon->mUnk_626 = 1;
             if (pokemon->mKind == 2) {
-                pokemon->func_02042e3c(0);
+                pokemon->SetCollisionEnabled(0);
             }
             break;
     }
     if (HasSegmentChain(pokemon->vfunc_4()) != 0) {
-        if (pokemon->mUnk_498 == NULL) {
+        if (pokemon->mSegmentChain == NULL) {
             newChain = new Unk02045748(pokemon, 0);
-            pokemon->mUnk_498 = (SegmentChain *) newChain;
+            pokemon->mSegmentChain = (SegmentChain *) newChain;
         }
-        if (pokemon->mUnk_498->mData != NULL) {
-            pokemon->mUnk_498->mFlags |= 1;
+        if (pokemon->mSegmentChain->mData != NULL) {
+            pokemon->mSegmentChain->mFlags |= 1;
         } else {
-            pokemon->mUnk_498->mFlags &= ~1;
+            pokemon->mSegmentChain->mFlags &= ~1;
         }
-        for (i = 0; i < ((const SegmentChain *) pokemon->mUnk_498)->mData->mSegmentCount; i++) {
+        for (i = 0; i < ((const SegmentChain *) pokemon->mSegmentChain)->mData->mSegmentCount; i++) {
             if (pokemon->mMoveKind == 30) {
-                SegmentChain *chain = pokemon->mUnk_498;
+                SegmentChain *chain = pokemon->mSegmentChain;
                 if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
                     chain->mSegments[i].mBillboard->mUnk_84 |= 1;
                 }
             } else {
-                SegmentChain *chain = pokemon->mUnk_498;
+                SegmentChain *chain = pokemon->mSegmentChain;
                 if (chain->mData != NULL && i <= chain->mData->mSegmentCount) {
                     chain->mSegments[i].mBillboard->mUnk_84 &= ~1;
                 }

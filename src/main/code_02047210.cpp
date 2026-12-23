@@ -1622,7 +1622,7 @@ MapSnatch::~MapSnatch() {
         UnkStruct_020346f0 *r = vfunc_10()->mFirst;
         while (r != 0) {
             AddStat(gPlayStats, 0x11000006, r->mUnk_71c);
-            r = r->mUnk_490;
+            r = r->mNext;
         }
     }
     ((Unk020519ccK *) &mUnk_1b4c)->~Unk020519ccK();
@@ -1769,7 +1769,7 @@ s32 MapSnatch::vfunc_24() {
                 return 0;
             }
         }
-        p = p->mUnk_490;
+        p = p->mNext;
     }
     return 1;
 }
@@ -2385,7 +2385,7 @@ void func_0204d058(MapSnatch *a) {
         e = d;
     }
     n = 0;
-    for (p = a->mUnk_1924.mUnk_00; p != NULL; p = p->mUnk_490) {
+    for (p = a->mUnk_1924.mUnk_00; p != NULL; p = p->mNext) {
         if ((p->mUnk_418 & 0x10) != 0) {
             if (p->mUnk_636 != 0 && p->IsCaptureRollWon() != 0) {
                 continue;
@@ -2578,7 +2578,7 @@ void func_0204cd5c(MapSnatch *a) {
                     p->SpawnRateEffect(a->mUnk_1cb4);
                 }
             }
-            p = p->mUnk_490;
+            p = p->mNext;
         }
     }
 }
@@ -2780,7 +2780,7 @@ s32 MapSnatch::vfunc_2() {
             } else {
                 p = 0;
             }
-            if (p == 0 || p->func_02042ea4() != 0) {
+            if (p == 0 || p->IsOutOfPlay() != 0) {
                 mUnk_1ba2 = mUnk_1ba2 - 1;
                 if (mUnk_1ba2 < 0) {
                     gWazaSound->mUseFullVolume = 0;
@@ -2828,7 +2828,7 @@ s32 MapSnatch::vfunc_2() {
                 SetCharacterHandle(&mUnk_1ca8, (Unk02003260A *) q);
                 q->mUnk_418 &= ~0x200;
                 data_020f18c8->vfunc_77(mUnk_1af0, q, mUnk_1cbc[mUnk_1cb0].mUnk_10 != -1 ? 1 : 2);
-                q->func_02042eb8();
+                q->StartFlyAway();
                 if (mUnk_1cbc[mUnk_1cb0].mUnk_12 == 0) {
                     mUnk_1cbc[mUnk_1cb0].mUnk_00 = 0;
                 }
@@ -4015,7 +4015,7 @@ void MapSnatch::vfunc_50(Unk02003260A *a) {
 void MapSnatch::vfunc_62(UnkStruct_020346f0 *a) {
     UnkStruct_020346f0 *p;
     func_0204ff28(this, 0x294a, 40);
-    for (p = mUnk_1924.mUnk_00; p != 0; p = p->mUnk_490) {
+    for (p = mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
         if (p != a) {
             func_02002e00(data_020f1884, (Unk02003260A *) p);
         }
@@ -4025,7 +4025,7 @@ void MapSnatch::vfunc_62(UnkStruct_020346f0 *a) {
 void MapSnatch::vfunc_63() {
     UnkStruct_020346f0 *p;
     func_0204ff28(this, 0x5294, 40);
-    for (p = mUnk_1924.mUnk_00; p != 0; p = p->mUnk_490) {
+    for (p = mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
         func_02002e6c(data_020f1884, (Unk02003260A *) p);
     }
 }
@@ -4033,7 +4033,7 @@ void MapSnatch::vfunc_63() {
 void func_020494e8(MapSnatch *a, s32 b) {
     UnkStruct_020346f0 *p;
     func_0204ff28(a, 0x5294, 20);
-    for (p = a->mUnk_1924.mUnk_00; p != 0; p = p->mUnk_490) {
+    for (p = a->mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
         if (b == 0 || p == a->mUnk_1b70) {
             p->mUnk_418 |= 0x20000;
         } else {
@@ -4165,7 +4165,7 @@ int func_020490f4(MapSnatch *a) {
                 }
             }
         }
-        p = p->mUnk_490;
+        p = p->mNext;
     }
     return r;
 }

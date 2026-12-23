@@ -83,7 +83,7 @@ u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_38)) {
             SetAnimation(13);
         }
     } else if (move->y > 0) {
@@ -137,7 +137,7 @@ s32 UnkStruct_020346f0::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         mRetargetTimer = 60;
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_38)) {
             SetAnimation(13);
         }
     }
@@ -204,7 +204,7 @@ s32 UnkStruct_020346f0::AdvanceHoverMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_38)) {
             SetAnimation(13);
         }
     }
@@ -278,7 +278,7 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
         mVelocityY = (mTargetHeight - vfunc_76()->y) / f;
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_38)) {
             SetAnimation(13);
         }
     }

@@ -34,9 +34,9 @@ void UnkStruct_020346f0::ResetActionFields() {
     }
     if (mKind == 1) {
         mClaimed = 0;
-        if (mUnk_643 != 0) {
-            mUnk_643 = 0;
-            mUnk_644 = 1;
+        if (mApproachActionRequested != 0) {
+            mApproachActionRequested = 0;
+            mApproachActionDone = 1;
         }
     }
 }

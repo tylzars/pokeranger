@@ -25,7 +25,7 @@ void Pokemon::func_0200465c() {
         pokemon->mUnk_627 = 0;
         return;
     }
-    if (pokemon->mUnk_623 != 0 || pokemon->mUnk_624 != 0) {
+    if (pokemon->mUnk_623 != 0 || pokemon->mUsesFlyingCollision != 0) {
         pokemon->mUnk_2fc.mCollisionMask.mCollision = 0x20000002;
     } else {
         pokemon->mUnk_2fc.mCollisionMask.mCollision = 0x20000096;
@@ -45,16 +45,16 @@ void Pokemon::func_0200465c() {
 
 void UpdatePokemonList(PokemonList *list) {
     UnkStruct_020346f0 *object;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->vfunc_43();
-        if (object->mUnk_498 != NULL) {
-            AdvanceSegmentChain(object->mUnk_498);
+        if (object->mSegmentChain != NULL) {
+            AdvanceSegmentChain(object->mSegmentChain);
         }
     }
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         CollidePokemonWithHitAreas(object);
     }
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->vfunc_66();
     }
     ResetFollowersOnPartyChange(list);
@@ -65,24 +65,24 @@ void UpdatePokemonList(PokemonList *list) {
 void AnimatePokemonList(PokemonList *list) {
     UnkStruct_020346f0 *object;
     s32 partArg = 0;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->vfunc_69();
-        if (object->mUnk_498 != NULL) {
-            AnimateSegmentChain((SegmentChainView *) object->mUnk_498, partArg);
+        if (object->mSegmentChain != NULL) {
+            AnimateSegmentChain((SegmentChainView *) object->mSegmentChain, partArg);
         }
     }
 }
 
 void UpdatePokemonMovement(PokemonList *list) {
     UnkStruct_020346f0 *object;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->vfunc_67();
     }
 }
 
 void PlacePokemonSprites(PokemonList *list) {
     UnkStruct_020346f0 *object;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->vfunc_68();
     }
 }
@@ -91,21 +91,21 @@ void DrawPokemonList(PokemonList *list) {
     UnkStruct_020346f0 *object;
     reg_G3_LIGHT_VECTOR = 0x200;
     reg_G3_LIGHT_COLOR = 0x7fff;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->vfunc_70();
-        if (object->mUnk_498 != NULL) {
-            DrawSegmentChain(object->mUnk_498);
+        if (object->mSegmentChain != NULL) {
+            DrawSegmentChain(object->mSegmentChain);
         }
     }
 }
 
 void DrawFlaggedPokemon(PokemonList *list) {
     UnkStruct_020346f0 *object;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         if (object->mUnk_418 & 0x100000) {
             object->vfunc_70();
-            if (object->mUnk_498 != NULL) {
-                DrawSegmentChain(object->mUnk_498);
+            if (object->mSegmentChain != NULL) {
+                DrawSegmentChain(object->mSegmentChain);
             }
         }
     }
@@ -115,21 +115,21 @@ void DrawPokemonDiscs(PokemonList *list) {
     UnkStruct_020346f0 *object;
     reg_G3_LIGHT_VECTOR = 0x200;
     reg_G3_LIGHT_COLOR = 0x7fff;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         func_01ffb280(object);
     }
 }
 
 void DrawPokemonShadows(PokemonList *list) {
     UnkStruct_020346f0 *object;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         func_01ffb1d4(object);
     }
 }
 
 BOOL IsOnlyKind3Active(PokemonList *list) {
     UnkStruct_020346f0 *object;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         if (object->mKind != 3 && (object->mUnk_418 & 0x10)) {
             return FALSE;
         }
@@ -141,7 +141,7 @@ BOOL IsOnlyKind3Active(PokemonList *list) {
 void UpdateDiscLatch(PokemonList *list) {
     BOOL discShown = FALSE;
     UnkStruct_020346f0 *object;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         if ((object->mUnk_418 & 0x10) && object->mKind == 2 && object->mUnk_637 != 0) {
             discShown = TRUE;
         }
@@ -164,7 +164,7 @@ void ResetFollowersOnPartyChange(PokemonList *list) {
         return;
     }
     list->mPrevMemberCount = memberCount;
-    for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
+    for (object = list->mFirst; object != NULL; object = object->mNext) {
         if (object->mUnk_418 & 0x10) {
             if (object->mKind == 1) {
                 object->mUnk_664 = 0;

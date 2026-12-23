@@ -54,7 +54,7 @@ void UnkStruct_020346f0::UpdateTurnToFocusState(Vec3 *velocity) {
             FaceHeading();
             break;
         case 2:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 mHeading = mTurnHeading;
                 FaceHeading();
                 SetState(8);
@@ -72,9 +72,9 @@ void UnkStruct_020346f0::UpdateFallState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             if (velocity->y + vfunc_76()->y < 0) {
                 velocity->y = -vfunc_76()->y;
-                func_02042e3c(1);
-                mUnk_624 = 0;
-                flags = mUnk_4a8;
+                SetCollisionEnabled(1);
+                mUsesFlyingCollision = 0;
+                flags = mPokemonFlags;
                 if (flags & 0x80) {
                     mUnk_4fc[0].func_v2(0x54);
                 } else if (flags & 0x40) {
@@ -108,7 +108,7 @@ void UnkStruct_020346f0::UpdateJumpState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mHeading = GetTargetHeading();
             FaceHeading();
             if (mState == 16 || mState == 18) {
@@ -132,8 +132,8 @@ void UnkStruct_020346f0::UpdateJumpState(Vec3 *velocity) {
             mVelocityY += mFallAccel;
             if (velocity->y + vfunc_76()->y < 0) {
                 velocity->y = -vfunc_76()->y;
-                func_02042e3c(1);
-                mUnk_624 = 0;
+                SetCollisionEnabled(1);
+                mUsesFlyingCollision = 0;
                 if (mState == 18) {
                     mTurnHeading = GetPlayerHeading();
                     mStep = 2;

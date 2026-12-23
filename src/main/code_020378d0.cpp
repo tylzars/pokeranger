@@ -66,7 +66,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
             SetAnimation(3);
             mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
             if (mRecord->mUnk_28->mSoundMode >= 1) {
-                func_02042e7c();
+                PlaySpeciesStreamSound();
             }
             if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
                 mUnk_2be = 0;
@@ -74,7 +74,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
             mStep = 10;
             break;
         case 1:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) == 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) == 0) {
                 break;
             }
             switch (GetAnimation()) {
@@ -92,7 +92,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
             if (GetAnimation() == 3) {
                 mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
                 if (mRecord->mUnk_28->mSoundMode >= 1) {
-                    func_02042e7c();
+                    PlaySpeciesStreamSound();
                 }
                 if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
                     mUnk_2be = 0;
@@ -103,9 +103,11 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
         case 10:
             if (GetAnimation() == 3 && mStateTimer == 0) {
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), NULL, &spawnPos);
-                if (mUnk_643 != 0 && mUnk_641 == 0 && IsCharacterHandleValid(&mUnk_648) != 0) {
-                    UnkStruct_020346f0 *other =
-                        IsCharacterHandleValid(&mUnk_648) ? (UnkStruct_020346f0 *) mUnk_648.mUnk_00 : NULL;
+                if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
+                    IsCharacterHandleValid(&mApproachTarget) != 0) {
+                    UnkStruct_020346f0 *other = IsCharacterHandleValid(&mApproachTarget)
+                                                    ? (UnkStruct_020346f0 *) mApproachTarget.mUnk_00
+                                                    : NULL;
                     const Vec3 &otherPoint = other->vfunc_39(vfunc_17());
                     otherPos = otherPoint;
                     if (IsEffectAlive(&mRecordEffect) != 0) {
@@ -125,7 +127,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 mStep = 11;
             }
         case 11:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 switch (GetAnimation()) {
                     case 3:
                         mUnk_61e = mUnk_61e - 1;
@@ -144,7 +146,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                         } else {
                             mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
                             if (mRecord->mUnk_28->mSoundMode == 2) {
-                                func_02042e7c();
+                                PlaySpeciesStreamSound();
                             }
                             mStep = 10;
                         }
@@ -157,11 +159,12 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                         break;
                 }
                 if (GetAnimation() == 0) {
-                    if (mUnk_643 != 0 && mUnk_641 == 0 && IsCharacterHandleValid(&mUnk_648) != 0) {
+                    if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
+                        IsCharacterHandleValid(&mApproachTarget) != 0) {
                         value = vfunc_17();
                         secondValue = vfunc_18();
                         thirdValue = vfunc_13();
-                        func_02007748(&mUnk_648, value, secondValue, thirdValue);
+                        func_02007748(&mApproachTarget, value, secondValue, thirdValue);
                     }
                     value = GetNoActionTime();
                     if (mNoActionTimer < value) {

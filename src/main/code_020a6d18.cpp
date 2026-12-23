@@ -342,7 +342,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 otherSpecies =
                     gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
                 character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
-                for (; character != NULL; character = character->mUnk_490) {
+                for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && otherSpecies == character->vfunc_7()) {
                         met = (character->mUnk_418 & 0x10) == 0 && character->mUnk_636 != 0 ? 1 : 0;
                         if ((negated ^ met) != 0) {
@@ -365,7 +365,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 3:
                 count = 0;
                 character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
-                for (; character != NULL; character = character->mUnk_490) {
+                for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && character->mUnk_636 != 0) {
                         count++;
                     }
@@ -396,7 +396,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 8:
                 count = 0;
                 character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
-                for (; character != NULL; character = character->mUnk_490) {
+                for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0) {
                         count++;
                     }
@@ -412,7 +412,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 activeCount = 0;
                 species = gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
                 character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
-                for (; character != NULL; character = character->mUnk_490) {
+                for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0 && species == character->vfunc_7()) {
                         activeCount++;
                     }

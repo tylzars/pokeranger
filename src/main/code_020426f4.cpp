@@ -9,16 +9,16 @@
 #pragma thumb on
 
 // Shows one of two effects for a rate above or below 100 percent.
-void UnkStruct_020346f0::SpawnRateEffect(s32 code) {
+void UnkStruct_020346f0::SpawnRateEffect(s32 kind) {
     Unk0206a318C effectUp;
     Unk0206a318C effectDown;
     Vec3 offset;
     Vec3 position;
     s32 rate;
-    if (mKind == 2 && RemapKind(code) != 0x12 && code != 0 && code != 0xb) {
+    if (mKind == 2 && RemapKind(kind) != 0x12 && kind != 0 && kind != 0xb) {
         SetVec(&offset, 0, GetEffectHeight(), 0xb);
         position = *vfunc_76();
-        rate = GetPercentAgainstKind(code);
+        rate = GetPercentAgainstKind(kind);
         if (rate > 100) {
             SpawnPlainEffect(&effectUp, this, 0x18a, &position, 0, &offset, 0xffff);
         } else if (rate < 100) {
@@ -27,46 +27,46 @@ void UnkStruct_020346f0::SpawnRateEffect(s32 code) {
     }
 }
 
-void UnkStruct_020346f0::func_020428ec() {
-    Unk0206a318C b;
-    Unk0206a318C c;
-    Unk0206a318C d;
-    Unk0206a318C e;
-    Vec3 f;
-    Vec3 g;
-    Vec3 *h = vfunc_76();
-    SetVec(&f, h->x, 0, vfunc_76()->z);
-    SpawnPlainEffect(&b, this, 0x53, &f, 0, 0, 0xffff);
-    h = vfunc_76();
-    SetVec(&g, h->x, 0, vfunc_76()->z + 1);
+void UnkStruct_020346f0::SpawnEffect53Pair() {
+    Unk0206a318C baseHandle;
+    Unk0206a318C largeHandle;
+    Unk0206a318C smallHandle;
+    Unk0206a318C middleHandle;
+    Vec3 basePosition;
+    Vec3 sizedPosition;
+    Vec3 *source = vfunc_76();
+    SetVec(&basePosition, source->x, 0, vfunc_76()->z);
+    SpawnPlainEffect(&baseHandle, this, 0x53, &basePosition, 0, 0, 0xffff);
+    source = vfunc_76();
+    SetVec(&sizedPosition, source->x, 0, vfunc_76()->z + 1);
     if (IsLargeSize()) {
-        SpawnPlainEffect(&c, this, 0x5d, &g, 0, 0, 0xffff);
+        SpawnPlainEffect(&largeHandle, this, 0x5d, &sizedPosition, 0, 0, 0xffff);
     } else if (IsSmallSize()) {
-        SpawnPlainEffect(&d, this, 0x5b, &g, 0, 0, 0xffff);
+        SpawnPlainEffect(&smallHandle, this, 0x5b, &sizedPosition, 0, 0, 0xffff);
     } else {
-        SpawnPlainEffect(&e, this, 0x5c, &g, 0, 0, 0xffff);
+        SpawnPlainEffect(&middleHandle, this, 0x5c, &sizedPosition, 0, 0, 0xffff);
     }
 }
 
-void UnkStruct_020346f0::func_02042818() {
-    Unk0206a318C b;
-    Unk0206a318C c;
-    Unk0206a318C d;
-    Unk0206a318C e;
-    Unk0206a318C f;
-    Unk0206a318C g;
-    Vec3 h;
-    Vec3 *i = vfunc_76();
-    SetVec(&h, i->x, 0, vfunc_76()->z + 1);
+void UnkStruct_020346f0::SpawnEffect5fPair() {
+    Unk0206a318C largeHandle;
+    Unk0206a318C largeSecondHandle;
+    Unk0206a318C smallHandle;
+    Unk0206a318C smallSecondHandle;
+    Unk0206a318C middleHandle;
+    Unk0206a318C middleSecondHandle;
+    Vec3 position;
+    Vec3 *source = vfunc_76();
+    SetVec(&position, source->x, 0, vfunc_76()->z + 1);
     if (IsLargeSize()) {
-        SpawnPlainEffect(&b, this, 0x60, &h, 0, 0, 0xffff);
-        SpawnPlainEffect(&c, this, 0x63, &h, 0, 0, 0xffff);
+        SpawnPlainEffect(&largeHandle, this, 0x60, &position, 0, 0, 0xffff);
+        SpawnPlainEffect(&largeSecondHandle, this, 0x63, &position, 0, 0, 0xffff);
     } else if (IsSmallSize()) {
-        SpawnPlainEffect(&d, this, 0x5f, &h, 0, 0, 0xffff);
-        SpawnPlainEffect(&e, this, 0x62, &h, 0, 0, 0xffff);
+        SpawnPlainEffect(&smallHandle, this, 0x5f, &position, 0, 0, 0xffff);
+        SpawnPlainEffect(&smallSecondHandle, this, 0x62, &position, 0, 0, 0xffff);
     } else {
-        SpawnPlainEffect(&f, this, 0x5f, &h, 0, 0, 0xffff);
-        SpawnPlainEffect(&g, this, 0x62, &h, 0, 0, 0xffff);
+        SpawnPlainEffect(&middleHandle, this, 0x5f, &position, 0, 0, 0xffff);
+        SpawnPlainEffect(&middleSecondHandle, this, 0x62, &position, 0, 0, 0xffff);
     }
 }
 
@@ -88,7 +88,7 @@ void UnkStruct_020346f0::SpawnNoticeEffect() {
     }
 }
 
-void UnkStruct_020346f0::func_02042744() {
+void UnkStruct_020346f0::SpawnEffect77() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;
@@ -97,7 +97,7 @@ void UnkStruct_020346f0::func_02042744() {
     SpawnPlainEffect(&effect, this, 0x77, &position, 0, &offset, 0xffff);
 }
 
-void UnkStruct_020346f0::func_020426f4() {
+void UnkStruct_020346f0::SpawnEffect79() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;

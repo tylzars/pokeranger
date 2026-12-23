@@ -52,7 +52,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
     viewOrigin = GetViewOrigin();
     SetVec(&endPos, (s16) line->mUnk_0400[lastPoint].mUnk_00, 0, (s16) line->mUnk_0400[lastPoint].mUnk_02);
     SetVec(&startPos, (s16) line->mUnk_0400[0].mUnk_00, 0, (s16) line->mUnk_0400[0].mUnk_02);
-    for (character = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; character != NULL; character = character->mUnk_490) {
+    for (character = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; character != NULL; character = character->mNext) {
         Vec3 *worldPos;
         s32 radius;
         s32 deltaX;

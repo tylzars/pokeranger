@@ -20,7 +20,7 @@ void UnkStruct_020346f0::func_02035678() {
     mUnk_636 = 0;
     mUnk_639 = 0;
     ResetCaptureCount();
-    func_02042e3c(1);
+    SetCollisionEnabled(1);
     mUnk_638 = 0;
     ResetActionFields();
     s32 x = mNoActionTimer;

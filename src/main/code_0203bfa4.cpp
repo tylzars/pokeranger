@@ -132,7 +132,7 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
             }
             func_020448fc(1);
         }
-        if (IsAnimEnding(&a->mUnk_2a8, a->mUnk_38) != 0) {
+        if (IsAnimEnding(&a->mAnim, a->mUnk_38) != 0) {
             a->mUnk_6f6 = 0;
         }
     } else {
@@ -168,10 +168,10 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
             break;
     }
     if (a->mUnk_626 != 0 && a->mHidden != 0) {
-        a->mUnk_4a8 |= 0x400;
+        a->mPokemonFlags |= 0x400;
         a->SetBodyOffsetAndRadius(0);
     } else {
-        a->mUnk_4a8 &= ~0x400;
+        a->mPokemonFlags &= ~0x400;
         a->SetBodyOffsetAndRadius(1);
     }
     if ((a->mUnk_418 & 0x10) != 0) {
@@ -357,9 +357,9 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
 
 void func_0203c3c8(UnkStruct_020346f0 *a) {
     if (a->mUnk_626 != 0 && a->mHidden != 0 && a->mKind == 2) {
-        a->func_02042e3c(0);
+        a->SetCollisionEnabled(0);
     } else {
-        a->func_02042e3c(1);
+        a->SetCollisionEnabled(1);
     }
     switch (a->vfunc_7()) {
         case 6:
@@ -434,7 +434,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
         a->mUnk_6a0 = a->mRecord->mUnk_28->mUnk_07;
         a->mUnk_2be = 2;
     }
-    a->ApplyPokemonFlags(a->mUnk_4a8);
+    a->ApplyPokemonFlags(a->mPokemonFlags);
     if (a->mState == 0) {
         if (a->mKind == 2) {
             switch (a->mRecord->mUnk_30->mUnk_26) {
@@ -465,7 +465,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     }
     a->ResetActionFields();
     if (a->mKind == 2 && func_020401ec(a) != 0) {
-        a->func_02042e3c(0);
+        a->SetCollisionEnabled(0);
         a->ResetCaptureCount();
         a->SetState(0x5b);
         return;
@@ -483,7 +483,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
         a->StartFadeOut();
         return;
     }
-    u32 b = a->mUnk_4a8;
+    u32 b = a->mPokemonFlags;
     if ((b & 2) != 0) {
         a->ApplyCondition2();
         return;

@@ -45,7 +45,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 mHidden = 1;
                 mUnk_8c = mUnk_8c | 1;
                 mUnk_520.mHidden = 1;
@@ -58,7 +58,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             mHidden = 1;
             mUnk_8c = mUnk_8c | 1;
             mUnk_520.mHidden = 1;
-            func_02042e3c(0);
+            SetCollisionEnabled(0);
             mUnk_418 &= ~0x10;
             SetState(115);
             break;
@@ -87,7 +87,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 if (mKind == 0 || mKind == 2) {
                     PlayWazaSound(gWazaSound, 0x2053);
                 }
@@ -104,7 +104,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 SetAnimation(0);
                 SetState(4);
             }
@@ -339,7 +339,7 @@ void UnkStruct_020346f0::func_02034a44(Vec3 *p) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -353,14 +353,14 @@ void UnkStruct_020346f0::func_02034a44(Vec3 *p) {
 void UnkStruct_020346f0::func_020349d4(Vec3 *p) {
     switch (mStep) {
         case 0:
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mUnk_2b6 = 1;
             SetAnimation(12);
             mUnk_61e = 2;
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -456,7 +456,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             break;
         }
         case 11:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 SetAnimation(0);
                 mStep = 20;
             }

@@ -2913,7 +2913,7 @@ found:
                 }
             }
         }
-        l = l->mUnk_490;
+        l = l->mNext;
     }
     r.mUnk_06 = k;
     return r;
@@ -3953,7 +3953,7 @@ UnkStruct_020346f0 *PokemonList::func_ov002_02105fe8() {
 }
 
 UnkStruct_020346f0 *UnkStruct_020346f0::func_ov002_02105fdc() {
-    return mUnk_490;
+    return mNext;
 }
 
 Unk020519ccG *Map::func_ov002_02105fd0() {
@@ -7948,7 +7948,7 @@ void Unk020fb90c::func_ov002_020ff090() {
                     mUnk_2cc[i].mUnk_08B.mUnk_00 = mUnk_21c.mUnk_00[i].mUnk_0c.mUnk_00;
                     mUnk_2cc[i].mUnk_08B.mUnk_04 = mUnk_21c.mUnk_00[i].mUnk_0c.mUnk_04;
                     if (r4 != 0) {
-                        ((UnkStruct_020346f0 *) r4)->ApplyPokemonFlags(p->mUnk_4a8);
+                        ((UnkStruct_020346f0 *) r4)->ApplyPokemonFlags(p->mPokemonFlags);
                     }
                 }
                 SetCharacterHandle(&mUnk_21c.mUnk_00[i].mUnk_0c, 0);
@@ -8095,7 +8095,7 @@ Unk02003260C *Unk020fb90c::func_ov002_020fed34() {
             w.x = w.y = w.z = 0;
             if (r != 0) {
                 s.mUnk_34[i].mUnk_00 = r->vfunc_5();
-                s.mUnk_34[i].mUnk_04 = r->mUnk_4a8;
+                s.mUnk_34[i].mUnk_04 = r->mPokemonFlags;
                 r->vfunc_56();
                 func_ov002_020fed34_inline(&w, r->vfunc_76());
                 SubtractVec(&w, k);
@@ -8612,7 +8612,7 @@ void MapSnatch::func_ov002_020fe244() {
         if (p->vfunc_99() == 255) {
             p->vfunc_76();
         }
-        p = p->mUnk_490;
+        p = p->mNext;
     }
 }
 
@@ -8622,7 +8622,7 @@ void MapSnatch::func_ov002_020fe204() {
         if (p->vfunc_99() == 255) {
             p->vfunc_76();
         }
-        p = p->mUnk_490;
+        p = p->mNext;
     }
 }
 
@@ -10288,7 +10288,7 @@ void Unk020fb90c::func_ov002_020fb74c() {
         UnkStruct_020346f0 *p = mUnk_1cB->vfunc_10()->mFirst;
         while (p != NULL) {
             func_020401cc(p);
-            p = p->mUnk_490;
+            p = p->mNext;
         }
     }
 }
@@ -10451,7 +10451,7 @@ void Unk020fb90c::func_ov002_020fb350() {
                     a.mUnk_1c = l->vfunc_12();
                     break;
                 }
-                l = l->mUnk_490;
+                l = l->mNext;
             }
         }
         a.mUnk_20 = gTrialData->mUnk_0c[r6].mUnk_0c;

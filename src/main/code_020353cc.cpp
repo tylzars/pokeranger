@@ -17,7 +17,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
         case 0:
             mUnk_628 = 0;
             mHidden = 0;
-            if ((mUnk_4a8 & 0x10) == 0) {
+            if ((mPokemonFlags & 0x10) == 0) {
                 SetAnimation(0);
             }
             func_0203fe78();
@@ -66,7 +66,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             break;
         case 20:
             mUnk_634 = 0;
-            func_02042e3c(1);
+            SetCollisionEnabled(1);
             ResetCaptureCount();
             ResetActionFields();
             if (DoesVanish() != 0) {

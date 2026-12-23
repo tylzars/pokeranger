@@ -49,14 +49,14 @@ void UnkStruct_020346f0::UpdateSpawnPairState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             PlayWazaSound(gWazaSound, 0x2055);
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mHidden = 1;
-                func_02042e3c(0);
+                SetCollisionEnabled(0);
                 mStateTimer = 30;
                 mStep = 2;
             }
@@ -89,9 +89,9 @@ void UnkStruct_020346f0::UpdateSpawnPairState(Vec3 *velocity) {
             }
             break;
         case 12:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
-                func_02042e3c(1);
+                SetCollisionEnabled(1);
                 time = mNoActionTimer;
                 if (time < 480) {
                     mNoActionTimer = 480;
@@ -116,7 +116,7 @@ void UnkStruct_020346f0::UpdateCirclingState(Vec3 *velocity) {
         case 0:
             SetAnimation(8);
             func_020426a4();
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             const Vec3 &point = func_02040720(this);
             mTargetX = point.x;
             mTargetY = point.y;
@@ -128,7 +128,7 @@ void UnkStruct_020346f0::UpdateCirclingState(Vec3 *velocity) {
             break;
 
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(3);
                 mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
                 mUnk_2be = 2;
@@ -179,7 +179,7 @@ void UnkStruct_020346f0::UpdateCirclingState(Vec3 *velocity) {
             break;
 
         case 3:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 StopRecordEffect();
                 time = mNoActionTimer;
                 if (time < 240) {
@@ -199,12 +199,12 @@ void UnkStruct_020346f0::UpdateHiddenRunState(Vec3 *velocity) {
         case 0:
             PlayWazaSound(gWazaSound, 0x2057);
             SetAnimation(5);
-            func_02042e3c(0);
+            SetCollisionEnabled(0);
             SetTouchable(0);
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 const Vec3 &point = func_02040720(this);
                 mTargetX = point.x;
                 mTargetY = point.y;
@@ -223,8 +223,8 @@ void UnkStruct_020346f0::UpdateHiddenRunState(Vec3 *velocity) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
-                func_02042e3c(1);
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+                SetCollisionEnabled(1);
                 time = mNoActionTimer;
                 if (time < 240) {
                     mNoActionTimer = 240;
@@ -244,7 +244,7 @@ void UnkStruct_020346f0::UpdateTransformState(Vec3 *velocity) {
             mStep = 1;
             return;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 if (IsCharacterHandleValid(&mOtherObject) != 0) {
                     SetPokemonSpecies(this,
                                       (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->vfunc_4());
@@ -316,7 +316,7 @@ void UnkStruct_020346f0::UpdateShakeState(Vec3 *velocity) {
         case 0:
             func_020426a4();
             mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
-            if (mUnk_4e4 != 0) {
+            if (mAnimData10 != 0) {
                 SetAnimation(10);
                 mStep = 1;
                 return;
@@ -325,7 +325,7 @@ void UnkStruct_020346f0::UpdateShakeState(Vec3 *velocity) {
             mStep = 2;
             return;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(5);
                 mStep = 2;
                 return;
@@ -339,7 +339,7 @@ void UnkStruct_020346f0::UpdateShakeState(Vec3 *velocity) {
             mStep = 3;
             return;
         case 3:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 time = mNoActionTimer;
                 if (time < 30) {
@@ -380,7 +380,7 @@ void UnkStruct_020346f0::UpdateDropShakeState(Vec3 *velocity) {
             *velocityY = *velocityY + mBaseFallAccel;
             velocity->y = *velocityY;
             if (velocity->y < 0) {
-                func_02042e7c();
+                PlaySpeciesStreamSound();
                 SetAnimation(14);
                 mStateTimer = 0;
                 mUnk_2b6 = 1;
@@ -401,8 +401,8 @@ void UnkStruct_020346f0::UpdateDropShakeState(Vec3 *velocity) {
             }
             break;
         case 10:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
-                func_02042e7c();
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+                PlaySpeciesStreamSound();
                 SetAnimation(5);
                 func_020448fc(1);
                 PlayWazaSound(gWazaSound, 0x202b);
@@ -411,7 +411,7 @@ void UnkStruct_020346f0::UpdateDropShakeState(Vec3 *velocity) {
             break;
         case 100:
             mUnk_65e = 1;
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 time = mNoActionTimer;
                 if (time < 30) {
@@ -447,11 +447,11 @@ void UnkStruct_020346f0::UpdatePulseKiriOnState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 weather = &mUnk_2f8->mUnk_374;
                 if (weather->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(weather, 1, 60);
@@ -495,7 +495,7 @@ void UnkStruct_020346f0::UpdatePulseKiriOffState(Vec3 *velocity) {
             break;
         case 2:
             if (mStateTimer == 0) {
-                func_02042e7c();
+                PlaySpeciesStreamSound();
                 facing = GetFacing();
                 effect.mUnk_00 = 0;
                 effect.mUnk_04 = 0;
@@ -508,7 +508,7 @@ void UnkStruct_020346f0::UpdatePulseKiriOffState(Vec3 *velocity) {
                 mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
                     time = mNoActionTimer;
@@ -536,7 +536,7 @@ void UnkStruct_020346f0::UpdateTurningEffectState(Vec3 *velocity) {
             return;
         case 1:
             if (mStateTimer == 0) {
-                func_02042e7c();
+                PlaySpeciesStreamSound();
                 facing = GetFacing();
                 direction = GetAngleVector(mHeading);
                 Vec3 facingPos = GetFacingPointPosition(facing);
@@ -549,7 +549,7 @@ void UnkStruct_020346f0::UpdateTurningEffectState(Vec3 *velocity) {
                 mHeading = GetFacingHeading(facing);
                 mStateTimer = 20;
             }
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
                     s32 time = GetNoActionTime();
@@ -670,7 +670,7 @@ void UnkStruct_020346f0::UpdateRandomEffectState(Vec3 *velocity) {
             }
             break;
         case 2:
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             func_020426a4();
             SetAnimation(3);
             mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
@@ -685,7 +685,7 @@ void UnkStruct_020346f0::UpdateRandomEffectState(Vec3 *velocity) {
             }
             break;
         case 10:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mUnk_6f3 = 0;
                 choice = MapRandomBelow(3);
                 if (choice == mUnk_6f2) {
@@ -739,11 +739,11 @@ void UnkStruct_020346f0::UpdateStartEffectSeriesState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mUnk_704 = 75;
                 mUnk_706 = 1;
                 SetAnimation(0);
@@ -765,16 +765,16 @@ void UnkStruct_020346f0::UpdateSpawnFlanksState(Vec3 *velocity) {
     spacing = (spacing + spacing / 2 + 128) << 9;
     switch (mStep) {
         case 0:
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             SetAnimation(5);
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetVec(&leftPoint, focusX - spacing, 0, focusZ);
                 spawned = func_02040140(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
                 if (spawned != NULL) {
-                    spawned->func_02042e7c();
+                    spawned->PlaySpeciesStreamSound();
                     if ((mUnk_418 & 0x20000) != 0) {
                         spawned->mUnk_418 |= 0x20000;
                     } else {
@@ -791,7 +791,7 @@ void UnkStruct_020346f0::UpdateSpawnFlanksState(Vec3 *velocity) {
                 SetVec(&rightPoint, focusX + spacing, 0, focusZ);
                 spawned = func_02040140(this, 82, &rightPoint, WrapRadians(GetPointHeading(&rightPoint) + 12868));
                 if (spawned != NULL) {
-                    spawned->func_02042e7c();
+                    spawned->PlaySpeciesStreamSound();
                     if ((mUnk_418 & 0x20000) != 0) {
                         spawned->mUnk_418 |= 0x20000;
                     } else {
@@ -811,7 +811,7 @@ void UnkStruct_020346f0::UpdateAimedEffectState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             func_020426a4();
             direction = GetAngleVector(mHeading);
             Vec3 facingPos = GetFacingPointPosition(GetFacing());
@@ -847,7 +847,7 @@ void UnkStruct_020346f0::UpdateAimedEffectState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 if (vfunc_4() == 141) {
                     mUnk_6f0 = 420;
                 } else {

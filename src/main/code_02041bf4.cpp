@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041bf4(int enable) {
+void UnkStruct_020346f0::SetSizedEffect14e(int enable) {
     if (enable) {
         Vec3 *position = vfunc_76();
         Vec3 spawnPos;
@@ -17,14 +17,14 @@ void UnkStruct_020346f0::func_02041bf4(int enable) {
         spawnPos.z = position->z;
         SetVec(&offset, 0, 0, 1);
         if (IsLargeSize()) {
-            Unk0206a318C t;
-            SpawnPlainEffect(&t, this, 0x150, &spawnPos, 0, &offset, 0xffff);
+            Unk0206a318C largeHandle;
+            SpawnPlainEffect(&largeHandle, this, 0x150, &spawnPos, 0, &offset, 0xffff);
         } else if (IsSmallSize()) {
-            Unk0206a318C t;
-            SpawnPlainEffect(&t, this, 0x14e, &spawnPos, 0, &offset, 0xffff);
+            Unk0206a318C smallHandle;
+            SpawnPlainEffect(&smallHandle, this, 0x14e, &spawnPos, 0, &offset, 0xffff);
         } else {
-            Unk0206a318C t;
-            SpawnPlainEffect(&t, this, 0x14f, &spawnPos, 0, &offset, 0xffff);
+            Unk0206a318C middleHandle;
+            SpawnPlainEffect(&middleHandle, this, 0x14f, &spawnPos, 0, &offset, 0xffff);
         }
     } else if (IsLargeSize()) {
         StopEffectByIdOwner(&mUnk_2f8->mUnk_19b0, 0x150, (s32) this);

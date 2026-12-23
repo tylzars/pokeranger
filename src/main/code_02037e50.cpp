@@ -132,15 +132,15 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
             }
             SetAnimation(0);
             if (mUnk_625) {
-                func_02042e3c(1);
+                SetCollisionEnabled(1);
             }
             mStep = 2;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_38)) {
                 SetAnimation(0);
                 if (mUnk_625) {
-                    func_02042e3c(1);
+                    SetCollisionEnabled(1);
                 }
                 mStep = 2;
             }
@@ -196,7 +196,7 @@ int UnkStruct_020346f0::TryStartRestAction() {
     if (mKind == 2 && GetIdleAction() == 30 && mIdleActionTimer == 0) {
         roll = MapRandomBelow(100);
         if (roll < GetIdleActionChance()) {
-            func_02042e3c(0);
+            SetCollisionEnabled(0);
             if (mHidden) {
                 mIdleActionTimer = GetIdleActionValue();
                 SetState(45);

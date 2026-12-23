@@ -9,62 +9,62 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::func_02043040() {
+int UnkStruct_020346f0::IsFollower() {
     if (mKind == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
-int UnkStruct_020346f0::func_02042ff4(Unk02003260A *target, u8 c) {
-    SetCharacterHandle(&mUnk_648, target);
-    mUnk_645 = c;
-    mUnk_641 = 0;
-    mUnk_642 = 0;
-    mUnk_643 = 0;
-    mUnk_644 = 0;
+int UnkStruct_020346f0::StartApproach(Unk02003260A *target, u8 slotIndex) {
+    SetCharacterHandle(&mApproachTarget, target);
+    mUnk_645 = slotIndex;
+    mApproachCancelled = 0;
+    mApproachFinished = 0;
+    mApproachActionRequested = 0;
+    mApproachActionDone = 0;
     SetState(0x50);
     return TRUE;
 }
 
-u8 UnkStruct_020346f0::func_02042fe8() {
-    return mUnk_642;
+u8 UnkStruct_020346f0::HasFinishedApproach() {
+    return mApproachFinished;
 }
 
-int UnkStruct_020346f0::func_02042fd8() {
-    mUnk_643 = 1;
+int UnkStruct_020346f0::StartApproachAction() {
+    mApproachActionRequested = 1;
     return TRUE;
 }
 
-int UnkStruct_020346f0::func_02042fc8() {
-    mUnk_641 = 1;
+int UnkStruct_020346f0::CancelApproach() {
+    mApproachCancelled = 1;
     return TRUE;
 }
 
-u8 UnkStruct_020346f0::func_02042fbc() {
-    return mUnk_644;
+u8 UnkStruct_020346f0::HasFinishedApproachAction() {
+    return mApproachActionDone;
 }
 
 int func_02042fb8() {
     return 0;
 }
 
-int UnkStruct_020346f0::func_02042f7c() {
+int UnkStruct_020346f0::StartForcedLeave() {
     if (mState != 0x51) {
         SetTouchable(0);
-        func_02042e3c(0);
-        mUnk_650 = 0;
+        SetCollisionEnabled(0);
+        mForcedLeaveFinished = 0;
         SetState(0x51);
     }
     StopEffects();
     return TRUE;
 }
 
-int UnkStruct_020346f0::func_02042f38() {
+int UnkStruct_020346f0::StartForcedLeaveWithEffect() {
     if (mState != 0x51) {
         SetTouchable(0);
-        func_02042e3c(0);
-        mUnk_650 = 0;
+        SetCollisionEnabled(0);
+        mForcedLeaveFinished = 0;
         SetState(0x51);
         mStep = 1;
     }
@@ -72,23 +72,23 @@ int UnkStruct_020346f0::func_02042f38() {
     return TRUE;
 }
 
-int UnkStruct_020346f0::func_02042ef4() {
+int UnkStruct_020346f0::StartHopThenRemove() {
     if (mState != 0x52) {
         SetTouchable(0);
-        func_02042e3c(0);
-        mUnk_650 = 0;
-        mUnk_651 = 1;
+        SetCollisionEnabled(0);
+        mForcedLeaveFinished = 0;
+        mRemoveAfterLeave = 1;
         SetState(0x52);
     }
     StopEffects();
     return TRUE;
 }
 
-u8 UnkStruct_020346f0::func_02042ee8() {
-    return mUnk_650;
+u8 UnkStruct_020346f0::HasFinishedForcedLeave() {
+    return mForcedLeaveFinished;
 }
 
-int UnkStruct_020346f0::func_02042eb8() {
+int UnkStruct_020346f0::StartFlyAway() {
     if (mKind != 3) {
         return FALSE;
     }
@@ -99,15 +99,15 @@ int UnkStruct_020346f0::func_02042eb8() {
     return TRUE;
 }
 
-int UnkStruct_020346f0::func_02042ea4() {
+int UnkStruct_020346f0::IsOutOfPlay() {
     if (mState == 0x73) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::func_02042e7c() {
+void UnkStruct_020346f0::PlaySpeciesStreamSound() {
     if (func_020043d8()) {
-        PlaySharedStream(&mUnk_51c, vfunc_4(), 0);
+        PlaySharedStream(&mStreamSoundOwner, vfunc_4(), 0);
     }
 }

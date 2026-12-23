@@ -84,29 +84,29 @@ int UpdateTimersAndFollow(UnkStruct_020346f0 *object) {
     if (object->mStateTimer != 0) {
         object->mStateTimer--;
     }
-    if (object->mUnk_67e != 0) {
-        object->mUnk_67e--;
-        u32 timeLeft = object->mUnk_67e;
+    if (object->mConditionTimer != 0) {
+        object->mConditionTimer--;
+        u32 timeLeft = object->mConditionTimer;
         if (timeLeft == 0) {
-            if (*(s32 *) &object->mUnk_4a8 & 8) {
-                object->mUnk_4a8 &= ~8;
+            if (*(s32 *) &object->mPokemonFlags & 8) {
+                object->mPokemonFlags &= ~8;
                 func_02005008((Unk02003260A *) object, 0);
             }
-            if (*(s32 *) &object->mUnk_4a8 & 2) {
-                object->mUnk_4a8 &= ~2;
+            if (*(s32 *) &object->mPokemonFlags & 2) {
+                object->mPokemonFlags &= ~2;
             }
-            if (*(s32 *) &object->mUnk_4a8 & 4) {
-                object->mUnk_4a8 &= ~4;
+            if (*(s32 *) &object->mPokemonFlags & 4) {
+                object->mPokemonFlags &= ~4;
                 func_02004f14((Unk02003260A *) object, 0);
             }
-            if (*(s32 *) &object->mUnk_4a8 & 0x800) {
-                object->mUnk_4a8 &= 0xfffff7ff;
+            if (*(s32 *) &object->mPokemonFlags & 0x800) {
+                object->mPokemonFlags &= 0xfffff7ff;
             }
         } else {
-            if ((object->mUnk_4a8 & 2) && (timeLeft & 31) == 0) {
-                object->func_02041ce8();
+            if ((object->mPokemonFlags & 2) && (timeLeft & 31) == 0) {
+                object->SpawnCondition2Effect();
             }
-            if (object->mUnk_4a8 & 4) {
+            if (object->mPokemonFlags & 4) {
                 if ((s32) object->mNoActionTimer < 10) {
                     if ((s32) * (const u16 *) &object->mNoActionTimer < 10) {
                         object->mNoActionTimer = 10;

@@ -1,6 +1,6 @@
 #include "main/code_02042d84.h"
 
-void UnkStruct_020346f0::func_02042e3c(int enable) {
+void UnkStruct_020346f0::SetCollisionEnabled(int enable) {
     if (mKind == 1) {
         mUnk_2bf &= ~1;
     } else if (enable != 0) {

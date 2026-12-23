@@ -93,7 +93,7 @@ void UnkStruct_020346f0::func_0203b3d4() {
 
     if (mUnk_63a != 0) {
         mUnk_63a = 0;
-        for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+        for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mUnk_418 & 0x10) != 0) {
                 p = vfunc_76();
                 position.x = p->x;

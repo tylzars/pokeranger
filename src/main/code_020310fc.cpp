@@ -110,7 +110,7 @@ void UnkStruct_020346f0::UpdateReturnHomeState(Vec3 *velocity) {
         case 2:
             result = AdvanceMove(velocity, speed);
             if (GetHomeDistance() < 0x4000) {
-                func_02042e3c(0);
+                SetCollisionEnabled(0);
                 mVelocityY = 0x1000;
                 mStep = 10;
             } else if (result != 0) {
@@ -238,7 +238,7 @@ void UnkStruct_020346f0::UpdateGroupLeadership() {
         return;
     }
     leader = NULL;
-    for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+    for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mLeadsGroup != 0 &&
             vfunc_4() == other->vfunc_4()) {
             position = other->vfunc_76();
@@ -255,7 +255,7 @@ void UnkStruct_020346f0::UpdateGroupLeadership() {
         return;
     }
     mLeadsGroup = 1;
-    for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+    for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && (other->mKind == 0 || other->mKind == 2) &&
             vfunc_4() == other->vfunc_4()) {
             position = other->vfunc_76();
@@ -282,7 +282,7 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
         if (mUnk_61e == 0) {
             follower = StateFindNearestFollower();
             if (follower != NULL) {
-                follower->func_02042ef4();
+                follower->StartHopThenRemove();
                 func_020448d8(follower->vfunc_13(), follower);
             }
         }
@@ -312,13 +312,13 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(3);
                 mStep = 3;
             }
             break;
         case 3:
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mStateTimer = 240;
             position = GetFacingPointPosition(GetFacing());
             direction = GetAngleVector(mHeading);
@@ -327,7 +327,7 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
             mStep = 10;
             break;
         case 10:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 if (mAttack1StandDesc != 0) {
                     SetAnimation(9);
                     mStep = 11;
@@ -338,7 +338,7 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
             }
             break;
         case 11:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 mStep = 1;
             }

@@ -43,7 +43,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             mUnk_628 = 0;
             mHidden = 0;
-            if ((mUnk_4a8 & 0x10) == 0) {
+            if ((mPokemonFlags & 0x10) == 0) {
                 func_02035630();
             }
             func_0203fe78();
@@ -197,7 +197,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             break;
         }
         case 31:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 SetAnimation(7);
                 mStep = 35;
             }
@@ -220,7 +220,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             break;
         case 36:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 mStep = 40;
             }
             break;
@@ -262,9 +262,9 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
         case 52:
             q = vfunc_76();
             if (q->y > 0x1a000 && func_020403d0(this) != 0) {
-                if (mUnk_498 != 0) {
-                    for (i = 0; (u32) i < ((const SegmentChain *) mUnk_498)->mData->mSegmentCount; i++) {
-                        SegmentChain *m = mUnk_498;
+                if (mSegmentChain != 0) {
+                    for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
+                        SegmentChain *m = mSegmentChain;
                         if (m->mData != 0 && (u32) i <= m->mData->mSegmentCount) {
                             m->mSegments[i].mBillboard->mUnk_84 |= 1;
                         }

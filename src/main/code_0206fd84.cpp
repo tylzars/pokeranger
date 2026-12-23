@@ -2775,7 +2775,7 @@ void func_0208b920(MenuMiniMapBase *a) {
             }
         }
 
-        for (l = o->vfunc_10()->mFirst; l != 0; l = l->mUnk_490) {
+        for (l = o->vfunc_10()->mFirst; l != 0; l = l->mNext) {
             e = l->vfunc_54();
             if (e == 3) {
                 t[n].mUnk_00 = 2;

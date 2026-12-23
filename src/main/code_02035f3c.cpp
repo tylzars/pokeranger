@@ -43,11 +43,11 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
     if (c != 0) {
         SetTouchable(1);
         if (IsBlockedPosition(vfunc_76()) == 0) {
-            func_02042e3c(1);
+            SetCollisionEnabled(1);
         }
         mHidden = 0;
         if (mUnk_6f4 == 0) {
-            if ((mUnk_4a8 & 0x40) != 0) {
+            if ((mPokemonFlags & 0x40) != 0) {
                 mVelocityY = 0;
                 Vec3 *p = GetPlayerPosition();
                 mTargetX = p->x;
@@ -57,7 +57,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                 FaceHeading();
                 mUnk_4fc[0].func_v2(46);
                 SetState(15);
-            } else if ((mUnk_4a8 & 0x80) != 0) {
+            } else if ((mPokemonFlags & 0x80) != 0) {
                 mVelocityY = 0;
                 Vec3 *p = GetPlayerPosition();
                 mTargetX = p->x;
@@ -110,7 +110,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
             }
             SetState(18);
         }
-        mUnk_4a8 = mUnk_4a8 & ~0x20;
+        mPokemonFlags = mPokemonFlags & ~0x20;
         if (vfunc_76()->y == 0) {
             SpawnTerrainEffect();
             PlayLandingFgm();
@@ -119,7 +119,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
 }
 
 void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
-    if (IsCharacterHandleValid(&mUnk_648) == 0 || mUnk_641 != 0) {
+    if (IsCharacterHandleValid(&mApproachTarget) == 0 || mApproachCancelled != 0) {
         SetState(2);
         return;
     }
@@ -149,8 +149,8 @@ void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
             break;
         }
         case 10: {
-            mUnk_642 = 1;
-            Vec3 *c = GetCharacterHandlePosition(&mUnk_648);
+            mApproachFinished = 1;
+            Vec3 *c = GetCharacterHandlePosition(&mApproachTarget);
             mTargetX = c->x;
             mTargetY = c->y;
             mTargetZ = c->z;
@@ -161,7 +161,7 @@ void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
             break;
         }
         case 11:
-            if (mUnk_643 != 0) {
+            if (mApproachActionRequested != 0) {
                 SetTouchable(0);
                 switch (vfunc_17()) {
                     case 7:
@@ -192,8 +192,8 @@ void UnkStruct_020346f0::func_02036a8c() {
     Vec3 t9;
     Vec3 t10;
     Vec3 u;
-    v = *GetCharacterHandlePosition(&mUnk_648);
-    Unk02003260H *p = IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0;
+    v = *GetCharacterHandlePosition(&mApproachTarget);
+    Unk02003260H *p = IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0;
     switch (p->vfunc_32(vfunc_17())) {
         case 1:
             mTargetX = v.x;
@@ -201,7 +201,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             mTargetZ = v.z;
             break;
         case 2: {
-            t2 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t2 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(1);
             v.x = v.x + (t2.x - 0x3000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -209,7 +210,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 3: {
-            t3 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
+            t3 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(2);
             v.x = v.x + (t3.x + 0x4000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -217,7 +219,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 4: {
-            t4 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t4 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(1);
             v.z = v.z + (t4.z - 0x3000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -225,7 +228,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 5: {
-            t5 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(0);
+            t5 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(0);
             v.z = v.z + (t5.z + 0x4000);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -233,7 +237,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 6: {
-            t6 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t6 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(1);
             v.x = v.x + (t6.x - 0x3000);
             v.z = v.z + (t6.z - 0x3000);
             mTargetX = v.x;
@@ -242,7 +247,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 7: {
-            t7 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
+            t7 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(2);
             v.x = v.x + (t7.x + 0x4000);
             v.z = v.z + (t7.z - 0x3000);
             mTargetX = v.x;
@@ -251,7 +257,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 8: {
-            t8 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(0);
+            t8 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(0);
             v.x = v.x + (t8.x - 0x3000);
             v.z = v.z + (t8.z + 0x4000);
             mTargetX = v.x;
@@ -260,7 +267,8 @@ void UnkStruct_020346f0::func_02036a8c() {
             break;
         }
         case 9: {
-            t9 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(3);
+            t9 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                     ->vfunc_101(3);
             v.x = v.x + (t9.x + 0x4000);
             v.z = v.z + (t9.z + 0x4000);
             mTargetX = v.x;
@@ -270,10 +278,12 @@ void UnkStruct_020346f0::func_02036a8c() {
         }
         case 10: {
             w = v;
-            t10 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(1);
+            t10 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                      ->vfunc_101(1);
             v.x = v.x + (t10.x - 0x3000);
             s32 c = GetPointDistance(&v);
-            u = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : 0)->vfunc_101(2);
+            u = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
+                    ->vfunc_101(2);
             w.x = w.x + (u.x + 0x4000);
             if (c <= GetPointDistance(&w)) {
                 mTargetX = v.x;
@@ -342,7 +352,8 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
     c = c & 2;
     for (i = 0; i < 4; i++) {
         if (f == 0) {
-            t = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n1)->vfunc_101(i & 3);
+            t = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n1)
+                    ->vfunc_101(i & 3);
             k = (Unk02036684A) (i & 3);
             u = t;
             m = i * 12;
@@ -387,26 +398,26 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
             CopyVec(&v1[i], b);
             switch (i & 3) {
                 case 0:
-                    t0 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n2)
+                    t0 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n2)
                              ->vfunc_101(z0);
                     v1[i].z = v1[i].z + t0.z;
                     v1[i].z = (v1[i].z + 0x1000) & 0xfffff000;
                     break;
                 case 1:
-                    t1 =
-                        (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n3)->vfunc_101(1);
+                    t1 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n3)
+                             ->vfunc_101(1);
                     v1[i].x = v1[i].x + t1.x;
                     v1[i].x = v1[i].x & 0xfffff000;
                     break;
                 case 2:
-                    t2 =
-                        (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n4)->vfunc_101(2);
+                    t2 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n4)
+                             ->vfunc_101(2);
                     v1[i].z = v1[i].z + t2.z;
                     v1[i].z = v1[i].z & 0xfffff000;
                     break;
                 case 3:
-                    t3 =
-                        (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n5)->vfunc_101(3);
+                    t3 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : n5)
+                             ->vfunc_101(3);
                     v1[i].x = v1[i].x + t3.x;
                     v1[i].x = (v1[i].x + 0x1000) & 0xfffff000;
                     break;
@@ -465,22 +476,22 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
                 }
             }
             if (mStep != 0) {
-                func_02042744();
+                SpawnEffect77();
             }
             switch (mMoveKind) {
                 case 9:
-                    func_02042e7c();
+                    PlaySpeciesStreamSound();
                     func_020421ec();
                     SetAnimation(6);
                     mStep = 20;
                     break;
                 case 10:
-                    func_02042e7c();
+                    PlaySpeciesStreamSound();
                     SetAnimation(5);
                     mStep = 20;
                     break;
                 case 18:
-                    func_02042e7c();
+                    PlaySpeciesStreamSound();
                     mUnk_680 = 1;
                     mStep = 30;
                     break;
@@ -517,7 +528,7 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
         case 10:
             AdvanceMove(b, d);
             if (func_02040444(this) != 0) {
-                func_02042e7c();
+                PlaySpeciesStreamSound();
                 if (DoesVanish() != 0) {
                     if (mHidden == 0) {
                         SpawnEffectPairBelow();
@@ -537,7 +548,7 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
             }
             break;
         case 20:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mStep = 100;
             }
             break;
@@ -560,10 +571,10 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
             }
             break;
         case 100:
-            mUnk_650 = 1;
+            mForcedLeaveFinished = 1;
             mUnk_418 = mUnk_418 & ~0x10;
             SetState(115);
-            if (mUnk_651 != 0) {
+            if (mRemoveAfterLeave != 0) {
                 func_0203e924();
             }
             break;
@@ -575,8 +586,8 @@ void UnkStruct_020346f0::func_020362e8(Vec3 *b) {
         case 0:
             mUnk_66e = 1;
             SetMoveAnimation();
-            func_02042e7c();
-            func_02042744();
+            PlaySpeciesStreamSound();
+            SpawnEffect77();
             if (ShouldSkipHop() != 0) {
                 vfunc_28();
             } else {
@@ -724,7 +735,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
             }
             break;
         case 20:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mStep = 100;
             }
             break;
@@ -739,7 +750,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
             mUnk_520.mHidden = 1;
             mUnk_418 = mUnk_418 & ~0x10;
             mUnk_626 = 0;
-            mUnk_4a8 = mUnk_4a8 & ~0x400;
+            mPokemonFlags = mPokemonFlags & ~0x400;
             SetState(115);
             break;
     }

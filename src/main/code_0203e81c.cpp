@@ -17,7 +17,7 @@ void UnkStruct_020346f0::func_0203e924() {
 int UnkStruct_020346f0::PickOtherInSightState() {
     UnkStruct_020346f0 *best = NULL;
     s32 bestDistance = 0x7fffffff;
-    for (UnkStruct_020346f0 *other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+    for (UnkStruct_020346f0 *other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mUnk_418 & 0x10) && other->mKind == 2 && other->mUnk_632 == 0 &&
             other->mUnk_633 == 0) {
             if (vfunc_4() != other->vfunc_4()) {

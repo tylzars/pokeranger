@@ -65,7 +65,7 @@ int UnkStruct_020346f0::func_0203fc18() {
 
 void UnkStruct_020346f0::func_0203fbd8() {
     mUnk_636 = 1;
-    func_02042e3c(0);
+    SetCollisionEnabled(0);
     StopRecordEffect();
     StopEffects();
     StopFollowEffectsByOwner(&mUnk_2f8->mUnk_19b0, this);
@@ -160,7 +160,7 @@ int UnkStruct_020346f0::PickFollowerTargetState() {
 UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
     UnkStruct_020346f0 *nearest = NULL;
     s32 bestDistance = 0x7fffffff;
-    UnkStruct_020346f0 *other = mUnk_48c->mFirst;
+    UnkStruct_020346f0 *other = mList->mFirst;
     while (other != NULL) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
@@ -176,7 +176,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
                 }
             }
         }
-        other = other->mUnk_490;
+        other = other->mNext;
     }
     if (bestDistance > GetFarDistance()) {
         nearest = NULL;
@@ -193,7 +193,7 @@ void UnkStruct_020346f0::func_0203f858(UnkStruct_020346f0 *b) {
         mUnk_630 = 0x21c;
     }
     mHidden = 1;
-    func_02042e3c(0);
+    SetCollisionEnabled(0);
     mUnk_8c |= 1;
     mUnk_520.mHidden = 1;
     if ((b->mUnk_418 & 0x20000) != 0) {

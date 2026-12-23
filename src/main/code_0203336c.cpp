@@ -86,7 +86,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             }
             mHeading = GetFacingHeading(r);
             FaceHeading();
-            if (mUnk_4e4 != 0) {
+            if (mAnimData10 != 0) {
                 SetAnimation(10);
                 mStep = 11;
             } else {
@@ -96,7 +96,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             break;
         }
         case 11:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mStep = 12;
             }
             break;
@@ -136,10 +136,10 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             }
             break;
         case 14:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 StopEffects();
                 StopAllEffectsByOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), (s32) this);
-                if (mUnk_4e8 != 0) {
+                if (mAnimData11 != 0) {
                     SetAnimation(11);
                     mStep = 15;
                 } else {
@@ -149,7 +149,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             }
             break;
         case 15:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 mStep = 16;
             }
@@ -283,7 +283,7 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
             }
             break;
         case 13:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 mStep = 20;
             }
@@ -360,7 +360,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 mStep = 10;
             }
@@ -368,11 +368,11 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
         case 10:
             mUnk_2b6 = 1;
             SetAnimation(3);
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mStep = 11;
             break;
         case 11:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 mUnk_2f8->vfunc_64();
                 mStep = 20;
@@ -380,7 +380,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
             break;
         case 20: {
             UnkStruct_020346f0 *p;
-            for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
+            for (p = mList->mFirst; p != 0; p = p->mNext) {
                 if (p != this && (p->mUnk_418 & 0x10) && p->mKind == 2 && (p->mUnk_2bf & 1) && p->mUnk_639 == 0) {
                     p->ApplyHit(0x400, 0);
                 }
@@ -416,14 +416,14 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
             }
             break;
         case 23:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SetAnimation(0);
                 mStep = 30;
             }
             break;
         case 30: {
             UnkStruct_020346f0 *p;
-            for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
+            for (p = mList->mFirst; p != 0; p = p->mNext) {
                 if (p != this && (p->mUnk_418 & 0x10) && (p->mUnk_418 & 0x10) && p->mKind == 2) {
                     p->SetState74Step10();
                 }
@@ -443,7 +443,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
 }
 
 void UnkStruct_020346f0::func_02033c50(Vec3 *b) {
-    if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+    if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
         SetAnimation(0);
         SetState(2);
     }
@@ -536,9 +536,9 @@ void UnkStruct_020346f0::func_02033938(Vec3 *b) {
             }
             break;
         case 100:
-            if (*(const u32 *) &mUnk_4a8 & 0x800) {
-                mUnk_4a8 &= ~0x800;
-                mUnk_67e = 0;
+            if (*(const u32 *) &mPokemonFlags & 0x800) {
+                mPokemonFlags &= ~0x800;
+                mConditionTimer = 0;
             }
             mUnk_677 = 40;
             SetAnimation(0);

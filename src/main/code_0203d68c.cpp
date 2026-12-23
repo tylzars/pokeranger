@@ -64,7 +64,7 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         case 0x100:
             if (vfunc_76()->y == 0) {
                 if ((mUpdateFrames & 15) == 0) {
-                    func_020428ec();
+                    SpawnEffect53Pair();
                 }
                 onClipTerrain = 1;
                 skipKindEffect = onClipTerrain;
@@ -76,7 +76,7 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 if (mMoveKind != 26) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
-                            func_02042818();
+                            SpawnEffect5fPair();
                         }
                     }
                     skipKindEffect = 1;
@@ -215,7 +215,7 @@ void UnkStruct_020346f0::SpawnMoveKind11Effect(Vec3 *velocity) {
                 if (vfunc_76()->y == 0) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
-                            func_02042818();
+                            SpawnEffect5fPair();
                         }
                     }
                 }
@@ -271,7 +271,7 @@ void UnkStruct_020346f0::UpdateShadowAlpha() {
         s32 height = vfunc_76()->y;
         if (mMoveKind == 20) {
             height = 0;
-        } else if (mUnk_4a8 & 0x80) {
+        } else if (mPokemonFlags & 0x80) {
             height = 0;
         }
         s32 alpha = 32 - (height >> 31);

@@ -255,7 +255,7 @@ int UnkStruct_020346f0::TryGroupReaction() {
         groupCount = 0;
         notState52Count = 0;
         inViewCount = 0;
-        for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+        for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
                 int group = vfunc_7();
                 if (group == other->vfunc_7()) {
@@ -270,7 +270,7 @@ int UnkStruct_020346f0::TryGroupReaction() {
             }
         }
         if (mUnk_684 == 0 && notState52Count >= 1 && groupCount == inViewCount) {
-            for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+            for (other = mList->mFirst; other != NULL; other = other->mNext) {
                 if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
                     int ownGroup = vfunc_7();
                     if (ownGroup == other->vfunc_7()) {

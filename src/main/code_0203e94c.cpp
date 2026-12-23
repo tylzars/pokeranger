@@ -41,11 +41,11 @@ void UnkStruct_020346f0::StopEffects() {
             mUnk_56c.mUnk_04 = 0;
         }
     }
-    func_02041bf4(0);
-    func_02041b14(0);
+    SetSizedEffect14e(0);
+    SetSizedEffect158(0);
     func_02041ab0(0);
     func_02041a28(0);
-    func_0204198c(0);
+    SetEffect152(0);
     func_020418e0(0);
     func_0204186c(0);
     mUnk_2b7 &= ~1;

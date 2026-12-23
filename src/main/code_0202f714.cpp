@@ -56,7 +56,7 @@ void UnkStruct_020346f0::UpdateJumpSpinState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            func_02042744();
+            SpawnEffect77();
             mVelocityY = GetJumpVelocity();
             mFallAccel = mBaseFallAccel;
             mStep = 1;
@@ -73,7 +73,7 @@ void UnkStruct_020346f0::UpdateJumpSpinState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 mStateTimer = 120;
-                PlaySharedStream(&mUnk_51c, vfunc_4(), 0);
+                PlaySharedStream(&mStreamSoundOwner, vfunc_4(), 0);
             }
             if (IsCharacterHandleValid(&mOtherObject) != 0) {
                 SetAnimation(0);
@@ -101,7 +101,7 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
         case 0:
             SetMoveAnimation();
             func_020426a4();
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
             mUnk_2be = 4;
@@ -123,7 +123,7 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 switch (GetAnimation()) {
                     case 10:
                         SetAnimation(5);
@@ -143,7 +143,7 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
                         }
                         SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
                         mUnk_4fc[0].func_v2(63);
-                        if (mUnk_4e8 != 0) {
+                        if (mAnimData11 != 0) {
                             SetAnimation(11);
                             break;
                         }
@@ -169,7 +169,7 @@ void UnkStruct_020346f0::UpdateRunToPlayerState(Vec3 *velocity) {
         case 0:
             SetMoveAnimation();
             func_020426a4();
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
             mUnk_2be = 3;
@@ -211,7 +211,7 @@ void UnkStruct_020346f0::UpdateJumpThenRunOffState(Vec3 *velocity) {
         case 0:
             SetMoveAnimation();
             if (mUnk_667 != 0) {
-                func_02042e7c();
+                PlaySpeciesStreamSound();
             }
             mVelocityY = GetJumpVelocity();
             mFallAccel = mBaseFallAccel;
@@ -237,15 +237,15 @@ void UnkStruct_020346f0::UpdatePeekOutState(Vec3 *velocity) {
             SetGroundEffect(0);
             SetAnimation(3);
             mHidden = 0;
-            func_02042e3c(1);
-            func_02042e7c();
+            SetCollisionEnabled(1);
+            PlaySpeciesStreamSound();
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 SpawnEffectPairBelow();
                 mHidden = 1;
-                func_02042e3c(0);
+                SetCollisionEnabled(0);
                 timer = mNoActionTimer;
                 if (timer < 180) {
                     mNoActionTimer = 180;
@@ -325,7 +325,7 @@ void UnkStruct_020346f0::UpdateEmergeState(Vec3 *velocity) {
             if (velocity->y < 0) {
                 if (velocity->y + vfunc_76()->y <= 0) {
                     velocity->y = -vfunc_76()->y;
-                    func_02042e3c(1);
+                    SetCollisionEnabled(1);
                     SpawnEffectPairBelow();
                     SetState(3);
                 }
@@ -345,7 +345,7 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
     Vec3 *segment;
     switch (mStep) {
         case 0:
-            if (mUnk_4e8 != 0) {
+            if (mAnimData11 != 0) {
                 SetAnimation(11);
             } else {
                 SetAnimation(1);
@@ -361,21 +361,21 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 if (GetAnimation() == 11) {
                     SetAnimation(1);
                 }
             }
-            if (mUnk_498 != NULL) {
-                for (i = 0; i < mUnk_498->mData->mSegmentCount; i++) {
-                    segment = GetSegmentPosition(mUnk_498, i);
+            if (mSegmentChain != NULL) {
+                for (i = 0; i < mSegmentChain->mData->mSegmentCount; i++) {
+                    segment = GetSegmentPosition(mSegmentChain, i);
                     if (segment->y > 0) {
-                        if (mUnk_498->mData != NULL && i <= mUnk_498->mData->mSegmentCount) {
-                            mUnk_498->mSegments[i].mBillboard->mUnk_84 &= ~1;
+                        if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
+                            mSegmentChain->mSegments[i].mBillboard->mUnk_84 &= ~1;
                         }
                     } else {
-                        if (mUnk_498->mData != NULL && i <= mUnk_498->mData->mSegmentCount) {
-                            mUnk_498->mSegments[i].mBillboard->mUnk_84 |= 1;
+                        if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
+                            mSegmentChain->mSegments[i].mBillboard->mUnk_84 |= 1;
                         }
                         if (spawned == 0 && (mUpdateFrames & 15) == 0) {
                             spawned = 1;
@@ -393,12 +393,12 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
             if (velocity->y < 0) {
                 if (velocity->y + vfunc_76()->y <= 0) {
                     SpawnEffectPairBelow();
-                    if (mUnk_498 != NULL) {
+                    if (mSegmentChain != NULL) {
                         mHidden = 1;
                         mStep = 3;
                     } else {
                         velocity->y = -vfunc_76()->y;
-                        if (mUnk_4e4 != 0) {
+                        if (mAnimData10 != 0) {
                             SetAnimation(10);
                             mStep = 2;
                         } else {
@@ -409,19 +409,19 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 mStep = 10;
             }
             break;
         case 3:
             mVelocityY += mBaseFallAccel;
             velocity->y = mVelocityY;
-            for (i = spawned; i < mUnk_498->mData->mSegmentCount; i++) {
-                segment = GetSegmentPosition(mUnk_498, i);
+            for (i = spawned; i < mSegmentChain->mData->mSegmentCount; i++) {
+                segment = GetSegmentPosition(mSegmentChain, i);
                 if (segment->y > 0) {
                     anyAbove = 1;
-                    if (mUnk_498->mData != NULL && i <= mUnk_498->mData->mSegmentCount) {
-                        mUnk_498->mSegments[i].mBillboard->mUnk_84 &= ~1;
+                    if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
+                        mSegmentChain->mSegments[i].mBillboard->mUnk_84 &= ~1;
                     }
                     if (spawned == 0 && (mUpdateFrames & 15) == 0) {
                         spawned = 1;
@@ -431,8 +431,8 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
                         SpawnEffectPairAt(&position2);
                     }
                 } else {
-                    if (mUnk_498->mData != NULL && i <= mUnk_498->mData->mSegmentCount) {
-                        mUnk_498->mSegments[i].mBillboard->mUnk_84 |= 1;
+                    if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
+                        mSegmentChain->mSegments[i].mBillboard->mUnk_84 |= 1;
                     }
                 }
             }
@@ -457,7 +457,7 @@ void UnkStruct_020346f0::UpdateFadeMoveState(Vec3 *velocity) {
     s32 timer;
     switch (mStep) {
         case 0:
-            func_02042e3c(0);
+            SetCollisionEnabled(0);
             mUnk_61e = 64;
             SpawnNoticeEffect();
             mStep = 1;
@@ -486,7 +486,7 @@ void UnkStruct_020346f0::UpdateFadeMoveState(Vec3 *velocity) {
                 if (timer < 300) {
                     mNoActionTimer = 300;
                 }
-                func_02042e3c(1);
+                SetCollisionEnabled(1);
                 SetState(2);
             }
             break;
@@ -502,7 +502,7 @@ void UnkStruct_020346f0::UpdateLandingState(Vec3 *velocity) {
         case 0:
             SetMoveAnimation();
             func_020426a4();
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             const Vec3 &destination = func_02040720(this);
             mTargetX = destination.x;
             mTargetY = destination.y;

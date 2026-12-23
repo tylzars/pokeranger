@@ -76,7 +76,7 @@ void UnkStruct_020346f0::func_02033290(Vec3 *b) {
             if (mUnk_61e != 0) {
                 mUnk_61e--;
                 if (mUnk_61e == 0) {
-                    func_0204198c(0);
+                    SetEffect152(0);
                     SetAnimation(0);
                     SetState(2);
                 }
@@ -94,7 +94,7 @@ void UnkStruct_020346f0::func_02033244(Vec3 *b) {
         func_0203fe78();
         SetAnimation(0);
         ApplyFall(b);
-        if ((mUnk_4a8 & 2) == 0) {
+        if ((mPokemonFlags & 2) == 0) {
             SetState(2);
         }
     }
@@ -255,7 +255,7 @@ void UnkStruct_020346f0::func_02032d78(Vec3 *b) {
     switch (mStep) {
         case 0:
             func_0203fe78();
-            func_02041bf4(1);
+            SetSizedEffect14e(1);
             mUnk_2b7 |= 1;
             mStateTimer = mStateValue;
             mStep = 1;
@@ -271,7 +271,7 @@ void UnkStruct_020346f0::func_02032d78(Vec3 *b) {
                     func_02027124(d->mUnk_19e8, c);
                 }
                 mUnk_2b7 &= ~1;
-                func_02041bf4(0);
+                SetSizedEffect14e(0);
                 mUnk_676 = 60;
                 SetAnimation(0);
                 SetState(2);
@@ -356,7 +356,7 @@ void UnkStruct_020346f0::func_02032b6c(Vec3 *b) {
         b->y += 0x800;
     }
     if ((mUpdateFrames & 0x1f) == 0) {
-        func_02041ce8();
+        SpawnCondition2Effect();
     }
 }
 
@@ -402,7 +402,7 @@ void UnkStruct_020346f0::func_02032a30(Vec3 *b) {
     switch (mStep) {
         case 0:
             func_0203fe78();
-            func_020426f4();
+            SpawnEffect79();
             if (c == 1) {
                 c = 0;
             }
@@ -459,7 +459,7 @@ void UnkStruct_020346f0::func_02032854(Vec3 *b) {
                     mUnk_61e--;
                     if (mUnk_61e == 0) {
                         mVelocityY = 0;
-                        func_0204198c(0);
+                        SetEffect152(0);
                         if (vfunc_76()->y > 0) {
                             mStep = 20;
                         } else {
@@ -519,7 +519,7 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
         case 0:
             mUnk_61e = 0;
             func_020426a4();
-            func_02042e7c();
+            PlaySpeciesStreamSound();
             ResetMoveState();
             switch (mMoveKind) {
                 case 15:
@@ -538,7 +538,7 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
                     if (mUnk_669 != 0) {
                         SetAnimation(5);
                         mStep = 10;
-                    } else if (mUnk_4e4 != 0) {
+                    } else if (mAnimData10 != 0) {
                         SetAnimation(10);
                         mStep = 2;
                     } else {
@@ -567,13 +567,13 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
             }
             break;
         case 2:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 SetAnimation(5);
                 mStep = 10;
             }
             break;
         case 3:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 SetMoveAnimation();
                 mStep = 10;
             }
@@ -629,7 +629,7 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
                 }
                 if (mUnk_669 != 0) {
                     SetState(8);
-                } else if (mUnk_4e8 != 0) {
+                } else if (mAnimData11 != 0) {
                     SetAnimation(11);
                     mStep = 100;
                 } else {
@@ -638,7 +638,7 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
             }
             break;
         case 100:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 SetState((u16) GetUnreactingRestState());
             }
             break;
@@ -759,13 +759,13 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                 mStep = 1;
                 break;
             }
-            if (mUnk_4e4 != 0) {
+            if (mAnimData10 != 0) {
                 SetAnimation(10);
-                func_02042e7c();
+                PlaySpeciesStreamSound();
                 mStep = 1;
             } else {
                 SetAnimation(5);
-                func_02042e7c();
+                PlaySpeciesStreamSound();
                 mStep = 10;
             }
             break;
@@ -777,12 +777,12 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                     TurnTowardTarget();
                 }
             }
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 switch (GetAnimation()) {
                     case 7:
-                        if (mUnk_4e4 != 0) {
+                        if (mAnimData10 != 0) {
                             SetAnimation(10);
-                            func_02042e7c();
+                            PlaySpeciesStreamSound();
                         } else {
                             SetAnimation(5);
                         }
@@ -836,7 +836,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                 j *= d;
                 j = j / 0x4000;
                 j += GetWalkSpeed();
-                if (GetAnimation() == 5 && mUnk_4e8 != 0) {
+                if (GetAnimation() == 5 && mAnimData11 != 0) {
                     if (mKind == 0) {
                         mUnk_2be = 1;
                     } else {
@@ -854,7 +854,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
             }
             break;
         case 12:
-            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
                 mStep = 20;
             }
             break;

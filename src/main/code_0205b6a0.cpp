@@ -1441,7 +1441,7 @@ void MapSpecialSeaTide::func_v5() {
 UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
     UnkStruct_020346f0 *r = 0;
     UnkStruct_020346f0 *p;
-    for (p = a->vfunc_10()->mFirst; p != 0; p = p->mUnk_490) {
+    for (p = a->vfunc_10()->mFirst; p != 0; p = p->mNext) {
         if (p->vfunc_4() == 90) {
             r = p;
             break;

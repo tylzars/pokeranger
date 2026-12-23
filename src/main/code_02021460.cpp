@@ -177,7 +177,7 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
     viewOrigin = GetLoopViewOrigin();
     insideCount = 0;
     for (character = ((const MapMgr *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mFirst; character != 0;
-         character = character->mUnk_490) {
+         character = character->mNext) {
         if ((character->mUnk_418 & 16) != 0 && (character->mUnk_2bf & 1) != 0 && character->mUnk_636 == 0 &&
             character->mUnk_639 == 0 && character->IsCapturableNow() != 0) {
             Vec3 *worldPos = character->vfunc_80();

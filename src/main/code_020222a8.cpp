@@ -135,7 +135,7 @@ void FinishLineCaptures(CaptureLine *line) {
             if ((other->mUnk_418 & 0x10) && other->mKind == 2) {
                 neededCount++;
             }
-            other = other->mUnk_490;
+            other = other->mNext;
         }
         if (loopedCount < neededCount) {
             failed = 1;

@@ -198,7 +198,7 @@ void AdvanceEffectFollowOwner(Unk020655e0B *effect) {
         pos.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, owner, &pos);
         SetBillboardPosition(effect, &pos);
-        func_0206c2fc(effect, owner->mUnk_2a8[1], owner->mUnk_404);
+        func_0206c2fc(effect, owner->mAnim[1], owner->mUnk_404);
     }
 }
 
@@ -213,7 +213,7 @@ void AdvanceEffectFollowOwnerXz(Unk020655e0B *effect) {
         target.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, NULL, &target);
         SetBillboardPosition(effect, &target);
-        func_0206c2fc(effect, owner->mUnk_2a8[1], owner->mUnk_404);
+        func_0206c2fc(effect, owner->mAnim[1], owner->mUnk_404);
     }
 }
 

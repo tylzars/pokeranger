@@ -5,19 +5,19 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041ce8() {
-    Vec3 b;
-    Vec3 c;
-    Unk0206a318C d;
-    Unk0206a318C e;
-    Unk0206a318C f;
-    SetVec(&b, 0, 0, 8);
-    c = *vfunc_76();
+void UnkStruct_020346f0::SpawnCondition2Effect() {
+    Vec3 offset;
+    Vec3 position;
+    Unk0206a318C largeHandle;
+    Unk0206a318C smallHandle;
+    Unk0206a318C middleHandle;
+    SetVec(&offset, 0, 0, 8);
+    position = *vfunc_76();
     if (IsLargeSize() != 0) {
-        SpawnPlainEffect(&d, this, 0x138, &c, 0, &b, 0xffff);
+        SpawnPlainEffect(&largeHandle, this, 0x138, &position, 0, &offset, 0xffff);
     } else if (IsSmallSize() != 0) {
-        SpawnPlainEffect(&e, this, 0x136, &c, 0, &b, 0xffff);
+        SpawnPlainEffect(&smallHandle, this, 0x136, &position, 0, &offset, 0xffff);
     } else {
-        SpawnPlainEffect(&f, this, 0x137, &c, 0, &b, 0xffff);
+        SpawnPlainEffect(&middleHandle, this, 0x137, &position, 0, &offset, 0xffff);
     }
 }
