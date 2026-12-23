@@ -1,12 +1,11 @@
 #include "sound_capture_effect.h"
-#include "code_020c8de4.h"
-#include "code_020c931c.h"
 #include "sound_command_requests.h"
+#include "code_020c929c.h"
 #include "sound_fader.h"
+#include "code_020c1348.h"
 #include "sound_main_init_and_channel_locks.h"
 #include "code_020c6ad0.h"
-#include "code_020c1378.h"
-#include "code_020bc990.h"
+#include "code_020bca1c.h"
 #include "code_020c6fb0.h"
 
 static s32 sCaptureClearedWord;

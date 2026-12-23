@@ -19,6 +19,15 @@ extern "C" {
 #endif
 
 void ComputeDoubleDigits(DigitFormat *format, double value, DecimalDigits *decimal);
+void DoubleToDigits(DecimalDigits *out, double x);
+void DigitsPowerOfTwo(DecimalDigits *out, s32 exponent);
+void DigitsFromString(DecimalDigits *out, const char *str, s16 exponent);
+void DigitsMultiply(DecimalDigits *out, DecimalDigits *firstFactor, DecimalDigits *secondFactor);
+void DigitsFromU64(DecimalDigits *out, u64 value);
+void DigitsRoundTo(DecimalDigits *out, s32 digitCount);
+void DigitsIncrement(DecimalDigits *out, s32 digitCount);
+s32 DigitsRoundCompare(DecimalDigits *out, s32 digitCount);
+u32 CountLowZeroBits(u32 x, ...);
 
 #ifdef __cplusplus
 }

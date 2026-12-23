@@ -2,10 +2,9 @@
 
 #include "types.h"
 #include "sound_archive_load.h"
-#include "code_020beeb4.h"
-#include "code_020bd20c.h"
-#include "code_020bc990.h"
-#include "code_020bdd10.h"
+#include "code_020be83c.h"
+#include "code_020bca1c.h"
+#include "sound_main_init_and_channel_locks.h"
 
 // plays the sounds of the waza sound archive files on two players in turn
 struct WazaSound {

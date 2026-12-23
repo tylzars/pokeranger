@@ -13,7 +13,7 @@
 #include "File/data_file_load.h"
 #include "File/compressible_file_open.h"
 #include "Sound/fgm_handle_class.h"
-#include "code_020cbe2c.h"
+#include "code_020cb8fc.h"
 #include "File/compressible_file.h"
 #include "Sprite/obj_position_and_draw_settings.h"
 #include "Memory/heap_swap.h"

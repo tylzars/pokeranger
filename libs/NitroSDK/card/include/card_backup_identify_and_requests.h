@@ -3,6 +3,7 @@
 #include "types.h"
 #include "thread_and_mutex_types.h"
 #include "code_020cf55c.h"
+#include "code_020c6950.h"
 
 typedef struct CardCommandArg {
     /* 00 */ s32 mResult;
@@ -57,12 +58,28 @@ typedef struct CARDiCommon {
 #define ROM_READ_PAGE_SIZE 0x200
 #define ROM_CARD_LAST_DMA_CHANNEL 3
 
+typedef struct RomStat {
+    /* 00 */ s32 mReadFunc;
+    /* 04 */ s32 mCtrl;
+    /* 08 */ u32 mCachePage;
+    /* 0c */ u8 mUnk_0c[0x14];
+    /* 20 */ u32 mCacheBuf[0x80];
+} RomStat;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 u32 CARD_GetBackupTotalSize(void);
+u32 StartCardBackupRequest(u32 src, u32 dst, u32 size, void (*callback)(void *), void *callbackArg, u32 isAsync, u32 reqType,
+                  u32 reqRetry, u32 reqMode);
+void RunCardBackupRequest(void *arg);
+void *GetCardReadFunc(void);
+u32 WaitRomCardAsync(void);
+void InitCardAccess(void);
 
 #ifdef __cplusplus
 }
 #endif
+
+extern RomStat gCardRomStat;

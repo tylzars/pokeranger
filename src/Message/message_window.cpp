@@ -14,7 +14,7 @@
 #include "Memory/new_and_delete.h"
 #include "Memory/new_and_block_alloc.h"
 #include "File/compressible_file_open.h"
-#include "code_020cbe2c.h"
+#include "code_020cb8fc.h"
 #include "code_020c833c.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"

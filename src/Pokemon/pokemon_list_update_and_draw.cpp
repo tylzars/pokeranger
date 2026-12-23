@@ -3,7 +3,7 @@
 #include "Pokemon/segment_chain_animate.h"
 #include "Character/character_mgr.h"
 #include "Player/player_movement.h"
-#include "fixed_vector_math_4.h"
+#include "code_020c1750.h"
 #include "registers.h"
 #include "Pokemon/segment_trail_points.h"
 #include "Player/player_data.h"

@@ -1,7 +1,8 @@
 #pragma once
 
-#include "registers.h"
 #include "types.h"
+#include "registers.h"
+#include "code_020c9fc4.h"
 
 #define ACCESS_FLAG_INITIALIZED 0x1
 #define ACCESS_FLAG_REQUEST_SETUP_STARTED 0x2
@@ -16,12 +17,16 @@
 #define CARD_IRQ_MASK 0x80000
 #define CARD_OWNER_NONE (-3)
 
+typedef u32 (*CARDPulledOutCallback)(void);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void CARDi_SendtoPxi(u32 data, u32 wait);
 void CARD_TerminateForPulledOut(void);
+void CARDi_PulledOutCallback(u32 tag, u32 data);
+void CARD_InitPulledOutCallback(void);
 
 #ifdef __cplusplus
 }

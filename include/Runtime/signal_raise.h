@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_020d2b04.h"
-#include "code_020c6d70.h"
+#include "code_020c6d00.h"
 
 typedef void (*SignalHandler)(s32 signalNo);
 

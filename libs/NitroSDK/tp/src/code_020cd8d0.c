@@ -1,5 +1,5 @@
 #include "code_020cd8d0.h"
-#include "code_020ca19c.h"
+#include "code_020c9fc4.h"
 #include "touch_panel_sampling.h"
 #include "code_020c80ec.h"
 #include "code_020c9fb8.h"

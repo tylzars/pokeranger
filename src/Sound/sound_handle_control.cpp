@@ -1,13 +1,11 @@
 #include "Sound/sound_handle_control.h"
 #include "Sound/current_sound_archive.h"
-#include "code_020bd20c.h"
-#include "code_020bd298.h"
-#include "code_020bf474.h"
+#include "code_020bca1c.h"
+#include "code_020be83c.h"
+#include "code_020bf498.h"
 #include "Mode/sound_mgr_and_game.h"
-#include "code_020bd17c.h"
 #define SOUND_PAN_MIN -128
 #define SOUND_PAN_MAX 127
-#include "code_020bf404.h"
 
 #pragma thumb on
 #pragma optimization_level 0

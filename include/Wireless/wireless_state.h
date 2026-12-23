@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d1a1c.h"
+#include "code_020d14e0.h"
 
 u16 *BuildPeerIdText(u32 peerId);
 void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart);

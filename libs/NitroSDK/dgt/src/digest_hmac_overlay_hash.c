@@ -1,6 +1,5 @@
 #include "digest_hmac_overlay_hash.h"
 #include "code_020cca04.h"
-#include "code_020ccd6c.h"
 
 // HMAC-SHA-1 of bin with key, written to digest; a key longer than 64 bytes is hashed down first. Does nothing if
 // digest, bin or key is NULL or binLen or keyLen is 0.

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "interrupt_control_4.h"
+#include "interrupt_control_7.h"
 
 struct CallQueue;
 

@@ -3,11 +3,10 @@
 #include "Runtime/string_copy.h"
 #include "Menu/menu_screens.h"
 #include "file_command_handlers.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 #include "Effect/polygon_effect_kind_updates.h"
 #include "File/compressible_file.h"
 #include "File/compressible_file_open.h"
-#include "code_020cbe2c.h"
 
 #pragma thumb on
 

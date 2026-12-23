@@ -1,5 +1,5 @@
 #include "code_020c7ce8.h"
-#include "code_020c6014.h"
+#include "code_020c5dd4.h"
 #include "code_020c6950.h"
 
 void (*gUserExceptionHandler)(struct ExceptionContext *a);

@@ -1,8 +1,8 @@
 #include "Wireless/wireless_link_and_beacon.h"
 #include "Wireless/wireless_state.h"
 #include "Wireless/wireless_error_and_state_nops.h"
-#include "code_020d0988.h"
-#include "wireless_link_control.h"
+#include "wireless_system_commands.h"
+#include "code_020d140c.h"
 #include "code_020c80ec.h"
 #include "Wireless/beacon_buffer_invalidate.h"
 #include "code_020c6fb0.h"
@@ -12,10 +12,7 @@
 #include "code_020c8100.h"
 #include "cpu_copy_fill.h"
 #include "code_020d1650.h"
-#include "code_020d1864.h"
-#include "code_020d1a1c.h"
-#include "code_020d1cf4.h"
-#include "code_020d1da8.h"
+#include "code_020d14e0.h"
 #include "Commu/commu_mode.h"
 
 static void (*gBeaconDebugPrint)(const char *, ...);

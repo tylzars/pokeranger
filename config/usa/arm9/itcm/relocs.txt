@@ -310,8 +310,6 @@ from:0x01fff30c kind:load to:0x027c0000 module:dtcm
 from:0x01fff310 kind:load to:0x020f699c module:main
 from:0x01fff314 kind:load to:0x020cd0bc module:main
 from:0x01fff318 kind:load to:0x020cd050 module:main
-from:0x01fff368 kind:arm_call to:0x01fff3cc module:itcm
-from:0x01fff378 kind:arm_call to:0x01fff3cc module:itcm
 from:0x01fff3b4 kind:load to:0x027c0000 module:dtcm
 from:0x01fff534 kind:arm_call to:0x01fff3e0 module:itcm
 from:0x01fff568 kind:arm_call to:0x020c8070 module:main

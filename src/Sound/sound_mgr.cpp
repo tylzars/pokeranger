@@ -1,16 +1,13 @@
 #include "Sound/sound_mgr.h"
 #include "Sound/current_sound_archive.h"
-#include "code_020bd20c.h"
-#include "code_020bd28c.h"
-#include "code_020bd298.h"
-#include "code_020be510.h"
-#include "code_020bf474.h"
-#include "sound_system_main.h"
+#include "code_020bca1c.h"
+#include "code_020be44c.h"
+#include "code_020be83c.h"
+#include "code_020bf498.h"
+#include "code_020bc7c0.h"
 #include "Mode/sound_mgr_and_game.h"
-#include "code_020bdd10.h"
+#include "sound_archive_load.h"
 #include "Sound/sound_handle_control.h"
-#include "code_020be1a8.h"
-#include "code_020bf404.h"
 
 SoundMgr *gSound;
 

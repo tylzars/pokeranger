@@ -16,8 +16,6 @@
 #include "Math/vector_normalize_planes.h"
 #include "Math/normalize_length_and_rotate.h"
 #include "Sprite/billboard_position_colors.h"
-#include "code_020c1504.h"
-#include "code_020c1734.h"
 #include "Effect/effect_motion_advance.h"
 #include "Character/character_mgr.h"
 #include "Pokemon/states_fly_away_and_circle.h"

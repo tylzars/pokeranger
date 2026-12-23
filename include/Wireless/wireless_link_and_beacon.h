@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d0988.h"
+#include "wireless_system_commands.h"
 // mParentState
 #define PARENT_STATE_OPENING 1
 #define PARENT_STATE_OPEN 2

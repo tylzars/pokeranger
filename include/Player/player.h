@@ -90,7 +90,7 @@ void SetCharacterHeading(Player *character, s32 heading);
 #include "Character/character_visibility.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/states_fly_away_and_circle.h"
-#include "fixed_vector_math_4.h"
+#include "code_020c1750.h"
 #include "code_020c1b28.h"
 
 struct RideData {
@@ -119,7 +119,7 @@ s32 GetLadderStepFgm(s32 terrain);
 BOOL IsOffLadder(Player *character);
 
 #include "Math/vector_length_xz.h"
-#include "code_020c1734.h"
+#include "fixed_vector_math.h"
 
 inline s32 WrapPlayerHeading(s32 heading) {
     if (heading > RADIANS_HALF_TURN) {

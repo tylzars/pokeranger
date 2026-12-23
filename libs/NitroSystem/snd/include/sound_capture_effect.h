@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "sound_fader.h"
+#include "code_020c1348.h"
 #include "code_020c6ad0.h"
 
 typedef void (*NNSSndCaptureCallback)(void *bufferL, void *bufferR, u32 len, u32 format, void *arg);
@@ -38,15 +39,6 @@ void NNSi_SndCaptureEndSleep(void);
 void NNSi_SndCaptureBeginSleep(void);
 void NNSi_SndCaptureStop(void);
 void NNSi_SndCaptureMain(void);
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void InitCaptureState(void);
 
 #ifdef __cplusplus

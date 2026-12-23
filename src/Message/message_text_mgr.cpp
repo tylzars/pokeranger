@@ -6,7 +6,7 @@
 #include "Memory/new_and_block_alloc.h"
 #include "File/file_seek.h"
 #include "File/compressible_file_open.h"
-#include "code_020cbe2c.h"
+#include "code_020cb8fc.h"
 #include "code_020c833c.h"
 #include "code_020d3510.h"
 #include "Character/character_mgr.h"

@@ -3,7 +3,8 @@
 #include "Sound/sound_handle_release.h"
 #include "Sound/sound_handle_init.h"
 #include "Mode/sound_mgr_and_game.h"
-#include "code_020bc990.h"
+#include "sound_main_init_and_channel_locks.h"
+#include "code_020bca1c.h"
 #include "Sound/sound_handle_control.h"
 
 #pragma optimization_level 0

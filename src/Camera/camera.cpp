@@ -1,7 +1,7 @@
 #include "Camera/camera.h"
 #include "Math/vector_arithmetic.h"
-#include "code_020c1504.h"
-#include "code_020c3de4.h"
+#include "fixed_vector_math.h"
+#include "code_020c3d30.h"
 #include "Camera/map_camera_class.h"
 #include "code_020c7ce8.h"
 

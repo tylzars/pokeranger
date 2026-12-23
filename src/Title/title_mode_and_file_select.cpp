@@ -21,7 +21,9 @@
 #include "File/file_system_and_microphone.h"
 #include "Graphics/call_queue.h"
 #include "registers.h"
-#include "code_020c39b8.h"
+#include "display_blend_affine_setup.h"
+#include "code_020c3aac.h"
+#include "code_020c3d30.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
 #include "Memory/range_allocator.h"
@@ -63,9 +65,8 @@
 #include "Graphics/bg_setup.h"
 #include "Graphics/bg_chars_block.h"
 #include "Memory/region_block_offset.h"
-#include "code_020c4954.h"
-#include "code_020cbe2c.h"
-#include "file_archive_access_7.h"
+#include "code_020c4468.h"
+#include "code_020cb8fc.h"
 #include "Input/input_mgr_and_random_player_id.h"
 #define FILE_SELECT_STATE_LOAD_WAIT 1
 #define FILE_SELECT_STATE_ERROR_FADE 2

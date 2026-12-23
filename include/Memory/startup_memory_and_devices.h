@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Memory/initialize_class_and_arena_heap.h"
 #include "code_020c6950.h"
-#include "code_020cf470.h"
+#include "clock_chip_access_2.h"
 
 #pragma push
 #pragma thumb off

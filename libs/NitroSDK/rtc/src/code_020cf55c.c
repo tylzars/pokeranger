@@ -1,6 +1,6 @@
 #include "code_020cf55c.h"
-#include "code_020cf4f8.h"
-#include "code_020cf694.h"
+#include "clock_chip_access_2.h"
+#include "card_enable_and_lock.h"
 
 void CARD_LockBackup(u16 lockId) {
     LockResource(lockId, 2);

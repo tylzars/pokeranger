@@ -37,7 +37,6 @@
 #include "Collision/hit_area_add.h"
 #include "Effect/effect_spawn.h"
 #include "Character/character_handle_set.h"
-#include "fixed_vector_math_4.h"
 
 static const s16 gBeamJitterByVariant[8] = {
     0x0400, 0x0800, 0x0000, 0x1000, 0x1400, 0x1400, 0x1400, 0x0000,
@@ -984,10 +983,9 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
 #include "Effect/polygon_effect_update_and_draw.h"
 #include "Character/character_mgr.h"
 #include "Map/map_base_and_mgr_parts.h"
-#include "fixed_arctangent.h"
-#include "code_020c1504.h"
+#include "code_020c1b28.h"
+#include "fixed_vector_math.h"
 #include "cpu_copy_fill.h"
-#include "fixed_vector_math_4.h"
 #include "registers.h"
 #include "Effect/jagged_beam_create_and_stops.h"
 #include "Pokemon/states_fly_away_and_circle.h"

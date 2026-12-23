@@ -2,7 +2,7 @@
 #include "Math/vector_arithmetic.h"
 #include "Character/character_mgr.h"
 #include "Map/map.h"
-#include "fixed_vector_math_4.h"
+#include "code_020c1750.h"
 #include "Character/character_handle_set.h"
 #include "Save/game_data.h"
 #include "Player/player_data.h"

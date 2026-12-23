@@ -10,7 +10,7 @@
 #include "File/data_file_load.h"
 #include "Menu/menu_screens.h"
 #include "code_020c833c.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 #include "Character/character_mgr.h"
 #include "Pokemon/states_fly_away_and_circle.h"
 #include "Pokemon/move_target_view_and_spawn.h"

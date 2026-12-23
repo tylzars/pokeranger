@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020cfc70.h"
+#include "card_backup_identify_and_requests.h"
+#include "registers.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,6 +14,7 @@ void ReadCard(RomStat *romStat);
 u32 TryReadCardDma(RomStat *romStat);
 void OnReadCard(void);
 void SetCardDma(void);
+void CARDi_SetRomOp(u32 cmd1, u32 cmd2);
 
 #ifdef __cplusplus
 }

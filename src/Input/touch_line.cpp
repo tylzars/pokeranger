@@ -7,8 +7,7 @@
 #include "Sprite/anim_command_runner.h"
 #include "Sprite/character_and_billboard.h"
 #include "Runtime/memory_clear.h"
-#include "code_020c1504.h"
-#include "code_020c1734.h"
+#include "fixed_vector_math.h"
 #include "Sprite/billboard_position_colors.h"
 
 #pragma thumb on

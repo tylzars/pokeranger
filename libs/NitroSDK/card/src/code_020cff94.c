@@ -1,16 +1,25 @@
 #include "code_020cff94.h"
-#include "code_020cf668.h"
-#include "card_rom_backup_access.h"
+#include "card_enable_and_lock.h"
 #include "code_020d058c.h"
-#include "code_020c5b4c.h"
-#include "code_020cf694.h"
+#include "interrupt_control_7.h"
 #include "code_020d0824.h"
 #include "code_020c615c.h"
-#include "code_020c6258.h"
 #include "card_backup_identify_and_requests.h"
 
-void WakeupThread(u16 *queue);
-void SleepThread(u16 *queue);
+// Waits for the card to be idle, then writes the 8 command bytes of a ROM operation, high byte first.
+void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
+    while (reg_MI_MCCNT1 & 0x80000000) {
+    }
+    reg_MI_MCCNT0_B1 = 0xc0;
+    reg_MI_MCCMD0_B0 = cmd1 >> 24;
+    reg_MI_MCCMD0_B1 = cmd1 >> 16;
+    reg_MI_MCCMD0_B2 = cmd1 >> 8;
+    reg_MI_MCCMD0_B3 = cmd1;
+    reg_MI_MCCMD1_B0 = cmd2 >> 24;
+    reg_MI_MCCMD1_B1 = cmd2 >> 16;
+    reg_MI_MCCMD1_B2 = cmd2 >> 8;
+    reg_MI_MCCMD1_B3 = cmd2;
+}
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -20,7 +29,6 @@ void IC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_WaitWriteBufferEmpty(void);
-void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 
 void SetCardDma(void) {

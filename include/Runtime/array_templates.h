@@ -4,7 +4,7 @@
 #include "Runtime/memory_clear.h"
 #include "code_020d2b04.h"
 #include "code_020d339c.h"
-#include "code_020d3544.h"
+#include "code_020d3510.h"
 
 struct ArrayTag {
     /* 00 */ u8 mUnk_00;

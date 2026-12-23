@@ -58,7 +58,7 @@
 #include "Message/message_window.h"
 #include "Map/map_base_and_mgr_parts.h"
 #include "fixed_vector_math.h"
-#include "fixed_vector_math_4.h"
+#include "code_020c1750.h"
 #include "Player/player_data.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Trial/trial.h"

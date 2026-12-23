@@ -1,9 +1,4 @@
 #include "types.h"
-#include "code_020c5a8c.h"
-#include "code_020c5a9c.h"
-#include "code_020c5b48.h"
-#include "interrupt_control.h"
-#include "interrupt_control_5.h"
 #include "interrupt_control_7.h"
 
 #pragma explicit_zero_data on

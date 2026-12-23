@@ -10,11 +10,9 @@
 #include "File/file_system_and_microphone.h"
 #include "Graphics/call_queue.h"
 #include "code_020c1f28.h"
-#include "vram_bank_display_setup.h"
 #include "code_020c4468.h"
-#include "code_020c4954.h"
 #include "code_020d3510.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 #include "registers.h"
 #define TITLE_KIND_CHARS 0
 #define TITLE_KIND_PALETTE 1

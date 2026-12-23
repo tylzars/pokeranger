@@ -1,6 +1,6 @@
 #include "Map/scroll_path.h"
 #include "Weather/map_weather_and_scroll_paths.h"
-#include "code_020c1734.h"
+#include "fixed_vector_math.h"
 #include "code_020c1750.h"
 #include "Math/b_spline.h"
 #include "Map/map.h"

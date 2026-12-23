@@ -72,12 +72,7 @@ libs/itcm/src/asm_01fff170.s:
 // provisional: file name and boundaries
 libs/itcm/src/boot_jump.s:
     complete
-    .text       start:0x01fff31c end:0x01fff3cc
-
-// provisional: file name and boundaries
-libs/itcm/src/asm_01fff3cc.s:
-    complete
-    .text       start:0x01fff3cc end:0x01fff3e0
+    .text       start:0x01fff31c end:0x01fff3e0
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01fff3e0.c:

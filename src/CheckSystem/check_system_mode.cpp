@@ -11,7 +11,9 @@
 #include "Memory/new_and_delete.h"
 #include "Memory/new_and_block_alloc.h"
 #include "Camera/camera.h"
-#include "code_020c39b8.h"
+#include "display_blend_affine_setup.h"
+#include "code_020c3aac.h"
+#include "code_020c3d30.h"
 #include "code_020c2078.h"
 #include "code_020cc1b8.h"
 #include "registers.h"
@@ -44,8 +46,7 @@
 #include "Graphics/bg_sizes_set.h"
 #include "Graphics/bg_setup.h"
 #include "Sound/sound_mgr.h"
-#include "code_020cbe2c.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 
 extern "C" char SDK_OVERLAY_OV015_ID[];
 #define CHECK_STATE_STOPPED 0

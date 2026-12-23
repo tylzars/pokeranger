@@ -1,15 +1,5 @@
 #include "sound_fader.h"
-
-void NNSi_SndFaderUpdate(NNSSndFader *fade) {
-    if (fade->mCounter < fade->mFrame) {
-        fade->mCounter++;
-    }
-}
-
-// Returns whether NNSSndFader.mCounter has reached NNSSndFader.mFrame.
-u32 NNSi_SndFaderIsFinished(NNSSndFader *fade) {
-    return fade->mCounter >= fade->mFrame;
-}
+#include "code_020c1348.h"
 
 // Returns record number entry (12 bytes) of the sequence archive, or 0 when entry is out of range or the record's first
 // word is -1.

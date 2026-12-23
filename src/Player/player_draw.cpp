@@ -15,7 +15,9 @@
 #include "Effect/effect_alive_test.h"
 #include "Graphics/shadow_settings.h"
 #include "Pokemon/states_fly_away_and_circle.h"
-#include "code_020c39b8.h"
+#include "display_blend_affine_setup.h"
+#include "code_020c3aac.h"
+#include "code_020c3d30.h"
 
 #pragma thumb off
 

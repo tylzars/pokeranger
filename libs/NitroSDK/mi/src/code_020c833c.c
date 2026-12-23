@@ -1,7 +1,7 @@
 #include "code_020c833c.h"
 #include "callees_020ca000.h"
 #include "code_01fff3e0.h"
-#include "dma_callback_idle_and_fifo_recv.h"
+#include "interrupt_control_7.h"
 #include "code_020c80ec.h"
 
 // Copies size bytes from srcp to destp, a halfword at a time.

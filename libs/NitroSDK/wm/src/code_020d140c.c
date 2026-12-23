@@ -1,6 +1,13 @@
 #include "code_020d140c.h"
-#include "code_020d0988.h"
+#include "wireless_system_commands.h"
 #include "code_020c6fb0.h"
+
+u16 WM_GetAllowedChannel(void) {
+    if (WMi_CheckInitialized() != 0) {
+        return 0x8000;
+    }
+    return SYSTEM_WORK_PTR->mNvramUserInfo.mAllowedChannel;
+}
 
 u16 GetLinkLevel(void) {
     WMArm9Buf *work = GetSystemWork();

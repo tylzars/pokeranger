@@ -1,8 +1,6 @@
 #include "code_020ca33c.h"
-#include "code_020c6258.h"
+#include "code_020c615c.h"
 #include "file_command_handlers.h"
-#include "code_020ca51c.h"
-#include "code_020ca5c8.h"
 #include "callees_020ca000.h"
 
 static s32 (*const gFileCommandHandlers[9])(FSFile *) = {ReadAtFilePosition,       WriteAtFilePosition,         SetFileDirectory,

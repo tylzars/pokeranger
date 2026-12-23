@@ -1,5 +1,5 @@
 #include "Sound/current_sound_archive.h"
-#include "code_020be190.h"
+#include "sound_archive_load.h"
 
 #pragma thumb on
 #pragma optimization_level 0

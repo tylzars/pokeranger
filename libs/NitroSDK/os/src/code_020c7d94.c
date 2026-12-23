@@ -1,9 +1,7 @@
 #include "code_020c7d94.h"
-#include "code_020c5b4c.h"
-#include "code_020c5c00.h"
+#include "interrupt_control_7.h"
 #include "data_020f6cac.h"
 #include "data_020f6cb8.h"
-#include "interrupt_control_9.h"
 #include "callees_020ca000.h"
 
 static u16 OSi_TimerReserved;

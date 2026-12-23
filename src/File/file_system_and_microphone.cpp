@@ -1,15 +1,11 @@
 #include "File/file_system_and_microphone.h"
-#include "overlay_rom_loader.h"
-#include "code_020cbea0.h"
-#include "code_020cdee0.h"
+#include "code_020cbe54.h"
+#include "code_020cdc48.h"
 #include "code_020c7d94.h"
-#include "code_020ce480.h"
+#include "power_management_commands.h"
 #include "Memory/initialize_class_and_arena_heap.h"
 #include "Mode/game_main_loop.h"
 #include "Memory/startup_memory_and_devices.h"
-#include "code_020cbe54.h"
-#include "code_020cddc0.h"
-#include "code_020ce440.h"
 
 #pragma thumb on
 #pragma optimization_level 0

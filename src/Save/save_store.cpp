@@ -2,16 +2,14 @@
 #include "Save/save_file_refs.h"
 #include "code_020c7d94.h"
 #include "cpu_copy_fill_2.h"
-#include "code_020cf220.h"
+#include "clock_chip_access_2.h"
 #include "Memory/initialize_class_and_arena_heap.h"
 #include "Memory/startup_memory_and_devices.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Script/script_commands.h"
 #include "Map/map_bmp_data.h"
 #include "card_backup_identify_and_requests.h"
-#include "code_020cf5cc.h"
-#include "code_020cf694.h"
-#include "code_020cfc70.h"
+#include "card_enable_and_lock.h"
 #include "Mode/game_main_loop.h"
 
 static u32 gSaveProbeBuffer[2];

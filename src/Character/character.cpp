@@ -47,7 +47,7 @@
 #include "Character/condition4_effect.h"
 #include "Character/character_tint_and_velocity.h"
 #include "Script/script_commands.h"
-#include "fixed_vector_math_4.h"
+#include "code_020c1750.h"
 #include "Character/character_draw.h"
 #include "types.h"
 #include "Sprite/anim_command_runner.h"

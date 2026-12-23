@@ -36,11 +36,26 @@ typedef struct NNSiFndFrmHeapHead {
 
 #define EXP_HEAP_BODY(heap) ((NNSiFndExpHeapHead *) (1 + (heap)))
 
+// The frame heap head sits right after the common head.
+#define FRAME_HEAP_HEAD(heap) ((NNSiFndFrmHeapHead *) ((heap) + 1))
+
+#define HEAP_SIGNATURE_FRAME_HEAP 0x46524d48
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName);
+BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName);
+void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode);
+void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
+void DestroyFrmHeap(NNSiFndHeapHead *heap);
+NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
+void FreeTail(NNSiFndHeapHead *heap);
+void FreeHead(NNSiFndHeapHead *heap);
+void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
+void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
+NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag);
 
 #ifdef __cplusplus
 }

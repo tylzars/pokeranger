@@ -1,5 +1,4 @@
 #include "Capture/capture_line_edges_and_touch.h"
-#include "code_020c1504.h"
 #include "fixed_vector_math.h"
 
 #pragma thumb off

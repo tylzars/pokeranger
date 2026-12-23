@@ -1,8 +1,8 @@
 #pragma once
 
-#include "registers.h"
 #include "types.h"
-#include "file_archive_access_2.h"
+#include "registers.h"
+#include "code_020caef8.h"
 
 typedef struct TPData {
     /* 00 */ s16 mX;
@@ -55,6 +55,9 @@ void TP_GetCalibratedPoint(TPData *disp, TPData *raw);
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2);
 u32 TP_GetLatestIndexInAuto(void);
+void SendTouchCommand3(u32 a, u32 data);
+void TP_RequestAutoSamplingStartAsync(u32 vcount, u16 frequence, TPData *samplingBufs, u32 bufSize);
+void TP_SetCalibrateParam(TPCalibrateParam *param);
 
 #ifdef __cplusplus
 }

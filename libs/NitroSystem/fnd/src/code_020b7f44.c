@@ -1,7 +1,7 @@
 #include "code_020b7f44.h"
-#include "code_020c76dc.h"
-#include "code_020badb8.h"
-#include "code_020b9328.h"
+#include "code_020c7510.h"
+#include "code_020ba154.h"
+#include "code_020b85d4.h"
 #include "hash_digest_and_scan_match.h"
 
 void (*gSignatureFree)(void *);

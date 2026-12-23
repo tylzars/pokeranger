@@ -3,14 +3,6 @@
 #include "types.h"
 #include "linked_list_ops.h"
 
-// A fader: it fades a value from mOrigin to mTarget over mFrame steps.
-typedef struct NNSSndFader {
-    /* 00 */ s32 mOrigin;
-    /* 04 */ s32 mTarget;
-    /* 08 */ s32 mCounter;
-    /* 0c */ s32 mFrame;
-} NNSSndFader;
-
 // Playback settings of a sequence: bank, volume, priorities and player number.
 typedef struct NNSSndSeqParam {
     /* 0 */ u16 mBankNo;
@@ -40,8 +32,6 @@ extern "C" {
 #endif
 
 NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry);
-u32 NNSi_SndFaderIsFinished(NNSSndFader *fade);
-void NNSi_SndFaderUpdate(NNSSndFader *fade);
 
 #ifdef __cplusplus
 }

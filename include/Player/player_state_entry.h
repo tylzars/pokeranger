@@ -7,7 +7,7 @@
 #include "Character/turning_and_obj_desc_load.h"
 #include "Character/character_handle_position.h"
 #include "Math/vector_arithmetic.h"
-#include "fixed_vector_math_4.h"
+#include "code_020c1750.h"
 #include "code_020c1b28.h"
 #include "Map/map_special.h"
 #include "Map/spawn_slot_setup_and_spawns.h"

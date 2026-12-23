@@ -12,7 +12,7 @@
 #include "Save/game_data.h"
 #include "Mode/mode_mgr_classes.h"
 #include "code_020c7d94.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 
 #pragma thumb on
 

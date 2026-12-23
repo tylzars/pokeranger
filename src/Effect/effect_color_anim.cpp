@@ -10,7 +10,7 @@
 #include "Memory/new_and_delete.h"
 #include "Memory/new_and_block_alloc.h"
 #include "fixed_vector_math.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 #include "File/compressible_file.h"
 
 void PushEffectColorAnim(EffectColorAnim *anim, EffectColorAnimList *list) {

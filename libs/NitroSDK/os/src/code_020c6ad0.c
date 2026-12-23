@@ -1,5 +1,5 @@
 #include "code_020c6ad0.h"
-#include "code_020c6258.h"
+#include "code_020c615c.h"
 #include "callees_020ca000.h"
 
 void InitMessageQueue(OSMessageQueue *queue, OSMessage *buffer, s32 capacity) {

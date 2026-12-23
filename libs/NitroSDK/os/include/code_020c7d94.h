@@ -1,8 +1,8 @@
 #pragma once
 
-#include "registers.h"
 #include "types.h"
-#include "interrupt_control_4.h"
+#include "registers.h"
+#include "interrupt_control_7.h"
 
 typedef struct TickReading {
     /* 00 */ u16 mCounter;

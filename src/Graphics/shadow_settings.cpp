@@ -1,7 +1,7 @@
 #include "Graphics/shadow_settings.h"
 #include "Graphics/texture_vram.h"
 #include "Graphics/shadow_mgr_class.h"
-#include "code_020c1734.h"
+#include "fixed_vector_math.h"
 
 #pragma thumb off
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 
 // An FSFile whose contents may be LZ compressed.
 struct CompressibleFile : FSFile {

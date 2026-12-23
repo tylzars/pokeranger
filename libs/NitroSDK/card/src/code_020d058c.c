@@ -1,17 +1,14 @@
 #include "code_020d058c.h"
-#include "code_020c6258.h"
-#include "code_020ca19c.h"
-#include "code_020cf694.h"
+#include "code_020c615c.h"
+#include "code_020c9fc4.h"
+#include "card_enable_and_lock.h"
 #include "code_020d0824.h"
-
-void SleepThread(u16 *queue);
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void OS_SpinWait(u32 a);
 void DC_FlushRange(const void *a, u32 b);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void DC_WaitWriteBufferEmpty(void);
-s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 

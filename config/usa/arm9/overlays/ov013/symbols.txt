@@ -177,42 +177,42 @@ _ZN13ModeCommuInitD0Ev kind:function(thumb,size=0x1c) addr:0x02106f48 weak
 _ZN12CommuEggCtrl8CommuEggD1Ev kind:function(thumb,size=0x3c) addr:0x02106f64 weak
 _Z19DoesTextMatchDigestPtj kind:function(thumb,size=0x8c) addr:0x02106fa0
 gWirelessGameParameter kind:data(any) addr:0x0210702c local
-@9518 kind:data(any) addr:0x02107038 local
-@9522 kind:data(any) addr:0x02107048 local
+@10005 kind:data(any) addr:0x02107038 local
+@10009 kind:data(any) addr:0x02107048 local
 gBlankText kind:data(any) addr:0x02107060 local
 gEggDescNames kind:data(any) addr:0x02107064 local
 gHyoujiDescNames kind:data(any) addr:0x0210706c local
 gMachineDescNames kind:data(any) addr:0x02107074 local
 _ZTS9ModeCommu kind:data(any) addr:0x0210707c weak
-@8255 kind:data(any) addr:0x02107088 local
+@8742 kind:data(any) addr:0x02107088 local
 _ZTIN18CommuScrollBarCtrl13CommuArrowObjE kind:data(any) addr:0x02107094 weak
 _ZTIN16CommuMachineCtrl12CommuMachineE kind:data(any) addr:0x021070a0 weak
 _ZTIN13CommuCharCtrl9CommuCharE kind:data(any) addr:0x021070ac weak
 _ZTIN14CommuSetString14CommuCursorSubE kind:data(any) addr:0x021070b8 weak
-@8254 kind:data(any) addr:0x021070c4 local
+@8741 kind:data(any) addr:0x021070c4 local
 _ZTI15CommuAntennaObj kind:data(any) addr:0x021070d0 weak
 _ZTIN14CommuSetString11CommuCursorE kind:data(any) addr:0x021070dc weak
 _ZTI9ModeCommu kind:data(any) addr:0x021070e8 weak
 _ZTI13ModeCommuInit kind:data(any) addr:0x021070f4 weak
 _ZTI18CommuScrollBarCtrl kind:data(any) addr:0x02107100 weak
-@8258 kind:data(any) addr:0x0210710c local
+@8745 kind:data(any) addr:0x0210710c local
 gCommuStandObjDescName kind:data(any) addr:0x0210711c local
 gYattaObjDescName kind:data(any) addr:0x0210712c local
-@8222 kind:data(any) addr:0x0210713c local
-@8223 kind:data(any) addr:0x0210714c local
-@8259 kind:data(any) addr:0x0210715c local
+@8709 kind:data(any) addr:0x0210713c local
+@8710 kind:data(any) addr:0x0210714c local
+@8746 kind:data(any) addr:0x0210715c local
 gSeikouObjDescName kind:data(any) addr:0x0210716c local
 gActionObjDescName kind:data(any) addr:0x0210717c local
 gMenuFontTable kind:data(any) addr:0x0210718c local
 _ZTS13ModeCommuInit kind:data(any) addr:0x0210719c weak
-@8256 kind:data(any) addr:0x021071ac local
+@8743 kind:data(any) addr:0x021071ac local
 gBiribiriObjDescName kind:data(any) addr:0x021071bc local
 gErrorTextIds kind:data(any) addr:0x021071cc local
-@8257 kind:data(any) addr:0x021071dc local
+@8744 kind:data(any) addr:0x021071dc local
 _ZTS15CommuAntennaObj kind:data(any) addr:0x021071f0 weak
 gKyorokyoroObjDescName kind:data(any) addr:0x02107204 local
 _ZTS18CommuScrollBarCtrl kind:data(any) addr:0x02107218 weak
-@8221 kind:data(any) addr:0x02107230 local
+@8708 kind:data(any) addr:0x02107230 local
 _ZTVN16CommuMachineCtrl12CommuMachineE kind:data(any) addr:0x02107248
 data_ov013_02107250 kind:data(any) addr:0x02107250
 gEggScripts kind:data(any) addr:0x02107260 local
@@ -221,7 +221,7 @@ data_ov013_02107280 kind:data(any) addr:0x02107280
 _ZTVN14CommuSetString11CommuCursorE kind:data(any) addr:0x02107290
 data_ov013_02107298 kind:data(any) addr:0x02107298
 gMenuRnet1DatName kind:data(any) addr:0x021072a8 local
-@8218 kind:data(any) addr:0x021072c0 local
+@8705 kind:data(any) addr:0x021072c0 local
 _ZTSN13CommuCharCtrl9CommuCharE kind:data(any) addr:0x021072dc weak
 _ZTV15CommuAntennaObj kind:data(any) addr:0x021072f8
 data_ov013_02107300 kind:data(any) addr:0x02107300
@@ -230,8 +230,8 @@ data_ov013_0210731c kind:data(any) addr:0x0210731c
 gMenuHaishinBDatName kind:data(any) addr:0x02107330 local
 gMenuRnet5Up1DatName kind:data(any) addr:0x0210734c local
 gMenuRnet5Up2DatName kind:data(any) addr:0x02107368 local
-@8219 kind:data(any) addr:0x02107384 local
-@8220 kind:data(any) addr:0x021073a0 local
+@8706 kind:data(any) addr:0x02107384 local
+@8707 kind:data(any) addr:0x021073a0 local
 _ZTVN18CommuScrollBarCtrl13CommuArrowObjE kind:data(any) addr:0x021073bc
 data_ov013_021073c4 kind:data(any) addr:0x021073c4
 _ZTSN14CommuSetString11CommuCursorE kind:data(any) addr:0x021073d8 weak
@@ -252,35 +252,35 @@ gEggScript1 kind:data(any) addr:0x021078d4 local
 _ZTV9ModeCommu kind:data(any) addr:0x02107a30
 data_ov013_02107a38 kind:data(any) addr:0x02107a38
 gEggScript2 kind:data(any) addr:0x02107c18 local
-@12283 kind:data(any) addr:0x02107ea0 local
-@12768 kind:data(any) addr:0x02107eb0 local
-@12931 kind:data(any) addr:0x02107ec8 local
-@12937 kind:data(any) addr:0x02107ee0 local
-@13069 kind:data(any) addr:0x02107ef8 local
-@13447 kind:data(any) addr:0x02107f10 local
-@14077 kind:data(any) addr:0x02107f2c local
-@15933 kind:data(any) addr:0x02107f48 local
-@15963 kind:data(any) addr:0x02107f64 local
-@16003 kind:data(any) addr:0x02107f7c local
-@16039 kind:data(any) addr:0x02107f94 local
-@16293 kind:data(any) addr:0x02107fb4 local
-@16294 kind:data(any) addr:0x02107fd4 local
-@16295 kind:data(any) addr:0x02107ff4 local
-@16296 kind:data(any) addr:0x02108014 local
-@16297 kind:data(any) addr:0x02108030 local
-@16371 kind:data(any) addr:0x02108050 local
-@16372 kind:data(any) addr:0x02108068 local
-@16460 kind:data(any) addr:0x02108084 local
-@16461 kind:data(any) addr:0x0210809c local
-@17440 kind:data(any) addr:0x021080ac local
-@17755 kind:data(any) addr:0x021080c0 local
-@17756 kind:data(any) addr:0x021080e0 local
-@17979 kind:data(any) addr:0x02108100 local
-@18304 kind:data(any) addr:0x0210811c local
-@18617 kind:data(any) addr:0x02108130 local
-@18618 kind:data(any) addr:0x02108148 local
-@19417 kind:data(any) addr:0x02108168 local
-@19418 kind:data(any) addr:0x02108180 local
+@12770 kind:data(any) addr:0x02107ea0 local
+@13255 kind:data(any) addr:0x02107eb0 local
+@13418 kind:data(any) addr:0x02107ec8 local
+@13424 kind:data(any) addr:0x02107ee0 local
+@13556 kind:data(any) addr:0x02107ef8 local
+@13934 kind:data(any) addr:0x02107f10 local
+@14564 kind:data(any) addr:0x02107f2c local
+@16420 kind:data(any) addr:0x02107f48 local
+@16450 kind:data(any) addr:0x02107f64 local
+@16490 kind:data(any) addr:0x02107f7c local
+@16526 kind:data(any) addr:0x02107f94 local
+@16780 kind:data(any) addr:0x02107fb4 local
+@16781 kind:data(any) addr:0x02107fd4 local
+@16782 kind:data(any) addr:0x02107ff4 local
+@16783 kind:data(any) addr:0x02108014 local
+@16784 kind:data(any) addr:0x02108030 local
+@16858 kind:data(any) addr:0x02108050 local
+@16859 kind:data(any) addr:0x02108068 local
+@16947 kind:data(any) addr:0x02108084 local
+@16948 kind:data(any) addr:0x0210809c local
+@17927 kind:data(any) addr:0x021080ac local
+@18242 kind:data(any) addr:0x021080c0 local
+@18243 kind:data(any) addr:0x021080e0 local
+@18466 kind:data(any) addr:0x02108100 local
+@18791 kind:data(any) addr:0x0210811c local
+@19104 kind:data(any) addr:0x02108130 local
+@19105 kind:data(any) addr:0x02108148 local
+@19904 kind:data(any) addr:0x02108168 local
+@19905 kind:data(any) addr:0x02108180 local
 _ZTV13ModeCommuInit kind:data(any) addr:0x02108198 weak
 data_ov013_021081a0 kind:data(any) addr:0x021081a0
 _ZTVN12CommuEggCtrl8CommuEggE kind:data(any) addr:0x02108380 weak

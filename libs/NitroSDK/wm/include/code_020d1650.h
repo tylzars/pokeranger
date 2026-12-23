@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d0988.h"
-#include "code_020d1864.h"
-#include "code_020d140c.h"
+#include "wireless_system_commands.h"
 #include "code_020d14e0.h"
-#include "code_020d18ac.h"
-#include "code_020d1c64.h"
+#include "code_020d140c.h"

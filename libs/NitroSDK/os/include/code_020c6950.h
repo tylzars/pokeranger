@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "lock_word_and_bus_ownership_4.h"
+#include "code_020c5dd4.h"
 #include "thread_and_mutex_types.h"
 
 #define HW_CHECK_DEBUGGER_SW ((u16 *) 0x027ffc10)
@@ -245,6 +245,8 @@ typedef struct OSSystemWork {
 #define SYSTEM_BUTTON_XY_CLOSED 0x8000
 #define gBootInfo (&SYSTEM_WORK->mWmBootBuf)
 #define BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD 2
+
+#define SYSTEM_WORK ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
 #ifdef __cplusplus
 extern "C" {

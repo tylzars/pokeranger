@@ -1,17 +1,242 @@
 #include "code_020caef8.h"
-#include "code_020cb628.h"
-#include "code_020cb968.h"
-#include "code_020cb358.h"
-#include "code_020cbb2c.h"
-#include "code_020cbe2c.h"
-#include "file_archive_access_2.h"
-#include "file_archive_access_3.h"
-#include "file_archive_access_7.h"
+#include "code_020cb8fc.h"
 #include "file_command_handlers.h"
-#include "code_020cb898.h"
 #include "callees_020ca000.h"
+#include "code_020ca33c.h"
+#include "code_020c615c.h"
 #include "cpu_copy_fill_2.h"
 #include "file_and_archive_types.h"
+
+// Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives
+// 0.
+u32 FSi_GetPackedName(const u8 *name, s32 nameLen) {
+    u32 packed;
+    u32 diff;
+    int charIndex;
+
+    packed = 0;
+    if (nameLen <= 3) {
+        for (charIndex = 0; charIndex < nameLen; charIndex++) {
+            if (name[charIndex] == 0) {
+                break;
+            }
+            diff = name[charIndex] - 0x41;
+            packed |= ((diff <= 0x19) ? diff + 0x61 : diff + 0x41) << (charIndex * 8);
+        }
+    }
+    return packed;
+}
+
+s32 ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size) {
+    MI_CpuCopy8((const void *) (archive->mBase + pos), dst, size);
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
+}
+
+s32 WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size) {
+    MI_CpuCopy8(src, (void *) (archive->mBase + pos), size);
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
+}
+
+s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size) {
+    MI_CpuCopy8((const void *) pos, dst, size);
+    return ARCHIVE_COMMAND_RESULT_SUCCESS;
+}
+
+FSFile *NextCommand(FSArchive *archive) {
+    FSFile *file;
+    FSFile *nextFile;
+    u32 tempFile[17];
+    u32 enabled;
+    u32 isFirstRun;
+
+    enabled = OS_DisableInterrupts();
+    if (archive->mFlag & ARCHIVE_FLAG_CANCEL_PENDING) {
+        archive->mFlag &= ~ARCHIVE_FLAG_CANCEL_PENDING;
+        file = archive->mList.mNext;
+        if (file != NULL) {
+            do {
+                nextFile = file->mLink.mNext;
+                if ((file->mStat & FS_FILE_CANCEL_REQUESTED) ? 1 : 0) {
+                    if (archive->mList.mNext == file) {
+                        archive->mList.mNext = nextFile;
+                    }
+                    FSi_ReleaseCommand(file, ARCHIVE_COMMAND_RESULT_CANCELED);
+                    if (nextFile == NULL) {
+                        nextFile = archive->mList.mNext;
+                    }
+                }
+                file = nextFile;
+            } while (file != NULL);
+        }
+    }
+    if ((archive->mFlag & FS_ARCHIVE_STOP_REQUESTED) == 0 && ((archive->mFlag & FS_ARCHIVE_STOPPED) ? 1 : 0) == 0) {
+        file = archive->mList.mNext;
+        if (file != NULL) {
+            isFirstRun = ((archive->mFlag & ARCHIVE_FLAG_RUNNING) ? 1 : 0) == 0;
+            if (isFirstRun != 0) {
+                archive->mFlag |= ARCHIVE_FLAG_RUNNING;
+            }
+            OS_RestoreInterrupts(enabled);
+            if (isFirstRun != 0 && (archive->mProcFlag & 0x200)) {
+                archive->mProc(file, ARCHIVE_COMMAND_START_RUN);
+            }
+            enabled = OS_DisableInterrupts();
+            file->mStat |= FILE_STAT_STARTED;
+            if ((file->mStat & FILE_STAT_SYNC) ? 1 : 0) {
+                WakeupThread((u16 *) &file->mQueue);
+                OS_RestoreInterrupts(enabled);
+                return NULL;
+            }
+            OS_RestoreInterrupts(enabled);
+            return file;
+        }
+    }
+    if (archive->mFlag & ARCHIVE_FLAG_RUNNING) {
+        archive->mFlag &= ~ARCHIVE_FLAG_RUNNING;
+        if (archive->mProcFlag & 0x400) {
+            InitFile((FSFile *) tempFile);
+            ((FSFile *) tempFile)->mArc = archive;
+            archive->mProc((FSFile *) tempFile, ARCHIVE_COMMAND_STOP_RUN);
+        }
+    }
+    if (archive->mFlag & FS_ARCHIVE_STOP_REQUESTED) {
+        archive->mFlag &= ~FS_ARCHIVE_STOP_REQUESTED;
+        archive->mFlag |= FS_ARCHIVE_STOPPED;
+        WakeupThread(&archive->mStatQ);
+    }
+    OS_RestoreInterrupts(enabled);
+    return NULL;
+}
+
+// Runs the given command and then the following queued ones, until one continues in the background or one has a thread
+// waiting for it (that thread is woken).
+void FSi_ExecuteAsyncCommand(FSFile *file) {
+    FSArchive *archive;
+    u32 savedInterrupts;
+
+    archive = file->mArc;
+    if (file == 0) {
+        return;
+    }
+    do {
+        savedInterrupts = OS_DisableInterrupts();
+        file->mStat |= FILE_STATUS_BIT_STARTED;
+        if (((file->mStat & FILE_STATUS_BIT_SYNC) ? 1 : 0) != 0) {
+            WakeupThread((u16 *) &file->mQueue);
+            OS_RestoreInterrupts(savedInterrupts);
+            return;
+        }
+        file->mStat |= FILE_STATUS_BIT_ASYNC;
+        OS_RestoreInterrupts(savedInterrupts);
+        if (TranslateCommand(file, file->mCommand) == ARCHIVE_COMMAND_RESULT_RUNNING_IN_BACKGROUND) {
+            return;
+        }
+        file = NextCommand(archive);
+    } while (file != 0);
+}
+
+// Runs one command to completion, then runs the commands queued behind it; returns 1 when the command finished without
+// error.
+u32 FSi_ExecuteSyncCommand(FSFile *file) {
+    FSFile *next;
+
+    FSi_ReleaseCommand(file, TranslateCommand(file, file->mCommand));
+    next = NextCommand(file->mArc);
+    if (next != 0) {
+        FSi_ExecuteAsyncCommand(next);
+    }
+    return file->mError == ARCHIVE_COMMAND_RESULT_SUCCESS;
+}
+
+u32 SendArchiveCommand(FSFile *file, u32 command) {
+    FSArchive *arc;
+    u32 commandBit;
+    u32 enabled;
+    FSFile *tail;
+    FSFile *prev;
+    FSFile *next;
+    u32 isSuspended;
+
+    arc = file->mArc;
+    file->mCommand = command;
+    file->mError = 2;
+    commandBit = 1 << command;
+    file->mStat |= 1;
+    enabled = OS_DisableInterrupts();
+    if (arc->mFlag & 0x80) {
+        FSi_ReleaseCommand(file, 3);
+        OS_RestoreInterrupts(enabled);
+        return 0;
+    }
+    if (commandBit & 0x1fc) {
+        file->mStat |= 4;
+    }
+    tail = (FSFile *) &arc->mList;
+    prev = file->mLink.mPrev;
+    next = file->mLink.mNext;
+    if (prev != 0) {
+        prev->mLink.mNext = next;
+    }
+    if (next != 0) {
+        next->mLink.mPrev = prev;
+    }
+    while (tail->mLink.mNext != 0) {
+        tail = tail->mLink.mNext;
+    }
+    tail->mLink.mNext = file;
+    file->mLink.mPrev = tail;
+    file->mLink.mNext = 0;
+    isSuspended = 0;
+    if (arc->mFlag & 8) {
+        isSuspended = 1;
+    }
+    if (isSuspended == 0 && (arc->mFlag & 0x10) == 0) {
+        arc->mFlag |= 0x10;
+        OS_RestoreInterrupts(enabled);
+        if (arc->mProcFlag & 0x200) {
+            arc->mProc(file, 9);
+        }
+        enabled = OS_DisableInterrupts();
+        file->mStat |= 0x40;
+        if (((file->mStat & 4) ? 1 : 0) == 0) {
+            OS_RestoreInterrupts(enabled);
+            FSi_ExecuteAsyncCommand(file);
+            return 1;
+        }
+        OS_RestoreInterrupts(enabled);
+    } else {
+        if (((file->mStat & 4) ? 1 : 0) == 0) {
+            OS_RestoreInterrupts(enabled);
+            return 1;
+        }
+        do {
+            SleepThread((u16 *) &file->mQueue);
+        } while ((file->mStat & 0x40) == 0);
+        OS_RestoreInterrupts(enabled);
+    }
+    return FSi_ExecuteSyncCommand(file);
+}
+
+void InitArchive(FSArchive *arc) {
+    MI_CpuFill8(arc, 0, 0x50);
+    arc->mSyncQ = 0;
+    arc->mStatQ = 0;
+}
+
+FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {
+    OSIntrMode enabled;
+    u32 packedName;
+    FSArchive *arc;
+
+    packedName = FSi_GetPackedName(name, nameLen);
+    enabled = OS_DisableInterrupts();
+    arc = arc_list;
+    while (arc != 0 && arc->mName != packedName) {
+        arc = arc->mNext;
+    }
+    OS_RestoreInterrupts(enabled);
+    return arc;
+}
 
 FSArchive *arc_list;
 FileCommandData gCurrentDirectory;

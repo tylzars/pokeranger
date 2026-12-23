@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "power_management_commands.h"
-#include "code_020ce710.h"
 
 #ifdef __cplusplus
 extern "C" {

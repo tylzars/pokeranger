@@ -1,6 +1,6 @@
 #pragma once
 
-#include "print_memory_multibyte_write.h"
+#include "code_020d2d28.h"
 
 // mWideMode values: not set yet, set by a negative fwide mode, set by a positive fwide mode.
 typedef enum FileWideMode {

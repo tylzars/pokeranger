@@ -20,7 +20,7 @@
 #include "Character/character_handle_set.h"
 #include "code_020d2b04.h"
 #include "code_020d339c.h"
-#include "code_020d3544.h"
+#include "code_020d3510.h"
 #include "Map/map.h"
 #include "Memory/heap_exp_and_heap_mgr.h"
 #include "Menu/hp_gauge.h"
@@ -30,9 +30,8 @@
 #include "Character/character_handle_struct.h"
 #include "Script/script_threads.h"
 #include "Math/sin_cos.h"
-#include "code_020c1504.h"
-#include "code_020c1734.h"
-#include "fixed_arctangent.h"
+#include "fixed_vector_math.h"
+#include "code_020c1b28.h"
 #include "Input/input_mgr_and_random_player_id.h"
 
 static s32 gDemoPenDebugFrames;

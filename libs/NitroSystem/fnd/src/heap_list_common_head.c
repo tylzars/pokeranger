@@ -1,7 +1,5 @@
 #include "heap_list_common_head.h"
-#include "linked_list_init.h"
 #include "linked_list_ops.h"
-#include "code_020bc154.h"
 
 static u32 gHeapListInitialized;
 static NNSFndList gHeapList;

@@ -1,12 +1,11 @@
 #include "Input/touch_and_keys.h"
 #include "Math/hardware_divide.h"
 #include "registers.h"
-#include "code_020cd5c8.h"
+#include "touch_panel_sampling.h"
 #include "code_020cd824.h"
 #include "code_020cd8d0.h"
 #include "fixed_vector_math.h"
 #include "Mode/game.h"
-#include "code_020cd50c.h"
 #include "Input/input_mgr_and_random_player_id.h"
 
 #pragma thumb on

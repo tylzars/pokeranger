@@ -1,7 +1,6 @@
 #include "code_020c6950.h"
 #include "code_020c6ad0.h"
-#include "lock_word_and_bus_ownership_4.h"
-#include "code_020c5e84.h"
+#include "code_020c5dd4.h"
 #include "callees_020ca000.h"
 
 static u32 OSi_ConsoleTypeCache = -1;

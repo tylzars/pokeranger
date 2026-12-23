@@ -1,8 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "file_archive_access_2.h"
+#include "code_020caef8.h"
 #include "code_020c6950.h"
+#include "code_020cbe54.h"
+#include "file_and_archive_types.h"
 
 typedef struct OverlayDigest {
     /* 00 */ u8 mHash[0x14];
@@ -45,6 +47,13 @@ u32 FS_UnloadOverlayImage(FSOverlayInfo *info);
 void FS_EndOverlay(FSOverlayInfo *info);
 void FS_StartOverlay(FSOverlayInfo *info);
 u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size);
+u32 LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
+u32 LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
+                        u32 ovt7Offset, u32 ovt7Length);
+void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
+void FS_ClearOverlayImage(FSOverlayInfo *info);
+s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
+u32 LoadOverlayImage(FSOverlayInfo *info);
 
 #ifdef __cplusplus
 }
