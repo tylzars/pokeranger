@@ -22,9 +22,9 @@ struct PaletteBlendBuffer : Unk02007558 {
 };
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell);
-void func_01ff8b04(Billboard *billboard);
+void AdvanceBillboardAnim(Billboard *billboard);
 void DrawZSortList(Unk01ff8bbc *camera);
 BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data);
-s32 func_01ff90a0(ColorFade *fade);
-Vec3 func_01ff91f0(Unk02003260A *character);
-void func_01ff9620(Unk02003260A *character);
+s32 AdvanceColorFade(ColorFade *fade);
+Vec3 ComputeCharacterNextPos(Unk02003260A *character);
+void DrawCharacterShadow(Unk02003260A *character);

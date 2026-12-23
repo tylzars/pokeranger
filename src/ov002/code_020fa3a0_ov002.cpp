@@ -8779,7 +8779,7 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
         s = b->mUnk_2fc;
         if (SetProbeMap(&s, (Unk02003260C *) b->mUnk_2f8) != 0) {
             for (i = 0; i < n; i++) {
-                if (func_01ffc51c(&s, &v, &u) != 0) {
+                if (SweepProbeAgainstWalls(&s, &v, &u) != 0) {
                     Vec3 t4 = s.mHitPos;
                     o = t4;
                     break;
@@ -10773,22 +10773,22 @@ void UnkStruct_020fae10::func_ov002_020fa95c() {
         QueueCallOneArg(gCallQueue, 87, 2);
     }
     if (mUnk_24 != NULL) {
-        func_01ff8b04(mUnk_24);
+        AdvanceBillboardAnim(mUnk_24);
         if (func_020020d4(&mUnk_24->mUnk_2a0, mUnk_24->mUnk_30)) {
             mUnk_24->mUnk_2a0.mUnk_0f |= 1;
         }
     }
     if (mUnk_30 != NULL) {
-        func_01ff8b04(mUnk_30);
+        AdvanceBillboardAnim(mUnk_30);
         if (func_020020d4(&mUnk_30->mUnk_2a0, mUnk_30->mUnk_30)) {
             mUnk_30->mUnk_2a0.mUnk_0f |= 1;
         }
     }
     if (mUnk_28 != NULL) {
-        func_01ff8b04(mUnk_28);
+        AdvanceBillboardAnim(mUnk_28);
     }
     if (mUnk_2c != NULL) {
-        func_01ff8b04(mUnk_2c);
+        AdvanceBillboardAnim(mUnk_2c);
     }
     mUnk_3c.func_v0();
     reg_G3_POLYGON_ATTR = 0x031e00c0;

@@ -181,8 +181,8 @@ s32 UnkStruct_02063c04::func_02064164() {
 
 void UnkStruct_02063c04::func_02063fbc() {
     if (mUnk_5d4 != 0) {
-        func_01ff8b04(&mUnk_00c);
-        func_01ff8b04(&mUnk_2bc);
+        AdvanceBillboardAnim(&mUnk_00c);
+        AdvanceBillboardAnim(&mUnk_2bc);
         if (mUnk_5cf == 0) {
             if (mUnk_5cc != 0) {
                 mUnk_5cc = mUnk_5cc - 1;
@@ -299,13 +299,13 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
         mUnk_5c0.y += 0x100;
         SetBillboardPosition(&mUnk_00c, &mUnk_5c0);
         func_020021e8(&mUnk_00c.mUnk_2a0, (u32) mUnk_00c.mUnk_30, data_020dde0c[a].mUnk_10);
-        func_01ff8b04(&mUnk_00c);
+        AdvanceBillboardAnim(&mUnk_00c);
         s32 r = data_020dde0c[a].mUnk_11;
         if (r != -1) {
             SetBillboardDataAndRestart(&mUnk_2bc, v);
             SetBillboardPosition(&mUnk_2bc, &mUnk_5c0);
             func_020021e8(&mUnk_2bc.mUnk_2a0, (u32) mUnk_2bc.mUnk_30, b + r);
-            func_01ff8b04(&mUnk_2bc);
+            AdvanceBillboardAnim(&mUnk_2bc);
             mUnk_5d0 = 1;
         } else {
             mUnk_5d0 = 0;

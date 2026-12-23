@@ -28,7 +28,7 @@ static inline s32 GetBgCellTiles(const Unk02096248C *info) {
     return info->mUnk_28;
 }
 
-extern "C" Unk01ffc46cA func_01ffc46c(MapColl *probe) {
+extern "C" HitNormal GetHitNormal(MapColl *probe) {
     Vec3 normal;
     s32 length;
     s32 scale;
@@ -42,7 +42,7 @@ extern "C" Unk01ffc46cA func_01ffc46c(MapColl *probe) {
         normal.y = MUL_FIXED12_ROUNDED(normal.y, scale);
         normal.z = MUL_FIXED12_ROUNDED(normal.z, scale);
     }
-    return (Unk01ffc46cA &) normal;
+    return (HitNormal &) normal;
 }
 
 static inline BOOL IsBgAnimAbsentOrHeld(Unk02096248F *command) {
@@ -146,7 +146,8 @@ extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
     return TRUE;
 }
 
-extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
+// Like MoveAndSlideAlongWalls, but a head-on hit steers diagonally ahead when a cell there is free.
+extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;
@@ -167,7 +168,7 @@ extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
         sidestepped = hit;
         reverse = -0x1000;
         tries = sidestepped;
-        while (func_01ffc51c(probe, &from, &wanted) != 0) {
+        while (SweepProbeAgainstWalls(probe, &from, &wanted) != 0) {
             hit = TRUE;
             if (tries > 20) {
                 Vec3 startCopy;
@@ -184,7 +185,7 @@ extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
             }
             Vec3 nextFrom = probe->mHitPos;
             from = nextFrom;
-            Unk01ffc46cA hitNormal = func_01ffc46c(probe);
+            HitNormal hitNormal = GetHitNormal(probe);
             normal = hitNormal;
             Vec3 slidePos = probe->mReflectPos;
             slide = slidePos;
@@ -251,7 +252,7 @@ extern "C" s32 func_01ffbe68(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
     return hit;
 }
 
-extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
+extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *result) {
     Vec3 from = *start;
     Vec3 wanted;
     Vec3 normal;
@@ -270,7 +271,7 @@ extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
     if (SetProbeCurrentMap(probe) != 0) {
         slid = FALSE;
         tries = 0;
-        while (func_01ffc51c(probe, &from, &wanted) != 0) {
+        while (SweepProbeAgainstWalls(probe, &from, &wanted) != 0) {
             hit = TRUE;
             if (tries > 20) {
                 Vec3 startCopy;
@@ -287,7 +288,7 @@ extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
             }
             Vec3 nextFrom = probe->mHitPos;
             from = nextFrom;
-            Unk01ffc46cA hitNormal = func_01ffc46c(probe);
+            HitNormal hitNormal = GetHitNormal(probe);
             normal = hitNormal;
             Vec3 slidePos = probe->mReflectPos;
             slide = slidePos;
@@ -346,7 +347,7 @@ extern "C" s32 func_01ffbab0(MapColl *probe, Vec3 *start, Vec3 *target, Vec3 *re
     return hit;
 }
 
-extern "C" void func_01ffb8b4(MapBg *mapBg) {
+extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
     s32 i;
     u32 changed;
     if (mapBg->mUnk_0c != 0) {

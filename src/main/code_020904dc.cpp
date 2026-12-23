@@ -54,7 +54,7 @@ void DrawQueuedShadows(Unk020f4730 *mgr) {
     u32 i;
     for (i = 0; i < SHADOW_COUNT; i++) {
         if (mgr->mUnk_98[i] == 1) {
-            func_01ffef2c((Shadow *) (mgr->mUnk_94 + i * sizeof(Shadow)));
+            DrawShadowQuad((Shadow *) (mgr->mUnk_94 + i * sizeof(Shadow)));
             mgr->mUnk_98[i] = 0;
         }
     }

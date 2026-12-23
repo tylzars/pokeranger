@@ -110,7 +110,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_80 = 0;
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
-                    func_01ff8b04(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mUnk_2a0.mUnk_0f &= ~1;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 63) {
@@ -121,7 +121,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_80 = -0x8000;
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
-                    func_01ff8b04(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mUnk_2a0.mUnk_0f &= ~1;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 64) {
@@ -132,7 +132,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_80 = 0x4000;
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
-                    func_01ff8b04(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mUnk_2a0.mUnk_0f &= ~1;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 65) {
@@ -143,7 +143,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     trial->mArrow.mUnk_80 = -0x4000;
                     trial->mArrow.mUnk_84 &= ~1;
                     RestartBillboardAnim(&trial->mArrow);
-                    func_01ff8b04(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
                     trial->mArrow.mUnk_2a0.mUnk_0f &= ~1;
                     trial->mUnk_2d8 = 60;
                 } else if (command->mVariant == 17) {

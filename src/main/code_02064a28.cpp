@@ -82,7 +82,7 @@ void CollideWithFollowing(CollCommon *object) {
                 other->func_v2(object);
             }
         } else {
-            if (func_01ffea60(shape, &other->mShape) == 0) {
+            if (DoShapesOverlap(shape, &other->mShape) == 0) {
                 continue;
             }
             if ((other->mKindBits & object->mTargetMask) != 0) {

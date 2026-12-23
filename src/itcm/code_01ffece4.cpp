@@ -37,7 +37,7 @@ static inline void WriteShadowVertexXy(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-extern "C" void func_01ffef2c(void *record) {
+extern "C" void DrawShadowQuad(void *record) {
     Shadow *shadow = (Shadow *) record;
     s32 texLeft;
     s32 texTop;
@@ -85,7 +85,7 @@ extern "C" void func_01ffef2c(void *record) {
     reg_G3_END_VTXS = 0;
     reg_G3_MTX_POP = 1;
 }
-extern "C" void func_01ffece4(s32 layer, s32 shiftX, s32 shiftY) {
+extern "C" void WriteShiftedBgOffset(s32 layer, s32 shiftX, s32 shiftY) {
     u32 x, y;
     switch (layer) {
         case 0:

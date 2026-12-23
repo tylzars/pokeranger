@@ -233,7 +233,7 @@ void DistselectPlayer::func_020fb00c() {
 }
 
 void DistselectPlayer::func_020fafcc() {
-    if (func_01ff90a0(&mUnk_2c0) != 0) {
+    if (AdvanceColorFade(&mUnk_2c0) != 0) {
         u8 b = mUnk_2c0.mAlpha;
         u16 a = mUnk_2c0.mColor;
         mUnk_8c.mUnk_10 = a;

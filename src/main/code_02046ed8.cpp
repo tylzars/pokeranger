@@ -91,7 +91,7 @@ void UnkStruct_02047104::func_02046ed8() {
     if (o > 40) {
         func_02066a68(&mUnk_320);
         SetBillboardPosition(&mUnk_320, &c);
-        func_01ff838c(&mUnk_320);
+        DrawBillboard(&mUnk_320);
     }
     Vec3 d;
     if (o > 140) {
@@ -125,7 +125,7 @@ void UnkStruct_02047104::func_02046ed8() {
             p -= f;
             t -= g;
             SetBillboardPosition(&mUnk_68, &d);
-            func_01ff838c(&mUnk_68);
+            DrawBillboard(&mUnk_68);
         }
         mUnk_64 += 4;
         if (mUnk_64 > 32) {

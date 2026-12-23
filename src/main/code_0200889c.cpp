@@ -36,7 +36,7 @@ void UnkStruct_02007bc4::func_02008ae4() {
                 if (o != this) {
                     if ((e->mTargetMask & 0x10) != 0) {
                         RefreshCollisionShape((CollCommon *) &mUnk_2b8);
-                        if (func_01ffea60(e, mUnk_2c0) != 0) {
+                        if (DoShapesOverlap(e, mUnk_2c0) != 0) {
                             CallOwnerOnHit(e, this);
                             vfunc_14c(e);
                         }
@@ -52,7 +52,7 @@ void UnkStruct_02007bc4::func_02008ae4() {
                 if (o != this) {
                     if ((e->mTargetMask & 0x20) != 0) {
                         RefreshCollisionShape((CollCommon *) &mUnk_2b8);
-                        if (func_01ffea60(e, mUnk_2c0) != 0) {
+                        if (DoShapesOverlap(e, mUnk_2c0) != 0) {
                             CallOwnerOnHit(e, this);
                             vfunc_14c(e);
                         }

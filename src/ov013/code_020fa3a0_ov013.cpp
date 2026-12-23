@@ -382,7 +382,7 @@ void CommuCharCtrl::CommuChar::func_ov013_02106c2c() {
         }
         SetBillboardPosition(this, &v);
     }
-    func_01ff8b04(this);
+    AdvanceBillboardAnim(this);
 }
 
 void CommuCharCtrl::CommuChar::func_ov013_02106be8() {
@@ -871,7 +871,7 @@ void CommuMachineCtrl::CommuMachine::func_ov013_02105f6c() {
         }
         SetBillboardPosition(this, &v);
     }
-    func_01ff8b04(this);
+    AdvanceBillboardAnim(this);
 }
 
 void CommuMachineCtrl::CommuMachine::func_ov013_02105f34() {
@@ -974,7 +974,7 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
 
 void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
     func_ov013_02105858();
-    func_01ff8b04(this);
+    AdvanceBillboardAnim(this);
     if (mUnk_305 != 0) {
         Vec3 v = *vfunc_08();
         if (v.y != mUnk_2cc) {

@@ -49,7 +49,7 @@ void Character::func_020045d4() {
             }
         }
         s = (Billboard *) ((u8 *) this + 8);
-        func_01ff8b04(s);
+        AdvanceBillboardAnim(s);
         func_02006c08(this);
     }
 }

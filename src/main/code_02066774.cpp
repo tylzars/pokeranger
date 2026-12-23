@@ -98,7 +98,7 @@ Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
 
 void func_02066a68(EffectBase *a) {
     if (a->mUnk_2b5 != 0) {
-        func_01ff8b04(a);
+        AdvanceBillboardAnim(a);
     }
 }
 

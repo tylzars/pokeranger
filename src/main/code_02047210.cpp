@@ -668,13 +668,13 @@ s32 Map::vfunc_2() {
             }
         }
     }
-    func_01ff90a0(&mUnk_1a7c[4]);
-    func_01ff90a0(&mUnk_1a7c[0]);
+    AdvanceColorFade(&mUnk_1a7c[4]);
+    AdvanceColorFade(&mUnk_1a7c[0]);
     if (mUnk_1a7c[0].mFadeTimer == 0) {
         mUnk_1a2d = mUnk_1a2c;
     }
     u16 f = mUnk_1a7c[0].mColor;
-    func_01ff90a0(&mUnk_1a7c[1]);
+    AdvanceColorFade(&mUnk_1a7c[1]);
     u16 g = mUnk_1a7c[1].mColor;
     s32 h;
     s32 i;
@@ -691,7 +691,7 @@ s32 Map::vfunc_2() {
     n = func_020b11c4();
     o = FX_DivS32(i, 31);
     u16 f2 = m | (n << 5) | (o << 10);
-    func_01ff90a0(&mUnk_1a7c[2]);
+    AdvanceColorFade(&mUnk_1a7c[2]);
     if (mUnk_1a7c[2].mFadeTimer == 0) {
         mUnk_1a30 = mUnk_1a2f;
     }
@@ -705,7 +705,7 @@ s32 Map::vfunc_2() {
     i *= (g & 0x7c00) >> 10;
     n = func_020b11c4();
     o = FX_DivS32(i, 31);
-    func_01ff90a0(&mUnk_1a7c[3]);
+    AdvanceColorFade(&mUnk_1a7c[3]);
     f = m | (n << 5) | (o << 10);
     g = mUnk_1a7c[3].mColor;
     func_020b11e8((f & 31) * (g & 31), 31);
@@ -878,9 +878,9 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
     s32 e = mUnk_1a10.z >> 9;
     func_0205094c(d, e);
     func_0205088c(d, e);
-    func_01ffb8b4(mUnk_19dc);
+    AdvanceMapBgAnims(mUnk_19dc);
     if (mUnk_19e0 != 0) {
-        func_01ffb8b4(mUnk_19e0);
+        AdvanceMapBgAnims(mUnk_19e0);
     }
     if (mUnk_1a28 == 0) {
         func_02050a8c();
@@ -3538,9 +3538,9 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
     func_0204cdc8(this);
     func_0205094c(x, z);
     func_0205088c(x, z);
-    func_01ffb8b4(mUnk_19dc);
+    AdvanceMapBgAnims(mUnk_19dc);
     if (mUnk_19e0 != 0) {
-        func_01ffb8b4(mUnk_19e0);
+        AdvanceMapBgAnims(mUnk_19e0);
     }
     if (mUnk_1a28 == 0) {
         if (a->func_02053b5c(this) != 0) {

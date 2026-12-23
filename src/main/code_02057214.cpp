@@ -310,7 +310,7 @@ s32 MoveAndStopAtHit(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     s32 height = moved.y;
     BOOL blocked = FALSE;
     if (SetProbeCurrentMap(probe) != 0) {
-        if (func_01ffc51c(probe, pos, &moved) != 0) {
+        if (SweepProbeAgainstWalls(probe, pos, &moved) != 0) {
             Vec3 hitPos = probe->mHitPos;
             moved = hitPos;
             blocked = TRUE;

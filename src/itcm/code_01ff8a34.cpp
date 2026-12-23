@@ -40,7 +40,7 @@ static inline Vec3 RoundDownPosition(Vec3 *source) {
     return rounded;
 }
 
-void func_01ff9620(Unk02003260A *character) {
+void DrawCharacterShadow(Unk02003260A *character) {
     Vec3 position;
     Vec3 freePos;
     Vec3 freePosCopy;
@@ -76,7 +76,7 @@ void func_01ff9620(Unk02003260A *character) {
         position.y = 0;
     }
     character->mUnk_4d8 = RoundDownPosition(&position);
-    func_01ffef2c((Shadow *) &character->mUnk_4d4);
+    DrawShadowQuad((Shadow *) &character->mUnk_4d4);
 }
 
 enum ProbeFlag { PROBE_FLAG_OFF, PROBE_FLAG_ON };
@@ -91,7 +91,7 @@ static inline s32 GetCharacterFlowCollisionBitsAt(MapColl *probe, Vec3 *point) {
 
 enum MapHeightValue { MAP_HEIGHT_ZERO };
 
-Vec3 func_01ff91f0(Unk02003260A *character) {
+Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
     Vec3 position;
     Vec3 velocity;
     Vec3 push;
@@ -223,7 +223,7 @@ Vec3 func_01ff91f0(Unk02003260A *character) {
     return position;
 }
 
-s32 func_01ff90a0(ColorFade *fade) {
+s32 AdvanceColorFade(ColorFade *fade) {
     s32 startRed;
     s32 red;
     s32 startGreen;
@@ -478,7 +478,7 @@ void DrawZSortList(Unk01ff8bbc *camera) {
     reg_G3_MTX_POP = 1;
 }
 
-void func_01ff8b04(Billboard *billboard) {
+void AdvanceBillboardAnim(Billboard *billboard) {
     s32 cell;
 
     if (billboard->mUnk_30 == NULL) {

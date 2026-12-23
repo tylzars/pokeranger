@@ -38,7 +38,7 @@ void Pokemon::func_0200465c() {
     VEC_Add(&current, &pokemon->mUnk_3b4, &next);
     VEC_Add(&next, &pokemon->mUnk_370, &next);
     pokemon->mUnk_370.x = pokemon->mUnk_370.y = pokemon->mUnk_370.z = 0;
-    pokemon->mUnk_627 = func_01ffbab0(&pokemon->mUnk_2fc, &current, &next, &next);
+    pokemon->mUnk_627 = MoveAndSlideAlongWalls(&pokemon->mUnk_2fc, &current, &next, &next);
     pokemon->vfunc_74(next);
 }
 

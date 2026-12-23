@@ -25,7 +25,7 @@ void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
         if ((other->mTargetMask & 0x40) == 0) {
             continue;
         }
-        if (func_01ffea60(other, area) == 0) {
+        if (DoShapesOverlap(other, area) == 0) {
             continue;
         }
         if (other->mHitCallback != NULL) {

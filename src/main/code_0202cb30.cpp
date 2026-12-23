@@ -646,7 +646,7 @@ void func_0202cb30(UnkStruct_020346f0 *a, s32 b, s32 c) {
     Vec3 v = a->mPositionHistory[i];
     Vec3 w = *a->vfunc_76();
     SetBillboardPosition((u8 *) a + 8, &v);
-    func_01ff838c((Billboard *) ((u8 *) a + 8));
+    DrawBillboard((Billboard *) ((u8 *) a + 8));
     SetBillboardPosition((u8 *) a + 8, &w);
 }
 

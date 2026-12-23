@@ -53,7 +53,7 @@ void func_020025a0(CharacterMgr *a) {
     }
     for (i = 0; i < 5; i++) {
         c = a->mUnk_30[i].mColor;
-        func_01ff90a0(&a->mUnk_30[i]);
+        AdvanceColorFade(&a->mUnk_30[i]);
         d = a->mUnk_30[i].mColor;
         if (GetVramPaletteOffset(&a->mUnk_94[i]) == 0) {
             AllocTextureVram(&a->mUnk_94[i], 0, 128);

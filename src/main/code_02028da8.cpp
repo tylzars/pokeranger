@@ -126,7 +126,7 @@ void UnkStruct_02028ee4::func_02029078() {
             for (i = 0; i < 3; i++) {
                 mUnk_00[i].func_02029214(&v);
                 if (mUnk_00[i].mUnk_00 != 0) {
-                    func_01ff8b04(mUnk_00[i].mUnk_00);
+                    AdvanceBillboardAnim(mUnk_00[i].mUnk_00);
                 }
                 if (i != 1 || mUnk_2b >= 10) {
                     v.x -= 0x2000;
@@ -181,7 +181,7 @@ void UnkStruct_02028ee4::func_02028f20(Vec3 *a, s32 b) {
     }
     for (i = 0; i < 3; i++) {
         if (mUnk_00[i].func_020291c0() == 0 && mUnk_00[i].mUnk_00 != 0) {
-            func_01ff8b04(mUnk_00[i].mUnk_00);
+            AdvanceBillboardAnim(mUnk_00[i].mUnk_00);
         }
         mUnk_00[i].func_020291b4(-0x8000);
         mUnk_00[i].func_020291a4(-0x10000, -0x10000, -0x10000);

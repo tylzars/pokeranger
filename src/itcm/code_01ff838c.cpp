@@ -31,7 +31,7 @@ static inline s32 GetBillboardStreamBit(const Billboard *billboard) {
     return billboard->mUnk_84 & 0x10;
 }
 
-extern "C" void func_01ff838c(Billboard *billboard) {
+extern "C" void DrawBillboard(Billboard *billboard) {
     TexParamBit texParamBit;
     s32 texAddress, paletteAddress;
     Unk020295fcJ *parts;
@@ -44,7 +44,7 @@ extern "C" void func_01ff838c(Billboard *billboard) {
         return;
     }
     if ((billboard->mUnk_84 & 0x80) == 0) {
-        func_01ff8b04(billboard);
+        AdvanceBillboardAnim(billboard);
     }
     UpdateBillboardPalette(billboard);
     texAddress = GetVramTextureOffset((Unk020b63a0 *) &billboard->mUnk_3c);

@@ -235,8 +235,8 @@ void func_02095264(Unk02092d04B *a, Yakumono *b, int c) {
     if (c == 0) {
         func_020953ec(a, &a->mUnk_00[1], b);
     }
-    func_01ff90a0(&a->mUnk_54);
-    func_01ff90a0(&a->mUnk_68);
+    AdvanceColorFade(&a->mUnk_54);
+    AdvanceColorFade(&a->mUnk_68);
     s32 r4 = a->mUnk_80;
     if (r4 > -1) {
         if (r4 == a->mUnk_82) {

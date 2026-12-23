@@ -47,7 +47,7 @@ void func_02007aa4(Unk02003260G *a) {
 void func_02007a80(Unk02003260G *a) {
     Unk02003260A *p;
     for (p = a->mUnk_00; p != 0; p = p->mUnk_484) {
-        func_01ff9620(p);
+        DrawCharacterShadow(p);
     }
 }
 

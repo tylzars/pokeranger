@@ -319,7 +319,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
     g = 0;
     if (SetProbeCurrentMap(&a->mUnk_2fc) != 0) {
         h = g;
-        while (func_01ffc51c(&a->mUnk_2fc, &e, &f) != 0) {
+        while (SweepProbeAgainstWalls(&a->mUnk_2fc, &e, &f) != 0) {
             g = 1;
             if (h > 20) {
                 Vec3 p1;
@@ -329,7 +329,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             }
             Vec3 p2 = a->mUnk_2fc.mHitPos;
             e = p2;
-            Unk01ffc46cA p3 = func_01ffc46c(&a->mUnk_2fc);
+            HitNormal p3 = GetHitNormal(&a->mUnk_2fc);
             l = p3;
             Vec3 p4 = a->mUnk_2fc.mReflectPos;
             m = p4;
@@ -481,7 +481,7 @@ void UnkStruct_02007bc4::func_020090d8() {
     mUnk_390.y = p->y;
     mUnk_390.z = p->z;
     Vec3 b = *vfunc_130();
-    Vec3 c = func_01ff91f0(this);
+    Vec3 c = ComputeCharacterNextPos(this);
     Vec3 d = c;
     Vec3 e;
     Vec3 f;
@@ -534,9 +534,9 @@ void UnkStruct_02007bc4::func_020090d8() {
             j = GetProbeCollisionBitsAt(&mUnk_2fc, &b, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
             j = (j & MAP_ATTR_FLOW) != 0 ? j : 0;
             if ((j & MAP_ATTR_FLOW) != 0) {
-                mUnk_612 = func_01ffbab0(&mUnk_2fc, &b, &d, &e);
+                mUnk_612 = MoveAndSlideAlongWalls(&mUnk_2fc, &b, &d, &e);
             } else {
-                mUnk_612 = func_01ffbe68(&mUnk_2fc, &b, &d, &e);
+                mUnk_612 = MoveAndSidestepAtWalls(&mUnk_2fc, &b, &d, &e);
             }
         } else if (i == 46 || i == 23 || (u32) (i - 48) <= 2) {
             mUnk_612 = MoveAndStopAtHit(&mUnk_2fc, &b, &d, &e);

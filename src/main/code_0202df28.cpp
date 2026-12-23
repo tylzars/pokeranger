@@ -112,7 +112,7 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
                 if (f != 0 && (b & 2) != 0 || f == 0 && (b & 4) != 0) {
                     RefreshCollisionShape((CollCommon *) ((u32 *) ((u8 *) a + 0x2b8)));
                     n++;
-                    if (func_01ffea60(p, (u8 *) a + 0x2c0) != 0) {
+                    if (DoShapesOverlap(p, (u8 *) a + 0x2c0) != 0) {
                         CallOwnerOnHit(p, (UnkStruct_02007bc4 *) a);
                         a->vfunc_83(p);
                     }

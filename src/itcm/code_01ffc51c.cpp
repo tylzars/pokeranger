@@ -152,7 +152,7 @@ static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
     func_020b141c(target, &copy);
 }
 
-extern "C" s32 func_01ffc51c(MapColl *probe, Vec3 *start, Vec3 *target) {
+extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target) {
     Vec3 delta;
     VecXz startLocal;
     VecXz move;

@@ -5,5 +5,5 @@
 struct Billboard;
 
 extern "C" {
-void func_01ff838c(Billboard *billboard);
+void DrawBillboard(Billboard *billboard);
 }

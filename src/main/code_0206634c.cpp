@@ -110,7 +110,7 @@ void func_0206634c(s32 a, s32 b) {
     }
     s32 m = MUL_FIXED12_ROUNDED(v, s);
     if (func_020666fc(b) == 0) {
-        func_01ffece4(b, m >> 12, 0);
+        WriteShiftedBgOffset(b, m >> 12, 0);
     } else {
         func_02066480(b, m >> 12);
     }

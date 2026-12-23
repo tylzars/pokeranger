@@ -25,7 +25,7 @@ extern "C" void ApplySplitLineScroll(s32 line, s32 layer) {
         shift = 4 - offset[0];
     }
     if (gLineScrollLayers[layer].mAffine == 0) {
-        func_01ffece4(layer, 0, shift);
+        WriteShiftedBgOffset(layer, 0, shift);
     }
 }
 
@@ -71,7 +71,7 @@ extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionS
     return TRUE;
 }
 
-extern "C" s32 func_01ffea60(void *firstArg, void *secondArg) {
+extern "C" s32 DoShapesOverlap(void *firstArg, void *secondArg) {
     CollisionShape *shape = (CollisionShape *) firstArg;
     CollisionShape *other = (CollisionShape *) secondArg;
     Vec3 offset;

@@ -62,7 +62,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
                     yakumono) {
                     CollCommon &coll = *yakumono;
                     RefreshCollisionShape(&coll);
-                    if (func_01ffea60(area, &yakumono->CollCommon::mShape) != 0) {
+                    if (DoShapesOverlap(area, &yakumono->CollCommon::mShape) != 0) {
                         CallOwnerOnHit(area, (UnkStruct_02007bc4 *) yakumono);
                         yakumono->func_020024ac(area);
                     }
@@ -82,7 +82,7 @@ void Yakumono::func_020045d4() {
     }
     Character::func_020045d4();
     if (mUnk_5c0 != NULL && (mUnk_418 & 0x400) != 0) {
-        func_01ff8b04(mUnk_5c0);
+        AdvanceBillboardAnim(mUnk_5c0);
     }
     if (mUnk_4f8 != NULL) {
         AnimateSegmentChain((SegmentChainView *) mUnk_4f8, 0);
@@ -281,25 +281,25 @@ void DrawBillboardOutline(Billboard *billboard, s32 outlinePalette, s32 offset) 
     SetBillboardColor(billboard, 0x7fff);
     shifted.x += offset;
     SetBillboardPosition(billboard, &shifted);
-    func_01ff838c(billboard);
+    DrawBillboard(billboard);
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y += offset;
     SetBillboardPosition(billboard, &shifted);
-    func_01ff838c(billboard);
+    DrawBillboard(billboard);
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.x -= offset;
     SetBillboardPosition(billboard, &shifted);
-    func_01ff838c(billboard);
+    DrawBillboard(billboard);
     shifted.x = center.x;
     shifted.y = center.y;
     shifted.z = center.z;
     shifted.y -= offset;
     SetBillboardPosition(billboard, &shifted);
-    func_01ff838c(billboard);
+    DrawBillboard(billboard);
     SetBillboardColor(billboard, oldColor);
     billboard->mUnk_48 = 0;
     SetBillboardPosition(billboard, &center);
@@ -357,7 +357,7 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
                 shadowAlpha = 1;
             }
             yakumono->mUnk_49c.mAlpha = shadowAlpha;
-            func_01ffef2c(&yakumono->mUnk_49c);
+            DrawShadowQuad(&yakumono->mUnk_49c);
             func_020951d8(&yakumono->mUnk_520, 0);
         } else {
             func_020951d8(&yakumono->mUnk_520, 1);

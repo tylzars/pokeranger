@@ -268,7 +268,7 @@ void func_02028710(Unk02028004 *a, Unk02027124C *b, s32 c, s32 d) {
     for (i = 0; i <= c; i++) {
         Billboard *e = &b->mUnk_01c[i];
         if (func_020020d4(&e->mUnk_2a0, b->mUnk_01c[i].mUnk_30) == 0) {
-            func_01ff8b04(e);
+            AdvanceBillboardAnim(e);
         }
         b->mUnk_01c[i].mUnk_80 = -0x8000;
         b->mUnk_01c[i].mUnk_70 = -d;
@@ -326,7 +326,7 @@ void func_020284d4(Unk02028004 *a, Unk02027124C *b) {
     e = b->mUnk_01c[0].mUnk_4c.z;
     Vec3 v;
     if (func_020020d4(&b->mUnk_adc.mUnk_2a0, b->mUnk_adc.mUnk_30) == 0) {
-        func_01ff8b04(&b->mUnk_adc);
+        AdvanceBillboardAnim(&b->mUnk_adc);
     }
     v.x = d;
     v.y = c - func_020281c4(a, b);

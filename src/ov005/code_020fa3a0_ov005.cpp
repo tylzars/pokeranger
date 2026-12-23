@@ -145,7 +145,7 @@ NameselectPlayer::~NameselectPlayer() {
 }
 
 void func_ov005_020fd4a0(NameselectPlayer *a) {
-    func_01ff8b04(a);
+    AdvanceBillboardAnim(a);
 }
 
 void func_ov005_020fd468(NameselectPlayer *a) {
@@ -190,7 +190,7 @@ NameselectPlayerS::~NameselectPlayerS() {
 }
 
 void func_ov005_020fd190(NameselectPlayerS *a) {
-    func_01ff8b04(a);
+    AdvanceBillboardAnim(a);
     if (a->mUnk_2cd != 0) {
         a->mUnk_2cd--;
         if (a->mUnk_2cd == 0) {
@@ -198,7 +198,7 @@ void func_ov005_020fd190(NameselectPlayerS *a) {
         }
     }
     if (a->mUnk_2b4 != 0) {
-        func_01ff8b04(a->mUnk_2b4);
+        AdvanceBillboardAnim(a->mUnk_2b4);
         if (func_020020d4(&a->mUnk_2b4->mUnk_2a0, a->mUnk_2b4->mUnk_30) != 0) {
             delete a->mUnk_2b4;
             a->mUnk_2b4 = 0;

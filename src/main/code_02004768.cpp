@@ -106,7 +106,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
             } else if (p == 60) {
                 StartColorFade(&a->mUnk_420, 0x5014, 0, 60);
             }
-            func_01ff90a0(&a->mUnk_420);
+            AdvanceColorFade(&a->mUnk_420);
             a->mUnk_448++;
             a->mUnk_410 = a->mUnk_420.mEndColor;
             a->mUnk_412 = a->mUnk_420.mAlpha;
@@ -154,7 +154,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
             } else if (p == 8) {
                 StartColorFade(&a->mUnk_434, 31, 0, 8);
             }
-            func_01ff90a0(&a->mUnk_434);
+            AdvanceColorFade(&a->mUnk_434);
             a->mUnk_44a++;
             a->mUnk_410 = a->mUnk_434.mEndColor;
             a->mUnk_412 = a->mUnk_434.mAlpha;

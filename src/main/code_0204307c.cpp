@@ -536,7 +536,6 @@ void UnkStruct_020346f0::func_02043e5c() {
             return;
         }
     }
-// The stored direction if one is set, else the unit vector toward the player.
     mUnk_640 = 1;
 }
 
@@ -550,6 +549,7 @@ int UnkStruct_020346f0::func_02043e38() {
     return FALSE;
 }
 
+// The stored direction if one is set, else the unit vector toward the player.
 void UnkStruct_020346f0::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {
     Vec3 toPlayer;
     s32 offsetX;
