@@ -19,6 +19,13 @@ struct ScreenPoint {
     /* 04 */ s32 mY;
 };
 
+// One beam: its frame count, texture shift and current alpha (12 fraction bits).
+struct KomorebiBeamState {
+    /* 00 */ s32 mJitterFrames;
+    /* 04 */ s32 mTexOffsetX;
+    /* 08 */ s32 mAlpha;
+};
+
 struct MapWeatherKomorebi {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKomorebiDat;
@@ -27,7 +34,7 @@ struct MapWeatherKomorebi {
     /* 14 */ s32 mLevel;
     /* 18 */ s32 mOffsetX;
     /* 1c */ s32 mOffsetY;
-    /* 20 */ Unk0200298c *mBeamStates;
+    /* 20 */ KomorebiBeamState *mBeamStates;
     /* 24 */ RandomState mRandom;
 };
 
@@ -35,8 +42,7 @@ struct MapWeatherKiri3 {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
     /* 10 */ u8 mLoaded;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 pad_12[0x2];
+    /* 11 */ u8 pad_11[0x3];
     /* 14 */ s32 mFadeLevel;
     /* 18 */ u16 mFadeFrames;
     /* 1a */ u16 mFadeFrameCount;
@@ -71,6 +77,7 @@ struct WindStreak {
     /* 08 */ s32 mTravelPerFrame;
 };
 
+#define KAZE_STREAK_COUNT 10
 struct MapWeatherKaze {
     /* 00 */ Map *mMap;
     /* 04 */ u8 mLoaded;
@@ -85,7 +92,7 @@ struct MapWeatherKaze {
     /* 20 */ u16 mStrength;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ RandomState mRandom;
-    /* 2c */ WindStreak mStreaks[10];
+    /* 2c */ WindStreak mStreaks[KAZE_STREAK_COUNT];
     /* a4 */ Unk020b63a0 mKaze4Dat;
     /* b0 */ Unk020b63a0 mKazeBgDat;
 };

@@ -15,15 +15,19 @@ struct MapWeatherWCircle;
 struct MapWeatherPulseKiri;
 class Map;
 
+// Distances from the view point between which a placed smoke fades, and its largest change per call.
+#define SMOKE_NEAR_DISTANCE 0x10000
+#define SMOKE_FAR_DISTANCE 0x20000
+#define SMOKE_PROXIMITY_CHANGE_MAX 68
 class MapWeatherSmoke {
 public:
-    MapWeatherSmoke(Map *a);
+    MapWeatherSmoke(Map *map);
     virtual ~MapWeatherSmoke();
     virtual void Update();
     virtual void Animate();
     virtual void Draw();
-    virtual void StartFadeIn(s32 a);
-    virtual void StartFadeOut(s32 a);
+    virtual void StartFadeIn(s32 frames);
+    virtual void StartFadeOut(s32 frames);
 
     /* 04 */ Unk020b63a0 mKiri3Dat;
     /* 10 */ u8 mLoaded;
@@ -57,7 +61,7 @@ public:
 
 class MapWeatherSmokeWhite : public MapWeatherSmoke {
 public:
-    MapWeatherSmokeWhite(Map *a, s32 b);
+    MapWeatherSmokeWhite(Map *map, s32 color);
     virtual ~MapWeatherSmokeWhite();
     virtual void Update();
 
@@ -88,6 +92,7 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 
+#define KIRI_FAST_SCROLL_MAX 0x4000
 struct MapWeatherPulseKiri {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
@@ -115,6 +120,10 @@ void DrawMapWeatherKiri3(MapWeatherKiri3 *kiri);
 
 class MapWeatherSet;
 
+#define WIPE_FILE_TIMER_MAX 20
+// Texture scroll per frame and the offset at which it wraps.
+#define WIPE_SCROLL_PER_FRAME 0x13b
+#define WIPE_SCROLL_WRAP 0x80000
 struct HeapByteSwap {
     /* 00 */ u8 mSecondByte;
     /* 01 */ u8 mFirstByte;
@@ -124,6 +133,7 @@ struct HeapByteSwap {
     /* 09 */ u8 mOldSecondByte;
 };
 
+#define KOMOREBI_BEAM_COUNT 6
 struct KomorebiBeam {
     /* 00 */ s16 mX;
     /* 02 */ s16 mY;
@@ -163,6 +173,12 @@ struct CircleCenter {
     s32 y;
 };
 
+// Frames of the circle wipe at which its phases change.
+#define WCIRCLE_WHITE_FRAME 30
+#define WCIRCLE_WHITE_FADE_FRAME 50
+#define WCIRCLE_WHITE_END_FRAME 80
+#define WCIRCLE_BLACK_PEAK_FRAME 90
+#define WCIRCLE_BLACK_END_FRAME 700
 struct MapWeatherWCircle {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mWCircleDat;
@@ -170,7 +186,7 @@ struct MapWeatherWCircle {
     /* 11 */ u8 mFadeToBlack;
     /* 12 */ u16 mFrames;
     /* 14 */ CircleCenter mCenter;
-    /* 1c */ s32 mRunning;
+    /* 1c */ BOOL mRunning;
 };
 
 struct MapWeatherNoise {
@@ -186,6 +202,10 @@ struct MapWeatherNoise {
     /* 22 */ u8 pad_22[0x2];
 };
 
+#define KIRI_ZENTAI_ZOOM_FRAME_COUNT 0x708
+#define KIRI_ZENTAI_REST_CORNER 0x40000
+#define KIRI_ZENTAI_ZOOM_CORNER 0x100000
+#define KIRI_ZENTAI_CORNER_PER_FRAME 0x4000
 struct MapWeatherKiriZentai {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiriZentaiDat;
@@ -196,7 +216,7 @@ struct MapWeatherKiriZentai {
     /* 18 */ s32 mZoomTimer;
 };
 
-void SetMapWeatherKiri3(MapWeatherLayers *view, s32 shown, s32 frames);
+void SetMapWeatherKiri3(MapWeatherLayers *view, BOOL shown, s32 frames);
 void StopMapWeatherNoise(MapWeatherNoise *noise);
 void DrawMapWeatherNoise(MapWeatherNoise *layer);
 void AnimateMapWeatherNoise(MapWeatherNoise *noise);

@@ -30,7 +30,7 @@
 #include "main/code_02048acc.h"
 #include "main/code_0205f738.h"
 
-static KomorebiBeam gKomorebiBeams[6] = {
+static KomorebiBeam gKomorebiBeams[KOMOREBI_BEAM_COUNT] = {
     {-112, 8, 10, 8, 3276, 4096}, {-96, -20, 12, 6, 1638, 4096}, {-48, -2, 16, 10, 2457, 4096},
     {16, 2, 10, 8, 3276, 4096},   {8, -64, 28, 10, 0, 4096},     {56, -48, 24, 8, 819, 4096},
 };
@@ -56,7 +56,7 @@ static inline void WriteZentaiVtx(s16 x, s16 y, s16 z);
 static inline void WriteZentaiVtxXY(s16 x, s16 y);
 
 static inline BOOL IsWipeFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 // Returns the buffer for a wipe file name, evicting the least recently used of five when full.
@@ -76,7 +76,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     count = set->mFileCount;
     for (; i < count; i++) {
         if (func_020d580c(set->mFiles[i].mName, name) == 0) {
-            set->mFiles[i].mTimer = 20;
+            set->mFiles[i].mTimer = WIPE_FILE_TIMER_MAX;
             return set->mFiles[i].mData;
         }
     }
@@ -90,7 +90,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
             }
         }
         if (slot == -1) {
-            return 0;
+            return NULL;
         }
         FreeBlock(set->mFiles[slot].mData);
     } else {
@@ -104,7 +104,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     swap.mOldFirstByte = ExchangeFirstByte(&heap->mAlignment, &swap.mFirstByte);
     swap.mOldSecondByte = ExchangeSecondByte(&heap->mAllocFromLow, &swap.mSecondByte);
     set->mFiles[slot].mName = name;
-    set->mFiles[slot].mTimer = 20;
+    set->mFiles[slot].mTimer = WIPE_FILE_TIMER_MAX;
     set->mFiles[slot].mData = AllocBlock(size);
     swap.mHeap->mAllocFromLow = swap.mOldSecondByte;
     swap.mHeap->mAlignment = swap.mOldFirstByte;
@@ -144,7 +144,6 @@ void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path,
     u32 paletteSize;
     u32 fileSize;
     u8 *paletteData;
-    u8 *w;
 
     InitFile(&file);
     OpenCompressibleFile(&file, path);
@@ -180,21 +179,21 @@ MapWeatherKomorebi *InitMapWeatherKomorebi(MapWeatherKomorebi *komorebi, Map *ma
     ConstructTextureVram(&komorebi->mKomorebiDat);
     komorebi->mRandom.mSeed = 7;
     komorebi->mRandom.mValue = 7;
-    komorebi->mLoaded = 0;
+    komorebi->mLoaded = FALSE;
     komorebi->mLevel = 0;
     komorebi->mOffsetX = 0;
     komorebi->mOffsetY = 0;
-    komorebi->mBeamStates = (Unk0200298c *) AllocBlock(0x48);
-    for (i = 0; (u32) i < 6; i++) {
-        komorebi->mBeamStates[i].mUnk_00 = RandomBelow(&komorebi->mRandom, 100);
-        komorebi->mBeamStates[i].mUnk_04 = RandomBelow(&komorebi->mRandom, 8);
-        komorebi->mBeamStates[i].mUnk_08 = 0;
+    komorebi->mBeamStates = (KomorebiBeamState *) AllocBlock(KOMOREBI_BEAM_COUNT * sizeof(KomorebiBeamState));
+    for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
+        komorebi->mBeamStates[i].mJitterFrames = RandomBelow(&komorebi->mRandom, 100);
+        komorebi->mBeamStates[i].mTexOffsetX = RandomBelow(&komorebi->mRandom, 8);
+        komorebi->mBeamStates[i].mAlpha = 0;
     }
     return komorebi;
 }
 
 MapWeatherKomorebi *ReleaseMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {
-    if (komorebi->mBeamStates != 0) {
+    if (komorebi->mBeamStates != NULL) {
         FreeBlock(komorebi->mBeamStates);
     }
     DestructTextureVram(&komorebi->mKomorebiDat);
@@ -206,11 +205,11 @@ void NopMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {}
 void AnimateMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {
     s32 i;
 
-    if (komorebi->mLevel != 0 && komorebi->mLoaded != 0 && komorebi->mBeamStates != 0) {
-        for (i = 0; (u32) i < 6; i++) {
-            komorebi->mBeamStates[i].mUnk_00++;
-            if ((komorebi->mBeamStates[i].mUnk_00 & 15) == 0) {
-                komorebi->mBeamStates[i].mUnk_04 = RandomBelow(&komorebi->mRandom, 8);
+    if (komorebi->mLevel != 0 && komorebi->mLoaded != 0 && komorebi->mBeamStates != NULL) {
+        for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
+            komorebi->mBeamStates[i].mJitterFrames++;
+            if ((komorebi->mBeamStates[i].mJitterFrames & 15) == 0) {
+                komorebi->mBeamStates[i].mTexOffsetX = RandomBelow(&komorebi->mRandom, 8);
             }
         }
     }
@@ -219,7 +218,7 @@ void AnimateMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {
 // Komorebi (sunlight through leaves): six slanted beams, each fading in over its own range of the level.
 void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     s32 i;
-    s32 k;
+    s32 level;
     s32 offsetX;
     s32 offsetY;
     s32 x;
@@ -241,18 +240,18 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     }
     if (layer->mLoaded == 0) {
         LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mKomorebiDat, "wipe/komorebi.dat", 1);
-        layer->mLoaded = 1;
+        layer->mLoaded = TRUE;
     }
-    k = layer->mLevel;
-    for (i = 0; (u32) i < 6; i++) {
+    level = layer->mLevel;
+    for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
         beam = &gKomorebiBeams[i];
-        if (k > beam->mFullLevel) {
-            layer->mBeamStates[i].mUnk_08 = beam->mAlpha << 12;
-        } else if (k < beam->mStartLevel) {
-            layer->mBeamStates[i].mUnk_08 = 0;
+        if (level > beam->mFullLevel) {
+            layer->mBeamStates[i].mAlpha = beam->mAlpha << 12;
+        } else if (level < beam->mStartLevel) {
+            layer->mBeamStates[i].mAlpha = 0;
         } else {
-            alpha = DivideFixed(k - beam->mStartLevel, beam->mFullLevel - beam->mStartLevel);
-            layer->mBeamStates[i].mUnk_08 = alpha * beam->mAlpha;
+            alpha = DivideFixed(level - beam->mStartLevel, beam->mFullLevel - beam->mStartLevel);
+            layer->mBeamStates[i].mAlpha = alpha * beam->mAlpha;
         }
     }
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -269,8 +268,8 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     reg_G3_MTX_IDENTITY = 0;
     offsetX = layer->mOffsetX;
     offsetY = layer->mOffsetY;
-    for (i = 0; (u32) i < 6; i++) {
-        alpha = layer->mBeamStates[i].mUnk_08 >> 12;
+    for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
+        alpha = layer->mBeamStates[i].mAlpha >> 12;
         if (alpha > 0) {
             reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
             reg_G3_BEGIN_VTXS = 1;
@@ -279,7 +278,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
             y = (offsetY + beam->mY) << 21 >> 16;
             width = beam->mWidth;
             z = (s16) (x + (width << 5));
-            jitter = layer->mBeamStates[i].mUnk_04 << 12;
+            jitter = layer->mBeamStates[i].mTexOffsetX << 12;
             texLeft = (u16) (jitter << 8 >> 16);
             reg_G3_TEXCOORD = texLeft | 0x02000000;
             topBits = (u16) y << 16;
@@ -304,11 +303,11 @@ MapWeatherKiri *InitMapWeatherKiri(MapWeatherKiri *kiri, Map *map, s32 color, s3
     kiri->mMap = map;
     ConstructTextureVram(&kiri->mKiri3Dat);
     ConstructTextureVram(&kiri->mKiriZentaiDat);
-    kiri->mVisible = 0;
+    kiri->mVisible = FALSE;
     kiri->mLevel = 0;
     kiri->mTexOffsetX = 0;
     kiri->mTexOffsetY = 0;
-    kiri->mLoaded = 0;
+    kiri->mLoaded = FALSE;
     kiri->mColor = color;
     if (kiriAlpha == -1) {
         kiri->mKiri3Alpha = 25;
@@ -328,11 +327,11 @@ MapWeatherKiriWhite *InitMapWeatherKiriWhite(MapWeatherKiriWhite *kiri, Map *map
     kiri->mMap = map;
     ConstructTextureVram(&kiri->mKiri3Dat);
     ConstructTextureVram(&kiri->mKiriZentaiDat);
-    kiri->mVisible = 0;
+    kiri->mVisible = FALSE;
     kiri->mLevel = 0;
     kiri->mTexOffsetX = 0;
     kiri->mTexOffsetY = 0;
-    kiri->mLoaded = 0;
+    kiri->mLoaded = FALSE;
     kiri->mColor = color;
     if (kiriAlpha == -1) {
         kiri->mKiri3Alpha = 25;
@@ -361,17 +360,17 @@ MapWeatherKiri *ReleaseMapWeatherKiri(MapWeatherKiri *kiri) {
 
 void ScrollMapWeatherKiri(MapWeatherKiri *kiri) {
     if (kiri->mVisible != 0) {
-        kiri->mTexOffsetX += 0x13b;
-        if (kiri->mTexOffsetX > 0x80000) {
-            kiri->mTexOffsetX -= 0x80000;
-        } else if (kiri->mTexOffsetX < -0x80000) {
-            kiri->mTexOffsetX += 0x80000;
+        kiri->mTexOffsetX += WIPE_SCROLL_PER_FRAME;
+        if (kiri->mTexOffsetX > WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetX -= WIPE_SCROLL_WRAP;
+        } else if (kiri->mTexOffsetX < -WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetX += WIPE_SCROLL_WRAP;
         }
-        kiri->mTexOffsetY += 0x13b;
-        if (kiri->mTexOffsetY > 0x80000) {
-            kiri->mTexOffsetY -= 0x80000;
-        } else if (kiri->mTexOffsetY < -0x80000) {
-            kiri->mTexOffsetY += 0x80000;
+        kiri->mTexOffsetY += WIPE_SCROLL_PER_FRAME;
+        if (kiri->mTexOffsetY > WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetY -= WIPE_SCROLL_WRAP;
+        } else if (kiri->mTexOffsetY < -WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetY += WIPE_SCROLL_WRAP;
         }
     }
 }
@@ -409,10 +408,10 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
     if (kiri->mLoaded == 0) {
         LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
         LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
-        kiri->mLoaded = 1;
+        kiri->mLoaded = TRUE;
     }
     camera = data_020f44bc->mUnk_6f18;
-    if (camera == 0) {
+    if (camera == NULL) {
         return;
     }
     Vec3 focus = func_02053e88(camera);
@@ -549,7 +548,7 @@ MapWeatherKiri3 *InitMapWeatherKiri3(MapWeatherKiri3 *kiri, Map *map) {
     kiri->mFadeTargetLevel = 0;
     kiri->mTexOffsetX = 0;
     kiri->mTexOffsetY = 0;
-    kiri->mLoaded = 0;
+    kiri->mLoaded = FALSE;
     return kiri;
 }
 
@@ -605,23 +604,23 @@ void UpdateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
     }
     if (kiri->mFadeLevel > 0 && kiri->mLoaded == 0) {
         LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
-        kiri->mLoaded = 1;
+        kiri->mLoaded = TRUE;
     }
 }
 
 void AnimateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
     if (kiri->mFadeLevel > 0) {
-        kiri->mTexOffsetX += 0x13b;
-        if (kiri->mTexOffsetX > 0x80000) {
-            kiri->mTexOffsetX -= 0x80000;
-        } else if (kiri->mTexOffsetX < -0x80000) {
-            kiri->mTexOffsetX += 0x80000;
+        kiri->mTexOffsetX += WIPE_SCROLL_PER_FRAME;
+        if (kiri->mTexOffsetX > WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetX -= WIPE_SCROLL_WRAP;
+        } else if (kiri->mTexOffsetX < -WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetX += WIPE_SCROLL_WRAP;
         }
-        kiri->mTexOffsetY += 0x13b;
-        if (kiri->mTexOffsetY > 0x80000) {
-            kiri->mTexOffsetY -= 0x80000;
-        } else if (kiri->mTexOffsetY < -0x80000) {
-            kiri->mTexOffsetY += 0x80000;
+        kiri->mTexOffsetY += WIPE_SCROLL_PER_FRAME;
+        if (kiri->mTexOffsetY > WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetY -= WIPE_SCROLL_WRAP;
+        } else if (kiri->mTexOffsetY < -WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetY += WIPE_SCROLL_WRAP;
         }
     }
 }
@@ -629,7 +628,7 @@ void AnimateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
 void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY) {
     u32 texels;
     u32 palette;
-    s32 k;
+    s32 alpha;
     s32 x;
     s32 y;
     u32 texLeft;
@@ -640,7 +639,7 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
 
     if (level > 0) {
         camera = data_020f44bc->mUnk_6f18;
-        if (camera != 0) {
+        if (camera != NULL) {
             Vec3 view = func_02053dd0(camera, map);
             reg_G3_VIEWPORT = 0xbfff0000;
             reg_G3_COLOR = color;
@@ -650,21 +649,21 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
             reg_G3_MTX_PUSH = 0;
             reg_G3_MTX_MODE = 2;
             reg_G3_MTX_IDENTITY = 0;
-            k = 0;
+            alpha = 0;
             if (level > 0x1000) {
-                k = maxAlpha;
+                alpha = maxAlpha;
             } else if (level >= 0) {
-                k = (s32) (((s64) maxAlpha * level + 0x800) >> 12);
-                if (k > maxAlpha) {
-                    k = maxAlpha;
-                } else if (k < 0) {
-                    k = 0;
+                alpha = (s32) (((s64) maxAlpha * level + 0x800) >> 12);
+                if (alpha > maxAlpha) {
+                    alpha = maxAlpha;
+                } else if (alpha < 0) {
+                    alpha = 0;
                 }
             }
-            if (k > 0) {
+            if (alpha > 0) {
                 texels = GetVramTextureOffset(texture);
                 palette = GetVramPaletteOffset(texture);
-                reg_G3_POLYGON_ATTR = (k << 16) | 0x010000c0;
+                reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
                 reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
                 reg_G3_TEXPLTT_BASE = palette >> 4;
                 x = ((view.x >> 9) % 128 << 12) + offsetX;
@@ -704,8 +703,8 @@ MapWeatherPulseKiri *InitMapWeatherPulseKiri(MapWeatherPulseKiri *kiri, Map *map
     kiri->mTexOffsetY = 0;
     kiri->mPulseAngle = 0;
     kiri->mPulsePauseTimer = 0;
-    kiri->mLoaded = 0;
-    kiri->mFastScroll = 0;
+    kiri->mLoaded = FALSE;
+    kiri->mFastScroll = FALSE;
     return kiri;
 }
 
@@ -724,7 +723,7 @@ void FadeInMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
         view->mFadeFrames = 0;
         view->mFadeFrameCount = frames;
     }
-    view->mFastScroll = 0;
+    view->mFastScroll = FALSE;
 }
 
 void FadeOutMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
@@ -737,7 +736,7 @@ void FadeOutMapWeatherPulseKiri(MapWeatherPulseKiri *view, s32 frames) {
         view->mFadeFrames = 0;
         view->mFadeFrameCount = frames;
     }
-    view->mFastScroll = 0;
+    view->mFastScroll = FALSE;
 }
 
 static inline void WriteCircleTexCoord(s16 texS, s16 texT) {
@@ -750,6 +749,7 @@ static inline void WriteCircleVtx(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | (u16) y << 16;
     reg_G3_VTX_16 = z;
 }
+// The fast scroll does not run: mFastScroll is only ever set to FALSE.
 void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     s32 start;
 
@@ -774,12 +774,12 @@ void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     if (kiri->mFadeLevel > 0) {
         if (kiri->mLoaded == 0) {
             LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
-            kiri->mLoaded = 1;
+            kiri->mLoaded = TRUE;
         }
         if (kiri->mFastScroll != 0) {
             kiri->mExtraScrollPerFrame = kiri->mExtraScrollPerFrame + 150;
-            if (kiri->mExtraScrollPerFrame > 0x4000) {
-                kiri->mExtraScrollPerFrame = 0x4000;
+            if (kiri->mExtraScrollPerFrame > KIRI_FAST_SCROLL_MAX) {
+                kiri->mExtraScrollPerFrame = KIRI_FAST_SCROLL_MAX;
             }
         }
     }
@@ -816,30 +816,30 @@ void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
         }
     }
     if (kiri->mFadeLevel > 0) {
-        speedX = 0x13b;
+        speedX = WIPE_SCROLL_PER_FRAME;
         speedY = speedX;
         if (kiri->mFastScroll != 0) {
             extra = kiri->mExtraScrollPerFrame;
             speedX = speedX + extra;
-            if (speedX > 0x4000) {
-                speedX = 0x4000;
+            if (speedX > KIRI_FAST_SCROLL_MAX) {
+                speedX = KIRI_FAST_SCROLL_MAX;
             }
             speedY = speedY + extra;
-            if (speedY > 0x4000) {
-                speedY = 0x4000;
+            if (speedY > KIRI_FAST_SCROLL_MAX) {
+                speedY = KIRI_FAST_SCROLL_MAX;
             }
         }
         kiri->mTexOffsetX = kiri->mTexOffsetX + speedX;
-        if (kiri->mTexOffsetX > 0x80000) {
-            kiri->mTexOffsetX = kiri->mTexOffsetX - 0x80000;
-        } else if (kiri->mTexOffsetX < -0x80000) {
-            kiri->mTexOffsetX = kiri->mTexOffsetX + 0x80000;
+        if (kiri->mTexOffsetX > WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetX = kiri->mTexOffsetX - WIPE_SCROLL_WRAP;
+        } else if (kiri->mTexOffsetX < -WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetX = kiri->mTexOffsetX + WIPE_SCROLL_WRAP;
         }
         kiri->mTexOffsetY = kiri->mTexOffsetY + speedY;
-        if (kiri->mTexOffsetY > 0x80000) {
-            kiri->mTexOffsetY = kiri->mTexOffsetY - 0x80000;
-        } else if (kiri->mTexOffsetY < -0x80000) {
-            kiri->mTexOffsetY = kiri->mTexOffsetY + 0x80000;
+        if (kiri->mTexOffsetY > WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetY = kiri->mTexOffsetY - WIPE_SCROLL_WRAP;
+        } else if (kiri->mTexOffsetY < -WIPE_SCROLL_WRAP) {
+            kiri->mTexOffsetY = kiri->mTexOffsetY + WIPE_SCROLL_WRAP;
         }
     }
 }
@@ -889,9 +889,9 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     }
 }
 
-MapWeatherSmoke::MapWeatherSmoke(Map *a) {
+MapWeatherSmoke::MapWeatherSmoke(Map *map) {
     ConstructTextureVram(&mKiri3Dat);
-    mMap = a;
+    mMap = map;
     mFadeLevel = 0;
     mFadeTargetLevel = 0;
     mProximityLevel = 0x1000;
@@ -899,18 +899,18 @@ MapWeatherSmoke::MapWeatherSmoke(Map *a) {
     mTexOffsetY = 0;
     mPulseAngle = 0;
     mPulsePauseTimer = 0;
-    mLoaded = 0;
+    mLoaded = FALSE;
     mColor = 0x7fff;
-    mScrollXPerFrame = 0x13b;
-    mScrollYPerFrame = 0x13b;
+    mScrollXPerFrame = WIPE_SCROLL_PER_FRAME;
+    mScrollYPerFrame = WIPE_SCROLL_PER_FRAME;
     mPulseKiriAlphaMin = 30;
     mPulseKiriAlphaMax = 30;
     mKiriAlpha = 30;
     mPulseTintAlphaMin = 15;
     mPulseTintAlphaMax = 25;
     mTintAlpha = 20;
-    mPulses = 0;
-    mDrawsTint = 1;
+    mPulses = FALSE;
+    mDrawsTint = TRUE;
 }
 
 MapWeatherSmoke::~MapWeatherSmoke() {
@@ -962,7 +962,7 @@ void MapWeatherSmoke::Update() {
     }
     if (mFadeLevel > 0 && mLoaded == 0) {
         LoadWipeTexture(&mMap->mUnk_0374, &mKiri3Dat, "wipe/kiri3.dat", 6);
-        mLoaded = 1;
+        mLoaded = TRUE;
     }
 }
 
@@ -995,16 +995,16 @@ void MapWeatherSmoke::Animate() {
     }
     if (mFadeLevel > 0) {
         mTexOffsetX = mTexOffsetX + mScrollXPerFrame;
-        if (mTexOffsetX > 0x80000) {
-            mTexOffsetX = mTexOffsetX - 0x80000;
-        } else if (mTexOffsetX < -0x80000) {
-            mTexOffsetX = mTexOffsetX + 0x80000;
+        if (mTexOffsetX > WIPE_SCROLL_WRAP) {
+            mTexOffsetX = mTexOffsetX - WIPE_SCROLL_WRAP;
+        } else if (mTexOffsetX < -WIPE_SCROLL_WRAP) {
+            mTexOffsetX = mTexOffsetX + WIPE_SCROLL_WRAP;
         }
         mTexOffsetY = mTexOffsetY + mScrollYPerFrame;
-        if (mTexOffsetY > 0x80000) {
-            mTexOffsetY = mTexOffsetY - 0x80000;
-        } else if (mTexOffsetY < -0x80000) {
-            mTexOffsetY = mTexOffsetY + 0x80000;
+        if (mTexOffsetY > WIPE_SCROLL_WRAP) {
+            mTexOffsetY = mTexOffsetY - WIPE_SCROLL_WRAP;
+        } else if (mTexOffsetY < -WIPE_SCROLL_WRAP) {
+            mTexOffsetY = mTexOffsetY + WIPE_SCROLL_WRAP;
         }
     }
 }
@@ -1077,15 +1077,16 @@ void MapWeatherSmoke::Draw() {
     }
 }
 
-MapWeatherSmokeWhite::MapWeatherSmokeWhite(Map *a, s32 b) : MapWeatherSmoke(a) {
-    mColor = b;
-    mAutoFadeOut = 0;
-    mHasPosition = 0;
+MapWeatherSmokeWhite::MapWeatherSmokeWhite(Map *map, s32 color) : MapWeatherSmoke(map) {
+    mColor = color;
+    mAutoFadeOut = FALSE;
+    mHasPosition = FALSE;
     mHoldTimer = 0;
 }
 
 MapWeatherSmokeWhite::~MapWeatherSmokeWhite() {}
 
+// A smoke with a position thins out as the view point moves away from it.
 void MapWeatherSmokeWhite::Update() {
     Vec3 fromSmoke;
     UnkStruct_02053f40 *camera;
@@ -1095,26 +1096,26 @@ void MapWeatherSmokeWhite::Update() {
 
     if (mHasPosition != 0) {
         camera = data_020f44bc->mUnk_6f18;
-        if (camera != 0) {
+        if (camera != NULL) {
             const Vec3 &view = func_02053dd0(camera, mMap);
             fromSmoke = view;
             SubtractSmokePosition(this, &fromSmoke);
             distance = VEC_Mag(&fromSmoke);
-            if (distance < 0x10000) {
+            if (distance < SMOKE_NEAR_DISTANCE) {
                 level = 0x1000;
-            } else if (distance > 0x20000) {
+            } else if (distance > SMOKE_FAR_DISTANCE) {
                 level = 0;
             } else {
-                level = 0x1000 - DivideFixed(distance - 0x10000, 0x10000);
+                level = 0x1000 - DivideFixed(distance - SMOKE_NEAR_DISTANCE, 0x10000);
             }
         } else {
             level = 0x1000;
         }
         delta = level - mProximityLevel;
-        if (delta > 68) {
-            level = mProximityLevel + 68;
-        } else if (delta < -68) {
-            level = mProximityLevel - 68;
+        if (delta > SMOKE_PROXIMITY_CHANGE_MAX) {
+            level = mProximityLevel + SMOKE_PROXIMITY_CHANGE_MAX;
+        } else if (delta < -SMOKE_PROXIMITY_CHANGE_MAX) {
+            level = mProximityLevel - SMOKE_PROXIMITY_CHANGE_MAX;
         }
         mProximityLevel = level;
     } else {
@@ -1147,11 +1148,11 @@ MapWeatherKaze *InitMapWeatherKaze(MapWeatherKaze *kaze, Map *map) {
     kaze->mFadeFrames = 0;
     kaze->mFadeFrameCount = 0;
     kaze->mStrength = 30;
-    kaze->mLoaded = 0;
+    kaze->mLoaded = FALSE;
     kaze->mAngle = 0;
     kaze->mSin = gSinCosTable[0];
     kaze->mCos = gSinCosTable[1];
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < KAZE_STREAK_COUNT; i++) {
         Unk02060a94A offset = (Unk02060a94A) (i * 12);
         s16 startX = RandomSigned(&kaze->mRandom, 0x1680);
         slot = (MapWeatherKaze *) ((u8 *) kaze + (s32) offset);
@@ -1207,7 +1208,7 @@ void UpdateMapWeatherKaze(MapWeatherKaze *kaze) {
     if (kaze->mState != MAP_WEATHER_FADE_OFF && kaze->mLoaded == 0) {
         LoadWipeTexture(&kaze->mMap->mUnk_0374, &kaze->mKaze4Dat, "wipe/kaze4.dat", 6);
         LoadWipeTexture(&kaze->mMap->mUnk_0374, &kaze->mKazeBgDat, "wipe/kaze_bg.dat", 6);
-        kaze->mLoaded = 1;
+        kaze->mLoaded = TRUE;
     }
 }
 
@@ -1221,7 +1222,7 @@ void AnimateMapWeatherKaze(MapWeatherKaze *kaze) {
     s32 i;
 
     if (kaze->mState != MAP_WEATHER_FADE_OFF) {
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < KAZE_STREAK_COUNT; i++) {
             kaze->mStreaks[i].mTravel = kaze->mStreaks[i].mTravel + kaze->mStreaks[i].mTravelPerFrame;
             if (kaze->mStreaks[i].mTravel >> 12 > 120) {
                 kaze->mStreaks[i].mX = -0xe80;
@@ -1230,8 +1231,8 @@ void AnimateMapWeatherKaze(MapWeatherKaze *kaze) {
             }
         }
         kaze->mBackScroll = kaze->mBackScroll + 0x3000;
-        if (kaze->mBackScroll > 0x80000) {
-            kaze->mBackScroll = kaze->mBackScroll - 0x80000;
+        if (kaze->mBackScroll > WIPE_SCROLL_WRAP) {
+            kaze->mBackScroll = kaze->mBackScroll - WIPE_SCROLL_WRAP;
         }
     }
 }
@@ -1295,7 +1296,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
         return;
     }
     camera = data_020f44bc->mUnk_6f18;
-    if (camera == 0) {
+    if (camera == NULL) {
         return;
     }
     view = func_02053dd0(camera, kaze->mMap);
@@ -1327,7 +1328,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
         palette = GetVramPaletteOffset(&kaze->mKaze4Dat);
         reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < KAZE_STREAK_COUNT; i++) {
             left = (s16) (kaze->mStreaks[i].mX - 0x3c00 + ((kaze->mStreaks[i].mTravel >> 12) << 8));
             top = kaze->mStreaks[i].mY;
             reg_G3_TEXCOORD = 0x01000000;
@@ -1367,7 +1368,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
     palette = GetVramPaletteOffset(&kaze->mKazeBgDat);
     reg_G3_TEXPLTT_BASE = palette >> 4;
-    scroll = 0x80000 - kaze->mBackScroll;
+    scroll = WIPE_SCROLL_WRAP - kaze->mBackScroll;
     reg_G3_BEGIN_VTXS = 1;
     texLeft = (u16) (scroll << 8 >> 16);
     reg_G3_TEXCOORD = texLeft;
@@ -1393,7 +1394,7 @@ MapWeatherSandstorm *InitMapWeatherSandstorm(MapWeatherSandstorm *sandstorm, Map
     sandstorm->mFadeFrames = 0;
     sandstorm->mFadeFrameCount = 0;
     sandstorm->mStrength = 30;
-    sandstorm->mLoaded = 0;
+    sandstorm->mLoaded = FALSE;
     sandstorm->mAngle = 0;
     sandstorm->mSin = gSinCosTable[0];
     sandstorm->mCos = gSinCosTable[1];
@@ -1406,6 +1407,7 @@ MapWeatherSandstorm *ReleaseMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) 
     return sandstorm;
 }
 
+// Nothing here starts this layer: mState stays 0 after init.
 void UpdateMapWeatherSandstorm(MapWeatherSandstorm *layer) {
     if (layer->mFadeFrames < layer->mFadeFrameCount) {
         layer->mFadeFrames++;
@@ -1420,7 +1422,7 @@ void UpdateMapWeatherSandstorm(MapWeatherSandstorm *layer) {
         }
     }
     if (layer->mState != MAP_WEATHER_FADE_OFF && layer->mLoaded == 0) {
-        layer->mLoaded = 1;
+        layer->mLoaded = TRUE;
         LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mSandstormDat, "wipe/sandstorm.dat", 6);
     }
 }
@@ -1428,8 +1430,8 @@ void UpdateMapWeatherSandstorm(MapWeatherSandstorm *layer) {
 void AnimateMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (sandstorm->mState != MAP_WEATHER_FADE_OFF) {
         sandstorm->mScroll = sandstorm->mScroll + (s32) (((s64) sandstorm->mScrollScale * 0x3000 + 0x800) >> 12);
-        if (sandstorm->mScroll > 0x80000) {
-            sandstorm->mScroll = sandstorm->mScroll - 0x80000;
+        if (sandstorm->mScroll > WIPE_SCROLL_WRAP) {
+            sandstorm->mScroll = sandstorm->mScroll - WIPE_SCROLL_WRAP;
         }
     }
 }
@@ -1484,7 +1486,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
         return;
     }
     camera = data_020f44bc->mUnk_6f18;
-    if (camera == 0) {
+    if (camera == NULL) {
         return;
     }
     view = func_02053dd0(camera, sandstorm->mMap);
@@ -1518,7 +1520,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
     palette = GetVramPaletteOffset(&sandstorm->mSandstormDat);
     reg_G3_TEXPLTT_BASE = palette >> 4;
-    scroll = 0x80000 - sandstorm->mScroll;
+    scroll = WIPE_SCROLL_WRAP - sandstorm->mScroll;
     reg_G3_BEGIN_VTXS = 1;
     texLeft = (u16) (scroll << 8 >> 16);
     reg_G3_TEXCOORD = texLeft;
@@ -1537,9 +1539,9 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
 MapWeatherWCircle *InitMapWeatherWCircle(MapWeatherWCircle *circle, Map *map) {
     circle->mMap = map;
     ConstructTextureVram(&circle->mWCircleDat);
-    circle->mRunning = 0;
-    circle->mFadeToBlack = 0;
-    circle->mLoaded = 0;
+    circle->mRunning = FALSE;
+    circle->mFadeToBlack = FALSE;
+    circle->mLoaded = FALSE;
     circle->mCenter.x = 0x80;
     circle->mCenter.y = 0x60;
     return circle;
@@ -1550,15 +1552,16 @@ MapWeatherWCircle *ReleaseMapWeatherWCircle(MapWeatherWCircle *circle) {
     return circle;
 }
 
+// The circle texture plays, then white holds and fades. mFadeToBlack is never set, so no black follows.
 void UpdateMapWeatherWCircle(MapWeatherWCircle *circle) {
     if (circle->mRunning != 0) {
         circle->mFrames++;
         if (circle->mFadeToBlack == 0) {
-            if (circle->mFrames == 80) {
-                circle->mRunning = 0;
+            if (circle->mFrames == WCIRCLE_WHITE_END_FRAME) {
+                circle->mRunning = FALSE;
             }
-        } else if (circle->mFrames == 700) {
-            circle->mRunning = 0;
+        } else if (circle->mFrames == WCIRCLE_BLACK_END_FRAME) {
+            circle->mRunning = FALSE;
         }
     }
 }
@@ -1588,15 +1591,15 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
 
     if (circle->mRunning == 0) {
         if (circle->mLoaded != 0) {
-            circle->mLoaded = 0;
+            circle->mLoaded = FALSE;
             ReleaseTextureVram(&circle->mWCircleDat);
         }
         return;
     }
     frame = circle->mFrames;
-    if (frame < 30) {
+    if (frame < WCIRCLE_WHITE_FRAME) {
         if (circle->mLoaded == 0) {
-            circle->mLoaded = 1;
+            circle->mLoaded = TRUE;
             LoadWipeTexture(&circle->mMap->mUnk_0374, &circle->mWCircleDat, "wipe/w_circle.dat", 6);
         }
         level = 0x1000 - circle->mFrames * 0x88;
@@ -1646,17 +1649,17 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
         reg_G3_END_VTXS = 0;
         return;
     }
-    if (frame < 50) {
+    if (frame < WCIRCLE_WHITE_FADE_FRAME) {
         level = 31;
         color = 0x7fff;
-    } else if (frame < 80) {
-        level = (0x1000 - ((s32) ((frame - 50) << 12) / 30)) * 31 >> 12;
+    } else if (frame < WCIRCLE_WHITE_END_FRAME) {
+        level = (0x1000 - ((s32) ((frame - WCIRCLE_WHITE_FADE_FRAME) << 12) / 30)) * 31 >> 12;
         color = 0x7fff;
-    } else if (frame < 90) {
-        level = (s32) ((frame - 80) << 12) / 10 * 8 >> 12;
+    } else if (frame < WCIRCLE_BLACK_PEAK_FRAME) {
+        level = (s32) ((frame - WCIRCLE_WHITE_END_FRAME) << 12) / 10 * 8 >> 12;
         color = 0;
-    } else if (frame < 700) {
-        level = -(((s32) ((frame - 90) << 12) / 0x262) * 8) >> 12;
+    } else if (frame < WCIRCLE_BLACK_END_FRAME) {
+        level = -(((s32) ((frame - WCIRCLE_BLACK_PEAK_FRAME) << 12) / 0x262) * 8) >> 12;
         level += 8;
         color = 0;
     }
@@ -1678,25 +1681,25 @@ void DrawMapWeatherWCircle(MapWeatherWCircle *circle) {
 }
 
 void StartMapWeatherWCircle(MapWeatherWCircle *circle) {
-    circle->mRunning = 1;
+    circle->mRunning = TRUE;
     circle->mFrames = 0;
 }
 
 s32 IsMapWeatherWCircleWhite(MapWeatherWCircle *circle) {
     if (circle->mRunning != 0) {
-        if (circle->mFrames >= 30 && circle->mFrames <= 50) {
-            return 1;
+        if (circle->mFrames >= WCIRCLE_WHITE_FRAME && circle->mFrames <= WCIRCLE_WHITE_FADE_FRAME) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 MapWeatherKiriZentai *InitMapWeatherKiriZentai(MapWeatherKiriZentai *kiri, Map *map) {
     kiri->mMap = map;
     ConstructTextureVram(&kiri->mKiriZentaiDat);
-    kiri->mVisible = 0;
-    kiri->mLoaded = 0;
-    kiri->mCornerTexOffset = 0x40000;
+    kiri->mVisible = FALSE;
+    kiri->mLoaded = FALSE;
+    kiri->mCornerTexOffset = KIRI_ZENTAI_REST_CORNER;
     kiri->mZoomTimer = 0;
     return kiri;
 }
@@ -1714,23 +1717,24 @@ void UpdateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     }
 }
 
+// While mZoomTimer runs the texture corner moves out to the zoom position, then back to rest.
 void AnimateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     s32 goal;
     s32 delta;
 
     if (kiri->mVisible != 0) {
         if (kiri->mZoomTimer > 0) {
-            goal = -0x100000;
+            goal = -KIRI_ZENTAI_ZOOM_CORNER;
         } else {
-            goal = 0x40000;
+            goal = KIRI_ZENTAI_REST_CORNER;
         }
         delta = goal - kiri->mCornerTexOffset;
-        if (delta > 0x4000) {
-            kiri->mCornerTexOffset = kiri->mCornerTexOffset + 0x4000;
+        if (delta > KIRI_ZENTAI_CORNER_PER_FRAME) {
+            kiri->mCornerTexOffset = kiri->mCornerTexOffset + KIRI_ZENTAI_CORNER_PER_FRAME;
             return;
         }
-        if (delta < 0x4000) {
-            kiri->mCornerTexOffset = kiri->mCornerTexOffset - 0x4000;
+        if (delta < KIRI_ZENTAI_CORNER_PER_FRAME) {
+            kiri->mCornerTexOffset = kiri->mCornerTexOffset - KIRI_ZENTAI_CORNER_PER_FRAME;
             return;
         }
         kiri->mCornerTexOffset = goal;
@@ -1751,10 +1755,10 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     }
     if (kiri->mLoaded == 0) {
         LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
-        kiri->mLoaded = 1;
+        kiri->mLoaded = TRUE;
     }
     camera = data_020f44bc->mUnk_6f18;
-    if (camera == 0) {
+    if (camera == NULL) {
         return;
     }
     Vec3 focus = func_02053e88(camera);
@@ -1813,8 +1817,8 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
 }
 
 inline MapWeatherLayers::MapWeatherLayers(Map *map)
-    : mUpdateDisabled(0), mLayersHidden(0), mKiri3On(0), mKiriWhiteOn(0), mKiriBlackOn(0), mPulseKiriOn(0), mKazeOn(0),
-      mUnk_0047(0), mMap(map) {
+    : mUpdateDisabled(FALSE), mLayersHidden(FALSE), mKiri3On(FALSE), mKiriWhiteOn(FALSE), mKiriBlackOn(FALSE),
+      mPulseKiriOn(FALSE), mKazeOn(FALSE), mUnk_0047(0), mMap(map) {
     InitMapWeatherKomorebi(&mKomorebi, map);
     InitMapWeatherKiri3(&mKiri3, map);
     InitMapWeatherKiriWhite(&mKiriWhite, map, 0x7fff, -1, -1);
@@ -1835,15 +1839,15 @@ inline MapWeatherLayers::~MapWeatherLayers() {
 }
 
 void ShowMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
-    kiri->mVisible = 1;
+    kiri->mVisible = TRUE;
 }
 
 void HideMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
-    kiri->mVisible = 0;
+    kiri->mVisible = FALSE;
 }
 
 void StartMapWeatherKiriZentaiZoom(MapWeatherKiriZentai *kiri) {
-    kiri->mZoomTimer = 0x708;
+    kiri->mZoomTimer = KIRI_ZENTAI_ZOOM_FRAME_COUNT;
 }
 
 MapWeatherNoise *InitMapWeatherNoise(MapWeatherNoise *noise, Map *map) {
@@ -1851,8 +1855,8 @@ MapWeatherNoise *InitMapWeatherNoise(MapWeatherNoise *noise, Map *map) {
     ConstructTextureVram(&noise->mNoiseDat);
     noise->mRandom.mSeed = 7;
     noise->mRandom.mValue = 7;
-    noise->mVisible = 0;
-    noise->mLoaded = 0;
+    noise->mVisible = FALSE;
+    noise->mLoaded = FALSE;
     noise->mTexOffsetX = 0;
     noise->mTexOffsetY = 0;
     noise->mJitterTimer = 0;
@@ -1864,6 +1868,7 @@ MapWeatherNoise *ReleaseMapWeatherNoise(MapWeatherNoise *noise) {
     return noise;
 }
 
+// Nothing here shows this layer: mVisible is only ever set to FALSE.
 void UpdateMapWeatherNoise(MapWeatherNoise *noise) {
     if (noise->mVisible != 0) {
         if (noise->mStopTimer != 0) {
@@ -1899,7 +1904,7 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
     if (layer->mVisible != 0) {
         if (layer->mLoaded == 0) {
             LoadWipeTexture(&layer->mMap->mUnk_0374, &layer->mNoiseDat, "wipe/noise.dat", 6);
-            layer->mLoaded = 1;
+            layer->mLoaded = TRUE;
         }
         reg_G3_VIEWPORT = 0xbfff0000;
         reg_G3_COLOR = 0x7fff;
@@ -1935,15 +1940,15 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
 }
 
 void StopMapWeatherNoise(MapWeatherNoise *noise) {
-    noise->mVisible = 0;
+    noise->mVisible = FALSE;
 }
 
-MapWeatherSet::MapWeatherSet(Map *a)
-    : MapWeatherLayers(a), mWhiteSmoke(a, 0x7fff), mDarkGraySmoke(a, 0x14a5), mMagentaSmoke(a, 0x7c1f),
-      mGraySmoke(a, 0x5294) {
-    InitMapWeatherWCircle(&mWCircle, a);
-    InitMapWeatherNoise(&mNoise, a);
-    InitMapWeatherKiriZentai(&mKiriZentai, a);
+MapWeatherSet::MapWeatherSet(Map *map)
+    : MapWeatherLayers(map), mWhiteSmoke(map, 0x7fff), mDarkGraySmoke(map, 0x14a5), mMagentaSmoke(map, 0x7c1f),
+      mGraySmoke(map, 0x5294) {
+    InitMapWeatherWCircle(&mWCircle, map);
+    InitMapWeatherNoise(&mNoise, map);
+    InitMapWeatherKiriZentai(&mKiriZentai, map);
     mFileCount = 0;
 }
 
@@ -1978,12 +1983,12 @@ void SetMapWeatherKomorebiOffset(MapWeatherLayers *view, s32 offsetX, s32 offset
     view->mKomorebi.mOffsetY = offsetY;
 }
 
-void SetMapWeatherKiriWhiteVisible(MapWeatherLayers *view, s32 shown) {
+void SetMapWeatherKiriWhiteVisible(MapWeatherLayers *view, BOOL shown) {
     view->mKiriWhiteOn = shown;
     if (shown != 0) {
-        view->mKiriWhite.mVisible = 1;
+        view->mKiriWhite.mVisible = TRUE;
     } else {
-        view->mKiriWhite.mVisible = 0;
+        view->mKiriWhite.mVisible = FALSE;
     }
 }
 
@@ -1991,12 +1996,12 @@ void SetMapWeatherKiriWhiteLevel(MapWeatherLayers *view, s32 level) {
     view->mKiriWhite.mLevel = level;
 }
 
-void SetMapWeatherKiriBlackVisible(MapWeatherLayers *view, s32 shown) {
+void SetMapWeatherKiriBlackVisible(MapWeatherLayers *view, BOOL shown) {
     view->mKiriBlackOn = shown;
     if (shown != 0) {
-        view->mKiriBlack.mVisible = 1;
+        view->mKiriBlack.mVisible = TRUE;
     } else {
-        view->mKiriBlack.mVisible = 0;
+        view->mKiriBlack.mVisible = FALSE;
     }
 }
 
@@ -2004,15 +2009,15 @@ void SetMapWeatherKiriBlackLevel(MapWeatherLayers *view, s32 level) {
     view->mKiriBlack.mLevel = level;
 }
 
-void SetMapWeatherKiri3(MapWeatherLayers *view, s32 shown, s32 frames) {
+void SetMapWeatherKiri3(MapWeatherLayers *view, BOOL shown, s32 frames) {
     if (frames == -1) {
         frames = MAP_WEATHER_DEFAULT_FADE_FRAMES;
     }
     if (shown != 0) {
-        view->mKiri3On = 1;
+        view->mKiri3On = TRUE;
         FadeInMapWeatherKiri3(&view->mKiri3, frames);
     } else {
-        view->mKiri3On = 0;
+        view->mKiri3On = FALSE;
         FadeOutMapWeatherKiri3(&view->mKiri3, frames);
     }
 }

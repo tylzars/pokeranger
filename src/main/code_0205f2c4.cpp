@@ -7,13 +7,13 @@
 
 #pragma thumb on
 
-static ScrollPathNode gScrollPathNode = {gScrollPathPoints, 0, 0, 0};
-static ScrollPathNode *gScrollPathRoots[2] = {&gScrollPathNode, 0};
-static ScrollPathSet gScrollPathSet = {gScrollPathRoots, 0, 0, 0};
+static ScrollPathNode gScrollPathNode = {gScrollPathPoints, NULL, NULL, 0};
+static ScrollPathNode *gScrollPathRoots[2] = {&gScrollPathNode, NULL};
+static ScrollPathSet gScrollPathSet = {gScrollPathRoots, NULL, 0, 0};
 
 void StartMapWeatherWCircleAt(MapWeatherSet *set, ScreenPoint *point) {
     StartMapWeatherWCircle(&set->mWCircle);
-    set->mWCircle.mFadeToBlack = 0;
+    set->mWCircle.mFadeToBlack = FALSE;
     ScreenPoint center = *point;
     set->mWCircle.mCenter.x = center.mX;
     set->mWCircle.mCenter.y = center.mY;
