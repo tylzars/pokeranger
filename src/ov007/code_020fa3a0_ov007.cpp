@@ -297,7 +297,7 @@ ModeDistselect::ModeDistselect()
     CompressibleFile file;
     BgDesc *bgDesc;
     mBrightness = 0;
-    mState = 0;
+    mState = DISTSELECT_STATE_START;
     InitSaveData(&mSaveData);
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = gDistselectOrthoBounds.x;
@@ -349,12 +349,12 @@ static inline BOOL IsDistselectPlayerMoving(DistselectPlayer *player) {
 FactoryBase *ModeDistselect::UpdateMode() {
     UpdateMessageWindows(&mWindowMgr);
     switch (mState) {
-        case 0:
+        case DISTSELECT_STATE_START:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
             FadeInMainScreen(this, 0x3c);
-            mState = 1;
+            mState = DISTSELECT_STATE_FADE_IN;
             break;
-        case 1:
+        case DISTSELECT_STATE_FADE_IN:
             if (IsSubScreenFadeDone(this) != 0) {
                 if (IsMainScreenFadeDone(this) != 0) {
                     MessageWindow *window;
@@ -362,11 +362,11 @@ FactoryBase *ModeDistselect::UpdateMode() {
                     window = mMessageWindow;
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
-                    mState = 2;
+                    mState = DISTSELECT_STATE_CHOOSE;
                 }
             }
             break;
-        case 2:
+        case DISTSELECT_STATE_CHOOSE:
             if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
                 if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
                     if (IsMessageWindowBusy(6) == 0) {
@@ -375,14 +375,14 @@ FactoryBase *ModeDistselect::UpdateMode() {
                             s32 y = gInputMgr->mInput.mTouchY;
                             if (y >= 26 && y <= 126) {
                                 if (x >= 48 && x < 116) {
-                                    mState = 3;
+                                    mState = DISTSELECT_STATE_MOVE_WAIT;
                                     mSaveData.mPlayerKind = 0;
                                     mMessageWindow = ShowMessageWithArgs(6, 0xce0004, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
                                     mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
                                     mFgmHandle.Play(0x22);
                                 } else if (x >= 136 && x < 204) {
-                                    mState = 3;
+                                    mState = DISTSELECT_STATE_MOVE_WAIT;
                                     mSaveData.mPlayerKind = 1;
                                     mMessageWindow = ShowMessageWithArgs(6, 0xce0005, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
@@ -395,32 +395,32 @@ FactoryBase *ModeDistselect::UpdateMode() {
                 }
             }
             break;
-        case 3:
+        case DISTSELECT_STATE_MOVE_WAIT:
             if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
                 if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
                     func_0208ee58(&mPromptButtons, 0x1c, 0x80, 0x60, 30, 0);
-                    mState = 4;
+                    mState = DISTSELECT_STATE_ASK;
                 }
             }
             break;
-        case 4:
+        case DISTSELECT_STATE_ASK:
             if (func_0208e8bc(&mPromptButtons) != 0) {
                 s32 choice = GetPromptButton(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (choice) {
                     case 14:
                         mFgmHandle.Play(0x22);
-                        mState = 6;
+                        mState = DISTSELECT_STATE_CONFIRM;
                         func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;
                     case 15:
                         mFgmHandle.Play(0x20);
-                        mState = 5;
+                        mState = DISTSELECT_STATE_CANCEL;
                         func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;
                 }
             }
             break;
-        case 5:
+        case DISTSELECT_STATE_CANCEL:
             if (func_0208e8e8(&mPromptButtons) == 0) {
                 if (mSaveData.mPlayerKind == 0) {
                     mHeroIcon.StartMove(DISTSELECT_MOVE_BACK);
@@ -430,10 +430,10 @@ FactoryBase *ModeDistselect::UpdateMode() {
                     mHeroineIcon.StartMove(DISTSELECT_MOVE_BACK);
                 }
                 mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
-                mState = 2;
+                mState = DISTSELECT_STATE_CHOOSE;
             }
             break;
-        case 6:
+        case DISTSELECT_STATE_CONFIRM:
             if (func_0208e8e8(&mPromptButtons) == 0) {
                 CloseMessageWindow(6);
                 if (mSaveData.mPlayerKind == 0) {
@@ -441,10 +441,10 @@ FactoryBase *ModeDistselect::UpdateMode() {
                 } else {
                     mHeroineIcon.StartShrink();
                 }
-                mState = 7;
+                mState = DISTSELECT_STATE_FADE_OUT;
             }
             break;
-        case 7:
+        case DISTSELECT_STATE_FADE_OUT:
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                 delete mMessageWindow;
             }
@@ -454,10 +454,10 @@ FactoryBase *ModeDistselect::UpdateMode() {
             } else if (mHeroIcon.mShrinking == 0 && mHeroineIcon.mShrinking == 0) {
                 StartMainFadeToBlack(this, 0x3c);
                 StopCurrentSoundSeq(0x3c);
-                mState = 8;
+                mState = DISTSELECT_STATE_LEAVE;
             }
             break;
-        case 8:
+        case DISTSELECT_STATE_LEAVE:
             if (IsMainScreenFadeDone(this) != 0) {
                 ApplySaveData(gGameData, &mSaveData);
                 SetupStartAtMission1010(gGameData);

@@ -75,7 +75,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     mNext = NULL;
     mPrev = NULL;
     mItemId = spawn->mObjectId;
-    mState = 0;
+    mState = ITEM_STATE_IDLE;
     mMapId = spawn->mSpawnMapId;
     mSpawnId = spawn->mSpawnId;
     mStateFrames = 0;
@@ -193,7 +193,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         TPTarget::mTouchFlags &= ~2;
         mFlags &= ~COLLISION_FLAG_ENABLED;
         mFlashes = 0;
-        mState = 2;
+        mState = ITEM_STATE_FLY_TO_COLLECTOR;
     }
 }
 
@@ -247,7 +247,7 @@ void Item::UpdateCurrentState() {
     UpdateCharacterTintAndEffects(this);
     Character::UpdateVelocity();
     switch (mState) {
-        case 1: {
+        case ITEM_STATE_RISE_TO_COLLECTOR: {
             if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
                 mRiseOffset += mRiseVelocity;
                 mRiseVelocity -= 17;
@@ -275,7 +275,7 @@ void Item::UpdateCurrentState() {
             mStateFrames++;
             break;
         }
-        case 2: {
+        case ITEM_STATE_FLY_TO_COLLECTOR: {
             if (mStateFrames < 60 && IsCharacterHandleValid(&mCollector) != 0) {
                 divisor = (60 - mStateFrames) << 12;
                 position = GetCharacterHandlePosition(&mCollector);
@@ -301,7 +301,7 @@ void Item::UpdateCurrentState() {
             mStateFrames++;
             break;
         }
-        case 0:
+        case ITEM_STATE_IDLE:
         case 3:
         case 4:
             break;
@@ -405,7 +405,7 @@ void Item::DrawCharacter() {
     drawPos.y += mRiseOffset;
     SetBillboardPosition(*this, drawPos);
     SetZSortPolygonAttr(*this, 0, 0, 3, 1, mAlpha, 0);
-    if (mState != 0) {
+    if (mState != ITEM_STATE_IDLE) {
         DrawOrAddZSort(*this, drawPos.z, 3);
     } else if (mDesc->mDepthMode == 1) {
         DrawOrAddZSort(*this, drawPos.z, 3);
@@ -480,7 +480,7 @@ void PickUpItem(Item *item, Player *player) {
         SetCharacterHandle(&item->mCollector, player);
         item->mRiseVelocity = 0x200;
         item->mRiseOffset = 0;
-        item->mState = 1;
+        item->mState = ITEM_STATE_RISE_TO_COLLECTOR;
         item->mStateFrames = 0;
     } else if (pickupKind == 2) {
         GiveItemToPlayer(item, player);

@@ -63,6 +63,7 @@ extern "C" char SDK_OVERLAY_OV015_ID[];
 #define CHECK_STATE_WAIT_WRITE1 12
 #define CHECK_STATE_WRITE_FAILED 13
 #define CHECK_STATE_LEAVE 15
+#define CHECK_STATE_STOP_BEACON 16
 
 #pragma thumb on
 
@@ -370,7 +371,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 return gFactoryModeCopyright;
             }
             break;
-        case 16:
+        case CHECK_STATE_STOP_BEACON:
             if (mDelayTimer != 0) {
                 if (mUnk_6038 == 2) {
                     gGameData->mUnk_56e0 = 1;

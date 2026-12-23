@@ -2639,7 +2639,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->TryEnterState(55);
+                        memberCharacter->TryEnterState(PLAYER_STATE_SLIDE_IN);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2652,7 +2652,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->TryEnterState(57);
+                        memberCharacter->TryEnterState(PLAYER_STATE_FADE_IN);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2663,7 +2663,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->TryEnterState(58);
+                        memberCharacter->TryEnterState(PLAYER_STATE_SPIN_IN);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2676,7 +2676,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        memberCharacter->TryEnterState(53);
+                        memberCharacter->TryEnterState(PLAYER_STATE_WALK_IN);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2700,7 +2700,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
             memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
             if (memberCharacter != 0) {
                 if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
-                    memberCharacter->TryEnterState(52);
+                    memberCharacter->TryEnterState(PLAYER_STATE_ARRIVE_WAIT);
                 }
             }
         }
@@ -4637,7 +4637,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             if (character != NULL) {
                                 character->GetPosition();
                                 if (character->GetCharacterKind() == 1) {
-                                    character->TryEnterState(56);
+                                    character->TryEnterState(PLAYER_STATE_FADE_OUT);
                                 }
                             }
                         }
@@ -4649,7 +4649,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             if (character != NULL) {
                                 character->GetPosition();
                                 if (character->GetCharacterKind() == 1) {
-                                    character->TryEnterState(59);
+                                    character->TryEnterState(PLAYER_STATE_SPIN_OUT);
                                 }
                             }
                         }
@@ -4691,7 +4691,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             if (character != NULL) {
                                 character->GetPosition();
                                 if (character->GetCharacterKind() == 1) {
-                                    character->TryEnterState(62);
+                                    character->TryEnterState(PLAYER_STATE_EXIT_WAIT);
                                 }
                             }
                         }
@@ -5307,7 +5307,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             Vec3 *position = character->GetPosition();
                             StopPartyRide(fieldPlayer->mPlayerIndex, *position, 0, 0);
                         }
-                        character->TryEnterState(1);
+                        character->TryEnterState(PLAYER_STATE_REST);
                         character->mCharacterFlags |= 0x80000;
                     }
                 }
@@ -6395,7 +6395,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else if (step == 30) {
                 Player *character = GetPlayerCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
                 if (character != NULL) {
-                    character->TryEnterState(27);
+                    character->TryEnterState(PLAYER_STATE_STAND_FACE_DOWN);
                 }
                 fieldPlayer->mStep = fieldPlayer->mStep + 1;
                 fieldPlayer->mRemoveMemberTimer = 0;

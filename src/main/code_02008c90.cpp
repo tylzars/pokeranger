@@ -153,7 +153,7 @@ void Player::UpdateAnim() {
     if (mUpdateHeld != 0) {
         return;
     }
-    if (mKind == 2 && mState == 1 && IsInView() == 0) {
+    if (mKind == 2 && mState == PLAYER_STATE_REST && IsInView() == 0) {
         return;
     }
     AdvanceBillboardAnimator(&mAnimator);
@@ -180,8 +180,9 @@ void UpdateCharacterAfterMove(Player *character) {
         position = *character->GetPosition();
         SetPartyPositionFromVec(&gGameData->mParties[character->mPartyIndex], position);
         s32 state = character->mState;
-        if (state != 11 && state != 13 && state != 62) {
-            if (state == 41 || state == 43 || state == 45 || state == 47 || state == 46 || state == 37) {
+        if (state != 11 && state != PLAYER_STATE_CATCH_HOLD && state != PLAYER_STATE_EXIT_WAIT) {
+            if (state == PLAYER_STATE_JUMP_DOWN || state == 43 || state == PLAYER_STATE_FALL ||
+                state == PLAYER_STATE_DAMAGE_FALL || state == PLAYER_STATE_DAMAGE || state == PLAYER_STATE_LAUNCH) {
                 position.z = position.z - position.y;
                 position.y = 0;
                 Vec3 origin = GetMapOrigin(&character->mAccessMap);
@@ -193,7 +194,7 @@ void UpdateCharacterAfterMove(Player *character) {
                 } else if (position.z > mapEnd.z - 0x800) {
                     position.z = mapEnd.z - 0x800;
                 }
-            } else if ((u32) (state - 34) > 1) {
+            } else if ((u32) (state - PLAYER_STATE_LADDER_UP) > 1) {
                 position.y = 0;
             } else {
                 CopyVec(&position, &character->mLadderEndPos);
@@ -537,8 +538,10 @@ void Player::UpdateMovement() {
         MoveWithoutCollision(*this, &oldPos, &wantedPos, &resultPos);
     } else {
         state = mState;
-        if (state == 1 || state == 3 || state == 4 || state == 5 || state == 6 || state == 7 || state == 8 ||
-            state == 0x34 || state == 0x35 || state == 0x36 || state == 0x37 || (u32) (state - 19) <= 2) {
+        if (state == PLAYER_STATE_REST || state == PLAYER_STATE_TURN || state == PLAYER_STATE_WALK ||
+            state == PLAYER_STATE_RUN || state == PLAYER_STATE_RUN_DECEL || state == PLAYER_STATE_LADDER ||
+            state == 8 || state == PLAYER_STATE_ARRIVE_WAIT || state == PLAYER_STATE_WALK_IN || state == 0x36 ||
+            state == PLAYER_STATE_SLIDE_IN || (u32) (state - PLAYER_STATE_RIDE_MOUNT) <= 2) {
             collision =
                 GetProbeCollisionBitsAt(*this, &oldPos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
             collision = (collision & MAP_ATTR_FLOW) != 0 ? collision : 0;
@@ -547,9 +550,9 @@ void Player::UpdateMovement() {
             } else {
                 mHit = MoveAndSidestepAtWalls(*this, &oldPos, &wantedPos, &resultPos);
             }
-        } else if (state == 46 || state == 23 || (u32) (state - 48) <= 2) {
+        } else if (state == PLAYER_STATE_DAMAGE || state == PLAYER_STATE_RIDE_DAMAGE || (u32) (state - 48) <= 2) {
             mHit = MoveAndStopAtHit(*this, &oldPos, &wantedPos, &resultPos);
-        } else if (state == 63) {
+        } else if (state == PLAYER_STATE_AUTO_RUN) {
             mHit = MoveAndSlideToFreeSide(this, oldPos, wantedPos, &resultPos);
         } else {
             MoveWithoutCollision(*this, &oldPos, &wantedPos, &resultPos);

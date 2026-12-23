@@ -178,15 +178,15 @@ void Player::StartPose(s32 isHeld) {
     Unk02008308A state = (Unk02008308A) mState;
     if (gPlayerStateFlags[state].mFlags[11] != 0) {
         if (isHeld) {
-            TryEnterState(10);
+            TryEnterState(PLAYER_STATE_HELD_POSE);
         } else {
-            TryEnterState(9);
+            TryEnterState(PLAYER_STATE_POSE);
         }
     }
 }
 
 void Player::StopPose() {
-    if ((u32) (mState - 9) > 1) {
+    if ((u32) (mState - PLAYER_STATE_POSE) > 1) {
         return;
     }
     ReleaseExtraBillboard();
@@ -196,9 +196,9 @@ void Player::StopPose() {
 
 void Player::SetSecondPose(s32 isOn) {
     if (isOn) {
-        TryEnterState(2);
+        TryEnterState(PLAYER_STATE_SECOND_POSE);
     } else {
-        TryEnterState(1);
+        TryEnterState(PLAYER_STATE_REST);
     }
 }
 
@@ -234,11 +234,11 @@ BOOL Player::StartHover(s32 param_1) {
 void Player::StartPendingLadderClimb() {
     enum Unk02008194A { Unk02008194A_0 };
     Unk02008194A state = (Unk02008194A) mState;
-    if (state == 30) {
+    if (state == PLAYER_STATE_LADDER_WAIT) {
         FaceDownAndDisableTurn();
         EnterLadderState();
         mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, GetPosition())));
-    } else if (state == 31) {
+    } else if (state == PLAYER_STATE_LADDER_DOWN_WAIT) {
         FaceDownAndDisableTurn();
         EnterLadderDownState();
     }

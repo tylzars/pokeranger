@@ -58,6 +58,16 @@ public:
     /* 2ed */ u8 mShrinkTimer;
 };
 
+// ModeDistselect::mState
+#define DISTSELECT_STATE_START 0
+#define DISTSELECT_STATE_FADE_IN 1
+#define DISTSELECT_STATE_CHOOSE 2
+#define DISTSELECT_STATE_MOVE_WAIT 3
+#define DISTSELECT_STATE_ASK 4
+#define DISTSELECT_STATE_CANCEL 5
+#define DISTSELECT_STATE_CONFIRM 6
+#define DISTSELECT_STATE_FADE_OUT 7
+#define DISTSELECT_STATE_LEAVE 8
 class ModeDistselectInit : public Mode {
 public:
     ModeDistselectInit();

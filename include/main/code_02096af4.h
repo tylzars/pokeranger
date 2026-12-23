@@ -171,6 +171,16 @@ public:
     /* 84 */ s32 mTimer;
 };
 
+// MessageScript::mState
+#define MSG_STATE_IDLE 0
+#define MSG_STATE_OPEN 1
+#define MSG_STATE_PRINT 2
+#define MSG_STATE_KEY_WAIT 3
+#define MSG_STATE_END_WAIT 4
+#define MSG_STATE_CLOSE_WAIT 5
+#define MSG_STATE_STOP 6
+#define MSG_STATE_CLOSE 7
+#define MSG_STATE_REMOVE 8
 class MessageScript {
 public:
     MessageScript();

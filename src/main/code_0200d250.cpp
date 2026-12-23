@@ -87,7 +87,7 @@ void Player::UpdateSounds() {
         s32 soundId;
         BOOL playStep;
         soundId = playStep = 0;
-        if (mState != 62) {
+        if (mState != PLAYER_STATE_EXIT_WAIT) {
             s32 prevFrame = mAnimator.mPrevFrameIndex << 12;
             s32 frame = mAnimator.mFrameIndex << 12;
             s32 motion = mMotion;
@@ -132,13 +132,13 @@ void Player::UpdateSounds() {
         }
     }
     MapFgmHandle *stateFgmHandle = &mFgmHandles[1];
-    if (mState == 63) {
+    if (mState == PLAYER_STATE_AUTO_RUN) {
         if (stateFgmHandle->IsNotPlayingNumber(97) != 0) {
             stateFgmHandle->Stop(0);
             stateFgmHandle->Play(97);
             mStateFgmId = 97;
         }
-    } else if ((u32) (mState - 3) <= 3) {
+    } else if ((u32) (mState - PLAYER_STATE_TURN) <= 3) {
         if ((ground & 0x3800) != 0) {
             Vec3 facing;
             Vec3 move;

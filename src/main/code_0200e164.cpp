@@ -18,19 +18,19 @@ static inline Vec3 GetPushHeadingVector(Player *character) {
 s32 Player::TryEnterState(s32 state) {
     BOOL accepted = FALSE;
     switch (state) {
-        case 1:
+        case PLAYER_STATE_REST:
             EnterRestState();
             accepted = TRUE;
             break;
-        case 2:
+        case PLAYER_STATE_SECOND_POSE:
             EnterState2();
             accepted = TRUE;
             break;
-        case 41:
+        case PLAYER_STATE_JUMP_DOWN:
         case 42: {
             Vec3 position = *GetPosition();
             SetupJumpDown();
-            if (state == 41) {
+            if (state == PLAYER_STATE_JUMP_DOWN) {
                 EnterState41();
             } else if (state == 42) {
                 EnterState42();
@@ -47,7 +47,7 @@ s32 Player::TryEnterState(s32 state) {
         }
         case 43:
         case 44:
-        case 45: {
+        case PLAYER_STATE_FALL: {
             Vec3 position = *GetPosition();
             SetupFall();
             SetCharacterHeading(this, 0x3244);
@@ -55,7 +55,7 @@ s32 Player::TryEnterState(s32 state) {
                 EnterState43();
             } else if (state == 44) {
                 EnterState44();
-            } else if (state == 45) {
+            } else if (state == PLAYER_STATE_FALL) {
                 EnterState45();
             }
             mPos.x = position.x;
@@ -68,7 +68,7 @@ s32 Player::TryEnterState(s32 state) {
             accepted = TRUE;
             break;
         }
-        case 46: {
+        case PLAYER_STATE_DAMAGE: {
             Vec3 push;
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -((mPlayerParams->mKnockbackSpeed << 12) / 100));
@@ -98,7 +98,7 @@ s32 Player::TryEnterState(s32 state) {
             accepted = TRUE;
             break;
         }
-        case 50: {
+        case PLAYER_STATE_PUSH_BACK: {
             Vec3 push;
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -409);
@@ -108,11 +108,11 @@ s32 Player::TryEnterState(s32 state) {
             accepted = TRUE;
             break;
         }
-        case 52:
+        case PLAYER_STATE_ARRIVE_WAIT:
             EnterState52();
             accepted = TRUE;
             break;
-        case 53:
+        case PLAYER_STATE_WALK_IN:
             EnterState53();
             accepted = TRUE;
             break;
@@ -120,57 +120,57 @@ s32 Player::TryEnterState(s32 state) {
             EnterState54();
             accepted = TRUE;
             break;
-        case 55:
+        case PLAYER_STATE_SLIDE_IN:
             EnterState55();
             accepted = TRUE;
             break;
-        case 56:
+        case PLAYER_STATE_FADE_OUT:
             EnterState56();
             accepted = TRUE;
             break;
-        case 57:
+        case PLAYER_STATE_FADE_IN:
             EnterState57();
             accepted = TRUE;
             break;
-        case 58:
+        case PLAYER_STATE_SPIN_IN:
             EnterState58();
             accepted = TRUE;
             break;
-        case 61:
+        case PLAYER_STATE_DELAYED_SLIDE_IN:
             EnterState61(this, 0, 0);
             accepted = TRUE;
             break;
-        case 60:
+        case PLAYER_STATE_EXIT_WALK:
             EnterState60(this, GetPosition(), 0, 0, 0);
             accepted = TRUE;
             break;
-        case 59:
+        case PLAYER_STATE_SPIN_OUT:
             EnterState59();
             accepted = TRUE;
             break;
-        case 62:
-            if (mState != 13) {
+        case PLAYER_STATE_EXIT_WAIT:
+            if (mState != PLAYER_STATE_CATCH_HOLD) {
                 EnterState62();
             }
             accepted = TRUE;
             break;
-        case 9:
+        case PLAYER_STATE_POSE:
             EnterState9();
             accepted = TRUE;
             break;
-        case 10:
+        case PLAYER_STATE_HELD_POSE:
             EnterState10();
             accepted = TRUE;
             break;
-        case 27:
+        case PLAYER_STATE_STAND_FACE_DOWN:
             EnterState27();
             accepted = TRUE;
             break;
-        case 28:
+        case PLAYER_STATE_RIDE_SPIN:
             EnterState28();
             accepted = TRUE;
             break;
-        case 29:
+        case PLAYER_STATE_HOVER:
             EnterState29();
             accepted = TRUE;
             break;

@@ -116,7 +116,7 @@ s32 Player::RequestSpawnMapChange(s32 spawnId) {
     return requested;
 }
 
-// Stops and holds in state 12 until a later call ends the hold.
+// Stops and holds until a later call ends the hold.
 s32 Player::HoldInState12() {
     mVerticalVelocity = 0;
     ClearVelocity();
@@ -152,7 +152,7 @@ s32 Player::EndStateHold(Character *character) {
     return 1;
 }
 
-// TRUE once the hold of state 12 or 13 has ended.
+// TRUE once a hold has ended.
 BOOL Player::IsStateHoldOver() {
     return mStateHeld == 0 ? TRUE : FALSE;
 }

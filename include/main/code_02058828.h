@@ -57,6 +57,10 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map);
 BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character);
 void RefreshMissionProgress(MapSpawnMgr *mgr);
 
+// Item::mState
+#define ITEM_STATE_IDLE 0
+#define ITEM_STATE_RISE_TO_COLLECTOR 1
+#define ITEM_STATE_FLY_TO_COLLECTOR 2
 class Item : public Character {
 public:
     Item(MapObjectSpawnParams *b, Map *c, Character *d);

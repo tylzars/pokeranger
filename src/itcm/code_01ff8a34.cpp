@@ -55,7 +55,7 @@ void DrawCharacterShadow(Player *character) {
     position.z = 0;
     position.y = 0;
     position.x = 0;
-    if (character->mState == 7) {
+    if (character->mState == PLAYER_STATE_LADDER) {
         if (character->FindFreeSpotBelow(&freePos) != 0) {
             freePosCopy = freePos;
             CopyVec(&position, &freePosCopy);

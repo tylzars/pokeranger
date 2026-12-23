@@ -74,43 +74,43 @@ void UpdateMessageScript(MessageScript *runner) {
         isPressed = IsTouchOrKeyPressed(&gInputMgr->mDirectInput);
     }
     switch (runner->mState) {
-        case 1:
+        case MSG_STATE_OPEN:
             AddMsgWindow(gMsgWindowMgr, runner->mWindow);
             OpenMsgWindow(runner->mWindow, runner->mWindowCol, runner->mWindowRow);
             runner->mFgmHandle.Play(31);
-            runner->mState = 2;
+            runner->mState = MSG_STATE_PRINT;
             break;
-        case 3:
+        case MSG_STATE_KEY_WAIT:
             if (isPressed != 0) {
                 HideKeyWaitObj(gMsgWindowMgr);
                 runner->mFgmHandle.Play(34);
                 StopWazaSound(gWazaSound, 0);
                 runner->mKeyDownFrames = 0;
                 runner->mSkipsDelays = 0;
-                runner->mState = 2;
+                runner->mState = MSG_STATE_PRINT;
             }
             break;
-        case 4:
+        case MSG_STATE_END_WAIT:
             if (isPressed != 0) {
-                runner->mState = 5;
+                runner->mState = MSG_STATE_CLOSE_WAIT;
             }
             break;
-        case 5:
+        case MSG_STATE_CLOSE_WAIT:
             if ((isPressed & 0x100) != 0) {
-                runner->mState = 7;
+                runner->mState = MSG_STATE_CLOSE;
             }
             break;
-        case 7:
+        case MSG_STATE_CLOSE:
             CloseObjOpenWin(&runner->mOpenWin);
             CloseMsgWindow(runner->mWindow);
-            runner->mState = 8;
+            runner->mState = MSG_STATE_REMOVE;
             break;
-        case 8:
+        case MSG_STATE_REMOVE:
             RemoveMsgWindow(gMsgWindowMgr, runner->mWindow);
             runner->mFgmHandle.Play(32);
-            runner->mState = 0;
+            runner->mState = MSG_STATE_IDLE;
             break;
-        case 2:
+        case MSG_STATE_PRINT:
             if (IsMsgWindowScrolling(runner->mWindow) != 0) {
                 ScrollMsgWindowText(runner->mWindow);
             } else {
@@ -127,7 +127,7 @@ s32 ExecMessageCommand(MessageScript *runner) {
     switch (runner->mCodes[runner->mCodeIndex]) {
         case MSG_CODE_END:
             runner->mCodeIndex = -1;
-            runner->mState = 4;
+            runner->mState = MSG_STATE_END_WAIT;
             break;
         case MSG_CODE_HIGHLIGHT_ON:
             runner->mIsHighlighted = 1;
@@ -156,7 +156,7 @@ s32 ExecMessageCommand(MessageScript *runner) {
             runner->mCodeIndex++;
             break;
         case MSG_CODE_KEY_WAIT: {
-            runner->mState = 3;
+            runner->mState = MSG_STATE_KEY_WAIT;
             MsgWindowMgr *mgr = gMsgWindowMgr;
             u32 cursorX = GetMsgWindowPenX(runner->mWindow);
             ShowKeyWaitObj(mgr, cursorX + 8, GetMsgWindowPenY(runner->mWindow) + 9);
@@ -164,7 +164,7 @@ s32 ExecMessageCommand(MessageScript *runner) {
             break;
         }
         case MSG_CODE_STOP:
-            runner->mState = 6;
+            runner->mState = MSG_STATE_STOP;
             runner->mCodeIndex++;
             break;
         case MSG_CODE_PAUSE:

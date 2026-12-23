@@ -4376,7 +4376,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             break;
         }
         case 6:
-            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->TryEnterState(46);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->TryEnterState(PLAYER_STATE_DAMAGE);
             mStack[++mStackTop] = 0;
             break;
         case 7:
@@ -4388,7 +4388,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             mStack[++mStackTop] = 0;
             break;
         case 9:
-            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->TryEnterState(50);
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->TryEnterState(PLAYER_STATE_PUSH_BACK);
             mStack[++mStackTop] = 0;
             break;
         case 10: {

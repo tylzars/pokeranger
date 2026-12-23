@@ -649,8 +649,8 @@ void FreeObjOpenWinVram(ObjOpenWin *openWin) {
 }
 
 MessageScript::MessageScript()
-    : mCodeIndex(-1), mState(0), mPrintTimer(0), mUnk_2420(0xff), mKeyDownFrames(0), mSkipsDelays(0), mIsHighlighted(0),
-      mFgmHandle(), mOpenWin() {
+    : mCodeIndex(-1), mState(MSG_STATE_IDLE), mPrintTimer(0), mUnk_2420(0xff), mKeyDownFrames(0), mSkipsDelays(0),
+      mIsHighlighted(0), mFgmHandle(), mOpenWin() {
     mWindow = new MsgWindow;
 }
 

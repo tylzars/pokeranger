@@ -205,8 +205,8 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             break;
-        case 1:
-        case 2:
+        case PLAYER_STATE_REST:
+        case PLAYER_STATE_SECOND_POSE:
             SetCharacterTurnEnabled(this, TRUE);
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
@@ -234,7 +234,7 @@ void Player::UpdateCurrentState() {
                 EnterState3();
             }
             break;
-        case 3:
+        case PLAYER_STATE_TURN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             value = VEC_Mag(&mVelocity);
@@ -266,7 +266,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
-        case 4:
+        case PLAYER_STATE_WALK:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             CopyPlayerVecValue(
@@ -284,7 +284,7 @@ void Player::UpdateCurrentState() {
                 EnterState5();
             }
             break;
-        case 5:
+        case PLAYER_STATE_RUN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
@@ -308,7 +308,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
-        case 6:
+        case PLAYER_STATE_RUN_DECEL:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             if (inputLength < 0x1000 || mStatusValues.mSleepStatus != 0) {
@@ -335,7 +335,7 @@ void Player::UpdateCurrentState() {
                 EnterState5();
             }
             break;
-        case 7:
+        case PLAYER_STATE_LADDER:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             if (mStatusValues.mSleepStatus != 0) {
@@ -371,7 +371,7 @@ void Player::UpdateCurrentState() {
                 playRate = (mPlayerParams->mLadderAnimRatePercent << 12) / 100;
             }
             break;
-        case 34:
+        case PLAYER_STATE_LADDER_UP:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -385,7 +385,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
-        case 35:
+        case PLAYER_STATE_LADDER_DOWN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -397,13 +397,13 @@ void Player::UpdateCurrentState() {
                 mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, GetPosition())));
             }
             break;
-        case 30:
-        case 31:
+        case PLAYER_STATE_LADDER_WAIT:
+        case PLAYER_STATE_LADDER_DOWN_WAIT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
             break;
-        case 38:
+        case PLAYER_STATE_JUMP_START:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -413,7 +413,7 @@ void Player::UpdateCurrentState() {
                 EnterState39();
             }
             break;
-        case 39:
+        case PLAYER_STATE_JUMP:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
                 s32 waitFrames = mPlayerParams->mJumpData[mJumpKind].mUnk_08;
@@ -424,7 +424,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
-        case 41:
+        case PLAYER_STATE_JUMP_DOWN:
         case 42:
             mTerrainEnabled = FALSE;
             ClearVelocity();
@@ -441,8 +441,8 @@ void Player::UpdateCurrentState() {
             break;
         case 43:
         case 44:
-        case 45:
-        case 47:
+        case PLAYER_STATE_FALL:
+        case PLAYER_STATE_DAMAGE_FALL:
             mTerrainEnabled = FALSE;
             ClearVelocity();
             if (IsAnimEnding(&mAnim, mData) != 0) {
@@ -454,18 +454,18 @@ void Player::UpdateCurrentState() {
                 break;
             }
             mVerticalVelocity = 0;
-            if (mState == 45) {
+            if (mState == PLAYER_STATE_FALL) {
                 break;
             }
             mPos.x = mLandingPos.x;
             mPos.y = mLandingPos.y;
             mPos.z = mLandingPos.z;
-            if (mState == 47 && mKind == 1) {
+            if (mState == PLAYER_STATE_DAMAGE_FALL && mKind == 1) {
                 ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
             }
             EnterLandingState(mPlayerParams->mLandingFrameCount);
             break;
-        case 40:
+        case PLAYER_STATE_LANDING:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -478,11 +478,11 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
-        case 23:
-        case 46:
+        case PLAYER_STATE_RIDE_DAMAGE:
+        case PLAYER_STATE_DAMAGE:
         case 48:
         case 49:
-        case 50:
+        case PLAYER_STATE_PUSH_BACK:
             mTerrainEnabled = FALSE;
             mPushVelocityY = mPushVelocityY - mPushGravity;
             mVerticalVelocity = mPushVelocityY;
@@ -511,13 +511,13 @@ void Player::UpdateCurrentState() {
                     SetupFallPastCells();
                     EnterState47();
                 }
-            } else if (mState == 50) {
+            } else if (mState == PLAYER_STATE_PUSH_BACK) {
                 EnterState51();
             } else {
                 EnterRestState();
             }
             break;
-        case 51:
+        case PLAYER_STATE_PUSH_BACK_WAIT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -525,7 +525,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
-        case 18: {
+        case PLAYER_STATE_RIDE_WAIT: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -540,7 +540,7 @@ void Player::UpdateCurrentState() {
             EnterState19();
             break;
         }
-        case 24:
+        case PLAYER_STATE_LAPLACE_JUMP_ON:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
                 Character *ridden = mRideHandle.GetCharacter();
@@ -551,7 +551,7 @@ void Player::UpdateCurrentState() {
                 EnterState19();
             }
             break;
-        case 19:
+        case PLAYER_STATE_RIDE_MOUNT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -570,20 +570,20 @@ void Player::UpdateCurrentState() {
             ResetBillboardAnimator(&mRideAnimator);
             EnterState20();
             break;
-        case 22:
+        case PLAYER_STATE_RIDE_JUMP_OFF:
             mTerrainEnabled = TRUE;
             if (UpdateJump() != 0) {
                 EnterRestState();
             }
             break;
-        case 25:
+        case PLAYER_STATE_LAPLACE_JUMP_OFF:
             mTerrainEnabled = TRUE;
             if (UpdateJump() != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterRestState();
             }
             break;
-        case 20:
+        case PLAYER_STATE_RIDE_STAND:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             playRate = 0x1000;
@@ -628,7 +628,7 @@ void Player::UpdateCurrentState() {
                 EnterState21();
             }
             break;
-        case 21:
+        case PLAYER_STATE_RIDE_WALK:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             playRate = 0x1000;
@@ -678,7 +678,7 @@ void Player::UpdateCurrentState() {
                 EnterState20();
             }
             break;
-        case 28:
+        case PLAYER_STATE_RIDE_SPIN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             value = WrapPlayerHeading(GetHeading() + 0x359);
@@ -702,7 +702,7 @@ void Player::UpdateCurrentState() {
                 ClearVelocity();
             }
             break;
-        case 26:
+        case PLAYER_STATE_SLEEP:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -710,7 +710,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
-        case 9:
+        case PLAYER_STATE_POSE:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -718,7 +718,7 @@ void Player::UpdateCurrentState() {
                 StopPose();
             }
             break;
-        case 10:
+        case PLAYER_STATE_HELD_POSE:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -726,7 +726,7 @@ void Player::UpdateCurrentState() {
                 mAnim.mFlags = mAnim.mFlags | ANIM_FLAG_PAUSED;
             }
             break;
-        case 52:
+        case PLAYER_STATE_ARRIVE_WAIT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -739,7 +739,7 @@ void Player::UpdateCurrentState() {
                 EnterRestState();
             }
             break;
-        case 53: {
+        case PLAYER_STATE_WALK_IN: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             value = GetHeading();
@@ -752,7 +752,7 @@ void Player::UpdateCurrentState() {
             }
             break;
         }
-        case 55:
+        case PLAYER_STATE_SLIDE_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -771,7 +771,7 @@ void Player::UpdateCurrentState() {
                 EnterState6();
             }
             break;
-        case 56:
+        case PLAYER_STATE_FADE_OUT:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -787,7 +787,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
-        case 57:
+        case PLAYER_STATE_FADE_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -821,7 +821,7 @@ void Player::UpdateCurrentState() {
                 EnterState6();
             }
             break;
-        case 58:
+        case PLAYER_STATE_SPIN_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -844,7 +844,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             break;
-        case 59: {
+        case PLAYER_STATE_SPIN_OUT: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -863,7 +863,7 @@ void Player::UpdateCurrentState() {
             }
             break;
         }
-        case 60:
+        case PLAYER_STATE_EXIT_WALK:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -894,7 +894,7 @@ void Player::UpdateCurrentState() {
                 mDrawOffsetX = value;
             }
             break;
-        case 61:
+        case PLAYER_STATE_DELAYED_SLIDE_IN:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -923,7 +923,7 @@ void Player::UpdateCurrentState() {
             }
             mDrawOffsetZ = -mRiseOffset;
             break;
-        case 63: {
+        case PLAYER_STATE_AUTO_RUN: {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             playRate = 0x2000;
@@ -957,7 +957,7 @@ void Player::UpdateCurrentState() {
             mVelocity.z = mState63VelocityZ;
             break;
         }
-        case 17:
+        case PLAYER_STATE_FALL_HIDE:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -965,7 +965,7 @@ void Player::UpdateCurrentState() {
                 SetHiddenByState(TRUE);
             }
             break;
-        case 37:
+        case PLAYER_STATE_LAUNCH:
             mTerrainEnabled = FALSE;
             mJumpMoveSpeed = mJumpMoveSpeed - (mPlayerParams->mJumpMoveDecel << 9) / 3600;
             if (mJumpMoveSpeed > 0) {
@@ -1033,18 +1033,18 @@ void Player::UpdateCurrentState() {
                 EnterLandingState(mPlayerParams->mLandingFrameCount);
             }
             break;
-        case 12:
+        case PLAYER_STATE_STAND_HOLD:
             mTerrainEnabled = FALSE;
             mVerticalVelocity = 0;
             ClearVelocity();
             break;
         case 11:
-        case 13:
+        case PLAYER_STATE_CATCH_HOLD:
             mTerrainEnabled = FALSE;
             mVerticalVelocity = 0;
             ClearVelocity();
             break;
-        case 14:
+        case PLAYER_STATE_DROP_WAIT:
             mTerrainEnabled = FALSE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -1052,7 +1052,7 @@ void Player::UpdateCurrentState() {
                 EnterState15();
             }
             break;
-        case 15:
+        case PLAYER_STATE_DROP_FALL:
             mTerrainEnabled = FALSE;
             value = mVerticalVelocity + GetPosition()->y;
             if (value > 0) {
@@ -1069,7 +1069,7 @@ void Player::UpdateCurrentState() {
             }
             EnterState16(mPlayerParams->mLandingFrameCount);
             break;
-        case 16:
+        case PLAYER_STATE_DROP_LAND:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -1082,7 +1082,7 @@ void Player::UpdateCurrentState() {
                 EnterState14();
             }
             break;
-        case 32:
+        case PLAYER_STATE_CHARACTER_JUMP:
             mTerrainEnabled = FALSE;
             mVerticalVelocity = 0;
             ClearVelocity();
@@ -1141,7 +1141,7 @@ void Player::UpdateCurrentState() {
         isOnLadder = FALSE;
     }
     Vec3 trailPosition = *GetPosition();
-    if (mState == 41 || mState == 47) {
+    if (mState == PLAYER_STATE_JUMP_DOWN || mState == PLAYER_STATE_DAMAGE_FALL) {
         if (trailPosition.y > 0) {
             trailPosition.z = trailPosition.z - trailPosition.y;
         }

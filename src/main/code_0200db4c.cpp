@@ -117,8 +117,9 @@ BOOL Player::IsAtScreenEdgeOrHit() {
 
 BOOL Player::IsBusy() {
     s32 state = mState;
-    if (state == 0x34 || state == 0x35 || state == 0x2c || state == 0x2a || state == 0x37 || state == 0x39 ||
-        state == 0x3b || state == 0x3d || (u32) (state - 13) <= 3) {
+    if (state == PLAYER_STATE_ARRIVE_WAIT || state == PLAYER_STATE_WALK_IN || state == 0x2c || state == 0x2a ||
+        state == PLAYER_STATE_SLIDE_IN || state == PLAYER_STATE_FADE_IN || state == PLAYER_STATE_SPIN_OUT ||
+        state == PLAYER_STATE_DELAYED_SLIDE_IN || (u32) (state - PLAYER_STATE_CATCH_HOLD) <= 3) {
         return TRUE;
     }
     return FALSE;
@@ -143,10 +144,10 @@ s32 Player::GetStepFgm(s32 terrain) {
 }
 
 s32 Player::IsControlDone() {
-    if (mState == 9) {
+    if (mState == PLAYER_STATE_POSE) {
         return 0;
     }
-    if (mState == 10) {
+    if (mState == PLAYER_STATE_HELD_POSE) {
         return 0;
     }
     return Character::IsControlDone();

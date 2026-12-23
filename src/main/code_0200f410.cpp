@@ -723,7 +723,7 @@ void Player::SetMemberIndex(s32 memberIndex) {
 }
 
 BOOL ShouldSkipUpdate(Player *character) {
-    if (character->mState == 37) {
+    if (character->mState == PLAYER_STATE_LAUNCH) {
         return FALSE;
     }
     if (character->mState == 36) {
@@ -1290,7 +1290,7 @@ s32 Player::FaceDownAndEnableTurn() {
 BOOL Player::TryStartJump() {
     s32 angleDiff;
     s32 cellFlags;
-    if (mTerrainEnabled != 0 && mState != 0x26 && mState != 0x28) {
+    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_JUMP_START && mState != PLAYER_STATE_LANDING) {
         cellFlags = mCollisionBits;
         if (cellFlags & 0x100) {
             angleDiff = WrapPlayerHeading(0x3244 - GetHeading());
@@ -1364,7 +1364,7 @@ BOOL Player::TryStartJump() {
 }
 
 BOOL Player::TryJumpDown() {
-    if (mTerrainEnabled != 0 && mState != 40 && (mCollisionBits & 0x20)) {
+    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x20)) {
         s32 angleDiff = 0x3244 - GetHeading();
         if (angleDiff > 0x3244) {
             angleDiff -= ((angleDiff + 0x3244) / 0x6488) * 0x6488;
@@ -1396,7 +1396,7 @@ BOOL Player::TryStartFall() {
     if (mFallDisabled != 0) {
         return FALSE;
     }
-    if (mTerrainEnabled != 0 && mState != 40 && (mCollisionBits & 0x40) && SetupFall() != 0) {
+    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x40) && SetupFall() != 0) {
         EnterState45();
         return TRUE;
     }
@@ -1451,7 +1451,9 @@ BOOL ModeMgr::IsDraggingOrHelping() {
 }
 
 BOOL Player::TryUseLadder() {
-    if (mTerrainEnabled != 0 && mState != 7 && mState != 34 && mState != 35 && mState != 30 && mState != 31) {
+    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LADDER && mState != PLAYER_STATE_LADDER_UP &&
+        mState != PLAYER_STATE_LADDER_DOWN && mState != PLAYER_STATE_LADDER_WAIT &&
+        mState != PLAYER_STATE_LADDER_DOWN_WAIT) {
         if (mCollisionBits & 4) {
             return FALSE;
         }
@@ -1503,7 +1505,7 @@ BOOL Player::TryUseLadder() {
 
 BOOL Player::TryEnterState63() {
     if (mAccessMap != NULL && mAccessMap->mMapId == 61 && mTerrainEnabled != 0 &&
-        (mState == 1 || ((u32) (mState - 3) <= 3)) && FaceDownAndEnableTurn() != 0) {
+        (mState == PLAYER_STATE_REST || ((u32) (mState - PLAYER_STATE_TURN) <= 3)) && FaceDownAndEnableTurn() != 0) {
         EnterState63();
         return TRUE;
     }
@@ -1878,7 +1880,7 @@ void Player::ResetStateFields() {
 }
 
 void Player::EnterRestState() {
-    mState = 1;
+    mState = PLAYER_STATE_REST;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -1887,7 +1889,7 @@ void Player::EnterRestState() {
 }
 
 void Player::EnterState2() {
-    mState = 2;
+    mState = PLAYER_STATE_SECOND_POSE;
     mStateFrames = 0;
     SetMotion(20);
     ResetStateFields();
@@ -1896,7 +1898,7 @@ void Player::EnterState2() {
 }
 
 void Player::EnterState3() {
-    mState = 3;
+    mState = PLAYER_STATE_TURN;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -1905,7 +1907,7 @@ void Player::EnterState3() {
 }
 
 void Player::EnterWalkState() {
-    mState = 4;
+    mState = PLAYER_STATE_WALK;
     mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
@@ -1914,7 +1916,7 @@ void Player::EnterWalkState() {
 }
 
 void Player::EnterState5() {
-    mState = 5;
+    mState = PLAYER_STATE_RUN;
     mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
@@ -1924,7 +1926,7 @@ void Player::EnterState5() {
 }
 
 void Player::EnterState6() {
-    mState = 6;
+    mState = PLAYER_STATE_RUN_DECEL;
     mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
@@ -1934,7 +1936,7 @@ void Player::EnterState6() {
 }
 
 void Player::EnterLadderState() {
-    mState = 7;
+    mState = PLAYER_STATE_LADDER;
     mStateFrames = 0;
     SetMotion(8);
     ResetStateFields();
@@ -1946,7 +1948,7 @@ void Player::EnterLadderUpState() {
     Unk0200fe80A newPosition;
     Vec3 ladderEnd;
     Vec3 startPosition;
-    mState = 34;
+    mState = PLAYER_STATE_LADDER_UP;
     mStateFrames = 0;
     SetMotion(9);
     ResetStateFields();
@@ -1968,7 +1970,7 @@ void Player::EnterLadderUpState() {
 void Player::EnterLadderDownState() {
     Vec3 ladderEnd;
     Vec3 startPosition;
-    mState = 35;
+    mState = PLAYER_STATE_LADDER_DOWN;
     mStateFrames = 0;
     SetMotion(10);
     ResetStateFields();
@@ -1983,7 +1985,7 @@ void Player::EnterLadderDownState() {
 }
 
 void Player::EnterState30() {
-    mState = 30;
+    mState = PLAYER_STATE_LADDER_WAIT;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -1994,7 +1996,7 @@ void Player::EnterState30() {
 }
 
 void Player::EnterState31() {
-    mState = 31;
+    mState = PLAYER_STATE_LADDER_DOWN_WAIT;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -2005,7 +2007,7 @@ void Player::EnterState31() {
 }
 
 void Player::EnterState38() {
-    mState = 38;
+    mState = PLAYER_STATE_JUMP_START;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -2014,7 +2016,7 @@ void Player::EnterState38() {
 }
 
 void Player::EnterState39() {
-    mState = 39;
+    mState = PLAYER_STATE_JUMP;
     mStateFrames = 0;
     SetMotion(3);
     ResetStateFields();
@@ -2022,7 +2024,7 @@ void Player::EnterState39() {
 }
 
 void Player::EnterState41() {
-    mState = 41;
+    mState = PLAYER_STATE_JUMP_DOWN;
     mStateFrames = 0;
     SetMotion(7);
     ResetStateFields();
@@ -2053,7 +2055,7 @@ void Player::EnterState44() {
 }
 
 void Player::EnterState45() {
-    mState = 45;
+    mState = PLAYER_STATE_FALL;
     mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
@@ -2062,7 +2064,7 @@ void Player::EnterState45() {
 }
 
 void Player::EnterLandingState(u32 frames) {
-    mState = 40;
+    mState = PLAYER_STATE_LANDING;
     mStateFrames = 0;
     SetMotion(11);
     ResetStateFields();
@@ -2071,7 +2073,7 @@ void Player::EnterLandingState(u32 frames) {
 }
 
 void Player::EnterStandLandingState(u32 frames) {
-    mState = 40;
+    mState = PLAYER_STATE_LANDING;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -2081,7 +2083,7 @@ void Player::EnterStandLandingState(u32 frames) {
 }
 
 void Player::EnterDamageStateStill() {
-    mState = 46;
+    mState = PLAYER_STATE_DAMAGE;
     mStateFrames = 0;
     SetMotion(5);
     ResetStateFields();
@@ -2092,7 +2094,7 @@ void Player::EnterDamageStateStill() {
 }
 
 void Player::EnterDamageState(Vec3 *push, s32 gravity) {
-    mState = 46;
+    mState = PLAYER_STATE_DAMAGE;
     mStateFrames = 0;
     SetMotion(5);
     ResetStateFields();
@@ -2109,7 +2111,7 @@ void Player::EnterDamageState(Vec3 *push, s32 gravity) {
 }
 
 void Player::EnterRideDamageStateStill() {
-    mState = 23;
+    mState = PLAYER_STATE_RIDE_DAMAGE;
     mStateFrames = 0;
     SetMotion(16);
     ResetStateFields();
@@ -2120,7 +2122,7 @@ void Player::EnterRideDamageStateStill() {
 }
 
 void Player::EnterRideDamageState(Vec3 *push, s32 gravity) {
-    mState = 23;
+    mState = PLAYER_STATE_RIDE_DAMAGE;
     mStateFrames = 0;
     SetMotion(16);
     ResetStateFields();
@@ -2136,7 +2138,7 @@ void Player::EnterRideDamageState(Vec3 *push, s32 gravity) {
 }
 
 void Player::EnterState47() {
-    mState = 47;
+    mState = PLAYER_STATE_DAMAGE_FALL;
     mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
@@ -2194,7 +2196,7 @@ void Player::EnterState49(Vec3 *push) {
 }
 
 void Player::EnterState50(Vec3 *push) {
-    mState = 50;
+    mState = PLAYER_STATE_PUSH_BACK;
     mStateFrames = 0;
     SetMotion(6);
     ResetStateFields();
@@ -2215,7 +2217,7 @@ void Player::EnterState50(Vec3 *push) {
 }
 
 void Player::EnterState51() {
-    mState = 51;
+    mState = PLAYER_STATE_PUSH_BACK_WAIT;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -2226,7 +2228,7 @@ void Player::EnterState51() {
 }
 
 void Player::EnterState20() {
-    mState = 20;
+    mState = PLAYER_STATE_RIDE_STAND;
     mStateFrames = 0;
     SetMotion(14);
     ResetStateFields();
@@ -2235,7 +2237,7 @@ void Player::EnterState20() {
 }
 
 void Player::EnterState21() {
-    mState = 21;
+    mState = PLAYER_STATE_RIDE_WALK;
     mStateFrames = 0;
     SetMotion(15);
     ResetStateFields();
@@ -2245,7 +2247,7 @@ void Player::EnterState21() {
 }
 
 void Player::EnterState18() {
-    mState = 18;
+    mState = PLAYER_STATE_RIDE_WAIT;
     mStateFrames = 0;
     SetMotion(1);
     ResetStateFields();
@@ -2254,7 +2256,7 @@ void Player::EnterState18() {
 }
 
 void Player::EnterState19() {
-    mState = 19;
+    mState = PLAYER_STATE_RIDE_MOUNT;
     mStateFrames = 0;
     SetMotion(12);
     ResetStateFields();
@@ -2264,7 +2266,7 @@ void Player::EnterState19() {
 
 void Player::EnterState22() {
     ReleaseRide();
-    mState = 22;
+    mState = PLAYER_STATE_RIDE_JUMP_OFF;
     mStateFrames = 0;
     SetMotion(7);
     ResetStateFields();
