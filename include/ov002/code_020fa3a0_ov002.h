@@ -829,11 +829,11 @@ public:
     /* bf96 */ u8 pad_bf96[0x2];
     /* bf98 */ s32 mMenuRequest;
     /* bf9c */ union {
-        s32 mUnk_bf9c;
+        s32 mMenuRequestSpecies;
         u16 mUnk_bf9cB[2];
     };
     /* bfa0 */ union {
-        s32 mUnk_bfa0;
+        s32 mMenuRequestEntryNo;
         u8 mUnk_bfa0B;
     };
     /* bfa4 */ FieldPlayer *mPlayers[1];

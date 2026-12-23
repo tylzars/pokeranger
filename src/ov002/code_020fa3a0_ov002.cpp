@@ -421,8 +421,8 @@ BOOL ModeField::RequestMenu(s32 request, s32 arg, s32 arg2, s32 flag) {
         case 6:
         case 7:
         case 8:
-            mUnk_bf9c = arg;
-            mUnk_bfa0 = arg2;
+            mMenuRequestSpecies = arg;
+            mMenuRequestEntryNo = arg2;
             break;
         case 10:
         case 11:
@@ -446,19 +446,19 @@ void ModeField::UpdateMenuRequest() {
     r = 0;
     switch (mMenuRequest) {
         case 5:
-            func_02070a8c(data_020f4724, 4, mUnk_bf9c, mUnk_bfa0, 0);
+            func_02070a8c(data_020f4724, 4, mMenuRequestSpecies, mMenuRequestEntryNo, 0);
             r = 1;
             break;
         case 6:
-            func_02070a8c(data_020f4724, 4, mUnk_bf9c, mUnk_bfa0, 1);
+            func_02070a8c(data_020f4724, 4, mMenuRequestSpecies, mMenuRequestEntryNo, 1);
             r = 1;
             break;
         case 7:
-            func_02070a8c(data_020f4724, 3, mUnk_bf9c, mUnk_bfa0, 0);
+            func_02070a8c(data_020f4724, 3, mMenuRequestSpecies, mMenuRequestEntryNo, 0);
             r = 1;
             break;
         case 8:
-            func_02070a8c(data_020f4724, 5, mUnk_bf9c, mUnk_bfa0, 0);
+            func_02070a8c(data_020f4724, 5, mMenuRequestSpecies, mMenuRequestEntryNo, 0);
             r = 1;
             break;
         case 1:
@@ -482,8 +482,8 @@ void ModeField::UpdateMenuRequest() {
             r = 1;
             break;
         case 2: {
-            s32 y = mUnk_bfa0;
-            s32 x = mUnk_bf9c;
+            s32 y = mMenuRequestEntryNo;
+            s32 x = mMenuRequestSpecies;
             MenuBase *p = data_020f4724->mUnk_09c;
             if (p != 0) {
                 p->RequestMenuPokemonChange(x, y);
@@ -8453,13 +8453,13 @@ static inline Map *FindLoadedMap(MapMgr *mapMgr, s32 mapId) {
 }
 
 static inline void StoreMapChange(FieldPlayer *fieldPlayer, s32 mapId, const char *recordName, const Vec3 &pos,
-                                  u8 mapExitKind, u8 exitKind, BgAnimCommand *record, u8 paletteId) {
+                                  u8 mapExitKind, u8 exitKind, BgAnimCommand *bgAnim, u8 fgmSequenceId) {
     fieldPlayer->mNextMapId = mapId;
     func_020d59ac(fieldPlayer->mNextRecordName, recordName);
     fieldPlayer->mMapExitKind = mapExitKind;
-    fieldPlayer->mExitFgmSequenceId = paletteId;
+    fieldPlayer->mExitFgmSequenceId = fgmSequenceId;
     fieldPlayer->mExitKind = exitKind;
-    fieldPlayer->mExitBgAnim = record;
+    fieldPlayer->mExitBgAnim = bgAnim;
     fieldPlayer->mNextArrivalKind = 0;
     SetCharacterHandle(&fieldPlayer->mCarriedCharacter, NULL);
     fieldPlayer->mExitPos.x = pos.x;
@@ -10689,27 +10689,27 @@ void CharacterJump::Update() {
 void FieldPlayer::CreateTrial() {
     TrialHeapSettings heapState;
     EncountWipeParams wipeParams;
-    s32 entryOffset = mTrialParams.mTrialId;
-    s32 r7;
-    s32 r4;
+    s32 trialId = mTrialParams.mTrialId;
+    s32 prevSoundSeqId;
+    s32 trialSoundSeqId;
     EncountWipe *wipe;
-    if (gTrialData->mTable[entryOffset].mKeepsDataFiles == 0) {
+    if (gTrialData->mTable[trialId].mKeepsDataFiles == 0) {
         SetDeleteOnRelease(GetDataFileCache(), 1);
     }
     u8 z = 0;
     mTrialResult.mCleared = z;
     mTrialResult.mUnk_01 = z;
-    if (gTrialData->mTable[entryOffset].mKeepsBestResults != 0) {
+    if (gTrialData->mTable[trialId].mKeepsBestResults != 0) {
         z = 1;
     }
     mTrialResult.mKeepsBestResults = z;
     mTrialResult.mUnk_03 = 0;
-    r7 = gModeMgr->GetSoundSeqId();
+    prevSoundSeqId = gModeMgr->GetSoundSeqId();
     mTrial = new Trial(&mTrialParams);
     StartTrial(mTrial);
-    r4 = mTrial->mSoundSeqId;
-    if (gTrialData->mTable[entryOffset].mEncountKind != 0) {
-        switch (gTrialData->mTable[entryOffset].mEncountKind) {
+    trialSoundSeqId = mTrial->mSoundSeqId;
+    if (gTrialData->mTable[trialId].mEncountKind != 0) {
+        switch (gTrialData->mTable[trialId].mEncountKind) {
             case 1:
                 if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]].mPlayerKind == 0) {
                     wipeParams.mKind = 0;
@@ -10723,8 +10723,8 @@ void FieldPlayer::CreateTrial() {
         }
         wipeParams.mMap = mMap;
         wipeParams.mCaptureMap = GetTrialMap(mTrial);
-        if (r4 != -65536) {
-            wipeParams.mSoundSeqId = r4;
+        if (trialSoundSeqId != -65536) {
+            wipeParams.mSoundSeqId = trialSoundSeqId;
         } else {
             wipeParams.mSoundSeqId = 0xe100d;
         }
@@ -10745,7 +10745,7 @@ void FieldPlayer::CreateTrial() {
                 object = object->mNext;
             }
         }
-        wipeParams.mTextId = gTrialData->mTable[entryOffset].mEncountTextId;
+        wipeParams.mTextId = gTrialData->mTable[trialId].mEncountTextId;
         heapState.mAllocFromLow = 0;
         HSN::HeapExpBase *heap = gHeapMgr->mCurrentHeap;
         heapState.mHeap = heap;
@@ -10757,11 +10757,11 @@ void FieldPlayer::CreateTrial() {
         heapState.mHeap->mAlignment = heapState.mSavedAlignment;
         mEncountWipe = wipe;
     } else {
-        mTrialSoundSeqId = r4;
+        mTrialSoundSeqId = trialSoundSeqId;
         if (IsMainScreenFadedOut(mModeField) == 0) {
             StartMainFadeToBlack(mModeField, 60);
         }
-        if (r4 != -65536 && r7 != r4) {
+        if (trialSoundSeqId != -65536 && prevSoundSeqId != trialSoundSeqId) {
             mModeField->StopCurrentSoundSeq(40);
         }
     }
