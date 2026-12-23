@@ -1,6 +1,138 @@
 #include "main/code_0201d0dc.h"
+#include "main/code_0201d69c.h"
+#include "main/code_02029284.h"
+#include "main/code_0201d678.h"
+#include "main/code_0201d528.h"
+#include "main/code_0201d5c4.h"
+#include "main/code_020b20e8.h"
+#include "main/code_0201d4e4.h"
+#include "main/code_0201d5a8.h"
+#include "main/code_0201d38c.h"
+
+// A class of this file whose code is not in the game: only the type records of its bases and its copies of Obj's inline
+// functions are left. Its name and its constructor's body are not known.
+class UnusedObj : public ObjBase {
+public:
+    UnusedObj();
+};
+
+UnusedObj::UnusedObj() : ObjBase(0, 0) {}
 
 #pragma thumb off
+
+BgHandle::BgHandle() {
+    mIsRegistered = FALSE;
+    mIsSetUp = FALSE;
+    mBg = -1;
+    mPriority = 0x1000;
+}
+
+void ResetBgHandle(BgHandle *handle) {
+    SetBgHandleRegistered(handle, FALSE);
+    handle->mBg = -1;
+    handle->mPriority = 0x1000;
+}
+
+BgHandle::~BgHandle() {
+    ResetBgHandle(this);
+}
+
+void SetBgHandleBg(BgHandle &handle, s32 bgNumber) {
+    SetBgHandleRegistered(&handle, FALSE);
+    handle.mBg = bgNumber;
+    SetBgHandleRegistered(&handle, TRUE);
+}
+
+void ActivateBgHandle(BgHandle &handle) {
+    ActivateBgHandleInTable(gBgHandleEntries, &handle);
+}
+
+void DeactivateBgHandle(BgHandle &handle) {
+    DeactivateBgHandleInTable(gBgHandleEntries, &handle);
+}
+
+void SetBgHandleRegistered(BgHandle *handle, BOOL registered) {
+    if (registered) {
+        if (handle->mIsRegistered == 0) {
+            AddBgHandle(gBgHandleEntries, handle);
+        }
+        handle->mIsRegistered = TRUE;
+    } else {
+        if (handle->mIsRegistered != 0) {
+            if (handle->mIsRegistered != 0 ? handle->mIsSetUp : 0) {
+                DeactivateBgHandle(*handle);
+            }
+            RemoveBgHandle(gBgHandleEntries, handle);
+        }
+        handle->mIsRegistered = FALSE;
+    }
+}
+
+BgHandleEntry *gBgHandleEntries;
+
+BgHandleTable::BgHandleTable() {
+    s32 i;
+    gBgHandleEntries = mEntries;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        mEntries[i].mHandle = NULL;
+        mEntries[i].mRank = 0;
+    }
+}
+
+BgHandleTable::~BgHandleTable() {
+    gBgHandleEntries = NULL;
+}
+
+void AddBgHandle(BgHandleEntry *table, BgHandle *handle) {
+    s32 maxRank;
+    s32 i;
+
+    maxRank = -1;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle != NULL && handle->mBg == table[i].mHandle->mBg) {
+            if (table[i].mRank > maxRank) {
+                maxRank = table[i].mRank;
+            }
+        }
+    }
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle == NULL) {
+            table[i].mHandle = handle;
+            table[i].mRank = maxRank + 1;
+            handle->mIsRegistered = TRUE;
+            return;
+        }
+    }
+}
+
+void RemoveBgHandle(BgHandleEntry *table, BgHandle *handle) {
+    s32 rank;
+    s32 i;
+
+    if ((handle->mIsRegistered != 0 ? handle->mIsSetUp : 0) != 0) {
+        DeactivateBgHandle(*handle);
+    }
+    rank = -1;
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle == handle) {
+            rank = table[i].mRank;
+            table[i].mHandle = NULL;
+            table[i].mRank = 0;
+            handle->mIsRegistered = FALSE;
+            break;
+        }
+    }
+    if (rank == -1) {
+        return;
+    }
+    for (i = 0; i < BG_HANDLE_ENTRY_COUNT; i++) {
+        if (table[i].mHandle != NULL && handle->mBg == table[i].mHandle->mBg) {
+            if (table[i].mRank > rank) {
+                table[i].mRank--;
+            }
+        }
+    }
+}
 
 void ActivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
     s32 rank;
@@ -94,3 +226,5 @@ void DeactivateBgHandleInTable(BgHandleEntry *table, BgHandle *handle) {
 void BgHandle::ReleaseBg() {}
 
 void BgHandle::SetupHandleBg() {}
+
+#pragma thumb on

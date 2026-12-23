@@ -1,14 +1,61 @@
 #include "main/code_020b5bec.h"
-#include "main/code_020b5504.h"
-#include "main/code_020621d8.h"
-#include "main/code_020b6508.h"
-#include "code_020c833c.h"
-#include "code_020c52ec.h"
-#include "main/code_020b62ac.h"
 #include "main/code_020b60f8.h"
+#include "main/code_020b5504.h"
+#include "main/code_020b6508.h"
+#include "main/code_0206fd84.h"
+#include "code_020c52ec.h"
+#include "code_020c833c.h"
+#include "main/code_020621d8.h"
+#include "main/code_020b62ac.h"
 #include "main/code_02001184.h"
 
 #pragma thumb off
+
+#pragma optimize_for_size off
+
+void UploadOrQueueTexture(TextureVram *handle, VramRef *ref, s32 format, const void *texels, u32 size,
+                          TexturePiece *pieces, s32 indexSize) {
+    u32 address = ref->mBlock->mStart;
+    if (!(handle->mFlags & TEXTURE_VRAM_UPLOAD_NOW)) {
+        gCallQueue->QueueCall(QUEUED_CALL_START_TEXTURE_UPLOAD);
+        if (format == TEXTURE_FORMAT_TWO_PART) {
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, texels, address, size);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, pieces, (address >> 1) + 0x20000, indexSize);
+        } else if (pieces != NULL) {
+            do {
+                gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, pieces->mData, address + pieces->mOffset,
+                                               pieces->mSize);
+                if (pieces->mSize + pieces->mOffset >= size) {
+                    break;
+                }
+                pieces++;
+            } while (1);
+        } else {
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, texels, address, size);
+        }
+        gCallQueue->QueueCall(QUEUED_CALL_FINISH_TEXTURE_UPLOAD);
+    } else {
+        MI_WaitDma(GXi_DmaId);
+        GX_BeginLoadTex();
+        if (format == TEXTURE_FORMAT_TWO_PART) {
+            GX_LoadTex(texels, address, size);
+            GX_LoadTex(pieces, (address >> 1) + 0x20000, indexSize);
+        } else if (pieces != NULL) {
+            do {
+                GX_LoadTex(pieces->mData, address + pieces->mOffset, pieces->mSize);
+                if (pieces->mSize + pieces->mOffset >= size) {
+                    break;
+                }
+                pieces++;
+            } while (1);
+        } else {
+            GX_LoadTex(texels, address, size);
+        }
+        GX_EndLoadTex();
+        handle->mFlags |= TEXTURE_VRAM_TEXTURE_UPLOADED;
+    }
+}
+
 #pragma optimize_for_size off
 
 void UploadOrQueuePalette(TextureVram *handle, VramRef *ref, const void *source, u32 size) {
@@ -31,9 +78,11 @@ void UploadOrQueuePalette(TextureVram *handle, VramRef *ref, const void *source,
         handle->mFlags |= TEXTURE_VRAM_PALETTE_UPLOADED;
     }
 }
+
 #pragma thumb on
 
 #pragma optimize_for_size off
+
 #pragma thumb off
 
 u32 UploadVramTexture(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
@@ -46,9 +95,7 @@ u32 UploadVramTexture(TextureVram *handle, s32 format, const void *texels, u32 s
         return UploadSharedTextureFromEnd(handle, format, texels, size, pieces, indexSize);
     }
 }
-#pragma thumb on
 
-#pragma thumb off
 #pragma optimize_for_size off
 
 u32 UploadVramPalette(TextureVram *handle, const void *source, u32 size) {
@@ -67,9 +114,7 @@ u32 UploadVramPalette(TextureVram *handle, const void *source, u32 size) {
     }
     return UploadSharedPaletteFromEnd(handle, source, size);
 }
-#pragma thumb on
 
-#pragma thumb off
 #pragma optimize_for_size off
 
 static inline VramRef *FindTextureRefForward(TextureVramMgr *const *manager, const void *source) {
@@ -102,9 +147,11 @@ u32 UploadSharedTextureFromStart(TextureVram *handle, s32 format, const void *te
     handle->mTexture = ref;
     return ref->mBlock->mStart;
 }
+
 #pragma thumb on
 
 #pragma optimize_for_size off
+
 #pragma thumb off
 
 static inline VramRef *FindPaletteRefForward(TextureVramMgr *const *manager, const void *source) {
@@ -141,9 +188,7 @@ u32 UploadSharedPaletteFromStart(TextureVram *handle, const void *source, u32 si
     handle->mPalette = ref;
     return ref->mBlock->mStart;
 }
-#pragma thumb on
 
-#pragma thumb off
 #pragma optimize_for_size off
 
 // The head ref has no mPrev, so only the newest ref is compared.
@@ -177,9 +222,11 @@ u32 UploadSharedTextureFromEnd(TextureVram *handle, s32 format, const void *texe
     handle->mTexture = ref;
     return ref->mBlock->mStart;
 }
+
 #pragma thumb on
 
 #pragma optimize_for_size off
+
 #pragma thumb off
 
 // The head ref has no mPrev, so only the newest ref is compared.
@@ -217,9 +264,11 @@ u32 UploadSharedPaletteFromEnd(TextureVram *handle, const void *source, u32 size
     handle->mPalette = ref;
     return ref->mBlock->mStart;
 }
+
 #pragma thumb on
 
 #pragma optimize_for_size off
+
 #pragma thumb off
 
 u32 UploadAllocatedTexture(TextureVram *handle, s32 format, const void *texels, u32 size, TexturePiece *pieces,
@@ -231,9 +280,6 @@ u32 UploadAllocatedTexture(TextureVram *handle, s32 format, const void *texels, 
     UploadOrQueueTexture(handle, ref, format, texels, size, pieces, indexSize);
     return ref->mBlock->mStart;
 }
-#pragma thumb on
-
-#pragma thumb off
 
 u32 UploadAllocatedPalette(TextureVram *handle, const void *source, u32 size) {
     if ((handle->mFlags & TEXTURE_VRAM_LARGE_PALETTE) == 0) {
@@ -248,4 +294,5 @@ u32 UploadAllocatedPalette(TextureVram *handle, const void *source, u32 size) {
     UploadOrQueuePalette(handle, ref, source, size);
     return ref->mBlock->mStart;
 }
+
 #pragma thumb on

@@ -6310,7 +6310,7 @@ gShakePattern1Steps kind:data(any) addr:0x020de250 local
 gShakePattern2Steps kind:data(any) addr:0x020de29c local
 gShakePattern3Steps kind:data(any) addr:0x020de324 local
 gShakePattern4Steps kind:data(any) addr:0x020de3b8 local
-@6142 kind:data(any) addr:0x020de458 local
+@6791 kind:data(any) addr:0x020de458 local
 gBeamJitterByVariant kind:data(any) addr:0x020de478 local
 gEmptyWazaKinds kind:data(any) addr:0x020de488 local
 @16643 kind:data(any) addr:0x020de48c local
