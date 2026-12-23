@@ -23,6 +23,7 @@
 #include "main/code_02067cc0.h"
 #include "main/code_020b132c.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020b7ce0.h"
 
 Pokemon *Pokemon::StateFindNearestFollower() {
     Pokemon *object;

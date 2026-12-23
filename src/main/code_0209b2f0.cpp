@@ -2512,7 +2512,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
             request.mCaptureMapId = requestValue;
         }
         if (captureValue == -1) {
-            captureValue = 0x91003;
+            captureValue = SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_CAPTURE01);
         }
         request.mCaptureSeqId = captureValue;
         gModeMgr->RequestCapture(&request);
@@ -2566,7 +2566,7 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
         request.mCaptureMapId = requestValue;
     }
     if (captureValue == -1) {
-        captureValue = 0x91003;
+        captureValue = SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_CAPTURE01);
     }
     request.mCaptureSeqId = captureValue;
     gModeMgr->RequestCapture(&request);
@@ -4641,7 +4641,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
         case SCRIPT_SOUND_SET_OVERRIDE_SEQ: {
             s32 x = mStack[mStackTop--];
             if (x == 0x270f) {
-                x = 0x11000;
+                x = SOUND_SEQ_ID(GROUP_BGMOFF, SEQ_BGMOFF);
             }
             gModeMgr->SetOverrideSoundSeq(x, 0);
             mStack[++mStackTop] = 0;

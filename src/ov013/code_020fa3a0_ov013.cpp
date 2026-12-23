@@ -189,10 +189,10 @@ static SubBgFileNames gSubBgFileNames[] = {
 static u16 gBlankText[] = L" ";
 
 static EggCommand gEggScript5[26] = {
-    {1, 0, 4096, 4096}, {2, 0, 30, 0},      {3, 0, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 1820, 0},
-    {0, 1, 0, 0},       {3, 0, 3641, 0},    {0, 1, 0, 0}, {3, 0, 6372, 0}, {0, 1, 0, 0},   {3, 0, 10012, 0},
-    {0, 1, 0, 0},       {3, 0, 64625, 0},   {0, 1, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},   {3, 0, 0, 0},
-    {0, 0x26, 0, 0},    {1, 0, 4608, 3712}, {0, 8, 0, 0}, {4, 0, 0, 361},  {5, 0, 0, 146}, {1, 0, 3264, 4928},
+    {1, 0, 4096, 4096}, {2, 0, 30, 0},      {3, 0, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},      {3, 0, 1820, 0},
+    {0, 1, 0, 0},       {3, 0, 3641, 0},    {0, 1, 0, 0}, {3, 0, 6372, 0}, {0, 1, 0, 0},      {3, 0, 10012, 0},
+    {0, 1, 0, 0},       {3, 0, 64625, 0},   {0, 1, 0, 0}, {3, 0, 910, 0},  {0, 1, 0, 0},      {3, 0, 0, 0},
+    {0, 0x26, 0, 0},    {1, 0, 4608, 3712}, {0, 8, 0, 0}, {4, 0, 0, 361},  {5, 0, 0, SE_EGG}, {1, 0, 3264, 4928},
     {0, 0xc, 0, 0},     {8, 0, 0, 0},
 };
 
@@ -1894,7 +1894,7 @@ ModeCommu::ModeCommu()
             }
         }
     }
-    RequestSeq(0x001d101a, 0);
+    RequestSeq(SOUND_SEQ_ID(GROUP_COLOSSEUM, SEQ_COLOSSEUM), 0);
     FadeInMainScreen(0x3c);
     FadeInSubScreen(0x3c);
     gModeCommu = this;
@@ -4433,7 +4433,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
     PlaceDayCountObj();
     switch (mStep) {
         case 0:
-            RequestSeq(0x00461028, 20);
+            RequestSeq(SOUND_SEQ_ID(GROUP_COMMU, SEQ_EGG), 20);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 30, 16, 16);
             mEggs.SetAllStates(1);
             LoadMainBg1("mainmenu/menu_rnet5.dat", 128, 0);
@@ -5665,7 +5665,7 @@ void ModeCommu::ReturnToTopMenu() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     SetState(COMMU_STATE_TOP_MENU);
-    RequestSeq(0x001d101a, 20);
+    RequestSeq(SOUND_SEQ_ID(GROUP_COLOSSEUM, SEQ_COLOSSEUM), 20);
     mCommuChars.SetAllStates(CHAR_STATE_ENTER);
 }
 

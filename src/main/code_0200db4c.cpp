@@ -6,6 +6,7 @@
 #include "main/code_020567c4.h"
 #include "main/code_0201dba4.h"
 #include "main/sin_cos.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb off
 
@@ -127,8 +128,8 @@ s32 Player::GetStepFgm(s32 terrain) {
     switch (mRideKind) {
         case PLAYER_RIDE_KIND_DODO:
         case PLAYER_RIDE_KIND_DODORIO:
-            if (fgm != 0x40) {
-                fgm = 0x51;
+            if (fgm != SE_GLASS04) {
+                fgm = SE_DOHDOH_STEP;
             }
     }
     return fgm;

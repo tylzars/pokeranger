@@ -1411,13 +1411,13 @@ BOOL IsOffLadder(Player *character) {
 
 s32 GetLadderStepFgm(s32 terrain) {
     if (terrain & 1) {
-        return 24;
+        return SE_PLAYER_FOOT_C;
     }
     if (terrain & 2) {
-        return 64;
+        return SE_GLASS04;
     }
     if (terrain & 0x200) {
-        return 26;
+        return SE_PLAYER_FOOT_E;
     }
     return 0;
 }

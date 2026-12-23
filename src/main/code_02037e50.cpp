@@ -22,6 +22,7 @@
 #include "main/code_020043d8.h"
 #include "code_020c1b28.h"
 #include "main/sin_cos.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb on
 

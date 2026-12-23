@@ -109,12 +109,14 @@ inline GlobalCollisionList::~GlobalCollisionList() {
 static const DamageEffectParams gDamageEffectParams[5] = {{0, 0, 0}, {4, 16, 1}, {8, 32, 1}, {12, 48, 1}, {16, 64, 1}};
 
 static const MapFgmSequenceParams gMapFgmSequences[7] = {
-    {1, {0, 74, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 74, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {3, {0, 73, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 73, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {5, {0, 69, 80, 73, 0, 0, 0, 0, 0, 0}, {0, 73, 65, 69, 0, 0, 0, 0, 0, 0}},
-    {7, {0, 68, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 68, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {9, {0, 144, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 145, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {6, {20, 69, 70, 73, 190, 73, 40, 69, 40, 65535}, {20, 69, 70, 73, 190, 73, 40, 69, 0, 0}},
+    {1, {0, SE_DOOR01, 0, 0, 0, 0, 0, 0, 0, 0}, {0, SE_DOOR01, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {3, {0, SE_DOOR02, 0, 0, 0, 0, 0, 0, 0, 0}, {0, SE_DOOR02, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {5, {0, SE_ELEVATOR, 80, SE_DOOR02, 0, 0, 0, 0, 0, 0}, {0, SE_DOOR02, 65, SE_ELEVATOR, 0, 0, 0, 0, 0, 0}},
+    {7, {0, SE_KAIDAN, 0, 0, 0, 0, 0, 0, 0, 0}, {0, SE_KAIDAN, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {9, {0, SE_FLD_WARP_ON, 0, 0, 0, 0, 0, 0, 0, 0}, {0, SE_FLD_WARP_OFF, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {6,
+     {20, SE_ELEVATOR, 70, SE_DOOR02, 190, SE_DOOR02, 40, SE_ELEVATOR, 40, 65535},
+     {20, SE_ELEVATOR, 70, SE_DOOR02, 190, SE_DOOR02, 40, SE_ELEVATOR, 0, 0}},
     {0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 };
 
@@ -4800,7 +4802,7 @@ void ReleaseLoadedMap(MapMgr *mapMgr, Map *map) {
 
 s32 GetMapSoundSeqId(MapMgr *mapMgr, s32 missionId, Map *map) {
     if (map != NULL && map->mIsCompe != 0) {
-        return 0xe100d;
+        return SOUND_SEQ_ID(GROUP_RANGER_TEST, SEQ_RANGER_TEST);
     }
     return mapMgr->mMapParams[missionId].mSoundSeqId;
 }

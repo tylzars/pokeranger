@@ -30,6 +30,7 @@
 #include "registers.h"
 #include "main/code_020b44a0.h"
 #include "main/code_020b494c.h"
+#include "main/code_020b7ce0.h"
 
 static char gIconCapcountDatName[] = "menu/icon_capcount.dat";
 static char gStandDescPrefix[] = "stand";
@@ -41,18 +42,18 @@ static char gStandDescPrefix[] = "stand";
 #define TELOP_ALPHA_MAX 0x1e000
 static const TelopRow gTelopTable[TELOP_COUNT] = {
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, {0}, 0},
-    {gIconCapcountDatName, gStandDescPrefix, 0, 138, 2, -1, 60, 1, 0, 0, {0}, 2},
-    {gIconCapcountDatName, gStandDescPrefix, 0, 138, 1, -1, 60, 1, 0, 0, {0}, 3},
-    {gIconCapcountDatName, gStandDescPrefix, 0, 138, 0, -1, 60, 1, 0, 0, {0}, 4},
-    {gIconCapcountDatName, gStandDescPrefix, 0, 139, 3, -1, 60, 1, 0, 0, {0}, 0},
-    {gIconCapcountDatName, gStandDescPrefix, 0, 137, 4, -1, 120, 1, 0, 0, {0}, 0},
+    {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_COUNT, 2, -1, 60, 1, 0, 0, {0}, 2},
+    {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_COUNT, 1, -1, 60, 1, 0, 0, {0}, 3},
+    {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_COUNT, 0, -1, 60, 1, 0, 0, {0}, 4},
+    {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_START, 3, -1, 60, 1, 0, 0, {0}, 0},
+    {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_TIMEUP, 4, -1, 120, 1, 0, 0, {0}, 0},
     {"telop/mission_clear.dat", gStandDescPrefix, 0, 0, 0, -1, 180, 1, 40, 0, {0}, 0},
     {"telop/classup.dat", gStandDescPrefix, 0, 0, 0, -1, 30, 0, 40, 20, {0}, 0},
     {"menu/icon_round.dat", gStandDescPrefix, 0, 0, 0, 1, 30, 1, 0, 0, {0}, 9},
-    {gIconCapcountDatName, gStandDescPrefix, 0, 139, 3, -1, 30, 1, 0, 0, {0}, 0},
-    {gIconCapcountDatName, gStandDescPrefix, 0, 137, 4, -1, 60, 1, 0, 0, {0}, 11},
-    {"menu/icon_fail.dat", gStandDescPrefix, 0, 28, 0, -1, 60, 1, 0, 0, {0}, 0},
-    {"menu/icon_pass.dat", gStandDescPrefix, 0, 16, 0, -1, 60, 1, 0, 0, {0}, 0},
+    {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_START, 3, -1, 30, 1, 0, 0, {0}, 0},
+    {gIconCapcountDatName, gStandDescPrefix, 0, SE_ARN_TIMEUP, 4, -1, 60, 1, 0, 0, {0}, 11},
+    {"menu/icon_fail.dat", gStandDescPrefix, 0, SE_COUNTDOWN_C, 0, -1, 60, 1, 0, 0, {0}, 0},
+    {"menu/icon_pass.dat", gStandDescPrefix, 0, SE_DRUMROLL_ACCENT, 0, -1, 60, 1, 0, 0, {0}, 0},
     {"menu/icon_levelup.dat", gStandDescPrefix, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
     {"menu/icon_levelmax.dat", gStandDescPrefix, 0, 0, 0, -1, 60, 1, 16, 0, {0}, 0},
     {"telop/title10.dat", gStandDescPrefix, 0, 0, 0, -1, 180, 1, 0, 0, {0}, 0},

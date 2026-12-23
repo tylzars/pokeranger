@@ -12,6 +12,7 @@
 #define GROUP_CAPTURE_BGM 9
 #define GROUP_CAPTURE_FGM 10
 #define GROUP_RANGER_TEST 14
+#define GROUP_COLOSSEUM 29
 #define GROUP_HARBOR 32
 #define GROUP_CHARACTER 40
 #define GROUP_TITLE_ARRANGE10 41
@@ -31,7 +32,9 @@
 #define SEQ_CAPTURE01 3
 #define SEQ_ENCOUNT02 9
 #define SEQ_RANGER_TEST 13
+#define SEQ_COLOSSEUM 26
 #define SEQ_CHARACTER 36
+#define SEQ_EGG 40
 #define SEQ_CAP_BRIDGE 44
 #define SEQ_MISSION_START 47
 #define SEQ_MISSION_CLEAR 48
@@ -49,12 +52,16 @@
 #define SE_CANCEL01 9
 #define SE_PLAYER_FOOT 11
 #define SE_TIMEUP 13
+#define SE_DRUMROLL_ACCENT 16
 #define SE_POKE_FOOT02 17
 #define SE_RESULT_STAR 18
 #define SE_FLYINGBALL 19
 #define SE_FLYINGBALL_HEAVY 20
 #define SE_FLYINGBALL_LIGHT 21
 #define SE_COUNTDOWN_B 22
+#define SE_PLAYER_FOOT_C 24
+#define SE_PLAYER_FOOT_E 26
+#define SE_COUNTDOWN_C 28
 #define SE_OPEN_A 29
 #define SE_CLOSE_A 30
 #define SE_OPEN_B 31
@@ -67,6 +74,8 @@
 #define SE_PEN_TEST_B 45
 #define SE_FALL 46
 #define SE_JUMP 47
+#define SE_KAKOMI01 48
+#define SE_KAKOMI06 53
 #define SE_CAP_SUCCESS 54
 #define SE_HEAL02 56
 #define SE_HEAL03 57
@@ -78,8 +87,12 @@
 #define SE_HAKU02 63
 #define SE_GLASS04 64
 #define SE_EAT03 65
+#define SE_KAIDAN 68
+#define SE_ELEVATOR 69
 #define SE_SUBMARINE 71
 #define SE_SONAR 72
+#define SE_DOOR02 73
+#define SE_DOOR01 74
 #define SE_FLAP 78
 #define SE_OP_EFFECT 79
 #define SE_TITLE_SE01 80
@@ -101,7 +114,36 @@
 #define SE_CON_FIND 134
 #define SE_CON_DOWNLOAD 135
 #define SE_CON_COMPLETE 136
+#define SE_ARN_TIMEUP 137
+#define SE_ARN_COUNT 138
+#define SE_ARN_START 139
+#define SE_FLD_WARP_ON 144
+#define SE_FLD_WARP_OFF 145
+#define SE_EGG 146
 #define SE_CAP_POKE_FOOT02 147
+
+// Sound effects of the waza sound archive (waza.sad)
+#define SE_WAZA_WARP 18
+#define SE_WAZA_VOICE 24
+#define SE_WAZA_HEAL 26
+#define SE_WAZA_POUDER 27
+#define SE_WAZA_EARTHSHAKE 43
+#define SE_WAZA_FLASH 46
+#define SE_WAZA_POISON_PEN01 47
+#define SE_WAZA_FIRE_PEN02 63
+#define SE_WAZA_FREEZE_PEN03 73
+#define SE_WAZA_ESP_PEN02 75
+#define SE_WAZA_EVILL_PEN01 76
+#define SE_WAZA_FLYING_PEN02 79
+#define SE_WAZA_EVIL_PEN03 81
+#define SE_WAZA_WARP_ON 83
+#define SE_WAZA_WARP_OFF 84
+#define SE_WAZA_PHANTOM 85
+#define SE_WAZA_KIDNAPS 86
+#define SE_WAZA_GST_WARP_ON 87
+#define SE_WAZA_GST_WARP_OFF 88
+#define SE_WAZA_TACKLE_CHARGE 90
+#define SE_WAZA_POP01 92
 
 // Streams
 #define STRM_TITLE 226

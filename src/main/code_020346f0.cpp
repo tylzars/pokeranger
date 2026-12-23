@@ -12,6 +12,7 @@
 #include "main/code_02047210.h"
 #include "main/code_0204307c.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020b7ce0.h"
 
 // Leave the map and report the character as gone
 void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {

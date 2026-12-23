@@ -6,6 +6,7 @@
 #include "main/code_0202c42c.h"
 #include "main/code_020935ec.h"
 #include "main/code_02047210.h"
+#include "main/code_020b7ce0.h"
 
 #pragma thumb off
 
@@ -92,7 +93,7 @@ void AddCharacterLoop(CaptureLine *line, BOOL isDrawnLoop, Pokemon *character, s
             Map *map = gMapMgr->mCurrentMap;
             map->AddCapture(character, 1);
             SetCharacterHandle(&line->mLoopedCharacters[slot].mCharacter, cleared);
-            value = 53;
+            value = SE_KAKOMI06;
         }
         if (*loopFgm < value) {
             *loopFgm = value;
@@ -103,8 +104,8 @@ void AddCharacterLoop(CaptureLine *line, BOOL isDrawnLoop, Pokemon *character, s
         if (IsCharacterHandleValid(loopedEntry) != FALSE) {
             character->mCaptureOrder = slot + 1;
             SetCharacterHandle(&loopedEntry->mCharacter, cleared);
-            if (*loopFgm < 53) {
-                *loopFgm = 53;
+            if (*loopFgm < SE_KAKOMI06) {
+                *loopFgm = SE_KAKOMI06;
             }
         }
     }
@@ -113,21 +114,21 @@ void AddCharacterLoop(CaptureLine *line, BOOL isDrawnLoop, Pokemon *character, s
 s32 GetLoopFgm(CaptureLine *line, s32 loopIndex, s32 neededIndex) {
     s32 remaining = neededIndex - loopIndex;
     if (remaining >= 5) {
-        return 48;
+        return SE_KAKOMI01;
     }
     if (neededIndex >= 6) {
         if (remaining >= 0) {
-            return 53 - remaining;
+            return SE_KAKOMI06 - remaining;
         }
-        return 48 + (-1 - remaining) % 5;
+        return SE_KAKOMI01 + (-1 - remaining) % 5;
     }
     if (loopIndex == neededIndex) {
-        return 53;
+        return SE_KAKOMI06;
     }
     if (loopIndex >= 6) {
         loopIndex = (loopIndex - 1) % 5;
     }
-    return 48 + loopIndex;
+    return SE_KAKOMI01 + loopIndex;
 }
 
 void UpdateRepeatLoops(CaptureLine *line) {

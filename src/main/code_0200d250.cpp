@@ -129,7 +129,7 @@ void Player::UpdateSounds() {
     MapFgmHandle *stateFgmHandle = &mFgmHandles[1];
     // A second channel holds the sound that goes with the current state.
     if (mState == PLAYER_STATE_AUTO_RUN) {
-        if (stateFgmHandle->IsNotPlayingNumber(97) != FALSE) {
+        if (stateFgmHandle->IsNotPlayingNumber(SE_SKATE) != FALSE) {
             stateFgmHandle->Stop(0);
             stateFgmHandle->Play(SE_SKATE);
             mStateFgmId = SE_SKATE;
@@ -146,7 +146,7 @@ void Player::UpdateSounds() {
                 move.y = 0;
                 NormalizeVec(&move);
                 if (VEC_DotProduct(&facing, &move) < 0) {
-                    if (stateFgmHandle->IsNotPlayingNumber(99) != FALSE) {
+                    if (stateFgmHandle->IsNotPlayingNumber(SE_SLIPTURN) != FALSE) {
                         stateFgmHandle->Stop(0);
                         stateFgmHandle->Play(SE_SLIPTURN);
                         mStateFgmId = SE_SLIPTURN;
