@@ -822,8 +822,8 @@ inline void *operator new(unsigned long a, CharacterMgr *b) {
     return FindFreeControl(b);
 }
 Unk02003260A *TakeFreeCharacter(CharacterMgr *mgr);
-class UnkStruct_02053f40;
-void UpdateCharacters(CharacterMgr *mgr, UnkStruct_02053f40 *views, s32 viewCount);
+class MapCamera;
+void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount);
 void UnlinkCharacter(CharacterMgr *mgr, Unk02003260A *character);
 void AddFreeCharacter(CharacterMgr *mgr, Unk02003260A *character);
 void AddActiveCharacter(CharacterMgr *mgr, Unk02003260A *character);

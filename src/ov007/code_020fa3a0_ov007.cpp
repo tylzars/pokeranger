@@ -299,18 +299,18 @@ ModeDistselect::ModeDistselect()
     mBrightness = 0;
     mState = 0;
     InitSaveData(&mSaveData);
-    mCamera.mUnk_40 = 2;
-    mCamera.mUnk_30 = gDistselectOrthoBounds.x;
-    mCamera.mUnk_34 = gDistselectOrthoBounds.y;
-    mCamera.mUnk_38 = gDistselectOrthoBounds.z;
-    mCamera.mUnk_3c = gDistselectOrthoBounds.wComponent;
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = gDistselectOrthoBounds.x;
+    mCamera.mBottom = gDistselectOrthoBounds.y;
+    mCamera.mFovSinOrLeft = gDistselectOrthoBounds.z;
+    mCamera.mFovCosOrRight = gDistselectOrthoBounds.wComponent;
     SetVec(&cameraPosition, 0, 0, 0x1000);
     SetCameraPosition(&mCamera, &cameraPosition);
     SetVec(&lookAt, 0, 0, 0);
     lookAtCopy.x = lookAt.x;
     lookAtCopy.y = lookAt.y;
     lookAtCopy.z = lookAt.z;
-    CopyVec(&mCamera.mUnk_10, &lookAtCopy);
+    CopyVec(&mCamera.mLookAt, &lookAtCopy);
     ClearDataFile(&pack);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/charmake_back.dat");
@@ -472,10 +472,10 @@ FactoryBase *ModeDistselect::UpdateMode() {
 }
 
 void ModeDistselect::DrawMode() {
-    if (mCamera.func_v0() != 0) {
+    if (mCamera.SetupView() != 0) {
         mHeroIcon.func_v6();
         mHeroineIcon.func_v6();
-        mCamera.func_v1();
+        mCamera.ReleaseView();
     }
 }
 

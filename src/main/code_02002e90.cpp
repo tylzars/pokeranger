@@ -12,55 +12,55 @@
 
 #pragma thumb on
 
-s32 func_02003128(CharacterMgr *a, u32 b) {
-    CharacterHandle *p;
+s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
+    CharacterHandle *handle;
     u32 i;
-    Unk02003260A *q;
+    Unk02003260A *characters;
     u32 j;
-    u32 c;
-    Unk02003260A *r;
+    u32 tag;
+    Unk02003260A *character;
 
-    if (b >= 0x4000) {
-        c = (u16) b;
-        p = a->mUnk_10;
-        for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0) {
-                if (GetCharacterHandleKind(p) == 3 || GetCharacterHandleKind(p) == 4) {
-                    if (c == GetCharacterHandleCharacterId(p)) {
+    if (characterId >= 0x4000) {
+        tag = (u16) characterId;
+        handle = mgr->mUnk_10;
+        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+            if (IsCharacterHandleValid(handle) != 0) {
+                if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
+                    if (tag == GetCharacterHandleCharacterId(handle)) {
                         return i;
                     }
                 }
             }
         }
-        q = a->mUnk_08;
-        for (j = 0; j < a->mUnk_04; j++) {
-            r = &q[j];
-            if (r->mUnk_04 != 0) {
-                if (r->vfunc_08() == 3 || r->vfunc_08() == 4) {
-                    if (c == r->mUnk_478) {
-                        return FindOrAddCharacterHandle(a, r);
+        characters = mgr->mUnk_08;
+        for (j = 0; j < mgr->mUnk_04; j++) {
+            character = &characters[j];
+            if (character->mUnk_04 != 0) {
+                if (character->vfunc_08() == 3 || character->vfunc_08() == 4) {
+                    if (tag == character->mUnk_478) {
+                        return FindOrAddCharacterHandle(mgr, character);
                     }
                 }
             }
         }
     } else {
-        p = a->mUnk_10;
-        for (i = 0; i < a->mUnk_04; i++, p++) {
-            if (IsCharacterHandleValid(p) != 0) {
-                if (GetCharacterHandleKind(p) == 3 || GetCharacterHandleKind(p) == 4) {
-                    if (b == GetCharacterHandleTypeId(p)) {
+        handle = mgr->mUnk_10;
+        for (i = 0; i < mgr->mUnk_04; i++, handle++) {
+            if (IsCharacterHandleValid(handle) != 0) {
+                if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
+                    if (characterId == GetCharacterHandleTypeId(handle)) {
                         return i;
                     }
                 }
             }
         }
-        q = a->mUnk_08;
-        for (j = 0; j < a->mUnk_04; j++) {
-            r = &q[j];
-            if (r->mUnk_04 != 0) {
-                if (r->vfunc_08() == 3 || r->vfunc_08() == 4) {
-                    if (b == r->vfunc_10()) {
-                        return FindOrAddCharacterHandle(a, r);
+        characters = mgr->mUnk_08;
+        for (j = 0; j < mgr->mUnk_04; j++) {
+            character = &characters[j];
+            if (character->mUnk_04 != 0) {
+                if (character->vfunc_08() == 3 || character->vfunc_08() == 4) {
+                    if (characterId == character->vfunc_10()) {
+                        return FindOrAddCharacterHandle(mgr, character);
                     }
                 }
             }
@@ -69,98 +69,98 @@ s32 func_02003128(CharacterMgr *a, u32 b) {
     return -1;
 }
 
-static inline Map *func_0200305c_inline(Vec3 *c) {
-    MapMgr *m;
+static inline Map *FindPokemonSpawnMap(Vec3 *point) {
+    MapMgr *mapMgr;
     s32 i;
 
-    m = gMapMgr;
+    mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
-        if (m->mUnk_6f1c[i] != 0) {
-            if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
-                return m->mUnk_6f1c[i];
+        if (mapMgr->mUnk_6f1c[i] != NULL) {
+            if (mapMgr->mUnk_6f1c[i]->vfunc_13(point) != 0) {
+                return mapMgr->mUnk_6f1c[i];
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_0200305c(CharacterMgr *a, u32 b, Vec3 *c) {
-    Map *o;
-    Unk02040018S s;
-    u16 h;
-    Unk02003260A *r;
+s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
+    Map *map;
+    Unk02040018S init;
+    u16 tag;
+    Unk02003260A *pokemon;
 
-    o = func_0200305c_inline(c);
-    if (o != 0) {
-        h = 0;
-        if (b >= 0x4000) {
-            h = (u16) b;
-            b = func_0204ff5c(o, b);
+    map = FindPokemonSpawnMap(point);
+    if (map != NULL) {
+        tag = 0;
+        if (characterId >= 0x4000) {
+            tag = (u16) characterId;
+            characterId = func_0204ff5c(map, characterId);
         }
-        if (b != 0) {
-            s.mUnk_00 = b;
-            s.mUnk_04 = 0;
-            s.mUnk_08 = 0;
-            s.mUnk_0c = *c;
-            s.mUnk_18 = 0;
-            s.mUnk_1c = 0;
-            s.mUnk_20 = 1;
-            s.mUnk_24 = 0;
-            s.mUnk_26 = -1;
-            s.mUnk_28 = 1;
-            s.mUnk_2c = 0;
-            s.mUnk_2a = 0;
-            r = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, o);
-            if (h != 0) {
-                r->mUnk_478 = h;
+        if (characterId != 0) {
+            init.mUnk_00 = characterId;
+            init.mUnk_04 = 0;
+            init.mUnk_08 = 0;
+            init.mUnk_0c = *point;
+            init.mUnk_18 = 0;
+            init.mUnk_1c = 0;
+            init.mUnk_20 = 1;
+            init.mUnk_24 = 0;
+            init.mUnk_26 = -1;
+            init.mUnk_28 = 1;
+            init.mUnk_2c = 0;
+            init.mUnk_2a = 0;
+            pokemon = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&init, map);
+            if (tag != 0) {
+                pokemon->mUnk_478 = tag;
             }
-            return FindOrAddCharacterHandle(a, r);
+            return FindOrAddCharacterHandle(mgr, pokemon);
         }
     }
     return -1;
 }
 
-static inline Map *func_02002fa4_inline(Vec3 *c) {
-    MapMgr *m;
+static inline Map *FindYakumonoSpawnMap(Vec3 *point) {
+    MapMgr *mapMgr;
     s32 i;
 
-    m = gMapMgr;
+    mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
-        if (m->mUnk_6f1c[i] != 0) {
-            if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
-                return m->mUnk_6f1c[i];
+        if (mapMgr->mUnk_6f1c[i] != NULL) {
+            if (mapMgr->mUnk_6f1c[i]->vfunc_13(point) != 0) {
+                return mapMgr->mUnk_6f1c[i];
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
-    Map *o;
-    Unk02040018R s;
-    u16 h;
-    Unk02003260A *t;
-    Unk02003260A *r;
+s32 SpawnYakumonoAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
+    Map *map;
+    Unk02040018R init;
+    u16 tag;
+    Unk02003260A *unused;
+    Unk02003260A *yakumono;
 
-    o = func_02002fa4_inline(c);
-    if (o != 0) {
-        h = 0;
-        if (b >= 0x4000) {
-            h = (u16) b;
-            b = func_0204ff5c(o, b);
+    map = FindYakumonoSpawnMap(point);
+    if (map != NULL) {
+        tag = 0;
+        if (characterId >= 0x4000) {
+            tag = (u16) characterId;
+            characterId = func_0204ff5c(map, characterId);
         }
-        if (b != 0) {
-            s.mUnk_00 = b;
-            s.mUnk_04.x = c->x;
-            s.mUnk_04.y = c->y;
-            s.mUnk_04.z = c->z;
-            s.mUnk_10 = 0;
-            s.mUnk_12 = -1;
-            r = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&s, o);
-            if (h != 0) {
-                r->mUnk_478 = h;
+        if (characterId != 0) {
+            init.mUnk_00 = characterId;
+            init.mUnk_04.x = point->x;
+            init.mUnk_04.y = point->y;
+            init.mUnk_04.z = point->z;
+            init.mUnk_10 = 0;
+            init.mUnk_12 = -1;
+            yakumono = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&init, map);
+            if (tag != 0) {
+                yakumono->mUnk_478 = tag;
             }
-            return FindOrAddCharacterHandle(a, r);
+            return FindOrAddCharacterHandle(mgr, yakumono);
         }
     }
     return -1;
@@ -171,51 +171,51 @@ s32 Map::vfunc_13(const Vec3 *a) {
     v.x -= mUnk_19ec.x;
     v.z -= mUnk_19ec.z;
     if (v.x >= 0 && v.x <= mUnk_19f8.x && v.z >= 0 && v.z <= mUnk_19f8.z) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline Map *func_02002e90_inline(Vec3 *c) {
-    MapMgr *m;
+static inline Map *FindItemSpawnMap(Vec3 *point) {
+    MapMgr *mapMgr;
     s32 i;
 
-    m = gMapMgr;
+    mapMgr = gMapMgr;
     for (i = 0; i < 4; i++) {
-        if (m->mUnk_6f1c[i] != 0) {
-            if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
-                return m->mUnk_6f1c[i];
+        if (mapMgr->mUnk_6f1c[i] != NULL) {
+            if (mapMgr->mUnk_6f1c[i]->vfunc_13(point) != 0) {
+                return mapMgr->mUnk_6f1c[i];
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_02002e90(CharacterMgr *a, u32 b, Vec3 *c) {
-    Map *o;
-    Unk02040018R s;
-    u16 h;
-    Unk02003260A *r;
+s32 SpawnItemAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
+    Map *map;
+    Unk02040018R init;
+    u16 tag;
+    Unk02003260A *item;
 
-    o = func_02002e90_inline(c);
-    if (o != 0) {
-        h = 0;
-        if (b >= 0x4000) {
-            h = (u16) b;
-            b = func_0204ff5c(o, b);
+    map = FindItemSpawnMap(point);
+    if (map != NULL) {
+        tag = 0;
+        if (characterId >= 0x4000) {
+            tag = (u16) characterId;
+            characterId = func_0204ff5c(map, characterId);
         }
-        if (b != 0) {
-            s.mUnk_00 = b;
-            s.mUnk_04.x = c->x;
-            s.mUnk_04.y = c->y;
-            s.mUnk_04.z = c->z;
-            s.mUnk_10 = 0;
-            s.mUnk_12 = -1;
-            r = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&s, o, 0);
-            if (h != 0) {
-                r->mUnk_478 = h;
+        if (characterId != 0) {
+            init.mUnk_00 = characterId;
+            init.mUnk_04.x = point->x;
+            init.mUnk_04.y = point->y;
+            init.mUnk_04.z = point->z;
+            init.mUnk_10 = 0;
+            init.mUnk_12 = -1;
+            item = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&init, map, NULL);
+            if (tag != 0) {
+                item->mUnk_478 = tag;
             }
-            return FindOrAddCharacterHandle(a, r);
+            return FindOrAddCharacterHandle(mgr, item);
         }
     }
     return -1;

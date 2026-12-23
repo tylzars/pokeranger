@@ -8,37 +8,44 @@
 struct Unk02003260A;
 class Map;
 
-class UnkStruct_02053f40 {
+// A map camera: eases its look-at toward a party, a point or a character.
+#define CAMERA_GOAL_PARTY 1
+#define CAMERA_GOAL_POINT 2
+#define CAMERA_GOAL_POINTER 3
+#define CAMERA_GOAL_CHARACTER 4
+#define CAMERA_PROJECTION_PERSPECTIVE 0
+#define CAMERA_PROJECTION_ORTHO 2
+class MapCamera {
 public:
-    UnkStruct_02053f40();
-    ~UnkStruct_02053f40();
-    void func_02053a20(Unk02003260A *a, s32 b);
-    void func_02053a64(s32 a, s32 b);
-    void func_02053aa0(s32 a, s32 b);
-    void func_02053adc(Vec3 *a, s32 b);
-    void func_02053b28(s32 a);
-    void func_02053b44();
-    s32 func_02053b5c(Map *a);
-    void func_02053c00();
-    void func_02053d2c(Map *a);
-    void func_02053ea8();
+    MapCamera();
+    ~MapCamera();
+    void FollowCharacter(Unk02003260A *a, s32 b);
+    void FollowParty(s32 a, s32 b);
+    void FollowPoint(s32 a, s32 b);
+    void LookAtPoint(Vec3 *a, s32 b);
+    void FollowLocalParty(s32 a);
+    void ReleaseMapView();
+    BOOL SetupMapView(Map *a);
+    void AdvanceLookAt();
+    void PlaceInMap(Map *a);
+    void ResetMapCamera();
 
-    /* 00 */ ZSortCamera mUnk_00;
-    /* 60 */ u8 mUnk_60;
+    /* 00 */ ZSortCamera mCamera;
+    /* 60 */ u8 mEnabled;
     /* 61 */ u8 pad_61[0x3];
-    /* 64 */ Vec3 mUnk_64;
-    /* 70 */ Vec3 mUnk_70;
-    /* 7c */ Vec3 mUnk_7c;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
+    /* 64 */ Vec3 mLookAtX;
+    /* 70 */ Vec3 mStartLookAtX;
+    /* 7c */ Vec3 mOffsetX;
+    /* 88 */ s32 mViewScale;
+    /* 8c */ s32 mBlendFrames;
+    /* 90 */ s32 mBlendFrameCount;
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
     /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ CharacterHandle mUnk_b4;
+    /* a4 */ s32 mGoalKind;
+    /* a8 */ s32 mSourceOrGoalX;
+    /* ac */ s32 mGoalY;
+    /* b0 */ s32 mGoalZ;
+    /* b4 */ CharacterHandle mGoalCharacter;
 };

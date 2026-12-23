@@ -140,7 +140,7 @@ void UpdateScreenShake(Unk020519ccE *shake) {
     Vec3 patternOffset;
     Vec3 noPatternOffset;
     Vec3 pull;
-    UnkStruct_02053f40 *view;
+    MapCamera *view;
     shake->mPrevRandomOffset.x = shake->mRandomOffset.x;
     shake->mPrevRandomOffset.y = shake->mRandomOffset.y;
     shake->mPrevRandomOffset.z = shake->mRandomOffset.z;
@@ -187,9 +187,9 @@ void UpdateScreenShake(Unk020519ccE *shake) {
     Vec3 *offset = &shake->mRandomOffset;
     view = gMapMgr->mUnk_6f18;
     if (view != 0) {
-        view->mUnk_7c.x = offset->x;
-        view->mUnk_7c.y = offset->y;
-        view->mUnk_7c.z = offset->z;
+        view->mOffsetX.x = offset->x;
+        view->mOffsetX.y = offset->y;
+        view->mOffsetX.z = offset->z;
     }
     if (shake->mPatternId != 0) {
         const ShakeStep *steps = gShakePatternTable[shake->mPatternId];
@@ -216,9 +216,9 @@ void UpdateScreenShake(Unk020519ccE *shake) {
         AddToVec(&patternOffset, &shake->mUnk_0034);
         view = gMapMgr->mUnk_6f18;
         if (view != 0) {
-            view->mUnk_7c.x = patternOffset.x;
-            view->mUnk_7c.y = patternOffset.y;
-            view->mUnk_7c.z = patternOffset.z;
+            view->mOffsetX.x = patternOffset.x;
+            view->mOffsetX.y = patternOffset.y;
+            view->mOffsetX.z = patternOffset.z;
         }
         if (data_020f4724 != 0) {
             SetHpGaugeShakeOffset(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), &patternOffset);
@@ -228,9 +228,9 @@ void UpdateScreenShake(Unk020519ccE *shake) {
         AddToVec(&noPatternOffset, &shake->mUnk_0034);
         view = gMapMgr->mUnk_6f18;
         if (view != 0) {
-            view->mUnk_7c.x = noPatternOffset.x;
-            view->mUnk_7c.y = noPatternOffset.y;
-            view->mUnk_7c.z = noPatternOffset.z;
+            view->mOffsetX.x = noPatternOffset.x;
+            view->mOffsetX.y = noPatternOffset.y;
+            view->mOffsetX.z = noPatternOffset.z;
         }
         if (data_020f4724 != 0) {
             ClearHpGaugeShakeOffset(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4));

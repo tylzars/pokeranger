@@ -59,8 +59,8 @@ void ResetZSort(ZSort *entry);
 class ZSortCamera : public HSN::CameraStd {
 public:
     ZSortCamera() {}
-    virtual s32 func_v0();
-    virtual void func_v1();
+    virtual s32 SetupView();
+    virtual void ReleaseView();
 
     /* 44 */ PolygonAttr mUnk_44;
 };

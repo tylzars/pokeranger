@@ -906,11 +906,11 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     SetMessageColors(mUnk_109c, (Unk0209a610B){1, 7, 0});
     mUnk_109c->Reset();
     SetMessageProportional(mUnk_109c, 0);
-    mUnk_10c8.mUnk_40 = 2;
-    mUnk_10c8.mUnk_30 = data_ov005_020fd690.mUnk_00;
-    mUnk_10c8.mUnk_34 = data_ov005_020fd690.mUnk_04;
-    mUnk_10c8.mUnk_38 = data_ov005_020fd690.mUnk_08;
-    mUnk_10c8.mUnk_3c = data_ov005_020fd690.mUnk_0c;
+    mUnk_10c8.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mUnk_10c8.mAspectOrTop = data_ov005_020fd690.mUnk_00;
+    mUnk_10c8.mBottom = data_ov005_020fd690.mUnk_04;
+    mUnk_10c8.mFovSinOrLeft = data_ov005_020fd690.mUnk_08;
+    mUnk_10c8.mFovCosOrRight = data_ov005_020fd690.mUnk_0c;
     Vec3 v;
     Vec3 w;
     Vec3 y;
@@ -921,7 +921,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     x.x = w.x;
     x.y = w.y;
     x.z = w.z;
-    CopyVec(&mUnk_10c8.mUnk_10, &x);
+    CopyVec(&mUnk_10c8.mLookAt, &x);
     SetVec(&y, -0x800, 0x400, 0x400);
     mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     mUnk_1128->mDrawFlags &= ~1;
@@ -1037,12 +1037,12 @@ s32 MenuNameselectInput::func_v2() {
 }
 
 void MenuNameselectInput::func_v3() {
-    if (mUnk_10c8.func_v0() != 0) {
+    if (mUnk_10c8.SetupView() != 0) {
         if (mUnk_1128 != 0) {
             func_ov005_020fd148(mUnk_1128);
         }
         func_ov005_020fcab0(&mUnk_10a0);
-        mUnk_10c8.func_v1();
+        mUnk_10c8.ReleaseView();
     }
 }
 
@@ -1109,11 +1109,11 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
     QueueCallOneArg(gCallQueue, 87, 0);
     func_ov005_020fa6fc();
-    mUnk_1110.mUnk_40 = 2;
-    mUnk_1110.mUnk_30 = data_ov005_020fd690.mUnk_00;
-    mUnk_1110.mUnk_34 = data_ov005_020fd690.mUnk_04;
-    mUnk_1110.mUnk_38 = data_ov005_020fd690.mUnk_08;
-    mUnk_1110.mUnk_3c = data_ov005_020fd690.mUnk_0c;
+    mUnk_1110.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mUnk_1110.mAspectOrTop = data_ov005_020fd690.mUnk_00;
+    mUnk_1110.mBottom = data_ov005_020fd690.mUnk_04;
+    mUnk_1110.mFovSinOrLeft = data_ov005_020fd690.mUnk_08;
+    mUnk_1110.mFovCosOrRight = data_ov005_020fd690.mUnk_0c;
     Vec3 v;
     Vec3 w;
     Vec3 y;
@@ -1124,7 +1124,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     x.x = w.x;
     x.y = w.y;
     x.z = w.z;
-    CopyVec(&mUnk_1110.mUnk_10, &x);
+    CopyVec(&mUnk_1110.mLookAt, &x);
     mUnk_1170 = new NameselectPlayer(gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind);
     SetVec(&y, 0, -0x3e0, 0x400);
     SetBillboardPosition(mUnk_1170, &y);
@@ -1212,11 +1212,11 @@ s32 MenuNameselectConfirm::func_v2() {
 }
 
 void MenuNameselectConfirm::func_v3() {
-    if (mUnk_1110.func_v0() != 0) {
+    if (mUnk_1110.SetupView() != 0) {
         if (mUnk_1170 != 0) {
             func_ov005_020fd468(mUnk_1170);
         }
-        mUnk_1110.func_v1();
+        mUnk_1110.ReleaseView();
     }
 }
 

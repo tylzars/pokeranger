@@ -22,26 +22,26 @@ namespace HSN {
 
 class Camera {
 public:
-    virtual s32 func_v0();
-    virtual void func_v1();
+    virtual s32 SetupView();
+    virtual void ReleaseView();
 };
 
 class CameraStd : public Camera {
 public:
     CameraStd();
-    virtual s32 func_v0();
-    virtual void func_v1();
+    virtual s32 SetupView();
+    virtual void ReleaseView();
 
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ Vec3 mUnk_10;
-    /* 1c */ Vec3 mUnk_1c;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
+    /* 04 */ Vec3 mPosition;
+    /* 10 */ Vec3 mLookAt;
+    /* 1c */ Vec3 mUpVector;
+    /* 28 */ s32 mNear;
+    /* 2c */ s32 mFar;
+    /* 30 */ s32 mAspectOrTop;
+    /* 34 */ s32 mBottom;
+    /* 38 */ s32 mFovSinOrLeft;
+    /* 3c */ s32 mFovCosOrRight;
+    /* 40 */ s32 mProjectionMode;
 };
 
 } // namespace HSN

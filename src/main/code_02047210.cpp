@@ -860,7 +860,7 @@ void Map::func_0205088c(s32 a, s32 b) {
 
 void MapSpecial::UpdateWeather() {}
 
-void Map::vfunc_7(UnkStruct_02053f40 *a) {
+void Map::vfunc_7(MapCamera *a) {
     s32 d = mUnk_1a10.x >> 9;
     s32 e = mUnk_1a10.z >> 9;
     func_0205094c(d, e);
@@ -872,27 +872,27 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
     if (mUnk_1a28 == 0) {
         func_02050a8c();
         if (mUnk_1a2d == 0) {
-            if (a->func_02053b5c(this) != 0) {
+            if (a->SetupMapView(this) != 0) {
                 SetupShadowDraw(gShadowMgr);
                 DrawMapCharacterShadows((CharacterHandle *) &mUnk_1920);
                 DrawPokemonShadows((PokemonList *) &mUnk_1924);
                 DrawAllYakumonoShadows(&mUnk_19a0);
                 DrawQueuedShadows(gShadowMgr);
-                a->func_02053b44();
+                a->ReleaseMapView();
             }
         }
-        if (a->func_02053b5c(this) != 0) {
+        if (a->SetupMapView(this) != 0) {
             DrawMapCharacters((CharacterHandle *) &mUnk_1920);
             DrawPokemonList((PokemonList *) &mUnk_1924);
             DrawAllYakumono(&mUnk_19a0);
             DrawAllItems(&mUnk_19a4);
             DrawAllEffects(&mUnk_19b0, 0x7fff);
-            a->func_02053b44();
+            a->ReleaseMapView();
         }
-        if (a->func_02053b5c(this) != 0) {
+        if (a->SetupMapView(this) != 0) {
             DrawPokemonDiscs((PokemonList *) &mUnk_1924);
             DrawParticleEffects(&mUnk_19b0, 0x7fff);
-            a->func_02053b44();
+            a->ReleaseMapView();
         }
         func_02050970();
         if ((mUnk_1a30 == 0 && mUnk_1a2f == 0) || mUnk_0374.mWCircle.mRunning != 0) {
@@ -902,17 +902,17 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
             DrawMapWeather(&mUnk_0374);
         }
         if (mUnk_1a30 == 0 && mUnk_1a2f == 0) {
-            if (a->func_02053b5c(this) != 0) {
+            if (a->SetupMapView(this) != 0) {
                 if (mUnk_0364 != 0) {
                     DrawMapArrows(mUnk_0364);
                 }
-                a->func_02053b44();
+                a->ReleaseMapView();
             }
         }
         if (func_02050970() != 0) {
-            if (a->func_02053b5c(this) != 0) {
+            if (a->SetupMapView(this) != 0) {
                 DrawFlaggedPokemon((PokemonList *) &mUnk_1924);
-                a->func_02053b44();
+                a->ReleaseMapView();
             }
         }
     }
@@ -3318,7 +3318,7 @@ s32 MapSnatch::vfunc_2() {
         Vec3 v = mUnk_19ec;
         v.x += 0x11000;
         v.z += mUnk_1ba4 + 0xc800;
-        gMapMgr->mUnk_6f18->func_02053adc(&v, 0);
+        gMapMgr->mUnk_6f18->LookAtPoint(&v, 0);
     }
     if (mUnk_1aec == 2 || mUnk_1aec == 8 || mUnk_1aec == 19 || mUnk_1aec == 21 || mUnk_1aec == 22 || mUnk_1aec == 29) {
         UpdateMapWeather(&mUnk_0374);
@@ -3505,7 +3505,7 @@ s32 func_0204a7fc(MapSnatch *a) {
     return 0;
 }
 
-void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
+void MapSnatch::vfunc_7(MapCamera *a) {
     s32 x = mUnk_1a10.x >> 9;
     s32 z = mUnk_1a10.z >> 9;
     func_0204cdc8(this);
@@ -3516,23 +3516,23 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
         AdvanceMapBgAnims(mUnk_19e0);
     }
     if (mUnk_1a28 == 0) {
-        if (a->func_02053b5c(this) != 0) {
+        if (a->SetupMapView(this) != 0) {
             SetupShadowDraw(gShadowMgr);
             DrawPokemonShadows((PokemonList *) &mUnk_1924);
             DrawPokemonShadows(&mUnk_1b4c);
             DrawQueuedShadows(gShadowMgr);
-            a->func_02053b44();
+            a->ReleaseMapView();
         }
-        if (a->func_02053b5c(this) != 0) {
+        if (a->SetupMapView(this) != 0) {
             DrawPokemonList((PokemonList *) &mUnk_1924);
             DrawPokemonList(&mUnk_1b4c);
             DrawAllEffects(&mUnk_19b0, 0x7fff);
-            a->func_02053b44();
+            a->ReleaseMapView();
         }
-        if (a->func_02053b5c(this) != 0) {
+        if (a->SetupMapView(this) != 0) {
             DrawPokemonDiscs((PokemonList *) &mUnk_1924);
             DrawPokemonDiscs(&mUnk_1b4c);
-            a->func_02053b44();
+            a->ReleaseMapView();
         }
         if (mUnk_1aec != 1 && mUnk_1aec != 4 && mUnk_1aec != 5 && mUnk_1aec != 6 && mUnk_1aec != 7 && mUnk_1aec != 23 &&
             mUnk_1aec != 24 && mUnk_1aec != 25 && mUnk_1aec != 26 && mUnk_1aec != 27 && mUnk_1aec != 28) {
@@ -3549,11 +3549,11 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
                 mUnk_19e8->Draw();
             }
         }
-        if (a->func_02053b5c(this) != 0) {
+        if (a->SetupMapView(this) != 0) {
             if (mUnk_1b48 != 0) {
                 DrawTimeBonuses(mUnk_1b48);
             }
-            a->func_02053b44();
+            a->ReleaseMapView();
         }
         func_02050970();
     }
@@ -3997,7 +3997,7 @@ void MapSnatch::vfunc_62(Pokemon *a) {
     func_0204ff28(this, 0x294a, 40);
     for (p = mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
         if (p != a) {
-            func_02002e00(gCharacterMgr, (Unk02003260A *) p);
+            SetWaitControl(gCharacterMgr, (Unk02003260A *) p);
         }
     }
 }
@@ -4006,7 +4006,7 @@ void MapSnatch::vfunc_63() {
     Pokemon *p;
     func_0204ff28(this, 0x5294, 40);
     for (p = mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
-        func_02002e6c(gCharacterMgr, (Unk02003260A *) p);
+        RemoveActionControl(gCharacterMgr, (Unk02003260A *) p);
     }
 }
 
@@ -4394,8 +4394,8 @@ void MapMgr::func_020480ec(s32 a) {
         if (mUnk_6f1c[i] != 0) {
             f[i] = z;
             for (j = 0; j < 5; j++) {
-                if (mUnk_6b6c[j].mUnk_60 != 0) {
-                    Vec3 v = (const Vec3 &) func_02053e88(&mUnk_6b6c[j]);
+                if (mUnk_6b6c[j].mEnabled != 0) {
+                    Vec3 v = (const Vec3 &) GetCameraLookAt(&mUnk_6b6c[j]);
                     if (mUnk_6f1c[i]->vfunc_13(&v) != 0) {
                         f[i] = 1;
                         break;
@@ -4409,9 +4409,9 @@ void MapMgr::func_020480ec(s32 a) {
             for (b = 0; b < 4; b++) {
                 if (mUnk_6f1c[b] != 0) {
                     if (f[b] != 0) {
-                        mUnk_6f1c[b]->vfunc_14(&(const Vec3 &) func_02053dd0(mUnk_6f18, mUnk_6f1c[b]));
+                        mUnk_6f1c[b]->vfunc_14(&(const Vec3 &) GetCameraLookAtInMap(mUnk_6f18, mUnk_6f1c[b]));
                     } else {
-                        mUnk_6f1c[b]->vfunc_14(&(const Vec3 &) func_02053e88(mUnk_6f18));
+                        mUnk_6f1c[b]->vfunc_14(&(const Vec3 &) GetCameraLookAt(mUnk_6f18));
                     }
                     if (f[b] != 0 || mUnk_6f1c[b]->mUnk_1a64 != 2) {
                         mUnk_6f2c = mUnk_6f1c[b];
@@ -4425,8 +4425,8 @@ void MapMgr::func_020480ec(s32 a) {
             }
         }
         for (b = 0; b < 5; b++) {
-            if (mUnk_6b6c[b].mUnk_60 != 0) {
-                mUnk_6b6c[b].func_02053c00();
+            if (mUnk_6b6c[b].mEnabled != 0) {
+                mUnk_6b6c[b].AdvanceLookAt();
             }
         }
         if (gModeMgr->mUnk_14606 == 0 && (a & 2) != 0) {
@@ -4484,11 +4484,11 @@ static inline Map *func_02047f58_inline(MapMgr *p, Vec3 *v) {
 void MapMgr::func_02047f58() {
     mUnk_6f30 = 0;
     if (mUnk_6f18 != 0) {
-        Vec3 v = func_02053e88(mUnk_6f18);
+        Vec3 v = GetCameraLookAt(mUnk_6f18);
         mUnk_6f30 = func_02047f58_inline(this, &v);
         if (mUnk_6f30 != 0) {
             if (mUnk_6f30->vfunc_82() != 0) {
-                Vec3 w = func_02053dd0(mUnk_6f18, mUnk_6f30);
+                Vec3 w = GetCameraLookAtInMap(mUnk_6f18, mUnk_6f30);
                 mUnk_6f30->vfunc_14(&w);
                 mUnk_6f30->vfunc_7(mUnk_6f18);
                 mUnk_6f30->vfunc_83();
@@ -4503,24 +4503,24 @@ void MapMgr::func_02047f58() {
     }
 }
 
-UnkStruct_02053f40 *MapMgr::func_02047ee4(s32 a) {
+MapCamera *MapMgr::func_02047ee4(s32 a) {
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (mUnk_6b6c[i].mUnk_60 == 0) {
-            UnkStruct_02053f40 *p = &mUnk_6b6c[i];
-            p->func_02053a64(a, 0);
-            mUnk_6b6c[i].mUnk_60 = 1;
+        if (mUnk_6b6c[i].mEnabled == 0) {
+            MapCamera *p = &mUnk_6b6c[i];
+            p->FollowParty(a, 0);
+            mUnk_6b6c[i].mEnabled = 1;
             return p;
         }
     }
     return 0;
 }
 
-void MapMgr::func_02047e84(UnkStruct_02053f40 *a) {
+void MapMgr::func_02047e84(MapCamera *a) {
     s32 i;
     for (i = 0; i < 5; i++) {
         if (&mUnk_6b6c[i] == a) {
-            mUnk_6b6c[i].mUnk_60 = 0;
+            mUnk_6b6c[i].mEnabled = 0;
             break;
         }
     }
@@ -4791,11 +4791,11 @@ void Map::vfunc_14(const Vec3 *a) {
     VEC_Subtract(&mUnk_1a04, &mUnk_19ec, &mUnk_1a10);
 }
 
-s32 MapSpecial::TryFollowWithCamera(UnkStruct_02053f40 *a, s32 b) {
+s32 MapSpecial::TryFollowWithCamera(MapCamera *a, s32 b) {
     return 0;
 }
 
-s32 Map::vfunc_12(UnkStruct_02053f40 *a, s32 b) {
+s32 Map::vfunc_12(MapCamera *a, s32 b) {
     if (mUnk_1ae0 == 0) {
         return 0;
     }

@@ -316,7 +316,7 @@ void SetupTrialMap(Trial *trial) {
         SetCharacterHandle(&trial->mCharacters[k].mRef, character);
         trial->mCharacters[k].mLeaving = FALSE;
         if (trial->mCharacters[k].mPinned != 0) {
-            func_02002e00(gCharacterMgr, character);
+            SetWaitControl(gCharacterMgr, character);
             trial->mCharacters[k].mPinX = character->vfunc_130()->x;
             trial->mCharacters[k].mPinZ = character->vfunc_130()->z;
         }

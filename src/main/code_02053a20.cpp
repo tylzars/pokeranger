@@ -11,267 +11,267 @@
 
 #pragma thumb on
 
-UnkStruct_02053f40::UnkStruct_02053f40() {
-    mUnk_60 = 0;
-    mUnk_b4.mCharacter = 0;
-    func_02053ea8();
+MapCamera::MapCamera() {
+    mEnabled = FALSE;
+    mGoalCharacter.mCharacter = NULL;
+    ResetMapCamera();
 }
 
-UnkStruct_02053f40::~UnkStruct_02053f40() {}
+MapCamera::~MapCamera() {}
 
-void UnkStruct_02053f40::func_02053ea8() {
-    mUnk_7c.x = 0;
-    mUnk_7c.y = 0;
-    mUnk_7c.z = 0;
-    mUnk_88 = 0x1000;
-    mUnk_a4 = 0;
-    mUnk_8c = 0;
-    mUnk_90 = 0;
+void MapCamera::ResetMapCamera() {
+    mOffsetX.x = 0;
+    mOffsetX.y = 0;
+    mOffsetX.z = 0;
+    mViewScale = 0x1000;
+    mGoalKind = 0;
+    mBlendFrames = 0;
+    mBlendFrameCount = 0;
     mUnk_94 = 0;
     mUnk_98 = 0;
     mUnk_9c = 0;
     mUnk_a0 = 0;
-    Vec3 v;
-    SetVec(&v, 0, 0, 0);
-    Vec3 w;
-    SetVec(&w, 0, 0xb50, -0xb50);
-    Vec3 u;
-    u.x = w.x;
-    u.y = w.y;
-    u.z = w.z;
-    CopyVec(&mUnk_00.mUnk_1c, &u);
-    mUnk_64.x = v.x;
-    mUnk_64.y = v.y;
-    mUnk_64.z = v.z;
-    func_02053c00();
+    Vec3 zero;
+    SetVec(&zero, 0, 0, 0);
+    Vec3 upVector;
+    SetVec(&upVector, 0, 0xb50, -0xb50);
+    Vec3 upCopy;
+    upCopy.x = upVector.x;
+    upCopy.y = upVector.y;
+    upCopy.z = upVector.z;
+    CopyVec(&mCamera.mUpVector, &upCopy);
+    mLookAtX.x = zero.x;
+    mLookAtX.y = zero.y;
+    mLookAtX.z = zero.z;
+    AdvanceLookAt();
 }
 
-Unk02053e88A func_02053e88(UnkStruct_02053f40 *a) {
-    Vec3 r;
-    VEC_Add(&a->mUnk_64, &a->mUnk_7c, &r);
-    return (Unk02053e88A &) r;
+Vec3Result GetCameraLookAt(MapCamera *camera) {
+    Vec3 point;
+    VEC_Add(&camera->mLookAtX, &camera->mOffsetX, &point);
+    return (Vec3Result &) point;
 }
 
 #pragma thumb on
 
-static inline void func_02053dd0_inline(Vec3 *d, Vec3 p) {
-    d->x = p.x;
-    d->y = p.y;
-    d->z = p.z;
+static inline void CopyBoundsPoint(Vec3 *dest, Vec3 source) {
+    dest->x = source.x;
+    dest->y = source.y;
+    dest->z = source.z;
 }
 
-Unk02053e88A func_02053dd0(UnkStruct_02053f40 *a, Map *b) {
-    Vec3 v = func_02053e88(a);
-    Vec3 q;
-    Vec3 t;
-    if (b) {
-        func_02053dd0_inline(&q, b->mUnk_19ec);
-        func_02053dd0_inline(&t, b->mUnk_19f8);
-        AddToVec(&t, &q);
-        q.x += 0x10000;
-        q.z += 0xc000;
-        t.x -= 0x10000;
-        t.z -= 0xc000;
-        if (v.x < q.x) {
-            v.x = q.x;
-        } else if (v.x > t.x) {
-            v.x = t.x;
+Vec3Result GetCameraLookAtInMap(MapCamera *camera, Map *map) {
+    Vec3 point = GetCameraLookAt(camera);
+    Vec3 low;
+    Vec3 high;
+    if (map) {
+        CopyBoundsPoint(&low, map->mUnk_19ec);
+        CopyBoundsPoint(&high, map->mUnk_19f8);
+        AddToVec(&high, &low);
+        low.x += 0x10000;
+        low.z += 0xc000;
+        high.x -= 0x10000;
+        high.z -= 0xc000;
+        if (point.x < low.x) {
+            point.x = low.x;
+        } else if (point.x > high.x) {
+            point.x = high.x;
         }
-        if (v.z < q.z) {
-            v.z = q.z;
-        } else if (v.z > t.z) {
-            v.z = t.z;
+        if (point.z < low.z) {
+            point.z = low.z;
+        } else if (point.z > high.z) {
+            point.z = high.z;
         }
     }
-    return (Unk02053e88A &) v;
+    return (Vec3Result &) point;
 }
 
 #pragma thumb on
 
-static inline void func_02053d2c_inline(Vec3 *a, Vec3 *b) {
-    Vec3 u;
-    u.x = b->x;
-    u.y = b->y;
-    u.z = b->z;
-    CopyVec(a, &u);
+static inline void CopyLookAtPoint(Vec3 *dest, Vec3 *source) {
+    Vec3 copy;
+    copy.x = source->x;
+    copy.y = source->y;
+    copy.z = source->z;
+    CopyVec(dest, &copy);
 }
 
-void UnkStruct_02053f40::func_02053d2c(Map *a) {
-    Vec3 w = func_02053dd0(this, a);
-    w.x &= 0xfffffe00;
-    w.z &= 0xfffffe00;
-    s32 t = mUnk_88;
-    if (t != 0x1000) {
-        w.x -= t << 4;
-        w.z += t * 12;
+void MapCamera::PlaceInMap(Map *map) {
+    Vec3 lookAt = GetCameraLookAtInMap(this, map);
+    lookAt.x &= 0xfffffe00;
+    lookAt.z &= 0xfffffe00;
+    s32 scale = mViewScale;
+    if (scale != 0x1000) {
+        lookAt.x -= scale << 4;
+        lookAt.z += scale * 12;
     } else {
-        w.x -= 0x10000;
-        w.z += 0xc7d0;
+        lookAt.x -= 0x10000;
+        lookAt.z += 0xc7d0;
     }
-    Vec3 q = w;
-    q.y += 0x100000;
-    q.z += 0x100000;
-    SetCameraPosition(&mUnk_00, &q);
-    func_02053d2c_inline(&mUnk_00.mUnk_10, &w);
+    Vec3 position = lookAt;
+    position.y += 0x100000;
+    position.z += 0x100000;
+    SetCameraPosition(&mCamera, &position);
+    CopyLookAtPoint(&mCamera.mLookAt, &lookAt);
 }
 
-void UnkStruct_02053f40::func_02053c00() {
-    if (mUnk_60 == 0) {
+void MapCamera::AdvanceLookAt() {
+    if (mEnabled == 0) {
         return;
     }
     s32 x;
     s32 y;
     s32 z;
-    switch (mUnk_a4) {
-        case 1: {
-            Party *p = &gGameData->mParties[mUnk_a8];
-            Vec3 *q = &p->mCameraGoal;
-            x = q->x;
-            y = q->y;
-            z = q->z;
+    switch (mGoalKind) {
+        case CAMERA_GOAL_PARTY: {
+            Party *party = &gGameData->mParties[mSourceOrGoalX];
+            Vec3 *partyPosition = &party->mCameraGoal;
+            x = partyPosition->x;
+            y = partyPosition->y;
+            z = partyPosition->z;
             break;
         }
-        case 2:
-            x = mUnk_a8;
-            y = mUnk_ac;
-            z = mUnk_b0;
+        case CAMERA_GOAL_POINT:
+            x = mSourceOrGoalX;
+            y = mGoalY;
+            z = mGoalZ;
             break;
-        case 3: {
-            Vec3 *p = (Vec3 *) mUnk_a8;
-            x = p->x;
-            y = p->y;
-            z = p->z;
+        case CAMERA_GOAL_POINTER: {
+            Vec3 *point = (Vec3 *) mSourceOrGoalX;
+            x = point->x;
+            y = point->y;
+            z = point->z;
             break;
         }
-        case 4:
-            if (IsCharacterHandleValid(&mUnk_b4) != 0) {
-                Vec3 *p = GetCharacterHandlePosition(&mUnk_b4);
-                x = p->x;
-                y = p->y;
-                z = p->z;
+        case CAMERA_GOAL_CHARACTER:
+            if (IsCharacterHandleValid(&mGoalCharacter) != 0) {
+                Vec3 *position = GetCharacterHandlePosition(&mGoalCharacter);
+                x = position->x;
+                y = position->y;
+                z = position->z;
             } else {
-                x = mUnk_64.x;
-                y = mUnk_64.y;
-                z = mUnk_64.z;
+                x = mLookAtX.x;
+                y = mLookAtX.y;
+                z = mLookAtX.z;
             }
             break;
     }
-    if (mUnk_8c < mUnk_90) {
-        Vec3 a;
-        a.x = x;
-        a.y = y;
-        a.z = z;
-        mUnk_8c = mUnk_8c + 1;
-        s32 t = (mUnk_8c << 12) / mUnk_90;
-        Vec3 b;
-        b.x = mUnk_70.x;
-        b.y = mUnk_70.y;
-        b.z = mUnk_70.z;
-        SubtractFromVec(&a, &b);
-        ScaleVec(&a, t);
-        Vec3 c;
-        c.x = mUnk_70.x;
-        c.y = mUnk_70.y;
-        c.z = mUnk_70.z;
-        AddToVec(&a, &c);
-        x = a.x;
-        y = a.y;
-        z = a.z;
+    if (mBlendFrames < mBlendFrameCount) {
+        Vec3 blended;
+        blended.x = x;
+        blended.y = y;
+        blended.z = z;
+        mBlendFrames = mBlendFrames + 1;
+        s32 weight = (mBlendFrames << 12) / mBlendFrameCount;
+        Vec3 start;
+        start.x = mStartLookAtX.x;
+        start.y = mStartLookAtX.y;
+        start.z = mStartLookAtX.z;
+        SubtractFromVec(&blended, &start);
+        ScaleVec(&blended, weight);
+        Vec3 startCopy;
+        startCopy.x = mStartLookAtX.x;
+        startCopy.y = mStartLookAtX.y;
+        startCopy.z = mStartLookAtX.z;
+        AddToVec(&blended, &startCopy);
+        x = blended.x;
+        y = blended.y;
+        z = blended.z;
     } else {
-        mUnk_90 = 0;
-        mUnk_8c = mUnk_90;
+        mBlendFrameCount = 0;
+        mBlendFrames = mBlendFrameCount;
     }
-    mUnk_64.x = x;
-    mUnk_64.y = y;
-    mUnk_64.z = z;
+    mLookAtX.x = x;
+    mLookAtX.y = y;
+    mLookAtX.z = z;
 }
 
 enum Unk02053b5cA { Unk02053b5cA_0 };
 
-s32 UnkStruct_02053f40::func_02053b5c(Map *a) {
-    if (mUnk_60 == 0) {
-        return 0;
+BOOL MapCamera::SetupMapView(Map *map) {
+    if (mEnabled == 0) {
+        return FALSE;
     }
-    s32 b = 0x11750;
-    s32 c = 0x7d0;
-    Unk02053b5cA d = (Unk02053b5cA) 0;
-    s32 e = 0x20000;
-    s32 t = mUnk_88;
-    if (t != 0x1000) {
-        b = MUL_FIXED12_ROUNDED(t, 0x11750);
-        c = MUL_FIXED12_ROUNDED(t, 0x7d0);
-        e = MUL_FIXED12_ROUNDED(t, 0x20000);
-        d = (Unk02053b5cA) 0;
+    s32 top = 0x11750;
+    s32 bottom = 0x7d0;
+    Unk02053b5cA left = (Unk02053b5cA) 0;
+    s32 right = 0x20000;
+    s32 scale = mViewScale;
+    if (scale != 0x1000) {
+        top = MUL_FIXED12_ROUNDED(scale, 0x11750);
+        bottom = MUL_FIXED12_ROUNDED(scale, 0x7d0);
+        right = MUL_FIXED12_ROUNDED(scale, 0x20000);
+        left = (Unk02053b5cA) 0;
     }
-    mUnk_00.mUnk_40 = 2;
-    mUnk_00.mUnk_30 = b;
-    mUnk_00.mUnk_34 = c;
-    mUnk_00.mUnk_38 = (s32) d;
-    mUnk_00.mUnk_3c = e;
-    func_02053d2c(a);
-    return mUnk_00.func_v0();
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = top;
+    mCamera.mBottom = bottom;
+    mCamera.mFovSinOrLeft = (s32) left;
+    mCamera.mFovCosOrRight = right;
+    PlaceInMap(map);
+    return mCamera.SetupView();
 }
 
-void UnkStruct_02053f40::func_02053b44() {
-    if (mUnk_60 != 0) {
-        mUnk_00.func_v1();
-    }
-}
-
-void UnkStruct_02053f40::func_02053b28(s32 a) {
-    func_02053a64(gGameData->mLocalPlayerIndex, a);
-}
-
-void UnkStruct_02053f40::func_02053adc(Vec3 *a, s32 b) {
-    mUnk_a4 = 2;
-    mUnk_a8 = a->x;
-    mUnk_ac = a->y;
-    mUnk_b0 = a->z;
-    mUnk_70.x = mUnk_64.x;
-    mUnk_70.y = mUnk_64.y;
-    mUnk_70.z = mUnk_64.z;
-    mUnk_8c = 0;
-    mUnk_90 = b;
-    if (mUnk_90 == 0) {
-        func_02053c00();
+void MapCamera::ReleaseMapView() {
+    if (mEnabled != 0) {
+        mCamera.ReleaseView();
     }
 }
 
-void UnkStruct_02053f40::func_02053aa0(s32 a, s32 b) {
-    mUnk_a4 = 3;
-    mUnk_a8 = a;
-    mUnk_70.x = mUnk_64.x;
-    mUnk_70.y = mUnk_64.y;
-    mUnk_70.z = mUnk_64.z;
-    mUnk_8c = 0;
-    mUnk_90 = b;
-    if (mUnk_90 == 0) {
-        func_02053c00();
+void MapCamera::FollowLocalParty(s32 frameCount) {
+    FollowParty(gGameData->mLocalPlayerIndex, frameCount);
+}
+
+void MapCamera::LookAtPoint(Vec3 *point, s32 frameCount) {
+    mGoalKind = CAMERA_GOAL_POINT;
+    mSourceOrGoalX = point->x;
+    mGoalY = point->y;
+    mGoalZ = point->z;
+    mStartLookAtX.x = mLookAtX.x;
+    mStartLookAtX.y = mLookAtX.y;
+    mStartLookAtX.z = mLookAtX.z;
+    mBlendFrames = 0;
+    mBlendFrameCount = frameCount;
+    if (mBlendFrameCount == 0) {
+        AdvanceLookAt();
     }
 }
 
-void UnkStruct_02053f40::func_02053a64(s32 a, s32 b) {
-    mUnk_a4 = 1;
-    mUnk_a8 = a;
-    mUnk_70.x = mUnk_64.x;
-    mUnk_70.y = mUnk_64.y;
-    mUnk_70.z = mUnk_64.z;
-    mUnk_8c = 0;
-    mUnk_90 = b;
-    if (mUnk_90 == 0) {
-        func_02053c00();
+void MapCamera::FollowPoint(s32 point, s32 frameCount) {
+    mGoalKind = CAMERA_GOAL_POINTER;
+    mSourceOrGoalX = point;
+    mStartLookAtX.x = mLookAtX.x;
+    mStartLookAtX.y = mLookAtX.y;
+    mStartLookAtX.z = mLookAtX.z;
+    mBlendFrames = 0;
+    mBlendFrameCount = frameCount;
+    if (mBlendFrameCount == 0) {
+        AdvanceLookAt();
     }
 }
 
-void UnkStruct_02053f40::func_02053a20(Unk02003260A *a, s32 b) {
-    mUnk_a4 = 4;
-    SetCharacterHandle(&mUnk_b4, a);
-    mUnk_70.x = mUnk_64.x;
-    mUnk_70.y = mUnk_64.y;
-    mUnk_70.z = mUnk_64.z;
-    mUnk_8c = 0;
-    mUnk_90 = b;
-    if (mUnk_90 == 0) {
-        func_02053c00();
+void MapCamera::FollowParty(s32 partyIndex, s32 frameCount) {
+    mGoalKind = CAMERA_GOAL_PARTY;
+    mSourceOrGoalX = partyIndex;
+    mStartLookAtX.x = mLookAtX.x;
+    mStartLookAtX.y = mLookAtX.y;
+    mStartLookAtX.z = mLookAtX.z;
+    mBlendFrames = 0;
+    mBlendFrameCount = frameCount;
+    if (mBlendFrameCount == 0) {
+        AdvanceLookAt();
+    }
+}
+
+void MapCamera::FollowCharacter(Unk02003260A *character, s32 frameCount) {
+    mGoalKind = CAMERA_GOAL_CHARACTER;
+    SetCharacterHandle(&mGoalCharacter, character);
+    mStartLookAtX.x = mLookAtX.x;
+    mStartLookAtX.y = mLookAtX.y;
+    mStartLookAtX.z = mLookAtX.z;
+    mBlendFrames = 0;
+    mBlendFrameCount = frameCount;
+    if (mBlendFrameCount == 0) {
+        AdvanceLookAt();
     }
 }

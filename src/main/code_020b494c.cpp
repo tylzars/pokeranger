@@ -14,11 +14,11 @@ static s32 gExceptionHandler;
 static s32 data_020f4ffc;
 static void (*gExceptionCallback)(ExceptionContext *a);
 
-void HSN::Camera::func_v1() {
+void HSN::Camera::ReleaseView() {
     reg_G3_MTX_POP = 1;
 }
 
-s32 HSN::Camera::func_v0() {
+s32 HSN::Camera::SetupView() {
     Vec3 eye = {0, 0, 0};
     Vec3 target = gCameraDefaultTarget;
     Vec3 upVector = gCameraDefaultUp;
@@ -32,29 +32,29 @@ s32 HSN::Camera::func_v0() {
 }
 
 HSN::CameraStd::CameraStd() {
-    SetVec(&mUnk_04, 0, 0, 0);
-    SetVec(&mUnk_10, 0, 0, 0x1000);
-    SetVec(&mUnk_1c, 0, 0x1000, 0);
-    mUnk_28 = 0x1000;
-    mUnk_2c = 0x190000;
-    mUnk_40 = 0;
-    mUnk_30 = 0x1000;
-    *(u16 *) &mUnk_34 = 0x1555;
-    mUnk_38 = 0x800;
-    mUnk_3c = 0xddb;
+    SetVec(&mPosition, 0, 0, 0);
+    SetVec(&mLookAt, 0, 0, 0x1000);
+    SetVec(&mUpVector, 0, 0x1000, 0);
+    mNear = 0x1000;
+    mFar = 0x190000;
+    mProjectionMode = CAMERA_PROJECTION_PERSPECTIVE;
+    mAspectOrTop = 0x1000;
+    *(u16 *) &mBottom = 0x1555;
+    mFovSinOrLeft = 0x800;
+    mFovCosOrRight = 0xddb;
 }
 
-s32 HSN::CameraStd::func_v0() {
+s32 HSN::CameraStd::SetupView() {
     reg_G3_VIEWPORT = 0xbfff0000;
-    switch (mUnk_40) {
-        case 0:
-            LoadOrWriteMatrix44(mUnk_38, mUnk_3c, mUnk_30, mUnk_28, mUnk_2c, 0x1000, 1, 0);
+    switch (mProjectionMode) {
+        case CAMERA_PROJECTION_PERSPECTIVE:
+            LoadOrWriteMatrix44(mFovSinOrLeft, mFovCosOrRight, mAspectOrTop, mNear, mFar, 0x1000, 1, 0);
             break;
-        case 2:
-            LoadOrthoProjection(this, mUnk_30, mUnk_34, mUnk_38, mUnk_3c, mUnk_28, mUnk_2c, NULL);
+        case CAMERA_PROJECTION_ORTHO:
+            LoadOrthoProjection(this, mAspectOrTop, mBottom, mFovSinOrLeft, mFovCosOrRight, mNear, mFar, NULL);
             break;
     }
-    G3i_LookAt_(&mUnk_04, &mUnk_1c, &mUnk_10, 1, NULL);
+    G3i_LookAt_(&mPosition, &mUpVector, &mLookAt, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_MTX_PUSH = 0;
     return 1;
@@ -136,7 +136,7 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
 void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position) {
     Vec3 copy;
     copy = *position;
-    CopyVec(&camera->mUnk_04, &copy);
+    CopyVec(&camera->mPosition, &copy);
 }
 
 void OnUserException(ExceptionContext *context) {

@@ -67,11 +67,11 @@ PlayerTouchState::PlayerTouchState() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
     Vec3 *t = &mUnk_68;
     mUnk_5c = *t;
     Vec4 w = data_020dd95c;
-    mUnk_18.mUnk_40 = 2;
-    mUnk_18.mUnk_30 = w.x;
-    mUnk_18.mUnk_34 = w.y;
-    mUnk_18.mUnk_38 = w.z;
-    mUnk_18.mUnk_3c = w.wComponent;
+    mUnk_18.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mUnk_18.mAspectOrTop = w.x;
+    mUnk_18.mBottom = w.y;
+    mUnk_18.mFovSinOrLeft = w.z;
+    mUnk_18.mFovCosOrRight = w.wComponent;
     mUnk_78.mCharacter = 0;
 }
 

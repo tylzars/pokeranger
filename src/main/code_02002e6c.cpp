@@ -1,10 +1,10 @@
 #include "main/code_02002e6c.h"
 
-void func_02002e6c(void *a, Unk02003260A *b) {
-    if (b != 0) {
-        if (b->mUnk_464 != 0) {
-            b->mUnk_464->~Control();
+void RemoveActionControl(void *mgr, Unk02003260A *character) {
+    if (character != NULL) {
+        if (character->mUnk_464 != NULL) {
+            character->mUnk_464->~Control();
         }
-        b->mUnk_464 = 0;
+        character->mUnk_464 = NULL;
     }
 }

@@ -1486,7 +1486,7 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
                 character->vfunc_128(position);
             }
         L1:
-            func_02002e6c(gCharacterMgr, character);
+            RemoveActionControl(gCharacterMgr, character);
         }
         member->mTrailTarget.mPoint = 0;
         member->mTrailTarget.mHasPosition = 0;

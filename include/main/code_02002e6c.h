@@ -11,4 +11,4 @@ struct Unk02002e6cB {
     /* 0x464 */ Control *mUnk_464;
 };
 
-void func_02002e6c(void *a, Unk02003260A *b);
+void RemoveActionControl(void *mgr, Unk02003260A *character);

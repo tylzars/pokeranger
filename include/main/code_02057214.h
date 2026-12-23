@@ -17,7 +17,7 @@ struct Unk02057214B {
 
 s32 IsFlowLockedAt(MapColl *probe, Vec3 *pos);
 u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind);
-Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll);
+Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll);
 u8 GetFlowKindCentering(Unk02058450E *mapSpecial, s32 kind);
 s32 GetFlowKindSpeed(Unk02058450E *mapSpecial, s32 kind);
 s32 GetFlowKindMode(Unk02058450E *mapSpecial, s32 kind);

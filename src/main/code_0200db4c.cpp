@@ -97,7 +97,7 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32
 BOOL UnkStruct_02007bc4::TryGetCameraMoveHeading(s32 *heading) {
     if (mUnk_7fc != 0) {
         Vec3 movement;
-        const Vec3 &lookAt = func_02053dd0(gModeMgr->vfunc_94(mUnk_558), mUnk_2f8);
+        const Vec3 &lookAt = GetCameraLookAtInMap(gModeMgr->vfunc_94(mUnk_558), mUnk_2f8);
         movement = lookAt;
         SubtractStoredLookAt(&movement, this);
         if (GetVecLengthXZ(&movement) > 0) {

@@ -164,15 +164,15 @@ CaptureLine::CaptureLine()
     mUnk_e3c0 = 1;
     mUsePolygonIds = 0;
     mUnk_e3c8 = 4;
-    mCamera.mUnk_40 = 2;
-    mCamera.mUnk_30 = gLineCameraBounds[0];
-    mCamera.mUnk_34 = gLineCameraBounds[1];
-    mCamera.mUnk_38 = gLineCameraBounds[2];
-    mCamera.mUnk_3c = gLineCameraBounds[3];
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = gLineCameraBounds[0];
+    mCamera.mBottom = gLineCameraBounds[1];
+    mCamera.mFovSinOrLeft = gLineCameraBounds[2];
+    mCamera.mFovCosOrRight = gLineCameraBounds[3];
     SetVec(&cameraPos, 0, 0, 0x1000);
     SetCameraPosition(&mCamera, &cameraPos);
     SetVec(&cameraTarget, 0, 0, 0);
-    CopyVecByValue(&mCamera.mUnk_10, &cameraTarget);
+    CopyVecByValue(&mCamera.mLookAt, &cameraTarget);
     InitAndOpenFile(&file, "line.dat");
     mLineDat = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     ReadFileData(&file, mLineDat, 0);
@@ -250,10 +250,10 @@ BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos) {
     s32 pointX;
     s32 pointY;
     if (line->mHeadIndex >= 0) {
-        width = (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_3c : 0;
-        width -= (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_38 : 0;
-        top = (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_30 : 0;
-        bottom = (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_34 : 0;
+        width = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mFovCosOrRight : 0;
+        width -= (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mFovSinOrLeft : 0;
+        top = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mAspectOrTop : 0;
+        bottom = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mBottom : 0;
         height = top - bottom;
         pointX = (s16) line->mPoints[line->mHeadIndex].mX;
         pointY = (s16) line->mPoints[line->mHeadIndex].mY;
@@ -274,10 +274,10 @@ BOOL GetLineTailScreenPos(CaptureLine *line, s32 *screenPos) {
     s32 pointX;
     s32 pointY;
     if (line->mHeadIndex >= 0) {
-        width = (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_3c : 0;
-        width -= (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_38 : 0;
-        top = (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_30 : 0;
-        bottom = (line->mCamera.mUnk_40 == 2) ? line->mCamera.mUnk_34 : 0;
+        width = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mFovCosOrRight : 0;
+        width -= (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mFovSinOrLeft : 0;
+        top = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mAspectOrTop : 0;
+        bottom = (line->mCamera.mProjectionMode == CAMERA_PROJECTION_ORTHO) ? line->mCamera.mBottom : 0;
         height = top - bottom;
         pointX = (s16) line->mPoints[0].mX;
         pointY = (s16) line->mPoints[0].mY;
@@ -2505,7 +2505,7 @@ void DrawScreenFlash(CaptureLine *line) {
 
 void CaptureLine::Draw() {
     NopCaptureLine();
-    if (mCamera.func_v0() == 0) {
+    if (mCamera.SetupView() == 0) {
         return;
     }
     reg_G3_DIF_AMB = 0x7fffffff;
@@ -2524,5 +2524,5 @@ void CaptureLine::Draw() {
     }
     DrawFlashAndLine(this);
     DrawLineParticles(mParticles, 0x80, mUpdateFrames);
-    mCamera.func_v1();
+    mCamera.ReleaseView();
 }

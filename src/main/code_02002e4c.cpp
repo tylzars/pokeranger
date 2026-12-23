@@ -6,7 +6,7 @@
 void RemoveAllActionControls(CharacterMgr *manager) {
     Unk02003260A *character = manager->mUnk_1c;
     while (character != NULL) {
-        func_02002e6c(manager, character);
+        RemoveActionControl(manager, character);
         character = character->mUnk_37c;
     }
 }

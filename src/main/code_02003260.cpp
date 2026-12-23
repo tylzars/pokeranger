@@ -217,18 +217,18 @@ void UnlinkCharacter(CharacterMgr *mgr, Unk02003260A *character) {
     }
 }
 
-static inline BOOL IsCharacterNearView(Unk02003260A *character, UnkStruct_02053f40 *view) {
+static inline BOOL IsCharacterNearView(Unk02003260A *character, MapCamera *view) {
     Vec3 offset;
     Vec3 center;
     Vec3 *position;
 
     position = character->vfunc_130();
     offset = *position;
-    if (view->mUnk_60 == 0) {
+    if (view->mEnabled == 0) {
         return FALSE;
     }
     offset.y = 0;
-    const Vec3 &focus = func_02053e88(view);
+    const Vec3 &focus = GetCameraLookAt(view);
     center = focus;
     SubtractFromVec(&offset, &center);
     if ((offset.x < 0 ? -offset.x : offset.x) < 0x1f400 && (offset.z < 0 ? -offset.z : offset.z) < 0x1f400) {
@@ -237,7 +237,7 @@ static inline BOOL IsCharacterNearView(Unk02003260A *character, UnkStruct_02053f
     return FALSE;
 }
 
-void UpdateCharacters(CharacterMgr *mgr, UnkStruct_02053f40 *views, s32 viewCount) {
+void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount) {
     Unk02003260A *updated;
     Unk02003260A *checked;
     s32 i;
@@ -261,7 +261,7 @@ void UpdateCharacters(CharacterMgr *mgr, UnkStruct_02053f40 *views, s32 viewCoun
         Unk02003260A *next = checked->mUnk_37c;
         near = FALSE;
         for (i = 0; i < viewCount; i++) {
-            if (views[i].mUnk_60 != 0) {
+            if (views[i].mEnabled != 0) {
                 if (IsCharacterNearView(checked, &views[i]) != 0) {
                     near = TRUE;
                     break;

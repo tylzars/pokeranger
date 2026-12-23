@@ -487,12 +487,12 @@ s32 UpdateTrial(Trial *trial) {
 
 void DrawTrialArrow(Trial *trial) {
     if (trial->mMap != NULL) {
-        UnkStruct_02053f40 *camera = gMapMgr->mUnk_6f18;
+        MapCamera *camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
-            if (camera->func_02053b5c((Map *) trial->mMap) != 0) {
+            if (camera->SetupMapView((Map *) trial->mMap) != 0) {
                 Vec3 *position = trial->mArrow.vfunc_08();
                 DrawOrAddZSort(&trial->mArrow, position->z, 3);
-                camera->func_02053b44();
+                camera->ReleaseMapView();
             }
         }
     }

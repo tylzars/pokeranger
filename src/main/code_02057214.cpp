@@ -347,7 +347,7 @@ u8 GetFlowKindCentering(Unk02058450E *mapSpecial, s32 kind) {
     return mapSpecial->mUnk_50[kind].mCentering;
 }
 
-Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
+Vec3Result GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
     Vec3 push;
     Vec3 cellPush;
     Vec3 center;
@@ -432,7 +432,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         AddToVec(&push, &cellPush);
     }
 end:
-    return (Unk02053e88A &) push;
+    return (Vec3Result &) push;
 }
 
 u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind) {

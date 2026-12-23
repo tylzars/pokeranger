@@ -172,7 +172,7 @@ void PinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
-        func_02002e00(gCharacterMgr, character);
+        SetWaitControl(gCharacterMgr, character);
         trial->mCharacters[slot - 1].mPinned = TRUE;
         trial->mCharacters[slot - 1].mPinX = character->vfunc_130()->x;
         trial->mCharacters[slot - 1].mPinZ = character->vfunc_130()->z;
@@ -191,7 +191,7 @@ void MoveTrialCharacterToPoint(Trial *trial, UnkStruct_0204774c *map, s32 slot, 
         position.z = origin.z;
         position.x += (offsetX + 128) << 9;
         position.z += (96 - offsetY) << 9;
-        func_02002e6c(gCharacterMgr, character);
+        RemoveActionControl(gCharacterMgr, character);
         character->vfunc_e4(&position, commandArg3);
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
@@ -201,7 +201,7 @@ void UnpinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
-        func_02002e6c(gCharacterMgr, character);
+        RemoveActionControl(gCharacterMgr, character);
         character->vfunc_ec();
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
@@ -211,7 +211,7 @@ void StartCharacterLeaving(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
-        func_02002e6c(gCharacterMgr, character);
+        RemoveActionControl(gCharacterMgr, character);
         ((Pokemon *) character)->SetState110WithValue(stateValue);
         trial->mCharacters[slot - 1].mLeaving = TRUE;
         trial->mCharacters[slot - 1].mPinned = FALSE;

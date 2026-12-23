@@ -46,7 +46,7 @@ public:
     virtual void SetDisabled(s32 a);
     virtual void SetPaused(s32 a);
     virtual void SetSunlightPaused(s32 a);
-    virtual s32 TryFollowWithCamera(UnkStruct_02053f40 *a, s32 b);
+    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b);
     virtual Vec3 GetBaseFlowVelocity(const Vec3 *a);
     virtual void SetBaseFlowDirection(Vec3 *a);
     virtual void SetBaseFlowSpeed(s32 a);
@@ -336,7 +336,7 @@ public:
     virtual void RestoreState(Unk0205dbd4A *a);
     virtual void Update();
     virtual void UpdateWeather();
-    virtual s32 TryFollowWithCamera(UnkStruct_02053f40 *a, s32 b);
+    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b);
     virtual void SpeedUpScroll(s32 a);
     virtual void SlowDownScroll(s32 a);
 

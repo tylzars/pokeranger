@@ -31,11 +31,11 @@ TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocke
     Vec3 *end = &mEndPos;
     mStartPos = *end;
     Vec4 values = data_020dd980;
-    mCamera.mUnk_40 = 2;
-    mCamera.mUnk_30 = values.x;
-    mCamera.mUnk_34 = values.y;
-    mCamera.mUnk_38 = values.z;
-    mCamera.mUnk_3c = values.wComponent;
+    mCamera.mProjectionMode = 2;
+    mCamera.mAspectOrTop = values.x;
+    mCamera.mBottom = values.y;
+    mCamera.mFovSinOrLeft = values.z;
+    mCamera.mFovCosOrRight = values.wComponent;
 }
 
 void TouchLine::Draw() {

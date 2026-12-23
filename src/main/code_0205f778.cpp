@@ -379,7 +379,7 @@ void NopMapWeatherKiri(MapWeatherKiri *kiri) {}
 
 // Kiri (mist) layer: a scrolling kiri3 quad and a kiri_zentai (whole-screen mist) pattern around the focus point.
 void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
-    UnkStruct_02053f40 *camera;
+    MapCamera *camera;
     s32 alpha;
     s32 level;
     s32 fullAlpha;
@@ -414,8 +414,8 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
     if (camera == NULL) {
         return;
     }
-    Vec3 focus = func_02053e88(camera);
-    Vec3 view = func_02053dd0(camera, kiri->mMap);
+    Vec3 focus = GetCameraLookAt(camera);
+    Vec3 view = GetCameraLookAtInMap(camera, kiri->mMap);
     level = kiri->mLevel;
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = kiri->mColor;
@@ -635,12 +635,12 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
     u32 topBits;
     u32 texRight;
     u32 bottomBits;
-    UnkStruct_02053f40 *camera;
+    MapCamera *camera;
 
     if (level > 0) {
         camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
-            Vec3 view = func_02053dd0(camera, map);
+            Vec3 view = GetCameraLookAtInMap(camera, map);
             reg_G3_VIEWPORT = 0xbfff0000;
             reg_G3_COLOR = color;
             reg_G3_MTX_MODE = 0;
@@ -1089,7 +1089,7 @@ MapWeatherSmokeWhite::~MapWeatherSmokeWhite() {}
 // A smoke with a position thins out as the view point moves away from it.
 void MapWeatherSmokeWhite::Update() {
     Vec3 fromSmoke;
-    UnkStruct_02053f40 *camera;
+    MapCamera *camera;
     s32 level;
     s32 distance;
     s32 delta;
@@ -1097,7 +1097,7 @@ void MapWeatherSmokeWhite::Update() {
     if (mHasPosition != 0) {
         camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
-            const Vec3 &view = func_02053dd0(camera, mMap);
+            const Vec3 &view = GetCameraLookAtInMap(camera, mMap);
             fromSmoke = view;
             SubtractSmokePosition(this, &fromSmoke);
             distance = VEC_Mag(&fromSmoke);
@@ -1244,7 +1244,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     s32 streakAlpha;
     s32 i;
     s32 scroll;
-    UnkStruct_02053f40 *camera;
+    MapCamera *camera;
     Vec3 view;
     Vec3 view2;
     u32 texels;
@@ -1299,7 +1299,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     if (camera == NULL) {
         return;
     }
-    view = func_02053dd0(camera, kaze->mMap);
+    view = GetCameraLookAtInMap(camera, kaze->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_MTX_MODE = 0;
@@ -1362,7 +1362,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     if (alpha <= 0) {
         return;
     }
-    view2 = func_02053dd0(camera, kaze->mMap);
+    view2 = GetCameraLookAtInMap(camera, kaze->mMap);
     reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
     texels = GetVramTextureOffset(&kaze->mKazeBgDat);
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
@@ -1439,7 +1439,7 @@ void AnimateMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
 void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     s32 alpha;
     s32 ratio;
-    UnkStruct_02053f40 *camera;
+    MapCamera *camera;
     Vec3 view;
     Vec3 view2;
     u32 texels;
@@ -1489,7 +1489,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (camera == NULL) {
         return;
     }
-    view = func_02053dd0(camera, sandstorm->mMap);
+    view = GetCameraLookAtInMap(camera, sandstorm->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0x7fff;
     reg_G3_MTX_MODE = 0;
@@ -1514,7 +1514,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (alpha <= 0) {
         return;
     }
-    view2 = func_02053dd0(camera, sandstorm->mMap);
+    view2 = GetCameraLookAtInMap(camera, sandstorm->mMap);
     reg_G3_POLYGON_ATTR = (alpha << 16) | 0x02000080;
     texels = GetVramTextureOffset(&sandstorm->mSandstormDat);
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
@@ -1742,7 +1742,7 @@ void AnimateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
 }
 
 void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
-    UnkStruct_02053f40 *camera;
+    MapCamera *camera;
     u32 texels;
     u32 palette;
     s32 cornerTex;
@@ -1761,8 +1761,8 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
     if (camera == NULL) {
         return;
     }
-    Vec3 focus = func_02053e88(camera);
-    Vec3 view = func_02053dd0(camera, kiri->mMap);
+    Vec3 focus = GetCameraLookAt(camera);
+    Vec3 view = GetCameraLookAtInMap(camera, kiri->mMap);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_G3_COLOR = 0;
     reg_G3_MTX_MODE = 0;

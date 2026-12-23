@@ -199,7 +199,7 @@ public:
     virtual s32 vfunc_91(s32 a, s32 b);
     virtual void vfunc_92(s32 a, s32 b);
     virtual s32 vfunc_93();
-    virtual class UnkStruct_02053f40 *vfunc_94(s32 a);
+    virtual class MapCamera *vfunc_94(s32 a);
     virtual void vfunc_95(s32 a, s32 b);
     virtual void vfunc_96(s32 a, s32 b);
     virtual s32 vfunc_97();

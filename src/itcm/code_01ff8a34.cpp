@@ -97,7 +97,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
     s32 pushLength;
     ProbeFlag flowLocked;
     ProbeFlag onFlow;
-    UnkStruct_02053f40 *camera;
+    MapCamera *camera;
     s32 pointX;
     s32 pointY;
     s32 pointZ;
@@ -116,12 +116,12 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
         if (mapParamFlag != 0) {
             camera = gModeMgr->vfunc_94(character->mUnk_558);
             if (character->mUnk_7fc == 0) {
-                Unk02053e88A firstViewPos = func_02053dd0(camera, character->mUnk_2f8);
+                Vec3Result firstViewPos = GetCameraLookAtInMap(camera, character->mUnk_2f8);
                 character->mUnk_7f0 = firstViewPos.x;
                 character->mUnk_7f4 = firstViewPos.y;
                 character->mUnk_7f8 = firstViewPos.z;
             }
-            Unk02053e88A viewPos = func_02053dd0(camera, character->mUnk_2f8);
+            Vec3Result viewPos = GetCameraLookAtInMap(camera, character->mUnk_2f8);
             velocity.z = 0;
             velocity.y = 0;
             velocity.x = 0;
@@ -129,7 +129,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
             pointY = viewPos.y;
             pointZ = viewPos.z;
             Vec3 cameraTarget;
-            Unk02053e88A cameraTargetResult = func_02053e88(camera);
+            Vec3Result cameraTargetResult = GetCameraLookAt(camera);
             cameraTarget = cameraTargetResult;
             CopyVec(&position, &cameraTarget);
             character->mUnk_7f0 = pointX;
@@ -139,7 +139,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
         }
     }
     if ((character->mUnk_464 == 0 || (character->mUnk_418 & 0x40000) != 0) && character->mUnk_48c == 1) {
-        Unk02053e88A flowPush = GetFlowPushAt(&character->mUnk_2fc, character->vfunc_130(), character->mUnk_600);
+        Vec3Result flowPush = GetFlowPushAt(&character->mUnk_2fc, character->vfunc_130(), character->mUnk_600);
         push = flowPush;
         pushLength = VEC_Mag(&push);
         flowLocked = PROBE_FLAG_OFF;
@@ -420,7 +420,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, ObjDescEntry *data) {
 }
 
 // Draws the sorted objects in order and empties the list.
-void ZSortCamera::func_v1() {
+void ZSortCamera::ReleaseView() {
     ZSort *next;
     s32 posX;
     s32 leftBound;

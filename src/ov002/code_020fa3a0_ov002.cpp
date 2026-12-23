@@ -1078,7 +1078,7 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *c
     s32 h;
     s32 k;
     if (mapMgr->mUnk_6f18 != 0) {
-        Unk02053e88A w = func_02053e88(mapMgr->mUnk_6f18);
+        Vec3Result w = GetCameraLookAt(mapMgr->mUnk_6f18);
         Unk020ffd24A v1;
         Vec3 u;
         Vec3 g;
@@ -1228,7 +1228,7 @@ static inline Vec3 func_ov002_02109f14_inlineE(Map *map, Unk020346f0D *touchPos)
 }
 
 static inline Map *func_ov002_02109f14_inlineF(MapMgr *mapMgr) {
-    const Vec3 &v2 = func_02053e88(mapMgr->mUnk_6f18);
+    const Vec3 &v2 = GetCameraLookAt(mapMgr->mUnk_6f18);
     for (s32 i = 0; i < 4; i++) {
         if (mapMgr->mUnk_6f1c[i] != 0 && mapMgr->mUnk_6f1c[i]->vfunc_13(&v2) != 0) {
             return mapMgr->mUnk_6f1c[i];
@@ -1621,7 +1621,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, Unk02108820B *touched) {
                                 if (x->vfunc_7c(y) != 0) {
                                     g2 = y;
                                     g4 = y;
-                                    func_02002e6c(gCharacterMgr, x);
+                                    RemoveActionControl(gCharacterMgr, x);
                                     player->func_ov002_020fc784(x);
                                 }
                             }
@@ -1779,7 +1779,7 @@ s32 ModeField::StopTouchState1(s32 playerIndex, Unk02108820B *touched) {
                     p2 = 0;
                 } else if ((IsCharacterHandleValid(&player->mUnk_444) ? player->mUnk_444.mCharacter : 0) ==
                            releasedCharacter) {
-                    func_02002e6c(gCharacterMgr, releasedCharacter);
+                    RemoveActionControl(gCharacterMgr, releasedCharacter);
                     if (player->func_ov002_020fc784(releasedCharacter) != -1) {
                         result = 1;
                     }
@@ -1849,7 +1849,7 @@ s32 ModeField::func_ov002_0210955c(s32 playerIndex, Unk02108820B *touched) {
                 }
             } else if (player->func_ov002_020fd920() != 0) {
                 if (player->func_ov002_0210004c() == touchedCharacter->vfunc_44()) {
-                    func_02002e6c(gCharacterMgr, touchedCharacter);
+                    RemoveActionControl(gCharacterMgr, touchedCharacter);
                     player->func_ov002_020fc784(touchedCharacter);
                     player->mUnk_468.Play(0x22);
                 }
@@ -3523,7 +3523,7 @@ s32 Unk020fb90c::func_ov002_02106d04(s32 b) {
             return r;
         }
     }
-    mUnk_20B->func_02053b28(b);
+    mUnk_20B->FollowLocalParty(b);
 }
 
 s32 ModeField::RequestSave(s32 b, s32 c) {
@@ -4110,7 +4110,7 @@ static inline void func_ov002_021001a4_inline19(Vec3 *vec, const Vec3 &q) {
     AddToVec(vec, &t);
 }
 
-static inline void func_ov002_021001a4_inline20(Vec3 &v, const Unk02053e88A &a) {
+static inline void func_ov002_021001a4_inline20(Vec3 &v, const Vec3Result &a) {
     v.x = a.x;
     v.y = a.y;
     v.z = a.z;
@@ -4376,7 +4376,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     } else {
                         q = 0;
                     }
-                    func_02002e6c(gCharacterMgr, q);
+                    RemoveActionControl(gCharacterMgr, q);
                     q->mUnk_418 |= 2;
                     q->vfunc_f8(p);
                 }
@@ -4698,7 +4698,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
                 p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                 if (p != 0) {
-                    func_02002e00(gCharacterMgr, p);
+                    SetWaitControl(gCharacterMgr, p);
                 }
                 p = GetPlayerCharacter(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex));
                 if (p != 0) {
@@ -4782,7 +4782,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                 if (p != 0) {
-                    func_02002e6c(gCharacterMgr, p);
+                    RemoveActionControl(gCharacterMgr, p);
                 }
                 a->mUnk_11 = 0;
                 a->mUnk_10 = a->mUnk_11;
@@ -4795,7 +4795,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             {
                 UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                 if (p != 0) {
-                    func_02002e6c(gCharacterMgr, p);
+                    RemoveActionControl(gCharacterMgr, p);
                 }
             }
             a->mUnk_11 = 0;
@@ -5819,7 +5819,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     break;
                 }
                 if (k == 7) {
-                    func_ov002_021001a4_inline20(v, func_02053dd0(a->mUnk_20B, a->mUnk_1c));
+                    func_ov002_021001a4_inline20(v, GetCameraLookAtInMap(a->mUnk_20B, a->mUnk_1c));
                 } else {
                     v = *GetCharacterHandlePosition(&a->mUnk_5f8B);
                 }
@@ -5888,12 +5888,12 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     Vec3 v = *GetCharacterHandlePosition(&a->mUnk_5f8B);
                     v.z = v.z - v.y;
                     v.y = 0;
-                    a->mUnk_20C->func_02053adc(&v, 20);
+                    a->mUnk_20C->LookAtPoint(&v, 20);
                 }
                 a->mUnk_08 = 1;
                 break;
             }
-            if (a->mUnk_20C->mUnk_8c != a->mUnk_20C->mUnk_90) {
+            if (a->mUnk_20C->mBlendFrames != a->mUnk_20C->mBlendFrameCount) {
                 break;
             }
             StartCharacterApproachAction(&a->mUnk_5f8B);
@@ -5912,7 +5912,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             break;
         case 65: {
             UnkStruct_02007bc4 *p;
-            if (a->mUnk_20C->mUnk_8c != a->mUnk_20C->mUnk_90) {
+            if (a->mUnk_20C->mBlendFrames != a->mUnk_20C->mBlendFrameCount) {
                 break;
             }
             SetCharacterKindOutline(&a->mUnk_5f8B, 0);
@@ -5978,7 +5978,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else {
                 q = 0;
             }
-            func_02002e6c(gCharacterMgr, q);
+            RemoveActionControl(gCharacterMgr, q);
             q->vfunc_f8(p);
             func_0204fa44(a->mUnk_1c, 1, 0);
             a->func_ov002_020fc014(1, 0, q, 0, 0);
@@ -6482,11 +6482,11 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     }
                     {
                         UnkStruct_0204774c *p = GetTrialMap(a->mUnk_428);
-                        UnkStruct_02053f40 *q = gMapMgr->mUnk_6f18;
+                        MapCamera *q = gMapMgr->mUnk_6f18;
                         Vec3 m;
                         SetVec(&m, 0x11000, 0, 0xc800);
                         func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
-                        q->func_02053adc(&m, 0);
+                        q->LookAtPoint(&m, 0);
                     }
                     FadeInMainScreen(a->mModeField, 30);
                     a->mUnk_1d4 = 0;
@@ -7647,7 +7647,7 @@ s32 Unk020fb90c::func_ov002_020ffbe8() {
         UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mPartyIndex]);
         if (playerCharacter != 0) {
             playerCharacter->vfunc_184();
-            func_02002e00(gCharacterMgr, playerCharacter);
+            SetWaitControl(gCharacterMgr, playerCharacter);
         }
     }
     return 1;
@@ -7671,7 +7671,7 @@ void Unk020fb90c::func_ov002_020ffb50(s32 b) {
         UnkStruct_02007bc4 *playerCharacter = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mPartyIndex]);
         if (playerCharacter != 0) {
             playerCharacter->vfunc_188(b);
-            func_02002e6c(gCharacterMgr, playerCharacter);
+            RemoveActionControl(gCharacterMgr, playerCharacter);
         }
     }
 }
@@ -9161,7 +9161,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                     } else {
                         x = 0;
                     }
-                    func_02002e6c(gCharacterMgr, x);
+                    RemoveActionControl(gCharacterMgr, x);
                     func_0204fa44(mUnk_1c, 1, 0);
                     if (IsCharacterHandleValid(&mUnk_454) != 0) {
                         x = mUnk_454.mCharacter;
@@ -9226,7 +9226,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                             if (--mUnk_48c[i].mUnk_08 == 0) {
                                 StartCharacterApproachAction(&mUnk_48c[i].mUnk_00);
                                 if (mUnk_4de == 0) {
-                                    mUnk_20C->func_02053adc(GetCharacterHandlePosition(&mUnk_454), 20);
+                                    mUnk_20C->LookAtPoint(GetCharacterHandlePosition(&mUnk_454), 20);
                                     mUnk_4de = 1;
                                 }
                             }
@@ -9238,7 +9238,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                         } else {
                             x = 0;
                         }
-                        func_02002e00(gCharacterMgr, x);
+                        SetWaitControl(gCharacterMgr, x);
                     } else {
                         f = 0;
                     }
@@ -9306,7 +9306,7 @@ void Unk020fb90c::func_ov002_020fc814() {
             q->mUnk_60c = 1;
         }
         RunPlayerTo(mPlayerIndex, &v);
-        mUnk_20C->func_02053adc(GetCharacterHandlePosition(&mUnk_454), 20);
+        mUnk_20C->LookAtPoint(GetCharacterHandlePosition(&mUnk_454), 20);
         mUnk_4de = 1;
         mUnk_4d4 = 13;
     }
@@ -9325,7 +9325,7 @@ void Unk020fb90c::func_ov002_020fc814() {
         }
         SetPlayerProbeDisabled(mPlayerIndex, 1);
         RunPlayerTo(mPlayerIndex, GetCharacterHandlePosition(&mUnk_44c));
-        mUnk_20C->func_02053adc(GetCharacterHandlePosition(&mUnk_454), 20);
+        mUnk_20C->LookAtPoint(GetCharacterHandlePosition(&mUnk_454), 20);
         mUnk_4de = 1;
         mUnk_4d4 = 17;
     }
@@ -9426,7 +9426,7 @@ void Unk020fb90c::func_ov002_020fc814() {
     }
     if (mUnk_4d4 == 8) {
         if (mUnk_4de != 0) {
-            if (mUnk_20C->mUnk_8c == mUnk_20C->mUnk_90) {
+            if (mUnk_20C->mBlendFrames == mUnk_20C->mBlendFrameCount) {
                 mUnk_4de = 0;
             }
         } else {
@@ -9438,7 +9438,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                     } else {
                         x = t;
                     }
-                    func_02002e6c(gCharacterMgr, x);
+                    RemoveActionControl(gCharacterMgr, x);
                 }
             }
             if (mUnk_4dd != 0) {
@@ -9698,7 +9698,7 @@ s32 Unk020fb90c::func_ov002_020fc544(u32 b, s32 c) {
                 p = 0;
             }
             if (p != 0) {
-                func_02002e6c(gCharacterMgr, p);
+                RemoveActionControl(gCharacterMgr, p);
                 p->mUnk_2fc.mDisabled = 1;
                 if (c != 0) {
                     p->vfunc_74();
@@ -9942,7 +9942,7 @@ Unk02003260A *Unk020fb90c::func_ov002_020fbf24(s32 b, s32 c) {
     if (gMapMgr->mUnk_6f18 == 0) {
         return 0;
     }
-    Vec3 w = func_02053e88(gMapMgr->mUnk_6f18);
+    Vec3 w = GetCameraLookAt(gMapMgr->mUnk_6f18);
     v1 = 0x7fffffff;
     v2 = 0;
     p = (Unk02003260A *) mUnk_1c->mUnk_19a0.mUnk_0000;
@@ -10540,7 +10540,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
         }
     }
     mUnk_5dc = func_0204774c(gMapMgr, &b);
-    UnkStruct_02053f40 *o = gMapMgr->mUnk_6f18;
+    MapCamera *o = gMapMgr->mUnk_6f18;
     Vec3 u;
     Vec3 t = mUnk_5dc->mUnk_19ec;
     u.x = t.x;
@@ -10548,7 +10548,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
     u.z = t.z;
     u.x = u.x + 0x11000;
     u.z = u.z + 0xc800;
-    o->func_02053adc(&u, 0);
+    o->LookAtPoint(&u, 0);
     s32 l = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]].mUnk_9ee;
     mUnk_5e0 = l < CountPokemonTowardLimit(&gGameData->mParties[mPlayerIndex]) ? 1 : 0;
 }
@@ -10585,23 +10585,23 @@ EncountWipe::EncountWipe(EncountWipeParams *a)
     const char *r7 = "wipe/captureon.dat";
     t = gEncountWipeNames;
     r4 = (u8 *) t.mUnk_00[mKind];
-    mCamera.mUnk_40 = 2;
-    mCamera.mUnk_30 = 125;
-    mCamera.mUnk_34 = -6019;
-    mCamera.mUnk_38 = 0;
-    mCamera.mUnk_3c = 0x2000;
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = 125;
+    mCamera.mBottom = -6019;
+    mCamera.mFovSinOrLeft = 0;
+    mCamera.mFovCosOrRight = 0x2000;
     SetVec(&v1, 0, 0, 256);
     SetCameraPosition(&mCamera, &v1);
     SetVec(&v2, 0, 0, -255);
     v3.x = v2.x;
     v3.y = v2.y;
     v3.z = v2.z;
-    CopyVec(&mCamera.mUnk_10, &v3);
+    CopyVec(&mCamera.mLookAt, &v3);
     SetVec(&v4, 0, 256, 0);
     v5.x = v4.x;
     v5.y = v4.y;
     v5.z = v4.z;
-    CopyVec(&mCamera.mUnk_1c, &v5);
+    CopyVec(&mCamera.mUpVector, &v5);
     InitFile(&f);
     OpenCompressibleFile(&f, (const char *) r4);
     n = GetFileDataSize(&f);
@@ -10679,7 +10679,7 @@ BOOL EncountWipe::IsDone() {
 }
 
 void EncountWipe::Update() {
-    UnkStruct_02053f40 *r4 = gMapMgr->mUnk_6f18;
+    MapCamera *r4 = gMapMgr->mUnk_6f18;
     if (mWipeFrames == 0) {
         StartMainScreenFadeToWhite(gModeMgr, 5);
     } else if (mWipeFrames == 6) {
@@ -10709,7 +10709,7 @@ void EncountWipe::Update() {
         b.z = a.z;
         b.x = b.x + 0x11000;
         b.z = b.z + 0xc800;
-        r4->func_02053adc(&b, 0);
+        r4->LookAtPoint(&b, 0);
         gModeMgr->vfunc_39(0);
     }
     if (mWipeFrames >= 110 && mWipeFrames <= 118) {
@@ -10802,7 +10802,7 @@ void EncountWipe::Draw() {
     if (mUnk_2c != NULL) {
         AdvanceBillboardAnim(mUnk_2c);
     }
-    mCamera.func_v0();
+    mCamera.SetupView();
     reg_G3_POLYGON_ATTR = 0x031e00c0;
     if (mCharBillboard != NULL) {
         mCharBillboard->Draw();
@@ -10816,7 +10816,7 @@ void EncountWipe::Draw() {
     if (mUnk_2c != NULL) {
         mUnk_2c->Draw();
     }
-    mCamera.func_v1();
+    mCamera.ReleaseView();
 }
 
 ModeField::TPTargetHpgauge::TPTargetHpgauge() {

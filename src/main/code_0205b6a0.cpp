@@ -630,13 +630,13 @@ void MapSpecialDragonWind::Update() {
 
 void MapSpecialDragonWind::UpdateWeather() {
     if (mPaused == 0 && mDisabled == 0) {
-        UnkStruct_02053f40 *camera = gMapMgr->mUnk_6f18;
+        MapCamera *camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
             Vec3 flow;
             s32 localSpeed;
             s32 baseSpeed;
             s32 strength;
-            const Vec3 &flowAtView = GetBaseFlowVelocity(&func_02053e88(camera));
+            const Vec3 &flowAtView = GetBaseFlowVelocity(&GetCameraLookAt(camera));
             flow.x = flowAtView.x;
             flow.y = flowAtView.y;
             flow.z = flowAtView.z;
@@ -937,10 +937,10 @@ void MapSpecialForestSunlight::Update() {
 
 void MapSpecialForestSunlight::UpdateWeather() {
     if (mSunlightPaused == 0) {
-        UnkStruct_02053f40 *camera = gMapMgr->mUnk_6f18;
+        MapCamera *camera = gMapMgr->mUnk_6f18;
         MapWeatherLayers *weather = &mMap->mUnk_0374;
         if (camera != NULL && weather != NULL) {
-            Vec3 lookAt = func_02053e88(camera);
+            Vec3 lookAt = GetCameraLookAt(camera);
             Vec3 offset;
             s32 level = ComputeSunlightLevel(&lookAt, mSpots, mSpotCount, &offset);
             SetMapWeatherKomorebiLevel(weather, level);
@@ -1013,7 +1013,7 @@ void MapSpecialMountain::Update() {
 void MapSpecialMountain::UpdateWeather() {
     if (gMapMgr->mUnk_6f18 != NULL) {
         s32 level;
-        func_02053e88(gMapMgr->mUnk_6f18);
+        GetCameraLookAt(gMapMgr->mUnk_6f18);
         if (mState == KIRI_STATE_HIDDEN) {
             level = 0;
         } else if (mState == KIRI_STATE_HIDING) {
@@ -1091,7 +1091,7 @@ void MapSpecialForest2::Update() {
 void MapSpecialForest2::UpdateWeather() {
     if (gMapMgr->mUnk_6f18 != NULL) {
         s32 level;
-        func_02053e88(gMapMgr->mUnk_6f18);
+        GetCameraLookAt(gMapMgr->mUnk_6f18);
         if (mState == KIRI_STATE_HIDDEN) {
             level = 0;
         } else if (mState == KIRI_STATE_HIDING) {
@@ -1430,7 +1430,7 @@ void MapSpecialSeaTide::Update() {
 
 void MapSpecialSeaTide::UpdateWeather() {
     if (gMapMgr->mUnk_6f18 != NULL) {
-        const Vec3 &lookAt = func_02053e88(gMapMgr->mUnk_6f18);
+        const Vec3 &lookAt = GetCameraLookAt(gMapMgr->mUnk_6f18);
         Map *map = mMap;
         Vec3 delta;
         delta = lookAt;
@@ -1615,11 +1615,11 @@ void MapSpecialScroll::RestoreState(Unk0205dbd4A *saved) {
     mPathZ = saved->mUnk_54[2].mUnk_00;
 }
 
-s32 MapSpecialScroll::TryFollowWithCamera(UnkStruct_02053f40 *camera, s32 frames) {
+s32 MapSpecialScroll::TryFollowWithCamera(MapCamera *camera, s32 frames) {
     if (mScrolling != 0) {
         AdvanceScrollPath(mPath, mScrollDistance);
         UpdatePathPosition();
-        camera->func_02053aa0((s32) &mPathX, frames);
+        camera->FollowPoint((s32) &mPathX, frames);
         return TRUE;
     }
     return FALSE;

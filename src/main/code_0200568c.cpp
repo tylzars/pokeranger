@@ -27,7 +27,7 @@ Character::~Character() {
     if (MapAccess::mUnk_00) {
         StopAllEffectsByOwner(&(MapAccess::mUnk_00)->mUnk_19b0, (s32) this);
     }
-    func_02002e6c(gCharacterMgr, (Unk02003260A *) this);
+    RemoveActionControl(gCharacterMgr, (Unk02003260A *) this);
     RemoveCharacterScript(gCharacterMgr, (Unk02003260A *) this);
     UnlinkCharacter(gCharacterMgr, (Unk02003260A *) this);
     AddFreeCharacter(gCharacterMgr, (Unk02003260A *) this);

@@ -121,16 +121,16 @@ Telop::Telop(s32 rowId)
     bounds.y += 0x7d0;
     lookAt.y += 0x7d0;
     cameraPosition.y += 0x7d0;
-    mCamera.mUnk_40 = 2;
-    mCamera.mUnk_30 = bounds.x;
-    mCamera.mUnk_34 = bounds.y;
-    mCamera.mUnk_38 = bounds.z;
-    mCamera.mUnk_3c = bounds.wComponent;
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mCamera.mAspectOrTop = bounds.x;
+    mCamera.mBottom = bounds.y;
+    mCamera.mFovSinOrLeft = bounds.z;
+    mCamera.mFovCosOrRight = bounds.wComponent;
     SetCameraPosition(&mCamera, &cameraPosition);
     lookAtCopy.x = lookAt.x;
     lookAtCopy.y = lookAt.y;
     lookAtCopy.z = lookAt.z;
-    CopyVec(&mCamera.mUnk_10, &lookAtCopy);
+    CopyVec(&mCamera.mLookAt, &lookAtCopy);
     SetVec(&billboardPosition, 0, 0, 0x800);
     SetBillboardPosition(&mBillboard, &billboardPosition);
     SetVec(&secondPosition, 0, 0, 0x800);
@@ -224,7 +224,7 @@ void Telop::Draw() {
     if (mId != 0) {
         s32 alpha = mAlpha >> 12;
         if (alpha != 0) {
-            mCamera.func_v0();
+            mCamera.SetupView();
             reg_G3_POLYGON_ATTR = (alpha << 16) | 0x030000c0;
             reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
             mBillboard.Draw();

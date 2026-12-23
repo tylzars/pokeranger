@@ -35,28 +35,28 @@ void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
                     continue;
                 }
             }
-            func_02002e00(mgr, character);
+            SetWaitControl(mgr, character);
         }
     }
 }
 
 void SetTurnControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 turnPerFrame) {
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         character->mUnk_464 = new (gCharacterMgr) ControlTurn(heading, turnPerFrame);
     }
 }
 
 void SetKeepTurnedControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         character->mUnk_464 = new (gCharacterMgr) ControlTurnChar(target, turnPerFrame, 0);
     }
 }
 
 void SetTurnToCharacterControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         character->mUnk_464 = new (gCharacterMgr) ControlTurnChar(target, turnPerFrame, 1);
     }
 }
@@ -66,7 +66,7 @@ inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
 void SetWalkControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
     ControlMove *control;
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         control = new (gCharacterMgr) ControlWalk(goal, CONTROL_WALK_ARRIVE_DISTANCE);
         character->mUnk_464 = control;
     }
@@ -75,7 +75,7 @@ void SetWalkControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
 void SetWalkPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPoint, s32 endPoint) {
     Control *control;
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         control = new (gCharacterMgr) ControlWalkPoints(firstPoint, endPoint, CONTROL_WALK_ARRIVE_DISTANCE);
         character->mUnk_464 = control;
     }
@@ -84,7 +84,7 @@ void SetWalkPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstP
 void SetRunControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
     ControlRun *control;
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         control = new (gCharacterMgr) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, 0);
         character->mUnk_464 = control;
     }
@@ -93,7 +93,7 @@ void SetRunControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
 void SetRunSpeedControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal, s32 runSpeed) {
     ControlRun *control;
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         control = new (gCharacterMgr) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, runSpeed);
         character->mUnk_464 = control;
     }
@@ -102,7 +102,7 @@ void SetRunSpeedControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal, 
 void SetRunPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPoint, s32 endPoint) {
     Control *control;
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         control = new (gCharacterMgr) ControlRunPoints(firstPoint, endPoint, 0x1000, CONTROL_RUN_ARRIVE_DISTANCE);
         character->mUnk_464 = control;
     }
@@ -110,7 +110,7 @@ void SetRunPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPo
 
 void SetRunCurveControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 endHeading, s32 curveDelay) {
     if (character != NULL) {
-        func_02002e6c(mgr, character);
+        RemoveActionControl(mgr, character);
         character->mUnk_464 = new (gCharacterMgr) ControlRunCurve(heading, endHeading, curveDelay);
     }
 }

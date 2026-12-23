@@ -1846,23 +1846,23 @@ ModeCommu::ModeCommu()
         NextRandom(mUnk_bc30);
     }
     Vec4 t = {0xc00, -0xc00, -0x1000, 0x1000};
-    mUnk_00ac.mUnk_40 = 2;
-    mUnk_00ac.mUnk_30 = t.x;
-    mUnk_00ac.mUnk_34 = t.y;
-    mUnk_00ac.mUnk_38 = t.z;
-    mUnk_00ac.mUnk_3c = t.wComponent;
+    mUnk_00ac.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mUnk_00ac.mAspectOrTop = t.x;
+    mUnk_00ac.mBottom = t.y;
+    mUnk_00ac.mFovSinOrLeft = t.z;
+    mUnk_00ac.mFovCosOrRight = t.wComponent;
     Vec3 v;
     SetVec(&v, 0, 0, 0x1000);
     SetCameraPosition(&mUnk_00ac, &v);
     Vec3 w;
     SetVec(&w, 0, 0, 0);
-    func_ov013_02103cf8_inline(&mUnk_00ac.mUnk_10, &w);
+    func_ov013_02103cf8_inline(&mUnk_00ac.mLookAt, &w);
     Vec4 u = {0x10f81, 0, 0, 0x20000};
-    mUnk_010c.mUnk_40 = 2;
-    mUnk_010c.mUnk_30 = u.x;
-    mUnk_010c.mUnk_34 = u.y;
-    mUnk_010c.mUnk_38 = u.z;
-    mUnk_010c.mUnk_3c = u.wComponent;
+    mUnk_010c.mProjectionMode = CAMERA_PROJECTION_ORTHO;
+    mUnk_010c.mAspectOrTop = u.x;
+    mUnk_010c.mBottom = u.y;
+    mUnk_010c.mFovSinOrLeft = u.z;
+    mUnk_010c.mFovCosOrRight = u.wComponent;
     Vec3 y;
     y.x = 0xffff0000;
     y.y = 0;
@@ -1871,7 +1871,7 @@ ModeCommu::ModeCommu()
     z.y += 0x40000;
     z.z += 0x40000;
     SetCameraPosition(&mUnk_010c, &z);
-    func_ov013_02103cf8_inline(&mUnk_010c.mUnk_10, &y);
+    func_ov013_02103cf8_inline(&mUnk_010c.mLookAt, &y);
     for (i = 0; i < 3; i++) {
         mUnk_b5d8[i] = 0;
     }
@@ -2194,18 +2194,18 @@ FactoryBase *ModeCommu::UpdateMode() {
 }
 
 void ModeCommu::DrawMode() {
-    if (mUnk_00ac.func_v0() != 0) {
+    if (mUnk_00ac.SetupView() != 0) {
         if (mUnk_bc34 != 0) {
             mUnk_bc34->func_ov013_02104b64();
         }
         mUnk_b678.func_ov013_0210685c();
         mUnk_b688.func_ov013_02105e58();
         mUnk_bc18.func_ov013_02105664();
-        mUnk_00ac.func_v1();
+        mUnk_00ac.ReleaseView();
     }
-    if (mUnk_010c.func_v0() != 0) {
+    if (mUnk_010c.SetupView() != 0) {
         DrawAllEffects(data_ov013_021083e4, 0x7fff);
-        mUnk_010c.func_v1();
+        mUnk_010c.ReleaseView();
     }
 }
 

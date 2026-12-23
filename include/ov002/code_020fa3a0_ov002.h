@@ -193,7 +193,7 @@ struct GameData;
 class MapSnatch;
 
 struct Unk020af558A;
-class UnkStruct_02053f40;
+class MapCamera;
 class EncountWipe;
 
 struct Unk020fb90cB {
@@ -395,8 +395,8 @@ struct Unk020fb90c {
     };
     union {
         /* 020 */ s32 mUnk_20;
-        /* 020 */ UnkStruct_02053f40 *mUnk_20B;
-        /* 020 */ UnkStruct_02053f40 *mUnk_20C;
+        /* 020 */ MapCamera *mUnk_20B;
+        /* 020 */ MapCamera *mUnk_20C;
     };
     /* 024 */ HSN::FgmHandle mUnk_24[4];
     /* 064 */ s32 mUnk_64;

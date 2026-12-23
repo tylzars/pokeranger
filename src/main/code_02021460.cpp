@@ -9,16 +9,16 @@
 
 #pragma thumb off
 
-void HSN::CameraStd::func_v1() {
+void HSN::CameraStd::ReleaseView() {
     reg_G3_MTX_POP = 1;
 }
 
 void CaptureLine::DrawLoops() {
-    if (mCamera.func_v0() == 0) {
+    if (mCamera.SetupView() == 0) {
         return;
     }
     DrawLineLoops(this);
-    mCamera.func_v1();
+    mCamera.ReleaseView();
 }
 
 void NopCaptureLine() {}
