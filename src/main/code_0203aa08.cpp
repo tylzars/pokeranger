@@ -36,7 +36,7 @@ static inline void SightAddHeadingStep(Vec3 *move, int length, int angle) {
 }
 
 // Sight action 62: aims at another object in sight and enters the state for it.
-int Pokemon::TryReactToOtherInSight() {
+BOOL Pokemon::TryReactToOtherInSight() {
     int state;
 
     if (GetSightAction() == 62 && mState != 55) {
@@ -49,7 +49,7 @@ int Pokemon::TryReactToOtherInSight() {
     return FALSE;
 }
 
-int Pokemon::TryTimedReaction(Vec3 *targetPos) {
+BOOL Pokemon::TryTimedReaction(Vec3 *targetPos) {
     switch (GetCaptureAction()) {
         case 51:
             if (mState != 17) {
@@ -105,7 +105,7 @@ void Pokemon::StartOthersCaptureReaction() {
     }
 }
 
-int Pokemon::TryCloseReaction(int distance) {
+BOOL Pokemon::TryCloseReaction(int distance) {
     if (GetSightAction() == 34 && distance < (mRecord->mBodyRadius << 9)) {
         SetState(20);
         return TRUE;
@@ -113,7 +113,7 @@ int Pokemon::TryCloseReaction(int distance) {
     return FALSE;
 }
 
-int Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
+BOOL Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
     int state;
 
     switch (GetSightAction()) {
@@ -169,7 +169,7 @@ int Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
     return FALSE;
 }
 
-int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
+BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
     Vec3 point;
     Vec3 *source;
     s32 state;
@@ -320,7 +320,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
 }
 
 // Reacts to the player inside the sight range and angle; returns TRUE after a state change.
-int Pokemon::TryKind0Reaction(int turnToPlayer) {
+BOOL Pokemon::TryKind0Reaction(int turnToPlayer) {
     s32 groundOrDistance;
     s32 homeOrNear;
     BOOL isFadedIdle;
@@ -393,7 +393,7 @@ int Pokemon::TryKind0Reaction(int turnToPlayer) {
     return FALSE;
 }
 
-int Pokemon::TryReactToFollower() {
+BOOL Pokemon::TryReactToFollower() {
     int state;
 
     if (GetSightAction() == 37 && mNoActionTimer == 0) {
@@ -406,7 +406,7 @@ int Pokemon::TryReactToFollower() {
     return FALSE;
 }
 
-int Pokemon::TryUrgentSightAction() {
+BOOL Pokemon::TryUrgentSightAction() {
     Vec3 *playerPos;
 
     switch (GetSightAction()) {
@@ -468,7 +468,7 @@ int Pokemon::TryUrgentSightAction() {
     return FALSE;
 }
 
-int Pokemon::TryAnyRangeSightAction() {
+BOOL Pokemon::TryAnyRangeSightAction() {
     if (GetSightAction() == 50 && mState != 28) {
         SetState(28);
         return TRUE;
@@ -476,7 +476,7 @@ int Pokemon::TryAnyRangeSightAction() {
     return FALSE;
 }
 
-int Pokemon::TryNearSightAction() {
+BOOL Pokemon::TryNearSightAction() {
     switch (GetSightAction()) {
         case 46:
             if (mState != 22) {
@@ -541,7 +541,7 @@ int Pokemon::TryNearSightAction() {
 }
 
 // Some sight actions only set the rest hold; the others enter the rest state when they can.
-int Pokemon::TryHoldOrEnterRest() {
+BOOL Pokemon::TryHoldOrEnterRest() {
     s32 state;
 
     switch (GetSightAction()) {

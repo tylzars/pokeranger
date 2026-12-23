@@ -420,20 +420,20 @@ void Item::func_v2(CollCommon *b) {
     }
 }
 
-s32 Item::TryTouch(s32 a, s32 b) {
+BOOL Item::TryTouch(s32 a, s32 b) {
     Character::TryTouch(a, b);
-    return 1;
+    return TRUE;
 }
 
-s32 Item::TryStartTalkOrScript(s32 a) {
+BOOL Item::TryStartTalkOrScript(s32 a) {
     if (Character::TryStartTalkOrScript(a) != 0) {
-        return 1;
+        return TRUE;
     }
     if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
         gModeMgr->StartTalk(a, mParam->mTalkMessageId, this);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void Item::UpdateTouchArea() {

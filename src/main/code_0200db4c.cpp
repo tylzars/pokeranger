@@ -122,13 +122,13 @@ BOOL Player::IsAtScreenEdgeOrHit() {
     return mHit;
 }
 
-s32 Player::IsBusy() {
+BOOL Player::IsBusy() {
     s32 state = mState;
     if (state == 0x34 || state == 0x35 || state == 0x2c || state == 0x2a || state == 0x37 || state == 0x39 ||
         state == 0x3b || state == 0x3d || (u32) (state - 13) <= 3) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void Player::ClearVelocity() {

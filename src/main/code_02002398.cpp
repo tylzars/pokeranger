@@ -111,8 +111,8 @@ void TPTargetCharacter::func_v2(Character *a) {
     mTouchOwner = a;
 }
 
-s32 Character::IsBusy() {
-    return 0;
+BOOL Character::IsBusy() {
+    return FALSE;
 }
 
 Vec3 Character::GetCellRectCorner(s32 index) {
@@ -231,12 +231,12 @@ s32 Character::func_02002410() {
     return 0;
 }
 
-s32 Character::HasMapIcon() {
-    return 0;
+BOOL Character::HasMapIcon() {
+    return FALSE;
 }
 
-s32 Character::HasEnteredState115() {
-    return 0;
+BOOL Character::HasEnteredState115() {
+    return FALSE;
 }
 
 void Character::func_02002404() {}

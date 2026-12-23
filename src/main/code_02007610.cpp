@@ -19,7 +19,7 @@ void StartCharacterApproach(CharacterHandle *handle, Character *b, s32 c) {
     handle->mCharacter->func_02002308(b, c);
 }
 
-s32 HasCharacterFinishedApproach(CharacterHandle *handle) {
+BOOL HasCharacterFinishedApproach(CharacterHandle *handle) {
     return handle->mCharacter->func_0200230c();
 }
 
@@ -35,7 +35,7 @@ void func_02007748(CharacterHandle *handle, s32 b, s32 c, s32 d) {
     handle->mCharacter->TryStartReaction(b, c, d);
 }
 
-s32 HasCharacterFinishedApproachAction(CharacterHandle *handle) {
+BOOL HasCharacterFinishedApproachAction(CharacterHandle *handle) {
     return handle->mCharacter->func_0200231c();
 }
 
@@ -47,7 +47,7 @@ void StartCharacterForcedLeave(CharacterHandle *handle) {
     handle->mCharacter->func_0200232c();
 }
 
-s32 HasCharacterFinishedForcedLeave(CharacterHandle *handle) {
+BOOL HasCharacterFinishedForcedLeave(CharacterHandle *handle) {
     return handle->mCharacter->func_02002334();
 }
 

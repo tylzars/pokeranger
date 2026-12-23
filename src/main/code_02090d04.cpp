@@ -180,7 +180,7 @@ void DrawAllYakumonoShadows(MapYakumonoList *list) {
     }
 }
 
-s32 Yakumono::IsTriggeredByPlayer() {
+BOOL Yakumono::IsTriggeredByPlayer() {
     return mTriggeredByPlayer;
 }
 

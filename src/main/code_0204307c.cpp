@@ -541,7 +541,7 @@ void Pokemon::RequestLineHitReaction() {
     mLineHitReaction = 1;
 }
 
-int Pokemon::func_02043e38() {
+BOOL Pokemon::func_02043e38() {
     if (mOrbitEffectCount != 0) {
         return FALSE;
     }
@@ -602,14 +602,14 @@ int Pokemon::GetSightAngle() {
     return 0;
 }
 
-int Pokemon::func_02043cf8() {
+BOOL Pokemon::func_02043cf8() {
     if (mState == 0 || mState == 0x15) {
         return FALSE;
     }
     return TRUE;
 }
 
-int Pokemon::IsHidden() {
+BOOL Pokemon::IsHidden() {
     if (mCanHide != 0 && mHidden != 0) {
         return TRUE;
     }
@@ -646,7 +646,7 @@ int Pokemon::GetExperienceReward() {
     return mTargetCountExperienceBonus + (mRecord->mBaseExperience + mSurplusExperienceBonus);
 }
 
-int Pokemon::StartFollowerJumpSpin(Character *target) {
+BOOL Pokemon::StartFollowerJumpSpin(Character *target) {
     if (mKind == 1) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
         SetTouchable(0);
@@ -657,7 +657,7 @@ int Pokemon::StartFollowerJumpSpin(Character *target) {
     return FALSE;
 }
 
-int Pokemon::DismissFollower(s32 unused) {
+BOOL Pokemon::DismissFollower(s32 unused) {
     if (mKind == 1) {
         RemovePartyCharacter(GetCharacterPartyIndex(), this);
         SetCollisionEnabled(0);
@@ -752,7 +752,7 @@ void Pokemon::RequestOtherKind2Leave() {
     }
 }
 
-int Pokemon::StartRiseAwayState(Character *target) {
+BOOL Pokemon::StartRiseAwayState(Character *target) {
     SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
     mHitKind = 0;
     SetAnimation(5);
@@ -760,7 +760,7 @@ int Pokemon::StartRiseAwayState(Character *target) {
     return TRUE;
 }
 
-int Pokemon::SetState76Step2(Character *target) {
+BOOL Pokemon::SetState76Step2(Character *target) {
     if (mState == 0x4c && mStep == 1) {
         SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
         mTarget = GetMapRecordOrCenter(&mUnk_00, GetSpawnId());
@@ -937,7 +937,7 @@ void Pokemon::SetState109WithValue(s32 value) {
     }
 }
 
-int Pokemon::IsNotInState109() {
+BOOL Pokemon::IsNotInState109() {
     if (mState != 0x6d) {
         return TRUE;
     }
@@ -951,7 +951,7 @@ void Pokemon::SetState110WithValue(s32 value) {
     }
 }
 
-int Pokemon::IsNotInState110() {
+BOOL Pokemon::IsNotInState110() {
     if (mState != 0x6e) {
         return TRUE;
     }
@@ -964,7 +964,7 @@ void Pokemon::SetState111() {
     }
 }
 
-int Pokemon::IsNotInState111() {
+BOOL Pokemon::IsNotInState111() {
     if (mState != 0x6f) {
         return TRUE;
     }
@@ -977,7 +977,7 @@ void Pokemon::SetState112() {
     }
 }
 
-int Pokemon::IsNotInState112() {
+BOOL Pokemon::IsNotInState112() {
     if (mState != 0x70) {
         return TRUE;
     }
@@ -990,7 +990,7 @@ void Pokemon::SetState113() {
     }
 }
 
-int Pokemon::IsNotInState113() {
+BOOL Pokemon::IsNotInState113() {
     if (mState != 0x71) {
         return TRUE;
     }
@@ -1053,7 +1053,7 @@ s32 RemapKind(s32 kind) {
     }
 }
 
-int Pokemon::IsBestPercentOver100() {
+BOOL Pokemon::IsBestPercentOver100() {
     if (GetBestPercentAgainstSelf() > 100) {
         return TRUE;
     }

@@ -1729,22 +1729,22 @@ void Player::StopCaptureReaction(s32 damageKind) {
     }
 }
 
-s32 Player::TryTouch(s32 b, s32 c) {
+BOOL Player::TryTouch(s32 b, s32 c) {
     Character::TryTouch(b, c);
-    return 1;
+    return TRUE;
 }
 
-s32 Player::TryStartTalkOrScript(s32 b) {
+BOOL Player::TryStartTalkOrScript(s32 b) {
     MapSpawnMgr *d;
     s32 e;
     s32 f;
     if (mKind == 2) {
         if (IsCharacterOnScreen(this) == 0) {
-            return 0;
+            return FALSE;
         }
     }
     if ((this)->Character::TryStartTalkOrScript(b) != 0) {
-        return 1;
+        return TRUE;
     }
     if (mKind != 1 && mKind == 2) {
         if (mSpawnId != -1) {
@@ -1754,16 +1754,16 @@ s32 Player::TryStartTalkOrScript(s32 b) {
                 f = GetSpawnTalkMessageId(d, mSpawnId);
                 if (e != 0) {
                     gModeMgr->func_v112(b, e, this, 0);
-                    return 1;
+                    return TRUE;
                 }
                 if (f != 0) {
                     gModeMgr->StartTalk(b, f, this);
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void Player::UpdateTouchArea() {

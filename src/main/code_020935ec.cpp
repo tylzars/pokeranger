@@ -79,11 +79,11 @@ s32 Yakumono::GetMapIconKind() {
     return Character::GetMapIconKind();
 }
 
-s32 Yakumono::HasMapIcon() {
+BOOL Yakumono::HasMapIcon() {
     if (mListEntry != 0 && mListEntry->mUnk_1a != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 #pragma thumb on
 

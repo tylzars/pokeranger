@@ -22,9 +22,9 @@
 
 #pragma thumb on
 
-s32 Pokemon::TryStartTalkOrScript(s32 playerIndex) {
+BOOL Pokemon::TryStartTalkOrScript(s32 playerIndex) {
     if (Character::TryStartTalkOrScript(playerIndex) != 0) {
-        return 1;
+        return TRUE;
     }
     switch (mKind) {
         case 0:
@@ -50,13 +50,13 @@ s32 Pokemon::TryStartTalkOrScript(s32 playerIndex) {
                 case 108:
                 default:
                     if (gModeMgr->PickLineupPokemon(playerIndex, this) != 0) {
-                        return 1;
+                        return TRUE;
                     }
                     break;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
 void Pokemon::func_v2(CollCommon *other) {

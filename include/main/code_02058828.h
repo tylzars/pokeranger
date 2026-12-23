@@ -64,14 +64,14 @@ public:
     virtual s32 GetNoInKind();
     virtual s32 GetSpawnId();
     virtual s32 GetSpeciesNo();
-    virtual s32 TryStartTalkOrScript(s32 a);
+    virtual BOOL TryStartTalkOrScript(s32 a);
     virtual void func_020023b8();
     virtual ObjDescEntry **GetObjDescs();
     virtual void UpdateMoveInput();
     virtual void UpdateAnim();
     virtual void DrawCharacter();
     virtual void UpdateTouchArea();
-    virtual s32 TryTouch(s32 a, s32 b);
+    virtual BOOL TryTouch(s32 a, s32 b);
     virtual void func_v2(CollCommon *b);
     Item *func_ov002_02105fc0();
 

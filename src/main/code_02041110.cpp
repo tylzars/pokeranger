@@ -16,7 +16,7 @@ int Pokemon::GetHomeDistance() {
     return ComputeLength2D(forX->x - mHomePosition.x, forZ->z - mHomePosition.z);
 }
 
-int Pokemon::IsInHomeArea(Vec3 *point) {
+BOOL Pokemon::IsInHomeArea(Vec3 *point) {
     Vec3 home = mHomePosition;
     s32 extent = GetHomeAreaExtent();
     if (point->x < home.x - extent || point->x > home.x + extent || point->z < home.z - extent ||

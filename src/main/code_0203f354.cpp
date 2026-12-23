@@ -25,7 +25,7 @@ int Pokemon::TryPickRandomTarget() {
 }
 
 // Enters a state picked by group number and record action; TRUE when handled.
-int Pokemon::TryStartActionState() {
+BOOL Pokemon::TryStartActionState() {
     s32 state = 0;
     u32 action = GetCaptureAction();
     switch (GetCharacterId()) {

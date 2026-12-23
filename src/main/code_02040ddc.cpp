@@ -15,7 +15,7 @@ void Pokemon::ResetGrowth() {
     mBodyRadius = mRecord->mBodyRadius << 9;
 }
 
-int Pokemon::IsBlockedPosition(Vec3 *position) {
+BOOL Pokemon::IsBlockedPosition(Vec3 *position) {
     s32 flags = GetProbeNonFlowCollisionAt(*this, position);
     s32 mask = 6;
     if (mKind == 0 || mKind == 2) {
@@ -27,7 +27,7 @@ int Pokemon::IsBlockedPosition(Vec3 *position) {
     return FALSE;
 }
 
-int Pokemon::IsNoRestPosition(Vec3 *position) {
+BOOL Pokemon::IsNoRestPosition(Vec3 *position) {
     if ((GetProbeNonFlowCollisionAt(*this, position) & 0x10000000) != 0) {
         return TRUE;
     }
@@ -35,7 +35,7 @@ int Pokemon::IsNoRestPosition(Vec3 *position) {
 }
 
 // TRUE for movers that vanish rather than moving off.
-int Pokemon::DoesVanish() {
+BOOL Pokemon::DoesVanish() {
     switch (mMoveKind) {
         case 26:
         case 28:
@@ -50,7 +50,7 @@ int Pokemon::DoesVanish() {
     return FALSE;
 }
 
-int Pokemon::ShouldSkipHop() {
+BOOL Pokemon::ShouldSkipHop() {
     int group = GetNoInKind();
     if (group == 28 || group == 29 || group == 82) {
         return TRUE;

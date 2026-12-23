@@ -1384,7 +1384,7 @@ s32 ScriptThread::ScriptIsCharacterHidden(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != 0) {
         if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
-            s32 isHidden = character->HasEnteredState115();
+            BOOL isHidden = character->HasEnteredState115();
             mStack[++mStackTop] = isHidden;
         } else {
             s32 isHidden = (character->mCharacterFlags & 0xe000) != 0 ? 1 : 0;

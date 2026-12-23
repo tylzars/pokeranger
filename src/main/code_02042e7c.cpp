@@ -9,14 +9,14 @@
 
 #pragma thumb on
 
-int Pokemon::IsFollower() {
+BOOL Pokemon::IsFollower() {
     if (mKind == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
-int Pokemon::StartApproach(Character *target, u8 slotIndex) {
+BOOL Pokemon::StartApproach(Character *target, u8 slotIndex) {
     SetCharacterHandle(&mApproachTarget, target);
     mUnk_645 = slotIndex;
     mApproachCancelled = 0;
@@ -31,12 +31,12 @@ u8 Pokemon::HasFinishedApproach() {
     return mApproachFinished;
 }
 
-int Pokemon::StartApproachAction() {
+BOOL Pokemon::StartApproachAction() {
     mApproachActionRequested = 1;
     return TRUE;
 }
 
-int Pokemon::CancelApproach() {
+BOOL Pokemon::CancelApproach() {
     mApproachCancelled = 1;
     return TRUE;
 }
@@ -49,7 +49,7 @@ int func_02042fb8() {
     return 0;
 }
 
-int Pokemon::StartForcedLeave() {
+BOOL Pokemon::StartForcedLeave() {
     if (mState != 0x51) {
         SetTouchable(0);
         SetCollisionEnabled(0);
@@ -60,7 +60,7 @@ int Pokemon::StartForcedLeave() {
     return TRUE;
 }
 
-int Pokemon::StartForcedLeaveWithEffect() {
+BOOL Pokemon::StartForcedLeaveWithEffect() {
     if (mState != 0x51) {
         SetTouchable(0);
         SetCollisionEnabled(0);
@@ -72,7 +72,7 @@ int Pokemon::StartForcedLeaveWithEffect() {
     return TRUE;
 }
 
-int Pokemon::StartHopThenRemove() {
+BOOL Pokemon::StartHopThenRemove() {
     if (mState != 0x52) {
         SetTouchable(0);
         SetCollisionEnabled(0);
@@ -88,7 +88,7 @@ u8 Pokemon::HasFinishedForcedLeave() {
     return mForcedLeaveFinished;
 }
 
-int Pokemon::StartFlyAway() {
+BOOL Pokemon::StartFlyAway() {
     if (mKind != 3) {
         return FALSE;
     }
@@ -99,7 +99,7 @@ int Pokemon::StartFlyAway() {
     return TRUE;
 }
 
-int Pokemon::IsOutOfPlay() {
+BOOL Pokemon::IsOutOfPlay() {
     if (mState == 0x73) {
         return TRUE;
     }

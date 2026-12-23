@@ -206,7 +206,7 @@ void Pokemon::HideInObject(Pokemon *b) {
     mStep = 10;
 }
 
-s32 Yakumono::func_02002394() {
+BOOL Yakumono::func_02002394() {
     YakumonoListEntry *p = mListEntry;
     int r;
     if (p != NULL) {
@@ -215,7 +215,7 @@ s32 Yakumono::func_02002394() {
         r = 0;
     }
     if (r != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

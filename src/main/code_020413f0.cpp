@@ -40,7 +40,7 @@ void Pokemon::TurnTowardHeading(int heading) {
 }
 
 // TRUE when the heading is within the record's view angle.
-int Pokemon::IsHeadingInView(int heading) {
+BOOL Pokemon::IsHeadingInView(int heading) {
     int difference = ComputeTurnStep(mHeading, heading, 0x3243);
     int limit = GetSightAngle();
     if (difference < 0) {

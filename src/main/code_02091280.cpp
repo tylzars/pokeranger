@@ -80,16 +80,16 @@ YakumonoReaction *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32
     return NULL;
 }
 
-s32 Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
+BOOL Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
     s32 r;
     YakumonoReaction *reaction;
     if (mState != YAKUMONO_STATE_REST) {
-        return 0;
+        return FALSE;
     }
     if (CheckRequirement(listId, amount, 1) == -1) {
         gModeMgr->SetHelpMessage(playerIndex, 0x12e0063, this, 0, 0);
         mTriggeredByPlayer = 0;
-        return 0;
+        return FALSE;
     }
     reaction = AddAndFindYakumonoReaction(this, listId, amount);
     if (reaction != NULL) {
@@ -102,18 +102,18 @@ s32 Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
         gModeMgr->SetHelpMessage(playerIndex, reaction->mNoReactionMessageId, this, 0, 0);
         mTriggeredByPlayer = 0;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 Yakumono::func_02002314() {
-    return 1;
+BOOL Yakumono::func_02002314() {
+    return TRUE;
 }
 
-s32 Yakumono::func_0200231c() {
+BOOL Yakumono::func_0200231c() {
     if (IsTriggeredByPlayer() != 0 || mState - YAKUMONO_STATE_REACTION_0 <= 3U) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Yakumono::GetReactionValue(s32 listId) {
@@ -196,12 +196,12 @@ Vec3 Yakumono::GetTargetPoint() {
     return position;
 }
 
-s32 Yakumono::TryTouch(s32 a, s32 b) {
+BOOL Yakumono::TryTouch(s32 a, s32 b) {
     Character::TryTouch(a, b);
-    return 1;
+    return TRUE;
 }
 
-s32 Yakumono::TryStartTalkOrScript(s32 a) {
+BOOL Yakumono::TryStartTalkOrScript(s32 a) {
     return Character::TryStartTalkOrScript(a);
 }
 

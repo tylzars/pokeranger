@@ -862,12 +862,12 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
     }
 }
 
-s32 Pokemon::TryTouch(s32 a, s32 b) {
+BOOL Pokemon::TryTouch(s32 a, s32 b) {
     if (mKind == 2) {
-        return 0;
+        return FALSE;
     }
     if (Character::TryTouch(a, b) != 0) {
-        return 1;
+        return TRUE;
     }
     switch (mState) {
         case 21:
@@ -875,9 +875,9 @@ s32 Pokemon::TryTouch(s32 a, s32 b) {
         case 80:
         case 81:
         case 82:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void Pokemon::UpdateTouchArea() {

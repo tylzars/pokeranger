@@ -15,11 +15,11 @@
 
 #pragma thumb on
 
-s32 Pokemon::HasEnteredState115() {
+BOOL Pokemon::HasEnteredState115() {
     if ((mPokemonFlags & 0x200) != 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void ModeBase::func_v112(s32 b, s32 c, Character *d, u8 e) {}
@@ -41,7 +41,7 @@ BOOL ModeMgr::StartTalk(s32 a, s32 b, Character *c) {
     return FALSE;
 }
 
-s32 Character::TryStartTalkOrScript(s32 playerIndex) {
+BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
     s32 scriptId;
     s32 talkScriptId;
     Map *map;
@@ -49,28 +49,28 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
     s32 mapScript;
     if ((mCharacterFlags & 0xe000) != 0 ||
         ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && HasEnteredState115() != 0)) {
-        return 0;
+        return FALSE;
     }
     if (mTalkScriptId != 0) {
         gModeMgr->func_v112(playerIndex, mTalkScriptId, this, 1);
-        return 1;
+        return TRUE;
     }
     if (gMissionState != 0) {
         scriptId = FindYakuQueuedScriptId(gMissionData, this);
         if (scriptId != 0) {
             gModeMgr->func_v112(playerIndex, scriptId, this, 1);
-            return 1;
+            return TRUE;
         }
     }
     if (mTalkMessageId != 0) {
         gModeMgr->StartTalk(playerIndex, mTalkMessageId, this);
-        return 1;
+        return TRUE;
     }
     if (gMissionState != 0) {
         scriptId = FindYakuMessageId(gMissionData, this);
         if (scriptId != 0) {
             gModeMgr->StartTalk(playerIndex, scriptId, this);
-            return 1;
+            return TRUE;
         }
     }
     map = MapAccess::mUnk_00;
@@ -81,18 +81,18 @@ s32 Character::TryStartTalkOrScript(s32 playerIndex) {
             talkScriptId = GetCharacterTalkMessageId(spawns, this);
             if (scriptId != 0) {
                 gModeMgr->func_v112(playerIndex, scriptId, this, 1);
-                return 1;
+                return TRUE;
             }
             if (talkScriptId != 0) {
                 gModeMgr->StartTalk(playerIndex, talkScriptId, this);
-                return 1;
+                return TRUE;
             }
         }
         mapScript = FindMapYakumonoMessage(map, this);
         if (mapScript != 0) {
             gModeMgr->StartTalk(playerIndex, mapScript, this);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

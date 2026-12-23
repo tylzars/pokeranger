@@ -1,8 +1,8 @@
 #include "main/code_020043d8.h"
 
-int Character::func_020043d8() {
+BOOL Character::func_020043d8() {
     if ((mCharacterFlags & 0x2000000) == 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

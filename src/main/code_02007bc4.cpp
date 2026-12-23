@@ -214,16 +214,16 @@ void Player::StopCharacterJump() {
     EnterLandingState(10);
 }
 
-s32 Player::HasMapIcon() {
+BOOL Player::HasMapIcon() {
     if (mKind == 1) {
-        return 1;
+        return TRUE;
     }
     if (mKind == 2) {
         if (GetMemberIndex() == 0xff) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL Player::StartHover(s32 param_1) {

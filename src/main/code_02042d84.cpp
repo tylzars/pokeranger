@@ -11,7 +11,7 @@ void Pokemon::SetCollisionEnabled(int enable) {
     }
 }
 
-int Pokemon::IsSmallSize() {
+BOOL Pokemon::IsSmallSize() {
     s32 size = mRecord->mSize;
     if (size < 12) {
         return TRUE;
@@ -19,7 +19,7 @@ int Pokemon::IsSmallSize() {
     return FALSE;
 }
 
-int Pokemon::IsLargeSize() {
+BOOL Pokemon::IsLargeSize() {
     s32 size = mRecord->mSize;
     if (size >= 18) {
         return TRUE;

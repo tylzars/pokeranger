@@ -3,8 +3,8 @@
 
 #pragma thumb on
 
-s32 Character::func_02002394() {
-    return 0;
+BOOL Character::func_02002394() {
+    return FALSE;
 }
 
 Vec3 Character::GetReactionPointOffset(s32 a) {
@@ -41,20 +41,20 @@ s32 Character::func_02002338(Character *a) {
     return 1;
 }
 
-s32 Character::func_02002334() {
-    return 1;
+BOOL Character::func_02002334() {
+    return TRUE;
 }
 
-s32 Character::func_02002330() {
-    return 1;
+BOOL Character::func_02002330() {
+    return TRUE;
 }
 
-s32 Character::func_0200232c() {
-    return 1;
+BOOL Character::func_0200232c() {
+    return TRUE;
 }
 
-s32 Character::TryStartReaction(s32 a, s32 b, s32 c) {
-    return 0;
+BOOL Character::TryStartReaction(s32 a, s32 b, s32 c) {
+    return FALSE;
 }
 
 s32 Character::CheckRequirement(s32 a, u32 b, s32 c) {
@@ -65,24 +65,24 @@ s32 Character::func_02002320() {
     return 0;
 }
 
-s32 Character::func_0200231c() {
-    return 1;
+BOOL Character::func_0200231c() {
+    return TRUE;
 }
 
-s32 Character::IsTriggeredByPlayer() {
-    return 0;
+BOOL Character::IsTriggeredByPlayer() {
+    return FALSE;
 }
 
-s32 Character::func_02002314() {
-    return 0;
+BOOL Character::func_02002314() {
+    return FALSE;
 }
 
-s32 Character::func_02002310() {
-    return 1;
+BOOL Character::func_02002310() {
+    return TRUE;
 }
 
-s32 Character::func_0200230c() {
-    return 1;
+BOOL Character::func_0200230c() {
+    return TRUE;
 }
 
 s32 Character::func_02002308(Character *a, s32 b) {

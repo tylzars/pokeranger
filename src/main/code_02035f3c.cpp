@@ -296,7 +296,7 @@ void Pokemon::PickApproachPoint() {
 }
 
 // Take the point beside the other character that is nearest the player
-int Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
+BOOL Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
     Vec3 v1[4];
     v1[0].z = 0;
     v1[0].y = 0;
@@ -449,9 +449,9 @@ int Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
     }
     if (v3 >= 0) {
         CopyVec(b, &v1[v3]);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {

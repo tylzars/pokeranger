@@ -177,7 +177,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
     }
 }
 
-int Pokemon::ShouldEndRest() {
+BOOL Pokemon::ShouldEndRest() {
     if (mKind == 0) {
         if (IsNoRestPosition(vfunc_08())) {
             return TRUE;
@@ -190,7 +190,7 @@ int Pokemon::ShouldEndRest() {
     return FALSE;
 }
 
-int Pokemon::TryStartRestAction() {
+BOOL Pokemon::TryStartRestAction() {
     u32 roll;
 
     if (mKind == 2 && GetIdleAction() == 30 && mIdleActionTimer == 0) {

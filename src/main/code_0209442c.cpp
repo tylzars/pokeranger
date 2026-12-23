@@ -355,7 +355,7 @@ Yakumono::~Yakumono() {
     ResetYakumonoCommands(&mCommandRunner);
 }
 
-s32 Yakumono::IsPointInView(Vec3 *a, s32 b) {
+BOOL Yakumono::IsPointInView(Vec3 *a, s32 b) {
     if (MapAccess::mUnk_00 != 0) {
         if (mDrawDesc != 0) {
             Vec3 v = *a;
@@ -365,7 +365,7 @@ s32 Yakumono::IsPointInView(Vec3 *a, s32 b) {
         }
         return Character::IsPointInView(a, 0x9470);
     }
-    return 1;
+    return TRUE;
 }
 
 Vec3 *GetYakumonoMovePosition(Yakumono *yakumono) {

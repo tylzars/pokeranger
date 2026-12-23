@@ -210,12 +210,12 @@ public:
     virtual s32 GetCharacterPartyIndex();
     virtual void SetCharacterPartyIndex(s32 a);
     virtual s32 TryEnterState(s32 a);
-    virtual s32 TryStartTalkOrScript(s32 a);
+    virtual BOOL TryStartTalkOrScript(s32 a);
     virtual void func_020023b8();
     virtual s32 IsControlDone();
     virtual void SetAnimUpdatesEnabled(s32 a);
     virtual ObjDescEntry **GetObjDescs();
-    virtual s32 HasMapIcon();
+    virtual BOOL HasMapIcon();
     virtual void UpdateMoveInput();
     virtual void func_0200465c();
     virtual void UpdateAnim();
@@ -236,10 +236,10 @@ public:
     virtual void StartCaptureReaction();
     virtual void StopCaptureReaction(s32 a);
     virtual void SetMemberIndex(s32 a);
-    virtual s32 IsBusy();
+    virtual BOOL IsBusy();
     virtual void func_v2(CollCommon *a);
     virtual void UpdateTouchArea();
-    virtual s32 TryTouch(s32 a, s32 b);
+    virtual BOOL TryTouch(s32 a, s32 b);
 
     Player(PlayerMemberRecord *b, Map *c);
     Player *GetNextCharacter();

@@ -134,7 +134,7 @@ int Pokemon::PickKind0IdleState() {
     return 0;
 }
 
-int Pokemon::TryReact(int turnToPlayer) {
+BOOL Pokemon::TryReact(int turnToPlayer) {
     BOOL result = FALSE;
     switch (mKind) {
         case 1:
@@ -160,7 +160,7 @@ int Pokemon::TryReact(int turnToPlayer) {
 }
 
 // Keeps a kind 1 object beside the player at its follow point.
-int Pokemon::TryKind1Follow(int turnToPlayer) {
+BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
     s32 followXOrDistance;
     s32 followZ;
     Vec3 *posForX;
@@ -203,7 +203,7 @@ int Pokemon::TryKind1Follow(int turnToPlayer) {
     return FALSE;
 }
 
-int Pokemon::TryKind2Reaction(int turnToPlayer) {
+BOOL Pokemon::TryKind2Reaction(int turnToPlayer) {
     Vec3 targetPos;
     s32 angle;
     s32 distance;
@@ -247,7 +247,7 @@ int Pokemon::TryKind2Reaction(int turnToPlayer) {
 }
 
 // Sends the group to state 10 once the others are all in view; alone, enters state 52.
-int Pokemon::TryGroupReaction() {
+BOOL Pokemon::TryGroupReaction() {
     int groupCount;
     int notState52Count;
     int inViewCount;
