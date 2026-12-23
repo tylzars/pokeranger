@@ -202,14 +202,14 @@ void LoadHpGaugeFiles(InfoHpGauge *gauge) {
     ReadFileData(&file, gauge->mPointFile, 0);
     DC_FlushRange(gauge->mPointFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, gauge->mPointFile, GetFileDataSize(&file));
-    gauge->mPointDesc = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
+    gauge->mPointDesc = GetObjDesc(&dataFile, 0);
     gauge->mPointDesc->mPalette->mSize = 0x60;
     OpenCompressibleFile(&file, "menu/boost.dat");
     gauge->mBoostFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     ReadFileData(&file, gauge->mBoostFile, 0);
     DC_FlushRange(gauge->mBoostFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, gauge->mBoostFile, GetFileDataSize(&file));
-    gauge->mBoostDesc = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
+    gauge->mBoostDesc = GetObjDesc(&dataFile, 0);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }

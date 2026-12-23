@@ -211,7 +211,7 @@ TimeBonusMgr::TimeBonusMgr() {
         void *block = mFile;
         ClearDataFile(&dataFile);
         LoadDataFileData(&dataFile, block, size);
-        mData = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
+        mData = GetObjDesc(&dataFile, 0);
     }
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);

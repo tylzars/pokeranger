@@ -414,7 +414,7 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     ReadFileData(&file, mSaveBlackFile, 0);
     DC_FlushRange(mSaveBlackFile, GetFileDataSize(&file));
     LoadDataFileData(&pack, mSaveBlackFile, GetFileDataSize(&file));
-    BgDesc *bgDesc = (BgDesc *) GetDataFileEntry(&pack, 0);
+    BgDesc *bgDesc = GetBgDesc(&pack, 0);
     SetBgScreenEntryCount(&mSaveBlackBg, 0x400);
     SetBgScreenMap(&mSaveBlackBg, mScreenMap);
     InitBg(&mSaveBlackBg, 3, 0x4000, 64, 0x400);

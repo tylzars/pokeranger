@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+struct BgDesc;
+struct ObjDescEntry;
+
 struct DataFileEntry {
     /* 0x00 */ u32 mOffset;
     /* 0x04 */ u32 mNameOffset;
@@ -29,5 +32,15 @@ struct DataFile : DataFileHeader {
 };
 
 u8 *GetDataFileEntry(DataFile *dataFile, u32 index);
+
+// A data file entry read as a BG or object description, found by index.
+inline BgDesc *GetBgDesc(DataFile *dataFile, u32 index) {
+    return (BgDesc *) GetDataFileEntry(dataFile, index);
+}
+
+inline ObjDescEntry *GetObjDesc(DataFile *dataFile, u32 index) {
+    return (ObjDescEntry *) GetDataFileEntry(dataFile, index);
+}
+
 void RelocateDataFile(DataFile *dataFile);
 void ClearDataFile(DataFile *dataFile);

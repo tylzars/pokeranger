@@ -297,7 +297,7 @@ ModeDistselect::ModeDistselect()
     ReadFileData(&file, mCharmakeBackFile, 0);
     DC_FlushRange(mCharmakeBackFile, GetFileDataSize(&file));
     LoadDataFileData(&pack, mCharmakeBackFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&pack, "charmake_backDesc");
+    bgDesc = FindBgDesc(&pack, "charmake_backDesc");
     SetBgScreenEntryCount(&mCharmakeBackBg, 0x400);
     SetBgScreenMap(&mCharmakeBackBg, &mScreenMap);
     InitBg(&mCharmakeBackBg, 3, 0x4000, 0xa0, 0x400);

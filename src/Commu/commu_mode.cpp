@@ -260,7 +260,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
     for (i = 0; i < 9; i++) {
-        mDescs[i] = (ObjDescEntry *) FindDataFileEntry(&data, gCharDescNames[i]);
+        mDescs[i] = FindObjDesc(&data, gCharDescNames[i]);
     }
     GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     SetDesc(mDescIndex);
@@ -744,7 +744,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
         DC_FlushRange(mFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mFile, GetFileDataSize(&file));
         for (i = 0; i < 2; i++) {
-            mDescs[i] = (ObjDescEntry *) FindDataFileEntry(&data, gMachineDescNames[i]);
+            mDescs[i] = FindObjDesc(&data, gMachineDescNames[i]);
         }
     } else {
         OpenCompressibleFile(&file, "mainmenu/DLmachine_hyouji.dat");
@@ -753,7 +753,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
         DC_FlushRange(mFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mFile, GetFileDataSize(&file));
         for (i = 0; i < 2; i++) {
-            mDescs[i] = (ObjDescEntry *) FindDataFileEntry(&data, gHyoujiDescNames[i]);
+            mDescs[i] = FindObjDesc(&data, gHyoujiDescNames[i]);
         }
     }
     GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
@@ -1081,7 +1081,7 @@ CommuEggCtrl::CommuEggCtrl() {
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
     for (j = 0; j < 2; j++) {
-        mDescs[j] = (ObjDescEntry *) FindDataFileEntry(&data, gEggDescNames[j]);
+        mDescs[j] = FindObjDesc(&data, gEggDescNames[j]);
     }
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
@@ -2136,7 +2136,7 @@ void ModeCommu::LoadMainBg2(u32 guideTextId) {
     ReadFileData(&file, mMainBg2File, 0);
     DC_FlushRange(mMainBg2File, GetFileDataSize(&file));
     LoadDataFileData(&data, mMainBg2File, GetFileDataSize(&file));
-    mMainBg2Desc = (BgDesc *) FindDataFileEntry(&data, "menu_rnet2Desc");
+    mMainBg2Desc = FindBgDesc(&data, "menu_rnet2Desc");
     mMainBg2Desc->mChars->mSize = 0x600;
     SetBgScreenEntryCount(&mMainBg2, 0x400);
     SetBgScreenMap(&mMainBg2, mMainBg2ScreenMap);
@@ -2159,7 +2159,7 @@ void ModeCommu::LoadMainBg1(const char *path, s16 scrollY, s32 charCount) {
     ReadFileData(&file, mMainBg1File, 0);
     DC_FlushRange(mMainBg1File, GetFileDataSize(&file));
     LoadDataFileData(&data, mMainBg1File, GetFileDataSize(&file));
-    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc = GetBgDesc(&data, 0);
     if (charCount != 0) {
         desc->mChars->mSize = charCount << 5;
     }
@@ -2184,7 +2184,7 @@ void ModeCommu::LoadMainBg3(const char *path) {
     ReadFileData(&file, mMainBg3File, 0);
     DC_FlushRange(mMainBg3File, GetFileDataSize(&file));
     LoadDataFileData(&data, mMainBg3File, GetFileDataSize(&file));
-    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc = GetBgDesc(&data, 0);
     SetBgScreenEntryCount(&mMainBg3, 0x400);
     SetBgScreenMap(&mMainBg3, mMainBg3ScreenMap);
     InitBg(&mMainBg3, 3, 0x4000, 0x20, 0x400);
@@ -2210,7 +2210,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
         ReadFileData(&file, mSubBg0File, 0);
         DC_FlushRange(mSubBg0File, GetFileDataSize(&file));
         LoadDataFileData(&data, mSubBg0File, GetFileDataSize(&file));
-        desc = (BgDesc *) GetDataFileEntry(&data, 0);
+        desc = GetBgDesc(&data, 0);
         SetBgScreenEntryCount(&mSubBg0, 0x800);
         SetBgScreenMap(&mSubBg0, mSubBg0ScreenMap);
         InitBg(&mSubBg0, 4, 0x4000, 0x60, 0x800);
@@ -2223,7 +2223,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
         ReadFileData(&file, mSubBg1File, 0);
         DC_FlushRange(mSubBg1File, GetFileDataSize(&file));
         LoadDataFileData(&data, mSubBg1File, GetFileDataSize(&file));
-        desc = (BgDesc *) GetDataFileEntry(&data, 0);
+        desc = GetBgDesc(&data, 0);
         SetBgScreenEntryCount(&mSubBg1, 0x800);
         SetBgScreenMap(&mSubBg1, mSubBg1ScreenMap);
         InitBg(&mSubBg1, 5, 0x4000, 0xa0, 0x800);
@@ -2248,7 +2248,7 @@ void ModeCommu::LoadSubBg2And3() {
     ReadFileData(&file, mSubBg2File, 0);
     DC_FlushRange(mSubBg2File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSubBg2File, GetFileDataSize(&file));
-    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc = GetBgDesc(&data, 0);
     SetBgScreenEntryCount(&mSubBg2, 0x400);
     SetBgScreenMap(&mSubBg2, mSubBg2ScreenMap);
     InitBg(&mSubBg2, 6, 0x4000, 0x20, 0x400);
@@ -2260,7 +2260,7 @@ void ModeCommu::LoadSubBg2And3() {
     ReadFileData(&file, mSubBg3File, 0);
     DC_FlushRange(mSubBg3File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSubBg3File, GetFileDataSize(&file));
-    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc = GetBgDesc(&data, 0);
     SetBgScreenEntryCount(&mSubBg3, 0x400);
     SetBgScreenMap(&mSubBg3, mSubBg3ScreenMap);
     InitBg(&mSubBg3, 7, 0x4400, 0x80, 0x400);
@@ -2289,7 +2289,7 @@ void ModeCommu::LoadSubBgPalettes() {
     ReadFileData(&file, buffer, 0);
     DC_FlushRange(buffer, GetFileDataSize(&file));
     LoadDataFileData(&data, buffer, GetFileDataSize(&file));
-    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc = GetBgDesc(&data, 0);
     palette = desc->mPalette;
     MIi_CpuCopy16(palette->mData, mSubBg0Palettes, palette->mSize);
     FreeBlock(buffer);
@@ -2298,7 +2298,7 @@ void ModeCommu::LoadSubBgPalettes() {
     ReadFileData(&file, buffer, 0);
     DC_FlushRange(buffer, GetFileDataSize(&file));
     LoadDataFileData(&data, buffer, GetFileDataSize(&file));
-    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc = GetBgDesc(&data, 0);
     palette = desc->mPalette;
     MIi_CpuCopy16(palette->mData, mSubBg1Palettes, palette->mSize);
     FreeBlock(buffer);

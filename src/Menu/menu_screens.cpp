@@ -680,7 +680,7 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, BOOL hasShadow, u8 ena
     ReadFileData(&file, &mFile, 0);
     DC_FlushRange(&mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, &mFile, GetFileDataSize(&file));
-    mStandObjDesc = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
+    mStandObjDesc = FindObjDesc(&data, "standObjDesc");
     SetObjDesc(&mObj, (u8 *) mStandObjDesc, 1, FALSE);
     if ((mObjFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
         QueueSubObjChars(&mObj, mStandObjDesc->mTextures->mPieces, mStandObjDesc->mTextures->mSize);
@@ -2783,7 +2783,7 @@ MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     ReadFileData(&file, mRadarMesFile, 0);
     DC_FlushRange(mRadarMesFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mRadarMesFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_radarmesDesc");
+    bgDesc = FindBgDesc(&data, "menu_radarmesDesc");
     SetBgScreenEntryCount(&mRadarMesBg, 0x400);
     SetBgScreenMap(&mRadarMesBg, mRadarMesScreenMap);
     InitBg(&mRadarMesBg, 4, 0x4000, 32, 0x400);
@@ -2793,7 +2793,7 @@ MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     ReadFileData(&file, mRadarFile, 0);
     DC_FlushRange(mRadarFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mRadarFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_radarDesc");
+    bgDesc = FindBgDesc(&data, "menu_radarDesc");
     SetBgScreenEntryCount(&mRadarBg, 0x800);
     SetBgScreenMap(&mRadarBg, mRadarScreenMap);
     InitBg(&mRadarBg, 5, 0x3000, 0x60, 0x800);
@@ -2808,7 +2808,7 @@ MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     ReadFileData(&file, mRadarGridFile, 0);
     DC_FlushRange(mRadarGridFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mRadarGridFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_radar2x2Desc");
+    bgDesc = FindBgDesc(&data, "menu_radar2x2Desc");
     SetBgScreenEntryCount(&mRadarGridBg, 0x400);
     SetBgScreenMap(&mRadarGridBg, mRadarGridScreenMap);
     InitBg(&mRadarGridBg, 6, 0x1000, 0x80, 0x400);
@@ -3898,7 +3898,7 @@ void LoadPlayerSubBgs(MenuPlayerSub *menu) {
     ReadFileData(&file, menu->mPlayerMenuFile, 0);
     DC_FlushRange(menu->mPlayerMenuFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mPlayerMenuFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "player_menuDesc");
+    bgDesc = FindBgDesc(&data, "player_menuDesc");
     SetBgScreenEntryCount(&menu->mPlayerMenuBg, 0x800);
     SetBgScreenMap(&menu->mPlayerMenuBg, &menu->mScreenMaps[0]);
     InitBg(&menu->mPlayerMenuBg, 5, 0x3800, 0x60, 0x800);
@@ -3912,7 +3912,7 @@ void LoadPlayerSubBgs(MenuPlayerSub *menu) {
     ReadFileData(&file, menu->mBackFile, 0);
     DC_FlushRange(menu->mBackFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mBackFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = FindBgDesc(&data, "menu_backDesc");
     SetBgScreenEntryCount(&menu->mBackBg, 0x400);
     SetBgScreenMap(&menu->mBackBg, &menu->mScreenMaps[0x1000]);
     InitBg(&menu->mBackBg, 6, 0x1000, 0x80, 0x400);
@@ -4182,7 +4182,7 @@ MenuPlayer::MenuPlayer(const MenuParams &params)
     ReadFileData(&file, mToumeiFile, 0);
     DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_toumeiDesc");
+    bgDesc = FindBgDesc(&data, "menu_toumeiDesc");
     SetBgScreenEntryCount(&mToumeiBg, 0x400);
     SetBgScreenMap(&mToumeiBg, mToumeiScreenMap);
     InitBg(&mToumeiBg, 1, 0x2c00, 0x20, 0x400);
@@ -4507,7 +4507,7 @@ MenuPlayerNoMenu::MenuPlayerNoMenu(const MenuParams &params)
     ReadFileData(&file, mToumeiFile, 0);
     DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_toumeiDesc");
+    bgDesc = FindBgDesc(&data, "menu_toumeiDesc");
     SetBgScreenEntryCount(&mToumeiBg, 0x400);
     SetBgScreenMap(&mToumeiBg, mToumeiScreenMap);
     InitBg(&mToumeiBg, 1, 0x2c00, 0x20, 0x400);
@@ -4566,7 +4566,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     ReadFileData(&file, mWorldMap2File, 0);
     DC_FlushRange(mWorldMap2File, GetFileDataSize(&file));
     LoadDataFileData(&data, mWorldMap2File, GetFileDataSize(&file));
-    mWorldMap2BgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_worldmap2Desc");
+    mWorldMap2BgDesc = FindBgDesc(&data, "menu_worldmap2Desc");
     SetBgScreenEntryCount(&mWorldMap2Bg, 0x400);
     SetBgScreenMap(&mWorldMap2Bg, &mScreenMaps[0x1000]);
     InitBg(&mWorldMap2Bg, 6, 0x4c00, 0x100, 0x400);
@@ -4576,7 +4576,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     ReadFileData(&file, mWorldMapFile, 0);
     DC_FlushRange(mWorldMapFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mWorldMapFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_worldmapDesc");
+    bgDesc = FindBgDesc(&data, "menu_worldmapDesc");
     bgDesc->mChars->mSize = 0xfa0;
     SetBgScreenEntryCount(&mWorldMapBg, 0x800);
     SetBgScreenMap(&mWorldMapBg, mScreenMaps);
@@ -4722,7 +4722,7 @@ MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile
     ReadFileData(&file, mToumeiFile, 0);
     DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_toumeiDesc");
+    bgDesc = FindBgDesc(&data, "menu_toumeiDesc");
     SetBgScreenEntryCount(&mToumeiBg, 0x400);
     SetBgScreenMap(&mToumeiBg, &mToumeiScreenMap[2]);
     InitBg(&mToumeiBg, 1, 0x2c00, 0x20, 0x400);
@@ -5241,7 +5241,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
         ReadFileData(&file, mBgFile, 0);
         DC_FlushRange(mBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
-        bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_missionDesc");
+        bgDesc = FindBgDesc(&data, "menu_missionDesc");
         SetBgScreenEntryCount(&mBg, 0x800);
         SetBgScreenMap(&mBg, &mScreenMap);
         InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
@@ -5253,7 +5253,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
         ReadFileData(&file, mBackBgFile, 0);
         DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-        bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mission_bDesc");
+        bgDesc = FindBgDesc(&data, "menu_mission_bDesc");
         SetBgScreenEntryCount(&mBackBg, 0x400);
         SetBgScreenMap(&mBackBg, &mBackScreenMap);
         InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
@@ -5413,7 +5413,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangertestDesc");
+    bgDesc = FindBgDesc(&data, "menu_rangertestDesc");
     SetBgScreenEntryCount(&mBg, 0x800);
     SetBgScreenMap(&mBg, &mScreenMap);
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
@@ -5423,7 +5423,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangertest_bDesc");
+    bgDesc = FindBgDesc(&data, "menu_rangertest_bDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
@@ -5532,7 +5532,7 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_capturecompeDesc");
+    bgDesc = FindBgDesc(&data, "menu_capturecompeDesc");
     SetBgScreenEntryCount(&mBg, 0x800);
     SetBgScreenMap(&mBg, &mScreenMap);
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
@@ -5542,7 +5542,7 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_capturecompe_bDesc");
+    bgDesc = FindBgDesc(&data, "menu_capturecompe_bDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
@@ -5736,7 +5736,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const MenuParams &params) : MenuRan
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangertestDesc");
+    bgDesc = FindBgDesc(&data, "menu_rangertestDesc");
     SetBgScreenEntryCount(&mBg, 0x800);
     SetBgScreenMap(&mBg, &mScreenMap);
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
@@ -5746,7 +5746,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const MenuParams &params) : MenuRan
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangertest_bDesc");
+    bgDesc = FindBgDesc(&data, "menu_rangertest_bDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
@@ -5777,7 +5777,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const MenuParams &params) : Men
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_capturecompeDesc");
+    bgDesc = FindBgDesc(&data, "menu_capturecompeDesc");
     SetBgScreenEntryCount(&mBg, 0x800);
     SetBgScreenMap(&mBg, &mScreenMap);
     InitBg(&mBg, 5, 0x4000, 0x60, 0x800);
@@ -5787,7 +5787,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const MenuParams &params) : Men
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_captureCompe_bDesc");
+    bgDesc = FindBgDesc(&data, "menu_captureCompe_bDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, &mBackScreenMap);
     InitBg(&mBackBg, 6, 0x1000, 0x80, 0x400);
@@ -6172,7 +6172,7 @@ void MenuSetUp::SetupHandleBg() {
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
-    mBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_createDesc");
+    mBgDesc = FindBgDesc(&data, "menu_createDesc");
     SetBgScreenEntryCount(&mCreateBg, 0x800);
     SetBgScreenMap(&mCreateBg, mScreenMap);
     InitBg(&mCreateBg, mBgIndex, 0x2200, 64, 0x800);
@@ -6217,7 +6217,7 @@ void MenuSetUp::LoadSetUpBgs() {
     ReadFileData(&file, mSampleBgFile, 0);
     DC_FlushRange(mSampleBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mSampleBgFile, GetFileDataSize(&file));
-    mSampleBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_create2Desc");
+    mSampleBgDesc = FindBgDesc(&data, "menu_create2Desc");
     mSampleBgDesc->mPalette->mSize = 32;
     SetBgScreenEntryCount(&mSampleBg, 0x400);
     SetBgScreenMap(&mSampleBg, mSampleScreenMap);
@@ -6263,7 +6263,7 @@ void MenuSetUpSub::LoadSetUpSubBgs() {
     ReadFileData(&file, mSampleBgFile, 0);
     DC_FlushRange(mSampleBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mSampleBgFile, GetFileDataSize(&file));
-    mSampleBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_create2Desc");
+    mSampleBgDesc = FindBgDesc(&data, "menu_create2Desc");
     mSampleBgDesc->mPalette->mSize = 32;
     SetBgScreenEntryCount(&mSampleBg, 0x400);
     SetBgScreenMap(&mSampleBg, mSampleScreenMap);
@@ -6274,7 +6274,7 @@ void MenuSetUpSub::LoadSetUpSubBgs() {
     ReadFileData(&file, mBgFile, 0);
     DC_FlushRange(mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBgFile, GetFileDataSize(&file));
-    mBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_createDesc");
+    mBgDesc = FindBgDesc(&data, "menu_createDesc");
     SetBgScreenEntryCount(&mCreateBg, 0x800);
     SetBgScreenMap(&mCreateBg, mScreenMap);
     InitBg(&mCreateBg, mBgIndex, 0x2200, 64, 0x800);
@@ -6730,7 +6730,7 @@ void MenuPokemon::LoadBgs() {
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mes3xDesc");
+    bgDesc = FindBgDesc(&data, "menu_mes3xDesc");
     SetBgScreenEntryCount(&mMesBg, 0x400);
     SetBgScreenMap(&mMesBg, mMesScreenMap);
     InitBg(&mMesBg, 4, 0x4000, 32, 0x400);
@@ -6740,7 +6740,7 @@ void MenuPokemon::LoadBgs() {
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "poke_menuDesc");
+    bgDesc = FindBgDesc(&data, "poke_menuDesc");
     bgDesc->mChars->mSize = 0xfa0;
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
@@ -6751,7 +6751,7 @@ void MenuPokemon::LoadBgs() {
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = FindBgDesc(&data, "menu_backDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 128, 0x400);
@@ -7301,7 +7301,7 @@ void MenuPokemonTap::LoadBgs() {
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mes3xDesc");
+    bgDesc = FindBgDesc(&data, "menu_mes3xDesc");
     SetBgScreenEntryCount(&mMesBg, 0x400);
     SetBgScreenMap(&mMesBg, mMesScreenMap);
     InitBg(&mMesBg, 4, 0x4000, 0x20, 0x400);
@@ -7311,7 +7311,7 @@ void MenuPokemonTap::LoadBgs() {
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "poke_menuDesc");
+    bgDesc = FindBgDesc(&data, "poke_menuDesc");
     bgDesc->mChars->mSize = 0xfa0;
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
@@ -7322,7 +7322,7 @@ void MenuPokemonTap::LoadBgs() {
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = FindBgDesc(&data, "menu_backDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
@@ -7672,7 +7672,7 @@ void MenuPokemonNewEntry::LoadBgs() {
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mes3xDesc");
+    bgDesc = FindBgDesc(&data, "menu_mes3xDesc");
     SetBgScreenEntryCount(&mMesBg, 0x400);
     SetBgScreenMap(&mMesBg, mMesScreenMap);
     InitBg(&mMesBg, 4, 0x4000, 0x20, 0x400);
@@ -7682,7 +7682,7 @@ void MenuPokemonNewEntry::LoadBgs() {
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "poke_menuDesc");
+    bgDesc = FindBgDesc(&data, "poke_menuDesc");
     bgDesc->mChars->mSize = 0xfa0;
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
@@ -7693,7 +7693,7 @@ void MenuPokemonNewEntry::LoadBgs() {
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = FindBgDesc(&data, "menu_backDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
@@ -7940,7 +7940,7 @@ void MenuYakumono::LoadBgs() {
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mes3xDesc");
+    bgDesc = FindBgDesc(&data, "menu_mes3xDesc");
     SetBgScreenEntryCount(&mMesBg, 0x400);
     SetBgScreenMap(&mMesBg, mMesScreenMap);
     InitBg(&mMesBg, 4, 0x4000, 0x20, 0x400);
@@ -7950,7 +7950,7 @@ void MenuYakumono::LoadBgs() {
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_yakuDesc");
+    bgDesc = FindBgDesc(&data, "menu_yakuDesc");
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 5, 0x3c00, 0x40, 0x800);
@@ -7960,7 +7960,7 @@ void MenuYakumono::LoadBgs() {
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = FindBgDesc(&data, "menu_backDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
@@ -8419,7 +8419,7 @@ void MenuFile::SetupHandleBg() {
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_zukan3Desc");
+    bgDesc = FindBgDesc(&data, "menu_zukan3Desc");
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 2, 0x2c00, 32, 0x800);
@@ -8528,7 +8528,7 @@ void MenuFile::LoadFileScreen() {
     ReadFileData(&file, mPageBgFile, 0);
     DC_FlushRange(mPageBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mPageBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_zukan2Desc");
+    bgDesc = FindBgDesc(&data, "menu_zukan2Desc");
     SetBgScreenEntryCount(&mPageBg, 0x400);
     SetBgScreenMap(&mPageBg, &mPageScreenMap);
     InitBg(&mPageBg, 1, 0x2c00, 0x20, 0x400);
@@ -10935,7 +10935,7 @@ void MenuFile::LoadFileDetailBg() {
     ReadFileData(&file, mDetailBgFile, 0);
     DC_FlushRange(mDetailBgFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mDetailBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) GetDataFileEntry(&dataFile, 0);
+    bgDesc = GetBgDesc(&dataFile, 0);
     chars = bgDesc->mChars;
     if (mListData.mHoldsPokemonList == 0) {
         chars->mSize = 0x1060;
@@ -11841,7 +11841,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     ReadFileData(&file, mCapture1File, 0);
     DC_FlushRange(mCapture1File, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mCapture1File, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&dataFile, "menu_capture1Desc");
+    bgDesc = FindBgDesc(&dataFile, "menu_capture1Desc");
     SetBgScreenEntryCount(&mCapture1Bg, 0x400);
     SetBgScreenMap(&mCapture1Bg, &mCapture1ScreenMap);
     InitBg(&mCapture1Bg, 4, 0x4000, 32, 0x400);
@@ -11851,7 +11851,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     ReadFileData(&file, mCapture3File, 0);
     DC_FlushRange(mCapture3File, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mCapture3File, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&dataFile, "menu_capture3Desc");
+    bgDesc = FindBgDesc(&dataFile, "menu_capture3Desc");
     SetBgScreenEntryCount(&mCapture3Bg, 0x800);
     SetBgScreenMap(&mCapture3Bg, &mCapture3ScreenMap);
     InitBg(&mCapture3Bg, 5, 0x2400, 0x60, 0x800);
@@ -11861,7 +11861,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
     ReadFileData(&file, mCapture2File, 0);
     DC_FlushRange(mCapture2File, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mCapture2File, GetFileDataSize(&file));
-    mCapture2BgDesc = (BgDesc *) FindDataFileEntry(&dataFile, "menu_capture2Desc");
+    mCapture2BgDesc = FindBgDesc(&dataFile, "menu_capture2Desc");
     SetBgScreenEntryCount(&mCapture2Bg, 0x400);
     SetBgScreenMap(&mCapture2Bg, &mCapture2ScreenMap);
     InitBg(&mCapture2Bg, 6, 0x1c00, 0x40, 0x400);
@@ -12755,7 +12755,7 @@ void LoadContestBg(MenuContest *menu) {
     ReadFileData(&file, menu->mBgFile, 0);
     DC_FlushRange(menu->mBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "capture_taikai_BGDesc");
+    bgDesc = FindBgDesc(&data, "capture_taikai_BGDesc");
     SetBgScreenEntryCount(&menu->mBg, 0x400);
     SetBgScreenMap(&menu->mBg, &menu->mScreenMap);
     InitBg(&menu->mBg, 6, 0x4000, 0x80, 0x400);
@@ -13248,7 +13248,7 @@ void MenuClearChecker::SetupHandleBg() {
     ReadFileData(&file, mRecord2BgFile, 0);
     DC_FlushRange(mRecord2BgFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, mRecord2BgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) GetDataFileEntry(&dataFile, 0);
+    bgDesc = GetBgDesc(&dataFile, 0);
     SetBgScreenEntryCount(&mRecord2Bg, 0x800);
     SetBgScreenMap(&mRecord2Bg, &mScreenMaps[0x800]);
     InitBg(&mRecord2Bg, 2, 0x2c00, 0x20, 0x800);
@@ -13334,7 +13334,7 @@ void LoadClearCheckerBg(MenuClearChecker *menu) {
     ReadFileData(&file, menu->mRecord1BgFile, 0);
     DC_FlushRange(menu->mRecord1BgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mRecord1BgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) GetDataFileEntry(&data, 0);
+    bgDesc = GetBgDesc(&data, 0);
     bgDesc->mChars->mSize = 0xb20;
     SetBgScreenEntryCount(&menu->mRecord1Bg, 0x400);
     SetBgScreenMap(&menu->mRecord1Bg, &menu->mScreenMaps);
@@ -13682,7 +13682,7 @@ void LoadDictionaryZitenBg(MenuDictionary *menu) {
     ReadFileData(&file, menu->mZitenBgFile, 0);
     DC_FlushRange(menu->mZitenBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mZitenBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "ziten_TXDesc");
+    bgDesc = FindBgDesc(&data, "ziten_TXDesc");
     SetBgScreenEntryCount(&menu->mZitenBg, 0x800);
     SetBgScreenMap(&menu->mZitenBg, menu->mZitenScreenMap);
     InitBg(&menu->mZitenBg, 5, 0xe00, 0x20, 0x800);
@@ -13705,7 +13705,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
         ReadFileData(&file, menu->mTitleBgFile, 0);
         DC_FlushRange(menu->mTitleBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mTitleBgFile, GetFileDataSize(&file));
-        bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangerdict1Desc");
+        bgDesc = FindBgDesc(&data, "menu_rangerdict1Desc");
         bgDesc->mChars->mSize = 0x400;
         SetBgScreenEntryCount(&menu->mTitleBg, 0x400);
         SetBgScreenMap(&menu->mTitleBg, menu->mTitleScreenMap);
@@ -13718,7 +13718,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
         ReadFileData(&file, menu->mListBgFile, 0);
         DC_FlushRange(menu->mListBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mListBgFile, GetFileDataSize(&file));
-        menu->mListBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangerdict2Desc");
+        menu->mListBgDesc = FindBgDesc(&data, "menu_rangerdict2Desc");
     }
     if (menu->mEntryBgFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict3.dat");
@@ -13726,7 +13726,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
         ReadFileData(&file, menu->mEntryBgFile, 0);
         DC_FlushRange(menu->mEntryBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mEntryBgFile, GetFileDataSize(&file));
-        menu->mEntryBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangerdict3Desc");
+        menu->mEntryBgDesc = FindBgDesc(&data, "menu_rangerdict3Desc");
     }
     ActivateBgHandle(*menu);
     if (IsFileOpen(&file) != FALSE) {
@@ -13763,7 +13763,7 @@ void LoadDictionaryPicture(MenuDictionary *menu, s32 pictureIndex) {
     ReadFileData(&file, menu->mPictureFile, 0);
     DC_FlushRange(menu->mPictureFile, GetFileDataSize(&file));
     LoadDataFileData(&data, menu->mPictureFile, GetFileDataSize(&file));
-    SetupBg(&menu->mPictureBg, (BgDesc *) GetDataFileEntry(&data, 0), 6, 0, 0);
+    SetupBg(&menu->mPictureBg, GetBgDesc(&data, 0), 6, 0, 0);
     FreeBlock(nameData);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);

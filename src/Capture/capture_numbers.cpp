@@ -59,7 +59,7 @@ void LoadNumberData(const char *path, void **outFile, ObjDescEntry **outData) {
     bytes = *outFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, bytes, size);
-    *outData = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
+    *outData = GetObjDesc(&dataFile, 0);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }

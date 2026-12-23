@@ -49,7 +49,7 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
             size = GetFileDataSize(&file);
             ClearDataFile(&archive);
             LoadDataFileData(&archive, fileData, size);
-            entry->mData = (ObjDescEntry *) GetDataFileEntry(&archive, 0);
+            entry->mData = GetObjDesc(&archive, 0);
             data = entry->mData;
             if (IsFileOpen(&file)) {
                 FS_CloseFile(&file);

@@ -161,7 +161,7 @@ CaptureLine::CaptureLine()
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, mLineDat, GetFileDataSize(&file));
     for (i = 0; i < 18; i++) {
-        mTypeDescs[i] = gLineDescNames[i] ? (ObjDescEntry *) FindDataFileEntry(&dataFile, gLineDescNames[i]) : 0;
+        mTypeDescs[i] = gLineDescNames[i] ? FindObjDesc(&dataFile, gLineDescNames[i]) : 0;
     }
     for (i = 0; i < 18; i++) {
         if (mTypeDescs[i]) {

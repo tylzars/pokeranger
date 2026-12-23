@@ -115,7 +115,7 @@ NameselectPlayer::NameselectPlayer(u8 playerKind) : mFile(NULL) {
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
-    SetBillboardDataAndRestart(*this, (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc"));
+    SetBillboardDataAndRestart(*this, FindObjDesc(&data, "standObjDesc"));
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
@@ -153,10 +153,10 @@ NameselectPlayerS::NameselectPlayerS(u8 playerKind)
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
-    mDescs[NAMESELECT_PLAYER_DESC_STAND] = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
-    mDescs[NAMESELECT_PLAYER_DESC_STAND2] = (ObjDescEntry *) FindDataFileEntry(&data, "stand2ObjDesc");
-    mDescs[NAMESELECT_PLAYER_DESC_POSE] = (ObjDescEntry *) FindDataFileEntry(&data, "poseObjDesc");
-    mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] = (ObjDescEntry *) FindDataFileEntry(&data, "pose_koObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_STAND] = FindObjDesc(&data, "standObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_STAND2] = FindObjDesc(&data, "stand2ObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_POSE] = FindObjDesc(&data, "poseObjDesc");
+    mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] = FindObjDesc(&data, "pose_koObjDesc");
     SetNameselectPlayerSDesc(this, NAMESELECT_PLAYER_DESC_STAND);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
@@ -241,7 +241,7 @@ NameselectSetString::NameselectSetString(s32 maxLength) {
     ReadFileData(&file, mCursorFile, 0);
     DC_FlushRange(mCursorFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mCursorFile, GetFileDataSize(&file));
-    desc = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
+    desc = FindObjDesc(&data, "standObjDesc");
     mKeyCursor = new NameselectSetString::NameselectCursor(desc);
     mPosCursor = new NameselectSetString::NameselectCursor(desc);
     mPosBillboard = new NameselectSetString::NameselectCursor(desc);
@@ -549,7 +549,7 @@ ModeNameselect::ModeNameselect()
     ReadFileData(&file, mSyoumei2File, 0);
     DC_FlushRange(mSyoumei2File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei2File, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei2Desc");
+    bgDesc = FindBgDesc(&data, "menu_syoumei2Desc");
     SetBgScreenEntryCount(&mSyoumei2Bg, 0x400);
     SetBgScreenMap(&mSyoumei2Bg, mScreenMaps);
     InitBg(&mSyoumei2Bg, 5, 0x4000, 0x100, 0x400);
@@ -559,7 +559,7 @@ ModeNameselect::ModeNameselect()
     ReadFileData(&file, mSyoumei1File, 0);
     DC_FlushRange(mSyoumei1File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei1File, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei1Desc");
+    bgDesc = FindBgDesc(&data, "menu_syoumei1Desc");
     SetBgScreenEntryCount(&mSyoumei1Bg, 0x400);
     SetBgScreenMap(&mSyoumei1Bg, mScreenMaps + 0x800);
     InitBg(&mSyoumei1Bg, 7, 0x8000, 0xc0, 0x400);
@@ -691,7 +691,7 @@ MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     ReadFileData(&file, mSyoumei4File, 0);
     DC_FlushRange(mSyoumei4File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei4File, GetFileDataSize(&file));
-    desc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei4Desc");
+    desc = FindBgDesc(&data, "menu_syoumei4Desc");
     desc->mChars->mSize = 0x20;
     SetBgScreenEntryCount(&mSyoumei4Bg, 0x400);
     SetBgScreenMap(&mSyoumei4Bg, mSyoumei4ScreenMap);
@@ -702,7 +702,7 @@ MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     ReadFileData(&file, mSyoumei3File, 0);
     DC_FlushRange(mSyoumei3File, GetFileDataSize(&file));
     LoadDataFileData(&data, mSyoumei3File, GetFileDataSize(&file));
-    desc = (BgDesc *) FindDataFileEntry(&data, "menu_syoumei3Desc");
+    desc = FindBgDesc(&data, "menu_syoumei3Desc");
     SetBgScreenEntryCount(&mSyoumei3Bg, 0x400);
     SetBgScreenMap(&mSyoumei3Bg, mSyoumei3ScreenMap);
     InitBg(&mSyoumei3Bg, 3, 0x8000, 0xc0, 0x400);
@@ -1031,7 +1031,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
         ReadFileData(&file, mToumeiFile, 0);
         DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
-        desc = (BgDesc *) FindDataFileEntry(&data, "menu_toumeiDesc");
+        desc = FindBgDesc(&data, "menu_toumeiDesc");
         SetBgScreenEntryCount(&mToumeiBg, 0x800);
         SetBgScreenMap(&mToumeiBg, pad_0042);
         InitBg(&mToumeiBg, 2, 0x2c00, 32, 0x800);
@@ -1052,7 +1052,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     ReadFileData(&file, mKeyBgFile, 0);
     DC_FlushRange(mKeyBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mKeyBgFile, GetFileDataSize(&file));
-    BgDesc *keyDesc = (BgDesc *) FindDataFileEntry(&data, gNameselectKeyBgFiles[page].mDescName);
+    BgDesc *keyDesc = FindBgDesc(&data, gNameselectKeyBgFiles[page].mDescName);
     keyDesc->mPalette->mSize = 32;
     SetBgScreenEntryCount(&mKeyBg, 0x400);
     SetBgScreenMap(&mKeyBg, pad_0042 + 0x800);
@@ -1197,7 +1197,7 @@ void MenuNameselectConfirm::LoadBgs() {
         ReadFileData(&file, mToumeiFile, 0);
         DC_FlushRange(mToumeiFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mToumeiFile, GetFileDataSize(&file));
-        desc = (BgDesc *) FindDataFileEntry(&data, "menu_toumeiDesc");
+        desc = FindBgDesc(&data, "menu_toumeiDesc");
         SetBgScreenEntryCount(&mToumeiBg, 0x800);
         SetBgScreenMap(&mToumeiBg, pad_0042);
         InitBg(&mToumeiBg, 2, 0x2c00, 32, 0x800);
@@ -1209,7 +1209,7 @@ void MenuNameselectConfirm::LoadBgs() {
         ReadFileData(&file, mCharmakeBackFile, 0);
         DC_FlushRange(mCharmakeBackFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mCharmakeBackFile, GetFileDataSize(&file));
-        desc = (BgDesc *) FindDataFileEntry(&data, "charmake_backDesc");
+        desc = FindBgDesc(&data, "charmake_backDesc");
         SetBgScreenEntryCount(&mCharmakeBackBg, 0x400);
         SetBgScreenMap(&mCharmakeBackBg, pad_0042 + 0x800);
         InitBg(&mCharmakeBackBg, 3, 0x8000, 128, 0x400);

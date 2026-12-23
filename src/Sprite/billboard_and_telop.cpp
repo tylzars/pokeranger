@@ -262,7 +262,7 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         }
         strcpy(descName, gTelopTable[rowId].mDescPrefix);
         strcat(descName, "ObjDesc");
-        objDesc = (ObjDescEntry *) FindDataFileEntry(mDataFile, descName);
+        objDesc = FindObjDesc(mDataFile, descName);
         SetBillboardDataAndRestart(mBillboard, objDesc);
         SetVec(&position, 0, gTelopTable[rowId].mPositionY << 9, 0x800);
         mPosition.x = position.x;

@@ -1017,7 +1017,7 @@ void MenuFileSelect::LoadMenuSaveFrontBg(BOOL useSave2) {
     ReadFileData(&file, mSaveFrontFile, 0);
     DC_FlushRange(mSaveFrontFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mSaveFrontFile, GetFileDataSize(&file));
-    desc = (BgDesc *) GetDataFileEntry(&data, 0);
+    desc = GetBgDesc(&data, 0);
     desc->mChars->mSize = 0x60;
     SetBgScreenEntryCount(&mSaveFrontBg, 0x400);
     SetBgScreenMap(&mSaveFrontBg, mSaveFrontScreenMap);
@@ -1041,7 +1041,7 @@ void MenuFileSelect::LoadMenuSaveBg() {
     ReadFileData(&file, mSaveBgFile, 0);
     DC_FlushRange(mSaveBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mSaveBgFile, GetFileDataSize(&file));
-    desc = (BgDesc *) FindDataFileEntry(&data, "menu_saveDesc");
+    desc = FindBgDesc(&data, "menu_saveDesc");
     SetBgScreenEntryCount(&mSaveBg, 0x400);
     SetBgScreenMap(&mSaveBg, mSaveScreenMap);
     InitBg(&mSaveBg, 7, 0x1000, 0x20, 0x400);

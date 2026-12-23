@@ -272,7 +272,7 @@ void ModeDictionary::LoadSubBgs() {
     ReadFileData(&file, mZitenTXFile, 0);
     DC_FlushRange(mZitenTXFile, GetFileDataSize(&file));
     LoadDataFileData(&pack, mZitenTXFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) FindDataFileEntry(&pack, "ziten_TXDesc");
+    bgDesc = FindBgDesc(&pack, "ziten_TXDesc");
     bgDesc->mChars->mSize = 0x40;
     SetBgScreenEntryCount(&mSubTextBg, 0x400);
     SetBgScreenMap(&mSubTextBg, &mSubTextScreenMap);
@@ -298,7 +298,7 @@ void ModeDictionary::LoadMainBgs() {
         ReadFileData(&file, mRangerDict1File, 0);
         DC_FlushRange(mRangerDict1File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict1File, GetFileDataSize(&file));
-        bgDesc = (BgDesc *) FindDataFileEntry(&pack, "menu_rangerdict1Desc");
+        bgDesc = FindBgDesc(&pack, "menu_rangerdict1Desc");
         bgDesc->mChars->mSize = 0x4c0;
         SetBgScreenEntryCount(&mRangerDict1Bg, 0x400);
         SetBgScreenMap(&mRangerDict1Bg, &mRangerDict1ScreenMap);
@@ -312,7 +312,7 @@ void ModeDictionary::LoadMainBgs() {
         ReadFileData(&file, mRangerDict2File, 0);
         DC_FlushRange(mRangerDict2File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict2File, GetFileDataSize(&file));
-        mListBgDesc = (BgDesc *) FindDataFileEntry(&pack, "menu_rangerdict2Desc");
+        mListBgDesc = FindBgDesc(&pack, "menu_rangerdict2Desc");
     }
     if (mRangerDict3File == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict3.dat");
@@ -320,7 +320,7 @@ void ModeDictionary::LoadMainBgs() {
         ReadFileData(&file, mRangerDict3File, 0);
         DC_FlushRange(mRangerDict3File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict3File, GetFileDataSize(&file));
-        mDetailBgDesc = (BgDesc *) FindDataFileEntry(&pack, "menu_rangerdict3Desc");
+        mDetailBgDesc = FindBgDesc(&pack, "menu_rangerdict3Desc");
         mDetailBgDesc->mChars->mSize = 0;
     }
     SetBgScreenEntryCount(&mPageBg, 0x400);
@@ -359,7 +359,7 @@ void ModeDictionary::LoadSubBgByIndex(u32 index) {
     ReadFileData(&file, mSubBgFile, 0);
     DC_FlushRange(mSubBgFile, GetFileDataSize(&file));
     LoadDataFileData(&pack, mSubBgFile, GetFileDataSize(&file));
-    bgDesc = (BgDesc *) GetDataFileEntry(&pack, 0);
+    bgDesc = GetBgDesc(&pack, 0);
     SetBgScreenEntryCount(&mSubBg, 0x400);
     SetBgScreenMap(&mSubBg, &mSubBgScreenMap);
     InitBg(&mSubBg, 6, 0x4000, 0x20, 0x400);

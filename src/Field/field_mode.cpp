@@ -10637,7 +10637,7 @@ EncountWipe::EncountWipe(EncountWipeParams *params)
     data = mCaptureonFile;
     ClearDataFile(&wipeData);
     LoadDataFileData(&wipeData, data, fileSize);
-    mStandBillboard = CreateBillboard(gBillboardPool, (ObjDescEntry *) FindDataFileEntry(&wipeData, gStandObjDescName));
+    mStandBillboard = CreateBillboard(gBillboardPool, FindObjDesc(&wipeData, gStandObjDescName));
     mStandBillboard->mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mStandBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
     mStandBillboard->mBillboardPos.x = 0x1800;
