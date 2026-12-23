@@ -102,31 +102,29 @@ static inline u32 func_020a5ec8_inline2(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-WazaSound *InitWazaSound(WazaSound *waza) {
+WazaSound::WazaSound() {
     CompressibleFile file;
     InitFile(&file);
     OpenCompressibleFile(&file, "snd_waza.sad");
-    waza->mBankNos = (u8 *) AllocBlock(func_020a5ec8_inline2(&file, 1));
-    ReadFileData(&file, waza->mBankNos, 0);
-    waza->mVolume = 0x7f;
-    waza->mUseFullVolume = FALSE;
-    gWazaSound = waza;
-    InitWazaSoundPlayers(waza);
+    mBankNos = (u8 *) AllocBlock(func_020a5ec8_inline2(&file, 1));
+    ReadFileData(&file, mBankNos, 0);
+    mVolume = 0x7f;
+    mUseFullVolume = FALSE;
+    gWazaSound = this;
+    InitWazaSoundPlayers(this);
     if (func_020a5ec8_inline(&file) != 0) {
         FS_CloseFile(&file);
     }
-    return waza;
 }
 
-WazaSound *ReleaseWazaSound(WazaSound *waza) {
+WazaSound::~WazaSound() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        NNS_SndHandleReleaseSeq(&waza->mSeqPlayers[i]);
-        FreeBlock(waza->mHeapBuffers[i]);
+        NNS_SndHandleReleaseSeq(&mSeqPlayers[i]);
+        FreeBlock(mHeapBuffers[i]);
     }
-    FreeBlock(waza->mBankNos);
+    FreeBlock(mBankNos);
     gWazaSound = NULL;
-    return waza;
 }
 
 void InitWazaSoundPlayers(WazaSound *sounds) {

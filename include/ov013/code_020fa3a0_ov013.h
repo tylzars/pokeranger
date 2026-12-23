@@ -371,15 +371,6 @@ class UnkStruct_0208e818;
 struct Unk020fa500B;
 class CommuAntennaObj;
 
-struct Unk020f46b4C : public EffectCsvTables {
-    Unk020f46b4C() {
-        LoadEffectCsvTables(this);
-    }
-    ~Unk020f46b4C() {
-        ReleaseEffectCsvTables(this);
-    }
-};
-
 struct Unk020f1898B : public PlayerData {
     Unk020f1898B() {
         LoadPlayerData(this);
@@ -492,7 +483,7 @@ public:
     /* 009c */ HSN::FgmHandle mUnk_009c;
     /* 00ac */ ZSortCamera mUnk_00ac;
     /* 010c */ ZSortCamera mUnk_010c;
-    /* 016c */ Unk020f46b4C mUnk_016c;
+    /* 016c */ EffectCsvTables mUnk_016c;
     /* 0198 */ EffectColorAnimMgr mUnk_0198;
     /* 01ac */ EffectSequenceMgr mUnk_01ac;
     /* 0294 */ EffectSoundQueue mUnk_0294;

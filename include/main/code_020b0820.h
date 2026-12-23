@@ -12,6 +12,3 @@ typedef struct Unk020f4fc8C {
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
 } Unk020f4fc8C;
-
-ItemTable *ReleaseItemTable(ItemTable *itemTable);
-ItemTable *InitItemTable(ItemTable *itemTable);

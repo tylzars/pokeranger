@@ -34,16 +34,13 @@ const char *GetSaveFileName(u32 fileNumber) {
     }
 }
 
-SaveFileMgr::SaveFileMgr() {
-    mOpenState = SAVE_OPEN_CLOSED;
-    InitSaveStore(&mStore);
+SaveFileMgr::SaveFileMgr() : mOpenState(SAVE_OPEN_CLOSED) {
     gSaveFileMgr = this;
     ClearSaveRequests();
 }
 
 SaveFileMgr::~SaveFileMgr() {
     gSaveFileMgr = NULL;
-    ReleaseSaveStore(&mStore);
 }
 
 s32 ReadSaveFileByName(SaveFileMgr *manager, void *buffer, u32 size, const char *name) {

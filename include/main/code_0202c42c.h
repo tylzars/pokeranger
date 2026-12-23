@@ -7,8 +7,6 @@ struct PokemonRecord;
 struct PokemonSpawnParams;
 struct PokemonDataTable;
 
-PokemonDataTable *LoadPokemonDataTable(PokemonDataTable *table);
-PokemonDataTable *ReleasePokemonDataTable(PokemonDataTable *table);
 BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species);
 BOOL IsExcludedSpecies(void *table, s32 species);
 

@@ -1570,7 +1570,7 @@ MapSpecialScroll::MapSpecialScroll(Map *map, s32 rootIndex, s32 speed) : MapSpec
 }
 
 MapSpecialScroll::~MapSpecialScroll() {
-    ::operator delete(mPath);
+    delete mPath;
 }
 
 void MapSpecialScroll::SaveState(StoredMapSpecial *saved) {

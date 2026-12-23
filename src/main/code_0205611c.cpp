@@ -63,6 +63,10 @@ static inline BOOL IsGeneListFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
+static inline u32 GetGeneListFileSize(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
+}
+
 GeneList::GeneList() {
     CompressibleFile file;
     DataFile dataFile;
@@ -73,7 +77,7 @@ GeneList::GeneList() {
     mFileData = 0;
     gGeneList = this;
     InitAndOpenFile(&file, "map/gene_csv");
-    mFileData = (u8 *) AllocBlock(GetFileDataSize(&file) * (this != 0 ? 1 : 1));
+    mFileData = (u8 *) AllocBlock(GetGeneListFileSize(&file, 1));
     ReadFileData(&file, mFileData, 0);
     DC_FlushRange(mFileData, GetFileDataSize(&file));
     size = GetFileDataSize(&file);
@@ -130,28 +134,27 @@ u32 GetGeneScore(GeneList *list, u32 geneId) {
     return 0;
 }
 
-GeneConditions *InitGeneConditions(GeneConditions *geneState) {
+GeneConditions::GeneConditions() {
     s32 i;
-    geneState->mElapsedFrames = 0;
+    mElapsedFrames = 0;
     for (i = 0; i < GENE_ENTRY_COUNT; i++) {
-        geneState->mEntries[i].mInEffect = 0;
-        geneState->mEntries[i].mActivationPending = 0;
-        geneState->mEntries[i].mBlocked = 0;
-        geneState->mEntries[i].mRevoked = 0;
-        geneState->mEntries[i].mUsedOnMap = 0;
-        geneState->mEntries[i].mUnk_05 = 0;
-        geneState->mEntries[i].mMetFrames = 0;
-        geneState->mEntries[i].mCaptureCount = 0;
-        geneState->mEntries[i].mUpdateCount = 0;
+        mEntries[i].mInEffect = 0;
+        mEntries[i].mActivationPending = 0;
+        mEntries[i].mBlocked = 0;
+        mEntries[i].mRevoked = 0;
+        mEntries[i].mUsedOnMap = 0;
+        mEntries[i].mUnk_05 = 0;
+        mEntries[i].mMetFrames = 0;
+        mEntries[i].mCaptureCount = 0;
+        mEntries[i].mUpdateCount = 0;
     }
-    geneState->mStatCondition2Met = GetStat(gPlayStats, 0x11200018) > 0x1388 ? 1 : 0;
-    geneState->mStatCondition1Met = GetStat(gPlayStats, 0x11200016) > 0xdac ? 1 : 0;
-    geneState->mStatCondition3Met = GetStat(gPlayStats, 0x11200014) > 0xc350 ? 1 : 0;
-    geneState->mStatCondition4Met = GetStat(gPlayStats, 0x1100001c) != 0 ? 1 : 0;
-    return geneState;
+    mStatCondition2Met = GetStat(gPlayStats, 0x11200018) > 0x1388 ? 1 : 0;
+    mStatCondition1Met = GetStat(gPlayStats, 0x11200016) > 0xdac ? 1 : 0;
+    mStatCondition3Met = GetStat(gPlayStats, 0x11200014) > 0xc350 ? 1 : 0;
+    mStatCondition4Met = GetStat(gPlayStats, 0x1100001c) != 0 ? 1 : 0;
 }
 
-void NopGeneConditions(GeneConditions *geneState) {}
+GeneConditions::~GeneConditions() {}
 
 // A gene list row whose conditions hold long enough takes effect and blocks or revokes the rows it names
 void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {

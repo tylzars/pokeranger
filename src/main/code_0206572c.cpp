@@ -3,17 +3,16 @@
 
 #pragma thumb off
 
-HitArea *InitHitArea(HitArea *area) {
-    InitCollisionShape(area);
-    area->mOwner.mCharacter = NULL;
-    area->mEffect = NULL;
-    area->mPrev = NULL;
-    area->mNext = NULL;
-    area->mHitCallback = NULL;
-    area->mFlags = 0;
-    area->mTargetMask = 0;
-    area->mStrength = 0;
-    area->mKindBits = 0;
-    area->mSerial = 0;
-    return area;
+HitArea::HitArea() {
+    InitCollisionShape(this);
+    mOwner.mCharacter = NULL;
+    mEffect = NULL;
+    mPrev = NULL;
+    mNext = NULL;
+    mHitCallback = NULL;
+    mFlags = 0;
+    mTargetMask = 0;
+    mStrength = 0;
+    mKindBits = 0;
+    mSerial = 0;
 }

@@ -67,8 +67,6 @@ u8 GetMicrophoneHistoryValue(MicrophoneHistory *history, u8 *values, s32 offset)
 void RefreshMicrophoneStats(MicrophoneHistory *history);
 BOOL IsMicrophoneLoud(MicrophoneHistory *history, u32 strength);
 void UpdateMicrophoneHistory(MicrophoneHistory *history);
-MicrophoneHistory *ReleaseMicrophoneHistory(MicrophoneHistory *history);
-MicrophoneHistory *InitMicrophoneHistory(MicrophoneHistory *history);
 void func_020a5b90(u32 taggedId);
 void SetWazaVolume(WazaSound *waza, s32 volume);
 

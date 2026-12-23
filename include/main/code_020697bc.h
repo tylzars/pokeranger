@@ -37,6 +37,8 @@ typedef struct EffectReqCsvRow {
 } EffectReqCsvRow;
 
 typedef struct EffectCsvTables {
+    EffectCsvTables();
+    ~EffectCsvTables();
     /* 00 */ EffectReqCsvRow *mEffectReqCsv;
     /* 04 */ EffectCsvRow *mEffectCsv;
     /* 08 */ EffectFilePath mPath;
@@ -72,7 +74,5 @@ typedef struct EffectCsvRow {
 
 EffectCsvRow *GetEffectCsvRow(EffectCsvTables *tables, s32 index);
 EffectFilePath *BuildEffectReqFilePath(EffectCsvTables *tables, const EffectReqCsvRow *row);
-EffectCsvTables *ReleaseEffectCsvTables(EffectCsvTables *tables);
-EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables);
 
 extern EffectCsvTables *gEffectCsvTables;

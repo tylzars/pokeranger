@@ -13,12 +13,12 @@ LineScrollMgr *gLineScrollMgr;
 // Per background layer scrolling that changes from line to line in the H-blank interrupt.
 #pragma thumb off
 
-LineScrollMgr *InitLineScroll(LineScrollMgr *mgr) {
+LineScrollMgr::LineScrollMgr() {
     u32 layer;
     s32 state;
     s32 type;
     s32 priority;
-    gLineScrollMgr = mgr;
+    gLineScrollMgr = this;
     layer = 0;
     state = layer;
     type = layer;
@@ -26,10 +26,9 @@ LineScrollMgr *InitLineScroll(LineScrollMgr *mgr) {
     for (; layer < LINE_SCROLL_LAYER_COUNT; layer++) {
         SetLineScrollLayerState(layer, state);
         SetLineScrollLayerType(layer, type);
-        mgr->mLayerPriority[layer] = priority;
+        mLayerPriority[layer] = priority;
     }
-    SetLineScrollEnabled(mgr, TRUE);
-    return mgr;
+    SetLineScrollEnabled(this, TRUE);
 }
 
 void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer) {

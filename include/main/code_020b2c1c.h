@@ -64,8 +64,6 @@ SaveFileEntry *FindFreeSaveFileEntry(SaveStore *store, ...);
 s32 FormatSaveStore(SaveStore *store);
 void ClearSaveFileEntry(void *store, SaveFileEntry *entry);
 s32 MountSaveStore(SaveStore *store, SaveStoreParams *params);
-SaveStore *ReleaseSaveStore(SaveStore *store);
-SaveStore *InitSaveStore(SaveStore *store);
 u32 ScrambleData(void *store, u32 key, u32 size, void *data, ...);
 u32 ScrambleCopyHeader(void *store, SaveCopyHeader *header, ...);
 void ScrambleSaveDirectory(SaveStore *store, SaveDirectory *directory);
@@ -89,6 +87,8 @@ typedef struct SaveWriteJob {
 
 // Files on the card backup: two copies of a directory, then the file data
 struct SaveStore {
+    SaveStore();
+    ~SaveStore();
     /* 00 */ u32 mEntryMax;
     /* 04 */ SaveDirectory *mDirectory;
     /* 08 */ s32 mDirectorySize;

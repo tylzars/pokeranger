@@ -3559,7 +3559,7 @@ Party *ConstructParty(Party *party) {
     return party;
 }
 
-GameData *GameData::Init() {
+GameData::GameData() {
     CompressibleFile compressibleFile;
     DataFile dataFile;
     PlayerRecord *p;
@@ -3623,14 +3623,12 @@ GameData *GameData::Init() {
     ResetPendingCount(this);
     InitCommonData(this);
     SetupNewGame();
-    return this;
 }
 
-GameData *GameData::Release() {
+GameData::~GameData() {
     gGameData = NULL;
     ::operator delete(mGlobalFile);
     __cxa_vec_cleanup(mParties, 1, 0x1340, (void (*)(void *)) DestructParty);
-    return this;
 }
 
 void NopTrailPointDestructor(void *a) {}

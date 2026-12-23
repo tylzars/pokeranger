@@ -13,8 +13,6 @@ class Map;
 void AddGeneConditionHits(GeneConditions *geneState, Character *object, s32 row);
 BOOL CanPickGeneListItem(GeneConditions *geneState, s32 index);
 void AdvanceGeneConditions(GeneConditions *geneState, Map *map);
-void NopGeneConditions(GeneConditions *geneState);
-GeneConditions *InitGeneConditions(GeneConditions *geneState);
 u32 GetGeneScore(GeneList *list, u32 geneId);
 u32 PickGeneListItem(GeneList *list, s32 row);
 s32 GetTerrainStepFgm(Map **map, u32 mask);

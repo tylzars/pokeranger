@@ -13,6 +13,8 @@
 #define STAT_TYPE_2 0x20000000
 #define STAT_TYPE_4 0x40000000
 struct PlayStats {
+    PlayStats();
+    ~PlayStats();
     /* 0x000 */ u64 mPlayFrames;
     /* 0x008 */ u32 mValues[1];
     /* 0x00c */ u8 pad_00c[0x70];

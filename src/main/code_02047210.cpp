@@ -353,11 +353,7 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
     mLookAtInMap.z = 0xc000;
     VEC_Add(&mOrigin, &mLookAtInMap, &mLookAt);
     if (mParams->mExtrasDisabled == 0) {
-        MapArrows *t = (MapArrows *) ::operator new(0x20);
-        if (t != 0) {
-            t = InitMapArrows(t, this);
-        }
-        mArrows = t;
+        mArrows = new MapArrows(this);
     } else {
         mArrows = 0;
     }
@@ -432,11 +428,7 @@ Map::Map(Unk0201c46cA *a, SaveData *b, s32 c, s32 d, s32 e)
     if (NopGetSpawnSection(a->mMapId) != 0) {
         x = NopGetSpawnSection(a->mMapId);
     }
-    MapSpawnMgr *y = (MapSpawnMgr *) ::operator new(0x27c);
-    if (y != 0) {
-        y = ConstructMapSpawnMgr(y, this, (MapObjectSpawnList *) x, b);
-    }
-    mSpawnMgr = y;
+    mSpawnMgr = new MapSpawnMgr(this, (MapObjectSpawnList *) x, b);
     mSpecial = CreateMapSpecial(this, b);
     if (h != 0 || i != 0) {
         if (mSpecial != 0) {
@@ -535,19 +527,11 @@ Map::~Map() {
     if (mSecondMapBg != 0) {
         delete mSecondMapBg;
     }
-    MapSpawnMgr *p = mSpawnMgr;
-    if (p != 0) {
-        if (p != 0) {
-            DestructMapSpawnMgr(p);
-            ::operator delete(p);
-        }
+    if (mSpawnMgr != 0) {
+        delete mSpawnMgr;
     }
-    MapArrows *q = mArrows;
-    if (q != 0) {
-        if (q != 0) {
-            ReleaseMapArrows(q);
-            ::operator delete(q);
-        }
+    if (mArrows != 0) {
+        delete mArrows;
     }
     if (mSpecial != 0) {
         delete mSpecial;

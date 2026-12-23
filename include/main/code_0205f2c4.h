@@ -27,6 +27,9 @@ struct KomorebiBeamState {
 };
 
 struct MapWeatherKomorebi {
+    MapWeatherKomorebi(Map *map);
+    ~MapWeatherKomorebi();
+
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKomorebiDat;
     /* 10 */ u8 mLoaded;
@@ -39,6 +42,9 @@ struct MapWeatherKomorebi {
 };
 
 struct MapWeatherKiri3 {
+    MapWeatherKiri3(Map *map);
+    ~MapWeatherKiri3();
+
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
     /* 10 */ u8 mLoaded;
@@ -53,6 +59,9 @@ struct MapWeatherKiri3 {
 };
 
 struct MapWeatherKiri {
+    MapWeatherKiri(Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha);
+    ~MapWeatherKiri();
+
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
     /* 10 */ Unk020b63a0 mKiriZentaiDat;
@@ -68,7 +77,9 @@ struct MapWeatherKiri {
     /* 36 */ u8 pad_36[0x2];
 };
 
-struct MapWeatherKiriWhite : public MapWeatherKiri {};
+struct MapWeatherKiriBlack : public MapWeatherKiri {
+    MapWeatherKiriBlack(Map *map);
+};
 
 struct WindStreak {
     /* 00 */ s16 mX;
@@ -79,6 +90,9 @@ struct WindStreak {
 
 #define KAZE_STREAK_COUNT 10
 struct MapWeatherKaze {
+    MapWeatherKaze(Map *map);
+    ~MapWeatherKaze();
+
     /* 00 */ Map *mMap;
     /* 04 */ u8 mLoaded;
     /* 05 */ u8 pad_05[0x3];
@@ -98,6 +112,9 @@ struct MapWeatherKaze {
 };
 
 struct MapWeatherSandstorm {
+    MapWeatherSandstorm(Map *map);
+    ~MapWeatherSandstorm();
+
     /* 00 */ Map *mMap;
     /* 04 */ u8 mLoaded;
     /* 05 */ u8 pad_05[0x3];

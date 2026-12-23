@@ -96,27 +96,25 @@ void func_020a5b90(u32 taggedId) {
     }
 }
 
-MicrophoneHistory *InitMicrophoneHistory(MicrophoneHistory *history) {
+MicrophoneHistory::MicrophoneHistory() {
     s32 i;
-    history->mWriteIndex = 0;
-    history->mLevelSum = 0;
-    history->mPeakLevel = 0;
-    history->mSumsValid = FALSE;
-    history->mMicrophoneDisabled = FALSE;
-    gMicrophoneHistory = history;
-    history->mLastQueryVBlank = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
+    mWriteIndex = 0;
+    mLevelSum = 0;
+    mPeakLevel = 0;
+    mSumsValid = FALSE;
+    mMicrophoneDisabled = FALSE;
+    gMicrophoneHistory = this;
+    mLastQueryVBlank = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
     for (i = 0; i < 30; i++) {
-        history->mLevels[i] = 0;
-        history->mLevelChanges[i] = 0;
+        mLevels[i] = 0;
+        mLevelChanges[i] = 0;
     }
     SetMicrophoneEnabled(gMicrophone, TRUE);
-    return history;
 }
 
-MicrophoneHistory *ReleaseMicrophoneHistory(MicrophoneHistory *history) {
+MicrophoneHistory::~MicrophoneHistory() {
     SetMicrophoneEnabled(gMicrophone, FALSE);
     gMicrophoneHistory = NULL;
-    return history;
 }
 
 // Sample the microphone into the level and change rings.

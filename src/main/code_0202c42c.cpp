@@ -106,39 +106,37 @@ s32 Pokemon::GetCharacterKind() {
 }
 
 // Loads the Pokemon, type line and experience files.
-PokemonDataTable *LoadPokemonDataTable(PokemonDataTable *table) {
+PokemonDataTable::PokemonDataTable() {
     CompressibleFile file;
     DataFile parsed;
     u32 size;
     void *buffer;
-    gPokemonDataTable = table;
+    gPokemonDataTable = this;
     InitAndOpenFile(&file, "pokemon/pokemon_csv");
-    table->mPokemonCsv = AllocBlock(GetPokemonDataFileBytes(&file, 1));
-    ReadFileData(&file, table->mPokemonCsv, 0);
+    mPokemonCsv = AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    ReadFileData(&file, mPokemonCsv, 0);
     size = GetFileDataSize(&file);
-    buffer = table->mPokemonCsv;
+    buffer = mPokemonCsv;
     ClearDataFile(&parsed);
     LoadDataFileData(&parsed, buffer, size);
-    table->mEntries = (PokemonDataEntry *) FindDataFileEntry(&parsed, "pokemon");
+    mEntries = (PokemonDataEntry *) FindDataFileEntry(&parsed, "pokemon");
     OpenCompressibleFile(&file, "pokemon/typeline_csv.dat");
-    table->mTypeLines = (u8 *) AllocBlock(GetPokemonDataFileBytes(&file, 1));
-    ReadFileData(&file, table->mTypeLines, 0);
+    mTypeLines = (u8 *) AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    ReadFileData(&file, mTypeLines, 0);
     OpenCompressibleFile(&file, "pokemon/experience_csv.dat");
-    table->mExperienceData = AllocBlock(GetPokemonDataFileBytes(&file, 1));
-    ReadFileData(&file, table->mExperienceData, 0);
+    mExperienceData = AllocBlock(GetPokemonDataFileBytes(&file, 1));
+    ReadFileData(&file, mExperienceData, 0);
     if (IsPokemonDataFileOpen(&file)) {
         FS_CloseFile(&file);
     }
-    return table;
 }
 
-PokemonDataTable *ReleasePokemonDataTable(PokemonDataTable *table) {
+PokemonDataTable::~PokemonDataTable() {
     gPokemonDataTable = NULL;
-    FreeBlock(table->mExperienceData);
-    FreeBlock(table->mTypeLines);
-    FreeBlock(table->mPokemonCsv);
-    table->mEntries = NULL;
-    return table;
+    FreeBlock(mExperienceData);
+    FreeBlock(mTypeLines);
+    FreeBlock(mPokemonCsv);
+    mEntries = NULL;
 }
 
 BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species) {

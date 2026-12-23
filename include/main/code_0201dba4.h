@@ -77,6 +77,8 @@ struct Unk0201e330 {
 void SetupGameForMission(void *unused, s32 missionId);
 
 typedef struct MicrophoneHistory {
+    MicrophoneHistory();
+    ~MicrophoneHistory();
     /* 00 */ u8 mLevels[0x1e];
     /* 1e */ u8 mLevelChanges[0x1e];
     /* 3c */ u32 mLastQueryVBlank;
@@ -88,6 +90,8 @@ typedef struct MicrophoneHistory {
 } MicrophoneHistory;
 
 typedef struct TrialData {
+    TrialData();
+    ~TrialData();
     /* 00 */ s32 mTrialCount;
     /* 04 */ s32 mGroupIdLimit;
     /* 08 */ void *mFile;
@@ -389,6 +393,8 @@ public:
 };
 
 typedef struct LineScrollMgr {
+    LineScrollMgr();
+    ~LineScrollMgr();
     /* 00 */ u32 mLayerPriority[8];
     /* 20 */ s32 mSplitOffset;
     /* 24 */ u8 mHBlankEnabled;

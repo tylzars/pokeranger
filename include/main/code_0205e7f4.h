@@ -29,6 +29,9 @@ struct MapArrow {
 };
 
 struct MapArrows {
+    MapArrows(Map *map);
+    ~MapArrows();
+
     /* 00 */ Map *mMap;
     /* 04 */ u8 mHidden;
     /* 05 */ u8 mAnyShown;
@@ -43,5 +46,3 @@ void DrawMapArrows(MapArrows *arrows);
 void AnimateMapArrows(MapArrows *arrows);
 void UpdateMapArrowFacing(MapArrows *arrows);
 void BuildMapArrows(MapArrows *arrows);
-MapArrows *ReleaseMapArrows(MapArrows *arrows);
-MapArrows *InitMapArrows(MapArrows *arrows, Map *map);

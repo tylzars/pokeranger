@@ -8,15 +8,14 @@ struct YakumonoAnim;
 struct YakumonoListSlot;
 
 typedef struct YakumonoCsv {
+    YakumonoCsv();
+    ~YakumonoCsv();
     /* 00 */ s32 mKindMax;
     /* 04 */ YakumonoRow *mYakumono;
     /* 08 */ YakumonoListSlot *mYakumonoList;
     /* 0c */ YakumonoAnim *mAnimList;
     /* 10 */ void *mFile;
 } YakumonoCsv;
-
-YakumonoCsv *ReleaseYakumonoCsv(YakumonoCsv *tables);
-YakumonoCsv *LoadYakumonoCsv(YakumonoCsv *tables);
 
 typedef struct YakumonoAnim {
     /* 00 */ AnimChannelCommand *mCommands;

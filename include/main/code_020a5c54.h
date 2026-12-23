@@ -9,6 +9,8 @@
 
 // plays the sounds of the waza sound archive files on two players in turn
 struct WazaSound {
+    WazaSound();
+    ~WazaSound();
     /* 000 */ s32 mLastSerial;
     /* 004 */ s32 mNextPlayerIndex;
     /* 008 */ u8 *mBankNos;
@@ -37,8 +39,6 @@ struct WazaSound;
 extern WazaSound *gWazaSound;
 
 void InitWazaSoundPlayers(WazaSound *sounds);
-WazaSound *ReleaseWazaSound(WazaSound *waza);
-WazaSound *InitWazaSound(WazaSound *waza);
 
 typedef struct StreamSound {
     /* 00 */ struct NNSSndStrmPlayer *mStrmPlayer;

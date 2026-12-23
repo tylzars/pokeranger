@@ -30,30 +30,28 @@ void RefreshMissionProgress(MapSpawnMgr *mgr) {
         GetMissionProgress(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]]);
 }
 
-MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved) {
+MapSpawnMgr::MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved) : mMissionProgress(0) {
     u32 i;
     u32 emptyIndex;
     s32 j;
     s32 charSlotIndex;
     BOOL usesPlayerSpawns;
-    mgr->mMissionProgress = 0;
-    InitGeneConditions(&mgr->mGeneConditions);
-    mgr->mObjectSpawns = NULL;
-    mgr->mObjectSlots = NULL;
-    mgr->mObjectSpawnCount = 0;
-    mgr->mCharacterSlots = NULL;
-    mgr->mCharacterSlotCount = 0;
-    mgr->mPlayerSpawns = NULL;
-    mgr->mPlayerSpawnCount = 0;
-    mgr->mCharacterSpawns = NULL;
-    mgr->mCharacterSpawnCount = 0;
-    RefreshMissionProgress(mgr);
+    mObjectSpawns = NULL;
+    mObjectSlots = NULL;
+    mObjectSpawnCount = 0;
+    mCharacterSlots = NULL;
+    mCharacterSlotCount = 0;
+    mPlayerSpawns = NULL;
+    mPlayerSpawnCount = 0;
+    mCharacterSpawns = NULL;
+    mCharacterSpawnCount = 0;
+    RefreshMissionProgress(this);
     if (objectSpawns != NULL) {
-        mgr->mObjectSpawns = objectSpawns->mEntries;
-        mgr->mObjectSpawnCount = objectSpawns->mCount;
+        mObjectSpawns = objectSpawns->mEntries;
+        mObjectSpawnCount = objectSpawns->mCount;
     }
-    mgr->mUsedObjectSlotCount = mgr->mObjectSpawnCount;
-    mgr->mObjectSlotCount = mgr->mObjectSpawnCount + 32;
+    mUsedObjectSlotCount = mObjectSpawnCount;
+    mObjectSlotCount = mObjectSpawnCount + 32;
     if (map != NULL && map->mMapId == 29) {
         MissionData *missionData = gMissionData;
         if (missionData != NULL) {
@@ -67,76 +65,76 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
             }
             if (missionId == 100) {
                 for (i = 0; i < objectSpawns->mCount - 46; i++) {
-                    mgr->mObjectSpawns[i].mKind = 99;
+                    mObjectSpawns[i].mKind = 99;
                 }
             }
         }
     }
     if (saved != NULL && saved->mMapState.mIsWritten != 0) {
-        mgr->mGeneListSeed = saved->mMapState.mUnk_0010;
+        mGeneListSeed = saved->mMapState.mUnk_0010;
     } else {
-        mgr->mGeneListSeed = gMapMgr->mRandom.mValue;
+        mGeneListSeed = gMapMgr->mRandom.mValue;
     }
     {
         GeneList *geneList = gGeneList;
-        geneList->mRandom.mValue = mgr->mGeneListSeed;
+        geneList->mRandom.mValue = mGeneListSeed;
         geneList->mRandom.mSeed = geneList->mRandom.mValue;
     }
-    if (mgr->mObjectSlotCount != 0) {
-        mgr->mObjectSlots = new MapSpawnSlot[mgr->mObjectSlotCount];
-        for (i = 0; i < mgr->mObjectSpawnCount; i++) {
-            if (&mgr->mObjectSlots[i] != NULL) {
-                InitObjectSpawnSlot(&mgr->mObjectSlots[i], mgr, &mgr->mObjectSpawns[i], map, i);
+    if (mObjectSlotCount != 0) {
+        mObjectSlots = new MapSpawnSlot[mObjectSlotCount];
+        for (i = 0; i < mObjectSpawnCount; i++) {
+            if (&mObjectSlots[i] != NULL) {
+                InitObjectSpawnSlot(&mObjectSlots[i], this, &mObjectSpawns[i], map, i);
             }
         }
-        emptyIndex = mgr->mObjectSpawnCount;
-        for (; emptyIndex < mgr->mObjectSlotCount; emptyIndex++) {
-            if (&mgr->mObjectSlots[emptyIndex] != NULL) {
-                InitEmptySpawnSlot(&mgr->mObjectSlots[emptyIndex], mgr, map, emptyIndex);
+        emptyIndex = mObjectSpawnCount;
+        for (; emptyIndex < mObjectSlotCount; emptyIndex++) {
+            if (&mObjectSlots[emptyIndex] != NULL) {
+                InitEmptySpawnSlot(&mObjectSlots[emptyIndex], this, map, emptyIndex);
             }
         }
     }
     {
         Unk020f18b4B *loadedData = gMissionData->mLoadedData;
-        mgr->mCharacterSpawns = loadedData != NULL ? loadedData->mNpcList : NULL;
+        mCharacterSpawns = loadedData != NULL ? loadedData->mNpcList : NULL;
     }
     {
         Unk020f18b4B *loadedData = gMissionData->mLoadedData;
-        mgr->mCharacterSpawnCount = loadedData != NULL ? loadedData->mNpcCount : 0;
+        mCharacterSpawnCount = loadedData != NULL ? loadedData->mNpcCount : 0;
     }
-    if (mgr->mCharacterSpawns != NULL && mgr->mCharacterSpawns->mX != 0 && mgr->mCharacterSpawns->mZ != 0) {
+    if (mCharacterSpawns != NULL && mCharacterSpawns->mX != 0 && mCharacterSpawns->mZ != 0) {
         usesPlayerSpawns = FALSE;
-        mgr->mPlayerSpawns = NULL;
-        mgr->mPlayerSpawnCount = 0;
+        mPlayerSpawns = NULL;
+        mPlayerSpawnCount = 0;
     } else {
         usesPlayerSpawns = TRUE;
-        mgr->mPlayerSpawns = (PlayerSpawn *) mgr->mCharacterSpawns;
-        mgr->mPlayerSpawnCount = mgr->mCharacterSpawnCount;
-        mgr->mCharacterSpawns = NULL;
-        mgr->mCharacterSpawnCount = 0;
+        mPlayerSpawns = (PlayerSpawn *) mCharacterSpawns;
+        mPlayerSpawnCount = mCharacterSpawnCount;
+        mCharacterSpawns = NULL;
+        mCharacterSpawnCount = 0;
     }
-    mgr->mCharacterSlotCount = 0;
-    for (j = 0; j < mgr->mPlayerSpawnCount; j++) {
-        s32 mapId = mgr->mPlayerSpawns[j].mMapId;
+    mCharacterSlotCount = 0;
+    for (j = 0; j < mPlayerSpawnCount; j++) {
+        s32 mapId = mPlayerSpawns[j].mMapId;
         if (mapId == map->mMapId) {
-            mgr->mCharacterSlotCount++;
+            mCharacterSlotCount++;
         }
     }
-    for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
-        s32 mapId = mgr->mCharacterSpawns[j].mMapId;
+    for (j = 0; j < mCharacterSpawnCount; j++) {
+        s32 mapId = mCharacterSpawns[j].mMapId;
         if (mapId == map->mMapId) {
-            mgr->mCharacterSlotCount++;
+            mCharacterSlotCount++;
         }
     }
-    if (mgr->mCharacterSlotCount != 0) {
-        mgr->mCharacterSlots = new MapSpawnSlot[mgr->mCharacterSlotCount];
+    if (mCharacterSlotCount != 0) {
+        mCharacterSlots = new MapSpawnSlot[mCharacterSlotCount];
         if (usesPlayerSpawns != 0) {
             charSlotIndex = 0;
-            for (j = 0; j < mgr->mPlayerSpawnCount; j++) {
-                s32 mapId = mgr->mPlayerSpawns[j].mMapId;
+            for (j = 0; j < mPlayerSpawnCount; j++) {
+                s32 mapId = mPlayerSpawns[j].mMapId;
                 if (mapId == map->mMapId) {
-                    if (&mgr->mCharacterSlots[charSlotIndex] != NULL) {
-                        InitPlayerSpawnSlot(&mgr->mCharacterSlots[charSlotIndex], mgr, &mgr->mPlayerSpawns[j], map,
+                    if (&mCharacterSlots[charSlotIndex] != NULL) {
+                        InitPlayerSpawnSlot(&mCharacterSlots[charSlotIndex], this, &mPlayerSpawns[j], map,
                                             j + SPAWN_ID_CHARACTER_BASE);
                     }
                     charSlotIndex++;
@@ -144,12 +142,12 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
             }
         } else {
             charSlotIndex = 0;
-            for (j = 0; j < mgr->mCharacterSpawnCount; j++) {
-                s32 mapId = mgr->mCharacterSpawns[j].mMapId;
+            for (j = 0; j < mCharacterSpawnCount; j++) {
+                s32 mapId = mCharacterSpawns[j].mMapId;
                 if (mapId == map->mMapId) {
-                    if (&mgr->mCharacterSlots[charSlotIndex] != NULL) {
-                        InitCharacterSpawnSlot(&mgr->mCharacterSlots[charSlotIndex], mgr, &mgr->mCharacterSpawns[j],
-                                               map, j + SPAWN_ID_CHARACTER_BASE);
+                    if (&mCharacterSlots[charSlotIndex] != NULL) {
+                        InitCharacterSpawnSlot(&mCharacterSlots[charSlotIndex], this, &mCharacterSpawns[j], map,
+                                               j + SPAWN_ID_CHARACTER_BASE);
                     }
                     charSlotIndex++;
                 }
@@ -157,20 +155,17 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
         }
     }
     if (saved != NULL && saved->mMapState.mIsWritten != 0 && saved->mMapState.mUnk_0004 == map->mMapId) {
-        RestoreMapCharacters(mgr, saved, map);
+        RestoreMapCharacters(this, saved, map);
     }
-    return mgr;
 }
 
-MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr) {
-    if (mgr->mObjectSlots != NULL) {
-        delete[] mgr->mObjectSlots;
+MapSpawnMgr::~MapSpawnMgr() {
+    if (mObjectSlots != NULL) {
+        delete[] mObjectSlots;
     }
-    if (mgr->mCharacterSlots != NULL) {
-        delete[] mgr->mCharacterSlots;
+    if (mCharacterSlots != NULL) {
+        delete[] mCharacterSlots;
     }
-    NopGeneConditions(&mgr->mGeneConditions);
-    return mgr;
 }
 
 static inline StatusValues func_0205978c_inline(Player *character) {

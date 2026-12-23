@@ -247,61 +247,59 @@ static inline u32 func_0201b944_inline2(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-MissionData *InitMissionData(MissionData *missionData) {
+MissionData::MissionData() {
     CompressibleFile f;
     DataFile g;
     u32 size;
     u8 *bytes;
     u32 *maximum;
 
-    missionData->mMissionId = -1;
-    missionData->mMissionFile = NULL;
-    missionData->mConvertedNpcList = NULL;
-    missionData->mScenarioFile = NULL;
-    missionData->mScenarioList = NULL;
-    missionData->mMissionMax = 0x41;
-    missionData->mScriptData = NULL;
-    missionData->mParamData = NULL;
-    missionData->mMessages = NULL;
-    missionData->mScriptDataSize = 0;
-    missionData->mParamDataSize = 0;
-    missionData->mUnk_160 = 0;
-    gMissionData = missionData;
+    mMissionId = -1;
+    mMissionFile = NULL;
+    mConvertedNpcList = NULL;
+    mScenarioFile = NULL;
+    mScenarioList = NULL;
+    mMissionMax = 0x41;
+    mScriptData = NULL;
+    mParamData = NULL;
+    mMessages = NULL;
+    mScriptDataSize = 0;
+    mParamDataSize = 0;
+    mUnk_160 = 0;
+    gMissionData = this;
     InitFile(&f);
     if (OpenCompressibleFile(&f, "scenario/scenario_csv.dat") != 0) {
-        missionData->mScenarioFile = (u8 *) AllocBlock(func_0201b944_inline2(&f, 1));
-        ReadFileData(&f, missionData->mScenarioFile, 0);
-        DC_FlushRange(missionData->mScenarioFile, GetFileDataSize(&f));
+        mScenarioFile = (u8 *) AllocBlock(func_0201b944_inline2(&f, 1));
+        ReadFileData(&f, mScenarioFile, 0);
+        DC_FlushRange(mScenarioFile, GetFileDataSize(&f));
         size = GetFileDataSize(&f);
-        bytes = missionData->mScenarioFile;
+        bytes = mScenarioFile;
         ClearDataFile(&g);
         LoadDataFileData(&g, bytes, size);
-        missionData->mScenarioList = (ScenarioListEntry *) FindDataFileEntry(&g, "scenariolist");
+        mScenarioList = (ScenarioListEntry *) FindDataFileEntry(&g, "scenariolist");
         maximum = (u32 *) FindDataFileEntry(&g, "max");
         if (maximum != 0) {
-            missionData->mMissionMax = *maximum - 0x1000;
+            mMissionMax = *maximum - 0x1000;
         }
     }
-    UnloadMissionFile(missionData);
-    ClearMissionVariables(missionData);
+    UnloadMissionFile(this);
+    ClearMissionVariables(this);
     if (func_0201b944_inline(&f)) {
         FS_CloseFile(&f);
     }
-    return missionData;
 }
 
-MissionData *ReleaseMissionData(MissionData *missionData) {
-    if (missionData->mMissionFile != NULL) {
-        FreeBlock(missionData->mMissionFile);
+MissionData::~MissionData() {
+    if (mMissionFile != NULL) {
+        FreeBlock(mMissionFile);
     }
-    if (missionData->mConvertedNpcList != NULL) {
-        FreeBlock(missionData->mConvertedNpcList);
+    if (mConvertedNpcList != NULL) {
+        FreeBlock(mConvertedNpcList);
     }
-    if (missionData->mScenarioFile != NULL) {
-        FreeBlock(missionData->mScenarioFile);
+    if (mScenarioFile != NULL) {
+        FreeBlock(mScenarioFile);
     }
     gMissionData = NULL;
-    return missionData;
 }
 
 void UnloadMissionFile(MissionData *missionData) {

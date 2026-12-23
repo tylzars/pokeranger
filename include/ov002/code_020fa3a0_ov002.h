@@ -658,15 +658,6 @@ public:
     virtual ~ModeFieldInit() {}
 };
 
-struct Unk0210b9d8F : public EffectCsvTables {
-    Unk0210b9d8F() {
-        LoadEffectCsvTables(this);
-    }
-    ~Unk0210b9d8F() {
-        ReleaseEffectCsvTables(this);
-    }
-};
-
 struct Unk0210b9d8I : public CharacterHandle {
     Unk0210b9d8I() {
         mCharacter = 0;
@@ -879,7 +870,7 @@ public:
     /* 00d4 */ Unk0210b9d8G mPlayerData;
     /* 00e4 */ Unk0210b9d8H mMapObjectRecords;
     /* 00f4 */ u8 pad_00f4[0x7f0];
-    /* 08e4 */ Unk0210b9d8F mEffectCsvTables;
+    /* 08e4 */ EffectCsvTables mEffectCsvTables;
     /* 0910 */ MapMgr mMapMgr;
     /* 7ce0 */ MsgWindowMgr mMsgWindowMgr;
     /* b2c4 */ ModeMessageArgs mMessageArgs;

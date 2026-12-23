@@ -7,6 +7,8 @@
 
 // A placed ring-shaped area that characters, the capture line and other areas test against.
 typedef struct HitArea : CollisionShape {
+    HitArea();
+
     /* 2c */ CharacterHandle mOwner;
     /* 34 */ class EffectControl *mEffect;
     /* 38 */ struct HitArea *mPrev;
@@ -21,6 +23,8 @@ typedef struct HitArea : CollisionShape {
 } HitArea;
 
 typedef struct HitAreaList {
+    HitAreaList() : mHead(NULL) {}
+
     /* 00 */ HitArea *mHead;
 } HitAreaList;
 

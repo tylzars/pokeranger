@@ -349,23 +349,21 @@ u32 ScrambleData(void *store, u32 key, u32 size, void *data, ...) {
     return stream.mValue;
 }
 
-SaveStore *InitSaveStore(SaveStore *store) {
-    store->mEntryMax = 0;
-    store->mDirectory = NULL;
-    store->mDirectorySize = 0;
-    store->mDirectoryScrambled = 0;
-    store->mTailCopy = SAVE_NO_TAIL_COPY;
-    gSaveStore = store;
-    store->mWriteJob.mState = SAVE_JOB_IDLE;
-    store->mWriteJob.mOperation = 0;
-    return store;
+SaveStore::SaveStore() {
+    mEntryMax = 0;
+    mDirectory = NULL;
+    mDirectorySize = 0;
+    mDirectoryScrambled = 0;
+    mTailCopy = SAVE_NO_TAIL_COPY;
+    gSaveStore = this;
+    mWriteJob.mState = SAVE_JOB_IDLE;
+    mWriteJob.mOperation = 0;
 }
 
-SaveStore *ReleaseSaveStore(SaveStore *store) {
-    if (store->mDirectory != NULL) {
-        FreeArenaHeapBlock(gArenaHeaps, 0, store->mDirectory);
+SaveStore::~SaveStore() {
+    if (mDirectory != NULL) {
+        FreeArenaHeapBlock(gArenaHeaps, 0, mDirectory);
     }
-    return store;
 }
 
 s32 MountSaveStore(SaveStore *store, SaveStoreParams *params) {

@@ -53,8 +53,6 @@ void RestoreSlotCharacter(MapSpawnSlot *slot, SaveData *saved, u32 entryIndex, M
 void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character);
 void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map);
 s32 TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character);
-MapSpawnMgr *DestructMapSpawnMgr(MapSpawnMgr *mgr);
-MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved);
 void RefreshMissionProgress(MapSpawnMgr *mgr);
 
 class Item : public Character {

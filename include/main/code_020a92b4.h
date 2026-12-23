@@ -7,9 +7,6 @@ struct TrialData;
 
 extern TrialData *gTrialData;
 
-TrialData *ReleaseTrialData(TrialData *data);
-TrialData *LoadTrialData(TrialData *data);
-
 typedef struct TrialTableEntry {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ TrialCommand *mCommands;

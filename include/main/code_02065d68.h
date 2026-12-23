@@ -14,4 +14,3 @@ void SetLineScrollEnabled(LineScrollMgr *mgr, s32 enabled);
 void UpdateLineScrolls(LineScrollMgr *mgr);
 void UpdateLineScrollSplit(LineScrollMgr *mgr, s32 layer);
 void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer);
-LineScrollMgr *InitLineScroll(LineScrollMgr *mgr);

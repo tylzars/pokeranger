@@ -50,6 +50,8 @@ struct GeneConditionEntry {
 };
 
 struct GeneConditions {
+    GeneConditions();
+    ~GeneConditions();
     /* 00 */ u32 mElapsedFrames;
     /* 04 */ u8 mStatCondition1Met;
     /* 05 */ u8 mStatCondition2Met;
@@ -135,6 +137,9 @@ struct MapObjectSpawnList {
 };
 
 struct MapSpawnMgr {
+    MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved);
+    ~MapSpawnMgr();
+
     /* 00 */ s32 mGeneListSeed;
     /* 04 */ u16 mMissionProgress;
     /* 06 */ u8 pad_06[0x2];

@@ -29,8 +29,6 @@ struct MapRecord;
 
 void DeleteDeliveryMission(MissionData *missionData);
 void UnloadMissionFile(MissionData *missionData);
-MissionData *ReleaseMissionData(MissionData *missionData);
-MissionData *InitMissionData(MissionData *missionData);
 void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save);
 void ClearMissionVariables(MissionData *missionData);
 Vec3 FindStartPosition(Map *map);

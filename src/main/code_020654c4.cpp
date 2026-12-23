@@ -39,14 +39,6 @@ void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
 
 HitAreaPool::HitAreaPool() {
     s32 i;
-    HitArea *p;
-    mActiveList.mHead = NULL;
-    mFreeList.mHead = NULL;
-    p = &mAreas[0];
-    do {
-        InitHitArea(p);
-        p++;
-    } while (p != &mAreas[HIT_AREA_COUNT]);
     gLastHitAreaId = 0;
     for (i = 0; i < HIT_AREA_COUNT; i++) {
         LinkHitArea(&mAreas[i], &mFreeList);

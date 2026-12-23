@@ -44,7 +44,7 @@ struct Unk020a92d8 : DataFile {
 
 TrialData *gTrialData;
 
-TrialData *LoadTrialData(TrialData *data) {
+TrialData::TrialData() {
     Unk020a92d8 dataFile;
     CompressibleFile file;
     TrialGroupEntry *groupData;
@@ -52,67 +52,65 @@ TrialData *LoadTrialData(TrialData *data) {
     s32 j;
     s32 fileSize;
     const void *fileData;
-    gTrialData = data;
+    gTrialData = this;
     InitAndOpenFile(&file, "trial/trial_csv.dat");
-    data->mFile = AllocBlock(GetTrialFileBytes(&file, 1));
-    ReadFileData(&file, data->mFile, 0);
-    DC_FlushRange(data->mFile, GetFileDataSize(&file));
+    mFile = AllocBlock(GetTrialFileBytes(&file, 1));
+    ReadFileData(&file, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&file));
     fileSize = GetFileDataSize(&file);
-    fileData = data->mFile;
+    fileData = mFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, fileData, fileSize);
-    data->mTable = dataFile.func_020a92d8_inline4();
+    mTable = dataFile.func_020a92d8_inline4();
     groupData = dataFile.func_020a92d8_inline5();
-    data->mTrialCount = dataFile.func_020a92d8_inline3();
-    data->mGroupIdLimit = dataFile.func_020a92d8_inline6();
-    data->mSummaries = (TrialSummary *) AllocBlock(data->mTrialCount << 3);
-    for (i = 0; i < data->mTrialCount; i++) {
+    mTrialCount = dataFile.func_020a92d8_inline3();
+    mGroupIdLimit = dataFile.func_020a92d8_inline6();
+    mSummaries = (TrialSummary *) AllocBlock(mTrialCount << 3);
+    for (i = 0; i < mTrialCount; i++) {
         TrialCommand *q;
-        data->mSummaries[i].mUnk_00 = 0;
-        data->mSummaries[i].mUnk_02 = 0;
-        data->mSummaries[i].mUnk_04 = 0;
-        data->mSummaries[i].mUnk_06 = 0;
-        q = data->mTable[i].mCommands;
+        mSummaries[i].mUnk_00 = 0;
+        mSummaries[i].mUnk_02 = 0;
+        mSummaries[i].mUnk_04 = 0;
+        mSummaries[i].mUnk_06 = 0;
+        q = mTable[i].mCommands;
         if (q != NULL) {
             TrialCommand *p = q;
             while (p->mKind != 6) {
                 if (p->mKind == 2) {
                     if (p->mVariant == 21) {
-                        data->mSummaries[i].mUnk_02 = p->mArg1;
+                        mSummaries[i].mUnk_02 = p->mArg1;
                     } else if (p->mVariant == 9) {
-                        data->mSummaries[i].mUnk_04 = p->mArg1;
+                        mSummaries[i].mUnk_04 = p->mArg1;
                     } else if (p->mVariant == 10) {
-                        data->mSummaries[i].mUnk_06 = p->mArg1;
+                        mSummaries[i].mUnk_06 = p->mArg1;
                     }
                 }
                 p++;
             }
-            data->mSummaries[i].mUnk_00 = (p - q + 1) << 4;
+            mSummaries[i].mUnk_00 = (p - q + 1) << 4;
         }
     }
-    data->mGroups = (TrialGroup *) AllocBlock((data->mGroupIdLimit - FIRST_SPAWN_GROUP_ID) << 3);
-    for (j = 0; groupData->mGroupId != data->mGroupIdLimit; j++) {
+    mGroups = (TrialGroup *) AllocBlock((mGroupIdLimit - FIRST_SPAWN_GROUP_ID) << 3);
+    for (j = 0; groupData->mGroupId != mGroupIdLimit; j++) {
         u16 x = 0;
         u16 y = 0;
-        data->mGroups[j].mEntries = groupData;
+        mGroups[j].mEntries = groupData;
         do {
             x += groupData->mWeight;
             groupData++;
             y++;
         } while (groupData->mGroupId == 0);
-        data->mGroups[j].mTotalWeight = x;
-        data->mGroups[j].mEntryCount = y;
+        mGroups[j].mTotalWeight = x;
+        mGroups[j].mEntryCount = y;
     }
     if (func_020a92d8_inline2(&file)) {
         FS_CloseFile(&file);
     }
-    return data;
 }
 
-TrialData *ReleaseTrialData(TrialData *data) {
+TrialData::~TrialData() {
     gTrialData = NULL;
-    FreeBlock(data->mGroups);
-    FreeBlock(data->mSummaries);
-    FreeBlock(data->mFile);
-    return data;
+    FreeBlock(mGroups);
+    FreeBlock(mSummaries);
+    FreeBlock(mFile);
 }

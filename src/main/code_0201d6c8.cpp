@@ -311,17 +311,19 @@ void QueueDisableVramBanks(ModeBank *bank) {
 
 inline ModeSoundLoad::~ModeSoundLoad() {}
 
+inline PlayStats::PlayStats() {
+    gPlayStats = this;
+}
+
+inline PlayStats::~PlayStats() {
+    gPlayStats = NULL;
+}
+
+inline LineScrollMgr::~LineScrollMgr() {
+    gLineScrollMgr = NULL;
+}
+
 ModeMgr::ModeMgr() : mCurrentMode(NULL), mCurrentFactory(NULL), mNextFactory(NULL) {
-    InitWazaSound(&mWazaSound);
-    gPlayStats = &mPlayStats;
-    LoadPokemonDataTable(&mPokemonDataTable);
-    LoadYakumonoCsv(&mYakumonoCsv);
-    InitItemTable(&mItemTable);
-    LoadTrialData(&mTrialData);
-    InitLineScroll(&mLineScrollMgr);
-    InitMicrophoneHistory(&mMicrophoneHistory);
-    mGameData.Init();
-    InitMissionData(&mMissionData);
     mResetEnabled = 1;
     mSleepEnabled = 1;
     mPauseTimer = 0;
@@ -341,16 +343,6 @@ ModeMgr::~ModeMgr() {
         delete mCurrentMode;
     }
     gModeMgr = NULL;
-    ReleaseMissionData(&mMissionData);
-    mGameData.Release();
-    ReleaseMicrophoneHistory(&mMicrophoneHistory);
-    gLineScrollMgr = NULL;
-    ReleaseTrialData(&mTrialData);
-    ReleaseItemTable(&mItemTable);
-    ReleaseYakumonoCsv(&mYakumonoCsv);
-    ReleasePokemonDataTable(&mPokemonDataTable);
-    gPlayStats = NULL;
-    ReleaseWazaSound(&mWazaSound);
 }
 
 // One frame: switches modes if requested, then updates the mode and the objects.

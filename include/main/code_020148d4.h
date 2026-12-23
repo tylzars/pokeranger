@@ -31,6 +31,8 @@ s32 GetPokemonMemberLimit(Party *party);
 struct PokemonRecord;
 
 typedef struct PokemonDataTable {
+    PokemonDataTable();
+    ~PokemonDataTable();
     PokemonRecord *GetPokemonRecord(s32 b);
     /* 00 */ PokemonDataEntry *mEntries;
     /* 04 */ void *mPokemonCsv;
@@ -308,6 +310,8 @@ typedef struct ItemParam {
 } ItemParam;
 
 typedef struct ItemTable {
+    ItemTable();
+    ~ItemTable();
     /* 00 */ s32 mIdLimit;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mFile;
@@ -735,8 +739,8 @@ typedef struct DeliveryMissions {
 
 typedef struct GameData {
     s32 func_020148d4();
-    GameData *Release();
-    GameData *Init();
+    GameData();
+    ~GameData();
     void AddPendingCountToStat();
     void SetupForMission(s32 b);
     void ClearDeliveryMission(s32 b);

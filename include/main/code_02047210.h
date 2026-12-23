@@ -253,8 +253,8 @@ public:
     /* 004c */ Map *mMap;
     /* 0050 */ MapWeatherKomorebi mKomorebi;
     /* 007c */ MapWeatherKiri3 mKiri3;
-    /* 00a8 */ MapWeatherKiriWhite mKiriWhite;
-    /* 00e0 */ MapWeatherKiri mKiriBlack;
+    /* 00a8 */ MapWeatherKiri mKiriWhite;
+    /* 00e0 */ MapWeatherKiriBlack mKiriBlack;
     /* 0118 */ MapWeatherPulseKiri mPulseKiri;
     /* 014c */ MapWeatherKaze mKaze;
     /* 0208 */ MapWeatherSandstorm mSandstorm;
