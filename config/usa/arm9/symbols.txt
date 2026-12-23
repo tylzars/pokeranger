@@ -3048,8 +3048,8 @@ _Z21StopLineScrollsOfKindP13LineScrollMgrji kind:function(arm,size=0x5c) addr:0x
 _Z19StopLineScrollWavesP13LineScrollMgrj kind:function(arm,size=0x68) addr:0x02065bc8
 _Z20CloseLineScrollSplitP13LineScrollMgrj kind:function(arm,size=0x9c) addr:0x02065c30
 _Z19OpenLineScrollSplitP13LineScrollMgrj kind:function(arm,size=0x9c) addr:0x02065ccc
-_Z20SetupLineScrollSplitP13LineScrollMgrjiii kind:function(arm,size=0xc8) addr:0x02065d68
-_Z19StartLineScrollWaveP13LineScrollMgrjiiiii kind:function(arm,size=0xc8) addr:0x02065e30
+_Z20SetupLineScrollSplitP13LineScrollMgrjiij kind:function(arm,size=0xc8) addr:0x02065d68
+_Z19StartLineScrollWaveP13LineScrollMgrjiiiij kind:function(arm,size=0xc8) addr:0x02065e30
 _Z23IsLineScrollLayerAffineP13LineScrollMgri kind:function(arm,size=0x50) addr:0x02065ef8
 _Z20SetLineScrollEnabledP13LineScrollMgri kind:function(arm,size=0x54) addr:0x02065f48
 _Z17UpdateLineScrollsP13LineScrollMgr kind:function(arm,size=0x9c) addr:0x02065f9c
@@ -7064,18 +7064,18 @@ data_020e7bcc kind:data(any) addr:0x020e7bcc
 _ZTV15MapWeatherSmoke kind:data(any) addr:0x020e7be8
 data_020e7bf0 kind:data(any) addr:0x020e7bf0
 gKomorebiBeams kind:data(any) addr:0x020e7c0c local
-@6636 kind:data(any) addr:0x020e7c6c local
-@6771 kind:data(any) addr:0x020e7c7c local
-@6951 kind:data(any) addr:0x020e7c94 local
-@7090 kind:data(any) addr:0x020e7ca8 local
-@7269 kind:data(any) addr:0x020e7cbc local
-@7270 kind:data(any) addr:0x020e7ccc local
-@7494 kind:data(any) addr:0x020e7ce0 local
-@7873 kind:data(any) addr:0x020e7cf0 local
-@7969 kind:data(any) addr:0x020e7d04 local
-@7970 kind:data(any) addr:0x020e7d0c local
-@7971 kind:data(any) addr:0x020e7d14 local
-@7972 kind:data(any) addr:0x020e7d1c local
+@6641 kind:data(any) addr:0x020e7c6c local
+@6776 kind:data(any) addr:0x020e7c7c local
+@6956 kind:data(any) addr:0x020e7c94 local
+@7095 kind:data(any) addr:0x020e7ca8 local
+@7282 kind:data(any) addr:0x020e7cbc local
+@7283 kind:data(any) addr:0x020e7ccc local
+@7523 kind:data(any) addr:0x020e7ce0 local
+@7918 kind:data(any) addr:0x020e7cf0 local
+@8014 kind:data(any) addr:0x020e7d04 local
+@8015 kind:data(any) addr:0x020e7d0c local
+@8016 kind:data(any) addr:0x020e7d14 local
+@8017 kind:data(any) addr:0x020e7d1c local
 _ZTI14InfoHpGaugeObj kind:data(any) addr:0x020e7d24 weak
 _ZTI19InfoHpGaugePointObj kind:data(any) addr:0x020e7d30 weak
 gHpGaugePointBaseAnims kind:data(any) addr:0x020e7d3c local

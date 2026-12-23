@@ -302,13 +302,13 @@ BOOL IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer) {
 
 // Starts a wave on every layer in the mask whose current scroll the priority may replace.
 void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed,
-                         s32 offsetLimit, s32 priority) {
+                         s32 offsetLimit, u32 priority) {
     u32 layer = 0;
     for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
             if (CanStartLineScroll(mgr, layer, priority) != FALSE) {
                 BOOL affine = IsLineScrollLayerAffine(mgr, layer);
-                mgr->mLayerPriority[layer] = *(s32 *) &priority;
+                mgr->mLayerPriority[layer] = priority;
                 SetLineScrollLayerState(layer, LINE_SCROLL_STATE_STARTING);
                 SetLineScrollLayerType(layer, LINE_SCROLL_TYPE_WAVE);
                 SetLineScrollLayerAffine(layer, affine);
@@ -324,7 +324,7 @@ void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 f
 }
 
 // Only layers whose current scroll the priority may replace are set up, and they are left idle.
-void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 frameCount, s32 priority) {
+void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 frameCount, u32 priority) {
     u32 layer = 0;
     for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {
         if ((layerMask & 1) != 0) {
@@ -332,7 +332,7 @@ void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 fram
                 BOOL affine;
                 ResetLineScrollBgOffset(layer);
                 affine = IsLineScrollLayerAffine(mgr, layer);
-                mgr->mLayerPriority[layer] = *(s32 *) &priority;
+                mgr->mLayerPriority[layer] = priority;
                 SetLineScrollLayerState(layer, LINE_SCROLL_STATE_IDLE);
                 SetLineScrollLayerType(layer, LINE_SCROLL_TYPE_SPLIT);
                 SetLineScrollLayerAffine(layer, affine);

@@ -886,7 +886,7 @@ void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
                 s32 cellRow = firstRow + y;
                 if (col >= 0 && col < mapBg->mParams.mMapCellWidth && cellRow >= 0 &&
                     cellRow < mapBg->mParams.mMapCellHeight) {
-                    s32 index = (s16) (cellRow * mapBg->mParams.mMapCellWidth + col);
+                    s16 index = cellRow * mapBg->mParams.mMapCellWidth + col;
                     slotCells[slot] = index;
                     cellSlots[index] = slot;
                     slot++;
@@ -906,7 +906,7 @@ void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
                 s32 cellRow = firstRow + y;
                 if (col >= 0 && col < mapBg->mParams.mMapCellWidth && cellRow >= 0 &&
                     cellRow < mapBg->mParams.mMapCellHeight) {
-                    s32 index = (s16) (cellRow * mapBg->mParams.mMapCellWidth + col);
+                    s16 index = cellRow * mapBg->mParams.mMapCellWidth + col;
                     if (cellSlots[index] != -1) {
                         slotCells[cellSlots[index]] = index;
                     } else {

@@ -237,7 +237,7 @@ void DrawMapArrows(MapArrows *arrows) {
     s32 shiftZ;
     s32 topBits;
     s32 bottomBits;
-    s32 rightBits;
+    u16 rightBits;
     s32 alpha;
     s32 posZ;
     if (IsMapArrowsHidden(arrows) != FALSE) {
@@ -313,7 +313,7 @@ void DrawMapArrows(MapArrows *arrows) {
         bottomBits = (u16) (bottomT << 8 >> 16) << 16;
         reg_G3_TEXCOORD = (u16) (leftS << 8 >> 16) | bottomBits;
         reg_G3_VTX_XY = 0xe000e000;
-        rightBits = (u16) (rightS << 8 >> 16);
+        rightBits = rightS << 8 >> 16;
         reg_G3_TEXCOORD = rightBits | bottomBits;
         reg_G3_VTX_XY = 0xe0002000;
         reg_G3_TEXCOORD = rightBits | topBits;

@@ -202,7 +202,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     s32 offsetY;
     s32 x;
     s32 y;
-    s32 z;
+    s16 z;
     s32 width;
     s32 jitter;
     s32 alpha;
@@ -256,7 +256,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
             x = (offsetX + beam->mX) << 21 >> 16;
             y = (offsetY + beam->mY) << 21 >> 16;
             width = beam->mWidth;
-            z = (s16) (x + (width << 5));
+            z = x + (width << 5);
             jitter = layer->mBeamStates[i].mTexOffsetX << 12;
             texLeft = (u16) (jitter << 8 >> 16);
             reg_G3_TEXCOORD = texLeft | 0x02000000;
@@ -332,9 +332,9 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
     u32 texels;
     u32 palette;
     u32 farRow;
-    u32 texLeft;
+    u16 texLeft;
     u32 rowBits;
-    u32 texRight;
+    u16 texRight;
     u32 bits;
     u32 leftX;
     u32 midCorner;
@@ -389,11 +389,11 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         y = ((view.z >> 9) % 128 << 12) + kiri->mTexOffsetY;
         reg_G3_BEGIN_VTXS = 1;
         rowBits = (u16) (y << 8 >> 16) << 16;
-        texLeft = (u16) (x << 8 >> 16);
+        texLeft = x << 8 >> 16;
         reg_G3_TEXCOORD = texLeft | rowBits;
         reg_G3_VTX_16 = 0x1000f000;
         reg_G3_VTX_16 = 0;
-        texRight = (u16) ((x + 0x100000) << 8 >> 16);
+        texRight = (x + 0x100000) << 8 >> 16;
         reg_G3_TEXCOORD = texRight | rowBits;
         reg_G3_VTX_XY = 0x10001000;
         bits = (u16) ((y + 0x100000) << 8 >> 16) << 16;
@@ -565,9 +565,9 @@ void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxA
     s32 alpha;
     s32 x;
     s32 y;
-    u32 texLeft;
+    u16 texLeft;
     u32 topBits;
-    u32 texRight;
+    u16 texRight;
     u32 bottomBits;
     MapCamera *camera;
 
@@ -605,11 +605,11 @@ void DrawKiriQuad(Map *map, TextureVram *texture, u32 color, s32 level, s32 maxA
                 y = ((view.z >> 9) % 128 << 12) + offsetY;
                 reg_G3_BEGIN_VTXS = 1;
                 topBits = (u16) (y << 8 >> 16) << 16;
-                texLeft = (u16) (x << 8 >> 16);
+                texLeft = x << 8 >> 16;
                 reg_G3_TEXCOORD = texLeft | topBits;
                 reg_G3_VTX_16 = 0x1000f000;
                 reg_G3_VTX_16 = 0;
-                texRight = (u16) ((x + 0x100000) << 8 >> 16);
+                texRight = (x + 0x100000) << 8 >> 16;
                 reg_G3_TEXCOORD = texRight | topBits;
                 reg_G3_VTX_XY = 0x10001000;
                 bottomBits = (u16) ((y + 0x100000) << 8 >> 16) << 16;
@@ -1052,7 +1052,6 @@ void MapWeatherSmokeWhite::Update() {
 // The streaks start at random places and come in three speeds, the first ones fastest.
 MapWeatherKaze::MapWeatherKaze(Map *map) : mMap(map), mRandom(7) {
     s32 i;
-    MapWeatherKaze *slot;
 
     mState = MAP_WEATHER_FADE_OFF;
     mBackScroll = 0;
@@ -1064,18 +1063,15 @@ MapWeatherKaze::MapWeatherKaze(Map *map) : mMap(map), mRandom(7) {
     mSin = gSinCosTable[0];
     mCos = gSinCosTable[1];
     for (i = 0; i < KAZE_STREAK_COUNT; i++) {
-        EnumInt offset = (EnumInt) (i * 12);
-        s16 startX = RandomSigned(&mRandom, 0x1680);
-        slot = (MapWeatherKaze *) ((u8 *) this + offset);
-        slot->mStreaks[0].mX = startX;
-        slot->mStreaks[0].mY = RandomSigned(&mRandom, 0xc00);
-        slot->mStreaks[0].mTravel = RandomBelow(&mRandom, 0x78) << 12;
+        mStreaks[i].mX = RandomSigned(&mRandom, 0x1680);
+        mStreaks[i].mY = RandomSigned(&mRandom, 0xc00);
+        mStreaks[i].mTravel = RandomBelow(&mRandom, 0x78) << 12;
         if (i < 3) {
-            slot->mStreaks[0].mTravelPerFrame = 0x1000;
+            mStreaks[i].mTravelPerFrame = 0x1000;
         } else if (i < 6) {
-            slot->mStreaks[0].mTravelPerFrame = 0xaaa;
+            mStreaks[i].mTravelPerFrame = 0xaaa;
         } else {
-            slot->mStreaks[0].mTravelPerFrame = 0x800;
+            mStreaks[i].mTravelPerFrame = 0x800;
         }
     }
 }
@@ -1149,14 +1145,14 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     Vec3 view2;
     u32 texels;
     u32 palette;
-    s32 left;
+    s16 left;
     s32 top;
-    u32 leftBits;
+    u16 leftBits;
     u32 topBits;
-    u32 rightBits;
+    u16 rightBits;
     u32 bottomBits;
-    u32 texLeft;
-    u32 texRight;
+    u16 texLeft;
+    u16 texRight;
 
     if (kaze->mLoaded == 0) {
         return;
@@ -1229,11 +1225,11 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
         reg_G3_TEXPLTT_BASE = palette >> 4;
         reg_G3_BEGIN_VTXS = 1;
         for (i = 0; i < KAZE_STREAK_COUNT; i++) {
-            left = (s16) (kaze->mStreaks[i].mX - 0x3c00 + ((kaze->mStreaks[i].mTravel >> 12) << 8));
+            left = kaze->mStreaks[i].mX - 0x3c00 + ((kaze->mStreaks[i].mTravel >> 12) << 8);
             top = kaze->mStreaks[i].mY;
             reg_G3_TEXCOORD = 0x01000000;
             topBits = (u16) top << 16;
-            leftBits = (u16) left;
+            leftBits = left;
             reg_G3_VTX_16 = leftBits | topBits;
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = 0x01000400;
@@ -1270,13 +1266,13 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     reg_G3_TEXPLTT_BASE = palette >> 4;
     scroll = WIPE_SCROLL_WRAP - kaze->mBackScroll;
     reg_G3_BEGIN_VTXS = 1;
-    texLeft = (u16) (scroll << 8 >> 16);
+    texLeft = scroll << 8 >> 16;
     reg_G3_TEXCOORD = texLeft;
     reg_G3_VTX_16 = 0x1800e000;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = texLeft | 0x18000000;
     reg_G3_VTX_XY = 0xe800e000;
-    texRight = (u16) ((scroll + 0x200000) << 8 >> 16);
+    texRight = (scroll + 0x200000) << 8 >> 16;
     reg_G3_TEXCOORD = texRight | 0x18000000;
     reg_G3_VTX_XY = 0xe8002000;
     reg_G3_TEXCOORD = texRight;
@@ -1338,8 +1334,8 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     u32 texels;
     u32 palette;
     s32 scroll;
-    u32 texLeft;
-    u32 texRight;
+    u16 texLeft;
+    u16 texRight;
 
     if (sandstorm->mLoaded == 0) {
         return;
@@ -1416,13 +1412,13 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     reg_G3_TEXPLTT_BASE = palette >> 4;
     scroll = WIPE_SCROLL_WRAP - sandstorm->mScroll;
     reg_G3_BEGIN_VTXS = 1;
-    texLeft = (u16) (scroll << 8 >> 16);
+    texLeft = scroll << 8 >> 16;
     reg_G3_TEXCOORD = texLeft;
     reg_G3_VTX_16 = 0x1800e000;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = texLeft | 0x18000000;
     reg_G3_VTX_XY = 0xe800e000;
-    texRight = (u16) ((scroll + 0x200000) << 8 >> 16);
+    texRight = (scroll + 0x200000) << 8 >> 16;
     reg_G3_TEXCOORD = texRight | 0x18000000;
     reg_G3_VTX_XY = 0xe8002000;
     reg_G3_TEXCOORD = texRight;
@@ -1763,9 +1759,9 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
     u32 palette;
     s32 x;
     s32 y;
-    u32 texLeft;
+    u16 texLeft;
     u32 topBits;
-    u32 texRight;
+    u16 texRight;
     u32 bottomBits;
 
     if (layer->mVisible != 0) {
@@ -1790,11 +1786,11 @@ void DrawMapWeatherNoise(MapWeatherNoise *layer) {
         x = layer->mTexOffsetX;
         y = layer->mTexOffsetY;
         topBits = (u16) (y << 20 >> 16) << 16;
-        texLeft = (u16) (x << 20 >> 16);
+        texLeft = x << 20 >> 16;
         reg_G3_TEXCOORD = texLeft | topBits;
         reg_G3_VTX_16 = 0x1000f000;
         reg_G3_VTX_16 = 0;
-        texRight = (u16) ((x + 0x100) << 20 >> 16);
+        texRight = (x + 0x100) << 20 >> 16;
         reg_G3_TEXCOORD = texRight | topBits;
         reg_G3_VTX_XY = 0x10001000;
         bottomBits = (u16) ((y + 0x100) << 20 >> 16) << 16;
