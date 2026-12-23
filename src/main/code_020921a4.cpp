@@ -72,11 +72,10 @@ void CheckYakumonoHits(Yakumono *yakumono) {
 }
 
 void Yakumono::func_020045d4() {
-    if (mUnk_494 != NULL && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 &&
-        ((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
+    if (mUnk_494 != NULL && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 && ((Pokemon *) this)->func_020043d8() == 0) {
         return;
     }
-    if (mUnk_650[mUnk_3f8] == NULL) {
+    if (mUnk_650[mAnimation] == NULL) {
         return;
     }
     Character::func_020045d4();
@@ -88,8 +87,8 @@ void Yakumono::func_020045d4() {
     }
     func_02093818(this);
     if (IsOneShotYakumonoAction(mUnk_500) != 0) {
-        if (IsAnimEnding(&mUnk_2a0, Billboard::mUnk_30) != 0) {
-            mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
+        if (IsAnimEnding(&mAnim, Billboard::mUnk_30) != 0) {
+            mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
         if (IsYakumonoSecondAnimDone(this) == 0) {
             return;
@@ -109,7 +108,7 @@ void Yakumono::func_020045d4() {
         if ((u32) (mUnk_500 - 8) > 1) {
             return;
         }
-        mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
+        mAnim.mFlags |= ANIM_FLAG_PAUSED;
         SetYakumonoSecondAnimPaused(this, 1);
     }
 }
@@ -163,7 +162,7 @@ static inline u16 AddColors(s32 color, s32 color2) {
 void Yakumono::func_0200455c() {
     s32 alpha;
     u32 i;
-    if (((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
+    if (((Pokemon *) this)->func_020043d8() == 0) {
         SetBillboardPosition((u8 *) this + 8, vfunc_08());
         return;
     }
@@ -196,7 +195,7 @@ void Yakumono::func_0200455c() {
             if (mUnk_5c0 != NULL) {
                 SetBillboardTint(mUnk_5c0, color, value);
             }
-            mUnk_41f = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
+            mAlpha = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
             clipHeight = mUnk_520.mUnk_8c;
             if (clipHeight == 0) {
                 mUnk_84 &= ~2;
@@ -215,7 +214,7 @@ void Yakumono::func_0200455c() {
             if (mUnk_5c0 != NULL) {
                 SetBillboardPosition(mUnk_5c0, &pos);
             }
-            alpha = mUnk_41f;
+            alpha = mAlpha;
             if (mUnk_4f8 != NULL) {
                 if (func_02094288(this, vfunc_08()) != 0) {
                     alpha = 0;
@@ -339,7 +338,7 @@ void Yakumono::Draw() {
 void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 alpha;
     s32 shadowAlpha;
-    if (((UnkStruct_020346f0 *) yakumono)->func_020043d8() != 0) {
+    if (((Pokemon *) yakumono)->func_020043d8() != 0) {
         if ((yakumono->mUnk_418 & 0xe000) == 0) {
             Vec3 ground = *yakumono->vfunc_08();
             ground.y = 0;

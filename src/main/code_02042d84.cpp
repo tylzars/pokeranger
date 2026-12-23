@@ -1,16 +1,16 @@
 #include "main/code_02042d84.h"
 
-void UnkStruct_020346f0::SetCollisionEnabled(int enable) {
+void Pokemon::SetCollisionEnabled(int enable) {
     if (mKind == 1) {
-        mUnk_2bf &= ~1;
+        mFlags &= ~1;
     } else if (enable != 0) {
-        mUnk_2bf |= 1;
+        mFlags |= 1;
     } else {
-        mUnk_2bf &= ~1;
+        mFlags &= ~1;
     }
 }
 
-int UnkStruct_020346f0::IsSmallSize() {
+int Pokemon::IsSmallSize() {
     s32 size = mRecord->mSize;
     if (size < 12) {
         return TRUE;
@@ -18,7 +18,7 @@ int UnkStruct_020346f0::IsSmallSize() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::IsLargeSize() {
+int Pokemon::IsLargeSize() {
     s32 size = mRecord->mSize;
     if (size >= 18) {
         return TRUE;
@@ -26,7 +26,7 @@ int UnkStruct_020346f0::IsLargeSize() {
     return FALSE;
 }
 
-u8 UnkStruct_020346f0::GetIdleAction() {
+u8 Pokemon::GetIdleAction() {
     s32 kind = mKind;
     if (kind == 0) {
         return mRecord->mUnk_2c->mIdleAction;
@@ -36,7 +36,7 @@ u8 UnkStruct_020346f0::GetIdleAction() {
     return 0;
 }
 
-u8 UnkStruct_020346f0::GetIdleActionChance() {
+u8 Pokemon::GetIdleActionChance() {
     s32 kind = mKind;
     if (kind == 0) {
         return mRecord->mUnk_2c->mIdleActionChance;
@@ -46,7 +46,7 @@ u8 UnkStruct_020346f0::GetIdleActionChance() {
     return 0;
 }
 
-s16 UnkStruct_020346f0::GetIdleActionValue() {
+s16 Pokemon::GetIdleActionValue() {
     s32 kind = mKind;
     if (kind == 0) {
         return mRecord->mUnk_2c->mIdleActionValue;

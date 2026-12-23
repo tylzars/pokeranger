@@ -64,13 +64,13 @@ void BillboardRef::SetRefData(Unk02007048B *data) {
 
 void BillboardRef::func_020291e0(s32 animIndex) {
     if (mBillboard != NULL) {
-        SetAnim(&mBillboard->mUnk_2a0, mBillboard->mUnk_30, animIndex);
+        SetAnim(&mBillboard->mAnim, mBillboard->mUnk_30, animIndex);
     }
 }
 
 s32 BillboardRef::func_020291c0() {
     if (mBillboard != NULL) {
-        return IsAnimEnding(&mBillboard->mUnk_2a0, mBillboard->mUnk_30);
+        return IsAnimEnding(&mBillboard->mAnim, mBillboard->mUnk_30);
     }
     return TRUE;
 }

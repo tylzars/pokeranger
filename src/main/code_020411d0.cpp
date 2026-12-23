@@ -3,8 +3,8 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::GetTargetDistance() {
-    Vec3 *p = vfunc_76();
-    Vec3 *q = vfunc_76();
+int Pokemon::GetTargetDistance() {
+    Vec3 *p = vfunc_08();
+    Vec3 *q = vfunc_08();
     return ComputeLength2D(p->x - mTarget.x, q->z - mTarget.z);
 }

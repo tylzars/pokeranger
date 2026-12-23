@@ -16,7 +16,7 @@
 #pragma thumb on
 
 s32 Pokemon::func_02002408() {
-    if ((mUnk_4a8 & 0x200) != 0) {
+    if ((mPokemonFlags & 0x200) != 0) {
         return 1;
     }
     return 0;

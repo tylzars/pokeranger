@@ -142,13 +142,13 @@ void AdvanceEffectAlpha(EffectControl *effect) {
 }
 
 void SpawnTrailEffect(EffectControl *effect) {
-    UnkStruct_020346f0 *owner;
+    Pokemon *owner;
     if (effect->mUnk_2fc != 0) {
         if (RandomBelow(effect->mUnk_364->mRandom, 6) == 0) {
             Vec3 pos = *effect->vfunc_08();
             pos.x += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
             pos.z += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
-            owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+            owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
             SpawnEffect(effect->mUnk_364, effect->mUnk_2fc, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }
     }
@@ -156,11 +156,11 @@ void SpawnTrailEffect(EffectControl *effect) {
 
 void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
     EffectEmitter *child;
-    UnkStruct_020346f0 *owner;
+    Pokemon *owner;
     Vec3 pos = *effect->vfunc_08();
     Vec3 direction;
     GetQuadrantDirection(&direction, effect->mUnk_2f6_0);
-    owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     child = SpawnEffect(effect->mUnk_364, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
         if (effect->mUnk_33b_4 == 1) {
@@ -193,8 +193,8 @@ void ShiftEffectHitArea(EffectControl *effect) {
         area = GetEffectHitArea(effect);
         if (area != NULL) {
             Vec3 pos = area->mUnk_00;
-            pos.x += effect->mUnk_2a0.mOffsetY >> 8;
-            pos.z += effect->mUnk_2a0.mOffsetY >> 8;
+            pos.x += effect->mAnim.mOffsetY >> 8;
+            pos.z += effect->mAnim.mOffsetY >> 8;
             area->mUnk_00.x = pos.x;
             area->mUnk_00.y = pos.y;
             area->mUnk_00.z = pos.z;
@@ -213,10 +213,10 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
             effect->mUnk_358 = NULL;
         }
     }
-    s32 animEnding = IsAnimEnding(&effect->mUnk_2a0, effect->mUnk_30);
+    s32 animEnding = IsAnimEnding(&effect->mAnim, effect->mUnk_30);
     if (animEnding != 0) {
         if (effect->mUnk_338_4 == 1) {
-            effect->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
+            effect->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
     if (AdvanceEffectEndCondition(effect, animEnding) != 0) {

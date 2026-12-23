@@ -8,12 +8,12 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::GetPointHeading(Vec3 *point) {
-    s32 deltaZ = vfunc_76()->z - point->z;
-    return WrapRadians(FX_Atan2(vfunc_76()->x - point->x, deltaZ));
+int Pokemon::GetPointHeading(Vec3 *point) {
+    s32 deltaZ = vfunc_08()->z - point->z;
+    return WrapRadians(FX_Atan2(vfunc_08()->x - point->x, deltaZ));
 }
 
-void UnkStruct_020346f0::TurnTowardPlayer() {
+void Pokemon::TurnTowardPlayer() {
     int heading = GetPlayerHeading();
     int current = mHeading;
     if (heading != current) {
@@ -22,7 +22,7 @@ void UnkStruct_020346f0::TurnTowardPlayer() {
     }
 }
 
-void UnkStruct_020346f0::TurnTowardTarget() {
+void Pokemon::TurnTowardTarget() {
     int heading = GetTargetHeading();
     int current = mHeading;
     if (heading != current) {
@@ -31,7 +31,7 @@ void UnkStruct_020346f0::TurnTowardTarget() {
     }
 }
 
-void UnkStruct_020346f0::TurnTowardHeading(int heading) {
+void Pokemon::TurnTowardHeading(int heading) {
     int current = mHeading;
     if (heading != current) {
         mHeading = WrapRadians(current + ComputeTurnStep(current, heading, GetTurnSpeed()));
@@ -40,7 +40,7 @@ void UnkStruct_020346f0::TurnTowardHeading(int heading) {
 }
 
 // TRUE when the heading is within the record's view angle.
-int UnkStruct_020346f0::IsHeadingInView(int heading) {
+int Pokemon::IsHeadingInView(int heading) {
     int difference = ComputeTurnStep(mHeading, heading, 0x3243);
     int limit = GetSightAngle();
     if (difference < 0) {

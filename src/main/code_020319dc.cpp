@@ -12,7 +12,7 @@
 #pragma thumb on
 
 // Runs to a point away from the player or target, then turns around.
-void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
+void Pokemon::UpdateRetreatState(Vec3 *move) {
     s32 heading;
     s32 distance;
     Vec3 targetPos;
@@ -109,13 +109,13 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             }
             SetMoveAnimation();
             mTurnHeading = GetTargetHeading();
-            mUnk_2b6 = 2;
+            mAnim.mStepsPerCall = 2;
             mRunning = TRUE;
             ResetMoveState();
             if (mMoveKind == 4) {
                 mStep = 10;
             } else {
-                mUnk_2b6 = 2;
+                mAnim.mStepsPerCall = 2;
                 mStep = 1;
             }
             break;
@@ -137,7 +137,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             break;
         case 2:
             if (mKind == 0 && mIgnoresHomeArea == 0) {
-                position = *vfunc_76();
+                position = *vfunc_08();
                 if (IsInHomeArea(&position) == 0) {
                     i = 1;
                 }
@@ -146,7 +146,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                 mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                 mStep = 3;
             } else if (mStateTimer == 0) {
-                if (mUnk_623 != 0 || vfunc_76()->y == 0) {
+                if (mUnk_623 != 0 || vfunc_08()->y == 0) {
                     mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                     mStep = 3;
                 }
@@ -183,7 +183,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             break;
         case 11:
             AdvanceMove(move, GetRunSpeed());
-            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 heading = WrapRadians(mHeading + 0x3244);
                 mHeading = heading;
                 SetState(2);

@@ -26,9 +26,9 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SpawnOrbitEffects() {
+void Pokemon::SpawnOrbitEffects() {
     for (s32 slot = 0; slot < mUnk_5f0; slot++) {
-        Vec3 *source = vfunc_80();
+        Vec3 *source = vfunc_4();
         Vec3 position;
         position.x = source->x;
         position.y = source->y;
@@ -42,7 +42,7 @@ void UnkStruct_020346f0::SpawnOrbitEffects() {
     }
 }
 
-void UnkStruct_020346f0::UpdateMoveEffects(Vec3 *velocity) {
+void Pokemon::UpdateMoveEffects(Vec3 *velocity) {
     if (mUnk_418 & 0x10) {
         UpdateOrbitEffects();
         if (mSlowed != 0 && (mUpdateFrames & 31) == 0) {
@@ -57,13 +57,13 @@ void UnkStruct_020346f0::UpdateMoveEffects(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
+void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     s32 onClipTerrain = 0;
     s32 skipKindEffect = 0;
-    s32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
+    s32 terrain = GetProbeTerrainAt(&(MapColl &) *this, vfunc_08());
     switch (terrain) {
         case 0x100:
-            if (vfunc_76()->y == 0) {
+            if (vfunc_08()->y == 0) {
                 if ((mUpdateFrames & 15) == 0) {
                     SpawnEffect53Pair();
                 }
@@ -73,7 +73,7 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
             break;
         case 8:
         case 16:
-            if (vfunc_76()->y == 0) {
+            if (vfunc_08()->y == 0) {
                 if (mMoveKind != 26) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
@@ -85,7 +85,7 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
             }
             break;
         default:
-            if (vfunc_76()->y == 0) {
+            if (vfunc_08()->y == 0) {
                 if (mFootstepsEnabled != 0) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
@@ -111,7 +111,7 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     if (mKind == 2 && mMoveKind == 39 && (mUpdateFrames & 31) == 0) {
         Vec3 effectOffset;
         SetVec(&effectOffset, 0, GetEffectHeight(), 4);
-        Vec3 *source = vfunc_76();
+        Vec3 *source = vfunc_08();
         Vec3 position;
         position.x = source->x;
         position.y = source->y;
@@ -119,7 +119,7 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         Unk0206a318C effect;
         SpawnPlainEffect(&effect, this, 0x148, &position, 0, &effectOffset, 0xffff);
     }
-    if (mKind == 2 && vfunc_4() == 137) {
+    if (mKind == 2 && func_020022a4() == 137) {
         if (mUnk_706 != 0) {
             mUnk_706--;
             if (mUnk_706 == 0) {
@@ -128,7 +128,7 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 if (mUnk_704 > 0x320) {
                     mUnk_704 = 0x320;
                 }
-                Vec3 *seriesSource = vfunc_76();
+                Vec3 *seriesSource = vfunc_08();
                 Vec3 seriesPos;
                 seriesPos.x = seriesSource->x;
                 seriesPos.y = seriesSource->y;
@@ -141,14 +141,14 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         }
     }
     UpdateClipAndShadow(onClipTerrain);
-    if (vfunc_7() == 82) {
+    if (func_020022cc() == 82) {
         if (mAnimation == 12) {
-            s32 depth = -vfunc_76()->y << 7 >> 16;
-            mUnk_8a = depth;
-            mUnk_8c |= 2;
+            s32 depth = -vfunc_08()->y << 7 >> 16;
+            mUnk_82 = depth;
+            mUnk_84 |= 2;
             if (depth >= -96 && (mUpdateFrames & 15) == 0) {
-                s32 posX = vfunc_76()->x;
-                s32 posZ = vfunc_76()->z + 0x1000;
+                s32 posX = vfunc_08()->x;
+                s32 posZ = vfunc_08()->z + 0x1000;
                 Vec3 centerPos;
                 SetVec(&centerPos, posX, 0, posZ);
                 SpawnEffectPairAt(&centerPos);
@@ -160,14 +160,14 @@ void UnkStruct_020346f0::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 SpawnEffectPairAt(&rightPos);
             }
         } else {
-            mUnk_8c &= ~2;
+            mUnk_84 &= ~2;
         }
     }
 }
 
-void UnkStruct_020346f0::SpawnMoveKind11Effect(Vec3 *velocity) {
+void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
     s32 effectId = 0;
-    switch (vfunc_7()) {
+    switch (func_020022cc()) {
         case 55:
             effectId = 100;
             break;
@@ -184,11 +184,11 @@ void UnkStruct_020346f0::SpawnMoveKind11Effect(Vec3 *velocity) {
     if (effectId != 0) {
         if ((mUpdateFrames & 31) == 0) {
             if (velocity->x != 0 || velocity->z != 0) {
-                if (vfunc_76()->y == 0) {
+                if (vfunc_08()->y == 0) {
                     s32 angle = FX_Atan2(velocity->x, velocity->z);
                     angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
                     s32 distance = MapRandomBelow(0x400);
-                    Vec3 *source = vfunc_76();
+                    Vec3 *source = vfunc_08();
                     Vec3 position;
                     position.x = source->x;
                     position.y = source->y;
@@ -210,10 +210,10 @@ void UnkStruct_020346f0::SpawnMoveKind11Effect(Vec3 *velocity) {
             }
         }
     } else {
-        switch (vfunc_7()) {
+        switch (func_020022cc()) {
             case 72:
             case 73:
-                if (vfunc_76()->y == 0) {
+                if (vfunc_08()->y == 0) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
                             SpawnEffect5fPair();
@@ -225,10 +225,10 @@ void UnkStruct_020346f0::SpawnMoveKind11Effect(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
+void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
     s32 scatters = 0;
-    if (vfunc_76()->y == 0) {
-        switch (vfunc_7()) {
+    if (vfunc_08()->y == 0) {
+        switch (func_020022cc()) {
             case 28:
             case 29:
                 scatters = 1;
@@ -245,7 +245,7 @@ void UnkStruct_020346f0::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
             s32 angle = FX_Atan2(velocity->x, velocity->z);
             angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
             s32 distance = MapRandomBelow(0x800);
-            Vec3 *source = vfunc_76();
+            Vec3 *source = vfunc_08();
             Vec3 position;
             position.x = source->x;
             position.y = source->y;
@@ -267,9 +267,9 @@ void UnkStruct_020346f0::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
     }
 }
 
-void UnkStruct_020346f0::UpdateShadowAlpha() {
+void Pokemon::UpdateShadowAlpha() {
     if (mUnk_520.mHidden == 0) {
-        s32 height = vfunc_76()->y;
+        s32 height = vfunc_08()->y;
         if (mMoveKind == 20) {
             height = 0;
         } else if (mPokemonFlags & 0x80) {
@@ -288,30 +288,30 @@ void UnkStruct_020346f0::UpdateShadowAlpha() {
     }
 }
 
-void UnkStruct_020346f0::UpdateClipAndShadow(int onClipTerrain) {
+void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
     mUnk_665 = 0;
     u8 hidden = mHidden;
     if (hidden != 0 || onClipTerrain != 0) {
         if (hidden != 0) {
-            mUnk_8c |= 1;
+            mUnk_84 |= 1;
         } else if (mRecord->mUnk_13 == 1) {
-            s32 terrainHeight = GetRampedTerrainHeight(&mUnk_2fc, vfunc_76());
-            s32 clipHeight = terrainHeight - (vfunc_76()->y >> 9);
+            s32 terrainHeight = GetRampedTerrainHeight(&(MapColl &) *this, vfunc_08());
+            s32 clipHeight = terrainHeight - (vfunc_08()->y >> 9);
             if (clipHeight > 0) {
-                mUnk_8a = clipHeight;
-                mUnk_8c |= 2;
+                mUnk_82 = clipHeight;
+                mUnk_84 |= 2;
             } else {
-                mUnk_8c &= ~2;
+                mUnk_84 &= ~2;
             }
-            mUnk_8c &= ~1;
+            mUnk_84 &= ~1;
         } else {
-            mUnk_8c |= 1;
+            mUnk_84 |= 1;
             mUnk_665 = 1;
         }
         mUnk_520.mHidden = 1;
     } else {
-        mUnk_8c &= ~2;
-        mUnk_8c &= ~1;
+        mUnk_84 &= ~2;
+        mUnk_84 &= ~1;
         u32 state = mState;
         if (state == 43 || state == 52 || state == 54) {
             mUnk_520.mHidden = 1;
@@ -319,17 +319,17 @@ void UnkStruct_020346f0::UpdateClipAndShadow(int onClipTerrain) {
             mUnk_520.mHidden = 0;
         }
     }
-    if (mUnk_8c & 2) {
+    if (mUnk_84 & 2) {
         if (IsEffectAlive(&mUnk_554) == 0) {
             SpawnEffectBelow(&mUnk_554);
         }
         if (IsEffectAlive(&mUnk_554) != 0) {
             Vec3 offset;
-            SetVec(&offset, 0, mUnk_8a << 9, 0);
+            SetVec(&offset, 0, mUnk_82 << 9, 0);
             SetEffectOffset(&mUnk_554, &offset);
         }
     } else if (IsEffectAlive(&mUnk_554) != 0) {
-        StopEffectBySerial(&mUnk_2f8->mUnk_19b0, &mUnk_554);
+        StopEffectBySerial(&mUnk_00->mUnk_19b0, &mUnk_554);
         EffectEmitter *cleared = NULL;
         mUnk_554.mUnk_00 = cleared;
         if (cleared != 0) {
@@ -340,18 +340,18 @@ void UnkStruct_020346f0::UpdateClipAndShadow(int onClipTerrain) {
     }
 }
 
-void UnkStruct_020346f0::UpdateHiddenGroundEffect() {
+void Pokemon::UpdateHiddenGroundEffect() {
     if (mHidden != 0) {
-        mUnk_8c |= 1;
+        mUnk_84 |= 1;
         mUnk_520.mHidden = 1;
     } else {
-        mUnk_8c &= ~1;
+        mUnk_84 &= ~1;
         if (mMoveKind != 28) {
             mUnk_520.mHidden = 0;
         }
     }
     if (mHidden != 0) {
-        if (vfunc_76()->y <= 0) {
+        if (vfunc_08()->y <= 0) {
             if ((mUpdateFrames & 31) == 0) {
                 SetGroundEffect(1);
             }
@@ -360,14 +360,14 @@ void UnkStruct_020346f0::UpdateHiddenGroundEffect() {
     }
 }
 
-void UnkStruct_020346f0::UpdateOrbitEffects() {
+void Pokemon::UpdateOrbitEffects() {
     s32 posX;
     s32 posY;
     s32 posZ;
     s32 angle;
     s32 slot;
     for (slot = 0; slot < mUnk_5f0; slot++) {
-        Vec3 *source = vfunc_80();
+        Vec3 *source = vfunc_4();
         posX = source->x;
         posY = source->y;
         posZ = source->z;
@@ -396,7 +396,7 @@ void UnkStruct_020346f0::UpdateOrbitEffects() {
     mUnk_5ec = WrapRadians(mUnk_5ec + 0x8e);
 }
 
-void UnkStruct_020346f0::UpdateActionEffect(Vec3 *velocity) {
+void Pokemon::UpdateActionEffect(Vec3 *velocity) {
     if (mUnk_680 != 0) {
         if (mMoveKind == 18) {
             UpdateAlphaFadeOutIn();
@@ -415,7 +415,7 @@ void UnkStruct_020346f0::UpdateActionEffect(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateAlphaFadeOutIn() {
+void Pokemon::UpdateAlphaFadeOutIn() {
     if ((mUpdateFrames & 3) == 0) {
         u32 alpha = mAlpha;
         switch (mUnk_680) {

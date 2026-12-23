@@ -1,10 +1,10 @@
 #include "main/code_0203a99c.h"
 
-void UnkStruct_020346f0::ApplyFall(Vec3 *move) {
-    if (vfunc_76()->y > 0) {
+void Pokemon::ApplyFall(Vec3 *move) {
+    if (vfunc_08()->y > 0) {
         move->y += mVelocityY;
-        if (move->y + vfunc_76()->y < 0) {
-            move->y = -vfunc_76()->y;
+        if (move->y + vfunc_08()->y < 0) {
+            move->y = -vfunc_08()->y;
             mVelocityY = 0;
         } else {
             mVelocityY += mFallAccel;

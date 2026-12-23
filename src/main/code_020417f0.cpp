@@ -5,8 +5,8 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::PlayLandingFgm() {
-    u32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
+void Pokemon::PlayLandingFgm() {
+    u32 terrain = GetProbeTerrainAt(&(MapColl &) *this, vfunc_08());
     switch (terrain) {
         case 2:
         case 0x80:

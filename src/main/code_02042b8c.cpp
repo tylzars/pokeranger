@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::GetNoActionTime() {
+u16 Pokemon::GetNoActionTime() {
     return mRecord->mNoActionTime;
 }

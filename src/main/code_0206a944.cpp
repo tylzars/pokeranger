@@ -76,7 +76,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
                 func_020669d0(effect, effect->mUnk_2f0_0);
             }
             effect->mUnk_2f6_0 = 0;
-            SetAnim(&effect->mUnk_2a0, effect->mUnk_30, effect->mUnk_2f6_0);
+            SetAnim(&effect->mAnim, effect->mUnk_30, effect->mUnk_2f6_0);
             effect->mUnk_310 = GetDivideQuotient();
             StartDivide(row->mStartSizePercent << 16, 100);
             effect->mUnk_2f6_4 = row->mColorAnimId;

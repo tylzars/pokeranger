@@ -146,7 +146,7 @@ BOOL IsPointNearView(Vec3 *point, s32 margin) {
     return FALSE;
 }
 
-void UnkStruct_020346f0::GetMemberFollowPosition(s32 player, s32 member, Vec3 *output) {
+void Pokemon::GetMemberFollowPosition(s32 player, s32 member, Vec3 *output) {
     if (mUnk_623 != 0) {
         GetFlyingSidePosition(&gGameData->mParties[player], member, output);
     } else {
@@ -154,7 +154,7 @@ void UnkStruct_020346f0::GetMemberFollowPosition(s32 player, s32 member, Vec3 *o
     }
 }
 
-void UnkStruct_020346f0::ApplyPokemonFlags(u32 flags) {
+void Pokemon::ApplyPokemonFlags(u32 flags) {
     Vec3 unused;
     SetVec(&unused, 0, 0, 0);
     if ((flags & 0x20) != 0 && mKind == 0) {
@@ -181,24 +181,24 @@ void UnkStruct_020346f0::ApplyPokemonFlags(u32 flags) {
         SetState(3);
     } else if ((flags & 0x400) != 0) {
         mHidden = 1;
-        mUnk_8c |= 1;
+        mUnk_84 |= 1;
         mUnk_520.mHidden = 1;
         SetGroundEffect(1);
     }
 }
 
-int UnkStruct_020346f0::GetSpeciesIdWrapper() {
-    return vfunc_4();
+int Pokemon::GetSpeciesIdWrapper() {
+    return func_020022a4();
 }
 
-s32 UnkStruct_020346f0::IsCapturableNow() {
+s32 Pokemon::IsCapturableNow() {
     if (mUnk_626 != 0 && mHidden != 0) {
         return 0;
     }
     return mUnk_628;
 }
 
-void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
+void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
     u8 previousCount;
     if (mUnk_639 != 0) {
         return;
@@ -305,7 +305,7 @@ void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) 
         }
         mUnk_5f0--;
         if (mUnk_5f0 == 0) {
-            if (vfunc_4() == 0x8c) {
+            if (func_020022a4() == 0x8c) {
                 mUnk_6f0 = 1;
                 SetPokemonSpecies(this, 0x8d);
             }
@@ -313,7 +313,7 @@ void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) 
     }
 }
 
-void UnkStruct_020346f0::ResetCaptureCount() {
+void Pokemon::ResetCaptureCount() {
     Map *map;
 
     if (mUnk_639 != 0) {
@@ -331,14 +331,14 @@ void UnkStruct_020346f0::ResetCaptureCount() {
     mTargetCountExperienceBonus = 0;
 }
 
-void UnkStruct_020346f0::ReactToLineBreak() {
+void Pokemon::ReactToLineBreak() {
     if (mUnk_639 != 0) {
         return;
     }
     if (mUnk_63d == 0) {
         return;
     }
-    switch (vfunc_4()) {
+    switch (func_020022a4()) {
         case 8:
             if (mState == 0x5f) {
                 return;
@@ -349,7 +349,7 @@ void UnkStruct_020346f0::ReactToLineBreak() {
             SetState(0x5f);
             return;
         case 0xdb:
-            if (vfunc_76()->y != 0) {
+            if (vfunc_08()->y != 0) {
                 return;
             }
             mUnk_640 = 0;
@@ -359,13 +359,13 @@ void UnkStruct_020346f0::ReactToLineBreak() {
     }
 }
 
-void UnkStruct_020346f0::SetCaptureRoll(s32 roll) {
+void Pokemon::SetCaptureRoll(s32 roll) {
     if (mUnk_639 == 0) {
         mUnk_63f = roll;
     }
 }
 
-void UnkStruct_020346f0::CountDrawnLoop() {
+void Pokemon::CountDrawnLoop() {
     mUnk_718++;
     mUnk_71c++;
     if (mUnk_718 > mUnk_720) {
@@ -382,7 +382,7 @@ void UnkStruct_020346f0::CountDrawnLoop() {
     }
 }
 
-BOOL UnkStruct_020346f0::IsNotInState15To18() {
+BOOL Pokemon::IsNotInState15To18() {
     switch (mState) {
         case 0xf:
         case 0x10:
@@ -393,14 +393,14 @@ BOOL UnkStruct_020346f0::IsNotInState15To18() {
     return TRUE;
 }
 
-BOOL UnkStruct_020346f0::IsMovingToPoint() {
+BOOL Pokemon::IsMovingToPoint() {
     if (mState == 0x65) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL UnkStruct_020346f0::IsInSteeredState() {
+BOOL Pokemon::IsInSteeredState() {
     if (mState == 1) {
         return TRUE;
     }
@@ -408,35 +408,35 @@ BOOL UnkStruct_020346f0::IsInSteeredState() {
 }
 
 // True when a line loop adds nothing to the count.
-s32 UnkStruct_020346f0::IgnoresLoops() {
+s32 Pokemon::IgnoresLoops() {
     if ((mPokemonFlags & 0x10) != 0) {
         return 1;
     }
     return mUnk_66a;
 }
 
-s32 UnkStruct_020346f0::IsIgnoringHits() {
+s32 Pokemon::IsIgnoringHits() {
     return mUnk_66a;
 }
 // Always false.
-BOOL UnkStruct_020346f0::IsCapturedInstantly() {
+BOOL Pokemon::IsCapturedInstantly() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::GetCapturePercent() {
+int Pokemon::GetCapturePercent() {
     if ((s32) mUnk_63d >= (s32) mUnk_63e) {
         return 100;
     }
     return 0;
 }
 
-s32 UnkStruct_020346f0::GetRecordCaptureCountNeeded() {
+s32 Pokemon::GetRecordCaptureCountNeeded() {
     return mRecord->mUnk_1f;
 }
 
-void UnkStruct_020346f0::SpawnCaptureFullEffect() {
+void Pokemon::SpawnCaptureFullEffect() {
     Vec3 position;
-    Vec3 *current = vfunc_80();
+    Vec3 *current = vfunc_4();
     position.x = current->x;
     position.y = current->y;
     position.z = current->z;
@@ -453,7 +453,7 @@ void UnkStruct_020346f0::SpawnCaptureFullEffect() {
                     SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, effectId, 0, &position, 0, 0, 0xffff, 0, 0, 6));
 }
 
-BOOL UnkStruct_020346f0::IsCaptureRollWon() {
+BOOL Pokemon::IsCaptureRollWon() {
     u8 roll;
     if (func_0203fdf4() != 0) {
         return FALSE;
@@ -465,7 +465,7 @@ BOOL UnkStruct_020346f0::IsCaptureRollWon() {
     return FALSE;
 }
 
-void UnkStruct_020346f0::RequestLineHitReaction() {
+void Pokemon::RequestLineHitReaction() {
     if ((s32) mUnk_640 > 0) {
         return;
     }
@@ -534,15 +534,15 @@ void UnkStruct_020346f0::RequestLineHitReaction() {
         case 0x62:
             return;
     }
-    if (vfunc_4() == 0xdb) {
-        if (vfunc_76()->y == 0) {
+    if (func_020022a4() == 0xdb) {
+        if (vfunc_08()->y == 0) {
             return;
         }
     }
     mUnk_640 = 1;
 }
 
-int UnkStruct_020346f0::func_02043e38() {
+int Pokemon::func_02043e38() {
     if (mUnk_5f0 != 0) {
         return FALSE;
     }
@@ -553,7 +553,7 @@ int UnkStruct_020346f0::func_02043e38() {
 }
 
 // The stored direction if one is set, else the unit vector toward the player.
-void UnkStruct_020346f0::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {
+void Pokemon::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {
     Vec3 toPlayer;
     s32 offsetX;
     s32 offsetZ;
@@ -563,8 +563,8 @@ void UnkStruct_020346f0::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale)
         direction->z = mUnk_6a4.z;
         *scale = mUnk_6a0;
     } else {
-        offsetX = vfunc_76()->x - GetPlayerPosition()->x;
-        offsetZ = vfunc_76()->z - GetPlayerPosition()->z;
+        offsetX = vfunc_08()->x - GetPlayerPosition()->x;
+        offsetZ = vfunc_08()->z - GetPlayerPosition()->z;
         SetVec(&toPlayer, -offsetX, 0, -offsetZ);
         NormalizeVec(&toPlayer);
         direction->x = toPlayer.x;
@@ -574,14 +574,14 @@ void UnkStruct_020346f0::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale)
     }
 }
 
-int UnkStruct_020346f0::GetNearDistance() {
+int Pokemon::GetNearDistance() {
     if (mKind == 0) {
         return mRecord->mUnk_2c->mUnk_18 << 9;
     }
     return 0;
 }
 
-int UnkStruct_020346f0::GetFarDistance() {
+int Pokemon::GetFarDistance() {
     s32 r = mKind;
     if (r == 0) {
         return mRecord->mUnk_2c->mUnk_19 << 9;
@@ -593,7 +593,7 @@ int UnkStruct_020346f0::GetFarDistance() {
     return 0;
 }
 
-int UnkStruct_020346f0::GetSightAngle() {
+int Pokemon::GetSightAngle() {
     if (mKind == 0) {
         return mRecord->mUnk_2c->mSightDegrees * 0x47;
     }
@@ -603,28 +603,28 @@ int UnkStruct_020346f0::GetSightAngle() {
     return 0;
 }
 
-int UnkStruct_020346f0::func_02043cf8() {
+int Pokemon::func_02043cf8() {
     if (mState == 0 || mState == 0x15) {
         return FALSE;
     }
     return TRUE;
 }
 
-int UnkStruct_020346f0::IsHidden() {
+int Pokemon::IsHidden() {
     if (mUnk_626 != 0 && mHidden != 0) {
         return TRUE;
     }
-    if (mUnk_665 != 0 && (mUnk_8c & 1) != 0) {
+    if (mUnk_665 != 0 && (mUnk_84 & 1) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::StartFacingPlayer() {
+void Pokemon::StartFacingPlayer() {
     mFacesPlayer = 1;
 }
 
-void UnkStruct_020346f0::StopFacingPlayer() {
+void Pokemon::StopFacingPlayer() {
     mFacesPlayer = 0;
     s32 timer = mNoActionTimer;
     if (timer < 240) {
@@ -636,18 +636,18 @@ void UnkStruct_020346f0::StopFacingPlayer() {
 }
 
 // Experience for this object, or 0 when it gives none.
-int UnkStruct_020346f0::GetGrantedExperience() {
-    if (vfunc_36()) {
+int Pokemon::GetGrantedExperience() {
+    if (func_0200234c()) {
         return GetExperienceReward();
     }
     return 0;
 }
 
-int UnkStruct_020346f0::GetExperienceReward() {
+int Pokemon::GetExperienceReward() {
     return mTargetCountExperienceBonus + (mRecord->mBaseExperience + mSurplusExperienceBonus);
 }
 
-int UnkStruct_020346f0::StartFollowerJumpSpin(Unk02003260A *target) {
+int Pokemon::StartFollowerJumpSpin(Unk02003260A *target) {
     if (mKind == 1) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, target);
         SetTouchable(0);
@@ -658,9 +658,9 @@ int UnkStruct_020346f0::StartFollowerJumpSpin(Unk02003260A *target) {
     return FALSE;
 }
 
-int UnkStruct_020346f0::DismissFollower(s32 unused) {
+int Pokemon::DismissFollower(s32 unused) {
     if (mKind == 1) {
-        func_020448d8(vfunc_13(), this);
+        func_020448d8(func_020022f4(), this);
         SetCollisionEnabled(0);
         SetState(0x1f);
         return TRUE;
@@ -668,13 +668,13 @@ int UnkStruct_020346f0::DismissFollower(s32 unused) {
     return FALSE;
 }
 
-void UnkStruct_020346f0::ClearFollowerTarget() {
+void Pokemon::ClearFollowerTarget() {
     if (mKind == 1) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
     }
 }
 
-void UnkStruct_020346f0::FollowGroupLeader(Unk02003260A *leader) {
+void Pokemon::FollowGroupLeader(Unk02003260A *leader) {
     if (mKind != 1) {
         mLeadsGroup = 0;
         SetCharacterHandle((Unk02003260G *) &mOtherObject, leader);
@@ -684,7 +684,7 @@ void UnkStruct_020346f0::FollowGroupLeader(Unk02003260A *leader) {
     }
 }
 
-void UnkStruct_020346f0::SetState42() {
+void Pokemon::SetState42() {
     if (mAnimData11 != 0) {
         SetFacing(0);
         mHeading = GetFacingHeading(GetFacing());
@@ -694,7 +694,7 @@ void UnkStruct_020346f0::SetState42() {
     }
 }
 
-void UnkStruct_020346f0::StartTurnToFocusState() {
+void Pokemon::StartTurnToFocusState() {
     if (mState != 10) {
         if (mStandAttack1Desc != 0) {
             SetAnimation(8);
@@ -704,7 +704,7 @@ void UnkStruct_020346f0::StartTurnToFocusState() {
     }
 }
 
-void UnkStruct_020346f0::StartState22(Vec3 *position) {
+void Pokemon::StartState22(Vec3 *position) {
     s32 index;
     s32 index2;
     Vec3 point;
@@ -727,7 +727,7 @@ void UnkStruct_020346f0::StartState22(Vec3 *position) {
     }
 }
 
-void UnkStruct_020346f0::StartFadeOut() {
+void Pokemon::StartFadeOut() {
     if (mUnk_632 != 0) {
         mUnk_632 = 0;
         func_02041d88();
@@ -735,17 +735,17 @@ void UnkStruct_020346f0::StartFadeOut() {
     }
     StopRecordEffect();
     StopEffects();
-    mUnk_2be = 0;
+    mUnk_06 = 0;
     SetCollisionEnabled(0);
     SetState(0x1f);
 }
 
 // Asks every other active object of kind 2 to leave.
-void UnkStruct_020346f0::RequestOtherKind2Leave() {
-    UnkStruct_020346f0 *other;
+void Pokemon::RequestOtherKind2Leave() {
+    Pokemon *other;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2) {
-            if (vfunc_4() == 0x52) {
+            if (func_020022a4() == 0x52) {
                 SetPokemonSpecies(this, 0x51);
             }
             other->mLeaveRequested = 1;
@@ -753,19 +753,19 @@ void UnkStruct_020346f0::RequestOtherKind2Leave() {
     }
 }
 
-int UnkStruct_020346f0::StartRiseAwayState(Unk02003260A *target) {
+int Pokemon::StartRiseAwayState(Unk02003260A *target) {
     SetCharacterHandle((Unk02003260G *) &mOtherObject, target);
-    mUnk_2be = 0;
+    mUnk_06 = 0;
     SetAnimation(5);
     SetState(0x4e);
     return TRUE;
 }
 
-int UnkStruct_020346f0::SetState76Step2(Unk02003260A *target) {
+int Pokemon::SetState76Step2(Unk02003260A *target) {
     if (mState == 0x4c && mStep == 1) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, target);
-        mTarget = GetMapRecordOrCenter(&mUnk_2f8, vfunc_10());
-        mUnk_2be = 0;
+        mTarget = GetMapRecordOrCenter(&mUnk_00, func_020022e4());
+        mUnk_06 = 0;
         if (mAnimData10 != 0) {
             SetAnimation(10);
         } else {
@@ -778,44 +778,44 @@ int UnkStruct_020346f0::SetState76Step2(Unk02003260A *target) {
     return FALSE;
 }
 
-void UnkStruct_020346f0::SetState21() {
+void Pokemon::SetState21() {
     PrepareState21();
     SetState(21);
 }
 
-void UnkStruct_020346f0::SetState21WithAngle(s32 angle) {
+void Pokemon::SetState21WithAngle(s32 angle) {
     mUnk_6f4 = 1;
     mUnk_5f4 = WrapRadians(angle);
     PrepareState21();
     SetState(21);
 }
 
-void UnkStruct_020346f0::SetState21WithBit6() {
+void Pokemon::SetState21WithBit6() {
     PrepareState21();
     mPokemonFlags |= 0x40;
     SetState(0x15);
 }
 
-void UnkStruct_020346f0::SetState21WithBit7() {
+void Pokemon::SetState21WithBit7() {
     PrepareState21();
     mPokemonFlags |= 0x80;
     SetState(0x15);
 }
 
-void UnkStruct_020346f0::PrepareState21() {
+void Pokemon::PrepareState21() {
     SetTouchable(0);
     SetCollisionEnabled(0);
     ResetCaptureCount();
     mHidden = 1;
-    mUnk_8c |= 1;
+    mUnk_84 |= 1;
     mUnk_520.mHidden = 1;
-    mUnk_2be = 0;
+    mUnk_06 = 0;
     mPokemonFlags |= 0x20;
 }
 
 static s32 gIndexedAnimationIds[14] = {0, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 
-void UnkStruct_020346f0::StartState18Ahead(s32 angle) {
+void Pokemon::StartState18Ahead(s32 angle) {
     s32 aheadX;
     s32 aheadY;
     s32 selfZ;
@@ -823,7 +823,7 @@ void UnkStruct_020346f0::StartState18Ahead(s32 angle) {
     s32 aheadZ;
     Vec3 *position;
     mVelocityY = 0;
-    position = vfunc_76();
+    position = vfunc_08();
     aheadX = position->x;
     aheadY = position->y;
     selfZ = position->z;
@@ -844,7 +844,7 @@ void UnkStruct_020346f0::StartState18Ahead(s32 angle) {
     SetState(0x12);
 }
 
-void UnkStruct_020346f0::StartState18WithAngle(s32 angle) {
+void Pokemon::StartState18WithAngle(s32 angle) {
     mUnk_6f4 = 1;
     mUnk_5f4 = WrapRadians(angle);
     mVelocityY = 0;
@@ -853,12 +853,12 @@ void UnkStruct_020346f0::StartState18WithAngle(s32 angle) {
     StartState18Ahead(angle);
 }
 
-void UnkStruct_020346f0::SetState15() {
+void Pokemon::SetState15() {
     mVelocityY = 0;
     SetState(0xf);
 }
 
-void UnkStruct_020346f0::StartState15Ahead(s32 angle) {
+void Pokemon::StartState15Ahead(s32 angle) {
     mVelocityY = 0;
     SetCollisionEnabled(0);
     mUsesFlyingCollision = 1;
@@ -866,34 +866,34 @@ void UnkStruct_020346f0::StartState15Ahead(s32 angle) {
     SetState(0xf);
 }
 
-void UnkStruct_020346f0::StartState70WithVelocity(Vec3 *velocity) {
+void Pokemon::StartState70WithVelocity(Vec3 *velocity) {
     CopyVec(&mHitVelocity, velocity);
     SetState(0x46);
 }
 
-void UnkStruct_020346f0::EnterState115() {
+void Pokemon::EnterState115() {
     mPokemonFlags |= 0x200;
     SetCollisionEnabled(0);
     mHidden = 1;
-    mUnk_8c |= 1;
+    mUnk_84 |= 1;
     mUnk_520.mHidden = 1;
     mUnk_418 &= ~0x10;
-    mUnk_2be = 0;
+    mUnk_06 = 0;
     SetTouchable(0);
     SetState(0x73);
 }
 
-void UnkStruct_020346f0::LeaveState115() {
+void Pokemon::LeaveState115() {
     mPokemonFlags &= ~0x200;
     SetCollisionEnabled(1);
     mHidden = 0;
-    mUnk_8c &= ~1;
+    mUnk_84 &= ~1;
     mUnk_520.mHidden = 0;
     mUnk_418 |= 0x10;
     SetState(0);
 }
 
-void UnkStruct_020346f0::StartState101Toward(Vec3 *position, s32 callCount) {
+void Pokemon::StartState101Toward(Vec3 *position, s32 callCount) {
     s32 targetX = position->x;
     s32 targetZ = position->z;
     s32 targetHeight = position->y;
@@ -905,7 +905,7 @@ void UnkStruct_020346f0::StartState101Toward(Vec3 *position, s32 callCount) {
     SetState(0x65);
 }
 
-void UnkStruct_020346f0::StartIndexedAction(s32 index) {
+void Pokemon::StartIndexedAction(s32 index) {
     if (index <= 13) {
         SetAnimation(gIndexedAnimationIds[index]);
         mHidden = 0;
@@ -915,102 +915,102 @@ void UnkStruct_020346f0::StartIndexedAction(s32 index) {
     }
 }
 
-void UnkStruct_020346f0::SetState8() {
+void Pokemon::SetState8() {
     SetState(8);
 }
 
-void UnkStruct_020346f0::SetState106() {
+void Pokemon::SetState106() {
     if (mState != 0x6a) {
         SetState(0x6a);
     }
 }
 
-void UnkStruct_020346f0::SetState107() {
+void Pokemon::SetState107() {
     if (mState != 0x6b) {
         SetState(0x6b);
     }
 }
 
-void UnkStruct_020346f0::SetState109WithValue(s32 value) {
+void Pokemon::SetState109WithValue(s32 value) {
     if (mState != 0x6d) {
         mStateValue = value;
         SetState(0x6d);
     }
 }
 
-int UnkStruct_020346f0::IsNotInState109() {
+int Pokemon::IsNotInState109() {
     if (mState != 0x6d) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::SetState110WithValue(s32 value) {
+void Pokemon::SetState110WithValue(s32 value) {
     if (mState != 0x6e) {
         mStateValue = value;
         SetState(0x6e);
     }
 }
 
-int UnkStruct_020346f0::IsNotInState110() {
+int Pokemon::IsNotInState110() {
     if (mState != 0x6e) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::SetState111() {
+void Pokemon::SetState111() {
     if (mState != 0x6f) {
         SetState(0x6f);
     }
 }
 
-int UnkStruct_020346f0::IsNotInState111() {
+int Pokemon::IsNotInState111() {
     if (mState != 0x6f) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::SetState112() {
+void Pokemon::SetState112() {
     if (mState != 0x70) {
         SetState(0x70);
     }
 }
 
-int UnkStruct_020346f0::IsNotInState112() {
+int Pokemon::IsNotInState112() {
     if (mState != 0x70) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::SetState113() {
+void Pokemon::SetState113() {
     if (mState != 0x71) {
         SetState(0x71);
     }
 }
 
-int UnkStruct_020346f0::IsNotInState113() {
+int Pokemon::IsNotInState113() {
     if (mState != 0x71) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::SetState74Step10() {
+void Pokemon::SetState74Step10() {
     if (mState == 0x4a) {
         mStep = 10;
     }
 }
 
-void UnkStruct_020346f0::SetState108() {
+void Pokemon::SetState108() {
     if (mState != 0x6c) {
         SetState(0x6c);
     }
 }
 
-void UnkStruct_020346f0::LeaveState108() {
+void Pokemon::LeaveState108() {
     if (mState == 0x6c) {
         SetAnimation(0);
         SetState(2);
@@ -1054,19 +1054,19 @@ s32 RemapKind(s32 kind) {
     }
 }
 
-int UnkStruct_020346f0::IsBestPercentOver100() {
+int Pokemon::IsBestPercentOver100() {
     if (GetBestPercentAgainstSelf() > 100) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 UnkStruct_020346f0::GetBestPercentAgainstSelf() {
+s32 Pokemon::GetBestPercentAgainstSelf() {
     s32 kind;
     s32 best;
     s32 percent;
-    UnkStruct_020346f0 *other;
-    kind = vfunc_33();
+    Pokemon *other;
+    kind = func_02002340();
     if (RemapKind(kind) == 18) {
         return 100;
     }
@@ -1086,7 +1086,7 @@ s32 UnkStruct_020346f0::GetBestPercentAgainstSelf() {
 
 enum Unk02043270A { Unk02043270A_0 };
 
-s32 UnkStruct_020346f0::GetPercentAgainstKind(s32 kind) {
+s32 Pokemon::GetPercentAgainstKind(s32 kind) {
     s32 result = 0;
     s32 percent = 100;
     s32 remappedKind = RemapKind(kind);
@@ -1110,7 +1110,7 @@ s32 UnkStruct_020346f0::GetPercentAgainstKind(s32 kind) {
     return result;
 }
 
-void UnkStruct_020346f0::SetState102AtObject(Unk02003260A *object) {
+void Pokemon::SetState102AtObject(Unk02003260A *object) {
     Vec3 *position;
     if (mState != 0x66) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, object);
@@ -1125,7 +1125,7 @@ void UnkStruct_020346f0::SetState102AtObject(Unk02003260A *object) {
     }
 }
 
-void UnkStruct_020346f0::SetState103WithTarget(Unk02003260A *object, Vec3 *position) {
+void Pokemon::SetState103WithTarget(Unk02003260A *object, Vec3 *position) {
     if (mState != 0x67) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, object);
         mTarget.x = position->x;
@@ -1135,7 +1135,7 @@ void UnkStruct_020346f0::SetState103WithTarget(Unk02003260A *object, Vec3 *posit
     }
 }
 
-void UnkStruct_020346f0::SetState93() {
+void Pokemon::SetState93() {
     if (mState != 0x5d) {
         SetCollisionEnabled(0);
         StopRecordEffect();
@@ -1144,11 +1144,11 @@ void UnkStruct_020346f0::SetState93() {
     }
 }
 
-void UnkStruct_020346f0::SetIgnoresHomeArea(u8 ignores) {
+void Pokemon::SetIgnoresHomeArea(u8 ignores) {
     mIgnoresHomeArea = ignores;
 }
 
-void UnkStruct_020346f0::ApplyCondition8() {
+void Pokemon::ApplyCondition8() {
     s32 frames;
     if ((mPokemonFlags & 8) == 0) {
         PlayWazaSound(gWazaSound, 0x202f);
@@ -1163,7 +1163,7 @@ void UnkStruct_020346f0::ApplyCondition8() {
     SetState(4);
 }
 
-void UnkStruct_020346f0::ApplyCondition4() {
+void Pokemon::ApplyCondition4() {
     s32 frames;
     SetAnimation(0);
     mPokemonFlags |= 4;
@@ -1175,7 +1175,7 @@ void UnkStruct_020346f0::ApplyCondition4() {
     SetState(4);
 }
 
-void UnkStruct_020346f0::ApplyCondition2() {
+void Pokemon::ApplyCondition2() {
     s32 frames;
     SetAnimation(0);
     mPokemonFlags |= 2;

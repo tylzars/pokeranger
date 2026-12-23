@@ -1,7 +1,7 @@
 #include "main/code_02041324.h"
 #include "main/code_020413cc.h"
 
-int UnkStruct_020346f0::GetWalkSpeed() {
+int Pokemon::GetWalkSpeed() {
     s32 speed;
     s32 kind;
 
@@ -20,7 +20,7 @@ int UnkStruct_020346f0::GetWalkSpeed() {
     return speed;
 }
 
-int UnkStruct_020346f0::GetRunSpeed() {
+int Pokemon::GetRunSpeed() {
     s32 speed;
     s32 kind;
 

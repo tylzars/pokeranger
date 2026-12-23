@@ -9,14 +9,14 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::IsFollower() {
+int Pokemon::IsFollower() {
     if (mKind == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
-int UnkStruct_020346f0::StartApproach(Unk02003260A *target, u8 slotIndex) {
+int Pokemon::StartApproach(Unk02003260A *target, u8 slotIndex) {
     SetCharacterHandle(&mApproachTarget, target);
     mUnk_645 = slotIndex;
     mApproachCancelled = 0;
@@ -27,21 +27,21 @@ int UnkStruct_020346f0::StartApproach(Unk02003260A *target, u8 slotIndex) {
     return TRUE;
 }
 
-u8 UnkStruct_020346f0::HasFinishedApproach() {
+u8 Pokemon::HasFinishedApproach() {
     return mApproachFinished;
 }
 
-int UnkStruct_020346f0::StartApproachAction() {
+int Pokemon::StartApproachAction() {
     mApproachActionRequested = 1;
     return TRUE;
 }
 
-int UnkStruct_020346f0::CancelApproach() {
+int Pokemon::CancelApproach() {
     mApproachCancelled = 1;
     return TRUE;
 }
 
-u8 UnkStruct_020346f0::HasFinishedApproachAction() {
+u8 Pokemon::HasFinishedApproachAction() {
     return mApproachActionDone;
 }
 
@@ -49,7 +49,7 @@ int func_02042fb8() {
     return 0;
 }
 
-int UnkStruct_020346f0::StartForcedLeave() {
+int Pokemon::StartForcedLeave() {
     if (mState != 0x51) {
         SetTouchable(0);
         SetCollisionEnabled(0);
@@ -60,7 +60,7 @@ int UnkStruct_020346f0::StartForcedLeave() {
     return TRUE;
 }
 
-int UnkStruct_020346f0::StartForcedLeaveWithEffect() {
+int Pokemon::StartForcedLeaveWithEffect() {
     if (mState != 0x51) {
         SetTouchable(0);
         SetCollisionEnabled(0);
@@ -72,7 +72,7 @@ int UnkStruct_020346f0::StartForcedLeaveWithEffect() {
     return TRUE;
 }
 
-int UnkStruct_020346f0::StartHopThenRemove() {
+int Pokemon::StartHopThenRemove() {
     if (mState != 0x52) {
         SetTouchable(0);
         SetCollisionEnabled(0);
@@ -84,11 +84,11 @@ int UnkStruct_020346f0::StartHopThenRemove() {
     return TRUE;
 }
 
-u8 UnkStruct_020346f0::HasFinishedForcedLeave() {
+u8 Pokemon::HasFinishedForcedLeave() {
     return mForcedLeaveFinished;
 }
 
-int UnkStruct_020346f0::StartFlyAway() {
+int Pokemon::StartFlyAway() {
     if (mKind != 3) {
         return FALSE;
     }
@@ -99,15 +99,15 @@ int UnkStruct_020346f0::StartFlyAway() {
     return TRUE;
 }
 
-int UnkStruct_020346f0::IsOutOfPlay() {
+int Pokemon::IsOutOfPlay() {
     if (mState == 0x73) {
         return TRUE;
     }
     return FALSE;
 }
 
-void UnkStruct_020346f0::PlaySpeciesStreamSound() {
+void Pokemon::PlaySpeciesStreamSound() {
     if (func_020043d8()) {
-        PlaySharedStream(&mStreamSoundOwner, vfunc_4(), 0);
+        PlaySharedStream(&mStreamSoundOwner, func_020022a4(), 0);
     }
 }

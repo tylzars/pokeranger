@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct PokemonList;
-class UnkStruct_020346f0;
+class Pokemon;
 
 void UpdatePokemonList(PokemonList *list);
 void AnimatePokemonList(PokemonList *list);

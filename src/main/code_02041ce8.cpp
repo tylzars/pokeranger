@@ -5,14 +5,14 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SpawnCondition2Effect() {
+void Pokemon::SpawnCondition2Effect() {
     Vec3 offset;
     Vec3 position;
     Unk0206a318C largeHandle;
     Unk0206a318C smallHandle;
     Unk0206a318C middleHandle;
     SetVec(&offset, 0, 0, 8);
-    position = *vfunc_76();
+    position = *vfunc_08();
     if (IsLargeSize() != 0) {
         SpawnPlainEffect(&largeHandle, this, 0x138, &position, 0, &offset, 0xffff);
     } else if (IsSmallSize() != 0) {

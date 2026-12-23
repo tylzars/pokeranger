@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020346f0::GetRandomRestTime() {
+s32 Pokemon::GetRandomRestTime() {
     if (mKind == 0) {
         return mRecord->mUnk_2c->mRestTimeBase + MapRandomBelow(mRecord->mUnk_2c->mRestTimeRange);
     }

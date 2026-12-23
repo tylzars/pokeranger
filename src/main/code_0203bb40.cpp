@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::PickRecordEffectState(u16 *state) {
-    switch (vfunc_7()) {
+void Pokemon::PickRecordEffectState(u16 *state) {
+    switch (func_020022cc()) {
         case 0xcf:
         case 0xd0:
         case 0xd1:

@@ -36,7 +36,7 @@ static inline void ReactionAddHeadingStep(Vec3 *move, int length, int angle) {
 }
 
 // Sight action 62: aims at another object in sight and enters the state for it.
-int UnkStruct_020346f0::TryReactToOtherInSight() {
+int Pokemon::TryReactToOtherInSight() {
     int state;
 
     if (GetSightAction() == 62 && mState != 55) {
@@ -49,7 +49,7 @@ int UnkStruct_020346f0::TryReactToOtherInSight() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryTimedReaction(Vec3 *targetPos) {
+int Pokemon::TryTimedReaction(Vec3 *targetPos) {
     switch (func_02042d08()) {
         case 51:
             if (mState != 17) {
@@ -86,8 +86,8 @@ int UnkStruct_020346f0::TryTimedReaction(Vec3 *targetPos) {
 }
 
 // When its counter is non-zero, clears it and passes this position to the other active objects.
-void UnkStruct_020346f0::func_0203b3d4() {
-    UnkStruct_020346f0 *other;
+void Pokemon::func_0203b3d4() {
+    Pokemon *other;
     Vec3 position;
     Vec3 *p;
 
@@ -95,7 +95,7 @@ void UnkStruct_020346f0::func_0203b3d4() {
         mUnk_63a = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mUnk_418 & 0x10) != 0) {
-                p = vfunc_76();
+                p = vfunc_08();
                 position.x = p->x;
                 position.y = p->y;
                 position.z = p->z;
@@ -105,7 +105,7 @@ void UnkStruct_020346f0::func_0203b3d4() {
     }
 }
 
-int UnkStruct_020346f0::TryCloseReaction(int distance) {
+int Pokemon::TryCloseReaction(int distance) {
     if (GetSightAction() == 34 && distance < (mRecord->mBodyRadius << 9)) {
         SetState(20);
         return TRUE;
@@ -113,7 +113,7 @@ int UnkStruct_020346f0::TryCloseReaction(int distance) {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryUrgentTargetSightAction(Vec3 *targetPos) {
+int Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
     int state;
 
     switch (GetSightAction()) {
@@ -169,7 +169,7 @@ int UnkStruct_020346f0::TryUrgentTargetSightAction(Vec3 *targetPos) {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
+int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
     Vec3 point;
     Vec3 *p;
     s32 state;
@@ -294,7 +294,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
                     if (distance > reach) {
                         reach = distance;
                     }
-                    p = vfunc_76();
+                    p = vfunc_08();
                     point.x = p->x;
                     point.y = p->y;
                     point.z = p->z;
@@ -320,7 +320,7 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
 }
 
 // Reacts to the player inside the sight range and angle; returns TRUE after a state change.
-int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
+int Pokemon::TryKind0Reaction(int turnToPlayer) {
     s32 c;
     s32 d;
     s32 e;
@@ -337,7 +337,7 @@ int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
         c = GetPlayerDistance();
         d = 1;
         if (mIgnoresHomeArea == 0) {
-            p = vfunc_76();
+            p = vfunc_08();
             position.x = p->x;
             position.y = p->y;
             position.z = p->z;
@@ -393,7 +393,7 @@ int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryReactToFollower() {
+int Pokemon::TryReactToFollower() {
     int state;
 
     if (GetSightAction() == 37 && mNoActionTimer == 0) {
@@ -406,7 +406,7 @@ int UnkStruct_020346f0::TryReactToFollower() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryUrgentSightAction() {
+int Pokemon::TryUrgentSightAction() {
     Vec3 *b;
 
     switch (GetSightAction()) {
@@ -425,7 +425,7 @@ int UnkStruct_020346f0::TryUrgentSightAction() {
             }
             break;
         case 33:
-            if (vfunc_76()->y == 0) {
+            if (vfunc_08()->y == 0) {
                 if (mState != 25 && mState != 29) {
                     if (mNoActionTimer == 0) {
                         SetState(29);
@@ -468,7 +468,7 @@ int UnkStruct_020346f0::TryUrgentSightAction() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryAnyRangeSightAction() {
+int Pokemon::TryAnyRangeSightAction() {
     if (GetSightAction() == 50 && mState != 28) {
         SetState(28);
         return TRUE;
@@ -476,7 +476,7 @@ int UnkStruct_020346f0::TryAnyRangeSightAction() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryNearSightAction() {
+int Pokemon::TryNearSightAction() {
     switch (GetSightAction()) {
         case 46:
             if (mState != 22) {
@@ -541,7 +541,7 @@ int UnkStruct_020346f0::TryNearSightAction() {
 }
 
 // Some sight actions only set the rest hold; the others enter the rest state when they can.
-int UnkStruct_020346f0::TryHoldOrEnterRest() {
+int Pokemon::TryHoldOrEnterRest() {
     s32 state;
 
     switch (GetSightAction()) {
@@ -567,7 +567,7 @@ int UnkStruct_020346f0::TryHoldOrEnterRest() {
             break;
         default:
             state = GetRestState();
-            if (state == 5 || vfunc_76()->y == 0) {
+            if (state == 5 || vfunc_08()->y == 0) {
                 SetState((u16) state);
                 return TRUE;
             }

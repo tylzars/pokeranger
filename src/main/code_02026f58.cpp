@@ -6,7 +6,7 @@
 void RemoveAllLineCharacters(CaptureLine *line) {
     s32 i;
     s32 j;
-    UnkStruct_020346f0 *noCharacter = NULL;
+    Pokemon *noCharacter = NULL;
     Unk02003260A *emptyLooped = NULL;
     Unk02003260A *emptyRepeat = NULL;
     LineCharacter *entry;
@@ -14,9 +14,9 @@ void RemoveAllLineCharacters(CaptureLine *line) {
     for (i = 0; i < 10; i++) {
         entry = &line->mUnk_4cb8[i];
         if (IsCharacterHandleValid(entry) != 0) {
-            UnkStruct_020346f0 *character;
+            Pokemon *character;
             if (IsCharacterHandleValid(entry) != 0) {
-                character = (UnkStruct_020346f0 *) entry->mCharacter.mUnk_00;
+                character = (Pokemon *) entry->mCharacter.mUnk_00;
             } else {
                 character = noCharacter;
             }

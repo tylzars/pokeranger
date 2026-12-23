@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::PlayFgmByKind() {
+void Pokemon::PlayFgmByKind() {
     switch (mRecord->mUnk_30->mFgmKind) {
         case 0:
             mUnk_4fc[0].func_v2(19);
@@ -18,8 +18,8 @@ void UnkStruct_020346f0::PlayFgmByKind() {
     }
 }
 
-int UnkStruct_020346f0::func_0203fdf4() {
-    switch (vfunc_4()) {
+int Pokemon::func_0203fdf4() {
+    switch (func_020022a4()) {
         case 230:
         case 231:
         case 232:

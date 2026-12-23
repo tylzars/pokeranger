@@ -29,7 +29,7 @@ s32 Character::func_02002344() {
     return 0;
 }
 
-s32 Character::func_02002340(s32 a) {
+u32 Character::func_02002340() {
     return 0;
 }
 
@@ -49,7 +49,7 @@ s32 Character::func_02002330() {
     return 1;
 }
 
-s32 Character::func_0200232c(s32 a, s32 b, s32 c) {
+s32 Character::func_0200232c() {
     return 1;
 }
 
@@ -93,7 +93,7 @@ s32 Character::func_02002304() {
     return 1;
 }
 
-s32 Character::func_02002300(s32 a) {
+u32 Character::func_02002300() {
     return 0;
 }
 
@@ -135,8 +135,8 @@ s32 Character::func_020022bc() {
     return func_020022a4();
 }
 
-void Character::func_020022ac() {
-    func_020022a4();
+s32 Character::func_020022ac() {
+    return func_020022a4();
 }
 
 s32 Character::func_020022a4() {

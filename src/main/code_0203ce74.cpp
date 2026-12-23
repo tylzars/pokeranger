@@ -27,7 +27,7 @@
 
 #pragma thumb on
 
-void DecrementActionEffectTimer(UnkStruct_020346f0 *object) {
+void DecrementActionEffectTimer(Pokemon *object) {
     s32 time = object->mUnk_680 - 1;
     object->mUnk_680 = time;
     if (time == 0) {
@@ -35,14 +35,14 @@ void DecrementActionEffectTimer(UnkStruct_020346f0 *object) {
     }
 }
 
-void StopActionEffect(UnkStruct_020346f0 *object) {
+void StopActionEffect(Pokemon *object) {
     if (object->GetIdleAction() == 9) {
-        StopEffectByIdOwner(&object->mUnk_2f8->mUnk_19b0, object->GetIdleActionValue(), (s32) object);
+        StopEffectByIdOwner(&object->mUnk_00->mUnk_19b0, object->GetIdleActionValue(), (s32) object);
     }
     object->mUnk_680 = 0;
 }
 
-int IsActionEffectActive(UnkStruct_020346f0 *object) {
+int IsActionEffectActive(Pokemon *object) {
     if (object->GetIdleAction() == 9 && (s32) object->mUnk_680 > 0) {
         return TRUE;
     }
@@ -50,7 +50,7 @@ int IsActionEffectActive(UnkStruct_020346f0 *object) {
 }
 
 // A nonzero result skips this call's state handler.
-int UpdateBeforeState(UnkStruct_020346f0 *object) {
+int UpdateBeforeState(Pokemon *object) {
     object->mUnk_65e = 0;
     object->mUnk_621++;
     if (object->mFacesPlayer != 0) {
@@ -59,7 +59,7 @@ int UpdateBeforeState(UnkStruct_020346f0 *object) {
     return UpdateTimersAndFollow(object);
 }
 
-int UpdateFacingPlayer(UnkStruct_020346f0 *object) {
+int UpdateFacingPlayer(Pokemon *object) {
     switch (object->mState) {
         case 15:
         case 16:
@@ -80,7 +80,7 @@ int UpdateFacingPlayer(UnkStruct_020346f0 *object) {
     return TRUE;
 }
 
-int UpdateTimersAndFollow(UnkStruct_020346f0 *object) {
+int UpdateTimersAndFollow(Pokemon *object) {
     object->mUpdateFrames++;
     if (object->mStateTimer != 0) {
         object->mStateTimer--;
@@ -125,7 +125,7 @@ int UpdateTimersAndFollow(UnkStruct_020346f0 *object) {
     if (object->mSmoothTurnTimer != 0) {
         object->mSmoothTurnTimer--;
     }
-    object->mPositionHistory[object->mHistoryIndex] = *object->vfunc_76();
+    object->mPositionHistory[object->mHistoryIndex] = *object->vfunc_08();
     object->mHistoryIndex++;
     if (object->mHistoryIndex >= 41) {
         object->mHistoryIndex = 0;
@@ -134,7 +134,7 @@ int UpdateTimersAndFollow(UnkStruct_020346f0 *object) {
         object->mUnk_6f5 = 1;
     }
     if (object->mKind == 2) {
-        if (object->mUnk_2f8->vfunc_42() != 0) {
+        if (object->mUnk_00->vfunc_42() != 0) {
             if (object->mTimeLimitTimer != 0) {
                 object->mTimeLimitTimer--;
             }
@@ -197,16 +197,15 @@ int UpdateTimersAndFollow(UnkStruct_020346f0 *object) {
 }
 
 // Picks the member's follow point around the player, stepping outward until it is blocked.
-void UpdateFollowPoint(UnkStruct_020346f0 *object) {
-    s32 player = object->vfunc_13();
-    s32 member = object->vfunc_99();
+void UpdateFollowPoint(Pokemon *object) {
+    s32 player = object->func_020022f4();
+    s32 member = object->func_020024ec();
     Vec3 *point = &object->mFollowPoint;
     s32 count = func_020448bc(player);
     s32 angle;
     s32 sine;
     if (count < 3 || func_02044920() < 45 ||
-        ((object->mUnk_2f8->mUnk_1a68 != NULL) ? ((object->mUnk_2f8->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) !=
-            0) {
+        ((object->mUnk_00->mUnk_1a68 != NULL) ? ((object->mUnk_00->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
         object->mUnk_662 = 1;
         object->mUnk_663 = 0;
         object->mUnk_664 = 0;
@@ -276,11 +275,11 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
     }
 }
 
-int TryWarpOffView(UnkStruct_020346f0 *object) {
+int TryWarpOffView(Pokemon *object) {
     s32 range;
     if (object->func_020043d8() == 0) {
-        int player = object->vfunc_13();
-        s32 member = object->vfunc_99();
+        int player = object->func_020022f4();
+        s32 member = object->func_020024ec();
         if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {
             Vec3 point = gGameData->mParties[player].GetMemberSkipPosition(member);
             s32 size = object->mRecord->mSize;
@@ -289,8 +288,8 @@ int TryWarpOffView(UnkStruct_020346f0 *object) {
             range = (s32) (range + size);
             range += halfSize;
             if (IsPointNearView(&point, range) == 0) {
-                object->vfunc_74(point);
-                SetBillboardPosition(&object->mUnk_08, &point);
+                object->func_02002474(&point);
+                SetBillboardPosition(&(Billboard &) *object, &point);
                 gGameData->mParties[player].SkipMemberAhead(member);
                 return TRUE;
             }

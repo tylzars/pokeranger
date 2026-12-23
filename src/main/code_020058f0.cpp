@@ -20,7 +20,7 @@ static u32 data_020e4210 = 1;
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    InitAnimPlayer(&mUnk_2a0);
+    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
@@ -49,8 +49,8 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_3e8 = 0x1000;
     mUnk_3ec = 0;
     mUnk_3f0 = 0;
-    mUnk_3f4 = 0;
-    mUnk_3f8 = 0;
+    mFacing = 0;
+    mAnimation = 0;
     mUnk_3fc = 0;
     mUnk_400 = 0;
     mUnk_404 = 0;
@@ -63,7 +63,7 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_418 = 0;
     mUnk_41c = 0;
     mUnk_41e = 0xff;
-    mUnk_41f = 0x1e;
+    mAlpha = 0x1e;
     ConstructColorFadeEx((ColorFade *) &mUnk_420, 0, 0);
     ConstructColorFadeEx((ColorFade *) &mUnk_434, 0, 0);
     mUnk_44b = 0;
@@ -80,7 +80,7 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_478 = 0;
     func_02003a4c(data_020f1884, (Unk02003260A *) this);
     mUnk_384.x = mUnk_384.y = mUnk_384.z = 0;
-    mUnk_390 = mUnk_394 = mUnk_398 = 0;
+    mUnk_390.x = mUnk_390.y = mUnk_390.z = 0;
     mUnk_39c.x = mUnk_39c.y = mUnk_39c.z = 0;
     mUnk_3a8 = mUnk_3ac = mUnk_3b0 = 0;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;

@@ -235,8 +235,6 @@ struct Unk020f4754B : public Unk020f4754 {
     }
 };
 
-// callees without a header yet
-
 class MenuPlayerSub;
 
 void func_020893d8(MenuPlayerSub *a);
@@ -1143,8 +1141,6 @@ void func_02089abc(MenuPlayerSub *a);
 void func_02089e3c(MenuPlayerSub *a);
 void func_0208a028(MenuPlayerSub *a);
 void func_0208a04c(MenuPlayerSub *a);
-
-// callees without a header yet
 
 class MenuMiniMapCapture : public MenuMiniMapBase {
 public:

@@ -1123,15 +1123,15 @@ void MapSpecialEnemybaseSensor::func_v3(Unk0205dbd4A *a) {
     }
 }
 
-UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 *a, s32 b) {
+Yakumono *MapSpecialEnemybaseSensor::func_0205c7c8(Yakumono *a, s32 b) {
     MapSpawnMgr *k = mUnk_08->mUnk_19e4;
     u16 v1 = a->mUnk_478;
     Unk02040018R s;
     Vec3 *p;
-    UnkStruct_020346f0 *t;
+    Yakumono *t;
     Unk02092d04K *q;
     s.mUnk_00 = b;
-    p = a->vfunc_76();
+    p = a->vfunc_08();
     s.mUnk_04.x = p->x;
     s.mUnk_04.y = p->y;
     s.mUnk_04.z = p->z;
@@ -1142,7 +1142,7 @@ UnkStruct_020346f0 *MapSpecialEnemybaseSensor::func_0205c7c8(UnkStruct_020346f0 
         q->mUnk_00 = b;
     }
     delete a;
-    t = (UnkStruct_020346f0 *) ::new (func_020038b0(data_020f1884)) Yakumono(&s, mUnk_08);
+    t = ::new (func_020038b0(data_020f1884)) Yakumono(&s, mUnk_08);
     t->mUnk_478 = v1;
     func_02058c0c(k, (Unk02003260A *) t, s.mUnk_12);
     return t;
@@ -1152,16 +1152,16 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
     u16 v1;
     s32 t;
     s32 u;
-    UnkStruct_020346f0 **v2;
-    UnkStruct_020346f0 *v3;
+    Yakumono **v2;
+    Yakumono *v3;
     MapSpawnMgr *k;
-    UnkStruct_020346f0 *r6;
-    UnkStruct_020346f0 *r4;
+    Yakumono *r6;
+    Yakumono *r4;
     k = mUnk_08->mUnk_19e4;
-    v2 = (UnkStruct_020346f0 **) &mUnk_08->mUnk_19a0.mUnk_0000;
+    v2 = &mUnk_08->mUnk_19a0.mUnk_0000;
     r6 = 0;
     if (mUnk_80 != -1) {
-        r6 = (UnkStruct_020346f0 *) func_02058c70(k, mUnk_80);
+        r6 = (Yakumono *) func_02058c70(k, mUnk_80);
     }
     v1 = data_020ddb5c[a].mUnk_00;
     r4 = *v2;
@@ -1178,11 +1178,11 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
                 t = 79;
                 u = 6;
             }
-            if (t != r4->vfunc_4()) {
+            if (t != r4->func_020022a4()) {
                 r4 = func_0205c7c8(r4, t);
             }
             if (u != 0) {
-                StartYakumonoAnim((Yakumono *) r4, u);
+                StartYakumonoAnim(r4, u);
             }
         }
         r4 = v3;
@@ -1197,17 +1197,17 @@ void MapSpecialEnemybaseSensor::func_v4() {
     s32 f0;
     s32 f1;
     u16 id;
-    UnkStruct_020346f0 *r6;
+    Yakumono *r6;
     MapSpawnMgr *k;
     MapSpecial::func_v4();
     r6 = 0;
     k = mUnk_08->mUnk_19e4;
     if (mUnk_80 != -1) {
-        r6 = (UnkStruct_020346f0 *) func_02058c70(k, mUnk_80);
+        r6 = (Yakumono *) func_02058c70(k, mUnk_80);
     }
     if (r6 != 0) {
         if (GetVariable(gMissionState, 0x1000f) == 0) {
-            if (r6->vfunc_4() == 80) {
+            if (r6->func_020022a4() == 80) {
                 r6 = func_0205c7c8(r6, 79);
             }
         }
@@ -1243,16 +1243,16 @@ void MapSpecialEnemybaseSensor::func_v4() {
             f0 = 0;
             f1 = 0;
             Vec3 v = gGameData->mParties[gGameData->mLocalPlayerIndex].mPosition;
-            UnkStruct_020346f0 **lp = (UnkStruct_020346f0 **) &mUnk_08->mUnk_19a0.mUnk_0000;
+            Yakumono **lp = &mUnk_08->mUnk_19a0.mUnk_0000;
             s32 j = f0;
             s32 c = v.z;
             for (; j < 4; j++) {
                 if (mUnk_88[j].mUnk_00 == 2) {
                     id = data_020ddb5c[j].mUnk_00;
-                    UnkStruct_020346f0 *r5 = *lp;
+                    Yakumono *r5 = *lp;
                     while (r5 != 0) {
-                        if (id == r5->mUnk_478 && r5->vfunc_4() == 80) {
-                            Vec3 *p = r5->vfunc_76();
+                        if (id == r5->mUnk_478 && r5->func_020022a4() == 80) {
+                            Vec3 *p = r5->vfunc_08();
                             s32 dx = v.x - p->x;
                             s32 d = c - p->z;
                             s32 ok;
@@ -1275,7 +1275,7 @@ void MapSpecialEnemybaseSensor::func_v4() {
                             }
                         }
                         if (r6 == r5) {
-                            Vec3 *p = r5->vfunc_76();
+                            Vec3 *p = r5->vfunc_08();
                             s32 dx = v.x - p->x;
                             s32 d = c - p->z;
                             s32 ok;
@@ -1435,11 +1435,11 @@ void MapSpecialSeaTide::func_v5() {
     }
 }
 
-UnkStruct_020346f0 *func_0205bfa4(Map *a, Vec3 *b) {
-    UnkStruct_020346f0 *r = 0;
-    UnkStruct_020346f0 *p;
+Pokemon *func_0205bfa4(Map *a, Vec3 *b) {
+    Pokemon *r = 0;
+    Pokemon *p;
     for (p = a->vfunc_10()->mFirst; p != 0; p = p->mNext) {
-        if (p->vfunc_4() == 90) {
+        if (p->func_020022a4() == 90) {
             r = p;
             break;
         }
@@ -1460,11 +1460,11 @@ UnkStruct_020346f0 *func_0205bfa4(Map *a, Vec3 *b) {
         s.mUnk_28 = 1;
         s.mUnk_2c = 0;
         s.mUnk_2a = 0;
-        r = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
+        r = (Pokemon *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     } else {
-        r->vfunc_74(*b);
+        r->func_02002474(b);
     }
-    r->mUnk_2fc.mDisabled = 1;
+    r->mDisabled = 1;
     r->mUnk_418 |= 0x80000;
     r->mUnk_470 = 0x12e0025;
     SetCharacterScript(data_020f1884, (Unk02003260A *) r, CHARACTER_SCRIPT_RANDOM_DIR);
@@ -1479,17 +1479,17 @@ MapSpecialLaplace::MapSpecialLaplace(Map *a, s32 b) {
     }
 }
 
-UnkStruct_020346f0 *func_0205bea8(Map *a, Vec3 *b) {
+Pokemon *func_0205bea8(Map *a, Vec3 *b) {
     Unk02040018R s;
-    UnkStruct_020346f0 *o;
+    Pokemon *o;
     s.mUnk_00 = 0x59;
     s.mUnk_04.x = b->x;
     s.mUnk_04.y = b->y;
     s.mUnk_04.z = b->z;
     s.mUnk_10 = 0;
     s.mUnk_12 = -1;
-    o = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
-    o->mUnk_2fc.mDisabled = 1;
+    o = (Pokemon *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
+    o->mDisabled = 1;
     o->mUnk_418 |= 0x80000;
     o->mUnk_418 |= 0x200000;
     o->mUnk_470 = 0x12e002b;

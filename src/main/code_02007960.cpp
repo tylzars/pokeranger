@@ -12,10 +12,10 @@ void UpdateBillboardDirection(BillboardAnimator *anim) {
         if (anim->mIsDirectionSet != 0 && anim->mPrevAnimId == anim->mAnimId) {
             return;
         }
-        current = billboard->mUnk_2a0.mAnimIndex;
+        current = billboard->mAnim.mAnimIndex;
         wanted = func_02005214(current, anim->mAngle, anim->mDirectionMode);
         if (current != wanted) {
-            SetAnim(&anim->mBillboard->mUnk_2a0, anim->mBillboard->mUnk_30, wanted);
+            SetAnim(&anim->mBillboard->mAnim, anim->mBillboard->mUnk_30, wanted);
             anim->mIsDirectionSet = TRUE;
         }
     }

@@ -3,7 +3,7 @@
 #pragma thumb on
 
 // One fade step per call, out or in by the direction set.
-void UnkStruct_020346f0::AdvanceFade() {
+void Pokemon::AdvanceFade() {
     u32 level = mAlpha;
     switch (mUnk_680) {
         case 1:

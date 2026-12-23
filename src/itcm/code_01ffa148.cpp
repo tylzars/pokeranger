@@ -47,7 +47,7 @@ u8 data_020e646c[3][4] = {
     {8, 8, 16, 32},
 };
 
-extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
+extern "C" void func_01ffb280(Pokemon *a) {
     Vec3 *p;
     s32 x, z, h;
     s32 c, d, e, f, b, g;
@@ -56,7 +56,7 @@ extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
     if (a->mUnk_637 != 0 || a->mUnk_634 != 0) {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
-        p = a->vfunc_76();
+        p = a->vfunc_08();
         x = p->z;
         h = p->y;
         z = a->mRecord->mUnk_24->mUnk_07;
@@ -68,7 +68,7 @@ extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
         reg_G3_POLYGON_ATTR = 0x120000c0 | ((data_020dd7cc[a->mUpdateFrames & 15] * 2 + 4) << 16);
         c = (a->mRecord->mUnk_24->mUnk_06 << 9) * a->mUnk_62e >> 12;
         d = 0;
-        if (a->vfunc_36() != 0) {
+        if (a->func_0200234c() != 0) {
             e = 0x421f;
         } else if (a->mUnk_634 == 0) {
             e = 0x3ff;
@@ -96,18 +96,18 @@ extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
 struct Unk01ffb1d4A {
     s32 mUnk_00[3];
 };
-extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
+extern "C" void func_01ffb1d4(Pokemon *a) {
     Vec3 v;
     s32 b, c;
 
     if ((a->mUnk_418 & 0x10) != 0 && a->mUnk_632 == 0) {
-        *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_76();
+        *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_08();
         b = a->mRecord->mUnk_24->mUnk_04;
         c = a->mRecord->mUnk_24->mUnk_05;
         if ((u32) a->GetFacing() >= 2) {
             b = -b;
         }
-        b += a->mUnk_2b2 >> 8;
+        b += a->mAnim.mOffsetX >> 8;
         v.y = 0;
         v.x += b << 9;
         v.z += c << 9;
@@ -538,7 +538,7 @@ static inline Vec3 func_01ffa148_inline() {
     return u;
 }
 
-extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
+extern "C" void func_01ffa148(CaptureLine *a, Pokemon *b) {
     Vec3 w, q;
     Vec3 *p;
     u8 ty;
@@ -557,7 +557,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
     const Vec3 &v = func_01ffa148_inline();
     u0 = v.x;
     u1 = v.z;
-    p = b->vfunc_80();
+    p = b->vfunc_4();
     w.x = p->x;
     w.y = p->y;
     w.z = p->z;

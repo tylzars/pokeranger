@@ -3,17 +3,18 @@
 #include "main/code_0204124c.h"
 #include "main/code_0204307c.h"
 #include "main/code_02047210.h"
+#include "main/code_02092d04.h"
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::PickOtherAsTarget() {
-    UnkStruct_020346f0 *candidates[10];
+u16 Pokemon::PickOtherAsTarget() {
+    Yakumono *candidates[10];
     s32 count;
     s32 maxDistance;
     s32 distance;
     u32 infoKind;
-    UnkStruct_020346f0 *info;
-    UnkStruct_020346f0 *other;
+    Unk02092d04I *info;
+    Yakumono *other;
     Vec3 *r;
     Vec3 *s;
 
@@ -23,7 +24,7 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
             maxDistance = GetHomeAreaExtent();
         }
         count = 0;
-        other = (UnkStruct_020346f0 *) mUnk_2f8->mUnk_19a0.mUnk_0000;
+        other = mUnk_00->mUnk_19a0.mUnk_0000;
         for (; other != NULL; other = other->mUnk_488) {
             info = other->mUnk_494;
             if (info != NULL) {
@@ -32,8 +33,8 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
                 infoKind = 0;
             }
             if (infoKind == 2) {
-                r = other->vfunc_76();
-                s = other->vfunc_76();
+                r = other->vfunc_08();
+                s = other->vfunc_08();
                 distance = ComputeLength2D(r->x - mHomePosition.x, s->z - mHomePosition.z);
                 if (distance > GetNearDistance() && distance < maxDistance) {
                     candidates[count++] = other;
@@ -45,13 +46,13 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
         }
         if (count > 0) {
             other = candidates[MapRandomBelow(count)];
-            if (other->vfunc_41()) {
-                const Vec3 &target = other->vfunc_42();
+            if (other->func_02002394()) {
+                const Vec3 &target = other->func_02002398();
                 mTarget.x = target.x;
                 mTarget.y = target.y;
                 mTarget.z = target.z;
             } else {
-                r = other->vfunc_76();
+                r = other->vfunc_08();
                 mTarget.x = r->x;
                 mTarget.y = r->y;
                 mTarget.z = r->z;

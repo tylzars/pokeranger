@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::GetRandomHeight() {
+int Pokemon::GetRandomHeight() {
     u32 kind = mKind;
     u32 base;
     u32 range;

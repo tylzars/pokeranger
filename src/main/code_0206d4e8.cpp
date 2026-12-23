@@ -177,43 +177,41 @@ void AdvanceEffectSlowing(EffectControl *effect) {
     }
 }
 
-void AddEffectAnimOffset(EffectControl *effect, UnkStruct_020346f0 *owner, Vec3 *pos) {
+void AddEffectAnimOffset(EffectControl *effect, Pokemon *owner, Vec3 *pos) {
     if (effect->mUnk_33b_7 == 0) {
         return;
     }
-    pos->x += (effect->mUnk_2a0.mOffsetX >> 8) << 9;
-    pos->y += (effect->mUnk_2a0.mOffsetY >> 8) << 9;
+    pos->x += (effect->mAnim.mOffsetX >> 8) << 9;
+    pos->y += (effect->mAnim.mOffsetY >> 8) << 9;
     if (owner != NULL) {
-        pos->y -= (owner->mUnk_2b4 >> 8) << 9;
+        pos->y -= (owner->mAnim.mOffsetY >> 8) << 9;
     }
 }
 
 void AdvanceEffectFollowOwner(EffectControl *effect) {
-    UnkStruct_020346f0 *owner =
-        (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     if (owner != NULL) {
-        Vec3 pos = *owner->vfunc_76();
+        Vec3 pos = *owner->vfunc_08();
         pos.x += effect->mUnk_2d8.x;
         pos.y += effect->mUnk_2d8.y;
         pos.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, owner, &pos);
         SetBillboardPosition(effect, &pos);
-        func_0206c2fc(effect, owner->mAnim[1], owner->mUnk_404);
+        func_0206c2fc(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
     }
 }
 
 void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
-    UnkStruct_020346f0 *owner =
-        (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
+    Pokemon *owner = (Pokemon *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     if (owner != NULL) {
         Vec3 pos = *effect->vfunc_08();
-        Vec3 target = *owner->vfunc_76();
+        Vec3 target = *owner->vfunc_08();
         target.x += effect->mUnk_2d8.x;
         target.y = pos.y;
         target.z += effect->mUnk_2d8.z;
         AddEffectAnimOffset(effect, NULL, &target);
         SetBillboardPosition(effect, &target);
-        func_0206c2fc(effect, owner->mAnim[1], owner->mUnk_404);
+        func_0206c2fc(effect, owner->mAnim.mAnimIndex, owner->mUnk_404);
     }
 }
 

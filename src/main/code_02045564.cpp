@@ -28,7 +28,7 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
             animating = FALSE;
         }
         if (animating != FALSE) {
-            Vec3 position = *chain->mOwner->vfunc_76();
+            Vec3 position = *chain->mOwner->vfunc_08();
             s32 movedX;
             s32 animSet;
             BOOL setChanged;
@@ -44,8 +44,8 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
             }
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
             chain->mLastOwnerPos = position;
-            if (chain->mOwner->vfunc_2() != 5 && chain->mOwner->vfunc_7() == 0x52) {
-                chain->mUnk_052 = chain->mUnk_052 + chain->mOwner->mUnk_2b6;
+            if (chain->mOwner->func_02002290() != 5 && chain->mOwner->func_020022cc() == 0x52) {
+                chain->mUnk_052 = chain->mUnk_052 + chain->mOwner->mAnim.mStepsPerCall;
                 OwnerBillboardView *ownerBillboard = (OwnerBillboardView *) ((u8 *) chain->mOwner + 8);
                 if (ownerBillboard->mCommandPos == 0 && ownerBillboard->mFrameTimer == 10) {
                     chain->mUnk_052 = 0;

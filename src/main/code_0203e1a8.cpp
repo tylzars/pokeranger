@@ -10,7 +10,7 @@
 #include "main/code_02002398.h"
 
 #pragma thumb on
-void UnkStruct_020346f0::UpdateCurrentState() {
+void Pokemon::UpdateCurrentState() {
     Vec3 velocity;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     if (mUnk_418 & 0x10) {

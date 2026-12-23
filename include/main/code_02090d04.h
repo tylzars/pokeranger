@@ -21,5 +21,5 @@ void ReleaseYakumonoAbility(Yakumono *yakumono);
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user);
 BOOL IsYakumonoAbilityDone(Yakumono *yakumono);
 void StartYakumonoAbility(Yakumono *yakumono, Character *user);
-Vec3 InitYakumonoAbility(Yakumono *yakumono, UnkStruct_020346f0 *pokemon);
+Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon);
 BOOL RestoreYakumonoCells(Yakumono *yakumono);

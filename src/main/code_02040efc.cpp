@@ -6,7 +6,7 @@
 #pragma thumb on
 
 // Sets the body offset and radius for the facing and scale, or a zero offset when off.
-void UnkStruct_020346f0::SetBodyOffsetAndRadius(s32 enable) {
+void Pokemon::SetBodyOffsetAndRadius(s32 enable) {
     Vec3 offset;
     Vec3 zero;
     s32 yShift;
@@ -22,13 +22,13 @@ void UnkStruct_020346f0::SetBodyOffsetAndRadius(s32 enable) {
         if ((u32) GetFacing() >= 2) {
             x = -x;
         }
-        x = (x + (mUnk_2b2 >> 8)) << 9;
-        yShift = mUnk_2b4 >> 8;
+        x = (x + (mAnim.mOffsetX >> 8)) << 9;
+        yShift = mAnim.mOffsetY >> 8;
         yShift = -yShift;
         y = (y + yShift) << 9;
         z = z << 9;
         if (mGrown != 0) {
-            scale = mUnk_78.x / 16;
+            scale = mUnk_70.x / 16;
             mUnk_3e8 = ((scale * mRecord->mBodyRadius) >> 12) << 9;
             x = (x * scale) >> 12;
             y = (y * scale) >> 12;

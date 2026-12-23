@@ -7,7 +7,7 @@
 void AdvanceEffectMotion(EffectControl *effect);
 void AdvanceEffectFollowOwnerXz(EffectControl *effect);
 void AdvanceEffectFollowOwner(EffectControl *effect);
-void AddEffectAnimOffset(EffectControl *effect, UnkStruct_020346f0 *owner, Vec3 *pos);
+void AddEffectAnimOffset(EffectControl *effect, Pokemon *owner, Vec3 *pos);
 void AdvanceEffectSlowing(EffectControl *effect);
 void AdvanceEffectArcToGround(EffectControl *effect);
 void AdvanceEffectWave(EffectControl *effect);

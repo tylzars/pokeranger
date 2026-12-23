@@ -13,14 +13,14 @@
 #include "main/code_02044aa0.h"
 #include "main/code_02044ab4.h"
 
-u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         SetAnimation(1);
         mTargetHeading = GetTargetHeading();
-        if (vfunc_76()->y <= 0) {
+        if (vfunc_08()->y <= 0) {
             mVelocityY = GetJumpVelocity();
             if (mMoveKind == 8) {
                 if (mKind == 0 || mKind == 2) {
@@ -44,8 +44,8 @@ u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
             move->x = move->x * distance >> 12;
             move->z = move->z * distance >> 12;
         }
-        if (move->y + vfunc_76()->y < 0) {
-            move->y = -vfunc_76()->y;
+        if (move->y + vfunc_08()->y < 0) {
+            move->y = -vfunc_08()->y;
             mRetargetTimer = mRecord->mUnk_16;
             if (mRetargetTimer > 1) {
                 SetAnimation(0);
@@ -63,7 +63,7 @@ u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
     return nextState;
 }
 
-u16 UnkStruct_020346f0::AdvanceSlowingMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -106,7 +106,7 @@ u16 UnkStruct_020346f0::AdvanceSlowingMove(Vec3 *move, int speed) {
 }
 
 // Throws the heading off to a random side at each retarget.
-u16 UnkStruct_020346f0::AdvanceSwerveMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 v;
@@ -131,7 +131,7 @@ u16 UnkStruct_020346f0::AdvanceSwerveMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_30)) {
             SetAnimation(13);
         }
     }
@@ -142,13 +142,13 @@ u16 UnkStruct_020346f0::AdvanceSwerveMove(Vec3 *move, int speed) {
             move->x = move->z;
         }
         move->y = -mVelocityY;
-        if (move->y + vfunc_76()->y <= 0) {
-            move->y = -vfunc_76()->y;
+        if (move->y + vfunc_08()->y <= 0) {
+            move->y = -vfunc_08()->y;
             nextState = 4;
         }
-    } else if (vfunc_76()->y < mTargetHeight) {
+    } else if (vfunc_08()->y < mTargetHeight) {
         move->y = mVelocityY;
-    } else if (vfunc_76()->y > mTargetHeight) {
+    } else if (vfunc_08()->y > mTargetHeight) {
         move->y = -mVelocityY;
     } else {
         move->y = 0;

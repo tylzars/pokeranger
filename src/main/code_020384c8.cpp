@@ -20,7 +20,7 @@
 #pragma thumb on
 
 // State handler for moving: turns to the target, moves, then picks the next state.
-void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
+void Pokemon::AdvanceMoveState(Vec3 *move) {
     int blocked;
     int nextState;
     int d;
@@ -38,8 +38,8 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
             if (mState != 101) {
                 if (mKind == 1) {
                     if (data_020f18c8->vfunc_66()) {
-                        Map *view = mUnk_2f8;
-                        if (func_0204fe90(view, vfunc_76(), -32, -32)) {
+                        Map *view = mUnk_00;
+                        if (func_0204fe90(view, vfunc_08(), -32, -32)) {
                             SetState(4);
                             return;
                         }
@@ -92,7 +92,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
             if (mUnk_625 == 0) {
                 TurnTowardTarget();
             }
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 if (GetAnimation() == 15) {
                     SetAnimation(13);
                 } else if (GetAnimation() == 10) {
@@ -134,7 +134,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                 int k;
                 s32 spread;
                 heading = mHeading;
-                position = *vfunc_76();
+                position = *vfunc_08();
                 spread = -6434;
                 blocked = 0;
                 k = 0;

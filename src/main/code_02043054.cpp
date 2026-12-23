@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::StartHopHitState(s32 hitValue) {
+void Pokemon::StartHopHitState(s32 hitValue) {
     SpawnSizedEffectfb();
     if (hitValue > 10) {
         SetState(57);

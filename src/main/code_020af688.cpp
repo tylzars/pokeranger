@@ -139,9 +139,9 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     mUnk_70.y = v.y;
     mUnk_70.z = v.z;
     func_02002474(&b->mUnk_04);
-    mUnk_390 = b->mUnk_04.x;
-    mUnk_394 = b->mUnk_04.y;
-    mUnk_398 = b->mUnk_04.z;
+    mUnk_390.x = b->mUnk_04.x;
+    mUnk_390.y = b->mUnk_04.y;
+    mUnk_390.z = b->mUnk_04.z;
     mUnk_404 = 0;
     func_020053c8(this, 0);
     mUnk_418 |= 0x10;
@@ -311,7 +311,7 @@ void Item::func_020023b8() {
 }
 
 void Item::func_020045d4() {
-    if (mUnk_4b4[mUnk_3f8] != 0) {
+    if (mUnk_4b4[mAnimation] != 0) {
         Character::func_020045d4();
     }
 }
@@ -406,7 +406,7 @@ void Item::func_0200455c() {
     Vec3 v = *p;
     v.y += mUnk_4b0;
     SetBillboardPosition(((u8 *) this + 8), &v);
-    SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 1, mUnk_41f, 0);
+    SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 1, mAlpha, 0);
     if (mUnk_490 != 0) {
         DrawOrAddZSort(((u8 *) this + 8), v.z, 3);
     } else if (mUnk_498->mUnk_10 == 1) {

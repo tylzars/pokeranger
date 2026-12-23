@@ -12,7 +12,7 @@
 #include "main/code_02044ab4.h"
 
 // Height step set at each retarget, climbs in half the time; a target of 0 recomputes each call.
-u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -43,7 +43,7 @@ u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
                     }
                     break;
             }
-            mVelocityY = mTargetHeight - vfunc_76()->y;
+            mVelocityY = mTargetHeight - vfunc_08()->y;
             e = distance / speed;
             if (mVelocityY > 0) {
                 e = e / 2;
@@ -65,7 +65,7 @@ u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
         if (e < 1) {
             e = 1;
         }
-        mVelocityY = (mTargetHeight - vfunc_76()->y) / e;
+        mVelocityY = (mTargetHeight - vfunc_08()->y) / e;
         if (ABS(mVelocityY) > speed) {
             mVelocityY = mVelocityY > 0 ? speed : -speed;
         }
@@ -73,17 +73,17 @@ u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     if (move->y > 0) {
-        if (move->y + vfunc_76()->y > mTargetHeight) {
+        if (move->y + vfunc_08()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_76()->y < mTargetHeight) {
+        if (move->y + vfunc_08()->y < mTargetHeight) {
             move->y = 0;
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_30)) {
             SetAnimation(13);
         }
     } else if (move->y > 0) {
@@ -94,12 +94,12 @@ u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
     if (distance < speed * 2) {
         move->z = 0;
         move->x = move->z;
-        if (move->y == 0 || ABS(mTargetHeight - vfunc_76()->y) < ABS(move->y) * 2) {
+        if (move->y == 0 || ABS(mTargetHeight - vfunc_08()->y) < ABS(move->y) * 2) {
             nextState = mTargetHeight > 0 ? 5 : 4;
         }
     }
     if (nextState == 0) {
-        if (vfunc_76()->y <= 0) {
+        if (vfunc_08()->y <= 0) {
             move->y++;
         }
     }
@@ -110,7 +110,7 @@ u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
 }
 
 // Climbs to a picked height, then comes down to the ground.
-s32 UnkStruct_020346f0::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
+s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -130,19 +130,19 @@ s32 UnkStruct_020346f0::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
             if (e < 1) {
                 e = 1;
             }
-            mVelocityY = ((mTargetHeight - vfunc_76()->y) / e) << 1;
+            mVelocityY = ((mTargetHeight - vfunc_08()->y) / e) << 1;
         } else if (mUnk_6d1 == 0) {
             mUnk_6d8 = 60;
         }
         mRetargetTimer = 60;
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_30)) {
             SetAnimation(13);
         }
     }
     if (mTargetHeight > 0) {
-        if (vfunc_76()->y >= mTargetHeight) {
+        if (vfunc_08()->y >= mTargetHeight) {
             mTargetHeight = 0;
         }
     }
@@ -151,7 +151,7 @@ s32 UnkStruct_020346f0::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         if (e < 1) {
             e = 1;
         }
-        mVelocityY = -vfunc_76()->y / e;
+        mVelocityY = -vfunc_08()->y / e;
     }
     if (ABS(mVelocityY) > speed) {
         mVelocityY = mVelocityY > 0 ? speed : -speed;
@@ -159,16 +159,16 @@ s32 UnkStruct_020346f0::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     e = move->y;
-    if (e > 0 && e + vfunc_76()->y > mTargetHeight) {
-        move->y = mTargetHeight - vfunc_76()->y;
-    } else if (e < 0 && move->y + vfunc_76()->y < mTargetHeight) {
-        move->y = mTargetHeight - vfunc_76()->y;
+    if (e > 0 && e + vfunc_08()->y > mTargetHeight) {
+        move->y = mTargetHeight - vfunc_08()->y;
+    } else if (e < 0 && move->y + vfunc_08()->y < mTargetHeight) {
+        move->y = mTargetHeight - vfunc_08()->y;
     }
     if (distance < speed * 2) {
         nextState = 4;
     }
     if (nextState == 0) {
-        if (vfunc_76()->y <= 0) {
+        if (vfunc_08()->y <= 0) {
             move->y++;
         }
     }
@@ -176,7 +176,7 @@ s32 UnkStruct_020346f0::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
 }
 
 // Follows the target height and ends in the air rest state.
-s32 UnkStruct_020346f0::AdvanceHoverMove(Vec3 *move, int speed) {
+s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -204,7 +204,7 @@ s32 UnkStruct_020346f0::AdvanceHoverMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_30)) {
             SetAnimation(13);
         }
     }
@@ -212,19 +212,19 @@ s32 UnkStruct_020346f0::AdvanceHoverMove(Vec3 *move, int speed) {
     if (e < 1) {
         e = 1;
     }
-    mVelocityY = (mTargetHeight - vfunc_76()->y) / e;
+    mVelocityY = (mTargetHeight - vfunc_08()->y) / e;
     if (ABS(mVelocityY) > speed) {
         mVelocityY = mVelocityY > 0 ? speed : -speed;
     }
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     if (move->y > 0) {
-        if (move->y + vfunc_76()->y > mTargetHeight) {
+        if (move->y + vfunc_08()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_76()->y < mTargetHeight) {
+        if (move->y + vfunc_08()->y < mTargetHeight) {
             move->y = 0;
         }
     }
@@ -233,7 +233,7 @@ s32 UnkStruct_020346f0::AdvanceHoverMove(Vec3 *move, int speed) {
         move->z = 0;
         move->x = move->z;
         if (mUnk_6d4 != 0) {
-            if (ABS(vfunc_76()->y - mTargetHeight) < speed) {
+            if (ABS(vfunc_08()->y - mTargetHeight) < speed) {
                 nextState = 5;
             }
         } else {
@@ -241,14 +241,14 @@ s32 UnkStruct_020346f0::AdvanceHoverMove(Vec3 *move, int speed) {
         }
     }
     if (nextState == 0) {
-        if (vfunc_76()->y <= 0) {
+        if (vfunc_08()->y <= 0) {
             move->y++;
         }
     }
     return nextState;
 }
 
-s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
+s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -275,10 +275,10 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
         } else {
             mTargetHeight = GetRandomHeight();
         }
-        mVelocityY = (mTargetHeight - vfunc_76()->y) / f;
+        mVelocityY = (mTargetHeight - vfunc_08()->y) / f;
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mUnk_38)) {
+        if (IsAnimEnding(&mAnim, mUnk_30)) {
             SetAnimation(13);
         }
     }
@@ -321,12 +321,12 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
             break;
     }
     if (move->y > 0) {
-        if (move->y + vfunc_76()->y > mTargetHeight) {
+        if (move->y + vfunc_08()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_76()->y < 0) {
+        if (move->y + vfunc_08()->y < 0) {
             move->y = 0;
         }
     }
@@ -349,7 +349,7 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
         }
     }
     if (nextState == 0) {
-        if (vfunc_76()->y <= 0) {
+        if (vfunc_08()->y <= 0) {
             move->y++;
         }
     }

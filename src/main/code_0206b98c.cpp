@@ -21,7 +21,7 @@ void RequestEffectFinishByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner
     }
 }
 
-void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, UnkStruct_020346f0 *owner, s32 alpha) {
+void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, Pokemon *owner, s32 alpha) {
     EffectControl *effect;
     s32 *ownerWord;
     u32 i;

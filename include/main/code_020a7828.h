@@ -6,9 +6,11 @@
 #include "main/code_020a8bb4.h"
 #include "main/code_020b7ac8.h"
 
+struct Yakumono;
+
 struct Unk02003260A;
 struct TrialGroup;
-class UnkStruct_020346f0;
+class Pokemon;
 
 struct TrialMapParams;
 
@@ -91,7 +93,7 @@ public:
     virtual void func_v18();
     virtual void func_v19(s32 a);
     virtual void func_v20();
-    virtual s32 func_v21(UnkStruct_020346f0 *a);
+    virtual s32 func_v21(Pokemon *a);
     virtual s32 func_v22();
     virtual void func_v23();
     virtual void func_v24();
@@ -154,7 +156,7 @@ public:
     virtual void func_v81(Unk02003260A *a);
 
     /* 0004 */ u8 pad_0004[0x199c];
-    /* 19a0 */ UnkStruct_020346f0 *mUnk_19a0;
+    /* 19a0 */ Yakumono *mUnk_19a0;
     /* 19a4 */ u8 pad_19a4[0x48];
     /* 19ec */ Vec3 mUnk_19ec;
     /* 19f8 */ u8 pad_19f8[0x24];

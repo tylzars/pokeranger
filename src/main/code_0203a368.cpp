@@ -12,7 +12,7 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::AdvanceWalkMove(Vec3 *move, s32 speed) {
+u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
@@ -49,7 +49,7 @@ u16 UnkStruct_020346f0::AdvanceWalkMove(Vec3 *move, s32 speed) {
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
-    if (IsAnimEnding(&mAnim, mUnk_38)) {
+    if (IsAnimEnding(&mAnim, mUnk_30)) {
         if (mState == 11) {
             SetState11Animation();
             mMoveEffectFrames = 0;

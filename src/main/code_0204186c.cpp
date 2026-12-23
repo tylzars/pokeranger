@@ -6,9 +6,9 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SetEffectc9(int enable) {
+void Pokemon::SetEffectc9(int enable) {
     if (enable) {
-        Vec3 *position = vfunc_76();
+        Vec3 *position = vfunc_08();
         Vec3 spawnPos;
         Vec3 offset;
         Unk0206a318C effect;
@@ -19,13 +19,13 @@ void UnkStruct_020346f0::SetEffectc9(int enable) {
         spawnPos.z = spawnPos.z + 0x200;
         SpawnPlainEffect(&effect, this, 201, &spawnPos, 0, &offset, 0xffff);
     } else {
-        StopEffectByIdOwner(&mUnk_2f8->mUnk_19b0, 201, (s32) this);
+        StopEffectByIdOwner(&mUnk_00->mUnk_19b0, 201, (s32) this);
     }
 }
 
-void UnkStruct_020346f0::SetEffectca(int enable) {
+void Pokemon::SetEffectca(int enable) {
     if (enable) {
-        Vec3 *position = vfunc_76();
+        Vec3 *position = vfunc_08();
         Vec3 spawnPos;
         Vec3 offset;
         Unk0206a318C effect;
@@ -36,6 +36,6 @@ void UnkStruct_020346f0::SetEffectca(int enable) {
         spawnPos.z = spawnPos.z + 0x200;
         SpawnPlainEffect(&effect, this, 202, &spawnPos, 0, &offset, 0xffff);
     } else {
-        StopEffectByIdOwner(&mUnk_2f8->mUnk_19b0, 202, (s32) this);
+        StopEffectByIdOwner(&mUnk_00->mUnk_19b0, 202, (s32) this);
     }
 }

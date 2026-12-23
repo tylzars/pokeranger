@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-u32 UnkStruct_020346f0::GetSightAction() {
+u32 Pokemon::GetSightAction() {
     if (mKind == 0) {
         return mRecord->mUnk_2c->mSightAction;
     }
@@ -13,7 +13,7 @@ u32 UnkStruct_020346f0::GetSightAction() {
     return 0;
 }
 
-int UnkStruct_020346f0::GetSightActionTime() {
+int Pokemon::GetSightActionTime() {
     if (mKind == 0) {
         return mRecord->mUnk_2c->mSightActionTime;
     }
@@ -23,14 +23,14 @@ int UnkStruct_020346f0::GetSightActionTime() {
     return 0;
 }
 
-int UnkStruct_020346f0::func_02042d08() {
+int Pokemon::func_02042d08() {
     if (mKind == 2) {
         return mRecord->mUnk_30->mUnk_08;
     }
     return 0;
 }
 
-u32 UnkStruct_020346f0::func_02042ce8() {
+u32 Pokemon::func_02042ce8() {
     if (mKind == 2) {
         return mRecord->mUnk_30->mUnk_0a;
     }

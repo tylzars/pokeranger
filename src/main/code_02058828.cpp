@@ -361,7 +361,7 @@ void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c) {
             f = 1;
         }
         *(u32 *) &c->mUnk_4a8 = g;
-        ((UnkStruct_020346f0 *) c)->ApplyPokemonFlags(*(u32 *) &c->mUnk_4a8);
+        ((Pokemon *) c)->ApplyPokemonFlags(*(u32 *) &c->mUnk_4a8);
     } else if (k == 4) {
         u32 g = *(u32 *) &a->mUnk_1e60[b].mUnk_3c;
         if ((g & 0x200) != 0) {
@@ -369,7 +369,7 @@ void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c) {
             f = 1;
         }
         *(u32 *) &c->mUnk_4a8 = g;
-        ((UnkStruct_020346f0 *) c)->ApplyPokemonFlags(*(u32 *) &c->mUnk_4a8);
+        ((Pokemon *) c)->ApplyPokemonFlags(*(u32 *) &c->mUnk_4a8);
     } else if (k == 5) {
         c->vfunc_c0(*(u32 *) &a->mUnk_1e60[b].mUnk_3c);
     }

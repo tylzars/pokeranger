@@ -42,7 +42,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
     Vec3 effectPos;
     Vec3 viewOrigin;
     Unk0206a318C effect;
-    UnkStruct_020346f0 *character;
+    Pokemon *character;
     s32 strength;
     if (lastPoint < 0) {
         return FALSE;
@@ -59,12 +59,12 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
         s32 deltaZ;
         s32 angle;
         s32 sine;
-        if ((character->mUnk_418 & 16) != 0 && (character->mUnk_2bf & 1) != 0 && character->mUnk_636 == 0 &&
+        if ((character->mUnk_418 & 16) != 0 && (character->mFlags & 1) != 0 && character->mUnk_636 == 0 &&
             character->IsCapturableNow() != 0) {
-            worldPos = character->vfunc_80();
+            worldPos = character->vfunc_4();
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);
-            radius = character->vfunc_79() >> 9;
+            radius = character->vfunc_6() >> 9;
             if (line->mUnk_4c9c == 0 && headHit == 0 && character->mUnk_65e != 0) {
                 strength = character->mUnk_6a0 / 10;
                 if (line->mUnk_4c94 < strength) {
@@ -94,7 +94,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                         angle = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
                         SetVec(&push, sine, 0, (s16) - (angle << 2 >> 2));
                         character->StartState70WithVelocity(&push);
-                        worldPos = character->vfunc_80();
+                        worldPos = character->vfunc_4();
                         effectPos.x = worldPos->x;
                         effectPos.y = worldPos->y;
                         effectPos.z = worldPos->z;
@@ -106,13 +106,13 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                     if (line->mUnk_4c9c == 0 && character->mUnk_668 == 0) {
                         if (line->mUnk_4c94 == 0) {
                             CopyVec(&line->mUnk_4ca0, &charPos);
-                            CopyPosition(&line->mUnk_4cac, character->vfunc_80());
+                            CopyPosition(&line->mUnk_4cac, character->vfunc_4());
                         }
-                        if (character->mUnk_2be == 2) {
+                        if (character->mUnk_06 == 2) {
                             strength = character->mUnk_6a0 / 10;
                             if (line->mUnk_4c94 < strength) {
                                 CopyVec(&line->mUnk_4ca0, &charPos);
-                                CopyPosition(&line->mUnk_4cac, character->vfunc_80());
+                                CopyPosition(&line->mUnk_4cac, character->vfunc_4());
                                 line->mUnk_4c94 = strength;
                             }
                         }

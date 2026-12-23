@@ -136,7 +136,7 @@ void func_02094104(Yakumono *a) {
     if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_36 != 4 && a->mUnk_494->mUnk_36 == 5) {
         Unk02045748 *p;
         Vec3 v = *a->vfunc_08();
-        p = new Unk02045748((UnkStruct_020346f0 *) a, 119);
+        p = new Unk02045748((Pokemon *) a, 119);
         a->mUnk_4f8 = (SegmentChain *) p;
         if (a->mUnk_4f8->mData != 0) {
             a->mUnk_4f8->mFlags |= 1;
@@ -378,7 +378,7 @@ void func_02093818(Yakumono *a) {
             Billboard *p = a->mUnk_5c4[i];
             if (p != 0) {
                 AdvanceBillboardAnim(p);
-                if (IsAnimEnding(&p->mUnk_2a0, p->Billboard::mUnk_30) != 0) {
+                if (IsAnimEnding(&p->mAnim, p->Billboard::mUnk_30) != 0) {
                     Vec3 v = *a->vfunc_08();
                     v.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
                     v.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
@@ -386,7 +386,7 @@ void func_02093818(Yakumono *a) {
                 }
             }
         }
-        if (IsAnimEnding(&a->mUnk_2a0, a->Billboard::mUnk_30) != 0) {
+        if (IsAnimEnding(&a->mAnim, a->Billboard::mUnk_30) != 0) {
             a->mUnk_5b8 = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
             a->mUnk_5bc = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
         }

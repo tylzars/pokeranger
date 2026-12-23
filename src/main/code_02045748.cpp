@@ -45,14 +45,14 @@ static inline void StartSegmentAnimator(Unk02045748B *animator) {
     }
 }
 
-Unk02045748::Unk02045748(UnkStruct_020346f0 *character, s32 kind)
+Unk02045748::Unk02045748(Pokemon *character, s32 kind)
     : mOwner(character), mDistanceMoved(0), mUnk_52(0), mTrailHead(0), mFlags(0), mAnimSet(0), mHitTargetMask(1),
       mHitTypeBits(0) {
     unsigned long i;
     u32 j;
     Vec3 scale;
     if (kind == 0) {
-        kind = character->vfunc_4();
+        kind = character->func_020022a4();
     }
     mData = GetSegmentChainData(kind);
     mFlags = mData->mFlags;
@@ -86,7 +86,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *character, s32 kind)
         mHitAreaIds[i] = 0;
     }
     {
-        Vec3 *ownerPos = character->vfunc_76();
+        Vec3 *ownerPos = character->vfunc_08();
         mLastOwnerPos.x = ownerPos->x;
         mLastOwnerPos.y = ownerPos->y;
         mLastOwnerPos.z = ownerPos->z;

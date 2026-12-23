@@ -95,7 +95,7 @@ static inline u32 func_020fcac8_inline2(CompressibleFile *f, s32 n) {
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    InitAnimPlayer(&mUnk_2a0);
+    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
@@ -107,7 +107,7 @@ inline Billboard::~Billboard() {
 inline Billboard::Billboard(Unk02007048B *b) {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    InitAnimPlayer(&mUnk_2a0);
+    InitAnimPlayer(&mAnim);
     InitBillboard(this);
     SetBillboardDataAndRestart(this, b);
 }
@@ -195,7 +195,7 @@ void func_ov005_020fd190(NameselectPlayerS *a) {
     }
     if (a->mUnk_2b4 != 0) {
         AdvanceBillboardAnim(a->mUnk_2b4);
-        if (IsAnimEnding(&a->mUnk_2b4->mUnk_2a0, a->mUnk_2b4->mUnk_30) != 0) {
+        if (IsAnimEnding(&a->mUnk_2b4->mAnim, a->mUnk_2b4->mUnk_30) != 0) {
             delete a->mUnk_2b4;
             a->mUnk_2b4 = 0;
         }
@@ -442,7 +442,7 @@ NameselectSetString::NameselectCursor::NameselectCursor(Unk02007048B *b) {
     mUnk_2b0 = 0;
     mUnk_2b2 = 15;
     SetBillboardDataAndRestart(this, b);
-    SetAnim(&mUnk_2a0, mUnk_30, mUnk_2b0);
+    SetAnim(&mAnim, mUnk_30, mUnk_2b0);
     mUnk_84 |= 1;
 }
 
@@ -468,7 +468,7 @@ void NameselectSetString::NameselectCursor::func_ov005_020fc8f0(s8 a, s32 b, s32
     Vec3 v;
     mUnk_2b0 = a;
     mUnk_2b1 = e;
-    SetAnim(&mUnk_2a0, mUnk_30, mUnk_2b0);
+    SetAnim(&mAnim, mUnk_30, mUnk_2b0);
     if (mUnk_2b1 == 0) {
         mUnk_84 |= 1;
     } else {
@@ -937,7 +937,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
     mUnk_1128->mUnk_84 &= ~1;
     SetBillboardPosition(mUnk_1128, &y);
-    mUnk_1128->mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
+    mUnk_1128->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     func_ov005_020fd08c(mUnk_1128, 0);
     FadeInMainScreen(this, 10);
 }
@@ -981,7 +981,7 @@ s32 MenuNameselectInput::func_v2() {
                 }
                 break;
             case 1:
-                if (IsAnimEnding(&mUnk_1128->mUnk_2a0, mUnk_1128->mUnk_30) != 0) {
+                if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mUnk_30) != 0) {
                     func_ov005_020fd08c(mUnk_1128, 0);
                 }
                 break;
@@ -1036,8 +1036,8 @@ s32 MenuNameselectInput::func_v2() {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mUnk_1128->mUnk_2a0, mUnk_1128->mUnk_30) != 0) {
-                mUnk_1128->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
+            if (IsAnimEnding(&mUnk_1128->mAnim, mUnk_1128->mUnk_30) != 0) {
+                mUnk_1128->mAnim.mFlags |= ANIM_FLAG_PAUSED;
                 func_v4();
             }
             break;

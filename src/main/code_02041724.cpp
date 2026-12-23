@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SetAnimation(int animation) {
+void Pokemon::SetAnimation(int animation) {
     int oldAnimation = mAnimation;
     int facing;
     if (animation != oldAnimation) {

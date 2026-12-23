@@ -5,18 +5,18 @@
 #pragma thumb on
 
 // Undoes the growth and restores the starting radius.
-void UnkStruct_020346f0::ResetGrowth() {
+void Pokemon::ResetGrowth() {
     Vec3 start;
     mGrown = FALSE;
     SetVec(&start, 0x10000, 0x10000, 0x1000);
-    mUnk_78.x = start.x;
-    mUnk_78.y = start.y;
-    mUnk_78.z = start.z;
+    mUnk_70.x = start.x;
+    mUnk_70.y = start.y;
+    mUnk_70.z = start.z;
     mUnk_3e8 = mRecord->mBodyRadius << 9;
 }
 
-int UnkStruct_020346f0::IsBlockedPosition(Vec3 *position) {
-    s32 flags = GetProbeNonFlowCollisionAt(&mUnk_2fc, position);
+int Pokemon::IsBlockedPosition(Vec3 *position) {
+    s32 flags = GetProbeNonFlowCollisionAt(&(MapColl &) *this, position);
     s32 mask = 6;
     if (mKind == 0 || mKind == 2) {
         mask |= 0x20000000;
@@ -27,15 +27,15 @@ int UnkStruct_020346f0::IsBlockedPosition(Vec3 *position) {
     return FALSE;
 }
 
-int UnkStruct_020346f0::IsNoRestPosition(Vec3 *position) {
-    if ((GetProbeNonFlowCollisionAt(&mUnk_2fc, position) & 0x10000000) != 0) {
+int Pokemon::IsNoRestPosition(Vec3 *position) {
+    if ((GetProbeNonFlowCollisionAt(&(MapColl &) *this, position) & 0x10000000) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
 // TRUE for movers that vanish rather than moving off.
-int UnkStruct_020346f0::DoesVanish() {
+int Pokemon::DoesVanish() {
     switch (mMoveKind) {
         case 26:
         case 28:
@@ -50,8 +50,8 @@ int UnkStruct_020346f0::DoesVanish() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::ShouldSkipHop() {
-    int group = vfunc_7();
+int Pokemon::ShouldSkipHop() {
+    int group = func_020022cc();
     if (group == 28 || group == 29 || group == 82) {
         return TRUE;
     }

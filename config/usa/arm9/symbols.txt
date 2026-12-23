@@ -147,7 +147,7 @@ _ZN9Character13func_020022f0Ev kind:function(thumb,size=0x4) addr:0x020022f0
 _ZN9Character13func_020022f4Ev kind:function(thumb,size=0x4) addr:0x020022f4
 _ZN9Character13func_020022f8Ei kind:function(thumb,size=0x2) addr:0x020022f8
 _ZN9Character13func_020022fcEi kind:function(thumb,size=0x4) addr:0x020022fc
-_ZN9Character13func_02002300Ei kind:function(thumb,size=0x4) addr:0x02002300
+_ZN9Character13func_02002300Ev kind:function(thumb,size=0x4) addr:0x02002300
 _ZN9Character13func_02002304Ev kind:function(thumb,size=0x4) addr:0x02002304
 _ZN9Character13func_02002308Ev kind:function(thumb,size=0x4) addr:0x02002308
 _ZN9Character13func_0200230cEii kind:function(thumb,size=0x4) addr:0x0200230c
@@ -158,12 +158,12 @@ _ZN9Character13func_0200231cEv kind:function(thumb,size=0x4) addr:0x0200231c
 _ZN9Character13func_02002320Ev kind:function(thumb,size=0x4) addr:0x02002320
 _ZN9Character13func_02002324Eiji kind:function(thumb,size=0x4) addr:0x02002324
 _ZN9Character13func_02002328Eiii kind:function(thumb,size=0x4) addr:0x02002328
-_ZN9Character13func_0200232cEiii kind:function(thumb,size=0x4) addr:0x0200232c
+_ZN9Character13func_0200232cEv kind:function(thumb,size=0x4) addr:0x0200232c
 _ZN9Character13func_02002330Ev kind:function(thumb,size=0x4) addr:0x02002330
 _ZN9Character13func_02002334Ev kind:function(thumb,size=0x4) addr:0x02002334
 _ZN9Character13func_02002338Eii kind:function(thumb,size=0x4) addr:0x02002338
 _ZN9Character13func_0200233cEi kind:function(thumb,size=0x4) addr:0x0200233c
-_ZN9Character13func_02002340Ei kind:function(thumb,size=0x4) addr:0x02002340
+_ZN9Character13func_02002340Ev kind:function(thumb,size=0x4) addr:0x02002340
 _ZN9Character13func_02002344Ev kind:function(thumb,size=0x4) addr:0x02002344
 _ZN9Character13func_02002348Ev kind:function(thumb,size=0x4) addr:0x02002348
 _ZN9Character13func_0200234cEv kind:function(thumb,size=0x4) addr:0x0200234c
@@ -203,9 +203,9 @@ _ZN9Character13func_020024b4Ei kind:function(thumb,size=0x4) addr:0x020024b4
 _ZN9Character13func_020024b8Eii kind:function(thumb,size=0x4) addr:0x020024b8
 _ZN9Character13func_020024bcEi kind:function(thumb,size=0x4) addr:0x020024bc
 _ZN9Character13func_020024c0Ev kind:function(thumb,size=0x4) addr:0x020024c0
-_ZN9Character13func_020024c4Ei kind:function(thumb,size=0x4) addr:0x020024c4
+_ZN9Character13func_020024c4Ev kind:function(thumb,size=0x4) addr:0x020024c4
 _ZN9Character13func_020024c8EPS_ kind:function(thumb,size=0x4) addr:0x020024c8
-_ZN9Character13func_020024ccEv kind:function(thumb,size=0x4) addr:0x020024cc
+_ZN9Character13func_020024ccEPS_ kind:function(thumb,size=0x4) addr:0x020024cc
 _ZN9Character13func_020024d0Ei kind:function(thumb,size=0x4) addr:0x020024d0
 _ZN9Character13func_020024d4Ev kind:function(thumb,size=0x4) addr:0x020024d4
 _ZN9Character13func_020024d8EP4Vec3 kind:function(thumb,size=0x4) addr:0x020024d8
@@ -296,7 +296,7 @@ _ZN18UnkStruct_02007bc413func_02004204Ei kind:function(thumb,size=0x34) addr:0x0
 _Z13func_02004238P9Character kind:function(thumb,size=0x34) addr:0x02004238
 _ZN9Character4DrawEv kind:function(thumb,size=0x11c) addr:0x0200426c
 _Z13func_02004388P9Character kind:function(thumb,size=0x50) addr:0x02004388
-_ZN18UnkStruct_020346f013func_020043d8Ev kind:function(thumb,size=0x1c) addr:0x020043d8
+_ZN7Pokemon13func_020043d8Ev kind:function(thumb,size=0x1c) addr:0x020043d8
 _ZN9Character13func_020043f4EP4Vec3i kind:function(thumb,size=0x78) addr:0x020043f4
 _Z13func_0200446cP9Character kind:function(thumb,size=0xf0) addr:0x0200446c
 _ZN9Character13func_0200455cEv kind:function(thumb,size=0x64) addr:0x0200455c
@@ -322,7 +322,7 @@ _Z13func_020052b0i kind:function(thumb,size=0x3c) addr:0x020052b0
 _Z13func_020052eci kind:function(thumb,size=0x58) addr:0x020052ec
 _Z13func_02005344ji kind:function(thumb,size=0x84) addr:0x02005344
 _Z13func_020053c8P9Characteri kind:function(thumb,size=0x38) addr:0x020053c8
-_ZN18UnkStruct_020346f013func_02005400EPKc kind:function(thumb,size=0x20) addr:0x02005400
+_ZN7Pokemon13func_02005400EPKc kind:function(thumb,size=0x20) addr:0x02005400
 _Z13func_02005420P17CachedDataFileRefP9BillboardPKvPK12Unk020054e0BiPP12Unk02007048Bh kind:function(thumb,size=0x30) addr:0x02005420
 _Z13func_02005450P9BillboardPP12Unk02007048Bii kind:function(thumb,size=0x90) addr:0x02005450
 _Z13func_020054e0P17CachedDataFileRefPKvPK12Unk020054e0BiPP12Unk02007048B kind:function(thumb,size=0x4e) addr:0x020054e0
@@ -515,7 +515,7 @@ _ZN18UnkStruct_02007bc413func_02008618EP12Unk02003260A kind:function(arm,size=0x
 _ZN18UnkStruct_02007bc413func_02008744EP4Vec3 kind:function(arm,size=0x134) addr:0x02008744
 _ZN18UnkStruct_02007bc413func_02008878Ev kind:function(arm,size=0x24) addr:0x02008878
 _ZN18UnkStruct_02007bc415IsStateHoldOverEv kind:function(arm,size=0x14) addr:0x0200889c
-_ZN6Player13func_020024ccEv kind:function(arm,size=0x10) addr:0x020088b0
+_ZN6Player13func_020024ccEP9Character kind:function(arm,size=0x10) addr:0x020088b0
 _ZN18UnkStruct_02007bc413func_020088c0EP12Unk02003260A kind:function(arm,size=0x34) addr:0x020088c0
 _ZN18UnkStruct_02007bc413func_020088f4Ev kind:function(arm,size=0x24) addr:0x020088f4
 _ZN18UnkStruct_02007bc413func_02008918Ev kind:function(arm,size=0x28) addr:0x02008918
@@ -1000,7 +1000,7 @@ _ZN8ModeBase7func_v9Ev kind:function(thumb,size=0x2) addr:0x0201d6f0
 _ZN8ModeBase8func_v10Ev kind:function(thumb,size=0x2) addr:0x0201d6f4
 _ZN8ModeBase8func_v11Eiji kind:function(thumb,size=0x4) addr:0x0201d6f8
 _ZN8ModeBase8func_v12Eii kind:function(thumb,size=0x4) addr:0x0201d6fc
-_ZN8ModeBase8func_v15EiiP18UnkStruct_020346f0hh kind:function(thumb,size=0x4) addr:0x0201d700
+_ZN8ModeBase8func_v15EiiP7Pokemonhh kind:function(thumb,size=0x4) addr:0x0201d700
 _ZN8ModeBase8func_v14EiiPKci kind:function(thumb,size=0x4) addr:0x0201d704
 _ZN8ModeBase8func_v18Eiih kind:function(thumb,size=0x4) addr:0x0201d708
 _ZN8ModeBase8func_v19Eii kind:function(thumb,size=0x4) addr:0x0201d70c
@@ -1014,14 +1014,14 @@ _ZN8ModeBase8func_v26Eii kind:function(thumb,size=0x2) addr:0x0201d728
 _ZN8ModeBase8func_v27Ei kind:function(thumb,size=0x4) addr:0x0201d72c
 _ZN8ModeBase8func_v28Ei kind:function(thumb,size=0x4) addr:0x0201d730
 _ZN8ModeBase8func_v29Eii kind:function(thumb,size=0x2) addr:0x0201d734
-_ZN8ModeBase8func_v31EiP18UnkStruct_020346f0S1_ kind:function(thumb,size=0x4) addr:0x0201d738
-_ZN8ModeBase8func_v32EiiP18UnkStruct_020346f0S1_S1_ kind:function(thumb,size=0x4) addr:0x0201d73c
+_ZN8ModeBase8func_v31EiP7PokemonS1_ kind:function(thumb,size=0x4) addr:0x0201d738
+_ZN8ModeBase8func_v32EiiP7PokemonS1_S1_ kind:function(thumb,size=0x4) addr:0x0201d73c
 _ZN8ModeBase8func_v33Eii kind:function(thumb,size=0x4) addr:0x0201d740
 _ZN8ModeBase8func_v34Eii kind:function(thumb,size=0x4) addr:0x0201d744
 _ZN8ModeBase8func_v35Ei kind:function(thumb,size=0x4) addr:0x0201d748
 _ZN8ModeBase8func_v36Eih kind:function(thumb,size=0x2) addr:0x0201d74c
 _ZN8ModeBase8func_v37Ei kind:function(thumb,size=0x4) addr:0x0201d750
-_ZN8ModeBase8func_v38EiP18UnkStruct_020346f0 kind:function(thumb,size=0x4) addr:0x0201d754
+_ZN8ModeBase8func_v38EiP7Pokemon kind:function(thumb,size=0x4) addr:0x0201d754
 _ZN8ModeBase21OpenPlayerCaptureMenuEi kind:function(thumb,size=0x4) addr:0x0201d758
 _ZN8ModeBase8func_v40Ei kind:function(thumb,size=0x4) addr:0x0201d75c
 _ZN8ModeBase8func_v41Ei kind:function(thumb,size=0x4) addr:0x0201d760
@@ -1033,7 +1033,7 @@ _ZN8ModeBase8func_v46Ei kind:function(thumb,size=0x4) addr:0x0201d774
 _ZN8ModeBase8func_v47Ei kind:function(thumb,size=0x4) addr:0x0201d778
 _ZN8ModeBase8func_v48Ei kind:function(thumb,size=0x4) addr:0x0201d77c
 _ZN8ModeBase8func_v49Ei kind:function(thumb,size=0x4) addr:0x0201d780
-_ZN8ModeBase8func_v50EP4Vec3P18UnkStruct_020346f0 kind:function(thumb,size=0x8) addr:0x0201d784
+_ZN8ModeBase8func_v50EP4Vec3P7Pokemon kind:function(thumb,size=0x8) addr:0x0201d784
 _ZN8ModeBase8func_v53EP18UnkStruct_0201f3d0 kind:function(thumb,size=0x4) addr:0x0201d78c
 _ZN8ModeBase8func_v54Ei kind:function(thumb,size=0x4) addr:0x0201d790
 _ZN8ModeBase8func_v55EP12Unk020fb90cC kind:function(thumb,size=0x4) addr:0x0201d794
@@ -1056,9 +1056,9 @@ _ZN8ModeBase8func_v72Eiii kind:function(thumb,size=0x2) addr:0x0201d7d4
 _ZN8ModeBase8func_v73Ei kind:function(thumb,size=0x4) addr:0x0201d7d8
 _ZN8ModeBase8func_v74Eii kind:function(thumb,size=0x2) addr:0x0201d7dc
 _ZN8ModeBase8func_v75Eii kind:function(thumb,size=0x2) addr:0x0201d7e0
-_ZN8ModeBase8func_v76EiP18UnkStruct_020346f0 kind:function(thumb,size=0x4) addr:0x0201d7e4
-_ZN8ModeBase8func_v77EiP18UnkStruct_020346f0i kind:function(thumb,size=0x4) addr:0x0201d7e8
-_ZN8ModeBase8func_v78EiP18UnkStruct_020346f0 kind:function(thumb,size=0x4) addr:0x0201d7ec
+_ZN8ModeBase8func_v76EiP7Pokemon kind:function(thumb,size=0x4) addr:0x0201d7e4
+_ZN8ModeBase8func_v77EiP7Pokemoni kind:function(thumb,size=0x4) addr:0x0201d7e8
+_ZN8ModeBase8func_v78EiP7Pokemon kind:function(thumb,size=0x4) addr:0x0201d7ec
 _ZN8ModeBase8func_v79Ei kind:function(thumb,size=0x4) addr:0x0201d7f0
 _ZN8ModeBase8func_v80Ei kind:function(thumb,size=0x2) addr:0x0201d7f4
 _ZN8ModeBase8func_v81Ei kind:function(thumb,size=0x2) addr:0x0201d7f8
@@ -1097,7 +1097,7 @@ _ZN7ModeMgr7func_v9Ev kind:function(thumb,size=0x14) addr:0x0201d8e8
 _ZN7ModeMgr8func_v10Ev kind:function(thumb,size=0x14) addr:0x0201d8fc
 _ZN7ModeMgr8func_v11Eiji kind:function(thumb,size=0x14) addr:0x0201d910
 _ZN7ModeMgr8func_v12Eii kind:function(thumb,size=0x18) addr:0x0201d924
-_ZN7ModeMgr8func_v15EiiP18UnkStruct_020346f0hh kind:function(thumb,size=0x22) addr:0x0201d93c
+_ZN7ModeMgr8func_v15EiiP7Pokemonhh kind:function(thumb,size=0x22) addr:0x0201d93c
 _ZN7ModeMgr8func_v14EiiPKci kind:function(thumb,size=0x1c) addr:0x0201d960
 _ZN7ModeMgr8func_v18Eiih kind:function(thumb,size=0x14) addr:0x0201d97c
 _ZN7ModeMgr8func_v19Eii kind:function(thumb,size=0x18) addr:0x0201d990
@@ -1111,14 +1111,14 @@ _ZN7ModeMgr8func_v26Eii kind:function(thumb,size=0x14) addr:0x0201da38
 _ZN7ModeMgr8func_v27Ei kind:function(thumb,size=0x18) addr:0x0201da4c
 _ZN7ModeMgr8func_v28Ei kind:function(thumb,size=0x18) addr:0x0201da64
 _ZN7ModeMgr8func_v29Eii kind:function(thumb,size=0x14) addr:0x0201da7c
-_ZN7ModeMgr8func_v31EiP18UnkStruct_020346f0S1_ kind:function(thumb,size=0x14) addr:0x0201da90
-_ZN7ModeMgr8func_v32EiiP18UnkStruct_020346f0S1_S1_ kind:function(thumb,size=0x22) addr:0x0201daa4
+_ZN7ModeMgr8func_v31EiP7PokemonS1_ kind:function(thumb,size=0x14) addr:0x0201da90
+_ZN7ModeMgr8func_v32EiiP7PokemonS1_S1_ kind:function(thumb,size=0x22) addr:0x0201daa4
 _ZN7ModeMgr8func_v33Eii kind:function(thumb,size=0x1a) addr:0x0201dac8
 _ZN7ModeMgr8func_v34Eii kind:function(thumb,size=0x1a) addr:0x0201dae4
 _ZN7ModeMgr8func_v35Ei kind:function(thumb,size=0x1a) addr:0x0201db00
 _ZN7ModeMgr8func_v36Eih kind:function(thumb,size=0x16) addr:0x0201db1c
 _ZN7ModeMgr8func_v37Ei kind:function(thumb,size=0x1a) addr:0x0201db34
-_ZN7ModeMgr8func_v38EiP18UnkStruct_020346f0 kind:function(thumb,size=0x1a) addr:0x0201db50
+_ZN7ModeMgr8func_v38EiP7Pokemon kind:function(thumb,size=0x1a) addr:0x0201db50
 _ZN7ModeMgr21OpenPlayerCaptureMenuEi kind:function(thumb,size=0x1a) addr:0x0201db6c
 _ZN7ModeMgr8func_v40Ei kind:function(thumb,size=0x1a) addr:0x0201db88
 _ZN7ModeMgr8func_v41Ei kind:function(thumb,size=0x1a) addr:0x0201dba4
@@ -1130,7 +1130,7 @@ _ZN7ModeMgr8func_v46Ei kind:function(thumb,size=0x1a) addr:0x0201dc30
 _ZN7ModeMgr8func_v47Ei kind:function(thumb,size=0x1a) addr:0x0201dc4c
 _ZN7ModeMgr8func_v48Ei kind:function(thumb,size=0x1a) addr:0x0201dc68
 _ZN7ModeMgr8func_v49Ei kind:function(thumb,size=0x1a) addr:0x0201dc84
-_ZN7ModeMgr8func_v50EP4Vec3P18UnkStruct_020346f0 kind:function(thumb,size=0x32) addr:0x0201dca0
+_ZN7ModeMgr8func_v50EP4Vec3P7Pokemon kind:function(thumb,size=0x32) addr:0x0201dca0
 _ZN7ModeMgr8func_v53EP18UnkStruct_0201f3d0 kind:function(thumb,size=0x1a) addr:0x0201dcd4
 _ZN7ModeMgr8func_v54Ei kind:function(thumb,size=0x1a) addr:0x0201dcf0
 _ZN7ModeMgr8func_v55EP12Unk020fb90cC kind:function(thumb,size=0x1a) addr:0x0201dd0c
@@ -1153,9 +1153,9 @@ _ZN7ModeMgr8func_v72Eiii kind:function(thumb,size=0x1c) addr:0x0201ded0
 _ZN7ModeMgr8func_v73Ei kind:function(thumb,size=0x20) addr:0x0201deec
 _ZN7ModeMgr8func_v74Eii kind:function(thumb,size=0x18) addr:0x0201df0c
 _ZN7ModeMgr8func_v75Eii kind:function(thumb,size=0x18) addr:0x0201df24
-_ZN7ModeMgr8func_v76EiP18UnkStruct_020346f0 kind:function(thumb,size=0x1c) addr:0x0201df3c
-_ZN7ModeMgr8func_v77EiP18UnkStruct_020346f0i kind:function(thumb,size=0x20) addr:0x0201df58
-_ZN7ModeMgr8func_v78EiP18UnkStruct_020346f0 kind:function(thumb,size=0x1c) addr:0x0201df78
+_ZN7ModeMgr8func_v76EiP7Pokemon kind:function(thumb,size=0x1c) addr:0x0201df3c
+_ZN7ModeMgr8func_v77EiP7Pokemoni kind:function(thumb,size=0x20) addr:0x0201df58
+_ZN7ModeMgr8func_v78EiP7Pokemon kind:function(thumb,size=0x1c) addr:0x0201df78
 _ZN7ModeMgr8func_v79Ei kind:function(thumb,size=0x20) addr:0x0201df94
 _ZN7ModeMgr8func_v80Ei kind:function(thumb,size=0x1c) addr:0x0201dfb4
 _ZN7ModeMgr8func_v81Ei kind:function(thumb,size=0x1c) addr:0x0201dfd0
@@ -1332,10 +1332,10 @@ _Z13func_02020788P11CaptureLine kind:function(arm,size=0x24) addr:0x02020788
 _Z23CollideLineWithHitAreasP11CaptureLine kind:function(arm,size=0x204) addr:0x020207ac
 _Z25CollideLineWithCharactersP11CaptureLine kind:function(arm,size=0x4ec) addr:0x020209b0
 _ZN3Map8vfunc_10Ev kind:function(thumb,size=0xc) addr:0x02020e9c
-_Z14AddRepeatLoopsP11CaptureLineP18UnkStruct_020346f0i kind:function(arm,size=0xc0) addr:0x02020ea8
+_Z14AddRepeatLoopsP11CaptureLineP7Pokemoni kind:function(arm,size=0xc0) addr:0x02020ea8
 _Z17UpdateRepeatLoopsP11CaptureLine kind:function(arm,size=0x158) addr:0x02020f68
 _Z10GetLoopFgmP11CaptureLineii kind:function(arm,size=0x70) addr:0x020210c0
-_Z16AddCharacterLoopP11CaptureLineiP18UnkStruct_020346f0Pii kind:function(arm,size=0x32c) addr:0x02021130
+_Z16AddCharacterLoopP11CaptureLineiP7PokemonPii kind:function(arm,size=0x32c) addr:0x02021130
 _ZN3Map8vfunc_50EP12Unk02003260Ai kind:function(thumb,size=0x2) addr:0x0202145c
 _Z23AddLoopAroundCharactersP11CaptureLineP12Unk02022808Bi kind:function(arm,size=0x2dc) addr:0x02021460
 _Z13DrawLineLoopsP11CaptureLine kind:function(arm,size=0xf4) addr:0x0202173c
@@ -1431,17 +1431,17 @@ _Z18DrawCaptureNumbersP16CaptureNumberMgr kind:function(thumb,size=0x98) addr:0x
 _Z17DrawCaptureDigitsP16CaptureNumberMgrP13CaptureNumberi kind:function(thumb,size=0x60) addr:0x020282c0
 _Z21AdvanceCaptureNumbersP16CaptureNumberMgr kind:function(thumb,size=0x50) addr:0x02028320
 _Z25AdvanceCaptureCountNumberP16CaptureNumberMgrP13CaptureNumber kind:function(thumb,size=0x158) addr:0x02028370
-_ZN18UnkStruct_020346f013func_020284c8Ev kind:function(thumb,size=0xc) addr:0x020284c8
+_ZN7Pokemon13func_020284c8Ev kind:function(thumb,size=0xc) addr:0x020284c8
 _Z16AdvanceCaptureOkP16CaptureNumberMgrP13CaptureNumber kind:function(thumb,size=0xa8) addr:0x020284d4
 _Z16SetCaptureDigitsP16CaptureNumberMgrP13CaptureNumberP4Vec3ih kind:function(thumb,size=0x194) addr:0x0202857c
 _Z20AdvanceCaptureDigitsP16CaptureNumberMgrP13CaptureNumberii kind:function(thumb,size=0x70) addr:0x02028710
 _Z18PlaceCaptureDigitsP16CaptureNumberMgrP13CaptureNumberP4Vec3ih kind:function(thumb,size=0x7c) addr:0x02028780
 _Z19ComputeDigitOffsetXji kind:function(thumb,size=0x16) addr:0x020287fc
-_Z13ShowCaptureOkP16CaptureNumberMgrP18UnkStruct_020346f0 kind:function(thumb,size=0x9c) addr:0x02028814
-_Z17ShowCaptureNumberP16CaptureNumberMgrP18UnkStruct_020346f0 kind:function(thumb,size=0x74) addr:0x020288b0
-_Z18StartCaptureNumberP16CaptureNumberMgrP13CaptureNumberP18UnkStruct_020346f0i kind:function(thumb,size=0xf0) addr:0x02028924
+_Z13ShowCaptureOkP16CaptureNumberMgrP7Pokemon kind:function(thumb,size=0x9c) addr:0x02028814
+_Z17ShowCaptureNumberP16CaptureNumberMgrP7Pokemon kind:function(thumb,size=0x74) addr:0x020288b0
+_Z18StartCaptureNumberP16CaptureNumberMgrP13CaptureNumberP7Pokemoni kind:function(thumb,size=0xf0) addr:0x02028924
 _Z19ClampNumberPositionP4Vec3ji kind:function(thumb,size=0x60) addr:0x02028a14
-_Z17GetNumberPositionP16CaptureNumberMgrP4Vec3P18UnkStruct_020346f0 kind:function(thumb,size=0xa0) addr:0x02028a74
+_Z17GetNumberPositionP16CaptureNumberMgrP4Vec3P7Pokemon kind:function(thumb,size=0xa0) addr:0x02028a74
 _Z16GetNumberOffsetYP16CaptureNumberMgr kind:function(thumb,size=0x8) addr:0x02028b14
 _ZN16CaptureNumberMgrC1Ev kind:function(thumb,size=0x78) addr:0x02028b1c
 _ZN13CaptureNumberC1Ev kind:function(thumb,size=0xa8) addr:0x02028b94
@@ -1611,7 +1611,7 @@ _ZN7Pokemon13func_020022ecEv kind:function(thumb,size=0xc) addr:0x0202c5a0
 _ZN7Pokemon13func_020023fcEv kind:function(thumb,size=0xc) addr:0x0202c5ac
 _ZN7Pokemon13func_020024a0Ev kind:function(thumb,size=0xc) addr:0x0202c5b8
 _ZN7Pokemon13func_02002494Ei kind:function(thumb,size=0x14) addr:0x0202c5c4
-_ZN7Pokemon13func_02002300Ei kind:function(thumb,size=0x10) addr:0x0202c5d8
+_ZN7Pokemon13func_02002300Ev kind:function(thumb,size=0x10) addr:0x0202c5d8
 _ZN7Pokemon13func_02002304Ev kind:function(thumb,size=0x10) addr:0x0202c5e8
 _ZN7Pokemon13func_02002344Ev kind:function(thumb,size=0x10) addr:0x0202c5f8
 _ZN7Pokemon13func_02002348Ev kind:function(thumb,size=0x10) addr:0x0202c608
@@ -1632,9 +1632,9 @@ _Z21UpdatePokemonMovementP11PokemonList kind:function(arm,size=0x2c) addr:0x0202
 _Z18AnimatePokemonListP11PokemonList kind:function(arm,size=0x4c) addr:0x0202c938
 _Z17UpdatePokemonListP11PokemonList kind:function(arm,size=0xa4) addr:0x0202c984
 _ZN7Pokemon13func_0200465cEv kind:function(arm,size=0x108) addr:0x0202ca28
-_Z21DrawPokemonTrailImageP18UnkStruct_020346f0ii kind:function(thumb,size=0xbc) addr:0x0202cb30
-_Z11DrawPokemonP18UnkStruct_020346f0 kind:function(thumb,size=0x17c) addr:0x0202cbec
-_Z17SetPokemonSpeciesP18UnkStruct_020346f0i kind:function(thumb,size=0x2cc) addr:0x0202cd68
+_Z21DrawPokemonTrailImageP7Pokemonii kind:function(thumb,size=0xbc) addr:0x0202cb30
+_Z11DrawPokemonP7Pokemon kind:function(thumb,size=0x17c) addr:0x0202cbec
+_Z17SetPokemonSpeciesP7Pokemoni kind:function(thumb,size=0x2cc) addr:0x0202cd68
 _ZN7PokemonD0Ev kind:function(thumb,size=0xec) addr:0x0202d034
 _ZN7PokemonD1Ev kind:function(thumb,size=0xec) addr:0x0202d120
 _ZN7PokemonC1EP12Unk02040018SP3Map kind:function(thumb,size=0x9e0) addr:0x0202d20c
@@ -1665,442 +1665,442 @@ _ZThn836_N7PokemonD0Ev kind:function(arm,size=0x10) addr:0x0202dee8 weak
 _ZThn836_N7PokemonD1Ev kind:function(arm,size=0x10) addr:0x0202def8 weak
 _ZThn1152_N7PokemonD1Ev kind:function(arm,size=0x10) addr:0x0202df08 weak
 _ZThn1152_N7PokemonD0Ev kind:function(arm,size=0x10) addr:0x0202df18 weak
-_Z18RunTowardHitSourceP18UnkStruct_020346f0P11Unk020655e0S0_ kind:function(thumb,size=0x6c) addr:0x0202df28
-_Z19ApplyPokemonHitAreaP18UnkStruct_020346f0P7HitArea kind:function(thumb,size=0xc) addr:0x0202df94
-_Z26CollidePokemonWithHitAreasP18UnkStruct_020346f0 kind:function(thumb,size=0xf4) addr:0x0202dfa0
+_Z18RunTowardHitSourceP7PokemonP11Unk020655e0S0_ kind:function(thumb,size=0x6c) addr:0x0202df28
+_Z19ApplyPokemonHitAreaP7PokemonP7HitArea kind:function(thumb,size=0xc) addr:0x0202df94
+_Z26CollidePokemonWithHitAreasP7Pokemon kind:function(thumb,size=0xf4) addr:0x0202dfa0
 _ZN7Pokemon7func_v2EP10CollCommon kind:function(thumb,size=0xac) addr:0x0202e094
 _ZN7Pokemon13func_02003e88Ei kind:function(thumb,size=0x90) addr:0x0202e140
 _ZN7Pokemon8vfunc_14Ev kind:function(thumb,size=0x114) addr:0x0202e1d0
 _ZN7Pokemon8func_v70Eii kind:function(thumb,size=0x54) addr:0x0202e2e4
-_ZN18UnkStruct_020346f022UpdateAimedEffectStateEP4Vec3 kind:function(thumb,size=0x148) addr:0x0202e338
-_ZN18UnkStruct_020346f022UpdateSpawnFlanksStateEP4Vec3 kind:function(thumb,size=0x14c) addr:0x0202e480
-_ZN18UnkStruct_020346f028UpdateStartEffectSeriesStateEP4Vec3 kind:function(thumb,size=0x64) addr:0x0202e5cc
-_ZN18UnkStruct_020346f023UpdateRandomEffectStateEP4Vec3 kind:function(thumb,size=0x208) addr:0x0202e630
-_ZN18UnkStruct_020346f021UpdateNewSpeciesStateEP4Vec3 kind:function(thumb,size=0x18c) addr:0x0202e838
-_ZN18UnkStruct_020346f024UpdateTurningEffectStateEP4Vec3 kind:function(thumb,size=0x104) addr:0x0202e9c4
-_ZN18UnkStruct_020346f023UpdatePulseKiriOffStateEP4Vec3 kind:function(thumb,size=0x148) addr:0x0202eac8
-_ZN18UnkStruct_020346f022UpdatePulseKiriOnStateEP4Vec3 kind:function(thumb,size=0xb8) addr:0x0202ec10
-_ZN18UnkStruct_020346f020UpdateDropShakeStateEP4Vec3 kind:function(thumb,size=0x224) addr:0x0202ecc8
-_ZN18UnkStruct_020346f016UpdateShakeStateEP4Vec3 kind:function(thumb,size=0x110) addr:0x0202eeec
-_ZN18UnkStruct_020346f021UpdateOutAndBackStateEP4Vec3 kind:function(thumb,size=0x160) addr:0x0202effc
-_ZN18UnkStruct_020346f020UpdateTransformStateEP4Vec3 kind:function(thumb,size=0x98) addr:0x0202f15c
-_ZN18UnkStruct_020346f020UpdateHiddenRunStateEP4Vec3 kind:function(thumb,size=0x120) addr:0x0202f1f4
-_ZN18UnkStruct_020346f019UpdateCirclingStateEP4Vec3 kind:function(thumb,size=0x278) addr:0x0202f314
-_ZN18UnkStruct_020346f020UpdateSpawnPairStateEP4Vec3 kind:function(thumb,size=0x188) addr:0x0202f58c
-_ZN18UnkStruct_020346f018UpdateLandingStateEP4Vec3 kind:function(thumb,size=0x100) addr:0x0202f714
-_ZN18UnkStruct_020346f019UpdateFadeMoveStateEP4Vec3 kind:function(thumb,size=0xd8) addr:0x0202f814
-_ZN18UnkStruct_020346f018UpdateLeapOutStateEP4Vec3 kind:function(thumb,size=0x34c) addr:0x0202f8ec
-_ZN18UnkStruct_020346f017UpdateEmergeStateEP4Vec3 kind:function(thumb,size=0x13c) addr:0x0202fc38
-_ZN18UnkStruct_020346f015UpdateSinkStateEP4Vec3 kind:function(thumb,size=0xe8) addr:0x0202fd74
-_ZN18UnkStruct_020346f020UpdatePeekDelayStateEP4Vec3 kind:function(thumb,size=0x3c) addr:0x0202fe5c
-_ZN18UnkStruct_020346f018UpdatePeekOutStateEP4Vec3 kind:function(thumb,size=0x94) addr:0x0202fe98
-_ZN18UnkStruct_020346f025UpdateJumpThenRunOffStateEP4Vec3 kind:function(thumb,size=0x98) addr:0x0202ff2c
-_ZN18UnkStruct_020346f019UpdateRiseAwayStateEP4Vec3 kind:function(thumb,size=0xb8) addr:0x0202ffc4
-_ZN18UnkStruct_020346f022UpdateRunToPlayerStateEP4Vec3 kind:function(thumb,size=0xa4) addr:0x0203007c
-_ZN18UnkStruct_020346f013UpdateState76EP4Vec3 kind:function(thumb,size=0x1e8) addr:0x02030120
-_ZN18UnkStruct_020346f019UpdateJumpSpinStateEP4Vec3 kind:function(thumb,size=0x114) addr:0x02030308
-_ZN18UnkStruct_020346f025UpdateFollowerTargetStateEP4Vec3 kind:function(thumb,size=0x22c) addr:0x0203041c
-_ZN18UnkStruct_020346f013UpdateState42EP4Vec3 kind:function(thumb,size=0x3c) addr:0x02030648
-_ZN18UnkStruct_020346f013UpdateState41EP4Vec3 kind:function(thumb,size=0x98) addr:0x02030684
-_ZN18UnkStruct_020346f013UpdateState40EP4Vec3 kind:function(thumb,size=0x90) addr:0x0203071c
-_ZN18UnkStruct_020346f024UpdatePolygonEffectStateEP4Vec3 kind:function(thumb,size=0x1d0) addr:0x020307ac
-_ZN18UnkStruct_020346f013UpdateState39EP4Vec3 kind:function(thumb,size=0xa4) addr:0x0203097c
-_ZN18UnkStruct_020346f013UpdateState37EP4Vec3 kind:function(thumb,size=0x58) addr:0x02030a20
-_ZN18UnkStruct_020346f019UpdateRunAheadStateEP4Vec3 kind:function(thumb,size=0xfc) addr:0x02030a78
-_ZN18UnkStruct_020346f023UpdateActionEffectStateEP4Vec3 kind:function(thumb,size=0x6c) addr:0x02030b74
-_ZN18UnkStruct_020346f013UpdateState34EP4Vec3 kind:function(thumb,size=0x184) addr:0x02030be0
-_ZN18UnkStruct_020346f016UpdateShrinkBackEv kind:function(thumb,size=0x84) addr:0x02030d64
-_ZN18UnkStruct_020346f015GetNextGrowSizeEi kind:function(thumb,size=0x44) addr:0x02030de8
-_ZN18UnkStruct_020346f015GetGrowStepSizeEi kind:function(thumb,size=0x20) addr:0x02030e2c
-_ZN18UnkStruct_020346f015UpdateGrowStateEP4Vec3 kind:function(thumb,size=0xc0) addr:0x02030e4c
-_ZN18UnkStruct_020346f013UpdateState32EP4Vec3 kind:function(thumb,size=0x128) addr:0x02030f0c
-_ZN18UnkStruct_020346f024StateFindNearestFollowerEv kind:function(thumb,size=0xc8) addr:0x02031034
-_ZN18UnkStruct_020346f013UpdateState28EP4Vec3 kind:function(thumb,size=0x1dc) addr:0x020310fc
-_ZN18UnkStruct_020346f021UpdateGroupLeadershipEv kind:function(thumb,size=0x16c) addr:0x020312d8
-_ZN18UnkStruct_020346f023UpdateFollowLeaderStateEP4Vec3 kind:function(thumb,size=0x1f8) addr:0x02031444
-_ZN18UnkStruct_020346f021UpdateReturnHomeStateEP4Vec3 kind:function(thumb,size=0x2b0) addr:0x0203163c
-_ZN18UnkStruct_020346f021UpdateRunHalfwayStateEP4Vec3 kind:function(thumb,size=0xf0) addr:0x020318ec
-_ZN18UnkStruct_020346f018UpdateRetreatStateEP4Vec3 kind:function(thumb,size=0x514) addr:0x020319dc
-_ZN18UnkStruct_020346f013func_02031ef0EP4Vec3 kind:function(thumb,size=0x490) addr:0x02031ef0
-_ZN18UnkStruct_020346f013func_02032380EP4Vec3 kind:function(thumb,size=0x100) addr:0x02032380
-_ZN18UnkStruct_020346f013func_02032480EP4Vec3 kind:function(thumb,size=0x3d4) addr:0x02032480
-_ZN18UnkStruct_020346f013func_02032854EP4Vec3 kind:function(thumb,size=0x1dc) addr:0x02032854
-_ZN18UnkStruct_020346f013func_02032a30EP4Vec3 kind:function(thumb,size=0x94) addr:0x02032a30
-_ZN18UnkStruct_020346f013func_02032ac4EP4Vec3 kind:function(thumb,size=0xa8) addr:0x02032ac4
-_ZN18UnkStruct_020346f013func_02032b6cEP4Vec3 kind:function(thumb,size=0xb4) addr:0x02032b6c
-_ZN18UnkStruct_020346f013func_02032c20EP4Vec3 kind:function(thumb,size=0x158) addr:0x02032c20
-_ZN18UnkStruct_020346f013func_02032d78EP4Vec3 kind:function(thumb,size=0xd8) addr:0x02032d78
-_ZN18UnkStruct_020346f013func_02032e50EP4Vec3 kind:function(thumb,size=0x21c) addr:0x02032e50
-_ZN18UnkStruct_020346f013func_0203306cEP4Vec3 kind:function(thumb,size=0x1d8) addr:0x0203306c
-_ZN18UnkStruct_020346f013func_02033244EP4Vec3 kind:function(thumb,size=0x44) addr:0x02033244
-_ZN18UnkStruct_020346f013func_02033288EP4Vec3 kind:function(thumb,size=0x8) addr:0x02033288
-_ZN18UnkStruct_020346f013func_02033290EP4Vec3 kind:function(thumb,size=0xdc) addr:0x02033290
-_ZN18UnkStruct_020346f025UpdateOrbitingEffectStateEP4Vec3 kind:function(thumb,size=0x18c) addr:0x0203336c
-_ZN18UnkStruct_020346f013UpdateState63EP4Vec3 kind:function(thumb,size=0xbc) addr:0x020334f8
-_ZN18UnkStruct_020346f013UpdateState61EP4Vec3 kind:function(thumb,size=0xdc) addr:0x020335b4
-_ZN18UnkStruct_020346f013UpdateState60EP4Vec3 kind:function(thumb,size=0x140) addr:0x02033690
-_ZN18UnkStruct_020346f013UpdateState59EP4Vec3 kind:function(thumb,size=0x168) addr:0x020337d0
-_ZN18UnkStruct_020346f018UpdateHopBackStateEP4Vec3 kind:function(thumb,size=0x1b0) addr:0x02033938
-_ZN18UnkStruct_020346f021UpdateHopThenRunStateEP4Vec3 kind:function(thumb,size=0x168) addr:0x02033ae8
-_ZN18UnkStruct_020346f023UpdateAnimThenRestStateEP4Vec3 kind:function(thumb,size=0x28) addr:0x02033c50
-_ZN18UnkStruct_020346f021UpdateHoldOthersStateEP4Vec3 kind:function(thumb,size=0x378) addr:0x02033c78
+_ZN7Pokemon22UpdateAimedEffectStateEP4Vec3 kind:function(thumb,size=0x148) addr:0x0202e338
+_ZN7Pokemon22UpdateSpawnFlanksStateEP4Vec3 kind:function(thumb,size=0x14c) addr:0x0202e480
+_ZN7Pokemon28UpdateStartEffectSeriesStateEP4Vec3 kind:function(thumb,size=0x64) addr:0x0202e5cc
+_ZN7Pokemon23UpdateRandomEffectStateEP4Vec3 kind:function(thumb,size=0x208) addr:0x0202e630
+_ZN7Pokemon21UpdateNewSpeciesStateEP4Vec3 kind:function(thumb,size=0x18c) addr:0x0202e838
+_ZN7Pokemon24UpdateTurningEffectStateEP4Vec3 kind:function(thumb,size=0x104) addr:0x0202e9c4
+_ZN7Pokemon23UpdatePulseKiriOffStateEP4Vec3 kind:function(thumb,size=0x148) addr:0x0202eac8
+_ZN7Pokemon22UpdatePulseKiriOnStateEP4Vec3 kind:function(thumb,size=0xb8) addr:0x0202ec10
+_ZN7Pokemon20UpdateDropShakeStateEP4Vec3 kind:function(thumb,size=0x224) addr:0x0202ecc8
+_ZN7Pokemon16UpdateShakeStateEP4Vec3 kind:function(thumb,size=0x110) addr:0x0202eeec
+_ZN7Pokemon21UpdateOutAndBackStateEP4Vec3 kind:function(thumb,size=0x160) addr:0x0202effc
+_ZN7Pokemon20UpdateTransformStateEP4Vec3 kind:function(thumb,size=0x98) addr:0x0202f15c
+_ZN7Pokemon20UpdateHiddenRunStateEP4Vec3 kind:function(thumb,size=0x120) addr:0x0202f1f4
+_ZN7Pokemon19UpdateCirclingStateEP4Vec3 kind:function(thumb,size=0x278) addr:0x0202f314
+_ZN7Pokemon20UpdateSpawnPairStateEP4Vec3 kind:function(thumb,size=0x188) addr:0x0202f58c
+_ZN7Pokemon18UpdateLandingStateEP4Vec3 kind:function(thumb,size=0x100) addr:0x0202f714
+_ZN7Pokemon19UpdateFadeMoveStateEP4Vec3 kind:function(thumb,size=0xd8) addr:0x0202f814
+_ZN7Pokemon18UpdateLeapOutStateEP4Vec3 kind:function(thumb,size=0x34c) addr:0x0202f8ec
+_ZN7Pokemon17UpdateEmergeStateEP4Vec3 kind:function(thumb,size=0x13c) addr:0x0202fc38
+_ZN7Pokemon15UpdateSinkStateEP4Vec3 kind:function(thumb,size=0xe8) addr:0x0202fd74
+_ZN7Pokemon20UpdatePeekDelayStateEP4Vec3 kind:function(thumb,size=0x3c) addr:0x0202fe5c
+_ZN7Pokemon18UpdatePeekOutStateEP4Vec3 kind:function(thumb,size=0x94) addr:0x0202fe98
+_ZN7Pokemon25UpdateJumpThenRunOffStateEP4Vec3 kind:function(thumb,size=0x98) addr:0x0202ff2c
+_ZN7Pokemon19UpdateRiseAwayStateEP4Vec3 kind:function(thumb,size=0xb8) addr:0x0202ffc4
+_ZN7Pokemon22UpdateRunToPlayerStateEP4Vec3 kind:function(thumb,size=0xa4) addr:0x0203007c
+_ZN7Pokemon13UpdateState76EP4Vec3 kind:function(thumb,size=0x1e8) addr:0x02030120
+_ZN7Pokemon19UpdateJumpSpinStateEP4Vec3 kind:function(thumb,size=0x114) addr:0x02030308
+_ZN7Pokemon25UpdateFollowerTargetStateEP4Vec3 kind:function(thumb,size=0x22c) addr:0x0203041c
+_ZN7Pokemon13UpdateState42EP4Vec3 kind:function(thumb,size=0x3c) addr:0x02030648
+_ZN7Pokemon13UpdateState41EP4Vec3 kind:function(thumb,size=0x98) addr:0x02030684
+_ZN7Pokemon13UpdateState40EP4Vec3 kind:function(thumb,size=0x90) addr:0x0203071c
+_ZN7Pokemon24UpdatePolygonEffectStateEP4Vec3 kind:function(thumb,size=0x1d0) addr:0x020307ac
+_ZN7Pokemon13UpdateState39EP4Vec3 kind:function(thumb,size=0xa4) addr:0x0203097c
+_ZN7Pokemon13UpdateState37EP4Vec3 kind:function(thumb,size=0x58) addr:0x02030a20
+_ZN7Pokemon19UpdateRunAheadStateEP4Vec3 kind:function(thumb,size=0xfc) addr:0x02030a78
+_ZN7Pokemon23UpdateActionEffectStateEP4Vec3 kind:function(thumb,size=0x6c) addr:0x02030b74
+_ZN7Pokemon13UpdateState34EP4Vec3 kind:function(thumb,size=0x184) addr:0x02030be0
+_ZN7Pokemon16UpdateShrinkBackEv kind:function(thumb,size=0x84) addr:0x02030d64
+_ZN7Pokemon15GetNextGrowSizeEi kind:function(thumb,size=0x44) addr:0x02030de8
+_ZN7Pokemon15GetGrowStepSizeEi kind:function(thumb,size=0x20) addr:0x02030e2c
+_ZN7Pokemon15UpdateGrowStateEP4Vec3 kind:function(thumb,size=0xc0) addr:0x02030e4c
+_ZN7Pokemon13UpdateState32EP4Vec3 kind:function(thumb,size=0x128) addr:0x02030f0c
+_ZN7Pokemon24StateFindNearestFollowerEv kind:function(thumb,size=0xc8) addr:0x02031034
+_ZN7Pokemon13UpdateState28EP4Vec3 kind:function(thumb,size=0x1dc) addr:0x020310fc
+_ZN7Pokemon21UpdateGroupLeadershipEv kind:function(thumb,size=0x16c) addr:0x020312d8
+_ZN7Pokemon23UpdateFollowLeaderStateEP4Vec3 kind:function(thumb,size=0x1f8) addr:0x02031444
+_ZN7Pokemon21UpdateReturnHomeStateEP4Vec3 kind:function(thumb,size=0x2b0) addr:0x0203163c
+_ZN7Pokemon21UpdateRunHalfwayStateEP4Vec3 kind:function(thumb,size=0xf0) addr:0x020318ec
+_ZN7Pokemon18UpdateRetreatStateEP4Vec3 kind:function(thumb,size=0x514) addr:0x020319dc
+_ZN7Pokemon13func_02031ef0EP4Vec3 kind:function(thumb,size=0x490) addr:0x02031ef0
+_ZN7Pokemon13func_02032380EP4Vec3 kind:function(thumb,size=0x100) addr:0x02032380
+_ZN7Pokemon13func_02032480EP4Vec3 kind:function(thumb,size=0x3d4) addr:0x02032480
+_ZN7Pokemon13func_02032854EP4Vec3 kind:function(thumb,size=0x1dc) addr:0x02032854
+_ZN7Pokemon13func_02032a30EP4Vec3 kind:function(thumb,size=0x94) addr:0x02032a30
+_ZN7Pokemon13func_02032ac4EP4Vec3 kind:function(thumb,size=0xa8) addr:0x02032ac4
+_ZN7Pokemon13func_02032b6cEP4Vec3 kind:function(thumb,size=0xb4) addr:0x02032b6c
+_ZN7Pokemon13func_02032c20EP4Vec3 kind:function(thumb,size=0x158) addr:0x02032c20
+_ZN7Pokemon13func_02032d78EP4Vec3 kind:function(thumb,size=0xd8) addr:0x02032d78
+_ZN7Pokemon13func_02032e50EP4Vec3 kind:function(thumb,size=0x21c) addr:0x02032e50
+_ZN7Pokemon13func_0203306cEP4Vec3 kind:function(thumb,size=0x1d8) addr:0x0203306c
+_ZN7Pokemon13func_02033244EP4Vec3 kind:function(thumb,size=0x44) addr:0x02033244
+_ZN7Pokemon13func_02033288EP4Vec3 kind:function(thumb,size=0x8) addr:0x02033288
+_ZN7Pokemon13func_02033290EP4Vec3 kind:function(thumb,size=0xdc) addr:0x02033290
+_ZN7Pokemon25UpdateOrbitingEffectStateEP4Vec3 kind:function(thumb,size=0x18c) addr:0x0203336c
+_ZN7Pokemon13UpdateState63EP4Vec3 kind:function(thumb,size=0xbc) addr:0x020334f8
+_ZN7Pokemon13UpdateState61EP4Vec3 kind:function(thumb,size=0xdc) addr:0x020335b4
+_ZN7Pokemon13UpdateState60EP4Vec3 kind:function(thumb,size=0x140) addr:0x02033690
+_ZN7Pokemon13UpdateState59EP4Vec3 kind:function(thumb,size=0x168) addr:0x020337d0
+_ZN7Pokemon18UpdateHopBackStateEP4Vec3 kind:function(thumb,size=0x1b0) addr:0x02033938
+_ZN7Pokemon21UpdateHopThenRunStateEP4Vec3 kind:function(thumb,size=0x168) addr:0x02033ae8
+_ZN7Pokemon23UpdateAnimThenRestStateEP4Vec3 kind:function(thumb,size=0x28) addr:0x02033c50
+_ZN7Pokemon21UpdateHoldOthersStateEP4Vec3 kind:function(thumb,size=0x378) addr:0x02033c78
 _ZN3Map8vfunc_63Ev kind:function(thumb,size=0x2) addr:0x02033ff0
 _ZN3Map8vfunc_64Ev kind:function(thumb,size=0x2) addr:0x02033ff4
-_ZN18UnkStruct_020346f023UpdateHpToLineTypeStateEP4Vec3 kind:function(thumb,size=0x2cc) addr:0x02033ff8
-_ZN3Map8vfunc_62EP18UnkStruct_020346f0 kind:function(thumb,size=0x2) addr:0x020342c4
-_ZN18UnkStruct_020346f017GetLineTypeHpCostEv kind:function(thumb,size=0x54) addr:0x020342c8
-_ZN18UnkStruct_020346f015UpdateHealStateEP4Vec3 kind:function(thumb,size=0x3d4) addr:0x0203431c
-_ZN18UnkStruct_020346f013func_020346f0EP4Vec3 kind:function(thumb,size=0x2b8) addr:0x020346f0
-_ZN18UnkStruct_020346f013func_020349a8EP4Vec3 kind:function(thumb,size=0x2c) addr:0x020349a8
-_ZN18UnkStruct_020346f013func_020349d4EP4Vec3 kind:function(thumb,size=0x70) addr:0x020349d4
-_ZN18UnkStruct_020346f013func_02034a44EP4Vec3 kind:function(thumb,size=0x6c) addr:0x02034a44
-_ZN18UnkStruct_020346f013func_02034ab0Ev kind:function(thumb,size=0x18) addr:0x02034ab0
-_ZN18UnkStruct_020346f013func_02034ac8Ev kind:function(thumb,size=0x104) addr:0x02034ac8
-_ZN18UnkStruct_020346f013func_02034bccEP4Vec3 kind:function(thumb,size=0xd4) addr:0x02034bcc
-_ZN18UnkStruct_020346f013func_02034ca0EP4Vec3 kind:function(thumb,size=0x148) addr:0x02034ca0
-_ZN18UnkStruct_020346f013func_02034de8EP4Vec3 kind:function(thumb,size=0x190) addr:0x02034de8
-_ZN18UnkStruct_020346f013func_02034f78EP4Vec3 kind:function(thumb,size=0x1e4) addr:0x02034f78
-_ZN18UnkStruct_020346f013func_0203515cEP4Vec3 kind:function(thumb,size=0xd4) addr:0x0203515c
-_ZN18UnkStruct_020346f013func_02035230EP4Vec3 kind:function(thumb,size=0x3c) addr:0x02035230
-_ZN18UnkStruct_020346f013func_0203526cEP4Vec3 kind:function(thumb,size=0x160) addr:0x0203526c
-_ZN18UnkStruct_020346f013func_020353ccEP4Vec3 kind:function(thumb,size=0x1d8) addr:0x020353cc
-_ZN18UnkStruct_020346f013func_020355a4Ev kind:function(thumb,size=0x8c) addr:0x020355a4
-_ZN18UnkStruct_020346f013func_02035630Ev kind:function(thumb,size=0x48) addr:0x02035630
-_ZN18UnkStruct_020346f013func_02035678Ev kind:function(thumb,size=0xe4) addr:0x02035678
+_ZN7Pokemon23UpdateHpToLineTypeStateEP4Vec3 kind:function(thumb,size=0x2cc) addr:0x02033ff8
+_ZN3Map8vfunc_62EP7Pokemon kind:function(thumb,size=0x2) addr:0x020342c4
+_ZN7Pokemon17GetLineTypeHpCostEv kind:function(thumb,size=0x54) addr:0x020342c8
+_ZN7Pokemon15UpdateHealStateEP4Vec3 kind:function(thumb,size=0x3d4) addr:0x0203431c
+_ZN7Pokemon13func_020346f0EP4Vec3 kind:function(thumb,size=0x2b8) addr:0x020346f0
+_ZN7Pokemon13func_020349a8EP4Vec3 kind:function(thumb,size=0x2c) addr:0x020349a8
+_ZN7Pokemon13func_020349d4EP4Vec3 kind:function(thumb,size=0x70) addr:0x020349d4
+_ZN7Pokemon13func_02034a44EP4Vec3 kind:function(thumb,size=0x6c) addr:0x02034a44
+_ZN7Pokemon13func_02034ab0Ev kind:function(thumb,size=0x18) addr:0x02034ab0
+_ZN7Pokemon13func_02034ac8Ev kind:function(thumb,size=0x104) addr:0x02034ac8
+_ZN7Pokemon13func_02034bccEP4Vec3 kind:function(thumb,size=0xd4) addr:0x02034bcc
+_ZN7Pokemon13func_02034ca0EP4Vec3 kind:function(thumb,size=0x148) addr:0x02034ca0
+_ZN7Pokemon13func_02034de8EP4Vec3 kind:function(thumb,size=0x190) addr:0x02034de8
+_ZN7Pokemon13func_02034f78EP4Vec3 kind:function(thumb,size=0x1e4) addr:0x02034f78
+_ZN7Pokemon13func_0203515cEP4Vec3 kind:function(thumb,size=0xd4) addr:0x0203515c
+_ZN7Pokemon13func_02035230EP4Vec3 kind:function(thumb,size=0x3c) addr:0x02035230
+_ZN7Pokemon13func_0203526cEP4Vec3 kind:function(thumb,size=0x160) addr:0x0203526c
+_ZN7Pokemon13func_020353ccEP4Vec3 kind:function(thumb,size=0x1d8) addr:0x020353cc
+_ZN7Pokemon13func_020355a4Ev kind:function(thumb,size=0x8c) addr:0x020355a4
+_ZN7Pokemon13func_02035630Ev kind:function(thumb,size=0x48) addr:0x02035630
+_ZN7Pokemon13func_02035678Ev kind:function(thumb,size=0xe4) addr:0x02035678
 _ZN3Map8vfunc_51Ev kind:function(thumb,size=0x2) addr:0x0203575c
-_ZN18UnkStruct_020346f013func_02035760EP4Vec3 kind:function(thumb,size=0x7dc) addr:0x02035760
+_ZN7Pokemon13func_02035760EP4Vec3 kind:function(thumb,size=0x7dc) addr:0x02035760
 _ZN3Map8vfunc_42Ev kind:function(thumb,size=0x4) addr:0x02035f3c
-_ZN18UnkStruct_020346f013func_02035f40EP4Vec3 kind:function(thumb,size=0x2e0) addr:0x02035f40
-_ZN18UnkStruct_020346f013func_02036220EP4Vec3 kind:function(thumb,size=0xc8) addr:0x02036220
-_ZN18UnkStruct_020346f013func_020362e8EP4Vec3 kind:function(thumb,size=0xb4) addr:0x020362e8
-_ZN18UnkStruct_020346f013func_0203639cEP4Vec3 kind:function(thumb,size=0x2e8) addr:0x0203639c
-_ZN18UnkStruct_020346f013func_02036684EP4Vec3i kind:function(thumb,size=0x406) addr:0x02036684
-_ZN18UnkStruct_020346f013func_02036a8cEv kind:function(thumb,size=0x37c) addr:0x02036a8c
-_ZN18UnkStruct_020346f013func_02036e08EP4Vec3 kind:function(thumb,size=0x174) addr:0x02036e08
-_ZN18UnkStruct_020346f013func_02036f7cEP4Vec3 kind:function(thumb,size=0x314) addr:0x02036f7c
-_ZN18UnkStruct_020346f015UpdateJumpStateEP4Vec3 kind:function(thumb,size=0x170) addr:0x02037290
-_ZN18UnkStruct_020346f015UpdateFallStateEP4Vec3 kind:function(thumb,size=0x10c) addr:0x02037400
-_ZN18UnkStruct_020346f022UpdateTurnToFocusStateEP4Vec3 kind:function(thumb,size=0xe4) addr:0x0203750c
-_ZN18UnkStruct_020346f017SpawnRecordEffectEP12Unk0206a318CiP4Vec3S3_ kind:function(thumb,size=0x2e0) addr:0x020375f0
-_ZN18UnkStruct_020346f023UpdateRecordEffectStateEP4Vec3 kind:function(thumb,size=0x580) addr:0x020378d0
-_ZN18UnkStruct_020346f018UpdateAirRestStateEP4Vec3 kind:function(thumb,size=0x1d8) addr:0x02037e50
-_ZN18UnkStruct_020346f018TryStartRestActionEv kind:function(thumb,size=0xcc) addr:0x02038028
-_ZN18UnkStruct_020346f013ShouldEndRestEv kind:function(thumb,size=0x40) addr:0x020380f4
-_ZN18UnkStruct_020346f021UpdateGroundRestStateEP4Vec3 kind:function(thumb,size=0x260) addr:0x02038134
-_ZN18UnkStruct_020346f034UpdateOvershootTargetAndClearCountEv kind:function(thumb,size=0x134) addr:0x02038394
-_ZN18UnkStruct_020346f016AdvanceMoveStateEP4Vec3 kind:function(thumb,size=0x5b0) addr:0x020384c8
-_ZN18UnkStruct_020346f016AdvancePlainMoveEP4Vec3i kind:function(thumb,size=0xcc) addr:0x02038a78
-_ZN18UnkStruct_020346f023AdvanceSteadyHeightMoveEP4Vec3i kind:function(thumb,size=0x388) addr:0x02038b44
-_ZN18UnkStruct_020346f013NextBobOffsetEi kind:function(thumb,size=0x100) addr:0x02038ecc
-_ZN18UnkStruct_020346f014AdvanceBobMoveEP4Vec3i kind:function(thumb,size=0x300) addr:0x02038fcc
-_ZN18UnkStruct_020346f016AdvanceHoverMoveEP4Vec3i kind:function(thumb,size=0x1f8) addr:0x020392cc
-_ZN18UnkStruct_020346f022AdvanceRiseAndFallMoveEP4Vec3i kind:function(thumb,size=0x20c) addr:0x020394c4
-_ZN18UnkStruct_020346f016AdvanceSlopeMoveEP4Vec3i kind:function(thumb,size=0x2f8) addr:0x020396d0
-_ZN18UnkStruct_020346f016AdvanceGlideMoveEP4Vec3i kind:function(thumb,size=0x284) addr:0x020399c8
-_ZN18UnkStruct_020346f017AdvanceZigzagMoveEP4Vec3i kind:function(thumb,size=0x160) addr:0x02039c4c
-_ZN18UnkStruct_020346f016AdvanceWeaveMoveEP4Vec3i kind:function(thumb,size=0x12c) addr:0x02039dac
-_ZN18UnkStruct_020346f017AdvanceFacingMoveEP4Vec3i kind:function(thumb,size=0x38) addr:0x02039ed8
-_ZN18UnkStruct_020346f017AdvanceSwerveMoveEP4Vec3i kind:function(thumb,size=0x1a8) addr:0x02039f10
-_ZN18UnkStruct_020346f018AdvanceSlowingMoveEP4Vec3i kind:function(thumb,size=0x128) addr:0x0203a0b8
-_ZN18UnkStruct_020346f015AdvanceJumpMoveEP4Vec3i kind:function(thumb,size=0x188) addr:0x0203a1e0
-_ZN18UnkStruct_020346f015AdvanceWalkMoveEP4Vec3i kind:function(thumb,size=0x174) addr:0x0203a368
-_ZN18UnkStruct_020346f016UpdateMoveEffectEv kind:function(thumb,size=0x70) addr:0x0203a4dc
-_ZN18UnkStruct_020346f019SetState11AnimationEv kind:function(thumb,size=0x58) addr:0x0203a54c
-_ZN18UnkStruct_020346f022DecrementRetargetTimerEv kind:function(thumb,size=0x2c) addr:0x0203a5a4
-_ZN18UnkStruct_020346f014ResetMoveStateEv kind:function(thumb,size=0x48) addr:0x0203a5d0
-_ZN18UnkStruct_020346f011AdvanceMoveEP4Vec3i kind:function(thumb,size=0x304) addr:0x0203a618
-_ZN18UnkStruct_020346f014AddHeadingStepEP4Vec3ii kind:function(thumb,size=0x80) addr:0x0203a91c
-_ZN18UnkStruct_020346f09ApplyFallEP4Vec3 kind:function(thumb,size=0x6c) addr:0x0203a99c
-_ZN18UnkStruct_020346f018TryHoldOrEnterRestEv kind:function(thumb,size=0xb4) addr:0x0203aa08
-_ZN18UnkStruct_020346f018TryNearSightActionEv kind:function(thumb,size=0x118) addr:0x0203aabc
-_ZN18UnkStruct_020346f022TryAnyRangeSightActionEv kind:function(thumb,size=0x28) addr:0x0203abd4
-_ZN18UnkStruct_020346f020TryUrgentSightActionEv kind:function(thumb,size=0x134) addr:0x0203abfc
-_ZN18UnkStruct_020346f018TryReactToFollowerEv kind:function(thumb,size=0x34) addr:0x0203ad30
-_ZN18UnkStruct_020346f016TryKind0ReactionEi kind:function(thumb,size=0x164) addr:0x0203ad64
-_ZN18UnkStruct_020346f020TryTargetSightActionEiP4Vec3i kind:function(thumb,size=0x3cc) addr:0x0203aec8
-_ZN18UnkStruct_020346f026TryUrgentTargetSightActionEP4Vec3 kind:function(thumb,size=0x10c) addr:0x0203b294
-_ZN18UnkStruct_020346f016TryCloseReactionEi kind:function(thumb,size=0x34) addr:0x0203b3a0
-_ZN18UnkStruct_020346f013func_0203b3d4Ev kind:function(thumb,size=0x6c) addr:0x0203b3d4
-_ZN18UnkStruct_020346f016TryTimedReactionEP4Vec3 kind:function(thumb,size=0xc0) addr:0x0203b440
-_ZN18UnkStruct_020346f022TryReactToOtherInSightEv kind:function(thumb,size=0x34) addr:0x0203b500
-_ZN18UnkStruct_020346f016TryGroupReactionEv kind:function(thumb,size=0x124) addr:0x0203b534
-_ZN18UnkStruct_020346f016TryKind2ReactionEi kind:function(thumb,size=0xe8) addr:0x0203b658
-_ZN18UnkStruct_020346f014TryKind1FollowEi kind:function(thumb,size=0x144) addr:0x0203b740
-_ZN18UnkStruct_020346f08TryReactEi kind:function(thumb,size=0x84) addr:0x0203b884
-_ZN18UnkStruct_020346f018PickKind0IdleStateEv kind:function(thumb,size=0x1f8) addr:0x0203b908
-_ZN18UnkStruct_020346f017SetKind0IdleStateEv kind:function(thumb,size=0x40) addr:0x0203bb00
-_ZN18UnkStruct_020346f021PickRecordEffectStateEPt kind:function(thumb,size=0x4c) addr:0x0203bb40
-_ZN18UnkStruct_020346f016NopPickIdleStateEv kind:function(thumb,size=0x2) addr:0x0203bb8c
-_ZN18UnkStruct_020346f018PickKind2IdleStateEv kind:function(thumb,size=0x3b6) addr:0x0203bb90
-_ZN18UnkStruct_020346f017SetKind2IdleStateEv kind:function(thumb,size=0x5c) addr:0x0203bf48
-_Z13func_0203bfa4P18UnkStruct_020346f0 kind:function(thumb,size=0x298) addr:0x0203bfa4
-_Z13func_0203c23cP18UnkStruct_020346f0 kind:function(thumb,size=0x18c) addr:0x0203c23c
-_Z13func_0203c3c8P18UnkStruct_020346f0 kind:function(thumb,size=0x2a0) addr:0x0203c3c8
-_Z13func_0203c668P18UnkStruct_020346f0P4Vec3 kind:function(thumb,size=0x3b4) addr:0x0203c668
-_Z13func_0203ca1cP18UnkStruct_020346f0 kind:function(thumb,size=0x20c) addr:0x0203ca1c
-_Z13func_0203cc28P18UnkStruct_020346f0 kind:function(thumb,size=0x170) addr:0x0203cc28
-_Z13func_0203cd98P18UnkStruct_020346f0 kind:function(thumb,size=0xdc) addr:0x0203cd98
-_Z14TryWarpOffViewP18UnkStruct_020346f0 kind:function(thumb,size=0xbc) addr:0x0203ce74
-_Z17UpdateFollowPointP18UnkStruct_020346f0 kind:function(thumb,size=0x2bc) addr:0x0203cf30
-_Z21UpdateTimersAndFollowP18UnkStruct_020346f0 kind:function(thumb,size=0x308) addr:0x0203d1ec
-_Z18UpdateFacingPlayerP18UnkStruct_020346f0 kind:function(thumb,size=0x78) addr:0x0203d4f4
-_Z17UpdateBeforeStateP18UnkStruct_020346f0 kind:function(thumb,size=0x38) addr:0x0203d56c
-_Z20IsActionEffectActiveP18UnkStruct_020346f0 kind:function(thumb,size=0x20) addr:0x0203d5a4
-_Z16StopActionEffectP18UnkStruct_020346f0 kind:function(thumb,size=0x38) addr:0x0203d5c4
-_Z26DecrementActionEffectTimerP18UnkStruct_020346f0 kind:function(thumb,size=0x20) addr:0x0203d5fc
-_ZN18UnkStruct_020346f011AdvanceFadeEv kind:function(thumb,size=0x70) addr:0x0203d61c
-_ZN18UnkStruct_020346f020UpdateAlphaFadeOutInEv kind:function(thumb,size=0x7c) addr:0x0203d68c
-_ZN18UnkStruct_020346f018UpdateActionEffectEP4Vec3 kind:function(thumb,size=0x50) addr:0x0203d708
-_ZN18UnkStruct_020346f018UpdateOrbitEffectsEv kind:function(thumb,size=0x114) addr:0x0203d758
-_ZN18UnkStruct_020346f024UpdateHiddenGroundEffectEv kind:function(thumb,size=0x90) addr:0x0203d86c
-_ZN18UnkStruct_020346f019UpdateClipAndShadowEi kind:function(thumb,size=0x1a4) addr:0x0203d8fc
-_ZN18UnkStruct_020346f017UpdateShadowAlphaEv kind:function(thumb,size=0x6c) addr:0x0203daa0
-_ZN18UnkStruct_020346f020SpawnMoveKind9EffectEP4Vec3i kind:function(thumb,size=0x13c) addr:0x0203db0c
-_ZN18UnkStruct_020346f021SpawnMoveKind11EffectEP4Vec3 kind:function(thumb,size=0x19c) addr:0x0203dc48
-_ZN18UnkStruct_020346f027UpdateTerrainAndKindEffectsEP4Vec3 kind:function(thumb,size=0x2e8) addr:0x0203dde4
-_ZN18UnkStruct_020346f017UpdateMoveEffectsEP4Vec3 kind:function(thumb,size=0x64) addr:0x0203e0cc
-_ZN18UnkStruct_020346f017SpawnOrbitEffectsEv kind:function(thumb,size=0x78) addr:0x0203e130
-_ZN18UnkStruct_020346f018UpdateCurrentStateEv kind:function(thumb,size=0x674) addr:0x0203e1a8
-_ZN18UnkStruct_020346f021PickOtherInSightStateEv kind:function(thumb,size=0x108) addr:0x0203e81c
-_ZN18UnkStruct_020346f013func_0203e924Ev kind:function(thumb,size=0x28) addr:0x0203e924
-_ZN18UnkStruct_020346f011StopEffectsEv kind:function(thumb,size=0xd0) addr:0x0203e94c
-_ZN18UnkStruct_020346f08ApplyHitEjP11Unk020655e0 kind:function(thumb,size=0x808) addr:0x0203ea1c
-_ZN18UnkStruct_020346f010GetHitTimeEj kind:function(thumb,size=0x58) addr:0x0203f224
-_ZN18UnkStruct_020346f010GetHitRateEj kind:function(thumb,size=0xd8) addr:0x0203f27c
-_ZN18UnkStruct_020346f019TryStartActionStateEv kind:function(thumb,size=0x35c) addr:0x0203f354
-_ZN18UnkStruct_020346f019TryPickRandomTargetEv kind:function(thumb,size=0x54) addr:0x0203f6b0
-_ZN18UnkStruct_020346f017PickOtherAsTargetEv kind:function(thumb,size=0x134) addr:0x0203f704
+_ZN7Pokemon13func_02035f40EP4Vec3 kind:function(thumb,size=0x2e0) addr:0x02035f40
+_ZN7Pokemon13func_02036220EP4Vec3 kind:function(thumb,size=0xc8) addr:0x02036220
+_ZN7Pokemon13func_020362e8EP4Vec3 kind:function(thumb,size=0xb4) addr:0x020362e8
+_ZN7Pokemon13func_0203639cEP4Vec3 kind:function(thumb,size=0x2e8) addr:0x0203639c
+_ZN7Pokemon13func_02036684EP4Vec3i kind:function(thumb,size=0x406) addr:0x02036684
+_ZN7Pokemon13func_02036a8cEv kind:function(thumb,size=0x37c) addr:0x02036a8c
+_ZN7Pokemon13func_02036e08EP4Vec3 kind:function(thumb,size=0x174) addr:0x02036e08
+_ZN7Pokemon13func_02036f7cEP4Vec3 kind:function(thumb,size=0x314) addr:0x02036f7c
+_ZN7Pokemon15UpdateJumpStateEP4Vec3 kind:function(thumb,size=0x170) addr:0x02037290
+_ZN7Pokemon15UpdateFallStateEP4Vec3 kind:function(thumb,size=0x10c) addr:0x02037400
+_ZN7Pokemon22UpdateTurnToFocusStateEP4Vec3 kind:function(thumb,size=0xe4) addr:0x0203750c
+_ZN7Pokemon17SpawnRecordEffectEP12Unk0206a318CiP4Vec3S3_ kind:function(thumb,size=0x2e0) addr:0x020375f0
+_ZN7Pokemon23UpdateRecordEffectStateEP4Vec3 kind:function(thumb,size=0x580) addr:0x020378d0
+_ZN7Pokemon18UpdateAirRestStateEP4Vec3 kind:function(thumb,size=0x1d8) addr:0x02037e50
+_ZN7Pokemon18TryStartRestActionEv kind:function(thumb,size=0xcc) addr:0x02038028
+_ZN7Pokemon13ShouldEndRestEv kind:function(thumb,size=0x40) addr:0x020380f4
+_ZN7Pokemon21UpdateGroundRestStateEP4Vec3 kind:function(thumb,size=0x260) addr:0x02038134
+_ZN7Pokemon34UpdateOvershootTargetAndClearCountEv kind:function(thumb,size=0x134) addr:0x02038394
+_ZN7Pokemon16AdvanceMoveStateEP4Vec3 kind:function(thumb,size=0x5b0) addr:0x020384c8
+_ZN7Pokemon16AdvancePlainMoveEP4Vec3i kind:function(thumb,size=0xcc) addr:0x02038a78
+_ZN7Pokemon23AdvanceSteadyHeightMoveEP4Vec3i kind:function(thumb,size=0x388) addr:0x02038b44
+_ZN7Pokemon13NextBobOffsetEi kind:function(thumb,size=0x100) addr:0x02038ecc
+_ZN7Pokemon14AdvanceBobMoveEP4Vec3i kind:function(thumb,size=0x300) addr:0x02038fcc
+_ZN7Pokemon16AdvanceHoverMoveEP4Vec3i kind:function(thumb,size=0x1f8) addr:0x020392cc
+_ZN7Pokemon22AdvanceRiseAndFallMoveEP4Vec3i kind:function(thumb,size=0x20c) addr:0x020394c4
+_ZN7Pokemon16AdvanceSlopeMoveEP4Vec3i kind:function(thumb,size=0x2f8) addr:0x020396d0
+_ZN7Pokemon16AdvanceGlideMoveEP4Vec3i kind:function(thumb,size=0x284) addr:0x020399c8
+_ZN7Pokemon17AdvanceZigzagMoveEP4Vec3i kind:function(thumb,size=0x160) addr:0x02039c4c
+_ZN7Pokemon16AdvanceWeaveMoveEP4Vec3i kind:function(thumb,size=0x12c) addr:0x02039dac
+_ZN7Pokemon17AdvanceFacingMoveEP4Vec3i kind:function(thumb,size=0x38) addr:0x02039ed8
+_ZN7Pokemon17AdvanceSwerveMoveEP4Vec3i kind:function(thumb,size=0x1a8) addr:0x02039f10
+_ZN7Pokemon18AdvanceSlowingMoveEP4Vec3i kind:function(thumb,size=0x128) addr:0x0203a0b8
+_ZN7Pokemon15AdvanceJumpMoveEP4Vec3i kind:function(thumb,size=0x188) addr:0x0203a1e0
+_ZN7Pokemon15AdvanceWalkMoveEP4Vec3i kind:function(thumb,size=0x174) addr:0x0203a368
+_ZN7Pokemon16UpdateMoveEffectEv kind:function(thumb,size=0x70) addr:0x0203a4dc
+_ZN7Pokemon19SetState11AnimationEv kind:function(thumb,size=0x58) addr:0x0203a54c
+_ZN7Pokemon22DecrementRetargetTimerEv kind:function(thumb,size=0x2c) addr:0x0203a5a4
+_ZN7Pokemon14ResetMoveStateEv kind:function(thumb,size=0x48) addr:0x0203a5d0
+_ZN7Pokemon11AdvanceMoveEP4Vec3i kind:function(thumb,size=0x304) addr:0x0203a618
+_ZN7Pokemon14AddHeadingStepEP4Vec3ii kind:function(thumb,size=0x80) addr:0x0203a91c
+_ZN7Pokemon9ApplyFallEP4Vec3 kind:function(thumb,size=0x6c) addr:0x0203a99c
+_ZN7Pokemon18TryHoldOrEnterRestEv kind:function(thumb,size=0xb4) addr:0x0203aa08
+_ZN7Pokemon18TryNearSightActionEv kind:function(thumb,size=0x118) addr:0x0203aabc
+_ZN7Pokemon22TryAnyRangeSightActionEv kind:function(thumb,size=0x28) addr:0x0203abd4
+_ZN7Pokemon20TryUrgentSightActionEv kind:function(thumb,size=0x134) addr:0x0203abfc
+_ZN7Pokemon18TryReactToFollowerEv kind:function(thumb,size=0x34) addr:0x0203ad30
+_ZN7Pokemon16TryKind0ReactionEi kind:function(thumb,size=0x164) addr:0x0203ad64
+_ZN7Pokemon20TryTargetSightActionEiP4Vec3i kind:function(thumb,size=0x3cc) addr:0x0203aec8
+_ZN7Pokemon26TryUrgentTargetSightActionEP4Vec3 kind:function(thumb,size=0x10c) addr:0x0203b294
+_ZN7Pokemon16TryCloseReactionEi kind:function(thumb,size=0x34) addr:0x0203b3a0
+_ZN7Pokemon13func_0203b3d4Ev kind:function(thumb,size=0x6c) addr:0x0203b3d4
+_ZN7Pokemon16TryTimedReactionEP4Vec3 kind:function(thumb,size=0xc0) addr:0x0203b440
+_ZN7Pokemon22TryReactToOtherInSightEv kind:function(thumb,size=0x34) addr:0x0203b500
+_ZN7Pokemon16TryGroupReactionEv kind:function(thumb,size=0x124) addr:0x0203b534
+_ZN7Pokemon16TryKind2ReactionEi kind:function(thumb,size=0xe8) addr:0x0203b658
+_ZN7Pokemon14TryKind1FollowEi kind:function(thumb,size=0x144) addr:0x0203b740
+_ZN7Pokemon8TryReactEi kind:function(thumb,size=0x84) addr:0x0203b884
+_ZN7Pokemon18PickKind0IdleStateEv kind:function(thumb,size=0x1f8) addr:0x0203b908
+_ZN7Pokemon17SetKind0IdleStateEv kind:function(thumb,size=0x40) addr:0x0203bb00
+_ZN7Pokemon21PickRecordEffectStateEPt kind:function(thumb,size=0x4c) addr:0x0203bb40
+_ZN7Pokemon16NopPickIdleStateEv kind:function(thumb,size=0x2) addr:0x0203bb8c
+_ZN7Pokemon18PickKind2IdleStateEv kind:function(thumb,size=0x3b6) addr:0x0203bb90
+_ZN7Pokemon17SetKind2IdleStateEv kind:function(thumb,size=0x5c) addr:0x0203bf48
+_Z13func_0203bfa4P7Pokemon kind:function(thumb,size=0x298) addr:0x0203bfa4
+_Z13func_0203c23cP7Pokemon kind:function(thumb,size=0x18c) addr:0x0203c23c
+_Z13func_0203c3c8P7Pokemon kind:function(thumb,size=0x2a0) addr:0x0203c3c8
+_Z13func_0203c668P7PokemonP4Vec3 kind:function(thumb,size=0x3b4) addr:0x0203c668
+_Z13func_0203ca1cP7Pokemon kind:function(thumb,size=0x20c) addr:0x0203ca1c
+_Z13func_0203cc28P7Pokemon kind:function(thumb,size=0x170) addr:0x0203cc28
+_Z13func_0203cd98P7Pokemon kind:function(thumb,size=0xdc) addr:0x0203cd98
+_Z14TryWarpOffViewP7Pokemon kind:function(thumb,size=0xbc) addr:0x0203ce74
+_Z17UpdateFollowPointP7Pokemon kind:function(thumb,size=0x2bc) addr:0x0203cf30
+_Z21UpdateTimersAndFollowP7Pokemon kind:function(thumb,size=0x308) addr:0x0203d1ec
+_Z18UpdateFacingPlayerP7Pokemon kind:function(thumb,size=0x78) addr:0x0203d4f4
+_Z17UpdateBeforeStateP7Pokemon kind:function(thumb,size=0x38) addr:0x0203d56c
+_Z20IsActionEffectActiveP7Pokemon kind:function(thumb,size=0x20) addr:0x0203d5a4
+_Z16StopActionEffectP7Pokemon kind:function(thumb,size=0x38) addr:0x0203d5c4
+_Z26DecrementActionEffectTimerP7Pokemon kind:function(thumb,size=0x20) addr:0x0203d5fc
+_ZN7Pokemon11AdvanceFadeEv kind:function(thumb,size=0x70) addr:0x0203d61c
+_ZN7Pokemon20UpdateAlphaFadeOutInEv kind:function(thumb,size=0x7c) addr:0x0203d68c
+_ZN7Pokemon18UpdateActionEffectEP4Vec3 kind:function(thumb,size=0x50) addr:0x0203d708
+_ZN7Pokemon18UpdateOrbitEffectsEv kind:function(thumb,size=0x114) addr:0x0203d758
+_ZN7Pokemon24UpdateHiddenGroundEffectEv kind:function(thumb,size=0x90) addr:0x0203d86c
+_ZN7Pokemon19UpdateClipAndShadowEi kind:function(thumb,size=0x1a4) addr:0x0203d8fc
+_ZN7Pokemon17UpdateShadowAlphaEv kind:function(thumb,size=0x6c) addr:0x0203daa0
+_ZN7Pokemon20SpawnMoveKind9EffectEP4Vec3i kind:function(thumb,size=0x13c) addr:0x0203db0c
+_ZN7Pokemon21SpawnMoveKind11EffectEP4Vec3 kind:function(thumb,size=0x19c) addr:0x0203dc48
+_ZN7Pokemon27UpdateTerrainAndKindEffectsEP4Vec3 kind:function(thumb,size=0x2e8) addr:0x0203dde4
+_ZN7Pokemon17UpdateMoveEffectsEP4Vec3 kind:function(thumb,size=0x64) addr:0x0203e0cc
+_ZN7Pokemon17SpawnOrbitEffectsEv kind:function(thumb,size=0x78) addr:0x0203e130
+_ZN7Pokemon18UpdateCurrentStateEv kind:function(thumb,size=0x674) addr:0x0203e1a8
+_ZN7Pokemon21PickOtherInSightStateEv kind:function(thumb,size=0x108) addr:0x0203e81c
+_ZN7Pokemon13func_0203e924Ev kind:function(thumb,size=0x28) addr:0x0203e924
+_ZN7Pokemon11StopEffectsEv kind:function(thumb,size=0xd0) addr:0x0203e94c
+_ZN7Pokemon8ApplyHitEjP11Unk020655e0 kind:function(thumb,size=0x808) addr:0x0203ea1c
+_ZN7Pokemon10GetHitTimeEj kind:function(thumb,size=0x58) addr:0x0203f224
+_ZN7Pokemon10GetHitRateEj kind:function(thumb,size=0xd8) addr:0x0203f27c
+_ZN7Pokemon19TryStartActionStateEv kind:function(thumb,size=0x35c) addr:0x0203f354
+_ZN7Pokemon19TryPickRandomTargetEv kind:function(thumb,size=0x54) addr:0x0203f6b0
+_ZN7Pokemon17PickOtherAsTargetEv kind:function(thumb,size=0x134) addr:0x0203f704
 _ZN8Yakumono13func_02002394Ev kind:function(thumb,size=0x20) addr:0x0203f838
-_ZN18UnkStruct_020346f013func_0203f858EPS_ kind:function(thumb,size=0xb0) addr:0x0203f858
-_ZN18UnkStruct_020346f019FindNearestFollowerEv kind:function(thumb,size=0xc8) addr:0x0203f908
-_ZN18UnkStruct_020346f023PickFollowerTargetStateEv kind:function(thumb,size=0x30) addr:0x0203f9d0
-_ZN18UnkStruct_020346f018StartRunToViewEdgeEv kind:function(thumb,size=0x19c) addr:0x0203fa00
-_ZN18UnkStruct_020346f013func_0203fb9cEv kind:function(thumb,size=0x3c) addr:0x0203fb9c
-_ZN18UnkStruct_020346f013func_0203fbd8Ev kind:function(thumb,size=0x40) addr:0x0203fbd8
-_ZN18UnkStruct_020346f013func_0203fc18Ev kind:function(thumb,size=0x64) addr:0x0203fc18
-_ZN18UnkStruct_020346f022GetUnreactingRestStateEv kind:function(thumb,size=0x78) addr:0x0203fc7c
-_ZN18UnkStruct_020346f012GetRestStateEv kind:function(thumb,size=0x78) addr:0x0203fcf4
-_ZN18UnkStruct_020346f08SetStateEi kind:function(thumb,size=0x88) addr:0x0203fd6c
-_ZN18UnkStruct_020346f013func_0203fdf4Ev kind:function(thumb,size=0x32) addr:0x0203fdf4
-_ZN18UnkStruct_020346f013PlayFgmByKindEv kind:function(thumb,size=0x50) addr:0x0203fe28
-_ZN18UnkStruct_020346f023ClearCaptureBlockedFlagEv kind:function(thumb,size=0x14) addr:0x0203fe78
-_ZN18UnkStruct_020346f017ResetActionFieldsEv kind:function(thumb,size=0x110) addr:0x0203fe8c
-_Z16SpawnPlainEffectP12Unk0206a318CP18UnkStruct_020346f0jP4Vec3S4_S4_t kind:function(thumb,size=0x44) addr:0x0203ff9c
-_Z25SpawnKindFlagOffsetEffectP12Unk0206a318CP18UnkStruct_020346f0jP4Vec3S4_S4_t kind:function(thumb,size=0x1a) addr:0x0203ffe0
-_Z19SpawnKindFlagEffectP12Unk0206a318CP18UnkStruct_020346f0jP4Vec3S4_t kind:function(thumb,size=0x1a) addr:0x0203fffc
-_Z13func_02040018P12Unk0206a318CP18UnkStruct_020346f0jP4Vec3S4_S4_t kind:function(thumb,size=0x80) addr:0x02040018
-_Z13func_02040098P18UnkStruct_020346f0 kind:function(thumb,size=0x30) addr:0x02040098
-_Z13func_020400c8P18UnkStruct_020346f0iP4Vec3 kind:function(thumb,size=0x78) addr:0x020400c8
-_Z13func_02040140P18UnkStruct_020346f0iP4Vec3i kind:function(thumb,size=0x58) addr:0x02040140
-_Z13func_02040198P18UnkStruct_020346f0 kind:function(thumb,size=0x34) addr:0x02040198
-_Z13func_020401ccP18UnkStruct_020346f0 kind:function(thumb,size=0xc) addr:0x020401cc
-_Z13func_020401d8P18UnkStruct_020346f0 kind:function(thumb,size=0x14) addr:0x020401d8
-_Z13func_020401ecP18UnkStruct_020346f0 kind:function(thumb,size=0x68) addr:0x020401ec
+_ZN7Pokemon13func_0203f858EPS_ kind:function(thumb,size=0xb0) addr:0x0203f858
+_ZN7Pokemon19FindNearestFollowerEv kind:function(thumb,size=0xc8) addr:0x0203f908
+_ZN7Pokemon23PickFollowerTargetStateEv kind:function(thumb,size=0x30) addr:0x0203f9d0
+_ZN7Pokemon18StartRunToViewEdgeEv kind:function(thumb,size=0x19c) addr:0x0203fa00
+_ZN7Pokemon13func_0203fb9cEv kind:function(thumb,size=0x3c) addr:0x0203fb9c
+_ZN7Pokemon13func_0203fbd8Ev kind:function(thumb,size=0x40) addr:0x0203fbd8
+_ZN7Pokemon13func_0203fc18Ev kind:function(thumb,size=0x64) addr:0x0203fc18
+_ZN7Pokemon22GetUnreactingRestStateEv kind:function(thumb,size=0x78) addr:0x0203fc7c
+_ZN7Pokemon12GetRestStateEv kind:function(thumb,size=0x78) addr:0x0203fcf4
+_ZN7Pokemon8SetStateEi kind:function(thumb,size=0x88) addr:0x0203fd6c
+_ZN7Pokemon13func_0203fdf4Ev kind:function(thumb,size=0x32) addr:0x0203fdf4
+_ZN7Pokemon13PlayFgmByKindEv kind:function(thumb,size=0x50) addr:0x0203fe28
+_ZN7Pokemon23ClearCaptureBlockedFlagEv kind:function(thumb,size=0x14) addr:0x0203fe78
+_ZN7Pokemon17ResetActionFieldsEv kind:function(thumb,size=0x110) addr:0x0203fe8c
+_Z16SpawnPlainEffectP12Unk0206a318CP7PokemonjP4Vec3S4_S4_t kind:function(thumb,size=0x44) addr:0x0203ff9c
+_Z25SpawnKindFlagOffsetEffectP12Unk0206a318CP7PokemonjP4Vec3S4_S4_t kind:function(thumb,size=0x1a) addr:0x0203ffe0
+_Z19SpawnKindFlagEffectP12Unk0206a318CP7PokemonjP4Vec3S4_t kind:function(thumb,size=0x1a) addr:0x0203fffc
+_Z13func_02040018P12Unk0206a318CP7PokemonjP4Vec3S4_S4_t kind:function(thumb,size=0x80) addr:0x02040018
+_Z13func_02040098P7Pokemon kind:function(thumb,size=0x30) addr:0x02040098
+_Z13func_020400c8P7PokemoniP4Vec3 kind:function(thumb,size=0x78) addr:0x020400c8
+_Z13func_02040140P7PokemoniP4Vec3i kind:function(thumb,size=0x58) addr:0x02040140
+_Z13func_02040198P7Pokemon kind:function(thumb,size=0x34) addr:0x02040198
+_Z13func_020401ccP7Pokemon kind:function(thumb,size=0xc) addr:0x020401cc
+_Z13func_020401d8P7Pokemon kind:function(thumb,size=0x14) addr:0x020401d8
+_Z13func_020401ecP7Pokemon kind:function(thumb,size=0x68) addr:0x020401ec
 _ZN3Map8vfunc_30Ev kind:function(thumb,size=0x4) addr:0x02040254
-_Z13func_02040258P18UnkStruct_020346f0 kind:function(thumb,size=0x30) addr:0x02040258
-_Z13func_02040288P18UnkStruct_020346f0 kind:function(thumb,size=0x88) addr:0x02040288
-_Z13func_02040310P18UnkStruct_020346f0 kind:function(thumb,size=0xc0) addr:0x02040310
-_Z13func_020403d0P18UnkStruct_020346f0 kind:function(thumb,size=0x74) addr:0x020403d0
-_Z13func_02040444P18UnkStruct_020346f0 kind:function(thumb,size=0x3c) addr:0x02040444
-_Z13func_02040480P18UnkStruct_020346f0i kind:function(thumb,size=0x98) addr:0x02040480
-_Z13func_02040518P18UnkStruct_020346f0 kind:function(thumb,size=0x208) addr:0x02040518
-_Z13func_02040720P18UnkStruct_020346f0 kind:function(thumb,size=0x148) addr:0x02040720
-_Z13func_02040868P18UnkStruct_020346f0P4Vec3PiS3_ kind:function(thumb,size=0x254) addr:0x02040868
-_Z13func_02040abcP18UnkStruct_020346f0 kind:function(thumb,size=0xc4) addr:0x02040abc
-_Z16PickOffViewPointP18UnkStruct_020346f0 kind:function(thumb,size=0x1a8) addr:0x02040b80
-_ZN18UnkStruct_020346f016GetPointQuadrantEP4Vec3 kind:function(thumb,size=0x54) addr:0x02040d28
-_Z16GetFocusPositionP18UnkStruct_020346f0 kind:function(thumb,size=0x60) addr:0x02040d7c
-_ZN18UnkStruct_020346f013ShouldSkipHopEv kind:function(thumb,size=0x20) addr:0x02040ddc
-_ZN18UnkStruct_020346f010DoesVanishEv kind:function(thumb,size=0x54) addr:0x02040dfc
-_ZN18UnkStruct_020346f016IsNoRestPositionEP4Vec3 kind:function(thumb,size=0x28) addr:0x02040e50
-_ZN18UnkStruct_020346f017IsBlockedPositionEP4Vec3 kind:function(thumb,size=0x38) addr:0x02040e78
-_ZN18UnkStruct_020346f011ResetGrowthEv kind:function(thumb,size=0x4c) addr:0x02040eb0
-_ZN18UnkStruct_020346f022SetBodyOffsetAndRadiusEi kind:function(thumb,size=0xe4) addr:0x02040efc
-_ZN18UnkStruct_020346f012SetTouchableEi kind:function(thumb,size=0x48) addr:0x02040fe0
-_ZN18UnkStruct_020346f022GetFacingPointPositionEi kind:function(thumb,size=0x50) addr:0x02041028
-_ZN18UnkStruct_020346f020GetFacingPointOffsetEj kind:function(thumb,size=0x98) addr:0x02041078
-_ZN18UnkStruct_020346f012IsInHomeAreaEP4Vec3 kind:function(thumb,size=0x4c) addr:0x02041110
-_ZN18UnkStruct_020346f015GetHomeDistanceEv kind:function(thumb,size=0x40) addr:0x0204115c
-_ZN18UnkStruct_020346f016GetPointDistanceEP4Vec3 kind:function(thumb,size=0x34) addr:0x0204119c
-_ZN18UnkStruct_020346f017GetTargetDistanceEv kind:function(thumb,size=0x40) addr:0x020411d0
-_ZN18UnkStruct_020346f017GetPlayerDistanceEv kind:function(thumb,size=0x3c) addr:0x02041210
-_ZN18UnkStruct_020346f017GetHomeAreaExtentEv kind:function(thumb,size=0x30) addr:0x0204124c
-_ZN18UnkStruct_020346f014GetMaxRestTimeEv kind:function(thumb,size=0x44) addr:0x0204127c
-_ZN18UnkStruct_020346f017GetRandomRestTimeEv kind:function(thumb,size=0x64) addr:0x020412c0
-_ZN18UnkStruct_020346f011GetRunSpeedEv kind:function(thumb,size=0x54) addr:0x02041324
-_ZN18UnkStruct_020346f012GetWalkSpeedEv kind:function(thumb,size=0x54) addr:0x02041378
+_Z13func_02040258P7Pokemon kind:function(thumb,size=0x30) addr:0x02040258
+_Z13func_02040288P7Pokemon kind:function(thumb,size=0x88) addr:0x02040288
+_Z13func_02040310P7Pokemon kind:function(thumb,size=0xc0) addr:0x02040310
+_Z13func_020403d0P7Pokemon kind:function(thumb,size=0x74) addr:0x020403d0
+_Z13func_02040444P7Pokemon kind:function(thumb,size=0x3c) addr:0x02040444
+_Z13func_02040480P7Pokemoni kind:function(thumb,size=0x98) addr:0x02040480
+_Z13func_02040518P7Pokemon kind:function(thumb,size=0x208) addr:0x02040518
+_Z13func_02040720P7Pokemon kind:function(thumb,size=0x148) addr:0x02040720
+_Z13func_02040868P7PokemonP4Vec3PiS3_ kind:function(thumb,size=0x254) addr:0x02040868
+_Z13func_02040abcP7Pokemon kind:function(thumb,size=0xc4) addr:0x02040abc
+_Z16PickOffViewPointP7Pokemon kind:function(thumb,size=0x1a8) addr:0x02040b80
+_ZN7Pokemon16GetPointQuadrantEP4Vec3 kind:function(thumb,size=0x54) addr:0x02040d28
+_Z16GetFocusPositionP7Pokemon kind:function(thumb,size=0x60) addr:0x02040d7c
+_ZN7Pokemon13ShouldSkipHopEv kind:function(thumb,size=0x20) addr:0x02040ddc
+_ZN7Pokemon10DoesVanishEv kind:function(thumb,size=0x54) addr:0x02040dfc
+_ZN7Pokemon16IsNoRestPositionEP4Vec3 kind:function(thumb,size=0x28) addr:0x02040e50
+_ZN7Pokemon17IsBlockedPositionEP4Vec3 kind:function(thumb,size=0x38) addr:0x02040e78
+_ZN7Pokemon11ResetGrowthEv kind:function(thumb,size=0x4c) addr:0x02040eb0
+_ZN7Pokemon22SetBodyOffsetAndRadiusEi kind:function(thumb,size=0xe4) addr:0x02040efc
+_ZN7Pokemon12SetTouchableEi kind:function(thumb,size=0x48) addr:0x02040fe0
+_ZN7Pokemon22GetFacingPointPositionEi kind:function(thumb,size=0x50) addr:0x02041028
+_ZN7Pokemon20GetFacingPointOffsetEj kind:function(thumb,size=0x98) addr:0x02041078
+_ZN7Pokemon12IsInHomeAreaEP4Vec3 kind:function(thumb,size=0x4c) addr:0x02041110
+_ZN7Pokemon15GetHomeDistanceEv kind:function(thumb,size=0x40) addr:0x0204115c
+_ZN7Pokemon16GetPointDistanceEP4Vec3 kind:function(thumb,size=0x34) addr:0x0204119c
+_ZN7Pokemon17GetTargetDistanceEv kind:function(thumb,size=0x40) addr:0x020411d0
+_ZN7Pokemon17GetPlayerDistanceEv kind:function(thumb,size=0x3c) addr:0x02041210
+_ZN7Pokemon17GetHomeAreaExtentEv kind:function(thumb,size=0x30) addr:0x0204124c
+_ZN7Pokemon14GetMaxRestTimeEv kind:function(thumb,size=0x44) addr:0x0204127c
+_ZN7Pokemon17GetRandomRestTimeEv kind:function(thumb,size=0x64) addr:0x020412c0
+_ZN7Pokemon11GetRunSpeedEv kind:function(thumb,size=0x54) addr:0x02041324
+_ZN7Pokemon12GetWalkSpeedEv kind:function(thumb,size=0x54) addr:0x02041378
 _Z16ScaleBySpeedRatePvi kind:function(thumb,size=0x18) addr:0x020413cc
 _Z16ComputeFallAccelPvi kind:function(thumb,size=0xc) addr:0x020413e4
-_ZN18UnkStruct_020346f015IsHeadingInViewEi kind:function(thumb,size=0x34) addr:0x020413f0
-_ZN18UnkStruct_020346f017TurnTowardHeadingEi kind:function(thumb,size=0x34) addr:0x02041424
-_ZN18UnkStruct_020346f016TurnTowardTargetEv kind:function(thumb,size=0x38) addr:0x02041458
-_ZN18UnkStruct_020346f016TurnTowardPlayerEv kind:function(thumb,size=0x38) addr:0x02041490
-_ZN18UnkStruct_020346f015GetPointHeadingEP4Vec3 kind:function(thumb,size=0x34) addr:0x020414c8
-_ZN18UnkStruct_020346f016GetTargetHeadingEv kind:function(thumb,size=0x44) addr:0x020414fc
-_ZN18UnkStruct_020346f016GetPlayerHeadingEv kind:function(thumb,size=0x44) addr:0x02041540
-_ZN18UnkStruct_020346f016SetMoveAnimationEv kind:function(thumb,size=0x38) addr:0x02041584
-_ZN18UnkStruct_020346f011FaceHeadingEv kind:function(thumb,size=0x1c) addr:0x020415bc
-_ZN18UnkStruct_020346f09GetFacingEv kind:function(thumb,size=0x4c) addr:0x020415d8
-_ZN18UnkStruct_020346f09SetFacingEi kind:function(thumb,size=0xf0) addr:0x02041624
-_ZN18UnkStruct_020346f012GetAnimationEv kind:function(thumb,size=0x10) addr:0x02041714
-_ZN18UnkStruct_020346f012SetAnimationEi kind:function(thumb,size=0xcc) addr:0x02041724
-_ZN18UnkStruct_020346f014PlayLandingFgmEv kind:function(thumb,size=0x7c) addr:0x020417f0
-_ZN18UnkStruct_020346f011SetEffectcaEi kind:function(thumb,size=0x74) addr:0x0204186c
-_ZN18UnkStruct_020346f011SetEffectc9Ei kind:function(thumb,size=0x74) addr:0x020418e0
-_ZN18UnkStruct_020346f016SpawnEffect152AtEP4Vec3 kind:function(thumb,size=0x38) addr:0x02041954
-_ZN18UnkStruct_020346f012SetEffect152Ei kind:function(thumb,size=0x78) addr:0x0204198c
-_ZN18UnkStruct_020346f015SpawnEffectd7AtEP4Vec3 kind:function(thumb,size=0x24) addr:0x02041a04
-_ZN18UnkStruct_020346f011SetEffectd7Ei kind:function(thumb,size=0x64) addr:0x02041a28
-_ZN18UnkStruct_020346f015SpawnEffecte0AtEP4Vec3 kind:function(thumb,size=0x24) addr:0x02041a8c
-_ZN18UnkStruct_020346f011SetEffecte0Ei kind:function(thumb,size=0x64) addr:0x02041ab0
-_ZN18UnkStruct_020346f017SetSizedEffect158Ei kind:function(thumb,size=0xe0) addr:0x02041b14
-_ZN18UnkStruct_020346f017SetSizedEffect14eEi kind:function(thumb,size=0xf4) addr:0x02041bf4
-_ZN18UnkStruct_020346f021SpawnCondition2EffectEv kind:function(thumb,size=0xa0) addr:0x02041ce8
-_ZN18UnkStruct_020346f013func_02041d88Ev kind:function(thumb,size=0x58) addr:0x02041d88
-_ZN18UnkStruct_020346f023SpawnFacingRecordEffectEv kind:function(thumb,size=0x54) addr:0x02041de0
-_ZN18UnkStruct_020346f016SpawnEffectBelowEP12Unk0206a318C kind:function(thumb,size=0x64) addr:0x02041e34
-_ZN18UnkStruct_020346f013func_02041e98Ev kind:function(thumb,size=0x4c) addr:0x02041e98
-_ZN18UnkStruct_020346f020SetGroundEffectLevelEi kind:function(thumb,size=0x60) addr:0x02041ee4
-_ZN18UnkStruct_020346f015SetGroundEffectEi kind:function(thumb,size=0x108) addr:0x02041f44
-_ZN18UnkStruct_020346f018SpawnTerrainEffectEv kind:function(thumb,size=0xe8) addr:0x0204204c
-_ZN18UnkStruct_020346f017SpawnEffectPairAtEP4Vec3 kind:function(thumb,size=0x50) addr:0x02042134
-_ZN18UnkStruct_020346f020SpawnEffectPairBelowEv kind:function(thumb,size=0x68) addr:0x02042184
-_ZN18UnkStruct_020346f013func_020421ecEv kind:function(thumb,size=0x58) addr:0x020421ec
-_ZN18UnkStruct_020346f020SpawnSizedEffectPartEi kind:function(thumb,size=0x1a0) addr:0x02042244
-_ZN18UnkStruct_020346f019SpawnFootstepEffectEv kind:function(thumb,size=0x90) addr:0x020423e4
-_ZN18UnkStruct_020346f018SpawnSizedEffectfbEv kind:function(thumb,size=0xa4) addr:0x02042474
-_ZN18UnkStruct_020346f017SpawnSlowedEffectEv kind:function(thumb,size=0x50) addr:0x02042518
-_ZN18UnkStruct_020346f020SpawnTimeLimitEffectEv kind:function(thumb,size=0x78) addr:0x02042568
-_ZN18UnkStruct_020346f013func_020425e0Ev kind:function(thumb,size=0x74) addr:0x020425e0
-_ZN18UnkStruct_020346f013func_02042654Ev kind:function(thumb,size=0x50) addr:0x02042654
-_ZN18UnkStruct_020346f013func_020426a4Ev kind:function(thumb,size=0x50) addr:0x020426a4
-_ZN18UnkStruct_020346f013SpawnEffect79Ev kind:function(thumb,size=0x50) addr:0x020426f4
-_ZN18UnkStruct_020346f013SpawnEffect77Ev kind:function(thumb,size=0x50) addr:0x02042744
-_ZN18UnkStruct_020346f017SpawnNoticeEffectEv kind:function(thumb,size=0x84) addr:0x02042794
-_ZN18UnkStruct_020346f017SpawnEffect5fPairEv kind:function(thumb,size=0xd4) addr:0x02042818
-_ZN18UnkStruct_020346f017SpawnEffect53PairEv kind:function(thumb,size=0xcc) addr:0x020428ec
-_ZN18UnkStruct_020346f015SpawnRateEffectEi kind:function(thumb,size=0xa4) addr:0x020429b8
-_ZN18UnkStruct_020346f018GetSizeClassExtentEv kind:function(thumb,size=0x30) addr:0x02042a5c
-_ZN18UnkStruct_020346f015GetEffectOffsetEv kind:function(thumb,size=0x26) addr:0x02042a8c
-_ZN18UnkStruct_020346f015GetEffectHeightEv kind:function(thumb,size=0x18) addr:0x02042ab4
-_ZN18UnkStruct_020346f016StopRecordEffectEv kind:function(thumb,size=0x80) addr:0x02042acc
-_ZN18UnkStruct_020346f015GetJumpVelocityEv kind:function(thumb,size=0x10) addr:0x02042b4c
-_ZN18UnkStruct_020346f015ShouldTurnFirstEv kind:function(thumb,size=0xc) addr:0x02042b5c
-_ZN18UnkStruct_020346f012GetTurnSpeedEv kind:function(thumb,size=0x24) addr:0x02042b68
-_ZN18UnkStruct_020346f015GetNoActionTimeEv kind:function(thumb,size=0xc) addr:0x02042b8c
-_ZN18UnkStruct_020346f019GetTimeLimitSecondsEv kind:function(thumb,size=0x20) addr:0x02042b98
-_ZN18UnkStruct_020346f021GetRandomTargetChanceEv kind:function(thumb,size=0x30) addr:0x02042bb8
-_ZN18UnkStruct_020346f020GetMoveDistanceRangeEPiS0_ kind:function(thumb,size=0x68) addr:0x02042be8
-_ZN18UnkStruct_020346f021GetHeightChangeChanceEv kind:function(thumb,size=0x44) addr:0x02042c50
-_ZN18UnkStruct_020346f015GetRandomHeightEv kind:function(thumb,size=0x54) addr:0x02042c94
-_ZN18UnkStruct_020346f013func_02042ce8Ev kind:function(thumb,size=0x20) addr:0x02042ce8
-_ZN18UnkStruct_020346f013func_02042d08Ev kind:function(thumb,size=0x20) addr:0x02042d08
-_ZN18UnkStruct_020346f018GetSightActionTimeEv kind:function(thumb,size=0x30) addr:0x02042d28
-_ZN18UnkStruct_020346f014GetSightActionEv kind:function(thumb,size=0x2c) addr:0x02042d58
-_ZN18UnkStruct_020346f018GetIdleActionValueEv kind:function(thumb,size=0x30) addr:0x02042d84
-_ZN18UnkStruct_020346f019GetIdleActionChanceEv kind:function(thumb,size=0x2c) addr:0x02042db4
-_ZN18UnkStruct_020346f013GetIdleActionEv kind:function(thumb,size=0x2c) addr:0x02042de0
-_ZN18UnkStruct_020346f011IsLargeSizeEv kind:function(thumb,size=0x18) addr:0x02042e0c
-_ZN18UnkStruct_020346f011IsSmallSizeEv kind:function(thumb,size=0x18) addr:0x02042e24
-_ZN18UnkStruct_020346f019SetCollisionEnabledEi kind:function(thumb,size=0x40) addr:0x02042e3c
-_ZN18UnkStruct_020346f022PlaySpeciesStreamSoundEv kind:function(thumb,size=0x28) addr:0x02042e7c
-_ZN18UnkStruct_020346f011IsOutOfPlayEv kind:function(thumb,size=0x14) addr:0x02042ea4
-_ZN18UnkStruct_020346f012StartFlyAwayEv kind:function(thumb,size=0x30) addr:0x02042eb8
-_ZN18UnkStruct_020346f022HasFinishedForcedLeaveEv kind:function(thumb,size=0xc) addr:0x02042ee8
-_ZN18UnkStruct_020346f018StartHopThenRemoveEv kind:function(thumb,size=0x44) addr:0x02042ef4
-_ZN18UnkStruct_020346f026StartForcedLeaveWithEffectEv kind:function(thumb,size=0x44) addr:0x02042f38
-_ZN18UnkStruct_020346f016StartForcedLeaveEv kind:function(thumb,size=0x3c) addr:0x02042f7c
+_ZN7Pokemon15IsHeadingInViewEi kind:function(thumb,size=0x34) addr:0x020413f0
+_ZN7Pokemon17TurnTowardHeadingEi kind:function(thumb,size=0x34) addr:0x02041424
+_ZN7Pokemon16TurnTowardTargetEv kind:function(thumb,size=0x38) addr:0x02041458
+_ZN7Pokemon16TurnTowardPlayerEv kind:function(thumb,size=0x38) addr:0x02041490
+_ZN7Pokemon15GetPointHeadingEP4Vec3 kind:function(thumb,size=0x34) addr:0x020414c8
+_ZN7Pokemon16GetTargetHeadingEv kind:function(thumb,size=0x44) addr:0x020414fc
+_ZN7Pokemon16GetPlayerHeadingEv kind:function(thumb,size=0x44) addr:0x02041540
+_ZN7Pokemon16SetMoveAnimationEv kind:function(thumb,size=0x38) addr:0x02041584
+_ZN7Pokemon11FaceHeadingEv kind:function(thumb,size=0x1c) addr:0x020415bc
+_ZN7Pokemon9GetFacingEv kind:function(thumb,size=0x4c) addr:0x020415d8
+_ZN7Pokemon9SetFacingEi kind:function(thumb,size=0xf0) addr:0x02041624
+_ZN7Pokemon12GetAnimationEv kind:function(thumb,size=0x10) addr:0x02041714
+_ZN7Pokemon12SetAnimationEi kind:function(thumb,size=0xcc) addr:0x02041724
+_ZN7Pokemon14PlayLandingFgmEv kind:function(thumb,size=0x7c) addr:0x020417f0
+_ZN7Pokemon11SetEffectcaEi kind:function(thumb,size=0x74) addr:0x0204186c
+_ZN7Pokemon11SetEffectc9Ei kind:function(thumb,size=0x74) addr:0x020418e0
+_ZN7Pokemon16SpawnEffect152AtEP4Vec3 kind:function(thumb,size=0x38) addr:0x02041954
+_ZN7Pokemon12SetEffect152Ei kind:function(thumb,size=0x78) addr:0x0204198c
+_ZN7Pokemon15SpawnEffectd7AtEP4Vec3 kind:function(thumb,size=0x24) addr:0x02041a04
+_ZN7Pokemon11SetEffectd7Ei kind:function(thumb,size=0x64) addr:0x02041a28
+_ZN7Pokemon15SpawnEffecte0AtEP4Vec3 kind:function(thumb,size=0x24) addr:0x02041a8c
+_ZN7Pokemon11SetEffecte0Ei kind:function(thumb,size=0x64) addr:0x02041ab0
+_ZN7Pokemon17SetSizedEffect158Ei kind:function(thumb,size=0xe0) addr:0x02041b14
+_ZN7Pokemon17SetSizedEffect14eEi kind:function(thumb,size=0xf4) addr:0x02041bf4
+_ZN7Pokemon21SpawnCondition2EffectEv kind:function(thumb,size=0xa0) addr:0x02041ce8
+_ZN7Pokemon13func_02041d88Ev kind:function(thumb,size=0x58) addr:0x02041d88
+_ZN7Pokemon23SpawnFacingRecordEffectEv kind:function(thumb,size=0x54) addr:0x02041de0
+_ZN7Pokemon16SpawnEffectBelowEP12Unk0206a318C kind:function(thumb,size=0x64) addr:0x02041e34
+_ZN7Pokemon13func_02041e98Ev kind:function(thumb,size=0x4c) addr:0x02041e98
+_ZN7Pokemon20SetGroundEffectLevelEi kind:function(thumb,size=0x60) addr:0x02041ee4
+_ZN7Pokemon15SetGroundEffectEi kind:function(thumb,size=0x108) addr:0x02041f44
+_ZN7Pokemon18SpawnTerrainEffectEv kind:function(thumb,size=0xe8) addr:0x0204204c
+_ZN7Pokemon17SpawnEffectPairAtEP4Vec3 kind:function(thumb,size=0x50) addr:0x02042134
+_ZN7Pokemon20SpawnEffectPairBelowEv kind:function(thumb,size=0x68) addr:0x02042184
+_ZN7Pokemon13func_020421ecEv kind:function(thumb,size=0x58) addr:0x020421ec
+_ZN7Pokemon20SpawnSizedEffectPartEi kind:function(thumb,size=0x1a0) addr:0x02042244
+_ZN7Pokemon19SpawnFootstepEffectEv kind:function(thumb,size=0x90) addr:0x020423e4
+_ZN7Pokemon18SpawnSizedEffectfbEv kind:function(thumb,size=0xa4) addr:0x02042474
+_ZN7Pokemon17SpawnSlowedEffectEv kind:function(thumb,size=0x50) addr:0x02042518
+_ZN7Pokemon20SpawnTimeLimitEffectEv kind:function(thumb,size=0x78) addr:0x02042568
+_ZN7Pokemon13func_020425e0Ev kind:function(thumb,size=0x74) addr:0x020425e0
+_ZN7Pokemon13func_02042654Ev kind:function(thumb,size=0x50) addr:0x02042654
+_ZN7Pokemon13func_020426a4Ev kind:function(thumb,size=0x50) addr:0x020426a4
+_ZN7Pokemon13SpawnEffect79Ev kind:function(thumb,size=0x50) addr:0x020426f4
+_ZN7Pokemon13SpawnEffect77Ev kind:function(thumb,size=0x50) addr:0x02042744
+_ZN7Pokemon17SpawnNoticeEffectEv kind:function(thumb,size=0x84) addr:0x02042794
+_ZN7Pokemon17SpawnEffect5fPairEv kind:function(thumb,size=0xd4) addr:0x02042818
+_ZN7Pokemon17SpawnEffect53PairEv kind:function(thumb,size=0xcc) addr:0x020428ec
+_ZN7Pokemon15SpawnRateEffectEi kind:function(thumb,size=0xa4) addr:0x020429b8
+_ZN7Pokemon18GetSizeClassExtentEv kind:function(thumb,size=0x30) addr:0x02042a5c
+_ZN7Pokemon15GetEffectOffsetEv kind:function(thumb,size=0x26) addr:0x02042a8c
+_ZN7Pokemon15GetEffectHeightEv kind:function(thumb,size=0x18) addr:0x02042ab4
+_ZN7Pokemon16StopRecordEffectEv kind:function(thumb,size=0x80) addr:0x02042acc
+_ZN7Pokemon15GetJumpVelocityEv kind:function(thumb,size=0x10) addr:0x02042b4c
+_ZN7Pokemon15ShouldTurnFirstEv kind:function(thumb,size=0xc) addr:0x02042b5c
+_ZN7Pokemon12GetTurnSpeedEv kind:function(thumb,size=0x24) addr:0x02042b68
+_ZN7Pokemon15GetNoActionTimeEv kind:function(thumb,size=0xc) addr:0x02042b8c
+_ZN7Pokemon19GetTimeLimitSecondsEv kind:function(thumb,size=0x20) addr:0x02042b98
+_ZN7Pokemon21GetRandomTargetChanceEv kind:function(thumb,size=0x30) addr:0x02042bb8
+_ZN7Pokemon20GetMoveDistanceRangeEPiS0_ kind:function(thumb,size=0x68) addr:0x02042be8
+_ZN7Pokemon21GetHeightChangeChanceEv kind:function(thumb,size=0x44) addr:0x02042c50
+_ZN7Pokemon15GetRandomHeightEv kind:function(thumb,size=0x54) addr:0x02042c94
+_ZN7Pokemon13func_02042ce8Ev kind:function(thumb,size=0x20) addr:0x02042ce8
+_ZN7Pokemon13func_02042d08Ev kind:function(thumb,size=0x20) addr:0x02042d08
+_ZN7Pokemon18GetSightActionTimeEv kind:function(thumb,size=0x30) addr:0x02042d28
+_ZN7Pokemon14GetSightActionEv kind:function(thumb,size=0x2c) addr:0x02042d58
+_ZN7Pokemon18GetIdleActionValueEv kind:function(thumb,size=0x30) addr:0x02042d84
+_ZN7Pokemon19GetIdleActionChanceEv kind:function(thumb,size=0x2c) addr:0x02042db4
+_ZN7Pokemon13GetIdleActionEv kind:function(thumb,size=0x2c) addr:0x02042de0
+_ZN7Pokemon11IsLargeSizeEv kind:function(thumb,size=0x18) addr:0x02042e0c
+_ZN7Pokemon11IsSmallSizeEv kind:function(thumb,size=0x18) addr:0x02042e24
+_ZN7Pokemon19SetCollisionEnabledEi kind:function(thumb,size=0x40) addr:0x02042e3c
+_ZN7Pokemon22PlaySpeciesStreamSoundEv kind:function(thumb,size=0x28) addr:0x02042e7c
+_ZN7Pokemon11IsOutOfPlayEv kind:function(thumb,size=0x14) addr:0x02042ea4
+_ZN7Pokemon12StartFlyAwayEv kind:function(thumb,size=0x30) addr:0x02042eb8
+_ZN7Pokemon22HasFinishedForcedLeaveEv kind:function(thumb,size=0xc) addr:0x02042ee8
+_ZN7Pokemon18StartHopThenRemoveEv kind:function(thumb,size=0x44) addr:0x02042ef4
+_ZN7Pokemon26StartForcedLeaveWithEffectEv kind:function(thumb,size=0x44) addr:0x02042f38
+_ZN7Pokemon16StartForcedLeaveEv kind:function(thumb,size=0x3c) addr:0x02042f7c
 _Z13func_02042fb8v kind:function(thumb,size=0x4) addr:0x02042fb8
-_ZN18UnkStruct_020346f025HasFinishedApproachActionEv kind:function(thumb,size=0xc) addr:0x02042fbc
-_ZN18UnkStruct_020346f014CancelApproachEv kind:function(thumb,size=0x10) addr:0x02042fc8
-_ZN18UnkStruct_020346f019StartApproachActionEv kind:function(thumb,size=0x10) addr:0x02042fd8
-_ZN18UnkStruct_020346f019HasFinishedApproachEv kind:function(thumb,size=0xc) addr:0x02042fe8
-_ZN18UnkStruct_020346f013StartApproachEP12Unk02003260Ah kind:function(thumb,size=0x4c) addr:0x02042ff4
-_ZN18UnkStruct_020346f010IsFollowerEv kind:function(thumb,size=0x14) addr:0x02043040
-_ZN18UnkStruct_020346f016StartHopHitStateEi kind:function(thumb,size=0x26) addr:0x02043054
-_ZN18UnkStruct_020346f015ApplyCondition2Ev kind:function(thumb,size=0x50) addr:0x0204307c
-_ZN18UnkStruct_020346f015ApplyCondition4Ev kind:function(thumb,size=0x58) addr:0x020430cc
-_ZN18UnkStruct_020346f015ApplyCondition8Ev kind:function(thumb,size=0x74) addr:0x02043124
-_ZN18UnkStruct_020346f018SetIgnoresHomeAreaEh kind:function(thumb,size=0xc) addr:0x02043198
-_ZN18UnkStruct_020346f010SetState93Ev kind:function(thumb,size=0x2c) addr:0x020431a4
-_ZN18UnkStruct_020346f021SetState103WithTargetEP12Unk02003260AP4Vec3 kind:function(thumb,size=0x4c) addr:0x020431d0
-_ZN18UnkStruct_020346f019SetState102AtObjectEP12Unk02003260A kind:function(thumb,size=0x54) addr:0x0204321c
-_ZN18UnkStruct_020346f021GetPercentAgainstKindEi kind:function(thumb,size=0x70) addr:0x02043270
-_ZN18UnkStruct_020346f025GetBestPercentAgainstSelfEv kind:function(thumb,size=0x6c) addr:0x020432e0
-_ZN18UnkStruct_020346f020IsBestPercentOver100Ev kind:function(thumb,size=0x16) addr:0x0204334c
+_ZN7Pokemon25HasFinishedApproachActionEv kind:function(thumb,size=0xc) addr:0x02042fbc
+_ZN7Pokemon14CancelApproachEv kind:function(thumb,size=0x10) addr:0x02042fc8
+_ZN7Pokemon19StartApproachActionEv kind:function(thumb,size=0x10) addr:0x02042fd8
+_ZN7Pokemon19HasFinishedApproachEv kind:function(thumb,size=0xc) addr:0x02042fe8
+_ZN7Pokemon13StartApproachEP12Unk02003260Ah kind:function(thumb,size=0x4c) addr:0x02042ff4
+_ZN7Pokemon10IsFollowerEv kind:function(thumb,size=0x14) addr:0x02043040
+_ZN7Pokemon16StartHopHitStateEi kind:function(thumb,size=0x26) addr:0x02043054
+_ZN7Pokemon15ApplyCondition2Ev kind:function(thumb,size=0x50) addr:0x0204307c
+_ZN7Pokemon15ApplyCondition4Ev kind:function(thumb,size=0x58) addr:0x020430cc
+_ZN7Pokemon15ApplyCondition8Ev kind:function(thumb,size=0x74) addr:0x02043124
+_ZN7Pokemon18SetIgnoresHomeAreaEh kind:function(thumb,size=0xc) addr:0x02043198
+_ZN7Pokemon10SetState93Ev kind:function(thumb,size=0x2c) addr:0x020431a4
+_ZN7Pokemon21SetState103WithTargetEP12Unk02003260AP4Vec3 kind:function(thumb,size=0x4c) addr:0x020431d0
+_ZN7Pokemon19SetState102AtObjectEP12Unk02003260A kind:function(thumb,size=0x54) addr:0x0204321c
+_ZN7Pokemon21GetPercentAgainstKindEi kind:function(thumb,size=0x70) addr:0x02043270
+_ZN7Pokemon25GetBestPercentAgainstSelfEv kind:function(thumb,size=0x6c) addr:0x020432e0
+_ZN7Pokemon20IsBestPercentOver100Ev kind:function(thumb,size=0x16) addr:0x0204334c
 _Z9RemapKindi kind:function(thumb,size=0x76) addr:0x02043364
-_ZN18UnkStruct_020346f013LeaveState108Ev kind:function(thumb,size=0x20) addr:0x020433dc
-_ZN18UnkStruct_020346f011SetState108Ev kind:function(thumb,size=0x1c) addr:0x020433fc
-_ZN18UnkStruct_020346f016SetState74Step10Ev kind:function(thumb,size=0x18) addr:0x02043418
-_ZN18UnkStruct_020346f015IsNotInState113Ev kind:function(thumb,size=0x14) addr:0x02043430
-_ZN18UnkStruct_020346f011SetState113Ev kind:function(thumb,size=0x1c) addr:0x02043444
-_ZN18UnkStruct_020346f015IsNotInState112Ev kind:function(thumb,size=0x14) addr:0x02043460
-_ZN18UnkStruct_020346f011SetState112Ev kind:function(thumb,size=0x1c) addr:0x02043474
-_ZN18UnkStruct_020346f015IsNotInState111Ev kind:function(thumb,size=0x14) addr:0x02043490
-_ZN18UnkStruct_020346f011SetState111Ev kind:function(thumb,size=0x1c) addr:0x020434a4
-_ZN18UnkStruct_020346f015IsNotInState110Ev kind:function(thumb,size=0x14) addr:0x020434c0
-_ZN18UnkStruct_020346f020SetState110WithValueEi kind:function(thumb,size=0x24) addr:0x020434d4
-_ZN18UnkStruct_020346f015IsNotInState109Ev kind:function(thumb,size=0x14) addr:0x020434f8
-_ZN18UnkStruct_020346f020SetState109WithValueEi kind:function(thumb,size=0x24) addr:0x0204350c
-_ZN18UnkStruct_020346f011SetState107Ev kind:function(thumb,size=0x1c) addr:0x02043530
-_ZN18UnkStruct_020346f011SetState106Ev kind:function(thumb,size=0x1c) addr:0x0204354c
-_ZN18UnkStruct_020346f09SetState8Ev kind:function(thumb,size=0xc) addr:0x02043568
-_ZN18UnkStruct_020346f018StartIndexedActionEi kind:function(thumb,size=0x38) addr:0x02043574
-_ZN18UnkStruct_020346f019StartState101TowardEP4Vec3i kind:function(thumb,size=0x4c) addr:0x020435ac
-_ZN18UnkStruct_020346f013LeaveState115Ev kind:function(thumb,size=0x58) addr:0x020435f8
-_ZN18UnkStruct_020346f013EnterState115Ev kind:function(thumb,size=0x68) addr:0x02043650
-_ZN18UnkStruct_020346f024StartState70WithVelocityEP4Vec3 kind:function(thumb,size=0x1c) addr:0x020436b8
-_ZN18UnkStruct_020346f017StartState15AheadEi kind:function(thumb,size=0x34) addr:0x020436d4
-_ZN18UnkStruct_020346f010SetState15Ev kind:function(thumb,size=0x14) addr:0x02043708
-_ZN18UnkStruct_020346f021StartState18WithAngleEi kind:function(thumb,size=0x48) addr:0x0204371c
-_ZN18UnkStruct_020346f017StartState18AheadEi kind:function(thumb,size=0xb4) addr:0x02043764
-_ZN18UnkStruct_020346f014PrepareState21Ev kind:function(thumb,size=0x54) addr:0x02043818
-_ZN18UnkStruct_020346f018SetState21WithBit7Ev kind:function(thumb,size=0x24) addr:0x0204386c
-_ZN18UnkStruct_020346f018SetState21WithBit6Ev kind:function(thumb,size=0x24) addr:0x02043890
-_ZN18UnkStruct_020346f019SetState21WithAngleEi kind:function(thumb,size=0x2c) addr:0x020438b4
-_ZN18UnkStruct_020346f010SetState21Ev kind:function(thumb,size=0x12) addr:0x020438e0
-_ZN18UnkStruct_020346f015SetState76Step2EP12Unk02003260A kind:function(thumb,size=0xa8) addr:0x020438f4
-_ZN18UnkStruct_020346f018StartRiseAwayStateEP12Unk02003260A kind:function(thumb,size=0x30) addr:0x0204399c
-_ZN18UnkStruct_020346f022RequestOtherKind2LeaveEv kind:function(thumb,size=0x60) addr:0x020439cc
-_ZN18UnkStruct_020346f012StartFadeOutEv kind:function(thumb,size=0x4c) addr:0x02043a2c
-_ZN18UnkStruct_020346f012StartState22EP4Vec3 kind:function(thumb,size=0x7c) addr:0x02043a78
-_ZN18UnkStruct_020346f021StartTurnToFocusStateEv kind:function(thumb,size=0x38) addr:0x02043af4
-_ZN18UnkStruct_020346f010SetState42Ev kind:function(thumb,size=0x40) addr:0x02043b2c
-_ZN18UnkStruct_020346f017FollowGroupLeaderEP12Unk02003260A kind:function(thumb,size=0x3c) addr:0x02043b6c
-_ZN18UnkStruct_020346f019ClearFollowerTargetEv kind:function(thumb,size=0x24) addr:0x02043ba8
-_ZN18UnkStruct_020346f015DismissFollowerEi kind:function(thumb,size=0x34) addr:0x02043bcc
-_ZN18UnkStruct_020346f021StartFollowerJumpSpinEP12Unk02003260A kind:function(thumb,size=0x40) addr:0x02043c00
-_ZN18UnkStruct_020346f019GetExperienceRewardEv kind:function(thumb,size=0x20) addr:0x02043c40
-_ZN18UnkStruct_020346f020GetGrantedExperienceEv kind:function(thumb,size=0x1c) addr:0x02043c60
-_ZN18UnkStruct_020346f016StopFacingPlayerEv kind:function(thumb,size=0x38) addr:0x02043c7c
-_ZN18UnkStruct_020346f017StartFacingPlayerEv kind:function(thumb,size=0xc) addr:0x02043cb4
-_ZN18UnkStruct_020346f08IsHiddenEv kind:function(thumb,size=0x38) addr:0x02043cc0
-_ZN18UnkStruct_020346f013func_02043cf8Ev kind:function(thumb,size=0x18) addr:0x02043cf8
-_ZN18UnkStruct_020346f013GetSightAngleEv kind:function(thumb,size=0x34) addr:0x02043d10
-_ZN18UnkStruct_020346f014GetFarDistanceEv kind:function(thumb,size=0x40) addr:0x02043d44
-_ZN18UnkStruct_020346f015GetNearDistanceEv kind:function(thumb,size=0x20) addr:0x02043d84
-_ZN18UnkStruct_020346f026GetStoredOrPlayerDirectionEP4Vec3Pi kind:function(thumb,size=0x94) addr:0x02043da4
-_ZN18UnkStruct_020346f013func_02043e38Ev kind:function(thumb,size=0x24) addr:0x02043e38
-_ZN18UnkStruct_020346f022RequestLineHitReactionEv kind:function(thumb,size=0x130) addr:0x02043e5c
-_ZN18UnkStruct_020346f016IsCaptureRollWonEv kind:function(thumb,size=0x30) addr:0x02043f8c
-_ZN18UnkStruct_020346f022SpawnCaptureFullEffectEv kind:function(thumb,size=0x7c) addr:0x02043fbc
-_ZN18UnkStruct_020346f027GetRecordCaptureCountNeededEv kind:function(thumb,size=0xc) addr:0x02044038
-_ZN18UnkStruct_020346f017GetCapturePercentEv kind:function(thumb,size=0x1c) addr:0x02044044
-_ZN18UnkStruct_020346f019IsCapturedInstantlyEv kind:function(thumb,size=0x4) addr:0x02044060
-_ZN18UnkStruct_020346f014IsIgnoringHitsEv kind:function(thumb,size=0xc) addr:0x02044064
-_ZN18UnkStruct_020346f012IgnoresLoopsEv kind:function(thumb,size=0x20) addr:0x02044070
-_ZN18UnkStruct_020346f016IsInSteeredStateEv kind:function(thumb,size=0x14) addr:0x02044090
-_ZN18UnkStruct_020346f015IsMovingToPointEv kind:function(thumb,size=0x14) addr:0x020440a4
-_ZN18UnkStruct_020346f018IsNotInState15To18Ev kind:function(thumb,size=0x2c) addr:0x020440b8
-_ZN18UnkStruct_020346f014CountDrawnLoopEv kind:function(thumb,size=0x64) addr:0x020440e4
-_ZN18UnkStruct_020346f014SetCaptureRollEi kind:function(thumb,size=0x18) addr:0x02044148
-_ZN18UnkStruct_020346f016ReactToLineBreakEv kind:function(thumb,size=0x9c) addr:0x02044160
-_ZN18UnkStruct_020346f017ResetCaptureCountEv kind:function(thumb,size=0x68) addr:0x020441fc
-_ZN18UnkStruct_020346f015SetCaptureCountEii kind:function(thumb,size=0x268) addr:0x02044264
-_ZN18UnkStruct_020346f015IsCapturableNowEv kind:function(thumb,size=0x28) addr:0x020444cc
-_ZN18UnkStruct_020346f019GetSpeciesIdWrapperEv kind:function(thumb,size=0xe) addr:0x020444f4
-_ZN18UnkStruct_020346f017ApplyPokemonFlagsEj kind:function(thumb,size=0x128) addr:0x02044504
-_ZN18UnkStruct_020346f023GetMemberFollowPositionEiiP4Vec3 kind:function(thumb,size=0x4c) addr:0x0204462c
+_ZN7Pokemon13LeaveState108Ev kind:function(thumb,size=0x20) addr:0x020433dc
+_ZN7Pokemon11SetState108Ev kind:function(thumb,size=0x1c) addr:0x020433fc
+_ZN7Pokemon16SetState74Step10Ev kind:function(thumb,size=0x18) addr:0x02043418
+_ZN7Pokemon15IsNotInState113Ev kind:function(thumb,size=0x14) addr:0x02043430
+_ZN7Pokemon11SetState113Ev kind:function(thumb,size=0x1c) addr:0x02043444
+_ZN7Pokemon15IsNotInState112Ev kind:function(thumb,size=0x14) addr:0x02043460
+_ZN7Pokemon11SetState112Ev kind:function(thumb,size=0x1c) addr:0x02043474
+_ZN7Pokemon15IsNotInState111Ev kind:function(thumb,size=0x14) addr:0x02043490
+_ZN7Pokemon11SetState111Ev kind:function(thumb,size=0x1c) addr:0x020434a4
+_ZN7Pokemon15IsNotInState110Ev kind:function(thumb,size=0x14) addr:0x020434c0
+_ZN7Pokemon20SetState110WithValueEi kind:function(thumb,size=0x24) addr:0x020434d4
+_ZN7Pokemon15IsNotInState109Ev kind:function(thumb,size=0x14) addr:0x020434f8
+_ZN7Pokemon20SetState109WithValueEi kind:function(thumb,size=0x24) addr:0x0204350c
+_ZN7Pokemon11SetState107Ev kind:function(thumb,size=0x1c) addr:0x02043530
+_ZN7Pokemon11SetState106Ev kind:function(thumb,size=0x1c) addr:0x0204354c
+_ZN7Pokemon9SetState8Ev kind:function(thumb,size=0xc) addr:0x02043568
+_ZN7Pokemon18StartIndexedActionEi kind:function(thumb,size=0x38) addr:0x02043574
+_ZN7Pokemon19StartState101TowardEP4Vec3i kind:function(thumb,size=0x4c) addr:0x020435ac
+_ZN7Pokemon13LeaveState115Ev kind:function(thumb,size=0x58) addr:0x020435f8
+_ZN7Pokemon13EnterState115Ev kind:function(thumb,size=0x68) addr:0x02043650
+_ZN7Pokemon24StartState70WithVelocityEP4Vec3 kind:function(thumb,size=0x1c) addr:0x020436b8
+_ZN7Pokemon17StartState15AheadEi kind:function(thumb,size=0x34) addr:0x020436d4
+_ZN7Pokemon10SetState15Ev kind:function(thumb,size=0x14) addr:0x02043708
+_ZN7Pokemon21StartState18WithAngleEi kind:function(thumb,size=0x48) addr:0x0204371c
+_ZN7Pokemon17StartState18AheadEi kind:function(thumb,size=0xb4) addr:0x02043764
+_ZN7Pokemon14PrepareState21Ev kind:function(thumb,size=0x54) addr:0x02043818
+_ZN7Pokemon18SetState21WithBit7Ev kind:function(thumb,size=0x24) addr:0x0204386c
+_ZN7Pokemon18SetState21WithBit6Ev kind:function(thumb,size=0x24) addr:0x02043890
+_ZN7Pokemon19SetState21WithAngleEi kind:function(thumb,size=0x2c) addr:0x020438b4
+_ZN7Pokemon10SetState21Ev kind:function(thumb,size=0x12) addr:0x020438e0
+_ZN7Pokemon15SetState76Step2EP12Unk02003260A kind:function(thumb,size=0xa8) addr:0x020438f4
+_ZN7Pokemon18StartRiseAwayStateEP12Unk02003260A kind:function(thumb,size=0x30) addr:0x0204399c
+_ZN7Pokemon22RequestOtherKind2LeaveEv kind:function(thumb,size=0x60) addr:0x020439cc
+_ZN7Pokemon12StartFadeOutEv kind:function(thumb,size=0x4c) addr:0x02043a2c
+_ZN7Pokemon12StartState22EP4Vec3 kind:function(thumb,size=0x7c) addr:0x02043a78
+_ZN7Pokemon21StartTurnToFocusStateEv kind:function(thumb,size=0x38) addr:0x02043af4
+_ZN7Pokemon10SetState42Ev kind:function(thumb,size=0x40) addr:0x02043b2c
+_ZN7Pokemon17FollowGroupLeaderEP12Unk02003260A kind:function(thumb,size=0x3c) addr:0x02043b6c
+_ZN7Pokemon19ClearFollowerTargetEv kind:function(thumb,size=0x24) addr:0x02043ba8
+_ZN7Pokemon15DismissFollowerEi kind:function(thumb,size=0x34) addr:0x02043bcc
+_ZN7Pokemon21StartFollowerJumpSpinEP12Unk02003260A kind:function(thumb,size=0x40) addr:0x02043c00
+_ZN7Pokemon19GetExperienceRewardEv kind:function(thumb,size=0x20) addr:0x02043c40
+_ZN7Pokemon20GetGrantedExperienceEv kind:function(thumb,size=0x1c) addr:0x02043c60
+_ZN7Pokemon16StopFacingPlayerEv kind:function(thumb,size=0x38) addr:0x02043c7c
+_ZN7Pokemon17StartFacingPlayerEv kind:function(thumb,size=0xc) addr:0x02043cb4
+_ZN7Pokemon8IsHiddenEv kind:function(thumb,size=0x38) addr:0x02043cc0
+_ZN7Pokemon13func_02043cf8Ev kind:function(thumb,size=0x18) addr:0x02043cf8
+_ZN7Pokemon13GetSightAngleEv kind:function(thumb,size=0x34) addr:0x02043d10
+_ZN7Pokemon14GetFarDistanceEv kind:function(thumb,size=0x40) addr:0x02043d44
+_ZN7Pokemon15GetNearDistanceEv kind:function(thumb,size=0x20) addr:0x02043d84
+_ZN7Pokemon26GetStoredOrPlayerDirectionEP4Vec3Pi kind:function(thumb,size=0x94) addr:0x02043da4
+_ZN7Pokemon13func_02043e38Ev kind:function(thumb,size=0x24) addr:0x02043e38
+_ZN7Pokemon22RequestLineHitReactionEv kind:function(thumb,size=0x130) addr:0x02043e5c
+_ZN7Pokemon16IsCaptureRollWonEv kind:function(thumb,size=0x30) addr:0x02043f8c
+_ZN7Pokemon22SpawnCaptureFullEffectEv kind:function(thumb,size=0x7c) addr:0x02043fbc
+_ZN7Pokemon27GetRecordCaptureCountNeededEv kind:function(thumb,size=0xc) addr:0x02044038
+_ZN7Pokemon17GetCapturePercentEv kind:function(thumb,size=0x1c) addr:0x02044044
+_ZN7Pokemon19IsCapturedInstantlyEv kind:function(thumb,size=0x4) addr:0x02044060
+_ZN7Pokemon14IsIgnoringHitsEv kind:function(thumb,size=0xc) addr:0x02044064
+_ZN7Pokemon12IgnoresLoopsEv kind:function(thumb,size=0x20) addr:0x02044070
+_ZN7Pokemon16IsInSteeredStateEv kind:function(thumb,size=0x14) addr:0x02044090
+_ZN7Pokemon15IsMovingToPointEv kind:function(thumb,size=0x14) addr:0x020440a4
+_ZN7Pokemon18IsNotInState15To18Ev kind:function(thumb,size=0x2c) addr:0x020440b8
+_ZN7Pokemon14CountDrawnLoopEv kind:function(thumb,size=0x64) addr:0x020440e4
+_ZN7Pokemon14SetCaptureRollEi kind:function(thumb,size=0x18) addr:0x02044148
+_ZN7Pokemon16ReactToLineBreakEv kind:function(thumb,size=0x9c) addr:0x02044160
+_ZN7Pokemon17ResetCaptureCountEv kind:function(thumb,size=0x68) addr:0x020441fc
+_ZN7Pokemon15SetCaptureCountEii kind:function(thumb,size=0x268) addr:0x02044264
+_ZN7Pokemon15IsCapturableNowEv kind:function(thumb,size=0x28) addr:0x020444cc
+_ZN7Pokemon19GetSpeciesIdWrapperEv kind:function(thumb,size=0xe) addr:0x020444f4
+_ZN7Pokemon17ApplyPokemonFlagsEj kind:function(thumb,size=0x128) addr:0x02044504
+_ZN7Pokemon23GetMemberFollowPositionEiiP4Vec3 kind:function(thumb,size=0x4c) addr:0x0204462c
 _Z15IsPointNearViewP4Vec3i kind:function(thumb,size=0x78) addr:0x02044678
 _Z15ComputeLength2Dii kind:function(thumb,size=0x38) addr:0x020446f0
 _Z15ComputeTurnStepiii kind:function(thumb,size=0x98) addr:0x02044728
@@ -2109,7 +2109,7 @@ _Z16GetFacingHeadingi kind:function(thumb,size=0x10) addr:0x02044844
 _Z25GetPokemonHeadingQuadranti kind:function(thumb,size=0x28) addr:0x02044854
 _Z11WrapRadiansi kind:function(thumb,size=0x40) addr:0x0204487c
 _Z13func_020448bci kind:function(thumb,size=0x1c) addr:0x020448bc
-_Z13func_020448d8iP18UnkStruct_020346f0 kind:function(thumb,size=0x24) addr:0x020448d8
+_Z13func_020448d8iP7Pokemon kind:function(thumb,size=0x24) addr:0x020448d8
 _Z13func_020448fci kind:function(thumb,size=0x24) addr:0x020448fc
 _Z13func_02044920v kind:function(thumb,size=0x14) addr:0x02044920
 _Z17GetPlayerPositionv kind:function(thumb,size=0x14) addr:0x02044934
@@ -2138,7 +2138,7 @@ _Z16DrawSegmentChainP12SegmentChain kind:function(thumb,size=0x1e0) addr:0x02045
 _Z13ComputeOctantii kind:function(thumb,size=0x2c) addr:0x02045564
 _Z19AnimateSegmentChainP16SegmentChainViewi kind:function(thumb,size=0x13c) addr:0x02045590
 _Z19ReleaseSegmentChainP12SegmentChain kind:function(thumb,size=0x7c) addr:0x020456cc
-_ZN11Unk02045748C1EP18UnkStruct_020346f0i kind:function(thumb,size=0x218) addr:0x02045748
+_ZN11Unk02045748C1EP7Pokemoni kind:function(thumb,size=0x218) addr:0x02045748
 _Z21InitBillboardAnimatorP17BillboardAnimator kind:function(thumb,size=0xc) addr:0x02045960
 _Z17GetSegmentAnimSeti kind:function(thumb,size=0x16) addr:0x0204596c
 _Z19GetSegmentChainDatai kind:function(thumb,size=0x14) addr:0x02045984
@@ -2195,7 +2195,7 @@ _ZN3Map8vfunc_11Ev kind:function(arm,size=0x8) addr:0x02047210
 _ZN3Map8vfunc_17Ev kind:function(arm,size=0x1c) addr:0x02047218
 _ZN3Map8vfunc_19Ei kind:function(arm,size=0x4) addr:0x02047234
 _ZN3Map8vfunc_20Ev kind:function(arm,size=0x4) addr:0x02047238
-_ZN3Map8vfunc_21EP18UnkStruct_020346f0 kind:function(arm,size=0x8) addr:0x0204723c
+_ZN3Map8vfunc_21EP7Pokemon kind:function(arm,size=0x8) addr:0x0204723c
 _ZN3Map8vfunc_22Ev kind:function(arm,size=0x4) addr:0x02047244
 _ZN3Map8vfunc_23Ev kind:function(arm,size=0x8) addr:0x02047248
 _ZN3Map8vfunc_24Ev kind:function(arm,size=0x8) addr:0x02047250
@@ -2243,7 +2243,7 @@ _ZN3Map8vfunc_77Ev kind:function(arm,size=0x8) addr:0x02047348
 _ZN3Map8vfunc_78Ev kind:function(arm,size=0x8) addr:0x02047350
 _ZN3Map8vfunc_79Ev kind:function(arm,size=0x4) addr:0x02047358
 _ZN3Map8vfunc_80EPP12Unk02049e1cG kind:function(arm,size=0x8) addr:0x0204735c
-_ZN3Map8vfunc_81EP18UnkStruct_020346f0 kind:function(arm,size=0x8) addr:0x02047364
+_ZN3Map8vfunc_81EP7Pokemon kind:function(arm,size=0x8) addr:0x02047364
 _ZN9MapSnatch8vfunc_17Ev kind:function(arm,size=0x10) addr:0x0204736c
 _ZN9MapSnatch8vfunc_25Ev kind:function(arm,size=0x1c) addr:0x0204737c
 _ZN9MapSnatch8vfunc_26Ei kind:function(arm,size=0xc) addr:0x02047398
@@ -2312,7 +2312,7 @@ _ZN9MapSnatch8vfunc_70Ei kind:function(arm,size=0xc0) addr:0x02048fd0
 _Z13func_02049090P9MapSnatch kind:function(arm,size=0x48) addr:0x02049090
 _Z13func_020490d8P9MapSnatch kind:function(arm,size=0x1c) addr:0x020490d8
 _Z13func_020490f4P9MapSnatch kind:function(arm,size=0x88) addr:0x020490f4
-_ZN9MapSnatch8vfunc_81EP18UnkStruct_020346f0 kind:function(arm,size=0x2a8) addr:0x0204917c
+_ZN9MapSnatch8vfunc_81EP7Pokemon kind:function(arm,size=0x2a8) addr:0x0204917c
 _ZN9MapSnatch8vfunc_80EPP12Unk02049e1cG kind:function(arm,size=0x14) addr:0x02049424
 _ZN9MapSnatch8vfunc_51Ev kind:function(arm,size=0x10) addr:0x02049438
 _ZN9MapSnatch8vfunc_68Ev kind:function(arm,size=0x28) addr:0x02049448
@@ -2323,7 +2323,7 @@ _ZN9MapSnatch8vfunc_64Ev kind:function(arm,size=0x10) addr:0x020494c0
 _Z13func_020494d0P9MapSnatch kind:function(arm,size=0x18) addr:0x020494d0
 _Z13func_020494e8P9MapSnatchi kind:function(arm,size=0x70) addr:0x020494e8
 _ZN9MapSnatch8vfunc_63Ev kind:function(arm,size=0x50) addr:0x02049558
-_ZN9MapSnatch8vfunc_62EP18UnkStruct_020346f0 kind:function(arm,size=0x54) addr:0x020495a8
+_ZN9MapSnatch8vfunc_62EP7Pokemon kind:function(arm,size=0x54) addr:0x020495a8
 _ZN9MapSnatch8vfunc_50EP12Unk02003260Ai kind:function(arm,size=0x10c) addr:0x020495fc
 _ZN9MapSnatch8vfunc_49Eh kind:function(arm,size=0x14) addr:0x02049708
 _ZN9MapSnatch8vfunc_58Ev kind:function(arm,size=0x14) addr:0x0204971c
@@ -2344,7 +2344,7 @@ _ZN9MapSnatch8vfunc_36Ev kind:function(arm,size=0x18) addr:0x02049c90
 _ZN9MapSnatch8vfunc_35Ev kind:function(arm,size=0x6c) addr:0x02049ca8
 _ZN9MapSnatch8vfunc_33Ev kind:function(arm,size=0x104) addr:0x02049d14
 _ZN12Unk020f4724B8vfunc_17Eii kind:function(arm,size=0x4) addr:0x02049e18
-_ZN9MapSnatch8vfunc_21EP18UnkStruct_020346f0 kind:function(arm,size=0x55c) addr:0x02049e1c
+_ZN9MapSnatch8vfunc_21EP7Pokemon kind:function(arm,size=0x55c) addr:0x02049e1c
 _Z13func_0204a378P9MapSnatchi kind:function(arm,size=0x224) addr:0x0204a378
 _ZN9MapSnatch7vfunc_7EP18UnkStruct_02053f40 kind:function(arm,size=0x260) addr:0x0204a59c
 _Z13func_0204a7fcP9MapSnatch kind:function(arm,size=0x60) addr:0x0204a7fc
@@ -2735,7 +2735,7 @@ _ZN17MapSpecialSeaTide13func_0205c3f4EP4Vec3 kind:function(thumb,size=0x78) addr
 _ZN25MapSpecialEnemybaseSensor7func_v4Ev kind:function(thumb,size=0x294) addr:0x0205c46c
 _ZN8Yakumono13func_020022a4Ev kind:function(thumb,size=0xc) addr:0x0205c700
 _ZN25MapSpecialEnemybaseSensor13func_0205c70cEii kind:function(thumb,size=0xbc) addr:0x0205c70c
-_ZN25MapSpecialEnemybaseSensor13func_0205c7c8EP18UnkStruct_020346f0i kind:function(thumb,size=0xb0) addr:0x0205c7c8
+_ZN25MapSpecialEnemybaseSensor13func_0205c7c8EP8Yakumonoi kind:function(thumb,size=0xb0) addr:0x0205c7c8
 _ZN25MapSpecialEnemybaseSensor7func_v3EP12Unk0205dbd4A kind:function(thumb,size=0x4c) addr:0x0205c878
 _ZN25MapSpecialEnemybaseSensor7func_v2EP12Unk0205dbd4A kind:function(thumb,size=0x44) addr:0x0205c8c4
 _ZN25MapSpecialEnemybaseSensorC1EP3Map kind:function(thumb,size=0xa0) addr:0x0205c908
@@ -3113,7 +3113,7 @@ _ZN13PolygonEffect8vfunc_08Ev kind:function(arm,size=0x30) addr:0x020671e4
 _Z13func_02067214P16PolygonEffectRefP11Unk020f46b0P4Vec3S4_hsP12Unk02003260Aitiiii kind:function(arm,size=0x204) addr:0x02067214
 _Z13func_02067418P16PolygonEffectRefP11Unk020f46b0P12Unk02003260Ai kind:function(arm,size=0x224) addr:0x02067418
 _Z13func_0206763cP16PolygonEffectRefP11Unk020f46b0P12Unk02003260Ai kind:function(arm,size=0xb0) addr:0x0206763c
-_Z13func_020676ecP16PolygonEffectRefP11Unk020f46b0P4Vec3S4_P18UnkStruct_020346f0itii kind:function(arm,size=0x300) addr:0x020676ec
+_Z13func_020676ecP16PolygonEffectRefP11Unk020f46b0P4Vec3S4_P7Pokemonitii kind:function(arm,size=0x300) addr:0x020676ec
 _Z21FindFreePolygonEffectP13PolygonEffect kind:function(arm,size=0x34) addr:0x020679ec
 _ZN11Unk02067a20D1Ev kind:function(arm,size=0x18) addr:0x02067a20
 _ZN11Unk020f46b0D1Ev kind:function(arm,size=0xa8) addr:0x02067a38
@@ -3161,7 +3161,7 @@ _Z14EmitEffectRingP11Unk0206a944P13EffectEmitter kind:function(arm,size=0xd4) ad
 _Z13EmitEffectFanP11Unk0206a944P13EffectEmitteri kind:function(arm,size=0xc0) addr:0x0206a0d0
 _Z21AdvanceEffectEmittersPv kind:function(arm,size=0x188) addr:0x0206a190
 _Z18AllocEffectEmitterP11Unk0206a318 kind:function(arm,size=0x78) addr:0x0206a318
-_Z11SpawnEffectPvjP18UnkStruct_020346f0P4Vec3S3_S3_ttti kind:function(arm,size=0x444) addr:0x0206a390
+_Z11SpawnEffectPvjP7PokemonP4Vec3S3_S3_ttti kind:function(arm,size=0x444) addr:0x0206a390
 _Z17InitEffectEmitterP12Unk020519ccHjP12Unk02003260AttP13EffectEmitterP15EffectReqCsvRow kind:function(arm,size=0x170) addr:0x0206a7d4
 _Z18SpawnEmitterEffectP11Unk0206a944P13EffectEmitter kind:function(arm,size=0x814) addr:0x0206a944
 _Z16AddEffectHitAreaP11Unk0206a944P13EffectEmitterP13EffectControl kind:function(arm,size=0x1bc) addr:0x0206b158
@@ -3188,10 +3188,10 @@ _Z21IsEffectAliveBySerialP12Unk020519ccHP12Unk0206a318C kind:function(arm,size=0
 _Z22GetEffectBaseHitExtentP12Unk020519ccHi kind:function(arm,size=0x4c) addr:0x0206b98c
 _Z23FindNextEffectByIdOwnerP12Unk020519ccHii kind:function(arm,size=0x98) addr:0x0206b9d8
 _Z24FindFirstEffectByIdOwnerP12Unk020519ccHii kind:function(arm,size=0x78) addr:0x0206ba70
-_Z26SetEffectAlphaMaxByIdOwnerP12Unk020519ccHiP18UnkStruct_020346f0i kind:function(arm,size=0x104) addr:0x0206bae8
+_Z26SetEffectAlphaMaxByIdOwnerP12Unk020519ccHiP7Pokemoni kind:function(arm,size=0x104) addr:0x0206bae8
 _Z28RequestEffectFinishByIdOwnerP12Unk020519ccHii kind:function(arm,size=0x78) addr:0x0206bbec
 _Z26RequestEffectFinishByOwnerP12Unk020519ccHi kind:function(arm,size=0x5c) addr:0x0206bc64
-_Z24StopFollowEffectsByOwnerP12Unk020519ccHP18UnkStruct_020346f0 kind:function(arm,size=0x60) addr:0x0206bcc0
+_Z24StopFollowEffectsByOwnerP12Unk020519ccHP7Pokemon kind:function(arm,size=0x60) addr:0x0206bcc0
 _Z19StopEffectByIdOwnerP12Unk020519ccHsi kind:function(arm,size=0x70) addr:0x0206bd20
 _Z29RemoveEffectEmittersByIdOwnerP12Unk020519ccHji kind:function(arm,size=0x80) addr:0x0206bd90
 _Z21StopAllEffectsByOwnerP12Unk020519ccHi kind:function(arm,size=0x60) addr:0x0206be10
@@ -3229,7 +3229,7 @@ _Z18RefreshEffectScaleP13EffectControl kind:function(arm,size=0xa4) addr:0x0206d
 _Z19AdvanceEffectMotionP13EffectControl kind:function(arm,size=0x1c4) addr:0x0206d4e8
 _Z26AdvanceEffectFollowOwnerXzP13EffectControl kind:function(arm,size=0xbc) addr:0x0206d6ac
 _Z24AdvanceEffectFollowOwnerP13EffectControl kind:function(arm,size=0xa8) addr:0x0206d768
-_Z19AddEffectAnimOffsetP13EffectControlP18UnkStruct_020346f0P4Vec3 kind:function(arm,size=0x64) addr:0x0206d810
+_Z19AddEffectAnimOffsetP13EffectControlP7PokemonP4Vec3 kind:function(arm,size=0x64) addr:0x0206d810
 _Z20AdvanceEffectSlowingP13EffectControl kind:function(arm,size=0x68) addr:0x0206d874
 _Z24AdvanceEffectArcToGroundP13EffectControl kind:function(arm,size=0x60) addr:0x0206d8dc
 _Z17AdvanceEffectWaveP13EffectControl kind:function(arm,size=0x134) addr:0x0206d93c
@@ -4080,7 +4080,7 @@ _Z22ReleaseYakumonoAbilityP8Yakumono kind:function(arm,size=0x30) addr:0x02090e8
 _Z21FinishYakumonoAbilityP8YakumonoP9Character kind:function(arm,size=0x74) addr:0x02090eb8
 _Z21IsYakumonoAbilityDoneP8Yakumono kind:function(arm,size=0xc) addr:0x02090f2c
 _Z20StartYakumonoAbilityP8YakumonoP9Character kind:function(arm,size=0x60) addr:0x02090f38
-_Z19InitYakumonoAbilityP8YakumonoP18UnkStruct_020346f0 kind:function(arm,size=0x174) addr:0x02090f98
+_Z19InitYakumonoAbilityP8YakumonoP7Pokemon kind:function(arm,size=0x174) addr:0x02090f98
 _ZN8Yakumono13func_020024acEP7HitArea kind:function(arm,size=0x50) addr:0x0209110c
 _ZN8Yakumono7func_v2EP10CollCommon kind:function(arm,size=0x4) addr:0x0209115c
 _Z20RestoreYakumonoCellsP8Yakumono kind:function(arm,size=0x120) addr:0x02091160
@@ -4752,7 +4752,7 @@ _Z14UpdateTrialEndP5Trial kind:function(thumb,size=0x84) addr:0x020a67ac
 _Z17StartTrialFailureP5Trial kind:function(thumb,size=0x70) addr:0x020a6830
 _Z17StartTrialSuccessP5Trial kind:function(thumb,size=0x9c) addr:0x020a68a0
 _Z13func_020a693cP5Trial kind:function(thumb,size=0x18) addr:0x020a693c
-_Z13func_020a6954P5TrialP18UnkStruct_020346f0 kind:function(thumb,size=0x18) addr:0x020a6954
+_Z13func_020a6954P5TrialP7Pokemon kind:function(thumb,size=0x18) addr:0x020a6954
 _Z12GetTrialTimeP5Trial kind:function(thumb,size=0x30) addr:0x020a696c
 _Z12IsTrialTimedP5Trial kind:function(thumb,size=0xc) addr:0x020a699c
 _Z16UpdateTrialStartP5Trial kind:function(thumb,size=0x154) addr:0x020a69a8
@@ -6248,7 +6248,7 @@ __sinit_code_020db790.cpp kind:function(arm,size=0x4) addr:0x020db790 local
 __sinit_code_0206bfb4.cpp kind:function(arm,size=0x14) addr:0x020db794 local
 __sinit_020db7a8 kind:function(thumb,size=0xedc) addr:0x020db7a8
 data_020dc684 kind:data(any) addr:0x020dc684
-@3743 kind:data(any) addr:0x020dc698 local
+@3928 kind:data(any) addr:0x020dc698 local
 data_020dc6ac kind:data(any) addr:0x020dc6ac
 data_020dc6d4 kind:data(any) addr:0x020dc6d4
 data_020dc714 kind:data(any) addr:0x020dc714
@@ -6315,13 +6315,13 @@ data_020ddbf4 kind:data(any) addr:0x020ddbf4
 data_020ddca8 kind:data(any) addr:0x020ddca8
 gMapArrowPalette kind:data(any) addr:0x020ddcf4 local
 gMapArrowTexels kind:data(any) addr:0x020ddcfc local
-@3124 kind:data(any) addr:0x020dddfc local
+@3308 kind:data(any) addr:0x020dddfc local
 data_020dde0c kind:data(any) addr:0x020dde0c local
 data_020de250 kind:data(any) addr:0x020de250 local
 data_020de29c kind:data(any) addr:0x020de29c local
 data_020de324 kind:data(any) addr:0x020de324 local
 data_020de3b8 kind:data(any) addr:0x020de3b8 local
-@1285 kind:data(any) addr:0x020de458 local
+@1284 kind:data(any) addr:0x020de458 local
 gBeamJitterByVariant kind:data(any) addr:0x020de478 local
 data_020de488 kind:data(any) addr:0x020de488
 data_020de48c kind:data(any) addr:0x020de48c
@@ -6334,8 +6334,8 @@ data_020de9c8 kind:data(any) addr:0x020de9c8
 data_020dea08 kind:data(any) addr:0x020dea08
 data_020dea48 kind:data(any) addr:0x020dea48
 gSpreadNibbleBits kind:data(any) addr:0x020dea88 local
-@3927 kind:data(any) addr:0x020deaa8 local
-@3937 kind:data(any) addr:0x020deab8 local
+@4112 kind:data(any) addr:0x020deaa8 local
+@4122 kind:data(any) addr:0x020deab8 local
 gTextKindTable kind:data(any) addr:0x020deac8 local
 gTextFileTable kind:data(any) addr:0x020debe8 local
 data_020df148 kind:data(any) addr:0x020df148 local
@@ -6432,7 +6432,7 @@ _ZTSN3HSN10InitializeE kind:data(any) addr:0x020e4194
 _ZTIN3HSN10InitializeE kind:data(any) addr:0x020e41a8
 _ZTSN3HSN9SingletonINS_10InitializeEEE kind:data(any) addr:0x020e41b4
 _ZTIN3HSN9SingletonINS_10InitializeEEE kind:data(any) addr:0x020e41d8
-@4202 kind:data(any) addr:0x020e41e0 local
+@4387 kind:data(any) addr:0x020e41e0 local
 gWrenTsdName kind:data(any) addr:0x020e41ec local
 gHazelTsdName kind:data(any) addr:0x020e41f8 local
 gSiskinTsdName kind:data(any) addr:0x020e4204 local
@@ -6575,10 +6575,10 @@ _ZTS9PlayerPad kind:data(any) addr:0x020e5050 weak
 _ZTI9PlayerPad kind:data(any) addr:0x020e505c weak
 _ZTV9PlayerPad kind:data(any) addr:0x020e5068
 data_020e5070 kind:data(any) addr:0x020e5070
-@5919 kind:data(any) addr:0x020e5098 local
-@5920 kind:data(any) addr:0x020e50ac local
-@5921 kind:data(any) addr:0x020e50b8 local
-@5922 kind:data(any) addr:0x020e50cc local
+@5947 kind:data(any) addr:0x020e5098 local
+@5948 kind:data(any) addr:0x020e50ac local
+@5949 kind:data(any) addr:0x020e50b8 local
+@5950 kind:data(any) addr:0x020e50cc local
 data_020e50d8 kind:data(any) addr:0x020e50d8 local
 data_020e50dc kind:data(any) addr:0x020e50dc local
 data_020e50e0 kind:data(any) addr:0x020e50e0
@@ -6590,34 +6590,34 @@ data_020e5154 kind:data(any) addr:0x020e5154 local
 data_020e5170 kind:data(any) addr:0x020e5170 local
 data_020e518c kind:data(any) addr:0x020e518c local
 data_020e51a8 kind:data(any) addr:0x020e51a8 local
-@8925 kind:data(any) addr:0x020e51c4 local
-@8926 kind:data(any) addr:0x020e51dc local
-@8927 kind:data(any) addr:0x020e51e8 local
-@8928 kind:data(any) addr:0x020e51f4 local
-@8929 kind:data(any) addr:0x020e5200 local
-@9322 kind:data(any) addr:0x020e5210 local
+@8909 kind:data(any) addr:0x020e51c4 local
+@8910 kind:data(any) addr:0x020e51dc local
+@8911 kind:data(any) addr:0x020e51e8 local
+@8912 kind:data(any) addr:0x020e51f4 local
+@8913 kind:data(any) addr:0x020e5200 local
+@9306 kind:data(any) addr:0x020e5210 local
 data_020e5220 kind:data(any) addr:0x020e5220 local
 data_020e5224 kind:data(any) addr:0x020e5224 local
-@4683 kind:data(any) addr:0x020e5230 local
-@4684 kind:data(any) addr:0x020e5240 local
-@4008 kind:data(any) addr:0x020e5250 local
-@4009 kind:data(any) addr:0x020e525c local
-@4010 kind:data(any) addr:0x020e5268 local
-@4011 kind:data(any) addr:0x020e5274 local
-@4013 kind:data(any) addr:0x020e5284 local
-@4014 kind:data(any) addr:0x020e528c local
-@4023 kind:data(any) addr:0x020e5298 local
-@4024 kind:data(any) addr:0x020e52a4 local
-@4025 kind:data(any) addr:0x020e52b4 local
-@4027 kind:data(any) addr:0x020e52c4 local
-@4028 kind:data(any) addr:0x020e52d4 local
-@4030 kind:data(any) addr:0x020e52e4 local
-@4031 kind:data(any) addr:0x020e52f0 local
-@4033 kind:data(any) addr:0x020e52fc local
-@4034 kind:data(any) addr:0x020e5304 local
-@5475 kind:data(any) addr:0x020e5310 local
-@5476 kind:data(any) addr:0x020e532c local
-@5477 kind:data(any) addr:0x020e533c local
+@4716 kind:data(any) addr:0x020e5230 local
+@4717 kind:data(any) addr:0x020e5240 local
+@4193 kind:data(any) addr:0x020e5250 local
+@4194 kind:data(any) addr:0x020e525c local
+@4195 kind:data(any) addr:0x020e5268 local
+@4196 kind:data(any) addr:0x020e5274 local
+@4198 kind:data(any) addr:0x020e5284 local
+@4199 kind:data(any) addr:0x020e528c local
+@4208 kind:data(any) addr:0x020e5298 local
+@4209 kind:data(any) addr:0x020e52a4 local
+@4210 kind:data(any) addr:0x020e52b4 local
+@4212 kind:data(any) addr:0x020e52c4 local
+@4213 kind:data(any) addr:0x020e52d4 local
+@4215 kind:data(any) addr:0x020e52e4 local
+@4216 kind:data(any) addr:0x020e52f0 local
+@4218 kind:data(any) addr:0x020e52fc local
+@4219 kind:data(any) addr:0x020e5304 local
+@5503 kind:data(any) addr:0x020e5310 local
+@5504 kind:data(any) addr:0x020e532c local
+@5505 kind:data(any) addr:0x020e533c local
 _ZTI8BgHandle kind:data(any) addr:0x020e5340 weak
 _ZTS8BgHandle kind:data(any) addr:0x020e5348 weak
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
@@ -6821,10 +6821,10 @@ data_020e63e8 kind:data(any) addr:0x020e63e8
 data_020e63f8 kind:data(any) addr:0x020e63f8
 data_020e6404 kind:data(any) addr:0x020e6404
 data_020e6414 kind:data(any) addr:0x020e6414
-@4666 kind:data(any) addr:0x020e642c local
-@4667 kind:data(any) addr:0x020e6434 local
-@4668 kind:data(any) addr:0x020e6440 local
-@3978 kind:data(any) addr:0x020e6450 local
+@4842 kind:data(any) addr:0x020e642c local
+@4843 kind:data(any) addr:0x020e6434 local
+@4844 kind:data(any) addr:0x020e6440 local
+@4154 kind:data(any) addr:0x020e6450 local
 data_020e6460 kind:data(any) addr:0x020e6460
 data_020e646c kind:data(any) addr:0x020e646c
 _ZTV7ObjBase kind:data(any) addr:0x020e6478
@@ -6843,10 +6843,10 @@ _ZTV9BgMgrBase kind:data(any) addr:0x020e64f8
 gBgMgrBaseVtable kind:data(any) addr:0x020e6500
 data_020e6508 kind:data(any) addr:0x020e6508
 data_020e6514 kind:data(any) addr:0x020e6514
-@4269 kind:data(any) addr:0x020e651c local
-@4270 kind:data(any) addr:0x020e6530 local
-@4271 kind:data(any) addr:0x020e6538 local
-@4272 kind:data(any) addr:0x020e6554 local
+@4251 kind:data(any) addr:0x020e651c local
+@4252 kind:data(any) addr:0x020e6530 local
+@4253 kind:data(any) addr:0x020e6538 local
+@4254 kind:data(any) addr:0x020e6554 local
 _ZTIN3HSN7ObjLinkI7PokemonEE kind:data(any) addr:0x020e6570 weak
 _ZTS7Pokemon kind:data(any) addr:0x020e6578 weak
 gFlyObjDescName kind:data(any) addr:0x020e6584 local
@@ -6914,59 +6914,59 @@ data_020e6d08 kind:data(any) addr:0x020e6d08
 _ZTV9MapSnatch kind:data(any) addr:0x020e6d10
 data_020e6d18 kind:data(any) addr:0x020e6d18
 data_020e6e70 kind:data(any) addr:0x020e6e70
-@11603 kind:data(any) addr:0x020e6e78 local
-@11604 kind:data(any) addr:0x020e6e84 local
-@11605 kind:data(any) addr:0x020e6e90 local
-@11606 kind:data(any) addr:0x020e6e9c local
-@11608 kind:data(any) addr:0x020e6eac local
-@11609 kind:data(any) addr:0x020e6ebc local
-@11611 kind:data(any) addr:0x020e6ecc local
-@11612 kind:data(any) addr:0x020e6ed4 local
-@11614 kind:data(any) addr:0x020e6ee0 local
-@14521 kind:data(any) addr:0x020e6ee8 local
-@15994 kind:data(any) addr:0x020e6efc local
-@15995 kind:data(any) addr:0x020e6f0c local
-@15996 kind:data(any) addr:0x020e6f14 local
-@15997 kind:data(any) addr:0x020e6f24 local
-@15998 kind:data(any) addr:0x020e6f30 local
-@15999 kind:data(any) addr:0x020e6f3c local
-@16000 kind:data(any) addr:0x020e6f48 local
-@16001 kind:data(any) addr:0x020e6f54 local
-@16002 kind:data(any) addr:0x020e6f60 local
-@16003 kind:data(any) addr:0x020e6f6c local
-@16004 kind:data(any) addr:0x020e6f78 local
-@16005 kind:data(any) addr:0x020e6f84 local
-@16006 kind:data(any) addr:0x020e6f90 local
-@16007 kind:data(any) addr:0x020e6f9c local
-@16008 kind:data(any) addr:0x020e6fa8 local
-@16009 kind:data(any) addr:0x020e6fb0 local
+@11587 kind:data(any) addr:0x020e6e78 local
+@11588 kind:data(any) addr:0x020e6e84 local
+@11589 kind:data(any) addr:0x020e6e90 local
+@11590 kind:data(any) addr:0x020e6e9c local
+@11592 kind:data(any) addr:0x020e6eac local
+@11593 kind:data(any) addr:0x020e6ebc local
+@11595 kind:data(any) addr:0x020e6ecc local
+@11596 kind:data(any) addr:0x020e6ed4 local
+@11598 kind:data(any) addr:0x020e6ee0 local
+@14505 kind:data(any) addr:0x020e6ee8 local
+@15978 kind:data(any) addr:0x020e6efc local
+@15979 kind:data(any) addr:0x020e6f0c local
+@15980 kind:data(any) addr:0x020e6f14 local
+@15981 kind:data(any) addr:0x020e6f24 local
+@15982 kind:data(any) addr:0x020e6f30 local
+@15983 kind:data(any) addr:0x020e6f3c local
+@15984 kind:data(any) addr:0x020e6f48 local
+@15985 kind:data(any) addr:0x020e6f54 local
+@15986 kind:data(any) addr:0x020e6f60 local
+@15987 kind:data(any) addr:0x020e6f6c local
+@15988 kind:data(any) addr:0x020e6f78 local
+@15989 kind:data(any) addr:0x020e6f84 local
+@15990 kind:data(any) addr:0x020e6f90 local
+@15991 kind:data(any) addr:0x020e6f9c local
+@15992 kind:data(any) addr:0x020e6fa8 local
+@15993 kind:data(any) addr:0x020e6fb0 local
 _ZTV7MapBase kind:data(any) addr:0x020e6fb8 weak
 data_020e6fc0 kind:data(any) addr:0x020e6fc0
 _ZTS5MapBg kind:data(any) addr:0x020e6fc8 weak
 _ZTI5MapBg kind:data(any) addr:0x020e6fd0 weak
 _ZTV5MapBg kind:data(any) addr:0x020e6fdc
 data_020e6fe4 kind:data(any) addr:0x020e6fe4
-@5273 kind:data(any) addr:0x020e6ff4 local
-@5274 kind:data(any) addr:0x020e7004 local
-@5275 kind:data(any) addr:0x020e7010 local
+@5449 kind:data(any) addr:0x020e6ff4 local
+@5450 kind:data(any) addr:0x020e7004 local
+@5451 kind:data(any) addr:0x020e7010 local
 _ZTV7MapData kind:data(any) addr:0x020e7018
 data_020e7020 kind:data(any) addr:0x020e7020
-@4286 kind:data(any) addr:0x020e7028 local
-@4287 kind:data(any) addr:0x020e7034 local
-@4288 kind:data(any) addr:0x020e7044 local
-@4289 kind:data(any) addr:0x020e7058 local
-@4292 kind:data(any) addr:0x020e7060 local
-@4293 kind:data(any) addr:0x020e7070 local
-@4294 kind:data(any) addr:0x020e7078 local
-@4295 kind:data(any) addr:0x020e7080 local
-@4296 kind:data(any) addr:0x020e7088 local
-@4297 kind:data(any) addr:0x020e7090 local
-@4298 kind:data(any) addr:0x020e709c local
-@4299 kind:data(any) addr:0x020e70a8 local
-@4300 kind:data(any) addr:0x020e70b4 local
-@4301 kind:data(any) addr:0x020e70c0 local
-@4302 kind:data(any) addr:0x020e70c8 local
-@4303 kind:data(any) addr:0x020e70d0 local
+@4462 kind:data(any) addr:0x020e7028 local
+@4463 kind:data(any) addr:0x020e7034 local
+@4464 kind:data(any) addr:0x020e7044 local
+@4465 kind:data(any) addr:0x020e7058 local
+@4468 kind:data(any) addr:0x020e7060 local
+@4469 kind:data(any) addr:0x020e7070 local
+@4470 kind:data(any) addr:0x020e7078 local
+@4471 kind:data(any) addr:0x020e7080 local
+@4472 kind:data(any) addr:0x020e7088 local
+@4473 kind:data(any) addr:0x020e7090 local
+@4474 kind:data(any) addr:0x020e709c local
+@4475 kind:data(any) addr:0x020e70a8 local
+@4476 kind:data(any) addr:0x020e70b4 local
+@4477 kind:data(any) addr:0x020e70c0 local
+@4478 kind:data(any) addr:0x020e70c8 local
+@4479 kind:data(any) addr:0x020e70d0 local
 _ZZN7MapData20LocateGraphicsBlocksEPKhS1_S1_Es_15 kind:data(any) addr:0x020e70d8 weak
 _ZZN7MapData20LocateGraphicsBlocksEPKhS1_S1_Es_14 kind:data(any) addr:0x020e70e0 weak
 _ZZN7MapData20LocateGraphicsBlocksEPKhS1_S1_Es_13 kind:data(any) addr:0x020e70e8 weak
@@ -7059,18 +7059,18 @@ data_020e7bcc kind:data(any) addr:0x020e7bcc
 _ZTV15MapWeatherSmoke kind:data(any) addr:0x020e7be8
 data_020e7bf0 kind:data(any) addr:0x020e7bf0
 gKomorebiBeams kind:data(any) addr:0x020e7c0c local
-@3719 kind:data(any) addr:0x020e7c6c local
-@3834 kind:data(any) addr:0x020e7c7c local
-@3996 kind:data(any) addr:0x020e7c94 local
-@4131 kind:data(any) addr:0x020e7ca8 local
-@4304 kind:data(any) addr:0x020e7cbc local
-@4305 kind:data(any) addr:0x020e7ccc local
-@4511 kind:data(any) addr:0x020e7ce0 local
-@4883 kind:data(any) addr:0x020e7cf0 local
-@4956 kind:data(any) addr:0x020e7d04 local
-@4957 kind:data(any) addr:0x020e7d0c local
-@4958 kind:data(any) addr:0x020e7d14 local
-@4959 kind:data(any) addr:0x020e7d1c local
+@3900 kind:data(any) addr:0x020e7c6c local
+@4015 kind:data(any) addr:0x020e7c7c local
+@4177 kind:data(any) addr:0x020e7c94 local
+@4312 kind:data(any) addr:0x020e7ca8 local
+@4485 kind:data(any) addr:0x020e7cbc local
+@4486 kind:data(any) addr:0x020e7ccc local
+@4692 kind:data(any) addr:0x020e7ce0 local
+@5064 kind:data(any) addr:0x020e7cf0 local
+@5137 kind:data(any) addr:0x020e7d04 local
+@5138 kind:data(any) addr:0x020e7d0c local
+@5139 kind:data(any) addr:0x020e7d14 local
+@5140 kind:data(any) addr:0x020e7d1c local
 _ZTI14InfoHpGaugeObj kind:data(any) addr:0x020e7d24 weak
 _ZTI19InfoHpGaugePointObj kind:data(any) addr:0x020e7d30 weak
 data_020e7d3c kind:data(any) addr:0x020e7d3c local
@@ -7080,10 +7080,10 @@ _ZTS19InfoHpGaugePointObj kind:data(any) addr:0x020e7d74 weak
 _ZTV19InfoHpGaugePointObj kind:data(any) addr:0x020e7d8c
 data_020e7d94 kind:data(any) addr:0x020e7d94
 data_020e7da8 kind:data(any) addr:0x020e7da8 local
-@4989 kind:data(any) addr:0x020e7dc8 local
-@4990 kind:data(any) addr:0x020e7dd8 local
-@4991 kind:data(any) addr:0x020e7de8 local
-@4992 kind:data(any) addr:0x020e7df8 local
+@5174 kind:data(any) addr:0x020e7dc8 local
+@5175 kind:data(any) addr:0x020e7dd8 local
+@5176 kind:data(any) addr:0x020e7de8 local
+@5177 kind:data(any) addr:0x020e7df8 local
 _ZTV14InfoHpGaugeObj kind:data(any) addr:0x020e7e08 weak
 data_020e7e10 kind:data(any) addr:0x020e7e10
 _ZTVN3HSN10HeapExpBufE kind:data(any) addr:0x020e7e24 weak
@@ -7092,63 +7092,63 @@ _ZTSN3HSN10HeapExpBufE kind:data(any) addr:0x020e7e7c weak
 _ZTIN3HSN10HeapExpBufE kind:data(any) addr:0x020e7e90 weak
 _ZTSSt8auto_ptrIhE kind:data(any) addr:0x020e7eb0 weak
 _ZTISt8auto_ptrIhE kind:data(any) addr:0x020e7ec0 weak
-@3041 kind:data(any) addr:0x020e7ec8 local
-@3029 kind:data(any) addr:0x020e7ecc local
-@3021 kind:data(any) addr:0x020e7ed0 local
-@3019 kind:data(any) addr:0x020e7ed4 local
-@3039 kind:data(any) addr:0x020e7ed8 local
-@3015 kind:data(any) addr:0x020e7edc local
-@3027 kind:data(any) addr:0x020e7ee0 local
-@3033 kind:data(any) addr:0x020e7ee4 local
-@3043 kind:data(any) addr:0x020e7ee8 local
-@3023 kind:data(any) addr:0x020e7eec local
-@3031 kind:data(any) addr:0x020e7ef0 local
-@3025 kind:data(any) addr:0x020e7ef4 local
-@3035 kind:data(any) addr:0x020e7ef8 local
-@3017 kind:data(any) addr:0x020e7efc local
-@3037 kind:data(any) addr:0x020e7f00 local
-@3047 kind:data(any) addr:0x020e7f04 local
-@3059 kind:data(any) addr:0x020e7f0c local
-@3055 kind:data(any) addr:0x020e7f14 local
-@3057 kind:data(any) addr:0x020e7f1c local
-@3053 kind:data(any) addr:0x020e7f24 local
-@3051 kind:data(any) addr:0x020e7f2c local
-@3045 kind:data(any) addr:0x020e7f34 local
-@3049 kind:data(any) addr:0x020e7f3c local
+@3225 kind:data(any) addr:0x020e7ec8 local
+@3213 kind:data(any) addr:0x020e7ecc local
+@3205 kind:data(any) addr:0x020e7ed0 local
+@3203 kind:data(any) addr:0x020e7ed4 local
+@3223 kind:data(any) addr:0x020e7ed8 local
+@3199 kind:data(any) addr:0x020e7edc local
+@3211 kind:data(any) addr:0x020e7ee0 local
+@3217 kind:data(any) addr:0x020e7ee4 local
+@3227 kind:data(any) addr:0x020e7ee8 local
+@3207 kind:data(any) addr:0x020e7eec local
+@3215 kind:data(any) addr:0x020e7ef0 local
+@3209 kind:data(any) addr:0x020e7ef4 local
+@3219 kind:data(any) addr:0x020e7ef8 local
+@3201 kind:data(any) addr:0x020e7efc local
+@3221 kind:data(any) addr:0x020e7f00 local
+@3231 kind:data(any) addr:0x020e7f04 local
+@3243 kind:data(any) addr:0x020e7f0c local
+@3239 kind:data(any) addr:0x020e7f14 local
+@3241 kind:data(any) addr:0x020e7f1c local
+@3237 kind:data(any) addr:0x020e7f24 local
+@3235 kind:data(any) addr:0x020e7f2c local
+@3229 kind:data(any) addr:0x020e7f34 local
+@3233 kind:data(any) addr:0x020e7f3c local
 data_020e7f44 kind:data(any) addr:0x020e7f44 local
-@3007 kind:data(any) addr:0x020e7f4c local
-@3013 kind:data(any) addr:0x020e7f60 local
-@3010 kind:data(any) addr:0x020e7f74 local
-@3009 kind:data(any) addr:0x020e7f88 local
-@3032 kind:data(any) addr:0x020e7f9c local
-@3034 kind:data(any) addr:0x020e7fb0 local
-@3008 kind:data(any) addr:0x020e7fc4 local
-@3036 kind:data(any) addr:0x020e7fd8 local
-@3014 kind:data(any) addr:0x020e7fec local
-@3038 kind:data(any) addr:0x020e8000 local
-@3016 kind:data(any) addr:0x020e8014 local
-@3018 kind:data(any) addr:0x020e8028 local
-@3040 kind:data(any) addr:0x020e803c local
-@3020 kind:data(any) addr:0x020e8050 local
-@3022 kind:data(any) addr:0x020e8064 local
-@3042 kind:data(any) addr:0x020e8078 local
-@3024 kind:data(any) addr:0x020e808c local
-@3026 kind:data(any) addr:0x020e80a0 local
-@3028 kind:data(any) addr:0x020e80b4 local
-@3030 kind:data(any) addr:0x020e80c8 local
-@3048 kind:data(any) addr:0x020e80dc local
-@3050 kind:data(any) addr:0x020e80f4 local
-@3056 kind:data(any) addr:0x020e810c local
-@3052 kind:data(any) addr:0x020e8124 local
-@3044 kind:data(any) addr:0x020e813c local
-@3046 kind:data(any) addr:0x020e8154 local
-@3054 kind:data(any) addr:0x020e816c local
-@3058 kind:data(any) addr:0x020e8184 local
-@3011 kind:data(any) addr:0x020e819c local
+@3191 kind:data(any) addr:0x020e7f4c local
+@3197 kind:data(any) addr:0x020e7f60 local
+@3194 kind:data(any) addr:0x020e7f74 local
+@3193 kind:data(any) addr:0x020e7f88 local
+@3216 kind:data(any) addr:0x020e7f9c local
+@3218 kind:data(any) addr:0x020e7fb0 local
+@3192 kind:data(any) addr:0x020e7fc4 local
+@3220 kind:data(any) addr:0x020e7fd8 local
+@3198 kind:data(any) addr:0x020e7fec local
+@3222 kind:data(any) addr:0x020e8000 local
+@3200 kind:data(any) addr:0x020e8014 local
+@3202 kind:data(any) addr:0x020e8028 local
+@3224 kind:data(any) addr:0x020e803c local
+@3204 kind:data(any) addr:0x020e8050 local
+@3206 kind:data(any) addr:0x020e8064 local
+@3226 kind:data(any) addr:0x020e8078 local
+@3208 kind:data(any) addr:0x020e808c local
+@3210 kind:data(any) addr:0x020e80a0 local
+@3212 kind:data(any) addr:0x020e80b4 local
+@3214 kind:data(any) addr:0x020e80c8 local
+@3232 kind:data(any) addr:0x020e80dc local
+@3234 kind:data(any) addr:0x020e80f4 local
+@3240 kind:data(any) addr:0x020e810c local
+@3236 kind:data(any) addr:0x020e8124 local
+@3228 kind:data(any) addr:0x020e813c local
+@3230 kind:data(any) addr:0x020e8154 local
+@3238 kind:data(any) addr:0x020e816c local
+@3242 kind:data(any) addr:0x020e8184 local
+@3195 kind:data(any) addr:0x020e819c local
 data_020e81b4 kind:data(any) addr:0x020e81b4 local
-@3012 kind:data(any) addr:0x020e81cc local
-@3006 kind:data(any) addr:0x020e81e4 local
-@3315 kind:data(any) addr:0x020e81fc local
+@3196 kind:data(any) addr:0x020e81cc local
+@3190 kind:data(any) addr:0x020e81e4 local
+@3499 kind:data(any) addr:0x020e81fc local
 _ZTV10CollCommon kind:data(any) addr:0x020e8204
 data_020e820c kind:data(any) addr:0x020e820c
 data_020e822c kind:data(any) addr:0x020e822c local
@@ -7179,17 +7179,17 @@ _ZTV13PolygonEffect kind:data(any) addr:0x020e83d4
 data_020e83dc kind:data(any) addr:0x020e83dc
 data_020e83ec kind:data(any) addr:0x020e83ec local
 data_020e8410 kind:data(any) addr:0x020e8410 local
-@2380 kind:data(any) addr:0x020e8434 local
-@2995 kind:data(any) addr:0x020e843c local
-@3028 kind:data(any) addr:0x020e8440 local
-@3029 kind:data(any) addr:0x020e8454 local
+@2561 kind:data(any) addr:0x020e8434 local
+@3180 kind:data(any) addr:0x020e843c local
+@3213 kind:data(any) addr:0x020e8440 local
+@3214 kind:data(any) addr:0x020e8454 local
 gNextEffectSerial kind:data(any) addr:0x020e846c local
 _ZTI13EffectControl kind:data(any) addr:0x020e8470 weak
 _ZTS13EffectControl kind:data(any) addr:0x020e847c weak
 _ZTV13EffectControl kind:data(any) addr:0x020e848c
 data_020e8494 kind:data(any) addr:0x020e8494
-@3096 kind:data(any) addr:0x020e84a4 local
-@3820 kind:data(any) addr:0x020e84bc local
+@3281 kind:data(any) addr:0x020e84a4 local
+@3996 kind:data(any) addr:0x020e84bc local
 data_020e84d8 kind:data(any) addr:0x020e84d8
 data_020e84dc kind:data(any) addr:0x020e84dc
 data_020e84e0 kind:data(any) addr:0x020e84e0
@@ -7612,15 +7612,15 @@ _ZTV14TouchShadowObj kind:data(any) addr:0x020eb840
 data_020eb848 kind:data(any) addr:0x020eb848
 data_020eb85c kind:data(any) addr:0x020eb85c
 data_020eb870 kind:data(any) addr:0x020eb870
-@3079 kind:data(any) addr:0x020eb87c local
-@3080 kind:data(any) addr:0x020eb88c local
-@3081 kind:data(any) addr:0x020eb89c local
-@3082 kind:data(any) addr:0x020eb8ac local
-@2976 kind:data(any) addr:0x020eb8bc local
-@2977 kind:data(any) addr:0x020eb8d4 local
-@2978 kind:data(any) addr:0x020eb8e0 local
-@2979 kind:data(any) addr:0x020eb8ec local
-@2980 kind:data(any) addr:0x020eb8fc local
+@3264 kind:data(any) addr:0x020eb87c local
+@3265 kind:data(any) addr:0x020eb88c local
+@3266 kind:data(any) addr:0x020eb89c local
+@3267 kind:data(any) addr:0x020eb8ac local
+@3161 kind:data(any) addr:0x020eb8bc local
+@3162 kind:data(any) addr:0x020eb8d4 local
+@3163 kind:data(any) addr:0x020eb8e0 local
+@3164 kind:data(any) addr:0x020eb8ec local
+@3165 kind:data(any) addr:0x020eb8fc local
 data_020eb908 kind:data(any) addr:0x020eb908
 data_020eb914 kind:data(any) addr:0x020eb914
 data_020eb920 kind:data(any) addr:0x020eb920
@@ -7877,8 +7877,8 @@ gMessageMissionex1bDatName kind:data(any) addr:0x020ed52c local
 gMessageFreenpcnorthDatName kind:data(any) addr:0x020ed54c local
 gMessageFreenpcsouthDatName kind:data(any) addr:0x020ed570 local
 gLetterCasePairs kind:data(any) addr:0x020ed594 local
-@4218 kind:data(any) addr:0x020ed600 local
-@4219 kind:data(any) addr:0x020ed604 local
+@4403 kind:data(any) addr:0x020ed600 local
+@4404 kind:data(any) addr:0x020ed604 local
 data_020ed60c kind:data(any) addr:0x020ed60c local
 _ZTI13MessageString kind:data(any) addr:0x020ed610 weak
 _ZTI19MessageWindowObject kind:data(any) addr:0x020ed618 weak
@@ -7931,11 +7931,11 @@ data_020eda0c kind:data(any) addr:0x020eda0c
 _ZTI13MessageWindow kind:data(any) addr:0x020eda20 weak
 data_020eda40 kind:data(any) addr:0x020eda40 local
 data_020eda80 kind:data(any) addr:0x020eda80 local
-@5545 kind:data(any) addr:0x020edb90 local
-@5546 kind:data(any) addr:0x020edbac local
-@6109 kind:data(any) addr:0x020edbc8 local
-@6414 kind:data(any) addr:0x020edbe0 local
-@6415 kind:data(any) addr:0x020edbf4 local
+@5721 kind:data(any) addr:0x020edb90 local
+@5722 kind:data(any) addr:0x020edbac local
+@6285 kind:data(any) addr:0x020edbc8 local
+@6590 kind:data(any) addr:0x020edbe0 local
+@6591 kind:data(any) addr:0x020edbf4 local
 gSupportedGameCodes kind:data(any) addr:0x020edc08
 data_020edc34 kind:data(any) addr:0x020edc34
 data_020edc3c kind:data(any) addr:0x020edc3c
@@ -8291,8 +8291,8 @@ data_020eeee4 kind:data(any) addr:0x020eeee4 local
 data_020eef04 kind:data(any) addr:0x020eef04 local
 data_020eef24 kind:data(any) addr:0x020eef24 local
 .L_020ef022 kind:label(arm) addr:0x020ef022
-@6670 kind:data(any) addr:0x020ef08c local
-@6671 kind:data(any) addr:0x020ef094 local
+@6653 kind:data(any) addr:0x020ef08c local
+@6654 kind:data(any) addr:0x020ef094 local
 _ZTI23ScriptControlLookPlayer kind:data(any) addr:0x020ef0a0 weak
 _ZTI22ScriptControlRandomDir kind:data(any) addr:0x020ef0ac weak
 _ZTI23ScriptControlRandomWalk kind:data(any) addr:0x020ef0b8 weak
@@ -8305,8 +8305,8 @@ _ZTV23ScriptControlRandomWalk kind:data(any) addr:0x020ef148
 data_020ef150 kind:data(any) addr:0x020ef150
 _ZTV23ScriptControlLookPlayer kind:data(any) addr:0x020ef178
 data_020ef180 kind:data(any) addr:0x020ef180
-@5254 kind:data(any) addr:0x020ef1a8 local
-@5286 kind:data(any) addr:0x020ef1b4 local
+@5237 kind:data(any) addr:0x020ef1a8 local
+@5269 kind:data(any) addr:0x020ef1b4 local
 data_020ef1c4 kind:data(any) addr:0x020ef1c4
 data_020ef1cc kind:data(any) addr:0x020ef1cc
 data_020ef1dc kind:data(any) addr:0x020ef1dc
@@ -8386,20 +8386,20 @@ data_020ef54c kind:data(any) addr:0x020ef54c
 data_020ef55c kind:data(any) addr:0x020ef55c
 _ZZ20func_020af4c8_inlinePKcEs kind:data(any) addr:0x020ef56c weak
 _ZTS4Item kind:data(any) addr:0x020ef578 weak
-@4671 kind:data(any) addr:0x020ef580 local
+@4698 kind:data(any) addr:0x020ef580 local
 _ZTI4Item kind:data(any) addr:0x020ef58c weak
-@4670 kind:data(any) addr:0x020ef598 local
+@4697 kind:data(any) addr:0x020ef598 local
 _ZTV4Item kind:data(any) addr:0x020ef5a8
 data_020ef5b0 kind:data(any) addr:0x020ef5b0
 data_020ef754 kind:data(any) addr:0x020ef754
 data_020ef76c kind:data(any) addr:0x020ef76c
 data_020ef794 kind:data(any) addr:0x020ef794
-@5627 kind:data(any) addr:0x020ef7b4 local
-@1949 kind:data(any) addr:0x020ef7c4 local
-@1950 kind:data(any) addr:0x020ef7d8 local
-@1951 kind:data(any) addr:0x020ef7e4 local
-@1952 kind:data(any) addr:0x020ef7ec local
-@3880 kind:data(any) addr:0x020ef7f0 local
+@5654 kind:data(any) addr:0x020ef7b4 local
+@2139 kind:data(any) addr:0x020ef7c4 local
+@2140 kind:data(any) addr:0x020ef7d8 local
+@2141 kind:data(any) addr:0x020ef7e4 local
+@2142 kind:data(any) addr:0x020ef7ec local
+@3907 kind:data(any) addr:0x020ef7f0 local
 data_020ef7f4 kind:data(any) addr:0x020ef7f4 local
 data_020ef808 kind:data(any) addr:0x020ef808 local
 data_020ef81c kind:data(any) addr:0x020ef81c local
@@ -8472,8 +8472,8 @@ data_020eff94 kind:data(any) addr:0x020eff94 local
 data_020effb4 kind:data(any) addr:0x020effb4 local
 data_020effd4 kind:data(any) addr:0x020effd4 local
 data_020efff8 kind:data(any) addr:0x020efff8 local
-@3993 kind:data(any) addr:0x020f001c local
-@3994 kind:data(any) addr:0x020f003c local
+@4020 kind:data(any) addr:0x020f001c local
+@4021 kind:data(any) addr:0x020f003c local
 _ZTIN3HSN13InitializeStdE kind:data(any) addr:0x020f005c weak
 _ZTVN3HSN13InitializeStdE kind:data(any) addr:0x020f0068
 data_020f0070 kind:data(any) addr:0x020f0070
@@ -8489,8 +8489,8 @@ _ZTVN3HSN10ControllerE kind:data(any) addr:0x020f10d0
 data_020f10d8 kind:data(any) addr:0x020f10d8
 _ZTSN3HSN13ControllerStdE kind:data(any) addr:0x020f10e4 weak
 _ZTSN3HSN9SingletonINS_13ControllerStdEEE kind:data(any) addr:0x020f10fc weak
-@4071 kind:data(any) addr:0x020f1124 local
-@4072 kind:data(any) addr:0x020f1130 local
+@4098 kind:data(any) addr:0x020f1124 local
+@4099 kind:data(any) addr:0x020f1130 local
 gCatExtension kind:data(any) addr:0x020f1134 local
 @133 kind:data(any) addr:0x020f113c local
 @135 kind:data(any) addr:0x020f1144 local
@@ -8640,9 +8640,9 @@ data_020f190c kind:bss addr:0x020f190c
 data_020f1910 kind:bss addr:0x020f1910
 data_020f1914 kind:bss addr:0x020f1914 local
 data_020f191c kind:bss addr:0x020f191c
-@4888 kind:bss addr:0x020f1928 local
+@4915 kind:bss addr:0x020f1928 local
 data_020f1934 kind:bss addr:0x020f1934
-@4887 kind:bss addr:0x020f1940 local
+@4914 kind:bss addr:0x020f1940 local
 data_020f194c kind:bss addr:0x020f194c
 gObjMainMgr kind:bss addr:0x020f197c
 gStagingWordCount kind:bss addr:0x020f1980
@@ -8658,7 +8658,7 @@ gSegmentChainSlots kind:bss addr:0x020f39bc
 data_020f44b4 kind:bss addr:0x020f44b4 local
 gCollisionList kind:bss addr:0x020f44b8
 data_020f44bc kind:bss addr:0x020f44bc
-@6325 kind:bss addr:0x020f44c0 local
+@6309 kind:bss addr:0x020f44c0 local
 data_020f44cc kind:bss addr:0x020f44cc
 gGeneList kind:bss addr:0x020f44d0
 data_020f44d4 kind:bss addr:0x020f44d4

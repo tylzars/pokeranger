@@ -9,8 +9,7 @@
 
 #pragma thumb off
 
-void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *character, s32 *loopFgm,
-                      s32 loopCharacterCount) {
+void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s32 *loopFgm, s32 loopCharacterCount) {
     s32 slot;
     s32 ignored;
     s32 i;
@@ -151,13 +150,13 @@ void UpdateRepeatLoops(CaptureLine *line) {
             if (entry[0x4d38] != 0) {
                 *timer = entry[0x4d38] - 1;
                 if (*timer == 0) {
-                    UnkStruct_020346f0 *character;
+                    Pokemon *character;
                     if (IsCharacterHandleValid(handle) != 0) {
-                        character = (UnkStruct_020346f0 *) handle->mCharacter.mUnk_00;
+                        character = (Pokemon *) handle->mCharacter.mUnk_00;
                     } else {
-                        character = (UnkStruct_020346f0 *) noCharacter;
+                        character = (Pokemon *) noCharacter;
                     }
-                    if ((character->mUnk_418 & 16) != 0 && (character->mUnk_2bf & 1) != 0 && character->mUnk_636 == 0 &&
+                    if ((character->mUnk_418 & 16) != 0 && (character->mFlags & 1) != 0 && character->mUnk_636 == 0 &&
                         character->IsCapturableNow() != 0) {
                         AddCharacterLoop(line, isDrawnLoop, character, &loopFgm, entry[0x4d3a]);
                         looped = one;
@@ -177,7 +176,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
     }
 }
 
-void AddRepeatLoops(CaptureLine *line, UnkStruct_020346f0 *character, s32 loopCharacterCount) {
+void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCount) {
     s32 i;
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mUnk_4d30[i];

@@ -89,8 +89,8 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32
     Map *map = character->mUnk_2f8;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);
-    SetEffectHandle(handle, SpawnEffect(&map->mUnk_19b0, func_0204fc68(map, isRiding), (UnkStruct_020346f0 *) character,
-                                        0, 0, &offset, 0xffff, 0, 0, 6));
+    SetEffectHandle(handle, SpawnEffect(&map->mUnk_19b0, func_0204fc68(map, isRiding), (Pokemon *) character, 0, 0,
+                                        &offset, 0xffff, 0, 0, 6));
 }
 
 // Heading of the camera movement since the stored look-at position; FALSE when there is none.

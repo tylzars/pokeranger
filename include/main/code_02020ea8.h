@@ -7,8 +7,7 @@
 #include "itcm/code_01ffa148.h"
 #include "main/code_02035760.h"
 
-void AddRepeatLoops(CaptureLine *line, UnkStruct_020346f0 *character, s32 loopCharacterCount);
+void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCount);
 void UpdateRepeatLoops(CaptureLine *line);
 s32 GetLoopFgm(CaptureLine *line, s32 loopIndex, s32 neededIndex);
-void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *character, s32 *loopFgm,
-                      s32 loopCharacterCount);
+void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s32 *loopFgm, s32 loopCharacterCount);

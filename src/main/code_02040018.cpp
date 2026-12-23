@@ -17,9 +17,9 @@
 
 #pragma thumb on
 
-static inline s32 func_02040310_inline(UnkStruct_020346f0 *a);
+static inline s32 func_02040310_inline(Pokemon *a);
 
-Vec3 func_02040abc(UnkStruct_020346f0 *a) {
+Vec3 func_02040abc(Pokemon *a) {
     s32 d = a->mRecord->mSize;
     d = d + d;
     Vec3 p = GetFocusPosition(a);
@@ -40,7 +40,7 @@ Vec3 func_02040abc(UnkStruct_020346f0 *a) {
     return p;
 }
 
-int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
+int func_02040868(Pokemon *a, Vec3 *b, s32 *c, s32 *d) {
     s32 v3 = a->GetFarDistance();
     s32 d1;
     s32 d2;
@@ -57,11 +57,11 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     s32 m = a->mUnk_675;
     if (GetLineTailMapPos(&v1) != 0) {
         v1.z = v1.z + a->mTargetHeight;
-        o1 = a->vfunc_76();
-        d1 = ComputeLength2D(o1->x - v1.x, a->vfunc_76()->z - v1.z);
+        o1 = a->vfunc_08();
+        d1 = ComputeLength2D(o1->x - v1.x, a->vfunc_08()->z - v1.z);
         if (m != 0 || d1 < v3) {
-            e1 = a->vfunc_76()->z - v1.z;
-            g1 = WrapRadians(FX_Atan2(a->vfunc_76()->x - v1.x, e1));
+            e1 = a->vfunc_08()->z - v1.z;
+            g1 = WrapRadians(FX_Atan2(a->vfunc_08()->x - v1.x, e1));
             if (m != 0 || a->IsHeadingInView(g1) != 0) {
                 f1 = 1;
             }
@@ -69,11 +69,11 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     }
     if (GetLineHeadMapPos(&v2) != 0) {
         v2.z = v2.z + a->mTargetHeight;
-        o2 = a->vfunc_76();
-        d2 = ComputeLength2D(o2->x - v2.x, a->vfunc_76()->z - v2.z);
+        o2 = a->vfunc_08();
+        d2 = ComputeLength2D(o2->x - v2.x, a->vfunc_08()->z - v2.z);
         if (m != 0 || d2 < v3) {
-            e2 = a->vfunc_76()->z - v2.z;
-            g2 = WrapRadians(FX_Atan2(a->vfunc_76()->x - v2.x, e2));
+            e2 = a->vfunc_08()->z - v2.z;
+            g2 = WrapRadians(FX_Atan2(a->vfunc_08()->x - v2.x, e2));
             if (m != 0 || a->IsHeadingInView(g2) != 0) {
                 f2 = 1;
             }
@@ -145,7 +145,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     return 0;
 }
 
-Vec3 func_02040720(UnkStruct_020346f0 *a) {
+Vec3 func_02040720(Pokemon *a) {
     Vec3 r;
     if (a->mKind == 0) {
         Vec3 t = a->mHomePosition;
@@ -198,7 +198,7 @@ Vec3 func_02040720(UnkStruct_020346f0 *a) {
                 v = 0xaa;
                 break;
         }
-        r = GetMapOrigin(&a->mUnk_2f8);
+        r = GetMapOrigin(&a->mUnk_00);
         r.x = r.x + ((p + MapRandomBelow(u - p)) << 9);
         r.z = r.z + ((q + MapRandomBelow(v - q)) << 9);
     } else {
@@ -210,7 +210,7 @@ Vec3 func_02040720(UnkStruct_020346f0 *a) {
     return r;
 }
 
-void func_02040518(UnkStruct_020346f0 *a) {
+void func_02040518(Pokemon *a) {
     u32 v4;
     s32 i;
     u32 r;
@@ -219,7 +219,7 @@ void func_02040518(UnkStruct_020346f0 *a) {
     Vec3 q;
     Vec3 v;
     s32 f;
-    if (a->vfunc_7() == 0xd4 && a->mKind == 2 && a->mState == 11) {
+    if (a->func_020022cc() == 0xd4 && a->mKind == 2 && a->mState == 11) {
         v = func_02040abc(a);
     } else {
         a->GetMoveDistanceRange(&v6, &v7);
@@ -252,7 +252,7 @@ void func_02040518(UnkStruct_020346f0 *a) {
                         break;
                     }
                     s32 s = a->GetTargetHeading();
-                    q = *a->vfunc_76();
+                    q = *a->vfunc_08();
                     s32 c;
                     if (s >= 0) {
                         c = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -289,9 +289,9 @@ void func_02040518(UnkStruct_020346f0 *a) {
     a->mTarget.z = v.z;
 }
 
-Vec3 func_02040480(UnkStruct_020346f0 *a, int b) {
-    Vec3 p = *a->vfunc_76();
-    Unk02040018F t = GetMapScreenPosition(&a->mUnk_2f8, &p);
+Vec3 func_02040480(Pokemon *a, int b) {
+    Vec3 p = *a->vfunc_08();
+    Unk02040018F t = GetMapScreenPosition(&a->mUnk_00, &p);
     s32 e;
     if (b != 0) {
         if (t.mUnk_00 > 0x80) {
@@ -315,33 +315,33 @@ Vec3 func_02040480(UnkStruct_020346f0 *a, int b) {
     return p;
 }
 
-int func_02040444(UnkStruct_020346f0 *a) {
-    Unk02040018F t = GetMapScreenPosition(&a->mUnk_2f8, a->vfunc_76());
+int func_02040444(Pokemon *a) {
+    Unk02040018F t = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
     if (t.mUnk_00 < 0x40 || t.mUnk_00 > 0xc0) {
         return 1;
     }
     return 0;
 }
 
-int func_020403d0(UnkStruct_020346f0 *a) {
+int func_020403d0(Pokemon *a) {
     s32 r = a->mRecord->mSize << 9;
-    if (a->vfunc_7() == 0x52) {
+    if (a->func_020022cc() == 0x52) {
         r = 0xc0;
     } else {
         r = r + (r >> 1);
     }
-    Unk02040018F t = GetMapScreenPosition(&a->mUnk_2f8, a->vfunc_76());
+    Unk02040018F t = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
     if (t.mUnk_04 << 9 < -r) {
-        if (a->vfunc_76()->y > 0xc000) {
+        if (a->vfunc_08()->y > 0xc000) {
             return 1;
         }
     }
     return 0;
 }
 
-int func_02040310(UnkStruct_020346f0 *a) {
-    Vec3 p = GetMapOrigin(&a->mUnk_2f8);
-    Vec3 q = *a->vfunc_76();
+int func_02040310(Pokemon *a) {
+    Vec3 p = GetMapOrigin(&a->mUnk_00);
+    Vec3 q = *a->vfunc_08();
     if (q.x > p.x + 0x5000 && q.x < p.x + 0x1b000 && q.z > p.z + 0x5000 && q.z < p.z + 0x13000) {
         return 0;
     }
@@ -355,9 +355,9 @@ int func_02040310(UnkStruct_020346f0 *a) {
     return 1;
 }
 
-int func_02040288(UnkStruct_020346f0 *a) {
-    Vec3 p = GetMapOrigin(&a->mUnk_2f8);
-    Vec3 q = *a->vfunc_76();
+int func_02040288(Pokemon *a) {
+    Vec3 p = GetMapOrigin(&a->mUnk_00);
+    Vec3 q = *a->vfunc_08();
     s32 t = a->mRecord->mSize << 9;
     s32 d = t + (t >> 1);
     if (q.x > p.x + d) {
@@ -372,11 +372,11 @@ int func_02040288(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-int func_02040258(UnkStruct_020346f0 *a) {
+int func_02040258(Pokemon *a) {
     if (a->mUnk_623 != 0) {
         return 1;
     }
-    if (a->vfunc_76()->y == 0) {
+    if (a->vfunc_08()->y == 0) {
         return 1;
     }
     return 0;
@@ -386,7 +386,7 @@ u32 Map::vfunc_30() {
     return 0;
 }
 
-static inline s32 func_02040310_inline(UnkStruct_020346f0 *a) {
+static inline s32 func_02040310_inline(Pokemon *a) {
     Vec3 w;
     {
         const Vec3 &v = GetFocusPosition(a);
@@ -397,11 +397,11 @@ static inline s32 func_02040310_inline(UnkStruct_020346f0 *a) {
     return a->GetPointHeading(&w);
 }
 
-int func_020401ec(UnkStruct_020346f0 *a) {
+int func_020401ec(Pokemon *a) {
     if (data_020f18c8->vfunc_65(0) != 0) {
         return 0;
     }
-    if (a->mUnk_2f8->vfunc_30() < 60) {
+    if (a->mUnk_00->vfunc_30() < 60) {
         return 1;
     }
     if (a->mTimeLimitTimer == 0) {
@@ -415,7 +415,7 @@ int func_020401ec(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-int func_020401d8(UnkStruct_020346f0 *a) {
+int func_020401d8(Pokemon *a) {
     switch (a->mState) {
         case 21:
             return 0;
@@ -423,12 +423,12 @@ int func_020401d8(UnkStruct_020346f0 *a) {
     return 1;
 }
 
-void func_020401cc(UnkStruct_020346f0 *a) {
+void func_020401cc(Pokemon *a) {
     a->mUnk_66f = 1;
 }
 
-int func_02040198(UnkStruct_020346f0 *a) {
-    int v = a->vfunc_4();
+int func_02040198(Pokemon *a) {
+    int v = a->func_020022a4();
     if (v == 0xe7 || v == 0xe9 || v == 0xeb) {
         if (a->mUnk_639 != 0) {
             if (a->GetCapturePercent() >= 100) {
@@ -439,7 +439,7 @@ int func_02040198(UnkStruct_020346f0 *a) {
     return 0;
 }
 
-UnkStruct_020346f0 *func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d) {
+Pokemon *func_02040140(Pokemon *a, int b, Vec3 *c, int d) {
     Unk02040018S s;
     s.mUnk_00 = b;
     s.mUnk_04 = a->mKind;
@@ -453,24 +453,24 @@ UnkStruct_020346f0 *func_02040140(UnkStruct_020346f0 *a, int b, Vec3 *c, int d) 
     s.mUnk_28 = 1;
     s.mUnk_2a = 0;
     s.mUnk_2c = a;
-    return (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Pokemon(&s, a->mUnk_2f8);
+    return (Pokemon *) new (func_020038b0(data_020f1884)) Pokemon(&s, a->mUnk_00);
 }
 
-Unk02040018G *func_020400c8(UnkStruct_020346f0 *a, int b, Vec3 *c) {
+Unk02040018G *func_020400c8(Pokemon *a, int b, Vec3 *c) {
     Unk02040018R s;
     s.mUnk_00 = b;
     s.mUnk_04.x = c->x;
     s.mUnk_04.y = c->y;
     s.mUnk_04.z = c->z;
-    s.mUnk_10 = a->vfunc_11();
-    s.mUnk_12 = a->vfunc_10();
-    Unk02040018G *r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&s, a->mUnk_2f8);
-    func_02058c0c(a->mUnk_2f8->mUnk_19e4, (Unk02003260A *) r, a->mSpawnId);
+    s.mUnk_10 = a->func_020022ec();
+    s.mUnk_12 = a->func_020022e4();
+    Unk02040018G *r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&s, a->mUnk_00);
+    func_02058c0c(a->mUnk_00->mUnk_19e4, (Unk02003260A *) r, a->mSpawnId);
     r->mUnk_478 = a->mUnk_478;
     return r;
 }
 
-u16 func_02040098(UnkStruct_020346f0 *a) {
+u16 func_02040098(Pokemon *a) {
     int g = 1;
     int v = a->mKind;
     if (v != 1 && v != 3) {
@@ -483,7 +483,7 @@ u16 func_02040098(UnkStruct_020346f0 *a) {
     return r;
 }
 
-void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, Vec3 *d, Vec3 *e, u16 f) {
+void func_02040018(Unk0206a318C *p, Pokemon *a, u32 b, Vec3 *c, Vec3 *d, Vec3 *e, u16 f) {
     u16 u = func_02040098(a);
     if (b == 0x123) {
         u = u | 6;
@@ -491,7 +491,7 @@ void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, Vec3 
     if (b - 0x19c <= 1) {
         u = 4;
     }
-    EffectEmitter *r = SpawnEffect(&a->mUnk_2f8->mUnk_19b0, b, a, c, d, e, f, u, a->mUnk_673, 1);
+    EffectEmitter *r = SpawnEffect(&a->mUnk_00->mUnk_19b0, b, a, c, d, e, f, u, a->mUnk_673, 1);
     SetEffectHandle(p, r);
     SetEffectViewCull(p, 0);
 }

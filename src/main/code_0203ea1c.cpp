@@ -15,7 +15,7 @@
 #include "main/code_0206e34c.h"
 
 // Applies the flags of an object that hit this one and enters the matching state.
-void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
+void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
     u8 ignoreHits = mUnk_66a;
     s32 time = 0;
     u16 state = mState;
@@ -44,7 +44,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (ignoreHits == 0 && time14 != 0 && state != 69) {
                 StopEffects();
                 mStateValue = time14;
-                mUnk_2be = 0;
+                mUnk_06 = 0;
                 SetState(74);
             }
             break;
@@ -72,7 +72,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             StartHopHitState(source->mUnk_46);
             break;
         }
@@ -81,7 +81,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (mUnk_623 != 0) {
                 break;
             }
-            if (vfunc_76()->y > 0) {
+            if (vfunc_08()->y > 0) {
                 break;
             }
             time12 = GetHitTime(12);
@@ -106,7 +106,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(60);
             break;
         }
@@ -115,7 +115,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (mUnk_623 != 0) {
                 break;
             }
-            if (vfunc_76()->y > 0) {
+            if (vfunc_08()->y > 0) {
                 break;
             }
             time3 = GetHitTime(3);
@@ -140,7 +140,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(61);
             break;
         }
@@ -167,7 +167,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(63);
             break;
         }
@@ -195,7 +195,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
                 velocityPointer = (Vec3 *) (&source->mUnk_0c);
                 areaVelocity = *velocityPointer;
                 CopyVec(&mHitVelocity, &areaVelocity);
-                mUnk_2be = 0;
+                mUnk_06 = 0;
                 SetState(59);
             }
             break;
@@ -220,7 +220,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
                 StopEffects();
                 mStateValue = time10 + GetHitEffectBonus(source) / 10;
                 StopHitEffect(source);
-                mUnk_2be = 0;
+                mUnk_06 = 0;
                 SetState(67);
             } else {
                 RequestHitEffectFinish(source);
@@ -246,7 +246,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             scaledVelocity = velocityCopy;
             pushVelocity = *DivideVec(&scaledVelocity, 0x4000);
             CopyVec(&mHitVelocity, &pushVelocity);
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(68);
             break;
         }
@@ -258,7 +258,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (mUnk_623 != 0) {
                 break;
             }
-            if (vfunc_76()->y > 0) {
+            if (vfunc_08()->y > 0) {
                 break;
             }
             time13 = GetHitTime(13);
@@ -281,7 +281,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             velocityPointer = &mUnk_3b4;
             lastVelocity = *velocityPointer;
             CopyVec(&mHitVelocity, &lastVelocity);
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(69);
             break;
         }
@@ -309,7 +309,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(64);
             break;
         }
@@ -333,7 +333,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(62);
             break;
         }
@@ -368,7 +368,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mUnk_2be = 0;
+            mUnk_06 = 0;
             SetState(71);
             break;
 
@@ -380,7 +380,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
                 }
             } else if (state != 69 && state != 90) {
                 StopEffects();
-                mUnk_2be = 0;
+                mUnk_06 = 0;
                 SetState(90);
             }
             break;

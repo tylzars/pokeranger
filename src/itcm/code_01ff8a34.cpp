@@ -483,14 +483,14 @@ void AdvanceBillboardAnim(Billboard *billboard) {
     }
     billboard->mUnk_84 = billboard->mUnk_84 | 0x100;
     if (billboard->mUnk_84 & 0x10) {
-        AdvanceAnim(&billboard->mUnk_2a0, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
-        cell = billboard->mUnk_2a0.mCellIndex;
+        AdvanceAnim(&billboard->mAnim, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
+        cell = billboard->mAnim.mCellIndex;
         if ((billboard->mUnk_84 & 0x40) != 0 || billboard->mUnk_86 != cell) {
             QueueBillboardCellLoad(billboard, cell);
             billboard->mUnk_86 = cell;
         }
     } else {
-        AdvanceAnim(&billboard->mUnk_2a0, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
+        AdvanceAnim(&billboard->mAnim, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
     }
     billboard->mUnk_84 = billboard->mUnk_84 & ~0x40;
     billboard->mUnk_84 = billboard->mUnk_84 | 0x80;

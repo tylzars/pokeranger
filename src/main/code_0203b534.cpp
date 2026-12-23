@@ -19,7 +19,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SetKind0IdleState() {
+void Pokemon::SetKind0IdleState() {
     int state;
     if (mNoActionTimer == 0) {
         state = PickKind0IdleState();
@@ -36,7 +36,7 @@ void UnkStruct_020346f0::SetKind0IdleState() {
 }
 
 // Chooses a state from the idle action, a random target or the record; 0 for none.
-int UnkStruct_020346f0::PickKind0IdleState() {
+int Pokemon::PickKind0IdleState() {
     u32 chance = GetIdleActionChance();
     u32 targetChance;
     if (MapRandomBelow(100) < chance) {
@@ -134,7 +134,7 @@ int UnkStruct_020346f0::PickKind0IdleState() {
     return 0;
 }
 
-int UnkStruct_020346f0::TryReact(int turnToPlayer) {
+int Pokemon::TryReact(int turnToPlayer) {
     BOOL result = FALSE;
     switch (mKind) {
         case 1:
@@ -160,13 +160,13 @@ int UnkStruct_020346f0::TryReact(int turnToPlayer) {
 }
 
 // Keeps a kind 1 object beside the player at its follow point.
-int UnkStruct_020346f0::TryKind1Follow(int e) {
+int Pokemon::TryKind1Follow(int e) {
     s32 followXOrDistance;
     s32 followZ;
     Vec3 *p;
     Vec3 *q;
     if (gGameData->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
-        if (mUnk_623 != 0 || vfunc_76()->y <= 0) {
+        if (mUnk_623 != 0 || vfunc_08()->y <= 0) {
             if (mState != 1) {
                 ResetActionFields();
                 SetState(1);
@@ -176,8 +176,8 @@ int UnkStruct_020346f0::TryKind1Follow(int e) {
     }
     followXOrDistance = mFollowPoint.x;
     followZ = mFollowPoint.z;
-    p = vfunc_76();
-    q = vfunc_76();
+    p = vfunc_08();
+    q = vfunc_08();
     followXOrDistance = ComputeLength2D(p->x - followXOrDistance, q->z - followZ);
     if (mFollowSettled != 0 && mUnk_662 != 0) {
         if (followXOrDistance <= GetPlayerDistance()) {
@@ -186,7 +186,7 @@ int UnkStruct_020346f0::TryKind1Follow(int e) {
     }
     if (mFollowSettled == 0 && followXOrDistance > 0x1800) {
         if (followXOrDistance > GetFarDistance()) {
-            mUnk_2b6 = 2;
+            mAnim.mStepsPerCall = 2;
             mRunning = TRUE;
         }
         if (mState != 3) {
@@ -197,23 +197,23 @@ int UnkStruct_020346f0::TryKind1Follow(int e) {
         if (mFollowSettled == 0 && mUnk_662 == 0) {
             mFollowSettled = TRUE;
         }
-        mUnk_2b6 = 1;
+        mAnim.mStepsPerCall = 1;
         mRunning = FALSE;
     }
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryKind2Reaction(int b) {
+int Pokemon::TryKind2Reaction(int b) {
     Vec3 targetPos;
     s32 angle;
     s32 distance;
-    if (mUnk_2f8->vfunc_42() == 0) {
+    if (mUnk_00->vfunc_42() == 0) {
         return FALSE;
     }
     if (func_02040258(this) == 0) {
         return FALSE;
     }
-    if (vfunc_4() == 0x8e && mUnk_632 == 0) {
+    if (func_020022a4() == 0x8e && mUnk_632 == 0) {
         if (TryGroupReaction() != 0) {
             return TRUE;
         }
@@ -247,19 +247,19 @@ int UnkStruct_020346f0::TryKind2Reaction(int b) {
 }
 
 // Sends the group to state 10 once the others are all in view; alone, enters state 52.
-int UnkStruct_020346f0::TryGroupReaction() {
+int Pokemon::TryGroupReaction() {
     int groupCount;
     int notState52Count;
     int inViewCount;
-    UnkStruct_020346f0 *other;
+    Pokemon *other;
     if (func_02040288(this) != 0) {
         groupCount = 0;
         notState52Count = 0;
         inViewCount = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
-                int group = vfunc_7();
-                if (group == other->vfunc_7()) {
+                int group = func_020022cc();
+                if (group == other->func_020022cc()) {
                     groupCount++;
                     if (other->mState != 0x34) {
                         notState52Count++;
@@ -273,8 +273,8 @@ int UnkStruct_020346f0::TryGroupReaction() {
         if (mUnk_684 == 0 && notState52Count >= 1 && groupCount == inViewCount) {
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
                 if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
-                    int ownGroup = vfunc_7();
-                    if (ownGroup == other->vfunc_7()) {
+                    int ownGroup = func_020022cc();
+                    if (ownGroup == other->func_020022cc()) {
                         if (other->mState != 0x34) {
                             other->StartTurnToFocusState();
                         }

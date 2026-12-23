@@ -6,9 +6,9 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SetEffect152(int enable) {
+void Pokemon::SetEffect152(int enable) {
     if (enable) {
-        Vec3 *position = vfunc_76();
+        Vec3 *position = vfunc_08();
         Vec3 spawnPos;
         Vec3 offset;
         Unk0206a318C effect;
@@ -19,6 +19,6 @@ void UnkStruct_020346f0::SetEffect152(int enable) {
         spawnPos.z = spawnPos.z + 0x200;
         SpawnPlainEffect(&effect, this, 338, &spawnPos, 0, &offset, 0xffff);
     } else {
-        StopEffectByIdOwner(&mUnk_2f8->mUnk_19b0, 338, (s32) this);
+        StopEffectByIdOwner(&mUnk_00->mUnk_19b0, 338, (s32) this);
     }
 }

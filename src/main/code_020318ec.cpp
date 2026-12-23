@@ -10,7 +10,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::UpdateRunHalfwayState(Vec3 *step) {
+void Pokemon::UpdateRunHalfwayState(Vec3 *step) {
     Vec3 halfway;
     Vec3 playerPos;
     s32 angle;
@@ -21,8 +21,8 @@ void UnkStruct_020346f0::UpdateRunHalfwayState(Vec3 *step) {
         case 0:
             playerPos = *GetPlayerPosition();
             CopyVec(&halfway, &playerPos);
-            halfway.x = (halfway.x + vfunc_76()->x) / 2;
-            halfway.z = (halfway.z + vfunc_76()->z) / 2;
+            halfway.x = (halfway.x + vfunc_08()->x) / 2;
+            halfway.z = (halfway.z + vfunc_08()->z) / 2;
             mTarget.x = halfway.x;
             mTarget.y = halfway.y;
             mTarget.z = halfway.z;

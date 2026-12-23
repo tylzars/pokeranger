@@ -23,7 +23,7 @@ void DrawSegmentChain(SegmentChain *chain) {
     if (enabled) {
         reg_G3_POLYGON_ATTR = 0x101e00c0;
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-        Vec3 lastPosition = *chain->mOwner->vfunc_76();
+        Vec3 lastPosition = *chain->mOwner->vfunc_08();
         color = GetBillboardColor((Billboard *) ((u8 *) chain->mOwner + 8));
         toonAttr = plainAttr = fallbackHidden = hiddenDefault = i = 0;
         for (; i < chain->mData->mSegmentCount; i++) {
@@ -49,7 +49,8 @@ void DrawSegmentChain(SegmentChain *chain) {
             billboard->mUnk_8c.mUnk_10 = chain->mOwner->mUnk_410;
             billboard->mUnk_8c.mUnk_0c = alpha;
             billboard->mUnk_84 |= 0x100;
-            if (chain->mOwner->vfunc_2() != 5 && chain->mOwner->vfunc_2() != 3 && chain->mOwner->mToonShaded != 0) {
+            if (chain->mOwner->func_02002290() != 5 && chain->mOwner->func_02002290() != 3 &&
+                chain->mOwner->mToonShaded != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
                 G3X_SetToonTable(func_02005c60());
                 SetZSortPolygonAttr(chain->mSegments[i].mBillboard, toonAttr, 2, 3, 16, chain->mOwner->mAlpha,

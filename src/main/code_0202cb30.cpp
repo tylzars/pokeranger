@@ -161,13 +161,17 @@ static const Unk020054e0B gPokemonObjDescNames[16] = {
     {15, gStandFlyObjDescName},
 };
 
+inline Shadow::Shadow(s32 a) {
+    InitShadow(this, a);
+}
+
 Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
-    : Character(map), mUnk_48c(0), mUnk_490(0), mUnk_494(0), mUnk_498(0), mUnk_4a8(0), mUnk_4b0(0), mUnk_4b4(0) {
-    UnkStruct_020346f0 *self = (UnkStruct_020346f0 *) this;
+    : Character(map), mList(0), mNext(0), mUnk_494(0), mSegmentChain(0), mPokemonFlags(0), mUnk_4b0(0), mUnk_4b4(0),
+      mUnk_520(0) {
+    Pokemon *self = this;
     s32 i;
     PokemonList *list;
     s32 species;
-    InitShadow(&self->mUnk_520, 0);
     self->mUnk_554.mUnk_00 = 0;
     self->mUnk_554.mUnk_04 = 0;
     self->mGroundEffect.mUnk_00 = 0;
@@ -361,8 +365,8 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             }
         }
     }
-    self->vfunc_74(position);
-    SetBillboardPosition(&self->mUnk_08, &position);
+    self->func_02002474(&position);
+    SetBillboardPosition(&(Billboard &) *self, &position);
     self->mUnk_5f4 = spawn->mUnk_18;
     self->mHomePosition.x = position.x;
     self->mHomePosition.y = position.y;
@@ -371,9 +375,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mSpawnMapId = spawn->mUnk_24;
     Vec3 scale;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
-    self->mUnk_78.x = scale.x;
-    self->mUnk_78.y = scale.y;
-    self->mUnk_78.z = scale.z;
+    self->mUnk_70.x = scale.x;
+    self->mUnk_70.y = scale.y;
+    self->mUnk_70.z = scale.z;
     self->mUnk_418 |= 0x10;
     self->SetBodyOffsetAndRadius(1);
     self->mHeading = self->mUnk_5f4;
@@ -383,13 +387,13 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     }
     switch (self->mKind) {
         case 0:
-            self->mUnk_2bc = 32;
-            self->mUnk_2bd = 0;
-            self->mUnk_2be = 1;
+            self->mKindBits = 32;
+            self->mTargetMask = 0;
+            self->mUnk_06 = 1;
             break;
         case 2:
-            self->mUnk_2bc = 16;
-            self->mUnk_2bd = 0;
+            self->mKindBits = 16;
+            self->mTargetMask = 0;
             self->mTimeLimitTimer = self->GetTimeLimitSeconds() * 60;
             if (self->mTimeLimitTimer != 0) {
                 self->mTimeLimitTimer = self->mTimeLimitTimer + 600;
@@ -397,12 +401,12 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             self->mUnk_628 = 1;
             break;
         case 1:
-            self->mUnk_2bc = 64;
-            self->mUnk_2bd = 0;
+            self->mKindBits = 64;
+            self->mTargetMask = 0;
             break;
         case 3:
-            self->mUnk_2bc = 64;
-            self->mUnk_2bd = 0;
+            self->mKindBits = 64;
+            self->mTargetMask = 0;
             break;
     }
     self->mUnk_404 = 4;
@@ -410,11 +414,11 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_3d4 = 0x7fffffff;
     self->mUnk_3d8 = 204;
     self->mUnk_3dc = 0x860;
-    self->vfunc_77(spawn->mUnk_18);
-    func_020053c8((Character *) self, 0);
-    func_02046d9c(&self->mUnk_344, 1);
-    self->mUnk_358 = 4;
-    (&self->mUnk_344)->vfunc_2(self);
+    self->func_02002494(spawn->mUnk_18);
+    func_020053c8(self, 0);
+    func_02046d9c((Unk02045a44B *) &(TPTarget &) *self, 1);
+    self->mUnk_14 = 4;
+    ((Unk02045a44B *) &(TPTarget &) *self)->vfunc_2(self);
     self->SetTouchable(1);
     switch (self->mKind) {
         case 1:
@@ -452,10 +456,10 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         Vec3 *cleared = CopyVec(&self->mHitVelocity, &zero);
         self->mFollowPoint = self->mUnk_370 = self->mUnk_6a4 = *cleared;
     }
-    if (self->vfunc_99() != 255) {
+    if (self->func_020024ec() != 255) {
         self->mUnk_4b0 = spawn->mUnk_28;
     }
-    switch (self->vfunc_4()) {
+    switch (self->func_020022a4()) {
         case 0x88:
         case 0x8b:
         case 0x8e:
@@ -474,22 +478,22 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
 
 Pokemon::~Pokemon() {
     SegmentChain *p;
-    if (mUnk_48c != NULL) {
-        FreeStaggerNumber(mUnk_48c, (u32) mUnk_4b4);
-        if (mUnk_48c != NULL) {
+    if (mList != NULL) {
+        FreeStaggerNumber(mList, (u32) mUnk_4b4);
+        if (mList != NULL) {
             if (mUnk_494 != NULL) {
-                mUnk_494->mUnk_490 = mUnk_490;
+                mUnk_494->mNext = mNext;
             }
-            if (mUnk_490 != NULL) {
-                mUnk_490->mUnk_494 = mUnk_494;
+            if (mNext != NULL) {
+                mNext->mUnk_494 = mUnk_494;
             }
-            if ((void *) mUnk_48c->mFirst == (void *) this) {
-                mUnk_48c->mFirst = (UnkStruct_020346f0 *) mUnk_490;
+            if (mList->mFirst == this) {
+                mList->mFirst = mNext;
             }
-            mUnk_48c = NULL;
+            mList = NULL;
         }
     }
-    p = mUnk_498;
+    p = mSegmentChain;
     if (p != NULL) {
         if (p != NULL) {
             ReleaseSegmentChain(p);
@@ -498,22 +502,20 @@ Pokemon::~Pokemon() {
     }
 }
 
-void SetPokemonSpecies(UnkStruct_020346f0 *pokemon, s32 species) {
+void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     u32 i;
     Unk02045748 *newChain;
     pokemon->mUnk_49c = species;
-// The range test below is never true.
+    // The range test below is never true.
     if (pokemon->mUnk_49c <= 0 && pokemon->mUnk_49c >= 236) {
         pokemon->mUnk_49c = 19;
     }
-    const void *filePath = gPokemonDataTable->mEntries[pokemon->vfunc_4()].mDataFilePath;
-    Unk02007048B **animSlots = pokemon->vfunc_50();
-    Billboard *billboard = (Billboard *) pokemon;
-    if (pokemon != 0) {
-        billboard = (Billboard *) ((u8 *) pokemon + 8);
-    }
-    func_02005420(&pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16, animSlots, 1);
-    pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->vfunc_4()].mRecord;
+    const void *filePath = gPokemonDataTable->mEntries[pokemon->func_020022a4()].mDataFilePath;
+    Unk02007048B **animSlots = pokemon->func_020023fc();
+    Billboard *billboard = pokemon;
+    func_02005420((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16, animSlots,
+                  1);
+    pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->func_020022a4()].mRecord;
     SetShadowSize(&pokemon->mUnk_520, (pokemon->mRecord->mUnk_24->mUnk_02 << 9) / 2);
     pokemon->mUnk_3e8 = pokemon->mRecord->mBodyRadius << 9;
     pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mUnk_0e);
@@ -522,8 +524,8 @@ void SetPokemonSpecies(UnkStruct_020346f0 *pokemon, s32 species) {
         pokemon->mUnk_62c = pokemon->mRecord->mUnk_24->mUnk_09;
     }
     u8 size = pokemon->mRecord->mSize;
-    pokemon->mUnk_354 = 0;
-    pokemon->mUnk_368 = size;
+    pokemon->mUnk_10 = 0;
+    pokemon->mUnk_24_w = size;
     pokemon->mMoveKind = pokemon->mRecord->mUnk_01;
     pokemon->mUnk_623 = pokemon->mUnk_625 = pokemon->mUnk_626 = 0;
     pokemon->mHidden = 0;
@@ -561,7 +563,7 @@ void SetPokemonSpecies(UnkStruct_020346f0 *pokemon, s32 species) {
             }
             break;
     }
-    if (HasSegmentChain(pokemon->vfunc_4()) != 0) {
+    if (HasSegmentChain(pokemon->func_020022a4()) != 0) {
         if (pokemon->mSegmentChain == NULL) {
             newChain = new Unk02045748(pokemon, 0);
             pokemon->mSegmentChain = (SegmentChain *) newChain;
@@ -585,14 +587,14 @@ void SetPokemonSpecies(UnkStruct_020346f0 *pokemon, s32 species) {
             }
         }
     }
-    func_020053c8((Character *) pokemon, pokemon->mAnimation);
+    func_020053c8(pokemon, pokemon->mAnimation);
     ResetBillboardAnim((Billboard *) ((u8 *) pokemon + 8));
     pokemon->mFacing = 0;
     pokemon->FaceHeading();
 }
 
 // Draws the Pokemon, with four fading trail images behind it while a trail spacing is set.
-void DrawPokemon(UnkStruct_020346f0 *pokemon) {
+void DrawPokemon(Pokemon *pokemon) {
     enum Unk0202cbecA { Unk0202cbecA_0 };
     Unk0202cbecA full;
     u16 color;
@@ -618,12 +620,12 @@ void DrawPokemon(UnkStruct_020346f0 *pokemon) {
     scaledGreen = GetDivideQuotient();
     s32 scaledBlue = FX_DivS32(blue, 31);
     SetBillboardColor((u8 *) pokemon + 8, (u16) ((scaledBlue << 10) | (scaledRed | (scaledGreen << 5))));
-    pokemon->mUnk_a2 = pokemon->mUnk_40c;
-    pokemon->mUnk_8c |= 0x100;
+    pokemon->mUnk_8c.mUnk_0e = pokemon->mUnk_40c;
+    pokemon->mUnk_84 |= 0x100;
     u8 t = pokemon->mUnk_412;
-    pokemon->mUnk_a4 = pokemon->mUnk_410;
-    pokemon->mUnk_a0 = t;
-    pokemon->mUnk_8c |= 0x100;
+    pokemon->mUnk_8c.mUnk_10 = pokemon->mUnk_410;
+    pokemon->mUnk_8c.mUnk_0c = t;
+    pokemon->mUnk_84 |= 0x100;
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
@@ -631,10 +633,10 @@ void DrawPokemon(UnkStruct_020346f0 *pokemon) {
     } else {
         SetZSortPolygonAttr((ZSort *) ((u8 *) pokemon + 8), 0, 0, 3, 16, pokemon->mAlpha, 0);
     }
-    DrawOrAddZSort((u8 *) pokemon + 8, pokemon->vfunc_76()->z, 3);
+    DrawOrAddZSort((u8 *) pokemon + 8, pokemon->vfunc_08()->z, 3);
 }
 
-void DrawPokemonTrailImage(UnkStruct_020346f0 *pokemon, s32 framesAgo, s32 alpha) {
+void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {
     s32 historyIndex;
     if (pokemon->mToonShaded != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -648,7 +650,7 @@ void DrawPokemonTrailImage(UnkStruct_020346f0 *pokemon, s32 framesAgo, s32 alpha
         historyIndex += 41;
     }
     Vec3 pastPosition = pokemon->mPositionHistory[historyIndex];
-    Vec3 position = *pokemon->vfunc_76();
+    Vec3 position = *pokemon->vfunc_08();
     SetBillboardPosition((u8 *) pokemon + 8, &pastPosition);
     ((Billboard *) ((u8 *) pokemon + 8))->Billboard::Draw();
     SetBillboardPosition((u8 *) pokemon + 8, &position);

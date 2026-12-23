@@ -1,7 +1,7 @@
 #include "main/code_0203f27c.h"
 
 // Percent rate for a hit type, 0 for none.
-u32 UnkStruct_020346f0::GetHitRate(u32 hitType) {
+u32 Pokemon::GetHitRate(u32 hitType) {
     u32 rate = 0;
     switch (hitType) {
         case 0:

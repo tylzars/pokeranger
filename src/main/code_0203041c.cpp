@@ -23,18 +23,18 @@
 #include "main/code_02067cc0.h"
 #include "main/code_020b132c.h"
 
-UnkStruct_020346f0 *UnkStruct_020346f0::StateFindNearestFollower() {
-    UnkStruct_020346f0 *object;
-    UnkStruct_020346f0 *nearest = NULL;
+Pokemon *Pokemon::StateFindNearestFollower() {
+    Pokemon *object;
+    Pokemon *nearest = NULL;
     int nearestDist = 0x7fffffff;
     for (object = mList->mFirst; object != NULL; object = object->mNext) {
         if (object != this && (object->mUnk_418 & 0x10) && object->mKind == 1) {
             void *speciesTable = gPokemonDataTable;
-            if (IsExcludedSpecies(speciesTable, object->vfunc_4()) == 0) {
-                Vec3 *pos = vfunc_76();
-                Vec3 *otherPos = object->vfunc_76();
-                Vec3 *pos2 = vfunc_76();
-                Vec3 *otherPos2 = object->vfunc_76();
+            if (IsExcludedSpecies(speciesTable, object->func_020022a4()) == 0) {
+                Vec3 *pos = vfunc_08();
+                Vec3 *otherPos = object->vfunc_08();
+                Vec3 *pos2 = vfunc_08();
+                Vec3 *otherPos2 = object->vfunc_08();
                 int dist = ComputeLength2D(pos->x - otherPos->x, pos2->z - otherPos2->z);
                 if (dist < nearestDist) {
                     nearest = object;
@@ -49,7 +49,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::StateFindNearestFollower() {
     return nearest;
 }
 
-void UnkStruct_020346f0::UpdateState32(Vec3 *velocity) {
+void Pokemon::UpdateState32(Vec3 *velocity) {
     ApplyFall(velocity);
     switch (mStep) {
         case 0:
@@ -65,7 +65,7 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 SetAnimation(5);
                 mStep = 2;
             }
@@ -85,7 +85,7 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *velocity) {
             }
             break;
         case 4:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 mStep = 10;
             }
             break;
@@ -99,14 +99,14 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateGrowState(Vec3 *velocity) {
+void Pokemon::UpdateGrowState(Vec3 *velocity) {
     u8 amount = mUnk_63d;
     if (amount == 0) {
         SetState(2);
         return;
     }
-    Vec3 *size = &mUnk_78;
-    s32 x = mUnk_78.x;
+    Vec3 *size = &mUnk_70;
+    s32 x = mUnk_70.x;
     s32 y = size->y;
     s32 z = size->z;
     switch (mStep) {
@@ -136,21 +136,21 @@ void UnkStruct_020346f0::UpdateGrowState(Vec3 *velocity) {
                 y = mStateValue;
                 SetState(2);
             }
-            mUnk_78.x = x;
-            mUnk_78.y = y;
-            mUnk_78.z = z;
+            mUnk_70.x = x;
+            mUnk_70.y = y;
+            mUnk_70.z = z;
             break;
     }
 }
 
-int UnkStruct_020346f0::GetGrowStepSize(int step) {
+int Pokemon::GetGrowStepSize(int step) {
     if (mUnk_66c) {
         return 0x30000;
     }
     return (step << 14) + 0x10000;
 }
 
-int UnkStruct_020346f0::GetNextGrowSize(int size) {
+int Pokemon::GetNextGrowSize(int size) {
     int i;
     int stepSize;
     if (mUnk_66c) {
@@ -169,11 +169,11 @@ int UnkStruct_020346f0::GetNextGrowSize(int size) {
     return stepSize;
 }
 
-void UnkStruct_020346f0::UpdateShrinkBack() {
+void Pokemon::UpdateShrinkBack() {
     if (mGrown) {
         if (mState != 33) {
-            Vec3 *size = &mUnk_78;
-            s32 x = mUnk_78.x;
+            Vec3 *size = &mUnk_70;
+            s32 x = mUnk_70.x;
             s32 y = size->y;
             s32 z = size->z;
             if (x > 0x10000) {
@@ -190,9 +190,9 @@ void UnkStruct_020346f0::UpdateShrinkBack() {
                 if (x <= 0x10000) {
                     ResetGrowth();
                 } else {
-                    mUnk_78.x = x;
-                    mUnk_78.y = y;
-                    mUnk_78.z = z;
+                    mUnk_70.x = x;
+                    mUnk_70.y = y;
+                    mUnk_70.z = z;
                 }
             } else {
                 ResetGrowth();
@@ -201,7 +201,7 @@ void UnkStruct_020346f0::UpdateShrinkBack() {
     }
 }
 
-void UnkStruct_020346f0::UpdateState34(Vec3 *velocity) {
+void Pokemon::UpdateState34(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             Unk0206a318C effect;
@@ -222,9 +222,9 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *velocity) {
             }
             if (mKind == 0) {
                 Vec3 playerDirection;
-                Vec3 *selfPosition = vfunc_76();
+                Vec3 *selfPosition = vfunc_08();
                 s32 deltaX = selfPosition->x - GetPlayerPosition()->x;
-                Vec3 *selfPositionForZ = vfunc_76();
+                Vec3 *selfPositionForZ = vfunc_08();
                 s32 deltaZ = selfPositionForZ->z - GetPlayerPosition()->z;
                 SetVec(&playerDirection, -deltaX, 0, -deltaZ);
                 NormalizeVec(&playerDirection);
@@ -235,23 +235,23 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *velocity) {
             } else if (mKind == 2) {
                 mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
             }
-            mUnk_2be = 2;
+            mUnk_06 = 2;
             mStep = 1;
             break;
         }
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 if ((s32) mNoActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
-                mUnk_2be = 0;
+                mUnk_06 = 0;
                 SetState(2);
             }
             break;
     }
 }
 
-void UnkStruct_020346f0::UpdateActionEffectState(Vec3 *velocity) {
+void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
     Unk0206a318C effect;
     Vec3 direction;
     Vec3 position;
@@ -259,7 +259,7 @@ void UnkStruct_020346f0::UpdateActionEffectState(Vec3 *velocity) {
     mUnk_680 = 300;
     int effectId = GetIdleActionValue();
     SetVec(&direction, 0, 0, 0);
-    Vec3 *effectPosition = vfunc_80();
+    Vec3 *effectPosition = vfunc_4();
     position.x = effectPosition->x;
     position.y = effectPosition->y;
     position.z = effectPosition->z;
@@ -267,7 +267,7 @@ void UnkStruct_020346f0::UpdateActionEffectState(Vec3 *velocity) {
     SetState(2);
 }
 
-void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *velocity) {
+void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(3);
@@ -281,7 +281,7 @@ void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *velocity) {
             direction = GetAngleVector(mHeading);
             s32 directionX = direction.x;
             s32 directionZ = direction.z;
-            Vec3 point = *vfunc_76();
+            Vec3 point = *vfunc_08();
             point.x += directionX << 3;
             point.z += directionZ << 3;
             mTarget.x = point.x;
@@ -306,7 +306,7 @@ void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateState37(Vec3 *velocity) {
+void Pokemon::UpdateState37(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -314,7 +314,7 @@ void UnkStruct_020346f0::UpdateState37(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 if ((s32) mNoActionTimer < 60) {
                     mNoActionTimer = 60;
                 }
@@ -324,7 +324,7 @@ void UnkStruct_020346f0::UpdateState37(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateState39(Vec3 *velocity) {
+void Pokemon::UpdateState39(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             Vec3 direction;
@@ -339,14 +339,14 @@ void UnkStruct_020346f0::UpdateState39(Vec3 *velocity) {
             break;
         }
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 SetState(2);
             }
             break;
     }
 }
 
-void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *velocity) {
+void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (mStandAttack1Desc) {
@@ -358,7 +358,7 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 SetAnimation(3);
                 mStep = 2;
             }
@@ -409,7 +409,7 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *velocity) {
             break;
         }
         case 4:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 int noActionTime = GetNoActionTime();
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
@@ -423,7 +423,7 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *velocity) {
 
 enum Unk0203071cA { Unk0203071cA_0, Unk0203071cA_1 };
 
-void UnkStruct_020346f0::UpdateState40(Vec3 *velocity) {
+void Pokemon::UpdateState40(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -431,14 +431,14 @@ void UnkStruct_020346f0::UpdateState40(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 Unk0203071cA enabled = Unk0203071cA_0;
                 if (enabled) {
                     if (mUnk_672 != 0) {
                         mUnk_672 = mUnk_672 - 1;
                     }
                     Vec3 homePosition = mHomePosition;
-                    UnkStruct_020346f0 *spawned = func_02040140(this, 0, &homePosition, mUnk_5f4);
+                    Pokemon *spawned = func_02040140(this, 0, &homePosition, mUnk_5f4);
                     spawned->StartState18WithAngle(mUnk_5f4);
                 }
                 SetState(6);
@@ -447,7 +447,7 @@ void UnkStruct_020346f0::UpdateState40(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateState41(Vec3 *velocity) {
+void Pokemon::UpdateState41(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (GetFacing() == 0) {
@@ -460,10 +460,10 @@ void UnkStruct_020346f0::UpdateState41(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 u16 yakumonoId = mRecord->mUnk_14;
                 if (yakumonoId != 0) {
-                    func_020400c8(this, yakumonoId, vfunc_76());
+                    func_020400c8(this, yakumonoId, vfunc_08());
                     func_0203e924();
                 } else {
                     SetState(6);
@@ -473,8 +473,8 @@ void UnkStruct_020346f0::UpdateState41(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateState42(Vec3 *velocity) {
-    if (IsAnimEnding(mAnim, mUnk_38)) {
+void Pokemon::UpdateState42(Vec3 *velocity) {
+    if (IsAnimEnding(&mAnim, mUnk_30)) {
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }
@@ -483,7 +483,7 @@ void UnkStruct_020346f0::UpdateState42(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *velocity) {
+void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
     if (mUnk_66f) {
         if (IsCharacterHandleValid(&mOtherObject)) {
             (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->ClearFollowerTarget();
@@ -505,7 +505,7 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1: {
-            UnkStruct_020346f0 *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
+            Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
             if (follower->mClaimed) {
                 SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
                 return;
@@ -541,9 +541,9 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *velocity) {
                 mTarget.y = y;
                 mTarget.z = z + 0x1000;
                 if (AdvanceMove(velocity, GetRunSpeed())) {
-                    UnkStruct_020346f0 *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
+                    Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
                     UnkStruct_020f18c8 *modeMgr = data_020f18c8;
-                    modeMgr->vfunc_31(vfunc_13(), this, follower);
+                    modeMgr->vfunc_31(func_020022f4(), this, follower);
                     PlayWazaSound(gWazaSound, 0x2056);
                     (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->DismissFollower(0);
                     SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);

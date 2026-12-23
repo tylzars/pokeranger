@@ -15,7 +15,7 @@
 #pragma thumb on
 
 // Height goes to the target height at a step recomputed at each retarget.
-u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
+u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
@@ -33,7 +33,7 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             case 101:
                 break;
             default:
-                switch (vfunc_4()) {
+                switch (func_020022a4()) {
                     case 8:
                         mTargetHeight = GetRandomHeight();
                         break;
@@ -60,7 +60,7 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         if (mState == 11) {
             SetState11Animation();
         } else {
-            if (mTargetHeight > 0 || vfunc_76()->y > 0) {
+            if (mTargetHeight > 0 || vfunc_08()->y > 0) {
                 if (GetAnimation() != 13) {
                     if (mUnk_4f8) {
                         SetAnimation(15);
@@ -81,10 +81,10 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             }
         }
         s32 e;
-        if (mTargetHeight - vfunc_76()->y < 0) {
-            e = -(mTargetHeight - vfunc_76()->y);
+        if (mTargetHeight - vfunc_08()->y < 0) {
+            e = -(mTargetHeight - vfunc_08()->y);
         } else {
-            e = mTargetHeight - vfunc_76()->y;
+            e = mTargetHeight - vfunc_08()->y;
         }
         e = e / 60;
         if (e < 68) {
@@ -94,7 +94,7 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 300;
     }
-    if (IsAnimEnding(&mAnim, mUnk_38)) {
+    if (IsAnimEnding(&mAnim, mUnk_30)) {
         mMoveEffectFrames = 0;
         if (mState == 11) {
             SetState11Animation();
@@ -110,24 +110,24 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         }
     }
     UpdateMoveEffect();
-    if (vfunc_76()->y < mTargetHeight) {
+    if (vfunc_08()->y < mTargetHeight) {
         move->y = mUnk_6e4[0];
     }
-    if (vfunc_76()->y > mTargetHeight) {
+    if (vfunc_08()->y > mTargetHeight) {
         move->y = -mUnk_6e4[0];
     }
     if (move->y > 0) {
-        if (move->y + vfunc_76()->y > mTargetHeight) {
-            move->y = mTargetHeight - vfunc_76()->y;
+        if (move->y + vfunc_08()->y > mTargetHeight) {
+            move->y = mTargetHeight - vfunc_08()->y;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_76()->y < 0) {
-            move->y = -vfunc_76()->y;
+        if (move->y + vfunc_08()->y < 0) {
+            move->y = -vfunc_08()->y;
         }
     }
     if (mTargetHeight == 0) {
-        if (vfunc_76()->y == 0) {
+        if (vfunc_08()->y == 0) {
             SetAnimation(1);
         }
     }
@@ -140,7 +140,7 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     AddHeadingStep(move, speed, mHeading);
     if (distance < speed * 2) {
         move->x = move->z = 0;
-        if (mTargetHeight == vfunc_76()->y) {
+        if (mTargetHeight == vfunc_08()->y) {
             s32 h = GetAnimation();
             if (h != 14 && h != 15) {
                 nextState = GetRestState();

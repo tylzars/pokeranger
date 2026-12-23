@@ -5,7 +5,7 @@
 
 void SetBillboardDataAndRestart(Billboard *billboard, Unk02007048B *data) {
     SetBillboardData(billboard, data);
-    billboard->mUnk_2a0.ResetPlayback();
+    billboard->mAnim.ResetPlayback();
     billboard->mUnk_60 = 0;
     billboard->mUnk_5c = billboard->mUnk_60;
     billboard->mUnk_58 = billboard->mUnk_5c;

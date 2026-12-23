@@ -21,7 +21,7 @@
 #pragma thumb on
 
 // Spawns the record effect a counted number of times, then ends the state.
-void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
+void Pokemon::UpdateRecordEffectState(Vec3 *move) {
     Vec3 spawnPos;
     Vec3 otherPos;
     Vec3 facingPos;
@@ -34,7 +34,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
     switch (mStep) {
         case 0:
             FaceHeading();
-            switch (vfunc_7()) {
+            switch (func_020022cc()) {
                 case 207:
                 case 208:
                 case 209:
@@ -69,12 +69,12 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 PlaySpeciesStreamSound();
             }
             if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
-                mUnk_2be = 0;
+                mUnk_06 = 0;
             }
             mStep = 10;
             break;
         case 1:
-            if (IsAnimEnding(mAnim, mUnk_38) == 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) == 0) {
                 break;
             }
             switch (GetAnimation()) {
@@ -95,7 +95,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                     PlaySpeciesStreamSound();
                 }
                 if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
-                    mUnk_2be = 0;
+                    mUnk_06 = 0;
                 }
                 mStep = 10;
             }
@@ -105,10 +105,9 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), NULL, &spawnPos);
                 if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
                     IsCharacterHandleValid(&mApproachTarget) != 0) {
-                    UnkStruct_020346f0 *other = IsCharacterHandleValid(&mApproachTarget)
-                                                    ? (UnkStruct_020346f0 *) mApproachTarget.mUnk_00
-                                                    : NULL;
-                    const Vec3 &otherPoint = other->vfunc_39(vfunc_17());
+                    Pokemon *other =
+                        IsCharacterHandleValid(&mApproachTarget) ? (Pokemon *) mApproachTarget.mUnk_00 : NULL;
+                    const Vec3 &otherPoint = other->func_02002354(func_02002300());
                     otherPos = otherPoint;
                     if (IsEffectAlive(&mRecordEffect) != 0) {
                         value = GetPointDistance(&otherPos);
@@ -127,7 +126,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 mStep = 11;
             }
         case 11:
-            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 switch (GetAnimation()) {
                     case 3:
                         mUnk_61e = mUnk_61e - 1;
@@ -141,7 +140,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                                 StopRecordEffect();
                             }
                             if (mKind == 0) {
-                                mUnk_2be = 1;
+                                mUnk_06 = 1;
                             }
                         } else {
                             mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
@@ -161,9 +160,9 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 if (GetAnimation() == 0) {
                     if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
                         IsCharacterHandleValid(&mApproachTarget) != 0) {
-                        value = vfunc_17();
-                        secondValue = vfunc_18();
-                        thirdValue = vfunc_13();
+                        value = func_02002300();
+                        secondValue = func_02002304();
+                        thirdValue = func_020022f4();
                         func_02007748(&mApproachTarget, value, secondValue, thirdValue);
                     }
                     value = GetNoActionTime();

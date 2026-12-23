@@ -51,7 +51,7 @@
 #pragma thumb on
 
 // Jumps, then keeps turning while the target stays.
-void UnkStruct_020346f0::UpdateJumpSpinState(Vec3 *velocity) {
+void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
     u32 facing;
     switch (mStep) {
         case 0:
@@ -64,8 +64,8 @@ void UnkStruct_020346f0::UpdateJumpSpinState(Vec3 *velocity) {
         case 1:
             velocity->y = mVelocityY;
             mVelocityY += mFallAccel;
-            if (velocity->y + vfunc_76()->y < 0) {
-                velocity->y = -vfunc_76()->y;
+            if (velocity->y + vfunc_08()->y < 0) {
+                velocity->y = -vfunc_08()->y;
                 mStateTimer = 0;
                 mStep = 2;
             }
@@ -73,7 +73,7 @@ void UnkStruct_020346f0::UpdateJumpSpinState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 mStateTimer = 120;
-                PlaySharedStream(&mStreamSoundOwner, vfunc_4(), 0);
+                PlaySharedStream(&mStreamSoundOwner, func_020022a4(), 0);
             }
             if (IsCharacterHandleValid(&mOtherObject) != 0) {
                 SetAnimation(0);
@@ -93,7 +93,7 @@ void UnkStruct_020346f0::UpdateJumpSpinState(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
+void Pokemon::UpdateState76(Vec3 *velocity) {
     s32 timer;
     Vec3 *playerPosition;
     Vec3 *targetPoint;
@@ -104,7 +104,7 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
-            mUnk_2be = 4;
+            mUnk_06 = 4;
             mStep = 1;
             break;
         case 1:
@@ -123,7 +123,7 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 switch (GetAnimation()) {
                     case 10:
                         SetAnimation(5);
@@ -133,13 +133,14 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
                         FaceHeading();
                         if (IsCharacterHandleValid(&mOtherObject) != 0) {
                             Vec3 point = GetFacingPointPosition(GetFacing());
-                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->vfunc_74(point);
+                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->func_02002474(&point);
                             Vec3 position;
                             targetPoint = &mTarget;
                             position.x = targetPoint->x;
                             position.y = targetPoint->y;
                             position.z = targetPoint->z;
-                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->vfunc_94(&position);
+                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)
+                                ->func_020024d8(&position);
                         }
                         SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
                         mUnk_4fc[0].func_v2(63);
@@ -163,7 +164,7 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateRunToPlayerState(Vec3 *velocity) {
+void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
     Vec3 *playerPosition;
     switch (mStep) {
         case 0:
@@ -172,7 +173,7 @@ void UnkStruct_020346f0::UpdateRunToPlayerState(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
-            mUnk_2be = 3;
+            mUnk_06 = 3;
             mStep = 1;
             break;
         case 1:
@@ -189,24 +190,24 @@ void UnkStruct_020346f0::UpdateRunToPlayerState(Vec3 *velocity) {
 }
 
 // Rises out of view, taking the target along.
-void UnkStruct_020346f0::UpdateRiseAwayState(Vec3 *velocity) {
-    UnkStruct_020346f0 *target = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
-    UnkStruct_020346f0 *released;
-    target->vfunc_74(*vfunc_76());
+void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
+    Pokemon *target = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
+    Pokemon *released;
+    target->func_02002474(vfunc_08());
     velocity->y += 0x400;
     if (func_020403d0(this) != 0) {
-        mUnk_2be = 0;
+        mUnk_06 = 0;
         mUnk_418 &= ~0x10;
         SetState(115);
         if (IsCharacterHandleValid(&mOtherObject) != 0) {
             released = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
-            released->vfunc_87(vfunc_10());
+            released->func_020024bc(func_020022e4());
         }
         SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
     }
 }
 
-void UnkStruct_020346f0::UpdateJumpThenRunOffState(Vec3 *velocity) {
+void Pokemon::UpdateJumpThenRunOffState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
@@ -220,8 +221,8 @@ void UnkStruct_020346f0::UpdateJumpThenRunOffState(Vec3 *velocity) {
         case 1:
             velocity->y = mVelocityY;
             mVelocityY += mFallAccel;
-            if (velocity->y + vfunc_76()->y < 0) {
-                velocity->y = -vfunc_76()->y;
+            if (velocity->y + vfunc_08()->y < 0) {
+                velocity->y = -vfunc_08()->y;
                 StartRunToViewEdge();
             }
             break;
@@ -229,7 +230,7 @@ void UnkStruct_020346f0::UpdateJumpThenRunOffState(Vec3 *velocity) {
 }
 
 // Appears from hiding for one animation, then hides again.
-void UnkStruct_020346f0::UpdatePeekOutState(Vec3 *velocity) {
+void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
     s32 timer;
     switch (mStep) {
         case 0:
@@ -242,7 +243,7 @@ void UnkStruct_020346f0::UpdatePeekOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 SpawnEffectPairBelow();
                 mHidden = 1;
                 SetCollisionEnabled(0);
@@ -257,7 +258,7 @@ void UnkStruct_020346f0::UpdatePeekOutState(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdatePeekDelayState(Vec3 *velocity) {
+void Pokemon::UpdatePeekDelayState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mStateTimer = GetSightActionTime();
@@ -271,7 +272,7 @@ void UnkStruct_020346f0::UpdatePeekDelayState(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateSinkState(Vec3 *velocity) {
+void Pokemon::UpdateSinkState(Vec3 *velocity) {
     if ((mUpdateFrames & 15) == 0) {
         SpawnEffectPairBelow();
     }
@@ -282,40 +283,40 @@ void UnkStruct_020346f0::UpdateSinkState(Vec3 *velocity) {
             break;
         case 1:
             velocity->y = -0x200;
-            if (velocity->y + vfunc_76()->y < -0x8000) {
-                vfunc_75(vfunc_76()->x, 0, vfunc_76()->z);
+            if (velocity->y + vfunc_08()->y < -0x8000) {
+                func_02002458(vfunc_08()->x, 0, vfunc_08()->z);
                 mHidden = 1;
-                mUnk_8c &= ~2;
+                mUnk_84 &= ~2;
                 SetState(3);
             } else {
                 mHidden = 0;
-                mUnk_8a = -vfunc_76()->y >> 9;
-                mUnk_8c |= 2;
+                mUnk_82 = -vfunc_08()->y >> 9;
+                mUnk_84 |= 2;
                 SetGroundEffect(1);
             }
             break;
     }
 }
 
-void UnkStruct_020346f0::UpdateEmergeState(Vec3 *velocity) {
+void Pokemon::UpdateEmergeState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetGroundEffect(0);
             SpawnEffectPairBelow();
             SetAnimation(11);
             mVelocityY = GetJumpVelocity();
-            vfunc_75(vfunc_76()->x, -0x8000, vfunc_76()->z);
+            func_02002458(vfunc_08()->x, -0x8000, vfunc_08()->z);
             mStep = 1;
             break;
         case 1:
             mVelocityY += mBaseFallAccel;
             velocity->y = mVelocityY;
             mHidden = 0;
-            if (velocity->y + vfunc_76()->y < 0) {
-                mUnk_8a = -vfunc_76()->y >> 9;
-                mUnk_8c |= 2;
+            if (velocity->y + vfunc_08()->y < 0) {
+                mUnk_82 = -vfunc_08()->y >> 9;
+                mUnk_84 |= 2;
             } else {
-                mUnk_8c &= ~2;
+                mUnk_84 &= ~2;
                 mStep = 2;
             }
             break;
@@ -323,8 +324,8 @@ void UnkStruct_020346f0::UpdateEmergeState(Vec3 *velocity) {
             mVelocityY += mBaseFallAccel;
             velocity->y = mVelocityY;
             if (velocity->y < 0) {
-                if (velocity->y + vfunc_76()->y <= 0) {
-                    velocity->y = -vfunc_76()->y;
+                if (velocity->y + vfunc_08()->y <= 0) {
+                    velocity->y = -vfunc_08()->y;
                     SetCollisionEnabled(1);
                     SpawnEffectPairBelow();
                     SetState(3);
@@ -335,7 +336,7 @@ void UnkStruct_020346f0::UpdateEmergeState(Vec3 *velocity) {
 }
 
 // Leaps out from below the ground.
-void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
+void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
     s32 spawned = 0;
     s32 anyAbove = 0;
     u32 i;
@@ -353,7 +354,7 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
             SetGroundEffect(0);
             SpawnEffectPairBelow();
             mVelocityY = GetJumpVelocity();
-            vfunc_75(vfunc_76()->x, -0x8000, vfunc_76()->z);
+            func_02002458(vfunc_08()->x, -0x8000, vfunc_08()->z);
             func_02040518(this);
             mTurnHeading = mHeading;
             FaceHeading();
@@ -361,7 +362,7 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 if (GetAnimation() == 11) {
                     SetAnimation(1);
                 }
@@ -391,13 +392,13 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             AddHeadingStep(velocity, GetRunSpeed(), mTurnHeading);
             if (velocity->y < 0) {
-                if (velocity->y + vfunc_76()->y <= 0) {
+                if (velocity->y + vfunc_08()->y <= 0) {
                     SpawnEffectPairBelow();
                     if (mSegmentChain != NULL) {
                         mHidden = 1;
                         mStep = 3;
                     } else {
-                        velocity->y = -vfunc_76()->y;
+                        velocity->y = -vfunc_08()->y;
                         if (mAnimData10 != 0) {
                             SetAnimation(10);
                             mStep = 2;
@@ -409,7 +410,7 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 mStep = 10;
             }
             break;
@@ -437,7 +438,7 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
                 }
             }
             if (anyAbove == 0) {
-                velocity->y = -vfunc_76()->y;
+                velocity->y = -vfunc_08()->y;
                 mStep = 10;
             }
             break;
@@ -453,7 +454,7 @@ void UnkStruct_020346f0::UpdateLeapOutState(Vec3 *velocity) {
 }
 
 // Fades out, moves to the target and fades back in.
-void UnkStruct_020346f0::UpdateFadeMoveState(Vec3 *velocity) {
+void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
     s32 timer;
     switch (mStep) {
         case 0:
@@ -493,7 +494,7 @@ void UnkStruct_020346f0::UpdateFadeMoveState(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateLandingState(Vec3 *velocity) {
+void Pokemon::UpdateLandingState(Vec3 *velocity) {
     s32 i;
     s32 j;
     s32 timer;
@@ -512,7 +513,7 @@ void UnkStruct_020346f0::UpdateLandingState(Vec3 *velocity) {
             break;
         case 1:
             AdvanceMove(velocity, GetRunSpeed());
-            if (vfunc_76()->y < 0x1000) {
+            if (vfunc_08()->y < 0x1000) {
                 timer = mNoActionTimer;
                 if (timer < 240) {
                     mNoActionTimer = 240;

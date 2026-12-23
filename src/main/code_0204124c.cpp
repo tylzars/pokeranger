@@ -1,6 +1,6 @@
 #include "main/code_0204124c.h"
 
-s32 UnkStruct_020346f0::GetMaxRestTime() {
+s32 Pokemon::GetMaxRestTime() {
     s32 s = mKind;
     if (s == 0) {
         Unk02042c50A *p = mRecord->mUnk_2c;
@@ -14,7 +14,7 @@ s32 UnkStruct_020346f0::GetMaxRestTime() {
     }
 }
 
-s32 UnkStruct_020346f0::GetHomeAreaExtent() {
+s32 Pokemon::GetHomeAreaExtent() {
     s32 s = mKind;
     if (s == 0) {
         return mRecord->mUnk_2c->mHomeAreaExtent << 9;

@@ -78,11 +78,11 @@ void Yakumono::func_020024ac(HitArea *area) {
 }
 
 // Loads what the object needs to work with the Pokemon using it and returns where the Pokemon goes.
-Vec3 InitYakumonoAbility(Yakumono *yakumono, UnkStruct_020346f0 *pokemon) {
+Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     Vec3 scale;
     Billboard *billboard;
     s32 i;
-    yakumono->mUnk_69c = pokemon->vfunc_4();
+    yakumono->mUnk_69c = pokemon->func_020022a4();
     for (i = 0; i < 8; i++) {
         yakumono->mUnk_6a0[i] = pokemon->func_02005400(data_020eba74[i]);
     }
@@ -94,7 +94,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, UnkStruct_020346f0 *pokemon) {
     billboard->mUnk_70.y = scale.y;
     billboard->mUnk_70.z = scale.z;
     SetBillboardPosition(yakumono->mUnk_5c0, yakumono->vfunc_08());
-    yakumono->mUnk_5c0->mUnk_87 = pokemon->mUnk_8e[1];
+    yakumono->mUnk_5c0->mUnk_87 = pokemon->mUnk_87;
     Vec3 userPosition = *yakumono->vfunc_08();
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
         SetYakumonoAction(yakumono, 23);
@@ -123,7 +123,7 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
-        SetAnim(&yakumono->mUnk_5c0->mUnk_2a0, yakumono->mUnk_5c0->mUnk_30, 1);
+        SetAnim(&yakumono->mUnk_5c0->mAnim, yakumono->mUnk_5c0->mUnk_30, 1);
         SetYakumonoAction(yakumono, 27);
         func_0200411c(user, 0);
     } else if (yakumono->mUnk_69c == 96 || yakumono->mUnk_69c == 203) {

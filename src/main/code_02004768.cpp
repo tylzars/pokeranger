@@ -116,8 +116,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
         c = a->vfunc_124();
         d = *a->vfunc_130();
         AddToVec(&d, &c);
-        SetEffectHandle(
-            &g, SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7d, (UnkStruct_020346f0 *) a, &d, 0, 0, 0xffff, 0, 0, 6));
+        SetEffectHandle(&g, SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7d, (Pokemon *) a, &d, 0, 0, 0xffff, 0, 0, 6));
         a->mUnk_44c.mUnk_00 = g.mUnk_00;
         a->mUnk_44c.mUnk_04 = g.mUnk_04;
     }
@@ -135,8 +134,8 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
             if (a->mUnk_44b == 0) {
                 e = a->vfunc_124();
                 f = *a->vfunc_130();
-                SetEffectHandle(&h, SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7e, (UnkStruct_020346f0 *) a, &f, 0, &e,
-                                                0xffff, 0, 0, 6));
+                SetEffectHandle(&h,
+                                SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7e, (Pokemon *) a, &f, 0, &e, 0xffff, 0, 0, 6));
                 a->mUnk_454.mUnk_00 = h.mUnk_00;
                 a->mUnk_454.mUnk_04 = h.mUnk_04;
             }

@@ -44,7 +44,7 @@
 
 static const s32 data_020dd8ac[16] = {-1, 6, 2, -1, 4, 5, 3, -1, 0, 7, 1, -1, -1, -1, -1, -1};
 
-void func_0203cd98(UnkStruct_020346f0 *a) {
+void func_0203cd98(Pokemon *a) {
     a->mToonShaded = 0;
     if (a->mUnk_63c != 0) {
         a->mUnk_63c = 0;
@@ -72,24 +72,24 @@ void func_0203cd98(UnkStruct_020346f0 *a) {
         if (a->mUnk_636 != 0) {
             Vec3 v;
             SetVec(&v, 0x10000, 0x10000, 0x1000);
-            a->mUnk_78.x = v.x;
-            a->mUnk_78.y = v.y;
-            a->mUnk_78.z = v.z;
+            a->mUnk_70.x = v.x;
+            a->mUnk_70.y = v.y;
+            a->mUnk_70.z = v.z;
         }
     } else {
         Vec3 w;
         SetVec(&w, 0x10000, 0x10000, 0x1000);
-        a->mUnk_78.x = w.x;
-        a->mUnk_78.y = w.y;
-        a->mUnk_78.z = w.z;
+        a->mUnk_70.x = w.x;
+        a->mUnk_70.y = w.y;
+        a->mUnk_70.z = w.z;
     }
 }
 
-int func_0203cc28(UnkStruct_020346f0 *a) {
+int func_0203cc28(Pokemon *a) {
     s32 b = 0;
     u32 c = a->mKind;
     if (c == 0 || c == 2) {
-        switch (a->vfunc_7()) {
+        switch (a->func_020022cc()) {
             case 0xd3:
                 if (a->mUnk_6f6 == 1 || a->mUnk_6f6 == 32) {
                     b = 1;
@@ -114,9 +114,9 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
         if (b != 0) {
             if (a->mKind == 0) {
                 Vec3 *p = GetPlayerPosition();
-                s32 d = p->x - a->vfunc_76()->x;
+                s32 d = p->x - a->vfunc_08()->x;
                 p = GetPlayerPosition();
-                s32 e = p->z - a->vfunc_76()->z;
+                s32 e = p->z - a->vfunc_08()->z;
                 s32 f = FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e));
                 if (f < 0x50000) {
                     s32 g = (0x50000 - f) * 127 / 0x48000;
@@ -133,7 +133,7 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
             }
             func_020448fc(1);
         }
-        if (IsAnimEnding(&a->mAnim, a->mUnk_38) != 0) {
+        if (IsAnimEnding(&a->mAnim, a->mUnk_30) != 0) {
             a->mUnk_6f6 = 0;
         }
     } else {
@@ -142,7 +142,7 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
     return 1;
 }
 
-void func_0203ca1c(UnkStruct_020346f0 *a) {
+void func_0203ca1c(Pokemon *a) {
     a->mUnk_656 = 0;
     a->mUnk_657 = 0;
     a->mSlowed = 0;
@@ -160,10 +160,10 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
             }
             break;
         default:
-            if ((s32) ((const UnkStruct_020346f0 *) a)->mNoActionTimer > 0) {
+            if ((s32) ((const Pokemon *) a)->mNoActionTimer > 0) {
                 a->mNoActionTimer--;
             }
-            if ((s32) ((const UnkStruct_020346f0 *) a)->mUnk_684 > 0) {
+            if ((s32) ((const Pokemon *) a)->mUnk_684 > 0) {
                 a->mUnk_684--;
             }
             break;
@@ -182,11 +182,11 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
                 a->StartFadeOut();
             }
         }
-        if (a->vfunc_36() == 0) {
+        if (a->func_0200234c() == 0) {
             a->mUnk_724 = a->mUnk_724 + 1;
         }
     } else {
-        a->mUnk_8c |= 1;
+        a->mUnk_84 |= 1;
         a->mUnk_520.mHidden = 1;
     }
     PolygonEffect *e = a->mUnk_610.mEffect;
@@ -205,12 +205,12 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
             *p = 0;
         }
     }
-    if (a->vfunc_4() == 139 && a->mKind == 2) {
+    if (a->func_020022a4() == 139 && a->mKind == 2) {
         a->func_0203b3d4();
     }
 }
 
-void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
+void func_0203c668(Pokemon *a, Vec3 *b) {
     s32 h = 0;
     s32 g;
     s32 f;
@@ -257,7 +257,7 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
             s32 j;
             s32 k;
             if (c <= 0) {
-                if (a->mUnk_623 != 0 && a->vfunc_76()->y > 0) {
+                if (a->mUnk_623 != 0 && a->vfunc_08()->y > 0) {
                     if (a->GetAnimation() != 12) {
                         func_020053c8((Character *) a, 12);
                     }
@@ -356,18 +356,18 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
     a->mHeading = GetFacingHeading(a->GetFacing());
 }
 
-void func_0203c3c8(UnkStruct_020346f0 *a) {
+void func_0203c3c8(Pokemon *a) {
     if (a->mUnk_626 != 0 && a->mHidden != 0 && a->mKind == 2) {
         a->SetCollisionEnabled(0);
     } else {
         a->SetCollisionEnabled(1);
     }
-    switch (a->vfunc_7()) {
+    switch (a->func_020022cc()) {
         case 6:
             if (a->mKind == 2) {
                 a->mUnk_6f0 = 1;
             }
-            if (a->vfunc_4() == 7) {
+            if (a->func_020022a4() == 7) {
                 a->mUnk_6f3 = 1;
             }
             break;
@@ -380,7 +380,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
         case 0x81:
             if (a->mKind == 2) {
                 a->mUnk_6f0 = MapRandomBelow(300) + 0x2d0;
-                if (a->vfunc_4() == 0x88) {
+                if (a->func_020022a4() == 0x88) {
                     u16 *p = &a->mUnk_706;
                     *p = 0;
                     a->mUnk_704 = *p;
@@ -391,7 +391,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
             break;
         case 0x82:
             if (a->mKind == 2) {
-                switch (a->vfunc_4()) {
+                switch (a->func_020022a4()) {
                     case 0x8b:
                         a->SetState(0x61);
                         break;
@@ -403,7 +403,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
             break;
         case 0xd5:
             if (a->mKind == 2) {
-                if (a->vfunc_4() == 0xe5) {
+                if (a->func_020022a4() == 0xe5) {
                     a->mStateValue = 0;
                     a->SetState(0x5e);
                 } else {
@@ -419,7 +419,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
     }
     if (a->mMoveKind == 26) {
         a->SetAnimation(5);
-    } else if (a->mUnk_623 != 0 && a->vfunc_76()->y > 0) {
+    } else if (a->mUnk_623 != 0 && a->vfunc_08()->y > 0) {
         a->SetAnimation(12);
     } else {
         a->SetAnimation(0);
@@ -433,7 +433,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
     }
     if (a->mKind == 2 && a->mMoveKind == 34) {
         a->mUnk_6a0 = a->mRecord->mUnk_28->mUnk_07;
-        a->mUnk_2be = 2;
+        a->mUnk_06 = 2;
     }
     a->ApplyPokemonFlags(a->mPokemonFlags);
     if (a->mState == 0) {
@@ -460,8 +460,8 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
     }
 }
 
-void func_0203c23c(UnkStruct_020346f0 *a) {
-    if (a->mHidden != 0 && (a->mUnk_8c & 1) == 0) {
+void func_0203c23c(Pokemon *a) {
+    if (a->mHidden != 0 && (a->mUnk_84 & 1) == 0) {
         a->SpawnEffectPairBelow();
     }
     a->ResetActionFields();
@@ -498,8 +498,8 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     } else if (a->mKind == 1) {
         s32 c = a->mFollowPoint.x;
         s32 d = a->mFollowPoint.z;
-        Vec3 *p = a->vfunc_76();
-        Vec3 *q = a->vfunc_76();
+        Vec3 *p = a->vfunc_08();
+        Vec3 *q = a->vfunc_08();
         if (ComputeLength2D(p->x - c, q->z - d) < 0x2000) {
             a->SetState((u16) a->GetRestState());
         } else {
@@ -512,12 +512,12 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     }
 }
 
-int func_0203bfa4(UnkStruct_020346f0 *a) {
+int func_0203bfa4(Pokemon *a) {
     if (a->mUnk_6f3 != 0) {
         a->mUnk_6f3 = 0;
-        switch (a->vfunc_4()) {
+        switch (a->func_020022a4()) {
             case 6:
-                RequestEffectFinishByOwner(&a->mUnk_2f8->mUnk_19b0, (s32) a);
+                RequestEffectFinishByOwner(&a->mUnk_00->mUnk_19b0, (s32) a);
                 SetPokemonSpecies(a, 8);
                 a->mUnk_6f0 = MapRandomBelow(60) + 0xe10;
                 return 0;
@@ -558,7 +558,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 break;
             case 0xcf:
                 SetPokemonSpecies(a, 0xce);
-                if (a->mUnk_2f8->mUnk_0374.mPulseKiriOn != 0) {
+                if (a->mUnk_00->mUnk_0374.mPulseKiriOn != 0) {
                     a->SetState(0x30);
                     return 1;
                 }
@@ -599,16 +599,16 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
         return 1;
     }
     if (a->mKind == 2) {
-        switch (a->vfunc_4()) {
+        switch (a->func_020022a4()) {
             case 0xce: {
-                MapWeatherLayers *q = &a->mUnk_2f8->mUnk_0374;
+                MapWeatherLayers *q = &a->mUnk_00->mUnk_0374;
                 if (q->mPulseKiriOn != 0) {
                     SetMapWeatherPulseKiri(q, 0, 60);
                 }
                 return 0;
             }
             case 0xcf:
-                if (a->mUnk_2f8->mUnk_0374.mPulseKiriOn == 0) {
+                if (a->mUnk_00->mUnk_0374.mPulseKiriOn == 0) {
                     SetPokemonSpecies(a, 0xce);
                 }
                 return 0;

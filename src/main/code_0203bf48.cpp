@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SetKind2IdleState() {
+void Pokemon::SetKind2IdleState() {
     u16 state = 0;
     NopPickIdleState();
     PickRecordEffectState(&state);

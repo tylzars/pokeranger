@@ -12,7 +12,7 @@
 #include "main/code_02067cc0.h"
 #include "main/code_0206b4ac.h"
 
-void UnkStruct_020346f0::StopEffects() {
+void Pokemon::StopEffects() {
     PolygonEffect *p;
     PolygonEffect *q;
     EffectEmitter *r;
@@ -48,5 +48,5 @@ void UnkStruct_020346f0::StopEffects() {
     SetEffect152(0);
     SetEffectc9(0);
     SetEffectca(0);
-    mUnk_2b7 &= ~ANIM_FLAG_PAUSED;
+    mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
 }

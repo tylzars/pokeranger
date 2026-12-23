@@ -6,7 +6,7 @@
 #include "main/code_0206eca8.h"
 
 // In state 11 with animation 3, starts the move effect at the set call count.
-void UnkStruct_020346f0::UpdateMoveEffect() {
+void Pokemon::UpdateMoveEffect() {
     if (mState == 11) {
         if (GetAnimation() == 3 && mMoveEffectFrames == mRecord->mUnk_28->mEffectDelayFrameCount) {
             if (IsEffectAlive(&mRecordEffect) == 0 || IsEffectTimerZero(&mRecordEffect) == 0) {

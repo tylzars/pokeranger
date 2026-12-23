@@ -14,7 +14,7 @@
 
 void Map::vfunc_51() {}
 
-void UnkStruct_020346f0::func_02035678() {
+void Pokemon::func_02035678() {
     int b = GetCapturePercent();
     SetAnimation(0);
     mUnk_636 = 0;
@@ -34,9 +34,9 @@ void UnkStruct_020346f0::func_02035678() {
         }
     }
     if (func_0203fdf4() != 0 && b >= 100) {
-        int c = vfunc_4();
+        int c = func_020022a4();
         if (c == 231 || c == 233 || c == 235) {
-            mUnk_2f8->vfunc_51();
+            mUnk_00->vfunc_51();
             SetState(115);
         } else {
             mStateValue = 1;
@@ -47,7 +47,7 @@ void UnkStruct_020346f0::func_02035678() {
     }
 }
 
-void UnkStruct_020346f0::func_02035630() {
+void Pokemon::func_02035630() {
     int b = 0;
     switch (mRecord->mUnk_30->mUnk_25) {
         case 1:
@@ -69,19 +69,19 @@ void UnkStruct_020346f0::func_02035630() {
     SetAnimation(b);
 }
 
-void UnkStruct_020346f0::func_020355a4() {
+void Pokemon::func_020355a4() {
     s32 g;
     if (mUnk_714 == 0) {
         mStateValue = mStateValue + 1;
         s32 b = mRecord->mUnk_24->mUnk_0a;
-        s32 c = (s16) mUnk_88;
+        s32 c = (s16) mUnk_80;
         s32 d = ((mStateValue >> 2 & 1) != 0) ? (1) : (-1);
         g = b * d;
-        mUnk_88 = g + c;
+        mUnk_80 = g + c;
         s32 e = mUnk_3b0;
         s32 f = mUnk_3a8;
-        mUnk_84 = f;
-        mUnk_86 = e;
+        mUnk_7c = f;
+        mUnk_7e = e;
         if ((mStateValue - 2) % 16 == 0) {
             mUnk_714 = (u8) MapRandomBelow(20);
         }

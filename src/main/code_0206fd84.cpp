@@ -1,5 +1,6 @@
 #include "main/code_0201c424.h"
 #include "main/code_0206fd84.h"
+#include "main/code_02092d04.h"
 #include "main/code_02029ee4.h"
 #include "main/code_02029d60.h"
 #include "main/code_02029ab4.h"
@@ -2739,7 +2740,8 @@ void func_0208b920(MenuMiniMapBase *a) {
     s32 d;
     Obj **w;
     s32 e;
-    UnkStruct_020346f0 *l;
+    Pokemon *l;
+    Yakumono *yakumono;
     s32 v2;
     s32 v3;
     s32 n;
@@ -2776,7 +2778,7 @@ void func_0208b920(MenuMiniMapBase *a) {
         }
 
         for (l = o->vfunc_10()->mFirst; l != 0; l = l->mNext) {
-            e = l->vfunc_54();
+            e = l->func_02003d78();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
             } else if (e == 5) {
@@ -2786,15 +2788,15 @@ void func_0208b920(MenuMiniMapBase *a) {
             } else {
                 continue;
             }
-            v1 = l->vfunc_76();
+            v1 = l->vfunc_08();
             j = v1->z;
             t[n].mUnk_04 = v1->x >> 9;
             t[n].mUnk_06 = j >> 9;
             n++;
         }
 
-        for (l = (UnkStruct_020346f0 *) o->mUnk_19a0.mUnk_0000; l != 0; l = l->mUnk_488) {
-            e = l->vfunc_54();
+        for (yakumono = o->mUnk_19a0.mUnk_0000; yakumono != 0; yakumono = yakumono->mUnk_488) {
+            e = yakumono->func_02003d78();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
             } else if (e == 5) {
@@ -2804,7 +2806,7 @@ void func_0208b920(MenuMiniMapBase *a) {
             } else {
                 continue;
             }
-            v1 = l->vfunc_76();
+            v1 = yakumono->vfunc_08();
             j = v1->z;
             t[n].mUnk_04 = v1->x >> 9;
             t[n].mUnk_06 = j >> 9;

@@ -194,7 +194,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     SetBillboardColor(&(Billboard &) *this, 0x7fff);
     if (mUnk_498 != 0) {
         if (mUnk_498->mUnk_0c != 31) {
-            mUnk_41f = mUnk_498->mUnk_0c;
+            mAlpha = mUnk_498->mUnk_0c;
         }
     }
     mUnk_87 = mUnk_490 != 0 ? mUnk_490->mUnk_14 : mUnk_494 != 0 ? mUnk_494->mUnk_0c : 0;
@@ -216,9 +216,9 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     Billboard::mUnk_70.z = v.z;
     Vec3 w = b->mUnk_04;
     func_02002474(&w);
-    mUnk_390 = w.x;
-    mUnk_394 = w.y;
-    mUnk_398 = w.z;
+    mUnk_390.x = w.x;
+    mUnk_390.y = w.y;
+    mUnk_390.z = w.z;
     if (mUnk_498 != 0) {
         if (mUnk_498->mUnk_06 != 0) {
             mUnk_80 = -((mUnk_498->mUnk_06 << 16) / 360);

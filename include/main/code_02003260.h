@@ -295,7 +295,7 @@ struct Unk02012ef4B {
     virtual void vfunc_24(u8 *a);
 };
 
-class UnkStruct_020346f0;
+class Pokemon;
 
 struct Unk0201233cB {
     /* 0x00 */ s32 mUnk_00;

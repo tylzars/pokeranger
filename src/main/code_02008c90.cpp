@@ -151,7 +151,7 @@ void UnkStruct_02007bc4::func_0200a03c() {
     if (mUnk_60e != 0) {
         return;
     }
-    if (mUnk_48c == 2 && mUnk_5f0 == 1 && ((UnkStruct_020346f0 *) this)->func_020043d8() == 0) {
+    if (mUnk_48c == 2 && mUnk_5f0 == 1 && ((Pokemon *) this)->func_020043d8() == 0) {
         return;
     }
     AdvanceBillboardAnimator(&mUnk_68c);
@@ -234,7 +234,7 @@ void func_02009b68(Unk02003260A *a) {
             }
         }
     } else if (a->mUnk_48c == 2) {
-        if (b->vfunc_18c() == 255 || a->mUnk_464 != 0 || ((UnkStruct_020346f0 *) a)->func_020043d8() != 0) {
+        if (b->vfunc_18c() == 255 || a->mUnk_464 != 0 || ((Pokemon *) a)->func_020043d8() != 0) {
             a->mUnk_55e = 120;
             return;
         }

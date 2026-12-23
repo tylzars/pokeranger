@@ -145,7 +145,7 @@ s32 UnkStruct_02007bc4::func_020088c0(Unk02003260A *character) {
     return 1;
 }
 
-s32 Player::func_020024cc() {
+s32 Player::func_020024cc(Character *a) {
     mUnk_703 = FALSE;
     return 1;
 }

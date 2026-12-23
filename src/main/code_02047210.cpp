@@ -1584,7 +1584,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
         w.x = 0;
         mUnk_1cb8 = a->mUnk_30;
         for (f = 0; f < mUnk_1cb8; f++) {
-            mUnk_1cbc[f].mUnk_00 = (UnkStruct_020346f0 *) func_0204e954(this, a->mUnk_134[f].mUnk_00, &w, 0);
+            mUnk_1cbc[f].mUnk_00 = (Pokemon *) func_0204e954(this, a->mUnk_134[f].mUnk_00, &w, 0);
             mUnk_1cbc[f].mUnk_04.x = w.x;
             mUnk_1cbc[f].mUnk_04.y = w.y;
             mUnk_1cbc[f].mUnk_04.z = w.z;
@@ -1617,7 +1617,7 @@ MapSnatch::~MapSnatch() {
         }
     }
     if (mUnk_1b0b != 0) {
-        UnkStruct_020346f0 *r = vfunc_10()->mFirst;
+        Pokemon *r = vfunc_10()->mFirst;
         while (r != 0) {
             AddStat(gPlayStats, 0x11000006, r->mUnk_71c);
             r = r->mNext;
@@ -1760,10 +1760,10 @@ s32 MapSnatch::vfunc_23() {
 }
 
 s32 MapSnatch::vfunc_24() {
-    UnkStruct_020346f0 *p = vfunc_10()->mFirst;
+    Pokemon *p = vfunc_10()->mFirst;
     while (p != NULL) {
         if (p->mKind != 3) {
-            if (p->vfunc_36() == 0 || (p->mUnk_418 & 0x10) != 0) {
+            if (p->func_0200234c() == 0 || (p->mUnk_418 & 0x10) != 0) {
                 return 0;
             }
         }
@@ -1816,12 +1816,12 @@ void func_0204e0a4(MapSnatch *a) {
             continue;
         }
         for (j = 0; j < n; j++) {
-            UnkStruct_020346f0 *v = b[j].mUnk_00;
-            if (v->vfunc_33() > a->mUnk_1cbc[i].mUnk_00->vfunc_33()) {
+            Pokemon *v = b[j].mUnk_00;
+            if (v->func_02002340() > a->mUnk_1cbc[i].mUnk_00->func_02002340()) {
                 break;
             }
-            if (v->vfunc_33() == a->mUnk_1cbc[i].mUnk_00->vfunc_33()) {
-                if (v->vfunc_5() > a->mUnk_1cbc[i].mUnk_00->vfunc_5()) {
+            if (v->func_02002340() == a->mUnk_1cbc[i].mUnk_00->func_02002340()) {
+                if (v->func_020022ac() > a->mUnk_1cbc[i].mUnk_00->func_020022ac()) {
                     break;
                 }
             }
@@ -1835,20 +1835,20 @@ void func_0204e0a4(MapSnatch *a) {
         }
         b[j].mUnk_00 = a->mUnk_1cbc[i].mUnk_00;
         b[j].mUnk_06 = i;
-        b[j].mUnk_04 = b[j].mUnk_00->mUnk_368 + 4;
+        b[j].mUnk_04 = b[j].mUnk_00->mUnk_24_w + 4;
         n++;
     }
     v9 = 0;
     if (n > 0) {
         c[0].mUnk_06 = 0;
-        c[0].mUnk_00 = b[0].mUnk_00->vfunc_33();
+        c[0].mUnk_00 = b[0].mUnk_00->func_02002340();
         for (j = 1; j < n; j++) {
-            UnkStruct_020346f0 *v = b[j].mUnk_00;
-            if (c[v9].mUnk_00 != v->vfunc_33()) {
+            Pokemon *v = b[j].mUnk_00;
+            if (c[v9].mUnk_00 != v->func_02002340()) {
                 c[v9].mUnk_07 = j - 1;
                 v9++;
                 c[v9].mUnk_06 = j;
-                c[v9].mUnk_00 = v->vfunc_33();
+                c[v9].mUnk_00 = v->func_02002340();
             }
         }
         c[v9].mUnk_07 = n - 1;
@@ -1902,10 +1902,10 @@ void func_0204e0a4(MapSnatch *a) {
         s += c[j].mUnk_04;
     }
     if (r != -1) {
-        UnkStruct_020346f0 *v = a->mUnk_1cbc[r].mUnk_00;
+        Pokemon *v = a->mUnk_1cbc[r].mUnk_00;
         b[n].mUnk_00 = v;
         b[n].mUnk_06 = r;
-        b[n].mUnk_04 = v->mUnk_368 + 4;
+        b[n].mUnk_04 = v->mUnk_24_w + 4;
         b[n].mUnk_08 = b[n].mUnk_04;
         b[n].mUnk_0a = 0;
         p = s >> 1;
@@ -1962,7 +1962,7 @@ void func_0204e0a4(MapSnatch *a) {
             e.x += MUL_FIXED12_ROUNDED(g, o);
             e.z -= b[m2].mUnk_0a << 9;
             s32 q = b[m2].mUnk_06;
-            a->mUnk_1cbc[q].mUnk_00->vfunc_74(e);
+            a->mUnk_1cbc[q].mUnk_00->func_02002474(&e);
             Vec3 *w = &a->mUnk_1cbc[q].mUnk_04;
             *w = e;
         }
@@ -2049,22 +2049,20 @@ void func_0204dda8(MapSnatch *a) {
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&a->mUnk_1bc8[i])) {
             if (a->mUnk_1bc8[i].mUnk_0e == 0) {
-                UnkStruct_020346f0 *p = IsCharacterHandleValid(&a->mUnk_1bc8[i])
-                                            ? (UnkStruct_020346f0 *) a->mUnk_1bc8[i].mUnk_00.mUnk_00
-                                            : 0;
-                if (p->vfunc_36() != 0) {
+                Pokemon *p = IsCharacterHandleValid(&a->mUnk_1bc8[i]) ? (Pokemon *) a->mUnk_1bc8[i].mUnk_00.mUnk_00 : 0;
+                if (p->func_0200234c() != 0) {
                     if ((p->mUnk_418 & 0x10) == 0) {
                         if (a->mUnk_1bc8[i].mUnk_0c == 0) {
                             if (a->mUnk_1bc8[i].mUnk_0d != 0) {
                                 a->mUnk_1bc8[i].mUnk_0e = 1;
                                 if (a->mUnk_1b0c != 0) {
-                                    if (p->vfunc_33() != 0) {
+                                    if (p->func_02002340() != 0) {
                                         s.mUnk_2e = 0;
                                         s.mUnk_28 = 0;
                                         s.mUnk_27 = 0;
                                         s.mUnk_29 = 0;
                                         s.mUnk_30 = 1;
-                                        s.mUnk_134[0].mUnk_00 = p->vfunc_5();
+                                        s.mUnk_134[0].mUnk_00 = p->func_020022ac();
                                         a->vfunc_43(&s);
                                         return;
                                     }
@@ -2086,8 +2084,8 @@ void func_0204dd20(MapSnatch *a) {
             if (a->mUnk_1cbc[i].mUnk_00 != NULL) {
                 a->mUnk_1cbc[i].mUnk_00->mUnk_418 |= 4;
             }
-            e->mUnk_00 = (UnkStruct_020346f0 *) func_0204e954(a, a->mUnk_1cbc[i].mUnk_14, &a->mUnk_1cbc[i].mUnk_04,
-                                                              (Unk02003260A *) 0);
+            e->mUnk_00 =
+                (Pokemon *) func_0204e954(a, a->mUnk_1cbc[i].mUnk_14, &a->mUnk_1cbc[i].mUnk_04, (Unk02003260A *) 0);
             return;
         }
     }
@@ -2112,7 +2110,7 @@ void func_0204dbd8(MapSnatch *a) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
-    a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
+    a->mUnk_1b70 = (Pokemon *) p;
     a->mUnk_1b70->SetState109WithValue(data_020f4724->mUnk_0b4.mUnk_10a);
     func_0207082c(data_020f4724, 0);
     func_02070820(data_020f4724, 0);
@@ -2140,7 +2138,7 @@ void func_0204dab4(MapSnatch *a) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
-    a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
+    a->mUnk_1b70 = (Pokemon *) p;
     a->mUnk_1b70->SetState111();
     func_020707e8(data_020f4724);
     a->vfunc_52(1);
@@ -2167,7 +2165,7 @@ void func_0204d968(MapSnatch *a) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
-    a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
+    a->mUnk_1b70 = (Pokemon *) p;
     a->mUnk_1b70->SetState112();
     a->mUnk_1b82 = data_020f4724->mUnk_204;
     a->mUnk_1b84 = a->mUnk_1b70->GetLineTypeHpCost();
@@ -2180,7 +2178,7 @@ void func_0204d968(MapSnatch *a) {
 void func_0204d8e0(MapSnatch *a) {
     s32 i;
     for (i = 0; i < a->mUnk_1cb8; i++) {
-        UnkStruct_020346f0 *p = a->mUnk_1cbc[i].mUnk_00;
+        Pokemon *p = a->mUnk_1cbc[i].mUnk_00;
         if (p != NULL) {
             if (a->mUnk_1cbc[i].mUnk_12 != 0) {
                 if (data_020f4724->mUnk_0b4.mUnk_10a > 0) {
@@ -2215,7 +2213,7 @@ void func_0204d7cc(MapSnatch *a) {
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
-    a->mUnk_1b70 = (UnkStruct_020346f0 *) p;
+    a->mUnk_1b70 = (Pokemon *) p;
     a->mUnk_1b70->SetState113();
     a->vfunc_52(1);
     a->vfunc_54(1);
@@ -2231,15 +2229,15 @@ void func_0204d780(MapSnatch *a) {
 
 void func_0204d6e0(MapSnatch *a) {
     s32 i;
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&a->mUnk_1bc8[i])) {
-            p = IsCharacterHandleValid(&a->mUnk_1bc8[i]) ? (UnkStruct_020346f0 *) a->mUnk_1bc8[i].mUnk_00.mUnk_00 : 0;
+            p = IsCharacterHandleValid(&a->mUnk_1bc8[i]) ? (Pokemon *) a->mUnk_1bc8[i].mUnk_00.mUnk_00 : 0;
             if (p != NULL) {
                 if ((p->mUnk_418 & 0x10) != 0) {
                     if (p->mUnk_636 == 0) {
-                        if (p->vfunc_36() == 0) {
-                            p->vfunc_29();
+                        if (p->func_0200234c() == 0) {
+                            p->func_02002330();
                         }
                     }
                 }
@@ -2281,7 +2279,7 @@ void func_0204d3f4(MapSnatch *a) {
     s32 s;
     s32 m;
     s32 t;
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     if (a->mUnk_1cb0 != -1) {
         return;
     }
@@ -2296,7 +2294,7 @@ void func_0204d3f4(MapSnatch *a) {
     for (i = 0; i < a->mUnk_1cb8; i++) {
         if (a->mUnk_1cbc[i].mUnk_12 == 0) {
             if (a->mUnk_1cbc[i].mUnk_00 != NULL) {
-                u32 k = a->mUnk_1cbc[i].mUnk_00->vfunc_33();
+                u32 k = a->mUnk_1cbc[i].mUnk_00->func_02002340();
                 if (b[k] == 0) {
                     if (a->mUnk_1cbc[i].mUnk_00->IsBestPercentOver100() != 0) {
                         f = 1;
@@ -2333,7 +2331,7 @@ void func_0204d3f4(MapSnatch *a) {
             if (a->mUnk_1cbc[i].mUnk_12 == 0) {
                 p = a->mUnk_1cbc[i].mUnk_00;
                 if (p != NULL) {
-                    if (a->mUnk_1b1c == p->vfunc_33()) {
+                    if (a->mUnk_1b1c == p->func_02002340()) {
                         p->SetState108();
                     } else {
                         p->LeaveState108();
@@ -2349,7 +2347,7 @@ void func_0204d3f4(MapSnatch *a) {
 void func_0204d394(MapSnatch *a) {
     s32 i;
     for (i = 0; i < a->mUnk_1cb8; i++) {
-        UnkStruct_020346f0 *p = a->mUnk_1cbc[i].mUnk_00;
+        Pokemon *p = a->mUnk_1cbc[i].mUnk_00;
         if (p != NULL && a->mUnk_1cbc[i].mUnk_12 == 0) {
             if (p != NULL) {
                 p->LeaveState108();
@@ -2367,7 +2365,7 @@ void func_0204d058(MapSnatch *a) {
     s32 d;
     s32 e;
     s32 n;
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     s32 f = a->mUnk_1b10;
     e = a->mUnk_1b13;
     if (f != 0) {
@@ -2388,7 +2386,7 @@ void func_0204d058(MapSnatch *a) {
             if (p->mUnk_636 != 0 && p->IsCaptureRollWon() != 0) {
                 continue;
             }
-            if (p->vfunc_36() != 0) {
+            if (p->func_0200234c() != 0) {
                 continue;
             }
             if (p->mUnk_660 != 0) {
@@ -2569,7 +2567,7 @@ void func_0204cdc8(MapSnatch *a) {
 
 void func_0204cd5c(MapSnatch *a) {
     if (a->mUnk_1cb4 != 0) {
-        UnkStruct_020346f0 *p = a->vfunc_10()->mFirst;
+        Pokemon *p = a->vfunc_10()->mFirst;
         while (p != NULL) {
             if (p->mKind != 3) {
                 if ((p->mUnk_418 & 0x10) != 0) {
@@ -2586,7 +2584,7 @@ int func_0204ccfc(MapSnatch *a) {
     s32 i;
     s32 c = a->mUnk_1cb8;
     for (i = 0; i < c; i++) {
-        UnkStruct_020346f0 *p = a->mUnk_1cbc[i].mUnk_00;
+        Pokemon *p = a->mUnk_1cbc[i].mUnk_00;
         if (p != NULL) {
             if ((p->mUnk_418 & 0x3e0) != 0 || a->mUnk_1cbc[i].mUnk_14 == 0) {
                 n++;
@@ -2615,9 +2613,9 @@ s32 MapSnatch::vfunc_2() {
     s32 k;
     s32 l;
     s32 m;
-    UnkStruct_020346f0 *p;
-    UnkStruct_020346f0 *q;
-    UnkStruct_020346f0 *r;
+    Pokemon *p;
+    Pokemon *q;
+    Pokemon *r;
     MenuBase *o;
     LevelRow *g;
     PlayerRecord *x;
@@ -2774,7 +2772,7 @@ s32 MapSnatch::vfunc_2() {
         case 7:
             mUnk_1b01 = 0;
             if (IsCharacterHandleValid(&mUnk_1ca8) != 0) {
-                p = (UnkStruct_020346f0 *) mUnk_1ca8.mUnk_00;
+                p = (Pokemon *) mUnk_1ca8.mUnk_00;
             } else {
                 p = 0;
             }
@@ -2831,7 +2829,7 @@ s32 MapSnatch::vfunc_2() {
                     mUnk_1cbc[mUnk_1cb0].mUnk_00 = 0;
                 }
                 vfunc_52(1);
-                mUnk_1cb4 = q->vfunc_33();
+                mUnk_1cb4 = q->func_02002340();
                 if (mUnk_1cb4 != 0) {
                     AddStatEntry(gPlayStats, 0x21000000, mUnk_1cb4, 1);
                 }
@@ -2842,13 +2840,13 @@ s32 MapSnatch::vfunc_2() {
                 } else if (mUnk_1cb4 == 14) {
                     mUnk_1b77 = 1;
                 } else if (mUnk_1cb4 == 16) {
-                    c = q->vfunc_34();
-                    d = q->vfunc_35();
+                    c = q->func_02002344();
+                    d = q->func_02002348();
                     func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
                     mUnk_1b76 = 1;
                 } else {
-                    c = q->vfunc_34();
-                    d = q->vfunc_35();
+                    c = q->func_02002344();
+                    d = q->func_02002348();
                     func_020273bc(mUnk_19e8, mUnk_1cb4, c, d);
                 }
                 mUnk_1ba2 = 40;
@@ -2889,7 +2887,7 @@ s32 MapSnatch::vfunc_2() {
         case 17:
             mUnk_1b01 = 0;
             if (mUnk_1b70->IsNotInState112() != 0) {
-                c = mUnk_1b70->vfunc_12();
+                c = mUnk_1b70->func_020022f0();
                 func_0204eb14(this, 0xd60017, c, mUnk_1b82, mUnk_1b84);
                 delete mUnk_1b70;
                 mUnk_1b70 = 0;
@@ -2937,16 +2935,16 @@ s32 MapSnatch::vfunc_2() {
                 for (s32 i = 0; i < 8; i++) {
                     if (IsCharacterHandleValid(&mUnk_1bc8[i]) != 0) {
                         if (IsCharacterHandleValid(&mUnk_1bc8[i]) != 0) {
-                            p = (UnkStruct_020346f0 *) mUnk_1bc8[i].mUnk_00.mUnk_00;
+                            p = (Pokemon *) mUnk_1bc8[i].mUnk_00.mUnk_00;
                         } else {
                             p = 0;
                         }
                         if (p != 0) {
                             if ((p->mUnk_418 & 0x10) != 0) {
                                 if (p->mUnk_636 == 0) {
-                                    if (p->vfunc_36() == 0) {
-                                        if (p->vfunc_30() == 0) {
-                                            p->vfunc_29();
+                                    if (p->func_0200234c() == 0) {
+                                        if (p->func_02002334() == 0) {
+                                            p->func_02002330();
                                         }
                                     }
                                 }
@@ -3243,7 +3241,7 @@ s32 MapSnatch::vfunc_2() {
                     data_020f4724->mUnk_09c->func_v11(13);
                 }
                 mUnk_1afa = 0;
-                UnkStruct_020346f0 *n = 0;
+                Pokemon *n = 0;
                 for (s32 i = 0; i < mUnk_1cb8; i++) {
                     p = mUnk_1cbc[i].mUnk_00;
                     if (p != 0) {
@@ -3261,14 +3259,14 @@ s32 MapSnatch::vfunc_2() {
                     if (mUnk_1cbc[i].mUnk_00 != 0) {
                         if ((*(const u32 *) &mUnk_1cbc[i].mUnk_00->mUnk_418 & 0x3e0) != 0) {
                             mUnk_1cbc[i].mUnk_00->mUnk_418 &= ~0x200;
-                            mUnk_1cbc[i].mUnk_00->vfunc_28();
+                            mUnk_1cbc[i].mUnk_00->func_0200232c();
                             mUnk_1cbc[i].mUnk_14 = 0;
                         }
                     }
                 }
                 func_0204eb6c(this);
                 if (n != 0) {
-                    func_0204ea98(this, 0x12e0006, n->vfunc_12());
+                    func_0204ea98(this, 0x12e0006, n->func_020022f0());
                 } else {
                     func_0204ea98(this, 0x12e0007, 0);
                 }
@@ -3280,7 +3278,7 @@ s32 MapSnatch::vfunc_2() {
             for (s32 i = 0; i < mUnk_1cb8; i++) {
                 if (mUnk_1cbc[i].mUnk_00 != 0) {
                     if (mUnk_1cbc[i].mUnk_14 == 0) {
-                        if (mUnk_1cbc[i].mUnk_00->vfunc_30() == 0) {
+                        if (mUnk_1cbc[i].mUnk_00->func_02002334() == 0) {
                             n = 1;
                             break;
                         }
@@ -3344,8 +3342,7 @@ s32 MapSnatch::vfunc_2() {
     func_0204dee8(this);
     for (s32 i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mUnk_1c48[i]) != 0) {
-            UnkStruct_020346f0 *r2 =
-                IsCharacterHandleValid(&mUnk_1c48[i]) ? (UnkStruct_020346f0 *) mUnk_1c48[i].mUnk_00.mUnk_00 : 0;
+            Pokemon *r2 = IsCharacterHandleValid(&mUnk_1c48[i]) ? (Pokemon *) mUnk_1c48[i].mUnk_00.mUnk_00 : 0;
             if (r2->mUnk_660 != 0) {
                 if (mUnk_1b03 != 0) {
                     s32 j2 = mUnk_1c48[i].mUnk_08;
@@ -3365,7 +3362,7 @@ s32 MapSnatch::vfunc_2() {
                         mUnk_1b18 = 0x14996ff;
                     }
                     if (d2 > 1) {
-                        mUnk_1b48->SpawnTimeBonus(r2->vfunc_76(), d2);
+                        mUnk_1b48->SpawnTimeBonus(r2->vfunc_08(), d2);
                         j2 = j2 * d2;
                     }
                     if (j2 > 0) {
@@ -3578,7 +3575,7 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
 
 int func_0204a378(MapSnatch *a, s32 b) {
     s32 r8;
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     s32 r6;
     s32 r5;
     s32 r4;
@@ -3589,9 +3586,9 @@ int func_0204a378(MapSnatch *a, s32 b) {
         r6 = 0;
         r5 = 0;
         r4 = 0xd60000;
-        v = p->vfunc_33();
+        v = p->func_02002340();
         if (a->mUnk_1cbc[a->mUnk_1cb0].mUnk_12 != 0) {
-            v = p->vfunc_4();
+            v = p->func_020022a4();
             if (data_020f4724->mUnk_0b4.mUnk_10a < 1) {
                 if (v == 191) {
                     r4 = 0xd6001e;
@@ -3649,7 +3646,7 @@ int func_0204a378(MapSnatch *a, s32 b) {
     return r8;
 }
 
-s32 MapSnatch::vfunc_21(UnkStruct_020346f0 *a) {
+s32 MapSnatch::vfunc_21(Pokemon *a) {
     s32 j;
     s32 i;
     s32 n;
@@ -3705,8 +3702,8 @@ s32 MapSnatch::vfunc_21(UnkStruct_020346f0 *a) {
                         a->mUnk_418 |= 0x200;
                         mUnk_1cb0 = i;
                         UnkStruct_020f18c8 *o = data_020f18c8;
-                        x = a->vfunc_4();
-                        y = a->vfunc_7();
+                        x = a->func_020022a4();
+                        y = a->func_020022cc();
                         o->vfunc_113(2, x, y, 0);
                     }
                     n = func_0204a378(this, f);
@@ -3752,11 +3749,11 @@ s32 MapSnatch::vfunc_21(UnkStruct_020346f0 *a) {
                 if (IsRemovableMember(&gGameData->mParties[mUnk_1af0], j) == 0) {
                     a->mUnk_418 &= ~0x200;
                     mUnk_1af8 = 200;
-                    mUnk_1af4 = a->vfunc_12();
+                    mUnk_1af4 = a->func_020022f0();
                     if (mUnk_1cb0 != k) {
                         UnkStruct_020f18c8 *o = data_020f18c8;
-                        l = a->vfunc_4();
-                        m = a->vfunc_7();
+                        l = a->func_020022a4();
+                        m = a->func_020022cc();
                         o->vfunc_113(2, l, m, 0);
                     }
                     return 5;
@@ -3765,8 +3762,8 @@ s32 MapSnatch::vfunc_21(UnkStruct_020346f0 *a) {
                     a->mUnk_418 |= 0x200;
                     if (mUnk_1cb0 != k) {
                         UnkStruct_020f18c8 *o = data_020f18c8;
-                        l = a->vfunc_4();
-                        m = a->vfunc_7();
+                        l = a->func_020022a4();
+                        m = a->func_020022cc();
                         o->vfunc_113(2, l, m, 0);
                     }
                     return 3;
@@ -3868,7 +3865,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
             p = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, this);
-            ((UnkStruct_020346f0 *) p)->SetState15();
+            ((Pokemon *) p)->SetState15();
             for (j = 0; j < 8; j++) {
                 if (IsCharacterHandleValid(&mUnk_1bc8[j]) == 0) {
                     SetCharacterHandle(&mUnk_1bc8[j].mUnk_00, p);
@@ -3887,8 +3884,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
             if (n < 32) {
                 Vec3 w;
                 SetVec(&w, 0, 0, 0);
-                mUnk_1cbc[n].mUnk_00 =
-                    (UnkStruct_020346f0 *) func_0204e954(this, a->mUnk_134[k].mUnk_00, &w, (Unk02003260A *) 0);
+                mUnk_1cbc[n].mUnk_00 = (Pokemon *) func_0204e954(this, a->mUnk_134[k].mUnk_00, &w, (Unk02003260A *) 0);
                 mUnk_1cbc[n].mUnk_14 = a->mUnk_134[k].mUnk_00;
                 mUnk_1cbc[n].mUnk_10 = -1;
                 mUnk_1cbc[n].mUnk_12 = 0;
@@ -3914,13 +3910,13 @@ void MapSnatch::vfunc_18(u8 a) {
 
 void MapSnatch::vfunc_19(s32 a) {
     s32 i;
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mUnk_1bc8[i])) {
-            p = IsCharacterHandleValid(&mUnk_1bc8[i]) ? (UnkStruct_020346f0 *) mUnk_1bc8[i].mUnk_00.mUnk_00 : 0;
-            if (a == p->vfunc_5()) {
+            p = IsCharacterHandleValid(&mUnk_1bc8[i]) ? (Pokemon *) mUnk_1bc8[i].mUnk_00.mUnk_00 : 0;
+            if (a == p->func_020022ac()) {
                 if ((p->mUnk_418 & 0x10) != 0) {
-                    if (p->vfunc_36() == 0) {
+                    if (p->func_0200234c() == 0) {
                         delete p;
                         SetCharacterHandle(&mUnk_1bc8[i].mUnk_00, 0);
                     }
@@ -3932,10 +3928,10 @@ void MapSnatch::vfunc_19(s32 a) {
 
 void MapSnatch::vfunc_20() {
     s32 i;
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mUnk_1bc8[i])) {
-            p = IsCharacterHandleValid(&mUnk_1bc8[i]) ? (UnkStruct_020346f0 *) mUnk_1bc8[i].mUnk_00.mUnk_00 : 0;
+            p = IsCharacterHandleValid(&mUnk_1bc8[i]) ? (Pokemon *) mUnk_1bc8[i].mUnk_00.mUnk_00 : 0;
             delete p;
             SetCharacterHandle(&mUnk_1bc8[i].mUnk_00, 0);
         }
@@ -4010,8 +4006,8 @@ void MapSnatch::vfunc_50(Unk02003260A *a, s32 b) {
     }
 }
 
-void MapSnatch::vfunc_62(UnkStruct_020346f0 *a) {
-    UnkStruct_020346f0 *p;
+void MapSnatch::vfunc_62(Pokemon *a) {
+    Pokemon *p;
     func_0204ff28(this, 0x294a, 40);
     for (p = mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
         if (p != a) {
@@ -4021,7 +4017,7 @@ void MapSnatch::vfunc_62(UnkStruct_020346f0 *a) {
 }
 
 void MapSnatch::vfunc_63() {
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     func_0204ff28(this, 0x5294, 40);
     for (p = mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
         func_02002e6c(data_020f1884, (Unk02003260A *) p);
@@ -4029,7 +4025,7 @@ void MapSnatch::vfunc_63() {
 }
 
 void func_020494e8(MapSnatch *a, s32 b) {
-    UnkStruct_020346f0 *p;
+    Pokemon *p;
     func_0204ff28(a, 0x5294, 20);
     for (p = a->mUnk_1924.mUnk_00; p != 0; p = p->mNext) {
         if (b == 0 || p == a->mUnk_1b70) {
@@ -4080,7 +4076,7 @@ s32 MapSnatch::vfunc_80(Unk02049e1cG **a) {
     return mUnk_1fbc;
 }
 
-s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
+s32 MapSnatch::vfunc_81(Pokemon *a) {
     s32 r;
     s32 j;
     s32 i;
@@ -4088,8 +4084,7 @@ s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
     j = -1;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mUnk_1bc8[i])) {
-            if ((IsCharacterHandleValid(&mUnk_1bc8[i]) ? (UnkStruct_020346f0 *) mUnk_1bc8[i].mUnk_00.mUnk_00 : 0) ==
-                a) {
+            if ((IsCharacterHandleValid(&mUnk_1bc8[i]) ? (Pokemon *) mUnk_1bc8[i].mUnk_00.mUnk_00 : 0) == a) {
                 j = i;
                 break;
             }
@@ -4105,7 +4100,7 @@ s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
         if (mUnk_1fbc < 8) {
             mUnk_1fc0[mUnk_1fbc].mUnk_00 = a;
             mUnk_1fc0[mUnk_1fbc].mUnk_04 = j;
-            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->vfunc_4();
+            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->func_020022a4();
             mUnk_1fbc++;
         }
     } else {
@@ -4113,7 +4108,7 @@ s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
         if (mUnk_1fbc < 8) {
             mUnk_1fc0[mUnk_1fbc].mUnk_00 = 0;
             mUnk_1fc0[mUnk_1fbc].mUnk_04 = -1;
-            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->vfunc_4();
+            mUnk_1fc0[mUnk_1fbc].mUnk_08 = a->func_020022a4();
             mUnk_1fbc++;
         }
     }
@@ -4153,9 +4148,9 @@ static inline s32 func_020486f4_inline2(CompressibleFile *f) {
 
 int func_020490f4(MapSnatch *a) {
     s32 r = 0;
-    UnkStruct_020346f0 *p = a->vfunc_10()->mFirst;
+    Pokemon *p = a->vfunc_10()->mFirst;
     while (p != 0) {
-        if (p->vfunc_36() != 0) {
+        if (p->func_0200234c() != 0) {
             u32 f = p->mUnk_418;
             if ((f & 0x10) == 0 && (f & 4) == 0) {
                 if (a->vfunc_81(p) != 0) {
@@ -4321,7 +4316,7 @@ MapMgr::MapMgr() : mUnk_56b8(0x5c) {
 Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    InitAnimPlayer(&mUnk_2a0);
+    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
@@ -4930,7 +4925,7 @@ Vec3 *MapSnatch::vfunc_17() {
     return &mUnk_1b88;
 }
 
-s32 Map::vfunc_81(UnkStruct_020346f0 *a) {
+s32 Map::vfunc_81(Pokemon *a) {
     return 0;
 }
 s32 Map::vfunc_80(Unk02049e1cG **a) {
@@ -5028,7 +5023,7 @@ s32 Map::vfunc_23() {
     return 0;
 }
 void Map::vfunc_22() {}
-s32 Map::vfunc_21(UnkStruct_020346f0 *a) {
+s32 Map::vfunc_21(Pokemon *a) {
     return 0;
 }
 void Map::vfunc_20() {}

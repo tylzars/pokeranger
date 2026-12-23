@@ -6,6 +6,7 @@
 #include "main/code_020027b8.h"
 
 class Map;
+struct Yakumono;
 struct Unk0205d34cA;
 class MapSpecialFgmPoint;
 
@@ -128,7 +129,7 @@ public:
     MapSpecialEnemybaseSensor(Map *a);
     virtual ~MapSpecialEnemybaseSensor() {}
     void func_0205c70c(s32 a, s32 b);
-    UnkStruct_020346f0 *func_0205c7c8(UnkStruct_020346f0 *a, s32 b);
+    Yakumono *func_0205c7c8(Yakumono *a, s32 b);
     virtual void func_v2(Unk0205dbd4A *a);
     virtual void func_v3(Unk0205dbd4A *a);
     virtual void func_v4();
@@ -227,7 +228,7 @@ public:
 };
 
 struct ScrollPath;
-class UnkStruct_020346f0;
+class Pokemon;
 
 struct MapObjectRecord;
 extern MapObjectRecord *gMapObjectRecords;
@@ -264,8 +265,8 @@ struct Unk0205d34cC {
     /* 08 */ u16 mUnk_08;
 };
 
-UnkStruct_020346f0 *func_0205bea8(Map *a, Vec3 *b);
-UnkStruct_020346f0 *func_0205bfa4(Map *a, Vec3 *b);
+Pokemon *func_0205bea8(Map *a, Vec3 *b);
+Pokemon *func_0205bfa4(Map *a, Vec3 *b);
 
 struct Unk0205d0d4A {
     /* 00 */ s32 mUnk_00;

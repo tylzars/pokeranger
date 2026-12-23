@@ -32,7 +32,7 @@ struct CaptureNumber {
     ~CaptureNumber();
 
     /* 0x000 */ s32 mOwnerSerial;
-    /* 0x004 */ UnkStruct_020346f0 *mOwner;
+    /* 0x004 */ Pokemon *mOwner;
     /* 0x008 */ u32 mFlags : 3;
     u32 mFlashTimer : 3;
     u32 mScaleTimer : 6;
@@ -98,11 +98,11 @@ void SetCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center
 void AdvanceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, s32 lastDigit, s32 scale);
 void PlaceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center, s32 lastDigit, u8 hasMark);
 s32 ComputeDigitOffsetX(u32 lastIndex, s32 index);
-void ShowCaptureOk(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character);
-void ShowCaptureNumber(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character);
-void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, UnkStruct_020346f0 *character, s32 frames);
+void ShowCaptureOk(CaptureNumberMgr *mgr, Pokemon *character);
+void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character);
+void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, Pokemon *character, s32 frames);
 void ClampNumberPosition(Vec3 *pos, u32 value, BOOL hasMark);
-void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, UnkStruct_020346f0 *character);
+void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, Pokemon *character);
 s32 GetNumberOffsetY(CaptureNumberMgr *mgr);
 s32 LookupOkScale(u32 timer);
 void LoadNumberData(const char *path, void **outFile, Unk02007048B **outData);

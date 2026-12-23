@@ -1,6 +1,6 @@
 #include "main/code_0203a5a4.h"
 
-void UnkStruct_020346f0::ResetMoveState() {
+void Pokemon::ResetMoveState() {
     mMoveStarting = 1;
     mUnk_6d2 = 0;
     mUnk_6d1 = 0;
@@ -11,7 +11,7 @@ void UnkStruct_020346f0::ResetMoveState() {
     mUnk_6e0 = 0;
 }
 
-s32 UnkStruct_020346f0::DecrementRetargetTimer() {
+s32 Pokemon::DecrementRetargetTimer() {
     s32 r = 0;
     if (mMoveStarting != 0) {
         r = 1;

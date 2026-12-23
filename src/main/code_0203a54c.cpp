@@ -1,7 +1,7 @@
 #include "main/code_0203a54c.h"
 #include "main/code_02041714.h"
 
-void UnkStruct_020346f0::SetState11Animation() {
+void Pokemon::SetState11Animation() {
     switch (GetAnimation()) {
         case 8:
             SetAnimation(3);

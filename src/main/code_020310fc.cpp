@@ -61,7 +61,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::UpdateReturnHomeState(Vec3 *velocity) {
+void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
     s32 speed = GetRunSpeed();
     s32 value;
     s32 result;
@@ -72,8 +72,8 @@ void UnkStruct_020346f0::UpdateReturnHomeState(Vec3 *velocity) {
         case 0:
             SpawnNoticeEffect();
             result = GetPlayerHeading();
-            offsetZ = vfunc_76()->z - mHomePosition.z;
-            offsetX = vfunc_76()->x - mHomePosition.x;
+            offsetZ = vfunc_08()->z - mHomePosition.z;
+            offsetX = vfunc_08()->x - mHomePosition.x;
             result = ComputeTurnStep(result, WrapRadians(FX_Atan2(offsetX, offsetZ)), 0x3243);
             if (result < 0) {
                 result = -result;
@@ -85,7 +85,7 @@ void UnkStruct_020346f0::UpdateReturnHomeState(Vec3 *velocity) {
                 mTarget.z = home->z;
                 mTurnHeading = GetTargetHeading();
                 SetMoveAnimation();
-                mUnk_2b6 = 2;
+                mAnim.mStepsPerCall = 2;
                 ResetMoveState();
                 mStep = 1;
             } else {
@@ -141,8 +141,8 @@ void UnkStruct_020346f0::UpdateReturnHomeState(Vec3 *velocity) {
             }
             mVelocityY += ComputeFallAccel(this, 0x1000);
             velocity->y = mVelocityY;
-            if (velocity->y + vfunc_76()->y < 0) {
-                velocity->y = -vfunc_76()->y;
+            if (velocity->y + vfunc_08()->y < 0) {
+                velocity->y = -vfunc_08()->y;
                 SpawnTerrainEffect();
                 value = mNoActionTimer;
                 if (value < 240) {
@@ -164,7 +164,7 @@ void UnkStruct_020346f0::UpdateReturnHomeState(Vec3 *velocity) {
 }
 
 // Stays near the target while it leads the group.
-void UnkStruct_020346f0::UpdateFollowLeaderState(Vec3 *velocity) {
+void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
     s32 spacing = mRecord->mGroupSpacing << 9;
     Vec3 *position;
     switch (mStep) {
@@ -199,8 +199,8 @@ void UnkStruct_020346f0::UpdateFollowLeaderState(Vec3 *velocity) {
             if (IsCharacterHandleValid(&mOtherObject) != 0 &&
                 (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mLeadsGroup != 0) {
                 Vec3 point2 = *GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
-                position = vfunc_76();
-                if (ComputeLength2D(position->x - point2.x, vfunc_76()->z - point2.z) > spacing) {
+                position = vfunc_08();
+                if (ComputeLength2D(position->x - point2.x, vfunc_08()->z - point2.z) > spacing) {
                     point2.x += MapRandomSigned(spacing);
                     point2.z += MapRandomSigned(spacing);
                     mTarget.x = point2.x;
@@ -222,9 +222,9 @@ void UnkStruct_020346f0::UpdateFollowLeaderState(Vec3 *velocity) {
 }
 
 // Joins a nearby leader of the same species or becomes the leader.
-void UnkStruct_020346f0::UpdateGroupLeadership() {
-    UnkStruct_020346f0 *leader;
-    UnkStruct_020346f0 *other;
+void Pokemon::UpdateGroupLeadership() {
+    Pokemon *leader;
+    Pokemon *other;
     Vec3 *position;
     s32 x;
     s32 z;
@@ -240,11 +240,11 @@ void UnkStruct_020346f0::UpdateGroupLeadership() {
     leader = NULL;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mLeadsGroup != 0 &&
-            vfunc_4() == other->vfunc_4()) {
-            position = other->vfunc_76();
+            func_020022a4() == other->func_020022a4()) {
+            position = other->vfunc_08();
             x = position->x;
             z = position->z;
-            if (ComputeLength2D(vfunc_76()->x - x, vfunc_76()->z - z) < 0xc000) {
+            if (ComputeLength2D(vfunc_08()->x - x, vfunc_08()->z - z) < 0xc000) {
                 leader = other;
                 break;
             }
@@ -257,19 +257,19 @@ void UnkStruct_020346f0::UpdateGroupLeadership() {
     mLeadsGroup = 1;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && (other->mKind == 0 || other->mKind == 2) &&
-            vfunc_4() == other->vfunc_4()) {
-            position = other->vfunc_76();
+            func_020022a4() == other->func_020022a4()) {
+            position = other->vfunc_08();
             x = position->x;
             z = position->z;
-            if (ComputeLength2D(vfunc_76()->x - x, vfunc_76()->z - z) < 0xc000) {
+            if (ComputeLength2D(vfunc_08()->x - x, vfunc_08()->z - z) < 0xc000) {
                 other->FollowGroupLeader((Unk02003260A *) this);
             }
         }
     }
 }
 
-void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
-    UnkStruct_020346f0 *follower;
+void Pokemon::UpdateState28(Vec3 *velocity) {
+    Pokemon *follower;
     s32 distance;
     s32 step;
     Vec3 position;
@@ -283,7 +283,7 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
             follower = StateFindNearestFollower();
             if (follower != NULL) {
                 follower->StartHopThenRemove();
-                func_020448d8(follower->vfunc_13(), follower);
+                func_020448d8(follower->func_020022f4(), follower);
             }
         }
     }
@@ -312,7 +312,7 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 SetAnimation(3);
                 mStep = 3;
             }
@@ -327,7 +327,7 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
             mStep = 10;
             break;
         case 10:
-            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 if (mAttack1StandDesc != 0) {
                     SetAnimation(9);
                     mStep = 11;
@@ -338,7 +338,7 @@ void UnkStruct_020346f0::UpdateState28(Vec3 *velocity) {
             }
             break;
         case 11:
-            if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 SetAnimation(0);
                 mStep = 1;
             }

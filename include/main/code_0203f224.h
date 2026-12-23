@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-class UnkStruct_020346f0;
+class Pokemon;

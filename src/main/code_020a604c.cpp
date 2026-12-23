@@ -37,7 +37,7 @@
 #pragma thumb on
 
 BOOL ApplyTrialConditions(Trial *trial) {
-// one flag per met condition action: success, failure, skip, end
+    // one flag per met condition action: success, failure, skip, end
     s32 succeed = FALSE;
     s32 fail = FALSE;
     s32 skip = FALSE;
@@ -122,9 +122,9 @@ void UpdateTrialCommands(Trial *trial) {
     }
 }
 
+// Which special condition has been met, 0 for none.
 s32 GetMetConditionKind(Trial *trial) {
     s32 i;
-// which special condition has been met, 0 for none
     for (i = 0; i < 16; i++) {
         if (trial->mConditions[i].mUsed != 0 && trial->mConditions[i].mMet != 0) {
             u16 variant = trial->mConditions[i].mCommand.mVariant;
@@ -174,8 +174,8 @@ s32 CanOpenQuitPrompt(Trial *trial) {
     return FALSE;
 }
 
+// Plays the start effect if one is set; returns TRUE while it is running.
 BOOL UpdateTrialStart(Trial *trial) {
-// plays the start effect if one is set; returns TRUE while it is running
     s32 started = FALSE;
     if (trial->mStartPending != 0) {
         if (trial->mStartEffect != 0) {
@@ -236,7 +236,7 @@ s32 GetTrialTime(Trial *trial) {
     return 0;
 }
 
-s32 func_020a6954(Trial *trial, UnkStruct_020346f0 *b) {
+s32 func_020a6954(Trial *trial, Pokemon *b) {
     return trial->mMap->func_v21(b);
 }
 
@@ -299,8 +299,8 @@ s32 UpdateTrialEnd(Trial *trial) {
     return 0;
 }
 
+// Asks whether to quit; returns 1 to block commands, conditions and spawns, 2 to hold spawns and the frame count.
 u8 UpdateQuitPrompt(Trial *trial) {
-// asks whether to quit; returns 1 to block commands, conditions and spawns, 2 to hold spawns and the frame count
     u8 result = 0;
     switch (trial->mQuitState) {
         case 0:
@@ -498,10 +498,10 @@ void DrawTrialArrow(Trial *trial) {
     }
 }
 
+// Records and deletes every character that is no longer active, except kind 3.
 void RemoveInactiveCharacters(Trial *trial) {
     Unk02003260A *character = *trial->mMap->func_v10();
     Unk02003260A *next;
-// records and deletes every character that is no longer active, except kind 3
     while (character != NULL) {
         next = (Unk02003260A *) character->mUnk_490;
         if ((character->mUnk_418 & 0x10) == 0 && character->mUnk_4a0 != 3) {

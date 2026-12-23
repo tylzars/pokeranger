@@ -5,10 +5,10 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SpawnSizedEffectfb() {
-    Vec3 *posX = vfunc_76();
-    Vec3 *posY = vfunc_76();
-    Vec3 *posZ = vfunc_76();
+void Pokemon::SpawnSizedEffectfb() {
+    Vec3 *posX = vfunc_08();
+    Vec3 *posY = vfunc_08();
+    Vec3 *posZ = vfunc_08();
     Vec3 spawnPos;
     Unk0206a318C effectLarge;
     Unk0206a318C effectSmall;

@@ -17,7 +17,7 @@ struct SegmentChainDataView {
 
 struct SegmentChainView {
     /* 0x000 */ SegmentChainDataView *mData;
-    /* 0x004 */ UnkStruct_020346f0 *mOwner;
+    /* 0x004 */ Pokemon *mOwner;
     /* 0x008 */ Billboard *mBillboards[10];
     /* 0x030 */ Unk02007048B *mAnimations[2][4];
     /* 0x050 */ u16 mDistanceMoved;

@@ -16,7 +16,7 @@ static const EffectWeight gEffectWeights[8] = {
 };
 
 // Spawns the record's effect in front of the object and returns its handle.
-void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, Vec3 *spawnPos) {
+void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, Vec3 *spawnPos) {
     Unk0206a318C offsetHandle;
     Unk0206a318C plainHandle;
     Unk0206a318C raisedHandle;
@@ -24,7 +24,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     int heading;
 
     if (mKind == 1) {
-        switch (vfunc_17()) {
+        switch (func_02002300()) {
             case 17:
             case 18:
             case 23:
@@ -101,7 +101,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
         handle->mUnk_04 = plainHandle.mUnk_04;
     }
     mUnk_673 = 0;
-    if (vfunc_7() == 209) {
+    if (func_020022cc() == 209) {
         raisedPos.x = position.x;
         raisedPos.y = position.y;
         raisedPos.z = position.z;
@@ -111,7 +111,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     switch (mState) {
         case 12:
         case 13: {
-            MapWeatherSet *receiver = &mUnk_2f8->mUnk_0374;
+            MapWeatherSet *receiver = &mUnk_00->mUnk_0374;
             if (receiver != NULL) {
                 switch (value) {
                     case 51:
@@ -132,7 +132,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     }
     if (mKind == 1) {
         u32 hitFlags = 0;
-        switch (vfunc_17()) {
+        switch (func_02002300()) {
             case 17:
                 hitFlags = 0x80;
                 break;
@@ -144,7 +144,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
                 break;
         }
         if (hitFlags != 0) {
-            UnkStruct_020346f0 *other = mList->mFirst;
+            Pokemon *other = mList->mFirst;
             while (other != NULL) {
                 if (other != this && (other->mUnk_418 & 16) && other->mKind == 0) {
                     if (other->func_020043d8() != 0) {

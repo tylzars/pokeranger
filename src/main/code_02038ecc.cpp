@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020346f0::NextBobOffset(s32 speed) {
+s32 Pokemon::NextBobOffset(s32 speed) {
     s32 offset;
     s32 quarter;
 

@@ -8,24 +8,24 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0203e924() {
+void Pokemon::func_0203e924() {
     mUnk_418 &= ~0x10;
     SetState(0x73);
     mUnk_418 |= 4;
 }
 
-int UnkStruct_020346f0::PickOtherInSightState() {
-    UnkStruct_020346f0 *best = NULL;
+int Pokemon::PickOtherInSightState() {
+    Pokemon *best = NULL;
     s32 bestDistance = 0x7fffffff;
-    for (UnkStruct_020346f0 *other = mList->mFirst; other != NULL; other = other->mNext) {
+    for (Pokemon *other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mUnk_418 & 0x10) && other->mKind == 2 && other->mUnk_632 == 0 &&
             other->mUnk_633 == 0) {
-            if (vfunc_4() != other->vfunc_4()) {
-                Vec3 *e = vfunc_76();
-                Vec3 *f = other->vfunc_76();
+            if (func_020022a4() != other->func_020022a4()) {
+                Vec3 *e = vfunc_08();
+                Vec3 *f = other->vfunc_08();
                 s32 g = e->x - f->x;
-                e = vfunc_76();
-                f = other->vfunc_76();
+                e = vfunc_08();
+                f = other->vfunc_08();
                 s32 h = e->z - f->z;
                 s32 distance = ComputeLength2D(g, h);
                 if (distance < GetFarDistance() && distance < bestDistance) {

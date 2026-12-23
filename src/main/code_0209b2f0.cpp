@@ -576,11 +576,11 @@ s32 ScriptThread::func_0209bc7c(s32) {
     {
         switch (x) {
             case 0:
-                ((UnkStruct_020346f0 *) o)->StartState18Ahead(func_0209c084(mUnk_34[mStackTop--] & 7));
+                ((Pokemon *) o)->StartState18Ahead(func_0209c084(mUnk_34[mStackTop--] & 7));
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 1:
-                ((UnkStruct_020346f0 *) o)->SetState15();
+                ((Pokemon *) o)->SetState15();
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 2:
@@ -592,7 +592,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 4:
-                mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->IsNotInState15To18();
+                mUnk_34[++mStackTop] = ((Pokemon *) o)->IsNotInState15To18();
                 break;
             case 6: {
                 UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
@@ -623,11 +623,11 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 break;
             }
             case 7:
-                ((UnkStruct_020346f0 *) o)->StartIndexedAction(mUnk_34[mStackTop--]);
+                ((Pokemon *) o)->StartIndexedAction(mUnk_34[mStackTop--]);
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 8:
-                mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->IsInSteeredState();
+                mUnk_34[++mStackTop] = ((Pokemon *) o)->IsInSteeredState();
                 break;
             case 9:
                 StartFollowerRunsToPosition(&gGameData->mParties[mPartyIndex], 0);

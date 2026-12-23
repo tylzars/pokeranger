@@ -16,7 +16,7 @@
 #pragma thumb on
 
 // Height and ground distance run out together.
-u16 UnkStruct_020346f0::AdvanceGlideMove(Vec3 *move, s32 speed) {
+u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -52,7 +52,7 @@ u16 UnkStruct_020346f0::AdvanceGlideMove(Vec3 *move, s32 speed) {
         }
         mRetargetTimer = 60;
     }
-    if (IsAnimEnding(&mAnim, mUnk_38)) {
+    if (IsAnimEnding(&mAnim, mUnk_30)) {
         if (mState == 11) {
             SetState11Animation();
             mMoveEffectFrames = 0;
@@ -65,7 +65,7 @@ u16 UnkStruct_020346f0::AdvanceGlideMove(Vec3 *move, s32 speed) {
     if (e < 1) {
         e = 1;
     }
-    mVelocityY = FX_DivS32(mTargetHeight - vfunc_76()->y, e);
+    mVelocityY = FX_DivS32(mTargetHeight - vfunc_08()->y, e);
     s32 h = mVelocityY;
     if ((h < 0 ? -h : h) > speed) {
         mVelocityY = h > 0 ? speed : -speed;
@@ -73,12 +73,12 @@ u16 UnkStruct_020346f0::AdvanceGlideMove(Vec3 *move, s32 speed) {
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     if (move->y > 0) {
-        if (move->y + vfunc_76()->y > mTargetHeight) {
+        if (move->y + vfunc_08()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_76()->y < mTargetHeight) {
+        if (move->y + vfunc_08()->y < mTargetHeight) {
             move->y = 0;
         }
     }
@@ -86,13 +86,13 @@ u16 UnkStruct_020346f0::AdvanceGlideMove(Vec3 *move, s32 speed) {
         move->z = 0;
         move->x = move->z;
         if (move->y == 0 ||
-            (mTargetHeight - vfunc_76()->y < 0 ? -(mTargetHeight - vfunc_76()->y) : mTargetHeight - vfunc_76()->y) <
+            (mTargetHeight - vfunc_08()->y < 0 ? -(mTargetHeight - vfunc_08()->y) : mTargetHeight - vfunc_08()->y) <
                 (move->y < 0 ? -move->y : move->y) * 2) {
             nextState = mTargetHeight > 0 ? 5 : 4;
         }
     }
     if (nextState == 0) {
-        if (vfunc_76()->y <= 0) {
+        if (vfunc_08()->y <= 0) {
             move->y++;
         }
     }

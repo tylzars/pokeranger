@@ -4,7 +4,7 @@
 
 struct HitArea;
 struct Unk020655e0;
-class UnkStruct_020346f0;
+class Pokemon;
 
 class Unk0202e094B {
 public:
@@ -17,6 +17,6 @@ public:
     /* 04 */ u8 mUnk_04;
 };
 
-s32 CollidePokemonWithHitAreas(UnkStruct_020346f0 *pokemon);
-void ApplyPokemonHitArea(UnkStruct_020346f0 *pokemon, HitArea *area);
-void RunTowardHitSource(UnkStruct_020346f0 *pokemon, Unk020655e0 *area, UnkStruct_020346f0 *source);
+s32 CollidePokemonWithHitAreas(Pokemon *pokemon);
+void ApplyPokemonHitArea(Pokemon *pokemon, HitArea *area);
+void RunTowardHitSource(Pokemon *pokemon, Unk020655e0 *area, Pokemon *source);

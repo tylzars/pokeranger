@@ -84,11 +84,11 @@ void TrimLineToLimit(CaptureLine *line) {
 
 // Stylus lifted: rolls each looped Pokemon against its capture percent.
 void FinishLineCaptures(CaptureLine *line) {
-    UnkStruct_020346f0 *looped[10];
+    Pokemon *looped[10];
     s32 loopedCount = 0;
     s32 failed = 0;
     s32 i = 0;
-    UnkStruct_020346f0 *noCharacter = 0;
+    Pokemon *noCharacter = 0;
     Unk02003260A *clearedHandle = 0;
     s32 one = 1;
     s32 rollRange = 100;
@@ -101,18 +101,18 @@ void FinishLineCaptures(CaptureLine *line) {
     s32 notHandled = 0;
     s32 noSpecial = 0;
     s32 failRoll = 255;
-    UnkStruct_020346f0 *other;
-    UnkStruct_020346f0 *character;
+    Pokemon *other;
+    Pokemon *character;
     s32 index;
     for (i = 0; i < 10; i++) {
         LineCharacter *entry = &line->mUnk_4cb8[i];
         if (IsCharacterHandleValid(entry) != 0) {
             if (IsCharacterHandleValid(entry) != 0) {
-                character = (UnkStruct_020346f0 *) entry->mCharacter.mUnk_00;
+                character = (Pokemon *) entry->mCharacter.mUnk_00;
             } else {
                 character = noCharacter;
             }
-            if ((character->mUnk_418 & 0x10) && (character->mUnk_2bf & 1) && character->mUnk_636 == 0 &&
+            if ((character->mUnk_418 & 0x10) && (character->mFlags & 1) && character->mUnk_636 == 0 &&
                 character->mUnk_639 == 0 && character->mUnk_63d != 0 && character->IsIgnoringHits() == 0) {
                 looped[loopedCount] = character;
                 loopedCount++;

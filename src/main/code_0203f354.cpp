@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::TryPickRandomTarget() {
+int Pokemon::TryPickRandomTarget() {
     if (mState != 0x32) {
         const Vec3 &targetPos = PickOffViewPoint(this);
         mTarget.x = targetPos.x;
@@ -25,10 +25,10 @@ int UnkStruct_020346f0::TryPickRandomTarget() {
 }
 
 // Enters a state picked by group number and record action; TRUE when handled.
-int UnkStruct_020346f0::TryStartActionState() {
+int Pokemon::TryStartActionState() {
     s32 state = 0;
     u32 action = func_02042d08();
-    switch (vfunc_4()) {
+    switch (func_020022a4()) {
         case 8:
             if (mUnk_63d != 0 || mState == 0x5c) {
                 SetPokemonSpecies(this, 6);
@@ -119,7 +119,7 @@ int UnkStruct_020346f0::TryStartActionState() {
             case 0x3f:
                 if (mState != 0xe) {
                     state = mHeading;
-                    Vec3 *p = vfunc_76();
+                    Vec3 *p = vfunc_08();
                     s32 x = p->x;
                     s32 y = p->y;
                     s32 z = p->z;
@@ -148,7 +148,7 @@ int UnkStruct_020346f0::TryStartActionState() {
                 break;
         }
     }
-    if (state == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_0374.mPulseKiriOn == 0) {
+    if (state == 0 && func_020022a4() == 0xce && mUnk_00->mUnk_0374.mPulseKiriOn == 0) {
         SetPokemonSpecies(this, 0xcf);
         mUnk_6f0 = 0x30c;
         state = 0x2f;
@@ -156,7 +156,7 @@ int UnkStruct_020346f0::TryStartActionState() {
     if (state != 0) {
         mUnk_640 = 0;
         StopEffects();
-        mUnk_2b6 = 1;
+        mAnim.mStepsPerCall = 1;
         if (state != 0x32) {
             mTargetSet = FALSE;
         }

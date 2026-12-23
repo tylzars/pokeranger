@@ -21,7 +21,7 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::GetUnreactingRestState() {
+int Pokemon::GetUnreactingRestState() {
     switch (mMoveKind) {
         case 15:
         case 17:
@@ -36,7 +36,7 @@ int UnkStruct_020346f0::GetUnreactingRestState() {
         case 16:
         case 21:
         case 22:
-            if (vfunc_76()->y > 0) {
+            if (vfunc_08()->y > 0) {
                 return 7;
             }
             break;
@@ -44,7 +44,7 @@ int UnkStruct_020346f0::GetUnreactingRestState() {
     return 6;
 }
 
-int UnkStruct_020346f0::func_0203fc18() {
+int Pokemon::func_0203fc18() {
     if (mState == 8) {
         return 0;
     }
@@ -58,31 +58,31 @@ int UnkStruct_020346f0::func_0203fc18() {
                 return 0;
             }
     }
-    if (vfunc_7() == 0xcb && vfunc_76()->y > 0) {
+    if (func_020022cc() == 0xcb && vfunc_08()->y > 0) {
         return 0;
     }
     return 8;
 }
 
-void UnkStruct_020346f0::func_0203fbd8() {
+void Pokemon::func_0203fbd8() {
     mUnk_636 = 1;
     SetCollisionEnabled(0);
     StopRecordEffect();
     StopEffects();
-    StopFollowEffectsByOwner(&mUnk_2f8->mUnk_19b0, this);
+    StopFollowEffectsByOwner(&mUnk_00->mUnk_19b0, this);
     SetState(0x5c);
 }
 
-void UnkStruct_020346f0::func_0203fb9c() {
+void Pokemon::func_0203fb9c() {
     mUnk_62c = mRecord->mUnk_24->mUnk_09;
-    mUnk_2b6 = 1;
+    mAnim.mStepsPerCall = 1;
     if (TryStartActionState() == 0) {
         StopEffects();
         SetState(0x59);
     }
 }
 
-int UnkStruct_020346f0::StartRunToViewEdge() {
+int Pokemon::StartRunToViewEdge() {
     Vec3 seenPos;
     s32 angle;
     s32 distance;
@@ -110,7 +110,7 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
     } else {
         side = MapRandomBelow(4);
     }
-    Vec3 target = GetMapOrigin(&mUnk_2f8);
+    Vec3 target = GetMapOrigin(&mUnk_00);
     s32 margin = 16 - mStateValue;
     s32 width = 0x100 - margin;
     s32 height = 0xc0 - margin;
@@ -147,9 +147,9 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
     return 1;
 }
 
-int UnkStruct_020346f0::PickFollowerTargetState() {
+int Pokemon::PickFollowerTargetState() {
     if (mState != 0x4b) {
-        UnkStruct_020346f0 *follower = FindNearestFollower();
+        Pokemon *follower = FindNearestFollower();
         if (follower != NULL) {
             SetCharacterHandle((Unk02003260G *) &mOtherObject, (Unk02003260A *) follower);
             return 0x4b;
@@ -158,18 +158,18 @@ int UnkStruct_020346f0::PickFollowerTargetState() {
     return 0;
 }
 
-UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
-    UnkStruct_020346f0 *nearest = NULL;
+Pokemon *Pokemon::FindNearestFollower() {
+    Pokemon *nearest = NULL;
     s32 bestDistance = 0x7fffffff;
-    UnkStruct_020346f0 *other = mList->mFirst;
+    Pokemon *other = mList->mFirst;
     while (other != NULL) {
         if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
-            if (IsExcludedSpecies(table, other->vfunc_4()) == 0) {
-                Vec3 *v1 = vfunc_76();
-                Vec3 *v2 = other->vfunc_76();
-                Vec3 *v3 = vfunc_76();
-                Vec3 *v4 = other->vfunc_76();
+            if (IsExcludedSpecies(table, other->func_020022a4()) == 0) {
+                Vec3 *v1 = vfunc_08();
+                Vec3 *v2 = other->vfunc_08();
+                Vec3 *v3 = vfunc_08();
+                Vec3 *v4 = other->vfunc_08();
                 s32 distance = ComputeLength2D(v1->x - v2->x, v3->z - v4->z);
                 if (distance < bestDistance) {
                     nearest = other;
@@ -185,17 +185,17 @@ UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
     return nearest;
 }
 
-void UnkStruct_020346f0::func_0203f858(UnkStruct_020346f0 *b) {
+void Pokemon::func_0203f858(Pokemon *b) {
     mUnk_632 = 1;
     SetCharacterHandle((Unk02003260G *) &mOtherObject, (Unk02003260A *) b);
-    if (vfunc_7() == 0x83) {
+    if (func_020022cc() == 0x83) {
         mUnk_630 = 0x1770;
     } else {
         mUnk_630 = 0x21c;
     }
     mHidden = 1;
     SetCollisionEnabled(0);
-    mUnk_8c |= 1;
+    mUnk_84 |= 1;
     mUnk_520.mHidden = 1;
     if ((b->mUnk_418 & 0x20000) != 0) {
         mUnk_418 |= 0x20000;

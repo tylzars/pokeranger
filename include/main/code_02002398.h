@@ -59,7 +59,7 @@ public:
     virtual s32 func_02002290();
     virtual s32 func_02002294();
     virtual s32 func_020022a4();
-    virtual void func_020022ac();
+    virtual s32 func_020022ac();
     virtual s32 func_020022bc();
     virtual s32 func_020022cc();
     virtual s32 func_020022d0();
@@ -71,7 +71,7 @@ public:
     virtual void func_020022f8(s32 a);
     virtual s32 func_020022fc(s32 a);
     virtual s32 func_02003e88(s32 a);
-    virtual s32 func_02002300(s32 a);
+    virtual u32 func_02002300();
     virtual s32 func_02002304();
     virtual s32 func_02002308();
     virtual s32 func_0200230c(s32 a, s32 b);
@@ -82,12 +82,12 @@ public:
     virtual s32 func_02002320();
     virtual s32 func_02002324(s32 a, u32 b, s32 c);
     virtual s32 func_02002328(s32 a, s32 b, s32 c);
-    virtual s32 func_0200232c(s32 a, s32 b, s32 c);
+    virtual s32 func_0200232c();
     virtual s32 func_02002330();
     virtual s32 func_02002334();
     virtual s32 func_02002338(s32 a, s32 b);
     virtual s32 func_0200233c(s32 a);
-    virtual s32 func_02002340(s32 a);
+    virtual u32 func_02002340();
     virtual s32 func_02002344();
     virtual s32 func_02002348();
     virtual s32 func_0200234c();
@@ -143,9 +143,9 @@ public:
     virtual s32 func_020024b8(s32 a, s32 b);
     virtual s32 func_020024bc(s32 a);
     virtual s32 func_020024c0();
-    virtual s32 func_020024c4(s32 a);
+    virtual s32 func_020024c4();
     virtual s32 func_020024c8(Character *a);
-    virtual s32 func_020024cc();
+    virtual s32 func_020024cc(Character *a);
     virtual s32 func_020024d0(s32 a);
     virtual s32 func_020024d4();
     virtual s32 func_020024d8(Vec3 *a);
@@ -159,15 +159,11 @@ public:
     virtual s32 func_02002524();
     void ClearPaletteAnim();
 
-    /* 370 */ s32 mUnk_370;
-    /* 374 */ s32 mUnk_374;
-    /* 378 */ s32 mUnk_378;
+    /* 370 */ Vec3 mUnk_370;
     /* 37c */ Unk02003260A *mUnk_37c;
     /* 380 */ Unk02003260A *mUnk_380;
     /* 384 */ Vec3 mUnk_384;
-    /* 390 */ s32 mUnk_390;
-    /* 394 */ s32 mUnk_394;
-    /* 398 */ s32 mUnk_398;
+    /* 390 */ Vec3 mUnk_390;
     /* 39c */ Vec3 mUnk_39c;
     /* 3a8 */ s32 mUnk_3a8;
     /* 3ac */ s32 mUnk_3ac;
@@ -187,8 +183,8 @@ public:
     /* 3ec */ s32 mUnk_3ec;
     /* 3f0 */ u8 mUnk_3f0;
     /* 3f1 */ u8 mUnk_3f1[3];
-    /* 3f4 */ u32 mUnk_3f4;
-    /* 3f8 */ s32 mUnk_3f8;
+    /* 3f4 */ u32 mFacing;
+    /* 3f8 */ s32 mAnimation;
     /* 3fc */ s32 mUnk_3fc;
     /* 400 */ s32 mUnk_400;
     /* 404 */ s32 mUnk_404;
@@ -202,7 +198,7 @@ public:
     /* 418 */ u32 mUnk_418;
     /* 41c */ u16 mUnk_41c;
     /* 41e */ u8 mUnk_41e;
-    /* 41f */ u8 mUnk_41f;
+    /* 41f */ u8 mAlpha;
     /* 420 */ ColorFade mUnk_420;
     /* 434 */ ColorFade mUnk_434;
     /* 448 */ u8 mUnk_448;

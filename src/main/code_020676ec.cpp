@@ -13,8 +13,7 @@
 
 #pragma thumb off
 
-void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_020346f0 *e, s32 f, u16 g, s32 h,
-                   s32 i) {
+void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, Pokemon *e, s32 f, u16 g, s32 h, s32 i) {
     PolygonEffect *p;
     EffectEmitter *x;
     Vec3 v;

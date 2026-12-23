@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SpawnTimeLimitEffect() {
+void Pokemon::SpawnTimeLimitEffect() {
     Vec3 offset;
     Vec3 position;
     Unk0206a318C handle;
@@ -18,20 +18,20 @@ void UnkStruct_020346f0::SpawnTimeLimitEffect() {
         height = GetEffectHeight();
     }
     SetVec(&offset, 0, height, 4);
-    source = vfunc_76();
+    source = vfunc_08();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
     SpawnPlainEffect(&handle, this, 0x111, &position, NULL, &offset, 0xffff);
 }
 
-void UnkStruct_020346f0::SpawnSlowedEffect() {
+void Pokemon::SpawnSlowedEffect() {
     Vec3 offset;
     Vec3 position;
     Unk0206a318C handle;
     Vec3 *source;
     SetVec(&offset, 0, GetEffectHeight(), 8);
-    source = vfunc_76();
+    source = vfunc_08();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;

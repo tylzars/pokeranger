@@ -1,6 +1,6 @@
 #include "main/code_02041078.h"
 
-Vec3 UnkStruct_020346f0::GetFacingPointOffset(u32 facing) {
+Vec3 Pokemon::GetFacingPointOffset(u32 facing) {
     Vec3 offset;
     Unk0203f27cE *record;
     switch (facing) {

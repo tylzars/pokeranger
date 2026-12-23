@@ -60,8 +60,8 @@ void Billboard::Draw() {
     Vec3 position = mUnk_4c;
     texParamBit = (mUnk_84 & 0x20) ? TEX_PARAM_BIT_CLEAR : TEX_PARAM_BIT_SET;
     reg_G3_COLOR = mUnk_88;
-    parts = (ObjStreamPart *) mUnk_38[mUnk_2a0.mCellIndex].mData;
-    partCount = mUnk_38[mUnk_2a0.mCellIndex].mSize;
+    parts = (ObjStreamPart *) mUnk_38[mAnim.mCellIndex].mData;
+    partCount = mUnk_38[mAnim.mCellIndex].mSize;
     if ((mUnk_84 & 4) != 0) {
         reverseOffset = 0;
         for (i = 0; i < partCount - 1; i++) {
@@ -121,8 +121,8 @@ void Billboard::Draw() {
         quadHeight = (-(0x1000 << part->mUnk_03) << 12) >> 16;
         texFarT -= 0x1000;
         texEndT -= 0x1000;
-        s32 partX = (part->mX + (mUnk_2a0.mOffsetX >> 8)) << 5;
-        s32 partY = (part->mY + (mUnk_2a0.mOffsetY >> 8)) << 5;
+        s32 partX = (part->mX + (mAnim.mOffsetX >> 8)) << 5;
+        s32 partY = (part->mY + (mAnim.mOffsetY >> 8)) << 5;
         if ((mUnk_84 & 2) != 0) {
             s32 clipHeight = mUnk_82;
             if ((partY >> 5) >= -clipHeight) {

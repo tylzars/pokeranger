@@ -193,7 +193,7 @@ void func_02067214(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, 
             t = i;
             for (n = 0; n < 4; n++) {
                 HitAreaList *q = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
-                s->mUnk_20[n] = AddHitArea(q, (UnkStruct_020346f0 *) g, z, z, k, 0x1000, m);
+                s->mUnk_20[n] = AddHitArea(q, (Pokemon *) g, z, z, k, 0x1000, m);
                 HitArea *r = FindHitArea(q, s->mUnk_20[n]);
                 if (r != 0) {
                     r->mKindBits = h;

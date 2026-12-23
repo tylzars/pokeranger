@@ -54,7 +54,7 @@ struct Billboard : public ZSort {
     /* 0x088 */ u16 mUnk_88;
     /* 0x08a */ u8 pad_08a[0x2];
     /* 0x08c */ PaletteBlendBuffer mUnk_8c;
-    /* 0x2a0 */ AnimPlayer mUnk_2a0;
+    /* 0x2a0 */ AnimPlayer mAnim;
 };
 
 void ResetBillboardAnim(Billboard *billboard);

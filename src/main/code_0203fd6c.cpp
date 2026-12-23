@@ -1,6 +1,6 @@
 #include "main/code_0203fd6c.h"
 
-void UnkStruct_020346f0::SetState(s32 state) {
+void Pokemon::SetState(s32 state) {
     mState = state;
     mStep = 0;
     if (mKind == 2) {

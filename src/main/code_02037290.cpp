@@ -21,7 +21,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::UpdateTurnToFocusState(Vec3 *velocity) {
+void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
     Vec3 point;
     Vec3 focus;
     s32 difference;
@@ -54,7 +54,7 @@ void UnkStruct_020346f0::UpdateTurnToFocusState(Vec3 *velocity) {
             FaceHeading();
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 mHeading = mTurnHeading;
                 FaceHeading();
                 SetState(8);
@@ -63,15 +63,15 @@ void UnkStruct_020346f0::UpdateTurnToFocusState(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateFallState(Vec3 *velocity) {
+void Pokemon::UpdateFallState(Vec3 *velocity) {
     u32 flags;
 
     switch (mStep) {
         case 0:
             mVelocityY += mBaseFallAccel;
             velocity->y = mVelocityY;
-            if (velocity->y + vfunc_76()->y < 0) {
-                velocity->y = -vfunc_76()->y;
+            if (velocity->y + vfunc_08()->y < 0) {
+                velocity->y = -vfunc_08()->y;
                 SetCollisionEnabled(1);
                 mUsesFlyingCollision = 0;
                 flags = mPokemonFlags;
@@ -102,7 +102,7 @@ void UnkStruct_020346f0::UpdateFallState(Vec3 *velocity) {
     }
 }
 
-void UnkStruct_020346f0::UpdateJumpState(Vec3 *velocity) {
+void Pokemon::UpdateJumpState(Vec3 *velocity) {
     s32 difference;
 
     switch (mStep) {
@@ -130,8 +130,8 @@ void UnkStruct_020346f0::UpdateJumpState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             AddHeadingStep(velocity, mStateValue, mHeading);
             mVelocityY += mFallAccel;
-            if (velocity->y + vfunc_76()->y < 0) {
-                velocity->y = -vfunc_76()->y;
+            if (velocity->y + vfunc_08()->y < 0) {
+                velocity->y = -vfunc_08()->y;
                 SetCollisionEnabled(1);
                 mUsesFlyingCollision = 0;
                 if (mState == 18) {

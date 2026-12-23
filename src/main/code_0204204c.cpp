@@ -8,9 +8,9 @@
 #pragma thumb on
 
 // Effect left behind while moving on the ground.
-void UnkStruct_020346f0::SpawnFootstepEffect() {
-    Vec3 *forX = vfunc_76();
-    Vec3 *forZ = vfunc_76();
+void Pokemon::SpawnFootstepEffect() {
+    Vec3 *forX = vfunc_08();
+    Vec3 *forZ = vfunc_08();
     Vec3 position;
     Unk0206a318C largeHandle;
     Unk0206a318C smallHandle;
@@ -26,13 +26,13 @@ void UnkStruct_020346f0::SpawnFootstepEffect() {
 }
 
 // Part 0, 1 or 2 of one effect sequence, sized to the object.
-EffectHandleResult UnkStruct_020346f0::SpawnSizedEffectPart(int part) {
+EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     EffectHandleResult result;
     Vec3 offset;
     Vec3 position;
     Vec3 *source;
     SetVec(&offset, 0, mUnk_3ac, 1);
-    source = vfunc_76();
+    source = vfunc_08();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
@@ -93,19 +93,19 @@ EffectHandleResult UnkStruct_020346f0::SpawnSizedEffectPart(int part) {
     return result;
 }
 
-void UnkStruct_020346f0::func_020421ec() {
-    Vec3 *forX = vfunc_76();
-    Vec3 *forY = vfunc_76();
-    Vec3 *forZ = vfunc_76();
+void Pokemon::func_020421ec() {
+    Vec3 *forX = vfunc_08();
+    Vec3 *forY = vfunc_08();
+    Vec3 *forZ = vfunc_08();
     Vec3 position;
     Unk0206a318C handle;
     SetVec(&position, forX->x, forY->y, forZ->z + 2);
     SpawnPlainEffect(&handle, this, 0x9b, &position, NULL, NULL, 0xffff);
 }
 
-void UnkStruct_020346f0::SpawnEffectPairBelow() {
-    Vec3 *forX = vfunc_76();
-    Vec3 *forZ = vfunc_76();
+void Pokemon::SpawnEffectPairBelow() {
+    Vec3 *forX = vfunc_08();
+    Vec3 *forZ = vfunc_08();
     Vec3 position;
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
@@ -114,7 +114,7 @@ void UnkStruct_020346f0::SpawnEffectPairBelow() {
     SpawnPlainEffect(&secondHandle, this, 0x9a, &position, NULL, NULL, 0xffff);
 }
 
-void UnkStruct_020346f0::SpawnEffectPairAt(Vec3 *point) {
+void Pokemon::SpawnEffectPairAt(Vec3 *point) {
     Vec3 position;
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
@@ -123,15 +123,15 @@ void UnkStruct_020346f0::SpawnEffectPairAt(Vec3 *point) {
     SpawnPlainEffect(&secondHandle, this, 0x9a, &position, NULL, NULL, 0xffff);
 }
 
-void UnkStruct_020346f0::SpawnTerrainEffect() {
-    Vec3 *forX = vfunc_76();
-    Vec3 *forZ = vfunc_76();
+void Pokemon::SpawnTerrainEffect() {
+    Vec3 *forX = vfunc_08();
+    Vec3 *forZ = vfunc_08();
     Vec3 position;
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
     Unk0206a318C thirdHandle;
     SetVec(&position, forX->x, 0, forZ->z + 0x200);
-    u32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
+    u32 terrain = GetProbeTerrainAt(&(MapColl &) *this, vfunc_08());
     switch (terrain) {
         case 8:
         case 0x10:

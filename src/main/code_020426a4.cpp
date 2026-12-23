@@ -5,11 +5,11 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_020426a4() {
+void Pokemon::func_020426a4() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 10);
-    position = *vfunc_76();
+    position = *vfunc_08();
     SpawnPlainEffect(&effect, this, 0x7f, &position, 0, &offset, 0xffff);
 }

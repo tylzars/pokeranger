@@ -8,13 +8,13 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::PickKind2IdleState() {
+u16 Pokemon::PickKind2IdleState() {
     u32 chance = GetIdleActionChance();
     u32 noActionTimer = mNoActionTimer;
     if (mState == 0) {
         chance = 100;
         noActionTimer = 0;
-    } else if (mUnk_2f8->vfunc_42() == 0) {
+    } else if (mUnk_00->vfunc_42() == 0) {
         chance = 0;
     }
     switch (GetIdleAction()) {
@@ -147,7 +147,7 @@ u16 UnkStruct_020346f0::PickKind2IdleState() {
                     case 25:
                         if (func_02040288(this) != 0) {
                             s32 d = mHeading;
-                            Vec3 *e = vfunc_76();
+                            Vec3 *e = vfunc_08();
                             s32 h = e->x;
                             s32 i = e->y;
                             s32 j = e->z;

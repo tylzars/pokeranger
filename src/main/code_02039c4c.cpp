@@ -8,7 +8,7 @@
 #include "main/code_0203a91c.h"
 #include "main/code_0204487c.h"
 
-u16 UnkStruct_020346f0::AdvanceZigzagMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     int distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {

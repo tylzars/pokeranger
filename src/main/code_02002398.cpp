@@ -149,7 +149,7 @@ s32 Character::func_020024d0(s32 a) {
     return 0;
 }
 
-s32 Character::func_020024cc() {
+s32 Character::func_020024cc(Character *a) {
     return 0;
 }
 
@@ -157,7 +157,7 @@ s32 Character::func_020024c8(Character *a) {
     return 0;
 }
 
-s32 Character::func_020024c4(s32 a) {
+s32 Character::func_020024c4() {
     return 0;
 }
 

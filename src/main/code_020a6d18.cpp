@@ -78,7 +78,7 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
     s32 pickIndex;
     s32 weightLeft;
     if (count >= group->mEntryCount) {
-// when every entry is asked for, take them all and draw the rest
+        // when every entry is asked for, take them all and draw the rest
         for (i = 0; i < group->mEntryCount; i++) {
             picks[i].mSpecies = group->mEntries[i].mSpecies;
             picks[i].mUnk_04 = group->mEntries[i].mUnk_0a;
@@ -183,7 +183,7 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
     if (count > 32) {
         count = 32;
     }
-// 236 is the partner's species, other ids below 1000 are one species, from 1000 on a weighted group
+    // 236 is the partner's species, other ids below 1000 are one species, from 1000 on a weighted group
     if (spawnId == 236) {
         for (i = 0; i < count; i++) {
             picks[i].mSpecies = func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[trial->mPlayerIndex]);
@@ -318,11 +318,12 @@ BOOL UpdateTrialConditions(Trial *trial) {
         s32 removedSpecies;
         s32 activeCount;
         s32 met;
-        UnkStruct_020346f0 *character;
+        Pokemon *character;
+        Yakumono *yakumono;
         if (condition->mUsed == 0 || condition->mMet != 0) {
             continue;
         }
-// kind 8 conditions are met when the test fails; the time and HP tests then compare with <=
+        // kind 8 conditions are met when the test fails; the time and HP tests then compare with <=
         negated = condition->mCommand.mKind == 8 ? 1 : 0;
         switch (condition->mCommand.mVariant - 39) {
             case 0:
@@ -341,9 +342,9 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 1:
                 otherSpecies =
                     gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
-                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
+                character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && otherSpecies == character->vfunc_7()) {
+                    if (character->mKind != 3 && otherSpecies == character->func_020022cc()) {
                         met = (character->mUnk_418 & 0x10) == 0 && character->mUnk_636 != 0 ? 1 : 0;
                         if ((negated ^ met) != 0) {
                             newlyMet = TRUE;
@@ -364,7 +365,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 3:
                 count = 0;
-                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
+                character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && character->mUnk_636 != 0) {
                         count++;
@@ -395,7 +396,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 8:
                 count = 0;
-                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
+                character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0) {
                         count++;
@@ -411,9 +412,10 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 9:
                 activeCount = 0;
                 species = gPokemonDataTable->mEntries[func_020a8bb4(trial, condition->mCommand.mArg1)].mRecord->mUnk_22;
-                character = (UnkStruct_020346f0 *) *trial->mMap->func_v10();
+                character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0 && species == character->vfunc_7()) {
+                    if (character->mKind != 3 && (character->mUnk_418 & 0x10) != 0 &&
+                        species == character->func_020022cc()) {
                         activeCount++;
                     }
                 }
@@ -426,7 +428,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 11:
                 count = 0;
-                for (character = trial->mMap->mUnk_19a0; character != NULL; character = character->mUnk_488) {
+                for (yakumono = trial->mMap->mUnk_19a0; yakumono != NULL; yakumono = yakumono->mUnk_488) {
                     count++;
                 }
                 met = count >= condition->mCommand.mArg1 ? 1 : 0;
@@ -438,8 +440,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 12:
                 count = 0;
-                for (character = trial->mMap->mUnk_19a0; character != NULL; character = character->mUnk_488) {
-                    indexOrSpecies = character->vfunc_4();
+                for (yakumono = trial->mMap->mUnk_19a0; yakumono != NULL; yakumono = yakumono->mUnk_488) {
+                    indexOrSpecies = yakumono->func_020022a4();
                     if (indexOrSpecies == func_020a8bb4(trial, condition->mCommand.mArg1)) {
                         count++;
                     }

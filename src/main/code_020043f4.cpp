@@ -21,9 +21,9 @@ void Character::func_02004718() {
 }
 
 void Character::func_0200465c() {
-    mUnk_390 = mUnk_384.x;
-    mUnk_394 = mUnk_384.y;
-    mUnk_398 = mUnk_384.z;
+    mUnk_390.x = mUnk_384.x;
+    mUnk_390.y = mUnk_384.y;
+    mUnk_390.z = mUnk_384.z;
     mUnk_3b4.x += mUnk_3c0;
     mUnk_3b4.y += mUnk_3c4;
     mUnk_3b4.z += mUnk_3c8;
@@ -41,9 +41,9 @@ void Character::func_020045d4() {
     u32 b;
     if ((mUnk_418 & 0x400) != 0) {
         if (func_02002290() != 3 && func_02002290() != 4 && mUnk_3f0 == 0) {
-            b = mUnk_3f4;
+            b = mFacing;
             a = func_02005214(b, func_020024a0(), mUnk_404);
-            if (a != mUnk_3f4) {
+            if (a != mFacing) {
                 func_02003d04((Unk02003260A *) this, a, 0);
             }
         }
@@ -59,7 +59,7 @@ void Character::func_020045c0() {
 
 void Character::func_0200455c() {
     if ((mUnk_418 & 0xe000) == 0) {
-        SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 0, mUnk_41f, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 0, mAlpha, 0);
         SetBillboardColor((u8 *) this + 8, 0x7fff);
         DrawOrAddZSort((u8 *) this + 8, vfunc_08()->z, 3);
     }

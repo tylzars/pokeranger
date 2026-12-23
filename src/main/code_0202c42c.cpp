@@ -41,32 +41,32 @@ template <> void HSN::ObjLink<Pokemon>::func_v5() {
 }
 
 s32 Pokemon::func_02002348() {
-    return mUnk_4b8->mUnk_30->mUnk_0e;
+    return mRecord->mUnk_30->mUnk_0e;
 }
 
 s32 Pokemon::func_02002344() {
-    return mUnk_4b8->mUnk_30->mUnk_0d;
+    return mRecord->mUnk_30->mUnk_0d;
 }
 
 s32 Pokemon::func_02002304() {
-    return mUnk_4b8->mUnk_2c->mUnk_09;
+    return mRecord->mUnk_2c->mUnk_09;
 }
 
-s32 Pokemon::func_02002300(s32 a) {
-    return mUnk_4b8->mUnk_2c->mUnk_08;
+u32 Pokemon::func_02002300() {
+    return mRecord->mUnk_2c->mUnk_08;
 }
 
 void Pokemon::func_02002494(s32 heading) {
     mUnk_3cc = heading;
-    mUnk_6bc = heading;
+    mHeading = heading;
 }
 
 s32 Pokemon::func_020024a0() {
-    return mUnk_6bc;
+    return mHeading;
 }
 
 Unk02007048B **Pokemon::func_020023fc() {
-    return (Unk02007048B **) mUnk_4bc;
+    return (Unk02007048B **) &mUnk_4bc;
 }
 
 s32 Pokemon::func_020022ec() {
@@ -82,24 +82,24 @@ s32 Pokemon::func_020022f4() {
 }
 
 s32 Pokemon::func_020022f0() {
-    if (mUnk_4b8 != NULL) {
-        return mUnk_4b8->mUnk_22;
+    if (mRecord != NULL) {
+        return mRecord->mUnk_22;
     }
     return 1;
 }
 
 s32 Pokemon::func_020022cc() {
-    if (mUnk_4b8 != NULL) {
-        return mUnk_4b8->mUnk_22;
+    if (mRecord != NULL) {
+        return mRecord->mUnk_22;
     }
     return 0;
 }
 
 s32 Pokemon::func_02002290() {
-    if (mUnk_4a0 == 0) {
+    if (mKind == 0) {
         return 3;
     }
-    if (mUnk_4a0 == 1) {
+    if (mKind == 1) {
         return 4;
     }
     return 0;

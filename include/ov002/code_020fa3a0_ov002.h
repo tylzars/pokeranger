@@ -13,7 +13,7 @@ struct Unk020fb90c;
 struct MapRecord;
 struct MissionState;
 class UnkStruct_02007bc4;
-class UnkStruct_020346f0;
+class Pokemon;
 
 s32 func_ov002_02108820(s32 a);
 s32 func_ov002_02108898(s32 a);
@@ -295,8 +295,8 @@ struct Unk020fb90c {
     void func_ov002_020fe610(u8 a);
     s32 func_ov002_020fe614(s32 a);
     s32 func_ov002_020fe65c(s32 a);
-    s32 func_ov002_020fe668(s32 a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c, UnkStruct_020346f0 *d);
-    s32 func_ov002_020fe6c8(UnkStruct_020346f0 *a, UnkStruct_020346f0 *b);
+    s32 func_ov002_020fe668(s32 a, Pokemon *b, Pokemon *c, Pokemon *d);
+    s32 func_ov002_020fe6c8(Pokemon *a, Pokemon *b);
     s32 func_ov002_020fe710(s32 a, Unk02003260A *b);
     s32 func_ov002_020fe738();
     s32 func_ov002_020fe764();
@@ -304,7 +304,7 @@ struct Unk020fb90c {
     s32 func_ov002_020fe7e8(s32 a, u8 b);
     s32 func_ov002_020fe81c(s32 a, const char *b, s32 c);
     s32 func_ov002_020fe880(s32 a, u8 b, u8 c);
-    s32 func_ov002_020fe8b8(s32 a, UnkStruct_020346f0 *b, u8 c, u8 d);
+    s32 func_ov002_020fe8b8(s32 a, Pokemon *b, u8 c, u8 d);
     s32 func_ov002_020fe9e4(s32 a, const char *b, s32 c);
     s32 func_ov002_020feac0(s32 a, s32 b);
     s32 func_ov002_020febf0(u32 a);
@@ -857,7 +857,7 @@ public:
     virtual s32 func_v12(s32 a, s32 b);
     virtual s32 func_v13(s32 a, s32 b, s32 c);
     virtual s32 func_v14(s32 a, s32 b, const char *c, s32 d);
-    virtual s32 func_v15(s32 a, s32 b, UnkStruct_020346f0 *c, u8 d, u8 e);
+    virtual s32 func_v15(s32 a, s32 b, Pokemon *c, u8 d, u8 e);
     virtual s32 func_v16(s32 a, s32 b, u8 c, u8 d);
     virtual s32 func_v17(s32 a, s32 b, const char *c, s32 d);
     virtual s32 func_v18(s32 a, s32 b, u8 c);
@@ -873,14 +873,14 @@ public:
     virtual s32 func_v28(s32 a);
     virtual void func_v29(s32 a, s32 b);
     virtual s32 func_v30(s32 a, s32 b, Unk02003260A *c);
-    virtual s32 func_v31(s32 a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c);
-    virtual s32 func_v32(s32 a, s32 b, UnkStruct_020346f0 *c, UnkStruct_020346f0 *d, UnkStruct_020346f0 *e);
+    virtual s32 func_v31(s32 a, Pokemon *b, Pokemon *c);
+    virtual s32 func_v32(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
     virtual s32 func_v33(s32 a, s32 b);
     virtual s32 func_v34(s32 a, s32 b);
     virtual s32 func_v35(s32 a);
     virtual void func_v36(s32 a, u8 b);
     virtual s32 func_v37(s32 a);
-    virtual s32 func_v38(s32 a, UnkStruct_020346f0 *b);
+    virtual s32 func_v38(s32 a, Pokemon *b);
     virtual s32 OpenPlayerCaptureMenu(s32 a);
     virtual s32 func_v40(s32 a);
     virtual s32 func_v41(s32 a);
@@ -892,7 +892,7 @@ public:
     virtual s32 func_v47(s32 a);
     virtual s32 func_v48(s32 a);
     virtual s32 func_v49(s32 a);
-    virtual UnkStruct_0201f3d0 func_v50(Vec3 *a, UnkStruct_020346f0 *b);
+    virtual UnkStruct_0201f3d0 func_v50(Vec3 *a, Pokemon *b);
     virtual s32 func_v51(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 func_v52(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 func_v53(UnkStruct_0201f3d0 *b);
@@ -918,9 +918,9 @@ public:
     virtual s32 func_v73(s32 a);
     virtual void func_v74(s32 a, s32 b);
     virtual void func_v75(s32 a, s32 b);
-    virtual s32 func_v76(s32 a, UnkStruct_020346f0 *b);
-    virtual s32 func_v77(s32 a, UnkStruct_020346f0 *b, s32 c);
-    virtual s32 func_v78(s32 a, UnkStruct_020346f0 *b);
+    virtual s32 func_v76(s32 a, Pokemon *b);
+    virtual s32 func_v77(s32 a, Pokemon *b, s32 c);
+    virtual s32 func_v78(s32 a, Pokemon *b);
     virtual s32 func_v79(s32 a);
     virtual void func_v80(s32 a);
     virtual void func_v81(s32 a);

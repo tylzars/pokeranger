@@ -301,7 +301,7 @@ BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono) {
     if (billboard == NULL) {
         return TRUE;
     }
-    return IsAnimEnding(&billboard->mUnk_2a0, billboard->mUnk_30);
+    return IsAnimEnding(&billboard->mAnim, billboard->mUnk_30);
 }
 
 void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
@@ -310,16 +310,16 @@ void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
         return;
     }
     if (paused != 0) {
-        billboard->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
+        billboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
     } else {
-        billboard->mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
+        billboard->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     }
 }
 
 void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     yakumono->mUnk_500 = actionId;
     yakumono->mUnk_404 = 0;
-    yakumono->mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
+    yakumono->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     if (actionId == 1) {
         SetYakumonoObjDesc(yakumono, 0);
         if (yakumono->mUnk_4f8 != NULL) {

@@ -12,7 +12,7 @@
 #include "main/code_02047210.h"
 
 #pragma thumb on
-void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
+void Pokemon::func_020353cc(Vec3 *b) {
     switch (mStep) {
         case 0:
             mUnk_628 = 0;
@@ -24,10 +24,10 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             StopEffects();
             mUnk_634 = 1;
             mUnk_62e = 0x1000;
-            mUnk_88 = 0;
+            mUnk_80 = 0;
             s32 d = mUnk_3b0;
-            mUnk_84 = mUnk_3a8;
-            mUnk_86 = d;
+            mUnk_7c = mUnk_3a8;
+            mUnk_7e = d;
             mStateValue = 2;
             mUnk_714 = 0;
             mStateTimer = 90;
@@ -35,7 +35,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                mUnk_88 = 0;
+                mUnk_80 = 0;
                 mStateTimer = 20;
                 mStep = 10;
             } else {
@@ -45,14 +45,14 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
         case 10:
             if (mStateTimer == 0) {
                 Vec3 v;
-                Vec3 *w = vfunc_80();
+                Vec3 *w = vfunc_4();
                 s32 e;
                 s32 f;
                 v.x = w->x;
                 v.y = w->y;
                 v.z = w->z;
-                e = vfunc_34();
-                f = vfunc_33();
+                e = func_02002344();
+                f = func_02002340();
                 if (data_020f44bc->mUnk_6f2c != 0 && data_020f44bc->mUnk_6f2c->mUnk_19e8 != 0) {
                     func_02027080(data_020f44bc->mUnk_6f2c->mUnk_19e8, (Unk02003260A *) this, &v, f, e);
                 }
@@ -75,7 +75,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
                     mHidden = 1;
                 }
             }
-            if (vfunc_33() == 0) {
+            if (func_02002340() == 0) {
                 SetState(73);
             } else if (TryStartActionState() == 0) {
                 SetState(2);

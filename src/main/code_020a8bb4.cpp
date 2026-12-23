@@ -293,7 +293,7 @@ void func_020a8cb4(Trial *a, UnkStruct_0204774c *b, s32 c, s32 d) {
     Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? g->mRef.mUnk_00 : 0;
     if (p != 0) {
         func_02002e6c(data_020f1884, p);
-        ((UnkStruct_020346f0 *) p)->SetState110WithValue(d);
+        ((Pokemon *) p)->SetState110WithValue(d);
         a->mCharacters[c - 1].mLeaving = 1;
         a->mCharacters[c - 1].mPinned = 0;
     }
@@ -314,7 +314,7 @@ void func_020a8bf0(Trial *a) {
     for (i = 0; i < a->mCharacterCount; i++) {
         TrialCharacter *g = &a->mCharacters[i];
         Unk02003260A *p = IsCharacterHandleValid(g) != 0 ? a->mCharacters[i].mRef.mUnk_00 : 0;
-        if (p != 0 && a->mCharacters[i].mLeaving != 0 && ((UnkStruct_020346f0 *) p)->IsNotInState110() != 0) {
+        if (p != 0 && a->mCharacters[i].mLeaving != 0 && ((Pokemon *) p)->IsNotInState110() != 0) {
             a->mCharacters[i].mLeaving = 0;
             if (p != 0) {
                 p->vfunc_04();

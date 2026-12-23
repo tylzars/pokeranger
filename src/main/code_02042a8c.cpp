@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-Vec3 UnkStruct_020346f0::GetEffectOffset() {
+Vec3 Pokemon::GetEffectOffset() {
     Vec3 b;
     SetVec(&b, 0, GetEffectHeight(), 1);
     return b;

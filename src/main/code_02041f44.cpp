@@ -10,14 +10,14 @@
 #pragma thumb on
 
 // Turns the effect on the ground under the object on or off.
-void UnkStruct_020346f0::SetGroundEffect(int enable) {
+void Pokemon::SetGroundEffect(int enable) {
     if (enable) {
         Vec3 position;
         Unk0206a318C largeEffect;
         Unk0206a318C smallEffect;
         Unk0206a318C effect;
-        Vec3 *xSource = vfunc_76();
-        Vec3 *zSource = vfunc_76();
+        Vec3 *xSource = vfunc_08();
+        Vec3 *zSource = vfunc_08();
         SetVec(&position, xSource->x, 0, zSource->z);
         if (IsLargeSize() != 0) {
             if (IsEffectAlive(&mGroundEffect) == 0) {
@@ -34,6 +34,6 @@ void UnkStruct_020346f0::SetGroundEffect(int enable) {
             mGroundEffect = effect;
         }
     } else if (IsEffectAlive(&mGroundEffect) != 0) {
-        StopEffectBySerial(&mUnk_2f8->mUnk_19b0, &mGroundEffect);
+        StopEffectBySerial(&mUnk_00->mUnk_19b0, &mGroundEffect);
     }
 }

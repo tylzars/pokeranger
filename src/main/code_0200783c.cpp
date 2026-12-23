@@ -41,7 +41,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
             frameIndex = &anim->mFrameIndex;
             for (; count < steps; count++) {
                 AdvanceBillboardAnim(anim->mBillboard);
-                if (IsAnimEnding(&anim->mBillboard->mUnk_2a0, anim->mBillboard->mUnk_30) != 0) {
+                if (IsAnimEnding(&anim->mBillboard->mAnim, anim->mBillboard->mUnk_30) != 0) {
                     anim->mFrameIndex = firstFrame;
                 } else {
                     *(s16 *) ((u8 *) frameIndex + frameOffset) = *(s16 *) ((u8 *) frameIndex + frameOffset) + 1;

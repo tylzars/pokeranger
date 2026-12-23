@@ -23,7 +23,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02035760(Vec3 *b) {
+void Pokemon::func_02035760(Vec3 *b) {
     int c;
     int d;
     int e;
@@ -36,7 +36,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 mStep = 40;
                 break;
             }
-            b->y = b->y + (-(mUnk_2b4 >> 8) << 9);
+            b->y = b->y + (-(mAnim.mOffsetY >> 8) << 9);
             mUnk_4fc[0].func_v2(5);
             if (mGrown != 0) {
                 ResetGrowth();
@@ -52,11 +52,11 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             mUnk_637 = 1;
             mUnk_62e = 0x1000;
             mUnk_638 = 0;
-            mUnk_88 = 0;
+            mUnk_80 = 0;
             e = mUnk_3b0;
             i = mUnk_3a8;
-            mUnk_84 = i;
-            mUnk_86 = e;
+            mUnk_7c = i;
+            mUnk_7e = e;
             mStateValue = 2;
             mUnk_714 = 0;
             d = GetCapturePercent();
@@ -78,7 +78,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             if (IsCaptureRollWon() != 0) {
                 mUnk_638 = 1;
                 c = 120;
-                if (vfunc_4() == 139) {
+                if (func_020022a4() == 139) {
                     RequestOtherKind2Leave();
                 }
             }
@@ -98,7 +98,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 if (func_02035760_inline(this, k) > 0x2000) {
                     AddHeadingStep(b, 1000, c);
                 }
-                if (vfunc_76()->y > 0x2000) {
+                if (vfunc_08()->y > 0x2000) {
                     b->y = -h;
                 }
             }
@@ -109,8 +109,8 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 mStep = 50;
                 break;
             }
-            mUnk_88 = 0;
-            if (vfunc_7() != 82) {
+            mUnk_80 = 0;
+            if (func_020022cc() != 82) {
                 mUnk_62c = 4;
             }
             d = 0x64000 / mUnk_63e;
@@ -130,7 +130,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             } else {
                 mStateTimer = 30;
             }
-            d = vfunc_7();
+            d = func_020022cc();
             switch (d) {
                 case 28:
                 case 29:
@@ -148,7 +148,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             break;
         case 20: {
-            Vec3 k2 = *vfunc_76();
+            Vec3 k2 = *vfunc_08();
             if (mStateTimer == 0) {
                 mVelocityY = mVelocityY - 0x199;
             }
@@ -159,7 +159,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 mUnk_4fc[0].func_v2(60);
                 mHidden = 0;
                 mStep = 30;
-            } else if (vfunc_7() != 82) {
+            } else if (func_020022cc() != 82) {
                 if (func_020043d8() != 0) {
                     mHidden = 0;
                 } else {
@@ -178,11 +178,11 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                     }
                 }
             }
-            vfunc_74(k2);
+            func_02002474(&k2);
             break;
         }
         case 30: {
-            Vec3 k3 = *vfunc_76();
+            Vec3 k3 = *vfunc_08();
             mVelocityY = mVelocityY - 0x199;
             k3.y = k3.y + mVelocityY;
             if (k3.y <= 0) {
@@ -193,18 +193,18 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                     mStep = 31;
                 }
             }
-            vfunc_74(k3);
+            func_02002474(&k3);
             break;
         }
         case 31:
-            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 SetAnimation(7);
                 mStep = 35;
             }
             break;
         case 35:
-            if (mUnk_2f8->vfunc_42() != 0) {
-                q = vfunc_80();
+            if (mUnk_00->vfunc_42() != 0) {
+                q = vfunc_4();
                 Map *m = data_020f44bc->mUnk_6f2c;
                 if (m != 0) {
                     if (m->mUnk_19e8 != 0) {
@@ -220,7 +220,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             break;
         case 36:
-            if (IsAnimEnding(mAnim, mUnk_38) != 0) {
+            if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 mStep = 40;
             }
             break;
@@ -228,7 +228,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             func_02035678();
             break;
         case 50: {
-            MapWeatherLayers *p = &mUnk_2f8->mUnk_0374;
+            MapWeatherLayers *p = &mUnk_00->mUnk_0374;
             if (p->mPulseKiriOn != 0) {
                 SetMapWeatherPulseKiri(p, 0, 30);
             }
@@ -241,13 +241,13 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
         case 51:
             func_020355a4();
             if (mStateTimer == 0) {
-                mUnk_88 = 0;
-                if (vfunc_7() != 82) {
+                mUnk_80 = 0;
+                if (func_020022cc() != 82) {
                     mUnk_62c = 4;
                 }
                 PlayFgmByKind();
                 mUnk_660 = 1;
-                d = vfunc_7();
+                d = func_020022cc();
                 switch (d) {
                     case 28:
                     case 29:
@@ -260,7 +260,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             break;
         case 52:
-            q = vfunc_76();
+            q = vfunc_08();
             if (q->y > 0x1a000 && func_020403d0(this) != 0) {
                 if (mSegmentChain != 0) {
                     for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
@@ -272,10 +272,10 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 }
                 mStep = 60;
             } else {
-                Vec3 k4 = *vfunc_76();
+                Vec3 k4 = *vfunc_08();
                 k4.y = k4.y + mVelocityY;
-                vfunc_74(k4);
-                if (vfunc_7() != 82) {
+                func_02002474(&k4);
+                if (func_020022cc() != 82) {
                     mHidden = func_020043d8() == 0 ? 1 : 0;
                 }
             }
@@ -285,17 +285,17 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 mStep = 60;
                 break;
             }
-            Vec3 l = *vfunc_76();
+            Vec3 l = *vfunc_08();
             l.z = l.z - mVelocityY;
             b->z = b->z - mVelocityY;
             SpawnMoveKind9Effect(b, mUpdateFrames & 1);
             b->z = b->z + mVelocityY;
-            vfunc_74(l);
+            func_02002474(&l);
             break;
         }
         case 60:
             SetAnimation(0);
-            d = vfunc_4();
+            d = func_020022a4();
             if (d != 8) {
                 if (d == 207) {
                     SetPokemonSpecies(this, 206);
@@ -304,7 +304,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 SetPokemonSpecies(this, 6);
             }
             mHidden = 1;
-            mUnk_8c |= 1;
+            mUnk_84 |= 1;
             mUnk_520.mHidden = 1;
             mUnk_418 &= ~0x10;
             mUnk_4fc[0].func_v2(54);

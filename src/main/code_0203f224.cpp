@@ -4,7 +4,7 @@
 #include "main/code_020148d4.h"
 
 // State time for one hit type, scaled by this object's rate for it; 0 for no effect.
-s32 UnkStruct_020346f0::GetHitTime(u32 hitType) {
+s32 Pokemon::GetHitTime(u32 hitType) {
     s32 time = GetHitRate(hitType);
     u32 base;
     if (time == 0) {

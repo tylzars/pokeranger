@@ -7,9 +7,9 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SetSizedEffect158(int enable) {
+void Pokemon::SetSizedEffect158(int enable) {
     if (enable) {
-        Vec3 *position = vfunc_80();
+        Vec3 *position = vfunc_4();
         Vec3 spawnPos;
         spawnPos.x = position->x;
         spawnPos.y = position->y;
@@ -25,10 +25,10 @@ void UnkStruct_020346f0::SetSizedEffect158(int enable) {
             SpawnPlainEffect(&middleHandle, this, 0x159, &spawnPos, 0, 0, 0xffff);
         }
     } else if (IsLargeSize()) {
-        StopEffectFamilyByOwner(&mUnk_2f8->mUnk_19b0, 0x15a, (s32) this);
+        StopEffectFamilyByOwner(&mUnk_00->mUnk_19b0, 0x15a, (s32) this);
     } else if (IsSmallSize()) {
-        StopEffectFamilyByOwner(&mUnk_2f8->mUnk_19b0, 0x158, (s32) this);
+        StopEffectFamilyByOwner(&mUnk_00->mUnk_19b0, 0x158, (s32) this);
     } else {
-        StopEffectFamilyByOwner(&mUnk_2f8->mUnk_19b0, 0x159, (s32) this);
+        StopEffectFamilyByOwner(&mUnk_00->mUnk_19b0, 0x159, (s32) this);
     }
 }

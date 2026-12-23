@@ -25,8 +25,13 @@ public:
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
+    union {
+        /* 24 */ s32 mUnk_24_w;
+        struct {
+            /* 24 */ s16 mUnk_24;
+            /* 26 */ s16 mUnk_26;
+        };
+    };
 };
 
 #include "main/code_02053f40.h"

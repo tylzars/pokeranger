@@ -13,12 +13,12 @@
 #include "main/code_02047210.h"
 #include "main/code_0204307c.h"
 
-void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
+void Pokemon::func_0203526c(Vec3 *p) {
     switch (mStep) {
         case 0:
             func_02035630();
             PlayWazaSound(gWazaSound, 0x201a);
-            switch (vfunc_7()) {
+            switch (func_020022cc()) {
                 case 28:
                 case 29:
                     mStateTimer = 30;
@@ -45,18 +45,18 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 mHidden = 1;
-                mUnk_8c = mUnk_8c | 1;
+                mUnk_84 = mUnk_84 | 1;
                 mUnk_520.mHidden = 1;
                 mStep = 10;
             }
             break;
         case 10: {
             UnkStruct_020f18c8 *o = data_020f18c8;
-            o->vfunc_78(vfunc_13(), this);
+            o->vfunc_78(func_020022f4(), this);
             mHidden = 1;
-            mUnk_8c = mUnk_8c | 1;
+            mUnk_84 = mUnk_84 | 1;
             mUnk_520.mHidden = 1;
             SetCollisionEnabled(0);
             mUnk_418 &= ~0x10;
@@ -66,7 +66,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02035230(Vec3 *p) {
+void Pokemon::func_02035230(Vec3 *p) {
     if ((mUpdateFrames & 3) == 0) {
         u8 c = mAlpha;
         u8 *q = &mAlpha;
@@ -79,7 +79,7 @@ void UnkStruct_020346f0::func_02035230(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
+void Pokemon::func_0203515c(Vec3 *p) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -87,24 +87,24 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 if (mKind == 0 || mKind == 2) {
                     PlayWazaSound(gWazaSound, 0x2053);
                 }
                 Vec3 v;
-                Vec3 *r = vfunc_76();
+                Vec3 *r = vfunc_08();
                 v.x = r->x;
                 v.y = r->y;
                 v.z = r->z;
                 v.x = mTarget.x;
                 v.z = mTarget.z;
-                vfunc_74(v);
+                func_02002474(&v);
                 SetAnimation(11);
                 mStep = 2;
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 SetAnimation(0);
                 SetState(4);
             }
@@ -112,7 +112,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
+void Pokemon::func_02034f78(Vec3 *p) {
     Vec3 v;
     switch (mStep) {
         case 0:
@@ -126,7 +126,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 v.z = r->z;
                 v.y = v.y + 0x4000;
                 v.x = v.x - 0x20000;
-                vfunc_74(v);
+                func_02002474(&v);
                 r = GetPlayerPosition();
                 mTarget.x = r->x;
                 mTarget.y = r->y;
@@ -140,7 +140,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
             break;
         case 1:
             if (AdvanceMove(p, 0x600)) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_88();
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024c0();
                 Vec3 *r = GetPlayerPosition();
                 v.x = r->x;
                 v.y = r->y;
@@ -156,20 +156,20 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
             break;
         case 2:
             if (AdvanceMove(p, 0x600) || !func_020043d8()) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_91(this);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024cc(this);
                 mUnk_418 &= ~0x10;
                 SetState(115);
             } else {
-                v.x = vfunc_76()->x;
-                v.y = vfunc_76()->y - 0x2000;
-                v.z = vfunc_76()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_74(v);
+                v.x = vfunc_08()->x;
+                v.y = vfunc_08()->y - 0x2000;
+                v.z = vfunc_08()->z + 1;
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_02002474(&v);
             }
             break;
     }
 }
 
-void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
+void Pokemon::func_02034de8(Vec3 *p) {
     Vec3 v;
     switch (mStep) {
         case 0:
@@ -182,7 +182,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
             break;
         case 1:
             if (AdvanceMove(p, 0x600)) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_89();
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024c4();
                 Vec3 *r = GetPlayerPosition();
                 v.x = r->x;
                 v.y = r->y;
@@ -195,15 +195,15 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
                 ResetMoveState();
                 mStep = 2;
             } else {
-                v.x = vfunc_76()->x;
-                v.y = vfunc_76()->y - 0x2000;
-                v.z = vfunc_76()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_74(v);
+                v.x = vfunc_08()->x;
+                v.y = vfunc_08()->y - 0x2000;
+                v.z = vfunc_08()->z + 1;
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_02002474(&v);
             }
             break;
         case 2:
             if (AdvanceMove(p, 0x600) || !func_020043d8()) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_90(this);
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->func_020024c8(this);
                 mUnk_418 &= ~0x10;
                 SetState(115);
             }
@@ -211,7 +211,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02034ca0(Vec3 *p) {
+void Pokemon::func_02034ca0(Vec3 *p) {
     switch (mStep) {
         case 0:
             ResetMoveState();
@@ -225,14 +225,14 @@ void UnkStruct_020346f0::func_02034ca0(Vec3 *p) {
                 mTarget.x = v.x;
                 mTarget.y = v.y;
                 mTarget.z = v.z;
-                Vec3 *q = vfunc_76();
-                Vec3 *r = vfunc_76();
+                Vec3 *q = vfunc_08();
+                Vec3 *r = vfunc_08();
                 int t;
                 if (ComputeLength2D(q->x - v.x, r->z - v.z) > 0) {
                     t = func_02034ac8();
                 } else {
-                    int a = vfunc_76()->z - v.z;
-                    t = WrapRadians(FX_Atan2(vfunc_76()->x - v.x, a));
+                    int a = vfunc_08()->z - v.z;
+                    t = WrapRadians(FX_Atan2(vfunc_08()->x - v.x, a));
                 }
                 mHeading = t;
                 mTargetHeading = mHeading;
@@ -256,7 +256,7 @@ void UnkStruct_020346f0::func_02034ca0(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_02034bcc(Vec3 *p) {
+void Pokemon::func_02034bcc(Vec3 *p) {
     switch (mStep) {
         case 0: {
             ResetMoveState();
@@ -287,7 +287,7 @@ void UnkStruct_020346f0::func_02034bcc(Vec3 *p) {
     }
 }
 
-int UnkStruct_020346f0::func_02034ac8() {
+int Pokemon::func_02034ac8() {
     s32 a = WrapRadians(GetTargetHeading() + 0x3ebf);
     s32 b = a < 0 ? -a : a;
     s16 s = gSinCosTable[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
@@ -326,20 +326,20 @@ int UnkStruct_020346f0::func_02034ac8() {
     return t;
 }
 
-int UnkStruct_020346f0::func_02034ab0() {
-    return vfunc_7() == 0x70 ? 0x38 : 0;
+int Pokemon::func_02034ab0() {
+    return func_020022cc() == 0x70 ? 0x38 : 0;
 }
 
-void UnkStruct_020346f0::func_02034a44(Vec3 *p) {
+void Pokemon::func_02034a44(Vec3 *p) {
     switch (mStep) {
         case 0:
-            mUnk_2b6 = 1;
+            mAnim.mStepsPerCall = 1;
             SetAnimation(5);
             mUnk_61e = 3;
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -350,17 +350,17 @@ void UnkStruct_020346f0::func_02034a44(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_020349d4(Vec3 *p) {
+void Pokemon::func_020349d4(Vec3 *p) {
     switch (mStep) {
         case 0:
             PlaySpeciesStreamSound();
-            mUnk_2b6 = 1;
+            mAnim.mStepsPerCall = 1;
             SetAnimation(12);
             mUnk_61e = 2;
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -371,10 +371,10 @@ void UnkStruct_020346f0::func_020349d4(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_020349a8(Vec3 *p) {
+void Pokemon::func_020349a8(Vec3 *p) {
     switch (mStep) {
         case 0:
-            mUnk_2b6 = 1;
+            mAnim.mStepsPerCall = 1;
             SetAnimation(3);
             mStep = 1;
             break;
@@ -383,14 +383,14 @@ void UnkStruct_020346f0::func_020349a8(Vec3 *p) {
     }
 }
 
-void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
+void Pokemon::func_020346f0(Vec3 *p) {
     Unk0206a318C q;
     Vec3 m;
     Vec3 w;
     int a = GetRunSpeed() * 2;
     switch (mStep) {
         case 0: {
-            mUnk_2b6 = 2;
+            mAnim.mStepsPerCall = 2;
             const Vec3 &o1 = GetFocusPosition(this);
             mTarget.x = o1.x;
             mTarget.y = o1.y;
@@ -404,7 +404,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
         }
         case 1:
             AdvanceMove(p, a);
-            if (vfunc_76()->y > 0) {
+            if (vfunc_08()->y > 0) {
                 ApplyFall(p);
             } else {
                 mStep = 2;
@@ -419,12 +419,12 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             break;
         case 10: {
             int k;
-            mUnk_2b6 = 1;
+            mAnim.mStepsPerCall = 1;
             const Vec3 &o2 = GetFocusPosition(this);
             s32 x = o2.x;
             x = (s64) x;
-            SetVec(&m, x, vfunc_76()->y, o2.z);
-            vfunc_74(m);
+            SetVec(&m, x, vfunc_08()->y, o2.z);
+            func_02002474(&m);
             switch (mStateValue) {
                 case 0:
                 case 1:
@@ -446,7 +446,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
                     k = 0x1a1;
                     break;
             }
-            Vec3 *r = vfunc_76();
+            Vec3 *r = vfunc_08();
             w.x = r->x;
             w.y = r->y;
             w.z = r->z;
@@ -456,13 +456,13 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             break;
         }
         case 11:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 SetAnimation(0);
                 mStep = 20;
             }
             break;
         case 20: {
-            mUnk_2b6 = 2;
+            mAnim.mStepsPerCall = 2;
             const Vec3 &o3 = func_02040480(this, 1);
             mTarget.x = o3.x;
             mTarget.y = o3.y;

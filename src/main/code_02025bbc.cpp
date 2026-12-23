@@ -42,9 +42,9 @@ void func_020261d0(CaptureLine *a) {
     for (j = 0; j < 10; j++) {
         r = &a->mUnk_4cb8[j];
         if (IsCharacterHandleValid(r) != 0) {
-            UnkStruct_020346f0 *x;
+            Pokemon *x;
             if (IsCharacterHandleValid(r) != 0) {
-                x = (UnkStruct_020346f0 *) r->mCharacter.mUnk_00;
+                x = (Pokemon *) r->mCharacter.mUnk_00;
             } else {
                 x = 0;
             }

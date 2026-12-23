@@ -110,7 +110,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
     i = 0;
     object->mShape.mPos = *newPosition;
     for (other = gCollisionListPointer->mHead; other != NULL; other = other->mNext) {
-        UnkStruct_020346f0 *owner;
+        Pokemon *owner;
         s32 distance;
         if (other == object) {
             continue;
@@ -121,14 +121,14 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
         if ((other->mFlags & 0x20) == 0) {
             continue;
         }
-        owner = (UnkStruct_020346f0 *) other->mOwner;
+        owner = (Pokemon *) other->mOwner;
         if (owner == NULL) {
             continue;
         }
         if ((owner->mUnk_418 & 0xe000) != 0) {
             continue;
         }
-        if (owner->vfunc_53() != 0) {
+        if (owner->func_02002408() != 0) {
             continue;
         }
         if (other->mKindBits != 2) {
@@ -142,7 +142,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
                 continue;
             }
         }
-        Vec3 ownerPosition = *owner->vfunc_76();
+        Vec3 ownerPosition = *owner->vfunc_08();
         Vec3 ownerPrevPosition = owner->mUnk_390;
         Vec3 toNew;
         Vec3 otherPosition;

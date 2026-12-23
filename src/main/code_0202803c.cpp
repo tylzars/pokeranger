@@ -28,7 +28,7 @@
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    InitAnimPlayer(&mUnk_2a0);
+    InitAnimPlayer(&mAnim);
     InitBillboard(this);
 }
 
@@ -113,12 +113,12 @@ static inline Vec3 GetNumberMapOrigin(Map *p) {
     return p->mUnk_19ec;
 }
 
-void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, UnkStruct_020346f0 *character) {
+void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, Pokemon *character) {
     Vec3 mapOrigin;
     Vec3 *worldPos;
     if (character) {
         mapOrigin = GetNumberMapOrigin(data_020f44bc->mUnk_6f30);
-        worldPos = character->vfunc_76();
+        worldPos = character->vfunc_08();
         outPos->x = worldPos->x;
         outPos->y = worldPos->y;
         outPos->z = worldPos->z;
@@ -164,7 +164,7 @@ void ClampNumberPosition(Vec3 *pos, u32 value, BOOL hasMark) {
     }
 }
 
-void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, UnkStruct_020346f0 *character, s32 frames) {
+void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, Pokemon *character, s32 frames) {
     u32 i;
     number->mFlags |= CAPTURE_NUMBER_VISIBLE;
     for (i = 0; i < 4; i++) {
@@ -186,7 +186,7 @@ void StartCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number, UnkStruct_
 
 enum Unk020288b0A { Unk020288b0A_0 };
 
-void ShowCaptureNumber(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
+void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
     u32 i;
     u32 j;
     for (i = 0; i < 8; i++) {
@@ -194,7 +194,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
             continue;
         }
         Unk020288b0A k = (Unk020288b0A) mgr->mNumbers[i].mOwnerSerial;
-        if ((s32) k == *(s32 *) character->mUnk_04) {
+        if ((s32) k == character->CharacterHandleKey::mUnk_04) {
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0x3c);
             return;
         }
@@ -202,7 +202,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
     for (j = 0; j < 8; j++) {
         if (mgr->mNumbers[j].mOwner == NULL) {
             mgr->mNumbers[j].mOwner = character;
-            mgr->mNumbers[j].mOwnerSerial = *(s32 *) character->mUnk_04;
+            mgr->mNumbers[j].mOwnerSerial = character->CharacterHandleKey::mUnk_04;
             mgr->mNumbers[j].mFlags = 0;
             StartCaptureNumber(mgr, &mgr->mNumbers[j], character, 0x3c);
             return;
@@ -212,7 +212,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
 
 enum Unk02028814A { Unk02028814A_0 };
 
-void ShowCaptureOk(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
+void ShowCaptureOk(CaptureNumberMgr *mgr, Pokemon *character) {
     u32 i;
     Vec3 pos;
     for (i = 0; i < 8; i++) {
@@ -220,7 +220,7 @@ void ShowCaptureOk(CaptureNumberMgr *mgr, UnkStruct_020346f0 *character) {
             continue;
         }
         Unk02028814A k = (Unk02028814A) mgr->mNumbers[i].mOwnerSerial;
-        if ((s32) k == *(s32 *) character->mUnk_04) {
+        if ((s32) k == character->CharacterHandleKey::mUnk_04) {
             mgr->mNumbers[i].mFlags = CAPTURE_NUMBER_OK;
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0xf0);
             mgr->mNumbers[i].mScaleTimer = 0x34;
@@ -267,7 +267,7 @@ void AdvanceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, s32 last
     u32 i;
     for (i = 0; i <= lastDigit; i++) {
         Billboard *billboard = &number->mDigits[i];
-        if (IsAnimEnding(&billboard->mUnk_2a0, number->mDigits[i].mUnk_30) == 0) {
+        if (IsAnimEnding(&billboard->mAnim, number->mDigits[i].mUnk_30) == 0) {
             AdvanceBillboardAnim(billboard);
         }
         number->mDigits[i].mUnk_80 = -0x8000;
@@ -285,36 +285,36 @@ void SetCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center
         StartDivide(value, 1000);
         PlaceCaptureDigits(mgr, number, center, 3, hasMark);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[3].mUnk_2a0, number->mDigits[3].mUnk_30, quotient);
+        SetAnim(&number->mDigits[3].mAnim, number->mDigits[3].mUnk_30, quotient);
         StartDivide(remainder, 100);
         AdvanceCaptureDigits(mgr, number, 3, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[2].mUnk_2a0, number->mDigits[2].mUnk_30, quotient);
+        SetAnim(&number->mDigits[2].mAnim, number->mDigits[2].mUnk_30, quotient);
         StartDivide(remainder, 10);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mUnk_2a0, number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, remainder);
     } else if (value > 99) {
         StartDivide(value, 100);
         PlaceCaptureDigits(mgr, number, center, 2, hasMark);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[2].mUnk_2a0, number->mDigits[2].mUnk_30, quotient);
+        SetAnim(&number->mDigits[2].mAnim, number->mDigits[2].mUnk_30, quotient);
         StartDivide(remainder, 10);
         AdvanceCaptureDigits(mgr, number, 2, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mUnk_2a0, number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, remainder);
     } else if (value > 9) {
         StartDivide(value, 10);
         PlaceCaptureDigits(mgr, number, center, 1, hasMark);
         AdvanceCaptureDigits(mgr, number, 1, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mUnk_2a0, number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mAnim, number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, remainder);
     } else {
         PlaceCaptureDigits(mgr, number, center, 0, hasMark);
         AdvanceCaptureDigits(mgr, number, 0, scale);
-        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, number->mValue);
+        SetAnim(&number->mDigits[0].mAnim, number->mDigits[0].mUnk_30, number->mValue);
     }
 }
 
@@ -325,7 +325,7 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     s32 posY = number->mOkPosY;
     posZ = number->mDigits[0].mUnk_4c.z;
     Vec3 pos;
-    if (IsAnimEnding(&number->mOkBillboard.mUnk_2a0, number->mOkBillboard.mUnk_30) == 0) {
+    if (IsAnimEnding(&number->mOkBillboard.mAnim, number->mOkBillboard.mUnk_30) == 0) {
         AdvanceBillboardAnim(&number->mOkBillboard);
     }
     pos.x = posX;
@@ -343,7 +343,7 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     }
 }
 
-u8 UnkStruct_020346f0::func_020284c8() {
+u8 Pokemon::func_020284c8() {
     return mUnk_635;
 }
 
@@ -351,8 +351,8 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
     Vec3 pos;
     s32 remaining;
     s32 timer;
-    UnkStruct_020346f0 *owner = number->mOwner;
-    if (owner->mUnk_63d == 0 || owner->vfunc_36() != 0) {
+    Pokemon *owner = number->mOwner;
+    if (owner->mUnk_63d == 0 || owner->func_0200234c() != 0) {
         ResetCaptureNumber(mgr, number);
         return;
     }
@@ -475,7 +475,7 @@ void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {
     u32 flashTimer;
     if ((number->mFlags & CAPTURE_NUMBER_MARKED) != 0) {
         if (data_020f18c8->vfunc_24(0)) {
-            if (number->mOwner && number->mOwner->vfunc_33() == 11) {
+            if (number->mOwner && number->mOwner->func_02002340() == 11) {
                 color = 0x3ff;
             } else {
                 color = 0x3e0;

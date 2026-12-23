@@ -32,13 +32,13 @@ struct Unk02045748B : BillboardAnimator {
 };
 
 struct Unk02045748 {
-    Unk02045748(UnkStruct_020346f0 *b, s32 c);
+    Unk02045748(Pokemon *b, s32 c);
     static void *operator new(unsigned long a) {
         return AllocSegmentChain(a);
     }
 
     /* 0x000 */ const Unk02045748D *mData;
-    /* 0x004 */ UnkStruct_020346f0 *mOwner;
+    /* 0x004 */ Pokemon *mOwner;
     /* 0x008 */ Billboard *mBillboards[10];
     /* 0x030 */ Unk02007048B *mAnimations[2][4];
     /* 0x050 */ u16 mDistanceMoved;

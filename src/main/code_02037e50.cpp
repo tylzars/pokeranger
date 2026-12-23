@@ -43,7 +43,7 @@ static inline void RestAddHeadingStep(Vec3 *position, int step, int heading) {
 }
 
 // Keeps the sight action 48 target point beyond the found target.
-void UnkStruct_020346f0::UpdateOvershootTargetAndClearCount() {
+void Pokemon::UpdateOvershootTargetAndClearCount() {
     s32 heading;
     s32 distance;
     Vec3 targetPos;
@@ -52,8 +52,8 @@ void UnkStruct_020346f0::UpdateOvershootTargetAndClearCount() {
 
     if (mKind == 2 && GetSightAction() == 48) {
         if (func_02040868(this, &targetPos, &heading, &distance)) {
-            angle = vfunc_76()->x - targetPos.x;
-            deltaZ = vfunc_76()->z - targetPos.z;
+            angle = vfunc_08()->x - targetPos.x;
+            deltaZ = vfunc_08()->z - targetPos.z;
             angle = WrapRadians(FX_Atan2(angle, deltaZ));
             Vec3 position = targetPos;
             RestAddHeadingStep(&position, 0xa000, angle);
@@ -69,7 +69,7 @@ void UnkStruct_020346f0::UpdateOvershootTargetAndClearCount() {
 }
 
 // Rest state on the ground: waits until the rest ends.
-void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
+void Pokemon::UpdateGroundRestState(Vec3 *move) {
     s32 moveKind;
     s32 minFrames;
 
@@ -137,7 +137,7 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
             mStep = 2;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mUnk_38)) {
+            if (IsAnimEnding(&mAnim, mUnk_30)) {
                 SetAnimation(0);
                 if (mUnk_625) {
                     SetCollisionEnabled(1);
@@ -177,9 +177,9 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
     }
 }
 
-int UnkStruct_020346f0::ShouldEndRest() {
+int Pokemon::ShouldEndRest() {
     if (mKind == 0) {
-        if (IsNoRestPosition(vfunc_76())) {
+        if (IsNoRestPosition(vfunc_08())) {
             return TRUE;
         }
     } else if (mKind == 2) {
@@ -190,7 +190,7 @@ int UnkStruct_020346f0::ShouldEndRest() {
     return FALSE;
 }
 
-int UnkStruct_020346f0::TryStartRestAction() {
+int Pokemon::TryStartRestAction() {
     u32 roll;
 
     if (mKind == 2 && GetIdleAction() == 30 && mIdleActionTimer == 0) {
@@ -223,7 +223,7 @@ int UnkStruct_020346f0::TryStartRestAction() {
 }
 
 // Rest state in the air: bobs until the rest ends.
-void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
+void Pokemon::UpdateAirRestState(Vec3 *move) {
     s32 heading;
     s32 limit;
 
@@ -259,12 +259,12 @@ void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
         case 1:
             move->y = NextBobOffset(GetWalkSpeed());
             if (move->y < 0) {
-                if (move->y + vfunc_76()->y <= 0) {
+                if (move->y + vfunc_08()->y <= 0) {
                     move->y = 0;
                 }
             }
             if (move->y > 0) {
-                if (move->y + vfunc_76()->y > mTargetHeight) {
+                if (move->y + vfunc_08()->y > mTargetHeight) {
                     move->y = 0;
                 }
             }

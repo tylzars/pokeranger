@@ -17,7 +17,7 @@ void func_020448fc(s32 a) {
     StartShakePattern(&data_020f44bc->mUnk_6f2c->mUnk_1948, a);
 }
 
-void func_020448d8(s32 a, UnkStruct_020346f0 *b) {
+void func_020448d8(s32 a, Pokemon *b) {
     RemoveMemberCharacter(&gGameData->mParties[a], (Unk02003260A *) b);
 }
 

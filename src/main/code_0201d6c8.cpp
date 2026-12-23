@@ -889,21 +889,21 @@ s32 ModeMgr::func_v79(s32 player) {
     return 0;
 }
 
-s32 ModeMgr::func_v78(s32 player, UnkStruct_020346f0 *character) {
+s32 ModeMgr::func_v78(s32 player, Pokemon *character) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v78(player, character);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v77(s32 player, UnkStruct_020346f0 *character, s32 entryKind) {
+s32 ModeMgr::func_v77(s32 player, Pokemon *character, s32 entryKind) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v77(player, character, entryKind);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v76(s32 player, UnkStruct_020346f0 *character) {
+s32 ModeMgr::func_v76(s32 player, Pokemon *character) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v76(player, character);
     }
@@ -1054,7 +1054,7 @@ s32 ModeMgr::func_v53(UnkStruct_0201f3d0 *request) {
     return 0;
 }
 
-UnkStruct_0201f3d0 ModeMgr::func_v50(Vec3 *pos, UnkStruct_020346f0 *character) {
+UnkStruct_0201f3d0 ModeMgr::func_v50(Vec3 *pos, Pokemon *character) {
     return mUnk_00064 != NULL ? mUnk_00064->func_v50(pos, character) : func_v50(pos, character);
 }
 
@@ -1135,7 +1135,7 @@ s32 ModeMgr::OpenPlayerCaptureMenu(s32 a) {
     return 0;
 }
 
-s32 ModeMgr::func_v38(s32 player, UnkStruct_020346f0 *character) {
+s32 ModeMgr::func_v38(s32 player, Pokemon *character) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v38(player, character);
     }
@@ -1176,15 +1176,15 @@ s32 ModeMgr::func_v33(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeMgr::func_v32(s32 player, s32 messageId, UnkStruct_020346f0 *firstCharacter,
-                      UnkStruct_020346f0 *secondCharacter, UnkStruct_020346f0 *thirdCharacter) {
+s32 ModeMgr::func_v32(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
+                      Pokemon *thirdCharacter) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v32(player, messageId, firstCharacter, secondCharacter, thirdCharacter);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v31(s32 player, UnkStruct_020346f0 *firstCharacter, UnkStruct_020346f0 *secondCharacter) {
+s32 ModeMgr::func_v31(s32 player, Pokemon *firstCharacter, Pokemon *secondCharacter) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v31(player, firstCharacter, secondCharacter);
     }
@@ -1280,7 +1280,7 @@ s32 ModeMgr::func_v14(s32 player, s32 mapId, const char *recordName, s32 exitKin
     return 0;
 }
 
-s32 ModeMgr::func_v15(s32 player, s32 mapId, UnkStruct_020346f0 *character, u8 fades, u8 isolatesCharacter) {
+s32 ModeMgr::func_v15(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v15(player, mapId, character, fades, isolatesCharacter);
     }
@@ -1437,15 +1437,15 @@ s32 ModeBase::func_v79(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v78(s32 player, UnkStruct_020346f0 *character) {
+s32 ModeBase::func_v78(s32 player, Pokemon *character) {
     return 0;
 }
 
-s32 ModeBase::func_v77(s32 player, UnkStruct_020346f0 *character, s32 entryKind) {
+s32 ModeBase::func_v77(s32 player, Pokemon *character, s32 entryKind) {
     return 0;
 }
 
-s32 ModeBase::func_v76(s32 player, UnkStruct_020346f0 *character) {
+s32 ModeBase::func_v76(s32 player, Pokemon *character) {
     return 0;
 }
 
@@ -1517,7 +1517,7 @@ s32 ModeBase::func_v53(UnkStruct_0201f3d0 *request) {
     return 0;
 }
 
-UnkStruct_0201f3d0 ModeBase::func_v50(Vec3 *pos, UnkStruct_020346f0 *character) {
+UnkStruct_0201f3d0 ModeBase::func_v50(Vec3 *pos, Pokemon *character) {
     return UnkStruct_0201f3d0();
 }
 
@@ -1565,7 +1565,7 @@ s32 ModeBase::OpenPlayerCaptureMenu(s32 a) {
     return 0;
 }
 
-s32 ModeBase::func_v38(s32 player, UnkStruct_020346f0 *character) {
+s32 ModeBase::func_v38(s32 player, Pokemon *character) {
     return 0;
 }
 
@@ -1587,12 +1587,12 @@ s32 ModeBase::func_v33(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeBase::func_v32(s32 player, s32 messageId, UnkStruct_020346f0 *firstCharacter,
-                       UnkStruct_020346f0 *secondCharacter, UnkStruct_020346f0 *thirdCharacter) {
+s32 ModeBase::func_v32(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
+                       Pokemon *thirdCharacter) {
     return 0;
 }
 
-s32 ModeBase::func_v31(s32 player, UnkStruct_020346f0 *firstCharacter, UnkStruct_020346f0 *secondCharacter) {
+s32 ModeBase::func_v31(s32 player, Pokemon *firstCharacter, Pokemon *secondCharacter) {
     return 0;
 }
 
@@ -1644,7 +1644,7 @@ s32 ModeBase::func_v14(s32 player, s32 mapId, const char *recordName, s32 exitKi
     return 0;
 }
 
-s32 ModeBase::func_v15(s32 player, s32 mapId, UnkStruct_020346f0 *character, u8 fades, u8 isolatesCharacter) {
+s32 ModeBase::func_v15(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
     return 0;
 }
 

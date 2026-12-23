@@ -24,13 +24,17 @@
 #include "main/code_02044934.h"
 #include "main/code_020b132c.h"
 #include "main/code_020027b8.h"
+#include "main/hsn.h"
+#include "main/code_02002398.h"
+#include "main/code_0202cb30.h"
 
 struct SaveData;
+struct Unk02040018S;
 struct CaptureLine;
 struct Unk0203f27cB;
 
 class UnkStruct_0201f3d0;
-class UnkStruct_020346f0;
+class Pokemon;
 struct Yakumono;
 struct SegmentChain;
 
@@ -46,13 +50,13 @@ struct Unk020346f0E {
 };
 
 struct PokemonList {
-    PokemonList(UnkStruct_020346f0 *a)
+    PokemonList(Pokemon *a)
         : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
           mLastStaggerNumber(0), mOddStaggerCount(0), mEvenStaggerCount(0) {}
 
-    UnkStruct_020346f0 *func_ov002_02105fe8();
+    Pokemon *func_ov002_02105fe8();
 
-    /* 0x00 */ UnkStruct_020346f0 *mFirst;
+    /* 0x00 */ Pokemon *mFirst;
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUpdateCount;
     /* 0x0c */ u8 mDiscLatch;
@@ -132,7 +136,7 @@ public:
     virtual s32 vfunc_28(s32 a);
     virtual void vfunc_29(s32 a, s32 b);
     virtual s32 vfunc_30(s32 a, s32 b, void *c);
-    virtual s32 vfunc_31(s32 a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c);
+    virtual s32 vfunc_31(s32 a, Pokemon *b, Pokemon *c);
     virtual s32 vfunc_32(s32 a, s32 b, void *c, void *d, void *e);
     virtual s32 vfunc_33(s32 a, s32 b);
     virtual s32 vfunc_34(s32 a, s32 b);
@@ -177,9 +181,9 @@ public:
     virtual s32 vfunc_73(s32 a);
     virtual void vfunc_74(s32 a, s32 b);
     virtual void vfunc_75(s32 a, s32 b);
-    virtual s32 vfunc_76(s32 a, UnkStruct_020346f0 *b);
-    virtual void vfunc_77(s32 a, UnkStruct_020346f0 *b, s32 c);
-    virtual void vfunc_78(int a, UnkStruct_020346f0 *b);
+    virtual s32 vfunc_76(s32 a, Pokemon *b);
+    virtual void vfunc_77(s32 a, Pokemon *b, s32 c);
+    virtual void vfunc_78(int a, Pokemon *b);
     virtual void vfunc_79(int a);
     virtual void vfunc_80(s32 a);
     virtual void vfunc_81(s32 a);
@@ -229,218 +233,72 @@ public:
     /* 14608 */ u8 mUnk_14608;
 };
 
-class UnkStruct_020346f0 {
+class Pokemon : public Character, public HSN::ObjLink<Pokemon> {
 public:
-    virtual ~UnkStruct_020346f0();
-    virtual int vfunc_2();
+    static void operator delete(void *a) {}
+    Pokemon(Unk02040018S *b, Map *c);
+    virtual ~Pokemon();
+    virtual void func_v2(CollCommon *a);
+    virtual s32 func_02002290();
+    virtual s32 func_020022a4();
+    virtual s32 func_0200231c();
+    virtual s32 func_0200232c();
+    virtual u32 func_02002340();
+    virtual void func_020023b8();
+    virtual void func_02002400();
+    virtual s32 func_02002410();
+    virtual void func_0200455c();
+    virtual Vec3 func_02002434();
+    virtual void func_020024ac(HitArea *a);
+    virtual s32 func_020024d0(s32 a);
+    virtual void func_020024e4();
+    virtual void func_020024e8(s32 a);
+    virtual s32 func_020022ac();
+    virtual s32 func_020022cc();
+    virtual s32 func_020022e4();
+    virtual s32 func_020022ec();
+    virtual s32 func_020022f0();
+    virtual s32 func_020022f4();
+    virtual u32 func_02002300();
+    virtual s32 func_02002304();
+    virtual s32 func_02002308();
+    virtual s32 func_0200230c(s32 a, s32 b);
+    virtual s32 func_02002310();
+    virtual s32 func_02002314();
+    virtual s32 func_02002320();
+    virtual s32 func_02002330();
+    virtual s32 func_02002334();
+    virtual s32 func_02002338(s32 a, s32 b);
+    virtual s32 func_02002344();
+    virtual s32 func_02002348();
+    virtual s32 func_0200234c();
+    virtual void func_02002350();
+    virtual void func_02002404();
+    virtual s32 func_02002408();
+    virtual s32 func_0200240c();
+    virtual void func_02002414(s32 a, s32 b, s32 c);
+    virtual s32 func_02002418(s32 a, s32 b, s32 c);
+    virtual void func_0200241c(s32 a, s32 b);
+    virtual void func_02002420(s32 a, s32 b, s32 c);
+    virtual void func_02002424();
+    virtual void func_02002428();
+    virtual void func_0200242c();
+    virtual void func_v63(s32 a, s32 b);
+    virtual s32 func_v70(s32 a, s32 b);
+    virtual void func_020024b0();
+    virtual s32 func_020024b4(s32 a);
+    virtual s32 func_02003e88(s32 a);
+    virtual Unk02007048B **func_020023fc();
+    virtual void func_02002494(s32 a);
+    virtual s32 func_020024a0();
+    virtual void func_0200465c();
     virtual s32 vfunc_3();
-    virtual int vfunc_4();
-    virtual s32 vfunc_5();
-    virtual s32 vfunc_6();
-    virtual int vfunc_7();
-    virtual s32 vfunc_8();
-    virtual void vfunc_9();
-    virtual s32 vfunc_10();
-    virtual s32 vfunc_11();
-    virtual int vfunc_12();
-    virtual int vfunc_13();
+    virtual s32 vfunc_7();
     virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual u32 vfunc_17();
-    virtual int vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual s32 vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual u32 vfunc_33();
-    virtual s32 vfunc_34();
-    virtual s32 vfunc_35();
-    virtual s32 vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual Vec3 vfunc_39(s32 a);
-    virtual void vfunc_40();
-    virtual int vfunc_41();
-    virtual Vec3 vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual void vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual Unk02007048B **vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual s32 vfunc_53();
-    virtual s32 vfunc_54();
-    virtual void vfunc_55();
-    virtual s32 vfunc_56();
-    virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
-    virtual void vfunc_60();
-    virtual void vfunc_61();
-    virtual void vfunc_62();
-    virtual void vfunc_63();
-    virtual void vfunc_64();
-    virtual void vfunc_65();
-    virtual void vfunc_66();
-    virtual void vfunc_67();
-    virtual void vfunc_68();
-    virtual void vfunc_69();
-    virtual void vfunc_70();
-    virtual void vfunc_71();
-    virtual void vfunc_72();
-    virtual void vfunc_73();
-    virtual void vfunc_74(const Vec3 &a);
-    virtual void vfunc_75(s32 a, s32 b, s32 c);
-    virtual Vec3 *vfunc_76();
-    virtual void vfunc_77(s32 a);
-    virtual s32 vfunc_78();
-    virtual s32 vfunc_79();
-    virtual Vec3 *vfunc_80();
-    virtual void vfunc_81();
-    virtual void vfunc_82();
-    virtual void vfunc_83(struct HitArea *a);
-    virtual void vfunc_84();
-    virtual void vfunc_85();
-    virtual void vfunc_86();
-    virtual void vfunc_87(s32 a);
-    virtual void vfunc_88();
-    virtual void vfunc_89();
-    virtual void vfunc_90(UnkStruct_020346f0 *a);
-    virtual void vfunc_91(UnkStruct_020346f0 *a);
-    virtual void vfunc_92();
-    virtual void vfunc_93();
-    virtual void vfunc_94(Vec3 *a);
-    virtual void vfunc_95();
-    virtual void vfunc_96();
-    virtual void vfunc_97();
-    virtual void vfunc_98();
-    virtual s32 vfunc_99();
 
-    void func_020346f0(Vec3 *p);
-    void func_020349a8(Vec3 *p);
-    void func_020349d4(Vec3 *p);
-    void func_02034a44(Vec3 *p);
-    int func_02034ab0();
-    int func_02034ac8();
-    void func_02034bcc(Vec3 *p);
-    void func_02034ca0(Vec3 *p);
-    void func_02034de8(Vec3 *p);
-    void func_02034f78(Vec3 *p);
-    void func_0203515c(Vec3 *p);
-    void func_02035230(Vec3 *p);
-    void func_0203526c(Vec3 *p);
-    void func_ov002_020fdb6c(Yakumono *b);
-    Vec3 func_ov002_020fdb98(Yakumono *b);
-    s32 func_ov002_02105fc0();
-    UnkStruct_020346f0 *func_ov002_02105fdc();
-    s32 func_ov002_02105fec();
-    u8 func_ov002_0210619c();
-    UnkStruct_020346f0 *func_ov002_021061a8();
-
-    /* 04 */ u8 mUnk_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[0x9];
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16[0x22];
-    /* 38 */ void *mUnk_38;
-    /* 3c */ u8 mUnk_3c[0x3c];
-    /* 78 */ Vec3 mUnk_78;
-    /* 84 */ u16 mUnk_84;
-    /* 86 */ u16 mUnk_86;
-    /* 88 */ u16 mUnk_88;
-    /* 8a */ s16 mUnk_8a;
-    /* 8c */ u16 mUnk_8c;
-    /* 8e */ u8 mUnk_8e[0x12];
-    /* a0 */ u8 mUnk_a0;
-    /* a1 */ u8 mUnk_a1;
-    /* a2 */ u16 mUnk_a2;
-    /* a4 */ u16 mUnk_a4;
-    /* a6 */ u8 mUnk_a6[0x202];
-    /* 2a8 */ u8 mAnim[0x2];
-    /* 2aa */ s16 mUnk_2aa;
-    /* 2ac */ s16 mUnk_2ac;
-    /* 2ae */ u8 mUnk_2ae[0x4];
-    /* 2b2 */ s16 mUnk_2b2;
-    /* 2b4 */ s16 mUnk_2b4;
-    /* 2b6 */ s8 mUnk_2b6;
-    /* 2b7 */ u8 mUnk_2b7;
-    /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ u8 mUnk_2bc;
-    /* 2bd */ u8 mUnk_2bd;
-    /* 2be */ u8 mUnk_2be;
-    /* 2bf */ u8 mUnk_2bf;
-    /* 2c0 */ u8 mUnk_2c0[0x38];
-    /* 2f8 */ class Map *mUnk_2f8;
-    /* 2fc */ MapColl mUnk_2fc;
-    /* 344 */ Unk02045a44B mUnk_344;
-    /* 354 */ s32 mUnk_354;
-    /* 358 */ s32 mUnk_358;
-    /* 35c */ s32 mUnk_35c;
-    /* 360 */ s32 mUnk_360;
-    /* 364 */ s32 mUnk_364;
-    /* 368 */ s32 mUnk_368;
-    /* 36c */ u8 mUnk_36c[0x4];
-    /* 370 */ Vec3 mUnk_370;
-    /* 37c */ u8 mUnk_37c[0x14];
-    /* 390 */ Vec3 mUnk_390;
-    /* 39c */ u8 mUnk_39c[0xc];
-    /* 3a8 */ s32 mUnk_3a8;
-    /* 3ac */ s32 mUnk_3ac;
-    /* 3b0 */ s32 mUnk_3b0;
-    /* 3b4 */ Vec3 mUnk_3b4;
-    /* 3c0 */ u8 mUnk_3c0[0xc];
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ s32 mUnk_3d8;
-    /* 3dc */ s32 mUnk_3dc;
-    /* 3e0 */ u8 mUnk_3e0[0x8];
-    /* 3e8 */ s32 mUnk_3e8;
-    /* 3ec */ u8 mUnk_3ec[0x8];
-    /* 3f4 */ s32 mFacing;
-    /* 3f8 */ s32 mAnimation;
-    /* 3fc */ u8 mUnk_3fc[0x8];
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ u8 mUnk_408[0x4];
-    /* 40c */ u16 mUnk_40c;
-    /* 40e */ u16 mUnk_40e;
-    /* 410 */ u16 mUnk_410;
-    /* 412 */ u8 mUnk_412;
-    /* 413 */ u8 mUnk_413[0x5];
-    /* 418 */ u32 mUnk_418;
-    /* 41c */ u8 mUnk_41c[3];
-    /* 41f */ u8 mAlpha;
-    /* 420 */ u8 mUnk_420[0x3c];
-    /* 45c */ CachedDataFileRef mUnk_45c;
-    /* 460 */ u8 mUnk_460[0x4];
-    /* 464 */ s32 mUnk_464;
-    /* 468 */ s32 mUnk_468;
-    /* 46c */ u8 mUnk_46c[0x4];
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ s32 mUnk_474;
-    /* 478 */ u16 mUnk_478;
-    /* 47a */ u8 pad_47a[0x6];
-    /* 480 */ s32 mUnk_480;
-    /* 484 */ s32 mUnk_484;
-    /* 488 */ UnkStruct_020346f0 *mUnk_488;
     /* 48c */ PokemonList *mList;
-    /* 490 */ UnkStruct_020346f0 *mNext;
-    /* 494 */ UnkStruct_020346f0 *mUnk_494;
+    /* 490 */ Pokemon *mNext;
+    /* 494 */ Pokemon *mUnk_494;
     /* 498 */ struct SegmentChain *mSegmentChain;
     /* 49c */ s32 mUnk_49c;
     /* 4a0 */ u32 mKind;
@@ -482,7 +340,7 @@ public:
     /* 5f4 */ s32 mUnk_5f4;
     /* 5f8 */ Vec3 mHomePosition;
     /* 604 */ s32 mBaseFallAccel;
-    /* 608 */ UnkStruct_020346f0 *mOtherObject;
+    /* 608 */ Pokemon *mOtherObject;
     /* 60c */ u8 mUnk_60c[0x4];
     /* 610 */ PolygonEffectRef mUnk_610;
     /* 618 */ u16 mState;
@@ -626,6 +484,27 @@ public:
     /* 730 */ u8 mHistoryIndex;
     /* 731 */ u8 mUnk_731[0x3];
     /* 734 */ Vec3 mPositionHistory[41];
+
+    void func_020346f0(Vec3 *p);
+    void func_020349a8(Vec3 *p);
+    void func_020349d4(Vec3 *p);
+    void func_02034a44(Vec3 *p);
+    int func_02034ab0();
+    int func_02034ac8();
+    void func_02034bcc(Vec3 *p);
+    void func_02034ca0(Vec3 *p);
+    void func_02034de8(Vec3 *p);
+    void func_02034f78(Vec3 *p);
+    void func_0203515c(Vec3 *p);
+    void func_02035230(Vec3 *p);
+    void func_0203526c(Vec3 *p);
+    void func_ov002_020fdb6c(Yakumono *b);
+    Vec3 func_ov002_020fdb98(Yakumono *b);
+    s32 func_ov002_02105fc0();
+    Pokemon *func_ov002_02105fdc();
+    s32 func_ov002_02105fec();
+    u8 func_ov002_0210619c();
+    Pokemon *func_ov002_021061a8();
     void UpdateFollowerTargetState(Vec3 *p);
     void UpdateState42(Vec3 *p);
     void UpdateState41(Vec3 *p);
@@ -641,7 +520,7 @@ public:
     int GetGrowStepSize(int a);
     void UpdateGrowState(Vec3 *p);
     void UpdateState32(Vec3 *p);
-    UnkStruct_020346f0 *StateFindNearestFollower();
+    Pokemon *StateFindNearestFollower();
     u8 func_020284c8();
     void UpdateLandingState(Vec3 *b);
     void UpdateFadeMoveState(Vec3 *b);
@@ -858,8 +737,8 @@ public:
     u32 GetHitRate(u32 b);
     int TryStartActionState();
     int TryPickRandomTarget();
-    void func_0203f858(UnkStruct_020346f0 *b);
-    UnkStruct_020346f0 *FindNearestFollower();
+    void func_0203f858(Pokemon *b);
+    Pokemon *FindNearestFollower();
     int PickFollowerTargetState();
     int StartRunToViewEdge();
     void func_0203fb9c();
@@ -998,24 +877,26 @@ public:
     void GetMemberFollowPosition(s32 b, s32 c, Vec3 *d);
 };
 
+template <> void HSN::ObjLink<Pokemon>::func_v5();
+
 class Unk020519ccK {
 public:
-    Unk020519ccK(UnkStruct_020346f0 *a) : mUnk_00(a) {}
+    Unk020519ccK(Pokemon *a) : mUnk_00(a) {}
     ~Unk020519ccK() {
         while (mUnk_00 != 0) {
             delete mUnk_00;
         }
     }
 
-    UnkStruct_020346f0 *func_ov002_02106024();
+    Pokemon *func_ov002_02106024();
 
-    /* 00 */ UnkStruct_020346f0 *mUnk_00;
+    /* 00 */ Pokemon *mUnk_00;
 };
 
 extern UnkStruct_020f18c8 *data_020f18c8;
 extern s16 gSinCosTable[];
 
-static inline int func_02035760_inline2(UnkStruct_020346f0 *a, const Vec3 &b) {
+static inline int func_02035760_inline2(Pokemon *a, const Vec3 &b) {
     Vec3 g;
     g.x = b.x;
     g.y = b.y;
@@ -1023,7 +904,7 @@ static inline int func_02035760_inline2(UnkStruct_020346f0 *a, const Vec3 &b) {
     return a->GetPointHeading(&g);
 }
 
-static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
+static inline int func_02035760_inline(Pokemon *a, const Vec3 &b) {
     Vec3 g;
     g.x = b.x;
     g.y = b.y;
@@ -1031,8 +912,8 @@ static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
     return a->GetPointDistance(&g);
 }
 
-Vec3 func_02040480(UnkStruct_020346f0 *a, int b);
-Vec3 func_02040720(UnkStruct_020346f0 *a);
-int func_020403d0(UnkStruct_020346f0 *a);
-int func_02040444(UnkStruct_020346f0 *a);
-void func_02040518(UnkStruct_020346f0 *a);
+Vec3 func_02040480(Pokemon *a, int b);
+Vec3 func_02040720(Pokemon *a);
+int func_020403d0(Pokemon *a);
+int func_02040444(Pokemon *a);
+void func_02040518(Pokemon *a);

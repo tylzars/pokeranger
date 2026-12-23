@@ -4,7 +4,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::SetFacing(int facing) {
+void Pokemon::SetFacing(int facing) {
     int oldFacing = mFacing;
     if (mUnk_4cc != 0) {
         if (mAnimation == 3) {

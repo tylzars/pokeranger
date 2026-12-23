@@ -1,6 +1,6 @@
 #include "main/code_02042b68.h"
 
-s32 UnkStruct_020346f0::GetTurnSpeed() {
+s32 Pokemon::GetTurnSpeed() {
     s32 speed = mRecord->mTurnSpeed;
     if (mRunning != 0) {
         speed <<= 1;

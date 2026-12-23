@@ -97,7 +97,7 @@ class MapSpecial;
 
 struct Unk02048accH;
 class Map;
-class UnkStruct_020346f0;
+class Pokemon;
 class UnkStruct_02053f40;
 struct CaptureLine;
 struct SaveData;
@@ -410,7 +410,7 @@ public:
     virtual void vfunc_18(u8 a);
     virtual void vfunc_19(s32 a);
     virtual void vfunc_20();
-    virtual s32 vfunc_21(UnkStruct_020346f0 *a);
+    virtual s32 vfunc_21(Pokemon *a);
     virtual void vfunc_22();
     virtual s32 vfunc_23();
     virtual s32 vfunc_24();
@@ -451,7 +451,7 @@ public:
     virtual s32 vfunc_59();
     virtual void vfunc_60();
     virtual void vfunc_61();
-    virtual void vfunc_62(UnkStruct_020346f0 *a);
+    virtual void vfunc_62(Pokemon *a);
     virtual void vfunc_63();
     virtual void vfunc_64();
     virtual void vfunc_65();
@@ -470,7 +470,7 @@ public:
     virtual s32 vfunc_78();
     virtual void vfunc_79();
     virtual s32 vfunc_80(Unk02049e1cG **a);
-    virtual s32 vfunc_81(UnkStruct_020346f0 *a);
+    virtual s32 vfunc_81(Pokemon *a);
     virtual s32 vfunc_82();
     virtual void vfunc_83();
 
@@ -576,13 +576,13 @@ struct Unk02049e1cD {
 };
 
 struct Unk02049e1cG {
-    /* 00 */ UnkStruct_020346f0 *mUnk_00;
+    /* 00 */ Pokemon *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 
 struct Unk02049e1cB {
-    /* 00 */ UnkStruct_020346f0 *mUnk_00;
+    /* 00 */ Pokemon *mUnk_00;
     /* 04 */ Vec3 mUnk_04;
     /* 10 */ s16 mUnk_10;
     /* 12 */ u8 mUnk_12;
@@ -609,7 +609,7 @@ public:
     virtual void vfunc_18(u8 a);
     virtual void vfunc_19(s32 a);
     virtual void vfunc_20();
-    virtual s32 vfunc_21(UnkStruct_020346f0 *a);
+    virtual s32 vfunc_21(Pokemon *a);
     virtual void vfunc_22();
     virtual s32 vfunc_23();
     virtual s32 vfunc_24();
@@ -650,7 +650,7 @@ public:
     virtual s32 vfunc_59();
     virtual void vfunc_60();
     virtual void vfunc_61();
-    virtual void vfunc_62(UnkStruct_020346f0 *a);
+    virtual void vfunc_62(Pokemon *a);
     virtual void vfunc_63();
     virtual void vfunc_64();
     virtual void vfunc_65();
@@ -669,7 +669,7 @@ public:
     virtual s32 vfunc_78();
     virtual void vfunc_79();
     virtual s32 vfunc_80(Unk02049e1cG **a);
-    virtual s32 vfunc_81(UnkStruct_020346f0 *a);
+    virtual s32 vfunc_81(Pokemon *a);
     void func_ov002_020fe204();
     void func_ov002_020fe244();
 
@@ -724,7 +724,7 @@ public:
     /* 1b38 */ HSN::FgmHandle mUnk_1b38;
     /* 1b48 */ TimeBonusMgr *mUnk_1b48;
     /* 1b4c */ PokemonList mUnk_1b4c;
-    /* 1b70 */ UnkStruct_020346f0 *mUnk_1b70;
+    /* 1b70 */ Pokemon *mUnk_1b70;
     /* 1b74 */ u8 mUnk_1b74;
     /* 1b75 */ u8 mUnk_1b75;
     /* 1b76 */ u8 mUnk_1b76;
@@ -814,7 +814,7 @@ void func_0204dda8(MapSnatch *a);
 void func_0204dee8(MapSnatch *a);
 
 struct Unk0204e0a4A {
-    /* 00 */ UnkStruct_020346f0 *mUnk_00;
+    /* 00 */ Pokemon *mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ s16 mUnk_08;

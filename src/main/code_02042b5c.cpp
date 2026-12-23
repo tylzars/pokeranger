@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-u8 UnkStruct_020346f0::ShouldTurnFirst() {
+u8 Pokemon::ShouldTurnFirst() {
     return mRecord->mTurnsFirst;
 }

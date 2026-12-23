@@ -2,8 +2,8 @@
 #include "main/code_02040fe0.h"
 
 // Resets the per-action flags and values to their starting values.
-void UnkStruct_020346f0::ResetActionFields() {
-    mUnk_2b6 = 1;
+void Pokemon::ResetActionFields() {
+    mAnim.mStepsPerCall = 1;
     SetTouchable(1);
     mRunning = FALSE;
     mFootstepsEnabled = 0;
@@ -18,15 +18,15 @@ void UnkStruct_020346f0::ResetActionFields() {
     mHoldRest = FALSE;
     mRepeatRemaining = mRecord->mUnk_28->mRepeatCount;
     if (mKind == 0) {
-        mUnk_2be = 1;
+        mUnk_06 = 1;
         return;
     }
     if (mKind == 2) {
         if (mMoveKind == 0x22) {
             mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
-            mUnk_2be = 2;
+            mUnk_06 = 2;
         } else {
-            mUnk_2be = 0;
+            mUnk_06 = 0;
         }
         mUnk_62c = mRecord->mUnk_24->mUnk_09;
         mUnk_628 = 1;

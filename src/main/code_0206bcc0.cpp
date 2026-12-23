@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void StopFollowEffectsByOwner(Unk020519ccH *manager, UnkStruct_020346f0 *owner) {
+void StopFollowEffectsByOwner(Unk020519ccH *manager, Pokemon *owner) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;

@@ -1,6 +1,6 @@
 #include "main/code_0203a91c.h"
 
-void UnkStruct_020346f0::AddHeadingStep(Vec3 *move, int length, int angle) {
+void Pokemon::AddHeadingStep(Vec3 *move, int length, int angle) {
     s32 trig;
     s32 index;
 

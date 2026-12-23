@@ -1,6 +1,6 @@
 #include "main/code_02042c50.h"
 
-u8 UnkStruct_020346f0::GetHeightChangeChance() {
+u8 Pokemon::GetHeightChangeChance() {
     s32 kind = mKind;
     if (kind == 0) {
         return mRecord->mUnk_2c->mHeightChangeChance;

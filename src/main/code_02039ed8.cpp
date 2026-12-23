@@ -5,7 +5,7 @@
 #include "main/code_0203fcf4.h"
 
 // Only faces the target; state 43 until near.
-u16 UnkStruct_020346f0::AdvanceFacingMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceFacingMove(Vec3 *move, int speed) {
     mHeading = GetTargetHeading();
     FaceHeading();
     if (GetTargetDistance() < speed * 2) {

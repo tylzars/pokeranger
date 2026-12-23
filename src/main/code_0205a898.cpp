@@ -174,9 +174,9 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
             }
             if (character != NULL) {
                 if (option->mUnk_08 == 2) {
-                    ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(0);
+                    ((Pokemon *) character)->SetIgnoresHomeArea(0);
                 } else if (option->mUnk_08 == 1) {
-                    ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(1);
+                    ((Pokemon *) character)->SetIgnoresHomeArea(1);
                 }
             }
         } else {
@@ -291,9 +291,9 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
                         character->mUnk_418 |= 0x200000;
                     }
                     if ((spawn->mFlags & 0x10) != 0) {
-                        ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(0);
+                        ((Pokemon *) character)->SetIgnoresHomeArea(0);
                     } else if ((spawn->mFlags & 0x20) != 0) {
-                        ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(1);
+                        ((Pokemon *) character)->SetIgnoresHomeArea(1);
                     }
                 }
             } else if (spawn->mYakumonoId != 0) {
@@ -446,9 +446,9 @@ Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 
     params.mUnk_2a = 0;
     character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
     if (mode == 1) {
-        ((UnkStruct_020346f0 *) character)->SetState21();
+        ((Pokemon *) character)->SetState21();
     } else if (mode == 2) {
-        ((UnkStruct_020346f0 *) character)->SetState21WithAngle(GetDirectionAngle(direction));
+        ((Pokemon *) character)->SetState21WithAngle(GetDirectionAngle(direction));
     }
     index = character->vfunc_1c();
     if (map->mUnk_1a38 != NULL) {
@@ -481,9 +481,9 @@ Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z
     params.mUnk_2a = 0;
     character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
     if (mode == 1) {
-        ((UnkStruct_020346f0 *) character)->SetState21WithBit6();
+        ((Pokemon *) character)->SetState21WithBit6();
     } else if (mode == 2) {
-        ((UnkStruct_020346f0 *) character)->SetState21WithBit7();
+        ((Pokemon *) character)->SetState21WithBit7();
     }
     index = character->vfunc_1c();
     if (map->mUnk_1a38 != NULL) {
@@ -514,7 +514,7 @@ Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 
     params.mUnk_2c = 0;
     params.mUnk_2a = 0;
     character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
-    ((UnkStruct_020346f0 *) character)->StartState18WithAngle(GetDirectionAngle(direction));
+    ((Pokemon *) character)->StartState18WithAngle(GetDirectionAngle(direction));
     index = character->vfunc_1c();
     if (map->mUnk_1a38 != NULL) {
         map->mUnk_1a38[index] = map->mUnk_1a38[index] & 1;

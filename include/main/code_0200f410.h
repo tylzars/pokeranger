@@ -117,7 +117,7 @@ public:
     virtual Vec3 func_02002434();
     virtual void func_02002458(s32 a, s32 b, s32 c);
     virtual void func_020024b0();
-    virtual s32 func_020024cc();
+    virtual s32 func_020024cc(Character *a);
     virtual void func_020024e4();
     virtual void func_020024f8(s32 a);
     virtual s32 func_02002524();

@@ -135,7 +135,7 @@ void Yakumono::func_020023b8() {
                 break;
             }
             if (mUnk_51c->mUnk_10 != 0) {
-                if (IsAnimEnding(&mUnk_2a0, Billboard::mUnk_30) == 0) {
+                if (IsAnimEnding(&mAnim, Billboard::mUnk_30) == 0) {
                     break;
                 }
             }
@@ -231,11 +231,11 @@ void Yakumono::func_020023b8() {
                     v3.mUnk_2a = 0;
                     v1 = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v3, MapAccess::mUnk_00);
                     if (func_02092d04_inline(this)) {
-                        ((UnkStruct_020346f0 *) v1)->SetState42();
+                        ((Pokemon *) v1)->SetState42();
                     } else if (mUnk_5d4[i].mUnk_1a == 1) {
-                        ((UnkStruct_020346f0 *) v1)->StartState18WithAngle(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
+                        ((Pokemon *) v1)->StartState18WithAngle(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     } else if (mUnk_5d4[i].mUnk_1a == 2) {
-                        ((UnkStruct_020346f0 *) v1)->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
+                        ((Pokemon *) v1)->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     }
                     if (func_02002318() != 0) {
                         if (mUnk_51c->mUnk_1f != 0) {

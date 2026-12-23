@@ -9,7 +9,7 @@
 #pragma thumb on
 
 void UpdateSegmentHitAreas(SegmentChain *chain) {
-    if (chain->mOwner->vfunc_2() == 5) {
+    if (chain->mOwner->func_02002290() == 5) {
         return;
     }
     SegmentHitAreaDef *areaDef = chain->mData->mHitAreaDefs;
@@ -17,7 +17,7 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
     s32 distance = 0;
     s32 capturable = chain->mOwner->IsCapturableNow();
     s32 strength;
-    if (chain->mOwner->mUnk_2be == 2) {
+    if (chain->mOwner->mUnk_06 == 2) {
         strength = ~0;
     } else {
         strength = 0;
@@ -36,7 +36,7 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
             if ((chain->mFlags & 0x10) != 0 && capturable != 0) {
                 Vec3 position = *GetTrailPoint(chain, (distance - chain->mHeadDistance) >> 11);
                 if (strength == ~0) {
-                    if (chain->mOwner->vfunc_2() != 3) {
+                    if (chain->mOwner->func_02002290() != 3) {
                         strength = chain->mOwner->mUnk_6a0;
                     } else {
                         strength = 0;

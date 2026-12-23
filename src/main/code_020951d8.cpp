@@ -59,8 +59,8 @@ void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c) {
     u.x += a->mUnk_4e << 9;
     u.y += a->mUnk_50 << 9;
     if (b->MapAccess::mUnk_00 != 0) {
-        SetEffectHandle(&e, SpawnEffect(&b->MapAccess::mUnk_00->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0, &u,
-                                        0xffff, 16, 0, 6));
+        SetEffectHandle(&e,
+                        SpawnEffect(&b->MapAccess::mUnk_00->mUnk_19b0, c, (Pokemon *) b, &v, 0, &u, 0xffff, 16, 0, 6));
         if (IsEffectAlive(&e)) {
             a->mUnk_20 = a->mUnk_20 + 1;
             if (a->mUnk_20 == 3) {

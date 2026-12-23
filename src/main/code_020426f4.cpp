@@ -9,7 +9,7 @@
 #pragma thumb on
 
 // Shows one of two effects for a rate above or below 100 percent.
-void UnkStruct_020346f0::SpawnRateEffect(s32 kind) {
+void Pokemon::SpawnRateEffect(s32 kind) {
     Unk0206a318C effectUp;
     Unk0206a318C effectDown;
     Vec3 offset;
@@ -17,7 +17,7 @@ void UnkStruct_020346f0::SpawnRateEffect(s32 kind) {
     s32 rate;
     if (mKind == 2 && RemapKind(kind) != 0x12 && kind != 0 && kind != 0xb) {
         SetVec(&offset, 0, GetEffectHeight(), 0xb);
-        position = *vfunc_76();
+        position = *vfunc_08();
         rate = GetPercentAgainstKind(kind);
         if (rate > 100) {
             SpawnPlainEffect(&effectUp, this, 0x18a, &position, 0, &offset, 0xffff);
@@ -27,18 +27,18 @@ void UnkStruct_020346f0::SpawnRateEffect(s32 kind) {
     }
 }
 
-void UnkStruct_020346f0::SpawnEffect53Pair() {
+void Pokemon::SpawnEffect53Pair() {
     Unk0206a318C baseHandle;
     Unk0206a318C largeHandle;
     Unk0206a318C smallHandle;
     Unk0206a318C middleHandle;
     Vec3 basePosition;
     Vec3 sizedPosition;
-    Vec3 *source = vfunc_76();
-    SetVec(&basePosition, source->x, 0, vfunc_76()->z);
+    Vec3 *source = vfunc_08();
+    SetVec(&basePosition, source->x, 0, vfunc_08()->z);
     SpawnPlainEffect(&baseHandle, this, 0x53, &basePosition, 0, 0, 0xffff);
-    source = vfunc_76();
-    SetVec(&sizedPosition, source->x, 0, vfunc_76()->z + 1);
+    source = vfunc_08();
+    SetVec(&sizedPosition, source->x, 0, vfunc_08()->z + 1);
     if (IsLargeSize()) {
         SpawnPlainEffect(&largeHandle, this, 0x5d, &sizedPosition, 0, 0, 0xffff);
     } else if (IsSmallSize()) {
@@ -48,7 +48,7 @@ void UnkStruct_020346f0::SpawnEffect53Pair() {
     }
 }
 
-void UnkStruct_020346f0::SpawnEffect5fPair() {
+void Pokemon::SpawnEffect5fPair() {
     Unk0206a318C largeHandle;
     Unk0206a318C largeSecondHandle;
     Unk0206a318C smallHandle;
@@ -56,8 +56,8 @@ void UnkStruct_020346f0::SpawnEffect5fPair() {
     Unk0206a318C middleHandle;
     Unk0206a318C middleSecondHandle;
     Vec3 position;
-    Vec3 *source = vfunc_76();
-    SetVec(&position, source->x, 0, vfunc_76()->z + 1);
+    Vec3 *source = vfunc_08();
+    SetVec(&position, source->x, 0, vfunc_08()->z + 1);
     if (IsLargeSize()) {
         SpawnPlainEffect(&largeHandle, this, 0x60, &position, 0, 0, 0xffff);
         SpawnPlainEffect(&largeSecondHandle, this, 0x63, &position, 0, 0, 0xffff);
@@ -70,7 +70,7 @@ void UnkStruct_020346f0::SpawnEffect5fPair() {
     }
 }
 
-void UnkStruct_020346f0::SpawnNoticeEffect() {
+void Pokemon::SpawnNoticeEffect() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;
@@ -82,26 +82,26 @@ void UnkStruct_020346f0::SpawnNoticeEffect() {
             height = GetEffectHeight();
         }
         SetVec(&offset, 0, height, 6);
-        position = *vfunc_76();
+        position = *vfunc_08();
         SpawnPlainEffect(&effect, this, 0xbd, &position, 0, &offset, 0xffff);
         mNoticeEffectTimer = 60;
     }
 }
 
-void UnkStruct_020346f0::SpawnEffect77() {
+void Pokemon::SpawnEffect77() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 5);
-    position = *vfunc_76();
+    position = *vfunc_08();
     SpawnPlainEffect(&effect, this, 0x77, &position, 0, &offset, 0xffff);
 }
 
-void UnkStruct_020346f0::SpawnEffect79() {
+void Pokemon::SpawnEffect79() {
     Unk0206a318C effect;
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 5);
-    position = *vfunc_76();
+    position = *vfunc_08();
     SpawnPlainEffect(&effect, this, 0x79, &position, 0, &offset, 0xffff);
 }

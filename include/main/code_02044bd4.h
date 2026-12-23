@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020346f0;
+class Pokemon;
 struct Billboard;
 
 struct SegmentDef {
@@ -31,7 +31,7 @@ struct SegmentAnimator {
 // Chain of billboard segments placed along a ring of past positions.
 struct SegmentChain {
     /* 00 */ SegmentChainData *mData;
-    /* 04 */ UnkStruct_020346f0 *mOwner;
+    /* 04 */ Pokemon *mOwner;
     /* 08 */ struct Billboard *mBillboards[22];
     /* 60 */ s32 mHeadDistance;
     /* 64 */ u8 mTrailHead;

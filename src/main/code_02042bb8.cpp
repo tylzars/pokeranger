@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::GetMoveDistanceRange(s32 *b, s32 *c) {
+void Pokemon::GetMoveDistanceRange(s32 *b, s32 *c) {
     if (mKind == 0) {
         *b = mRecord->mUnk_2c->mMoveDistanceMin << 9;
         *c = mRecord->mUnk_2c->mMoveDistanceMax << 9;
@@ -16,7 +16,7 @@ void UnkStruct_020346f0::GetMoveDistanceRange(s32 *b, s32 *c) {
     }
 }
 
-u8 UnkStruct_020346f0::GetRandomTargetChance() {
+u8 Pokemon::GetRandomTargetChance() {
     if (mKind == 0) {
         return mRecord->mUnk_2c->mRandomTargetChance;
     }

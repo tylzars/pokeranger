@@ -10,8 +10,8 @@
 
 #pragma thumb off
 
-EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
-                           Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind) {
+EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, Pokemon *owner, Vec3 *pos, Vec3 *direction, Vec3 *offset,
+                           u16 duration, u16 targetMask, u16 strength, int endKind) {
     Unk020519ccH *manager = (Unk020519ccH *) managerPtr;
     EffectReqCsvRow *request;
     EffectEmitter *emitter;
