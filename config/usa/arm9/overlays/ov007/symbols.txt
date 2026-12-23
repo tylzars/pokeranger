@@ -1,6 +1,6 @@
 _ZN16DistselectPlayerD1Ev kind:function(thumb,size=0x1c) addr:0x020fa3a0 weak
 _ZN16DistselectPlayerD0Ev kind:function(thumb,size=0x24) addr:0x020fa3bc weak
-_ZN14EffectFadeBase7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fa3e0 weak
+_ZN14EffectFadeBase13AdvanceEffectEv kind:function(thumb,size=0x8) addr:0x020fa3e0 weak
 _ZN14ModeDistselect15GetPromptButtonEii kind:function(thumb,size=0x8c) addr:0x020fa3e8
 _ZN14ModeDistselect8DrawModeEv kind:function(thumb,size=0x38) addr:0x020fa474
 _ZN14ModeDistselect10UpdateModeEv kind:function(thumb,size=0x428) addr:0x020fa4ac
@@ -14,14 +14,14 @@ _ZN16DistselectPlayer11StartShrinkEv kind:function(thumb,size=0x2c) addr:0x020fb
 _ZN16DistselectPlayer12UpdateShrinkEv kind:function(thumb,size=0x88) addr:0x020fb038
 _ZN16DistselectPlayer9StartMoveEi kind:function(thumb,size=0x124) addr:0x020fb0c0
 _ZN16DistselectPlayer10UpdateMoveEv kind:function(thumb,size=0xa0) addr:0x020fb1e4
-_ZN16DistselectPlayer7func_v6Ev kind:function(thumb,size=0x40) addr:0x020fb284
-_ZN16DistselectPlayer7func_v4Ev kind:function(thumb,size=0x54) addr:0x020fb2c4
+_ZN16DistselectPlayer10DrawEffectEv kind:function(thumb,size=0x40) addr:0x020fb284
+_ZN16DistselectPlayer6UpdateEv kind:function(thumb,size=0x54) addr:0x020fb2c4
 _ZN16DistselectPlayerC1Ei kind:function(thumb,size=0x114) addr:0x020fb318
 _ZN18ModeDistselectInitD1Ev kind:function(thumb,size=0x14) addr:0x020fb42c weak
 _ZN18ModeDistselectInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fb440 weak
 _ZN14EffectFadeBaseD1Ev kind:function(thumb,size=0x14) addr:0x020fb45c weak
-_ZN14EffectFadeBase7func_v4Ev kind:function(thumb,size=0x44) addr:0x020fb470 weak
-_ZN14EffectFadeBase7func_v6Ev kind:function(thumb,size=0x8) addr:0x020fb4b4 weak
+_ZN14EffectFadeBase6UpdateEv kind:function(thumb,size=0x44) addr:0x020fb470 weak
+_ZN14EffectFadeBase10DrawEffectEv kind:function(thumb,size=0x8) addr:0x020fb4b4 weak
 _ZN14EffectFadeBaseD0Ev kind:function(thumb,size=0x1c) addr:0x020fb4bc weak
 gDistselectOrthoBounds kind:data(any) addr:0x020fb4d8 local
 gDistselectIconPositions kind:data(any) addr:0x020fb500 local

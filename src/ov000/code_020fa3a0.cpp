@@ -925,15 +925,15 @@ s32 MenuFileSelect::UpdateMenu() {
     return 30;
 }
 
-static inline s32 func_020fa5ac_inline(CompressibleFile *file) {
+static inline BOOL IsFileSelectFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_020fa5ac_inline2(CompressibleFile *file, s32 count) {
+static inline u32 GetFileSelectBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline FontHolder *func_020fa448_inline() {
+static inline FontHolder *LoadFileSelectFont() {
     CompressibleFile file;
     u32 size;
     const char *widthFileName;
@@ -944,7 +944,7 @@ static inline FontHolder *func_020fa448_inline() {
     s32 i;
     FontData *font;
     holder = gFontHolder;
-    if (holder->mFont == 0) {
+    if (holder->mFont == NULL) {
         row = gTitleFontTable;
         for (i = 0; i < 1; i++) {
             candidate = &gTitleFontTable[i];
@@ -970,7 +970,7 @@ static inline FontHolder *func_020fa448_inline() {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (func_020fa5ac_inline(&file) != 0) {
+            if (IsFileSelectFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -1079,7 +1079,7 @@ void MenuFileSelect::LoadMenuSaveFrontBg(s32 useSave2) {
     SetBgScreenMap(&mSaveFrontBg, mSaveFrontScreenMap);
     InitBg(&mSaveFrontBg, 5, 0x8000, 0x60, 0x400);
     SetupBg(&mSaveFrontBg, desc, 5, 0, 0);
-    if (func_020fa5ac_inline(&file) != 0) {
+    if (IsFileSelectFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1092,7 +1092,7 @@ void MenuFileSelect::LoadMenuSaveBg() {
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_save.dat");
     if (mSaveBgFile == NULL) {
-        mSaveBgFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+        mSaveBgFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
     }
     ReadFileData(&file, mSaveBgFile, 0);
     DC_FlushRange(mSaveBgFile, GetFileDataSize(&file));
@@ -1102,7 +1102,7 @@ void MenuFileSelect::LoadMenuSaveBg() {
     SetBgScreenMap(&mSaveBg, mSaveScreenMap);
     InitBg(&mSaveBg, 7, 0x1000, 0x20, 0x400);
     SetupBg(&mSaveBg, desc, 7, 0, 0);
-    if (func_020fa5ac_inline(&file) != 0) {
+    if (IsFileSelectFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1120,7 +1120,7 @@ void MenuFileSelect::LoadIcons() {
         if (mRankIconCount != 0) {
             if (mRankIconFile == NULL) {
                 OpenCompressibleFile(&file, "menu/icon_rangerrank.dat");
-                mRankIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+                mRankIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
                 ReadFileData(&file, mRankIconFile, 0);
                 DC_FlushRange(mRankIconFile, GetFileDataSize(&file));
                 LoadDataFileData(&data, mRankIconFile, GetFileDataSize(&file));
@@ -1142,7 +1142,7 @@ void MenuFileSelect::LoadIcons() {
     if (mMenuKind <= FILE_MENU_KIND_SAVE_COMMU) {
         if (mWirelessIconFile == NULL) {
             OpenCompressibleFile(&file, "mainmenu/wireless_on.dat");
-            mWirelessIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+            mWirelessIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
             ReadFileData(&file, mWirelessIconFile, 0);
             DC_FlushRange(mWirelessIconFile, GetFileDataSize(&file));
             LoadDataFileData(&data, mWirelessIconFile, GetFileDataSize(&file));
@@ -1164,7 +1164,7 @@ void MenuFileSelect::LoadIcons() {
                 IsDeliveryMissionNew(gGameData, missionId) != 0) {
                 if (mRnetIconFile == NULL) {
                     OpenCompressibleFile(&file, "mainmenu/icon_rnet_obj.dat");
-                    mRnetIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+                    mRnetIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
                     ReadFileData(&file, mRnetIconFile, 0);
                     DC_FlushRange(mRnetIconFile, GetFileDataSize(&file));
                     LoadDataFileData(&data, mRnetIconFile, GetFileDataSize(&file));
@@ -1186,7 +1186,7 @@ void MenuFileSelect::LoadIcons() {
     }
     if (mSaveIconFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_save.dat");
-        mSaveIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+        mSaveIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
         ReadFileData(&file, mSaveIconFile, 0);
         DC_FlushRange(mSaveIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mSaveIconFile, GetFileDataSize(&file));
@@ -1200,7 +1200,7 @@ void MenuFileSelect::LoadIcons() {
     }
     if (mSaveSelectIconFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_save_select.dat");
-        mSaveSelectIconFile = AllocBlock(func_020fa5ac_inline2(&file, 1));
+        mSaveSelectIconFile = AllocBlock(GetFileSelectBufferSize(&file, 1));
         ReadFileData(&file, mSaveSelectIconFile, 0);
         DC_FlushRange(mSaveSelectIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mSaveSelectIconFile, GetFileDataSize(&file));
@@ -1213,7 +1213,7 @@ void MenuFileSelect::LoadIcons() {
         SetObjPosition(mSaveSelectIcon, 0x80, 0x90);
         RewindObjAnim(mSaveSelectIcon);
     }
-    if (func_020fa5ac_inline(&file) != 0) {
+    if (IsFileSelectFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1222,7 +1222,7 @@ void MenuFileSelect::PrintMenuHeader() {
     FontHolder *fontHolder;
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 20, 3, &mTextPixels);
-    fontHolder = func_020fa448_inline();
+    fontHolder = LoadFileSelectFont();
     SetTextFont(&mTextPrinter, fontHolder->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;

@@ -31,7 +31,7 @@
 
 inline SaveDialog::~SaveDialog() {}
 
-inline s32 Error::func_v2() {
+inline s32 Error::Update() {
     mShownFrames++;
     if (mShownFrames > ERROR_FRAME_COUNT) {
         return TRUE;
@@ -39,7 +39,7 @@ inline s32 Error::func_v2() {
     return FALSE;
 }
 
-inline s32 RengerNet::func_v2() {
+inline s32 RengerNet::Update() {
     if ((mMessage.mMessage->mWindow->mWindowFlags & MESSAGE_WINDOW_HIDDEN) > 0) {
         return TRUE;
     }
@@ -64,7 +64,7 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     GameData *d;
     GameData *e;
     InitMessageWindowMgr(&mWindowMgr);
-    mUnk_e4 = 0;
+    mCurrentStateWord = 0;
     mSaveBuffer = (GameData *) ::operator new((sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
     d = mSaveBuffer;
     e = gGameData;
@@ -106,7 +106,7 @@ s32 ConfirmPrompt::UpdateConfirmPrompt() {
     return FALSE;
 }
 
-s32 SaveDialog::func_v2() {
+s32 SaveDialog::Update() {
     s32 answered = mUnk_0c.UpdateConfirmPrompt();
     if (mAnsweredFrames == 60) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x100;
@@ -129,7 +129,7 @@ s32 SaveDialog::func_v2() {
     return FALSE;
 }
 
-s32 Saving::func_v2() {
+s32 Saving::Update() {
     if (mSaveFrames == SAVING_WRITE_FRAME) {
         DC_FlushRange(mSaveBuffer, sizeof(GameDataCopy));
         if (WriteSaveFile(gSaveFileMgr, mSaveBuffer, sizeof(GameDataCopy), 0, FALSE) == 0) {
@@ -181,7 +181,7 @@ s32 ShouldShowSaveDialog() {
 
 SaveDialog::SaveDialog(s32 textId) : mAnsweredFrames(0), mMessage(textId) {}
 
-inline s32 State::func_v2() {
+inline s32 State::Update() {
     return TRUE;
 }
 
@@ -189,7 +189,7 @@ static inline void ShowSaveMessage(SaveMessage *message, s32 textId) {
     message->mWindow = NULL;
     {
         SaveMessageWindowPointer window(ShowMessageWithArgs(1, textId, 0, 0, 0, 0));
-        message->func_reset(window.func_release());
+        message->SetWindow(window.Detach());
     }
     SetupMessageWindowBg(message->mWindow, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
@@ -218,9 +218,9 @@ inline SaveDialog0::SaveDialog0(s32 textId) : SaveDialog(textId) {}
 
 FactoryBase *ModeSaveComplete::UpdateMode() {
     UpdateMessageWindows(gMessageWindowMgr);
-    if (mUnk_e4B == NULL) {
+    if (mCurrentState == NULL) {
         if (IsRengerNetUnlocked(gGameData) == FALSE) {
-            mUnk_e4B = new RengerNet();
+            mCurrentState = new RengerNet();
             UnlockDeliveryMission(gGameData, 0x103a);
             SetRengerNetUnlocked(gGameData, TRUE);
             GameData *game = gGameData;
@@ -228,52 +228,52 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
             *(GameDataCopy *) buffer = *(GameDataCopy *) game;
             *(SaveDataCopy *) &buffer->mUnk_260c = *(SaveDataCopy *) &game->mUnk_260c;
         } else if (ShouldShowSaveDialog() != FALSE) {
-            mUnk_e4B = new SaveDialog0(0x012e001d);
+            mCurrentState = new SaveDialog0(0x012e001d);
         } else {
-            mUnk_e4B = new Saving(mSaveBuffer);
+            mCurrentState = new Saving(mSaveBuffer);
         }
     }
-    if (mUnk_e4B->func_v2() != FALSE) {
-        if (dynamic_cast<RengerNet *>(mUnk_e4B) != NULL) {
-            delete mUnk_e4B;
+    if (mCurrentState->Update() != FALSE) {
+        if (dynamic_cast<RengerNet *>(mCurrentState) != NULL) {
+            delete mCurrentState;
             if (ShouldShowSaveDialog() != FALSE) {
-                mUnk_e4B = new SaveDialog0(0x012e001d);
+                mCurrentState = new SaveDialog0(0x012e001d);
             } else {
-                mUnk_e4B = new Saving(mSaveBuffer);
+                mCurrentState = new Saving(mSaveBuffer);
             }
-        } else if (dynamic_cast<SaveDialog0 *>(mUnk_e4B) != NULL) {
-            u8 confirmed = dynamic_cast<SaveDialog0 *>(mUnk_e4B)->mUnk_0c.mConfirmed;
-            delete mUnk_e4B;
+        } else if (dynamic_cast<SaveDialog0 *>(mCurrentState) != NULL) {
+            u8 confirmed = dynamic_cast<SaveDialog0 *>(mCurrentState)->mUnk_0c.mConfirmed;
+            delete mCurrentState;
             if (confirmed != FALSE) {
-                mUnk_e4B = new SaveDialog1(0x012e008e);
+                mCurrentState = new SaveDialog1(0x012e008e);
             } else {
-                mUnk_e4B = new SaveDialog2(0x012e008f);
+                mCurrentState = new SaveDialog2(0x012e008f);
             }
-        } else if (dynamic_cast<SaveDialog1 *>(mUnk_e4B) != NULL) {
-            u8 confirmed = dynamic_cast<SaveDialog1 *>(mUnk_e4B)->mUnk_0c.mConfirmed;
-            delete mUnk_e4B;
+        } else if (dynamic_cast<SaveDialog1 *>(mCurrentState) != NULL) {
+            u8 confirmed = dynamic_cast<SaveDialog1 *>(mCurrentState)->mUnk_0c.mConfirmed;
+            delete mCurrentState;
             if (confirmed != FALSE) {
-                mUnk_e4B = new Saving(mSaveBuffer);
+                mCurrentState = new Saving(mSaveBuffer);
             } else {
-                mUnk_e4B = new SaveDialog2(0x012e008f);
+                mCurrentState = new SaveDialog2(0x012e008f);
             }
-        } else if (dynamic_cast<SaveDialog2 *>(mUnk_e4B) != NULL) {
-            u8 confirmed = dynamic_cast<SaveDialog2 *>(mUnk_e4B)->mUnk_0c.mConfirmed;
-            delete mUnk_e4B;
+        } else if (dynamic_cast<SaveDialog2 *>(mCurrentState) != NULL) {
+            u8 confirmed = dynamic_cast<SaveDialog2 *>(mCurrentState)->mUnk_0c.mConfirmed;
+            delete mCurrentState;
             if (confirmed != FALSE) {
                 return gFactoryModeTitle;
             }
-            mUnk_e4B = new SaveDialog0(0x012e001d);
-        } else if (dynamic_cast<Saving *>(mUnk_e4B) != NULL) {
-            u8 failed = dynamic_cast<Saving *>(mUnk_e4B)->mFailed;
-            delete mUnk_e4B;
+            mCurrentState = new SaveDialog0(0x012e001d);
+        } else if (dynamic_cast<Saving *>(mCurrentState) != NULL) {
+            u8 failed = dynamic_cast<Saving *>(mCurrentState)->mFailed;
+            delete mCurrentState;
             if (failed != FALSE) {
-                mUnk_e4B = new Error(0x012e0069);
+                mCurrentState = new Error(0x012e0069);
             } else {
                 return gFactoryModeTitle;
             }
-        } else if (dynamic_cast<Error *>(mUnk_e4B) != NULL) {
-            delete mUnk_e4B;
+        } else if (dynamic_cast<Error *>(mCurrentState) != NULL) {
+            delete mCurrentState;
             return gFactoryModeTitle;
         }
     }

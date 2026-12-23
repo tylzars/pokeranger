@@ -9,9 +9,9 @@ class EffectFadeBase : public EffectBase {
 public:
     EffectFadeBase();
     virtual ~EffectFadeBase();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
+    virtual void Update();
+    virtual void AdvanceEffect();
+    virtual void DrawEffect();
 
     /* 2b6 */ u16 mFadeTimer;
     /* 2b8 */ u16 mFadeFrameCount;
@@ -39,8 +39,8 @@ class DistselectPlayer : public EffectFadeBase {
 public:
     DistselectPlayer(s32 b);
     virtual ~DistselectPlayer();
-    virtual void func_v4();
-    virtual void func_v6();
+    virtual void Update();
+    virtual void DrawEffect();
     void UpdateColorFade();
     void StartShrink();
     void UpdateShrink();

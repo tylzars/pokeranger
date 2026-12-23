@@ -50,26 +50,26 @@ struct StaffrollBack {
     /* 18 */ Unk020fc4f4A mPalette;
 };
 
-struct Unk020fb0c0A {
-    /* 00 */ void *mUnk_00;
+struct StaffrollEndRef {
+    /* 00 */ void *mStaffrollEnd;
 };
 
-struct Unk020fb0c0B {
-    Unk020fb0c0B(void *a) : mUnk_00(a) {}
-    ~Unk020fb0c0B() {
-        if (mUnk_00 != 0) {
-            ::operator delete(mUnk_00);
+struct StaffrollEndPointer {
+    StaffrollEndPointer(void *a) : mStaffrollEnd(a) {}
+    ~StaffrollEndPointer() {
+        if (mStaffrollEnd != 0) {
+            ::operator delete(mStaffrollEnd);
         }
     }
-    Unk020fb0c0A func_release() {
-        void *p = mUnk_00;
-        mUnk_00 = 0;
-        Unk020fb0c0A r;
-        r.mUnk_00 = p;
+    StaffrollEndRef Detach() {
+        void *p = mStaffrollEnd;
+        mStaffrollEnd = 0;
+        StaffrollEndRef r;
+        r.mStaffrollEnd = p;
         return r;
     }
 
-    /* 00 */ void *mUnk_00;
+    /* 00 */ void *mStaffrollEnd;
 };
 
 class ModeStaffroll : public Mode {
@@ -83,7 +83,7 @@ public:
     /* 38 */ u32 mGlyphCount;
     /* 3c */ s32 mTextHeight;
     /* 40 */ u32 mStaffrollFrames;
-    /* 44 */ Unk020fb0c0B mStaffrollEnd;
+    /* 44 */ StaffrollEndPointer mStaffrollEnd;
     /* 48 */ PtrTable mBacks;
     /* 54 */ Unk020fa8b0A *mBottomOam;
     /* 58 */ Unk020fa8b0A *mTopOam;

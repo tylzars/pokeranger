@@ -124,10 +124,10 @@ void CommuAntennaObj::vfunc_08() {
     s32 a = -1;
     if (mUnk_4d != 0) {
         switch (mUnk_4c) {
-            case 0:
+            case COMMU_ANTENNA_BEACON:
                 a = GetBeaconLinkLevel();
                 break;
-            case 1:
+            case COMMU_ANTENNA_PEER:
                 if (HasConnectedPeer() != 0) {
                     a = GetLinkLevelUnlessFinished();
                 }
@@ -257,58 +257,58 @@ static char *data_ov013_02107460[] = {
 
 static char *data_ov013_02107074[] = {data_ov013_0210711c, data_ov013_021071bc};
 
-static inline s32 func_ov013_02100398_inline2(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsCommuFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline FontHolder *func_ov013_02100398_inline() {
-    CompressibleFile f;
-    u32 n;
-    const char *s;
-    const char *u;
-    FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+static inline FontHolder *LoadCommuFont() {
+    CompressibleFile file;
+    u32 size;
+    const char *widthFileName;
+    const char *glyphFileName;
+    FontHolder *holder;
+    MenuFontRow *row;
+    MenuFontRow *candidate;
     s32 i;
-    FontData *r;
-    g = gFontHolder;
-    if (g->mFont == 0) {
-        e = data_ov013_0210718c;
+    FontData *font;
+    holder = gFontHolder;
+    if (holder->mFont == NULL) {
+        row = data_ov013_0210718c;
         for (i = 0; i < 1; i++) {
-            h = &data_ov013_0210718c[i];
-            if (h->mId == 0) {
-                e = h;
+            candidate = &data_ov013_0210718c[i];
+            if (candidate->mId == 0) {
+                row = candidate;
                 break;
             }
         }
-        r = new FontData;
-        if (r != 0) {
-            u8 b = e->mGlyphHeight;
-            s = e->mWidthFileName;
-            u = e->mGlyphFileName;
-            r->mCellWidth = e->mCellWidth;
-            r->mGlyphHeight = b;
-            InitAndOpenFile(&f, u);
-            n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mGlyphs, 0);
-            DC_FlushRange(r->mGlyphs, n);
-            OpenCompressibleFile(&f, s);
-            n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) AllocBlock(n);
-            ReadFileData(&f, r->mWidths, 0);
-            DC_FlushRange(r->mWidths, n);
-            if (func_ov013_02100398_inline2(&f) != 0) {
-                FS_CloseFile(&f);
+        font = new FontData;
+        if (font != NULL) {
+            u8 b = row->mGlyphHeight;
+            widthFileName = row->mWidthFileName;
+            glyphFileName = row->mGlyphFileName;
+            font->mCellWidth = row->mCellWidth;
+            font->mGlyphHeight = b;
+            InitAndOpenFile(&file, glyphFileName);
+            size = GetFileDataSize(&file);
+            font->mGlyphs = (u8 *) AllocBlock(size);
+            ReadFileData(&file, font->mGlyphs, 0);
+            DC_FlushRange(font->mGlyphs, size);
+            OpenCompressibleFile(&file, widthFileName);
+            size = GetFileDataSize(&file);
+            font->mWidths = (u8 *) AllocBlock(size);
+            ReadFileData(&file, font->mWidths, 0);
+            DC_FlushRange(font->mWidths, size);
+            if (IsCommuFileOpen(&file) != 0) {
+                FS_CloseFile(&file);
             }
         }
-        g->mFont = r;
+        holder->mFont = font;
     }
-    return g;
+    return holder;
 }
 
-static inline u32 func_ov013_02106d74_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCommuCharBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 CommuCharCtrl::CommuChar::CommuChar(s32 a) {
@@ -329,7 +329,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     } else {
         OpenCompressibleFile(&f, "mainmenu/DLminun.dat");
     }
-    mUnk_2b0 = AllocBlock(func_ov013_02106d74_inline(&f, 1));
+    mUnk_2b0 = AllocBlock(GetCommuCharBufferSize(&f, 1));
     ReadFileData(&f, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
@@ -338,7 +338,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     }
     GetBillboardTexture(this)->mFlags |= 0x20;
     func_ov013_02106bc0(mUnk_2e8);
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -547,12 +547,12 @@ void UnkStruct_02106a30::func_ov013_02106840(s32 a) {
     }
 }
 
-static inline void func_ov013_02106340_inline(Vec3 *a, Vec3 *b) {
-    Vec3 c;
-    c.x = b->x;
-    c.y = b->y;
-    c.z = b->z;
-    CopyVec(a, &c);
+static inline void CopyCommuCharPosition(Vec3 *dest, Vec3 *source) {
+    Vec3 copy;
+    copy.x = source->x;
+    copy.y = source->y;
+    copy.z = source->z;
+    CopyVec(dest, &copy);
 }
 
 void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
@@ -591,15 +591,15 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->mUnk_2ea = 1;
             break;
         case 2:
-            func_ov013_02106340_inline(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
             if (b == 0) {
                 f = mUnk_04[1]->mUnk_2d8;
                 g = mUnk_04[1]->mUnk_2dc;
-                func_ov013_02106340_inline(&w, mUnk_04[1]->vfunc_08());
+                CopyCommuCharPosition(&w, mUnk_04[1]->vfunc_08());
             } else {
                 f = mUnk_04[0]->mUnk_2d8;
                 g = mUnk_04[0]->mUnk_2dc;
-                func_ov013_02106340_inline(&w, mUnk_04[0]->vfunc_08());
+                CopyCommuCharPosition(&w, mUnk_04[0]->vfunc_08());
             }
             for (i = 0; i < 10; i++) {
                 h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
@@ -634,15 +634,15 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
                 mUnk_04[b]->mUnk_2e9 = 0;
                 mUnk_04[b]->func_ov013_02106bc0(3);
             } else {
-                func_ov013_02106340_inline(&v, mUnk_04[b]->vfunc_08());
+                CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
                 if (b == 0) {
                     j = mUnk_04[1]->mUnk_2d8;
                     k = mUnk_04[1]->mUnk_2dc;
-                    func_ov013_02106340_inline(&w, mUnk_04[1]->vfunc_08());
+                    CopyCommuCharPosition(&w, mUnk_04[1]->vfunc_08());
                 } else {
                     j = mUnk_04[0]->mUnk_2d8;
                     k = mUnk_04[0]->mUnk_2dc;
-                    func_ov013_02106340_inline(&w, mUnk_04[0]->vfunc_08());
+                    CopyCommuCharPosition(&w, mUnk_04[0]->vfunc_08());
                 }
                 for (i = 0; i < 10; i++) {
                     h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
@@ -665,7 +665,7 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->func_ov013_02106bc0(4);
             break;
         case 6:
-            func_ov013_02106340_inline(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
             if (b == 0) {
                 if (v.x != -0x700) {
                     mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 64);
@@ -684,7 +684,7 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->func_ov013_02106bc0(5);
             break;
         case 7:
-            func_ov013_02106340_inline(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
             if (b == 0) {
                 if (v.x != -0x700) {
                     mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 32);
@@ -713,7 +713,7 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->func_ov013_02106bc0(8);
             break;
         case 10:
-            func_ov013_02106340_inline(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
             if (v.x < 0) {
                 h = -0x1000;
             } else {
@@ -794,8 +794,8 @@ s32 UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s
     }
 }
 
-static inline u32 func_ov013_02106090_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCommuMachineBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
@@ -811,7 +811,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
     InitFile(&f);
     if (a == 0) {
         OpenCompressibleFile(&f, "mainmenu/DLmachine.dat");
-        mUnk_2b0 = AllocBlock(func_ov013_02106090_inline(&f, 1));
+        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&f, 1));
         ReadFileData(&f, mUnk_2b0, 0);
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
@@ -820,7 +820,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
         }
     } else {
         OpenCompressibleFile(&f, "mainmenu/DLmachine_hyouji.dat");
-        mUnk_2b0 = AllocBlock(func_ov013_02106090_inline(&f, 1));
+        mUnk_2b0 = AllocBlock(GetCommuMachineBufferSize(&f, 1));
         ReadFileData(&f, mUnk_2b0, 0);
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
@@ -830,7 +830,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
     }
     GetBillboardTexture(this)->mFlags |= 0x20;
     func_ov013_02105f08(mUnk_2c4);
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -1073,12 +1073,12 @@ void CommuEggCtrl::CommuEgg::func_ov013_021059c8(s32 a) {
     mUnk_302 = 0;
 }
 
-static inline u32 func_ov013_02105784_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCommuEggBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline s32 func_ov013_02105784_inline2(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsCommuEggFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
@@ -1152,14 +1152,14 @@ UnkStruct_02105784::UnkStruct_02105784() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/tamago.dat");
-    mUnk_00 = AllocBlock(func_ov013_02105784_inline(&f, 1));
+    mUnk_00 = AllocBlock(GetCommuEggBufferSize(&f, 1));
     ReadFileData(&f, mUnk_00, 0);
     DC_FlushRange(mUnk_00, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_00, GetFileDataSize(&f));
     for (j = 0; j < 2; j++) {
         mUnk_04[j] = (ObjDescEntry *) FindDataFileEntry(&u, data_ov013_02107064[j]);
     }
-    if (func_ov013_02105784_inline2(&f) != 0) {
+    if (IsCommuEggFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
     for (i = 0; i < 2; i++) {
@@ -1299,14 +1299,14 @@ void CommuScrollBarCtrl::CommuArrowObj::vfunc_08() {
     if (mUnk_70 != 0) {
         mUnk_70 -= 1;
         if (mUnk_70 == 0) {
-            SetTouchObjParked(this, 1);
+            SetTouchObjParked(this, TRUE);
         }
     }
 }
 
 void CommuScrollBarCtrl::CommuArrowObj::func_ov013_021054b0() {
     mUnk_70 = 10;
-    SetTouchObjParked(this, 0);
+    SetTouchObjParked(this, FALSE);
 }
 
 CommuScrollBarCtrl::CommuScrollBarCtrl(s32 a) : ScrollBarBase(a) {
@@ -1329,12 +1329,12 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
     }
 }
 
-static inline u32 func_ov013_02104e70_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCommuInputBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline s32 func_ov013_02104e70_inline2(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsCommuScrollBarFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
@@ -1369,7 +1369,7 @@ void CommuScrollBarCtrl::func_v0() {
     InitFile(&d);
     OpenCompressibleFile(&d, "mainmenu/icon_rnet_obj.dat");
     if (mUnk_1c == 0) {
-        mUnk_1c = AllocBlock(func_ov013_02104e70_inline(&d, 1));
+        mUnk_1c = AllocBlock(GetCommuInputBufferSize(&d, 1));
     }
     ReadFileData(&d, mUnk_1c, 0);
     DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
@@ -1383,7 +1383,7 @@ void CommuScrollBarCtrl::func_v0() {
         SetScrollArrowRestAnim(mUnk_20[0], 1);
         SetTouchObjArea(mUnk_20[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
         mUnk_20[0]->mTouchEnabled = 1;
-        SetTouchObjParked(mUnk_20[0], 1);
+        SetTouchObjParked(mUnk_20[0], TRUE);
         func_02029ee4(mUnk_20[0], 2);
     }
     if (mUnk_20[1] == 0) {
@@ -1408,7 +1408,7 @@ void CommuScrollBarCtrl::func_v0() {
         SetTouchObjArea(mUnk_20[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
         func_02029ee4(mUnk_20[3], 3);
     }
-    if (func_ov013_02104e70_inline2(&d) != 0) {
+    if (IsCommuScrollBarFileOpen(&d) != 0) {
         FS_CloseFile(&d);
     }
 }
@@ -1420,7 +1420,7 @@ void CommuScrollBarCtrl::func_v1(s32 a) {
         SetTouchObjParked(mUnk_20[2], a);
     }
     SetTouchObjParked(mUnk_20[3], a);
-    mUnk_19 = a == 0 ? 1 : 0;
+    mUnk_19 = a == 0 ? TRUE : FALSE;
 }
 
 void CommuScrollBarCtrl::func_v3() {
@@ -1491,14 +1491,14 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 a) {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/charmake_cursor.dat");
-    mUnk_20 = AllocBlock(func_ov013_02104e70_inline(&f, 1));
+    mUnk_20 = AllocBlock(GetCommuInputBufferSize(&f, 1));
     ReadFileData(&f, mUnk_20, 0);
     DC_FlushRange(mUnk_20, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_20, GetFileDataSize(&f));
     q = FindDataFileEntry(&u, data_ov013_0210711c);
     mUnk_10 = new CommuSetString::CommuCursor((ObjDescEntry *) q);
     OpenCompressibleFile(&f, "mainmenu/password_cursor.dat");
-    mUnk_24 = AllocBlock(func_ov013_02104e70_inline(&f, 1));
+    mUnk_24 = AllocBlock(GetCommuInputBufferSize(&f, 1));
     ReadFileData(&f, mUnk_24, 0);
     DC_FlushRange(mUnk_24, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_24, GetFileDataSize(&f));
@@ -1509,7 +1509,7 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 a) {
     mUnk_1c = new CommuSetString::CommuCursorSub(q);
     func_ov013_02104df8();
     mUnk_2a = 0;
-    if (func_ov013_02104e70_inline2(&f) != 0) {
+    if (IsCommuScrollBarFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -1541,8 +1541,8 @@ void UnkStruct_021048b0::func_ov013_02104df8() {
     mUnk_2c = 0;
 }
 
-static inline Unk020519ccH *func_ov013_02104588_inline(void *p) {
-    return new (p) Unk020519ccH(0x2e, 14, 0x19000, 0);
+static inline Unk020519ccH *ConstructCommuEffects(void *memory) {
+    return new (memory) Unk020519ccH(0x2e, 14, 0x19000, 0);
 }
 
 s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
@@ -1765,21 +1765,21 @@ ModeCommuInit::ModeCommuInit() {
     gModeMgr->mUnk_08.LoadKind1SoundGroup(2);
     gModeMgr->mUnk_08.LoadKind1SoundGroup(0x46);
     SetIntrHandler(1, func_ov013_02104878);
-    p = func_ov013_02104588_inline(::operator new(0x2c));
+    p = ConstructCommuEffects(::operator new(0x2c));
     data_ov013_021083e4 = p;
     FindOrLoadEffectFile(p->mFileCache.mCache, "ef/koori_pika_m.dat");
 }
 
-static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {
-    Vec3 c;
-    c.x = b->x;
-    c.y = b->y;
-    c.z = b->z;
-    CopyVec(a, &c);
+static inline void SetCommuCameraLookAt(Vec3 *dest, Vec3 *source) {
+    Vec3 copy;
+    copy.x = source->x;
+    copy.y = source->y;
+    copy.z = source->z;
+    CopyVec(dest, &copy);
 }
 
-static inline u32 func_ov013_02103cf8_inline2(s32 n) {
-    return GetBeaconDownloadWorkSize() * n;
+static inline u32 GetCommuBeaconWorkSize(s32 count) {
+    return GetBeaconDownloadWorkSize() * count;
 }
 
 ModeCommu::ModeCommu()
@@ -1856,7 +1856,7 @@ ModeCommu::ModeCommu()
     SetCameraPosition(&mUnk_00ac, &v);
     Vec3 w;
     SetVec(&w, 0, 0, 0);
-    func_ov013_02103cf8_inline(&mUnk_00ac.mLookAt, &w);
+    SetCommuCameraLookAt(&mUnk_00ac.mLookAt, &w);
     Vec4 u = {0x10f81, 0, 0, 0x20000};
     mUnk_010c.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mUnk_010c.mAspectOrTop = u.x;
@@ -1871,7 +1871,7 @@ ModeCommu::ModeCommu()
     z.y += 0x40000;
     z.z += 0x40000;
     SetCameraPosition(&mUnk_010c, &z);
-    func_ov013_02103cf8_inline(&mUnk_010c.mLookAt, &y);
+    SetCommuCameraLookAt(&mUnk_010c.mLookAt, &y);
     for (i = 0; i < 3; i++) {
         mUnk_b5d8[i] = 0;
     }
@@ -1912,7 +1912,7 @@ ModeCommu::ModeCommu()
         mUnk_bc54 = AllocBlock(GetWirelessWorkSize());
         mUnk_bc58 = new Unk020fa440B;
         mUnk_bc5c = new Unk020fa440B;
-        mUnk_bc44 = AllocBlock(func_ov013_02103cf8_inline2(1));
+        mUnk_bc44 = AllocBlock(GetCommuBeaconWorkSize(1));
         mUnk_bc48 = (u8 *) AllocBlock(0xf000);
         if (IsStampDated(gGameData) != 0) {
             mUnk_bd90 = func_ov013_020fa61c();
@@ -1963,8 +1963,8 @@ ModeCommu::ModeCommu()
     data_ov013_021083e0 = this;
 }
 
-static inline u32 func_ov013_02102fd0_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCommuMainBgBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 ModeCommu::~ModeCommu() {
@@ -2216,7 +2216,7 @@ void ModeCommu::func_ov013_02102fd0(u32 b) {
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet2.dat");
     if (mUnk_b404 == 0) {
-        mUnk_b404 = AllocBlock(func_ov013_02102fd0_inline(&f, 1));
+        mUnk_b404 = AllocBlock(GetCommuMainBgBufferSize(&f, 1));
     }
     ReadFileData(&f, mUnk_b404, 0);
     DC_FlushRange(mUnk_b404, GetFileDataSize(&f));
@@ -2229,7 +2229,7 @@ void ModeCommu::func_ov013_02102fd0(u32 b) {
     SetupBg(&mUnk_b444, mUnk_b534, 2, 0, 0);
     func_ov013_021004f0(GetKindText(gMessageTextMgr, 17, 0x00d50000));
     func_ov013_02100398(GetKindText(gMessageTextMgr, 17, b));
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -2254,7 +2254,7 @@ void ModeCommu::func_ov013_02102ee8(const char *a, s16 b, s32 c) {
     SetupBg(&mUnk_b41c, p, 1, 0, 0);
     mUnk_bd64 = b;
     reg_G2_BG1OFS = (mUnk_bd64 << 16) & 0x1ff0000;
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -2274,7 +2274,7 @@ void ModeCommu::func_ov013_02102e28(const char *b) {
     SetBgScreenMap(&mUnk_b46c, mUnk_7c00);
     InitBg(&mUnk_b46c, 3, 0x4000, 0x20, 0x400);
     SetupBg(&mUnk_b46c, p, 3, 0, 0);
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -2314,13 +2314,13 @@ void ModeCommu::func_ov013_02102c84(s32 a) {
         SetupBg(&mUnk_b4bc, p, 5, 0, 0);
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1f00;
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
-static inline u32 func_ov013_02102570_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCommuFileBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 void ModeCommu::func_ov013_02102af8() {
@@ -2331,7 +2331,7 @@ void ModeCommu::func_ov013_02102af8() {
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet4.dat");
     if (mUnk_b414 == 0) {
-        mUnk_b414 = AllocBlock(func_ov013_02102570_inline(&f, 1));
+        mUnk_b414 = AllocBlock(GetCommuFileBufferSize(&f, 1));
     }
     ReadFileData(&f, mUnk_b414, 0);
     DC_FlushRange(mUnk_b414, GetFileDataSize(&f));
@@ -2343,7 +2343,7 @@ void ModeCommu::func_ov013_02102af8() {
     SetupBg(&mUnk_b4e4, p, 6, 0, 0);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet_up.dat");
     if (mUnk_b418 == 0) {
-        mUnk_b418 = AllocBlock(func_ov013_02102570_inline(&f, 1));
+        mUnk_b418 = AllocBlock(GetCommuFileBufferSize(&f, 1));
     }
     ReadFileData(&f, mUnk_b418, 0);
     DC_FlushRange(mUnk_b418, GetFileDataSize(&f));
@@ -2353,7 +2353,7 @@ void ModeCommu::func_ov013_02102af8() {
     SetBgScreenMap(&mUnk_b50c, mUnk_ac00);
     InitBg(&mUnk_b50c, 7, 0x4400, 0x80, 0x400);
     SetupBg(&mUnk_b50c, p, 7, 0, 0);
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -2373,7 +2373,7 @@ void ModeCommu::func_ov013_021029d0() {
         mUnk_b53c = AllocBlock(0xc0);
     }
     OpenCompressibleFile(&f, data_ov013_0210734c);
-    p = AllocBlock(func_ov013_02102570_inline(&f, 1));
+    p = AllocBlock(GetCommuFileBufferSize(&f, 1));
     ReadFileData(&f, p, 0);
     DC_FlushRange(p, GetFileDataSize(&f));
     LoadDataFileData(&u, p, GetFileDataSize(&f));
@@ -2382,7 +2382,7 @@ void ModeCommu::func_ov013_021029d0() {
     MIi_CpuCopy16(c->mData, mUnk_b538, c->mSize);
     FreeBlock(p);
     OpenCompressibleFile(&f, data_ov013_02107368);
-    p = AllocBlock(func_ov013_02102570_inline(&f, 1));
+    p = AllocBlock(GetCommuFileBufferSize(&f, 1));
     ReadFileData(&f, p, 0);
     DC_FlushRange(p, GetFileDataSize(&f));
     LoadDataFileData(&u, p, GetFileDataSize(&f));
@@ -2390,7 +2390,7 @@ void ModeCommu::func_ov013_021029d0() {
     c = b->mPalette;
     MIi_CpuCopy16(c->mData, mUnk_b53c, c->mSize);
     FreeBlock(p);
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -2412,19 +2412,19 @@ void ModeCommu::func_ov013_02102570() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base1.dat");
-    mUnk_b5b8 = AllocBlock(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5b8 = AllocBlock(GetCommuFileBufferSize(&f, 1));
     ReadFileData(&f, mUnk_b5b8, 0);
     DC_FlushRange(mUnk_b5b8, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5b8, GetFileDataSize(&f));
     mUnk_b630 = GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base2.dat");
-    mUnk_b5bc = AllocBlock(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5bc = AllocBlock(GetCommuFileBufferSize(&f, 1));
     ReadFileData(&f, mUnk_b5bc, 0);
     DC_FlushRange(mUnk_b5bc, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5bc, GetFileDataSize(&f));
     mUnk_b634 = GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base3.dat");
-    mUnk_b5b4 = AllocBlock(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5b4 = AllocBlock(GetCommuFileBufferSize(&f, 1));
     ReadFileData(&f, mUnk_b5b4, 0);
     DC_FlushRange(mUnk_b5b4, 4);
     LoadDataFileData(&u, mUnk_b5b4, GetFileDataSize(&f));
@@ -2446,7 +2446,7 @@ void ModeCommu::func_ov013_02102570() {
         SetObjParked(mUnk_b604[i], 1);
     }
     OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
-    mUnk_b5cc = AllocBlock(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5cc = AllocBlock(GetCommuFileBufferSize(&f, 1));
     ReadFileData(&f, mUnk_b5cc, 0);
     DC_FlushRange(mUnk_b5cc, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5cc, GetFileDataSize(&f));
@@ -2457,7 +2457,7 @@ void ModeCommu::func_ov013_02102570() {
     func_02029ee4(mUnk_b620, 2);
     SetObjParked(mUnk_b620, 1);
     OpenCompressibleFile(&f, "mainmenu/wireless_strength.dat");
-    mUnk_b5c8 = AllocBlock(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5c8 = AllocBlock(GetCommuFileBufferSize(&f, 1));
     ReadFileData(&f, mUnk_b5c8, 0);
     DC_FlushRange(mUnk_b5c8, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5c8, GetFileDataSize(&f));
@@ -2475,7 +2475,7 @@ void ModeCommu::func_ov013_02102570() {
     func_02029ee4(mUnk_b61c, 0);
     SetObjPosition(mUnk_b61c, 0, 0xe0);
     mUnk_b678.func_ov013_02106840(1);
-    if (func_ov013_02100398_inline2(&f) != 0) {
+    if (IsCommuFileOpen(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
@@ -2576,12 +2576,12 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet_base4.dat");
-        mUnk_b5c0 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5c0 = AllocBlock(GetCommuObjBufferSize(&f, 1));
         ReadFileData(&f, mUnk_b5c0, 0);
         DC_FlushRange(mUnk_b5c0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5c0, GetFileDataSize(&f));
         mUnk_b638 = GetDataFileEntry(&u, 0);
-        if (func_ov013_02100398_inline2(&f) != 0) {
+        if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
@@ -2608,12 +2608,12 @@ void ModeCommu::func_ov013_02101e78() {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet6.dat");
-        mUnk_b5c4 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5c4 = AllocBlock(GetCommuObjBufferSize(&f, 1));
         ReadFileData(&f, mUnk_b5c4, 0);
         DC_FlushRange(mUnk_b5c4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5c4, GetFileDataSize(&f));
         mUnk_b63c = GetDataFileEntry(&u, 0);
-        if (func_ov013_02100398_inline2(&f) != 0) {
+        if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
@@ -2645,12 +2645,12 @@ void ModeCommu::func_ov013_02101d70() {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet5.dat");
-        mUnk_b5d0 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5d0 = AllocBlock(GetCommuObjBufferSize(&f, 1));
         ReadFileData(&f, mUnk_b5d0, 0);
         DC_FlushRange(mUnk_b5d0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5d0, GetFileDataSize(&f));
         mUnk_b640 = GetDataFileEntry(&u, 0);
-        if (func_ov013_02100398_inline2(&f) != 0) {
+        if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
@@ -2674,12 +2674,12 @@ void ModeCommu::func_ov013_02101c6c() {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet9_up.dat");
-        mUnk_b5d4 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5d4 = AllocBlock(GetCommuObjBufferSize(&f, 1));
         ReadFileData(&f, mUnk_b5d4, 0);
         DC_FlushRange(mUnk_b5d4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5d4, GetFileDataSize(&f));
         mUnk_b644 = GetDataFileEntry(&u, 0);
-        if (func_ov013_02100398_inline2(&f) != 0) {
+        if (IsCommuFileOpen(&f) != 0) {
             FS_CloseFile(&f);
         }
     }
@@ -2843,7 +2843,7 @@ void ModeCommu::func_ov013_021019e4() {
 
 void ModeCommu::func_ov013_02101878(u32 a) {
     SetTextBuffer(&mUnk_61b8, 8, 2, mUnk_1238 + 0xd00);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2860,7 +2860,7 @@ void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
     } else {
         SetTextBuffer(&mUnk_61b8, 25, 4, mUnk_1238 + 0xda0 + a * 800);
     }
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2875,7 +2875,7 @@ void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
 
 void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
     SetTextBuffer(&mUnk_61b8, 19, 2, mUnk_1238 + 0xda0 + a * 0x130);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 4, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2888,7 +2888,7 @@ void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
 
 void ModeCommu::func_ov013_021013d0(u32 a) {
     SetTextBuffer(&mUnk_61b8, 10, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2901,7 +2901,7 @@ void ModeCommu::func_ov013_021013d0(u32 a) {
 
 void ModeCommu::func_ov013_02101260() {
     SetTextBuffer(&mUnk_61b8, 8, 4, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2914,7 +2914,7 @@ void ModeCommu::func_ov013_02101260() {
 
 void ModeCommu::func_ov013_02100f94() {
     SetTextBuffer(&mUnk_61b8, 14, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2925,7 +2925,7 @@ void ModeCommu::func_ov013_02100f94() {
                       mUnk_61b8.mPixelsSize);
     gMessageTextMgr->mNumber1 = mUnk_bd90;
     SetTextBuffer(&mUnk_61b8, 7, 2, mUnk_1238 + 0xe80);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     if (mUnk_bd90 < 100) {
         SetTextColors(&mUnk_61b8, 11, 14, 0);
     } else {
@@ -2942,7 +2942,7 @@ void ModeCommu::func_ov013_02100f94() {
 
 void ModeCommu::func_ov013_02100cc0() {
     SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2953,7 +2953,7 @@ void ModeCommu::func_ov013_02100cc0() {
                       mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
                       mUnk_61b8.mPixelsSize);
     SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xdf0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2971,7 +2971,7 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
     s32 i;
     if (mUnk_bc34 != 0) {
         SetTextBuffer(&mUnk_61b8, 20, 2, mUnk_1238 + 0xda0);
-        SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+        SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
         SetTextColors(&mUnk_61b8, 5, 6, 0);
         mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mUnk_61b8, 3, 0);
@@ -2998,7 +2998,7 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
 void ModeCommu::func_ov013_021009ac(u16 *a) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 24, 8, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 3);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 0);
@@ -3013,7 +3013,7 @@ void ModeCommu::func_ov013_021009ac(u16 *a) {
 void ModeCommu::func_ov013_02100858(u16 *b) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 22, 10, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 3);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 4);
@@ -3028,7 +3028,7 @@ void ModeCommu::func_ov013_02100858(u16 *b) {
 void ModeCommu::func_ov013_02100648(s32 b) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 28, 6, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 5, 6, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 8, 0);
@@ -3054,7 +3054,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
 void ModeCommu::func_ov013_021004f0(u16 *b) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 12, 2, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 14, 10);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 0);
@@ -3069,7 +3069,7 @@ void ModeCommu::func_ov013_021004f0(u16 *b) {
 void ModeCommu::func_ov013_02100398(u16 *a) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 25, 4, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 0);
@@ -3086,7 +3086,7 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
     if (b >= 0 && b < DELIVERY_MISSION_COUNT) {
         n = b + DELIVERY_MISSION_FIRST_ID;
         SetTextBuffer(&mUnk_61b8, 23, 2, mUnk_1238);
-        SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+        SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
         SetTextColors(&mUnk_61b8, 2, 3, 0);
         mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mUnk_61b8, 0, 0);
@@ -3120,7 +3120,7 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
 
 void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
     SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 4);
@@ -3142,7 +3142,7 @@ void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
 
 void ModeCommu::func_ov013_020ffc40(s32 b) {
     SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 4);
@@ -3180,7 +3180,7 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
 
 void ModeCommu::func_ov013_020ffaec() {
     SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
+    SetTextFont(&mUnk_61b8, LoadCommuFont()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 4);
@@ -3754,7 +3754,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
                 func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd50006));
                 func_ov013_02101878(0xd50016);
                 SetObjPosition(mUnk_b618, 0xf0, 0xb4);
-                mUnk_b618->mUnk_4c = 0;
+                mUnk_b618->mUnk_4c = COMMU_ANTENNA_BEACON;
                 mUnk_b618->func_ov013_02106eb8(1);
                 mUnk_b678.func_ov013_02106840(4);
                 mUnk_bd6e = 4;
@@ -4234,12 +4234,12 @@ FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
     return 0;
 }
 
-static inline void func_ov013_020fd7b0_inline(s32 a, BOOL b) {
-    u32 t = (reg_G2_WININ & ~0x3f) | a;
-    if (b) {
-        t |= 0x20;
+static inline void SetDeliverySaveWindow0Planes(s32 planes, BOOL useEffect) {
+    u32 value = (reg_G2_WININ & ~0x3f) | planes;
+    if (useEffect) {
+        value |= 0x20;
     }
-    reg_G2_WININ = t;
+    reg_G2_WININ = value;
 }
 
 FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
@@ -4253,7 +4253,7 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
             func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
-            func_ov013_020fd7b0_inline(0x1f, TRUE);
+            SetDeliverySaveWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
@@ -4624,7 +4624,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                 func_ov013_020fa440();
                 StartWirelessParent();
                 SetObjPosition(mUnk_b618, 0, 0xe0);
-                mUnk_b618->mUnk_4c = 1;
+                mUnk_b618->mUnk_4c = COMMU_ANTENNA_PEER;
                 mUnk_b618->func_ov013_02106eb8(1);
                 mUnk_bc64 = 1;
             }
@@ -4959,20 +4959,20 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
     return 0;
 }
 
-static inline void func_ov013_020fbebc_inline(s32 a, BOOL b) {
-    u32 t = (reg_G2_WININ & 0xffffc0ff) | (a << 8);
-    if (b) {
-        t |= 0x2000;
+static inline void SetPeerConfirmWindow1Planes(s32 planes, BOOL useEffect) {
+    u32 value = (reg_G2_WININ & 0xffffc0ff) | (planes << 8);
+    if (useEffect) {
+        value |= 0x2000;
     }
-    reg_G2_WININ = t;
+    reg_G2_WININ = value;
 }
 
-static inline void func_ov013_020fbebc_inline2(s32 a, BOOL b) {
-    u32 t = (reg_G2_WINOUT & ~0x3f) | a;
-    if (b) {
-        t |= 0x20;
+static inline void SetPeerConfirmOutsidePlanes(s32 planes, BOOL useEffect) {
+    u32 value = (reg_G2_WINOUT & ~0x3f) | planes;
+    if (useEffect) {
+        value |= 0x20;
     }
-    reg_G2_WINOUT = t;
+    reg_G2_WINOUT = value;
 }
 
 FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
@@ -4991,8 +4991,8 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                     mUnk_bd69 = 2;
                     reg_G2_WIN1H = 0x10f0;
                     reg_G2_WIN1V = 0x50c0;
-                    func_ov013_020fbebc_inline(0x1d, TRUE);
-                    func_ov013_020fbebc_inline2(0x1f, TRUE);
+                    SetPeerConfirmWindow1Planes(0x1d, TRUE);
+                    SetPeerConfirmOutsidePlanes(0x1f, TRUE);
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                     func_ov013_02101ff8(0xd5003b, 0x80, 0x6e - mUnk_bd64, 3);
                     mUnk_bd60 = 30;
@@ -5039,7 +5039,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                 reg_G2_WIN0H = 0x18e8;
                 reg_G2_WIN0V = 0x548f;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
-                func_ov013_020fbebc_inline2(0x1f, TRUE);
+                SetPeerConfirmOutsidePlanes(0x1f, TRUE);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, -8);
                 func_0208ee58(&mUnk_b540, 0x1b, 0x80, 0x7d, 30, 0);
@@ -5171,12 +5171,12 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
     return 0;
 }
 
-static inline void func_ov013_020fb840_inline(s32 a, BOOL b) {
-    u32 t = (reg_G2_WININ & ~0x3f) | a;
-    if (b) {
-        t |= 0x20;
+static inline void SetPeerSendWindow0Planes(s32 planes, BOOL useEffect) {
+    u32 value = (reg_G2_WININ & ~0x3f) | planes;
+    if (useEffect) {
+        value |= 0x20;
     }
-    reg_G2_WININ = t;
+    reg_G2_WININ = value;
 }
 
 FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
@@ -5202,7 +5202,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
             func_ov013_02101d70();
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
-            func_ov013_020fb840_inline(0x1f, TRUE);
+            SetPeerSendWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);
@@ -5517,12 +5517,12 @@ FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
     return 0;
 }
 
-static inline void func_ov013_020fb2ac_inline(s32 a, BOOL b) {
-    u32 t = (reg_G2_WININ & ~0x3f) | a;
-    if (b) {
-        t |= 0x20;
+static inline void SetPasswordAcceptWindow0Planes(s32 planes, BOOL useEffect) {
+    u32 value = (reg_G2_WININ & ~0x3f) | planes;
+    if (useEffect) {
+        value |= 0x20;
     }
-    reg_G2_WININ = t;
+    reg_G2_WININ = value;
 }
 
 FactoryBase *ModeCommu::func_ov013_020fb2ac(s32 b, s32 c) {
@@ -5535,7 +5535,7 @@ FactoryBase *ModeCommu::func_ov013_020fb2ac(s32 b, s32 c) {
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
             reg_G2_WIN0H = 0xff;
             reg_G2_WIN0V = 0x20;
-            func_ov013_020fb2ac_inline(0x1f, TRUE);
+            SetPasswordAcceptWindow0Planes(0x1f, TRUE);
             reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x1f;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x2000;
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x10, -8);

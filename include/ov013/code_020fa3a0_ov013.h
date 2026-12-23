@@ -63,13 +63,16 @@ public:
     /* 2b8 */ u8 mUnk_2b8;
 };
 
+// Which link level the antenna shows.
+#define COMMU_ANTENNA_BEACON 0
+#define COMMU_ANTENNA_PEER 1
 class CommuAntennaObj : public Obj {
 public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
     CommuAntennaObj(u16 a) : Obj(a) {
-        mUnk_4c = 0;
+        mUnk_4c = COMMU_ANTENNA_BEACON;
         mUnk_4d = 0;
     }
     virtual ~CommuAntennaObj() {}
@@ -209,8 +212,8 @@ struct Unk021075d0 {
 
 #include "sound_archive_load.h"
 
-static inline u32 func_ov013_02101c6c_inline(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCommuObjBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 struct Unk021074ac {

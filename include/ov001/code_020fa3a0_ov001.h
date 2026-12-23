@@ -13,38 +13,38 @@ public:
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
 
-    /* 34 */ UnkStruct_020fb6cc *mUnk_34;
+    /* 34 */ UnkStruct_020fb6cc *mTitleAnim;
     /* 38 */ State *mCurrentState;
 };
 
 class ModeWarning::State {
 public:
     virtual ~State() {}
-    virtual s32 func_v2() = 0;
+    virtual s32 Update() = 0;
 };
 
 class State0 : public ModeWarning::State {
 public:
     State0();
-    virtual s32 func_v2();
+    virtual s32 Update();
 
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 04 */ u32 mShownFrames;
+    /* 08 */ u32 mFadeOutFrames;
 };
 
 class State1 : public ModeWarning::State {
 public:
     State1();
-    virtual s32 func_v2();
+    virtual s32 Update();
 
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 04 */ u32 mShownFrames;
+    /* 08 */ u32 mFadeOutFrames;
 };
 
 class State2 : public ModeWarning::State {
 public:
     State2();
-    virtual s32 func_v2();
+    virtual s32 Update();
 
-    /* 04 */ u32 mUnk_04;
+    /* 04 */ u32 mShownFrames;
 };

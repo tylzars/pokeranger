@@ -35,31 +35,31 @@
 #include "main/code_020a5584.h"
 
 // Third page: held for 270 frames, faded to white and finished after 300.
-inline s32 State2::func_v2() {
-    mUnk_04++;
-    if (mUnk_04 == 270) {
+inline s32 State2::Update() {
+    mShownFrames++;
+    if (mShownFrames == 270) {
         StartMainScreenFadeToWhite(gModeMgr, 30);
         StartSubScreenFadeToWhite(gModeMgr, 30);
     }
-    return mUnk_04 > 300;
+    return mShownFrames > 300;
 }
 
 // Second page: fades out on a press or after 3600 frames, not before 90.
-inline s32 State1::func_v2() {
-    if (mUnk_08 == 0) {
-        mUnk_04++;
-        if (mUnk_04 > 120 && ((mUnk_04 / 30) & 1)) {
+inline s32 State1::Update() {
+    if (mFadeOutFrames == 0) {
+        mShownFrames++;
+        if (mShownFrames > 120 && ((mShownFrames / 30) & 1)) {
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 1;
         } else {
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x20;
         }
-        if (mUnk_04 > 90 && (mUnk_04 > 0xe10 || gController->mPressedKeys != 0)) {
-            mUnk_08 = 1;
+        if (mShownFrames > 90 && (mShownFrames > 0xe10 || gController->mPressedKeys != 0)) {
+            mFadeOutFrames = 1;
             StartSubScreenFadeToWhite(gModeMgr, 30);
         }
     } else {
-        mUnk_08++;
-        if (mUnk_08 > 30) {
+        mFadeOutFrames++;
+        if (mFadeOutFrames > 30) {
             return 1;
         }
         return 0;
@@ -68,21 +68,21 @@ inline s32 State1::func_v2() {
 }
 
 // First page: a window blinks until a press, then the sub screen fades out.
-inline s32 State0::func_v2() {
-    if (mUnk_08 == 0) {
-        mUnk_04++;
-        if ((mUnk_04 / 30) & 1) {
+inline s32 State0::Update() {
+    if (mFadeOutFrames == 0) {
+        mShownFrames++;
+        if ((mShownFrames / 30) & 1) {
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 1;
         } else {
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x20;
         }
         if (gController->mPressedKeys != 0) {
-            mUnk_08 = 1;
+            mFadeOutFrames = 1;
             StartSubScreenFadeToWhite(gModeMgr, 30);
         }
     } else {
-        mUnk_08++;
-        if (mUnk_08 > 30) {
+        mFadeOutFrames++;
+        if (mFadeOutFrames > 30) {
             return 1;
         }
         return 0;
@@ -90,7 +90,7 @@ inline s32 State0::func_v2() {
     return 0;
 }
 
-inline State0::State0() : mUnk_04(0), mUnk_08(0) {
+inline State0::State0() : mShownFrames(0), mFadeOutFrames(0) {
     VBlankIntrWait();
     reg_G2S_DB_BG0OFS = 0xaa0000;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffff1fff) | 0x2000;
@@ -100,7 +100,7 @@ inline State0::State0() : mUnk_04(0), mUnk_08(0) {
     reg_G2S_DB_WIN0V = 0x5d67;
 }
 
-inline State1::State1() : mUnk_04(0), mUnk_08(0) {
+inline State1::State1() : mShownFrames(0), mFadeOutFrames(0) {
     VBlankIntrWait();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     reg_G2S_DB_BG0OFS = 0;
@@ -112,7 +112,7 @@ inline State1::State1() : mUnk_04(0), mUnk_08(0) {
     FadeInSubScreen(gModeMgr, 30);
 }
 
-inline State2::State2() : mUnk_04(0) {
+inline State2::State2() : mShownFrames(0) {
     VBlankIntrWait();
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     reg_G2S_DB_BG0OFS = 0x840000;
@@ -124,32 +124,32 @@ inline State2::State2() : mUnk_04(0) {
     FadeInSubScreen(gModeMgr, 30);
 }
 
-struct Unk020fa684B {
-    UnkStruct_020fb6cc *mUnk_00;
+struct WarningTitleAnimRef {
+    UnkStruct_020fb6cc *mAnim;
 };
 
-struct Unk020fa684A {
-    Unk020fa684A(UnkStruct_020fb6cc *a) : mUnk_00(a) {}
-    ~Unk020fa684A() {
-        delete mUnk_00;
+struct WarningTitleAnimPointer {
+    WarningTitleAnimPointer(UnkStruct_020fb6cc *a) : mAnim(a) {}
+    ~WarningTitleAnimPointer() {
+        delete mAnim;
     }
-    Unk020fa684B func_ov001_020fa684_inline3() {
-        UnkStruct_020fb6cc *p = mUnk_00;
-        mUnk_00 = NULL;
-        Unk020fa684B r;
-        r.mUnk_00 = p;
+    WarningTitleAnimRef Detach() {
+        UnkStruct_020fb6cc *p = mAnim;
+        mAnim = NULL;
+        WarningTitleAnimRef r;
+        r.mAnim = p;
         return r;
     }
 
-    UnkStruct_020fb6cc *mUnk_00;
+    UnkStruct_020fb6cc *mAnim;
 };
 
-static inline void func_ov001_020fa684_inline2(ModeWarning *mode, Unk020fa684B result) {
-    UnkStruct_020fb6cc *title = result.mUnk_00;
-    UnkStruct_020fb6cc *previous = mode->mUnk_34;
-    if (previous != result.mUnk_00) {
+static inline void SetWarningTitleAnim(ModeWarning *mode, WarningTitleAnimRef result) {
+    UnkStruct_020fb6cc *title = result.mAnim;
+    UnkStruct_020fb6cc *previous = mode->mTitleAnim;
+    if (previous != result.mAnim) {
         delete previous;
-        mode->mUnk_34 = title;
+        mode->mTitleAnim = title;
     }
 }
 
@@ -158,7 +158,7 @@ ModeWarning::ModeWarning() {
     CompressibleFile charsFile;
     CompressibleFile paletteFile;
     CompressibleFile screenFile;
-    mUnk_34 = NULL;
+    mTitleAnim = NULL;
     state = new State0;
     mCurrentState = state;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -208,8 +208,8 @@ ModeWarning::ModeWarning() {
     gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
     gModeMgr->mUnk_08.LoadKind3SoundGroup(4);
     {
-        Unk020fa684A m(new UnkStruct_020fb6cc);
-        func_ov001_020fa684_inline2(this, m.func_ov001_020fa684_inline3());
+        WarningTitleAnimPointer m(new UnkStruct_020fb6cc);
+        SetWarningTitleAnim(this, m.Detach());
     }
     FadeInMainScreen(gModeMgr, 30);
     FadeInSubScreen(gModeMgr, 30);
@@ -225,12 +225,12 @@ ModeWarning::~ModeWarning() {
     if (mCurrentState != NULL) {
         delete mCurrentState;
     }
-    delete mUnk_34;
+    delete mTitleAnim;
 }
 
 // Steps the three pages in turn, then asks for the next mode; the title picture runs beside them.
 FactoryBase *ModeWarning::UpdateMode() {
-    if (mCurrentState->func_v2()) {
+    if (mCurrentState->Update()) {
         if (dynamic_cast<State0 *>(mCurrentState)) {
             delete mCurrentState;
             mCurrentState = new State1;
@@ -241,10 +241,10 @@ FactoryBase *ModeWarning::UpdateMode() {
             return gFactoryModeCopyright;
         }
     }
-    mUnk_34->Update();
+    mTitleAnim->Update();
     return NULL;
 }
 
 void ModeWarning::DrawMode() {
-    mUnk_34->Draw();
+    mTitleAnim->Draw();
 }

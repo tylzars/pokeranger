@@ -114,10 +114,10 @@ static inline u32 GetStaffrollPaddedSize(CompressibleFile *file, s32 count) {
     return RoundUpToWord(GetFileDataSize(file)) * count;
 }
 
-static inline void SetStaffrollEndPointer(void **slot, Unk020fb0c0A ref) {
-    void *end = ref.mUnk_00;
+static inline void SetStaffrollEndPointer(void **slot, StaffrollEndRef ref) {
+    void *end = ref.mStaffrollEnd;
     void *oldEnd = *slot;
-    if (oldEnd != ref.mUnk_00) {
+    if (oldEnd != ref.mStaffrollEnd) {
         if (oldEnd != 0) {
             ::operator delete(oldEnd);
         }
@@ -395,8 +395,8 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
         if (q != 0) {
             q = InitStaffrollEnd(q);
         }
-        Unk020fb0c0B h(q);
-        SetStaffrollEndPointer(&mStaffrollEnd.mUnk_00, h.func_release());
+        StaffrollEndPointer h(q);
+        SetStaffrollEndPointer(&mStaffrollEnd.mStaffrollEnd, h.Detach());
     }
     FadeInMainScreen(this, 60);
     FadeInSubScreen(this, 60);
@@ -525,7 +525,7 @@ void ModeStaffroll::DrawMode() {
     if (mStaffrollFrames >= STAFFROLL_END_FRAME && mStaffrollFrames < STAFFROLL_EXIT_FRAME) {
         reg_G2_BLDCNT = 0;
         QueueCallOneArg(gCallQueue, 40, 1);
-        DrawStaffrollEnd(mStaffrollEnd.mUnk_00, mStaffrollFrames - STAFFROLL_END_FRAME);
+        DrawStaffrollEnd(mStaffrollEnd.mStaffrollEnd, mStaffrollFrames - STAFFROLL_END_FRAME);
     }
 }
 
@@ -629,7 +629,7 @@ void ModeStaffrollVBlank() {
         GXS_LoadOAM(gModeStaffroll->mTopOam, 0, 0x400);
     }
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
-    UploadStaffrollEndPalette(gModeStaffroll->mStaffrollEnd.mUnk_00, frames - STAFFROLL_END_FRAME);
+    UploadStaffrollEndPalette(gModeStaffroll->mStaffrollEnd.mStaffrollEnd, frames - STAFFROLL_END_FRAME);
 }
 
 #pragma thumb on

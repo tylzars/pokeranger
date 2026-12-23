@@ -5,11 +5,11 @@ _ZN6SavingD0Ev kind:function(thumb,size=0x58) addr:0x020fa4a4 weak
 _ZN16ModeSaveComplete8DrawModeEv kind:function(thumb,size=0x5c) addr:0x020fa4fc
 _ZN16ModeSaveComplete10UpdateModeEv kind:function(thumb,size=0x6a4) addr:0x020fa558
 _ZN5StateD0Ev kind:function(thumb,size=0x14) addr:0x020fabfc weak
-_ZN5State7func_v2Ev kind:function(thumb,size=0x4) addr:0x020fac10 weak
+_ZN5State6UpdateEv kind:function(thumb,size=0x4) addr:0x020fac10 weak
 _ZN10SaveDialogC2Ei kind:function(thumb,size=0xd8) addr:0x020fac14
 _Z20ShouldShowSaveDialogv kind:function(thumb,size=0x3c) addr:0x020facec
-_ZN6Saving7func_v2Ev kind:function(thumb,size=0xd8) addr:0x020fad28
-_ZN10SaveDialog7func_v2Ev kind:function(thumb,size=0x84) addr:0x020fae00
+_ZN6Saving6UpdateEv kind:function(thumb,size=0xd8) addr:0x020fad28
+_ZN10SaveDialog6UpdateEv kind:function(thumb,size=0x84) addr:0x020fae00
 _ZN13ConfirmPrompt19UpdateConfirmPromptEv kind:function(thumb,size=0xdc) addr:0x020fae84
 _ZN16ModeSaveCompleteD0Ev kind:function(thumb,size=0x74) addr:0x020faf60
 _ZN16ModeSaveCompleteD1Ev kind:function(thumb,size=0x70) addr:0x020fafd4
@@ -28,8 +28,8 @@ _ZN11SaveDialog2D0Ev kind:function(thumb,size=0x64) addr:0x020fb47c weak
 _ZN5ErrorD1Ev kind:function(thumb,size=0x3c) addr:0x020fb4e0 weak
 _ZN5ErrorD0Ev kind:function(thumb,size=0x44) addr:0x020fb51c weak
 _ZN5StateD1Ev kind:function(thumb,size=0xc) addr:0x020fb560 weak
-_ZN9RengerNet7func_v2Ev kind:function(thumb,size=0x18) addr:0x020fb56c weak
-_ZN5Error7func_v2Ev kind:function(thumb,size=0x14) addr:0x020fb584 weak
+_ZN9RengerNet6UpdateEv kind:function(thumb,size=0x18) addr:0x020fb56c weak
+_ZN5Error6UpdateEv kind:function(thumb,size=0x14) addr:0x020fb584 weak
 OV009_DATA_START kind:data(any) addr:0x020fb5a0
 _ZTI5State kind:data(any) addr:0x020fb5a8 weak
 _ZTS6Saving kind:data(any) addr:0x020fb5b0 weak

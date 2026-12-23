@@ -76,7 +76,7 @@ inline EffectFadeBase::~EffectFadeBase() {}
 
 inline DistselectPlayer::~DistselectPlayer() {}
 
-inline void EffectFadeBase::func_v6() {
+inline void EffectFadeBase::DrawEffect() {
     DrawEffectBase(this);
 }
 
@@ -91,7 +91,7 @@ static inline void UpdateFadeAlpha(EffectFadeBase *effect) {
     }
 }
 
-inline void EffectFadeBase::func_v4() {
+inline void EffectFadeBase::Update() {
     UpdateFadeAlpha(this);
 }
 
@@ -119,14 +119,14 @@ DistselectPlayer::DistselectPlayer(s32 isHeroine) {
     mDrawFlags |= 4;
 }
 
-void DistselectPlayer::func_v4() {
+void DistselectPlayer::Update() {
     UpdateMove();
     UpdateShrink();
     UpdateColorFade();
     UpdateFadeAlpha(this);
 }
 
-void DistselectPlayer::func_v6() {
+void DistselectPlayer::DrawEffect() {
     s32 alpha = GetEffectBaseAlpha(this);
     s8 polygonId = GetEffectBasePolygonId(this);
     if (alpha != 0) {
@@ -465,16 +465,16 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
     }
-    mHeroIcon.func_v4();
-    mHeroineIcon.func_v4();
+    mHeroIcon.Update();
+    mHeroineIcon.Update();
     func_0208ea0c(&mPromptButtons);
     return NULL;
 }
 
 void ModeDistselect::DrawMode() {
     if (mCamera.SetupView() != 0) {
-        mHeroIcon.func_v6();
-        mHeroineIcon.func_v6();
+        mHeroIcon.DrawEffect();
+        mHeroineIcon.DrawEffect();
         mCamera.ReleaseView();
     }
 }
@@ -499,6 +499,6 @@ s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
     return -1;
 }
 
-inline void EffectFadeBase::func_v5() {
+inline void EffectFadeBase::AdvanceEffect() {
     AdvanceEffectBase(this);
 }

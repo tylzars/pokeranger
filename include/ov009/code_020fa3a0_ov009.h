@@ -41,8 +41,8 @@ public:
     /* 48 */ MessageTextMgr mMessages;
     /* 78 */ MessageWindowMgr mWindowMgr;
     union {
-        /* e4 */ s32 mUnk_e4;
-        /* e4 */ State *mUnk_e4B;
+        /* e4 */ s32 mCurrentStateWord;
+        /* e4 */ State *mCurrentState;
     };
 };
 
@@ -59,7 +59,7 @@ struct SaveMessage {
     }
     SaveMessage() {}
     SaveMessage(s32 a);
-    void func_reset(SaveMessageWindowCarrier ref) {
+    void SetWindow(SaveMessageWindowCarrier ref) {
         MessageWindow *window = ref.mWindow;
         MessageWindow *held = mWindow;
         if (held != ref.mWindow) {
@@ -91,7 +91,7 @@ struct SaveMessageWindowPointer {
             ::operator delete(window);
         }
     }
-    SaveMessageWindowCarrier func_release() {
+    SaveMessageWindowCarrier Detach() {
         MessageWindow *window = mWindow;
         mWindow = NULL;
         SaveMessageWindowCarrier ref;
@@ -106,7 +106,7 @@ inline SaveMessage::SaveMessage(s32 textId) {
     mWindow = NULL;
     {
         SaveMessageWindowPointer window(ShowMessageWithArgs(1, textId, 0, 0, 0, 0));
-        func_reset(window.func_release());
+        SetWindow(window.Detach());
     }
     SetupMessageWindowBg(mWindow, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
@@ -134,7 +134,7 @@ public:
         ::operator delete(a);
     }
     virtual ~State() {}
-    virtual s32 func_v2();
+    virtual s32 Update();
 };
 
 class ConfirmPrompt {
@@ -154,7 +154,7 @@ class SaveDialog : public State {
 public:
     SaveDialog(s32 textId);
     virtual ~SaveDialog();
-    virtual s32 func_v2();
+    virtual s32 Update();
 
     /* 04 */ u32 mAnsweredFrames;
     /* 08 */ SaveMessagePointer mMessage;
@@ -165,7 +165,7 @@ class Saving : public State {
 public:
     Saving(GameData *saveBuffer);
     virtual ~Saving();
-    virtual s32 func_v2();
+    virtual s32 Update();
 
     /* 04 */ u8 mFailed;
     /* 05 */ u8 mSaveRequestsDone;
@@ -188,7 +188,7 @@ struct SaveDataCopy {
 class RengerNet : public State {
 public:
     RengerNet();
-    virtual s32 func_v2();
+    virtual s32 Update();
 
     union {
         /* 04 */ u8 pad_04[0x4];
@@ -215,7 +215,7 @@ public:
 class Error : public State {
 public:
     Error(s32 textId);
-    virtual s32 func_v2();
+    virtual s32 Update();
 
     /* 04 */ u32 mShownFrames;
     /* 08 */ SaveMessage mMessage;
