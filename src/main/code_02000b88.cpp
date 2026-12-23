@@ -23,6 +23,7 @@
 #include "main/code_020b5504.h"
 #include "main/code_020b7ce0.h"
 #include "main/code_020dc684.h"
+#include "main/code_02001650.h"
 
 #pragma push
 #pragma thumb off
@@ -31,7 +32,7 @@ inline HSN::InitializeStd::~InitializeStd() {}
 
 #pragma pop
 
-#define SOFT_RESET_KEYS 0x30c
+#define SOFT_RESET_KEYS (KEY_SELECT | KEY_START | KEY_R | KEY_L)
 
 namespace HSN {
 

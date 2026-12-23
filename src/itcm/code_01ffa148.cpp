@@ -170,10 +170,10 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
                     size <<= 2;
                     DC_FlushRange(pending, size);
                     if ((obj->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
-                        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) pending,
+                        QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) pending,
                                           vramOffset + obj->mCharsVram->mBlock->mStart, size);
                     } else {
-                        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) pending,
+                        QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) pending,
                                           vramOffset + obj->mCharsVram->mBlock->mStart, size);
                     }
                     vramOffset += size;
@@ -191,10 +191,10 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
     size <<= 2;
     DC_FlushRange(pending, size);
     if ((obj->mFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
-        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) pending,
+        QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) pending,
                           vramOffset + obj->mCharsVram->mBlock->mStart, size);
     } else {
-        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) pending,
+        QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) pending,
                           vramOffset + obj->mCharsVram->mBlock->mStart, size);
     }
 }

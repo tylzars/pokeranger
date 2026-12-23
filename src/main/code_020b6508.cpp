@@ -32,152 +32,152 @@ CallQueue *gCallQueue;
 void RunQueuedCall(void *queue, QueuedCall *call) {
     switch (call->mCode) {
         // Video memory bank setup, reset and release.
-        case 1:
+        case QUEUED_CALL_SET_MAIN_BG_BANKS:
             GX_SetBankForBG(call->mArg);
             return;
-        case 2:
+        case QUEUED_CALL_SET_MAIN_OBJ_BANKS:
             GX_SetBankForOBJ(call->mArg);
             return;
-        case 3:
+        case QUEUED_CALL_SET_MAIN_BG_EXT_PALETTE_BANKS:
             GX_SetBankForBGExtPltt(call->mArg);
             return;
-        case 4:
+        case QUEUED_CALL_SET_MAIN_OBJ_EXT_PALETTE_BANKS:
             GX_SetBankForOBJExtPltt(call->mArg);
             return;
-        case 5:
+        case QUEUED_CALL_SET_TEXTURE_BANKS:
             GX_SetBankForTex(call->mArg);
             return;
-        case 6:
+        case QUEUED_CALL_SET_TEXTURE_PALETTE_BANKS:
             GX_SetBankForTexPltt(call->mArg);
             return;
-        case 7:
+        case QUEUED_CALL_SET_CLEAR_IMAGE_BANKS:
             GX_SetBankForClearImage(call->mArg);
             return;
-        case 8:
+        case QUEUED_CALL_SET_SUB_BG_BANKS:
             GX_SetBankForSubBG(call->mArg);
             return;
-        case 9:
+        case QUEUED_CALL_SET_SUB_OBJ_BANKS:
             GX_SetBankForSubOBJ(call->mArg);
             return;
-        case 10:
+        case QUEUED_CALL_SET_SUB_BG_EXT_PALETTE_BANKS:
             GX_SetBankForSubBGExtPltt(call->mArg);
             return;
-        case 11:
+        case QUEUED_CALL_SET_SUB_OBJ_EXT_PALETTE_BANKS:
             GX_SetBankForSubOBJExtPltt(call->mArg);
             return;
-        case 12:
+        case QUEUED_CALL_SET_ARM7_BANKS:
             GX_SetBankForARM7(call->mArg);
             return;
-        case 13:
+        case QUEUED_CALL_SET_LCDC_BANKS:
             GX_SetBankForLCDC(call->mArg);
             return;
-        case 14:
+        case QUEUED_CALL_RESET_MAIN_BG_BANKS:
             GX_ResetBankForBG();
             return;
-        case 15:
+        case QUEUED_CALL_RESET_MAIN_OBJ_BANKS:
             GX_ResetBankForOBJ();
             return;
-        case 16:
+        case QUEUED_CALL_RESET_MAIN_BG_EXT_PALETTE_BANKS:
             GX_ResetBankForBGExtPltt();
             return;
-        case 17:
+        case QUEUED_CALL_RESET_MAIN_OBJ_EXT_PALETTE_BANKS:
             GX_ResetBankForOBJExtPltt();
             return;
-        case 18:
+        case QUEUED_CALL_RESET_TEXTURE_BANKS:
             GX_ResetBankForTex();
             return;
-        case 19:
+        case QUEUED_CALL_RESET_TEXTURE_PALETTE_BANKS:
             GX_ResetBankForTexPltt();
             return;
-        case 20:
+        case QUEUED_CALL_RESET_CLEAR_IMAGE_BANKS:
             GX_ResetBankForClearImage();
             return;
-        case 21:
+        case QUEUED_CALL_RESET_SUB_BG_BANKS:
             GX_ResetBankForSubBG();
             return;
-        case 22:
+        case QUEUED_CALL_RESET_SUB_OBJ_BANKS:
             GX_ResetBankForSubOBJ();
             return;
-        case 23:
+        case QUEUED_CALL_RESET_SUB_BG_EXT_PALETTE_BANKS:
             GX_ResetBankForSubBGExtPltt();
             return;
-        case 24:
+        case QUEUED_CALL_RESET_SUB_OBJ_EXT_PALETTE_BANKS:
             GX_ResetBankForSubOBJExtPltt();
             return;
         case 25:
             SetArm7VramBanksToLcdc();
             return;
-        case 26:
+        case QUEUED_CALL_DISABLE_MAIN_BG_BANKS:
             DisableBankForBG();
             return;
-        case 27:
+        case QUEUED_CALL_DISABLE_MAIN_OBJ_BANKS:
             DisableBankForOBJ();
             return;
-        case 28:
+        case QUEUED_CALL_DISABLE_MAIN_BG_EXT_PALETTE_BANKS:
             DisableBankForBGExtPltt();
             return;
-        case 29:
+        case QUEUED_CALL_DISABLE_MAIN_OBJ_EXT_PALETTE_BANKS:
             DisableBankForOBJExtPltt();
             return;
-        case 30:
+        case QUEUED_CALL_DISABLE_TEXTURE_BANKS:
             DisableBankForTex();
             return;
-        case 31:
+        case QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS:
             DisableBankForTexPltt();
             return;
-        case 32:
+        case QUEUED_CALL_DISABLE_CLEAR_IMAGE_BANKS:
             DisableBankForClearImage();
             return;
-        case 33:
+        case QUEUED_CALL_DISABLE_SUB_BG_BANKS:
             DisableBankForSubBG();
             return;
-        case 34:
+        case QUEUED_CALL_DISABLE_SUB_OBJ_BANKS:
             DisableBankForSubOBJ();
             return;
-        case 35:
+        case QUEUED_CALL_DISABLE_SUB_BG_EXT_PALETTE_BANKS:
             DisableBankForSubBGExtPltt();
             return;
-        case 36:
+        case QUEUED_CALL_DISABLE_SUB_OBJ_EXT_PALETTE_BANKS:
             DisableBankForSubOBJExtPltt();
             return;
         case 37:
             DisableArm7VramBanks();
             return;
-        case 38:
+        case QUEUED_CALL_DISABLE_LCDC_BANKS:
             DisableBankForLCDC();
             return;
         // Graphics mode, display on or off, and the display control bits of both screens.
-        case 39:
+        case QUEUED_CALL_SET_MAIN_DISPLAY_MODE:
             GX_SetGraphicsMode(call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 43:
+        case QUEUED_CALL_TURN_OFF_MAIN_DISPLAY:
             GX_DispOff();
             return;
-        case 42:
+        case QUEUED_CALL_TURN_ON_MAIN_DISPLAY:
             GX_DispOn();
             return;
-        case 40:
+        case QUEUED_CALL_SET_MAIN_VISIBLE_PLANES:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (call->mArg << 8);
             return;
         case 41:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | (call->mArg << 13);
             return;
-        case 47:
+        case QUEUED_CALL_TURN_OFF_SUB_DISPLAY:
             reg_GXS_DB_DISPCNT &= ~0x10000;
             return;
-        case 46:
+        case QUEUED_CALL_TURN_ON_SUB_DISPLAY:
             reg_GXS_DB_DISPCNT |= 0x10000;
             return;
-        case 44:
+        case QUEUED_CALL_SET_SUB_VISIBLE_PLANES:
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (call->mArg << 8);
             return;
         case 45:
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (call->mArg << 13);
             return;
-        case 48:
+        case QUEUED_CALL_SET_MAIN_SCREEN_MAP_BASE:
             reg_GX_DISPCNT = (call->mArg << 27) | (reg_GX_DISPCNT & ~0x38000000);
             return;
-        case 49:
+        case QUEUED_CALL_SET_MAIN_CHARS_BASE:
             reg_GX_DISPCNT = (call->mArg << 24) | (reg_GX_DISPCNT & ~0x7000000);
             return;
         case 50: {
@@ -191,28 +191,28 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
         }
             return;
         // Palette, object, map and tile data uploads for the main screen.
-        case 54:
+        case QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE:
             GX_LoadBGPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 55:
+        case QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE:
             GX_LoadOBJPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 53:
+        case QUEUED_CALL_UPLOAD_MAIN_OAM:
             GX_LoadOAM((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 52:
+        case QUEUED_CALL_UPLOAD_MAIN_OBJ_CHARS:
             GX_LoadOBJ((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 56:
+        case QUEUED_CALL_UPLOAD_MAIN_BG0_SCREEN_MAP:
             LoadBG0Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 57:
+        case QUEUED_CALL_UPLOAD_MAIN_BG1_SCREEN_MAP:
             LoadBG1Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 58:
+        case QUEUED_CALL_UPLOAD_MAIN_BG2_SCREEN_MAP:
             LoadBG2Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 59:
+        case QUEUED_CALL_UPLOAD_MAIN_BG3_SCREEN_MAP:
             LoadBG3Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 60:
@@ -221,42 +221,42 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
         case 61:
             LoadBG3Scr((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 62:
+        case QUEUED_CALL_UPLOAD_MAIN_BG0_CHARS:
             LoadBG0Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 63:
+        case QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS:
             LoadBG1Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 64:
+        case QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS:
             LoadBG2Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 65:
+        case QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS:
             LoadBG3Char((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 66:
+        case QUEUED_CALL_START_MAIN_BG_EXT_PALETTE_UPLOAD:
             GX_BeginLoadBGExtPltt();
             return;
-        case 67:
+        case QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE:
             GX_LoadBGExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 68:
+        case QUEUED_CALL_FINISH_MAIN_BG_EXT_PALETTE_UPLOAD:
             GX_EndLoadBGExtPltt();
             return;
-        case 69:
+        case QUEUED_CALL_START_MAIN_OBJ_EXT_PALETTE_UPLOAD:
             GX_BeginLoadOBJExtPltt();
             return;
-        case 70:
+        case QUEUED_CALL_UPLOAD_MAIN_OBJ_EXT_PALETTE:
             LoadOBJExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 71:
+        case QUEUED_CALL_FINISH_MAIN_OBJ_EXT_PALETTE_UPLOAD:
             EndLoadOBJExtPltt();
             return;
         // Background layer settings, scroll, mosaic and affine matrices of the main screen.
-        case 72:
+        case QUEUED_CALL_SET_MAIN_BG0_CONTROL:
             reg_G2_BG0CNT = (call->mArg << 14) | (reg_G2_BG0CNT & 0x43) | (call->mArgTwo << 7) |
                             (call->mArgThree << 8) | (call->mArgFour << 2) | (call->mArgFive << 13);
             return;
-        case 73:
+        case QUEUED_CALL_SET_MAIN_BG1_CONTROL:
             reg_G2_BG1CNT = (call->mArg << 14) | (reg_G2_BG1CNT & 0x43) | (call->mArgTwo << 7) |
                             (call->mArgThree << 8) | (call->mArgFour << 2) | (call->mArgFive << 13);
             return;
@@ -315,95 +315,95 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
                 (call->mArg << 14) | (reg_G2_BG3CNT & 0x43) | 132 | (screenBase << 8) | (call->mArgTwo << 13);
         }
             return;
-        case 85:
+        case QUEUED_CALL_SET_MAIN_BG0_PRIORITY:
             reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | call->mArg;
             return;
-        case 86:
+        case QUEUED_CALL_SET_MAIN_BG1_PRIORITY:
             reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | call->mArg;
             return;
-        case 87:
+        case QUEUED_CALL_SET_MAIN_BG2_PRIORITY:
             reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | call->mArg;
             return;
-        case 88:
+        case QUEUED_CALL_SET_MAIN_BG3_PRIORITY:
             reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | call->mArg;
             return;
-        case 89:
+        case QUEUED_CALL_SET_MAIN_BG0_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2_BG0CNT |= 0x40;
             } else {
                 reg_G2_BG0CNT &= ~0x40;
             }
             return;
-        case 90:
+        case QUEUED_CALL_SET_MAIN_BG1_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2_BG1CNT |= 0x40;
             } else {
                 reg_G2_BG1CNT &= ~0x40;
             }
             return;
-        case 91:
+        case QUEUED_CALL_SET_MAIN_BG2_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2_BG2CNT |= 0x40;
             } else {
                 reg_G2_BG2CNT &= ~0x40;
             }
             return;
-        case 92:
+        case QUEUED_CALL_SET_MAIN_BG3_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2_BG3CNT |= 0x40;
             } else {
                 reg_G2_BG3CNT &= ~0x40;
             }
             return;
-        case 93:
+        case QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE:
             ((vu8 *) &reg_G2_MOSAIC)[0] = call->mArg | (call->mArgTwo << 4);
             return;
-        case 94:
+        case QUEUED_CALL_SET_MAIN_OBJ_MOSAIC_SIZE:
             ((vu8 *) &reg_G2_MOSAIC)[1] = call->mArg | (call->mArgTwo << 4);
             return;
-        case 95:
+        case QUEUED_CALL_SET_MAIN_BG0_SCROLL:
             reg_G2_BG0OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
-        case 96:
+        case QUEUED_CALL_SET_MAIN_BG1_SCROLL:
             reg_G2_BG1OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
-        case 97:
+        case QUEUED_CALL_SET_MAIN_BG2_SCROLL:
             reg_G2_BG2OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
-        case 98:
+        case QUEUED_CALL_SET_MAIN_BG3_SCROLL:
             reg_G2_BG3OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
-        case 99:
+        case QUEUED_CALL_SET_MAIN_BG2_AFFINE:
             G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) call->mArg, call->mArgTwo, call->mArgThree, call->mArgFour,
                               call->mArgFive);
             return;
-        case 100:
+        case QUEUED_CALL_SET_MAIN_BG3_AFFINE:
             G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) call->mArg, call->mArgTwo, call->mArgThree, call->mArgFour,
                               call->mArgFive);
             return;
         // The same uploads and layer settings for the sub screen.
-        case 103:
+        case QUEUED_CALL_UPLOAD_SUB_BG_PALETTE:
             GXS_LoadBGPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 104:
+        case QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE:
             GXS_LoadOBJPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 102:
+        case QUEUED_CALL_UPLOAD_SUB_OAM:
             GXS_LoadOAM((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 101:
+        case QUEUED_CALL_UPLOAD_SUB_OBJ_CHARS:
             GXS_LoadOBJ((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 105:
+        case QUEUED_CALL_UPLOAD_SUB_BG0_SCREEN_MAP:
             LoadBG0ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 106:
+        case QUEUED_CALL_UPLOAD_SUB_BG1_SCREEN_MAP:
             LoadBG1ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 107:
+        case QUEUED_CALL_UPLOAD_SUB_BG2_SCREEN_MAP:
             LoadBG2ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 108:
+        case QUEUED_CALL_UPLOAD_SUB_BG3_SCREEN_MAP:
             LoadBG3ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
         case 109:
@@ -412,140 +412,140 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
         case 110:
             LoadBG3ScrSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 111:
+        case QUEUED_CALL_UPLOAD_SUB_BG0_CHARS:
             LoadBG0CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 112:
+        case QUEUED_CALL_UPLOAD_SUB_BG1_CHARS:
             LoadBG1CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 113:
+        case QUEUED_CALL_UPLOAD_SUB_BG2_CHARS:
             LoadBG2CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 114:
+        case QUEUED_CALL_UPLOAD_SUB_BG3_CHARS:
             LoadBG3CharSub((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 115:
+        case QUEUED_CALL_START_SUB_BG_EXT_PALETTE_UPLOAD:
             BeginLoadBGExtPltt();
             return;
-        case 116:
+        case QUEUED_CALL_UPLOAD_SUB_BG_EXT_PALETTE:
             GXS_LoadBGExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 117:
+        case QUEUED_CALL_FINISH_SUB_BG_EXT_PALETTE_UPLOAD:
             EndLoadBGExtPltt();
             return;
-        case 118:
+        case QUEUED_CALL_START_SUB_OBJ_EXT_PALETTE_UPLOAD:
             BeginLoadOBJExtPltt();
             return;
-        case 119:
+        case QUEUED_CALL_UPLOAD_SUB_OBJ_EXT_PALETTE:
             GXS_LoadOBJExtPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 120:
+        case QUEUED_CALL_FINISH_SUB_OBJ_EXT_PALETTE_UPLOAD:
             EndLoadOBJExtPlttSub();
             return;
-        case 121:
+        case QUEUED_CALL_SET_SUB_BG0_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2S_DB_BG0CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG0CNT &= ~0x40;
             }
             return;
-        case 122:
+        case QUEUED_CALL_SET_SUB_BG1_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2S_DB_BG1CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG1CNT &= ~0x40;
             }
             return;
-        case 123:
+        case QUEUED_CALL_SET_SUB_BG2_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2S_DB_BG2CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG2CNT &= ~0x40;
             }
             return;
-        case 124:
+        case QUEUED_CALL_SET_SUB_BG3_MOSAIC_ENABLED:
             if (call->mArg) {
                 reg_G2S_DB_BG3CNT |= 0x40;
             } else {
                 reg_G2S_DB_BG3CNT &= ~0x40;
             }
             return;
-        case 125:
+        case QUEUED_CALL_SET_SUB_BG_MOSAIC_SIZE:
             ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = call->mArg | (call->mArgTwo << 4);
             return;
-        case 126:
+        case QUEUED_CALL_SET_SUB_OBJ_MOSAIC_SIZE:
             ((vu8 *) &reg_G2S_DB_MOSAIC)[1] = call->mArg | (call->mArgTwo << 4);
             return;
-        case 127:
+        case QUEUED_CALL_SET_SUB_BG0_SCROLL:
             reg_G2S_DB_BG0OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
-        case 128:
+        case QUEUED_CALL_SET_SUB_BG1_SCROLL:
             reg_G2S_DB_BG1OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
-        case 129:
+        case QUEUED_CALL_SET_SUB_BG2_SCROLL:
             reg_G2S_DB_BG2OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
-        case 130:
+        case QUEUED_CALL_SET_SUB_BG3_SCROLL:
             reg_G2S_DB_BG3OFS = (call->mArg & 0x1ff) | ((call->mArgTwo << 16) & 0x01ff0000);
             return;
         // Texture and clear image uploads.
-        case 132:
+        case QUEUED_CALL_START_TEXTURE_UPLOAD:
             GX_BeginLoadTex();
             return;
-        case 133:
+        case QUEUED_CALL_UPLOAD_TEXTURE:
             GX_LoadTex((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 134:
+        case QUEUED_CALL_FINISH_TEXTURE_UPLOAD:
             GX_EndLoadTex();
             return;
         case 135:
             LoadTexToBank(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
             return;
-        case 136:
+        case QUEUED_CALL_START_TEXTURE_PALETTE_UPLOAD:
             GX_BeginLoadTexPltt();
             return;
-        case 137:
+        case QUEUED_CALL_UPLOAD_TEXTURE_PALETTE:
             LoadTexPltt((const void *) call->mArg, call->mArgTwo, call->mArgThree);
             return;
-        case 138:
+        case QUEUED_CALL_FINISH_TEXTURE_PALETTE_UPLOAD:
             EndLoadTexPltt();
             return;
         case 139:
             LoadTexPlttToBank(call->mArg, (const void *) call->mArgTwo, call->mArgThree, call->mArgFour);
             return;
-        case 140:
+        case QUEUED_CALL_START_CLEAR_IMAGE_UPLOAD:
             GX_BeginLoadClearImage();
             return;
-        case 141:
+        case QUEUED_CALL_UPLOAD_CLEAR_IMAGE_COLOR:
             GX_LoadClearImageColor((const void *) call->mArg, call->mArgTwo);
             return;
-        case 142:
+        case QUEUED_CALL_UPLOAD_CLEAR_IMAGE_DEPTH:
             GX_LoadClearImageDepth((const void *) call->mArg, call->mArgTwo);
             return;
-        case 143:
+        case QUEUED_CALL_FINISH_CLEAR_IMAGE_UPLOAD:
             EndLoadClearImage();
             return;
         // Screen brightness.
-        case 145:
+        case QUEUED_CALL_SET_MAIN_BRIGHTNESS:
             GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, call->mArg);
             return;
-        case 146:
+        case QUEUED_CALL_SET_SUB_BRIGHTNESS:
             GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, call->mArg);
             return;
         // Any other function, with up to four arguments.
-        case 147:
+        case QUEUED_CALL_FUNCTION:
             ((void (*)(void)) call->mArg)();
             return;
-        case 148:
+        case QUEUED_CALL_FUNCTION_ONE_ARG:
             ((void (*)(s32)) call->mArg)(call->mArgTwo);
             return;
-        case 149:
+        case QUEUED_CALL_FUNCTION_TWO_ARGS:
             ((void (*)(s32, s32)) call->mArg)(call->mArgTwo, call->mArgThree);
             return;
-        case 150:
+        case QUEUED_CALL_FUNCTION_THREE_ARGS:
             ((void (*)(s32, s32, s32)) call->mArg)(call->mArgTwo, call->mArgThree, call->mArgFour);
             return;
-        case 151:
+        case QUEUED_CALL_FUNCTION_FOUR_ARGS:
             ((void (*)(s32, s32, s32, s32)) call->mArg)(call->mArgTwo, call->mArgThree, call->mArgFour, call->mArgFive);
             return;
     }

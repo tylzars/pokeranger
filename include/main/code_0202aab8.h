@@ -73,7 +73,7 @@ public:
         ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
     }
     virtual void QueueOamLoad(s32 a, s32 b) {
-        QueueCallThreeArgs(gCallQueue, 53, a, 0, b);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OAM, a, 0, b);
     }
 
     /* 3c3c */ ObjPlttVramMainMgr mPlttVramMgr;
@@ -89,7 +89,7 @@ public:
         ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);
     }
     virtual void QueueOamLoad(s32 a, s32 b) {
-        QueueCallThreeArgs(gCallQueue, 102, a, 0, b);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OAM, a, 0, b);
     }
 
     /* 3c3c */ ObjPlttVramSubMgr mPlttVramMgr;

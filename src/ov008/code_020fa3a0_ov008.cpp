@@ -586,9 +586,10 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
 }
 
 void StaffrollBack::QueueStaffrollBack() {
-    QueueCallThreeArgs(gCallQueue, 63, (s32) mChars.mItems, 0, mChars.mCount);
-    QueueCallThreeArgs(gCallQueue, 54, (s32) mPalette.mItems, 0, mPalette.mCount);
-    QueueCallThreeArgs(gCallQueue, 57, (s32) mScreenMap.mItems, 0, mScreenMap.mCount);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, (s32) mChars.mItems, 0, mChars.mCount);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) mPalette.mItems, 0, mPalette.mCount);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_SCREEN_MAP, (s32) mScreenMap.mItems, 0,
+                       mScreenMap.mCount);
 }
 
 void ConstructStaffrollGlyph(StaffrollGlyph *glyph) {
@@ -743,8 +744,8 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     GXS_LoadOBJ(data, 0, 0x9880);
     FreeBlock(data);
     u16 palette[4] = {0, 0x7fff, 0x318c, 0x7fff};
-    QueueCallThreeArgs(gCallQueue, 55, (s32) palette, 0, 8);
-    QueueCallThreeArgs(gCallQueue, 104, (s32) palette, 0, 8);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) palette, 0, 8);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) palette, 0, 8);
     // Fill the sprite rotation matrices for both screens, each one a step further round.
     for (i = 0; i < 128; i += 4) {
         s32 angleIndex = (s32) (i << 9) >> 4;
@@ -946,11 +947,11 @@ ModeStaffroll::~ModeStaffroll() {
     FreeBlock(mBottomOam);
     FreeBlock(mTopOam);
     FreeBlock(mGlyphs);
-    QueueCall(gCallQueue, 27);
-    QueueCall(gCallQueue, 26);
-    QueueCall(gCallQueue, 34);
-    QueueCall(gCallQueue, 30);
-    QueueCall(gCallQueue, 31);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_OBJ_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_OBJ_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
     StopSoundSeq(gSound, 0);
     SetIntrHandler(1, 0);
     gModeStaffroll = 0;
@@ -1012,8 +1013,8 @@ void ModeStaffroll::DrawMode() {
     u32 frames = mStaffrollFrames;
     if (frames < STAFFROLL_END_FRAME) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-        QueueCallOneArg(gCallQueue, 40, 19);
-        QueueCallOneArg(gCallQueue, 44, 16);
+        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, 19);
+        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_VISIBLE_PLANES, 16);
         frames = mStaffrollFrames;
     }
     if (frames >= STAFFROLL_BACK_FRAME && frames < STAFFROLL_END_FRAME) {
@@ -1055,7 +1056,7 @@ void ModeStaffroll::DrawMode() {
     }
     if (mStaffrollFrames >= STAFFROLL_END_FRAME && mStaffrollFrames < STAFFROLL_EXIT_FRAME) {
         reg_G2_BLDCNT = 0;
-        QueueCallOneArg(gCallQueue, 40, 1);
+        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, 1);
         DrawStaffrollEnd(mStaffrollEnd.mStaffrollEnd, mStaffrollFrames - STAFFROLL_END_FRAME);
     }
 }

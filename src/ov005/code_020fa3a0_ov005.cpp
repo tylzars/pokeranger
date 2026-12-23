@@ -94,6 +94,7 @@ static CharVariantRange gFirstVariantRanges[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
 #include "main/code_020e89dc.h"
+#include "main/code_02001650.h"
 static u32 gNameselectKeyTextIds[] = {0xce0010};
 static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
 // Not copied, as NameselectSetString.mPage stays 0.
@@ -328,7 +329,7 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text) {
         return FALSE;
     }
     // Work out which key of the grid was touched.
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         input = gInputMgr;
         x = (u32) (input->mInput.mTouchX - 12) / 13;
         y = (u32) (input->mInput.mTouchY - 99) / 15;
@@ -509,13 +510,13 @@ ModeNameselectInit::ModeNameselectInit() {
     SetTexPlttBank(*this, 0x10);
     SetObjBank(*this, 0x60);
     SetSubObjBank(*this, 0x100);
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    QueueCallOneArg(gCallQueue, 0x55, 1);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x3f, 0x10, 0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1OFS = 0;
@@ -841,8 +842,8 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
     if (mFadingOut == 0) {
         if (mTimer != 0) {
             mTimer--;
-        } else if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0 ||
-                   (GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+        } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0 ||
+                   (GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
             mMenuFgm.Play(33);
             StartMenuClose();
         }
@@ -866,7 +867,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     : MenuBase(params), mToumeiFile(NULL), mKeyBgFile(NULL), mToumeiBg(0), mKeyBg(0), mNameWindow(NULL), mKeys(7),
       mPlayer(NULL), mStandTimer(600), mState(NAMESELECT_INPUT_STATE_FADE_IN), mFadingOut(FALSE) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    QueueCallOneArg(gCallQueue, 87, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 0);
     vu16 fillValue = 0;
     MIi_CpuClear16(fillValue, mName, 32);
     LoadBgs(0);
@@ -938,7 +939,7 @@ MenuNameselectInput::~MenuNameselectInput() {
     if (mKeyBgFile != NULL) {
         FreeBlock(mKeyBgFile);
     }
-    QueueCallOneArg(gCallQueue, 87, 2);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
 }
 
 // Runs name entry: the player figure's idle motions, typing, then a pose before closing.
@@ -1088,7 +1089,8 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     SetupBg(&mKeyBg, keyDesc, 3, 0, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 1) {
         s32 paletteData = (s32) keyDesc->mPalette->mData;
-        QueueCallThreeArgs(gCallQueue, 54, paletteData + 32, (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, paletteData + 32,
+                           (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
     }
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -1099,7 +1101,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const MenuParams &params)
     : MenuBase(params), mToumeiFile(NULL), mCharmakeBackFile(NULL), mToumeiBg(0), mCharmakeBackBg(0),
       mMessageWindow(NULL), mPromptButtons(0, 2), mNextMenuId(0), mState(NAMESELECT_CONFIRM_STATE_FADE_IN) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    QueueCallOneArg(gCallQueue, 87, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 0);
     LoadBgs();
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = gNameselectOrthoBounds.mTop;
@@ -1140,7 +1142,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
     if (mPlayer != NULL) {
         delete mPlayer;
     }
-    QueueCallOneArg(gCallQueue, 87, 2);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
 }
 
 // Asks to confirm the name and returns the menu to show once an answer is given.
@@ -1261,17 +1263,17 @@ void MenuNameselectConfirm::LoadBgs() {
 
 s32 MenuNameselectConfirm::GetPromptButton(s32 x, s32 y) {
     if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             s32 button = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (button != -1) {
                 return button;
             }
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
-            if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                 return 14;
             }
-            if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                 return 15;
             }
         }

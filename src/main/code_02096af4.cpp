@@ -409,51 +409,51 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
 #pragma thumb off
 
 void QueueSubBg3ScreenUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 108, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG3_SCREEN_MAP, source, offset, size);
 }
 
 void QueueSubBg2ScreenUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 107, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG2_SCREEN_MAP, source, offset, size);
 }
 
 void QueueSubBg1ScreenUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 106, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_SCREEN_MAP, source, offset, size);
 }
 
 void QueueSubBg0ScreenUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 105, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_SCREEN_MAP, source, offset, size);
 }
 
 void QueueBg1ScreenUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 57, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_SCREEN_MAP, source, offset, size);
 }
 
 void QueueBg0ScreenUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 56, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG0_SCREEN_MAP, source, offset, size);
 }
 
 void QueueSubBg3CharsUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 114, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG3_CHARS, source, offset, size);
 }
 
 void QueueSubBg2CharsUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 113, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG2_CHARS, source, offset, size);
 }
 
 void QueueSubBg1CharsUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 112, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, source, offset, size);
 }
 
 void QueueSubBg0CharsUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 111, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, source, offset, size);
 }
 
 void QueueBg1CharsUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 63, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, source, offset, size);
 }
 
 void QueueBg0CharsUpload(s32 source, s32 offset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 62, source, offset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG0_CHARS, source, offset, size);
 }
 
 #pragma thumb on

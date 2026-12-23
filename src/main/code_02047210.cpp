@@ -595,9 +595,9 @@ void Map::UpdateMosaicShake() {
         reg_G2_BG3CNT |= 0x40;
         if (mMosaicShakeFrames < 43) {
             s32 mosaicSize = (mMosaicShakeFrames / 3) & 7;
-            QueueCallTwoArgs(gCallQueue, 93, mosaicSize, mosaicSize);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, mosaicSize, mosaicSize);
         } else {
-            QueueCallTwoArgs(gCallQueue, 93, 0, 0);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, 0, 0);
         }
         u8 frames = mMosaicShakeFrames;
         if (frames == 0) {
@@ -2562,7 +2562,7 @@ void QueueCaptureMosaic(MapSnatch *mapSnatch) {
         }
     }
     reg_G2_BG3CNT |= 0x40;
-    QueueCallTwoArgs(gCallQueue, 0x5d, mosaicSize, mosaicSize);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, mosaicSize, mosaicSize);
 }
 
 void SpawnAssistRateEffects(MapSnatch *mapSnatch) {

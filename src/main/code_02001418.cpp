@@ -45,9 +45,9 @@ s32 UpdateGameSystem(Game *system) {
     input[0] = GetTouchSamplerX(&gController->mTouchSampler);
     input[1] = GetTouchSamplerY(&gController->mTouchSampler);
     if (IsTouchSamplerTouching(&gController->mTouchSampler) != 0) {
-        input[2] |= 0x4000;
+        input[2] |= KEY_TOUCH;
     } else {
-        input[2] &= ~0x4000;
+        input[2] &= ~KEY_TOUCH;
     }
     copy = &input[3];
     copy[0] = 0;

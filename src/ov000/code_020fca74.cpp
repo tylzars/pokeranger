@@ -1085,8 +1085,8 @@ TitleAnimation::TitleAnimation()
 TitleAnimation::~TitleAnimation() {
     FreeBlock(mScenery);
     delete mIntro;
-    QueueCall(gCallQueue, 30);
-    QueueCall(gCallQueue, 31);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
 }
 
 #pragma thumb on

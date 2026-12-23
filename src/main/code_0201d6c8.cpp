@@ -219,42 +219,42 @@ ModeBank::ModeBank() {
 }
 
 void SetBgBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 1, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG_BANKS, value);
     bank.mBgBank = value;
 }
 
 void SetObjBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 2, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_OBJ_BANKS, value);
     bank.mObjBank = value;
 }
 
 void SetBgExtPlttBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 3, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG_EXT_PALETTE_BANKS, value);
     bank.mBgExtPlttBank = value;
 }
 
 void SetTexBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 5, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_TEXTURE_BANKS, value);
     bank.mTexBank = value;
 }
 
 void SetTexPlttBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 6, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_TEXTURE_PALETTE_BANKS, value);
     bank.mTexPlttBank = value;
 }
 
 void SetSubBgBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 8, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG_BANKS, value);
     bank.mSubBgBank = value;
 }
 
 void SetSubObjBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 9, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_OBJ_BANKS, value);
     bank.mSubObjBank = value;
 }
 
 void SetSubBgExtPlttBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, 10, value);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG_EXT_PALETTE_BANKS, value);
     bank.mSubBgExtPlttBank = value;
 }
 
@@ -274,32 +274,32 @@ void FillMemoryFast(void *dest, u32 value, u32 size) {
 
 // Queues the calls that clear video memory, both OAMs and both palettes.
 void QueueClearVideoMemory(ModeBank &bank) {
-    QueueCallOneArg(gCallQueue, 13, 0x1ff);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_LCDC_BANKS, 0x1ff);
     EnumInt clearFunc = (EnumInt) (s32) ClearMemoryFast;
-    QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x6800000, 0xa4000);
-    QueueCall(gCallQueue, 38);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x6800000, 0xa4000);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_LCDC_BANKS);
     EnumInt regionSize = (EnumInt) 0x400;
     EnumInt oamValue = (EnumInt) 0xc0;
     EnumInt fillFunc = (EnumInt) (s32) FillMemoryFast;
-    QueueCallFourArgs(gCallQueue, 150, fillFunc, 0x7000000, oamValue, regionSize);
-    QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x5000000, regionSize);
-    QueueCallFourArgs(gCallQueue, 150, fillFunc, 0x7000400, oamValue, regionSize);
-    QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x5000400, regionSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000000, oamValue, regionSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x5000000, regionSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000400, oamValue, regionSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x5000400, regionSize);
 }
 
 // Queues the calls that release the video memory banks from their uses.
 void QueueDisableVramBanks(ModeBank *bank) {
-    QueueCall(gCallQueue, 26);
-    QueueCall(gCallQueue, 27);
-    QueueCall(gCallQueue, 28);
-    QueueCall(gCallQueue, 29);
-    QueueCall(gCallQueue, 30);
-    QueueCall(gCallQueue, 31);
-    QueueCall(gCallQueue, 32);
-    QueueCall(gCallQueue, 33);
-    QueueCall(gCallQueue, 34);
-    QueueCall(gCallQueue, 35);
-    QueueCall(gCallQueue, 36);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_OBJ_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_EXT_PALETTE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_OBJ_EXT_PALETTE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_CLEAR_IMAGE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_BG_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_OBJ_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_BG_EXT_PALETTE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_OBJ_EXT_PALETTE_BANKS);
 }
 
 inline ModeSoundLoad::~ModeSoundLoad() {}
@@ -323,8 +323,8 @@ ModeMgr::ModeMgr() : mCurrentMode(NULL), mCurrentFactory(NULL), mNextFactory(NUL
     mPauseDelayTimer = 0;
     mPendingPauseFrameCount = 0;
     gModeMgr = this;
-    QueueCall(gCallQueue, 42);
-    QueueCall(gCallQueue, 46);
+    QueueCall(gCallQueue, QUEUED_CALL_TURN_ON_MAIN_DISPLAY);
+    QueueCall(gCallQueue, QUEUED_CALL_TURN_ON_SUB_DISPLAY);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 16);
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, 16);
     StartMainScreenFadeToWhite(this, 0);

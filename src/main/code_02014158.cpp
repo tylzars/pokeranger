@@ -10,6 +10,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_0201dba4.h"
+#include "main/code_02001650.h"
 
 #pragma thumb on
 
@@ -53,34 +54,34 @@ void PlayerPad::func_v2(Character *owner) {
     ScreenPoint *screenPosPtr;
     u16 touchY;
     SetVec(&direction, 0, 0, 0);
-    pressed = GetPressedKeys(GetPlayerKeyState(this)) & 0x4000;
+    pressed = GetPressedKeys(GetPlayerKeyState(this)) & KEY_TOUCH;
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetPressedKeys(keys) & GetUpKeyMask(keys)) != 0;
-    pressed |= (isKeyActive) ? (0x40) : (0);
+    pressed |= (isKeyActive) ? (KEY_UP) : (0);
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetPressedKeys(keys) & GetDownKeyMask(keys)) != 0;
-    pressed |= (isKeyActive) ? (0x80) : (0);
+    pressed |= (isKeyActive) ? (KEY_DOWN) : (0);
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetPressedKeys(keys) & GetLeftKeyMask(keys)) != 0;
-    pressed |= (isKeyActive) ? (0x20) : (0);
+    pressed |= (isKeyActive) ? (KEY_LEFT) : (0);
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetPressedKeys(keys) & GetRightKeyMask(keys)) != 0;
-    pressed |= (isKeyActive) ? (0x10) : (0);
-    held = GetHeldKeys(GetPlayerKeyState(this)) & 0x4000;
+    pressed |= (isKeyActive) ? (KEY_RIGHT) : (0);
+    held = GetHeldKeys(GetPlayerKeyState(this)) & KEY_TOUCH;
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetHeldKeys(keys) & GetUpKeyMask(keys)) != 0;
-    held |= (isKeyActive) ? (0x40) : (0);
+    held |= (isKeyActive) ? (KEY_UP) : (0);
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetHeldKeys(keys) & GetDownKeyMask(keys)) != 0;
-    held |= (isKeyActive) ? (0x80) : (0);
+    held |= (isKeyActive) ? (KEY_DOWN) : (0);
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetHeldKeys(keys) & GetLeftKeyMask(keys)) != 0;
-    held |= (isKeyActive) ? (0x20) : (0);
+    held |= (isKeyActive) ? (KEY_LEFT) : (0);
     keys = GetPlayerKeyState(this);
     isKeyActive = (GetHeldKeys(keys) & GetRightKeyMask(keys)) != 0;
-    held |= (isKeyActive) ? (0x10) : (0);
+    held |= (isKeyActive) ? (KEY_RIGHT) : (0);
     mSteeredByTouch = FALSE;
-    if (held != 0 && (mIgnoresHeldDirections != 0 || (held & 0xf0) == 0)) {
+    if (held != 0 && (mIgnoresHeldDirections != 0 || (held & (KEY_RIGHT | KEY_LEFT | KEY_UP | KEY_DOWN)) == 0)) {
         if (mPrevHeldKeys == 0 && (pressed & held) == 0) {
             if (mKeepHeldInput != 0) {
                 mKeepHeldInput = FALSE;
@@ -97,7 +98,7 @@ void PlayerPad::func_v2(Character *owner) {
     if (mHeldInputIgnored != 0) {
         held = 0;
     }
-    if ((held & 0x4000) != 0) {
+    if ((held & KEY_TOUCH) != 0) {
         map = character->mAccessMap;
         if (map != NULL) {
             Vec3 *r = character->GetPosition();
@@ -117,14 +118,14 @@ void PlayerPad::func_v2(Character *owner) {
             mSteeredByTouch = TRUE;
         }
     } else {
-        if ((held & 0x40) != 0) {
+        if ((held & KEY_UP) != 0) {
             direction.y = 0x1000;
-        } else if ((held & 0x80) != 0) {
+        } else if ((held & KEY_DOWN) != 0) {
             direction.y = -0x1000;
         }
-        if ((held & 0x10) != 0) {
+        if ((held & KEY_RIGHT) != 0) {
             direction.x = 0x1000;
-        } else if ((held & 0x20) != 0) {
+        } else if ((held & KEY_LEFT) != 0) {
             direction.x = -0x1000;
         }
     }
@@ -133,7 +134,7 @@ void PlayerPad::func_v2(Character *owner) {
         mMoveY = 0;
     } else {
         length = 0x1020;
-        if (IsFastWalkEnabled() != 0 && (held & 0x100) != 0) {
+        if (IsFastWalkEnabled() != 0 && (held & KEY_R) != 0) {
             length = length << 3;
         }
         NormalizeVecXY(&direction);

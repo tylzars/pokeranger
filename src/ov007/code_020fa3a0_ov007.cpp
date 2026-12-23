@@ -48,6 +48,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_0201ce4c.h"
 #include "main/code_02001184.h"
+#include "main/code_02001650.h"
 // The moves of a Distselect icon: back to its side, fading in there, fading out, or to the middle
 #define DISTSELECT_MOVE_BACK 1
 #define DISTSELECT_MOVE_FADE_IN 2
@@ -255,7 +256,7 @@ ModeDistselectInit::ModeDistselectInit() {
     SetBgBank(*this, 2);
     SetTexPlttBank(*this, 0x10);
     SetObjBank(*this, 0x60);
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -364,7 +365,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
                 if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
                     if (IsMessageWindowBusy(6) == 0) {
-                        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                             s32 x = gInputMgr->mInput.mTouchX;
                             s32 y = gInputMgr->mInput.mTouchY;
                             if (y >= 26 && y <= 126) {
@@ -479,17 +480,17 @@ void ModeDistselect::DrawMode() {
 
 s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
     if (IsAnyMenuIconOpen(&mPromptButtons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             u8 button = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (button != 0) {
                 return button;
             }
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
-            if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                 return 14;
             }
-            if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                 return 15;
             }
         }

@@ -540,22 +540,22 @@ ModeFieldInit::ModeFieldInit() {
     SetTexPlttBank(*this, 32);
     SetObjBank(*this, 16);
     SetBgExtPlttBank(*this, 64);
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 5, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     SetMainVisiblePlanes(this, 31);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    QueueCallOneArg(gCallQueue, 0x55, 2);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 2);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 8, 16, 16);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 12, 16, 16);
-    QueueCallFiveArgs(gCallQueue, 0x49, 0, 0, 0, 2, 0);
-    QueueCallOneArg(gCallQueue, 0x56, 1);
+    QueueCallFiveArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_CONTROL, 0, 0, 0, 2, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
     QueueCallFourArgs(gCallQueue, 0x4c, 2, 0, 1, 4);
-    QueueCallOneArg(gCallQueue, 0x57, 1);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 1);
     QueueCallFourArgs(gCallQueue, 0x52, 2, 0, 5, 8);
-    QueueCallOneArg(gCallQueue, 0x58, 2);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG3_PRIORITY, 2);
     ResetVramHeaps(gTextureVramMgr, 0x40000, 0x4000);
     SetRegionRangesEx(gRegionAllocator, 0, 0, 0x8000, 0x10000, 0x10000, 0x20000, 0x20000, 0x40000, 0, 0x8000, 0, 0x8000,
                       0, 0x8000, 0, 0x8000);
@@ -1166,7 +1166,8 @@ FactoryBase *ModeField::UpdateMode() {
             ReleasePlayers();
             ResetSaveData(gGameData);
             mPaletteBlock = AllocInRange(gRangeAllocator, 2, 1);
-            QueueCallThreeArgs(gCallQueue, 54, (s32) gBlackColor, (**mPaletteBlock).mStart, 2);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) gBlackColor,
+                               (**mPaletteBlock).mStart, 2);
             FadeInMainScreen(this, 1);
             if (mLoadResult == 3) {
                 ShowMessageWithArgs(3, 0x012e0065, 0, 0, 0, 0);
@@ -6670,7 +6671,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 mapFrozen = 1;
                 break;
             }
-            if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0 && CanOpenQuitPrompt(fieldPlayer->mTrial) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0 && CanOpenQuitPrompt(fieldPlayer->mTrial) != 0) {
                 fieldPlayer->mTrial->mQuitState = QUIT_STATE_REQUESTED;
             }
             value = UpdateTrial(fieldPlayer->mTrial);
@@ -10732,9 +10733,9 @@ EncountWipe::~EncountWipe() {
     FreeBlock(mEncountFile);
     FreeBlock(mCaptureonFile);
     SetMapWhiteCover(mMap, 0, 0);
-    QueueCallOneArg(gCallQueue, 88, 2);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG3_PRIORITY, 2);
     if (mMap->mParams->mSecondBgKind == 1) {
-        QueueCallOneArg(gCallQueue, 87, 1);
+        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 1);
     }
 }
 
@@ -10848,9 +10849,9 @@ void EncountWipe::Update() {
 }
 
 void EncountWipe::Draw() {
-    QueueCallOneArg(gCallQueue, 88, 2);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG3_PRIORITY, 2);
     if (mMap->mParams->mSecondBgKind == 1) {
-        QueueCallOneArg(gCallQueue, 87, 2);
+        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
     }
     if (mCharBillboard != NULL) {
         AdvanceBillboardAnim(mCharBillboard);

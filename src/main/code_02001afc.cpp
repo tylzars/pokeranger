@@ -6,6 +6,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_02001418.h"
+#include "main/code_02001650.h"
 
 #pragma thumb on
 
@@ -327,55 +328,55 @@ SaveRequest *SaveFileMgr::FindSaveRequest() {
 
 u32 GetTouchSubstituteKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
-        return 1;
+        return KEY_A;
     }
     return 0;
 }
 
 s32 GetTouchOrKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
-        return 0x4001;
+        return (KEY_A | KEY_TOUCH);
     }
-    return 0x4000;
+    return KEY_TOUCH;
 }
 
 s32 GetUpKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
-        return 0x40;
+        return KEY_UP;
     }
-    return 0x400;
+    return KEY_X;
 }
 
 s32 GetDownKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
-        return 0x80;
+        return KEY_DOWN;
     }
-    return 2;
+    return KEY_B;
 }
 
 s32 GetLeftKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
-        return 0x20;
+        return KEY_LEFT;
     }
-    return 0x800;
+    return KEY_Y;
 }
 
 s32 GetRightKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
-        return 0x10;
+        return KEY_RIGHT;
     }
-    return 1;
+    return KEY_A;
 }
 
 u32 GetBit3KeyMask(Unk02001af4 *a) {
-    return 8;
+    return KEY_START;
 }
 
 s32 GetCyanOutlineKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
-        return 0xc00;
+        return (KEY_X | KEY_Y);
     }
-    return 0x50;
+    return (KEY_RIGHT | KEY_UP);
 }
 
 #pragma thumb off

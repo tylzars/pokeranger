@@ -1063,9 +1063,9 @@ void SpawnBrokenLineParticles(CaptureLine *line) {
 void ReadLineTouchInput(CaptureLine *line) {
     s16 x;
     s16 y;
-    line->mTouchPressed = (GetPressedKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
-    line->mTouchReleased = (GetReleasedKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
-    line->mTouchDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & 0x4000) ? TRUE : FALSE;
+    line->mTouchPressed = (GetPressedKeys(&gInputMgr->mCaptureLineInput) & KEY_TOUCH) ? TRUE : FALSE;
+    line->mTouchReleased = (GetReleasedKeys(&gInputMgr->mCaptureLineInput) & KEY_TOUCH) ? TRUE : FALSE;
+    line->mTouchDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & KEY_TOUCH) ? TRUE : FALSE;
     y = gInputMgr->mCaptureLineInput.mTouchY;
     x = gInputMgr->mCaptureLineInput.mTouchX;
     if (gModeMgr->IsPointOnCaptureMenu(x, y) != FALSE) {
@@ -2054,9 +2054,9 @@ void UpdateLineMosaic(CaptureLine *line) {
     if (line->mMosaicTimer != 0) {
         line->mMosaicTimer = line->mMosaicTimer - 1;
         s32 level = line->mMosaicTimer >> 2;
-        QueueCallTwoArgs(gCallQueue, 0x5d, level, level);
+        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, level, level);
     } else {
-        QueueCallTwoArgs(gCallQueue, 0x5d, 0, 0);
+        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, 0, 0);
     }
 }
 

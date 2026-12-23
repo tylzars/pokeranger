@@ -293,9 +293,11 @@ BOOL QueuePlainMapBgChars(MapBg *mapBg) {
     }
     if (mapBg->mCharsBlock != 0) {
         if (mapBg->mBgNumber == 2) {
-            QueueCallThreeArgs(gCallQueue, 64, (s32) mapBg->mCurrentChars, GetBlockOffset(mapBg->mCharsBlock), size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, (s32) mapBg->mCurrentChars,
+                               GetBlockOffset(mapBg->mCharsBlock), size);
         } else if (mapBg->mBgNumber == 3) {
-            QueueCallThreeArgs(gCallQueue, 65, (s32) mapBg->mCurrentChars, GetBlockOffset(mapBg->mCharsBlock), size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS, (s32) mapBg->mCurrentChars,
+                               GetBlockOffset(mapBg->mCharsBlock), size);
         }
         return TRUE;
     }
@@ -383,11 +385,11 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
 }
 
 void QueueBg2CharsUpload(s32 src, s32 destOffset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 64, src, destOffset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, src, destOffset, size);
 }
 
 void QueueBg3CharsUpload(s32 src, s32 destOffset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 65, src, destOffset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS, src, destOffset, size);
 }
 
 BOOL QueueBlankMapBgChars(MapBg *mapBg) {
@@ -414,33 +416,39 @@ BOOL QueueMapBgChars(MapBg *mapBg) {
 }
 
 void QueuePlainMapBgPalette(MapBg *mapBg) {
-    QueueCall(gCallQueue, 66);
+    QueueCall(gCallQueue, QUEUED_CALL_START_MAIN_BG_EXT_PALETTE_UPLOAD);
     if (mapBg->mBgNumber == 2) {
-        QueueCallThreeArgs(gCallQueue, 67, (s32) mapBg->mTintedPalette, 0x4000, mapBg->mParams.mPaletteSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE, (s32) mapBg->mTintedPalette, 0x4000,
+                           mapBg->mParams.mPaletteSize);
     } else if (mapBg->mBgNumber == 3) {
-        QueueCallThreeArgs(gCallQueue, 67, (s32) mapBg->mTintedPalette, 0x6000, mapBg->mParams.mPaletteSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE, (s32) mapBg->mTintedPalette, 0x6000,
+                           mapBg->mParams.mPaletteSize);
     }
-    QueueCall(gCallQueue, 68);
+    QueueCall(gCallQueue, QUEUED_CALL_FINISH_MAIN_BG_EXT_PALETTE_UPLOAD);
 }
 
 void QueueCellMapBgPalette(MapBg *mapBg) {
-    QueueCall(gCallQueue, 66);
+    QueueCall(gCallQueue, QUEUED_CALL_START_MAIN_BG_EXT_PALETTE_UPLOAD);
     if (mapBg->mBgNumber == 2) {
-        QueueCallThreeArgs(gCallQueue, 67, (s32) mapBg->mTintedPalette, 0x4000, mapBg->mParams.mPaletteSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE, (s32) mapBg->mTintedPalette, 0x4000,
+                           mapBg->mParams.mPaletteSize);
     } else if (mapBg->mBgNumber == 3) {
-        QueueCallThreeArgs(gCallQueue, 67, (s32) mapBg->mTintedPalette, 0x6000, mapBg->mParams.mPaletteSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE, (s32) mapBg->mTintedPalette, 0x6000,
+                           mapBg->mParams.mPaletteSize);
     }
-    QueueCall(gCallQueue, 68);
+    QueueCall(gCallQueue, QUEUED_CALL_FINISH_MAIN_BG_EXT_PALETTE_UPLOAD);
 }
 
 void QueueBlankMapBgPalette(MapBg *mapBg) {
-    QueueCall(gCallQueue, 66);
+    QueueCall(gCallQueue, QUEUED_CALL_START_MAIN_BG_EXT_PALETTE_UPLOAD);
     if (mapBg->mBgNumber == 2) {
-        QueueCallThreeArgs(gCallQueue, 67, (s32) mapBg->mTintedPalette, 0x4000, mapBg->mParams.mPaletteSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE, (s32) mapBg->mTintedPalette, 0x4000,
+                           mapBg->mParams.mPaletteSize);
     } else if (mapBg->mBgNumber == 3) {
-        QueueCallThreeArgs(gCallQueue, 67, (s32) mapBg->mTintedPalette, 0x6000, mapBg->mParams.mPaletteSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_EXT_PALETTE, (s32) mapBg->mTintedPalette, 0x6000,
+                           mapBg->mParams.mPaletteSize);
     }
-    QueueCall(gCallQueue, 68);
+    QueueCall(gCallQueue, QUEUED_CALL_FINISH_MAIN_BG_EXT_PALETTE_UPLOAD);
 }
 
 BOOL QueueMapBgPalette(MapBg *mapBg) {
@@ -530,9 +538,9 @@ void QueuePlainMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
             s32 src = (s32) (screenMap + mapBg->mParams.mMapWidth * (top + i) + left);
             s32 destOffset = (skippedCols + mapBg->mVramMapWidth * (skippedRows + i)) * 2;
             if (mapBg->mBgNumber == 2) {
-                QueueCallThreeArgs(gCallQueue, 58, src, destOffset, colCount * 2);
+                QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_SCREEN_MAP, src, destOffset, colCount * 2);
             } else if (mapBg->mBgNumber == 3) {
-                QueueCallThreeArgs(gCallQueue, 59, src, destOffset, colCount * 2);
+                QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG3_SCREEN_MAP, src, destOffset, colCount * 2);
             }
         }
     }
@@ -671,19 +679,19 @@ void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
         s32 x = (s32) mapBg->mWindowScreenMap + row * rowTiles * 2;
         s32 y = row * mapBg->mVramMapWidth * 2;
         if (mapBg->mBgNumber == 2) {
-            QueueCallThreeArgs(gCallQueue, 58, x, y, rowTiles * 2);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_SCREEN_MAP, x, y, rowTiles * 2);
         } else if (mapBg->mBgNumber == 3) {
-            QueueCallThreeArgs(gCallQueue, 59, x, y, rowTiles * 2);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG3_SCREEN_MAP, x, y, rowTiles * 2);
         }
     }
 }
 
 void QueueBg2ScreenUpload(s32 src, s32 destOffset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 58, src, destOffset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_SCREEN_MAP, src, destOffset, size);
 }
 
 void QueueBg3ScreenUpload(s32 src, s32 destOffset, s32 size) {
-    QueueCallThreeArgs(gCallQueue, 59, src, destOffset, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG3_SCREEN_MAP, src, destOffset, size);
 }
 
 void QueueBlankMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
@@ -730,24 +738,24 @@ void MapBg::vfunc_2() {
     s32 bgNumber = mBgNumber;
     if (bgNumber == 2) {
         if (dispCnt.mBits.mBgMode != 5 || dispCnt.mBits.mBg0Is3d != 1) {
-            QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
         }
         u32 visibleLayers = dispCnt.mBits.mVisibleLayers;
         if ((visibleLayers & 4) == 0) {
-            QueueCallOneArg(gCallQueue, 40, visibleLayers | 4);
+            QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, visibleLayers | 4);
         }
         QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
-        QueueCallOneArg(gCallQueue, 87, mParams.mPriority);
+        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, mParams.mPriority);
     } else if (bgNumber == 3) {
         if (dispCnt.mBits.mBgMode != 5 || dispCnt.mBits.mBg0Is3d != 1) {
-            QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
         }
         u32 visibleLayers = dispCnt.mBits.mVisibleLayers;
         if ((visibleLayers & 8) == 0) {
-            QueueCallOneArg(gCallQueue, 40, visibleLayers | 8);
+            QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, visibleLayers | 8);
         }
         QueueCallFourArgs(gCallQueue, 82, 2, 0, 5, 8);
-        QueueCallOneArg(gCallQueue, 88, mParams.mPriority);
+        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG3_PRIORITY, mParams.mPriority);
     }
     s32 queuedOrAmplitude = TRUE;
     if (QueueMapBgScreenMap(this, mScrollX, mScrollY) == 0) {

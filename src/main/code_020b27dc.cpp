@@ -7,6 +7,7 @@
 #include "fixed_vector_math.h"
 #include "main/code_02001418.h"
 #include "code_020cd50c.h"
+#include "main/code_02001650.h"
 
 #pragma thumb on
 
@@ -165,7 +166,7 @@ static inline u16 ReadControllerKeys(void) {
 void HSN::ControllerStd::UpdateController() {
     UpdateTouchSampler(&mTouchSampler);
     if (IsTouchSamplerTouching(&mTouchSampler) != 0) {
-        UpdateKeys(ReadControllerKeys() | 0x4000);
+        UpdateKeys(ReadControllerKeys() | KEY_TOUCH);
     } else {
         UpdateKeys(ReadControllerKeys());
     }

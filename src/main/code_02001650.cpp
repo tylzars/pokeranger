@@ -159,11 +159,11 @@ void UpdateInputStates(InputMgr *input, u32 updateMask, u16 *firstInput, u16 *se
     if (updateMask & 1) {
         u16 filtered[3];
         __clear(filtered, 6);
-        filtered[2] |= secondInput[2] & ~0x4000;
-        if ((secondInput[2] & 0x4000) != 0) {
+        filtered[2] |= secondInput[2] & ~KEY_TOUCH;
+        if ((secondInput[2] & KEY_TOUCH) != 0) {
             filtered[0] = secondInput[0];
             filtered[1] = secondInput[1];
-            filtered[2] |= 0x4000;
+            filtered[2] |= KEY_TOUCH;
         }
         UpdateInputState(&input->mUnk_00, filtered);
     }

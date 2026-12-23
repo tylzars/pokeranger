@@ -903,13 +903,13 @@ void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy) {
         secondSource = paletteBase + 18;
     }
     if (copy != FALSE) {
-        QueueCallThreeArgs(gCallQueue, 55, colorSource, view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 50,
-                           14);
-        QueueCallThreeArgs(gCallQueue, 55, secondSource, view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 18,
-                           14);
-        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mPalette->mData + 162,
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, colorSource,
+                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 50, 14);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, secondSource,
+                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 18, 14);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, view->mPointDesc->mPalette->mData + 162,
                            view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 34, 14);
-        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mPalette->mData + 242,
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, view->mPointDesc->mPalette->mData + 242,
                            view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 66, 14);
     }
     if (view->mDropping != FALSE) {
@@ -947,8 +947,8 @@ void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy) {
         view->mColorFrames++;
     }
     if (copy != FALSE) {
-        QueueCallThreeArgs(gCallQueue, 55, colorSource, view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 2,
-                           14);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, colorSource,
+                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 2, 14);
     }
 }
 
@@ -1001,8 +1001,8 @@ void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
         } else if (i < filledCount) {
             SetObjAnim(view->mPartnerGaugeObjs[i], (gPartnerGaugeSegmentAnims + row)[1]);
         } else if (i == filledCount) {
-            QueueCallThreeArgs(gCallQueue, 55, filledSource, destPalette, filledSize);
-            QueueCallThreeArgs(gCallQueue, 55, restSource, restDest, restSize);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, filledSource, destPalette, filledSize);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, restSource, restDest, restSize);
             SetObjAnim(view->mPartnerGaugeObjs[i], gPartnerGaugeSegmentAnims[row]);
         } else {
             SetObjAnim(view->mPartnerGaugeObjs[i], (gPartnerGaugeSegmentAnims + row)[2]);

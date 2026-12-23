@@ -28,6 +28,7 @@
 #include "main/code_0201ce4c.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
+#include "main/code_02001650.h"
 
 inline SaveDialog::~SaveDialog() {}
 
@@ -52,7 +53,7 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
     SetObjBank(*this, 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
-    QueueCallThreeArgs(gCallQueue, 39, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1OFS = 0;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
@@ -86,14 +87,14 @@ BOOL ConfirmPrompt::UpdateConfirmPrompt() {
     u8 icon;
     UpdateMenuIcons(&mPromptButtons);
     pressed = GetPressedKeys(&gInputMgr->mInput);
-    if (IsAnyMenuIconOpen(&mPromptButtons) != 0 && (pressed & 0x4003) != 0) {
+    if (IsAnyMenuIconOpen(&mPromptButtons) != 0 && (pressed & (KEY_A | KEY_B | KEY_TOUCH)) != 0) {
         icon = GetTouchedMenuIcon(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-        if ((icon == 14 && (pressed & 0x4000) != 0) || (pressed & 1) != 0) {
+        if ((icon == 14 && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_A) != 0) {
             mConfirmed = TRUE;
             mFgmHandle.Play(36);
             CloseMenuIcons(&mPromptButtons, 14, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,
                            5);
-        } else if ((icon == 15 && (pressed & 0x4000) != 0) || (pressed & 2) != 0) {
+        } else if ((icon == 15 && (pressed & KEY_TOUCH) != 0) || (pressed & KEY_B) != 0) {
             mConfirmed = FALSE;
             mFgmHandle.Play(37);
             CloseMenuIcons(&mPromptButtons, 15, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,

@@ -52,6 +52,7 @@
 #include "main/code_02001af4.h"
 #include "code_020c4954.h"
 #include "code_020c5034.h"
+#include "main/code_02001650.h"
 #define DICTIONARY_STATE_LIST 0
 #define DICTIONARY_STATE_DETAIL1 1
 #define DICTIONARY_STATE_DETAIL2 2
@@ -94,7 +95,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     SetTexPlttBank(*this, 0x10);
     SetObjBank(*this, 0x60);
     SetSubObjBank(*this, 0x100);
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -632,7 +633,7 @@ void ModeDictionary::PrintBackLabel() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80002));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mBackButton->mCharsVram->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
 }
 
@@ -659,7 +660,8 @@ void ModeDictionary::PrintRowName(s32 row, u16 *name) {
     } else {
         dest = mRowButtons[0]->mCharsVram->mBlock->mStart + 0x580;
     }
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, dest, mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, dest,
+                      mTextPrinter.mPixelsSize);
 }
 
 s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
@@ -667,7 +669,7 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
     s32 row;
     row = -1;
     for (i = 0; i < 5; i++) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             if (IsPointInTouchArea(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != 0) {
                 row = i;
             }
@@ -677,11 +679,12 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
 }
 
 BOOL ModeDictionary::IsBackPressed(s32 touchX, s32 touchY) {
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         if (IsPointInTouchArea(mBackButton, touchX, touchY) != 0) {
             return TRUE;
         }
-    } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0 || (GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+    } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0 ||
+               (GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
         return TRUE;
     }
     return FALSE;

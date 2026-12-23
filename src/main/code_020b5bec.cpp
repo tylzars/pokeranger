@@ -20,9 +20,9 @@ void UploadOrQueuePalette(TextureVram *handle, VramRef *ref, const void *source,
     }
     address = ref->mBlock->mStart;
     if ((handle->mFlags & TEXTURE_VRAM_UPLOAD_NOW) == 0) {
-        QueueCall(gCallQueue, 0x88);
-        QueueCallThreeArgs(gCallQueue, 0x89, (s32) source, address, size);
-        QueueCall(gCallQueue, 0x8a);
+        QueueCall(gCallQueue, QUEUED_CALL_START_TEXTURE_PALETTE_UPLOAD);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_TEXTURE_PALETTE, (s32) source, address, size);
+        QueueCall(gCallQueue, QUEUED_CALL_FINISH_TEXTURE_PALETTE_UPLOAD);
     } else {
         MI_WaitDma(GXi_DmaId);
         GX_BeginLoadTexPltt();

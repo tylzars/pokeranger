@@ -525,14 +525,14 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     partCount = billboard->mCells[cell].mSize;
     irqMask = reg_OS_IE;
     OS_SetIrqMask(irqMask & ~1);
-    QueueCall(gCallQueue, 0x84);
+    QueueCall(gCallQueue, QUEUED_CALL_START_TEXTURE_UPLOAD);
     for (i = 0; i < partCount; i++) {
         texture = &billboard->mTexturePieces[parts[i].mTileIndex];
         size = texture->mSize;
-        QueueCallThreeArgs(gCallQueue, 0x85, (s32) billboard->mTexturePieces[parts[i].mTileIndex].mData,
-                           texAddress + loadedSize, size);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_TEXTURE,
+                           (s32) billboard->mTexturePieces[parts[i].mTileIndex].mData, texAddress + loadedSize, size);
         loadedSize += size;
     }
-    QueueCall(gCallQueue, 0x86);
+    QueueCall(gCallQueue, QUEUED_CALL_FINISH_TEXTURE_UPLOAD);
     OS_SetIrqMask(irqMask);
 }

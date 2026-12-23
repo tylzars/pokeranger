@@ -127,8 +127,8 @@ ModeCopyright::ModeCopyright() {
 }
 
 ModeCopyright::~ModeCopyright() {
-    QueueCall(gCallQueue, 26);
-    QueueCall(gCallQueue, 33);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_BG_BANKS);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
 }

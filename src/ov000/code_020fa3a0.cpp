@@ -66,6 +66,7 @@
 #include "code_020c4954.h"
 #include "code_020cbe2c.h"
 #include "file_archive_access_7.h"
+#include "main/code_02001650.h"
 #define FILE_SELECT_STATE_LOAD_WAIT 1
 #define FILE_SELECT_STATE_ERROR_FADE 2
 #define FILE_SELECT_STATE_ERROR_SHOW 3
@@ -154,24 +155,24 @@ ModeTitleInit::ModeTitleInit() {
     SetSubObjBank(*this, 0x100);
     SetMainVisiblePlanes(this, 0x11);
     SetSubVisiblePlanes(this, 0);
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 4, 1);
-    QueueCallOneArg(gCallQueue, 0x55, 0);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 4, 1);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT &= ~3;
-    QueueCallOneArg(gCallQueue, 0x79, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG0_MOSAIC_ENABLED, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x108;
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
-    QueueCallOneArg(gCallQueue, 0x7a, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG1_MOSAIC_ENABLED, 0);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x210;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
-    QueueCallOneArg(gCallQueue, 0x7b, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG2_MOSAIC_ENABLED, 0);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x31c;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    QueueCallOneArg(gCallQueue, 0x7c, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG3_MOSAIC_ENABLED, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     SetRegionRangesEx(gRegionAllocator, 0, 0, 0, 0, 0, 0, 0, 0, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x1c000,
                       0x1c000, 0x20000);
@@ -327,7 +328,8 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     fillValue = 0;
     MIi_CpuClear16(fillValue, mBlankPalette, 32);
     mPaletteBlock = AllocInRange(gRangeAllocator, 32, 0);
-    QueueCallThreeArgs(gCallQueue, 103, (s32) mBlankPalette, (*mPaletteBlock)->mStart, 32);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) mBlankPalette, (*mPaletteBlock)->mStart,
+                       32);
     for (i = 0; i < 10; i++) {
         mRankIcons[i] = NULL;
     }
@@ -618,7 +620,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 mInputDelayTimer--;
                 break;
             }
-            pressed &= 0x4001;
+            pressed &= (KEY_A | KEY_TOUCH);
             if (pressed == 0) {
                 break;
             }
@@ -675,7 +677,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 StartMainFadeToBlack(this, 30);
                 StartSubFadeToBlack(this, 30);
             }
-            pressed &= 0x4000;
+            pressed &= KEY_TOUCH;
             if ((u16) pressed == 0) {
                 break;
             }
@@ -931,7 +933,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsMessageWindowBusy(6) != 0) {
                 break;
             }
-            pressed &= 0x4000;
+            pressed &= KEY_TOUCH;
             if ((u16) pressed == 0) {
                 break;
             }
@@ -961,17 +963,17 @@ void MenuFileSelect::StartMenuClose() {
 
 s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
     if (IsAnyMenuIconOpen(&mPromptButtons)) {
-        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             s32 pick = GetTouchedMenuIcon(&mPromptButtons, x, y);
             if (pick != NULL) {
                 return pick;
             }
         }
         if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
-            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
                 return 15;
             }
         }

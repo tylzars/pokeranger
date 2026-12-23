@@ -39,6 +39,7 @@
 #include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02047210.h"
+#include "main/code_02001650.h"
 
 #pragma thumb on
 
@@ -253,7 +254,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
         pressed = GetPressedKeys(&gInputMgr->mInput);
         strength = 0x955;
     }
-    pressed &= 2;
+    pressed &= KEY_B;
     // One button uses the attack instead of moving.
     if (pressed != 0) {
         if (pokemon->mAttack1Desc != 0) {

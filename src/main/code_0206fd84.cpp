@@ -1076,11 +1076,13 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
         if ((objFlags & 0x20) != 0) {
             mShadowPaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, (signed char *) this, 16, 32);
             DC_FlushRange(this, 32);
-            QueueCallThreeArgs(gCallQueue, 0x68, (s32) this, mShadowPaletteRef->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) this,
+                               mShadowPaletteRef->mEntry->mBlock->mStart, 32);
         } else {
             mShadowPaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, (signed char *) this, 16, 32);
             DC_FlushRange(this, 32);
-            QueueCallThreeArgs(gCallQueue, 0x37, (s32) this, mShadowPaletteRef->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) this,
+                               mShadowPaletteRef->mEntry->mBlock->mStart, 32);
         }
     }
     if (mWhitePaletteRef == 0) {
@@ -1090,11 +1092,13 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
         if ((objFlags & 0x20) != 0) {
             mWhitePaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, (signed char *) mWhitePalette, 16, 32);
             DC_FlushRange(mWhitePalette, 32);
-            QueueCallThreeArgs(gCallQueue, 0x68, (s32) mWhitePalette, mWhitePaletteRef->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) mWhitePalette,
+                               mWhitePaletteRef->mEntry->mBlock->mStart, 32);
         } else {
             mWhitePaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, (signed char *) mWhitePalette, 16, 32);
             DC_FlushRange(mWhitePalette, 32);
-            QueueCallThreeArgs(gCallQueue, 0x37, (s32) mWhitePalette, mWhitePaletteRef->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) mWhitePalette,
+                               mWhitePaletteRef->mEntry->mBlock->mStart, 32);
         }
     }
     for (i = 0; i < 9; i++) {
@@ -1815,10 +1819,10 @@ void InitCursorObjWithWhitePalette(CursorObjBase *cursor, u8 *desc, s32 shadowOf
     }
     DC_FlushRange(OFFSET_PTR(u16, cursor, 0x84), 32);
     if ((cursor->mDesc != 0 && (cursor->mFlags & OBJ_FLAG_SUB_SCREEN) != 0 ? 1 : 0) == 0) {
-        QueueCallThreeArgs(gCallQueue, 0x37, (s32) OFFSET_PTR(u16, cursor, 0x84),
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) OFFSET_PTR(u16, cursor, 0x84),
                            ((paletteCount - 1) << 5) + cursor->mPaletteVram->mEntry->mBlock->mStart, 32);
     } else {
-        QueueCallThreeArgs(gCallQueue, 0x68, (s32) OFFSET_PTR(u16, cursor, 0x84),
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) OFFSET_PTR(u16, cursor, 0x84),
                            ((paletteCount - 1) << 5) + cursor->mPaletteVram->mEntry->mBlock->mStart, 32);
     }
 }
@@ -1939,7 +1943,7 @@ void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
     s32 draggedScroll;
     if (scrollBar->mEnabled != 0) {
         if (scrollBar->mKnobGrabbed != 0) {
-            if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+            if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
                 scrollBar->mKnobGrabbed = 0;
             }
             scrollBar->UpdateParts(0, touchY);
@@ -2002,7 +2006,7 @@ void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
                 }
             }
         }
-        if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+        if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
             scrollBar->mDragDirection = 0;
         }
     }
@@ -2101,7 +2105,7 @@ ScrollBarCtrl::~ScrollBarCtrl() {
 void ScrollBarCtrl::UpdateParts(s32 input, s32 touchY) {
     switch (input) {
         case 0:
-            if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+            if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
                 SetScrollArrowRestAnim(mArrows[0], 4);
             } else {
                 mScroll = ComputeScrollFromTouch(this, touchY, 73, 150);
@@ -2183,13 +2187,13 @@ void ScrollBarCtrl::RefreshKnob() {
 
 s32 ScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         if (IsPointInTouchArea(mArrows[0], touchX, touchY) != 0) {
             return 0;
         }
     }
-    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
-        (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
+    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
+        (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         for (i = 1; i < 3; i++) {
             if (IsPointInTouchArea(mArrows[i], touchX, touchY) != 0) {
                 mArrowHeld = 1;
@@ -2198,34 +2202,34 @@ s32 ScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
         }
         mArrowHeld = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
         mArrowHeld = 0;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_UP) != 0) {
         return 1;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_DOWN) != 0) {
         return 2;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_LEFT) != 0) {
         return 3;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_RIGHT) != 0) {
         return 4;
     }
     return -1;
 }
 
 s32 ScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
-    if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
-        (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
+    if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
+        (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         if (touchY >= 65 && touchY <= 158 && touchX >= mX - 12 && touchX <= mX + 12) {
             mBarHeld = 1;
             return ComputeScrollFromTouch(this, touchY, 65, 158);
         }
         mBarHeld = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
         mBarHeld = 0;
     }
     return -1;
@@ -2333,13 +2337,13 @@ void DictionaryScrollBarCtrl::RefreshKnob() {
 
 s32 DictionaryScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         if (IsPointInTouchArea(mArrows[0], touchX, touchY) != 0) {
             return 0;
         }
     }
-    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
-        (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
+    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
+        (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         for (i = 1; i < 3; i++) {
             if (IsPointInTouchArea(mArrows[i], touchX, touchY) != 0) {
                 mArrowHeld = 1;
@@ -2348,34 +2352,34 @@ s32 DictionaryScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
         }
         mArrowHeld = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
         mArrowHeld = 0;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_UP) != 0) {
         return 1;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_DOWN) != 0) {
         return 2;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_LEFT) != 0) {
         return 3;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_RIGHT) != 0) {
         return 4;
     }
     return -1;
 }
 
 s32 DictionaryScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
-    if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
-        (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
+    if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
+        (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         if (touchY >= 57 && touchY <= 160 && touchX >= mX - 12 && touchX <= mX + 12) {
             mBarHeld = 1;
             return ComputeScrollFromTouch(this, touchY, 57, 160);
         }
         mBarHeld = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
         mBarHeld = 0;
     }
     return -1;
@@ -2746,7 +2750,7 @@ s32 MenuMiniMapFirst::GetMenuPick(s32 x, s32 y) {
 s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y) {
     if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
         u8 icon;
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = GetTouchedMenuIcon(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
@@ -2754,10 +2758,10 @@ s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mOpenTimer == 0) {
-                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                     return 15;
                 }
             }
@@ -2881,7 +2885,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
     if (mMapIconFile != 0) {
         FreeBlock(mMapIconFile);
     }
-    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         MessageWindow *window = mMessageWindow;
         if (window != 0) {
@@ -3041,7 +3045,8 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
     Vec3 entryCenter;
     playerMapX = (u32) playerPos.x << 7 >> 16;
     playerMapZ = (u32) playerPos.z << 7 >> 16;
-    QueueCallTwoArgs(gCallQueue, 129, (u16) (playerMapX >> 2 & 255), (u16) (playerMapZ >> 2 & 255));
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, (u16) (playerMapX >> 2 & 255),
+                     (u16) (playerMapZ >> 2 & 255));
     if (menu->mMapIconFile != 0) {
         // The heading picks one of eight animations of the player's icon.
         SetObjAnim(menu->mMapIconObjs[0],
@@ -3210,14 +3215,14 @@ void LoadMiniMapIcons(MenuMiniMapBase *owner) {
 
 s32 MenuMiniMapBase::GetMenuPick(s32 x, s32 y) {
     u8 iconKind;
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         iconKind = GetTouchedMenuIcon(&mMenuIcons, x, y);
         if (iconKind != 0) {
             return iconKind;
         }
     }
     if (gMenuKeysEnabled == 1 && mMenuIcons.mOpenTimer == 0) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
             return 32;
         }
     }
@@ -3227,17 +3232,17 @@ s32 MenuMiniMapBase::GetMenuPick(s32 x, s32 y) {
 s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y) {
     if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
         s32 icon;
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = menu->GetMenuPick(x, y);
             if (icon != 0) {
                 return icon;
             }
         }
         if (gMenuKeysEnabled == 1 && menu->mMenuIcons.mOpenTimer == 0) {
-            if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                 return 14;
             }
-            if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                 return 15;
             }
         }
@@ -3360,7 +3365,7 @@ void MenuMiniMapNormal::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x180;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
     SetTextBuffer(&mTextPrinter, 14, 2, (u32 *) ((u8 *) mTextPixels + 0x380));
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
@@ -3376,7 +3381,7 @@ void MenuMiniMapNormal::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x500;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 4, pixels + 0x1c0);
     secondHolder = gFontHolder;
@@ -3426,7 +3431,7 @@ void MenuMiniMapNormal::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x880;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
     FreeBlock(buf);
 }
 
@@ -3575,7 +3580,7 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         pixelsSize = mTextPrinter.mPixelsSize;
         dest = GetBlockOffset(GetBgCharsBlock(&mRadarBg)) + (charTile << 5);
-        QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
         charTile += 30;
         pixelsTile += 30;
     }
@@ -3707,7 +3712,7 @@ void MenuMiniMapCapture::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x180;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
     AppendMenuMessageAt(AppendNumberAt(0, buf, gMenuMgr->mCapturedCount, 3, 0, 0), buf, 0xd40016, 1);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, pixels + 0xe0);
@@ -3721,7 +3726,7 @@ void MenuMiniMapCapture::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x500;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
     scoreLabel = GetKindText(gMessageTextMgr, 22, 0xd40017);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 4, pixels + 0x1c0);
@@ -3771,7 +3776,7 @@ void MenuMiniMapCapture::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x880;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
     FreeBlock(buf);
 }
 
@@ -3827,7 +3832,8 @@ s32 MenuMiniMapCapture::PrintList(s32 forced) {
             DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
             pixelsSize = mTextPrinter.mPixelsSize;
             dest = GetBlockOffset(GetBgCharsBlock(&mRadarBg)) + (charTile << 5);
-            QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, dest,
+                               pixelsSize);
             charTile += 30;
             pixelsTile += 30;
         }
@@ -3845,8 +3851,8 @@ MenuPlayerSub::MenuPlayerSub(const MenuParams &params)
     for (i = 0; i < 10; i++) {
         mRankIconObjs[i] = 0;
     }
-    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
-    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
 }
 
 MenuPlayerSub::~MenuPlayerSub() {
@@ -4082,7 +4088,8 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x1600;
-    QueueCallThreeArgs(gCallQueue, 0x70, (s32) menu->mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
+                       pixelsSize);
     u32 *namePixelsBase = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, namePixelsBase + 0x180);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -4096,7 +4103,8 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x1c00;
-    QueueCallThreeArgs(gCallQueue, 0x70, (s32) menu->mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
+                       pixelsSize);
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x2b0);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -4114,7 +4122,8 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x20c0;
-    QueueCallThreeArgs(gCallQueue, 0x70, (s32) menu->mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
+                       pixelsSize);
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x3e0);
     ClearTextBuffer(&menu->mTextPrinter);
@@ -4126,7 +4135,8 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x2580;
-    QueueCallThreeArgs(gCallQueue, 0x70, (s32) menu->mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
+                       pixelsSize);
     levelStartExperience = GetLevelExperience(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]);
     experience =
         ((PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mPlayerRecordIndices[0] * 0x9f0))->mExperience;
@@ -4169,7 +4179,8 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x2a40;
-    QueueCallThreeArgs(gCallQueue, 0x70, (s32) menu->mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
+                       pixelsSize);
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x640);
     ClearTextBuffer(&menu->mTextPrinter);
@@ -4181,7 +4192,8 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x2f00;
-    QueueCallThreeArgs(gCallQueue, 0x70, (s32) menu->mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
+                       pixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -4252,10 +4264,10 @@ s32 MenuPlayer::UpdateMenu() {
                 if (mParams.mCloseRequested != 0) {
                     mPickedIcon = 6;
                     mParams.mCloseRequested = 0;
-                } else if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                     mPickedIcon = GetTouchedMenuIcon(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-                } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0 ||
-                           (GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0 ||
+                           (GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                     mPickedIcon = 6;
                 }
                 if (mPickedIcon != 0) {
@@ -4362,7 +4374,7 @@ s32 MenuPlayer::UpdateMenu() {
                 if (menuPick == 0) {
                     if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
                         if (mMenuIcons.mOpenTimer == 0) {
-                            if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+                            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                                 mParams.mCloseRequested = 1;
                                 menuPick = 15;
                             }
@@ -4491,7 +4503,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
 u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y) {
     u8 icon;
     if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = GetTouchedMenuIcon(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
@@ -4499,10 +4511,10 @@ u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mOpenTimer == 0) {
-                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                     return 15;
                 }
             }
@@ -4722,7 +4734,7 @@ void MenuNoteBase::PrintPlaceName() {
     void *pixels = mTextPrinter.mPixels;
     u16 pixelsSize = mTextPrinter.mPixelsSize;
     u32 dest = GetBlockOffset(GetBgCharsBlock(&mWorldMapBg)) + 0xfa0;
-    QueueCallThreeArgs(gCallQueue, 0x70, (s32) pixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) pixels, dest, pixelsSize);
 }
 
 MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile(0), mToumeiBg(0), mMenuIcons(0, 3) {
@@ -4779,12 +4791,12 @@ s32 MenuNote::UpdateMenu() {
             }
             break;
         case MENU_NOTE_STATE_INPUT:
-            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                 mPickedIcon = GetTouchedMenuIcon(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-            } else if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                 mParams.mCloseRequested = 1;
                 mPickedIcon = 6;
-            } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                 mPickedIcon = 6;
             }
             if (mPickedIcon != 0) {
@@ -4931,7 +4943,7 @@ MenuMissionQuestBase::MenuMissionQuestBase(const MenuParams &params)
 
 MenuMissionQuestBase::~MenuMissionQuestBase() {
     s32 i;
-    QueueCallTwoArgs(gCallQueue, 0x81, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     if (mClientPicture != 0) {
         delete mClientPicture;
     }
@@ -5128,7 +5140,7 @@ void MenuMissionQuestBase::UpdatePageScroll() {
     switch (mScrollState) {
         case MENU_MISSION_SCROLL_STATE_OUT_RIGHT:
             mScrollX = (mScrollX - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x80, mScrollX, mScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0x100) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_IN_RIGHT;
                 SetMissionId(1);
@@ -5141,7 +5153,7 @@ void MenuMissionQuestBase::UpdatePageScroll() {
             break;
         case MENU_MISSION_SCROLL_STATE_OUT_LEFT:
             mScrollX = (mScrollX + 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x80, mScrollX, mScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0x100) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_IN_LEFT;
                 SetMissionId(2);
@@ -5154,7 +5166,7 @@ void MenuMissionQuestBase::UpdatePageScroll() {
             break;
         case MENU_MISSION_SCROLL_STATE_IN_RIGHT:
             mScrollX = (mScrollX - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x80, mScrollX, mScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_NONE;
                 SetMissionBaseObjsParked(0);
@@ -5162,7 +5174,7 @@ void MenuMissionQuestBase::UpdatePageScroll() {
             break;
         case MENU_MISSION_SCROLL_STATE_IN_LEFT:
             mScrollX = (mScrollX + 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x80, mScrollX, mScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_NONE;
                 SetMissionBaseObjsParked(0);
@@ -5223,7 +5235,7 @@ void MenuMissionQuestBase::SetMissionBaseObjsParked(s32 parked) {
 
 s32 MenuMissionQuestBase::GetMissionBaseIconInput(u16 x, u16 y) {
     if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             s32 icon = GetMenuPick(x, y);
             if (icon != 0) {
                 return icon;
@@ -5231,10 +5243,10 @@ s32 MenuMissionQuestBase::GetMissionBaseIconInput(u16 x, u16 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (mMenuIcons.mOpenTimer == 0) {
-                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                     return 15;
                 }
             }
@@ -5339,12 +5351,12 @@ s32 MenuMission::UpdateScreen() {
             break;
         case MENU_MISSION_STATE_INPUT:
             menuPick = -1;
-            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                 menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-            } else if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                 menuPick = 6;
                 mParams.mCloseRequested = 1;
-            } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+            } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                 menuPick = 6;
             }
             switch (menuPick) {
@@ -5473,7 +5485,7 @@ s32 MenuRangerTest::UpdateScreen() {
     s32 menuPick;
     if (mInputDisabled == 0) {
         if (IsSubScreenFadeDone(this) != 0) {
-            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                 menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 switch (menuPick) {
                     case 14:
@@ -5737,7 +5749,7 @@ void MenuRankingBase::OpenMenuIconSet(s32 setIndex) {
 
 s32 MenuRankingBase::GetRankingIconInput(u16 x, u16 y) {
     if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             s32 icon = GetMenuPick(x, y);
             if (icon != 0) {
                 return icon;
@@ -5745,10 +5757,10 @@ s32 MenuRankingBase::GetRankingIconInput(u16 x, u16 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (mMenuIcons.mOpenTimer == 0) {
-                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                     return 15;
                 }
             }
@@ -5888,12 +5900,12 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
                 textSpeed = gGameData->mTextSpeed;
                 windowStyle = gGameData->mMessageWindowStyle;
                 button = 5;
-                if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                     button = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-                } else if ((GetPressedKeys(&gInputMgr->mInput) & 8) != 0) {
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                     button = 4;
                     mParams.mCloseRequested = 1;
-                } else if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+                } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                     button = 4;
                 }
                 switch (button) {
@@ -6050,11 +6062,11 @@ void MenuSetUpBase::PrintButtonLabels() {
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         dest = ((vramTile + 20) << 5) + mButtonObjs[0]->mCursorObj.mCharsVram->mBlock->mStart;
         if (mBgIndex == 2) {
-            QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, dest,
-                              mTextPrinter.mPixelsSize);
+            QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+                              dest, mTextPrinter.mPixelsSize);
         } else if (mBgIndex == 7) {
-            QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) mTextPrinter.mPixels, dest,
-                              mTextPrinter.mPixelsSize);
+            QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ,
+                              (s32) mTextPrinter.mPixels, dest, mTextPrinter.mPixelsSize);
         }
         tileCount = label->mWidth * label->mHeight;
         vramTile = vramTile + tileCount;
@@ -6164,7 +6176,7 @@ void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, s32 pressed) {
 
 s32 MenuSetUpBase::GetMenuPick(s32 x, s32 y) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         for (i = 0; i < 5; i++) {
             if (IsPointInTouchArea(&mButtonObjs[i]->mCursorObj, x, y) != 0) {
                 return i;
@@ -6187,7 +6199,7 @@ MenuSetUp::MenuSetUp(const MenuParams &params) : MenuSetUpBase(params) {
 }
 
 MenuSetUp::~MenuSetUp() {
-    QueueCallTwoArgs(gCallQueue, 96, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
     gModeMgr->SetMenuPriorityLimitRaised(0, 1);
     DeactivateBgHandle(*this);
@@ -6198,7 +6210,7 @@ void MenuSetUp::vfunc_2() {
     CompressibleFile file;
     ClearDataFile(&data);
     InitFile(&file);
-    QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_create.dat");
     mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
@@ -6216,7 +6228,7 @@ void MenuSetUp::vfunc_2() {
 }
 
 void MenuSetUp::ReleaseBg() {
-    QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
     QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
 }
 
@@ -6526,7 +6538,7 @@ MenuPokemon::MenuPokemon(const MenuParams &params, s32 menuId, s32 returnMenuId)
 
 MenuPokemon::~MenuPokemon() {
     s32 i;
-    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
     for (i = 0; i < 5; i++) {
         if (mCountObjs[i] != 0) {
             delete mCountObjs[i];
@@ -6694,13 +6706,13 @@ s32 MenuPokemon::UpdateScreen() {
                 }
             } else {
                 if (IsAnyMenuIconOpen(&mMenuIcons)) {
-                    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                    if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                         iconKind =
                             GetTouchedMenuIcon(&mMenuIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
-                    } else if (GetPressedKeys(&gInputMgr->mInput) & 8) {
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_START) {
                         iconKind = 24;
                         mParams.mCloseRequested = 1;
-                    } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
                         iconKind = 24;
                     }
                     if (iconKind != -1 && iconKind == 24) {
@@ -6715,7 +6727,7 @@ s32 MenuPokemon::UpdateScreen() {
                     }
                 }
                 if (IsAnyMenuIconOpen(&mActionIcons)) {
-                    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                    if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                         iconKind =
                             GetTouchedMenuIcon(&mActionIcons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                         switch (iconKind) {
@@ -6814,7 +6826,8 @@ void MenuPokemon::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0xfa0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0xfa0,
+                       mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x100);
     ClearTextBuffer(&mTextPrinter);
@@ -6832,7 +6845,8 @@ void MenuPokemon::PrintProfile() {
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x13a0,
+                       mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x200);
     ClearTextBuffer(&mTextPrinter);
@@ -6850,7 +6864,8 @@ void MenuPokemon::PrintProfile() {
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x17a0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x17a0,
+                       mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x300);
     ClearTextBuffer(&mTextPrinter);
@@ -6869,7 +6884,8 @@ void MenuPokemon::PrintProfile() {
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1ba0,
+                       mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 10, 2, pixels + 0x400);
     if (mParams.mDetailsHidden == 0) {
@@ -6880,7 +6896,8 @@ void MenuPokemon::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1fa0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1fa0,
+                       mTextPrinter.mPixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -6934,7 +6951,7 @@ void MenuPokemon::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 32;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, length);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
     holder = LoadFont(0);
@@ -6954,7 +6971,7 @@ void MenuPokemon::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, length);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
     FreeBlock(textBuffer);
 }
 
@@ -7161,7 +7178,7 @@ void UpdatePokemonScroll(MenuPokemon *menu) {
             }
             break;
     }
-    QueueCallTwoArgs(gCallQueue, 128, menu->mScrollX & 0x1ff, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, menu->mScrollX & 0x1ff, 0);
 }
 
 void StartPokemonScroll(MenuPokemon *menu, s32 scrollState) {
@@ -7175,17 +7192,17 @@ void StartPokemonScroll(MenuPokemon *menu, s32 scrollState) {
 s32 GetPokemonIconInput(MenuPokemon *menu, s32 x, s32 y) {
     s32 icon;
     if (IsAnyMenuIconOpen(&menu->mYesNoIcons)) {
-        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             icon = GetTouchedMenuIcon(&menu->mYesNoIcons, x, y);
             if (icon != 0) {
                 return icon;
             }
         }
         if (gMenuKeysEnabled == 1 && menu->mYesNoIcons.mOpenTimer == 0) {
-            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
                 return 15;
             }
         }
@@ -7389,7 +7406,8 @@ void MenuPokemonTap::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0xfa0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0xfa0,
+                       mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x100);
     ClearTextBuffer(&mTextPrinter);
@@ -7405,7 +7423,8 @@ void MenuPokemonTap::PrintProfile() {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x13a0,
+                       mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x200);
     ClearTextBuffer(&mTextPrinter);
@@ -7422,7 +7441,8 @@ void MenuPokemonTap::PrintProfile() {
         }
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x17a0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x17a0,
+                       mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x300);
     ClearTextBuffer(&mTextPrinter);
@@ -7439,7 +7459,8 @@ void MenuPokemonTap::PrintProfile() {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1ba0,
+                       mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 10, 2, buf + 0x400);
     if (mParams.mDetailsHidden == 0) {
@@ -7450,7 +7471,8 @@ void MenuPokemonTap::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1fa0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1fa0,
+                       mTextPrinter.mPixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -7475,7 +7497,7 @@ void MenuPokemonTap::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 32;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, length);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
     holder = LoadFont(0);
@@ -7495,7 +7517,7 @@ void MenuPokemonTap::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, length);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
     FreeBlock(textBuffer);
 }
 
@@ -7645,17 +7667,17 @@ void MenuPokemonTap::SetupSpecies() {
 s32 GetPokemonTapIconInput(MenuPokemonTap *menu, s32 x, s32 y) {
     s32 icon;
     if (IsAnyMenuIconOpen(&menu->mMenuIcons)) {
-        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             icon = GetTouchedMenuIcon(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
             }
         }
         if (gMenuKeysEnabled == 1 && menu->mMenuIcons.mOpenTimer == 0) {
-            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
                 return 15;
             }
         }
@@ -7753,7 +7775,8 @@ void MenuPokemonNewEntry::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0xfa0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0xfa0,
+                       mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x100);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40079));
@@ -7763,7 +7786,8 @@ void MenuPokemonNewEntry::PrintProfile() {
               GetKindText(gMessageTextMgr, 22,
                           gTypeNameTextIds[gPokemonDataTable->mEntries[typeSpecies].mRecord->mTypeIndex]));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x13a0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x13a0,
+                       mTextPrinter.mPixelsSize);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&mTextPrinter, 2, 3, 1);
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x200);
@@ -7775,7 +7799,8 @@ void MenuPokemonNewEntry::PrintProfile() {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40056));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x17a0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x17a0,
+                       mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x300);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
@@ -7786,12 +7811,14 @@ void MenuPokemonNewEntry::PrintProfile() {
     mTextPrinter.mPenX = 75;
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1ba0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1ba0,
+                       mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 10, 2, (u32 *) &mTextPixels + 0x400);
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, mParams.mNoInKind, 0));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, 0x1fa0, mTextPrinter.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1fa0,
+                       mTextPrinter.mPixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -7813,7 +7840,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     printedPixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) printedPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) printedPixels, dest, pixelsSize);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
     u16 *text = GetKindText(gMessageTextMgr, 20, mParams.mNoInKind);
@@ -7827,7 +7854,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     printedPixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0;
-    QueueCallThreeArgs(gCallQueue, 111, (s32) printedPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) printedPixels, dest, pixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -8015,7 +8042,8 @@ void MenuYakumono::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     EnumInt labelSize = (EnumInt) mTextPrinter.mPixelsSize;
     u32 labelDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1560;
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, labelDest, (u16) labelSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, labelDest,
+                       (u16) labelSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 13, 2, buf + 0x1c0);
     holder = LoadFont(0);
@@ -8031,7 +8059,8 @@ void MenuYakumono::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     EnumInt nameSize = (EnumInt) mTextPrinter.mPixelsSize;
     u32 nameDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1c60;
-    QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, nameDest, (u16) nameSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, nameDest,
+                       (u16) nameSize);
 }
 
 void MenuYakumono::PrintDescription() {
@@ -8169,7 +8198,7 @@ void MenuYakumono::SetupWazaIcons() {
 s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
     if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
         u8 icon;
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = GetTouchedMenuIcon(&menu->mMenuIcons, x, y);
             if (icon != 0) {
                 return icon;
@@ -8177,10 +8206,10 @@ s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
         }
         if (gMenuKeysEnabled == 1) {
             if (menu->mMenuIcons.mOpenTimer == 0) {
-                if ((GetPressedKeys(&gInputMgr->mInput) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_A) != 0) {
                     return 14;
                 }
-                if ((GetPressedKeys(&gInputMgr->mInput) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0) {
                     return 15;
                 }
             }
@@ -8360,10 +8389,10 @@ MenuFile::~MenuFile() {
     }
     DeactivateBgHandle(*this);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-    QueueCallOneArg(gCallQueue, 86, 1);
-    QueueCallTwoArgs(gCallQueue, 97, 0, 0);
-    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
-    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     gModeMgr->SetMenuPriorityLimitRaised(0, 1);
     StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
@@ -8421,14 +8450,14 @@ s32 MenuFile::GetMenuPick(s32 x, s32 y) {
                 if (mParams.mCloseRequested != 0) {
                     return 0;
                 }
-                if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                     if (IsPointInTouchArea(&mPageButtons[i]->mObj, x, y) != 0) {
                         return i;
                     }
-                } else if (GetPressedKeys(&gInputMgr->mInput) & 8) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_START) {
                     mParams.mCloseRequested = 1;
                     return 0;
-                } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
                     return 0;
                 }
             }
@@ -8444,7 +8473,7 @@ void MenuFile::vfunc_2() {
     s32 count = 1;
     ClearDataFile(&data);
     InitFile(&file);
-    QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_zukan3.dat");
     if (mListBgFile == 0) {
@@ -8458,14 +8487,14 @@ void MenuFile::vfunc_2() {
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 2, 0x2c00, 32, 0x800);
     SetupBg(&mListBg, (BgDesc *) bgDesc, 2, 0, 0);
-    QueueCallOneArg(gCallQueue, 87, 3);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 3);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
 
 static inline void QueueYakumonoTextChars(s32 pixels, u16 size, s32 dest) {
-    QueueCallThreeArgs(gCallQueue, 111, pixels, dest, size);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, pixels, dest, size);
 }
 
 static inline MapParams *GetYakumonoMapMgrRecord(s32 mapIndex) {
@@ -8473,14 +8502,14 @@ static inline MapParams *GetYakumonoMapMgrRecord(s32 mapIndex) {
 }
 
 void MenuFile::ReleaseBg() {
-    QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
     QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
     reg_G2_BG1OFS = 0;
-    QueueCallOneArg(gCallQueue, 87, 1);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 1);
 }
 
 void MenuFile::UpdateFileKeyRepeat() {
-    u16 heldKeys = GetHeldKeys(&gInputMgr->mInput) & 0x40f0;
+    u16 heldKeys = GetHeldKeys(&gInputMgr->mInput) & (KEY_RIGHT | KEY_LEFT | KEY_UP | KEY_DOWN | KEY_TOUCH);
     if (mRepeatKeys != heldKeys) {
         mRepeatedKeys = heldKeys;
         mRepeatTimer = 60;
@@ -8500,8 +8529,8 @@ s32 MenuFile::GetTouchedFileCursor() {
     u16 touchX = gInputMgr->mInput.mTouchX;
     u16 touchY = gInputMgr->mInput.mTouchY;
     s32 i;
-    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000)) ||
-        (mArrowHeld != 0 && (GetHeldKeys(&gInputMgr->mInput) & 0x4000))) {
+    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH)) ||
+        (mArrowHeld != 0 && (GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH))) {
         for (i = 0; i < 2; i++) {
             if (IsPointInTouchArea(&mCursors[i]->mCursorObj, touchX, touchY)) {
                 mArrowHeld = 1;
@@ -8510,32 +8539,33 @@ s32 MenuFile::GetTouchedFileCursor() {
         }
         mArrowHeld = 0;
     }
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) && IsPointInTouchArea(&mCursors[2]->mCursorObj, touchX, touchY)) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) &&
+        IsPointInTouchArea(&mCursors[2]->mCursorObj, touchX, touchY)) {
         return 2;
     }
     return -1;
 }
 
 s32 MenuFile::GetFileKeyInput() {
-    if (GetHeldKeys(&gInputMgr->mInput) & 0x40) {
+    if (GetHeldKeys(&gInputMgr->mInput) & KEY_UP) {
         if (mRow != 0) {
             return 5;
         }
         if (mScroll != 0) {
             return 3;
         }
-    } else if (GetHeldKeys(&gInputMgr->mInput) & 0x80) {
+    } else if (GetHeldKeys(&gInputMgr->mInput) & KEY_DOWN) {
         if (mRow < 6) {
             return 5;
         }
         if (mScroll + 7 < mListCount) {
             return 4;
         }
-    } else if (GetHeldKeys(&gInputMgr->mInput) & 0x20) {
+    } else if (GetHeldKeys(&gInputMgr->mInput) & KEY_LEFT) {
         if (mScroll != 0) {
             return 7;
         }
-    } else if (GetHeldKeys(&gInputMgr->mInput) & 0x10) {
+    } else if (GetHeldKeys(&gInputMgr->mInput) & KEY_RIGHT) {
         if (mScroll + 7 < mListCount) {
             return 6;
         }
@@ -8555,7 +8585,7 @@ void MenuFile::LoadFileScreen() {
     ClearDataFile(&data);
     InitFile(&file);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-    QueueCallTwoArgs(gCallQueue, 96, 0, 4);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, 4);
     OpenCompressibleFile(&file, "menubg/menu_zukan2.dat");
     mPageBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mPageBgFile, 0);
@@ -8566,7 +8596,7 @@ void MenuFile::LoadFileScreen() {
     SetBgScreenMap(&mPageBg, &mPageScreenMap);
     InitBg(&mPageBg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mPageBg, bgDesc, 1, 0, 0);
-    QueueCallOneArg(gCallQueue, 86, 1);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
     ActivateBgHandle(*this);
     OpenCompressibleFile(&file, "menu/icon_zukanmoji.dat");
     mLabelFile = AllocBlock(GetFileBufferSize(&file, 1));
@@ -8872,13 +8902,13 @@ void MenuFile::UpdateFileListInput() {
     s32 row;
     if ((mPage == 1 || mPage == 11) && (mNextPage == 1 || mNextPage == 11)) {
         action = -1;
-        if (GetHeldKeys(&gInputMgr->mInput) & 0x4000) {
-            if (mRepeatedKeys & 0x4000) {
+        if (GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) {
+            if (mRepeatedKeys & KEY_TOUCH) {
                 action = GetTouchedFileCursor();
             }
         } else {
             mArrowHeld = 0;
-            if (mRepeatedKeys & 0xf0) {
+            if (mRepeatedKeys & (KEY_RIGHT | KEY_LEFT | KEY_UP | KEY_DOWN)) {
                 action = GetFileKeyInput();
             }
         }
@@ -8947,13 +8977,13 @@ void MenuFile::UpdateFileListInput() {
                 }
                 break;
             case 5:
-                if (mRepeatedKeys & 0x40) {
+                if (mRepeatedKeys & KEY_UP) {
                     row = mRow - 1;
                     if (mDetailMovesRemaining != 0) {
                         mDetailMovesRemaining--;
                     }
                     PressCursorObj(&mCursors[0]->mCursorObj, 0, -2, 1, 0, 0);
-                } else if (mRepeatedKeys & 0x80) {
+                } else if (mRepeatedKeys & KEY_DOWN) {
                     row = mRow + 1;
                     if (mDetailMovesRemaining != 0) {
                         mDetailMovesRemaining--;
@@ -10062,7 +10092,7 @@ void MenuFile::PrintFileTitle() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x260;
-    QueueCallThreeArgs(gCallQueue, 63, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
     if ((u32) mPage <= 1) {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007b);
     } else if (mPage == 11) {
@@ -10083,7 +10113,7 @@ void MenuFile::PrintFileTitle() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x560;
-    QueueCallThreeArgs(gCallQueue, 63, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
 
     FreeBlock(textBuffer);
 }
@@ -10169,7 +10199,7 @@ void MenuFile::PrintFileRows() {
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         pixelsSize = mTextPrinter.mPixelsSize;
         dest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + (destTile << 5);
-        QueueCallThreeArgs(gCallQueue, 64, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
         destTile += 38;
         bufferTile += 38;
     }
@@ -10825,7 +10855,7 @@ void MenuFile::UpdateListSlide() {
             }
             break;
     }
-    QueueCallTwoArgs(gCallQueue, 97, mListScrollX & 0x1ff, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, mListScrollX & 0x1ff, 0);
 }
 
 BOOL MenuFile::IsFilePokemonSeenOnly(s32 entry) {
@@ -11226,7 +11256,7 @@ void MenuFile::UpdateDetailSlide() {
         case MENU_FILE_DETAIL_SLIDE_STATE_HIDDEN:
             break;
     }
-    QueueCallTwoArgs(gCallQueue, 128, mDetailScrollX & 0x1ff, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mDetailScrollX & 0x1ff, 0);
 }
 
 void MenuFile::StartDetailSlide(u8 slideState) {
@@ -11787,8 +11817,8 @@ MenuCapture::MenuCapture(const MenuParams &params)
     ClearDataFile(&dataFile);
     InitFile(&file);
     SetSubVisiblePlanes(this, 22);
-    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
-    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     OpenCompressibleFile(&file, "menubg/menu_capture1.dat");
@@ -11861,9 +11891,9 @@ MenuCapture::~MenuCapture() {
     if (menu->mCapture1File != 0) {
         FreeBlock(menu->mCapture1File);
     }
-    QueueCallTwoArgs(gCallQueue, 127, 0, 4);
-    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
-    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG0_SCROLL, 0, 4);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
 }
@@ -11899,7 +11929,7 @@ s32 MenuCapture::UpdateMenu() {
             menu->mState = MENU_CAPTURE_STATE_INPUT;
         case MENU_CAPTURE_STATE_INPUT:
             UpdateCapturePicture(this);
-            if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
                 iconKind = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 menu->mPickedIcon = iconKind;
                 switch (menu->mPickedIcon) {
@@ -12343,7 +12373,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, text);
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       menu->mTimeWindow.mWindowObj->mCharsVram->mBlock->mStart + 0x1a0, menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 10, 2, menu->mTextPixels + 0x420);
     SetTextColors(&menu->mTextPrinter, 2, 3, 1);
@@ -12356,7 +12386,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, text);
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       menu->mNameWindow.mWindowObj->mCharsVram->mBlock->mStart + 0xc0, menu->mTextPrinter.mPixelsSize);
 }
 
@@ -12367,8 +12397,8 @@ void MenuCapture::SetMenuWindowOffset(s32 *offset) {
     menu->mWindowOffsetSet = 1;
     offsetX = offset[0] >> 8;
     offsetY = offset[2] >> 8;
-    QueueCallTwoArgs(gCallQueue, 128, offsetX, offsetY);
-    QueueCallTwoArgs(gCallQueue, 129, offsetX, offsetY);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, offsetX, offsetY);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, offsetX, offsetY);
     menu->mNameWindow.mOffsetX = offsetX;
     menu->mNameWindow.mOffsetY = offsetY;
     menu->mTimeWindow.mOffsetX = offsetX;
@@ -12381,8 +12411,8 @@ void MenuCapture::ClearMenuWindowOffset() {
     MenuCapture *menu = this;
     if (menu->mWindowOffsetSet != 0) {
         menu->mWindowOffsetSet = 0;
-        QueueCallTwoArgs(gCallQueue, 128, 0, 0);
-        QueueCallTwoArgs(gCallQueue, 129, 0, 0);
+        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
         menu->mNameWindow.mOffsetX = 0;
         menu->mNameWindow.mOffsetY = 0;
         menu->mTimeWindow.mOffsetX = 0;
@@ -12472,7 +12502,7 @@ void UpdateCapturePictureBob(MenuCapture *owner) {
         }
     }
     menu->mBobFrames += 1;
-    QueueCallTwoArgs(gCallQueue, 129, 0, menu->mPictureBobY);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, menu->mPictureBobY);
 }
 
 MenuContest::MenuContest(const MenuParams &params)
@@ -12534,7 +12564,7 @@ s32 MenuContest::UpdateMenu() {
     UpdateContestScoreDisplay();
     UpdateContestRemovedDisplay();
     if (mInputDisabled == 0) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             menuPick = GetMenuPick(gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
             if (menuPick == 18 || menuPick == 22) {
                 mInputDisabled = 1;
@@ -12594,17 +12624,17 @@ s32 MenuContest::GetMenuPick(s32 x, s32 y) {
 
 s32 GetContestPick(MenuContest *menu, s32 x, s32 y) {
     if (IsAnyMenuIconOpen(&menu->mYesNoIcons)) {
-        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             u8 icon = GetTouchedMenuIcon(&menu->mYesNoIcons, x, y);
             if (icon != 0) {
                 return icon;
             }
         }
         if (gMenuKeysEnabled == 1 && menu->mYesNoIcons.mOpenTimer == 0) {
-            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
                 return 14;
             }
-            if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
                 return 15;
             }
         }
@@ -12788,36 +12818,36 @@ void PrintContestLabels(MenuContest *menu) {
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40028));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1280;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels, dest,
-                      menu->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                      dest, menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 8, 2, OFFSET_PTR(u32, menu, 0x44) + 0xc0);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40029));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1580;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels, dest,
-                      menu->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                      dest, menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 5, 2, OFFSET_PTR(u32, menu, 0x44) + 0x140);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002a));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1780;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels, dest,
-                      menu->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                      dest, menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 13, 2, OFFSET_PTR(u32, menu, 0x44) + 0x190);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002b));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x18c0;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels, dest,
-                      menu->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                      dest, menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 5, 2, OFFSET_PTR(u32, menu, 0x44) + 0x260);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002c));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1c00;
-    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels, dest,
-                      menu->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                      dest, menu->mTextPrinter.mPixelsSize);
 }
 
 // Draws the trial time as minutes, seconds and hundredths, in a second palette for the last ten seconds.
@@ -12981,7 +13011,7 @@ MenuClearChecker::~MenuClearChecker() {
         FreeBlock(mRecord2BgFile);
     }
     DeactivateBgHandle(*this);
-    QueueCallOneArg(gCallQueue, 0x56, 1);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
 }
 
 // Each frame of the record screen: moves its four rows with the scroll bar and leaves on the close button or a key.
@@ -13157,15 +13187,15 @@ BOOL MenuClearChecker::IsMenuCloseDone() {
 }
 
 BOOL MenuClearChecker::IsClearCheckerCloseChosen(int touchX, int touchY) {
-    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
         if (IsPointInTouchArea(&mCloseButton->mCursorObj, touchX, touchY)) {
             return TRUE;
         }
     } else {
-        if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
             return TRUE;
         }
-        if (GetPressedKeys(&gInputMgr->mInput) & 8) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_START) {
             mParams.mCloseRequested = 1;
             return TRUE;
         }
@@ -13189,7 +13219,7 @@ void MenuClearChecker::vfunc_2() {
     ClearDataFile(&dataFile);
     InitFile(&file);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-    QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_record2_R.dat");
     if (mRecord2BgFile == 0) {
@@ -13203,15 +13233,15 @@ void MenuClearChecker::vfunc_2() {
     SetBgScreenMap(&mRecord2Bg, &mScreenMaps[0x800]);
     InitBg(&mRecord2Bg, 2, 0x2c00, 0x20, 0x800);
     SetupBg(&mRecord2Bg, bgDesc, 2, 0, 0);
-    QueueCallTwoArgs(gCallQueue, 97, 0, 0);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
 
 void MenuClearChecker::ReleaseBg() {
-    QueueCallTwoArgs(gCallQueue, 97, 0, 0);
-    QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
     QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
 }
@@ -13290,7 +13320,7 @@ void LoadClearCheckerBg(MenuClearChecker *menu) {
     SetBgScreenMap(&menu->mRecord1Bg, &menu->mScreenMaps);
     InitBg(&menu->mRecord1Bg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&menu->mRecord1Bg, bgDesc, 1, 0, 0);
-    QueueCallOneArg(gCallQueue, 86, 0);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 0);
     PrintClearCheckerTitle(menu);
     ActivateBgHandle(*menu);
     if (IsFileOpen(&file) != 0) {
@@ -13327,7 +13357,7 @@ void PrintClearCheckerButtonLabel(MenuClearChecker *menu) {
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40013));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x480,
                       menu->mTextPrinter.mPixelsSize);
 }
@@ -13402,7 +13432,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mTitleTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       titleOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
                       menu->mTextPrinter.mPixelsSize);
     row = row * 0x4c + 0x30;
@@ -13417,7 +13447,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     PrintTextRightAligned(&menu->mTextPrinter,
                           GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mValueTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       valueOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
                       menu->mTextPrinter.mPixelsSize);
 }
@@ -13426,14 +13456,14 @@ void UpdateClearCheckerScroll(MenuClearChecker *menu) {
     switch (menu->mScrollState) {
         case MENU_CLEAR_CHECKER_SCROLL_STATE_PREV:
             menu->mScrollY = (menu->mScrollY - 16) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x61, 0, menu->mScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
             if (menu->mScrollY == 0) {
                 menu->mScrollState = MENU_CLEAR_CHECKER_SCROLL_STATE_NONE;
             }
             break;
         case MENU_CLEAR_CHECKER_SCROLL_STATE_NEXT:
             menu->mScrollY = (menu->mScrollY + 16) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x61, 0, menu->mScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
             if (menu->mScrollY == 0x30) {
                 menu->mScrollState = MENU_CLEAR_CHECKER_SCROLL_STATE_NONE;
             }
@@ -13449,7 +13479,7 @@ void StartClearCheckerScroll(MenuClearChecker *menu, int scrollState) {
     if (scrollState == MENU_CLEAR_CHECKER_SCROLL_STATE_NEXT) {
         menu->mScrollY = 0;
     }
-    QueueCallTwoArgs(gCallQueue, 0x61, 0, menu->mScrollY);
+    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
 }
 
 // Lists the dictionary entries the player has unlocked, then loads the screen at its last scroll.
@@ -13558,7 +13588,7 @@ void MenuDictionary::vfunc_2() {
     CompressibleFile file;
     ClearDataFile(&dataFile);
     InitFile(&file);
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 3, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 0x4a, 1, 0, 1, 4);
     SetBgScreenEntryCount(&mViewBg, 0x800);
     SetBgScreenMap(&mViewBg, mViewScreenMap);
@@ -13569,7 +13599,7 @@ void MenuDictionary::vfunc_2() {
 }
 
 void MenuDictionary::ReleaseBg() {
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 5, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
     QueueCallFourArgs(gCallQueue, 0x4c, 2, 0, 1, 4);
 }
 
@@ -13998,7 +14028,7 @@ void PrintDictionaryButtonLabel(MenuDictionary *menu) {
     ClearTextBuffer((&menu->mTextPrinter));
     PrintText((&menu->mTextPrinter), GetKindText(gMessageTextMgr, 18, 0x00d80002));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400,
                       menu->mTextPrinter.mPixelsSize);
 }
@@ -14027,15 +14057,15 @@ void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
     } else {
         dest = menu->mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart + 0x580;
     }
-    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels, dest,
-                      menu->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                      dest, menu->mTextPrinter.mPixelsSize);
 }
 
 s32 GetTouchedDictionaryRow(MenuDictionary *menu, u16 x, u16 y) {
     s32 touchedRow = -1;
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             if (IsPointInTouchArea(&menu->mRowButtons[(menu->mScroll + i) % 6]->mCursorObj, x, y)) {
                 touchedRow = i;
             }
@@ -14045,15 +14075,15 @@ s32 GetTouchedDictionaryRow(MenuDictionary *menu, u16 x, u16 y) {
 }
 
 BOOL IsDictionaryCloseChosen(MenuDictionary *menu, u16 x, u16 y) {
-    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
         if (IsPointInTouchArea(&menu->mCloseButton->mCursorObj, x, y)) {
             return TRUE;
         }
     } else {
-        if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
             return TRUE;
         }
-        if (GetPressedKeys(&gInputMgr->mInput) & 8) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_START) {
             menu->mParams.mCloseRequested = 1;
             return TRUE;
         }
@@ -14064,17 +14094,17 @@ BOOL IsDictionaryCloseChosen(MenuDictionary *menu, u16 x, u16 y) {
 s32 GetDictionaryArrowInput(MenuDictionary *menu, u16 x, u16 y) {
     s32 arrow = -1;
     s32 i;
-    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
         for (i = 0; i < 2; i++) {
-            if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 if (IsPointInTouchArea(&menu->mArrowButtons[i]->mCursorObj, x, y)) {
                     arrow = i;
                 }
             }
         }
-    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x10) {
+    } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_RIGHT) {
         arrow = 0;
-    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x20) {
+    } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_LEFT) {
         arrow = 1;
     }
     return arrow;

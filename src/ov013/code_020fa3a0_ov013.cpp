@@ -382,7 +382,7 @@ void CommuCharCtrl::CommuChar::SetMirrored(s32 mirrored) {
 
 BOOL CommuCharCtrl::CommuChar::IsTapped(s32 touchX, s32 touchY) {
     if (mUnk_2ea == 1) {
-        if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             Vec3 screenPos = *GetPosition();
             screenPos.x = (screenPos.x >> 5) + 128;
             screenPos.y = 96 - (screenPos.y >> 5);
@@ -1369,13 +1369,13 @@ void CommuScrollBarCtrl::RefreshKnob() {
 
 s32 CommuScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         if (IsPointInTouchArea(mArrowObjs[0], touchX, touchY) != 0) {
             return 0;
         }
     }
-    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
-        (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
+    if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
+        (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         for (i = 1; i < 3; i++) {
             if (IsPointInTouchArea(mArrowObjs[i], touchX, touchY) != 0) {
                 mArrowHeld = 1;
@@ -1384,34 +1384,34 @@ s32 CommuScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
         }
         mArrowHeld = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
         mArrowHeld = 0;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_UP) != 0) {
         return 1;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_DOWN) != 0) {
         return 2;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_LEFT) != 0) {
         return 3;
     }
-    if ((GetRepeatKeys(&gInputMgr->mInput) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mInput) & KEY_RIGHT) != 0) {
         return 4;
     }
     return -1;
 }
 
 s32 CommuScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
-    if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
-        (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
+    if ((mBarHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
+        (mBarHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         if (IsPointInTouchArea(mArrowObjs[3], touchX, touchY) != 0) {
             mBarHeld = 1;
             return ComputeScrollFromTouch(this, touchY, 42, 115);
         }
         mBarHeld = 0;
     }
-    if ((GetHeldKeys(&gInputMgr->mInput) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mInput) & KEY_TOUCH) == 0) {
         mBarHeld = 0;
     }
     return -1;
@@ -1512,7 +1512,7 @@ BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
     if (mEnabled == 0) {
         return FALSE;
     }
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         input = gInputMgr;
         x = (u32) (input->mInput.mTouchX - 12) / 13;
         y = (u32) (input->mInput.mTouchY - 47) / 15;
@@ -1669,7 +1669,7 @@ ModeCommuInit::ModeCommuInit() {
     SetTexPlttBank(*this, 0x10);
     SetObjBank(*this, 0x60);
     SetSubObjBank(*this, 0x100);
-    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -2332,9 +2332,9 @@ void ModeCommu::LoadSubBgPalettes() {
 }
 
 void ModeCommu::QueueSubBgPalettes(s32 row) {
-    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mSubBg0Palettes + (row << 5), (*GetBgPaletteBlock(&mSubBg0))->mStart,
-                       0x20);
-    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mSubBg1Palettes + ((row + 2) << 5),
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) mSubBg0Palettes + (row << 5),
+                       (*GetBgPaletteBlock(&mSubBg0))->mStart, 0x20);
+    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) mSubBg1Palettes + ((row + 2) << 5),
                        (*GetBgPaletteBlock(&mSubBg1))->mStart + 0x40, 0x20);
 }
 
@@ -2788,7 +2788,7 @@ void ModeCommu::PrintBackButtonText(u32 textId) {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mBackButton->mCharsVram->mBlock->mStart + 0x3c0, mTextPrinter.mPixelsSize);
 }
 
@@ -2805,7 +2805,7 @@ void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       index != 2 ? index * 0xe60 + mMenuButtons[index]->mCharsVram->mBlock->mStart
                                  : mMenuButtons[index]->mCharsVram->mBlock->mStart + 0x14a0,
                       mTextPrinter.mPixelsSize);
@@ -2820,7 +2820,7 @@ void ModeCommu::PrintListButtonText(u32 index, u16 *text) {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       ((index * 0x26 + 0x40) << 5) + mListButtons[index]->mCharsVram->mBlock->mStart,
                       mTextPrinter.mPixelsSize);
 }
@@ -2834,7 +2834,7 @@ void ModeCommu::PrintConfirmButtonText(u32 textId) {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mConfirmButton->mCharsVram->mBlock->mStart + 0x600, mTextPrinter.mPixelsSize);
 }
 
@@ -2847,7 +2847,7 @@ void ModeCommu::PrintStartButtonText() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d5002b));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mStartButton->mCharsVram->mBlock->mStart + 0x900, mTextPrinter.mPixelsSize);
 }
 
@@ -2860,7 +2860,7 @@ void ModeCommu::PrintDayCountText() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50026));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mDayCountObj->mCharsVram->mBlock->mStart, mTextPrinter.mPixelsSize);
     gMessageTextMgr->mNumber1 = mDayCount;
     SetTextBuffer(&mTextPrinter, 7, 2, mTextBuffer + 0xe80);
@@ -2875,7 +2875,7 @@ void ModeCommu::PrintDayCountText() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50027));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mDayCountObj->mCharsVram->mBlock->mStart + 0x380, mTextPrinter.mPixelsSize);
 }
 
@@ -2888,7 +2888,7 @@ void ModeCommu::PrintYesNoText() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50045));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mPromptButtons.mIcons[FindMenuIcon(&mPromptButtons, 0x23)]->mObj.mCharsVram->mBlock->mStart +
                           0x380,
                       mTextPrinter.mPixelsSize);
@@ -2900,7 +2900,7 @@ void ModeCommu::PrintYesNoText() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d50046));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
+    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
                       mPromptButtons.mIcons[FindMenuIcon(&mPromptButtons, 0x24)]->mObj.mCharsVram->mBlock->mStart +
                           0x380,
                       mTextPrinter.mPixelsSize);
@@ -2931,7 +2931,7 @@ void ModeCommu::PrintPasswordText(u16 *text) {
             PrintText(&mTextPrinter, &letter[0]);
         }
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) mTextPrinter.mPixels,
+        QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) mTextPrinter.mPixels,
                           mPasswordKeys->mTextObj->mCharsVram->mBlock->mStart + 0x900, mTextPrinter.mPixelsSize);
     }
 }
@@ -3136,7 +3136,7 @@ void ModeCommu::PrintPasswordTitle() {
 s32 ModeCommu::GetTouchedMenuButton(s32 touchX, s32 touchY) {
     s32 button = -1;
     s32 i;
-    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
         for (i = 0; i < 3; i++) {
             if (mMenuButtons[i] != 0 && IsPointInTouchArea(mMenuButtons[i], touchX, touchY)) {
                 button = i;
@@ -3150,7 +3150,7 @@ s32 ModeCommu::GetTouchedListButton(s32 touchX, s32 touchY) {
     s32 row = -1;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             if (IsPointInTouchArea(mListButtons[(mScroll + i) % 5], touchX, touchY)) {
                 row = i;
             }
@@ -3160,12 +3160,12 @@ s32 ModeCommu::GetTouchedListButton(s32 touchX, s32 touchY) {
 }
 
 BOOL ModeCommu::IsBackPressed(s32 touchX, s32 touchY) {
-    if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
         if (IsPointInTouchArea(mBackButton, touchX, touchY)) {
             return TRUE;
         }
     }
-    if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+    if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
         return TRUE;
     }
     return FALSE;
@@ -3183,7 +3183,7 @@ void ModeCommu::UpdateMainScroll() {
                 mMainScrollState = 0;
             }
             mMainScrollY &= 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x60, 0, mMainScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, mMainScrollY);
             break;
         case SCROLL_STATE_IN:
             mMainScrollY -= 10;
@@ -3192,7 +3192,7 @@ void ModeCommu::UpdateMainScroll() {
                 mMainScrollState = 0;
             }
             mMainScrollY &= 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x60, 0, mMainScrollY);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, mMainScrollY);
             break;
     }
 }
@@ -3201,16 +3201,16 @@ void ModeCommu::UpdateSubScroll() {
     switch (mSubScrollState) {
         case SCROLL_STATE_OUT:
             mSubScrollX = (mSubScrollX - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x7f, mSubScrollX, 0);
-            QueueCallTwoArgs(gCallQueue, 0x80, mSubScrollX, 0);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG0_SCROLL, mSubScrollX, 0);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mSubScrollX, 0);
             if (mSubScrollX == 0x100) {
                 mSubScrollState = 0;
             }
             break;
         case SCROLL_STATE_IN:
             mSubScrollX = (mSubScrollX - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, 0x7f, mSubScrollX, 0);
-            QueueCallTwoArgs(gCallQueue, 0x80, mSubScrollX, 0);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG0_SCROLL, mSubScrollX, 0);
+            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mSubScrollX, 0);
             if (mSubScrollX == 0) {
                 mSubScrollState = 0;
             }
@@ -3299,7 +3299,8 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 // A held special key combination unlocks password entry, once and only while the stamp is unused.
                 if (IsStampUndated(gGameData)) {
                     if (IsStampStateSet(gGameData) == 0) {
-                        if ((GetHeldKeys(&gInputMgr->mInput) & 0x520) == 0x520) {
+                        if ((GetHeldKeys(&gInputMgr->mInput) & (KEY_LEFT | KEY_R | KEY_X)) ==
+                            (KEY_LEFT | KEY_R | KEY_X)) {
                             SetPasswordUnlocked(gGameData, 1);
                             mPasswordUnlocked = 1;
                             mStateFgmHandle.Play(0x86);
@@ -3410,7 +3411,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             }
             break;
         case 5:
-            if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 mStep = 12;
             }
             break;
@@ -3472,7 +3473,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             mStep = 16;
             break;
         case 16:
-            if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 mFgmHandle.Play(0x20);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
                 for (i = 0; i < 2; i++) {
@@ -3812,7 +3813,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
                 PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
                     PressCursorObj(mConfirmButton, 0, 2, 1, 0, 0);
                     mFgmHandle.Play(29);
@@ -4056,7 +4057,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
                 PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
                     PressCursorObj(mConfirmButton, 0, 2, 1, 0, 0);
                     mFgmHandle.Play(29);
@@ -4348,7 +4349,7 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
         case 10:
             if (mTimer != 0) {
                 mTimer -= 1;
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 mStep = 11;
             }
             break;
@@ -4382,7 +4383,7 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
                 PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mFgmHandle.Play(0x20);
                 mStep = 10;
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 mFgmHandle.Play(0x20);
                 mStep = 10;
             }
@@ -4499,7 +4500,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
                 mFgmHandle.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 mEggs.SetAllStates(8);
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
@@ -4564,7 +4565,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                     mSubScrollState = SCROLL_STATE_OUT;
                     mStep = 10;
                     mFgmHandle.Play(0x20);
-                } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                     if (IsPointInTouchArea(mStartButton, touchX, touchY)) {
                         PressCursorObj(mStartButton, 0, 2, 1, 0, 0);
                         mSubScrollState = SCROLL_STATE_OUT;
@@ -4664,7 +4665,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                         if (HasReadyPeer()) {
                             if (mTimer != 0) {
                                 mTimer -= 1;
-                            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                                 // With one ready peer that peer is taken; with several, the player picks from a list.
                                 s32 readyPeerCount;
                                 mFgmHandle.Play(29);
@@ -4696,7 +4697,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                     case 7:
                         if (mTimer != 0) {
                             mTimer -= 1;
-                        } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                        } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                             mMainScrollState = SCROLL_STATE_OUT;
                             mSubScrollState = SCROLL_STATE_OUT;
                             mStep = 10;
@@ -4927,7 +4928,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                         mSubScrollState = rowsStill;
                     }
                     mStep = 11;
-                } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                     mFgmHandle.Play(0x20);
                     mMainScrollState = rowsStill;
                     if (mSubScrollX != 0x100) {
@@ -5009,7 +5010,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
                     PressCursorObj(mConfirmButton, 0, 2, 1, 0, 0);
                     mStep = 5;
@@ -5077,7 +5078,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                         mSubScrollState = SCROLL_STATE_OUT;
                     }
                     mStep = 21;
-                } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                     mFgmHandle.Play(0x20);
                     mMainScrollState = SCROLL_STATE_OUT;
                     if (mSubScrollX != 0x100) {
@@ -5337,7 +5338,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         mMainScrollState = SCROLL_STATE_OUT;
                         mSubScrollState = SCROLL_STATE_OUT;
                         mStep = 11;
-                    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                         mFgmHandle.Play(0x20);
                         mMainScrollState = SCROLL_STATE_OUT;
                         mSubScrollState = SCROLL_STATE_OUT;
@@ -5365,7 +5366,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         StartSubFadeToBlack(this, 60);
                         StopCurrentSoundSeq(60);
                         mStep = 21;
-                    } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+                    } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                         mFgmHandle.Play(0x20);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
@@ -5468,7 +5469,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
                 mFgmHandle.Play(0x20);
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
                 y = 0;
                 MIi_CpuClear16(y, mPassword, 26);
                 mPasswordKeys->Reset();
@@ -5706,16 +5707,16 @@ BOOL ModeCommu::UpdatePrompt() {
     s32 pressedButton;
     if (IsAnyMenuIconOpen(&mPromptButtons) && (mAnswer == PROMPT_ANSWER_NONE)) {
         pressedButton = -1;
-        if (GetPressedKeys(&gInputMgr->mInput) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
             pressedButton = GetTouchedMenuIcon(&mPromptButtons, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
         } else if (gMenuKeysEnabled == 1 && mPromptButtons.mOpenTimer == 0) {
-            if (GetPressedKeys(&gInputMgr->mInput) & 1) {
+            if (GetPressedKeys(&gInputMgr->mInput) & KEY_A) {
                 if (FindMenuIcon(&mPromptButtons, 14) != -1) {
                     pressedButton = 14;
                 } else {
                     pressedButton = 35;
                 }
-            } else if (GetPressedKeys(&gInputMgr->mInput) & 2) {
+            } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_B) {
                 if (FindMenuIcon(&mPromptButtons, 15) != -1) {
                     pressedButton = 15;
                 } else {

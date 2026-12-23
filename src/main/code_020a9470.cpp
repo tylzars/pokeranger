@@ -29,6 +29,7 @@
 #include "code_020c1504.h"
 #include "code_020c1734.h"
 #include "fixed_arctangent.h"
+#include "main/code_02001650.h"
 
 static s32 gDemoPenDebugFrames;
 static s32 gDemoPenScriptFrames;
@@ -209,14 +210,14 @@ void DemoPenScript::UpdateDemoPenScript() {
         mCommandFrames = 0;
     }
     mScriptFrames++;
-    keys = mPoint.z == DEMO_PEN_DOWN ? 0x4000 : 0;
+    keys = mPoint.z == DEMO_PEN_DOWN ? KEY_TOUCH : 0;
     posY = mPoint.y;
     inputMgr = gInputMgr;
     inputMgr->mDemoPenInput[0] = mPoint.x;
     inputMgr->mDemoPenInput[1] = posY;
     inputMgr->mDemoPenInput[2] = keys;
     SetObjPosition(&mPen, gInputMgr->mCaptureLineInput.mTouchX, gInputMgr->mCaptureLineInput.mTouchY);
-    penDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & 0x4000) != 0 ? 1 : 0;
+    penDown = (GetHeldKeys(&gInputMgr->mCaptureLineInput) & KEY_TOUCH) != 0 ? 1 : 0;
     SetObjAnim(&mPen, penDown);
     SetObjParked(&mPen, mPoint.z == DEMO_PEN_HIDDEN ? 1 : 0);
 }

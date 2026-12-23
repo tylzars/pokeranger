@@ -29,6 +29,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_0209b2f0.h"
 #include "main/code_02001afc.h"
+#include "main/code_02001650.h"
 #define LETTER_INTRO_FADE_FRAME 0x168
 #define LETTER_PICTURE_FRAME 0x1a4
 #define LETTER_DIM_FRAME 0x258
@@ -91,11 +92,11 @@ ModeLetter::ModeLetter() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1CNT &= ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
-    QueueCallOneArg(gCallQueue, 0x28, 3);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, 3);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
     reg_G2S_DB_BG0CNT &= ~3;
-    QueueCallOneArg(gCallQueue, 0x2c, 1);
+    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_VISIBLE_PLANES, 1);
     GX_LoadBGPltt(gLetterPalette, 0, 8);
     GXS_LoadBGPltt(gLetterPalette, 0, 8);
     u16 *screen1 = (u16 *) G2_GetBG1ScrPtr();
@@ -198,10 +199,10 @@ ModeLetter::ModeLetter() {
 }
 
 ModeLetter::~ModeLetter() {
-    QueueCall(gCallQueue, 30);
-    QueueCall(gCallQueue, 31);
-    QueueCall(gCallQueue, 26);
-    QueueCall(gCallQueue, 33);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
+    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_BG_BANKS);
     SetIntrHandler(1, NULL);
     SetIntrHandler(1, NULL);
     gModeLetter = NULL;
@@ -211,12 +212,12 @@ ModeLetter::~ModeLetter() {
 // Advances the letter: fades, its picture, the scrolling text, then on to the next mode.
 FactoryBase *ModeLetter::UpdateMode() {
     u32 oldFrames = mLetterFrames++;
-    if ((GetPressedKeys(&gInputMgr->mInput) & 0x4001) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mInput) & (KEY_A | KEY_TOUCH)) != 0) {
         mPressFrame = mLetterFrames;
     }
     // Holding the button or stylus speeds up the text scroll, once either was pressed during the letter.
     if (mLetterFrames >= LETTER_SCROLL_FRAME && mLetterFrames < LETTER_FADE_OUT_FRAME && mPressFrame != 0) {
-        if ((GetHeldKeys(&gInputMgr->mInput) & 0x4001) != 0) {
+        if ((GetHeldKeys(&gInputMgr->mInput) & (KEY_A | KEY_TOUCH)) != 0) {
             mLetterFrames += 4;
         }
     }

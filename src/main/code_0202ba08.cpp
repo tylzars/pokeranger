@@ -15,35 +15,35 @@ void QueueBgChars(Bg *background, u32 bgNumber, void *src, u32 size, s32 offset)
     switch (bgNumber) {
         case 0:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 62, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG0_CHARS, (s32) src, dest, size);
             break;
         case 1:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 63, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, (s32) src, dest, size);
             break;
         case 2:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 64, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, (s32) src, dest, size);
             break;
         case 3:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 65, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS, (s32) src, dest, size);
             break;
         case 4:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 111, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) src, dest, size);
             break;
         case 5:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 112, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) src, dest, size);
             break;
         case 6:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 113, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG2_CHARS, (s32) src, dest, size);
             break;
         case 7:
             dest = offset + GetBlockOffset(background->mCharsBlock);
-            QueueCallThreeArgs(gCallQueue, 114, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG3_CHARS, (s32) src, dest, size);
             break;
     }
 }
