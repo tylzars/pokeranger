@@ -56,7 +56,7 @@ struct Unk02092d04L {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ AnimChannelCommand *mUnk_0c;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ s32 mUnk_14;
@@ -77,7 +77,7 @@ struct Unk02092d04I {
     /* 08 */ Unk02092d04J *mUnk_08;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ AnimChannelCommand *mUnk_10;
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
     /* 16 */ s16 mUnk_16;
@@ -146,7 +146,7 @@ struct Unk02092d04B {
     /* 00 */ AnimChannel mUnk_00[2];
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[3];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ AnimChannelCommand *mUnk_1c;
     /* 20 */ signed char mUnk_20;
     /* 21 */ u8 pad_21[3];
     /* 24 */ Unk02092d04C mUnk_24[3];
@@ -173,48 +173,6 @@ struct Unk02092d04B {
     /* 92 */ s16 mUnk_92;
     /* 94 */ s16 mUnk_94;
     /* 96 */ u8 pad_96[2];
-};
-
-struct Unk020fb90cH {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0c */ Unk02003260G mUnk_0c;
-};
-
-struct Unk020fb90cI {
-    /* 00 */ Unk020fb90cH mUnk_00[8];
-};
-
-struct Unk02092d04E {
-    Unk02092d04E() {}
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    union {
-        /* 04 */ u8 pad_04[0x2];
-        /* 04 */ s16 mUnk_04;
-    };
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u8 mUnk_26;
-    /* 27 */ u8 mUnk_27;
-    /* 28 */ u8 mUnk_28;
-    /* 29 */ u8 mUnk_29;
-    /* 2a */ u8 mUnk_2a;
-    /* 2b */ u8 mUnk_2b;
-    /* 2c */ u8 mUnk_2c;
-    /* 2d */ u8 mUnk_2d;
-    /* 2e */ u8 mUnk_2e;
-    /* 2f */ u8 mUnk_2f;
-    /* 30 */ Unk020fb90cI mUnk_30;
 };
 
 // A map object that Pokemon moves can act on; its data comes from the yakumonolist and yakumono tables.

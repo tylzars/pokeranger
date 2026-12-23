@@ -515,7 +515,7 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     q = &a->mUnk_18;
     q->mUnk_04 = 0;
     q->mUnk_08 = 0;
-    sprintf((char *) v1, "/staffroll/staffroll_back%02d_c", b);
+    sprintf(v1, "/staffroll/staffroll_back%02d_c", b);
     InitAndOpenFile(&f1, v1);
     r6 = func_ov008_020fc4fc(GetFileDataSize(&f1));
     m[3] = *(Unk020fc4f4G *) __clear(&m[0], 1);
@@ -528,7 +528,7 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     }
     ReadFileData(&f1, a->mUnk_00.mUnk_00, 0);
     DC_FlushRange(a->mUnk_00.mUnk_00, a->mUnk_00.mUnk_04);
-    sprintf((char *) v1, "/staffroll/staffroll_back%02d_p", b);
+    sprintf(v1, "/staffroll/staffroll_back%02d_p", b);
     InitAndOpenFile(&f2, v1);
     r6 = func_ov008_020fc4fc(GetFileDataSize(&f2));
     m[4] = *(Unk020fc4f4G *) __clear(&m[1], 1);
@@ -541,7 +541,7 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     }
     ReadFileData(&f2, a->mUnk_18.mUnk_00, 0);
     DC_FlushRange(a->mUnk_18.mUnk_00, a->mUnk_18.mUnk_04);
-    sprintf((char *) v1, "/staffroll/staffroll_back%02d_s", b);
+    sprintf(v1, "/staffroll/staffroll_back%02d_s", b);
     InitAndOpenFile(&f3, v1);
     b = func_ov008_020fc4fc(GetFileDataSize(&f3));
     m[5] = *(Unk020fc4f4G *) __clear(&m[2], 1);

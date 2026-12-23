@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020346f0.h"
+#include "main/code_020079b0.h"
 
 struct SegmentDefView {
     /* 0x00 */ u16 mPart;
@@ -14,17 +15,11 @@ struct SegmentChainDataView {
     /* 0x08 */ SegmentDefView *mSegmentDefs;
 };
 
-struct SegmentAnimatorView {
-    /* 0x00 */ void *mBillboard;
-    /* 0x04 */ void *mAnimation;
-    /* 0x08 */ u8 pad_08[0x20];
-};
-
 struct SegmentChainView {
     /* 0x000 */ SegmentChainDataView *mData;
     /* 0x004 */ UnkStruct_020346f0 *mOwner;
-    /* 0x008 */ void *mBillboards[10];
-    /* 0x030 */ u8 mAnimations[0x20];
+    /* 0x008 */ Billboard *mBillboards[10];
+    /* 0x030 */ Unk02007048B *mAnimations[2][4];
     /* 0x050 */ u16 mDistanceMoved;
     /* 0x052 */ u16 mUnk_052;
     /* 0x054 */ Vec3 mLastOwnerPos;
@@ -32,7 +27,7 @@ struct SegmentChainView {
     /* 0x065 */ u8 mFlags;
     /* 0x066 */ u8 mAnimSet;
     /* 0x067 */ u8 pad_067[0x1ad];
-    /* 0x214 */ SegmentAnimatorView mSegments[1];
+    /* 0x214 */ BillboardAnimator mSegments[1];
 };
 
 void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 advance);

@@ -119,7 +119,7 @@ void func_020953ec(Unk02092d04B *a, AnimChannel *b, Yakumono *c) {
                 b->mCommand--;
                 break;
             case 24:
-                a->mUnk_1c = (s32) (b->mCommand + 1);
+                a->mUnk_1c = b->mCommand + 1;
                 b->mWaitTimer = -1;
                 b->mCommand--;
                 break;
@@ -286,9 +286,9 @@ void func_02095264(Unk02092d04B *a, Yakumono *b, int c) {
     }
 }
 
-void func_02095240(Unk02092d04B *a, s32 b, s32 c, Yakumono *d) {
+void func_02095240(Unk02092d04B *a, s32 b, AnimChannelCommand *c, Yakumono *d) {
     ResetAnimChannel(a->mUnk_00, b);
-    a->mUnk_00[b].mCommand = (AnimChannelCommand *) c;
+    a->mUnk_00[b].mCommand = c;
     func_020953ec(a, &a->mUnk_00[b], d);
 }
 

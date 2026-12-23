@@ -97,12 +97,12 @@ FactoryModeCommu *data_020f18d0;
 UnkStruct_020f18c8 *data_020f18c8;
 
 UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
-    Unk0201f3d0B *p = a->mUnk_30;
-    Unk0201f3d0B *q = &a->mUnk_30[8];
+    Unk0201f3d0B *p = a->mUnk_30.mUnk_00;
+    Unk0201f3d0B *q = &a->mUnk_30.mUnk_00[8];
     do {
-        p->mUnk_0c = 0;
+        p->mUnk_0c.mUnk_00 = 0;
         p++;
-    } while (p != &a->mUnk_30[8]);
+    } while (p != &a->mUnk_30.mUnk_00[8]);
     return a;
 }
 
@@ -111,18 +111,18 @@ enum Unk0201f3d0D { Unk0201f3d0D_0 };
 
 UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     s32 i;
-    Unk0201f3d0B *p = mUnk_30;
+    Unk0201f3d0B *p = mUnk_30.mUnk_00;
     do {
-        p->mUnk_0c = 0;
+        p->mUnk_0c.mUnk_00 = 0;
         p++;
-    } while (p != &mUnk_30[8]);
+    } while (p != &mUnk_30.mUnk_00[8]);
     mUnk_00 = a.mUnk_00;
     mUnk_02 = a.mUnk_02;
     mUnk_04 = a.mUnk_04;
     mUnk_06 = a.mUnk_06;
-    mUnk_08 = a.mUnk_08;
-    mUnk_0c = a.mUnk_0c;
-    mUnk_10 = a.mUnk_10;
+    mUnk_08.x = a.mUnk_08.x;
+    mUnk_08.y = a.mUnk_08.y;
+    mUnk_08.z = a.mUnk_08.z;
     mUnk_14 = a.mUnk_14;
     mUnk_18 = a.mUnk_18;
     mUnk_1c = a.mUnk_1c;
@@ -139,14 +139,14 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     mUnk_2e = a.mUnk_2e;
     mUnk_2f = a.mUnk_2f;
     for (i = 0; i < 8; i++) {
-        mUnk_30[i].mUnk_00 = a.mUnk_30[i].mUnk_00;
-        mUnk_30[i].mUnk_04 = a.mUnk_30[i].mUnk_04;
-        mUnk_30[i].mUnk_08 = a.mUnk_30[i].mUnk_08;
-        mUnk_30[i].mUnk_09 = a.mUnk_30[i].mUnk_09;
-        Unk0201f3d0C t = (Unk0201f3d0C) a.mUnk_30[i].mUnk_0c;
-        Unk0201f3d0D u = (Unk0201f3d0D) a.mUnk_30[i].mUnk_10;
-        mUnk_30[i].mUnk_0c = (s32) t;
-        mUnk_30[i].mUnk_10 = (s32) u;
+        mUnk_30.mUnk_00[i].mUnk_00 = a.mUnk_30.mUnk_00[i].mUnk_00;
+        mUnk_30.mUnk_00[i].mUnk_04 = a.mUnk_30.mUnk_00[i].mUnk_04;
+        mUnk_30.mUnk_00[i].mUnk_08 = a.mUnk_30.mUnk_00[i].mUnk_08;
+        mUnk_30.mUnk_00[i].mUnk_09 = a.mUnk_30.mUnk_00[i].mUnk_09;
+        Unk0201f3d0C t = (Unk0201f3d0C) a.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+        Unk0201f3d0D u = (Unk0201f3d0D) a.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_04;
+        mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00 = (Unk02003260A *) t;
+        mUnk_30.mUnk_00[i].mUnk_0c.mUnk_04 = u;
     }
 }
 
@@ -1047,7 +1047,7 @@ s32 *ModeMgr::func_v54(s32 player) {
     return 0;
 }
 
-s32 ModeMgr::func_v53(Unk02092d04E *request) {
+s32 ModeMgr::func_v53(UnkStruct_0201f3d0 *request) {
     if (mUnk_00064 != NULL) {
         return mUnk_00064->func_v53(request);
     }
@@ -1513,7 +1513,7 @@ s32 *ModeBase::func_v54(s32 player) {
     return NULL;
 }
 
-s32 ModeBase::func_v53(Unk02092d04E *request) {
+s32 ModeBase::func_v53(UnkStruct_0201f3d0 *request) {
     return 0;
 }
 

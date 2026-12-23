@@ -26,7 +26,7 @@ void PlaceFollowEffect(Unk0206a318C *handle, Vec3 *position) {
     }
 }
 
-void SetEffectOffset(void *rawHandle, Vec3 *offset) {
+void SetEffectOffset(void *rawHandle, const Vec3 *offset) {
     Unk0206a318C *handle = (Unk0206a318C *) rawHandle;
     SetEmitterOffset(handle, offset);
     if (handle->mUnk_00 != NULL) {

@@ -48,7 +48,7 @@ u8 *GetArchiveEntryData(SignedArchive *archive, s32 index) {
 
 const char *GetArchiveEntryName(SignedArchive *archive, s32 index) {
     ArchiveEntry *table = (ArchiveEntry *) (archive->mData + SIGNATURE_SIZE);
-    return (const char *) &table[index + 1].pad_04[0];
+    return table[index + 1].mUnk_04;
 }
 
 u16 *GetArchiveText(SignedArchive *archive) {

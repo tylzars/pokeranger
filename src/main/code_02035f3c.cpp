@@ -50,9 +50,9 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
             if ((mPokemonFlags & 0x40) != 0) {
                 mVelocityY = 0;
                 Vec3 *p = GetPlayerPosition();
-                mTargetX = p->x;
-                mTargetY = p->y;
-                mTargetZ = p->z;
+                mTarget.x = p->x;
+                mTarget.y = p->y;
+                mTarget.z = p->z;
                 mHeading = GetTargetHeading();
                 FaceHeading();
                 mUnk_4fc[0].func_v2(46);
@@ -60,9 +60,9 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
             } else if ((mPokemonFlags & 0x80) != 0) {
                 mVelocityY = 0;
                 Vec3 *p = GetPlayerPosition();
-                mTargetX = p->x;
-                mTargetY = p->y;
-                mTargetZ = p->z;
+                mTarget.x = p->x;
+                mTarget.y = p->y;
+                mTarget.z = p->z;
                 mHeading = GetTargetHeading();
                 FaceHeading();
                 SetVec(&v, 0, 0, 0);
@@ -82,9 +82,9 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                     d = -d;
                 }
                 w.z = w.z - gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-                mTargetX = w.x;
-                mTargetY = w.y;
-                mTargetZ = w.z;
+                mTarget.x = w.x;
+                mTarget.y = w.y;
+                mTarget.z = w.z;
                 s32 e = mNoActionTimer;
                 if (e < 240) {
                     mNoActionTimer = 240;
@@ -101,9 +101,9 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                 d = -d;
             }
             x.z = x.z - gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-            mTargetX = x.x;
-            mTargetY = x.y;
-            mTargetZ = x.z;
+            mTarget.x = x.x;
+            mTarget.y = x.y;
+            mTarget.z = x.z;
             s32 e = mNoActionTimer;
             if (e < 240) {
                 mNoActionTimer = 240;
@@ -151,9 +151,9 @@ void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
         case 10: {
             mApproachFinished = 1;
             Vec3 *c = GetCharacterHandlePosition(&mApproachTarget);
-            mTargetX = c->x;
-            mTargetY = c->y;
-            mTargetZ = c->z;
+            mTarget.x = c->x;
+            mTarget.y = c->y;
+            mTarget.z = c->z;
             mHeading = GetTargetHeading();
             FaceHeading();
             mUnk_2b6 = 1;
@@ -196,44 +196,44 @@ void UnkStruct_020346f0::func_02036a8c() {
     Unk02003260H *p = IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0;
     switch (p->vfunc_32(vfunc_17())) {
         case 1:
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         case 2: {
             t2 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
                      ->vfunc_101(1);
             v.x = v.x + (t2.x - 0x3000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 3: {
             t3 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
                      ->vfunc_101(2);
             v.x = v.x + (t3.x + 0x4000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 4: {
             t4 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
                      ->vfunc_101(1);
             v.z = v.z + (t4.z - 0x3000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 5: {
             t5 = (IsCharacterHandleValid(&mApproachTarget) != 0 ? (Unk02003260H *) mApproachTarget.mUnk_00 : 0)
                      ->vfunc_101(0);
             v.z = v.z + (t5.z + 0x4000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 6: {
@@ -241,9 +241,9 @@ void UnkStruct_020346f0::func_02036a8c() {
                      ->vfunc_101(1);
             v.x = v.x + (t6.x - 0x3000);
             v.z = v.z + (t6.z - 0x3000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 7: {
@@ -251,9 +251,9 @@ void UnkStruct_020346f0::func_02036a8c() {
                      ->vfunc_101(2);
             v.x = v.x + (t7.x + 0x4000);
             v.z = v.z + (t7.z - 0x3000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 8: {
@@ -261,9 +261,9 @@ void UnkStruct_020346f0::func_02036a8c() {
                      ->vfunc_101(0);
             v.x = v.x + (t8.x - 0x3000);
             v.z = v.z + (t8.z + 0x4000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 9: {
@@ -271,9 +271,9 @@ void UnkStruct_020346f0::func_02036a8c() {
                      ->vfunc_101(3);
             v.x = v.x + (t9.x + 0x4000);
             v.z = v.z + (t9.z + 0x4000);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
         }
         case 10: {
@@ -286,21 +286,21 @@ void UnkStruct_020346f0::func_02036a8c() {
                     ->vfunc_101(2);
             w.x = w.x + (u.x + 0x4000);
             if (c <= GetPointDistance(&w)) {
-                mTargetX = v.x;
-                mTargetY = v.y;
-                mTargetZ = v.z;
+                mTarget.x = v.x;
+                mTarget.y = v.y;
+                mTarget.z = v.z;
             } else {
-                mTargetX = w.x;
-                mTargetY = w.y;
-                mTargetZ = w.z;
+                mTarget.x = w.x;
+                mTarget.y = w.y;
+                mTarget.z = w.z;
             }
             break;
         }
         default:
             func_02036684(&v, 2);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             break;
     }
 }
@@ -497,13 +497,13 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
                     break;
                 default:
                     const Vec3 &v = func_02040480(this, 1);
-                    mTargetX = v.x;
-                    mTargetY = v.y;
-                    mTargetZ = v.z;
-                    if (vfunc_76()->x > mTargetX) {
-                        mTargetX = mTargetX - 0x20000;
+                    mTarget.x = v.x;
+                    mTarget.y = v.y;
+                    mTarget.z = v.z;
+                    if (vfunc_76()->x > mTarget.x) {
+                        mTarget.x = mTarget.x - 0x20000;
                     } else {
-                        mTargetX = mTargetX + 0x20000;
+                        mTarget.x = mTarget.x + 0x20000;
                     }
                     mTargetSet = 1;
                     ResetMoveState();
@@ -681,9 +681,9 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
                     break;
                 default:
                     const Vec3 &v = func_02040480(this, 1);
-                    mTargetX = v.x;
-                    mTargetY = v.y;
-                    mTargetZ = v.z;
+                    mTarget.x = v.x;
+                    mTarget.y = v.y;
+                    mTarget.z = v.z;
                     mTargetSet = 1;
                     mHeading = GetTargetHeading();
                     FaceHeading();

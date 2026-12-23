@@ -1,5 +1,6 @@
 #pragma once
 
 #include "types.h"
+#include "sound_archive_load.h"
 
-void SetCurrentSoundArchive(s32 sound, ...);
+void SetCurrentSoundArchive(NNSSndArc *sound, ...);

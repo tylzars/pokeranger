@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02095940.h"
 #include "main/code_0201f8d4.h"
 #include "main/code_02095d48.h"
 
@@ -38,7 +39,7 @@ typedef struct Unk020f4734B {
     /* 10 */ struct Unk02092d04J *mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ AnimChannelCommand *mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ YakumonoRequirement mUnk_20[4];
 } Unk020f4734B;

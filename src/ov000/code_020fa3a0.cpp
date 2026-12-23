@@ -478,10 +478,10 @@ s32 MenuFileSelect::func_v2() {
                         p = GetKindText(gMessageTextMgr, 5, mUnk_3ee4);
                     }
                     if (mUnk_6fb4 == 0) {
-                        mUnk_6fb4 = AllocBlock(0x50);
+                        mUnk_6fb4 = (u16 *) AllocBlock(0x50);
                     }
                     MIi_CpuCopy16(p, mUnk_6fb4, 0x28);
-                    gMessageTextMgr->mText1 = (u32) mUnk_6fb4;
+                    gMessageTextMgr->mText1 = mUnk_6fb4;
                     mUnk_700c = 5;
                     break;
                 }
@@ -1012,7 +1012,7 @@ void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
         t = &p->mUnk_03 + n;
         u = t;
         if (*t == 1) {
-            r->mUnk_1c.mText1 = (u32) &mUnk_7018;
+            r->mUnk_1c.mText1 = mUnk_7018;
             (*q)->mUnk_1c.mNumber1 = d;
             (*q)->mUnk_1c.mNumber2 = e;
             f = &(*q)->mUnk_1c;

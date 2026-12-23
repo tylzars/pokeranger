@@ -60,9 +60,9 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                         angle = -angle;
                     }
                     goal.z = goal.z - ((length * sineTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 3);
-                    mTargetX = goal.x;
-                    mTargetY = goal.y;
-                    mTargetZ = goal.z;
+                    mTarget.x = goal.x;
+                    mTarget.y = goal.y;
+                    mTarget.z = goal.z;
                     if (IsBlockedPosition(&goal) != 0) {
                         continue;
                     }
@@ -80,12 +80,12 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                 }
             } else {
                 if (func_02040868(this, &targetPos, &heading, &distance) != 0) {
-                    mTargetX = targetPos.x;
-                    mTargetY = targetPos.y;
-                    mTargetZ = targetPos.z;
+                    mTarget.x = targetPos.x;
+                    mTarget.y = targetPos.y;
+                    mTarget.z = targetPos.z;
                     angle = GetTargetHeading();
                     heading = WrapRadians(angle + 0x3244 + MapRandomSigned(0xc91));
-                    target = (Vec3 *) &mTargetX;
+                    target = &mTarget;
                     goal = *target;
                     length = (GetFarDistance() >> 9) * 2 / 8;
                     if (heading >= 0) {
@@ -99,9 +99,9 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                         angle = -angle;
                     }
                     goal.z = goal.z - length * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-                    mTargetX = goal.x;
-                    mTargetY = goal.y;
-                    mTargetZ = goal.z;
+                    mTarget.x = goal.x;
+                    mTarget.y = goal.y;
+                    mTarget.z = goal.z;
                 } else {
                     SetState(2);
                     return;

@@ -173,9 +173,9 @@ void UnkStruct_020346f0::ApplyPokemonFlags(u32 flags) {
         ApplyCondition8();
     } else if ((flags & 0x100) != 0 && mKind == 0) {
         Vec3 *playerPosition = GetPlayerPosition();
-        mTargetX = playerPosition->x;
-        mTargetY = playerPosition->y;
-        mTargetZ = playerPosition->z;
+        mTarget.x = playerPosition->x;
+        mTarget.y = playerPosition->y;
+        mTarget.z = playerPosition->z;
         mTargetSet = 1;
         mRunning = 1;
         SetState(3);
@@ -258,7 +258,7 @@ void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) 
                     if ((u32) extraLoops > 31) {
                         extraLoops = 31;
                     }
-                    percent = *(u8 *) (experienceCurve * 32 + ((u8 *) table->mExperienceData + extraLoops));
+                    percent = *(experienceCurve * 32 + ((u8 *) table->mExperienceData + extraLoops));
                     if (percent > 0) {
                         surplusExperience = surplusExperience * percent;
                         mSurplusExperienceBonus += surplusExperience / 100;
@@ -715,13 +715,13 @@ void UnkStruct_020346f0::StartState22(Vec3 *position) {
             mStateValue = 0;
             SetState(0x16);
             if (func_02040868(this, &point, &index, &index2) != 0) {
-                mTargetX = point.x;
-                mTargetY = point.y;
-                mTargetZ = point.z;
+                mTarget.x = point.x;
+                mTarget.y = point.y;
+                mTarget.z = point.z;
             } else {
-                mTargetX = position->x;
-                mTargetY = position->y;
-                mTargetZ = position->z;
+                mTarget.x = position->x;
+                mTarget.y = position->y;
+                mTarget.z = position->z;
             }
             break;
     }
@@ -764,7 +764,7 @@ int UnkStruct_020346f0::StartRiseAwayState(Unk02003260A *target) {
 int UnkStruct_020346f0::SetState76Step2(Unk02003260A *target) {
     if (mState == 0x4c && mStep == 1) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, target);
-        *(Vec3 *) &mTargetX = GetMapRecordOrCenter(&mUnk_2f8, vfunc_10());
+        mTarget = GetMapRecordOrCenter(&mUnk_2f8, vfunc_10());
         mUnk_2be = 0;
         if (mAnimData10 != 0) {
             SetAnimation(10);
@@ -838,9 +838,9 @@ void UnkStruct_020346f0::StartState18Ahead(s32 angle) {
         angle = -angle;
     }
     aheadZ = selfZ - ((const s16 *) gSinCosTable)[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-    mTargetX = aheadX;
-    mTargetY = aheadY;
-    mTargetZ = aheadZ;
+    mTarget.x = aheadX;
+    mTarget.y = aheadY;
+    mTarget.z = aheadZ;
     SetState(0x12);
 }
 
@@ -898,9 +898,9 @@ void UnkStruct_020346f0::StartState101Toward(Vec3 *position, s32 callCount) {
     s32 targetZ = position->z;
     s32 targetHeight = position->y;
     mTargetHeight = targetHeight;
-    mTargetX = targetX;
-    mTargetY = 0;
-    mTargetZ = targetZ;
+    mTarget.x = targetX;
+    mTarget.y = 0;
+    mTarget.z = targetZ;
     mMoveToSpeed = FX_DivS32(GetTargetDistance(), callCount);
     SetState(0x65);
 }
@@ -1118,9 +1118,9 @@ void UnkStruct_020346f0::SetState102AtObject(Unk02003260A *object) {
         position = GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
         copy = *position;
         mTargetHeight = copy.y;
-        mTargetX = copy.x;
-        mTargetY = copy.y;
-        mTargetZ = copy.z;
+        mTarget.x = copy.x;
+        mTarget.y = copy.y;
+        mTarget.z = copy.z;
         SetState(0x66);
     }
 }
@@ -1128,9 +1128,9 @@ void UnkStruct_020346f0::SetState102AtObject(Unk02003260A *object) {
 void UnkStruct_020346f0::SetState103WithTarget(Unk02003260A *object, Vec3 *position) {
     if (mState != 0x67) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, object);
-        mTargetX = position->x;
-        mTargetY = position->y;
-        mTargetZ = position->z;
+        mTarget.x = position->x;
+        mTarget.y = position->y;
+        mTarget.z = position->z;
         SetState(0x67);
     }
 }

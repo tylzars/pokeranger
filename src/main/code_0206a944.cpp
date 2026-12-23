@@ -22,21 +22,19 @@
 #pragma thumb off
 
 Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
-    Unk0206a944B *request;
+    EffectReqCsvRow *request;
     Unk02007048B *chars;
-    Unk0206a944C *row;
+    EffectCsvRow *row;
     Unk020655e0B *effect;
     u32 endKind;
     u32 life;
 
     effect = manager->mFreeList;
     if (effect != NULL) {
-        request = (Unk0206a944B *) GetEffectReqCsvRow(gEffectCsvTables, emitter->mUnk_00);
-        chars = FindOrLoadEffectFile(
-            manager->mFileCache,
-            BuildEffectReqFilePath((EffectPathView *) gEffectCsvTables, (const char *) request)->mText);
+        request = GetEffectReqCsvRow(gEffectCsvTables, emitter->mUnk_00);
+        chars = FindOrLoadEffectFile(manager->mFileCache, BuildEffectReqFilePath(gEffectCsvTables, request)->mText);
         if (chars != NULL) {
-            row = (Unk0206a944C *) GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
+            row = GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
             StartDivide(row->mHitExtentPercent << 12, 100);
             if (emitter->mUnk_00 == 0x12a || emitter->mUnk_00 == 300) {
                 GetBillboardTexture((Billboard *) effect)->mFlags |= 0x20;
@@ -59,9 +57,9 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             }
             effect->mUnk_2bc = 0;
             effect->mUnk_2ee = row->mSpinSpeed;
-            effect->mUnk_2c0 = emitter->mUnk_1c.x;
-            effect->mUnk_2c4 = emitter->mUnk_1c.y;
-            effect->mUnk_2c8 = emitter->mUnk_1c.z;
+            effect->mUnk_2c0.x = emitter->mUnk_1c.x;
+            effect->mUnk_2c0.y = emitter->mUnk_1c.y;
+            effect->mUnk_2c0.z = emitter->mUnk_1c.z;
             effect->mUnk_2d8.x = emitter->mUnk_10.x;
             effect->mUnk_2d8.y = emitter->mUnk_10.y;
             effect->mUnk_2d8.z = emitter->mUnk_10.z;
@@ -129,7 +127,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
                 effect->mUnk_33a_3 = (u8) endKind;
             }
             effect->mUnk_33b_0 = row->mSpinKind;
-            effect->mUnk_33c = row->mUnk_13_4;
+            effect->mUnk_33c = row->mBeamWidthKind;
             if ((row->mOptionBits & 1) != 0) {
                 effect->mUnk_33a_7 = TRUE;
             } else {
@@ -163,7 +161,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             RemoveEffectFromList(effect, &manager->mFreeList);
             AddEffectToList(effect, &manager->mActiveList);
             manager->mFreeCount--;
-            effect->mUnk_364 = (Unk020655e0D *) manager;
+            effect->mUnk_364 = manager;
             Unk02003260G ownerRef = emitter->mUnk_50;
             effect->mUnk_34c = (s32) ownerRef.mUnk_00;
             effect->mUnk_350 = ownerRef.mUnk_04;

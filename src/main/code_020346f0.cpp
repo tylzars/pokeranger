@@ -96,8 +96,8 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
                 v.x = r->x;
                 v.y = r->y;
                 v.z = r->z;
-                v.x = mTargetX;
-                v.z = mTargetZ;
+                v.x = mTarget.x;
+                v.z = mTarget.z;
                 vfunc_74(v);
                 SetAnimation(11);
                 mStep = 2;
@@ -128,10 +128,10 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 v.x = v.x - 0x20000;
                 vfunc_74(v);
                 r = GetPlayerPosition();
-                mTargetX = r->x;
-                mTargetY = r->y;
-                mTargetZ = r->z;
-                mTargetHeight = mTargetY;
+                mTarget.x = r->x;
+                mTarget.y = r->y;
+                mTarget.z = r->z;
+                mTargetHeight = mTarget.y;
                 ResetMoveState();
                 mHeading = GetTargetHeading();
                 SetFacing(GetPokemonHeadingQuadrant(mHeading));
@@ -146,10 +146,10 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 v.y = r->y;
                 v.z = r->z;
                 v.x = v.x + 0x20000;
-                mTargetX = v.x;
-                mTargetY = v.y;
-                mTargetZ = v.z;
-                mTargetHeight = mTargetY + 0x4000;
+                mTarget.x = v.x;
+                mTarget.y = v.y;
+                mTarget.z = v.z;
+                mTargetHeight = mTarget.y + 0x4000;
                 ResetMoveState();
                 mStep = 2;
             }
@@ -176,7 +176,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
             SetAnimation(13);
             mHeading = GetTargetHeading();
             SetFacing(GetPokemonHeadingQuadrant(mHeading));
-            mTargetHeight = mTargetY;
+            mTargetHeight = mTarget.y;
             ResetMoveState();
             mStep = 1;
             break;
@@ -188,10 +188,10 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
                 v.y = r->y;
                 v.z = r->z;
                 v.x = v.x + 0x20000;
-                mTargetX = v.x;
-                mTargetY = v.y;
-                mTargetZ = v.z;
-                mTargetHeight = mTargetY + 0x4000;
+                mTarget.x = v.x;
+                mTarget.y = v.y;
+                mTarget.z = v.z;
+                mTargetHeight = mTarget.y + 0x4000;
                 ResetMoveState();
                 mStep = 2;
             } else {
@@ -222,9 +222,9 @@ void UnkStruct_020346f0::func_02034ca0(Vec3 *p) {
         case 1: {
             Vec3 v;
             if (GetLineTailMapPos(&v)) {
-                mTargetX = v.x;
-                mTargetY = v.y;
-                mTargetZ = v.z;
+                mTarget.x = v.x;
+                mTarget.y = v.y;
+                mTarget.z = v.z;
                 Vec3 *q = vfunc_76();
                 Vec3 *r = vfunc_76();
                 int t;
@@ -264,9 +264,9 @@ void UnkStruct_020346f0::func_02034bcc(Vec3 *p) {
             mRetargetTimer = 0;
             mUnk_6d3 = 0;
             const Vec3 &v = func_02040720(this);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             mStateTimer = 0x1e0;
             mStep = 1;
         }
@@ -301,28 +301,28 @@ int UnkStruct_020346f0::func_02034ac8() {
     SetVec(&v, -c, 0, -s);
     ScaleVec(&v, func_02034ab0() << 9);
     Vec3 w;
-    w.x = mTargetX;
-    w.y = mTargetY;
-    w.z = mTargetZ;
+    w.x = mTarget.x;
+    w.y = mTarget.y;
+    w.z = mTarget.z;
     Vec3 *r = AddToVec(&w, &v);
     s32 x = r->x;
     s32 y = r->y;
     s32 z = r->z;
-    mTargetX = x;
-    mTargetY = y;
-    mTargetZ = z;
+    mTarget.x = x;
+    mTarget.y = y;
+    mTarget.z = z;
     int t = GetTargetHeading();
     Vec3 u;
-    u.x = mTargetX;
-    u.y = mTargetY;
-    u.z = mTargetZ;
+    u.x = mTarget.x;
+    u.y = mTarget.y;
+    u.z = mTarget.z;
     r = SubtractFromVec(&u, &v);
     s32 x2 = r->x;
     s32 y2 = r->y;
     s32 z2 = r->z;
-    mTargetX = x2;
-    mTargetY = y2;
-    mTargetZ = z2;
+    mTarget.x = x2;
+    mTarget.y = y2;
+    mTarget.z = z2;
     return t;
 }
 
@@ -392,9 +392,9 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
         case 0: {
             mUnk_2b6 = 2;
             const Vec3 &o1 = GetFocusPosition(this);
-            mTargetX = o1.x;
-            mTargetY = o1.y;
-            mTargetZ = o1.z;
+            mTarget.x = o1.x;
+            mTarget.y = o1.y;
+            mTarget.z = o1.z;
             mTargetSet = 1;
             mHeading = GetTargetHeading();
             FaceHeading();
@@ -464,9 +464,9 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
         case 20: {
             mUnk_2b6 = 2;
             const Vec3 &o3 = func_02040480(this, 1);
-            mTargetX = o3.x;
-            mTargetY = o3.y;
-            mTargetZ = o3.z;
+            mTarget.x = o3.x;
+            mTarget.y = o3.y;
+            mTarget.z = o3.z;
             ResetMoveState();
             mStep = 21;
             break;

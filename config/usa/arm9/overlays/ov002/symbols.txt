@@ -158,7 +158,7 @@ _ZN11Unk020fb90c19func_ov002_020ff9acEv kind:function(thumb,size=0x1c) addr:0x02
 _ZN11Unk020fb90c19func_ov002_020ff9c8Ev kind:function(thumb,size=0x188) addr:0x020ff9c8
 _ZN11Unk020fb90c19func_ov002_020ffb50Ei kind:function(thumb,size=0x98) addr:0x020ffb50
 _ZN11Unk020fb90c19func_ov002_020ffbe8Ev kind:function(thumb,size=0x13c) addr:0x020ffbe8
-_ZN11Unk020fb90c19func_ov002_020ffd24EP12Unk02092d04Eh kind:function(thumb,size=0x128) addr:0x020ffd24
+_ZN11Unk020fb90c19func_ov002_020ffd24EP18UnkStruct_0201f3d0h kind:function(thumb,size=0x128) addr:0x020ffd24
 _ZN11Unk020fb90c19func_ov002_020ffe4cEP4Vec3Pvh kind:function(thumb,size=0x14c) addr:0x020ffe4c
 _ZN11Unk020fb90c19func_ov002_020fff98Ev kind:function(thumb,size=0x14) addr:0x020fff98
 _ZN11Unk020fb90c19func_ov002_020fffacEv kind:function(thumb,size=0xa0) addr:0x020fffac
@@ -345,7 +345,7 @@ _ZN9ModeField9func_v115Ei kind:function(thumb,size=0x1c) addr:0x0210b31c
 _ZN9ModeField9func_v112EiiP12Unk02003260Ah kind:function(thumb,size=0x2c) addr:0x0210b338
 _ZN9ModeField9func_v111EiiP12Unk02003260A kind:function(thumb,size=0x18) addr:0x0210b364
 _ZN9ModeField8func_v55EP12Unk020fb90cC kind:function(thumb,size=0x24) addr:0x0210b37c
-_ZN9ModeField8func_v53EP12Unk02092d04E kind:function(thumb,size=0x28) addr:0x0210b3a0
+_ZN9ModeField8func_v53EP18UnkStruct_0201f3d0 kind:function(thumb,size=0x28) addr:0x0210b3a0
 _ZN9ModeField8func_v52EiP4Vec3P12Unk0210b404B kind:function(thumb,size=0x3c) addr:0x0210b3c8
 _ZN9ModeField8func_v51EiP4Vec3P12Unk0210b404B kind:function(thumb,size=0xbc) addr:0x0210b404
 _ZN9ModeField19func_ov002_0210b4c0Ev kind:function(thumb,size=0x38) addr:0x0210b4c0
@@ -389,7 +389,7 @@ _ZThn52_N9ModeField7vfunc_2Ei kind:function(thumb,size=0x1c) addr:0x0210c4a8 wea
 _ZThn52_N9ModeFieldD1Ev kind:function(thumb,size=0x1c) addr:0x0210c4c4 weak
 data_ov002_0210c4e0 kind:data(any) addr:0x0210c4e0 local
 data_ov002_0210c4e4 kind:data(any) addr:0x0210c4e4 local
-@14088 kind:data(any) addr:0x0210c4f0 local
+@14078 kind:data(any) addr:0x0210c4f0 local
 data_ov002_0210c520 kind:data(any) addr:0x0210c520 local
 data_ov002_0210c524 kind:data(any) addr:0x0210c524 local
 data_ov002_0210c528 kind:data(any) addr:0x0210c528 local
@@ -398,9 +398,9 @@ _ZTIN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c538 weak
 _ZTI13ModeFieldInit kind:data(any) addr:0x0210c544 weak
 data_ov002_0210c550 kind:data(any) addr:0x0210c550 local
 _ZTS13ModeFieldInit kind:data(any) addr:0x0210c560 weak
-@7514 kind:data(any) addr:0x0210c570 local
-@7515 kind:data(any) addr:0x0210c584 local
-@7516 kind:data(any) addr:0x0210c598 local
+@7504 kind:data(any) addr:0x0210c570 local
+@7505 kind:data(any) addr:0x0210c584 local
+@7506 kind:data(any) addr:0x0210c598 local
 _ZTSN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ac weak
 _ZTI9ModeField kind:data(any) addr:0x0210c5cc weak
 _ZTVN9ModeField15TPTargetHpgaugeE kind:data(any) addr:0x0210c5ec
@@ -408,11 +408,11 @@ data_ov002_0210c5f4 kind:data(any) addr:0x0210c5f4
 _ZTV9ModeField kind:data(any) addr:0x0210c610
 data_ov002_0210c618 kind:data(any) addr:0x0210c618
 data_ov002_0210c834 kind:data(any) addr:0x0210c834
-@15800 kind:data(any) addr:0x0210c870 local
-@15801 kind:data(any) addr:0x0210c884 local
-@15802 kind:data(any) addr:0x0210c894 local
-@22754 kind:data(any) addr:0x0210c8a4 local
-@22755 kind:data(any) addr:0x0210c8a8 local
+@15790 kind:data(any) addr:0x0210c870 local
+@15791 kind:data(any) addr:0x0210c884 local
+@15792 kind:data(any) addr:0x0210c894 local
+@22744 kind:data(any) addr:0x0210c8a4 local
+@22745 kind:data(any) addr:0x0210c8a8 local
 _ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac weak
 data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
 _ZZN11Unk020fb90c26func_ov002_020fe8b8_inlineEvEs kind:data(any) addr:0x0210ca94 weak

@@ -80,7 +80,7 @@ void ReleaseVramPalette(TextureVram *handle) {
 
 #pragma thumb off
 
-u32 GetVramTextureOffset(Unk020b63a0 *handle) {
+u32 GetVramTextureOffset(TextureVram *handle) {
     VramRef *ref = handle->mTexture;
     if (ref != NULL) {
         return ref->mBlock->mStart;
@@ -88,7 +88,7 @@ u32 GetVramTextureOffset(Unk020b63a0 *handle) {
     return 0;
 }
 
-u32 GetVramPaletteOffset(Unk020b63a0 *handle) {
+u32 GetVramPaletteOffset(TextureVram *handle) {
     VramRef *ref = handle->mPalette;
     if (ref != NULL) {
         return ref->mBlock->mStart;

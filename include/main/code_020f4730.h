@@ -20,7 +20,7 @@ typedef struct Unk020f4730 {
     /* 04 */ Unk020b63a0 mUnk_04[4];
     /* 34 */ Unk020f4730B mUnk_34[4];
     /* 84 */ void *mUnk_84[4];
-    /* 94 */ s32 mUnk_94;
+    /* 94 */ struct Shadow *mUnk_94;
     /* 98 */ u8 mUnk_98[0xc];
 } Unk020f4730;
 extern Unk020f4730 *gShadowMgr;

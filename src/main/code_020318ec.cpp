@@ -23,9 +23,9 @@ void UnkStruct_020346f0::UpdateRunHalfwayState(Vec3 *step) {
             CopyVec(&halfway, &playerPos);
             halfway.x = (halfway.x + vfunc_76()->x) / 2;
             halfway.z = (halfway.z + vfunc_76()->z) / 2;
-            mTargetX = halfway.x;
-            mTargetY = halfway.y;
-            mTargetZ = halfway.z;
+            mTarget.x = halfway.x;
+            mTarget.y = halfway.y;
+            mTarget.z = halfway.z;
             mStep = 1;
             break;
         case 1:

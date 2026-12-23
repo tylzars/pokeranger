@@ -132,9 +132,9 @@ void RunTowardHitSource(UnkStruct_020346f0 *pokemon, Unk020655e0 *area, UnkStruc
         if (GetHitEffectId(area) == 29) {
             pokemon->func_020426a4();
             Vec3 *sourcePos = source->vfunc_76();
-            pokemon->mTargetX = sourcePos->x;
-            pokemon->mTargetY = sourcePos->y;
-            pokemon->mTargetZ = sourcePos->z;
+            pokemon->mTarget.x = sourcePos->x;
+            pokemon->mTarget.y = sourcePos->y;
+            pokemon->mTarget.z = sourcePos->z;
             pokemon->mTargetSet = 1;
             pokemon->mRunning = 1;
             pokemon->SetState(3);

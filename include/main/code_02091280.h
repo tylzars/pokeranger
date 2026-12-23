@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02095940.h"
 #include "itcm/code_01ffece4.h"
 
 struct Yakumono;
@@ -10,7 +11,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono);
 BOOL IsYakumonoAnimFinished(Yakumono *yakumono);
 void StartYakumonoAnim(Yakumono *yakumono, s32 animId);
 BOOL TryStartYakumonoAnim(Yakumono *yakumono, s32 channel, s32 animId);
-BOOL TryStartYakumonoCommands(Yakumono *yakumono, s32 channel, s32 commands);
+BOOL TryStartYakumonoCommands(Yakumono *yakumono, s32 channel, AnimChannelCommand *commands);
 void SetYakumonoAction(Yakumono *yakumono, s32 actionId);
 void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused);
 BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono);

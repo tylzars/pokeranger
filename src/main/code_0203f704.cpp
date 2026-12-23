@@ -46,14 +46,14 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
             other = candidates[MapRandomBelow(count)];
             if (other->vfunc_41()) {
                 const Vec3 &target = other->vfunc_42();
-                mTargetX = target.x;
-                mTargetY = target.y;
-                mTargetZ = target.z;
+                mTarget.x = target.x;
+                mTarget.y = target.y;
+                mTarget.z = target.z;
             } else {
                 r = other->vfunc_76();
-                mTargetX = r->x;
-                mTargetY = r->y;
-                mTargetZ = r->z;
+                mTarget.x = r->x;
+                mTarget.y = r->y;
+                mTarget.z = r->z;
             }
             mTargetSet = TRUE;
             return 3;

@@ -1,5 +1,6 @@
 #include "main/code_020657c4.h"
 #include "main/code_020621d8.h"
+#include "main/code_02053f40.h"
 #include "main/code_020b132c.h"
 #include "main/code_020b12fc.h"
 #include "main/code_020b2bd4.h"
@@ -87,7 +88,7 @@ void func_020657c4(Unk020519ccE *a) {
     Vec3 v;
     Vec3 w;
     Vec3 x;
-    Unk020657c4C *q;
+    UnkStruct_02053f40 *q;
     a->mPrevRandomOffset.x = a->mRandomOffset.x;
     a->mPrevRandomOffset.y = a->mRandomOffset.y;
     a->mPrevRandomOffset.z = a->mRandomOffset.z;
@@ -132,7 +133,7 @@ void func_020657c4(Unk020519ccE *a) {
         a->mRandomExtent = 0;
     }
     Vec3 *p = &a->mRandomOffset;
-    q = (Unk020657c4C *) data_020f44bc->mUnk_6f18;
+    q = data_020f44bc->mUnk_6f18;
     if (q != 0) {
         q->mUnk_7c = p->x;
         q->mUnk_80 = p->y;
@@ -161,7 +162,7 @@ void func_020657c4(Unk020519ccE *a) {
         }
         SetVec(&v, a->mPatternOffsetX << 9, 0, a->mPatternOffsetZ << 9);
         AddToVec(&v, &a->mUnk_0034);
-        q = (Unk020657c4C *) data_020f44bc->mUnk_6f18;
+        q = data_020f44bc->mUnk_6f18;
         if (q != 0) {
             q->mUnk_7c = v.x;
             q->mUnk_80 = v.y;
@@ -173,7 +174,7 @@ void func_020657c4(Unk020519ccE *a) {
     } else {
         SetVec(&w, 0, 0, 0);
         AddToVec(&w, &a->mUnk_0034);
-        q = (Unk020657c4C *) data_020f44bc->mUnk_6f18;
+        q = data_020f44bc->mUnk_6f18;
         if (q != 0) {
             q->mUnk_7c = w.x;
             q->mUnk_80 = w.y;

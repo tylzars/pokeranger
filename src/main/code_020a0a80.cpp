@@ -12,6 +12,7 @@
 #include "main/code_0201f8d4.h"
 #include "main/code_020029a8.h"
 #include "main/code_020b132c.h"
+#include "main/code_0201f150.h"
 
 #pragma thumb on
 
@@ -325,7 +326,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
         UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
         UnkStruct_020f18c8 *modeMgr = data_020f18c8;
         const Vec3 &lookAt = func_02053dd0(camera, (Unk02003260C *) map);
-        Unk02092d04E request = modeMgr->vfunc_50(&lookAt, 0);
+        UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
         request.mUnk_00 = mPartyIndex;
         request.mUnk_06 = 1;
         request.mUnk_30.mUnk_00[0].mUnk_00 = character->vfunc_10();
@@ -370,7 +371,7 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
     UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
     UnkStruct_020f18c8 *modeMgr = data_020f18c8;
     const Vec3 &lookAt = func_02053dd0(camera, (Unk02003260C *) map);
-    Unk02092d04E request = modeMgr->vfunc_50(&lookAt, 0);
+    UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
     request.mUnk_00 = mPartyIndex;
     request.mUnk_06 = 1;
     request.mUnk_30.mUnk_00[0].mUnk_00 = first->vfunc_10();

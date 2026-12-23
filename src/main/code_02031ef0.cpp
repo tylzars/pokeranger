@@ -508,9 +508,9 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
             TurnTowardPlayer();
         } else {
             if (mUnk_669 == 0 && func_02040868(this, &e, &c, &d) != 0) {
-                mTargetX = e.x;
-                mTargetY = e.y;
-                mTargetZ = e.z;
+                mTarget.x = e.x;
+                mTarget.y = e.y;
+                mTarget.z = e.z;
             }
             TurnTowardTarget();
         }
@@ -589,25 +589,25 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
         case 11:
             if (mKind == 0) {
                 h = GetPlayerPosition();
-                mTargetX = h->x;
-                mTargetY = h->y;
-                mTargetZ = h->z;
+                mTarget.x = h->x;
+                mTarget.y = h->y;
+                mTarget.z = h->z;
                 d = GetPlayerDistance();
                 if (mIgnoresHomeArea == 0) {
                     g = *vfunc_76();
                     if (IsInHomeArea(&g) == 0) {
                         f = 1;
                     }
-                    q = (Vec3 *) &mTargetX;
+                    q = &mTarget;
                     i = *q;
                     if (IsInHomeArea(&i) == 0) {
                         f = 1;
                     }
                 }
             } else if (mUnk_669 == 0 && func_02040868(this, &e, &c, &d) != 0) {
-                mTargetX = e.x;
-                mTargetY = e.y;
-                mTargetZ = e.z;
+                mTarget.x = e.x;
+                mTarget.y = e.y;
+                mTarget.z = e.z;
             } else {
                 d = GetTargetDistance();
             }
@@ -671,17 +671,17 @@ void UnkStruct_020346f0::func_02032380(Vec3 *b) {
             g = (mRecord->mBodyRadius << 10) + 0x2000;
             if (mKind == 0) {
                 h = GetPlayerPosition();
-                mTargetX = h->x;
-                mTargetY = h->y;
-                mTargetZ = h->z;
+                mTarget.x = h->x;
+                mTarget.y = h->y;
+                mTarget.z = h->z;
                 d = GetPlayerDistance();
                 if (d < g) {
                     f = 1;
                 }
             } else if (func_02040868(this, &e, &c, &d) != 0) {
-                mTargetX = e.x;
-                mTargetY = e.y;
-                mTargetZ = e.z;
+                mTarget.x = e.x;
+                mTarget.y = e.y;
+                mTarget.z = e.z;
                 if (d < g) {
                     f = 1;
                 }
@@ -737,9 +737,9 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                     m = -m;
                 }
                 f.z = f.z - gSinCosTable[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
-                mTargetX = f.x;
-                mTargetY = f.y;
-                mTargetZ = f.z;
+                mTarget.x = f.x;
+                mTarget.y = f.y;
+                mTarget.z = f.z;
                 SetVec(&g, -j, 0, -k);
                 NormalizeVec(&g);
                 j = (u32) GetIdleActionValue() / 10 << 12;
@@ -800,7 +800,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
             PlayWazaSound(gWazaSound, 0x205a);
             if (mKind != 0) {
                 if (func_02040868(this, &e, &c, &d) == 0) {
-                    q = (Vec3 *) &mTargetX;
+                    q = &mTarget;
                     i = *q;
                     CopyVec(&e, &i);
                     j = vfunc_76()->x - e.x;
@@ -819,9 +819,9 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                     m = -m;
                 }
                 f.z = f.z - gSinCosTable[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
-                mTargetX = f.x;
-                mTargetY = f.y;
-                mTargetZ = f.z;
+                mTarget.x = f.x;
+                mTarget.y = f.y;
+                mTarget.z = f.z;
             }
             ResetMoveState();
             mUnk_2be = 2;

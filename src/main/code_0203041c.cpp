@@ -284,9 +284,9 @@ void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *velocity) {
             Vec3 point = *vfunc_76();
             point.x += directionX << 3;
             point.z += directionZ << 3;
-            mTargetX = point.x;
-            mTargetY = point.y;
-            mTargetZ = point.z;
+            mTarget.x = point.x;
+            mTarget.y = point.y;
+            mTarget.z = point.z;
             if ((mUpdateFrames & 0x3f) == 0) {
                 Unk0206a318C effect;
                 effect.mUnk_00 = 0;
@@ -368,7 +368,7 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *velocity) {
             PlaySpeciesStreamSound();
             func_020426a4();
             Vec3 position = GetFacingPointPosition(GetFacing());
-            Vec3 targetPoint = *(Vec3 *) &mTargetX;
+            Vec3 targetPoint = mTarget;
             Unk020f46b0 *effectMgr = data_020f46b0;
             func_020676ec(&ref, effectMgr, &position, &targetPoint, this, 16, func_02040098(this), 0, 10);
             mUnk_610.mEffect = ref.mEffect;
@@ -511,9 +511,9 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *velocity) {
                 return;
             }
             Vec3 *followerPosition = GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
-            mTargetX = followerPosition->x;
-            mTargetY = followerPosition->y;
-            mTargetZ = followerPosition->z;
+            mTarget.x = followerPosition->x;
+            mTarget.y = followerPosition->y;
+            mTarget.z = followerPosition->z;
             if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)
                     ->StartFollowerJumpSpin((Unk02003260A *) this);
@@ -537,9 +537,9 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *velocity) {
                 s32 y = followerPosition->y;
                 s32 z = followerPosition->z;
                 s32 x = followerPosition->x;
-                mTargetX = x;
-                mTargetY = y;
-                mTargetZ = z + 0x1000;
+                mTarget.x = x;
+                mTarget.y = y;
+                mTarget.z = z + 0x1000;
                 if (AdvanceMove(velocity, GetRunSpeed())) {
                     UnkStruct_020346f0 *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
                     UnkStruct_020f18c8 *modeMgr = data_020f18c8;

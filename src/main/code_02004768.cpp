@@ -141,7 +141,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
                 a->mUnk_454.mUnk_04 = h.mUnk_04;
             }
         } else {
-            SetEffectOffset(&a->mUnk_454, (Vec3 *) &(const Vec3 &) a->vfunc_124());
+            SetEffectOffset(&a->mUnk_454, &(const Vec3 &) a->vfunc_124());
         }
     }
     if ((a->mUnk_41c & 0x1000) != 0) {
@@ -172,7 +172,7 @@ void func_02004768(UnkStruct_02007bc4 *a) {
     s32 b;
     s32 c;
     s32 d;
-    a->mUnk_3b4 = a->mUnk_3b8 = a->mUnk_3bc = 0;
+    a->mUnk_3b4.x = a->mUnk_3b4.y = a->mUnk_3b4.z = 0;
     if (*(s32 *) &a->mUnk_464 != 0) {
         a->mUnk_464->func_v2(a);
         a->mUnk_3fc = a->mUnk_464->func_v3();
@@ -203,24 +203,24 @@ void func_02004768(UnkStruct_02007bc4 *a) {
         } else {
             c = -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        a->mUnk_3b4 = -(c * b) >> 12;
-        a->mUnk_3b8 = 0;
+        a->mUnk_3b4.x = -(c * b) >> 12;
+        a->mUnk_3b4.y = 0;
         b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
         d = a->mUnk_3cc;
         if (d < 0) {
             d = -d;
         }
         c = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        a->mUnk_3bc = -(c * b) >> 12;
+        a->mUnk_3b4.z = -(c * b) >> 12;
     }
-    c = VEC_Mag((Vec3 *) &a->mUnk_3b4);
+    c = VEC_Mag(&a->mUnk_3b4);
     if (c > a->mUnk_3d4) {
-        VEC_Normalize((Vec3 *) &a->mUnk_3b4, (Vec3 *) &a->mUnk_3b4);
-        a->mUnk_3b4 = (s32) (((s64) a->mUnk_3b4 * a->mUnk_3d4 + 0x800) >> 12);
-        a->mUnk_3b8 = (s32) (((s64) a->mUnk_3b8 * a->mUnk_3d4 + 0x800) >> 12);
-        a->mUnk_3bc = (s32) (((s64) a->mUnk_3bc * a->mUnk_3d4 + 0x800) >> 12);
+        VEC_Normalize(&a->mUnk_3b4, &a->mUnk_3b4);
+        a->mUnk_3b4.x = (s32) (((s64) a->mUnk_3b4.x * a->mUnk_3d4 + 0x800) >> 12);
+        a->mUnk_3b4.y = (s32) (((s64) a->mUnk_3b4.y * a->mUnk_3d4 + 0x800) >> 12);
+        a->mUnk_3b4.z = (s32) (((s64) a->mUnk_3b4.z * a->mUnk_3d4 + 0x800) >> 12);
     } else if (c < a->mUnk_3d8) {
-        a->mUnk_3b4 = a->mUnk_3b8 = a->mUnk_3bc = 0;
+        a->mUnk_3b4.x = a->mUnk_3b4.y = a->mUnk_3b4.z = 0;
     }
     a->mUnk_3f0 = 0;
 }

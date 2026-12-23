@@ -118,9 +118,9 @@ void UnkStruct_020346f0::UpdateCirclingState(Vec3 *velocity) {
             func_020426a4();
             PlaySpeciesStreamSound();
             const Vec3 &point = func_02040720(this);
-            mTargetX = point.x;
-            mTargetY = point.y;
-            mTargetZ = point.z;
+            mTarget.x = point.x;
+            mTarget.y = point.y;
+            mTarget.z = point.z;
             heading = &mTurnHeading;
             *heading = GetTargetHeading();
             mStateValue = *heading;
@@ -206,9 +206,9 @@ void UnkStruct_020346f0::UpdateHiddenRunState(Vec3 *velocity) {
         case 1:
             if (IsAnimEnding(&mAnim, mUnk_38) != 0) {
                 const Vec3 &point = func_02040720(this);
-                mTargetX = point.x;
-                mTargetY = point.y;
-                mTargetZ = point.z;
+                mTarget.x = point.x;
+                mTarget.y = point.y;
+                mTarget.z = point.z;
                 ResetMoveState();
                 mHidden = 1;
                 mStep = 2;
@@ -277,9 +277,9 @@ void UnkStruct_020346f0::UpdateOutAndBackState(Vec3 *velocity) {
         case 1:
             direction = GetAngleVector(MapRandomSigned(12868));
             SetVec(&target, mStateValue + direction.x * 6, 0, mUnk_714 + direction.z * 6);
-            mTargetX = target.x;
-            mTargetY = target.y;
-            mTargetZ = target.z;
+            mTarget.x = target.x;
+            mTarget.y = target.y;
+            mTarget.z = target.z;
             mHeading = GetTargetHeading();
             mTargetSet = 1;
             ResetMoveState();
@@ -288,9 +288,9 @@ void UnkStruct_020346f0::UpdateOutAndBackState(Vec3 *velocity) {
         case 2:
             if (AdvanceMove(velocity, 4000) != 0) {
                 SetVec(&homePoint, mStateValue, 0, mUnk_714);
-                mTargetX = homePoint.x;
-                mTargetY = homePoint.y;
-                mTargetZ = homePoint.z;
+                mTarget.x = homePoint.x;
+                mTarget.y = homePoint.y;
+                mTarget.z = homePoint.z;
                 mHeading = GetTargetHeading();
                 mTargetSet = 1;
                 ResetMoveState();
@@ -478,9 +478,9 @@ void UnkStruct_020346f0::UpdatePulseKiriOffState(Vec3 *velocity) {
         case 0:
             SetMoveAnimation();
             origin = GetMapOrigin(&mUnk_2f8);
-            mTargetX = origin.x + 0x10000;
-            mTargetY = origin.y;
-            mTargetZ = origin.z + 0xe000;
+            mTarget.x = origin.x + 0x10000;
+            mTarget.y = origin.y;
+            mTarget.z = origin.z + 0xe000;
             mTargetSet = 1;
             mStep = 1;
             break;

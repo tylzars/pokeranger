@@ -374,8 +374,6 @@ struct Unk020f46b4C : public EffectCsvTables {
     ~Unk020f46b4C() {
         ReleaseEffectCsvTables(this);
     }
-
-    /* 08 */ u8 pad_08[0x24];
 };
 
 struct Unk020f1898B : public PlayerData {

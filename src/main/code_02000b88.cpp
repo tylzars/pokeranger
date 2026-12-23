@@ -17,7 +17,7 @@
 
 #pragma thumb on
 
-s32 gMainLoop;
+Unk02000b88C *gMainLoop;
 HeapMgr *data_020f1864;
 
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
@@ -38,7 +38,7 @@ inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
 inline UnkStruct_02000e10::UnkStruct_02000e10() {}
 
 inline Unk02000b88C::Unk02000b88C() {
-    gMainLoop = (s32) this;
+    gMainLoop = this;
 }
 
 inline UnkStruct_02001184::UnkStruct_02001184() {}

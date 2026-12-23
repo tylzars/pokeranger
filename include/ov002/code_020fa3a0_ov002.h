@@ -110,7 +110,6 @@ class HeapView;
 class UnkStruct_0204774c;
 class Map;
 struct Unk020519ccB;
-struct Unk02092d04E;
 
 struct Unk020fae10F {
     /* 00 */ const char *mUnk_00[3];
@@ -234,14 +233,6 @@ struct Unk020fb90cL {
 
 class Unk020fdeb4B;
 
-struct Unk020fb90cJ {
-    Unk020fb90cJ() {
-        func_0201f4d4((UnkStruct_0201f3d0 *) this);
-    }
-
-    /* 00 */ s16 mUnk_00;
-};
-
 class Unk0210b9d8C {
 public:
     virtual void func_v0();
@@ -359,7 +350,7 @@ struct Unk020fb90c {
     void func_ov002_020ff9c8();
     void func_ov002_020ffb50(s32 b);
     s32 func_ov002_020ffbe8();
-    void func_ov002_020ffd24(Unk02092d04E *b, u8 c);
+    void func_ov002_020ffd24(UnkStruct_0201f3d0 *b, u8 c);
     void func_ov002_020ffe4c(Vec3 *b, void *c, u8 d);
     s32 func_ov002_020fff98();
     s32 func_ov002_020fffac();
@@ -481,27 +472,7 @@ struct Unk020fb90c {
     };
     /* 1dc */ u8 pad_1dc[0xc];
     /* 1e8 */ UnkStruct_020fae10 *mUnk_1e8;
-    /* 1ec */ Unk020fb90cJ mUnk_1ec;
-    /* 1ee */ s16 mUnk_1ee;
-    /* 1f0 */ s16 mUnk_1f0;
-    /* 1f2 */ s16 mUnk_1f2;
-    /* 1f4 */ Vec3 mUnk_1f4;
-    /* 200 */ s32 mUnk_200;
-    /* 204 */ s32 mUnk_204;
-    /* 208 */ s32 mUnk_208;
-    /* 20c */ s32 mUnk_20c;
-    /* 210 */ u16 mUnk_210;
-    /* 212 */ u8 mUnk_212;
-    /* 213 */ u8 mUnk_213;
-    /* 214 */ u8 mUnk_214;
-    /* 215 */ u8 mUnk_215;
-    /* 216 */ u8 mUnk_216;
-    /* 217 */ u8 mUnk_217;
-    /* 218 */ u8 mUnk_218;
-    /* 219 */ u8 mUnk_219;
-    /* 21a */ u8 mUnk_21a;
-    /* 21b */ u8 mUnk_21b;
-    /* 21c */ Unk020fb90cI mUnk_21c;
+    /* 1ec */ UnkStruct_0201f3d0 mUnk_1ec;
     union {
         /* 2bc */ u8 mUnk_2bc;
         /* 2bc */ s32 mUnk_2bcB;
@@ -839,8 +810,6 @@ struct Unk0210b9d8F : public EffectCsvTables {
     ~Unk0210b9d8F() {
         ReleaseEffectCsvTables(this);
     }
-
-    /* 08 */ u8 pad_08[0x24];
 };
 
 struct Unk0210b9d8I : public Unk02003260G {
@@ -932,7 +901,7 @@ public:
     virtual UnkStruct_0201f3d0 func_v50(Vec3 *a, UnkStruct_020346f0 *b);
     virtual s32 func_v51(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 func_v52(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 func_v53(Unk02092d04E *b);
+    virtual s32 func_v53(UnkStruct_0201f3d0 *b);
     virtual s32 *func_v54(s32 a);
     virtual s32 func_v55(Unk020fb90cC *b);
     virtual u8 *func_v56(s32 a);

@@ -81,5 +81,5 @@ Unk020655e0B *FindNextEffectByIdOwner(Unk020698d4 *manager, s32 effectId, s32 ow
 
 s32 GetEffectBaseHitExtent(Unk020698d4 *manager, s32 effectId) {
     EffectCsvRow *row = GetEffectCsvRow(gEffectCsvTables, effectId);
-    return FX_DivS32((row->mHitExtentPercent * row->mUnk_8_7) << 12, 10000);
+    return FX_DivS32((row->mHitExtentPercent * row->mStartSizePercent) << 12, 10000);
 }

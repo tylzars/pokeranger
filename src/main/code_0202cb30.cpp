@@ -442,9 +442,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Unk02040018E *map)
         self->mPositionHistory[i].y = position.y;
         self->mPositionHistory[i].z = position.z;
     }
-    self->mTargetX = 0;
-    self->mTargetY = 0;
-    self->mTargetZ = 0;
+    self->mTarget.x = 0;
+    self->mTarget.y = 0;
+    self->mTarget.z = 0;
     Vec3 zero;
     SetVec(&zero, 0, 0, 0);
     {

@@ -35,7 +35,7 @@ void RunGameMainLoop() {
     u32 zeroSleepArg = 0;
     GameSystem *system;
     while (1) {
-        system = ::new ((void *) ::operator new(0x146ec)) GameSystem();
+        system = ::new (::operator new(0x146ec)) GameSystem();
         while (1) {
             G3X_Reset();
             if (gTextureVramMgr != NULL) {
@@ -47,7 +47,7 @@ void RunGameMainLoop() {
             func_02001494(system);
             enum Unk020011fcA { Unk020011fcA_0 };
             Unk020011fcA g = (Unk020011fcA) system->mUnk_146e8;
-            reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | ((u32) g << 1);
+            reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | (g << 1);
             if (data_020f500c != NULL) {
                 UpdateSound();
             }

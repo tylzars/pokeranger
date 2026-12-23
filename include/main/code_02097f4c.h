@@ -42,8 +42,8 @@ struct MessageArgs {
     /* 0x14 */ u32 mYakumonoId2;
     /* 0x18 */ u32 mNumber1;
     /* 0x1c */ u32 mNumber2;
-    /* 0x20 */ u32 mText1;
-    /* 0x24 */ u32 mText2;
+    /* 0x20 */ u16 *mText1;
+    /* 0x24 */ u16 *mText2;
     /* 0x28 */ u16 mLength;
 };
 

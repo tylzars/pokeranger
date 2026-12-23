@@ -326,7 +326,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
     size = data->mUnk_0c->mUnk_04;
     value = size >> 1;
     dest = palette->mColors;
-    source = (u16 *) data->mUnk_0c->mUnk_00;
+    source = data->mUnk_0c->mUnk_00;
     if (hasTint == 0) {
         for (i = 0; i < value; i++) {
             color = *(source++);
@@ -412,7 +412,7 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
         }
     }
     DC_FlushRange(palette->mColors, data->mUnk_0c->mUnk_04);
-    if (GetVramPaletteOffset((Unk020b63a0 *) palette) == 0) {
+    if (GetVramPaletteOffset(palette) == 0) {
         AllocTextureVram(palette, 0, data->mUnk_0c->mUnk_04);
     }
     func_020b5f7c(palette, palette->mColors, data->mUnk_0c->mUnk_04);
@@ -508,7 +508,7 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
 
     parts = (Unk01ff8a34B *) billboard->mUnk_38[cell].mData;
     loadedSize = 0;
-    texAddress = GetVramTextureOffset((Unk020b63a0 *) &billboard->mUnk_3c);
+    texAddress = GetVramTextureOffset(&billboard->mUnk_3c);
     partCount = billboard->mUnk_38[cell].mSize;
     irqMask = reg_OS_IE;
     OS_SetIrqMask(irqMask & ~1);

@@ -613,12 +613,12 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
                     break;
                 case MESSAGE_TAG_TEXT_1:
                     if (args->mText1 != NULL) {
-                        dest = AppendText(args, dest, (u16 *) args->mText1);
+                        dest = AppendText(args, dest, args->mText1);
                     }
                     break;
                 case MESSAGE_TAG_TEXT_2:
                     if (args->mText2 != NULL) {
-                        dest = AppendText(args, dest, (u16 *) args->mText2);
+                        dest = AppendText(args, dest, args->mText2);
                     }
                     break;
                 case 0xff2c:

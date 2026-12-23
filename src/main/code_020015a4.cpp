@@ -20,7 +20,7 @@ GameSystem::GameSystem() : mUnk_04(), mInputMgr(), mModeMgr() {
         c = InitSound(c, (void *) b, 0x6df40);
     }
     mSound = c;
-    LoadSoundArchive(mSound, (s32) "tycho.sad");
+    LoadSoundArchive(mSound, (const u8 *) "tycho.sad");
     StreamSound *d = (StreamSound *) ::operator new(0x18);
     if (d != 0) {
         d = InitStreamSound(d);

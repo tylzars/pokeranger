@@ -7,24 +7,24 @@
 #pragma thumb on
 
 void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 advance) {
-    void *billboard;
-    u8 *animation;
-    SegmentAnimatorView *animator;
+    Billboard *billboard;
+    Unk02007048B **animation;
+    BillboardAnimator *animator;
     u32 i;
     u32 stepCount;
     chain->mAnimSet = animSet;
-    animation = chain->mAnimations + animSet * 16 + (chain->mData->mSegmentDefs[index].mPart << 2);
+    animation = &chain->mAnimations[animSet][chain->mData->mSegmentDefs[index].mPart];
     billboard = chain->mBillboards[index];
-    ResetBillboardAnimator((BillboardAnimator *) (&chain->mSegments[index]));
+    ResetBillboardAnimator(&chain->mSegments[index]);
     chain->mSegments[index].mBillboard = billboard;
-    chain->mSegments[index].mAnimation = animation;
+    chain->mSegments[index].mDataTable = animation;
     if (advance != 0) {
         stepCount = GetRandomAnimAdvanceCount();
         animator = chain->mSegments;
         animator += index;
-        UpdateBillboardDirection((BillboardAnimator *) animator);
+        UpdateBillboardDirection(animator);
         for (i = 0; i < stepCount; i++) {
-            AdvanceBillboardAnimator((BillboardAnimator *) animator);
+            AdvanceBillboardAnimator(animator);
         }
     }
 }

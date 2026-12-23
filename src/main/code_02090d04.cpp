@@ -84,7 +84,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, UnkStruct_020346f0 *pokemon) {
     s32 i;
     yakumono->mUnk_69c = pokemon->vfunc_4();
     for (i = 0; i < 8; i++) {
-        yakumono->mUnk_6a0[i] = (Unk02007048B *) pokemon->func_02005400(data_020eba74[i]);
+        yakumono->mUnk_6a0[i] = pokemon->func_02005400(data_020eba74[i]);
     }
     yakumono->mUnk_5c0 = CreateBillboard(gBillboardPool, yakumono->mUnk_6a0[0]);
     SetBillboardColor(yakumono->mUnk_5c0, 0x7fff);

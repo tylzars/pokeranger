@@ -47,13 +47,13 @@ extern "C" void DrawBillboard(Billboard *billboard) {
         AdvanceBillboardAnim(billboard);
     }
     UpdateBillboardPalette(billboard);
-    texAddress = GetVramTextureOffset((Unk020b63a0 *) &billboard->mUnk_3c);
+    texAddress = GetVramTextureOffset(&billboard->mUnk_3c);
     paletteAddress = billboard->mUnk_48;
     if (paletteAddress == 0) {
-        paletteAddress = GetVramPaletteOffset((Unk020b63a0 *) &billboard->mUnk_8c);
+        paletteAddress = GetVramPaletteOffset(&billboard->mUnk_8c);
     }
     if (paletteAddress == 0) {
-        paletteAddress = GetVramPaletteOffset((Unk020b63a0 *) &billboard->mUnk_3c);
+        paletteAddress = GetVramPaletteOffset(&billboard->mUnk_3c);
     }
     if (texAddress == 0 || paletteAddress == 0) {
         return;

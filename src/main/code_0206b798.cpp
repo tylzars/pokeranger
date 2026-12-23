@@ -27,7 +27,7 @@ void PlaceFollowEffectBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 
     }
 }
 
-void SetEffectOffsetBySerial(Unk020698d4 *manager, Unk0206a318C *handle, Vec3 *offset) {
+void SetEffectOffsetBySerial(Unk020698d4 *manager, Unk0206a318C *handle, const Vec3 *offset) {
     Unk020655e0B *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {

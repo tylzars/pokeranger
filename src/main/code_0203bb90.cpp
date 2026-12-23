@@ -163,9 +163,9 @@ u16 UnkStruct_020346f0::PickKind2IdleState() {
                             }
                             f *= gSinCosTable[((((d << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
                             j += -f >> 12;
-                            mTargetX = h;
-                            mTargetY = i;
-                            mTargetZ = j;
+                            mTarget.x = h;
+                            mTarget.y = i;
+                            mTarget.z = j;
                             return 14;
                         }
                         break;

@@ -1,3 +1,4 @@
+#include "main/code_0206a944.h"
 #include "main/code_0206bfb4.h"
 #include "main/code_02048acc.h"
 #include "main/code_0206f520.h"
@@ -197,8 +198,8 @@ void func_0206c650(Unk020655e0B *a) {
 
 void func_0206c598(Unk020655e0B *a) {
     s32 m;
-    a->mUnk_340 = RandomBelow(a->mUnk_364->mUnk_20, 0x100) + 0x200;
-    a->mUnk_344 = RandomBelow(a->mUnk_364->mUnk_20, 0xd6) + 0x8e;
+    a->mUnk_340 = RandomBelow(a->mUnk_364->mRandom, 0x100) + 0x200;
+    a->mUnk_344 = RandomBelow(a->mUnk_364->mRandom, 0xd6) + 0x8e;
     a->mUnk_348 = 0;
     switch (a->mUnk_33c) {
         case 4:

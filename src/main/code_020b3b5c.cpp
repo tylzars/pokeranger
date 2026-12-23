@@ -72,18 +72,16 @@ s32 ReadSaveFileRef(SaveFileRef *ref, void *buffer, ...) {
     return 9;
 }
 
-enum Unk020b4334A { Unk020b4334A_0 };
-
-static inline s32 CallWriteSaveFileEntry(enum Unk020b4334A store, SaveFileRef *ref, void *data, u8 isAsync, u8 isSplit,
+static inline s32 CallWriteSaveFileEntry(SaveStore *store, SaveFileRef *ref, void *data, u8 isAsync, u8 isSplit,
                                          SaveCopyHeader *header) {
-    return WriteSaveFileEntry((SaveStore *) store, ref->mEntry, data, isAsync, isSplit, header);
+    return WriteSaveFileEntry(store, ref->mEntry, data, isAsync, isSplit, header);
 }
 
 BOOL WriteSaveFileRef(SaveFileRef *ref, void *data, u8 isAsync, ...) {
     s32 result;
     SaveCopyHeader header;
     if (ref->mEntry != NULL) {
-        result = CallWriteSaveFileEntry((enum Unk020b4334A) gSaveStore, ref, data, isAsync, FALSE, &header);
+        result = CallWriteSaveFileEntry(gSaveStore, ref, data, isAsync, FALSE, &header);
         if (result == 0) {
             ref->mHasSavedStamp = 1;
             ref->mSavedTime = header.mTime;
@@ -94,11 +92,9 @@ BOOL WriteSaveFileRef(SaveFileRef *ref, void *data, u8 isAsync, ...) {
     return FALSE;
 }
 
-enum Unk020b42e8A { Unk020b42e8A_0 };
-
-static inline s32 CallSplitWriteSaveFileEntry(enum Unk020b42e8A store, SaveFileRef *ref, void *data, u8 isAsync,
-                                              u8 isSplit, SaveCopyHeader *header) {
-    return WriteSaveFileEntry((SaveStore *) store, ref->mEntry, data, isAsync, isSplit, header);
+static inline s32 CallSplitWriteSaveFileEntry(SaveStore *store, SaveFileRef *ref, void *data, u8 isAsync, u8 isSplit,
+                                              SaveCopyHeader *header) {
+    return WriteSaveFileEntry(store, ref->mEntry, data, isAsync, isSplit, header);
 }
 
 // Leaves the last 64 bytes out; WriteSaveFileRefTail writes them.
@@ -106,7 +102,7 @@ BOOL WriteSaveFileRefExceptTail(SaveFileRef *ref, void *data, ...) {
     s32 result;
     SaveCopyHeader header;
     if (ref->mEntry != NULL) {
-        result = CallSplitWriteSaveFileEntry((enum Unk020b42e8A) gSaveStore, ref, data, TRUE, TRUE, &header);
+        result = CallSplitWriteSaveFileEntry(gSaveStore, ref, data, TRUE, TRUE, &header);
         if (result == 0) {
             ref->mHasSavedStamp = 1;
             ref->mSavedTime = header.mTime;
@@ -140,18 +136,16 @@ BOOL EraseSaveFileRef(SaveFileRef *ref) {
     return FALSE;
 }
 
-enum Unk020b4224A { Unk020b4224A_0 };
-
-static inline s32 CallCreateSaveFileEntry(enum Unk020b4224A store, const char *name, u32 size, void *data, s32 copies,
+static inline s32 CallCreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data, s32 copies,
                                           u16 flags, u8 isAsync, SaveCopyHeader *header) {
-    return CreateSaveFileEntry((SaveStore *) store, name, size, data, copies, flags, isAsync, header);
+    return CreateSaveFileEntry(store, name, size, data, copies, flags, isAsync, header);
 }
 
 BOOL CreateSaveFileRef(SaveFileRef *ref, const char *name, void *data, u32 size, s32 copies, u16 flags, u8 isAsync,
                        ...) {
     s32 result;
     SaveCopyHeader header;
-    result = CallCreateSaveFileEntry((enum Unk020b4224A) gSaveStore, name, size, data, copies, flags, isAsync, &header);
+    result = CallCreateSaveFileEntry(gSaveStore, name, size, data, copies, flags, isAsync, &header);
     if (result == 0) {
         ref->mEntry = FindSaveFileEntry(gSaveStore, name);
         ref->mHasSavedStamp = 1;
@@ -296,7 +290,7 @@ struct SaveFileCopyHeaderWords {
 // Reads the newest good copy and blanks a copy whose data fails to read.
 s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, SaveCopyHeader *outHeader, ...) {
     s32 result;
-    u32 chosen;
+    SaveCopyHeader *chosen;
     u32 firstKey;
     s32 firstResult;
     u32 secondKey;
@@ -313,13 +307,13 @@ s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, Save
                 return secondResult;
             }
             result = LoadSaveCopyData(store, entry, &second, buffer, secondKey, 1);
-            chosen = (u32) &second;
+            chosen = &second;
             if (result != 0) {
                 EraseSaveCopy(store, entry, 1);
             }
         } else if (secondResult != 0) {
             result = LoadSaveCopyData(store, entry, &first, buffer, firstKey, 0);
-            chosen = (u32) &first;
+            chosen = &first;
             if (result != 0) {
                 EraseSaveCopy(store, entry, 0);
             }
@@ -328,24 +322,24 @@ s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, Save
             if (result != 0) {
                 EraseSaveCopy(store, entry, 0);
                 result = LoadSaveCopyData(store, entry, &second, buffer, secondKey, 1);
-                chosen = (u32) &second;
+                chosen = &second;
                 if (result != 0) {
                     EraseSaveCopy(store, entry, 1);
                 }
             } else {
-                chosen = (u32) &first;
+                chosen = &first;
             }
         } else {
             result = LoadSaveCopyData(store, entry, &second, buffer, secondKey, 1);
             if (result != 0) {
                 EraseSaveCopy(store, entry, 1);
                 result = LoadSaveCopyData(store, entry, &first, buffer, firstKey, 0);
-                chosen = (u32) &first;
+                chosen = &first;
                 if (result != 0) {
                     EraseSaveCopy(store, entry, 0);
                 }
             } else {
-                chosen = (u32) &second;
+                chosen = &second;
             }
         }
     } else {
@@ -353,8 +347,8 @@ s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, Save
         if (singleResult != 0) {
             return singleResult;
         }
-        chosen = (u32) &first;
-        result = LoadSaveCopyData(store, entry, (SaveCopyHeader *) chosen, buffer, singleKey, 0);
+        chosen = &first;
+        result = LoadSaveCopyData(store, entry, chosen, buffer, singleKey, 0);
     }
     if (result == 0) {
         if (outHeader != NULL) {
@@ -388,10 +382,8 @@ s32 WriteSaveCopyTail(SaveStore *store, SaveFileEntry *entry, u8 *data, s32 copy
     return 0;
 }
 
-enum Unk020b3c88A { Unk020b3c88A_0 };
-
-static inline void StartSaveBodyWrite(enum Unk020b3c88A device, s32 offset, void *data, s32 size, SaveStore *store) {
-    WriteCardBackupAsync((CardBackup *) device, offset, data, size - 64, OnSaveBodyWritten, &store->mWriteJob);
+static inline void StartSaveBodyWrite(CardBackup *device, s32 offset, void *data, s32 size, SaveStore *store) {
+    WriteCardBackupAsync(device, offset, data, size - 64, OnSaveBodyWritten, &store->mWriteJob);
 }
 
 void WriteSaveCopyBodyAsync(SaveStore *store, SaveFileEntry *entry, void *data, s32 copy, s32 dataKey,
@@ -408,7 +400,7 @@ void WriteSaveCopyBodyAsync(SaveStore *store, SaveFileEntry *entry, void *data, 
     }
     ScrambleData(store, dataKey, size, data);
     store->mWriteJob.mState = SAVE_JOB_WRITING;
-    StartSaveBodyWrite((enum Unk020b3c88A) gCardBackup, offset, data, size, store);
+    StartSaveBodyWrite(gCardBackup, offset, data, size, store);
 }
 
 u32 MakeSaveScrambleKey(void *store) {

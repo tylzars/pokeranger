@@ -48,7 +48,7 @@ Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
         func_020d5948((u8 *) entry, (const u8 *) name, EFFECT_FILE_NAME_LENGTH);
         InitAndOpenFile(&file, name);
         size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
-        fileData = (u8 *) TakeEffectFileBytes(cache, size);
+        fileData = TakeEffectFileBytes(cache, size);
         if (fileData != NULL && ReadFileData(&file, fileData, 0) != 0) {
             DC_FlushRange(fileData, GetFileDataSize(&file));
             size = GetFileDataSize(&file);
@@ -74,13 +74,13 @@ void ClearEffectFileEntry(EffectFileCache *cache, EffectFileEntry *entry) {
     entry->mNext = NULL;
 }
 
-void *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount) {
+u8 *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount) {
     u32 used = cache->mUsedSize;
     u32 newUsed = used + byteCount;
     if (newUsed >= cache->mBufferSize) {
         return NULL;
     }
-    void *bytes = (u8 *) cache->mBuffer + used;
+    u8 *bytes = (u8 *) cache->mBuffer + used;
     cache->mUsedSize = newUsed;
     return bytes;
 }
@@ -91,7 +91,7 @@ EffectFileEntry *TakeEffectFileEntry(EffectFileCache *cache) {
     if (entry->mName[first] != 0) {
         u32 used = cache->mUsedSize;
         if (used + EFFECT_FILE_ENTRY_SIZE >= cache->mBufferSize) {
-            return (EffectFileEntry *) first;
+            return NULL;
         }
         entry = (EffectFileEntry *) ((u8 *) entry + used);
         cache->mUsedSize = cache->mUsedSize + EFFECT_FILE_ENTRY_SIZE;
@@ -104,7 +104,7 @@ EffectFileEntry *FindEffectFile(EffectFileCache *cache, const char *name) {
     u32 length = EFFECT_FILE_NAME_LENGTH;
     s32 first = 0;
     while (entry != NULL) {
-        if (entry->mName[first] != 0 && func_020d57d8((const u8 *) entry, name, length) == 0) {
+        if (entry->mName[first] != 0 && func_020d57d8(entry, name, length) == 0) {
             return entry;
         }
         entry = entry->mNext;

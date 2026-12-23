@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-void SetCurrentSoundArchiveWrapper(s32 sound, ...) {
-    SetCurrentSoundArchive(*(s32 *) &sound);
+void SetCurrentSoundArchiveWrapper(NNSSndArc *sound, ...) {
+    SetCurrentSoundArchive(*(NNSSndArc **) &sound);
 }

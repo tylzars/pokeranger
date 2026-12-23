@@ -1,3 +1,4 @@
+#include "main/code_0206a944.h"
 #include "main/code_0206e29c.h"
 #include "main/code_0206e32c.h"
 #include "main/code_0206f9cc.h"
@@ -18,8 +19,8 @@ void StopActiveEffect(Unk020655e0B *effect) {
         effect->mUnk_358 = NULL;
     }
     if (effect->mUnk_302 != 0) {
-        if (effect->mUnk_364->mUnk_00 != NULL) {
-            RequestHitAreaRemovalBySerial(effect->mUnk_364->mUnk_00, effect->mUnk_304);
+        if (effect->mUnk_364->mHitAreas != NULL) {
+            RequestHitAreaRemovalBySerial(effect->mUnk_364->mHitAreas, effect->mUnk_304);
         }
     }
 }

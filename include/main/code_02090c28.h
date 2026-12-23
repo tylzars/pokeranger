@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02095940.h"
 
 struct Unk020f4734B;
 struct YakumonoAnim;
@@ -18,6 +19,6 @@ YakumonoCsv *ReleaseYakumonoCsv(YakumonoCsv *tables);
 YakumonoCsv *LoadYakumonoCsv(YakumonoCsv *tables);
 
 typedef struct YakumonoAnim {
-    /* 00 */ s32 mCommands;
+    /* 00 */ AnimChannelCommand *mCommands;
     /* 04 */ s32 mUnk_04;
 } YakumonoAnim;

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0201f034.h"
 #include "main/code_0201dba4.h"
+#include "main/code_02003260G.h"
 
 class UnkStruct_020f18c8;
 class UnkStruct_0201f3d0;
@@ -32,9 +33,11 @@ struct Unk0201f3d0B {
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ Unk02003260G mUnk_0c;
+};
+
+struct Unk020fb90cI {
+    /* 00 */ Unk0201f3d0B mUnk_00[8];
 };
 
 class UnkStruct_0201f3d0 {
@@ -46,9 +49,7 @@ public:
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 08 */ Vec3 mUnk_08;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -64,7 +65,7 @@ public:
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 mUnk_2e;
     /* 2f */ u8 mUnk_2f;
-    /* 30 */ Unk0201f3d0B mUnk_30[8];
+    /* 30 */ Unk020fb90cI mUnk_30;
 };
 
 inline UnkStruct_0201f3d0::UnkStruct_0201f3d0() {

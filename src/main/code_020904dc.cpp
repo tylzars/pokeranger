@@ -37,11 +37,11 @@ ShadowMgr::ShadowMgr() {
     mUnk_00 = 0;
     LoadShadowTextures(this);
     MI_CpuFill8(mUnk_98, 0, SHADOW_COUNT);
-    mUnk_94 = (s32) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) InitDefaultShadow, 0);
+    mUnk_94 = (Shadow *) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) InitDefaultShadow, 0);
 }
 
 ShadowMgr::~ShadowMgr() {
-    FreeBlock((void *) mUnk_94);
+    FreeBlock(mUnk_94);
     FreeBlock(mUnk_84[3]);
     FreeBlock(mUnk_84[2]);
     FreeBlock(mUnk_84[1]);
@@ -54,7 +54,7 @@ void DrawQueuedShadows(Unk020f4730 *mgr) {
     u32 i;
     for (i = 0; i < SHADOW_COUNT; i++) {
         if (mgr->mUnk_98[i] == 1) {
-            DrawShadowQuad((Shadow *) (mgr->mUnk_94 + i * sizeof(Shadow)));
+            DrawShadowQuad(&mgr->mUnk_94[i]);
             mgr->mUnk_98[i] = 0;
         }
     }

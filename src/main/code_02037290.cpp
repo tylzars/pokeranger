@@ -89,9 +89,9 @@ void UnkStruct_020346f0::UpdateFallState(Vec3 *velocity) {
                 if (mKind == 0) {
                     ResetActionFields();
                     Vec3 *playerPosition = GetPlayerPosition();
-                    mTargetX = playerPosition->x;
-                    mTargetY = playerPosition->y;
-                    mTargetZ = playerPosition->z;
+                    mTarget.x = playerPosition->x;
+                    mTarget.y = playerPosition->y;
+                    mTarget.z = playerPosition->z;
                     mTargetSet = 1;
                     SetState(3);
                 } else {

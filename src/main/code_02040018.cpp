@@ -284,9 +284,9 @@ void func_02040518(UnkStruct_020346f0 *a) {
             }
         }
     }
-    a->mTargetX = v.x;
-    a->mTargetY = v.y;
-    a->mTargetZ = v.z;
+    a->mTarget.x = v.x;
+    a->mTarget.y = v.y;
+    a->mTarget.z = v.z;
 }
 
 Vec3 func_02040480(UnkStruct_020346f0 *a, int b) {

@@ -116,10 +116,10 @@ void LoadDeliveryMissions() {
         CompressibleFile f;
         InitFile(&f);
         if (OpenCompressibleFile(&f, paths.mUnk_00[i])) {
-            u8 *data = (u8 *) AllocBlock(func_02019ff8_inline2(&f, 1));
+            Unk020155c8 *data = (Unk020155c8 *) AllocBlock(func_02019ff8_inline2(&f, 1));
             ReadFileData(&f, data, 0);
             DC_FlushRange(data, GetFileDataSize(&f));
-            RegisterDeliveryMission(gGameData, (Unk020155c8 *) data);
+            RegisterDeliveryMission(gGameData, data);
             FreeBlock(data);
         }
         if (func_02019ff8_inline(&f)) {
@@ -223,11 +223,11 @@ void ApplySaveData(GameData *game, SaveData *save) {
 }
 
 SaveData *GetSaveData(GameData *game) {
-    return (SaveData *) &game->mUnk_260c;
+    return &game->mUnk_260c;
 }
 
 void ResetSaveData(GameData *game) {
-    InitSaveData((SaveData *) &game->mUnk_260c);
+    InitSaveData(&game->mUnk_260c);
 }
 
 u32 GetPlayerType(PlayerRecord *record) {
@@ -1116,7 +1116,7 @@ void SaveParty(Party *party, SaveData *save) {
             save->mUnk_0ec4.mUnk_rows[i].mUnk_04 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerIndex;
             save->mUnk_0ec4.mUnk_rows[i].mUnk_08 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind;
             save->mUnk_0ec4.mUnk_rows[i].mUnk_0c = party->mMembers[i].mData.mRecord.mUnk_00B.mRideKind;
-            *(Unk020175a8B *) save->mUnk_0ec4.mUnk_rows[i].mUnk_10 = party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_10 = party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c;
             save->mUnk_0ec4.mUnk_rows[i].mUnk_1c = party->mMembers[i].mData.mRecord.mUnk_00B.mPosition;
             save->mUnk_0ec4.mUnk_rows[i].mUnk_28 = party->mMembers[i].mData.mRecord.mUnk_00B.mHeading;
             Unk020184c8A x = (Unk020184c8A) party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType;

@@ -91,9 +91,9 @@ void EmitEffectFan(Unk0206a944 *manager, Unk0206a318B *emitter, s32 angle) {
     RotateVecY(&velocity, angle);
     effect = SpawnEmitterEffect(manager, emitter);
     if (effect != NULL) {
-        effect->mUnk_2c0 = velocity.x;
-        effect->mUnk_2c4 = velocity.y;
-        effect->mUnk_2c8 = velocity.z;
+        effect->mUnk_2c0.x = velocity.x;
+        effect->mUnk_2c0.y = velocity.y;
+        effect->mUnk_2c0.z = velocity.z;
     }
     velocity.x = emitter->mUnk_1c.x;
     velocity.y = emitter->mUnk_1c.y;
@@ -101,9 +101,9 @@ void EmitEffectFan(Unk0206a944 *manager, Unk0206a318B *emitter, s32 angle) {
     RotateVecY(&velocity, -angle);
     effect = SpawnEmitterEffect(manager, emitter);
     if (effect != NULL) {
-        effect->mUnk_2c0 = velocity.x;
-        effect->mUnk_2c4 = velocity.y;
-        effect->mUnk_2c8 = velocity.z;
+        effect->mUnk_2c0.x = velocity.x;
+        effect->mUnk_2c0.y = velocity.y;
+        effect->mUnk_2c0.z = velocity.z;
     }
 }
 
@@ -125,9 +125,9 @@ void EmitEffectRing(Unk0206a944 *manager, Unk0206a318B *emitter) {
             if (velocity.x != 0 || velocity.z != 0) {
                 func_0206c440(effect, FX_Atan2(-velocity.x, -velocity.z));
             }
-            effect->mUnk_2c0 = velocity.x;
-            effect->mUnk_2c4 = velocity.y;
-            effect->mUnk_2c8 = velocity.z;
+            effect->mUnk_2c0.x = velocity.x;
+            effect->mUnk_2c0.y = velocity.y;
+            effect->mUnk_2c0.z = velocity.z;
         }
     }
 }
@@ -144,9 +144,9 @@ void EmitEffectsAllAround(Unk0206a944 *manager, Unk0206a318B *emitter) {
         RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x6488));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
-            effect->mUnk_2c0 = velocity.x;
-            effect->mUnk_2c4 = velocity.y;
-            effect->mUnk_2c8 = velocity.z;
+            effect->mUnk_2c0.x = velocity.x;
+            effect->mUnk_2c0.y = velocity.y;
+            effect->mUnk_2c0.z = velocity.z;
         }
     }
 }
@@ -165,9 +165,9 @@ void EmitEffectsUpward(Unk0206a944 *manager, Unk0206a318B *emitter) {
         RotateVecZ(&velocity, RandomSigned(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
-            effect->mUnk_2c0 = velocity.x;
-            effect->mUnk_2c4 = velocity.y;
-            effect->mUnk_2c8 = velocity.z;
+            effect->mUnk_2c0.x = velocity.x;
+            effect->mUnk_2c0.y = velocity.y;
+            effect->mUnk_2c0.z = velocity.z;
         }
     }
 }
@@ -184,9 +184,9 @@ void EmitEffectsJittered(Unk0206a944 *manager, Unk0206a318B *emitter) {
         RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
-            effect->mUnk_2c0 = velocity.x;
-            effect->mUnk_2c4 = velocity.y;
-            effect->mUnk_2c8 = velocity.z;
+            effect->mUnk_2c0.x = velocity.x;
+            effect->mUnk_2c0.y = velocity.y;
+            effect->mUnk_2c0.z = velocity.z;
         }
     }
 }
@@ -214,9 +214,9 @@ void EmitFallingEffects(Unk0206a944 *manager, Unk0206a318B *emitter) {
         position.y += 0x18000;
         if (effect != NULL) {
             SetBillboardPosition(effect, &position);
-            effect->mUnk_2c0 = zero;
-            effect->mUnk_2c4 = velocityY;
-            effect->mUnk_2c8 = zero;
+            effect->mUnk_2c0.x = zero;
+            effect->mUnk_2c0.y = velocityY;
+            effect->mUnk_2c0.z = zero;
         }
     }
 }

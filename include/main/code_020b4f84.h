@@ -18,14 +18,7 @@ struct DataFileHeader {
 };
 
 // A loaded .dat file: header, data, offsets to relocate and named entries.
-struct DataFile {
-    /* 0x00 */ u32 mFileSize;
-    /* 0x04 */ u32 mDataSize;
-    /* 0x08 */ u32 mRelocCount;
-    /* 0x0c */ u32 mEntryCount;
-    /* 0x10 */ u32 mClearedChainCount;
-    /* 0x14 */ u8 mUnk_14[4];
-    /* 0x18 */ u32 mUnk_18[2];
+struct DataFile : DataFileHeader {
     /* 0x20 */ DataFileHeader *mHeader;
     /* 0x24 */ u8 *mData;
     /* 0x28 */ u8 *mNames;

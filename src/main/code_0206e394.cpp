@@ -1,3 +1,4 @@
+#include "main/code_0206a944.h"
 #include "main/code_0206e34c.h"
 #include "main/code_02066774.h"
 #include "main/code_02047210.h"
@@ -78,10 +79,10 @@ void AimEmitterAtPoint(Unk0206a318B *emitter, Vec3 *point) {
 }
 
 Unk0206e45c *GetEffectHitArea(Unk020655e0B *effect) {
-    if (effect->mUnk_364->mUnk_00 == NULL) {
+    if (effect->mUnk_364->mHitAreas == NULL) {
         return NULL;
     }
-    return (Unk0206e45c *) FindHitArea(effect->mUnk_364->mUnk_00, effect->mUnk_304);
+    return (Unk0206e45c *) FindHitArea(effect->mUnk_364->mHitAreas, effect->mUnk_304);
 }
 
 void AddEffectToList(Unk020655e0B *effect, Unk020655e0B **head) {

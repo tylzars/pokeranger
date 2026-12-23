@@ -4,7 +4,7 @@
 #include "main/code_02092d04.h"
 
 void func_020951d8(Unk02092d04B *a, s32 b);
-void func_02095240(Unk02092d04B *a, s32 b, s32 c, Yakumono *d);
+void func_02095240(Unk02092d04B *a, s32 b, AnimChannelCommand *c, Yakumono *d);
 void func_02095264(Unk02092d04B *a, Yakumono *b, int c);
 void func_020953ec(Unk02092d04B *a, AnimChannel *b, Yakumono *c);
 void func_020956f8(Unk02092d04B *a, s32 b);

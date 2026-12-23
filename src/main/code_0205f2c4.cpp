@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-static ScrollPathNode gScrollPathNode = {(ScrollPathPoint *) &gScrollPathPoints, 0, 0, 0};
+static ScrollPathNode gScrollPathNode = {gScrollPathPoints, 0, 0, 0};
 static ScrollPathNode *gScrollPathRoots[2] = {&gScrollPathNode, 0};
 static ScrollPathSet gScrollPathSet = {gScrollPathRoots, 0, 0, 0};
 
@@ -28,10 +28,10 @@ void UpdateMapWeather(MapWeatherSet *set) {
         UpdateMapWeatherPulseKiri(&set->mPulseKiri);
         UpdateMapWeatherKaze(&set->mKaze);
         UpdateMapWeatherSandstorm(&set->mSandstorm);
-        ((MapWeatherSmokeWhite *) &set->mWhiteSmoke)->Update();
-        ((MapWeatherSmokeWhite *) &set->mDarkGraySmoke)->Update();
-        ((MapWeatherSmokeWhite *) &set->mMagentaSmoke)->Update();
-        ((MapWeatherSmokeWhite *) &set->mGraySmoke)->Update();
+        set->mWhiteSmoke.Update();
+        set->mDarkGraySmoke.Update();
+        set->mMagentaSmoke.Update();
+        set->mGraySmoke.Update();
         UpdateMapWeatherWCircle(&set->mWCircle);
         UpdateMapWeatherNoise(&set->mNoise);
         UpdateMapWeatherKiriZentai(&set->mKiriZentai);
@@ -48,10 +48,10 @@ void AnimateMapWeather(MapWeatherSet *set) {
         AnimateMapWeatherPulseKiri(&set->mPulseKiri);
         AnimateMapWeatherKaze(&set->mKaze);
         AnimateMapWeatherSandstorm(&set->mSandstorm);
-        ((MapWeatherSmokeWhite *) &set->mWhiteSmoke)->Animate();
-        ((MapWeatherSmokeWhite *) &set->mDarkGraySmoke)->Animate();
-        ((MapWeatherSmokeWhite *) &set->mMagentaSmoke)->Animate();
-        ((MapWeatherSmokeWhite *) &set->mGraySmoke)->Animate();
+        set->mWhiteSmoke.Animate();
+        set->mDarkGraySmoke.Animate();
+        set->mMagentaSmoke.Animate();
+        set->mGraySmoke.Animate();
         NopMapWeatherWCircle(&set->mWCircle);
         AnimateMapWeatherNoise(&set->mNoise);
         AnimateMapWeatherKiriZentai(&set->mKiriZentai);
@@ -61,10 +61,10 @@ void AnimateMapWeather(MapWeatherSet *set) {
 void DrawMapWeather(MapWeatherSet *set) {
     DrawMapWeatherWCircle(&set->mWCircle);
     DrawMapWeatherNoise(&set->mNoise);
-    ((MapWeatherSmokeWhite *) &set->mWhiteSmoke)->Draw();
-    ((MapWeatherSmokeWhite *) &set->mDarkGraySmoke)->Draw();
-    ((MapWeatherSmokeWhite *) &set->mMagentaSmoke)->Draw();
-    ((MapWeatherSmokeWhite *) &set->mGraySmoke)->Draw();
+    set->mWhiteSmoke.Draw();
+    set->mDarkGraySmoke.Draw();
+    set->mMagentaSmoke.Draw();
+    set->mGraySmoke.Draw();
     if (set->mLayersHidden == 0) {
         DrawMapWeatherKomorebi(&set->mKomorebi);
         DrawMapWeatherKiri3(&set->mKiri3);

@@ -7,7 +7,7 @@
 void LoadDataFileData(DataFile *dataFile, const void *data, u32 size) {
     u32 offset = 0;
     dataFile->mHeader = (DataFileHeader *) data;
-    *(DataFileHeader *) dataFile = *dataFile->mHeader;
+    dataFile->DataFileHeader::operator=(*dataFile->mHeader);
     if (dataFile->mFileSize != size) {
         OS_Terminate();
     }

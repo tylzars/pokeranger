@@ -19,7 +19,7 @@ static inline BOOL HasSeqPlayer(NNSSndSeqPlayer **handle) {
 
 s32 StartSoundSeqArc(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...) {
     s32 isLoaded;
-    SetCurrentSoundArchive((s32) sound);
+    SetCurrentSoundArchive(&sound->mUnk_00);
     if (HasSeqPlayer(handle) != 0) {
         StopSoundHandle(sound, handle, 0);
     }
@@ -31,7 +31,7 @@ s32 StartSoundSeqArc(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo,
 }
 
 void StopSoundHandle(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 fadeFrames, ...) {
-    SetCurrentSoundArchive((s32) sound);
+    SetCurrentSoundArchive(&sound->mUnk_00);
     NNS_SndPlayerStopSeq(handle, fadeFrames);
 }
 
@@ -40,17 +40,17 @@ s32 IsSoundHandlePlaying(Unk020f500c *sound, NNSSndSeqPlayer **handle) {
 }
 
 void SetSoundHandleVolume(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 volume, ...) {
-    SetCurrentSoundArchive((s32) sound);
+    SetCurrentSoundArchive(&sound->mUnk_00);
     NNS_SndPlayerSetVolume(handle, volume);
 }
 
 void SetSoundHandlePitch(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch, ...) {
-    SetCurrentSoundArchive((s32) sound);
+    SetCurrentSoundArchive(&sound->mUnk_00);
     PlayerSetTrackPitch(handle, 0xffff, pitch);
 }
 
 void SetSoundHandlePan(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...) {
-    SetCurrentSoundArchive((s32) sound);
+    SetCurrentSoundArchive(&sound->mUnk_00);
     if (pan >= -128 && pan <= 127) {
         PlayerSetTrackPan(handle, 0xffff, pan);
     }

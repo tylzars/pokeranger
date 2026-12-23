@@ -13,9 +13,9 @@
 int UnkStruct_020346f0::TryPickRandomTarget() {
     if (mState != 0x32) {
         const Vec3 &targetPos = PickOffViewPoint(this);
-        mTargetX = targetPos.x;
-        mTargetY = targetPos.y;
-        mTargetZ = targetPos.z;
+        mTarget.x = targetPos.x;
+        mTarget.y = targetPos.y;
+        mTarget.z = targetPos.z;
         mTargetSet = TRUE;
         mRunning = TRUE;
         return 0x32;
@@ -139,9 +139,9 @@ int UnkStruct_020346f0::TryStartActionState() {
                     t = ((state << 16) / 0x6488) & 0xffff;
                     m *= gSinCosTable[(t >> 4) * 2 + 1];
                     z += -m >> 12;
-                    mTargetX = x;
-                    mTargetY = y;
-                    mTargetZ = z;
+                    mTarget.x = x;
+                    mTarget.y = y;
+                    mTarget.z = z;
                     state = 0xe;
                 }
                 break;

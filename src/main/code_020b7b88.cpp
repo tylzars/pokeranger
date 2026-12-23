@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-void SetCurrentSoundArchive(s32 sound, ...) {
+void SetCurrentSoundArchive(NNSSndArc *sound, ...) {
     NNS_SndArcSetCurrent(*(NNSSndArc **) &sound);
 }

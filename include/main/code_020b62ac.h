@@ -33,8 +33,8 @@ struct Unk020b63a0C : Unk020b63a0 {
     ~Unk020b63a0C();
 };
 
-u32 GetVramPaletteOffset(Unk020b63a0 *handle);
-u32 GetVramTextureOffset(Unk020b63a0 *handle);
+u32 GetVramPaletteOffset(TextureVram *handle);
+u32 GetVramTextureOffset(TextureVram *handle);
 
 void ReleaseVramPalette(TextureVram *handle);
 

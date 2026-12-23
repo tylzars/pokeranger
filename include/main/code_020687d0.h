@@ -12,11 +12,6 @@ struct EffectParticle {
     /* 0c */ s16 mShape;
 };
 
-struct EffectParticleView {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ EffectParticle mParticle;
-};
-
 struct ParticleEffectParams {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ u16 mSpinAngle;

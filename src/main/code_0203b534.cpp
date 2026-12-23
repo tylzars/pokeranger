@@ -83,9 +83,9 @@ int UnkStruct_020346f0::PickKind0IdleState() {
                 s32 d = GetHomeDistance();
                 if (d > GetNearDistance()) {
                     Vec3 *e = &mHomePosition;
-                    mTargetX = e->x;
-                    mTargetY = e->y;
-                    mTargetZ = e->z;
+                    mTarget.x = e->x;
+                    mTarget.y = e->y;
+                    mTarget.z = e->z;
                     mTargetSet = TRUE;
                     mRunning = TRUE;
                     return 3;

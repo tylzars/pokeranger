@@ -50,18 +50,18 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
         case 0:
             break;
         case 1:
-            if (effect->mUnk_2c0 == 0 && effect->mUnk_2c8 == 0) {
+            if (effect->mUnk_2c0.x == 0 && effect->mUnk_2c0.z == 0) {
                 return;
             }
             if (effect->mUnk_324 == 0) {
                 return;
             }
-            invLenOrRate = ComputeInverseSqrt(MUL_FIXED12_ROUNDED(effect->mUnk_2c0, effect->mUnk_2c0) +
-                                              MUL_FIXED12_ROUNDED(effect->mUnk_2c8, effect->mUnk_2c8));
-            crossOrDist = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c8) -
-                          MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c0);
-            dot = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c0) +
-                  MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c8);
+            invLenOrRate = ComputeInverseSqrt(MUL_FIXED12_ROUNDED(effect->mUnk_2c0.x, effect->mUnk_2c0.x) +
+                                              MUL_FIXED12_ROUNDED(effect->mUnk_2c0.z, effect->mUnk_2c0.z));
+            crossOrDist = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c0.z) -
+                          MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c0.x);
+            dot = MUL_FIXED12_ROUNDED(effect->mUnk_318.x, effect->mUnk_2c0.x) +
+                  MUL_FIXED12_ROUNDED(effect->mUnk_318.z, effect->mUnk_2c0.z);
             dot = MulByInverseLength(dot, invLenOrRate);
             turnOrRatio = 0;
             if (dot >= 0) {
@@ -81,13 +81,13 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
                 effect->mUnk_324 = 0;
             }
             if (crossOrDist < 0) {
-                RotateVecY((Vec3 *) &effect->mUnk_2c0, -turnOrRatio);
+                RotateVecY(&effect->mUnk_2c0, -turnOrRatio);
             } else {
-                RotateVecY((Vec3 *) &effect->mUnk_2c0, turnOrRatio);
+                RotateVecY(&effect->mUnk_2c0, turnOrRatio);
             }
             break;
         case 2:
-            if (effect->mUnk_2c0 == 0 && effect->mUnk_2c8 == 0) {
+            if (effect->mUnk_2c0.x == 0 && effect->mUnk_2c0.z == 0) {
                 return;
             }
             if (effect->mUnk_324 == 0) {
@@ -103,15 +103,15 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
                     pos.x = effect->mUnk_318.x;
                     pos.z = effect->mUnk_318.z;
                     SetBillboardPosition(effect, &pos);
-                    effect->mUnk_2c8 = 0;
-                    effect->mUnk_2c0 = effect->mUnk_2c8;
+                    effect->mUnk_2c0.z = 0;
+                    effect->mUnk_2c0.x = effect->mUnk_2c0.z;
                     effect->mUnk_324 = 0;
                 } else {
                     turnOrRatio = DivideFixed(pos.x, crossOrDist);
-                    effect->mUnk_2c0 = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
+                    effect->mUnk_2c0.x = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
                     invLenOrRate = effect->mUnk_324;
                     turnOrRatio = DivideFixed(pos.z, crossOrDist);
-                    effect->mUnk_2c8 = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
+                    effect->mUnk_2c0.z = MUL_FIXED12_ROUNDED(turnOrRatio, invLenOrRate);
                 }
             }
             break;

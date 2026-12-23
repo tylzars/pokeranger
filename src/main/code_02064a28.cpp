@@ -24,13 +24,13 @@ void RefreshCollisionShape(CollCommon *object) {
         return;
     }
     vector = object->vfunc_4();
-    object->mShape.mPosX = vector->x;
-    object->mShape.mPosY = vector->y;
-    object->mShape.mPosZ = vector->z;
+    object->mShape.mPos.x = vector->x;
+    object->mShape.mPos.y = vector->y;
+    object->mShape.mPos.z = vector->z;
     vector = object->vfunc_5();
-    object->mShape.mVelocityX = vector->x;
-    object->mShape.mVelocityY = vector->y;
-    object->mShape.mVelocityZ = vector->z;
+    object->mShape.mVelocity.x = vector->x;
+    object->mShape.mVelocity.y = vector->y;
+    object->mShape.mVelocity.z = vector->z;
     changed = 0;
     value = object->vfunc_6();
     if (value != object->mShape.mExtent) {
@@ -106,9 +106,9 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
     if ((object->mFlags & 0x20) == 0) {
         return FALSE;
     }
-    Vec3 savedPosition = *(Vec3 *) &object->mShape;
+    Vec3 savedPosition = object->mShape.mPos;
     i = 0;
-    *(Vec3 *) &object->mShape = *newPosition;
+    object->mShape.mPos = *newPosition;
     for (other = gCollisionListPointer->mHead; other != NULL; other = other->mNext) {
         UnkStruct_020346f0 *owner;
         s32 distance;
@@ -143,7 +143,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
             }
         }
         Vec3 ownerPosition = *owner->vfunc_76();
-        Vec3 ownerPrevPosition = *(Vec3 *) &owner->mUnk_390;
+        Vec3 ownerPrevPosition = owner->mUnk_390;
         Vec3 toNew;
         Vec3 otherPosition;
         if (ownerPosition.x - ownerPrevPosition.x != 0) {
@@ -156,7 +156,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
             continue;
         }
         toNew = *newPosition;
-        Vec3 *otherShapePosition = (Vec3 *) &other->mShape;
+        Vec3 *otherShapePosition = &other->mShape.mPos;
         otherPosition = *otherShapePosition;
         SubtractFromVec(&toNew, &otherPosition);
         toNew.y = 0;
@@ -173,7 +173,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
             break;
         }
     }
-    *(Vec3 *) &object->mShape = savedPosition;
+    object->mShape.mPos = savedPosition;
     if (i == 1) {
         pushedPosition->x = newPosition->x + pushX[0];
         pushedPosition->y = newPosition->y;

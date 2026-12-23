@@ -8,10 +8,10 @@ void InitCollisionShape(CollisionShape *shape) {
     shape->mScale = 0x1000;
     shape->mScaledExtent = 0x1000;
     shape->mScaledHoleExtent = 0;
-    shape->mPosZ = 0;
-    shape->mPosY = shape->mPosZ;
-    shape->mPosX = shape->mPosY;
-    shape->mVelocityX = shape->mPosX;
-    shape->mVelocityY = shape->mPosY;
-    shape->mVelocityZ = shape->mPosZ;
+    shape->mPos.z = 0;
+    shape->mPos.y = shape->mPos.z;
+    shape->mPos.x = shape->mPos.y;
+    shape->mVelocity.x = shape->mPos.x;
+    shape->mVelocity.y = shape->mPos.y;
+    shape->mVelocity.z = shape->mPos.z;
 }

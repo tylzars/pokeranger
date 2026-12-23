@@ -45,7 +45,7 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
             chain->mLastOwnerPos = position;
             if (chain->mOwner->vfunc_2() != 5 && chain->mOwner->vfunc_7() == 0x52) {
-                chain->mUnk_052 = chain->mUnk_052 + *(signed char *) &chain->mOwner->mUnk_2b6;
+                chain->mUnk_052 = chain->mUnk_052 + chain->mOwner->mUnk_2b6;
                 OwnerBillboardView *ownerBillboard = (OwnerBillboardView *) ((u8 *) chain->mOwner + 8);
                 if (ownerBillboard->mCommandPos == 0 && ownerBillboard->mFrameTimer == 10) {
                     chain->mUnk_052 = 0;
@@ -58,8 +58,8 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
                 if (setChanged != FALSE) {
                     SetSegmentAnimation(chain, animSet, index, (chain->mFlags & 2) != 0 ? 1 : noAdvance);
                 }
-                UpdateBillboardDirection((BillboardAnimator *) &chain->mSegments[index]);
-                AdvanceBillboardAnimator((BillboardAnimator *) &chain->mSegments[index]);
+                UpdateBillboardDirection(&chain->mSegments[index]);
+                AdvanceBillboardAnimator(&chain->mSegments[index]);
             }
         }
     }

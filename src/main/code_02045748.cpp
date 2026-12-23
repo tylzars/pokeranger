@@ -28,20 +28,20 @@ static inline void SetScaleXy(Billboard *billboard, s32 scale) {
     billboard->mUnk_78 = 0x1000;
 }
 
-static inline void InitSegmentAnimator(Unk02045748B *animator, Billboard *billboard, u8 **dataTable) {
-    ResetBillboardAnimator((BillboardAnimator *) animator);
+static inline void InitSegmentAnimator(Unk02045748B *animator, Billboard *billboard, Unk02007048B **dataTable) {
+    ResetBillboardAnimator(animator);
     animator->mBillboard = billboard;
     animator->mDataTable = dataTable;
 }
 
 static inline void StartSegmentAnimator(Unk02045748B *animator) {
     if (animator->mBillboard != NULL && *animator->mDataTable != NULL) {
-        SetBillboardDataAndRestart(animator->mBillboard, (Unk02007048B *) *animator->mDataTable);
+        SetBillboardDataAndRestart(animator->mBillboard, *animator->mDataTable);
         animator->mAnimId = 0;
         animator->mPrevFrameIndex = -1;
         animator->mFrameIndex = 0;
         animator->mFrameFraction = 0;
-        UpdateBillboardDirection((BillboardAnimator *) animator);
+        UpdateBillboardDirection(animator);
     }
 }
 
@@ -77,9 +77,9 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *character, s32 kind)
         SetScaleXy(mSegments[i].mBillboard, mData->mSegmentDefs[i].mScale);
         StartSegmentAnimator(&mSegments[i]);
         advanceCount = GetRandomAnimAdvanceCount();
-        UpdateBillboardDirection((BillboardAnimator *) &mSegments[i]);
+        UpdateBillboardDirection(&mSegments[i]);
         for (step = 0; step < advanceCount; step++) {
-            AdvanceBillboardAnimator((BillboardAnimator *) &mSegments[i]);
+            AdvanceBillboardAnimator(&mSegments[i]);
         }
     }
     for (i = 0; i < 32; i++) {

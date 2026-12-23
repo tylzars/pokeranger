@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02007048.h"
+#include "main/code_020079b0.h"
 #include "main/code_020346f0.h"
 #include "main/code_02044af8.h"
 
@@ -25,20 +26,9 @@ struct Unk02045748D {
     /* 0x0c */ Unk02045748E *mHitAreaDefs;
 };
 
-struct Unk02045748B {
+struct Unk02045748B : BillboardAnimator {
     Unk02045748B();
     ~Unk02045748B();
-
-    /* 0x00 */ Billboard *mBillboard;
-    /* 0x04 */ u8 **mDataTable;
-    /* 0x08 */ u8 pad_08[2];
-    /* 0x0a */ s16 mAnimId;
-    /* 0x0c */ s16 mPrevAnimId;
-    /* 0x0e */ s16 mFrameIndex;
-    /* 0x10 */ s16 mPrevFrameIndex;
-    /* 0x12 */ u8 pad_12[6];
-    /* 0x18 */ s32 mFrameFraction;
-    /* 0x1c */ u8 pad_1c[0xc];
 };
 
 struct Unk02045748 {
@@ -50,7 +40,7 @@ struct Unk02045748 {
     /* 0x000 */ const Unk02045748D *mData;
     /* 0x004 */ UnkStruct_020346f0 *mOwner;
     /* 0x008 */ Billboard *mBillboards[10];
-    /* 0x030 */ u8 *mAnimations[2][4];
+    /* 0x030 */ Unk02007048B *mAnimations[2][4];
     /* 0x050 */ u16 mDistanceMoved;
     /* 0x052 */ u16 mUnk_52;
     /* 0x054 */ Vec3 mLastOwnerPos;

@@ -13,6 +13,6 @@ void LoadSoundHeapState(Unk020f500c *sound, s32 level);
 s32 SaveSoundHeapState(Unk020f500c *sound);
 s32 LoadSoundGroup(Unk020f500c *sound, s32 groupNo, ...);
 void ReloadSoundArchive(Unk020f500c *sound);
-s32 LoadSoundArchive(Unk020f500c *sound, s32 path, ...);
+s32 LoadSoundArchive(Unk020f500c *sound, const u8 *path, ...);
 Unk020f500c *ReleaseSound(Unk020f500c *sound);
 Unk020f500c *InitSound(Unk020f500c *sound, void *heapStart, u32 heapSize, ...);

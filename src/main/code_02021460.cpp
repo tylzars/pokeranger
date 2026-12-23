@@ -86,7 +86,7 @@ void DrawLineStrip(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s1
         if (texturePosition > 0x20000) {
             texturePosition -= 0x20000;
         }
-        edge = (Unk02022808D *) (&points[point].mUnk_04);
+        edge = &points[point].mUnk_04;
         leftX = edge->mUnk_00 - 0x80000 >> 7;
         leftX = (s16) leftX;
         leftY = points[point].mUnk_04.mUnk_04 - 0x60000 << 9 >> 16;
@@ -140,15 +140,14 @@ void DrawLineLoops(CaptureLine *line) {
     SetupLineDraw(line);
     reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(&line->mUnk_0094[18]) >> 4;
     for (i = 0; i < line->mUnk_4c7c; i++) {
-        u8 *entry = (u8 *) line + i * 20;
-        pointCount = *(s32 *) (entry + 0x4c14);
+        pointCount = line->mUnk_4c14[i].mUnk_00;
         if (pointCount >= 1) {
-            s32 brightness = *(s32 *) (entry + 0x4c20) >> 16;
+            s32 brightness = line->mUnk_4c14[i].mUnk_0c >> 16;
             reg_G3_COLOR = (u16) (brightness | (brightness << 5) | (brightness << 10));
             if (gInputMgr->mUseDemoPen == 0) {
-                DrawLineStripWrapper(line, line->mUnk_1014[i], pointCount, *(s16 *) (entry + 0x4c24), touchNoScroll);
+                DrawLineStripWrapper(line, line->mUnk_1014[i], pointCount, line->mUnk_4c14[i].mUnk_10, touchNoScroll);
             } else {
-                DrawLineStripIfPoints(line, line->mUnk_1014[i], pointCount, *(s16 *) (entry + 0x4c24), demoNoScroll);
+                DrawLineStripIfPoints(line, line->mUnk_1014[i], pointCount, line->mUnk_4c14[i].mUnk_10, demoNoScroll);
             }
         }
     }
@@ -187,7 +186,7 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
             s32 isInside;
             s32 segment;
             for (segment = 0; segment < pointCount - 1; segment++) {
-                point = (Unk02022808B *) (&points[segment]);
+                point = &points[segment];
                 if (func_01ffa668(x, z, -100, z, (s16) point->mUnk_00, (s16) point->mUnk_02,
                                   (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
                     crossings++;
@@ -199,7 +198,7 @@ s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCo
             } else {
                 crossings = 0;
                 for (segment = 0; segment < pointCount - 1; segment++) {
-                    point = (Unk02022808B *) (&points[segment]);
+                    point = &points[segment];
                     if (func_01ffa668(x, z, x, -100, (s16) point->mUnk_00, (s16) point->mUnk_02,
                                       (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
                         crossings++;

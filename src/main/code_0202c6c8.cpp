@@ -31,9 +31,9 @@ void Pokemon::func_0200465c() {
         pokemon->mUnk_2fc.mCollisionMask.mCollision = 0x20000096;
     }
     pos = pokemon->vfunc_76();
-    pokemon->mUnk_390 = pos->x;
-    pokemon->mUnk_394 = pos->y;
-    pokemon->mUnk_398 = pos->z;
+    pokemon->mUnk_390.x = pos->x;
+    pokemon->mUnk_390.y = pos->y;
+    pokemon->mUnk_390.z = pos->z;
     Vec3 current = *pokemon->vfunc_76();
     Vec3 next;
     VEC_Add(&current, &pokemon->mUnk_3b4, &next);

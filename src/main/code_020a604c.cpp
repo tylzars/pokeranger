@@ -126,9 +126,8 @@ s32 GetMetConditionKind(Trial *trial) {
     s32 i;
 // which special condition has been met, 0 for none
     for (i = 0; i < 16; i++) {
-        u8 *entry = (u8 *) trial + i * 24;
-        if (entry[0x42c] != 0 && entry[0x42d] != 0) {
-            u16 variant = *(u16 *) (entry + 0x436);
+        if (trial->mConditions[i].mUsed != 0 && trial->mConditions[i].mMet != 0) {
+            u16 variant = trial->mConditions[i].mCommand.mVariant;
             if (variant == 0x34) {
                 return 1;
             }

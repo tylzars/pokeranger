@@ -109,9 +109,9 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
             break;
         case 1:
             playerPosition = GetPlayerPosition();
-            mTargetX = playerPosition->x;
-            mTargetY = playerPosition->y;
-            mTargetZ = playerPosition->z;
+            mTarget.x = playerPosition->x;
+            mTarget.y = playerPosition->y;
+            mTarget.z = playerPosition->z;
             AdvanceMove(velocity, GetRunSpeed());
             if (mStateTimer == 0 ||
                 (GetHomeDistance() > GetHomeAreaExtent() && GetPlayerDistance() > GetFarDistance())) {
@@ -135,7 +135,7 @@ void UnkStruct_020346f0::UpdateState76(Vec3 *velocity) {
                             Vec3 point = GetFacingPointPosition(GetFacing());
                             (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->vfunc_74(point);
                             Vec3 position;
-                            targetPoint = (Vec3 *) &mTargetX;
+                            targetPoint = &mTarget;
                             position.x = targetPoint->x;
                             position.y = targetPoint->y;
                             position.z = targetPoint->z;
@@ -177,9 +177,9 @@ void UnkStruct_020346f0::UpdateRunToPlayerState(Vec3 *velocity) {
             break;
         case 1:
             playerPosition = GetPlayerPosition();
-            mTargetX = playerPosition->x;
-            mTargetY = playerPosition->y;
-            mTargetZ = playerPosition->z;
+            mTarget.x = playerPosition->x;
+            mTarget.y = playerPosition->y;
+            mTarget.z = playerPosition->z;
             AdvanceMove(velocity, GetRunSpeed());
             if (GetPlayerDistance() > GetFarDistance() || mStateTimer == 0) {
                 SetState(2);
@@ -504,9 +504,9 @@ void UnkStruct_020346f0::UpdateLandingState(Vec3 *velocity) {
             func_020426a4();
             PlaySpeciesStreamSound();
             const Vec3 &destination = func_02040720(this);
-            mTargetX = destination.x;
-            mTargetY = destination.y;
-            mTargetZ = destination.z;
+            mTarget.x = destination.x;
+            mTarget.y = destination.y;
+            mTarget.z = destination.z;
             ResetMoveState();
             mStep = 1;
             break;
@@ -524,13 +524,13 @@ void UnkStruct_020346f0::UpdateLandingState(Vec3 *velocity) {
     if (GetSightAction() == 35) {
         if (mKind == 0) {
             Vec3 *playerPosition = GetPlayerPosition();
-            mTargetX = playerPosition->x;
-            mTargetY = playerPosition->y;
-            mTargetZ = playerPosition->z;
+            mTarget.x = playerPosition->x;
+            mTarget.y = playerPosition->y;
+            mTarget.z = playerPosition->z;
         } else if (func_02040868(this, &point, &i, &j) != 0) {
-            mTargetX = point.x;
-            mTargetY = point.y;
-            mTargetZ = point.z;
+            mTarget.x = point.x;
+            mTarget.y = point.y;
+            mTarget.z = point.z;
         }
     }
 }

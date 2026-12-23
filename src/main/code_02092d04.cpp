@@ -26,6 +26,7 @@
 #include "main/code_0206fd84.h"
 #include "main/code_02003e88.h"
 #include "main/code_0204307c.h"
+#include "main/code_0201f150.h"
 
 #pragma thumb off
 
@@ -239,7 +240,7 @@ void Yakumono::func_020023b8() {
                     if (func_02002318() != 0) {
                         if (mUnk_51c->mUnk_1f != 0) {
                             UnkStruct_020f18c8 *g = data_020f18c8;
-                            Unk02092d04E e = g->vfunc_50(vfunc_08(), v1);
+                            UnkStruct_0201f3d0 e = g->vfunc_50(vfunc_08(), v1);
                             e.mUnk_00 = mUnk_51a;
                             if (e.mUnk_06 < 7) {
                                 e.mUnk_30.mUnk_00[e.mUnk_06].mUnk_00 = r7;

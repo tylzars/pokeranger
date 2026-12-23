@@ -70,19 +70,19 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
     for (s32 i = 0; i < 128; i++, q++) {
         AllocHeapBlockFromStart(&mNodeHeap, q, 1, 1);
     }
-    Unk02096064B *p = mEntries;
+    PaletteVramEntry *p = mEntries;
     for (s32 i = 0; i < 128; i++, p++) {
         if (p != NULL) {
-            p->mUnk_00 = 0;
-            p->mUnk_0c = 0;
-            p->mUnk_14 = this;
+            p->mBlock = NULL;
+            p->mRefCount = 0;
+            p->mMgr = this;
         }
     }
-    Unk02096064C *r = mRefs;
+    PaletteVramRef *r = mRefs;
     for (s32 i = 0; i < 128; i++, r++) {
         if (r != NULL) {
-            r->mUnk_00 = this;
-            r->mUnk_04 = 0;
+            r->mMgr = this;
+            r->mEntry = NULL;
         }
     }
 }
@@ -90,20 +90,20 @@ ObjPlttVramMgrBase::ObjPlttVramMgrBase() {
 
 #pragma thumb off
 
-Unk02095ff4C *FindFreePaletteVramEntry(Unk02095ff4 *mgr) {
+PaletteVramEntry *FindFreePaletteVramEntry(ObjPlttVramMgrBase *mgr) {
     s32 i;
-    Unk02095ff4C *entry = mgr->mUnk_0a3c;
+    PaletteVramEntry *entry = mgr->mEntries;
     for (i = 0; i < 128; entry++, i++) {
-        if (entry->mUnk_00 == 0) {
+        if (entry->mBlock == NULL) {
             return entry;
         }
     }
     return NULL;
 }
 
-PaletteVramRef *FindFreePaletteVramRef(Unk02095ff4 *mgr) {
+PaletteVramRef *FindFreePaletteVramRef(ObjPlttVramMgrBase *mgr) {
     s32 i;
-    PaletteVramRef *ref = mgr->mUnk_1a3c;
+    PaletteVramRef *ref = mgr->mRefs;
     for (i = 0; i < 128; ref++, i++) {
         if (ref->mEntry == 0) {
             return ref;
@@ -151,7 +151,7 @@ PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32
         }
     }
     if (entry == NULL) {
-        entry = (PaletteVramEntry *) FindFreePaletteVramEntry((Unk02095ff4 *) mgr);
+        entry = FindFreePaletteVramEntry(mgr);
         if (entry == NULL) {
             return NULL;
         }
@@ -166,14 +166,14 @@ PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32
                 AllocHeapBlockFromStart(&mgr->mNodeHeap, node, 1, 1);
                 return NULL;
             }
-            LinkExtPaletteVramEntry((Unk02095d48 *) mgr, entry);
+            LinkExtPaletteVramEntry(mgr, entry);
         } else {
             block = AllocHeapBlockFromStart(&mgr->mVramHeap, node, size, colorCount * 2);
             if (block == NULL) {
                 AllocHeapBlockFromStart(&mgr->mNodeHeap, node, 1, 1);
                 return NULL;
             }
-            LinkPaletteVramEntry((Unk02095d48 *) mgr, entry);
+            LinkPaletteVramEntry(mgr, entry);
         }
         entry->mIsExtended = isExt;
         entry->mBlock = block;
@@ -185,7 +185,7 @@ PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32
         entry->mRefCount = entry->mRefCount + 1;
     }
     {
-        PaletteVramRef *ref = FindFreePaletteVramRef((Unk02095ff4 *) mgr);
+        PaletteVramRef *ref = FindFreePaletteVramRef(mgr);
         ref->mEntry = entry;
         return ref;
     }
@@ -202,45 +202,45 @@ void FreePaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry) {
 
 #pragma thumb off
 
-void LinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
-    entry->mNext = mgr->mUnk_04;
+void LinkPaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry) {
+    entry->mNext = mgr->mFirstEntry;
     entry->mPrev = NULL;
     if (entry->mNext != NULL) {
         entry->mNext->mPrev = entry;
     }
-    mgr->mUnk_04 = entry;
+    mgr->mFirstEntry = entry;
 }
 
-void UnlinkPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
+void UnlinkPaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry) {
     if (entry->mNext != NULL) {
         entry->mNext->mPrev = entry->mPrev;
     }
     if (entry->mPrev != NULL) {
         entry->mPrev->mNext = entry->mNext;
     }
-    if (mgr->mUnk_04 == entry) {
-        mgr->mUnk_04 = entry->mNext;
+    if (mgr->mFirstEntry == entry) {
+        mgr->mFirstEntry = entry->mNext;
     }
 }
 
-void LinkExtPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
-    entry->mNext = mgr->mUnk_08;
+void LinkExtPaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry) {
+    entry->mNext = mgr->mFirstExtEntry;
     entry->mPrev = NULL;
     if (entry->mNext != NULL) {
         entry->mNext->mPrev = entry;
     }
-    mgr->mUnk_08 = entry;
+    mgr->mFirstExtEntry = entry;
 }
 
-void UnlinkExtPaletteVramEntry(Unk02095d48 *mgr, PaletteVramEntry *entry) {
+void UnlinkExtPaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry) {
     if (entry->mNext != NULL) {
         entry->mNext->mPrev = entry->mPrev;
     }
     if (entry->mPrev != NULL) {
         entry->mPrev->mNext = entry->mNext;
     }
-    if (mgr->mUnk_08 == entry) {
-        mgr->mUnk_08 = entry->mNext;
+    if (mgr->mFirstExtEntry == entry) {
+        mgr->mFirstExtEntry = entry->mNext;
     }
 }
 #pragma thumb on

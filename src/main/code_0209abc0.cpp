@@ -31,9 +31,9 @@ MessageWindow *SetupMessageWindow(u8 kind) {
     gCurrentWindowPreset = &gWindowPresets[kind];
     window = func_02098a8c(data_020f4754, kind);
     if (window == NULL) {
-        window = ::new ((void *) ::operator new(0x10c))
-            MessageWindow(1, gCurrentWindowPreset->mCol, gCurrentWindowPreset->mRow, gCurrentWindowPreset->mWidth,
-                          gCurrentWindowPreset->mHeight);
+        window =
+            ::new (::operator new(0x10c)) MessageWindow(1, gCurrentWindowPreset->mCol, gCurrentWindowPreset->mRow,
+                                                        gCurrentWindowPreset->mWidth, gCurrentWindowPreset->mHeight);
         func_02099c90(window, gCurrentWindowPreset->mTextX, gCurrentWindowPreset->mTextY);
         preset = gCurrentWindowPreset;
         charSpacing = preset->mCharSpacing;
@@ -54,11 +54,8 @@ MessageWindow *SetupMessageWindow(u8 kind) {
         window->func_0209a350();
         window->Reset();
     }
-    MessageArgs *dest = (MessageArgs *) window;
-    if (window != NULL) {
-        dest = &window->mUnk_1c;
-    }
-    CopyMessageArgs((MessageArgs *) gMessageTextMgr, dest);
+    MessageString *dest = window;
+    CopyMessageArgs(gMessageTextMgr, &dest->mUnk_1c);
     return window;
 }
 

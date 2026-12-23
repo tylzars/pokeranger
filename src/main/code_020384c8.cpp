@@ -175,9 +175,9 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                 s32 x = mFollowPoint.x;
                 s32 y = mFollowPoint.y;
                 s32 z = mFollowPoint.z;
-                mTargetX = x;
-                mTargetY = y;
-                mTargetZ = z;
+                mTarget.x = x;
+                mTarget.y = y;
+                mTarget.z = z;
             }
             if (mState == 101) {
                 speed = mMoveToSpeed;

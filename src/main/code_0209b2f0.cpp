@@ -47,6 +47,7 @@
 #include "main/code_02003e88.h"
 #include "main/code_020b44a0.h"
 #include "main/code_020588cc.h"
+#include "main/code_0201f150.h"
 
 struct Unk020eef24 {
     /* 00 */ const char *mUnk_00;
@@ -746,7 +747,7 @@ void func_0209b7a8(ScriptMgr *a, s32 b, s32 c, s32 d) {
     UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(b);
     UnkStruct_020f18c8 *g = data_020f18c8;
     Unk02053e88A v = func_02053dd0(t, (Unk02003260C *) p->mUnk_2f8);
-    Unk02092d04E e = g->vfunc_50(&v, 0);
+    UnkStruct_0201f3d0 e = g->vfunc_50(&v, 0);
     e.mUnk_00 = b;
     e.mUnk_06 = n;
     e.mUnk_14 = a->mUnk_458;

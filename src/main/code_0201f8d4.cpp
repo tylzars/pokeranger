@@ -387,7 +387,7 @@ void func_0201fb7c(void *a, s32 b) {
     u32 l;
     Vec3 *v;
     UnkStruct_02007bc4 *n;
-    u8 *o;
+    Unk02040018E *o;
     if (b == 0) {
         t = data_020f194c[b].mUnk_0c;
         if (t > 0 && t < 0x1000) {
@@ -414,12 +414,12 @@ void func_0201fb7c(void *a, s32 b) {
             p.mUnk_00[1] = 0x60;
             n = GetPlayerCharacter(&gGameData->mParties[data_020f1900]);
             if (n != NULL) {
-                o = (u8 *) n->mUnk_2f8;
+                o = n->mUnk_2f8;
                 if (o != NULL) {
                     v = n->vfunc_130();
-                    x = ((v->z - *(s32 *) (o + 0x1a18) - *(s32 *) (o + 0x19f4)) >> 9) -
-                        ((v->y - *(s32 *) (o + 0x1a14) - *(s32 *) (o + 0x19f0)) >> 9);
-                    y = ((v->x - *(s32 *) (o + 0x1a10) - *(s32 *) (o + 0x19ec)) >> 9) + 0x80;
+                    x = ((v->z - o->mUnk_1a10.z - o->mUnk_19ec.z) >> 9) -
+                        ((v->y - o->mUnk_1a10.y - o->mUnk_19ec.y) >> 9);
+                    y = ((v->x - o->mUnk_1a10.x - o->mUnk_19ec.x) >> 9) + 0x80;
                     x += 0x60;
                     u.mUnk_00[0] = y;
                     u.mUnk_00[1] = x;

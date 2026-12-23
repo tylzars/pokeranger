@@ -80,9 +80,9 @@ void UnkStruct_020346f0::UpdateReturnHomeState(Vec3 *velocity) {
             }
             if (result > 0xc7b) {
                 home = &mHomePosition;
-                mTargetX = home->x;
-                mTargetY = home->y;
-                mTargetZ = home->z;
+                mTarget.x = home->x;
+                mTarget.y = home->y;
+                mTarget.z = home->z;
                 mTurnHeading = GetTargetHeading();
                 SetMoveAnimation();
                 mUnk_2b6 = 2;
@@ -181,9 +181,9 @@ void UnkStruct_020346f0::UpdateFollowLeaderState(Vec3 *velocity) {
                     Vec3 point = *GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
                     point.x += MapRandomSigned(spacing);
                     point.z += MapRandomSigned(spacing);
-                    mTargetX = point.x;
-                    mTargetY = point.y;
-                    mTargetZ = point.z;
+                    mTarget.x = point.x;
+                    mTarget.y = point.y;
+                    mTarget.z = point.z;
                 }
                 if (AdvanceMove(velocity, GetRunSpeed()) != 0) {
                     StopActionEffect(this);
@@ -203,9 +203,9 @@ void UnkStruct_020346f0::UpdateFollowLeaderState(Vec3 *velocity) {
                 if (ComputeLength2D(position->x - point2.x, vfunc_76()->z - point2.z) > spacing) {
                     point2.x += MapRandomSigned(spacing);
                     point2.z += MapRandomSigned(spacing);
-                    mTargetX = point2.x;
-                    mTargetY = point2.y;
-                    mTargetZ = point2.z;
+                    mTarget.x = point2.x;
+                    mTarget.y = point2.y;
+                    mTarget.z = point2.z;
                     mStep = 1;
                     if (GetIdleAction() == 9 && mUnk_680 == 0) {
                         if ((IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mUnk_680 != 0) {

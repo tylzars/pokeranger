@@ -134,9 +134,9 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
     if (mUnk_623 != 0) {
         target.z += GetRandomHeight();
     }
-    mTargetX = target.x;
-    mTargetY = target.y;
-    mTargetZ = target.z;
+    mTarget.x = target.x;
+    mTarget.y = target.y;
+    mTarget.z = target.z;
     mTargetSet = TRUE;
     mRunning = TRUE;
     if ((s32) mNoActionTimer < 60) {

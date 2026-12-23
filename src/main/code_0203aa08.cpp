@@ -54,9 +54,9 @@ int UnkStruct_020346f0::TryTimedReaction(Vec3 *targetPos) {
         case 51:
             if (mState != 17) {
                 if (mUnk_63a > func_02042ce8()) {
-                    mTargetX = targetPos->x;
-                    mTargetY = targetPos->y;
-                    mTargetZ = targetPos->z;
+                    mTarget.x = targetPos->x;
+                    mTarget.y = targetPos->y;
+                    mTarget.z = targetPos->z;
                     mUnk_63a = 0;
                     SetState(17);
                     return TRUE;
@@ -133,9 +133,9 @@ int UnkStruct_020346f0::TryUrgentTargetSightAction(Vec3 *targetPos) {
             break;
         case 51:
             if (mState != 17) {
-                mTargetX = targetPos->x;
-                mTargetY = targetPos->y;
-                mTargetZ = targetPos->z;
+                mTarget.x = targetPos->x;
+                mTarget.y = targetPos->y;
+                mTarget.z = targetPos->z;
                 SetState(17);
                 return TRUE;
             }
@@ -208,9 +208,9 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
             break;
         case 46:
             if (mState != 22) {
-                mTargetX = targetPos->x;
-                mTargetY = targetPos->y;
-                mTargetZ = targetPos->z;
+                mTarget.x = targetPos->x;
+                mTarget.y = targetPos->y;
+                mTarget.z = targetPos->z;
                 mUnk_669 = 0;
                 mStateValue = 0;
                 SetState(22);
@@ -220,9 +220,9 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
         case 47:
             if (mState != 22) {
                 if (mUnk_626 == 0 || mHidden == 0) {
-                    mTargetX = targetPos->x;
-                    mTargetY = targetPos->y;
-                    mTargetZ = targetPos->z;
+                    mTarget.x = targetPos->x;
+                    mTarget.y = targetPos->y;
+                    mTarget.z = targetPos->z;
                     mUnk_669 = 1;
                     mStateValue = GetSightActionTime();
                     SetState(22);
@@ -237,9 +237,9 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     func_020426a4();
-                    mTargetX = targetPos->x;
-                    mTargetY = targetPos->y;
-                    mTargetZ = targetPos->z;
+                    mTarget.x = targetPos->x;
+                    mTarget.y = targetPos->y;
+                    mTarget.z = targetPos->z;
                     SetState(24);
                     return TRUE;
                 }
@@ -247,18 +247,18 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
             break;
         case 41:
             if (mState != 23) {
-                mTargetX = targetPos->x;
-                mTargetY = targetPos->y;
-                mTargetZ = targetPos->z;
+                mTarget.x = targetPos->x;
+                mTarget.y = targetPos->y;
+                mTarget.z = targetPos->z;
                 SetState(23);
                 return TRUE;
             }
             break;
         case 35:
             if (mState != 51) {
-                mTargetX = targetPos->x;
-                mTargetY = targetPos->y;
-                mTargetZ = targetPos->z;
+                mTarget.x = targetPos->x;
+                mTarget.y = targetPos->y;
+                mTarget.z = targetPos->z;
                 SetState(51);
                 return TRUE;
             }
@@ -299,9 +299,9 @@ int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int 
                     point.y = p->y;
                     point.z = p->z;
                     ReactionAddHeadingStep(&point, reach, angle);
-                    mTargetX = point.x;
-                    mTargetY = point.y;
-                    mTargetZ = point.z;
+                    mTarget.x = point.x;
+                    mTarget.y = point.y;
+                    mTarget.z = point.z;
                     SetState(14);
                     return TRUE;
                 }
@@ -439,9 +439,9 @@ int UnkStruct_020346f0::TryUrgentSightAction() {
         case 51:
             if (mState != 17) {
                 b = GetPlayerPosition();
-                mTargetX = b->x;
-                mTargetY = b->y;
-                mTargetZ = b->z;
+                mTarget.x = b->x;
+                mTarget.y = b->y;
+                mTarget.z = b->z;
                 SetState(17);
                 return TRUE;
             }

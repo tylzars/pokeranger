@@ -13,11 +13,7 @@
 struct Unk020655e0;
 class Unk020519ccH;
 
-struct Unk020655e0D {
-    /* 00 */ HitAreaList *mUnk_00;
-    /* 04 */ u8 pad_04[0x1c];
-    /* 20 */ RandomState *mUnk_20;
-};
+struct Unk0206a944;
 
 struct Unk020655e0B;
 
@@ -54,9 +50,7 @@ typedef struct Unk020655e0B {
     /* 2ba */ u16 mUnk_2ba;
     /* 2bc */ s16 mUnk_2bc;
     /* 2be */ u8 pad_2be[0x2];
-    /* 2c0 */ s32 mUnk_2c0;
-    /* 2c4 */ s32 mUnk_2c4;
-    /* 2c8 */ s32 mUnk_2c8;
+    /* 2c0 */ Vec3 mUnk_2c0;
     /* 2cc */ s32 mUnk_2cc;
     /* 2d0 */ s32 mUnk_2d0;
     /* 2d4 */ s32 mUnk_2d4;
@@ -126,7 +120,7 @@ typedef struct Unk020655e0B {
     /* 358 */ EffectColorAnim *mUnk_358;
     /* 35c */ struct Unk020655e0B *mUnk_35c;
     /* 360 */ struct Unk020655e0B *mUnk_360;
-    /* 364 */ Unk020655e0D *mUnk_364;
+    /* 364 */ Unk0206a944 *mUnk_364;
 } Unk020655e0B;
 
 typedef struct Unk020655e0 {

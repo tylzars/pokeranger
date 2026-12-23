@@ -51,7 +51,7 @@ extern "C" void ApplyLineScrollsAtHBlank(u32 unused) {
 }
 
 extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionShape *second, s32 range) {
-    offset->x = first->mPosX - second->mPosX;
+    offset->x = first->mPos.x - second->mPos.x;
     if (offset->x > 0) {
         if (offset->x > range) {
             return FALSE;
@@ -59,7 +59,7 @@ extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionS
     } else if (offset->x < -range) {
         return FALSE;
     }
-    offset->z = first->mPosZ - second->mPosZ;
+    offset->z = first->mPos.z - second->mPos.z;
     if (offset->z > 0) {
         if (offset->z > range) {
             return FALSE;
@@ -67,7 +67,7 @@ extern "C" s32 TryGetShapeOffset(CollisionShape *first, Vec3 *offset, CollisionS
     } else if (offset->z < -range) {
         return FALSE;
     }
-    offset->y = first->mPosY - second->mPosY;
+    offset->y = first->mPos.y - second->mPos.y;
     return TRUE;
 }
 

@@ -509,7 +509,7 @@ struct Unk02014c24W {
     /* 0x08 */ u32 mUnk_08;
     /* 0x0c */ u32 mUnk_0c;
     /* 0x10 */ union {
-        u16 mUnk_10[6];
+        Unk020175a8B mUnk_10;
         MemberPosition mUnk_10D;
     };
     /* 0x1c */ MemberPosition mUnk_1c;

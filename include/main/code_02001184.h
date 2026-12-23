@@ -2,6 +2,7 @@
 
 #include "main/code_020b27dc.h"
 #include "types.h"
+#include "sound_archive_load.h"
 #include "main/code_0206fd84.h"
 #include "main/code_0201dba4.h"
 #include "main/code_020b1064.h"
@@ -9,7 +10,7 @@
 class TextureVramMgr;
 
 typedef struct Unk020f500c {
-    /* 00 */ u8 pad_00[0x8c];
+    /* 00 */ NNSSndArc mUnk_00;
     /* 8c */ NNSSndHeap *mUnk_8c;
     /* 90 */ s32 mUnk_90;
     /* 94 */ NNSSndSeqPlayer *mUnk_94[2];

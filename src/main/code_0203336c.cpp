@@ -52,9 +52,9 @@ void UnkStruct_020346f0::UpdateHealState(Vec3 *velocity) {
             } else {
                 mUnk_2b6 = 2;
                 const Vec3 &focus = GetFocusPosition(this);
-                mTargetX = focus.x;
-                mTargetY = focus.y;
-                mTargetZ = focus.z;
+                mTarget.x = focus.x;
+                mTarget.y = focus.y;
+                mTarget.z = focus.z;
                 mTargetSet = 1;
                 mHeading = GetTargetHeading();
                 FaceHeading();
@@ -165,9 +165,9 @@ void UnkStruct_020346f0::UpdateHealState(Vec3 *velocity) {
         case 20: {
             mUnk_2b6 = 2;
             const Vec3 &sidePoint = func_02040480(this, 1);
-            mTargetX = sidePoint.x;
-            mTargetY = sidePoint.y;
-            mTargetZ = sidePoint.z;
+            mTarget.x = sidePoint.x;
+            mTarget.y = sidePoint.y;
+            mTarget.z = sidePoint.z;
             mHeading = GetTargetHeading();
             FaceHeading();
             ResetMoveState();
@@ -230,9 +230,9 @@ void UnkStruct_020346f0::UpdateHpToLineTypeState(Vec3 *velocity) {
                 data_020f44bc->mUnk_6f2c->vfunc_62(this);
             }
             const Vec3 &v = GetFocusPosition(this);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             mTargetSet = 1;
             mHeading = GetTargetHeading();
             FaceHeading();
@@ -294,9 +294,9 @@ void UnkStruct_020346f0::UpdateHpToLineTypeState(Vec3 *velocity) {
         case 20: {
             mUnk_2b6 = 2;
             const Vec3 &v = func_02040480(this, 1);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             mTargetSet = 1;
             mHeading = GetTargetHeading();
             FaceHeading();
@@ -334,13 +334,13 @@ void UnkStruct_020346f0::UpdateHoldOthersState(Vec3 *velocity) {
         case 0: {
             mUnk_2b6 = 2;
             const Vec3 &v = GetFocusPosition(this);
-            mTargetX = v.x;
-            mTargetY = v.y;
-            mTargetZ = v.z;
+            mTarget.x = v.x;
+            mTarget.y = v.y;
+            mTarget.z = v.z;
             mHeading = GetTargetHeading();
             FaceHeading();
             if (mMoveKind == 10) {
-                vfunc_74(*(Vec3 *) &mTargetX);
+                vfunc_74(mTarget);
                 SetAnimation(11);
                 mStep = 3;
             } else {
@@ -396,9 +396,9 @@ void UnkStruct_020346f0::UpdateHoldOthersState(Vec3 *velocity) {
             } else {
                 mUnk_2b6 = 2;
                 const Vec3 &v = func_02040480(this, 1);
-                mTargetX = v.x;
-                mTargetY = v.y;
-                mTargetZ = v.z;
+                mTarget.x = v.x;
+                mTarget.y = v.y;
+                mTarget.z = v.z;
                 mTargetSet = 1;
                 mHeading = GetTargetHeading();
                 FaceHeading();

@@ -52,8 +52,8 @@ EffectCsvTables *ReleaseEffectCsvTables(EffectCsvTables *tables) {
     return tables;
 }
 
-EffectFilePath *BuildEffectReqFilePath(EffectPathView *view, const char *row) {
-    return BuildEffectFilePath(view, row + 12);
+EffectFilePath *BuildEffectReqFilePath(EffectCsvTables *tables, const EffectReqCsvRow *row) {
+    return BuildEffectFilePath(tables, row->mUnk_0c);
 }
 
 EffectCsvRow *GetEffectCsvRow(EffectCsvTables *tables, s32 index) {
@@ -64,10 +64,10 @@ EffectReqCsvRow *GetEffectReqCsvRow(EffectCsvTables *tables, s32 index) {
     return tables->mEffectReqCsv + index;
 }
 
-EffectFilePath *BuildEffectFilePath(EffectPathView *view, const char *fileName) {
-    func_020d59ac(view->mPath.mText, "ef/");
-    func_020d5918(view->mPath.mText, fileName);
-    return &view->mPath;
+EffectFilePath *BuildEffectFilePath(EffectCsvTables *tables, const char *fileName) {
+    func_020d59ac(tables->mPath.mText, "ef/");
+    func_020d5918(tables->mPath.mText, fileName);
+    return &tables->mPath;
 }
 
 #pragma thumb off

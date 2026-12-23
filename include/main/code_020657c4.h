@@ -10,12 +10,5 @@ struct Unk020657c4B {
     /* 02 */ s16 mUnk_02;
 };
 
-struct Unk020657c4C {
-    /* 00 */ u8 pad_00[0x7c];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-};
-
 void func_020657c4(Unk020519ccE *a);
 void func_02065ac4(Unk020519ccE *a);

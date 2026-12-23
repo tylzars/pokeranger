@@ -3035,8 +3035,8 @@ void ModeCommu::func_ov013_02100648(s32 b) {
     SetTextStart(&mUnk_61b8, 8, 0);
     SetTextSpacing(&mUnk_61b8, 0, 0);
     ClearTextBuffer(&mUnk_61b8);
-    gMessageTextMgr->mText1 = (u32) mUnk_bc58->mUnk_18;
-    gMessageTextMgr->mText2 = (u32) BuildPeerIdText(GetReadyPeerId(b));
+    gMessageTextMgr->mText1 = mUnk_bc58->mUnk_18;
+    gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(b));
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd5003a));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     q = mUnk_61b8.mPixels;
@@ -3157,8 +3157,8 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     SetTextSpacing(&mUnk_61b8, 0, 0);
     SetTextColors(&mUnk_61b8, 3, 4, 0);
     ClearTextBuffer(&mUnk_61b8);
-    gMessageTextMgr->mText1 = (u32) mUnk_bc58->mUnk_18;
-    gMessageTextMgr->mText2 = (u32) BuildPeerIdText(GetReadyPeerId(b));
+    gMessageTextMgr->mText1 = mUnk_bc58->mUnk_18;
+    gMessageTextMgr->mText2 = BuildPeerIdText(GetReadyPeerId(b));
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50040));
     mUnk_61b8.mPenX = 100;
     PrintText(&mUnk_61b8, mUnk_bc58->mUnk_18);
@@ -4321,7 +4321,7 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
                         mUnk_bd98 = 0;
                     }
                     func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                    gMessageTextMgr->mText1 = (u32) mUnk_bc66;
+                    gMessageTextMgr->mText1 = mUnk_bc66;
                     func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000d));
                     func_ov013_020fade4(0, 24, 49, 232, 134);
                     mUnk_bd6e = 10;
@@ -5638,7 +5638,7 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
                         mUnk_bd98 = 0;
                     }
                     func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
-                    gMessageTextMgr->mText1 = (u32) data_ov013_021074dc;
+                    gMessageTextMgr->mText1 = data_ov013_021074dc;
                     func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000d));
                     func_ov013_020fade4(0, 24, 49, 232, 134);
                     mUnk_bd6e = 10;

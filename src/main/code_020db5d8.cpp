@@ -1,7 +1,7 @@
 #include "main/code_020db5d8.h"
 
-static inline Unk020f44d8 __sinit_020db5d8_inline(u32 x, u32 y) {
-    Unk020f44d8 point;
+static inline ScrollPathPoint __sinit_020db5d8_inline(s32 x, s32 y) {
+    ScrollPathPoint point;
 
     point.mUnk_04 = x;
     point.mUnk_08 = y;
@@ -9,7 +9,7 @@ static inline Unk020f44d8 __sinit_020db5d8_inline(u32 x, u32 y) {
     return point;
 }
 
-Unk020f44d8 gScrollPathPoints[14] = {
+ScrollPathPoint gScrollPathPoints[14] = {
     __sinit_020db5d8_inline(0x40000, 0xb5400), __sinit_020db5d8_inline(0x40000, 0xaf000),
     __sinit_020db5d8_inline(0x3c800, 0x7aa00), __sinit_020db5d8_inline(0x44a00, 0x72400),
     __sinit_020db5d8_inline(0x45400, 0x65600), __sinit_020db5d8_inline(0x3b000, 0x59e00),

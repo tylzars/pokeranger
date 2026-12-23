@@ -1,3 +1,4 @@
+#include "main/code_0206a944.h"
 #include "main/code_0206cb2c.h"
 #include "main/code_02003260.h"
 #include "main/code_02048acc.h"
@@ -123,12 +124,12 @@ void AdvanceEffectAlpha(Unk020655e0B *effect) {
         }
         if (effect->mUnk_302 != 0) {
             if (effect->mUnk_2f0_0 <= 10) {
-                if (effect->mUnk_364->mUnk_00 != NULL) {
-                    SetHitAreaEnabled(effect->mUnk_364->mUnk_00, effect->mUnk_304, 0);
+                if (effect->mUnk_364->mHitAreas != NULL) {
+                    SetHitAreaEnabled(effect->mUnk_364->mHitAreas, effect->mUnk_304, 0);
                 }
             } else if (effect->mUnk_33b_3 == 0) {
-                if (effect->mUnk_364->mUnk_00 != NULL) {
-                    SetHitAreaEnabled(effect->mUnk_364->mUnk_00, effect->mUnk_304, 1);
+                if (effect->mUnk_364->mHitAreas != NULL) {
+                    SetHitAreaEnabled(effect->mUnk_364->mHitAreas, effect->mUnk_304, 1);
                 }
             }
         }
@@ -143,10 +144,10 @@ void AdvanceEffectAlpha(Unk020655e0B *effect) {
 void SpawnTrailEffect(Unk020655e0B *effect) {
     UnkStruct_020346f0 *owner;
     if (effect->mUnk_2fc != 0) {
-        if (RandomBelow(effect->mUnk_364->mUnk_20, 6) == 0) {
+        if (RandomBelow(effect->mUnk_364->mRandom, 6) == 0) {
             Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
-            pos.x += RandomSigned(effect->mUnk_364->mUnk_20, 0x1000);
-            pos.z += RandomSigned(effect->mUnk_364->mUnk_20, 0x1000);
+            pos.x += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
+            pos.z += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
             owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
             SpawnEffect(effect->mUnk_364, effect->mUnk_2fc, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }

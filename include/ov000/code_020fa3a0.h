@@ -72,7 +72,7 @@ public:
     /* 3ee4 */ u32 mUnk_3ee4;
     /* 3ee8 */ u8 pad_3ee8[0x30c8];
     /* 6fb0 */ s32 mUnk_6fb0;
-    /* 6fb4 */ void *mUnk_6fb4;
+    /* 6fb4 */ u16 *mUnk_6fb4;
     /* 6fb8 */ void *mUnk_6fb8;
     /* 6fbc */ void *mUnk_6fbc;
     /* 6fc0 */ void *mUnk_6fc0;

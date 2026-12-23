@@ -104,12 +104,13 @@ void func_02006c08(Character *a) {
                 break;
 
             case 5: {
-                Unk020b60f8 *o = GetBillboardTexture((Billboard *) ((u8 *) a + 8));
+                Billboard &billboard = *a;
+                Unk020b60f8 *o = GetBillboardTexture(&billboard);
                 Unk02007048B *g = a->Billboard::mUnk_30;
-                u16 *d = (u16 *) (*((u32 *) (&g->mUnk_0c->mUnk_00)) + r->mUnk_01 * 32);
+                u16 *d = g->mUnk_0c->mUnk_00 + r->mUnk_01 * 16;
                 u32 j;
                 for (j = 0; j < 16; j++) {
-                    d[j] = ((u16 *) g->mUnk_0c->mUnk_00)[(r->mUnk_02 << 4) + j];
+                    d[j] = g->mUnk_0c->mUnk_00[(r->mUnk_02 << 4) + j];
                 }
 
                 DC_FlushRange(d, 32);
@@ -362,7 +363,7 @@ void ControlWalkPoints::func_v2(Unk02003260A *a) {
         } else {
             mUnk_5c--;
         }
-        *(Vec3 *) &mUnk_18 = func_02047acc(data_020f44bc, mUnk_5c);
+        mUnk_18 = func_02047acc(data_020f44bc, mUnk_5c);
     }
     mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
     mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);
@@ -388,7 +389,7 @@ void ControlRunPoints::func_v2(Unk02003260A *a) {
         } else {
             mUnk_60--;
         }
-        *(Vec3 *) &mUnk_18 = func_02047acc(data_020f44bc, mUnk_60);
+        mUnk_18 = func_02047acc(data_020f44bc, mUnk_60);
     }
     mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
     mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);

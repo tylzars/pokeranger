@@ -57,9 +57,9 @@ void UnkStruct_020346f0::UpdateOvershootTargetAndClearCount() {
             angle = WrapRadians(FX_Atan2(angle, deltaZ));
             Vec3 position = targetPos;
             RestAddHeadingStep(&position, 0xa000, angle);
-            mTargetX = position.x;
-            mTargetY = position.y;
-            mTargetZ = position.z;
+            mTarget.x = position.x;
+            mTarget.y = position.y;
+            mTarget.z = position.z;
             TurnTowardTarget();
         }
     }

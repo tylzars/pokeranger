@@ -49,7 +49,6 @@ extern "C" char SDK_OVERLAY_OV000_ID[];
 
 struct Unk02003260A;
 struct SaveData;
-struct Unk02092d04E;
 struct Unk020fb90cC;
 class Unk0210b404B;
 class UnkStruct_020346f0;
@@ -150,7 +149,7 @@ public:
     virtual UnkStruct_0201f3d0 func_v50(Vec3 *a, UnkStruct_020346f0 *b);
     virtual s32 func_v51(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 func_v52(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 func_v53(Unk02092d04E *b);
+    virtual s32 func_v53(UnkStruct_0201f3d0 *b);
     virtual s32 *func_v54(s32 a);
     virtual s32 func_v55(Unk020fb90cC *b);
     virtual u8 *func_v56(s32 a);
@@ -531,7 +530,7 @@ public:
     virtual UnkStruct_0201f3d0 func_v50(Vec3 *a, UnkStruct_020346f0 *b);
     virtual s32 func_v51(s32 b, Vec3 *c, Unk0210b404B *d);
     virtual s32 func_v52(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 func_v53(Unk02092d04E *b);
+    virtual s32 func_v53(UnkStruct_0201f3d0 *b);
     virtual s32 *func_v54(s32 a);
     virtual s32 func_v55(Unk020fb90cC *b);
     virtual u8 *func_v56(s32 a);

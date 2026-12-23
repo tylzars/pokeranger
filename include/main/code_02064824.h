@@ -22,7 +22,7 @@ struct EffectFileCache {
 EffectFileEntry *GetLastEffectFile(EffectFileCache *cache);
 EffectFileEntry *FindEffectFile(EffectFileCache *cache, const char *name);
 EffectFileEntry *TakeEffectFileEntry(EffectFileCache *cache);
-void *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount);
+u8 *TakeEffectFileBytes(EffectFileCache *cache, u32 byteCount);
 void ClearEffectFileEntry(EffectFileCache *cache, EffectFileEntry *entry);
 Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name);
 void ResetEffectFileCache(EffectFileCache *cache);

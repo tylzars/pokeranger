@@ -29,7 +29,7 @@ struct SaveData;
 struct CaptureLine;
 struct Unk0203f27cB;
 
-struct Unk02092d04E;
+class UnkStruct_0201f3d0;
 class UnkStruct_020346f0;
 struct Yakumono;
 struct SegmentChain;
@@ -251,10 +251,10 @@ public:
     virtual void vfunc_47();
     virtual void vfunc_48();
     virtual void vfunc_49(s32 a);
-    virtual Unk02092d04E vfunc_50(const Vec3 *a, void *b);
+    virtual UnkStruct_0201f3d0 vfunc_50(const Vec3 *a, void *b);
     virtual void vfunc_51(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_52(s16 a, Vec3 *b, Unk02003260A *c);
-    virtual void vfunc_53(Unk02092d04E *a);
+    virtual void vfunc_53(UnkStruct_0201f3d0 *a);
     virtual Unk020346f0H *vfunc_54(s32 a);
     virtual s32 vfunc_55(Unk020346f0G *a);
     virtual Unk020346f0F *vfunc_56(s32 a);
@@ -477,7 +477,7 @@ public:
     /* 2ae */ u8 mUnk_2ae[0x4];
     /* 2b2 */ s16 mUnk_2b2;
     /* 2b4 */ s16 mUnk_2b4;
-    /* 2b6 */ u8 mUnk_2b6;
+    /* 2b6 */ s8 mUnk_2b6;
     /* 2b7 */ u8 mUnk_2b7;
     /* 2b8 */ s32 mUnk_2b8;
     /* 2bc */ u8 mUnk_2bc;
@@ -497,9 +497,7 @@ public:
     /* 36c */ u8 mUnk_36c[0x4];
     /* 370 */ Vec3 mUnk_370;
     /* 37c */ u8 mUnk_37c[0x14];
-    /* 390 */ s32 mUnk_390;
-    /* 394 */ s32 mUnk_394;
-    /* 398 */ s32 mUnk_398;
+    /* 390 */ Vec3 mUnk_390;
     /* 39c */ u8 mUnk_39c[0xc];
     /* 3a8 */ s32 mUnk_3a8;
     /* 3ac */ s32 mUnk_3ac;
@@ -678,9 +676,7 @@ public:
     /* 682 */ u16 mNoActionTimer;
     /* 684 */ u16 mUnk_684;
     /* 686 */ u16 mTimeLimitTimer;
-    /* 688 */ s32 mTargetX;
-    /* 68c */ s32 mTargetY;
-    /* 690 */ s32 mTargetZ;
+    /* 688 */ Vec3 mTarget;
     /* 694 */ Vec3 mFollowPoint;
     /* 6a0 */ s32 mUnk_6a0;
     /* 6a4 */ Vec3 mUnk_6a4;
@@ -914,7 +910,7 @@ public:
     int GetNearDistance();
     void GetStoredOrPlayerDirection(Vec3 *b, s32 *c);
     int func_020043d8();
-    u8 *func_02005400(const char *b);
+    Unk02007048B *func_02005400(const char *b);
     void UpdateAimedEffectState(Vec3 *b);
     void UpdateSpawnFlanksState(Vec3 *b);
     void UpdateStartEffectSeriesState(Vec3 *b);

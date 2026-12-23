@@ -8,7 +8,7 @@
 #include "main/code_020b60f8.h"
 
 struct Unk02007048D {
-    /* 0x00 */ const void *mUnk_00;
+    /* 0x00 */ u16 *mUnk_00;
     /* 0x04 */ u16 mUnk_04;
 };
 

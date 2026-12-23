@@ -114,7 +114,7 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     mState = CHECK_STATE_READ_DATA0;
     mDelayTimer = 0;
     LoadSaveBlackBg();
-    mUnk_603c = (void *) new PixelByte[GetBeaconDownloadWorkSize()];
+    mUnk_603c = new PixelByte[GetBeaconDownloadWorkSize()];
     mUnk_6040 = AllocBlock(0xf000);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e584(3);

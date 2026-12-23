@@ -26,4 +26,6 @@ public:
     /* 00 */ s32 mUnk_00;
 };
 
-extern s32 gMainLoop;
+class Unk02000b88C;
+
+extern Unk02000b88C *gMainLoop;

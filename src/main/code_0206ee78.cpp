@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void SetEmitterOffset(Unk0206a318C *handle, Vec3 *offset) {
+void SetEmitterOffset(Unk0206a318C *handle, const Vec3 *offset) {
     BOOL isSame;
     BOOL isUsed;
     Unk0206a318B *emitter;

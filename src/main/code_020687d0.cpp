@@ -74,7 +74,7 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     CurveBeamParams *params;
     u32 texAddress;
     u32 plttAddress;
-    s32 matrix[9];
+    MtxFx33 matrix;
     Vec3 direction;
     Vec3 point;
     Vec3 nextPoint;
@@ -100,17 +100,17 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     direction.y = deltaY;
     direction.x = deltaX;
     direction.z = deltaZ;
-    matrix[6] = deltaX;
-    matrix[8] = direction.y + direction.z;
+    matrix.mElements[6] = deltaX;
+    matrix.mElements[8] = direction.y + direction.z;
     direction.y = zero;
     VEC_Normalize(&direction, &direction);
-    matrix[0] = -direction.z;
-    matrix[5] = 0x1000;
-    matrix[7] = zero;
-    matrix[4] = zero;
-    matrix[3] = zero;
-    matrix[2] = zero;
-    matrix[1] = zero;
+    matrix.mElements[0] = -direction.z;
+    matrix.mElements[5] = 0x1000;
+    matrix.mElements[7] = zero;
+    matrix.mElements[4] = zero;
+    matrix.mElements[3] = zero;
+    matrix.mElements[2] = zero;
+    matrix.mElements[1] = zero;
     reg_G3_MTX_PUSH = zero;
     deltaZ = params->mStartZ - params->mStartY;
     reg_G3_MTX_TRANS = params->mStartX;
@@ -120,11 +120,11 @@ void DrawCurveBeamEffect(PolygonEffect *effect) {
     reg_G3_MTX_SCALE = 0x4000;
     reg_G3_MTX_SCALE = 0x4000;
     func_020695b0(_u32_div_f(params->mElapsedFrames << 12, 69), zero, &point);
-    MTX_MultVec33(&point, (const MtxFx33 *) matrix, &point);
+    MTX_MultVec33(&point, &matrix, &point);
     reg_G3_BEGIN_VTXS = 3;
     for (segment = 1; segment <= 16; segment++) {
         func_020695b0(_u32_div_f(params->mElapsedFrames << 12, 69), segment << 12 >> 4, &nextPoint);
-        MTX_MultVec33(&nextPoint, (const MtxFx33 *) matrix, &nextPoint);
+        MTX_MultVec33(&nextPoint, &matrix, &nextPoint);
         side.x = point.z - nextPoint.z;
         side.z = nextPoint.x - point.x;
         side.y = zero;
@@ -163,7 +163,6 @@ void DrawParticleEffect(PolygonEffect *effect) {
     s16 outline2;
     s16 outline1;
     Unk02003260A *target;
-    EffectParticleView *view;
     s16 brightness;
     u16 color;
     u32 red;
@@ -186,25 +185,26 @@ void DrawParticleEffect(PolygonEffect *effect) {
         reg_G3_MTX_PUSH = 0;
         target = IsCharacterHandleValid(&effect->mUnk_138) ? effect->mUnk_138.mUnk_00 : NULL;
         Vec3 v = *target->vfunc_130();
-        view = (EffectParticleView *) ((u8 *) params + index * 14);
-        func_020687d0_inline3(v.x + (view->mParticle.mOffsetX << 4), v.y + (view->mParticle.mOffsetY << 4), v.z + 1);
-        func_020687d0_inline4(view->mParticle.mScale, view->mParticle.mScale, view->mParticle.mScale);
+        func_020687d0_inline3(v.x + (params->mParticles[index].mOffsetX << 4),
+                              v.y + (params->mParticles[index].mOffsetY << 4), v.z + 1);
+        func_020687d0_inline4(params->mParticles[index].mScale, params->mParticles[index].mScale,
+                              params->mParticles[index].mScale);
         brightness = (gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;
         if (brightness > 0) {
-            green = (view->mParticle.mColor & 0x3e0) ? 31 : brightness;
-            red = (view->mParticle.mColor & 0x1f) ? 31 : brightness;
-            blue = (view->mParticle.mColor & 0x7c00) ? 31 : brightness;
+            green = (params->mParticles[index].mColor & 0x3e0) ? 31 : brightness;
+            red = (params->mParticles[index].mColor & 0x1f) ? 31 : brightness;
+            blue = (params->mParticles[index].mColor & 0x7c00) ? 31 : brightness;
             color = red | (green << 5) | (blue << 10);
         } else {
-            green = (view->mParticle.mColor & 0x3e0) ? brightness + 31 : 0;
-            red = (view->mParticle.mColor & 0x1f) ? brightness + 31 : 0;
-            blue = (view->mParticle.mColor & 0x7c00) ? brightness + 31 : 0;
+            green = (params->mParticles[index].mColor & 0x3e0) ? brightness + 31 : 0;
+            red = (params->mParticles[index].mColor & 0x1f) ? brightness + 31 : 0;
+            blue = (params->mParticles[index].mColor & 0x7c00) ? brightness + 31 : 0;
             color = red | (green << 5) | (blue << 10);
         }
         reg_G3_DIF_AMB = color | (color << 16) | 0x8000;
         reg_G3_SPE_EMI = color | (color << 16);
         reg_G3_BEGIN_VTXS = 1;
-        switch (view->mParticle.mShape) {
+        switch (params->mParticles[index].mShape) {
             case 0:
                 func_020687d0_inline(halfSin, outline1, 0);
                 func_020687d0_inline2(halfCos, -quarterSin);
