@@ -79,7 +79,7 @@ struct ScriptThread {
         return ::operator new(size);
     }
 
-    s32 ScriptProcessMessage(s32 isWaiting);
+    s32 ScriptProcessMessage(BOOL isWaiting);
     s32 ScriptExecTrial(s32 step);
     s32 ScriptRequestMission(s32 step);
     s32 ScriptRequestCompe(s32 step);
@@ -88,11 +88,11 @@ struct ScriptThread {
     s32 ScriptExecObtainedItems(s32 step);
     s32 ScriptProcessCharacter(s32 step);
     s32 ScriptPushMidpoint(s32 step);
-    s32 ScriptExecMisc(s32 isResumed);
-    s32 ScriptExecPlayer(s32 isWaiting);
+    s32 ScriptExecMisc(BOOL isResumed);
+    s32 ScriptExecPlayer(BOOL isWaiting);
     s32 ScriptResetCameraToPlayer(s32 step);
     s32 ScriptExecSound(s32 step);
-    s32 ScriptShowCharacterMessage(s32 isWaiting);
+    s32 ScriptShowCharacterMessage(BOOL isWaiting);
     s32 NopScriptCommand60(s32 step);
     s32 ScriptWaitBothCharacterControls(s32 step);
     s32 ScriptStartCharacterApproach(s32 step);
@@ -195,7 +195,7 @@ struct ScriptThread {
     s32 ScriptWaitMainScreenFade(s32 step);
     s32 ScriptFadeInMainScreenByParam(s32 step);
     s32 ScriptWaitScreenShake(s32 step);
-    s32 ScriptExecMission(s32 isResumed);
+    s32 ScriptExecMission(BOOL isResumed);
     s32 NopScriptCommand56(s32 step);
     s32 ScriptWalkCharacterToPlayer(s32 step);
     s32 ScriptKeepPlayerTurnedToCharacter(s32 step);

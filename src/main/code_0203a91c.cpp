@@ -1,6 +1,6 @@
 #include "main/code_0203a91c.h"
 
-void Pokemon::AddHeadingStep(Vec3 *move, int length, int angle) {
+void Pokemon::AddHeadingStep(Vec3 *move, s32 length, s32 angle) {
     s32 trig;
 
     trig = LookupSin(angle);

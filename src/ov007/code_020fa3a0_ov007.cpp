@@ -97,7 +97,7 @@ inline void EffectFadeBase::Update() {
     UpdateFadeAlpha(this);
 }
 
-DistselectPlayer::DistselectPlayer(s32 isHeroine) {
+DistselectPlayer::DistselectPlayer(BOOL isHeroine) {
     ConstructColorFadeEx(&mColorFade, 0, 0);
     mTargetPos.z = 0;
     mTargetPos.y = mTargetPos.z;

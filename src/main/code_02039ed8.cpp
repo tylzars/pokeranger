@@ -5,7 +5,7 @@
 #include "main/code_0203fcf4.h"
 
 // Only faces the target; returns the warp state until near.
-u16 Pokemon::AdvanceFacingMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceFacingMove(Vec3 *move, s32 speed) {
     mHeading = GetTargetHeading();
     FaceHeading();
     if (GetTargetDistance() < speed * 2) {

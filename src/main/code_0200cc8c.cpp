@@ -7,9 +7,9 @@
 
 #pragma thumb off
 
-void ModeBase::SetHpGaugeEnabled(u8 enabled) {}
+void ModeBase::SetHpGaugeEnabled(BOOL enabled) {}
 
-void ModeMgr::SetHpGaugeEnabled(u8 enabled) {
+void ModeMgr::SetHpGaugeEnabled(BOOL enabled) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetHpGaugeEnabled(enabled);
     }

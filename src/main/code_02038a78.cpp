@@ -5,7 +5,7 @@
 #include "main/code_0203fcf4.h"
 #include "main/code_0204307c.h"
 
-u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvancePlainMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {

@@ -22,7 +22,7 @@ static char gSegmentDescName[0x20];
 SegmentChainSlot gSegmentChainSlots[3];
 
 // Animation name of one body part for the stand or ability set.
-char *BuildSegmentDescName(int animSet, int part) {
+char *BuildSegmentDescName(s32 animSet, s32 part) {
     strcpy(gSegmentDescName, gSegmentAnimNames[animSet][part]);
     strcat(gSegmentDescName, "ObjDesc");
     return gSegmentDescName;

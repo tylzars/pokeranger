@@ -5,7 +5,7 @@
 #pragma thumb on
 
 // Switches the animation and keeps the facing.
-void Pokemon::SetAnimation(int animation) {
+void Pokemon::SetAnimation(s32 animation) {
     int oldAnimation = mAnimation;
     int facing;
     if (animation != oldAnimation) {

@@ -246,4 +246,4 @@ void AddMsgWindow(MsgWindowMgr *mgr, MsgWindow *win);
 void UploadMsgWindows(MsgWindowMgr *mgr);
 void UpdateMsgWindows(MsgWindowMgr *mgr);
 void ReleaseMsgWindowVram(MsgWindowMgr *mgr);
-void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s32 height, s32 hasBorder);
+void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s32 height, BOOL hasBorder);

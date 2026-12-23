@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-void SetObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
+void SetObjDesc(Obj *obj, u8 *desc, u32 paletteCount, BOOL upload) {
     Obj **head;
 
     if (obj->mDesc == NULL) {

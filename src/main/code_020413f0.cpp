@@ -14,8 +14,8 @@ s32 Pokemon::GetPointHeading(Vec3 *point) {
 }
 
 void Pokemon::TurnTowardPlayer() {
-    int heading = GetPlayerHeading();
-    int current = mHeading;
+    s32 heading = GetPlayerHeading();
+    s32 current = mHeading;
     if (heading != current) {
         mHeading = WrapRadians(current + ComputeTurnStep(current, heading, GetTurnSpeed()));
         FaceHeading();
@@ -23,16 +23,16 @@ void Pokemon::TurnTowardPlayer() {
 }
 
 void Pokemon::TurnTowardTarget() {
-    int heading = GetTargetHeading();
-    int current = mHeading;
+    s32 heading = GetTargetHeading();
+    s32 current = mHeading;
     if (heading != current) {
         mHeading = WrapRadians(current + ComputeTurnStep(current, heading, GetTurnSpeed()));
         FaceHeading();
     }
 }
 
-void Pokemon::TurnTowardHeading(int heading) {
-    int current = mHeading;
+void Pokemon::TurnTowardHeading(s32 heading) {
+    s32 current = mHeading;
     if (heading != current) {
         mHeading = WrapRadians(current + ComputeTurnStep(current, heading, GetTurnSpeed()));
         FaceHeading();
@@ -40,7 +40,7 @@ void Pokemon::TurnTowardHeading(int heading) {
 }
 
 // TRUE when the heading is within the record's view angle.
-BOOL Pokemon::IsHeadingInView(int heading) {
+BOOL Pokemon::IsHeadingInView(s32 heading) {
     s32 difference = ComputeTurnStep(mHeading, heading, 0x3243);
     s32 limit = GetSightAngle();
     if (difference < 0) {

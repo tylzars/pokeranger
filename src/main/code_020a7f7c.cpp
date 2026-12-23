@@ -181,9 +181,9 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     }
                     trial->mMap->SetLineLengthLimit(maxLineLength);
                 } else if (command->mVariant == TRIAL_LINE_NEED_ALL_ON) {
-                    trial->mMap->SetLineNeedsAllAtOnce(1);
+                    trial->mMap->SetLineNeedsAllAtOnce(TRUE);
                 } else if (command->mVariant == TRIAL_LINE_NEED_ALL_OFF) {
-                    trial->mMap->SetLineNeedsAllAtOnce(0);
+                    trial->mMap->SetLineNeedsAllAtOnce(FALSE);
                 } else if (command->mVariant == TRIAL_PARTNER_GAUGE_VALUE) {
                     SetMenuHpGaugePartnerValue(gMenuMgr, command->mArg1);
                     SetMenuHpGaugePartnerFraction(gMenuMgr, command->mArg2);
@@ -194,9 +194,9 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 break;
             case TRIAL_COMMAND_TIME_PENALTY:
                 if (command->mVariant == TRIAL_TIME_PENALTY_DISABLE) {
-                    trial->mMap->SetTimePenaltyEnabled(0);
+                    trial->mMap->SetTimePenaltyEnabled(FALSE);
                 } else if (command->mVariant == TRIAL_TIME_PENALTY_ENABLE) {
-                    trial->mMap->SetTimePenaltyEnabled(1);
+                    trial->mMap->SetTimePenaltyEnabled(TRUE);
                 }
                 command++;
                 break;

@@ -389,7 +389,7 @@ void ModeMgr::Update() {
     UpdateLineScrolls(&mLineScrollMgr);
 }
 
-s32 ModeMgr::SetPlayerDragVisible(s32 player, u8 visible) {
+s32 ModeMgr::SetPlayerDragVisible(s32 player, BOOL visible) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetPlayerDragVisible(gGameData->mPlayerInputIndices[player], visible);
         return visible;
@@ -1655,7 +1655,7 @@ void ModeBase::FinishMission() {}
 
 void ModeBase::FinishMissionAndChangeMap(s32 mapIndex, s32 recordIndex) {}
 
-s32 ModeBase::SetPlayerDragVisible(s32 player, u8 visible) {
+s32 ModeBase::SetPlayerDragVisible(s32 player, BOOL visible) {
     return 1;
 }
 

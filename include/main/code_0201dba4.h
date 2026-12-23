@@ -109,7 +109,7 @@ class ModeBase {
 public:
     ModeBase();
     s32 NopModeBaseIndexedMapChange();
-    virtual s32 SetPlayerDragVisible(s32 player, u8 visible);
+    virtual s32 SetPlayerDragVisible(s32 player, BOOL visible);
     virtual s32 SetPlayerPriorityLimit(s32 player, s32 limit);
     virtual void RequestMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishMission();
@@ -215,7 +215,7 @@ public:
     virtual void SetTouchDragDisabled(bool disabled);
     virtual void SetMessagesDisabled(bool disabled);
     virtual void SetMessageCharacter(Character *character);
-    virtual void SetHpGaugeEnabled(u8 enabled);
+    virtual void SetHpGaugeEnabled(BOOL enabled);
     virtual void SetHpGaugeShowNowRequested(bool requested);
     virtual void SetMenuSaveEnabled(bool value);
     virtual BOOL IsMenuSaveEnabled();
@@ -410,7 +410,7 @@ class ModeMgr : public ModeBase, public ModeFade, public ModeSoundLoad {
 public:
     ModeMgr();
     void SetupGameForMission(s32 missionId);
-    virtual s32 SetPlayerDragVisible(s32 player, u8 visible);
+    virtual s32 SetPlayerDragVisible(s32 player, BOOL visible);
     virtual void RequestMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishMission();
     virtual void FinishMissionAndChangeMap(s32 mapIndex, s32 recordIndex);
@@ -515,7 +515,7 @@ public:
     virtual void SetTouchDragDisabled(bool disabled);
     virtual void SetMessagesDisabled(bool disabled);
     virtual void SetMessageCharacter(Character *character);
-    virtual void SetHpGaugeEnabled(u8 enabled);
+    virtual void SetHpGaugeEnabled(BOOL enabled);
     virtual void SetHpGaugeShowNowRequested(bool requested);
     virtual void SetMenuSaveEnabled(bool value);
     virtual BOOL IsMenuSaveEnabled();

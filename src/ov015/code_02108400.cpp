@@ -407,17 +407,17 @@ void ReceiveConnectReply(WirelessMessage *message) {
                     break;
                 case 7:
                     SetOwnAid(message->mUnk_0a);
-                    SetConnectedFlag(1);
-                    SetDisconnectedFlag(0);
+                    SetConnectedFlag(TRUE);
+                    SetDisconnectedFlag(FALSE);
                     if (!StartWirelessMp()) {
                         AbortWireless();
                     }
                     break;
                 case 9:
                     if (GetConnectedFlag()) {
-                        SetDisconnectedFlag(1);
+                        SetDisconnectedFlag(TRUE);
                     }
-                    SetConnectedFlag(0);
+                    SetConnectedFlag(FALSE);
                     break;
                 default:
                     NopWirelessError(message->mResultCode);
@@ -590,19 +590,19 @@ void ReceivePortMessage(WirelessMessage *message) {
                 }
                 break;
             case 7:
-                SetConnectedFlag(1);
-                SetDisconnectedFlag(0);
+                SetConnectedFlag(TRUE);
+                SetDisconnectedFlag(FALSE);
                 break;
             case 9:
                 if (GetConnectedFlag()) {
-                    SetDisconnectedFlag(1);
+                    SetDisconnectedFlag(TRUE);
                 }
                 switch (GetWirelessState()) {
                     case WIRELESS_STATE_PARENT_LINKED:
                         ClearChildConnection(message->mAid);
                         break;
                     case WIRELESS_STATE_CHILD_LINKED:
-                        SetConnectedFlag(0);
+                        SetConnectedFlag(FALSE);
                         break;
                 }
                 break;
@@ -1293,7 +1293,7 @@ void RequestWirelessEnd() {
             break;
         case WIRELESS_STATE_PARENT_OPEN:
         case WIRELESS_STATE_CHILD_JOINED:
-            if (GetConnectedFlag() == 0) {
+            if (GetConnectedFlag() == FALSE) {
                 WirelessControl *control = GetWirelessControl();
                 ResetWireless();
                 control->mIsEndResetSent = TRUE;

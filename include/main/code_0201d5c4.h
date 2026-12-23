@@ -4,4 +4,4 @@
 #include "main/code_0206fd84.h"
 
 void ActivateBgHandle(BgHandle &handle);
-void SetBgHandleBg(BgHandle &handle, int bgNumber);
+void SetBgHandleBg(BgHandle &handle, s32 bgNumber);

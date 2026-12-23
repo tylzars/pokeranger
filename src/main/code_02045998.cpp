@@ -1,7 +1,7 @@
 #include "main/code_02045998.h"
 #include "main/code_0202cb30.h"
 
-BOOL HasSegmentChain(int kind) {
+BOOL HasSegmentChain(s32 kind) {
     if (kind == SPECIES_HAGANEIL) {
         return TRUE;
     }

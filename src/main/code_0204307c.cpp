@@ -49,7 +49,7 @@
 
 s32 gFacingHeadings[4] = {9651, RADIANS_EIGHTH_TURN, -RADIANS_EIGHTH_TURN, -9651};
 
-s32 GetPokemonHeadingQuadrant(int heading) {
+s32 GetPokemonHeadingQuadrant(s32 heading) {
     if (heading <= -RADIANS_QUARTER_TURN) {
         return 3;
     }
@@ -79,7 +79,7 @@ Vec3 GetAngleVector(s32 angle) {
 }
 
 // Signed step from one angle toward another by the shorter way, at most the given size.
-s32 ComputeTurnStep(int fromAngle, int toAngle, int maxStep) {
+s32 ComputeTurnStep(s32 fromAngle, s32 toAngle, s32 maxStep) {
     s32 difference;
 
     if (((fromAngle < 0) ? -fromAngle : fromAngle) >= RADIANS_FULL_TURN) {
@@ -121,7 +121,7 @@ s32 ComputeTurnStep(int fromAngle, int toAngle, int maxStep) {
     return maxStep;
 }
 
-s32 ComputeLength2D(int sideX, int sideZ) {
+s32 ComputeLength2D(s32 sideX, s32 sideZ) {
     s64 wideX;
     s64 wideZ;
 

@@ -248,7 +248,7 @@ void CommuAntennaObj::UpdateObj() {
     SetObjAnim(this, level);
 }
 
-void CommuAntennaObj::SetVisible(u8 visible) {
+void CommuAntennaObj::SetVisible(BOOL visible) {
     mVisible = visible;
     if (visible == 0) {
         SetObjPosition(this, 0, 0xe0);
@@ -1314,7 +1314,7 @@ void CommuScrollBarCtrl::InitArrows() {
     if (mArrowObjs[0] == 0) {
         arrow = new CommuArrowObj(0);
         mArrowObjs[0] = arrow;
-        SetObjDesc(mArrowObjs[0], desc, 2, 1);
+        SetObjDesc(mArrowObjs[0], desc, 2, TRUE);
         SetObjPosition(mArrowObjs[0], 240, 50);
         SetScrollArrowRestAnim(mArrowObjs[0], 1);
         SetTouchObjArea(mArrowObjs[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
@@ -1635,7 +1635,7 @@ void CommuSetString::CommuCursor::Place(u8 animId, s32 x, s32 y, s32 z, s8 frame
 }
 
 CommuSetString::CommuCursorSub::CommuCursorSub(u8 *desc) : Obj(32) {
-    SetObjDesc(this, desc, 0, 1);
+    SetObjDesc(this, desc, 0, TRUE);
     SetObjAnim(this, 0);
     SetObjParked(this, TRUE);
 }
@@ -2049,7 +2049,7 @@ FactoryBase *ModeCommu::UpdateMode() {
         UpdateWireless();
         if (IsWirelessFinished() != 0) {
             mWirelessRunning = 0;
-            mAntennaIcon->SetVisible(0);
+            mAntennaIcon->SetVisible(FALSE);
         }
     }
     // Fade the old music out before starting the requested one.
@@ -2383,7 +2383,7 @@ void ModeCommu::InitIcons() {
     LoadDataFileData(&data, mWirelessOnFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
     mWirelessOnIcon = new Obj(0);
-    SetObjDesc(mWirelessOnIcon, desc, 1, 1);
+    SetObjDesc(mWirelessOnIcon, desc, 1, TRUE);
     SetObjAnim(mWirelessOnIcon, 0);
     SetObjPriority(mWirelessOnIcon, 2);
     SetObjParked(mWirelessOnIcon, TRUE);
@@ -2395,13 +2395,13 @@ void ModeCommu::InitIcons() {
     desc = GetDataFileEntry(&data, 0);
     antennaIcon = new CommuAntennaObj(32);
     mAntennaIcon = antennaIcon;
-    SetObjDesc(mAntennaIcon, desc, 1, 1);
+    SetObjDesc(mAntennaIcon, desc, 1, TRUE);
     SetObjAnim(mAntennaIcon, 0);
     SetObjPriority(mAntennaIcon, 0);
     SetObjPosition(mAntennaIcon, 0, 0xe0);
     antennaIcon = new CommuAntennaObj(0);
     mWeakLinkIcon = antennaIcon;
-    SetObjDesc(mWeakLinkIcon, desc, 1, 1);
+    SetObjDesc(mWeakLinkIcon, desc, 1, TRUE);
     SetObjAnim(mWeakLinkIcon, 0);
     SetObjPriority(mWeakLinkIcon, 0);
     SetObjPosition(mWeakLinkIcon, 0, 0xe0);
@@ -2588,7 +2588,7 @@ void ModeCommu::InitDayCountObj() {
     if (mDayCountObj == NULL) {
         obj = new Obj(0);
         mDayCountObj = obj;
-        SetObjDesc(mDayCountObj, mRnet5Desc, 0, 1);
+        SetObjDesc(mDayCountObj, mRnet5Desc, 0, TRUE);
         SetObjPosition(mDayCountObj, 0xa1, 0x84 - mMainScrollY);
         SetObjAnim(mDayCountObj, 0);
         SetObjPriority(mDayCountObj, 1);
@@ -2617,7 +2617,7 @@ void ModeCommu::InitRnet9UpObj() {
     if (mRnet9UpObj == NULL) {
         obj = new Obj(32);
         mRnet9UpObj = obj;
-        SetObjDesc(mRnet9UpObj, mRnet9UpDesc, 0, 1);
+        SetObjDesc(mRnet9UpObj, mRnet9UpDesc, 0, TRUE);
         SetObjPosition(mRnet9UpObj, 0x80 - mSubScrollX, 0x7c);
         SetObjAnim(mRnet9UpObj, 0);
         SetObjPriority(mRnet9UpObj, 0);
@@ -3699,7 +3699,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                 PrintBackButtonText(0xd50016);
                 SetObjPosition(mAntennaIcon, 0xf0, 0xb4);
                 mAntennaIcon->mKind = COMMU_ANTENNA_BEACON;
-                mAntennaIcon->SetVisible(1);
+                mAntennaIcon->SetVisible(TRUE);
                 mCommuChars.SetAllStates(CHAR_STATE_KYOROKYORO);
                 mStep = 4;
             }
@@ -3726,7 +3726,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                     }
                 } else if (mBeaconStatus == BEACON_STATUS_FAILED) {
                     SetErrorState(0);
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     mStateFgmHandle.Stop(0);
                     StopBeaconDownload();
                 }
@@ -3754,7 +3754,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                     StopCurrentSoundSeq(60);
                     mStateFgmHandle.Stop(0);
                     mStep = 21;
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     StopBeaconDownload();
                 } else {
                     mStep = 3;
@@ -3831,7 +3831,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
                     StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     StopBeaconDownload();
                 } else {
                     mStep = 9;
@@ -3863,7 +3863,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
                     StartSubFadeToBlack(60);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     StopBeaconDownload();
                 } else {
                     mStep = 3;
@@ -3922,7 +3922,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
                 if (mGaugeLevel == 7 && mBeaconStatus == BEACON_STATUS_DONE) {
                     SignedArchive archive;
                     mDataSize = GetDownloadSize();
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     SetSignedArchive(&archive, mDataBuffer, mDataSize);
                     if (VerifySignedArchive(&archive) && IsDownloadChecksumOk()) {
                         CopyDeliveryText((DeliveryMissionFile *) GetArchiveEntryData(&archive, 0));
@@ -3935,7 +3935,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
                     }
                 } else if (mBeaconStatus == BEACON_STATUS_FAILED || mDownloadTimer == 0) {
                     SetErrorState(0);
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     mStateFgmHandle.Stop(0);
                     StopBeaconDownload();
                 } else if (level < 7 && GetBeaconLinkLevel() <= 1) {
@@ -3959,7 +3959,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
                     mStateFgmHandle.Stop(0);
                     StopCurrentSoundSeq(60);
                     mStep = 21;
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     StopBeaconDownload();
                 } else {
                     mStep = 3;
@@ -4315,7 +4315,7 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
             PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000f));
             ShowTextWindow(FALSE, 24, 49, 232, 134);
             SetObjPosition(mWeakLinkIcon, 200, 104);
-            mWeakLinkIcon->SetVisible(1);
+            mWeakLinkIcon->SetVisible(TRUE);
             break;
         case 4:
             if (GetReceivedChunkCount() * 7 / GetDownloadChunkCount() == 7 || GetBeaconLinkLevel() > 1) {
@@ -4325,9 +4325,9 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
             } else {
                 mWeakLinkTimer -= 1;
                 if (mWeakLinkTimer == 0) {
-                    mWeakLinkIcon->SetVisible(0);
+                    mWeakLinkIcon->SetVisible(FALSE);
                     HideTextWindow();
-                    mAntennaIcon->SetVisible(0);
+                    mAntennaIcon->SetVisible(FALSE);
                     mStateFgmHandle.Stop(0);
                     StopBeaconDownload();
                     SetErrorState(0);
@@ -4342,7 +4342,7 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
             }
             break;
         case 11:
-            mWeakLinkIcon->SetVisible(0);
+            mWeakLinkIcon->SetVisible(FALSE);
             HideTextWindow();
             SetState(mPrevState);
             mStep = 4;
@@ -4589,7 +4589,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                 StartWirelessParent();
                 SetObjPosition(mAntennaIcon, 0, 0xe0);
                 mAntennaIcon->mKind = COMMU_ANTENNA_PEER;
-                mAntennaIcon->SetVisible(1);
+                mAntennaIcon->SetVisible(TRUE);
                 mWirelessRunning = 1;
             }
             break;

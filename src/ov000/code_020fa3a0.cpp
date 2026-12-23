@@ -706,7 +706,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 case FILE_CHOICE_NEW_GAME:
                     // With a save already there, a new game shows a warning first.
                     if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU || mMenuKind == FILE_MENU_KIND_SAVE) {
-                        FadeOutMenuScreens(this, 0, 1, 30, 0);
+                        FadeOutMenuScreens(this, FALSE, TRUE, 30, FALSE);
                         mState = FILE_SELECT_STATE_NEW_GAME_FADE;
                         break;
                     }
@@ -717,7 +717,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     StartSubFadeToBlack(60);
                     break;
                 case FILE_CHOICE_SET_UP:
-                    FadeOutMenuScreens(this, 0, 1, 30, 0);
+                    FadeOutMenuScreens(this, FALSE, TRUE, 30, FALSE);
                     break;
             }
             break;
@@ -1082,7 +1082,7 @@ void MenuFileSelect::LoadIcons() {
                 LoadDataFileData(&data, mRankIconFile, GetFileDataSize(&file));
                 desc = FindDataFileEntry(&data, "standObjDesc");
                 mRankIcons[0] = new Obj(32);
-                SetObjDesc(mRankIcons[0], desc, 0, 1);
+                SetObjDesc(mRankIcons[0], desc, 0, TRUE);
                 SetObjAnim(mRankIcons[0], 0);
                 SetObjPriority(mRankIcons[0], 2);
                 SetObjPosition(mRankIcons[0], 0x44, 0x2e);
@@ -1104,7 +1104,7 @@ void MenuFileSelect::LoadIcons() {
             LoadDataFileData(&data, mWirelessIconFile, GetFileDataSize(&file));
             desc = GetDataFileEntry(&data, 0);
             mWirelessIcon = new Obj(32);
-            SetObjDesc(mWirelessIcon, desc, 1, 1);
+            SetObjDesc(mWirelessIcon, desc, 1, TRUE);
             SetObjAnim(mWirelessIcon, 0);
             SetObjPriority(mWirelessIcon, 2);
             if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
@@ -1127,7 +1127,7 @@ void MenuFileSelect::LoadIcons() {
                     LoadDataFileData(&data, mRnetIconFile, GetFileDataSize(&file));
                     desc = GetDataFileEntry(&data, 0);
                     mRnetIcon = new Obj(32);
-                    SetObjDesc(mRnetIcon, desc, 2, 1);
+                    SetObjDesc(mRnetIcon, desc, 2, TRUE);
                     SetObjAnim(mRnetIcon, 2);
                     SetObjPriority(mRnetIcon, 2);
                     if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
@@ -1149,7 +1149,7 @@ void MenuFileSelect::LoadIcons() {
         LoadDataFileData(&data, mSaveIconFile, GetFileDataSize(&file));
         desc = FindDataFileEntry(&data, "standObjDesc");
         mSaveIcon = new Obj(32);
-        SetObjDesc(mSaveIcon, desc, 0, 1);
+        SetObjDesc(mSaveIcon, desc, 0, TRUE);
         SetObjAnim(mSaveIcon, 0);
         SetObjPriority(mSaveIcon, 1);
         SetObjParked(mSaveIcon, TRUE);
@@ -1163,7 +1163,7 @@ void MenuFileSelect::LoadIcons() {
         LoadDataFileData(&data, mSaveSelectIconFile, GetFileDataSize(&file));
         desc = FindDataFileEntry(&data, "standObjDesc");
         mSaveSelectIcon = new Obj(32);
-        SetObjDesc(mSaveSelectIcon, desc, 0, 1);
+        SetObjDesc(mSaveSelectIcon, desc, 0, TRUE);
         SetObjAnim(mSaveSelectIcon, 0);
         SetObjPriority(mSaveSelectIcon, 1);
         SetObjParked(mSaveSelectIcon, TRUE);

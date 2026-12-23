@@ -11,7 +11,7 @@ BgHandle::~BgHandle() {
     ResetBgHandle(this);
 }
 
-void SetBgHandleBg(BgHandle &handle, int bgNumber) {
+void SetBgHandleBg(BgHandle &handle, s32 bgNumber) {
     SetBgHandleRegistered(&handle, FALSE);
     handle.mBg = bgNumber;
     SetBgHandleRegistered(&handle, TRUE);

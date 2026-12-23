@@ -585,7 +585,7 @@ public:
 
     ModeField();
     virtual ~ModeField();
-    virtual s32 SetPlayerDragVisible(s32 player, u8 visible);
+    virtual s32 SetPlayerDragVisible(s32 player, BOOL visible);
     virtual s32 SetPlayerPriorityLimit(s32 player, s32 limit);
     virtual void RequestMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishMission();
@@ -691,7 +691,7 @@ public:
     virtual void SetTouchDragDisabled(bool disabled);
     virtual void SetMessagesDisabled(bool disabled);
     virtual void SetMessageCharacter(Character *character);
-    virtual void SetHpGaugeEnabled(u8 enabled);
+    virtual void SetHpGaugeEnabled(BOOL enabled);
     virtual void SetHpGaugeShowNowRequested(bool requested);
     virtual void SetMenuSaveEnabled(bool enabled);
     virtual BOOL IsMenuSaveEnabled();
@@ -709,19 +709,19 @@ public:
     virtual void SetHoldAfterDrag(s32 playerIndex, u8 holdAfterDrag);
     virtual void StopDrag(s32 playerIndex);
     virtual void FinishDrag(s32 playerIndex);
-    virtual void SetDragLocked(s32 playerIndex, u8 isLocked);
+    virtual void SetDragLocked(s32 playerIndex, BOOL isLocked);
     virtual void SetDragStartPoint(s32 playerIndex, Vec3 *point);
     virtual void SetDragEndPoint(s32 playerIndex, Vec3 *point);
     virtual void DrawDrag(s32 playerIndex);
     virtual void NopAfterPlayerTouch(s32 player);
-    virtual void SetDragHidden(s32 playerIndex, u8 isHidden);
+    virtual void SetDragHidden(s32 playerIndex, BOOL isHidden);
     virtual s32 OnTouchPressed(s32 inputIndex, ScreenPoint *touchPos, TPTarget *touched);
     virtual s32 OnTouchReleased(s32 inputIndex, TPTarget *touched);
     virtual s32 OnTouchDown(s32 inputIndex, TPTarget *touched);
     void UpdateHpGaugeSlide();
-    void SetHpGaugeShowRequested(u8 requested);
-    void SetHpGaugeHideRequestedByFreeze(u8 requested);
-    void SetHpGaugeHideRequested(u8 requested);
+    void SetHpGaugeShowRequested(BOOL requested);
+    void SetHpGaugeHideRequestedByFreeze(BOOL requested);
+    void SetHpGaugeHideRequested(BOOL requested);
     void ClearHpGaugeHidden();
     BOOL IsFieldDetailMenuOpen(u8 playerIndex);
     BOOL IsPlayerMenuOpen(u8 playerIndex);
@@ -734,7 +734,7 @@ public:
     BOOL SetFreezeFlag1(BOOL enable);
     BOOL SetFreezeFlag8(BOOL enable, BOOL stopsFollowing);
     void ClearFreezeFlags();
-    s32 PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *map, s32 arrivalKind, s32 usesArrivalRecord);
+    s32 PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *map, s32 arrivalKind, BOOL usesArrivalRecord);
     void RequestPlayerMapLoads();
     void ReleasePlayerMaps();
     void ReleasePlayers();

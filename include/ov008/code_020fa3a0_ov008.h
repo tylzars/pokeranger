@@ -65,7 +65,7 @@ struct OamEntry {
 };
 
 struct StaffrollGlyph {
-    void UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed, bool isHeld, s32 centerX, s32 centerY,
+    void UpdateStaffrollGlyph(s32 touchX, s32 touchY, BOOL isPressed, bool isHeld, s32 centerX, s32 centerY,
                               s32 micStrength);
     s32 GetDrawY();
     s32 GetDrawX();

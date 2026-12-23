@@ -838,7 +838,7 @@ void SetMapBgTintColor(MapBg *mapBg, u16 tintColor) {
     }
 }
 
-void SetMapBgColorsInverted(MapBg *mapBg, u8 inverted) {
+void SetMapBgColorsInverted(MapBg *mapBg, BOOL inverted) {
     if (mapBg->mColorsInverted != inverted) {
         mapBg->mColorsInverted = inverted;
         BuildMapBgPalette(mapBg);

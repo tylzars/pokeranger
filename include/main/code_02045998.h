@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-BOOL HasSegmentChain(int kind);
+BOOL HasSegmentChain(s32 kind);

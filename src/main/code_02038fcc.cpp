@@ -12,7 +12,7 @@
 #include "main/code_02044ab4.h"
 
 // Height step set at each retarget, climbs in half the time; a target of 0 recomputes each call.
-u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceSlopeMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 frames;
@@ -110,7 +110,7 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
 }
 
 // Climbs to a picked height, then comes down to the ground.
-s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
+s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, s32 speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 value;
@@ -176,7 +176,7 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
 }
 
 // Follows the target height and ends in the air rest state.
-s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
+s32 Pokemon::AdvanceHoverMove(Vec3 *move, s32 speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 frames;
@@ -249,7 +249,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
 }
 
 // Flies a Pokemon toward its target, bobbing; returns a next state on arrival or at a wall.
-s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
+s32 Pokemon::AdvanceBobMove(Vec3 *move, s32 speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 bobOffset;

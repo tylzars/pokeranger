@@ -342,7 +342,7 @@ public:
     virtual Vec3 *GetLookAt();
     virtual void SetLookAtInMap(Vec3 *lookAtInMap);
     virtual Vec3 *GetHomeLookAt();
-    virtual void SetBgColorsInverted(u8 inverted);
+    virtual void SetBgColorsInverted(BOOL inverted);
     virtual void DeleteTargetsOfSpecies(s32 species);
     virtual void DeleteAllTargets();
     virtual s32 PickPokemon(Character *pokemon);
@@ -351,7 +351,7 @@ public:
     virtual BOOL AreAllPokemonCaptured();
     virtual BOOL HasTimeLimit();
     virtual void SetTimerEnabled(BOOL enabled);
-    virtual void SetTimeCountsUp(u8 countsUp);
+    virtual void SetTimeCountsUp(BOOL countsUp);
     virtual s32 GetTimeLimit();
     virtual s32 GetClockFrames();
     virtual u32 GetTimeRemaining();
@@ -371,9 +371,9 @@ public:
     virtual void StartSlowMotion();
     virtual void SetMapIcon18Allowed(BOOL allowed);
     virtual void SetLineLengthLimit(s32 lengthLimit);
-    virtual void SetTimePenaltyEnabled(u8 enabled);
-    virtual void SetScoringEnabled(u8 enabled);
-    virtual void SetLineNeedsAllAtOnce(u8 needsAllAtOnce);
+    virtual void SetTimePenaltyEnabled(BOOL enabled);
+    virtual void SetScoringEnabled(BOOL enabled);
+    virtual void SetLineNeedsAllAtOnce(BOOL needsAllAtOnce);
     virtual void AddCapture(Character *character, s32 capturedCount);
     virtual void RequestStopCapture();
     virtual void SetMapIcon19Locked(BOOL locked);
@@ -400,7 +400,7 @@ public:
     virtual void StartReleaseSelection();
     virtual BOOL IsReleaseSelectionDone();
     virtual s32 GetReleaseCount();
-    virtual void SetLineTypeTimerEnabled(u8 enabled);
+    virtual void SetLineTypeTimerEnabled(BOOL enabled);
     virtual BOOL IsTimerRunning();
     virtual BOOL IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
@@ -571,7 +571,7 @@ public:
     virtual PokemonList *GetPokemonList();
     virtual PokemonList *GetLineupList();
     virtual Vec3 *GetHomeLookAt();
-    virtual void SetBgColorsInverted(u8 inverted);
+    virtual void SetBgColorsInverted(BOOL inverted);
     virtual void DeleteTargetsOfSpecies(s32 species);
     virtual void DeleteAllTargets();
     virtual s32 PickPokemon(Character *pokemon);
@@ -580,7 +580,7 @@ public:
     virtual BOOL AreAllPokemonCaptured();
     virtual BOOL HasTimeLimit();
     virtual void SetTimerEnabled(BOOL enabled);
-    virtual void SetTimeCountsUp(u8 countsUp);
+    virtual void SetTimeCountsUp(BOOL countsUp);
     virtual s32 GetTimeLimit();
     virtual s32 GetClockFrames();
     virtual u32 GetTimeRemaining();
@@ -600,9 +600,9 @@ public:
     virtual void StartSlowMotion();
     virtual void SetMapIcon18Allowed(BOOL allowed);
     virtual void SetLineLengthLimit(s32 lengthLimit);
-    virtual void SetTimePenaltyEnabled(u8 enabled);
-    virtual void SetScoringEnabled(u8 enabled);
-    virtual void SetLineNeedsAllAtOnce(u8 needsAllAtOnce);
+    virtual void SetTimePenaltyEnabled(BOOL enabled);
+    virtual void SetScoringEnabled(BOOL enabled);
+    virtual void SetLineNeedsAllAtOnce(BOOL needsAllAtOnce);
     virtual void AddCapture(Character *character, s32 capturedCount);
     virtual void RequestStopCapture();
     virtual void SetMapIcon19Locked(BOOL locked);
@@ -629,7 +629,7 @@ public:
     virtual void StartReleaseSelection();
     virtual BOOL IsReleaseSelectionDone();
     virtual s32 GetReleaseCount();
-    virtual void SetLineTypeTimerEnabled(u8 enabled);
+    virtual void SetLineTypeTimerEnabled(BOOL enabled);
     virtual BOOL IsTimerRunning();
     virtual BOOL IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
@@ -900,7 +900,7 @@ u16 GetMapExtraTintColor(Map *mapSnatch);
 u32 FindMapSpawnTypeId(Map *map, u32 spawnCharacterId);
 Vec3 GetMapRecordPosition(Map *map, MapRecord *mapRecord);
 BOOL IsMapCollEntryEnabled(Map *map, s32 entryIndex);
-void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled);
+void SetMapCollEntryEnabled(Map *map, s32 entryIndex, BOOL enabled);
 Vec3 GetMapCollEntryCenter(Map *map, s32 entryIndex);
 void SetMapFgmPointVolumeScale(Map *map, s32 volume);
 
@@ -925,12 +925,12 @@ void SetMapBlackCover(Map *map, BOOL enabled, s32 frames);
 void SetMapWhiteCover(Map *map, BOOL enabled, s32 frames);
 void SetMapDim(Map *map, BOOL enabled, s32 frames);
 void SetMapGrayTint(Map *map, BOOL enabled, s32 frames, s32 color);
-void SetMapDarkTint(Map *map, s32 enabled, s32 frames, s32 color);
+void SetMapDarkTint(Map *map, BOOL enabled, s32 frames, s32 color);
 void FreeMapCellOverrides(Map *map, MapCellOverride *overrides);
 
 struct TerrainStepEffects;
 
-s32 GetMapSurfaceEffectId(Map *map, s32 isRiding);
+s32 GetMapSurfaceEffectId(Map *map, BOOL isRiding);
 u16 GetMapTerrainStepFgm(Map *map, u32 terrain);
 TerrainStepEffects GetMapTerrainStepEffects(Map *map, s32 terrain);
 s32 GetMapTerrainCaptureMapId(Map *map, s32 terrain);
@@ -949,9 +949,9 @@ struct MapCellOverride {
     /* 12 */ u8 pad_12[2];
 };
 
-MapCellOverride *AllocMapCellOverrides(Map *map, int count);
+MapCellOverride *AllocMapCellOverrides(Map *map, s32 count);
 
-BOOL IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight);
+BOOL IsBoxInMapView(Map *map, Vec3 *center, s32 halfWidth, s32 halfHeight);
 
 BOOL IsSpanInMapView(Map *map, Vec3 *fromPoint, Vec3 *toPoint);
 

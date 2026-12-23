@@ -129,7 +129,7 @@ void EmptyHpPoint(InfoHpGaugePointObj *point, BOOL dropping, BOOL gradual) {
     point->mRestAnimId = 1;
 }
 
-void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, BOOL gradual) {
+void FillHpPoint(InfoHpGaugePointObj *point, s32 restAnimId, BOOL gradual) {
     u8 state = point->mState;
     if (state == HP_POINT_EMPTYING || state == HP_POINT_DROP_EMPTYING) {
         if (GetObjAnim(point) != 2) {

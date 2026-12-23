@@ -5,7 +5,7 @@
 #include "main/code_0203fcf4.h"
 #include "main/code_0204487c.h"
 
-u16 Pokemon::AdvanceWeaveMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceWeaveMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 heading;

@@ -37,7 +37,7 @@ void ModeDistselectVBlank();
 
 class DistselectPlayer : public EffectFadeBase {
 public:
-    DistselectPlayer(s32 isHeroine);
+    DistselectPlayer(BOOL isHeroine);
     virtual ~DistselectPlayer();
     virtual void Update();
     virtual void DrawEffect();

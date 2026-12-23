@@ -589,7 +589,7 @@ ModeNameselect::ModeNameselect()
     LoadDataFileData(&data, mIconFile, GetFileDataSize(&file));
     objDesc = FindDataFileEntry(&data, "standObjDesc");
     mIconObj = new Obj(32);
-    SetObjDesc(mIconObj, objDesc, 2, 1);
+    SetObjDesc(mIconObj, objDesc, 2, TRUE);
     SetObjAnim(mIconObj, 0);
     SetObjPriority(mIconObj, 1);
     SetObjPosition(mIconObj, 204, 115);
@@ -601,7 +601,7 @@ ModeNameselect::ModeNameselect()
     LoadDataFileData(&data, mClipFile, GetFileDataSize(&file));
     objDesc = FindDataFileEntry(&data, "standObjDesc");
     mClipObj = new Obj(32);
-    SetObjDesc(mClipObj, objDesc, 1, 1);
+    SetObjDesc(mClipObj, objDesc, 1, TRUE);
     SetObjAnim(mClipObj, 0);
     SetObjPriority(mClipObj, 0);
     SetObjPosition(mClipObj, 223, 18);
@@ -1269,7 +1269,7 @@ MenuNameselectFinish::MenuNameselectFinish(const MenuParams &params) : MenuNames
     LoadDataFileData(&data, mIconFile, GetFileDataSize(&file));
     objDesc = FindDataFileEntry(&data, "standObjDesc");
     mIconObj = new Obj(64);
-    SetObjDesc(mIconObj, objDesc, 1, 1);
+    SetObjDesc(mIconObj, objDesc, 1, TRUE);
     SetObjAnim(mIconObj, 0);
     SetObjPriority(mIconObj, 3);
     SetObjPosition(mIconObj, 210, 148);

@@ -6,7 +6,7 @@
 
 class MapWeatherLayers;
 
-void SetMapWeatherPulseKiri(MapWeatherLayers *view, BOOL shown, int frames);
+void SetMapWeatherPulseKiri(MapWeatherLayers *view, BOOL shown, s32 frames);
 void SetMapWeatherKiriBlackLevel(MapWeatherLayers *view, s32 level);
 void SetMapWeatherKiriBlackVisible(MapWeatherLayers *view, BOOL shown);
 void SetMapWeatherKiriWhiteLevel(MapWeatherLayers *view, s32 level);

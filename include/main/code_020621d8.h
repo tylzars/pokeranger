@@ -25,7 +25,7 @@ struct InfoHpGaugePointObj : public InfoHpGaugeObj {
     /* 52 */ u8 mTimer;
 };
 
-void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, BOOL gradual);
+void FillHpPoint(InfoHpGaugePointObj *point, s32 restAnimId, BOOL gradual);
 void EmptyHpPoint(InfoHpGaugePointObj *point, BOOL dropping, BOOL gradual);
 
 #define HP_GAUGE_HP_MAX 90

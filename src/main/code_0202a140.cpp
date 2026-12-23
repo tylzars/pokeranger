@@ -4,7 +4,7 @@
 
 #pragma thumb off
 
-void SetObjAnim(Obj *obj, int anim) {
+void SetObjAnim(Obj *obj, s32 anim) {
     SetAnim(&obj->mAnim, obj->mDesc, anim);
 }
 

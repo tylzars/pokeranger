@@ -71,7 +71,7 @@ void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
 void NopSpawnLandingEffects(Map *map, Vec3 *position) {}
 
 // Spawns the surface effect of the terrain under a character.
-void SpawnSurfaceEffect(EffectHandle *handle, Player *character, s32 height, s32 isRiding) {
+void SpawnSurfaceEffect(EffectHandle *handle, Player *character, s32 height, BOOL isRiding) {
     Map *map = character->mAccessMap;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);

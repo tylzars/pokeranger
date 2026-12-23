@@ -14,7 +14,7 @@
 #include "main/code_02044ab4.h"
 
 // Hops one frame toward the target; returns a rest state once it has arrived or hit a wall.
-u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceJumpMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
@@ -67,7 +67,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
 }
 
 // Starts at run speed and slows to the given speed; returns a rest state when the move is over.
-u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceSlowingMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 currentSpeed;
@@ -110,7 +110,7 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
 }
 
 // Throws the heading off to a random side at each retarget.
-u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
+u16 Pokemon::AdvanceSwerveMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 heading;

@@ -88,7 +88,7 @@ void Pokemon::StartOthersCaptureReaction() {
     }
 }
 
-BOOL Pokemon::TryCloseReaction(int distance) {
+BOOL Pokemon::TryCloseReaction(s32 distance) {
     if (GetSightAction() == POKEMON_ACTION_PEEK_DELAY && distance < (mRecord->mBodyRadius << 9)) {
         SetState(POKEMON_STATE_PEEK_DELAY);
         return TRUE;
@@ -154,7 +154,7 @@ BOOL Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
 }
 
 // Reacts to a sighted target with this Pokemon's sight action; TRUE when it changes state.
-BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
+BOOL Pokemon::TryTargetSightAction(s32 distance, Vec3 *targetPos, s32 angle) {
     Vec3 point;
     Vec3 *source;
     s32 state;

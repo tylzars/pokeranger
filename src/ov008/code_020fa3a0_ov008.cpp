@@ -442,7 +442,7 @@ extern s16 gSinCosTable[];
 #pragma thumb off
 
 // Springs a glyph back to its place; a touch nearby pushes it away and the microphone sets it turning
-void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed, bool isHeld, s32 centerX, s32 centerY,
+void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, BOOL isPressed, bool isHeld, s32 centerX, s32 centerY,
                                           s32 micStrength) {
     s32 work;
     s32 centerDeltaX;
@@ -960,7 +960,7 @@ FactoryBase *ModeStaffroll::UpdateMode() {
     u32 i;
     s32 touchY;
     s32 micStrength;
-    u32 isPressed;
+    BOOL isPressed;
     bool isHeld;
     u32 prevFrames = mStaffrollFrames;
     u32 frames;

@@ -433,7 +433,7 @@ BOOL IsOutOfPlayDeoxysCaptured(Pokemon *pokemon) {
     return FALSE;
 }
 
-Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *position, int heading) {
+Pokemon *SpawnPokemonFromCharacter(Pokemon *character, s32 species, Vec3 *position, s32 heading) {
     PokemonSpawnParams params;
     params.mSpecies = species;
     params.mKind = character->mKind;
@@ -450,7 +450,7 @@ Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *positi
     return new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mAccessMap);
 }
 
-Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position) {
+Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, s32 yakumonoId, Vec3 *position) {
     MapObjectSpawnParams params;
     params.mObjectId = yakumonoId;
     params.mPosition.x = position->x;

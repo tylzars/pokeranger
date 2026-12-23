@@ -224,7 +224,7 @@ void Pokemon::SpawnMoveTrailEffect(Vec3 *velocity) {
     }
 }
 
-void Pokemon::SpawnHideWhileMovingEffect(Vec3 *velocity, int frames) {
+void Pokemon::SpawnHideWhileMovingEffect(Vec3 *velocity, s32 frames) {
     s32 scatters = 0;
     if (GetPosition()->y == 0) {
         switch (GetNoInKind()) {

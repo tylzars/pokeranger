@@ -104,12 +104,12 @@ public:
     virtual void SetHoldAfterDrag(s32 playerIndex, u8 holdAfterDrag);
     virtual void StopDrag(s32 playerIndex);
     virtual void FinishDrag(s32 playerIndex);
-    virtual void SetDragLocked(s32 playerIndex, u8 isLocked);
+    virtual void SetDragLocked(s32 playerIndex, BOOL isLocked);
     virtual void SetDragStartPoint(s32 playerIndex, Vec3 *point);
     virtual void SetDragEndPoint(s32 playerIndex, Vec3 *point);
     virtual void DrawDrag(s32 playerIndex);
     virtual void NopAfterPlayerTouch(s32 playerIndex);
-    virtual void SetDragHidden(s32 playerIndex, u8 isHidden);
+    virtual void SetDragHidden(s32 playerIndex, BOOL isHidden);
     virtual s32 OnTouchPressed(s32 player, ScreenPoint *point, TPTarget *target);
     virtual s32 OnTouchReleased(s32 player, TPTarget *target);
     virtual s32 OnTouchDown(s32 player, TPTarget *target);
@@ -125,4 +125,5 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
 BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player);
 BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player);
 BOOL GetScreenPointAhead(s32 partyIndex, ScreenPoint *outPoint, s32 distance);
-TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 player, u8 ignorePoint, u8 aheadSearch);
+TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 player, BOOL ignorePoint,
+                            u8 aheadSearch);

@@ -74,19 +74,19 @@ void SetOwnAid(u16 aid) {
     GetWirelessControl()->mOwnAid = aid;
 }
 
-u32 GetConnectedFlag() {
+BOOL GetConnectedFlag() {
     return GetWirelessControl()->mIsConnected;
 }
 
-void SetConnectedFlag(u32 connected) {
+void SetConnectedFlag(BOOL connected) {
     GetWirelessControl()->mIsConnected = connected;
 }
 
-void SetDisconnectedFlag(u32 disconnected) {
+void SetDisconnectedFlag(BOOL disconnected) {
     GetWirelessControl()->mWasDisconnected = disconnected;
 }
 
-void SetWirelessFinished(u32 finished) {
+void SetWirelessFinished(BOOL finished) {
     GetWirelessControl()->mIsFinished = finished;
 }
 

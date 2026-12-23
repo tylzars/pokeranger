@@ -167,7 +167,7 @@ public:
 
 void ResetTouchObjPress(TouchObj *touchObj);
 void ClearTouchObjRestorePaletteOffset(TouchObj *touchObj);
-void SetTouchObjPressHold(TouchObj *touchObj, u8 holdsPress);
+void SetTouchObjPressHold(TouchObj *touchObj, BOOL holdsPress);
 
 void StartTouchObjPressEx(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
                           signed char returnFrameCount, signed char paletteOffset, signed char restorePaletteOffset,
@@ -378,7 +378,7 @@ typedef struct WazaKindAnim {
 } WazaKindAnim;
 
 void ClearMenuParams(MenuParams *params);
-void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int skipsFadeOut);
+void FadeOutMenuScreens(MenuBase *menu, BOOL fadeMain, BOOL fadeSub, s32 frames, BOOL skipsFadeOut);
 
 class CursorObjBase : public TouchObj {
 public:
@@ -447,7 +447,7 @@ void SetupDictionaryListBg(MenuDictionary *menu);
 void LoadDictionaryBgs(MenuDictionary *menu);
 void LoadDictionaryZitenBg(MenuDictionary *menu);
 void LoadDictionaryData(MenuDictionary *menu);
-void StartClearCheckerScroll(MenuClearChecker *menu, int scrollState);
+void StartClearCheckerScroll(MenuClearChecker *menu, s32 scrollState);
 void UpdateClearCheckerScroll(MenuClearChecker *menu);
 
 // Inputs of a scroll bar: what GetInput returns
@@ -1007,7 +1007,7 @@ void OpenMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY,
 void SetMenuIconOrigin(MenuIcon *icon, s16 x, s16 y);
 void SetMenuIconTarget(MenuIcon *icon, u16 x, u16 y);
 BOOL UpdateMenuIconPress(MenuIcon *icon);
-void SetMenuIconEnabled(MenuIcon *icon, u8 enabled);
+void SetMenuIconEnabled(MenuIcon *icon, BOOL enabled);
 void PressMenuIcon(MenuIcon *icon, s32 pressOffset, signed char paletteRow, s32 pushFrameCount,
                    signed char returnFrameCount);
 void SetMenuIconAttrBits(MenuIcon *icon, s32 attrBits);
@@ -2146,7 +2146,7 @@ void LoadSubTextureObj(SubTextureObj *obj, const char *path, s32 paletteCount);
 void LoadSubTextureObjEntry(SubTextureObj *obj, const char *path, const char *entryName, s32 paletteCount);
 void ClearCursorObjRestorePaletteOffset(CursorObjBase *cursor);
 void SetCursorObjPaletteOffset(CursorObjBase *cursor, s32 paletteOffset);
-void SetCursorObjPressHold(CursorObjBase *cursor, u8 holdsPress);
+void SetCursorObjPressHold(CursorObjBase *cursor, BOOL holdsPress);
 void PressCursorObj(CursorObjBase *cursor, s32 targetOffsetX, s32 targetOffsetY, signed char paletteOffset,
                     signed char restorePaletteOffset, u8 holdsPress);
 void CreateCursorObjShadow(CursorObjBase *cursor, s32 shadowOffsetX, s32 shadowOffsetY, s32 animId);
@@ -2182,7 +2182,7 @@ struct ClearCheckerRow {
     /* 0c */ u32 mStatId;
 };
 
-void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineIndex);
+void PrintClearCheckerValue(MenuClearChecker *menu, s32 row, signed char lineIndex);
 void PrintClearCheckerButtonLabel(MenuClearChecker *menu);
 void PrintClearCheckerTitle(MenuClearChecker *menu);
 void LoadClearCheckerBg(MenuClearChecker *menu);
@@ -2242,7 +2242,7 @@ public:
     virtual void SetupHandleBg();
     virtual void ReleaseBg();
 
-    BOOL IsClearCheckerCloseChosen(int touchX, int touchY);
+    BOOL IsClearCheckerCloseChosen(s32 touchX, s32 touchY);
     virtual s32 UpdateMenu();
     virtual void DrawMenu() {}
     virtual void StartMenuClose();
@@ -2278,10 +2278,10 @@ public:
 };
 
 extern InputMgr *gInputMgr;
-void FadeInMenuScreens(MenuBase *menu, int frames);
+void FadeInMenuScreens(MenuBase *menu, s32 frames);
 void operator delete(void *block);
 void DeactivateBgHandle(BgHandle &handle);
-void SetObjAnim(Obj *obj, int anim);
+void SetObjAnim(Obj *obj, s32 anim);
 
 class MenuDictionary : public MenuBase, public BgHandle {
 public:

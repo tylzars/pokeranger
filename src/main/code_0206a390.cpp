@@ -11,7 +11,7 @@
 #pragma thumb off
 
 EffectEmitter *SpawnEffect(EffectMgr *manager, u32 effectId, Character *owner, Vec3 *pos, Vec3 *direction, Vec3 *offset,
-                           u16 duration, u16 targetMask, u16 strength, int endKind) {
+                           u16 duration, u16 targetMask, u16 strength, s32 endKind) {
     EffectReqCsvRow *request;
     EffectEmitter *emitter;
     u8 isSequence;

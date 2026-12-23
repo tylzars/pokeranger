@@ -92,7 +92,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 trial->mUseTimer = TRUE;
                 trial->mTimeCountsUp = 0;
                 trial->mMap->SetTimeLimit(command->mArg1 * 60);
-                trial->mMap->SetTimeCountsUp(0);
+                trial->mMap->SetTimeCountsUp(FALSE);
             } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                 trial->mUseTimer = FALSE;
                 trial->mTimeCountsUp = 0;
@@ -100,7 +100,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 trial->mUseTimer = FALSE;
                 trial->mTimeCountsUp = 1;
                 trial->mMap->SetTimeLimit(command->mArg1 * 60);
-                trial->mMap->SetTimeCountsUp(1);
+                trial->mMap->SetTimeCountsUp(TRUE);
             }
             command++;
             break;
@@ -237,9 +237,9 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case TRIAL_COMMAND_LINE_TYPE_TIMER:
             if (command->mVariant == TRIAL_VARIANT_ON) {
-                trial->mMap->SetLineTypeTimerEnabled(1);
+                trial->mMap->SetLineTypeTimerEnabled(TRUE);
             } else if (command->mVariant == TRIAL_VARIANT_OFF) {
-                trial->mMap->SetLineTypeTimerEnabled(0);
+                trial->mMap->SetLineTypeTimerEnabled(FALSE);
             }
             command++;
             break;

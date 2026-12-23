@@ -82,7 +82,7 @@ public:
         mVisible = 0;
     }
     virtual ~CommuAntennaObj() {}
-    void SetVisible(u8 visible);
+    void SetVisible(BOOL visible);
     virtual void UpdateObj();
 
     /* 4c */ u8 mKind;

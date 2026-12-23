@@ -22,7 +22,7 @@ inline s32 LookupCos(s32 angle) {
     return gSinCosTable[RADIANS_SIN_COS_INDEX(angle) + 1];
 }
 
-static inline void MoveAlongHeading(Vec3 *position, int step, int heading) {
+static inline void MoveAlongHeading(Vec3 *position, s32 step, s32 heading) {
     s32 trig;
 
     trig = LookupSin(heading);

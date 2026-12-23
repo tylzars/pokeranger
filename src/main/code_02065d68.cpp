@@ -143,7 +143,7 @@ void UpdateLineScrolls(LineScrollMgr *mgr) {
     }
 }
 
-void SetLineScrollEnabled(LineScrollMgr *mgr, s32 enabled) {
+void SetLineScrollEnabled(LineScrollMgr *mgr, BOOL enabled) {
     if (enabled != 0) {
         OS_EnableIrqMask(2);
         OS_SetIrqFunction(2, ApplyLineScrollsAtHBlank);

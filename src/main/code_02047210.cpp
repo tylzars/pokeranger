@@ -175,7 +175,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     if (loadParams->mUnk_0e == 0) {
         if (mMapId == MAP_CITY_O2) {
             if (GetVariable(gMissionState, 0x100069) > 0) {
-                SetMapDarkTint(this, 1, 0, 0xffff);
+                SetMapDarkTint(this, TRUE, 0, 0xffff);
             }
         }
     }
@@ -1004,7 +1004,7 @@ Vec3 GetMapCollEntryCenter(Map *map, s32 entryIndex) {
     return center;
 }
 
-void SetMapCollEntryEnabled(Map *map, s32 entryIndex, s32 enabled) {
+void SetMapCollEntryEnabled(Map *map, s32 entryIndex, BOOL enabled) {
     if (map->mCollEntryEnabled != NULL) {
         map->mCollEntryEnabled[entryIndex] = enabled;
     }
@@ -1134,13 +1134,13 @@ u16 GetMapDarkTintColor(Map *mapSnatch) {
     return mapSnatch->mColorFades[0].mColor;
 }
 
-void Map::SetBgColorsInverted(u8 inverted) {
+void Map::SetBgColorsInverted(BOOL inverted) {
     if (mMapBg != NULL) {
         SetMapBgColorsInverted(mMapBg, inverted);
     }
 }
 
-BOOL IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight) {
+BOOL IsBoxInMapView(Map *map, Vec3 *center, s32 halfWidth, s32 halfHeight) {
     s32 x = center->x - map->mLookAt.x;
     s32 y = (center->z + center->y) - (map->mLookAt.z + map->mLookAt.y);
     if (x < 0) {
@@ -1246,7 +1246,7 @@ u16 GetMapTerrainStepFgm(Map *map, u32 terrain) {
     return 0;
 }
 
-s32 GetMapSurfaceEffectId(Map *map, s32 isRiding) {
+s32 GetMapSurfaceEffectId(Map *map, BOOL isRiding) {
     MapTerrainParams *params = FindMapTerrainParams(map, 0x100);
     if (isRiding == 0) {
         if (params != NULL) {
@@ -1260,7 +1260,7 @@ s32 GetMapSurfaceEffectId(Map *map, s32 isRiding) {
     return 0;
 }
 
-MapCellOverride *AllocMapCellOverrides(Map *map, int count) {
+MapCellOverride *AllocMapCellOverrides(Map *map, s32 count) {
     if (count > 0) {
         MapCellOverride *head = map->mFreeCellOverrides;
         MapCellOverride *last = head;
@@ -1295,7 +1295,7 @@ void FreeMapCellOverrides(Map *map, MapCellOverride *overrides) {
     overrides->mPrev = NULL;
 }
 
-void SetMapDarkTint(Map *map, s32 enabled, s32 frames, s32 color) {
+void SetMapDarkTint(Map *map, BOOL enabled, s32 frames, s32 color) {
     if (color == 0xffff) {
         if (enabled != 0) {
             color = 0x2d08;
@@ -1509,7 +1509,7 @@ MapSnatch::MapSnatch(MapCreateParams *params)
     mHomeLookAt.z = mLookAt.z;
     mPlayerIndex = params->mPlayerIndex;
     if (params->mStartsDarkTinted != 0) {
-        SetMapDarkTint(this, 1, 0, 0xffff);
+        SetMapDarkTint(this, TRUE, 0, 0xffff);
     }
     if (params->mStartsGrayTinted != 0) {
         SetMapGrayTint(this, TRUE, 0, 0xffff);
@@ -3924,7 +3924,7 @@ void MapSnatch::StartSlowMotion() {
     mSlowMotionFrames = 0;
 }
 
-void MapSnatch::SetBgColorsInverted(u8 inverted) {
+void MapSnatch::SetBgColorsInverted(BOOL inverted) {
     Map::SetBgColorsInverted(inverted);
 }
 
@@ -3989,7 +3989,7 @@ s32 MapSnatch::GetMaxCapturedAtOnce() {
     return mCaptureLine->mMaxCapturedAtOnce;
 }
 
-void MapSnatch::SetLineNeedsAllAtOnce(u8 needsAllAtOnce) {
+void MapSnatch::SetLineNeedsAllAtOnce(BOOL needsAllAtOnce) {
     mCaptureLine->mNeedsAllAtOnce = needsAllAtOnce;
 }
 
@@ -4844,7 +4844,7 @@ void MapSnatch::RemoveMapLineCharacters() {
     RemoveAllLineCharacters(mCaptureLine);
 }
 
-void MapSnatch::SetLineTypeTimerEnabled(u8 enabled) {
+void MapSnatch::SetLineTypeTimerEnabled(BOOL enabled) {
     mCaptureLine->mTypeTimerEnabled = enabled;
 }
 
@@ -4863,11 +4863,11 @@ s64 MapSnatch::GetTotalLineLength() {
     return mCaptureLine->mTotalLength;
 }
 
-void MapSnatch::SetScoringEnabled(u8 enabled) {
+void MapSnatch::SetScoringEnabled(BOOL enabled) {
     mScoringEnabled = enabled;
 }
 
-void MapSnatch::SetTimePenaltyEnabled(u8 enabled) {
+void MapSnatch::SetTimePenaltyEnabled(BOOL enabled) {
     mTimePenaltyEnabled = enabled;
 }
 
@@ -4921,7 +4921,7 @@ s32 MapSnatch::GetTimeLimit() {
     return 0;
 }
 
-void MapSnatch::SetTimeCountsUp(u8 countsUp) {
+void MapSnatch::SetTimeCountsUp(BOOL countsUp) {
     mTimeCountsUp = countsUp;
 }
 
@@ -4950,7 +4950,7 @@ BOOL Map::IsCapturePlaying() {
 BOOL Map::IsTimerRunning() {
     return FALSE;
 }
-void Map::SetLineTypeTimerEnabled(u8 enabled) {}
+void Map::SetLineTypeTimerEnabled(BOOL enabled) {}
 s32 Map::GetReleaseCount() {
     return 0;
 }
@@ -4991,9 +4991,9 @@ BOOL Map::IsMapIcon19Locked() {
     return FALSE;
 }
 void Map::SetMapIcon19Locked(BOOL locked) {}
-void Map::SetLineNeedsAllAtOnce(u8 needsAllAtOnce) {}
-void Map::SetScoringEnabled(u8 enabled) {}
-void Map::SetTimePenaltyEnabled(u8 enabled) {}
+void Map::SetLineNeedsAllAtOnce(BOOL needsAllAtOnce) {}
+void Map::SetScoringEnabled(BOOL enabled) {}
+void Map::SetTimePenaltyEnabled(BOOL enabled) {}
 void Map::SetLineLengthLimit(s32 lengthLimit) {}
 void Map::SetMapIcon18Allowed(BOOL allowed) {}
 void Map::StartSlowMotion() {}
@@ -5023,7 +5023,7 @@ s32 Map::GetClockFrames() {
 s32 Map::GetTimeLimit() {
     return 0;
 }
-void Map::SetTimeCountsUp(u8 countsUp) {}
+void Map::SetTimeCountsUp(BOOL countsUp) {}
 void Map::SetTimerEnabled(BOOL enabled) {}
 BOOL Map::HasTimeLimit() {
     return FALSE;

@@ -3328,7 +3328,7 @@ s32 ScriptThread::ScriptStartCharacterApproach(s32) {
 }
 
 // Shows one of two messages for a character and waits until the window is done.
-s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
+s32 ScriptThread::ScriptShowCharacterMessage(BOOL isWaiting) {
     s32 useAltText = mStack[mStackTop--];
     s32 textId = mStack[mStackTop--];
     s32 altTextId = mStack[mStackTop--];
@@ -3597,7 +3597,7 @@ s32 ScriptThread::ScriptExecCharacterScript(s32) {
 }
 
 // Script commands for the party, the player's records, saving and menus.
-s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
+s32 ScriptThread::ScriptExecMisc(BOOL isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
             s32 memberCount = gGameData->mParties[mPartyIndex].mMemberCount;
@@ -3927,7 +3927,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
 }
 
 // Script commands for missions: restart values, mission status and finishing the current mission.
-s32 ScriptThread::ScriptExecMission(s32 isResumed) {
+s32 ScriptThread::ScriptExecMission(BOOL isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
             s32 x = mStack[mStackTop--];
@@ -4344,7 +4344,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
 }
 
 // Script commands for the player: pose, position, rank, level, riding, damage and healing.
-s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
+s32 ScriptThread::ScriptExecPlayer(BOOL isWaiting) {
     Vec3 position;
     PlayerMemberRecord spawn;
     u16 zeroes[6];
@@ -4732,7 +4732,7 @@ s32 ScriptThread::ScriptExecSound(s32) {
 }
 
 // Script message command: sets text arguments, shows or changes message windows and waits for them.
-s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
+s32 ScriptThread::ScriptProcessMessage(BOOL isWaiting) {
     switch (mStack[mStackTop--]) {
         case 0: {
             s32 x = mStack[mStackTop--];

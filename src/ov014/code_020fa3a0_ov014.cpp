@@ -437,7 +437,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mUnreadMarks[0] == NULL) {
         mUnreadMarks[0] = new Obj(0);
-        SetObjDesc(mUnreadMarks[0], mUnreadMarkDesc, 1, 1);
+        SetObjDesc(mUnreadMarks[0], mUnreadMarkDesc, 1, TRUE);
         SetObjPosition(mUnreadMarks[0], markX, 49);
         SetObjAnim(mUnreadMarks[0], 0);
         SetObjPriority(mUnreadMarks[0], 2);
@@ -490,7 +490,7 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenFrameObj == NULL) {
         mZitenFrameObj = new Obj(32);
-        SetObjDesc(mZitenFrameObj, mZitenFrameDesc, 1, 1);
+        SetObjDesc(mZitenFrameObj, mZitenFrameDesc, 1, TRUE);
         SetObjPosition(mZitenFrameObj, 0x80, 0x60);
         SetObjAnim(mZitenFrameObj, 0);
         SetObjPriority(mZitenFrameObj, 0);
@@ -506,7 +506,7 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenICNObj == NULL) {
         mZitenICNObj = new Obj(96);
-        SetObjDesc(mZitenICNObj, mZitenICNDesc, 1, 1);
+        SetObjDesc(mZitenICNObj, mZitenICNDesc, 1, TRUE);
         SetObjPosition(mZitenICNObj, 0x80, 0x60);
         SetObjAnim(mZitenICNObj, 0);
         SetObjPriority(mZitenICNObj, 0);

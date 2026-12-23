@@ -10,7 +10,7 @@ void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 fram
 void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed,
                          s32 offsetLimit, s32 priority);
 BOOL IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer);
-void SetLineScrollEnabled(LineScrollMgr *mgr, s32 enabled);
+void SetLineScrollEnabled(LineScrollMgr *mgr, BOOL enabled);
 void UpdateLineScrolls(LineScrollMgr *mgr);
 void UpdateLineScrollSplit(LineScrollMgr *mgr, s32 layer);
 void UpdateLineScrollWave(LineScrollMgr *mgr, s32 layer);

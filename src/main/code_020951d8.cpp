@@ -238,7 +238,7 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
 }
 
 // One step of the command channels, colour fades and value ramps
-void AdvanceYakumonoCommands(YakumonoCommandRunner *commands, Yakumono *yakumono, int isControlled) {
+void AdvanceYakumonoCommands(YakumonoCommandRunner *commands, Yakumono *yakumono, BOOL isControlled) {
     ExecYakumonoCommands(commands, &commands->mChannels[0], yakumono);
     if (isControlled == 0) {
         ExecYakumonoCommands(commands, &commands->mChannels[1], yakumono);

@@ -8,7 +8,7 @@
 #pragma thumb off
 
 // Gives a main screen object new graphics, taking video memory for them and queueing the upload if asked.
-void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
+void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, BOOL upload) {
     obj->mFlags |= OBJ_FLAG_CHARS_DIRTY;
     obj->mDesc = (ObjDescEntry *) desc;
     if (obj->mCharsVram != NULL) {
@@ -56,7 +56,7 @@ void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
     }
 }
 
-void SetSubObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
+void SetSubObjDesc(Obj *obj, u8 *desc, u32 paletteCount, BOOL upload) {
     obj->mFlags |= OBJ_FLAG_CHARS_DIRTY;
     obj->mDesc = (ObjDescEntry *) desc;
     if (obj->mCharsVram != NULL) {

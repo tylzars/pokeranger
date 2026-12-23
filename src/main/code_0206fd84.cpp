@@ -375,7 +375,7 @@ void StartTouchObjPressEx(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffse
 }
 
 // While held, the press stays pushed in.
-void SetTouchObjPressHold(TouchObj *touchObj, u8 holdsPress) {
+void SetTouchObjPressHold(TouchObj *touchObj, BOOL holdsPress) {
     touchObj->mPressHold = holdsPress;
 }
 
@@ -710,7 +710,7 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, BOOL hasShadow, u8 ena
     DC_FlushRange(&mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, &mFile, GetFileDataSize(&file));
     mStandObjDesc = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
-    SetObjDesc(&mObj, (u8 *) mStandObjDesc, 1, 0);
+    SetObjDesc(&mObj, (u8 *) mStandObjDesc, 1, FALSE);
     if ((mObjFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
         QueueSubObjChars(&mObj, mStandObjDesc->mTextures->mPieces, mStandObjDesc->mTextures->mSize);
     } else {
@@ -844,7 +844,7 @@ void PressMenuIcon(MenuIcon *icon, s32 pressOffset, signed char paletteRow, s32 
                        paletteRow - (signed char) (icon->mObj.mPaletteVram->mEntry->mBlock->mStart >> 5));
 }
 
-void SetMenuIconEnabled(MenuIcon *icon, u8 enabled) {
+void SetMenuIconEnabled(MenuIcon *icon, BOOL enabled) {
     if (icon->mLoaded == 1) {
         icon->mObj.mTouchEnabled = enabled;
         if ((icon->mObjFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
@@ -1496,7 +1496,7 @@ void LoadMenuTitleIcon(MenuTitleIcon *icon, const char *path) {
     ReadFileData(&file, icon, 0);
     DC_FlushRange(icon, GetFileDataSize(&file));
     LoadDataFileData(&data, icon, GetFileDataSize(&file));
-    SetObjDesc(&icon->mObj, FindDataFileEntry(&data, "standObjDesc"), 1, 1);
+    SetObjDesc(&icon->mObj, FindDataFileEntry(&data, "standObjDesc"), 1, TRUE);
     SetObjAnim(&icon->mObj, 0);
     FreeObjMatrix(&icon->mObj);
     RewindObjAnim(&icon->mObj);
@@ -1740,7 +1740,7 @@ void SetZukanIconPriority(ZukanIcon *icon, u8 priority) {
 }
 
 void InitZukanIcon(ZukanIcon *icon, u8 *desc, s32 paletteCount) {
-    SetObjDesc(&icon->mObj, desc, paletteCount, 1);
+    SetObjDesc(&icon->mObj, desc, paletteCount, TRUE);
     CreateZukanIconShadow(icon);
     SetZukanIconPriority(icon, 1);
 }
@@ -1888,7 +1888,7 @@ void PressCursorObj(CursorObjBase *cursor, s32 targetOffsetX, s32 targetOffsetY,
     StartTouchObjPressEx(cursor, targetOffsetX, targetOffsetY, 10, 5, paletteOffset, restorePaletteOffset, holdsPress);
 }
 
-void SetCursorObjPressHold(CursorObjBase *cursor, u8 holdsPress) {
+void SetCursorObjPressHold(CursorObjBase *cursor, BOOL holdsPress) {
     SetTouchObjPressHold(cursor, holdsPress);
 }
 
@@ -1912,7 +1912,7 @@ void LoadSubTextureObjEntry(SubTextureObj *obj, const char *path, const char *en
         LoadDataFileData(&data, obj->mFileBuffer, GetFileDataSize(&file));
         obj->mLoadedDesc = FindDataFileEntry(&data, entryName);
     }
-    SetObjDesc(obj, obj->mLoadedDesc, paletteCount, 1);
+    SetObjDesc(obj, obj->mLoadedDesc, paletteCount, TRUE);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
@@ -1930,7 +1930,7 @@ void LoadSubTextureObj(SubTextureObj *obj, const char *path, s32 paletteCount) {
         LoadDataFileData(&data, obj->mFileBuffer, GetFileDataSize(&file));
         obj->mLoadedDesc = GetDataFileEntry(&data, 0);
     }
-    SetObjDesc(obj, obj->mLoadedDesc, paletteCount, 1);
+    SetObjDesc(obj, obj->mLoadedDesc, paletteCount, TRUE);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
@@ -1938,7 +1938,7 @@ void LoadSubTextureObj(SubTextureObj *obj, const char *path, s32 paletteCount) {
 
 void SetSubTextureObjDesc(SubTextureObj *obj, s32 paletteCount) {
     obj->mLoaded = 1;
-    SetObjDesc(obj, obj->mLoadedDesc, paletteCount, 1);
+    SetObjDesc(obj, obj->mLoadedDesc, paletteCount, TRUE);
 }
 
 void SubTextureObj::AnimateObj() {
@@ -2163,7 +2163,7 @@ void ScrollBarCtrl::InitArrows() {
     if (mArrows[0] == 0) {
         arrow = new ScrollBarBase::ArrowObj(0);
         mArrows[0] = arrow;
-        SetObjDesc(mArrows[0], mStandObjDesc, 3, 1);
+        SetObjDesc(mArrows[0], mStandObjDesc, 3, TRUE);
         SetScrollArrowRestAnim(mArrows[0], 4);
         SetObjPosition(mArrows[0], mX, 73);
         SetTouchObjArea(mArrows[0], TOUCH_AREA_AT_OBJ, -12, -8, 12, 8);
@@ -2313,7 +2313,7 @@ void DictionaryScrollBarCtrl::InitArrows() {
     if (mArrows[0] == 0) {
         arrow = new ScrollBarBase::ArrowObj(0);
         mArrows[0] = arrow;
-        SetObjDesc(mArrows[0], mStandObjDesc, 2, 1);
+        SetObjDesc(mArrows[0], mStandObjDesc, 2, TRUE);
         SetScrollArrowRestAnim(mArrows[0], 0);
         SetObjPosition(mArrows[0], mX, 65);
         SetTouchObjArea(mArrows[0], TOUCH_AREA_AT_OBJ, -12, -8, 12, 8);
@@ -2506,7 +2506,7 @@ void CreateMenuCompeTimerObjs(MenuCompeTimer *timer, s32 showMode) {
     heaps[0] = ExchangeWord(&gHeapMgr->mCurrentHeap, &heaps[1]);
     if (timer->mDigitObjs[0] == 0) {
         timer->mDigitObjs[0] = new Obj(0);
-        SetObjDesc(timer->mDigitObjs[0], timer->mStandObjDesc, 1, 1);
+        SetObjDesc(timer->mDigitObjs[0], timer->mStandObjDesc, 1, TRUE);
         SetObjPriority(timer->mDigitObjs[0], 2);
         SetObjParked(timer->mDigitObjs[0], FALSE);
         for (i = 1; i < 7; i++) {
@@ -2556,7 +2556,7 @@ void ClearMenuParams(MenuParams *params) {
     params->mCloseRequested = 0;
 }
 
-void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int skipsFadeOut) {
+void FadeOutMenuScreens(MenuBase *menu, BOOL fadeMain, BOOL fadeSub, s32 frames, BOOL skipsFadeOut) {
     menu->mParams.mFadeInMainScreen = fadeMain;
     menu->mParams.mFadeInSubScreen = fadeSub;
     menu->mSkipsFadeOut = skipsFadeOut;
@@ -2571,7 +2571,7 @@ void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, i
     }
 }
 
-void FadeInMenuScreens(MenuBase *menu, int frames) {
+void FadeInMenuScreens(MenuBase *menu, s32 frames) {
     if (menu->mParams.mFadeInMainScreen != 0) {
         menu->FadeInMainScreen(frames);
     }
@@ -3013,7 +3013,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
 }
 
 void MenuMiniMapBase::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
     OpenLineScrollSplit(gLineScrollMgr, 16);
     mParams.mTitleIconX = 24;
     mParams.mTitleIconY = -32;
@@ -3177,7 +3177,7 @@ void LoadMiniMapWazaIcons(MenuMiniMapBase *owner) {
     LoadDataFileData(&data, owner->mWazaIconFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
     owner->mWazaIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
-    SetObjDesc(owner->mWazaIconObjs[0], desc, 4, 1);
+    SetObjDesc(owner->mWazaIconObjs[0], desc, 4, TRUE);
     SetObjParked(owner->mWazaIconObjs[0], TRUE);
     for (i = 1; i < 21; i++) {
         owner->mWazaIconObjs[i] = new Obj(*owner->mWazaIconObjs[0]);
@@ -3208,7 +3208,7 @@ void LoadMiniMapIcons(MenuMiniMapBase *owner) {
     LoadDataFileData(&data, owner->mMapIconFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
     owner->mMapIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
-    SetObjDesc(owner->mMapIconObjs[0], desc, 2, 1);
+    SetObjDesc(owner->mMapIconObjs[0], desc, 2, TRUE);
     SetObjPosition(owner->mMapIconObjs[0], 62, 88);
     SetObjAnim(owner->mMapIconObjs[0], 5);
     for (i = 1; i < 30; i++) {
@@ -3608,7 +3608,7 @@ void MenuMiniMapNormal::StartRadarAnim(s32 row) {
         LoadDataFileData(&data, mRadarIconFile, GetFileDataSize(&file));
         desc = FindDataFileEntry(&data, "standObjDesc");
         mRadarIconObj = new Obj(OBJ_FLAG_ANIM_ONCE | OBJ_FLAG_SUB_SCREEN);
-        SetObjDesc(mRadarIconObj, desc, 1, 1);
+        SetObjDesc(mRadarIconObj, desc, 1, TRUE);
         SetObjAnim(mRadarIconObj, 0);
         SetObjPriority(mRadarIconObj, 1);
         SetObjParked(mRadarIconObj, FALSE);
@@ -3969,7 +3969,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     LoadDataFileData(&data, owner->mRankIconFile, GetFileDataSize(&file));
     desc = FindDataFileEntry(&data, "standObjDesc");
     owner->mRankIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
-    SetObjDesc(owner->mRankIconObjs[0], desc, 1, 1);
+    SetObjDesc(owner->mRankIconObjs[0], desc, 1, TRUE);
     SetObjAnim(owner->mRankIconObjs[0], 0);
     SetObjPriority(owner->mRankIconObjs[0], 1);
     SetObjParked(owner->mRankIconObjs[0], TRUE);
@@ -3999,7 +3999,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     LoadDataFileData(&data, owner->mPlayerIconFile, GetFileDataSize(&file));
     desc = FindDataFileEntry(&data, "standObjDesc");
     owner->mPlayerIconObj = new Obj(OBJ_FLAG_SUB_SCREEN);
-    SetObjDesc(owner->mPlayerIconObj, desc, 1, 1);
+    SetObjDesc(owner->mPlayerIconObj, desc, 1, TRUE);
     SetObjPriority(owner->mPlayerIconObj, 0);
     SetObjParked(owner->mPlayerIconObj, FALSE);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
@@ -4019,7 +4019,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     LoadDataFileData(&data, owner->mCompleteIconFile, GetFileDataSize(&file));
     desc = FindDataFileEntry(&data, "standObjDesc");
     owner->mCompleteIconObj = new Obj(OBJ_FLAG_SUB_SCREEN);
-    SetObjDesc(owner->mCompleteIconObj, desc, 2, 1);
+    SetObjDesc(owner->mCompleteIconObj, desc, 2, TRUE);
     SetObjPriority(owner->mCompleteIconObj, 1);
     SetObjPosition(owner->mCompleteIconObj, 234, 46);
     SetObjReverseParts(owner->mCompleteIconObj, TRUE);
@@ -4302,7 +4302,7 @@ s32 MenuPlayer::UpdateMenu() {
                         case MENU_ICON_KIND_RETURN:
                             if (gModeMgr->StopMenuTint(0) != 0) {
                                 mMenuFgm.Play(SE_CLOSE_A);
-                                FadeOutMenuScreens(this, 0, 1, 10, 0);
+                                FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                                 ClosePlayerTitleIcon(this);
                                 CloseMenuIcons(&mMenuIcons, mPickedIcon, MENU_ICON_STATE_RETURN_RELEASE,
                                                MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -4318,16 +4318,16 @@ s32 MenuPlayer::UpdateMenu() {
                     switch (mPickedIcon) {
                         case MENU_ICON_KIND_MEMO:
                         case MENU_ICON_KIND_MISSION:
-                            FadeOutMenuScreens(this, 0, 1, 10, 0);
+                            FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                             break;
                         case MENU_ICON_KIND_POKE:
                         case MENU_ICON_KIND_PROFILE:
                         case MENU_ICON_KIND_JITEN:
-                            FadeOutMenuScreens(this, 1, 1, 10, 0);
+                            FadeOutMenuScreens(this, TRUE, TRUE, 10, FALSE);
                             break;
                         case MENU_ICON_KIND_CONFIG:
                         case MENU_ICON_KIND_PRIZE:
-                            FadeOutMenuScreens(this, 1, 0, 10, 0);
+                            FadeOutMenuScreens(this, TRUE, FALSE, 10, FALSE);
                             break;
                     }
                     mState = MENU_PLAYER_STATE_CLOSE;
@@ -4431,7 +4431,7 @@ s32 MenuPlayer::UpdateMenu() {
 }
 
 void MenuPlayer::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
     ClosePlayerTitleIcon(this);
     CloseMenuIcons(&mMenuIcons, 0, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
 }
@@ -4566,7 +4566,7 @@ s32 MenuPlayerNoMenu::UpdateMenu() {
 }
 
 void MenuPlayerNoMenu::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
     ClosePlayerTitleIcon(this);
 }
 
@@ -4621,7 +4621,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     LoadDataFileData(&data, mMapIconFile, GetFileDataSize(&file));
     objDesc = GetDataFileEntry(&data, 0);
     mMapIconObjs[0] = new Obj(OBJ_FLAG_LINK_AT_TAIL | OBJ_FLAG_SUB_SCREEN);
-    SetObjDesc(mMapIconObjs[0], objDesc, 5, 1);
+    SetObjDesc(mMapIconObjs[0], objDesc, 5, TRUE);
     SetObjPosition(mMapIconObjs[0], gMapIconPositions[0].mX, gMapIconPositions[0].mY);
     SetObjAnim(mMapIconObjs[0], 0);
     SetObjPriority(mMapIconObjs[0], 1);
@@ -4806,7 +4806,7 @@ s32 MenuNote::UpdateMenu() {
                 switch (mPickedIcon) {
                     case MENU_ICON_KIND_JITEN:
                         mMenuFgm.Play(SE_OPEN_B);
-                        FadeOutMenuScreens(this, 1, 1, 10, 0);
+                        FadeOutMenuScreens(this, TRUE, TRUE, 10, FALSE);
                         iconSlot = &mMenuIcons.mIcons[indexOrY];
                         if (*iconSlot != 0) {
                             indexOrY = (s16) GetObjY(&(*iconSlot)->mObj);
@@ -4825,7 +4825,7 @@ s32 MenuNote::UpdateMenu() {
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
                     case MENU_ICON_KIND_MISSION:
-                        FadeOutMenuScreens(this, 0, 1, 10, 0);
+                        FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                     case MENU_ICON_KIND_PRIZE:
                         mMenuFgm.Play(SE_OPEN_B);
                         iconSlot = &mMenuIcons.mIcons[indexOrY];
@@ -4849,7 +4849,7 @@ s32 MenuNote::UpdateMenu() {
                         break;
                     case MENU_ICON_KIND_RETURN:
                         mMenuFgm.Play(SE_CLOSE_A);
-                        FadeOutMenuScreens(this, 0, 1, 10, 0);
+                        FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                         mParams.mTitleIconX = 24;
                         mParams.mTitleIconY = -32;
                         CloseMenuIcons(&mMenuIcons, mPickedIcon, MENU_ICON_STATE_RETURN_RELEASE,
@@ -4876,7 +4876,7 @@ s32 MenuNote::UpdateMenu() {
 }
 
 void MenuNote::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
 }
 
 BOOL MenuNote::IsMenuCloseDone() {
@@ -4911,7 +4911,7 @@ s32 MenuNoteTap::UpdateMenu() {
 }
 
 void MenuNoteTap::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
 }
 
 BOOL MenuNoteTap::IsMenuCloseDone() {
@@ -4980,7 +4980,7 @@ s32 MenuMissionQuestBase::UpdateMenu() {
 }
 
 void MenuMissionQuestBase::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
 }
 
 BOOL MenuMissionQuestBase::IsMenuCloseDone() {
@@ -5327,7 +5327,7 @@ s32 MenuMission::UpdateScreen() {
                 if (mMissionId == MISSION_ID_NONE || gMissionState->mRestartScriptId <= 0) {
                     iconSlot = &mMenuIcons.mIcons[FindMenuIcon(&mMenuIcons, MENU_ICON_KIND_RETIRE)];
                     if (*iconSlot != 0) {
-                        SetMenuIconEnabled(*iconSlot, 0);
+                        SetMenuIconEnabled(*iconSlot, FALSE);
                     }
                     if (*iconSlot != 0) {
                         SetMenuIconParked(*iconSlot, 1);
@@ -5353,7 +5353,7 @@ s32 MenuMission::UpdateScreen() {
             switch (menuPick) {
                 case MENU_ICON_KIND_RETURN:
                     mState = MENU_MISSION_STATE_CLOSE;
-                    FadeOutMenuScreens(this, 0, 1, 10, 0);
+                    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                     mParams.mTitleIconX = 24;
                     mParams.mTitleIconY = -32;
                     CloseMenuIcons(&mMenuIcons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
@@ -5708,7 +5708,7 @@ s32 MenuRankingBase::UpdateMenu() {
 }
 
 void MenuRankingBase::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
     if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
         CloseMenuIcons(&mMenuIcons, 0, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
     }
@@ -5942,10 +5942,10 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
 
 void MenuSetUpBase::StartMenuClose() {
     if (mReturnMenuId == MENU_ID_PLAYER) {
-        FadeOutMenuScreens(this, 1, 0, 10, 0);
+        FadeOutMenuScreens(this, TRUE, FALSE, 10, FALSE);
         ClosePlayerTitleIcon(this);
     } else {
-        FadeOutMenuScreens(this, 0, 1, 10, 0);
+        FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
     }
 }
 
@@ -6152,7 +6152,7 @@ void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, BOOL pressed) {
     if (pressed != 0) {
         PressCursorObj(&menu->mButtonObjs[button]->mCursorObj, 2, 2, 3, 1, 1);
     } else {
-        SetCursorObjPressHold(&menu->mButtonObjs[button]->mCursorObj, 0);
+        SetCursorObjPressHold(&menu->mButtonObjs[button]->mCursorObj, FALSE);
         ClearCursorObjRestorePaletteOffset(&menu->mButtonObjs[button]->mCursorObj);
         SetCursorObjPaletteOffset(&menu->mButtonObjs[button]->mCursorObj, 0);
     }
@@ -6454,7 +6454,7 @@ s32 MenuPokemonBase::UpdateMenu() {
 }
 
 void MenuPokemonBase::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
     OpenLineScrollSplit(gLineScrollMgr, 16);
 }
 
@@ -6542,7 +6542,7 @@ MenuPokemon::~MenuPokemon() {
 }
 
 void MenuPokemon::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 20, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 20, FALSE);
     OpenLineScrollSplit(gLineScrollMgr, 16);
     if (IsAnyMenuIconUsed(&mMenuIcons)) {
         CloseMenuIcons(&mMenuIcons, 0, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -7005,7 +7005,7 @@ void MenuPokemon::SetupWazaIcons() {
         LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
         mWazaIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
-        SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
+        SetObjDesc(mWazaIconObjs[0], desc, 4, TRUE);
         for (i = 1; i < 3; i++) {
             mWazaIconObjs[i] = new Obj(*mWazaIconObjs[0]);
         }
@@ -7054,7 +7054,7 @@ void LoadPartyCountObjs(MenuPokemon *owner) {
         LoadDataFileData(&data, owner->mReleaseIconFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
         owner->mCountObjs[0] = new Obj(0);
-        SetObjDesc(owner->mCountObjs[0], desc, 2, 1);
+        SetObjDesc(owner->mCountObjs[0], desc, 2, TRUE);
         SetObjParked(owner->mCountObjs[0], FALSE);
         for (i = 1; i < 5; i++) {
             owner->mCountObjs[i] = new Obj(*owner->mCountObjs[0]);
@@ -7239,7 +7239,7 @@ MenuPokemonTap::~MenuPokemonTap() {
 }
 
 void MenuPokemonTap::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 10, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
     OpenLineScrollSplit(gLineScrollMgr, 16);
     if (IsAnyMenuIconUsed(&mMenuIcons)) {
         CloseMenuIcons(&mMenuIcons, 0, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
@@ -7288,7 +7288,7 @@ s32 MenuPokemonTap::UpdateScreen() {
                             mMenuFgm.Play(SE_TAP_A);
                             CloseMenuIcons(&mMenuIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
                                            MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
-                            FadeOutMenuScreens(this, 0, 1, 10, 0);
+                            FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                             gModeMgr->StopMenuTint(0);
                             gMenuMgr->mYesChosen = 1;
                             mState = MENU_POKEMON_TAP_STATE_CHOSEN;
@@ -7298,7 +7298,7 @@ s32 MenuPokemonTap::UpdateScreen() {
                             mMenuFgm.Play(SE_TAPCANCEL);
                             CloseMenuIcons(&mMenuIcons, (u8) iconKind, MENU_ICON_STATE_RETURN_RELEASE,
                                            MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
-                            FadeOutMenuScreens(this, 0, 1, 10, 0);
+                            FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                             mState = MENU_POKEMON_TAP_STATE_CHOSEN;
                             break;
                     }
@@ -7536,7 +7536,7 @@ void MenuPokemonTap::SetupWazaIcons() {
         LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
         mWazaIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
-        SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
+        SetObjDesc(mWazaIconObjs[0], desc, 4, TRUE);
         for (j = 1; j < 3; j++) {
             mWazaIconObjs[j] = new Obj(*mWazaIconObjs[0]);
         }
@@ -7569,7 +7569,7 @@ void MenuPokemonTap::SetupWazaIcons() {
         LoadDataFileData(&data, mNoPictureIconFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
         mNoPictureIconObj = new Obj(OBJ_FLAG_SUB_SCREEN);
-        SetObjDesc(mNoPictureIconObj, desc, 1, 1);
+        SetObjDesc(mNoPictureIconObj, desc, 1, TRUE);
         RewindObjAnim(mNoPictureIconObj);
         SetObjPriority(mNoPictureIconObj, 1);
         SetObjPosition(mNoPictureIconObj, 0, 210);
@@ -7881,7 +7881,7 @@ void MenuPokemonNewEntry::SetupWazaIcons() {
         LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
         mWazaIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
-        SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
+        SetObjDesc(mWazaIconObjs[0], desc, 4, TRUE);
         for (j = 1; j < 3; j++) {
             mWazaIconObjs[j] = new Obj(*mWazaIconObjs[0]);
         }
@@ -8149,7 +8149,7 @@ void MenuYakumono::SetupWazaIcons() {
         LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
         mWazaIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
-        SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
+        SetObjDesc(mWazaIconObjs[0], desc, 4, TRUE);
         RewindObjAnim(mWazaIconObjs[0]);
         for (i = 1; i < 12; i++) {
             mWazaIconObjs[i] = new Obj(*mWazaIconObjs[0]);
@@ -8261,7 +8261,7 @@ MenuFile::MenuFile(const MenuParams &params)
     LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
     mWazaIconObjs[0] = new Obj(32);
-    SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
+    SetObjDesc(mWazaIconObjs[0], desc, 4, TRUE);
     SetObjParked(mWazaIconObjs[0], TRUE);
     for (i = 1; i < 3; i++) {
         mWazaIconObjs[i] = new Obj(*mWazaIconObjs[0]);
@@ -8405,7 +8405,7 @@ s32 MenuFile::UpdateMenu() {
 }
 
 void MenuFile::StartMenuClose() {
-    FadeOutMenuScreens(this, 1, 1, 10, 0);
+    FadeOutMenuScreens(this, TRUE, TRUE, 10, FALSE);
     OpenLineScrollSplit(gLineScrollMgr, 16);
 }
 
@@ -8581,7 +8581,7 @@ void MenuFile::LoadFileScreen() {
     LoadDataFileData(&data, mLabelFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
     mLabelObjs[0] = new Obj(0x2800);
-    SetObjDesc(mLabelObjs[0], desc, 1, 1);
+    SetObjDesc(mLabelObjs[0], desc, 1, TRUE);
     SetObjPosition(mLabelObjs[0], 0, 200);
     SetObjPriority(mLabelObjs[0], 1);
     OpenCompressibleFile(&file, "menu/icon_zukanwaza.dat");
@@ -8591,7 +8591,7 @@ void MenuFile::LoadFileScreen() {
     LoadDataFileData(&data, mPageIconFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
     mPageIconObjs[0] = new Obj(0x2800);
-    SetObjDesc(mPageIconObjs[0], desc, 4, 1);
+    SetObjDesc(mPageIconObjs[0], desc, 4, TRUE);
     SetObjPosition(mPageIconObjs[0], 0, 200);
     SetObjPriority(mPageIconObjs[0], 1);
     SetObjParked(mPageIconObjs[0], FALSE);
@@ -8629,7 +8629,7 @@ void MenuFile::LoadFileScreen() {
     LoadDataFileData(&data, mCheckFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
     mCheckObjs[0] = new Obj(0);
-    SetObjDesc(mCheckObjs[0], desc, 1, 1);
+    SetObjDesc(mCheckObjs[0], desc, 1, TRUE);
     SetObjParked(mCheckObjs[0], TRUE);
     for (i = 1; i < 7; i++) {
         mCheckObjs[i] = new Obj(*mCheckObjs[0]);
@@ -9871,7 +9871,7 @@ void MenuFile::WaitPageSlideOut() {
             mPageState = MENU_FILE_PAGE_STATE_NONE;
             mPage = mNextPage;
             mClosePending = 1;
-            FadeOutMenuScreens(this, 1, 1, 10, 0);
+            FadeOutMenuScreens(this, TRUE, TRUE, 10, FALSE);
             OpenLineScrollSplit(gLineScrollMgr, 16);
         }
     }
@@ -11547,7 +11547,7 @@ void CaptureWinObj::LoadWindow(const char *fileName) {
         LoadDataFileData(&dataFile, mFile, GetFileDataSize(&file));
         objDesc = GetDataFileEntry(&dataFile, 0);
         mWindowObj = new Obj(0x1020);
-        SetObjDesc(mWindowObj, objDesc, 2, 1);
+        SetObjDesc(mWindowObj, objDesc, 2, TRUE);
         SetObjPriority(mWindowObj, 0);
         SetObjPosition(mWindowObj, mX, mY);
         SetObjReverseParts(mWindowObj, TRUE);
@@ -11659,7 +11659,7 @@ void CaptureTimeWinObj::LoadTimeWindow() {
         LoadDataFileData(&dataFile, mFile, GetFileDataSize(&file));
         objDesc = GetDataFileEntry(&dataFile, 0);
         mDigitObjs[0] = new Obj(0x20);
-        SetObjDesc(mDigitObjs[0], objDesc, 1, 1);
+        SetObjDesc(mDigitObjs[0], objDesc, 1, TRUE);
         SetObjPriority(mDigitObjs[0], 0);
         SetObjParked(mDigitObjs[0], TRUE);
         for (s32 i = 1; i < 5; i++) {
@@ -11762,7 +11762,7 @@ void CaptureExpWinObj::LoadExpWindow() {
         LoadDataFileData(&dataFile, mIconFile, GetFileDataSize(&file));
         objDesc = GetDataFileEntry(&dataFile, 0);
         mIconObj = new Obj(0x60);
-        SetObjDesc(mIconObj, objDesc, 3, 1);
+        SetObjDesc(mIconObj, objDesc, 3, TRUE);
         SetObjPriority(mIconObj, 0);
         SetObjPosition(mIconObj, -64, -200);
         SetObjParked(mIconObj, FALSE);
@@ -11989,7 +11989,7 @@ s32 MenuCapture::UpdateMenu() {
                         CloseMenuIcons(&menu->mMenuIcons, (u8) menu->mPickedIcon, MENU_ICON_STATE_RETURN_UNSCALED,
                                        MENU_ICON_STATE_RETURN_UNSCALED, 2, 4, 4);
                         menu->mState = MENU_CAPTURE_STATE_CLOSE;
-                        FadeOutMenuScreens(this, 0, 1, 8, 0);
+                        FadeOutMenuScreens(this, FALSE, TRUE, 8, FALSE);
                         menu->mNextMenuId = MENU_ID_POKEMON_FROM_CAPTURE;
                         SetupLineScrollSplit(gLineScrollMgr, 16, 11, 5, 127);
                         OpenLineScrollSplit(gLineScrollMgr, 16);
@@ -12043,7 +12043,7 @@ s32 MenuCapture::UpdateMenu() {
 }
 
 void MenuCapture::StartMenuClose() {
-    FadeOutMenuScreens(this, 0, 1, 16, 0);
+    FadeOutMenuScreens(this, FALSE, TRUE, 16, FALSE);
     if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
         mParams.mTitleIconX = 24;
         mParams.mTitleIconY = -32;
@@ -12642,7 +12642,7 @@ s32 MenuContest::UpdateMenu() {
 }
 
 void MenuContest::StartMenuClose() {
-    FadeOutMenuScreens(this, 1, 1, 10, 0);
+    FadeOutMenuScreens(this, TRUE, TRUE, 10, FALSE);
     mInputDisabled = 1;
 }
 
@@ -12816,7 +12816,7 @@ void LoadContestObjs(MenuContest *owner) {
     }
     if (owner->mLabelObj == NULL) {
         owner->mLabelObj = new Obj(32);
-        SetObjDesc(owner->mLabelObj, owner->mStandObjDesc, 4, 1);
+        SetObjDesc(owner->mLabelObj, owner->mStandObjDesc, 4, TRUE);
         SetObjAnim(owner->mLabelObj, 30);
         SetObjPosition(owner->mLabelObj, 128, 96);
     }
@@ -13223,7 +13223,7 @@ s32 MenuClearChecker::UpdateMenu() {
 }
 
 void MenuClearChecker::StartMenuClose() {
-    FadeOutMenuScreens(this, 1, 0, 10, 0);
+    FadeOutMenuScreens(this, TRUE, FALSE, 10, FALSE);
     mState = MENU_CLEAR_CHECKER_STATE_CLOSE;
 }
 
@@ -13236,7 +13236,7 @@ BOOL MenuClearChecker::IsMenuCloseDone() {
     return FALSE;
 }
 
-BOOL MenuClearChecker::IsClearCheckerCloseChosen(int touchX, int touchY) {
+BOOL MenuClearChecker::IsClearCheckerCloseChosen(s32 touchX, s32 touchY) {
     if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
         if (IsPointInTouchArea(&mCloseButton->mCursorObj, touchX, touchY)) {
             return TRUE;
@@ -13413,7 +13413,7 @@ void PrintClearCheckerButtonLabel(MenuClearChecker *menu) {
 }
 
 // Draws one line of the record list into a row: its title and its value, capped at the line's maximum.
-void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineIndex) {
+void PrintClearCheckerValue(MenuClearChecker *menu, s32 row, signed char lineIndex) {
     u32 value;
     u32 statId;
     u32 valueMax;
@@ -13521,7 +13521,7 @@ void UpdateClearCheckerScroll(MenuClearChecker *menu) {
     }
 }
 
-void StartClearCheckerScroll(MenuClearChecker *menu, int scrollState) {
+void StartClearCheckerScroll(MenuClearChecker *menu, s32 scrollState) {
     menu->mScrollState = scrollState;
     if (scrollState == MENU_CLEAR_CHECKER_SCROLL_STATE_PREV) {
         menu->mScrollY = 0x30;
@@ -13664,7 +13664,7 @@ s32 MenuDictionary::UpdateMenu() {
 }
 
 void MenuDictionary::StartMenuClose() {
-    FadeOutMenuScreens(this, 1, 1, 10, 0);
+    FadeOutMenuScreens(this, TRUE, TRUE, 10, FALSE);
     mParams.mTitleIconX = 24;
     mParams.mTitleIconY = -32;
 }
@@ -13887,7 +13887,7 @@ void CreateDictionaryRowButtons(MenuDictionary *menu) {
     }
     if (menu->mRowMarkObjs[0] == 0) {
         menu->mRowMarkObjs[0] = new Obj(0);
-        SetObjDesc(menu->mRowMarkObjs[0], menu->mRowMarkObjDesc, 1, 1);
+        SetObjDesc(menu->mRowMarkObjs[0], menu->mRowMarkObjDesc, 1, TRUE);
         SetObjAnim(menu->mRowMarkObjs[0], 0);
         SetObjPriority(menu->mRowMarkObjs[0], 2);
         SetObjParked(menu->mRowMarkObjs[0], TRUE);
@@ -14509,7 +14509,7 @@ MenuMgr::MenuMgr()
     mDictionaryScroll = 0;
     gMenuMgr = this;
     ClearMenuYesChosen(this);
-    SetLineScrollEnabled(gLineScrollMgr, 1);
+    SetLineScrollEnabled(gLineScrollMgr, TRUE);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
     LoadHpGaugeFiles(&mHpGauge);
     LoadMenuCompeTimer(&mCompeTimer);

@@ -90,7 +90,7 @@ static inline s32 FindInputPartyIndex(GameData *gameData, s32 player) {
 }
 
 // Finds the target that takes a touch, trying those it lands on by priority and depth; one mode skips that test.
-TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 player, u8 ignorePoint,
+TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 player, BOOL ignorePoint,
                             u8 aheadSearch) {
     TPTarget *candidates[16];
     TPTarget *candidate;

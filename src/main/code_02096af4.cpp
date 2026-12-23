@@ -46,7 +46,7 @@ KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
 void SetKeyWaitObjParked(KeyWaitObj *obj, s32 parked) {
     SetObjParked(obj, parked);
     if (parked == FALSE) {
-        SetObjDesc(obj, obj->mStandDesc, 1, 1);
+        SetObjDesc(obj, obj->mStandDesc, 1, TRUE);
     } else {
         FreeObjCharsVram(obj);
         FreeObjPaletteVram(obj);
@@ -464,7 +464,7 @@ inline void QueueBg0CharsUpload(const void *source, s32 offset, s32 size) {
 #pragma thumb on
 
 // Sets up a window on a BG: its upload functions, font, text area and colors, and the VRAM of its text and border.
-void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s32 height, s32 hasBorder) {
+void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s32 height, BOOL hasBorder) {
     BgLoadFunc screenMapFuncs[8] = {
         QueueBg0ScreenUpload,    QueueBg1ScreenUpload,    QueueBg2ScreenUpload,    QueueBg3ScreenUpload,
         QueueSubBg0ScreenUpload, QueueSubBg1ScreenUpload, QueueSubBg2ScreenUpload, QueueSubBg3ScreenUpload,

@@ -12,7 +12,7 @@
 #pragma thumb on
 
 // Passes the fade level on to the ground effect.
-void Pokemon::SetGroundEffectLevel(int level) {
+void Pokemon::SetGroundEffectLevel(s32 level) {
     if (IsLargeSize() != FALSE) {
         SetEffectAlphaMaxByIdOwner(&mAccessMap->mEffectMgr, 0xc1, this, level);
     } else if (IsSmallSize() != FALSE) {

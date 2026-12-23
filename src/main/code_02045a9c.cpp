@@ -19,7 +19,7 @@ void DrawTouchDrag(TPTargetMgr &mgr) {
     }
 }
 
-void SetDragEnabled(TPTargetMgr &mgr, s32 player, u8 enabled) {
+void SetDragEnabled(TPTargetMgr &mgr, s32 player, BOOL enabled) {
     mgr.mPlayerStates[player].mDragEnabled = enabled;
     mgr.SetDragHidden(player, enabled == 0);
 }
@@ -28,7 +28,7 @@ BOOL IsDragEnabled(TPTargetMgr *mgr, s32 player) {
     return mgr->mPlayerStates[player].mDragEnabled;
 }
 
-void SetDragVisible(TPTargetMgr &mgr, s32 player, u8 visible) {
+void SetDragVisible(TPTargetMgr &mgr, s32 player, BOOL visible) {
     mgr.mPlayerStates[player].mDragVisible = visible;
 }
 

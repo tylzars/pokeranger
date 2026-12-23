@@ -37,10 +37,10 @@ ParentTable *GetParentTable();
 struct ScannedBeacon;
 
 u8 *GetRoleTableArea();
-void SetWirelessFinished(u32 finished);
-void SetDisconnectedFlag(u32 disconnected);
-void SetConnectedFlag(u32 connected);
-u32 GetConnectedFlag();
+void SetWirelessFinished(BOOL finished);
+void SetDisconnectedFlag(BOOL disconnected);
+void SetConnectedFlag(BOOL connected);
+BOOL GetConnectedFlag();
 void SetOwnAid(u16 aid);
 ScannedBeacon *GetBeaconBuffer();
 

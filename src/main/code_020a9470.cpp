@@ -54,7 +54,7 @@ public:
         Vec3 position;
         LoadDataFile("demo/pen.dat");
         mStandDesc = FindDesc("standObjDesc");
-        SetObjDesc(this, mStandDesc, 0, 1);
+        SetObjDesc(this, mStandDesc, 0, TRUE);
         SetVec(&position, 64, 64, 0x800);
         SetObjPositionVec(this, &position);
     }

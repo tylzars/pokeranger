@@ -14,7 +14,7 @@ s32 TPTargetMgr::OnTouchPressed(s32 player, ScreenPoint *point, TPTarget *target
     return 1;
 }
 
-void TPTargetMgr::SetDragHidden(s32 playerIndex, u8 isHidden) {}
+void TPTargetMgr::SetDragHidden(s32 playerIndex, BOOL isHidden) {}
 
 void TPTargetMgr::NopAfterPlayerTouch(s32 playerIndex) {}
 
@@ -24,7 +24,7 @@ void TPTargetMgr::SetDragEndPoint(s32 playerIndex, Vec3 *point) {}
 
 void TPTargetMgr::SetDragStartPoint(s32 playerIndex, Vec3 *point) {}
 
-void TPTargetMgr::SetDragLocked(s32 playerIndex, u8 isLocked) {}
+void TPTargetMgr::SetDragLocked(s32 playerIndex, BOOL isLocked) {}
 
 void TPTargetMgr::FinishDrag(s32 playerIndex) {}
 

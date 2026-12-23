@@ -47,7 +47,7 @@ void StartMapBgAnimWrapper(MapBg *mapBg, BgAnimCommand *script);
 void StopMapBgAnim(MapBg *mapBg, BgAnimCommand *script);
 s32 StartMapBgAnimByIndex(MapBg *mapBg, s32 index);
 s32 StartMapBgAnim(MapBg *mapBg, BgAnimCommand *script);
-void SetMapBgColorsInverted(MapBg *mapBg, u8 inverted);
+void SetMapBgColorsInverted(MapBg *mapBg, BOOL inverted);
 void SetMapBgTintColor(MapBg *mapBg, u16 tintColor);
 void BuildMapBgPalette(MapBg *mapBg);
 void SetMapBgScroll(MapBg *mapBg, s32 scrollX, s32 scrollY);

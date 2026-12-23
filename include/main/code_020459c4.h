@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-char *BuildSegmentDescName(int animSet, int part);
+char *BuildSegmentDescName(s32 animSet, s32 part);

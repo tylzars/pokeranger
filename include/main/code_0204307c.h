@@ -5,14 +5,14 @@
 #include "main/code_02003260.h"
 #include "main/code_0203f27c.h"
 
-s32 ComputeLength2D(int sideX, int sideZ);
-s32 ComputeTurnStep(int fromAngle, int toAngle, int maxStep);
+s32 ComputeLength2D(s32 sideX, s32 sideZ);
+s32 ComputeTurnStep(s32 fromAngle, s32 toAngle, s32 maxStep);
 Vec3 GetAngleVector(s32 angle);
 
 extern s32 gFacingHeadings[];
 
 s32 GetFacingHeading(s32 facing);
-s32 GetPokemonHeadingQuadrant(int heading);
+s32 GetPokemonHeadingQuadrant(s32 heading);
 
 s32 RemapKind(s32 kind);
 

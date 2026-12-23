@@ -18,7 +18,7 @@ void SetObjReverseParts(Obj *obj, BOOL reverse) {
     }
 }
 
-void SetObjPosition(Obj *obj, int posX, int posY) {
+void SetObjPosition(Obj *obj, s32 posX, s32 posY) {
     obj->mX = posX;
     obj->mY = posY;
 }

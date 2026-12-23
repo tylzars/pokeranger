@@ -120,7 +120,7 @@ void Player::UpdateCurrentState() {
         mPlayerPad.mHeldInputIgnored = 1;
     }
     if (mControl != NULL && mKind == 1) {
-        gModeMgr->SetHpGaugeEnabled(0);
+        gModeMgr->SetHpGaugeEnabled(FALSE);
     }
     if (ShouldSkipUpdate(this) != FALSE) {
         return;

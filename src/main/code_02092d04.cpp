@@ -59,7 +59,7 @@ static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
 
 // Runs once a frame: the object's commands, its own timed reactions and the end of a reaction.
 void Yakumono::UpdateCurrentState() {
-    int isControlled = mControl != NULL;
+    BOOL isControlled = mControl != NULL;
     if (mSpawnsChosen == 0) {
         InitYakumonoSpawns(this);
     }
