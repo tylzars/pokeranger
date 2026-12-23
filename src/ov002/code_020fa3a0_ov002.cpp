@@ -4556,8 +4556,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     if (a->mUnk_80 != 0) {
                         StartMapBgAnim(a->mMap->mMapBg, a->mUnk_80);
                     } else if (a->mExitKind == 2) {
-                        Yakumono *p =
-                            a->mMap->GetYakumonoList()->func_ov002_021061b4();
+                        Yakumono *p = a->mMap->GetYakumonoList()->func_ov002_021061b4();
                         while (p != 0) {
                             if (p->GetCharacterId() == 130) {
                                 StartYakumonoAnim(p, 16);
@@ -6466,20 +6465,17 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 ShowMessageWithArgs(3, j, 0, 0, 0, 0);
                 p = a->mMap;
-                for (Player *r = p->GetCharacterList()->GetFirstCharacter(); r != 0;
-                     r = r->GetNextCharacter()) {
+                for (Player *r = p->GetCharacterList()->GetFirstCharacter(); r != 0; r = r->GetNextCharacter()) {
                     SetMapTint0Disabled(r, 0);
                 }
                 for (q = p->GetPokemonList()->GetFirstMapPokemon(); q != 0; q = q->GetNextMapPokemon()) {
                     SetMapTint0Disabled(q, 0);
                 }
-                for (Yakumono *y = p->GetYakumonoList()->func_ov002_021061b4(); y != 0;
-                     y = y->func_ov002_021061a8()) {
-                    SetMapTint0Disabled(y, 0);
+                for (Yakumono *s = p->GetYakumonoList()->func_ov002_021061b4(); s != 0; s = s->func_ov002_021061a8()) {
+                    SetMapTint0Disabled(s, 0);
                 }
-                for (Item *m = p->GetItemList()->GetFirstItem(); m != 0;
-                     m = m->func_ov002_02105fc0()) {
-                    SetMapTint0Disabled(m, 0);
+                for (Item *t = p->GetItemList()->GetFirstItem(); t != 0; t = t->func_ov002_02105fc0()) {
+                    SetMapTint0Disabled(t, 0);
                 }
                 SetMapBlackCover(a->mMap, 1, 120);
                 StartSubFadeToBlack(a->mModeField, 120);
@@ -7652,17 +7648,17 @@ void FieldPlayer::RequestCapture(CaptureRequest *request, u8 forced) {
 BOOL FieldPlayer::StartCapturePokemon() {
     s32 i;
     s32 j;
-    Pokemon *nullCharacter = 0;
+    Character *nullCharacter = 0;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         if (mCaptureOwner.mPokemon.mEntries[i].mHasCharacter != 0) {
-            Pokemon *x;
+            Character *x;
             if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-                x = (Pokemon *) mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
+                x = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
             } else {
                 x = nullCharacter;
             }
             if (x != 0) {
-                if (IsNotInHiddenWait(x) != 0) {
+                if (IsNotInHiddenWait((Pokemon *) x) != 0) {
                     continue;
                 }
             }
@@ -8477,7 +8473,7 @@ BOOL FieldPlayer::AddMessagePair(Pokemon *firstCharacter, Pokemon *secondCharact
 }
 
 BOOL FieldPlayer::SetHelpMessage(s32 messageId, Character *firstCharacter, Character *secondCharacter,
-                                Character *thirdCharacter) {
+                                 Character *thirdCharacter) {
     mHelpMessageId = messageId;
     mHelpMessageArg3 = firstCharacter != 0 ? firstCharacter->GetSpeciesNo() : 0;
     mHelpMessageArg4 = secondCharacter != 0 ? secondCharacter->GetSpeciesNo() : 0;

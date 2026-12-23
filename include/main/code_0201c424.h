@@ -7,6 +7,8 @@ struct ScriptMgr;
 struct Unk020f18b4B;
 
 struct MissionState {
+    s32 func_ov002_02106034();
+
     /* 00 */ s32 mMissionId;
     /* 04 */ s32 mMissionInfoIndex;
     /* 08 */ s32 mMapId;
@@ -23,8 +25,6 @@ struct MissionState {
     /* 2c */ s32 mMoveEventId;
     /* 30 */ s32 mMoveEventDistance;
     /* 34 */ Vec3 mMoveStartPosition;
-
-    s32 func_ov002_02106034();
 };
 
 class Map;

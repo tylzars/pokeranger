@@ -13,7 +13,7 @@
 
 #pragma thumb off
 
-void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *start, Vec3 *end, Pokemon *owner,
+void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *start, Vec3 *end, Character *owner,
                           s32 typeBits, u16 hitMask, s32 lifetime, s32 strength) {
     PolygonEffect *effect;
     CurveBeamParams *words;

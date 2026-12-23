@@ -425,34 +425,32 @@ void PushRecentPosition(Player *character, Vec3 *position) {
     if (character->mKind != 1) {
         return;
     }
-    count = *(u8 *) &character->mCharacterId;
-    if (count != 0 && position->x == ((RecentPosition *) ((u8 *) character + 0x55c))[count - 1].mX &&
-        position->z == ((RecentPosition *) ((u8 *) character + 0x55c))[count - 1].mZ) {
+    count = character->mUnk_55aB;
+    if (count != 0 && position->x == character->mUnk_55cB[count - 1].mX &&
+        position->z == character->mUnk_55cB[count - 1].mZ) {
         return;
     }
     if (count < 3) {
-        ((RecentPosition *) ((u8 *) character + 0x55c))[count].mX = position->x;
-        ((RecentPosition *) ((u8 *) character + 0x55c))[*(u8 *) &character->mCharacterId].mZ = position->z;
-        *(u8 *) &character->mCharacterId = *(u8 *) &character->mCharacterId + 1;
+        character->mUnk_55cB[count].mX = position->x;
+        character->mUnk_55cB[character->mUnk_55aB].mZ = position->z;
+        character->mUnk_55aB = character->mUnk_55aB + 1;
         return;
     }
     for (i = 0; i < 2; i++) {
-        ((RecentPosition *) ((u8 *) character + 0x55c))[i].mX =
-            ((RecentPosition *) ((u8 *) character + 0x55c))[i + 1].mX;
-        ((RecentPosition *) ((u8 *) character + 0x55c))[i].mZ =
-            ((RecentPosition *) ((u8 *) character + 0x55c))[i + 1].mZ;
+        character->mUnk_55cB[i].mX = character->mUnk_55cB[i + 1].mX;
+        character->mUnk_55cB[i].mZ = character->mUnk_55cB[i + 1].mZ;
     }
-    ((RecentPosition *) ((u8 *) character + 0x55c))[2].mX = position->x;
-    ((RecentPosition *) ((u8 *) character + 0x55c))[2].mZ = position->z;
+    character->mUnk_55cB[2].mX = position->x;
+    character->mUnk_55cB[2].mZ = position->z;
 }
 
 BOOL PopRecentPosition(Player *character, Vec3 *position) {
-    if (*(u8 *) &character->mCharacterId == 0) {
+    if (character->mUnk_55aB == 0) {
         return FALSE;
     }
-    *(u8 *) &character->mCharacterId = *(u8 *) &character->mCharacterId - 1;
-    position->x = ((RecentPosition *) ((u8 *) character + 0x55c))[*(u8 *) &character->mCharacterId].mX;
-    position->z = ((RecentPosition *) ((u8 *) character + 0x55c))[*(u8 *) &character->mCharacterId].mZ;
+    character->mUnk_55aB = character->mUnk_55aB - 1;
+    position->x = character->mUnk_55cB[character->mUnk_55aB].mX;
+    position->z = character->mUnk_55cB[character->mUnk_55aB].mZ;
     position->y = 0;
     return TRUE;
 }

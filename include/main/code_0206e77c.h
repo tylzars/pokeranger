@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02003260G.h"
 #include "main/code_0206f064.h"
+#include "main/code_02003260G.h"
 
 struct HitArea;
 class EffectControl;

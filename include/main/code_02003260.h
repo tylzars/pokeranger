@@ -35,6 +35,11 @@ struct CachedDataFileRef;
 struct ScriptThread;
 struct MissionState;
 
+struct RecentPosition {
+    /* 0x00 */ s32 mX;
+    /* 0x04 */ s32 mZ;
+};
+
 struct PlayerJumpData {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ u16 mUnk_02;
@@ -380,14 +385,22 @@ public:
     /* 550 */ CharacterTableRow *mCharacterData;
     /* 554 */ NpcParams *mPlayerIdOrData;
     /* 558 */ s16 mPartyIndex;
-    /* 55a */ s16 mCharacterId;
-    /* 55c */ s16 mUnk_55c;
-    /* 55e */ u16 mUnk_55e;
-    /* 560 */ s32 mSpawnId;
-    /* 564 */ u8 mUnk_564;
-    /* 565 */ u8 mUnk_565;
-    /* 566 */ u8 mUnk_566;
-    /* 567 */ u8 mUnk_567[0xd];
+    union {
+        /* 55a */ s16 mCharacterId;
+        /* 55a */ u8 mUnk_55aB;
+    };
+    union {
+        struct {
+            /* 55c */ s16 mUnk_55c;
+            /* 55e */ u16 mUnk_55e;
+            /* 560 */ s32 mSpawnId;
+            /* 564 */ u8 mUnk_564;
+            /* 565 */ u8 mUnk_565;
+            /* 566 */ u8 mUnk_566;
+            /* 567 */ u8 mUnk_567[0xd];
+        };
+        /* 55c */ RecentPosition mUnk_55cB[3];
+    };
     /* 574 */ ObjDescEntry *mObjDescs[31];
     /* 5f0 */ s32 mState;
     /* 5f4 */ StatusValues mUnk_5f4;

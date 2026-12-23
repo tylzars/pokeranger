@@ -50,7 +50,6 @@ public:
 };
 
 struct Unk020346f0D;
-class Character;
 
 class PlayerTouchState {
 public:

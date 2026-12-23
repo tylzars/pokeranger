@@ -49,7 +49,7 @@ s32 Pokemon::TryStartTalkOrScript(s32 playerIndex) {
                 case 107:
                 case 108:
                 default:
-                    if (gModeMgr->PickLineupPokemon(playerIndex, (Pokemon *) this) != 0) {
+                    if (gModeMgr->PickLineupPokemon(playerIndex, this) != 0) {
                         return 1;
                     }
                     break;

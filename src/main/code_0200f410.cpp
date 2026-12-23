@@ -457,7 +457,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if (a->mKind == 1) {
             a->mPlayerIdOrData = *(NpcParams **) &spawn->mIds;
             a->mPartyIndex = (signed char) spawn->mPlayerIndex;
-            *(u8 *) &a->mCharacterId = 0;
+            a->mUnk_55aB = 0;
             if (map != NULL && func_02012ef4_inline(map)) {
                 a->SetupRide(4, FALSE);
                 if (a->GetPlayerKind() == 0) {

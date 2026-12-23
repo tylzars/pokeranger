@@ -21,8 +21,8 @@ void SetCondition8EffectHold(Character *character, int enabled) {
             characterPosition = character->vfunc_08();
             position = *characterPosition;
             AddToVec(&position, offset);
-            SetEffectHandle(&effectHandle, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7d, character,
-                                                       &position, 0, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&effectHandle, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7d, character, &position, 0,
+                                                       0, 0xffff, 0, 0, 6));
             character->mUnk_44c.mUnk_00 = effectHandle.mUnk_00;
             character->mUnk_44c.mUnk_04 = effectHandle.mUnk_04;
         }

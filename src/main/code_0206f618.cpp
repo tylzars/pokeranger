@@ -76,8 +76,8 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
         emitter = SpawnEffect(system, sequence->mEffectId, owner, position, &sequence->mVelocity, 0, 0xffff,
                               sequence->mHitTargetMask, sequence->mHitStrength, 6);
     } else {
-        emitter = SpawnEffect(system, sequence->mEffectId, owner, position, 0, 0, 0xffff,
-                              sequence->mHitTargetMask, sequence->mHitStrength, 6);
+        emitter = SpawnEffect(system, sequence->mEffectId, owner, position, 0, 0, 0xffff, sequence->mHitTargetMask,
+                              sequence->mHitStrength, 6);
     }
     if (emitter != NULL) {
         emitter->mCullDisabled = 1;

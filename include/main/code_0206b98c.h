@@ -4,7 +4,7 @@
 
 class EffectControl;
 class EffectMgr;
-class Pokemon;
+class Character;
 class Character;
 
 void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);

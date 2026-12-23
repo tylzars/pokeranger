@@ -29,7 +29,6 @@ void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled);
 void RunPlayerTo(s32 playerIndex, Vec3 *pos);
 void TurnPlayerTo(s32 playerIndex, Character *character);
 
-
 struct Unk0210a8c0B {
     /* 00 */ s32 mUnk_00[4];
 };

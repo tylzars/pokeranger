@@ -16,11 +16,6 @@
 #include "main/code_020586a8.h"
 #include "main/code_0200cd7c.h"
 
-struct RecentPosition {
-    /* 0x00 */ s32 mX;
-    /* 0x04 */ s32 mZ;
-};
-
 BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos);
 BOOL PushPlayerOutOfCharacters(Player *character, Vec3 *newPosition, Vec3 *pushedPosition);
 BOOL PopRecentPosition(Player *character, Vec3 *position);

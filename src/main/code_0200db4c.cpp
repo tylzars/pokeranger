@@ -90,8 +90,8 @@ void SpawnSurfaceEffect(Unk0206a318C *handle, Player *character, s32 height, s32
     Map *map = character->mUnk_00;
     Vec3 offset;
     SetVec(&offset, 0, height << 9, 1);
-    SetEffectHandle(handle, SpawnEffect(&map->mEffectMgr, GetMapSurfaceEffectId(map, isRiding), character,
-                                        0, 0, &offset, 0xffff, 0, 0, 6));
+    SetEffectHandle(handle, SpawnEffect(&map->mEffectMgr, GetMapSurfaceEffectId(map, isRiding), character, 0, 0,
+                                        &offset, 0xffff, 0, 0, 6));
 }
 
 // Heading of the camera movement since the stored look-at position; FALSE when there is none.

@@ -7,12 +7,13 @@
 
 s32 gLastHitAreaId;
 
-s32 AddHitArea(HitAreaList *list, void *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale, s32 strength) {
+s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
+               s32 strength) {
     HitArea *area = list[1].mHead;
     if (area != NULL) {
         UnlinkHitArea(area, &list[1]);
         LinkHitArea(area, list);
-        SetCharacterHandle(&area->mOwner, (Character *) owner);
+        SetCharacterHandle(&area->mOwner, owner);
         area->mEffect = NULL;
         area->mHitCallback = NULL;
         if (position != NULL) {

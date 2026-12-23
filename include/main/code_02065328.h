@@ -4,8 +4,9 @@
 
 struct HitAreaList;
 
-class Pokemon;
+class Character;
 
-s32 AddHitArea(HitAreaList *list, void *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale, s32 strength);
+s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
+               s32 strength);
 
 extern s32 gLastHitAreaId;

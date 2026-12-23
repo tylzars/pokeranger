@@ -470,7 +470,7 @@ Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *p
     params.mSpawnMapId = character->GetSpawnMapId();
     params.mSpawnId = character->GetSpawnId();
     Yakumono *yakumono = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, character->mUnk_00);
-    SetSpawnSlotCharacter(character->mUnk_00->mSpawnMgr, (Character *) yakumono, character->mSpawnId);
+    SetSpawnSlotCharacter(character->mUnk_00->mSpawnMgr, yakumono, character->mSpawnId);
     yakumono->mSpawnCharacterId = character->mSpawnCharacterId;
     return yakumono;
 }
