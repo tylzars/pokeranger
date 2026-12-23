@@ -7,7 +7,7 @@
 #include "main/code_0202a088.h"
 #include "main/code_020346f0.h"
 #include "main/code_020b6508.h"
-#include "main/code_0206fd84.h"
+#include "main/code_020dc684.h"
 #include "main/code_020b4f84.h"
 #include "main/code_020b5148.h"
 #include "main/code_020b20b0.h"
@@ -46,85 +46,33 @@
 
 #pragma thumb on
 
-static const MessageColors gHighlightColorsFF07 = {2, 5, 15};
-static const MessageColors gDefaultTextColors = {1, 5, 15};
-static const MessageColors gDefaultKindHighlightColors = {1, 5, 15};
-static const MessageColors gHighlightColorsKind0 = {3, 5, 15};
-static const MessageColors gHighlightColorsKind2 = {4, 5, 15};
-static const MessageColors gHighlightColorsKind1 = {2, 5, 15};
-static char gFont10x11DatName[] = "font10x11.dat";
-static char gPtbl10x11DatName[] = "ptbl10x11.dat";
-static const MessageColors gDefaultHighlightColors = {3, 5, 15};
-MessageWindowMgr *gMessageWindowMgr;
-static char gMsgwin8CgDatName[] = "window/msgwin8_cg.dat";
-static char gMsgwin3CgDatName[] = "window/msgwin3_cg.dat";
-static char gMsgwin0ClDatName[] = "window/msgwin0_cl.dat";
-static char gMsgwin1ClDatName[] = "window/msgwin1_cl.dat";
-static char gMsgwin2CgDatName[] = "window/msgwin2_cg.dat";
-static char gMsgwin0BClDatName[] = "window/msgwin0_b_cl.dat";
-static char gMsgwin2ClDatName[] = "window/msgwin2_cl.dat";
-static char gMsgwin3ClDatName[] = "window/msgwin3_cl.dat";
-static char gMsgwin4CgDatName[] = "window/msgwin4_cg.dat";
-#pragma explicit_zero_data on
-static char gEmptyStyleFileName[] = "";
-#pragma explicit_zero_data reset
-static char gMsgwin2BClDatName[] = "window/msgwin2_b_cl.dat";
-static char gMsgwin8ClDatName[] = "window/msgwin8_cl.dat";
-static char gMsgwin5ClDatName[] = "window/msgwin5_cl.dat";
-static char gMsgwin4BClDatName[] = "window/msgwin4_b_cl.dat";
-static char gMsgwin6CgDatName[] = "window/msgwin6_cg.dat";
-static char gMsgwin5BClDatName[] = "window/msgwin5_b_cl.dat";
-static MessageFontEntry gMessageFonts[1] = {
-    {0, gFont10x11DatName, gPtbl10x11DatName, 0xa, 0xe},
-};
-static char gMsgwin6ClDatName[] = "window/msgwin6_cl.dat";
-static char gMsgwin6BClDatName[] = "window/msgwin6_b_cl.dat";
-static char gMsgwin7CgDatName[] = "window/msgwin7_cg.dat";
-static char gMsgwin7ClDatName[] = "window/msgwin7_cl.dat";
-static const MessageColors gHighlightColorsFF06 = {3, 5, 15};
-static char gMsgwin11CgDatName[] = "window/msgwin11_cg.dat";
-static char gMsgwin9CgDatName[] = "window/msgwin9_cg.dat";
-static MessageWindow *gMessageWindow;
-static char gMsgwin7BClDatName[] = "window/msgwin7_b_cl.dat";
-static char gMsgwin8BClDatName[] = "window/msgwin8_b_cl.dat";
-static char gMsgwin9ClDatName[] = "window/msgwin9_cl.dat";
-static char gMsgwin9BClDatName[] = "window/msgwin9_b_cl.dat";
-static char gMsgwin0CgDatName[] = "window/msgwin0_cg.dat";
-static char gMsgwin1CgDatName[] = "window/msgwin1_cg.dat";
 static BgLoadFunc gMessageBgLoadFuncs[8][2] = {
     QueueBg0ScreenUpload,    QueueBg0CharsUpload,    QueueBg1ScreenUpload,    QueueBg1CharsUpload,
     QueueBg2ScreenUpload,    QueueBg2CharsUpload,    QueueBg3ScreenUpload,    QueueBg3CharsUpload,
     QueueSubBg0ScreenUpload, QueueSubBg0CharsUpload, QueueSubBg1ScreenUpload, QueueSubBg1CharsUpload,
     QueueSubBg2ScreenUpload, QueueSubBg2CharsUpload, QueueSubBg3ScreenUpload, QueueSubBg3CharsUpload,
 };
-static char gMsgwin1BClDatName[] = "window/msgwin1_b_cl.dat";
-static char gMsgwin4ClDatName[] = "window/msgwin4_cl.dat";
-static char gMsgwin5CgDatName[] = "window/msgwin5_cg.dat";
-static char gMsgwin3BClDatName[] = "window/msgwin3_b_cl.dat";
-static char gMsgwin10CgDatName[] = "window/msgwin10_cg.dat";
-static char gMsgwin10BClDatName[] = "window/msgwin10_b_cl.dat";
-static char gMsgwin11BClDatName[] = "window/msgwin11_b_cl.dat";
-static char gMsgwin10ClDatName[] = "window/msgwin10_cl.dat";
-static char gMsgwin11ClDatName[] = "window/msgwin11_cl.dat";
 static MessageWindowStyle gMessageWindowStyles[17] = {
-    {gEmptyStyleFileName, gEmptyStyleFileName, gEmptyStyleFileName, 0},
-    {gMsgwin0CgDatName, gMsgwin0ClDatName, gMsgwin0BClDatName, 0},
-    {gMsgwin0CgDatName, gMsgwin0ClDatName, gMsgwin0BClDatName, 1},
-    {gMsgwin0CgDatName, gMsgwin0ClDatName, gMsgwin0BClDatName, 2},
-    {gMsgwin0CgDatName, gMsgwin0ClDatName, gMsgwin0BClDatName, 3},
-    {gMsgwin0CgDatName, gMsgwin0ClDatName, gMsgwin0BClDatName, 4},
-    {gMsgwin1CgDatName, gMsgwin1ClDatName, gMsgwin1BClDatName, 0},
-    {gMsgwin2CgDatName, gMsgwin2ClDatName, gMsgwin2BClDatName, 0},
-    {gMsgwin3CgDatName, gMsgwin3ClDatName, gMsgwin3BClDatName, 0},
-    {gMsgwin4CgDatName, gMsgwin4ClDatName, gMsgwin4BClDatName, 0},
-    {gMsgwin5CgDatName, gMsgwin5ClDatName, gMsgwin5BClDatName, 0},
-    {gMsgwin6CgDatName, gMsgwin6ClDatName, gMsgwin6BClDatName, 0},
-    {gMsgwin7CgDatName, gMsgwin7ClDatName, gMsgwin7BClDatName, 0},
-    {gMsgwin8CgDatName, gMsgwin8ClDatName, gMsgwin8BClDatName, 0},
-    {gMsgwin9CgDatName, gMsgwin9ClDatName, gMsgwin9BClDatName, 0},
-    {gMsgwin10CgDatName, gMsgwin10ClDatName, gMsgwin10BClDatName, 0},
-    {gMsgwin11CgDatName, gMsgwin11ClDatName, gMsgwin11BClDatName, 0},
+    {"", "", "", 0},
+    {"window/msgwin0_cg.dat", "window/msgwin0_cl.dat", "window/msgwin0_b_cl.dat", 0},
+    {"window/msgwin0_cg.dat", "window/msgwin0_cl.dat", "window/msgwin0_b_cl.dat", 1},
+    {"window/msgwin0_cg.dat", "window/msgwin0_cl.dat", "window/msgwin0_b_cl.dat", 2},
+    {"window/msgwin0_cg.dat", "window/msgwin0_cl.dat", "window/msgwin0_b_cl.dat", 3},
+    {"window/msgwin0_cg.dat", "window/msgwin0_cl.dat", "window/msgwin0_b_cl.dat", 4},
+    {"window/msgwin1_cg.dat", "window/msgwin1_cl.dat", "window/msgwin1_b_cl.dat", 0},
+    {"window/msgwin2_cg.dat", "window/msgwin2_cl.dat", "window/msgwin2_b_cl.dat", 0},
+    {"window/msgwin3_cg.dat", "window/msgwin3_cl.dat", "window/msgwin3_b_cl.dat", 0},
+    {"window/msgwin4_cg.dat", "window/msgwin4_cl.dat", "window/msgwin4_b_cl.dat", 0},
+    {"window/msgwin5_cg.dat", "window/msgwin5_cl.dat", "window/msgwin5_b_cl.dat", 0},
+    {"window/msgwin6_cg.dat", "window/msgwin6_cl.dat", "window/msgwin6_b_cl.dat", 0},
+    {"window/msgwin7_cg.dat", "window/msgwin7_cl.dat", "window/msgwin7_b_cl.dat", 0},
+    {"window/msgwin8_cg.dat", "window/msgwin8_cl.dat", "window/msgwin8_b_cl.dat", 0},
+    {"window/msgwin9_cg.dat", "window/msgwin9_cl.dat", "window/msgwin9_b_cl.dat", 0},
+    {"window/msgwin10_cg.dat", "window/msgwin10_cl.dat", "window/msgwin10_b_cl.dat", 0},
+    {"window/msgwin11_cg.dat", "window/msgwin11_cl.dat", "window/msgwin11_b_cl.dat", 0},
 };
+MessageWindowMgr *gMessageWindowMgr;
+static MessageWindow *gMessageWindow;
 
 void QueueMessagePlttLoad(s32 bgNumber, void *source, u32 offset, s32 size) {
     switch (bgNumber) {
@@ -252,9 +200,9 @@ MessageWindow::MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f) {
     s.mRow = d;
     s.mWidth = e;
     s.mHeight = f;
-    MessageColors t = gDefaultTextColors;
+    MessageColors t = {1, 5, 15};
     s.mTextColors = t;
-    MessageColors u = gDefaultHighlightColors;
+    MessageColors u = {3, 5, 15};
     s.mHighlightColors = u;
     s.mFontId = 0;
     s.mStyle = gGameData->mMessageWindowStyle;
@@ -287,7 +235,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     s32 i;
     FontHolder *fonts;
     s32 fontId;
-    MessageFontEntry *entry;
+    FontTableRow *entry;
     FontData *font;
     s32 size;
     const char *glyphFileName;
@@ -335,10 +283,10 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     fonts = gFontHolder;
     fontId = params->mFontId;
     if (fonts[fontId].mFont == NULL) {
-        entry = gMessageFonts;
+        entry = gMenuFontTable;
         for (i = 0; i < 1; i++) {
-            if (fontId == gMessageFonts[i].mFontId) {
-                entry = &gMessageFonts[i];
+            if (fontId == gMenuFontTable[i].mId) {
+                entry = &gMenuFontTable[i];
                 break;
             }
         }
@@ -690,28 +638,28 @@ void SetMessageTextOrigin(MessageWindow *window, u8 textX, u8 textY) {
 void MessageWindow::SetHighlightColors(s32 kind) {
     switch (kind) {
         case 0: {
-            MessageColors colors = gHighlightColorsKind0;
+            MessageColors colors = {3, 5, 15};
             mHighlightColors.mTextColor = colors.mTextColor;
             mHighlightColors.mSecondColor = colors.mSecondColor;
             mHighlightColors.mBackColor = colors.mBackColor;
             break;
         }
         case 1: {
-            MessageColors colors = gHighlightColorsKind1;
+            MessageColors colors = {2, 5, 15};
             mHighlightColors.mTextColor = colors.mTextColor;
             mHighlightColors.mSecondColor = colors.mSecondColor;
             mHighlightColors.mBackColor = colors.mBackColor;
             break;
         }
         case 2: {
-            MessageColors colors = gHighlightColorsKind2;
+            MessageColors colors = {4, 5, 15};
             mHighlightColors.mTextColor = colors.mTextColor;
             mHighlightColors.mSecondColor = colors.mSecondColor;
             mHighlightColors.mBackColor = colors.mBackColor;
             break;
         }
         default: {
-            MessageColors colors = gDefaultKindHighlightColors;
+            MessageColors colors = {1, 5, 15};
             mHighlightColors.mTextColor = colors.mTextColor;
             mHighlightColors.mSecondColor = colors.mSecondColor;
             mHighlightColors.mBackColor = colors.mBackColor;
@@ -719,10 +667,6 @@ void MessageWindow::SetHighlightColors(s32 kind) {
         }
     }
 }
-
-#pragma thumb off
-
-#pragma thumb on
 
 // Shrinks the text area, two tile rows per line (0 keeps a size); a lower window goes to the bottom.
 void MessageWindow::SetSize(s32 lineCount, s32 width) {
@@ -738,9 +682,6 @@ void MessageWindow::SetSize(s32 lineCount, s32 width) {
     }
     mWindowFlags |= MESSAGE_WINDOW_DIRTY;
 }
-#pragma thumb off
-
-#pragma thumb on
 
 void SetupMessageWindowBg(MessageWindow *window, u32 bgNum) {
     window->ReleaseVram(TRUE);
@@ -749,10 +690,6 @@ void SetupMessageWindowBg(MessageWindow *window, u32 bgNum) {
     window->InitTextVram(window->mWidth, window->mHeight);
     window->LoadStyle();
 }
-
-#pragma thumb off
-
-#pragma thumb on
 
 struct MessageColorsView {
     /* 00 */ u32 mUnk_00[3];
@@ -785,8 +722,8 @@ void MessageWindow::ExecCodes() {
         mKeyDownFrames = 0;
         mKeyDownEnabled = TRUE;
     }
-    MessageColors colorsFF06 = gHighlightColorsFF06;
-    MessageColors colorsFF07 = gHighlightColorsFF07;
+    MessageColors colorsFF06 = {3, 5, 15};
+    MessageColors colorsFF07 = {2, 5, 15};
     while (mPrintTimer == 0) {
         code = *mNextCode;
         switch (code) {
@@ -901,16 +838,16 @@ void MessageWindow::ExecCodes() {
                 mNextCode = mNextCode + 1;
                 break;
             case MSG_CODE_COLORS_FF01:
-                SetMessageColors(this, *(MessageColors *) &gMessageColorsFF01);
+                SetMessageColors(this, (MessageColors){2, 5, 15});
                 break;
             case MSG_CODE_COLORS_FF02:
-                SetMessageColors(this, *(MessageColors *) &gMessageColorsFF02);
+                SetMessageColors(this, (MessageColors){4, 5, 15});
                 break;
             case MSG_CODE_COLORS_FF03:
-                SetMessageColors(this, *(MessageColors *) &gMessageColorsFF03);
+                SetMessageColors(this, (MessageColors){3, 5, 15});
                 break;
             case MSG_CODE_COLORS_FF04:
-                SetMessageColors(this, *(MessageColors *) &gMessageColorsFF04);
+                SetMessageColors(this, (MessageColors){6, 7, 15});
                 break;
             case MSG_CODE_TEXT_COLORS:
                 SetMessageColors(this, mTextColors);
@@ -988,15 +925,6 @@ void MessageWindow::ExecCodes() {
         mWindowFlags = mWindowFlags | MESSAGE_WINDOW_DIRTY;
     }
 }
-
-const MessageColors gMessageColorsFF03 = {3, 5, 15};
-const MessageColors gMessageColorsFF01 = {2, 5, 15};
-const MessageColors gMessageColorsFF02 = {4, 5, 15};
-const MessageColors gMessageColorsFF04 = {6, 7, 15};
-
-#pragma thumb off
-
-#pragma thumb on
 
 void ReadBlinkText(MessageWindow *window, u16 **source) {
     window->mBlinkFrameCount = **source;
@@ -1388,10 +1316,6 @@ u32 FindOrLoadFontPaletteNumber(MessageWindowMgr *mgr, u32 bgNum, s32 useFirst) 
     return (*mgr->mSubFontBPaletteBlock)->mStart >> 5;
 }
 
-#pragma thumb off
-
-#pragma thumb on
-
 void RemoveMessageWindow(MessageWindowMgr *mgr, MessageWindow *window) {
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -1411,10 +1335,6 @@ MessageWindow *FindMessageWindowByKind(MessageWindowMgr *mgr, u8 kind) {
     }
     return NULL;
 }
-
-#pragma thumb off
-
-#pragma thumb on
 
 void RequestMessageForceDraw(MessageWindowMgr *mgr, s32 bgNum) {
     s32 i;

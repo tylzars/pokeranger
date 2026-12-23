@@ -85,15 +85,6 @@ struct MessageWindowParams {
     /* 0x30 */ s32 mStyle;
 };
 
-struct MessageFontEntry {
-    /* 0x00 */ u32 mFontId;
-    /* 0x04 */ const char *mGlyphFileName;
-    /* 0x08 */ const char *mWidthFileName;
-    /* 0x0c */ u8 mCellWidth;
-    /* 0x0d */ u8 mGlyphHeight;
-    /* 0x0e */ u8 pad_0e[0x2];
-};
-
 // MessageWindowObject kinds with a drawing file of their own
 #define MESSAGE_OBJECT_NEXT_MSG 1
 #define MESSAGE_OBJECT_MSG_ICON 2
@@ -119,15 +110,6 @@ public:
 MessageWindowObject *FindMessageObjectByKind(MessageWindowObject *object, s32 kind);
 void SetMessageObjectPosition(Obj *object, s32 x, s32 y);
 void QueueMessagePlttLoad(s32 bgNumber, void *source, u32 offset, s32 size);
-
-class MessageString {
-public:
-    MessageString() {
-        ResetMessageArgs(&mArgs);
-    }
-
-    /* 00 */ MessageArgs mArgs;
-};
 
 class MessageWindow : public MessageString, public MessageBitmap {
 public:
@@ -210,8 +192,3 @@ public:
     /* 108 */ u8 mChoice;
     /* 109 */ u8 mTouchDisabled;
 };
-
-extern const MessageColors gMessageColorsFF01;
-extern const MessageColors gMessageColorsFF02;
-extern const MessageColors gMessageColorsFF03;
-extern const MessageColors gMessageColorsFF04;

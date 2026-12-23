@@ -93,7 +93,7 @@ static u32 gNameselectLineTextIds[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0
 static CharVariantRange gFirstVariantRanges[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
-static MenuFontRow gNameselectFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
+static FontTableRow gNameselectFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 static u32 gNameselectKeyTextIds[] = {0xce0010};
 static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
 // Not copied, as NameselectSetString.mPage stays 0.
@@ -760,10 +760,10 @@ void MenuNameselectBase::PrintLines() {
     CompressibleFile f2;
     FontHolder *fontSlot;
     FontHolder *nameFontSlot;
-    MenuFontRow *fontRow;
-    MenuFontRow *row;
-    MenuFontRow *nameFontRow;
-    MenuFontRow *nameRow;
+    FontTableRow *fontRow;
+    FontTableRow *row;
+    FontTableRow *nameFontRow;
+    FontTableRow *nameRow;
     FontData *fontData;
     FontData *nameFontData;
     const char *widthPath;

@@ -22,33 +22,7 @@
 #include "arena_cache_init_2.h"
 #include "main/code_020b5504.h"
 #include "main/code_020b7ce0.h"
-
-static const s32 data_02000b88_a[4] = {0xc00, -0xc00, -0x1000, 0x1000};
-
-struct Unk02000b88F {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ const char *mUnk_04;
-    /* 08 */ const char *mUnk_08;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-};
-
-static Unk02000b88F data_02000b88_b[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
-
-inline char *func_020e3ec4_inline(s32 a) {
-    static char *gAnchorStems[17] = {
-        "normal", "kakutou", "doku",  "jimen", "hikou", "musi", "iwa",    "normal", "normal",
-        "honoo",  "mizu",    "denki", "kusa",  "koori", "esp",  "normal", "aku",
-    };
-    return gAnchorStems[a];
-}
-
-inline s32 func_020dc684_inline(s32 a) {
-    static const u8 gFlashPaletteNumbers[18] = {0, 0, 1, 0, 2, 0, 0, 3, 0, 4, 5, 6, 7, 8, 9, 0, 10, 0};
-    return gFlashPaletteNumbers[a];
-}
-
-static const s32 data_02000b88_c[3] = {0};
+#include "main/code_020dc684.h"
 
 #pragma push
 #pragma thumb off
@@ -99,8 +73,8 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
                 UpdateSound();
             }
             if (resetArmed != 0) {
-                if (((u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff) &
-                     SOFT_RESET_KEYS) == SOFT_RESET_KEYS &&
+                if (((u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff) & SOFT_RESET_KEYS) ==
+                        SOFT_RESET_KEYS &&
                     IsResetAllowed(system) != 0) {
                     if (system->mResetCallback != NULL) {
                         system->mResetCallback();
@@ -110,8 +84,8 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
                     resetArmed = zeroArmed;
                 }
             } else {
-                if (((u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff) &
-                     SOFT_RESET_KEYS) != SOFT_RESET_KEYS) {
+                if (((u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff) & SOFT_RESET_KEYS) !=
+                    SOFT_RESET_KEYS) {
                     resetArmed = TRUE;
                 }
             }

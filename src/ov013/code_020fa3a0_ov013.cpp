@@ -243,7 +243,7 @@ static Unk0210570cB data_ov013_02107c18[54] = {
     {0, 4, 0, 0},       {1, 4, 4096, 4096}, {0, 4, 0, 0},       {6, 0, 0, 0},
 };
 
-static MenuFontRow data_ov013_0210718c[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
+static FontTableRow data_ov013_0210718c[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
 
 static Unk0210570cB *data_ov013_02107260[] = {
     data_ov013_02107778, data_ov013_021078d4, data_ov013_02107c18,
@@ -267,8 +267,8 @@ static inline FontHolder *LoadCommuFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *row;
-    MenuFontRow *candidate;
+    FontTableRow *row;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;

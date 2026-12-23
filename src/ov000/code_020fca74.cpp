@@ -1206,11 +1206,7 @@ void DrawTitleFade(BOOL isBlack, s16 strength) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     s32 alpha = MUL_FIXED12_ROUNDED(strength, 31);
-    s32 *limit = &gFadeAlphaMax;
-    if (*limit >= alpha) {
-        limit = &alpha;
-    }
-    s16 clamped = *limit;
+    s16 clamped = TitleMin(gFadeAlphaMax, alpha);
     if (clamped != 0) {
         reg_G3_POLYGON_ATTR = (clamped << 16) | 0x0a0000c0;
         reg_G3_BEGIN_VTXS = 1;

@@ -2,15 +2,6 @@
 
 #include "types.h"
 
-struct DictionaryFontRow {
-    /* 00 */ s32 mId;
-    /* 04 */ const char *mGlyphFileName;
-    /* 08 */ const char *mWidthFileName;
-    /* 0c */ u8 mCellWidth;
-    /* 0d */ u8 mGlyphHeight;
-    /* 0e */ u8 pad_0e[0x2];
-};
-
 #include "main/code_0206fd84.h"
 #include "main/code_0202c330.h"
 #include "main/code_02064648.h"

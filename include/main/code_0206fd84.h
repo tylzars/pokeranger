@@ -1015,15 +1015,6 @@ public:
 
 struct CallQueue;
 
-struct MenuFontRow {
-    /* 00 */ s32 mId;
-    /* 04 */ const char *mGlyphFileName;
-    /* 08 */ const char *mWidthFileName;
-    /* 0c */ u8 mCellWidth;
-    /* 0d */ u8 mGlyphHeight;
-    /* 0e */ u8 mUnk_0e[2];
-};
-
 struct UnkStruct_020ea990 {
     /* 00 */ const char *mUnk_00;
     /* 04 */ s32 mUnk_04;

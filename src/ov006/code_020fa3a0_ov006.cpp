@@ -4,7 +4,7 @@
 #include "main/code_02001af4.h"
 #include "main/code_020148d4.h"
 #include "main/code_02001184.h"
-#include "main/code_0206fd84.h"
+#include "main/code_020e89dc.h"
 #include "main/code_020af688.h"
 #include "main/code_020b090c.h"
 #include "main/code_020b1064.h"
@@ -40,9 +40,6 @@
 #pragma thumb on
 
 static u16 gLetterPalette[] = {0, 0x7fff, 0x318c, 0x7fff};
-static char gLetterPtblDatName[] = "ptbl10x11.dat";
-static char gLetterFontDatName[] = "font10x11.dat";
-static FontTableRow gLetterFontTable[] = {{0, gLetterFontDatName, gLetterPtblDatName, 10, 14}};
 static ModeLetter *gModeLetter;
 static s32 gLetterScrollY;
 
@@ -119,10 +116,10 @@ ModeLetter::ModeLetter() {
     TextPrinter printer;
     SetTextSpacing(&printer, 0, 0);
     if (font.mFont == NULL) {
-        FontTableRow *fontEntry = gLetterFontTable;
+        FontTableRow *fontEntry = gMenuFontTable;
         FontData *fontData;
         for (i = 0; i < 1; i++) {
-            FontTableRow *candidate = &gLetterFontTable[i];
+            FontTableRow *candidate = &gMenuFontTable[i];
             if (0 == candidate->mId) {
                 fontEntry = candidate;
                 break;

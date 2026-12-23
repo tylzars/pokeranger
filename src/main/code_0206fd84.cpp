@@ -216,7 +216,7 @@ static MapIconPosition gMapIconPositions[21] = {
     {0x64, 0x84}, {0x64, 0x6c}, {0x64, 0x4c}, {0x68, 0x3c}, {0x6d, 0x27}, {0x62, 0x17}, {0x78, 0x17},
 };
 static const char *data_020e8580[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
-static MenuFontRow gMenuFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0xa, 0xe, {0, 0}}};
+static FontTableRow gMenuFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0xa, 0xe, {0, 0}}};
 static const char *data_020e9514[19] = {
     data_020e9094,
     "menubg/menu_capture3_fPalt.dat",
@@ -3015,12 +3015,12 @@ void MenuMiniMapNormal::PrintSummary() {
     s32 j;
     u32 n;
     u32 *p;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     FontData *q;
     const char *u;
-    MenuFontRow *e1;
-    MenuFontRow *h1;
+    FontTableRow *e1;
+    FontTableRow *h1;
     FontData *q1;
     const char *u1;
     s32 j1;
@@ -3156,8 +3156,8 @@ s32 MenuMiniMapNormal::PrintList(s32 b) {
     u16 *w;
     u16 *x;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     FontData *q;
     const char *u;
     const char *v;
@@ -3364,12 +3364,12 @@ void MenuMiniMapCapture::PrintSummary() {
     s32 j;
     u32 n;
     u32 *p;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     FontData *q;
     const char *u;
-    MenuFontRow *e1;
-    MenuFontRow *h1;
+    FontTableRow *e1;
+    FontTableRow *h1;
     FontData *q1;
     const char *u1;
     s32 j1;
@@ -3507,8 +3507,8 @@ s32 MenuMiniMapCapture::PrintList(s32 b) {
     s32 j;
     u32 k;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     FontData *q;
     const char *u;
     const char *v;
@@ -3818,8 +3818,8 @@ void PrintPlayerData(MenuPlayerSub *a) {
     u32 r4;
     u32 q2;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     s32 i;
     FontData *r;
     CompressibleFile f;
@@ -4463,8 +4463,8 @@ void MenuNoteBase::PrintPlaceName() {
     u32 n;
     const char *u;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     s32 i;
     FontData *r;
     SetTextBuffer(&mTextPrinter, 14, 2, mTextPixels);
@@ -4520,8 +4520,8 @@ static inline u32 GetNoteBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-MenuNote::MenuNote(const Unk020737c8D &param_1) : MenuNoteBase(param_1), mToumeiFile(0), mToumeiBg(0),
-                                                    mMenuIcons(0, 3) {
+MenuNote::MenuNote(const Unk020737c8D &param_1)
+    : MenuNoteBase(param_1), mToumeiFile(0), mToumeiBg(0), mMenuIcons(0, 3) {
     DataFile a;
     CompressibleFile f;
     BgDesc *b;
@@ -4808,8 +4808,8 @@ void MenuMissionQuestBase::PrintDetail() {
     u16 *e;
     MissionData *w;
     FontHolder *g;
-    MenuFontRow *h;
-    MenuFontRow *j;
+    FontTableRow *h;
+    FontTableRow *j;
     s32 i;
     s32 k;
     s32 m;
@@ -5335,8 +5335,8 @@ s32 MenuRangerTest::HasMission() {
 
 void MenuRangerTest::PrintDetail() {
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     s32 i;
     FontData *r;
     CompressibleFile f;
@@ -5472,12 +5472,12 @@ static inline BOOL IsSetUpHeadingFontFileOpen(CompressibleFile *file) {
 
 static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32 widthMaxSize, s32 closedResult) {
     CompressibleFile file;
-    MenuFontRow *fontRow;
+    FontTableRow *fontRow;
     const char *widthFileName;
     const char *glyphFileName;
     u32 size;
     FontHolder *holder;
-    MenuFontRow *candidate;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -5522,8 +5522,8 @@ static inline FontHolder *LoadSetUpHeadingFont() {
     const char *glyphFileName;
     u32 size;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -6452,8 +6452,8 @@ static inline u32 GetPokemonMenuBufferSize(CompressibleFile *file, s32 count) {
 }
 
 static inline void LoadPokemonMenuFontHolder(FontHolder *holder) {
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     FontData *font;
     CompressibleFile file;
     s32 i;
@@ -6821,8 +6821,7 @@ void MenuPokemon::PrintProfile() {
         mUnk_0014.mDetailsHidden == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mSpecies;
         AppendMenuMessageAt(0, b,
-                            data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mLineType],
-                            1);
+                            data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mCaptureParams->mLineType], 1);
         PrintText(&mTextPrinter, b);
     } else {
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -7006,8 +7005,8 @@ static inline FontHolder *LoadPokemonTapFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -7047,8 +7046,8 @@ static inline FontHolder *LoadPokemonTapFont() {
 }
 
 static inline void LoadPokemonTapFontHolder(FontHolder *holder) {
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     FontData *font;
     CompressibleFile file;
     s32 i;
@@ -7634,8 +7633,8 @@ static inline FontHolder *LoadNewEntryFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -8142,8 +8141,8 @@ static inline FontHolder *LoadYakumonoMenuFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -9650,8 +9649,8 @@ static inline FontHolder *LoadFilePageLabelFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -10167,8 +10166,8 @@ static inline FontHolder *LoadFileTitleFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -10325,7 +10324,7 @@ static inline void SetFileRowTextBuffer(TextPrinter *printer, u8 *buffer, u32 ti
     SetTextBuffer(printer, 19, 2, (u32 *) (buffer + tile));
 }
 
-static inline FontData *CreateFileRowFont(MenuFontRow *fontRow) {
+static inline FontData *CreateFileRowFont(FontTableRow *fontRow) {
     CompressibleFile file;
     u32 size;
     const char *glyphFileName;
@@ -10356,8 +10355,8 @@ static inline FontData *CreateFileRowFont(MenuFontRow *fontRow) {
 
 static inline FontHolder *LoadFileRowFont() {
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     holder = gFontHolder;
     if (holder->mFont == 0) {
@@ -11190,7 +11189,7 @@ static inline BOOL IsFilePokemonFontFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline FontData *CreateFilePokemonFont(MenuFontRow *fontRow) {
+static inline FontData *CreateFilePokemonFont(FontTableRow *fontRow) {
     CompressibleFile file;
     u32 size;
     const char *glyphFileName;
@@ -11221,8 +11220,8 @@ static inline FontData *CreateFilePokemonFont(MenuFontRow *fontRow) {
 
 static inline FontHolder *LoadFilePokemonFont() {
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     holder = gFontHolder;
     if (holder->mFont == 0) {
@@ -11445,8 +11444,8 @@ static inline FontHolder *LoadFileYakumonoFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -12342,8 +12341,8 @@ static inline FontHolder *LoadCaptureTextFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -12976,7 +12975,7 @@ static inline u32 GetContestBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline FontData *CreateContestFont(MenuFontRow *fontRow) {
+static inline FontData *CreateContestFont(FontTableRow *fontRow) {
     CompressibleFile file;
     u32 size;
     const char *glyphFileName;
@@ -13007,8 +13006,8 @@ static inline FontData *CreateContestFont(MenuFontRow *fontRow) {
 
 static inline FontHolder *LoadContestFont() {
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     holder = gFontHolder;
     if (holder->mFont == 0) {
@@ -13639,8 +13638,8 @@ static inline FontHolder *LoadClearCheckerFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *fontRow;
-    MenuFontRow *candidate;
+    FontTableRow *fontRow;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
@@ -14411,8 +14410,8 @@ void PrintDictionaryTitle(MenuDictionary *a, u16 *b) {
     u32 n;
     const char *u;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     s32 i;
     const char *s;
     FontData *r;
@@ -14471,10 +14470,10 @@ void PrintDictionaryBody(MenuDictionary *a, u16 *b) {
     void *w;
     CompressibleFile f;
     CompressibleFile f2;
-    MenuFontRow *e;
-    MenuFontRow *e2;
-    MenuFontRow *h;
-    MenuFontRow *h2;
+    FontTableRow *e;
+    FontTableRow *e2;
+    FontTableRow *h;
+    FontTableRow *h2;
     s32 m;
     s32 m2;
     const char *s;
@@ -14609,8 +14608,8 @@ void PrintDictionaryListText(MenuDictionary *a, u16 *b) {
     u32 n;
     const char *u;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     s32 i;
     const char *s;
     FontData *r;
@@ -14666,8 +14665,8 @@ void PrintDictionaryButtonLabel(MenuDictionary *a) {
     u32 n;
     const char *u;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     s32 i;
     const char *s;
     FontData *r;
@@ -14721,8 +14720,8 @@ void PrintDictionaryRow(MenuDictionary *a, s32 b, u16 *c) {
     u32 n;
     const char *u;
     FontHolder *g;
-    MenuFontRow *e;
-    MenuFontRow *h;
+    FontTableRow *e;
+    FontTableRow *h;
     s32 i;
     const char *s;
     s32 e2;

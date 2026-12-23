@@ -1,6 +1,6 @@
 #include "ov014/code_020fa3a0_ov014.h"
 #include "main/code_02006e80.h"
-#include "main/code_0206fd84.h"
+#include "main/code_020e89dc.h"
 #include "main/code_0201f034.h"
 #include "main/code_0201dba4.h"
 #include "main/code_0201ca90.h"
@@ -71,7 +71,6 @@ inline BgMgr::~BgMgr() {
     gBgMgr = NULL;
 }
 
-static DictionaryFontRow gDictionaryFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 static const char *gDictionarySubBgNames[66] = {"mainmenu/ziten_hyousi_BG.dat", "mainmenu/ziten_BG.dat"};
 
 #pragma thumb on
@@ -102,15 +101,15 @@ static inline FontHolder *LoadDictionaryFont() {
     const char *tableName;
     const char *fontName;
     FontHolder *font;
-    DictionaryFontRow *fontEntry;
-    DictionaryFontRow *candidate;
+    FontTableRow *fontEntry;
+    FontTableRow *candidate;
     s32 i;
     FontData *fontData;
     font = gFontHolder;
     if (font->mFont == NULL) {
-        fontEntry = gDictionaryFontTable;
+        fontEntry = gMenuFontTable;
         for (i = 0; i < 1; i++) {
-            candidate = &gDictionaryFontTable[i];
+            candidate = &gMenuFontTable[i];
             if (candidate->mId == 0) {
                 fontEntry = candidate;
                 break;
@@ -441,7 +440,6 @@ void ModeDictionary::LoadSubBgByIndex(u32 index) {
 }
 
 void ModeDictionary::LoadListObjs() {
-    const char *descName;
     DataFile pack;
     CompressibleFile file;
     s32 i;
@@ -464,7 +462,7 @@ void ModeDictionary::LoadListObjs() {
         ReadFileData(&file, mRowButtonFile, 0);
         DC_FlushRange(mRowButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRowButtonFile, GetFileDataSize(&file));
-        mRowButtonDesc = FindDataFileEntry(&pack, descName = "standObjDesc");
+        mRowButtonDesc = FindDataFileEntry(&pack, "standObjDesc");
     }
     if (mRowButtons[0] == NULL) {
         button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
@@ -493,7 +491,7 @@ void ModeDictionary::LoadListObjs() {
         ReadFileData(&file, mUnreadMarkFile, 0);
         DC_FlushRange(mUnreadMarkFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mUnreadMarkFile, GetFileDataSize(&file));
-        mUnreadMarkDesc = FindDataFileEntry(&pack, descName);
+        mUnreadMarkDesc = FindDataFileEntry(&pack, "standObjDesc");
     }
     if (mUnreadMarks[0] == NULL) {
         mUnreadMarks[0] = new Obj(0);
@@ -515,7 +513,7 @@ void ModeDictionary::LoadListObjs() {
         ReadFileData(&file, mBackButtonFile, 0);
         DC_FlushRange(mBackButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mBackButtonFile, GetFileDataSize(&file));
-        mBackButtonDesc = FindDataFileEntry(&pack, descName);
+        mBackButtonDesc = FindDataFileEntry(&pack, "standObjDesc");
     }
     if (mBackButton == NULL) {
         button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
@@ -600,10 +598,10 @@ void ModeDictionary::PrintBody(u16 *text) {
     s32 length;
     CompressibleFile file;
     CompressibleFile file2;
-    DictionaryFontRow *fontEntry;
-    DictionaryFontRow *fontEntry2;
-    DictionaryFontRow *candidate;
-    DictionaryFontRow *candidate2;
+    FontTableRow *fontEntry;
+    FontTableRow *fontEntry2;
+    FontTableRow *candidate;
+    FontTableRow *candidate2;
     s32 fontIndex;
     s32 fontIndex2;
     const char *tableName;
@@ -629,9 +627,9 @@ void ModeDictionary::PrintBody(u16 *text) {
             SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
             font = gFontHolder;
             if (font->mFont == NULL) {
-                fontEntry = gDictionaryFontTable;
+                fontEntry = gMenuFontTable;
                 for (fontIndex = 0; fontIndex < 1; fontIndex++) {
-                    candidate = &gDictionaryFontTable[fontIndex];
+                    candidate = &gMenuFontTable[fontIndex];
                     if (candidate->mId == 0) {
                         fontEntry = candidate;
                         break;
@@ -686,9 +684,9 @@ void ModeDictionary::PrintBody(u16 *text) {
         SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
         font2 = gFontHolder;
         if (font2->mFont == NULL) {
-            fontEntry2 = gDictionaryFontTable;
+            fontEntry2 = gMenuFontTable;
             for (fontIndex2 = 0; fontIndex2 < 1; fontIndex2++) {
-                candidate2 = &gDictionaryFontTable[fontIndex2];
+                candidate2 = &gMenuFontTable[fontIndex2];
                 if (candidate2->mId == 0) {
                     fontEntry2 = candidate2;
                     break;

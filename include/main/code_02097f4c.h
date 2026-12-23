@@ -140,3 +140,12 @@ void ResetMessageArgs(MessageArgs *args);
 void CopyAsciiText(u16 *dest, char *source);
 const char *GetTextFilePath(u32 textId);
 void FixNameCase(u16 *name);
+
+class MessageString {
+public:
+    MessageString() {
+        ResetMessageArgs(&mArgs);
+    }
+
+    /* 00 */ MessageArgs mArgs;
+};

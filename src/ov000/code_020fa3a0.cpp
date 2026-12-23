@@ -1,5 +1,5 @@
 #include "ov000/code_020fa3a0.h"
-#include "main/code_0206fd84.h"
+#include "main/code_020dc684.h"
 #include "main/code_020b1064.h"
 #include "main/code_02006e80.h"
 #include "main/code_0202c370.h"
@@ -100,9 +100,9 @@
 #define FILE_CHOICE_SET_UP 3
 #define FILE_CHOICE_COMMU 4
 
-static const MessageColors gFileMenuHighlightColors = {3, 5, 15};
 static const MessageColors gFileMenuTextColors = {1, 5, 15};
-static MenuFontRow gTitleFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
+static const MessageColors gFileMenuHighlightColors = {3, 5, 15};
+static ModeTitle *gModeTitle;
 static FileMenuItem gFileMenuNewCommu[4] = {
     {0, 4, FILE_CHOICE_NEW_GAME, 0, 0, 0},
     {0, 4, FILE_CHOICE_COMMU, 3, 0x28, 0x38},
@@ -129,7 +129,6 @@ static FileMenuItem gFileMenuSave[4] = {
 };
 static FileMenuItem *gFileMenuTables[4] = {gFileMenuNewCommu, gFileMenuSaveCommu, gFileMenuNew, gFileMenuSave};
 static s32 gFileMenuTextIds[5] = {0xd40080, 0xd40088, 0xd40082, 0xd40083, 0xd40084};
-static ModeTitle *gModeTitle;
 
 BOOL ModeTitleMsgWindow::ContainsPoint(s32 x, s32 y) {
     if (mTouchDisabled == 0) {
@@ -939,15 +938,15 @@ static inline FontHolder *LoadFileSelectFont() {
     const char *widthFileName;
     const char *glyphFileName;
     FontHolder *holder;
-    MenuFontRow *row;
-    MenuFontRow *candidate;
+    FontTableRow *row;
+    FontTableRow *candidate;
     s32 i;
     FontData *font;
     holder = gFontHolder;
     if (holder->mFont == NULL) {
-        row = gTitleFontTable;
+        row = gMenuFontTable;
         for (i = 0; i < 1; i++) {
-            candidate = &gTitleFontTable[i];
+            candidate = &gMenuFontTable[i];
             if (candidate->mId == 0) {
                 row = candidate;
                 break;
@@ -1113,7 +1112,6 @@ void MenuFileSelect::LoadIcons() {
     s32 i;
     s32 missionId;
     u8 *desc;
-    const char *standName;
     ClearDataFile(&data);
     InitFile(&file);
     if (mMenuKind == FILE_MENU_KIND_SAVE || mMenuKind == FILE_MENU_KIND_SAVE_COMMU) {
@@ -1124,7 +1122,7 @@ void MenuFileSelect::LoadIcons() {
                 ReadFileData(&file, mRankIconFile, 0);
                 DC_FlushRange(mRankIconFile, GetFileDataSize(&file));
                 LoadDataFileData(&data, mRankIconFile, GetFileDataSize(&file));
-                desc = FindDataFileEntry(&data, standName = "standObjDesc");
+                desc = FindDataFileEntry(&data, "standObjDesc");
                 mRankIcons[0] = new Obj(32);
                 SetObjDesc(mRankIcons[0], desc, 0, 1);
                 SetObjAnim(mRankIcons[0], 0);
@@ -1190,7 +1188,7 @@ void MenuFileSelect::LoadIcons() {
         ReadFileData(&file, mSaveIconFile, 0);
         DC_FlushRange(mSaveIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mSaveIconFile, GetFileDataSize(&file));
-        desc = FindDataFileEntry(&data, standName);
+        desc = FindDataFileEntry(&data, "standObjDesc");
         mSaveIcon = new Obj(32);
         SetObjDesc(mSaveIcon, desc, 0, 1);
         SetObjAnim(mSaveIcon, 0);
@@ -1204,7 +1202,7 @@ void MenuFileSelect::LoadIcons() {
         ReadFileData(&file, mSaveSelectIconFile, 0);
         DC_FlushRange(mSaveSelectIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mSaveSelectIconFile, GetFileDataSize(&file));
-        desc = FindDataFileEntry(&data, standName);
+        desc = FindDataFileEntry(&data, "standObjDesc");
         mSaveSelectIcon = new Obj(32);
         SetObjDesc(mSaveSelectIcon, desc, 0, 1);
         SetObjAnim(mSaveSelectIcon, 0);
