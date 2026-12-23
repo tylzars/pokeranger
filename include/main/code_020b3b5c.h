@@ -20,8 +20,7 @@ struct PackedTime {
 
 // Directory record of one save file; each file keeps mCopyCount rotating copies.
 struct SaveFileEntry {
-    /* 00 */ s8 mName;
-    /* 01 */ u8 pad_01[0x1b];
+    /* 00 */ char mName[0x1c];
     /* 1c */ u16 mFlags;
     /* 1e */ u16 mCopyCount;
     /* 20 */ s32 mOffset;
@@ -32,10 +31,10 @@ struct SaveFileEntry {
 
 // Scrambled, checksummed block at the start of backup memory, followed by the file entries.
 struct SaveDirectory {
-    /* 00 */ u8 mMagic[8];
-    /* 08 */ u8 mTag[4];
+    /* 00 */ char mMagic[8];
+    /* 08 */ char mTag[4];
     /* 0c */ u32 mKey;
-    /* 10 */ s32 mCrc;
+    /* 10 */ u32 mCrc;
     /* 14 */ PackedTime mTime;
     /* 18 */ PackedDate mDate;
     /* 1a */ u16 mSaveCount;
@@ -48,8 +47,8 @@ struct SaveDirectory {
 struct SaveCopyHeader {
     /* 00 */ u32 mKey;
     /* 04 */ u32 mDataCrc;
-    /* 08 */ s32 mTime;
-    /* 0c */ u16 mDate;
+    /* 08 */ PackedTime mTime;
+    /* 0c */ PackedDate mDate;
     /* 0e */ u16 mSaveCount;
     /* 10 */ u32 mSequence;
     /* 14 */ u16 mHasData;
@@ -58,8 +57,8 @@ struct SaveCopyHeader {
 
 struct SaveFileRef {
     /* 00 */ SaveFileEntry *mEntry;
-    /* 04 */ s32 mSavedTime;
-    /* 08 */ u16 mSavedDate;
+    /* 04 */ PackedTime mSavedTime;
+    /* 08 */ PackedDate mSavedDate;
     /* 0a */ u8 mHasSavedStamp;
 };
 

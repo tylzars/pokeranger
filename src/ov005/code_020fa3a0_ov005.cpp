@@ -88,11 +88,11 @@ static Unk020fd6e4 data_ov005_020fd6e4[] = {{175, 189, 3}, {271, 285, 3}};
 static u16 data_ov005_020fd760[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
 static const Unk020fd690 data_ov005_020fd690 = {0xc00, -0xc00, -0x1000, 0x1000};
 
-static inline s32 func_020fcac8_inline(FSFile *f) {
+static inline s32 func_020fcac8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_020fcac8_inline2(FSFile *f, s32 n) {
+static inline u32 func_020fcac8_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
@@ -120,7 +120,7 @@ inline NameselectPlayerS::SubEffect::SubEffect(Unk02007048B *a) : Billboard(a) {
 
 NameselectPlayer::NameselectPlayer(u8 a) : mUnk_2b0(0) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     ClearDataFile(&u);
     InitFile(&f);
     if (a == 0) {
@@ -157,7 +157,7 @@ void func_ov005_020fd468(NameselectPlayer *a) {
 
 NameselectPlayerS::NameselectPlayerS(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2c8(a), mUnk_2cc(0), mUnk_2cd(0) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     ClearDataFile(&u);
     InitFile(&f);
     if (mUnk_2c8 == 0) {
@@ -244,7 +244,7 @@ void func_ov005_020fd03c(NameselectPlayerS::SubEffect *a) {
 
 NameselectSetString::NameselectSetString(s32 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     Unk02007048B *t;
     mUnk_10 = 0;
     mUnk_14 = 0;
@@ -554,7 +554,7 @@ inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 ModeNameselect::ModeNameselect()
     : mUnk_158(0x3d000), mUnk_190(0), mUnk_1194(0), mUnk_1198(0), mUnk_119c(0), mUnk_11c4(0) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *x;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
     Unk020aef18E l(&mUnk_158);
@@ -694,7 +694,7 @@ void ModeNameselect::func_ov005_020fbdbc(s32 a) {
 MenuNameselectBase::MenuNameselectBase(const Unk020737c8D &a)
     : MenuBase(a), mUnk_15e8(0), mUnk_15ec(0), mUnk_15f0(0), mUnk_1618(0) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *q;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1a00;
@@ -754,8 +754,8 @@ void MenuNameselectBase::func_ov005_020fb75c() {
     s32 a60 = 0;
     s32 a64 = 0;
     u16 m = 1;
-    FSFile f;
-    FSFile f2;
+    CompressibleFile f;
+    CompressibleFile f2;
     Unk020f4fd0 *g;
     Unk020f4fd0 *g2;
     UnkStruct_020e89dc *e;
@@ -1072,7 +1072,7 @@ void MenuNameselectInput::func_v4() {
 
 void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     u32 n;
     ClearDataFile(&u);
@@ -1246,7 +1246,7 @@ void MenuNameselectConfirm::func_v4() {
 
 void MenuNameselectConfirm::func_ov005_020fa6fc() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -1301,7 +1301,7 @@ s32 MenuNameselectConfirm::func_ov005_020fa66c(s32 a, s32 b) {
 
 MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNameselectBase(a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 x;
     mUnk_1658 = 120;
     mUnk_165c = 0;

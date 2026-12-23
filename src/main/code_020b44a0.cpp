@@ -8,18 +8,18 @@
 #pragma optimization_level 0
 #define FILE_READ_CHUNK_SIZE 0x200
 
-static inline s32 IsSizedFileOpen(FSFile *file) {
+static inline s32 IsSizedFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-u32 GetFileDataSize(FSFile *file) {
+u32 GetFileDataSize(CompressibleFile *file) {
     u32 size;
     if (IsSizedFileOpen(file) != 0) {
-        if (((CompressibleFile *) file)->mIsCompressed == 0) {
+        if (file->mIsCompressed == 0) {
             size = file->mProp.w.mUnk_08 - file->mProp.w.mUnk_04;
         } else {
-            FsFileCopy copy = *(FsFileCopy *) file;
-            ReadFile((FSFile *) &copy, &gCompressionHeader, 4);
+            FSFile copy = *file;
+            ReadFile(&copy, &gCompressionHeader, 4);
             DC_FlushRange(&gCompressionHeader, 4);
             size = (u32) gCompressionHeader >> 8;
         }
@@ -29,13 +29,13 @@ u32 GetFileDataSize(FSFile *file) {
     return size;
 }
 
-BOOL ReadFileData(FSFile *file, void *buffer, s32 maxSize, ...) {
+BOOL ReadFileData(CompressibleFile *file, void *buffer, s32 maxSize, ...) {
     s32 size;
     u8 *chunk;
     s32 type;
     s32 readSize;
     MIUncompContextLZ context;
-    if (((CompressibleFile *) file)->mIsCompressed == 0) {
+    if (file->mIsCompressed == 0) {
         if (maxSize == 0) {
             maxSize = 0x7fffffff;
         }

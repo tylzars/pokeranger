@@ -4,7 +4,7 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-FSFile *InitAndOpenFile(FSFile *file, const char *path, ...) {
+CompressibleFile *InitAndOpenFile(CompressibleFile *file, const char *path, ...) {
     InitFile(file);
     if (OpenCompressibleFile(file, path) == 0) {
         file;

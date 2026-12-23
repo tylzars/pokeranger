@@ -12,7 +12,7 @@
 
 #pragma thumb on
 
-static inline s32 IsMapFileOpen(FSFile *file) {
+static inline s32 IsMapFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
@@ -124,7 +124,7 @@ inline void MapData::LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFi
 }
 
 MapData::MapData(s32 mapId) {
-    FSFile mapFile;
+    CompressibleFile mapFile;
     const u8 *charFile;
     const u8 *paletteFile;
     const u8 *screenFile;

@@ -72,7 +72,7 @@ static const u8 data_ov001_020feb40[128] = {
 
 static Unk020fb6ccB *data_ov001_020ff620;
 
-static inline s32 func_ov001_020fe8b8_inline(FSFile *f) {
+static inline s32 func_ov001_020fe8b8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -108,8 +108,8 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fea0c(s32 b, const void *c, s32 d, s32
 }
 
 Unk020fb59cC *Unk020fb59cC::func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32 e, const char *f, s32 g) {
-    FSFile f1;
-    FSFile f2;
+    CompressibleFile f1;
+    CompressibleFile f2;
     u32 n;
     u32 m;
     void *p;

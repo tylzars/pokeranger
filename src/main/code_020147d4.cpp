@@ -49,11 +49,11 @@
 
 #pragma thumb on
 
-static inline u32 func_020147d4_inline(FSFile *f, s32 n) {
+static inline u32 func_020147d4_inline(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-static inline s32 func_020147d4_inline2(FSFile *f) {
+static inline s32 func_020147d4_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -845,7 +845,7 @@ Party *ConstructParty(Party *party) {
 }
 
 GameData *GameData::Init() {
-    FSFile f;
+    CompressibleFile f;
     DataFile d;
     PlayerRecord *p;
     Party *q;
@@ -940,9 +940,9 @@ s32 GameData::func_020148d4() {
 }
 
 PlayerData *LoadPlayerData(PlayerData *a) {
-    FSFile f;
+    CompressibleFile f;
     DataFile d;
-    FSFile h;
+    CompressibleFile h;
     DataFile g;
     gPlayerData = a;
     InitAndOpenFile(&f, gPlayerCsvName);

@@ -853,12 +853,12 @@ void func_0209b748(ScriptThread *a, s32 b) {
     SetThreadScript(a->mScriptMgr, a, b);
 }
 
-static inline s32 func_0209b45c_inline(FSFile *f) {
+static inline s32 func_0209b45c_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
-    FSFile f;
+    CompressibleFile f;
     DataFile g;
     DataFile h;
     DataFile k;

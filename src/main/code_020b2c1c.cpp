@@ -49,7 +49,7 @@ s32 WriteSaveCopyHeader(SaveStore *store, u32 offset, u32 crc, u32 saveCount, u3
     SaveCopyHeader header;
     header.mKey = MakeSaveScrambleKey(store);
     header.mDataCrc = crc;
-    timeOk = GetPackedDateTime(store, (PackedDate *) &header.mDate, (PackedTime *) &header.mTime);
+    timeOk = GetPackedDateTime(store, &header.mDate, &header.mTime);
     if (timeOk == 0) {
         return 7;
     }
@@ -121,7 +121,7 @@ void OnSavePrimaryWritten(SaveWriteJob *jobArg) {
     SaveWriteJob *job = jobArg;
     if (job->mMirrorSize != 0) {
         job->mState = SAVE_JOB_WRITING_MIRROR;
-        WriteCardBackupAsync(GetBackupForMirror(), job->mMirrorOffset, (void *) job->mMirrorData, job->mMirrorSize,
+        WriteCardBackupAsync(GetBackupForMirror(), job->mMirrorOffset, job->mMirrorData, job->mMirrorSize,
                              (void (*)(void *, ...)) OnSaveMirrorWritten, jobArg);
     } else if (WriteSaveDirectoryIfAsked(job) != 0) {
         job->mState = SAVE_JOB_IDLE;
@@ -141,7 +141,7 @@ void WriteSaveCopyDataAsync(SaveStore *store, SaveFileEntry *entry, void *data, 
     store->mWriteJob.mOperation = 2;
     offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE) + SAVE_COPY_HEADER_SIZE;
     if ((entry->mFlags & SAVE_ENTRY_MIRRORED) != 0) {
-        store->mWriteJob.mMirrorData = (s32) data;
+        store->mWriteJob.mMirrorData = data;
         store->mWriteJob.mMirrorOffset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, FALSE);
         store->mWriteJob.mMirrorSize = entry->mDataSize;
     } else {
@@ -313,10 +313,10 @@ void ScrambleWords(void *store, u32 key, u32 size, u32 *data, ...) {
 
 void ScrambleSaveDirectory(SaveStore *store, SaveDirectory *directory) {
     u32 size;
-    u32 body;
+    u32 *body;
     size = store->mDirectorySize - 16;
-    body = (u32) directory + 16;
-    ScrambleWords(store, directory->mKey, size, (u32 *) body);
+    body = &directory->mCrc;
+    ScrambleWords(store, directory->mKey, size, body);
     store->mDirectoryScrambled = store->mDirectoryScrambled == 0;
 }
 
@@ -398,7 +398,7 @@ s32 MountSaveStore(SaveStore *store, SaveStoreParams *params) {
 
 void ClearSaveFileEntry(void *store, SaveFileEntry *entry) {
     func_020d342c(entry, 0, SAVE_ENTRY_SIZE);
-    entry->mName = 0;
+    entry->mName[0] = 0;
 }
 
 s32 FormatSaveStore(SaveStore *store) {
@@ -410,7 +410,7 @@ s32 FormatSaveStore(SaveStore *store) {
     if (directory == NULL) {
         return 8;
     }
-    CopyPaddedString(store, directory, store->mMagic, SAVE_MAGIC_SIZE);
+    CopyPaddedString(store, directory->mMagic, store->mMagic, SAVE_MAGIC_SIZE);
     CopyPaddedString(store, directory->mTag, store->mTag, SAVE_TAG_SIZE);
     directory->mUnk_1e = 0;
     directory->mEntryMax = store->mEntryMax;
@@ -427,7 +427,7 @@ SaveFileEntry *FindFreeSaveFileEntry(SaveStore *store, ...) {
     SaveFileEntry *entries = GetSaveFileEntries(store);
     u32 index;
     for (index = 0; index < store->mEntryMax; index++) {
-        if (entries[index].mName == 0) {
+        if (entries[index].mName[0] == 0) {
             return &entries[index];
         }
     }
@@ -462,7 +462,7 @@ s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data
         if (offset == 0) {
             return 11;
         }
-        CopyPaddedString(store, entry, name, SAVE_NAME_SIZE);
+        CopyPaddedString(store, entry->mName, name, SAVE_NAME_SIZE);
         entry->mFlags = flags;
         entry->mCopyCount = copies;
         entry->mOffset = offset;
@@ -546,10 +546,10 @@ u32 RoundUpToSector(void *store, u32 size, ...) {
 
 u32 ComputeSaveDirectoryCrc(SaveStore *store, SaveDirectory *directory, ...) {
     u32 size;
-    u8 *body;
+    PackedTime *body;
     u32 crc;
     size = store->mDirectorySize - 20;
-    body = (u8 *) directory + 20;
+    body = &directory->mTime;
     crc = GetCRC16(0, body, size);
     return crc;
 }
@@ -566,9 +566,8 @@ SaveDirectory *GetSaveDirectory(SaveStore *store) {
 }
 
 SaveFileEntry *GetSaveFileEntries(SaveStore *store, ...) {
-    u8 *entries = (u8 *) GetSaveDirectory(store);
-    entries += SAVE_DIRECTORY_HEADER_SIZE;
-    return (SaveFileEntry *) entries;
+    SaveDirectory *directory = GetSaveDirectory(store);
+    return directory->mEntries;
 }
 
 // Offset for a new file of size bytes, 0 when it does not fit
@@ -580,7 +579,7 @@ u32 FindSaveSpace(SaveStore *store, u32 size, ...) {
     entries = GetSaveFileEntries(store);
     end = store->mDirectorySize * 2;
     for (index = 0; index < store->mEntryMax; index++) {
-        if (entries[index].mName != 0) {
+        if (entries[index].mName[0] != 0) {
             fileEnd = entries[index].mOffset + entries[index].mAreaSize;
             if (fileEnd > end) {
                 if ((gCardBackup->mType != 0 ? CARD_GetBackupTotalSize() : 0) < fileEnd + size) {
@@ -667,7 +666,7 @@ s32 GetSaveStoreStatus(SaveStore *store) {
     }
 }
 
-void *CopyPaddedString(void *store, void *dest, const char *source, u32 size, ...) {
+char *CopyPaddedString(void *store, char *dest, const char *source, u32 size, ...) {
     u32 ended = 0;
     u32 index;
     for (index = 0; index < size; index++) {
@@ -675,9 +674,9 @@ void *CopyPaddedString(void *store, void *dest, const char *source, u32 size, ..
             if (source[0] == 0) {
                 ended = 1;
             }
-            ((char *) dest)[index] = *source++;
+            dest[index] = *source++;
         } else {
-            ((char *) dest)[index] = 0;
+            dest[index] = 0;
         }
     }
     return dest;

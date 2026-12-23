@@ -6,10 +6,10 @@
 #include "code_020bdd28.h"
 
 NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cD *info = arc->mUnk_88;
-    Unk020f5a6cD *infoBase;
-    u32 offset = info->mUnk_08;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcInfo *info = arc->mInfo;
+    NNSSndArcInfo *infoBase;
+    u32 offset = info->mSeqOffset;
     ArcOffsetTable *table = offset == 0 ? NULL : PTR_AT(ArcOffsetTable, info, offset);
 
     if (table == NULL) {
@@ -22,15 +22,15 @@ NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo) {
         return NULL;
     }
     offset = table->mOffset[seqNo];
-    infoBase = arc->mUnk_88;
+    infoBase = arc->mInfo;
     return offset == 0 ? NULL : PTR_AT(NNSSndArcSeqInfo, infoBase, offset);
 }
 
 NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cD *info = arc->mUnk_88;
-    Unk020f5a6cD *infoBase;
-    u32 offset = info->mUnk_0c;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcInfo *info = arc->mInfo;
+    NNSSndArcInfo *infoBase;
+    u32 offset = info->mSeqArcOffset;
     ArcOffsetTable *table = offset == 0 ? NULL : PTR_AT(ArcOffsetTable, info, offset);
 
     if (table == NULL) {
@@ -43,15 +43,15 @@ NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo) {
         return NULL;
     }
     offset = table->mOffset[seqArcNo];
-    infoBase = arc->mUnk_88;
+    infoBase = arc->mInfo;
     return offset == 0 ? NULL : PTR_AT(NNSSndArcSeqArcInfo, infoBase, offset);
 }
 
 NNSSndArcBankInfo *ArcGetBankInfo(s32 bankNo) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cD *info = arc->mUnk_88;
-    Unk020f5a6cD *infoBase;
-    u32 offset = info->mUnk_10;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcInfo *info = arc->mInfo;
+    NNSSndArcInfo *infoBase;
+    u32 offset = info->mBankOffset;
     ArcOffsetTable *table = offset == 0 ? NULL : PTR_AT(ArcOffsetTable, info, offset);
 
     if (table == NULL) {
@@ -64,15 +64,15 @@ NNSSndArcBankInfo *ArcGetBankInfo(s32 bankNo) {
         return NULL;
     }
     offset = table->mOffset[bankNo];
-    infoBase = arc->mUnk_88;
+    infoBase = arc->mInfo;
     return offset == 0 ? NULL : PTR_AT(NNSSndArcBankInfo, infoBase, offset);
 }
 
 NNSSndArcWaveArcInfo *ArcGetWaveArcInfo(s32 waveArcNo) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cD *info = arc->mUnk_88;
-    Unk020f5a6cD *infoBase;
-    u32 offset = info->mUnk_14;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcInfo *info = arc->mInfo;
+    NNSSndArcInfo *infoBase;
+    u32 offset = info->mWaveArcOffset;
     ArcOffsetTable *table = offset == 0 ? NULL : PTR_AT(ArcOffsetTable, info, offset);
 
     if (table == NULL) {
@@ -85,6 +85,6 @@ NNSSndArcWaveArcInfo *ArcGetWaveArcInfo(s32 waveArcNo) {
         return NULL;
     }
     offset = table->mOffset[waveArcNo];
-    infoBase = arc->mUnk_88;
+    infoBase = arc->mInfo;
     return offset == 0 ? NULL : PTR_AT(NNSSndArcWaveArcInfo, infoBase, offset);
 }

@@ -43,7 +43,7 @@
 
 #pragma thumb on
 
-static inline s32 func_020b0838_inline(FSFile *f) {
+static inline s32 func_020b0838_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -157,7 +157,7 @@ static const Unk020df260 data_020df260[] = {
 u8 *func_020b090c(UnkStruct_020b0a74 *a, s32 b, s32 c) {
     Unk020f18b4 *q;
     char d[64];
-    FSFile f;
+    CompressibleFile f;
     Unk020af688A h;
     u8 *e;
     s32 g;

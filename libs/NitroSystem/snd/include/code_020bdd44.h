@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void GetArcFileId(Unk020f5a6cF *fileIdOut);
+void GetArcFileId(FSFileID *fileIdOut);
 void *ArcGetFileAddress(u32 fileId);
 
 #ifdef __cplusplus

@@ -32,7 +32,7 @@ inline Billboard::Billboard() {
     InitBillboard(this);
 }
 
-static inline s32 func_02028cd4_inline(FSFile *f) {
+static inline s32 func_02028cd4_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -56,7 +56,7 @@ void func_02028d54(Billboard *a) {
 }
 
 void func_02028cd4(const char *a, void **b, Unk02007048B **c) {
-    FSFile f;
+    CompressibleFile f;
     DataFile d;
     u32 s;
     u8 *p;

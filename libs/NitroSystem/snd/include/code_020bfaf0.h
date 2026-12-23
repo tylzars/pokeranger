@@ -26,6 +26,7 @@ void FreeCommandBuffer(LoadCommand *command);
 #include "sound_archive_load.h"
 #include "sound_fader.h"
 #include "code_020bd43c.h"
+#include "code_020bdf8c.h"
 
 typedef struct DecoderState {
     /* 00 */ s16 mSample;
@@ -37,6 +38,7 @@ typedef struct DecoderState {
 typedef struct NNSSndStrmPlayer {
     /* 00 */ NNSSndStrm mStream;
     /* 5c */ FSFile mFile;
+    /* a0 */ u32 mUnk_a0;
     /* a4 */ u8 mHeader[0x18];
     /* bc */ u8 mSampleFormat;
     /* bd */ u8 mLoopFlag;
@@ -189,14 +191,6 @@ void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps);
 #ifdef __cplusplus
 }
 #endif
-
-typedef struct StrmInfo {
-    /* 0 */ u32 mFileId;
-    /* 4 */ u8 mVolume;
-    /* 5 */ u8 mPriority;
-    /* 6 */ u8 mPlayerNo;
-    /* 7 */ u8 mFlags;
-} StrmInfo;
 
 #ifdef __cplusplus
 extern "C" {

@@ -4153,11 +4153,11 @@ s32 MapSnatch::vfunc_81(UnkStruct_020346f0 *a) {
 
 inline MapBase::~MapBase() {}
 
-static inline u32 func_020486f4_inline(FSFile *f, s32 n) {
+static inline u32 func_020486f4_inline(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-static inline s32 func_020486f4_inline2(FSFile *f) {
+static inline s32 func_020486f4_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -4336,7 +4336,7 @@ Billboard::Billboard() {
 }
 
 void MapMgr::func_020486f4() {
-    FSFile f;
+    CompressibleFile f;
     DataFile d;
     InitAndOpenFile(&f, "map/map_csv");
     mUnk_6f34 = func_020b20e8(func_020486f4_inline(&f, 1));

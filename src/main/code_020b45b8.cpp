@@ -11,7 +11,7 @@ static char gCatExtension[] = ".cat";
 #pragma thumb on
 #pragma optimization_level 0
 
-static inline s32 IsCompressibleFileOpen(FSFile *file) {
+static inline s32 IsCompressibleFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -19,7 +19,7 @@ static inline void *AllocPathBuffer(u32 count, u32 unit) {
     return func_020b20e8(count * unit);
 }
 
-u32 OpenCompressibleFile(FSFile *file, const char *path, ...) {
+u32 OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
     u8 *fullPath;
     char *extension;
     u32 isOpened;
@@ -36,18 +36,18 @@ u32 OpenCompressibleFile(FSFile *file, const char *path, ...) {
     if (extension[0] == 0) {
         func_020d59ac(extension, gCatExtension);
         if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
-            ((CompressibleFile *) file)->mIsCompressed = 1;
+            file->mIsCompressed = 1;
         } else {
             func_020d59ac(extension, ".dat");
             if (*&(isOpened = FS_OpenFile(file, fullPath)) != 0) {
-                ((CompressibleFile *) file)->mIsCompressed = 0;
+                file->mIsCompressed = 0;
             }
         }
     } else {
         if (func_020d580c(extension, gCatExtension) == 0 || func_020d580c(extension, ".usc") == 0) {
-            ((CompressibleFile *) file)->mIsCompressed = 1;
+            file->mIsCompressed = 1;
         } else {
-            ((CompressibleFile *) file)->mIsCompressed = 0;
+            file->mIsCompressed = 0;
         }
         isOpened = FS_OpenFile(file, fullPath);
     }

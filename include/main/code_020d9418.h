@@ -11,7 +11,7 @@
 typedef struct ExceptionSpec {
     /* 00 */ u32 mTypeCount;
     /* 04 */ u32 mCodeOffset;
-    /* 08 */ u32 mRecordOffset;
+    /* 08 */ s32 mRecordOffset;
     /* 0c */ u8 *mTypes;
 } ExceptionSpec;
 

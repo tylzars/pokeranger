@@ -5,10 +5,10 @@
 #include "code_020bde60.h"
 #include "code_020bdd28.h"
 
-void *GetStrmInfo(s32 strmNo) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cD *info = arc->mUnk_88;
-    Unk020f5a6cD *infoBase;
+StrmInfo *GetStrmInfo(s32 strmNo) {
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcInfo *info = arc->mInfo;
+    NNSSndArcInfo *infoBase;
     u32 offset = info->mUnk_24;
     ArcOffsetTable *table = offset == 0 ? 0 : PTR_AT(ArcOffsetTable, info, offset);
 
@@ -22,6 +22,6 @@ void *GetStrmInfo(s32 strmNo) {
         return 0;
     }
     offset = table->mOffset[strmNo];
-    infoBase = arc->mUnk_88;
-    return offset == 0 ? 0 : PTR_AT(void, infoBase, offset);
+    infoBase = arc->mInfo;
+    return offset == 0 ? 0 : PTR_AT(StrmInfo, infoBase, offset);
 }

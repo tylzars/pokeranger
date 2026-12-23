@@ -52,12 +52,12 @@ static UnkStruct_020e89dc data_ov008_020fcfac[1] = {{0, data_ov008_020fcf8c, dat
 
 #pragma thumb off
 
-static inline s32 func_ov008_020fb0c0_inline(FSFile *f) {
+static inline s32 func_ov008_020fb0c0_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -100,11 +100,11 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
     return g;
 }
 
-static inline u32 func_ov008_020fb0c0_inline3(FSFile *f, s32 n) {
+static inline u32 func_ov008_020fb0c0_inline3(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-static inline u32 func_ov008_020fb0c0_inline4(FSFile *f, s32 n) {
+static inline u32 func_ov008_020fb0c0_inline4(CompressibleFile *f, s32 n) {
     return func_ov008_020fc4fc(GetFileDataSize(f)) * n;
 }
 
@@ -181,9 +181,9 @@ ModeStaffroll::ModeStaffroll() {
     TextPrinter font;
     DataFile u;
     u32 buf[32];
-    FSFile f1;
-    FSFile f2;
-    FSFile f3;
+    CompressibleFile f1;
+    CompressibleFile f2;
+    CompressibleFile f3;
     Unk020f4fd0 *gp = func_ov008_020fb0c0_inline2();
     SetTextFont(&font, gp->mUnk_00);
     for (i = 0; i < 0x131; i++) {

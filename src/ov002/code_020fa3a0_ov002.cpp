@@ -10211,7 +10211,7 @@ s32 Unk020fb90c::func_ov002_020fb90c() {
     return 0;
 }
 
-static inline s32 func_ov002_020fae10_inline(FSFile *f) {
+static inline s32 func_ov002_020fae10_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -10558,8 +10558,8 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     Vec3 v4;
     Vec3 v3;
     Vec3 v5;
-    FSFile f;
-    FSFile g;
+    CompressibleFile f;
+    CompressibleFile g;
     u32 n;
     u8 *r6;
     u8 *r4;

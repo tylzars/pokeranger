@@ -18,11 +18,11 @@
 
 #pragma thumb on
 
-static inline s32 func_0202c47c_inline(FSFile *f) {
+static inline s32 func_0202c47c_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_0202c47c_inline2(FSFile *f, s32 n) {
+static inline u32 func_0202c47c_inline2(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
@@ -104,7 +104,7 @@ s32 Pokemon::func_02002290() {
 }
 
 Unk020f398c *func_0202c47c(Unk020f398c *a) {
-    FSFile f;
+    CompressibleFile f;
     DataFile u;
     u32 s;
     void *t;

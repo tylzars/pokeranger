@@ -7,9 +7,11 @@
 #include "main/code_02001650.h"
 #include "main/code_02002e00.h"
 #include "main/code_02007818.h"
+#include "main/code_02007bc4.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02047210.h"
 #include "main/code_020147d4.h"
+#include "main/code_020194b0.h"
 #include "main/code_0201dba4.h"
 #include "main/code_02001afc.h"
 
@@ -32,7 +34,7 @@ void SetupTrialMap(Trial *trial) {
     u32 extraGroupId;
     Unk02001af4 *otherInput;
     trial->mHasMap = TRUE;
-    lineParam = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d4));
+    lineParam = gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mUnk_9e8;
     for (i = 0; i < 8; i++) {
         trial->mCharacters[i].mPinned = FALSE;
     }
@@ -64,10 +66,8 @@ void SetupTrialMap(Trial *trial) {
     if (trial->mTrialId == 20 || trial->mTrialId == 21 || trial->mTrialId == 23) {
         params.mUnk_020[10] = 1;
     }
-    func_02070884(data_020f4724,
-                  *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d0)));
-    func_02070878(data_020f4724,
-                  *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d0)));
+    func_02070884(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mHp);
+    func_02070878(data_020f4724, gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mHp);
     func_0207082c(data_020f4724, 0);
     func_02070820(data_020f4724, 0);
     func_02070814(data_020f4724, 0);
@@ -140,7 +140,7 @@ void SetupTrialMap(Trial *trial) {
                     trial->mUseHp = TRUE;
                     k = command->mArg1;
                     if (k <= 0) {
-                        k = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d8));
+                        k = gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mHpMax;
                     }
                     func_0207089c(data_020f4724, k, k);
                 } else if (command->mVariant == 17) {
@@ -148,13 +148,13 @@ void SetupTrialMap(Trial *trial) {
                 } else if (command->mVariant == 91) {
                     k = command->mArg1;
                     if (k == 0) {
-                        k = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[0] * 0x9f0 + 0x60d8));
+                        k = gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mHpMax;
                     }
                     func_02070878(data_020f4724, k);
                 } else if (command->mVariant == 76) {
                     k = command->mArg1;
                     if (k == 0) {
-                        k = *((u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[0] * 0x9f0 + 0x60d0));
+                        k = gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mHp;
                     }
                     func_02070884(data_020f4724, k);
                 }
@@ -321,7 +321,7 @@ void SetupTrialMap(Trial *trial) {
             trial->mCharacters[k].mPinZ = character->vfunc_130()->z;
         }
         j++;
-        character = (Unk02003260A *) character->mUnk_490;
+        character = character->mUnk_490B;
     }
 
     trial->mUnk_2f5 = TRUE;

@@ -400,17 +400,17 @@ FactoryBase *ModeCheckSystem::func_v118() {
 
 #pragma thumb on
 
-static inline BOOL IsSaveBlackFileOpen(FSFile *file) {
+static inline BOOL IsSaveBlackFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 GetSaveBlackBufferSize(FSFile *file, s32 count) {
+static inline u32 GetSaveBlackBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 void ModeCheckSystem::LoadSaveBlackBg() {
     DataFile pack;
-    FSFile file;
+    CompressibleFile file;
     ClearDataFile(&pack);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_saveblack.dat");

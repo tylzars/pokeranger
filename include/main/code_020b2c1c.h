@@ -44,7 +44,7 @@ void IdentifyCardBackup(CardBackup *backup, u32 type);
 void func_020b2e10(CardBackup *backup);
 CardBackup *func_020b2e34(CardBackup *backup);
 void FinishCardBackupWrite(void *arg);
-void *CopyPaddedString(void *store, void *dest, const char *source, u32 size, ...);
+char *CopyPaddedString(void *store, char *dest, const char *source, u32 size, ...);
 s32 GetSaveStoreStatus(SaveStore *store);
 s32 GetSaveCopyOffset(SaveStore *store, SaveFileEntry *entry, s32 copy, u8 isMain, ...);
 s32 GetSaveDirectoryCopyOffset(SaveStore *store, s32 copy, ...);
@@ -77,7 +77,7 @@ void WriteSaveCopyDataAsync(SaveStore *store, SaveFileEntry *entry, void *data, 
 
 // Mirror write and directory update that follow an asynchronous save
 typedef struct SaveWriteJob {
-    /* 00 */ s32 mMirrorData;
+    /* 00 */ void *mMirrorData;
     /* 04 */ s32 mMirrorOffset;
     /* 08 */ s32 mMirrorSize;
     /* 0c */ s32 mWriteDirectory;

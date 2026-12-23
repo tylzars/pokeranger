@@ -70,28 +70,28 @@ static const char *data_ov014_020fce8c[66] = {"mainmenu/ziten_hyousi_BG.dat", "m
 
 #pragma thumb on
 
-static inline s32 func_ov014_020fc080_inline(FSFile *f) {
+static inline s32 func_ov014_020fc080_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_ov014_020fc080_inline2(FSFile *f, s32 n) {
+static inline u32 func_ov014_020fc080_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_ov014_020fbf08_inline(FSFile *f) {
+static inline s32 func_ov014_020fbf08_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline s32 func_ov014_020fb038_inline2(FSFile *f) {
+static inline s32 func_ov014_020fb038_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_ov014_020fb964_inline(FSFile *f, s32 n) {
+static inline u32 func_ov014_020fb964_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 static inline Unk020f4fd0 *func_ov014_020fb038_inline() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -308,7 +308,7 @@ void ModeDictionary::func_v119() {}
 
 void ModeDictionary::func_ov014_020fc398() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     if (mUnk_9c2c == 0) {
         ClearDataFile(&u);
         InitFile(&f);
@@ -328,7 +328,7 @@ void ModeDictionary::func_ov014_020fc398() {
 
 void ModeDictionary::func_ov014_020fc294() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -352,7 +352,7 @@ void ModeDictionary::func_ov014_020fc294() {
 
 void ModeDictionary::func_ov014_020fc080() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -412,7 +412,7 @@ void ModeDictionary::func_ov014_020fbfe0() {
 
 void ModeDictionary::func_ov014_020fbf08(u32 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -436,7 +436,7 @@ void ModeDictionary::func_ov014_020fbf08(u32 a) {
 void ModeDictionary::func_ov014_020fbb28() {
     const char *v1;
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     s32 a;
     s32 b;
@@ -529,7 +529,7 @@ void ModeDictionary::func_ov014_020fbb28() {
 
 void ModeDictionary::func_ov014_020fb964() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     ClearDataFile(&u);
     InitFile(&f);
     if (mUnk_9b9c == 0) {
@@ -591,8 +591,8 @@ void ModeDictionary::func_ov014_020fb494(u16 *a) {
     s32 v2;
     s32 v3;
     s32 n;
-    FSFile f;
-    FSFile f2;
+    CompressibleFile f;
+    CompressibleFile f2;
     Unk020fce18 *e;
     Unk020fce18 *e2;
     Unk020fce18 *h;

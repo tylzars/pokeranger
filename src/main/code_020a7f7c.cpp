@@ -5,6 +5,7 @@
 #include "main/code_02007010.h"
 #include "main/code_01ff8000.h"
 #include "main/code_020147d4.h"
+#include "main/code_020194b0.h"
 #include "main/code_0206fd84.h"
 #include "main/code_0201dba4.h"
 #include "main/code_02001afc.h"
@@ -164,8 +165,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 if (command->mVariant == 70) {
                     maxLineLength = command->mArg1;
                     if (maxLineLength == 0) {
-                        maxLineLength =
-                            *(u16 *) ((u8 *) gGameData + gGameData->mUnk_56e6[trial->mPlayerIndex] * 0x9f0 + 0x60d4);
+                        maxLineLength = gGameData->mPlayerRecords[gGameData->mUnk_56e6[trial->mPlayerIndex]].mUnk_9e8;
                     }
                     trial->mMap->func_v46(maxLineLength);
                 } else if (command->mVariant == 74) {

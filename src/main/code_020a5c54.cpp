@@ -50,16 +50,16 @@ void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
             number = data_020f398c->mUnk_00[number].mUnk_00->mUnk_22 - 1;
         }
         SetCurrentSoundArchiveWrapper((s32) data_020f500c);
-        if (((u8 *) GetStrmInfo(number))[6] == 2) {
-            StartStrm((NNSSndStrmPlayer **) stream, -1, -1, number, 0);
+        if (GetStrmInfo(number)->mPlayerNo == 2) {
+            StartStrm(&stream->mStrmPlayer, -1, -1, number, 0);
         } else {
-            StartStrm((NNSSndStrmPlayer **) stream, stream->mNextPlayerIndex, -1, number, 0);
+            StartStrm(&stream->mStrmPlayer, stream->mNextPlayerIndex, -1, number, 0);
             if (stream->mNextPlayerIndex == 0) {
                 stream->mNextPlayerIndex = 1;
             } else {
                 stream->mNextPlayerIndex = 0;
             }
-            MoveStrmVolume((NNSSndStrmPlayer **) stream, stream->mVolume, 0);
+            MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
         }
     }
 }
@@ -67,7 +67,7 @@ void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
 BOOL IsStreamPlaying(StreamSound *stream) {
     if (stream->mSetupStatus != -1) {
         SetCurrentSoundArchiveWrapper((s32) data_020f500c);
-        if (GetStrmPlayPositionMs((NNSSndStrmPlayer **) stream) != 0) {
+        if (GetStrmPlayPositionMs(&stream->mStrmPlayer) != 0) {
             return TRUE;
         }
         return FALSE;
@@ -90,19 +90,19 @@ void SetStreamVolume(StreamSound *stream, s32 volume) {
         volume = 127;
     }
     stream->mVolume = volume;
-    MoveStrmVolume((NNSSndStrmPlayer **) stream, stream->mVolume, 0);
+    MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
 }
 
-static inline s32 func_020a5ec8_inline(FSFile *f) {
+static inline s32 func_020a5ec8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_020a5ec8_inline2(FSFile *f, s32 n) {
+static inline u32 func_020a5ec8_inline2(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
 WazaSound *InitWazaSound(WazaSound *waza) {
-    FSFile file;
+    CompressibleFile file;
     InitFile(&file);
     OpenCompressibleFile(&file, "snd_waza.sad");
     waza->mBankNos = (u8 *) func_020b20e8(func_020a5ec8_inline2(&file, 1));
@@ -137,11 +137,11 @@ void InitWazaSoundPlayers(WazaSound *sounds) {
         NNSSndArc *arc;
         sounds->mHeapBuffers[i] = func_020b20e8(0x6f00);
         sounds->mSoundHeaps[i] = NNS_SndHeapCreate((void *) (((u32) sounds->mHeapBuffers[i] + 31) & ~31), 0x6ee0);
-        arc = (NNSSndArc *) sounds->mSoundArcs[i];
-        ArcInit((Unk020f5a6c *) arc, (const u8 *) "waza.sad", sounds->mSoundHeaps[i], zeroGroup);
+        arc = &sounds->mSoundArcs[i];
+        ArcInit(arc, (const u8 *) "waza.sad", sounds->mSoundHeaps[i], zeroGroup);
         NNS_SndArcSetCurrent(arc);
         NNS_SndArcPlayerSetup(sounds->mSoundHeaps[i]);
-        ArcSetup((Unk020f5a6c *) arc, sounds->mSoundHeaps[i], zeroFlag);
+        ArcSetup(arc, sounds->mSoundHeaps[i], zeroFlag);
         ArcLoadSeqArc(zeroPlayer, sounds->mSoundHeaps[i]);
         HandleInit(&sounds->mSeqPlayers[i]);
         sounds->mHeapStates[i] = NNS_SndHeapSaveState(sounds->mSoundHeaps[i]);
@@ -162,7 +162,7 @@ s32 PlayWazaSoundEx(WazaSound *waza, u32 soundId, s32 volume) {
     if (waza->mLastSerial == 0) {
         waza->mLastSerial = 1;
     }
-    NNS_SndArcSetCurrent((NNSSndArc *) waza->mSoundArcs[i]);
+    NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
     NNSSndSeqPlayer **seqPlayer = &waza->mSeqPlayers[i];
     NNS_SndPlayerStopSeq(seqPlayer, 0);
     NNS_SndHeapLoadState(waza->mSoundHeaps[i], waza->mHeapStates[i]);
@@ -191,7 +191,7 @@ void StopWazaSound(WazaSound *waza, s32 serial) {
     for (i = 0; i < 2; i++) {
         if (serial == waza->mPlayingSerials[i]) {
             waza->mPlayingSerials[i] = 0;
-            NNS_SndArcSetCurrent((NNSSndArc *) waza->mSoundArcs[i]);
+            NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
             NNS_SndPlayerStopSeq(&waza->mSeqPlayers[i], 0);
             return;
         }
@@ -203,7 +203,7 @@ void StopWazaSound(WazaSound *waza, s32 serial) {
 void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        NNS_SndArcSetCurrent((NNSSndArc *) waza->mSoundArcs[i]);
+        NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
         NNS_SndPlayerStopSeq(&waza->mSeqPlayers[i], fadeFrames);
     }
 }
@@ -217,7 +217,7 @@ s32 HasFreeWazaPlayer(WazaSound *waza) {
         if (waza->mPlayingSerials[i] == 0) {
             return TRUE;
         }
-        NNS_SndArcSetCurrent((NNSSndArc *) waza->mSoundArcs[i]);
+        NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
         s32 playing = (waza->mSeqPlayers[i] != 0) ? 1 : z;
         if (playing == 0) {
             return TRUE;

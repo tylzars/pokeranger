@@ -3,6 +3,6 @@
 #include "code_020cb968.h"
 
 u32 ReadFileStrm(NNSSndStrmPlayer *a, void *b, u32 c, u32 d) {
-    SeekFile(&a->mFile, (u32) a->mFile.mUnk_44 + d, 0);
+    SeekFile(&a->mFile, a->mUnk_a0 + d, 0);
     return ReadFile(&a->mFile, b, c);
 }

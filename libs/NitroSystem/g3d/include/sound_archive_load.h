@@ -88,7 +88,6 @@ struct FSFile {
     /* 38 */ const u8 *mPath;
     /* 3c */ u32 mFindDirectory;
     /* 40 */ FileCommandData *mResult;
-    /* 44 */ FileCommandData *mUnk_44;
 };
 
 // A file system archive: its name, links to other archives, two thread queues, flags, file list, base address, FAT and
@@ -140,6 +139,8 @@ typedef struct NNSSndArcInfo {
     /* 14 */ u32 mWaveArcOffset;
     /* 18 */ u32 mPlayerInfoOffset;
     /* 1c */ u32 mGroupInfoOffset;
+    /* 20 */ u32 mUnk_20;
+    /* 24 */ u32 mUnk_24;
 } NNSSndArcInfo;
 
 // Symbol block of a sound archive; only a pointer to it is kept.
@@ -163,10 +164,10 @@ typedef struct NNSSndArc {
     /* 00 */ NNSSndArcHeader mHeader;
     /* 30 */ u32 mFileOpen;
     /* 34 */ FSFile mFile;
-    /* 7c */ FSFileID mFileId;
-    /* 84 */ NNSSndArcFat *mFat;
-    /* 88 */ NNSSndArcSymbol *mSymbol;
-    /* 8c */ NNSSndArcInfo *mInfo;
+    /* 78 */ FSFileID mFileId;
+    /* 80 */ NNSSndArcFat *mFat;
+    /* 84 */ NNSSndArcSymbol *mSymbol;
+    /* 88 */ NNSSndArcInfo *mInfo;
 } NNSSndArc;
 
 // A mutex (0x14 bytes in this game): the word the wait functions take as a u16 pointer at 0, the holder, the lock count
@@ -312,7 +313,7 @@ struct OSThread {
 extern "C" {
 #endif
 
-void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 
 #ifdef __cplusplus
 }

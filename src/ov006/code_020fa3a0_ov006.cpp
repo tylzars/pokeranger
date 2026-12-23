@@ -77,7 +77,7 @@ static inline void SetLetterTextPixels(ModeLetter *mode, LetterBufferRef ref) {
     }
 }
 
-static inline BOOL IsLetterFileOpen(FSFile *file) {
+static inline BOOL IsLetterFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
@@ -115,8 +115,8 @@ ModeLetter::ModeLetter() {
     }
     UnkStruct_020b0a74 messageFiles(0x800);
     u16 *scrollText = (u16 *) func_020b090c(&messageFiles, 0xd00006, 0xd0);
-    FSFile textureFile;
-    FSFile paletteFile;
+    CompressibleFile textureFile;
+    CompressibleFile paletteFile;
     Unk020f4fd0 font;
     TextPrinter printer;
     SetTextSpacing(&printer, 0, 0);
@@ -132,7 +132,7 @@ ModeLetter::ModeLetter() {
         }
         fontData = new FontData;
         if (fontData != NULL) {
-            FSFile file;
+            CompressibleFile file;
             u32 size;
             u8 height = fontEntry->mUnk_0d;
             const char *tableName = fontEntry->mUnk_08;

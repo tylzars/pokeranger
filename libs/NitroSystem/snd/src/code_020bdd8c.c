@@ -5,30 +5,30 @@
 #include "code_020bdd28.h"
 
 u32 ArcGetFileSize(u32 fileId) {
-    Unk020f5a6cB *fat = sCurrent->mUnk_80;
+    NNSSndArcFat *fat = sCurrent->mFat;
 
-    if (fileId >= fat->mUnk_08) {
+    if (fileId >= fat->mCount) {
         return 0;
     }
-    return fat->mUnk_0c[fileId].mUnk_04;
+    return fat->mFiles[fileId].mSize;
 }
 
 s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cB *fat = arc->mUnk_80;
-    Unk020f5a6cC *entry;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcFat *fat = arc->mFat;
+    NNSSndArcFileInfo *entry;
     u32 restSize;
 
-    if (fileId >= fat->mUnk_08) {
+    if (fileId >= fat->mCount) {
         return -1;
     }
-    entry = &fat->mUnk_0c[fileId];
-    restSize = entry->mUnk_04 - offset;
+    entry = &fat->mFiles[fileId];
+    restSize = entry->mSize - offset;
     if (size > restSize) {
         size = restSize;
     }
-    if (SeekFile((FSFile *) arc->mUnk_34, entry->mUnk_00 + offset, 0) == 0) {
+    if (SeekFile(&arc->mFile, entry->mOffset + offset, 0) == 0) {
         return -1;
     }
-    return ReadFile((FSFile *) arc->mUnk_34, buffer, size);
+    return ReadFile(&arc->mFile, buffer, size);
 }

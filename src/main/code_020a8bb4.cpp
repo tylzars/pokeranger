@@ -36,11 +36,11 @@
 Unk020f4fbc *gTrialData;
 static char data_020ef204[] = "demo/arrow.dat";
 
-static inline u32 func_020a92d8_inline(FSFile *f, s32 n) {
+static inline u32 func_020a92d8_inline(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-static inline s32 func_020a92d8_inline2(FSFile *f) {
+static inline s32 func_020a92d8_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -55,7 +55,7 @@ inline DemoArrow::DemoArrow(char *a) : EffectBase(a) {
 
 Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
     DataFile c;
-    FSFile f;
+    CompressibleFile f;
     u8 *r;
     s32 i;
     s32 j;

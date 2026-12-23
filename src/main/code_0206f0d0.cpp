@@ -34,11 +34,11 @@ EffectColorAnimPool *gEffectColorAnimPool;
 #define EFFECT_ANIM_IN_LOOP 0x10
 #define EFFECT_ANIM_COLOR_FADING 0x20
 #define EFFECT_ANIM_LEVEL_FADING 0x40
-static inline u32 GetEffectAnimFileBytes(FSFile *file, s32 count) {
+static inline u32 GetEffectAnimFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline s32 IsEffectAnimFileOpen(FSFile *file) {
+static inline s32 IsEffectAnimFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -202,7 +202,7 @@ s32 AdvanceEffectColorAnim(EffectColorAnim *anim) {
 }
 
 EffectColorAnimMgr::EffectColorAnimMgr() {
-    FSFile file;
+    CompressibleFile file;
     DataFile *table;
     mUsedList.mHead = NULL;
     mFreeList.mHead = NULL;

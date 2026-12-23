@@ -139,17 +139,17 @@ void func_0209aaa0(s32 a, void *b, u32 c, s32 d) {
     }
 }
 
-static inline s32 func_0209a910_inline(FSFile *f) {
+static inline s32 func_0209a910_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_0209a910_inline2(FSFile *f, s32 n) {
+static inline u32 func_0209a910_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     InitFile(&f);
     ClearDataFile(&g);
     mUnk_54 = 0;
@@ -275,7 +275,7 @@ MessageWindow::~MessageWindow() {
     func_02098ab4(data_020f4754, this);
 }
 void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
-    FSFile f;
+    CompressibleFile f;
     MissionState *c;
     s32 i;
     Unk020f4fd0 *g;
@@ -418,7 +418,7 @@ void MessageWindow::func_0209a2b0(s32 b) {
 }
 void MessageWindow::func_0209a0ac() {
     UnkStruct_020ad118 g;
-    FSFile f;
+    CompressibleFile f;
     s32 c;
     u32 r;
 
@@ -486,7 +486,7 @@ void func_0209a054(MessageWindow *a, s32 b) {
 
 void MessageWindow::func_02099f88(s32 b) {
     DataFile c;
-    FSFile f;
+    CompressibleFile f;
     InitFile(&f);
     ClearDataFile(&c);
     switch (b) {
@@ -1219,12 +1219,12 @@ void func_02098e70(Unk020f4754 *a, MessageWindow *b, s32 c) {
     }
 }
 
-static inline s32 func_02098da8_inline(FSFile *f) {
+static inline s32 func_02098da8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void *func_02098da8(Unk020f4754 *a, s32 b) {
-    FSFile f;
+    CompressibleFile f;
     void *c;
     InitFile(&f);
     if (b != 0) {

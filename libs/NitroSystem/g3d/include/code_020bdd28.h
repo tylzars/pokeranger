@@ -12,4 +12,4 @@ void ArcSetFileAddress(u32 fileId, void *address);
 #ifdef __cplusplus
 }
 #endif
-extern Unk020f5a6c *sCurrent;
+extern NNSSndArc *sCurrent;

@@ -14,16 +14,16 @@
 
 EffectSequencePool *gEffectSequencePool;
 
-static inline u32 GetEffectSeqFileBytes(FSFile *file, s32 count) {
+static inline u32 GetEffectSeqFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline s32 IsEffectSeqFileOpen(FSFile *file) {
+static inline s32 IsEffectSeqFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 EffectSequenceMgr::EffectSequenceMgr() {
-    FSFile file;
+    CompressibleFile file;
     DataFile *table;
     mScriptFile = NULL;
     gEffectSequencePool = this;

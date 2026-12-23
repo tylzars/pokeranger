@@ -377,9 +377,9 @@ static inline Unk020f4734B *func_0207e270_inline6(Unk0207e270E n);
 
 static inline void func_0207c108_inline(TouchShadowObj *a, s16 b);
 
-static inline u32 func_020745ec_inline(FSFile *f, s32 n);
+static inline u32 func_020745ec_inline(CompressibleFile *f, s32 n);
 
-static inline s32 func_020721ec_inline(FSFile *f);
+static inline s32 func_020721ec_inline(CompressibleFile *f);
 
 UnkStruct_0208fbf8::~UnkStruct_0208fbf8() {
     if (mUnk_0c90 != 0) {
@@ -413,14 +413,14 @@ void UnkStruct_0208fbf8::func_0208fb60() {
     mUnk_0cc1 = 0;
 }
 
-static inline s32 func_0208f8c8_inline(FSFile *f) {
+static inline s32 func_0208f8c8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) {
     u8 k;
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     ClearDataFile(&g);
     InitFile(&f);
@@ -1181,13 +1181,13 @@ BOOL func_0208e8bc(UnkStruct_0208eebc *p) {
     return 0;
 }
 
-static inline s32 func_0208e818_inline(FSFile *f) {
+static inline s32 func_0208e818_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void func_0208e818(UnkStruct_0208e818 *a, const char *b) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, b);
@@ -1510,7 +1510,7 @@ void func_0208e140(CursorObjBase *p, s32 q, s32 r) {
     }
 }
 
-static inline s32 func_0208de18_inline(FSFile *f) {
+static inline s32 func_0208de18_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -1598,7 +1598,7 @@ void func_0208df2c(CursorObjBase *a) {
 
 void func_0208dea0(SubTextureObj *a, const char *b, const char *c, s32 d) {
     DataFile e;
-    FSFile f;
+    CompressibleFile f;
     ClearDataFile(&e);
     a->mUnk_54 = 1;
     InitAndOpenFile(&f, b);
@@ -1616,7 +1616,7 @@ void func_0208dea0(SubTextureObj *a, const char *b, const char *c, s32 d) {
 
 void func_0208de18(SubTextureObj *a, const char *b, s32 c) {
     DataFile d;
-    FSFile e;
+    CompressibleFile e;
     ClearDataFile(&d);
     a->mUnk_54 = 1;
     InitAndOpenFile(&e, b);
@@ -1649,11 +1649,11 @@ void func_0208ddd4(SubTextureObj *a) {
     a->mUnk_54 = 0;
 }
 
-static inline u32 func_0208d814_inline(FSFile *f, s32 n) {
+static inline u32 func_0208d814_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_0208d814_inline2(FSFile *f) {
+static inline s32 func_0208d814_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -1849,7 +1849,7 @@ void ScrollBarCtrl::func_v2(s32 a, s32 b) {
 
 void ScrollBarCtrl::func_v0() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     ScrollBarBase::ArrowObj *p;
     ClearDataFile(&c);
     InitFile(&d);
@@ -1937,11 +1937,11 @@ s32 ScrollBarCtrl::func_v4(s32 a, s32 b) {
     return -1;
 }
 
-static inline u32 func_0208cca4_inline(FSFile *f, s32 n) {
+static inline u32 func_0208cca4_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_0208cca4_inline2(FSFile *f) {
+static inline s32 func_0208cca4_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -2007,7 +2007,7 @@ void DictionaryScrollBarCtrl::func_v2(s32 a, s32 b) {
 
 void DictionaryScrollBarCtrl::func_v0() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     ScrollBarBase::ArrowObj *p;
     ClearDataFile(&c);
     InitFile(&d);
@@ -2187,7 +2187,7 @@ void MenuCompeTimer::func_v2() {
 void func_0208ce24(MenuCompeTimer *a) {
     UnkStruct_020b2690 *v[3];
     DataFile f;
-    FSFile g;
+    CompressibleFile g;
     v[1] = OFFSET_PTR(UnkStruct_020b2690, a, 4);
     v[0] = func_0200140c(&data_020f1864->mUnk_00, &v[1]);
     if (a->mUnk_3c == 0) {
@@ -2425,11 +2425,11 @@ void func_0208c9d4(MenuBase *a, s32 b) {
 MenuMiniMapFirst::MenuMiniMapFirst(const Unk020737c8D &a)
     : MenuBase(a), mUnk_0844(0), mUnk_0848(0), mUnk_0870(0, 2), mUnk_08e0(-1), mUnk_08e4(0) {}
 
-static inline u32 func_0208c1e0_inline(FSFile *f, s32 n) {
+static inline u32 func_0208c1e0_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_0208c1e0_inline2(FSFile *f) {
+static inline s32 func_0208c1e0_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -2514,7 +2514,7 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
       mUnk_5830(0), mUnk_592c(0, 4), mUnk_599c(-1), mUnk_59a0(-1), mUnk_59a8(0), mUnk_59ac(0), mUnk_59b0(0),
       mUnk_59b1(1) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     ClearDataFile(&c);
     InitFile(&d);
@@ -2624,11 +2624,11 @@ MenuMiniMapBase::~MenuMiniMapBase() {
     }
 }
 
-static inline s32 func_0208acc4_inline(FSFile *f) {
+static inline s32 func_0208acc4_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_0208acc4_inline2(FSFile *f, s32 n) {
+static inline u32 func_0208acc4_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
@@ -2879,7 +2879,7 @@ void func_0208b920(MenuMiniMapBase *a) {
 
 void func_0208b800(MenuMiniMapBase *a) {
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     u8 *p;
     s32 i;
     s32 j;
@@ -2911,7 +2911,7 @@ void func_0208b800(MenuMiniMapBase *a) {
 
 void func_0208b708(MenuMiniMapBase *a) {
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     u8 *p;
     u32 i;
 
@@ -3036,8 +3036,8 @@ void MenuMiniMapNormal::func_v28() {
     s32 j1;
     u32 n1;
     s32 y;
-    FSFile f;
-    FSFile f2;
+    CompressibleFile f;
+    CompressibleFile f2;
 
     buf = (u16 *) func_020b20e8(200);
     rec = &data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00];
@@ -3178,7 +3178,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
     s32 j;
     s32 p;
     s32 m;
-    FSFile f;
+    CompressibleFile f;
 
     a0 = mUnk_59a8;
     a1 = mUnk_59ac;
@@ -3304,17 +3304,17 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
 
 enum Unk02089abcA { Unk02089abcA_0 };
 
-static inline s32 func_02089abc_inline(FSFile *f) {
+static inline s32 func_02089abc_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_02089abc_inline2(FSFile *f, s32 n) {
+static inline u32 func_02089abc_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 void MenuMiniMapNormal::func_0208abc8(s32 a) {
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     u8 *p;
 
     if (mUnk_59b4 == 0) {
@@ -3384,8 +3384,8 @@ void MenuMiniMapCapture::func_v28() {
     const char *u1;
     s32 j1;
     u32 n1;
-    FSFile f;
-    FSFile f2;
+    CompressibleFile f;
+    CompressibleFile f2;
     u32 *a;
     buf = (u16 *) func_020b20e8(200);
     w = GetKindText(gMessageTextMgr, 5, (&data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00])->mUnk_04);
@@ -3523,7 +3523,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
     const char *u;
     const char *v;
     u32 n;
-    FSFile f;
+    CompressibleFile f;
 
     if (data_020f4724->mUnk_2aa == 0 && b == 0) {
         r = 0;
@@ -3672,7 +3672,7 @@ void func_0208a028(MenuPlayerSub *a) {
 
 void func_02089e3c(MenuPlayerSub *a) {
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
 
     ClearDataFile(&g);
@@ -3710,7 +3710,7 @@ void func_02089e3c(MenuPlayerSub *a) {
 
 void func_02089abc(MenuPlayerSub *a) {
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     u8 *p;
     s32 i;
     u16 n;
@@ -3816,7 +3816,7 @@ void func_020899f4(MenuPlayerSub *a) {
     }
 }
 
-static inline s32 func_020893d8_inline(FSFile *f) {
+static inline s32 func_020893d8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -3832,7 +3832,7 @@ void func_020893d8(MenuPlayerSub *a) {
     UnkStruct_020e89dc *h;
     s32 i;
     FontData *r;
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     u32 l;
     const char *s;
@@ -3987,18 +3987,18 @@ void func_020893d8(MenuPlayerSub *a) {
     func_020b20b0(r6);
 }
 
-static inline u32 func_02089290_inline(FSFile *f, s32 n) {
+static inline u32 func_02089290_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_02089290_inline2(FSFile *f) {
+static inline s32 func_02089290_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 MenuPlayer::MenuPlayer(const Unk020737c8D &a)
     : MenuPlayerSub(a), mUnk_4d18(0), mUnk_4d1c(0), mUnk_4d44(0), mUnk_4d48(0), mUnk_4d4c(0, 9) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     mUnk_4dbc = 0;
     mUnk_4dbd = 0;
@@ -4223,11 +4223,11 @@ s32 MenuPlayer::func_v2() {
     return 3;
 }
 
-static inline u32 func_020883b0_inline(FSFile *f, s32 n) {
+static inline u32 func_020883b0_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_020883b0_inline2(FSFile *f) {
+static inline s32 func_020883b0_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -4314,7 +4314,7 @@ u8 func_02088990(MenuPlayer *a, s32 b, s32 c) {
 
 MenuPlayerNoMenu::MenuPlayerNoMenu(const Unk020737c8D &a) : MenuPlayerSub(a), mUnk_4d18(0), mUnk_4d1c(0), mUnk_4d44(0) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     ClearDataFile(&c);
     InitFile(&d);
@@ -4368,7 +4368,7 @@ s32 MenuPlayerNoMenu::func_v5() {
 
 MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mUnk_1c30(0), mUnk_1c58(0) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     u8 *q;
     s32 i;
@@ -4461,14 +4461,14 @@ MenuNoteBase::~MenuNoteBase() {
     }
 }
 
-static inline s32 func_0208802c_inline(FSFile *f) {
+static inline s32 func_0208802c_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void MenuNoteBase::func_0208802c() {
     const char *s;
     Unk02003260P *p = &data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00];
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     Unk020f4fd0 *g;
@@ -4525,13 +4525,13 @@ void MenuNoteBase::func_0208802c() {
     QueueCallThreeArgs(gCallQueue, 0x70, (s32) w, q, z);
 }
 
-static inline u32 func_02087dbc_inline(FSFile *f, s32 n) {
+static inline u32 func_02087dbc_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 MenuNote::MenuNote(const Unk020737c8D &param_1) : MenuNoteBase(param_1), mUnk_24e4(0), mUnk_2510(0, 3) {
     DataFile a;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     mUnk_40a1 = 0;
     mUnk_40a2 = 0;
@@ -4709,7 +4709,7 @@ s32 MenuNoteTap::func_v5() {
     return 0;
 }
 
-static inline s32 func_02086e50_inline(FSFile *f) {
+static inline s32 func_02086e50_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -4823,7 +4823,7 @@ void MenuMissionQuestBase::func_v29() {
     s32 m;
     u32 *q;
     FontData *r;
-    FSFile s;
+    CompressibleFile s;
     u32 n;
     s32 l;
     if (mUnk_54d0 == 0x1000) {
@@ -4956,15 +4956,15 @@ void MenuMissionQuestBase::func_v29() {
     func_020b20b0(a);
 }
 
-static inline s32 func_02085d20_inline(FSFile *f, s32 z) {
+static inline s32 func_02085d20_inline(CompressibleFile *f, s32 z) {
     return (f->mStat & 0x10) != 0 ? 1 : z;
 }
 
-static inline u32 func_02085d20_inline2(FSFile *f, s32 n) {
+static inline u32 func_02085d20_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_02085f24_inline(FSFile *f) {
+static inline s32 func_02085f24_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -5090,7 +5090,7 @@ s32 MenuMissionQuestBase::func_02086aec(u16 a, u16 b) {
 
 MenuMission::MenuMission(const Unk020737c8D &param_1) : MenuMissionQuestBase(param_1) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     s32 z;
     mUnk_54f8 = 0;
@@ -5266,7 +5266,7 @@ s32 MenuMission::func_v28() {
 
 MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBase(param_1) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     s32 z;
     func_v27(0);
@@ -5344,7 +5344,7 @@ void MenuRangerTest::func_v29() {
     UnkStruct_020e89dc *h;
     s32 i;
     FontData *r;
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     u16 *p;
     SetTextBuffer(&mUnk_20c4, 23, 2, mUnk_0044);
@@ -5419,7 +5419,7 @@ void MenuRangerTest::func_v29() {
 
 MenuCaptureCompe::MenuCaptureCompe(const Unk020737c8D &param_1) : MenuMissionQuestBase(param_1) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     s32 z;
     func_v27(0);
@@ -5459,24 +5459,24 @@ MenuCaptureCompe::MenuCaptureCompe(const Unk020737c8D &param_1) : MenuMissionQue
     }
 }
 
-static inline s32 func_02084888_inline(FSFile *f, s32 z) {
+static inline s32 func_02084888_inline(CompressibleFile *f, s32 z) {
     return (f->mStat & 0x10) != 0 ? 1 : z;
 }
 
-static inline u32 func_02085324_inline(FSFile *f, s32 n) {
+static inline u32 func_02085324_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_02085324_inline2(FSFile *f) {
+static inline s32 func_02085324_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline s32 func_02084af8_inline(FSFile *f) {
+static inline s32 func_02084af8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
-    FSFile f;
+    CompressibleFile f;
     UnkStruct_020e89dc *e;
     const char *s;
     const char *u;
@@ -5522,7 +5522,7 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
 }
 
 static inline Unk020f4fd0 *func_02084af8_inline2() {
-    FSFile f;
+    CompressibleFile f;
     const char *s;
     const char *u;
     u32 l;
@@ -5683,7 +5683,7 @@ s32 MenuRankingBase::func_020858b8(u16 a, u16 b) {
 
 MenuRangerTestRanking::MenuRangerTestRanking(const Unk020737c8D &a) : MenuRankingBase(a) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     ClearDataFile(&c);
     InitFile(&d);
@@ -5724,7 +5724,7 @@ void MenuRangerTestRanking::func_v26() {}
 
 MenuCaptureCompeRanking::MenuCaptureCompeRanking(const Unk020737c8D &a) : MenuRankingBase(a) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     ClearDataFile(&c);
     InitFile(&d);
@@ -5989,17 +5989,17 @@ void MenuSetUpBase::func_02084888() {
     func_020b20b0(e);
 }
 
-static inline s32 func_020834ec_inline(FSFile *f) {
+static inline s32 func_020834ec_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_020834ec_inline2(FSFile *f, s32 n) {
+static inline u32 func_020834ec_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 void MenuSetUpBase::func_020845f4() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     s32 i;
     u8 e = 1;
     s32 f = 1;
@@ -6121,7 +6121,7 @@ MenuSetUp::~MenuSetUp() {
 
 void MenuSetUp::vfunc_2() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     ClearDataFile(&c);
     InitFile(&d);
     QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
@@ -6168,7 +6168,7 @@ s32 MenuSetUp::func_v26() {
 
 void MenuSetUp::func_0208405c() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_create2.dat");
@@ -6214,7 +6214,7 @@ s32 MenuSetUpSub::func_v26() {
 
 void MenuSetUpSub::func_02083e1c() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_create2.dat");
@@ -6253,7 +6253,7 @@ Unk02083c0c::~Unk02083c0c() {
 
 BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     s32 i;
     ClearDataFile(&c);
     InitFile(&d);
@@ -6442,11 +6442,11 @@ MenuPokemon::MenuPokemon(const Unk020737c8D &a, s32 b, s32 c)
     mUnk_5fbc = 0;
 }
 
-static inline s32 func_02081f78_inline(FSFile *f) {
+static inline s32 func_02081f78_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_02081f78_inline2(FSFile *f, s32 n) {
+static inline u32 func_02081f78_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
@@ -6454,7 +6454,7 @@ static inline void func_02082234_inline(Unk020f4fd0 *g) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     FontData *r;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     s32 n;
     const char *s;
@@ -6716,7 +6716,7 @@ s32 MenuPokemon::func_v26() {
 
 void MenuPokemon::func_v27() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     ClearDataFile(&u);
     InitFile(&f);
@@ -6939,7 +6939,7 @@ void MenuPokemon::func_v32() {
 
 void MenuPokemon::func_v31() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 t;
     u8 i;
     s32 j;
@@ -6989,12 +6989,12 @@ void MenuPokemon::func_v31() {
     }
 }
 
-static inline s32 func_02080a50_inline(FSFile *f) {
+static inline s32 func_02080a50_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_02080a50_inline2() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -7043,7 +7043,7 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *h;
     FontData *r;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     s32 n;
     const char *s;
@@ -7086,7 +7086,7 @@ enum Unk02081964A { Unk02081964A_0 };
 
 void func_02081e50(MenuPokemon *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 t;
     s32 m = 1;
     u8 i;
@@ -7367,7 +7367,7 @@ s32 MenuPokemonTap::func_v26() {
 
 void MenuPokemonTap::func_v27() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     s32 m = 1;
     ClearDataFile(&u);
@@ -7547,7 +7547,7 @@ void MenuPokemonTap::func_v32() {
 
 void MenuPokemonTap::func_v31() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     s32 m = 1;
     s32 k = 0;
@@ -7613,12 +7613,12 @@ inline void *operator new(unsigned long a, FontData *b) {
     return b;
 }
 
-static inline s32 func_0207f60c_inline(FSFile *f) {
+static inline s32 func_0207f60c_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_0207f60c_inline2() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -7786,7 +7786,7 @@ MenuPokemonNewEntry::~MenuPokemonNewEntry() {
 
 void MenuPokemonNewEntry::func_v27() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     s32 m = 1;
     ClearDataFile(&u);
@@ -7940,7 +7940,7 @@ void MenuPokemonNewEntry::func_v32() {
 
 void MenuPokemonNewEntry::func_v31() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     s32 m = 1;
     s32 n;
@@ -8041,7 +8041,7 @@ s32 MenuYakumono::func_v26() {
 
 void MenuYakumono::func_v27() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     s32 m = 1;
     ClearDataFile(&u);
@@ -8116,16 +8116,16 @@ void MenuYakumono::func_v28() {
     QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, w2, (u16) t2);
 }
 
-static inline u32 func_0207e270_inline(FSFile *f, s32 n) {
+static inline u32 func_0207e270_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_0207e270_inline2(FSFile *f) {
+static inline s32 func_0207e270_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_0207e270_inline3() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -8233,7 +8233,7 @@ void MenuYakumono::func_v32() {
 
 void MenuYakumono::func_v31() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     Unk0207e270B v;
     u8 w[4];
     u8 *q;
@@ -8326,7 +8326,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     : MenuBase(a), mUnk_6fb4(0), mUnk_6fb8(0), mUnk_6fbc(0), mUnk_6fc0(0), mUnk_6fc4(0), mUnk_6fec(0), mUnk_7014(0),
       mUnk_703c(0) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     s32 m = 1;
     s32 i;
@@ -8574,7 +8574,7 @@ s32 MenuFile::func_v9(s32 a, s32 b) {
 
 void MenuFile::vfunc_2() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     s32 m = 1;
     ClearDataFile(&u);
@@ -8678,17 +8678,17 @@ s32 MenuFile::func_0207e0a4() {
     return -1;
 }
 
-static inline s32 func_0207dae0_inline(FSFile *f) {
+static inline s32 func_0207dae0_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_0207dae0_inline2(FSFile *f, s32 n) {
+static inline u32 func_0207dae0_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 void MenuFile::func_0207dae0() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     s32 t;
     s32 i;
@@ -9632,7 +9632,7 @@ void MenuFile::func_0207c450() {
 }
 
 static inline Unk020f4fd0 *func_0207b7c0_inline2() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -10138,12 +10138,12 @@ void MenuFile::func_0207b554() {
     }
 }
 
-static inline s32 func_0207b038_inline(FSFile *f) {
+static inline s32 func_0207b038_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_0207b038_inline2() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -10307,7 +10307,7 @@ static inline void func_0207acdc_inline(TextPrinter *a, u8 *p, u32 o) {
 }
 
 static inline FontData *func_0207acdc_inline3(UnkStruct_020e89dc *e) {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     const char *s;
@@ -10434,11 +10434,11 @@ void MenuFile::func_0207acdc() {
     func_020b20b0(w);
 }
 
-static inline s32 func_02079dd8_inline(FSFile *f) {
+static inline s32 func_02079dd8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_0207a9a0_inline(FSFile *f, s32 n) {
+static inline u32 func_0207a9a0_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
@@ -10514,7 +10514,7 @@ void MenuFile::func_0207ab7c(s32 a) {
 
 void MenuFile::func_0207a9a0() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     void *n;
     Unk0207e554F *p;
     if (mUnk_8178 == 0) {
@@ -11119,7 +11119,7 @@ s32 MenuFile::func_02079f04(s32 a) {
 
 void MenuFile::func_02079dd8() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     u32 m;
     BgDesc *p;
@@ -11166,12 +11166,12 @@ void MenuFile::func_02079d88() {
     }
 }
 
-static inline s32 func_0207932c_inline(FSFile *f) {
+static inline s32 func_0207932c_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline FontData *func_0207932c_inline3(UnkStruct_020e89dc *e) {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     const char *s;
@@ -11413,12 +11413,12 @@ void MenuFile::func_0207932c(s32 a) {
     func_020b20b0(r);
 }
 
-static inline s32 func_02078df0_inline(FSFile *f) {
+static inline s32 func_02078df0_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_02078df0_inline2() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -11676,11 +11676,11 @@ CaptureWinObj::~CaptureWinObj() {
     }
 }
 
-static inline u32 func_02077398_inline(FSFile *f, s32 n) {
+static inline u32 func_02077398_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_02077398_inline2(FSFile *f) {
+static inline s32 func_02077398_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -11808,7 +11808,7 @@ void CaptureWinObj::func_020786c4(s32 a, s32 b) {
 
 void CaptureWinObj::func_020785fc(const char *a) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     s32 e;
     ClearDataFile(&c);
     InitFile(&d);
@@ -11854,7 +11854,7 @@ CaptureNameWinObj::~CaptureNameWinObj() {
 
 void CaptureNameWinObj::func_020784ec() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     func_020785fc("menu/menu_capwin1.dat");
     if (mUnk_1c == 0) {
         ClearDataFile(&c);
@@ -11921,7 +11921,7 @@ CaptureTimeWinObj::~CaptureTimeWinObj() {
 
 void CaptureTimeWinObj::func_020782a0() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     s32 e;
     func_020785fc("menu/menu_capwin3.dat");
     if (mUnk_1c == 0) {
@@ -12024,7 +12024,7 @@ CaptureExpWinObj::~CaptureExpWinObj() {
 
 void CaptureExpWinObj::func_02077f80() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     s32 e;
     func_020785fc("menu/menu_capwin2.dat");
     ClearDataFile(&c);
@@ -12128,7 +12128,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
       mUnk_3cd6(0), mUnk_3cd8(0, 3), mUnk_3d48(0, 2), mUnk_3db8(-1), mUnk_3dbc(-1), mUnk_3dc0(0), mUnk_3dc4(0),
       mUnk_3dc5(0) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     BgDesc *e;
     mUnk_3c34.func_020784ec();
     mUnk_3c5c.func_020782a0();
@@ -12305,16 +12305,16 @@ s32 MenuCapture::func_v2() {
     return 20;
 }
 
-static inline s32 func_02075fcc_inline(FSFile *f) {
+static inline s32 func_02075fcc_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_02075fcc_inline2(FSFile *f, s32 n) {
+static inline u32 func_02075fcc_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 static inline Unk020f4fd0 *func_02075fcc_inline3() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -12784,7 +12784,7 @@ void MenuCapture::func_v24() {
 void func_020765e0(MenuCapture *a, s32 b) {
     MenuCapture *t = a;
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, data_020e9514[b]);
@@ -12803,7 +12803,7 @@ void func_020765e0(MenuCapture *a, s32 b) {
 void func_02076508(MenuCapture *a, s32 b) {
     MenuCapture *t = a;
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     if (data_020e93a4[b].mUnk_01 != -1) {
         ClearDataFile(&c);
         InitFile(&d);
@@ -12945,16 +12945,16 @@ s32 MenuContest::func_v2() {
     return 28;
 }
 
-static inline s32 func_020756c4_inline(FSFile *f) {
+static inline s32 func_020756c4_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_020756c4_inline2(FSFile *f, s32 n) {
+static inline u32 func_020756c4_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 static inline FontData *func_020756c4_inline4(UnkStruct_020e89dc *e) {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     const char *s;
@@ -13137,7 +13137,7 @@ void MenuContest::func_v25(s32 a) {
 
 void func_02075bf4(MenuContest *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     ClearDataFile(&u);
     InitFile(&f);
@@ -13158,7 +13158,7 @@ void func_02075bf4(MenuContest *a) {
 
 void func_020759fc(MenuContest *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     s32 x;
     if (a->mUnk_143c == 0) {
@@ -13601,12 +13601,12 @@ int MenuClearChecker::func_02074ad4(int a, int b) {
     return 0;
 }
 
-static inline s32 func_02073eb8_inline(FSFile *f) {
+static inline s32 func_02073eb8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_02073eb8_inline2() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -13662,7 +13662,7 @@ static inline u32 func_02073eb8_inline4(u32 n) {
 
 void MenuClearChecker::vfunc_2() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     ClearDataFile(&u);
     InitFile(&f);
@@ -13696,7 +13696,7 @@ void MenuClearChecker::ReleaseBg() {
 
 void func_020746f8(MenuClearChecker *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *t;
     CursorObjBase *p;
     CursorObjBase *q;
@@ -13748,13 +13748,13 @@ void func_020746f8(MenuClearChecker *a) {
     }
 }
 
-static inline u32 func_020745ec_inline(FSFile *f, s32 n) {
+static inline u32 func_020745ec_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 void func_020745ec(MenuClearChecker *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     ClearDataFile(&u);
     InitFile(&f);
@@ -13895,11 +13895,11 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
                       n2 + a->mUnk_a2cc[0]->mUnk_20->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
 }
 
-static inline s32 func_02072d54_inline(FSFile *f) {
+static inline s32 func_02072d54_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_02072d54_inline2(FSFile *f, s32 n) {
+static inline u32 func_02072d54_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
@@ -14037,7 +14037,7 @@ MenuDictionary::~MenuDictionary() {
 
 void MenuDictionary::vfunc_2() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     ClearDataFile(&u);
     InitFile(&f);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 3, 1);
@@ -14082,7 +14082,7 @@ s32 MenuDictionary::func_v5() {
 
 void func_020735e8(MenuDictionary *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     if (a->mUnk_75ec == 0) {
         ClearDataFile(&u);
         InitFile(&f);
@@ -14103,7 +14103,7 @@ void func_020735e8(MenuDictionary *a) {
 void func_020734f4(MenuDictionary *a) {
     vu16 z;
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     z = 0;
     MIi_CpuClear16(z, a->mUnk_5c84, 0x1000);
@@ -14126,7 +14126,7 @@ void func_020734f4(MenuDictionary *a) {
 
 void func_02073320(MenuDictionary *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *b;
     ClearDataFile(&u);
     InitFile(&f);
@@ -14175,7 +14175,7 @@ void func_020732d8(MenuDictionary *a) {
 
 void func_020731a0(MenuDictionary *a, s32 b) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     void *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -14203,7 +14203,7 @@ void func_020731a0(MenuDictionary *a, s32 b) {
 
 void func_02072f14(MenuDictionary *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     CursorObjBase *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -14258,7 +14258,7 @@ void func_02072f14(MenuDictionary *a) {
 
 void func_02072d54(MenuDictionary *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     CursorObjBase *p;
     Obj *q;
     s32 i;
@@ -14304,7 +14304,7 @@ void func_02072d54(MenuDictionary *a) {
 
 void func_02072bb8(MenuDictionary *a) {
     DataFile g;
-    FSFile f;
+    CompressibleFile f;
     CursorObjBase *p;
     ClearDataFile(&g);
     InitFile(&f);
@@ -14374,12 +14374,12 @@ void func_02072b10(MenuDictionary *a) {
     }
 }
 
-static inline s32 func_020721ec_inline(FSFile *f) {
+static inline s32 func_020721ec_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void func_020729b8(MenuDictionary *a, u16 *b) {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     Unk020f4fd0 *g;
@@ -14441,8 +14441,8 @@ void func_02072650(MenuDictionary *a, u16 *b) {
     s32 j;
     s32 k;
     void *w;
-    FSFile f;
-    FSFile f2;
+    CompressibleFile f;
+    CompressibleFile f2;
     UnkStruct_020e89dc *e;
     UnkStruct_020e89dc *e2;
     UnkStruct_020e89dc *h;
@@ -14577,7 +14577,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
 }
 
 void func_02072500(MenuDictionary *a, u16 *b) {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     Unk020f4fd0 *g;
@@ -14634,7 +14634,7 @@ void func_02072500(MenuDictionary *a, u16 *b) {
 }
 
 void func_02072390(MenuDictionary *a) {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     Unk020f4fd0 *g;
@@ -14689,7 +14689,7 @@ void func_02072390(MenuDictionary *a) {
 }
 
 void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *u;
     Unk020f4fd0 *g;
@@ -15564,11 +15564,11 @@ void func_020707e8(MenuMgr *a) {
     func_02063384(&a->mUnk_0b4);
 }
 
-static inline u32 func_02070318_inline(FSFile *f, s32 n) {
+static inline u32 func_02070318_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_02070318_inline2(FSFile *f) {
+static inline s32 func_02070318_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -15627,7 +15627,7 @@ void func_020706f4(MenuMgr *a) {
 
 void func_02070578(MenuMgr *a, s32 b, s32 c) {
     DataFile d;
-    FSFile e;
+    CompressibleFile e;
     void *f;
     u8 *g;
     if (b == 0) {
@@ -15676,7 +15676,7 @@ void func_02070578(MenuMgr *a, s32 b, s32 c) {
 
 void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d) {
     DataFile e;
-    FSFile f;
+    CompressibleFile f;
     void *g;
     if (b == 0) {
         if (a->mUnk_0a8->mUnk_54 != 0) {
@@ -15719,7 +15719,7 @@ void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d) {
 
 void func_02070318(MenuMgr *a, s32 b) {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     void *e;
     if (a->mUnk_0a8->mUnk_54 != 0) {
         func_0208ddd4(a->mUnk_0a8);

@@ -80,7 +80,7 @@ void func_020a5c0c(WazaSound *a, s32 b) {
     }
     a->mVolume = b;
     for (i = 0; i < 2; i++) {
-        NNS_SndArcSetCurrent((NNSSndArc *) a->mSoundArcs[i]);
+        NNS_SndArcSetCurrent(&a->mSoundArcs[i]);
         NNS_SndPlayerSetVolume(&a->mSeqPlayers[i], b);
     }
 }

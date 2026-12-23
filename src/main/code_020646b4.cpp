@@ -9,12 +9,12 @@
 
 #pragma thumb on
 
-static inline s32 IsCachedFileOpen(FSFile *file) {
+static inline s32 IsCachedFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 CachedDataFile *InitLoadedDataFile(CachedDataFile *node, const char *path) {
-    FSFile file;
+    CompressibleFile file;
     node->mPrev = NULL;
     node->mNext = NULL;
     ClearDataFile(&node->mFile);
@@ -54,7 +54,7 @@ CachedDataFile *InitEmptyDataFile(CachedDataFile *node, u32 size, s32 flags) {
 }
 
 void ReloadDataFile(CachedDataFile *node, const char *path) {
-    FSFile file;
+    CompressibleFile file;
     if (node->mData != NULL) {
         InitFile(&file);
         if (OpenCompressibleFile(&file, path) != 0) {

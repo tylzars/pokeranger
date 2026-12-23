@@ -26,7 +26,7 @@
 
 #pragma thumb on
 
-static inline s32 func_02028e28_inline(FSFile *f) {
+static inline s32 func_02028e28_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -210,7 +210,7 @@ void UnkStruct_02028ee4::func_02028ee4() {
 
 UnkStruct_02028da8::UnkStruct_02028da8() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     mUnk_c8 = 0;
     InitFile(&f);
     if (OpenCompressibleFile(&f, "timebonus.dat")) {

@@ -6,6 +6,7 @@
 #include "sound_archive_load.h"
 #include "code_020bc990.h"
 #include "code_020bd298.h"
+#include "code_020bdd10.h"
 
 #ifdef __cplusplus
 extern "C" {

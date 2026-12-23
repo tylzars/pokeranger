@@ -9,65 +9,65 @@
 #include "code_020cbe2c.h"
 #include "code_020bdd28.h"
 
-void ArcInit(Unk020f5a6c *arc, const u8 *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag) {
-    arc->mUnk_88 = NULL;
-    arc->mUnk_80 = NULL;
-    arc->mUnk_84 = NULL;
-    if (ConvertPathToFileID(&arc->mUnk_78, filePath) == 0) {
+void ArcInit(NNSSndArc *arc, const u8 *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag) {
+    arc->mInfo = NULL;
+    arc->mFat = NULL;
+    arc->mSymbol = NULL;
+    if (ConvertPathToFileID(&arc->mFileId, filePath) == 0) {
         return;
     }
-    InitFile((FSFile *) arc->mUnk_34);
-    if (OpenFileFast((FSFile *) arc->mUnk_34, arc->mUnk_78) == 0) {
+    InitFile(&arc->mFile);
+    if (OpenFileFast(&arc->mFile, arc->mFileId) == 0) {
         return;
     }
-    arc->mUnk_30 = 1;
+    arc->mFileOpen = 1;
     if (ArcSetup(arc, heap, symbolLoadFlag) != 0) {
         sCurrent = arc;
     }
 }
 
-BOOL ArcSetup(Unk020f5a6c *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
+BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag) {
     s32 bytesRead;
 
-    if (SeekFile((FSFile *) arc->mUnk_34, 0, 0) == 0) {
+    if (SeekFile(&arc->mFile, 0, 0) == 0) {
         return FALSE;
     }
-    if (ReadFile((FSFile *) arc->mUnk_34, arc, 0x30) != 0x30) {
+    if (ReadFile(&arc->mFile, arc, 0x30) != 0x30) {
         return FALSE;
     }
     if (heap != NULL) {
-        arc->mUnk_88 = NNS_SndHeapAlloc(heap, arc->mUnk_00.mInfoSize, SymbolDisposeCallback, arc, 0);
-        if (arc->mUnk_88 == NULL) {
+        arc->mInfo = NNS_SndHeapAlloc(heap, arc->mHeader.mInfoSize, InfoDisposeCallback, arc, 0);
+        if (arc->mInfo == NULL) {
             return FALSE;
         }
-        if (SeekFile((FSFile *) arc->mUnk_34, arc->mUnk_00.mInfoOffset, 0) == 0) {
+        if (SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, 0) == 0) {
             return FALSE;
         }
-        bytesRead = ReadFile((FSFile *) arc->mUnk_34, arc->mUnk_88, arc->mUnk_00.mInfoSize);
-        if (bytesRead != arc->mUnk_00.mInfoSize) {
+        bytesRead = ReadFile(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
+        if (bytesRead != arc->mHeader.mInfoSize) {
             return FALSE;
         }
-        arc->mUnk_80 = NNS_SndHeapAlloc(heap, arc->mUnk_00.mFatSize, func_020bdd10, arc, 0);
-        if (arc->mUnk_80 == NULL) {
+        arc->mFat = NNS_SndHeapAlloc(heap, arc->mHeader.mFatSize, FatDisposeCallback, arc, 0);
+        if (arc->mFat == NULL) {
             return FALSE;
         }
-        if (SeekFile((FSFile *) arc->mUnk_34, arc->mUnk_00.mFatOffset, 0) == 0) {
+        if (SeekFile(&arc->mFile, arc->mHeader.mFatOffset, 0) == 0) {
             return FALSE;
         }
-        bytesRead = ReadFile((FSFile *) arc->mUnk_34, arc->mUnk_80, arc->mUnk_00.mFatSize);
-        if (bytesRead != arc->mUnk_00.mFatSize) {
+        bytesRead = ReadFile(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
+        if (bytesRead != arc->mHeader.mFatSize) {
             return FALSE;
         }
-        if (symbolLoadFlag != 0 && arc->mUnk_00.mSymbolDataSize != 0) {
-            arc->mUnk_84 = NNS_SndHeapAlloc(heap, arc->mUnk_00.mSymbolDataSize, FatDisposeCallback, arc, 0);
-            if (arc->mUnk_84 == NULL) {
+        if (symbolLoadFlag != 0 && arc->mHeader.mSymbolDataSize != 0) {
+            arc->mSymbol = NNS_SndHeapAlloc(heap, arc->mHeader.mSymbolDataSize, SymbolDisposeCallback, arc, 0);
+            if (arc->mSymbol == NULL) {
                 return FALSE;
             }
-            if (SeekFile((FSFile *) arc->mUnk_34, arc->mUnk_00.mSymbolDataOffset, 0) == 0) {
+            if (SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, 0) == 0) {
                 return FALSE;
             }
-            bytesRead = ReadFile((FSFile *) arc->mUnk_34, arc->mUnk_84, arc->mUnk_00.mSymbolDataSize);
-            if (bytesRead != arc->mUnk_00.mSymbolDataSize) {
+            bytesRead = ReadFile(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);
+            if (bytesRead != arc->mHeader.mSymbolDataSize) {
                 return FALSE;
             }
         }

@@ -147,7 +147,7 @@ void func_02063924(InfoHpGaugePointObj *a, int b, int c) {
     a->mUnk_50 = b;
 }
 
-static inline s32 func_02063534_inline(FSFile *f) {
+static inline s32 func_02063534_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -199,7 +199,7 @@ Unk02063384::~Unk02063384() {
 }
 
 void func_02063534(Unk02063384 *a) {
-    FSFile f;
+    CompressibleFile f;
     DataFile g;
     InitFile(&f);
     ClearDataFile(&g);

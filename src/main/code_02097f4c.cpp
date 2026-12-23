@@ -646,12 +646,12 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     return dest;
 }
 
-static inline s32 IsTextFileOpen(FSFile *f) {
+static inline s32 IsTextFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
-    FSFile file;
+    CompressibleFile file;
     Unk020982c0C buffer;
     u32 size = 0;
     s32 opened;

@@ -58,7 +58,7 @@ inline UnkStruct_020fb6e0::~UnkStruct_020fb6e0() {
     data_ov011_020fb6e0 = 0;
 }
 
-static inline s32 func_ov011_020fae20_inline(FSFile *f) {
+static inline s32 func_ov011_020fae20_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -86,7 +86,7 @@ UnkStruct_020faf74::UnkStruct_020faf74(s32 a, const u8 *b, s32 c, s32 d, const u
 
 UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const char *e, s32 f) {
     u32 n;
-    FSFile g;
+    CompressibleFile g;
     void *p;
     mUnk_00 = a;
     mUnk_04 = c;
@@ -105,7 +105,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     GX_EndLoadTex();
     ::operator delete(p);
     if (e != 0) {
-        FSFile h;
+        CompressibleFile h;
         InitAndOpenFile(&h, (const char *) e);
         p = func_020b20e8(((GetFileDataSize(&h) >> 2) + 1) << 2);
         ReadFileData(&h, p, 0);

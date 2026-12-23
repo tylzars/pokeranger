@@ -513,7 +513,7 @@ void QueueLoadCommand(s32 status, s32 channelCount, void **buffers, s32 length, 
 void SwitchToNextStrm(NNSSndStrmPlayer *player) {
     u32 current[2];
     u32 next[2];
-    s32 *info;
+    StrmInfo *info;
     u32 format;
     u32 sampleRate;
 
@@ -531,8 +531,8 @@ void SwitchToNextStrm(NNSSndStrmPlayer *player) {
     format = player->mSampleFormat;
     sampleRate = player->mSampleRate;
     player->mCloseFunc(player);
-    SetStrmSourceFuncs(player, *info);
-    if (player->mOpenFunc(player, *info) == 0) {
+    SetStrmSourceFuncs(player, info->mFileId);
+    if (player->mOpenFunc(player, info->mFileId) == 0) {
         return;
     }
     if (sampleRate != player->mSampleRate) {

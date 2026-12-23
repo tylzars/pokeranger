@@ -113,7 +113,7 @@ CaptureLine::CaptureLine()
     Vec3 v2;
     Vec3 v3;
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     mUnk_e1c8 = 0;
     mUnk_e1cc = 0;

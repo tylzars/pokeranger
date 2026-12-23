@@ -907,16 +907,16 @@ s32 MenuFileSelect::func_v2() {
     return 30;
 }
 
-static inline s32 func_020fa5ac_inline(FSFile *f) {
+static inline s32 func_020fa5ac_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_020fa5ac_inline2(FSFile *f, s32 n) {
+static inline u32 func_020fa5ac_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 static inline Unk020f4fd0 *func_020fa448_inline() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -1040,7 +1040,7 @@ void MenuFileSelect::func_ov000_020fac28(s32 a, s32 b) {
 
 void MenuFileSelect::func_ov000_020fab38(s32 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -1068,7 +1068,7 @@ void MenuFileSelect::func_ov000_020fab38(s32 a) {
 
 void MenuFileSelect::func_ov000_020faa54() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -1091,7 +1091,7 @@ void MenuFileSelect::func_ov000_020faa54() {
 
 void MenuFileSelect::func_ov000_020fa5ac() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     s32 k;
     u8 *p;

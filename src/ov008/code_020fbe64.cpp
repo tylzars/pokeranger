@@ -57,15 +57,15 @@ static const Unk020fc4f4C data_ov008_020fcd68 = {
 
 #pragma thumb on
 
-static inline s32 func_ov008_020fcb78_inline(FSFile *f) {
+static inline s32 func_ov008_020fcb78_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void *func_ov008_020fcb78(void *a) {
-    FSFile f1;
-    FSFile f2;
-    FSFile f3;
-    FSFile f4;
+    CompressibleFile f1;
+    CompressibleFile f2;
+    CompressibleFile f3;
+    CompressibleFile f4;
     u8 *p;
     u16 *q;
     u32 i;
@@ -420,7 +420,7 @@ s32 func_ov008_020fc4f4(s32 a) {
 
 extern s16 data_020df688[];
 
-static inline s32 func_ov008_020fbf0c_inline(FSFile *f) {
+static inline s32 func_ov008_020fbf0c_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -499,9 +499,9 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
     char v1[67];
     Unk020fc4f4A *p;
     Unk020fc4f4A *q;
-    FSFile f1;
-    FSFile f2;
-    FSFile f3;
+    CompressibleFile f1;
+    CompressibleFile f2;
+    CompressibleFile f3;
     u32 r6;
     u32 r7;
     a->mUnk_00.mUnk_00 = 0;

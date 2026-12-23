@@ -9,7 +9,7 @@ void StopFileStrm(NNSSndStrmPlayer *player) {
 }
 
 BOOL OpenMemoryStrm(NNSSndStrmPlayer *player, u32 fileId) {
-    player->mFile.mUnk_44 = (FileCommandData *) ArcGetFileAddress(fileId);
-    MI_CpuCopy8(player->mFile.mUnk_44, player->mHeader, 0x40);
+    player->mUnk_a0 = (u32) ArcGetFileAddress(fileId);
+    MI_CpuCopy8((void *) player->mUnk_a0, player->mHeader, 0x40);
     return TRUE;
 }

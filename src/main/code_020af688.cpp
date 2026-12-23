@@ -57,7 +57,7 @@
 
 static const Unk020054e0B data_020df250[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
 
-static inline s32 func_020b0838_inline(FSFile *f) {
+static inline s32 func_020b0838_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -68,7 +68,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
     Unk020f4fc8B *e;
     Unk020f4fc8D *h;
     const char *s;
-    FSFile f;
+    CompressibleFile f;
     Vec3 v;
     Unk02007048B **q;
     s32 i;

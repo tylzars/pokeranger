@@ -4,10 +4,10 @@
 #include "code_020bdd28.h"
 
 u32 GetArcFileOffset(u32 fileId) {
-    Unk020f5a6cB *fat = sCurrent->mUnk_80;
+    NNSSndArcFat *fat = sCurrent->mFat;
 
-    if (fileId >= fat->mUnk_08) {
+    if (fileId >= fat->mCount) {
         return 0;
     }
-    return fat->mUnk_0c[fileId].mUnk_00;
+    return fat->mFiles[fileId].mOffset;
 }

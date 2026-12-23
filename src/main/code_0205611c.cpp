@@ -59,12 +59,12 @@ s32 func_02056750(Unk02040018E **map, u32 mask) {
     return func_0204fca8(*map, mask);
 }
 
-static inline BOOL IsGeneListFileOpen(FSFile *f) {
+static inline BOOL IsGeneListFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 Unk02048accD::Unk02048accD() {
-    FSFile f;
+    CompressibleFile f;
     DataFile g;
     u32 n;
     u8 *q;

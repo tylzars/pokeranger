@@ -242,7 +242,7 @@ void func_02067118(Unk020f46b0 *a) {
     }
 }
 
-static inline s32 func_02066f78_inline(FSFile *f) {
+static inline s32 func_02066f78_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -260,8 +260,8 @@ void func_02066f78(Unk020f46b0 *a, s32 b, u32 *c, u32 *d) {
             r = i;
         }
     }
-    FSFile f;
-    FSFile g;
+    CompressibleFile f;
+    CompressibleFile g;
     char s[0x28];
     a->mUnk_0f00[r].mUnk_1c = b;
     InitAndOpenFile(&f, func_02069788(s, data_020e83ec[b]));

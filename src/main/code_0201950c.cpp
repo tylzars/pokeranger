@@ -49,11 +49,11 @@ static const Unk020dd284 gMissionProgressTable[13] = {
     {6, 0x1005},  {5, 0x1004},  {4, 0x1003},  {3, 0x1002},  {1, 0x1001}, {0, 0},
 };
 
-static inline s32 func_02019ff8_inline(FSFile *f) {
+static inline s32 func_02019ff8_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_02019ff8_inline2(FSFile *f, s32 n) {
+static inline u32 func_02019ff8_inline2(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
@@ -66,7 +66,7 @@ void LoadDeliveryMissions() {
     Unk020dd264 paths = gDeliveryMissionPaths;
     s32 i;
     for (i = 0; i < 8; i++) {
-        FSFile f;
+        CompressibleFile f;
         InitFile(&f);
         if (OpenCompressibleFile(&f, paths.mUnk_00[i])) {
             u8 *data = (u8 *) func_020b20e8(func_02019ff8_inline2(&f, 1));

@@ -13,17 +13,17 @@
 
 EffectCsvTables *gEffectCsvTables;
 
-static inline void *func_02069824_inline(FSFile *f, s32 n) {
+static inline void *func_02069824_inline(CompressibleFile *f, s32 n) {
     return func_020b20e8(GetFileDataSize(f) * n);
 }
 
-static inline BOOL func_02069824_inline2(FSFile *f) {
+static inline BOOL func_02069824_inline2(CompressibleFile *f) {
     return (f->mStat & FILE_STATUS_BIT_IS_FILE) ? 1 : 0;
 }
 
 EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables) {
-    FSFile csvFile;
-    FSFile reqFile;
+    CompressibleFile csvFile;
+    CompressibleFile reqFile;
 
     gEffectCsvTables = tables;
     InitFile(&csvFile);

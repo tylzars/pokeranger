@@ -36,14 +36,14 @@ Unk020f500c *ReleaseSound(Unk020f500c *sound) {
 
 s32 LoadSoundArchive(Unk020f500c *sound, s32 path, ...) {
     s32 isSetUp;
-    ArcInit((Unk020f5a6c *) sound, (const u8 *) path, sound->mUnk_8c, 0);
+    ArcInit((NNSSndArc *) sound, (const u8 *) path, sound->mUnk_8c, 0);
     isSetUp = NNS_SndArcPlayerSetup(sound->mUnk_8c) != 0;
     return isSetUp;
 }
 
 void ReloadSoundArchive(Unk020f500c *sound) {
     NNS_SndHeapClear(sound->mUnk_8c);
-    ArcSetup((Unk020f5a6c *) sound, sound->mUnk_8c, 0);
+    ArcSetup((NNSSndArc *) sound, sound->mUnk_8c, 0);
 }
 
 s32 LoadSoundGroup(Unk020f500c *sound, s32 groupNo, ...) {

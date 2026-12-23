@@ -25,7 +25,7 @@ void SetStrmSourceFuncs(NNSSndStrmPlayer *player, u32 fileId) {
 }
 
 BOOL OpenFileStrm(NNSSndStrmPlayer *player, u32 fileId) {
-    Unk020f5a6cF arcFileId;
+    FSFileID arcFileId;
 
     if (ArcReadFile(fileId, player->mHeader, 0x40, 0) != 0x40) {
         return FALSE;
@@ -34,6 +34,6 @@ BOOL OpenFileStrm(NNSSndStrmPlayer *player, u32 fileId) {
     if (OpenFileFast(&player->mFile, arcFileId) == 0) {
         return FALSE;
     }
-    player->mFile.mUnk_44 = (FileCommandData *) GetArcFileOffset(fileId);
+    player->mUnk_a0 = GetArcFileOffset(fileId);
     return TRUE;
 }

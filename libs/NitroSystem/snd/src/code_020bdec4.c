@@ -6,9 +6,9 @@
 #include "code_020bdd28.h"
 
 void *GetStrmPlayerInfo(s32 playerNo) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cD *info = arc->mUnk_88;
-    Unk020f5a6cD *infoBase;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcInfo *info = arc->mInfo;
+    NNSSndArcInfo *infoBase;
     u32 offset = info->mUnk_20;
     ArcOffsetTable *table = offset == 0 ? 0 : PTR_AT(ArcOffsetTable, info, offset);
 
@@ -22,6 +22,6 @@ void *GetStrmPlayerInfo(s32 playerNo) {
         return 0;
     }
     offset = table->mOffset[playerNo];
-    infoBase = arc->mUnk_88;
+    infoBase = arc->mInfo;
     return offset == 0 ? 0 : PTR_AT(void, infoBase, offset);
 }

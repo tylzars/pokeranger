@@ -55,7 +55,7 @@ static inline void WriteZentaiVtx(s16 x, s16 y, s16 z);
 
 static inline void WriteZentaiVtxXY(s16 x, s16 y);
 
-static inline BOOL IsWipeFileOpen(FSFile *file) {
+static inline BOOL IsWipeFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -136,7 +136,7 @@ void UpdateWipeFileBuffers(MapWeatherSet *set) {
 }
 
 void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path, s32 format) {
-    FSFile file;
+    CompressibleFile file;
     DataFile archive;
     void *data;
     u8 *texels;

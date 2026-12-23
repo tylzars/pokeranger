@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-static inline s32 func_020648bc_inline(FSFile *f) {
+static inline s32 func_020648bc_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -28,7 +28,7 @@ void ResetEffectFileCache(EffectFileCache *cache) {
 }
 
 Unk02007048B *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
-    FSFile file;
+    CompressibleFile file;
     DataFile archive;
     EffectFileEntry *entry = FindEffectFile(cache, name);
     EffectFileEntry *last;

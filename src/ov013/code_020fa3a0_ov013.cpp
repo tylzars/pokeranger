@@ -260,12 +260,12 @@ static char *data_ov013_02107460[] = {
 
 static char *data_ov013_02107074[] = {data_ov013_0210711c, data_ov013_021071bc};
 
-static inline s32 func_ov013_02100398_inline2(FSFile *f) {
+static inline s32 func_ov013_02100398_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 static inline Unk020f4fd0 *func_ov013_02100398_inline() {
-    FSFile f;
+    CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
@@ -310,13 +310,13 @@ static inline Unk020f4fd0 *func_ov013_02100398_inline() {
     return g;
 }
 
-static inline u32 func_ov013_02106d74_inline(FSFile *f, s32 n) {
+static inline u32 func_ov013_02106d74_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     mUnk_2b0 = 0;
     mUnk_2d8 = 0;
@@ -798,13 +798,13 @@ s32 UnkStruct_02106a30::func_ov013_02106228(s32 a, s32 b, s32 c, s32 d, s32 e, s
     }
 }
 
-static inline u32 func_ov013_02106090_inline(FSFile *f, s32 n) {
+static inline u32 func_ov013_02106090_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     mUnk_2b0 = 0;
     mUnk_2bc = 0;
@@ -1077,11 +1077,11 @@ void CommuEggCtrl::CommuEgg::func_ov013_021059c8(s32 a) {
     mUnk_302 = 0;
 }
 
-static inline u32 func_ov013_02105784_inline(FSFile *f, s32 n) {
+static inline u32 func_ov013_02105784_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_ov013_02105784_inline2(FSFile *f) {
+static inline s32 func_ov013_02105784_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -1149,7 +1149,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
 
 UnkStruct_02105784::UnkStruct_02105784() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 i;
     s32 j;
     mUnk_00 = 0;
@@ -1333,11 +1333,11 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
     }
 }
 
-static inline u32 func_ov013_02104e70_inline(FSFile *f, s32 n) {
+static inline u32 func_ov013_02104e70_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
-static inline s32 func_ov013_02104e70_inline2(FSFile *f) {
+static inline s32 func_ov013_02104e70_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -1366,7 +1366,7 @@ void CommuScrollBarCtrl::func_v2(s32 a, s32 b) {
 
 void CommuScrollBarCtrl::func_v0() {
     DataFile c;
-    FSFile d;
+    CompressibleFile d;
     CommuScrollBarCtrl::CommuArrowObj *p;
     u8 *r;
     ClearDataFile(&c);
@@ -1483,7 +1483,7 @@ s32 CommuScrollBarCtrl::func_v5(u32 a, u32 b) {
 
 UnkStruct_021048b0::UnkStruct_021048b0(u8 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     u8 *q;
     mUnk_10 = 0;
     mUnk_14 = 0;
@@ -1967,7 +1967,7 @@ ModeCommu::ModeCommu()
     data_ov013_021083e0 = this;
 }
 
-static inline u32 func_ov013_02102fd0_inline(FSFile *f, s32 n) {
+static inline u32 func_ov013_02102fd0_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
@@ -2215,7 +2215,7 @@ void ModeCommu::func_v119() {
 
 void ModeCommu::func_ov013_02102fd0(u32 b) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet2.dat");
@@ -2240,7 +2240,7 @@ void ModeCommu::func_ov013_02102fd0(u32 b) {
 
 void ModeCommu::func_ov013_02102ee8(const char *a, s16 b, s32 c) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -2265,7 +2265,7 @@ void ModeCommu::func_ov013_02102ee8(const char *a, s16 b, s32 c) {
 
 void ModeCommu::func_ov013_02102e28(const char *b) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -2285,7 +2285,7 @@ void ModeCommu::func_ov013_02102e28(const char *b) {
 
 void ModeCommu::func_ov013_02102c84(s32 a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     vu16 z;
     vu16 y;
@@ -2323,13 +2323,13 @@ void ModeCommu::func_ov013_02102c84(s32 a) {
     }
 }
 
-static inline u32 func_ov013_02102570_inline(FSFile *f, s32 n) {
+static inline u32 func_ov013_02102570_inline(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
 void ModeCommu::func_ov013_02102af8() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *p;
     ClearDataFile(&u);
     InitFile(&f);
@@ -2364,7 +2364,7 @@ void ModeCommu::func_ov013_02102af8() {
 
 void ModeCommu::func_ov013_021029d0() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     void *p;
     BgDesc *b;
     BgData *c;
@@ -2407,7 +2407,7 @@ void ModeCommu::func_ov013_02102964(s32 b) {
 
 void ModeCommu::func_ov013_02102570() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     CursorObjBase *p;
     Obj *q;
     CommuAntennaObj *r;
@@ -2574,7 +2574,7 @@ void ModeCommu::func_ov013_0210214c() {
 
 void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     CursorObjBase *p;
     if (mUnk_b5c0 == 0) {
         ClearDataFile(&u);
@@ -2606,7 +2606,7 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
 
 void ModeCommu::func_ov013_02101e78() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     CursorObjBase *p;
     if (mUnk_b5c4 == 0) {
         ClearDataFile(&u);
@@ -2643,7 +2643,7 @@ void ModeCommu::func_ov013_02101e78() {
 
 void ModeCommu::func_ov013_02101d70() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     Obj *p;
     if (mUnk_b5d0 == 0) {
         ClearDataFile(&u);
@@ -2672,7 +2672,7 @@ void ModeCommu::func_ov013_02101d70() {
 
 void ModeCommu::func_ov013_02101c6c() {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     Obj *p;
     if (mUnk_b5d4 == 0) {
         ClearDataFile(&u);

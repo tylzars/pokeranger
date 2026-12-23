@@ -142,15 +142,15 @@ Unk02101820B *Unk02101820B::func_ov000_02100ebc(s32 format, void *texels, s32 wi
     return this;
 }
 
-static inline BOOL IsSpriteFileOpen(FSFile *f) {
+static inline BOOL IsSpriteFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 // Reads a texture and an optional palette file into the next free texture and palette VRAM.
 Unk02101820B *Unk02101820B::func_ov000_02100d68(s32 format, const char *texPath, s32 width, s32 height,
                                                 const char *plttPath, s32 plttSize) {
-    FSFile texFile;
-    FSFile plttFile;
+    CompressibleFile texFile;
+    CompressibleFile plttFile;
     void *texels;
     void *palette;
     u32 texSize;

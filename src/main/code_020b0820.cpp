@@ -11,17 +11,17 @@
 
 #pragma thumb on
 
-static inline s32 func_020b0838_inline(FSFile *f) {
+static inline s32 func_020b0838_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_020b0838_inline2(FSFile *f, s32 n) {
+static inline u32 func_020b0838_inline2(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
 Unk020f4fc8 *func_020b0838(Unk020f4fc8 *a) {
     DataFile u;
-    FSFile f;
+    CompressibleFile f;
     s32 i;
     s32 n;
     u8 *p;

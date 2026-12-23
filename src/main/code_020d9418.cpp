@@ -106,7 +106,7 @@ u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset) 
                 spec.mTypes =
                     ReadPackedSigned(ReadPackedUnsigned(ReadPackedUnsigned(walk.mUnk_00.mUnk_08 + 1, &spec.mTypeCount),
                                                         &spec.mCodeOffset),
-                                     (s32 *) &spec.mRecordOffset);
+                                     &spec.mRecordOffset);
                 if (IsTypeListed(state->mUnk_00, &spec) == 0) {
                     EnterUnexpectedBlock(state, info, &spec, walk.mUnk_00.mUnk_08);
                 }

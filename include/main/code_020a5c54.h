@@ -5,6 +5,7 @@
 #include "code_020beeb4.h"
 #include "code_020bd20c.h"
 #include "code_020bc990.h"
+#include "code_020bdd10.h"
 
 // plays the sounds of the waza sound archive files on two players in turn
 struct WazaSound {
@@ -13,7 +14,7 @@ struct WazaSound {
     /* 008 */ u8 *mBankNos;
     /* 00c */ void *mHeapBuffers[2];
     /* 014 */ NNSSndHeap *mSoundHeaps[2];
-    /* 01c */ u8 mSoundArcs[2][0x8c];
+    /* 01c */ NNSSndArc mSoundArcs[2];
     /* 134 */ NNSSndSeqPlayer *mSeqPlayers[2];
     /* 13c */ s32 mHeapStates[2];
     /* 144 */ s32 mPlayingSerials[2];
@@ -40,7 +41,7 @@ WazaSound *ReleaseWazaSound(WazaSound *waza);
 WazaSound *InitWazaSound(WazaSound *waza);
 
 typedef struct StreamSound {
-    /* 00 */ void *mStrmPlayer;
+    /* 00 */ struct NNSSndStrmPlayer *mStrmPlayer;
     /* 04 */ struct NNSSndHeap *mSoundHeap;
     /* 08 */ void *mHeapBuffer;
     /* 0c */ s32 mSetupStatus;

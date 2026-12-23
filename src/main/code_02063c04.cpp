@@ -103,7 +103,7 @@ inline Billboard::~Billboard() {
     DestructTextureVram(&mUnk_3c);
 }
 
-static inline s32 func_02063c70_inline(FSFile *f) {
+static inline s32 func_02063c70_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -246,7 +246,7 @@ void UnkStruct_02063c04::func_02063f3c() {
 }
 
 void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
-    FSFile f;
+    CompressibleFile f;
     Unk02007048B *v;
     char s[0x20];
     Vec3 t;

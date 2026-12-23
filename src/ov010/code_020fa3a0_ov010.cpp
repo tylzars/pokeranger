@@ -34,7 +34,7 @@ static inline const char *GetTitleSuffix(TitleSuffixes suffixes, s32 index) {
     return suffixes.mUnk_00[index];
 }
 
-static inline BOOL IsTitleFileOpen(FSFile *file) {
+static inline BOOL IsTitleFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
@@ -98,7 +98,7 @@ ModeCopyright::ModeCopyright() {
     TitleLoaders screenLoaders = gTitleScreenLoaders;
     TitleBankFuncs bankFuncs = gTitlePlttBankFuncs;
     char path[0x40];
-    FSFile file;
+    CompressibleFile file;
     for (; i < 4; i++) {
         for (kind = firstKind; kind < 3; kind++) {
             TitleSuffixes suffixes = gTitleSuffixes;

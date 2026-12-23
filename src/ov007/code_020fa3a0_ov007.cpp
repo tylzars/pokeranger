@@ -277,11 +277,11 @@ ModeDistselectInit::ModeDistselectInit() {
     func_020b1074(1, func_ov007_020fafb4);
 }
 
-static inline s32 func_ov007_020fab94_inline(FSFile *f) {
+static inline s32 func_ov007_020fab94_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_ov007_020fab94_inline2(FSFile *f, s32 n) {
+static inline u32 func_ov007_020fab94_inline2(CompressibleFile *f, s32 n) {
     return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
 }
 
@@ -291,7 +291,7 @@ ModeDistselect::ModeDistselect()
     Vec3 w;
     DataFile u;
     Vec3 x;
-    FSFile f;
+    CompressibleFile f;
     BgDesc *q;
     mUnk_9724 = 0;
     mUnk_9728 = 0;

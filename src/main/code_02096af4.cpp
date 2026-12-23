@@ -32,7 +32,7 @@ static Unk020ebd00 data_020ebd00[] = {
     {0, "font10x11.dat", "ptbl10x11.dat", 10, 14},
 };
 
-static inline s32 func_02097160_inline(FSFile *f) {
+static inline s32 func_02097160_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -278,7 +278,7 @@ void MsgWindow::func_v2() {
 
 FontData *func_02097440(FontData **a, s32 b) {
     if (a[b] == 0) {
-        FSFile f;
+        CompressibleFile f;
         Unk020ebd00 *e = data_020ebd00;
         s32 i;
         FontData *r;
@@ -340,9 +340,9 @@ void func_020972dc(UnkStruct_02096d18 *a) {
 }
 
 void func_02097160(UnkStruct_02096d18 *a, s32 b) {
-    FSFile f1;
-    FSFile f2;
-    FSFile f3;
+    CompressibleFile f1;
+    CompressibleFile f2;
+    CompressibleFile f3;
     if (b != 0 && b != a->mUnk_f98) {
         a->mUnk_f98 = b;
         if (b >= 16) {

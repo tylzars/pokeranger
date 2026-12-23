@@ -11,13 +11,13 @@
 
 #pragma thumb on
 
-static inline s32 IsYakumonoFileOpen(FSFile *file) {
+static inline s32 IsYakumonoFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 // yakumono: the objects placed on a map; their tables come from one csv file
 YakumonoCsv *LoadYakumonoCsv(YakumonoCsv *tables) {
-    FSFile file;
+    CompressibleFile file;
     DataFile dataFile;
     u32 size;
     void *data;

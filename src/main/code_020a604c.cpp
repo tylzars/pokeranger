@@ -7,6 +7,7 @@
 #include "main/code_020b20e8.h"
 #include "main/code_020b7ccc.h"
 #include "main/code_020b2bd4.h"
+#include "main/code_020b44a0.h"
 #include "main/code_02007484.h"
 #include "main/code_0201a3d8.h"
 #include "main/code_0201f8d4.h"
@@ -99,7 +100,7 @@ BOOL ApplyTrialConditions(Trial *trial) {
     return FALSE;
 }
 
-static inline s32 func_020a6084_inline(FSFile *f) {
+static inline s32 func_020a6084_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -603,7 +604,7 @@ void StopSharedStream(void *owner, s32 fadeFrames) {
 }
 
 StreamSound *InitStreamSound(StreamSound *stream) {
-    FSFile file;
+    CompressibleFile file;
     InitFile(&file);
     gStreamSound = stream;
     stream->mSetupStatus = -1;
@@ -621,6 +622,6 @@ void InitStreamHeap(StreamSound *stream) {
     stream->mHeapBuffer = func_020b20e8(0x20e0);
     stream->mSoundHeap = NNS_SndHeapCreate((void *) (((u32) stream->mHeapBuffer + 31) & ~31), 0x20c0);
     InitStrmPlayers(10, stream->mSoundHeap);
-    InitStrmHandle((NNSSndStrmPlayer **) stream);
+    InitStrmHandle(&stream->mStrmPlayer);
     stream->mSetupStatus = 0;
 }

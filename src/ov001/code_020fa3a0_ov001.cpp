@@ -104,9 +104,9 @@ static inline void func_ov001_020fa684_inline2(ModeWarning *t, Unk020fa684B a) {
 
 ModeWarning::ModeWarning() {
     State0 *p;
-    FSFile f1;
-    FSFile f2;
-    FSFile f3;
+    CompressibleFile f1;
+    CompressibleFile f2;
+    CompressibleFile f3;
     mUnk_34 = 0;
     p = new State0;
     mUnk_38 = p;

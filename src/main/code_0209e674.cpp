@@ -296,7 +296,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
         }
         case 37: {
             SetMenuStatus(&gGameData->mParties[mPartyIndex]);
-            s32 v = *((u8 *) gGameData + gGameData->mUnk_56e6[mPartyIndex] * 0x9f0 + 0x60cd) - 1;
+            s32 v = gGameData->mPlayerRecords[gGameData->mUnk_56e6[mPartyIndex]].mPartnerGaugeMax - 1;
             MenuMgr *t = data_020f4724;
             if (v >= 0) {
                 func_020628b8(OFFSET_PTR(Unk02063384, t, 0xb4), v);

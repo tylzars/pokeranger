@@ -87,13 +87,13 @@ void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass) {
     }
 }
 
-static inline s32 IsShadowFileOpen(FSFile *file) {
+static inline s32 IsShadowFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void LoadShadowTextures(Unk020f4730 *mgr) {
     DataFile table;
-    FSFile file;
+    CompressibleFile file;
     void *data;
     ClearDataFile(&table);
     InitAndOpenFile(&file, "shadow_ss.dat");

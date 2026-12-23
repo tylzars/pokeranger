@@ -5,10 +5,10 @@
 #include "code_020bdd28.h"
 
 NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo) {
-    Unk020f5a6c *arc = sCurrent;
-    Unk020f5a6cD *info = arc->mUnk_88;
-    Unk020f5a6cD *infoBase;
-    u32 offset = info->mUnk_1c;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcInfo *info = arc->mInfo;
+    NNSSndArcInfo *infoBase;
+    u32 offset = info->mGroupInfoOffset;
     ArcOffsetTable *table = offset == 0 ? 0 : PTR_AT(ArcOffsetTable, info, offset);
 
     if (table == 0) {
@@ -21,6 +21,6 @@ NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo) {
         return 0;
     }
     offset = table->mOffset[groupNo];
-    infoBase = arc->mUnk_88;
+    infoBase = arc->mInfo;
     return offset == 0 ? 0 : PTR_AT(NNSSndArcGroupInfo, infoBase, offset);
 }
