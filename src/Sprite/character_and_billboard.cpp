@@ -20,10 +20,12 @@
 #include "fixed_vector_operations.h"
 #include "registers.h"
 #include "Character/character_mgr.h"
+#include "Map/map_params.h"
 #include "Map/map.h"
 #include "Graphics/shadow_settings.h"
 #include "Yakumono/yakumono.h"
 #include "Menu/menu_screens.h"
+#include "File/compressible_file.h"
 #include "Mode/mode_mgr_classes.h"
 
 #pragma thumb off

@@ -1,5 +1,7 @@
 #include "Pokemon/collision_size_and_idle.h"
 #include "Collision/coll_common.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 
 void Pokemon::SetCollisionEnabled(BOOL enable) {
     if (mKind == POKEMON_KIND_FOLLOWER) {

@@ -7,7 +7,8 @@
 #include "File/data_file_cache.h"
 #include "Message/msg_window_and_script.h"
 #include "Message/message_text_mgr.h"
-#include "Mode/capture_request_and_factory_calls.h"
+#include "Mode/mode_bank.h"
+#include "Mode/mode_mgr_classes.h"
 #define DICTIONARY_ROW_COUNT 6
 
 struct BgDesc;

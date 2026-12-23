@@ -1,18 +1,56 @@
 #pragma once
 
 #include "types.h"
-#include "Character/script_control_create.h"
+#include "Sound/fgm_handle.h"
 #include "Character/character_handle_struct.h"
+#include "Map/terrain_params_and_gene_lists.h"
 // an object spawn that overrides nothing
 #define OBJECT_SPAWN_NO_OVERRIDE 255
 #include "Character/character.h"
 
 class MapFgmList;
+class MapFgmHandle;
+
+class MapFgmList {
+public:
+    /* 00 */ MapFgmHandle *mHead;
+    /* 04 */ s32 mVolume;
+
+    MapFgmList(MapFgmHandle *head, s32 volume) {
+        mHead = head;
+        mVolume = volume;
+    }
+    ~MapFgmList();
+};
+
+extern MapFgmList *gMapFgmList;
 
 s32 RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle);
 void AddMapFgmHandle(MapFgmList *list, MapFgmHandle *handle);
 void SetMapFgmListVolume(MapFgmList *list, s32 volume);
 void RemoveMapFgmHandleFromList(MapFgmHandle *handle);
+
+class MapFgmHandle : public HSN::FgmHandle {
+public:
+    MapFgmHandle() {
+        mList = NULL;
+        mPrevHandle = NULL;
+        mNextHandle = NULL;
+        mVolume = 0x7f;
+    }
+    virtual ~MapFgmHandle() {
+        RemoveMapFgmHandleFromList(this);
+    }
+    virtual BOOL Play(s32 soundId);
+    virtual BOOL Replay(s32 soundId);
+    virtual void SetVolume(s32 volume);
+
+    /* 10 */ MapFgmList *mList;
+    /* 14 */ MapFgmHandle *mPrevHandle;
+    /* 18 */ MapFgmHandle *mNextHandle;
+    /* 1c */ s32 mVolume;
+};
+
 BOOL TryAddMapFgmHandle(MapFgmHandle *handle);
 MapFgmList *GetMapFgmList();
 s32 GetMapFgmVolume(MapFgmHandle *handle);
@@ -28,11 +66,35 @@ struct MapSpawnSlot;
 struct MapObjectSpawn;
 struct MapSpawnMgr;
 struct MapObjectSpawnList;
+struct PlayerSpawn;
+struct CharacterSpawn;
 struct ItemParam;
 struct ItemDesc;
 // spawn ids from this value up are character or player spawns, lower ones are object spawns
 #define SPAWN_ID_CHARACTER_BASE 0x1000
 s32 GetMapFgmScaledVolume(MapFgmHandle *handle);
+struct MapSpawnMgr {
+    MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved);
+    ~MapSpawnMgr();
+
+    /* 00 */ s32 mGeneListSeed;
+    /* 04 */ u16 mMissionProgress;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ GeneConditions mGeneConditions;
+    /* 250 */ MapObjectSpawn *mObjectSpawns;
+    /* 254 */ MapSpawnSlot *mObjectSlots;
+    /* 258 */ u32 mObjectSpawnCount;
+    /* 25c */ u32 mUsedObjectSlotCount;
+    /* 260 */ u32 mObjectSlotCount;
+    /* 264 */ MapSpawnSlot *mCharacterSlots;
+    /* 268 */ u16 mCharacterSlotCount;
+    /* 26a */ u8 pad_26a[0x2];
+    /* 26c */ PlayerSpawn *mPlayerSpawns;
+    /* 270 */ s32 mPlayerSpawnCount;
+    /* 274 */ CharacterSpawn *mCharacterSpawns;
+    /* 278 */ s32 mCharacterSpawnCount;
+};
+
 u8 GetSpawnReactionOverride(MapSpawnMgr *mgr, s32 spawnId);
 void SetSpawnCaptured(MapSpawnMgr *mgr, Character *character, s32 spawnId);
 s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Character *character);

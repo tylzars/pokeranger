@@ -1,10 +1,14 @@
 #include "Pokemon/remove_and_sight_pick.h"
+#include "fixed_arctangent.h"
 #include "Character/character_mgr.h"
 #include "Character/character_handle.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Pokemon/state_set.h"
 #include "Math/wrap_radians.h"
+#include "types.h"
+#include "Character/character.h"
+#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

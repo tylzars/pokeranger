@@ -29,6 +29,8 @@ s32 GetCharacterWazaKind(CharacterHandle *handle);
 void SetCharacterHandle(CharacterHandle *handle, Character *object);
 BOOL IsCharacterHandleValid(void *self);
 
+Vec3 *GetCharacterHandlePosition(CharacterHandle *handle);
+
 u16 GetCharacterHandleSpawnCharacterId(CharacterHandle *handle);
 s32 GetCharacterHandleTypeId(CharacterHandle *handle);
 s32 GetCharacterHandleKind(CharacterHandle *handle);

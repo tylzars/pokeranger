@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "Mode/capture_request_and_factory_calls.h"
+#include "Mode/mode_bank.h"
+#include "Mode/mode_mgr_classes.h"
 #include "Warning/warning_title_anim.h"
 
 class ModeWarning : public Mode {

@@ -1,8 +1,7 @@
 #include "Effect/effect_sound_queue_and_flights.h"
-#include "Map/map_base_and_mgr_parts.h"
 #include "Effect/effect_control.h"
 #include "processor_copy_and_fill_loops.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 #include "Sound/stream_and_waza_sound.h"
 
 EffectSoundRequest *gEffectSoundQueue;

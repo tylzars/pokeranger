@@ -15,10 +15,12 @@
 #include "Map/map_spawn_mgr_and_fgm_handles.h"
 #include "fixed_arctangent.h"
 #include "Menu/menu_screens.h"
-#include "Collision/hit_area_find.h"
+#include "File/compressible_file.h"
 #include "Character/character.h"
 #include "Player/player_states_and_movement.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
+#include "Math/sin_cos.h"
 #include "Math/arc_cosine.h"
 
 void Character::ClearPaletteAnim() {

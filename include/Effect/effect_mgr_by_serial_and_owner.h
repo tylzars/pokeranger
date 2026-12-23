@@ -1,15 +1,16 @@
 #pragma once
 
 #include "types.h"
-#include "Effect/emitter_alloc.h"
+#include "Effect/effect_handle.h"
 #include "Effect/effect_emitter.h"
 #include "Effect/jagged_beam_create_and_stops.h"
 #include "Collision/hit_area.h"
 #include "Effect/effect_control.h"
-#include "Collision/hit_area_effect_bonus.h"
+#include "Collision/hit_area_class.h"
+#include "Effect/emitter_release.h"
 #include "Sprite/billboard.h"
 #include "Effect/polygon_effect.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Character/character.h"
 
 struct HitArea;
 

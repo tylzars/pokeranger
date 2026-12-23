@@ -2,7 +2,7 @@
 #include "Save/game_data.h"
 #include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 #include "file_open_read_and_seek.h"
 #include "sound_archive_open_and_lookup.h"
 #include "sound_heap_allocation_and_levels.h"
@@ -15,6 +15,7 @@
 #include "Pokemon/pokemon_data.h"
 #include "Yakumono/yakumono.h"
 #include "Mode/sound_mgr_and_game.h"
+#include "Sound/sound_mgr.h"
 #include "Pokemon/hit_rate.h"
 
 #pragma thumb on

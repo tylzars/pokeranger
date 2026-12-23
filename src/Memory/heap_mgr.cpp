@@ -1,3 +1,4 @@
+#include "Memory/heap_exp.h"
 #include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
 

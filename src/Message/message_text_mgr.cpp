@@ -9,6 +9,7 @@
 #include "dma_and_halfword_copy_and_fill.h"
 #include "formatted_print_to_buffer_and_stream.h"
 #include "Character/character_mgr.h"
+#include "Mission/mission_state.h"
 #include "Save/game_data.h"
 #include "Player/player_data.h"
 #include "Mission/mission_load_and_play_stats.h"

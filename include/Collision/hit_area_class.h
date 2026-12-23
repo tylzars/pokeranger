@@ -1,9 +1,10 @@
 #pragma once
 
 #include "types.h"
-#define HIT_AREA_COUNT 56
-#include "Character/character_mgr.h"
+#include "Character/character_handle_struct.h"
 #include "Collision/coll_common.h"
+
+#define HIT_AREA_COUNT 56
 
 // HitArea::mFlags
 #define HIT_AREA_FLAG_ENABLED 1
@@ -49,7 +50,3 @@ typedef struct HitAreaList {
 
     /* 00 */ HitArea *mHead;
 } HitAreaList;
-
-HitArea *FindHitArea(HitAreaList *list, s32 areaId);
-void UnlinkHitArea(HitArea *area, HitAreaList *list);
-void LinkHitArea(HitArea *area, HitAreaList *list);

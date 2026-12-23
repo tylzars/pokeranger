@@ -6,12 +6,6 @@
 #pragma push
 #pragma thumb off
 
-class HeapMgr;
-
-namespace HSN {
-class HeapExpBase;
-}
-
 struct InitializeParams {
     /* 00 */ s32 mExtraHeapCount;
     /* 04 */ s32 mGxDmaNo;
@@ -23,19 +17,6 @@ extern "C" s32 GetAllocSize(s32 arenaId, u32 *ptr);
 
 void main();
 
-extern HeapMgr *gHeapMgr;
-
-class HeapMgrBase {
-public:
-    HeapMgrBase() {
-        gHeapMgr = (HeapMgr *) this;
-        mCurrentHeap = NULL;
-    }
-    ~HeapMgrBase() {
-        gHeapMgr = 0;
-    }
-
-    /* 00 */ HSN::HeapExpBase *mCurrentHeap;
-};
+s32 GetCommonDataWord();
 
 #pragma pop

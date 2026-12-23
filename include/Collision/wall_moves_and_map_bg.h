@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "Map/map_bg.h"
 #include "Message/text_printer.h"
 #include "Collision/cell_terrain.h"
 #include "identity_and_scale_matrices.h"

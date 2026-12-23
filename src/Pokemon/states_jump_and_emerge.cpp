@@ -45,6 +45,9 @@
 #include "Character/character_handle.h"
 #include "Trial/trial.h"
 #include "Sound/sound_mgr.h"
+#include "types.h"
+#include "Player/player_position.h"
+#include "Character/character.h"
 
 #pragma thumb on
 

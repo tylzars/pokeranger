@@ -2,7 +2,7 @@
 #include "Script/script_commands.h"
 #include "Sound/stream_and_waza_sound.h"
 #include "Trial/trial.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 #include "registers.h"
 #include "Warning/warning_title_anim.h"
 #include "Mode/mode_mgr_classes.h"

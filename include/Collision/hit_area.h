@@ -1,17 +1,31 @@
 #pragma once
 
 #include "types.h"
-#include "Map/map.h"
-#include "Collision/hit_area_find.h"
-#include "Player/player_states_and_movement.h"
-#include "Collision/hit_area_effect_bonus.h"
+#include "Collision/hit_area_class.h"
+#include "Effect/emitter_release.h"
 
+class HitAreaPool {
+public:
+    HitAreaPool();
+
+    /* 0000 */ HitAreaList mActiveList;
+    /* 0004 */ HitAreaList mFreeList;
+    /* 0008 */ HitArea mAreas[HIT_AREA_COUNT];
+};
+
+HitArea *FindHitArea(HitAreaList *list, s32 areaId);
+void UnlinkHitArea(HitArea *area, HitAreaList *list);
+void LinkHitArea(HitArea *area, HitAreaList *list);
+BOOL IsHitEffectKept(HitArea *area);
+u32 GetHitEffectBonus(HitArea *area);
 void UpdateHitAreas(HitAreaPool *pool);
 void SetHitAreaEnabled(HitAreaList *list, s32 areaId, BOOL enabled);
 void RequestHitAreaRemoval(HitAreaList *list, HitArea *area);
 
 BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId);
 
+class EffectMgr;
+class EffectControl;
 struct HitAreaList;
 
 class Character;

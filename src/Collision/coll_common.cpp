@@ -2,7 +2,7 @@
 #include "Graphics/line_scroll_and_shape_overlap.h"
 #include "Math/normalize_length_and_rotate.h"
 #include "Map/map.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Character/character.h"
 #include "Math/vector_arithmetic.h"
 #include "Math/vector_length_xz.h"
 #include "types.h"

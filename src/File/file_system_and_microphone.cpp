@@ -3,7 +3,6 @@
 #include "microphone_sampling_requests.h"
 #include "tick_counter_and_alarm_init.h"
 #include "power_management_commands.h"
-#include "Memory/initialize_class_and_arena_heap.h"
 #include "Mode/game_main_loop.h"
 #include "Memory/startup_memory_and_devices.h"
 

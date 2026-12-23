@@ -1,10 +1,10 @@
 #include "Collision/hit_area.h"
 #include "Collision/coll_common.h"
-#include "Collision/hit_area_find.h"
+#include "Collision/hit_area_class.h"
 #include "Effect/effect_control.h"
-#include "Collision/hit_area_effect_bonus.h"
 #include "Graphics/line_scroll_and_shape_overlap.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Character/character.h"
 #include "Runtime/memory_clear.h"
 #include "Character/character_handle.h"
 

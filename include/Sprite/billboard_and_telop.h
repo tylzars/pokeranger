@@ -58,5 +58,3 @@ public:
     /* 5d4 */ s32 mId;
     /* 5d8 */ HSN::FgmHandle mFgmHandle;
 };
-
-u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index);

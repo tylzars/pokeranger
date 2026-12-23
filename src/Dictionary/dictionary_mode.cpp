@@ -8,6 +8,7 @@
 #include "Memory/range_allocator.h"
 #include "Save/game_data.h"
 #include "File/data_file_cache.h"
+#include "File/data_file_relocate.h"
 #include "Graphics/vblank_interrupt.h"
 #include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"

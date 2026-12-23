@@ -23,6 +23,8 @@
 
 extern "C" char SDK_OVERLAY_OV014_ID[];
 
+extern "C" char SDK_OVERLAY_OV015_ID[];
+
 extern "C" char SDK_OVERLAY_OV013_ID[];
 
 extern "C" char SDK_OVERLAY_OV012_ID[];
@@ -563,3 +565,7 @@ void ClearMemoryFast(void *dest, u32 size);
 void FillMemoryFast(void *dest, u32 value, u32 size);
 
 extern ModeMgr *gModeMgr;
+
+void RequestFirstFactory(ModeMgr *modeMgr, FactoryBase *factory);
+void RequestNextFactory(ModeMgr *modeMgr, FactoryBase *factory);
+void CreateModeFactories(ModeMgr *modeMgr);

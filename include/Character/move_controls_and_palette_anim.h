@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Character/character_handle_struct.h"
-#include "Character/script_control_create.h"
+#include "Map/map_spawn_mgr_and_fgm_handles.h"
 #include "Character/character_script_remove.h"
 #include "Character/character_handle.h"
 #include "Character/character.h"

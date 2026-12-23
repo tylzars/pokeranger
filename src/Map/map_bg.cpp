@@ -1,6 +1,7 @@
 #include "Map/map_bg.h"
 #include "Graphics/call_queue.h"
 #include "Menu/menu_screens.h"
+#include "File/compressible_file.h"
 #include "processor_copy_and_fill_loops.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "Memory/region_allocator.h"

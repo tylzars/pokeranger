@@ -2,6 +2,12 @@
 
 #include "Character/script_control_and_microphone.h"
 #include "types.h"
+#include "Map/map_data.h"
+#include "Camera/map_screen_shake.h"
+#include "Item/item.h"
+#include "Collision/hit_area.h"
+
+class MapMgr;
 
 Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId);
 
@@ -13,7 +19,17 @@ typedef struct MissionPoint {
 
 #include "tick_counter_and_alarm_init.h"
 #include "Sprite/billboard.h"
-#include "Map/map_base_and_mgr_parts.h"
+#include "Character/character_mgr.h"
+#include "Graphics/shadow_mgr_class.h"
+#include "Math/random.h"
+#include "Camera/map_camera_class.h"
+#include "Map/map_bg.h"
+#include "Effect/polygon_effect.h"
+#include "Memory/new_and_delete.h"
+#include "Effect/effect_color_anim.h"
+#include "Effect/effect_sequence.h"
+#include "Effect/effect_sound_queue_and_flights.h"
+#include "Map/terrain_params_and_gene_lists.h"
 #include "Effect/emitter_release.h"
 
 struct MenuParams;
@@ -46,17 +62,18 @@ BOOL ShouldEndCapture(MapSnatch *mapSnatch);
 BOOL IsCaptureInLevelUp(MapSnatch *mapSnatch);
 BOOL RecordFreshCaptures(MapSnatch *mapSnatch);
 
-#include "Character/character_mgr.h"
+#include "Map/map_params.h"
 struct AreaTrigger;
 #include "Camera/shake_pattern_start.h"
-#include "Character/script_control_create.h"
-#include "Collision/hit_area_find.h"
+#include "Map/map_spawn_mgr_and_fgm_handles.h"
+#include "Collision/hit_area_class.h"
 #include "Graphics/color_fade_class.h"
 #include "Effect/effect_file_store.h"
 #include "Weather/map_weather_and_scroll_paths.h"
 #include "Weather/map_weather_layers.h"
 #include "Sound/fgm_handle.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Character/character.h"
+#include "Pokemon/pokemon.h"
 
 struct MapLoadParams;
 struct MapCreateParams;
@@ -107,17 +124,6 @@ struct MapCollEntry {
     /* 1a */ u16 mMaxZ;
 };
 
-struct MapBgParts {
-    /* 00 */ u16 *mScreenMap;
-    /* 04 */ u8 *mChars;
-    /* 08 */ const u8 *mPalette;
-    /* 0c */ u16 mMapWidth;
-    /* 0e */ u16 mMapHeight;
-    /* 10 */ s32 mCharsSize;
-    /* 14 */ u16 mPaletteSize;
-    /* 16 */ u8 pad_16[0x2];
-};
-
 struct MissionSpawnEntry {
     /* 00 */ s32 mMissionId;
     /* 04 */ u8 *mSpawnList;
@@ -126,6 +132,7 @@ struct MissionSpawnEntry {
 struct MapCollHeader;
 struct MapCellOverride;
 struct MapCaptureRecord;
+struct MapEnvEntry;
 
 // map ids (rows of the map parameter table)
 #define MAP_CGRASS_DEFAULT 2
@@ -183,114 +190,6 @@ struct MapCaptureRecord;
 #define MAP_ENEMYBASE_B2 266
 #define MAP_ENEMYBASE_C2 267
 #define MAP_ENEMYBASE_G2 268
-class MapData {
-public:
-    MapData(s32 mapId);
-    inline void LocateGraphicsBlocks(const u8 *charFile, const u8 *screenFile, const u8 *paletteFile);
-    virtual ~MapData();
-    MapCollEntry *GetMapCollEntry(s32 entryIndex);
-    s32 LookupMapRecordIndex();
-    s32 FindMapRecordIndex(const char *name);
-    MapRecord *GetMapRecord(s32 index);
-
-    /* 0004 */ s32 mMapId;
-    /* 0008 */ MapCellAttr mDefaultCellAttr;
-    /* 0010 */ MapTerrainParams mTerrainParams[32];
-    /* 0310 */ void *mMapFile;
-    /* 0314 */ DataFile *mData;
-    /* 0318 */ MapBgParts mBgParts[2];
-    /* 0348 */ u16 mMapCellWidth;
-    /* 034a */ u16 mMapCellHeight;
-    /* 034c */ u16 mCellTiles;
-    /* 034e */ u8 pad_034e[0x2];
-    /* 0350 */ MapCollHeader *mCollHeader;
-    /* 0354 */ u8 *mArrowSources;
-    /* 0358 */ s32 mArrowCount;
-    /* 035c */ BgAnimCommand **mAnimScripts;
-    /* 0360 */ s32 mCollEntryCount;
-    /* 0364 */ MapArrows *mArrows;
-};
-
-class MapFgmList {
-public:
-    /* 00 */ MapFgmHandle *mHead;
-    /* 04 */ s32 mVolume;
-
-    MapFgmList(MapFgmHandle *head, s32 volume) {
-        mHead = head;
-        mVolume = volume;
-    }
-    ~MapFgmList();
-};
-
-struct WipeFileBuffer {
-    /* 00 */ const char *mName;
-    /* 04 */ void *mData;
-    /* 08 */ s32 mTimer;
-};
-
-class MapWeatherLayers {
-public:
-    inline MapWeatherLayers(Map *map);
-    inline ~MapWeatherLayers();
-
-    /* 0000 */ s32 mFileCount;
-    /* 0004 */ WipeFileBuffer mFiles[5];
-    /* 0040 */ u8 mUpdateDisabled;
-    /* 0041 */ u8 mLayersHidden;
-    /* 0042 */ u8 mKiri3On;
-    /* 0043 */ u8 mKiriWhiteOn;
-    /* 0044 */ u8 mKiriBlackOn;
-    /* 0045 */ u8 mPulseKiriOn;
-    /* 0046 */ u8 mKazeOn;
-    /* 0047 */ u8 mUnk_0047;
-    /* 0048 */ u8 mKiriZentaiOn;
-    /* 0049 */ u8 pad_0049[0x3];
-    /* 004c */ Map *mMap;
-    /* 0050 */ MapWeatherKomorebi mKomorebi;
-    /* 007c */ MapWeatherKiri3 mKiri3;
-    /* 00a8 */ MapWeatherKiri mKiriWhite;
-    /* 00e0 */ MapWeatherKiriBlack mKiriBlack;
-    /* 0118 */ MapWeatherPulseKiri mPulseKiri;
-    /* 014c */ MapWeatherKaze mKaze;
-    /* 0208 */ MapWeatherSandstorm mSandstorm;
-};
-
-class MapWeatherSet : public MapWeatherLayers {
-public:
-    MapWeatherSet(Map *map);
-    ~MapWeatherSet();
-
-    /* 0244 */ MapWeatherSmokeWhite mWhiteSmoke;
-    /* 02a4 */ MapWeatherSmokeWhite mDarkGraySmoke;
-    /* 0304 */ MapWeatherSmokeWhite mMagentaSmoke;
-    /* 0364 */ MapWeatherSmokeWhite mGraySmoke;
-    /* 03c4 */ MapWeatherWCircle mWCircle;
-    /* 03e4 */ MapWeatherNoise mNoise;
-    /* 0408 */ MapWeatherKiriZentai mKiriZentai;
-};
-
-class HitAreaPool {
-public:
-    HitAreaPool();
-
-    /* 0000 */ HitAreaList mActiveList;
-    /* 0004 */ HitAreaList mFreeList;
-    /* 0008 */ HitArea mAreas[HIT_AREA_COUNT];
-};
-
-class MapScreenShake : public ScreenShake {
-public:
-    MapScreenShake();
-
-    /* 0034 */ Vec3 mDriveOffset;
-    /* 0040 */ Vec3 mDriveVelocity;
-    /* 004c */ s32 mUnk_004c;
-    /* 0050 */ s32 mDriveFrames;
-    /* 0054 */ u8 mDriveEnabled;
-    /* 0055 */ u8 pad_0055[0x3];
-};
-
 struct Yakumono;
 
 class Item;
@@ -302,20 +201,6 @@ public:
     Yakumono *GetFirstYakumono();
 
     /* 0000 */ Yakumono *mHead;
-};
-
-class MapItemList {
-public:
-    MapItemList();
-    ~MapItemList();
-    Item *GetFirstItem();
-
-    /* 0000 */ Item *mHead;
-    /* 0004 */ u16 mFlashColor;
-    /* 0006 */ u8 mFlashBlend;
-    /* 0007 */ u8 pad_0007[0x1];
-    /* 0008 */ s16 mFlashTimer;
-    /* 000a */ u8 pad_000a[0x2];
 };
 
 // Map::mFgmFadeState
@@ -486,8 +371,6 @@ public:
     /* 1ae4 */ MapCellOverride *mFreeCellOverrides;
     /* 1ae8 */ MapCellOverride *mCellOverrides;
 };
-
-extern MapFgmList *gMapFgmList;
 
 class TimeBonusMgr;
 
@@ -892,7 +775,6 @@ typedef struct GlobalCollisionList : public CollisionList {
 
 extern GlobalCollisionList gCollisionList;
 
-#include "Map/map_bg.h"
 
 u16 GetMapDarkTintColor(Map *mapSnatch);
 void StartMapExtraTint(Map *mapSnatch, u32 color, u32 frames);
@@ -1000,6 +882,8 @@ public:
     /* 0x73c8 */ s32 mYakumonoMessageCount;
     /* 0x73cc */ YakumonoMessage *mYakumonoMessages;
 };
+
+extern MapMgr *gMapMgr;
 
 static inline Vec3 GetViewOrigin() {
     if (gMapMgr->mCurrentMap) {

@@ -17,6 +17,10 @@
 #include "Pokemon/pokemon_capture_and_state_sets.h"
 #include "Pokemon/pokemon_scripted_actions.h"
 #include "Pokemon/no_action_time.h"
+#include "types.h"
+#include "Character/character_handle.h"
+#include "Math/wrap_radians.h"
+#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

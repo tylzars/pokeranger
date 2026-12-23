@@ -7,7 +7,7 @@
 #include "types.h"
 #include "Sprite/billboard.h"
 #include "Sprite/billboard_animator.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Character/character.h"
 #include "Pokemon/pokemon_data_file_ref.h"
 #include "Player/player.h"
 #include "Math/vector_arithmetic.h"
@@ -25,7 +25,7 @@
 #include "fixed_divide_and_square_root.h"
 #include "fixed_vector_operations.h"
 #include "Pokemon/pokemon_capture_and_state_sets.h"
-#include "Collision/hit_area_find.h"
+#include "Collision/hit_area_class.h"
 
 // Animation names by body part; sebire is the fourth, which alternates with body in the Haganeil chain.
 static char gStandNeckName[] = "stand_neck";

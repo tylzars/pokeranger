@@ -8,7 +8,6 @@
 #include "Yakumono/yakumono.h"
 #include "Yakumono/yakumono_reactions.h"
 #include "Math/random.h"
-#include "Map/map_base_and_mgr_parts.h"
 #include "Character/character_mgr.h"
 #include "Graphics/color_fade_class.h"
 #include "Pokemon/move_target_view_and_spawn.h"

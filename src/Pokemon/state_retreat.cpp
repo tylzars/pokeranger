@@ -8,6 +8,10 @@
 #include "Player/player_position.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/pokemon_movement.h"
+#include "types.h"
+#include "Math/wrap_radians.h"
+#include "Pokemon/pokemon.h"
+#include "Math/sin_cos.h"
 
 #pragma thumb on
 

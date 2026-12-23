@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "Runtime/hsn_templates.h"
 
 struct Game;
 struct SaveFileMgr;
@@ -16,3 +17,4 @@ BOOL UpdateGameSystem(Game *input);
 
 extern HSN::ControllerStd *gController;
 extern SaveFileMgr *gSaveFileMgr;
+extern HSN::MainLoop<Game> *gMainLoop;

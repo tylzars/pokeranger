@@ -1,5 +1,4 @@
 #include "Graphics/call_queue.h"
-#include "Memory/initialize_class_and_arena_heap.h"
 #include "display_mode_and_brightness.h"
 #include "vram_bank_assign_reset_and_disable.h"
 #include "background_screen_and_character_addresses.h"

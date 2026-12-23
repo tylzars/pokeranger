@@ -36,3 +36,5 @@ void ActivateBgHandle(BgHandle &handle);
 void SetBgHandleBg(BgHandle &handle, s32 bgNumber);
 
 void ResetBgHandle(BgHandle *handle);
+
+void DeactivateBgHandle(BgHandle &handle);

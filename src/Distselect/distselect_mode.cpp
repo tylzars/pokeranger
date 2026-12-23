@@ -28,6 +28,7 @@
 #include "display_mode_and_brightness.h"
 #include "Camera/camera.h"
 #include "File/data_file_cache.h"
+#include "File/data_file_relocate.h"
 #include "File/compressible_file.h"
 #include "File/data_file_entry_get.h"
 #include "File/data_file_entry_find.h"

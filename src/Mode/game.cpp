@@ -6,10 +6,10 @@
 #include "Sound/sound_mgr.h"
 #include "Trial/trial.h"
 #include "Mode/mode_mgr_classes.h"
-#include "Mode/capture_request_and_factory_calls.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Sound/stream_and_waza_sound.h"
 #include "Mode/game_main_loop.h"
-#include "Memory/initialize_class_and_arena_heap.h"
+#include "Memory/startup_memory_and_devices.h"
 #include "Runtime/hsn_templates.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "touch_panel_calibration_and_sampling.h"
@@ -20,6 +20,7 @@
 #include "Player/player_states_and_movement.h"
 #include "Script/script_commands.h"
 #include "Graphics/screen_fade.h"
+#include "Memory/heap_mgr.h"
 
 Game::Game() : mController(), mInputMgr(), mModeMgr() {
     mResetCallback = NULL;

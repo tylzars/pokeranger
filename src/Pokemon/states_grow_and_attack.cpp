@@ -22,6 +22,11 @@
 #include "Math/vector_arithmetic.h"
 #include "Mode/mode_mgr_classes.h"
 #include "Sound/sound_mgr.h"
+#include "Effect/polygon_effect_set_ref.h"
+#include "types.h"
+#include "Player/player_position.h"
+#include "Character/character.h"
+#include "Pokemon/pokemon.h"
 
 // Finds the nearest kind 1 Pokemon of a species not excluded, within the far distance; else NULL.
 Pokemon *Pokemon::StateFindNearestFollower() {

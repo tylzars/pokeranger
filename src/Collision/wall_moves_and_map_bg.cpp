@@ -5,7 +5,7 @@
 #include "Memory/region_allocator.h"
 #include "Collision/map_collision.h"
 #include "Character/character_mgr.h"
-#include "Map/map_base_and_mgr_parts.h"
+#include "Map/map.h"
 #include "Collision/wall_push_sides.h"
 #include "Player/player.h"
 #include "Math/vector_arithmetic.h"

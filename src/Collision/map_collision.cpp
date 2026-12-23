@@ -1,10 +1,9 @@
 #include "Collision/map_collision.h"
 #include "Character/character_mgr.h"
 #include "Map/map.h"
-#include "Map/map_base_and_mgr_parts.h"
 #include "Collision/cell_collision_and_radius.h"
 #include "Collision/cell_terrain.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 #include "Math/vector_arithmetic.h"
 
 #pragma thumb off

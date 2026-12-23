@@ -60,7 +60,7 @@ extern TextureVram gFadeWipeTexture;
 #define SCREEN_FADE_IN 1
 #define SCREEN_FADE_OUT 2
 
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Sound/stream_and_waza_sound.h"
 
 struct ScreenFade {
     /* 0x00 */ s32 mMode;

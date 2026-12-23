@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Pokemon/pokemon.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 
 void SpawnKindFlagOffsetEffect(EffectHandle *handle, Pokemon *owner, u32 effectId, Vec3 *position, Vec3 *direction,

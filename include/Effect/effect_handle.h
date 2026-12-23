@@ -1,8 +1,24 @@
 #pragma once
 
 #include "types.h"
-#include "Effect/emitter_alloc.h"
-#include "Collision/hit_area_effect_bonus.h"
+#include "Effect/effect_emitter.h"
+
+typedef struct EffectHandle {
+    /* 00 */ EffectEmitter *mEmitter;
+    /* 04 */ s32 mSerial;
+} EffectHandle;
+
+void SetEmitterUniformScale(EffectHandle *handle, s32 scale);
+void SetEffectHandle(EffectHandle *handle, EffectEmitter *emitter);
+
+static inline void StoreEffectHandle(EffectHandle *handle, EffectEmitter *emitter) {
+    handle->mEmitter = emitter;
+    if (emitter != NULL) {
+        handle->mSerial = emitter->mSerial;
+    } else {
+        handle->mSerial = 0;
+    }
+}
 
 void StopEffect(EffectHandle *handle);
 

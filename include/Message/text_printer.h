@@ -1,71 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Graphics/bg_handle_construct.h"
-
-#define MAP_BG_ANIM_COUNT 16
-// tint color that leaves the palette as it is
-#define MAP_BG_TINT_NONE 0x7fff
-struct RegionBlock;
-
-struct BgAnimCommand;
-
-struct MapBgParams {
-    union {
-        struct {
-            /* 00 */ u8 mAnimsWriteCopies;
-            /* 01 */ u8 mIsBlank;
-            /* 02 */ s16 mBgNumber;
-            /* 04 */ s16 mPriority;
-            /* 06 */ u8 pad_06[0x2];
-            /* 08 */ u8 *mChars;
-            /* 0c */ s32 mCharsSize;
-            /* 10 */ u16 mTileBytes;
-            /* 12 */ u8 pad_12[0x2];
-            /* 14 */ const u8 *mPalette;
-            /* 18 */ u32 mPaletteSize;
-            /* 1c */ u16 *mScreenMap;
-            /* 20 */ s16 mMapWidth;
-            /* 22 */ s16 mMapHeight;
-            /* 24 */ s16 mMapCellWidth;
-            /* 26 */ s16 mMapCellHeight;
-            /* 28 */ s16 mCellTiles;
-            /* 2a */ u8 pad_2a[0x2];
-            /* 2c */ BgAnimCommand **mAnimScripts;
-        };
-        u32 mWords[12];
-    };
-};
-
-struct BgAnimRect {
-    /* 00 */ s16 mEdges[4];
-};
-
-struct BgAnimBounds {
-    /* 00 */ s16 mColorRange[2];
-    /* 04 */ BgAnimRect mMapRect;
-    /* 0c */ BgAnimRect mTileRect;
-};
-
-struct BgAnimDest {
-    /* 00 */ u16 *mPalette;
-    /* 04 */ u16 *mScreenMap;
-    /* 08 */ u8 *mChars;
-    /* 0c */ u16 mMapWidth;
-    /* 0e */ u16 mTileBytes;
-};
-
-struct BgAnim {
-    /* 00 */ const void *mSourcePalette;
-    /* 04 */ const u16 *mSourceScreenMap;
-    /* 08 */ u8 *mSourceChars;
-    /* 0c */ BgAnimBounds mBounds;
-    /* 20 */ BgAnimDest mDest;
-    /* 30 */ BgAnimCommand *mScript;
-    /* 34 */ BgAnimCommand *mCommand;
-    /* 38 */ s32 mRunFrames;
-    /* 3c */ s32 mWaitTimer;
-};
 
 struct FontData {
     /* 00 */ u8 *mGlyphs;
@@ -73,62 +8,6 @@ struct FontData {
     /* 08 */ u8 mCellWidth;
     /* 09 */ u8 mGlyphHeight;
     /* 0a */ u8 pad_0a[0x2];
-};
-
-void *operator new(unsigned long size);
-
-// A scrolling map background on BG2 or BG3, streamed around the scroll position, with animations and tint.
-class MapBg : public BgHandle {
-public:
-    static void *operator new(unsigned long size) {
-        return ::operator new(size);
-    }
-    MapBg(MapBgParams *params);
-    virtual ~MapBg();
-    virtual void SetupHandleBg();
-    virtual void ReleaseBg();
-    /* 00c */ RegionBlock *mCharsBlock;
-    /* 010 */ MapBgParams mParams;
-    /* 040 */ u8 mIsActivated;
-    /* 041 */ u8 mFullUploadPending;
-    /* 042 */ u8 mPaletteUploadPending;
-    /* 043 */ u8 mScreenMapUploadPending;
-    /* 044 */ u8 mColorsInverted;
-    /* 045 */ u8 pad_045[0x1];
-    /* 046 */ s16 mBgNumber;
-    /* 048 */ s16 mVramMapWidth;
-    /* 04a */ s16 mVramMapHeight;
-    /* 04c */ s32 mCharsVramSize;
-    /* 050 */ s16 mScrollX;
-    /* 052 */ s16 mScrollY;
-    /* 054 */ s16 mWindowOffsetX;
-    /* 056 */ s16 mWindowOffsetY;
-    /* 058 */ s16 mLoadedScrollX;
-    /* 05a */ s16 mLoadedScrollY;
-    /* 05c */ s16 mWindowCol;
-    /* 05e */ s16 mWindowRow;
-    /* 060 */ u8 *mCharsCopy;
-    /* 064 */ u16 *mPaletteCopy;
-    /* 068 */ u16 *mScreenMapCopy;
-    /* 06c */ u8 *mCurrentChars;
-    /* 070 */ u16 *mCurrentScreenMap;
-    /* 074 */ s16 *mWindowScreenMap;
-    /* 078 */ s16 *mUploadedSlotCells;
-    /* 07c */ s16 *mSlotCells;
-    /* 080 */ s16 *mCellSlots;
-    /* 084 */ s16 mWindowCellWidth;
-    /* 086 */ s16 mWindowCellHeight;
-    /* 088 */ const void *mCurrentPalette;
-    /* 08c */ s32 mWaveAmplitude;
-    /* 090 */ s32 mWaveFrequencyShift;
-    /* 094 */ s32 mWaveSpeed;
-    /* 098 */ u8 mBlankTile[0x40];
-    /* 0d8 */ u16 mTintColor;
-    /* 0da */ u8 pad_0da[0x2];
-    /* 0dc */ u16 *mTintedPalette;
-    /* 0e0 */ s32 mScale;
-    /* 0e4 */ BgAnimBounds mAnimBounds;
-    /* 0f8 */ BgAnim mAnims[MAP_BG_ANIM_COUNT];
 };
 
 #define TEXT_PRINTER_NO_WRAP 1

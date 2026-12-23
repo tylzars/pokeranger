@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 
 // mStartStateKind: the state a Pokemon of kind 2 starts in.
 #define POKEMON_START_MOVE 1

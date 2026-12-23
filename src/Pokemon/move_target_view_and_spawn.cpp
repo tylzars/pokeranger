@@ -1,4 +1,5 @@
 #include "Pokemon/move_target_view_and_spawn.h"
+#include "fixed_arctangent.h"
 #include "Pokemon/hit_rate.h"
 #include "Sprite/billboard.h"
 #include "Yakumono/yakumono.h"
@@ -15,6 +16,12 @@
 #include "Map/map_screen_position.h"
 #include "Map/map_origin_get.h"
 #include "Mode/mode_mgr_classes.h"
+#include "types.h"
+#include "Graphics/screen_point.h"
+#include "Character/character_mgr.h"
+#include "Capture/line_end_map_positions.h"
+#include "Math/wrap_radians.h"
+#include "Math/sin_cos.h"
 
 #pragma thumb on
 

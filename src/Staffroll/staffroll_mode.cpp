@@ -28,6 +28,7 @@
 #include "Message/msg_window_and_script.h"
 #include "Graphics/screen_fade.h"
 #include "File/data_file_entry_get.h"
+#include "File/data_file_relocate.h"
 #include "File/data_file_entry_find.h"
 #include "File/data_file_load.h"
 #include "Runtime/array_runtime.h"

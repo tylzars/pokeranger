@@ -1,6 +1,8 @@
 #include "Pokemon/pokemon_headings.h"
+#include "fixed_arctangent.h"
 #include "Math/wrap_radians.h"
 #include "Player/player_position.h"
+#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

@@ -1,4 +1,5 @@
 #include "File/data_file_entry_get.h"
+#include "File/data_file_relocate.h"
 
 #pragma thumb on
 

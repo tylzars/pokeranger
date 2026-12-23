@@ -3,7 +3,8 @@
 #include "Weather/map_weather_layers.h"
 #include "Map/scroll_path.h"
 #include "Map/map.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Graphics/screen_point.h"
 
 #pragma thumb on
 

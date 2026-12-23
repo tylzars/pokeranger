@@ -1,5 +1,5 @@
 #include "Save/save_message_task.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 #include "Menu/menu_screens.h"
 #include "Message/message_bitmap.h"
 #include "Message/message_window.h"

@@ -12,8 +12,8 @@
 #include "Graphics/line_scroll_and_shape_overlap.h"
 #include "Math/arc_cosine.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/states_fly_away_and_circle.h"
-#include "Collision/hit_area_find.h"
+#include "types.h"
+#include "Collision/hit_area_class.h"
 #include "Pokemon/states_spawn_shake_and_effects.h"
 #include "Mode/mode_mgr_classes.h"
 

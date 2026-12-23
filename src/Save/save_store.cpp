@@ -2,7 +2,6 @@
 #include "tick_counter_and_alarm_init.h"
 #include "processor_copy_and_fill_loops.h"
 #include "real_time_clock_requests.h"
-#include "Memory/initialize_class_and_arena_heap.h"
 #include "Memory/startup_memory_and_devices.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Script/script_commands.h"

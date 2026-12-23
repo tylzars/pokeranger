@@ -16,7 +16,6 @@
 
 #include "Menu/hp_gauge.h"
 #include "Capture/capture_line_class.h"
-#include "Map/map_base_and_mgr_parts.h"
 #include "Math/vector_arithmetic.h"
 #include "Effect/flying_effect.h"
 #include "Pokemon/pokemon_capture_and_state_sets.h"
@@ -24,6 +23,7 @@
 #include "fixed_arctangent.h"
 #include "Mode/mode_mgr_classes.h"
 #include "Menu/menu_screens.h"
+#include "File/compressible_file.h"
 #include "Player/player_states_and_movement.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"

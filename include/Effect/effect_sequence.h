@@ -33,3 +33,8 @@ void SetSequenceEffectAngle(EffectSequence *sequence, s8 *command, EffectMgr *sy
 void StartSequenceShake(EffectSequence *sequence, s8 *command);
 void QueueSequenceSound(EffectSequence *sequence, s8 *command);
 void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system);
+
+struct EffectSequenceMgr : public EffectSequencePool {
+    EffectSequenceMgr();
+    ~EffectSequenceMgr();
+};

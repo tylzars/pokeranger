@@ -1,7 +1,6 @@
 #include "Weather/kaze_switch.h"
 #include "Weather/map_weather_layers.h"
 #include "Map/map.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 
 #pragma thumb on
 

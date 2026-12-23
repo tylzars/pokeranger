@@ -1,18 +1,63 @@
 #pragma once
 
 #include "types.h"
-#include "Effect/emitter_release.h"
-#include "Character/character_mgr.h"
+#include "Character/character_handle_struct.h"
+#include "Effect/effect_mgr.h"
 #include "Effect/effect_sequence.h"
-#include "Character/character_handle.h"
-#include "Collision/hit_area_find.h"
-#include "Effect/emitter_alloc.h"
 #include "Effect/effect_csv_tables.h"
-#include "Collision/hit_area_effect_bonus.h"
-#include "Effect/effect_file_cache.h"
-#include "Math/random.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 
+struct HitArea;
+class EffectMgr;
+class Character;
+
+// One spawned effect id: the slot its effect objects are made from
+struct EffectEmitter {
+    EffectEmitter();
+
+    /* 00 */ u16 mEffectId;
+    /* 02 */ u16 mAliveFrames;
+    union {
+        /* 04 */ Vec3 mPos;
+        /* 04 */ struct EffectSequence *mSequence;
+    };
+    union {
+        /* 10 */ Vec3 mOffset;
+        /* 10 */ s32 mPolygonEffectId;
+    };
+    /* 1c */ Vec3 mVelocity;
+    /* 28 */ u16 mDurationTimer;
+    /* 2a */ u16 mLifeFrameCount;
+    /* 2c */ u16 mEmitCount;
+    /* 2e */ u16 mTargetMask;
+    /* 30 */ s32 mAngle;
+    /* 34 */ s16 mScaleX;
+    /* 36 */ s16 mScaleY;
+    /* 38 */ s16 mScaleZ;
+    /* 3a */ u8 mStrength;
+    /* 3b */ u8 mIntervalTimer;
+    /* 3c */ u8 mInterval;
+    /* 3d */ u8 mEmitPattern : 4;
+    /* 3d */ u8 mEndKind : 3;
+    /* 3d */ u8 mUseAngle : 1;
+    /* 3e */ u8 mAlphaMax : 5;
+    /* 3e */ u8 mHidden : 1;
+    /* 3e */ u8 mHitAreaDisabled : 1;
+    /* 3e */ u8 mCullDisabled : 1;
+    /* 3f */ u8 mPriority;
+    /* 40 */ u8 mKeptOnHit;
+    /* 41 */ u8 mHitBonus : 7;
+    /* 41 */ u8 mUseSoundQueue : 1;
+    /* 42 */ s16 mPlayRate;
+    /* 44 */ u16 mEndSoundId;
+    /* 46 */ u8 pad_46[0x2];
+    /* 48 */ s32 mPlayingSoundId;
+    /* 4c */ s32 mSerial;
+    /* 50 */ CharacterHandle mOwner;
+    /* 58 */ class EffectMgr *mManager;
+    /* 5c */ void (*mHitCallback)(struct HitArea *, struct HitArea *);
+};
+
+EffectEmitter *AllocEffectEmitter(EffectMgr *manager);
 extern EffectSequencePool *gEffectSequencePool;
 
 BOOL StartEffectSequenceById(EffectMgr *manager, u32 effectId, Character *owner, u8 hitTargets, EffectEmitter *emitter);
@@ -42,9 +87,6 @@ void EmitEffectsAllAround(EffectMgr *manager, EffectEmitter *emitter);
 void EmitEffectRing(EffectMgr *manager, EffectEmitter *emitter);
 void EmitEffectFan(EffectMgr *manager, EffectEmitter *emitter, s32 angle);
 void AdvanceEffectEmitters(EffectMgr *mgr);
-
-class Character;
-
 
 #define EFFECT_END_LIFE 0
 #define EFFECT_END_ANIM_LOOPS 1

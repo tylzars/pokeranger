@@ -3,6 +3,7 @@
 #include "Menu/menu_screens.h"
 #include "File/compressible_file.h"
 #include "File/data_file_entry_find.h"
+#include "File/data_file_relocate.h"
 #include "File/data_file_load.h"
 #include "Runtime/string_copy_limited.h"
 #include "Map/map_data.h"

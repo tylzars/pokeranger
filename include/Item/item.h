@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "Item/item_table.h"
-#include "Effect/emitter_alloc.h"
-#include "Collision/hit_area_effect_bonus.h"
+#include "Effect/effect_handle.h"
 #include "Effect/effect_stop_by_serial.h"
 #include "Character/character_handle_struct.h"
 #include "Sound/fgm_handle.h"
@@ -73,3 +72,17 @@ typedef struct ItemDesc {
     /* 13 */ u8 mTouchHeight;
     /* 14 */ u8 mCollisionRadius;
 } ItemDesc;
+
+class MapItemList {
+public:
+    MapItemList();
+    ~MapItemList();
+    Item *GetFirstItem();
+
+    /* 0000 */ Item *mHead;
+    /* 0004 */ u16 mFlashColor;
+    /* 0006 */ u8 mFlashBlend;
+    /* 0007 */ u8 pad_0007[0x1];
+    /* 0008 */ s16 mFlashTimer;
+    /* 000a */ u8 pad_000a[0x2];
+};

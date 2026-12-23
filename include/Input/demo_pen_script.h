@@ -6,7 +6,6 @@
 #include "Memory/heap_swap.h"
 #include "Sprite/obj_base.h"
 #include "Mode/game_main_loop.h"
-#include "Memory/heap_exp_and_heap_mgr.h"
 
 // Pen state a demo command writes each frame
 #define DEMO_PEN_DOWN 0

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 
 // Waza kind that heals.
 #define WAZA_KIND_HEAL 7

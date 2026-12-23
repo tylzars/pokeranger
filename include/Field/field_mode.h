@@ -78,6 +78,7 @@ struct SaveDataView {
 #include "Character/character_handle_struct.h"
 #include "Input/tp_target_mgr.h"
 #include "Camera/map_camera_class.h"
+#include "Map/map_bg.h"
 #include "Message/text_printer.h"
 #include "Sound/fgm_handle.h"
 #include "Runtime/string_copy.h"
@@ -156,7 +157,10 @@ public:
 
 #include "Script/script_threads.h"
 #include "Trial/trial.h"
-#include "Mode/capture_request_and_factory_calls.h"
+#include "Capture/capture_results.h"
+#include "Mode/capture_request.h"
+#include "Mode/mode_bank.h"
+#include "Mode/mode_mgr_classes.h"
 #include "Yakumono/yakumono.h"
 
 struct SaveData;
@@ -466,7 +470,10 @@ struct FieldPlayer {
 void MakeRoomInParty(s32 playerIndex);
 Vec3 RoundDownVec(Vec3 *pos);
 
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Graphics/screen_point.h"
+#include "Sound/stream_and_waza_sound.h"
+#include "Character/character.h"
+#include "Pokemon/pokemon.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 
 Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center);
@@ -477,8 +484,8 @@ void StartFieldYakumonoAbility(Yakumono *yakumono, Character *character);
 void MakeRoomInParty(s32 playerIndex);
 
 #include "Mission/mission_load_and_play_stats.h"
-#include "Mode/mode_mgr_classes.h"
 #include "Menu/menu_screens.h"
+#include "Input/input_mgr_and_random_player_id.h"
 #include "Save/game_data.h"
 #include "Memory/new_and_delete.h"
 

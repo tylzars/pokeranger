@@ -1,5 +1,5 @@
 #include "Effect/effect_handle.h"
-#include "Effect/emitter_alloc.h"
+#include "Effect/effect_emitter.h"
 #include "Effect/effect_mgr_by_serial_and_owner.h"
 #include "Effect/effect_id_kind.h"
 #include "Effect/effect_control.h"

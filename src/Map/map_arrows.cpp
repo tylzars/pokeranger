@@ -10,9 +10,11 @@
 #include "registers.h"
 #include "Map/map.h"
 #include "Player/player_data.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Character/character_mgr.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Map/dragon_fire_71_and_arrows.h"
+#include "Player/player.h"
 
 #pragma thumb on
 

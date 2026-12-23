@@ -192,3 +192,27 @@ public:
     /* 108 */ u8 mChoice;
     /* 109 */ u8 mTouchDisabled;
 };
+
+typedef struct MessageWindowMgr : MessageArgs {
+    MessageWindowMgr();
+    ~MessageWindowMgr();
+
+    /* 2c */ u16 *mScreenMap;
+    /* 30 */ u16 mUploadNonBlankOnly;
+    /* 32 */ u8 pad_32[0x2];
+    /* 34 */ MessageWindow *mWindows[8];
+    /* 54 */ HeapBlock **mMainFontNPaletteBlock;
+    /* 58 */ HeapBlock **mMainFontBPaletteBlock;
+    /* 5c */ HeapBlock **mSubFontNPaletteBlock;
+    /* 60 */ HeapBlock **mSubFontBPaletteBlock;
+    /* 64 */ void *mFontNPalette;
+    /* 68 */ void *mFontBPalette;
+} MessageWindowMgr;
+
+inline MessageWindowMgr::MessageWindowMgr() {
+    InitMessageWindowMgr(this);
+}
+
+inline MessageWindowMgr::~MessageWindowMgr() {
+    ReleaseMessageWindowMgr(this);
+}

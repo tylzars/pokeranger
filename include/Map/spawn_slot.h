@@ -67,7 +67,6 @@ struct PlayerSpawn {
     /* 44 */ Condition mFourthCondition;
 };
 #define SPAWN_KIND_GENE_LIST 2
-#define GENE_ENTRY_COUNT 36
 // CharacterSpawn::mFlags
 #define SPAWN_FLAG_STARTS_HIDDEN 1
 #define SPAWN_FLAG_DISABLED 4
@@ -77,30 +76,6 @@ struct PlayerSpawn {
 #define SPAWN_FLAG_STARTS_HOVERING 0x40
 #define SPAWN_FLAG_STARTS_RIDING 0x80
 #define SPAWN_FLAG_NOT_SHOWN_ON_MAP 0x100
-
-struct GeneConditionEntry {
-    /* 00 */ u8 mInEffect;
-    /* 01 */ u8 mActivationPending;
-    /* 02 */ u8 mBlocked;
-    /* 03 */ u8 mRevoked;
-    /* 04 */ u8 mUsedOnMap;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u32 mMetFrames;
-    /* 0c */ u16 mCaptureCount;
-    /* 0e */ u16 mUpdateCount;
-};
-
-struct GeneConditions {
-    GeneConditions();
-    ~GeneConditions();
-    /* 00 */ u32 mElapsedFrames;
-    /* 04 */ u8 mStatCondition1Met;
-    /* 05 */ u8 mStatCondition2Met;
-    /* 06 */ u8 mStatCondition3Met;
-    /* 07 */ u8 mStatCondition4Met;
-    /* 08 */ GeneConditionEntry mEntries[GENE_ENTRY_COUNT];
-};
 
 struct CharacterSpawn {
     /* 00 */ u16 mPlayerId;
@@ -176,28 +151,6 @@ struct MapScreenPoint {
 struct MapObjectSpawnList {
     /* 00 */ MapObjectSpawn *mEntries;
     /* 04 */ u32 mCount;
-};
-
-struct MapSpawnMgr {
-    MapSpawnMgr(Map *map, MapObjectSpawnList *objectSpawns, SaveData *saved);
-    ~MapSpawnMgr();
-
-    /* 00 */ s32 mGeneListSeed;
-    /* 04 */ u16 mMissionProgress;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ GeneConditions mGeneConditions;
-    /* 250 */ MapObjectSpawn *mObjectSpawns;
-    /* 254 */ MapSpawnSlot *mObjectSlots;
-    /* 258 */ u32 mObjectSpawnCount;
-    /* 25c */ u32 mUsedObjectSlotCount;
-    /* 260 */ u32 mObjectSlotCount;
-    /* 264 */ MapSpawnSlot *mCharacterSlots;
-    /* 268 */ u16 mCharacterSlotCount;
-    /* 26a */ u8 pad_26a[0x2];
-    /* 26c */ PlayerSpawn *mPlayerSpawns;
-    /* 270 */ s32 mPlayerSpawnCount;
-    /* 274 */ CharacterSpawn *mCharacterSpawns;
-    /* 278 */ s32 mCharacterSpawnCount;
 };
 
 void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, BOOL ignoreScreen, u8 force);

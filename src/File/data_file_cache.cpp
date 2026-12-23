@@ -1,4 +1,5 @@
 #include "File/data_file_cache.h"
+#include "File/data_file_relocate.h"
 #include "Save/save_file_mgr_and_key_masks.h"
 #include "Menu/menu_screens.h"
 #include "Memory/new_and_delete.h"

@@ -1,5 +1,6 @@
 #include "Pokemon/pokemon_speeds.h"
 #include "Pokemon/fall_accel_and_speed_rate.h"
+#include "Pokemon/pokemon.h"
 
 s32 Pokemon::GetWalkSpeed() {
     s32 speed;

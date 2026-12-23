@@ -9,19 +9,16 @@
 #include "Yakumono/yakumono_reactions.h"
 #include "Message/message_text_mgr.h"
 #include "Message/message_window.h"
-#include "Memory/heap_exp_and_heap_mgr.h"
+#include "Memory/heap_exp.h"
 #include "Memory/two_end_heap.h"
 #include "Sound/fgm_handle.h"
 #include "Graphics/bg.h"
 #include "Message/text_printer.h"
 #include "Sprite/obj_matrix.h"
 #include "Graphics/call_queue.h"
-#include "Effect/emitter_alloc.h"
-#include "Collision/hit_area_effect_bonus.h"
 #include "Effect/effect_stop_by_serial.h"
 #include "Graphics/bg_handle_construct.h"
 #include "Effect/flying_effect.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 #include "Menu/hp_gauge.h"
 #include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
@@ -187,20 +184,6 @@ void DeleteMenuCompeTimer(MenuMgr *mgr);
 void ShowMenuCompeTimer(MenuMgr *mgr, s32 showMode);
 void ReleaseMenuHpGauge(MenuMgr *mgr);
 
-typedef struct YakumonoRow {
-    /* 00 */ s32 mSecondYakumonoId;
-    /* 04 */ s32 mNameTextId;
-    /* 08 */ const char **mPictureFileName;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct YakumonoDrawDesc *mDrawDesc;
-    /* 14 */ u16 mPaletteRow;
-    /* 16 */ u16 mActionId;
-    /* 18 */ AnimChannelCommand *mStartCommands;
-    /* 1c */ s32 mDescriptionTextId;
-    /* 20 */ YakumonoRequirement mRequirements[4];
-} YakumonoRow;
-
-extern YakumonoCsv *gYakumonoCsv;
 void AddMenuHpGaugePartnerFraction(MenuMgr *mgr, s32 amount);
 void SetMenuHpGaugePartnerMax(MenuMgr *mgr, s32 max);
 void SetMenuHpGaugePartnerFraction(MenuMgr *mgr, s32 fraction);
@@ -273,7 +256,6 @@ void PrintContestLabels(MenuContest *menu);
 void LoadContestObjs(MenuContest *owner);
 void LoadContestBg(MenuContest *menu);
 s32 GetContestPick(MenuContest *menu, s32 x, s32 y);
-extern s32 gMenuKeysEnabled;
 
 class TouchShadowObj : public Obj {
 public:
@@ -333,30 +315,6 @@ struct MenuFilePageLayout {
     /* 08 */ MenuFileButtonPosition *mButtonPositions;
     /* 0c */ u32 *mButtonTextIds;
 };
-
-typedef struct MessageWindowMgr : MessageArgs {
-    MessageWindowMgr();
-    ~MessageWindowMgr();
-
-    /* 2c */ u16 *mScreenMap;
-    /* 30 */ u16 mUploadNonBlankOnly;
-    /* 32 */ u8 pad_32[0x2];
-    /* 34 */ MessageWindow *mWindows[8];
-    /* 54 */ HeapBlock **mMainFontNPaletteBlock;
-    /* 58 */ HeapBlock **mMainFontBPaletteBlock;
-    /* 5c */ HeapBlock **mSubFontNPaletteBlock;
-    /* 60 */ HeapBlock **mSubFontBPaletteBlock;
-    /* 64 */ void *mFontNPalette;
-    /* 68 */ void *mFontBPalette;
-} MessageWindowMgr;
-
-inline MessageWindowMgr::MessageWindowMgr() {
-    InitMessageWindowMgr(this);
-}
-
-inline MessageWindowMgr::~MessageWindowMgr() {
-    ReleaseMessageWindowMgr(this);
-}
 
 void PrintPlayerData(MenuPlayerSub *menu);
 void PrintPlayerDataIfLoaded(MenuPlayerSub *menu);
@@ -1114,8 +1072,6 @@ public:
     /* 4d44 */ u8 mStarted;
 };
 
-extern TrialData *gTrialData;
-
 class MenuNoteBase : public MenuBase {
 public:
     MenuNoteBase(const MenuParams &params);
@@ -1248,8 +1204,6 @@ public:
 };
 
 // callees without a header yet
-void *operator new(unsigned long size);
-extern "C" void DC_FlushRange(const void *startAddr, u32 nBytes);
 
 class MenuMission : public MenuMissionQuestBase {
 public:
@@ -2183,42 +2137,6 @@ void PrintClearCheckerTitle(MenuClearChecker *menu);
 void LoadClearCheckerBg(MenuClearChecker *menu);
 void LoadClearCheckerIcons(MenuClearChecker *owner);
 
-struct InputState {
-    InputState();
-    ~InputState();
-
-    /* 0x0 */ u8 mDisabled;
-    /* 0x1 */ u8 mKeysDisabled;
-    /* 0x2 */ u16 mTouchX;
-    /* 0x4 */ u16 mTouchY;
-    /* 0x6 */ u16 mHeldKeys;
-    /* 0x8 */ u16 mPressedKeys;
-    /* 0xa */ u16 mReleasedKeys;
-    /* 0xc */ u16 mRepeatKeys;
-    /* 0xe */ u8 pad_0e[0x2];
-    /* 0x10 */ s32 mRepeatTimer;
-    /* 0x14 */ ScreenPoint mTouchPos;
-};
-
-struct InputMgr {
-    InputMgr();
-    ~InputMgr();
-
-    /* 00 */ InputState mUnk_00;
-    /* 1c */ InputState mInput;
-    /* 38 */ InputState mDirectInput;
-    /* 54 */ InputState mCaptureLineInput;
-    /* 70 */ InputState mPlayerTouchInputs[1];
-    /* 8c */ InputState mPlayerPadInputs[1];
-    /* a8 */ s32 mRepeatDelayFrameCount;
-    /* ac */ s32 mRepeatIntervalFrameCount;
-    /* b0 */ u8 mUseDemoPen;
-    /* b1 */ u8 mDemoPenPaused;
-    /* b2 */ u16 mDemoPenInput[3];
-    /* b8 */ DemoPenHandle *mDemoPenPlayer;
-    /* bc */ DemoPenHandle *mDemoPenBlock;
-};
-
 class MenuClearChecker : public MenuPlayerSub, public BgHandle {
 public:
 // State of the clear checker menu
@@ -2272,11 +2190,7 @@ public:
     /* a315 */ u8 mRowsMoving;
 };
 
-extern InputMgr *gInputMgr;
 void FadeInMenuScreens(MenuBase *menu, s32 frames);
-void operator delete(void *block);
-void DeactivateBgHandle(BgHandle &handle);
-void SetObjAnim(Obj *obj, s32 anim);
 
 class MenuDictionary : public MenuBase, public BgHandle {
 public:

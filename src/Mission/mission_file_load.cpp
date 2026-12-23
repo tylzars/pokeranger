@@ -3,6 +3,7 @@
 #include "File/compressible_file.h"
 #include "Memory/new_and_delete.h"
 #include "File/data_file_entry_find.h"
+#include "File/data_file_relocate.h"
 #include "File/data_file_load.h"
 #include "Runtime/string_compare_n_and_find_char.h"
 #include "Runtime/string_copy.h"

@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "File/data_file_cache.h"
-#include "Mode/capture_request_and_factory_calls.h"
+#include "Mode/mode_bank.h"
+#include "Mode/mode_mgr_classes.h"
 #include "Sound/fgm_handle.h"
 #define TRAVEL_FADE_IN_FRAME 90
 // the spark appears, with its sound

@@ -4,7 +4,6 @@
 #include "Collision/wall_moves_and_map_bg.h"
 #include "Character/character_mgr.h"
 #include "Collision/cell_terrain.h"
-#include "Map/map_base_and_mgr_parts.h"
 #include "Camera/map_camera.h"
 
 BOOL IsFlowLockedAt(MapColl &probe, Vec3 *pos);

@@ -225,3 +225,57 @@ void AnimateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
 void UpdateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
 BOOL IsMapWeatherWCircleWhite(MapWeatherWCircle *circle);
 void StartMapWeatherWCircle(MapWeatherWCircle *circle);
+
+void SetMapWeatherKiriBlackLevel(MapWeatherLayers *view, s32 level);
+void SetMapWeatherKiriBlackVisible(MapWeatherLayers *view, BOOL shown);
+void SetMapWeatherKiriWhiteLevel(MapWeatherLayers *view, s32 level);
+void SetMapWeatherKiriWhiteVisible(MapWeatherLayers *view, BOOL shown);
+void SetMapWeatherKomorebiOffset(MapWeatherLayers *view, s32 offsetX, s32 offsetY);
+void SetMapWeatherKomorebiLevel(MapWeatherLayers *view, s32 level);
+
+struct WipeFileBuffer {
+    /* 00 */ const char *mName;
+    /* 04 */ void *mData;
+    /* 08 */ s32 mTimer;
+};
+
+class MapWeatherLayers {
+public:
+    inline MapWeatherLayers(Map *map);
+    inline ~MapWeatherLayers();
+
+    /* 0000 */ s32 mFileCount;
+    /* 0004 */ WipeFileBuffer mFiles[5];
+    /* 0040 */ u8 mUpdateDisabled;
+    /* 0041 */ u8 mLayersHidden;
+    /* 0042 */ u8 mKiri3On;
+    /* 0043 */ u8 mKiriWhiteOn;
+    /* 0044 */ u8 mKiriBlackOn;
+    /* 0045 */ u8 mPulseKiriOn;
+    /* 0046 */ u8 mKazeOn;
+    /* 0047 */ u8 mUnk_0047;
+    /* 0048 */ u8 mKiriZentaiOn;
+    /* 0049 */ u8 pad_0049[0x3];
+    /* 004c */ Map *mMap;
+    /* 0050 */ MapWeatherKomorebi mKomorebi;
+    /* 007c */ MapWeatherKiri3 mKiri3;
+    /* 00a8 */ MapWeatherKiri mKiriWhite;
+    /* 00e0 */ MapWeatherKiriBlack mKiriBlack;
+    /* 0118 */ MapWeatherPulseKiri mPulseKiri;
+    /* 014c */ MapWeatherKaze mKaze;
+    /* 0208 */ MapWeatherSandstorm mSandstorm;
+};
+
+class MapWeatherSet : public MapWeatherLayers {
+public:
+    MapWeatherSet(Map *map);
+    ~MapWeatherSet();
+
+    /* 0244 */ MapWeatherSmokeWhite mWhiteSmoke;
+    /* 02a4 */ MapWeatherSmokeWhite mDarkGraySmoke;
+    /* 0304 */ MapWeatherSmokeWhite mMagentaSmoke;
+    /* 0364 */ MapWeatherSmokeWhite mGraySmoke;
+    /* 03c4 */ MapWeatherWCircle mWCircle;
+    /* 03e4 */ MapWeatherNoise mNoise;
+    /* 0408 */ MapWeatherKiriZentai mKiriZentai;
+};

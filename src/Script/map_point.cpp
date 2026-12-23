@@ -3,7 +3,6 @@
 #include "Math/vector_arithmetic.h"
 #include "Character/character_mgr.h"
 #include "Map/map.h"
-#include "Map/map_base_and_mgr_parts.h"
 
 #define MAP_POINT_ID_BASE 0x1000
 

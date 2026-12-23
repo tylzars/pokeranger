@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Capture/capture_line_class.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Pokemon/pokemon.h"
 #include "Capture/capture_line_edges_and_touch.h"
 #include "Sprite/capture_and_obj_draw.h"
 #include "Pokemon/state_captured.h"

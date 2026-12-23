@@ -36,6 +36,8 @@
 #include "Effect/effect_control.h"
 #include "Mode/mode_mgr_classes.h"
 #include "Character/character_mgr.h"
+#include "Mission/mission_state.h"
+#include "Player/player.h"
 
 #pragma thumb on
 

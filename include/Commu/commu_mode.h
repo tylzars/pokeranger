@@ -44,8 +44,12 @@ public:
 
 #include "Menu/menu_screens.h"
 #include "Sprite/billboard.h"
-#include "Map/map_base_and_mgr_parts.h"
-#include "Effect/emitter_alloc.h"
+#include "Math/random.h"
+#include "Effect/polygon_effect.h"
+#include "Effect/effect_color_anim.h"
+#include "Effect/effect_sound_queue_and_flights.h"
+#include "Effect/effect_sequence.h"
+#include "Effect/effect_emitter.h"
 
 struct ObjDescEntry;
 
@@ -242,7 +246,8 @@ struct WirelessGameParameter {
     /* 0x08 */ u16 *mFirstWords;
 };
 
-#include "Mode/capture_request_and_factory_calls.h"
+#include "Mode/mode_bank.h"
+#include "Mode/mode_mgr_classes.h"
 
 void ReceiveBeaconEvent(u32 event);
 

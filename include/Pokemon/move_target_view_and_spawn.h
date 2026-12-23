@@ -5,9 +5,9 @@
 #include "Math/map_random.h"
 #include "Weather/smoke_starts.h"
 #include "Weather/map_weather_and_scroll_paths.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Character/character.h"
+#include "Pokemon/pokemon.h"
 #include "Character/character_mgr.h"
-#include "Effect/emitter_alloc.h"
 #include "Effect/effect_emitter.h"
 #include "Weather/pulse_kiri_switch.h"
 #include "Effect/jagged_beam_create_and_stops.h"
@@ -21,6 +21,7 @@
 #include "Capture/line_end_map_positions.h"
 #include "Graphics/color_fade_class.h"
 #include "Effect/effect_handle.h"
+#include "Map/map_bg.h"
 
 // mSightedLineEnd and mPreferredLineEnd
 #define LINE_END_TAIL 1
@@ -60,3 +61,9 @@ BOOL IsFullyInView(Pokemon *character);
 BOOL IsHeadingOutOfView(Pokemon *character);
 BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance);
 Vec3 GetPointPastFocus(Pokemon *pokemon);
+
+Vec3 GetViewSidePoint(Pokemon *character, BOOL farSide);
+Vec3 PickWanderPoint(Pokemon *character);
+BOOL HasRisenOutOfView(Pokemon *character);
+BOOL IsNearViewSide(Pokemon *character);
+void PickMoveTarget(Pokemon *pokemon);

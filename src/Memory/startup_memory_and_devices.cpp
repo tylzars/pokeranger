@@ -1,5 +1,4 @@
 #include "Memory/startup_memory_and_devices.h"
-#include "Memory/initialize_class_and_arena_heap.h"
 #include "Save/save_store.h"
 #include "File/file_system_and_microphone.h"
 #include "Sprite/billboard.h"
@@ -15,7 +14,6 @@
 #include "tick_counter_and_alarm_init.h"
 #include "Mode/game_main_loop.h"
 #include "Graphics/call_queue.h"
-#include "Memory/heap_exp_and_heap_mgr.h"
 #include "Graphics/vblank_interrupt.h"
 #include "graphics_dma_channel_select.h"
 #include "system_startup_init_calls.h"

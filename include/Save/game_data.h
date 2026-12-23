@@ -881,3 +881,5 @@ void InitSaveData(SaveData *save);
 void InitCommonData(CommonData *commonData);
 void LoadDeliveryMissions();
 void RefreshAllTotalStats(PlayStats *stats);
+
+extern s32 gMenuKeysEnabled;

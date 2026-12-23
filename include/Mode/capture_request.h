@@ -1,31 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
 #include "Character/character_handle_struct.h"
-
-class ModeMgr;
-class CaptureRequest;
-
-extern "C" char SDK_OVERLAY_OV000_ID[];
-extern "C" char SDK_OVERLAY_OV001_ID[];
-extern "C" char SDK_OVERLAY_OV002_ID[];
-extern "C" char SDK_OVERLAY_OV005_ID[];
-extern "C" char SDK_OVERLAY_OV006_ID[];
-extern "C" char SDK_OVERLAY_OV007_ID[];
-extern "C" char SDK_OVERLAY_OV008_ID[];
-extern "C" char SDK_OVERLAY_OV009_ID[];
-extern "C" char SDK_OVERLAY_OV010_ID[];
-extern "C" char SDK_OVERLAY_OV011_ID[];
-extern "C" char SDK_OVERLAY_OV012_ID[];
-extern "C" char SDK_OVERLAY_OV013_ID[];
-extern "C" char SDK_OVERLAY_OV014_ID[];
-extern "C" char SDK_OVERLAY_OV015_ID[];
-
-void RequestFirstFactory(ModeMgr *modeMgr, FactoryBase *factory);
-void RequestNextFactory(ModeMgr *modeMgr, FactoryBase *factory);
-void CreateModeFactories(ModeMgr *modeMgr);
 
 struct CaptureRequestEntry {
     /* 00 */ s32 mSpecies;

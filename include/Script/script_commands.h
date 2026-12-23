@@ -32,7 +32,7 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
 
 void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Character/character.h"
 #include "Effect/effect_emitter.h"
 #include "Save/game_data.h"
 #include "Weather/map_weather_layers.h"
@@ -44,7 +44,6 @@ void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 #include "Character/character_handle.h"
 #include "Sound/stream_and_waza_sound.h"
 
-#include "Character/script_control_create.h"
 #include "Character/move_controls_and_palette_anim.h"
 
 struct ScriptThread;

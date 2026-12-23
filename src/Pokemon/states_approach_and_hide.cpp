@@ -1,4 +1,5 @@
 #include "Pokemon/states_approach_and_hide.h"
+#include "fixed_arctangent.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemon_movement.h"
 #include "Pokemon/pokemon_hit.h"
@@ -14,6 +15,7 @@
 #include "Pokemon/pokemon_speeds.h"
 #include "Pokemon/facing_set.h"
 #include "Character/character_mgr.h"
+#include "Character/character_handle.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Math/vector_arithmetic.h"
 #include "Pokemon/facing_point_offset.h"
@@ -28,6 +30,11 @@
 #include "Sound/sound_mgr.h"
 #include "Yakumono/yakumono.h"
 #include "Pokemon/pokemon_data.h"
+#include "types.h"
+#include "Sprite/anim_player.h"
+#include "Player/player_position.h"
+#include "Character/character.h"
+#include "Math/sin_cos.h"
 
 #define APPROACH_FLAG_ALLOW_BLOCKED 2
 #pragma thumb on

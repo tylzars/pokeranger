@@ -5,7 +5,7 @@
 #include "Math/vector_resize.h"
 #include "Math/random.h"
 #include "Character/character_mgr.h"
-#include "Map/map_base_and_mgr_parts.h"
+#include "Map/map.h"
 #include "fixed_vector_operations.h"
 #include "Menu/menu_screens.h"
 #include "Player/player_data.h"

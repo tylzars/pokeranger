@@ -8,7 +8,9 @@
 #include "Runtime/string_copy.h"
 #include "Character/character_mgr.h"
 #include "vector_by_matrix_multiply.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Character/character.h"
+#include "Math/sin_cos.h"
 #include "fixed_vector_operations.h"
 #include "Effect/effect_handle.h"
 #include "Math/random.h"
@@ -22,7 +24,7 @@
 #include "Memory/new_and_delete.h"
 #include "Runtime/array_runtime.h"
 #include "Graphics/texture_vram.h"
-#include "Collision/hit_area_find.h"
+#include "Collision/hit_area_class.h"
 #include "Effect/effect_emitter.h"
 #include "Character/character_handle.h"
 
@@ -954,20 +956,16 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
 }
 
 #include "Effect/polygon_effect_spawn_and_list.h"
-#include "Collision/hit_area_find.h"
 #include "Effect/polygon_effect_set_ref.h"
-#include "Effect/emitter_alloc.h"
 #include "Graphics/vram_upload.h"
 #include "File/compressible_file.h"
 #include "Menu/menu_screens.h"
 #include "Character/character_mgr.h"
-#include "Map/map_base_and_mgr_parts.h"
 #include "fixed_arctangent.h"
 #include "fixed_divide_and_square_root.h"
 #include "cpu_copy_fill.h"
 #include "registers.h"
 #include "Effect/jagged_beam_create_and_stops.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 #include "Map/map.h"
 
 // Starts an effect that spawns particles round the character at intervals

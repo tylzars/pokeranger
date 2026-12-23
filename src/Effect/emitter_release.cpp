@@ -5,7 +5,6 @@
 #include "Effect/effect_control.h"
 #include "Effect/effect_id_kind.h"
 #include "Effect/effect_sequence.h"
-#include "Map/map_base_and_mgr_parts.h"
 #include "Map/map.h"
 #include "Effect/effect_sound_queue_and_flights.h"
 

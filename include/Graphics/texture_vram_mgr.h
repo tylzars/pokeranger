@@ -51,3 +51,5 @@ VramRef *AllocTextureRefFromStart(TextureVramMgr *manager, u32 size);
 
 VramRef *DestructVramRef(VramRef *ref);
 void ConstructVramRef(VramRef *ref);
+
+extern TextureVramMgr *gTextureVramMgr;

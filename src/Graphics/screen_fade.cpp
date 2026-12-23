@@ -4,7 +4,7 @@
 #include "Graphics/texture_vram.h"
 #include "Menu/menu_screens.h"
 #include "Character/character_mgr.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 #include "Graphics/call_queue.h"
 #include "Menu/hp_gauge.h"
 #include "registers.h"
@@ -21,6 +21,7 @@
 #include "Character/script_control_and_microphone.h"
 #include "Graphics/vram_upload.h"
 #include "fixed_divide_and_square_root.h"
+#include "Player/player.h"
 
 ModeFade::ModeFade() {}
 

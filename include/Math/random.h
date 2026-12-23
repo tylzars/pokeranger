@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "Memory/new_and_delete.h"
 
 #define RANDOM_MULTIPLIER 0x5d588b65
 struct RandomState {
@@ -28,3 +29,10 @@ static inline s32 NextRandomBelow(RandomState *random, u32 limit) {
 u32 RandomBelow(RandomState *random, u32 limit, ...);
 
 s32 RandomSigned(RandomState *random, s32 limit, ...);
+
+struct SeededRandomState : public RandomState {
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
+    }
+    SeededRandomState();
+};

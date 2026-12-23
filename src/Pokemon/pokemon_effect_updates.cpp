@@ -1,4 +1,5 @@
 #include "Pokemon/pokemon_effect_updates.h"
+#include "fixed_arctangent.h"
 #include "Character/character_mgr.h"
 #include "Character/character_handle.h"
 #include "Player/player_states_and_movement.h"
@@ -21,6 +22,11 @@
 #include "Effect/effect_handle.h"
 #include "Capture/capture_line_class.h"
 #include "Map/map.h"
+#include "types.h"
+#include "Math/vector_arithmetic.h"
+#include "Character/character.h"
+#include "Pokemon/pokemon.h"
+#include "Math/sin_cos.h"
 
 #pragma thumb on
 

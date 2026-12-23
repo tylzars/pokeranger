@@ -17,7 +17,7 @@
 #include "memory_copy_fill_and_search.h"
 #include "formatted_print_to_buffer_and_stream.h"
 #include "Map/map.h"
-#include "Memory/heap_exp_and_heap_mgr.h"
+#include "Memory/heap_exp.h"
 #include "Menu/hp_gauge.h"
 #include "Sprite/billboard.h"
 #include "types.h"

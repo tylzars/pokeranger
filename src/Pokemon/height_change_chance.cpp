@@ -1,4 +1,5 @@
 #include "Pokemon/height_change_chance.h"
+#include "Pokemon/pokemon.h"
 
 u8 Pokemon::GetHeightChangeChance() {
     s32 kind = mKind;

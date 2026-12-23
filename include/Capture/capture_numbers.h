@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Sprite/billboard.h"
 #include "Effect/effect_sound_queue_and_flights.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Pokemon/pokemon.h"
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Sprite/anim_player.h"
 #include "Pokemon/pokemon_capture_and_state_sets.h"

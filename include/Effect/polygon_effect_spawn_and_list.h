@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Character/character_handle_struct.h"
-#include "Effect/emitter_alloc.h"
+#include "Effect/effect_handle.h"
 
 struct PolygonEffectMgr;
 

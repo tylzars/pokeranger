@@ -1,10 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "Menu/menu_screens.h"
+#include "Graphics/screen_point.h"
 
-struct InputState;
-struct InputMgr;
+struct DemoPenHandle;
 
 // InputState::mHeldKeys, mPressedKeys, mReleasedKeys, mRepeatKeys
 #define KEY_A 1
@@ -25,6 +24,43 @@ struct InputMgr;
 #define INPUT_UPDATE_PLAYERS 4
 #define INPUT_UPDATE_CAPTURE_LINE 8
 #define INPUT_UPDATE_DIRECT 0x10
+struct InputState {
+    InputState();
+    ~InputState();
+
+    /* 0x0 */ u8 mDisabled;
+    /* 0x1 */ u8 mKeysDisabled;
+    /* 0x2 */ u16 mTouchX;
+    /* 0x4 */ u16 mTouchY;
+    /* 0x6 */ u16 mHeldKeys;
+    /* 0x8 */ u16 mPressedKeys;
+    /* 0xa */ u16 mReleasedKeys;
+    /* 0xc */ u16 mRepeatKeys;
+    /* 0xe */ u8 pad_0e[0x2];
+    /* 0x10 */ s32 mRepeatTimer;
+    /* 0x14 */ ScreenPoint mTouchPos;
+};
+
+struct InputMgr {
+    InputMgr();
+    ~InputMgr();
+
+    /* 00 */ InputState mUnk_00;
+    /* 1c */ InputState mInput;
+    /* 38 */ InputState mDirectInput;
+    /* 54 */ InputState mCaptureLineInput;
+    /* 70 */ InputState mPlayerTouchInputs[1];
+    /* 8c */ InputState mPlayerPadInputs[1];
+    /* a8 */ s32 mRepeatDelayFrameCount;
+    /* ac */ s32 mRepeatIntervalFrameCount;
+    /* b0 */ u8 mUseDemoPen;
+    /* b1 */ u8 mDemoPenPaused;
+    /* b2 */ u16 mDemoPenInput[3];
+    /* b8 */ DemoPenHandle *mDemoPenPlayer;
+    /* bc */ DemoPenHandle *mDemoPenBlock;
+};
+
+extern InputMgr *gInputMgr;
 extern "C" s32 GetTime(void *time);
 u32 ComputeRandomFromMacAndTime();
 void SplitIntoFourDigitGroups(u32 value, u32 *low, u32 *high);

@@ -11,7 +11,6 @@
 #include "Save/game_data.h"
 #include "Save/play_stats.h"
 #include "Mission/mission_file_load.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Map/spawn_slot.h"
 #include "Yakumono/yakumono.h"

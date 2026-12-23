@@ -6,6 +6,7 @@
 #include "Graphics/obj_chars_vram_mgr.h"
 #include "Graphics/obj_palette_vram_mgr.h"
 #include "Menu/menu_screens.h"
+#include "File/compressible_file.h"
 #include "background_sprite_and_palette_loading.h"
 #include "Graphics/call_queue.h"
 #include "types.h"

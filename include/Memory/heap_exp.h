@@ -2,16 +2,11 @@
 
 #include "types.h"
 #include "Memory/two_end_heap.h"
-#include "Math/random.h"
 #include "Memory/heap_base.h"
-#include "Mode/game_main_loop.h"
-#include "Memory/new_and_delete.h"
 #include <memory>
 
 #pragma push
 #pragma thumb off
-
-s32 GetCommonDataWord();
 
 namespace HSN {
 
@@ -35,16 +30,6 @@ public:
 };
 
 } // namespace HSN
-
-class HeapMgr : public HeapMgrBase {
-public:
-    HeapMgr() {}
-    ~HeapMgr() {}
-    void FreeInOwningHeap(u32 address);
-    HSN::HeapBase *FindContainingHeap(u32 address, u32 size, HSN::HeapBase *heap);
-
-    /* 04 */ HSN::HeapBase mRootHeap;
-};
 
 namespace HSN {
 

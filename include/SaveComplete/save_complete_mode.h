@@ -8,7 +8,8 @@
 #include "Sprite/billboard.h"
 #include "Character/character_mgr.h"
 #include "Message/message_text_mgr.h"
-#include "Mode/capture_request_and_factory_calls.h"
+#include "Mode/mode_bank.h"
+#include "Mode/mode_mgr_classes.h"
 
 struct GameData;
 // Frames of the save states.

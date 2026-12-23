@@ -76,3 +76,5 @@ CachedDataFile *FindOrLoadDataFile(DataFileCache *cache, const char *path);
 void AddCachedDataFile(DataFileCache *cache, CachedDataFile *node);
 
 void ReloadDataFile(CachedDataFile *node, const char *path);
+
+u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index);

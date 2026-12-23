@@ -4,7 +4,7 @@
 #include "Effect/polygon_effect_set_ref.h"
 #include "Character/character_handle.h"
 #include "Math/hardware_divide.h"
-#include "Collision/hit_area_effect_bonus.h"
+#include "Effect/effect_emitter.h"
 #include "Effect/effect_control.h"
 #include "Effect/emitter_release.h"
 

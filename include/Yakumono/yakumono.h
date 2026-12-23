@@ -7,12 +7,13 @@
 #include "Graphics/color_fade_class.h"
 #include "Character/character_handle_struct.h"
 #include "Collision/cell_terrain.h"
-#include "Effect/emitter_alloc.h"
+#include "Effect/effect_handle.h"
+#include "Effect/effect_emitter.h"
 #include "Character/character.h"
 #include "Script/script_threads.h"
 #include "Pokemon/segment_chain.h"
 #include "Map/map.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Pokemon/pokemon.h"
 #include "Map/map_spawn_mgr_and_fgm_handles.h"
 
 // mStartKind of a reaction spawn

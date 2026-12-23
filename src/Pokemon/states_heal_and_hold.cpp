@@ -16,7 +16,6 @@
 #include "Pokemon/effect_d7_set.h"
 #include "Pokemon/effect_e0_set.h"
 #include "Effect/effect_emitter.h"
-#include "Effect/emitter_alloc.h"
 #include "Pokemon/fall_accel_and_speed_rate.h"
 #include "Pokemon/pokemon_headings.h"
 #include "Pokemon/pokemon_speeds.h"

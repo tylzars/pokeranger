@@ -3,9 +3,25 @@
 #include "types.h"
 #include "Map/map.h"
 #include "Mission/mission_condition.h"
-#include "Character/script_control_create.h"
+#include "Map/map_spawn_mgr_and_fgm_handles.h"
 #include "Collision/cell_terrain.h"
 #include "Math/vector_arithmetic.h"
+
+struct MapFgmConditions {
+    /* 00 */ Condition mConditions[2];
+};
+
+struct MapEnvEntry {
+    /* 00 */ s32 mMapId;
+    /* 04 */ u16 mX;
+    /* 06 */ u16 mZ;
+    /* 08 */ s32 mFgmId;
+    /* 0c */ u16 mNearExtent;
+    /* 0e */ u16 mFarExtent;
+    /* 10 */ u16 mNearVolume;
+    /* 12 */ u16 mFarVolume;
+    /* 14 */ MapFgmConditions mConditions;
+};
 
 class Map;
 struct Yakumono;

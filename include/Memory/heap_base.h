@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Memory/initialize_class_and_arena_heap.h"
 #include "Runtime/hsn_templates.h"
 
 

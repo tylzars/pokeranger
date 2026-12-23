@@ -111,3 +111,5 @@ struct Obj {
 
 void RewindObjAnim(Obj *obj);
 void ResetObj(Obj *obj);
+
+void SetObjAnim(Obj *obj, s32 anim);

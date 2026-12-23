@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Memory/initialize_class_and_arena_heap.h"
 
 // Low bits of a block header word; the rest links to the neighbouring header
 #define BLOCK_FREE 1

@@ -9,7 +9,8 @@
 #include "Weather/smoke_starts.h"
 #include "Pokemon/pokemon_hit.h"
 #include "Character/character.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 #include "Map/map.h"
 
 static const EffectWeight gEffectWeights[8] = {

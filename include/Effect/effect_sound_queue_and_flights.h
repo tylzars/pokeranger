@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 #include "Sound/stream_and_waza_sound.h"
 #include "Effect/flying_effect.h"
 
@@ -23,3 +22,10 @@ void AdvanceEffectSoundQueue(EffectSoundRequest *queue);
 
 void UpdateFlyingEffects(FlyingEffectSet *flyingEffects);
 BOOL TryTakeArrivedEffect(FlyingEffectSet *flyingEffects);
+
+struct EffectSoundQueue {
+    EffectSoundQueue();
+    ~EffectSoundQueue();
+
+    /* 0x00 */ EffectSoundRequest mRequests[3];
+};

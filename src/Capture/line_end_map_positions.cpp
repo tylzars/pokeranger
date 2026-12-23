@@ -1,6 +1,6 @@
 #include "Capture/line_end_map_positions.h"
 #include "Character/character_mgr.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 #include "Capture/capture_line_class.h"
 #include "Map/map.h"
 

@@ -1,17 +1,18 @@
 #include "Graphics/shadow_mgr.h"
+#include "Graphics/shadow_mgr_class.h"
 #include "Graphics/shadow_settings.h"
 #include "Yakumono/yakumono_reactions.h"
 #include "Menu/menu_screens.h"
 #include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
 #include "File/data_file_entry_get.h"
+#include "File/data_file_relocate.h"
 #include "File/data_file_load.h"
 #include "Graphics/vram_upload.h"
 #include "Runtime/array_runtime.h"
 #include "Graphics/texture_vram.h"
 #include "processor_copy_and_fill_loops.h"
 #include "registers.h"
-#include "Map/map_base_and_mgr_parts.h"
 
 #pragma thumb off
 

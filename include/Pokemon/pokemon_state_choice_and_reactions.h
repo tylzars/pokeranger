@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Pokemon/pokemon.h"
 
 BOOL TryStartSpeciesState(Pokemon *pokemon);
 void UpdateDecideState(Pokemon *pokemon);

@@ -2,7 +2,8 @@
 #include "Pokemon/move_target_view_and_spawn.h"
 #include "Pokemon/hit_rate.h"
 #include "Character/character.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
+#include "Pokemon/pokemon.h"
 #include "Pokemon/focus_position.h"
 #include "Math/map_random.h"
 

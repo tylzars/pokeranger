@@ -44,7 +44,7 @@
 #include "Pokemon/hit_rate.h"
 #include "Pokemon/pokemon_headings.h"
 #include "Pokemon/fall_accel_and_speed_rate.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Character/character_handle.h"
 #include "Pokemon/state_retreat.h"
 #include "Pokemon/overhead_effect.h"
 #include "Math/sin_cos.h"

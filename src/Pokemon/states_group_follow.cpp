@@ -50,7 +50,7 @@
 #include "Effect/kind_flag_effect_spawn.h"
 #include "Pokemon/facing_point_position.h"
 #include "Pokemon/facing_get.h"
-#include "Effect/emitter_alloc.h"
+#include "Effect/effect_handle.h"
 #include "Pokemon/hit_rate.h"
 #include "Pokemon/state_retreat.h"
 #include "Pokemon/pokemon_scripted_actions.h"

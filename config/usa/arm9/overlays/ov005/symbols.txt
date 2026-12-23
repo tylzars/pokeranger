@@ -73,10 +73,10 @@ _ZN18ModeNameselectInitD1Ev kind:function(thumb,size=0x14) addr:0x020fd618 weak
 _ZN18ModeNameselectInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fd62c weak
 _ZN17NameselectPlayerS9SubEffectD1Ev kind:function(thumb,size=0x30) addr:0x020fd648 weak
 OV005_RODATA_START kind:data(any) addr:0x020fd678
-@9346 kind:data(any) addr:0x020fd684 local
+@9421 kind:data(any) addr:0x020fd684 local
 gNameselectOrthoBounds kind:data(any) addr:0x020fd690 local
-@10251 kind:data(any) addr:0x020fd6a0 local
-@10406 kind:data(any) addr:0x020fd6ac local
+@10326 kind:data(any) addr:0x020fd6a0 local
+@10481 kind:data(any) addr:0x020fd6ac local
 gNameselectKeyTextIds kind:data(any) addr:0x020fd6c0 local
 gNameselectKeyBgFiles kind:data(any) addr:0x020fd6c4 local
 _ZTI16NameselectPlayer kind:data(any) addr:0x020fd6cc weak
@@ -90,12 +90,12 @@ _ZTI17NameselectPlayerS kind:data(any) addr:0x020fd720 weak
 _ZTI21MenuNameselectConfirm kind:data(any) addr:0x020fd72c weak
 _ZTI19MenuNameselectInput kind:data(any) addr:0x020fd738 weak
 _ZTI19MenuNameselectFirst kind:data(any) addr:0x020fd744 weak
-@8642 kind:data(any) addr:0x020fd750 local
+@8717 kind:data(any) addr:0x020fd750 local
 gNameselectKeyOverrides kind:data(any) addr:0x020fd760 local
-@8641 kind:data(any) addr:0x020fd770 local
+@8716 kind:data(any) addr:0x020fd770 local
 gMenuFontTable kind:data(any) addr:0x020fd780 local
 _ZTS14ModeNameselect kind:data(any) addr:0x020fd790 weak
-@9365 kind:data(any) addr:0x020fd7a4 local
+@9440 kind:data(any) addr:0x020fd7a4 local
 _ZTS16NameselectPlayer kind:data(any) addr:0x020fd7b8 weak
 _ZTS17NameselectPlayerS kind:data(any) addr:0x020fd7cc weak
 _ZTS18MenuNameselectBase kind:data(any) addr:0x020fd7e0 weak
@@ -110,7 +110,7 @@ data_ov005_020fd878 kind:data(any) addr:0x020fd878
 _ZTS21MenuNameselectConfirm kind:data(any) addr:0x020fd888 weak
 _ZTV16NameselectPlayer kind:data(any) addr:0x020fd8a0
 data_ov005_020fd8a8 kind:data(any) addr:0x020fd8a8
-@9364 kind:data(any) addr:0x020fd8b8 local
+@9439 kind:data(any) addr:0x020fd8b8 local
 gNameselectLineTextIds kind:data(any) addr:0x020fd8d4 local
 gFirstVariantRanges kind:data(any) addr:0x020fd8f4 local
 _ZTSN19NameselectSetString16NameselectCursorE kind:data(any) addr:0x020fd918 weak
@@ -126,31 +126,31 @@ _ZTV19MenuNameselectFirst kind:data(any) addr:0x020fdb0c
 data_ov005_020fdb14 kind:data(any) addr:0x020fdb14
 _ZTV14ModeNameselect kind:data(any) addr:0x020fdb80
 data_ov005_020fdb88 kind:data(any) addr:0x020fdb88
-@9877 kind:data(any) addr:0x020fdd68 local
-@9878 kind:data(any) addr:0x020fdd84 local
-@9957 kind:data(any) addr:0x020fdd94 local
-@9958 kind:data(any) addr:0x020fddac local
-@9959 kind:data(any) addr:0x020fddbc local
-@9960 kind:data(any) addr:0x020fddd8 local
-@10678 kind:data(any) addr:0x020fddec local
-@10679 kind:data(any) addr:0x020fde08 local
-@10680 kind:data(any) addr:0x020fde1c local
-@10681 kind:data(any) addr:0x020fde38 local
-@11069 kind:data(any) addr:0x020fde4c local
-@11070 kind:data(any) addr:0x020fde68 local
-@11071 kind:data(any) addr:0x020fde7c local
-@11072 kind:data(any) addr:0x020fde98 local
-@11073 kind:data(any) addr:0x020fdeac local
-@11074 kind:data(any) addr:0x020fdec4 local
-@11075 kind:data(any) addr:0x020fdee0 local
-@11555 kind:data(any) addr:0x020fdef8 local
-@11741 kind:data(any) addr:0x020fdf18 local
-@11742 kind:data(any) addr:0x020fdf24 local
-@11743 kind:data(any) addr:0x020fdf34 local
-@11744 kind:data(any) addr:0x020fdf44 local
-@11745 kind:data(any) addr:0x020fdf50 local
-@11836 kind:data(any) addr:0x020fdf60 local
-@11837 kind:data(any) addr:0x020fdf78 local
+@9952 kind:data(any) addr:0x020fdd68 local
+@9953 kind:data(any) addr:0x020fdd84 local
+@10032 kind:data(any) addr:0x020fdd94 local
+@10033 kind:data(any) addr:0x020fddac local
+@10034 kind:data(any) addr:0x020fddbc local
+@10035 kind:data(any) addr:0x020fddd8 local
+@10753 kind:data(any) addr:0x020fddec local
+@10754 kind:data(any) addr:0x020fde08 local
+@10755 kind:data(any) addr:0x020fde1c local
+@10756 kind:data(any) addr:0x020fde38 local
+@11144 kind:data(any) addr:0x020fde4c local
+@11145 kind:data(any) addr:0x020fde68 local
+@11146 kind:data(any) addr:0x020fde7c local
+@11147 kind:data(any) addr:0x020fde98 local
+@11148 kind:data(any) addr:0x020fdeac local
+@11149 kind:data(any) addr:0x020fdec4 local
+@11150 kind:data(any) addr:0x020fdee0 local
+@11630 kind:data(any) addr:0x020fdef8 local
+@11816 kind:data(any) addr:0x020fdf18 local
+@11817 kind:data(any) addr:0x020fdf24 local
+@11818 kind:data(any) addr:0x020fdf34 local
+@11819 kind:data(any) addr:0x020fdf44 local
+@11820 kind:data(any) addr:0x020fdf50 local
+@11911 kind:data(any) addr:0x020fdf60 local
+@11912 kind:data(any) addr:0x020fdf78 local
 _ZTV18ModeNameselectInit kind:data(any) addr:0x020fdf94 weak
 data_ov005_020fdf9c kind:data(any) addr:0x020fdf9c
 _ZTVN17NameselectPlayerS9SubEffectE kind:data(any) addr:0x020fe17c weak

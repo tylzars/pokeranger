@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "sound_archive_open_and_lookup.h"
 
 // Sound groups
 #define GROUP_BGMOFF 1
@@ -167,3 +168,18 @@ s32 SaveSoundHeapState(SoundMgr *sound);
 BOOL LoadSoundGroup(SoundMgr *sound, s32 groupNo, ...);
 void ReloadSoundArchive(SoundMgr *sound);
 BOOL LoadSoundArchive(SoundMgr *sound, const u8 *path, ...);
+
+typedef struct SoundMgr {
+    SoundMgr(void *heapStart, u32 heapSize, ...);
+    ~SoundMgr();
+
+    /* 00 */ NNSSndArc mSoundArchive;
+    /* 8c */ NNSSndHeap *mSoundHeap;
+    /* 90 */ s32 mSeqHandleIndex;
+    /* 94 */ NNSSndSeqPlayer *mSeqHandles[2];
+    /* 9c */ void *mSoundHeapStart;
+    /* a0 */ u32 mSoundHeapSize;
+    /* a4 */ s32 mSeqVolume;
+} SoundMgr;
+
+extern SoundMgr *gSound;

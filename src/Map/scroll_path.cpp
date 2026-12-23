@@ -4,7 +4,7 @@
 #include "fixed_vector_operations.h"
 #include "Math/b_spline.h"
 #include "Map/map.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "types.h"
 
 #pragma thumb off
 

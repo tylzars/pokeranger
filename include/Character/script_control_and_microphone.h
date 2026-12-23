@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "Character/script_control_create.h"
 // parts of a message sound code
 #define MESSAGE_SOUND_KIND_MASK 0xf000
 #define MESSAGE_SOUND_ID_MASK 0xffff0fff

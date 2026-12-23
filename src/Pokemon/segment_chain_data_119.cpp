@@ -2,7 +2,6 @@
 #include "types.h"
 #include "Sprite/billboard.h"
 #include "Sprite/billboard_animator.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 #include "Pokemon/segment_chain.h"
 
 static const SegmentDef gHaganeilSegmentDefs[8] = {

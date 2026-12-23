@@ -1,5 +1,6 @@
 #include "Weather/smoke_starts.h"
 #include "Character/character_mgr.h"
+#include "Map/map_params.h"
 #include "Map/map.h"
 
 void StartWhiteSmoke(MapWeatherSet *view, Vec3 *position) {

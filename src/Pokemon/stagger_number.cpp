@@ -1,5 +1,5 @@
 #include "Pokemon/stagger_number.h"
-#include "Pokemon/states_fly_away_and_circle.h"
+#include "Pokemon/pokemon.h"
 
 #pragma thumb off
 

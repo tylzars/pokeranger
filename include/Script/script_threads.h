@@ -5,7 +5,6 @@
 #include "Character/character_handle_struct.h"
 #include "Sound/fgm_handle.h"
 #include "Message/text_printer.h"
-#include "Character/script_control_create.h"
 #include "Character/character_mgr.h"
 #include "Script/map_point_position.h"
 

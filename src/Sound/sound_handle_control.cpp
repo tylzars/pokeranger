@@ -4,6 +4,7 @@
 #include "sound_archive_data_loading.h"
 #include "sound_archive_sequence_start.h"
 #include "Mode/sound_mgr_and_game.h"
+#include "Sound/sound_mgr.h"
 #define SOUND_PAN_MIN -128
 #define SOUND_PAN_MAX 127
 

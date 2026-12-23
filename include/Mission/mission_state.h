@@ -34,6 +34,8 @@ struct MissionState {
 
 class Map;
 
+extern MissionState *gMissionState;
+
 void SaveMissionState(MissionState *state, SaveData *save);
 s32 DirectionToAngle(s32 direction);
 Map *CreateMissionMap(MissionState *state);

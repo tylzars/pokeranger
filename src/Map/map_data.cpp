@@ -1,15 +1,18 @@
 #include "Map/map_data.h"
 #include "Memory/new_and_delete.h"
 #include "File/data_file_entry_find.h"
+#include "File/data_file_relocate.h"
 #include "File/data_file_load.h"
 #include "File/compressible_file.h"
 #include "Menu/menu_screens.h"
 #include "Character/character_mgr.h"
+#include "Map/map_params.h"
 #include "file_open_read_and_seek.h"
 #include "Mission/mission_data_and_triggers.h"
 #include "Collision/cell_terrain.h"
 #include "Map/map.h"
 #include "Runtime/string_append_and_compare.h"
+#include "Map/map_bg.h"
 
 static inline MapTerrainRecord *GetTerrainRecord(s32 terrainIndex) {
     MapMgr *mapMgr = gMapMgr;

@@ -5,7 +5,6 @@
 #include "types.h"
 #include "Sprite/anim_command_runner.h"
 #include "Sprite/character_and_billboard.h"
-#include "Pokemon/states_fly_away_and_circle.h"
 
 void ResetBillboardAnimator(BillboardAnimator *anim) {
     anim->mBillboard = 0;
