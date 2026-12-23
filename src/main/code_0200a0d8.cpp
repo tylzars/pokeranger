@@ -234,7 +234,7 @@ void Player::func_020023b8() {
             }
             if (mRideKind != 0) {
                 EnterState20();
-            } else if (mSleepStatus != 0) {
+            } else if (mUnk_5f4.mSleepStatus != 0) {
                 EnterState26();
             } else if (inputLength > PLAYER_INPUT_MIN_LENGTH) {
                 EnterState3();
@@ -261,7 +261,7 @@ void Player::func_020023b8() {
             }
             if (mRideKind != 0) {
                 EnterState20();
-            } else if (mSleepStatus != 0) {
+            } else if (mUnk_5f4.mSleepStatus != 0) {
                 EnterState26();
             } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH) {
                 EnterRestState();
@@ -284,7 +284,7 @@ void Player::func_020023b8() {
             }
             if (mRideKind != 0) {
                 EnterState21();
-            } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH || mSleepStatus != 0) {
+            } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH || mUnk_5f4.mSleepStatus != 0) {
                 EnterRestState();
             } else if (inputLength >= 0x1000 && decelOrSpeed == mWalkSpeedMax) {
                 EnterState5();
@@ -302,7 +302,7 @@ void Player::func_020023b8() {
                 &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
             if (mRideKind != 0) {
                 EnterState21();
-            } else if (inputLength < 0x1000 || mSleepStatus != 0) {
+            } else if (inputLength < 0x1000 || mUnk_5f4.mSleepStatus != 0) {
                 EnterState6();
             } else {
                 value = VEC_Mag(&mVelocity);
@@ -317,7 +317,7 @@ void Player::func_020023b8() {
         case 6:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
-            if (inputLength < 0x1000 || mSleepStatus != 0) {
+            if (inputLength < 0x1000 || mUnk_5f4.mSleepStatus != 0) {
                 value = VEC_Mag(&mVelocity);
                 if (value > 0) {
                     s32 decelAmount = (mRunDecel * decelOrSpeed) >> 12;
@@ -344,7 +344,7 @@ void Player::func_020023b8() {
         case 7:
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
-            if (mSleepStatus != 0) {
+            if (mUnk_5f4.mSleepStatus != 0) {
                 break;
             }
             if (IsAtLadderTop() != 0) {
@@ -413,7 +413,7 @@ void Player::func_020023b8() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mStateFrames > *(u16 *) ((u8 *) mPlayerParams + mJumpKind * 12 + 0x66)) {
+            if (mStateFrames > mPlayerParams->mUnk_64[mJumpKind].mUnk_02) {
                 mJumpHeight = 0;
                 StartJumpFgm(mFgmHandles);
                 EnterState39();
@@ -422,7 +422,7 @@ void Player::func_020023b8() {
         case 39:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
-                s32 waitFrames = mPlayerParams->mUnk_68[mJumpKind].mUnk_04;
+                s32 waitFrames = mPlayerParams->mUnk_64[mJumpKind].mUnk_08;
                 if (waitFrames > 0) {
                     EnterStandLandingState(waitFrames);
                 } else {
@@ -443,7 +443,7 @@ void Player::func_020023b8() {
             mPos.x = mLandingPos.x;
             mPos.y = mLandingPos.y;
             mPos.z = mLandingPos.z;
-            EnterLandingState(mPlayerParams->mUnk_68[1].mLandingFrameCount);
+            EnterLandingState(mPlayerParams->mLandingFrameCount);
             break;
         case 43:
         case 44:
@@ -469,7 +469,7 @@ void Player::func_020023b8() {
             if (mState == 47 && mKind == 1) {
                 ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
             }
-            EnterLandingState(mPlayerParams->mUnk_68[1].mLandingFrameCount);
+            EnterLandingState(mPlayerParams->mLandingFrameCount);
             break;
         case 40:
             mTerrainEnabled = TRUE;
@@ -717,7 +717,7 @@ void Player::func_020023b8() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mSleepStatus == 0) {
+            if (mUnk_5f4.mSleepStatus == 0) {
                 EnterRestState();
             }
             break;
@@ -756,7 +756,7 @@ void Player::func_020023b8() {
             value = GetHeading();
             CopyVec(&mVelocity, &PlayerVec3(GetStateHeadingVector(value)));
             ScaleVec(&mVelocity, 0x222);
-            if (mStateFrames > 60 || mSleepStatus != 0) {
+            if (mStateFrames > 60 || mUnk_5f4.mSleepStatus != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 ClearVelocity();
                 EnterState6();
@@ -1046,7 +1046,7 @@ void Player::func_020023b8() {
                 } else {
                     mInvincible = FALSE;
                 }
-                EnterLandingState(mPlayerParams->mUnk_68[1].mLandingFrameCount);
+                EnterLandingState(mPlayerParams->mLandingFrameCount);
             }
             break;
         case 12:
@@ -1072,7 +1072,7 @@ void Player::func_020023b8() {
             mTerrainEnabled = FALSE;
             value = mVerticalVelocity + vfunc_08()->y;
             if (value > 0) {
-                mVerticalVelocity = mVerticalVelocity - (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
+                mVerticalVelocity = mVerticalVelocity - (mPlayerParams->mUnk_7c << 9) / 3600;
                 break;
             }
             mVerticalVelocity = 0;
@@ -1083,7 +1083,7 @@ void Player::func_020023b8() {
                 mPos.y = ground.y;
                 mPos.z = ground.z;
             }
-            EnterState16(mPlayerParams->mUnk_68[1].mLandingFrameCount);
+            EnterState16(mPlayerParams->mLandingFrameCount);
             break;
         case 16:
             mTerrainEnabled = TRUE;
@@ -1108,7 +1108,7 @@ void Player::func_020023b8() {
     decelOrSpeed = VEC_Mag(&mVelocity);
     if (mTerrainEnabled != 0) {
         value = GetTerrainSpeedScale(&mUnk_00, terrain);
-        if (mSlowTimer != 0) {
+        if (mUnk_5f4.mSlowTimer != 0) {
             value = (value * 25) / 100;
         }
         if (value == 0x1000 && mMoveSpeedEasing == 0) {

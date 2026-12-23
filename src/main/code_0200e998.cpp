@@ -327,7 +327,7 @@ void Player::EnterState29() {
     mTerrainEnabled = FALSE;
     mUnk_6ec = 0;
     mUnk_6e8 = 0x2000;
-    mStatusFlags = mStatusFlags | 1;
+    mUnk_5f4.mStatusFlags = mUnk_5f4.mStatusFlags | 1;
 }
 
 s32 Player::EnterState32() {

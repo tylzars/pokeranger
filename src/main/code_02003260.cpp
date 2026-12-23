@@ -3,6 +3,7 @@
 #include "main/code_02006e80.h"
 #include "main/code_02003260.h"
 #include "main/code_0200f410.h"
+#include "main/code_020148d4.h"
 #include "main/code_02006e80.h"
 #include "main/code_02002398.h"
 #include "main/code_020058f0.h"
@@ -389,7 +390,8 @@ static inline Map *FindMapAtPosition(Vec3 *position) {
 
 s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
     Map *map;
-    Unk02003260D params;
+    PlayerMemberRecord params;
+    u16 zeroes[6];
     u16 spawnId;
     Character *character;
 
@@ -403,13 +405,18 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
         if (characterId != 0) {
             params.mPlayerKind = 2;
             params.mRideKind = 0;
-            __clear(&params.mClearedStatusValues, 12);
-            params.mStatusValues = params.mClearedStatusValues;
+            __clear(zeroes, 12);
+            params.mStatusValues.mValues[0] = zeroes[0];
+            params.mStatusValues.mValues[1] = zeroes[1];
+            params.mStatusValues.mValues[2] = zeroes[2];
+            params.mStatusValues.mValues[3] = zeroes[3];
+            params.mStatusValues.mValues[4] = zeroes[4];
+            params.mStatusValues.mValues[5] = zeroes[5];
             params.mPlayerIndex = -1;
-            params.mPlayerIdOrDataIndex = characterId;
-            params.mCharacterIndex = -1;
-            params.mSpawnId = -1;
-            params.mPosition = *position;
+            params.mIds.mPlayerIdOrDataIndex = characterId;
+            params.mIds.mCharacterIndex = -1;
+            params.mIds.mSpawnId = -1;
+            params.mPosition.mVec = *position;
             params.mHeading = 0;
             character = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
             if (spawnId != 0) {

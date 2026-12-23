@@ -69,7 +69,7 @@ void Player::UpdateMoveInput() {
                 x = mPlayerPad.func_v3();
                 y = mPlayerPad.func_v4();
             }
-            if (mCondition4Timer != 0) {
+            if (mUnk_5f4.mCondition4Timer != 0) {
                 if (mUnk_6e6 == 0) {
                     x = mPlayerPad.func_v4();
                     y = -mPlayerPad.func_v3();

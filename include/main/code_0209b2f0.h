@@ -75,16 +75,3 @@ s32 GetListYakumonoIndex(s32 listIndex);
 s32 GetSpeciesNo(s32 pokemonId);
 
 #include "main/code_020a5584.h"
-
-struct Unk0209cfd4C {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 mUnk_02[2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ StatusValues mUnk_0c;
-    /* 18 */ Vec3 mUnk_18;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s32 mUnk_2c;
-};

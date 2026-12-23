@@ -1324,7 +1324,7 @@ Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
     Player *character = NULL;
     if (member->mKind == 2) {
         MapSpawnMgr *spawns;
-        character = new (TakeFreeCharacter(gCharacterMgr)) Player((Unk02003260D *) &member->mData.mRecord, map);
+        character = new (TakeFreeCharacter(gCharacterMgr)) Player(&member->mData.mRecord.mUnk_00B, map);
         if (member->mData.mRecord.mUnk_00B.mPlayerKind == 2 && member->mData.mRecord.mUnk_00B.mIds.mSpawnId != -1) {
             spawns = map->mSpawnMgr;
             if (spawns != NULL) {
@@ -1387,7 +1387,7 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mRecord.mUnk_00B.mPosition.mVec.z = position->z;
                 member->mData.mRecord.mUnk_00B.mHeading = character->GetHeading();
                 member->mData.mRecord.mUnk_00B.mRideKind = character->mRideKind;
-                copy = *(Unk020175a8B *) &character->mSleepStatus;
+                copy = *(Unk020175a8B *) &character->mUnk_5f4;
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[0] = copy.mValues[0];
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[1] = copy.mValues[1];
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[2] = copy.mValues[2];
@@ -1875,13 +1875,13 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
         entry.mStatusValues.mValues[4] = zeroes[4];
         entry.mStatusValues.mValues[5] = zeroes[5];
         entry.mPlayerIndex = party->mPlayerIndex;
-        entry.mIds.mUnk_00s[0] = character->GetCharacterId();
+        entry.mIds.mPlayerIdOrDataIndex = character->GetCharacterId();
         typeId = character->GetCharacterId();
         x = -1;
         if (typeId == x && player->mKind == 2) {
             x = player->mUnk_55c;
         }
-        entry.mIds.mUnk_00s[1] = x;
+        entry.mIds.mCharacterIndex = x;
         entry.mIds.mSpawnId = FindSpawnId(spawnMgr, character);
         entry.mPosition.mVec.x = 0;
         entry.mPosition.mVec.y = 0;

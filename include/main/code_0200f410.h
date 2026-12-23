@@ -7,7 +7,7 @@
 
 class Character;
 class Map;
-struct Unk02003260D;
+struct PlayerMemberRecord;
 struct YakuMessageEntry;
 struct MapEventEntry;
 struct CharacterSpawn;

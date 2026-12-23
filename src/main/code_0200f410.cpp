@@ -277,11 +277,11 @@ BOOL Player::IsOccasionalMotionAllowed() {
 }
 
 void Player::SetupBodyRadius() {
-    mBodyRadius = mCharacterData->mUnk_0f[0] << 9;
+    mBodyRadius = mCharacterData->mUnk_0f << 9;
 }
 
 void Player::SetupProbeRadius() {
-    s32 radius = mCharacterData->mUnk_0f[1] << 9;
+    s32 radius = mCharacterData->mUnk_10 << 9;
     MapColl::mUnroundedRadius = radius;
     mRadius = AdjustProbeRadius(*this, radius);
 }
@@ -394,7 +394,7 @@ static inline s32 func_02012ef4_inline(Map *map) {
     return h;
 }
 
-Player::Player(Unk02003260D *spawn, Map *map)
+Player::Player(PlayerMemberRecord *spawn, Map *map)
     : Character(map), mListHead(NULL), mNextCharacter(NULL), mPrevCharacter(NULL), mShadow(0), mStateFgmId(0), mTerrainEnabled(1),
       mHitAreaEnabled(0), mCollisionBits(0), mUpdateFrames(0), mUnk_60c(0), mSpawnedOnLadder(0), mUpdateHeld(0), mUpdateHoldTimer(0), mHit(0),
       mUnk_613(0), mToonShaded(0), mInvincible(0), mInvincibleTimerPaused(0), mHitDisabled(0), mInvincibleTimer(0), mNoHitTimer(0), mMotion(0),
@@ -442,19 +442,19 @@ Player::Player(Unk02003260D *spawn, Map *map)
     if (spawn != NULL) {
         a->mPlayerParams = gPlayerData->mPlayerParams;
         a->mKind = spawn->mPlayerKind;
-        a->mSleepStatus = spawn->mStatusValues.mSleepStatus;
-        a->mUnk_5f6 = spawn->mStatusValues.mUnk_02;
-        a->mUnk_5f8 = spawn->mStatusValues.mUnk_04;
-        a->mCondition4Timer = spawn->mStatusValues.mCondition4Timer;
-        a->mSlowTimer = spawn->mStatusValues.mSlowTimer;
-        a->mStatusFlags = spawn->mStatusValues.mStatusFlags;
+        a->mUnk_5f4.mSleepStatus = spawn->mStatusValues.mValues[0];
+        a->mUnk_5f4.mUnk_02 = spawn->mStatusValues.mValues[1];
+        a->mUnk_5f4.mUnk_04 = spawn->mStatusValues.mValues[2];
+        a->mUnk_5f4.mCondition4Timer = spawn->mStatusValues.mValues[3];
+        a->mUnk_5f4.mSlowTimer = spawn->mStatusValues.mValues[4];
+        a->mUnk_5f4.mStatusFlags = spawn->mStatusValues.mValues[5];
         characterIndex = 0;
         rideKind = spawn->mRideKind;
         if (rideKind == 4) {
             rideKind = characterIndex;
         }
         if (a->mKind == 1) {
-            a->mPlayerIdOrData = *(NpcParams **) &spawn->mPlayerIdOrDataIndex;
+            a->mPlayerIdOrData = *(NpcParams **) &spawn->mIds;
             a->mPartyIndex = (signed char) spawn->mPlayerIndex;
             *(u8 *) &a->mCharacterId = 0;
             if (map != NULL && func_02012ef4_inline(map)) {
@@ -482,14 +482,14 @@ Player::Player(Unk02003260D *spawn, Map *map)
             a->mCharacterFlags |= 0x20000;
         } else if (a->mKind == 2) {
             if (gMissionData != NULL) {
-                a->mCharacterId = spawn->mPlayerIdOrDataIndex;
-                a->mUnk_55c = spawn->mCharacterIndex;
+                a->mCharacterId = spawn->mIds.mPlayerIdOrDataIndex;
+                a->mUnk_55c = spawn->mIds.mCharacterIndex;
                 a->mPartyIndex = spawn->mPlayerIndex;
                 NpcParams *m = NULL;
-                if (spawn->mPlayerIdOrDataIndex != -1) {
+                if (spawn->mIds.mPlayerIdOrDataIndex != -1) {
                     Unk020f18b4B *t = gMissionData->mLoadedData;
                     if (t != NULL) {
-                        m = &t->mNpcParams[spawn->mPlayerIdOrDataIndex];
+                        m = &t->mNpcParams[spawn->mIds.mPlayerIdOrDataIndex];
                     }
                 }
                 a->mPlayerIdOrData = m;
@@ -500,9 +500,9 @@ Player::Player(Unk02003260D *spawn, Map *map)
                 if (a->mPlayerIdOrData != NULL) {
                     a->mPaletteRow = a->mPlayerIdOrData->mPaletteRow;
                 }
-                a->mSpawnId = spawn->mSpawnId;
-                if (spawn->mSpawnId >= 0x1000) {
-                    s32 k = spawn->mSpawnId - 0x1000;
+                a->mSpawnId = spawn->mIds.mSpawnId;
+                if (spawn->mIds.mSpawnId >= 0x1000) {
+                    s32 k = spawn->mIds.mSpawnId - 0x1000;
                     s32 n = 0;
                     Unk020f18b4B *t = gMissionData->mLoadedData;
                     CharacterSpawn *q = (t != 0) ? t->mNpcList : NULL;
@@ -600,7 +600,7 @@ Player::Player(Unk02003260D *spawn, Map *map)
         a->mPushVelocityX = a->mPushVelocityY = a->mPushVelocityZ = 0;
         a->mDrawOffsetX = a->mDrawOffsetY = a->mDrawOffsetZ = 0;
         SetCharacterHeading(a, spawn->mHeading);
-        Vec3 w = spawn->mPosition;
+        Vec3 w = spawn->mPosition.mVec;
         a->SetPosition(&w);
         a->mPrevPos.x = w.x;
         a->mPrevPos.y = w.y;
@@ -631,20 +631,20 @@ Player::Player(Unk02003260D *spawn, Map *map)
         SetShadowSize(&a->mShadow, a->mCharacterData->mShadowSize << 9);
         a->SetupMoveParams();
         a->EnterRestState();
-        if (a->mSlowTimer != 0) {
+        if (a->mUnk_5f4.mSlowTimer != 0) {
             SetCondition8EffectHold(a, 1);
         }
-        if (a->mUnk_5f6 != 0) {
+        if (a->mUnk_5f4.mUnk_02 != 0) {
             a->func_02004fdc(1);
         }
-        if (a->mUnk_5f8 != 0) {
+        if (a->mUnk_5f4.mUnk_04 != 0) {
             a->func_02004fb0(1);
         }
-        if (a->mCondition4Timer != 0) {
+        if (a->mUnk_5f4.mCondition4Timer != 0) {
             SetCondition4Effect(a, 1);
             a->func_02010b58();
         }
-        if ((a->mStatusFlags & 1) > 0) {
+        if ((a->mUnk_5f4.mStatusFlags & 1) > 0) {
             a->StartHover(0);
         }
         if (a->mKind == 2) {
@@ -992,8 +992,8 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     target.x = mUnk_718;
     target.y = mUnk_71c;
     target.z = mUnk_720;
-    target.x += (cellsX * mPlayerParams->mUnk_68[mJumpKind].mDistanceCells) << 12;
-    target.z += (cellsZ * mPlayerParams->mUnk_68[mJumpKind].mDistanceCells) << 12;
+    target.x += (cellsX * mPlayerParams->mUnk_64[mJumpKind].mDistanceCells) << 12;
+    target.z += (cellsZ * mPlayerParams->mUnk_64[mJumpKind].mDistanceCells) << 12;
     spot.x = spot.y = spot.z = 0;
     s32 i;
     for (i = 0; i < 24; i++) {
@@ -1001,11 +1001,11 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
         if (IsProbeAreaFree(*this, &spot) != 0) {
             break;
         }
-        spot.z += mPlayerParams->mUnk_68[mJumpKind].mShiftCellsZ << 12;
+        spot.z += mPlayerParams->mUnk_64[mJumpKind].mShiftCellsZ << 12;
         if (IsProbeAreaFree(*this, &spot) != 0) {
             break;
         }
-        spot.z += mPlayerParams->mUnk_68[mJumpKind].mShiftCellsZ << 13;
+        spot.z += mPlayerParams->mUnk_64[mJumpKind].mShiftCellsZ << 13;
         if (IsProbeAreaFree(*this, &spot) != 0) {
             break;
         }
@@ -1017,8 +1017,8 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     mLandingPos.x = spot.x;
     mLandingPos.y = spot.y;
     mLandingPos.z = spot.z;
-    mJumpRiseSpeed = (mPlayerParams->mUnk_68[mJumpKind].mRiseSpeed << 9) / 60;
-    mJumpGravity = (mPlayerParams->mUnk_68[mJumpKind].mGravity << 9) / 3600;
+    mJumpRiseSpeed = (mPlayerParams->mUnk_64[mJumpKind].mRiseSpeed << 9) / 60;
+    mJumpGravity = (mPlayerParams->mUnk_64[mJumpKind].mGravity << 9) / 3600;
     mUnk_714 = DivideFixed(mJumpRiseSpeed, mJumpGravity) << 1;
     mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
@@ -1053,7 +1053,7 @@ BOOL Player::SetupJumpDown() {
     mPos.y = v3.y;
     mPos.z = v3.z;
     mJumpRiseSpeed = 0;
-    mJumpGravity = (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
+    mJumpGravity = (mPlayerParams->mUnk_7c << 9) / 3600;
     mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
@@ -1068,8 +1068,8 @@ BOOL Player::SetupJumpTo(Vec3 *goal) {
     mLandingPos.y = goal->y;
     mLandingPos.z = goal->z;
     mJumpRiseSpeed = 0;
-    mJumpRiseSpeed = (mPlayerParams->mUnk_68[1].mRiseSpeed << 9) / 60;
-    mJumpGravity = (mPlayerParams->mUnk_68[1].mGravity << 9) / 3600;
+    mJumpRiseSpeed = (mPlayerParams->mUnk_64[1].mRiseSpeed << 9) / 60;
+    mJumpGravity = (mPlayerParams->mUnk_64[1].mGravity << 9) / 3600;
     mUnk_714 = DivideFixed(mJumpRiseSpeed, mJumpGravity) << 1;
     mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
@@ -1231,7 +1231,7 @@ BOOL Player::SetupFall() {
     mPos.y = v0.y;
     mPos.z = v0.z;
     mJumpRiseSpeed = 0;
-    mJumpGravity = (mPlayerParams->mUnk_68[1].mUnk_08 << 9) / 3600;
+    mJumpGravity = (mPlayerParams->mUnk_7c << 9) / 3600;
     mJumpHeight = 0;
     SetCharacterTurnEnabled(this, 0);
     return TRUE;
@@ -1302,7 +1302,8 @@ BOOL Player::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveY(this) < -0x2aa && SetupJump(0, 1, 0) != 0) {
+            if (angleDiff < mPlayerParams->mUnk_64[0].mUnk_00 * 7 && GetCharacterMoveY(this) < -0x2aa &&
+                SetupJump(0, 1, 0) != 0) {
                 SetHeading(0x3244);
                 EnterState38();
                 return TRUE;
@@ -1317,7 +1318,8 @@ BOOL Player::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveX(this) > 0x2aa && SetupJump(1, 0, 0) != 0) {
+            if (angleDiff < mPlayerParams->mUnk_64[0].mUnk_00 * 7 && GetCharacterMoveX(this) > 0x2aa &&
+                SetupJump(1, 0, 0) != 0) {
                 SetHeading(-0x1922);
                 EnterState38();
                 return TRUE;
@@ -1332,7 +1334,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mPlayerParams->mUnk_64 * 7 && GetCharacterMoveX(this) < -0x2aa &&
+            if (angleDiff < mPlayerParams->mUnk_64[0].mUnk_00 * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 0) != 0) {
                 SetHeading(0x1922);
                 EnterState38();
@@ -1348,7 +1350,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveY(this) < -0x2aa &&
+            if (angleDiff < mPlayerParams->mUnk_64[1].mUnk_00 * 7 && GetCharacterMoveY(this) < -0x2aa &&
                 SetupJump(0, 1, 1) != 0) {
                 SetHeading(0x3244);
                 EnterState38();
@@ -1364,7 +1366,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) > 0x2aa &&
+            if (angleDiff < mPlayerParams->mUnk_64[1].mUnk_00 * 7 && GetCharacterMoveX(this) > 0x2aa &&
                 SetupJump(1, 0, 1) != 0) {
                 SetHeading(-0x1922);
                 EnterState38();
@@ -1380,7 +1382,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
             }
-            if (angleDiff < mPlayerParams->mUnk_68[0].mUnk_08 * 7 && GetCharacterMoveX(this) < -0x2aa &&
+            if (angleDiff < mPlayerParams->mUnk_64[1].mUnk_00 * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 1) != 0) {
                 SetHeading(0x1922);
                 EnterState38();
@@ -1565,22 +1567,22 @@ s32 FindFreeSide(Player *a, Vec3 *b, Vec3 *c) {
 }
 
 void Player::SetStatusValues(StatusValues status) {
-    u16 prevFlags = mStatusFlags;
-    mSleepStatus = status.mSleepStatus;
-    mUnk_5f6 = status.mUnk_02;
-    mUnk_5f8 = status.mUnk_04;
-    mCondition4Timer = status.mCondition4Timer;
-    mSlowTimer = status.mSlowTimer;
-    mStatusFlags = status.mStatusFlags;
-    if ((prevFlags & 1) == 0 && (mStatusFlags & 1) != 0) {
+    u16 prevFlags = mUnk_5f4.mStatusFlags;
+    mUnk_5f4.mSleepStatus = status.mSleepStatus;
+    mUnk_5f4.mUnk_02 = status.mUnk_02;
+    mUnk_5f4.mUnk_04 = status.mUnk_04;
+    mUnk_5f4.mCondition4Timer = status.mCondition4Timer;
+    mUnk_5f4.mSlowTimer = status.mSlowTimer;
+    mUnk_5f4.mStatusFlags = status.mStatusFlags;
+    if ((prevFlags & 1) == 0 && (mUnk_5f4.mStatusFlags & 1) != 0) {
         StartHover(0);
     }
 }
 
 void Player::func_02010ba4() {
     u16 b = RandomBelow(&gMapMgr->mRandom, 360) + 600;
-    if (mCondition4Timer < b) {
-        mCondition4Timer = b;
+    if (mUnk_5f4.mCondition4Timer < b) {
+        mUnk_5f4.mCondition4Timer = b;
     }
     func_02010b58();
 }
@@ -1592,8 +1594,8 @@ void Player::func_02010b58() {
 
 void Player::StartSlowTimer() {
     u16 b = RandomBelow(&gMapMgr->mRandom, 1200) + 1200;
-    if (mSlowTimer < b) {
-        mSlowTimer = b;
+    if (mUnk_5f4.mSlowTimer < b) {
+        mUnk_5f4.mSlowTimer = b;
     }
 }
 

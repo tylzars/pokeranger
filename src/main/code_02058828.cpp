@@ -169,7 +169,7 @@ MapSpawnMgr::~MapSpawnMgr() {
 }
 
 static inline StatusValues func_0205978c_inline(Player *character) {
-    return *(StatusValues *) &character->mSleepStatus;
+    return character->mUnk_5f4;
 }
 
 s32 TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpawnSlot *slot, Character *character) {
@@ -401,19 +401,25 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
     Character *character;
     s32 mapId = spawnId != -1 ? map->mMapId : 0;
     if (saved->mMapState.mUnk_0018[entryIndex].mKind == 2) {
-        Unk02003260D params;
+        PlayerMemberRecord params;
+        u16 zeroes[6];
         params.mPlayerKind = 2;
         params.mRideKind = 0;
-        __clear(&params.mClearedStatusValues, 12);
-        params.mStatusValues = params.mClearedStatusValues;
+        __clear(zeroes, 12);
+        params.mStatusValues.mValues[0] = zeroes[0];
+        params.mStatusValues.mValues[1] = zeroes[1];
+        params.mStatusValues.mValues[2] = zeroes[2];
+        params.mStatusValues.mValues[3] = zeroes[3];
+        params.mStatusValues.mValues[4] = zeroes[4];
+        params.mStatusValues.mValues[5] = zeroes[5];
         params.mPlayerIndex = -1;
         params.mHeading = saved->mMapState.mUnk_0018[entryIndex].mHeading;
-        params.mPosition.x = saved->mMapState.mUnk_0018[entryIndex].mPosition.x;
-        params.mPosition.y = saved->mMapState.mUnk_0018[entryIndex].mPosition.y;
-        params.mPosition.z = saved->mMapState.mUnk_0018[entryIndex].mPosition.z;
-        params.mCharacterIndex = -1;
-        params.mSpawnId = -1;
-        params.mPlayerIdOrDataIndex = saved->mMapState.mUnk_0018[entryIndex].mCharacterId;
+        params.mPosition.mVec.x = saved->mMapState.mUnk_0018[entryIndex].mPosition.x;
+        params.mPosition.mVec.y = saved->mMapState.mUnk_0018[entryIndex].mPosition.y;
+        params.mPosition.mVec.z = saved->mMapState.mUnk_0018[entryIndex].mPosition.z;
+        params.mIds.mCharacterIndex = -1;
+        params.mIds.mSpawnId = -1;
+        params.mIds.mPlayerIdOrDataIndex = saved->mMapState.mUnk_0018[entryIndex].mCharacterId;
         character = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
     } else if (saved->mMapState.mUnk_0018[entryIndex].mKind == 3) {
         PokemonSpawnParams params;

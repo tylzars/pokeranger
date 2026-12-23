@@ -111,7 +111,10 @@ struct Unk020175a8B {
 struct PlayerMemberIds {
     union {
         /* 0x00 */ s32 mPlayerType;
-        /* 0x00 */ s16 mUnk_00s[2];
+        struct {
+            /* 0x00 */ s16 mPlayerIdOrDataIndex;
+            /* 0x02 */ s16 mCharacterIndex;
+        };
     };
     /* 0x04 */ s32 mSpawnId;
 };

@@ -4343,8 +4343,8 @@ s32 ScriptThread::ScriptExecMap(s32) {
 
 s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
     Vec3 position;
-    Unk0209cfd4C spawn;
-    StatusValues zeroBlock;
+    PlayerMemberRecord spawn;
+    u16 zeroes[6];
     switch (mStack[mStackTop--]) {
         case 0: {
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
@@ -4469,18 +4469,23 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         }
         case 15: {
             position = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
-            spawn.mUnk_04 = 2;
-            spawn.mUnk_08 = 2;
-            __clear(&zeroBlock, 12);
-            spawn.mUnk_0c = zeroBlock;
-            spawn.mUnk_00 = -1;
-            spawn.mUnk_28 = mStack[mStackTop--];
-            spawn.mUnk_2a = -1;
-            spawn.mUnk_2c = -1;
-            spawn.mUnk_18 = position;
-            spawn.mUnk_24 = 0;
+            spawn.mPlayerKind = 2;
+            spawn.mRideKind = 2;
+            __clear(zeroes, 12);
+            spawn.mStatusValues.mValues[0] = zeroes[0];
+            spawn.mStatusValues.mValues[1] = zeroes[1];
+            spawn.mStatusValues.mValues[2] = zeroes[2];
+            spawn.mStatusValues.mValues[3] = zeroes[3];
+            spawn.mStatusValues.mValues[4] = zeroes[4];
+            spawn.mStatusValues.mValues[5] = zeroes[5];
+            spawn.mPlayerIndex = -1;
+            spawn.mIds.mPlayerIdOrDataIndex = mStack[mStackTop--];
+            spawn.mIds.mCharacterIndex = -1;
+            spawn.mIds.mSpawnId = -1;
+            spawn.mPosition.mVec = position;
+            spawn.mHeading = 0;
             Character *character = new (TakeFreeCharacter(gCharacterMgr))
-                Player((Unk02003260D *) &spawn, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00);
+                Player(&spawn, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00);
             mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
             break;
         }

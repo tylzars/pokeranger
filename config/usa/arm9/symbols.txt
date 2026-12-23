@@ -698,7 +698,7 @@ _Z19KeepPlayerHeldInputP6Player kind:function(arm,size=0xc) addr:0x02012c44
 _Z21IgnorePlayerHeldInputP6Player kind:function(arm,size=0x1c) addr:0x02012c50
 _ZN6PlayerD0Ev kind:function(arm,size=0x144) addr:0x02012c6c
 _ZN6PlayerD1Ev kind:function(arm,size=0x144) addr:0x02012db0
-_ZN6PlayerC1EP12Unk02003260DP3Map kind:function(thumb,size=0x9f4) addr:0x02012ef4
+_ZN6PlayerC1EP18PlayerMemberRecordP3Map kind:function(thumb,size=0x9f4) addr:0x02012ef4
 .L_020138bc kind:label(thumb) addr:0x020138bc
 _ZN17BillboardAnimatorD1Ev kind:function(arm,size=0x4) addr:0x020138e8 weak
 _ZN9PlayerPadD1Ev kind:function(arm,size=0x24) addr:0x020138ec weak

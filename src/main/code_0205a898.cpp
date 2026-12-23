@@ -544,7 +544,8 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
     BOOL thirdMet;
     s32 value;
     s32 firstMetOrFlags;
-    Unk02003260D params;
+    PlayerMemberRecord params;
+    u16 zeroes[6];
     PlayerSpawn *playerSpawn;
     CharacterSpawn *characterSpawn;
     Character *character;
@@ -609,30 +610,35 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             }
             params.mPlayerKind = 2;
             params.mRideKind = 0;
-            __clear(&params.mClearedStatusValues, 12);
-            params.mStatusValues = params.mClearedStatusValues;
+            __clear(zeroes, 12);
+            params.mStatusValues.mValues[0] = zeroes[0];
+            params.mStatusValues.mValues[1] = zeroes[1];
+            params.mStatusValues.mValues[2] = zeroes[2];
+            params.mStatusValues.mValues[3] = zeroes[3];
+            params.mStatusValues.mValues[4] = zeroes[4];
+            params.mStatusValues.mValues[5] = zeroes[5];
             params.mPlayerIndex = -1;
-            params.mCharacterIndex = -1;
-            params.mSpawnId = slotId;
+            params.mIds.mCharacterIndex = -1;
+            params.mIds.mSpawnId = slotId;
             if (slot->mPlayerSpawn != NULL) {
-                params.mPlayerIdOrDataIndex = slot->mPlayerSpawn->mPlayerId;
+                params.mIds.mPlayerIdOrDataIndex = slot->mPlayerSpawn->mPlayerId;
                 playerSpawn = slot->mPlayerSpawn;
                 Vec3 position = GetPlayerSpawnPosition(map, playerSpawn->mX, playerSpawn->mZ);
-                params.mPosition.x = position.x;
-                params.mPosition.y = position.y;
-                params.mPosition.z = position.z;
+                params.mPosition.mVec.x = position.x;
+                params.mPosition.mVec.y = position.y;
+                params.mPosition.mVec.z = position.z;
             } else if (slot->mCharacterSpawn != NULL) {
-                params.mPlayerIdOrDataIndex = slot->mCharacterSpawn->mPlayerId;
+                params.mIds.mPlayerIdOrDataIndex = slot->mCharacterSpawn->mPlayerId;
                 characterSpawn = slot->mCharacterSpawn;
                 Vec3 position = GetPlayerSpawnPosition(map, characterSpawn->mX, characterSpawn->mZ);
-                params.mPosition.x = position.x;
-                params.mPosition.y = position.y;
-                params.mPosition.z = position.z;
+                params.mPosition.mVec.x = position.x;
+                params.mPosition.mVec.y = position.y;
+                params.mPosition.mVec.z = position.z;
             } else {
-                params.mPlayerIdOrDataIndex = 1;
-                params.mPosition.z = 0;
-                params.mPosition.y = 0;
-                params.mPosition.x = 0;
+                params.mIds.mPlayerIdOrDataIndex = 1;
+                params.mPosition.mVec.z = 0;
+                params.mPosition.mVec.y = 0;
+                params.mPosition.mVec.x = 0;
             }
             value = 0;
             if (slot->mPlayerSpawn != NULL) {

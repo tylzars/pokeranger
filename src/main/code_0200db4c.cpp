@@ -159,19 +159,19 @@ s32 Player::IsControlDone() {
 }
 
 void Player::StopCondition4Timer() {
-    mCondition4Timer = 0;
+    mUnk_5f4.mCondition4Timer = 0;
     SetCondition4Effect(this, FALSE);
 }
 
 void Player::StopSlowTimer() {
-    mSlowTimer = 0;
+    mUnk_5f4.mSlowTimer = 0;
     SetCondition8Effect(this, FALSE);
 }
 
 void Player::UpdateStatusTimers() {
-    if (mCondition4Timer != 0) {
-        mCondition4Timer = mCondition4Timer - 1;
-        if (mCondition4Timer == 0) {
+    if (mUnk_5f4.mCondition4Timer != 0) {
+        mUnk_5f4.mCondition4Timer = mUnk_5f4.mCondition4Timer - 1;
+        if (mUnk_5f4.mCondition4Timer == 0) {
             StopCondition4Timer();
         } else if (mInputRotationTimer != 0) {
             mInputRotationTimer = mInputRotationTimer - 1;
@@ -179,9 +179,9 @@ void Player::UpdateStatusTimers() {
             func_02010b58();
         }
     }
-    if (mSlowTimer != 0) {
-        mSlowTimer = mSlowTimer - 1;
-        if (mSlowTimer == 0) {
+    if (mUnk_5f4.mSlowTimer != 0) {
+        mUnk_5f4.mSlowTimer = mUnk_5f4.mSlowTimer - 1;
+        if (mUnk_5f4.mSlowTimer == 0) {
             StopSlowTimer();
         }
     }

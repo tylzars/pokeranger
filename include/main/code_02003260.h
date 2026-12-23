@@ -156,13 +156,13 @@ public:
 };
 
 struct PlayerJumpData {
-    /* 0x00 */ u16 mRiseSpeed;
-    /* 0x02 */ u16 mGravity;
-    /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u8 mShiftCellsZ;
-    /* 0x07 */ u8 mDistanceCells;
+    /* 0x00 */ u16 mUnk_00;
+    /* 0x02 */ u16 mUnk_02;
+    /* 0x04 */ u16 mRiseSpeed;
+    /* 0x06 */ u16 mGravity;
     /* 0x08 */ u16 mUnk_08;
-    /* 0x0a */ u16 mLandingFrameCount;
+    /* 0x0a */ u8 mShiftCellsZ;
+    /* 0x0b */ u8 mDistanceCells;
 };
 
 struct PlayerParams {
@@ -215,9 +215,9 @@ struct PlayerParams {
     /* 0x5e */ u16 mRide4RunSpeedMax;
     /* 0x60 */ u16 mRide4ProbeRadius;
     /* 0x62 */ u16 mRide4BodyRadius;
-    /* 0x64 */ u16 mUnk_64;
-    /* 0x66 */ u8 mUnk_66[0x2];
-    /* 0x68 */ PlayerJumpData mUnk_68[2];
+    /* 0x64 */ PlayerJumpData mUnk_64[2];
+    /* 0x7c */ u16 mUnk_7c;
+    /* 0x7e */ u16 mLandingFrameCount;
     /* 0x80 */ u8 mUnk_80[0x4];
     /* 0x84 */ u16 mLadderSpeed;
     /* 0x86 */ u16 mLadderAnimRatePercent;
@@ -266,6 +266,15 @@ struct NpcParams {
     /* 0x12 */ u8 pad_12[0x6];
 };
 
+struct StatusValues {
+    /* 0x00 */ u16 mSleepStatus;
+    /* 0x02 */ u16 mUnk_02;
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u16 mCondition4Timer;
+    /* 0x08 */ u16 mSlowTimer;
+    /* 0x0a */ u16 mStatusFlags;
+};
+
 struct CharacterTableRow {
     /* 0x00 */ const char *mPath;
     /* 0x04 */ u8 mDirectionModeIndex;
@@ -279,7 +288,9 @@ struct CharacterTableRow {
     /* 0x0c */ signed char mEffectOffsetX;
     /* 0x0d */ signed char mEffectOffsetY;
     /* 0x0e */ signed char mBodyOffsetZ;
-    /* 0x0f */ u8 mUnk_0f[0x5];
+    /* 0x0f */ u8 mUnk_0f;
+    /* 0x10 */ u8 mUnk_10;
+    /* 0x11 */ u8 pad_11[0x3];
 };
 
 struct Unk02012ef4B {
@@ -306,8 +317,7 @@ struct Unk0201233cB {
 #include "main/code_02014158.h"
 #include "main/code_02090a0c.h"
 
-struct Unk02003260D;
-struct StatusValues;
+struct PlayerMemberRecord;
 class Unk020519ccK;
 
 struct Unk02012ef4F : public Vec3 {
@@ -359,7 +369,7 @@ public:
     virtual void UpdateTouchArea();
     virtual s32 TryTouch(s32 a, s32 b);
 
-    Player(Unk02003260D *b, Map *c);
+    Player(PlayerMemberRecord *b, Map *c);
     Player *GetNextCharacter();
     void StartPendingLadderClimb();
     BOOL StartHover(s32 param_1);
@@ -513,12 +523,7 @@ public:
     /* 567 */ u8 mUnk_567[0xd];
     /* 574 */ ObjDescEntry *mObjDescs[31];
     /* 5f0 */ s32 mState;
-    /* 5f4 */ u16 mSleepStatus;
-    /* 5f6 */ u16 mUnk_5f6;
-    /* 5f8 */ u16 mUnk_5f8;
-    /* 5fa */ u16 mCondition4Timer;
-    /* 5fc */ u16 mSlowTimer;
-    /* 5fe */ u16 mStatusFlags;
+    /* 5f4 */ StatusValues mUnk_5f4;
     /* 600 */ u8 mTerrainEnabled;
     /* 601 */ u8 mHitAreaEnabled;
     /* 602 */ u8 mUnk_602[0x2];
@@ -738,29 +743,6 @@ struct YakumonoMessage {
 };
 
 class MapMgr;
-
-struct StatusValues {
-    /* 0x00 */ u16 mSleepStatus;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u16 mCondition4Timer;
-    /* 0x08 */ u16 mSlowTimer;
-    /* 0x0a */ u16 mStatusFlags;
-};
-
-struct Unk02003260D {
-    /* 0x00 */ s16 mPlayerIndex;
-    /* 0x02 */ u8 mUnk_02[2];
-    /* 0x04 */ s32 mPlayerKind;
-    /* 0x08 */ s32 mRideKind;
-    /* 0x0c */ StatusValues mStatusValues;
-    /* 0x18 */ Vec3 mPosition;
-    /* 0x24 */ s32 mHeading;
-    /* 0x28 */ s16 mPlayerIdOrDataIndex;
-    /* 0x2a */ s16 mCharacterIndex;
-    /* 0x2c */ s32 mSpawnId;
-    /* 0x30 */ StatusValues mClearedStatusValues;
-};
 
 extern CharacterMgr *gCharacterMgr;
 extern u16 data_020f1880;
