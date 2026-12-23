@@ -1,52 +1,95 @@
+#include "main/code_020dc684.h"
 #include "main/code_0209b2f0.h"
-#include "main/code_02003260.h"
-#include "main/code_02002e00.h"
-#include "main/code_02007bc4.h"
+#include "main/code_020a5584.h"
+#include "main/code_020b2bd4.h"
+#include "main/code_020b2bb8.h"
 #include "main/code_020148d4.h"
-#include "main/code_0209b054.h"
-#include "main/code_020346f0.h"
-#include "main/code_02040018.h"
-#include "main/code_0202cb30.h"
-#include "main/code_0202c42c.h"
-#include "main/code_0204307c.h"
-#include "main/code_020147d4.h"
-#include "main/code_02058828.h"
-#include "main/code_0206fd84.h"
-#include "main/code_0201c21c.h"
-#include "main/code_020b20e8.h"
-#include "main/code_020b20b0.h"
-#include "types.h"
-#include "main/code_02098a3c.h"
-#include "main/code_02053a20.h"
 #include "main/code_02007818.h"
+#include "main/code_020b126c.h"
+#include "main/code_020b132c.h"
+#include "main/code_020b46fc.h"
+#include "main/code_02020478.h"
+#include "main/code_020a5c54.h"
+#include "main/code_020346f0.h"
+#include "code_020be190.h"
+#include "code_020bd20c.h"
+#include "code_020c6950.h"
+#include "main/code_020027b8.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201a654.h"
+#include "main/code_0200f410.h"
+#include "main/code_0201c424.h"
+#include "main/code_0201dba4.h"
+#include "main/code_02001afc.h"
+#include "main/code_02003e88.h"
+#include "main/code_020021e8.h"
+#include "main/code_02003260.h"
+#include "main/code_0201a2bc.h"
+#include "main/code_0201a5c8.h"
+#include "main/code_0201e754.h"
+#include "main/code_0201f150.h"
+#include "main/code_02040018.h"
 #include "main/code_02047210.h"
+#include "main/code_0206facc.h"
+#include "main/code_0206fd84.h"
+#include "main/code_02092d04.h"
+#include "main/code_02097f4c.h"
+#include "main/code_0209b054.h"
+#include "main/code_0209b0fc.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0209af3c.h"
+#include "main/code_02007bc4.h"
+#include "main/code_02097e70.h"
+#include "main/code_02098a3c.h"
+#include "main/code_02002708.h"
+#include "main/code_020029a8.h"
+#include "main/code_0201a104.h"
+#include "main/code_0209abc0.h"
+#include "main/code_020d93b4.h"
+#include "main/code_0201c21c.h"
+#include "main/code_02053f40.h"
+#include "main/code_02065784.h"
+#include "main/code_0201f8d4.h"
+#include "main/code_02002e00.h"
+#include "main/code_02002e90.h"
+#include "main/code_0200405c.h"
+#include "types.h"
+#include "main/code_02002398.h"
+#include "main/code_0206be10.h"
+#include "code_020c1750.h"
+#include "main/code_02056854.h"
+#include "code_020c80ec.h"
+#include "main/code_0200568c.h"
+#include "main/code_02002e6c.h"
+#include "main/code_02091280.h"
+#include "main/code_02002770.h"
+#include "main/code_020621d8.h"
+#include "main/code_02067a20.h"
+#include "main/code_02001650.h"
+#include "main/code_0205f778.h"
+#include "main/code_02066e28.h"
+#include "main/code_020b20b0.h"
+#include "main/code_0205b6a0.h"
+#include "main/code_0205a898.h"
+#include "main/code_02006e80.h"
+#include "main/code_0202cb30.h"
+#include "main/code_0204307c.h"
+#include "main/code_02058828.h"
+#include "main/code_020b20e8.h"
+#include "main/code_02053a20.h"
 #include "main/code_02059db8.h"
 #include "main/code_02096248.h"
-#include "main/code_02097f4c.h"
-#include "main/code_0209b0fc.h"
-#include "main/code_0201dba4.h"
 #include "main/code_020a8bb4.h"
 #include "main/code_020a6d18.h"
-#include "main/code_02097e70.h"
-#include "main/code_02002708.h"
-#include "main/code_0209abc0.h"
-#include "main/code_020a410c.h"
-#include "main/code_020a5584.h"
-#include "code_020c80ec.h"
-#include "main/code_0209af3c.h"
 #include "main/code_020b4f84.h"
 #include "main/code_020b4fb0.h"
 #include "main/code_020b5148.h"
 #include "main/code_020b45b8.h"
 #include "code_020cbe2c.h"
 #include "code_020c833c.h"
-#include "main/code_02002e6c.h"
 #include "main/code_0206549c.h"
-#include "main/code_020a2fb4.h"
-#include "main/code_0201a654.h"
-#include "main/code_02003e88.h"
 #include "main/code_020b44a0.h"
-#include "main/code_0201f150.h"
 
 struct ScriptFileNames {
     /* 00 */ const char *mScriptName;
@@ -55,123 +98,4625 @@ struct ScriptFileNames {
 
 ScriptMgr *gScriptMgr;
 
-static char gParamArenaDatName[] = "mission/param_arena.dat";
-static char gParamQuestDatName[] = "mission/param_quest.dat";
-static char gScriptArenaDatName[] = "mission/script_arena.dat";
-static char gScriptQuestDatName[] = "mission/script_quest.dat";
-static char gParamM011m012DatName[] = "mission/param_m011m012.dat";
-static char gParamM008m009DatName[] = "mission/param_m008m009.dat";
-static char gParamM007m008DatName[] = "mission/param_m007m008.dat";
-static char gParamM012m013DatName[] = "mission/param_m012m013.dat";
-static char gParamM004m005DatName[] = "mission/param_m004m005.dat";
-static char gParamM018m020DatName[] = "mission/param_m018m020.dat";
-static char gParamM006m007DatName[] = "mission/param_m006m007.dat";
-static char gParamM013m014DatName[] = "mission/param_m013m014.dat";
-static char gParamM014m016DatName[] = "mission/param_m014m016.dat";
-static char gParamM001m002DatName[] = "mission/param_m001m002.dat";
-static char gParamM000m001DatName[] = "mission/param_m000m001.dat";
-static char gParamM016m018DatName[] = "mission/param_m016m018.dat";
-static char gParamM010m011DatName[] = "mission/param_m010m011.dat";
-static char gParamM002m003DatName[] = "mission/param_m002m003.dat";
-static char gParamM003m004DatName[] = "mission/param_m003m004.dat";
-static char gParamM005m006DatName[] = "mission/param_m005m006.dat";
-static char gScriptM008m009DatName[] = "mission/script_m008m009.dat";
-static char gScriptM005m006DatName[] = "mission/script_m005m006.dat";
-static char gScriptM011m012DatName[] = "mission/script_m011m012.dat";
-static char gScriptM001m002DatName[] = "mission/script_m001m002.dat";
-static char gScriptM012m013DatName[] = "mission/script_m012m013.dat";
-static char gScriptM002m003DatName[] = "mission/script_m002m003.dat";
-static char gScriptM013m014DatName[] = "mission/script_m013m014.dat";
-static char gScriptM014m016DatName[] = "mission/script_m014m016.dat";
-static char gScriptM016m018DatName[] = "mission/script_m016m018.dat";
-static char gScriptM010m011DatName[] = "mission/script_m010m011.dat";
-static char gScriptM003m004DatName[] = "mission/script_m003m004.dat";
-static char gScriptM007m008DatName[] = "mission/script_m007m008.dat";
-static char gScriptM000m001DatName[] = "mission/script_m000m001.dat";
-static char gScriptM018m020DatName[] = "mission/script_m018m020.dat";
-static char gScriptM006m007DatName[] = "mission/script_m006m007.dat";
-static char gScriptM004m005DatName[] = "mission/script_m004m005.dat";
-static char gParamMission002DatName[] = "mission/param_mission002.dat";
-static char gParamMission016DatName[] = "mission/param_mission016.dat";
-static char gParamMission003DatName[] = "mission/param_mission003.dat";
-static char gParamMission004DatName[] = "mission/param_mission004.dat";
-static char gParamMission005DatName[] = "mission/param_mission005.dat";
-static char gParamMission006DatName[] = "mission/param_mission006.dat";
-static char gParamMission007DatName[] = "mission/param_mission007.dat";
-static char gParamMission008DatName[] = "mission/param_mission008.dat";
-static char gParamMission009DatName[] = "mission/param_mission009.dat";
-static char gParamMission010DatName[] = "mission/param_mission010.dat";
-static char gParamMission011DatName[] = "mission/param_mission011.dat";
-static char gParamMission012DatName[] = "mission/param_mission012.dat";
-static char gParamMission013DatName[] = "mission/param_mission013.dat";
-static char gParamMission014DatName[] = "mission/param_mission014.dat";
-static char gParamMission015DatName[] = "mission/param_mission015.dat";
-static char gParamMission017DatName[] = "mission/param_mission017.dat";
-static char gParamMission018DatName[] = "mission/param_mission018.dat";
-static char gParamMission019DatName[] = "mission/param_mission019.dat";
-static char gParamMission020DatName[] = "mission/param_mission020.dat";
-static char gParamMission021DatName[] = "mission/param_mission021.dat";
-static char gParamMission022DatName[] = "mission/param_mission022.dat";
-static char gParamMission023DatName[] = "mission/param_mission023.dat";
-static char gParamMission024DatName[] = "mission/param_mission024.dat";
-static char gParamRangertestDatName[] = "mission/param_rangertest.dat";
-static char gParamRangerbaseDatName[] = "mission/param_rangerbase.dat";
-static char gParamMission100DatName[] = "mission/param_mission100.dat";
-static char gParamMission001DatName[] = "mission/param_mission001.dat";
-static char gScriptMission001DatName[] = "mission/script_mission001.dat";
-static char gScriptMission002DatName[] = "mission/script_mission002.dat";
-static char gScriptMission005DatName[] = "mission/script_mission005.dat";
-static char gScriptMission006DatName[] = "mission/script_mission006.dat";
-static char gScriptMission008DatName[] = "mission/script_mission008.dat";
-static char gScriptMission009DatName[] = "mission/script_mission009.dat";
-static char gScriptMission013DatName[] = "mission/script_mission013.dat";
-static char gScriptMission014DatName[] = "mission/script_mission014.dat";
-static char gScriptMission016DatName[] = "mission/script_mission016.dat";
-static char gScriptMission017DatName[] = "mission/script_mission017.dat";
-static char gScriptMission020DatName[] = "mission/script_mission020.dat";
-static char gScriptMission021DatName[] = "mission/script_mission021.dat";
-static char gScriptMission023DatName[] = "mission/script_mission023.dat";
-static char gScriptMission024DatName[] = "mission/script_mission024.dat";
-static char gScriptMission100DatName[] = "mission/script_mission100.dat";
-static char gScriptMission003DatName[] = "mission/script_mission003.dat";
-static char gScriptMission007DatName[] = "mission/script_mission007.dat";
-static char gScriptMission010DatName[] = "mission/script_mission010.dat";
-static char gScriptMission015DatName[] = "mission/script_mission015.dat";
-static char gScriptMission018DatName[] = "mission/script_mission018.dat";
-static char gScriptMission022DatName[] = "mission/script_mission022.dat";
-static char gScriptRangertestDatName[] = "mission/script_rangertest.dat";
-static char gScriptMission004DatName[] = "mission/script_mission004.dat";
-static char gScriptMission011DatName[] = "mission/script_mission011.dat";
-static char gScriptMission019DatName[] = "mission/script_mission019.dat";
-static char gScriptRangerbaseDatName[] = "mission/script_rangerbase.dat";
-static char gScriptMission012DatName[] = "mission/script_mission012.dat";
+static ScriptFileNames gScriptFileNames[45] = {
+    {"mission/script_mission100.dat", "mission/param_mission100.dat"},
+    {"mission/script_mission001.dat", "mission/param_mission001.dat"},
+    {"mission/script_mission002.dat", "mission/param_mission002.dat"},
+    {"mission/script_mission003.dat", "mission/param_mission003.dat"},
+    {"mission/script_mission004.dat", "mission/param_mission004.dat"},
+    {"mission/script_mission005.dat", "mission/param_mission005.dat"},
+    {"mission/script_mission006.dat", "mission/param_mission006.dat"},
+    {"mission/script_mission007.dat", "mission/param_mission007.dat"},
+    {"mission/script_mission008.dat", "mission/param_mission008.dat"},
+    {"mission/script_mission009.dat", "mission/param_mission009.dat"},
+    {"mission/script_mission010.dat", "mission/param_mission010.dat"},
+    {"mission/script_mission011.dat", "mission/param_mission011.dat"},
+    {"mission/script_mission012.dat", "mission/param_mission012.dat"},
+    {"mission/script_mission013.dat", "mission/param_mission013.dat"},
+    {"mission/script_mission014.dat", "mission/param_mission014.dat"},
+    {"mission/script_mission015.dat", "mission/param_mission015.dat"},
+    {"mission/script_mission016.dat", "mission/param_mission016.dat"},
+    {"mission/script_mission017.dat", "mission/param_mission017.dat"},
+    {"mission/script_mission018.dat", "mission/param_mission018.dat"},
+    {"mission/script_mission019.dat", "mission/param_mission019.dat"},
+    {"mission/script_mission020.dat", "mission/param_mission020.dat"},
+    {"mission/script_mission021.dat", "mission/param_mission021.dat"},
+    {"mission/script_mission022.dat", "mission/param_mission022.dat"},
+    {"mission/script_mission023.dat", "mission/param_mission023.dat"},
+    {"mission/script_mission024.dat", "mission/param_mission024.dat"},
+    {"mission/script_rangertest.dat", "mission/param_rangertest.dat"},
+    {"mission/script_arena.dat", "mission/param_arena.dat"},
+    {"mission/script_rangerbase.dat", "mission/param_rangerbase.dat"},
+    {"mission/script_m000m001.dat", "mission/param_m000m001.dat"},
+    {"mission/script_m001m002.dat", "mission/param_m001m002.dat"},
+    {"mission/script_m002m003.dat", "mission/param_m002m003.dat"},
+    {"mission/script_m003m004.dat", "mission/param_m003m004.dat"},
+    {"mission/script_m004m005.dat", "mission/param_m004m005.dat"},
+    {"mission/script_m005m006.dat", "mission/param_m005m006.dat"},
+    {"mission/script_m006m007.dat", "mission/param_m006m007.dat"},
+    {"mission/script_m007m008.dat", "mission/param_m007m008.dat"},
+    {"mission/script_m008m009.dat", "mission/param_m008m009.dat"},
+    {"mission/script_m010m011.dat", "mission/param_m010m011.dat"},
+    {"mission/script_m011m012.dat", "mission/param_m011m012.dat"},
+    {"mission/script_m012m013.dat", "mission/param_m012m013.dat"},
+    {"mission/script_m013m014.dat", "mission/param_m013m014.dat"},
+    {"mission/script_m014m016.dat", "mission/param_m014m016.dat"},
+    {"mission/script_m016m018.dat", "mission/param_m016m018.dat"},
+    {"mission/script_m018m020.dat", "mission/param_m018m020.dat"},
+    {"mission/script_quest.dat", "mission/param_quest.dat"},
+};
+
+Unk020a410cC gScriptOpcodeTable[32] = {&ScriptThread::ScriptAllocLocals,
+                                       &ScriptThread::ScriptReturn,
+                                       &ScriptThread::ScriptPushByte,
+                                       &ScriptThread::ScriptPushHalf,
+                                       &ScriptThread::ScriptPushWord,
+                                       &ScriptThread::ScriptPushLocal,
+                                       &ScriptThread::ScriptPop,
+                                       &ScriptThread::ScriptPopToLocal,
+                                       &ScriptThread::ScriptPushSwitch,
+                                       &ScriptThread::ScriptCaseByte,
+                                       &ScriptThread::ScriptCaseHalf,
+                                       &ScriptThread::ScriptCaseWord,
+                                       &ScriptThread::NopScriptOpcode8C,
+                                       &ScriptThread::ScriptCountDownOrJump,
+                                       &ScriptThread::NopScriptOpcode8E,
+                                       &ScriptThread::NopScriptOpcode8F,
+                                       &ScriptThread::NopScriptOpcode90,
+                                       &ScriptThread::NopScriptOpcode91,
+                                       &ScriptThread::ScriptJump,
+                                       &ScriptThread::ScriptJumpIfZero,
+                                       &ScriptThread::ScriptJumpToEnd,
+                                       &ScriptThread::NopScriptOpcode95,
+                                       &ScriptThread::NopScriptOpcode96,
+                                       &ScriptThread::NopScriptOpcode97,
+                                       &ScriptThread::NopScriptOpcode98,
+                                       &ScriptThread::ScriptPopSwitch,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       &ScriptThread::ScriptCall};
+
+ScriptStepFunc gScriptCommandTable[234] = {&ScriptThread::ScriptAdd,
+                                           &ScriptThread::ScriptSubtract,
+                                           &ScriptThread::ScriptMultiply,
+                                           &ScriptThread::ScriptDivide,
+                                           &ScriptThread::ScriptModulo,
+                                           &ScriptThread::ScriptBitAnd,
+                                           &ScriptThread::ScriptBitOr,
+                                           &ScriptThread::ScriptBitXor,
+                                           &ScriptThread::ScriptLogicalAnd,
+                                           &ScriptThread::ScriptLogicalOr,
+                                           &ScriptThread::ScriptGreaterOrEqual,
+                                           &ScriptThread::ScriptLessOrEqual,
+                                           &ScriptThread::ScriptEqual,
+                                           &ScriptThread::ScriptNotEqual,
+                                           &ScriptThread::ScriptGreater,
+                                           &ScriptThread::ScriptLess,
+                                           &ScriptThread::ScriptShiftLeft,
+                                           &ScriptThread::ScriptShiftRight,
+                                           &ScriptThread::ScriptNegate,
+                                           &ScriptThread::ScriptLogicalNot,
+                                           &ScriptThread::ScriptBitNot,
+                                           &ScriptThread::ScriptSetThreadScript,
+                                           &ScriptThread::ScriptStartThread,
+                                           &ScriptThread::ScriptWaitForThread,
+                                           &ScriptThread::ScriptWait,
+                                           &ScriptThread::ScriptRaiseAllPriorityLimits,
+                                           &ScriptThread::ScriptRestoreAllPriorityLimits,
+                                           &ScriptThread::ScriptSetFreezeFlag4,
+                                           &ScriptThread::ScriptClearFreezeFlag4,
+                                           &ScriptThread::NopScriptCommand1D,
+                                           &ScriptThread::NopScriptCommand1E,
+                                           &ScriptThread::NopScriptCommand1F,
+                                           &ScriptThread::NopScriptCommand20,
+                                           &ScriptThread::NopScriptCommand21,
+                                           &ScriptThread::NopScriptCommand22,
+                                           &ScriptThread::NopScriptCommand23,
+                                           &ScriptThread::ScriptShowSpeakerMessage,
+                                           &ScriptThread::ScriptCloseMessage,
+                                           &ScriptThread::ScriptShowMessage,
+                                           &ScriptThread::ScriptCloseOwnMessage,
+                                           &ScriptThread::ScriptChooseFromMenu,
+                                           &ScriptThread::ScriptSetCaptureEndScript,
+                                           &ScriptThread::ScriptClearCaptureEndScript,
+                                           &ScriptThread::ScriptSetEnabledFlag1,
+                                           &ScriptThread::ScriptClearEnabledFlag1,
+                                           &ScriptThread::ScriptCountCapturedPokemon,
+                                           &ScriptThread::ScriptCountCapturedPokemonOfId,
+                                           &ScriptThread::NopScriptCommand2F,
+                                           &ScriptThread::NopScriptCommand30,
+                                           &ScriptThread::ScriptWaitCharacterControl,
+                                           &ScriptThread::ScriptSetCharacterControlWait,
+                                           &ScriptThread::ScriptWalkToMapPoint,
+                                           &ScriptThread::ScriptRunToMapPoint,
+                                           &ScriptThread::ScriptWalkPoints,
+                                           &ScriptThread::ScriptRunPoints,
+                                           &ScriptThread::ScriptTurnToCharacter,
+                                           &ScriptThread::ScriptKeepTurnedToCharacter,
+                                           &ScriptThread::ScriptTurnToHeading,
+                                           &ScriptThread::ScriptWalkTowardHeading,
+                                           &ScriptThread::ScriptWalkCharacterBack,
+                                           &ScriptThread::ScriptWalkCharacterAhead,
+                                           &ScriptThread::func_020a3a90,
+                                           &ScriptThread::func_020a3a50,
+                                           &ScriptThread::func_020a3b40,
+                                           &ScriptThread::func_020a3b44,
+                                           &ScriptThread::func_020a3adc,
+                                           &ScriptThread::ScriptHideCharacter,
+                                           &ScriptThread::ScriptShowCharacter,
+                                           &ScriptThread::ScriptIsCharacterHidden,
+                                           &ScriptThread::ScriptIsCharacterOnScreen,
+                                           &ScriptThread::ScriptEnableCharacterCollisionFlag,
+                                           &ScriptThread::ScriptDisableCharacterCollisionFlag,
+                                           &ScriptThread::ScriptGetCharacterCollisionFlag,
+                                           &ScriptThread::func_020a3920,
+                                           &ScriptThread::func_020a3954,
+                                           &ScriptThread::func_020a3884,
+                                           &ScriptThread::func_020a37e8,
+                                           &ScriptThread::func_020a375c,
+                                           &ScriptThread::func_020a3710,
+                                           &ScriptThread::func_020a3600,
+                                           &ScriptThread::func_020a3580,
+                                           &ScriptThread::func_020a353c,
+                                           &ScriptThread::func_020a34cc,
+                                           &ScriptThread::func_020a344c,
+                                           &ScriptThread::func_020a3448,
+                                           &ScriptThread::func_020a33c8,
+                                           &ScriptThread::func_020a33c4,
+                                           &ScriptThread::ScriptEnablePlayerAnimUpdates,
+                                           &ScriptThread::ScriptDisablePlayerAnimUpdates,
+                                           &ScriptThread::func_020a32f0,
+                                           &ScriptThread::func_020a3224,
+                                           &ScriptThread::func_020a3220,
+                                           &ScriptThread::func_020a321c,
+                                           &ScriptThread::func_020a30e8,
+                                           &ScriptThread::func_020a2fb4,
+                                           &ScriptThread::func_020a2fb0,
+                                           &ScriptThread::func_020a2fac,
+                                           &ScriptThread::func_020a2f00,
+                                           &ScriptThread::func_020a2eb8,
+                                           &ScriptThread::func_020a36e0,
+                                           &ScriptThread::func_020a2dfc,
+                                           &ScriptThread::func_020a36b0,
+                                           &ScriptThread::func_020a2d88,
+                                           &ScriptThread::func_020a2d4c,
+                                           &ScriptThread::func_020a2c84,
+                                           &ScriptThread::func_020a3680,
+                                           &ScriptThread::func_020a2c00,
+                                           &ScriptThread::func_020a2c38,
+                                           &ScriptThread::func_020a2b8c,
+                                           &ScriptThread::func_020a2b68,
+                                           &ScriptThread::func_020a2b3c,
+                                           &ScriptThread::func_020a2b1c,
+                                           &ScriptThread::func_020a2af8,
+                                           &ScriptThread::func_020a2acc,
+                                           &ScriptThread::func_020a2aa8,
+                                           &ScriptThread::func_020a2a7c,
+                                           &ScriptThread::func_020a2a3c,
+                                           &ScriptThread::func_020a2a04,
+                                           &ScriptThread::func_020a29b0,
+                                           &ScriptThread::func_020a2964,
+                                           &ScriptThread::func_020a28fc,
+                                           &ScriptThread::func_020a28e4,
+                                           &ScriptThread::func_020a28ac,
+                                           &ScriptThread::func_020a2848,
+                                           &ScriptThread::func_020a2844,
+                                           &ScriptThread::func_020a27e0,
+                                           &ScriptThread::func_020a2764,
+                                           &ScriptThread::func_020a26e8,
+                                           &ScriptThread::func_020a26e4,
+                                           &ScriptThread::func_020a26a8,
+                                           &ScriptThread::ScriptStartSoundSeqById,
+                                           &ScriptThread::ScriptSetBaseSoundSeq,
+                                           &ScriptThread::ScriptStopCurrentSoundSeq,
+                                           &ScriptThread::func_020a25f4,
+                                           &ScriptThread::func_020a25c4,
+                                           &ScriptThread::func_020a24c4,
+                                           &ScriptThread::func_020a23ac,
+                                           &ScriptThread::func_020a2310,
+                                           &ScriptThread::func_020a2268,
+                                           &ScriptThread::func_020a21c8,
+                                           &ScriptThread::func_020a212c,
+                                           &ScriptThread::func_020a2084,
+                                           &ScriptThread::func_020a2064,
+                                           &ScriptThread::func_020a200c,
+                                           &ScriptThread::func_020a1f6c,
+                                           &ScriptThread::ScriptRemoveNpcMemberNoResult,
+                                           &ScriptThread::ScriptHasPokemonMember,
+                                           &ScriptThread::ScriptPlaceNpcAtMapPoint,
+                                           &ScriptThread::ScriptPlacePlayerAtMapPoint,
+                                           &ScriptThread::ScriptHasNpcMember,
+                                           &ScriptThread::ScriptPlayStreamSound,
+                                           &ScriptThread::ScriptSetCharacterScript,
+                                           &ScriptThread::ScriptRemoveCharacterScript,
+                                           &ScriptThread::ScriptDeleteSpecies58Members,
+                                           &ScriptThread::ScriptStartApproachAction,
+                                           &ScriptThread::ScriptWaitApproachAction,
+                                           &ScriptThread::ScriptWaitActionControl,
+                                           &ScriptThread::ScriptWalkCharacterToMapPoint,
+                                           &ScriptThread::ScriptRunCharacterToMapPoint,
+                                           &ScriptThread::ScriptKeepPlayerTurnedToCharacter,
+                                           &ScriptThread::ScriptSetDirectionUnchecked,
+                                           &ScriptThread::ScriptStartShakePattern2,
+                                           &ScriptThread::ScriptWaitScreenShake,
+                                           &ScriptThread::ScriptWalkCharacterToPlayer,
+                                           &ScriptThread::ScriptDropValue,
+                                           &ScriptThread::ScriptIsPartyMember,
+                                           &ScriptThread::ScriptRemovePartyMember,
+                                           &ScriptThread::ScriptDeletePartyMember,
+                                           &ScriptThread::ScriptSetCharacterHeadingToPoint,
+                                           &ScriptThread::ScriptDeletePokemonMembers,
+                                           &ScriptThread::ScriptRequestCapture,
+                                           &ScriptThread::ScriptRequestPairCapture,
+                                           &ScriptThread::ScriptFindNearbyYakumono,
+                                           &ScriptThread::ScriptGetPlayerMapId,
+                                           &ScriptThread::ScriptShowMapWeatherKiri3,
+                                           &ScriptThread::ScriptHideMapWeatherKiri3,
+                                           &ScriptThread::ScriptSetHelpDoneScriptByIndex,
+                                           &ScriptThread::ScriptGetCharacterKind,
+                                           &ScriptThread::ScriptSpawnPokemonMember,
+                                           &ScriptThread::ScriptSpawnNpc,
+                                           &ScriptThread::ScriptCountPokemonMembers,
+                                           &ScriptThread::ScriptSetCharacterTalkScript,
+                                           &ScriptThread::ScriptSpawnEffect,
+                                           &ScriptThread::ScriptSpawnAnimLoopEffect,
+                                           &ScriptThread::ScriptClearCharacterTalkScript,
+                                           &ScriptThread::ScriptClearHelpDoneScriptByIndex,
+                                           &ScriptThread::ScriptClearHelpDoneScript,
+                                           &ScriptThread::NopScriptCommandBB,
+                                           &ScriptThread::ScriptTurnToEachOther,
+                                           &ScriptThread::ScriptWaitBothCharacterControls,
+                                           &ScriptThread::ScriptResetCameraToPlayer,
+                                           &ScriptThread::ScriptCameraToCharacter,
+                                           &ScriptThread::ScriptGetParam,
+                                           &ScriptThread::ScriptFreezeWithLimitsRestored,
+                                           &ScriptThread::ScriptUnfreezeWithLimitsRaised,
+                                           &ScriptThread::ScriptPushMapPoint,
+                                           &ScriptThread::ScriptPushOffsetMapPoint,
+                                           &ScriptThread::ScriptPushCharacterOffsetPoint,
+                                           &ScriptThread::ScriptGetMapPointX,
+                                           &ScriptThread::ScriptGetMapPointY,
+                                           &ScriptThread::ScriptResetTrail,
+                                           &ScriptThread::ScriptGetPlayerHpOrRevives,
+                                           &ScriptThread::ScriptSetPlayerHpOrRevives,
+                                           &ScriptThread::ScriptGetCharacterIdOrIndex,
+                                           &ScriptThread::ScriptSetCharacterId,
+                                           &ScriptThread::ScriptRandomBelow,
+                                           &ScriptThread::ScriptSpawnPokemonWithId,
+                                           &ScriptThread::ScriptGetPartnerSpecies,
+                                           &ScriptThread::ScriptGetOwnerIndex,
+                                           &ScriptThread::ScriptFindCharacterIndex,
+                                           &ScriptThread::ScriptGetCoordinate,
+                                           &ScriptThread::ScriptProcessTargetCharacter,
+                                           &ScriptThread::ScriptStartCharacterApproach,
+                                           &ScriptThread::ScriptShowCharacterMessage,
+                                           &ScriptThread::ScriptExecIdleAndDelayedScript,
+                                           &ScriptThread::ScriptGetCaptureResult,
+                                           &ScriptThread::ScriptExecCapture,
+                                           &ScriptThread::ScriptSetMessagePosition,
+                                           &ScriptThread::ScriptExecCharacterScript,
+                                           &ScriptThread::func_0209e674,
+                                           &ScriptThread::func_0209dfa0,
+                                           &ScriptThread::func_0209d900,
+                                           &ScriptThread::func_0209cfd4,
+                                           &ScriptThread::func_0209ced4,
+                                           &ScriptThread::func_0209cb24,
+                                           &ScriptThread::ScriptProcessMessage,
+                                           &ScriptThread::ScriptExecTrial,
+                                           &ScriptThread::ScriptRequestMission,
+                                           &ScriptThread::ScriptRequestCompe,
+                                           &ScriptThread::ScriptStartMoveToMapPoint,
+                                           &ScriptThread::ScriptExecCompe,
+                                           &ScriptThread::ScriptExecObtainedItems,
+                                           &ScriptThread::ScriptProcessCharacter,
+                                           &ScriptThread::ScriptPushMidpoint};
+
+static const s32 data_020df228[10] = {
+    0x0, 0x77, 0x78, 0x79, 0x148, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f,
+};
+
 static s32 gEightWayHeadings[8] = {0x0, 0xc91, 0x1922, 0x25b3, 0x3244, -0x25b3, -0x1922, -0xc91};
 
-static ScriptFileNames gScriptFileNames[45] = {
-    {gScriptMission100DatName, gParamMission100DatName}, {gScriptMission001DatName, gParamMission001DatName},
-    {gScriptMission002DatName, gParamMission002DatName}, {gScriptMission003DatName, gParamMission003DatName},
-    {gScriptMission004DatName, gParamMission004DatName}, {gScriptMission005DatName, gParamMission005DatName},
-    {gScriptMission006DatName, gParamMission006DatName}, {gScriptMission007DatName, gParamMission007DatName},
-    {gScriptMission008DatName, gParamMission008DatName}, {gScriptMission009DatName, gParamMission009DatName},
-    {gScriptMission010DatName, gParamMission010DatName}, {gScriptMission011DatName, gParamMission011DatName},
-    {gScriptMission012DatName, gParamMission012DatName}, {gScriptMission013DatName, gParamMission013DatName},
-    {gScriptMission014DatName, gParamMission014DatName}, {gScriptMission015DatName, gParamMission015DatName},
-    {gScriptMission016DatName, gParamMission016DatName}, {gScriptMission017DatName, gParamMission017DatName},
-    {gScriptMission018DatName, gParamMission018DatName}, {gScriptMission019DatName, gParamMission019DatName},
-    {gScriptMission020DatName, gParamMission020DatName}, {gScriptMission021DatName, gParamMission021DatName},
-    {gScriptMission022DatName, gParamMission022DatName}, {gScriptMission023DatName, gParamMission023DatName},
-    {gScriptMission024DatName, gParamMission024DatName}, {gScriptRangertestDatName, gParamRangertestDatName},
-    {gScriptArenaDatName, gParamArenaDatName},           {gScriptRangerbaseDatName, gParamRangerbaseDatName},
-    {gScriptM000m001DatName, gParamM000m001DatName},     {gScriptM001m002DatName, gParamM001m002DatName},
-    {gScriptM002m003DatName, gParamM002m003DatName},     {gScriptM003m004DatName, gParamM003m004DatName},
-    {gScriptM004m005DatName, gParamM004m005DatName},     {gScriptM005m006DatName, gParamM005m006DatName},
-    {gScriptM006m007DatName, gParamM006m007DatName},     {gScriptM007m008DatName, gParamM007m008DatName},
-    {gScriptM008m009DatName, gParamM008m009DatName},     {gScriptM010m011DatName, gParamM010m011DatName},
-    {gScriptM011m012DatName, gParamM011m012DatName},     {gScriptM012m013DatName, gParamM012m013DatName},
-    {gScriptM013m014DatName, gParamM013m014DatName},     {gScriptM014m016DatName, gParamM014m016DatName},
-    {gScriptM016m018DatName, gParamM016m018DatName},     {gScriptM018m020DatName, gParamM018m020DatName},
-    {gScriptQuestDatName, gParamQuestDatName},
+s32 GetSpeciesNo(s32 pokemonId) {
+    return gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
+}
+
+s32 GetListYakumonoIndex(s32 listIndex) {
+    return gYakumonoCsv->mYakumonoList[listIndex].mEntry->mYakumonoIndex;
+}
+
+void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
+    Unk02003260A *leader = GetMemberCharacter(&gGameData->mParties[party], 0);
+    switch (color) {
+        case 0:
+            func_0204fad4(leader->mUnk_2f8, 0, frames, 0);
+            break;
+        case 1:
+            func_0204fad4(leader->mUnk_2f8, 0, frames, 0xffff);
+            break;
+        case 2:
+            func_0204fad4(leader->mUnk_2f8, 1, frames, 0xffff);
+            break;
+    }
+}
+
+void RequestScriptMode(s32 request, s32 party) {
+    switch (request) {
+        case 0:
+            func_0201f158(data_020f18c8, data_020f18d4);
+            break;
+        case 1:
+            func_0201f158(data_020f18c8, data_020f18f4);
+            break;
+        case 2:
+            func_0201f158(data_020f18c8, data_020f18ec);
+            break;
+        case 3:
+            func_0201f158(data_020f18c8, data_020f18e0);
+            break;
+        case 4:
+            data_020f18c8->vfunc_99(party);
+            break;
+    }
+}
+
+s32 GetScriptPlayStat(s32 stat) {
+    s32 result;
+    switch (stat) {
+        case 0:
+            result = 0;
+            break;
+        case 1:
+            result = (s32) (GetStat64(gPlayStats, 0x13000000) / 60);
+            break;
+        case 2: {
+            s64 total = GetSignedStat64(gPlayStats, 0x14000000);
+            result = (s32) (total / 0x4000);
+            if (total > 0 && result == 0) {
+                result = 1;
+            }
+            break;
+        }
+        case 3: {
+            s64 total = GetSignedStat64(gPlayStats, 0x14000001);
+            result = (s32) (total / 0x4000);
+            if (total > 0 && result == 0) {
+                result = 1;
+            }
+            break;
+        }
+        case 4:
+            result = GetStat(gPlayStats, 0x11200014);
+            break;
+        case 5:
+            result = GetStat(gPlayStats, 0x11200015);
+            break;
+    }
+    return result;
+}
+
+// The three kind tests cannot all hold for one value
+void func_020a5320(s32 party, s32 enable) {
+    s32 memberCount = gGameData->mParties[party].mMemberCount;
+    s32 i;
+    for (i = 0; i < memberCount; i++) {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[party], i);
+        if (member != NULL && member->vfunc_08() == 2 && member->vfunc_08() == 1 && member->vfunc_08() == 4) {
+            if (enable != 0) {
+                member->mUnk_2bf |= COLLISION_FLAG_SOLID;
+            } else {
+                member->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
+            }
+        }
+    }
+}
+
+// Eighth turns 0..8 to a signed angle
+s32 GetEighthTurnHeading(s32 eighth) {
+    if (eighth <= 4) {
+        return eighth * 0xc91;
+    }
+    return (8 - eighth) * -0xc91;
+}
+
+void ExecScriptThreadWrapper(ScriptThread *thread) {
+    ExecScriptThread(thread);
+}
+
+// A command that does not return 3 is rewound by its two bytes and run again on the next call
+void ExecScriptThread(ScriptThread *thread) {
+    s32 step = thread->mUnk_10;
+    while (thread->mWaitTimer == 0) {
+        u8 opcode = *thread->mPc++;
+        if (opcode != SCRIPT_OPCODE_COMMAND) {
+            (thread->*gScriptOpcodeTable[opcode - SCRIPT_OPCODE_BASE])();
+        } else {
+            s32 stackTop = thread->mStackTop;
+            step = CallScriptCommand(thread, step);
+            if (step == 3) {
+                step = 0;
+            } else {
+                thread->mPc = thread->mPc - 2;
+                thread->mStackTop = stackTop;
+                break;
+            }
+        }
+    }
+    thread->mUnk_10 = step;
+    if (thread->mWaitTimer != 0) {
+        thread->mWaitTimer--;
+    }
+}
+
+void ScriptThread::ScriptAllocLocals() {
+    s32 frameBase = mFrameBase;
+    mUnk_fc[++mCallStackTop] = frameBase;
+    mFrameBase = mFrameBase - *mPc++;
+}
+
+void ScriptThread::ScriptReturn() {
+    mFrameBase = mUnk_fc[mCallStackTop--];
+    if (mCallStackTop != -1) {
+        mCodeSize = mUnk_fc[mCallStackTop--];
+        mCode = (u8 *) mUnk_fc[mCallStackTop--];
+        mPc = (u8 *) mUnk_fc[mCallStackTop--];
+    } else {
+        mWaitTimer = 1;
+    }
+}
+
+void ScriptThread::ScriptPushByte() {
+    s32 value = *mPc++;
+    if (value >= 0x80) {
+        value -= 0x100;
+    }
+    mStack[++mStackTop] = value;
+}
+
+void ScriptThread::ScriptPushHalf() {
+    s32 value = ReadScriptHalf(this);
+    if (value >= 0x8000) {
+        value -= 0x10000;
+    }
+    mStack[++mStackTop] = value;
+}
+
+void ScriptThread::ScriptPushWord() {
+    s32 value = ReadScriptWord(this);
+    mStack[++mStackTop] = value;
+}
+
+void ScriptThread::ScriptPushLocal() {
+    s32 value = mUnk_84[mFrameBase + *mPc++];
+    mStack[++mStackTop] = value;
+}
+
+void ScriptThread::ScriptPop() {
+    mStackTop--;
+}
+
+void ScriptThread::ScriptPopToLocal() {
+    s32 value = mStack[mStackTop--];
+    mUnk_84[mFrameBase + *mPc++] = value;
+}
+
+u32 ReadScriptByte(ScriptThread *thread) {
+    return *thread->mPc++;
+}
+
+u32 ReadScriptHalf(ScriptThread *thread) {
+    u32 value = *thread->mPc++;
+    value |= *thread->mPc++ << 8;
+    return value;
+}
+
+u32 ReadScriptWord(ScriptThread *thread) {
+    u32 value = *thread->mPc++;
+    value |= *thread->mPc++ << 8;
+    value |= *thread->mPc++ << 16;
+    value |= *thread->mPc++ << 24;
+    return value;
+}
+
+void ScriptThread::ScriptCountDownOrJump() {
+    s32 count = mStack[mStackTop--];
+    if (count > 0) {
+        mStackTop = mStackTop + 1;
+        mStack[mStackTop] = count - 1;
+        mPc = mPc + 4;
+    } else {
+        mPc = (u8 *) ReadScriptWord(this);
+    }
+}
+
+void ScriptThread::ScriptJumpToEnd() {
+    mPc = mCode + mCodeSize - 2;
+}
+
+void ScriptThread::ScriptJump() {
+    mPc = (u8 *) ReadScriptWord(this);
+}
+
+void ScriptThread::ScriptJumpIfZero() {
+    s32 value = mStack[mStackTop--];
+    if (value == 0) {
+        mPc = (u8 *) ReadScriptWord(this);
+    } else {
+        mPc = mPc + 4;
+    }
+}
+
+void ScriptThread::ScriptPushSwitch() {
+    s32 value = mStack[mStackTop--];
+    mUnk_140[++mSwitchStackTop] = value << 1;
+}
+
+// The switch entry is the value times 2, bit 0 set once a case matched
+void ScriptThread::ScriptCaseByte() {
+    s32 caseValue = ReadScriptByte(this);
+    s32 entry = mUnk_140[mSwitchStackTop];
+    if ((entry & 1) == 0) {
+        if (caseValue == entry >> 1) {
+            mStack[++mStackTop] = 1;
+            mUnk_140[mSwitchStackTop] |= 1;
+            return;
+        }
+        mStack[++mStackTop] = 0;
+        return;
+    }
+    mStack[++mStackTop] = 1;
+}
+
+void ScriptThread::ScriptCaseHalf() {
+    s32 caseValue = ReadScriptHalf(this);
+    s32 entry = mUnk_140[mSwitchStackTop];
+    if ((entry & 1) == 0) {
+        if (caseValue == entry >> 1) {
+            mStack[++mStackTop] = 1;
+            mUnk_140[mSwitchStackTop] |= 1;
+            return;
+        }
+        mStack[++mStackTop] = 0;
+        return;
+    }
+    mStack[++mStackTop] = 1;
+}
+
+void ScriptThread::ScriptCaseWord() {
+    s32 caseValue = ReadScriptWord(this);
+    s32 entry = mUnk_140[mSwitchStackTop];
+    if ((entry & 1) == 0) {
+        if (caseValue == entry >> 1) {
+            mStack[++mStackTop] = 1;
+            mUnk_140[mSwitchStackTop] |= 1;
+            return;
+        }
+        mStack[++mStackTop] = 0;
+        return;
+    }
+    mStack[++mStackTop] = 1;
+}
+
+void ScriptThread::ScriptPopSwitch() {
+    mSwitchStackTop--;
+}
+
+void ScriptThread::ScriptCall() {
+    s32 returnPos = (s32) mPc + 4;
+    mUnk_fc[++mCallStackTop] = returnPos;
+    s32 codeStart = (s32) mCode;
+    mUnk_fc[++mCallStackTop] = codeStart;
+    s32 codeSize = mCodeSize;
+    mUnk_fc[++mCallStackTop] = codeSize;
+    mCode = (u8 *) ReadScriptWord(this);
+    mPc = mCode;
+    mCodeSize = ReadScriptWord(this) + 4;
+}
+
+void ScriptThread::NopScriptOpcode8C() {}
+
+void ScriptThread::NopScriptOpcode8F() {}
+
+void ScriptThread::NopScriptOpcode90() {}
+
+void ScriptThread::NopScriptOpcode8E() {}
+
+void ScriptThread::NopScriptOpcode95() {}
+
+void ScriptThread::NopScriptOpcode96() {}
+
+void ScriptThread::NopScriptOpcode97() {}
+
+void ScriptThread::NopScriptOpcode98() {}
+
+void ScriptThread::NopScriptOpcode91() {}
+
+s32 CallScriptCommand(ScriptThread *thread, s32 step) {
+    return (thread->*gScriptCommandTable[*thread->mPc++])(step);
+}
+
+s32 ScriptThread::ScriptAdd(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first + second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptSubtract(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first - second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptMultiply(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first * second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptDivide(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first / second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptModulo(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first % second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptBitAnd(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first & second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptBitOr(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first | second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptBitXor(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first ^ second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptLogicalAnd(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    s32 result = (first != 0 && second != 0) ? 1 : 0;
+    mStack[++mStackTop] = result;
+    return 3;
+}
+
+s32 ScriptThread::ScriptLogicalOr(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    s32 result = (first != 0 || second != 0) ? 1 : 0;
+    mStack[++mStackTop] = result;
+    return 3;
+}
+
+s32 ScriptThread::ScriptGreaterOrEqual(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = first >= second ? 1 : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptLessOrEqual(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = first <= second ? 1 : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptEqual(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = first == second ? 1 : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptNotEqual(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = first != second ? 1 : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptGreater(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = first > second ? 1 : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptLess(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = first < second ? 1 : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptShiftLeft(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first << second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptShiftRight(s32) {
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first >> second;
+    return 3;
+}
+
+s32 ScriptThread::ScriptNegate(s32) {
+    s32 value = mStack[mStackTop--];
+    mStack[++mStackTop] = -value;
+    return 3;
+}
+
+s32 ScriptThread::ScriptLogicalNot(s32) {
+    s32 value = mStack[mStackTop--];
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = value == 0 ? 1 : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptBitNot(s32) {
+    s32 value = mStack[mStackTop--];
+    mStack[++mStackTop] = ~value;
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetThreadScript(s32) {
+    JumpThreadToScript(this, mStack[mStackTop--]);
+    return 3;
+}
+
+s32 ScriptThread::ScriptStartThread(s32) {
+    s32 scriptId = mStack[mStackTop--];
+    Unk02003260A *owner = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mCharacter : 0;
+    mStack[++mStackTop] = StartPartyScriptThread(mScriptMgr, scriptId, mPartyIndex, owner);
+    return 3;
+}
+
+s32 ScriptThread::ScriptWaitForThread(s32) {
+    if (IsScriptThreadFinished(mScriptMgr, mStack[mStackTop--]) != 0) {
+        return 3;
+    }
+    return 1;
+}
+
+s32 ScriptThread::ScriptWait(s32) {
+    mWaitTimer = mStack[mStackTop--];
+    return 3;
+}
+
+s32 ScriptThread::ScriptRaiseAllPriorityLimits(s32) {
+    ((ModeMgr *) data_020f18c8)->func_0201e834(1);
+    return 3;
+}
+
+// Puts every player's touch priority limit back to 3.
+s32 ScriptThread::ScriptRestoreAllPriorityLimits(s32) {
+    ((ModeMgr *) data_020f18c8)->func_0201e834(0);
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetFreezeFlag4(s32) {
+    data_020f18c8->vfunc_49(1);
+    return 3;
+}
+
+s32 ScriptThread::ScriptClearFreezeFlag4(s32) {
+    data_020f18c8->vfunc_49(0);
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand1D(s32) {
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand1E(s32) {
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand1F(s32) {
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand20(s32) {
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand21(s32) {
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand22(s32) {
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand23(s32) {
+    return 3;
+}
+
+s32 ScriptThread::ScriptShowSpeakerMessage(s32 step) {
+    s32 messageId = mStack[mStackTop--];
+    s32 characterId = mStack[mStackTop--];
+    if (step == 0) {
+        Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
+        if (character != NULL) {
+            character->mUnk_418 &= 0xfffffc1f;
+            character->mUnk_418 |= 0x100;
+            MessageWindow *oldWindow = mMessageWindow;
+            if (oldWindow != NULL) {
+                if (oldWindow != NULL) {
+                    oldWindow->~MessageWindow();
+                    ::operator delete(oldWindow);
+                }
+            }
+            mMessageWindow = ShowCharacterMessage(1, characterId, messageId);
+            s32 lineCount = mMessageLines;
+            s32 windowWidth = mMessageWidth;
+            if ((windowWidth | lineCount) != 0) {
+                mMessageWindow->func_02099b80(lineCount, windowWidth);
+                mMessageWidth = 0;
+                mMessageLines = 0;
+            }
+            if (mMessagePosition == 0) {
+                MessageWindow *window = mMessageWindow;
+                window->mUnk_51 = 2;
+                window->mUnk_52 = 1;
+            }
+            mMessagePosition = 0xff;
+        }
+        return 1;
+    }
+    if ((mMessageWindow->mUnk_4d & 2) <= 0 && (mMessageWindow->mUnk_4d & 8) <= 0) {
+        return 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptCloseMessage(s32 step) {
+    MessageWindow *window = mMessageWindow;
+    if (window != NULL) {
+        if (step == 0) {
+            window->mUnk_4d |= 7;
+            func_020026c0(gCharacterMgr, 0);
+            return 1;
+        }
+        mMessageWindow = 0;
+        return 3;
+    }
+    if (step == 0) {
+        CloseMessageWindow(6);
+        func_020026c0(gCharacterMgr, 0);
+        return 1;
+    }
+    if (IsMessageWindowClosed(6) != 0) {
+        return 3;
+    }
+    return 1;
+}
+
+s32 ScriptThread::ScriptShowMessage(s32 step) {
+    s32 messageId = mStack[mStackTop--];
+    if (step == 0) {
+        MessageWindow *oldWindow = mMessageWindow;
+        if (oldWindow != NULL) {
+            if (oldWindow != NULL) {
+                oldWindow->~MessageWindow();
+                ::operator delete(oldWindow);
+            }
+        }
+        mMessageWindow = ShowCharacterMessage(2, 0, messageId);
+        s32 lineCount = mMessageLines;
+        s32 windowWidth = mMessageWidth;
+        if ((windowWidth | lineCount) != 0) {
+            mMessageWindow->func_02099b80(lineCount, windowWidth);
+            mMessageWidth = 0;
+            mMessageLines = 0;
+        }
+        if (mMessagePosition == 0) {
+            MessageWindow *window = mMessageWindow;
+            window->mUnk_51 = 2;
+            window->mUnk_52 = 1;
+        }
+        return 1;
+    }
+    if ((mMessageWindow->mUnk_4d & 2) <= 0 && (mMessageWindow->mUnk_4d & 8) <= 0) {
+        return 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptCloseOwnMessage(s32 step) {
+    if (step == 0) {
+        mMessageWindow->mUnk_4d |= 7;
+        mMessageWindow = 0;
+        func_020026c0(gCharacterMgr, 0);
+        return 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
+    if (step == 0) {
+        func_02070aac(data_020f4724, 7, 128, 96, 0);
+        return 1;
+    }
+    MenuBase *menu = data_020f4724->mUnk_09c;
+    s32 choice = menu != NULL ? menu->func_v19() : -1;
+    if (choice == -1) {
+        return 1;
+    }
+    mStack[++mStackTop] = choice;
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetCaptureEndScript(s32) {
+    s32 flag = mStack[mStackTop--];
+    s32 valueIndex = mStackTop--;
+    data_020f18c8->vfunc_68(mPartyIndex, mStack[valueIndex], flag != 0 ? 1 : 0);
+    return 3;
+}
+
+s32 ScriptThread::ScriptClearCaptureEndScript(s32) {
+    data_020f18c8->vfunc_68(mPartyIndex, 0, 0);
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetEnabledFlag1(s32) {
+    data_020f18c8->vfunc_46(1);
+    return 3;
+}
+
+s32 ScriptThread::ScriptClearEnabledFlag1(s32) {
+    data_020f18c8->vfunc_46(0);
+    return 3;
+}
+
+s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
+    Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
+    s32 count = 0;
+    s32 i;
+    for (i = 0; i < entries->mUnk_06; i++) {
+        if (entries->mUnk_10[i].mUnk_04 != 0) {
+            count++;
+        }
+    }
+    mStack[++mStackTop] = count;
+    return 3;
+}
+
+s32 ScriptThread::ScriptCountCapturedPokemonOfId(s32) {
+    s32 entryId = mStack[mStackTop--];
+    Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
+    s32 count = 0;
+    s32 i;
+    for (i = 0; i < entries->mUnk_06; i++) {
+        if (entries->mUnk_10[i].mUnk_04 != 0 && entryId == entries->mUnk_10[i].mUnk_00) {
+            count++;
+        }
+    }
+    mStack[++mStackTop] = count;
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand2F(s32) {
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommand30(s32) {
+    return 3;
+}
+
+s32 ScriptThread::ScriptWalkToMapPoint(s32) {
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
+        SetWalkControl(gCharacterMgr, character, &point);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptRunToMapPoint(s32) {
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
+        SetRunControl(gCharacterMgr, character, &point);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+// A last point of 0 means the one before the next point at x 0, z 0
+s32 ScriptThread::ScriptWalkPoints(s32) {
+    Unk02003260A *character;
+    s32 last = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        if (last == 0) {
+            s32 i;
+            for (i = first; last == 0; i++) {
+                Vec3 point;
+                point = func_02047acc(gMapMgr, i);
+                if (point.x == 0 && point.z == 0) {
+                    last = i - 1;
+                }
+            }
+        }
+        SetWalkPointsControl(gCharacterMgr, character, first, last);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptRunPoints(s32) {
+    Unk02003260A *character;
+    s32 last = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        if (last == 0) {
+            s32 i;
+            for (i = first; last == 0; i++) {
+                Vec3 point;
+                point = func_02047acc(gMapMgr, i);
+                if (point.x == 0 && point.z == 0) {
+                    last = i - 1;
+                }
+            }
+        }
+        SetRunPointsControl(gCharacterMgr, character, first, last);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptTurnToHeading(s32) {
+    s32 eighth = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        CharacterMgr *characterMgr = gCharacterMgr;
+        SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), 0x6488);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptTurnToCharacter(s32) {
+    s32 targetId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Unk02003260A *target = FindCharacter(gCharacterMgr, targetId);
+    if (character != NULL && target != NULL) {
+        SetTurnToCharacterControl(gCharacterMgr, character, target, 0x6488);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
+    s32 targetId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Unk02003260A *target = FindCharacter(gCharacterMgr, targetId);
+    if (character != NULL && target != NULL) {
+        SetKeepTurnedControl(gCharacterMgr, character, target, 0x6488);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptWalkTowardHeading(s32) {
+    s32 eighth = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        s32 angle = GetEighthTurnHeading(eighth);
+        Vec3 offset;
+        __clear(&offset, 12);
+        s32 sine;
+        if (angle >= 0) {
+            sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        } else {
+            sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        }
+        offset.x = -sine;
+        if (angle < 0) {
+            angle = -angle;
+        }
+        offset.z = -gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 position = *character->vfunc_130();
+        position.x = position.x + (s32) (((s64) offset.x * 0x2000 + 0x800) >> 12);
+        position.z = position.z + (s32) (((s64) offset.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(gCharacterMgr, character, &position);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+enum Unk020a3c78B { Unk020a3c78B_0 };
+
+struct ScreenPixel {
+    s32 x;
+    s32 y;
 };
+
+static inline s32 SetFlagIfOnScreen(ScreenPixel pixel, s32 &flag) {
+    if (pixel.x >= 0 && pixel.x < 0x100 && pixel.y >= 0 && pixel.y < 192) {
+        flag = 1;
+    }
+    return flag;
+}
+
+static inline ScreenPixel MakeScreenPixel(Unk020a3c78B y, s32 x) {
+    ScreenPixel pixel;
+    pixel.x = x + 128;
+    pixel.y = (s32) y + 96;
+    return pixel;
+}
+
+// Walks the character to the point two units behind its heading
+s32 ScriptThread::ScriptWalkCharacterBack(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != 0) {
+        s32 heading = character->vfunc_138() + 0x3244;
+        Vec3 direction;
+        __clear(&direction, 12);
+        s32 sine;
+        if (heading >= 0) {
+            sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        } else {
+            sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        }
+        direction.x = -sine;
+        if (heading < 0) {
+            heading = -heading;
+        }
+        direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 goal = *character->vfunc_130();
+        goal.x = goal.x + (s32) (((s64) direction.x * 0x2000 + 0x800) >> 12);
+        goal.z = goal.z + (s32) (((s64) direction.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(gCharacterMgr, character, &goal);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+// Walks the character two units ahead along its heading
+s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != 0) {
+        s32 heading = character->vfunc_138();
+        Vec3 direction;
+        __clear(&direction, 12);
+        s32 sine;
+        if (heading >= 0) {
+            sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        } else {
+            sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        }
+        direction.x = -sine;
+        if (heading < 0) {
+            heading = -heading;
+        }
+        direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 goal = *character->vfunc_130();
+        goal.x = goal.x + (s32) (((s64) direction.x * 0x2000 + 0x800) >> 12);
+        goal.z = goal.z + (s32) (((s64) direction.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(gCharacterMgr, character, &goal);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+// The script stays on this command until the control is done
+s32 ScriptThread::ScriptWaitCharacterControl(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != 0) {
+        if (character->vfunc_b0() == 0) {
+            return 1;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetCharacterControlWait(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != 0) {
+        func_02002e00(gCharacterMgr, character);
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptHideCharacter(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != 0) {
+        character->mUnk_418 = character->mUnk_418 | 0x200000;
+        func_02004150((Character *) character, 1);
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptShowCharacter(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != 0) {
+        character->mUnk_418 = character->mUnk_418 & 0xffdfffff;
+        func_02004150((Character *) character, 0);
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptIsCharacterHidden(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != 0) {
+        if (character->vfunc_08() == 3 || character->vfunc_08() == 4) {
+            s32 isHidden = character->vfunc_d4();
+            mStack[++mStackTop] = isHidden;
+        } else {
+            s32 isHidden = (character->mUnk_418 & 0xe000) != 0 ? 1 : 0;
+            mStack[++mStackTop] = isHidden;
+        }
+    } else {
+        mStack[++mStackTop] = 0;
+    }
+    return 3;
+}
+
+// Pushes 1 when the character is not hidden and its position is inside the screen
+s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
+    s32 characterId = mStack[mStackTop--];
+    s32 isOnScreen = 0;
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
+    if (character != 0 && (character->mUnk_418 & 0xe000) == 0) {
+        Map *map = character->mUnk_2f8;
+        Vec3 *position = character->vfunc_130();
+        SetFlagIfOnScreen(MakeScreenPixel((Unk020a3c78B) (((position->z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9) -
+                                                          ((position->y - map->mUnk_1a10.y - map->mUnk_19ec.y) >> 9)),
+                                          ((position->x - map->mUnk_1a10.x - map->mUnk_19ec.x) >> 9)),
+                          isOnScreen);
+    }
+    mStack[++mStackTop] = isOnScreen;
+    return 3;
+}
+
+s32 ScriptThread::func_020a3b44(s32) {
+    s32 a = mStack[mStackTop--];
+    s32 b = mStack[mStackTop--];
+    u32 c = mStack[mStackTop--];
+    s32 d = mStack[mStackTop--];
+    if (c >= 10) {
+        OS_Terminate();
+        c = 1;
+    }
+    s32 e = data_020df228[c];
+    Unk02003260A *u = FindCharacter(gCharacterMgr, d);
+    if (u != 0) {
+        Map *q = u->mUnk_2f8;
+        if (q != 0) {
+            Unk020519ccH *f = &q->mUnk_19b0;
+            if (c != 0) {
+                if (b != -1) {
+                    Vec3 w = GetMapPointPosition(gScriptMgr, b);
+                    Unk0206a318C g1;
+                    SetEffectHandle(&g1, SpawnEffect(f, e, (Pokemon *) u, 0, 0, &w, (u16) a, 0, 0, 6));
+                } else {
+                    Vec3 m = *u->vfunc_130();
+                    Vec3 n = u->vfunc_124();
+                    Unk0206a318C g2;
+                    SetEffectHandle(&g2, SpawnEffect(f, e, (Pokemon *) u, &m, 0, &n, (u16) a, 0, 0, 6));
+                }
+            } else {
+                StopAllEffectsByOwner(f, (s32) u);
+            }
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3b40(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a3adc(s32) {
+    s32 n = mStack[mStackTop--];
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        Vec3 v = GetMapPointPosition(gScriptMgr, n);
+        u->vfunc_128(&v);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3a90(s32) {
+    s32 n = mStack[mStackTop--];
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        u->vfunc_134(GetEighthTurnHeading(n));
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3a50(s32) {
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        s32 v = u->vfunc_138();
+        mStackTop = mStackTop + 1;
+        mStack[mStackTop] = v;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptDisableCharacterCollisionFlag(s32) {
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        u->mUnk_2bf = u->mUnk_2bf & ~COLLISION_FLAG_ENABLED;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptEnableCharacterCollisionFlag(s32) {
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        u->mUnk_2bf = u->mUnk_2bf | COLLISION_FLAG_ENABLED;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetCharacterCollisionFlag(s32) {
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        s32 v = (u->mUnk_2bf & COLLISION_FLAG_ENABLED) ? 1 : 0;
+        mStackTop = mStackTop + 1;
+        mStack[mStackTop] = v;
+    } else {
+        mStackTop = mStackTop + 1;
+        mStack[mStackTop] = 0;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3954(s32) {
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        u->mUnk_2fc.mDisabled = 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3920(s32) {
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        u->mUnk_2fc.mDisabled = 0;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3884(s32) {
+    s32 n = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Unk02003260A *v = FindCharacter(gCharacterMgr, y);
+    if (u != 0 && v != 0) {
+        Vec3 a = *u->vfunc_130();
+        Vec3 b = *v->vfunc_130();
+        if (VEC_Distance(&a, &b) >> 9 <= n) {
+            return 3;
+        } else {
+            return 1;
+        }
+    } else {
+        return 3;
+    }
+}
+
+s32 ScriptThread::func_020a37e8(s32) {
+    s32 n = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Unk02003260A *v = FindCharacter(gCharacterMgr, y);
+    if (u != 0 && v != 0) {
+        Vec3 a = *u->vfunc_130();
+        Vec3 b = *v->vfunc_130();
+        if (VEC_Distance(&a, &b) >> 9 >= n) {
+            return 3;
+        } else {
+            return 1;
+        }
+    } else {
+        return 3;
+    }
+}
+
+s32 ScriptThread::func_020a375c(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (u != 0) {
+        Map *q = u->mUnk_2f8;
+        if (q != 0) {
+            MapRecord *r = q->GetMapRecord(x);
+            Vec3 w = func_02050244(q, r);
+            s32 k = func_020501e4(q, r);
+            u->vfunc_128(&w);
+            u->vfunc_134(k);
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3710(s32) {
+    s32 v = FindOrAddCharacterHandle(gCharacterMgr, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0));
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = v;
+    return 3;
+}
+
+s32 ScriptThread::func_020a36e0(s32) {
+    s32 v = FindKind2Character(gCharacterMgr, mStack[mStackTop--]);
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = v;
+    return 3;
+}
+
+s32 ScriptThread::func_020a36b0(s32) {
+    s32 v = func_02003128(gCharacterMgr, mStack[mStackTop--]);
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = v;
+    return 3;
+}
+
+s32 ScriptThread::func_020a3680(s32) {
+    s32 v = FindYakumono(gCharacterMgr, mStack[mStackTop--]);
+    mStackTop = mStackTop + 1;
+    mStack[mStackTop] = v;
+    return 3;
+}
+
+s32 ScriptThread::func_020a3600(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        Vec3 v = GetMapPointPosition(gScriptMgr, x);
+        SetWalkControl(gCharacterMgr, o, &v);
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3580(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        Vec3 v = GetMapPointPosition(gScriptMgr, x);
+        SetWalkControl(gCharacterMgr, o, &v);
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a353c(s32) {
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        func_02002e00(gCharacterMgr, o);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a34cc(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        CharacterMgr *t = gCharacterMgr;
+        SetTurnControl(t, o, GetEighthTurnHeading(x), 0x6488);
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a344c(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *t = gCharacterMgr;
+    Unk02003260A *u = FindCharacter(t, FindKind2Character(t, x));
+    if (o != 0 && u != 0) {
+        SetTurnToCharacterControl(gCharacterMgr, o, u, 0x6488);
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3448(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a33c8(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *t = gCharacterMgr;
+    Unk02003260A *u = FindCharacter(t, FindKind2Character(t, x));
+    if (o != 0 && u != 0) {
+        SetKeepTurnedControl(gCharacterMgr, o, u, 0x6488);
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a33c4(s32) {
+    return 3;
+}
+
+// While disabled, plain anim and heading changes do not show on the player's character.
+s32 ScriptThread::ScriptEnablePlayerAnimUpdates(s32) {
+    GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(1);
+    return 3;
+}
+
+s32 ScriptThread::ScriptDisablePlayerAnimUpdates(s32) {
+    GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(0);
+    return 3;
+}
+
+s32 ScriptThread::func_020a32f0(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        o->vfunc_134(GetEighthTurnHeading(x));
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3224(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *t = gCharacterMgr;
+    Unk02003260A *u = FindCharacter(t, FindKind2Character(t, x));
+    if (o != 0 && u != 0) {
+        Vec3 *q = o->vfunc_130();
+        Vec3 a;
+        a.x = q->x;
+        a.y = q->y;
+        a.z = q->z;
+        q = u->vfunc_130();
+        Vec3 b;
+        b.x = q->x;
+        b.y = q->y;
+        b.z = q->z;
+        SubtractFromVec(&b, &a);
+        NormalizeVec(&b);
+        o->vfunc_134(FX_Atan2(-b.x, -b.z));
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a3220(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a321c(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a30e8(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        s32 a = GetEighthTurnHeading(x);
+        Vec3 v;
+        __clear(&v, 12);
+        s32 c;
+        if (a >= 0) {
+            c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        } else {
+            c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        }
+        v.x = -c;
+        if (a < 0) {
+            a = -a;
+        }
+        v.z = -gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 w = *o->vfunc_130();
+        w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
+        w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(gCharacterMgr, o, &w);
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2fb4(s32) {
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        s32 a = o->vfunc_138() + 0x3244;
+        Vec3 v;
+        __clear(&v, 12);
+        s32 c;
+        if (a >= 0) {
+            c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        } else {
+            c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        }
+        v.x = -c;
+        if (a < 0) {
+            a = -a;
+        }
+        v.z = -gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 w = *o->vfunc_130();
+        w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
+        w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(gCharacterMgr, o, &w);
+        o->mUnk_418 = o->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2fb0(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a2fac(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a2f00(s32) {
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    s32 x = mStack[mStackTop--];
+    if (o != 0) {
+        switch (x) {
+            case 1:
+                mStack[++mStackTop] = o->vfunc_10();
+                break;
+            case 2: {
+                s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mUnk_9ee;
+                mStack[++mStackTop] = v;
+                break;
+            }
+            default:
+                mStack[++mStackTop] = 0;
+                break;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2eb8(s32) {
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        if (o->vfunc_b0() == 0) {
+            return 1;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2dfc(s32) {
+    s32 i;
+    s32 n;
+    s32 r;
+    s32 x = mStack[mStackTop--];
+    n = gGameData->mParties[mPartyIndex].mMemberCount;
+    i = 0;
+    r = -1;
+    for (; i < n; i++) {
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (o != 0 && o->vfunc_08() == 2 && o->vfunc_10() == x) {
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], o);
+            r = FindOrAddCharacterHandle(gCharacterMgr, o);
+            break;
+        }
+    }
+    mStack[++mStackTop] = r;
+    return 3;
+}
+
+s32 ScriptThread::func_020a2d88(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    Vec3 v = GetMapPointPosition(gScriptMgr, x);
+    s32 r = func_0200305c(gCharacterMgr, y, &v);
+    CharacterMgr *g = gCharacterMgr;
+    func_02002e00(g, FindCharacter(g, r));
+    mStack[++mStackTop] = r;
+    return 3;
+}
+
+s32 ScriptThread::func_020a2d4c(s32) {
+    Unk02003260A *q = FindCharacter(gCharacterMgr, func_02003128(gCharacterMgr, mStack[mStackTop--]));
+    if (q != 0 && q != 0) {
+        q->vfunc_04();
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2c84(s32) {
+    s32 i;
+    s32 r;
+    s32 n;
+    s32 x = mStack[mStackTop--];
+    i = 0;
+    r = -1;
+    n = gGameData->mParties[mPartyIndex].mMemberCount;
+    for (; i < n; i++) {
+        Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (o != 0 && o->vfunc_08() == 4 && o->vfunc_10() == x) {
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], o);
+            func_02002e00(gCharacterMgr, o);
+            r = FindOrAddCharacterHandle(gCharacterMgr, o);
+            break;
+        }
+    }
+    mStack[++mStackTop] = r;
+    return 3;
+}
+
+s32 ScriptThread::func_020a2c38(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 r = FindYakumono(gCharacterMgr, mStack[mStackTop--]);
+    if (r != -1) {
+        Unk02003260A *q = FindCharacter(gCharacterMgr, r);
+        if (q != 0) {
+            q->vfunc_c0(x);
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2c00(s32) {
+    s32 r = FindYakumono(gCharacterMgr, mStack[mStackTop--]);
+    s32 f = 0;
+    if (r != -1) {
+        f = 1;
+    }
+    mStack[++mStackTop] = f;
+    return 3;
+}
+
+s32 ScriptThread::func_020a2b8c(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    Vec3 v = GetMapPointPosition(gScriptMgr, x);
+    s32 r = func_02002fa4(gCharacterMgr, y, &v);
+    CharacterMgr *g = gCharacterMgr;
+    func_02002e00(g, FindCharacter(g, r));
+    mStack[++mStackTop] = r;
+    return 3;
+}
+
+s32 ScriptThread::func_020a2b68(s32) {
+    FadeInMainScreen(data_020f18c8, mStack[mStackTop--]);
+    return 3;
+}
+
+s32 ScriptThread::func_020a2b3c(s32) {
+    FadeInMainScreen(data_020f18c8, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
+    return 3;
+}
+
+s32 ScriptThread::func_020a2b1c(s32) {
+    return IsMainScreenFadeDone(data_020f18c8) ? 3 : 1;
+}
+
+s32 ScriptThread::func_020a2af8(s32) {
+    StartMainFadeToBlack(data_020f18c8, mStack[mStackTop--]);
+    return 3;
+}
+
+s32 ScriptThread::func_020a2acc(s32) {
+    StartMainFadeToBlack(data_020f18c8, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
+    return 3;
+}
+
+s32 ScriptThread::func_020a2aa8(s32) {
+    StartMainScreenFadeToWhite(data_020f18c8, mStack[mStackTop--]);
+    return 3;
+}
+
+s32 ScriptThread::func_020a2a7c(s32) {
+    StartMainScreenFadeToWhite(data_020f18c8, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
+    return 3;
+}
+
+s32 ScriptThread::func_020a2a3c(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    data_020f18c8->vfunc_16(mPartyIndex, y, x, 0);
+    return 3;
+}
+
+s32 ScriptThread::func_020a2a04(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    data_020f18c8->vfunc_18(mPartyIndex, y, x);
+    return 3;
+}
+
+s32 ScriptThread::func_020a29b0(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    Map *r = o->mUnk_2f8;
+    if (r != 0) {
+        StartShakePattern(&r->mUnk_1948, x);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2964(s32) {
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    Map *r = o->mUnk_2f8;
+    if (r != 0) {
+        StartShakePattern(&r->mUnk_1948, 0);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a28fc(s32) {
+    s32 f = 0;
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], f);
+    Map *r = o->mUnk_2f8;
+    if (r != 0) {
+        ScreenShake *t = &r->mUnk_1948;
+        if (t->mRandomShakeEnabled != 0 || t->mPatternId != 0) {
+            f = 1;
+        }
+    }
+    mStack[++mStackTop] = f;
+    return 3;
+}
+
+s32 ScriptThread::func_020a28e4(s32) {
+    func_02047960(gMapMgr);
+    return 3;
+}
+
+s32 ScriptThread::func_020a28ac(s32) {
+    s32 x = mStack[mStackTop--];
+    UnkStruct_02053f40 *r = data_020f18c8->vfunc_94(mPartyIndex);
+    r->func_02053b28(x);
+    return 3;
+}
+
+s32 ScriptThread::func_020a2848(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, y));
+    UnkStruct_02053f40 *r = data_020f18c8->vfunc_94(mPartyIndex);
+    if (q != 0 && r != 0) {
+        r->func_02053a20(q, x);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2844(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a27e0(s32) {
+    s32 x = mStack[mStackTop--];
+    Vec3 t = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
+    Vec3 v = t;
+    data_020f18c8->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
+    return 3;
+}
+
+s32 ScriptThread::func_020a2764(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (o != 0) {
+        Vec3 v = *o->vfunc_130();
+        data_020f18c8->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a26e8(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, y));
+    if (q != 0) {
+        Vec3 v = *q->vfunc_130();
+        data_020f18c8->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a26e4(s32) {
+    return 3;
+}
+
+s32 ScriptThread::func_020a26a8(s32) {
+    UnkStruct_02053f40 *r = data_020f18c8->vfunc_94(mPartyIndex);
+    if (r->mUnk_8c != r->mUnk_90) {
+        return 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptStartSoundSeqById(s32) {
+    data_020f18c8->vfunc_84(mStack[mStackTop--], 0);
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetBaseSoundSeq(s32) {
+    data_020f18c8->vfunc_83(mStack[mStackTop--], 0);
+    return 3;
+}
+
+s32 ScriptThread::ScriptStopCurrentSoundSeq(s32) {
+    data_020f18c8->vfunc_85(mStack[mStackTop--]);
+    return 3;
+}
+
+s32 ScriptThread::func_020a25f4(s32) {
+    u32 x = mStack[mStackTop--];
+    u32 y = mStack[mStackTop--];
+    SetVariable(gMissionState, y, x);
+    return 3;
+}
+
+s32 ScriptThread::func_020a25c4(s32) {
+    s32 r = GetVariable(gMissionState, mStack[mStackTop--]);
+    mStack[++mStackTop] = r;
+    return 3;
+}
+
+s32 ScriptThread::func_020a24c4(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, x));
+    CharacterMgr *h = gCharacterMgr;
+    Unk02003260A *r = FindCharacter(h, FindKind2Character(h, y));
+    if (o != 0 && q != 0 && r != 0) {
+        Vec3 v = *o->vfunc_130();
+        Vec3 w = *o->vfunc_130();
+        v.x = v.x - 0x4000;
+        v.z = v.z + 0x10000;
+        w.x = w.x + 0x2000;
+        w.z = w.z + 0x10000;
+        q->vfunc_128(&v);
+        r->vfunc_128(&w);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a23ac(s32) {
+    s32 x = mStack[mStackTop--];
+    s32 y = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, x));
+    CharacterMgr *h = gCharacterMgr;
+    Unk02003260A *r = FindCharacter(h, FindKind2Character(h, y));
+    if (o != 0 && q != 0 && r != 0) {
+        Vec3 v = *o->vfunc_130();
+        Vec3 w = *o->vfunc_130();
+        v.x = v.x - 0x4000;
+        v.z = v.z + 0x6000;
+        w.x = w.x + 0x2000;
+        w.z = w.z + 0x6000;
+        v.y = 0;
+        w.y = 0;
+        SetWalkControl(gCharacterMgr, q, &v);
+        SetWalkControl(gCharacterMgr, r, &w);
+        q->mUnk_418 = q->mUnk_418 | 2;
+        r->mUnk_418 = r->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2310(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, x));
+    if (o != 0 && q != 0) {
+        Vec3 v = *o->vfunc_130();
+        v.z = v.z + 0x10000;
+        q->vfunc_128(&v);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2268(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, x));
+    if (o != 0 && q != 0) {
+        Vec3 v = *o->vfunc_130();
+        v.z = v.z + 0x6000;
+        v.y = 0;
+        SetWalkControl(gCharacterMgr, q, &v);
+        q->mUnk_418 = q->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a21c8(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, x));
+    if (o != 0 && q != 0) {
+        Vec3 v = *o->vfunc_130();
+        v.x = v.x + 0x2000;
+        v.z = v.z - 0x2000;
+        q->vfunc_128(&v);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a212c(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, x));
+    if (o != 0 && q != 0) {
+        Vec3 v = *o->vfunc_130();
+        v.x = v.x - 0x10000;
+        q->vfunc_128(&v);
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2084(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    CharacterMgr *g = gCharacterMgr;
+    Unk02003260A *q = FindCharacter(g, FindKind2Character(g, x));
+    if (o != 0 && q != 0) {
+        Vec3 v = *o->vfunc_130();
+        v.x = v.x - 0x6000;
+        v.y = 0;
+        SetWalkControl(gCharacterMgr, q, &v);
+        q->mUnk_418 = q->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_020a2064(s32) {
+    func_0201f158(data_020f18c8, data_020f18d4);
+    return 3;
+}
+
+s32 ScriptThread::func_020a200c(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *q = FindCharacter(gCharacterMgr, FindKind2Character(gCharacterMgr, x));
+    AddPlayerCharacter(&gGameData->mParties[mPartyIndex], q, -1);
+    return 3;
+}
+
+s32 ScriptThread::func_020a1f6c(s32) {
+    s32 x = mStack[mStackTop--];
+    Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    Vec3 v = *o->vfunc_130();
+    Unk02003260A *q = FindCharacter(gCharacterMgr, SpawnKind2Character(gCharacterMgr, x, &v));
+    q->vfunc_134(0);
+    AddPlayerCharacter(&gGameData->mParties[mPartyIndex], q, -1);
+    return 3;
+}
+
+s32 ScriptThread::ScriptRemoveNpcMemberNoResult(s32) {
+    s32 count;
+    s32 npcId = mStack[mStackTop--];
+    s32 i;
+    count = gGameData->mParties[mPartyIndex].mMemberCount;
+    for (i = 0; i < count; i++) {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (member != NULL && member->vfunc_08() == 2 && npcId == member->vfunc_10()) {
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
+            break;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptHasPokemonMember(s32) {
+    s32 count;
+    BOOL found;
+    s32 i;
+    s32 species = mStack[mStackTop--];
+    count = gGameData->mParties[mPartyIndex].mMemberCount;
+    found = FALSE;
+    for (i = 0; i < count; i++) {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (member != NULL && member->vfunc_08() == 4 && species == member->vfunc_10()) {
+            found = TRUE;
+            break;
+        }
+    }
+    mStack[++mStackTop] = found;
+    return 3;
+}
+
+s32 ScriptThread::ScriptPlaceNpcAtMapPoint(s32) {
+    s32 pointId = mStack[mStackTop--];
+    s32 stackIndex = mStackTop--;
+    CharacterMgr *mgr = gCharacterMgr;
+    Unk02003260A *npc = FindCharacter(mgr, FindKind2Character(mgr, mStack[stackIndex]));
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+    npc->vfunc_128(&position);
+    return 3;
+}
+
+s32 ScriptThread::ScriptPlacePlayerAtMapPoint(s32) {
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[0], 0);
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+    player->vfunc_128(&position);
+    return 3;
+}
+
+s32 ScriptThread::ScriptHasNpcMember(s32) {
+    s32 count;
+    BOOL found;
+    s32 i;
+    s32 npcId = mStack[mStackTop--];
+    count = gGameData->mParties[mPartyIndex].mMemberCount;
+    found = FALSE;
+    for (i = 0; i < count; i++) {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (member != NULL && member->vfunc_08() == 2 && npcId == member->vfunc_10()) {
+            found = TRUE;
+            break;
+        }
+    }
+    mStack[++mStackTop] = found;
+    return 3;
+}
+
+s32 ScriptThread::ScriptPlayStreamSound(s32) {
+    PlayStream(gStreamSound, mStack[mStackTop--], 0);
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetCharacterScript(s32) {
+    s32 scriptId = mStack[mStackTop--];
+    SetCharacterScript(gCharacterMgr, FindCharacter(gCharacterMgr, mStack[mStackTop--]), scriptId);
+    return 3;
+}
+
+s32 ScriptThread::ScriptRemoveCharacterScript(s32) {
+    RemoveCharacterScript(gCharacterMgr, FindCharacter(gCharacterMgr, mStack[mStackTop--]));
+    return 3;
+}
+
+s32 ScriptThread::ScriptDeleteSpecies58Members(s32) {
+    s32 i = 0;
+    do {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (member != NULL && member->vfunc_08() == 4 && member->vfunc_10() == 0x3a) {
+            RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
+            if (member != NULL) {
+                member->vfunc_04();
+            }
+        } else {
+            i++;
+        }
+    } while (i < (s32) gGameData->mParties[mPartyIndex].mMemberCount);
+    return 3;
+}
+
+s32 ScriptThread::ScriptStartApproachAction(s32) {
+    s32 yakumonoId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    CharacterMgr *mgr = gCharacterMgr;
+    Unk02003260A *yakumono = FindCharacter(mgr, FindYakumono(mgr, yakumonoId));
+    if (character != NULL) {
+        character->vfunc_4c((s32) yakumono, 0);
+        character->vfunc_58();
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptWaitApproachAction(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character->vfunc_60() != 0) {
+        return 3;
+    }
+    return 1;
+}
+
+s32 ScriptThread::ScriptWaitActionControl(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL && character->vfunc_b0() == 0) {
+        return 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptWalkCharacterToMapPoint(s32) {
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+        SetWalkControl(gCharacterMgr, character, &position);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptRunCharacterToMapPoint(s32) {
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+        SetRunControl(gCharacterMgr, character, &position);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptKeepPlayerTurnedToCharacter(s32) {
+    s32 characterId = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
+    if (player != NULL && character != NULL) {
+        SetKeepTurnedControl(gCharacterMgr, player, character, 0x6488);
+        player->mUnk_418 = player->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetDirectionUnchecked(s32) {
+    s32 direction = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    character->vfunc_134(GetEighthTurnHeading(direction));
+    return 3;
+}
+
+s32 ScriptThread::ScriptStartShakePattern2(s32) {
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    if (map != NULL) {
+        StartShakePattern2(&map->mUnk_1948);
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptWaitScreenShake(s32) {
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    if (map != NULL) {
+        ScreenShake *shake = &map->mUnk_1948;
+        if (shake->mRandomShakeEnabled != 0 || shake->mPatternId != 0) {
+            return 1;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptWalkCharacterToPlayer(s32) {
+    s32 characterId = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
+    if (player != NULL && character != NULL) {
+        Vec3 position = *player->vfunc_130();
+        SetWalkControl(gCharacterMgr, character, &position);
+        character->mUnk_418 = character->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptDropValue(s32) {
+    mStackTop--;
+    return 3;
+}
+
+s32 ScriptThread::ScriptIsPartyMember(s32) {
+    s32 stackIndex = mStackTop--;
+    BOOL found = FALSE;
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[stackIndex]);
+    if (character != NULL) {
+        s32 count = gGameData->mParties[mPartyIndex].mMemberCount;
+        s32 i;
+        for (i = 0; i < count; i++) {
+            if (GetMemberCharacter(&gGameData->mParties[mPartyIndex], i) == character) {
+                found = TRUE;
+                break;
+            }
+        }
+    }
+    mStack[++mStackTop] = found;
+    return 3;
+}
+
+s32 ScriptThread::ScriptRemovePartyMember(s32) {
+    s32 count;
+    s32 i;
+    s32 characterId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
+    if (character != NULL) {
+        count = gGameData->mParties[mPartyIndex].mMemberCount;
+        for (i = 0; i < count; i++) {
+            Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+            if (member == character) {
+                RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
+                break;
+            }
+        }
+    }
+    mStack[++mStackTop] = characterId;
+    return 3;
+}
+
+s32 ScriptThread::ScriptDeletePartyMember(s32) {
+    s32 count;
+    s32 i;
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        count = gGameData->mParties[mPartyIndex].mMemberCount;
+        for (i = 0; i < count; i++) {
+            Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+            if (member == character) {
+                RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
+                break;
+            }
+        }
+        if (character != NULL) {
+            character->vfunc_04();
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetCharacterHeadingToPoint(s32) {
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        Vec3 *positionPointer = character->vfunc_130();
+        Vec3 position;
+        position.x = positionPointer->x;
+        position.y = positionPointer->y;
+        position.z = positionPointer->z;
+        Vec3 direction;
+        direction = GetMapPointPosition(gScriptMgr, pointId);
+        SubtractFromVec(&direction, &position);
+        NormalizeVec(&direction);
+        character->vfunc_134(FX_Atan2(-direction.x, -direction.z));
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptDeletePokemonMembers(s32) {
+    s32 i;
+    for (i = gGameData->mParties[mPartyIndex].mMemberCount - 1; i > 0; i--) {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (member != NULL && member->vfunc_08() == 4) {
+            s32 species = member->vfunc_10();
+            if (species != 0xbf && species != 0xc1) {
+                RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
+                if (member != NULL) {
+                    member->vfunc_04();
+                }
+            }
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptRequestCapture(s32) {
+    s32 captureValue = mStack[mStackTop--];
+    s32 requestValue = mStack[mStackTop--];
+    s32 characterId = mStack[mStackTop--];
+    Unk02003260A *character = NULL;
+    if (characterId != -1) {
+        character = FindCharacter(gCharacterMgr, characterId);
+    }
+    if (character != NULL) {
+        Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+        UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
+        UnkStruct_020f18c8 *modeMgr = data_020f18c8;
+        const Vec3 &lookAt = func_02053dd0(camera, map);
+        UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
+        request.mPartyIndex = mPartyIndex;
+        request.mPokemonCount = 1;
+        request.mPokemon.mUnk_00[0].mUnk_00 = character->vfunc_10();
+        request.mPokemon.mUnk_00[0].mUnk_09 = 1;
+        SetCharacterHandle(&request.mPokemon.mUnk_00[0].mUnk_0c, character);
+        request.mPokemon.mUnk_00[0].mUnk_04 = character->vfunc_138();
+        request.mPokemon.mUnk_00[0].mUnk_08 = (character->mUnk_418 & 0x1000000) != 0;
+        if (requestValue != 0) {
+            request.mUnk_02 = requestValue;
+        }
+        if (captureValue == -1) {
+            captureValue = 0x91003;
+        }
+        request.mUnk_20 = captureValue;
+        data_020f18c8->vfunc_53(&request);
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptRequestPairCapture(s32) {
+    s32 captureValue = mStack[mStackTop--];
+    s32 requestValue = mStack[mStackTop--];
+    s32 secondId = mStack[mStackTop--];
+    s32 firstId = mStack[mStackTop--];
+    Unk02003260A *first = NULL;
+    Unk02003260A *second;
+    if (firstId != -1) {
+        first = FindCharacter(gCharacterMgr, firstId);
+    }
+    second = NULL;
+    if (secondId != -1) {
+        second = FindCharacter(gCharacterMgr, secondId);
+    }
+    if (first == NULL) {
+        if (second == NULL) {
+            return 3;
+        }
+        first = second;
+        second = NULL;
+    }
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
+    UnkStruct_020f18c8 *modeMgr = data_020f18c8;
+    const Vec3 &lookAt = func_02053dd0(camera, map);
+    UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
+    request.mPartyIndex = mPartyIndex;
+    request.mPokemonCount = 1;
+    request.mPokemon.mUnk_00[0].mUnk_00 = first->vfunc_10();
+    request.mPokemon.mUnk_00[0].mUnk_09 = 1;
+    SetCharacterHandle(&request.mPokemon.mUnk_00[0].mUnk_0c, first);
+    request.mPokemon.mUnk_00[0].mUnk_04 = first->vfunc_138();
+    request.mPokemon.mUnk_00[0].mUnk_08 = (first->mUnk_418 & 0x1000000) != 0;
+    if (second != NULL) {
+        request.mPokemonCount = 2;
+        request.mPokemon.mUnk_00[1].mUnk_00 = second->vfunc_10();
+        request.mPokemon.mUnk_00[1].mUnk_09 = 1;
+        SetCharacterHandle(&request.mPokemon.mUnk_00[1].mUnk_0c, second);
+        request.mPokemon.mUnk_00[1].mUnk_04 = second->vfunc_138();
+        request.mPokemon.mUnk_00[1].mUnk_08 = (second->mUnk_418 & 0x1000000) != 0;
+    }
+    if (requestValue != 0) {
+        request.mUnk_02 = requestValue;
+    }
+    if (captureValue == -1) {
+        captureValue = 0x91003;
+    }
+    request.mUnk_20 = captureValue;
+    data_020f18c8->vfunc_53(&request);
+    return 3;
+}
+
+s32 ScriptThread::ScriptFindNearbyYakumono(s32) {
+    s32 maxDistance = mStack[mStackTop--];
+    s32 pointId = mStack[mStackTop--];
+    s32 yakumonoId = mStack[mStackTop--];
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+    mStack[++mStackTop] = FindNearbyYakumono(gCharacterMgr, yakumonoId, &position, maxDistance);
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetPlayerMapId(s32) {
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    s32 mapId = player->mUnk_2f8->mUnk_04;
+    mStack[++mStackTop] = mapId;
+    return 3;
+}
+
+s32 ScriptThread::ScriptShowMapWeatherKiri3(s32) {
+    s32 frames = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    SetMapWeatherKiri3(&player->mUnk_2f8->mUnk_0374, TRUE, frames);
+    return 3;
+}
+
+s32 ScriptThread::ScriptHideMapWeatherKiri3(s32) {
+    s32 frames = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    SetMapWeatherKiri3(&player->mUnk_2f8->mUnk_0374, FALSE, frames);
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetHelpDoneScriptByIndex(s32) {
+    s32 scriptId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL && character->vfunc_08() == 5) {
+        character->vfunc_c0(scriptId);
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetCharacterKind(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    mStack[++mStackTop] = character != NULL ? character->vfunc_08() : 0;
+    return 3;
+}
+
+s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
+    PokemonMemberRecord spawnData;
+    s32 species = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    spawnData.mSpecies = species;
+    spawnData.mPokemonFlags = 0;
+    spawnData.mPosition.mVec = *player->vfunc_130();
+    spawnData.mSpawnMapId = 0;
+    spawnData.mSpawnId = -1;
+    spawnData.mUnk_2c = 0;
+    spawnData.mKind = 1;
+    spawnData.mPlayerIndex = mPartyIndex;
+    spawnData.mUnk_2a = 0;
+    Unk02003260A *pokemon = SpawnPartyCharacter(
+        &gGameData->mParties[mPartyIndex], InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, 0, -1),
+        player->mUnk_2f8);
+    func_02002e00(gCharacterMgr, pokemon);
+    mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, pokemon);
+    return 3;
+}
+
+s32 ScriptThread::ScriptSpawnNpc(s32) {
+    s32 pointId = mStack[mStackTop--];
+    s32 npcId = mStack[mStackTop--];
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+    s32 index = SpawnKind2Character(gCharacterMgr, npcId, &position);
+    CharacterMgr *mgr = gCharacterMgr;
+    func_02002e00(mgr, FindCharacter(mgr, index));
+    mStack[++mStackTop] = index;
+    return 3;
+}
+
+s32 ScriptThread::ScriptCountPokemonMembers(s32) {
+    s32 species = mStack[mStackTop--];
+    s32 count = gGameData->mParties[mPartyIndex].mMemberCount;
+    s32 matches = 0;
+    s32 i;
+    for (i = 0; i < count; i++) {
+        Unk02003260A *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+        if (member != NULL && member->vfunc_08() == 4 && species == member->vfunc_10()) {
+            matches++;
+        }
+    }
+    mStack[++mStackTop] = matches;
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetCharacterTalkScript(s32) {
+    s32 scriptId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        character->mUnk_46c = scriptId;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptSpawnEffect(s32) {
+    s32 duration = mStack[mStackTop--];
+    s32 pointId = mStack[mStackTop--];
+    s32 effectId = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (player != NULL) {
+        Map *map = player->mUnk_2f8;
+        if (map != NULL) {
+            Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+            Unk0206a318C effect;
+            SetEffectHandle(
+                &effect, SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) duration, 0, 0, 6));
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
+    s32 loops = mStack[mStackTop--];
+    s32 pointId = mStack[mStackTop--];
+    s32 effectId = mStack[mStackTop--];
+    Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+    if (player != NULL) {
+        Map *map = player->mUnk_2f8;
+        if (map != NULL) {
+            Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+            Unk0206a318C effect;
+            SetEffectHandle(&effect, SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) loops, 0,
+                                                 0, EFFECT_END_ANIM_LOOPS));
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptClearCharacterTalkScript(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        character->mUnk_46c = 0;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptClearHelpDoneScriptByIndex(s32) {
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL && character->vfunc_08() == 5) {
+        character->vfunc_c0(0);
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptClearHelpDoneScript(s32) {
+    s32 index = FindYakumono(gCharacterMgr, mStack[mStackTop--]);
+    if (index != -1) {
+        Unk02003260A *yakumono = FindCharacter(gCharacterMgr, index);
+        if (yakumono != NULL) {
+            yakumono->vfunc_c0(0);
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::NopScriptCommandBB(s32) {
+    return 3;
+}
+
+s32 ScriptThread::ScriptTurnToEachOther(s32) {
+    s32 secondId = mStack[mStackTop--];
+    Unk02003260A *first = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Unk02003260A *second = FindCharacter(gCharacterMgr, secondId);
+    if (first != NULL && second != NULL) {
+        SetTurnToCharacterControl(gCharacterMgr, first, second, 0x6488);
+        SetTurnToCharacterControl(gCharacterMgr, second, first, 0x6488);
+        first->mUnk_418 = first->mUnk_418 | 2;
+        second->mUnk_418 = second->mUnk_418 | 2;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptWaitBothCharacterControls(s32) {
+    s32 secondId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL && character->vfunc_b0() == 0) {
+        return 1;
+    }
+    character = FindCharacter(gCharacterMgr, secondId);
+    if (character != NULL && character->vfunc_b0() == 0) {
+        return 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptResetCameraToPlayer(s32) {
+    s32 frames = mStack[mStackTop--];
+    data_020f18c8->vfunc_95(mPartyIndex, frames);
+    return 3;
+}
+
+s32 ScriptThread::ScriptCameraToCharacter(s32) {
+    s32 isFollowing = mStack[mStackTop--];
+    s32 frames = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
+        if (isFollowing != 0) {
+            camera->func_02053a20(character, frames);
+        } else {
+            Vec3 position = *character->vfunc_130();
+            camera->func_02053adc(&position, frames);
+        }
+    }
+    return 3;
+}
+
+#define SCRIPT_PLAYER_VALUE_HP 1
+#define SCRIPT_PLAYER_VALUE_HP_MAX 2
+#define SCRIPT_PLAYER_VALUE_HP_LOST 3
+#define SCRIPT_PLAYER_VALUE_REVIVES 4
+#define SCRIPT_PLAYER_VALUE_REVIVES_MAX 5
+#define SCRIPT_PLAYER_VALUE_REVIVES_USED 6
+// What a position is read from, by selector
+#define SCRIPT_POSITION_CHARACTER 1
+#define SCRIPT_POSITION_MAP_POINT 3
+// The coordinate a script reads, by selector
+#define SCRIPT_COORDINATE_X 100
+#define SCRIPT_COORDINATE_Z 101
+#define SCRIPT_COORDINATE_Y 102
+
+s32 ScriptThread::ScriptGetParam(s32) {
+    s32 paramIndex = mStack[mStackTop--];
+    mStack[++mStackTop] = GetScriptParam(mScriptMgr, paramIndex);
+    return 3;
+}
+
+s32 ScriptThread::ScriptFreezeWithLimitsRestored(s32) {
+    ((ModeMgr *) data_020f18c8)->func_0201e834(FALSE);
+    data_020f18c8->vfunc_49(TRUE);
+    return 3;
+}
+
+s32 ScriptThread::ScriptUnfreezeWithLimitsRaised(s32) {
+    data_020f18c8->vfunc_49(FALSE);
+    ((ModeMgr *) data_020f18c8)->func_0201e834(TRUE);
+    data_020f18c8->vfunc_105(0);
+    func_020a5320(mPartyIndex, TRUE);
+    return 3;
+}
+
+s32 ScriptThread::ScriptPushMapPoint(s32) {
+    s32 cellY = mStack[mStackTop--];
+    s32 cellX = mStack[mStackTop--];
+    mStack[++mStackTop] =
+        PushMapPoint(gScriptMgr, cellX, cellY,
+                     GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mStack[74]);
+    return 3;
+}
+
+s32 ScriptThread::ScriptPushOffsetMapPoint(s32) {
+    s32 offsetY = mStack[mStackTop--];
+    s32 offsetX = mStack[mStackTop--];
+    Vec3 base = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
+    mStack[++mStackTop] =
+        PushMapPointAtPosition(gScriptMgr, base, offsetX, offsetY,
+                               GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mStack[74]);
+    return 3;
+}
+
+s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
+    s32 offsetY = mStack[mStackTop--];
+    s32 offsetX = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        Vec3 position = *character->vfunc_130();
+        if (character->mUnk_2f8 != NULL) {
+            mStack[++mStackTop] = PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY,
+                                                         character->mUnk_2f8->mUnk_04, mStack[74]);
+        } else {
+            mStack[++mStackTop] = 0;
+        }
+    } else {
+        mStack[++mStackTop] = 0;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetMapPointX(s32) {
+    Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
+    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_19ec;
+    mStack[++mStackTop] = (point.x - origin.x) >> 9;
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetMapPointY(s32) {
+    Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
+    Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_19ec;
+    mStack[++mStackTop] = (point.y - origin.y) >> 9;
+    return 3;
+}
+
+s32 ScriptThread::ScriptResetTrail(s32) {
+    ResetTrail(&gGameData->mParties[mPartyIndex]);
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetPlayerHpOrRevives(s32) {
+    s32 selector = mStack[mStackTop--];
+    s32 value = 0;
+    switch (selector) {
+        case 0:
+            break;
+        case SCRIPT_PLAYER_VALUE_HP:
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mHp;
+            break;
+        case SCRIPT_PLAYER_VALUE_HP_MAX:
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mHpMax;
+            break;
+        case SCRIPT_PLAYER_VALUE_HP_LOST: {
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            value = record->mHpMax - record->mHp;
+            break;
+        }
+        case SCRIPT_PLAYER_VALUE_REVIVES:
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mReviveCount;
+            break;
+        case SCRIPT_PLAYER_VALUE_REVIVES_MAX:
+            value = (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex])->mReviveMax;
+            break;
+        case SCRIPT_PLAYER_VALUE_REVIVES_USED: {
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            value = record->mReviveMax - record->mReviveCount;
+            break;
+        }
+    }
+    mStack[++mStackTop] = value;
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetPlayerHpOrRevives(s32) {
+    s32 selector = mStack[mStackTop--];
+    s32 value = mStack[mStackTop--];
+    switch (selector) {
+        case 0:
+        case SCRIPT_PLAYER_VALUE_HP_MAX:
+        case SCRIPT_PLAYER_VALUE_HP_LOST:
+        case SCRIPT_PLAYER_VALUE_REVIVES_MAX:
+            break;
+        case SCRIPT_PLAYER_VALUE_HP: {
+            if (value == -1) {
+                GameData *game = gGameData;
+                PlayerRecord *record = game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex];
+                SetHp(record, record->mHpMax);
+            } else {
+                GameData *game = gGameData;
+                SetHp(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex], value);
+            }
+            GameData *game = gGameData;
+            func_02070884(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHp);
+            game = gGameData;
+            func_02070878(data_020f4724, (game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex])->mHpMax);
+            break;
+        }
+        case SCRIPT_PLAYER_VALUE_REVIVES: {
+            if (value == -1) {
+                GameData *game = gGameData;
+                PlayerRecord *record = game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex];
+                SetReviveCount(record, record->mReviveMax);
+            } else {
+                GameData *game = gGameData;
+                SetReviveCount(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex], value);
+            }
+            break;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetCharacterIdOrIndex(s32) {
+    s32 value = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, value);
+    if (character != NULL) {
+        if (value < 0x5000) {
+            s32 characterId = character->mUnk_478;
+            mStack[++mStackTop] = characterId;
+        } else {
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+        }
+    } else {
+        mStack[++mStackTop] = 0;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetCharacterId(s32) {
+    s32 characterId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    if (character != NULL) {
+        character->mUnk_478 = characterId;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptRandomBelow(s32) {
+    s32 limit = mStack[mStackTop--];
+    mStack[++mStackTop] = RandomBelow(&gMapMgr->mUnk_04, limit);
+    return 3;
+}
+
+s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
+    s64 characterId = mStack[mStackTop--];
+    s32 pointId = mStack[mStackTop--];
+    s32 species = mStack[mStackTop--];
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
+    s32 index = func_0200305c(gCharacterMgr, species, &position);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, index);
+    if (character != NULL) {
+        character->mUnk_478 = characterId;
+        func_02002e00(gCharacterMgr, character);
+    }
+    mStack[++mStackTop] = index;
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetPartnerSpecies(s32) {
+    GameData *game = gGameData;
+    mStack[++mStackTop] = func_020194f4(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex]);
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetOwnerIndex(s32) {
+    Unk02003260A *owner = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
+    if (owner != 0) {
+        Unk02003260A *ownerAgain = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
+        mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, ownerAgain);
+    } else {
+        mStack[++mStackTop] = -1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptFindCharacterIndex(s32) {
+    s32 value = mStack[mStackTop--];
+    Unk02003260A *character = value < 0x5000 ? 0 : FindCharacter(gCharacterMgr, value);
+    if (character != NULL) {
+        mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+    } else {
+        mStack[++mStackTop] = -1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetCoordinate(s32) {
+    s32 coordinate = mStack[mStackTop--];
+    s32 targetId = mStack[mStackTop--];
+    s32 source = mStack[mStackTop--];
+    s32 x;
+    s32 y;
+    s32 z;
+    switch (source) {
+        case SCRIPT_POSITION_CHARACTER: {
+            Unk02003260A *character = FindCharacter(gCharacterMgr, targetId);
+            if (character != NULL) {
+                Vec3 *position = character->vfunc_130();
+                x = position->x;
+                y = position->y;
+                z = position->z;
+            } else {
+                mStack[++mStackTop] = 0;
+                return 3;
+            }
+            break;
+        }
+        case SCRIPT_POSITION_MAP_POINT: {
+            Vec3 point;
+            point = GetMapPointPosition(gScriptMgr, targetId);
+            x = point.x;
+            y = point.y;
+            z = point.z;
+            break;
+        }
+        default:
+            ++mStackTop;
+            mStack[mStackTop] = 0;
+            return 3;
+    }
+    if (coordinate == SCRIPT_COORDINATE_X) {
+        mStack[++mStackTop] = x >> 9;
+    } else if (coordinate == SCRIPT_COORDINATE_Z) {
+        mStack[++mStackTop] = z >> 9;
+    } else if (coordinate == SCRIPT_COORDINATE_Y) {
+        mStack[++mStackTop] = y >> 9;
+    } else {
+        mStack[++mStackTop] = 0;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
+    s32 operand;
+    PokemonMemberRecord spawnData;
+    Vec3 fromPosition;
+    Vec3 toPosition;
+    Vec3 position;
+    Vec3 pointCopy;
+    Vec3 pointPosition;
+    s32 subCommand = mStack[mStackTop--];
+    operand = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, operand);
+    if (character == NULL) {
+        mStack[++mStackTop] = 0;
+        return 3;
+    }
+    switch (subCommand) {
+        case 1:
+            if (mStack[mStackTop--] != 0) {
+                character->mUnk_418 |= 0x00080000;
+            } else {
+                character->mUnk_418 &= 0xfff7ffff;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        case 2:
+            mStack[++mStackTop] = (character->mUnk_418 & 0x00080000) == 0 ? 1 : 0;
+            break;
+        case 3:
+            if (character != NULL) {
+                mStack[++mStackTop] = 1;
+                break;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        case 4:
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(TRUE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 5:
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(FALSE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 6:
+            character->vfunc_bc(TRUE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 7:
+            character->vfunc_bc(FALSE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 8:
+            func_02003d4c(character, FALSE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 9:
+            func_02003d4c(character, TRUE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 10:
+            character->mUnk_418 |= 0x00800000;
+            mStack[++mStackTop] = 0;
+            break;
+        case 11:
+            if (character->vfunc_08() == 3) {
+                UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+                spawnData.mSpecies = character->vfunc_10();
+                spawnData.mPokemonFlags = 0;
+                spawnData.mPosition.mVec = *character->vfunc_130();
+                spawnData.mSpawnMapId = character->vfunc_2c();
+                spawnData.mSpawnId = character->vfunc_28();
+                spawnData.mUnk_2c = 0;
+                spawnData.mKind = 1;
+                spawnData.mPlayerIndex = mPartyIndex;
+                spawnData.mUnk_2a = 0;
+                s32 characterId = character->mUnk_478;
+                if (character != NULL) {
+                    character->vfunc_04();
+                }
+                character = SpawnPartyCharacter(
+                    &gGameData->mParties[mPartyIndex],
+                    InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, characterId, -1),
+                    leader->mUnk_2f8);
+                func_02002e00(gCharacterMgr, character);
+                mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+                break;
+            }
+            AddPlayerCharacter(&gGameData->mParties[mPartyIndex], character, -1);
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+            break;
+        case 12:
+            mStack[++mStackTop] = character->vfunc_24();
+            break;
+        case 13:
+            character->mUnk_418 |= 0x00010000;
+            mStack[++mStackTop] = 0;
+            break;
+        case 14:
+            character->mUnk_418 &= 0xfffeffff;
+            mStack[++mStackTop] = 0;
+            break;
+        case 15:
+            SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, TRUE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 16:
+            SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, FALSE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 17: {
+            Unk02003260A *other = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (character != NULL && other != NULL) {
+                fromPosition = *character->vfunc_130();
+                toPosition = *other->vfunc_130();
+                s32 distance = VEC_Distance(&fromPosition, &toPosition) >> 9;
+                mStack[++mStackTop] = distance;
+                break;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 18:
+            if (mStack[mStackTop--] != 0) {
+                character->mUnk_418 &= 0xffdfffff;
+            } else {
+                character->mUnk_418 |= 0x00200000;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        case 19:
+            mStack[++mStackTop] = func_02003e48(character);
+            break;
+        case 20:
+            if (mStack[mStackTop--] != 0) {
+                character->mUnk_418 |= 0x00400000;
+            } else {
+                character->mUnk_418 &= 0xffbfffff;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        case 21:
+            mStack[++mStackTop] = (character->mUnk_418 & 0x00400000) != 0 ? 1 : 0;
+            break;
+        case 22:
+            StartYakumonoReactionByIndex((Yakumono *) character, 0, -1);
+            func_02002e6c(gCharacterMgr, character);
+            mStack[++mStackTop] = 0;
+            break;
+        case 28:
+            StartYakumonoReactionByIndex((Yakumono *) character, mStack[mStackTop--], -1);
+            func_02002e6c(gCharacterMgr, character);
+            mStack[++mStackTop] = 0;
+            break;
+        case 23:
+            position = *character->vfunc_130();
+            position.y = mStack[mStackTop--] << 9;
+            character->vfunc_128(&position);
+            mStack[++mStackTop] = 0;
+            break;
+        case 24:
+            func_02002e6c(gCharacterMgr, character);
+            if (character->vfunc_d4() != 0) {
+                character->vfunc_d0();
+            }
+            character->vfunc_70();
+            mStack[++mStackTop] = 0;
+            break;
+        case 25:
+            func_02002e6c(gCharacterMgr, character);
+            if (character->vfunc_d4() != 0) {
+                character->vfunc_d0();
+            }
+            character->vfunc_74();
+            mStack[++mStackTop] = 0;
+            break;
+        case 26:
+            if (character->vfunc_78() == 0) {
+                return 1;
+            }
+            mStack[++mStackTop] = 1;
+            break;
+        case 27: {
+            s32 removedCount = 0;
+            s32 i = gGameData->mParties[mPartyIndex].mMemberCount - 1;
+            for (; i > 0; i--) {
+                UnkStruct_02007bc4 *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
+                if (member != NULL && member->vfunc_08() == 4) {
+                    s32 species = member->vfunc_10();
+                    if (species != 0xbf && species != 0xc1 && species == operand) {
+                        RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
+                        removedCount++;
+                        if (member != NULL) {
+                            member->vfunc_04();
+                        }
+                    }
+                }
+            }
+            mStack[++mStackTop] = removedCount;
+            break;
+        }
+        case 29:
+            if (character->vfunc_e8() == 1) {
+                return 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        case 30:
+            StartYakumonoAnim((Yakumono *) character, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
+            break;
+        case 31:
+            if (IsYakumonoAnimFinished((Yakumono *) character) == 1) {
+                return 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        case 32:
+            pointPosition = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
+            pointCopy = pointPosition;
+            CopyVec(&position, &pointCopy);
+            SetRunSpeedControl(gCharacterMgr, character, &position, mStack[mStackTop--] << 16);
+            character->mUnk_418 |= 2;
+            mStack[++mStackTop] = 0;
+            break;
+        case 33:
+            data_020f18c8->vfunc_102(mStack[mStackTop--] != 0 ? TRUE : FALSE);
+            mStack[++mStackTop] = 0;
+            break;
+        case 34:
+            character->mUnk_4f4 = mStack[mStackTop--] != 0 ? TRUE : FALSE;
+            mStack[++mStackTop] = 0;
+            break;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptStartCharacterApproach(s32) {
+    s32 secondId = mStack[mStackTop--];
+    Unk02003260A *first = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+    Unk02003260A *second = FindCharacter(gCharacterMgr, secondId);
+    if (first != NULL && second != NULL) {
+        first->vfunc_4c((s32) second, 0);
+        first->vfunc_58();
+    }
+    return 3;
+}
+
+// Shows one of two messages for a character and waits until the window is done.
+s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
+    s32 useAltText = mStack[mStackTop--];
+    s32 textId = mStack[mStackTop--];
+    s32 altTextId = mStack[mStackTop--];
+    s32 speakerId = mStack[mStackTop--];
+    if (isWaiting == 0) {
+        Unk02003260A *speaker = FindCharacter(gCharacterMgr, speakerId);
+        if (speaker != NULL) {
+            speaker->mUnk_418 &= 0xfffffc1f;
+            speaker->mUnk_418 |= 0x100;
+            MessageWindow *oldWindow = mMessageWindow;
+            if (oldWindow != NULL) {
+                delete oldWindow;
+            }
+            if (useAltText != 0) {
+                mMessageWindow = ShowCharacterMessage(1, speakerId, altTextId);
+            } else {
+                mMessageWindow = ShowCharacterMessage(1, speakerId, textId);
+            }
+            if ((mMessageWidth | mMessageLines) != 0) {
+                mMessageWindow->func_02099b80(mMessageLines, mMessageWidth);
+                mMessageWidth = 0;
+                mMessageLines = 0;
+            }
+            if (mMessagePosition == 0) {
+                MessageWindow *window = mMessageWindow;
+                window->mUnk_51 = 2;
+                window->mUnk_52 = 1;
+            }
+        }
+        return 1;
+    }
+    u8 windowBits = mMessageWindow->mUnk_4d;
+    if ((windowBits & 2) <= 0 && (windowBits & 8) <= 0) {
+        return 1;
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
+    s32 operation = mStack[mStackTop--];
+    switch (operation) {
+        case 0: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            s32 v = x != 0;
+            data_020f18c8->vfunc_70(mPartyIndex, mStack[mStackTop--], y, v);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+
+        case 1: {
+            s32 v = data_020f18c8->vfunc_71(mPartyIndex) != 0 ? 1 : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+
+        case 2: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            data_020f18c8->vfunc_72(mPartyIndex, y, x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+
+        case 3: {
+            s32 v = data_020f18c8->vfunc_73(mPartyIndex) != 0 ? 1 : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+    }
+
+    return 3;
+}
+
+s32 ScriptThread::ScriptGetCaptureResult(s32) {
+    s32 operation = mStack[mStackTop--];
+    Unk020346f0H *record = data_020f18c8->vfunc_54(0);
+    s32 result = 0;
+    switch (operation) {
+        case 0:
+            result = record->mUnk_06;
+            break;
+        case 1:
+            result = record->mUnk_08;
+            break;
+        case 2:
+            result = record->mUnk_0a;
+            break;
+        case 3: {
+            s32 x = mStack[mStackTop--];
+            s32 i = 0;
+            s32 n = record->mUnk_06;
+            for (; i < n; i++) {
+                if (x == record->mUnk_10[i].mUnk_00) {
+                    result++;
+                }
+            }
+            break;
+        }
+        case 4: {
+            s32 n;
+            s32 i = 0;
+            n = record->mUnk_06;
+            for (; i < n; i++) {
+                if (record->mUnk_10[i].mUnk_04 != 0) {
+                    result++;
+                }
+            }
+            break;
+        }
+        case 5: {
+            s32 n;
+            s32 x = mStack[mStackTop--];
+            s32 i = 0;
+            n = record->mUnk_06;
+            for (; i < n; i++) {
+                if (record->mUnk_10[i].mUnk_04 != 0) {
+                    if (x == record->mUnk_10[i].mUnk_00) {
+                        result++;
+                    }
+                }
+            }
+            break;
+        }
+        case 6:
+            result = record->mUnk_0c;
+            break;
+    }
+    mStack[++mStackTop] = result;
+    return 3;
+}
+
+s32 ScriptThread::ScriptExecCapture(s32) {
+    s32 operation = mStack[mStackTop--];
+    switch (operation) {
+        case 0: {
+            s32 v = AddPokemonEntryOrReset(gScriptMgr, mStack[mStackTop--]);
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 1: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            RequestListedCapture(gScriptMgr, mPartyIndex, y, x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 2:
+            gScriptMgr->mCaptureFlags |= mStack[mStackTop--];
+            ++mStackTop;
+            mStack[mStackTop] = 0;
+            break;
+        case 3: {
+            s32 v = AddSpeciesEntry(gScriptMgr, mStack[mStackTop--]);
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 4: {
+            s32 x = mStack[mStackTop--];
+            gScriptMgr->mUnk_458 = x;
+            ++mStackTop;
+            mStack[mStackTop] = 0;
+            break;
+        }
+        case 5: {
+            Unk02003260A *p = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (p != NULL) {
+                gScriptMgr->mUnk_460 = p->vfunc_30();
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 6: {
+            s32 x = mStack[mStackTop--];
+            gScriptMgr->mUnk_464 = x;
+            ++mStackTop;
+            mStack[mStackTop] = 0;
+            break;
+        }
+        case 7: {
+            s32 x = mStack[mStackTop--];
+            gScriptMgr->mUnk_468 = x;
+            ++mStackTop;
+            mStack[mStackTop] = 0;
+            break;
+        }
+        case 8: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_75(mPartyIndex, x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 9: {
+            s32 x = mStack[mStackTop--];
+            gScriptMgr->mUnk_45c = x;
+            ++mStackTop;
+            mStack[mStackTop] = 0;
+            break;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::ScriptSetMessagePosition(s32) {
+    mMessagePosition = mStack[mStackTop--];
+    return 3;
+}
+
+s32 ScriptThread::ScriptExecCharacterScript(s32) {
+    s32 operation = mStack[mStackTop--];
+    s32 value = mStack[mStackTop--];
+    s32 lookupId = mStack[mStackTop--];
+    switch (operation) {
+        case 0: {
+            s32 x = FindYakumono(gCharacterMgr, lookupId);
+            if (x != -1) {
+                Unk02003260A *p = FindCharacter(gCharacterMgr, x);
+                if (p != NULL) {
+                    p->vfunc_c0(value);
+                }
+            }
+            break;
+        }
+        case 1: {
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
+            if (p != NULL) {
+                if (p->vfunc_08() == 5) {
+                    p->vfunc_c0(value);
+                }
+            }
+            break;
+        }
+        case 2: {
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
+            if (p != NULL) {
+                p->mUnk_46c = value;
+            }
+            break;
+        }
+        case 3: {
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
+            if (p != NULL) {
+                RemoveCharacterScript(gCharacterMgr, p);
+            }
+            break;
+        }
+        case 4: {
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
+            if (p != NULL) {
+                SetCharacterScript(gCharacterMgr, p, CHARACTER_SCRIPT_WAIT);
+            }
+            break;
+        }
+        case 5: {
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
+            if (p != NULL) {
+                SetCharacterScript(gCharacterMgr, p, value);
+            }
+            break;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_0209e674(s32 b) {
+    switch (mStack[mStackTop--]) {
+        case 0: {
+            s32 v = gGameData->mParties[mPartyIndex].mMemberCount;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 30: {
+            u32 x = mStack[mStackTop--];
+            mStackTop--;
+            Party *p = &gGameData->mParties[mPartyIndex];
+            if (x > p->mMemberCount) {
+                mStack[++mStackTop] = -1;
+                break;
+            }
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, GetMemberCharacter(p, x));
+            break;
+        }
+        case 1: {
+            s32 x = mStack[mStackTop--];
+            s32 y = GetSpeciesNo(x);
+            SetZukanEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], y);
+            func_020709e4(data_020f4724, 6, x, y, 0);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 38: {
+            s32 v = GetSpeciesNo(mStack[mStackTop--]);
+            SetZukanEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 2: {
+            s32 v = GetSpeciesNo(mStack[mStackTop--]);
+            SetZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 36: {
+            s32 v = GetSpeciesNo(mStack[mStackTop--]);
+            ClearZukanEntry(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 3: {
+            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
+            func_02019214(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 4: {
+            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
+            func_02019210(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 5: {
+            s32 v = 24 - gGameData->mParties[mPartyIndex].mMemberCount;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 6: {
+            s32 v = gMissionData->mUnk_000;
+            if (v >= 0x1000) {
+                s32 t = v - 0x1000;
+                if (t < 0) {
+                    t = 0;
+                }
+                v = gMissionData->mScenarioList[t].mUnk_2a;
+            }
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 7: {
+            s32 v = GetSpeciesNo(mStack[mStackTop--]);
+            mStack[++mStackTop] =
+                IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            break;
+        }
+        case 8: {
+            s32 v = GetSpeciesNo(mStack[mStackTop--]);
+            mStack[++mStackTop] =
+                IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            break;
+        }
+        case 9: {
+            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
+            mStack[++mStackTop] =
+                IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            break;
+        }
+        case 10: {
+            s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
+            mStack[++mStackTop] =
+                IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            break;
+        }
+        case 11:
+            mStack[++mStackTop] = 0;
+            break;
+        case 12:
+            if (gScriptMgr->mUnk_2c == 0) {
+                gScriptMgr->mUnk_2c = RandomBelow(&gMapMgr->mUnk_04, 0x00010000);
+            }
+            {
+                s32 v = gScriptMgr->mUnk_2c;
+                mStack[++mStackTop] = v;
+            }
+            break;
+        case 13:
+            mStack[++mStackTop] = 19;
+            break;
+        case 14: {
+            s32 n = 0;
+            s32 i = 0;
+            for (; i < 214; i++) {
+                if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], i) !=
+                    0) {
+                    n++;
+                }
+            }
+            mStack[++mStackTop] = n;
+            break;
+        }
+        case 15: {
+            s32 n = 0;
+            s32 i = 0;
+            for (; i < 214; i++) {
+                if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex],
+                                           i) != 0) {
+                    n++;
+                }
+            }
+            mStack[++mStackTop] = n;
+            break;
+        }
+        case 16:
+            mStack[++mStackTop] = GetScriptPlayStat(mStack[mStackTop--]);
+            break;
+        case 17:
+            mUnk_164 = mStack[mStackTop--];
+            mStack[++mStackTop] = 0;
+            break;
+        case 18: {
+            s32 v = GetScriptParam(mScriptMgr, mUnk_164 + mStack[mStackTop--]);
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 19:
+            data_020f18c8->vfunc_74(mPartyIndex, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
+            break;
+        case 20:
+            data_020f18c8->vfunc_96(0, 0);
+            mStack[++mStackTop] = 0;
+        case 21:
+            if (data_020f18c8->vfunc_97() == 0) {
+                return 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        case 42:
+            data_020f18c8->vfunc_96(0, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
+            break;
+        case 22: {
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (o != 0) {
+                PolygonEffectRef r;
+                SpawnRepeatingParticleEffect(&r, gPolygonEffectMgr, o, mStack[mStackTop--]);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 23:
+            RequestScriptMode(mStack[mStackTop--], mPartyIndex);
+            mStack[++mStackTop] = 0;
+            break;
+        case 24:
+            data_020f18c8->vfunc_100(mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
+            break;
+        case 25: {
+            s32 x = mStack[mStackTop--];
+            if (b == 0) {
+                SetDemoPenEnabled(gInputMgr, 1);
+                StartDemoPen(gInputMgr, x);
+                return 1;
+            }
+            if (IsDemoPenFinished(gInputMgr) == 0) {
+                return 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 26:
+            SetDemoPenEnabled(gInputMgr, 0);
+            mStack[++mStackTop] = 0;
+            break;
+        case 27:
+            data_020f18c8->vfunc_101(mStack[mStackTop--] != 0 ? 1 : 0);
+            mStack[++mStackTop] = 0;
+            break;
+        case 28:
+            data_020f18c8->vfunc_105(mStack[mStackTop--] != 0 ? 1 : 0);
+            mStack[++mStackTop] = 0;
+            break;
+        case 29: {
+            s32 x = mStack[mStackTop--];
+            mStack[++mStackTop] = 0;
+            if (b == 0) {
+                MessageWindow *p = mMessageWindow;
+                if (p != 0) {
+                    if (p != 0) {
+                        p->~MessageWindow();
+                        ::operator delete(p);
+                    }
+                }
+                mMessageWindow = ShowCharacterMessage(2, 0, x);
+                s32 c = mMessageLines;
+                s32 d = mMessageWidth;
+                if ((d | c) != 0) {
+                    mMessageWindow->func_02099b80(c, d);
+                    mMessageWidth = 0;
+                    mMessageLines = 0;
+                }
+                data_020f18c8->vfunc_96(0, 0);
+                return 1;
+            }
+            if (data_020f18c8->vfunc_97() == 0) {
+                break;
+            }
+            return 1;
+        }
+        case 31:
+            data_020f18c8->vfunc_106(mStack[mStackTop--] != 0 ? 1 : 0);
+            mStack[++mStackTop] = 0;
+            break;
+        case 32: {
+            Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+            MenuMgr *t = data_020f4724;
+            func_02070c4c(t, o->vfunc_2c());
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 33:
+            func_02070950(data_020f4724);
+            mStack[++mStackTop] = 0;
+            break;
+        case 34:
+            data_020f18c8->vfunc_36(mPartyIndex, mStack[mStackTop--] != 0 ? 1 : 0);
+            mStack[++mStackTop] = 0;
+            break;
+        case 35: {
+            if (b == 0) {
+                func_02070aac(data_020f4724, 17, 128, 96, 0);
+                return 1;
+            }
+            s32 v = data_020f4724->mUnk_09c != 0 ? data_020f4724->mUnk_09c->func_v19() : -1;
+            if (v == -1) {
+                return 1;
+            }
+            mStack[++mStackTop] = v;
+            return 3;
+        }
+        case 37: {
+            SetMenuStatus(&gGameData->mParties[mPartyIndex]);
+            s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPartnerGaugeMax - 1;
+            MenuMgr *t = data_020f4724;
+            if (v >= 0) {
+                StartHpGaugePartnerHop(OFFSET_PTR(InfoHpGauge, t, 0xb4), v);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 39: {
+            s32 x = mStack[mStackTop--];
+            if (x == 1) {
+                func_02070aac(data_020f4724, 2, 128, 96, 0);
+            } else {
+                func_02070950(data_020f4724);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 40: {
+            s32 x = mStack[mStackTop--];
+            if (x == 0) {
+                ClearStampState(gGameData);
+            } else if (x == 1) {
+                SetStampDate(gGameData);
+            } else if (x == 2) {
+                SetStampSent(gGameData);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 41:
+            if (IsStampUndated(gGameData) != 0) {
+                mStack[++mStackTop] = 0;
+                break;
+            }
+            if (IsStampDated(gGameData) != 0) {
+                mStack[++mStackTop] = 1;
+                break;
+            }
+            if (IsStampSent(gGameData) != 0) {
+                mStack[++mStackTop] = 2;
+                break;
+            }
+            mStack[++mStackTop] = -1;
+            break;
+        default:
+            mStack[++mStackTop] = 0;
+            break;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_0209dfa0(s32 b) {
+    switch (mStack[mStackTop--]) {
+        case 0: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            MissionState *d = gMissionState;
+            d->mUnk_18 = x;
+            d->mUnk_1c = y;
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 1: {
+            s32 x = mStack[mStackTop--];
+            gMissionState->mUnk_20 = x;
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 2: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            s32 x = mStack[mStackTop--];
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 0 ? 1 : 0) : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 3: {
+            s32 x = mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            if (x > 0x1000) {
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 0;
+                SetProgressVariable(r);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 4: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            s32 x = mStack[mStackTop--];
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 1 ? 1 : 0) : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 5: {
+            s32 x = mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            if (x > 0x1000) {
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 1;
+                SetProgressVariable(r);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 6: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            s32 x = mStack[mStackTop--];
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 2 ? 1 : 0) : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 7: {
+            s32 x = mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            if (x > 0x1000) {
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 2;
+                SetProgressVariable(r);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 8: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            s32 x = mStack[mStackTop--];
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 3 ? 1 : 0) : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 9: {
+            s32 x = mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            if (x > 0x1000) {
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 3;
+                SetProgressVariable(r);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 10: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            s32 x = mStack[mStackTop--];
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 4 ? 1 : 0) : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 11: {
+            s32 x = mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            if (x > 0x1000) {
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 4;
+                SetProgressVariable(r);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 12: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            s32 x = mStack[mStackTop--];
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 5 ? 1 : 0) : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 13: {
+            s32 x = mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            if (x > 0x1000) {
+                r->mMissionRecords[x - 0x1000].mUnk_00 = 5;
+                if (x > 0x1000) {
+                    r->mMissionRecords[x - 0x1000].mIsCompleted = 1;
+                    SetProgressVariable(r);
+                }
+                SetProgressVariable(r);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 14: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            s32 x = mStack[mStackTop--];
+            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mIsCompleted != 0 ? 1 : 0) : 0;
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 15: {
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            mStack[++mStackTop] = func_02018fcc(r) != 0x1000 ? 1 : 0;
+            break;
+        }
+        case 16:
+            mStack[++mStackTop] = 0;
+            break;
+        case 17:
+            data_020f18c8->vfunc_3();
+            mStack[++mStackTop] = 0;
+            break;
+        case 18: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_4(mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 19: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_5(mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 20: {
+            s32 x = mStack[mStackTop--];
+            if (b == 0) {
+                data_020f18c8->vfunc_58(mPartyIndex, x);
+                return 1;
+            }
+            if (data_020f18c8->vfunc_59(mPartyIndex) == 0) {
+                return 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 21: {
+            s32 x = mStack[mStackTop--];
+            s32 j = mStackTop--;
+            MissionState *d = gMissionState;
+            d->mRestartScriptId = mStack[j];
+            d->mRestartMessageId = x;
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 22:
+            data_020f18c8->vfunc_6();
+            mStack[++mStackTop] = 0;
+            break;
+        default:
+            mStack[++mStackTop] = 0;
+            break;
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_0209d900(s32) {
+    s32 v = mStack[mStackTop--];
+    Map *r = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    switch (v) {
+        case 0:
+            func_0204f90c(r, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
+            break;
+        case 1:
+            func_0204f8cc(r, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
+            break;
+        case 2: {
+            s32 x = mStack[mStackTop--];
+            if (r->mUnk_1ae0 != 0) {
+                r->mUnk_1ae0->ResetFlowKindSpeed(x);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 3: {
+            s32 x = mStack[mStackTop--];
+            s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
+            if (y < 0) {
+                y = -y;
+            }
+            if (r->mUnk_1ae0 != 0) {
+                r->mUnk_1ae0->ResetFlowKindSpeed(y);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 4: {
+            s32 x = mStack[mStackTop--];
+            s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
+            if (y < 0) {
+                y = -y;
+            }
+            if (r->mUnk_1ae0 != 0) {
+                r->mUnk_1ae0->ResetFlowKindSpeed(y);
+            }
+            s32 z = -(r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0);
+            if (r->mUnk_1ae0 != 0) {
+                r->mUnk_1ae0->SetFlowKindSpeed(x, z);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 5: {
+            s32 x = mStack[mStackTop--];
+            s32 z = -(r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0);
+            if (r->mUnk_1ae0 != 0) {
+                r->mUnk_1ae0->SetFlowKindSpeed(x, z);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 24: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            if (r->mUnk_1ae0 != 0) {
+                r->mUnk_1ae0->SetFlowKindSpeed(y, (x << 9) / 60);
+            }
+            break;
+        }
+        case 6: {
+            s32 x = mStack[mStackTop--];
+            r->mUnk_1a1c = 2;
+            r->mUnk_1a20 = x;
+            func_0202017c(data_020f18c8, mPartyIndex, x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 7: {
+            s32 x = mStack[mStackTop--];
+            r->mUnk_1a1c = 1;
+            r->mUnk_1a20 = x;
+            func_02020150(data_020f18c8, mPartyIndex, x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 8:
+            r->mUnk_1a1c = 1;
+            r->mUnk_1a20 = 30;
+            func_02020130(data_020f18c8, 0);
+            mStack[++mStackTop] = 0;
+            break;
+        case 9: {
+            s32 x = mStack[mStackTop--];
+            s32 y = x != 0 ? 1 : 0;
+            if (r->mUnk_1ae0 != 0) {
+                r->mUnk_1ae0->SetDisabled(y);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 10: {
+            s32 x = mStack[mStackTop--];
+            s32 j = mStackTop--;
+            s32 f = x != 0 ? 1 : 0;
+            func_02050318(r, mStack[j], f);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 11:
+            mStack[++mStackTop] = func_020502bc(r, mStack[mStackTop--]);
+            break;
+        case 12: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_18(mPartyIndex, mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 13:
+            if (data_020f18c8->vfunc_63(mPartyIndex) != 0) {
+                mStack[++mStackTop] = 0;
+                return 3;
+            }
+            return 1;
+        case 14:
+            mStack[++mStackTop] = data_020f18c8->vfunc_63(mPartyIndex);
+            break;
+        case 15: {
+            s32 x = mStack[mStackTop--];
+            func_0204fb34(r, x != 0 ? 1 : 0, 0, 0xffff);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 16: {
+            u8 x = r->mUnk_1a2d;
+            mStack[++mStackTop] = x;
+            break;
+        }
+        case 17:
+            mStack[++mStackTop] = func_0204f810(r, mStack[mStackTop--]);
+            break;
+        case 18: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            s32 k = mStackTop--;
+            s32 f = x != 0 ? 1 : 0;
+            data_020f18c8->vfunc_16(mPartyIndex, mStack[k], y, f);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 19: {
+            s32 x = mStack[mStackTop--];
+            StartPartyMapColorFade(mPartyIndex, mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 20: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (o != 0) {
+                data_020f18c8->vfunc_15(mPartyIndex, y, o, x != 0 ? 1 : 0, 0);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 21: {
+            s32 x = mStack[mStackTop--];
+            switch (mStack[mStackTop--]) {
+                case 0:
+                    if (r->mUnk_1ae0 != 0) {
+                        r->mUnk_1ae0->ShowKiriWhite(x);
+                    }
+                    break;
+                case 1:
+                    if (r->mUnk_1ae0 != 0) {
+                        r->mUnk_1ae0->ShowKiriBlack(x);
+                    }
+                    break;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 22: {
+            s32 x = mStack[mStackTop--];
+            switch (mStack[mStackTop--]) {
+                case 0:
+                    if (r->mUnk_1ae0 != 0) {
+                        r->mUnk_1ae0->HideKiriWhite(x);
+                    }
+                    break;
+                case 1:
+                    if (r->mUnk_1ae0 != 0) {
+                        r->mUnk_1ae0->HideKiriBlack(x);
+                    }
+                    break;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 23: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_13(mPartyIndex, mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 25: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            if (y == 1) {
+                func_0204f930(r, 1, x);
+                r->mUnk_1a1c = 2;
+                r->mUnk_1a20 = x;
+                StartSubFadeToBlack(data_020f18c8, x);
+            } else {
+                func_0204f930(r, 0, x);
+                r->mUnk_1a1c = 1;
+                r->mUnk_1a20 = x;
+                FadeInSubScreen(data_020f18c8, x);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+    }
+    return 3;
+}
+
+s32 ScriptThread::func_0209cfd4(s32 b) {
+    Vec3 v;
+    Unk0209cfd4C d;
+    Unk02003260E e;
+    switch (mStack[mStackTop--]) {
+        case 0: {
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (o != 0) {
+                if (o->vfunc_08() == 1 || o->vfunc_08() == 2) {
+                    ((UnkStruct_02007bc4 *) o)->func_02008308(0);
+                }
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 1: {
+            s32 x = mStack[mStackTop--];
+            UnkStruct_02007bc4 *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+            v = GetMapPointPosition(gScriptMgr, x);
+            q->vfunc_128(&v);
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, q);
+            break;
+        }
+        case 2: {
+            s32 x = mStack[mStackTop--];
+            u32 y = mStack[mStackTop--];
+            CharacterMgr *g = gCharacterMgr;
+            Unk02003260A *o = FindCharacter(g, FindKind2Character(g, y));
+            if (o == 0) {
+                v = GetMapPointPosition(gScriptMgr, x);
+                o = FindCharacter(gCharacterMgr, SpawnKind2Character(gCharacterMgr, y, &v));
+                func_02002e00(gCharacterMgr, o);
+            }
+            v = GetMapPointPosition(gScriptMgr, x);
+            o->vfunc_128(&v);
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, o);
+            break;
+        }
+        case 3: {
+            s32 t = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mRank;
+            mStack[++mStackTop] = t;
+            break;
+        }
+        case 4: {
+            s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mRank;
+            s32 x = mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            r->mRank = x;
+            RefreshLevelStats(r);
+            SyncStatusVariables(r);
+            func_02070878(data_020f4724,
+                          gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
+            mStack[++mStackTop] = v;
+            break;
+        }
+        case 5: {
+            s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mRank;
+            s32 n = v + mStack[mStackTop--];
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            r->mRank = n;
+            RefreshLevelStats(r);
+            SyncStatusVariables(r);
+            func_02070878(data_020f4724,
+                          gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax);
+            mStack[++mStackTop] = n;
+            break;
+        }
+        case 6:
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(46);
+            mStack[++mStackTop] = 0;
+            break;
+        case 7:
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(49);
+            mStack[++mStackTop] = 0;
+            break;
+        case 8:
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(48);
+            mStack[++mStackTop] = 0;
+            break;
+        case 9:
+            GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_3c(50);
+            mStack[++mStackTop] = 0;
+            break;
+        case 10: {
+            s32 x = mStack[mStackTop--];
+            if (b == 0) {
+                data_020f18c8->vfunc_60(mPartyIndex, x != 0 ? 1 : 0);
+                return 1;
+            }
+            if (data_020f18c8->vfunc_63(mPartyIndex) == 0) {
+                return 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 11: {
+            s32 x = mStack[mStackTop--];
+            v = *GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_130();
+            s32 y = mStack[mStackTop--];
+            MissionState *s = gMissionState;
+            s->mMoveEventId = x;
+            s->mUnk_34.x = v.x;
+            s->mUnk_34.y = v.y;
+            s->mUnk_34.z = v.z;
+            s->mUnk_30 = y;
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 12:
+            gMissionState->mMoveEventId = 0;
+            mStack[++mStackTop] = 0;
+            break;
+        case 13: {
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (o != 0) {
+                MoveMemberToIndex(&gGameData->mParties[mPartyIndex], o, mStack[mStackTop--]);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 14: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_62(mPartyIndex, x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 15: {
+            v = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
+            d.mUnk_04 = 2;
+            d.mUnk_08 = 2;
+            __clear(&e, 12);
+            d.mUnk_0c = e;
+            d.mUnk_00 = -1;
+            d.mUnk_28 = mStack[mStackTop--];
+            d.mUnk_2a = -1;
+            d.mUnk_2c = -1;
+            d.mUnk_18 = v;
+            d.mUnk_24 = 0;
+            Unk02003260A *o = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr))
+                Player((Unk02003260D *) &d, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8);
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, o);
+            break;
+        }
+        case 16: {
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (o != 0) {
+                ((UnkStruct_02007bc4 *) o)->func_02008364(o->vfunc_130(), 0, 0);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 17: {
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (o != 0) {
+                ((UnkStruct_02007bc4 *) o)->func_02008618(FindCharacter(gCharacterMgr, mStack[mStackTop--]));
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 18: {
+            s32 t = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mLevel;
+            mStack[++mStackTop] = t;
+            break;
+        }
+        case 19: {
+            s32 x = mStackTop--;
+            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            r->mLevel = mStack[x];
+            RefreshLevelStats(r);
+            SyncStatusVariables(r);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 20: {
+            s32 t = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mExperience;
+            mStack[++mStackTop] = t;
+            break;
+        }
+        case 21:
+            mStack[++mStackTop] =
+                GetNextLevelExperience(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
+            break;
+        case 22: {
+            s32 x = mStack[mStackTop--];
+            if (x != -1) {
+                Unk02003260A *o = FindCharacter(gCharacterMgr, x);
+                if (o != 0) {
+                    if (mStack[mStackTop--] != 0) {
+                        o->mUnk_2bf = o->mUnk_2bf | COLLISION_FLAG_SOLID;
+                    } else {
+                        o->mUnk_2bf = o->mUnk_2bf & ~COLLISION_FLAG_SOLID;
+                    }
+                }
+            } else {
+                func_020a5320(mPartyIndex, mStack[mStackTop--]);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 23: {
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
+            if (o != 0) {
+                ((UnkStruct_02007bc4 *) o)->func_02008298(mStack[mStackTop--] != 0 ? 1 : 0);
+            } else {
+                mStackTop = mStackTop - 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 24: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            if (y == -1) {
+                y = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax;
+            }
+            data_020f18c8->vfunc_108(mPartyIndex, y, x != 0 ? 1 : 0);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 25:
+            if (data_020f18c8->vfunc_109(mPartyIndex) == 0) {
+                return 1;
+            }
+            mStack[++mStackTop] = 0;
+            break;
+    }
+    return 3;
+}
+
+void func_0209cf58(s32 a, s32 b, s32 c) {
+    data_020f18c8->mUnk_08.func_0201e754();
+    data_020f18c8->mUnk_08.func_0201e590(3);
+    data_020f18c8->mUnk_08.func_0201e590(2);
+    data_020f18c8->mUnk_08.func_0201e584(6);
+    func_0204f5b4(GetMemberCharacter(&gGameData->mParties[a], 0)->mUnk_2f8);
+    data_020f18c8->vfunc_83(b, c);
+}
+
+s32 ScriptThread::func_0209ced4(s32) {
+    s32 r0 = mStack[mStackTop--];
+    s32 r2 = mStack[mStackTop--];
+    s32 r6 = mStack[mStackTop--];
+    s32 r4;
+    if (r0 == 4) {
+        Vec3 t = GetMapPointPosition(gScriptMgr, r2);
+        r4 = func_02002e90(gCharacterMgr, r6, &t);
+        CharacterMgr *p = gCharacterMgr;
+        func_02002e00(p, FindCharacter(p, r4));
+    }
+    mStack[++mStackTop] = r4;
+    return 3;
+}
+
+s32 ScriptThread::func_0209cb24(s32) {
+    s32 r5 = mStack[mStackTop--];
+    s32 v = data_020f18c8->vfunc_87();
+    switch (r5) {
+        case 0: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_84(x, 0);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 1: {
+            s32 x = mStack[mStackTop--];
+            if (x != -1) {
+                v = x;
+            }
+            func_0209cf58(mPartyIndex, v, 0);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 2: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_85(x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 3: {
+            s32 x = mStack[mStackTop--];
+            mMapFgm.func_v2(x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 4: {
+            s32 x = mStack[mStackTop--];
+            mMapFgm.func_v4(x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 5: {
+            s32 x = mStack[mStackTop--];
+            if (x == 0x270f) {
+                x = 0x11000;
+            }
+            data_020f18c8->vfunc_82(x, 0);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 6:
+            data_020f18c8->vfunc_82(0xffff0000, 0);
+            mStack[++mStackTop] = 0;
+            break;
+        case 10: {
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_82(0xffff0000, x);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 7: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            data_020f18c8->vfunc_84(x, y);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 8: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            func_0209cf58(mPartyIndex, x, y);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 9: {
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            if (x == -1) {
+                func_0209cf58(mPartyIndex, v, y);
+            } else {
+                data_020f18c8->vfunc_84(x, y);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 11:
+            data_020f18c8->mUnk_08.func_0201e6e4();
+            mStack[++mStackTop] = 0;
+            break;
+        case 12: {
+            s32 x = mStack[mStackTop--];
+            if (x > 100) {
+                x = 100;
+            }
+            if (x < 0) {
+                x = 0;
+            }
+            Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+            func_020503b4(q, x != 100 ? x * 40 : 0x1000);
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 13: {
+            s32 x = mStack[mStackTop--];
+            Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+            if (q->mUnk_1ae0 != 0) {
+                q->mUnk_1ae0->AddScriptFgm(x);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+        case 14: {
+            s32 x = mStack[mStackTop--];
+            Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+            s32 y = mStack[mStackTop--];
+            if (q->mUnk_1ae0 != 0) {
+                q->mUnk_1ae0->StopScriptFgm(x, y);
+            }
+            mStack[++mStackTop] = 0;
+            break;
+        }
+    }
+    return 3;
+}
 
 s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
     switch (mStack[mStackTop--]) {
@@ -870,8 +5415,8 @@ void JumpThreadToScript(ScriptThread *thread, s32 scriptId) {
     SetThreadScript(thread->mScriptMgr, thread, scriptId);
 }
 
-static inline BOOL IsScriptFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline s32 IsScriptFileOpen(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {

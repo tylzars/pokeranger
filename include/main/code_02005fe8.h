@@ -35,6 +35,45 @@ struct Unk020065d0A {
 
 void func_02006c08(Character *a);
 
+class ControlTurn : public Control {
+public:
+    ControlTurn(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_14(0), mUnk_18(b) {
+        mUnk_1c = 1;
+        mUnk_1d = 0;
+        mUnk_1e = 0;
+        mUnk_10 = a;
+    }
+    virtual ~ControlTurn() {}
+    virtual void func_v2(Unk02003260A *a);
+    virtual s32 func_v3();
+    virtual s32 func_v4();
+    virtual s32 func_v5();
+
+    /* 05 */ u8 pad_05[0x3];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 mUnk_1c;
+    /* 1d */ u8 mUnk_1d;
+    /* 1e */ s16 mUnk_1e;
+};
+
+class ControlTurnChar : public ControlTurn {
+public:
+    ControlTurnChar(Unk02003260A *a, s32 b, u8 c) : ControlTurn(0, b) {
+        mUnk_20.mCharacter = 0;
+        mUnk_28 = c;
+        SetCharacterHandle(&mUnk_20, a);
+    }
+    virtual ~ControlTurnChar() {}
+    virtual void func_v2(Unk02003260A *a);
+
+    /* 20 */ CharacterHandle mUnk_20;
+    /* 28 */ u8 mUnk_28;
+};
+
 class ControlMove : public Control {
 public:
     ControlMove();
@@ -74,47 +113,7 @@ public:
     /* 51 */ u8 mUnk_51;
     /* 52 */ u8 mUnk_52;
     /* 53 */ u8 mUnk_53;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-};
-
-class ControlTurn : public Control {
-public:
-    ControlTurn(s32 a, s32 b) : mUnk_08(0), mUnk_0c(0), mUnk_14(0), mUnk_18(b) {
-        mUnk_1c = 1;
-        mUnk_1d = 0;
-        mUnk_1e = 0;
-        mUnk_10 = a;
-    }
-    virtual ~ControlTurn() {}
-    virtual void func_v2(Unk02003260A *a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual s32 func_v5();
-
-    /* 05 */ u8 pad_05[0x3];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
-    /* 1e */ s16 mUnk_1e;
-};
-
-class ControlTurnChar : public ControlTurn {
-public:
-    ControlTurnChar(Unk02003260A *a, s32 b, u8 c) : ControlTurn(0, b) {
-        mUnk_20.mCharacter = 0;
-        mUnk_28 = c;
-        SetCharacterHandle(&mUnk_20, a);
-    }
-    virtual ~ControlTurnChar() {}
-    virtual void func_v2(Unk02003260A *a);
-
-    /* 20 */ CharacterHandle mUnk_20;
-    /* 28 */ u8 mUnk_28;
+    /* 54 */ s32 mUnk_54[2];
 };
 
 class ControlWalk : public ControlMove {

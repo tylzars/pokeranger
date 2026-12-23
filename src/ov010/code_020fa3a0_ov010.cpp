@@ -16,7 +16,7 @@
 #include "code_020d3510.h"
 #include "file_archive_access_7.h"
 #include "registers.h"
-#include "main/code_020a2fb4.h"
+#include "main/code_0209b2f0.h"
 
 struct TitleSuffixes {
     const char *mUnk_00[3];

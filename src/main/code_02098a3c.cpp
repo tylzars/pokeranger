@@ -38,7 +38,7 @@
 #include "main/code_02097c4c.h"
 #include "main/code_02001af4.h"
 #include "main/code_0201a3d8.h"
-#include "main/code_020a410c.h"
+#include "main/code_0209b2f0.h"
 #include "main/code_020a5584.h"
 #include "main/code_020a604c.h"
 #include "main/code_02097f4c.h"

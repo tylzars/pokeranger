@@ -44,7 +44,7 @@
 #include "main/code_0201cf54.h"
 #include "main/code_0206450c.h"
 #include "main/code_02097e70.h"
-#include "main/code_020a2fb4.h"
+#include "main/code_0209b2f0.h"
 #include "main/code_02001afc.h"
 #include "main/code_0201ce4c.h"
 #include "main/code_02001184.h"

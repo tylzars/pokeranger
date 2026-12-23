@@ -6309,3 +6309,8 @@ alias data_020e4094 _ZTVN3HSN8HeapBaseE 8
 alias data_020e40f8 _ZTVN3HSN8ObjLinkMINS_8HeapBaseEE3MgrE 8
 alias data_020e4134 _ZTVN3HSN8ObjLinkMINS_8HeapBaseEEE 8
 alias data_020e4188 _ZTVN3HSN10InitializeE 8
+alias data_020e4a10 _ZTV11ControlWalk 8
+alias data_020e4aa0 _ZTV11ControlMove 8
+alias data_020e4ad0 _ZTV10ControlRun 8
+alias data_020e4b00 _ZTV11ControlTurn 8
+alias data_020e4b60 _ZTV15ControlTurnChar 8

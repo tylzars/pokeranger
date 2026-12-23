@@ -39,11 +39,11 @@ _ZTV16DistselectPlayer kind:data(any) addr:0x020fb5bc
 data_ov007_020fb5c4 kind:data(any) addr:0x020fb5c4
 _ZTV14ModeDistselect kind:data(any) addr:0x020fb5e0
 data_ov007_020fb5e8 kind:data(any) addr:0x020fb5e8
-@6139 kind:data(any) addr:0x020fb7c8 local
-@6140 kind:data(any) addr:0x020fb7e4 local
-@6283 kind:data(any) addr:0x020fb7f8 local
-@6284 kind:data(any) addr:0x020fb810 local
-@6285 kind:data(any) addr:0x020fb82c local
+@6714 kind:data(any) addr:0x020fb7c8 local
+@6715 kind:data(any) addr:0x020fb7e4 local
+@6858 kind:data(any) addr:0x020fb7f8 local
+@6859 kind:data(any) addr:0x020fb810 local
+@6860 kind:data(any) addr:0x020fb82c local
 _ZTV18ModeDistselectInit kind:data(any) addr:0x020fb83c weak
 data_ov007_020fb844 kind:data(any) addr:0x020fb844
 _ZTV14EffectFadeBase kind:data(any) addr:0x020fba24 weak

@@ -1,9 +1,10 @@
+#include "main/code_020dc684.h"
 #include "main/code_02005fe8.h"
 #include "main/code_02047210.h"
 #include "code_020c1734.h"
 #include "main/code_02006e80.h"
 #include "main/code_02003260.h"
-#include "main/code_020a410c.h"
+#include "main/code_0209b2f0.h"
 #include "main/code_020a5584.h"
 #include "main/code_020029a8.h"
 #include "main/code_02007048.h"
@@ -140,10 +141,9 @@ void func_02006c08(Character *a) {
 }
 
 void ControlTurn::func_v2(Unk02003260A *a) {
-    UnkStruct_02007bc4 *p = (UnkStruct_02007bc4 *) a;
     s32 c;
     if (mUnk_1c != 0) {
-        mUnk_14 = p->vfunc_138();
+        mUnk_14 = a->vfunc_138();
         mUnk_1c = 0;
         c = mUnk_10;
         c = func_02006984_inline(c);
@@ -168,10 +168,10 @@ void ControlTurn::func_v2(Unk02003260A *a) {
         }
         mUnk_10 = c;
     }
-    c = mUnk_10 - p->vfunc_138();
+    c = mUnk_10 - a->vfunc_138();
     c = func_02006984_inline(c);
     s32 t[7] = {0x324e, 0x652, 0xc9b, 0xc9b, 0xc9b, 0x192c, 0x324e};
-    s32 i = p->mUnk_404;
+    s32 i = a->mUnk_404;
     if (c < 0) {
         c = -c;
     }
@@ -210,11 +210,10 @@ void ControlTurn::func_v2(Unk02003260A *a) {
 }
 
 void ControlTurnChar::func_v2(Unk02003260A *a) {
-    Unk02003260A *p = a;
     Vec3 v;
     Vec3 w;
     if (IsCharacterHandleValid(&mUnk_20) != 0) {
-        v = *p->vfunc_130();
+        v = *a->vfunc_130();
         w = *GetCharacterHandlePosition(&mUnk_20);
         SubtractFromVec(&w, &v);
         if (IsZeroVec(&w) == 0) {
@@ -255,27 +254,26 @@ void ControlMove::func_0200673c(Unk02003260A *a) {
 }
 
 void ControlMove::func_v2(Unk02003260A *a) {
-    Unk02003260A *p = a;
     Vec3 v;
     s32 l;
-    if (p != 0) {
-        SetCharacterHandle(&mUnk_48, p);
+    if (a != 0) {
+        SetCharacterHandle(&mUnk_48, a);
     }
     v.x = mUnk_18.x;
     v.y = mUnk_18.y;
     v.z = mUnk_18.z;
-    func_v2_inline(&v, p);
+    func_v2_inline(&v, a);
     v.y = 0;
     l = GetVecLengthXZ(&v);
     if (mUnk_53 < 2) {
-        (&mUnk_54)[mUnk_53] = l;
+        mUnk_54[mUnk_53] = l;
         mUnk_53 = mUnk_53 + 1;
     } else {
-        mUnk_54 = mUnk_58;
-        mUnk_58 = l;
+        mUnk_54[0] = mUnk_54[1];
+        mUnk_54[1] = l;
     }
     if (mUnk_53 >= 2) {
-        s32 d = mUnk_58 - mUnk_54;
+        s32 d = mUnk_54[1] - mUnk_54[0];
         if (d < 0) {
             d = -d;
         }
@@ -294,8 +292,8 @@ void ControlMove::func_v2(Unk02003260A *a) {
         mUnk_0c = 0;
         if (mUnk_50 == 0) {
             Vec3 u = mUnk_18;
-            u.y = p->vfunc_130()->y;
-            p->vfunc_128(&u);
+            u.y = a->vfunc_130()->y;
+            a->vfunc_128(&u);
         }
         mUnk_50 = 1;
     } else {
@@ -307,14 +305,14 @@ void ControlMove::func_v2(Unk02003260A *a) {
         if (mUnk_52 < 0x5a) {
             mUnk_52++;
         } else if (mUnk_52 == 0x5a) {
-            mUnk_51 = p->mUnk_2fc.mDisabled;
+            mUnk_51 = a->mUnk_2fc.mDisabled;
             if (mUnk_51 == 0) {
-                p->mUnk_2fc.mDisabled = 1;
+                a->mUnk_2fc.mDisabled = 1;
             }
             mUnk_52 = 0x5b;
         }
     }
-    func_0200673c(p);
+    func_0200673c(a);
 }
 
 inline MapFgmHandle::MapFgmHandle() {

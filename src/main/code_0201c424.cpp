@@ -4,7 +4,7 @@
 #include "main/code_0201b854.h"
 #include "main/code_020b20e8.h"
 #include "main/code_02003260.h"
-#include "main/code_020a2fb4.h"
+#include "main/code_0209b2f0.h"
 #include "main/code_020148d4.h"
 #include "main/code_020346f0.h"
 #include "main/code_02003e88.h"
@@ -18,7 +18,6 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02056854.h"
-#include "main/code_0209b2f0.h"
 
 MissionState *gMissionState;
 

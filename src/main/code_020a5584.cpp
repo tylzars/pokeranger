@@ -1,4 +1,5 @@
-#include "main/code_020a410c.h"
+#include "main/code_020dc684.h"
+#include "main/code_0209b2f0.h"
 #include "main/code_020a5584.h"
 #include "main/code_020b2bd4.h"
 #include "main/code_020b2bb8.h"
@@ -42,18 +43,16 @@
 #include "main/code_02007bc4.h"
 #include "main/code_02097e70.h"
 #include "main/code_02098a3c.h"
-#include "main/code_020a2fb4.h"
 #include "main/code_02002708.h"
 #include "main/code_020029a8.h"
 #include "main/code_0201a104.h"
 #include "main/code_0209abc0.h"
-#include "main/code_0209b2f0.h"
 #include "main/code_020d93b4.h"
 
 #pragma thumb on
 
-Unk020f4fb0 *gMicrophoneHistory;
 StreamSound *gStreamSound;
+Unk020f4fb0 *gMicrophoneHistory;
 
 static inline s32 func_020a56b8_inline(RandomState *r, u32 n) {
     u32 a;

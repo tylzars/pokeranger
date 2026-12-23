@@ -27,7 +27,7 @@
 #include "main/code_02096af4.h"
 #include "main/code_0209b0fc.h"
 #include "main/code_020147d4.h"
-#include "main/code_020a2fb4.h"
+#include "main/code_0209b2f0.h"
 #include "main/code_02001afc.h"
 #define LETTER_INTRO_FADE_FRAME 0x168
 #define LETTER_PICTURE_FRAME 0x1a4

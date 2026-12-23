@@ -3,7 +3,7 @@
 #include "main/code_02095b14.h"
 #include "main/code_02095d48.h"
 #include "main/code_0202ac88.h"
-#include "main/code_020a2fb4.h"
+#include "main/code_0209b2f0.h"
 
 ObjMainMgr *gObjMainMgr;
 
