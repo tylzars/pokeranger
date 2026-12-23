@@ -530,7 +530,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
             }
             break;
         case 20:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mStep = 100;
             }
             break;
@@ -721,7 +721,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             }
             break;
         case 20:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mStep = 100;
             }
             break;

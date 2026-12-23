@@ -166,7 +166,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             break;
         case 11:
             AdvanceMove(move, GetRunSpeed());
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 heading = WrapRadians(mHeading + RADIANS_HALF_TURN);
                 mHeading = heading;
                 SetState(POKEMON_STATE_DECIDE);

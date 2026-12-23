@@ -56,7 +56,7 @@ s32 GetMapCollEntryIndexAt(Vec3 *pos) {
     return 0;
 }
 
-void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *override) {
+void MapColl::OverrideMapCell(Map *map, MapCellAttr *cell, MapCellOverride *override) {
     MapCollHeader *header = map->mCollHeader;
     u16 *cellPtr;
     u16 *savedPtr;
@@ -82,7 +82,7 @@ void OverrideMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *
     *cellPtr = (u16) (override - map->mCellOverrides) | MAP_CELL_OVERRIDE;
 }
 
-BOOL RestoreMapCell(void *probe, Map *map, MapCellAttr *cell, MapCellOverride *override) {
+BOOL MapColl::RestoreMapCell(Map *map, MapCellAttr *cell, MapCellOverride *override) {
     MapCollHeader *header = map->mCollHeader;
     if (header != NULL) {
         if ((((const MapCellOverride *) override)->mSavedCell & MAP_CELL_OVERRIDE) <= 0) {

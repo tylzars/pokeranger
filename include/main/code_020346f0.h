@@ -731,6 +731,8 @@ public:
     s32 GetHomeAreaExtent();
     int GetRunSpeed();
     int GetWalkSpeed();
+    s32 ScaleBySpeedRate(s32 speed);
+    s32 ComputeFallAccel(s32 value);
     BOOL IsHeadingInView(int b);
     int GetPointHeading(Vec3 *b);
     s32 GetTargetHeading();

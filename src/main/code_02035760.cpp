@@ -199,7 +199,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         }
         case 31:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(7);
                 mStep = 35;
             }
@@ -222,7 +222,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 36:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mStep = 40;
             }
             break;

@@ -152,12 +152,12 @@ void SetExceptionHandlerPointer(s32 *handler) {
     gExceptionHandler = handler;
 }
 
-void *ClearExceptionHandlerPointer(void *handler) {
+s32 *ClearExceptionHandlerPointer(s32 *handler) {
     gExceptionHandler = NULL;
     return handler;
 }
 
-void InstallExceptionHandler(void *handler) {
+void InstallExceptionHandler(s32 *handler) {
     SetUserExceptionHandler(OnUserException, 0);
     DC_FlushAll();
     DC_WaitWriteBufferEmpty();

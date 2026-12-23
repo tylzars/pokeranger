@@ -361,11 +361,8 @@ void PrintPlayerData(MenuPlayerSub *menu);
 void PrintPlayerDataIfLoaded(MenuPlayerSub *menu);
 void ClosePlayerTitleIcon(MenuPlayerSub *menu);
 void ChangeSelectedMember(MenuBase *menu, s32 moveKind);
-s32 GetMenuLimitExceptPartner(void *menu);
 s32 GetMenuPartyLimit();
-s32 CountMenuPartyExceptPartner(void *menu);
 s32 CountMenuPartyPokemon();
-s32 AppendPokemonLimitCount(void *menu, s32 pos, u16 *text);
 
 typedef struct WazaKindAnim {
     /* 00 */ s32 mWazaKind;
@@ -373,7 +370,6 @@ typedef struct WazaKindAnim {
     /* 06 */ u8 pad_06[2];
 } WazaKindAnim;
 
-s32 LookupWazaKindAnim(void *menu, s32 wazaKind);
 void ClearMenuParams(MenuParams *params);
 void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int skipsFadeOut);
 
@@ -624,6 +620,10 @@ class MenuBase : public ModeFade {
 public:
     MenuBase(const MenuParams &a) : mParams(a), mSkipsFadeOut(0), mFadeFrameCount(0), mMemberIndex(0) {}
     virtual ~MenuBase() {}
+    s32 LookupWazaKindAnim(s32 wazaKind);
+    s32 AppendPokemonLimitCount(s32 pos, u16 *text);
+    s32 CountMenuPartyExceptPartner();
+    s32 GetMenuLimitExceptPartner();
     virtual s32 UpdateMenu() = 0;
     virtual void DrawMenu() = 0;
     virtual void StartMenuClose() = 0;

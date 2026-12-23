@@ -83,7 +83,7 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mData)) {
+        if (mAnim.IsAnimEnding(mData)) {
             SetAnimation(13);
         }
     } else if (move->y > 0) {
@@ -137,7 +137,7 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         mRetargetTimer = 60;
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mData)) {
+        if (mAnim.IsAnimEnding(mData)) {
             SetAnimation(13);
         }
     }
@@ -204,7 +204,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mData)) {
+        if (mAnim.IsAnimEnding(mData)) {
             SetAnimation(13);
         }
     }
@@ -280,7 +280,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         mVelocityY = (mTargetHeight - GetPosition()->y) / value;
     }
     if (GetAnimation() == 15) {
-        if (IsAnimEnding(&mAnim, mData)) {
+        if (mAnim.IsAnimEnding(mData)) {
             SetAnimation(13);
         }
     }

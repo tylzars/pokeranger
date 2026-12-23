@@ -40,6 +40,8 @@ public:
     MapColl() {}
     MapColl(s32 a);
     void SetRadius(s32 radius);
+    BOOL RestoreMapCell(Map *map, MapCellAttr *cell, MapCellOverride *override);
+    void OverrideMapCell(Map *map, MapCellAttr *cell, MapCellOverride *override);
 
     /* 00 */ u8 mDisabled;
     /* 04 */ s32 mUnroundedRadius;

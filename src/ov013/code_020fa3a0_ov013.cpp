@@ -427,13 +427,13 @@ void CommuCharCtrl::Update(s32 touchX, s32 touchY) {
             case CHAR_STATE_ENTER:
                 if (mCommuChars[i]->mMoving == 0) {
                     if ((s8) mCommuChars[i]->mDescIndex != CHAR_DESC_KYOROKYORO ||
-                        IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != FALSE) {
+                        mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mData) != FALSE) {
                         SetState(CHAR_STATE_WANDER, i);
                     }
                 }
                 break;
             case CHAR_STATE_HURIMUKI:
-                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != FALSE) {
+                if (mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mData) != FALSE) {
                     SetState(mPrevStates[i], i);
                 }
                 break;
@@ -445,7 +445,7 @@ void CommuCharCtrl::Update(s32 touchX, s32 touchY) {
                 p = mCommuChars[i];
                 if (p->mMoving == 0) {
                     if ((s8) p->mDescIndex == CHAR_DESC_KYOROKYORO) {
-                        if (IsAnimEnding(&p->mAnim, p->mData) == FALSE) {
+                        if (p->mAnim.IsAnimEnding(p->mData) == FALSE) {
                             break;
                         }
                     }
@@ -453,7 +453,7 @@ void CommuCharCtrl::Update(s32 touchX, s32 touchY) {
                 }
                 break;
             case CHAR_STATE_MITSUKETA:
-                if (IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != FALSE) {
+                if (mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mData) != FALSE) {
                     SetState(CHAR_STATE_JUNBI, i);
                 }
                 break;
@@ -1139,7 +1139,7 @@ void CommuEggCtrl::Update() {
                 break;
             case 7: {
                 CommuEggCtrl::CommuEgg *egg = mEggs[i];
-                if (IsAnimEnding(&egg->mAnim, egg->mData) != FALSE) {
+                if (egg->mAnim.IsAnimEnding(egg->mData) != FALSE) {
                     SetState(resetState, i);
                 }
                 break;
@@ -3667,7 +3667,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
         case 21:
             if (IsMainScreenFadeDone()) {
                 if (IsSubScreenFadeDone()) {
-                    SetupGameForMission(gModeMgr, mDeliveryIndices[mScroll + mEntryIndex] + DELIVERY_MISSION_FIRST_ID);
+                    gModeMgr->SetupGameForMission(mDeliveryIndices[mScroll + mEntryIndex] + DELIVERY_MISSION_FIRST_ID);
                     return gFactoryModeField;
                 }
             }

@@ -90,7 +90,7 @@ void Yakumono::UpdateAnim() {
     }
     AdvanceYakumonoExtras(this);
     if (IsOneShotYakumonoAction(mActionId) != FALSE) {
-        if (IsAnimEnding(&mAnim, Billboard::mData) != FALSE) {
+        if (mAnim.IsAnimEnding(Billboard::mData) != FALSE) {
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
         if (IsYakumonoSecondAnimDone(this) == FALSE) {

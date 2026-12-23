@@ -77,6 +77,7 @@ public:
 // Scenery with clouds, stars and onidrill1, a figure that circles with changing frames.
 class Land : public Back {
 public:
+    void DrawTitleBillboardAlpha(TitleBillboard *sprite, s32 x, s32 y, s16 alpha);
     Land();
     virtual void DrawScenery(u32 frame);
     void DrawCloud(s32 kind, s16 offsetX, s16 phase);
@@ -137,7 +138,6 @@ void ComputeMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *
 void DrawTitleBillboardPartScaled(TitleBillboard *sprite, s32 left, s16 top, s32 right, s16 bottom, s32 x, s32 y, s32 z,
                                   s32 scale);
 void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right, s16 bottom, s32 x, s32 y, s32 z);
-void DrawTitleBillboardAlpha(void *owner, TitleBillboard *sprite, s32 x, s32 y, s16 alpha);
 void SetWaveTexCoord(s32 frame, s16 column, s16 row);
 
 s16 TitleCos(s32 angle);

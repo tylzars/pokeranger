@@ -94,7 +94,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 300;
     }
-    if (IsAnimEnding(&mAnim, mData)) {
+    if (mAnim.IsAnimEnding(mData)) {
         mMoveEffectFrames = 0;
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetMoveAttackAnim();

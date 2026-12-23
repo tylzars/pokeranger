@@ -192,14 +192,14 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
                 break;
             }
             mVelocityY = 0x200;
-            mFallAccel = ComputeFallAccel(this, 0x800);
+            mFallAccel = ComputeFallAccel(0x800);
             PlayWazaSound(gWazaSound, 0x204f);
             mStep = 1;
             break;
         case 1:
             move->y = move->y + mVelocityY;
             if (mStateTimer == 0) {
-                mFallAccel = ComputeFallAccel(this, 0x800);
+                mFallAccel = ComputeFallAccel(0x800);
                 mStep = 2;
             }
             if ((mUpdateFrames & 3) == 0) {
@@ -211,7 +211,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             break;
         case 2:
             if (mVelocityY < 0) {
-                mFallAccel = ComputeFallAccel(this, 75);
+                mFallAccel = ComputeFallAccel(75);
                 mStep = 3;
             }
         case 3:
@@ -568,13 +568,13 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(5);
                 mStep = 10;
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetMoveAnimation();
                 mStep = 10;
             }
@@ -641,7 +641,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
         case 100:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetState((u16) GetUnreactingRestState());
             }
             break;
@@ -774,7 +774,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                     TurnTowardTarget();
                 }
             }
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 switch (GetAnimation()) {
                     case 7:
                         if (mAnimData10 != 0) {
@@ -843,7 +843,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             }
             break;
         case 12:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mStep = 20;
             }
             break;

@@ -46,7 +46,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 mHidden = 1;
                 mDrawFlags = mDrawFlags | BILLBOARD_FLAG_HIDDEN;
                 mShadow.mHidden = 1;
@@ -88,7 +88,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 if (mKind == 0 || mKind == 2) {
                     PlayWazaSound(gWazaSound, 0x2053);
                 }
@@ -105,7 +105,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 SetAnimation(0);
                 SetState(POKEMON_STATE_GROUND_REST);
             }
@@ -339,7 +339,7 @@ void Pokemon::UpdateState106(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter <= 0) {
                     SetAnimation(0);
@@ -360,7 +360,7 @@ void Pokemon::UpdateState107(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter <= 0) {
                     SetAnimation(0);
@@ -457,7 +457,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             break;
         }
         case 11:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 SetAnimation(0);
                 mStep = 20;
             }

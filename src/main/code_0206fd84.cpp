@@ -2562,7 +2562,7 @@ void FadeInMenuScreens(MenuBase *menu, int frames) {
     }
 }
 
-s32 LookupWazaKindAnim(void *menu, s32 wazaKind) {
+s32 MenuBase::LookupWazaKindAnim(s32 wazaKind) {
     s32 i;
     for (i = 0; i < 18; i++) {
         if (wazaKind == gWazaKindAnims[i].mWazaKind) {
@@ -2572,7 +2572,7 @@ s32 LookupWazaKindAnim(void *menu, s32 wazaKind) {
     return -1;
 }
 
-s32 AppendPokemonLimitCount(void *menu, s32 pos, u16 *text) {
+s32 MenuBase::AppendPokemonLimitCount(s32 pos, u16 *text) {
     return AppendNumberAt(pos, text, CountPokemonTowardLimit(gGameData->mParties), 2, 0, 0);
 }
 
@@ -2601,7 +2601,7 @@ s32 CountMenuPartyPokemon() {
     return count;
 }
 
-s32 CountMenuPartyExceptPartner(void *menu) {
+s32 MenuBase::CountMenuPartyExceptPartner() {
     s32 count = CountMenuPartyPokemon();
     if (FindPartnerIndex(gGameData->mParties) != -1) {
         count--;
@@ -2621,7 +2621,7 @@ s32 GetMenuPartyLimit() {
     return limit;
 }
 
-s32 GetMenuLimitExceptPartner(void *menu) {
+s32 MenuBase::GetMenuLimitExceptPartner() {
     s32 limit = GetMenuPartyLimit();
     if (FindPartnerIndex(gGameData->mParties) != -1) {
         limit--;
@@ -3258,8 +3258,8 @@ void MenuMiniMapBase::OpenMenuIconSet(s32 setIndex) {
 
 MenuMiniMapNormal::MenuMiniMapNormal(const MenuParams &params)
     : MenuMiniMapBase(params), mRadarIconFile(0), mRadarIconObj(0), mRadarAnimPlaying(0) {
-    mShownPokemonCount = CountMenuPartyExceptPartner(this);
-    mShownPokemonLimit = GetMenuLimitExceptPartner(this);
+    mShownPokemonCount = CountMenuPartyExceptPartner();
+    mShownPokemonLimit = GetMenuLimitExceptPartner();
     ShowMenuCompeTimer(gMenuMgr, 1);
     ShowMenuHpGauge(gMenuMgr);
 }
@@ -3362,8 +3362,8 @@ void MenuMiniMapNormal::PrintSummary() {
     text = GetKindText(gMessageTextMgr, 22, 0xd40014);
     PrintText(&mTextPrinter, text);
     // The line with how many Pokemon are held and how many can be.
-    AppendMenuMessageAt(AppendNumberAt(AppendMenuMessageAt(AppendPokemonLimitCount(this, 0, buf), buf, 0xd40015, 0),
-                                       buf, GetMenuLimitExceptPartner(this), 1, 0, 0),
+    AppendMenuMessageAt(AppendNumberAt(AppendMenuMessageAt(AppendPokemonLimitCount(0, buf), buf, 0xd40015, 0),
+                                       buf, GetMenuLimitExceptPartner(), 1, 0, 0),
                         buf, 0xd40016, 1);
     mTextPrinter.mPenX = 80;
     PrintText(&mTextPrinter, buf);
@@ -3454,8 +3454,8 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
     limitOrSpecies = mShownPokemonLimit;
     charTile = 71;
     pixelsTile = 0;
-    mShownPokemonCount = CountMenuPartyExceptPartner(this);
-    mShownPokemonLimit = GetMenuLimitExceptPartner(this);
+    mShownPokemonCount = CountMenuPartyExceptPartner();
+    mShownPokemonLimit = GetMenuLimitExceptPartner();
     // A new limit plays a short animation beside the last row it allows.
     if (mShownPokemonLimit != limitOrSpecies) {
         StartRadarAnim(mShownPokemonLimit - 1);
@@ -3526,7 +3526,7 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
                 limitOrSpecies = 0;
             }
             animId =
-                LookupWazaKindAnim(this, gPokemonDataTable->mEntries[limitOrSpecies].mRecord->mFieldParams->mWazaKind);
+                LookupWazaKindAnim(gPokemonDataTable->mEntries[limitOrSpecies].mRecord->mFieldParams->mWazaKind);
             if (animId != ~0) {
                 for (j = 0; j < 3; j++) {
                     if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -6911,9 +6911,9 @@ void MenuPokemon::PrintDescription() {
     ClearTextBuffer(&mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40014);
     PrintText(&mTextPrinter, text);
-    length = AppendPokemonLimitCount(this, 0, textBuffer);
+    length = AppendPokemonLimitCount(0, textBuffer);
     length = AppendMenuMessageAt(length, textBuffer, 0xd40015, 0);
-    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(this), 1, 0, 0), textBuffer,
+    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(), 1, 0, 0), textBuffer,
                         0xd40016, 1);
     mTextPrinter.mPenX = 80;
     PrintText(&mTextPrinter, textBuffer);
@@ -6997,7 +6997,7 @@ void MenuPokemon::SetupWazaIcons() {
     }
     animId = -1;
     if (mSpecies != 0) {
-        animId = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[mSpecies].mRecord->mFieldParams->mWazaKind);
+        animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[mSpecies].mRecord->mFieldParams->mWazaKind);
     }
     if (animId != -1 && mParams.mDetailsHidden == 0 &&
         IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
@@ -7064,9 +7064,9 @@ void UpdatePartyCountObjs(MenuPokemon *menu) {
     s32 ones;
     if (menu->mCountObjs[0] != 0) {
         modeMgr = gModeMgr;
-        total = CountMenuPartyExceptPartner(menu);
+        total = menu->CountMenuPartyExceptPartner();
         count = total - modeMgr->GetReleaseCount(0);
-        limit = GetMenuLimitExceptPartner(menu);
+        limit = menu->GetMenuLimitExceptPartner();
         if (menu->mShownCount != count) {
             menu->mShownCount = count;
             tens = count / 10;
@@ -7457,9 +7457,9 @@ void MenuPokemonTap::PrintDescription() {
     ClearTextBuffer(&mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40014);
     PrintText(&mTextPrinter, text);
-    length = AppendPokemonLimitCount(this, 0, textBuffer);
+    length = AppendPokemonLimitCount(0, textBuffer);
     length = AppendMenuMessageAt(length, textBuffer, 0xd40015, 0);
-    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(this), 1, 0, 0), textBuffer,
+    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(), 1, 0, 0), textBuffer,
                         0xd40016, 1);
     mTextPrinter.mPenX = 80;
     PrintText(&mTextPrinter, textBuffer);
@@ -7527,7 +7527,7 @@ void MenuPokemonTap::SetupWazaIcons() {
         }
     }
     EnumInt species = (EnumInt) mSpecies;
-    animId = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
+    animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
     if (animId != -1 && mParams.mDetailsHidden == 0 &&
         IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
         iconCount = GetWazaIconCount(gPokemonDataTable, mSpecies);
@@ -7872,7 +7872,7 @@ void MenuPokemonNewEntry::SetupWazaIcons() {
         }
     }
     EnumInt species = (EnumInt) mParams.mSpecies;
-    animId = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[(s32) species].mRecord->mFieldParams->mWazaKind);
+    animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[(s32) species].mRecord->mFieldParams->mWazaKind);
     i = 0;
     if (animId != -1) {
         iconCount = GetWazaIconCount(gPokemonDataTable, mParams.mSpecies);
@@ -8144,7 +8144,7 @@ void MenuYakumono::SetupWazaIcons() {
     }
     // Show one icon for each point of the amount, up to three per kind.
     for (i = 0; i < 4; i++) {
-        animId = LookupWazaKindAnim(this, wazaKinds.mWazaKinds[i]);
+        animId = LookupWazaKindAnim(wazaKinds.mWazaKinds[i]);
         for (j = 0; j < 3; j++) {
             if (animId != -1 && wazaKinds.mWazaKinds[i] != 50 && j < amounts[i]) {
                 SetObjPosition(mWazaIconObjs[j + i * 3], j * 30 + 154, 95);
@@ -11291,7 +11291,7 @@ void MenuFile::ShowSelectedWazaIcons() {
             SetObjParked(mWazaIconObjs[i], 1);
         }
         if (mDetailPage == 0 && species != 0) {
-            animId = LookupWazaKindAnim(this, gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
+            animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
             iconCount = GetWazaIconCount(gPokemonDataTable, species);
             if (animId != -1) {
                 if (IsFilePokemonCaptured(entry) == 1) {

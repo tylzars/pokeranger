@@ -120,7 +120,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
             mStep = 2;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 SetAnimation(0);
                 if (mHidesWhileMoving) {
                     SetCollisionEnabled(1);

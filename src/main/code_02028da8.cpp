@@ -66,7 +66,7 @@ void BillboardRef::SetRefAnim(s32 animIndex) {
 
 BOOL BillboardRef::IsRefAnimEnding() {
     if (mBillboard != NULL) {
-        return IsAnimEnding(&mBillboard->mAnim, mBillboard->mData);
+        return mBillboard->mAnim.IsAnimEnding(mBillboard->mData);
     }
     return TRUE;
 }

@@ -302,7 +302,7 @@ BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono) {
     if (billboard == NULL) {
         return TRUE;
     }
-    return IsAnimEnding(&billboard->mAnim, billboard->mData);
+    return billboard->mAnim.IsAnimEnding(billboard->mData);
 }
 
 void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
@@ -506,7 +506,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             for (entry = yakumono->mCellOverrides; entry != NULL; entry = entry->mNext) {
                 cell.mCollision = entry->mCol;
                 cell.mTerrain = entry->mRow;
-                OverrideMapCell(&yakumono->MapColl::mDisabled, map, &cell, entry);
+                yakumono->OverrideMapCell(map, &cell, entry);
             }
         }
         return TRUE;

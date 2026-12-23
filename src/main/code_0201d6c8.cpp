@@ -662,7 +662,7 @@ void ModeBase::RequestMission(s32 missionId, s32 missionInfoIndex) {
     game->mUnk_7429 = request.mUnk_0d;
 }
 
-void SetupGameForMission(void *unused, s32 missionId) {
+void ModeMgr::SetupGameForMission(s32 missionId) {
     gGameData->SetupForMission(missionId);
 }
 

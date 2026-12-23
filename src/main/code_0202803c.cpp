@@ -257,7 +257,7 @@ void AdvanceCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, s32 last
     u32 i;
     for (i = 0; i <= lastDigit; i++) {
         Billboard *billboard = &number->mDigits[i];
-        if (IsAnimEnding(&billboard->mAnim, number->mDigits[i].mData) == FALSE) {
+        if (billboard->mAnim.IsAnimEnding(number->mDigits[i].mData) == FALSE) {
             AdvanceBillboardAnim(billboard);
         }
         number->mDigits[i].mAngle = -0x8000;
@@ -315,7 +315,7 @@ void AdvanceCaptureOk(CaptureNumberMgr *mgr, CaptureNumber *number) {
     s32 posY = number->mOkPosY;
     posZ = number->mDigits[0].mBillboardPos.z;
     Vec3 pos;
-    if (IsAnimEnding(&number->mOkBillboard.mAnim, number->mOkBillboard.mData) == FALSE) {
+    if (number->mOkBillboard.mAnim.IsAnimEnding(number->mOkBillboard.mData) == FALSE) {
         AdvanceBillboardAnim(&number->mOkBillboard);
     }
     pos.x = posX;

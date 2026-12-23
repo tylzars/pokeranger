@@ -129,7 +129,7 @@ void Yakumono::UpdateCurrentState() {
                 break;
             }
             if (mReaction->mActionId != 0) {
-                if (IsAnimEnding(&mAnim, Billboard::mData) == FALSE) {
+                if (mAnim.IsAnimEnding(Billboard::mData) == FALSE) {
                     break;
                 }
             }

@@ -35,10 +35,10 @@ void FreeArenaHeapBlock(ArenaHeap *arenaHeaps, s32 heapIndex, void *block, ...);
 void *AllocArenaHeapBlock(ArenaHeap *arenaHeaps, s32 heapIndex, s32 size, ...);
 u32 *AllocMainArenaRegion(ArenaHeap *arenaHeaps, u32 size, ...);
 u32 *AllocArenaRegion(ArenaHeap *arenaHeaps, u32 size, OSArenaId arenaId, ...);
-s32 CreateArenaHeap(void *arenaHeaps, OSArenaId arenaId, u32 size, ...);
+s32 CreateArenaHeap(ArenaHeap *arenaHeaps, OSArenaId arenaId, u32 size, ...);
 void InitArenaHeaps(ArenaHeap *arenaHeaps, u32 extraHeapCount, ...);
-void InitArenaHeap(void *arenaHeaps, ArenaHeap *arenaHeap, OSArenaId arenaId, u32 size, ...);
-void ReadArenaBounds(void *arenaHeaps);
+void InitArenaHeap(ArenaHeap *arenaHeaps, ArenaHeap *arenaHeap, OSArenaId arenaId, u32 size, ...);
+void ReadArenaBounds(ArenaHeap *arenaHeaps);
 
 namespace HSN {
 

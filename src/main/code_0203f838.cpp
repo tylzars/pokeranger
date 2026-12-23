@@ -166,8 +166,8 @@ Pokemon *Pokemon::FindNearestFollower() {
     Pokemon *other = mList->mFirst;
     while (other != NULL) {
         if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && other->mKind == 1) {
-            void *table = gPokemonDataTable;
-            if (IsExcludedSpecies(table, other->GetCharacterId()) == FALSE) {
+            PokemonDataTable *table = gPokemonDataTable;
+            if (table->IsExcludedSpecies(other->GetCharacterId()) == FALSE) {
                 Vec3 *positionForX = GetPosition();
                 Vec3 *otherForX = other->GetPosition();
                 Vec3 *positionForZ = GetPosition();

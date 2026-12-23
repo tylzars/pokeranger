@@ -140,8 +140,6 @@ typedef struct QueuedCall {
     /* 14 */ s32 mArgFive;
 } QueuedCall;
 
-void RunQueuedCall(void *queue, QueuedCall *call);
-
 struct CallQueue;
 extern CallQueue *gCallQueue;
 
@@ -154,6 +152,7 @@ typedef struct CallQueue {
         mReadIndex = 0;
         gCallQueue = this;
     }
+    void RunQueuedCall(QueuedCall *call);
 
     /* 00 */ u8 mHeld;
     /* 01 */ u8 mRunSkipped;

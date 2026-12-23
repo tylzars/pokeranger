@@ -42,6 +42,8 @@ class HeapMgr : public HeapMgrBase {
 public:
     HeapMgr() {}
     ~HeapMgr() {}
+    void FreeInOwningHeap(u32 address);
+    HSN::HeapBase *FindContainingHeap(u32 address, u32 size, HSN::HeapBase *heap);
 
     /* 04 */ HSN::HeapBase mRootHeap;
 };

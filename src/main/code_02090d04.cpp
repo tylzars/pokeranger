@@ -50,7 +50,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
         for (cellOverride = yakumono->mCellOverrides; cellOverride != NULL; cellOverride = cellOverride->mNext) {
             cell.mCollision = cellOverride->mCol;
             cell.mTerrain = cellOverride->mRow;
-            RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
+            yakumono->RestoreMapCell(map, &cell, cellOverride);
         }
         FreeMapCellOverrides(yakumono->MapAccess::mAccessMap, yakumono->mCellOverrides);
         yakumono->mCellOverrides = NULL;

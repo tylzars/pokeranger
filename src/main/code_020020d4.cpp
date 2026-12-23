@@ -1,5 +1,6 @@
 #include "main/code_020020d4.h"
 #include "main/code_020021e8.h"
+#include "main/code_02007048.h"
 
 #pragma thumb off
 
@@ -24,14 +25,15 @@ void AnimPlayer::ResetToDefaults() {
 }
 
 // TRUE when the last frame of the current animation runs out on this update.
-BOOL IsAnimEnding(void *player, void *data) {
+BOOL AnimPlayer::IsAnimEnding(ObjDescEntry *data) {
+    AnimPlayer *player = this;
     AnimPlayer *anim;
     u16 *command;
     u16 *nextEntry;
     int i;
-    anim = (AnimPlayer *) player;
+    anim = player;
     if (anim->mCommandPos >= 0 && anim->mFrameTimer <= anim->mStepsPerCall) {
-        command = (*(*((u16 *****) data)))[anim->mAnimIndex][anim->mCommandPos + 1];
+        command = (u16 *) data->mAnimList->mLists[anim->mAnimIndex][anim->mCommandPos + 1];
         if (command == NULL) {
             return TRUE;
         }
@@ -41,12 +43,12 @@ BOOL IsAnimEnding(void *player, void *data) {
             for (;;) {
                 u16 header;
                 if (command >= nextEntry) {
-                    anim = (AnimPlayer *) player;
+                    anim = player;
                     i++;
                     if (i >= 3) {
                         return FALSE;
                     }
-                    nextEntry = (*(*((u16 *****) data)))[anim->mAnimIndex][anim->mCommandPos + i];
+                    nextEntry = (u16 *) data->mAnimList->mLists[anim->mAnimIndex][anim->mCommandPos + i];
                     if (nextEntry == NULL) {
                         return TRUE;
                     }

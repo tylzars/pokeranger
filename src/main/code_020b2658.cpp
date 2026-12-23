@@ -4,10 +4,10 @@
 
 #pragma thumb off
 
-void FreeInOwningHeap(void *mgr, u32 address) {
+void HeapMgr::FreeInOwningHeap(u32 address) {
     if (address == 0) {
         return;
     }
-    HSN::HeapBase *heap = FindContainingHeap(mgr, address, 0, &gHeapMgr->mRootHeap);
+    HSN::HeapBase *heap = FindContainingHeap(address, 0, &gHeapMgr->mRootHeap);
     heap->FreeBytes((u32 *) address);
 }

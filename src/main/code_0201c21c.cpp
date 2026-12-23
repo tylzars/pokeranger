@@ -5,7 +5,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_02003e88.h"
 
-void SetVariable(void *missionState, u32 variableId, u32 value) {
+void SetVariable(MissionState *missionState, u32 variableId, u32 value) {
     u32 scope = variableId & VARIABLE_SCOPE_MASK;
     u32 index = variableId & 0xffff;
     if (scope == 0) {
@@ -32,7 +32,7 @@ void SetVariable(void *missionState, u32 variableId, u32 value) {
     }
 }
 
-s32 GetVariable(void *missionState, u32 variableId) {
+s32 GetVariable(MissionState *missionState, u32 variableId) {
     u32 scope = variableId & VARIABLE_SCOPE_MASK;
     u32 index = variableId & 0xffff;
     if (scope == 0) {

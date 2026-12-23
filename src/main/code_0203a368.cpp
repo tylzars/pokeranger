@@ -50,7 +50,7 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
-    if (IsAnimEnding(&mAnim, mData)) {
+    if (mAnim.IsAnimEnding(mData)) {
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetMoveAttackAnim();
             mMoveEffectFrames = 0;

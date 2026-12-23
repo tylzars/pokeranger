@@ -99,7 +99,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             break;
         }
         case 11:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mStep = 12;
             }
             break;
@@ -139,7 +139,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             }
             break;
         case 14:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 StopEffects();
                 StopAllEffectsByOwner(&mAccessMap->mEffectMgr, this);
                 if (mAnimData11 != 0) {
@@ -152,7 +152,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             }
             break;
         case 15:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 16;
             }
@@ -288,7 +288,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             }
             break;
         case 13:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 20;
             }
@@ -366,7 +366,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             }
             break;
         case 3:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 10;
             }
@@ -378,7 +378,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             mStep = 11;
             break;
         case 11:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(0);
                 mAccessMap->StartWhiteFlash();
                 mStep = 20;
@@ -423,7 +423,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             }
             break;
         case 23:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 30;
             }
@@ -451,7 +451,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateAnimThenRestState(Vec3 *velocity) {
-    if (IsAnimEnding(&mAnim, mData) != FALSE) {
+    if (mAnim.IsAnimEnding(mData) != FALSE) {
         SetAnimation(0);
         SetState(POKEMON_STATE_DECIDE);
     }
@@ -492,7 +492,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (AdvanceMove(velocity, ScaleBySpeedRate(this, 0x300)) != 0) {
+            if (AdvanceMove(velocity, ScaleBySpeedRate(0x300)) != 0) {
                 mStateTimer = 0;
             }
             if (mStateTimer == 0) {
@@ -510,7 +510,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
 
 // Turns away and hops back, or slides back where it should not hop, flickering as it goes.
 void Pokemon::UpdateHopBackState(Vec3 *velocity) {
-    s32 speed = ScaleBySpeedRate(this, 0x100);
+    s32 speed = ScaleBySpeedRate(0x100);
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();

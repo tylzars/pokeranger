@@ -210,7 +210,7 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
             effect->mColorAnim = NULL;
         }
     }
-    s32 animEnding = IsAnimEnding(&effect->mAnim, effect->mData);
+    s32 animEnding = effect->mAnim.IsAnimEnding(effect->mData);
     if (animEnding != 0) {
         if (effect->mStopAnimAtEnd == 1) {
             effect->mAnim.mFlags |= ANIM_FLAG_PAUSED;

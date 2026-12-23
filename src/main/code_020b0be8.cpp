@@ -33,12 +33,12 @@ FontHolder *gFontHolder;
 #pragma optimization_level 0
 
 // The arena bounds are read and not used.
-void ReadArenaBounds(void *arenaHeaps) {
+void ReadArenaBounds(ArenaHeap *arenaHeaps) {
     void *arenaLo = OS_GetArenaLo(ARENA_SLOT_MAIN_RAM);
     void *arenaHi = OS_GetArenaHi(ARENA_SLOT_MAIN_RAM);
 }
 
-void InitArenaHeap(void *arenaHeaps, ArenaHeap *arenaHeap, OSArenaId arenaId, u32 size, ...) {
+void InitArenaHeap(ArenaHeap *arenaHeaps, ArenaHeap *arenaHeap, OSArenaId arenaId, u32 size, ...) {
     arenaHeap->mArenaId = arenaId;
     arenaHeap->mBlock = OS_AllocFromArenaLo(arenaId, size, 32);
     arenaHeap->mHeap = OS_CreateHeap(arenaId, arenaHeap->mBlock, (u8 *) arenaHeap->mBlock + size);
@@ -59,7 +59,7 @@ void InitArenaHeaps(ArenaHeap *arenaHeaps, u32 extraHeapCount, ...) {
     ReadArenaBounds(arenaHeaps);
 }
 
-s32 CreateArenaHeap(void *arenaHeaps, OSArenaId arenaId, u32 size, ...) {
+s32 CreateArenaHeap(ArenaHeap *arenaHeaps, OSArenaId arenaId, u32 size, ...) {
     void *block = OS_AllocFromArenaLo(arenaId, size, 32);
     s32 heap = OS_CreateHeap(arenaId, block, (u8 *) block + size);
     return heap;

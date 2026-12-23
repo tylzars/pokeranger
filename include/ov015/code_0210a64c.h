@@ -2,6 +2,9 @@
 
 #include "types.h"
 
-void NopChildTable(void *table);
-void NopParentTable(void *table);
+struct ChildTable;
+struct ParentTable;
+
+void NopChildTable(ChildTable *table);
+void NopParentTable(ParentTable *table);
 void InvalidateBeaconBuffer(void *buffer);

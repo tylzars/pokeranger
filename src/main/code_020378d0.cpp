@@ -74,7 +74,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             mStep = 10;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) == FALSE) {
+            if (mAnim.IsAnimEnding(mData) == FALSE) {
                 break;
             }
             switch (GetAnimation()) {
@@ -125,7 +125,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 mStep = 11;
             }
         case 11:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 switch (GetAnimation()) {
                     case 3:
                         mStateCounter = mStateCounter - 1;

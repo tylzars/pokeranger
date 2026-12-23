@@ -5,6 +5,6 @@ void InvalidateBeaconBuffer(void *buffer) {
     DC_InvalidateRange(buffer, 0xc0);
 }
 
-void NopParentTable(void *table) {}
+void NopParentTable(ParentTable *table) {}
 
-void NopChildTable(void *table) {}
+void NopChildTable(ChildTable *table) {}

@@ -52,7 +52,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
         }
         mRetargetTimer = 60;
     }
-    if (IsAnimEnding(&mAnim, mData)) {
+    if (mAnim.IsAnimEnding(mData)) {
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
             SetMoveAttackAnim();
             mMoveEffectFrames = 0;

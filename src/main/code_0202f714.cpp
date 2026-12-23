@@ -125,7 +125,7 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 switch (GetAnimation()) {
                     case 10:
                         SetAnimation(5);
@@ -244,7 +244,7 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SpawnEffectPairBelow();
                 mHidden = 1;
                 SetCollisionEnabled(0);
@@ -363,7 +363,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 if (GetAnimation() == 11) {
                     SetAnimation(1);
                 }
@@ -411,7 +411,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mStep = 10;
             }
             break;

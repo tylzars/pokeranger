@@ -46,8 +46,8 @@ public:
 
 } // namespace HSN
 
-void InstallExceptionHandler(void *handler);
-void *ClearExceptionHandlerPointer(void *handler);
+void InstallExceptionHandler(s32 *handler);
+s32 *ClearExceptionHandlerPointer(s32 *handler);
 void SetExceptionHandlerPointer(s32 *handler);
 void OnUserException(ExceptionContext *context);
 void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position);

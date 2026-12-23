@@ -29,7 +29,7 @@ CallQueue *gCallQueue;
 #pragma thumb off
 
 // Carries out one queued call: mostly video changes asked for earlier, done when the queue is run.
-void RunQueuedCall(void *queue, QueuedCall *call) {
+void CallQueue::RunQueuedCall(QueuedCall *call) {
     switch (call->mCode) {
         // Video memory bank setup, reset and release.
         case QUEUED_CALL_SET_MAIN_BG_BANKS:
@@ -633,7 +633,7 @@ void QueueCallFiveArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argT
 void RunCallQueue(CallQueue *queue) {
     while (queue->mReadIndex != queue->mWriteIndex &&
            (queue->mReadIndex != 0 || queue->mWriteIndex != CALL_QUEUE_SIZE)) {
-        RunQueuedCall(queue, &queue->mCalls[queue->mReadIndex]);
+        queue->RunQueuedCall(&queue->mCalls[queue->mReadIndex]);
         queue->mReadIndex = queue->mReadIndex + 1;
         if (queue->mReadIndex >= CALL_QUEUE_SIZE) {
             queue->mReadIndex = 0;

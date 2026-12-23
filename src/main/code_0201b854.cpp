@@ -31,11 +31,11 @@
 
 MissionData *gMissionData;
 
-BOOL AreTriggerConditionsMet(void *missionState, AreaTrigger *trigger) {
-    if (CheckCondition(missionState, &trigger->mFirstCondition) &&
-        CheckCondition(missionState, &trigger->mSecondCondition) &&
-        CheckCondition(missionState, &trigger->mThirdCondition) &&
-        CheckCondition(missionState, &trigger->mFourthCondition)) {
+BOOL MissionState::AreTriggerConditionsMet(AreaTrigger *trigger) {
+    if (CheckCondition(this, &trigger->mFirstCondition) &&
+        CheckCondition(this, &trigger->mSecondCondition) &&
+        CheckCondition(this, &trigger->mThirdCondition) &&
+        CheckCondition(this, &trigger->mFourthCondition)) {
         return TRUE;
     }
     return FALSE;
@@ -73,7 +73,7 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
         origin = &mapOrigin;
         trigger = missionState->mLoadedData->mEventList;
         for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
-            if (trigger->mEventId != 0 && trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger)) {
+            if (trigger->mEventId != 0 && trigger->mMapId == mapId && missionState->AreTriggerConditionsMet(trigger)) {
                 if (trigger->mKind == AREA_TRIGGER_ENTER) {
                     if (IsPointInTrigger(missionState, trigger, origin, oldPos) == FALSE &&
                         IsPointInTrigger(missionState, trigger, origin, newPos) != FALSE) {
@@ -118,7 +118,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
     if (missionState->mLoadedData != NULL && missionState->mLoadedData->mEventCount != 0) {
         trigger = missionState->mLoadedData->mEventList;
         for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
-            if (trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger) &&
+            if (trigger->mMapId == mapId && missionState->AreTriggerConditionsMet(trigger) &&
                 trigger->mKind == AREA_TRIGGER_TOUCH && trigger->mEventId != 0 &&
                 IsPointInTrigger(missionState, trigger, origin, position) != FALSE) {
                 gModeMgr->func_v112(playerIndex, trigger->mEventId, 0, 1);
@@ -130,7 +130,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
     if (count > 0) {
         trigger = (AreaTrigger *) map->mEvents;
         for (i = 0; i < count; i++, trigger++) {
-            if (AreTriggerConditionsMet(missionState, trigger) && trigger->mKind == AREA_TRIGGER_TOUCH &&
+            if (missionState->AreTriggerConditionsMet(trigger) && trigger->mKind == AREA_TRIGGER_TOUCH &&
                 trigger->mEventId != 0 && IsPointInTrigger(missionState, trigger, &mapOrigin, position) != FALSE) {
                 gModeMgr->StartTalk(playerIndex, trigger->mEventId, 0);
                 return TRUE;

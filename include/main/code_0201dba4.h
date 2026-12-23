@@ -66,7 +66,6 @@ void QueueClearVideoMemory(ModeBank &bank);
 
 void QueueDisableVramBanks(ModeBank *bank);
 
-void SetupGameForMission(void *unused, s32 missionId);
 
 typedef struct MicrophoneHistory {
     MicrophoneHistory();
@@ -397,6 +396,7 @@ extern LineScrollMgr *gLineScrollMgr;
 class ModeMgr : public ModeBase, public ModeFade, public ModeSoundLoad {
 public:
     ModeMgr();
+    void SetupGameForMission(s32 missionId);
     virtual s32 SetPlayerDragVisible(s32 b, u8 c);
     virtual void RequestMission(s32 missionId, s32 missionInfoIndex);
     virtual void FinishMission();

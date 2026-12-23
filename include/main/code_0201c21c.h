@@ -8,5 +8,7 @@
 #define VARIABLE_SCOPE_SECONDARY 0x00200000
 #define VARIABLE_SCOPE_RECORD 0x00100000
 
-s32 GetVariable(void *missionState, u32 variableId);
-void SetVariable(void *missionState, u32 variableId, u32 value);
+struct MissionState;
+
+s32 GetVariable(MissionState *missionState, u32 variableId);
+void SetVariable(MissionState *missionState, u32 variableId, u32 value);

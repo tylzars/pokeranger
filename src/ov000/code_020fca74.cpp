@@ -445,11 +445,11 @@ void Land::DrawScenery(u32 frame) {
     reg_G3_BEGIN_VTXS = 1;
     mPokemonA.Draw(TITLE_CENTER_X, TITLE_CENTER_Y, 0);
     reg_G3_END_VTXS = 0;
-    DrawTitleBillboardAlpha(this, &mStarA, 87, 18, (s16) (FIXED12_UNIT - (TitleCos(frame * 8000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(this, &mStarA, 216, 34, (s16) (FIXED12_UNIT - (TitleCos(frame * 7000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(this, &mStarB, 40, 20, (s16) (FIXED12_UNIT - (TitleCos(frame * 6000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(this, &mStarB, 15, 10, (s16) (FIXED12_UNIT - (TitleCos(frame * 5000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(this, &mStarB, 240, 15, (s16) (FIXED12_UNIT - (TitleCos(frame * 4000) + FIXED12_UNIT) / 4));
+    DrawTitleBillboardAlpha(&mStarA, 87, 18, (s16) (FIXED12_UNIT - (TitleCos(frame * 8000) + FIXED12_UNIT) / 4));
+    DrawTitleBillboardAlpha(&mStarA, 216, 34, (s16) (FIXED12_UNIT - (TitleCos(frame * 7000) + FIXED12_UNIT) / 4));
+    DrawTitleBillboardAlpha(&mStarB, 40, 20, (s16) (FIXED12_UNIT - (TitleCos(frame * 6000) + FIXED12_UNIT) / 4));
+    DrawTitleBillboardAlpha(&mStarB, 15, 10, (s16) (FIXED12_UNIT - (TitleCos(frame * 5000) + FIXED12_UNIT) / 4));
+    DrawTitleBillboardAlpha(&mStarB, 240, 15, (s16) (FIXED12_UNIT - (TitleCos(frame * 4000) + FIXED12_UNIT) / 4));
     drift = frame * 4;
     random.mSeed = 1;
     random.mValue = 1;
@@ -472,7 +472,7 @@ void Land::DrawScenery(u32 frame) {
 }
 
 // Draws a sprite at a pixel position with the given alpha, 0x1000 being opaque.
-void DrawTitleBillboardAlpha(void *owner, TitleBillboard *sprite, s32 x, s32 y, s16 alpha) {
+void Land::DrawTitleBillboardAlpha(TitleBillboard *sprite, s32 x, s32 y, s16 alpha) {
     SetTitleSpriteTexture(sprite, 0x000f0000);
     reg_G3_POLYGON_ATTR = (((alpha * 31) / FIXED12_UNIT) << 16) | 0x010000c0;
     reg_G3_BEGIN_VTXS = 1;

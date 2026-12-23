@@ -10,10 +10,12 @@
 #define CONDITION_GREATER_EQUAL 5
 // mOperator values of a condition
 #define CONDITION_EQUAL 0
+struct MissionState;
+
 struct Condition {
     /* 0x00 */ u32 mVariableId;
     /* 0x04 */ u32 mOperator;
     /* 0x08 */ u32 mValue;
 };
 
-BOOL CheckCondition(void *missionState, Condition *condition);
+BOOL CheckCondition(MissionState *missionState, Condition *condition);

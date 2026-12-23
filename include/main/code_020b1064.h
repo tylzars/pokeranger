@@ -11,7 +11,7 @@ extern void (*data_027c0000[22])(void);
 
 OSIrqMask EnableIntrWithVBlank(OSIrqMask mask);
 void SetIntrHandler(u32 mask, void (*handler)());
-void InitVBlankIntr(void *unused);
+void InitVBlankIntr(s32 *unused);
 void RunVBlankIntr();
 void NopAfterVBlankIntr();
 void NopAfterVBlankWait();

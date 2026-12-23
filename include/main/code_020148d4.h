@@ -38,6 +38,7 @@ typedef struct PokemonDataTable {
     PokemonDataTable();
     ~PokemonDataTable();
     PokemonRecord *GetPokemonRecord(s32 b);
+    BOOL IsExcludedSpecies(s32 species);
     /* 00 */ PokemonDataEntry *mEntries;
     /* 04 */ void *mPokemonCsv;
     /* 08 */ u8 *mTypeLines;

@@ -30,8 +30,8 @@ Pokemon *Pokemon::StateFindNearestFollower() {
     int nearestDist = 0x7fffffff;
     for (object = mList->mFirst; object != NULL; object = object->mNext) {
         if (object != this && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && object->mKind == 1) {
-            void *speciesTable = gPokemonDataTable;
-            if (IsExcludedSpecies(speciesTable, object->GetCharacterId()) == FALSE) {
+            PokemonDataTable *speciesTable = gPokemonDataTable;
+            if (speciesTable->IsExcludedSpecies(object->GetCharacterId()) == FALSE) {
                 Vec3 *pos = GetPosition();
                 Vec3 *otherPos = object->GetPosition();
                 Vec3 *pos2 = GetPosition();
@@ -67,7 +67,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 SetAnimation(5);
                 mStep = 2;
             }
@@ -87,7 +87,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
             }
             break;
         case 4:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 mStep = 10;
             }
             break;
@@ -245,7 +245,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
             break;
         }
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 if ((s32) mNoActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
@@ -319,7 +319,7 @@ void Pokemon::UpdateStreamSoundState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 if ((s32) mNoActionTimer < 60) {
                     mNoActionTimer = 60;
                 }
@@ -344,7 +344,7 @@ void Pokemon::UpdateAheadEffectState(Vec3 *velocity) {
             break;
         }
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
@@ -364,7 +364,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 SetAnimation(3);
                 mStep = 2;
             }
@@ -416,7 +416,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
             break;
         }
         case 4:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 int noActionTime = GetNoActionTime();
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
@@ -437,7 +437,7 @@ void Pokemon::UpdateSpawnState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 EnumInt enabled = ENUM_INT_ZERO;
                 if (enabled) {
                     if (mSpawnsRemaining != 0) {
@@ -466,7 +466,7 @@ void Pokemon::UpdateBecomeYakumonoState(Vec3 *velocity) {
             }
             break;
         case 1:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 u16 yakumonoId = mRecord->mYakumonoId;
                 if (yakumonoId != 0) {
                     SpawnYakumonoFromCharacter(this, yakumonoId, GetPosition());
@@ -480,7 +480,7 @@ void Pokemon::UpdateBecomeYakumonoState(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateState42(Vec3 *velocity) {
-    if (IsAnimEnding(&mAnim, mData)) {
+    if (mAnim.IsAnimEnding(mData)) {
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }

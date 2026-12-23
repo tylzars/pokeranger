@@ -865,7 +865,7 @@ void Player::ResetOccasionalMotionTimer(s32 motion) {
 void Player::UpdateOccasionalMotion() {
     s32 occasionalMotion;
     if (mOccasionalMotion != 0) {
-        if (IsAnimEnding(&mAnim, mData) != FALSE) {
+        if (mAnim.IsAnimEnding(mData) != FALSE) {
             ApplyMotion(mMotion);
             ResetOccasionalMotionTimer(mMotion);
         }

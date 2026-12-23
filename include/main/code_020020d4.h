@@ -4,11 +4,14 @@
 
 // AnimPlayer flag bit: playback does not advance while it is set.
 #define ANIM_FLAG_PAUSED 1
+struct ObjDescEntry;
+
 struct AnimPlayer {
     AnimPlayer();
     void Rewind();
     void ResetPlayback();
     void ResetToDefaults();
+    BOOL IsAnimEnding(ObjDescEntry *data);
 
     /* 0x00 */ u8 mCellIndex;
     /* 0x01 */ u8 mAnimIndex;
@@ -21,5 +24,3 @@ struct AnimPlayer {
     /* 0x0e */ signed char mStepsPerCall;
     /* 0x0f */ u8 mFlags;
 };
-
-BOOL IsAnimEnding(void *player, void *data);

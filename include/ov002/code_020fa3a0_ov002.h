@@ -201,6 +201,8 @@ struct QueuedScript {
 struct FieldPlayer {
     FieldPlayer(u8 b, ModeField *c);
     ~FieldPlayer();
+    void MoveCharacterNear(Character *character, Character *anchor);
+    void MoveCharacterTo(Character *character, Character *anchor);
 
     void ClearNextRecordName() {
         strcpy(mNextRecordName, "");
@@ -474,8 +476,6 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center);
 void FinishFieldYakumonoAbility(Yakumono *yakumono, Character *character);
 BOOL IsFieldYakumonoAbilityDone(Yakumono *yakumono);
 void StartFieldYakumonoAbility(Yakumono *yakumono, Character *character);
-void MoveCharacterTo(void *unused, Character *character, Character *anchor);
-void MoveCharacterNear(void *unused, Character *character, Character *anchor);
 
 void MakeRoomInParty(s32 playerIndex);
 

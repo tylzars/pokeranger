@@ -132,14 +132,14 @@ PokemonDataTable::~PokemonDataTable() {
 }
 
 BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species) {
-    if (IsExcludedSpecies(table, species) == FALSE) {
+    if (table->IsExcludedSpecies(species) == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
 // Species 191 and 193 are left out of follower searches and member counts.
-BOOL IsExcludedSpecies(void *table, s32 species) {
+BOOL PokemonDataTable::IsExcludedSpecies(s32 species) {
     if (species == 191 || species == 193) {
         return TRUE;
     }

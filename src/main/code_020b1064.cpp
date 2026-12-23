@@ -34,7 +34,7 @@ void RunVBlankIntr() {
     NopAfterVBlankIntr();
 }
 
-void InitVBlankIntr(void *unused) {
+void InitVBlankIntr(s32 *unused) {
     gVBlankCallback = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) RunVBlankIntr);
     OS_EnableIrqMask(1);

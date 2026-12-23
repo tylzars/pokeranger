@@ -355,7 +355,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
             Billboard *billboard = yakumono->mScatterBillboards[i];
             if (billboard != NULL) {
                 AdvanceBillboardAnim(billboard);
-                if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mData) != FALSE) {
+                if (billboard->mAnim.IsAnimEnding(billboard->Billboard::mData) != FALSE) {
                     Vec3 position = *yakumono->GetPosition();
                     position.x += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
                     position.z += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
@@ -363,7 +363,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
                 }
             }
         }
-        if (IsAnimEnding(&yakumono->mAnim, yakumono->Billboard::mData) != FALSE) {
+        if (yakumono->mAnim.IsAnimEnding(yakumono->Billboard::mData) != FALSE) {
             yakumono->mShakeX = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
             yakumono->mShakeZ = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
         }

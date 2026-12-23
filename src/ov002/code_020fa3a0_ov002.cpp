@@ -6512,7 +6512,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mStep == 5050) {
                     fieldPlayer->mModeField->StartMainFadeToBlack(1);
                     fieldPlayer->mModeField->StartSubFadeToBlack(1);
-                    SetupGameForMission(gModeMgr, gMissionState->mMissionId);
+                    gModeMgr->SetupGameForMission(gMissionState->mMissionId);
                     RequestNextFactory(gModeMgr, gFactoryModeField);
                 }
             } else if (step >= 6000 && step < 7000) {
@@ -8855,7 +8855,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
 }
 
 // Sends a character toward another, stopping short of it or at a wall.
-void MoveCharacterNear(void *unused, Character *character, Character *anchor) {
+void FieldPlayer::MoveCharacterNear(Character *character, Character *anchor) {
     Vec3 destination;
     Vec3 offset;
     Vec3 sweepStart;
@@ -8901,7 +8901,7 @@ void MoveCharacterNear(void *unused, Character *character, Character *anchor) {
     SetRunControl(gCharacterMgr, character, &destination);
 }
 
-void MoveCharacterTo(void *unused, Character *character, Character *anchor) {
+void FieldPlayer::MoveCharacterTo(Character *character, Character *anchor) {
     CharacterMgr *characterMgr;
     character->mDisabled = 1;
     characterMgr = gCharacterMgr;
@@ -9181,7 +9181,7 @@ void FieldPlayer::UpdateHelpers() {
                     Character *member;
                     object = mActionObject.GetCharacter();
                     member = mSelectedMember.GetCharacter();
-                    MoveCharacterNear(this, member, object);
+                    MoveCharacterNear(member, object);
                     SetMapDim(mMap, 1, 0);
                     object = mActionObject.GetCharacter();
                     SetOtherCharactersHidden(1, object, NULL, 0, 0);
@@ -9194,7 +9194,7 @@ void FieldPlayer::UpdateHelpers() {
                     Character *member;
                     object = mActionObject.GetCharacter();
                     member = mSelectedMember.GetCharacter();
-                    MoveCharacterTo(this, member, object);
+                    MoveCharacterTo(member, object);
                     SetMapDim(mMap, 1, 0);
                     object = mActionObject.GetCharacter();
                     SetOtherCharactersHidden(1, object, NULL, 0, 0);
@@ -10784,13 +10784,13 @@ void EncountWipe::Draw() {
     }
     if (mCharBillboard != NULL) {
         AdvanceBillboardAnim(mCharBillboard);
-        if (IsAnimEnding(&mCharBillboard->mAnim, mCharBillboard->mData)) {
+        if (mCharBillboard->mAnim.IsAnimEnding(mCharBillboard->mData)) {
             mCharBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
     if (mStandBillboard != NULL) {
         AdvanceBillboardAnim(mStandBillboard);
-        if (IsAnimEnding(&mStandBillboard->mAnim, mStandBillboard->mData)) {
+        if (mStandBillboard->mAnim.IsAnimEnding(mStandBillboard->mData)) {
             mStandBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }

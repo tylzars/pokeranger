@@ -197,7 +197,7 @@ void UpdateNameselectPlayerS(NameselectPlayerS *player) {
     }
     if (player->mEffect != NULL) {
         AdvanceBillboardAnim(player->mEffect);
-        if (IsAnimEnding(&player->mEffect->mAnim, player->mEffect->mData) != FALSE) {
+        if (player->mEffect->mAnim.IsAnimEnding(player->mEffect->mData) != FALSE) {
             delete player->mEffect;
             player->mEffect = NULL;
         }
@@ -944,7 +944,7 @@ s32 MenuNameselectInput::UpdateMenu() {
                 }
                 break;
             case NAMESELECT_PLAYER_DESC_STAND2:
-                if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != FALSE) {
+                if (mPlayer->mAnim.IsAnimEnding(mPlayer->mData) != FALSE) {
                     SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
                 }
                 break;
@@ -1000,7 +1000,7 @@ s32 MenuNameselectInput::UpdateMenu() {
             }
             break;
         case NAMESELECT_INPUT_STATE_POSE:
-            if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != FALSE) {
+            if (mPlayer->mAnim.IsAnimEnding(mPlayer->mData) != FALSE) {
                 mPlayer->mAnim.mFlags |= ANIM_FLAG_PAUSED;
                 StartMenuClose();
             }

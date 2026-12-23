@@ -18,10 +18,6 @@ struct NodeList {
     /* 0x08 */ s32 mCount;
 };
 
-ScriptThread *RemoveListNode(void *mgr, NodeList *list, ScriptThread *node);
-
-ScriptThread *RemoveLastListNode(void *mgr, NodeList *list);
-
 struct ScriptRecord {
     /* 0x00 */ u32 mSize;
     /* 0x04 */ u8 mCode[4];
@@ -30,6 +26,11 @@ struct ScriptRecord {
 struct ScriptMgr : public NodeList {
     ScriptMgr(s32 threadCount, s32 missionId);
     ~ScriptMgr();
+    void LinkListNodeAfter(ScriptThread *prevNode, ScriptThread *node);
+    ScriptThread *InsertListNode(NodeList *list, ScriptThread *leadNode, ScriptThread *trailNode);
+    ScriptThread *RemoveListNode(NodeList *list, ScriptThread *node);
+    ScriptThread *AppendListNode(NodeList *list, ScriptThread *node);
+    ScriptThread *RemoveLastListNode(NodeList *list);
     static void *operator new(unsigned long size) {
         return ::operator new(size);
     }
@@ -53,13 +54,8 @@ struct ScriptMgr : public NodeList {
     /* 0x46a */ u8 pad_46a[0x2];
 };
 
-void LinkListNodeAfter(void *mgr, ScriptThread *prevNode, ScriptThread *node);
 u32 GetScriptSize(ScriptMgr *mgr, s32 scriptId);
 u8 *GetScriptCode(ScriptMgr *mgr, s32 scriptId);
-
-ScriptThread *InsertListNode(void *mgr, NodeList *list, ScriptThread *leadNode, ScriptThread *trailNode);
-
-ScriptThread *AppendListNode(void *mgr, NodeList *list, ScriptThread *node);
 
 struct ThreadOwnerRef : public CharacterHandle {
     ThreadOwnerRef() {

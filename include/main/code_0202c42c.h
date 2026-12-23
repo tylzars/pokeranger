@@ -8,7 +8,6 @@ struct PokemonSpawnParams;
 struct PokemonDataTable;
 
 BOOL IsAllowedSpecies(PokemonDataTable *table, s32 species);
-BOOL IsExcludedSpecies(void *table, s32 species);
 
 typedef struct PokemonDataEntry {
     /* 00 */ PokemonRecord *mRecord;

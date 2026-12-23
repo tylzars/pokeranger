@@ -6,11 +6,13 @@ struct SaveData;
 struct ScriptMgr;
 struct MissionDataView;
 struct MissionRequest;
+struct AreaTrigger;
 
 struct MissionState {
     MissionState(MissionRequest *request, SaveData *save);
     ~MissionState();
     s32 GetMissionId();
+    BOOL AreTriggerConditionsMet(AreaTrigger *trigger);
 
     /* 00 */ s32 mMissionId;
     /* 04 */ s32 mMissionInfoIndex;

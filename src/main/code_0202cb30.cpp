@@ -519,7 +519,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     pokemon->mRecord = gPokemonDataTable->mEntries[pokemon->GetCharacterId()].mRecord;
     SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mDrawParams->mShadowSize << 9) / 2);
     pokemon->mBodyRadius = pokemon->mRecord->mBodyRadius << 9;
-    pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mFallAccelFactor);
+    pokemon->mBaseFallAccel = pokemon->ComputeFallAccel(pokemon->mRecord->mFallAccelFactor);
     pokemon->mCaptureCountNeeded = pokemon->mRecord->mCaptureCountNeeded;
     if (pokemon->mKind == 2) {
         pokemon->mAfterimageSpacing = pokemon->mRecord->mDrawParams->mAfterimageSpacing;

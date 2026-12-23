@@ -80,12 +80,3 @@ public:
     /* 00 */ DemoPenScript *mScript;
 };
 
-void AddGlideDemo(void *pen, PtrTable *list);
-void AddTapAndLiftDemo(void *pen, PtrTable *list);
-void AddHoldDemo(void *pen, PtrTable *list);
-void AddArcDemo(void *pen, PtrTable *list);
-void AddTapDemo(void *pen, PtrTable *list);
-void AddDoctor48Demo(void *pen, PtrTable *list);
-void AddDoctor20Demo(void *pen, PtrTable *list);
-void AddHeroineDemo(void *pen, PtrTable *list);
-void AddHayateDemo(void *pen, PtrTable *list);

@@ -380,7 +380,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mPos.x = mLadderEndPos.x;
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
@@ -395,7 +395,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mPos.x = mLadderEndPos.x;
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
@@ -455,7 +455,7 @@ void Player::UpdateCurrentState() {
         case PLAYER_STATE_DAMAGE_FALL:
             mTerrainEnabled = FALSE;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetMotion(PLAYER_MOTION_FLY);
             }
             value = mVerticalVelocity + GetPosition()->y;
@@ -573,7 +573,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) == FALSE && mAnimator.mAnimId != 1) {
+            if (mAnim.IsAnimEnding(mData) == FALSE && mAnimator.mAnimId != 1) {
                 break;
             }
             SetCharacterTurnEnabled(this, TRUE);
@@ -737,7 +737,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 StopPose();
             }
             break;
@@ -745,7 +745,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mAnim.mFlags = mAnim.mFlags | ANIM_FLAG_PAUSED;
             }
             break;

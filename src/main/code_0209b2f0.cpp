@@ -5530,7 +5530,7 @@ ScriptMgr::ScriptMgr(s32 threadCount, s32 missionId) {
     threadNo = 1;
     for (i = 0; i < threadCount; i++) {
         thread = new ScriptThread(this, threadNo++);
-        AppendListNode(this, &mFreeThreads, thread);
+        AppendListNode(&mFreeThreads, thread);
     }
     for (j = 0; j < 8; j++) {
         mPokemonEntries[j] = -1;
@@ -5552,11 +5552,11 @@ ScriptMgr::~ScriptMgr() {
         FreeBlock(mScriptData);
     }
     while (mFirst != NULL) {
-        thread = RemoveLastListNode(this, this);
+        thread = RemoveLastListNode(this);
         delete thread;
     }
     while (mFreeThreads.mFirst != NULL) {
-        thread = RemoveLastListNode(this, &mFreeThreads);
+        thread = RemoveLastListNode(&mFreeThreads);
         delete thread;
     }
     gScriptMgr = NULL;
@@ -5599,13 +5599,13 @@ void ExecNewScriptThreads(ScriptMgr *mgr) {
 }
 
 s32 StartPartyScriptThread(ScriptMgr *mgr, s32 scriptId, s32 partyIndex, Character *owner) {
-    ScriptThread *thread = RemoveLastListNode(mgr, &mgr->mFreeThreads);
+    ScriptThread *thread = mgr->RemoveLastListNode(&mgr->mFreeThreads);
     if (thread != NULL) {
         thread->mPartyIndex = partyIndex;
         SetCharacterHandle(&thread->mOwner, owner);
         thread->mRunByMgr = TRUE;
         SetThreadScript(mgr, thread, scriptId);
-        AppendListNode(mgr, mgr, thread);
+        mgr->AppendListNode(mgr, thread);
     } else {
         OS_Terminate();
     }

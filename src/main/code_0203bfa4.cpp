@@ -137,7 +137,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
             }
             StartMapShake(1);
         }
-        if (IsAnimEnding(&pokemon->mAnim, pokemon->mData) != FALSE) {
+        if (pokemon->mAnim.IsAnimEnding(pokemon->mData) != FALSE) {
             pokemon->mFootstepShakeFrames = 0;
         }
     } else {

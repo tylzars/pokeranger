@@ -2,7 +2,6 @@
 #include "main/code_01ff8000.h"
 #include "main/code_020346f0.h"
 
-enum PlayerOffset { PLAYER_OFFSET_ZERO };
 
 // Steps the billboard's animation by the play rate, carrying fractions of a frame between calls.
 void AdvanceBillboardAnimator(BillboardAnimator *anim) {
@@ -41,7 +40,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
             frameIndex = &anim->mFrameIndex;
             for (; count < steps; count++) {
                 AdvanceBillboardAnim(anim->mBillboard);
-                if (IsAnimEnding(&anim->mBillboard->mAnim, anim->mBillboard->mData) != FALSE) {
+                if (anim->mBillboard->mAnim.IsAnimEnding(anim->mBillboard->mData) != FALSE) {
                     anim->mFrameIndex = firstFrame;
                 } else {
                     *frameIndex = *frameIndex + 1;
@@ -58,8 +57,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
                 }
             } else {
                 // Stepping back past the start runs to the end first, to learn the length.
-                PlayerOffset playerOffset = (PlayerOffset) 0x2a0;
-                for (; IsAnimEnding((u8 *) anim->mBillboard + playerOffset, anim->mBillboard->mData) == FALSE;
+                for (; (anim->mBillboard->*&Billboard::mAnim).IsAnimEnding(anim->mBillboard->mData) == FALSE;
                      count++) {
                     AdvanceBillboardAnim(anim->mBillboard);
                 }

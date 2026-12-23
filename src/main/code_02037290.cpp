@@ -57,7 +57,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
             FaceHeading();
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mData)) {
+            if (mAnim.IsAnimEnding(mData)) {
                 mHeading = mTurnHeading;
                 FaceHeading();
                 SetState(POKEMON_STATE_RECORD_EFFECT);
@@ -121,8 +121,8 @@ void Pokemon::UpdateJumpState(Vec3 *velocity) {
                 } else {
                     mVelocityY = 0x1000;
                 }
-                mFallAccel = ComputeFallAccel(this, 0x1000);
-                mStateValue = ScaleBySpeedRate(this, 0x400);
+                mFallAccel = ComputeFallAccel(0x1000);
+                mStateValue = ScaleBySpeedRate(0x400);
             } else {
                 mVelocityY = GetJumpVelocity();
                 mFallAccel = mBaseFallAccel;

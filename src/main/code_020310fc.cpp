@@ -139,11 +139,11 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
             break;
         // Jump the last stretch and settle on landing.
         case 10:
-            result = ScaleBySpeedRate(this, 0x400);
+            result = ScaleBySpeedRate(0x400);
             if (GetHomeDistance() > result * 2) {
                 AdvanceMove(velocity, result);
             }
-            mVelocityY += ComputeFallAccel(this, 0x1000);
+            mVelocityY += ComputeFallAccel(0x1000);
             velocity->y = mVelocityY;
             if (velocity->y + GetPosition()->y < 0) {
                 velocity->y = -GetPosition()->y;
@@ -316,7 +316,7 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(3);
                 mStep = 3;
             }
@@ -331,7 +331,7 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
             mStep = 10;
             break;
         case 10:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 if (mAttack1StandDesc != 0) {
                     SetAnimation(9);
                     mStep = 11;
@@ -342,7 +342,7 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
             }
             break;
         case 11:
-            if (IsAnimEnding(&mAnim, mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(0);
                 mStep = 1;
             }

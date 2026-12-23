@@ -58,6 +58,15 @@ public:
         SetVec(&v, 64, 64, 0x800);
         SetObjPositionVec(this, &v);
     }
+    void AddHayateDemo(PtrTable *list);
+    void AddHeroineDemo(PtrTable *list);
+    void AddDoctor20Demo(PtrTable *list);
+    void AddDoctor48Demo(PtrTable *list);
+    void AddTapDemo(PtrTable *list);
+    void AddArcDemo(PtrTable *list);
+    void AddHoldDemo(PtrTable *list);
+    void AddTapAndLiftDemo(PtrTable *list);
+    void AddGlideDemo(PtrTable *list);
 
     /* 50 */ u8 *mStandDesc;
 };
@@ -231,31 +240,31 @@ void DemoPenScript::StartDemoPenScript(s32 demoId) {
     mCurrentCommand.mPosition = mCommands.mItems;
     switch (demoId) {
         case 0:
-            AddHayateDemo(&mPen, &mCommands);
+            mPen.AddHayateDemo(&mCommands);
             break;
         case 1:
-            AddHeroineDemo(&mPen, &mCommands);
+            mPen.AddHeroineDemo(&mCommands);
             break;
         case 10:
-            AddDoctor20Demo(&mPen, &mCommands);
+            mPen.AddDoctor20Demo(&mCommands);
             break;
         case 11:
-            AddDoctor48Demo(&mPen, &mCommands);
+            mPen.AddDoctor48Demo(&mCommands);
             break;
         case 21:
-            AddTapDemo(&mPen, &mCommands);
+            mPen.AddTapDemo(&mCommands);
             break;
         case 22:
-            AddArcDemo(&mPen, &mCommands);
+            mPen.AddArcDemo(&mCommands);
             break;
         case 23:
-            AddHoldDemo(&mPen, &mCommands);
+            mPen.AddHoldDemo(&mCommands);
             break;
         case 24:
-            AddTapAndLiftDemo(&mPen, &mCommands);
+            mPen.AddTapAndLiftDemo(&mCommands);
             break;
         case 25:
-            AddGlideDemo(&mPen, &mCommands);
+            mPen.AddGlideDemo(&mCommands);
             break;
     }
 }
@@ -337,7 +346,7 @@ BOOL ComArc::AdvancePen(u32 step, Vec3 *point) {
     return FALSE;
 }
 
-void AddHayateDemo(void *pen, PtrTable *list) {
+void DemoPen::AddHayateDemo(PtrTable *list) {
     HeapSettingsScope heapScope;
     list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
     list->AddCom(new ComDebug(0, "HAYATE_30"));
@@ -395,7 +404,7 @@ void AddHayateDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComDebug(0, "HAYATE_42"));
 }
 
-void AddHeroineDemo(void *pen, PtrTable *list) {
+void DemoPen::AddHeroineDemo(PtrTable *list) {
     list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
     list->AddCom(new ComDebug(0, "HIROINE_HIRO_04"));
     list->AddCom(new ComWait(90, DEMO_PEN_HIDDEN));
@@ -429,7 +438,7 @@ void AddHeroineDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
 }
 
-void AddDoctor20Demo(void *pen, PtrTable *list) {
+void DemoPen::AddDoctor20Demo(PtrTable *list) {
     list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
     list->AddCom(new ComDebug(0, "DOCTOR_20"));
     list->AddCom(new ComLinear(120, DEMO_PEN_HIDDEN, 64, 180));
@@ -500,7 +509,7 @@ void AddDoctor20Demo(void *pen, PtrTable *list) {
     list->AddCom(new ComWait(120, DEMO_PEN_HIDDEN));
 }
 
-void AddDoctor48Demo(void *pen, PtrTable *list) {
+void DemoPen::AddDoctor48Demo(PtrTable *list) {
     list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 64, 180));
     list->AddCom(new ComDebug(0, "DOCTOR_48"));
     list->AddCom(new ComWait(10, DEMO_PEN_HIDDEN));
@@ -567,31 +576,31 @@ void AddDoctor48Demo(void *pen, PtrTable *list) {
     list->AddCom(new ComDebug(0, "DOCTOR_62"));
 }
 
-void AddTapDemo(void *pen, PtrTable *list) {
+void DemoPen::AddTapDemo(PtrTable *list) {
     list->AddCom(new ComLinear(1, DEMO_PEN_HIDDEN, 107, 116));
     list->AddCom(new ComWait(59, DEMO_PEN_UP));
     list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
 }
 
-void AddArcDemo(void *pen, PtrTable *list) {
+void DemoPen::AddArcDemo(PtrTable *list) {
     list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
     list->AddCom(new ComArc(40, DEMO_PEN_DOWN, 50, 70, 0, 0, -850));
     list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
 }
 
-void AddHoldDemo(void *pen, PtrTable *list) {
+void DemoPen::AddHoldDemo(PtrTable *list) {
     list->AddCom(new ComLinear(1, DEMO_PEN_DOWN, 104, 25));
     list->AddCom(new ComWait(119, DEMO_PEN_DOWN));
 }
 
-void AddTapAndLiftDemo(void *pen, PtrTable *list) {
+void DemoPen::AddTapAndLiftDemo(PtrTable *list) {
     list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 104, 25));
     list->AddCom(new ComWait(30, DEMO_PEN_UP));
     list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
     list->AddCom(new ComWait(30, DEMO_PEN_UP));
 }
 
-void AddGlideDemo(void *pen, PtrTable *list) {
+void DemoPen::AddGlideDemo(PtrTable *list) {
     list->AddCom(new ComLinear(1, DEMO_PEN_UP, 104, 25));
     list->AddCom(new ComLinear(59, DEMO_PEN_UP, 54, 100));
     list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
