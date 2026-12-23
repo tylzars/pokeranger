@@ -260,10 +260,6 @@ void CommuAntennaObj::SetVisible(u8 visible) {
     }
 }
 
-static inline BOOL IsCommuFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline FontHolder *LoadCommuFont() {
     CompressibleFile file;
     u32 size;
@@ -301,7 +297,7 @@ static inline FontHolder *LoadCommuFont() {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsCommuFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -341,7 +337,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     }
     GetBillboardTexture(*this)->mFlags |= 0x20;
     SetDesc(mUnk_2e8);
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -837,7 +833,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
     }
     GetBillboardTexture(*this)->mFlags |= 0x20;
     SetDesc(mUnk_2c4);
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1084,10 +1080,6 @@ static inline u32 GetCommuEggBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline BOOL IsCommuEggFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void CommuEggCtrl::CommuEgg::ExecScript() {
     EffectHandle effect;
     if (mUnk_2b0 == 0) {
@@ -1167,7 +1159,7 @@ UnkStruct_02105784::UnkStruct_02105784() {
     for (j = 0; j < 2; j++) {
         mDescs[j] = (ObjDescEntry *) FindDataFileEntry(&data, gEggDescNames[j]);
     }
-    if (IsCommuEggFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
     for (i = 0; i < 2; i++) {
@@ -1341,10 +1333,6 @@ static inline u32 GetCommuInputBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline BOOL IsCommuScrollBarFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void CommuScrollBarCtrl::UpdateParts(s32 a, s32 b) {
     switch (a) {
         case 0:
@@ -1416,7 +1404,7 @@ void CommuScrollBarCtrl::InitArrows() {
         SetTouchObjArea(mArrowObjs[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
         SetObjPriority(mArrowObjs[3], 3);
     }
-    if (IsCommuScrollBarFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1517,7 +1505,7 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 maxLength) {
     mTextObj = new CommuSetString::CommuCursorSub(desc);
     Reset();
     mEnabled = 0;
-    if (IsCommuScrollBarFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2239,7 +2227,7 @@ void ModeCommu::LoadMainBg2(u32 guideTextId) {
     SetupBg(&mMainBg2, mMainBg2Desc, 2, 0, 0);
     PrintTitleText(GetKindText(gMessageTextMgr, 17, 0x00d50000));
     PrintGuideText(GetKindText(gMessageTextMgr, 17, guideTextId));
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2264,7 +2252,7 @@ void ModeCommu::LoadMainBg1(const char *path, s16 scrollY, s32 charCount) {
     SetupBg(&mMainBg1, desc, 1, 0, 0);
     mMainScrollY = scrollY;
     reg_G2_BG1OFS = (mMainScrollY << 16) & 0x1ff0000;
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2284,7 +2272,7 @@ void ModeCommu::LoadMainBg3(const char *path) {
     SetBgScreenMap(&mMainBg3, mMainBg3ScreenMap);
     InitBg(&mMainBg3, 3, 0x4000, 0x20, 0x400);
     SetupBg(&mMainBg3, desc, 3, 0, 0);
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2324,7 +2312,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
         SetupBg(&mSubBg1, desc, 5, 0, 0);
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1f00;
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2363,7 +2351,7 @@ void ModeCommu::LoadSubBg2And3() {
     SetBgScreenMap(&mSubBg3, mSubBg3ScreenMap);
     InitBg(&mSubBg3, 7, 0x4400, 0x80, 0x400);
     SetupBg(&mSubBg3, desc, 7, 0, 0);
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2400,7 +2388,7 @@ void ModeCommu::LoadSubBgPalettes() {
     palette = desc->mPalette;
     MIi_CpuCopy16(palette->mData, mSubBg1Palettes, palette->mSize);
     FreeBlock(buffer);
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2486,7 +2474,7 @@ void ModeCommu::InitIcons() {
     SetObjPriority(mWeakLinkIcon, 0);
     SetObjPosition(mWeakLinkIcon, 0, 0xe0);
     mCommuChars.SetAllStates(CHAR_STATE_ENTER);
-    if (IsCommuFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -2592,7 +2580,7 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
         DC_FlushRange(mRnetBase4File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnetBase4File, GetFileDataSize(&file));
         mRnetBase4Desc = GetDataFileEntry(&data, 0);
-        if (IsCommuFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != 0) {
             FS_CloseFile(&file);
         }
     }
@@ -2624,7 +2612,7 @@ void ModeCommu::InitStartButton() {
         DC_FlushRange(mRnet6File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet6File, GetFileDataSize(&file));
         mRnet6Desc = GetDataFileEntry(&data, 0);
-        if (IsCommuFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != 0) {
             FS_CloseFile(&file);
         }
     }
@@ -2661,7 +2649,7 @@ void ModeCommu::InitDayCountObj() {
         DC_FlushRange(mRnet5File, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet5File, GetFileDataSize(&file));
         mRnet5Desc = GetDataFileEntry(&data, 0);
-        if (IsCommuFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != 0) {
             FS_CloseFile(&file);
         }
     }
@@ -2690,7 +2678,7 @@ void ModeCommu::InitRnet9UpObj() {
         DC_FlushRange(mRnet9UpFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mRnet9UpFile, GetFileDataSize(&file));
         mRnet9UpDesc = GetDataFileEntry(&data, 0);
-        if (IsCommuFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != 0) {
             FS_CloseFile(&file);
         }
     }

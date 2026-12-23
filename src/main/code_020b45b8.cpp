@@ -11,10 +11,6 @@ static char gCatExtension[] = ".cat";
 #pragma thumb on
 #pragma optimization_level 0
 
-static inline BOOL IsCompressibleFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline void *AllocPathBuffer(u32 count, u32 unit) {
     return AllocBlock(count * unit);
 }
@@ -24,7 +20,7 @@ BOOL OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
     char *extension;
     u32 isOpened;
 
-    if (IsCompressibleFileOpen(file) != 0) {
+    if (IsFileOpen(file) != 0) {
         FS_CloseFile(file);
     }
     fullPath = (u8 *) AllocPathBuffer(strlen(*(const u8 **) (&file + 1)) + 5, 1);

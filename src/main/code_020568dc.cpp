@@ -12,10 +12,6 @@
 
 #pragma thumb on
 
-static inline BOOL IsMapFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline MapTerrainRecord *GetTerrainRecord(s32 terrainIndex) {
     MapMgr *mapMgr = gMapMgr;
     u32 bits = 1 << terrainIndex;
@@ -259,7 +255,7 @@ MapData::MapData(s32 mapId) {
             }
         }
     }
-    if (IsMapFileOpen(&mapFile) != 0) {
+    if (IsFileOpen(&mapFile) != 0) {
         FS_CloseFile(&mapFile);
     }
 }

@@ -13,10 +13,6 @@ YakumonoCsv *gYakumonoCsv;
 
 #pragma thumb on
 
-static inline BOOL IsYakumonoFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetYakumonoFileSize(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -45,7 +41,7 @@ YakumonoCsv::YakumonoCsv() {
     mYakumono = (YakumonoRow *) FindDataFileEntry(&dataFile, "yakumono");
     mYakumonoList = (YakumonoListSlot *) FindDataFileEntry(&dataFile, "yakumonolist");
     mAnimList = (YakumonoAnim *) FindDataFileEntry(&dataFile, "animlist");
-    if (IsYakumonoFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

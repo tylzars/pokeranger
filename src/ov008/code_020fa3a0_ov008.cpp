@@ -77,10 +77,6 @@ static const StaffrollKomaTable gStaffrollKomaTable = {
      {81, 11},   {81, 11}},
     189860689};
 
-static inline BOOL IsStaffrollEndFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void *InitStaffrollEnd(void *end) {
     CompressibleFile endTexFile;
     CompressibleFile endPlttFile;
@@ -112,10 +108,10 @@ void *InitStaffrollEnd(void *end) {
     GX_LoadTex(pixels, 0x10000, GetFileDataSize(&endTexFile));
     GX_EndLoadTex();
     FreeBlock(pixels);
-    if (IsStaffrollEndFileOpen(&endPlttFile) != 0) {
+    if (IsFileOpen(&endPlttFile) != 0) {
         FS_CloseFile(&endPlttFile);
     }
-    if (IsStaffrollEndFileOpen(&endTexFile) != 0) {
+    if (IsFileOpen(&endTexFile) != 0) {
         FS_CloseFile(&endTexFile);
     }
     InitAndOpenFile(&komaTexFile, "/staffroll/staffroll_koma_t");
@@ -134,10 +130,10 @@ void *InitStaffrollEnd(void *end) {
     LoadTexPltt(palette, 0x1200, ((GetFileDataSize(&komaPlttFile) >> 1) + 1) << 1);
     EndLoadTexPltt();
     FreeBlock(palette);
-    if (IsStaffrollEndFileOpen(&komaPlttFile) != 0) {
+    if (IsFileOpen(&komaPlttFile) != 0) {
         FS_CloseFile(&komaPlttFile);
     }
-    if (IsStaffrollEndFileOpen(&komaTexFile) != 0) {
+    if (IsFileOpen(&komaTexFile) != 0) {
         FS_CloseFile(&komaTexFile);
     }
     return end;
@@ -440,10 +436,6 @@ s32 GetAbsoluteValue(s32 value) {
 
 extern s16 gSinCosTable[];
 
-static inline BOOL IsStaffrollBackFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 #pragma thumb off
 
 // Springs a glyph back to its place; a touch nearby pushes it away and the microphone sets it turning
@@ -577,13 +569,13 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     }
     ReadFileData(&screenFile, back->mScreenMap.mUnk_00, 0);
     DC_FlushRange(back->mScreenMap.mUnk_00, back->mScreenMap.mUnk_04);
-    if (IsStaffrollBackFileOpen(&screenFile) != 0) {
+    if (IsFileOpen(&screenFile) != 0) {
         FS_CloseFile(&screenFile);
     }
-    if (IsStaffrollBackFileOpen(&paletteFile) != 0) {
+    if (IsFileOpen(&paletteFile) != 0) {
         FS_CloseFile(&paletteFile);
     }
-    if (IsStaffrollBackFileOpen(&charFile) != 0) {
+    if (IsFileOpen(&charFile) != 0) {
         FS_CloseFile(&charFile);
     }
     return back;
@@ -626,10 +618,6 @@ static ModeStaffroll *gModeStaffroll;
 
 #pragma thumb off
 
-static inline BOOL IsStaffrollFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline FontHolder *LoadStaffrollFont() {
     CompressibleFile file;
     u32 size;
@@ -665,7 +653,7 @@ static inline FontHolder *LoadStaffrollFont() {
             fontData->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, fontData->mWidths, 0);
             DC_FlushRange(fontData->mWidths, size);
-            if (IsStaffrollFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -828,10 +816,10 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     LoadTexPltt(data, 0, RoundUpToWord(GetFileDataSize(&framePlttFile)));
     EndLoadTexPltt();
     FreeBlock(data);
-    if (IsStaffrollFileOpen(&framePlttFile) != 0) {
+    if (IsFileOpen(&framePlttFile) != 0) {
         FS_CloseFile(&framePlttFile);
     }
-    if (IsStaffrollFileOpen(&frameFile) != 0) {
+    if (IsFileOpen(&frameFile) != 0) {
         FS_CloseFile(&frameFile);
     }
     InitAndOpenFile(&nameFile, "/staffroll/staffroll_name");
@@ -932,7 +920,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     }
     mTextHeight = y;
     FreeBlock(nameData);
-    if (IsStaffrollFileOpen(&nameFile) != 0) {
+    if (IsFileOpen(&nameFile) != 0) {
         FS_CloseFile(&nameFile);
     }
     fillValues[1] = *(Unk020fc4f4G *) __clear(&fillValues[0], 1);

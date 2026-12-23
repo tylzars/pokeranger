@@ -74,20 +74,8 @@ static const char *gDictionarySubBgNames[66] = {"mainmenu/ziten_hyousi_BG.dat", 
 
 #pragma thumb on
 
-static inline BOOL IsBgOrParamFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetBgOrParamBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
-}
-
-static inline BOOL IsSubBgFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
-static inline BOOL IsFontOrIconFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 GetIconBufferSize(CompressibleFile *file, s32 count) {
@@ -131,7 +119,7 @@ static inline FontHolder *LoadDictionaryFont() {
             fontData->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, fontData->mWidths, 0);
             DC_FlushRange(fontData->mWidths, size);
-            if (IsFontOrIconFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -325,7 +313,7 @@ void ModeDictionary::LoadParams() {
         DC_FlushRange(mParamFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mParamFile, GetFileDataSize(&file));
         mParamTable = (DictionaryParam *) FindDataFileEntry(&pack, "dictionary_param");
-        if (IsBgOrParamFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != 0) {
             FS_CloseFile(&file);
         }
     }
@@ -350,7 +338,7 @@ void ModeDictionary::LoadSubBgs() {
     SetupBg(&mSubTextBg, bgDesc, 5, 0, 0);
     LoadSubBgByIndex(0u);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1600;
-    if (IsBgOrParamFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -395,7 +383,7 @@ void ModeDictionary::LoadMainBgs() {
     SetBgScreenEntryCount(&mPageBg, 0x400);
     SetBgScreenMap(&mPageBg, &mPageScreenMap);
     InitBg(&mPageBg, 2, 0x4000, 0x20, 0x400);
-    if (IsBgOrParamFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -433,7 +421,7 @@ void ModeDictionary::LoadSubBgByIndex(u32 index) {
     SetBgScreenMap(&mSubBg, &mSubBgScreenMap);
     InitBg(&mSubBg, 6, 0x4000, 0x20, 0x400);
     SetupBg(&mSubBg, bgDesc, 6, 0, 0);
-    if (IsSubBgFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -526,7 +514,7 @@ void ModeDictionary::LoadListObjs() {
     }
     PrintBackLabel();
     mScrollBar.InitArrows();
-    if (IsFontOrIconFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -568,7 +556,7 @@ void ModeDictionary::LoadZitenObjs() {
         SetObjPriority(mZitenICNObj, 0);
         SetObjParked(mZitenICNObj, TRUE);
     }
-    if (IsFontOrIconFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -651,7 +639,7 @@ void ModeDictionary::PrintBody(u16 *text) {
                     fontData->mWidths = (u8 *) AllocBlock(size);
                     ReadFileData(&file, fontData->mWidths, 0);
                     DC_FlushRange(fontData->mWidths, size);
-                    if (((file.mStat & 0x10) != 0 ? TRUE : FALSE) != 0) {
+                    if (IsFileOpen(&file) != 0) {
                         FS_CloseFile(&file);
                     }
                 }
@@ -708,7 +696,7 @@ void ModeDictionary::PrintBody(u16 *text) {
                 fontData2->mWidths = (u8 *) AllocBlock(size2);
                 ReadFileData(&file2, fontData2->mWidths, 0);
                 DC_FlushRange(fontData2->mWidths, size2);
-                if (((file2.mStat & 0x10) != 0 ? TRUE : FALSE) != 0) {
+                if (IsFileOpen(&file2) != 0) {
                     FS_CloseFile(&file2);
                 }
             }

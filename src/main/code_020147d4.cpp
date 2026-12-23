@@ -47,10 +47,6 @@ static inline u32 GetGameDataFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline BOOL IsGameDataFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
-}
-
 PlayerData *LoadPlayerData(PlayerData *data) {
     CompressibleFile playerFile;
     DataFile playerArchive;
@@ -68,7 +64,7 @@ PlayerData *LoadPlayerData(PlayerData *data) {
         LoadDataFileData(&playerArchive, bytes, size);
     }
     data->mCharacterTable = (CharacterTableRow *) FindDataFileEntry(&playerArchive, "character");
-    if (IsGameDataFileOpen(&playerFile)) {
+    if (IsFileOpen(&playerFile)) {
         FS_CloseFile(&playerFile);
     }
     InitAndOpenFile(&myCharFile, "player/mychar_csv");
@@ -82,7 +78,7 @@ PlayerData *LoadPlayerData(PlayerData *data) {
         LoadDataFileData(&myCharArchive, bytes, size);
     }
     data->mPlayerParams = (PlayerParams *) FindDataFileEntry(&myCharArchive, "playerparam");
-    if (IsGameDataFileOpen(&myCharFile)) {
+    if (IsFileOpen(&myCharFile)) {
         FS_CloseFile(&myCharFile);
     }
     return data;

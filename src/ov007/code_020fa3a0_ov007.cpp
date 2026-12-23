@@ -280,10 +280,6 @@ ModeDistselectInit::ModeDistselectInit() {
     SetIntrHandler(1, ModeDistselectVBlank);
 }
 
-static inline BOOL IsCharmakeBackFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetCharmakeBackBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
@@ -323,7 +319,7 @@ ModeDistselect::ModeDistselect()
     SetBgScreenMap(&mCharmakeBackBg, &mScreenMap);
     InitBg(&mCharmakeBackBg, 3, 0x4000, 0xa0, 0x400);
     SetupBg(&mCharmakeBackBg, bgDesc, 3, 0, 0);
-    if (IsCharmakeBackFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
     mHeroIcon.mDrawFlags &= ~1;

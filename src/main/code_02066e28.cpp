@@ -244,10 +244,6 @@ void DrawParticlePolygonEffects(PolygonEffectMgr *mgr) {
     }
 }
 
-static inline BOOL IsEffectFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
-}
-
 // VRAM addresses of a texture and its palette; loads them into a slot if no slot holds them
 void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAddress, u32 *plttAddress) {
     s32 slot = 2;
@@ -273,7 +269,7 @@ void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAd
     TextureVram *vram = &mgr->mTextureSlots[slot].mVram;
     mgr->mTextureSlots[slot].mTexAddress = UploadVramTexture(vram, 3, mgr->mTextureSlots[slot].mTexelData, 0x400, 0, 0);
     *texAddress = mgr->mTextureSlots[slot].mTexAddress;
-    if (IsEffectFileOpen(&textureFile)) {
+    if (IsFileOpen(&textureFile)) {
         FS_CloseFile(&textureFile);
     }
     InitAndOpenFile(&paletteFile, BuildPolygonEffectPath(path, gEffectPaletteNames[textureIndex]));
@@ -281,7 +277,7 @@ void FindOrLoadEffectTexture(PolygonEffectMgr *mgr, s32 textureIndex, u32 *texAd
     DC_FlushRange(mgr->mTextureSlots[slot].mPaletteData, 32);
     mgr->mTextureSlots[slot].mPlttAddress = UploadVramPalette(vram, mgr->mTextureSlots[slot].mPaletteData, 32);
     *plttAddress = mgr->mTextureSlots[slot].mPlttAddress;
-    if (IsEffectFileOpen(&paletteFile)) {
+    if (IsFileOpen(&paletteFile)) {
         FS_CloseFile(&paletteFile);
     }
 }

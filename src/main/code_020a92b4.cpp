@@ -20,10 +20,6 @@ static inline u32 GetTrialFileBytes(CompressibleFile *file, s32 fileCount) {
     return GetFileDataSize(file) * fileCount;
 }
 
-static inline BOOL IsTrialFileOpen(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 struct TrialDataFile : DataFile {
     s32 GetTrialCount() {
         return *(s32 *) FindDataFileEntry(this, "trial_max");
@@ -103,7 +99,7 @@ TrialData::TrialData() {
         mGroups[j].mTotalWeight = totalWeight;
         mGroups[j].mEntryCount = entryCount;
     }
-    if (IsTrialFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

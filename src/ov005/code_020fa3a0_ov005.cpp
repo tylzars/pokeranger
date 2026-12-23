@@ -100,10 +100,6 @@ static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
 static u16 gNameselectKeyOverrides[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
 static const OrthoBounds gNameselectOrthoBounds = {0xc00, -0xc00, -0x1000, 0x1000};
 
-static inline BOOL IsNameselectFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetNameselectBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
@@ -145,7 +141,7 @@ NameselectPlayer::NameselectPlayer(u8 playerKind) : mFile(NULL) {
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
     SetBillboardDataAndRestart(*this, (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc"));
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -187,7 +183,7 @@ NameselectPlayerS::NameselectPlayerS(u8 playerKind)
     mDescs[NAMESELECT_PLAYER_DESC_POSE] = (ObjDescEntry *) FindDataFileEntry(&data, "poseObjDesc");
     mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] = (ObjDescEntry *) FindDataFileEntry(&data, "pose_koObjDesc");
     SetNameselectPlayerSDesc(this, NAMESELECT_PLAYER_DESC_STAND);
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -275,7 +271,7 @@ NameselectSetString::NameselectSetString(s32 maxLength) {
     mPosCursor = new NameselectSetString::NameselectCursor(desc);
     mPosBillboard = new NameselectSetString::NameselectCursor(desc);
     Reset(maxLength);
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -614,7 +610,7 @@ ModeNameselect::ModeNameselect()
     SetObjPosition(mClipObj, 223, 18);
     SetObjReverseParts(mClipObj, TRUE);
     ChangeMenu(31);
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -729,7 +725,7 @@ MenuNameselectBase::MenuNameselectBase(const MenuParams &params)
     PrintLines();
     FadeInMainScreen(this, 30);
     FadeInSubScreen(this, 30);
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -852,7 +848,7 @@ void MenuNameselectBase::PrintLines() {
             nameFontData->mWidths = (u8 *) AllocBlock(widthSize);
             ReadFileData(&nameFile, nameFontData->mWidths, 0);
             DC_FlushRange(nameFontData->mWidths, widthSize);
-            if (IsNameselectFileOpen(&nameFile) != 0) {
+            if (IsFileOpen(&nameFile) != 0) {
                 FS_CloseFile(&nameFile);
             }
         }
@@ -1118,7 +1114,7 @@ void MenuNameselectInput::LoadBgs(s32 page) {
         s32 paletteData = (s32) keyDesc->mPalette->mData;
         QueueCallThreeArgs(gCallQueue, 54, paletteData + 32, (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
     }
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1279,7 +1275,7 @@ void MenuNameselectConfirm::LoadBgs() {
         InitBg(&mCharmakeBackBg, 3, 0x8000, 128, 0x400);
         SetupBg(&mCharmakeBackBg, desc, 3, 0, 0);
     }
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1326,7 +1322,7 @@ MenuNameselectFinish::MenuNameselectFinish(const MenuParams &params) : MenuNames
     SetObjPosition(mIconObj, 210, 148);
     SetObjParked(mIconObj, TRUE);
     FadeInMainScreen(this, 10);
-    if (IsNameselectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

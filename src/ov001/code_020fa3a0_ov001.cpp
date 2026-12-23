@@ -179,7 +179,7 @@ ModeWarning::ModeWarning() {
         DC_FlushRange(chars.mUnk_00, chars.mUnk_04);
         LoadBG0CharSub(chars.mUnk_00, 0, chars.mUnk_04);
     }
-    if ((charsFile.mStat & 0x10) != 0 ? TRUE : FALSE) {
+    if (IsFileOpen(&charsFile) != 0) {
         FS_CloseFile(&charsFile);
     }
     InitAndOpenFile(&paletteFile, "/title/warning_p.dat");
@@ -189,7 +189,7 @@ ModeWarning::ModeWarning() {
         DC_FlushRange(palette.mUnk_00, palette.mUnk_04);
         GXS_LoadBGPltt(palette.mUnk_00, 0, palette.mUnk_04);
     }
-    if ((paletteFile.mStat & 0x10) != 0 ? TRUE : FALSE) {
+    if (IsFileOpen(&paletteFile) != 0) {
         FS_CloseFile(&paletteFile);
     }
     InitAndOpenFile(&screenFile, "/title/warning_s.dat");
@@ -199,7 +199,7 @@ ModeWarning::ModeWarning() {
         DC_FlushRange(screenMap.mUnk_00, screenMap.mUnk_04);
         LoadBG0ScrSub(screenMap.mUnk_00, 0, screenMap.mUnk_04);
     }
-    if ((screenFile.mStat & 0x10) != 0 ? TRUE : FALSE) {
+    if (IsFileOpen(&screenFile) != 0) {
         FS_CloseFile(&screenFile);
     }
     gModeMgr->ResetSoundGroups();

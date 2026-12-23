@@ -98,10 +98,6 @@ static const MissionProgressRow gMissionProgressTable[13] = {
     {6, 0x1005},  {5, 0x1004},  {4, 0x1003},  {3, 0x1002},  {1, 0x1001}, {0, 0},
 };
 
-static inline BOOL IsDeliveryMissionFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetDeliveryMissionFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -125,7 +121,7 @@ void LoadDeliveryMissions() {
             RegisterDeliveryMission(gGameData, data);
             FreeBlock(data);
         }
-        if (IsDeliveryMissionFileOpen(&compressibleFile)) {
+        if (IsFileOpen(&compressibleFile)) {
             FS_CloseFile(&compressibleFile);
         }
     }
@@ -2735,10 +2731,6 @@ static inline u32 GetGameDataFileBytes(CompressibleFile *f, s32 n) {
     return GetFileDataSize(f) * n;
 }
 
-static inline BOOL IsGameDataFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
-}
-
 BOOL AreFollowerControlsDone(Party *party) {
     Vec3 origin = party->mPosition;
     s32 count = party->mMemberCount;
@@ -3584,7 +3576,7 @@ GameData::GameData() {
     mRankMax = *(u16 *) FindDataFileEntry(&dataFile, "rankdatamax");
     mLevelTable = (LevelRow *) FindDataFileEntry(&dataFile, "leveldata");
     mLevelMax = *(u16 *) FindDataFileEntry(&dataFile, "leveldatamax");
-    if (IsGameDataFileOpen(&compressibleFile)) {
+    if (IsFileOpen(&compressibleFile)) {
         FS_CloseFile(&compressibleFile);
     }
     ResetPendingCount(this);

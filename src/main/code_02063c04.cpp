@@ -93,10 +93,6 @@ inline Billboard::~Billboard() {
     DestructTextureVram(&mTexture);
 }
 
-static inline BOOL IsTelopFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
-}
-
 u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index) {
     CachedDataFile *file = ref->mFile;
     GetDataFileCache();
@@ -275,7 +271,7 @@ void Telop::StartEx(s32 rowId, s32 variant) {
                 mDataFile = dataFile;
             }
             ReleaseVram();
-            if (IsTelopFileOpen(&file)) {
+            if (IsFileOpen(&file)) {
                 FS_CloseFile(&file);
             }
         }

@@ -9,10 +9,6 @@
 
 #pragma thumb on
 
-static inline BOOL IsCachedFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 CachedDataFile *InitLoadedDataFile(CachedDataFile *node, const char *path) {
     CompressibleFile file;
     node->mPrev = NULL;
@@ -31,7 +27,7 @@ CachedDataFile *InitLoadedDataFile(CachedDataFile *node, const char *path) {
         DC_FlushRange(node->mData, GetFileDataSize(&file));
         LoadDataFileData(&node->mFile, node->mData, GetFileDataSize(&file));
     }
-    if (IsCachedFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
     return node;
@@ -62,10 +58,10 @@ void ReloadDataFile(CachedDataFile *node, const char *path) {
             DC_FlushRange(node->mData, GetFileDataSize(&file));
             LoadDataFileData(&node->mFile, node->mData, GetFileDataSize(&file));
             node->mPath = path;
-            if (IsCachedFileOpen(&file)) {
+            if (IsFileOpen(&file)) {
                 FS_CloseFile(&file);
             }
-        } else if (IsCachedFileOpen(&file)) {
+        } else if (IsFileOpen(&file)) {
             FS_CloseFile(&file);
         }
     }

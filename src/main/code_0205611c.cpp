@@ -59,10 +59,6 @@ s32 GetTerrainStepFgm(Map **map, u32 mask) {
     return GetMapTerrainStepFgm(*map, mask);
 }
 
-static inline BOOL IsGeneListFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
-}
-
 static inline u32 GetGeneListFileSize(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -86,7 +82,7 @@ GeneList::GeneList() {
     LoadDataFileData(&dataFile, data, size);
     mGeneTable = (GeneListEntry *) FindDataFileEntry(&dataFile, "genelist");
     mScoreTable = (GeneScore *) FindDataFileEntry(&dataFile, "SCORE");
-    if (IsGeneListFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

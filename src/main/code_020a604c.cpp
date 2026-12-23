@@ -102,10 +102,6 @@ BOOL ApplyTrialConditions(Trial *trial) {
     return FALSE;
 }
 
-static inline BOOL IsStreamSoundFileOpen(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void UpdateTrialCommands(Trial *trial) {
     TrialCommand *next;
     if (trial->mCommandTimer != 0) {
@@ -611,7 +607,7 @@ StreamSound *InitStreamSound(StreamSound *stream) {
     stream->mVolume = 0x7f;
     stream->mSoundHeap = 0;
     InitStreamHeap(stream);
-    if (IsStreamSoundFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
     return stream;

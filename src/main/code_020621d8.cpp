@@ -147,10 +147,6 @@ void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, int gradual) {
     point->mRestAnimId = restAnimId;
 }
 
-static inline BOOL IsHpGaugeFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
     : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
 
@@ -218,7 +214,7 @@ void LoadHpGaugeFiles(InfoHpGauge *gauge) {
     DC_FlushRange(gauge->mBoostFile, GetFileDataSize(&file));
     LoadDataFileData(&dataFile, gauge->mBoostFile, GetFileDataSize(&file));
     gauge->mBoostDesc = (Unk02063534B *) GetDataFileEntry(&dataFile, 0);
-    if (IsHpGaugeFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

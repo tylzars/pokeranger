@@ -94,10 +94,6 @@ void QueueMessagePlttLoad(s32 bgNumber, void *source, u32 offset, s32 size) {
     }
 }
 
-static inline BOOL IsMessageFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetPaddedFileSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
@@ -143,7 +139,7 @@ MessageWindowObject::MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc) : Obj
             break;
     }
     mKind = kind;
-    if (IsMessageFileOpen(&file) != FALSE) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -307,7 +303,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsMessageFileOpen(&file) != FALSE) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
         }
@@ -379,7 +375,7 @@ void MessageWindow::LoadStyle() {
 
     InitFile(&file);
     if (mStyle == 0) {
-        if (IsMessageFileOpen(&file) != FALSE) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
         return;
@@ -423,7 +419,7 @@ void MessageWindow::LoadStyle() {
         }
     }
     SetMessageWindowPalette(this, TRUE);
-    if (IsMessageFileOpen(&file) != FALSE) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -447,13 +443,13 @@ void MessageWindow::LoadIconFile(s32 kind) {
     switch (kind) {
         case MESSAGE_OBJECT_NEXT_MSG:
         case MESSAGE_OBJECT_MSG_ICON:
-            if (IsMessageFileOpen(&file) != FALSE) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
             break;
         default:
             if (mIconFile != NULL) {
-                if (IsMessageFileOpen(&file) != FALSE) {
+                if (IsFileOpen(&file) != FALSE) {
                     FS_CloseFile(&file);
                 }
             } else {
@@ -463,7 +459,7 @@ void MessageWindow::LoadIconFile(s32 kind) {
                 DC_FlushRange(mIconFile, GetFileDataSize(&file));
                 LoadDataFileData(&dataFile, mIconFile, GetFileDataSize(&file));
                 mIconDesc = GetDataFileEntry(&dataFile, 0);
-                if (IsMessageFileOpen(&file) != FALSE) {
+                if (IsFileOpen(&file) != FALSE) {
                     FS_CloseFile(&file);
                 }
             }
@@ -1159,10 +1155,6 @@ void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, s32 isAdded)
     }
 }
 
-static inline BOOL IsFontFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
     CompressibleFile file;
     void *data;
@@ -1175,7 +1167,7 @@ void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
             DC_FlushRange(mgr->mFontNPalette, GetFileDataSize(&file));
         }
         data = mgr->mFontNPalette;
-        if (IsFontFileOpen(&file) != FALSE) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
         return data;
@@ -1187,7 +1179,7 @@ void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
         DC_FlushRange(mgr->mFontBPalette, GetFileDataSize(&file));
     }
     data = mgr->mFontBPalette;
-    if (IsFontFileOpen(&file) != FALSE) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     return data;

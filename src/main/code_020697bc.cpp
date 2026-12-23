@@ -17,10 +17,6 @@ static inline void *AllocEffectCsvBuffer(CompressibleFile *file, s32 count) {
     return AllocBlock(GetFileDataSize(file) * count);
 }
 
-static inline BOOL IsEffectCsvFileOpen(CompressibleFile *file) {
-    return (file->mStat & FILE_STATUS_BIT_IS_FILE) ? 1 : 0;
-}
-
 EffectCsvTables::EffectCsvTables() {
     CompressibleFile csvFile;
     CompressibleFile reqFile;
@@ -36,10 +32,10 @@ EffectCsvTables::EffectCsvTables() {
     mEffectCsv = (EffectCsvRow *) AllocEffectCsvBuffer(&csvFile, 1);
     ReadFileData(&csvFile, mEffectCsv, 0);
     DC_FlushRange(mEffectCsv, 4);
-    if (IsEffectCsvFileOpen(&reqFile)) {
+    if (IsFileOpen(&reqFile)) {
         FS_CloseFile(&reqFile);
     }
-    if (IsEffectCsvFileOpen(&csvFile)) {
+    if (IsFileOpen(&csvFile)) {
         FS_CloseFile(&csvFile);
     }
 }

@@ -57,10 +57,6 @@ inline TravelTitleVramOffsets::~TravelTitleVramOffsets() {
     gTravelTitleVramOffsets = NULL;
 }
 
-static inline BOOL IsTravelBillboardFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 TravelTitleUploadedBillboard::TravelTitleUploadedBillboard(s32 format, const u8 *texels, s32 width, s32 height,
                                                            const u16 *palette, s32 paletteSize) {
     u32 texSize;
@@ -116,12 +112,12 @@ TravelTitleLoadedBillboard::TravelTitleLoadedBillboard(s32 format, const char *t
         EndLoadTexPltt();
         gTravelTitleVramOffsets->mNextPlttOffset += plttSize;
         ::operator delete(buffer);
-        if (IsTravelBillboardFileOpen(&plttFile) != 0) {
+        if (IsFileOpen(&plttFile) != 0) {
             FS_CloseFile(&plttFile);
         }
     }
     gTravelTitleVramOffsets->mNextTexOffset += texSize;
-    if (IsTravelBillboardFileOpen(&texFile) != 0) {
+    if (IsFileOpen(&texFile) != 0) {
         FS_CloseFile(&texFile);
     }
 }

@@ -32,10 +32,6 @@ static FontTableRow gFontTable[] = {
     {0, "font10x11.dat", "ptbl10x11.dat", 10, 14},
 };
 
-static inline BOOL IsMsgWindowFileOpen(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     LoadDataFile("obj_next_msg.dat");
     mStandDesc = FindDesc("standObjDesc");
@@ -309,7 +305,7 @@ FontData *FindOrLoadFont(FontData **fonts, s32 slot) {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsMsgWindowFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -370,7 +366,7 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
         };
         InitAndOpenFile(&charsFile, charsNames[kind]);
         ReadFileData(&charsFile, mgr->mBorderChars, 0x120);
-        if (IsMsgWindowFileOpen(&charsFile) != 0) {
+        if (IsFileOpen(&charsFile) != 0) {
             FS_CloseFile(&charsFile);
         }
         const char *palNames[MSG_WINDOW_KIND_COUNT] = {
@@ -399,7 +395,7 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
         ReadFileData(&palFile, mgr->mPalette, 0x20);
         OpenCompressibleFile(&palFile, "window/msgmoji_cl.dat");
         ReadFileData(&palFile, mgr->mPalette, 0);
-        if (IsMsgWindowFileOpen(&palFile) != 0) {
+        if (IsFileOpen(&palFile) != 0) {
             FS_CloseFile(&palFile);
         }
         const char *palBNames[MSG_WINDOW_KIND_COUNT] = {
@@ -428,7 +424,7 @@ void LoadMsgWindowKind(MsgWindowMgr *mgr, s32 kind) {
         ReadFileData(&palBFile, mgr->mPaletteB, 0x20);
         OpenCompressibleFile(&palBFile, "window/msgmoji_b_cl.dat");
         ReadFileData(&palBFile, mgr->mPaletteB, 0);
-        if (IsMsgWindowFileOpen(&palBFile) != 0) {
+        if (IsFileOpen(&palBFile) != 0) {
             FS_CloseFile(&palBFile);
         }
     }

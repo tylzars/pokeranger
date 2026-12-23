@@ -20,10 +20,6 @@ PokemonDataTable *gPokemonDataTable;
 
 #pragma thumb on
 
-static inline BOOL IsPokemonDataFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetPokemonDataFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -126,7 +122,7 @@ PokemonDataTable::PokemonDataTable() {
     OpenCompressibleFile(&file, "pokemon/experience_csv.dat");
     mExperienceData = AllocBlock(GetPokemonDataFileBytes(&file, 1));
     ReadFileData(&file, mExperienceData, 0);
-    if (IsPokemonDataFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

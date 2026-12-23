@@ -26,10 +26,6 @@
 
 #pragma thumb on
 
-static inline BOOL IsTimeBonusFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void BillboardRef::AllocRefBillboard() {
     if (mBillboard == NULL) {
         mBillboard = AllocBillboard(gBillboardPool);
@@ -223,7 +219,7 @@ TimeBonusMgr::TimeBonusMgr() {
         LoadDataFileData(&dataFile, block, size);
         mData = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
     }
-    if (IsTimeBonusFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

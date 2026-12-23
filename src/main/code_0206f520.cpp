@@ -18,10 +18,6 @@ static inline u32 GetEffectSeqFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline BOOL IsEffectSeqFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 EffectSequenceMgr::EffectSequenceMgr() {
     CompressibleFile file;
     DataFile *table;
@@ -38,7 +34,7 @@ EffectSequenceMgr::EffectSequenceMgr() {
         LoadDataFileData(table, data, fileSize);
     }
     mScriptTable = table;
-    if (IsEffectSeqFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

@@ -86,10 +86,6 @@ void SetupShadowTexture(ShadowMgr *mgr, ShadowFile *file, s32 sizeClass) {
     }
 }
 
-static inline BOOL IsShadowFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void LoadShadowTextures(ShadowMgr *mgr) {
     DataFile table;
     CompressibleFile file;
@@ -123,7 +119,7 @@ void LoadShadowTextures(ShadowMgr *mgr) {
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_L);
-    if (IsShadowFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

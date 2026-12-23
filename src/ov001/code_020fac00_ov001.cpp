@@ -69,10 +69,6 @@ static const u8 gWarningShineTexels[128] = {
 // The intro now alive; billboards take their VRAM offsets from it.
 static WarningTitleIntro *gWarningTitleIntro;
 
-static inline BOOL IsWarningBillboardFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 // Cosine and sine of an angle of 0x10000 per turn.
 s16 WarningTitleCos(s32 angle) {
     return gSinCosTable[(((angle & 0xffff) >> 4) << 1) + 1];
@@ -140,13 +136,13 @@ WarningTitleBillboard *WarningTitleBillboard::Load(WarningTitleTexFormat format,
         EndLoadTexPltt();
         gWarningTitleIntro->mNextPlttOffset += plttSize;
         FreeBlock(palette);
-        if (IsWarningBillboardFileOpen(&plttFile) != 0) {
+        if (IsFileOpen(&plttFile) != 0) {
             FS_CloseFile(&plttFile);
         }
     }
     gWarningTitleIntro->mNextTexOffset += texSize;
     FreeBlock(texels);
-    if (IsWarningBillboardFileOpen(&texFile) != 0) {
+    if (IsFileOpen(&texFile) != 0) {
         FS_CloseFile(&texFile);
     }
     return this;

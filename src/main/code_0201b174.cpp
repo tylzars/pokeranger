@@ -16,10 +16,6 @@
 
 #pragma thumb on
 
-static inline BOOL IsMissionFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetDeliveryFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -69,7 +65,7 @@ s32 LoadMissionFile(MissionData *missionData) {
         } else {
             result = 2;
         }
-        if (IsMissionFileOpen(&file)) {
+        if (IsFileOpen(&file)) {
             FS_CloseFile(&file);
         }
     } else {
@@ -86,7 +82,7 @@ s32 LoadMissionFile(MissionData *missionData) {
         } else {
             result = 2;
         }
-        if (IsMissionFileOpen(&deliveryFile)) {
+        if (IsFileOpen(&deliveryFile)) {
             FS_CloseFile(&deliveryFile);
         }
         if (loaded == 0) {

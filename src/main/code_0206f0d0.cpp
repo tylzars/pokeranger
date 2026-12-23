@@ -37,10 +37,6 @@ static inline u32 GetEffectAnimFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline BOOL IsEffectAnimFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 EffectColorAnim::EffectColorAnim() {
     mScript = NULL;
     mNext = NULL;
@@ -218,7 +214,7 @@ EffectColorAnimMgr::EffectColorAnimMgr() {
     }
     mScriptTable = table;
     mAnims = new EffectColorAnim[48];
-    if (IsEffectAnimFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

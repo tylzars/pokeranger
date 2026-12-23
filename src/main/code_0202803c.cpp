@@ -33,10 +33,6 @@ inline Billboard::Billboard() {
     InitBillboard(this);
 }
 
-static inline BOOL IsNumberFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void AdvanceTimeBonuses(TimeBonusMgr *views) {
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -70,7 +66,7 @@ void LoadNumberData(const char *path, void **outFile, ObjDescEntry **outData) {
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, bytes, size);
     *outData = (ObjDescEntry *) GetDataFileEntry(&dataFile, 0);
-    if (IsNumberFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

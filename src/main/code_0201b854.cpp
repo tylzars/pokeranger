@@ -240,10 +240,6 @@ void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) 
     }
 }
 
-static inline BOOL IsScenarioFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetScenarioFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -285,7 +281,7 @@ MissionData::MissionData() {
     }
     UnloadMissionFile(this);
     ClearMissionVariables(this);
-    if (IsScenarioFileOpen(&file)) {
+    if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

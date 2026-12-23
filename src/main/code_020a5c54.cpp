@@ -94,10 +94,6 @@ void SetStreamVolume(StreamSound *stream, s32 volume) {
     MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
 }
 
-static inline BOOL IsWazaSoundFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetWazaSoundFileBytes(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -112,7 +108,7 @@ WazaSound::WazaSound() {
     mUseFullVolume = FALSE;
     gWazaSound = this;
     InitWazaSoundPlayers(this);
-    if (IsWazaSoundFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

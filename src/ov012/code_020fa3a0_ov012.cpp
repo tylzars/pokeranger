@@ -400,10 +400,6 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
 
 #pragma thumb on
 
-static inline BOOL IsSaveBlackFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetSaveBlackBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
@@ -425,7 +421,7 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     SetBgScreenMap(&mSaveBlackBg, mScreenMap);
     InitBg(&mSaveBlackBg, 3, 0x4000, 64, 0x400);
     SetupBg(&mSaveBlackBg, bgDesc, 3, 0, 0);
-    if (IsSaveBlackFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

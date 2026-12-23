@@ -49,10 +49,6 @@ static inline void WriteZentaiVtx(s16 x, s16 y, s16 z);
 
 static inline void WriteZentaiVtxXY(s16 x, s16 y);
 
-static inline BOOL IsWipeFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 // Returns the buffer for a wipe file name, evicting the least recently used of five when full.
 void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     s32 i;
@@ -161,7 +157,7 @@ void LoadWipeTexture(MapWeatherSet *set, TextureVram *texture, const char *path,
     AllocTextureVram(texture, texelSize, paletteSize);
     UploadVramTexture(texture, format, texels, texelSize, 0, 0);
     UploadVramPalette(texture, paletteData, paletteSize);
-    if (IsWipeFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

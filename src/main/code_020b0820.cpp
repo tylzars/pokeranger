@@ -11,10 +11,6 @@
 
 #pragma thumb on
 
-static inline BOOL IsItemTableFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetItemTableFileSize(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
@@ -44,7 +40,7 @@ ItemTable::ItemTable() {
             mUnk_04++;
         }
     }
-    if (IsItemTableFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

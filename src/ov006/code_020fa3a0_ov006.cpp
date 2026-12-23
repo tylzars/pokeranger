@@ -72,10 +72,6 @@ static inline void SetLetterTextPixels(ModeLetter *mode, LetterBufferRef ref) {
     }
 }
 
-static inline BOOL IsLetterFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 ModeLetter::ModeLetter() {
     s32 i;
     mPressFrame = 0;
@@ -144,7 +140,7 @@ ModeLetter::ModeLetter() {
             fontData->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, fontData->mWidths, 0);
             DC_FlushRange(fontData->mWidths, size);
-            if (IsLetterFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -207,10 +203,10 @@ ModeLetter::ModeLetter() {
     LoadTexPltt(data, 0, GetFileDataSize(&paletteFile));
     EndLoadTexPltt();
     ::operator delete(data);
-    if (IsLetterFileOpen(&paletteFile) != 0) {
+    if (IsFileOpen(&paletteFile) != 0) {
         FS_CloseFile(&paletteFile);
     }
-    if (IsLetterFileOpen(&textureFile) != 0) {
+    if (IsFileOpen(&textureFile) != 0) {
         FS_CloseFile(&textureFile);
     }
     FadeInMainScreen(this, LETTER_FADE_FRAMES);

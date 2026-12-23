@@ -5381,10 +5381,6 @@ void JumpThreadToScript(ScriptThread *thread, s32 scriptId) {
     SetThreadScript(thread->mScriptMgr, thread, scriptId);
 }
 
-static inline BOOL IsScriptFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
     CompressibleFile file;
     DataFile scriptPack;
@@ -5455,7 +5451,7 @@ ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
                 LoadDataFileData(&paramPack, fileData, fileSize);
                 mgr->mParams = (s32 *) FindDataFileEntry(&paramPack, "paramlist");
             }
-            if (IsScriptFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         } else {

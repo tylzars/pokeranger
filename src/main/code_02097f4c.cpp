@@ -646,10 +646,6 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     return dest;
 }
 
-static inline BOOL IsTextFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
     CompressibleFile file;
     TextFileBuffer buffer;
@@ -675,7 +671,7 @@ u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
             ReadFileData(&file, dest, size);
         }
         buffer.mTableSize = 0;
-        if (IsTextFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != 0) {
             FS_CloseFile(&file);
         }
     } else {

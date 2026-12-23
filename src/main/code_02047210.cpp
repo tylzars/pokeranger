@@ -4119,10 +4119,6 @@ static inline u32 GetMapCsvBufferSize(CompressibleFile *file, s32 count) {
     return GetFileDataSize(file) * count;
 }
 
-static inline BOOL IsMapCsvFileOpen(CompressibleFile *compressibleFile) {
-    return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 int RecordFreshCaptures(MapSnatch *mapSnatch) {
     s32 leveledUp = 0;
     Pokemon *pokemon = mapSnatch->GetPokemonList()->mFirst;
@@ -4352,7 +4348,7 @@ void MapMgr::LoadMapCsv() {
         mYakumonoMessageCount = 0;
     }
     mMapEnvs = (MapEnvEntry *) FindDataFileEntry(&dataFile, "mapenv");
-    if (IsMapCsvFileOpen(&compressibleFile)) {
+    if (IsFileOpen(&compressibleFile)) {
         FS_CloseFile(&compressibleFile);
     }
     mCurrentMap = 0;

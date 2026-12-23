@@ -140,10 +140,6 @@ TitleBillboard *TitleBillboard::Upload(s32 format, const void *texels, s32 width
     return this;
 }
 
-static inline BOOL IsSpriteFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 // Reads a texture and an optional palette file into the next free texture and palette VRAM.
 TitleBillboard *TitleBillboard::Load(s32 format, const char *texPath, s32 width, s32 height, const char *plttPath,
                                      s32 plttSize) {
@@ -177,13 +173,13 @@ TitleBillboard *TitleBillboard::Load(s32 format, const char *texPath, s32 width,
         EndLoadTexPltt();
         gTitleIntro->mNextPlttOffset += plttSize;
         FreeBlock(palette);
-        if (IsSpriteFileOpen(&plttFile) != 0) {
+        if (IsFileOpen(&plttFile) != 0) {
             FS_CloseFile(&plttFile);
         }
     }
     gTitleIntro->mNextTexOffset += texSize;
     FreeBlock(texels);
-    if (IsSpriteFileOpen(&texFile) != 0) {
+    if (IsFileOpen(&texFile) != 0) {
         FS_CloseFile(&texFile);
     }
     return this;

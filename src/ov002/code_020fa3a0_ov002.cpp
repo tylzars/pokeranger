@@ -10293,10 +10293,6 @@ s32 FieldPlayer::GetPlayerTrialTime() {
     return 0;
 }
 
-static inline BOOL IsFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 void FieldPlayer::NopFieldPlayer(s32 unused) {}
 
 void FieldPlayer::SetRestartScript() {

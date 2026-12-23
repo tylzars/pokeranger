@@ -924,10 +924,6 @@ s32 MenuFileSelect::UpdateMenu() {
     return 30;
 }
 
-static inline BOOL IsFileSelectFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static inline u32 GetFileSelectBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
@@ -969,7 +965,7 @@ static inline FontHolder *LoadFileSelectFont() {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsFileSelectFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -1078,7 +1074,7 @@ void MenuFileSelect::LoadMenuSaveFrontBg(s32 useSave2) {
     SetBgScreenMap(&mSaveFrontBg, mSaveFrontScreenMap);
     InitBg(&mSaveFrontBg, 5, 0x8000, 0x60, 0x400);
     SetupBg(&mSaveFrontBg, desc, 5, 0, 0);
-    if (IsFileSelectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1101,7 +1097,7 @@ void MenuFileSelect::LoadMenuSaveBg() {
     SetBgScreenMap(&mSaveBg, mSaveScreenMap);
     InitBg(&mSaveBg, 7, 0x1000, 0x20, 0x400);
     SetupBg(&mSaveBg, desc, 7, 0, 0);
-    if (IsFileSelectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
@@ -1211,7 +1207,7 @@ void MenuFileSelect::LoadIcons() {
         SetObjPosition(mSaveSelectIcon, 0x80, 0x90);
         RewindObjAnim(mSaveSelectIcon);
     }
-    if (IsFileSelectFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

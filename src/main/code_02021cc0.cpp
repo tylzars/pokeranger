@@ -210,7 +210,7 @@ CaptureLine::CaptureLine()
     reg_G2_BG3CNT |= 0x40;
     mSavedVisiblePlanes = GetMainVisiblePlanes(gModeMgr);
     SetLineType(this, 0, 0, 0);
-    if ((file.mStat & 0x10) != 0 ? 1 : 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }

@@ -41,10 +41,6 @@
 
 #pragma thumb on
 
-static inline BOOL IsReaderFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 static MessageTextReader *gMessageTextReader;
 
 MessageTextReader::MessageTextReader(s32 bufferSize) {
@@ -270,7 +266,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     }
     text = reader->mTextBuffer;
     header.mTableSize = 0;
-    if (IsReaderFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
     return text;

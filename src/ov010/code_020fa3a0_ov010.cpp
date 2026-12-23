@@ -34,10 +34,6 @@ static inline const char *GetTitleSuffix(TitleSuffixes suffixes, s32 index) {
     return suffixes.mSuffixes[index];
 }
 
-static inline BOOL IsTitleFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 struct TitleStems {
     const char *mStems[4];
 };
@@ -122,7 +118,7 @@ ModeCopyright::ModeCopyright() {
                     break;
             }
             FreeBlock(data);
-            if (IsTitleFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }

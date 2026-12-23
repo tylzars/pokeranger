@@ -55,10 +55,6 @@
 
 static const ObjDescName gItemObjDescNames[2] = {{0, "standObjDesc"}, {1, "openObjDesc"}};
 
-static inline BOOL IsLocalFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
-}
-
 Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Character(map) {
     MapItemList *list;
     ItemTable *table;
@@ -113,7 +109,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     if (OpenCompressibleFile(&file, path) == 0) {
         path = "item/test.dat";
     }
-    if (IsLocalFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
     if (path != NULL &&
