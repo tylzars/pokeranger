@@ -4,6 +4,10 @@
 
 struct Unk02003260A;
 struct CharacterMgr;
+// SetAllWaitControls flag: leaves characters of kind 4 alone.
+#define WAIT_CONTROLS_SKIP_KIND4 1
+// SetAllWaitControls flag: leaves characters that have a control alone.
+#define WAIT_CONTROLS_SKIP_CONTROLLED 2
 
 extern u8 data_020e4a10[];
 extern u8 data_020e4aa0[];

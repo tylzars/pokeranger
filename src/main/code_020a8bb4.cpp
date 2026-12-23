@@ -208,10 +208,10 @@ Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(gArrowDatName), mSound() {
     mKeepsBestResults = gTrialData->mUnk_0c[(s32) i1].mKeepsBestResults != 0 ? 1 : 0;
     Unk020a8f84D i2 = (Unk020a8f84D) b->mUnk_04;
     mKeepsStats = gTrialData->mUnk_0c[(s32) i2].mKeepsStats != 0 ? 1 : 0;
-    mSavedMapSeed = data_020f44bc->mUnk_04.mValue;
+    mSavedMapSeed = gMapMgr->mUnk_04.mValue;
     Unk020a8f84E i3 = (Unk020a8f84E) b->mUnk_04;
     if (gTrialData->mUnk_0c[(s32) i3].mUseFixedSeed != 0) {
-        MapMgr *g = data_020f44bc;
+        MapMgr *g = gMapMgr;
         RandomState *t = &g->mUnk_04;
         t->mValue = 15;
         t->mSeed = t->mValue;
@@ -220,7 +220,7 @@ Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(gArrowDatName), mSound() {
 }
 
 Trial::~Trial() {
-    MapMgr *g = data_020f44bc;
+    MapMgr *g = gMapMgr;
     RandomState *t;
     Unk02048accH *a;
     t = &g->mUnk_04;
@@ -228,7 +228,7 @@ Trial::~Trial() {
     t->mValue = mSavedMapSeed;
     a->mSeed = t->mValue;
     if (mMap != NULL) {
-        func_020476d4(data_020f44bc, (Map *) mMap);
+        func_020476d4(gMapMgr, (Map *) mMap);
     }
     ResetTrial(this);
     data_020f18c8->vfunc_92(0, 0);
@@ -256,7 +256,7 @@ void PinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
-        func_02002e00(data_020f1884, character);
+        func_02002e00(gCharacterMgr, character);
         trial->mCharacters[slot - 1].mPinned = TRUE;
         trial->mCharacters[slot - 1].mPinX = character->vfunc_130()->x;
         trial->mCharacters[slot - 1].mPinZ = character->vfunc_130()->z;
@@ -274,7 +274,7 @@ void func_020a8d60(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX,
         position.z = origin.z;
         position.x += (offsetX + 128) << 9;
         position.z += (96 - offsetY) << 9;
-        func_02002e6c(data_020f1884, character);
+        func_02002e6c(gCharacterMgr, character);
         character->vfunc_e4(&position, commandArg3);
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
@@ -284,7 +284,7 @@ void func_020a8d10(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
-        func_02002e6c(data_020f1884, character);
+        func_02002e6c(gCharacterMgr, character);
         character->vfunc_ec();
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
@@ -294,7 +294,7 @@ void StartCharacterLeaving(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
-        func_02002e6c(data_020f1884, character);
+        func_02002e6c(gCharacterMgr, character);
         ((Pokemon *) character)->SetState110WithValue(stateValue);
         trial->mCharacters[slot - 1].mLeaving = TRUE;
         trial->mCharacters[slot - 1].mPinned = FALSE;

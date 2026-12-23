@@ -22,7 +22,7 @@ static inline Vec3 GetMapPosAtScreen(Map *field, s32 *screenPos) {
 }
 
 BOOL GetLineHeadMapPos(Vec3 *outPos) {
-    MapMgr *map = data_020f44bc;
+    MapMgr *map = gMapMgr;
     Map *field = map->mUnk_6f2c;
     s32 screenPos[2];
     Vec3 mapPos;
@@ -37,7 +37,7 @@ BOOL GetLineHeadMapPos(Vec3 *outPos) {
 }
 
 BOOL GetLineTailMapPos(Vec3 *outPos) {
-    MapMgr *map = data_020f44bc;
+    MapMgr *map = gMapMgr;
     Map *field = map->mUnk_6f2c;
     s32 screenPos[2];
     Vec3 mapPos;

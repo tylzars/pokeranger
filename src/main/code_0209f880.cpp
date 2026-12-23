@@ -30,7 +30,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
     Vec3 pointPosition;
     s32 subCommand = mUnk_34[mStackTop--];
     operand = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(data_020f1884, operand);
+    Unk02003260A *character = func_02003758(gCharacterMgr, operand);
     if (character == NULL) {
         mUnk_34[++mStackTop] = 0;
         return 3;
@@ -102,12 +102,12 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                     &gGameData->mParties[mPartyIndex],
                     InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, characterId, -1),
                     leader->mUnk_2f8);
-                func_02002e00(data_020f1884, character);
-                mUnk_34[++mStackTop] = func_02003810(data_020f1884, character);
+                func_02002e00(gCharacterMgr, character);
+                mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
                 break;
             }
             AddPlayerCharacter(&gGameData->mParties[mPartyIndex], character, -1);
-            mUnk_34[++mStackTop] = func_02003810(data_020f1884, character);
+            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
             break;
         case 12:
             mUnk_34[++mStackTop] = character->vfunc_24();
@@ -129,7 +129,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 17: {
-            Unk02003260A *other = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+            Unk02003260A *other = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
             if (character != NULL && other != NULL) {
                 fromPosition = *character->vfunc_130();
                 toPosition = *other->vfunc_130();
@@ -164,12 +164,12 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         case 22:
             StartYakumonoReactionByIndex((Yakumono *) character, 0, -1);
-            func_02002e6c(data_020f1884, character);
+            func_02002e6c(gCharacterMgr, character);
             mUnk_34[++mStackTop] = 0;
             break;
         case 28:
             StartYakumonoReactionByIndex((Yakumono *) character, mUnk_34[mStackTop--], -1);
-            func_02002e6c(data_020f1884, character);
+            func_02002e6c(gCharacterMgr, character);
             mUnk_34[++mStackTop] = 0;
             break;
         case 23:
@@ -179,7 +179,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 24:
-            func_02002e6c(data_020f1884, character);
+            func_02002e6c(gCharacterMgr, character);
             if (character->vfunc_d4() != 0) {
                 character->vfunc_d0();
             }
@@ -187,7 +187,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 25:
-            func_02002e6c(data_020f1884, character);
+            func_02002e6c(gCharacterMgr, character);
             if (character->vfunc_d4() != 0) {
                 character->vfunc_d0();
             }
@@ -239,7 +239,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             pointPosition = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
             pointCopy = pointPosition;
             CopyVec(&position, &pointCopy);
-            SetRunSpeedControl(data_020f1884, character, &position, mUnk_34[mStackTop--] << 16);
+            SetRunSpeedControl(gCharacterMgr, character, &position, mUnk_34[mStackTop--] << 16);
             character->mUnk_418 |= 2;
             mUnk_34[++mStackTop] = 0;
             break;

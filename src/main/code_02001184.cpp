@@ -48,7 +48,7 @@ void RunGameMainLoop() {
             enum Unk020011fcA { Unk020011fcA_0 };
             Unk020011fcA swapHighBit = (Unk020011fcA) system->mUnk_146e8;
             reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | (swapHighBit << 1);
-            if (data_020f500c != NULL) {
+            if (gSound != NULL) {
                 UpdateSound();
             }
             if (resetArmed != 0) {

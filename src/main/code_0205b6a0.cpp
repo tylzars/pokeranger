@@ -298,7 +298,7 @@ MapSpecial::MapSpecial(Map *map)
     Unk02003260P *record;
     Unk0205dbd4F mapId;
     mapId = (Unk0205dbd4F) mMap->mUnk_04;
-    record = &data_020f44bc->mUnk_6f38[mapId];
+    record = &gMapMgr->mUnk_6f38[mapId];
     mBaseFlowX.x = mBaseFlowX.y = mBaseFlowX.z = 0;
     mBaseFlowSpeed = 0;
     mBaseFlowMode = 2;
@@ -343,7 +343,7 @@ MapSpecial::MapSpecial(Map *map)
             SetFlowKindSpeed(i, 0);
         }
     }
-    Unk02048accN *source = data_020f44bc->mUnk_73bc;
+    Unk02048accN *source = gMapMgr->mUnk_73bc;
     if (source != NULL) {
         MapFgmPointParams params[4];
         for (i = 0; source->mUnk_00 != 0; source++) {
@@ -384,7 +384,7 @@ void MapSpecial::Update() {
 
 void MapSpecial::ResetFlowKindSpeed(s32 kind) {
     Unk0205dbd4F mapId = (Unk0205dbd4F) mMap->mUnk_04;
-    Unk02003260P *record = &data_020f44bc->mUnk_6f38[mapId];
+    Unk02003260P *record = &gMapMgr->mUnk_6f38[mapId];
     if (record != NULL) {
         SetFlowKindSpeed(kind, (record->mUnk_3c[kind].mUnk_00 << 9) / 60);
     }
@@ -461,7 +461,7 @@ void MapSpecial::StopScriptFgm(s32 fgmId, s32 fadeFrames) {
 
 void MapSpecial::UpdateScriptFgm() {
     if (mMap != NULL) {
-        s32 g = (s32) data_020f44bc->mUnk_6f2c;
+        s32 g = (s32) gMapMgr->mUnk_6f2c;
         if (g == 0) {
             mMap->vfunc_82();
         }
@@ -630,7 +630,7 @@ void MapSpecialDragonWind::Update() {
 
 void MapSpecialDragonWind::UpdateWeather() {
     if (mPaused == 0 && mDisabled == 0) {
-        UnkStruct_02053f40 *camera = data_020f44bc->mUnk_6f18;
+        UnkStruct_02053f40 *camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
             Vec3 flow;
             s32 localSpeed;
@@ -721,7 +721,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const Unk0205d34cA *entries
     mEntries = entries;
     mEntryHandles = (CharacterHandle *) __cxa_vec_new(mEntryCount, 8, 0, (void (*)(void *)) func_02003ca0, NULL);
     for (i = 0; i < mEntryCount; i++) {
-        SetCharacterHandle(&mEntryHandles[i], func_02003758(data_020f1884, mEntries[i].mUnk_00));
+        SetCharacterHandle(&mEntryHandles[i], func_02003758(gCharacterMgr, mEntries[i].mUnk_00));
     }
     for (i = 0; i < 9; i++) {
         mFires[i].mUnk_04 = gDragonFireTimingTable[i].mStartDelayFrameCount;
@@ -936,7 +936,7 @@ void MapSpecialForestSunlight::Update() {
 
 void MapSpecialForestSunlight::UpdateWeather() {
     if (mSunlightPaused == 0) {
-        void *camera = data_020f44bc->mUnk_6f18;
+        void *camera = gMapMgr->mUnk_6f18;
         MapWeatherLayers *weather = &mMap->mUnk_0374;
         if (camera != NULL && weather != NULL) {
             Vec3 lookAt = func_02053e88(camera);
@@ -1010,9 +1010,9 @@ void MapSpecialMountain::Update() {
 }
 
 void MapSpecialMountain::UpdateWeather() {
-    if (data_020f44bc->mUnk_6f18 != NULL) {
+    if (gMapMgr->mUnk_6f18 != NULL) {
         s32 level;
-        func_02053e88(data_020f44bc->mUnk_6f18);
+        func_02053e88(gMapMgr->mUnk_6f18);
         if (mState == KIRI_STATE_HIDDEN) {
             level = 0;
         } else if (mState == KIRI_STATE_HIDING) {
@@ -1088,9 +1088,9 @@ void MapSpecialForest2::Update() {
 }
 
 void MapSpecialForest2::UpdateWeather() {
-    if (data_020f44bc->mUnk_6f18 != NULL) {
+    if (gMapMgr->mUnk_6f18 != NULL) {
         s32 level;
-        func_02053e88(data_020f44bc->mUnk_6f18);
+        func_02053e88(gMapMgr->mUnk_6f18);
         if (mState == KIRI_STATE_HIDDEN) {
             level = 0;
         } else if (mState == KIRI_STATE_HIDING) {
@@ -1168,7 +1168,7 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
         objectData->mYakumonoId = yakumonoId;
     }
     delete object;
-    created = ::new (func_020038b0(data_020f1884)) Yakumono(&spawn, mMap);
+    created = ::new (func_020038b0(gCharacterMgr)) Yakumono(&spawn, mMap);
     created->mUnk_478 = characterId;
     SetSpawnSlotCharacter(spawnMgr, (Unk02003260A *) created, spawn.mUnk_12);
     return created;
@@ -1395,7 +1395,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Map *map) {
         mTidePoints = NULL;
     }
     if (freeMode != 0 && map->mUnk_1a2b != 0) {
-        mTideKind = RandomBelow(&data_020f44bc->mUnk_04, 3);
+        mTideKind = RandomBelow(&gMapMgr->mUnk_04, 3);
     } else {
         mTideKind = 1;
     }
@@ -1429,8 +1429,8 @@ void MapSpecialSeaTide::Update() {
 }
 
 void MapSpecialSeaTide::UpdateWeather() {
-    if (data_020f44bc->mUnk_6f18 != NULL) {
-        const Vec3 &lookAt = func_02053e88(data_020f44bc->mUnk_6f18);
+    if (gMapMgr->mUnk_6f18 != NULL) {
+        const Vec3 &lookAt = func_02053e88(gMapMgr->mUnk_6f18);
         Map *map = mMap;
         Vec3 delta;
         delta = lookAt;
@@ -1487,14 +1487,14 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mUnk_28 = 1;
         spawn.mUnk_2c = 0;
         spawn.mUnk_2a = 0;
-        laplace = (Pokemon *) new (func_020038b0(data_020f1884)) Pokemon(&spawn, map);
+        laplace = (Pokemon *) new (func_020038b0(gCharacterMgr)) Pokemon(&spawn, map);
     } else {
         laplace->func_02002474(position);
     }
     laplace->mDisabled = TRUE;
     laplace->mCharacterFlags |= 0x80000;
     laplace->mUnk_470 = 0x12e0025;
-    SetCharacterScript(data_020f1884, (Unk02003260A *) laplace, CHARACTER_SCRIPT_RANDOM_DIR);
+    SetCharacterScript(gCharacterMgr, (Unk02003260A *) laplace, CHARACTER_SCRIPT_RANDOM_DIR);
     return laplace;
 }
 
@@ -1515,12 +1515,12 @@ Pokemon *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     spawn.mUnk_04.z = position->z;
     spawn.mUnk_10 = 0;
     spawn.mUnk_12 = -1;
-    object = (Pokemon *) new (func_020038b0(data_020f1884)) Yakumono(&spawn, map);
+    object = (Pokemon *) new (func_020038b0(gCharacterMgr)) Yakumono(&spawn, map);
     object->mDisabled = TRUE;
     object->mCharacterFlags |= 0x80000;
     object->mCharacterFlags |= 0x200000;
     object->mUnk_470 = 0x12e002b;
-    SetCharacterScript(data_020f1884, (Unk02003260A *) object, CHARACTER_SCRIPT_RANDOM_DIR);
+    SetCharacterScript(gCharacterMgr, (Unk02003260A *) object, CHARACTER_SCRIPT_RANDOM_DIR);
     return object;
 }
 
@@ -1749,8 +1749,8 @@ void MapSpecialSubmarine::Update() {
             position.x = listener->x;
             position.y = listener->y;
             position.z = listener->z;
-            x = RandomSigned(&data_020f44bc->mUnk_04, 0x100);
-            y = RandomSigned(&data_020f44bc->mUnk_04, 0xc0);
+            x = RandomSigned(&gMapMgr->mUnk_04, 0x100);
+            y = RandomSigned(&gMapMgr->mUnk_04, 0xc0);
             position.x += x << 9;
             position.z += y << 9;
             SetEffectHandle(&effect, SpawnEffect(&mMap->mUnk_19b0, 0x143, 0, &position, 0, 0, 0xffff, 0, 0, 6));

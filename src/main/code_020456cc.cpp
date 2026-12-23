@@ -12,8 +12,8 @@
 SegmentChain *ReleaseSegmentChain(SegmentChain *chain) {
     HitAreaList *hitAreas;
     u32 i;
-    if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL &&
-        (hitAreas = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList) != NULL) {
+    if (gMapMgr != NULL && gMapMgr->mUnk_6f2c != NULL &&
+        (hitAreas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList) != NULL) {
         for (i = 0; i < 32; i++) {
             SegmentChain *entry = (SegmentChain *) ((u8 *) chain + i * 4);
             if (entry->mHitAreaIds[0] != 0) {

@@ -23,7 +23,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
-    return func_02003878(data_020f1884);
+    return func_02003878(gCharacterMgr);
 }
 
 inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)
@@ -38,11 +38,11 @@ Control *CreateScriptControl(CharacterMgr *characterMgr, s32 scriptId) {
     ScriptControlRandomWalk *walk;
     Unk020067acB zero;
     if (scriptId == CHARACTER_SCRIPT_WAIT) {
-        return new (data_020f1884) ScriptControlWait;
+        return new (gCharacterMgr) ScriptControlWait;
     } else if (scriptId == CHARACTER_SCRIPT_RANDOM_DIR) {
-        return new (data_020f1884) ScriptControlRandomDir;
+        return new (gCharacterMgr) ScriptControlRandomDir;
     } else if (scriptId == CHARACTER_SCRIPT_LOOK_PLAYER) {
-        return new (data_020f1884) ScriptControlLookPlayer;
+        return new (gCharacterMgr) ScriptControlLookPlayer;
     } else if (scriptId == CHARACTER_SCRIPT_RANDOM_WALK) {
         walk = new ScriptControlRandomWalk((ClearVec3Words(&zero), &zero));
         return walk;

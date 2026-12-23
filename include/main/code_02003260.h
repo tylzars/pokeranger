@@ -799,9 +799,9 @@ struct Unk02003260D {
     /* 0x30 */ Unk02003260E mUnk_30;
 };
 
-extern CharacterMgr *data_020f1884;
+extern CharacterMgr *gCharacterMgr;
 extern u16 data_020f1880;
-extern MapMgr *data_020f44bc;
+extern MapMgr *gMapMgr;
 extern MissionState *gMissionState;
 extern u8 data_020e4554[];
 extern u8 data_020e45c4[];

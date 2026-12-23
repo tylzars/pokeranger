@@ -320,7 +320,7 @@ void Pokemon::ResetCaptureCount() {
     }
     mCaptureCount = 0;
     if (mKind == 2) {
-        map = data_020f44bc->mUnk_6f2c;
+        map = gMapMgr->mUnk_6f2c;
         if (map != 0 && map->mUnk_19e8 != 0) {
             RemoveLineCharacter(map->mUnk_19e8, this);
         }
@@ -449,7 +449,7 @@ void Pokemon::SpawnCaptureFullEffect() {
         effectId = 0xea;
     }
     SetEffectHandle(&effect,
-                    SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, effectId, 0, &position, 0, 0, 0xffff, 0, 0, 6));
+                    SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, effectId, 0, &position, 0, 0, 0xffff, 0, 0, 6));
 }
 
 BOOL Pokemon::IsCaptureRollWon() {

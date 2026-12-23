@@ -253,7 +253,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         }
     }
     if (IsInitSelfSpawning(this)) {
-        mAutoReactTimer = RandomBelow(&data_020f44bc->mUnk_04, 300) + 300;
+        mAutoReactTimer = RandomBelow(&gMapMgr->mUnk_04, 300) + 300;
     }
     if (mListEntry != 0) {
         if (mListEntry->mYakumonoIndex == 0 && mListEntry->mInitCommands != 0) {

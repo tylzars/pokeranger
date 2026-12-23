@@ -306,7 +306,7 @@ void SetupTrialMap(Trial *trial) {
     if (trial->mStartTime != -1) {
         params.mTime = trial->mStartTime;
     }
-    trial->mMap = (UnkStruct_0204774c *) func_0204774c(data_020f44bc, (Unk0204efa8A *) &params);
+    trial->mMap = (UnkStruct_0204774c *) func_0204774c(gMapMgr, (Unk0204efa8A *) &params);
     trial->mMap->func_v46(lineParam);
     trial->mCharacterCount = params.mSpawnCount;
     j = 0;
@@ -316,7 +316,7 @@ void SetupTrialMap(Trial *trial) {
         SetCharacterHandle(&trial->mCharacters[k].mRef, character);
         trial->mCharacters[k].mLeaving = FALSE;
         if (trial->mCharacters[k].mPinned != 0) {
-            func_02002e00(data_020f1884, character);
+            func_02002e00(gCharacterMgr, character);
             trial->mCharacters[k].mPinX = character->vfunc_130()->x;
             trial->mCharacters[k].mPinZ = character->vfunc_130()->z;
         }

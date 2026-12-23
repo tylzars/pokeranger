@@ -39,7 +39,7 @@ extern "C" void VBlankIntrWait();
 void RunGameMainLoop();
 
 extern TextureVramMgr *gTextureVramMgr;
-extern Unk020f500c *data_020f500c;
+extern Unk020f500c *gSound;
 
 class Unk02000b88C {
 public:

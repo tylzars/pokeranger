@@ -30,7 +30,7 @@ struct Unk02096248F;
 struct Unk02003260R;
 struct CharacterMgr;
 
-extern CharacterMgr *data_020f1884;
+extern CharacterMgr *gCharacterMgr;
 
 struct MapSpawnMgr;
 

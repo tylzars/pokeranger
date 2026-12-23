@@ -11,7 +11,7 @@ const u16 data_020dc6d4[32] = {
 };
 
 inline Control::~Control() {
-    mUnk_04 = 0;
+    mInUse = 0;
 }
 
 void Control::func_v9(Unk020067acC *a) {}

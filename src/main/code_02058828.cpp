@@ -77,7 +77,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     if (saved != NULL && saved->mUnk_1e48 != 0) {
         mgr->mUnk_00 = saved->mUnk_1e58;
     } else {
-        mgr->mUnk_00 = data_020f44bc->mUnk_04.mValue;
+        mgr->mUnk_00 = gMapMgr->mUnk_04.mValue;
     }
     {
         GeneList *geneList = gGeneList;
@@ -388,7 +388,7 @@ void RestoreCharacter(Unk020519ccB *saved, u32 entryIndex, Unk02003260A *charact
     character->mUnk_418 = (character->mUnk_418 & 0xe2161fe0) | saved->mUnk_1e60[entryIndex].mUnk_1c;
     character->mUnk_46c = saved->mUnk_1e60[entryIndex].mUnk_24;
     if (saved->mUnk_1e60[entryIndex].mUnk_28 != 0) {
-        SetCharacterScript(data_020f1884, character, saved->mUnk_1e60[entryIndex].mUnk_28);
+        SetCharacterScript(gCharacterMgr, character, saved->mUnk_1e60[entryIndex].mUnk_28);
         character->mUnk_468->func_v9(&saved->mUnk_1e60[entryIndex].mUnk_2c);
     }
     character->mUnk_470 = saved->mUnk_1e60[entryIndex].mUnk_20;
@@ -418,7 +418,7 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
         params.mUnk_2a = -1;
         params.mUnk_2c = -1;
         params.mUnk_28 = saved->mUnk_1e60[entryIndex].mUnk_04;
-        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&params, map);
+        character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Player(&params, map);
     } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 3) {
         Unk02040018S params;
         params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
@@ -433,7 +433,7 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
         params.mUnk_28 = 1;
         params.mUnk_2c = 0;
         params.mUnk_2a = 0;
-        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+        character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&params, map);
     } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 4) {
         Unk02040018S params;
         params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
@@ -448,7 +448,7 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
         params.mUnk_28 = 0;
         params.mUnk_2c = 0;
         params.mUnk_2a = 0;
-        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+        character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&params, map);
     } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 5) {
         Unk02040018R params;
         params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
@@ -457,7 +457,7 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
         params.mUnk_04.z = saved->mUnk_1e60[entryIndex].mUnk_08.z;
         params.mUnk_10 = 0;
         params.mUnk_12 = -1;
-        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&params, map);
+        character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Yakumono(&params, map);
     } else if (saved->mUnk_1e60[entryIndex].mUnk_18 == 6) {
         Unk02040018R params;
         params.mUnk_00 = saved->mUnk_1e60[entryIndex].mUnk_04;
@@ -466,7 +466,7 @@ Unk02003260A *CreateSavedCharacter(MapSpawnMgr *mgr, Unk020519ccB *saved, u32 en
         params.mUnk_04.z = saved->mUnk_1e60[entryIndex].mUnk_08.z;
         params.mUnk_10 = 0;
         params.mUnk_12 = -1;
-        character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&params, map, NULL);
+        character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Item(&params, map, NULL);
     }
     RestoreCharacter(saved, entryIndex, character);
     return character;

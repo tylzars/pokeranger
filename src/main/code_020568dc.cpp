@@ -17,7 +17,7 @@ static inline s32 IsMapFileOpen(CompressibleFile *file) {
 }
 
 static inline Unk02003260X *GetTerrainRecord(s32 terrainIndex) {
-    MapMgr *mapMgr = data_020f44bc;
+    MapMgr *mapMgr = gMapMgr;
     u32 bits = 1 << terrainIndex;
     s32 i;
     if (bits != 0) {
@@ -146,7 +146,7 @@ MapData::MapData(s32 mapId) {
         mUnk_0008.mCollision = 1;
         mUnk_0008.mTerrain = 1;
     }
-    mapRecord = &data_020f44bc->mUnk_6f38[mUnk_04];
+    mapRecord = &gMapMgr->mUnk_6f38[mUnk_04];
     for (i = 0; i < 2; i++) {
         mUnk_0318[i].mUnk_00 = 0;
         mUnk_0318[i].mUnk_04 = 0;

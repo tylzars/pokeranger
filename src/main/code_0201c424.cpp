@@ -225,7 +225,7 @@ Map *CreateMissionMap(MissionState *state) {
         params.mUnk_04 = y;
         params.mUnk_10 = 0;
     }
-    r = func_02047814(data_020f44bc, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
+    r = func_02047814(gMapMgr, (Unk0204efa8A *) &params, (Unk020519ccB *) 0);
     z.x = 0;
     z.y = 0;
     z.z = 0;

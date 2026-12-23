@@ -25,7 +25,7 @@ void UnkStruct_02007bc4::CollideWithHitAreas() {
     if (mUnk_61a != 0) {
         return;
     }
-    HitAreaList *hitAreas = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
+    HitAreaList *hitAreas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
     if (hitAreas == NULL) {
         return;
     }

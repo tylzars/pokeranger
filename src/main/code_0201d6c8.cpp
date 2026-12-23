@@ -454,9 +454,9 @@ s32 ModeMgr::func_0201e7f8(s32 a, s32 b) {
 
 s32 ModeSoundLoad::func_0201e7cc(s32 b) {
     s32 i = 0;
-    s32 n = mUnk_08;
+    s32 n = mGroupCount;
     for (; i < n; i++) {
-        if (mUnk_1c[i].mUnk_00 != 3 && b == mUnk_1c[i].mUnk_04) {
+        if (mGroups[i].mUnk_00 != 3 && b == mGroups[i].mUnk_04) {
             return 1;
         }
     }
@@ -465,9 +465,9 @@ s32 ModeSoundLoad::func_0201e7cc(s32 b) {
 
 s32 ModeSoundLoad::func_0201e7a4(s32 b, s32 c) {
     s32 i = 0;
-    s32 n = mUnk_08;
+    s32 n = mGroupCount;
     for (; i < n; i++) {
-        if (b == mUnk_1c[i].mUnk_00 && c == mUnk_1c[i].mUnk_04) {
+        if (b == mGroups[i].mUnk_00 && c == mGroups[i].mUnk_04) {
             return 1;
         }
     }
@@ -476,9 +476,9 @@ s32 ModeSoundLoad::func_0201e7a4(s32 b, s32 c) {
 
 s32 ModeSoundLoad::func_0201e784(s32 b) {
     s32 i = 0;
-    s32 n = mUnk_08;
+    s32 n = mGroupCount;
     for (; i < n; i++) {
-        if (b == mUnk_1c[i].mUnk_04) {
+        if (b == mGroups[i].mUnk_04) {
             return 1;
         }
     }
@@ -487,33 +487,33 @@ s32 ModeSoundLoad::func_0201e784(s32 b) {
 
 void ModeSoundLoad::func_0201e754() {
     s32 i;
-    StopAllSoundSeqs(data_020f500c, 0);
-    ReloadSoundArchive(data_020f500c);
-    mUnk_04 = -1;
-    mUnk_08 = 0;
+    StopAllSoundSeqs(gSound, 0);
+    ReloadSoundArchive(gSound);
+    mPendingHeapState = -1;
+    mGroupCount = 0;
     for (i = 0; i < 4; i++) {
-        mUnk_0c[i] = -1;
+        mKindHeapStates[i] = -1;
     }
 }
 
 enum Unk0201e6fcA { Unk0201e6fcA_0 };
 
 void ModeSoundLoad::func_0201e6fc(s32 b) {
-    s32 v = mUnk_0c[b];
+    s32 v = mKindHeapStates[b];
     if (v != -1) {
         s32 i;
         s32 n;
-        mUnk_04 = v;
-        LoadSoundHeapState(data_020f500c, mUnk_04);
-        for (i = 0, n = mUnk_08; i < n; i++) {
-            if (b == mUnk_1c[i].mUnk_00) {
-                mUnk_08 = i;
+        mPendingHeapState = v;
+        LoadSoundHeapState(gSound, mPendingHeapState);
+        for (i = 0, n = mGroupCount; i < n; i++) {
+            if (b == mGroups[i].mUnk_00) {
+                mGroupCount = i;
                 break;
             }
         }
         Unk0201e6fcA m = (Unk0201e6fcA) -1;
         for (; b < 4; b++) {
-            mUnk_0c[b] = m;
+            mKindHeapStates[b] = m;
         }
     }
 }
@@ -527,11 +527,11 @@ void ModeSoundLoad::func_0201e6e4() {
 }
 
 void ModeSoundLoad::func_0201e65c(s32 b) {
-    Unk0201e754B t[8];
+    LoadedSoundGroup t[8];
     s32 i;
-    s32 n = mUnk_08;
+    s32 n = mGroupCount;
     for (i = 0; i < n; i++) {
-        t[i] = mUnk_1c[i];
+        t[i] = mGroups[i];
     }
     func_0201e754();
     for (i = 0; i < n; i++) {
@@ -558,33 +558,33 @@ void ModeSoundLoad::func_0201e65c(s32 b) {
 s32 ModeSoundLoad::func_0201e5d0(s32 b, s32 c) {
     s32 v;
     s32 i;
-    if (mUnk_08 < 8) {
+    if (mGroupCount < 8) {
         if (func_0201e784(c) != 0) {
             return 1;
         }
-        if (mUnk_0c[b] == -1) {
-            v = mUnk_04;
+        if (mKindHeapStates[b] == -1) {
+            v = mPendingHeapState;
             if (v == -1) {
-                v = SaveSoundHeapState(data_020f500c);
+                v = SaveSoundHeapState(gSound);
             }
             for (i = 0; i <= b; i++) {
-                if (mUnk_0c[i] == -1) {
-                    mUnk_0c[i] = v;
+                if (mKindHeapStates[i] == -1) {
+                    mKindHeapStates[i] = v;
                 }
             }
         }
-        LoadSoundGroup(data_020f500c, c);
-        mUnk_1c[mUnk_08].mUnk_00 = b;
-        mUnk_1c[mUnk_08].mUnk_04 = c;
-        mUnk_08++;
-        mUnk_04 = -1;
+        LoadSoundGroup(gSound, c);
+        mGroups[mGroupCount].mUnk_00 = b;
+        mGroups[mGroupCount].mUnk_04 = c;
+        mGroupCount++;
+        mPendingHeapState = -1;
     } else {
         return 0;
     }
 }
 
 s32 ModeSoundLoad::func_0201e59c(s32 b, s32 c) {
-    if (func_0201e7a4(b, c) == 0 && mUnk_0c[b] != -1) {
+    if (func_0201e7a4(b, c) == 0 && mKindHeapStates[b] != -1) {
         func_0201e6fc(b);
     }
     return func_0201e5d0(b, c);
@@ -612,22 +612,22 @@ void ModeSoundLoad::func_0201e54c(s32 b) {
 void ModeSoundLoad::func_0201e4d4(s32 b, s32 c, s32 d) {
     func_0201e54c(b);
     c &= 0xffff0fff;
-    if (StartSoundSeq(data_020f500c, c, d) == 0) {
+    if (StartSoundSeq(gSound, c, d) == 0) {
         data_020f18c8->mUnk_08.func_0201e754();
         data_020f18c8->mUnk_08.func_0201e590(3);
         data_020f18c8->mUnk_08.func_0201e590(2);
         data_020f18c8->mUnk_08.func_0201e584(6);
         func_0201e54c(b);
-        StartSoundSeq(data_020f500c, c, d);
+        StartSoundSeq(gSound, c, d);
     }
 }
 
 s32 ModeSoundLoad::func_0201e4c4(s32 b) {
-    return StopSoundSeq(data_020f500c, b);
+    return StopSoundSeq(gSound, b);
 }
 
 s32 ModeSoundLoad::func_0201e4b4() {
-    return IsSoundSeqPlaying(data_020f500c);
+    return IsSoundSeqPlaying(gSound);
 }
 
 void ModeBase::func_v82(s32 a, s32 b) {
@@ -1128,9 +1128,9 @@ s32 ModeMgr::func_v40(s32 player) {
     return 0;
 }
 
-s32 ModeMgr::OpenPlayerCaptureMenu(s32 a) {
+s32 ModeMgr::OpenPlayerCaptureMenu(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->OpenPlayerCaptureMenu(a);
+        return mUnk_00064->OpenPlayerCaptureMenu(player);
     }
     return 0;
 }
@@ -1561,7 +1561,7 @@ s32 ModeBase::func_v40(s32 player) {
     return 0;
 }
 
-s32 ModeBase::OpenPlayerCaptureMenu(s32 a) {
+s32 ModeBase::OpenPlayerCaptureMenu(s32 player) {
     return 0;
 }
 

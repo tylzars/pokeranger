@@ -30,7 +30,7 @@ void Character::Draw() {
             Vec3 w = v;
             h = GetBillboardColor(&(Billboard &) *this);
             SetBillboardColor(&(Billboard &) *this, 0x7fff);
-            mUnk_408 = data_020f1884->mUnk_2c;
+            mUnk_408 = gCharacterMgr->mUnk_2c;
             w.x = w.x + mUnk_408;
             SetBillboardPosition(&(Billboard &) *this, &w);
             Billboard::Draw();

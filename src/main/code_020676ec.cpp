@@ -71,9 +71,9 @@ void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, Pokemo
         p->mUnk_40 = m < 0 ? -m : m;
         y = (s32 *) &p->mUnk_3c;
         p->mUnk_b0 = g;
-        if (g != 0 && data_020f44bc->mUnk_6f2c != 0) {
+        if (g != 0 && gMapMgr->mUnk_6f2c != 0) {
             for (k = 0; k < 4; k++) {
-                r = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
+                r = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
                 (y + 30)[k] = AddHitArea(r, e, 0, 0, 0x1000, 0x1000, i);
                 if ((y + 30)[k] != 0) {
                     q = FindHitArea(r, (y + 30)[k]);
@@ -84,7 +84,7 @@ void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, Pokemo
                 }
             }
         }
-        SetEffectHandle(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x105, e, &p->mUnk_80, 0, 0, 0, g, 0,
+        SetEffectHandle(&t, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0x105, e, &p->mUnk_80, 0, 0, 0, g, 0,
                                         EFFECT_END_ANIM_LOOPS));
         p->mUnk_130.mUnk_00 = t.mUnk_00;
         p->mUnk_130.mUnk_04 = t.mUnk_04;

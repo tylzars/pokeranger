@@ -18,10 +18,10 @@ public:
     virtual void func_v8(Unk020067acC *a);
     virtual void func_v9(Unk020067acC *a);
     Control() {
-        mUnk_04 = 1;
+        mInUse = 1;
     }
 
-    /* 04 */ u8 mUnk_04;
+    /* 04 */ u8 mInUse;
 };
 
 struct ScriptMgr;

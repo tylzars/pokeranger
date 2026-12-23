@@ -75,7 +75,7 @@ s32 UnkStruct_02007bc4::func_02008618(Unk02003260A *param_1) {
     if (k != 3) {
         Vec3 t = *vfunc_130();
         t.z -= 0x200;
-        SetRunControl(data_020f1884, param_1, &t);
+        SetRunControl(gCharacterMgr, param_1, &t);
         param_1->mUnk_2fc.mDisabled = 1;
         param_1->mUnk_2bf &= ~COLLISION_FLAG_SOLID;
     }
@@ -132,8 +132,8 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
         q.mUnk_26 = -1;
         q.mUnk_28 = 0;
         q.mUnk_2c = 0;
-        a = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&q, mUnk_2f8);
-        func_02002e00(data_020f1884, a);
+        a = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&q, mUnk_2f8);
+        func_02002e00(gCharacterMgr, a);
     }
     return a;
 }

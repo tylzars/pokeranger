@@ -7,9 +7,9 @@
 #pragma optimization_level 0
 
 HSN::FgmHandle::FgmHandle() : mUnk_04(0), mUnk_08(-1) {
-    InitSoundHandle((s32) data_020f500c, &mUnk_0c);
+    InitSoundHandle((s32) gSound, &mUnk_0c);
 }
 
 HSN::FgmHandle::~FgmHandle() {
-    ReleaseSoundHandle((s32) data_020f500c, &mUnk_0c);
+    ReleaseSoundHandle((s32) gSound, &mUnk_0c);
 }

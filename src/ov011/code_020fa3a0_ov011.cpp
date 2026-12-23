@@ -218,7 +218,7 @@ ModeTravel::~ModeTravel() {
     DisableBankForTexPltt();
     DisableBankForOBJ();
     SetIntrHandler(1, NULL);
-    StopSoundSeq(data_020f500c, 0x50);
+    StopSoundSeq(gSound, 0x50);
     SetIntrHandler(1, NULL);
 }
 

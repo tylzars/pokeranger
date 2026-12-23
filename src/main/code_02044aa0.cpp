@@ -5,5 +5,5 @@
 #pragma thumb on
 
 s32 MapRandomSigned(s32 limit) {
-    return RandomSigned(&data_020f44bc->mUnk_04, limit);
+    return RandomSigned(&gMapMgr->mUnk_04, limit);
 }

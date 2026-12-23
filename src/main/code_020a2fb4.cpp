@@ -34,7 +34,7 @@ s32 ScriptThread::func_020a3b44(s32) {
         c = 1;
     }
     s32 e = data_020df228[c];
-    Unk02003260A *u = func_02003758(data_020f1884, d);
+    Unk02003260A *u = func_02003758(gCharacterMgr, d);
     if (u != 0) {
         Map *q = u->mUnk_2f8;
         if (q != 0) {
@@ -64,7 +64,7 @@ s32 ScriptThread::func_020a3b40(s32) {
 
 s32 ScriptThread::func_020a3adc(s32) {
     s32 n = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         Vec3 v = GetMapPointPosition(data_020f475c, n);
         u->vfunc_128(&v);
@@ -74,7 +74,7 @@ s32 ScriptThread::func_020a3adc(s32) {
 
 s32 ScriptThread::func_020a3a90(s32) {
     s32 n = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->vfunc_134(func_020a5304(n));
     }
@@ -82,7 +82,7 @@ s32 ScriptThread::func_020a3a90(s32) {
 }
 
 s32 ScriptThread::func_020a3a50(s32) {
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         s32 v = u->vfunc_138();
         mStackTop = mStackTop + 1;
@@ -92,7 +92,7 @@ s32 ScriptThread::func_020a3a50(s32) {
 }
 
 s32 ScriptThread::func_020a3a18(s32) {
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2bf = u->mUnk_2bf & ~COLLISION_FLAG_ENABLED;
     }
@@ -100,7 +100,7 @@ s32 ScriptThread::func_020a3a18(s32) {
 }
 
 s32 ScriptThread::func_020a39e0(s32) {
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2bf = u->mUnk_2bf | COLLISION_FLAG_ENABLED;
     }
@@ -108,7 +108,7 @@ s32 ScriptThread::func_020a39e0(s32) {
 }
 
 s32 ScriptThread::func_020a3988(s32) {
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         s32 v = (u->mUnk_2bf & COLLISION_FLAG_ENABLED) ? 1 : 0;
         mStackTop = mStackTop + 1;
@@ -121,7 +121,7 @@ s32 ScriptThread::func_020a3988(s32) {
 }
 
 s32 ScriptThread::func_020a3954(s32) {
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2fc.mDisabled = 1;
     }
@@ -129,7 +129,7 @@ s32 ScriptThread::func_020a3954(s32) {
 }
 
 s32 ScriptThread::func_020a3920(s32) {
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2fc.mDisabled = 0;
     }
@@ -139,8 +139,8 @@ s32 ScriptThread::func_020a3920(s32) {
 s32 ScriptThread::func_020a3884(s32) {
     s32 n = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    Unk02003260A *v = func_02003758(data_020f1884, y);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *v = func_02003758(gCharacterMgr, y);
     if (u != 0 && v != 0) {
         Vec3 a = *u->vfunc_130();
         Vec3 b = *v->vfunc_130();
@@ -157,8 +157,8 @@ s32 ScriptThread::func_020a3884(s32) {
 s32 ScriptThread::func_020a37e8(s32) {
     s32 n = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    Unk02003260A *v = func_02003758(data_020f1884, y);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *v = func_02003758(gCharacterMgr, y);
     if (u != 0 && v != 0) {
         Vec3 a = *u->vfunc_130();
         Vec3 b = *v->vfunc_130();
@@ -174,7 +174,7 @@ s32 ScriptThread::func_020a37e8(s32) {
 
 s32 ScriptThread::func_020a375c(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         Map *q = u->mUnk_2f8;
         if (q != 0) {
@@ -189,28 +189,28 @@ s32 ScriptThread::func_020a375c(s32) {
 }
 
 s32 ScriptThread::func_020a3710(s32) {
-    s32 v = func_02003810(data_020f1884, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0));
+    s32 v = func_02003810(gCharacterMgr, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0));
     mStackTop = mStackTop + 1;
     mUnk_34[mStackTop] = v;
     return 3;
 }
 
 s32 ScriptThread::func_020a36e0(s32) {
-    s32 v = func_02003568(data_020f1884, mUnk_34[mStackTop--]);
+    s32 v = func_02003568(gCharacterMgr, mUnk_34[mStackTop--]);
     mStackTop = mStackTop + 1;
     mUnk_34[mStackTop] = v;
     return 3;
 }
 
 s32 ScriptThread::func_020a36b0(s32) {
-    s32 v = func_02003128(data_020f1884, mUnk_34[mStackTop--]);
+    s32 v = func_02003128(gCharacterMgr, mUnk_34[mStackTop--]);
     mStackTop = mStackTop + 1;
     mUnk_34[mStackTop] = v;
     return 3;
 }
 
 s32 ScriptThread::func_020a3680(s32) {
-    s32 v = func_0200345c(data_020f1884, mUnk_34[mStackTop--]);
+    s32 v = func_0200345c(gCharacterMgr, mUnk_34[mStackTop--]);
     mStackTop = mStackTop + 1;
     mUnk_34[mStackTop] = v;
     return 3;
@@ -221,7 +221,7 @@ s32 ScriptThread::func_020a3600(s32) {
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
         Vec3 v = GetMapPointPosition(data_020f475c, x);
-        SetWalkControl(data_020f1884, o, &v);
+        SetWalkControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -232,7 +232,7 @@ s32 ScriptThread::func_020a3580(s32) {
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
         Vec3 v = GetMapPointPosition(data_020f475c, x);
-        SetWalkControl(data_020f1884, o, &v);
+        SetWalkControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -241,7 +241,7 @@ s32 ScriptThread::func_020a3580(s32) {
 s32 ScriptThread::func_020a353c(s32) {
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
-        func_02002e00(data_020f1884, o);
+        func_02002e00(gCharacterMgr, o);
     }
     return 3;
 }
@@ -250,7 +250,7 @@ s32 ScriptThread::func_020a34cc(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
-        CharacterMgr *t = data_020f1884;
+        CharacterMgr *t = gCharacterMgr;
         SetTurnControl(t, o, func_020a5304(x), 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
@@ -260,10 +260,10 @@ s32 ScriptThread::func_020a34cc(s32) {
 s32 ScriptThread::func_020a344c(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    CharacterMgr *t = data_020f1884;
+    CharacterMgr *t = gCharacterMgr;
     Unk02003260A *u = func_02003758(t, func_02003568(t, x));
     if (o != 0 && u != 0) {
-        SetTurnToCharacterControl(data_020f1884, o, u, 0x6488);
+        SetTurnToCharacterControl(gCharacterMgr, o, u, 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -276,10 +276,10 @@ s32 ScriptThread::func_020a3448(s32) {
 s32 ScriptThread::func_020a33c8(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    CharacterMgr *t = data_020f1884;
+    CharacterMgr *t = gCharacterMgr;
     Unk02003260A *u = func_02003758(t, func_02003568(t, x));
     if (o != 0 && u != 0) {
-        SetKeepTurnedControl(data_020f1884, o, u, 0x6488);
+        SetKeepTurnedControl(gCharacterMgr, o, u, 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -311,7 +311,7 @@ s32 ScriptThread::func_020a32f0(s32) {
 s32 ScriptThread::func_020a3224(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    CharacterMgr *t = data_020f1884;
+    CharacterMgr *t = gCharacterMgr;
     Unk02003260A *u = func_02003758(t, func_02003568(t, x));
     if (o != 0 && u != 0) {
         Vec3 *q = o->vfunc_130();
@@ -361,7 +361,7 @@ s32 ScriptThread::func_020a30e8(s32) {
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        SetWalkControl(data_020f1884, o, &w);
+        SetWalkControl(gCharacterMgr, o, &w);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -387,7 +387,7 @@ s32 ScriptThread::func_020a2fb4(s32) {
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        SetWalkControl(data_020f1884, o, &w);
+        SetWalkControl(gCharacterMgr, o, &w);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;

@@ -17,7 +17,7 @@
 #include "main/code_020346f0.h"
 
 u16 data_020f1880;
-CharacterMgr *data_020f1884;
+CharacterMgr *gCharacterMgr;
 
 const Unk020dc6ac data_020dc6ac[5] = {
     {0x7fff, 0x001f, 60}, {0x7fff, 0x7fe0, 60}, {0x7fff, 0x027f, 30}, {0x7fff, 0x03e0, 60}, {0x280a, 0x7fff, 30},
@@ -140,7 +140,7 @@ CharacterMgr::CharacterMgr(u32 b) {
     __cxa_vec_ctor((u8 *) mUnk_30, 5, 20, (void (*)(void *)) ConstructColorFade, func_02003a78);
     __cxa_vec_ctor((u8 *) mUnk_94, 5, 12, (void (*)(void *)) ConstructTextureVram,
                    (void (*)(void *)) DestructTextureVram);
-    data_020f1884 = this;
+    gCharacterMgr = this;
     mUnk_08 = (Unk02003260A *) AllocBlock(mUnk_04 * 0x920);
     q = mUnk_08;
     e = 0;
@@ -169,7 +169,7 @@ CharacterMgr::CharacterMgr(u32 b) {
 }
 
 CharacterMgr::~CharacterMgr() {
-    data_020f1884 = 0;
+    gCharacterMgr = 0;
     FreeBlock(mUnk_08);
     FreeBlock(mUnk_14);
     FreeBlock(mUnk_10);
@@ -289,7 +289,7 @@ Unk02003260A *func_020038b0(CharacterMgr *a) {
 }
 
 u8 Control::func_v6() {
-    return mUnk_04;
+    return mInUse;
 }
 
 Unk02003260B *func_02003878(CharacterMgr *a) {
@@ -387,7 +387,7 @@ static inline Map *func_02003674_inline(Vec3 *c) {
     MapMgr *m;
     s32 i;
 
-    m = data_020f44bc;
+    m = gMapMgr;
     for (i = 0; i < 4; i++) {
         if (m->mUnk_6f1c[i] != 0) {
             if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
@@ -422,7 +422,7 @@ s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_2c = -1;
             s.mUnk_18 = *c;
             s.mUnk_24 = 0;
-            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&s, o);
+            r = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Player(&s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

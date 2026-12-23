@@ -148,12 +148,12 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
             case 6:
                 commands->mOffsetX =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 7:
                 commands->mOffsetY =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 8:
                 commands->mOffsetX = commands->mOffsetX + channel->mCommand->mArg1;
@@ -197,12 +197,12 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
             case 15:
                 commands->mEffectOffsetX =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 16:
                 commands->mEffectOffsetY =
                     channel->mCommand->mArg1 +
-                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
+                    RandomBelow(&gMapMgr->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 17:
                 SpawnYakumonoEffect(commands, yakumono, channel->mCommand->mArg1);

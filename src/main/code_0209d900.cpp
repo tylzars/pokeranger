@@ -171,7 +171,7 @@ s32 ScriptThread::func_0209d900(s32) {
         case 20: {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
-            Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 data_020f18c8->vfunc_15(mPartyIndex, y, o, x != 0 ? 1 : 0, 0);
             }

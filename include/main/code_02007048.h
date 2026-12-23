@@ -26,7 +26,7 @@ struct Unk02007048B {
 
 struct Billboard : public ZSort {
     Billboard();
-    Billboard(Unk02007048B *b);
+    Billboard(Unk02007048B *data);
     inline virtual ~Billboard();
     inline virtual Vec3 *vfunc_08();
     virtual void Draw();

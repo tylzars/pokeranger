@@ -35,8 +35,8 @@ s32 ScriptThread::func_0209ced4(s32) {
     s32 r4;
     if (r0 == 4) {
         Vec3 t = GetMapPointPosition(data_020f475c, r2);
-        r4 = func_02002e90(data_020f1884, r6, &t);
-        CharacterMgr *p = data_020f1884;
+        r4 = func_02002e90(gCharacterMgr, r6, &t);
+        CharacterMgr *p = gCharacterMgr;
         func_02002e00(p, func_02003758(p, r4));
     }
     mUnk_34[++mStackTop] = r4;

@@ -595,7 +595,7 @@ s32 ScriptThread::func_020a485c(s32 b) {
     s32 x = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
     if (b == 0) {
-        Unk02003260A *o = func_02003758(data_020f1884, y);
+        Unk02003260A *o = func_02003758(gCharacterMgr, y);
         if (o != 0) {
             o->mUnk_418 &= 0xfffffc1f;
             o->mUnk_418 |= 0x100;
@@ -634,7 +634,7 @@ s32 ScriptThread::func_020a47f0(s32 b) {
     if (p != 0) {
         if (b == 0) {
             p->mUnk_4d |= 7;
-            func_020026c0(data_020f1884, 0);
+            func_020026c0(gCharacterMgr, 0);
             return 1;
         }
         mMessageWindow = 0;
@@ -642,7 +642,7 @@ s32 ScriptThread::func_020a47f0(s32 b) {
     }
     if (b == 0) {
         CloseMessageWindow(6);
-        func_020026c0(data_020f1884, 0);
+        func_020026c0(gCharacterMgr, 0);
         return 1;
     }
     if (IsMessageWindowClosed(6) != 0) {
@@ -686,7 +686,7 @@ s32 ScriptThread::func_020a4708(s32 b) {
     if (b == 0) {
         mMessageWindow->mUnk_4d |= 7;
         mMessageWindow = 0;
-        func_020026c0(data_020f1884, 0);
+        func_020026c0(gCharacterMgr, 0);
         return 1;
     }
     return 3;
@@ -765,10 +765,10 @@ s32 ScriptThread::func_020a4550(s32) {
 
 s32 ScriptThread::func_020a44e0(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
         Vec3 v = GetMapPointPosition(data_020f475c, x);
-        SetWalkControl(data_020f1884, o, &v);
+        SetWalkControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -776,10 +776,10 @@ s32 ScriptThread::func_020a44e0(s32) {
 
 s32 ScriptThread::func_020a4470(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
         Vec3 v = GetMapPointPosition(data_020f475c, x);
-        SetRunControl(data_020f1884, o, &v);
+        SetRunControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -789,19 +789,19 @@ s32 ScriptThread::func_020a43e4(s32) {
     Unk02003260A *o;
     s32 x = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    o = (Unk02003260A *) func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    o = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
         if (x == 0) {
             s32 i;
             for (i = y; x == 0; i++) {
                 Vec3 v;
-                v = func_02047acc(data_020f44bc, i);
+                v = func_02047acc(gMapMgr, i);
                 if (v.x == 0 && v.z == 0) {
                     x = i - 1;
                 }
             }
         }
-        SetWalkPointsControl(data_020f1884, o, y, x);
+        SetWalkPointsControl(gCharacterMgr, o, y, x);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -811,19 +811,19 @@ s32 ScriptThread::func_020a4358(s32) {
     Unk02003260A *o;
     s32 x = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    o = (Unk02003260A *) func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    o = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
         if (x == 0) {
             s32 i;
             for (i = y; x == 0; i++) {
                 Vec3 v;
-                v = func_02047acc(data_020f44bc, i);
+                v = func_02047acc(gMapMgr, i);
                 if (v.x == 0 && v.z == 0) {
                     x = i - 1;
                 }
             }
         }
-        SetRunPointsControl(data_020f1884, o, y, x);
+        SetRunPointsControl(gCharacterMgr, o, y, x);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -831,9 +831,9 @@ s32 ScriptThread::func_020a4358(s32) {
 
 s32 ScriptThread::func_020a42fc(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
-        CharacterMgr *t = data_020f1884;
+        CharacterMgr *t = gCharacterMgr;
         SetTurnControl(t, o, func_020a5304(x), 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
@@ -842,10 +842,10 @@ s32 ScriptThread::func_020a42fc(s32) {
 
 s32 ScriptThread::func_020a4294(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    Unk02003260A *u = func_02003758(data_020f1884, x);
+    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, x);
     if (o != 0 && u != 0) {
-        SetTurnToCharacterControl(data_020f1884, o, u, 0x6488);
+        SetTurnToCharacterControl(gCharacterMgr, o, u, 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -853,10 +853,10 @@ s32 ScriptThread::func_020a4294(s32) {
 
 s32 ScriptThread::func_020a422c(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    Unk02003260A *u = func_02003758(data_020f1884, x);
+    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = func_02003758(gCharacterMgr, x);
     if (o != 0 && u != 0) {
-        SetKeepTurnedControl(data_020f1884, o, u, 0x6488);
+        SetKeepTurnedControl(gCharacterMgr, o, u, 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;
@@ -864,7 +864,7 @@ s32 ScriptThread::func_020a422c(s32) {
 
 s32 ScriptThread::func_020a410c(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
         s32 c = func_020a5304(x);
         Vec3 v;
@@ -883,7 +883,7 @@ s32 ScriptThread::func_020a410c(s32) {
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        SetWalkControl(data_020f1884, o, &w);
+        SetWalkControl(gCharacterMgr, o, &w);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
     return 3;

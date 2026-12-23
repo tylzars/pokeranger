@@ -2962,7 +2962,7 @@ s32 func_0208b610(MenuMiniMapBase *a, s32 b, s32 c) {
 void MenuMiniMapBase::func_v10(s32 a) {
     if (a == 29) {
         func_020707c8(data_020f4724);
-        func_0208eb20(&mUnk_592c, data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00].mUnk_1c);
+        func_0208eb20(&mUnk_592c, gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00].mUnk_1c);
         mUnk_59b0 = 2;
         mUnk_599c = -1;
     } else if (a == 15) {
@@ -3026,7 +3026,7 @@ void MenuMiniMapNormal::func_v28() {
     CompressibleFile f2;
 
     buf = (u16 *) AllocBlock(200);
-    rec = &data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00];
+    rec = &gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00];
     w = GetKindText(gMessageTextMgr, 5, rec->mUnk_04);
     p = mUnk_0044;
     SetTextBuffer(&mUnk_2f84, 14, 2, p);
@@ -3374,7 +3374,7 @@ void MenuMiniMapCapture::func_v28() {
     CompressibleFile f2;
     u32 *a;
     buf = (u16 *) AllocBlock(200);
-    w = GetKindText(gMessageTextMgr, 5, (&data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00])->mUnk_04);
+    w = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00])->mUnk_04);
     a = mUnk_0044;
     p = a;
     SetTextBuffer(&mUnk_2f84, 14, 2, p);
@@ -4405,7 +4405,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
             } else {
                 SetObjAnim(mUnk_1c88[i], 22);
             }
-            s32 k = data_020e9074[data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00].mUnk_1c];
+            s32 k = data_020e9074[gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00].mUnk_1c];
             SetObjPosition(mUnk_1c88[i], data_020e95ac[k].mUnk_00, data_020e95ac[k].mUnk_02);
             SetObjParked(mUnk_1c88[i], 0);
         } else {
@@ -4452,7 +4452,7 @@ static inline s32 func_0208802c_inline(CompressibleFile *f) {
 
 void MenuNoteBase::func_0208802c() {
     const char *s;
-    Unk02003260P *p = &data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00];
+    Unk02003260P *p = &gMapMgr->mUnk_6f38[mUnk_0014.mUnk_00];
     CompressibleFile f;
     u32 n;
     const char *u;
@@ -8593,7 +8593,7 @@ static inline void func_0207e270_inline4(s32 c, u16 e, s32 d) {
 }
 
 static inline Unk02003260P *func_0207e270_inline5(s32 n) {
-    return &data_020f44bc->mUnk_6f38[n];
+    return &gMapMgr->mUnk_6f38[n];
 }
 
 void MenuFile::ReleaseBg() {

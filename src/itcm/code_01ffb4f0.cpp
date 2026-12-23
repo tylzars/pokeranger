@@ -88,7 +88,7 @@ extern "C" s32 IsProbeFreeAt(MapColl *probe, Vec3 *position, s32 radius) {
     s32 cell[2];
     Map *map = probe->mMap;
     if (map == NULL) {
-        probe->mMap = FindProbeMapContaining(data_020f44bc, position);
+        probe->mMap = FindProbeMapContaining(gMapMgr, position);
         map = probe->mMap;
     }
     if (map == NULL) {

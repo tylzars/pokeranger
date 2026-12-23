@@ -374,7 +374,7 @@ MapFgmHandle::MapFgmHandle() {
 }
 
 inline Control::~Control() {
-    mUnk_04 = 0;
+    mInUse = 0;
 }
 
 inline PlayerPad::~PlayerPad() {}
@@ -538,7 +538,7 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
                         }
                     }
                     if (n != 0) {
-                        SetCharacterScript(data_020f1884, a, n);
+                        SetCharacterScript(gCharacterMgr, a, n);
                     }
                 }
                 a->mUnk_63c = 0x58e;
@@ -731,9 +731,9 @@ s32 Player::func_020022e0() {
     return 2;
 }
 
-void Player::func_020024f8(s32 b) {
-    mUnk_41e = b;
-    if (b == 255) {
+void Player::func_020024f8(s32 memberIndex) {
+    mUnk_41e = memberIndex;
+    if (memberIndex == 255) {
         mCharacterFlags = mCharacterFlags & ~0x10000;
         mCharacterFlags = mCharacterFlags & ~0x20000;
     } else {
@@ -880,7 +880,7 @@ void UnkStruct_02007bc4::ResetOccasionalMotionTimer(s32 motion) {
     if (GetOccasionalMotion(motion) == 0) {
         mUnk_688 = 0;
     } else {
-        mUnk_688 = mUnk_62c->mUnk_c8 + RandomBelow(&data_020f44bc->mUnk_04, mUnk_62c->mUnk_ca - mUnk_62c->mUnk_c8);
+        mUnk_688 = mUnk_62c->mUnk_c8 + RandomBelow(&gMapMgr->mUnk_04, mUnk_62c->mUnk_ca - mUnk_62c->mUnk_c8);
     }
     mUnk_684 = 0;
 }
@@ -1481,9 +1481,9 @@ s32 GetLadderStepFgm(s32 terrain) {
 
 void ModeBase::func_v115(s32 b) {}
 
-void ModeMgr::func_v115(s32 b) {
+void ModeMgr::func_v115(s32 value) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v115(b);
+        mUnk_00064->func_v115(value);
     }
 }
 
@@ -1598,7 +1598,7 @@ void UnkStruct_02007bc4::SetStatusValues(Unk02003260E status) {
 }
 
 void UnkStruct_02007bc4::func_02010ba4() {
-    u16 b = RandomBelow(&data_020f44bc->mUnk_04, 360) + 600;
+    u16 b = RandomBelow(&gMapMgr->mUnk_04, 360) + 600;
     if (mUnk_5fa < b) {
         mUnk_5fa = b;
     }
@@ -1606,12 +1606,12 @@ void UnkStruct_02007bc4::func_02010ba4() {
 }
 
 void UnkStruct_02007bc4::func_02010b58() {
-    mUnk_6e4 = RandomBelow(&data_020f44bc->mUnk_04, 360) + 120;
-    mUnk_6e6 = RandomBelow(&data_020f44bc->mUnk_04, 3);
+    mUnk_6e4 = RandomBelow(&gMapMgr->mUnk_04, 360) + 120;
+    mUnk_6e6 = RandomBelow(&gMapMgr->mUnk_04, 3);
 }
 
 void UnkStruct_02007bc4::StartSlowTimer() {
-    u16 b = RandomBelow(&data_020f44bc->mUnk_04, 1200) + 1200;
+    u16 b = RandomBelow(&gMapMgr->mUnk_04, 1200) + 1200;
     if (mUnk_5fc < b) {
         mUnk_5fc = b;
     }
@@ -1887,7 +1887,7 @@ void UnkStruct_02007bc4::CreatePoseKoBillboard() {
     }
     if (mUnk_574[19] != 0) {
         mUnk_6e0 = AllocBillboard(gBillboardPool);
-        if (mUnk_6e0 != 0) {
+        if (mUnk_6e0 != NULL) {
             func_02005450(mUnk_6e0, mUnk_574, 31, 1);
             SetVec(&v, 0x10000, 0x10000, 0x1000);
             Billboard *q = mUnk_6e0;

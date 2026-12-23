@@ -21,8 +21,8 @@
 
 #pragma thumb on
 
-s32 Pokemon::func_02003e88(s32 a) {
-    if (Character::func_02003e88(a) != 0) {
+s32 Pokemon::func_02003e88(s32 playerIndex) {
+    if (Character::func_02003e88(playerIndex) != 0) {
         return 1;
     }
     switch (mKind) {
@@ -48,7 +48,7 @@ s32 Pokemon::func_02003e88(s32 a) {
                 case 107:
                 case 108:
                 default:
-                    if (data_020f18c8->vfunc_76(a, (Pokemon *) this) != 0) {
+                    if (data_020f18c8->vfunc_76(playerIndex, (Pokemon *) this) != 0) {
                         return 1;
                     }
                     break;
@@ -101,8 +101,8 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
     count = 0;
     noOwner = NULL;
     notOwner = 0;
-    if (&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList != NULL) {
-        for (area = data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList.mHead; area != NULL; area = GetNextHitArea(area)) {
+    if (&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList != NULL) {
+        for (area = gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList.mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
                 isOwner = (((IsCharacterHandleValid(&area->mOwner) != 0) ? ((Pokemon *) area->mOwner.mCharacter)
                                                                          : (noOwner)) == pokemon)

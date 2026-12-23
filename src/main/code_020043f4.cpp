@@ -69,35 +69,35 @@ s32 func_0200446c(Character *a) {
     u32 f = a->mCharacterFlags;
     s32 k;
     if ((f & 0x80) != 0) {
-        return GetVramPaletteOffset(&data_020f1884->mUnk_94[2]);
+        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[2]);
     }
     if ((f & 0x100) != 0) {
-        return GetVramPaletteOffset(&data_020f1884->mUnk_94[3]);
+        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
     }
     if ((f & 0x20) != 0) {
         k = a->func_02002294();
         if (k == 4 || k == 0) {
-            return GetVramPaletteOffset(&data_020f1884->mUnk_94[1]);
+            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[1]);
         }
         if (k == 5) {
-            return GetVramPaletteOffset(&data_020f1884->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
         if (k == 6) {
-            return GetVramPaletteOffset(&data_020f1884->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
         if (k == 2) {
-            return GetVramPaletteOffset(&data_020f1884->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
         if ((a->mCharacterFlags & 0x80000) != 0) {
-            return GetVramPaletteOffset(&data_020f1884->mUnk_94[3]);
+            return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[3]);
         }
-        return GetVramPaletteOffset(&data_020f1884->mUnk_94[0]);
+        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[0]);
     }
     if ((f & 0x40) != 0) {
-        return GetVramPaletteOffset(&data_020f1884->mUnk_94[1]);
+        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[1]);
     }
     if ((f & 0x200) != 0) {
-        return GetVramPaletteOffset(&data_020f1884->mUnk_94[4]);
+        return GetVramPaletteOffset(&gCharacterMgr->mUnk_94[4]);
     }
     return 0;
 }

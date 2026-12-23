@@ -73,7 +73,7 @@ static inline Map *func_0200305c_inline(Vec3 *c) {
     MapMgr *m;
     s32 i;
 
-    m = data_020f44bc;
+    m = gMapMgr;
     for (i = 0; i < 4; i++) {
         if (m->mUnk_6f1c[i] != 0) {
             if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
@@ -110,7 +110,7 @@ s32 func_0200305c(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_28 = 1;
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
-            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, o);
+            r = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }
@@ -124,7 +124,7 @@ static inline Map *func_02002fa4_inline(Vec3 *c) {
     MapMgr *m;
     s32 i;
 
-    m = data_020f44bc;
+    m = gMapMgr;
     for (i = 0; i < 4; i++) {
         if (m->mUnk_6f1c[i] != 0) {
             if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
@@ -156,7 +156,7 @@ s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_04.z = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&s, o);
+            r = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Yakumono(&s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }
@@ -180,7 +180,7 @@ static inline Map *func_02002e90_inline(Vec3 *c) {
     MapMgr *m;
     s32 i;
 
-    m = data_020f44bc;
+    m = gMapMgr;
     for (i = 0; i < 4; i++) {
         if (m->mUnk_6f1c[i] != 0) {
             if (m->mUnk_6f1c[i]->vfunc_13(c) != 0) {
@@ -211,7 +211,7 @@ s32 func_02002e90(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_04.z = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            r = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&s, o, 0);
+            r = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Item(&s, o, 0);
             if (h != 0) {
                 r->mUnk_478 = h;
             }

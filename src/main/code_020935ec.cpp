@@ -172,7 +172,7 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
 }
 
 static inline Map *FindYakumonoMap(Yakumono *yakumono) {
-    MapMgr *mapMgr = data_020f44bc;
+    MapMgr *mapMgr = gMapMgr;
     Vec3 *position = yakumono->vfunc_08();
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -211,7 +211,7 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                 if (spawn != 0 && spawn->mOption != 0) {
                     YakumonoSpawnTable *table = &spawn->mOption[i];
                     if (table->mEntryCount != 0 && (u32) table->mEntries > 0x2000000) {
-                        s32 roll = RandomBelow(&data_020f44bc->mUnk_04, table->mTotalWeight);
+                        s32 roll = RandomBelow(&gMapMgr->mUnk_04, table->mTotalWeight);
                         YakumonoSpawnEntry *entry = table->mEntries;
                         for (k = 0; k < table->mEntryCount; entry++, k++) {
                             if (roll > entry->mWeight) {
@@ -365,8 +365,8 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
                     billboard->mUnk_70.y = scaleVec.y;
                     billboard->mUnk_70.z = scaleVec.z;
                     Vec3 position = *yakumono->vfunc_08();
-                    position.x += NextRandomBelow(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;
-                    position.z += NextRandomBelow(&data_020f44bc->mUnk_04, 0x7fff) - 0x3fff;
+                    position.x += NextRandomBelow(&gMapMgr->mUnk_04, 0x7fff) - 0x3fff;
+                    position.z += NextRandomBelow(&gMapMgr->mUnk_04, 0x7fff) - 0x3fff;
                     SetBillboardPosition(billboard, &position);
                     billboard->mUnk_87 = yakumono->mUnk_87;
                 }
@@ -385,15 +385,15 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
                 AdvanceBillboardAnim(billboard);
                 if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mUnk_30) != 0) {
                     Vec3 position = *yakumono->vfunc_08();
-                    position.x += NextRandomBelow(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
-                    position.z += NextRandomBelow(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
+                    position.x += NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
+                    position.z += NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
                     SetBillboardPosition(billboard, &position);
                 }
             }
         }
         if (IsAnimEnding(&yakumono->mAnim, yakumono->Billboard::mUnk_30) != 0) {
-            yakumono->mShakeX = NextRandomBelow(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
-            yakumono->mShakeZ = NextRandomBelow(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
+            yakumono->mShakeX = NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
+            yakumono->mShakeZ = NextRandomBelow(&gMapMgr->mUnk_04, 0x3fff) - 0x1fff;
         }
     }
 }

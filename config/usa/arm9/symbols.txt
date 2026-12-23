@@ -8604,7 +8604,7 @@ data_020f1874 kind:bss addr:0x020f1874
 gInputMgr kind:bss addr:0x020f1878
 gSaveFileMgr kind:bss addr:0x020f187c
 data_020f1880 kind:bss addr:0x020f1880
-data_020f1884 kind:bss addr:0x020f1884
+gCharacterMgr kind:bss addr:0x020f1884
 gBillboardPool kind:bss addr:0x020f1888
 gZSortMaxX kind:bss addr:0x020f188c
 gZSortMinX kind:bss addr:0x020f1890
@@ -8659,7 +8659,7 @@ gSegmentDescName kind:bss addr:0x020f399c local
 gSegmentChainSlots kind:bss addr:0x020f39bc
 data_020f44b4 kind:bss addr:0x020f44b4 local
 gCollisionList kind:bss addr:0x020f44b8
-data_020f44bc kind:bss addr:0x020f44bc
+gMapMgr kind:bss addr:0x020f44bc
 @6309 kind:bss addr:0x020f44c0 local
 data_020f44cc kind:bss addr:0x020f44cc
 gGeneList kind:bss addr:0x020f44d0
@@ -8732,7 +8732,7 @@ data_020f4ffc kind:bss addr:0x020f4ffc local
 gExceptionHandler kind:bss addr:0x020f5000 local
 gTextureVramMgr kind:bss addr:0x020f5004
 gCallQueue kind:bss addr:0x020f5008
-data_020f500c kind:bss addr:0x020f500c
+gSound kind:bss addr:0x020f500c
 data_020f5010 kind:bss addr:0x020f5010
 data_020f5014 kind:bss addr:0x020f5014
 gHeapListInitialized kind:bss addr:0x020f5018 local

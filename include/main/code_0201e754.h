@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0201e754B {
+struct LoadedSoundGroup {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
@@ -28,8 +28,8 @@ public:
     s32 func_0201e7a4(s32 b, s32 c);
     s32 func_0201e7cc(s32 b);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c[4];
-    /* 1c */ Unk0201e754B mUnk_1c[8];
+    /* 04 */ s32 mPendingHeapState;
+    /* 08 */ s32 mGroupCount;
+    /* 0c */ s32 mKindHeapStates[4];
+    /* 1c */ LoadedSoundGroup mGroups[8];
 };

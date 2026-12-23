@@ -92,7 +92,7 @@ void func_02067418(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) 
     PolygonEffect *p;
     s32 n;
     Unk02066ea4D *s;
-    RandomState *r = &data_020f44bc->mUnk_04;
+    RandomState *r = &gMapMgr->mUnk_04;
     p = FindFreePolygonEffect(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;
@@ -189,10 +189,10 @@ void func_02067214(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, u8 e, 
         s->mUnk_08 = c->z;
         s->mUnk_18 = f;
         s->mUnk_0e = 0;
-        if (i != 0 && data_020f44bc->mUnk_6f2c != 0) {
+        if (i != 0 && gMapMgr->mUnk_6f2c != 0) {
             t = i;
             for (n = 0; n < 4; n++) {
-                HitAreaList *q = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
+                HitAreaList *q = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
                 s->mUnk_20[n] = AddHitArea(q, (Pokemon *) g, z, z, k, 0x1000, m);
                 HitArea *r = FindHitArea(q, s->mUnk_20[n]);
                 if (r != 0) {

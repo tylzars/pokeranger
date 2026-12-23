@@ -114,9 +114,9 @@ void func_020693b8(Unk02068fa4_H *p) {
     VEC_Add(&v30, &q->mUnk_14, &v30);
     SetEffectPos(&p->mUnk_130, &v30);
     q2 = (Unk02068fa4_G *) &p->mUnk_3c;
-    if (q2->mUnk_74 != 0 && data_020f44bc->mUnk_6f2c != 0) {
+    if (q2->mUnk_74 != 0 && gMapMgr->mUnk_6f2c != 0) {
         for (i = 0; i < 4; i++) {
-            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList, q2->mUnk_78[i]);
+            HitArea *e = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, q2->mUnk_78[i]);
             if (e != 0) {
                 e->mFlags |= 1;
                 VEC_Subtract(&v30, &q->mUnk_14, &v1);
@@ -132,7 +132,7 @@ void func_020693b8(Unk02068fa4_H *p) {
 void func_02069260(Unk02068fa4_F *p) {
     Unk02068fa4_C *q = &p->mUnk_3c;
     s32 i;
-    RandomState *r = &data_020f44bc->mUnk_04;
+    RandomState *r = &gMapMgr->mUnk_04;
     s32 a;
     s32 b;
 
@@ -181,7 +181,7 @@ void func_020691d4(Unk02068fa4 *p) {
 
 void func_02068fa4(Unk02068fa4 *p) {
     Unk02068fa4_B *q = &p->mUnk_3c;
-    RandomState *r = &data_020f44bc->mUnk_04;
+    RandomState *r = &gMapMgr->mUnk_04;
     u16 n;
     s32 t;
     s32 i;
@@ -212,10 +212,10 @@ void func_02068fa4(Unk02068fa4 *p) {
         }
     }
     func_020691d4(p);
-    if (q->mUnk_1b != 0 && data_020f44bc->mUnk_6f2c != 0) {
+    if (q->mUnk_1b != 0 && gMapMgr->mUnk_6f2c != 0) {
         t = (q->mUnk_0d & 7) << 12;
         for (i = 0; i < 4; i++) {
-            HitArea *e = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList, q->mUnk_20[i]);
+            HitArea *e = FindHitArea(&gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList, q->mUnk_20[i]);
             if (e != 0) {
                 if (t >= q->mUnk_1c) {
                     e->mFlags &= ~1;

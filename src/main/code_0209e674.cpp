@@ -46,7 +46,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
                 mUnk_34[++mStackTop] = -1;
                 break;
             }
-            mUnk_34[++mStackTop] = func_02003810(data_020f1884, GetMemberCharacter(p, x));
+            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, GetMemberCharacter(p, x));
             break;
         }
         case 1: {
@@ -129,7 +129,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             break;
         case 12:
             if (data_020f475c->mUnk_2c == 0) {
-                data_020f475c->mUnk_2c = RandomBelow(&data_020f44bc->mUnk_04, 0x00010000);
+                data_020f475c->mUnk_2c = RandomBelow(&gMapMgr->mUnk_04, 0x00010000);
             }
             {
                 s32 v = data_020f475c->mUnk_2c;
@@ -191,7 +191,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 22: {
-            Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 PolygonEffectRef r;
                 func_0206763c(&r, data_020f46b0, o, mUnk_34[mStackTop--]);

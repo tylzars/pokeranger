@@ -151,9 +151,9 @@ void UpdateDiscLatch(PokemonList *list) {
     }
     if (list->mDiscHoldTimer > 0) {
         list->mDiscHoldTimer--;
-        list->mDiscLatch = 1;
+        list->mDiscLatch = TRUE;
     } else {
-        list->mDiscLatch = 0;
+        list->mDiscLatch = FALSE;
     }
 }
 

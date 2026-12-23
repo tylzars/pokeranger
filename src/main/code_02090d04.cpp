@@ -36,7 +36,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1 && yakumono->mCellOverrides != NULL) {
         map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
-            mapMgr = data_020f44bc;
+            mapMgr = gMapMgr;
             position = yakumono->vfunc_08();
             for (i = 0; i < 4; i++) {
                 if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_13(position) != 0) {

@@ -13,8 +13,8 @@
 
 static inline Vec3 GetViewOrigin() {
     Vec3 offset;
-    if (data_020f44bc->mUnk_6f2c != NULL) {
-        return data_020f44bc->mUnk_6f2c->mUnk_19ec;
+    if (gMapMgr->mUnk_6f2c != NULL) {
+        return gMapMgr->mUnk_6f2c->mUnk_19ec;
     }
     offset.z = 0;
     offset.y = 0;
@@ -52,7 +52,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
     viewOrigin = GetViewOrigin();
     SetVec(&endPos, (s16) line->mUnk_0400[lastPoint].mUnk_00, 0, (s16) line->mUnk_0400[lastPoint].mUnk_02);
     SetVec(&startPos, (s16) line->mUnk_0400[0].mUnk_00, 0, (s16) line->mUnk_0400[0].mUnk_02);
-    for (character = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst; character != NULL; character = character->mNext) {
+    for (character = gMapMgr->mUnk_6f2c->vfunc_10()->mFirst; character != NULL; character = character->mNext) {
         Vec3 *worldPos;
         s32 radius;
         s32 deltaX;
@@ -98,8 +98,8 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                         effectPos.x = worldPos->x;
                         effectPos.y = worldPos->y;
                         effectPos.z = worldPos->z;
-                        SetEffectHandle(&effect, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &effectPos,
-                                                             0, 0, 0xffff, 0, 0, 6));
+                        SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &effectPos, 0, 0,
+                                                             0xffff, 0, 0, 6));
                     } else {
                         character->RequestLineHitReaction();
                     }
@@ -151,7 +151,7 @@ s32 CollideLineWithHitAreas(CaptureLine *line) {
         return FALSE;
     }
     hit = FALSE;
-    mapMgr = data_020f44bc;
+    mapMgr = gMapMgr;
     viewOrigin = GetViewOriginOf(mapMgr);
     x = viewOrigin.x;
     z = viewOrigin.z;

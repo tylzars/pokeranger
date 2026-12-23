@@ -206,7 +206,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
         case 35:
             if (mUnk_00->vfunc_42() != 0) {
                 q = vfunc_4();
-                Map *m = data_020f44bc->mUnk_6f2c;
+                Map *m = gMapMgr->mUnk_6f2c;
                 if (m != 0) {
                     if (m->mUnk_19e8 != 0) {
                         func_02027274(m->mUnk_19e8, q);

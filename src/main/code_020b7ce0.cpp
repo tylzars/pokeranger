@@ -12,7 +12,7 @@
 #include "code_020be1a8.h"
 #include "code_020bf404.h"
 
-Unk020f500c *data_020f500c;
+Unk020f500c *gSound;
 
 #pragma thumb on
 #pragma optimization_level 0
@@ -22,7 +22,7 @@ Unk020f500c *InitSound(Unk020f500c *sound, void *heapStart, u32 heapSize, ...) {
     sound->mUnk_9c = heapStart;
     sound->mUnk_a0 = heapSize;
     sound->mUnk_a4 = 127;
-    data_020f500c = sound;
+    gSound = sound;
     NNS_SndInit();
     sound->mUnk_8c = NNS_SndHeapCreate(heapStart, heapSize);
     HandleInit(&sound->mUnk_94[0]);
@@ -32,7 +32,7 @@ Unk020f500c *InitSound(Unk020f500c *sound, void *heapStart, u32 heapSize, ...) {
 
 Unk020f500c *ReleaseSound(Unk020f500c *sound) {
     NNS_SndHeapClear(sound->mUnk_8c);
-    data_020f500c = NULL;
+    gSound = NULL;
     return sound;
 }
 

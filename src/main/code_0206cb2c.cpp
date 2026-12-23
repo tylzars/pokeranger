@@ -242,13 +242,13 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
 
 // FALSE also marks the object to end
 s32 IsEffectInViewOrCull(EffectControl *effect) {
-    if (data_020f44bc == NULL) {
+    if (gMapMgr == NULL) {
         return TRUE;
     }
     if (effect->mUnk_33b_6 != 0) {
         return TRUE;
     }
-    Map *view = data_020f44bc->mUnk_6f30;
+    Map *view = gMapMgr->mUnk_6f30;
     if (IsPointInMapView(view, effect->vfunc_08()) != 0) {
         return TRUE;
     }

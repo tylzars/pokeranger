@@ -9,9 +9,9 @@
 
 void ModeBase::func_v104(u8 a) {}
 
-void ModeMgr::func_v104(u8 a) {
+void ModeMgr::func_v104(u8 enabled) {
     if (mUnk_00064 != 0) {
-        mUnk_00064->func_v104(a);
+        mUnk_00064->func_v104(enabled);
     }
 }
 

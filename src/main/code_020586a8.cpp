@@ -12,7 +12,7 @@ s32 SetProbeMap(MapColl *probe, Map *map) {
 }
 
 s32 SetProbeCurrentMap(MapColl *probe) {
-    return SetProbeMap(probe, data_020f44bc->mUnk_6f2c);
+    return SetProbeMap(probe, gMapMgr->mUnk_6f2c);
 }
 
 void NopMapCollProbe(MapColl *probe) {}

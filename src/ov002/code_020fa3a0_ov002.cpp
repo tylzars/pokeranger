@@ -792,7 +792,7 @@ FactoryBase *ModeField::func_v118() {
             } else {
                 Map *c = mUnk_bfa4[gGameData->mLocalPlayerIndex]->mUnk_1c;
                 Unk0210a8c0C m = *OFFSET_PTR(Unk0210a8c0C, c, 8);
-                s32 t = func_0204769c(data_020f44bc, m, c);
+                s32 t = func_0204769c(gMapMgr, m, c);
                 if (mUnk_00d0 != 0) {
                     s32 u = func_0201c43c(mUnk_00d0);
                     if (u == 0x270f) {
@@ -1038,7 +1038,7 @@ static inline void func_ov002_0210a5e8_inline(Vec3 *r, const Unk020ffd24A &q) {
 }
 
 s32 func_ov002_0210a5e8(s32 a, Unk020346f0D *b, Unk02003260A *c) {
-    MapMgr *d = data_020f44bc;
+    MapMgr *d = gMapMgr;
     Map *o;
     Vec3 v;
     Unk020ffd24A q;
@@ -1280,7 +1280,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
         if (x == 0) {
             if (d == 0 && u == 0) {
                 if (IsPriorityAllowed(*this, *(&gGameData->mUnk_56e8 + p->mUnk_0c), 5) != 0 && s == 0) {
-                    w = data_020f44bc;
+                    w = gMapMgr;
                     if (w->mUnk_6f18 != 0) {
                         f = func_ov002_02109f14_inlineF(w);
                         if (f != 0) {
@@ -1590,7 +1590,7 @@ s32 ModeField::func_ov002_021098f0(s32 b, Unk02108820B *c) {
                                 if (x->vfunc_7c(y) != 0) {
                                     g2 = y;
                                     g4 = y;
-                                    func_02002e6c(data_020f1884, x);
+                                    func_02002e6c(gCharacterMgr, x);
                                     p->func_ov002_020fc784(x);
                                 }
                             }
@@ -1746,7 +1746,7 @@ s32 ModeField::func_ov002_02109684(s32 b, Unk02108820B *c) {
                     p1 = y;
                     p2 = 0;
                 } else if ((IsCharacterHandleValid(&o->mUnk_444) ? o->mUnk_444.mCharacter : 0) == y) {
-                    func_02002e6c(data_020f1884, y);
+                    func_02002e6c(gCharacterMgr, y);
                     if (o->func_ov002_020fc784(y) != -1) {
                         r = 1;
                     }
@@ -1815,7 +1815,7 @@ s32 ModeField::func_ov002_0210955c(s32 b, Unk02108820B *c) {
                 }
             } else if (o->func_ov002_020fd920() != 0) {
                 if (o->func_ov002_0210004c() == y->vfunc_44()) {
-                    func_02002e6c(data_020f1884, y);
+                    func_02002e6c(gCharacterMgr, y);
                     o->func_ov002_020fc784(y);
                     o->mUnk_468.func_v2(0x22);
                 }
@@ -2131,7 +2131,7 @@ void func_ov002_02108d70(s32 a, Unk02003260A *b) {
         NormalizeVec(&t);
         o->vfunc_134(FX_Atan2(-t.x, -t.z));
     }
-    SetKeepTurnedControl(data_020f1884, o, b, 0x3244);
+    SetKeepTurnedControl(gCharacterMgr, o, b, 0x3244);
 }
 
 void func_ov002_02108cdc(s32 a, Vec3 *b) {
@@ -2145,7 +2145,7 @@ void func_ov002_02108cdc(s32 a, Vec3 *b) {
         NormalizeVec(&t);
         o->vfunc_134(FX_Atan2(-t.x, -t.z));
     }
-    SetRunControl(data_020f1884, o, b);
+    SetRunControl(gCharacterMgr, o, b);
 }
 
 void func_ov002_02108cb0(s32 a, u8 b) {
@@ -2175,25 +2175,25 @@ void func_ov002_02108bc0(s32 a) {
     }
     t = *o->vfunc_130();
     AddToVec(&v, &t);
-    SetWalkControl(data_020f1884, o, &v);
+    SetWalkControl(gCharacterMgr, o, &v);
 }
 
 void func_ov002_02108b70(s32 a, Vec3 *b) {
     UnkStruct_02007bc4 *o = GetPlayerCharacter(&gGameData->mParties[a]);
     Vec3 v = *b;
     v.x += 0x14000;
-    SetRunControl(data_020f1884, o, &v);
+    SetRunControl(gCharacterMgr, o, &v);
 }
 
 void func_ov002_02108b20(s32 a, Vec3 *b) {
     UnkStruct_02007bc4 *o = GetPlayerCharacter(&gGameData->mParties[a]);
     Vec3 v = *b;
     v.z += 0x14000;
-    SetRunControl(data_020f1884, o, &v);
+    SetRunControl(gCharacterMgr, o, &v);
 }
 
 void func_ov002_02108adc(s32 a, Vec3 *b) {
-    SetRunCurveControl(data_020f1884, GetPlayerCharacter(&gGameData->mParties[a]), -0x1922, -0x3ed5, 0x50);
+    SetRunCurveControl(gCharacterMgr, GetPlayerCharacter(&gGameData->mParties[a]), -0x1922, -0x3ed5, 0x50);
 }
 
 s32 func_ov002_02108aac(s32 a) {
@@ -2347,7 +2347,7 @@ s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Map *d, s32 e, s32 f) {
     Vec3 v = func_02050244(d, c);
     SetPartyPosition(func_ov002_02108254_inline3(b), &v, func_020501e4(d, c));
     ResetTrail(func_ov002_02108254_inline3(b));
-    func_02047c6c(data_020f44bc, b, d, k);
+    func_02047c6c(gMapMgr, b, d, k);
     if (func_ov002_02108254_inline(d->mUnk_1a68) != 0 || func_ov002_02108254_inlineB(d->mUnk_1a68) != 0) {
         for (i = 0; i < n; i++) {
             if (IsPartnerMember(&gGameData->mParties[b], i) != 0) {
@@ -2508,7 +2508,7 @@ s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Map *d, s32 e, s32 f) {
 
 void ModeField::func_ov002_02108238() {
     mUnk_b9a6 = 0;
-    RemoveAllActionControls(data_020f1884);
+    RemoveAllActionControls(gCharacterMgr);
 }
 
 s32 ModeField::func_v49(s32 a) {
@@ -2518,7 +2518,7 @@ s32 ModeField::func_v49(s32 a) {
         ((ModeMgr *) data_020f18c8)->func_0201e868(gGameData->mLocalPlayerIndex, 0);
         if ((mUnk_b9a6 & 4) == 0) {
             mUnk_b9a6 |= 4;
-            SetAllWaitControls(data_020f1884, 2);
+            SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_CONTROLLED);
             if (mUnk_bfa4[0] != 0) {
                 MapSpecial *p = mUnk_bfa4[0]->mUnk_1c->mUnk_1ae0;
                 if (p != 0) {
@@ -2533,11 +2533,11 @@ s32 ModeField::func_v49(s32 a) {
         func_ov002_02106e98(0);
         mUnk_bfa4[0]->func_ov002_020fe534(1);
         ((ModeMgr *) data_020f18c8)->func_0201e868(gGameData->mLocalPlayerIndex, 1);
-        func_0200267c(data_020f1884);
+        func_0200267c(gCharacterMgr);
         if ((mUnk_b9a6 & 4) != 0) {
             mUnk_b9a6 &= ~4;
             if (mUnk_b9a6 == 0) {
-                RemoveAllActionControls(data_020f1884);
+                RemoveAllActionControls(gCharacterMgr);
             }
             if (mUnk_bfa4[0] != 0) {
                 MapSpecial *p = mUnk_bfa4[0]->mUnk_1c->mUnk_1ae0;
@@ -2558,7 +2558,7 @@ s32 ModeField::func_ov002_021080ac(s32 b, s32 c) {
         func_ov002_02106ea4(1);
         if ((mUnk_b9a6 & 8) == 0) {
             mUnk_b9a6 |= 8;
-            SetAllWaitControls(data_020f1884, 2);
+            SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_CONTROLLED);
         }
         if (c != 0 && mUnk_bfa4[0] != 0) {
             mUnk_bfa4[0]->func_ov002_020fb74c();
@@ -2568,7 +2568,7 @@ s32 ModeField::func_ov002_021080ac(s32 b, s32 c) {
         if ((mUnk_b9a6 & 8) != 0) {
             mUnk_b9a6 &= ~8;
             if (mUnk_b9a6 == 0) {
-                RemoveAllActionControls(data_020f1884);
+                RemoveAllActionControls(gCharacterMgr);
             }
         }
     }
@@ -2582,13 +2582,13 @@ s32 ModeField::func_ov002_02108048(s32 b) {
     if (b != 0) {
         if ((mUnk_b9a6 & 1) == 0) {
             mUnk_b9a6 |= 1;
-            SetAllWaitControls(data_020f1884, 2);
+            SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_CONTROLLED);
         }
     } else {
         if ((mUnk_b9a6 & 1) != 0) {
             mUnk_b9a6 &= ~1;
             if (mUnk_b9a6 == 0) {
-                RemoveAllActionControls(data_020f1884);
+                RemoveAllActionControls(gCharacterMgr);
             }
         }
     }
@@ -2602,13 +2602,13 @@ s32 ModeField::func_ov002_02107fe4(s32 b) {
     if (b != 0) {
         if ((mUnk_b9a6 & 2) == 0) {
             mUnk_b9a6 |= 2;
-            SetAllWaitControls(data_020f1884, 3);
+            SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_KIND4 | WAIT_CONTROLS_SKIP_CONTROLLED);
         }
     } else {
         if ((mUnk_b9a6 & 2) != 0) {
             mUnk_b9a6 &= ~2;
             if (mUnk_b9a6 == 0) {
-                RemoveAllActionControls(data_020f1884);
+                RemoveAllActionControls(gCharacterMgr);
             }
         }
     }
@@ -2624,7 +2624,7 @@ s32 ModeField::func_ov002_02107f2c(s32 b) {
     if (b != 0) {
         if ((mUnk_b9a6 & 0x10) == 0) {
             mUnk_b9a6 |= 0x10;
-            SetAllWaitControls(data_020f1884, 2);
+            SetAllWaitControls(gCharacterMgr, WAIT_CONTROLS_SKIP_CONTROLLED);
             s = &mUnk_bfa4[0];
             if (*s != 0) {
                 (*s)->mUnk_1c->mUnk_0374.mUpdateDisabled = 1;
@@ -2638,7 +2638,7 @@ s32 ModeField::func_ov002_02107f2c(s32 b) {
         if ((mUnk_b9a6 & 0x10) != 0) {
             mUnk_b9a6 &= ~0x10;
             if (mUnk_b9a6 == 0) {
-                RemoveAllActionControls(data_020f1884);
+                RemoveAllActionControls(gCharacterMgr);
             }
             s = &mUnk_bfa4[0];
             if (*s != 0) {
@@ -2839,7 +2839,7 @@ UnkStruct_0201f3d0 ModeField::func_v50(Vec3 *a, Pokemon *b) {
     s32 h;
     s32 n;
     s32 z;
-    q = data_020f44bc;
+    q = gMapMgr;
     for (i = 0; i < 4; i++) {
         if (q->mUnk_6f1c[i] != 0 && q->mUnk_6f1c[i]->vfunc_13(a) != 0) {
             c = *(&q->mUnk_6f1c[i]);
@@ -3516,9 +3516,9 @@ Unk020fb90c::Unk020fb90c(s32 b, ModeField *c)
       mUnk_5dc(0), mUnk_5e4(0), mUnk_5e8(0), mUnk_5ec(0), mUnk_5f0(0), mUnk_5f1(0), mUnk_5f2(0), mUnk_5f8(0),
       mUnk_600(0), mUnk_608(0), mUnk_618(0), mUnk_619(0), mUnk_61a(0), mUnk_61b(0), mUnk_620(0), mUnk_62a(0),
       mUnk_634(0), mUnk_638(0), mUnk_63c(0), mUnk_640(0) {
-    mUnk_20B = data_020f44bc->func_02047ee4(b);
+    mUnk_20B = gMapMgr->func_02047ee4(b);
     if (b == gGameData->mLocalPlayerIndex) {
-        data_020f44bc->mUnk_6f18 = mUnk_20B;
+        gMapMgr->mUnk_6f18 = mUnk_20B;
     }
     mUnk_414 = 0;
     mUnk_415 = 0;
@@ -3532,16 +3532,16 @@ Unk020fb90c::Unk020fb90c(s32 b, ModeField *c)
 
 Unk020fb90c::~Unk020fb90c() {
     if (mUnk_20B != 0) {
-        data_020f44bc->func_02047e84(mUnk_20B);
+        gMapMgr->func_02047e84(mUnk_20B);
     }
     if (mUnk_600 != 0) {
         delete mUnk_600;
     }
     if (mUnk_1cC != 0) {
-        func_020476d4(data_020f44bc, mUnk_1c);
+        func_020476d4(gMapMgr, mUnk_1c);
     }
     if (mUnk_1d8 != 0) {
-        func_020476d4(data_020f44bc, mUnk_1d8);
+        func_020476d4(gMapMgr, mUnk_1d8);
     }
     if (mUnk_428 != 0) {
         delete mUnk_428;
@@ -3618,7 +3618,7 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
         l.mUnk_0f = 0;
         l.mUnk_0e = 0;
         l.mUnk_10 = 0;
-        a->mUnk_1c = func_02047814(data_020f44bc, (Unk0204efa8A *) &l, b);
+        a->mUnk_1c = func_02047814(gMapMgr, (Unk0204efa8A *) &l, b);
     } else {
         a->mUnk_1cC = (MapSnatch *) CreateMissionMap(gMissionState);
         AddStatEntry(gPlayStats, 0x41000000, a->mUnk_1cC->mUnk_1a68->mUnk_1c, 1);
@@ -3630,7 +3630,7 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
     p->mUnk_1a1c = 1;
     p->mUnk_1a20 = 60;
     a->func_ov002_02106d04(0);
-    func_02047c6c(data_020f44bc, a->mUnk_0c, a->mUnk_1c, 0);
+    func_02047c6c(gMapMgr, a->mUnk_0c, a->mUnk_1c, 0);
     a->mUnk_00->func_ov002_0210727c(a->mUnk_0c, a->mUnk_1c);
     SetDragEnabled(*a->mUnk_00, (&gGameData->mUnk_56e8)[a->mUnk_0c], 1);
     a->func_ov002_02106748(b);
@@ -3641,8 +3641,8 @@ void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b) {
 void Unk020fb90c::func_ov002_02106564() {
     mUnk_a4 = 0;
     ResetTrail(&gGameData->mParties[mUnk_0c]);
-    func_02047be0(data_020f44bc, mUnk_0c);
-    func_020476d4(data_020f44bc, mUnk_1c);
+    func_02047be0(gMapMgr, mUnk_0c);
+    func_020476d4(gMapMgr, mUnk_1c);
     mUnk_1cC = 0;
     RemoveUnusedDataFiles(GetDataFileCache());
     FreeAllReleasedVramRefs(gTextureVramMgr);
@@ -3913,7 +3913,7 @@ u8 Map::func_ov002_0210605c() {
 }
 
 MapMgr *func_ov002_02106050() {
-    return data_020f44bc;
+    return gMapMgr;
 }
 
 MenuMgr *func_ov002_02106044() {
@@ -4341,7 +4341,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     } else {
                         q = 0;
                     }
-                    func_02002e6c(data_020f1884, q);
+                    func_02002e6c(gCharacterMgr, q);
                     q->mUnk_418 |= 2;
                     q->vfunc_f8(p);
                 }
@@ -4373,7 +4373,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         p = 0;
                     }
                     RemoveMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), p);
-                    if (func_0204790c(data_020f44bc, a->mUnk_1c->mUnk_04, a->mUnk_68) == 0 &&
+                    if (func_0204790c(gMapMgr, a->mUnk_1c->mUnk_04, a->mUnk_68) == 0 &&
                         CountRemovableMembers(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 0) {
                         u32 h;
                         for (h = 0; h < func_ov002_021001a4_inline(gGameData, a->mUnk_0c)->mMemberCount; h++) {
@@ -4386,7 +4386,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         }
                     }
                 }
-                if (func_0204790c(data_020f44bc, a->mUnk_1c->mUnk_04, a->mUnk_68) == 0 &&
+                if (func_0204790c(gMapMgr, a->mUnk_1c->mUnk_04, a->mUnk_68) == 0 &&
                     CountRemovableMembers(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 0) {
                     UnkStruct_02007bc4 *p;
                     a->mUnk_00->func_ov002_021080ac(1, 1);
@@ -4544,9 +4544,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     SetCharacterHandle(&a->mUnk_b8B, q);
                     if (q != 0) {
                         if (p->vfunc_08() != 4) {
-                            SetKeepTurnedControl(data_020f1884, p, q, 0x6488);
+                            SetKeepTurnedControl(gCharacterMgr, p, q, 0x6488);
                         }
-                        SetKeepTurnedControl(data_020f1884, q, p, 0x6488);
+                        SetKeepTurnedControl(gCharacterMgr, q, p, 0x6488);
                     }
                 }
                 a->mUnk_08 = 0;
@@ -4665,7 +4665,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
                 p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
                 if (p != 0) {
-                    func_02002e00(data_020f1884, p);
+                    func_02002e00(gCharacterMgr, p);
                 }
                 p = GetPlayerCharacter(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c));
                 if (p != 0) {
@@ -4749,7 +4749,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
                 if (p != 0) {
-                    func_02002e6c(data_020f1884, p);
+                    func_02002e6c(gCharacterMgr, p);
                 }
                 a->mUnk_11 = 0;
                 a->mUnk_10 = a->mUnk_11;
@@ -4762,7 +4762,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             {
                 UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
                 if (p != 0) {
-                    func_02002e6c(data_020f1884, p);
+                    func_02002e6c(gCharacterMgr, p);
                 }
             }
             a->mUnk_11 = 0;
@@ -5197,14 +5197,14 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 i = a->mUnk_00->func_v86();
                 {
-                    s32 j = func_0204769c(data_020f44bc, g, 0);
+                    s32 j = func_0204769c(gMapMgr, g, 0);
                     i = a->mUnk_00->mUnk_b988 == 0xffff0000 && i != j ? 1 : 0;
                 }
                 if (a->mUnk_1c->mUnk_1a2b != 0 && a->mUnk_608 != 0) {
                     i = 0;
                 }
                 {
-                    Unk02003260P *x = data_020f44bc->mUnk_6f38;
+                    Unk02003260P *x = gMapMgr->mUnk_6f38;
                     if (x[h].mUnk_1c != x[g].mUnk_1c) {
                         a->mUnk_a1 = 30;
                     } else {
@@ -5221,10 +5221,10 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     } else if (a->mUnk_84 == 2) {
                         StartMainFadeToBlack(a->mUnk_00, 45);
                     } else {
-                        s32 j = data_020f44bc->mUnk_6f38[h].mUnk_14 != 0 ? 1 : 0;
-                        s32 k = data_020f44bc->mUnk_6f38[g].mUnk_13 != 0 ? 1 : 0;
-                        s32 l = data_020f44bc->mUnk_6f38[g].mUnk_14 != 0 ? 1 : 0;
-                        if (data_020f44bc->mUnk_6f38[h].mUnk_13 != 0) {
+                        s32 j = gMapMgr->mUnk_6f38[h].mUnk_14 != 0 ? 1 : 0;
+                        s32 k = gMapMgr->mUnk_6f38[g].mUnk_13 != 0 ? 1 : 0;
+                        s32 l = gMapMgr->mUnk_6f38[g].mUnk_14 != 0 ? 1 : 0;
+                        if (gMapMgr->mUnk_6f38[h].mUnk_13 != 0) {
                             if (k != 0) {
                                 func_0202017c(a->mUnk_00, a->mUnk_0c, 45);
                             } else {
@@ -5253,9 +5253,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else if (a->mUnk_7c == 0 || IsMainScreenFadeDone(a->mUnk_00) != 0) {
                 a->mUnk_a4 = IsCharacterHandleValid(&a->mUnk_88B) != 0 ? GetCharacterHandleTypeId(&a->mUnk_88B) : 0;
                 ResetTrail(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
-                func_02047be0(data_020f44bc, a->mUnk_0c);
+                func_02047be0(gMapMgr, a->mUnk_0c);
                 if (a->mUnk_608 == 0 || a->mUnk_1c->mUnk_1a2b == 0 || h != g) {
-                    func_020476d4(data_020f44bc, a->mUnk_1c);
+                    func_020476d4(gMapMgr, a->mUnk_1c);
                     a->mUnk_1c = 0;
                 }
                 StopStream(gStreamSound, 0);
@@ -5303,7 +5303,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (a->mUnk_68 != 0) {
                 v4.mUnk_00 = func_ov002_02108820(a->mUnk_68);
                 if (a->mUnk_1c == 0) {
-                    a->mUnk_1c = func_02047814(data_020f44bc, (Unk0204efa8A *) &v4, 0);
+                    a->mUnk_1c = func_02047814(gMapMgr, (Unk0204efa8A *) &v4, 0);
                 }
                 if (a->mUnk_a4 != 0) {
                     a->mUnk_a0 = a->mUnk_1c->LookupMapRecordIndex();
@@ -5314,7 +5314,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else if (a->mUnk_a0 != -1) {
                 v4.mUnk_00 = func_ov002_02108820(a->mUnk_9cB);
                 if (a->mUnk_1c == 0) {
-                    a->mUnk_1c = func_02047814(data_020f44bc, (Unk0204efa8A *) &v4, 0);
+                    a->mUnk_1c = func_02047814(gMapMgr, (Unk0204efa8A *) &v4, 0);
                 }
                 record = a->mUnk_1c->GetMapRecord(a->mUnk_a0);
             }
@@ -5324,7 +5324,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             g = a->mUnk_1c->func_ov002_0210605c();
             AddStatEntry(func_ov002_0210614c(), 0x41000000, g, 1);
             a->mUnk_00->mUnk_b98c = 1;
-            a->mUnk_00->func_v83(func_0204769c(data_020f44bc, func_ov002_021001a4_inline12(a->mUnk_1c), a->mUnk_1c), 0);
+            a->mUnk_00->func_v83(func_0204769c(gMapMgr, func_ov002_021001a4_inline12(a->mUnk_1c), a->mUnk_1c), 0);
             if (a->mUnk_a8 != 0) {
                 if (record->mUnk_14 != 0) {
                     func_02054120(a->mUnk_1c->mUnk_19dc, record->mUnk_14);
@@ -5426,13 +5426,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->mUnk_a0 == 2) {
                     v.x += 0xa0000;
                     v.z -= 0xa0000;
-                    SetWalkControl(data_020f1884, q, &v);
+                    SetWalkControl(gCharacterMgr, q, &v);
                     data_020f18c8->vfunc_14(a->mUnk_0c, 45, (s32) "A4", 0);
                     a->mUnk_08 = 300;
                 } else if (a->mUnk_a0 == 1) {
                     v.x -= 0xa0000;
                     v.z += 0xa0000;
-                    SetWalkControl(data_020f1884, q, &v);
+                    SetWalkControl(gCharacterMgr, q, &v);
                     data_020f18c8->vfunc_14(a->mUnk_0c, 100, (s32) "A7", 0);
                     a->mUnk_08 = 300;
                 } else {
@@ -5505,7 +5505,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (p != 0) {
                 p->mUnk_418 &= 0xfffffc1f;
                 p->mUnk_418 |= 0x100;
-                ShowCharacterMessage(6, func_02003810(data_020f1884, p), a->mUnk_ac);
+                ShowCharacterMessage(6, func_02003810(gCharacterMgr, p), a->mUnk_ac);
             } else {
                 ShowMessageWithArgs(6, a->mUnk_ac, 0, 0, 0, 0);
             }
@@ -5516,7 +5516,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (IsMessageWindowBusy(6) != 0) {
                 break;
             }
-            func_020026c0(data_020f1884, 0);
+            func_020026c0(gCharacterMgr, 0);
             CloseMessageWindow(6);
             a->mUnk_ac = 0;
             SetCharacterHandle(&a->mUnk_b0B, 0);
@@ -5795,7 +5795,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 v4.mUnk_10 = 0;
                 v4.mUnk_12 = -1;
                 {
-                    HSN::FgmHandle *w = (HSN::FgmHandle *) new (func_020038b0(data_020f1884)) Yakumono(&v4, a->mUnk_1c);
+                    HSN::FgmHandle *w = (HSN::FgmHandle *) new (func_020038b0(gCharacterMgr)) Yakumono(&v4, a->mUnk_1c);
                     a->mUnk_600 = w;
                 }
                 func_02007784(&a->mUnk_5f8B, (s32) a->mUnk_600, 0);
@@ -5942,7 +5942,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             } else {
                 q = 0;
             }
-            func_02002e6c(data_020f1884, q);
+            func_02002e6c(gCharacterMgr, q);
             q->vfunc_f8(p);
             func_0204fa44(a->mUnk_1c, 1, 0);
             a->func_ov002_020fc014(1, 0, q, 0, 0);
@@ -6148,7 +6148,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->func_ov002_020fc264(&k, 1) != 0) {
                     RemoveMemberAt(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), k);
                 }
-                a->mUnk_5e2 = RandomBelow(&data_020f44bc->mUnk_04, 25) + 5;
+                a->mUnk_5e2 = RandomBelow(&gMapMgr->mUnk_04, 25) + 5;
                 break;
             }
             if (a->mUnk_08 > 0) {
@@ -6365,7 +6365,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     RemoveMemberAt(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), k);
                 }
             }
-            a->mUnk_5e2 = RandomBelow(&data_020f44bc->mUnk_04, 25) + 5;
+            a->mUnk_5e2 = RandomBelow(&gMapMgr->mUnk_04, 25) + 5;
             break;
         }
         case 41:
@@ -6447,7 +6447,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     }
                     {
                         UnkStruct_0204774c *p = GetTrialMap(a->mUnk_428);
-                        UnkStruct_02053f40 *q = data_020f44bc->mUnk_6f18;
+                        UnkStruct_02053f40 *q = gMapMgr->mUnk_6f18;
                         Vec3 m;
                         SetVec(&m, 0x11000, 0, 0xc800);
                         func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
@@ -6770,7 +6770,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (j == 0) {
                 if (p != 0) {
                     a->mUnk_624 = p->vfunc_138();
-                    SetTurnControl(data_020f1884, p, 0x3244, 0x3244);
+                    SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
                     p->func_02008308(1);
                 }
                 a->mUnk_00->func_v92(6, 0);
@@ -6792,7 +6792,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 if (p != 0) {
                     p->func_020082d4();
-                    SetTurnControl(data_020f1884, p, a->mUnk_624, 0x1ac);
+                    SetTurnControl(gCharacterMgr, p, a->mUnk_624, 0x1ac);
                 }
                 a->mUnk_08 = 0x200;
                 break;
@@ -6812,7 +6812,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (j == 0) {
                 Unk020af558A *q;
                 a->mUnk_00->func_v85(120);
-                SetTurnControl(data_020f1884, p, 0x3244, 0x3244);
+                SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
                 q = new Unk020af558A;
                 a->mUnk_620 = q;
                 func_020af5cc(a->mUnk_620, p, a->mUnk_61c);
@@ -6868,7 +6868,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (p != 0) {
                     p->func_02008308(0);
                     a->mUnk_624 = p->vfunc_138();
-                    SetTurnControl(data_020f1884, p, 0x3244, 0x3244);
+                    SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
                     Vec3 v = *p->vfunc_130();
                     Unk02040018R k;
                     v.y += 0x3000;
@@ -6879,7 +6879,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     k.mUnk_04.z = v.z;
                     k.mUnk_10 = 0;
                     k.mUnk_12 = 0;
-                    a->mUnk_630 = new (func_020038b0(data_020f1884)) Item(&k, p->mUnk_2f8, p);
+                    a->mUnk_630 = new (func_020038b0(gCharacterMgr)) Item(&k, p->mUnk_2f8, p);
                 }
                 a->mUnk_08 = 1;
                 break;
@@ -6893,7 +6893,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             }
             if (j == 2) {
                 if (p != 0) {
-                    SetTurnControl(data_020f1884, p, a->mUnk_624, 0x1ac);
+                    SetTurnControl(gCharacterMgr, p, a->mUnk_624, 0x1ac);
                 }
                 if (a->mUnk_630 != 0) {
                     delete a->mUnk_630;
@@ -7330,7 +7330,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             func_ov002_02105fb4();
             data_020f1908 = 1;
             data_020f1904 = 1;
-            func_020476d4(data_020f44bc, a->mUnk_5dc);
+            func_020476d4(gMapMgr, a->mUnk_5dc);
             a->mUnk_5dc = 0;
             StopAllWazaSounds(gWazaSound, 0);
             StopStream(func_ov002_02105fa8(), 0);
@@ -7614,7 +7614,7 @@ s32 Unk020fb90c::func_ov002_020ffbe8() {
         UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mPartyIndex]);
         if (g != 0) {
             g->vfunc_184();
-            func_02002e00(data_020f1884, g);
+            func_02002e00(gCharacterMgr, g);
         }
     }
     return 1;
@@ -7638,7 +7638,7 @@ void Unk020fb90c::func_ov002_020ffb50(s32 b) {
         UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mPartyIndex]);
         if (g != 0) {
             g->vfunc_188(b);
-            func_02002e6c(data_020f1884, g);
+            func_02002e6c(gCharacterMgr, g);
         }
     }
 }
@@ -7957,7 +7957,7 @@ void Unk020fb90c::func_ov002_020ff090() {
 
     t = gPlayStats;
     AddSignedStat64(t, 0x14000003, mUnk_1d8->vfunc_69());
-    func_020476d4(data_020f44bc, mUnk_1d8);
+    func_020476d4(gMapMgr, mUnk_1d8);
     mUnk_1d8 = 0;
     StopAllWazaSounds(gWazaSound, 0);
     StopStream(gStreamSound, 0);
@@ -7971,7 +7971,7 @@ void Unk020fb90c::func_ov002_020ff090() {
         i = func_02013f6c(GetPlayerCharacter(&gGameData->mParties[mUnk_0c]));
         for (k = 0; u = &gGameData->mParties[mUnk_0c], k < u->mMemberCount; k++) {
             if (GetMemberCharacter(u, k) == 0) {
-                func_02047ce8(data_020f44bc, mUnk_0c, k, mUnk_1c);
+                func_02047ce8(gMapMgr, mUnk_0c, k, mUnk_1c);
                 if (i != 0) {
                     RecallMember(&func_ov002_020ff090_inline(mUnk_0c)->mMembers[k]);
                 }
@@ -8098,9 +8098,9 @@ Map *Unk020fb90c::func_ov002_020fed34() {
                 if (c == 0) {
                     w.x = w.y = w.z = 0;
                 } else {
-                    w.x = RandomSigned(&data_020f44bc->mUnk_04, 96) << 9;
+                    w.x = RandomSigned(&gMapMgr->mUnk_04, 96) << 9;
                     w.y = 0;
-                    w.z = RandomSigned(&data_020f44bc->mUnk_04, 64) << 9;
+                    w.z = RandomSigned(&gMapMgr->mUnk_04, 64) << 9;
                 }
                 c++;
             }
@@ -8112,7 +8112,7 @@ Map *Unk020fb90c::func_ov002_020fed34() {
             s.mUnk_34[i].mUnk_1c = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_08;
         }
     }
-    return func_0204774c(data_020f44bc, &s);
+    return func_0204774c(gMapMgr, &s);
 }
 
 s32 Unk020fb90c::func_ov002_020feca0(u32 a, s32 b) {
@@ -8207,7 +8207,7 @@ s32 Unk020fb90c::func_ov002_020feac0(s32 a, s32 b) {
                 return 0;
             }
         }
-        Map *r4 = func_ov002_020feac0_inline(data_020f44bc, a);
+        Map *r4 = func_ov002_020feac0_inline(gMapMgr, a);
         if (r4 != 0) {
             Unk020519ccM *m = r4->GetMapCollEntry(b);
             func_ov002_020feac0_inline2(this, m->mUnk_00, m->mUnk_04, func_0205032c(r4, b), m->mUnk_08, m->mUnk_0b,
@@ -8585,7 +8585,7 @@ s32 Unk020fb90c::func_ov002_020fe284(MapRecord *a, MapSnatch *b) {
         s48.mUnk_28 = 1;
         s48.mUnk_2c = 0;
         s48.mUnk_2a = 0;
-        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s48, mUnk_1c);
+        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s48, mUnk_1c);
         o->mUnk_418 |= 0x80000;
         o->mUnk_418 |= 0x200000;
         o->mUnk_418 |= 2;
@@ -8767,13 +8767,13 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
             NopMapCollProbe(&s);
         }
     }
-    SetRunControl(data_020f1884, b, &o);
+    SetRunControl(gCharacterMgr, b, &o);
 }
 
 void func_ov002_020fdc80(void *a, Unk02003260A *b, Unk02003260A *c) {
     CharacterMgr *d;
     b->mUnk_2fc.mDisabled = 1;
-    d = data_020f1884;
+    d = gCharacterMgr;
     SetRunControl(d, b, c->vfunc_130());
 }
 
@@ -9127,7 +9127,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                     } else {
                         x = 0;
                     }
-                    func_02002e6c(data_020f1884, x);
+                    func_02002e6c(gCharacterMgr, x);
                     func_0204fa44(mUnk_1c, 1, 0);
                     if (IsCharacterHandleValid(&mUnk_454) != 0) {
                         x = mUnk_454.mCharacter;
@@ -9204,7 +9204,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                         } else {
                             x = 0;
                         }
-                        func_02002e00(data_020f1884, x);
+                        func_02002e00(gCharacterMgr, x);
                     } else {
                         f = 0;
                     }
@@ -9403,7 +9403,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                     } else {
                         x = t;
                     }
-                    func_02002e6c(data_020f1884, x);
+                    func_02002e6c(gCharacterMgr, x);
                 }
             }
             if (mUnk_4dd != 0) {
@@ -9435,7 +9435,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                     } else {
                         o = 0;
                     }
-                    s32 y = func_02003810(data_020f1884, o);
+                    s32 y = func_02003810(gCharacterMgr, o);
                     data_020f4754->mPokemonId1 = func_020076f8(&mUnk_44c);
                     ShowCharacterMessage(1, y, 0x012e0041);
                 } else if (mUnk_00->mUnk_b998 == 0) {
@@ -9662,7 +9662,7 @@ s32 Unk020fb90c::func_ov002_020fc544(u32 b, s32 c) {
                 p = 0;
             }
             if (p != 0) {
-                func_02002e6c(data_020f1884, p);
+                func_02002e6c(gCharacterMgr, p);
                 p->mUnk_2fc.mDisabled = 1;
                 if (c != 0) {
                     p->vfunc_74();
@@ -9786,7 +9786,7 @@ s32 Unk020fb90c::func_ov002_020fc264(s32 *b, s32 c) {
             }
         }
         if (n > 0) {
-            s32 k = RandomBelow(&data_020f44bc->mUnk_04, n);
+            s32 k = RandomBelow(&gMapMgr->mUnk_04, n);
             s32 v2 = v1[k];
             if (func_ov002_020fc544(v2, c) != 0) {
                 *b = v2;
@@ -9903,10 +9903,10 @@ Unk02003260A *Unk020fb90c::func_ov002_020fbf24(s32 b, s32 c) {
     if (mUnk_1c == 0) {
         return 0;
     }
-    if (data_020f44bc->mUnk_6f18 == 0) {
+    if (gMapMgr->mUnk_6f18 == 0) {
         return 0;
     }
-    Vec3 w = func_02053e88(data_020f44bc->mUnk_6f18);
+    Vec3 w = func_02053e88(gMapMgr->mUnk_6f18);
     v1 = 0x7fffffff;
     v2 = 0;
     p = (Unk02003260A *) mUnk_1c->mUnk_19a0.mUnk_0000;
@@ -10088,7 +10088,7 @@ void Unk020fb90c::func_ov002_020fbaf8(s32 b) {
     mUnk_60e = 0;
     mUnk_610 = 0;
     mUnk_614 = 0;
-    switch (data_020f44bc->mUnk_6f38[b].mUnk_1c) {
+    switch (gMapMgr->mUnk_6f38[b].mUnk_1c) {
         case 20:
             mUnk_604 = 0x2a30;
             break;
@@ -10503,8 +10503,8 @@ void Unk020fb90c::func_ov002_020fb14c() {
             }
         }
     }
-    mUnk_5dc = func_0204774c(data_020f44bc, &b);
-    UnkStruct_02053f40 *o = data_020f44bc->mUnk_6f18;
+    mUnk_5dc = func_0204774c(gMapMgr, &b);
+    UnkStruct_02053f40 *o = gMapMgr->mUnk_6f18;
     Vec3 u;
     Vec3 t = mUnk_5dc->mUnk_19ec;
     u.x = t.x;
@@ -10642,7 +10642,7 @@ BOOL UnkStruct_020fae10::func_ov002_020fad88() {
 }
 
 void UnkStruct_020fae10::func_ov002_020faa4c() {
-    UnkStruct_02053f40 *r4 = data_020f44bc->mUnk_6f18;
+    UnkStruct_02053f40 *r4 = gMapMgr->mUnk_6f18;
     if (mUnk_9c == 0) {
         StartMainScreenFadeToWhite(data_020f18c8, 5);
     } else if (mUnk_9c == 6) {

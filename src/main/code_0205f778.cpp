@@ -410,7 +410,7 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiri3Dat, "wipe/kiri3.dat", 6);
         kiri->mLoaded = TRUE;
     }
-    camera = data_020f44bc->mUnk_6f18;
+    camera = gMapMgr->mUnk_6f18;
     if (camera == NULL) {
         return;
     }
@@ -638,7 +638,7 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
     UnkStruct_02053f40 *camera;
 
     if (level > 0) {
-        camera = data_020f44bc->mUnk_6f18;
+        camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
             Vec3 view = func_02053dd0(camera, map);
             reg_G3_VIEWPORT = 0xbfff0000;
@@ -1095,7 +1095,7 @@ void MapWeatherSmokeWhite::Update() {
     s32 delta;
 
     if (mHasPosition != 0) {
-        camera = data_020f44bc->mUnk_6f18;
+        camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
             const Vec3 &view = func_02053dd0(camera, mMap);
             fromSmoke = view;
@@ -1295,7 +1295,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     if (alpha <= 0) {
         return;
     }
-    camera = data_020f44bc->mUnk_6f18;
+    camera = gMapMgr->mUnk_6f18;
     if (camera == NULL) {
         return;
     }
@@ -1485,7 +1485,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (alpha <= 0) {
         return;
     }
-    camera = data_020f44bc->mUnk_6f18;
+    camera = gMapMgr->mUnk_6f18;
     if (camera == NULL) {
         return;
     }
@@ -1757,7 +1757,7 @@ void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri) {
         LoadWipeTexture(&kiri->mMap->mUnk_0374, &kiri->mKiriZentaiDat, "wipe/kiri_zentai.dat", 6);
         kiri->mLoaded = TRUE;
     }
-    camera = data_020f44bc->mUnk_6f18;
+    camera = gMapMgr->mUnk_6f18;
     if (camera == NULL) {
         return;
     }

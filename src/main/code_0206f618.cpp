@@ -40,8 +40,8 @@ void SetSequenceWait(EffectSequence *sequence, u8 *command) {
 
 void SetSequencePosition(EffectSequence *sequence, u8 *command) {
     Vec3 origin;
-    if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL) {
-        origin = *data_020f44bc->mUnk_6f2c->vfunc_17();
+    if (gMapMgr != NULL && gMapMgr->mUnk_6f2c != NULL) {
+        origin = *gMapMgr->mUnk_6f2c->vfunc_17();
     } else {
         origin.z = 0;
         origin.y = 0;
@@ -138,8 +138,8 @@ void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, Unk020519ccH 
 }
 
 void StartSequenceShake(EffectSequence *sequence, u8 *command) {
-    if (data_020f44bc != NULL && data_020f44bc->mUnk_6f2c != NULL) {
-        StartShakePattern(&data_020f44bc->mUnk_6f2c->mUnk_1948, (s8) command[1]);
+    if (gMapMgr != NULL && gMapMgr->mUnk_6f2c != NULL) {
+        StartShakePattern(&gMapMgr->mUnk_6f2c->mUnk_1948, (s8) command[1]);
     }
 }
 

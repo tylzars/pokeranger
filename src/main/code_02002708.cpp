@@ -6,7 +6,7 @@
 #pragma thumb on
 
 inline Control::~Control() {
-    mUnk_04 = 0;
+    mInUse = 0;
 }
 
 void RemoveCharacterScript(CharacterMgr *manager, Unk02003260A *character) {

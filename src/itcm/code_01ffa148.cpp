@@ -529,8 +529,8 @@ extern "C" s32 func_01ffa4f4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s3
 
 static inline Vec3 func_01ffa148_inline() {
     Vec3 u;
-    if (data_020f44bc->mUnk_6f2c != 0) {
-        return data_020f44bc->mUnk_6f2c->mUnk_19ec;
+    if (gMapMgr->mUnk_6f2c != 0) {
+        return gMapMgr->mUnk_6f2c->mUnk_19ec;
     }
     u.z = 0;
     u.y = 0;

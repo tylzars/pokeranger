@@ -346,8 +346,8 @@ Unk020519ccH::Unk020519ccH(s32 effectCount, s32 emitterCount, s32 fileCacheSize,
         u32 byteOffset = j * 96;
         ((Unk0206e77c *) ((u8 *) mEmitters + byteOffset))->mEffectId = 0;
     }
-    if (data_020f44bc != 0) {
-        mRandom = &data_020f44bc->mUnk_04;
+    if (gMapMgr != 0) {
+        mRandom = &gMapMgr->mUnk_04;
     } else {
         mRandom = new Unk02048accH();
     }
@@ -357,7 +357,7 @@ Unk020519ccH::Unk020519ccH(s32 effectCount, s32 emitterCount, s32 fileCacheSize,
 Unk020519ccH::~Unk020519ccH() {
     EffectControl *effect;
     EffectControl *next;
-    if (data_020f44bc == 0) {
+    if (gMapMgr == 0) {
         ::operator delete(mRandom);
     }
     func_02066e70(data_020f46b0);

@@ -26,8 +26,8 @@
 
 #pragma thumb on
 
-static inline s32 IsTimeBonusFileOpen(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsTimeBonusFileOpen(CompressibleFile *f) {
+    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 void BillboardRef::AllocRefBillboard() {
@@ -159,7 +159,7 @@ void TimeBonusNumber::SetTimeBonusData(Unk02007048B *data) {
 
 void TimeBonusNumber::StartTimeBonusNumber(Vec3 *pos, s32 value) {
     s32 i;
-    RandomState *random = &data_020f44bc->mUnk_04;
+    RandomState *random = &gMapMgr->mUnk_04;
     if (value > 99) {
         value = 99;
     }

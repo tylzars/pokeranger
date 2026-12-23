@@ -423,7 +423,7 @@ ModeStaffroll::~ModeStaffroll() {
     QueueCall(gCallQueue, 34);
     QueueCall(gCallQueue, 30);
     QueueCall(gCallQueue, 31);
-    StopSoundSeq(data_020f500c, 0);
+    StopSoundSeq(gSound, 0);
     SetIntrHandler(1, 0);
     data_ov008_020fd320 = 0;
     mUnk_48.func_t0();

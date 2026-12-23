@@ -29,7 +29,7 @@ static inline Map *func_0209af74_inline(s32 g, MapMgr *p) {
 }
 
 static inline MapMgr *func_0209af74_inline2(void) {
-    return data_020f44bc;
+    return gMapMgr;
 }
 
 s32 func_0209af74(ScriptMgr *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {

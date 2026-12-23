@@ -13,10 +13,10 @@ static inline s32 func_02058108_inline(MapColl *probe, u32 terrain) {
     if (probe->mMap != NULL) {
         return func_0205017c(probe->mMap, terrain);
     }
-    if (data_020f44bc->mUnk_6f2c == NULL) {
+    if (gMapMgr->mUnk_6f2c == NULL) {
         return 0;
     }
-    return func_0205017c(data_020f44bc->mUnk_6f2c, terrain);
+    return func_0205017c(gMapMgr->mUnk_6f2c, terrain);
 }
 
 s32 GetProbeTerrainAt(MapColl *probe, Vec3 *pos) {
@@ -113,10 +113,10 @@ s32 GetRampedTerrainHeight(MapColl *probe, Vec3 *pos) {
     s32 steps;
     if (probe->mMap != NULL) {
         maxHeight = func_0205017c(probe->mMap, terrain);
-    } else if (data_020f44bc->mUnk_6f2c == NULL) {
+    } else if (gMapMgr->mUnk_6f2c == NULL) {
         maxHeight = 0;
     } else {
-        maxHeight = func_0205017c(data_020f44bc->mUnk_6f2c, terrain);
+        maxHeight = func_0205017c(gMapMgr->mUnk_6f2c, terrain);
     }
     Vec3 point = *pos;
     i = 0;
@@ -157,8 +157,8 @@ s32 GetProbeTerrainDepth(MapColl *probe, Vec3 *pos) {
     if (probe->mMap != NULL) {
         return func_02050110(probe->mMap, terrain);
     }
-    if (data_020f44bc->mUnk_6f2c == NULL) {
+    if (gMapMgr->mUnk_6f2c == NULL) {
         return 0;
     }
-    return func_02050110(data_020f44bc->mUnk_6f2c, terrain);
+    return func_02050110(gMapMgr->mUnk_6f2c, terrain);
 }

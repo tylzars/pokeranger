@@ -195,7 +195,7 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
         }
         scriptId = FindYakuScriptId(gMissionData, character);
         if (scriptId > 0) {
-            SetCharacterScript(data_020f1884, character, scriptId);
+            SetCharacterScript(gCharacterMgr, character, scriptId);
         }
         slot->mCharacterId = spawn->mCharacterId;
         slot->mScriptId = scriptId;
@@ -219,7 +219,7 @@ MapSpawnSlot *InitPlayerSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Play
     character = UpdatePlayerSpawnSlot(slot, map, slotId);
     if (character != NULL) {
         if (spawn->mScriptId != 0) {
-            SetCharacterScript(data_020f1884, character, spawn->mScriptId);
+            SetCharacterScript(gCharacterMgr, character, spawn->mScriptId);
         }
         slot->mCharacterId = 0;
         slot->mScriptId = spawn->mScriptId;
@@ -313,7 +313,7 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
             scriptId = spawn->mScriptId;
         }
         if (scriptId > 0) {
-            SetCharacterScript(data_020f1884, character, scriptId);
+            SetCharacterScript(gCharacterMgr, character, scriptId);
         }
         slot->mCharacterId = spawn->mCharacterId;
         slot->mScriptId = scriptId;
@@ -385,7 +385,7 @@ Unk02003260A *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, Map
             if (character != NULL) {
                 value = FindYakuScriptId(gMissionData, character);
                 if (value > 0) {
-                    SetCharacterScript(data_020f1884, character, value);
+                    SetCharacterScript(gCharacterMgr, character, value);
                 }
                 slot->mCharacterId = 0;
                 slot->mScriptId = value;
@@ -418,7 +418,7 @@ Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Ma
         params.mUnk_04.z = position.z;
         params.mUnk_10 = map->mUnk_04;
         params.mUnk_12 = slotId;
-        object = (Unk02003260A *) new (func_020038b0(data_020f1884)) Yakumono(&params, map);
+        object = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Yakumono(&params, map);
         SetCharacterHandle(&slot->mCharacter, object);
         return object;
     }
@@ -445,7 +445,7 @@ Unk02003260A *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 
     params.mUnk_28 = 1;
     params.mUnk_2c = 0;
     params.mUnk_2a = 0;
-    character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
         ((Pokemon *) character)->SetState21();
     } else if (mode == 2) {
@@ -480,7 +480,7 @@ Unk02003260A *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z
     params.mUnk_28 = 1;
     params.mUnk_2c = 0;
     params.mUnk_2a = 0;
-    character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
         ((Pokemon *) character)->SetState21WithBit6();
     } else if (mode == 2) {
@@ -514,7 +514,7 @@ Unk02003260A *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 
     params.mUnk_28 = 1;
     params.mUnk_2c = 0;
     params.mUnk_2a = 0;
-    character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&params, map);
+    character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&params, map);
     ((Pokemon *) character)->StartState18WithAngle(GetDirectionAngle(direction));
     index = character->vfunc_1c();
     if (map->mUnk_1a38 != NULL) {
@@ -537,7 +537,7 @@ Unk02003260A *SpawnItem(MapSpawnSlot *slot, s32 itemId, s32 x, s32 z, Map *map, 
     params.mUnk_04.z = position.z;
     params.mUnk_10 = map->mUnk_04;
     params.mUnk_12 = slotId;
-    item = (Unk02003260A *) new (func_020038b0(data_020f1884)) Item(&params, map, NULL);
+    item = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Item(&params, map, NULL);
     SetCharacterHandle(&slot->mCharacter, item);
     return item;
 }
@@ -647,7 +647,7 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if ((firstMetOrFlags & 0x80) != 0) {
                 params.mUnk_08 = 2;
             }
-            character = (Unk02003260A *) new (func_020038b0(data_020f1884)) Player(&params, map);
+            character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Player(&params, map);
             if (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mCharacterId != 0) {
                 character->mUnk_478 = slot->mCharacterSpawn->mCharacterId;
             }
@@ -661,7 +661,7 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
                 }
             }
             if (value > 0) {
-                SetCharacterScript(data_020f1884, character, value);
+                SetCharacterScript(gCharacterMgr, character, value);
             }
             if ((firstMetOrFlags & 4) != 0) {
                 character->mUnk_2fc.mDisabled = 1;
@@ -675,7 +675,7 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             slot->mCharacterId = character->mUnk_478;
             slot->mScriptId = value;
             SetCharacterHandle(&slot->mCharacter, character);
-            func_02003810(data_020f1884, character);
+            func_02003810(gCharacterMgr, character);
             return character;
         }
     } else if (allMet == 0) {

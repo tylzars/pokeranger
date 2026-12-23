@@ -12,7 +12,7 @@
 #pragma thumb on
 
 inline Control::~Control() {
-    mUnk_04 = 0;
+    mInUse = 0;
 }
 
 Unk020147b4A *func_020147b4(Unk020147b4A *a) {

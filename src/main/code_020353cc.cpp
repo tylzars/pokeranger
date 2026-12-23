@@ -54,8 +54,8 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
                 v.z = w->z;
                 e = func_02002344();
                 f = func_02002340();
-                if (data_020f44bc->mUnk_6f2c != 0 && data_020f44bc->mUnk_6f2c->mUnk_19e8 != 0) {
-                    SpawnCaptureLineTypeEffect(data_020f44bc->mUnk_6f2c->mUnk_19e8, (Unk02003260A *) this, &v, f, e);
+                if (gMapMgr->mUnk_6f2c != 0 && gMapMgr->mUnk_6f2c->mUnk_19e8 != 0) {
+                    SpawnCaptureLineTypeEffect(gMapMgr->mUnk_6f2c->mUnk_19e8, (Unk02003260A *) this, &v, f, e);
                 }
                 mStep = 20;
             } else {

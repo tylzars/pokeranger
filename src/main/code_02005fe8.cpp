@@ -26,7 +26,7 @@
 #pragma thumb on
 
 inline Control::~Control() {
-    mUnk_04 = 0;
+    mInUse = 0;
 }
 
 inline MapFgmHandle::~MapFgmHandle() {
@@ -345,7 +345,7 @@ void ControlRun::func_v2(Unk02003260A *a) {
 }
 
 ControlWalkPoints::ControlWalkPoints(s32 a, s32 b, s32 c) : ControlMove(0, c), mUnk_5c(a), mUnk_60(b) {
-    mUnk_18 = func_02047acc(data_020f44bc, mUnk_5c);
+    mUnk_18 = func_02047acc(gMapMgr, mUnk_5c);
 }
 
 void ControlWalkPoints::func_v2(Unk02003260A *a) {
@@ -363,14 +363,14 @@ void ControlWalkPoints::func_v2(Unk02003260A *a) {
         } else {
             mUnk_5c--;
         }
-        mUnk_18 = func_02047acc(data_020f44bc, mUnk_5c);
+        mUnk_18 = func_02047acc(gMapMgr, mUnk_5c);
     }
     mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
     mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);
 }
 
 ControlRunPoints::ControlRunPoints(s32 a, s32 b, s32 c, s32 d) : ControlMove(0, d), mUnk_5c(c), mUnk_60(a), mUnk_64(b) {
-    mUnk_18 = func_02047acc(data_020f44bc, mUnk_60);
+    mUnk_18 = func_02047acc(gMapMgr, mUnk_60);
 }
 
 void ControlRunPoints::func_v2(Unk02003260A *a) {
@@ -389,7 +389,7 @@ void ControlRunPoints::func_v2(Unk02003260A *a) {
         } else {
             mUnk_60--;
         }
-        mUnk_18 = func_02047acc(data_020f44bc, mUnk_60);
+        mUnk_18 = func_02047acc(gMapMgr, mUnk_60);
     }
     mUnk_08 = (s32) (((s64) mUnk_08 * 0x955 + 0x800) >> 12);
     mUnk_0c = (s32) (((s64) mUnk_0c * 0x955 + 0x800) >> 12);

@@ -64,7 +64,7 @@ static inline s32 func_020a56b8_inline(RandomState *r, u32 n) {
 }
 
 inline Control::~Control() {
-    mUnk_04 = 0;
+    mInUse = 0;
 }
 
 void SetWazaVolume(WazaSound *waza, s32 volume) {
@@ -254,13 +254,13 @@ void ScriptControlRandomDir::func_v2(Unk02003260A *ownerAddress) {
             mUnk_10 = heading;
             mFirstPick = FALSE;
         } else {
-            s32 randomHeading = RandomSigned(&data_020f44bc->mUnk_04, 4) * 0xc91;
+            s32 randomHeading = RandomSigned(&gMapMgr->mUnk_04, 4) * 0xc91;
             mUnk_1c = 1;
             mUnk_1d = 0;
             mUnk_1e = 0;
             mUnk_10 = randomHeading;
         }
-        mPickTimer = RandomBelow(&data_020f44bc->mUnk_04, 0x4b0) + 0x258;
+        mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x4b0) + 0x258;
     }
     if (mUnk_1d == 0) {
         ControlTurn::func_v2(ownerAddress);
@@ -300,7 +300,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         mHomeX = position->x;
         mHomeY = position->y;
         mHomeZ = position->z;
-        mPickTimer = RandomBelow(&data_020f44bc->mUnk_04, 0x12c) + 0x12c;
+        mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x12c) + 0x12c;
         mUnk_18.x = mHomeX;
         mUnk_18.y = mHomeY;
         mUnk_18.z = mHomeZ;
@@ -312,7 +312,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
     } else {
         s32 range;
         u32 span;
-        mPickTimer = RandomBelow(&data_020f44bc->mUnk_04, 0x12c) + 0x12c;
+        mPickTimer = RandomBelow(&gMapMgr->mUnk_04, 0x12c) + 0x12c;
         range = 0x4000;
         if (character->vfunc_08() == 2) {
             s32 i = character->vfunc_10();
@@ -329,8 +329,8 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         mUnk_18.y = mHomeY;
         mUnk_18.z = mHomeZ;
         span = range * 2 - 1;
-        mUnk_18.x += func_020a56b8_inline(&data_020f44bc->mUnk_04, span) - (range = range - 1u);
-        mUnk_18.z += func_020a56b8_inline(&data_020f44bc->mUnk_04, span) - range;
+        mUnk_18.x += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - (range = range - 1u);
+        mUnk_18.z += func_020a56b8_inline(&gMapMgr->mUnk_04, span) - range;
         mUnk_50 = 0;
     }
     ControlWalk::func_v2(ownerAddress);

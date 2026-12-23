@@ -4,5 +4,5 @@
 #pragma thumb on
 
 u32 GetRandomAnimAdvanceCount() {
-    return RandomBelow(&data_020f44bc->mUnk_04, 0x200) >> 6;
+    return RandomBelow(&gMapMgr->mUnk_04, 0x200) >> 6;
 }

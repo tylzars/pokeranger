@@ -193,7 +193,7 @@ s32 ScriptThread::func_0209c824(s32 b) {
             s32 s = mUnk_34[mStackTop--];
             s32 r7 = mUnk_34[mStackTop--];
             if (b == 0) {
-                Unk02003260A *o = func_02003758(data_020f1884, r7);
+                Unk02003260A *o = func_02003758(gCharacterMgr, r7);
                 if (o != 0) {
                     o->mUnk_418 &= 0xfffffc1f;
                     o->mUnk_418 |= 0x100;
@@ -246,7 +246,7 @@ s32 ScriptThread::func_0209c824(s32 b) {
         case 4: {
             s32 x = mUnk_34[mStackTop--];
             UnkStruct_020f18c8 *g = data_020f18c8;
-            g->vfunc_103(func_02003758(data_020f1884, x));
+            g->vfunc_103(func_02003758(gCharacterMgr, x));
             break;
         }
         case 5: {
@@ -379,7 +379,7 @@ s32 ScriptThread::func_0209c41c(s32) {
     s32 r5 = mUnk_34[mStackTop--];
     s32 r6 = mUnk_34[mStackTop--];
     s32 r7 = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     Vec3 w;
     w = GetMapPointPosition(data_020f475c, r7);
     w.y = r5 << 9;
@@ -554,16 +554,16 @@ s32 ScriptThread::func_0209bc7c(s32) {
         v1.mUnk_04 = 1;
         v1.mUnk_28 = mPartyIndex;
         v1.mUnk_2a = 0;
-        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v1, p->mUnk_2f8);
-        func_02002e00(data_020f1884, o);
-        mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
+        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&v1, p->mUnk_2f8);
+        func_02002e00(gCharacterMgr, o);
+        mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, o);
         o->mUnk_418 |= 0x80000;
         o->mUnk_478 = 0;
         return 3;
     }
     Unk02003260A *o;
     if (x <= 8) {
-        o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+        o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
         if (o == 0) {
             mUnk_34[++mStackTop] = 0;
             return 3;
@@ -609,9 +609,9 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 if (o != 0) {
                     o->vfunc_04();
                 }
-                o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&v1, p->mUnk_2f8);
-                func_02002e00(data_020f1884, o);
-                mUnk_34[++mStackTop] = func_02003810(data_020f1884, o);
+                o = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&v1, p->mUnk_2f8);
+                func_02002e00(gCharacterMgr, o);
+                mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, o);
                 o->mUnk_418 |= 0x80000;
                 o->mUnk_478 = v2;
                 if (v1.mUnk_26 != -1) {
@@ -664,11 +664,11 @@ s32 ScriptThread::func_0209bb10(s32) {
     q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04;
     switch (k) {
         case 0: {
-            Vec3 *t = func_02003758(data_020f1884, mUnk_34[mStackTop--])->vfunc_130();
+            Vec3 *t = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
             v.x = t->x;
             v.y = t->y;
             v.z = t->z;
-            Vec3 *p = func_02003758(data_020f1884, mUnk_34[mStackTop--])->vfunc_130();
+            Vec3 *p = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
             s32 x = (p->x - v.x) / 2;
             s32 z = (p->z - v.z) / 2;
             mUnk_34[++mStackTop] = func_0209af74(data_020f475c, v, x >> 9, z >> 9, q, mUnk_34[74]);
@@ -692,7 +692,7 @@ s32 ScriptThread::func_0209bb10(s32) {
 s32 func_0209ba74(ScriptMgr *a, s32 b) {
     s32 i;
     if (b != -1) {
-        if (func_02003758(data_020f1884, b) != 0) {
+        if (func_02003758(gCharacterMgr, b) != 0) {
             for (i = 0; i < 8; i++) {
                 s32 v = a->mUnk_434[i];
                 if (b == v) {
@@ -795,7 +795,7 @@ void func_0209b7a8(ScriptMgr *a, s32 b, s32 c, s32 d) {
     for (i = 0; i < n; i++) {
         s32 r = a->mUnk_434[i];
         if ((r & 0xff000000) == 0) {
-            Unk02003260A *o = func_02003758(data_020f1884, r);
+            Unk02003260A *o = func_02003758(gCharacterMgr, r);
             e.mPokemon.mUnk_00[i].mUnk_00 = o->vfunc_10();
             e.mPokemon.mUnk_00[i].mUnk_09 = 1;
             SetCharacterHandle(&e.mPokemon.mUnk_00[i].mUnk_0c, o);

@@ -14,7 +14,7 @@ s32 func_02044920() {
 }
 
 void func_020448fc(s32 a) {
-    StartShakePattern(&data_020f44bc->mUnk_6f2c->mUnk_1948, a);
+    StartShakePattern(&gMapMgr->mUnk_6f2c->mUnk_1948, a);
 }
 
 void func_020448d8(s32 a, Pokemon *b) {

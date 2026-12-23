@@ -77,7 +77,7 @@ s32 ScriptThread::ScriptPushOffsetMapPoint(s32) {
 s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
     s32 offsetY = mUnk_34[mStackTop--];
     s32 offsetX = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         Vec3 position = *character->vfunc_130();
         if (character->mUnk_2f8 != NULL) {
@@ -185,13 +185,13 @@ s32 ScriptThread::ScriptSetPlayerHpOrRevives(s32) {
 
 s32 ScriptThread::ScriptGetCharacterIdOrIndex(s32) {
     s32 value = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(data_020f1884, value);
+    Unk02003260A *character = func_02003758(gCharacterMgr, value);
     if (character != NULL) {
         if (value < 0x5000) {
             s32 characterId = character->mUnk_478;
             mUnk_34[++mStackTop] = characterId;
         } else {
-            mUnk_34[++mStackTop] = func_02003810(data_020f1884, character);
+            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
         }
     } else {
         mUnk_34[++mStackTop] = 0;
@@ -201,7 +201,7 @@ s32 ScriptThread::ScriptGetCharacterIdOrIndex(s32) {
 
 s32 ScriptThread::ScriptSetCharacterId(s32) {
     s32 characterId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         character->mUnk_478 = characterId;
     }
@@ -210,7 +210,7 @@ s32 ScriptThread::ScriptSetCharacterId(s32) {
 
 s32 ScriptThread::ScriptRandomBelow(s32) {
     s32 limit = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = RandomBelow(&data_020f44bc->mUnk_04, limit);
+    mUnk_34[++mStackTop] = RandomBelow(&gMapMgr->mUnk_04, limit);
     return 3;
 }
 
@@ -219,11 +219,11 @@ s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     s32 species = mUnk_34[mStackTop--];
     Vec3 position = GetMapPointPosition(data_020f475c, pointId);
-    s32 index = func_0200305c(data_020f1884, species, &position);
-    Unk02003260A *character = func_02003758(data_020f1884, index);
+    s32 index = func_0200305c(gCharacterMgr, species, &position);
+    Unk02003260A *character = func_02003758(gCharacterMgr, index);
     if (character != NULL) {
         character->mUnk_478 = characterId;
-        func_02002e00(data_020f1884, character);
+        func_02002e00(gCharacterMgr, character);
     }
     mUnk_34[++mStackTop] = index;
     return 3;
@@ -239,7 +239,7 @@ s32 ScriptThread::ScriptGetOwnerIndex(s32) {
     Unk02003260A *owner = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
     if (owner != 0) {
         Unk02003260A *ownerAgain = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
-        mUnk_34[++mStackTop] = func_02003810(data_020f1884, ownerAgain);
+        mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, ownerAgain);
     } else {
         mUnk_34[++mStackTop] = -1;
     }
@@ -248,9 +248,9 @@ s32 ScriptThread::ScriptGetOwnerIndex(s32) {
 
 s32 ScriptThread::ScriptFindCharacterIndex(s32) {
     s32 value = mUnk_34[mStackTop--];
-    Unk02003260A *character = value < 0x5000 ? 0 : func_02003758(data_020f1884, value);
+    Unk02003260A *character = value < 0x5000 ? 0 : func_02003758(gCharacterMgr, value);
     if (character != NULL) {
-        mUnk_34[++mStackTop] = func_02003810(data_020f1884, character);
+        mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
     } else {
         mUnk_34[++mStackTop] = -1;
     }
@@ -266,7 +266,7 @@ s32 ScriptThread::ScriptGetCoordinate(s32) {
     s32 z;
     switch (source) {
         case SCRIPT_POSITION_CHARACTER: {
-            Unk02003260A *character = func_02003758(data_020f1884, targetId);
+            Unk02003260A *character = func_02003758(gCharacterMgr, targetId);
             if (character != NULL) {
                 Vec3 *position = character->vfunc_130();
                 x = position->x;

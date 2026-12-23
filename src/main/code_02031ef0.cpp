@@ -265,7 +265,7 @@ void Pokemon::UpdateState69(Vec3 *move) {
                     PlayWazaSound(gWazaSound, 0x2049);
                 }
                 worldPos = vfunc_4();
-                map = data_020f44bc->mUnk_6f2c;
+                map = gMapMgr->mUnk_6f2c;
                 if (map != NULL && map->mUnk_19e8 != NULL) {
                     func_02027124(map->mUnk_19e8, worldPos);
                 }

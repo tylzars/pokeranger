@@ -487,7 +487,7 @@ s32 UpdateTrial(Trial *trial) {
 
 void DrawTrialArrow(Trial *trial) {
     if (trial->mMap != NULL) {
-        UnkStruct_02053f40 *camera = data_020f44bc->mUnk_6f18;
+        UnkStruct_02053f40 *camera = gMapMgr->mUnk_6f18;
         if (camera != NULL) {
             if (camera->func_02053b5c((Map *) trial->mMap) != 0) {
                 Vec3 *position = trial->mArrow.vfunc_08();

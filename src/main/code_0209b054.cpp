@@ -18,11 +18,11 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     s32 i;
     s32 index;
     if (pointId < MAP_POINT_ID_BASE) {
-        return func_02047acc(data_020f44bc, pointId);
+        return func_02047acc(gMapMgr, pointId);
     }
     index = pointId - MAP_POINT_ID_BASE;
     SetVec(&pos, 0, 0, 0);
-    mapMgr = data_020f44bc;
+    mapMgr = gMapMgr;
     point = &mgr->mUnk_30[index];
     mapId = (Unk0209b054C) point->mMapId;
     for (i = 0; i < 4; i++) {

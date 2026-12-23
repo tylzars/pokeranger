@@ -1054,8 +1054,8 @@ public:
 };
 
 static inline Vec3 func_02024a4c_inline() {
-    if (data_020f44bc->mUnk_6f2c) {
-        return data_020f44bc->mUnk_6f2c->mUnk_19ec;
+    if (gMapMgr->mUnk_6f2c) {
+        return gMapMgr->mUnk_6f2c->mUnk_19ec;
     }
     Vec3 z;
     z.z = 0;

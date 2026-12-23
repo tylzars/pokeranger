@@ -21,7 +21,7 @@ PokemonDataTable *gPokemonDataTable;
 #pragma thumb on
 
 static inline BOOL IsPokemonDataFileOpen(CompressibleFile *file) {
-    return (file->mStat & 0x10) != 0 ? 1 : 0;
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
 static inline u32 GetPokemonDataFileBytes(CompressibleFile *file, s32 count) {

@@ -185,8 +185,8 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this) != 0) {
                 data_020f18c8->vfunc_79(0);
-                if (data_020f44bc->mUnk_6f2c != NULL && data_020f44bc->mUnk_6f2c->mUnk_19e8 != NULL) {
-                    func_020273bc(data_020f44bc->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
+                if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
+                    func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
                 }
                 SetState(2);
             }
@@ -226,8 +226,8 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             mAnim.mStepsPerCall = 2;
-            if (data_020f44bc->mUnk_6f2c != NULL) {
-                data_020f44bc->mUnk_6f2c->vfunc_62(this);
+            if (gMapMgr->mUnk_6f2c != NULL) {
+                gMapMgr->mUnk_6f2c->vfunc_62(this);
             }
             const Vec3 &v = GetFocusPosition(this);
             mTarget.x = v.x;
@@ -272,8 +272,8 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
                     s32 extraValue = func_02002348();
                     s32 duration = mUnk_714;
                     s32 lineType = func_02002340();
-                    if (data_020f44bc->mUnk_6f2c != NULL && data_020f44bc->mUnk_6f2c->mUnk_19e8 != NULL) {
-                        func_020273bc(data_020f44bc->mUnk_6f2c->mUnk_19e8, lineType, duration, extraValue);
+                    if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
+                        func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, lineType, duration, extraValue);
                     }
                     mStep = 12;
                 }
@@ -314,8 +314,8 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this) != 0) {
-                if (data_020f44bc->mUnk_6f2c != NULL) {
-                    data_020f44bc->mUnk_6f2c->vfunc_63();
+                if (gMapMgr->mUnk_6f2c != NULL) {
+                    gMapMgr->mUnk_6f2c->vfunc_63();
                 }
                 SetState(2);
             }
@@ -435,12 +435,12 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
                 }
             }
             PlayWazaSound(gWazaSound, 0x2018);
-            if (data_020f44bc->mUnk_6f2c != NULL) {
-                data_020f44bc->mUnk_6f2c->vfunc_63();
+            if (gMapMgr->mUnk_6f2c != NULL) {
+                gMapMgr->mUnk_6f2c->vfunc_63();
             }
             data_020f18c8->vfunc_79(0);
-            if (data_020f44bc->mUnk_6f2c != NULL && data_020f44bc->mUnk_6f2c->mUnk_19e8 != NULL) {
-                func_020273bc(data_020f44bc->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
+            if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
+                func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
             }
             SetState(2);
             break;
@@ -644,7 +644,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
         position.z = source->z;
         Unk0206a318C effectHandle;
         SetEffectHandle(&effectHandle,
-                        SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &position, 0, 0, 0xffff, 0, 0, 6));
+                        SpawnEffect(&gMapMgr->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &position, 0, 0, 0xffff, 0, 0, 6));
     }
 }
 

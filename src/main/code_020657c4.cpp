@@ -103,23 +103,23 @@ void func_020657c4(Unk020519ccE *a) {
             s32 r;
             if (a->mRandomOffset.x > 0) {
                 s32 h = a->mRandomExtent / 2;
-                s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
+                s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
                 r = MUL_FIXED12_ROUNDED(-f, h);
             } else {
                 s32 h = a->mRandomExtent / 2;
-                s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
+                s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
                 r = MUL_FIXED12_ROUNDED(f, h);
             }
             a->mRandomOffset.x = r;
         }
         {
             s32 t = a->mRandomExtent;
-            s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
+            s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
             a->mRandomOffset.y = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
         }
         {
             s32 t = a->mRandomExtent;
-            s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
+            s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
             a->mRandomOffset.z = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
         }
         a->mRandomExtent = a->mRandomExtent + a->mExtentPerFrame;
@@ -133,7 +133,7 @@ void func_020657c4(Unk020519ccE *a) {
         a->mRandomExtent = 0;
     }
     Vec3 *p = &a->mRandomOffset;
-    q = data_020f44bc->mUnk_6f18;
+    q = gMapMgr->mUnk_6f18;
     if (q != 0) {
         q->mUnk_7c = p->x;
         q->mUnk_80 = p->y;
@@ -162,7 +162,7 @@ void func_020657c4(Unk020519ccE *a) {
         }
         SetVec(&v, a->mPatternOffsetX << 9, 0, a->mPatternOffsetZ << 9);
         AddToVec(&v, &a->mUnk_0034);
-        q = data_020f44bc->mUnk_6f18;
+        q = gMapMgr->mUnk_6f18;
         if (q != 0) {
             q->mUnk_7c = v.x;
             q->mUnk_80 = v.y;
@@ -174,7 +174,7 @@ void func_020657c4(Unk020519ccE *a) {
     } else {
         SetVec(&w, 0, 0, 0);
         AddToVec(&w, &a->mUnk_0034);
-        q = data_020f44bc->mUnk_6f18;
+        q = gMapMgr->mUnk_6f18;
         if (q != 0) {
             q->mUnk_7c = w.x;
             q->mUnk_80 = w.y;

@@ -288,7 +288,7 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     func_02098e70(data_020f4754, this, 0);
     c = gMissionState;
     if (c != 0) {
-        SetVariable(c, 0x001000d4, RandomBelow(&data_020f44bc->mUnk_04, 12));
+        SetVariable(c, 0x001000d4, RandomBelow(&gMapMgr->mUnk_04, 12));
     }
     mUnk_51 = b->mUnk_04;
     mUnk_52 = b->mUnk_08;

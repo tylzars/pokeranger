@@ -10,17 +10,17 @@
 #pragma thumb on
 
 inline MapFgmHandle::MapFgmHandle() {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
+    mUnk_10 = NULL;
+    mUnk_14 = NULL;
+    mUnk_18 = NULL;
     mUnk_1c = 0x7f;
 }
 
 void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
     Unk02003260A *characters = mgr->mUnk_08;
     u32 i = 0;
-    s32 skipKind4 = flags & 1;
-    s32 skipControlled = flags & 2;
+    s32 skipKind4 = flags & WAIT_CONTROLS_SKIP_KIND4;
+    s32 skipControlled = flags & WAIT_CONTROLS_SKIP_CONTROLLED;
     Unk02003260A *character;
     for (; i < mgr->mUnk_04; i++) {
         character = &characters[i];
@@ -43,21 +43,21 @@ void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
 void SetTurnControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 turnPerFrame) {
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        character->mUnk_464 = new (data_020f1884) ControlTurn(heading, turnPerFrame);
+        character->mUnk_464 = new (gCharacterMgr) ControlTurn(heading, turnPerFrame);
     }
 }
 
 void SetKeepTurnedControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        character->mUnk_464 = new (data_020f1884) ControlTurnChar(target, turnPerFrame, 0);
+        character->mUnk_464 = new (gCharacterMgr) ControlTurnChar(target, turnPerFrame, 0);
     }
 }
 
 void SetTurnToCharacterControl(CharacterMgr *mgr, Unk02003260A *character, Unk02003260A *target, s32 turnPerFrame) {
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        character->mUnk_464 = new (data_020f1884) ControlTurnChar(target, turnPerFrame, 1);
+        character->mUnk_464 = new (gCharacterMgr) ControlTurnChar(target, turnPerFrame, 1);
     }
 }
 
@@ -67,7 +67,7 @@ void SetWalkControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
     ControlMove *control;
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        control = new (data_020f1884) ControlWalk(goal, CONTROL_WALK_ARRIVE_DISTANCE);
+        control = new (gCharacterMgr) ControlWalk(goal, CONTROL_WALK_ARRIVE_DISTANCE);
         character->mUnk_464 = control;
     }
 }
@@ -76,7 +76,7 @@ void SetWalkPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstP
     Control *control;
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        control = new (data_020f1884) ControlWalkPoints(firstPoint, endPoint, CONTROL_WALK_ARRIVE_DISTANCE);
+        control = new (gCharacterMgr) ControlWalkPoints(firstPoint, endPoint, CONTROL_WALK_ARRIVE_DISTANCE);
         character->mUnk_464 = control;
     }
 }
@@ -85,7 +85,7 @@ void SetRunControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal) {
     ControlRun *control;
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        control = new (data_020f1884) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, 0);
+        control = new (gCharacterMgr) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, 0);
         character->mUnk_464 = control;
     }
 }
@@ -94,7 +94,7 @@ void SetRunSpeedControl(CharacterMgr *mgr, Unk02003260A *character, Vec3 *goal, 
     ControlRun *control;
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        control = new (data_020f1884) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, runSpeed);
+        control = new (gCharacterMgr) ControlRun(goal, CONTROL_RUN_ARRIVE_DISTANCE, runSpeed);
         character->mUnk_464 = control;
     }
 }
@@ -103,7 +103,7 @@ void SetRunPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPo
     Control *control;
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        control = new (data_020f1884) ControlRunPoints(firstPoint, endPoint, 0x1000, CONTROL_RUN_ARRIVE_DISTANCE);
+        control = new (gCharacterMgr) ControlRunPoints(firstPoint, endPoint, 0x1000, CONTROL_RUN_ARRIVE_DISTANCE);
         character->mUnk_464 = control;
     }
 }
@@ -111,6 +111,6 @@ void SetRunPointsControl(CharacterMgr *mgr, Unk02003260A *character, s32 firstPo
 void SetRunCurveControl(CharacterMgr *mgr, Unk02003260A *character, s32 heading, s32 endHeading, s32 curveDelay) {
     if (character != NULL) {
         func_02002e6c(mgr, character);
-        character->mUnk_464 = new (data_020f1884) ControlRunCurve(heading, endHeading, curveDelay);
+        character->mUnk_464 = new (gCharacterMgr) ControlRunCurve(heading, endHeading, curveDelay);
     }
 }

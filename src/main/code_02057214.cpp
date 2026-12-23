@@ -19,7 +19,7 @@ static inline s32 func_02057214_inline(MapColl *probe, Vec3 *pos) {
 }
 
 static inline Map *func_02057b8c_inline(Vec3 *pos) {
-    MapMgr *mapMgr = data_020f44bc;
+    MapMgr *mapMgr = gMapMgr;
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mUnk_6f1c[i] != NULL && mapMgr->mUnk_6f1c[i]->vfunc_13(pos) != 0) {

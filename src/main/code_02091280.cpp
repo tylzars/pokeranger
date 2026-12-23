@@ -457,7 +457,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1) {
         map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
-            MapMgr *mapMgr = data_020f44bc;
+            MapMgr *mapMgr = gMapMgr;
             Vec3 *position = yakumono->vfunc_08();
             s32 i;
             for (i = 0; i < 4; i++) {

@@ -9,12 +9,12 @@ class BillboardRef {
 public:
     BillboardRef();
     ~BillboardRef();
-    void SetRefScale(s32 a, s32 b, s32 c);
-    void SetRefAngle(s16 a);
+    void SetRefScale(s32 scaleX, s32 scaleY, s32 scaleZ);
+    void SetRefAngle(s16 angle);
     s32 func_020291c0();
-    void func_020291e0(s32 a);
-    void SetRefData(Unk02007048B *a);
-    void SetRefPosition(Vec3 *a);
+    void func_020291e0(s32 animIndex);
+    void SetRefData(Unk02007048B *data);
+    void SetRefPosition(Vec3 *pos);
     void DrawRefBillboard();
     void FreeRefBillboard();
     void AllocRefBillboard();
@@ -29,8 +29,8 @@ public:
     ~TimeBonusNumber();
     void FreeTimeBonusBillboards();
     void AllocTimeBonusBillboards();
-    void StartTimeBonusNumber(Vec3 *a, s32 b);
-    void SetTimeBonusData(Unk02007048B *a);
+    void StartTimeBonusNumber(Vec3 *pos, s32 value);
+    void SetTimeBonusData(Unk02007048B *data);
     void DrawTimeBonusNumber();
     void AdvanceTimeBonusNumber();
 
@@ -49,12 +49,12 @@ public:
 // Up to four bouncing numbers, reused in turn.
 class TimeBonusMgr {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     TimeBonusMgr();
     ~TimeBonusMgr();
-    void SpawnTimeBonus(Vec3 *a, s32 b);
+    void SpawnTimeBonus(Vec3 *pos, s32 value);
 
     /* 00 */ TimeBonusNumber mNumbers[4];
     /* c0 */ void *mFile;

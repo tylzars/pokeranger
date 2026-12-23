@@ -49,7 +49,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     if (yakumono->mHitEnabled == 0) {
         return;
     }
-    list = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
+    list = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList;
     if (list == NULL) {
         return;
     }
