@@ -2191,8 +2191,8 @@ void AddTrailPoint(Party *party, Vec3 *position, BOOL jumping, BOOL onLadder, u8
             TrailPoint *previous = GetTrailPointBack(party, 1);
             u8 previousFlags = previous->mFlags;
             u8 newestFlags = newest->mFlags;
-            if ((newestFlags & TRAIL_POINT_JUMP) != 0 != ((previousFlags & 2) != 0) ||
-                (newestFlags & TRAIL_POINT_LADDER) != 0 != ((previousFlags & 4) != 0) ||
+            if ((newestFlags & TRAIL_POINT_JUMP) != 0 != ((previousFlags & TRAIL_POINT_JUMP) != 0) ||
+                (newestFlags & TRAIL_POINT_LADDER) != 0 != ((previousFlags & TRAIL_POINT_LADDER) != 0) ||
                 (newestFlags & 8) != 0 != ((previousFlags & 8) != 0) || newest->mStepLength >= 0x2000) {
                 addPoint = 1;
             } else {
@@ -3121,7 +3121,7 @@ BOOL HasDeliveryUnlockBit(GameData *game, s32 missionId) {
     if (isDelivery != 0) {
         s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
         if (slot < 7) {
-            if ((game->mDeliveryFlags & (1 << (slot + 8))) > 0) {
+            if ((game->mDeliveryFlags & (1 << (slot + DELIVERY_UNLOCKED_SHIFT))) > 0) {
                 return TRUE;
             }
             return FALSE;
@@ -3139,7 +3139,7 @@ void UnlockDeliveryMission(GameData *game, s32 missionId) {
     if (isDelivery != 0) {
         s32 slot = missionId - DELIVERY_MISSION_FIRST_ID;
         if (slot < 7) {
-            game->mDeliveryFlags |= 1 << (slot + 8);
+            game->mDeliveryFlags |= 1 << (slot + DELIVERY_UNLOCKED_SHIFT);
         }
     }
 }
@@ -3196,19 +3196,19 @@ u32 GetDeliveryMissionPlaceId(GameData *game, s32 missionId) {
 }
 
 BOOL IsRengerNetUnlocked(GameData *gameData) {
-    return (gameData->mUnlockFlags & 1) > 0 ? TRUE : FALSE;
+    return (gameData->mUnlockFlags & UNLOCK_FLAG_RENGER_NET) > 0 ? TRUE : FALSE;
 }
 
 void SetRengerNetUnlocked(GameData *gameData, BOOL isUnlocked) {
     if (isUnlocked != 0) {
-        gameData->mUnlockFlags |= 1;
+        gameData->mUnlockFlags |= UNLOCK_FLAG_RENGER_NET;
     } else {
-        gameData->mUnlockFlags &= ~1;
+        gameData->mUnlockFlags &= ~UNLOCK_FLAG_RENGER_NET;
     }
 }
 
 BOOL IsPasswordUnlocked(GameData *gameData) {
-    if ((gameData->mUnlockFlags & 2) > 0) {
+    if ((gameData->mUnlockFlags & UNLOCK_FLAG_PASSWORD) > 0) {
         return TRUE;
     }
     return FALSE;
@@ -3216,9 +3216,9 @@ BOOL IsPasswordUnlocked(GameData *gameData) {
 
 void SetPasswordUnlocked(GameData *gameData, BOOL isUnlocked) {
     if (isUnlocked != 0) {
-        gameData->mUnlockFlags |= 2;
+        gameData->mUnlockFlags |= UNLOCK_FLAG_PASSWORD;
     } else {
-        gameData->mUnlockFlags &= ~2;
+        gameData->mUnlockFlags &= ~UNLOCK_FLAG_PASSWORD;
     }
 }
 

@@ -107,7 +107,8 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
             if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
                 isOwner = ((area->mOwner.GetCharacter()) == pokemon) ? (1) : (notOwner);
                 targetMask = area->mTargetMask;
-                if (isOwner != 0 && (targetMask & 2) != 0 || isOwner == 0 && (targetMask & 4) != 0) {
+                if (isOwner != 0 && (targetMask & HIT_AREA_TARGET_OWNER) != 0 ||
+                    isOwner == 0 && (targetMask & HIT_AREA_TARGET_OTHER_POKEMON) != 0) {
                     RefreshCollisionShape(*pokemon);
                     count++;
                     if (DoShapesOverlap(area, &pokemon->CollCommon::mShape) != FALSE) {

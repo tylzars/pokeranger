@@ -13,6 +13,9 @@ struct ObjDataBlock {
     /* 04 */ u16 mSize;
 };
 
+// ObjStreamPart::mFlipBits, the texture axes mirrored
+#define OBJ_PART_FLIP_S 1
+#define OBJ_PART_FLIP_T 2
 struct ObjStreamPart {
     /* 00 */ u16 mTileIndex;
     /* 02 */ u8 mSizeShiftS;

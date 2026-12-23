@@ -4433,7 +4433,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
         }
     }
     if (mMainCamera != NULL) {
-        if ((updateFlags & 1) != 0) {
+        if ((updateFlags & MAP_UPDATE_OBJECTS) != 0) {
             for (index = 0; index < 4; index++) {
                 if (mMaps[index] != 0) {
                     if (isInView[index] != 0) {
@@ -4458,7 +4458,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
                 mCameras[index].AdvanceLookAt();
             }
         }
-        if (gModeMgr->mPauseTimer == 0 && (updateFlags & 2) != 0) {
+        if (gModeMgr->mPauseTimer == 0 && (updateFlags & MAP_UPDATE_ANIMS) != 0) {
             for (index = 0; index < 4; index++) {
                 if (mMaps[index] != 0) {
                     if (isInView[index] != 0 || mMaps[index]->mUpdateMode != MAP_UPDATE_MODE_IN_VIEW) {
@@ -4487,11 +4487,11 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
 }
 
 void MapMgr::UpdateAndAnimateMaps() {
-    UpdateMaps(3);
+    UpdateMaps(MAP_UPDATE_OBJECTS | MAP_UPDATE_ANIMS);
 }
 
 void MapMgr::AnimateMapsOnly() {
-    UpdateMaps(2);
+    UpdateMaps(MAP_UPDATE_ANIMS);
 }
 
 void MapMgr::UpdateMapCamerasAndVolume() {

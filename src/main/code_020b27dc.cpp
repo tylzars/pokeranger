@@ -77,7 +77,7 @@ void UpdateTouchSampler(TouchSampler *sampler) {
     }
     switch (countX) {
         case 0:
-            sampler->mInvalidBits = 1;
+            sampler->mInvalidBits = TOUCH_SAMPLER_INVALID_X;
             break;
         case 1:
             sampler->mX = sumX;
@@ -98,7 +98,7 @@ void UpdateTouchSampler(TouchSampler *sampler) {
     }
     switch (countY) {
         case 0:
-            sampler->mInvalidBits |= 2;
+            sampler->mInvalidBits |= TOUCH_SAMPLER_INVALID_Y;
             break;
         case 1:
             sampler->mY = sumY;
@@ -120,7 +120,7 @@ void UpdateTouchSampler(TouchSampler *sampler) {
             0;
             break;
     }
-    if ((sampler->mInvalidBits & 3) != 0) {
+    if ((sampler->mInvalidBits & (TOUCH_SAMPLER_INVALID_X | TOUCH_SAMPLER_INVALID_Y)) != 0) {
         sampler->mTouching = FALSE;
     } else {
         sampler->mTouching = TRUE;

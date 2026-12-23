@@ -711,7 +711,7 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, BOOL hasShadow, u8 ena
     LoadDataFileData(&data, &mFile, GetFileDataSize(&file));
     mStandObjDesc = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
     SetObjDesc(&mObj, (u8 *) mStandObjDesc, 1, 0);
-    if ((mObjFlags & 0x20) != 0) {
+    if ((mObjFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
         QueueSubObjChars(&mObj, mStandObjDesc->mTextures->mPieces, mStandObjDesc->mTextures->mSize);
     } else {
         QueueMainObjChars(&mObj, mStandObjDesc->mTextures->mPieces, mStandObjDesc->mTextures->mSize);
@@ -847,7 +847,7 @@ void PressMenuIcon(MenuIcon *icon, s32 pressOffset, signed char paletteRow, s32 
 void SetMenuIconEnabled(MenuIcon *icon, u8 enabled) {
     if (icon->mLoaded == 1) {
         icon->mObj.mTouchEnabled = enabled;
-        if ((icon->mObjFlags & 0x20) != 0) {
+        if ((icon->mObjFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
             if (enabled == 0) {
                 QueueSubObjPalette(&icon->mObj, icon->mDimPalette, 0x20);
             } else {
@@ -1091,7 +1091,7 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
         for (i = 0; i < 16; i++) {
             mShadowPalette[i] = 0x2529;
         }
-        if ((objFlags & 0x20) != 0) {
+        if ((objFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
             mShadowPaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, this, 16, 32);
             DC_FlushRange(this, 32);
             gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, this,
@@ -1107,7 +1107,7 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
         for (i = 0; i < 16; i++) {
             mWhitePalette[i] = 0x7fff;
         }
-        if ((objFlags & 0x20) != 0) {
+        if ((objFlags & OBJ_FLAG_SUB_SCREEN) != 0) {
             mWhitePaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, mWhitePalette, 16, 32);
             DC_FlushRange(mWhitePalette, 32);
             gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, mWhitePalette,
@@ -6090,7 +6090,7 @@ void MenuSetUpBase::CreateButtons() {
         DC_FlushRange(mButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mButtonFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
-        button = new WhitePaletteCursorObj(mObjFlags | 0x800);
+        button = new WhitePaletteCursorObj(mObjFlags | OBJ_FLAG_LINK_AT_TAIL);
         buttonSlot = &mButtonObjs[0];
         *buttonSlot = button;
         InitCursorObjWithWhitePalette(*buttonSlot, desc, 2, 2, 4, 1, 0);
@@ -6264,7 +6264,7 @@ MenuSetUpSub::MenuSetUpSub(const MenuParams &params) : MenuSetUpBase(params) {
     SetSubVisiblePlanes(26);
     mSampleBgIndex = 5;
     mBgIndex = 7;
-    mObjFlags = 32;
+    mObjFlags = OBJ_FLAG_SUB_SCREEN;
     mReturnMenuId = MENU_ID_FILE_SELECT;
     LoadSetUpSubBgs();
 }

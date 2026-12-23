@@ -158,11 +158,11 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
             case TOUCH_KIND_NONE:
             default:
                 SetTouchListed(*this, FALSE);
-                TPTarget::mTouchFlags &= ~2;
+                TPTarget::mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
                 break;
             case TOUCH_KIND_ROUND:
                 SetTouchListed(*this, TRUE);
-                TPTarget::mTouchFlags |= 2;
+                TPTarget::mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
                 {
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
                     TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
@@ -171,7 +171,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
                 break;
             case TOUCH_KIND_RECT:
                 SetTouchListed(*this, TRUE);
-                TPTarget::mTouchFlags |= 2;
+                TPTarget::mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
                 {
                     s32 y = (u32) mDesc->mTouchHeight >> 1;
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
@@ -183,14 +183,14 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         }
     } else {
         SetTouchListed(*this, FALSE);
-        TPTarget::mTouchFlags &= ~2;
+        TPTarget::mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
     }
     if (collector != NULL) {
         mMadeForCollector = 1;
         SetCharacterHandle(&mCollector, collector);
         mRiseVelocity = 0x200;
         mRiseOffset = 0;
-        TPTarget::mTouchFlags &= ~2;
+        TPTarget::mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
         mFlags &= ~COLLISION_FLAG_ENABLED;
         mFlashes = 0;
         mState = ITEM_STATE_FLY_TO_COLLECTOR;

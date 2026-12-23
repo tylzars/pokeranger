@@ -17,9 +17,9 @@ void Pokemon::ResetGrowth() {
 
 BOOL Pokemon::IsBlockedPosition(Vec3 *position) {
     s32 flags = GetProbeNonFlowCollisionAt(*this, position);
-    s32 mask = 6;
+    s32 mask = MAP_ATTRS_BLOCKED;
     if (mKind == POKEMON_KIND_FIELD || mKind == POKEMON_KIND_CAPTURE) {
-        mask |= 0x20000000;
+        mask |= MAP_ATTR_BLOCKS_POKEMON;
     }
     if ((flags & mask) != 0) {
         return TRUE;

@@ -133,7 +133,7 @@ BOOL CollideLineWithHitAreas(CaptureLine *line) {
     z = viewOrigin.z;
     areas = &mapMgr->mCurrentMap->mHitAreas.mActiveList;
     for (area = areas->mHead; area != NULL; area = GetNextHitArea(area)) {
-        if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0 && (area->mTargetMask & 1) != 0) {
+        if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0 && (area->mTargetMask & HIT_AREA_TARGET_CAPTURE_LINE) != 0) {
             s32 strength;
             worldPos.x = area->mPos.x;
             worldPos.y = area->mPos.y;

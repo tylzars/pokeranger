@@ -37,7 +37,7 @@ void Player::CollideWithHitAreas() {
             if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
                 Character *owner = area->mOwner.GetCharacter();
                 if (owner != this) {
-                    if ((area->mTargetMask & 0x10) != 0) {
+                    if ((area->mTargetMask & HIT_AREA_TARGET_PLAYER) != 0) {
                         RefreshCollisionShape(*this);
                         if (DoShapesOverlap(area, &mShape) != FALSE) {
                             CallOwnerOnHit(area, this);
@@ -53,7 +53,7 @@ void Player::CollideWithHitAreas() {
             if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
                 Character *owner = area->mOwner.GetCharacter();
                 if (owner != this) {
-                    if ((area->mTargetMask & 0x20) != 0) {
+                    if ((area->mTargetMask & HIT_AREA_TARGET_NPC) != 0) {
                         RefreshCollisionShape(*this);
                         if (DoShapesOverlap(area, &mShape) != FALSE) {
                             CallOwnerOnHit(area, this);

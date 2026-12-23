@@ -237,14 +237,14 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
         inputX = GetCharacterMoveX(pokemon);
         inputY = GetCharacterMoveY(pokemon);
         if (inputX >= 227) {
-            directionBits |= 1;
+            directionBits |= KEY_RIGHT >> 4;
         } else if (inputX <= -227) {
-            directionBits |= 2;
+            directionBits |= KEY_LEFT >> 4;
         }
         if (inputY <= -227) {
-            directionBits |= 8;
+            directionBits |= KEY_DOWN >> 4;
         } else if (inputY >= 227) {
-            directionBits |= 4;
+            directionBits |= KEY_UP >> 4;
         }
         strength = FX_Sqrt(MUL_FIXED12_ROUNDED(inputX, inputX) + MUL_FIXED12_ROUNDED(inputY, inputY));
         if (strength < 0x2aa) {

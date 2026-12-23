@@ -19,6 +19,11 @@ struct InputMgr;
 #define KEY_X 0x400
 #define KEY_Y 0x800
 #define KEY_TOUCH 0x4000
+// updateMask of UpdateInputStates
+#define INPUT_UPDATE_MAIN 2
+#define INPUT_UPDATE_PLAYERS 4
+#define INPUT_UPDATE_CAPTURE_LINE 8
+#define INPUT_UPDATE_DIRECT 0x10
 extern "C" s32 GetTime(void *time);
 u32 ComputeRandomFromMacAndTime();
 void SplitIntoFourDigitGroups(u32 value, u32 *low, u32 *high);

@@ -471,9 +471,9 @@ u16 GetCharacterEffectFlags(Pokemon *pokemon) {
     if (kind != 1 && kind != 3) {
         skipBaseFlags = 0;
     }
-    u16 flags = skipBaseFlags ? 0 : 0x11;
+    u16 flags = skipBaseFlags ? 0 : (HIT_AREA_TARGET_CAPTURE_LINE | HIT_AREA_TARGET_PLAYER);
     if (kind == 3) {
-        flags = flags | 4;
+        flags = flags | HIT_AREA_TARGET_OTHER_POKEMON;
     }
     return flags;
 }
@@ -482,10 +482,10 @@ void SpawnCharacterEffect(EffectHandle *handle, Pokemon *character, u32 effectId
                           Vec3 *offset, u16 duration) {
     u16 flags = GetCharacterEffectFlags(character);
     if (effectId == 0x123) {
-        flags = flags | 6;
+        flags = flags | HIT_AREA_TARGET_OWNER | HIT_AREA_TARGET_OTHER_POKEMON;
     }
     if (effectId - 0x19c <= 1) {
-        flags = 4;
+        flags = HIT_AREA_TARGET_OTHER_POKEMON;
     }
     EffectEmitter *emitter = SpawnEffect(&character->mAccessMap->mEffectMgr, effectId, character, position, direction,
                                          offset, duration, flags, character->mEffectStrength, EFFECT_END_ANIM_LOOPS);

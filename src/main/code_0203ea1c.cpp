@@ -39,7 +39,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
     Vec3 *velocityPointer;
     Vec3 velocityCopy;
     switch (flags & 0x67ffff) {
-        case 0x400: {
+        case HIT_AREA_KIND_HELD: {
             s32 time14 = GetHitTime(14);
             if (ignoreHits == 0 && time14 != 0 && state != POKEMON_STATE_PAUSED) {
                 StopEffects();
@@ -50,7 +50,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             break;
         }
 
-        case 0x2: {
+        case HIT_AREA_KIND_HOP: {
             if (mHopHitIgnoreTimer != 0) {
                 break;
             }
@@ -202,7 +202,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             break;
         }
 
-        case 0x4: {
+        case HIT_AREA_KIND_FLOAT: {
             time10 = GetHitTime(10);
             if (ignoreHits != 0 || time10 == 0 || source == NULL) {
                 break;
@@ -229,7 +229,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             break;
         }
 
-        case 0x200: {
+        case HIT_AREA_KIND_KNOCKBACK: {
             if (state == POKEMON_STATE_KNOCKBACK) {
                 break;
             }
@@ -252,7 +252,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             break;
         }
 
-        case 0x20: {
+        case HIT_AREA_KIND_PAUSE: {
             if (mState69HitIgnoreTimer != 0) {
                 break;
             }
@@ -287,7 +287,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             break;
         }
 
-        case 0x80: {
+        case HIT_AREA_KIND_CONDITION8: {
             time2 = GetHitTime(2);
             if (ignoreHits != 0 || time2 == 0) {
                 break;
@@ -315,7 +315,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             break;
         }
 
-        case 0x2000: {
+        case HIT_AREA_KIND_ORBIT: {
             time7 = GetHitTime(7);
             if (ignoreHits != 0 || time7 == 0) {
                 break;

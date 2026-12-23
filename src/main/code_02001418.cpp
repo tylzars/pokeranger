@@ -53,7 +53,9 @@ s32 UpdateGameSystem(Game *system) {
     input[4] = input[1];
     input[5] = input[2];
     UpdateDemoPen(gInputMgr);
-    UpdateInputStates(gInputMgr, 30, input, &input[3]);
+    UpdateInputStates(gInputMgr,
+                      INPUT_UPDATE_MAIN | INPUT_UPDATE_PLAYERS | INPUT_UPDATE_CAPTURE_LINE | INPUT_UPDATE_DIRECT, input,
+                      &input[3]);
     gModeMgr->Update();
     return 0;
 }

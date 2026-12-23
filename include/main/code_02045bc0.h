@@ -15,6 +15,11 @@ class Character;
 
 void SetTouchListed(TPTarget &object, BOOL listed);
 
+// TPTarget::mTouchFlags: in the manager's list, can be touched, taken by the menu key, taken by a point ahead
+#define TOUCH_TARGET_FLAG_LISTED 1
+#define TOUCH_TARGET_FLAG_TOUCHABLE 2
+#define TOUCH_TARGET_FLAG_MENU_KEY 4
+#define TOUCH_TARGET_FLAG_KEY_AHEAD 8
 // An object the stylus can touch.
 class TPTarget {
 public:

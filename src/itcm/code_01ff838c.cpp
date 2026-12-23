@@ -95,8 +95,8 @@ void Billboard::Draw() {
         s32 sinAngle = sinCos[angleIndex * 2];
         texEndS = (8 << part->mSizeShiftS) << 12;
         texEndT = (8 << part->mSizeShiftT) << 12;
-        s32 doubleT = (part->mFlipBits & 2) ? FALSE : TRUE;
-        if ((part->mFlipBits & 1) == 0) {
+        s32 doubleT = (part->mFlipBits & OBJ_PART_FLIP_T) ? FALSE : TRUE;
+        if ((part->mFlipBits & OBJ_PART_FLIP_S) == 0) {
             texFarS = texEndS;
             texEndS <<= 1;
             if (cosAngle <= sinAngle) {

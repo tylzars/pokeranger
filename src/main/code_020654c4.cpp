@@ -12,7 +12,7 @@ HitArea *GetNextHitArea(HitArea *area) {
 
 void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
     HitArea *other;
-    if ((area->mTargetMask & 0x40) == 0) {
+    if ((area->mTargetMask & HIT_AREA_TARGET_HIT_AREA) == 0) {
         return;
     }
     if (area->mHitCallback == NULL) {
@@ -22,7 +22,7 @@ void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
         if ((other->mFlags & HIT_AREA_FLAG_ENABLED) == 0) {
             continue;
         }
-        if ((other->mTargetMask & 0x40) == 0) {
+        if ((other->mTargetMask & HIT_AREA_TARGET_HIT_AREA) == 0) {
             continue;
         }
         if (DoShapesOverlap(other, area) == FALSE) {

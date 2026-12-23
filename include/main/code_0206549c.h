@@ -8,6 +8,25 @@
 // HitArea::mFlags
 #define HIT_AREA_FLAG_ENABLED 1
 #define HIT_AREA_FLAG_REMOVAL_REQUESTED 4
+// HitArea::mTargetMask, the things a hit area is tested against
+#define HIT_AREA_TARGET_CAPTURE_LINE 1
+#define HIT_AREA_TARGET_OWNER 2
+#define HIT_AREA_TARGET_OTHER_POKEMON 4
+#define HIT_AREA_TARGET_YAKUMONO 8
+#define HIT_AREA_TARGET_PLAYER 0x10
+#define HIT_AREA_TARGET_NPC 0x20
+#define HIT_AREA_TARGET_HIT_AREA 0x40
+// HitArea::mKindBits
+#define HIT_AREA_KIND_HOP 0x2
+#define HIT_AREA_KIND_FLOAT 0x4
+#define HIT_AREA_KIND_PAUSE 0x20
+#define HIT_AREA_KIND_CONDITION8 0x80
+#define HIT_AREA_KIND_KNOCKBACK 0x200
+#define HIT_AREA_KIND_HELD 0x400
+#define HIT_AREA_KIND_ORBIT 0x2000
+#define HIT_AREA_KIND_PLAYER_PUSH_BACK 0x80000
+#define HIT_AREA_KIND_PLAYER_KNOCKBACK 0x100000
+#define HIT_AREA_KIND_CONDITION4 0x400000
 // A placed ring-shaped area that characters, the capture line and other areas test against.
 typedef struct HitArea : CollisionShape {
     HitArea();

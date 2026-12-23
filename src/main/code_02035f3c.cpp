@@ -29,6 +29,7 @@
 #include "main/code_02092d04.h"
 #include "main/code_0202c42c.h"
 
+#define APPROACH_FLAG_ALLOW_BLOCKED 2
 #pragma thumb on
 
 // Stay hidden until the player comes near or a map flag calls the character out
@@ -291,7 +292,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         default:
-            FindSidePointNearPlayer(&point, 2);
+            FindSidePointNearPlayer(&point, APPROACH_FLAG_ALLOW_BLOCKED);
             mTarget.x = point.x;
             mTarget.y = point.y;
             mTarget.z = point.z;
@@ -339,7 +340,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
     Vec3 minXCorner;
     Vec3 minZCorner;
     Vec3 maxXCorner;
-    flags = flags & 2;
+    flags = flags & APPROACH_FLAG_ALLOW_BLOCKED;
     for (i = 0; i < 4; i++) {
         if (isFromPoint == 0) {
             corner = mApproachTarget.GetCharacter()->GetCellRectCorner(i & 3);

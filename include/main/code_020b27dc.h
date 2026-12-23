@@ -5,6 +5,9 @@
 #include "main/code_02001418.h"
 #include "main/hsn.h"
 
+// TouchSampler::mInvalidBits
+#define TOUCH_SAMPLER_INVALID_X 1
+#define TOUCH_SAMPLER_INVALID_Y 2
 typedef struct TouchSampler {
     /* 00 */ u16 mX;
     /* 02 */ u16 mY;

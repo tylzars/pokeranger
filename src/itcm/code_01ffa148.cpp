@@ -294,14 +294,14 @@ extern "C" void DrawObjTileParts(Obj *obj) {
         attrBits = *(u32 *) &obj->mAttrBits;
         // Without a rotation matrix the part's own flip bits apply.
         if (attrBits != 0x100 && attrBits != 0x300) {
-            switch (part->mFlipBits & 3) {
-                case 1:
+            switch (part->mFlipBits & (OBJ_PART_FLIP_S | OBJ_PART_FLIP_T)) {
+                case OBJ_PART_FLIP_S:
                     attrBits = 0x10000000;
                     break;
-                case 2:
+                case OBJ_PART_FLIP_T:
                     attrBits = 0x20000000;
                     break;
-                case 3:
+                case OBJ_PART_FLIP_S | OBJ_PART_FLIP_T:
                     attrBits = 0x30000000;
                     break;
                 default:

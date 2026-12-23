@@ -57,7 +57,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     none = NULL;
     for (area = list->mHead; area != NULL; area = GetNextHitArea(area)) {
         if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
-            if ((area->mTargetMask & 8) != 0) {
+            if ((area->mTargetMask & HIT_AREA_TARGET_YAKUMONO) != 0) {
                 if (area->mOwner.GetCharacter() != yakumono) {
                     CollCommon &coll = *yakumono;
                     RefreshCollisionShape(coll);

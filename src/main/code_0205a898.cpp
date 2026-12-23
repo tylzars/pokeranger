@@ -273,8 +273,9 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         }
         if (allMet != 0) {
             if (spawn->mPokemonId != 0) {
-                Pokemon *pokemon = SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees,
-                                                map, slotId, (spawn->mFlags & 1) != 0 ? 1 : 0, 0);
+                Pokemon *pokemon =
+                    SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map, slotId,
+                                 (spawn->mFlags & SPAWN_FLAG_STARTS_HIDDEN) != 0 ? 1 : 0, 0);
                 character = pokemon;
                 if (pokemon != NULL) {
                     if ((spawn->mFlags & 2) != 0) {
@@ -651,7 +652,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             }
             params.mHeading = GetAngleFromDegrees(value);
             // Spawn flags can put the character on a ride, disable it or make it hover.
-            if ((firstMetOrFlags & 0x80) != 0) {
+            if ((firstMetOrFlags & SPAWN_FLAG_STARTS_RIDING) != 0) {
                 params.mRideKind = PLAYER_RIDE_KIND_DODORIO;
             }
             Player *player = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);

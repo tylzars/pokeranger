@@ -48,7 +48,7 @@ static inline void StartSegmentAnimator(BillboardAnimator *animator) {
 // Builds the body segments of a Pokemon from its table entry, each at a random point of its animation.
 SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     : mOwner(character), mDistanceMoved(0), mOwnerAnimStepCount(0), mTrailHead(0), mFlags(0), mAnimSet(0),
-      mHitTargetMask(1), mHitTypeBits(0) {
+      mHitTargetMask(HIT_AREA_TARGET_CAPTURE_LINE), mHitTypeBits(0) {
     unsigned long i;
     u32 j;
     Vec3 scale;

@@ -167,29 +167,29 @@ void UpdateInputStates(InputMgr *input, u32 updateMask, u16 *firstInput, u16 *se
         }
         UpdateInputState(&input->mUnk_00, filtered);
     }
-    if (updateMask & 0x10) {
+    if (updateMask & INPUT_UPDATE_DIRECT) {
         UpdateInputState(&input->mDirectInput, firstInput);
     }
     if (input->mUseDemoPen != 0) {
-        if (updateMask & 4) {
+        if (updateMask & INPUT_UPDATE_PLAYERS) {
             UpdateInputState(&input->mPlayerTouchInputs[0], input->mDemoPenInput);
             UpdateInputState(&input->mPlayerPadInputs[0], input->mDemoPenInput);
         }
-        if (updateMask & 2) {
+        if (updateMask & INPUT_UPDATE_MAIN) {
             UpdateInputState(&input->mInput, input->mDemoPenInput);
         }
-        if (updateMask & 8) {
+        if (updateMask & INPUT_UPDATE_CAPTURE_LINE) {
             UpdateInputState(&input->mCaptureLineInput, input->mDemoPenInput);
         }
     } else {
-        if (updateMask & 4) {
+        if (updateMask & INPUT_UPDATE_PLAYERS) {
             UpdateInputState(&input->mPlayerTouchInputs[0], secondInput);
             UpdateInputState(&input->mPlayerPadInputs[0], secondInput);
         }
-        if (updateMask & 2) {
+        if (updateMask & INPUT_UPDATE_MAIN) {
             UpdateInputState(&input->mInput, firstInput);
         }
-        if (updateMask & 8) {
+        if (updateMask & INPUT_UPDATE_CAPTURE_LINE) {
             UpdateInputState(&input->mCaptureLineInput, firstInput);
         }
     }

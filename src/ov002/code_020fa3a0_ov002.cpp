@@ -10815,9 +10815,9 @@ void EncountWipe::Draw() {
 
 ModeField::TPTargetHpgauge::TPTargetHpgauge() {
     SetTouchListed(*this, TRUE);
-    mTouchFlags |= 2;
+    mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
     mTouchPriority = 1;
-    mTouchFlags |= 4;
+    mTouchFlags |= TOUCH_TARGET_FLAG_MENU_KEY;
     mTouchShape = TOUCH_SHAPE_CUSTOM;
 }
 

@@ -955,6 +955,9 @@ BOOL IsBoxInMapView(Map *map, Vec3 *center, int halfWidth, int halfHeight);
 
 BOOL IsSpanInMapView(Map *map, Vec3 *fromPoint, Vec3 *toPoint);
 
+// flags of MapMgr::UpdateMaps
+#define MAP_UPDATE_OBJECTS 1
+#define MAP_UPDATE_ANIMS 2
 class MapMgr : public MapBase {
 public:
     MapMgr();

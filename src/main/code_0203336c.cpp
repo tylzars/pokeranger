@@ -390,7 +390,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
                 if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) &&
                     other->mKind == POKEMON_KIND_CAPTURE && (other->mFlags & COLLISION_FLAG_ENABLED) &&
                     other->mCaptureOrder == 0) {
-                    other->ApplyHit(0x400, NULL);
+                    other->ApplyHit(HIT_AREA_KIND_HELD, NULL);
                 }
             }
             if (mMoveKind == POKEMON_MOVE_KIND_WARP) {

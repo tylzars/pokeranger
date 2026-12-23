@@ -96,7 +96,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             if (IsCharacterPointNearPlayer(map, offsetX, offsetZ) != FALSE || force != 0) {
                 spawn = slot->mCharacterSpawn;
                 s32 pokemonId = spawn->mPokemonId;
-                s32 startMode = (spawn->mFlags & 1) != 0 ? 1 : 0;
+                s32 startMode = (spawn->mFlags & SPAWN_FLAG_STARTS_HIDDEN) != 0 ? 1 : 0;
                 if (force != 0) {
                     character = SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
                                              slot->mSpawnId, 0, 0);

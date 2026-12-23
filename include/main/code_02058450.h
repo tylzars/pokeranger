@@ -14,6 +14,19 @@
 #define MAP_ATTR_FLOW 0x80000000
 #define MAP_ATTR_FLOW_KIND 3
 #define MAP_ATTR_FLOW_DIR 0x30
+// MapCellAttr::mCollision bits of a cell without MAP_ATTR_FLOW
+#define MAP_ATTRS_BLOCKED 6
+#define MAP_ATTR_LADDER 0x10
+#define MAP_ATTR_JUMP_DOWN 0x20
+#define MAP_ATTR_FALL 0x40
+#define MAP_ATTR_RECALL_LADDER 0x80
+#define MAP_ATTR_JUMP0_POS_Z 0x100
+#define MAP_ATTR_JUMP0_NEG_X 0x200
+#define MAP_ATTR_JUMP0_POS_X 0x400
+#define MAP_ATTR_JUMP1_POS_Z 0x800
+#define MAP_ATTR_JUMP1_NEG_X 0x1000
+#define MAP_ATTR_JUMP1_POS_X 0x2000
+#define MAP_ATTR_BLOCKS_POKEMON 0x20000000
 class Map;
 struct MapCellOverride;
 

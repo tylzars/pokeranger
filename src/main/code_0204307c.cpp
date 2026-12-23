@@ -167,7 +167,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
         ApplyCondition4();
     } else if ((flags & POKEMON_FLAG_CONDITION8) != 0) {
         ApplyCondition8();
-    } else if ((flags & 0x100) != 0 && mKind == POKEMON_KIND_FIELD) {
+    } else if ((flags & POKEMON_FLAG_RUN_TO_PLAYER) != 0 && mKind == POKEMON_KIND_FIELD) {
         Vec3 *playerPosition = GetPlayerPosition();
         mTarget.x = playerPosition->x;
         mTarget.y = playerPosition->y;

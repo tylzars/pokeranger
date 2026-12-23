@@ -252,7 +252,7 @@ BOOL IsMemberRecallAllowed(Player *character) {
 
 // Using a recall ladder calls the members back.
 BOOL IsOnRecallLadder(Player *character) {
-    return (character->mCollisionBits & 0x80) != 0;
+    return (character->mCollisionBits & MAP_ATTR_RECALL_LADDER) != 0;
 }
 
 s32 Player::GetOccasionalMotion(s32 motion) {
@@ -563,19 +563,19 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mTouchPriority = 4;
         if (self->mKind == 1) {
             SetTouchListed(*self, FALSE);
-            self->mTouchFlags &= ~2;
+            self->mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
         } else if (self->mCharacterData->mTouchShapeKind == TOUCH_KIND_NONE) {
             SetTouchListed(*self, FALSE);
-            self->mTouchFlags &= ~2;
+            self->mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
         } else if (self->mCharacterData->mTouchShapeKind == TOUCH_KIND_ROUND) {
             SetTouchListed(*self, TRUE);
-            self->mTouchFlags |= 2;
+            self->mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
             halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
             self->mTouchShape = TOUCH_SHAPE_ROUND;
             self->mTouchExtent = halfWidth;
         } else if (self->mCharacterData->mTouchShapeKind == TOUCH_KIND_RECT) {
             SetTouchListed(*self, TRUE);
-            self->mTouchFlags |= 2;
+            self->mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
             halfHeight = (u32) self->mCharacterData->mTouchHeight >> 1;
             halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
             self->mTouchShape = TOUCH_SHAPE_RECT;
@@ -638,7 +638,9 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if (self->mKind == 2) {
             self->mCharacterFlags |= 0x80000;
         }
-        self->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(*self, self->GetPosition()) & 0x90) ? 1 : 0;
+        self->mSpawnedOnLadder =
+            (GetProbeNonFlowCollisionAt(*self, self->GetPosition()) & (MAP_ATTR_LADDER | MAP_ATTR_RECALL_LADDER)) ? 1
+                                                                                                                  : 0;
         self->UpdateAnim();
     }
 }
@@ -907,7 +909,7 @@ void Player::SetupRiseOffset() {
         probe.y = position->y;
         probe.z = position->z;
         probe.z = probe.z - (i << 9);
-        if (GetProbeNonFlowCollisionBitsAt(*this, &probe, 6) != 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &probe, MAP_ATTRS_BLOCKED) != 0) {
             break;
         }
     }
@@ -934,7 +936,9 @@ BOOL Player::SetupFallPastCells() {
     probeSpot.y = landingSpot.y;
     probeSpot.z = landingSpot.z + 0x1000;
     for (i = 0; i < 72; i++) {
-        if (GetProbeNonFlowCollisionBitsAt(*this, &probeSpot, 246) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &probeSpot,
+                                           (MAP_ATTRS_BLOCKED | MAP_ATTR_LADDER | MAP_ATTR_JUMP_DOWN | MAP_ATTR_FALL |
+                                            MAP_ATTR_RECALL_LADDER)) == 0) {
             break;
         }
         CopyVec(&landingSpot, &probeSpot);
@@ -1136,7 +1140,7 @@ BOOL Player::SetupFall() {
     s32 i;
     for (i = 1; i < 8; i++) {
         leftEdge.x -= 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(*this, &leftEdge, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &leftEdge, MAP_ATTR_FALL) == 0) {
             leftEdge.x += 0x600;
             break;
         }
@@ -1147,7 +1151,7 @@ BOOL Player::SetupFall() {
     rightEdge.z = position.z;
     for (i = 1; i < 8; i++) {
         rightEdge.x += 0x600;
-        if (GetProbeNonFlowCollisionBitsAt(*this, &rightEdge, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &rightEdge, MAP_ATTR_FALL) == 0) {
             rightEdge.x -= 0x600;
             break;
         }
@@ -1161,7 +1165,7 @@ BOOL Player::SetupFall() {
     s32 continuesDown = 1;
     for (i = 1; i < 3; i++) {
         checkSpot.z += 0x1000;
-        if (GetProbeNonFlowCollisionBitsAt(*this, &checkSpot, 64) == 0) {
+        if (GetProbeNonFlowCollisionBitsAt(*this, &checkSpot, MAP_ATTR_FALL) == 0) {
             continuesDown = 0;
             break;
         }
@@ -1187,9 +1191,9 @@ BOOL Player::SetupFall() {
             leftSpot.y = endSpot.y;
             leftSpot.z = endSpot.z;
             leftSpot.x -= 0x1000;
-            if (GetProbeNonFlowCollisionBitsAt(*this, &endSpot, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(*this, &rightSpot, 64) == 0 ||
-                GetProbeNonFlowCollisionBitsAt(*this, &leftSpot, 64) == 0) {
+            if (GetProbeNonFlowCollisionBitsAt(*this, &endSpot, MAP_ATTR_FALL) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(*this, &rightSpot, MAP_ATTR_FALL) == 0 ||
+                GetProbeNonFlowCollisionBitsAt(*this, &leftSpot, MAP_ATTR_FALL) == 0) {
                 endSpot.z -= 0x1000;
             }
         }
@@ -1278,7 +1282,7 @@ BOOL Player::TryStartJump() {
     if (mTerrainEnabled != 0 && mState != PLAYER_STATE_JUMP_START && mState != PLAYER_STATE_LANDING) {
         cellFlags = mCollisionBits;
         // Each direction has two cell flags, one for each of the two kinds of jump.
-        if (cellFlags & 0x100) {
+        if (cellFlags & MAP_ATTR_JUMP0_POS_Z) {
             angleDiff = WrapPlayerHeading(RADIANS_HALF_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
@@ -1289,7 +1293,7 @@ BOOL Player::TryStartJump() {
                 EnterJumpStartState();
                 return TRUE;
             }
-        } else if (cellFlags & 0x400) {
+        } else if (cellFlags & MAP_ATTR_JUMP0_POS_X) {
             angleDiff = WrapPlayerHeading(-RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
@@ -1300,7 +1304,7 @@ BOOL Player::TryStartJump() {
                 EnterJumpStartState();
                 return TRUE;
             }
-        } else if (cellFlags & 0x200) {
+        } else if (cellFlags & MAP_ATTR_JUMP0_NEG_X) {
             angleDiff = WrapPlayerHeading(RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
@@ -1311,7 +1315,7 @@ BOOL Player::TryStartJump() {
                 EnterJumpStartState();
                 return TRUE;
             }
-        } else if (cellFlags & 0x800) {
+        } else if (cellFlags & MAP_ATTR_JUMP1_POS_Z) {
             angleDiff = WrapPlayerHeading(RADIANS_HALF_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
@@ -1322,7 +1326,7 @@ BOOL Player::TryStartJump() {
                 EnterJumpStartState();
                 return TRUE;
             }
-        } else if (cellFlags & 0x2000) {
+        } else if (cellFlags & MAP_ATTR_JUMP1_POS_X) {
             angleDiff = WrapPlayerHeading(-RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
@@ -1333,7 +1337,7 @@ BOOL Player::TryStartJump() {
                 EnterJumpStartState();
                 return TRUE;
             }
-        } else if (cellFlags & 0x1000) {
+        } else if (cellFlags & MAP_ATTR_JUMP1_NEG_X) {
             angleDiff = WrapPlayerHeading(RADIANS_QUARTER_TURN - GetHeading());
             if (angleDiff < 0) {
                 angleDiff = -angleDiff;
@@ -1350,7 +1354,7 @@ BOOL Player::TryStartJump() {
 }
 
 BOOL Player::TryJumpDown() {
-    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x20)) {
+    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & MAP_ATTR_JUMP_DOWN)) {
         s32 angleDiff = RADIANS_HALF_TURN - GetHeading();
         if (angleDiff > RADIANS_HALF_TURN) {
             angleDiff -= ((angleDiff + RADIANS_HALF_TURN) / RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
@@ -1382,7 +1386,8 @@ BOOL Player::TryStartFall() {
     if (mFallDisabled != 0) {
         return FALSE;
     }
-    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x40) && SetupFall() != FALSE) {
+    if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & MAP_ATTR_FALL) &&
+        SetupFall() != FALSE) {
         EnterFallState();
         return TRUE;
     }
@@ -1392,7 +1397,7 @@ BOOL Player::TryStartFall() {
 BOOL Player::IsAtLadderTop() {
     Vec3 topSpot = *GetPosition();
     topSpot.z -= 0x4000;
-    if ((GetProbeNonFlowCollisionAt(*this, &topSpot) & 0x90) == 0) {
+    if ((GetProbeNonFlowCollisionAt(*this, &topSpot) & (MAP_ATTR_LADDER | MAP_ATTR_RECALL_LADDER)) == 0) {
         if (IsProbeAreaFree(*this, &topSpot) != FALSE) {
             return TRUE;
         }
@@ -1401,7 +1406,7 @@ BOOL Player::IsAtLadderTop() {
 }
 
 BOOL IsOffLadder(Player *character) {
-    return (character->mCollisionBits & 0x90) == 0;
+    return (character->mCollisionBits & (MAP_ATTR_LADDER | MAP_ATTR_RECALL_LADDER)) == 0;
 }
 
 s32 GetLadderStepFgm(s32 terrain) {
@@ -1463,7 +1468,7 @@ BOOL Player::TryUseLadder() {
             SubtractFromVec(&movement, lastPositionCopy);
             movement.y = 0;
             // On this kind of ladder cell the rest of the party is called back first.
-            if (mKind == 1 && (mCollisionBits & 0x80)) {
+            if (mKind == 1 && (mCollisionBits & MAP_ATTR_RECALL_LADDER)) {
                 if (movement.z > 0) {
                     gModeMgr->RequestRecall(mPartyIndex);
                     EnterLadderDownWaitState();
@@ -1576,20 +1581,20 @@ void Player::ApplyHitArea(HitArea *area) {
         return;
     }
     pushedBack = statused = knockedBack = 0;
-    if (typeBits & 0x100000) {
+    if (typeBits & HIT_AREA_KIND_PLAYER_KNOCKBACK) {
         knockedBack = 1;
     }
-    if (typeBits & 0x400000) {
+    if (typeBits & HIT_AREA_KIND_CONDITION4) {
         StartCondition4Timer();
         SetCondition4Effect(this, 1);
         statused = 1;
     }
-    if (typeBits & 0x80) {
+    if (typeBits & HIT_AREA_KIND_CONDITION8) {
         StartSlowTimer();
         SetCondition8Effect(this, 1);
         statused = 1;
     }
-    if (typeBits & 0x80000) {
+    if (typeBits & HIT_AREA_KIND_PLAYER_PUSH_BACK) {
         pushedBack = 1;
     }
     Vec3 push;

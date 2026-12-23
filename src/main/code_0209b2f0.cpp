@@ -93,6 +93,14 @@
 #include "code_020c833c.h"
 #include "main/code_0206549c.h"
 #include "main/code_020b44a0.h"
+// ScriptMgr::mCaptureFlags
+#define CAPTURE_FLAG_ICON18_FORBIDDEN 1
+#define CAPTURE_FLAG_NO_PARTNERS 2
+#define CAPTURE_FLAG_SKIPS_JOIN_PARTY 4
+#define CAPTURE_FLAG_USES_REVIVE 8
+#define CAPTURE_FLAG_DELETES_CAPTURED 16
+#define CAPTURE_FLAG_NOT_NEW_POKEMON 32
+#define CAPTURE_FLAG_EXPERIENCE_DISABLED 128
 
 struct ScriptFileNames {
     /* 00 */ const char *mScriptName;
@@ -5351,25 +5359,25 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
         captureSeqId = SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_CAPTURE01);
     }
     request.mCaptureSeqId = captureSeqId;
-    if ((mgr->mCaptureFlags & 1) != 0) {
+    if ((mgr->mCaptureFlags & CAPTURE_FLAG_ICON18_FORBIDDEN) != 0) {
         request.mIcon18Forbidden = 1;
     }
-    if ((mgr->mCaptureFlags & 2) != 0) {
+    if ((mgr->mCaptureFlags & CAPTURE_FLAG_NO_PARTNERS) != 0) {
         request.mNoPartners = 1;
     }
-    if ((mgr->mCaptureFlags & 4) != 0) {
+    if ((mgr->mCaptureFlags & CAPTURE_FLAG_SKIPS_JOIN_PARTY) != 0) {
         request.mSkipsJoinParty = 1;
     }
-    if ((mgr->mCaptureFlags & 8) != 0) {
+    if ((mgr->mCaptureFlags & CAPTURE_FLAG_USES_REVIVE) != 0) {
         request.mUsesRevive = 1;
     }
-    if ((mgr->mCaptureFlags & 16) != 0) {
+    if ((mgr->mCaptureFlags & CAPTURE_FLAG_DELETES_CAPTURED) != 0) {
         request.mDeletesCaptured = 1;
     }
-    if ((mgr->mCaptureFlags & 128) != 0) {
+    if ((mgr->mCaptureFlags & CAPTURE_FLAG_EXPERIENCE_DISABLED) != 0) {
         request.mExperienceDisabled = 1;
     }
-    if ((mgr->mCaptureFlags & 32) != 0) {
+    if ((mgr->mCaptureFlags & CAPTURE_FLAG_NOT_NEW_POKEMON) != 0) {
         request.mRecordsNewPokemon = 0;
         request.mShowsNewPokemon = 0;
     }

@@ -48,6 +48,11 @@ EffectFilePath *BuildEffectFilePath(EffectCsvTables *tables, const char *fileNam
 
 EffectReqCsvRow *GetEffectReqCsvRow(EffectCsvTables *tables, s32 index);
 
+// EffectCsvRow::mOptionBits
+#define EFFECT_OPTION_SHADOW 1
+#define EFFECT_OPTION_HIT_AREA_FOLLOWS_ANIM 2
+#define EFFECT_OPTION_END_EFFECTS_SCALED 4
+#define EFFECT_OPTION_ANIM_OFFSET 8
 typedef struct EffectCsvRow {
     /* 00 */ u32 mUnk_00_0 : 11;
     /* 00 */ u32 mLifeFrameCount : 12;

@@ -134,10 +134,10 @@ void Pokemon::SpawnRecordEffect(EffectHandle *handle, int value, Vec3 *offset, V
         u32 hitFlags = 0;
         switch (GetWazaKind()) {
             case 17:
-                hitFlags = 0x80;
+                hitFlags = HIT_AREA_KIND_CONDITION8;
                 break;
             case 18:
-                hitFlags = 0x400000;
+                hitFlags = HIT_AREA_KIND_CONDITION4;
                 break;
             case 48:
                 hitFlags = 0x200000;

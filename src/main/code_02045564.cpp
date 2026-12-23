@@ -52,7 +52,8 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             noAdvance = FALSE;
             for (index = 0; index < chain->mData->mSegmentCount; index++) {
                 if (setChanged != FALSE) {
-                    SetSegmentAnimation(chain, animSet, index, (chain->mFlags & 2) != 0 ? 1 : noAdvance);
+                    SetSegmentAnimation(chain, animSet, index,
+                                        (chain->mFlags & SEGMENT_CHAIN_RANDOM_ANIM_START) != 0 ? 1 : noAdvance);
                 }
                 UpdateBillboardDirection(&chain->mSegments[index]);
                 AdvanceBillboardAnimator(&chain->mSegments[index]);

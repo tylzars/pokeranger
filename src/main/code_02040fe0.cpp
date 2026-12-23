@@ -4,11 +4,11 @@ void Pokemon::SetTouchable(BOOL enabled) {
     s32 kind = mKind;
     if (kind == 0 || kind == 1 || kind == 3) {
         if (enabled != 0) {
-            mTouchFlags |= 2;
+            mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
         } else {
-            mTouchFlags &= ~2;
+            mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
         }
     } else {
-        mTouchFlags &= ~2;
+        mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
     }
 }

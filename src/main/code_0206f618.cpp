@@ -28,6 +28,7 @@
 #define EFFECT_SEQ_CMD_ANGLE 13
 #define EFFECT_SEQ_CMD_SHAKE 14
 #define EFFECT_SEQ_CMD_SOUND 15
+#define EFFECT_SEQ_PAUSED 1
 #define EFFECT_SEQ_REPEAT 2
 #define EFFECT_SEQ_DONE 4
 #define EFFECT_SEQ_JUMPED 8
@@ -149,7 +150,7 @@ void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
     if (sequence->mScript == NULL) {
         return;
     }
-    if ((sequence->mFlags & 5) != 0) {
+    if ((sequence->mFlags & (EFFECT_SEQ_PAUSED | EFFECT_SEQ_DONE)) != 0) {
         return;
     }
     flags = &sequence->mFlags;

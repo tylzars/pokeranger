@@ -1162,8 +1162,9 @@ void UpdateMizuLine(CaptureLine *line) {
         }
         if (line->mTouchPressed != FALSE) {
             effectPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x156);
-            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x156, NULL, &effectPos, NULL,
-                                                  NULL, 0xffff, 0x44, 0, 6));
+            SetEffectHandle(&spawned,
+                            SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x156, NULL, &effectPos, NULL, NULL, 0xffff,
+                                        HIT_AREA_TARGET_OTHER_POKEMON | HIT_AREA_TARGET_HIT_AREA, 0, 6));
             line->mMizuEffect.mEmitter = spawned.mEmitter;
             line->mMizuEffect.mSerial = spawned.mSerial;
             if (IsEffectAlive(&line->mMizuEffect)) {
@@ -1262,7 +1263,8 @@ void UpdateIwaLine(CaptureLine *line) {
                         spawnPos.z = touchPos.z;
                         spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x86);
                         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x86, NULL, &spawnPos,
-                                                              &line->mIwaVelocity, NULL, 0xffff, 4, 0, 6));
+                                                              &line->mIwaVelocity, NULL, 0xffff,
+                                                              HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
                         line->mIwaEffects[i].mEmitter = spawned.mEmitter;
                         line->mIwaEffects[i].mSerial = spawned.mSerial;
                         break;
@@ -1324,7 +1326,8 @@ void UpdateMusiLine(CaptureLine *line) {
                         spawnPos.z = touchPos.z;
                         spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x85);
                         SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x85, NULL, &spawnPos,
-                                                              &line->mMusiVelocity, NULL, 0xffff, 4, 0, 6));
+                                                              &line->mMusiVelocity, NULL, 0xffff,
+                                                              HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
                         line->mMusiEffects[i].mEmitter = spawned.mEmitter;
                         line->mMusiEffects[i].mSerial = spawned.mSerial;
                         break;
@@ -1351,7 +1354,7 @@ void SpawnGhostEffect(CaptureLine *line, Vec3 *pos) {
         if (IsEffectAlive(&line->mGhostEffects[i].mEffect) == FALSE) {
             spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x87);
             SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x87, NULL, &spawnPos, NULL, NULL,
-                                                  0xffff, 4, 0, 6));
+                                                  0xffff, HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
             line->mGhostEffects[i].mEffect.mEmitter = spawned.mEmitter;
             line->mGhostEffects[i].mEffect.mSerial = spawned.mSerial;
             if (IsEffectAlive(&line->mGhostEffects[i].mEffect)) {
@@ -1578,8 +1581,9 @@ void UpdateHikouLine(CaptureLine *line) {
                             touchPos = GetLineTouchMapPos(line);
                             spawnPos = touchPos;
                             spawnPos.y += GetEffectBaseHitExtent(&gMapMgr->mCurrentMap->mEffectMgr, 0x84);
-                            SetEffectHandle(&spawned, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, NULL,
-                                                                  &spawnPos, &direction, NULL, 0xffff, 4, 0, 6));
+                            SetEffectHandle(&spawned,
+                                            SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x84, NULL, &spawnPos,
+                                                        &direction, NULL, 0xffff, HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
                             line->mHikouEffects[i].mEmitter = spawned.mEmitter;
                             line->mHikouEffects[i].mSerial = spawned.mSerial;
                             break;
@@ -1669,8 +1673,9 @@ void UpdateKooriLine(CaptureLine *line) {
             EffectHandle effect;
             touchPos = GetLineTouchMapPos(line);
             effectPos = touchPos;
-            SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x15e, NULL, &effectPos, NULL, NULL,
-                                                 0xffff, 0x44, 0, 6));
+            SetEffectHandle(&effect,
+                            SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x15e, NULL, &effectPos, NULL, NULL, 0xffff,
+                                        HIT_AREA_TARGET_OTHER_POKEMON | HIT_AREA_TARGET_HIT_AREA, 0, 6));
         }
         AdvanceCaptureLineType(line);
         UpdateLineTypeTimerFgm(line);
@@ -1704,7 +1709,7 @@ void UpdateKooriPoints(CaptureLine *line) {
                     SetVec(&effectPos, x + ((line->mKooriPoints[i].mX + 8) << 9), 0,
                            z + ((line->mKooriPoints[i].mY + 3) << 9));
                     SetEffectHandle(&effect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, NULL, &effectPos,
-                                                         NULL, NULL, 0xffff, 4, 0, 6));
+                                                         NULL, NULL, 0xffff, HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
                     if (IsEffectAlive(&effect)) {
                         SetEffectUniformScale(&effect, GetEffectScaleX(&effect) >> 1);
                     }
@@ -1940,16 +1945,17 @@ void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 lo
     switch (line->mType) {
         case LINE_TYPE_HONOO:
             if (loopLength > 0x100000) {
-                SetEffectHandle(&longLoopHonooEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x160, NULL,
-                                                                  &effectPos, NULL, NULL, 0xffff, 4, 0, 6));
+                SetEffectHandle(&longLoopHonooEffect,
+                                SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x160, NULL, &effectPos, NULL, NULL,
+                                            0xffff, HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
             } else {
                 SetEffectHandle(&honooEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x89, NULL, &effectPos,
-                                                          NULL, NULL, 0xffff, 4, 0, 6));
+                                                          NULL, NULL, 0xffff, HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
             }
             break;
         case LINE_TYPE_DENKI:
             SetEffectHandle(&denkiEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8b, NULL, &effectPos, NULL,
-                                                      NULL, 0xffff, 4, 0, 6));
+                                                      NULL, 0xffff, HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
             break;
         case LINE_TYPE_KOORI:
             RequestEffectFinishByIdOwner(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, 0);
@@ -1957,7 +1963,7 @@ void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 lo
                 line->mKooriPoints[i].mPresent = 0;
             }
             SetEffectHandle(&kooriEffect, SpawnEffect(&gMapMgr->mCurrentMap->mEffectMgr, 0x8d, NULL, &effectPos, NULL,
-                                                      NULL, 0xffff, 4, 0, 6));
+                                                      NULL, 0xffff, HIT_AREA_TARGET_OTHER_POKEMON, 0, 6));
             SpawnKooriPoints(line, centerX, centerY);
             break;
         case LINE_TYPE_GHOST:

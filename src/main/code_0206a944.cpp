@@ -132,22 +132,22 @@ EffectControl *SpawnEmitterEffect(EffectMgr *manager, EffectEmitter *emitter) {
             }
             effect->mSpinKind = row->mSpinKind;
             effect->mVariant = row->mBeamWidthKind;
-            if ((row->mOptionBits & 1) != 0) {
+            if ((row->mOptionBits & EFFECT_OPTION_SHADOW) != 0) {
                 effect->mUseShadow = TRUE;
             } else {
                 effect->mUseShadow = FALSE;
             }
-            if ((row->mOptionBits & 2) != 0) {
+            if ((row->mOptionBits & EFFECT_OPTION_HIT_AREA_FOLLOWS_ANIM) != 0) {
                 effect->mHitAreaFollowsAnim = TRUE;
             } else {
                 effect->mHitAreaFollowsAnim = FALSE;
             }
-            if ((row->mOptionBits & 8) != 0) {
+            if ((row->mOptionBits & EFFECT_OPTION_ANIM_OFFSET) != 0) {
                 effect->mUseAnimOffset = TRUE;
             } else {
                 effect->mUseAnimOffset = FALSE;
             }
-            if ((row->mOptionBits & 4) != 0) {
+            if ((row->mOptionBits & EFFECT_OPTION_END_EFFECTS_SCALED) != 0) {
                 effect->mEndEffectsScaled = TRUE;
             } else {
                 effect->mEndEffectsScaled = FALSE;

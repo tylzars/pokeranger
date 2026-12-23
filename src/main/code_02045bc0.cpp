@@ -25,7 +25,7 @@ TPTarget::~TPTarget() {
 }
 
 void SetTouchListed(TPTarget &object, BOOL listed) {
-    if ((object.mTouchFlags & 1) > 0) {
+    if ((object.mTouchFlags & TOUCH_TARGET_FLAG_LISTED) > 0) {
         if (listed == 0) {
             UnlinkTPTarget(gTPTargetList, &object);
         }
@@ -33,9 +33,9 @@ void SetTouchListed(TPTarget &object, BOOL listed) {
         LinkTPTarget(gTPTargetList, &object);
     }
     if (listed != 0) {
-        object.mTouchFlags |= 1;
+        object.mTouchFlags |= TOUCH_TARGET_FLAG_LISTED;
     } else {
-        object.mTouchFlags &= ~1;
+        object.mTouchFlags &= ~TOUCH_TARGET_FLAG_LISTED;
     }
 }
 
@@ -104,14 +104,14 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 
     s32 bestPriority;
     i = FindInputPartyIndex(gGameData, player);
     for (object = mgr->mHead, count = 0; object != NULL; object = object->mNextTPTarget) {
-        if ((object->mTouchFlags & 2) > 0) {
+        if ((object->mTouchFlags & TOUCH_TARGET_FLAG_TOUCHABLE) > 0) {
             if (IsPriorityAllowed(*mgr, player, object->mTouchPriority)) {
                 if (ignorePoint != 0) {
-                    if ((object->mTouchFlags & 4) <= 0) {
+                    if ((object->mTouchFlags & TOUCH_TARGET_FLAG_MENU_KEY) <= 0) {
                         continue;
                     }
                 } else {
-                    if (aheadSearch != 0 && (object->mTouchFlags & 8) <= 0) {
+                    if (aheadSearch != 0 && (object->mTouchFlags & TOUCH_TARGET_FLAG_KEY_AHEAD) <= 0) {
                         continue;
                     }
                     if (object->mTouchShape == TOUCH_SHAPE_ROUND) {

@@ -258,11 +258,11 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
             case YAKUMONO_TOUCH_NONE:
             default:
                 SetTouchListed(*this, FALSE);
-                TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
+                TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~TOUCH_TARGET_FLAG_TOUCHABLE;
                 break;
             case YAKUMONO_TOUCH_CIRCLE: {
                 SetTouchListed(*this, TRUE);
-                TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
+                TPTarget::mTouchFlags = TPTarget::mTouchFlags | TOUCH_TARGET_FLAG_TOUCHABLE;
                 u32 touchWidth = mDrawDesc->mTouchWidth;
                 TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
                 TPTarget::mTouchExtent = touchWidth >> 1;
@@ -270,7 +270,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
             }
             case YAKUMONO_TOUCH_RECT: {
                 SetTouchListed(*this, TRUE);
-                TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
+                TPTarget::mTouchFlags = TPTarget::mTouchFlags | TOUCH_TARGET_FLAG_TOUCHABLE;
                 u32 halfHeight = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 halfWidth = (u32) mDrawDesc->mTouchWidth >> 1;
                 TPTarget::mTouchShape = TOUCH_SHAPE_RECT;
@@ -281,7 +281,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         }
     } else {
         SetTouchListed(*this, FALSE);
-        TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
+        TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~TOUCH_TARGET_FLAG_TOUCHABLE;
     }
     ClearYakumonoTotals(this);
     if (mDrawDesc != NULL && mDrawDesc->mHasShadow == 1) {

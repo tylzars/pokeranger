@@ -407,6 +407,8 @@ struct MenuMgr;
 // mission ids of the delivery missions
 #define DELIVERY_MISSION_FIRST_ID 0x1039
 #define DELIVERY_MISSION_LAST_ID 0x103f
+// GameData::mDeliveryFlags holds one bit per slot, and the unlocked bits start here
+#define DELIVERY_UNLOCKED_SHIFT 8
 extern const u32 gExcludedVariableIds[];
 
 struct StoredName {

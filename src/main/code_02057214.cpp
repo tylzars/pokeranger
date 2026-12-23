@@ -88,7 +88,7 @@ static inline Vec3 GetMapSpecialBaseFlow(MapSpecial *mapSpecial, Vec3 *pos) {
 
 s32 GetMapNonFlowCollisionAt(Vec3 *pos) {
     s32 collision = GetMapCollisionAt(pos);
-    if ((collision & 0x80000000) != 0) {
+    if ((collision & MAP_ATTR_FLOW) != 0) {
         collision = 0;
     }
     return collision;
@@ -327,10 +327,10 @@ Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, BOOL applyAll) {
             basePush = GetMapSpecialBaseFlow(mapSpecial, pos);
             AddToVec(&push, basePush);
         }
-        if ((GetProbeFlowBits(probe, pos) & 0x80000000) != 0) {
+        if ((GetProbeFlowBits(probe, pos) & MAP_ATTR_FLOW) != 0) {
             attr = GetProbeFlowBits(probe, pos);
-            kind = attr & 3;
-            direction = attr & 0x30;
+            kind = attr & MAP_ATTR_FLOW_KIND;
+            direction = attr & MAP_ATTR_FLOW_DIR;
             mapSpecial = probe.mMap->mSpecial;
             if (mapSpecial == NULL) {
                 mode = 0;
@@ -392,7 +392,7 @@ BOOL IsFlowLockedAt(MapColl &probe, Vec3 *pos) {
     s32 kind;
     s32 locked;
     Map *map;
-    if ((GetProbeFlowBits(probe, pos) & 0x80000000) != 0) {
+    if ((GetProbeFlowBits(probe, pos) & MAP_ATTR_FLOW) != 0) {
         kind = GetProbeFlowBits(probe, pos) & 3;
         map = probe.mMap;
         if (map != NULL) {

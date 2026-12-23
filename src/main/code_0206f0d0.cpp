@@ -27,6 +27,7 @@ EffectColorAnimPool *gEffectColorAnimPool;
 #define EFFECT_ANIM_CMD_COLOR_FADE 10
 #define EFFECT_ANIM_CMD_LEVEL_FADE 11
 #define EFFECT_ANIM_CMD_SOUND 12
+#define EFFECT_ANIM_PAUSED 1
 #define EFFECT_ANIM_REPEAT 2
 #define EFFECT_ANIM_DONE 4
 #define EFFECT_ANIM_JUMPED 8
@@ -78,7 +79,7 @@ u8 BlendColorChannel(s32 ratio, s32 target, s32 start) {
 BOOL AdvanceEffectColorAnim(EffectColorAnim *anim) {
     u8 *command;
     s32 ratio;
-    if (anim->mScript != NULL && (anim->mFlags & 5) == 0) {
+    if (anim->mScript != NULL && (anim->mFlags & (EFFECT_ANIM_PAUSED | EFFECT_ANIM_DONE)) == 0) {
         if ((anim->mFlags & EFFECT_ANIM_COLOR_FADING) != 0) {
             anim->mColorFadeFrames = anim->mColorFadeFrames + 1;
             if (anim->mColorFadeFrames <= anim->mColorFadeFrameCount) {

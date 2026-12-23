@@ -153,7 +153,7 @@ void Player::DrawCharacter() {
         } else if (clipHeightOrState == PLAYER_STATE_FALL) {
             player->mShadow.mHidden = 1;
         } else if (clipHeightOrState == PLAYER_STATE_HOVER) {
-            if ((player->mCollisionBits & 6) != 0) {
+            if ((player->mCollisionBits & MAP_ATTRS_BLOCKED) != 0) {
                 player->mShadow.mHidden = 1;
             } else {
                 player->mShadow.mHidden = 0;

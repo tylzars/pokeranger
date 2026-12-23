@@ -502,7 +502,8 @@ void Player::UpdateCurrentState() {
             mVelocity.y = 0;
             mVelocity.z = mPushVelocityZ;
             // Keep only the collision bits that end the flight.
-            value = mCollisionBits & 0xf6;
+            value = mCollisionBits &
+                    (MAP_ATTRS_BLOCKED | MAP_ATTR_LADDER | MAP_ATTR_JUMP_DOWN | MAP_ATTR_FALL | MAP_ATTR_RECALL_LADDER);
             if (mVerticalVelocity + GetPosition()->y > 0 && value == 0) {
                 break;
             }
@@ -754,7 +755,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if ((mCollisionBits & 6) != 0) {
+            if ((mCollisionBits & MAP_ATTRS_BLOCKED) != 0) {
                 StartFallPastCells();
                 SetCharacterTurnEnabled(this, TRUE);
                 EnterState43();
