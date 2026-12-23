@@ -309,7 +309,7 @@ s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character) {
     handle = mgr->mCharacterHandles;
     i = 0;
     freeIndex = -1;
-    none = 0;
+    none = NULL;
     zero = 0;
     for (; i < mgr->mCharacterCount; i++, handle++) {
         if (IsCharacterHandleValid(handle) != FALSE) {
@@ -344,7 +344,7 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
                 return handle->GetCharacter();
             }
         }
-        for (character = mgr->mUsedHead; character != 0; character = character->mMgrNext) {
+        for (character = mgr->mUsedHead; character != NULL; character = character->mMgrNext) {
             if (characterId == character->mSpawnCharacterId) {
                 break;
             }

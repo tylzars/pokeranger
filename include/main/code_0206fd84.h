@@ -279,7 +279,7 @@ extern s32 gMenuKeysEnabled;
 class TouchShadowObj : public Obj {
 public:
     TouchShadowObj(UnkStruct_0208fffc &a) : Obj(a) {
-        mTouchObj = 0;
+        mTouchObj = NULL;
         mOffsetX = 2;
         mOffsetY = 2;
         mTouchObj = &a;
@@ -410,10 +410,10 @@ void CreateZukanIconShadow(ZukanIcon *icon);
 class ZukanIcon {
 public:
     ZukanIcon() : mObj(1, 0, 0, 0x40, 0x1c, 0x800) {
-        mObj.mShadowObj = 0;
+        mObj.mShadowObj = NULL;
     }
     ZukanIcon(ZukanIcon &a) : mObj(a.mObj) {
-        mObj.mShadowObj = 0;
+        mObj.mShadowObj = NULL;
         CreateZukanIconShadow(this);
     }
     virtual ~ZukanIcon();
@@ -910,8 +910,8 @@ public:
         return ::operator new(a);
     }
     MenuIcon() : mObj(0) {
-        mCopyObj = 0;
-        mShadowObj = 0;
+        mCopyObj = NULL;
+        mShadowObj = NULL;
         mSetIndex = 0;
         mKind = 0;
         mState = MENU_ICON_STATE_FREE;
@@ -930,8 +930,8 @@ public:
         mObjFlags = 0;
     }
     MenuIcon(u16 a) : mObj(a) {
-        mCopyObj = 0;
-        mShadowObj = 0;
+        mCopyObj = NULL;
+        mShadowObj = NULL;
         mSetIndex = 0;
         mKind = 0;
         mState = MENU_ICON_STATE_FREE;
@@ -1258,10 +1258,10 @@ public:
 class WhitePaletteCursorObj {
 public:
     WhitePaletteCursorObj(u32 a) : mCursorObj(a) {
-        mCursorObj.mShadowObj = 0;
+        mCursorObj.mShadowObj = NULL;
     }
     WhitePaletteCursorObj(CursorObjBase &a) : mCursorObj(a) {
-        mCursorObj.mShadowObj = 0;
+        mCursorObj.mShadowObj = NULL;
     }
     ~WhitePaletteCursorObj();
 

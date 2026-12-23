@@ -188,7 +188,7 @@ void UpdateScreenShake(MapScreenShake *shake) {
     }
     Vec3 *offset = &shake->mRandomOffset;
     view = gMapMgr->mMainCamera;
-    if (view != 0) {
+    if (view != NULL) {
         view->mOffsetX.x = offset->x;
         view->mOffsetX.y = offset->y;
         view->mOffsetX.z = offset->z;
@@ -218,24 +218,24 @@ void UpdateScreenShake(MapScreenShake *shake) {
         SetVec(&patternOffset, shake->mPatternOffsetX << 9, 0, shake->mPatternOffsetZ << 9);
         AddToVec(&patternOffset, shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
-        if (view != 0) {
+        if (view != NULL) {
             view->mOffsetX.x = patternOffset.x;
             view->mOffsetX.y = patternOffset.y;
             view->mOffsetX.z = patternOffset.z;
         }
-        if (gMenuMgr != 0) {
+        if (gMenuMgr != NULL) {
             SetHpGaugeShakeOffset(&gMenuMgr->mHpGauge, &patternOffset);
         }
     } else {
         SetVec(&noPatternOffset, 0, 0, 0);
         AddToVec(&noPatternOffset, shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
-        if (view != 0) {
+        if (view != NULL) {
             view->mOffsetX.x = noPatternOffset.x;
             view->mOffsetX.y = noPatternOffset.y;
             view->mOffsetX.z = noPatternOffset.z;
         }
-        if (gMenuMgr != 0) {
+        if (gMenuMgr != NULL) {
             ClearHpGaugeShakeOffset(&gMenuMgr->mHpGauge);
         }
     }

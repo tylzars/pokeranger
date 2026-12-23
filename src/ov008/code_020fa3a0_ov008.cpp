@@ -247,7 +247,7 @@ void UploadStaffrollEndPalette(void *end, s32 endFrames) {
 
 void InitByteTableStorage(ByteTable *vector, u32 capacity, ByteTableTag tag) {
     u8 *memory = (u8 *) ::operator new(capacity);
-    if (memory == 0) {
+    if (memory == NULL) {
         ReportFatalError("Memory allocation failure");
     }
     vector->mItems = memory;
@@ -260,7 +260,7 @@ ByteTable *DestructByteTable(ByteTable *vector) {
     size = vector->mCount;
     __clear(&tag, 1);
     vector->mCount = vector->mCount - size;
-    if (vector->mItems != 0) {
+    if (vector->mItems != NULL) {
         ::operator delete(vector->mItems);
     }
     return vector;
@@ -301,7 +301,7 @@ void ReallocateAndAppendBytes(ByteTable *vector, u32 count) {
     u32 j;
     u8 *k;
     u8 *end;
-    buffer.mItems = 0;
+    buffer.mItems = NULL;
     buffer.mCount = 0;
     buffer.mCapacity = 0;
     buffer.mOwnerCapacity = &vector->mCapacity;
@@ -401,7 +401,7 @@ ByteTable *DestructStaffrollByteTable(ByteTable *vector) {
     size = vector->mCount;
     __clear(&tag, 1);
     vector->mCount = vector->mCount - size;
-    if (vector->mItems != 0) {
+    if (vector->mItems != NULL) {
         ::operator delete(vector->mItems);
     }
     return vector;
@@ -523,14 +523,14 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
     CompressibleFile screenFile;
     u32 size;
     u32 oldSize;
-    back->mChars.mItems = 0;
+    back->mChars.mItems = NULL;
     back->mChars.mCount = 0;
     back->mChars.mCapacity = 0;
-    back->mScreenMap.mItems = 0;
+    back->mScreenMap.mItems = NULL;
     screenBuffer = &back->mScreenMap;
     screenBuffer->mCount = 0;
     screenBuffer->mCapacity = 0;
-    back->mPalette.mItems = 0;
+    back->mPalette.mItems = NULL;
     paletteBuffer = &back->mPalette;
     paletteBuffer->mCount = 0;
     paletteBuffer->mCapacity = 0;
@@ -637,7 +637,7 @@ static inline void SetStaffrollEndPointer(void **slot, StaffrollEndRef ref) {
     void *end = ref.mStaffrollEnd;
     void *oldEnd = *slot;
     if (oldEnd != ref.mStaffrollEnd) {
-        if (oldEnd != 0) {
+        if (oldEnd != NULL) {
             ::operator delete(oldEnd);
         }
         *slot = end;
@@ -904,7 +904,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     }
     for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
         StaffrollBack *back = new StaffrollBack;
-        if (back != 0) {
+        if (back != NULL) {
             back = InitStaffrollBack(back, i);
         }
         mBacks.mItems[i] = (Com *) back;
@@ -919,7 +919,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     reg_G3_VIEWPORT = 0xbfff0000;
     {
         void *end = ::operator new(1);
-        if (end != 0) {
+        if (end != NULL) {
             end = InitStaffrollEnd(end);
         }
         StaffrollEndPointer endPointer(end);

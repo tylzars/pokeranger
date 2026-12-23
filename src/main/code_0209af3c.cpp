@@ -22,11 +22,11 @@ static inline Map *FindMapById(s32 mapId, MapMgr *mapMgr) {
     Map *map;
     for (i = 0; i < 4; i++) {
         map = mapMgr->mMaps[i];
-        if (map != 0 && mapId == map->mMapId) {
+        if (map != NULL && mapId == map->mMapId) {
             return map;
         }
     }
-    return 0;
+    return NULL;
 }
 
 static inline MapMgr *GetMapPointMapMgr(void) {
@@ -40,7 +40,7 @@ s32 PushMapPointAtPosition(ScriptMgr *mgr, Vec3 position, s32 offsetX, s32 offse
     s32 positionZ = position.z;
     SetVec(&mapOrigin, 0, 0, 0);
     map = FindMapById((s64) mapId, GetMapPointMapMgr());
-    if (map != 0) {
+    if (map != NULL) {
         Vec3 mapPos = map->mOrigin;
         originCopy = mapPos;
         CopyVec(&mapOrigin, &originCopy);

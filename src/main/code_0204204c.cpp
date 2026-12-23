@@ -36,7 +36,7 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
-    result.mEmitter = 0;
+    result.mEmitter = NULL;
     result.mSerial = 0;
     if (IsLargeSize() != FALSE) {
         if (part == 0) {

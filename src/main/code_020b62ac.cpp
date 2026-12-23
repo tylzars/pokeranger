@@ -9,7 +9,7 @@ void InitVramRef(VramRef *ref, HeapBlock *block) {
     ref->mRefCount = 0;
     ref->mNext = NULL;
     ref->mPrev = NULL;
-    ref->mSource = 0;
+    ref->mSource = NULL;
 }
 
 u32 AddVramRefUse(VramRef *ref) {

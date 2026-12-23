@@ -33,9 +33,9 @@ public:
     };
 
     ObjLinkM() {
-        mMgr = 0;
-        mPrevLink = 0;
-        mNextLink = 0;
+        mMgr = NULL;
+        mPrevLink = NULL;
+        mNextLink = NULL;
     }
     virtual ~ObjLinkM() {
         RemoveFromList();
@@ -50,7 +50,7 @@ public:
     virtual void AddToListEnd(Mgr *a);
     virtual void RemoveFromList();
     BOOL IsObjLinkLinked() {
-        if (mPrevLink != 0 || mNextLink != 0 || mMgr->mHead == this) {
+        if (mPrevLink != NULL || mNextLink != NULL || mMgr->mHead == this) {
             return TRUE;
         }
         return FALSE;

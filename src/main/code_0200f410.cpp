@@ -368,9 +368,9 @@ void Player::SetupMoveParams() {
 }
 
 MapFgmHandle::MapFgmHandle() {
-    mList = 0;
-    mPrevHandle = 0;
-    mNextHandle = 0;
+    mList = NULL;
+    mPrevHandle = NULL;
+    mNextHandle = NULL;
     mVolume = 0x7f;
 }
 
@@ -417,7 +417,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
     self->mRideKind = 0;
     self->mRideHandle.mCharacter = NULL;
     self->mRideDataFile = NULL;
-    self->mSurfaceEffect.mEmitter = 0;
+    self->mSurfaceEffect.mEmitter = NULL;
     self->mSurfaceEffect.mSerial = 0;
     self->mCameraLookAtSet = 0;
     if (map != NULL) {
@@ -509,7 +509,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
                     s32 npcIndex = spawn->mIds.mSpawnId - 0x1000;
                     s32 scriptId = 0;
                     MissionDataView *loadedData = gMissionData->mLoadedData;
-                    CharacterSpawn *npcList = (loadedData != 0) ? loadedData->mNpcList : NULL;
+                    CharacterSpawn *npcList = (loadedData != NULL) ? loadedData->mNpcList : NULL;
                     if (npcList != NULL) {
                         if (npcList->mX != 0 && npcList->mZ != 0) {
                             scriptId = npcList[npcIndex].mScriptId;
@@ -815,10 +815,10 @@ BOOL Player::ApplyMotion(s32 motion) {
     }
     objDesc = mObjDescs[descIndex];
     // A missing picture falls back to another motion.
-    if (objDesc == 0 && descIndex != gPlayerMotions[motion].mFallbackMotion) {
+    if (objDesc == NULL && descIndex != gPlayerMotions[motion].mFallbackMotion) {
         applied = ApplyMotion(gPlayerMotions[motion].mFallbackMotion);
     } else {
-        if (objDesc != 0) {
+        if (objDesc != NULL) {
             if (mAnimator.mDirectionMode !=
                 gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex]) {
                 mAnimator.mDirectionMode =

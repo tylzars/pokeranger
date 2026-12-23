@@ -23,16 +23,16 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
     } else {
         strength = 0;
     }
-    for (; areaDef != 0 && areaDef->mExtent != 0; areaDef++, i++) {
+    for (; areaDef != NULL && areaDef->mExtent != 0; areaDef++, i++) {
         HitArea *area;
         distance += areaDef->mSpacing;
         area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, chain->mHitAreaIds[i]);
-        if (area == 0) {
+        if (area == NULL) {
             chain->mHitAreaIds[i] = AddHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, chain->mOwner, 0, 0,
                                                areaDef->mExtent, 0x1000, strength);
             area = FindHitArea(&gMapMgr->mCurrentMap->mHitAreas.mActiveList, chain->mHitAreaIds[i]);
         }
-        if (area != 0) {
+        if (area != NULL) {
             if ((chain->mFlags & SEGMENT_CHAIN_HIT_AREAS_ENABLED) != 0 && capturable != 0) {
                 Vec3 position = *GetTrailPoint(chain, (distance - chain->mHeadDistance) >> 11);
                 if (strength == ~0) {

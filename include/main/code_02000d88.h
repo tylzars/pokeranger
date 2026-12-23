@@ -26,7 +26,7 @@ public:
         return 0;
     }
     virtual u32 *AllocBytes(s32 size) {
-        return 0;
+        return NULL;
     }
     virtual void FreeBytes(u32 *block) {}
     virtual void WalkBlocks() {}

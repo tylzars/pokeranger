@@ -664,7 +664,7 @@ FactoryBase *ModeNameselect::UpdateMode() {
         }
         ChangeMenu(menuId);
     }
-    return 0;
+    return NULL;
 }
 
 void ModeNameselect::DrawMode() {

@@ -245,7 +245,7 @@ FactoryBase *ModeTitle::UpdateMode() {
         }
     }
     UpdateVolumeFade();
-    return 0;
+    return NULL;
 }
 
 void ModeTitle::DrawMode() {

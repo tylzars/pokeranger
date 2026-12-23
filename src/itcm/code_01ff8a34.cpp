@@ -142,7 +142,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
             character->mCameraLookAtSet = 1;
         }
     }
-    if ((character->mControl == 0 || (character->mCharacterFlags & 0x40000) != 0) && character->mKind == 1) {
+    if ((character->mControl == NULL || (character->mCharacterFlags & 0x40000) != 0) && character->mKind == 1) {
         Vec3Result flowPush = GetFlowPushAt(*character, character->GetPosition(), character->mTerrainEnabled);
         push = flowPush;
         pushLength = VEC_Mag(&push);

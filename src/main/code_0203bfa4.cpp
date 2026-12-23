@@ -225,13 +225,13 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
     s32 inputY;
     s32 direction;
     // With nothing steering it, it goes back to deciding.
-    if (gGameData->mTuningValues.mSteerPokemonByKeys == 0 && pokemon->mControl == 0 && pokemon->mScriptThread == 0 &&
-        pokemon->mScriptControl == 0) {
+    if (gGameData->mTuningValues.mSteerPokemonByKeys == 0 && pokemon->mControl == NULL &&
+        pokemon->mScriptThread == NULL && pokemon->mScriptControl == NULL) {
         pokemon->SetState(POKEMON_STATE_DECIDE);
         return;
     }
     // Turn the movement input into direction bits and a strength.
-    if (pokemon->mControl != 0 || pokemon->mScriptThread != 0 || pokemon->mScriptControl != 0) {
+    if (pokemon->mControl != NULL || pokemon->mScriptThread != NULL || pokemon->mScriptControl != NULL) {
         pokemon->Character::UpdateVelocity();
         inputX = GetCharacterMoveX(pokemon);
         inputY = GetCharacterMoveY(pokemon);
@@ -491,8 +491,8 @@ void UpdateDecideState(Pokemon *pokemon) {
     if (TryStartSpeciesState(pokemon) != FALSE) {
         return;
     }
-    if (gGameData->mTuningValues.mSteerPokemonByKeys != 0 || pokemon->mControl != 0 || pokemon->mScriptThread != 0 ||
-        pokemon->mScriptControl != 0) {
+    if (gGameData->mTuningValues.mSteerPokemonByKeys != 0 || pokemon->mControl != NULL ||
+        pokemon->mScriptThread != NULL || pokemon->mScriptControl != NULL) {
         if (pokemon->mState != POKEMON_STATE_STEERED) {
             pokemon->SetState(POKEMON_STATE_STEERED);
         }

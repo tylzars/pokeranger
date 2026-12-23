@@ -92,7 +92,7 @@ BOOL FindMapArrivalScript(MissionData *data, s32 mapId, s32 arrivalIndex, u32 *s
     MapEventEntry *entry;
     s32 i;
 
-    if (data->mLoadedData != 0 && data->mLoadedData->mMapEventCount != 0) {
+    if (data->mLoadedData != NULL && data->mLoadedData->mMapEventCount != 0) {
         entry = data->mLoadedData->mMapEvents;
         for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
             if (entry->mMapId == mapId &&
@@ -114,7 +114,7 @@ BOOL FindMapExitScript(MissionData *data, s32 mapId, s32 exitIndex, u32 *scriptI
     MapEventEntry *entry;
     s32 i;
 
-    if (data->mLoadedData != 0 && data->mLoadedData->mMapEventCount != 0) {
+    if (data->mLoadedData != NULL && data->mLoadedData->mMapEventCount != 0) {
         entry = data->mLoadedData->mMapEvents;
         for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
             if (entry->mMapId == mapId &&
@@ -143,13 +143,13 @@ s32 FindYakuScriptId(MissionData *data, Character *character) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+    if (character != NULL && data->mLoadedData != NULL && data->mLoadedData->mYakuMessageCount != 0) {
         entry = data->mLoadedData->mYakuMessages;
         for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mScriptId == 0) {
                 continue;
             }
-            mapId = character->mAccessMap != 0 ? character->mAccessMap->mMapId : noMapId;
+            mapId = character->mAccessMap != NULL ? character->mAccessMap->mMapId : noMapId;
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
@@ -187,7 +187,7 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+    if (character != NULL && data->mLoadedData != NULL && data->mLoadedData->mYakuMessageCount != 0) {
         entry = data->mLoadedData->mYakuMessages;
         for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mMessageId == 0) {
@@ -231,7 +231,7 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+    if (character != NULL && data->mLoadedData != NULL && data->mLoadedData->mYakuMessageCount != 0) {
         entry = data->mLoadedData->mYakuMessages;
         for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mQueuedScriptId == 0) {
@@ -276,7 +276,7 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
     s32 mapId;
     YakuMessageEntry *entry;
 
-    if (yakumono != 0 && data->mLoadedData != 0 && data->mLoadedData->mYakuMessageCount != 0) {
+    if (yakumono != NULL && data->mLoadedData != NULL && data->mLoadedData->mYakuMessageCount != 0) {
         entry = data->mLoadedData->mYakuMessages;
         for (i = 0; i < data->mLoadedData->mYakuMessageCount; i++, entry++) {
             if (entry->mHelpDoneScriptId == 0) {

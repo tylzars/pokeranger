@@ -464,7 +464,7 @@ void MessageWindow::ShowObject(s32 kind, s32 x, s32 y, s32 shouldReuse) {
     MessageWindowObject *object;
     if (shouldReuse == TRUE) {
         object = FindMessageObjectByKind(mObjects, kind);
-        if (object != 0) {
+        if (object != NULL) {
             SetMessageObjectPosition(object, x, y);
             return;
         }
@@ -1310,7 +1310,7 @@ MessageWindow *FindMessageWindowByKind(MessageWindowMgr *mgr, u8 kind) {
     s32 i;
     for (i = 0; i < 8; i++) {
         MessageWindow *window = mgr->mWindows[i];
-        if (window != 0 && kind == window->mKind) {
+        if (window != NULL && kind == window->mKind) {
             return window;
         }
     }

@@ -7,7 +7,7 @@ BgMgr *gBgMgr;
 #pragma thumb off
 
 BgMgrBase::BgMgrBase() {
-    mBgListHead = 0;
+    mBgListHead = NULL;
 }
 
 BgMgr::BgMgr() {

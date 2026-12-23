@@ -88,7 +88,7 @@ struct LineLoop {
 
 struct ClearedEffectHandle : EffectHandle {
     ClearedEffectHandle() {
-        mEmitter = 0;
+        mEmitter = NULL;
         mSerial = 0;
     }
 };
@@ -101,7 +101,7 @@ struct ClearedEffectHandle : EffectHandle {
 struct LineTypeEffect {
     LineTypeEffect() {
         mCharacterHandle.mCharacter = 0;
-        mEffect.mEmitter = 0;
+        mEffect.mEmitter = NULL;
         mEffect.mSerial = 0;
     }
     /* 0x00 */ s32 mState;
@@ -140,7 +140,7 @@ struct LineParticle {
 
 struct AgedEffect {
     AgedEffect() {
-        mEffect.mEmitter = 0;
+        mEffect.mEmitter = NULL;
         mEffect.mSerial = 0;
     }
     /* 0x00 */ s32 mFrames;
@@ -150,7 +150,7 @@ struct AgedEffect {
 struct GhostEffect {
     GhostEffect() {
         mWanderPos.x = mWanderPos.y = mWanderPos.z = 0;
-        mEffect.mEmitter = 0;
+        mEffect.mEmitter = NULL;
         mEffect.mSerial = 0;
     }
     /* 0x00 */ s32 mUnk_00;

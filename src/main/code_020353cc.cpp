@@ -54,7 +54,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
                 shapePosition.z = position->z;
                 lineTypeValue = GetLineTypeValue();
                 lineType = GetLineType();
-                if (gMapMgr->mCurrentMap != 0 && gMapMgr->mCurrentMap->mCaptureLine != 0) {
+                if (gMapMgr->mCurrentMap != NULL && gMapMgr->mCurrentMap->mCaptureLine != NULL) {
                     SpawnCaptureLineTypeEffect(gMapMgr->mCurrentMap->mCaptureLine, this, &shapePosition, lineType,
                                                lineTypeValue);
                 }

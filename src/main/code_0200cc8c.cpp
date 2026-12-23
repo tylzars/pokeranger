@@ -10,7 +10,7 @@
 void ModeBase::SetHpGaugeEnabled(u8 enabled) {}
 
 void ModeMgr::SetHpGaugeEnabled(u8 enabled) {
-    if (mCurrentMode != 0) {
+    if (mCurrentMode != NULL) {
         mCurrentMode->SetHpGaugeEnabled(enabled);
     }
 }

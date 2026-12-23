@@ -184,7 +184,7 @@ void Character::UpdateVelocity() {
         mControl->func_v2(this);
         mMoveInputX = mControl->func_v3();
         mMoveInputY = mControl->func_v4();
-    } else if (GetMemberIndex() == 0xff && (*(s32 *) &mScriptThread != 0 || mScriptControl != 0)) {
+    } else if (GetMemberIndex() == 0xff && (*(s32 *) &mScriptThread != 0 || mScriptControl != NULL)) {
         if (mScriptThread != NULL) {
             SetThreadOwnerAndExec(mScriptThread, this);
             mMoveInputX = mScriptThread->mMoveInputX;

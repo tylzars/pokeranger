@@ -355,7 +355,7 @@ extern "C" BOOL MoveAndSlideAlongWalls(MapColl &probe, Vec3 *start, Vec3 *target
 extern "C" void AdvanceMapBgAnims(MapBg *mapBg) {
     s32 i;
     u32 changed;
-    if (mapBg->mCharsBlock != 0) {
+    if (mapBg->mCharsBlock != NULL) {
         for (i = 0; i < MAP_BG_ANIM_COUNT; i++) {
             BgAnimSlotSetup setup;
             // Animations read one set of the graphics and write the other; a flag picks which is which.

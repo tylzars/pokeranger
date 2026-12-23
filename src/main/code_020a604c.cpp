@@ -606,7 +606,7 @@ StreamSound *InitStreamSound(StreamSound *stream) {
     stream->mSetupStatus = -1;
     stream->mNextPlayerIndex = 0;
     stream->mVolume = 0x7f;
-    stream->mSoundHeap = 0;
+    stream->mSoundHeap = NULL;
     InitStreamHeap(stream);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);

@@ -33,12 +33,12 @@ inline CharacterHandleKey::CharacterHandleKey() {
 }
 
 inline TPTargetCharacter::TPTargetCharacter() {
-    mTouchOwner = 0;
+    mTouchOwner = NULL;
 }
 
 Character::Character(Map *map) : CollCommon(0, this), MapAccess(map), MapColl(0x1000) {
-    mMgrNext = 0;
-    mMgrPrev = 0;
+    mMgrNext = NULL;
+    mMgrPrev = NULL;
     mCharacterHeading = 0;
     mCharacterSpeed = 0;
     mVelocityMax = 0x7fffffff;
@@ -67,16 +67,16 @@ Character::Character(Map *map) : CollCommon(0, this), MapAccess(map), MapColl(0x
     ConstructColorFadeEx(&mConditionFade, 0, 0);
     ConstructColorFadeEx(&mDamageFlashFade, 0, 0);
     mEffectsHidden = 0;
-    mCondition8Effect.mEmitter = 0;
+    mCondition8Effect.mEmitter = NULL;
     mCondition8Effect.mSerial = 0;
-    mCondition4Effect.mEmitter = 0;
+    mCondition4Effect.mEmitter = NULL;
     mCondition4Effect.mSerial = 0;
     mDataFileRef = 0;
-    mControl = 0;
-    mScriptControl = 0;
+    mControl = NULL;
+    mScriptControl = NULL;
     mTalkScriptId = 0;
     mTalkMessageId = 0;
-    mScriptThread = 0;
+    mScriptThread = NULL;
     mSpawnCharacterId = 0;
     AddActiveCharacter(gCharacterMgr, this);
     mPos.x = mPos.y = mPos.z = 0;

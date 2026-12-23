@@ -10,7 +10,7 @@
 #pragma thumb off
 
 Bg::Bg(u16 flags) {
-    mDesc = 0;
+    mDesc = NULL;
     mCharsBlock = NULL;
     mPaletteBlock = NULL;
     mScreenMap = NULL;

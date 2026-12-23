@@ -94,7 +94,7 @@ Obj::Obj(Obj &source) {
     mUnk_2e = source.mUnk_2e;
     mAttrBits = source.mAttrBits;
     mAnim = source.mAnim;
-    isActive = mDesc != 0 && (mFlags & OBJ_FLAG_PARKED) == 0;
+    isActive = mDesc != NULL && (mFlags & OBJ_FLAG_PARKED) == 0;
     if (isActive) {
         head = GetObjHead(this);
         tail = GetObjTail(this);

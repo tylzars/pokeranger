@@ -18,7 +18,7 @@ inline void ReportFatalError(const char *a) {
 template <class T> struct ArrayMemory {
     static T *Allocate(u32 n) {
         T *d = (T *) ::operator new(n * sizeof(T));
-        if (d == 0) {
+        if (d == NULL) {
             ReportFatalError("Memory allocation failure");
         }
         return d;
@@ -133,7 +133,7 @@ template <class T> struct TableStorage {
 
 template <class T> struct TableStorageInit : TableStorage<T> {
     TableStorageInit() {
-        this->mItems = 0;
+        this->mItems = NULL;
         this->mCount = 0;
         this->mCapacity = 0;
     }

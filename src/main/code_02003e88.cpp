@@ -25,7 +25,7 @@ BOOL Pokemon::IsHiddenOutOfPlay() {
 void ModeBase::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {}
 
 void ModeMgr::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {
-    if (mCurrentMode != 0) {
+    if (mCurrentMode != NULL) {
         mCurrentMode->func_v112(playerIndex, script, owner, lowPriority);
     }
 }
@@ -57,7 +57,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
         gModeMgr->func_v112(playerIndex, mTalkScriptId, this, 1);
         return TRUE;
     }
-    if (gMissionState != 0) {
+    if (gMissionState != NULL) {
         scriptId = FindYakuQueuedScriptId(gMissionData, this);
         if (scriptId != 0) {
             gModeMgr->func_v112(playerIndex, scriptId, this, 1);
@@ -68,7 +68,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
         gModeMgr->StartTalk(playerIndex, mTalkMessageId, this);
         return TRUE;
     }
-    if (gMissionState != 0) {
+    if (gMissionState != NULL) {
         scriptId = FindYakuMessageId(gMissionData, this);
         if (scriptId != 0) {
             gModeMgr->StartTalk(playerIndex, scriptId, this);

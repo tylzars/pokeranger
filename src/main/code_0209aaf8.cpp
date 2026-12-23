@@ -40,7 +40,7 @@ RegionBlock *AllocBgCharsBlock(u32 bgIndex, u32 size) {
         case 8:
         case 9:
         default:
-            return 0;
+            return NULL;
     }
 }
 

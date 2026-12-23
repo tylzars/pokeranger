@@ -92,7 +92,7 @@ u32 UploadSharedTextureFromStart(TextureVram *handle, s32 format, const void *te
     ref = FindTextureRefForward(&gTextureVramMgr, texels);
     if (ref == NULL) {
         ref = AllocTextureRefFromStart(gTextureVramMgr, size);
-        if (ref == 0) {
+        if (ref == NULL) {
             return 0;
         }
         UploadOrQueueTexture(handle, ref, format, texels, size, pieces, indexSize);
@@ -131,7 +131,7 @@ u32 UploadSharedPaletteFromStart(TextureVram *handle, const void *source, u32 si
     ref = FindPaletteRefForward(&gTextureVramMgr, source);
     if (ref == NULL) {
         ref = AllocPaletteRefFromStart(gTextureVramMgr, size);
-        if (ref == 0) {
+        if (ref == NULL) {
             return 0;
         }
         UploadOrQueuePalette(handle, ref, source, size);
@@ -167,7 +167,7 @@ u32 UploadSharedTextureFromEnd(TextureVram *handle, s32 format, const void *texe
     ref = FindTextureRefBackward(&gTextureVramMgr, texels);
     if (ref == NULL) {
         ref = AllocTextureRefFromEnd(gTextureVramMgr, size);
-        if (ref == 0) {
+        if (ref == NULL) {
             return 0;
         }
         UploadOrQueueTexture(handle, ref, format, texels, size, pieces, indexSize);
@@ -207,7 +207,7 @@ u32 UploadSharedPaletteFromEnd(TextureVram *handle, const void *source, u32 size
     ref = FindPaletteRefBackward(&gTextureVramMgr, source);
     if (ref == NULL) {
         ref = AllocPaletteRefFromEnd(gTextureVramMgr, size);
-        if (ref == 0) {
+        if (ref == NULL) {
             return 0;
         }
         UploadOrQueuePalette(handle, ref, source, size);

@@ -1422,12 +1422,12 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 maxLength) {
     DataFile data;
     CompressibleFile file;
     u8 *desc;
-    mKeyCursor = 0;
-    mPosCursor = 0;
-    mPosObj = 0;
-    mTextObj = 0;
-    mCursorFile = 0;
-    mPasswordCursorFile = 0;
+    mKeyCursor = NULL;
+    mPosCursor = NULL;
+    mPosObj = NULL;
+    mTextObj = NULL;
+    mCursorFile = NULL;
+    mPasswordCursorFile = NULL;
     mMaxLength = maxLength;
     ClearDataFile(&data);
     InitFile(&file);
@@ -1733,22 +1733,22 @@ ModeCommu::ModeCommu()
     u32 seed;
     s32 i;
     mRandom = 0;
-    mPasswordKeys = 0;
-    mPassword = 0;
+    mPasswordKeys = NULL;
+    mPassword = NULL;
     mBeaconStatus = 0;
     mDownloadTimer = 0;
-    mBeaconWork = 0;
-    mDataBuffer = 0;
+    mBeaconWork = NULL;
+    mDataBuffer = NULL;
     mDataSize = 0;
     mCartridgeReadOk = 0;
-    mWirelessWork = 0;
-    mReceiveBuffer = 0;
+    mWirelessWork = NULL;
+    mReceiveBuffer = NULL;
     mSendBuffer = 0;
     mPeerCount = 0;
     mWirelessRunning = 0;
-    mListNames = 0;
+    mListNames = NULL;
     mHasCartridgeDelivery = 0;
-    mPeerIds = 0;
+    mPeerIds = NULL;
     mEntryIndex = -1;
     mTimer = 0;
     mWeakLinkTimer = 0;
@@ -1773,7 +1773,7 @@ ModeCommu::ModeCommu()
     mSeqFadeFrameCount = 0;
     mDayCount = 0;
     mEggKind = 0;
-    mSaveCopy = 0;
+    mSaveCopy = NULL;
     mSaveEntryIndex = 0;
     mSaveRunning = 0;
     mHasAnyDelivery = 0;
@@ -1822,16 +1822,16 @@ ModeCommu::ModeCommu()
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1c00;
-    if (mMainBg1File == 0) {
+    if (mMainBg1File == NULL) {
         mMainBg1File = AllocBlock(0x3000);
     }
-    if (mMainBg3File == 0) {
+    if (mMainBg3File == NULL) {
         mMainBg3File = AllocBlock(0x4000);
     }
-    if (mSubBg0File == 0) {
+    if (mSubBg0File == NULL) {
         mSubBg0File = AllocBlock(0x4800);
     }
-    if (mSubBg1File == 0) {
+    if (mSubBg1File == NULL) {
         mSubBg1File = AllocBlock(0x3c00);
     }
     LoadMainBg2(0x00d50004);
@@ -2136,7 +2136,7 @@ FactoryBase *ModeCommu::UpdateMode() {
 
 void ModeCommu::DrawMode() {
     if (mBillboardCamera.SetupView() != FALSE) {
-        if (mPasswordKeys != 0) {
+        if (mPasswordKeys != NULL) {
             mPasswordKeys->Draw();
         }
         mCommuChars.Draw();
@@ -2156,7 +2156,7 @@ void ModeCommu::LoadMainBg2(u32 guideTextId) {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_rnet2.dat");
-    if (mMainBg2File == 0) {
+    if (mMainBg2File == NULL) {
         mMainBg2File = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mMainBg2File, 0);
@@ -2228,7 +2228,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
     vu16 y;
     ClearDataFile(&data);
     InitFile(&file);
-    if (gSubBgFileNames[index].mSubBg0Name != 0) {
+    if (gSubBgFileNames[index].mSubBg0Name != NULL) {
         z = 0;
         MIi_CpuClear16(z, mSubBg0ScreenMap, 0x1000);
         OpenCompressibleFile(&file, gSubBgFileNames[index].mSubBg0Name);
@@ -2241,7 +2241,7 @@ void ModeCommu::LoadSubBg0And1(s32 index) {
         InitBg(&mSubBg0, 4, 0x4000, 0x60, 0x800);
         SetupBg(&mSubBg0, desc, 4, 0, 0);
     }
-    if (gSubBgFileNames[index].mSubBg1Name != 0) {
+    if (gSubBgFileNames[index].mSubBg1Name != NULL) {
         y = 0;
         MIi_CpuClear16(y, mSubBg1ScreenMap, 0x1000);
         OpenCompressibleFile(&file, gSubBgFileNames[index].mSubBg1Name);
@@ -2267,7 +2267,7 @@ void ModeCommu::LoadSubBg2And3() {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_rnet4.dat");
-    if (mSubBg2File == 0) {
+    if (mSubBg2File == NULL) {
         mSubBg2File = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mSubBg2File, 0);
@@ -2279,7 +2279,7 @@ void ModeCommu::LoadSubBg2And3() {
     InitBg(&mSubBg2, 6, 0x4000, 0x20, 0x400);
     SetupBg(&mSubBg2, desc, 6, 0, 0);
     OpenCompressibleFile(&file, "mainmenu/menu_rnet_up.dat");
-    if (mSubBg3File == 0) {
+    if (mSubBg3File == NULL) {
         mSubBg3File = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mSubBg3File, 0);
@@ -2303,10 +2303,10 @@ void ModeCommu::LoadSubBgPalettes() {
     BgData *palette;
     ClearDataFile(&data);
     InitFile(&file);
-    if (mSubBg0Palettes == 0) {
+    if (mSubBg0Palettes == NULL) {
         mSubBg0Palettes = AllocBlock(0xc0);
     }
-    if (mSubBg1Palettes == 0) {
+    if (mSubBg1Palettes == NULL) {
         mSubBg1Palettes = AllocBlock(0xc0);
     }
     OpenCompressibleFile(&file, gMenuRnet5Up1DatName);
@@ -2511,7 +2511,7 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
     DataFile data;
     CompressibleFile file;
     CursorObjBase *button;
-    if (mRnetBase4File == 0) {
+    if (mRnetBase4File == NULL) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet_base4.dat");
@@ -2524,7 +2524,7 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
             FS_CloseFile(&file);
         }
     }
-    if (mConfirmButton == 0) {
+    if (mConfirmButton == NULL) {
         button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mConfirmButton = button;
         InitCursorObjWithWhitePalette(mConfirmButton, mRnetBase4Desc, 0, 2, 2, 1, 1);
@@ -2543,7 +2543,7 @@ void ModeCommu::InitStartButton() {
     DataFile data;
     CompressibleFile file;
     CursorObjBase *button;
-    if (mRnet6File == 0) {
+    if (mRnet6File == NULL) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet6.dat");
@@ -2556,7 +2556,7 @@ void ModeCommu::InitStartButton() {
             FS_CloseFile(&file);
         }
     }
-    if (mStartButton == 0) {
+    if (mStartButton == NULL) {
         button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mStartButton = button;
         InitCursorObjWithWhitePalette(mStartButton, mRnet6Desc, 0, 2, 2, 1, 1);
@@ -2569,7 +2569,7 @@ void ModeCommu::InitStartButton() {
         SetCursorObjParked(mStartButton, 0);
     }
     PrintStartButtonText();
-    if (mWirelessOnIcon != 0) {
+    if (mWirelessOnIcon != NULL) {
         SetObjParked(mWirelessOnIcon, 0);
         SetObjPriority(mWirelessOnIcon, 1);
         SetCursorObjFollowObj(mStartButton, mWirelessOnIcon, 31, 7);
@@ -2580,7 +2580,7 @@ void ModeCommu::InitDayCountObj() {
     DataFile data;
     CompressibleFile file;
     Obj *obj;
-    if (mRnet5File == 0) {
+    if (mRnet5File == NULL) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet5.dat");
@@ -2593,7 +2593,7 @@ void ModeCommu::InitDayCountObj() {
             FS_CloseFile(&file);
         }
     }
-    if (mDayCountObj == 0) {
+    if (mDayCountObj == NULL) {
         obj = new Obj(0);
         mDayCountObj = obj;
         SetObjDesc(mDayCountObj, mRnet5Desc, 0, 1);
@@ -2609,7 +2609,7 @@ void ModeCommu::InitRnet9UpObj() {
     DataFile data;
     CompressibleFile file;
     Obj *obj;
-    if (mRnet9UpFile == 0) {
+    if (mRnet9UpFile == NULL) {
         ClearDataFile(&data);
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/icon_rnet9_up.dat");
@@ -2622,7 +2622,7 @@ void ModeCommu::InitRnet9UpObj() {
             FS_CloseFile(&file);
         }
     }
-    if (mRnet9UpObj == 0) {
+    if (mRnet9UpObj == NULL) {
         obj = new Obj(32);
         mRnet9UpObj = obj;
         SetObjDesc(mRnet9UpObj, mRnet9UpDesc, 0, 1);
@@ -2635,7 +2635,7 @@ void ModeCommu::InitRnet9UpObj() {
 
 void ModeCommu::PlaceConfirmButton(s32 x, s32 y) {
     CursorObjBase *button = mConfirmButton;
-    if (button != 0) {
+    if (button != NULL) {
         y = y - mMainScrollY;
         if (y < 0) {
             y += 0x200;
@@ -2650,7 +2650,7 @@ void ModeCommu::PlaceConfirmButton(s32 x, s32 y) {
 void ModeCommu::PlaceStartButton() {
     CursorObjBase *button = mStartButton;
     s32 y;
-    if (button != 0) {
+    if (button != NULL) {
         y = 0x58 - mMainScrollY;
         if (y < 0) {
             y += 0x200;
@@ -2662,7 +2662,7 @@ void ModeCommu::PlaceStartButton() {
 void ModeCommu::PlaceDayCountObj() {
     Obj *obj = mDayCountObj;
     s32 y;
-    if (obj != 0) {
+    if (obj != NULL) {
         y = 0x84 - mMainScrollY;
         if (y < 0) {
             y += 0x200;
@@ -2677,7 +2677,7 @@ void ModeCommu::PlaceDayCountObj() {
 void ModeCommu::PlaceRnet9UpObj() {
     Obj *obj = mRnet9UpObj;
     s32 x;
-    if (obj != 0) {
+    if (obj != NULL) {
         x = 0x80 - mSubScrollX;
         if (x < 0) {
             x += 0x200;
@@ -2689,7 +2689,7 @@ void ModeCommu::PlaceRnet9UpObj() {
 void ModeCommu::PlaceAntennaIcon() {
     CommuAntennaObj *antennaIcon = mAntennaIcon;
     s32 x;
-    if (antennaIcon != 0 && antennaIcon->mVisible != 0) {
+    if (antennaIcon != NULL && antennaIcon->mVisible != 0) {
         x = 0xe4 - mSubScrollX;
         if (x < 0) {
             x += 0x200;
@@ -2703,8 +2703,8 @@ void ModeCommu::ReleaseMenuButtons() {
     CursorObjBase *button;
     for (i = 0; i < 3; i++) {
         button = mMenuButtons[i];
-        if (button != 0) {
-            if (button != 0) {
+        if (button != NULL) {
+            if (button != NULL) {
                 DestructWhitePaletteCursorObj(button);
                 ::operator delete(button);
             }
@@ -2718,8 +2718,8 @@ void ModeCommu::ReleaseListButtons() {
     CursorObjBase *button;
     for (i = 0; i < 5; i++) {
         button = mListButtons[i];
-        if (button != 0) {
-            if (button != 0) {
+        if (button != NULL) {
+            if (button != NULL) {
                 DestructWhitePaletteCursorObj(button);
                 ::operator delete(button);
             }
@@ -2730,53 +2730,53 @@ void ModeCommu::ReleaseListButtons() {
 
 void ModeCommu::ReleaseConfirmButton() {
     CursorObjBase *button = mConfirmButton;
-    if (button != 0) {
-        if (button != 0) {
+    if (button != NULL) {
+        if (button != NULL) {
             DestructWhitePaletteCursorObj(button);
             ::operator delete(button);
         }
-        mConfirmButton = 0;
+        mConfirmButton = NULL;
     }
-    if (mRnetBase4File != 0) {
+    if (mRnetBase4File != NULL) {
         FreeBlock(mRnetBase4File);
-        mRnetBase4File = 0;
+        mRnetBase4File = NULL;
     }
 }
 
 void ModeCommu::ReleaseStartButton() {
     CursorObjBase *button = mStartButton;
-    if (button != 0) {
-        if (button != 0) {
+    if (button != NULL) {
+        if (button != NULL) {
             DestructWhitePaletteCursorObj(button);
             ::operator delete(button);
         }
-        mStartButton = 0;
+        mStartButton = NULL;
     }
-    if (mRnet6File != 0) {
+    if (mRnet6File != NULL) {
         FreeBlock(mRnet6File);
-        mRnet6File = 0;
+        mRnet6File = NULL;
     }
 }
 
 void ModeCommu::ReleaseDayCountObj() {
-    if (mDayCountObj != 0) {
+    if (mDayCountObj != NULL) {
         delete mDayCountObj;
-        mDayCountObj = 0;
+        mDayCountObj = NULL;
     }
-    if (mRnet5File != 0) {
+    if (mRnet5File != NULL) {
         FreeBlock(mRnet5File);
-        mRnet5File = 0;
+        mRnet5File = NULL;
     }
 }
 
 void ModeCommu::ReleaseRnet9UpObj() {
-    if (mRnet9UpObj != 0) {
+    if (mRnet9UpObj != NULL) {
         delete mRnet9UpObj;
-        mRnet9UpObj = 0;
+        mRnet9UpObj = NULL;
     }
-    if (mRnet9UpFile != 0) {
+    if (mRnet9UpFile != NULL) {
         FreeBlock(mRnet9UpFile);
-        mRnet9UpFile = 0;
+        mRnet9UpFile = NULL;
     }
 }
 
@@ -2911,7 +2911,7 @@ void ModeCommu::PrintPasswordText(u16 *text) {
     vu16 z;
     u16 letter[2];
     s32 i;
-    if (mPasswordKeys != 0) {
+    if (mPasswordKeys != NULL) {
         SetTextBuffer(&mTextPrinter, 20, 2, mTextBuffer + 0xda0);
         SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
         SetTextColors(&mTextPrinter, 5, 6, 0);
@@ -3281,7 +3281,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
         case 1:
             for (i = 0; i < 3; i++) {
                 CursorObjBase *button = mMenuButtons[i];
-                if (button != 0) {
+                if (button != NULL) {
                     if (button->mDelayed != 0 || button->mMoving != 0) {
                         break;
                     }
@@ -3365,7 +3365,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             s32 parked = 1;
             for (i = 0; i < 3; i++) {
                 CursorObjBase *button = mMenuButtons[i];
-                if (button != 0) {
+                if (button != NULL) {
                     if (button->mDelayed != 0 || button->mMoving != 0) {
                         break;
                     }
@@ -3456,9 +3456,9 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
                     }
-                    if (mSaveCopy != 0) {
+                    if (mSaveCopy != NULL) {
                         ::operator delete(mSaveCopy);
-                        mSaveCopy = 0;
+                        mSaveCopy = NULL;
                     }
                     mStep = 15;
                     break;
@@ -3489,7 +3489,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             s32 parked = 1;
             for (i = 0; i < 3; i++) {
                 CursorObjBase *button = mMenuButtons[i];
-                if (button != 0) {
+                if (button != NULL) {
                     if (button->mDelayed != 0 || button->mMoving != 0) {
                         break;
                     }
@@ -3504,13 +3504,13 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
         }
     }
     UpdateMessageWindows(&mWindowMgr);
-    return 0;
+    return NULL;
 }
 
 // Runs the list of unlocked delivery missions: shows a picked one and starts it if confirmed.
 FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
     s32 rowsStill = 1;
-    if (mHaishinIcon != 0) {
+    if (mHaishinIcon != NULL) {
         UpdateMenuTitleIcon(mHaishinIcon);
     }
     switch (mStep) {
@@ -3519,7 +3519,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             s32 parked = 0;
             s32 offsetX = -0x56;
             s32 offsetY = 0;
-            if (mHaishinIcon == 0) {
+            if (mHaishinIcon == NULL) {
                 mHaishinIcon = new MenuTitleIcon;
                 LoadMenuTitleIcon(mHaishinIcon, "mainmenu/icon_haishin.dat");
                 SetObjPosition(&mHaishinIcon->mObj, 24, -0x20);
@@ -3528,7 +3528,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             }
             LoadSubBg0And1(1);
             PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50005));
-            if (mListNames == 0) {
+            if (mListNames == NULL) {
                 mListNames = (u16 **) AllocBlock(0x1c);
             }
             mListCount = 0;
@@ -3672,13 +3672,13 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                 }
                 ReleaseListButtons();
                 ShowCharacterObj(-1);
-                if (mListNames != 0) {
+                if (mListNames != NULL) {
                     FreeBlock(mListNames);
-                    mListNames = 0;
+                    mListNames = NULL;
                 }
-                if (mHaishinIcon != 0) {
+                if (mHaishinIcon != NULL) {
                     delete mHaishinIcon;
-                    mHaishinIcon = 0;
+                    mHaishinIcon = NULL;
                 }
                 SetState(COMMU_STATE_TOP_MENU);
             }
@@ -3693,7 +3693,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Waits for a delivery being broadcast until it is found, it fails or the player backs out.
@@ -3782,7 +3782,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Runs the screen showing a found delivery's text and asks whether to download it.
@@ -3800,7 +3800,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
         case 3:
             if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
-                if (info != 0) {
+                if (info != NULL) {
                     PrintMessageText(info->mDeliveryText);
                 }
                 SetCursorObjParked(mConfirmButton, 0);
@@ -3891,7 +3891,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Runs the download: fills the gauge as parts arrive, then checks the data or shows an error.
@@ -3987,7 +3987,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Reads a delivery from an inserted cartridge, checks it and asks before taking it.
@@ -4133,7 +4133,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // After a good cartridge read, fills the gauge and goes on to save the delivery; a bad read is an error.
@@ -4199,7 +4199,7 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 static inline void SetWindow0Planes(s32 planes, BOOL useEffect) {
@@ -4287,9 +4287,9 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
                     }
-                    if (mSaveCopy != 0) {
+                    if (mSaveCopy != NULL) {
                         ::operator delete(mSaveCopy);
-                        mSaveCopy = 0;
+                        mSaveCopy = NULL;
                     }
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
                     gMessageTextMgr->mText1 = mDeliveryText;
@@ -4315,7 +4315,7 @@ FactoryBase *ModeCommu::UpdateDeliverySaveState(s32 touchX, s32 touchY) {
             break;
     }
     UpdateMessageWindows(&mWindowMgr);
-    return 0;
+    return NULL;
 }
 
 // Warns of a weak link and waits for it to improve, giving up after two minutes.
@@ -4361,7 +4361,7 @@ FactoryBase *ModeCommu::UpdateWeakLinkState(s32 touchX, s32 touchY) {
             mStep = 4;
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Shows the error that occurred and returns to the title when the player goes on.
@@ -4405,7 +4405,7 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 FactoryBase *ModeCommu::UpdateSaveErrorState(s32 touchX, s32 touchY) {
@@ -4415,7 +4415,7 @@ FactoryBase *ModeCommu::UpdateSaveErrorState(s32 touchX, s32 touchY) {
                 if (IsSubScreenFadeDone(this)) {
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
-                        mMessageWindow = 0;
+                        mMessageWindow = NULL;
                     }
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x0a00;
                     LoadMainBg1("mainmenu/menu_saveblack.dat", 0, 0);
@@ -4438,7 +4438,7 @@ FactoryBase *ModeCommu::UpdateSaveErrorState(s32 touchX, s32 touchY) {
             break;
     }
     UpdateMessageWindows(&mWindowMgr);
-    return 0;
+    return NULL;
 }
 
 // Shows the eggs of the kind chosen for today until the player backs out or goes on to find a friend.
@@ -4522,7 +4522,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Waits, as the hosting side, for another player to connect and be ready.
@@ -4740,7 +4740,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Runs the list of ready peers, from which the player picks one.
@@ -4764,10 +4764,10 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                 QueueSubBgPalettes(2);
                 PrintTitleAndBody(12, mListCount);
                 mSubScrollState = SCROLL_STATE_IN;
-                if (mListNames == 0) {
+                if (mListNames == NULL) {
                     mListNames = (u16 **) AllocBlock(mListCount * 4);
                 }
-                if (mPeerIds == 0) {
+                if (mPeerIds == NULL) {
                     mPeerIds = (u32 *) AllocBlock(mListCount * 4);
                 }
                 // Show each peer by its ID written as text.
@@ -4851,13 +4851,13 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             if (rowsStill == 1) {
                 if (mSubScrollState == 0) {
                     ReleaseListButtons();
-                    if (mListNames != 0) {
+                    if (mListNames != NULL) {
                         FreeBlock(mListNames);
-                        mListNames = 0;
+                        mListNames = NULL;
                     }
-                    if (mPeerIds != 0) {
+                    if (mPeerIds != NULL) {
                         FreeBlock(mPeerIds);
-                        mPeerIds = 0;
+                        mPeerIds = NULL;
                     }
                     PrintTitleText(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
                     SetState(COMMU_STATE_PEER_CONFIRM);
@@ -4886,9 +4886,9 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
         case 11:
             firstRow = 0;
             for (i = 0; i < 4; i++) {
-                if (mListButtons != 0) {
+                if (mListButtons != NULL) {
                     button = mListButtons[(mScroll + i) % 5];
-                    if (button != 0) {
+                    if (button != NULL) {
                         if (button->mDelayed != 0 || button->mMoving != 0) {
                             rowsStill = firstRow;
                         }
@@ -4900,13 +4900,13 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             if (rowsStill == 1) {
                 if (mSubScrollState == 0) {
                     ReleaseListButtons();
-                    if (mListNames != 0) {
+                    if (mListNames != NULL) {
                         FreeBlock(mListNames);
-                        mListNames = 0;
+                        mListNames = NULL;
                     }
-                    if (mPeerIds != 0) {
+                    if (mPeerIds != NULL) {
                         FreeBlock(mPeerIds);
-                        mPeerIds = 0;
+                        mPeerIds = NULL;
                     }
                     PrintTitleText(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
                     ReturnToTopMenu();
@@ -4940,7 +4940,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 static inline void SetPeerConfirmWindow1Planes(s32 planes, BOOL useEffect) {
@@ -5157,7 +5157,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Sends the player's name and ID to the peer, and saves the stamp once it is marked as sent.
@@ -5286,9 +5286,9 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                         SetSaveErrorState();
                         break;
                     default:
-                        if (mSaveCopy != 0) {
+                        if (mSaveCopy != NULL) {
                             ::operator delete(mSaveCopy);
-                            mSaveCopy = 0;
+                            mSaveCopy = NULL;
                         }
                         mTimer = 30;
                         mStep = 10;
@@ -5394,7 +5394,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Runs password entry: type on the keys, check the text, then accept it or ask again.
@@ -5402,7 +5402,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
     BOOL done = FALSE;
     vu16 z;
     vu16 y;
-    if (mPasswordKeys != 0) {
+    if (mPasswordKeys != NULL) {
         done = mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
     switch (mStep) {
@@ -5496,7 +5496,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
         case 11:
             if (mBackButton->mPressTimer == 0 && mSubScrollState == 0) {
                 delete mPasswordKeys;
-                mPasswordKeys = 0;
+                mPasswordKeys = NULL;
                 FreeBlock(mPassword);
                 mCommuChars.SetAllStates(CHAR_STATE_ENTER);
                 reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
@@ -5505,12 +5505,12 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Plays the scene for an accepted password, filling the gauge before the save.
 FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
-    if (mPasswordKeys != 0) {
+    if (mPasswordKeys != NULL) {
         mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
     switch (mStep) {
@@ -5555,13 +5555,13 @@ FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
             }
             break;
     }
-    return 0;
+    return NULL;
 }
 
 // Records what the password earned and writes the save file.
 FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
     s32 saveResult;
-    if (mPasswordKeys != 0) {
+    if (mPasswordKeys != NULL) {
         mPasswordKeys->Update(mPassword, mMainScrollY, mSubScrollX);
     }
     switch (mStep) {
@@ -5617,9 +5617,9 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow)) {
                         delete mMessageWindow;
                     }
-                    if (mSaveCopy != 0) {
+                    if (mSaveCopy != NULL) {
                         ::operator delete(mSaveCopy);
-                        mSaveCopy = 0;
+                        mSaveCopy = NULL;
                     }
                     LoadMainBg1(gMenuRnet1DatName, 0, 7);
                     gMessageTextMgr->mText1 = gRecoverEggText;
@@ -5645,7 +5645,7 @@ FactoryBase *ModeCommu::UpdatePasswordSaveState(s32 touchX, s32 touchY) {
             break;
     }
     UpdateMessageWindows(&mWindowMgr);
-    return 0;
+    return NULL;
 }
 
 void ModeCommu::SetState(u8 state) {
@@ -5663,9 +5663,9 @@ void ModeCommu::SetErrorState(u8 errorIndex) {
 }
 
 void ModeCommu::SetSaveErrorState() {
-    if (mSaveCopy != 0) {
+    if (mSaveCopy != NULL) {
         ::operator delete(mSaveCopy);
-        mSaveCopy = 0;
+        mSaveCopy = NULL;
     }
     StartMainFadeToBlack(this, 60);
     StartSubFadeToBlack(this, 60);
@@ -5865,7 +5865,7 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
 }
 
 void ModeCommu::ShowCharacterObj(s32 deliveryIndex) {
-    if (mCharacterObj == 0) {
+    if (mCharacterObj == NULL) {
         mCharacterObj = new SubTextureObj();
     }
     if (mCharacterObj->mLoaded != 0) {
@@ -5885,7 +5885,7 @@ void ModeCommu::ShowCharacterObj(s32 deliveryIndex) {
 }
 
 void ModeCommu::PlaceCharacterObj() {
-    if (mCharacterObj != 0) {
+    if (mCharacterObj != NULL) {
         SetObjPosition(mCharacterObj, (0xcb - mSubScrollX) & 0x1ff, 0x4f);
     }
 }

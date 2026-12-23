@@ -50,7 +50,7 @@ void DrawLineStripWrapper(CaptureLine *line, LinePoint *points, s32 segmentCount
 }
 
 void DrawLineStripIfPoints(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 depth, u8 scrolls) {
-    if (points != 0) {
+    if (points != NULL) {
         DrawLineStrip(line, points, segmentCount, depth, scrolls);
     }
 }
@@ -157,7 +157,7 @@ void DrawLineLoops(CaptureLine *line) {
 
 static inline Vec3 GetLoopViewOrigin() {
     Vec3 zero;
-    if (gMapMgr->mCurrentMap != 0) {
+    if (gMapMgr->mCurrentMap != NULL) {
         return gMapMgr->mCurrentMap->mOrigin;
     }
     zero.z = 0;
@@ -178,7 +178,7 @@ BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCoun
     LinePoint *point;
     viewOrigin = GetLoopViewOrigin();
     insideCount = 0;
-    for (character = ((const MapMgr *) gMapMgr)->mCurrentMap->GetPokemonList()->mFirst; character != 0;
+    for (character = ((const MapMgr *) gMapMgr)->mCurrentMap->GetPokemonList()->mFirst; character != NULL;
          character = character->mNext) {
         if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
             (character->mFlags & COLLISION_FLAG_ENABLED) != 0 && character->mCaptureStarted == 0 &&

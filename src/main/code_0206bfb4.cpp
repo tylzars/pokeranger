@@ -69,7 +69,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     ownerRef.mCharacter = effect->mOwner.mCharacter;
     ownerRef.mSerial = effect->mOwner.mSerial;
     owner = ownerRefPtr->GetCharacter();
-    if (owner != 0) {
+    if (owner != NULL) {
         s32 kind = owner->GetCharacterKind();
         if (kind == 3 || kind == 4) {
             // Some species leave one effect of their own undrawn while a draw flag is set on them.
@@ -349,7 +349,7 @@ EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAr
     for (j = 0; j < mEmitterCount; j++) {
         mEmitters[j].mEffectId = 0;
     }
-    if (gMapMgr != 0) {
+    if (gMapMgr != NULL) {
         mRandom = &gMapMgr->mRandom;
     } else {
         mRandom = new SeededRandomState();
@@ -378,14 +378,14 @@ EffectMgr::~EffectMgr() {
 void UpdateEffectMgr(EffectMgr *mgr) {
     EffectControl *effect;
     EffectControl *nextEffect;
-    if (gEffectSequencePool != 0) {
+    if (gEffectSequencePool != NULL) {
         AdvanceEffectSequences(gEffectSequencePool, mgr);
     }
-    if (gPolygonEffectMgr != 0) {
+    if (gPolygonEffectMgr != NULL) {
         UpdatePolygonEffects(gPolygonEffectMgr);
     }
     AdvanceEffectEmitters(mgr);
-    for (effect = mgr->mActiveList; effect != 0; effect = nextEffect) {
+    for (effect = mgr->mActiveList; effect != NULL; effect = nextEffect) {
         nextEffect = effect->mNextEffect;
         AdvanceActiveEffect(effect);
         if (effect->mState == EFFECT_STATE_ENDED) {
@@ -402,7 +402,7 @@ void UpdateEffectMgr(EffectMgr *mgr) {
 void AdvanceAllEffectsAtPlayRate(EffectMgr *mgr) {
     EffectControl *effect;
     EffectControl *lastEffect = 0;
-    for (effect = mgr->mActiveList; effect != 0; effect = effect->mNextEffect) {
+    for (effect = mgr->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         AdvanceEffectAtPlayRate(effect);
         lastEffect = effect;
     }
@@ -411,10 +411,10 @@ void AdvanceAllEffectsAtPlayRate(EffectMgr *mgr) {
 
 void DrawAllEffects(EffectMgr *mgr, s32 tint) {
     EffectControl *effect;
-    for (effect = mgr->mLastActive; effect != 0; effect = effect->mPrevEffect) {
+    for (effect = mgr->mLastActive; effect != NULL; effect = effect->mPrevEffect) {
         DrawEffect(effect, tint);
     }
-    if (gPolygonEffectMgr != 0) {
+    if (gPolygonEffectMgr != NULL) {
         AddPolygonEffectsToZSort(gPolygonEffectMgr);
     }
 }

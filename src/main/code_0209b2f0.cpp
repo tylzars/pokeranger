@@ -1283,7 +1283,7 @@ static inline ScreenPixel MakeScreenPixel(EnumInt y, s32 x) {
 // Walks the character to the point two units behind its heading
 s32 ScriptThread::ScriptWalkCharacterBack(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != 0) {
+    if (character != NULL) {
         s32 heading = character->GetHeading() + 0x3244;
         Vec3 direction;
         __clear(&direction, 12);
@@ -1303,7 +1303,7 @@ s32 ScriptThread::ScriptWalkCharacterBack(s32) {
 // Walks the character two units ahead along its heading
 s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != 0) {
+    if (character != NULL) {
         s32 heading = character->GetHeading();
         Vec3 direction;
         __clear(&direction, 12);
@@ -1323,7 +1323,7 @@ s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
 // The script stays on this command until the control is done
 s32 ScriptThread::ScriptWaitCharacterControl(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != 0) {
+    if (character != NULL) {
         if (character->IsControlDone() == FALSE) {
             return 1;
         }
@@ -1333,7 +1333,7 @@ s32 ScriptThread::ScriptWaitCharacterControl(s32) {
 
 s32 ScriptThread::ScriptSetCharacterControlWait(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != 0) {
+    if (character != NULL) {
         SetWaitControl(gCharacterMgr, character);
     }
     return 3;
@@ -1341,7 +1341,7 @@ s32 ScriptThread::ScriptSetCharacterControlWait(s32) {
 
 s32 ScriptThread::ScriptHideCharacter(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != 0) {
+    if (character != NULL) {
         character->mCharacterFlags = character->mCharacterFlags | CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
         SetCharacterScriptHidden(character, 1);
     }
@@ -1350,7 +1350,7 @@ s32 ScriptThread::ScriptHideCharacter(s32) {
 
 s32 ScriptThread::ScriptShowCharacter(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != 0) {
+    if (character != NULL) {
         character->mCharacterFlags = character->mCharacterFlags & ~CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
         SetCharacterScriptHidden(character, 0);
     }
@@ -1359,7 +1359,7 @@ s32 ScriptThread::ScriptShowCharacter(s32) {
 
 s32 ScriptThread::ScriptIsCharacterHidden(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != 0) {
+    if (character != NULL) {
         if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
             BOOL isHidden = character->IsHiddenOutOfPlay();
             mStack[++mStackTop] = isHidden;
@@ -1378,7 +1378,7 @@ s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
     s32 characterId = mStack[mStackTop--];
     s32 isOnScreen = 0;
     Character *character = FindCharacter(gCharacterMgr, characterId);
-    if (character != 0 && (character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
+    if (character != NULL && (character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
         Map *map = character->mAccessMap;
         Vec3 *position = character->GetPosition();
         SetFlagIfOnScreen(MakeScreenPixel((EnumInt) (((position->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
@@ -3004,7 +3004,7 @@ s32 ScriptThread::ScriptGetPartnerSpecies(s32) {
 
 s32 ScriptThread::ScriptGetOwnerIndex(s32) {
     Character *owner = mOwner.GetCharacter();
-    if (owner != 0) {
+    if (owner != NULL) {
         Character *ownerAgain = mOwner.GetCharacter();
         mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, ownerAgain);
     } else {
@@ -5131,7 +5131,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         request.mPosition = *leader->GetPosition();
         request.mSpawnMapId = 0;
         request.mSpawnId = -1;
-        request.mSourcePokemon = 0;
+        request.mSourcePokemon = NULL;
         request.mKind = 1;
         request.mPartyIndex = mPartyIndex;
         request.mUnk_2a = 0;
@@ -5184,7 +5184,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 request.mPosition = *character->GetPosition();
                 request.mSpawnMapId = character->GetSpawnMapId();
                 request.mSpawnId = character->GetSpawnId();
-                request.mSourcePokemon = 0;
+                request.mSourcePokemon = NULL;
                 request.mKind = 1;
                 request.mPartyIndex = mPartyIndex;
                 request.mUnk_2a = 0;
@@ -5400,9 +5400,9 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
 }
 
 inline MapFgmHandle::MapFgmHandle() {
-    mList = 0;
-    mPrevHandle = 0;
-    mNextHandle = 0;
+    mList = NULL;
+    mPrevHandle = NULL;
+    mNextHandle = NULL;
     mVolume = 127;
 }
 

@@ -86,7 +86,7 @@ s32 LoadMissionFile(MissionData *missionData) {
         }
         if (loaded == 0) {
             char *slash = strchr(missionData->mFilePath, 0x2f);
-            strcpy(name, slash != 0 ? slash + 1 : missionData->mFilePath);
+            strcpy(name, slash != NULL ? slash + 1 : missionData->mFilePath);
             saveSize = GetSaveFileSize(gSaveFileMgr, name);
             if (saveSize == 0) {
                 missionData->mMissionFile = (u8 *) AllocBlock(0x20);
@@ -135,10 +135,10 @@ s32 LoadMissionFile(MissionData *missionData) {
         missionData->mPointList = FindDataFileEntry(&dataFile, "pointlist");
         missionData->mEventList = FindDataFileEntry(&dataFile, "eventlist");
         listEnd = FindDataFileEntry(&dataFile, "eventlistend");
-        missionData->mEventCount = listEnd != 0 ? (listEnd - missionData->mEventList) / 0x58 : 0;
+        missionData->mEventCount = listEnd != NULL ? (listEnd - missionData->mEventList) / 0x58 : 0;
         missionData->mNpcList = FindDataFileEntry(&dataFile, "npclist");
         listEnd = FindDataFileEntry(&dataFile, "npclistend");
-        missionData->mNpcCount = listEnd != 0 ? (listEnd - missionData->mNpcList) / 0x5c : 0;
+        missionData->mNpcCount = listEnd != NULL ? (listEnd - missionData->mNpcList) / 0x5c : 0;
         listCount = missionData->mNpcCount;
         // Older NPC lists have shorter records; the layout is guessed from which record sizes fit.
         if (listCount != 0) {
@@ -304,16 +304,16 @@ s32 LoadMissionFile(MissionData *missionData) {
         missionData->mNpcParams = FindDataFileEntry(&dataFile, "npcparam");
         missionData->mMissionTricks = FindDataFileEntry(&dataFile, "missiontrick");
         listEnd = FindDataFileEntry(&dataFile, "missiontrickend");
-        missionData->mMissionTrickCount = listEnd != 0 ? (listEnd - missionData->mMissionTricks) / 0x30 : 0;
+        missionData->mMissionTrickCount = listEnd != NULL ? (listEnd - missionData->mMissionTricks) / 0x30 : 0;
         missionData->mMissionScores = FindDataFileEntry(&dataFile, "missionscore");
         listEnd = FindDataFileEntry(&dataFile, "missionscoreend");
-        missionData->mMissionScoreCount = listEnd != 0 ? (listEnd - missionData->mMissionScores) / 0x10 : 0;
+        missionData->mMissionScoreCount = listEnd != NULL ? (listEnd - missionData->mMissionScores) / 0x10 : 0;
         missionData->mMapEvents = FindDataFileEntry(&dataFile, "mapevent");
         listEnd = FindDataFileEntry(&dataFile, "mapeventend");
-        missionData->mMapEventCount = listEnd != 0 ? (listEnd - missionData->mMapEvents) / 0x3c : 0;
+        missionData->mMapEventCount = listEnd != NULL ? (listEnd - missionData->mMapEvents) / 0x3c : 0;
         missionData->mYakuMessages = FindDataFileEntry(&dataFile, "yakumsg");
         listEnd = FindDataFileEntry(&dataFile, "yakumsgend");
-        missionData->mYakuMessageCount = listEnd != 0 ? (listEnd - missionData->mYakuMessages) / 0x40 : 0;
+        missionData->mYakuMessageCount = listEnd != NULL ? (listEnd - missionData->mYakuMessages) / 0x40 : 0;
         missionData->mLoadedData = (MissionDataView *) &missionData->mMissionInfo;
     }
     return result;

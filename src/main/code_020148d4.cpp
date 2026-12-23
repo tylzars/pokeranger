@@ -1987,7 +1987,7 @@ void Party::CutTrailLoops() {
             s32 isValid = notValid;
             u32 serial;
             TrailPoint *point = mMembers[j].mTrailTarget.mPoint;
-            if (point != 0) {
+            if (point != NULL) {
                 serial = mMembers[j].mTrailTarget.mSerial;
                 if (serial == point->mSerial) {
                     isValid = 1;
@@ -2074,7 +2074,7 @@ void Party::CutTrailLoops() {
         for (k = 0; k < memberCount; k++) {
             stillValid = 0;
             TrailPoint *targetPoint = mMembers[k].mTrailTarget.mPoint;
-            if (targetPoint != 0) {
+            if (targetPoint != NULL) {
                 u32 pointSerial = mMembers[k].mTrailTarget.mSerial;
                 if (pointSerial == targetPoint->mSerial) {
                     stillValid = 1;
@@ -2118,7 +2118,7 @@ void Party::CutTrailLoops() {
                         }
                         if (targetSerials[k] == mTrail[stepSlot].mSerial) {
                             mMembers[k].mTrailTarget.mPoint = GetPartyTrailSlot(this, stepSlot);
-                            if (GetPartyTrailSlot(this, stepSlot) != 0) {
+                            if (GetPartyTrailSlot(this, stepSlot) != NULL) {
                                 mMembers[k].mTrailTarget.mSerial = mTrail[stepSlot].mSerial;
                                 mMembers[k].mTrailTarget.mHeadDistance = mTrail[stepSlot].mHeadDistance;
                                 position = &GetPartyTrailSlot(this, stepSlot)->mPosition;
@@ -2381,7 +2381,7 @@ BOOL GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 unused, u8 gro
     TrailTarget *trailTarget = &party->mMembers[member].mTrailTarget;
     spacingOrValid = 0;
     TrailPoint *point = trailTarget->mPoint;
-    if (point != 0) {
+    if (point != NULL) {
         if (trailTarget->mSerial == point->mSerial) {
             spacingOrValid = 1;
         }
@@ -2461,7 +2461,7 @@ BOOL Party::IsMemberTrailClear(s32 member) {
     }
     s32 isValid = 0;
     TrailPoint *point = mMembers[member].mTrailTarget.mPoint;
-    if (point != 0) {
+    if (point != NULL) {
         u32 serial = mMembers[member].mTrailTarget.mSerial;
         if (serial == point->mSerial) {
             isValid = 1;
@@ -2491,7 +2491,7 @@ BOOL Party::CanMemberSkipAhead(s32 member) {
     }
     s32 isValid = 0;
     TrailPoint *point = mMembers[member].mTrailTarget.mPoint;
-    if (point != 0) {
+    if (point != NULL) {
         u32 serial = mMembers[member].mTrailTarget.mSerial;
         if (serial == point->mSerial) {
             isValid = 1;
@@ -2506,7 +2506,7 @@ BOOL Party::CanMemberSkipAhead(s32 member) {
                 if ((flags & TRAIL_POINT_JUMP) == 0 && (flags & TRAIL_POINT_LADDER) == 0) {
                     canSkip = 1;
                     Character *character = mMembers[member].mCharacter.GetCharacter();
-                    if (character != 0) {
+                    if (character != NULL) {
                         if (character->IsPointInView(&point->mPosition, character->mViewExtent)) {
                             canSkip = 0;
                         }
@@ -2547,7 +2547,7 @@ void Party::SkipMemberAhead(s32 member) {
     }
     s32 isValid = 0;
     TrailPoint *point = mMembers[member].mTrailTarget.mPoint;
-    if (point != 0) {
+    if (point != NULL) {
         u32 serial = mMembers[member].mTrailTarget.mSerial;
         if (serial == point->mSerial) {
             isValid = 1;
@@ -2562,7 +2562,7 @@ void Party::SkipMemberAhead(s32 member) {
             newer = newer->mNewer;
         }
         mMembers[member].mTrailTarget.mPoint = newer;
-        if (newer != 0) {
+        if (newer != NULL) {
             mMembers[member].mTrailTarget.mSerial = newer->mSerial;
             mMembers[member].mTrailTarget.mHeadDistance = newer->mHeadDistance;
             Vec3 *position = &newer->mPosition;
@@ -2592,7 +2592,7 @@ void UpdateTrailTargets(Party *party) {
             wanted = i * party->mSpacing;
             s32 isValid = 0;
             TrailPoint *point = member->mTrailTarget.mPoint;
-            if (point != 0) {
+            if (point != NULL) {
                 u32 serial = member->mTrailTarget.mSerial;
                 if (serial == point->mSerial) {
                     isValid = one;
@@ -2620,7 +2620,7 @@ void UpdateTrailTargets(Party *party) {
                     s32 jumpFlag = *flags & TRAIL_POINT_JUMP;
                     if (jumpFlag != 0 && distance > newerDistance) {
                         member->mTrailTarget.mPoint = newer;
-                        if (newer != 0) {
+                        if (newer != NULL) {
                             member->mTrailTarget.mSerial = newer->mSerial;
                             member->mTrailTarget.mHeadDistance = newer->mHeadDistance;
                             position = &newer->mPosition;
@@ -2631,7 +2631,7 @@ void UpdateTrailTargets(Party *party) {
                         if (member->mGroundBound == 0 || (jumpFlag == 0 && (newer->mFlags & TRAIL_POINT_LADDER) == 0)) {
                             if (isPokemon != 0 || distance < 0x2000) {
                                 member->mTrailTarget.mPoint = newer;
-                                if (newer != 0) {
+                                if (newer != NULL) {
                                     member->mTrailTarget.mSerial = newer->mSerial;
                                     member->mTrailTarget.mHeadDistance = newer->mHeadDistance;
                                     position = &newer->mPosition;
@@ -2645,7 +2645,7 @@ void UpdateTrailTargets(Party *party) {
             } else if (member->mSnapToHead != 0) {
                 TrailPoint *newest = GetTrailPointBack(party, 0);
                 member->mTrailTarget.mPoint = newest;
-                if (newest != 0) {
+                if (newest != NULL) {
                     member->mTrailTarget.mSerial = newest->mSerial;
                     member->mTrailTarget.mHeadDistance = newest->mHeadDistance;
                     Vec3 *position = &newest->mPosition;
@@ -2659,7 +2659,7 @@ void UpdateTrailTargets(Party *party) {
                     wanted = member->mTrailTarget.mHeadDistance;
                 }
                 member->mTrailTarget.mPoint = oldest;
-                if (oldest != 0) {
+                if (oldest != NULL) {
                     member->mTrailTarget.mSerial = oldest->mSerial;
                     member->mTrailTarget.mHeadDistance = oldest->mHeadDistance;
                     Vec3 *position = &oldest->mPosition;
@@ -2670,7 +2670,7 @@ void UpdateTrailTargets(Party *party) {
                     TrailPoint *stepPoint = GetTrailPointBack(party, j);
                     if (stepPoint->mHeadDistance > wanted) {
                         member->mTrailTarget.mPoint = stepPoint;
-                        if (stepPoint != 0) {
+                        if (stepPoint != NULL) {
                             member->mTrailTarget.mSerial = stepPoint->mSerial;
                             member->mTrailTarget.mHeadDistance = stepPoint->mHeadDistance;
                             Vec3 *position = &stepPoint->mPosition;
@@ -2735,7 +2735,7 @@ BOOL AreFollowerControlsDone(Party *party) {
     for (; i < count; i++) {
         if (party->mMembers[i].mRecalled == 0) {
             Player *follower = GetMemberCharacter(party, i);
-            if (follower != 0) {
+            if (follower != NULL) {
                 Vec3 offset;
                 Vec3 followerPos;
                 Vec3 *followerPosPtr;
@@ -2748,7 +2748,7 @@ BOOL AreFollowerControlsDone(Party *party) {
                 followerPos.z = followerPosPtr->z;
                 SubtractFromVec(&offset, followerPos);
                 if (GetVecLengthXZ(&offset) >= 0x1000) {
-                    if (follower->mControl == 0) {
+                    if (follower->mControl == NULL) {
                         return TRUE;
                     }
                     if (follower->IsControlDone() == FALSE) {
@@ -2795,7 +2795,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
         for (i = 1; i < party->mMemberCount; i++) {
             if (party->mMembers[i].mRecalled == 0) {
                 Player *memberCharacter = GetMemberCharacter(party, i);
-                if (memberCharacter != 0) {
+                if (memberCharacter != NULL) {
                     Vec3 offset;
                     Vec3 followerPos;
                     Vec3 *followerPosPtr;
@@ -2823,7 +2823,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
         for (i = 1; i < party->mMemberCount; i++) {
             if (party->mMembers[i].mRecalled == 0) {
                 Player *memberCharacter = GetMemberCharacter(party, i);
-                if (memberCharacter != 0) {
+                if (memberCharacter != NULL) {
                     SetRunControl(gCharacterMgr, memberCharacter, &target);
                 }
             }
@@ -2837,7 +2837,7 @@ void ReturnRecalledFollowers(Party *party) {
     u32 i;
     Player *leader = GetMemberCharacter(party, 0);
     Vec3 *sourcePos;
-    if (leader != 0) {
+    if (leader != NULL) {
         sourcePos = leader->GetPosition();
         leaderPos.x = sourcePos->x;
         leaderPos.y = sourcePos->y;
@@ -2940,7 +2940,7 @@ void SetMenuStatus(Party *party) {
 void ModeBase::FillSaveData(SaveData *save) {}
 
 void ModeMgr::FillSaveData(SaveData *save) {
-    if (mCurrentMode != 0) {
+    if (mCurrentMode != NULL) {
         mCurrentMode->FillSaveData(save);
     }
 }

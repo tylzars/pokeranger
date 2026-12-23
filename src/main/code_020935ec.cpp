@@ -37,28 +37,28 @@
 #pragma thumb off
 
 s32 Yakumono::GetShownKind() {
-    if (mListEntry != 0 && mListEntry->mSpecies != 0) {
+    if (mListEntry != NULL && mListEntry->mSpecies != 0) {
         return 3;
     }
     return GetCharacterKind();
 }
 
 s32 Yakumono::GetShownId() {
-    if (mListEntry != 0 && mListEntry->mSpecies != 0) {
+    if (mListEntry != NULL && mListEntry->mSpecies != 0) {
         return mListEntry->mSpecies;
     }
     return GetCharacterId();
 }
 
 s32 Yakumono::GetZukanNo() {
-    if (mListEntry != 0 && mListEntry->mSpecies != 0) {
+    if (mListEntry != NULL && mListEntry->mSpecies != 0) {
         return gPokemonDataTable->mEntries[mListEntry->mSpecies].mRecord->mSpeciesNo;
     }
     return GetNoInKind();
 }
 
 s32 Yakumono::GetMapIconKind() {
-    if (IsCharacterShownOnMap(this) != FALSE && mListEntry != 0) {
+    if (IsCharacterShownOnMap(this) != FALSE && mListEntry != NULL) {
         switch (mListEntry->mMapIconKind) {
             case 1:
                 if (mListEntry->mSpecies != 0) {
@@ -81,7 +81,7 @@ s32 Yakumono::GetMapIconKind() {
 }
 
 BOOL Yakumono::HasMapIcon() {
-    if (mListEntry != 0 && mListEntry->mMapIconKind != 0) {
+    if (mListEntry != NULL && mListEntry->mMapIconKind != 0) {
         return TRUE;
     }
     return FALSE;
@@ -91,7 +91,7 @@ BOOL Yakumono::HasMapIcon() {
 #pragma thumb off
 
 BOOL HasYakumonoSegmentChain(Yakumono *yakumono) {
-    return yakumono->mSegmentChain != 0;
+    return yakumono->mSegmentChain != NULL;
 }
 #pragma thumb on
 
@@ -100,7 +100,7 @@ BOOL HasYakumonoSegmentChain(Yakumono *yakumono) {
 static inline BOOL HasYakumonoExtras(Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
-    if (info != 0) {
+    if (info != NULL) {
         if (info->mExtraKind == 1) {
             result = 1;
         }
@@ -111,7 +111,7 @@ static inline BOOL HasYakumonoExtras(Yakumono *yakumono) {
 static inline BOOL IsStartSelfSpawning(Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = *(YakumonoListEntry *const *) &yakumono->mListEntry;
-    if (info != 0) {
+    if (info != NULL) {
         if (info->mAutoReacts != 0) {
             result = 1;
         }
@@ -129,7 +129,8 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
     s32 i;
     s32 j;
     s32 z;
-    if (yakumono->mListEntry != 0 && yakumono->mListEntry->mExtraKind != 4 && yakumono->mListEntry->mExtraKind == 5) {
+    if (yakumono->mListEntry != NULL && yakumono->mListEntry->mExtraKind != 4 &&
+        yakumono->mListEntry->mExtraKind == 5) {
         Vec3 start = *yakumono->GetPosition();
         yakumono->mSegmentChain = new SegmentChain((Pokemon *) yakumono, 119);
         if (yakumono->mSegmentChain->mData != 0) {
@@ -170,7 +171,7 @@ static inline Map *FindYakumonoMap(Yakumono *yakumono) {
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
 // Fills the spawn slots: a weighted pick where the map object lists choices, else a fixed species
@@ -178,10 +179,10 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
     MapObjectSpawnView *spawn;
     s32 i;
     s32 k;
-    spawn = 0;
+    spawn = NULL;
     if (yakumono->mSpawnId != -1) {
         Map *map = yakumono->MapAccess::mAccessMap;
-        if (map == 0) {
+        if (map == NULL) {
             map = FindYakumonoMap(yakumono);
         }
         spawn = FindMapObjectSpawn(map, yakumono->mSpawnId);
@@ -193,10 +194,10 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
         yakumono->mReactionSpawns[i].mDirection = 0;
         yakumono->mReactionSpawns[i].mUnk_1b = 0;
         yakumono->mReactionSpawns[i].mStartKind = 0;
-        if (yakumono->mListEntry != 0) {
+        if (yakumono->mListEntry != NULL) {
             YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
             if (action->mSpawnsPokemon != 0) {
-                if (spawn != 0 && spawn->mOption != 0) {
+                if (spawn != NULL && spawn->mOption != NULL) {
                     YakumonoSpawnTable *table = &spawn->mOption[i];
                     if (table->mEntryCount != 0 && (u32) table->mEntries > 0x2000000) {
                         s32 roll = RandomBelow(&gMapMgr->mRandom, table->mTotalWeight);
@@ -226,7 +227,7 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                     if (yakumono->MapAccess::mAccessMap != 0) {
                         u16 speciesNo = record->mSpeciesNo;
                         u8 *speciesNoCounts = yakumono->MapAccess::mAccessMap->mSpeciesNoCaptureCounts;
-                        if (speciesNoCounts != 0) {
+                        if (speciesNoCounts != NULL) {
                             speciesNoCounts[speciesNo] &= 1;
                         }
                     }
@@ -244,7 +245,7 @@ void Yakumono::UpdateMoveInput() {
 
 void StartYakumonoSpawnAction(Yakumono *yakumono) {
     s32 i;
-    if (yakumono->mState == YAKUMONO_STATE_REST && yakumono->mListEntry != 0 && yakumono->mYakumonoData != 0) {
+    if (yakumono->mState == YAKUMONO_STATE_REST && yakumono->mListEntry != NULL && yakumono->mYakumonoData != NULL) {
         if (IsStartSelfSpawning(yakumono) != FALSE) {
             for (i = 0; i < 4; i++) {
                 YakumonoReaction *action = &yakumono->mListEntry->mReactions[i];
@@ -337,7 +338,7 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
             if (i < 3) {
                 billboard = CreateBillboard(gBillboardPool, yakumono->mObjDescs[0]);
                 yakumono->mScatterBillboards[i] = billboard;
-                if (billboard != 0) {
+                if (billboard != NULL) {
                     s32 percent;
                     s32 scale;
                     Vec3 scaleVec;
@@ -369,7 +370,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
     if (HasYakumonoExtras(yakumono) != FALSE && (yakumono->mCharacterFlags & CHARACTER_FLAG_ANIM_ADVANCES) != 0) {
         for (i = 0; i < 3; i++) {
             Billboard *billboard = yakumono->mScatterBillboards[i];
-            if (billboard != 0) {
+            if (billboard != NULL) {
                 AdvanceBillboardAnim(billboard);
                 if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mData) != FALSE) {
                     Vec3 position = *yakumono->GetPosition();
@@ -407,7 +408,7 @@ void RecordPlayerYakumonoReaction(Yakumono *yakumono, s32 partyIndex) {
     }
     player = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]];
     NopRecordYakumonoReaction(player, yakumono->GetNoInKind());
-    if (yakumono->mYakumonoData != 0 && yakumono->mYakumonoData->mSecondYakumonoId != 0) {
+    if (yakumono->mYakumonoData != NULL && yakumono->mYakumonoData->mSecondYakumonoId != 0) {
         NopRecordYakumonoReaction(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]],
                                   yakumono->mYakumonoData->mSecondYakumonoId);
     }

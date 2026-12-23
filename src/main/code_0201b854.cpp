@@ -70,7 +70,7 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
             return TRUE;
         }
     }
-    if (missionState->mLoadedData != 0 && missionState->mLoadedData->mEventCount != 0) {
+    if (missionState->mLoadedData != NULL && missionState->mLoadedData->mEventCount != 0) {
         mapId = map->mMapId;
         *(Unk02040480A *) &mapOrigin = *(Unk02040480A *) &map->mOrigin;
         origin = &mapOrigin;
@@ -118,7 +118,7 @@ BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, V
     mapId = map->mMapId;
     Vec3 mapOrigin = map->mOrigin;
     origin = &mapOrigin;
-    if (missionState->mLoadedData != 0 && missionState->mLoadedData->mEventCount != 0) {
+    if (missionState->mLoadedData != NULL && missionState->mLoadedData->mEventCount != 0) {
         trigger = missionState->mLoadedData->mEventList;
         for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {
             if (trigger->mMapId == mapId && AreTriggerConditionsMet(missionState, trigger) &&
@@ -163,7 +163,7 @@ Vec3 FindStartPosition(Map *map) {
     s32 j;
     s32 recordCount;
 
-    recordCount = map->mCollHeader != 0 ? map->mCollHeader->mRecordCount : 0;
+    recordCount = map->mCollHeader != NULL ? map->mCollHeader->mRecordCount : 0;
     while (recordCount > 1) {
         result = GetMapRecordPosition(map, map->GetMapRecord(1));
         return result;
@@ -276,7 +276,7 @@ MissionData::MissionData() {
         LoadDataFileData(&dataFile, bytes, size);
         mScenarioList = (ScenarioListEntry *) FindDataFileEntry(&dataFile, "scenariolist");
         maximum = (u32 *) FindDataFileEntry(&dataFile, "max");
-        if (maximum != 0) {
+        if (maximum != NULL) {
             mMissionMax = *maximum - 0x1000;
         }
     }
@@ -319,7 +319,7 @@ void DeleteDeliveryMission(MissionData *missionData) {
 
     if (missionData->mMissionId >= DELIVERY_MISSION_FIRST_ID && missionData->mMissionId <= DELIVERY_MISSION_LAST_ID) {
         slash = strchr(missionData->mFilePath, 0x2f);
-        strcpy(name, slash != 0 ? slash + 1 : missionData->mFilePath);
+        strcpy(name, slash != NULL ? slash + 1 : missionData->mFilePath);
         EraseSaveFile(gSaveFileMgr, name);
         gGameData->ClearDeliveryMission(missionData->mMissionId);
         SetDeliveryMissionNew(gGameData, missionData->mMissionId, 0);

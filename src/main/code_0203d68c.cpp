@@ -325,7 +325,7 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         StopEffectBySerial(&mAccessMap->mEffectMgr, &mClipEffect);
         EffectEmitter *cleared = NULL;
         mClipEffect.mEmitter = cleared;
-        if (cleared != 0) {
+        if (cleared != NULL) {
             mClipEffect.mSerial = cleared->mSerial;
         } else {
             mClipEffect.mSerial = (s32) cleared;

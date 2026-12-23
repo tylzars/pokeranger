@@ -3,5 +3,5 @@
 #pragma thumb on
 
 RegionBlock::RegionBlock() {
-    mNode = 0;
+    mNode = NULL;
 }

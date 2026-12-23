@@ -104,7 +104,7 @@ static const DragonFireTiming gDragonFireTimingTable[9] = {
 
 inline MapFgmHandle::MapFgmHandle() {
     mList = NULL;
-    mPrevHandle = 0;
+    mPrevHandle = NULL;
     mNextHandle = NULL;
     mVolume = 0x7f;
 }
@@ -1476,7 +1476,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mSpawnMapId = map->mMapId;
         spawn.mSpawnId = -1;
         spawn.mPartyIndex = 1;
-        spawn.mSourcePokemon = 0;
+        spawn.mSourcePokemon = NULL;
         spawn.mUnk_2a = 0;
         laplace = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, map);
     } else {

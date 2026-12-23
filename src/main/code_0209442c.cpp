@@ -41,9 +41,9 @@
 #pragma thumb off
 
 inline MapFgmHandle::MapFgmHandle() {
-    mList = 0;
-    mPrevHandle = 0;
-    mNextHandle = 0;
+    mList = NULL;
+    mPrevHandle = NULL;
+    mNextHandle = NULL;
     mVolume = 127;
 }
 
@@ -82,14 +82,14 @@ char *gCharacterObjDescNames[8] = {gYakumonoStandObjDescName,   "stand_abilityOb
                                    gYakumonoHoverObjDescName,   "hover_standObjDesc"};
 
 MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId) {
-    if (map != 0 && map->mSpawnMgr != 0) {
+    if (map != NULL && map->mSpawnMgr != NULL) {
         return (MapObjectSpawnView *) GetObjectSpawn(map->mSpawnMgr, spawnId);
     }
-    return 0;
+    return NULL;
 }
 
 BOOL IsMapSpawnYakumono(Map *map, s32 spawnId) {
-    if (spawnId != -1 && map->mSpawnMgr != 0) {
+    if (spawnId != -1 && map->mSpawnMgr != NULL) {
         return IsYakumonoSpawn(map->mSpawnMgr, spawnId);
     }
     return FALSE;
@@ -106,7 +106,7 @@ inline YakumonoCommandRunner::YakumonoCommandRunner() {
 static inline BOOL IsInitSelfSpawning(const Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
-    if (info != 0) {
+    if (info != NULL) {
         if (info->mAutoReacts != 0) {
             result = 1;
         }
@@ -134,58 +134,58 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     for (int i = 0; i < 3; i++) {
         mScatterBillboards[i] = 0;
     }
-    if (map != 0) {
+    if (map != NULL) {
         Yakumono **head = &map->mYakumonoList.mHead;
         mNext = *head;
-        if (mNext != 0) {
+        if (mNext != NULL) {
             mNext->mPrev = this;
         }
-        mPrev = 0;
+        mPrev = NULL;
         mListHead = head;
         *head = this;
     }
     // What is already on record for this spot wins over the id asked for.
     mObjectData = FindMapObjectData(gMapObjectRecords, mSpawnMapId, mSpawnId);
-    if (mObjectData != 0) {
+    if (mObjectData != NULL) {
         if (mYakumonoId != mObjectData->mYakumonoId) {
             mYakumonoId = mObjectData->mYakumonoId;
         }
     } else {
         mObjectData = FindOrAddMapObjectData(gMapObjectRecords, mSpawnMapId, mSpawnId);
-        if (mObjectData != 0) {
+        if (mObjectData != NULL) {
             mObjectData->mYakumonoId = mYakumonoId;
             mObjectData->mYakumonoStatus = 0;
         }
     }
     mListEntry = GetYakumonoListEntry(gYakumonoCsv, (EnumInt) mYakumonoId);
-    if (mListEntry != 0 && mListEntry->mYakumonoIndex != 0) {
+    if (mListEntry != NULL && mListEntry->mYakumonoIndex != 0) {
         mYakumonoData = &gYakumonoCsv->mYakumono[mListEntry->mYakumonoIndex];
     } else {
-        mYakumonoData = 0;
+        mYakumonoData = NULL;
     }
-    if (mYakumonoData != 0 && mYakumonoData->mDrawDesc != 0) {
+    if (mYakumonoData != NULL && mYakumonoData->mDrawDesc != NULL) {
         mDrawDesc = mYakumonoData->mDrawDesc;
-    } else if (mListEntry != 0) {
+    } else if (mListEntry != NULL) {
         mDrawDesc = mListEntry->mDrawDesc;
     } else {
-        mDrawDesc = 0;
+        mDrawDesc = NULL;
     }
-    if (mDrawDesc != 0 && mDrawDesc->mUsesLargePalette != 0) {
+    if (mDrawDesc != NULL && mDrawDesc->mUsesLargePalette != 0) {
         GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
     }
     YakumonoListEntry *listEntry = gYakumonoCsv->mYakumonoList[mYakumonoId].mEntry;
     const char *fileName;
-    if (listEntry == 0) {
-        fileName = 0;
+    if (listEntry == NULL) {
+        fileName = NULL;
     } else {
         YakumonoDrawDesc *drawDesc = GetYakumonoRow(gYakumonoCsv, (EnumInt) listEntry->mYakumonoIndex)->mDrawDesc;
-        fileName = drawDesc != 0 ? drawDesc->mFileName : 0;
-        if (fileName == 0) {
+        fileName = drawDesc != NULL ? drawDesc->mFileName : 0;
+        if (fileName == NULL) {
             drawDesc = listEntry->mDrawDesc;
-            fileName = drawDesc != 0 ? drawDesc->mFileName : 0;
+            fileName = drawDesc != NULL ? drawDesc->mFileName : 0;
         }
     }
-    if (fileName != 0) {
+    if (fileName != NULL) {
         // The signboard pictures stand in when the file of the object gives none.
         if (LoadObjDescEntries((CachedDataFileRef *) &mDataFileRef, fileName, gYakumonoObjDescNames, 19,
                                GetObjDescs()) == FALSE) {
@@ -200,19 +200,19 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         }
     }
     SetBillboardColor(*this, 0x7fff);
-    if (mDrawDesc != 0) {
+    if (mDrawDesc != NULL) {
         if (mDrawDesc->mAlpha != 31) {
             mAlpha = mDrawDesc->mAlpha;
         }
     }
-    mPaletteRow = mYakumonoData != 0 ? mYakumonoData->mPaletteRow : mListEntry != 0 ? mListEntry->mPaletteRow : 0;
-    if (mDrawDesc != 0) {
+    mPaletteRow = mYakumonoData != NULL ? mYakumonoData->mPaletteRow : mListEntry != NULL ? mListEntry->mPaletteRow : 0;
+    if (mDrawDesc != NULL) {
         if (mDrawDesc->mDrawsPartsInOrder != 0) {
             mDrawFlags = mDrawFlags & ~BILLBOARD_FLAG_REVERSE_PARTS;
         }
     }
     s32 scaleFactor;
-    if (mDrawDesc != 0 && mDrawDesc->mScalePercent != 100) {
+    if (mDrawDesc != NULL && mDrawDesc->mScalePercent != 100) {
         scaleFactor = (mDrawDesc->mScalePercent << 12) / 100;
     } else {
         scaleFactor = 0x1000;
@@ -227,7 +227,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     mPrevPos.x = position.x;
     mPrevPos.y = position.y;
     mPrevPos.z = position.z;
-    if (mDrawDesc != 0) {
+    if (mDrawDesc != NULL) {
         if (mDrawDesc->mAngleDegrees != 0) {
             mAngle = -((mDrawDesc->mAngleDegrees << 16) / 360);
         }
@@ -238,7 +238,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_IN_PLAY;
     CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;
     mHitEnabled = 0;
-    if (mListEntry != 0 && mListEntry->mBodyRadius != 0) {
+    if (mListEntry != NULL && mListEntry->mBodyRadius != 0) {
         mBodyRadiusScale = 0x1000;
         mBodyRadius = mListEntry->mBodyRadius << 9;
         if (mListEntry->mCollisionEnabled != 0) {
@@ -246,7 +246,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
             CollCommon::mFlags |= COLLISION_FLAG_ENABLED;
         }
         u32 *hitType = mListEntry->mHitTypes;
-        if (hitType != 0) {
+        if (hitType != NULL) {
             for (; *hitType != 0; hitType++) {
                 mHitTypeBits = mHitTypeBits | *hitType;
             }
@@ -258,23 +258,23 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     if (IsInitSelfSpawning(this)) {
         mAutoReactTimer = RandomBelow(&gMapMgr->mRandom, 300) + 300;
     }
-    if (mListEntry != 0) {
-        if (mListEntry->mYakumonoIndex == 0 && mListEntry->mInitCommands != 0) {
+    if (mListEntry != NULL) {
+        if (mListEntry->mYakumonoIndex == 0 && mListEntry->mInitCommands != NULL) {
             TryStartYakumonoCommands(this, 0, mListEntry->mInitCommands);
-        } else if (mYakumonoData != 0 && mYakumonoData->mStartCommands != 0) {
+        } else if (mYakumonoData != NULL && mYakumonoData->mStartCommands != NULL) {
             TryStartYakumonoCommands(this, 0, mYakumonoData->mStartCommands);
         }
     }
     mFacingMode = 0;
-    if (mYakumonoData != 0) {
+    if (mYakumonoData != NULL) {
         SetYakumonoAction(this, mYakumonoData->mActionId);
-    } else if (mListEntry != 0) {
+    } else if (mListEntry != NULL) {
         SetYakumonoAction(this, mListEntry->mRestActionId);
     }
     TPTargetCharacter &base = *this;
     base.func_v2(this);
     TPTarget::mTouchPriority = 4;
-    if (mDrawDesc != 0) {
+    if (mDrawDesc != NULL) {
         switch (mDrawDesc->mTouchShape) {
             case YAKUMONO_TOUCH_NONE:
             default:
@@ -305,7 +305,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
     }
     ClearYakumonoTotals(this);
-    if (mDrawDesc != 0 && mDrawDesc->mHasShadow == 1) {
+    if (mDrawDesc != NULL && mDrawDesc->mHasShadow == 1) {
         SetShadowSize(&mShadow, MUL_FIXED12_ROUNDED((mDrawDesc->mShadowSize << 9) / 2, scaleFactor));
         mShadow.mHidden = 0;
     } else {
@@ -363,7 +363,7 @@ Yakumono::~Yakumono() {
 
 BOOL Yakumono::IsPointInView(Vec3 *position, s32 radius) {
     if (MapAccess::mAccessMap != 0) {
-        if (mDrawDesc != 0) {
+        if (mDrawDesc != NULL) {
             Vec3 boxCenter = *position;
             boxCenter.x += mDrawDesc->mViewOffsetX << 9;
             boxCenter.z -= mDrawDesc->mViewOffsetZ << 9;

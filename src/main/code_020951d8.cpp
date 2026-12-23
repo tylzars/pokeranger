@@ -37,7 +37,7 @@ void ResetYakumonoCommands(YakumonoCommandRunner *commands) {
         }
         commands->mEffects[i].mEffectId = 0;
     }
-    commands->mCarriedCommands = 0;
+    commands->mCarriedCommands = NULL;
     commands->mAlphaFrames = -1;
     commands->mShrinkFrames = -1;
     commands->mClipFrames = -1;

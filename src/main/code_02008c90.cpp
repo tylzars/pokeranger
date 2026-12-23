@@ -287,7 +287,7 @@ s32 GetCharacterDrawAlpha(Player *character) {
 }
 
 MapCamera *ModeBase::GetCamera(s32 playerIndex) {
-    return 0;
+    return NULL;
 }
 
 MapCamera *ModeMgr::GetCamera(s32 playerIndex) {

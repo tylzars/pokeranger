@@ -93,7 +93,7 @@ PaletteVramRef *FindFreePaletteVramRef(ObjPlttVramMgrBase *mgr) {
     s32 i;
     PaletteVramRef *ref = mgr->mRefs;
     for (i = 0; i < PLTT_VRAM_ENTRY_COUNT; ref++, i++) {
-        if (ref->mEntry == 0) {
+        if (ref->mEntry == NULL) {
             return ref;
         }
     }

@@ -116,10 +116,10 @@ void Player::UpdateCurrentState() {
     if (mKind == 1) {
         NopPlayerUpdate();
     }
-    if (mControl != 0) {
+    if (mControl != NULL) {
         mPlayerPad.mHeldInputIgnored = 1;
     }
-    if (mControl != 0 && mKind == 1) {
+    if (mControl != NULL && mKind == 1) {
         gModeMgr->SetHpGaugeEnabled(0);
     }
     if (ShouldSkipUpdate(this) != FALSE) {
@@ -173,7 +173,7 @@ void Player::UpdateCurrentState() {
     if (mRideKind != 0 && mRideAnimator.mBillboard != 0) {
         SetRideHeading(heading);
     }
-    if (mControl != 0 && inputLength < PLAYER_INPUT_MIN_LENGTH) {
+    if (mControl != NULL && inputLength < PLAYER_INPUT_MIN_LENGTH) {
         ClearVelocity();
     }
     // Face the input direction at once, then restore the normal turn rate.

@@ -408,7 +408,7 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
 }
 
 BOOL TryStartYakumonoCommands(Yakumono *yakumono, s32 channel, AnimChannelCommand *commands) {
-    if (commands == 0) {
+    if (commands == NULL) {
         return FALSE;
     }
     StartYakumonoCommands(&yakumono->mCommandRunner, channel, commands, yakumono);
@@ -418,7 +418,7 @@ BOOL TryStartYakumonoCommands(Yakumono *yakumono, s32 channel, AnimChannelComman
 BOOL TryStartYakumonoAnim(Yakumono *yakumono, s32 channel, s32 animId) {
     if (animId > 0 && animId < 23) {
         AnimChannelCommand *commands = gYakumonoCsv->mAnimList[animId].mCommands;
-        if (commands == 0) {
+        if (commands == NULL) {
             return FALSE;
         }
         TryStartYakumonoCommands(yakumono, channel, commands);

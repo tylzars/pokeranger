@@ -66,7 +66,7 @@ GeneList::GeneList() {
     u8 *data;
     mRandom.mSeed = 7;
     mRandom.mValue = 7;
-    mFileData = 0;
+    mFileData = NULL;
     gGeneList = this;
     InitAndOpenFile(&file, "map/gene_csv");
     mFileData = (u8 *) AllocBlock(GetFileTotalSize(&file, 1));

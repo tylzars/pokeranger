@@ -35,7 +35,7 @@ void Player::UpdateNpcCollision() {
             enable = GetVecLengthXZ(&movement) < 512;
         }
         if (enable != 0) {
-            if (wasEnabled == 0 && mControl == 0) {
+            if (wasEnabled == 0 && mControl == NULL) {
                 mFlags = mFlags | COLLISION_FLAG_ENABLED;
             }
         } else if (wasEnabled != 0) {

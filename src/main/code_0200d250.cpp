@@ -68,7 +68,7 @@ void Player::UpdateSounds() {
         if (mKind != 2) {
             return;
         }
-        if (mControl == 0) {
+        if (mControl == NULL) {
             return;
         }
     }

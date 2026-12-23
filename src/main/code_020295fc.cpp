@@ -3,7 +3,7 @@
 #pragma thumb off
 
 void ResetObj(Obj *obj) {
-    obj->mDesc = 0;
+    obj->mDesc = NULL;
     obj->mCharsVram = NULL;
     obj->mPaletteVram = NULL;
     obj->mX = obj->mY = 0;

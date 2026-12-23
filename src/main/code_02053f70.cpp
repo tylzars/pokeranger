@@ -41,7 +41,7 @@ MapBg::MapBg(MapBgParams *params) {
     s32 mapBytes;
     s32 blankColor;
     BgAnimBounds bounds;
-    mCharsBlock = 0;
+    mCharsBlock = NULL;
     mParams = *params;
     mIsActivated = FALSE;
     mFullUploadPending = TRUE;
@@ -288,10 +288,10 @@ BOOL QueuePlainMapBgChars(MapBg *mapBg) {
     if (size >= limit) {
         size = limit;
     }
-    if (mapBg->mCharsBlock == 0) {
+    if (mapBg->mCharsBlock == NULL) {
         mapBg->mCharsBlock = AllocInMainRegion(gRegionAllocator, mapBg->mBgNumber, limit, 64);
     }
-    if (mapBg->mCharsBlock != 0) {
+    if (mapBg->mCharsBlock != NULL) {
         if (mapBg->mBgNumber == 2) {
             QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, (s32) mapBg->mCurrentChars,
                                GetBlockOffset(mapBg->mCharsBlock), size);
@@ -332,10 +332,10 @@ BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll) {
     if (slotCount * cellBytes + 64 > limit) {
         slotCount = limit / cellBytes;
     }
-    if (mapBg->mCharsBlock == 0) {
+    if (mapBg->mCharsBlock == NULL) {
         mapBg->mCharsBlock = AllocInMainRegion(gRegionAllocator, bgNumber, limit, 64);
     }
-    if (mapBg->mCharsBlock == 0) {
+    if (mapBg->mCharsBlock == NULL) {
         return FALSE;
     }
     vramOffset = GetBlockOffset(mapBg->mCharsBlock);
@@ -785,7 +785,7 @@ void MapBg::vfunc_2() {
 void MapBg::ReleaseBg() {
     mFullUploadPending = TRUE;
     FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
-    mCharsBlock = 0;
+    mCharsBlock = NULL;
     LineScrollMgr *lineScrollMgr = gLineScrollMgr;
     StopLineScrollWaves(lineScrollMgr, GetBgBit(mBgNumber));
 }

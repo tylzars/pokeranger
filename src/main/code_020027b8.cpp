@@ -16,9 +16,9 @@ inline MapFgmHandle::~MapFgmHandle() {
 }
 
 inline MapFgmHandle::MapFgmHandle() {
-    mList = 0;
-    mPrevHandle = 0;
-    mNextHandle = 0;
+    mList = NULL;
+    mPrevHandle = NULL;
+    mNextHandle = NULL;
     mVolume = 0x7f;
 }
 

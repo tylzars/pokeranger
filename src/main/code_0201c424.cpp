@@ -32,7 +32,7 @@ MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveD
     state->mRestartScriptId = 0;
     state->mRestartMessageId = 0;
     gMissionState = state;
-    state->mLoadedData = 0;
+    state->mLoadedData = NULL;
     state->mMapId = 0;
     state->mUnk_18 = 0x29;
     state->mUnk_1c = 1;
@@ -56,9 +56,9 @@ MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveD
         state->mIsFreeMode = scenario->mFirstNonFreeFlag == 0 && scenario->mSecondNonFreeFlag == 0;
     }
     state->mLoadedData = gMissionData->mLoadedData;
-    if (state->mLoadedData != 0) {
+    if (state->mLoadedData != NULL) {
         ScriptMgr *scriptMgr = (ScriptMgr *) ::operator new(0x46c);
-        if (scriptMgr != 0) {
+        if (scriptMgr != NULL) {
             s16 missionId = gMissionData->mMissionId;
             if (missionId == -1) {
                 missionId = 0;
@@ -67,7 +67,7 @@ MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveD
         }
         state->mScriptMgr = scriptMgr;
     }
-    if (save != 0 && save->mMissionState.mIsWritten != 0) {
+    if (save != NULL && save->mMissionState.mIsWritten != 0) {
         state->mUnk_18 = save->mMissionState.mUnk_14;
         state->mUnk_1c = save->mMissionState.mUnk_18;
         state->mUnk_20 = save->mMissionState.mUnk_1c;
@@ -175,7 +175,7 @@ s32 DirectionToAngle(s32 direction) {
 void ModeBase::StartScriptThread(s32 playerIndex, s32 script, Character *owner) {}
 
 void ModeMgr::StartScriptThread(s32 b, s32 c, Character *d) {
-    if (mCurrentMode != 0) {
+    if (mCurrentMode != NULL) {
         mCurrentMode->StartScriptThread(b, c, d);
     }
 }
@@ -192,7 +192,7 @@ Map *CreateMissionMap(MissionState *state) {
     MissionData *missionData = gMissionData;
     s32 hasInfo = 0;
     if (missionData->mLoadedData != NULL) {
-        hasInfo = missionData->mLoadedData->mMissionInfo != 0;
+        hasInfo = missionData->mLoadedData->mMissionInfo != NULL;
     }
     if (hasInfo != 0) {
         info = &missionData->mLoadedData->mMissionInfo[entry];
@@ -201,7 +201,7 @@ Map *CreateMissionMap(MissionState *state) {
     }
     if (state->mMapId != 0) {
         params.mMapId = state->mMapId;
-    } else if (info != 0) {
+    } else if (info != NULL) {
         params.mMapId = info->mMapId;
     } else {
         params.mMapId = 0x1d;
@@ -242,7 +242,7 @@ Map *CreateMissionMap(MissionState *state) {
                 }
                 point = map->GetMapRecord(pointId);
             }
-            if (point != 0) {
+            if (point != NULL) {
                 Vec3 startPosition = GetMapRecordPosition(map, point);
                 party = &gGameData->mParties[player];
                 SetPartyPosition(party, &startPosition, DirectionToAngle(point->mDirection));
@@ -267,19 +267,19 @@ s32 GetMissionSoundSeqId(MissionState *state) {
     MissionInfo *info;
     s32 i = state->mMissionInfoIndex;
     MissionDataView *loadedData = gMissionData->mLoadedData;
-    if (loadedData != 0 && loadedData->mMissionInfo != 0) {
+    if (loadedData != NULL && loadedData->mMissionInfo != NULL) {
         info = &loadedData->mMissionInfo[i];
     } else {
-        info = 0;
+        info = NULL;
     }
-    if (info != 0) {
+    if (info != NULL) {
         return info->mSoundSeqId;
     }
     return 0;
 }
 
 void UpdateMissionScripts(MissionState *state) {
-    if (state->mLoadedData != 0 && state->mScriptMgr != 0) {
+    if (state->mLoadedData != NULL && state->mScriptMgr != NULL) {
         ExecScriptThreads(state->mScriptMgr);
     }
 }

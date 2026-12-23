@@ -207,8 +207,8 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             if (mAccessMap->IsCaptureActive() != FALSE) {
                 position = GetShapePosition();
                 Map *map = gMapMgr->mCurrentMap;
-                if (map != 0) {
-                    if (map->mCaptureLine != 0) {
+                if (map != NULL) {
+                    if (map->mCaptureLine != NULL) {
                         SpawnYellowLineParticles(map->mCaptureLine, position);
                     }
                 }
@@ -263,7 +263,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
         case 52:
             position = GetPosition();
             if (position->y > 0x1a000 && HasRisenOutOfView(this) != FALSE) {
-                if (mSegmentChain != 0) {
+                if (mSegmentChain != NULL) {
                     for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
                         SegmentChain *chain = mSegmentChain;
                         if (chain->mData != 0 && (u32) i <= chain->mData->mSegmentCount) {

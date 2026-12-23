@@ -102,7 +102,7 @@ s32 Player::RequestSpawnMapChange(s32 spawnId) {
         MapChangeSpawnView *spawn = (MapChangeSpawnView *) GetObjectSpawn(map->mSpawnMgr, spawnId);
         if (spawn != NULL) {
             MapChangeOption *option = spawn->mOption;
-            if (option != NULL && option->mMapId != 0 && option->mRecordName != 0) {
+            if (option != NULL && option->mMapId != 0 && option->mRecordName != NULL) {
                 requested = gModeMgr->RequestMapChangeWithArrival(mPartyIndex, option->mMapId, option->mRecordName, 1);
             }
         }

@@ -35,7 +35,7 @@ void TPTargetMgr::SetHoldAfterDrag(s32 playerIndex, u8 holdAfterDrag) {}
 void TPTargetMgr::StartDrag(s32 index) {}
 
 Character *TPTarget::func_v3() {
-    return 0;
+    return NULL;
 }
 
 void TPTarget::func_v2(Character *owner) {}

@@ -64,7 +64,7 @@ void Yakumono::func_v2(CollCommon *other) {}
 void Yakumono::ApplyHitArea(HitArea *area) {
     if (area != NULL) {
         BOOL isSelfSpawning = FALSE;
-        if (mListEntry != 0) {
+        if (mListEntry != NULL) {
             if (mListEntry->mAutoReacts != 0) {
                 isSelfSpawning = TRUE;
             }

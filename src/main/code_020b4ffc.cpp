@@ -65,7 +65,7 @@ void RelocateDataFile(DataFile *dataFile) {
                 link = dataFile->mData + next;
             } else {
                 next = *(u32 *) link;
-                *(u32 *) link = 0;
+                *(u32 *) link = NULL;
                 if (next == -1) {
                     break;
                 }

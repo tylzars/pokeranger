@@ -33,7 +33,7 @@
 static inline BOOL IsSelfSpawning(Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
-    if (info != 0) {
+    if (info != NULL) {
         if (info->mAutoReacts != 0) {
             result = 1;
         }
@@ -44,7 +44,7 @@ static inline BOOL IsSelfSpawning(Yakumono *yakumono) {
 static inline BOOL IsSelfSpawningConst(const Yakumono *yakumono) {
     int result = 0;
     YakumonoListEntry *info = yakumono->mListEntry;
-    if (info != 0) {
+    if (info != NULL) {
         if (info->mAutoReacts != 0) {
             result = 1;
         }
@@ -53,10 +53,10 @@ static inline BOOL IsSelfSpawningConst(const Yakumono *yakumono) {
 }
 
 static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
-    if (yakumono == 0) {
+    if (yakumono == NULL) {
         return FALSE;
     }
-    if (yakumono->mControl != 0) {
+    if (yakumono->mControl != NULL) {
         return FALSE;
     }
     if (!IsSelfSpawningConst(yakumono)) {
@@ -70,7 +70,7 @@ static inline BOOL CanCountSelfSpawnTimer(const Yakumono *yakumono) {
 
 // Runs once a frame: the object's commands, its own timed reactions and the end of a reaction.
 void Yakumono::UpdateCurrentState() {
-    int isControlled = mControl != 0;
+    int isControlled = mControl != NULL;
     if (mSpawnsChosen == 0) {
         InitYakumonoSpawns(this);
     }
@@ -87,7 +87,7 @@ void Yakumono::UpdateCurrentState() {
     if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) == 0) {
         AdvanceYakumonoCommands(&mCommandRunner, this, isControlled);
     }
-    if (mSegmentChain != 0) {
+    if (mSegmentChain != NULL) {
         AdvanceSegmentChain(mSegmentChain);
     }
     AdvanceYakumonoExtraSpawn(this);
@@ -153,21 +153,21 @@ void Yakumono::UpdateCurrentState() {
             // Then remove the object, or swap another one in its place.
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REMOVE) {
                 if (!IsSelfSpawning(this)) {
-                    if (mObjectData != 0) {
+                    if (mObjectData != NULL) {
                         mObjectData->mYakumonoStatus = 5;
                     }
                 }
                 mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_DELETE_REQUESTED;
                 if (RestoreYakumonoCells(this) != FALSE) {
                     Yakumono *other = *mListHead;
-                    while (other != 0) {
+                    while (other != NULL) {
                         OverrideYakumonoCells(other);
                         other = other->mNext;
                     }
                 }
             } else if (mReaction->mAfterKind == YAKUMONO_AFTER_REPLACE) {
                 MapObjectSpawnParams spawnParams;
-                if (mObjectData != 0) {
+                if (mObjectData != NULL) {
                     mObjectData->mYakumonoStatus = 6;
                     mObjectData->mYakumonoId = mReaction->mReplacementYakumonoId;
                 }
@@ -183,10 +183,10 @@ void Yakumono::UpdateCurrentState() {
                 spawnParams.mSpawnMapId = mSpawnMapId;
                 spawnParams.mSpawnId = mSpawnId;
                 newYakumono = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawnParams, MapAccess::mAccessMap);
-                if (mCommandRunner.mCarriedCommands != 0) {
+                if (mCommandRunner.mCarriedCommands != NULL) {
                     TryStartYakumonoCommands(newYakumono, 1, mCommandRunner.mCarriedCommands);
                 }
-                mCommandRunner.mCarriedCommands = 0;
+                mCommandRunner.mCarriedCommands = NULL;
                 RecordPlayerYakumonoReaction(newYakumono, mPlayerIndex);
             }
             s16 spawnId;
@@ -211,8 +211,8 @@ void Yakumono::UpdateCurrentState() {
                 spawnId = mSpawnId;
                 // Take a spawn slot so that the same Pokemon is not released twice.
                 if ((mCharacterFlags & CHARACTER_FLAG_DELETE_REQUESTED) == 0) {
-                    if (spawnManager != 0) {
-                        if (mObjectData != 0) {
+                    if (spawnManager != NULL) {
+                        if (mObjectData != NULL) {
                             if (mObjectData->mSpawnSlotId == -1) {
                                 mObjectData->mSpawnSlotId = TakeObjectSpawnSlot(spawnManager);
                             }
@@ -220,8 +220,8 @@ void Yakumono::UpdateCurrentState() {
                         }
                     }
                 }
-                if (!(mObjectData != 0 && mObjectData->mSpawnSlotId != -1 &&
-                      GetSpawnedCharacter(spawnManager, mObjectData->mSpawnSlotId) != 0) &&
+                if (!(mObjectData != NULL && mObjectData->mSpawnSlotId != -1 &&
+                      GetSpawnedCharacter(spawnManager, mObjectData->mSpawnSlotId) != NULL) &&
                     pokemonId != 0) {
                     Vec3 spawnPosition = *GetPosition();
                     spawnPosition.x = spawnPosition.x + (mReaction->mSpawnOffsetX << 9);
@@ -236,7 +236,7 @@ void Yakumono::UpdateCurrentState() {
                     pokemonParams.mSpawnMapId = mSpawnMapId;
                     pokemonParams.mSpawnId = spawnId;
                     pokemonParams.mPartyIndex = 1;
-                    pokemonParams.mSourcePokemon = 0;
+                    pokemonParams.mSourcePokemon = NULL;
                     pokemonParams.mUnk_2a = 0;
                     newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, MapAccess::mAccessMap);
                     if (IsSelfSpawning(this)) {
@@ -270,9 +270,9 @@ void Yakumono::UpdateCurrentState() {
                     }
                 }
                 // Give the new character the spawn slot, inheriting this one's when the object is being removed.
-                Character *spawned = newYakumono != 0 ? (Character *) newYakumono : newPokemon;
-                if (spawned != 0) {
-                    if (spawnManager != 0) {
+                Character *spawned = newYakumono != NULL ? (Character *) newYakumono : newPokemon;
+                if (spawned != NULL) {
+                    if (spawnManager != NULL) {
                         if ((mCharacterFlags & CHARACTER_FLAG_DELETE_REQUESTED) != 0) {
                             int slotIndex = FindSpawnId(spawnManager, this);
                             if (slotIndex != -1) {
@@ -283,7 +283,7 @@ void Yakumono::UpdateCurrentState() {
                             }
                         } else {
                             int slotIndex = -1;
-                            if (mObjectData != 0) {
+                            if (mObjectData != NULL) {
                                 slotIndex = mObjectData->mSpawnSlotId;
                             }
                             if (slotIndex != -1) {
@@ -298,7 +298,7 @@ void Yakumono::UpdateCurrentState() {
                 gModeMgr->SetHelpMessage(mPlayerIndex, mReaction->mReactionMessageId, this, newYakumono, newPokemon);
                 if (mHelpDoneScriptId != 0) {
                     gModeMgr->SetHelpDoneScript(mPlayerIndex, mHelpDoneScriptId);
-                } else if (gMissionState != 0) {
+                } else if (gMissionState != NULL) {
                     s32 scriptId = FindYakuHelpDoneScriptId(gMissionData, this);
                     if (scriptId != 0) {
                         gModeMgr->SetHelpDoneScript(mPlayerIndex, scriptId);
@@ -308,9 +308,9 @@ void Yakumono::UpdateCurrentState() {
             mPlayerIndex = -1;
             // Rest again, or stay finished.
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REST) {
-                if (mYakumonoData != 0) {
+                if (mYakumonoData != NULL) {
                     SetYakumonoAction(this, mYakumonoData->mActionId);
-                } else if (mListEntry != 0) {
+                } else if (mListEntry != NULL) {
                     SetYakumonoAction(this, mListEntry->mRestActionId);
                 }
                 mTriggeredByPlayer = 0;

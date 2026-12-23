@@ -9,7 +9,7 @@
 void SetObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
     Obj **head;
 
-    if (obj->mDesc == 0) {
+    if (obj->mDesc == NULL) {
         UnlinkObj(obj);
         if (obj->mFlags & OBJ_FLAG_LINK_AT_TAIL) {
             head = GetObjHead(obj);

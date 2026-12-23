@@ -25,7 +25,7 @@ void UpdateOutlinePalettes(CharacterMgr *mgr);
 
 inline MapColl::MapColl(s32 a) {
     mDisabled = 0;
-    mMap = 0;
+    mMap = NULL;
     mUnroundedRadius = a;
     mRadius = AdjustProbeRadius(*this, a);
     mCollisionMask.mCollision = 6;

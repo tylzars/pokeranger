@@ -4,7 +4,7 @@
 #pragma thumb off
 
 CharsVramRef *FreeCharsVramRef(CharsVramRef *ref) {
-    if (ref->mBlock != 0) {
+    if (ref->mBlock != NULL) {
         FreeCharsVramBlock(ref->mMgr, &ref->mBlock);
     }
     return ref;

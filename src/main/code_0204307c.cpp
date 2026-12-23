@@ -294,7 +294,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
             StopEffect(&mOrbitEffects[offset]);
             EffectEmitter *cleared = 0;
             mOrbitEffects[offset].mEmitter = cleared;
-            if (cleared != 0) {
+            if (cleared != NULL) {
                 mOrbitEffects[offset].mSerial = cleared->mSerial;
             } else {
                 mOrbitEffects[offset].mSerial = 0;
@@ -322,7 +322,7 @@ void Pokemon::ResetCaptureCount() {
     mCaptureCount = 0;
     if (mKind == 2) {
         map = gMapMgr->mCurrentMap;
-        if (map != 0 && map->mCaptureLine != 0) {
+        if (map != NULL && map->mCaptureLine != NULL) {
             RemoveLineCharacter(map->mCaptureLine, this);
         }
     }

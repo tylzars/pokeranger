@@ -317,7 +317,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
         TPTarget *downHit = FindTouchedObject(mgr, point, 2, player, ignorePoint, aheadSearch);
         s32 accepted;
         Vec3 dragPos;
-        handled = downHit != 0;
+        handled = downHit != NULL;
         SetVec(&dragPos, point->mX << 12, point->mY << 12, 0);
         mgr->SetDragEndPoint(player, &dragPos);
         accepted = mgr->OnTouchDown(player, downHit);
@@ -349,7 +349,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
         }
     } else if (released != 0) {
         TPTarget *releasedHit = FindTouchedObject(mgr, point, 1, player, ignorePoint, aheadSearch);
-        handled = releasedHit != 0;
+        handled = releasedHit != NULL;
         if (mgr->OnTouchReleased(player, releasedHit) != 0) {
             if (IsDragEnabled(mgr, player) != 0 && mgr->mPlayerStates[player].mDragStarted != 0) {
                 mgr->FinishDrag(player);

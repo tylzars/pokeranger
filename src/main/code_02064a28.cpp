@@ -141,7 +141,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
             if ((owner->mCharacterFlags & 0x80000) == 0) {
                 continue;
             }
-            if (owner->mScriptThread == 0 && owner->mScriptControl == 0) {
+            if (owner->mScriptThread == NULL && owner->mScriptControl == NULL) {
                 continue;
             }
         }

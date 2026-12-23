@@ -29,7 +29,7 @@ class HeapMgrBase {
 public:
     HeapMgrBase() {
         gHeapMgr = (HeapMgr *) this;
-        mCurrentHeap = 0;
+        mCurrentHeap = NULL;
     }
     ~HeapMgrBase() {
         gHeapMgr = 0;

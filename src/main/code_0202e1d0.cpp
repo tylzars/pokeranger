@@ -509,7 +509,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 PlaySpeciesStreamSound();
                 facing = GetFacing();
-                effect.mEmitter = 0;
+                effect.mEmitter = NULL;
                 effect.mSerial = 0;
                 SpawnRecordEffect(&effect, facing, 0, 0);
                 facing++;
@@ -693,7 +693,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
             break;
         case 3:
             if (mStateTimer == 0) {
-                recordEffect.mEmitter = 0;
+                recordEffect.mEmitter = NULL;
                 recordEffect.mSerial = 0;
                 SpawnRecordEffect(&recordEffect, GetFacing(), 0, 0);
                 mStep = 10;

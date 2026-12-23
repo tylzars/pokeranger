@@ -433,7 +433,7 @@ BOOL Item::TryStartTalkOrScript(s32 playerIndex) {
     if (Character::TryStartTalkOrScript(playerIndex) != FALSE) {
         return TRUE;
     }
-    if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != FALSE && gMissionState != 0) {
+    if (mParam->mTalkMessageId != 0 && IsCharacterOnScreen(this) != FALSE && gMissionState != NULL) {
         gModeMgr->StartTalk(playerIndex, mParam->mTalkMessageId, this);
         return TRUE;
     }

@@ -2296,7 +2296,7 @@ void FinishLineCaptures(CaptureLine *line) {
     if (line->mNeedsAllAtOnce != 0) {
         neededCount = 0;
         other = gMapMgr->mCurrentMap->GetPokemonList()->mFirst;
-        while (other != 0) {
+        while (other != NULL) {
             if ((other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 2) {
                 neededCount++;
             }
@@ -2407,7 +2407,7 @@ void UpdateCaptureLine(CaptureLine *line) {
     }
     MenuBase *menu = gMenuMgr->mMenu;
     s32 typeTimer = line->mTypeTimer;
-    if (menu != 0) {
+    if (menu != NULL) {
         menu->SetMenuShownTime(typeTimer);
     }
     line->mUpdateFrames++;

@@ -34,7 +34,7 @@ MapRecord *MapData::GetMapRecord(s32 index) {
             return &records[index];
         }
     }
-    return 0;
+    return NULL;
 }
 
 // Fixed record index for four map values.

@@ -440,7 +440,7 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
     params.mSpawnMapId = map->mMapId;
     params.mSpawnId = slotId;
     params.mPartyIndex = 1;
-    params.mSourcePokemon = 0;
+    params.mSourcePokemon = NULL;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
@@ -475,7 +475,7 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     params.mSpawnMapId = map->mMapId;
     params.mSpawnId = slotId;
     params.mPartyIndex = 1;
-    params.mSourcePokemon = 0;
+    params.mSourcePokemon = NULL;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
@@ -508,7 +508,7 @@ Pokemon *SpawnJumpAheadPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, 
     params.mSpawnMapId = map->mMapId;
     params.mSpawnId = slotId;
     params.mPartyIndex = 1;
-    params.mSourcePokemon = 0;
+    params.mSourcePokemon = NULL;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     character->StartJumpAheadStateWithAngle(GetDirectionAngle(direction));
