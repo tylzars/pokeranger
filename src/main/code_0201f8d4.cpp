@@ -186,7 +186,7 @@ void SetMainVisiblePlanes(void *fade, s32 planes) {
     QueueCallOneArg(gCallQueue, 40, gMainVisiblePlanes);
 }
 
-void CombineMainVisiblePlanes(s32 fade, s32 planes) {
+void CombineMainVisiblePlanes(ModeBase *fade, s32 planes) {
     gMainVisiblePlanes |= planes;
     QueueCallOneArg(gCallQueue, 40, gMainVisiblePlanes);
 }

@@ -73,6 +73,7 @@ public:
     virtual void UpdateTouchArea();
     virtual s32 TryTouch(s32 a, s32 b);
     virtual void func_v2(CollCommon *b);
+    Item *func_ov002_02105fc0();
 
     /* 480 */ MapItemList *mList;
     /* 484 */ Item *mNext;

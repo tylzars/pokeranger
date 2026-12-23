@@ -145,7 +145,7 @@ public:
     virtual s32 StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, bool b);
     virtual s32 RequestReload(s32 a);
-    virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
+    virtual s32 ShowCharacterInMenu(s32 a, Character *b);
     virtual s32 OpenPlayerCaptureMenu(s32 a);
     virtual s32 OpenPlayerNoteTapMenu(s32 a);
     virtual s32 CloseLocalMenu(s32 a);
@@ -442,7 +442,7 @@ public:
     virtual s32 StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, bool b);
     virtual s32 RequestReload(s32 a);
-    virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
+    virtual s32 ShowCharacterInMenu(s32 a, Character *b);
     virtual s32 OpenPlayerCaptureMenu(s32 a);
     virtual s32 OpenPlayerNoteTapMenu(s32 a);
     virtual s32 CloseLocalMenu(s32 a);

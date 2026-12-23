@@ -360,6 +360,7 @@ public:
     virtual s32 TryTouch(s32 a, s32 b);
 
     Player(Unk02003260D *b, Map *c);
+    Player *GetNextCharacter();
     void StartPendingLadderClimb();
     BOOL StartHover(s32 param_1);
     void StopCharacterJump();

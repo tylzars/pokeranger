@@ -17,7 +17,7 @@ class Pokemon;
 s32 RemapMapId(s32 mapId);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
 void SetPartnerState107(s32 playerIndex);
-Player *FindRidePokemon(Map *map);
+Pokemon *FindRidePokemon(Map *map);
 void StopPartyRide(s32 playerIndex, Vec3 pos, u8 isAnimated, u8 keepsPokemon);
 void StartPartyRide(s32 playerIndex, Character *character);
 s32 IsPlayerControlDone(s32 playerIndex);
@@ -244,7 +244,7 @@ struct QueuedScript {
 };
 
 struct FieldPlayer {
-    FieldPlayer(s32 b, ModeField *c);
+    FieldPlayer(u8 b, ModeField *c);
     ~FieldPlayer();
 
     void ClearNextRecordName() {
@@ -341,8 +341,6 @@ struct FieldPlayer {
     void Draw();
     void PrepareDraw();
     void NopByState();
-    ModeField *func_ov002_02106034();
-    ModeField *func_ov002_021061b4();
     BOOL IsAutoMode();
     void UpdateHealing();
     void UpdateTelop();
@@ -407,10 +405,7 @@ struct FieldPlayer {
     /* 0a0 */ s8 mNextRecordIndex;
     /* 0a1 */ u8 mArrivalDelay;
     /* 0a2 */ s16 mArrivalKind;
-    union {
-        /* 0a4 */ s32 mCarriedPokemonId;
-        /* 0a4 */ Character *mUnk_a4B;
-    };
+    /* 0a4 */ s32 mCarriedPokemonId;
     /* 0a8 */ u8 mUsesArrivalRecord;
     /* 0a9 */ u8 mRunsEntryScript;
     /* 0aa */ u8 mCompeStartRequested;
@@ -618,7 +613,7 @@ GameData *GetGameData();
 void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData);
 
 BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *character);
-s32 IsAllowedCharacter(Player *character);
+s32 IsAllowedCharacter(Character *character);
 
 #include "main/code_02003260.h"
 #include "main/code_02014158.h"
@@ -732,7 +727,7 @@ public:
     virtual s32 StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, bool b);
     virtual s32 RequestReload(s32 a);
-    virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
+    virtual s32 ShowCharacterInMenu(s32 a, Character *b);
     virtual s32 OpenPlayerCaptureMenu(s32 a);
     virtual s32 OpenPlayerNoteTapMenu(s32 a);
     virtual s32 CloseLocalMenu(s32 a);

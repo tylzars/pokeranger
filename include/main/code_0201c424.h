@@ -23,6 +23,8 @@ struct MissionState {
     /* 2c */ s32 mMoveEventId;
     /* 30 */ s32 mMoveEventDistance;
     /* 34 */ Vec3 mMoveStartPosition;
+
+    s32 func_ov002_02106034();
 };
 
 class Map;

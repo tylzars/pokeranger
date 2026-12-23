@@ -303,6 +303,7 @@ class MapYakumonoList {
 public:
     MapYakumonoList();
     ~MapYakumonoList();
+    Yakumono *func_ov002_021061b4();
 
     /* 0000 */ Yakumono *mHead;
 };
@@ -311,7 +312,7 @@ class MapItemList {
 public:
     MapItemList();
     ~MapItemList();
-    Character *GetFirstItem();
+    Item *GetFirstItem();
 
     /* 0000 */ Item *mHead;
     /* 0004 */ u16 mFlashColor;

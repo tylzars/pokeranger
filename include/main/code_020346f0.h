@@ -506,11 +506,8 @@ public:
     void UpdateFlyAwayState(Vec3 *p);
     void ReleasePokemonYakumonoAbility(Yakumono *b);
     Vec3 InitPokemonYakumonoAbility(Yakumono *b);
-    s32 func_ov002_02105fc0();
     Pokemon *GetNextMapPokemon();
-    s32 GetNextCharacter();
     u8 IsClaimed();
-    Pokemon *func_ov002_021061a8();
     void UpdateFollowerTargetState(Vec3 *p);
     void UpdateState42(Vec3 *p);
     void UpdateState41(Vec3 *p);

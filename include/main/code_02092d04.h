@@ -222,6 +222,7 @@ struct Yakumono : public Character {
     virtual void ApplyHitArea(HitArea *a);
     virtual Vec3 GetCellRectCorner(s32 a);
     virtual void UpdateTouchArea();
+    Yakumono *func_ov002_021061a8();
 
     /* 480 */ Yakumono **mListHead;
     /* 484 */ Yakumono *mPrev;

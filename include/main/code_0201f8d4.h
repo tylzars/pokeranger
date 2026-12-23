@@ -18,6 +18,7 @@ s32 GetMainScreenFadeRemaining(void *fade);
 void FadeInSubScreen(void *fade, s32 frames);
 
 struct Unk020b63a0C;
+class ModeBase;
 
 extern Unk020b63a0C gFadeIrisTexture;
 extern Unk020b63a0C gFadeWipeTexture;
@@ -82,7 +83,7 @@ void UpdateScreenFadesAndVolume(void *fade);
 void ApplyFadeVolume(void *fade);
 void SetSubVisiblePlanes(void *fade, s32 planes);
 s32 GetMainVisiblePlanes(UnkStruct_020f18c8 *fade);
-void CombineMainVisiblePlanes(s32 fade, s32 planes);
+void CombineMainVisiblePlanes(ModeBase *fade, s32 planes);
 void SetMainVisiblePlanes(void *fade, s32 planes);
 void StartMainScreenWipeFadeOut(void *fade, s32 unused);
 void StartMainScreenIrisFadeIn(void *fade, s32 playerIndex, s32 frames);

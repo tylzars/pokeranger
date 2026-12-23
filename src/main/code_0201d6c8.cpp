@@ -1126,7 +1126,7 @@ s32 ModeMgr::OpenPlayerCaptureMenu(s32 player) {
     return 0;
 }
 
-s32 ModeMgr::ShowCharacterInMenu(s32 player, Pokemon *character) {
+s32 ModeMgr::ShowCharacterInMenu(s32 player, Character *character) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->ShowCharacterInMenu(player, character);
     }
@@ -1557,7 +1557,7 @@ s32 ModeBase::OpenPlayerCaptureMenu(s32 player) {
     return 0;
 }
 
-s32 ModeBase::ShowCharacterInMenu(s32 player, Pokemon *character) {
+s32 ModeBase::ShowCharacterInMenu(s32 player, Character *character) {
     return 0;
 }
 
