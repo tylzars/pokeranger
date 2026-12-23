@@ -11843,7 +11843,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
       mCapture2BgDesc(0), mUnk_3c28(0), mCapture3Palettes(0), mColorPalettes(0), mNameWindow(80, -28),
       mTimeWindow(0x138, 127), mExpWindow(0x138, 47), mUnk_3cc4(0), mPaletteFrames(15), mPaletteIndex(0),
       mPictureState(MENU_CAPTURE_PICTURE_STATE_NONE), mPictureFrames(0), mShownSpeciesNo(0), mPendingSpeciesNo(0),
-      mShownPokemonId(0), mPendingPokemonId(0), mPictureBobY(0), mBobFrames(0), mBobbingUp(0), mMenuIcons(0, 3),
+      mShownSpecies(0), mPendingSpecies(0), mPictureBobY(0), mBobFrames(0), mBobbingUp(0), mMenuIcons(0, 3),
       mYesNoIcons(0, 2), mChoice(-1), mPickedIcon(-1), mNextMenuId(0), mState(MENU_CAPTURE_STATE_INIT),
       mWindowOffsetSet(0) {
     DataFile dataFile;
@@ -12231,20 +12231,20 @@ void MenuCapture::SetMenuIconKindParked(s32 iconKind, BOOL parked) {
     }
 }
 
-void MenuCapture::ShowMenuCapturePokemon(s32 pokemonId, s32 speciesNo) {
+void MenuCapture::ShowMenuCapturePokemon(s32 species, s32 speciesNo) {
     MenuCapture *menu = this;
-    menu->mPendingPokemonId = pokemonId;
+    menu->mPendingSpecies = species;
     menu->mPendingSpeciesNo = speciesNo;
     mParams.mCaptureSpeciesNo = speciesNo;
-    mParams.mCaptureCharacterId = pokemonId;
+    mParams.mCaptureCharacterId = species;
 }
 
-void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 animated) {
+void ShowCapturePokemon(MenuCapture *owner, u16 species, u16 speciesNo, u8 animated) {
     MenuCapture *menu = owner;
     u8 lineType;
-    if (menu->mShownPokemonId == 0) {
+    if (menu->mShownSpecies == 0) {
         menu->mShownSpeciesNo = speciesNo;
-        menu->mShownPokemonId = pokemonId;
+        menu->mShownSpecies = species;
         if (menu->mShownSpeciesNo == SPECIES_NO_DIGDA || menu->mShownSpeciesNo == SPECIES_NO_DAGTRIO) {
             if (animated == 0) {
                 ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "standObjDesc", FALSE);
@@ -12264,7 +12264,7 @@ void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 ani
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_ENTER;
             }
         }
-        EnumInt tableIndex = (EnumInt) menu->mShownPokemonId;
+        EnumInt tableIndex = (EnumInt) menu->mShownSpecies;
         lineType = gPokemonDataTable->mEntries[tableIndex].mRecord->mCaptureParams->mLineType;
         menu->mNameWindow.OpenWindow(80, 20, 32, animated);
         menu->mTimeWindow.OpenTimeWindowForKind(200, 127, 16, lineType, animated);
@@ -12290,7 +12290,7 @@ void MenuCapture::HideMenuCapturePokemon() {
     menu->mExpWindow.SetStateAndTarget(CAPTURE_WIN_STATE_CLOSE, 0x138, 47);
     LoadCaptureBgPalette(this, 0);
     LoadCaptureColorPalette(this, 0);
-    if (menu->mPendingPokemonId == 0) {
+    if (menu->mPendingSpecies == 0) {
         mParams.mCaptureSpeciesNo = 0;
         mParams.mCaptureCharacterId = 0;
     }
@@ -12303,9 +12303,9 @@ void UpdateCapturePicture(MenuCapture *owner) {
     s16 y;
     switch (menu->mPictureState) {
         case MENU_CAPTURE_PICTURE_STATE_NONE:
-            if (menu->mPendingPokemonId != 0) {
-                ShowCapturePokemon(owner, menu->mPendingPokemonId, menu->mPendingSpeciesNo, 1);
-                menu->mPendingPokemonId = 0;
+            if (menu->mPendingSpecies != 0) {
+                ShowCapturePokemon(owner, menu->mPendingSpecies, menu->mPendingSpeciesNo, 1);
+                menu->mPendingSpecies = 0;
                 menu->mPendingSpeciesNo = 0;
                 PrintCaptureNames(owner);
             }
@@ -12344,7 +12344,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
         }
         case MENU_CAPTURE_PICTURE_STATE_SHOWN:
             SetMenuPicturePosition(gMenuMgr, 78, 130 - menu->mPictureBobY);
-            if (menu->mPendingPokemonId != 0) {
+            if (menu->mPendingSpecies != 0) {
                 owner->HideMenuCapturePokemon();
             }
             break;
@@ -12358,7 +12358,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
             if ((s16) (x - 2) <= -8) {
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_NONE;
                 menu->mShownSpeciesNo = 0;
-                menu->mShownPokemonId = 0;
+                menu->mShownSpecies = 0;
                 SetMenuPictureParked(gMenuMgr, TRUE);
             }
             break;
@@ -12367,7 +12367,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
             if (IsMenuPictureAnimDone(gMenuMgr) != FALSE) {
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_NONE;
                 menu->mShownSpeciesNo = 0;
-                menu->mShownPokemonId = 0;
+                menu->mShownSpecies = 0;
                 SetMenuPictureParked(gMenuMgr, TRUE);
             }
             break;
@@ -12404,7 +12404,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 0, 0);
     SetTextSpacing(&menu->mTextPrinter, 0, 2);
-    if (menu->mShownPokemonId != 0) {
+    if (menu->mShownSpecies != 0) {
         text = GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TIME_LEFT_CAPTURE);
     } else {
         text = gMenuBlankText;
@@ -12418,7 +12418,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     SetTextBuffer(&menu->mTextPrinter, 10, 2, menu->mTextPixels + 0x420);
     SetTextColors(&menu->mTextPrinter, 2, 3, 1);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    if (menu->mShownPokemonId != 0) {
+    if (menu->mShownSpecies != 0) {
         text = GetPokemonName(gMessageTextMgr, menu->mShownSpeciesNo, 0);
     } else {
         text = gMenuBlankText;

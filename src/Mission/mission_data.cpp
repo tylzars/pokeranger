@@ -533,7 +533,7 @@ s32 FindYakuScriptId(MissionData *data, Character *character) {
     s32 i;
     s32 noMapId = 0;
     s32 noPokemonOwnIdMatch = 0;
-    s32 noPokemonIdMatch = 0;
+    s32 noSpeciesMatch = 0;
     s32 noYakumonoOwnIdMatch = 0;
     s32 noYakumonoIdMatch = 0;
     s32 mapId;
@@ -554,7 +554,7 @@ s32 FindYakuScriptId(MissionData *data, Character *character) {
                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
                   (entry->mSpawnCharacterIdOrSpecies >= 0x4000
                        ? (entry->mSpawnCharacterIdOrSpecies == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noSpeciesMatch)) !=
                       0) &&
                 !(entry->mYakumonoId != 0 && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000
@@ -579,7 +579,7 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
     s32 i;
     s32 noMapId = 0;
     s32 noPokemonOwnIdMatch = 0;
-    s32 noPokemonIdMatch = 0;
+    s32 noSpeciesMatch = 0;
     s32 noYakumonoOwnIdMatch = 0;
     s32 noYakumonoIdMatch = 0;
     s32 mapId;
@@ -600,7 +600,7 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
                   (entry->mSpawnCharacterIdOrSpecies >= 0x4000
                        ? (entry->mSpawnCharacterIdOrSpecies == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noSpeciesMatch)) !=
                       0) &&
                 !(entry->mYakumonoId != 0 && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000
@@ -625,7 +625,7 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
     s32 i;
     s32 noMapId = 0;
     s32 noPokemonOwnIdMatch = 0;
-    s32 noPokemonIdMatch = 0;
+    s32 noSpeciesMatch = 0;
     s32 noYakumonoOwnIdMatch = 0;
     s32 noYakumonoIdMatch = 0;
     s32 mapId;
@@ -647,7 +647,7 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
                   (entry->mSpawnCharacterIdOrSpecies >= 0x4000
                        ? (entry->mSpawnCharacterIdOrSpecies == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noSpeciesMatch)) !=
                       0) &&
                 !(entry->mYakumonoId != 0 && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000
@@ -672,7 +672,7 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
     s32 i;
     s32 noMapId = 0;
     s32 noPokemonOwnIdMatch = 0;
-    s32 noPokemonIdMatch = 0;
+    s32 noSpeciesMatch = 0;
     s32 noYakumonoOwnIdMatch = 0;
     s32 noYakumonoIdMatch = 0;
     s32 mapId;
@@ -693,7 +693,7 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
                    yakumono->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
                   (entry->mSpawnCharacterIdOrSpecies >= 0x4000
                        ? (entry->mSpawnCharacterIdOrSpecies == yakumono->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mSpawnCharacterIdOrSpecies == yakumono->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                       : (entry->mSpawnCharacterIdOrSpecies == yakumono->GetCharacterId() ? 1 : noSpeciesMatch)) !=
                       0) &&
                 !(entry->mYakumonoId != 0 && yakumono->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000

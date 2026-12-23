@@ -37,7 +37,7 @@ struct StoredStatusValues {
 typedef struct PokemonDataTable {
     PokemonDataTable();
     ~PokemonDataTable();
-    PokemonRecord *GetPokemonRecord(s32 pokemonId);
+    PokemonRecord *GetPokemonRecord(s32 species);
     BOOL IsExcludedSpecies(s32 species);
     /* 00 */ PokemonDataEntry *mEntries;
     /* 04 */ void *mPokemonCsv;

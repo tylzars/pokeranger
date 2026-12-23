@@ -355,8 +355,8 @@ static const s32 gScriptEffectIds[10] = {
 static s32 gEightWayHeadings[8] = {0x0,     RADIANS_EIGHTH_TURN,   RADIANS_QUARTER_TURN, 0x25b3, RADIANS_HALF_TURN,
                                    -0x25b3, -RADIANS_QUARTER_TURN, -RADIANS_EIGHTH_TURN};
 
-s32 GetSpeciesNo(s32 pokemonId) {
-    return gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
+s32 GetSpeciesNo(s32 species) {
+    return gPokemonDataTable->mEntries[species].mRecord->mSpeciesNo;
 }
 
 s32 GetListYakumonoIndex(s32 listIndex) {
@@ -1741,9 +1741,9 @@ s32 ScriptThread::ScriptRemoveNpcMember(s32) {
 
 s32 ScriptThread::ScriptSpawnPokemon(s32) {
     s32 pointId = mStack[mStackTop--];
-    s32 pokemonId = mStack[mStackTop--];
+    s32 spawnCharacterIdOrSpecies = mStack[mStackTop--];
     Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
-    s32 index = SpawnPokemonAtPoint(gCharacterMgr, pokemonId, &position);
+    s32 index = SpawnPokemonAtPoint(gCharacterMgr, spawnCharacterIdOrSpecies, &position);
     CharacterMgr *mgr = gCharacterMgr;
     SetWaitControl(mgr, FindCharacter(mgr, index));
     mStack[++mStackTop] = index;
@@ -1763,14 +1763,14 @@ s32 ScriptThread::ScriptRemoveFollowerMember(s32) {
     s32 i;
     s32 index;
     s32 count;
-    s32 pokemonId = mStack[mStackTop--];
+    s32 species = mStack[mStackTop--];
     i = 0;
     index = -1;
     count = gGameData->mParties[mPartyIndex].mMemberCount;
     for (; i < count; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
         if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER &&
-            member->GetCharacterId() == pokemonId) {
+            member->GetCharacterId() == species) {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
             SetWaitControl(gCharacterMgr, member);
             index = FindOrAddCharacterHandle(gCharacterMgr, member);
@@ -2924,9 +2924,9 @@ s32 ScriptThread::ScriptRandomBelow(s32) {
 s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
     s64 spawnCharacterId = mStack[mStackTop--];
     s32 pointId = mStack[mStackTop--];
-    s32 species = mStack[mStackTop--];
+    s32 spawnCharacterIdOrSpecies = mStack[mStackTop--];
     Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
-    s32 index = SpawnPokemonAtPoint(gCharacterMgr, species, &position);
+    s32 index = SpawnPokemonAtPoint(gCharacterMgr, spawnCharacterIdOrSpecies, &position);
     Character *character = FindCharacter(gCharacterMgr, index);
     if (character != NULL) {
         character->mSpawnCharacterId = spawnCharacterId;

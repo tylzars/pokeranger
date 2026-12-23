@@ -378,12 +378,12 @@ Character *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Map *
 }
 
 // Mode 1 or 2 starts it hidden and waiting; keeps only bit 0 of the species' capture count.
-Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degrees, Map *map, s32 slotId, s32 mode,
+Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 species, s32 x, s32 z, s32 degrees, Map *map, s32 slotId, s32 mode,
                       s32 direction) {
     PokemonSpawnParams params;
     Pokemon *character;
     s32 index;
-    params.mSpecies = pokemonId;
+    params.mSpecies = species;
     params.mKind = POKEMON_KIND_FIELD;
     params.mPokemonFlags = 0;
     Vec3 position = GetSpawnPosition(map, x, z);
@@ -413,14 +413,13 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
 }
 
 // Raised by height; mode 1 or 2 starts it hidden, to fall or to fall and attack.
-Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId, s32 mode,
-                            s32 height) {
+Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 species, s32 x, s32 z, Map *map, s32 slotId, s32 mode, s32 height) {
     Vec3 position = GetSpawnPosition(map, x, z);
     PokemonSpawnParams params;
     Pokemon *character;
     s32 index;
     position.y += height << 9;
-    params.mSpecies = pokemonId;
+    params.mSpecies = species;
     params.mKind = POKEMON_KIND_FIELD;
     params.mPokemonFlags = 0;
     params.mPosition.mVec.x = position.x;
@@ -449,11 +448,11 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
 }
 
 // Spawns it already jumping ahead in the direction and keeps bit 0 of the species' capture count.
-Pokemon *SpawnJumpAheadPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId, s32 direction) {
+Pokemon *SpawnJumpAheadPokemon(MapSpawnSlot *slot, s32 species, s32 x, s32 z, Map *map, s32 slotId, s32 direction) {
     PokemonSpawnParams params;
     Pokemon *character;
     s32 index;
-    params.mSpecies = pokemonId;
+    params.mSpecies = species;
     params.mKind = POKEMON_KIND_FIELD;
     params.mPokemonFlags = 0;
     Vec3 position = GetSpawnPosition(map, x, z);
@@ -717,7 +716,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         } else if (spawn->mKind == SPAWN_KIND_POKEMON) {
             value = IsObjectNearPlayer(map, spawn);
             if (value != 0 || force != 0) {
-                s32 pokemonId = spawn->mId;
+                s32 species = spawn->mId;
                 s32 startMode = 0;
                 BOOL startsJumpingAhead = FALSE;
                 s32 raisedMode = 0;
@@ -738,18 +737,18 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                 }
                 // A forced spawn ignores the start mode and the raised mode.
                 if (force != 0 && startsJumpingAhead == 0) {
-                    SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, 0, 0);
+                    SpawnPokemon(slot, species, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, 0, 0);
                 } else if (raisedMode != 0) {
-                    SpawnRaisedPokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, raisedMode, height);
+                    SpawnRaisedPokemon(slot, species, spawn->mX, spawn->mZ, map, slot->mSpawnId, raisedMode, height);
                 } else if (startsJumpingAhead != 0) {
-                    character = SpawnJumpAheadPokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId,
-                                                      directionIndex);
+                    character =
+                        SpawnJumpAheadPokemon(slot, species, spawn->mX, spawn->mZ, map, slot->mSpawnId, directionIndex);
                     if (force != 0 && character != NULL) {
                         character->EnterOutOfPlayState();
                         character->LeaveOutOfPlayState();
                     }
                 } else {
-                    SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, startMode,
+                    SpawnPokemon(slot, species, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, startMode,
                                  directionIndex);
                 }
                 slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;
@@ -886,13 +885,13 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             u16 offsetX = slot->mCharacterSpawn->mX;
             if (IsCharacterPointNearPlayer(map, offsetX, offsetZ) != FALSE || force != 0) {
                 spawn = slot->mCharacterSpawn;
-                s32 pokemonId = spawn->mSpecies;
+                s32 species = spawn->mSpecies;
                 s32 startMode = (spawn->mFlags & SPAWN_FLAG_STARTS_HIDDEN) != 0 ? 1 : 0;
                 if (force != 0) {
-                    character = SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
+                    character = SpawnPokemon(slot, species, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
                                              slot->mSpawnId, 0, 0);
                 } else {
-                    character = SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
+                    character = SpawnPokemon(slot, species, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,
                                              slot->mSpawnId, startMode, 0);
                 }
                 if (character != NULL) {

@@ -309,7 +309,7 @@ struct Yakumono : public Character {
     /* 644 */ MapCellOverride *mCellOverrides;
     /* 648 */ MapCellAttr mCellAttr;
     /* 650 */ ObjDescEntry *mObjDescs[19];
-    /* 69c */ s32 mAbilityPokemonId;
+    /* 69c */ s32 mAbilitySpecies;
     /* 6a0 */ ObjDescEntry *mAbilityObjDescs[19];
 };
 

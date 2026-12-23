@@ -686,7 +686,7 @@ void LoadCaptureBgPalette(MenuCapture *owner, s32 lineType);
 void PrintCaptureNames(MenuCapture *owner);
 void ClearCaptureText(MenuCapture *owner);
 void UpdateCapturePicture(MenuCapture *owner);
-void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 animated);
+void ShowCapturePokemon(MenuCapture *owner, u16 species, u16 speciesNo, u8 animated);
 
 class MenuCompeTimer {
 public:
@@ -764,7 +764,7 @@ public:
         return -1;
     }
     virtual void RequestMenuPokemonChange(s32 species, s32 speciesNo) {}
-    virtual void ShowMenuCapturePokemon(s32 pokemonId, s32 speciesNo) {}
+    virtual void ShowMenuCapturePokemon(s32 species, s32 speciesNo) {}
     virtual void HideMenuCapturePokemon() {}
     virtual void SetMenuWindowOffset(s32 *offset) {}
     virtual void ClearMenuWindowOffset() {}
@@ -1993,7 +1993,7 @@ public:
     virtual s32 GetMenuChoice() {
         return mChoice;
     }
-    virtual void ShowMenuCapturePokemon(s32 pokemonId, s32 speciesNo);
+    virtual void ShowMenuCapturePokemon(s32 species, s32 speciesNo);
     virtual void HideMenuCapturePokemon();
     virtual void SetMenuWindowOffset(s32 *offset);
     virtual void ClearMenuWindowOffset();
@@ -2030,8 +2030,8 @@ public:
     /* 3cc9 */ u8 mPictureFrames;
     /* 3cca */ u16 mShownSpeciesNo;
     /* 3ccc */ u16 mPendingSpeciesNo;
-    /* 3cce */ u16 mShownPokemonId;
-    /* 3cd0 */ u16 mPendingPokemonId;
+    /* 3cce */ u16 mShownSpecies;
+    /* 3cd0 */ u16 mPendingSpecies;
     /* 3cd2 */ u16 mPictureBobY;
     /* 3cd4 */ u16 mBobFrames;
     /* 3cd6 */ u16 mBobbingUp;

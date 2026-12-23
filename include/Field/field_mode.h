@@ -340,7 +340,7 @@ struct FieldPlayer {
     /* 0a0 */ s8 mNextRecordIndex;
     /* 0a1 */ u8 mArrivalDelay;
     /* 0a2 */ s16 mArrivalKind;
-    /* 0a4 */ s32 mCarriedPokemonId;
+    /* 0a4 */ s32 mCarriedSpecies;
     /* 0a8 */ u8 mUsesArrivalRecord;
     /* 0a9 */ u8 mRunsEntryScript;
     /* 0aa */ u8 mCompeStartRequested;
@@ -370,7 +370,7 @@ struct FieldPlayer {
     /* 2bc */ CaptureResults mCaptureResults;
     /* 34c */ s16 mUsedPokemonCount;
     /* 34e */ u16 mNewPokemonCount;
-    /* 350 */ s32 mNewPokemonIds[8];
+    /* 350 */ s32 mNewSpecies[8];
     /* 370 */ UsedPokemon mUsedPokemon[32];
     /* 3f0 */ u8 mTrialRequested;
     /* 3f1 */ u8 pad_3f1[0x3];

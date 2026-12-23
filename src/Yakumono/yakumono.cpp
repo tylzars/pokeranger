@@ -83,7 +83,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     : Character(map), mListHead(0), mPrev(0), mNext(0), mShadow(0), mHitEnabled(0), mTriggeredByPlayer(0),
       mSpawnsChosen(0), mAutoReactTimerDisabled(0), mSegmentChain(0), mActionId(0), mHelpDoneScriptId(0),
       mHitKindBits(0), mState(YAKUMONO_STATE_REST), mAutoReactTimer(0), mReaction(0), mShakeX(0), mShakeZ(0),
-      mSecondBillboard(0), mScatterFrames(0), mCellOverrides(0), mAbilityPokemonId(0) {
+      mSecondBillboard(0), mScatterFrames(0), mCellOverrides(0), mAbilitySpecies(0) {
     mYakumonoId = spawnParams->mObjectId;
     mSpawnMapId = spawnParams->mSpawnMapId;
     mSpawnId = spawnParams->mSpawnId;
@@ -845,7 +845,7 @@ void Yakumono::UpdateCurrentState() {
             }
             Yakumono *newYakumono = 0;
             Pokemon *newPokemon = 0;
-            int pokemonId = 0;
+            int species = 0;
             if (mPlayerIndex != -1) {
                 RecordPlayerYakumonoReaction(this, mPlayerIndex);
             }
@@ -905,7 +905,7 @@ void Yakumono::UpdateCurrentState() {
                     i = 0;
                 }
                 if (mReactionSpawns[i].mSpecies != 0) {
-                    pokemonId = mReactionSpawns[i].mSpecies;
+                    species = mReactionSpawns[i].mSpecies;
                 }
                 spawnId = mSpawnId;
                 // Take a spawn slot so that the same Pokemon is not released twice.
@@ -921,13 +921,13 @@ void Yakumono::UpdateCurrentState() {
                 }
                 if (!(mObjectData != NULL && mObjectData->mSpawnSlotId != -1 &&
                       GetSpawnedCharacter(spawnManager, mObjectData->mSpawnSlotId) != NULL) &&
-                    pokemonId != 0) {
+                    species != 0) {
                     Vec3 spawnPosition = *GetPosition();
                     spawnPosition.x = spawnPosition.x + (mReaction->mSpawnOffsetX << 9);
                     spawnPosition.y = spawnPosition.y + (mReaction->mSpawnOffsetY << 9);
                     spawnPosition.z = spawnPosition.z + (mReaction->mSpawnOffsetZ << 9);
                     PokemonSpawnParams pokemonParams;
-                    pokemonParams.mSpecies = pokemonId;
+                    pokemonParams.mSpecies = species;
                     pokemonParams.mKind = POKEMON_KIND_FIELD;
                     pokemonParams.mPokemonFlags = 0;
                     pokemonParams.mPosition.mVec = spawnPosition;
@@ -952,14 +952,14 @@ void Yakumono::UpdateCurrentState() {
                             CaptureRequest request = modeMgr->MakeCaptureRequest(GetPosition(), newPokemon);
                             request.mPartyIndex = mPlayerIndex;
                             if (request.mPokemonCount < 7) {
-                                request.mPokemon.mEntries[request.mPokemonCount].mSpecies = pokemonId;
+                                request.mPokemon.mEntries[request.mPokemonCount].mSpecies = species;
                                 SetCharacterHandle(&request.mPokemon.mEntries[request.mPokemonCount].mHandle,
                                                    newPokemon);
                                 request.mPokemon.mEntries[request.mPokemonCount].mHeading = newPokemon->GetHeading();
                                 request.mPokemon.mEntries[request.mPokemonCount].mNotRemovable = 0;
                                 request.mPokemonCount = request.mPokemonCount + 1;
                             } else {
-                                request.mPokemon.mEntries[0].mSpecies = pokemonId;
+                                request.mPokemon.mEntries[0].mSpecies = species;
                                 SetCharacterHandle(&request.mPokemon.mEntries[0].mHandle, newPokemon);
                                 request.mPokemon.mEntries[0].mHeading = newPokemon->GetHeading();
                                 request.mPokemon.mEntries[0].mNotRemovable = 0;
@@ -1647,7 +1647,7 @@ void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
             yakumono->mSecondBillboard = CreateBillboard(gBillboardPool, yakumono->mObjDescs[descIndex]);
         }
     }
-    if (yakumono->mAbilityPokemonId != 0) {
+    if (yakumono->mAbilitySpecies != 0) {
         if (yakumono->mAbilityObjDescs[descIndex] != NULL) {
             SetBillboardDescAndRestart(*yakumono->mSecondBillboard, yakumono->mAbilityObjDescs[descIndex]);
         }
@@ -1950,7 +1950,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     Vec3 scale;
     Billboard *billboard;
     s32 i;
-    yakumono->mAbilityPokemonId = pokemon->GetCharacterId();
+    yakumono->mAbilitySpecies = pokemon->GetCharacterId();
     for (i = 0; i < 8; i++) {
         yakumono->mAbilityObjDescs[i] = pokemon->FindPokemonDataFileRefEntry(gCharacterObjDescNames[i]);
     }
@@ -1964,13 +1964,13 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->GetPosition());
     yakumono->mSecondBillboard->mPaletteRow = pokemon->mPaletteRow;
     Vec3 userPosition = *yakumono->GetPosition();
-    if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
+    if (yakumono->mAbilitySpecies == SPECIES_UTSUDON || yakumono->mAbilitySpecies == SPECIES_UTSUBOT) {
         SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND);
         userPosition.z -= 0x1000;
-    } else if (yakumono->mAbilityPokemonId == SPECIES_KABIGON) {
+    } else if (yakumono->mAbilitySpecies == SPECIES_KABIGON) {
         SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND_HOVER);
         userPosition.z -= 0x3000;
-    } else if (yakumono->mAbilityPokemonId == SPECIES_BANEBOO) {
+    } else if (yakumono->mAbilitySpecies == SPECIES_BANEBOO) {
         SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND);
         userPosition.z -= 0x1000;
     }
@@ -1978,7 +1978,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
 }
 
 void StartYakumonoAbility(Yakumono *yakumono, Character *user) {
-    if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
+    if (yakumono->mAbilitySpecies == SPECIES_UTSUDON || yakumono->mAbilitySpecies == SPECIES_UTSUBOT) {
         SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_STAND_ABILITY);
         user->SetPosition(yakumono->GetPosition());
         SetCharacterHidden(user, 1);
@@ -1990,11 +1990,11 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 }
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
-    if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
+    if (yakumono->mAbilitySpecies == SPECIES_UTSUDON || yakumono->mAbilitySpecies == SPECIES_UTSUBOT) {
         SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mObjDesc, 1);
         SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_ABILITY_STAND);
         SetCharacterHidden(user, 0);
-    } else if (yakumono->mAbilityPokemonId == SPECIES_KABIGON || yakumono->mAbilityPokemonId == SPECIES_BANEBOO) {
+    } else if (yakumono->mAbilitySpecies == SPECIES_KABIGON || yakumono->mAbilitySpecies == SPECIES_BANEBOO) {
         SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_ABILITY_ONCE);
     }
 }

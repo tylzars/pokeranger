@@ -3677,7 +3677,7 @@ void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData) {
 }
 
 void FieldPlayer::ReleaseMap() {
-    mCarriedPokemonId = 0;
+    mCarriedSpecies = 0;
     ResetTrail(&gGameData->mParties[mPlayerIndex]);
     gMapMgr->ReleaseMapPartyCharacters(mPlayerIndex);
     ReleaseLoadedMap(gMapMgr, mMap);
@@ -3887,8 +3887,8 @@ s16 InfoHpGauge::GetPartnerGaugeFraction() {
     return mPartnerGaugeFraction;
 }
 
-PokemonRecord *PokemonDataTable::GetPokemonRecord(s32 pokemonId) {
-    return mEntries[pokemonId].mRecord;
+PokemonRecord *PokemonDataTable::GetPokemonRecord(s32 species) {
+    return mEntries[species].mRecord;
 }
 
 MissionState *GetMissionState() {
@@ -4992,9 +4992,9 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mStep = fieldPlayer->mStep - 1;
                 break;
             }
-            RequestDetailMenu(
-                fieldPlayer->mModeField->mMenuMgr, MENU_KIND_POKEMON_NEW_ENTRY, fieldPlayer->mNewPokemonIds[0],
-                GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewPokemonIds[0])), 0);
+            RequestDetailMenu(fieldPlayer->mModeField->mMenuMgr, MENU_KIND_POKEMON_NEW_ENTRY,
+                              fieldPlayer->mNewSpecies[0],
+                              GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewSpecies[0])), 0);
             fieldPlayer->mStep = 40;
             fieldPlayer->mState = FIELD_PLAYER_STATE_NEW_POKEMON_MESSAGE;
             break;
@@ -5012,7 +5012,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 (ShowMessageWithArgs(
                      3, TEXT_ID_SYSTEM_REGISTERED_ON_BROWSER,
-                     GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewPokemonIds[0])), 0, 0, 0))
+                     GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewSpecies[0])), 0, 0, 0))
                     ->SetSize(2, 0);
                 break;
             }
@@ -5022,7 +5022,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             CloseMessageWindow(3);
             fieldPlayer->mNewPokemonCount = fieldPlayer->mNewPokemonCount - 1;
             for (idIndex = 0; idIndex < fieldPlayer->mNewPokemonCount; idIndex++) {
-                fieldPlayer->mNewPokemonIds[idIndex] = fieldPlayer->mNewPokemonIds[idIndex + 1];
+                fieldPlayer->mNewSpecies[idIndex] = fieldPlayer->mNewSpecies[idIndex + 1];
             }
             if (fieldPlayer->mNewPokemonCount != 0) {
                 fieldPlayer->mState = FIELD_PLAYER_STATE_NEW_POKEMON_SHOW;
@@ -5317,9 +5317,9 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 30);
             } else if (fieldPlayer->mFadesOnExit == 0 || fieldPlayer->mModeField->IsMainScreenFadeDone() != FALSE) {
-                fieldPlayer->mCarriedPokemonId = IsCharacterHandleValid(&fieldPlayer->mCarriedCharacter) != FALSE
-                                                     ? GetCharacterHandleTypeId(&fieldPlayer->mCarriedCharacter)
-                                                     : 0;
+                fieldPlayer->mCarriedSpecies = IsCharacterHandleValid(&fieldPlayer->mCarriedCharacter) != FALSE
+                                                   ? GetCharacterHandleTypeId(&fieldPlayer->mCarriedCharacter)
+                                                   : 0;
                 ResetTrail(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex));
                 gMapMgr->ReleaseMapPartyCharacters(fieldPlayer->mPlayerIndex);
                 if (fieldPlayer->mCompeScriptId == 0 || fieldPlayer->mMap->mIsCompe == 0 || prevMapId != value) {
@@ -5374,7 +5374,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mMap == NULL) {
                     fieldPlayer->mMap = LoadFieldMap(gMapMgr, &params, NULL);
                 }
-                if (fieldPlayer->mCarriedPokemonId != 0) {
+                if (fieldPlayer->mCarriedSpecies != 0) {
                     fieldPlayer->mNextRecordIndex = fieldPlayer->mMap->LookupMapRecordIndex();
                 } else {
                     fieldPlayer->mNextRecordIndex = fieldPlayer->mMap->FindMapRecordIndex(fieldPlayer->mNextRecordName);
@@ -5443,7 +5443,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mStep != 0) {
                     break;
                 }
-                if (fieldPlayer->mCarriedPokemonId != 0) {
+                if (fieldPlayer->mCarriedSpecies != 0) {
                     fieldPlayer->mModeField->FadeInMainScreen(45);
                 } else {
                     if (GetMapMgrRecord(GetMapMgr(), fieldPlayer->mPrevMapId)->mIrisFadeGroup != 0 &&
@@ -7776,8 +7776,8 @@ void FieldPlayer::EndEncountWipe() {
 void FieldPlayer::StartCapture() {
     s32 i;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
-        EnumInt pokemonId = (EnumInt) mCaptureOwner.mPokemon.mEntries[i].mSpecies;
-        PokemonRecord *record = gPokemonDataTable->mEntries[pokemonId].mRecord;
+        EnumInt species = (EnumInt) mCaptureOwner.mPokemon.mEntries[i].mSpecies;
+        PokemonRecord *record = gPokemonDataTable->mEntries[species].mRecord;
         if (record != NULL) {
             GameData *gameData = gGameData;
             SetZukanEntrySeen(&gameData->mPlayerRecords[gameData->mPlayerRecordIndices[mPlayerIndex]],
@@ -7828,13 +7828,13 @@ BOOL FieldPlayer::RecordNewPokemon() {
         s32 count = mCaptureMap->GetCaptureRecords(&entries);
         s32 i;
         for (i = 0; i < count; i++) {
-            s32 pokemonId = entries[i].mSpecies;
-            u32 speciesNo = gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
+            s32 species = entries[i].mSpecies;
+            u32 speciesNo = gPokemonDataTable->mEntries[species].mRecord->mSpeciesNo;
             if (IsZukanEntryCaptured(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]],
                                      speciesNo) == FALSE) {
                 SetZukanEntryCaptured(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]],
                                       speciesNo);
-                mNewPokemonIds[mNewPokemonCount++] = pokemonId;
+                mNewSpecies[mNewPokemonCount++] = species;
             }
         }
 
@@ -7863,7 +7863,7 @@ void FieldPlayer::ApplyCaptureResult() {
     s32 k;
     s32 usedSpeciesNo;
     s32 j;
-    s32 pokemonId;
+    s32 species;
     Pokemon *character;
     u16 insertTag;
     u8 isNotRemovable;
@@ -7897,9 +7897,9 @@ void FieldPlayer::ApplyCaptureResult() {
         }
 
         pokemon = (Pokemon *) mCaptureMap->GetTarget(i);
-        pokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
-        if (pokemonId != 0) {
-            speciesNo = gPokemonDataTable->mEntries[pokemonId].mRecord->mSpeciesNo;
+        species = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
+        if (species != 0) {
+            speciesNo = gPokemonDataTable->mEntries[species].mRecord->mSpeciesNo;
             character = NULL;
             removesCharacter = 0;
             if (captured != 0) {
@@ -7907,11 +7907,11 @@ void FieldPlayer::ApplyCaptureResult() {
                     pokemon->IsCaptured();
                     AddStat(gPlayStats, 0x11000002, 1);
                     character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetPokemon();
-                    mCaptureResults.mResults[i].mSpecies = pokemonId;
+                    mCaptureResults.mResults[i].mSpecies = species;
                     mCaptureResults.mResults[i].mCaptured = 1;
                     SetCharacterHandle(&mCaptureResults.mResults[i].mCharacterHandle, NULL);
                     if (mMap->mIsCompe != 0) {
-                        AddCompeScore(pokemonId);
+                        AddCompeScore(species);
                         removesCharacter = 1;
                     } else {
                         replacedUsed = 0;
@@ -7931,7 +7931,7 @@ void FieldPlayer::ApplyCaptureResult() {
                             removesCharacter = 1;
                         } else if (mCaptureOwner.mSkipsJoinParty == 0) {
                             isNotRemovable = mCaptureOwner.mPokemon.mEntries[i].mNotRemovable;
-                            newMember.mSpecies = pokemonId;
+                            newMember.mSpecies = species;
                             newMember.mKind = POKEMON_KIND_FOLLOWER;
                             newMember.mPokemonFlags = 0;
                             newMember.mSpawnMapId = mMap->mMapId;
@@ -8570,7 +8570,7 @@ static inline void SetPartySecondPosition(Party *party, const Vec3 &pos) {
 
 // On arrival, spawns the Pokemon being carried along and lets it bring the leader in from the air.
 BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnatch) {
-    if (mCarriedPokemonId != NULL) {
+    if (mCarriedSpecies != NULL) {
         Player *leader = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], 0);
         if (leader == NULL) {
             leader = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
@@ -8603,7 +8603,7 @@ BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnat
             startPos.z = mapMax.z - 0x200;
         }
         PokemonSpawnParams pokemonParams;
-        pokemonParams.mSpecies = mCarriedPokemonId;
+        pokemonParams.mSpecies = mCarriedSpecies;
         pokemonParams.mKind = POKEMON_KIND_FIELD;
         pokemonParams.mPokemonFlags = 0;
         pokemonParams.mPosition.mVec.x = startPos.x;

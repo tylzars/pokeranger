@@ -5232,12 +5232,12 @@ BOOL Player::StartLaunchToward(Vec3 *goal) {
 
 BOOL Player::StartRide(Character *pokemon) {
     s32 rideKind;
-    s32 pokemonId = pokemon->GetCharacterId();
-    if (pokemonId == SPECIES_DODO) {
+    s32 species = pokemon->GetCharacterId();
+    if (species == SPECIES_DODO) {
         rideKind = PLAYER_RIDE_KIND_DODO;
-    } else if (pokemonId == SPECIES_DODORIO) {
+    } else if (species == SPECIES_DODORIO) {
         rideKind = PLAYER_RIDE_KIND_DODORIO;
-    } else if (pokemonId == SPECIES_LAPLACE) {
+    } else if (species == SPECIES_LAPLACE) {
         rideKind = PLAYER_RIDE_KIND_LAPLACE;
     } else {
         rideKind = PLAYER_RIDE_KIND_NONE;
