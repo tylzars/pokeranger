@@ -11,128 +11,132 @@
 
 #pragma thumb on
 
-s16 func_02090298(s32 p, s32 q, s32 r) {
-    if (r != 0) {
-        p += FX_DivS32(q - p, r);
+// One step of a straight move that reaches the target in framesRemaining steps.
+s16 ComputeNextTowardTarget(s32 current, s32 target, s32 framesRemaining) {
+    if (framesRemaining != 0) {
+        current += FX_DivS32(target - current, framesRemaining);
     }
-    return p;
+    return current;
 }
 
-s32 func_0209026c(s32 p, u16 *q, u16 *r, s32 s) {
+// Copies text into dest from pos, stopping before APPEND_TEXT_LIMIT; returns the end position.
+s32 AppendTextAt(s32 pos, u16 *dest, u16 *text, BOOL addsTerminator) {
     s32 i;
-    for (i = 0; p < 100; p++, i++) {
-        u16 v = r[i];
-        if (v != 0) {
-            q[p] = v;
+    for (i = 0; pos < APPEND_TEXT_LIMIT; pos++, i++) {
+        u16 code = text[i];
+        if (code != 0) {
+            dest[pos] = code;
         } else {
-            if (s == 1) {
-                q[p] = v;
+            if (addsTerminator == TRUE) {
+                dest[pos] = code;
             }
-            return p;
+            return pos;
         }
     }
-    return 100;
+    return APPEND_TEXT_LIMIT;
 }
 
 #pragma thumb on
 
-s32 func_02090248(s32 a, u16 *b, u32 c, s32 d) {
-    return func_0209026c(a, b, GetKindText(gMessageTextMgr, 22, c), d);
+s32 AppendMenuMessageAt(s32 pos, u16 *dest, u32 messageId, BOOL addsTerminator) {
+    return AppendTextAt(pos, dest, GetKindText(gMessageTextMgr, 22, messageId), addsTerminator);
 }
 
 #pragma thumb on
 
-s32 func_020901d4(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
-    u16 g[10];
+// Decimal of digitCount places; leading zeros become spaces unless kept.
+s32 AppendNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator) {
+    u16 digits[10];
     int i;
-    __clear(g, 20);
-    if (d < 1) {
-        d = 1;
+    __clear(digits, 20);
+    if (digitCount < 1) {
+        digitCount = 1;
     }
-    for (i = d - 1; i >= 0; i--) {
-        g[i] = c % 10 + 0x30;
-        c = c / 10;
+    for (i = digitCount - 1; i >= 0; i--) {
+        digits[i] = value % 10 + '0';
+        value = value / 10;
     }
-    if (e == 0) {
-        for (i = 0; i < d - 1; i++) {
-            if (g[i] != 0x30) {
+    if (keepsZeros == 0) {
+        for (i = 0; i < digitCount - 1; i++) {
+            if (digits[i] != '0') {
                 break;
             }
-            g[i] = 0x20;
+            digits[i] = ' ';
         }
     }
-    return func_0209026c(a, b, g, f);
+    return AppendTextAt(pos, dest, digits, addsTerminator);
 }
 
 #pragma thumb on
 
-s32 func_02090108(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
+// As AppendNumberAt, but each leading zero that is not kept becomes two spaces.
+s32 AppendTwoSpacePaddedNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator) {
     s32 i;
-    u16 *g;
-    u16 *h;
-    s32 j;
-    s32 l;
-    s32 k;
-    s32 r;
-    g = (u16 *) AllocBlock(20);
-    MI_CpuFill8(g, 0, 20);
-    if (d < 1) {
-        d = 1;
+    u16 *digits;
+    u16 *padded;
+    s32 spaceCount;
+    s32 restIndex;
+    s32 digitIndex;
+    s32 endPos;
+    digits = (u16 *) AllocBlock(20);
+    MI_CpuFill8(digits, 0, 20);
+    if (digitCount < 1) {
+        digitCount = 1;
     }
-    for (i = d - 1; i >= 0; i--) {
-        g[i] = c % 10 + 0x30;
-        c = c / 10;
+    for (i = digitCount - 1; i >= 0; i--) {
+        digits[i] = value % 10 + '0';
+        value = value / 10;
     }
-    if (e == 0) {
-        h = (u16 *) AllocBlock(60);
-        MI_CpuFill8(h, 0, 60);
-        j = 0;
-        for (k = 0; k < d - 1; k++) {
-            if (g[k] != 0x30) {
+    if (keepsZeros == 0) {
+        padded = (u16 *) AllocBlock(60);
+        MI_CpuFill8(padded, 0, 60);
+        spaceCount = 0;
+        for (digitIndex = 0; digitIndex < digitCount - 1; digitIndex++) {
+            if (digits[digitIndex] != '0') {
                 break;
             }
-            j += 2;
+            spaceCount += 2;
         }
-        for (i = 0; i < j; i++) {
-            h[i] = 0x20;
+        for (i = 0; i < spaceCount; i++) {
+            padded[i] = ' ';
         }
-        for (l = 0; k < d; l++, k++) {
-            h[j + l] = g[k];
+        for (restIndex = 0; digitIndex < digitCount; restIndex++, digitIndex++) {
+            padded[spaceCount + restIndex] = digits[digitIndex];
         }
-        r = func_0209026c(a, b, h, f);
-        FreeBlock(h);
+        endPos = AppendTextAt(pos, dest, padded, addsTerminator);
+        FreeBlock(padded);
     } else {
-        r = func_0209026c(a, b, g, f);
+        endPos = AppendTextAt(pos, dest, digits, addsTerminator);
     }
-    FreeBlock(g);
-    return r;
+    FreeBlock(digits);
+    return endPos;
 }
 
-s32 func_020900d4(s32 a, u16 *b, s32 c, u8 d) {
-    s32 n = 0;
-    s32 m = c;
-    for (; m != 0; n++) {
-        m = m / 10;
+s32 AppendUnpaddedNumberAt(s32 pos, u16 *dest, s32 value, u8 addsTerminator) {
+    s32 digitCount = 0;
+    s32 rest = value;
+    for (; rest != 0; digitCount++) {
+        rest = rest / 10;
     }
-    return func_020901d4(a, b, c, n, 0, d);
+    return AppendNumberAt(pos, dest, value, digitCount, FALSE, addsTerminator);
 }
 
-TouchObj::TouchObj(u32 a) : Obj(a) {
-    mUnk_4c = 0;
-    mUnk_50 = 0;
-    mUnk_54 = 0;
-    mUnk_58 = 0;
-    mUnk_5c = 0;
-    mUnk_5e = 0;
-    mUnk_60 = 0;
-    mUnk_61 = 0;
-    mUnk_62 = 0;
-    mUnk_63 = 0;
-    mUnk_64 = 0;
-    mUnk_65 = 0;
-    mUnk_66 = 0;
-    mUnk_67 = 0;
-    mUnk_68 = 0;
-    mUnk_69 = 0;
-    mUnk_6a = 0;
+TouchObj::TouchObj(u32 flags) : Obj(flags) {
+    mTouchLeft = 0;
+    mTouchTop = 0;
+    mTouchRight = 0;
+    mTouchBottom = 0;
+    mPressOriginX = 0;
+    mPressOriginY = 0;
+    mPressOffsetX = 0;
+    mPressOffsetY = 0;
+    mPressTargetOffsetX = 0;
+    mPressTargetOffsetY = 0;
+    mPressTimer = 0;
+    mReturnFrameCount = 0;
+    mPaletteTimer = 0;
+    mRestorePaletteOffset = 0;
+    mTouchAreaKind = 0;
+    mTouchEnabled = FALSE;
+    mPressHold = FALSE;
 }

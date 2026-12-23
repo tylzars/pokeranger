@@ -4,11 +4,15 @@
 #include "main/code_020b20e8.h"
 #include "types.h"
 
+// Kinds of touch rectangle: edges from the object position, or screen positions.
+#define TOUCH_AREA_AT_OBJ 1
+#define TOUCH_AREA_ON_SCREEN 2
+// A drawn object that can be touched inside a rectangle and shifts when pressed.
 class TouchObj : public Obj {
 public:
-    TouchObj(u32 a);
-    TouchObj(TouchObj &a);
-    TouchObj(u8 a, s32 b, s32 c, s32 d, s32 e, u32 g);
+    TouchObj(u32 flags);
+    TouchObj(TouchObj &source);
+    TouchObj(u8 areaKind, s32 left, s32 top, s32 right, s32 bottom, u32 flags);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
@@ -16,34 +20,37 @@ public:
     virtual void DrawObj();
     virtual void vfunc_08();
 
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ s16 mUnk_5e;
-    /* 60 */ signed char mUnk_60;
-    /* 61 */ signed char mUnk_61;
-    /* 62 */ signed char mUnk_62;
-    /* 63 */ signed char mUnk_63;
-    /* 64 */ signed char mUnk_64;
-    /* 65 */ signed char mUnk_65;
-    /* 66 */ signed char mUnk_66;
-    /* 67 */ signed char mUnk_67;
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-    /* 6a */ u8 mUnk_6a;
+    /* 4c */ s32 mTouchLeft;
+    /* 50 */ s32 mTouchTop;
+    /* 54 */ s32 mTouchRight;
+    /* 58 */ s32 mTouchBottom;
+    /* 5c */ s16 mPressOriginX;
+    /* 5e */ s16 mPressOriginY;
+    /* 60 */ signed char mPressOffsetX;
+    /* 61 */ signed char mPressOffsetY;
+    /* 62 */ signed char mPressTargetOffsetX;
+    /* 63 */ signed char mPressTargetOffsetY;
+    /* 64 */ signed char mPressTimer;
+    /* 65 */ signed char mReturnFrameCount;
+    /* 66 */ signed char mPaletteTimer;
+    /* 67 */ signed char mRestorePaletteOffset;
+    /* 68 */ u8 mTouchAreaKind;
+    /* 69 */ u8 mTouchEnabled;
+    /* 6a */ u8 mPressHold;
     /* 6b */ u8 pad_6b;
 };
 
-void func_0208fc40(TouchObj *p);
+void ResetTouchObjPress(TouchObj *touchObj);
 
-void func_0208fc84(TouchObj *p);
-void func_0208fc8c(TouchObj *p, u8 q);
-void func_0208fc94(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u, signed char v, u8 w);
+void ClearTouchObjRestorePaletteOffset(TouchObj *touchObj);
+void SetTouchObjPressHold(TouchObj *touchObj, u8 holdsPress);
+void StartTouchObjPressEx(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                          signed char returnFrameCount, signed char paletteOffset, signed char restorePaletteOffset,
+                          u8 holdsPress);
 
-void func_0208fcd0(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u);
-BOOL func_0208fd3c(TouchObj *p, s32 q, s32 r);
-void func_0208fdb4(TouchObj *p, u8 q, s32 r, s32 s, s32 t, s32 u);
+void StartTouchObjPress(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                        signed char returnFrameCount, signed char paletteOffset);
+BOOL IsPointInTouchArea(TouchObj *touchObj, s32 x, s32 y);
+void SetTouchObjArea(TouchObj *touchObj, u8 areaKind, s32 left, s32 top, s32 right, s32 bottom);
 
-void func_0208fdcc(TouchObj *a, s32 b);
+void SetTouchObjParked(TouchObj *touchObj, BOOL parked);

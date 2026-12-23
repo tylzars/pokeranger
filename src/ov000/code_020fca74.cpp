@@ -1150,9 +1150,9 @@ void TitleAnimation::Update() {
         }
         mElapsedFrames = 0;
     }
-    s32 isBehind = IsMicrophoneLoud(gMicrophoneHistory, 50);
+    BOOL isMicrophoneLoud = IsMicrophoneLoud(gMicrophoneHistory, 50);
     lastFrames = mElapsedFrames;
-    mElapsedFrames = mElapsedFrames + (isBehind != 0 ? 2 : 1);
+    mElapsedFrames = mElapsedFrames + (isMicrophoneLoud != 0 ? 2 : 1);
     if (mPlaysFullCycle != 0) {
         frames = mElapsedFrames;
         if (frames % TITLE_CYCLE_FRAMES > 132 && frames % 3180 < TITLE_INTRO_FRAMES) {

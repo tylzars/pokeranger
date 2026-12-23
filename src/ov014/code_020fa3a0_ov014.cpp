@@ -71,7 +71,7 @@ inline BgMgr::~BgMgr() {
     gBgMgr = NULL;
 }
 
-static Unk020fce18 gDictionaryFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
+static DictionaryFontRow gDictionaryFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 static const char *gDictionarySubBgNames[66] = {"mainmenu/ziten_hyousi_BG.dat", "mainmenu/ziten_BG.dat"};
 
 #pragma thumb on
@@ -102,8 +102,8 @@ static inline Unk020f4fd0 *LoadDictionaryFont() {
     const char *tableName;
     const char *fontName;
     Unk020f4fd0 *font;
-    Unk020fce18 *fontEntry;
-    Unk020fce18 *candidate;
+    DictionaryFontRow *fontEntry;
+    DictionaryFontRow *candidate;
     s32 i;
     FontData *fontData;
     font = data_020f4fd0;
@@ -111,17 +111,17 @@ static inline Unk020f4fd0 *LoadDictionaryFont() {
         fontEntry = gDictionaryFontTable;
         for (i = 0; i < 1; i++) {
             candidate = &gDictionaryFontTable[i];
-            if (candidate->mUnk_00 == 0) {
+            if (candidate->mId == 0) {
                 fontEntry = candidate;
                 break;
             }
         }
         fontData = new FontData;
         if (fontData != NULL) {
-            u8 height = fontEntry->mUnk_0d;
-            tableName = fontEntry->mUnk_08;
-            fontName = fontEntry->mUnk_04;
-            fontData->mCellWidth = fontEntry->mUnk_0c;
+            u8 height = fontEntry->mGlyphHeight;
+            tableName = fontEntry->mWidthFileName;
+            fontName = fontEntry->mGlyphFileName;
+            fontData->mCellWidth = fontEntry->mCellWidth;
             fontData->mGlyphHeight = height;
             InitAndOpenFile(&file, fontName);
             size = GetFileDataSize(&file);
@@ -211,8 +211,8 @@ ModeDictionary::ModeDictionary()
         mRowButtons[i] = NULL;
         mUnreadMarks[i] = NULL;
     }
-    MI_CpuFill8(mEntryIds, 0, 0x50);
-    for (i = 0; i < 80; i++) {
+    MI_CpuFill8(mEntryIds, 0, DICTIONARY_ENTRY_COUNT);
+    for (i = 0; i < DICTIONARY_ENTRY_COUNT; i++) {
         if (func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
             func_020190dc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
             mEntryIds[mEntryCount++] = i + 1;
@@ -473,8 +473,8 @@ void ModeDictionary::LoadListObjs() {
         func_0208e140(mRowButtons[0], buttonX, 49);
         func_0208e160(mRowButtons[0], 0);
         func_0208e114(mRowButtons[0], 3, 1);
-        func_0208fdb4(mRowButtons[0], 1, -100, -16, 100, 16);
-        mRowButtons[0]->mUnk_69 = 1;
+        SetTouchObjArea(mRowButtons[0], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
+        mRowButtons[0]->mTouchEnabled = TRUE;
     }
     for (i = 1; i < DICTIONARY_ROW_COUNT; i++) {
         if (mRowButtons[i] == NULL) {
@@ -483,8 +483,8 @@ void ModeDictionary::LoadListObjs() {
             func_0208e140(mRowButtons[i], buttonX, i * 30 + 49);
             func_0208e160(mRowButtons[i], i);
             func_0208e114(mRowButtons[i], 3, 1);
-            func_0208fdb4(mRowButtons[i], 1, -100, -16, 100, 16);
-            mRowButtons[i]->mUnk_69 = 1;
+            SetTouchObjArea(mRowButtons[i], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
+            mRowButtons[i]->mTouchEnabled = TRUE;
         }
     }
     if (mUnreadMarkFile == NULL) {
@@ -524,8 +524,8 @@ void ModeDictionary::LoadListObjs() {
         func_0208e140(mBackButton, 215, 20);
         func_0208e160(mBackButton, 0);
         func_0208e114(mBackButton, 0, 1);
-        func_0208fdb4(mBackButton, 1, -40, -10, 40, 10);
-        mBackButton->mUnk_69 = 1;
+        SetTouchObjArea(mBackButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+        mBackButton->mTouchEnabled = TRUE;
     }
     PrintBackLabel();
     mScrollBar.func_v0();
@@ -600,10 +600,10 @@ void ModeDictionary::PrintBody(u16 *text) {
     s32 length;
     CompressibleFile file;
     CompressibleFile file2;
-    Unk020fce18 *fontEntry;
-    Unk020fce18 *fontEntry2;
-    Unk020fce18 *candidate;
-    Unk020fce18 *candidate2;
+    DictionaryFontRow *fontEntry;
+    DictionaryFontRow *fontEntry2;
+    DictionaryFontRow *candidate;
+    DictionaryFontRow *candidate2;
     s32 fontIndex;
     s32 fontIndex2;
     const char *tableName;
@@ -622,9 +622,9 @@ void ModeDictionary::PrintBody(u16 *text) {
     pos = 0;
     length = 0;
     line = 0;
-    while (text[pos] != 0 && line < 9) {
+    while (text[pos] != 0 && line < DICTIONARY_BODY_LINE_COUNT) {
         lineText[length++] = text[pos++];
-        if (length == 19 || text[pos] == 10 || text[pos] == 0) {
+        if (length == DICTIONARY_BODY_LINE_CHARS || text[pos] == '\n' || text[pos] == 0) {
             lineText[length] = 0;
             SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
             font = data_020f4fd0;
@@ -632,17 +632,17 @@ void ModeDictionary::PrintBody(u16 *text) {
                 fontEntry = gDictionaryFontTable;
                 for (fontIndex = 0; fontIndex < 1; fontIndex++) {
                     candidate = &gDictionaryFontTable[fontIndex];
-                    if (candidate->mUnk_00 == 0) {
+                    if (candidate->mId == 0) {
                         fontEntry = candidate;
                         break;
                     }
                 }
                 fontData = new FontData;
                 if (fontData != NULL) {
-                    u8 height = fontEntry->mUnk_0d;
-                    tableName = fontEntry->mUnk_08;
-                    fontName = fontEntry->mUnk_04;
-                    fontData->mCellWidth = fontEntry->mUnk_0c;
+                    u8 height = fontEntry->mGlyphHeight;
+                    tableName = fontEntry->mWidthFileName;
+                    fontName = fontEntry->mGlyphFileName;
+                    fontData->mCellWidth = fontEntry->mCellWidth;
                     fontData->mGlyphHeight = height;
                     InitAndOpenFile(&file, fontName);
                     size = GetFileDataSize(&file);
@@ -676,30 +676,30 @@ void ModeDictionary::PrintBody(u16 *text) {
             LoadBG2Char(pixels, GetBlockOffset(GetBgCharsBlock(&mPageBg)) + line * 0x640, mTextPrinter.mPixelsSize);
             length = 0;
             line++;
-            if (text[pos] == 10) {
+            if (text[pos] == '\n') {
                 pos++;
             }
         }
     }
     lineText[0] = 0;
-    for (; line < 9; line++) {
+    for (; line < DICTIONARY_BODY_LINE_COUNT; line++) {
         SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
         font2 = data_020f4fd0;
         if (font2->mUnk_00 == NULL) {
             fontEntry2 = gDictionaryFontTable;
             for (fontIndex2 = 0; fontIndex2 < 1; fontIndex2++) {
                 candidate2 = &gDictionaryFontTable[fontIndex2];
-                if (candidate2->mUnk_00 == 0) {
+                if (candidate2->mId == 0) {
                     fontEntry2 = candidate2;
                     break;
                 }
             }
             fontData2 = new FontData;
             if (fontData2 != NULL) {
-                u8 height2 = fontEntry2->mUnk_0d;
-                tableName2 = fontEntry2->mUnk_08;
-                fontName2 = fontEntry2->mUnk_04;
-                fontData2->mCellWidth = fontEntry2->mUnk_0c;
+                u8 height2 = fontEntry2->mGlyphHeight;
+                tableName2 = fontEntry2->mWidthFileName;
+                fontName2 = fontEntry2->mGlyphFileName;
+                fontData2->mCellWidth = fontEntry2->mCellWidth;
                 fontData2->mGlyphHeight = height2;
                 InitAndOpenFile(&file2, fontName2);
                 size2 = GetFileDataSize(&file2);
@@ -799,7 +799,7 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
     row = -1;
     for (i = 0; i < 5; i++) {
         if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-            if (func_0208fd3c(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != 0) {
+            if (IsPointInTouchArea(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != 0) {
                 row = i;
             }
         }
@@ -809,7 +809,7 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
 
 BOOL ModeDictionary::IsBackPressed(s32 touchX, s32 touchY) {
     if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-        if (func_0208fd3c(mBackButton, touchX, touchY) != 0) {
+        if (IsPointInTouchArea(mBackButton, touchX, touchY) != 0) {
             return TRUE;
         }
     } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0 || (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
@@ -989,7 +989,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_PICKED:
-            if (mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mUnk_64 == 0) {
+            if (mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_TO_DETAIL;
@@ -1008,7 +1008,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mUnk_64 == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 func_v85(30);
@@ -1057,7 +1057,7 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mUnk_64 == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
@@ -1101,7 +1101,7 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mUnk_64 == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
@@ -1147,7 +1147,7 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mUnk_64 == 0) {
+            if (mBackButton->mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;

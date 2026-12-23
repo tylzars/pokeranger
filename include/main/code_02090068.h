@@ -3,12 +3,13 @@
 #include "types.h"
 #include "main/code_0208fc40.h"
 
-s32 func_020900d4(s32 a, u16 *b, s32 c, u8 d);
-s32 func_02090108(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f);
+#define APPEND_TEXT_LIMIT 100
+s32 AppendUnpaddedNumberAt(s32 pos, u16 *dest, s32 value, u8 addsTerminator);
+s32 AppendTwoSpacePaddedNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator);
 
-s32 func_020901d4(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f);
+s32 AppendNumberAt(s32 pos, u16 *dest, s32 value, s32 digitCount, u8 keepsZeros, u8 addsTerminator);
 
-s32 func_02090248(s32 a, u16 *b, u32 c, s32 d);
+s32 AppendMenuMessageAt(s32 pos, u16 *dest, u32 messageId, BOOL addsTerminator);
 
-s32 func_0209026c(s32 p, u16 *q, u16 *r, s32 s);
-s16 func_02090298(s32 p, s32 q, s32 r);
+s32 AppendTextAt(s32 pos, u16 *dest, u16 *text, BOOL addsTerminator);
+s16 ComputeNextTowardTarget(s32 current, s32 target, s32 framesRemaining);

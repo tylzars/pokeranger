@@ -1299,14 +1299,14 @@ void CommuScrollBarCtrl::CommuArrowObj::vfunc_08() {
     if (mUnk_70 != 0) {
         mUnk_70 -= 1;
         if (mUnk_70 == 0) {
-            func_0208fdcc(this, 1);
+            SetTouchObjParked(this, 1);
         }
     }
 }
 
 void CommuScrollBarCtrl::CommuArrowObj::func_ov013_021054b0() {
     mUnk_70 = 10;
-    func_0208fdcc(this, 0);
+    SetTouchObjParked(this, 0);
 }
 
 CommuScrollBarCtrl::CommuScrollBarCtrl(s32 a) : ScrollBarBase(a) {
@@ -1381,9 +1381,9 @@ void CommuScrollBarCtrl::func_v0() {
         SetObjDesc(mUnk_20[0], (s32) r, 2, 1);
         SetObjPosition(mUnk_20[0], 240, 50);
         func_0208db1c(mUnk_20[0], 1);
-        func_0208fdb4(mUnk_20[0], 1, -12, -8, 6, 8);
-        mUnk_20[0]->mUnk_69 = 1;
-        func_0208fdcc(mUnk_20[0], 1);
+        SetTouchObjArea(mUnk_20[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
+        mUnk_20[0]->mTouchEnabled = 1;
+        SetTouchObjParked(mUnk_20[0], 1);
         func_02029ee4(mUnk_20[0], 2);
     }
     if (mUnk_20[1] == 0) {
@@ -1391,21 +1391,21 @@ void CommuScrollBarCtrl::func_v0() {
         mUnk_20[1] = p;
         func_0208db1c(mUnk_20[1], 3);
         SetObjPosition(mUnk_20[1], 240, 36);
-        func_0208fdb4(mUnk_20[1], 1, -12, -8, 6, 8);
+        SetTouchObjArea(mUnk_20[1], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
     }
     if (mUnk_20[2] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[2] = p;
         func_0208db1c(mUnk_20[2], 4);
         SetObjPosition(mUnk_20[2], 240, 138);
-        func_0208fdb4(mUnk_20[2], 1, -12, -8, 6, 8);
+        SetTouchObjArea(mUnk_20[2], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
     }
     if (mUnk_20[3] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[3] = p;
         func_0208db1c(mUnk_20[3], 0);
         SetObjPosition(mUnk_20[3], 231, 29);
-        func_0208fdb4(mUnk_20[3], 2, 227, 42, 243, 131);
+        SetTouchObjArea(mUnk_20[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
         func_02029ee4(mUnk_20[3], 3);
     }
     if (func_ov013_02104e70_inline2(&d) != 0) {
@@ -1414,12 +1414,12 @@ void CommuScrollBarCtrl::func_v0() {
 }
 
 void CommuScrollBarCtrl::func_v1(s32 a) {
-    func_0208fdcc(mUnk_20[0], a);
+    SetTouchObjParked(mUnk_20[0], a);
     if (a == 1) {
-        func_0208fdcc(mUnk_20[1], a);
-        func_0208fdcc(mUnk_20[2], a);
+        SetTouchObjParked(mUnk_20[1], a);
+        SetTouchObjParked(mUnk_20[2], a);
     }
-    func_0208fdcc(mUnk_20[3], a);
+    SetTouchObjParked(mUnk_20[3], a);
     mUnk_19 = a == 0 ? 1 : 0;
 }
 
@@ -1430,14 +1430,14 @@ void CommuScrollBarCtrl::func_v3() {
 s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-        if (func_0208fd3c(mUnk_20[0], a, b) != 0) {
+        if (IsPointInTouchArea(mUnk_20[0], a, b) != 0) {
             return 0;
         }
     }
     if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
         (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
-            if (func_0208fd3c(mUnk_20[i], a, b) != 0) {
+            if (IsPointInTouchArea(mUnk_20[i], a, b) != 0) {
                 mUnk_1a = 1;
                 return i;
             }
@@ -1465,7 +1465,7 @@ s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
 s32 CommuScrollBarCtrl::func_v5(u32 a, u32 b) {
     if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
         (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
-        if (func_0208fd3c(mUnk_20[3], a, b) != 0) {
+        if (IsPointInTouchArea(mUnk_20[3], a, b) != 0) {
             mUnk_1b = 1;
             return func_0208db44(this, b, 42, 115);
         }
@@ -2433,8 +2433,8 @@ void ModeCommu::func_ov013_02102570() {
     mUnk_b600 = p;
     func_0208e074(mUnk_b600, t, 0, 2, 2, 1, 1);
     func_0208e140(mUnk_b600, 210, 13);
-    func_0208fdb4(mUnk_b600, 1, -40, -10, 40, 10);
-    mUnk_b600->mUnk_69 = 1;
+    SetTouchObjArea(mUnk_b600, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+    mUnk_b600->mTouchEnabled = 1;
     func_0208e114(mUnk_b600, 0, 0);
     func_ov013_02101878(0x00d50015);
     mUnk_b648.func_v0();
@@ -2489,8 +2489,8 @@ void ModeCommu::func_ov013_021023dc() {
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
         func_0208e160(mUnk_b5d8[0], 0);
         func_0208e114(mUnk_b5d8[0], 2, 1);
-        func_0208fdb4(mUnk_b5d8[0], 1, -112, -16, 112, 16);
-        mUnk_b5d8[0]->mUnk_69 = 1;
+        SetTouchObjArea(mUnk_b5d8[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mUnk_b5d8[0]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5d8[0], 1);
         func_ov013_021016b4(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
@@ -2501,8 +2501,8 @@ void ModeCommu::func_ov013_021023dc() {
             func_0208e140(mUnk_b5d8[1], 0, 0xe0);
             func_0208e160(mUnk_b5d8[1], 1);
             func_0208e114(mUnk_b5d8[1], 2, 1);
-            func_0208fdb4(mUnk_b5d8[1], 1, -112, -16, 112, 16);
-            mUnk_b5d8[1]->mUnk_69 = 1;
+            SetTouchObjArea(mUnk_b5d8[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+            mUnk_b5d8[1]->mTouchEnabled = 1;
             func_0208e020(mUnk_b5d8[1], 1);
             func_ov013_021016b4(1, GetKindText(gMessageTextMgr, 17, 0x00d5004d), 0);
         }
@@ -2521,8 +2521,8 @@ void ModeCommu::func_ov013_02102278() {
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
         func_0208e160(mUnk_b5d8[0], 0);
         func_0208e114(mUnk_b5d8[0], 2, 1);
-        func_0208fdb4(mUnk_b5d8[0], 1, -112, -16, 112, 16);
-        mUnk_b5d8[0]->mUnk_69 = 1;
+        SetTouchObjArea(mUnk_b5d8[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mUnk_b5d8[0]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5d8[0], 1);
         func_ov013_021016b4(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
@@ -2532,8 +2532,8 @@ void ModeCommu::func_ov013_02102278() {
         func_0208e140(mUnk_b5d8[1], 0, 0xe0);
         func_0208e160(mUnk_b5d8[1], 1);
         func_0208e114(mUnk_b5d8[1], 2, 1);
-        func_0208fdb4(mUnk_b5d8[1], 1, -112, -16, 112, 16);
-        mUnk_b5d8[1]->mUnk_69 = 1;
+        SetTouchObjArea(mUnk_b5d8[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mUnk_b5d8[1]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5d8[1], 1);
         func_ov013_021016b4(1, GetKindText(gMessageTextMgr, 17, 0x00d5001b), 0);
     }
@@ -2550,8 +2550,8 @@ void ModeCommu::func_ov013_0210214c() {
         func_0208e140(mUnk_b5e4[0], 0xd2, 13);
         func_0208e160(mUnk_b5e4[0], 0);
         func_0208e114(mUnk_b5e4[0], 2, 1);
-        func_0208fdb4(mUnk_b5e4[0], 1, -104, -10, 104, 10);
-        mUnk_b5e4[0]->mUnk_69 = 1;
+        SetTouchObjArea(mUnk_b5e4[0], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
+        mUnk_b5e4[0]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5e4[0], 1);
     }
     for (i = 1; i < 5; i++) {
@@ -2561,8 +2561,8 @@ void ModeCommu::func_ov013_0210214c() {
             func_0208e140(mUnk_b5e4[i], 0, 0xe0);
             func_0208e160(mUnk_b5e4[i], i);
             func_0208e114(mUnk_b5e4[i], 2, 1);
-            func_0208fdb4(mUnk_b5e4[i], 1, -104, -10, 104, 10);
-            mUnk_b5e4[i]->mUnk_69 = 1;
+            SetTouchObjArea(mUnk_b5e4[i], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
+            mUnk_b5e4[i]->mTouchEnabled = 1;
             func_0208e020(mUnk_b5e4[i], 1);
         }
     }
@@ -2593,8 +2593,8 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
         func_0208e140(mUnk_b5f8, c, d);
         func_0208e160(mUnk_b5f8, 0);
         func_0208e114(mUnk_b5f8, e, 0);
-        func_0208fdb4(mUnk_b5f8, 1, -40, -10, 40, 10);
-        mUnk_b5f8->mUnk_69 = 1;
+        SetTouchObjArea(mUnk_b5f8, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+        mUnk_b5f8->mTouchEnabled = 1;
         func_0208e020(mUnk_b5f8, 0);
     }
     func_ov013_021013d0(b);
@@ -2625,8 +2625,8 @@ void ModeCommu::func_ov013_02101e78() {
         func_0208e140(mUnk_b5fc, 0x80, 0x58 - mUnk_bd64);
         func_0208e160(mUnk_b5fc, 0);
         func_0208e114(mUnk_b5fc, 1, 0);
-        func_0208fdb4(mUnk_b5fc, 1, -48, -24, 48, 24);
-        mUnk_b5fc->mUnk_69 = 1;
+        SetTouchObjArea(mUnk_b5fc, TOUCH_AREA_AT_OBJ, -48, -24, 48, 24);
+        mUnk_b5fc->mTouchEnabled = 1;
         func_0208e020(mUnk_b5fc, 0);
     }
     func_ov013_02101260();
@@ -3196,7 +3196,7 @@ s32 ModeCommu::func_ov013_020ffa98(s32 b, s32 c) {
     s32 i;
     if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
         for (i = 0; i < 3; i++) {
-            if (mUnk_b5d8[i] != 0 && func_0208fd3c(mUnk_b5d8[i], b, c)) {
+            if (mUnk_b5d8[i] != 0 && IsPointInTouchArea(mUnk_b5d8[i], b, c)) {
                 r = i;
             }
         }
@@ -3209,7 +3209,7 @@ s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-            if (func_0208fd3c(mUnk_b5e4[(mUnk_bd7c + i) % 5], b, c)) {
+            if (IsPointInTouchArea(mUnk_b5e4[(mUnk_bd7c + i) % 5], b, c)) {
                 r = i;
             }
         }
@@ -3219,7 +3219,7 @@ s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
 
 s32 ModeCommu::func_ov013_020ff9e4(s32 a, s32 b) {
     if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-        if (func_0208fd3c(mUnk_b600, a, b)) {
+        if (IsPointInTouchArea(mUnk_b600, a, b)) {
             return 1;
         }
     }
@@ -3392,7 +3392,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             }
             break;
         case 8:
-            if (mUnk_b5d8[mUnk_bd5c]->mUnk_64 == 0) {
+            if (mUnk_b5d8[mUnk_bd5c]->mPressTimer == 0) {
                 s32 z = 0;
                 if (mUnk_bd90 != 0) {
                     for (i = 0; i < 2; i++) {
@@ -3446,7 +3446,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             break;
         }
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
                 func_v85(60);
@@ -3661,7 +3661,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             break;
         case 8: {
             s32 r = (mUnk_bd7c + mUnk_bd5c) % 5;
-            if (mUnk_b5e4[r]->mUnk_64 == 0) {
+            if (mUnk_b5e4[r]->mPressTimer == 0) {
                 func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                 func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000c));
                 func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -3682,7 +3682,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 s32 i;
                 s32 h = 4;
                 s32 z = 0;
@@ -3794,7 +3794,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                 func_ov013_021009ac(GetKindText(gMessageTextMgr, 0x11, 0xd5000e));
                 func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -3856,7 +3856,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
                 mUnk_bd6e = 10;
                 mUnk_008c.func_v2(0x20);
             } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-                if (func_0208fd3c(mUnk_b5f8, b, c)) {
+                if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_008c.func_v2(29);
                     mUnk_bd6e = 5;
@@ -3864,7 +3864,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
             }
             break;
         case 5:
-            if (mUnk_b5f8->mUnk_64 == 0) {
+            if (mUnk_b5f8->mPressTimer == 0) {
                 func_0208e020(mUnk_b5f8, 1);
                 if (IsDeliveryMissionUnlocked(gGameData, func_ov013_020fa55c(p->mUnk_04) + DELIVERY_MISSION_FIRST_ID)) {
                     func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
@@ -3900,7 +3900,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                 func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -3993,7 +3993,7 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                 func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -4093,7 +4093,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 mUnk_bd6e = 10;
                 mUnk_008c.func_v2(0x20);
             } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-                if (func_0208fd3c(mUnk_b5f8, b, c)) {
+                if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_008c.func_v2(29);
                     mUnk_bd6e = 5;
@@ -4101,7 +4101,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
             }
             break;
         case 5:
-            if (mUnk_b5f8->mUnk_64 == 0) {
+            if (mUnk_b5f8->mPressTimer == 0) {
                 func_0208e020(mUnk_b5f8, 1);
                 if (mUnk_bd54 != 0) {
                     func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d50013));
@@ -4138,7 +4138,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                 func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -4204,7 +4204,7 @@ FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 func_ov013_02102ee8(data_ov013_021072a8, 0, 7);
                 func_ov013_021009ac(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 func_ov013_020fade4(1, 24, 49, 232, 134);
@@ -4416,7 +4416,7 @@ FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
                 func_v85(60);
@@ -4541,7 +4541,7 @@ FactoryBase *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
             }
             break;
         case 11:
-            if (mUnk_b600->mUnk_64 == 0 && mUnk_bd69 == 0) {
+            if (mUnk_b600->mPressTimer == 0 && mUnk_bd69 == 0) {
                 func_ov013_02101a1c();
                 func_ov013_020faeec();
             }
@@ -4590,7 +4590,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                     mUnk_bd6e = 10;
                     mUnk_008c.func_v2(0x20);
                 } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-                    if (func_0208fd3c(mUnk_b5fc, b, c)) {
+                    if (IsPointInTouchArea(mUnk_b5fc, b, c)) {
                         func_0208df44(mUnk_b5fc, 0, 2, 1, 0, 0);
                         mUnk_bd69 = 1;
                         mUnk_bd6e = 5;
@@ -4600,7 +4600,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
             }
             break;
         case 5:
-            if (mUnk_b5fc->mUnk_64 == 0) {
+            if (mUnk_b5fc->mPressTimer == 0) {
                 if (mUnk_bd69 == 0) {
                     func_ov013_02101a54();
                     SetObjParked(mUnk_b620, 1);
@@ -4751,7 +4751,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
             mUnk_bd6e = 11;
             break;
         case 11:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 if (mUnk_bd69 == 0) {
                     func_ov013_02101a54();
                     SetObjParked(mUnk_b620, 1);
@@ -4840,7 +4840,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
             mUnk_bd6e = 8;
             break;
         case 8:
-            if (mUnk_b5e4[(mUnk_bd7c + mUnk_bd5c) % 5]->mUnk_64 == 0) {
+            if (mUnk_b5e4[(mUnk_bd7c + mUnk_bd5c) % 5]->mPressTimer == 0) {
                 n = 4;
                 if (mUnk_bd78 < 5) {
                     n = mUnk_bd78;
@@ -4881,7 +4881,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 if (mUnk_bc64 != 0) {
                     RequestWirelessEnd();
                 }
@@ -5025,7 +5025,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                 mUnk_bd6e = 10;
                 mUnk_008c.func_v2(0x20);
             } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
-                if (func_0208fd3c(mUnk_b5f8, b, c)) {
+                if (IsPointInTouchArea(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_bd6e = 5;
                     mUnk_008c.func_v2(0x1d);
@@ -5033,7 +5033,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
             }
             break;
         case 5:
-            if (mUnk_b5f8->mUnk_64 == 0) {
+            if (mUnk_b5f8->mPressTimer == 0) {
                 mUnk_bd6e = 8;
                 func_ov013_02100398(GetKindText(gMessageTextMgr, 0x11, 0xd5003e));
                 reg_G2_WIN0H = 0x18e8;
@@ -5141,7 +5141,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
             }
             break;
         case 10:
-            if (mUnk_b600->mUnk_64 == 0 && func_0208e8e8(&mUnk_b540) == 0) {
+            if (mUnk_b600->mPressTimer == 0 && func_0208e8e8(&mUnk_b540) == 0) {
                 if (mUnk_bc64 != 0) {
                     RequestWirelessEnd();
                 }
@@ -5389,14 +5389,14 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
             }
             break;
         case 11:
-            if (mUnk_b600->mUnk_64 == 0 && mUnk_bd68 == 0 && mUnk_bd69 == 0) {
+            if (mUnk_b600->mPressTimer == 0 && mUnk_bd68 == 0 && mUnk_bd69 == 0) {
                 func_ov013_02101a1c();
                 func_ov013_021019e4();
                 func_ov013_020faeec();
             }
             break;
         case 21:
-            if (mUnk_b600->mUnk_64 == 0) {
+            if (mUnk_b600->mPressTimer == 0) {
                 if (IsMainScreenFadeDone(this)) {
                     if (IsSubScreenFadeDone(this)) {
                         return data_020f18fc;
@@ -5503,7 +5503,7 @@ FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
             }
             break;
         case 11:
-            if (mUnk_b600->mUnk_64 == 0 && mUnk_bd69 == 0) {
+            if (mUnk_b600->mPressTimer == 0 && mUnk_bd69 == 0) {
                 delete mUnk_bc34;
                 mUnk_bc34 = 0;
                 FreeBlock(mUnk_bc38);

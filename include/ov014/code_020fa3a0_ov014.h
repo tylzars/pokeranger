@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk020fce18 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ const char *mUnk_04;
-    /* 08 */ const char *mUnk_08;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+struct DictionaryFontRow {
+    /* 00 */ s32 mId;
+    /* 04 */ const char *mGlyphFileName;
+    /* 08 */ const char *mWidthFileName;
+    /* 0c */ u8 mCellWidth;
+    /* 0d */ u8 mGlyphHeight;
     /* 0e */ u8 pad_0e[0x2];
 };
 
@@ -25,6 +25,9 @@ class CursorObjBase;
 
 void ModeDictionaryVBlank();
 
+#define DICTIONARY_ENTRY_COUNT 80
+#define DICTIONARY_BODY_LINE_COUNT 9
+#define DICTIONARY_BODY_LINE_CHARS 19
 struct DictionaryParam {
     /* 00 */ signed char mDetailState;
     /* 01 */ signed char mSubBgIndex;
@@ -46,20 +49,20 @@ public:
     virtual ~ModeDictionary();
     virtual FactoryBase *func_v118();
     virtual void func_v119();
-    void LoadSubBgByIndex(u32 a);
-    FactoryBase *UpdateList(s32 a, s32 b);
-    void SetState(signed char a);
-    BOOL IsBackPressed(s32 a, s32 b);
-    s32 GetTappedRow(s32 a, s32 b);
-    void PrintRowName(s32 a, u16 *b);
-    void PrintSubScreenHeading(u16 *a);
-    void LoadSubBgByIndex(signed char a);
+    void LoadSubBgByIndex(u32 index);
+    FactoryBase *UpdateList(s32 touchX, s32 touchY);
+    void SetState(signed char state);
+    BOOL IsBackPressed(s32 touchX, s32 touchY);
+    s32 GetTappedRow(s32 touchX, s32 touchY);
+    void PrintRowName(s32 row, u16 *name);
+    void PrintSubScreenHeading(u16 *text);
+    void LoadSubBgByIndex(signed char index);
     void SetupListPage();
     FactoryBase *UpdateDetailState3();
     FactoryBase *UpdateDetailState2();
     FactoryBase *UpdateDetailState1();
     void PrintBackLabel();
-    void PrintBody(u16 *a);
+    void PrintBody(u16 *text);
     void PrintTitle();
     void LoadZitenObjs();
     void LoadListObjs();
@@ -68,7 +71,7 @@ public:
     void LoadSubBgs();
     void LoadParams();
 
-    /* 0034 */ DataFileCache mUnk_34;
+    /* 0034 */ DataFileCache mDataFileCache;
     /* 003c */ BgMgr mBgMgr;
     /* 008c */ HSN::FgmHandle mSoundPlayer;
     /* 009c */ u32 mTextPixels;
@@ -78,7 +81,7 @@ public:
     /* 221c */ u32 mRowTextPixels[0x170];
     /* 27dc */ u8 pad_27dc[0x1cc0];
     /* 449c */ TextPrinter mTextPrinter;
-    /* 44c0 */ MsgWindowMgr mUnk_44c0;
+    /* 44c0 */ MsgWindowMgr mMsgWindowMgr;
     /* 7aa4 */ MessageTextMgr mMessages;
     /* 7ad4 */ u8 mRangerDict1ScreenMap[0x800];
     /* 82d4 */ u8 mPageScreenMap[0x800];
@@ -114,7 +117,7 @@ public:
     /* 9bf4 */ DictionaryScrollBarCtrl mScrollBar;
     /* 9c28 */ void *mParamFile;
     /* 9c2c */ DictionaryParam *mParamTable;
-    /* 9c30 */ u8 mEntryIds[0x50];
+    /* 9c30 */ u8 mEntryIds[DICTIONARY_ENTRY_COUNT];
     /* 9c80 */ u8 mEntryCount;
     /* 9c81 */ u8 pad_9c81[0x3];
     /* 9c84 */ s32 mTappedRow;

@@ -4,87 +4,94 @@
 
 #pragma thumb on
 
-void func_0208fdcc(TouchObj *a, s32 b) {
-    SetObjParked(a, b);
-    if (b != 0) {
-        func_0208fc40(a);
+void SetTouchObjParked(TouchObj *touchObj, BOOL parked) {
+    SetObjParked(touchObj, parked);
+    if (parked != 0) {
+        ResetTouchObjPress(touchObj);
     }
 }
 
 #pragma thumb on
 
-void func_0208fdb4(TouchObj *p, u8 q, s32 r, s32 s, s32 t, s32 u) {
-    p->mUnk_68 = q;
-    p->mUnk_4c = r;
-    p->mUnk_50 = s;
-    p->mUnk_54 = t;
-    p->mUnk_58 = u;
+void SetTouchObjArea(TouchObj *touchObj, u8 areaKind, s32 left, s32 top, s32 right, s32 bottom) {
+    touchObj->mTouchAreaKind = areaKind;
+    touchObj->mTouchLeft = left;
+    touchObj->mTouchTop = top;
+    touchObj->mTouchRight = right;
+    touchObj->mTouchBottom = bottom;
 }
 
-BOOL func_0208fd3c(TouchObj *p, s32 q, s32 r) {
-    if (p->mUnk_69 == 1) {
-        switch (p->mUnk_68) {
-            case 1: {
-                s32 a = GetObjX(p);
-                s32 b = GetObjY(p);
-                if (q >= a + p->mUnk_4c && q <= a + p->mUnk_54 && r >= b + p->mUnk_50 && r <= b + p->mUnk_58) {
-                    return 1;
+BOOL IsPointInTouchArea(TouchObj *touchObj, s32 x, s32 y) {
+    if (touchObj->mTouchEnabled == TRUE) {
+        switch (touchObj->mTouchAreaKind) {
+            case TOUCH_AREA_AT_OBJ: {
+                s32 objX = GetObjX(touchObj);
+                s32 objY = GetObjY(touchObj);
+                if (x >= objX + touchObj->mTouchLeft && x <= objX + touchObj->mTouchRight &&
+                    y >= objY + touchObj->mTouchTop && y <= objY + touchObj->mTouchBottom) {
+                    return TRUE;
                 }
                 break;
             }
-            case 2:
-                if (q >= p->mUnk_4c && q <= p->mUnk_54 && r >= p->mUnk_50 && r <= p->mUnk_58) {
-                    return 1;
+            case TOUCH_AREA_ON_SCREEN:
+                if (x >= touchObj->mTouchLeft && x <= touchObj->mTouchRight && y >= touchObj->mTouchTop &&
+                    y <= touchObj->mTouchBottom) {
+                    return TRUE;
                 }
                 break;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0208fcd0(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u) {
-    if (p->mUnk_64 == 0) {
-        p->mUnk_5c = GetObjX(p);
-        p->mUnk_5e = GetObjY(p);
-        p->mUnk_60 = 0;
-        p->mUnk_61 = 0;
-        p->mUnk_62 = q;
-        p->mUnk_63 = r;
+// Shifts the object by the offset and back; sets the palette offset and, half the push later, the restore offset.
+void StartTouchObjPress(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                        signed char returnFrameCount, signed char paletteOffset) {
+    if (touchObj->mPressTimer == 0) {
+        touchObj->mPressOriginX = GetObjX(touchObj);
+        touchObj->mPressOriginY = GetObjY(touchObj);
+        touchObj->mPressOffsetX = 0;
+        touchObj->mPressOffsetY = 0;
+        touchObj->mPressTargetOffsetX = targetOffsetX;
+        touchObj->mPressTargetOffsetY = targetOffsetY;
     }
-    p->mUnk_66 = s >> 1;
-    p->mPaletteOffset = u;
-    p->mUnk_64 = s + t;
-    p->mUnk_65 = t;
+    touchObj->mPaletteTimer = pushFrameCount >> 1;
+    touchObj->mPaletteOffset = paletteOffset;
+    touchObj->mPressTimer = pushFrameCount + returnFrameCount;
+    touchObj->mReturnFrameCount = returnFrameCount;
 }
 
 #pragma thumb on
 
-void func_0208fc94(TouchObj *p, s32 q, s32 r, s32 s, signed char t, signed char u, signed char v, u8 w) {
-    p->mUnk_67 = v;
-    func_0208fc8c(p, w);
-    func_0208fcd0(p, q, r, s, t, u);
+void StartTouchObjPressEx(TouchObj *touchObj, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                          signed char returnFrameCount, signed char paletteOffset, signed char restorePaletteOffset,
+                          u8 holdsPress) {
+    touchObj->mRestorePaletteOffset = restorePaletteOffset;
+    SetTouchObjPressHold(touchObj, holdsPress);
+    StartTouchObjPress(touchObj, targetOffsetX, targetOffsetY, pushFrameCount, returnFrameCount, paletteOffset);
 }
 
-void func_0208fc8c(TouchObj *p, u8 q) {
-    p->mUnk_6a = q;
+// While held, the press stays pushed in.
+void SetTouchObjPressHold(TouchObj *touchObj, u8 holdsPress) {
+    touchObj->mPressHold = holdsPress;
 }
 
-void func_0208fc84(TouchObj *p) {
-    p->mUnk_67 = 0;
+void ClearTouchObjRestorePaletteOffset(TouchObj *touchObj) {
+    touchObj->mRestorePaletteOffset = 0;
 }
 
 #pragma thumb on
 
-void func_0208fc40(TouchObj *p) {
-    p->mUnk_5c = 0;
-    p->mUnk_5e = 0;
-    p->mUnk_60 = 0;
-    p->mUnk_61 = 0;
-    p->mUnk_62 = 0;
-    p->mUnk_63 = 0;
-    p->mUnk_64 = 0;
-    p->mUnk_65 = 0;
-    p->mUnk_66 = 0;
-    p->mUnk_6a = 0;
-    p->mPaletteOffset = 0;
+void ResetTouchObjPress(TouchObj *touchObj) {
+    touchObj->mPressOriginX = 0;
+    touchObj->mPressOriginY = 0;
+    touchObj->mPressOffsetX = 0;
+    touchObj->mPressOffsetY = 0;
+    touchObj->mPressTargetOffsetX = 0;
+    touchObj->mPressTargetOffsetY = 0;
+    touchObj->mPressTimer = 0;
+    touchObj->mReturnFrameCount = 0;
+    touchObj->mPaletteTimer = 0;
+    touchObj->mPressHold = FALSE;
+    touchObj->mPaletteOffset = 0;
 }

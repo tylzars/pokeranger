@@ -2002,10 +2002,10 @@ int func_0208f0e8(UnkStruct_0208fbf8 *a);
 class TouchShadowObj : public Obj {
 public:
     TouchShadowObj(UnkStruct_0208fffc &a) : Obj(a) {
-        mUnk_4c = 0;
-        mUnk_50 = 2;
-        mUnk_52 = 2;
-        mUnk_4c = &a;
+        mTouchObj = 0;
+        mOffsetX = 2;
+        mOffsetY = 2;
+        mTouchObj = &a;
     }
     virtual ~TouchShadowObj();
     virtual void vfunc_08();
@@ -2014,9 +2014,9 @@ public:
         return ::operator new(a);
     }
 
-    /* 4c */ UnkStruct_0208fffc *mUnk_4c;
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
+    /* 4c */ UnkStruct_0208fffc *mTouchObj;
+    /* 50 */ s16 mOffsetX;
+    /* 52 */ s16 mOffsetY;
 };
 
 class Unk0208f8c8E {
