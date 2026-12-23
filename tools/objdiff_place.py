@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adjusts the dsd-written objdiff.json: per-file scratch flags, and objects for functions placed apart.
+"""Adjusts the dsd-written objdiff.json: per-file scratch flags, objects for functions placed apart, and categories.
 
 dsd gives every unit's decomp.me scratch the same compiler and flags. Each unit with a source file gets that file's
 own: its compiler's decomp.me id (DECOMP_ME_IDS) and flags (tools/project.py source_flags: per-path drops and
@@ -11,6 +11,8 @@ really defined.
 
 A unit's static initializer is __sinit_<addr> in symbols.txt and __sinit_<file> in its object: the unit's
 symbol_mappings pair them, so the report scores it.
+
+Each unit's progress counts as game code (src/) or library code (libs/) in the report.
 
   objdiff_place.py objdiff.json config/<ver>/arm9/lcf_edits.txt
 """
@@ -59,4 +61,7 @@ for dl in edits_path.parent.glob("**/delinks.txt"):
         own = "__sinit_" + Path(m.group(1)).name
         if len(named) == 1 and named[0] != own:
             unit.setdefault("symbol_mappings", {})[named[0]] = own
+cfg["progress_categories"] = [{"id": "game", "name": "Game code"}, {"id": "libraries", "name": "Library code"}]
+for unit in cfg["units"]:
+    unit.setdefault("metadata", {})["progress_categories"] = ["libraries" if unit["name"].startswith("libs/") else "game"]
 cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")

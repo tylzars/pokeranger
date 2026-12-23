@@ -81,7 +81,7 @@ def main():
     report = json.loads(path.read_text())
     short = {u["name"]: u for u in report["units"] if u.get("metadata", {}).get("complete")
              and int(u["measures"].get("matched_data", 0)) != int(u["measures"].get("total_data", 0))}
-    image, why, sizes, gained = Image(BUILD / "arm9.o") if short else None, {}, {}, 0
+    image, why, sizes, gained, by_category = Image(BUILD / "arm9.o") if short else None, {}, {}, 0, {}
     for module, delinks in delinks_files() if short else ():
         files = None
         for unit in units_in(module, delinks):
@@ -102,15 +102,20 @@ def main():
         if name in why:
             print(f"linked_data: {name}: {why[name]}")
             continue
-        gained += int(m["total_data"]) - int(m.get("matched_data", 0))
+        more = int(m["total_data"]) - int(m.get("matched_data", 0))
+        gained += more
+        for c in unit["metadata"].get("progress_categories", ()):
+            by_category[c] = by_category.get(c, 0) + more
         m["matched_data"], m["matched_data_percent"] = m["total_data"], 100.0
         for s in unit.get("sections", ()):
             if s["name"].split("$")[0] in KINDS:
                 s["fuzzy_match_percent"] = 100.0
     if gained:
-        m = report["measures"]
-        m["matched_data"] = str(int(m.get("matched_data", 0)) + gained)
-        m["matched_data_percent"] = 100 * int(m["matched_data"]) / int(m["total_data"])
+        for m, more in [(report["measures"], gained)] + [(c["measures"], by_category.get(c["id"], 0))
+                                                         for c in report.get("categories", ())]:
+            if more:
+                m["matched_data"] = str(int(m.get("matched_data", 0)) + more)
+                m["matched_data_percent"] = 100 * int(m["matched_data"]) / int(m["total_data"])
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(report, separators=(",", ":")))
         tmp.replace(path)
