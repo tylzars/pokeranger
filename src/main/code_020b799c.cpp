@@ -1,11 +1,20 @@
 #include "main/code_020b799c.h"
-#include "code_020bc990.h"
-#include "main/code_02001184.h"
 #include "main/code_020b7ac8.h"
+#include "main/code_020b7ca4.h"
+#include "main/code_020b7cb8.h"
+#include "main/code_02001184.h"
+#include "code_020bc990.h"
 #include "main/code_020b7b9c.h"
 
-#pragma thumb on
 #pragma optimization_level 0
+
+HSN::FgmHandle::FgmHandle() : mSeqArcNo(0), mFgmNumber(-1) {
+    InitSoundHandle(gSound, &mHandle);
+}
+
+HSN::FgmHandle::~FgmHandle() {
+    ReleaseSoundHandle(gSound, &mHandle);
+}
 
 BOOL HSN::FgmHandle::Play(s32 number) {
     BOOL isStarted = StartSoundSeqArc(gSound, &mHandle, mSeqArcNo, number);

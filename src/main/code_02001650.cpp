@@ -13,9 +13,15 @@
 #include "code_020c7d94.h"
 #include "cpu_copy_fill_2.h"
 
-InputMgr *gInputMgr;
+u16 GetHeldKeys(InputState *state) {
+    return state->mHeldKeys;
+}
 
-#pragma thumb on
+u32 GetPressedKeys(InputState *state) {
+    return state->mPressedKeys;
+}
+
+InputMgr *gInputMgr;
 
 u32 GetReleasedKeys(InputState *state) {
     return state->mReleasedKeys;
@@ -237,5 +243,3 @@ u32 ComputeRandomFromMacAndTime() {
     random.mValue = first * RANDOM_MULTIPLIER;
     return (first & 0xffff0000) | (random.mValue >> 16);
 }
-
-#pragma thumb off
