@@ -92,9 +92,10 @@ static char data_020ed8dc[] = "window/msgwin9_b_cl.dat";
 static char data_020ed69c[] = "window/msgwin0_cg.dat";
 static char data_020ed6cc[] = "window/msgwin1_cg.dat";
 static Unk020eda40 data_020eda40[8][2] = {
-    func_02097040, func_02096f20, func_02097070, func_02096f50, func_020546e4, func_02055050,
-    func_020546b4, func_02055020, func_020970a0, func_02096f80, func_020970d0, func_02096fb0,
-    func_02097100, func_02096fe0, func_02097130, func_02097010,
+    QueueBg0ScreenUpload,    QueueBg0CharsUpload,    QueueBg1ScreenUpload,    QueueBg1CharsUpload,
+    func_020546e4,           func_02055050,          func_020546b4,           func_02055020,
+    QueueSubBg0ScreenUpload, QueueSubBg0CharsUpload, QueueSubBg1ScreenUpload, QueueSubBg1CharsUpload,
+    QueueSubBg2ScreenUpload, QueueSubBg2CharsUpload, QueueSubBg3ScreenUpload, QueueSubBg3CharsUpload,
 };
 static char data_020ed90c[] = "window/msgwin1_b_cl.dat";
 static char data_020ed774[] = "window/msgwin4_cl.dat";

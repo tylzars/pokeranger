@@ -460,7 +460,7 @@ FactoryBase *ModeDistselect::func_v118() {
         case 8:
             if (IsMainScreenFadeDone(this) != 0) {
                 ApplySaveData(gGameData, &mSaveData);
-                func_02018188(gGameData);
+                SetupStartAtMission1010(gGameData);
                 return data_020f18f8;
             }
             break;

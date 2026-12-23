@@ -15,19 +15,19 @@ void func_02007794(CharacterHandle *handle) {
     handle->mCharacter->vfunc_84();
 }
 
-void func_02007784(CharacterHandle *handle, s32 b, s32 c) {
+void StartCharacterApproach(CharacterHandle *handle, s32 b, s32 c) {
     handle->mCharacter->vfunc_4c(b, c);
 }
 
-s32 func_02007774(CharacterHandle *handle) {
+s32 HasCharacterFinishedApproach(CharacterHandle *handle) {
     return handle->mCharacter->vfunc_50();
 }
 
-void func_02007764(CharacterHandle *handle) {
+void CancelCharacterApproach(CharacterHandle *handle) {
     handle->mCharacter->vfunc_54();
 }
 
-void func_02007754(CharacterHandle *handle) {
+void StartCharacterApproachAction(CharacterHandle *handle) {
     handle->mCharacter->vfunc_58();
 }
 
@@ -35,7 +35,7 @@ void func_02007748(CharacterHandle *handle, s32 b, s32 c, s32 d) {
     handle->mCharacter->vfunc_6c(b, c, d);
 }
 
-s32 func_02007738(CharacterHandle *handle) {
+s32 HasCharacterFinishedApproachAction(CharacterHandle *handle) {
     return handle->mCharacter->vfunc_60();
 }
 
@@ -43,15 +43,15 @@ s32 func_02007728(CharacterHandle *handle) {
     return handle->mCharacter->vfunc_64();
 }
 
-void func_02007718(CharacterHandle *handle) {
+void StartCharacterForcedLeave(CharacterHandle *handle) {
     handle->mCharacter->vfunc_70();
 }
 
-s32 func_02007708(CharacterHandle *handle) {
+s32 HasCharacterFinishedForcedLeave(CharacterHandle *handle) {
     return handle->mCharacter->vfunc_78();
 }
 
-s32 func_020076f8(CharacterHandle *handle) {
+s32 GetCharacterSpeciesNo(CharacterHandle *handle) {
     return handle->mCharacter->vfunc_30();
 }
 

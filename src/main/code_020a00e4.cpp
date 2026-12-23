@@ -36,18 +36,18 @@
 #pragma thumb on
 
 s32 ScriptThread::ScriptGetParam(s32) {
-    s32 paramIndex = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = GetScriptParam(mScriptMgr, paramIndex);
+    s32 paramIndex = mStack[mStackTop--];
+    mStack[++mStackTop] = GetScriptParam(mScriptMgr, paramIndex);
     return 3;
 }
 
-s32 ScriptThread::func_020a0a30(s32) {
+s32 ScriptThread::ScriptFreezeWithLimitsRestored(s32) {
     ((ModeMgr *) data_020f18c8)->func_0201e834(FALSE);
     data_020f18c8->vfunc_49(TRUE);
     return 3;
 }
 
-s32 ScriptThread::func_020a09ec(s32) {
+s32 ScriptThread::ScriptUnfreezeWithLimitsRaised(s32) {
     data_020f18c8->vfunc_49(FALSE);
     ((ModeMgr *) data_020f18c8)->func_0201e834(TRUE);
     data_020f18c8->vfunc_105(0);
@@ -56,53 +56,53 @@ s32 ScriptThread::func_020a09ec(s32) {
 }
 
 s32 ScriptThread::ScriptPushMapPoint(s32) {
-    s32 cellY = mUnk_34[mStackTop--];
-    s32 cellX = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] =
+    s32 cellY = mStack[mStackTop--];
+    s32 cellX = mStack[mStackTop--];
+    mStack[++mStackTop] =
         PushMapPoint(gScriptMgr, cellX, cellY,
-                     GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mUnk_34[74]);
+                     GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mStack[74]);
     return 3;
 }
 
 s32 ScriptThread::ScriptPushOffsetMapPoint(s32) {
-    s32 offsetY = mUnk_34[mStackTop--];
-    s32 offsetX = mUnk_34[mStackTop--];
-    Vec3 base = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
-    mUnk_34[++mStackTop] = PushMapPointAtPosition(
-        gScriptMgr, base, offsetX, offsetY, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04,
-        mUnk_34[74]);
+    s32 offsetY = mStack[mStackTop--];
+    s32 offsetX = mStack[mStackTop--];
+    Vec3 base = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
+    mStack[++mStackTop] =
+        PushMapPointAtPosition(gScriptMgr, base, offsetX, offsetY,
+                               GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mStack[74]);
     return 3;
 }
 
 s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
-    s32 offsetY = mUnk_34[mStackTop--];
-    s32 offsetX = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 offsetY = mStack[mStackTop--];
+    s32 offsetX = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         Vec3 position = *character->vfunc_130();
         if (character->mUnk_2f8 != NULL) {
-            mUnk_34[++mStackTop] = PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY,
-                                                          character->mUnk_2f8->mUnk_04, mUnk_34[74]);
+            mStack[++mStackTop] = PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY,
+                                                         character->mUnk_2f8->mUnk_04, mStack[74]);
         } else {
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
         }
     } else {
-        mUnk_34[++mStackTop] = 0;
+        mStack[++mStackTop] = 0;
     }
     return 3;
 }
 
 s32 ScriptThread::ScriptGetMapPointX(s32) {
-    Vec3 point = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
+    Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
     Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_19ec;
-    mUnk_34[++mStackTop] = (point.x - origin.x) >> 9;
+    mStack[++mStackTop] = (point.x - origin.x) >> 9;
     return 3;
 }
 
 s32 ScriptThread::ScriptGetMapPointY(s32) {
-    Vec3 point = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
+    Vec3 point = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
     Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_19ec;
-    mUnk_34[++mStackTop] = (point.y - origin.y) >> 9;
+    mStack[++mStackTop] = (point.y - origin.y) >> 9;
     return 3;
 }
 
@@ -112,7 +112,7 @@ s32 ScriptThread::ScriptResetTrail(s32) {
 }
 
 s32 ScriptThread::ScriptGetPlayerHpOrRevives(s32) {
-    s32 selector = mUnk_34[mStackTop--];
+    s32 selector = mStack[mStackTop--];
     s32 value = 0;
     switch (selector) {
         case 0:
@@ -140,13 +140,13 @@ s32 ScriptThread::ScriptGetPlayerHpOrRevives(s32) {
             break;
         }
     }
-    mUnk_34[++mStackTop] = value;
+    mStack[++mStackTop] = value;
     return 3;
 }
 
 s32 ScriptThread::ScriptSetPlayerHpOrRevives(s32) {
-    s32 selector = mUnk_34[mStackTop--];
-    s32 value = mUnk_34[mStackTop--];
+    s32 selector = mStack[mStackTop--];
+    s32 value = mStack[mStackTop--];
     switch (selector) {
         case 0:
         case SCRIPT_PLAYER_VALUE_HP_MAX:
@@ -184,24 +184,24 @@ s32 ScriptThread::ScriptSetPlayerHpOrRevives(s32) {
 }
 
 s32 ScriptThread::ScriptGetCharacterIdOrIndex(s32) {
-    s32 value = mUnk_34[mStackTop--];
+    s32 value = mStack[mStackTop--];
     Unk02003260A *character = FindCharacter(gCharacterMgr, value);
     if (character != NULL) {
         if (value < 0x5000) {
             s32 characterId = character->mUnk_478;
-            mUnk_34[++mStackTop] = characterId;
+            mStack[++mStackTop] = characterId;
         } else {
-            mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
         }
     } else {
-        mUnk_34[++mStackTop] = 0;
+        mStack[++mStackTop] = 0;
     }
     return 3;
 }
 
 s32 ScriptThread::ScriptSetCharacterId(s32) {
-    s32 characterId = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 characterId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         character->mUnk_478 = characterId;
     }
@@ -209,15 +209,15 @@ s32 ScriptThread::ScriptSetCharacterId(s32) {
 }
 
 s32 ScriptThread::ScriptRandomBelow(s32) {
-    s32 limit = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = RandomBelow(&gMapMgr->mUnk_04, limit);
+    s32 limit = mStack[mStackTop--];
+    mStack[++mStackTop] = RandomBelow(&gMapMgr->mUnk_04, limit);
     return 3;
 }
 
 s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
-    s64 characterId = mUnk_34[mStackTop--];
-    s32 pointId = mUnk_34[mStackTop--];
-    s32 species = mUnk_34[mStackTop--];
+    s64 characterId = mStack[mStackTop--];
+    s32 pointId = mStack[mStackTop--];
+    s32 species = mStack[mStackTop--];
     Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     s32 index = func_0200305c(gCharacterMgr, species, &position);
     Unk02003260A *character = FindCharacter(gCharacterMgr, index);
@@ -225,13 +225,13 @@ s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
         character->mUnk_478 = characterId;
         func_02002e00(gCharacterMgr, character);
     }
-    mUnk_34[++mStackTop] = index;
+    mStack[++mStackTop] = index;
     return 3;
 }
 
 s32 ScriptThread::ScriptGetPartnerSpecies(s32) {
     GameData *game = gGameData;
-    mUnk_34[++mStackTop] = func_020194f4(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex]);
+    mStack[++mStackTop] = func_020194f4(game->mPlayerRecords + game->mPlayerRecordIndices[mPartyIndex]);
     return 3;
 }
 
@@ -239,28 +239,28 @@ s32 ScriptThread::ScriptGetOwnerIndex(s32) {
     Unk02003260A *owner = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
     if (owner != 0) {
         Unk02003260A *ownerAgain = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
-        mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, ownerAgain);
+        mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, ownerAgain);
     } else {
-        mUnk_34[++mStackTop] = -1;
+        mStack[++mStackTop] = -1;
     }
     return 3;
 }
 
 s32 ScriptThread::ScriptFindCharacterIndex(s32) {
-    s32 value = mUnk_34[mStackTop--];
+    s32 value = mStack[mStackTop--];
     Unk02003260A *character = value < 0x5000 ? 0 : FindCharacter(gCharacterMgr, value);
     if (character != NULL) {
-        mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+        mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
     } else {
-        mUnk_34[++mStackTop] = -1;
+        mStack[++mStackTop] = -1;
     }
     return 3;
 }
 
 s32 ScriptThread::ScriptGetCoordinate(s32) {
-    s32 coordinate = mUnk_34[mStackTop--];
-    s32 targetId = mUnk_34[mStackTop--];
-    s32 source = mUnk_34[mStackTop--];
+    s32 coordinate = mStack[mStackTop--];
+    s32 targetId = mStack[mStackTop--];
+    s32 source = mStack[mStackTop--];
     s32 x;
     s32 y;
     s32 z;
@@ -273,7 +273,7 @@ s32 ScriptThread::ScriptGetCoordinate(s32) {
                 y = position->y;
                 z = position->z;
             } else {
-                mUnk_34[++mStackTop] = 0;
+                mStack[++mStackTop] = 0;
                 return 3;
             }
             break;
@@ -288,17 +288,17 @@ s32 ScriptThread::ScriptGetCoordinate(s32) {
         }
         default:
             ++mStackTop;
-            mUnk_34[mStackTop] = 0;
+            mStack[mStackTop] = 0;
             return 3;
     }
     if (coordinate == SCRIPT_COORDINATE_X) {
-        mUnk_34[++mStackTop] = x >> 9;
+        mStack[++mStackTop] = x >> 9;
     } else if (coordinate == SCRIPT_COORDINATE_Z) {
-        mUnk_34[++mStackTop] = z >> 9;
+        mStack[++mStackTop] = z >> 9;
     } else if (coordinate == SCRIPT_COORDINATE_Y) {
-        mUnk_34[++mStackTop] = y >> 9;
+        mStack[++mStackTop] = y >> 9;
     } else {
-        mUnk_34[++mStackTop] = 0;
+        mStack[++mStackTop] = 0;
     }
     return 3;
 }

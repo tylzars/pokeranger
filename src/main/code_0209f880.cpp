@@ -28,59 +28,59 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
     Vec3 position;
     Vec3 pointCopy;
     Vec3 pointPosition;
-    s32 subCommand = mUnk_34[mStackTop--];
-    operand = mUnk_34[mStackTop--];
+    s32 subCommand = mStack[mStackTop--];
+    operand = mStack[mStackTop--];
     Unk02003260A *character = FindCharacter(gCharacterMgr, operand);
     if (character == NULL) {
-        mUnk_34[++mStackTop] = 0;
+        mStack[++mStackTop] = 0;
         return 3;
     }
     switch (subCommand) {
         case 1:
-            if (mUnk_34[mStackTop--] != 0) {
+            if (mStack[mStackTop--] != 0) {
                 character->mUnk_418 |= 0x00080000;
             } else {
                 character->mUnk_418 &= 0xfff7ffff;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 2:
-            mUnk_34[++mStackTop] = (character->mUnk_418 & 0x00080000) == 0 ? 1 : 0;
+            mStack[++mStackTop] = (character->mUnk_418 & 0x00080000) == 0 ? 1 : 0;
             break;
         case 3:
             if (character != NULL) {
-                mUnk_34[++mStackTop] = 1;
+                mStack[++mStackTop] = 1;
                 break;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 4:
             GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(TRUE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 5:
             GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_bc(FALSE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 6:
             character->vfunc_bc(TRUE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 7:
             character->vfunc_bc(FALSE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 8:
             func_02003d4c(character, FALSE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 9:
             func_02003d4c(character, TRUE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 10:
             character->mUnk_418 |= 0x00800000;
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 11:
             if (character->vfunc_08() == 3) {
@@ -103,80 +103,80 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                     InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, characterId, -1),
                     leader->mUnk_2f8);
                 func_02002e00(gCharacterMgr, character);
-                mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+                mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
                 break;
             }
             AddPlayerCharacter(&gGameData->mParties[mPartyIndex], character, -1);
-            mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
+            mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
             break;
         case 12:
-            mUnk_34[++mStackTop] = character->vfunc_24();
+            mStack[++mStackTop] = character->vfunc_24();
             break;
         case 13:
             character->mUnk_418 |= 0x00010000;
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 14:
             character->mUnk_418 &= 0xfffeffff;
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 15:
             SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, TRUE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 16:
             SetCharacterRemovable(&gGameData->mParties[mPartyIndex], character, FALSE);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 17: {
-            Unk02003260A *other = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *other = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL && other != NULL) {
                 fromPosition = *character->vfunc_130();
                 toPosition = *other->vfunc_130();
                 s32 distance = VEC_Distance(&fromPosition, &toPosition) >> 9;
-                mUnk_34[++mStackTop] = distance;
+                mStack[++mStackTop] = distance;
                 break;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 18:
-            if (mUnk_34[mStackTop--] != 0) {
+            if (mStack[mStackTop--] != 0) {
                 character->mUnk_418 &= 0xffdfffff;
             } else {
                 character->mUnk_418 |= 0x00200000;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 19:
-            mUnk_34[++mStackTop] = func_02003e48(character);
+            mStack[++mStackTop] = func_02003e48(character);
             break;
         case 20:
-            if (mUnk_34[mStackTop--] != 0) {
+            if (mStack[mStackTop--] != 0) {
                 character->mUnk_418 |= 0x00400000;
             } else {
                 character->mUnk_418 &= 0xffbfffff;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 21:
-            mUnk_34[++mStackTop] = (character->mUnk_418 & 0x00400000) != 0 ? 1 : 0;
+            mStack[++mStackTop] = (character->mUnk_418 & 0x00400000) != 0 ? 1 : 0;
             break;
         case 22:
             StartYakumonoReactionByIndex((Yakumono *) character, 0, -1);
             func_02002e6c(gCharacterMgr, character);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 28:
-            StartYakumonoReactionByIndex((Yakumono *) character, mUnk_34[mStackTop--], -1);
+            StartYakumonoReactionByIndex((Yakumono *) character, mStack[mStackTop--], -1);
             func_02002e6c(gCharacterMgr, character);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 23:
             position = *character->vfunc_130();
-            position.y = mUnk_34[mStackTop--] << 9;
+            position.y = mStack[mStackTop--] << 9;
             character->vfunc_128(&position);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 24:
             func_02002e6c(gCharacterMgr, character);
@@ -184,7 +184,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 character->vfunc_d0();
             }
             character->vfunc_70();
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 25:
             func_02002e6c(gCharacterMgr, character);
@@ -192,13 +192,13 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 character->vfunc_d0();
             }
             character->vfunc_74();
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 26:
             if (character->vfunc_78() == 0) {
                 return 1;
             }
-            mUnk_34[++mStackTop] = 1;
+            mStack[++mStackTop] = 1;
             break;
         case 27: {
             s32 removedCount = 0;
@@ -216,40 +216,40 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                     }
                 }
             }
-            mUnk_34[++mStackTop] = removedCount;
+            mStack[++mStackTop] = removedCount;
             break;
         }
         case 29:
             if (character->vfunc_e8() == 1) {
                 return 1;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 30:
-            StartYakumonoAnim((Yakumono *) character, mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = 0;
+            StartYakumonoAnim((Yakumono *) character, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
             break;
         case 31:
             if (IsYakumonoAnimFinished((Yakumono *) character) == 1) {
                 return 1;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 32:
-            pointPosition = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
+            pointPosition = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
             pointCopy = pointPosition;
             CopyVec(&position, &pointCopy);
-            SetRunSpeedControl(gCharacterMgr, character, &position, mUnk_34[mStackTop--] << 16);
+            SetRunSpeedControl(gCharacterMgr, character, &position, mStack[mStackTop--] << 16);
             character->mUnk_418 |= 2;
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 33:
-            data_020f18c8->vfunc_102(mUnk_34[mStackTop--] != 0 ? TRUE : FALSE);
-            mUnk_34[++mStackTop] = 0;
+            data_020f18c8->vfunc_102(mStack[mStackTop--] != 0 ? TRUE : FALSE);
+            mStack[++mStackTop] = 0;
             break;
         case 34:
-            character->mUnk_4f4 = mUnk_34[mStackTop--] != 0 ? TRUE : FALSE;
-            mUnk_34[++mStackTop] = 0;
+            character->mUnk_4f4 = mStack[mStackTop--] != 0 ? TRUE : FALSE;
+            mStack[++mStackTop] = 0;
             break;
     }
     return 3;

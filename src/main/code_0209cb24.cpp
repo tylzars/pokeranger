@@ -29,9 +29,9 @@ void func_0209cf58(s32 a, s32 b, s32 c) {
 }
 
 s32 ScriptThread::func_0209ced4(s32) {
-    s32 r0 = mUnk_34[mStackTop--];
-    s32 r2 = mUnk_34[mStackTop--];
-    s32 r6 = mUnk_34[mStackTop--];
+    s32 r0 = mStack[mStackTop--];
+    s32 r2 = mStack[mStackTop--];
+    s32 r6 = mStack[mStackTop--];
     s32 r4;
     if (r0 == 4) {
         Vec3 t = GetMapPointPosition(gScriptMgr, r2);
@@ -39,97 +39,97 @@ s32 ScriptThread::func_0209ced4(s32) {
         CharacterMgr *p = gCharacterMgr;
         func_02002e00(p, FindCharacter(p, r4));
     }
-    mUnk_34[++mStackTop] = r4;
+    mStack[++mStackTop] = r4;
     return 3;
 }
 
 s32 ScriptThread::func_0209cb24(s32) {
-    s32 r5 = mUnk_34[mStackTop--];
+    s32 r5 = mStack[mStackTop--];
     s32 v = data_020f18c8->vfunc_87();
     switch (r5) {
         case 0: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             data_020f18c8->vfunc_84(x, 0);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 1: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             if (x != -1) {
                 v = x;
             }
             func_0209cf58(mPartyIndex, v, 0);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 2: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             data_020f18c8->vfunc_85(x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 3: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             mMapFgm.func_v2(x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             mMapFgm.func_v4(x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 5: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             if (x == 0x270f) {
                 x = 0x11000;
             }
             data_020f18c8->vfunc_82(x, 0);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 6:
             data_020f18c8->vfunc_82(0xffff0000, 0);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 10: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             data_020f18c8->vfunc_82(0xffff0000, x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 7: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             data_020f18c8->vfunc_84(x, y);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 8: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             func_0209cf58(mPartyIndex, x, y);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 9: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             if (x == -1) {
                 func_0209cf58(mPartyIndex, v, y);
             } else {
                 data_020f18c8->vfunc_84(x, y);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 11:
             data_020f18c8->mUnk_08.func_0201e6e4();
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 12: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             if (x > 100) {
                 x = 100;
             }
@@ -138,26 +138,26 @@ s32 ScriptThread::func_0209cb24(s32) {
             }
             Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
             func_020503b4(q, x != 100 ? x * 40 : 0x1000);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 13: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
             if (q->mUnk_1ae0 != 0) {
                 q->mUnk_1ae0->AddScriptFgm(x);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 14: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             Map *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
-            s32 y = mUnk_34[mStackTop--];
+            s32 y = mStack[mStackTop--];
             if (q->mUnk_1ae0 != 0) {
                 q->mUnk_1ae0->StopScriptFgm(x, y);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
     }

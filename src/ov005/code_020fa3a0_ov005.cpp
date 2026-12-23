@@ -649,7 +649,7 @@ FactoryBase *ModeNameselect::func_v118() {
     ExchangeWord(&gHeapMgr->mCurrentHeap, &c);
     if (d != mUnk_190->func_v6()) {
         if (d == 26) {
-            func_02018058(gGameData);
+            SetupStartAtMission1012(gGameData);
             return data_020f18f8;
         }
         func_ov005_020fbdbc(d);

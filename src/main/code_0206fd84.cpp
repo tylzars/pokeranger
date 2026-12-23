@@ -2308,7 +2308,7 @@ s32 func_0208cbb8() {
             }
         }
     }
-    if (func_020179d8(p) != -1) {
+    if (FindExtraPokemonIndex(p) != -1) {
         r--;
     }
     return r;
@@ -2328,7 +2328,7 @@ s32 func_0208cb44() {
         return 0;
     }
     r = GetPokemonMemberLimit(gGameData->mParties);
-    if (func_020179d8(gGameData->mParties) != -1) {
+    if (FindExtraPokemonIndex(gGameData->mParties) != -1) {
         r--;
     }
     return r;
@@ -3230,7 +3230,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
         SetTextSpacing(&mUnk_2f84, 0, 3);
         if (i < mUnk_59a8) {
             m = mUnk_0040;
-            if (m == func_020179d8(gGameData->mParties)) {
+            if (m == FindExtraPokemonIndex(gGameData->mParties)) {
                 func_0208c9d4(this, 1);
             }
             if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -6260,12 +6260,12 @@ BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
             a->mUnk_0c = 0;
             a->mUnk_10 = 0;
             for (i = 1; i < 214; i++) {
-                if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                  a->mUnk_04[i].mUnk_02) == 1) {
+                if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                         a->mUnk_04[i].mUnk_02) == 1) {
                     a->mUnk_0c++;
                 }
-                if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                  a->mUnk_04[i].mUnk_02) == 1) {
+                if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                         a->mUnk_04[i].mUnk_02) == 1) {
                     a->mUnk_10++;
                     a->mUnk_0c++;
                 }
@@ -6287,12 +6287,12 @@ BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
             a->mUnk_0c = 0;
             a->mUnk_10 = 0;
             for (i = 1; i < 47; i++) {
-                if (func_0201920c(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                  a->mUnk_08[i].mUnk_00) == 1) {
+                if (IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                        a->mUnk_08[i].mUnk_00) == 1) {
                     a->mUnk_0c++;
                 }
-                if (func_02019208(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                  a->mUnk_08[i].mUnk_00) == 1) {
+                if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                           a->mUnk_08[i].mUnk_00) == 1) {
                     a->mUnk_10++;
                 }
             }
@@ -6775,7 +6775,7 @@ void MenuPokemon::func_v28() {
     t = GetKindText(gMessageTextMgr, 22, 0xd40079);
     PrintText(&mUnk_2804, t);
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
         Unk0208339cA k1 = (Unk0208339cA) mUnk_60dc;
         t = GetKindText(gMessageTextMgr, 22, data_020e94d0[gPokemonDataTable->mEntries[(s32) k1].mRecord->mUnk_02]);
@@ -6791,7 +6791,7 @@ void MenuPokemon::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     t = GetKindText(gMessageTextMgr, 22, 0xd40075);
     PrintText(&mUnk_2804, t);
-    if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 ||
+    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 ||
         mUnk_0014.mUnk_20 == 1) {
         mUnk_2804.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6809,7 +6809,7 @@ void MenuPokemon::func_v28() {
     t = GetKindText(gMessageTextMgr, 22, 0xd40076);
     PrintText(&mUnk_2804, t);
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
         Unk0208339cB k2 = (Unk0208339cB) mUnk_60dc;
         func_02090248(0, b, data_020e9560[gPokemonDataTable->mEntries[(s32) k2].mRecord->mUnk_30->mUnk_0c], 1);
@@ -6891,7 +6891,7 @@ void MenuPokemon::func_v29() {
     SetTextFont(&mUnk_2804, g->mUnk_00);
     SetTextColors(&mUnk_2804, 2, 3, 1);
     mUnk_2804.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
         t = GetKindText(gMessageTextMgr, 20, mUnk_60d8);
     } else {
@@ -6963,7 +6963,7 @@ void MenuPokemon::func_v31() {
         r = func_0208cc4c(this, gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mWazaData->mWazaKind);
     }
     if (r != -1 && mUnk_0014.mUnk_20 == 0 &&
-        func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1) {
+        IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_60d8) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_60dc);
         k = 0;
         for (j = 0; j < 3; j++) {
@@ -7436,7 +7436,7 @@ void MenuPokemonTap::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
         k = (Unk02081964B) mUnk_5fe0;
         PrintText(&mUnk_2804,
@@ -7450,7 +7450,7 @@ void MenuPokemonTap::func_v28() {
     SetTextBuffer(&mUnk_2804, 16, 2, buf + 0x200);
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40075));
-    if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 ||
+    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 ||
         mUnk_0014.mUnk_20 == 1) {
         mUnk_2804.mPenX = 75;
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
@@ -7468,7 +7468,7 @@ void MenuPokemonTap::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40076));
     mUnk_2804.mPenX = 75;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
         k = (Unk02081964B) mUnk_5fe0;
         func_02090248(0, r, data_020e9560[gPokemonDataTable->mEntries[k].mRecord->mUnk_30->mUnk_0c], 1);
@@ -7519,7 +7519,7 @@ void MenuPokemonTap::func_v29() {
     SetTextFont(&mUnk_2804, g->mUnk_00);
     SetTextColors(&mUnk_2804, 2, 3, 1);
     mUnk_2804.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1 &&
         mUnk_0014.mUnk_20 == 0) {
         t = GetKindText(gMessageTextMgr, 20, mUnk_5fdc);
     } else {
@@ -7574,7 +7574,7 @@ void MenuPokemonTap::func_v31() {
     Unk02081964A h = (Unk02081964A) mUnk_5fe0;
     e = func_0208cc4c(this, gPokemonDataTable->mEntries[h].mRecord->mWazaData->mWazaKind);
     if (e != -1 && mUnk_0014.mUnk_20 == 0 &&
-        func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1) {
+        IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_5fdc) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_5fe0);
         for (i = 0; i < 3; i++) {
             if (i < n) {
@@ -11088,7 +11088,7 @@ void MenuFile::func_0207a074() {
 
 s32 MenuFile::func_0207a018(s32 a) {
     Unk0207e554C v = mUnk_7150.mUnk_04[a];
-    if (func_02019250(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
+    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
         return 1;
     }
     return 0;
@@ -11096,7 +11096,7 @@ s32 MenuFile::func_0207a018(s32 a) {
 
 s32 MenuFile::func_02079fbc(s32 a) {
     Unk0207e554C v = mUnk_7150.mUnk_04[a];
-    if (func_02019218(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_02) == 1) {
         return 1;
     }
     return 0;
@@ -11104,7 +11104,7 @@ s32 MenuFile::func_02079fbc(s32 a) {
 
 s32 MenuFile::func_02079f60(s32 a) {
     Unk0207e554B v = mUnk_7150.mUnk_08[a];
-    if (func_0201920c(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
+    if (IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
         return 1;
     }
     return 0;
@@ -11112,7 +11112,7 @@ s32 MenuFile::func_02079f60(s32 a) {
 
 s32 MenuFile::func_02079f04(s32 a) {
     Unk0207e554B v = mUnk_7150.mUnk_08[a];
-    if (func_02019208(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
+    if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], v.mUnk_00) == 1) {
         return 1;
     }
     return 0;

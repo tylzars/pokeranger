@@ -3,18 +3,18 @@
 #include "types.h"
 #include "main/code_020621d8.h"
 
-void func_02096f20(s32 a, s32 b, s32 c);
-void func_02096f50(s32 a, s32 b, s32 c);
-void func_02096f80(s32 a, s32 b, s32 c);
-void func_02096fb0(s32 a, s32 b, s32 c);
-void func_02096fe0(s32 a, s32 b, s32 c);
-void func_02097010(s32 a, s32 b, s32 c);
-void func_02097040(s32 a, s32 b, s32 c);
-void func_02097070(s32 a, s32 b, s32 c);
-void func_020970a0(s32 a, s32 b, s32 c);
-void func_020970d0(s32 a, s32 b, s32 c);
-void func_02097100(s32 a, s32 b, s32 c);
-void func_02097130(s32 a, s32 b, s32 c);
+void QueueBg0CharsUpload(s32 source, s32 offset, s32 size);
+void QueueBg1CharsUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg0CharsUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg1CharsUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg2CharsUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg3CharsUpload(s32 source, s32 offset, s32 size);
+void QueueBg0ScreenUpload(s32 source, s32 offset, s32 size);
+void QueueBg1ScreenUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg0ScreenUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg1ScreenUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg2ScreenUpload(s32 source, s32 offset, s32 size);
+void QueueSubBg3ScreenUpload(s32 source, s32 offset, s32 size);
 
 #include "main/code_02096248.h"
 #include "main/code_0206fd84.h"
@@ -103,7 +103,7 @@ void func_020977b0(MsgWindow *a);
 void func_020977d0(MsgWindow *a);
 void func_02097808(MsgWindow *a);
 void func_0209782c(MsgWindow *a, u8 b, u8 c);
-void func_02097838(MsgWindow *a);
+void func_02097838(MsgWindow *msgWindow);
 void func_020978d4(MsgWindow *a);
 
 class KeyWaitObj : public ObjBase {

@@ -1914,7 +1914,7 @@ ModeCommu::ModeCommu()
         mUnk_bc5c = new Unk020fa440B;
         mUnk_bc44 = AllocBlock(func_ov013_02103cf8_inline2(1));
         mUnk_bc48 = (u8 *) AllocBlock(0xf000);
-        if (func_02015270(gGameData) != 0) {
+        if (IsStampDated(gGameData) != 0) {
             mUnk_bd90 = func_ov013_020fa61c();
             if (mUnk_bd90 < 22) {
                 if (RandomBelow(mUnk_bc30, 2) != 0) {
@@ -2494,7 +2494,7 @@ void ModeCommu::func_ov013_021023dc() {
         func_0208e020(mUnk_b5d8[0], 1);
         func_ov013_021016b4(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
-    if (mUnk_bda2 != 0 && func_02015280(gGameData) != 0 && func_02015244(gGameData) == 0) {
+    if (mUnk_bda2 != 0 && IsStampUndated(gGameData) != 0 && IsStampStateSet(gGameData) == 0) {
         if (mUnk_b5d8[1] == 0) {
             p = &(new Unk0208e19c(*mUnk_b5d8[0]))->mUnk_00;
             mUnk_b5d8[1] = p;
@@ -3350,8 +3350,8 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
                 mUnk_bd60 -= 1;
             }
             if (mUnk_bda2 == 0) {
-                if (func_02015280(gGameData)) {
-                    if (func_02015244(gGameData) == 0) {
+                if (IsStampUndated(gGameData)) {
+                    if (IsStampStateSet(gGameData) == 0) {
                         if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x520) == 0x520) {
                             SetPasswordUnlocked(gGameData, 1);
                             mUnk_bda2 = 1;
@@ -5236,7 +5236,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                 mUnk_009c.func_v4(0);
                 mUnk_bc18.func_ov013_021055fc(7);
                 func_ov013_02101878(0xd50015);
-                func_02015294(gGameData);
+                SetStampSent(gGameData);
                 mUnk_bd6e = 12;
             } else {
                 if (--mUnk_bd60 == 0 || !HasReadyPeer()) {
@@ -5587,7 +5587,7 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
             mUnk_b688.func_ov013_02105de4(0);
             mUnk_b688.mUnk_00.func_ov013_02105d88(1, 0);
             func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d5000b));
-            func_02015254(gGameData);
+            SetStampStateByPassword(gGameData);
             mUnk_bd60 = 120;
             mUnk_bd6e = 12;
             break;

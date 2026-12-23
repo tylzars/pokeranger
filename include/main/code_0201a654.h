@@ -37,9 +37,9 @@ struct YakuMessageEntry {
     /* 0x04 */ u16 mMapId;
     /* 0x06 */ u16 mMessageId;
     /* 0x08 */ u16 mScriptId;
-    /* 0x0a */ u16 mUnk_0a;
-    /* 0x0c */ u16 mUnk_0c;
-    /* 0x0e */ u16 mUnk_0e;
+    /* 0x0a */ u16 mQueuedScriptId;
+    /* 0x0c */ u16 mHelpDoneScriptId;
+    /* 0x0e */ u16 mCharacterId;
     /* 0x10 */ Condition mFirstCondition;
     /* 0x1c */ Condition mSecondCondition;
     /* 0x28 */ Condition mThirdCondition;
@@ -90,8 +90,8 @@ typedef struct Unk020f18b4 {
 void CopyDeliveriesToScenarioList(Unk020f18b4 *data);
 BOOL func_0201a8a8(Unk020f18b4 *data, s32 b, s32 c, s32 d);
 s32 func_0201a904(Unk020f18b4 *data, s32 b, s32 c, char *path, char *scriptPath, char *paramPath);
-s32 func_0201a92c(Unk020f18b4 *data, Yakumono *yakumono);
-s32 func_0201aa88(Unk020f18b4 *data, Character *character);
+s32 FindYakuHelpDoneScriptId(Unk020f18b4 *data, Yakumono *yakumono);
+s32 FindYakuQueuedScriptId(Unk020f18b4 *data, Character *character);
 s32 FindYakuMessageId(Unk020f18b4 *data, Character *character);
 s32 FindYakuScriptId(Unk020f18b4 *data, Unk02003260A *character);
 BOOL func_0201ae9c(Unk020f18b4 *data, s32 b, s32 c, u32 *d, u8 *e);

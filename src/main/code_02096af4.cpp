@@ -32,8 +32,8 @@ static Unk020ebd00 data_020ebd00[] = {
     {0, "font10x11.dat", "ptbl10x11.dat", 10, 14},
 };
 
-static inline s32 func_02097160_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 func_02097160_inline(CompressibleFile *compressibleFile) {
+    return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
@@ -102,20 +102,21 @@ void func_020978d4(MsgWindow *a) {
     }
 }
 
-void func_02097838(MsgWindow *a) {
-    if (a->mUnk_64d != 0) {
-        DC_FlushRange(a->mUnk_628.mPixels, a->mUnk_628.mPixelsSize);
-        u32 *p = a->mUnk_628.mPixels;
-        a->mUnk_a68(p, func_02097604(a), a->mUnk_628.mPixelsSize);
-        a->mUnk_64d = 0;
+void func_02097838(MsgWindow *msgWindow) {
+    if (msgWindow->mUnk_64d != 0) {
+        DC_FlushRange(msgWindow->mUnk_628.mPixels, msgWindow->mUnk_628.mPixelsSize);
+        u32 *p = msgWindow->mUnk_628.mPixels;
+        msgWindow->mUnk_a68(p, func_02097604(msgWindow), msgWindow->mUnk_628.mPixelsSize);
+        msgWindow->mUnk_64d = 0;
     }
-    if (a->mUnk_64c != 0) {
+    if (msgWindow->mUnk_64c != 0) {
         s32 i;
-        DC_FlushRange(a->mUnk_024, func_02097614(a));
-        for (i = 0; i < a->mUnk_014; i++) {
-            a->mUnk_a64(&a->mUnk_024[a->mUnk_013 * i], i * 64 + func_02097620(a), a->mUnk_013 * 2);
+        DC_FlushRange(msgWindow->mUnk_024, func_02097614(msgWindow));
+        for (i = 0; i < msgWindow->mUnk_014; i++) {
+            msgWindow->mUnk_a64(&msgWindow->mUnk_024[msgWindow->mUnk_013 * i], i * 64 + func_02097620(msgWindow),
+                                msgWindow->mUnk_013 * 2);
         }
-        a->mUnk_64c = 0;
+        msgWindow->mUnk_64c = 0;
     }
 }
 
@@ -434,52 +435,52 @@ void func_02097160(UnkStruct_02096d18 *a, s32 b) {
 
 #pragma thumb off
 
-void func_02097130(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 108, a, b, c);
+void QueueSubBg3ScreenUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 108, source, offset, size);
 }
 
-void func_02097100(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 107, a, b, c);
+void QueueSubBg2ScreenUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 107, source, offset, size);
 }
 
-void func_020970d0(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 106, a, b, c);
+void QueueSubBg1ScreenUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 106, source, offset, size);
 }
 
-void func_020970a0(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 105, a, b, c);
+void QueueSubBg0ScreenUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 105, source, offset, size);
 }
 
-void func_02097070(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 57, a, b, c);
+void QueueBg1ScreenUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 57, source, offset, size);
 }
 
-void func_02097040(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 56, a, b, c);
+void QueueBg0ScreenUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 56, source, offset, size);
 }
 
-void func_02097010(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 114, a, b, c);
+void QueueSubBg3CharsUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 114, source, offset, size);
 }
 
-void func_02096fe0(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 113, a, b, c);
+void QueueSubBg2CharsUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 113, source, offset, size);
 }
 
-void func_02096fb0(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 112, a, b, c);
+void QueueSubBg1CharsUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 112, source, offset, size);
 }
 
-void func_02096f80(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 111, a, b, c);
+void QueueSubBg0CharsUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 111, source, offset, size);
 }
 
-void func_02096f50(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 63, a, b, c);
+void QueueBg1CharsUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 63, source, offset, size);
 }
 
-void func_02096f20(s32 a, s32 b, s32 c) {
-    QueueCallThreeArgs(gCallQueue, 62, a, b, c);
+void QueueBg0CharsUpload(s32 source, s32 offset, s32 size) {
+    QueueCallThreeArgs(gCallQueue, 62, source, offset, size);
 }
 
 #pragma thumb on

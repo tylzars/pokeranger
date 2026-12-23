@@ -55,7 +55,7 @@ s32 Character::func_02003e88(s32 a) {
         return 1;
     }
     if (gMissionState != 0) {
-        b = func_0201aa88(gMissionData, this);
+        b = FindYakuQueuedScriptId(gMissionData, this);
         if (b != 0) {
             data_020f18c8->vfunc_112(a, b, this, 1);
             return 1;

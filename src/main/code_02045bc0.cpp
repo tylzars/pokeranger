@@ -18,7 +18,7 @@
 
 #pragma thumb off
 
-static Unk02045a44A *data_020f44b4;
+static Unk02045a44A *gTPTargetList;
 
 TPTarget::~TPTarget() {
     SetTouchListed((Unk02045a44B *) this, 0);
@@ -27,10 +27,10 @@ TPTarget::~TPTarget() {
 void SetTouchListed(Unk02045a44B *object, int listed) {
     if ((object->mFlags & 1) > 0) {
         if (listed == 0) {
-            UnlinkTPTarget(data_020f44b4, object);
+            UnlinkTPTarget(gTPTargetList, object);
         }
     } else if (listed != 0) {
-        LinkTPTarget(data_020f44b4, object);
+        LinkTPTarget(gTPTargetList, object);
     }
     if (listed != 0) {
         object->mFlags |= 1;
@@ -47,7 +47,7 @@ inline PlayerTouchState::~PlayerTouchState() {}
 
 TPTargetMgr::TPTargetMgr() : mHead(NULL) {
     s32 i;
-    data_020f44b4 = (Unk02045a44A *) this;
+    gTPTargetList = (Unk02045a44A *) this;
     mPlayerStates[0].mKeyTouchLatch = FALSE;
     mPlayerStates[0].mDragStarted = TRUE;
     mPlayerStates[0].mDragVisible = TRUE;
@@ -76,7 +76,7 @@ PlayerTouchState::PlayerTouchState() : mUnk_14(0), mUnk_15(0), mUnk_16(0) {
 }
 
 TPTargetMgr::~TPTargetMgr() {
-    data_020f44b4 = NULL;
+    gTPTargetList = NULL;
 }
 
 TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,

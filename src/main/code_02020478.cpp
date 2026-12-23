@@ -7,7 +7,7 @@
 
 #pragma thumb off
 
-void func_02020788(CaptureLine *line) {
+void StartLinePressOrEmptyLoopFgm(CaptureLine *line) {
     line->mUnk_0178[1].func_v2(0x2d);
 }
 
@@ -77,12 +77,13 @@ void StopLineDrawFgm(CaptureLine *line) {
     line->mUnk_0178[0].func_v4(10);
 }
 
-void func_0202052c(CaptureLine *line) {
+// Fades out line sound handle 2.
+void StopLineFgmHandle2(CaptureLine *line) {
     line->mUnk_0178[2].func_v4(10);
 }
 
 void StartLineBreakFgm(CaptureLine *line) {
-    func_0202052c(line);
+    StopLineFgmHandle2(line);
     StopLineDrawFgm(line);
     if (line->mUnk_4c94 > 0) {
         if (data_020f4724->mUnk_204 > 0) {

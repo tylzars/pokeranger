@@ -75,7 +75,7 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
     }
 }
 
-void func_020a546c(s32 request, s32 party) {
+void RequestScriptMode(s32 request, s32 party) {
     switch (request) {
         case 0:
             func_0201f158(data_020f18c8, data_020f18d4);
@@ -205,7 +205,7 @@ void ScriptThread::ScriptPushByte() {
     if (value >= 0x80) {
         value -= 0x100;
     }
-    mUnk_34[++mStackTop] = value;
+    mStack[++mStackTop] = value;
 }
 
 void ScriptThread::ScriptPushHalf() {
@@ -213,17 +213,17 @@ void ScriptThread::ScriptPushHalf() {
     if (value >= 0x8000) {
         value -= 0x10000;
     }
-    mUnk_34[++mStackTop] = value;
+    mStack[++mStackTop] = value;
 }
 
 void ScriptThread::ScriptPushWord() {
     s32 value = ReadScriptWord(this);
-    mUnk_34[++mStackTop] = value;
+    mStack[++mStackTop] = value;
 }
 
 void ScriptThread::ScriptPushLocal() {
     s32 value = mUnk_84[mFrameBase + *mPc++];
-    mUnk_34[++mStackTop] = value;
+    mStack[++mStackTop] = value;
 }
 
 void ScriptThread::ScriptPop() {
@@ -231,7 +231,7 @@ void ScriptThread::ScriptPop() {
 }
 
 void ScriptThread::ScriptPopToLocal() {
-    s32 value = mUnk_34[mStackTop--];
+    s32 value = mStack[mStackTop--];
     mUnk_84[mFrameBase + *mPc++] = value;
 }
 
@@ -254,10 +254,10 @@ u32 ReadScriptWord(ScriptThread *thread) {
 }
 
 void ScriptThread::ScriptCountDownOrJump() {
-    s32 count = mUnk_34[mStackTop--];
+    s32 count = mStack[mStackTop--];
     if (count > 0) {
         mStackTop = mStackTop + 1;
-        mUnk_34[mStackTop] = count - 1;
+        mStack[mStackTop] = count - 1;
         mPc = mPc + 4;
     } else {
         mPc = (u8 *) ReadScriptWord(this);
@@ -273,7 +273,7 @@ void ScriptThread::ScriptJump() {
 }
 
 void ScriptThread::ScriptJumpIfZero() {
-    s32 value = mUnk_34[mStackTop--];
+    s32 value = mStack[mStackTop--];
     if (value == 0) {
         mPc = (u8 *) ReadScriptWord(this);
     } else {
@@ -282,7 +282,7 @@ void ScriptThread::ScriptJumpIfZero() {
 }
 
 void ScriptThread::ScriptPushSwitch() {
-    s32 value = mUnk_34[mStackTop--];
+    s32 value = mStack[mStackTop--];
     mUnk_140[++mSwitchStackTop] = value << 1;
 }
 
@@ -292,14 +292,14 @@ void ScriptThread::ScriptCaseByte() {
     s32 entry = mUnk_140[mSwitchStackTop];
     if ((entry & 1) == 0) {
         if (caseValue == entry >> 1) {
-            mUnk_34[++mStackTop] = 1;
+            mStack[++mStackTop] = 1;
             mUnk_140[mSwitchStackTop] |= 1;
             return;
         }
-        mUnk_34[++mStackTop] = 0;
+        mStack[++mStackTop] = 0;
         return;
     }
-    mUnk_34[++mStackTop] = 1;
+    mStack[++mStackTop] = 1;
 }
 
 void ScriptThread::ScriptCaseHalf() {
@@ -307,14 +307,14 @@ void ScriptThread::ScriptCaseHalf() {
     s32 entry = mUnk_140[mSwitchStackTop];
     if ((entry & 1) == 0) {
         if (caseValue == entry >> 1) {
-            mUnk_34[++mStackTop] = 1;
+            mStack[++mStackTop] = 1;
             mUnk_140[mSwitchStackTop] |= 1;
             return;
         }
-        mUnk_34[++mStackTop] = 0;
+        mStack[++mStackTop] = 0;
         return;
     }
-    mUnk_34[++mStackTop] = 1;
+    mStack[++mStackTop] = 1;
 }
 
 void ScriptThread::ScriptCaseWord() {
@@ -322,14 +322,14 @@ void ScriptThread::ScriptCaseWord() {
     s32 entry = mUnk_140[mSwitchStackTop];
     if ((entry & 1) == 0) {
         if (caseValue == entry >> 1) {
-            mUnk_34[++mStackTop] = 1;
+            mStack[++mStackTop] = 1;
             mUnk_140[mSwitchStackTop] |= 1;
             return;
         }
-        mUnk_34[++mStackTop] = 0;
+        mStack[++mStackTop] = 0;
         return;
     }
-    mUnk_34[++mStackTop] = 1;
+    mStack[++mStackTop] = 1;
 }
 
 void ScriptThread::ScriptPopSwitch() {
@@ -371,198 +371,199 @@ s32 CallScriptCommand(ScriptThread *thread, s32 step) {
 }
 
 s32 ScriptThread::ScriptAdd(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first + second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first + second;
     return 3;
 }
 
 s32 ScriptThread::ScriptSubtract(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first - second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first - second;
     return 3;
 }
 
 s32 ScriptThread::ScriptMultiply(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first * second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first * second;
     return 3;
 }
 
 s32 ScriptThread::ScriptDivide(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first / second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first / second;
     return 3;
 }
 
 s32 ScriptThread::ScriptModulo(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first % second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first % second;
     return 3;
 }
 
 s32 ScriptThread::ScriptBitAnd(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first & second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first & second;
     return 3;
 }
 
 s32 ScriptThread::ScriptBitOr(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first | second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first | second;
     return 3;
 }
 
 s32 ScriptThread::ScriptBitXor(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first ^ second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first ^ second;
     return 3;
 }
 
 s32 ScriptThread::ScriptLogicalAnd(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     s32 result = (first != 0 && second != 0) ? 1 : 0;
-    mUnk_34[++mStackTop] = result;
+    mStack[++mStackTop] = result;
     return 3;
 }
 
 s32 ScriptThread::ScriptLogicalOr(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     s32 result = (first != 0 || second != 0) ? 1 : 0;
-    mUnk_34[++mStackTop] = result;
+    mStack[++mStackTop] = result;
     return 3;
 }
 
 s32 ScriptThread::ScriptGreaterOrEqual(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = first >= second ? 1 : 0;
+    mStack[mStackTop] = first >= second ? 1 : 0;
     return 3;
 }
 
 s32 ScriptThread::ScriptLessOrEqual(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = first <= second ? 1 : 0;
+    mStack[mStackTop] = first <= second ? 1 : 0;
     return 3;
 }
 
 s32 ScriptThread::ScriptEqual(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = first == second ? 1 : 0;
+    mStack[mStackTop] = first == second ? 1 : 0;
     return 3;
 }
 
 s32 ScriptThread::ScriptNotEqual(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = first != second ? 1 : 0;
+    mStack[mStackTop] = first != second ? 1 : 0;
     return 3;
 }
 
 s32 ScriptThread::ScriptGreater(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = first > second ? 1 : 0;
+    mStack[mStackTop] = first > second ? 1 : 0;
     return 3;
 }
 
 s32 ScriptThread::ScriptLess(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = first < second ? 1 : 0;
+    mStack[mStackTop] = first < second ? 1 : 0;
     return 3;
 }
 
 s32 ScriptThread::ScriptShiftLeft(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first << second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first << second;
     return 3;
 }
 
 s32 ScriptThread::ScriptShiftRight(s32) {
-    s32 second = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = first >> second;
+    s32 second = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    mStack[++mStackTop] = first >> second;
     return 3;
 }
 
 s32 ScriptThread::ScriptNegate(s32) {
-    s32 value = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = -value;
+    s32 value = mStack[mStackTop--];
+    mStack[++mStackTop] = -value;
     return 3;
 }
 
 s32 ScriptThread::ScriptLogicalNot(s32) {
-    s32 value = mUnk_34[mStackTop--];
+    s32 value = mStack[mStackTop--];
     mStackTop = mStackTop + 1;
-    mUnk_34[mStackTop] = value == 0 ? 1 : 0;
+    mStack[mStackTop] = value == 0 ? 1 : 0;
     return 3;
 }
 
 s32 ScriptThread::ScriptBitNot(s32) {
-    s32 value = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = ~value;
+    s32 value = mStack[mStackTop--];
+    mStack[++mStackTop] = ~value;
     return 3;
 }
 
 s32 ScriptThread::ScriptSetThreadScript(s32) {
-    JumpThreadToScript(this, mUnk_34[mStackTop--]);
+    JumpThreadToScript(this, mStack[mStackTop--]);
     return 3;
 }
 
 s32 ScriptThread::ScriptStartThread(s32) {
-    s32 scriptId = mUnk_34[mStackTop--];
+    s32 scriptId = mStack[mStackTop--];
     Unk02003260A *owner = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mCharacter : 0;
-    mUnk_34[++mStackTop] = StartPartyScriptThread(mScriptMgr, scriptId, mPartyIndex, owner);
+    mStack[++mStackTop] = StartPartyScriptThread(mScriptMgr, scriptId, mPartyIndex, owner);
     return 3;
 }
 
 s32 ScriptThread::ScriptWaitForThread(s32) {
-    if (IsScriptThreadFinished(mScriptMgr, mUnk_34[mStackTop--]) != 0) {
+    if (IsScriptThreadFinished(mScriptMgr, mStack[mStackTop--]) != 0) {
         return 3;
     }
     return 1;
 }
 
 s32 ScriptThread::ScriptWait(s32) {
-    mWaitTimer = mUnk_34[mStackTop--];
+    mWaitTimer = mStack[mStackTop--];
     return 3;
 }
 
-s32 ScriptThread::func_020a49bc(s32) {
+s32 ScriptThread::ScriptRaiseAllPriorityLimits(s32) {
     ((ModeMgr *) data_020f18c8)->func_0201e834(1);
     return 3;
 }
 
-s32 ScriptThread::func_020a49a4(s32) {
+// Puts every player's touch priority limit back to 3.
+s32 ScriptThread::ScriptRestoreAllPriorityLimits(s32) {
     ((ModeMgr *) data_020f18c8)->func_0201e834(0);
     return 3;
 }
 
-s32 ScriptThread::func_020a4988(s32) {
+s32 ScriptThread::ScriptSetFreezeFlag4(s32) {
     data_020f18c8->vfunc_49(1);
     return 3;
 }
 
-s32 ScriptThread::func_020a496c(s32) {
+s32 ScriptThread::ScriptClearFreezeFlag4(s32) {
     data_020f18c8->vfunc_49(0);
     return 3;
 }
@@ -596,8 +597,8 @@ s32 ScriptThread::NopScriptCommand23(s32) {
 }
 
 s32 ScriptThread::ScriptShowSpeakerMessage(s32 step) {
-    s32 messageId = mUnk_34[mStackTop--];
-    s32 characterId = mUnk_34[mStackTop--];
+    s32 messageId = mStack[mStackTop--];
+    s32 characterId = mStack[mStackTop--];
     if (step == 0) {
         Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
         if (character != NULL) {
@@ -611,19 +612,19 @@ s32 ScriptThread::ScriptShowSpeakerMessage(s32 step) {
                 }
             }
             mMessageWindow = ShowCharacterMessage(1, characterId, messageId);
-            s32 lineCount = mUnk_19c;
-            s32 windowWidth = mUnk_198;
+            s32 lineCount = mMessageLines;
+            s32 windowWidth = mMessageWidth;
             if ((windowWidth | lineCount) != 0) {
                 mMessageWindow->func_02099b80(lineCount, windowWidth);
-                mUnk_198 = 0;
-                mUnk_19c = 0;
+                mMessageWidth = 0;
+                mMessageLines = 0;
             }
-            if (mUnk_194 == 0) {
+            if (mMessagePosition == 0) {
                 MessageWindow *window = mMessageWindow;
                 window->mUnk_51 = 2;
                 window->mUnk_52 = 1;
             }
-            mUnk_194 = 0xff;
+            mMessagePosition = 0xff;
         }
         return 1;
     }
@@ -656,7 +657,7 @@ s32 ScriptThread::ScriptCloseMessage(s32 step) {
 }
 
 s32 ScriptThread::ScriptShowMessage(s32 step) {
-    s32 messageId = mUnk_34[mStackTop--];
+    s32 messageId = mStack[mStackTop--];
     if (step == 0) {
         MessageWindow *oldWindow = mMessageWindow;
         if (oldWindow != NULL) {
@@ -666,14 +667,14 @@ s32 ScriptThread::ScriptShowMessage(s32 step) {
             }
         }
         mMessageWindow = ShowCharacterMessage(2, 0, messageId);
-        s32 lineCount = mUnk_19c;
-        s32 windowWidth = mUnk_198;
+        s32 lineCount = mMessageLines;
+        s32 windowWidth = mMessageWidth;
         if ((windowWidth | lineCount) != 0) {
             mMessageWindow->func_02099b80(lineCount, windowWidth);
-            mUnk_198 = 0;
-            mUnk_19c = 0;
+            mMessageWidth = 0;
+            mMessageLines = 0;
         }
-        if (mUnk_194 == 0) {
+        if (mMessagePosition == 0) {
             MessageWindow *window = mMessageWindow;
             window->mUnk_51 = 2;
             window->mUnk_52 = 1;
@@ -706,33 +707,33 @@ s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
     if (choice == -1) {
         return 1;
     }
-    mUnk_34[++mStackTop] = choice;
+    mStack[++mStackTop] = choice;
     return 3;
 }
 
-s32 ScriptThread::func_020a4660(s32) {
-    s32 flag = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptSetCaptureEndScript(s32) {
+    s32 flag = mStack[mStackTop--];
     s32 valueIndex = mStackTop--;
-    data_020f18c8->vfunc_68(mPartyIndex, mUnk_34[valueIndex], flag != 0 ? 1 : 0);
+    data_020f18c8->vfunc_68(mPartyIndex, mStack[valueIndex], flag != 0 ? 1 : 0);
     return 3;
 }
 
-s32 ScriptThread::func_020a4634(s32) {
+s32 ScriptThread::ScriptClearCaptureEndScript(s32) {
     data_020f18c8->vfunc_68(mPartyIndex, 0, 0);
     return 3;
 }
 
-s32 ScriptThread::func_020a4618(s32) {
+s32 ScriptThread::ScriptSetEnabledFlag1(s32) {
     data_020f18c8->vfunc_46(1);
     return 3;
 }
 
-s32 ScriptThread::func_020a45fc(s32) {
+s32 ScriptThread::ScriptClearEnabledFlag1(s32) {
     data_020f18c8->vfunc_46(0);
     return 3;
 }
 
-s32 ScriptThread::func_020a45b4(s32) {
+s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
     Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
     s32 count = 0;
     s32 i;
@@ -741,12 +742,12 @@ s32 ScriptThread::func_020a45b4(s32) {
             count++;
         }
     }
-    mUnk_34[++mStackTop] = count;
+    mStack[++mStackTop] = count;
     return 3;
 }
 
-s32 ScriptThread::func_020a4558(s32) {
-    s32 entryId = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptCountCapturedPokemonOfId(s32) {
+    s32 entryId = mStack[mStackTop--];
     Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
     s32 count = 0;
     s32 i;
@@ -755,7 +756,7 @@ s32 ScriptThread::func_020a4558(s32) {
             count++;
         }
     }
-    mUnk_34[++mStackTop] = count;
+    mStack[++mStackTop] = count;
     return 3;
 }
 
@@ -768,8 +769,8 @@ s32 ScriptThread::NopScriptCommand30(s32) {
 }
 
 s32 ScriptThread::ScriptWalkToMapPoint(s32) {
-    s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, character, &point);
@@ -779,8 +780,8 @@ s32 ScriptThread::ScriptWalkToMapPoint(s32) {
 }
 
 s32 ScriptThread::ScriptRunToMapPoint(s32) {
-    s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 pointId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetRunControl(gCharacterMgr, character, &point);
@@ -792,9 +793,9 @@ s32 ScriptThread::ScriptRunToMapPoint(s32) {
 // A last point of 0 means the one before the next point at x 0, z 0
 s32 ScriptThread::ScriptWalkPoints(s32) {
     Unk02003260A *character;
-    s32 last = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 last = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         if (last == 0) {
             s32 i;
@@ -814,9 +815,9 @@ s32 ScriptThread::ScriptWalkPoints(s32) {
 
 s32 ScriptThread::ScriptRunPoints(s32) {
     Unk02003260A *character;
-    s32 last = mUnk_34[mStackTop--];
-    s32 first = mUnk_34[mStackTop--];
-    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 last = mStack[mStackTop--];
+    s32 first = mStack[mStackTop--];
+    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         if (last == 0) {
             s32 i;
@@ -835,8 +836,8 @@ s32 ScriptThread::ScriptRunPoints(s32) {
 }
 
 s32 ScriptThread::ScriptTurnToHeading(s32) {
-    s32 eighth = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 eighth = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         CharacterMgr *characterMgr = gCharacterMgr;
         SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), 0x6488);
@@ -846,8 +847,8 @@ s32 ScriptThread::ScriptTurnToHeading(s32) {
 }
 
 s32 ScriptThread::ScriptTurnToCharacter(s32) {
-    s32 targetId = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 targetId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Unk02003260A *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetTurnToCharacterControl(gCharacterMgr, character, target, 0x6488);
@@ -857,8 +858,8 @@ s32 ScriptThread::ScriptTurnToCharacter(s32) {
 }
 
 s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
-    s32 targetId = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 targetId = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Unk02003260A *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetKeepTurnedControl(gCharacterMgr, character, target, 0x6488);
@@ -868,8 +869,8 @@ s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
 }
 
 s32 ScriptThread::ScriptWalkTowardHeading(s32) {
-    s32 eighth = mUnk_34[mStackTop--];
-    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 eighth = mStack[mStackTop--];
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
         s32 angle = GetEighthTurnHeading(eighth);
         Vec3 offset;

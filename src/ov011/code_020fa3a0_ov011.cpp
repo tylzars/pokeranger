@@ -242,7 +242,7 @@ FactoryBase *ModeTravel::func_v118() {
     }
     mElapsedFrames++;
     if (mElapsedFrames >= TRAVEL_END_FRAME) {
-        func_020180f0(gGameData);
+        SetupStartAtMission1011(gGameData);
         return data_020f18f8;
     }
     return NULL;

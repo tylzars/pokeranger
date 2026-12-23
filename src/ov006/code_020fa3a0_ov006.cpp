@@ -246,7 +246,7 @@ FactoryBase *ModeLetter::func_v118() {
         }
     }
     if (mLetterFrames > LETTER_END_FRAME) {
-        func_020180f0(gGameData);
+        SetupStartAtMission1011(gGameData);
         return data_020f18f0;
     }
     if (mLetterFrames >= LETTER_PICTURE_FRAME && oldFrames < LETTER_PICTURE_FRAME) {

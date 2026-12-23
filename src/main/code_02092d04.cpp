@@ -289,7 +289,7 @@ void Yakumono::func_020023b8() {
                 if (mUnk_504 != 0) {
                     data_020f18c8->vfunc_33(mPlayerIndex, mUnk_504);
                 } else if (gMissionState != 0) {
-                    s32 r2 = func_0201a92c(gMissionData, this);
+                    s32 r2 = FindYakuHelpDoneScriptId(gMissionData, this);
                     if (r2 != 0) {
                         data_020f18c8->vfunc_33(mPlayerIndex, r2);
                     }

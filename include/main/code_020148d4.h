@@ -20,7 +20,7 @@ void SetCharacterRemovable(Party *party, Unk02003260A *character, s32 enabled);
 void SetMemberRemovable(Party *party, s32 index, s32 removable);
 s32 IsRemovableCharacter(Party *party, Unk02003260A *character);
 s32 IsRemovableMember(Party *party, u32 index);
-s32 func_020178b8(Unk02003260A *a);
+s32 GetPokemonSpeciesId(Unk02003260A *pokemon);
 s32 CountPokemonTowardLimit(Party *party);
 s32 CountPokemonMembers(Party *party);
 s32 GetPokemonMemberLimit(Party *party);
@@ -41,6 +41,13 @@ class UnkStruct_02007bc4;
 
 // mKind values of a party member
 #define PARTY_MEMBER_POKEMON 1
+#define ZUKAN_STATE_NONE 0
+#define ZUKAN_STATE_SEEN 1
+#define ZUKAN_STATE_CAPTURED 2
+#define STAMP_STATE_NONE 0
+#define STAMP_STATE_DATED 1
+#define STAMP_STATE_SENT 2
+#define STAMP_STATE_PASSWORD 3
 #define PARTY_MEMBER_PLAYER 2
 struct StoredSpawnIds {
     /* 0x00 */ s16 mSpawnMapId;
@@ -182,7 +189,7 @@ struct Party {
     /* 0x1300 */ s8 mTrailLinks[TRAIL_LENGTH];
 };
 
-s32 func_02017a30(Party *party, u32 index);
+s32 IsExtraPokemonMember(Party *party, u32 index);
 BOOL IsPartnerMember(Party *party, u32 index);
 
 void UpdateFollowSpacing(Party *party);
@@ -199,7 +206,7 @@ void ClearPartyRide(Party *party);
 s32 GetPartyRideKind(Party *party);
 void SetPartyRideKind(Party *party, s32 rideKind);
 
-s32 func_020179d8(Party *party);
+s32 FindExtraPokemonIndex(Party *party);
 s32 FindPartnerIndex(Party *party);
 
 void ClampStillFrames(Party *party);
@@ -323,10 +330,10 @@ struct Unk0201800cD {
 };
 
 void SetLocalRecordIndex(GameData *game);
-void InitTuningValues(u8 *a);
-void func_02018058(GameData *game);
-void func_020180f0(GameData *game);
-void func_02018188(GameData *game);
+void InitTuningValues(u8 *values);
+void SetupStartAtMission1012(GameData *game);
+void SetupStartAtMission1011(GameData *game);
+void SetupStartAtMission1010(GameData *game);
 void UpdatePartyAndPlayFrames(Party *party);
 void DetachPartyFromSpawns(Party *party);
 void CopyPartyFromSaveData(Party *party, SaveData *view);
@@ -341,9 +348,9 @@ struct PlayerRecord;
 struct Unk020f4fc8C;
 struct Unk020f4fc8D;
 
-void func_02019288(PlayerRecord *record, s32 entry);
-void func_020192c0(PlayerRecord *record, s32 entry);
-void func_020192f4(PlayerRecord *record, s32 entry);
+void SetZukanEntryCaptured(PlayerRecord *record, s32 entry);
+void SetZukanEntrySeen(PlayerRecord *record, s32 entry);
+void ClearZukanEntry(PlayerRecord *record, s32 entry);
 s32 CountObtainedItemsOfKind(PlayerRecord *record, s32 kind);
 BOOL IsItemObtained(PlayerRecord *record, s32 itemId);
 BOOL IsItemUnobtained(PlayerRecord *record, s32 itemId);
@@ -383,7 +390,7 @@ struct Unk020194b0B {
 };
 
 struct PlayerRecord {
-    void func_0201931c();
+    void UpdateZukanAllCapturedFlag();
     u32 GetItemFlag(u32 b);
     void SetItemFlag(u32 b, u32 c);
     /* 0x000 */ u8 mPlayerKind;
@@ -760,7 +767,7 @@ typedef struct GameData {
     /* 0002 */ s8 mMessageWindowStyle;
     /* 0003 */ u8 mUnk_0003;
     /* 0004 */ s32 mUnk_0004;
-    /* 0008 */ u8 mUnk_0008;
+    /* 0008 */ u8 mStampState;
     /* 0009 */ u8 mUnlockFlags;
     /* 000a */ u16 mDeliveryFlags;
     /* 000c */ u8 mStampYear;
@@ -830,18 +837,18 @@ void SetRengerNetUnlocked(GameData *a, s32 b);
 s32 IsPasswordUnlocked(GameData *a);
 void SetPasswordUnlocked(GameData *a, s32 b);
 void GetStampDate(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e);
-void func_020152d4(GameData *a);
-void func_0201529c(GameData *a);
-void func_02015294(GameData *a);
-s32 func_02015280(GameData *a);
-s32 func_02015270(GameData *a);
-s32 func_02015260(GameData *a);
-void func_02015254(GameData *a);
-s32 func_02015244(GameData *a);
+void ClearStampState(GameData *a);
+void SetStampDate(GameData *a);
+void SetStampSent(GameData *a);
+s32 IsStampUndated(GameData *a);
+s32 IsStampDated(GameData *a);
+s32 IsStampSent(GameData *a);
+void SetStampStateByPassword(GameData *a);
+s32 IsStampStateSet(GameData *a);
 s32 IsExcludedVariable(u32 variableId);
 void CopyProgressToSaveData(GameData *game, SaveData *save);
-void ResetPendingCount(GameData *a);
-void IncrementPendingCount(GameData *a);
+void ResetPendingCount(GameData *gameData);
+void IncrementPendingCount(GameData *gameData);
 void NopTrailPointConstructor(void *a);
 Party *ConstructParty(Party *party);
 void NopTrailPointDestructor(void *a);
@@ -851,8 +858,8 @@ s32 ComputeLineLengthLimit(LevelRow *a);
 void func_02018864(PlayerRecord *a, s32 b);
 
 s32 func_02018fcc(PlayerRecord *a);
-s32 func_020190ac(PlayerRecord *a);
-s32 func_020190bc(PlayerRecord *a);
+s32 GetLeadingClearedTrialCount(PlayerRecord *a);
+s32 GetFirstUnclearedTrial(PlayerRecord *a);
 s32 func_020190dc(PlayerRecord *a, s32 b);
 s32 func_02019100(PlayerRecord *a, s32 b);
 void func_02019124(PlayerRecord *a, s32 b);
@@ -871,11 +878,11 @@ struct Unk02019218 {
 
 extern PlayStats *gPlayStats;
 
-s32 func_02019218(PlayerRecord *record, u32 pokemonNumber);
-s32 func_02019250(PlayerRecord *record, u32 pokemonNumber);
+s32 IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber);
+s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber);
 
-s32 func_02019208(PlayerRecord *a, u32 b);
-s32 func_0201920c(PlayerRecord *a, u32 b);
+s32 IsYakumonoReactionSeen(PlayerRecord *a, u32 b);
+s32 IsYakumonoEntrySeen(PlayerRecord *a, u32 b);
 
 struct PlayStats;
 

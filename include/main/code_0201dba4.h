@@ -53,9 +53,9 @@ struct Unk020fb90cC;
 class Unk0210b404B;
 class Pokemon;
 struct ModeBank;
-struct Unk020f4fbcB;
+struct TrialTableEntry;
 struct TrialGroup;
-struct Unk020f4fbcE;
+struct TrialSummary;
 class Mode;
 class UnkStruct_0201f3d0;
 
@@ -88,8 +88,8 @@ typedef struct Unk020f4fbc {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;
-    /* 0c */ Unk020f4fbcB *mUnk_0c;
-    /* 10 */ Unk020f4fbcE *mUnk_10;
+    /* 0c */ TrialTableEntry *mUnk_0c;
+    /* 10 */ TrialSummary *mUnk_10;
     /* 14 */ TrialGroup *mUnk_14;
 } Unk020f4fbc;
 

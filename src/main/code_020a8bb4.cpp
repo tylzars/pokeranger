@@ -36,12 +36,12 @@
 Unk020f4fbc *gTrialData;
 static char gArrowDatName[] = "demo/arrow.dat";
 
-static inline u32 func_020a92d8_inline(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetTrialFileBytes(CompressibleFile *file, s32 n) {
+    return GetFileDataSize(file) * n;
 }
 
-static inline s32 func_020a92d8_inline2(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 func_020a92d8_inline2(CompressibleFile *compressibleFile) {
+    return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 inline DemoArrow::DemoArrow(char *path) : EffectBase(path) {
@@ -53,7 +53,7 @@ inline DemoArrow::DemoArrow(char *path) : EffectBase(path) {
     SetEffectBasePolygonId(this, 21);
 }
 
-Unk020f4fbc *func_020a92d8(Unk020f4fbc *data) {
+Unk020f4fbc *LoadTrialData(Unk020f4fbc *data) {
     DataFile dataFile;
     CompressibleFile file;
     u8 *groupData;
@@ -63,18 +63,18 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *data) {
     u8 *fileData;
     gTrialData = data;
     InitAndOpenFile(&file, "trial/trial_csv.dat");
-    data->mUnk_08 = AllocBlock(func_020a92d8_inline(&file, 1));
+    data->mUnk_08 = AllocBlock(GetTrialFileBytes(&file, 1));
     ReadFileData(&file, data->mUnk_08, 0);
     DC_FlushRange(data->mUnk_08, GetFileDataSize(&file));
     fileSize = GetFileDataSize(&file);
     fileData = (u8 *) data->mUnk_08;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, fileData, fileSize);
-    data->mUnk_0c = (Unk020f4fbcB *) FindDataFileEntry(&dataFile, "table");
+    data->mUnk_0c = (TrialTableEntry *) FindDataFileEntry(&dataFile, "table");
     groupData = FindDataFileEntry(&dataFile, "group");
     data->mUnk_00 = *(s32 *) FindDataFileEntry(&dataFile, "trial_max");
     data->mUnk_04 = *(s32 *) FindDataFileEntry(&dataFile, "trial_group_max");
-    data->mUnk_10 = (Unk020f4fbcE *) AllocBlock(data->mUnk_00 << 3);
+    data->mUnk_10 = (TrialSummary *) AllocBlock(data->mUnk_00 << 3);
     for (i = 0; i < data->mUnk_00; i++) {
         TrialCommand *q;
         data->mUnk_10[i].mUnk_00 = 0;
@@ -118,7 +118,7 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *data) {
     return data;
 }
 
-Unk020f4fbc *func_020a92b4(Unk020f4fbc *data) {
+Unk020f4fbc *ReleaseTrialData(Unk020f4fbc *data) {
     gTrialData = NULL;
     FreeBlock(data->mUnk_14);
     FreeBlock(data->mUnk_10);
@@ -128,7 +128,7 @@ Unk020f4fbc *func_020a92b4(Unk020f4fbc *data) {
 
 inline DemoArrow::~DemoArrow() {}
 
-void func_020a9110(Trial *trial) {
+void InitTrialFields(Trial *trial) {
     Vec3 scale;
     s32 i;
     trial->mRandom.mValue = (s32) OS_GetTick() | 1;
@@ -184,32 +184,32 @@ enum Unk020a8f84C { Unk020a8f84C_0 };
 enum Unk020a8f84D { Unk020a8f84D_0 };
 enum Unk020a8f84E { Unk020a8f84E_0 };
 
-Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(gArrowDatName), mSound() {
-    TrialCharacter *p = mCharacters;
+Trial::Trial(Unk020fb90cC *params) : mRandom(7), mArrow(gArrowDatName), mSound() {
+    TrialCharacter *character = mCharacters;
     do {
-        p->mRef.mCharacter = NULL;
-        p++;
-    } while (p != &mCharacters[8]);
-    func_020a9110(this);
-    mTrialId = b->mUnk_04;
-    mPlayerIndex = b->mUnk_00;
-    mUnk_2e6 = b->mUnk_08;
-    mUseEndEffect = b->mUnk_09;
-    if (b->mUnk_0a != 0) {
-        mScore = b->mUnk_0c.mUnk_0c;
-        mStartTime = b->mUnk_0c.mUnk_00;
-        mStartHp = b->mUnk_0c.mUnk_08;
-        mPlayFrames = b->mUnk_0c.mUnk_04;
-        mUnk_308 = b->mUnk_0c.mUnk_10;
+        character->mRef.mCharacter = NULL;
+        character++;
+    } while (character != &mCharacters[8]);
+    InitTrialFields(this);
+    mTrialId = params->mUnk_04;
+    mPlayerIndex = params->mUnk_00;
+    mUnk_2e6 = params->mUnk_08;
+    mUseEndEffect = params->mUnk_09;
+    if (params->mUnk_0a != 0) {
+        mScore = params->mUnk_0c.mUnk_0c;
+        mStartTime = params->mUnk_0c.mUnk_00;
+        mStartHp = params->mUnk_0c.mUnk_08;
+        mPlayFrames = params->mUnk_0c.mUnk_04;
+        mUnk_308 = params->mUnk_0c.mUnk_10;
     }
-    Unk020a8f84A i0 = (Unk020a8f84A) b->mUnk_04;
-    mCommands = gTrialData->mUnk_0c[(s32) i0].mCommands;
-    Unk020a8f84C i1 = (Unk020a8f84C) b->mUnk_04;
-    mKeepsBestResults = gTrialData->mUnk_0c[(s32) i1].mKeepsBestResults != 0 ? 1 : 0;
-    Unk020a8f84D i2 = (Unk020a8f84D) b->mUnk_04;
-    mKeepsStats = gTrialData->mUnk_0c[(s32) i2].mKeepsStats != 0 ? 1 : 0;
+    Unk020a8f84A commandsIndex = (Unk020a8f84A) params->mUnk_04;
+    mCommands = gTrialData->mUnk_0c[(s32) commandsIndex].mCommands;
+    Unk020a8f84C bestResultsIndex = (Unk020a8f84C) params->mUnk_04;
+    mKeepsBestResults = gTrialData->mUnk_0c[(s32) bestResultsIndex].mKeepsBestResults != 0 ? 1 : 0;
+    Unk020a8f84D statsIndex = (Unk020a8f84D) params->mUnk_04;
+    mKeepsStats = gTrialData->mUnk_0c[(s32) statsIndex].mKeepsStats != 0 ? 1 : 0;
     mSavedMapSeed = gMapMgr->mUnk_04.mValue;
-    Unk020a8f84E i3 = (Unk020a8f84E) b->mUnk_04;
+    Unk020a8f84E i3 = (Unk020a8f84E) params->mUnk_04;
     if (gTrialData->mUnk_0c[(s32) i3].mUseFixedSeed != 0) {
         MapMgr *g = gMapMgr;
         RandomState *t = &g->mUnk_04;
@@ -263,7 +263,8 @@ void PinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
     }
 }
 
-void func_020a8d60(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX, s32 offsetY, s32 commandArg3) {
+void MoveTrialCharacterToPoint(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX, s32 offsetY,
+                               s32 commandArg3) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {
@@ -280,7 +281,7 @@ void func_020a8d60(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX,
     }
 }
 
-void func_020a8d10(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
+void UnpinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot) {
     TrialCharacter *entry = &trial->mCharacters[slot - 1];
     Unk02003260A *character = IsCharacterHandleValid(entry) != 0 ? entry->mRef.mCharacter : NULL;
     if (character != NULL) {

@@ -18,27 +18,27 @@
 #pragma thumb on
 
 s32 ScriptThread::func_0209d900(s32) {
-    s32 v = mUnk_34[mStackTop--];
+    s32 v = mStack[mStackTop--];
     Map *r = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
     switch (v) {
         case 0:
-            func_0204f90c(r, mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = 0;
+            func_0204f90c(r, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
             break;
         case 1:
-            func_0204f8cc(r, mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = 0;
+            func_0204f8cc(r, mStack[mStackTop--]);
+            mStack[++mStackTop] = 0;
             break;
         case 2: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             if (r->mUnk_1ae0 != 0) {
                 r->mUnk_1ae0->ResetFlowKindSpeed(x);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 3: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
             if (y < 0) {
                 y = -y;
@@ -46,11 +46,11 @@ s32 ScriptThread::func_0209d900(s32) {
             if (r->mUnk_1ae0 != 0) {
                 r->mUnk_1ae0->ResetFlowKindSpeed(y);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             s32 y = r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0;
             if (y < 0) {
                 y = -y;
@@ -62,125 +62,125 @@ s32 ScriptThread::func_0209d900(s32) {
             if (r->mUnk_1ae0 != 0) {
                 r->mUnk_1ae0->SetFlowKindSpeed(x, z);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 5: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             s32 z = -(r->mUnk_1ae0 != 0 ? r->mUnk_1ae0->GetFlowKindSpeed(x) : 0);
             if (r->mUnk_1ae0 != 0) {
                 r->mUnk_1ae0->SetFlowKindSpeed(x, z);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 24: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             if (r->mUnk_1ae0 != 0) {
                 r->mUnk_1ae0->SetFlowKindSpeed(y, (x << 9) / 60);
             }
             break;
         }
         case 6: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             r->mUnk_1a1c = 2;
             r->mUnk_1a20 = x;
             func_0202017c(data_020f18c8, mPartyIndex, x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 7: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             r->mUnk_1a1c = 1;
             r->mUnk_1a20 = x;
             func_02020150(data_020f18c8, mPartyIndex, x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 8:
             r->mUnk_1a1c = 1;
             r->mUnk_1a20 = 30;
             func_02020130(data_020f18c8, 0);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         case 9: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             s32 y = x != 0 ? 1 : 0;
             if (r->mUnk_1ae0 != 0) {
                 r->mUnk_1ae0->SetDisabled(y);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 10: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             s32 j = mStackTop--;
             s32 f = x != 0 ? 1 : 0;
-            func_02050318(r, mUnk_34[j], f);
-            mUnk_34[++mStackTop] = 0;
+            func_02050318(r, mStack[j], f);
+            mStack[++mStackTop] = 0;
             break;
         }
         case 11:
-            mUnk_34[++mStackTop] = func_020502bc(r, mUnk_34[mStackTop--]);
+            mStack[++mStackTop] = func_020502bc(r, mStack[mStackTop--]);
             break;
         case 12: {
-            s32 x = mUnk_34[mStackTop--];
-            data_020f18c8->vfunc_18(mPartyIndex, mUnk_34[mStackTop--], x);
-            mUnk_34[++mStackTop] = 0;
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_18(mPartyIndex, mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
             break;
         }
         case 13:
             if (data_020f18c8->vfunc_63(mPartyIndex) != 0) {
-                mUnk_34[++mStackTop] = 0;
+                mStack[++mStackTop] = 0;
                 return 3;
             }
             return 1;
         case 14:
-            mUnk_34[++mStackTop] = data_020f18c8->vfunc_63(mPartyIndex);
+            mStack[++mStackTop] = data_020f18c8->vfunc_63(mPartyIndex);
             break;
         case 15: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             func_0204fb34(r, x != 0 ? 1 : 0, 0, 0xffff);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 16: {
             u8 x = r->mUnk_1a2d;
-            mUnk_34[++mStackTop] = x;
+            mStack[++mStackTop] = x;
             break;
         }
         case 17:
-            mUnk_34[++mStackTop] = func_0204f810(r, mUnk_34[mStackTop--]);
+            mStack[++mStackTop] = func_0204f810(r, mStack[mStackTop--]);
             break;
         case 18: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             s32 k = mStackTop--;
             s32 f = x != 0 ? 1 : 0;
-            data_020f18c8->vfunc_16(mPartyIndex, mUnk_34[k], y, f);
-            mUnk_34[++mStackTop] = 0;
+            data_020f18c8->vfunc_16(mPartyIndex, mStack[k], y, f);
+            mStack[++mStackTop] = 0;
             break;
         }
         case 19: {
-            s32 x = mUnk_34[mStackTop--];
-            StartPartyMapColorFade(mPartyIndex, mUnk_34[mStackTop--], x);
-            mUnk_34[++mStackTop] = 0;
+            s32 x = mStack[mStackTop--];
+            StartPartyMapColorFade(mPartyIndex, mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
             break;
         }
         case 20: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
-            Unk02003260A *o = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (o != 0) {
                 data_020f18c8->vfunc_15(mPartyIndex, y, o, x != 0 ? 1 : 0, 0);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 21: {
-            s32 x = mUnk_34[mStackTop--];
-            switch (mUnk_34[mStackTop--]) {
+            s32 x = mStack[mStackTop--];
+            switch (mStack[mStackTop--]) {
                 case 0:
                     if (r->mUnk_1ae0 != 0) {
                         r->mUnk_1ae0->ShowKiriWhite(x);
@@ -192,12 +192,12 @@ s32 ScriptThread::func_0209d900(s32) {
                     }
                     break;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 22: {
-            s32 x = mUnk_34[mStackTop--];
-            switch (mUnk_34[mStackTop--]) {
+            s32 x = mStack[mStackTop--];
+            switch (mStack[mStackTop--]) {
                 case 0:
                     if (r->mUnk_1ae0 != 0) {
                         r->mUnk_1ae0->HideKiriWhite(x);
@@ -209,18 +209,18 @@ s32 ScriptThread::func_0209d900(s32) {
                     }
                     break;
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 23: {
-            s32 x = mUnk_34[mStackTop--];
-            data_020f18c8->vfunc_13(mPartyIndex, mUnk_34[mStackTop--], x);
-            mUnk_34[++mStackTop] = 0;
+            s32 x = mStack[mStackTop--];
+            data_020f18c8->vfunc_13(mPartyIndex, mStack[mStackTop--], x);
+            mStack[++mStackTop] = 0;
             break;
         }
         case 25: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             if (y == 1) {
                 func_0204f930(r, 1, x);
                 r->mUnk_1a1c = 2;
@@ -232,7 +232,7 @@ s32 ScriptThread::func_0209d900(s32) {
                 r->mUnk_1a20 = x;
                 FadeInSubScreen(data_020f18c8, x);
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
     }

@@ -157,9 +157,9 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             if (command->mVariant == 66) {
                 PinCharacter(trial, trial->mMap, slot);
             } else if (command->mVariant == 67) {
-                func_020a8d60(trial, trial->mMap, slot, command->mArg1, command->mArg2, command->mArg3);
+                MoveTrialCharacterToPoint(trial, trial->mMap, slot, command->mArg1, command->mArg2, command->mArg3);
             } else if (command->mVariant == 68) {
-                func_020a8d10(trial, trial->mMap, slot);
+                UnpinCharacter(trial, trial->mMap, slot);
             } else if (command->mVariant == 69) {
                 StartCharacterLeaving(trial, trial->mMap, slot, command->mArg1);
             }

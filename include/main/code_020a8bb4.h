@@ -15,15 +15,16 @@ u32 GetSpeciesOrPartnerSpecies(Trial *trial, s32 speciesId);
 void RemoveDepartedCharacters(Trial *trial);
 BOOL IsNoCharacterLeaving(Trial *trial, UnkStruct_0204774c *map);
 void StartCharacterLeaving(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 stateValue);
-void func_020a8d10(Trial *trial, UnkStruct_0204774c *map, s32 slot);
-void func_020a8d60(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX, s32 offsetY, s32 commandArg3);
+void UnpinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot);
+void MoveTrialCharacterToPoint(Trial *trial, UnkStruct_0204774c *map, s32 slot, s32 offsetX, s32 offsetY,
+                               s32 commandArg3);
 void PinCharacter(Trial *trial, UnkStruct_0204774c *map, s32 slot);
 void UpdatePinnedCharacters(Trial *trial);
-void func_020a9110(Trial *trial);
-Unk020f4fbc *func_020a92b4(Unk020f4fbc *data);
-Unk020f4fbc *func_020a92d8(Unk020f4fbc *data);
+void InitTrialFields(Trial *trial);
+Unk020f4fbc *ReleaseTrialData(Unk020f4fbc *data);
+Unk020f4fbc *LoadTrialData(Unk020f4fbc *data);
 
-typedef struct Unk020f4fbcB {
+typedef struct TrialTableEntry {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ TrialCommand *mCommands;
     /* 08 */ u8 pad_08[0x2];
@@ -40,14 +41,14 @@ typedef struct Unk020f4fbcB {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-} Unk020f4fbcB;
+} TrialTableEntry;
 
-typedef struct Unk020f4fbcE {
+typedef struct TrialSummary {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
-} Unk020f4fbcE;
+} TrialSummary;
 
 class DemoArrow : public EffectBase {
 public:

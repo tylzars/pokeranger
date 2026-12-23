@@ -100,8 +100,8 @@ BOOL ApplyTrialConditions(Trial *trial) {
     return FALSE;
 }
 
-static inline s32 func_020a6084_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 func_020a6084_inline(CompressibleFile *compressibleFile) {
+    return (compressibleFile->mStat & 0x10) != 0 ? 1 : 0;
 }
 
 void UpdateTrialCommands(Trial *trial) {

@@ -41,7 +41,7 @@ struct ScriptMgr : public NodeList {
     /* 0x30 */ MapPoint mUnk_30[0x80];
     /* 0x430 */ s32 mUnk_430;
     /* 0x434 */ s32 mPokemonEntries[8];
-    /* 0x454 */ s32 mUnk_454;
+    /* 0x454 */ s32 mCaptureFlags;
     /* 0x458 */ s32 mUnk_458;
     /* 0x45c */ s32 mUnk_45c;
     /* 0x460 */ s32 mUnk_460;
@@ -69,10 +69,10 @@ class MessageWindow;
 struct ScriptThread {
     ScriptThread(ScriptMgr *a, s32 b)
         : mPrev(0), mNext(0), mScriptMgr(a), mThreadNo(b), mPartyIndex(0), mUnk_164(0), mUnk_168(0), mUnk_16c(0) {
-        mUnk_198 = 0;
-        mUnk_19c = 0;
+        mMessageWidth = 0;
+        mMessageLines = 0;
         mMessageWindow = 0;
-        mUnk_194 = 0xff;
+        mMessagePosition = 0xff;
     }
 
     static void *operator new(unsigned long a) {
@@ -80,12 +80,12 @@ struct ScriptThread {
     }
 
     s32 ScriptProcessMessage(s32 b);
-    s32 func_0209c508(s32 b);
-    s32 func_0209c4d4(s32 b);
-    s32 func_0209c498(s32 b);
+    s32 ScriptExecTrial(s32 b);
+    s32 ScriptRequestMission(s32 b);
+    s32 ScriptRequestCompe(s32 b);
     s32 ScriptStartMoveToMapPoint(s32 b);
-    s32 func_0209c18c(s32 b);
-    s32 func_0209c094(s32 b);
+    s32 ScriptExecCompe(s32 b);
+    s32 ScriptExecObtainedItems(s32 b);
     s32 ScriptProcessCharacter(s32 b);
     s32 ScriptPushMidpoint(s32 b);
     s32 func_0209e674(s32 b);
@@ -95,7 +95,7 @@ struct ScriptThread {
     s32 ScriptShowCharacterMessage(s32 b);
     s32 func_020a2fac(s32 b);
     s32 ScriptWaitBothCharacterControls(s32 b);
-    s32 func_0209f828(s32 b);
+    s32 ScriptStartCharacterApproach(s32 b);
     s32 ScriptProcessTargetCharacter(s32 b);
     s32 ScriptGetCoordinate(s32 b);
     s32 ScriptFindCharacterIndex(s32 b);
@@ -110,11 +110,11 @@ struct ScriptThread {
     s32 ScriptPushMapPoint(s32 b);
     s32 ScriptHideCharacter(s32 b);
     s32 ScriptRemoveCharacterScript(s32 b);
-    s32 func_0209f2ac(s32 b);
+    s32 ScriptSetMessagePosition(s32 b);
     s32 ScriptHasNpcMember(s32 b);
     s32 func_020a3954(s32 b);
-    s32 func_0209f4f0(s32 b);
-    s32 func_0209f5d4(s32 b);
+    s32 ScriptGetCaptureResult(s32 b);
+    s32 ScriptExecIdleAndDelayedScript(s32 b);
     s32 ScriptSetPlayerHpOrRevives(s32 b);
     s32 func_020a2084(s32 b);
     s32 ScriptTurnToEachOther(s32 b);
@@ -137,21 +137,21 @@ struct ScriptThread {
     s32 ScriptStartShakePattern2(s32 b);
     s32 func_020a3224(s32 b);
     s32 func_020a2fb4(s32 b);
-    s32 func_020a3388(s32 b);
-    s32 func_020a334c(s32 b);
+    s32 ScriptEnablePlayerAnimUpdates(s32 b);
+    s32 ScriptDisablePlayerAnimUpdates(s32 b);
     s32 func_020a30e8(s32 b);
     s32 ScriptShowCharacter(s32 b);
     s32 ScriptDropValue(s32 b);
     s32 func_020a3220(s32 b);
     s32 func_020a3b44(s32 b);
-    s32 func_020a09ec(s32 b);
+    s32 ScriptUnfreezeWithLimitsRaised(s32 b);
     s32 ScriptSetCharacterScript(s32 b);
     s32 ScriptTurnToHeading(s32 b);
     s32 func_020a375c(s32 b);
     s32 func_020a3b40(s32 b);
     s32 ScriptDeleteSpecies58Members(s32 b);
-    s32 func_020a3a18(s32 b);
-    s32 func_0209f2c4(s32 b);
+    s32 ScriptDisableCharacterCollisionFlag(s32 b);
+    s32 ScriptExecCapture(s32 b);
     s32 ScriptPushOffsetMapPoint(s32 b);
     s32 ScriptWaitApproachAction(s32 b);
     s32 ScriptWalkCharacterBack(s32 b);
@@ -162,7 +162,7 @@ struct ScriptThread {
     s32 ScriptCameraToCharacter(s32 b);
     s32 func_020a200c(s32 b);
     s32 func_020a2064(s32 b);
-    s32 func_020a45b4(s32 b);
+    s32 ScriptCountCapturedPokemon(s32 b);
     s32 func_020a212c(s32 b);
     s32 func_020a21c8(s32 b);
     s32 func_020a2268(s32 b);
@@ -171,9 +171,9 @@ struct ScriptThread {
     s32 func_020a24c4(s32 b);
     s32 func_020a25c4(s32 b);
     s32 func_020a25f4(s32 b);
-    s32 func_020a2624(s32 b);
-    s32 func_020a2650(s32 b);
-    s32 func_020a267c(s32 b);
+    s32 ScriptStopCurrentSoundSeq(s32 b);
+    s32 ScriptSetBaseSoundSeq(s32 b);
+    s32 ScriptStartSoundSeqById(s32 b);
     s32 func_020a26a8(s32 b);
     s32 func_020a26e4(s32 b);
     s32 func_020a26e8(s32 b);
@@ -209,7 +209,7 @@ struct ScriptThread {
     s32 func_020a2fb0(s32 b);
     s32 ScriptResetTrail(s32 b);
     void ScriptReturn();
-    s32 func_0209f1a8(s32 b);
+    s32 ScriptExecCharacterScript(s32 b);
     s32 func_020a353c(s32 b);
     s32 func_020a3448(s32 b);
     s32 func_020a32f0(s32 b);
@@ -227,7 +227,7 @@ struct ScriptThread {
     s32 NopScriptCommand30(s32 b);
     s32 func_020a3a90(s32 b);
     s32 func_020a3920(s32 b);
-    s32 func_020a3988(s32 b);
+    s32 ScriptGetCharacterCollisionFlag(s32 b);
     s32 ScriptStartApproachAction(s32 b);
     s32 ScriptIsCharacterOnScreen(s32 b);
     s32 func_020a3680(s32 b);
@@ -235,7 +235,7 @@ struct ScriptThread {
     s32 func_020a33c8(s32 b);
     s32 func_020a3adc(s32 b);
     s32 ScriptWalkCharacterAhead(s32 b);
-    s32 func_020a0a30(s32 b);
+    s32 ScriptFreezeWithLimitsRestored(s32 b);
     s32 func_020a2c00(s32 b);
     s32 func_020a2c38(s32 b);
     s32 ScriptFindNearbyYakumono(s32 b);
@@ -252,12 +252,12 @@ struct ScriptThread {
     void ScriptPop();
     void ScriptPopToLocal();
     s32 NopScriptCommand2F(s32 b);
-    s32 func_020a4558(s32 b);
+    s32 ScriptCountCapturedPokemonOfId(s32 b);
     s32 func_020a2b8c(s32 b);
-    s32 func_020a45fc(s32 b);
-    s32 func_020a4618(s32 b);
-    s32 func_020a4634(s32 b);
-    s32 func_020a4660(s32 b);
+    s32 ScriptClearEnabledFlag1(s32 b);
+    s32 ScriptSetEnabledFlag1(s32 b);
+    s32 ScriptClearCaptureEndScript(s32 b);
+    s32 ScriptSetCaptureEndScript(s32 b);
     s32 ScriptChooseFromMenu(s32 b);
     s32 ScriptCloseOwnMessage(s32 b);
     s32 ScriptShowMessage(s32 b);
@@ -270,10 +270,10 @@ struct ScriptThread {
     s32 NopScriptCommand1F(s32 b);
     s32 NopScriptCommand1E(s32 b);
     s32 NopScriptCommand1D(s32 b);
-    s32 func_020a496c(s32 b);
-    s32 func_020a4988(s32 b);
-    s32 func_020a49a4(s32 b);
-    s32 func_020a49bc(s32 b);
+    s32 ScriptClearFreezeFlag4(s32 b);
+    s32 ScriptSetFreezeFlag4(s32 b);
+    s32 ScriptRestoreAllPriorityLimits(s32 b);
+    s32 ScriptRaiseAllPriorityLimits(s32 b);
     s32 ScriptWait(s32 b);
     s32 ScriptWaitForThread(s32 b);
     s32 ScriptStartThread(s32 b);
@@ -338,7 +338,7 @@ struct ScriptThread {
     s32 ScriptGetCharacterIdOrIndex(s32 b);
     s32 ScriptRemovePartyMember(s32 b);
     s32 ScriptSetCharacterHeadingToPoint(s32 b);
-    s32 func_020a39e0(s32 b);
+    s32 ScriptEnableCharacterCollisionFlag(s32 b);
     s32 ScriptRequestPairCapture(s32 b);
 
     /* 000 */ ScriptThread *mPrev;
@@ -354,7 +354,7 @@ struct ScriptThread {
     /* 028 */ s32 mStackTop;
     /* 02c */ s32 mUnk_2c;
     /* 030 */ s32 mFrameBase;
-    /* 034 */ s32 mUnk_34[20];
+    /* 034 */ s32 mStack[20];
     /* 084 */ s32 mUnk_84[30];
     /* 0fc */ s32 mUnk_fc[16];
     /* 13c */ s32 mCallStackTop;
@@ -368,10 +368,10 @@ struct ScriptThread {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ MapFgmHandle mMapFgm;
     /* 190 */ MessageWindow *mMessageWindow;
-    /* 194 */ u8 mUnk_194;
+    /* 194 */ u8 mMessagePosition;
     /* 195 */ u8 pad_195[0x3];
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
+    /* 198 */ s32 mMessageWidth;
+    /* 19c */ s32 mMessageLines;
 };
 
 void SetThreadScript(ScriptMgr *mgr, ScriptThread *thread, s32 scriptId);

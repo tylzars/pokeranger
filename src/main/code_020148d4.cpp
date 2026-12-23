@@ -115,17 +115,18 @@ void LoadDeliveryMissions() {
     DeliveryMissionPaths paths = gDeliveryMissionPaths;
     s32 i;
     for (i = 0; i < 8; i++) {
-        CompressibleFile f;
-        InitFile(&f);
-        if (OpenCompressibleFile(&f, paths.mPaths[i])) {
-            DeliveryMissionFile *data = (DeliveryMissionFile *) AllocBlock(GetDeliveryMissionFileBytes(&f, 1));
-            ReadFileData(&f, data, 0);
-            DC_FlushRange(data, GetFileDataSize(&f));
+        CompressibleFile compressibleFile;
+        InitFile(&compressibleFile);
+        if (OpenCompressibleFile(&compressibleFile, paths.mPaths[i])) {
+            DeliveryMissionFile *data =
+                (DeliveryMissionFile *) AllocBlock(GetDeliveryMissionFileBytes(&compressibleFile, 1));
+            ReadFileData(&compressibleFile, data, 0);
+            DC_FlushRange(data, GetFileDataSize(&compressibleFile));
             RegisterDeliveryMission(gGameData, data);
             FreeBlock(data);
         }
-        if (IsDeliveryMissionFileOpen(&f)) {
-            FS_CloseFile(&f);
+        if (IsDeliveryMissionFileOpen(&compressibleFile)) {
+            FS_CloseFile(&compressibleFile);
         }
     }
 }
@@ -136,7 +137,7 @@ void InitCommonData(GameData *game) {
     game->mKeyLayout = 1;
     game->mMessageWindowStyle = 1;
     game->mUnk_0003 = 2;
-    game->mUnk_0008 = 0;
+    game->mStampState = STAMP_STATE_NONE;
     game->mDeliveryFlags = 0;
     game->mRandomPlayerId = ComputeRandomFromMacAndTime();
 }
@@ -255,11 +256,11 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     }
     for (i = 0; i < 0xd6; i++) {
         if (save->mZukanStates.mStates[i] == 1) {
-            record->mUnk_635[i] = 1;
+            record->mUnk_635[i] = ZUKAN_STATE_SEEN;
         } else if (save->mZukanStates.mStates[i] == 2) {
-            record->mUnk_635[i] = 2;
+            record->mUnk_635[i] = ZUKAN_STATE_CAPTURED;
         } else {
-            record->mUnk_635[i] = 0;
+            record->mUnk_635[i] = ZUKAN_STATE_NONE;
         }
     }
     for (i = 0; i < 0x90; i++) {
@@ -310,9 +311,9 @@ void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
         save->mSecondaryVariables.mValues[i] = record->mUnk_424[i];
     }
     for (i = 0; i < 0xd6; i++) {
-        if (func_02019250(record, i) != 0) {
+        if (IsZukanEntrySeenOnly(record, i) != 0) {
             save->mZukanStates.mStates[i] = 1;
-        } else if (func_02019218(record, i) != 0) {
+        } else if (IsZukanEntryCaptured(record, i) != 0) {
             save->mZukanStates.mStates[i] = 2;
         } else {
             save->mZukanStates.mStates[i] = 0;
@@ -570,20 +571,20 @@ u32 func_020194f4(PlayerRecord *a) {
     return 0;
 }
 
-void PlayerRecord::SetItemFlag(u32 b, u32 c) {
-    if (b != 0) {
-        b &= 0xffff;
-        if (b != 0) {
-            mUnk_424[b] = c;
+void PlayerRecord::SetItemFlag(u32 item, u32 flag) {
+    if (item != 0) {
+        item &= 0xffff;
+        if (item != 0) {
+            mUnk_424[item] = flag;
         }
     }
 }
 
-u32 PlayerRecord::GetItemFlag(u32 b) {
-    if (b != 0) {
-        b &= 0xffff;
-        if (b != 0) {
-            return mUnk_424[b];
+u32 PlayerRecord::GetItemFlag(u32 item) {
+    if (item != 0) {
+        item &= 0xffff;
+        if (item != 0) {
+            return mUnk_424[item];
         }
     }
     return 0;
@@ -647,12 +648,12 @@ s32 CountObtainedItemsOfKind(PlayerRecord *record, s32 kind) {
     return count;
 }
 
-void PlayerRecord::func_0201931c() {
+void PlayerRecord::UpdateZukanAllCapturedFlag() {
     s32 i;
     for (i = 1; i < 0xd6; i++) {
         s32 skipped = i == 0x5b ? 1 : i == 0xd5 ? 1 : i == 0x87 ? 1 : 0;
         if (skipped == 0) {
-            if (mUnk_635[i] != 2) {
+            if (mUnk_635[i] != ZUKAN_STATE_CAPTURED) {
                 return;
             }
         }
@@ -660,28 +661,28 @@ void PlayerRecord::func_0201931c() {
     mVariables[0x65] = 1;
 }
 
-void func_020192f4(PlayerRecord *record, s32 entry) {
-    record->mUnk_635[entry] = 0;
+void ClearZukanEntry(PlayerRecord *record, s32 entry) {
+    record->mUnk_635[entry] = ZUKAN_STATE_NONE;
     SetStatEntry(gPlayStats, 0x31000000, entry, 0);
 }
 
-void func_020192c0(PlayerRecord *record, s32 entry) {
-    if (record->mUnk_635[entry] < 1) {
-        record->mUnk_635[entry] = 1;
+void SetZukanEntrySeen(PlayerRecord *record, s32 entry) {
+    if (record->mUnk_635[entry] < ZUKAN_STATE_SEEN) {
+        record->mUnk_635[entry] = ZUKAN_STATE_SEEN;
     }
     SetStatEntry(gPlayStats, 0x31000000, entry, 1);
 }
 
-void func_02019288(PlayerRecord *record, s32 entry) {
-    if (record->mUnk_635[entry] < 2) {
-        record->mUnk_635[entry] = 2;
+void SetZukanEntryCaptured(PlayerRecord *record, s32 entry) {
+    if (record->mUnk_635[entry] < ZUKAN_STATE_CAPTURED) {
+        record->mUnk_635[entry] = ZUKAN_STATE_CAPTURED;
     }
     SetStatEntry(gPlayStats, 0x31000000, entry, 1);
-    record->func_0201931c();
+    record->UpdateZukanAllCapturedFlag();
 }
 
-s32 func_02019250(PlayerRecord *record, u32 pokemonNumber) {
-    if (record->mUnk_635[pokemonNumber] != 1) {
+s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber) {
+    if (record->mUnk_635[pokemonNumber] != ZUKAN_STATE_SEEN) {
         return FALSE;
     }
     if (GetStatEntry(gPlayStats, 0x31000000, pokemonNumber) == 1) {
@@ -690,8 +691,8 @@ s32 func_02019250(PlayerRecord *record, u32 pokemonNumber) {
     return FALSE;
 }
 
-s32 func_02019218(PlayerRecord *record, u32 pokemonNumber) {
-    if (record->mUnk_635[pokemonNumber] != 2) {
+s32 IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber) {
+    if (record->mUnk_635[pokemonNumber] != ZUKAN_STATE_CAPTURED) {
         return FALSE;
     }
     if (GetStatEntry(gPlayStats, 0x31000000, pokemonNumber) == 1) {
@@ -704,11 +705,12 @@ void func_02019214(PlayerRecord *a, s32 b) {}
 
 void func_02019210(PlayerRecord *a, s32 b) {}
 
-s32 func_0201920c(PlayerRecord *a, u32 b) {
+s32 IsYakumonoEntrySeen(PlayerRecord *a, u32 b) {
     return 1;
 }
 
-s32 func_02019208(PlayerRecord *a, u32 b) {
+// Always TRUE: a Yakumono's reaction is counted as seen without a record.
+s32 IsYakumonoReactionSeen(PlayerRecord *a, u32 b) {
     return 1;
 }
 
@@ -775,7 +777,7 @@ s32 func_020190dc(PlayerRecord *a, s32 b) {
     return FALSE;
 }
 
-s32 func_020190bc(PlayerRecord *a) {
+s32 GetFirstUnclearedTrial(PlayerRecord *a) {
     s32 i;
     for (i = 1; i < 37; i++) {
         if (a->mTrialClearFlags[i] == 0) {
@@ -785,8 +787,8 @@ s32 func_020190bc(PlayerRecord *a) {
     return 0;
 }
 
-s32 func_020190ac(PlayerRecord *a) {
-    return func_020190bc(a) - 1;
+s32 GetLeadingClearedTrialCount(PlayerRecord *a) {
+    return GetFirstUnclearedTrial(a) - 1;
 }
 
 s32 func_02018fcc(PlayerRecord *a) {
@@ -1226,7 +1228,7 @@ void UpdatePartyAndPlayFrames(Party *party) {
     UpdateParty(party);
 }
 
-void func_02018188(GameData *game) {
+void SetupStartAtMission1010(GameData *game) {
     Unk0201800cD nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
@@ -1247,7 +1249,7 @@ void func_02018188(GameData *game) {
     game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
-void func_020180f0(GameData *game) {
+void SetupStartAtMission1011(GameData *game) {
     Unk0201800cD nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
@@ -1263,7 +1265,7 @@ void func_020180f0(GameData *game) {
     game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
-void func_02018058(GameData *game) {
+void SetupStartAtMission1012(GameData *game) {
     Unk0201800cD nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
@@ -1279,8 +1281,8 @@ void func_02018058(GameData *game) {
     game->mUnk_7429 = nextMission.mUnk_0d;
 }
 
-void InitTuningValues(u8 *a) {
-    TuningValues *p = (TuningValues *) a;
+void InitTuningValues(u8 *values) {
+    TuningValues *p = (TuningValues *) values;
     p->mUnk_00 = 60;
     p->mUnk_04 = 1;
     p->mUnk_08 = 254;
@@ -1550,9 +1552,9 @@ UnkStruct_02007bc4 *GetPlayerCharacter(Party *party) {
     return NULL;
 }
 
-static inline UnkStruct_02007bc4 *GetMemberCharacterInline(Party *a, u32 b) {
-    if (IsCharacterHandleValid((u8 *) &a->mMembers[b] + 4)) {
-        return a->mMembers[b].mCharacter.mObject;
+static inline UnkStruct_02007bc4 *GetMemberCharacterInline(Party *party, u32 b) {
+    if (IsCharacterHandleValid((u8 *) &party->mMembers[b] + 4)) {
+        return party->mMembers[b].mCharacter.mObject;
     }
     return NULL;
 }
@@ -1577,10 +1579,10 @@ void Party::AssignMemberIndices() {
     u32 i;
     BOOL changed = FALSE;
     for (i = 0; i < mMemberCount; i++) {
-        UnkStruct_02007bc4 *o = GetMemberCharacter(this, i);
-        if (o != NULL) {
-            if (i != o->vfunc_18c()) {
-                o->vfunc_190(i);
+        UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(this, i);
+        if (memberCharacter != NULL) {
+            if (i != memberCharacter->vfunc_18c()) {
+                memberCharacter->vfunc_190(i);
                 changed = TRUE;
             }
         }
@@ -1603,7 +1605,8 @@ BOOL IsPartnerMember(Party *party, u32 index) {
     return FALSE;
 }
 
-s32 func_02017a30(Party *party, u32 index) {
+// Member 0xff02 raises the party's Pokemon limit by one and does not count toward it.
+s32 IsExtraPokemonMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         BOOL isMatch = FALSE;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
@@ -1626,10 +1629,10 @@ s32 FindPartnerIndex(Party *party) {
     return -1;
 }
 
-s32 func_020179d8(Party *party) {
+s32 FindExtraPokemonIndex(Party *party) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
-        if (func_02017a30(party, i)) {
+        if (IsExtraPokemonMember(party, i)) {
             return i;
         }
     }
@@ -1642,7 +1645,7 @@ s32 GetPokemonMemberLimit(Party *party) {
     if (FindPartnerIndex(party) != -1) {
         limit++;
     }
-    if (func_020179d8(party) != -1) {
+    if (FindExtraPokemonIndex(party) != -1) {
         limit++;
     }
     return limit;
@@ -1685,15 +1688,15 @@ s32 CountPokemonTowardLimit(Party *party) {
     return count;
 }
 
-s32 func_020178b8(Unk02003260A *a) {
-    return a->mUnk_49c;
+s32 GetPokemonSpeciesId(Unk02003260A *pokemon) {
+    return pokemon->mUnk_49c;
 }
 
 enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
 
-static inline Unk020177fcA IsPokemonMemberWithId(Party *a, u32 b, u32 c) {
+static inline Unk020177fcA IsPokemonMemberWithId(Party *party, u32 b, u32 c) {
     Unk020177fcA r = Unk020177fcA_0;
-    if (a->mMembers[b].mKind == PARTY_MEMBER_POKEMON && a->mMembers[b].mCharacterId == c) {
+    if (party->mMembers[b].mKind == PARTY_MEMBER_POKEMON && party->mMembers[b].mCharacterId == c) {
         r = Unk020177fcA_1;
     }
     return r;
@@ -1740,9 +1743,9 @@ s32 IsRemovableMember(Party *party, u32 index) {
 }
 
 s32 IsRemovableCharacter(Party *party, Unk02003260A *character) {
-    s32 i = FindMemberIndex(party, character);
-    if (i != -1) {
-        return IsRemovableMember(party, i);
+    s32 memberIndex = FindMemberIndex(party, character);
+    if (memberIndex != -1) {
+        return IsRemovableMember(party, memberIndex);
     }
     if (character->vfunc_08() == 4) {
         PokemonDataTable *pokemonDataTable;
@@ -2860,8 +2863,8 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
     if (paceByDistance != 0) {
         for (i = 1; i < party->mMemberCount; i++) {
             if (party->mMembers[i].mRecalled == 0) {
-                UnkStruct_02007bc4 *o = GetMemberCharacter(party, i);
-                if (o != 0) {
+                UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
+                if (memberCharacter != 0) {
                     Vec3 w;
                     Vec3 q;
                     Vec3 *p;
@@ -2869,7 +2872,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     w.x = target.x;
                     w.y = target.y;
                     w.z = target.z;
-                    p = o->vfunc_130();
+                    p = memberCharacter->vfunc_130();
                     q.x = p->x;
                     q.y = p->y;
                     q.z = p->z;
@@ -2880,16 +2883,16 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     } else {
                         t = GetVecLengthXZ(&w) / 30;
                     }
-                    SetRunSpeedControl(gCharacterMgr, o, &target, t);
+                    SetRunSpeedControl(gCharacterMgr, memberCharacter, &target, t);
                 }
             }
         }
     } else {
         for (i = 1; i < party->mMemberCount; i++) {
             if (party->mMembers[i].mRecalled == 0) {
-                UnkStruct_02007bc4 *o = GetMemberCharacter(party, i);
-                if (o != 0) {
-                    SetRunControl(gCharacterMgr, o, &target);
+                UnkStruct_02007bc4 *memberCharacter = GetMemberCharacter(party, i);
+                if (memberCharacter != 0) {
+                    SetRunControl(gCharacterMgr, memberCharacter, &target);
                 }
             }
         }
@@ -3000,11 +3003,11 @@ void SetMenuStatus(Party *party) {
     }
 }
 
-void ModeBase::func_v98(SaveData *b) {}
+void ModeBase::func_v98(SaveData *save) {}
 
-void ModeMgr::func_v98(SaveData *b) {
+void ModeMgr::func_v98(SaveData *save) {
     if (mUnk_00064 != 0) {
-        mUnk_00064->func_v98(b);
+        mUnk_00064->func_v98(save);
     }
 }
 
@@ -3028,7 +3031,7 @@ void SetCommonData(GameData *game, GameData *source) {
     game->mMessageWindowStyle = source->mMessageWindowStyle;
     game->mUnk_0003 = source->mUnk_0003;
     game->mUnk_0004 = source->mUnk_0004;
-    game->mUnk_0008 = source->mUnk_0008;
+    game->mStampState = source->mStampState;
     game->mUnlockFlags = source->mUnlockFlags;
     game->mDeliveryFlags = source->mDeliveryFlags;
     game->mStampYear = source->mStampYear;
@@ -3046,19 +3049,19 @@ s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
     u8 *p = (u8 *) file + file->mDataOffset;
     u32 n = file->mDataSize;
     TextFile *q = (TextFile *) ((u8 *) file + file->mTextsOffset);
-    DataFile d;
-    DeliveryMission *v1;
+    DataFile dataFile;
+    DeliveryMission *dataFileEntry;
     DeliveryMission *entry;
     char v2[12];
     u16 *r;
-    u16 *s;
+    u16 *textFileEntry;
     s32 number;
     u32 i;
     s32 wasUsed;
-    ClearDataFile(&d);
-    LoadDataFileData(&d, p, n);
-    v1 = (DeliveryMission *) FindDataFileEntry(&d, "scenariolist");
-    func_020d59ac(v2, func_020d579c((char *) v1, 0x30));
+    ClearDataFile(&dataFile);
+    LoadDataFileData(&dataFile, p, n);
+    dataFileEntry = (DeliveryMission *) FindDataFileEntry(&dataFile, "scenariolist");
+    func_020d59ac(v2, func_020d579c((char *) dataFileEntry, 0x30));
     number = 0;
     for (i = 0; i < 10; i++) {
         s32 c = (s8) v2[i];
@@ -3074,48 +3077,48 @@ s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
         } else {
             wasUsed = 0;
         }
-        MI_CpuCopy8(v1, entry, 100);
+        MI_CpuCopy8(dataFileEntry, entry, 100);
         r = entry->mTextBuffer;
-        if (v1->mTitleId != 0) {
+        if (dataFileEntry->mTitleId != 0) {
             entry->mTitleOffset = r - entry->mTextBuffer;
-            s = GetTextFileEntry(gMessageTextMgr, q, v1->mTitleId);
+            textFileEntry = GetTextFileEntry(gMessageTextMgr, q, dataFileEntry->mTitleId);
             while (1) {
-                *r = *s;
+                *r = *textFileEntry;
                 if (*r == 0) {
                     break;
                 }
                 r++;
-                s++;
+                textFileEntry++;
             }
             r++;
         } else {
             entry->mTitleOffset = 0;
         }
-        if (v1->mTextId != 0) {
+        if (dataFileEntry->mTextId != 0) {
             entry->mTextOffset = r - entry->mTextBuffer;
-            s = GetTextFileEntry(gMessageTextMgr, q, v1->mTextId);
+            textFileEntry = GetTextFileEntry(gMessageTextMgr, q, dataFileEntry->mTextId);
             while (1) {
-                *r = *s;
+                *r = *textFileEntry;
                 if (*r == 0) {
                     break;
                 }
                 r++;
-                s++;
+                textFileEntry++;
             }
             r++;
         } else {
             entry->mTextOffset = 0;
         }
-        if (v1->mClientId != 0) {
+        if (dataFileEntry->mClientId != 0) {
             entry->mClientOffset = r - entry->mTextBuffer;
-            s = GetTextFileEntry(gMessageTextMgr, q, v1->mClientId);
+            textFileEntry = GetTextFileEntry(gMessageTextMgr, q, dataFileEntry->mClientId);
             while (1) {
-                *r = *s;
+                *r = *textFileEntry;
                 if (*r == 0) {
                     break;
                 }
                 r++;
-                s++;
+                textFileEntry++;
             }
             r++;
         } else {
@@ -3150,7 +3153,7 @@ s32 IsDeliveryMissionUnlocked(GameData *game, s32 missionId) {
     }
     if (isDelivery != 0) {
         if (missionId == DELIVERY_MISSION_FIRST_ID) {
-            return func_02015244(game);
+            return IsStampStateSet(game);
         }
         return HasDeliveryUnlockBit(game, missionId);
     }
@@ -3310,13 +3313,13 @@ void GetStampDate(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e) {
     *e = a->mStampWeekday;
 }
 
-void func_020152d4(GameData *a) {
-    a->mUnk_0008 = 0;
+void ClearStampState(GameData *a) {
+    a->mStampState = STAMP_STATE_NONE;
 }
 
-void func_0201529c(GameData *a) {
+void SetStampDate(GameData *a) {
     s32 v[4];
-    a->mUnk_0008 = 1;
+    a->mStampState = STAMP_STATE_DATED;
     if (GetDate(v) == 0) {
         a->mStampYear = v[0];
         a->mStampMonth = v[1];
@@ -3330,41 +3333,42 @@ void func_0201529c(GameData *a) {
     }
 }
 
-void func_02015294(GameData *a) {
-    a->mUnk_0008 = 2;
+void SetStampSent(GameData *a) {
+    a->mStampState = STAMP_STATE_SENT;
 }
 
-s32 func_02015280(GameData *a) {
+// TRUE with no stamp yet, or with the state the password save set.
+s32 IsStampUndated(GameData *a) {
     s32 r = 1;
-    u8 s = a->mUnk_0008;
-    if (s != 0 && s != 3) {
+    u8 s = a->mStampState;
+    if (s != STAMP_STATE_NONE && s != STAMP_STATE_PASSWORD) {
         r = 0;
     }
     return r;
 }
 
-s32 func_02015270(GameData *a) {
-    if (a->mUnk_0008 == 1) {
+s32 IsStampDated(GameData *a) {
+    if (a->mStampState == STAMP_STATE_DATED) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 func_02015260(GameData *a) {
-    if (a->mUnk_0008 == 2) {
+s32 IsStampSent(GameData *a) {
+    if (a->mStampState == STAMP_STATE_SENT) {
         return TRUE;
     }
     return FALSE;
 }
 
-void func_02015254(GameData *a) {
-    if (a->mUnk_0008 == 0) {
-        a->mUnk_0008 = 3;
+void SetStampStateByPassword(GameData *a) {
+    if (a->mStampState == STAMP_STATE_NONE) {
+        a->mStampState = STAMP_STATE_PASSWORD;
     }
 }
 
-s32 func_02015244(GameData *a) {
-    if (a->mUnk_0008 != 0) {
+s32 IsStampStateSet(GameData *a) {
+    if (a->mStampState != STAMP_STATE_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -3542,8 +3546,8 @@ void CopyProgressToSaveData(GameData *game, SaveData *save) {
     ::operator delete(built);
 }
 
-void ResetPendingCount(GameData *a) {
-    a->mPendingCount = 0;
+void ResetPendingCount(GameData *gameData) {
+    gameData->mPendingCount = 0;
 }
 
 void GameData::AddPendingCountToStat() {
@@ -3552,8 +3556,8 @@ void GameData::AddPendingCountToStat() {
     }
 }
 
-void IncrementPendingCount(GameData *a) {
-    a->mPendingCount++;
+void IncrementPendingCount(GameData *gameData) {
+    gameData->mPendingCount++;
 }
 
 void NopTrailPointConstructor(void *a) {}
@@ -3576,14 +3580,14 @@ Party *ConstructParty(Party *party) {
 }
 
 GameData *GameData::Init() {
-    CompressibleFile f;
-    DataFile d;
+    CompressibleFile compressibleFile;
+    DataFile dataFile;
     PlayerRecord *p;
     Party *q;
     s32 i;
     s32 j;
     s32 k;
-    u32 s;
+    u32 fileDataSize;
     void *t;
     mUnk_56e0 = 0;
     p = mPlayerRecords;
@@ -3609,7 +3613,7 @@ GameData *GameData::Init() {
         p->mTrialClearFlags[k] = 0;
     }
     for (j = 0; j < 0xd6; j++) {
-        p->mUnk_635[j] = 0;
+        p->mUnk_635[j] = ZUKAN_STATE_NONE;
     }
     for (k = 0; k < 0x31; k++) {
         p->mUnk_70b[k] = 0;
@@ -3621,20 +3625,20 @@ GameData *GameData::Init() {
     gGameData = this;
     mSaveDataLoaded = 0;
     mUnk_56e1 = 2;
-    InitAndOpenFile(&f, "player/global_csv.dat");
-    mGlobalFile = AllocBlock(GetGameDataFileBytes(&f, 1));
-    ReadFileData(&f, mGlobalFile, 0);
-    DC_FlushRange(mGlobalFile, GetFileDataSize(&f));
-    s = GetFileDataSize(&f);
+    InitAndOpenFile(&compressibleFile, "player/global_csv.dat");
+    mGlobalFile = AllocBlock(GetGameDataFileBytes(&compressibleFile, 1));
+    ReadFileData(&compressibleFile, mGlobalFile, 0);
+    DC_FlushRange(mGlobalFile, GetFileDataSize(&compressibleFile));
+    fileDataSize = GetFileDataSize(&compressibleFile);
     t = mGlobalFile;
-    ClearDataFile(&d);
-    LoadDataFileData(&d, t, s);
-    mRankTable = FindDataFileEntry(&d, "rankdata");
-    mRankMax = *(u16 *) FindDataFileEntry(&d, "rankdatamax");
-    mLevelTable = (LevelRow *) FindDataFileEntry(&d, "leveldata");
-    mLevelMax = *(u16 *) FindDataFileEntry(&d, "leveldatamax");
-    if (IsGameDataFileOpen(&f)) {
-        FS_CloseFile(&f);
+    ClearDataFile(&dataFile);
+    LoadDataFileData(&dataFile, t, fileDataSize);
+    mRankTable = FindDataFileEntry(&dataFile, "rankdata");
+    mRankMax = *(u16 *) FindDataFileEntry(&dataFile, "rankdatamax");
+    mLevelTable = (LevelRow *) FindDataFileEntry(&dataFile, "leveldata");
+    mLevelMax = *(u16 *) FindDataFileEntry(&dataFile, "leveldatamax");
+    if (IsGameDataFileOpen(&compressibleFile)) {
+        FS_CloseFile(&compressibleFile);
     }
     ResetPendingCount(this);
     InitCommonData(this);

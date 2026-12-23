@@ -13,9 +13,9 @@
 
 #pragma thumb on
 
-s32 ScriptThread::func_0209f828(s32) {
-    s32 secondId = mUnk_34[mStackTop--];
-    Unk02003260A *first = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+s32 ScriptThread::ScriptStartCharacterApproach(s32) {
+    s32 secondId = mStack[mStackTop--];
+    Unk02003260A *first = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Unk02003260A *second = FindCharacter(gCharacterMgr, secondId);
     if (first != NULL && second != NULL) {
         first->vfunc_4c((s32) second, 0);
@@ -26,10 +26,10 @@ s32 ScriptThread::func_0209f828(s32) {
 
 // Shows one of two messages for a character and waits until the window is done.
 s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
-    s32 useAltText = mUnk_34[mStackTop--];
-    s32 textId = mUnk_34[mStackTop--];
-    s32 altTextId = mUnk_34[mStackTop--];
-    s32 speakerId = mUnk_34[mStackTop--];
+    s32 useAltText = mStack[mStackTop--];
+    s32 textId = mStack[mStackTop--];
+    s32 altTextId = mStack[mStackTop--];
+    s32 speakerId = mStack[mStackTop--];
     if (isWaiting == 0) {
         Unk02003260A *speaker = FindCharacter(gCharacterMgr, speakerId);
         if (speaker != NULL) {
@@ -44,12 +44,12 @@ s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
             } else {
                 mMessageWindow = ShowCharacterMessage(1, speakerId, textId);
             }
-            if ((mUnk_198 | mUnk_19c) != 0) {
-                mMessageWindow->func_02099b80(mUnk_19c, mUnk_198);
-                mUnk_198 = 0;
-                mUnk_19c = 0;
+            if ((mMessageWidth | mMessageLines) != 0) {
+                mMessageWindow->func_02099b80(mMessageLines, mMessageWidth);
+                mMessageWidth = 0;
+                mMessageLines = 0;
             }
-            if (mUnk_194 == 0) {
+            if (mMessagePosition == 0) {
                 MessageWindow *window = mMessageWindow;
                 window->mUnk_51 = 2;
                 window->mUnk_52 = 1;
@@ -64,35 +64,35 @@ s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
     return 3;
 }
 
-s32 ScriptThread::func_0209f5d4(s32) {
-    s32 operation = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
+    s32 operation = mStack[mStackTop--];
     switch (operation) {
         case 0: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             s32 v = x != 0;
-            data_020f18c8->vfunc_70(mPartyIndex, mUnk_34[mStackTop--], y, v);
-            mUnk_34[++mStackTop] = 0;
+            data_020f18c8->vfunc_70(mPartyIndex, mStack[mStackTop--], y, v);
+            mStack[++mStackTop] = 0;
             break;
         }
 
         case 1: {
             s32 v = data_020f18c8->vfunc_71(mPartyIndex) != 0 ? 1 : 0;
-            mUnk_34[++mStackTop] = v;
+            mStack[++mStackTop] = v;
             break;
         }
 
         case 2: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
             data_020f18c8->vfunc_72(mPartyIndex, y, x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
 
         case 3: {
             s32 v = data_020f18c8->vfunc_73(mPartyIndex) != 0 ? 1 : 0;
-            mUnk_34[++mStackTop] = v;
+            mStack[++mStackTop] = v;
             break;
         }
     }
@@ -100,8 +100,8 @@ s32 ScriptThread::func_0209f5d4(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_0209f4f0(s32) {
-    s32 operation = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptGetCaptureResult(s32) {
+    s32 operation = mStack[mStackTop--];
     Unk020346f0H *record = data_020f18c8->vfunc_54(0);
     s32 result = 0;
     switch (operation) {
@@ -115,7 +115,7 @@ s32 ScriptThread::func_0209f4f0(s32) {
             result = record->mUnk_0a;
             break;
         case 3: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             s32 i = 0;
             s32 n = record->mUnk_06;
             for (; i < n; i++) {
@@ -138,7 +138,7 @@ s32 ScriptThread::func_0209f4f0(s32) {
         }
         case 5: {
             s32 n;
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             s32 i = 0;
             n = record->mUnk_06;
             for (; i < n; i++) {
@@ -154,90 +154,90 @@ s32 ScriptThread::func_0209f4f0(s32) {
             result = record->mUnk_0c;
             break;
     }
-    mUnk_34[++mStackTop] = result;
+    mStack[++mStackTop] = result;
     return 3;
 }
 
-s32 ScriptThread::func_0209f2c4(s32) {
-    s32 operation = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptExecCapture(s32) {
+    s32 operation = mStack[mStackTop--];
     switch (operation) {
         case 0: {
-            s32 v = AddPokemonEntryOrReset(gScriptMgr, mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = v;
+            s32 v = AddPokemonEntryOrReset(gScriptMgr, mStack[mStackTop--]);
+            mStack[++mStackTop] = v;
             break;
         }
         case 1: {
-            s32 x = mUnk_34[mStackTop--];
-            s32 y = mUnk_34[mStackTop--];
-            func_0209b7a8(gScriptMgr, mPartyIndex, y, x);
-            mUnk_34[++mStackTop] = 0;
+            s32 x = mStack[mStackTop--];
+            s32 y = mStack[mStackTop--];
+            RequestListedCapture(gScriptMgr, mPartyIndex, y, x);
+            mStack[++mStackTop] = 0;
             break;
         }
         case 2:
-            gScriptMgr->mUnk_454 |= mUnk_34[mStackTop--];
+            gScriptMgr->mCaptureFlags |= mStack[mStackTop--];
             ++mStackTop;
-            mUnk_34[mStackTop] = 0;
+            mStack[mStackTop] = 0;
             break;
         case 3: {
-            s32 v = AddSpeciesEntry(gScriptMgr, mUnk_34[mStackTop--]);
-            mUnk_34[++mStackTop] = v;
+            s32 v = AddSpeciesEntry(gScriptMgr, mStack[mStackTop--]);
+            mStack[++mStackTop] = v;
             break;
         }
         case 4: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             gScriptMgr->mUnk_458 = x;
             ++mStackTop;
-            mUnk_34[mStackTop] = 0;
+            mStack[mStackTop] = 0;
             break;
         }
         case 5: {
-            Unk02003260A *p = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *p = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (p != NULL) {
                 gScriptMgr->mUnk_460 = p->vfunc_30();
             }
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 6: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             gScriptMgr->mUnk_464 = x;
             ++mStackTop;
-            mUnk_34[mStackTop] = 0;
+            mStack[mStackTop] = 0;
             break;
         }
         case 7: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             gScriptMgr->mUnk_468 = x;
             ++mStackTop;
-            mUnk_34[mStackTop] = 0;
+            mStack[mStackTop] = 0;
             break;
         }
         case 8: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             data_020f18c8->vfunc_75(mPartyIndex, x);
-            mUnk_34[++mStackTop] = 0;
+            mStack[++mStackTop] = 0;
             break;
         }
         case 9: {
-            s32 x = mUnk_34[mStackTop--];
+            s32 x = mStack[mStackTop--];
             gScriptMgr->mUnk_45c = x;
             ++mStackTop;
-            mUnk_34[mStackTop] = 0;
+            mStack[mStackTop] = 0;
             break;
         }
     }
     return 3;
 }
 
-s32 ScriptThread::func_0209f2ac(s32) {
-    mUnk_194 = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptSetMessagePosition(s32) {
+    mMessagePosition = mStack[mStackTop--];
     return 3;
 }
 
-s32 ScriptThread::func_0209f1a8(s32) {
-    s32 operation = mUnk_34[mStackTop--];
-    s32 value = mUnk_34[mStackTop--];
-    s32 lookupId = mUnk_34[mStackTop--];
+s32 ScriptThread::ScriptExecCharacterScript(s32) {
+    s32 operation = mStack[mStackTop--];
+    s32 value = mStack[mStackTop--];
+    s32 lookupId = mStack[mStackTop--];
     switch (operation) {
         case 0: {
             s32 x = FindYakumono(gCharacterMgr, lookupId);

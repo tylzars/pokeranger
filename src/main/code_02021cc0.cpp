@@ -2036,7 +2036,7 @@ void Map::vfunc_38() {}
 void UpdateLineTouch(CaptureLine *line) {
     if (line->mUnk_4c80 != 0) {
         if (line->mUnk_4c81 != 0) {
-            func_02020788(line);
+            StartLinePressOrEmptyLoopFgm(line);
             Map *pressMap = gMapMgr->mUnk_6f2c;
             if (pressMap != NULL) {
                 pressMap->vfunc_37();
@@ -2154,7 +2154,7 @@ void AddLineLoopAtCrossing(CaptureLine *line) {
                     func_020232e0(line, sumX, sumY, perimeter);
                 }
                 if (!AddLoopAroundCharacters(line, line->mUnk_1014[line->mUnk_4c78], k + 1)) {
-                    func_02020788(line);
+                    StartLinePressOrEmptyLoopFgm(line);
                 }
                 line->mUnk_4c78++;
                 if (line->mUnk_4c78 >= line->mUnk_4c7c) {

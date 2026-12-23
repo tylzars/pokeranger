@@ -25,4 +25,4 @@ void ExecScriptMgrThread(ScriptThread *thread);
 s32 GetEightWayHeading(s32 direction);
 BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId);
 BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 speciesNo);
-void func_0209b7a8(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d);
+void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d);
