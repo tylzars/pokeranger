@@ -3185,7 +3185,7 @@ s32 ModeField::func_v38(s32 a, UnkStruct_020346f0 *b) {
     return 1;
 }
 
-s32 ModeField::func_v39(s32 a) {
+s32 ModeField::OpenPlayerCaptureMenu(s32 a) {
     if (a == gGameData->mLocalPlayerIndex) {
         func_02070aac(mUnk_bfa8, 8, 128, 96, 0);
     }
@@ -4681,7 +4681,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (func_ov002_02106158()->mUnk_0c[h].mUnk_15 != 0) {
                     a->mUnk_00->func_ov002_0210731c(a->mUnk_0c);
                 } else {
-                    a->mUnk_00->func_v39(a->mUnk_0c);
+                    a->mUnk_00->OpenPlayerCaptureMenu(a->mUnk_0c);
                 }
                 func_020707c8(a->mUnk_00->mUnk_bfa8);
                 a->func_ov002_020fb350();

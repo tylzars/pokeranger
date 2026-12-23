@@ -918,7 +918,7 @@ public:
     virtual void func_v36(s32 a, u8 b);
     virtual s32 func_v37(s32 a);
     virtual s32 func_v38(s32 a, UnkStruct_020346f0 *b);
-    virtual s32 func_v39(s32 a);
+    virtual s32 OpenPlayerCaptureMenu(s32 a);
     virtual s32 func_v40(s32 a);
     virtual s32 func_v41(s32 a);
     virtual s32 func_v42(s32 a);

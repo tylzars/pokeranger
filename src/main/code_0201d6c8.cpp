@@ -685,40 +685,40 @@ void func_0201e320(void *a, s32 b) {
     gGameData->SetupForMission(b);
 }
 
-s32 ModeBase::func_v1(s32 a, s32 b) {
+s32 ModeBase::func_v1(s32 player, s32 limit) {
     return 1;
 }
 
-s32 ModeMgr::func_v114(s32 a) {
+s32 ModeMgr::func_v114(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v114(a);
+        return mUnk_00064->func_v114(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v113(s32 a, s32 b, s32 c, s32 d) {
+s32 ModeMgr::func_v113(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v113(a, b, c, d);
+        return mUnk_00064->func_v113(request, requestArg1, requestArg2, requestArg3);
     }
     return 0;
 }
 
-void ModeMgr::func_v110(s32 a) {
+void ModeMgr::func_v110(s32 player) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v110(a);
+        mUnk_00064->func_v110(player);
     }
 }
 
-BOOL ModeMgr::func_v109(s32 a) {
+BOOL ModeMgr::func_v109(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v109(a);
+        return mUnk_00064->func_v109(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v108(s32 a, s32 b, u8 c) {
+void ModeMgr::func_v108(s32 player, s32 amount, u8 showsEffect) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v108(a, b, c);
+        mUnk_00064->func_v108(player, amount, showsEffect);
     }
 }
 
@@ -729,45 +729,45 @@ u8 ModeMgr::func_v107() {
     return 1;
 }
 
-void ModeMgr::func_v106(u8 a) {
+void ModeMgr::func_v106(u8 value) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v106(a);
+        mUnk_00064->func_v106(value);
     }
 }
 
-void ModeMgr::func_v105(u8 a) {
+void ModeMgr::func_v105(u8 requested) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v105(a);
+        mUnk_00064->func_v105(requested);
     }
 }
 
-void ModeMgr::func_v103(Unk02003260A *a) {
+void ModeMgr::func_v103(Unk02003260A *character) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v103(a);
+        mUnk_00064->func_v103(character);
     }
 }
 
-void ModeMgr::func_v102(u8 a) {
+void ModeMgr::func_v102(u8 disabled) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v102(a);
+        mUnk_00064->func_v102(disabled);
     }
 }
 
-void ModeMgr::func_v101(u8 a) {
+void ModeMgr::func_v101(u8 disabled) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v101(a);
+        mUnk_00064->func_v101(disabled);
     }
 }
 
-void ModeMgr::func_v100(s32 a) {
+void ModeMgr::func_v100(s32 openMode) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v100(a);
+        mUnk_00064->func_v100(openMode);
     }
 }
 
-void ModeMgr::func_v99(s32 a) {
+void ModeMgr::func_v99(s32 player) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v99(a);
+        mUnk_00064->func_v99(player);
     }
 }
 
@@ -778,22 +778,22 @@ s32 ModeMgr::func_v97() {
     return 0;
 }
 
-s32 ModeMgr::func_v96(s32 a, s32 b) {
+s32 ModeMgr::func_v96(s32 saveKind, s32 saveArgument) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v96(a, b);
+        return mUnk_00064->func_v96(saveKind, saveArgument);
     }
     return 0;
 }
 
-void ModeMgr::func_v95(s32 a, s32 b) {
+void ModeMgr::func_v95(s32 player, s32 frames) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v95(a, b);
+        mUnk_00064->func_v95(player, frames);
     }
 }
 
-s32 ModeMgr::func_v91(s32 a, s32 b) {
+s32 ModeMgr::func_v91(s32 x, s32 y) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v91(a, b);
+        return mUnk_00064->func_v91(x, y);
     }
     return 0;
 }
@@ -805,29 +805,29 @@ s32 ModeMgr::func_v93() {
     return 0;
 }
 
-void ModeMgr::func_v92(s32 a, s32 b) {
+void ModeMgr::func_v92(s32 rowId, s32 variant) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v92(a, b);
+        mUnk_00064->func_v92(rowId, variant);
     }
 }
 
-s32 ModeMgr::func_v90(s32 a) {
+s32 ModeMgr::func_v90(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v90(a);
-    }
-    return 0;
-}
-
-s32 ModeMgr::func_v89(s32 a) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v89(a);
+        return mUnk_00064->func_v90(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v88(s32 a, u32 b) {
+s32 ModeMgr::func_v89(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v88(a, b);
+        return mUnk_00064->func_v89(player);
+    }
+    return 0;
+}
+
+s32 ModeMgr::func_v88(s32 player, u32 memberIndex) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v88(player, memberIndex);
     }
     return 0;
 }
@@ -846,456 +846,457 @@ s32 ModeMgr::func_v86() {
     return -0x10000;
 }
 
-void ModeMgr::func_v85(s32 a) {
+void ModeMgr::func_v85(s32 fadeFrames) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v85(a);
+        mUnk_00064->func_v85(fadeFrames);
     }
 }
 
-void ModeMgr::func_v84(s32 a, s32 b) {
+void ModeMgr::func_v84(s32 seqId, s32 fadeFrames) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v84(a, b);
+        mUnk_00064->func_v84(seqId, fadeFrames);
     }
 }
 
-void ModeMgr::func_v83(s32 a, s32 b) {
+void ModeMgr::func_v83(s32 seqId, s32 fadeFrames) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v83(a, b);
+        mUnk_00064->func_v83(seqId, fadeFrames);
     }
 }
 
-void ModeMgr::func_v82(s32 a, s32 b) {
+void ModeMgr::func_v82(s32 seqId, s32 fadeFrames) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v82(a, b);
+        mUnk_00064->func_v82(seqId, fadeFrames);
     }
 }
 
-void ModeMgr::func_v81(s32 a) {
+void ModeMgr::func_v81(s32 player) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v81(a);
+        mUnk_00064->func_v81(player);
     }
 }
 
-void ModeMgr::func_v80(s32 a) {
+void ModeMgr::func_v80(s32 player) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v80(a);
+        mUnk_00064->func_v80(player);
     }
 }
 
-s32 ModeMgr::func_v79(s32 a) {
+s32 ModeMgr::func_v79(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v79(a);
-    }
-    return 0;
-}
-
-s32 ModeMgr::func_v78(s32 a, UnkStruct_020346f0 *b) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v78(a, b);
+        return mUnk_00064->func_v79(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v77(s32 a, UnkStruct_020346f0 *b, s32 c) {
+s32 ModeMgr::func_v78(s32 player, UnkStruct_020346f0 *character) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v77(a, b, c);
+        return mUnk_00064->func_v78(player, character);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v76(s32 a, s32 b) {
+s32 ModeMgr::func_v77(s32 player, UnkStruct_020346f0 *character, s32 entryKind) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v76(a, b);
+        return mUnk_00064->func_v77(player, character, entryKind);
     }
     return 0;
 }
 
-void ModeMgr::func_v75(s32 a, s32 b) {
+s32 ModeMgr::func_v76(s32 player, s32 character) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v75(a, b);
-    }
-}
-
-void ModeMgr::func_v74(s32 a, s32 b) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v74(a, b);
-    }
-}
-
-s32 ModeMgr::func_v73(s32 a) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v73(a);
+        return mUnk_00064->func_v76(player, character);
     }
     return 0;
 }
 
-void ModeMgr::func_v72(s32 a, s32 b, s32 c) {
+void ModeMgr::func_v75(s32 player, s32 scriptId) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v72(a, b, c);
+        mUnk_00064->func_v75(player, scriptId);
     }
 }
 
-s32 ModeMgr::func_v71(s32 a) {
+void ModeMgr::func_v74(s32 player, s32 scriptId) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v71(a);
-    }
-    return 0;
-}
-
-void ModeMgr::func_v70(s32 a, s32 b, s32 c, u8 d) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v70(a, b, c, d);
+        mUnk_00064->func_v74(player, scriptId);
     }
 }
 
-s32 ModeMgr::func_v69(s32 a) {
+s32 ModeMgr::func_v73(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v69(a);
+        return mUnk_00064->func_v73(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v68(s32 a, s32 b, u8 c) {
+void ModeMgr::func_v72(s32 player, s32 scriptId, s32 delayFrames) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v68(a, b, c);
+        mUnk_00064->func_v72(player, scriptId, delayFrames);
     }
 }
 
-void ModeMgr::func_v67(s32 a) {
+s32 ModeMgr::func_v71(s32 player) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v67(a);
-    }
-}
-
-u8 ModeMgr::func_v65(s32 a) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v65(a);
+        return mUnk_00064->func_v71(player);
     }
     return 0;
 }
 
-u8 ModeMgr::func_v64(s32 a) {
+void ModeMgr::func_v70(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v64(a);
+        mUnk_00064->func_v70(player, scriptId, delayFrames, cancelsOnMove);
+    }
+}
+
+s32 ModeMgr::func_v69(s32 player) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v69(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v63(s32 a) {
+void ModeMgr::func_v68(s32 player, s32 scriptId, u8 keepsScript) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v63(a);
+        mUnk_00064->func_v68(player, scriptId, keepsScript);
+    }
+}
+
+void ModeMgr::func_v67(s32 player) {
+    if (mUnk_00064 != NULL) {
+        mUnk_00064->func_v67(player);
+    }
+}
+
+u8 ModeMgr::func_v65(s32 player) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v65(player);
+    }
+    return FALSE;
+}
+
+u8 ModeMgr::func_v64(s32 player) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v64(player);
+    }
+    return FALSE;
+}
+
+s32 ModeMgr::func_v63(s32 player) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v63(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v62(s32 a, u8 b) {
+void ModeMgr::func_v62(s32 player, u8 effectCount) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v62(a, b);
+        mUnk_00064->func_v62(player, effectCount);
     }
 }
 
-void ModeMgr::func_v61(s32 a, s32 b) {
+void ModeMgr::func_v61(s32 player, s32 itemKind) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v61(a, b);
+        mUnk_00064->func_v61(player, itemKind);
     }
 }
 
-void ModeMgr::func_v60(s32 a, s32 b) {
+void ModeMgr::func_v60(s32 player, s32 requested) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v60(a, b);
+        mUnk_00064->func_v60(player, requested);
     }
 }
 
-s32 ModeMgr::func_v59(s32 a) {
+s32 ModeMgr::func_v59(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v59(a);
+        return mUnk_00064->func_v59(player);
     }
     return 1;
 }
 
-void ModeMgr::func_v58(s32 a, s32 b) {
+void ModeMgr::func_v58(s32 player, s32 telopCode) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v58(a, b);
+        mUnk_00064->func_v58(player, telopCode);
     }
 }
 
-u8 *ModeMgr::func_v57(s32 a) {
+u8 *ModeMgr::func_v57(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v57(a);
-    }
-    return 0;
-}
-
-u8 *ModeMgr::func_v56(s32 a) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v56(a);
+        return mUnk_00064->func_v57(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v55(Unk020fb90cC *a) {
+u8 *ModeMgr::func_v56(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v55(a);
+        return mUnk_00064->func_v56(player);
     }
     return 0;
 }
 
-s32 *ModeMgr::func_v54(s32 a) {
+s32 ModeMgr::func_v55(Unk020fb90cC *params) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v54(a);
+        return mUnk_00064->func_v55(params);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v53(Unk02092d04E *a) {
+s32 *ModeMgr::func_v54(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v53(a);
+        return mUnk_00064->func_v54(player);
     }
     return 0;
 }
 
-UnkStruct_0201f3d0 ModeMgr::func_v50(Vec3 *a, UnkStruct_020346f0 *b) {
-    return mUnk_00064 != NULL ? mUnk_00064->func_v50(a, b) : func_v50(a, b);
-}
-
-s32 ModeMgr::func_v49(s32 a) {
+s32 ModeMgr::func_v53(Unk02092d04E *request) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v49(a);
+        return mUnk_00064->func_v53(request);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v48(s32 a) {
+UnkStruct_0201f3d0 ModeMgr::func_v50(Vec3 *pos, UnkStruct_020346f0 *character) {
+    return mUnk_00064 != NULL ? mUnk_00064->func_v50(pos, character) : func_v50(pos, character);
+}
+
+s32 ModeMgr::func_v49(s32 frozen) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v48(a);
+        return mUnk_00064->func_v49(frozen);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v47(s32 a) {
+s32 ModeMgr::func_v48(s32 enabled) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v47(a);
+        return mUnk_00064->func_v48(enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v46(s32 a) {
+s32 ModeMgr::func_v47(s32 enabled) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v46(a);
+        return mUnk_00064->func_v47(enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v45(s32 a, s32 b) {
+s32 ModeMgr::func_v46(s32 enabled) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v45(a, b);
+        return mUnk_00064->func_v46(enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v44(s32 a, s32 b) {
+s32 ModeMgr::func_v45(s32 player, s32 locked) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v44(a, b);
+        return mUnk_00064->func_v45(player, locked);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v43(s32 a, s32 b) {
+s32 ModeMgr::func_v44(s32 player, s32 enabled) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v43(a, b);
+        return mUnk_00064->func_v44(player, enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v42(s32 a) {
+s32 ModeMgr::func_v43(s32 player, s32 enabled) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v42(a);
+        return mUnk_00064->func_v43(player, enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v41(s32 a) {
+s32 ModeMgr::func_v42(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v41(a);
+        return mUnk_00064->func_v42(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v40(s32 a) {
+s32 ModeMgr::func_v41(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v40(a);
+        return mUnk_00064->func_v41(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v39(s32 a) {
+s32 ModeMgr::func_v40(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v39(a);
+        return mUnk_00064->func_v40(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v38(s32 a, UnkStruct_020346f0 *b) {
+s32 ModeMgr::OpenPlayerCaptureMenu(s32 a) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v38(a, b);
+        return mUnk_00064->OpenPlayerCaptureMenu(a);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v37(s32 a) {
+s32 ModeMgr::func_v38(s32 player, UnkStruct_020346f0 *character) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v37(a);
+        return mUnk_00064->func_v38(player, character);
     }
     return 0;
 }
 
-void ModeMgr::func_v36(s32 a, u8 b) {
+s32 ModeMgr::func_v37(s32 player) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v36(a, b);
-    }
-}
-
-s32 ModeMgr::func_v35(s32 a) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v35(a);
+        return mUnk_00064->func_v37(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v34(s32 a, s32 b) {
+void ModeMgr::func_v36(s32 player, u8 blocked) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v34(a, b);
+        mUnk_00064->func_v36(player, blocked);
+    }
+}
+
+s32 ModeMgr::func_v35(s32 player) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v35(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v33(s32 a, s32 b) {
+s32 ModeMgr::func_v34(s32 player, s32 open) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v33(a, b);
+        return mUnk_00064->func_v34(player, open);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v32(s32 a, s32 b, UnkStruct_020346f0 *c, UnkStruct_020346f0 *d, UnkStruct_020346f0 *e) {
+s32 ModeMgr::func_v33(s32 player, s32 scriptId) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v32(a, b, c, d, e);
+        return mUnk_00064->func_v33(player, scriptId);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v31(s32 a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c) {
+s32 ModeMgr::func_v32(s32 player, s32 messageId, UnkStruct_020346f0 *firstCharacter,
+                      UnkStruct_020346f0 *secondCharacter, UnkStruct_020346f0 *thirdCharacter) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v31(a, b, c);
+        return mUnk_00064->func_v32(player, messageId, firstCharacter, secondCharacter, thirdCharacter);
     }
     return 0;
 }
 
-void ModeMgr::func_v29(s32 a, s32 b) {
+s32 ModeMgr::func_v31(s32 player, UnkStruct_020346f0 *firstCharacter, UnkStruct_020346f0 *secondCharacter) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v29(a, b);
-    }
-}
-
-s32 ModeMgr::func_v28(s32 a) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v28(a);
+        return mUnk_00064->func_v31(player, firstCharacter, secondCharacter);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v27(s32 a) {
+void ModeMgr::func_v29(s32 player, s32 unused) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v27(a);
+        mUnk_00064->func_v29(player, unused);
+    }
+}
+
+s32 ModeMgr::func_v28(s32 player) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v28(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v26(s32 a, s32 b) {
+s32 ModeMgr::func_v27(s32 player) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v26(a, b);
-    }
-}
-
-s32 ModeMgr::func_v25(s32 a) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v25(a);
+        return mUnk_00064->func_v27(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v24(s32 a) {
+void ModeMgr::func_v26(s32 player, s32 score) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v24(a);
+        mUnk_00064->func_v26(player, score);
+    }
+}
+
+s32 ModeMgr::func_v25(s32 player) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v25(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v23(s32 a) {
+s32 ModeMgr::func_v24(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v23(a);
+        return mUnk_00064->func_v24(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v22(s32 a) {
+s32 ModeMgr::func_v23(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v22(a);
+        return mUnk_00064->func_v23(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v21(s32 a) {
+s32 ModeMgr::func_v22(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v21(a);
+        return mUnk_00064->func_v22(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v20(s32 a) {
+s32 ModeMgr::func_v21(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v20(a);
+        return mUnk_00064->func_v21(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v19(s32 a, s32 b) {
+s32 ModeMgr::func_v20(s32 player) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v19(a, b);
+        return mUnk_00064->func_v20(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v18(s32 a, s32 b, u8 c) {
+s32 ModeMgr::func_v19(s32 player, s32 scriptId) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v18(a, b, c);
+        return mUnk_00064->func_v19(player, scriptId);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v14(s32 a, s32 b, const char *c, s32 d) {
+s32 ModeMgr::func_v18(s32 player, s32 mapIndex, u8 recordIndex) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v14(a, b, c, d);
+        return mUnk_00064->func_v18(player, mapIndex, recordIndex);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v15(s32 a, s32 b, UnkStruct_020346f0 *c, u8 d, u8 e) {
+s32 ModeMgr::func_v14(s32 player, s32 mapId, const char *recordName, s32 exitKind) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v15(a, b, c, d, e);
+        return mUnk_00064->func_v14(player, mapId, recordName, exitKind);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v12(s32 a, s32 b) {
+s32 ModeMgr::func_v15(s32 player, s32 mapId, UnkStruct_020346f0 *character, u8 fades, u8 isolatesCharacter) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v12(a, b);
+        return mUnk_00064->func_v15(player, mapId, character, fades, isolatesCharacter);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v11(s32 a, u32 b, s32 c) {
+s32 ModeMgr::func_v12(s32 player, s32 memberIndex) {
     if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v11(a, b, c);
+        return mUnk_00064->func_v12(player, memberIndex);
+    }
+    return 0;
+}
+
+s32 ModeMgr::func_v11(s32 player, u32 memberIndex, s32 enabled) {
+    if (mUnk_00064 != NULL) {
+        return mUnk_00064->func_v11(player, memberIndex, enabled);
     }
     return 0;
 }
@@ -1330,9 +1331,9 @@ void ModeMgr::func_v6() {
     }
 }
 
-void ModeMgr::func_v5(s32 b, s32 c) {
+void ModeMgr::func_v5(s32 missionId, s32 arg) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v5(b, c);
+        mUnk_00064->func_v5(missionId, arg);
     }
 }
 
@@ -1342,81 +1343,81 @@ void ModeMgr::func_v3() {
     }
 }
 
-void ModeMgr::func_v4(s32 b, u8 c) {
+void ModeMgr::func_v4(s32 mapIndex, u8 recordIndex) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v4(b, c);
+        mUnk_00064->func_v4(mapIndex, recordIndex);
     }
 }
 
-void ModeMgr::func_v2(s32 b, s32 c) {
+void ModeMgr::func_v2(s32 missionId, s32 arg) {
     if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v2(b, c);
+        mUnk_00064->func_v2(missionId, arg);
     }
 }
 
-s32 ModeBase::func_v114(s32 b) {
+s32 ModeBase::func_v114(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v113(s32 b, s32 c, s32 d, s32 e) {
+s32 ModeBase::func_v113(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3) {
     return 0;
 }
 
-void ModeBase::func_v110(s32 a) {}
+void ModeBase::func_v110(s32 player) {}
 
-BOOL ModeBase::func_v109(s32 a) {
-    return 1;
+BOOL ModeBase::func_v109(s32 player) {
+    return TRUE;
 }
 
-void ModeBase::func_v108(s32 a, s32 b, u8 c) {}
+void ModeBase::func_v108(s32 player, s32 amount, u8 showsEffect) {}
 
 u8 ModeBase::func_v107() {
     return 1;
 }
 
-void ModeBase::func_v106(u8 a) {}
+void ModeBase::func_v106(u8 value) {}
 
-void ModeBase::func_v105(u8 a) {}
+void ModeBase::func_v105(u8 requested) {}
 
-void ModeBase::func_v103(Unk02003260A *a) {}
+void ModeBase::func_v103(Unk02003260A *character) {}
 
-void ModeBase::func_v102(u8 a) {}
+void ModeBase::func_v102(u8 disabled) {}
 
-void ModeBase::func_v101(u8 a) {}
+void ModeBase::func_v101(u8 disabled) {}
 
-void ModeBase::func_v100(s32 a) {}
+void ModeBase::func_v100(s32 openMode) {}
 
-void ModeBase::func_v99(s32 a) {}
+void ModeBase::func_v99(s32 player) {}
 
 s32 ModeBase::func_v97() {
     return 0;
 }
 
-s32 ModeBase::func_v96(s32 b, s32 c) {
+s32 ModeBase::func_v96(s32 saveKind, s32 saveArgument) {
     return 0;
 }
 
-void ModeBase::func_v95(s32 a, s32 b) {}
+void ModeBase::func_v95(s32 player, s32 frames) {}
 
 s32 ModeBase::func_v93() {
     return 0;
 }
 
-void ModeBase::func_v92(s32 a, s32 b) {}
+void ModeBase::func_v92(s32 rowId, s32 variant) {}
 
-s32 ModeBase::func_v91(s32 a, s32 b) {
+s32 ModeBase::func_v91(s32 x, s32 y) {
     return 0;
 }
 
-s32 ModeBase::func_v90(s32 a) {
+s32 ModeBase::func_v90(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v89(s32 a) {
+s32 ModeBase::func_v89(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v88(s32 a, u32 b) {
+s32 ModeBase::func_v88(s32 player, u32 memberIndex) {
     return 0;
 }
 
@@ -1428,229 +1429,230 @@ s32 ModeBase::func_v86() {
     return mUnk_04;
 }
 
-void ModeBase::func_v81(s32 a) {}
+void ModeBase::func_v81(s32 player) {}
 
-void ModeBase::func_v80(s32 a) {}
+void ModeBase::func_v80(s32 player) {}
 
-s32 ModeBase::func_v79(s32 a) {
+s32 ModeBase::func_v79(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v78(s32 a, UnkStruct_020346f0 *b) {
+s32 ModeBase::func_v78(s32 player, UnkStruct_020346f0 *character) {
     return 0;
 }
 
-s32 ModeBase::func_v77(s32 a, UnkStruct_020346f0 *b, s32 c) {
+s32 ModeBase::func_v77(s32 player, UnkStruct_020346f0 *character, s32 entryKind) {
     return 0;
 }
 
-s32 ModeBase::func_v76(s32 a, s32 b) {
+s32 ModeBase::func_v76(s32 player, s32 character) {
     return 0;
 }
 
-void ModeBase::func_v75(s32 a, s32 b) {}
+void ModeBase::func_v75(s32 player, s32 scriptId) {}
 
-void ModeBase::func_v74(s32 a, s32 b) {}
+void ModeBase::func_v74(s32 player, s32 scriptId) {}
 
-s32 ModeBase::func_v73(s32 a) {
+s32 ModeBase::func_v73(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v72(s32 a, s32 b, s32 c) {}
+void ModeBase::func_v72(s32 player, s32 scriptId, s32 delayFrames) {}
 
-s32 ModeBase::func_v71(s32 a) {
+s32 ModeBase::func_v71(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v70(s32 a, s32 b, s32 c, u8 d) {}
+void ModeBase::func_v70(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {}
 
-s32 ModeBase::func_v69(s32 a) {
+s32 ModeBase::func_v69(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v68(s32 a, s32 b, u8 c) {}
+void ModeBase::func_v68(s32 player, s32 scriptId, u8 keepsScript) {}
 
-void ModeBase::func_v67(s32 a) {}
+void ModeBase::func_v67(s32 player) {}
 
-u8 ModeBase::func_v65(s32 a) {
+u8 ModeBase::func_v65(s32 player) {
+    return FALSE;
+}
+
+u8 ModeBase::func_v64(s32 player) {
+    return FALSE;
+}
+
+s32 ModeBase::func_v63(s32 player) {
     return 0;
 }
 
-u8 ModeBase::func_v64(s32 a) {
-    return 0;
-}
+void ModeBase::func_v62(s32 player, u8 effectCount) {}
 
-s32 ModeBase::func_v63(s32 a) {
-    return 0;
-}
+void ModeBase::func_v61(s32 player, s32 itemKind) {}
 
-void ModeBase::func_v62(s32 a, u8 b) {}
+void ModeBase::func_v60(s32 player, s32 requested) {}
 
-void ModeBase::func_v61(s32 a, s32 b) {}
-
-void ModeBase::func_v60(s32 a, s32 b) {}
-
-s32 ModeBase::func_v59(s32 a) {
+s32 ModeBase::func_v59(s32 player) {
     return 1;
 }
 
-void ModeBase::func_v58(s32 a, s32 b) {}
+void ModeBase::func_v58(s32 player, s32 telopCode) {}
 
-u8 *ModeBase::func_v57(s32 a) {
+u8 *ModeBase::func_v57(s32 player) {
+    return NULL;
+}
+
+u8 *ModeBase::func_v56(s32 player) {
+    return NULL;
+}
+
+s32 ModeBase::func_v55(Unk020fb90cC *params) {
     return 0;
 }
 
-u8 *ModeBase::func_v56(s32 a) {
+s32 *ModeBase::func_v54(s32 player) {
+    return NULL;
+}
+
+s32 ModeBase::func_v53(Unk02092d04E *request) {
     return 0;
 }
 
-s32 ModeBase::func_v55(Unk020fb90cC *b) {
-    return 0;
-}
-
-s32 *ModeBase::func_v54(s32 a) {
-    return 0;
-}
-
-s32 ModeBase::func_v53(Unk02092d04E *b) {
-    return 0;
-}
-
-UnkStruct_0201f3d0 ModeBase::func_v50(Vec3 *a, UnkStruct_020346f0 *b) {
+UnkStruct_0201f3d0 ModeBase::func_v50(Vec3 *pos, UnkStruct_020346f0 *character) {
     return UnkStruct_0201f3d0();
 }
 
-s32 ModeBase::func_v49(s32 a) {
-    return a;
+s32 ModeBase::func_v49(s32 frozen) {
+    return frozen;
 }
 
-s32 ModeBase::func_v48(s32 a) {
-    return a;
+s32 ModeBase::func_v48(s32 enabled) {
+    return enabled;
 }
 
-s32 ModeBase::func_v47(s32 a) {
-    return a;
+s32 ModeBase::func_v47(s32 enabled) {
+    return enabled;
 }
 
-s32 ModeBase::func_v46(s32 a) {
-    return a;
+s32 ModeBase::func_v46(s32 enabled) {
+    return enabled;
 }
 
-s32 ModeBase::func_v45(s32 a, s32 b) {
+s32 ModeBase::func_v45(s32 player, s32 locked) {
     return 0;
 }
 
-s32 ModeBase::func_v44(s32 a, s32 b) {
+s32 ModeBase::func_v44(s32 player, s32 enabled) {
     return 0;
 }
 
-s32 ModeBase::func_v43(s32 a, s32 b) {
+s32 ModeBase::func_v43(s32 player, s32 enabled) {
     return 0;
 }
 
-s32 ModeBase::func_v42(s32 a) {
+s32 ModeBase::func_v42(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v41(s32 a) {
+s32 ModeBase::func_v41(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v40(s32 a) {
+s32 ModeBase::func_v40(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v39(s32 a) {
+s32 ModeBase::OpenPlayerCaptureMenu(s32 a) {
     return 0;
 }
 
-s32 ModeBase::func_v38(s32 a, UnkStruct_020346f0 *b) {
+s32 ModeBase::func_v38(s32 player, UnkStruct_020346f0 *character) {
     return 0;
 }
 
-s32 ModeBase::func_v37(s32 a) {
+s32 ModeBase::func_v37(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v36(s32 a, u8 b) {}
+void ModeBase::func_v36(s32 player, u8 blocked) {}
 
-s32 ModeBase::func_v35(s32 a) {
+s32 ModeBase::func_v35(s32 player) {
     return 1;
 }
 
-s32 ModeBase::func_v34(s32 a, s32 b) {
+s32 ModeBase::func_v34(s32 player, s32 open) {
     return 0;
 }
 
-s32 ModeBase::func_v33(s32 a, s32 b) {
+s32 ModeBase::func_v33(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeBase::func_v32(s32 a, s32 b, UnkStruct_020346f0 *c, UnkStruct_020346f0 *d, UnkStruct_020346f0 *e) {
+s32 ModeBase::func_v32(s32 player, s32 messageId, UnkStruct_020346f0 *firstCharacter,
+                       UnkStruct_020346f0 *secondCharacter, UnkStruct_020346f0 *thirdCharacter) {
     return 0;
 }
 
-s32 ModeBase::func_v31(s32 a, UnkStruct_020346f0 *b, UnkStruct_020346f0 *c) {
+s32 ModeBase::func_v31(s32 player, UnkStruct_020346f0 *firstCharacter, UnkStruct_020346f0 *secondCharacter) {
     return 0;
 }
 
-void ModeBase::func_v29(s32 a, s32 b) {}
+void ModeBase::func_v29(s32 player, s32 unused) {}
 
-s32 ModeBase::func_v28(s32 a) {
+s32 ModeBase::func_v28(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v27(s32 a) {
+s32 ModeBase::func_v27(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v26(s32 a, s32 b) {}
+void ModeBase::func_v26(s32 player, s32 score) {}
 
-s32 ModeBase::func_v25(s32 a) {
+s32 ModeBase::func_v25(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v24(s32 a) {
+s32 ModeBase::func_v24(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v23(s32 a) {
+s32 ModeBase::func_v23(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v22(s32 a) {
+s32 ModeBase::func_v22(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v21(s32 a) {
+s32 ModeBase::func_v21(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v20(s32 a) {
+s32 ModeBase::func_v20(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v19(s32 a, s32 b) {
+s32 ModeBase::func_v19(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeBase::func_v18(s32 a, s32 b, u8 c) {
+s32 ModeBase::func_v18(s32 player, s32 mapIndex, u8 recordIndex) {
     return 0;
 }
 
-s32 ModeBase::func_v14(s32 a, s32 b, const char *c, s32 d) {
+s32 ModeBase::func_v14(s32 player, s32 mapId, const char *recordName, s32 exitKind) {
     return 0;
 }
 
-s32 ModeBase::func_v15(s32 a, s32 b, UnkStruct_020346f0 *c, u8 d, u8 e) {
+s32 ModeBase::func_v15(s32 player, s32 mapId, UnkStruct_020346f0 *character, u8 fades, u8 isolatesCharacter) {
     return 0;
 }
 
-s32 ModeBase::func_v12(s32 a, s32 b) {
+s32 ModeBase::func_v12(s32 player, s32 memberIndex) {
     return 0;
 }
 
-s32 ModeBase::func_v11(s32 a, u32 b, s32 c) {
+s32 ModeBase::func_v11(s32 player, u32 memberIndex, s32 enabled) {
     return 0;
 }
 
@@ -1664,13 +1666,13 @@ void ModeBase::func_v7() {}
 
 void ModeBase::func_v6() {}
 
-void ModeBase::func_v5(s32 b, s32 c) {}
+void ModeBase::func_v5(s32 missionId, s32 arg) {}
 
 void ModeBase::func_v3() {}
 
-void ModeBase::func_v4(s32 b, u8 c) {}
+void ModeBase::func_v4(s32 mapIndex, u8 recordIndex) {}
 
-s32 ModeBase::func_v0(s32 b, u8 c) {
+s32 ModeBase::func_v0(s32 player, u8 visible) {
     return 1;
 }
 

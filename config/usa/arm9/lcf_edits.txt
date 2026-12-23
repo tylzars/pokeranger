@@ -2139,7 +2139,7 @@ alias func_0201d748 _ZN8ModeBase8func_v35Ei 0
 alias func_0201d74c _ZN8ModeBase8func_v36Eih 0
 alias func_0201d750 _ZN8ModeBase8func_v37Ei 0
 alias func_0201d754 _ZN8ModeBase8func_v38EiP18UnkStruct_020346f0 0
-alias func_0201d758 _ZN8ModeBase8func_v39Ei 0
+alias func_0201d758 _ZN8ModeBase21OpenPlayerCaptureMenuEi 0
 alias func_0201d75c _ZN8ModeBase8func_v40Ei 0
 alias func_0201d760 _ZN8ModeBase8func_v41Ei 0
 alias func_0201d764 _ZN8ModeBase8func_v42Ei 0
@@ -2236,7 +2236,7 @@ alias func_0201db00 _ZN7ModeMgr8func_v35Ei 0
 alias func_0201db1c _ZN7ModeMgr8func_v36Eih 0
 alias func_0201db34 _ZN7ModeMgr8func_v37Ei 0
 alias func_0201db50 _ZN7ModeMgr8func_v38EiP18UnkStruct_020346f0 0
-alias func_0201db6c _ZN7ModeMgr8func_v39Ei 0
+alias func_0201db6c _ZN7ModeMgr21OpenPlayerCaptureMenuEi 0
 alias func_0201db88 _ZN7ModeMgr8func_v40Ei 0
 alias _Z13func_02028814PvP18UnkStruct_020346f0 _Z13func_02028814P11Unk02028004P18UnkStruct_020346f0 0
 alias _Z13func_020288b0PvP18UnkStruct_020346f0 _Z13func_020288b0P11Unk02028004P18UnkStruct_020346f0 0
