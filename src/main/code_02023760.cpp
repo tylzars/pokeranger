@@ -78,7 +78,7 @@ void func_020247a8(CaptureLine *a) {
                 func_020248fc(&u, a, 0x8c, &w, a->mUnk_df40, 8, 0, 4);
             }
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
     func_020248b8(a, a->mUnk_df40, 8);
@@ -102,7 +102,7 @@ void func_02024698(CaptureLine *a) {
                 func_020248fc(&u, a, 0x83, &w, a->mUnk_dfa0, 10, 0, 4);
             }
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
     func_020248b8(a, a->mUnk_dfa0, 10);
@@ -127,7 +127,7 @@ void func_02024550(CaptureLine *a) {
                 func_020248fc(&u, a, 0x151, &w, a->mUnk_e018, 8, 0, 4);
             }
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
     func_020248b8(a, a->mUnk_e018, 8);
@@ -186,7 +186,7 @@ void func_020242a0(CaptureLine *a) {
         } else {
             a->mUnk_e1c8 = 0;
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     } else {
         a->mUnk_e1c8 = 0;
@@ -195,7 +195,7 @@ void func_020242a0(CaptureLine *a) {
 
 void func_02024278(CaptureLine *a) {
     if (a->mUnk_e1f8 == 1) {
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
 }
@@ -203,14 +203,14 @@ void func_02024278(CaptureLine *a) {
 void func_02024244(CaptureLine *a) {
     if (a->mUnk_e1f8 == 15) {
         a->mUnk_4c9c = 10;
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
 }
 
 void func_0202421c(CaptureLine *a) {
     if (a->mUnk_e1f8 == 11) {
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
 }
@@ -229,7 +229,7 @@ void func_02024114(CaptureLine *a) {
                 func_020248fc(&u, a, 0x162, &w, a->mUnk_e078, 10, 0, 4);
             }
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
     func_020248b8(a, a->mUnk_e078, 10);
@@ -263,7 +263,7 @@ void func_02023fc8(CaptureLine *a) {
             SetEffectHandle(&u,
                             SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x15e, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
     func_02023d78(a);

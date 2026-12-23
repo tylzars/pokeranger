@@ -409,7 +409,7 @@ BOOL TryStartYakumonoCommands(Yakumono *yakumono, s32 channel, AnimChannelComman
     if (commands == 0) {
         return FALSE;
     }
-    func_02095240(&yakumono->mCommandRunner, channel, commands, yakumono);
+    StartYakumonoCommands(&yakumono->mCommandRunner, channel, commands, yakumono);
     return TRUE;
 }
 

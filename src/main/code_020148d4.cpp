@@ -172,7 +172,7 @@ void InitSaveData(SaveData *save) {
             save->mUnk_072a.mUnk_00[i] = 1;
         }
     }
-    func_0201a74c(&save->mUnk_07bc);
+    ClearStoredPlayStats(&save->mUnk_07bc);
     save->mUnk_0641 = data_020e50d8;
     save->mUnk_0642 = data_020e50dc;
     save->mUnk_0644 = 999;
@@ -204,7 +204,7 @@ void GameData::SetupNewGame() {
 }
 
 void ApplySaveData(GameData *game, SaveData *save) {
-    func_0201a654(gPlayStats, save);
+    LoadPlayStats(gPlayStats, save);
     MI_CpuCopy8(save, &game->mUnk_260c, 0x30d4);
     game->mLocalPlayerIndex = 0;
     SetLocalRecordIndex(game);
@@ -806,7 +806,7 @@ s32 func_02018fcc(PlayerRecord *a) {
                 if (k < 0) {
                     k = 0;
                 }
-                Unk0201a654A *t = gMissionData->mUnk_144 + k;
+                ScenarioListEntry *t = gMissionData->mScenarioList + k;
                 u8 *u = &t->mUnk_20;
                 g = *u != 0 ? 1 : 0;
             }
@@ -3008,7 +3008,7 @@ void BuildSaveData(GameData *game, SaveData *save) {
     data_020f18c8->vfunc_98(save);
     SaveParty(game->mParties, save);
     SavePlayerRecord(game->mPlayerRecords, save);
-    func_0201a6cc(gPlayStats, save);
+    SavePlayStats(gPlayStats, save);
 }
 
 void func_0201579c(GameData *game, GameData *destination) {
@@ -3033,7 +3033,7 @@ void SetCommonData(GameData *game, GameData *source) {
     game->mUnk_0014 = source->mUnk_0014;
     game->mDeliveryMissions = source->mDeliveryMissions;
     LoadDeliveryMissions();
-    func_0201a7d8(gMissionData);
+    CopyDeliveriesToScenarioList(gMissionData);
 }
 
 s32 RegisterDeliveryMission(GameData *game, Unk020155c8 *file) {

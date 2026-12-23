@@ -105,10 +105,10 @@ struct ScriptThread {
     s32 func_020a3a50(s32 b);
     s32 ScriptDeletePartyMember(s32 b);
     s32 ScriptWaitActionControl(s32 b);
-    s32 func_020a3d48(s32 b);
+    s32 ScriptIsCharacterHidden(s32 b);
     s32 func_020a3884(s32 b);
     s32 ScriptPushMapPoint(s32 b);
-    s32 func_020a3e20(s32 b);
+    s32 ScriptHideCharacter(s32 b);
     s32 ScriptRemoveCharacterScript(s32 b);
     s32 func_0209f2ac(s32 b);
     s32 ScriptHasNpcMember(s32 b);
@@ -140,7 +140,7 @@ struct ScriptThread {
     s32 func_020a3388(s32 b);
     s32 func_020a334c(s32 b);
     s32 func_020a30e8(s32 b);
-    s32 func_020a3ddc(s32 b);
+    s32 ScriptShowCharacter(s32 b);
     s32 ScriptDropValue(s32 b);
     s32 func_020a3220(s32 b);
     s32 func_020a3b44(s32 b);
@@ -154,7 +154,7 @@ struct ScriptThread {
     s32 func_0209f2c4(s32 b);
     s32 ScriptPushOffsetMapPoint(s32 b);
     s32 ScriptWaitApproachAction(s32 b);
-    s32 func_020a3fec(s32 b);
+    s32 ScriptWalkCharacterBack(s32 b);
     s32 ScriptPushCharacterOffsetPoint(s32 b);
     s32 ScriptGetParam(s32 b);
     s32 ScriptHasPokemonMember(s32 b);
@@ -216,8 +216,8 @@ struct ScriptThread {
     s32 func_020a344c(s32 b);
     s32 ScriptSetDirectionUnchecked(s32 b);
     s32 ScriptGetMapPointY(s32 b);
-    s32 func_020a3e64(s32 b);
-    s32 func_020a3e98(s32 b);
+    s32 ScriptSetCharacterControlWait(s32 b);
+    s32 ScriptWaitCharacterControl(s32 b);
     s32 func_020a34cc(s32 b);
     s32 func_020a3580(s32 b);
     s32 func_020a3600(s32 b);
@@ -229,12 +229,12 @@ struct ScriptThread {
     s32 func_020a3920(s32 b);
     s32 func_020a3988(s32 b);
     s32 ScriptStartApproachAction(s32 b);
-    s32 func_020a3c78(s32 b);
+    s32 ScriptIsCharacterOnScreen(s32 b);
     s32 func_020a3680(s32 b);
     s32 func_020a410c(s32 b);
     s32 func_020a33c8(s32 b);
     s32 func_020a3adc(s32 b);
-    s32 func_020a3ed0(s32 b);
+    s32 ScriptWalkCharacterAhead(s32 b);
     s32 func_020a0a30(s32 b);
     s32 func_020a2c00(s32 b);
     s32 func_020a2c38(s32 b);

@@ -7,8 +7,8 @@
 struct Unk02003260A;
 class Map;
 struct Unk02003260D;
-struct Unk0201a654B;
-struct Unk0201a654C;
+struct YakuMessageEntry;
+struct MapEventEntry;
 struct CharacterSpawn;
 struct PlayerData;
 struct AreaTrigger;
@@ -24,8 +24,8 @@ extern PlayerData *gPlayerData;
 
 typedef struct Unk020f18b4B {
     /* 00 */ MissionInfo *mUnk_00;
-    /* 04 */ Unk0201a654C *mUnk_04;
-    /* 08 */ Unk0201a654B *mUnk_08;
+    /* 04 */ MapEventEntry *mUnk_04;
+    /* 08 */ YakuMessageEntry *mUnk_08;
     /* 0c */ u8 pad_0c[0x8];
     /* 14 */ Unk020f18b4C *mUnk_14;
     /* 18 */ AreaTrigger *mEventList;

@@ -19,294 +19,307 @@
 
 #pragma thumb on
 
-void func_0209587c(YakumonoCommandRunner *a) {
-    a->mHidden = 0;
-    a->mOffsetZ = 0;
-    a->mOffsetY = a->mOffsetZ;
-    a->mOffsetX = a->mOffsetY;
-    StartColorFade(&a->mMultiplyColorFade, 0x7fff, 31, 0);
-    StartColorFade(&a->mAddColorFade, 0, 31, 0);
-    a->mAlphaLevel = 30;
-    a->mEffectScale = 0x1000;
-    a->mClipHeight = 0;
+// Puts offsets, fades, effects and both command channels back to their start values
+void ResetYakumonoCommands(YakumonoCommandRunner *commands) {
+    commands->mHidden = 0;
+    commands->mOffsetZ = 0;
+    commands->mOffsetY = commands->mOffsetZ;
+    commands->mOffsetX = commands->mOffsetY;
+    StartColorFade(&commands->mMultiplyColorFade, 0x7fff, 31, 0);
+    StartColorFade(&commands->mAddColorFade, 0, 31, 0);
+    commands->mAlphaLevel = 30;
+    commands->mEffectScale = 0x1000;
+    commands->mClipHeight = 0;
     for (s32 i = 0; i < 3; i++) {
-        YakumonoEffect *p = &a->mEffects[i];
-        if (IsEffectAlive(p)) {
-            StopEffect(p);
+        YakumonoEffect *effect = &commands->mEffects[i];
+        if (IsEffectAlive(effect)) {
+            StopEffect(effect);
         }
-        a->mEffects[i].mEffectId = 0;
+        commands->mEffects[i].mEffectId = 0;
     }
-    a->mCarriedCommands = 0;
-    a->mAlphaFrames = -1;
-    a->mShrinkFrames = -1;
-    a->mClipFrames = -1;
-    a->mEffectOffsetY = 0;
-    a->mEffectOffsetX = a->mEffectOffsetY;
-    a->mEffectIndex = -1;
+    commands->mCarriedCommands = 0;
+    commands->mAlphaFrames = -1;
+    commands->mShrinkFrames = -1;
+    commands->mClipFrames = -1;
+    commands->mEffectOffsetY = 0;
+    commands->mEffectOffsetX = commands->mEffectOffsetY;
+    commands->mEffectIndex = -1;
     for (s32 i = 0; i < 2; i++) {
-        ResetAnimChannel(a->mChannels, i);
+        ResetAnimChannel(commands->mChannels, i);
     }
 }
 
-void func_02095758(YakumonoCommandRunner *a, Yakumono *b, u32 c) {
-    Vec3 v = *b->vfunc_08();
-    Vec3 u = GetYakumonoReactionOffset(b);
-    Unk0206a318C e;
-    v.z -= 0x200;
-    v.y -= 0x200;
-    v.x += a->mEffectOffsetX << 9;
-    v.y += a->mEffectOffsetY << 9;
-    u.x += a->mEffectOffsetX << 9;
-    u.y += a->mEffectOffsetY << 9;
-    if (b->MapAccess::mUnk_00 != 0) {
-        SetEffectHandle(&e,
-                        SpawnEffect(&b->MapAccess::mUnk_00->mUnk_19b0, c, (Pokemon *) b, &v, 0, &u, 0xffff, 16, 0, 6));
-        if (IsEffectAlive(&e)) {
-            a->mEffectIndex = a->mEffectIndex + 1;
-            if (a->mEffectIndex == 3) {
-                a->mEffectIndex = 0;
+// Spawns an effect in the next of three slots, stopping the one it replaces
+void SpawnYakumonoEffect(YakumonoCommandRunner *commands, Yakumono *yakumono, u32 effectId) {
+    Vec3 position = *yakumono->vfunc_08();
+    Vec3 offset = GetYakumonoReactionOffset(yakumono);
+    Unk0206a318C handle;
+    position.z -= 0x200;
+    position.y -= 0x200;
+    position.x += commands->mEffectOffsetX << 9;
+    position.y += commands->mEffectOffsetY << 9;
+    offset.x += commands->mEffectOffsetX << 9;
+    offset.y += commands->mEffectOffsetY << 9;
+    if (yakumono->MapAccess::mUnk_00 != 0) {
+        SetEffectHandle(&handle, SpawnEffect(&yakumono->MapAccess::mUnk_00->mUnk_19b0, effectId, (Pokemon *) yakumono,
+                                             &position, 0, &offset, 0xffff, 16, 0, 6));
+        if (IsEffectAlive(&handle)) {
+            commands->mEffectIndex = commands->mEffectIndex + 1;
+            if (commands->mEffectIndex == 3) {
+                commands->mEffectIndex = 0;
             }
-            if (IsEffectAlive(&a->mEffects[a->mEffectIndex])) {
-                StopEffect(&a->mEffects[a->mEffectIndex]);
+            if (IsEffectAlive(&commands->mEffects[commands->mEffectIndex])) {
+                StopEffect(&commands->mEffects[commands->mEffectIndex]);
             }
-            YakumonoEffect *q = &a->mEffects[a->mEffectIndex];
-            q->mUnk_00 = e.mUnk_00;
-            q->mUnk_04 = e.mUnk_04;
-            a->mEffects[a->mEffectIndex].mEffectId = c;
+            YakumonoEffect *slot = &commands->mEffects[commands->mEffectIndex];
+            slot->mUnk_00 = handle.mUnk_00;
+            slot->mUnk_04 = handle.mUnk_04;
+            commands->mEffects[commands->mEffectIndex].mEffectId = effectId;
         }
     }
 }
 
-void func_02095738(YakumonoCommandRunner *a, YakumonoEffect *b) {
-    if (IsEffectAlive(b)) {
-        SetEffectUniformScale(b, a->mEffectScale);
+void SetYakumonoEffectScale(YakumonoCommandRunner *commands, YakumonoEffect *effect) {
+    if (IsEffectAlive(effect)) {
+        SetEffectUniformScale(effect, commands->mEffectScale);
     }
 }
 
-void func_020956f8(YakumonoCommandRunner *a, s32 b) {
+void StopYakumonoEffects(YakumonoCommandRunner *commands, s32 effectId) {
     s32 z = 0;
     for (s32 i = 0; i < 3; i++) {
-        if (b == a->mEffects[i].mEffectId) {
-            if (IsEffectAlive(&a->mEffects[i])) {
-                StopEffect(&a->mEffects[i]);
+        if (effectId == commands->mEffects[i].mEffectId) {
+            if (IsEffectAlive(&commands->mEffects[i])) {
+                StopEffect(&commands->mEffects[i]);
             }
-            a->mEffects[i].mEffectId = z;
+            commands->mEffects[i].mEffectId = z;
         }
     }
 }
 
-void func_020953ec(YakumonoCommandRunner *a, AnimChannel *b, Yakumono *c) {
-    if (b->mCommand == 0) {
+// Counts the wait down and runs commands until one sets a new wait
+void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel, Yakumono *yakumono) {
+    if (channel->mCommand == 0) {
         return;
     }
-    s32 n = b->mWaitTimer;
-    if (n <= 0) {
+    s32 wait = channel->mWaitTimer;
+    if (wait <= 0) {
         return;
     }
-    if (n == -1) {
+    if (wait == -1) {
         return;
     }
-    b->mWaitTimer = n - 1;
-    while (b->mWaitTimer == 0) {
-        switch (b->mCommand->mOp) {
+    channel->mWaitTimer = wait - 1;
+    while (channel->mWaitTimer == 0) {
+        switch (channel->mCommand->mOp) {
             case 0:
                 break;
             case 1:
-                b->mWaitTimer = b->mCommand->mArg1;
+                channel->mWaitTimer = channel->mCommand->mArg1;
                 break;
             case 2:
-                b->mWaitTimer = -1;
-                b->mCommand--;
+                channel->mWaitTimer = -1;
+                channel->mCommand--;
                 break;
             case 24:
-                a->mCarriedCommands = b->mCommand + 1;
-                b->mWaitTimer = -1;
-                b->mCommand--;
+                commands->mCarriedCommands = channel->mCommand + 1;
+                channel->mWaitTimer = -1;
+                channel->mCommand--;
                 break;
             case 3:
-                b->mLoopCount = 0;
-                b->mLoopLimit = b->mCommand->mArg1;
+                channel->mLoopCount = 0;
+                channel->mLoopLimit = channel->mCommand->mArg1;
                 break;
             case 4:
-                if (b->mLoopLimit != -1) {
-                    b->mLoopCount = b->mLoopCount + 1;
-                    if (b->mLoopCount >= b->mLoopLimit) {
+                if (channel->mLoopLimit != -1) {
+                    channel->mLoopCount = channel->mLoopCount + 1;
+                    if (channel->mLoopCount >= channel->mLoopLimit) {
                         break;
                     }
                 }
-                while (b->mCommand->mOp != 3) {
-                    b->mCommand--;
+                while (channel->mCommand->mOp != 3) {
+                    channel->mCommand--;
                 }
                 break;
             case 5:
-                a->mOffsetX = b->mCommand->mArg1;
-                a->mOffsetY = b->mCommand->mArg2;
+                commands->mOffsetX = channel->mCommand->mArg1;
+                commands->mOffsetY = channel->mCommand->mArg2;
                 break;
             case 6:
-                a->mOffsetX = b->mCommand->mArg1 +
-                              RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                commands->mOffsetX =
+                    channel->mCommand->mArg1 +
+                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 7:
-                a->mOffsetY = b->mCommand->mArg1 +
-                              RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                commands->mOffsetY =
+                    channel->mCommand->mArg1 +
+                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 8:
-                a->mOffsetX = a->mOffsetX + b->mCommand->mArg1;
-                a->mOffsetY = a->mOffsetY + b->mCommand->mArg2;
+                commands->mOffsetX = commands->mOffsetX + channel->mCommand->mArg1;
+                commands->mOffsetY = commands->mOffsetY + channel->mCommand->mArg2;
                 break;
             case 25: {
-                Vec3 v = *func_02094474(c);
-                v.z += b->mCommand->mArg1 << 9;
-                func_0209442c(c, &v);
+                Vec3 position = *GetYakumonoMovePosition(yakumono);
+                position.z += channel->mCommand->mArg1 << 9;
+                SetYakumonoMovePosition(yakumono, &position);
                 break;
             }
             case 9:
-                c->mUnk_80 = c->mUnk_80 - (b->mCommand->mArg1 << 16) / 360;
+                yakumono->mUnk_80 = yakumono->mUnk_80 - (channel->mCommand->mArg1 << 16) / 360;
                 break;
             case 10:
-                a->mClipStart = a->mClipHeight;
-                a->mClipEnd = b->mCommand->mArg2;
-                a->mClipFrames = 0;
-                a->mClipFrameCount = b->mCommand->mArg1;
+                commands->mClipStart = commands->mClipHeight;
+                commands->mClipEnd = channel->mCommand->mArg2;
+                commands->mClipFrames = 0;
+                commands->mClipFrameCount = channel->mCommand->mArg1;
                 break;
             case 11:
-                StartColorFade(&a->mAddColorFade, 0x7fff, 31, b->mCommand->mArg1);
+                StartColorFade(&commands->mAddColorFade, 0x7fff, 31, channel->mCommand->mArg1);
                 break;
             case 12:
-                StartColorFade(&a->mMultiplyColorFade, 0, 31, b->mCommand->mArg1);
+                StartColorFade(&commands->mMultiplyColorFade, 0, 31, channel->mCommand->mArg1);
                 break;
             case 13:
-                StartColorFade(&a->mMultiplyColorFade, 0x7fff, 31, b->mCommand->mArg1);
-                StartColorFade(&a->mAddColorFade, 0, 31, b->mCommand->mArg1);
+                StartColorFade(&commands->mMultiplyColorFade, 0x7fff, 31, channel->mCommand->mArg1);
+                StartColorFade(&commands->mAddColorFade, 0, 31, channel->mCommand->mArg1);
                 break;
             case 14:
-                a->mAlphaStart = a->mAlphaLevel;
-                a->mAlphaEnd = b->mCommand->mArg2;
-                a->mAlphaFrames = 0;
-                a->mAlphaFrameCount = b->mCommand->mArg1;
+                commands->mAlphaStart = commands->mAlphaLevel;
+                commands->mAlphaEnd = channel->mCommand->mArg2;
+                commands->mAlphaFrames = 0;
+                commands->mAlphaFrameCount = channel->mCommand->mArg1;
                 break;
             case 23:
-                a->mEffectOffsetX = b->mCommand->mArg1;
-                a->mEffectOffsetY = b->mCommand->mArg2;
+                commands->mEffectOffsetX = channel->mCommand->mArg1;
+                commands->mEffectOffsetY = channel->mCommand->mArg2;
                 break;
             case 15:
-                a->mEffectOffsetX = b->mCommand->mArg1 +
-                                    RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                commands->mEffectOffsetX =
+                    channel->mCommand->mArg1 +
+                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 16:
-                a->mEffectOffsetY = b->mCommand->mArg1 +
-                                    RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                commands->mEffectOffsetY =
+                    channel->mCommand->mArg1 +
+                    RandomBelow(&data_020f44bc->mUnk_04, channel->mCommand->mArg2 - channel->mCommand->mArg1 + 1);
                 break;
             case 17:
-                func_02095758(a, c, b->mCommand->mArg1);
+                SpawnYakumonoEffect(commands, yakumono, channel->mCommand->mArg1);
                 break;
             case 18:
-                a->mShrinkFrames = 0;
-                a->mShrinkFrameCount = b->mCommand->mArg1;
+                commands->mShrinkFrames = 0;
+                commands->mShrinkFrameCount = channel->mCommand->mArg1;
                 break;
             case 19:
-                func_020956f8(a, b->mCommand->mArg1);
+                StopYakumonoEffects(commands, channel->mCommand->mArg1);
                 break;
             case 20:
-                SetYakumonoAction(c, b->mCommand->mArg1);
+                SetYakumonoAction(yakumono, channel->mCommand->mArg1);
                 break;
             case 21:
-                func_02003d4c((Unk02003260A *) c, 1);
+                func_02003d4c((Unk02003260A *) yakumono, 1);
                 break;
             case 22:
-                func_02003d4c((Unk02003260A *) c, 0);
+                func_02003d4c((Unk02003260A *) yakumono, 0);
                 break;
             case 26:
-                if (b->mCommand->mArg1 == 0) {
-                    func_02093698(c, b->mCommand->mArg2);
+                if (channel->mCommand->mArg1 == 0) {
+                    func_02093698(yakumono, channel->mCommand->mArg2);
                 } else {
-                    func_020936cc(c, b->mCommand->mArg1);
+                    func_020936cc(yakumono, channel->mCommand->mArg1);
                 }
                 break;
             case 27:
                 break;
         }
-        b->mCommand++;
+        channel->mCommand++;
     }
 }
 
-void func_02095264(YakumonoCommandRunner *a, Yakumono *b, int c) {
-    func_020953ec(a, &a->mChannels[0], b);
-    if (c == 0) {
-        func_020953ec(a, &a->mChannels[1], b);
+// One step of the command channels, colour fades and value ramps
+void AdvanceYakumonoCommands(YakumonoCommandRunner *commands, Yakumono *yakumono, int isControlled) {
+    ExecYakumonoCommands(commands, &commands->mChannels[0], yakumono);
+    if (isControlled == 0) {
+        ExecYakumonoCommands(commands, &commands->mChannels[1], yakumono);
     }
-    AdvanceColorFade(&a->mMultiplyColorFade);
-    AdvanceColorFade(&a->mAddColorFade);
-    s32 r4 = a->mAlphaFrames;
-    if (r4 > -1) {
-        if (r4 == a->mAlphaFrameCount) {
-            a->mAlphaLevel = a->mAlphaEnd;
-            a->mAlphaFrames = -1;
+    AdvanceColorFade(&commands->mMultiplyColorFade);
+    AdvanceColorFade(&commands->mAddColorFade);
+    s32 value = commands->mAlphaFrames;
+    if (value > -1) {
+        if (value == commands->mAlphaFrameCount) {
+            commands->mAlphaLevel = commands->mAlphaEnd;
+            commands->mAlphaFrames = -1;
         } else {
-            a->mAlphaFrames = r4 + 1;
-            r4 = a->mAlphaStart;
-            a->mAlphaLevel = r4 + ((a->mAlphaFrames * 10000 / a->mAlphaFrameCount) * (a->mAlphaEnd - r4)) / 10000;
+            commands->mAlphaFrames = value + 1;
+            value = commands->mAlphaStart;
+            commands->mAlphaLevel =
+                value +
+                ((commands->mAlphaFrames * 10000 / commands->mAlphaFrameCount) * (commands->mAlphaEnd - value)) / 10000;
         }
-        if (a->mAlphaLevel > 30) {
-            a->mAlphaLevel = 30;
+        if (commands->mAlphaLevel > 30) {
+            commands->mAlphaLevel = 30;
         }
     }
-    r4 = a->mClipFrames;
-    if (r4 > -1) {
-        if (r4 == a->mClipFrameCount) {
-            a->mClipHeight = a->mClipEnd;
-            a->mClipFrames = -1;
+    value = commands->mClipFrames;
+    if (value > -1) {
+        if (value == commands->mClipFrameCount) {
+            commands->mClipHeight = commands->mClipEnd;
+            commands->mClipFrames = -1;
         } else {
-            a->mClipFrames = r4 + 1;
-            r4 = a->mClipStart;
-            a->mClipHeight = r4 + ((a->mClipFrames * 10000 / a->mClipFrameCount) * (a->mClipEnd - r4)) / 10000;
+            commands->mClipFrames = value + 1;
+            value = commands->mClipStart;
+            commands->mClipHeight =
+                value +
+                ((commands->mClipFrames * 10000 / commands->mClipFrameCount) * (commands->mClipEnd - value)) / 10000;
         }
-        if (a->mClipHeight < 0) {
-            a->mClipHeight = 0;
+        if (commands->mClipHeight < 0) {
+            commands->mClipHeight = 0;
         }
     }
-    s32 r6 = a->mShrinkFrames;
-    r4 = 0;
-    if (r6 > -1) {
-        if (r6 == a->mShrinkFrameCount) {
-            a->mEffectScale = r4;
-            a->mShrinkFrames = -1;
+    s32 scaleFrames = commands->mShrinkFrames;
+    value = 0;
+    if (scaleFrames > -1) {
+        if (scaleFrames == commands->mShrinkFrameCount) {
+            commands->mEffectScale = value;
+            commands->mShrinkFrames = -1;
         } else {
-            a->mShrinkFrames = r6 + 1;
-            a->mEffectScale = 0x1000 - (a->mShrinkFrameCount << 12) / a->mShrinkFrames;
+            commands->mShrinkFrames = scaleFrames + 1;
+            commands->mEffectScale = 0x1000 - (commands->mShrinkFrameCount << 12) / commands->mShrinkFrames;
         }
-        if (a->mEffectScale < 0) {
-            a->mEffectScale = 0;
-        } else if (a->mEffectScale > 0x1000) {
-            a->mEffectScale = 0x1000;
+        if (commands->mEffectScale < 0) {
+            commands->mEffectScale = 0;
+        } else if (commands->mEffectScale > 0x1000) {
+            commands->mEffectScale = 0x1000;
         }
     }
-    for (r4 = 0; r4 < 3; r4++) {
-        func_02095738(a, &a->mEffects[r4]);
+    for (value = 0; value < 3; value++) {
+        SetYakumonoEffectScale(commands, &commands->mEffects[value]);
     }
 }
 
-void func_02095240(YakumonoCommandRunner *a, s32 b, AnimChannelCommand *c, Yakumono *d) {
-    ResetAnimChannel(a->mChannels, b);
-    a->mChannels[b].mCommand = c;
-    func_020953ec(a, &a->mChannels[b], d);
+void StartYakumonoCommands(YakumonoCommandRunner *commands, s32 channel, AnimChannelCommand *script,
+                           Yakumono *yakumono) {
+    ResetAnimChannel(commands->mChannels, channel);
+    commands->mChannels[channel].mCommand = script;
+    ExecYakumonoCommands(commands, &commands->mChannels[channel], yakumono);
 }
 
-void func_020951d8(YakumonoCommandRunner *a, s32 b) {
-    if (a->mHidden != b) {
-        a->mHidden = b;
-        if (a->mHidden != 0) {
+void SetYakumonoEffectsHidden(YakumonoCommandRunner *commands, s32 hidden) {
+    if (commands->mHidden != hidden) {
+        commands->mHidden = hidden;
+        if (commands->mHidden != 0) {
             for (s32 i = 0; i < 3; i++) {
-                YakumonoEffect *p = &a->mEffects[i];
-                if (IsEffectAlive(p)) {
-                    SetEffectHidden(p, 1);
+                YakumonoEffect *effect = &commands->mEffects[i];
+                if (IsEffectAlive(effect)) {
+                    SetEffectHidden(effect, 1);
                 }
             }
         } else {
             for (s32 i = 0; i < 3; i++) {
-                YakumonoEffect *p = &a->mEffects[i];
-                if (IsEffectAlive(p)) {
-                    SetEffectHidden(p, 0);
+                YakumonoEffect *effect = &commands->mEffects[i];
+                if (IsEffectAlive(effect)) {
+                    SetEffectHidden(effect, 0);
                 }
             }
         }

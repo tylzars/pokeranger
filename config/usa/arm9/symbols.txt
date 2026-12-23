@@ -453,11 +453,11 @@ _Z17SetColorFadeValueP9ColorFadejj kind:function(arm,size=0x3c) addr:0x02007590
 _Z14StartColorFadeP9ColorFadejjj kind:function(thumb,size=0x24) addr:0x020075cc
 _Z20ConstructColorFadeExP9ColorFadejj kind:function(thumb,size=0xc) addr:0x020075f0
 _Z18ConstructColorFadeP9ColorFade kind:function(thumb,size=0x14) addr:0x020075fc
-_Z13func_02007610P15CharacterHandle kind:function(thumb,size=0x22) addr:0x02007610
+_Z22IsCharacterControlDoneP15CharacterHandle kind:function(thumb,size=0x22) addr:0x02007610
 _Z13func_02007634P15CharacterHandlei kind:function(thumb,size=0x1a) addr:0x02007634
-_Z13func_02007650P15CharacterHandlei kind:function(thumb,size=0x38) addr:0x02007650
-_Z13func_02007688P15CharacterHandlei kind:function(thumb,size=0x38) addr:0x02007688
-_Z13func_020076c0P15CharacterHandlei kind:function(thumb,size=0x38) addr:0x020076c0
+_Z25SetCharacterOrangeOutlineP15CharacterHandlei kind:function(thumb,size=0x38) addr:0x02007650
+_Z23SetCharacterCyanOutlineP15CharacterHandlei kind:function(thumb,size=0x38) addr:0x02007688
+_Z23SetCharacterKindOutlineP15CharacterHandlei kind:function(thumb,size=0x38) addr:0x020076c0
 _Z13func_020076f8P15CharacterHandle kind:function(thumb,size=0x10) addr:0x020076f8
 _Z13func_02007708P15CharacterHandle kind:function(thumb,size=0x10) addr:0x02007708
 _Z13func_02007718P15CharacterHandle kind:function(thumb,size=0x10) addr:0x02007718
@@ -907,19 +907,19 @@ _Z12SetStatEntryP9PlayStatsjjj kind:function(thumb,size=0x120) addr:0x0201a444
 _Z7SetStatP9PlayStatsjj kind:function(thumb,size=0x64) addr:0x0201a564
 _Z12GetStatEntryP9PlayStatsjj kind:function(thumb,size=0x64) addr:0x0201a5c8
 _Z7GetStatP9PlayStatsj kind:function(thumb,size=0x28) addr:0x0201a62c
-_Z13func_0201a654P9PlayStatsP8SaveData kind:function(thumb,size=0x78) addr:0x0201a654
-_Z13func_0201a6ccP9PlayStatsP8SaveData kind:function(thumb,size=0x80) addr:0x0201a6cc
-_Z13func_0201a74cP12Unk02014c24M kind:function(thumb,size=0x18) addr:0x0201a74c
+_Z13LoadPlayStatsP9PlayStatsP8SaveData kind:function(thumb,size=0x78) addr:0x0201a654
+_Z13SavePlayStatsP9PlayStatsP8SaveData kind:function(thumb,size=0x80) addr:0x0201a6cc
+_Z20ClearStoredPlayStatsP12Unk02014c24M kind:function(thumb,size=0x18) addr:0x0201a74c
 _Z13func_0201a764x kind:function(thumb,size=0x24) addr:0x0201a764
 _Z13func_0201a788x kind:function(thumb,size=0x28) addr:0x0201a788
 _Z13func_0201a7b0x kind:function(thumb,size=0x28) addr:0x0201a7b0
-_Z13func_0201a7d8P11Unk020f18b4 kind:function(thumb,size=0xd0) addr:0x0201a7d8
+_Z28CopyDeliveriesToScenarioListP11Unk020f18b4 kind:function(thumb,size=0xd0) addr:0x0201a7d8
 _Z13func_0201a8a8P11Unk020f18b4iii kind:function(thumb,size=0x5a) addr:0x0201a8a8
 _Z13func_0201a904P11Unk020f18b4iiPcS1_S1_ kind:function(thumb,size=0x28) addr:0x0201a904
 _Z13func_0201a92cP11Unk020f18b4P8Yakumono kind:function(thumb,size=0x15c) addr:0x0201a92c
 _Z13func_0201aa88P11Unk020f18b4P9Character kind:function(thumb,size=0x15c) addr:0x0201aa88
-_Z13func_0201abe4P11Unk020f18b4P9Character kind:function(thumb,size=0x15c) addr:0x0201abe4
-_Z13func_0201ad40P11Unk020f18b4P12Unk02003260A kind:function(thumb,size=0x15c) addr:0x0201ad40
+_Z17FindYakuMessageIdP11Unk020f18b4P9Character kind:function(thumb,size=0x15c) addr:0x0201abe4
+_Z16FindYakuScriptIdP11Unk020f18b4P12Unk02003260A kind:function(thumb,size=0x15c) addr:0x0201ad40
 _Z13func_0201ae9cP11Unk020f18b4iiPjPh kind:function(thumb,size=0xac) addr:0x0201ae9c
 _Z13func_0201af48P11Unk020f18b4iiPj kind:function(thumb,size=0x9c) addr:0x0201af48
 _Z13func_0201afe4P11MissionDataii kind:function(thumb,size=0xa4) addr:0x0201afe4
@@ -1393,7 +1393,7 @@ _Z13func_020261d0P11CaptureLine kind:function(arm,size=0x268) addr:0x020261d0
 _ZN3Map8vfunc_60Ev kind:function(thumb,size=0x2) addr:0x02026438
 _ZN3Map8vfunc_70Ei kind:function(thumb,size=0x2) addr:0x0202643c
 _ZN3Map8vfunc_61Ev kind:function(thumb,size=0x2) addr:0x02026440
-_Z13func_02026444P11CaptureLine kind:function(arm,size=0x114) addr:0x02026444
+_Z22AdvanceCaptureLineTypeP11CaptureLine kind:function(arm,size=0x114) addr:0x02026444
 _Z13func_02026558P11CaptureLine kind:function(arm,size=0x18) addr:0x02026558
 _Z13func_02026570P11CaptureLine kind:function(arm,size=0x58) addr:0x02026570
 _Z13func_020265c8P11CaptureLineP12Unk02022808Bii kind:function(arm,size=0x40) addr:0x020265c8
@@ -1403,7 +1403,7 @@ _Z13func_02026ca8P12Unk02022808Ki kind:function(arm,size=0x2b0) addr:0x02026ca8
 _Z18GetLineLengthLimitP11CaptureLine kind:function(thumb,size=0x20) addr:0x02026f58
 _Z23RemoveAllLineCharactersP11CaptureLine kind:function(thumb,size=0x78) addr:0x02026f78
 _Z19RemoveLineCharacterP11CaptureLinePv kind:function(thumb,size=0x90) addr:0x02026ff0
-_Z13func_02027080P11CaptureLineP12Unk02003260AP4Vec3ii kind:function(thumb,size=0xa4) addr:0x02027080
+_Z26SpawnCaptureLineTypeEffectP11CaptureLineP12Unk02003260AP4Vec3ii kind:function(thumb,size=0xa4) addr:0x02027080
 _Z13func_02027124P11CaptureLineP4Vec3 kind:function(thumb,size=0x150) addr:0x02027124
 _Z13func_02027274P11CaptureLineP4Vec3 kind:function(thumb,size=0x148) addr:0x02027274
 _Z13func_020273bcP11CaptureLineiii kind:function(thumb,size=0x1b4) addr:0x020273bc
@@ -4118,34 +4118,34 @@ _ZN8Yakumono13func_0200455cEv kind:function(arm,size=0x49c) addr:0x020925bc
 _ZN8Yakumono13func_020045d4Ev kind:function(arm,size=0x1cc) addr:0x02092a58
 _Z17CheckYakumonoHitsP8Yakumono kind:function(arm,size=0xe0) addr:0x02092c24
 _ZN8Yakumono13func_020023b8Ev kind:function(arm,size=0x8e8) addr:0x02092d04
-_Z13func_020935ecP8Yakumono kind:function(arm,size=0xac) addr:0x020935ec
+_Z27SetYakumonoVolumeByDistanceP8Yakumono kind:function(arm,size=0xac) addr:0x020935ec
 _Z13func_02093698P8Yakumonoi kind:function(arm,size=0x34) addr:0x02093698
 _Z13func_020936ccP8Yakumonoi kind:function(arm,size=0x38) addr:0x020936cc
 _Z13func_02093704P8Yakumonoi kind:function(arm,size=0xb8) addr:0x02093704
-_Z13func_020937bcP8Yakumono kind:function(arm,size=0x5c) addr:0x020937bc
-_Z13func_02093818P8Yakumono kind:function(arm,size=0x214) addr:0x02093818
-_Z13func_02093a2cP8Yakumono kind:function(arm,size=0x1f0) addr:0x02093a2c
-_Z13func_02093c1cP8Yakumono kind:function(arm,size=0x130) addr:0x02093c1c
+_Z18DrawYakumonoExtrasP8Yakumono kind:function(arm,size=0x5c) addr:0x020937bc
+_Z21AdvanceYakumonoExtrasP8Yakumono kind:function(arm,size=0x214) addr:0x02093818
+_Z25AdvanceYakumonoExtraSpawnP8Yakumono kind:function(arm,size=0x1f0) addr:0x02093a2c
+_Z28TryStartNearbyYakumonoActionP8Yakumono kind:function(arm,size=0x130) addr:0x02093c1c
 _ZN8Yakumono13func_02002504Ei kind:function(arm,size=0xdc) addr:0x02093d4c
-_Z13func_02093e28P8Yakumono kind:function(arm,size=0x90) addr:0x02093e28
+_Z24StartYakumonoSpawnActionP8Yakumono kind:function(arm,size=0x90) addr:0x02093e28
 _ZN8Yakumono13func_02002430Ev kind:function(arm,size=0x10) addr:0x02093eb8
-_Z13func_02093ec8P8Yakumono kind:function(arm,size=0x23c) addr:0x02093ec8
-_Z13func_02094104P8Yakumono kind:function(arm,size=0x184) addr:0x02094104
-_Z13func_02094288P8YakumonoP4Vec3 kind:function(arm,size=0x18) addr:0x02094288
-_Z13func_020942a0P8Yakumono kind:function(arm,size=0x14) addr:0x020942a0
+_Z18InitYakumonoSpawnsP8Yakumono kind:function(arm,size=0x23c) addr:0x02093ec8
+_Z24InitYakumonoSegmentChainP8Yakumono kind:function(arm,size=0x184) addr:0x02094104
+_Z21IsYakumonoPointHiddenP8YakumonoP4Vec3 kind:function(arm,size=0x18) addr:0x02094288
+_Z23HasYakumonoSegmentChainP8Yakumono kind:function(arm,size=0x14) addr:0x020942a0
 _ZN8Yakumono13func_0200240cEv kind:function(arm,size=0x24) addr:0x020942b4
 _ZN8Yakumono13func_02003d78Ev kind:function(arm,size=0x94) addr:0x020942d8
 _ZN8Yakumono13func_020022d0Ev kind:function(arm,size=0x50) addr:0x0209436c
 _ZN8Yakumono13func_020022bcEv kind:function(arm,size=0x38) addr:0x020943bc
 _ZN8Yakumono13func_02002294Ev kind:function(arm,size=0x38) addr:0x020943f4
-_Z13func_0209442cP8YakumonoP4Vec3 kind:function(arm,size=0x48) addr:0x0209442c
-_Z13func_02094474P8Yakumono kind:function(arm,size=0x24) addr:0x02094474
+_Z23SetYakumonoMovePositionP8YakumonoP4Vec3 kind:function(arm,size=0x48) addr:0x0209442c
+_Z23GetYakumonoMovePositionP8Yakumono kind:function(arm,size=0x24) addr:0x02094474
 _ZN8Yakumono13func_020043f4EP4Vec3i kind:function(arm,size=0x90) addr:0x02094498
 _ZN8YakumonoD0Ev kind:function(arm,size=0x1b0) addr:0x02094528
 _ZN8YakumonoD1Ev kind:function(arm,size=0x1b0) addr:0x020946d8
 _ZN8YakumonoC1EP12Unk02040018RP3Map kind:function(arm,size=0x844) addr:0x02094888
-_Z13func_020950ccP3Mapi kind:function(arm,size=0x38) addr:0x020950cc
-_Z13func_02095104P3Mapi kind:function(arm,size=0x34) addr:0x02095104
+_Z18IsMapSpawnYakumonoP3Mapi kind:function(arm,size=0x38) addr:0x020950cc
+_Z18FindMapObjectSpawnP3Mapi kind:function(arm,size=0x34) addr:0x02095104
 _ZThn8_N8YakumonoD0Ev kind:function(arm,size=0x10) addr:0x02095138
 _ZThn8_N8YakumonoD1Ev kind:function(arm,size=0x10) addr:0x02095148
 _ZThn8_N8Yakumono4DrawEv kind:function(arm,size=0x10) addr:0x02095158
@@ -4156,14 +4156,14 @@ _ZThn836_N8Yakumono8func_v70Eii kind:function(arm,size=0x10) addr:0x02095198
 _ZThn836_N8Yakumono8vfunc_14Ev kind:function(arm,size=0x10) addr:0x020951a8
 _ZThn836_N8YakumonoD0Ev kind:function(arm,size=0x10) addr:0x020951b8
 _ZThn836_N8YakumonoD1Ev kind:function(arm,size=0x10) addr:0x020951c8
-_Z13func_020951d8P21YakumonoCommandRunneri kind:function(thumb,size=0x66) addr:0x020951d8
-_Z13func_02095240P21YakumonoCommandRunneriP18AnimChannelCommandP8Yakumono kind:function(thumb,size=0x24) addr:0x02095240
-_Z13func_02095264P21YakumonoCommandRunnerP8Yakumonoi kind:function(thumb,size=0x188) addr:0x02095264
-_Z13func_020953ecP21YakumonoCommandRunnerP11AnimChannelP8Yakumono kind:function(thumb,size=0x30c) addr:0x020953ec
-_Z13func_020956f8P21YakumonoCommandRunneri kind:function(thumb,size=0x3e) addr:0x020956f8
-_Z13func_02095738P21YakumonoCommandRunnerP14YakumonoEffect kind:function(thumb,size=0x20) addr:0x02095738
-_Z13func_02095758P21YakumonoCommandRunnerP8Yakumonoj kind:function(thumb,size=0x124) addr:0x02095758
-_Z13func_0209587cP21YakumonoCommandRunner kind:function(thumb,size=0xc4) addr:0x0209587c
+_Z24SetYakumonoEffectsHiddenP21YakumonoCommandRunneri kind:function(thumb,size=0x66) addr:0x020951d8
+_Z21StartYakumonoCommandsP21YakumonoCommandRunneriP18AnimChannelCommandP8Yakumono kind:function(thumb,size=0x24) addr:0x02095240
+_Z23AdvanceYakumonoCommandsP21YakumonoCommandRunnerP8Yakumonoi kind:function(thumb,size=0x188) addr:0x02095264
+_Z20ExecYakumonoCommandsP21YakumonoCommandRunnerP11AnimChannelP8Yakumono kind:function(thumb,size=0x30c) addr:0x020953ec
+_Z19StopYakumonoEffectsP21YakumonoCommandRunneri kind:function(thumb,size=0x3e) addr:0x020956f8
+_Z22SetYakumonoEffectScaleP21YakumonoCommandRunnerP14YakumonoEffect kind:function(thumb,size=0x20) addr:0x02095738
+_Z19SpawnYakumonoEffectP21YakumonoCommandRunnerP8Yakumonoj kind:function(thumb,size=0x124) addr:0x02095758
+_Z21ResetYakumonoCommandsP21YakumonoCommandRunner kind:function(thumb,size=0xc4) addr:0x0209587c
 _Z16ResetAnimChannelP11AnimChanneli kind:function(thumb,size=0x16) addr:0x02095940
 _Z22CopyInMapObjectRecordsP19MapObjectRecordViewP8SaveData kind:function(thumb,size=0x5c) addr:0x02095958
 _Z21ResetMapObjectRecordsP19MapObjectRecordView kind:function(thumb,size=0x14) addr:0x020959b4
@@ -4594,14 +4594,14 @@ _ZN12ScriptThread13func_020a3a90Ei kind:function(thumb,size=0x4c) addr:0x020a3a9
 _ZN12ScriptThread13func_020a3adcEi kind:function(thumb,size=0x64) addr:0x020a3adc
 _ZN12ScriptThread13func_020a3b40Ei kind:function(thumb,size=0x4) addr:0x020a3b40
 _ZN12ScriptThread13func_020a3b44Ei kind:function(thumb,size=0x134) addr:0x020a3b44
-_ZN12ScriptThread13func_020a3c78Ei kind:function(thumb,size=0xd0) addr:0x020a3c78
-_ZN12ScriptThread13func_020a3d48Ei kind:function(thumb,size=0x94) addr:0x020a3d48
-_ZN12ScriptThread13func_020a3ddcEi kind:function(thumb,size=0x44) addr:0x020a3ddc
-_ZN12ScriptThread13func_020a3e20Ei kind:function(thumb,size=0x44) addr:0x020a3e20
-_ZN12ScriptThread13func_020a3e64Ei kind:function(thumb,size=0x34) addr:0x020a3e64
-_ZN12ScriptThread13func_020a3e98Ei kind:function(thumb,size=0x38) addr:0x020a3e98
-_ZN12ScriptThread13func_020a3ed0Ei kind:function(thumb,size=0x11c) addr:0x020a3ed0
-_ZN12ScriptThread13func_020a3fecEi kind:function(thumb,size=0x120) addr:0x020a3fec
+_ZN12ScriptThread25ScriptIsCharacterOnScreenEi kind:function(thumb,size=0xd0) addr:0x020a3c78
+_ZN12ScriptThread23ScriptIsCharacterHiddenEi kind:function(thumb,size=0x94) addr:0x020a3d48
+_ZN12ScriptThread19ScriptShowCharacterEi kind:function(thumb,size=0x44) addr:0x020a3ddc
+_ZN12ScriptThread19ScriptHideCharacterEi kind:function(thumb,size=0x44) addr:0x020a3e20
+_ZN12ScriptThread29ScriptSetCharacterControlWaitEi kind:function(thumb,size=0x34) addr:0x020a3e64
+_ZN12ScriptThread26ScriptWaitCharacterControlEi kind:function(thumb,size=0x38) addr:0x020a3e98
+_ZN12ScriptThread24ScriptWalkCharacterAheadEi kind:function(thumb,size=0x11c) addr:0x020a3ed0
+_ZN12ScriptThread23ScriptWalkCharacterBackEi kind:function(thumb,size=0x120) addr:0x020a3fec
 _ZN12ScriptThread13func_020a410cEi kind:function(thumb,size=0x120) addr:0x020a410c
 _ZN12ScriptThread13func_020a422cEi kind:function(thumb,size=0x68) addr:0x020a422c
 _ZN12ScriptThread13func_020a4294Ei kind:function(thumb,size=0x68) addr:0x020a4294
@@ -6326,7 +6326,7 @@ gBeamJitterByVariant kind:data(any) addr:0x020de478 local
 data_020de488 kind:data(any) addr:0x020de488
 data_020de48c kind:data(any) addr:0x020de48c
 gShadowSizeDivisors kind:data(any) addr:0x020de4a0 local
-data_020de4b0 kind:data(any) addr:0x020de4b0
+gYakumonoObjDescNames kind:data(any) addr:0x020de4b0
 gByteToNibbles kind:data(any) addr:0x020de548 local
 data_020de948 kind:data(any) addr:0x020de948
 data_020de988 kind:data(any) addr:0x020de988
@@ -6596,7 +6596,7 @@ data_020e51a8 kind:data(any) addr:0x020e51a8 local
 @8912 kind:data(any) addr:0x020e51f4 local
 @8913 kind:data(any) addr:0x020e5200 local
 @9306 kind:data(any) addr:0x020e5210 local
-data_020e5220 kind:data(any) addr:0x020e5220 local
+gEmptyPathString kind:data(any) addr:0x020e5220 local
 data_020e5224 kind:data(any) addr:0x020e5224 local
 @4716 kind:data(any) addr:0x020e5230 local
 @4717 kind:data(any) addr:0x020e5240 local
@@ -7622,29 +7622,29 @@ data_020eb870 kind:data(any) addr:0x020eb870
 @3164 kind:data(any) addr:0x020eb8ec local
 @3165 kind:data(any) addr:0x020eb8fc local
 data_020eb908 kind:data(any) addr:0x020eb908
-data_020eb914 kind:data(any) addr:0x020eb914
-data_020eb920 kind:data(any) addr:0x020eb920
-data_020eb92c kind:data(any) addr:0x020eb92c
-data_020eb938 kind:data(any) addr:0x020eb938
+gYakumonoBoroObjDescName kind:data(any) addr:0x020eb914
+gYakumonoCut1ObjDescName kind:data(any) addr:0x020eb920
+gYakumonoCut2ObjDescName kind:data(any) addr:0x020eb92c
+gYakumonoPushObjDescName kind:data(any) addr:0x020eb938
 data_020eb944 kind:data(any) addr:0x020eb944
-data_020eb950 kind:data(any) addr:0x020eb950
-data_020eb95c kind:data(any) addr:0x020eb95c
-data_020eb96c kind:data(any) addr:0x020eb96c
-data_020eb97c kind:data(any) addr:0x020eb97c
-data_020eb98c kind:data(any) addr:0x020eb98c
-data_020eb99c kind:data(any) addr:0x020eb99c
-data_020eb9ac kind:data(any) addr:0x020eb9ac
-data_020eb9bc kind:data(any) addr:0x020eb9bc
-data_020eb9cc kind:data(any) addr:0x020eb9cc
-data_020eb9dc kind:data(any) addr:0x020eb9dc
-data_020eb9ec kind:data(any) addr:0x020eb9ec
-data_020eb9fc kind:data(any) addr:0x020eb9fc
-data_020eba0c kind:data(any) addr:0x020eba0c
+gYakumonoPukaObjDescName kind:data(any) addr:0x020eb950
+gYakumonoStandObjDescName kind:data(any) addr:0x020eb95c
+gYakumonoShakeObjDescName kind:data(any) addr:0x020eb96c
+gYakumonoAliveObjDescName kind:data(any) addr:0x020eb97c
+gYakumonoBreakObjDescName kind:data(any) addr:0x020eb98c
+gYakumonoHoverObjDescName kind:data(any) addr:0x020eb99c
+gYakumonoSleepObjDescName kind:data(any) addr:0x020eb9ac
+gYakumonoActionObjDescName kind:data(any) addr:0x020eb9bc
+gYakumonoDislikeObjDescName kind:data(any) addr:0x020eb9cc
+gYakumonoAction2ObjDescName kind:data(any) addr:0x020eb9dc
+gYakumonoAction3ObjDescName kind:data(any) addr:0x020eb9ec
+gYakumonoAbilityObjDescName kind:data(any) addr:0x020eb9fc
+gYakumonoAttack1ObjDescName kind:data(any) addr:0x020eba0c
 data_020eba1c kind:data(any) addr:0x020eba1c
 data_020eba30 kind:data(any) addr:0x020eba30
 data_020eba44 kind:data(any) addr:0x020eba44
 data_020eba5c kind:data(any) addr:0x020eba5c
-data_020eba74 kind:data(any) addr:0x020eba74
+gCharacterObjDescNames kind:data(any) addr:0x020eba74
 data_020eba9c kind:data(any) addr:0x020eba9c
 data_020ebc40 kind:data(any) addr:0x020ebc40
 data_020ebc58 kind:data(any) addr:0x020ebc58

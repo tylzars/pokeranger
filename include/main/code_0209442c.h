@@ -5,9 +5,9 @@
 #include "main/code_02058828.h"
 #include "main/code_020935ec.h"
 
-extern char *data_020eba74[];
+extern char *gCharacterObjDescNames[];
 
-void func_0209442c(Yakumono *a, Vec3 *b);
-Vec3 *func_02094474(Yakumono *a);
-s32 func_020950cc(Map *a, s32 b);
-Unk020935ecB *func_02095104(Map *a, s32 b);
+void SetYakumonoMovePosition(Yakumono *yakumono, Vec3 *position);
+Vec3 *GetYakumonoMovePosition(Yakumono *yakumono);
+s32 IsMapSpawnYakumono(Map *map, s32 spawnId);
+MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId);

@@ -4,31 +4,32 @@
 
 #pragma thumb off
 
-void func_02026444(CaptureLine *a) {
+// Counts down what is left of the mode, then starts the next queued mode or mode 0
+void AdvanceCaptureLineType(CaptureLine *captureLine) {
     s32 i;
-    if (a->mUnk_e1f8 == 0) {
+    if (captureLine->mUnk_e1f8 == 0) {
         return;
     }
-    if (a->mUnk_e200 != 0) {
-        if (a->mUnk_e2ac != 0) {
-            (*(s32 *) &a->mUnk_e200)--;
+    if (captureLine->mUnk_e200 != 0) {
+        if (captureLine->mUnk_e2ac != 0) {
+            (*(s32 *) &captureLine->mUnk_e200)--;
         }
     }
-    if (a->mUnk_e200 != 0) {
+    if (captureLine->mUnk_e200 != 0) {
         return;
     }
-    a->mUnk_0178[1].func_v2(13);
-    if (a->mUnk_e2a8 > 0) {
-        func_020273bc(a, a->mUnk_e208[0].mUnk_00, a->mUnk_e208[0].mUnk_04, 0);
-        a->mUnk_e2a8--;
-        for (i = 0; i < a->mUnk_e2a8; i++) {
-            a->mUnk_e208[i].mUnk_00 = a->mUnk_e208[i + 1].mUnk_00;
-            a->mUnk_e208[i].mUnk_04 = a->mUnk_e208[i + 1].mUnk_04;
-            a->mUnk_e208[i].mUnk_08 = a->mUnk_e208[i + 1].mUnk_08;
-            a->mUnk_e208[i].mUnk_0c = a->mUnk_e208[i + 1].mUnk_0c;
+    captureLine->mUnk_0178[1].func_v2(13);
+    if (captureLine->mUnk_e2a8 > 0) {
+        func_020273bc(captureLine, captureLine->mUnk_e208[0].mUnk_00, captureLine->mUnk_e208[0].mUnk_04, 0);
+        captureLine->mUnk_e2a8--;
+        for (i = 0; i < captureLine->mUnk_e2a8; i++) {
+            captureLine->mUnk_e208[i].mUnk_00 = captureLine->mUnk_e208[i + 1].mUnk_00;
+            captureLine->mUnk_e208[i].mUnk_04 = captureLine->mUnk_e208[i + 1].mUnk_04;
+            captureLine->mUnk_e208[i].mUnk_08 = captureLine->mUnk_e208[i + 1].mUnk_08;
+            captureLine->mUnk_e208[i].mUnk_0c = captureLine->mUnk_e208[i + 1].mUnk_0c;
         }
     } else {
         data_020f18c8->vfunc_79(0);
-        func_020273bc(a, 0, 0, 0);
+        func_020273bc(captureLine, 0, 0, 0);
     }
 }

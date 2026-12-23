@@ -86,7 +86,7 @@ void Yakumono::func_020045d4() {
     if (mSegmentChain != NULL) {
         AnimateSegmentChain((SegmentChainView *) mSegmentChain, 0);
     }
-    func_02093818(this);
+    AdvanceYakumonoExtras(this);
     if (IsOneShotYakumonoAction(mActionId) != 0) {
         if (IsAnimEnding(&mAnim, Billboard::mUnk_30) != 0) {
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
@@ -217,7 +217,7 @@ void Yakumono::func_0200455c() {
             }
             alpha = mAlpha;
             if (mSegmentChain != NULL) {
-                if (func_02094288(this, vfunc_08()) != 0) {
+                if (IsYakumonoPointHidden(this, vfunc_08()) != 0) {
                     alpha = 0;
                 }
             }
@@ -247,7 +247,7 @@ void Yakumono::func_0200455c() {
                 for (i = 0; i < mSegmentChain->mData->mSegmentCount; i++) {
                     Vec3 *segmentPos = GetSegmentPosition(mSegmentChain, i);
                     if (segmentPos != NULL) {
-                        s32 hidden = func_02094288(this, segmentPos);
+                        s32 hidden = IsYakumonoPointHidden(this, segmentPos);
                         if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
                             Billboard *billboard = mSegmentChain->mSegments[i].mBillboard;
                             if (hidden != 0) {
@@ -261,9 +261,9 @@ void Yakumono::func_0200455c() {
                 DrawSegmentChain(mSegmentChain);
             }
         }
-        func_020951d8(&mCommandRunner, 0);
+        SetYakumonoEffectsHidden(&mCommandRunner, 0);
     } else {
-        func_020951d8(&mCommandRunner, 1);
+        SetYakumonoEffectsHidden(&mCommandRunner, 1);
     }
 }
 #pragma thumb on
@@ -308,7 +308,7 @@ void Yakumono::Draw() {
     s32 outlinePalette;
     s32 i;
     s32 outlineExtras;
-    func_020937bc(this);
+    DrawYakumonoExtras(this);
     Character::Draw();
     if ((mCharacterFlags & 0x3e0) == 0) {
         return;
@@ -357,9 +357,9 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
             }
             yakumono->mShadow.mAlpha = shadowAlpha;
             DrawShadowQuad(&yakumono->mShadow);
-            func_020951d8(&yakumono->mCommandRunner, 0);
+            SetYakumonoEffectsHidden(&yakumono->mCommandRunner, 0);
         } else {
-            func_020951d8(&yakumono->mCommandRunner, 1);
+            SetYakumonoEffectsHidden(&yakumono->mCommandRunner, 1);
         }
     }
 }

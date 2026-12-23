@@ -46,15 +46,15 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
     if (request->mMissionId >= 0x1000) {
         Unk020f18b4 *d = gMissionData;
         s32 t = request->mMissionId - 0x1000;
-        Unk0201a654A *e;
+        ScenarioListEntry *e;
         if (t < 0) {
             t = 0;
         }
-        e = d->mUnk_144 + t;
+        e = d->mScenarioList + t;
         state->mUnk_04 = e->mUnk_4c;
         state->mUnk_0c = e->mUnk_20 == 0 && e->mUnk_21 == 0;
     }
-    state->mUnk_10 = gMissionData->mUnk_134;
+    state->mUnk_10 = gMissionData->mLoadedData;
     if (state->mUnk_10 != 0) {
         ScriptMgr *t = (ScriptMgr *) ::operator new(0x46c);
         if (t != 0) {
@@ -188,11 +188,11 @@ Map *CreateMissionMap(MissionState *state) {
     s32 entry = state->mUnk_04;
     Unk020f18b4 *d = gMissionData;
     s32 f = 0;
-    if (d->mUnk_134 != NULL) {
-        f = d->mUnk_134->mUnk_00 != 0;
+    if (d->mLoadedData != NULL) {
+        f = d->mLoadedData->mUnk_00 != 0;
     }
     if (f != 0) {
-        info = &d->mUnk_134->mUnk_00[entry];
+        info = &d->mLoadedData->mUnk_00[entry];
     } else {
         info = NULL;
     }
@@ -220,7 +220,7 @@ Map *CreateMissionMap(MissionState *state) {
             if (y < 0) {
                 y = 0;
             }
-            y = gMissionData->mUnk_144[y].mUnk_2a;
+            y = gMissionData->mScenarioList[y].mUnk_2a;
         }
         params.mUnk_04 = y;
         params.mUnk_10 = 0;
@@ -263,7 +263,7 @@ Map *CreateMissionMap(MissionState *state) {
 s32 func_0201c43c(MissionState *a) {
     MissionInfo *t;
     s32 i = a->mUnk_04;
-    Unk020f18b4B *u = gMissionData->mUnk_134;
+    Unk020f18b4B *u = gMissionData->mLoadedData;
     if (u != 0 && u->mUnk_00 != 0) {
         t = &u->mUnk_00[i];
     } else {

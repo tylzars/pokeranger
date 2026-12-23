@@ -12,7 +12,7 @@ struct Yakumono;
 struct Unk020f18b4B;
 class Character;
 
-struct Unk0201a654A {
+struct ScenarioListEntry {
     /* 0x00 */ u8 mUnk_00[32];
     /* 0x20 */ u8 mUnk_20;
     /* 0x21 */ u8 mUnk_21;
@@ -31,40 +31,40 @@ struct Unk0201a654A {
     /* 0x60 */ u32 mUnk_60;
 };
 
-struct Unk0201a654B {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u16 mUnk_04;
-    /* 0x06 */ u16 mUnk_06;
-    /* 0x08 */ u16 mUnk_08;
+struct YakuMessageEntry {
+    /* 0x00 */ u16 mYakumonoId;
+    /* 0x02 */ u16 mPokemonId;
+    /* 0x04 */ u16 mMapId;
+    /* 0x06 */ u16 mMessageId;
+    /* 0x08 */ u16 mScriptId;
     /* 0x0a */ u16 mUnk_0a;
     /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u16 mUnk_0e;
-    /* 0x10 */ Condition mUnk_10;
-    /* 0x1c */ Condition mUnk_1c;
-    /* 0x28 */ Condition mUnk_28;
-    /* 0x34 */ Condition mUnk_34;
+    /* 0x10 */ Condition mFirstCondition;
+    /* 0x1c */ Condition mSecondCondition;
+    /* 0x28 */ Condition mThirdCondition;
+    /* 0x34 */ Condition mFourthCondition;
 };
 
-struct Unk0201a654C {
+struct MapEventEntry {
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ u16 mUnk_02;
     /* 0x04 */ s16 mUnk_04;
     /* 0x06 */ s16 mUnk_06;
     /* 0x08 */ u16 mUnk_08;
     /* 0x0a */ u8 pad_0a[0x2];
-    /* 0x0c */ Condition mUnk_0c;
-    /* 0x18 */ Condition mUnk_18;
-    /* 0x24 */ Condition mUnk_24;
-    /* 0x30 */ Condition mUnk_30;
+    /* 0x0c */ Condition mFirstCondition;
+    /* 0x18 */ Condition mSecondCondition;
+    /* 0x24 */ Condition mThirdCondition;
+    /* 0x30 */ Condition mFourthCondition;
 };
 
-void func_0201a654(PlayStats *a, SaveData *b);
-void func_0201a6cc(PlayStats *a, SaveData *b);
-void func_0201a74c(Unk02014c24M *a);
-s32 func_0201a764(s64 a);
-s32 func_0201a788(s64 a);
-s32 func_0201a7b0(s64 a);
+void LoadPlayStats(PlayStats *stats, SaveData *save);
+void SavePlayStats(PlayStats *stats, SaveData *save);
+void ClearStoredPlayStats(Unk02014c24M *stored);
+s32 func_0201a764(s64 value);
+s32 func_0201a788(s64 value);
+s32 func_0201a7b0(s64 value);
 
 typedef struct Unk020f18b4 {
     s32 func_ov002_02106068(s32 b);
@@ -76,9 +76,9 @@ typedef struct Unk020f18b4 {
     /* 008 */ u8 pad_008[0x7c];
     /* 084 */ u32 mUnk_084[1][32];
     /* 104 */ u8 pad_104[0x30];
-    /* 134 */ Unk020f18b4B *mUnk_134;
+    /* 134 */ Unk020f18b4B *mLoadedData;
     /* 138 */ u8 pad_138[0xc];
-    /* 144 */ Unk0201a654A *mUnk_144;
+    /* 144 */ ScenarioListEntry *mScenarioList;
     /* 148 */ u8 pad_148[0x4];
     /* 14c */ void *mUnk_14c;
     /* 150 */ void *mUnk_150;
@@ -87,14 +87,14 @@ typedef struct Unk020f18b4 {
     /* 15c */ u32 mUnk_15c;
 } Unk020f18b4;
 
-void func_0201a7d8(Unk020f18b4 *a);
-s32 func_0201a8a8(Unk020f18b4 *a, s32 b, s32 c, s32 d);
-s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, char *d, char *e, char *f);
-s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b);
-s32 func_0201aa88(Unk020f18b4 *a, Character *b);
-s32 func_0201abe4(Unk020f18b4 *a, Character *b);
-s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b);
-s32 func_0201ae9c(Unk020f18b4 *a, s32 b, s32 c, u32 *d, u8 *e);
-s32 func_0201af48(Unk020f18b4 *a, s32 b, s32 c, u32 *d);
-void func_0201afe4(MissionData *a, s32 b, s32 c);
-s32 func_0201b088(MissionData *a);
+void CopyDeliveriesToScenarioList(Unk020f18b4 *data);
+BOOL func_0201a8a8(Unk020f18b4 *data, s32 b, s32 c, s32 d);
+s32 func_0201a904(Unk020f18b4 *data, s32 b, s32 c, char *path, char *scriptPath, char *paramPath);
+s32 func_0201a92c(Unk020f18b4 *data, Yakumono *yakumono);
+s32 func_0201aa88(Unk020f18b4 *data, Character *character);
+s32 FindYakuMessageId(Unk020f18b4 *data, Character *character);
+s32 FindYakuScriptId(Unk020f18b4 *data, Unk02003260A *character);
+BOOL func_0201ae9c(Unk020f18b4 *data, s32 b, s32 c, u32 *d, u8 *e);
+BOOL func_0201af48(Unk020f18b4 *data, s32 b, s32 c, u32 *d);
+void func_0201afe4(MissionData *data, s32 b, s32 c);
+s32 func_0201b088(MissionData *data);

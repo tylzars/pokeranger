@@ -311,7 +311,7 @@ void UnloadMissionFile(MissionData *missionData) {
         }
     }
     missionData->mMissionId = -1;
-    missionData->mUnk_134 = NULL;
+    missionData->mLoadedData = NULL;
 }
 
 void DeleteDeliveryMission(MissionData *missionData) {
@@ -319,8 +319,8 @@ void DeleteDeliveryMission(MissionData *missionData) {
     char *slash;
 
     if (missionData->mMissionId >= DELIVERY_MISSION_FIRST_ID && missionData->mMissionId <= DELIVERY_MISSION_LAST_ID) {
-        slash = func_020d579c(missionData->mUnk_164, 0x2f);
-        func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mUnk_164);
+        slash = func_020d579c(missionData->mFilePath, 0x2f);
+        func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mFilePath);
         EraseSaveFile(gSaveFileMgr, (const char *) name);
         gGameData->ClearDeliveryMission(missionData->mMissionId);
         SetDeliveryMissionNew(gGameData, missionData->mMissionId, 0);

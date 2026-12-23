@@ -511,7 +511,7 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
                 a->mUnk_558 = spawn->mUnk_00;
                 Unk02003260M *m = NULL;
                 if (spawn->mUnk_28 != -1) {
-                    Unk020f18b4B *t = gMissionData->mUnk_134;
+                    Unk020f18b4B *t = gMissionData->mLoadedData;
                     if (t != NULL) {
                         m = &t->mUnk_20[spawn->mUnk_28];
                     }
@@ -528,7 +528,7 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
                 if (spawn->mUnk_2c >= 0x1000) {
                     s32 k = spawn->mUnk_2c - 0x1000;
                     s32 n = 0;
-                    Unk020f18b4B *t = gMissionData->mUnk_134;
+                    Unk020f18b4B *t = gMissionData->mLoadedData;
                     CharacterSpawn *q = (t != 0) ? t->mUnk_1c : NULL;
                     if (q != NULL) {
                         if (q->mX != 0 && q->mZ != 0) {
@@ -718,8 +718,8 @@ s32 Player::func_020022e0() {
         if (b < 0) {
             return 2;
         }
-        if (gMissionData->mUnk_134 != NULL) {
-            c = &gMissionData->mUnk_134->mUnk_20[b];
+        if (gMissionData->mLoadedData != NULL) {
+            c = &gMissionData->mLoadedData->mUnk_20[b];
         } else {
             c = NULL;
         }

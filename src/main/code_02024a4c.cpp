@@ -177,7 +177,7 @@ void func_020254e8(CaptureLine *a) {
         } else {
             func_020253a4(a, &w, &a->mUnk_e1d4);
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     } else {
         func_020253a4(a, &w, &a->mUnk_e1d4);
@@ -258,7 +258,7 @@ void func_02025140(CaptureLine *a) {
             }
             a->mUnk_e1cc = 0;
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     } else {
         a->mUnk_e1cc = 0;
@@ -319,7 +319,7 @@ void func_02024edc(CaptureLine *a) {
             }
             a->mUnk_e1d0 = 0;
         }
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     } else {
         a->mUnk_e1d0 = 0;
@@ -402,7 +402,7 @@ void func_02024a4c(CaptureLine *a) {
         }
     }
     if (a->mUnk_e1f8 == 7) {
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
 }

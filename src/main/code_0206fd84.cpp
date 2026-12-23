@@ -3238,7 +3238,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
             } else {
                 a1 = 0;
             }
-            p = func_0208cc4c(this, gPokemonDataTable->mEntries[a1].mRecord->mUnk_2c->mWazaKind);
+            p = func_0208cc4c(this, gPokemonDataTable->mEntries[a1].mRecord->mWazaData->mWazaKind);
             if (p != ~0) {
                 for (j = 0; j < 3; j++) {
                     if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -3263,7 +3263,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
             } else {
                 a1 = 0;
             }
-            w = GetPokemonName(gMessageTextMgr, gPokemonDataTable->mEntries[a1].mRecord->mUnk_22, 0);
+            w = GetPokemonName(gMessageTextMgr, gPokemonDataTable->mEntries[a1].mRecord->mSpeciesNo, 0);
             func_0208c9d4(this, 1);
         } else {
             for (j = 0; j < 3; j++) {
@@ -4832,13 +4832,15 @@ void MenuMissionQuestBase::func_v29() {
         if (k < 0) {
             k = 0;
         }
-        func_020872ec(b, GetKindText(gMessageTextMgr, 7, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mUnk_144, k * 100), 0x50)));
+        func_020872ec(
+            b, GetKindText(gMessageTextMgr, 7, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mScenarioList, k * 100), 0x50)));
         w = gMissionData;
         k = mUnk_54d0 - 0x1000;
         if (k < 0) {
             k = 0;
         }
-        func_020872ec(c, GetKindText(gMessageTextMgr, 5, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mUnk_144, k * 100), 0x58)));
+        func_020872ec(
+            c, GetKindText(gMessageTextMgr, 5, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mScenarioList, k * 100), 0x58)));
         w = gMissionData;
         i = mUnk_54d0;
         l = i - 0x1000;
@@ -4847,12 +4849,12 @@ void MenuMissionQuestBase::func_v29() {
         if (k < 0) {
             m = 0;
         }
-        if (*OFFSET_PTR(u32, OFFSET_PTR(u8, w->mUnk_144, m * 100), 0x60) != 0) {
+        if (*OFFSET_PTR(u32, OFFSET_PTR(u8, w->mScenarioList, m * 100), 0x60) != 0) {
             if (k < 0) {
                 k = 0;
             }
             func_020872ec(
-                d, GetKindText(gMessageTextMgr, 9, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mUnk_144, k * 100), 0x60)));
+                d, GetKindText(gMessageTextMgr, 9, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mScenarioList, k * 100), 0x60)));
             func_02090248(0, a, 0xd40003, 1);
             f = a;
         } else {
@@ -4864,7 +4866,8 @@ void MenuMissionQuestBase::func_v29() {
         if (k < 0) {
             k = 0;
         }
-        func_020872ec(e, GetKindText(gMessageTextMgr, 8, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mUnk_144, k * 100), 0x54)));
+        func_020872ec(
+            e, GetKindText(gMessageTextMgr, 8, *OFFSET_PTR(u32, OFFSET_PTR(u8, w->mScenarioList, k * 100), 0x54)));
     }
     SetTextBuffer(&mUnk_20c4, 23, 2, mUnk_0044);
     g = data_020f4fd0;
@@ -5021,7 +5024,7 @@ void MenuMissionQuestBase::func_02086bd4() {
             if (k < 0) {
                 k = 0;
             }
-            h = *OFFSET_PTR(u16, OFFSET_PTR(u8, g->mUnk_144, k * 100), 0x5c);
+            h = *OFFSET_PTR(u16, OFFSET_PTR(u8, g->mScenarioList, k * 100), 0x5c);
         }
         if (h != 0) {
             func_0208dea0(mUnk_54ec, (const char *) *OFFSET_PTR(u32, gPlayerData->mCharacterTable, h * 20),
@@ -6786,7 +6789,7 @@ void MenuPokemon::func_v28() {
         mUnk_2804.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40070);
         PrintText(&mUnk_2804, t);
-    } else if (mUnk_60dc != 0 && gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mUnk_2c->mWazaKind == 0) {
+    } else if (mUnk_60dc != 0 && gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mWazaData->mWazaKind == 0) {
         mUnk_2804.mPenX = 75;
         t = GetKindText(gMessageTextMgr, 22, 0xd40056);
         PrintText(&mUnk_2804, t);
@@ -6948,7 +6951,7 @@ void MenuPokemon::func_v31() {
     }
     r = -1;
     if (mUnk_60dc != 0) {
-        r = func_0208cc4c(this, gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mUnk_2c->mWazaKind);
+        r = func_0208cc4c(this, gPokemonDataTable->mEntries[mUnk_60dc].mRecord->mWazaData->mWazaKind);
     }
     if (r != -1 && mUnk_0014.mUnk_20 == 0 &&
         func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_60d8) == 1) {
@@ -7442,7 +7445,7 @@ void MenuPokemonTap::func_v28() {
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
     } else {
         k = (Unk02081964B) mUnk_5fe0;
-        if (gPokemonDataTable->mEntries[k].mRecord->mUnk_2c->mWazaKind == 0) {
+        if (gPokemonDataTable->mEntries[k].mRecord->mWazaData->mWazaKind == 0) {
             mUnk_2804.mPenX = 75;
             PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40056));
         }
@@ -7556,7 +7559,7 @@ void MenuPokemonTap::func_v31() {
         }
     }
     Unk02081964A h = (Unk02081964A) mUnk_5fe0;
-    e = func_0208cc4c(this, gPokemonDataTable->mEntries[h].mRecord->mUnk_2c->mWazaKind);
+    e = func_0208cc4c(this, gPokemonDataTable->mEntries[h].mRecord->mWazaData->mWazaKind);
     if (e != -1 && mUnk_0014.mUnk_20 == 0 &&
         func_02019218(gGameData->mPlayerRecords + gGameData->mUnk_56e6[0], mUnk_5fdc) == 1) {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_5fe0);
@@ -7686,7 +7689,7 @@ void MenuPokemonTap::func_v33() {
             } else {
                 k = 0;
             }
-            if (mUnk_0014.mUnk_0c == gPokemonDataTable->mEntries[k].mRecord->mUnk_22) {
+            if (mUnk_0014.mUnk_0c == gPokemonDataTable->mEntries[k].mRecord->mSpeciesNo) {
                 break;
             }
             func_0208c9d4(this, 1);
@@ -7696,7 +7699,7 @@ void MenuPokemonTap::func_v33() {
         } else {
             k = 0;
         }
-        mUnk_5fdc = gPokemonDataTable->mEntries[k].mRecord->mUnk_22;
+        mUnk_5fdc = gPokemonDataTable->mEntries[k].mRecord->mSpeciesNo;
     } else {
         mUnk_5fdc = mUnk_0014.mUnk_0c;
     }
@@ -7843,7 +7846,7 @@ void MenuPokemonNewEntry::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40075));
     Unk0207f60cA m = (Unk0207f60cA) mUnk_0014.mUnk_10;
-    if (gPokemonDataTable->mEntries[m].mRecord->mUnk_2c->mWazaKind == 0) {
+    if (gPokemonDataTable->mEntries[m].mRecord->mWazaData->mWazaKind == 0) {
         mUnk_2804.mPenX = 75;
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40056));
     }
@@ -7949,7 +7952,7 @@ void MenuPokemonNewEntry::func_v31() {
         }
     }
     Unk020806b0A k = (Unk020806b0A) mUnk_0014.mUnk_10;
-    e = func_0208cc4c(this, gPokemonDataTable->mEntries[(s32) k].mRecord->mUnk_2c->mWazaKind);
+    e = func_0208cc4c(this, gPokemonDataTable->mEntries[(s32) k].mRecord->mWazaData->mWazaKind);
     i = 0;
     if (e != -1) {
         n = GetWazaIconCount(gPokemonDataTable, mUnk_0014.mUnk_10);
@@ -10851,7 +10854,7 @@ void MenuFile::func_0207a418() {
         while (k < 213) {
             k = k + 1;
             Unk0207e554C v = mUnk_7150.mUnk_04[k];
-            if (v.mUnk_00 != 0 && t == gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_2c->mWazaKind &&
+            if (v.mUnk_00 != 0 && t == gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mWazaData->mWazaKind &&
                 func_02079fbc(k) != 0) {
                 mUnk_7fca[j] = k;
                 mUnk_81a2 = mUnk_81a2 + 1;
@@ -11333,7 +11336,7 @@ void MenuFile::func_0207932c(s32 a) {
             mUnk_3f90.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40070);
             PrintText(&mUnk_3f90, p);
-        } else if (gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mUnk_2c->mWazaKind == 0) {
+        } else if (gPokemonDataTable->mEntries[v.mUnk_00].mRecord->mWazaData->mWazaKind == 0) {
             mUnk_3f90.mPenX = 75;
             p = GetKindText(gMessageTextMgr, 22, 0xd40056);
             PrintText(&mUnk_3f90, p);
@@ -11630,7 +11633,7 @@ void MenuFile::func_020789b4() {
             SetObjParked(mUnk_7144[i], 1);
         }
         if (mUnk_81a5 == 0 && b != 0) {
-            c = func_0208cc4c(this, gPokemonDataTable->mEntries[b].mRecord->mUnk_2c->mWazaKind);
+            c = func_0208cc4c(this, gPokemonDataTable->mEntries[b].mRecord->mWazaData->mWazaKind);
             d = GetWazaIconCount(gPokemonDataTable, b);
             if (c != -1) {
                 if (func_02079fbc(a) == 1) {

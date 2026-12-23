@@ -8,7 +8,7 @@
 ## Evidence
 - Family: 1129 Thumb functions (837 in main, 292 in overlays) push an odd number of registers and then pad the frame
   with `sub sp, #4`; no function pads by pushing r3. That frame padding is 1.2 codegen; 2.0 pushes r3 instead.
-- Game code, 7 Thumb functions in main and overlay 2 (func_0201df3c, func_0201dae4, GetSegmentPosition, func_02007650,
+- Game code, 7 Thumb functions in main and overlay 2 (func_0201df3c, func_0201dae4, GetSegmentPosition, SetCharacterOrangeOutline,
   func_020af304, func_ov002_021078a8, func_ov002_0210762c), one file, `-inline on,noauto` unless stated:
   - `-O4,s`, `-O3,s`, `-O2`, and `-O4,s -inline auto`: 1.2 sp3 and sp4 7/7; 1.2 base, b56, sp2, sp2p3 0/7; every 2.0
     and DSi build 0/7.

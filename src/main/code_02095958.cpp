@@ -16,7 +16,7 @@ void InitMapObjectRecord(void *mem) {
     record->mIndex = -1;
     record->mYakumonoId = 0;
     record->mYakumonoStatus = 0;
-    record->mUnk_0c = -1;
+    record->mSpawnId = -1;
 }
 
 u8 *InitMapObjectRecords(u8 *table) {
@@ -88,7 +88,7 @@ void CopyOutMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
     for (s32 i = 0; i < 128; i++) {
         copy->mUnk_1644.mUnk_004[i].mYakumonoStatus = records->mYakumonoStatus;
         copy->mUnk_1644.mUnk_004[i].mYakumonoId = records->mYakumonoId;
-        copy->mUnk_1644.mUnk_004[i].mUnk_0c = records->mUnk_0c;
+        copy->mUnk_1644.mUnk_004[i].mSpawnId = records->mSpawnId;
         copy->mUnk_1644.mUnk_004[i].mMapId = records->mMapId;
         copy->mUnk_1644.mUnk_004[i].mIndex = records->mIndex;
         records++;
@@ -106,12 +106,12 @@ void ResetMapObjectRecords(MapObjectRecordView *record) {
 void CopyInMapObjectRecords(MapObjectRecordView *records, SaveData *copy) {
     if (copy->mUnk_1644.mUnk_000 != 0) {
         for (s32 i = 0; i < 128; i++) {
-            s16 spawnIndex = copy->mUnk_1644.mUnk_004[i].mUnk_0c;
+            s16 spawnIndex = copy->mUnk_1644.mUnk_004[i].mSpawnId;
             s32 status = copy->mUnk_1644.mUnk_004[i].mYakumonoStatus;
             s32 yakumonoId = copy->mUnk_1644.mUnk_004[i].mYakumonoId;
             records->mYakumonoId = yakumonoId;
             records->mYakumonoStatus = status;
-            records->mUnk_0c = spawnIndex;
+            records->mSpawnId = spawnIndex;
             records->mMapId = copy->mUnk_1644.mUnk_004[i].mMapId;
             records->mIndex = copy->mUnk_1644.mUnk_004[i].mIndex;
             records++;

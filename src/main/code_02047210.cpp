@@ -4623,7 +4623,7 @@ void func_02047be0(void *a, s32 b) {
 Vec3 func_02047acc(MapMgr *a, u32 b) {
     Vec3 v;
     SetVec(&v, 0, 0, 0);
-    Unk020f18b4B *p = gMissionData->mUnk_134;
+    Unk020f18b4B *p = gMissionData->mLoadedData;
     Unk020f18b4C *t = p ? p->mUnk_14 : 0;
     if (t) {
         Map *c;

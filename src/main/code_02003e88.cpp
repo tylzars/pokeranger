@@ -66,7 +66,7 @@ s32 Character::func_02003e88(s32 a) {
         return 1;
     }
     if (gMissionState != 0) {
-        b = func_0201abe4(gMissionData, this);
+        b = FindYakuMessageId(gMissionData, this);
         if (b != 0) {
             data_020f18c8->vfunc_30(a, b, this);
             return 1;

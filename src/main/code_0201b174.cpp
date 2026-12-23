@@ -15,44 +15,44 @@
 
 #pragma thumb on
 
-static inline s32 func_0201b174_inline(CompressibleFile *f) {
+static inline s32 IsMissionFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline u32 func_0201b174_inline2(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetDeliveryFileBytes(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
 s32 LoadMissionFile(MissionData *missionData) {
     CompressibleFile file;
     CompressibleFile deliveryFile;
     char name[48];
-    DataFile g;
+    DataFile dataFile;
     s32 loaded = 0;
-    s32 f0;
+    s32 fitsStride50;
     s32 result;
     u8 *bytes = NULL;
     u32 size = 0;
-    s32 n16;
-    s32 m1;
+    s32 listBytes;
+    s32 count0;
     s32 j1;
-    s32 k1;
-    s32 m2;
-    s32 m3;
-    s32 c;
-    s32 k2;
-    s32 k3;
-    s32 v;
-    u8 *q;
-    u8 *s;
-    u32 *p;
-    s32 r6;
-    s32 m;
+    s32 zero0;
+    s32 count1;
+    s32 count2;
+    s32 listCount;
+    s32 zero1;
+    s32 zero2;
+    s32 format;
+    u8 *listEnd;
+    u8 *list;
+    u32 *offsets;
+    s32 saveSize;
+    s32 oldCount;
     s32 i;
 
     if (missionData->mMissionId < DELIVERY_MISSION_FIRST_ID || missionData->mMissionId > DELIVERY_MISSION_LAST_ID) {
         InitFile(&file);
-        if (OpenCompressibleFile(&file, missionData->mUnk_164)) {
+        if (OpenCompressibleFile(&file, missionData->mFilePath)) {
             loaded = 1;
             size = GetFileDataSize(&file);
             missionData->mMissionFile = (u8 *) AllocBlock(size);
@@ -68,13 +68,13 @@ s32 LoadMissionFile(MissionData *missionData) {
         } else {
             result = 2;
         }
-        if (func_0201b174_inline(&file)) {
+        if (IsMissionFileOpen(&file)) {
             FS_CloseFile(&file);
         }
     } else {
         InitFile(&deliveryFile);
-        if (OpenCompressibleFile(&deliveryFile, missionData->mUnk_164)) {
-            missionData->mMissionFile = (u8 *) AllocBlock(func_0201b174_inline2(&deliveryFile, 1));
+        if (OpenCompressibleFile(&deliveryFile, missionData->mFilePath)) {
+            missionData->mMissionFile = (u8 *) AllocBlock(GetDeliveryFileBytes(&deliveryFile, 1));
             if (ReadFileData(&deliveryFile, missionData->mMissionFile, 0)) {
                 DC_FlushRange(missionData->mMissionFile, GetFileDataSize(&deliveryFile));
                 loaded = 1;
@@ -85,22 +85,22 @@ s32 LoadMissionFile(MissionData *missionData) {
         } else {
             result = 2;
         }
-        if (func_0201b174_inline(&deliveryFile)) {
+        if (IsMissionFileOpen(&deliveryFile)) {
             FS_CloseFile(&deliveryFile);
         }
         if (loaded == 0) {
-            char *c1 = func_020d579c(missionData->mUnk_164, 0x2f);
-            func_020d59ac(name, c1 != 0 ? c1 + 1 : missionData->mUnk_164);
-            r6 = GetSaveFileSize(gSaveFileMgr, name);
-            if (r6 == 0) {
+            char *slash = func_020d579c(missionData->mFilePath, 0x2f);
+            func_020d59ac(name, slash != 0 ? slash + 1 : missionData->mFilePath);
+            saveSize = GetSaveFileSize(gSaveFileMgr, name);
+            if (saveSize == 0) {
                 missionData->mMissionFile = (u8 *) AllocBlock(0x20);
             } else {
-                missionData->mMissionFile = (u8 *) AllocBlock(r6);
+                missionData->mMissionFile = (u8 *) AllocBlock(saveSize);
             }
-            switch (ReadSaveFileByName(gSaveFileMgr, missionData->mMissionFile, r6, name)) {
+            switch (ReadSaveFileByName(gSaveFileMgr, missionData->mMissionFile, saveSize, name)) {
                 case 0:
-                    if (r6 > 0) {
-                        DC_FlushRange(missionData->mMissionFile, r6);
+                    if (saveSize > 0) {
+                        DC_FlushRange(missionData->mMissionFile, saveSize);
                         loaded = 1;
                         result = loaded;
                     } else {
@@ -119,189 +119,190 @@ s32 LoadMissionFile(MissionData *missionData) {
             }
         }
         if (loaded != 0) {
-            p = (u32 *) missionData->mMissionFile;
-            missionData->mUnk_14c = missionData->mMissionFile + p[0];
-            missionData->mUnk_150 = missionData->mMissionFile + p[2];
-            bytes = missionData->mMissionFile + p[4];
-            missionData->mUnk_154 = missionData->mMissionFile + p[6];
-            missionData->mUnk_158 = p[1];
-            missionData->mUnk_15c = p[3];
-            size = p[5];
+            offsets = (u32 *) missionData->mMissionFile;
+            missionData->mUnk_14c = missionData->mMissionFile + offsets[0];
+            missionData->mUnk_150 = missionData->mMissionFile + offsets[2];
+            bytes = missionData->mMissionFile + offsets[4];
+            missionData->mUnk_154 = missionData->mMissionFile + offsets[6];
+            missionData->mUnk_158 = offsets[1];
+            missionData->mUnk_15c = offsets[3];
+            size = offsets[5];
         }
     }
     if (loaded != 0) {
-        ClearDataFile(&g);
-        LoadDataFileData(&g, bytes, size);
-        missionData->mMissionInfo = FindDataFileEntry(&g, "missioninfo");
-        missionData->mPointList = FindDataFileEntry(&g, "pointlist");
-        missionData->mEventList = FindDataFileEntry(&g, "eventlist");
-        q = FindDataFileEntry(&g, "eventlistend");
-        missionData->mEventCount = q != 0 ? (q - missionData->mEventList) / 0x58 : 0;
-        missionData->mNpcList = FindDataFileEntry(&g, "npclist");
-        q = FindDataFileEntry(&g, "npclistend");
-        missionData->mNpcCount = q != 0 ? (q - missionData->mNpcList) / 0x5c : 0;
-        c = missionData->mNpcCount;
-        if (c != 0) {
-            s = missionData->mNpcList;
-            n16 = q - s;
-            if (((Unk0201b174D *) s)->mUnk_0c == 0 || ((Unk0201b174D *) s)->mUnk_0e == 0) {
-                v = 0;
+        ClearDataFile(&dataFile);
+        LoadDataFileData(&dataFile, bytes, size);
+        missionData->mMissionInfo = FindDataFileEntry(&dataFile, "missioninfo");
+        missionData->mPointList = FindDataFileEntry(&dataFile, "pointlist");
+        missionData->mEventList = FindDataFileEntry(&dataFile, "eventlist");
+        listEnd = FindDataFileEntry(&dataFile, "eventlistend");
+        missionData->mEventCount = listEnd != 0 ? (listEnd - missionData->mEventList) / 0x58 : 0;
+        missionData->mNpcList = FindDataFileEntry(&dataFile, "npclist");
+        listEnd = FindDataFileEntry(&dataFile, "npclistend");
+        missionData->mNpcCount = listEnd != 0 ? (listEnd - missionData->mNpcList) / 0x5c : 0;
+        listCount = missionData->mNpcCount;
+        if (listCount != 0) {
+            list = missionData->mNpcList;
+            listBytes = listEnd - list;
+            if (((CharacterSpawnFormat1 *) list)->mX == 0 || ((CharacterSpawnFormat1 *) list)->mZ == 0) {
+                format = 0;
             } else {
-                s32 f1;
-                s32 f2;
-                f0 = (u32) n16 % 0x50 == 0 ? 1 : 0;
-                f1 = (u32) n16 % 0x54 == 0 ? 1 : 0;
-                f2 = (u32) n16 % 0x5c == 0 ? 1 : 0;
-                if (f0 && f1 && f2) {
-                } else if (f0 && !f1 && !f2) {
-                    v = 1;
-                } else if (!f0 && f1 && !f2) {
-                    v = 2;
-                } else if (!f0 && !f1 && f2) {
-                    v = 3;
-                } else if (f0 && f1) {
-                    v = 2;
-                    m = (u32) n16 / 0x50;
-                    for (i = 0; i < m; i++) {
-                        if (((Unk0201b174D *) s)[i].mUnk_0c == 0 || ((Unk0201b174D *) s)[i].mUnk_0e == 0) {
-                            v = 1;
+                s32 fitsStride54;
+                s32 fitsStride5c;
+                fitsStride50 = (u32) listBytes % 0x50 == 0 ? 1 : 0;
+                fitsStride54 = (u32) listBytes % 0x54 == 0 ? 1 : 0;
+                fitsStride5c = (u32) listBytes % 0x5c == 0 ? 1 : 0;
+                if (fitsStride50 && fitsStride54 && fitsStride5c) {
+                } else if (fitsStride50 && !fitsStride54 && !fitsStride5c) {
+                    format = 1;
+                } else if (!fitsStride50 && fitsStride54 && !fitsStride5c) {
+                    format = 2;
+                } else if (!fitsStride50 && !fitsStride54 && fitsStride5c) {
+                    format = 3;
+                } else if (fitsStride50 && fitsStride54) {
+                    format = 2;
+                    oldCount = (u32) listBytes / 0x50;
+                    for (i = 0; i < oldCount; i++) {
+                        if (((CharacterSpawnFormat1 *) list)[i].mX == 0 ||
+                            ((CharacterSpawnFormat1 *) list)[i].mZ == 0) {
+                            format = 1;
                             break;
                         }
                     }
-                } else if (f0 && f2) {
-                    v = 3;
-                    for (i = 0; i < c; i++) {
-                        if (((Unk0201b174B *) s)[i].mUnk_0c == 0 || ((Unk0201b174B *) s)[i].mUnk_0e == 0) {
-                            v = 1;
+                } else if (fitsStride50 && fitsStride5c) {
+                    format = 3;
+                    for (i = 0; i < listCount; i++) {
+                        if (((Unk0201b174B *) list)[i].mX == 0 || ((Unk0201b174B *) list)[i].mZ == 0) {
+                            format = 1;
                             break;
                         }
                     }
-                } else if (f1 && f2) {
-                    v = 3;
-                    for (i = 0; i < c; i++) {
-                        if (((Unk0201b174B *) s)[i].mUnk_0c == 0 || ((Unk0201b174B *) s)[i].mUnk_0e == 0) {
-                            v = 2;
+                } else if (fitsStride54 && fitsStride5c) {
+                    format = 3;
+                    for (i = 0; i < listCount; i++) {
+                        if (((Unk0201b174B *) list)[i].mX == 0 || ((Unk0201b174B *) list)[i].mZ == 0) {
+                            format = 2;
                             break;
                         }
                     }
                 }
             }
-            if (v == 0) {
-                k1 = 0;
-                m1 = (u32) n16 / 0x50;
-                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(m1 * 0x5c);
+            if (format == 0) {
+                zero0 = 0;
+                count0 = (u32) listBytes / 0x50;
+                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(count0 * 0x5c);
                 {
                     Unk0201b174B *w = missionData->mConvertedNpcList;
-                    Unk0201b174C *x = (Unk0201b174C *) s;
+                    CharacterSpawnFormat0 *x = (CharacterSpawnFormat0 *) list;
                     s32 i;
-                    for (i = 0; i < m1; i++, w++, x++) {
-                        w->mUnk_00 = x->mUnk_00;
-                        w->mUnk_02 = k1;
-                        w->mUnk_04 = k1;
-                        w->mUnk_06 = k1;
-                        w->mUnk_08 = k1;
-                        w->mUnk_0a = x->mUnk_04;
-                        w->mUnk_0c = x->mUnk_08;
-                        w->mUnk_0e = x->mUnk_0c;
-                        w->mUnk_10 = x->mUnk_10;
-                        w->mUnk_12 = k1;
+                    for (i = 0; i < count0; i++, w++, x++) {
+                        w->mPlayerId = x->mPlayerId;
+                        w->mPokemonId = zero0;
+                        w->mYakumonoId = zero0;
+                        w->mItemId = zero0;
+                        w->mUnk_08 = zero0;
+                        w->mMapId = x->mMapId;
+                        w->mX = x->mX;
+                        w->mZ = x->mZ;
+                        w->mDirectionDegrees = x->mDirectionDegrees;
+                        w->mFlags = zero0;
                         w->mUnk_14 = x->mUnk_14;
-                        w->mUnk_18 = k1;
-                        w->mUnk_24 = k1;
-                        w->mUnk_28 = x->mUnk_1c;
-                        for (j1 = k1; j1 < 4; j1++) {
-                            w->mUnk_2c[j1][0] = x->mUnk_20[j1][0];
-                            w->mUnk_2c[j1][1] = x->mUnk_20[j1][1];
-                            w->mUnk_2c[j1][2] = x->mUnk_20[j1][2];
+                        w->mUnk_18 = zero0;
+                        w->mUnk_24 = zero0;
+                        w->mScriptId = x->mScriptId;
+                        for (j1 = zero0; j1 < 4; j1++) {
+                            w->mConditionWords[j1][0] = x->mConditionWords[j1][0];
+                            w->mConditionWords[j1][1] = x->mConditionWords[j1][1];
+                            w->mConditionWords[j1][2] = x->mConditionWords[j1][2];
                         }
                     }
                 }
                 missionData->mNpcList = (u8 *) missionData->mConvertedNpcList;
-                missionData->mNpcCount = m1;
-            } else if (v == 1) {
-                k2 = 0;
-                m2 = (u32) n16 / 0x50;
-                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(m2 * 0x5c);
+                missionData->mNpcCount = count0;
+            } else if (format == 1) {
+                zero1 = 0;
+                count1 = (u32) listBytes / 0x50;
+                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(count1 * 0x5c);
                 {
                     Unk0201b174B *w = missionData->mConvertedNpcList;
-                    Unk0201b174D *x = (Unk0201b174D *) s;
+                    CharacterSpawnFormat1 *x = (CharacterSpawnFormat1 *) list;
                     s32 i;
                     s32 j2;
-                    for (i = 0; i < m2; i++, w++, x++) {
-                        w->mUnk_00 = x->mUnk_00;
-                        w->mUnk_02 = x->mUnk_02;
-                        w->mUnk_04 = x->mUnk_04;
-                        w->mUnk_06 = x->mUnk_06;
+                    for (i = 0; i < count1; i++, w++, x++) {
+                        w->mPlayerId = x->mPlayerId;
+                        w->mPokemonId = x->mPokemonId;
+                        w->mYakumonoId = x->mYakumonoId;
+                        w->mItemId = x->mItemId;
                         w->mUnk_08 = x->mUnk_08;
-                        w->mUnk_0a = x->mUnk_0a;
-                        w->mUnk_0c = x->mUnk_0c;
-                        w->mUnk_0e = x->mUnk_0e;
-                        w->mUnk_10 = x->mUnk_10;
-                        w->mUnk_12 = x->mUnk_12;
+                        w->mMapId = x->mMapId;
+                        w->mX = x->mX;
+                        w->mZ = x->mZ;
+                        w->mDirectionDegrees = x->mDirectionDegrees;
+                        w->mFlags = x->mFlags;
                         w->mUnk_14 = x->mUnk_14;
-                        w->mUnk_18 = k2;
+                        w->mUnk_18 = zero1;
                         w->mUnk_24 = x->mUnk_18;
-                        w->mUnk_28 = x->mUnk_1c;
-                        for (j2 = k2; j2 < 4; j2++) {
-                            w->mUnk_2c[j2][0] = x->mUnk_20[j2][0];
-                            w->mUnk_2c[j2][1] = x->mUnk_20[j2][1];
-                            w->mUnk_2c[j2][2] = x->mUnk_20[j2][2];
+                        w->mScriptId = x->mScriptId;
+                        for (j2 = zero1; j2 < 4; j2++) {
+                            w->mConditionWords[j2][0] = x->mConditionWords[j2][0];
+                            w->mConditionWords[j2][1] = x->mConditionWords[j2][1];
+                            w->mConditionWords[j2][2] = x->mConditionWords[j2][2];
                         }
                     }
                 }
                 missionData->mNpcList = (u8 *) missionData->mConvertedNpcList;
-                missionData->mNpcCount = m2;
-            } else if (v == 2) {
-                k3 = 0;
-                m3 = (u32) n16 / 0x54;
-                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(m3 * 0x5c);
+                missionData->mNpcCount = count1;
+            } else if (format == 2) {
+                zero2 = 0;
+                count2 = (u32) listBytes / 0x54;
+                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(count2 * 0x5c);
                 {
                     Unk0201b174B *w = missionData->mConvertedNpcList;
-                    Unk0201b174E *x = (Unk0201b174E *) s;
+                    CharacterSpawnFormat2 *x = (CharacterSpawnFormat2 *) list;
                     s32 i;
-                    for (i = 0; i < m3; i++, w++, x++) {
+                    for (i = 0; i < count2; i++, w++, x++) {
                         s32 j3;
-                        w->mUnk_00 = x->mUnk_00;
-                        w->mUnk_02 = x->mUnk_02;
-                        w->mUnk_04 = x->mUnk_04;
-                        w->mUnk_06 = x->mUnk_06;
+                        w->mPlayerId = x->mPlayerId;
+                        w->mPokemonId = x->mPokemonId;
+                        w->mYakumonoId = x->mYakumonoId;
+                        w->mItemId = x->mItemId;
                         w->mUnk_08 = x->mUnk_08;
-                        w->mUnk_0a = x->mUnk_0a;
-                        w->mUnk_0c = x->mUnk_0c;
-                        w->mUnk_0e = x->mUnk_0e;
-                        w->mUnk_10 = x->mUnk_10;
-                        w->mUnk_12 = x->mUnk_12;
+                        w->mMapId = x->mMapId;
+                        w->mX = x->mX;
+                        w->mZ = x->mZ;
+                        w->mDirectionDegrees = x->mDirectionDegrees;
+                        w->mFlags = x->mFlags;
                         w->mUnk_14 = x->mUnk_14;
                         w->mUnk_18 = x->mUnk_18;
-                        w->mUnk_1c = k3;
-                        w->mUnk_20 = k3;
+                        w->mUnk_1c = zero2;
+                        w->mUnk_20 = zero2;
                         w->mUnk_24 = x->mUnk_1c;
-                        w->mUnk_28 = x->mUnk_20;
-                        for (j3 = k3; j3 < 4; j3++) {
-                            w->mUnk_2c[j3][0] = x->mUnk_24[j3][0];
-                            w->mUnk_2c[j3][1] = x->mUnk_24[j3][1];
-                            w->mUnk_2c[j3][2] = x->mUnk_24[j3][2];
+                        w->mScriptId = x->mScriptId;
+                        for (j3 = zero2; j3 < 4; j3++) {
+                            w->mConditionWords[j3][0] = x->mConditionWords[j3][0];
+                            w->mConditionWords[j3][1] = x->mConditionWords[j3][1];
+                            w->mConditionWords[j3][2] = x->mConditionWords[j3][2];
                         }
                     }
                 }
                 missionData->mNpcList = (u8 *) missionData->mConvertedNpcList;
-                missionData->mNpcCount = m3;
+                missionData->mNpcCount = count2;
             }
         }
-        missionData->mNpcParams = FindDataFileEntry(&g, "npcparam");
-        missionData->mMissionTricks = FindDataFileEntry(&g, "missiontrick");
-        q = FindDataFileEntry(&g, "missiontrickend");
-        missionData->mMissionTrickCount = q != 0 ? (q - missionData->mMissionTricks) / 0x30 : 0;
-        missionData->mMissionScores = FindDataFileEntry(&g, "missionscore");
-        q = FindDataFileEntry(&g, "missionscoreend");
-        missionData->mMissionScoreCount = q != 0 ? (q - missionData->mMissionScores) / 0x10 : 0;
-        missionData->mMapEvents = FindDataFileEntry(&g, "mapevent");
-        q = FindDataFileEntry(&g, "mapeventend");
-        missionData->mMapEventCount = q != 0 ? (q - missionData->mMapEvents) / 0x3c : 0;
-        missionData->mYakuMessages = FindDataFileEntry(&g, "yakumsg");
-        q = FindDataFileEntry(&g, "yakumsgend");
-        missionData->mYakuMessageCount = q != 0 ? (q - missionData->mYakuMessages) / 0x40 : 0;
-        missionData->mUnk_134 = &missionData->mMissionInfo;
+        missionData->mNpcParams = FindDataFileEntry(&dataFile, "npcparam");
+        missionData->mMissionTricks = FindDataFileEntry(&dataFile, "missiontrick");
+        listEnd = FindDataFileEntry(&dataFile, "missiontrickend");
+        missionData->mMissionTrickCount = listEnd != 0 ? (listEnd - missionData->mMissionTricks) / 0x30 : 0;
+        missionData->mMissionScores = FindDataFileEntry(&dataFile, "missionscore");
+        listEnd = FindDataFileEntry(&dataFile, "missionscoreend");
+        missionData->mMissionScoreCount = listEnd != 0 ? (listEnd - missionData->mMissionScores) / 0x10 : 0;
+        missionData->mMapEvents = FindDataFileEntry(&dataFile, "mapevent");
+        listEnd = FindDataFileEntry(&dataFile, "mapeventend");
+        missionData->mMapEventCount = listEnd != 0 ? (listEnd - missionData->mMapEvents) / 0x3c : 0;
+        missionData->mYakuMessages = FindDataFileEntry(&dataFile, "yakumsg");
+        listEnd = FindDataFileEntry(&dataFile, "yakumsgend");
+        missionData->mYakuMessageCount = listEnd != 0 ? (listEnd - missionData->mYakuMessages) / 0x40 : 0;
+        missionData->mLoadedData = &missionData->mMissionInfo;
     }
     return result;
 }

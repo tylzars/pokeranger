@@ -175,7 +175,7 @@ _Z19func_ov013_02106f20j kind:function(thumb,size=0x14) addr:0x02106f20
 _ZN13ModeCommuInitD1Ev kind:function(thumb,size=0x14) addr:0x02106f34 weak
 _ZN13ModeCommuInitD0Ev kind:function(thumb,size=0x1c) addr:0x02106f48 weak
 _ZN12CommuEggCtrl8CommuEggD1Ev kind:function(thumb,size=0x3c) addr:0x02106f64 weak
-_Z19func_ov013_02106fa0Ptj kind:function(thumb,size=0x8c) addr:0x02106fa0
+_Z19DoesTextMatchDigestPtj kind:function(thumb,size=0x8c) addr:0x02106fa0
 data_ov013_0210702c kind:data(any) addr:0x0210702c local
 @8064 kind:data(any) addr:0x02107038 local
 @8068 kind:data(any) addr:0x02107048 local
@@ -287,6 +287,6 @@ _ZTVN12CommuEggCtrl8CommuEggE kind:data(any) addr:0x02108380 weak
 data_ov013_02108388 kind:data(any) addr:0x02108388
 _ZTSN12CommuEggCtrl8CommuEggE kind:data(any) addr:0x02108398 weak
 _ZTIN12CommuEggCtrl8CommuEggE kind:data(any) addr:0x021083b4 weak
-data_ov013_021083c0 kind:data(any) addr:0x021083c0 local
+gTextDigests kind:data(any) addr:0x021083c0 local
 data_ov013_021083e0 kind:bss addr:0x021083e0 local
 data_ov013_021083e4 kind:bss addr:0x021083e4 local

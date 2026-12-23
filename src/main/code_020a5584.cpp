@@ -316,7 +316,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *ownerAddress) {
         range = 0x4000;
         if (character->vfunc_08() == 2) {
             s32 i = character->vfunc_10();
-            Unk020f18b4B *table = gMissionData->mUnk_134;
+            Unk020f18b4B *table = gMissionData->mLoadedData;
             Unk02003260M *record;
             if (table != NULL) {
                 record = &table->mUnk_20[i];

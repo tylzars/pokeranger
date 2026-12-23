@@ -40,7 +40,7 @@ void func_02023634(CaptureLine *a, Unk02003260A *b, s32 c, Vec3 *d, s32 e, s32 f
 
 void func_0202360c(CaptureLine *a) {
     if (a->mUnk_e1f8 == 16) {
-        func_02026444(a);
+        AdvanceCaptureLineType(a);
         func_02023590(a);
     }
 }

@@ -99,7 +99,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
                 if (t < 0) {
                     t = 0;
                 }
-                v = gMissionData->mUnk_144[t].mUnk_2a;
+                v = gMissionData->mScenarioList[t].mUnk_2a;
             }
             mUnk_34[++mStackTop] = v;
             break;

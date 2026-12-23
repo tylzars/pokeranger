@@ -193,7 +193,7 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
         if (spawn->mCharacterId != 0) {
             character->mUnk_478 = spawn->mCharacterId;
         }
-        scriptId = func_0201ad40(gMissionData, character);
+        scriptId = FindYakuScriptId(gMissionData, character);
         if (scriptId > 0) {
             SetCharacterScript(data_020f1884, character, scriptId);
         }
@@ -308,7 +308,7 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         if (spawn->mCharacterId != 0) {
             character->mUnk_478 = spawn->mCharacterId;
         }
-        scriptId = func_0201ad40(gMissionData, character);
+        scriptId = FindYakuScriptId(gMissionData, character);
         if (scriptId == 0) {
             scriptId = spawn->mScriptId;
         }
@@ -383,7 +383,7 @@ Unk02003260A *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, Map
                 character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
             }
             if (character != NULL) {
-                value = func_0201ad40(gMissionData, character);
+                value = FindYakuScriptId(gMissionData, character);
                 if (value > 0) {
                     SetCharacterScript(data_020f1884, character, value);
                 }
@@ -651,7 +651,7 @@ Unk02003260A *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if (slot->mCharacterSpawn != NULL && slot->mCharacterSpawn->mCharacterId != 0) {
                 character->mUnk_478 = slot->mCharacterSpawn->mCharacterId;
             }
-            value = func_0201ad40(gMissionData, character);
+            value = FindYakuScriptId(gMissionData, character);
             if (value == 0) {
                 if (slot->mPlayerSpawn != NULL) {
                     value = slot->mPlayerSpawn->mScriptId;

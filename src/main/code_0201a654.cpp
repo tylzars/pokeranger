@@ -22,392 +22,408 @@
 #include "main/code_02003e88.h"
 
 #pragma explicit_zero_data on
-static char data_020e5220[] = "";
+static char gEmptyPathString[] = "";
 #pragma explicit_zero_data reset
 static char data_020e5224[] = "mission/";
 
-s32 func_0201b088(MissionData *a) {
-    Unk020f18b4 *g;
-    s32 c;
-    Unk0201a654A *p;
+s32 func_0201b088(MissionData *data) {
+    Unk020f18b4 *view;
+    s32 scenarioIndex;
+    ScenarioListEntry *entry;
 
-    UnloadMissionFile(a);
-    a->mMissionId = a->mUnk_002;
-    if (a->mMissionId != -1) {
-        if (a->mMissionId >= 0x1000) {
-            if (a->mMissionId < DELIVERY_MISSION_FIRST_ID || a->mMissionId > DELIVERY_MISSION_LAST_ID) {
-                g = gMissionData;
-                c = a->mMissionId - 0x1000;
-                if (c < 0) {
-                    c = 0;
+    UnloadMissionFile(data);
+    data->mMissionId = data->mRequestedId;
+    if (data->mMissionId != -1) {
+        if (data->mMissionId >= 0x1000) {
+            if (data->mMissionId < DELIVERY_MISSION_FIRST_ID || data->mMissionId > DELIVERY_MISSION_LAST_ID) {
+                view = gMissionData;
+                scenarioIndex = data->mMissionId - 0x1000;
+                if (scenarioIndex < 0) {
+                    scenarioIndex = 0;
                 }
-                p = g->mUnk_144 + c;
-                func_020d59ac(a->mUnk_164, data_020e5224);
-                func_020d5918(a->mUnk_164, p->mUnk_2c);
-                func_020d59ac(a->mUnk_1a4, "mission/script_");
-                func_020d5918(a->mUnk_1a4, p->mUnk_2c);
-                func_020d59ac(a->mUnk_1e4, "mission/param_");
-                func_020d5918(a->mUnk_1e4, p->mUnk_2c);
+                entry = view->mScenarioList + scenarioIndex;
+                func_020d59ac(data->mFilePath, data_020e5224);
+                func_020d5918(data->mFilePath, entry->mUnk_2c);
+                func_020d59ac(data->mScriptFilePath, "mission/script_");
+                func_020d5918(data->mScriptFilePath, entry->mUnk_2c);
+                func_020d59ac(data->mParamFilePath, "mission/param_");
+                func_020d5918(data->mParamFilePath, entry->mUnk_2c);
             } else {
-                g = gMissionData;
-                c = a->mMissionId - 0x1000;
-                if (c < 0) {
-                    c = 0;
+                view = gMissionData;
+                scenarioIndex = data->mMissionId - 0x1000;
+                if (scenarioIndex < 0) {
+                    scenarioIndex = 0;
                 }
-                p = g->mUnk_144 + c;
-                func_020d59ac(a->mUnk_164, data_020e5224);
-                func_020d5918(a->mUnk_164, p->mUnk_2c);
+                entry = view->mScenarioList + scenarioIndex;
+                func_020d59ac(data->mFilePath, data_020e5224);
+                func_020d5918(data->mFilePath, entry->mUnk_2c);
             }
         }
-        return LoadMissionFile(a);
+        return LoadMissionFile(data);
     }
     return 0;
 }
 
-void func_0201afe4(MissionData *a, s32 b, s32 c) {
-    char d[64];
-    char e[64];
-    char f[64];
+void func_0201afe4(MissionData *data, s32 b, s32 c) {
+    char path[64];
+    char scriptPath[64];
+    char paramPath[64];
 
-    UnloadMissionFile(a);
-    a->mMissionId = 0x1000;
-    func_0201a904(gMissionData, b, c, d, e, f);
-    if (strlen((const u8 *) d) != 0) {
-        func_020d59ac(a->mUnk_164, data_020e5224);
-        func_020d5918(a->mUnk_164, d);
+    UnloadMissionFile(data);
+    data->mMissionId = 0x1000;
+    func_0201a904(gMissionData, b, c, path, scriptPath, paramPath);
+    if (strlen((const u8 *) path) != 0) {
+        func_020d59ac(data->mFilePath, data_020e5224);
+        func_020d5918(data->mFilePath, path);
     }
-    if (strlen((const u8 *) e) != 0) {
-        func_020d59ac(a->mUnk_1a4, data_020e5224);
-        func_020d5918(a->mUnk_1a4, e);
+    if (strlen((const u8 *) scriptPath) != 0) {
+        func_020d59ac(data->mScriptFilePath, data_020e5224);
+        func_020d5918(data->mScriptFilePath, scriptPath);
     }
-    if (strlen((const u8 *) f) != 0) {
-        func_020d59ac(a->mUnk_1e4, data_020e5224);
-        func_020d5918(a->mUnk_1e4, f);
+    if (strlen((const u8 *) paramPath) != 0) {
+        func_020d59ac(data->mParamFilePath, data_020e5224);
+        func_020d5918(data->mParamFilePath, paramPath);
     }
-    LoadMissionFile(a);
+    LoadMissionFile(data);
 }
 
-s32 func_0201af48(Unk020f18b4 *a, s32 b, s32 c, u32 *d) {
-    Unk0201a654C *p;
+BOOL func_0201af48(Unk020f18b4 *data, s32 b, s32 c, u32 *d) {
+    MapEventEntry *entry;
     s32 i;
 
-    if (a->mUnk_134 != 0 && a->mUnk_134->mUnk_2a != 0) {
-        p = a->mUnk_134->mUnk_04;
-        for (i = 0; i < a->mUnk_134->mUnk_2a; i++, p++) {
-            if (p->mUnk_00 == b && (p->mUnk_04 == -2 || p->mUnk_04 == c) &&
-                CheckCondition(gMissionState, &p->mUnk_0c) && CheckCondition(gMissionState, &p->mUnk_18) &&
-                CheckCondition(gMissionState, &p->mUnk_24) && CheckCondition(gMissionState, &p->mUnk_30)) {
-                *d = p->mUnk_02;
-                return 1;
+    if (data->mLoadedData != 0 && data->mLoadedData->mUnk_2a != 0) {
+        entry = data->mLoadedData->mUnk_04;
+        for (i = 0; i < data->mLoadedData->mUnk_2a; i++, entry++) {
+            if (entry->mUnk_00 == b && (entry->mUnk_04 == -2 || entry->mUnk_04 == c) &&
+                CheckCondition(gMissionState, &entry->mFirstCondition) &&
+                CheckCondition(gMissionState, &entry->mSecondCondition) &&
+                CheckCondition(gMissionState, &entry->mThirdCondition) &&
+                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                *d = entry->mUnk_02;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0201ae9c(Unk020f18b4 *a, s32 b, s32 c, u32 *d, u8 *e) {
-    Unk0201a654C *p;
+BOOL func_0201ae9c(Unk020f18b4 *data, s32 b, s32 c, u32 *d, u8 *e) {
+    MapEventEntry *entry;
     s32 i;
 
-    if (a->mUnk_134 != 0 && a->mUnk_134->mUnk_2a != 0) {
-        p = a->mUnk_134->mUnk_04;
-        for (i = 0; i < a->mUnk_134->mUnk_2a; i++, p++) {
-            if (p->mUnk_00 == b && (p->mUnk_06 == -2 || p->mUnk_06 == c) &&
-                CheckCondition(gMissionState, &p->mUnk_0c) && CheckCondition(gMissionState, &p->mUnk_18) &&
-                CheckCondition(gMissionState, &p->mUnk_24) && CheckCondition(gMissionState, &p->mUnk_30)) {
-                *d = p->mUnk_02;
-                *e = p->mUnk_08 != 0 ? 1 : 0;
-                return 1;
+    if (data->mLoadedData != 0 && data->mLoadedData->mUnk_2a != 0) {
+        entry = data->mLoadedData->mUnk_04;
+        for (i = 0; i < data->mLoadedData->mUnk_2a; i++, entry++) {
+            if (entry->mUnk_00 == b && (entry->mUnk_06 == -2 || entry->mUnk_06 == c) &&
+                CheckCondition(gMissionState, &entry->mFirstCondition) &&
+                CheckCondition(gMissionState, &entry->mSecondCondition) &&
+                CheckCondition(gMissionState, &entry->mThirdCondition) &&
+                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                *d = entry->mUnk_02;
+                *e = entry->mUnk_08 != 0 ? 1 : 0;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0201ad40(Unk020f18b4 *a, Unk02003260A *b) {
+// Script of the first Yaku entry that has one, fits the character and passes its conditions
+s32 FindYakuScriptId(Unk020f18b4 *data, Unk02003260A *character) {
     s32 i;
-    s32 z0 = 0;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 z4 = 0;
-    s32 r;
-    s32 t;
-    Unk0201a654B *e;
+    s32 noMapId = 0;
+    s32 noPokemonOwnIdMatch = 0;
+    s32 noPokemonIdMatch = 0;
+    s32 noYakumonoOwnIdMatch = 0;
+    s32 noYakumonoIdMatch = 0;
+    s32 isMatch;
+    s32 mapId;
+    YakuMessageEntry *entry;
 
-    if (b != 0 && a->mUnk_134 != 0 && a->mUnk_134->mUnk_2c != 0) {
-        e = a->mUnk_134->mUnk_08;
-        for (i = 0; i < a->mUnk_134->mUnk_2c; i++, e++) {
-            if (e->mUnk_08 == 0) {
+    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
+        entry = data->mLoadedData->mUnk_08;
+        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+            if (entry->mScriptId == 0) {
                 continue;
             }
-            t = b->mUnk_2f8 != 0 ? b->mUnk_2f8->mUnk_04 : z0;
-            if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
+            mapId = character->mUnk_2f8 != 0 ? character->mUnk_2f8->mUnk_04 : noMapId;
+            if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
-            if (e->mUnk_02 != 0 && (b->vfunc_08() == 3 || b->vfunc_08() == 4)) {
-                if (e->mUnk_02 >= 0x4000) {
-                    r = e->mUnk_02 == b->mUnk_478 ? 1 : z1;
+            if (entry->mPokemonId != 0 && (character->vfunc_08() == 3 || character->vfunc_08() == 4)) {
+                if (entry->mPokemonId >= 0x4000) {
+                    isMatch = entry->mPokemonId == character->mUnk_478 ? 1 : noPokemonOwnIdMatch;
                 } else {
-                    r = e->mUnk_02 == b->vfunc_10() ? 1 : z2;
+                    isMatch = entry->mPokemonId == character->vfunc_10() ? 1 : noPokemonIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_00 != 0 && b->vfunc_08() == 5) {
-                if (e->mUnk_00 >= 0x4000) {
-                    r = e->mUnk_00 == b->mUnk_478 ? 1 : z3;
+            if (entry->mYakumonoId != 0 && character->vfunc_08() == 5) {
+                if (entry->mYakumonoId >= 0x4000) {
+                    isMatch = entry->mYakumonoId == character->mUnk_478 ? 1 : noYakumonoOwnIdMatch;
                 } else {
-                    r = e->mUnk_00 == b->vfunc_10() ? 1 : z4;
+                    isMatch = entry->mYakumonoId == character->vfunc_10() ? 1 : noYakumonoIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_0e == 0 || e->mUnk_0e != b->mUnk_478) {
+            if (entry->mUnk_0e == 0 || entry->mUnk_0e != character->mUnk_478) {
                 continue;
             }
         L_match:
-            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
-                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
-                return e->mUnk_08;
+            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
+                CheckCondition(gMissionState, &entry->mSecondCondition) &&
+                CheckCondition(gMissionState, &entry->mThirdCondition) &&
+                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                return entry->mScriptId;
             }
         }
     }
     return 0;
 }
 
-s32 func_0201abe4(Unk020f18b4 *a, Character *b) {
+// Message of the first Yaku entry that has one, fits the character and passes its conditions
+s32 FindYakuMessageId(Unk020f18b4 *data, Character *character) {
     s32 i;
-    s32 z0 = 0;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 z4 = 0;
-    s32 r;
-    s32 t;
-    Unk0201a654B *e;
+    s32 noMapId = 0;
+    s32 noPokemonOwnIdMatch = 0;
+    s32 noPokemonIdMatch = 0;
+    s32 noYakumonoOwnIdMatch = 0;
+    s32 noYakumonoIdMatch = 0;
+    s32 isMatch;
+    s32 mapId;
+    YakuMessageEntry *entry;
 
-    if (b != 0 && a->mUnk_134 != 0 && a->mUnk_134->mUnk_2c != 0) {
-        e = a->mUnk_134->mUnk_08;
-        for (i = 0; i < a->mUnk_134->mUnk_2c; i++, e++) {
-            if (e->mUnk_06 == 0) {
+    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
+        entry = data->mLoadedData->mUnk_08;
+        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+            if (entry->mMessageId == 0) {
                 continue;
             }
-            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_04 : z0;
-            if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
+            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mUnk_04 : noMapId;
+            if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
-            if (e->mUnk_02 != 0 && (b->func_02002290() == 3 || b->func_02002290() == 4)) {
-                if (e->mUnk_02 >= 0x4000) {
-                    r = e->mUnk_02 == b->mUnk_478 ? 1 : z1;
+            if (entry->mPokemonId != 0 && (character->func_02002290() == 3 || character->func_02002290() == 4)) {
+                if (entry->mPokemonId >= 0x4000) {
+                    isMatch = entry->mPokemonId == character->mUnk_478 ? 1 : noPokemonOwnIdMatch;
                 } else {
-                    r = e->mUnk_02 == b->func_020022a4() ? 1 : z2;
+                    isMatch = entry->mPokemonId == character->func_020022a4() ? 1 : noPokemonIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_00 != 0 && b->func_02002290() == 5) {
-                if (e->mUnk_00 >= 0x4000) {
-                    r = e->mUnk_00 == b->mUnk_478 ? 1 : z3;
+            if (entry->mYakumonoId != 0 && character->func_02002290() == 5) {
+                if (entry->mYakumonoId >= 0x4000) {
+                    isMatch = entry->mYakumonoId == character->mUnk_478 ? 1 : noYakumonoOwnIdMatch;
                 } else {
-                    r = e->mUnk_00 == b->func_020022a4() ? 1 : z4;
+                    isMatch = entry->mYakumonoId == character->func_020022a4() ? 1 : noYakumonoIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_0e == 0 || e->mUnk_0e != b->mUnk_478) {
+            if (entry->mUnk_0e == 0 || entry->mUnk_0e != character->mUnk_478) {
                 continue;
             }
         L_match:
-            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
-                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
-                return e->mUnk_06;
+            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
+                CheckCondition(gMissionState, &entry->mSecondCondition) &&
+                CheckCondition(gMissionState, &entry->mThirdCondition) &&
+                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                return entry->mMessageId;
             }
         }
     }
     return 0;
 }
 
-s32 func_0201aa88(Unk020f18b4 *a, Character *b) {
+s32 func_0201aa88(Unk020f18b4 *data, Character *character) {
     s32 i;
-    s32 z0 = 0;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 z4 = 0;
-    s32 r;
-    s32 t;
-    Unk0201a654B *e;
+    s32 noMapId = 0;
+    s32 noPokemonOwnIdMatch = 0;
+    s32 noPokemonIdMatch = 0;
+    s32 noYakumonoOwnIdMatch = 0;
+    s32 noYakumonoIdMatch = 0;
+    s32 isMatch;
+    s32 mapId;
+    YakuMessageEntry *entry;
 
-    if (b != 0 && a->mUnk_134 != 0 && a->mUnk_134->mUnk_2c != 0) {
-        e = a->mUnk_134->mUnk_08;
-        for (i = 0; i < a->mUnk_134->mUnk_2c; i++, e++) {
-            if (e->mUnk_0a == 0) {
+    if (character != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
+        entry = data->mLoadedData->mUnk_08;
+        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+            if (entry->mUnk_0a == 0) {
                 continue;
             }
-            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_04 : z0;
-            if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
+            mapId = character->MapAccess::mUnk_00 != 0 ? character->MapAccess::mUnk_00->mUnk_04 : noMapId;
+            if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
-            if (e->mUnk_02 != 0 && (b->func_02002290() == 3 || b->func_02002290() == 4)) {
-                if (e->mUnk_02 >= 0x4000) {
-                    r = e->mUnk_02 == b->mUnk_478 ? 1 : z1;
+            if (entry->mPokemonId != 0 && (character->func_02002290() == 3 || character->func_02002290() == 4)) {
+                if (entry->mPokemonId >= 0x4000) {
+                    isMatch = entry->mPokemonId == character->mUnk_478 ? 1 : noPokemonOwnIdMatch;
                 } else {
-                    r = e->mUnk_02 == b->func_020022a4() ? 1 : z2;
+                    isMatch = entry->mPokemonId == character->func_020022a4() ? 1 : noPokemonIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_00 != 0 && b->func_02002290() == 5) {
-                if (e->mUnk_00 >= 0x4000) {
-                    r = e->mUnk_00 == b->mUnk_478 ? 1 : z3;
+            if (entry->mYakumonoId != 0 && character->func_02002290() == 5) {
+                if (entry->mYakumonoId >= 0x4000) {
+                    isMatch = entry->mYakumonoId == character->mUnk_478 ? 1 : noYakumonoOwnIdMatch;
                 } else {
-                    r = e->mUnk_00 == b->func_020022a4() ? 1 : z4;
+                    isMatch = entry->mYakumonoId == character->func_020022a4() ? 1 : noYakumonoIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_0e == 0 || e->mUnk_0e != b->mUnk_478) {
+            if (entry->mUnk_0e == 0 || entry->mUnk_0e != character->mUnk_478) {
                 continue;
             }
         L_match:
-            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
-                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
-                return e->mUnk_0a;
+            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
+                CheckCondition(gMissionState, &entry->mSecondCondition) &&
+                CheckCondition(gMissionState, &entry->mThirdCondition) &&
+                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                return entry->mUnk_0a;
             }
         }
     }
     return 0;
 }
 
-s32 func_0201a92c(Unk020f18b4 *a, Yakumono *b) {
+s32 func_0201a92c(Unk020f18b4 *data, Yakumono *yakumono) {
     s32 i;
-    s32 z0 = 0;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 z4 = 0;
-    s32 r;
-    s32 t;
-    Unk0201a654B *e;
+    s32 noMapId = 0;
+    s32 noPokemonOwnIdMatch = 0;
+    s32 noPokemonIdMatch = 0;
+    s32 noYakumonoOwnIdMatch = 0;
+    s32 noYakumonoIdMatch = 0;
+    s32 isMatch;
+    s32 mapId;
+    YakuMessageEntry *entry;
 
-    if (b != 0 && a->mUnk_134 != 0 && a->mUnk_134->mUnk_2c != 0) {
-        e = a->mUnk_134->mUnk_08;
-        for (i = 0; i < a->mUnk_134->mUnk_2c; i++, e++) {
-            if (e->mUnk_0c == 0) {
+    if (yakumono != 0 && data->mLoadedData != 0 && data->mLoadedData->mUnk_2c != 0) {
+        entry = data->mLoadedData->mUnk_08;
+        for (i = 0; i < data->mLoadedData->mUnk_2c; i++, entry++) {
+            if (entry->mUnk_0c == 0) {
                 continue;
             }
-            t = b->MapAccess::mUnk_00 != 0 ? b->MapAccess::mUnk_00->mUnk_04 : z0;
-            if (e->mUnk_04 != 0 && e->mUnk_04 != t) {
+            mapId = yakumono->MapAccess::mUnk_00 != 0 ? yakumono->MapAccess::mUnk_00->mUnk_04 : noMapId;
+            if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
-            if (e->mUnk_02 != 0 && (b->func_02002290() == 3 || b->func_02002290() == 4)) {
-                if (e->mUnk_02 >= 0x4000) {
-                    r = e->mUnk_02 == b->mUnk_478 ? 1 : z1;
+            if (entry->mPokemonId != 0 && (yakumono->func_02002290() == 3 || yakumono->func_02002290() == 4)) {
+                if (entry->mPokemonId >= 0x4000) {
+                    isMatch = entry->mPokemonId == yakumono->mUnk_478 ? 1 : noPokemonOwnIdMatch;
                 } else {
-                    r = e->mUnk_02 == b->func_020022a4() ? 1 : z2;
+                    isMatch = entry->mPokemonId == yakumono->func_020022a4() ? 1 : noPokemonIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_00 != 0 && b->func_02002290() == 5) {
-                if (e->mUnk_00 >= 0x4000) {
-                    r = e->mUnk_00 == b->mUnk_478 ? 1 : z3;
+            if (entry->mYakumonoId != 0 && yakumono->func_02002290() == 5) {
+                if (entry->mYakumonoId >= 0x4000) {
+                    isMatch = entry->mYakumonoId == yakumono->mUnk_478 ? 1 : noYakumonoOwnIdMatch;
                 } else {
-                    r = e->mUnk_00 == b->func_020022a4() ? 1 : z4;
+                    isMatch = entry->mYakumonoId == yakumono->func_020022a4() ? 1 : noYakumonoIdMatch;
                 }
-                if (r != 0) {
+                if (isMatch != 0) {
                     goto L_match;
                 }
             }
-            if (e->mUnk_0e == 0 || e->mUnk_0e != b->mUnk_478) {
+            if (entry->mUnk_0e == 0 || entry->mUnk_0e != yakumono->mUnk_478) {
                 continue;
             }
         L_match:
-            if (CheckCondition(gMissionState, &e->mUnk_10) && CheckCondition(gMissionState, &e->mUnk_1c) &&
-                CheckCondition(gMissionState, &e->mUnk_28) && CheckCondition(gMissionState, &e->mUnk_34)) {
-                return e->mUnk_0c;
+            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
+                CheckCondition(gMissionState, &entry->mSecondCondition) &&
+                CheckCondition(gMissionState, &entry->mThirdCondition) &&
+                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                return entry->mUnk_0c;
             }
         }
     }
     return 0;
 }
 
-s32 func_0201a904(Unk020f18b4 *a, s32 b, s32 c, char *d, char *e, char *f) {
-    func_020d59ac(d, data_020e5220);
-    func_020d59ac(e, data_020e5220);
-    func_020d59ac(f, data_020e5220);
+s32 func_0201a904(Unk020f18b4 *data, s32 b, s32 c, char *path, char *scriptPath, char *paramPath) {
+    func_020d59ac(path, gEmptyPathString);
+    func_020d59ac(scriptPath, gEmptyPathString);
+    func_020d59ac(paramPath, gEmptyPathString);
     return 1;
 }
 
-s32 func_0201a8a8(Unk020f18b4 *a, s32 b, s32 c, s32 d) {
-    char e[64];
-    char f[64];
-    char g[64];
-    char h[64];
-    char i[64];
-    char j[64];
+BOOL func_0201a8a8(Unk020f18b4 *data, s32 b, s32 c, s32 d) {
+    char path[64];
+    char scriptPath[64];
+    char paramPath[64];
+    char otherPath[64];
+    char otherScriptPath[64];
+    char otherParamPath[64];
 
-    func_0201a904(a, b, c, e, f, g);
-    func_0201a904(a, b, d, h, i, j);
-    return func_020d580c(e, h) != 0 || func_020d580c(f, i) != 0 || func_020d580c(g, j) != 0;
+    func_0201a904(data, b, c, path, scriptPath, paramPath);
+    func_0201a904(data, b, d, otherPath, otherScriptPath, otherParamPath);
+    return func_020d580c(path, otherPath) != 0 || func_020d580c(scriptPath, otherScriptPath) != 0 ||
+           func_020d580c(paramPath, otherParamPath) != 0;
 }
 
-void func_0201a7d8(Unk020f18b4 *a) {
-    DeliveryMission *p = gGameData->mDeliveryMissions.mUnk_00;
+// The seven delivery entries go into scenario list slots 57 to 63
+void CopyDeliveriesToScenarioList(Unk020f18b4 *data) {
+    DeliveryMission *deliveries = gGameData->mDeliveryMissions.mUnk_00;
     s32 i;
     for (i = 0; i < 7; i++) {
-        a->mUnk_144[i + 57] = *(Unk0201a654A *) &p[i];
+        data->mScenarioList[i + 57] = *(ScenarioListEntry *) &deliveries[i];
     }
 }
 
-s32 func_0201a7b0(s64 a) {
-    s64 b = (a >> 9) / 32;
-    if ((u64) b > 0x7fffffff) {
+s32 func_0201a7b0(s64 value) {
+    s64 result = (value >> 9) / 32;
+    if ((u64) result > 0x7fffffff) {
         return 0x7fffffff;
     }
-    return b;
+    return result;
 }
 
-s32 func_0201a788(s64 a) {
-    s64 b = (a >> 9) / 48;
-    if ((u64) b > 0x7fffffff) {
+s32 func_0201a788(s64 value) {
+    s64 result = (value >> 9) / 48;
+    if ((u64) result > 0x7fffffff) {
         return 0x7fffffff;
     }
-    return b;
+    return result;
 }
 
-s32 func_0201a764(s64 a) {
-    return (u64) ((a >> 12) * 62) / 0xa00;
+s32 func_0201a764(s64 value) {
+    return (u64) ((value >> 12) * 62) / 0xa00;
 }
 
-void func_0201a74c(Unk02014c24M *a) {
-    MI_CpuFill8(a, 0, 0x4fc);
-    a->mUnk_000 = 0;
+void ClearStoredPlayStats(Unk02014c24M *stored) {
+    MI_CpuFill8(stored, 0, 0x4fc);
+    stored->mUnk_000 = 0;
 }
 
-void func_0201a6cc(PlayStats *a, SaveData *b) {
-    RefreshAllTotalStats(a);
-    b->mUnk_07bc.mUnk_000 = 1;
-    MI_CpuCopy8(a, &b->mUnk_07bc.mUnk_004, 0xac);
-    MI_CpuCopy8(a->mUnk_ac, &b->mUnk_07bc.mUnk_0b0, 0x4c);
-    MI_CpuCopy8(a->mUnk_f8, &b->mUnk_07bc.mUnk_0fc, 0x358);
-    MI_CpuCopy8(a->mUnk_450, &b->mUnk_07bc.mUnk_454, 0x74);
-    MI_CpuCopy8(a->mUnk_4c4, &b->mUnk_07bc.mUnk_4c8, 0x31);
+void SavePlayStats(PlayStats *stats, SaveData *save) {
+    RefreshAllTotalStats(stats);
+    save->mUnk_07bc.mUnk_000 = 1;
+    MI_CpuCopy8(stats, &save->mUnk_07bc.mUnk_004, 0xac);
+    MI_CpuCopy8(stats->mUnk_ac, &save->mUnk_07bc.mUnk_0b0, 0x4c);
+    MI_CpuCopy8(stats->mUnk_f8, &save->mUnk_07bc.mUnk_0fc, 0x358);
+    MI_CpuCopy8(stats->mUnk_450, &save->mUnk_07bc.mUnk_454, 0x74);
+    MI_CpuCopy8(stats->mUnk_4c4, &save->mUnk_07bc.mUnk_4c8, 0x31);
 }
 
-void func_0201a654(PlayStats *a, SaveData *b) {
-    MI_CpuCopy8(&b->mUnk_07bc.mUnk_004, a, 0xac);
-    MI_CpuCopy8(&b->mUnk_07bc.mUnk_0b0, a->mUnk_ac, 0x4c);
-    MI_CpuCopy8(&b->mUnk_07bc.mUnk_0fc, a->mUnk_f8, 0x358);
-    MI_CpuCopy8(&b->mUnk_07bc.mUnk_454, a->mUnk_450, 0x74);
-    MI_CpuCopy8(&b->mUnk_07bc.mUnk_4c8, a->mUnk_4c4, 0x31);
-    RefreshAllTotalStats(a);
+void LoadPlayStats(PlayStats *stats, SaveData *save) {
+    MI_CpuCopy8(&save->mUnk_07bc.mUnk_004, stats, 0xac);
+    MI_CpuCopy8(&save->mUnk_07bc.mUnk_0b0, stats->mUnk_ac, 0x4c);
+    MI_CpuCopy8(&save->mUnk_07bc.mUnk_0fc, stats->mUnk_f8, 0x358);
+    MI_CpuCopy8(&save->mUnk_07bc.mUnk_454, stats->mUnk_450, 0x74);
+    MI_CpuCopy8(&save->mUnk_07bc.mUnk_4c8, stats->mUnk_4c4, 0x31);
+    RefreshAllTotalStats(stats);
 }

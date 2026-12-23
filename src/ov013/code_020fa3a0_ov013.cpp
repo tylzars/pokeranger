@@ -5457,7 +5457,7 @@ FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
             } else {
                 if (e != 0) {
                     mUnk_bc34->mUnk_2a = 0;
-                    if (func_ov013_02106fa0(mUnk_bc38, 12)) {
+                    if (DoesTextMatchDigest(mUnk_bc38, 12)) {
                         func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50050));
                         mUnk_bd6e = 6;
                         mUnk_bd60 = 10;

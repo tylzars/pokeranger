@@ -327,7 +327,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
         negated = condition->mCommand.mKind == 8 ? 1 : 0;
         switch (condition->mCommand.mVariant - 39) {
             case 0:
-                for (species = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mUnk_22,
+                for (species = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo,
                     indexOrSpecies = 0;
                      indexOrSpecies < 32; indexOrSpecies++) {
                     if (species == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
@@ -341,7 +341,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 1:
                 otherSpecies = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
-                                   .mRecord->mUnk_22;
+                                   .mRecord->mSpeciesNo;
                 character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && otherSpecies == character->func_020022cc()) {
@@ -380,7 +380,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 4:
                 removedCount = 0;
-                removedSpecies = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mUnk_22;
+                removedSpecies = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo;
                 for (indexOrSpecies = 0; indexOrSpecies < 32; indexOrSpecies++) {
                     if (removedSpecies == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
                         trial->mRemovedRecords[indexOrSpecies].mUnk_08 != 0) {
@@ -412,7 +412,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
             case 9:
                 activeCount = 0;
                 species = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
-                              .mRecord->mUnk_22;
+                              .mRecord->mSpeciesNo;
                 character = (Pokemon *) *trial->mMap->func_v10();
                 for (; character != NULL; character = character->mNext) {
                     if (character->mKind != 3 && (character->mCharacterFlags & 0x10) != 0 &&

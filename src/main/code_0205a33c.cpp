@@ -126,7 +126,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         if (spawn->mCharacterId != 0) {
             object->mUnk_478 = spawn->mCharacterId;
         }
-        value = func_0201ad40(gMissionData, object);
+        value = FindYakuScriptId(gMissionData, object);
         if (value > 0) {
             SetCharacterScript(data_020f1884, object, value);
         }

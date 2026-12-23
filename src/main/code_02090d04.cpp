@@ -71,7 +71,7 @@ void Yakumono::func_020024ac(HitArea *area) {
         }
         if (isSelfSpawning != FALSE) {
             if ((mHitTypeBits & area->mKindBits) != 0) {
-                func_02093e28(this);
+                StartYakumonoSpawnAction(this);
             }
         }
     }
@@ -84,7 +84,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     s32 i;
     yakumono->mUnk_69c = pokemon->func_020022a4();
     for (i = 0; i < 8; i++) {
-        yakumono->mAbilityObjDescs[i] = pokemon->func_02005400(data_020eba74[i]);
+        yakumono->mAbilityObjDescs[i] = pokemon->func_02005400(gCharacterObjDescNames[i]);
     }
     yakumono->mSecondBillboard = CreateBillboard(gBillboardPool, yakumono->mAbilityObjDescs[0]);
     SetBillboardColor(yakumono->mSecondBillboard, 0x7fff);

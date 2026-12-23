@@ -25,122 +25,125 @@
 
 enum Unk020a3c78B { Unk020a3c78B_0 };
 
-struct Unk020a3c78A {
+struct ScreenPixel {
     s32 x;
     s32 y;
 };
 
-static inline s32 func_020a3c78_inline2(Unk020a3c78A a, s32 &f) {
-    if (a.x >= 0 && a.x < 0x100 && a.y >= 0 && a.y < 192) {
-        f = 1;
+static inline s32 SetFlagIfOnScreen(ScreenPixel pixel, s32 &flag) {
+    if (pixel.x >= 0 && pixel.x < 0x100 && pixel.y >= 0 && pixel.y < 192) {
+        flag = 1;
     }
-    return f;
+    return flag;
 }
 
-static inline Unk020a3c78A func_020a3c78_inline(Unk020a3c78B y, s32 x) {
-    Unk020a3c78A t;
-    t.x = x + 128;
-    t.y = (s32) y + 96;
-    return t;
+static inline ScreenPixel MakeScreenPixel(Unk020a3c78B y, s32 x) {
+    ScreenPixel pixel;
+    pixel.x = x + 128;
+    pixel.y = (s32) y + 96;
+    return pixel;
 }
 
-s32 ScriptThread::func_020a3fec(s32) {
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        s32 a = o->vfunc_138() + 0x3244;
-        Vec3 v;
-        __clear(&v, 12);
-        s32 c;
-        if (a >= 0) {
-            c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+// Walks the character to the point two units behind its heading
+s32 ScriptThread::ScriptWalkCharacterBack(s32) {
+    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    if (character != 0) {
+        s32 heading = character->vfunc_138() + 0x3244;
+        Vec3 direction;
+        __clear(&direction, 12);
+        s32 sine;
+        if (heading >= 0) {
+            sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        v.x = -c;
-        if (a < 0) {
-            a = -a;
+        direction.x = -sine;
+        if (heading < 0) {
+            heading = -heading;
         }
-        v.z = -gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 w = *o->vfunc_130();
-        w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
-        w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        SetWalkControl(data_020f1884, o, &w);
-        o->mUnk_418 = o->mUnk_418 | 2;
+        direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 goal = *character->vfunc_130();
+        goal.x = goal.x + (s32) (((s64) direction.x * 0x2000 + 0x800) >> 12);
+        goal.z = goal.z + (s32) (((s64) direction.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(data_020f1884, character, &goal);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a3ed0(s32) {
-    Unk02003260A *o = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    if (o != 0) {
-        s32 a = o->vfunc_138();
-        Vec3 v;
-        __clear(&v, 12);
-        s32 c;
-        if (a >= 0) {
-            c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+// Walks the character two units ahead along its heading
+s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
+    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    if (character != 0) {
+        s32 heading = character->vfunc_138();
+        Vec3 direction;
+        __clear(&direction, 12);
+        s32 sine;
+        if (heading >= 0) {
+            sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        v.x = -c;
-        if (a < 0) {
-            a = -a;
+        direction.x = -sine;
+        if (heading < 0) {
+            heading = -heading;
         }
-        v.z = -gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 w = *o->vfunc_130();
-        w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
-        w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
-        SetWalkControl(data_020f1884, o, &w);
-        o->mUnk_418 = o->mUnk_418 | 2;
+        direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        Vec3 goal = *character->vfunc_130();
+        goal.x = goal.x + (s32) (((s64) direction.x * 0x2000 + 0x800) >> 12);
+        goal.z = goal.z + (s32) (((s64) direction.z * 0x2000 + 0x800) >> 12);
+        SetWalkControl(data_020f1884, character, &goal);
+        character->mUnk_418 = character->mUnk_418 | 2;
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a3e98(s32) {
-    Unk02003260A *q = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    if (q != 0) {
-        if (q->vfunc_b0() == 0) {
+// The script stays on this command until the control is done
+s32 ScriptThread::ScriptWaitCharacterControl(s32) {
+    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    if (character != 0) {
+        if (character->vfunc_b0() == 0) {
             return 1;
         }
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a3e64(s32) {
-    Unk02003260A *q = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    if (q != 0) {
-        func_02002e00(data_020f1884, q);
+s32 ScriptThread::ScriptSetCharacterControlWait(s32) {
+    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    if (character != 0) {
+        func_02002e00(data_020f1884, character);
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a3e20(s32) {
-    Unk02003260A *q = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    if (q != 0) {
-        q->mUnk_418 = q->mUnk_418 | 0x200000;
-        func_02004150((Character *) q, 1);
+s32 ScriptThread::ScriptHideCharacter(s32) {
+    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    if (character != 0) {
+        character->mUnk_418 = character->mUnk_418 | 0x200000;
+        func_02004150((Character *) character, 1);
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a3ddc(s32) {
-    Unk02003260A *q = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    if (q != 0) {
-        q->mUnk_418 = q->mUnk_418 & 0xffdfffff;
-        func_02004150((Character *) q, 0);
+s32 ScriptThread::ScriptShowCharacter(s32) {
+    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    if (character != 0) {
+        character->mUnk_418 = character->mUnk_418 & 0xffdfffff;
+        func_02004150((Character *) character, 0);
     }
     return 3;
 }
 
-s32 ScriptThread::func_020a3d48(s32) {
-    Unk02003260A *q = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    if (q != 0) {
-        if (q->vfunc_08() == 3 || q->vfunc_08() == 4) {
-            s32 v = q->vfunc_d4();
-            mUnk_34[++mStackTop] = v;
+s32 ScriptThread::ScriptIsCharacterHidden(s32) {
+    Unk02003260A *character = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    if (character != 0) {
+        if (character->vfunc_08() == 3 || character->vfunc_08() == 4) {
+            s32 isHidden = character->vfunc_d4();
+            mUnk_34[++mStackTop] = isHidden;
         } else {
-            s32 v = (q->mUnk_418 & 0xe000) != 0 ? 1 : 0;
-            mUnk_34[++mStackTop] = v;
+            s32 isHidden = (character->mUnk_418 & 0xe000) != 0 ? 1 : 0;
+            mUnk_34[++mStackTop] = isHidden;
         }
     } else {
         mUnk_34[++mStackTop] = 0;
@@ -148,18 +151,19 @@ s32 ScriptThread::func_020a3d48(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_020a3c78(s32) {
-    s32 x = mUnk_34[mStackTop--];
-    s32 f = 0;
-    Unk02003260A *q = func_02003758(data_020f1884, x);
-    if (q != 0 && (q->mUnk_418 & 0xe000) == 0) {
-        Map *r = q->mUnk_2f8;
-        Vec3 *v = q->vfunc_130();
-        func_020a3c78_inline2(func_020a3c78_inline((Unk020a3c78B) (((v->z - r->mUnk_1a10.z - r->mUnk_19ec.z) >> 9) -
-                                                                   ((v->y - r->mUnk_1a10.y - r->mUnk_19ec.y) >> 9)),
-                                                   ((v->x - r->mUnk_1a10.x - r->mUnk_19ec.x) >> 9)),
-                              f);
+// Pushes 1 when the character is not hidden and its position is inside the screen
+s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
+    s32 characterId = mUnk_34[mStackTop--];
+    s32 isOnScreen = 0;
+    Unk02003260A *character = func_02003758(data_020f1884, characterId);
+    if (character != 0 && (character->mUnk_418 & 0xe000) == 0) {
+        Map *map = character->mUnk_2f8;
+        Vec3 *position = character->vfunc_130();
+        SetFlagIfOnScreen(MakeScreenPixel((Unk020a3c78B) (((position->z - map->mUnk_1a10.z - map->mUnk_19ec.z) >> 9) -
+                                                          ((position->y - map->mUnk_1a10.y - map->mUnk_19ec.y) >> 9)),
+                                          ((position->x - map->mUnk_1a10.x - map->mUnk_19ec.x) >> 9)),
+                          isOnScreen);
     }
-    mUnk_34[++mStackTop] = f;
+    mUnk_34[++mStackTop] = isOnScreen;
     return 3;
 }

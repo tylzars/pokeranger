@@ -144,7 +144,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         if (slot->mCharacterSpawn->mCharacterId != 0) {
             object->mUnk_478 = slot->mCharacterSpawn->mCharacterId;
         }
-        scriptId = func_0201ad40(gMissionData, object);
+        scriptId = FindYakuScriptId(gMissionData, object);
         if (scriptId == 0) {
             scriptId = slot->mCharacterSpawn->mScriptId;
         }

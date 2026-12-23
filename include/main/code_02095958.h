@@ -23,7 +23,7 @@ struct MapObjectRecordView {
     /* 02 */ s16 mIndex;
     /* 04 */ s32 mYakumonoId;
     /* 08 */ s32 mYakumonoStatus;
-    /* 0c */ s16 mUnk_0c;
+    /* 0c */ s16 mSpawnId;
     /* 0e */ u8 pad_0e[2];
 };
 
@@ -32,7 +32,7 @@ struct CopiedMapObjectRecord {
     /* 04 */ s32 mYakumonoId;
     /* 08 */ s16 mMapId;
     /* 0a */ s16 mIndex;
-    /* 0c */ s16 mUnk_0c;
+    /* 0c */ s16 mSpawnId;
     /* 0e */ u8 pad_0e[2];
 };
 

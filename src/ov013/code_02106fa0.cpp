@@ -4,39 +4,40 @@
 #include "hash_digest_and_scan_match.h"
 #include "cpu_copy_fill_2.h"
 
-static u8 data_ov013_021083c0[][20] = {
+static u8 gTextDigests[][20] = {
     {0x01, 0x8e, 0xba, 0x1f, 0x6c, 0x71, 0x73, 0x3c, 0x99, 0x10,
      0x39, 0x10, 0x35, 0x47, 0xe3, 0x82, 0x08, 0xad, 0xf2, 0x91},
 };
 
-s32 func_ov013_02106fa0(u16 *a, u32 b) {
+// Compares the digest of the text with the stored ones
+BOOL DoesTextMatchDigest(u16 *text, u32 length) {
     u32 i;
     u32 j;
     u32 k;
-    s32 r;
-    u8 *p;
-    u8 *q;
-    p = (u8 *) AllocBlock(20);
-    MI_CpuFill8(p, 0xff, 20);
-    for (i = 0; i < b; i++) {
-        p[i] = a[i];
+    s32 isMatch;
+    u8 *padded;
+    u8 *digest;
+    padded = (u8 *) AllocBlock(20);
+    MI_CpuFill8(padded, 0xff, 20);
+    for (i = 0; i < length; i++) {
+        padded[i] = text[i];
     }
-    q = (u8 *) AllocBlock(20);
-    ComputeHashDigest(q, p, 20);
-    r = 0;
+    digest = (u8 *) AllocBlock(20);
+    ComputeHashDigest(digest, padded, 20);
+    isMatch = 0;
     for (j = 0; j < 1; j++) {
-        r = 1;
+        isMatch = 1;
         for (k = 0; k < 20; k++) {
-            if (q[k] != data_ov013_021083c0[j][k]) {
-                r = 0;
+            if (digest[k] != gTextDigests[j][k]) {
+                isMatch = 0;
                 break;
             }
         }
-        if (r != 0) {
+        if (isMatch != 0) {
             break;
         }
     }
-    FreeBlock(q);
-    FreeBlock(p);
-    return r;
+    FreeBlock(digest);
+    FreeBlock(padded);
+    return isMatch;
 }

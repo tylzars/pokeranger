@@ -51,42 +51,46 @@ inline MapFgmHandle::~MapFgmHandle() {
     RemoveMapFgmHandleFromList(this);
 }
 
-static char data_020eb95c[] = "standObjDesc";
-static char data_020eb938[] = "pushObjDesc";
-static char data_020eb92c[] = "cut2ObjDesc";
-static char data_020eb950[] = "pukaObjDesc";
-static char data_020eb96c[] = "shakeObjDesc";
-static char data_020eb914[] = "boroObjDesc";
-static char data_020eb97c[] = "aliveObjDesc";
-static char data_020eb920[] = "cut1ObjDesc";
-static char data_020eb9bc[] = "actionObjDesc";
-static char data_020eb98c[] = "breakObjDesc";
-static char data_020eba0c[] = "attack1ObjDesc";
-static char data_020eb99c[] = "hoverObjDesc";
-static char data_020eb9ac[] = "sleepObjDesc";
-static char data_020eb9cc[] = "dislikeObjDesc";
-static char data_020eb9dc[] = "action2ObjDesc";
-static char data_020eb9ec[] = "action3ObjDesc";
-static char data_020eb9fc[] = "abilityObjDesc";
-char *data_020eba74[8] = {data_020eb95c,          "stand_abilityObjDesc", data_020eb9fc, data_020eb9fc,
-                          "ability_standObjDesc", "stand_hoverObjDesc",   data_020eb99c, "hover_standObjDesc"};
-static const Unk020054e0B data_020de4b0[19] = {
-    {0, data_020eb95c},  {1, data_020eb96c},  {2, data_020eb920},  {3, data_020eb92c},  {4, data_020eb97c},
-    {5, data_020eb938},  {6, data_020eb98c},  {7, data_020eb9bc},  {8, data_020eb9bc},  {9, data_020eb99c},
-    {10, data_020eba0c}, {11, data_020eb914}, {12, data_020eb950}, {13, data_020eb9ac}, {14, data_020eb9cc},
-    {15, data_020eb9dc}, {16, data_020eb9dc}, {17, data_020eb9ec}, {18, data_020eb9ec},
+static char gYakumonoStandObjDescName[] = "standObjDesc";
+static char gYakumonoPushObjDescName[] = "pushObjDesc";
+static char gYakumonoCut2ObjDescName[] = "cut2ObjDesc";
+static char gYakumonoPukaObjDescName[] = "pukaObjDesc";
+static char gYakumonoShakeObjDescName[] = "shakeObjDesc";
+static char gYakumonoBoroObjDescName[] = "boroObjDesc";
+static char gYakumonoAliveObjDescName[] = "aliveObjDesc";
+static char gYakumonoCut1ObjDescName[] = "cut1ObjDesc";
+static char gYakumonoActionObjDescName[] = "actionObjDesc";
+static char gYakumonoBreakObjDescName[] = "breakObjDesc";
+static char gYakumonoAttack1ObjDescName[] = "attack1ObjDesc";
+static char gYakumonoHoverObjDescName[] = "hoverObjDesc";
+static char gYakumonoSleepObjDescName[] = "sleepObjDesc";
+static char gYakumonoDislikeObjDescName[] = "dislikeObjDesc";
+static char gYakumonoAction2ObjDescName[] = "action2ObjDesc";
+static char gYakumonoAction3ObjDescName[] = "action3ObjDesc";
+static char gYakumonoAbilityObjDescName[] = "abilityObjDesc";
+char *gCharacterObjDescNames[8] = {gYakumonoStandObjDescName,   "stand_abilityObjDesc", gYakumonoAbilityObjDescName,
+                                   gYakumonoAbilityObjDescName, "ability_standObjDesc", "stand_hoverObjDesc",
+                                   gYakumonoHoverObjDescName,   "hover_standObjDesc"};
+static const Unk020054e0B gYakumonoObjDescNames[19] = {
+    {0, gYakumonoStandObjDescName},    {1, gYakumonoShakeObjDescName},    {2, gYakumonoCut1ObjDescName},
+    {3, gYakumonoCut2ObjDescName},     {4, gYakumonoAliveObjDescName},    {5, gYakumonoPushObjDescName},
+    {6, gYakumonoBreakObjDescName},    {7, gYakumonoActionObjDescName},   {8, gYakumonoActionObjDescName},
+    {9, gYakumonoHoverObjDescName},    {10, gYakumonoAttack1ObjDescName}, {11, gYakumonoBoroObjDescName},
+    {12, gYakumonoPukaObjDescName},    {13, gYakumonoSleepObjDescName},   {14, gYakumonoDislikeObjDescName},
+    {15, gYakumonoAction2ObjDescName}, {16, gYakumonoAction2ObjDescName}, {17, gYakumonoAction3ObjDescName},
+    {18, gYakumonoAction3ObjDescName},
 };
 
-Unk020935ecB *func_02095104(Map *a, s32 b) {
-    if (a != 0 && a->mUnk_19e4 != 0) {
-        return (Unk020935ecB *) GetObjectSpawn(a->mUnk_19e4, b);
+MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId) {
+    if (map != 0 && map->mUnk_19e4 != 0) {
+        return (MapObjectSpawnView *) GetObjectSpawn(map->mUnk_19e4, spawnId);
     }
     return 0;
 }
 
-s32 func_020950cc(Map *a, s32 b) {
-    if (b != -1 && a->mUnk_19e4 != 0) {
-        return IsYakumonoSpawn(a->mUnk_19e4, b);
+s32 IsMapSpawnYakumono(Map *map, s32 spawnId) {
+    if (spawnId != -1 && map->mUnk_19e4 != 0) {
+        return IsYakumonoSpawn(map->mUnk_19e4, spawnId);
     }
     return 0;
 }
@@ -96,28 +100,28 @@ inline Shadow::Shadow(s32 a) {
 }
 
 inline YakumonoCommandRunner::YakumonoCommandRunner() {
-    func_0209587c(this);
+    ResetYakumonoCommands(this);
 }
 
-static inline int func_02094888_inline(const Yakumono *a) {
-    int r = 0;
-    YakumonoListEntry *p = a->mListEntry;
-    if (p != 0) {
-        if (p->mAutoReacts != 0) {
-            r = 1;
+static inline int IsInitSelfSpawning(const Yakumono *yakumono) {
+    int result = 0;
+    YakumonoListEntry *info = yakumono->mListEntry;
+    if (info != 0) {
+        if (info->mAutoReacts != 0) {
+            result = 1;
         }
     }
-    return r;
+    return result;
 }
 
 enum Unk02094888A { Unk02094888A_0 };
 
-static inline YakumonoListEntry *func_02094888_inline2(YakumonoCsv *a, Unk02094888A b) {
-    return a->mYakumonoList[b].mEntry;
+static inline YakumonoListEntry *func_02094888_inline2(YakumonoCsv *csv, Unk02094888A index) {
+    return csv->mYakumonoList[index].mEntry;
 }
 
-static inline Unk020f4734B *func_02094888_inline3(YakumonoCsv *a, Unk02094888A b) {
-    return &a->mYakumono[b];
+static inline Unk020f4734B *func_02094888_inline3(YakumonoCsv *csv, Unk02094888A index) {
+    return &csv->mYakumono[index];
 }
 
 Yakumono::Yakumono(Unk02040018R *b, Map *c)
@@ -182,8 +186,8 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
         }
     }
     if (d != 0) {
-        if (func_020054e0((CachedDataFileRef *) &mUnk_45c, d, data_020de4b0, 19, func_020023fc()) == 0) {
-            func_020054e0((CachedDataFileRef *) &mUnk_45c, "kanban.dat", data_020de4b0, 19, func_020023fc());
+        if (func_020054e0((CachedDataFileRef *) &mUnk_45c, d, gYakumonoObjDescNames, 19, func_020023fc()) == 0) {
+            func_020054e0((CachedDataFileRef *) &mUnk_45c, "kanban.dat", gYakumonoObjDescNames, 19, func_020023fc());
         }
         Unk02007048B **q = func_020023fc();
         func_02005450(this, q, 19, 1);
@@ -227,7 +231,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     }
     func_02002494(0x3244);
     mUnk_3dc = 0x6488;
-    func_02094104(this);
+    InitYakumonoSegmentChain(this);
     mCharacterFlags = mCharacterFlags | 0x10;
     CollCommon::mFlags &= ~COLLISION_FLAG_ENABLED;
     mHitEnabled = 0;
@@ -248,7 +252,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
             }
         }
     }
-    if (func_02094888_inline(this)) {
+    if (IsInitSelfSpawning(this)) {
         mAutoReactTimer = RandomBelow(&data_020f44bc->mUnk_04, 300) + 300;
     }
     if (mListEntry != 0) {
@@ -350,7 +354,7 @@ Yakumono::~Yakumono() {
             OverrideYakumonoCells(q);
         }
     }
-    func_0209587c(&mCommandRunner);
+    ResetYakumonoCommands(&mCommandRunner);
 }
 
 s32 Yakumono::func_020043f4(Vec3 *a, s32 b) {
@@ -366,17 +370,17 @@ s32 Yakumono::func_020043f4(Vec3 *a, s32 b) {
     return 1;
 }
 
-Vec3 *func_02094474(Yakumono *a) {
-    if (func_020942a0(a) == 0) {
-        return &a->mUnk_384;
+Vec3 *GetYakumonoMovePosition(Yakumono *yakumono) {
+    if (HasYakumonoSegmentChain(yakumono) == 0) {
+        return &yakumono->mUnk_384;
     }
-    return GetOldestTrailPoint(a->mSegmentChain);
+    return GetOldestTrailPoint(yakumono->mSegmentChain);
 }
 
-void func_0209442c(Yakumono *a, Vec3 *b) {
-    if (func_020942a0(a)) {
-        ExtendTrailOldEndTo(a->mSegmentChain, b);
+void SetYakumonoMovePosition(Yakumono *yakumono, Vec3 *position) {
+    if (HasYakumonoSegmentChain(yakumono)) {
+        ExtendTrailOldEndTo(yakumono->mSegmentChain, position);
     } else {
-        a->func_02002474(b);
+        yakumono->func_02002474(position);
     }
 }

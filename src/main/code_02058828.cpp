@@ -65,7 +65,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
                 if (scenarioIndex < 0) {
                     scenarioIndex = 0;
                 }
-                missionId = missionData->mUnk_144[scenarioIndex].mUnk_2a;
+                missionId = missionData->mScenarioList[scenarioIndex].mUnk_2a;
             }
             if (missionId == 100) {
                 for (i = 0; i < objectSpawns->mCount - 46; i++) {
@@ -100,11 +100,11 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
         }
     }
     {
-        Unk020f18b4B *loadedData = gMissionData->mUnk_134;
+        Unk020f18b4B *loadedData = gMissionData->mLoadedData;
         mgr->mCharacterSpawns = loadedData != NULL ? loadedData->mUnk_1c : NULL;
     }
     {
-        Unk020f18b4B *loadedData = gMissionData->mUnk_134;
+        Unk020f18b4B *loadedData = gMissionData->mLoadedData;
         mgr->mCharacterSpawnCount = loadedData != NULL ? loadedData->mUnk_2e : 0;
     }
     if (mgr->mCharacterSpawns != NULL && mgr->mCharacterSpawns->mX != 0 && mgr->mCharacterSpawns->mZ != 0) {

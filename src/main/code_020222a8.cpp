@@ -159,7 +159,7 @@ void FinishLineCaptures(CaptureLine *line) {
             character->SetState93();
             specialPending = noSpecial;
             handled = one;
-            func_02026444(line);
+            AdvanceCaptureLineType(line);
         }
         if (handled == 0) {
             character->mCaptureOrder = order + 1;

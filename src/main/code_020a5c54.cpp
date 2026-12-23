@@ -47,7 +47,7 @@ void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
             InitStreamHeap(stream);
         }
         if (isStreamNo == 0) {
-            number = gPokemonDataTable->mEntries[number].mRecord->mUnk_22 - 1;
+            number = gPokemonDataTable->mEntries[number].mRecord->mSpeciesNo - 1;
         }
         SetCurrentSoundArchiveWrapper(&data_020f500c->mUnk_00);
         if (GetStrmInfo(number)->mPlayerNo == 2) {
