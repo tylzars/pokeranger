@@ -27,14 +27,6 @@
 
 #pragma thumb on
 
-inline Control::~Control() {
-    mInUse = 0;
-}
-
-inline MapFgmHandle::~MapFgmHandle() {
-    RemoveMapFgmHandleFromList(this);
-}
-
 static inline s32 WrapHeading(s32 heading) {
     if (heading > 0x3244) {
         heading = heading - FX_DivS32(heading + 0x3244, 0x6488) * 0x6488;
@@ -308,13 +300,6 @@ void ControlMove::func_v2(Character *owner) {
         }
     }
     PlayMoveFgm(owner);
-}
-
-inline MapFgmHandle::MapFgmHandle() {
-    mList = NULL;
-    mPrevHandle = NULL;
-    mNextHandle = NULL;
-    mVolume = 0x7f;
 }
 
 void ControlWalk::func_v2(Character *owner) {

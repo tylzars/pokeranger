@@ -101,10 +101,6 @@ struct TrialHeapSettings {
     /* 09 */ u8 mSavedAllocFromLow;
 };
 
-inline ClearedCharacterHandle::ClearedCharacterHandle() {
-    mCharacter = 0;
-}
-
 class CharacterJump : public ClearedCharacterHandle {
 public:
     CharacterJump();

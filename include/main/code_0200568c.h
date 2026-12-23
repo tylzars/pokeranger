@@ -24,11 +24,15 @@ public:
     CollCommon(u8 kindBits, Character *owner);
     virtual ~CollCommon();
     virtual void func_v2(CollCommon *a);
-    virtual BOOL CanCollideWithPlayer();
+    virtual BOOL CanCollideWithPlayer() {
+        return TRUE;
+    }
     virtual Vec3 *GetShapePosition() = 0;
     virtual Vec3 *GetShapeVelocity() = 0;
     virtual s32 GetShapeExtent();
-    virtual s32 GetShapeScale();
+    virtual s32 GetShapeScale() {
+        return 0x1000;
+    }
 
     /* 04 */ u8 mKindBits;
     /* 05 */ u8 mTargetMask;

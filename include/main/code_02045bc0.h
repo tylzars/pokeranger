@@ -22,9 +22,13 @@ public:
     virtual ~TPTarget();
     virtual void func_v2(Character *owner);
     virtual Character *func_v3();
-    virtual s32 func_v4(s32 touchX, s32 touchY);
-    virtual void UpdateTouchArea();
-    virtual BOOL TryTouch(s32 playerIndex, s32 mode);
+    virtual s32 func_v4(s32 touchX, s32 touchY) {
+        return 0;
+    }
+    virtual void UpdateTouchArea() {}
+    virtual BOOL TryTouch(s32 playerIndex, s32 mode) {
+        return FALSE;
+    }
 
     /* 04 */ TPTarget *mNextTPTarget;
     /* 08 */ TPTarget *mPrevTPTarget;
@@ -46,10 +50,15 @@ public:
 
 class TPTargetCharacter : public TPTarget {
 public:
-    TPTargetCharacter();
-    virtual ~TPTargetCharacter();
-    virtual void func_v2(Character *owner);
-    virtual Character *func_v3();
+    TPTargetCharacter() {
+        mTouchOwner = NULL;
+    }
+    virtual void func_v2(Character *owner) {
+        mTouchOwner = owner;
+    }
+    virtual Character *func_v3() {
+        return mTouchOwner;
+    }
 
     /* 28 */ Character *mTouchOwner;
 };

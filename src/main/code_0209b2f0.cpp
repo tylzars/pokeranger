@@ -5396,17 +5396,6 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 captureMapId, s32 
     AddPokemonEntryOrReset(mgr, -1);
 }
 
-inline MapFgmHandle::MapFgmHandle() {
-    mList = NULL;
-    mPrevHandle = NULL;
-    mNextHandle = NULL;
-    mVolume = 127;
-}
-
-inline MapFgmHandle::~MapFgmHandle() {
-    RemoveMapFgmHandleFromList(this);
-}
-
 void ExecScriptMgrThread(ScriptThread *thread) {
     ExecScriptThreadWrapper(thread);
 }

@@ -56,13 +56,4 @@ public:
     /* 44 */ Map *mMap;
 };
 
-class MapAccess {
-public:
-    MapAccess(Map *a) {
-        mAccessMap = a;
-    }
-
-    /* 00 */ Map *mAccessMap;
-};
-
 s32 GetCellTerrain(MapColl &probe, MapCellAttr *cell);

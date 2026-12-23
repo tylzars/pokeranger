@@ -20,5 +20,7 @@ struct CharacterHandle {
 };
 
 struct ClearedCharacterHandle : CharacterHandle {
-    ClearedCharacterHandle();
+    ClearedCharacterHandle() {
+        mCharacter = 0;
+    }
 };

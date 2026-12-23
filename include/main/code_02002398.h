@@ -2,13 +2,15 @@
 
 #include "types.h"
 #include "main/code_02006fb8.h"
-#include "main/code_020585a8.h"
-#include "main/code_02005c60.h"
-#include "main/code_0200568c.h"
 #include "main/code_02045bc0.h"
 #include "main/code_02007048.h"
+#include "main/code_0200568c.h"
+#include "main/code_020585a8.h"
+#include "main/character_handle_key.h"
+#include "main/map_access.h"
 #include "main/code_020075cc.h"
 #include "main/code_0206a318.h"
+#include "main/code_020b132c.h"
 
 struct PaletteAnim;
 class Character;
@@ -22,6 +24,7 @@ struct CharacterMgr;
 void SetAllCharacterGreenOutlines(CharacterMgr *mgr, s32 marked);
 void ClearAllCharacterOutlines(CharacterMgr *mgr);
 void UpdateOutlinePalettes(CharacterMgr *mgr);
+void UpdateCharacterTintAndEffects(Character *character);
 
 inline MapColl::MapColl(s32 a) {
     mDisabled = 0;
@@ -99,6 +102,7 @@ inline void MapColl::SetRadius(s32 radius) {
 #define POKEMON_FACING_UP_LEFT 1
 #define POKEMON_FACING_UP_RIGHT 2
 #define POKEMON_FACING_DOWN_RIGHT 3
+
 class Character : public CharacterHandleKey,
                   public Billboard,
                   public CollCommon,
@@ -109,70 +113,168 @@ public:
     static void operator delete(void *block) {}
     Character(Map *map);
     virtual ~Character();
-    virtual s32 GetCharacterKind();
-    virtual s32 GetShownKind();
-    virtual s32 GetCharacterId();
-    virtual s32 GetSpeciesId();
-    virtual s32 GetShownId();
-    virtual s32 GetNoInKind();
-    virtual s32 GetZukanNo();
-    virtual s32 GetPlayerKind();
-    virtual s32 GetSpawnId();
-    virtual s32 GetSpawnMapId();
-    virtual s32 GetNameNo();
-    virtual s32 GetCharacterPartyIndex();
-    virtual void SetCharacterPartyIndex(s32 partyIndex);
-    virtual BOOL TryEnterState(s32 state);
+    virtual s32 GetCharacterKind() {
+        return 0;
+    }
+    virtual s32 GetShownKind() {
+        return GetCharacterKind();
+    }
+    virtual s32 GetCharacterId() {
+        return -1;
+    }
+    virtual s32 GetSpeciesId() {
+        return GetCharacterId();
+    }
+    virtual s32 GetShownId() {
+        return GetCharacterId();
+    }
+    virtual s32 GetNoInKind() {
+        return 0;
+    }
+    virtual s32 GetZukanNo() {
+        return GetNoInKind();
+    }
+    virtual s32 GetPlayerKind() {
+        return 2;
+    }
+    virtual s32 GetSpawnId() {
+        return -1;
+    }
+    virtual s32 GetSpawnMapId() {
+        return 0;
+    }
+    virtual s32 GetNameNo() {
+        return 0;
+    }
+    virtual s32 GetCharacterPartyIndex() {
+        return 1;
+    }
+    virtual void SetCharacterPartyIndex(s32 partyIndex) {}
+    virtual BOOL TryEnterState(s32 state) {
+        return FALSE;
+    }
     virtual BOOL TryStartTalkOrScript(s32 playerIndex);
-    virtual u32 GetWazaKind();
-    virtual s32 GetWazaLevel();
-    virtual BOOL StartApproach(Character *target, s32 slotIndex);
-    virtual BOOL HasFinishedApproach();
-    virtual BOOL CancelApproach();
-    virtual BOOL StartApproachAction();
-    virtual BOOL IsTriggeredByPlayer();
-    virtual BOOL HasFinishedApproachAction();
-    virtual BOOL IsActionPending();
-    virtual s32 CheckRequirement(s32 entryId, u32 amount, s32 includeSingle);
-    virtual BOOL TryStartReaction(s32 listId, s32 amount, s32 playerIndex);
-    virtual BOOL StartForcedLeave();
-    virtual BOOL StartForcedLeaveWithEffect();
-    virtual BOOL HasFinishedForcedLeave();
-    virtual BOOL ShouldDoFieldAction(Character *object);
-    virtual s32 GetReactionValue(s32 listId);
-    virtual u32 GetLineType();
-    virtual s32 GetLineTypeValue();
-    virtual s32 GetLineTypeExtraValue();
-    virtual BOOL IsCaptured();
+    virtual u32 GetWazaKind() {
+        return 0;
+    }
+    virtual s32 GetWazaLevel() {
+        return 1;
+    }
+    virtual BOOL StartApproach(Character *target, s32 slotIndex) {
+        return FALSE;
+    }
+    virtual BOOL HasFinishedApproach() {
+        return TRUE;
+    }
+    virtual BOOL CancelApproach() {
+        return TRUE;
+    }
+    virtual BOOL StartApproachAction() {
+        return FALSE;
+    }
+    virtual BOOL IsTriggeredByPlayer() {
+        return FALSE;
+    }
+    virtual BOOL HasFinishedApproachAction() {
+        return TRUE;
+    }
+    virtual BOOL IsActionPending() {
+        return FALSE;
+    }
+    virtual s32 CheckRequirement(s32 entryId, u32 amount, s32 includeSingle) {
+        return 0;
+    }
+    virtual BOOL TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
+        return FALSE;
+    }
+    virtual BOOL StartForcedLeave() {
+        return TRUE;
+    }
+    virtual BOOL StartForcedLeaveWithEffect() {
+        return TRUE;
+    }
+    virtual BOOL HasFinishedForcedLeave() {
+        return TRUE;
+    }
+    virtual BOOL ShouldDoFieldAction(Character *object) {
+        return TRUE;
+    }
+    virtual s32 GetReactionValue(s32 listId) {
+        return 0;
+    }
+    virtual u32 GetLineType() {
+        return 0;
+    }
+    virtual s32 GetLineTypeValue() {
+        return 0;
+    }
+    virtual s32 GetLineTypeExtraValue() {
+        return 0;
+    }
+    virtual BOOL IsCaptured() {
+        return FALSE;
+    }
     BOOL IsInView();
     virtual BOOL IsPointInView(Vec3 *position, s32 radius);
-    virtual void GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale);
-    virtual Vec3 GetReactionPoint(s32 listId);
-    virtual Vec3 GetReactionPointOffset(s32 listId);
-    virtual BOOL HasTargetPoint();
-    virtual Vec3 GetTargetPoint();
-    virtual void UpdateCurrentState();
+    virtual void GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {}
+    virtual Vec3 GetReactionPoint(s32 listId) {
+        return *GetPosition();
+    }
+    virtual Vec3 GetReactionPointOffset(s32 listId) {
+        return *GetPosition();
+    }
+    virtual BOOL HasTargetPoint() {
+        return FALSE;
+    }
+    virtual Vec3 GetTargetPoint() {
+        return *GetPosition();
+    }
+    virtual void UpdateCurrentState() {
+        UpdateCharacterTintAndEffects(this);
+    }
     virtual BOOL IsControlDone();
-    virtual s32 ReturnCharacterZero();
-    virtual s32 ReturnCharacterOne();
-    virtual void SetAnimUpdatesEnabled(s32 isSet);
-    virtual void SetHelpDoneScriptId(s32 scriptId);
-    virtual s32 GetHelpDoneScriptId();
-    virtual ObjDescEntry **GetObjDescs();
-    virtual void EnterOutOfPlayState();
-    virtual void LeaveOutOfPlayState();
-    virtual BOOL IsHiddenOutOfPlay();
+    virtual s32 ReturnCharacterZero() {
+        return 0;
+    }
+    virtual s32 ReturnCharacterOne() {
+        return 1;
+    }
+    virtual void SetAnimUpdatesEnabled(s32 isSet) {
+        if (isSet != 0) {
+            mCharacterFlags |= CHARACTER_FLAG_ANIM_UPDATES;
+        } else {
+            mCharacterFlags &= ~CHARACTER_FLAG_ANIM_UPDATES;
+        }
+    }
+    virtual void SetHelpDoneScriptId(s32 scriptId) {}
+    virtual s32 GetHelpDoneScriptId() {
+        return 0;
+    }
+    virtual ObjDescEntry **GetObjDescs() {
+        return NULL;
+    }
+    virtual void EnterOutOfPlayState() {}
+    virtual void LeaveOutOfPlayState() {}
+    virtual BOOL IsHiddenOutOfPlay() {
+        return FALSE;
+    }
     virtual s32 GetMapIconKind();
-    virtual BOOL HasMapIcon();
-    virtual BOOL IsHidden();
-    virtual void StartMoveToPointState(Vec3 *position, s32 callCount);
-    virtual BOOL IsMovingToPoint();
-    virtual void SetRecordEffectState();
-    virtual void SetState106();
-    virtual void SetState107();
-    virtual void SetCarryAwayState(Character *object);
-    virtual void SetDeliverState(Character *object, Vec3 *position);
-    virtual void UpdateMoveInput();
+    virtual BOOL HasMapIcon() {
+        return FALSE;
+    }
+    virtual BOOL IsHidden() {
+        return FALSE;
+    }
+    virtual void StartMoveToPointState(Vec3 *position, s32 callCount) {}
+    virtual BOOL IsMovingToPoint() {
+        return FALSE;
+    }
+    virtual void SetRecordEffectState() {}
+    virtual void SetState106() {}
+    virtual void SetState107() {}
+    virtual void SetCarryAwayState(Character *object) {}
+    virtual void SetDeliverState(Character *object, Vec3 *position) {}
+    virtual void UpdateMoveInput() {}
     virtual void UpdateVelocity();
     virtual void UpdateCollisionPosition();
     virtual void UpdateMovement();
@@ -181,36 +283,92 @@ public:
     virtual void DrawCharacter();
     virtual void Draw();
     virtual BOOL TryTouch(s32 playerIndex, s32 mode);
-    virtual Vec3 GetEffectOffset();
-    virtual void SetPosition(Vec3 *position);
-    virtual void SetPositionCoords(s32 posX, s32 posY, s32 posZ);
-    virtual Vec3 *GetPosition();
-    virtual void SetHeading(s32 heading);
-    virtual s32 GetHeading();
-    virtual s32 GetShapeExtent();
-    virtual Vec3 *GetShapePosition();
-    virtual Vec3 *GetShapeVelocity();
-    virtual void func_v2(CollCommon *other);
-    virtual void ApplyHitArea(HitArea *area);
-    virtual void RunTowardHitSource(HitArea *area, Character *source);
-    virtual BOOL StartRiseAwayState(Character *target);
-    virtual s32 StopAndEnterState11();
-    virtual s32 RequestSpawnMapChange(s32 spawnId);
-    virtual s32 HoldInCatchState();
-    virtual s32 StopAndEnterDropWaitState();
-    virtual s32 EndStateHoldAndRemove(Character *character);
-    virtual s32 EndStateHold(Character *character);
-    virtual BOOL TryStartPlayerLaunch(Character *target);
-    virtual s32 StopAndEnterFallHideState();
-    virtual s32 StartLaunchToward(Vec3 *goal);
-    virtual s32 func_020024dc();
-    virtual void NopCharacter(s32 a);
-    virtual void StartCaptureReaction();
-    virtual void StopCaptureReaction(s32 captureResult);
-    virtual s32 GetMemberIndex();
-    virtual void SetMemberIndex(s32 memberIndex);
-    virtual Vec3 GetCellRectCorner(s32 index);
-    virtual BOOL IsBusy();
+    virtual Vec3 GetEffectOffset() {
+        Vec3 offset;
+        SetVec(&offset, 0, 0x4000, 0);
+        return offset;
+    }
+    virtual void SetPosition(Vec3 *position) {
+        mPos.x = position->x;
+        mPos.y = position->y;
+        mPos.z = position->z;
+    }
+    virtual void SetPosition(s32 posX, s32 posY, s32 posZ) {
+        mPos.x = posX;
+        mPos.y = posY;
+        mPos.z = posZ;
+    }
+    virtual Vec3 *GetPosition() {
+        return &mPos;
+    }
+    virtual void SetHeading(s32 heading) {
+        mCharacterHeading = heading;
+    }
+    virtual s32 GetHeading() {
+        return mCharacterHeading;
+    }
+    virtual s32 GetShapeExtent() {
+        return MUL_FIXED12_ROUNDED_S64(mBodyRadius, mBodyRadiusScale);
+    }
+    virtual Vec3 *GetShapePosition() {
+        return &mCollisionPos;
+    }
+    virtual Vec3 *GetShapeVelocity() {
+        return &mCharacterVelocity;
+    }
+    virtual void func_v2(CollCommon *other) {}
+    virtual void ApplyHitArea(HitArea *area) {}
+    virtual void RunTowardHitSource(HitArea *area, Character *source) {}
+    virtual BOOL StartRiseAwayState(Character *target) {
+        return FALSE;
+    }
+    virtual s32 StopAndEnterState11() {
+        return 0;
+    }
+    virtual s32 RequestSpawnMapChange(s32 spawnId) {
+        return 0;
+    }
+    virtual s32 HoldInCatchState() {
+        return 0;
+    }
+    virtual s32 StopAndEnterDropWaitState() {
+        return 0;
+    }
+    virtual s32 EndStateHoldAndRemove(Character *character) {
+        return 0;
+    }
+    virtual s32 EndStateHold(Character *character) {
+        return 0;
+    }
+    virtual BOOL TryStartPlayerLaunch(Character *target) {
+        return FALSE;
+    }
+    virtual s32 StopAndEnterFallHideState() {
+        return 0;
+    }
+    virtual s32 StartLaunchToward(Vec3 *goal) {
+        return 0;
+    }
+    virtual s32 func_020024dc() {
+        return 1;
+    }
+    virtual void NopCharacter(s32 a) {}
+    virtual void StartCaptureReaction() {}
+    virtual void StopCaptureReaction(s32 captureResult) {}
+    virtual s32 GetMemberIndex() {
+        return mMemberIndex;
+    }
+    virtual void SetMemberIndex(s32 memberIndex) {
+        mMemberIndex = memberIndex;
+    }
+    virtual Vec3 GetCellRectCorner(s32 index) {
+        Vec3 zero;
+        SetVec(&zero, 0, 0, 0);
+        return zero;
+    }
+    virtual BOOL IsBusy() {
+        return FALSE;
+    }
     void ClearPaletteAnim();
     void SetDamageFlash(s32 isOn);
     s32 GetMoveInputHeading();

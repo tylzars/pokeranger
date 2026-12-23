@@ -3639,17 +3639,6 @@ void ModeField::UpdateHpGaugeSlide() {
     }
 }
 
-inline MapFgmHandle::MapFgmHandle() {
-    mList = NULL;
-    mPrevHandle = NULL;
-    mNextHandle = NULL;
-    mVolume = 127;
-}
-
-inline MapFgmHandle::~MapFgmHandle() {
-    RemoveMapFgmHandleFromList(this);
-}
-
 s32 FieldPlayer::ResetCameraToPlayer(s32 frames) {
     if (mMapSnatch != NULL) {
         s32 isMapFollowing = mMapSnatch->TryMapFollowWithCamera(mCamera, frames);

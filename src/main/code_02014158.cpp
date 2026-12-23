@@ -15,10 +15,6 @@
 
 #pragma thumb on
 
-inline Control::~Control() {
-    mInUse = 0;
-}
-
 PlayerData::~PlayerData() {
     FreeBlock(mPlayerFile);
     FreeBlock(mMyCharFile);

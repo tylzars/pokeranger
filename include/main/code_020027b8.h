@@ -6,11 +6,21 @@
 struct CharacterMgr;
 
 class MapFgmList;
+class MapFgmHandle;
+
+void RemoveMapFgmHandleFromList(MapFgmHandle *handle);
 
 class MapFgmHandle : public HSN::FgmHandle {
 public:
-    MapFgmHandle();
-    virtual ~MapFgmHandle();
+    MapFgmHandle() {
+        mList = NULL;
+        mPrevHandle = NULL;
+        mNextHandle = NULL;
+        mVolume = 0x7f;
+    }
+    virtual ~MapFgmHandle() {
+        RemoveMapFgmHandleFromList(this);
+    }
     virtual BOOL Play(s32 soundId);
     virtual BOOL Replay(s32 soundId);
     virtual void SetVolume(s32 volume);

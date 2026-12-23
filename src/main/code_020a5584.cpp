@@ -55,10 +55,6 @@
 StreamSound *gStreamSound;
 MicrophoneHistory *gMicrophoneHistory;
 
-inline Control::~Control() {
-    mInUse = 0;
-}
-
 void SetWazaVolume(WazaSound *waza, s32 volume) {
     s32 i;
     if (volume < 0) {

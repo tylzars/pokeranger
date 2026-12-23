@@ -283,7 +283,7 @@ public:
     virtual void DrawCharacter();
     virtual Vec3 GetEffectOffset();
     virtual void SetPosition(Vec3 *position);
-    virtual void SetPositionCoords(s32 a, s32 b, s32 c);
+    virtual void SetPosition(s32 x, s32 y, s32 z);
     virtual void ApplyHitArea(HitArea *area);
     virtual void RunTowardHitSource(HitArea *area, Character *source);
     virtual s32 StopAndEnterState11();
@@ -556,16 +556,9 @@ public:
     /* 7fd */ u8 mUnk_7fd[0x123];
 };
 
+// Room for one control of any class.
 struct ControlSlot {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0c();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual s32 vfunc_18();
-    /* 0x04 */ u8 mInUse;
-    /* 0x05 */ u8 mUnk_05[0x6f];
+    /* 0x00 */ u8 mBytes[0x74];
 };
 
 struct CharacterMgr {
@@ -687,12 +680,6 @@ extern CharacterMgr *gCharacterMgr;
 extern u16 gConditionTintPhase;
 extern MapMgr *gMapMgr;
 extern MissionState *gMissionState;
-extern u8 gControlClearVtable[];
-extern u8 gCharacterClearVtable[];
-extern u8 gCharacterClearBillboardVtable[];
-extern u8 gCharacterClearCollCommonVtable[];
-extern u8 gCharacterClearTPTargetVtable[];
-extern u8 gControlVtable[];
 extern const OutlineColorPulse gOutlinePulseColors[5];
 
 s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius);
@@ -701,7 +688,7 @@ s32 FindNpc(CharacterMgr *mgr, u32 characterId);
 s32 SpawnNpc(CharacterMgr *mgr, u32 characterId, Vec3 *position);
 Character *FindCharacter(CharacterMgr *mgr, u32 characterId);
 s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character);
-ControlSlot *FindFreeControl(CharacterMgr *mgr);
+Control *FindFreeControl(CharacterMgr *mgr);
 inline void *operator new(unsigned long a, CharacterMgr *b) {
     return FindFreeControl(b);
 }
@@ -711,9 +698,6 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount);
 void UnlinkCharacter(CharacterMgr *mgr, Character *character);
 void AddFreeCharacter(CharacterMgr *mgr, Character *character);
 void AddActiveCharacter(CharacterMgr *mgr, Character *character);
-void DeleteControlClear(ControlSlot *control);
-
-Character *DeleteCharacterClear(Character *character);
 s32 GetCharacterControlScriptId(Character *character);
 s32 SetCharacterAnim(Character *character, u32 facing, s32 force);
 void SetCharacterAnimPaused(Character *character, s32 paused);

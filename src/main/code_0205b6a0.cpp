@@ -106,16 +106,6 @@ static const EnemybaseSensorRow gEnemybaseSensorTable[5] = {
     {0, 0, {0}, 0, 0, 0, 0},
 };
 
-inline MapFgmHandle::MapFgmHandle() {
-    mList = NULL;
-    mPrevHandle = NULL;
-    mNextHandle = NULL;
-    mVolume = 0x7f;
-}
-
-inline MapFgmHandle::~MapFgmHandle() {
-    RemoveMapFgmHandleFromList(this);
-}
 
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 

@@ -1,5 +1,11 @@
 #pragma thumb off
 
+#include "main/character_handle_key.h"
+#include "main/code_02058450.h"
+#include "main/code_020071b0.h"
+#include "main/map_access.h"
+#include "main/code_0200568c.h"
+#include "main/code_02002398.h"
 #include "main/code_0200f410.h"
 #include "main/code_0201dba4.h"
 #include "main/code_020148d4.h"
@@ -82,9 +88,9 @@ static const PlayerMotion gPlayerMotions[31] = {
     {30, 0, 0, 0, 3, {1, 0, 0, 1, 1, 0}, 1, 4},
 };
 
-static char gPlayerStandObjDescName[] = "standObjDesc";
-
 static char gPlayerPoseObjDescName[] = "poseObjDesc";
+
+static char gPlayerStandObjDescName[] = "standObjDesc";
 
 static const ObjDescName gPlayerObjDescNames[31] = {
     {0, gPlayerStandObjDescName},
@@ -351,17 +357,6 @@ void Player::SetupMoveParams() {
         mWalkSpeedMax = (mPlayerIdOrData->mWalkSpeedMax << 9) / 0x3c;
         mRunSpeedMax = mWalkSpeedMax << 1;
     }
-}
-
-MapFgmHandle::MapFgmHandle() {
-    mList = NULL;
-    mPrevHandle = NULL;
-    mNextHandle = NULL;
-    mVolume = 0x7f;
-}
-
-inline Control::~Control() {
-    mInUse = 0;
 }
 
 inline PlayerPad::~PlayerPad() {}

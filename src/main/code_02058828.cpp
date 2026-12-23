@@ -902,7 +902,3 @@ int RemoveMapFgmHandle(MapFgmList *list, MapFgmHandle *handle) {
     handle->mList = NULL;
     return 0;
 }
-
-inline MapFgmHandle::~MapFgmHandle() {
-    RemoveMapFgmHandleFromList(this);
-}

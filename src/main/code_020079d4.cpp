@@ -56,7 +56,7 @@ ObjDescEntry **Player::GetObjDescs() {
     return mObjDescs;
 }
 
-void Player::SetPositionCoords(s32 x, s32 y, s32 z) {
+void Player::SetPosition(s32 x, s32 y, s32 z) {
     Vec3 position;
     position.x = x;
     position.y = y;

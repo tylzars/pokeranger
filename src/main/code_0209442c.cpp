@@ -1,3 +1,5 @@
+#include "main/code_02058450.h"
+#include "main/code_0200568c.h"
 #include "main/code_0209442c.h"
 #include "main/code_02044fa8.h"
 #include "main/code_02044ac8.h"
@@ -6,7 +8,6 @@
 #include "main/code_02006dbc.h"
 #include "main/code_02090d04.h"
 #include "main/code_02091280.h"
-#include "main/code_0200568c.h"
 #include "main/code_0209b0fc.h"
 #include "main/code_02095958.h"
 #include "main/code_020951d8.h"
@@ -39,17 +40,6 @@
 #include "main/code_02058828.h"
 
 #pragma thumb off
-
-inline MapFgmHandle::MapFgmHandle() {
-    mList = NULL;
-    mPrevHandle = NULL;
-    mNextHandle = NULL;
-    mVolume = 127;
-}
-
-inline MapFgmHandle::~MapFgmHandle() {
-    RemoveMapFgmHandleFromList(this);
-}
 
 static char gYakumonoStandObjDescName[] = "standObjDesc";
 static char gYakumonoShakeObjDescName[] = "shakeObjDesc";

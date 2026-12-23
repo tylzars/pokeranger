@@ -285,7 +285,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
         case 1:
             velocity->y = -0x200;
             if (velocity->y + GetPosition()->y < -0x8000) {
-                SetPositionCoords(GetPosition()->x, 0, GetPosition()->z);
+                SetPosition(GetPosition()->x, 0, GetPosition()->z);
                 mHidden = 1;
                 mDrawFlags &= ~BILLBOARD_FLAG_CLIPPED;
                 SetState(POKEMON_STATE_MOVE);
@@ -306,7 +306,7 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
             SpawnEffectPairBelow();
             SetAnimation(POKEMON_ANIM_ABILITY_STAND);
             mVelocityY = GetJumpVelocity();
-            SetPositionCoords(GetPosition()->x, -0x8000, GetPosition()->z);
+            SetPosition(GetPosition()->x, -0x8000, GetPosition()->z);
             mStep = 1;
             break;
         case 1:
@@ -355,7 +355,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             SetGroundEffect(FALSE);
             SpawnEffectPairBelow();
             mVelocityY = GetJumpVelocity();
-            SetPositionCoords(GetPosition()->x, -0x8000, GetPosition()->z);
+            SetPosition(GetPosition()->x, -0x8000, GetPosition()->z);
             PickMoveTarget(this);
             mTurnHeading = mHeading;
             FaceHeading();
