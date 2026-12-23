@@ -2,8 +2,7 @@
 #include "main/code_0206bfb4.h"
 #include "main/code_020687d0.h"
 #include "main/code_02067f04.h"
-#include "main/code_020071f8.h"
-#include "main/code_02007484.h"
+#include "main/code_020071b0.h"
 
 #pragma thumb off
 
@@ -37,7 +36,7 @@ void AddPolygonEffectToZSort(PolygonEffect *effect) {
     } else {
         depth = 0;
     }
-    SetZSortPolygonAttr((Unk020071f8 *) effect, 0, 0, 3, 0, 30, 0);
+    SetZSortPolygonAttr(effect, 0, 0, 3, 0, 30, 0);
     DrawOrAddZSort(effect, depth, 3);
 }
 

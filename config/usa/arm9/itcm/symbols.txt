@@ -5,7 +5,7 @@ _Z13StartAnimLoopP10AnimPlayerP12Unk02007048BP11AnimCommand kind:function(arm,si
 DrawBillboard kind:function(arm,size=0x6a8) addr:0x01ff838c
 _Z22QueueBillboardCellLoadP9Billboardj kind:function(arm,size=0xd0) addr:0x01ff8a34
 _Z20AdvanceBillboardAnimP9Billboard kind:function(arm,size=0xb8) addr:0x01ff8b04
-_Z13DrawZSortListP11Unk01ff8bbc kind:function(arm,size=0x134) addr:0x01ff8bbc
+_ZN11ZSortCamera7func_v1Ev kind:function(arm,size=0x134) addr:0x01ff8bbc
 _Z21BlendBillboardPaletteP18PaletteBlendBufferP12Unk02007048B kind:function(arm,size=0x3b0) addr:0x01ff8cf0
 _Z16AdvanceColorFadeP9ColorFade kind:function(arm,size=0x150) addr:0x01ff90a0
 _Z23ComputeCharacterNextPosP12Unk02003260A kind:function(arm,size=0x430) addr:0x01ff91f0

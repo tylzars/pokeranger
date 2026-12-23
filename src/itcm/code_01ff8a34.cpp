@@ -1,8 +1,6 @@
 #include "itcm/code_01ff8a34.h"
 #include "itcm/code_01ff8000.h"
-#include "main/code_02007230.h"
-#include "main/code_02007330.h"
-#include "main/code_02007354.h"
+#include "main/code_020071b0.h"
 #include "main/code_020b11c4.h"
 #include "main/code_020b6508.h"
 #include "main/code_020b62ac.h"
@@ -26,8 +24,6 @@
 #include "main/code_02047210.h"
 #include "main/code_02090a0c.h"
 #include "main/code_02092d04.h"
-#include "main/code_020073a0.h"
-#include "main/code_020071b0.h"
 #include "main/code_0206fd84.h"
 
 #pragma thumb off
@@ -423,7 +419,8 @@ BOOL BlendBillboardPalette(PaletteBlendBuffer *palette, Unk02007048B *data) {
     return TRUE;
 }
 
-void DrawZSortList(Unk01ff8bbc *camera) {
+// Draws the sorted objects in order and empties the list.
+void ZSortCamera::func_v1() {
     ZSort *next;
     s32 posX;
     s32 leftBound;
@@ -436,7 +433,7 @@ void DrawZSortList(Unk01ff8bbc *camera) {
     s32 k;
 
     func_020b11e8(gZSortMinX + gZSortMaxX, 3);
-    ClearPolygonAttr(&camera->mUnk_44);
+    ClearPolygonAttr(&mUnk_44);
     leftBound = func_020b11c4();
     rightBound = leftBound * 2;
     rightId = 23;
@@ -467,7 +464,7 @@ void DrawZSortList(Unk01ff8bbc *camera) {
                 }
             }
         }
-        WritePolygonAttr((PolygonAttr *) &camera->mUnk_44, (PolygonAttr *) &entry->mAttr, polygonId);
+        WritePolygonAttr(&mUnk_44, &entry->mAttr, polygonId);
         entry->vfunc_0c();
         next = entry->mNext;
         entry->mNext = NULL;

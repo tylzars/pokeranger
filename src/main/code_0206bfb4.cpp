@@ -9,8 +9,7 @@
 #include "main/code_02069c40.h"
 #include "main/code_0206e29c.h"
 #include "main/code_02006fc8.h"
-#include "main/code_020071f8.h"
-#include "main/code_02007484.h"
+#include "main/code_020071b0.h"
 #include "main/code_02069c98.h"
 #include "main/code_0206cb2c.h"
 #include "main/code_0206d4e8.h"
@@ -114,7 +113,7 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
     m = func_020b11c4();
     e = FX_DivS32(e, 31);
     SetBillboardColor(a, (u16) (d | (m << 5) | (e << 10)));
-    SetZSortPolygonAttr(a, 0, 0, 3, 0, (u8) h, 0);
+    SetZSortPolygonAttr((EffectBase *) a, 0, 0, 3, 0, (u8) h, 0);
     DrawOrAddZSort(a, s, 3);
 }
 

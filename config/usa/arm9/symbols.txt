@@ -433,11 +433,11 @@ _Z20RestartBillboardAnimP9Billboard kind:function(arm,size=0x40) addr:0x02007088
 _Z26SetBillboardDataAndRestartP9BillboardP12Unk02007048B kind:function(arm,size=0x44) addr:0x020070c8
 _Z16SetBillboardDataP9BillboardP12Unk02007048B kind:function(arm,size=0xa4) addr:0x0200710c
 _ZN5ZSort8vfunc_0cEv kind:function(arm,size=0x4) addr:0x020071b0
-_Z16SetupZSortCamerai kind:function(arm,size=0x44) addr:0x020071b4
-_Z19SetZSortPolygonAttrPviiiiii kind:function(arm,size=0x38) addr:0x020071f8
+_ZN11ZSortCamera7func_v0Ev kind:function(arm,size=0x44) addr:0x020071b4
+_Z19SetZSortPolygonAttrP5ZSortiiiiii kind:function(arm,size=0x38) addr:0x020071f8
 _Z16WritePolygonAttrP11PolygonAttrS0_j kind:function(arm,size=0x100) addr:0x02007230
-_Z16ClearPolygonAttrPj kind:function(arm,size=0x10) addr:0x02007330
-_Z15InitPolygonAttrPj kind:function(arm,size=0x14) addr:0x02007340
+_Z16ClearPolygonAttrP11PolygonAttr kind:function(arm,size=0x10) addr:0x02007330
+_Z15InitPolygonAttrP11PolygonAttr kind:function(arm,size=0x14) addr:0x02007340
 _Z11RemoveZSortP5ZSort kind:function(arm,size=0x4c) addr:0x02007354
 _Z8AddZSortP5ZSort kind:function(arm,size=0xe4) addr:0x020073a0
 _Z14DrawOrAddZSortPvii kind:function(arm,size=0x3c) addr:0x02007484
@@ -6523,14 +6523,14 @@ _ZTV15ControlTurnChar kind:data(any) addr:0x020e4b58
 data_020e4b60 kind:data(any) addr:0x020e4b60
 _ZTV9Billboard kind:data(any) addr:0x020e4b88
 data_020e4b90 kind:data(any) addr:0x020e4b90
-_ZTIN3HSN6CameraE kind:data(any) addr:0x020e4ba0
-_ZTIN3HSN9CameraStdE kind:data(any) addr:0x020e4ba8
-data_020e4bb4 kind:data(any) addr:0x020e4bb4
-data_020e4bc0 kind:data(any) addr:0x020e4bc0
-_ZTSN3HSN6CameraE kind:data(any) addr:0x020e4bd0
+_ZTIN3HSN6CameraE kind:data(any) addr:0x020e4ba0 weak
+_ZTIN3HSN9CameraStdE kind:data(any) addr:0x020e4ba8 weak
+_ZTI11ZSortCamera kind:data(any) addr:0x020e4bb4 weak
+_ZTS11ZSortCamera kind:data(any) addr:0x020e4bc0 weak
+_ZTSN3HSN6CameraE kind:data(any) addr:0x020e4bd0 weak
 _ZTV11ZSortCamera kind:data(any) addr:0x020e4be0
 data_020e4be8 kind:data(any) addr:0x020e4be8
-_ZTSN3HSN9CameraStdE kind:data(any) addr:0x020e4bf0
+_ZTSN3HSN9CameraStdE kind:data(any) addr:0x020e4bf0 weak
 _ZTV5ZSort kind:data(any) addr:0x020e4c04
 data_020e4c0c kind:data(any) addr:0x020e4c0c
 data_020e4c1c kind:data(any) addr:0x020e4c1c

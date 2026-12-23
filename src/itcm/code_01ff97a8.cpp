@@ -5,8 +5,7 @@
 #include "main/code_02006fc8.h"
 #include "main/code_02005c60.h"
 #include "main/code_02007010.h"
-#include "main/code_020071f8.h"
-#include "main/code_02007484.h"
+#include "main/code_020071b0.h"
 #include "main/code_0200db4c.h"
 #include "main/code_0200f410.h"
 #include "main/code_02008c90.h"
@@ -199,9 +198,9 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
     if (a->mUnk_614 != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        SetZSortPolygonAttr(&a->mUnk_08, 0, 2, 3, 21, u, 0);
+        SetZSortPolygonAttr((ZSort *) &a->mUnk_08, 0, 2, 3, 21, u, 0);
     } else {
-        SetZSortPolygonAttr(&a->mUnk_08, 0, 0, 3, 21, u, 0);
+        SetZSortPolygonAttr((ZSort *) &a->mUnk_08, 0, 0, 3, 21, u, 0);
     }
     DrawOrAddZSort(&a->mUnk_08, q.z, 3);
     if (a->mUnk_6e0 != 0) {

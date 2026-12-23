@@ -23,7 +23,7 @@ public:
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_02064648.h"
-#include "main/code_02007340.h"
+#include "main/code_020071b0.h"
 #include "main/code_02098a3c.h"
 #include "main/code_0202c330.h"
 #include "main/code_02048acc.h"
@@ -72,8 +72,7 @@ public:
     s32 func_020fa3e8(s32 b, s32 c);
 
     /* 0034 */ DataFileCache mUnk_0034;
-    /* 003c */ UnkStruct_020b4d5cB mUnk_003c;
-    /* 0080 */ Unk02007340B mUnk_0080;
+    /* 003c */ ZSortCamera mUnk_003c;
     /* 009c */ UnkStruct_020b7ac8 mUnk_009c;
     /* 00ac */ SaveData mUnk_00ac;
     /* 3180 */ BgMgr mUnk_3180;

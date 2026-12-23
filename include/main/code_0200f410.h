@@ -162,7 +162,7 @@ public:
 #include "main/code_02005420.h"
 #include "main/code_02005450.h"
 #include "main/code_020070c8.h"
-#include "main/code_020071f8.h"
+#include "main/code_020071b0.h"
 #include "main/code_020079b0.h"
 #include "main/code_02007960.h"
 #include "main/code_02064440.h"

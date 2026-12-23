@@ -24,8 +24,7 @@
 #include "main/code_02007818.h"
 #include "main/code_02006fc8.h"
 #include "main/code_02007010.h"
-#include "main/code_020071f8.h"
-#include "main/code_02007484.h"
+#include "main/code_020071b0.h"
 #include "main/code_020058f0.h"
 #include "main/code_020567c4.h"
 #include "main/code_02045bc0.h"
@@ -406,7 +405,7 @@ void Item::func_0200455c() {
     Vec3 v = *p;
     v.y += mUnk_4b0;
     SetBillboardPosition(((u8 *) this + 8), &v);
-    SetZSortPolygonAttr(((u8 *) this + 8), 0, 0, 3, 1, mUnk_41f, 0);
+    SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 1, mUnk_41f, 0);
     if (mUnk_490 != 0) {
         DrawOrAddZSort(((u8 *) this + 8), v.z, 3);
     } else if (mUnk_498->mUnk_10 == 1) {

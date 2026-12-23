@@ -3,49 +3,10 @@
 #include "types.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02003260G.h"
-#include "main/code_02007340.h"
+#include "main/code_020071b0.h"
 
 struct Unk02003260A;
 class Map;
-
-namespace HSN {
-
-class Camera {
-public:
-    virtual s32 func_v0();
-    virtual void func_v1();
-};
-
-class CameraStd : public Camera {
-public:
-    CameraStd();
-    virtual s32 func_v0();
-    virtual void func_v1();
-
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ Vec3 mUnk_10;
-    /* 1c */ Vec3 mUnk_1c;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-};
-
-} // namespace HSN
-
-class ZSortCamera : public HSN::CameraStd {
-public:
-    ZSortCamera() {
-        InitPolygonAttr(mUnk_44);
-    }
-    virtual s32 func_v0();
-    virtual void func_v1();
-
-    /* 44 */ u32 mUnk_44[7];
-};
 
 class UnkStruct_02053f40 {
 public:

@@ -5,8 +5,7 @@
 #include "main/code_02006fc0.h"
 #include "main/code_02006fc8.h"
 #include "main/code_02007048.h"
-#include "main/code_020071f8.h"
-#include "main/code_02007484.h"
+#include "main/code_020071b0.h"
 #include "registers.h"
 #include "code_020c39b8.h"
 

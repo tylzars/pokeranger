@@ -150,13 +150,6 @@ public:
     /* 30 */ UnkStruct_020b7ac8 mUnk_30;
 };
 
-class Unk020fae10D : public HSN::CameraStd {
-public:
-    Unk020fae10D() {}
-    virtual s32 func_v0();
-    virtual void func_v1();
-};
-
 struct Unk020fae10B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ Map *mUnk_04;
@@ -186,8 +179,7 @@ public:
     /* 30 */ Billboard *mUnk_30;
     /* 34 */ u8 *mUnk_34;
     /* 38 */ u8 *mUnk_38;
-    /* 3c */ Unk020fae10D mUnk_3c;
-    /* 80 */ u32 mUnk_80[7];
+    /* 3c */ ZSortCamera mUnk_3c;
     /* 9c */ s32 mUnk_9c;
     /* a0 */ u8 mUnk_a0;
 };

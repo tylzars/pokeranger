@@ -130,7 +130,7 @@
 #include "main/code_02006dbc.h"
 #include "itcm/code_01ff8a34.h"
 #include "main/code_02006e10.h"
-#include "main/code_02007340.h"
+#include "main/code_020071b0.h"
 #include "main/code_020b494c.h"
 #include "file_archive_access_7.h"
 #include "main/code_0200a0d8.h"
@@ -10546,7 +10546,6 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     u32 n;
     u8 *r6;
     u8 *r4;
-    InitPolygonAttr(mUnk_80);
     mUnk_9c = 0;
     mUnk_a0 = 0;
     StopStream(gStreamSound, 0);

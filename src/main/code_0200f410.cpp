@@ -15,7 +15,7 @@
 #include "main/code_020058f0.h"
 #include "main/code_02002770.h"
 #include "main/code_020079b0.h"
-#include "main/code_020071f8.h"
+#include "main/code_020071b0.h"
 #include "main/code_02007010.h"
 #include "main/code_02045a44.h"
 #include "main/code_02045bc0.h"
@@ -567,7 +567,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         a->mUnk_78 = v.x;
         a->mUnk_7c = v.y;
         a->mUnk_80 = v.z;
-        SetZSortPolygonAttr(&a->mUnk_08, 0, 0, 3, 21, 30, 0);
+        SetZSortPolygonAttr((ZSort *) &a->mUnk_08, 0, 0, 3, 21, 30, 0);
         if (f != 0) {
             a->func_020102f4(f, 0);
         }

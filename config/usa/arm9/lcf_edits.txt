@@ -132,8 +132,8 @@ alias GetBillboardTexture _Z19GetBillboardTextureP9Billboard 0
 alias SetBillboardColor _Z17SetBillboardColorPvt 0
 alias ResetBillboardColors _Z20ResetBillboardColorsP9Billboard 0
 alias SetBillboardPosition _Z20SetBillboardPositionPvP4Vec3 0
-alias SetZSortPolygonAttr _Z19SetZSortPolygonAttrPviiiiii 0
-alias ClearPolygonAttr _Z16ClearPolygonAttrPj 0
+alias SetZSortPolygonAttr _Z19SetZSortPolygonAttrP5ZSortiiiiii 0
+alias ClearPolygonAttr _Z16ClearPolygonAttrP11PolygonAttr 0
 alias RemoveZSort _Z11RemoveZSortP5ZSort 0
 alias func_020074ec _ZN5ZSortD2Ev 0
 alias ResetPaletteBlend _Z17ResetPaletteBlendPv 0
@@ -255,7 +255,7 @@ alias func_02004058 _ZN9Character8func_v70Eii 0
 alias func_02005214 _Z13func_02005214jij 0
 alias ResetBillboardAnim _Z18ResetBillboardAnimP9Billboard 0
 alias RestartBillboardAnim _Z20RestartBillboardAnimP9Billboard 0
-alias InitPolygonAttr _Z15InitPolygonAttrPj 0
+alias InitPolygonAttr _Z15InitPolygonAttrP11PolygonAttr 0
 alias AddZSort _Z8AddZSortP5ZSort 0
 alias ResetZSort _Z10ResetZSortP5ZSort 0
 alias StartColorFade _Z14StartColorFadeP9ColorFadejjj 0
@@ -1410,7 +1410,6 @@ alias _Z21BlendBillboardPaletteP11Unk02007558P12Unk02007048B _Z21BlendBillboardP
 alias _Z15DoShapesOverlapP7HitAreaPh DoShapesOverlap 0
 alias _Z13func_02058e9cPv _Z13func_02058e9cP11MapSpawnMgri 0
 alias _Z21RefreshCollisionShapePj _Z21RefreshCollisionShapeP10CollCommon 0
-alias _Z13func_020b4c78i _ZN3HSN9CameraStd7func_v0Ev 0
 alias func_020065d0 _ZN11ControlMove7func_v2EP12Unk02003260A 0
 alias func_0200673c _ZN11ControlMove13func_0200673cEP12Unk02003260A 0
 alias func_020067ac _ZN11ControlMoveD2Ev 0
@@ -1427,7 +1426,6 @@ alias CreateBillboard _Z15CreateBillboardP13BillboardPoolP12Unk02007048B 0
 alias GetBillboardColor _Z17GetBillboardColorP9Billboard 0
 alias UpdateBillboardPalette _Z22UpdateBillboardPaletteP9Billboard 0
 alias func_020071b0 _ZN5ZSort8vfunc_0cEv 0
-alias SetupZSortCamera _Z16SetupZSortCamerai 0
 alias WritePolygonAttr _Z16WritePolygonAttrP11PolygonAttrS0_j 0
 alias func_020074fc _ZN5ZSortD0Ev 0
 alias func_0200751c _ZN5ZSortD1Ev 0
@@ -5635,7 +5633,6 @@ alias RepeatAnimLoop _Z14RepeatAnimLoopP10AnimPlayerP12Unk02007048B 0
 alias StartAnimLoop _Z13StartAnimLoopP10AnimPlayerP12Unk02007048BP11AnimCommand 0
 alias QueueBillboardCellLoad _Z22QueueBillboardCellLoadP9Billboardj 0
 alias AdvanceBillboardAnim _Z20AdvanceBillboardAnimP9Billboard 0
-alias DrawZSortList _Z13DrawZSortListP11Unk01ff8bbc 0
 alias BlendBillboardPalette _Z21BlendBillboardPaletteP18PaletteBlendBufferP12Unk02007048B 0
 alias AdvanceColorFade _Z16AdvanceColorFadeP9ColorFade 0
 alias ComputeCharacterNextPos _Z23ComputeCharacterNextPosP12Unk02003260A 0
@@ -5947,8 +5944,6 @@ alias func_02046e8c _ZN8TPTargetC2Ev 0
 alias _ZN8TPTargetC1Ev _ZN8TPTargetC2Ev 0
 alias data_020e4c0c _ZTV5ZSort 8
 alias func_02021cac _ZN3HSN9CameraStd7func_v1Ev 0
-alias _ZTV19UnkStruct_020b4d5cB _ZTV11ZSortCamera 0
-alias _ZTV12Unk020fae10D _ZTV11ZSortCamera 0
 alias data_020ef5b0 _ZTV4Item 8
 alias _ZN9Character8func_v63Eii _Z13func_02004768P18UnkStruct_02007bc4 1
 alias _ZN10CollCommon7vfunc_3Ev _Z13func_02002538v 1

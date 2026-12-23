@@ -8,7 +8,7 @@ class LineFlash;
 #include "main/code_0206fa70.h"
 #include "main/code_020346f0.h"
 #include "main/code_02007010.h"
-#include "main/code_02007354.h"
+#include "main/code_020071b0.h"
 #include "main/code_020020d4.h"
 #include "main/code_020021e8.h"
 #include "main/code_02027124.h"

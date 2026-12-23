@@ -5,8 +5,7 @@
 #include "main/code_02005214.h"
 #include "main/code_02006fc8.h"
 #include "main/code_02007010.h"
-#include "main/code_020071f8.h"
-#include "main/code_02007484.h"
+#include "main/code_020071b0.h"
 #include "main/code_02047210.h"
 #include "main/code_02040018.h"
 #include "main/code_02002398.h"
@@ -60,7 +59,7 @@ void Character::func_020045c0() {
 
 void Character::func_0200455c() {
     if ((mUnk_418 & 0xe000) == 0) {
-        SetZSortPolygonAttr((u8 *) this + 8, 0, 0, 3, 0, mUnk_41f, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 0, mUnk_41f, 0);
         SetBillboardColor((u8 *) this + 8, 0x7fff);
         DrawOrAddZSort((u8 *) this + 8, vfunc_08()->z, 3);
     }

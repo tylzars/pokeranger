@@ -4,7 +4,7 @@
 #include "main/code_020020d4.h"
 #include "main/code_020021e8.h"
 #include "main/code_02007558.h"
-#include "main/code_02007354.h"
+#include "main/code_020071b0.h"
 #include "main/code_020b60f8.h"
 
 struct Unk02007048D {

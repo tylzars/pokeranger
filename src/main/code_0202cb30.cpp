@@ -31,8 +31,7 @@
 #include "main/code_02045998.h"
 #include "main/code_01ff8000.h"
 #include "main/code_02006fc8.h"
-#include "main/code_020071f8.h"
-#include "main/code_02007484.h"
+#include "main/code_020071b0.h"
 #include "main/code_020b11c4.h"
 #include "fixed_vector_math.h"
 #include "code_020c39b8.h"
@@ -623,9 +622,9 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     if (a->mUnk_62b != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
         G3X_SetToonTable(func_02005c60());
-        SetZSortPolygonAttr((Unk020071f8 *) ((u8 *) a + 8), 0, 2, 3, 16, a->mUnk_41f, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 2, 3, 16, a->mUnk_41f, 0);
     } else {
-        SetZSortPolygonAttr((u8 *) a + 8, 0, 0, 3, 16, a->mUnk_41f, 0);
+        SetZSortPolygonAttr((ZSort *) ((u8 *) a + 8), 0, 0, 3, 16, a->mUnk_41f, 0);
     }
     DrawOrAddZSort((u8 *) a + 8, a->vfunc_76()->z, 3);
 }
