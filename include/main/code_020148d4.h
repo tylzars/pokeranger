@@ -283,8 +283,8 @@ void InitParty(Party *party, s32 playerIndex);
 #include "main/code_020b0820.h"
 
 struct PlayerRecord;
-struct Unk020f4fc8C;
-struct Unk020f4fc8D;
+struct ItemFlagEntry;
+struct ItemDesc;
 
 void SetZukanEntryCaptured(PlayerRecord *record, s32 entry);
 void SetZukanEntrySeen(PlayerRecord *record, s32 entry);
@@ -299,7 +299,7 @@ typedef struct ItemParam {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mKind;
     /* 08 */ s32 mNameNo;
-    /* 0c */ Unk020f4fc8D *mDesc;
+    /* 0c */ ItemDesc *mDesc;
     /* 10 */ u8 pad_10[0x2];
     /* 12 */ u8 mUseTint;
     /* 13 */ u8 mUnk_13;
@@ -318,7 +318,7 @@ typedef struct ItemTable {
     /* 00 */ s32 mIdLimit;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mFile;
-    /* 0c */ Unk020f4fc8C *mFlagData;
+    /* 0c */ ItemFlagEntry *mFlagData;
     /* 10 */ ItemParam *mParams;
 } ItemTable;
 

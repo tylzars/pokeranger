@@ -68,7 +68,7 @@ TrialData::TrialData() {
     mSummaries = (TrialSummary *) AllocBlock(mTrialCount << 3);
     for (i = 0; i < mTrialCount; i++) {
         TrialCommand *q;
-        mSummaries[i].mUnk_00 = 0;
+        mSummaries[i].mCommandsSize = 0;
         mSummaries[i].mUnk_02 = 0;
         mSummaries[i].mUnk_04 = 0;
         mSummaries[i].mUnk_06 = 0;
@@ -87,7 +87,7 @@ TrialData::TrialData() {
                 }
                 p++;
             }
-            mSummaries[i].mUnk_00 = (p - q + 1) << 4;
+            mSummaries[i].mCommandsSize = (p - q + 1) << 4;
         }
     }
     mGroups = (TrialGroup *) AllocBlock((mGroupIdLimit - FIRST_SPAWN_GROUP_ID) << 3);

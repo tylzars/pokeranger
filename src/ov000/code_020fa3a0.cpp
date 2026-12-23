@@ -190,7 +190,7 @@ inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
-ModeTitle::ModeTitle() : mUnk_15c(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFadeTimer(0) {
+ModeTitle::ModeTitle() : mHeap(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFadeTimer(0) {
     SetMenu(30, TRUE);
     gModeMgr->ResetSoundGroups();
     gModeMgr->LoadKind0SoundGroup(3);
@@ -222,7 +222,7 @@ FactoryBase *ModeTitle::UpdateMode() {
     mAnimation.Update();
     UpdateMessageWindows(&mWindowMgr);
     {
-        Unk020aef18E heapScope(&mUnk_15c);
+        Unk020aef18E heapScope(&mHeap);
         nextMenu = mMenu->UpdateMenu();
     }
     menu = mMenu->func_v6();
@@ -259,7 +259,7 @@ void ModeTitle::SetMenu(s32 menu, s32 isFirstMenu) {
         delete mMenu;
     }
     {
-        Unk020aef18E heapScope(&mUnk_15c);
+        Unk020aef18E heapScope(&mHeap);
         switch (menu) {
             case 21:
                 mMenu = new MenuSetUpSub(carried);

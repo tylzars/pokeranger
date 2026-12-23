@@ -4,7 +4,7 @@
 
 typedef struct Unk020d93dc {
     /* 00 */ void *mObject;
-    /* 04 */ u8 mUnk_04[4];
+    /* 04 */ u8 mTypeName[4];
     /* 08 */ void (*mDestructor)(void *a, s32 b);
 } Unk020d93dc;
 

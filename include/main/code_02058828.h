@@ -29,7 +29,7 @@ struct MapObjectSpawn;
 struct MapSpawnMgr;
 struct MapObjectSpawnList;
 struct ItemParam;
-struct Unk020f4fc8D;
+struct ItemDesc;
 // spawn ids from this value up are character or player spawns, lower ones are object spawns
 #define SPAWN_ID_CHARACTER_BASE 0x1000
 s32 GetMapFgmScaledVolume(MapFgmHandle *handle);
@@ -83,7 +83,7 @@ public:
     /* 48c */ s32 mItemId;
     /* 490 */ s32 mState;
     /* 494 */ ItemParam *mParam;
-    /* 498 */ Unk020f4fc8D *mDesc;
+    /* 498 */ ItemDesc *mDesc;
     /* 49c */ u16 mMapId;
     /* 49e */ s16 mSpawnId;
     /* 4a0 */ s16 mStateFrames;

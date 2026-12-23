@@ -27,7 +27,7 @@ public:
     /* 0008 */ VramRef *mFreeRefs;
     /* 000c */ VramRef *mReleasedRefs;
     /* 0010 */ VramRef *mFreePendingRefs;
-    /* 0014 */ HeapBlock mUnk_0014[0x200];
+    /* 0014 */ HeapBlock mFreeNodeBlocks[0x200];
     /* 2814 */ BlockHeap mFreeNodeHeap;
     /* 2824 */ BlockHeap mTextureHeap;
     /* 2834 */ BlockHeap mPaletteHeap;

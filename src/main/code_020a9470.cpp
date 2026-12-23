@@ -259,25 +259,25 @@ void DemoPenScript::StartDemoPenScript(s32 demoId) {
     }
 }
 
-Unk020aef18C::Unk020aef18C() {
+DemoPenHandle::DemoPenHandle() {
     HeapSettingsScope s;
-    mUnk_00 = new DemoPenScript;
+    mScript = new DemoPenScript;
 }
 
-Unk020aef18C::~Unk020aef18C() {
-    delete mUnk_00;
+DemoPenHandle::~DemoPenHandle() {
+    delete mScript;
 }
 
-void Unk020aef18C::UpdateDemoPenHandle() {
-    mUnk_00->UpdateDemoPenScript();
+void DemoPenHandle::UpdateDemoPenHandle() {
+    mScript->UpdateDemoPenScript();
 }
 
-void Unk020aef18C::StartDemoPenHandle(s32 demoId) {
-    mUnk_00->StartDemoPenScript(demoId);
+void DemoPenHandle::StartDemoPenHandle(s32 demoId) {
+    mScript->StartDemoPenScript(demoId);
 }
 
-BOOL Unk020aef18C::IsDemoPenHandleFinished() {
-    if (mUnk_00->mCurrentCommand.mUnk_00 == mUnk_00->mCommands.mUnk_00 + mUnk_00->mCommands.mUnk_04) {
+BOOL DemoPenHandle::IsDemoPenHandleFinished() {
+    if (mScript->mCurrentCommand.mUnk_00 == mScript->mCommands.mUnk_00 + mScript->mCommands.mUnk_04) {
         return TRUE;
     }
     return FALSE;

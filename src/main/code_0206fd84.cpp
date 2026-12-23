@@ -619,10 +619,10 @@ static Unk0208eb20B data_020ea804[33] = {
     {data_020e85c8, data_020e8540, 4, 1},
 };
 
-struct Unk0208b920A {
-    s32 mUnk_00;
-    s16 mUnk_04;
-    s16 mUnk_06;
+struct MiniMapIcon {
+    s32 mKind;
+    s16 mPosX;
+    s16 mPosZ;
 };
 
 static inline void ReopenPokemonMenuIcon(UnkStruct_0208eebc *group, s32 index, s32 startScale);
@@ -3005,7 +3005,7 @@ s32 MenuMiniMapBase::IsMenuCloseDone() {
 }
 
 void UpdateMiniMap(MenuMiniMapBase *a) {
-    Unk0208b920A t[74];
+    MiniMapIcon t[74];
     Vec3 u;
     Vec3 *v1;
     Map *o;
@@ -3043,9 +3043,9 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
             if (IsMapCollEntryEnabled(o, i) != 0) {
                 b = GetMapCollEntryCenter(o, i);
                 u = b;
-                t[n].mUnk_00 = 3;
-                t[n].mUnk_04 = u.x >> 9;
-                t[n].mUnk_06 = u.z >> 9;
+                t[n].mKind = 3;
+                t[n].mPosX = u.x >> 9;
+                t[n].mPosZ = u.z >> 9;
                 n++;
             }
         }
@@ -3053,36 +3053,36 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
         for (l = o->GetPokemonList()->mFirst; l != 0; l = l->mNext) {
             e = l->GetMapIconKind();
             if (e == 3) {
-                t[n].mUnk_00 = 2;
+                t[n].mKind = 2;
             } else if (e == 5) {
-                t[n].mUnk_00 = 4;
+                t[n].mKind = 4;
             } else if (e == 6) {
-                t[n].mUnk_00 = 6;
+                t[n].mKind = 6;
             } else {
                 continue;
             }
             v1 = l->GetPosition();
             j = v1->z;
-            t[n].mUnk_04 = v1->x >> 9;
-            t[n].mUnk_06 = j >> 9;
+            t[n].mPosX = v1->x >> 9;
+            t[n].mPosZ = j >> 9;
             n++;
         }
 
         for (yakumono = o->mYakumonoList.mHead; yakumono != 0; yakumono = yakumono->mNext) {
             e = yakumono->GetMapIconKind();
             if (e == 3) {
-                t[n].mUnk_00 = 2;
+                t[n].mKind = 2;
             } else if (e == 5) {
-                t[n].mUnk_00 = 4;
+                t[n].mKind = 4;
             } else if (e == 6) {
-                t[n].mUnk_00 = 6;
+                t[n].mKind = 6;
             } else {
                 continue;
             }
             v1 = yakumono->GetPosition();
             j = v1->z;
-            t[n].mUnk_04 = v1->x >> 9;
-            t[n].mUnk_06 = j >> 9;
+            t[n].mPosX = v1->x >> 9;
+            t[n].mPosZ = j >> 9;
             n++;
         }
 
@@ -3093,15 +3093,15 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
         y0 = v3 - 256;
         y1 = v3 + 256;
         for (; i < n; i++) {
-            y = t[i].mUnk_06;
-            x = t[i].mUnk_04;
+            y = t[i].mPosZ;
+            x = t[i].mPosX;
             if (x > x0 && x < x1 && y > y0 && y < y1) {
                 v2 = (u32) v.x << 7 >> 16;
                 v3 = (u32) v.z << 7 >> 16;
                 w = (Obj **) ((u8 *) a + k * 4 + 0x58b4);
                 SetObjPosition(*w, (s16) ((x - v2 >> 2) + 62), (s16) ((y - v3 >> 2) + 88));
                 d = 0;
-                switch (t[i].mUnk_00) {
+                switch (t[i].mKind) {
                     case 2:
                         d = 0;
                         break;

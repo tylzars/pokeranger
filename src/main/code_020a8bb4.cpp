@@ -116,7 +116,7 @@ Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
         mStartTime = params->mCarriedProgress.mStartTime;
         mStartHp = params->mCarriedProgress.mStartHp;
         mPlayFrames = params->mCarriedProgress.mPlayFrames;
-        mCaptureCount = params->mCarriedProgress.mUnk_10;
+        mCaptureCount = params->mCarriedProgress.mCaptureCount;
     }
     Unk020a8f84A commandsIndex = (Unk020a8f84A) params->mTrialId;
     mCommands = gTrialData->mTable[commandsIndex].mCommands;

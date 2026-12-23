@@ -125,28 +125,28 @@ inline State2::State2() : mShownFrames(0) {
 }
 
 struct WarningTitleAnimRef {
-    UnkStruct_020fb6cc *mAnim;
+    WarningTitleAnim *mAnim;
 };
 
 struct WarningTitleAnimPointer {
-    WarningTitleAnimPointer(UnkStruct_020fb6cc *a) : mAnim(a) {}
+    WarningTitleAnimPointer(WarningTitleAnim *a) : mAnim(a) {}
     ~WarningTitleAnimPointer() {
         delete mAnim;
     }
     WarningTitleAnimRef Detach() {
-        UnkStruct_020fb6cc *p = mAnim;
+        WarningTitleAnim *p = mAnim;
         mAnim = NULL;
         WarningTitleAnimRef r;
         r.mAnim = p;
         return r;
     }
 
-    UnkStruct_020fb6cc *mAnim;
+    WarningTitleAnim *mAnim;
 };
 
 static inline void SetWarningTitleAnim(ModeWarning *mode, WarningTitleAnimRef result) {
-    UnkStruct_020fb6cc *title = result.mAnim;
-    UnkStruct_020fb6cc *previous = mode->mTitleAnim;
+    WarningTitleAnim *title = result.mAnim;
+    WarningTitleAnim *previous = mode->mTitleAnim;
     if (previous != result.mAnim) {
         delete previous;
         mode->mTitleAnim = title;
@@ -208,7 +208,7 @@ ModeWarning::ModeWarning() {
     gModeMgr->LoadKind1SoundGroup(6);
     gModeMgr->LoadKind3SoundGroup(4);
     {
-        WarningTitleAnimPointer m(new UnkStruct_020fb6cc);
+        WarningTitleAnimPointer m(new WarningTitleAnim);
         SetWarningTitleAnim(this, m.Detach());
     }
     FadeInMainScreen(gModeMgr, 30);

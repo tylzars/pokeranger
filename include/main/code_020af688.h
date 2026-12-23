@@ -60,13 +60,13 @@ void PickUpItem(Item *item, Player *player);
 void GiveItemToPlayer(Item *item, Player *player);
 s32 GetItemCollisionRadius(Item *item);
 
-typedef struct Unk020f4fc8D {
+typedef struct ItemDesc {
     /* 00 */ const char *mDataFileName;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mPaletteRow;
     /* 08 */ u8 pad_08[0x8];
     /* 10 */ u8 mDepthMode;
     /* 11 */ u8 mTouchShape;
     /* 12 */ u8 mTouchWidth;
     /* 13 */ u8 mTouchHeight;
     /* 14 */ u8 mCollisionRadius;
-} Unk020f4fc8D;
+} ItemDesc;

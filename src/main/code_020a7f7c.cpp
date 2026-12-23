@@ -42,8 +42,8 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     for (j = 0; j < pickCount; j++) {
                         if (params.mSpawnCount < 8) {
                             params.mSpawns[params.mSpawnCount].mSpecies = picks[j].mSpecies;
-                            params.mSpawns[params.mSpawnCount].mScore = picks[j].mUnk_04;
-                            params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mUnk_08 * 60;
+                            params.mSpawns[params.mSpawnCount].mScore = picks[j].mScore;
+                            params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mTimeBonusSeconds * 60;
                             params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
                             params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                             params.mSpawns[params.mSpawnCount].mPosY = 0;

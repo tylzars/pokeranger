@@ -11,8 +11,8 @@ typedef struct TrialTableEntry {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ TrialCommand *mCommands;
     /* 08 */ u8 pad_08[0x2];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
+    /* 0a */ u16 mEncountKind;
+    /* 0c */ s32 mEncountTextId;
     /* 10 */ u8 pad_10;
     /* 11 */ u8 mUseFixedSeed;
     /* 12 */ u8 mKeepsStats;
@@ -27,7 +27,7 @@ typedef struct TrialTableEntry {
 } TrialTableEntry;
 
 typedef struct TrialSummary {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ u16 mCommandsSize;
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;

@@ -64,7 +64,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     MapItemList *list;
     ItemTable *table;
     ItemParam *entry;
-    Unk020f4fc8D *data;
+    ItemDesc *data;
     const char *path;
     CompressibleFile file;
     Vec3 scale;
@@ -127,8 +127,8 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         }
     }
     SetBillboardColor(*this, 0x7fff);
-    if (mDesc != NULL && mDesc->mUnk_04 != 0) {
-        mPaletteRow = mDesc->mUnk_04;
+    if (mDesc != NULL && mDesc->mPaletteRow != 0) {
+        mPaletteRow = mDesc->mPaletteRow;
     }
     mTurnPerFrame = 0x3244;
     SetVec(&scale, 0x10000, 0x10000, 0x1000);

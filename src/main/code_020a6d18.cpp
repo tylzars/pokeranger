@@ -82,8 +82,8 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
         // when every entry is asked for, take them all and draw the rest
         for (i = 0; i < group->mEntryCount; i++) {
             picks[i].mSpecies = group->mEntries[i].mSpecies;
-            picks[i].mUnk_04 = group->mEntries[i].mScore;
-            picks[i].mUnk_08 = group->mEntries[i].mTimeBonusSeconds;
+            picks[i].mScore = group->mEntries[i].mScore;
+            picks[i].mTimeBonusSeconds = group->mEntries[i].mTimeBonusSeconds;
         }
         PickGroupEntries(trial, group, picks + group->mEntryCount, count - group->mEntryCount);
     } else {
@@ -104,8 +104,8 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
                 }
             }
             picks[pickIndex].mSpecies = entries[j].mSpecies;
-            picks[pickIndex].mUnk_04 = entries[j].mScore;
-            picks[pickIndex].mUnk_08 = entries[j].mTimeBonusSeconds;
+            picks[pickIndex].mScore = entries[j].mScore;
+            picks[pickIndex].mTimeBonusSeconds = entries[j].mTimeBonusSeconds;
             taken[j] = TRUE;
             weightLeft -= entries[j].mWeight;
         }
@@ -150,8 +150,8 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
             if (trial->mUsedEntries[unused[j]] == 0) {
                 trial->mUsedEntries[unused[j]] = TRUE;
                 picks[count].mSpecies = entries[j].mSpecies;
-                picks[count].mUnk_04 = entries[j].mScore;
-                picks[count].mUnk_08 = entries[j].mTimeBonusSeconds;
+                picks[count].mScore = entries[j].mScore;
+                picks[count].mTimeBonusSeconds = entries[j].mTimeBonusSeconds;
                 count++;
             }
         }
@@ -170,8 +170,8 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
             entryCount = unused[j];
             entry = &entries[entryCount];
             picks[i].mSpecies = entry->mSpecies;
-            picks[i].mUnk_04 = entry->mScore;
-            picks[i].mUnk_08 = entry->mTimeBonusSeconds;
+            picks[i].mScore = entry->mScore;
+            picks[i].mTimeBonusSeconds = entry->mTimeBonusSeconds;
             weightSum -= entry->mWeight;
             trial->mUsedEntries[entryCount] = TRUE;
         }
@@ -189,14 +189,14 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
         for (i = 0; i < count; i++) {
             picks[i].mSpecies =
                 GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[trial->mPlayerIndex]);
-            picks[i].mUnk_04 = 0;
-            picks[i].mUnk_08 = 0;
+            picks[i].mScore = 0;
+            picks[i].mTimeBonusSeconds = 0;
         }
     } else if (spawnId < FIRST_SPAWN_GROUP_ID) {
         for (i = 0; i < count; i++) {
             picks[i].mSpecies = spawnId;
-            picks[i].mUnk_04 = 0;
-            picks[i].mUnk_08 = 0;
+            picks[i].mScore = 0;
+            picks[i].mTimeBonusSeconds = 0;
         }
     } else if (variant == 35) {
         PickUnusedGroupEntries(trial, gTrialData->mGroups + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
@@ -245,8 +245,8 @@ void UpdateTrialSpawns(Trial *trial) {
                 params.mAddsTargetsToLineup = 0;
                 params.mExperienceEnabled = 0;
                 params.mSpawns[params.mSpawnCount].mSpecies = pick.mSpecies;
-                params.mSpawns[params.mSpawnCount].mScore = pick.mUnk_04;
-                params.mSpawns[params.mSpawnCount].mTimeBonus = pick.mUnk_08 * 60;
+                params.mSpawns[params.mSpawnCount].mScore = pick.mScore;
+                params.mSpawns[params.mSpawnCount].mTimeBonus = pick.mTimeBonusSeconds * 60;
                 params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
                 params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                 params.mSpawns[params.mSpawnCount].mPosY = 0;
@@ -333,7 +333,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     indexOrSpecies = 0;
                      indexOrSpecies < 32; indexOrSpecies++) {
                     if (species == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
-                        (negated ^ trial->mRemovedRecords[indexOrSpecies].mUnk_08) != 0) {
+                        (negated ^ trial->mRemovedRecords[indexOrSpecies].mCaptured) != 0) {
                         newlyMet = TRUE;
                         condition->mMet = TRUE;
                         condition->mAction = condition->mCommand.mArg2;
@@ -386,7 +386,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     GetTrialPokemonDataEntry((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo;
                 for (indexOrSpecies = 0; indexOrSpecies < 32; indexOrSpecies++) {
                     if (removedSpecies == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
-                        trial->mRemovedRecords[indexOrSpecies].mUnk_08 != 0) {
+                        trial->mRemovedRecords[indexOrSpecies].mCaptured != 0) {
                         removedCount++;
                     }
                 }

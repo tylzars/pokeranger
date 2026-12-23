@@ -13,7 +13,7 @@ public:
     virtual FactoryBase *UpdateMode();
     virtual void DrawMode();
 
-    /* 34 */ UnkStruct_020fb6cc *mTitleAnim;
+    /* 34 */ WarningTitleAnim *mTitleAnim;
     /* 38 */ State *mCurrentState;
 };
 

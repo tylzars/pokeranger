@@ -29,8 +29,8 @@ struct TrialCommandView {
 
 struct TrialSpawnPick {
     /* 00 */ s32 mSpecies;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mScore;
+    /* 08 */ s32 mTimeBonusSeconds;
 };
 
 struct TrialCharacter {
@@ -42,12 +42,12 @@ struct TrialCharacter {
     /* 10 */ s32 mPinZ;
 };
 
-struct Unk020fb90cD {
+struct TrialProgress {
     /* 00 */ s32 mStartTime;
     /* 04 */ s32 mPlayFrames;
     /* 08 */ s32 mStartHp;
     /* 0c */ s32 mScore;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mCaptureCount;
 };
 
 struct TrialParams {
@@ -56,7 +56,7 @@ struct TrialParams {
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUseEndEffect;
     /* 0a */ u8 mCarriesProgress;
-    /* 0c */ Unk020fb90cD mCarriedProgress;
+    /* 0c */ TrialProgress mCarriedProgress;
 };
 
 struct TrialCondition {
@@ -68,9 +68,9 @@ struct TrialCondition {
 };
 
 struct TrialRemovedRecord {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mCharacterId;
     /* 04 */ s32 mSpeciesNo;
-    /* 08 */ u8 mUnk_08;
+    /* 08 */ u8 mCaptured;
     /* 09 */ u8 pad_09[0x3];
 };
 

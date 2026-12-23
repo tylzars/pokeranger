@@ -63,7 +63,7 @@ class MenuPokemon;
 class MenuPlayer;
 class SaveMessageTask;
 class UnkStruct_0208e818;
-struct Unk020aef18C;
+struct DemoPenHandle;
 struct Unk020701d0;
 struct YakumonoRow;
 class Unk020f4724C;
@@ -1972,8 +1972,8 @@ struct InputMgr {
     /* b0 */ u8 mUseDemoPen;
     /* b1 */ u8 mDemoPenPaused;
     /* b2 */ u16 mDemoPenInput[3];
-    /* b8 */ Unk020aef18C *mDemoPenPlayer;
-    /* bc */ Unk020aef18C *mDemoPenBlock;
+    /* b8 */ DemoPenHandle *mDemoPenPlayer;
+    /* bc */ DemoPenHandle *mDemoPenBlock;
 };
 
 class MenuClearChecker : public MenuPlayerSub, public BgHandle {

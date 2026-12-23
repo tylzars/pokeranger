@@ -156,7 +156,7 @@ void InitSaveData(SaveData *save) {
     }
     for (i = 0; i < 0x7b; i++) {
         ItemTable *d = gItemTable;
-        save->mSecondaryVariables.mValues[i] = i != 0 ? d->mFlagData[i & 0xffff].mUnk_04 : 0;
+        save->mSecondaryVariables.mValues[i] = i != 0 ? d->mFlagData[i & 0xffff].mStartValue : 0;
     }
     for (i = 0; i < 0x25; i++) {
         save->mTrialClearFlags.mFlags[i] = 0;

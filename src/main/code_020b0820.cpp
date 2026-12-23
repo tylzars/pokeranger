@@ -35,7 +35,7 @@ ItemTable::ItemTable() {
     bytes = mFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, bytes, size);
-    mFlagData = (Unk020f4fc8C *) FindDataFileEntry(&dataFile, "itemflag");
+    mFlagData = (ItemFlagEntry *) FindDataFileEntry(&dataFile, "itemflag");
     mParams = (ItemParam *) FindDataFileEntry(&dataFile, "param");
     mIdLimit = *(s32 *) FindDataFileEntry(&dataFile, "max");
     mUnk_04 = 0;

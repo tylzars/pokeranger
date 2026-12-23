@@ -692,7 +692,7 @@ void SetupMessageWindowBg(MessageWindow *window, u32 bgNum) {
 }
 
 struct MessageColorsView {
-    /* 00 */ u32 mUnk_00[3];
+    /* 00 */ u32 mWords[3];
 };
 
 static inline s32 GetAllowedPressedKeys(InputMgr *p) {

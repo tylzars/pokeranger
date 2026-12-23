@@ -66,10 +66,10 @@ struct PtrTable : Unk020ac358C<Com *> {
 
 class DemoPenScript;
 
-class Unk020aef18C {
+class DemoPenHandle {
 public:
-    Unk020aef18C();
-    ~Unk020aef18C();
+    DemoPenHandle();
+    ~DemoPenHandle();
     BOOL IsDemoPenHandleFinished();
     void StartDemoPenHandle(s32 demoId);
     void UpdateDemoPenHandle();
@@ -77,7 +77,7 @@ public:
         return b;
     }
 
-    /* 00 */ DemoPenScript *mUnk_00;
+    /* 00 */ DemoPenScript *mScript;
 };
 
 void AddGlideDemo(void *pen, PtrTable *list);

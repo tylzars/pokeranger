@@ -362,9 +362,9 @@ struct FieldPlayer {
     /* 06c */ char mNextRecordName[0x10];
     /* 07c */ u8 mFadesOnExit;
     /* 07d */ u8 mMapExitKind;
-    /* 07e */ u8 mUnk_7e;
+    /* 07e */ u8 mExitFgmSequenceId;
     /* 07f */ u8 mUnk_7f;
-    /* 080 */ BgAnimCommand *mUnk_80;
+    /* 080 */ BgAnimCommand *mExitBgAnim;
     /* 084 */ s16 mExitKind;
     /* 086 */ s16 mNextArrivalKind;
     /* 088 */ ClearedCharacterHandle mCarriedCharacter;
@@ -411,8 +411,8 @@ struct FieldPlayer {
     /* 414 */ Unk020346f0F mTrialResult;
     /* 424 */ s32 mTrialTime;
     /* 428 */ Trial *mTrial;
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
+    /* 42c */ s32 mTrialSoundSeqId;
+    /* 430 */ s32 mSavedPriorityLimit;
     /* 434 */ ClearedCharacterHandle mUnk_434;
     /* 43c */ ClearedCharacterHandle mPressedCharacter;
     /* 444 */ ClearedCharacterHandle mPointedCharacter;
@@ -421,7 +421,7 @@ struct FieldPlayer {
     /* 45c */ u8 pad_45c[0xc];
     /* 468 */ MapFgmHandle mFgmHandle;
     /* 488 */ u16 mSelectionTimer;
-    /* 48a */ u16 mUnk_48a;
+    /* 48a */ u16 mCyanOutlineTimer;
     /* 48c */ HelperSlot mHelpers[6];
     /* 4d4 */ s32 mHelpState;
     /* 4d8 */ Yakumono *mActionYakumono;
@@ -448,8 +448,8 @@ struct FieldPlayer {
     /* 5e4 */ s32 mEntryScriptId;
     /* 5e8 */ GameData *mLoadedSave;
     /* 5ec */ s32 mRestartScriptId;
-    /* 5f0 */ u8 mUnk_5f0;
-    /* 5f1 */ u8 mUnk_5f1;
+    /* 5f0 */ u8 mStaffrollRequested;
+    /* 5f1 */ u8 mDeliveryFinishRequested;
     /* 5f2 */ u8 mMemberAskRequested;
     /* 5f3 */ u8 pad_5f3;
     /* 5f4 */ s16 mAskedMemberIndex;
@@ -479,8 +479,8 @@ struct FieldPlayer {
     /* 642 */ u8 mHealShowsEffect;
     /* 643 */ u8 pad_643;
     /* 644 */ s32 mSaveKind;
-    /* 648 */ u32 mUnk_648;
-    /* 64c */ s32 mUnk_64c;
+    /* 648 */ u32 mNextMissionId;
+    /* 64c */ s32 mSavedSoundSeqId;
     /* 650 */ GameData *mSaveCommonData;
     union {
         /* 654 */ SaveData *mSaveData;

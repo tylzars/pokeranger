@@ -122,10 +122,10 @@ public:
     /* 194 */ WarningTitleBillboard mManky;
 };
 
-class UnkStruct_020fb6cc {
+class WarningTitleAnim {
 public:
-    UnkStruct_020fb6cc();
-    ~UnkStruct_020fb6cc();
+    WarningTitleAnim();
+    ~WarningTitleAnim();
     void Draw();
     void Update();
 
@@ -134,11 +134,11 @@ public:
     /* 08 */ u32 mElapsedFrames;
     /* 0c */ u16 mSceneryKind;
     /* 0e */ u8 mPlaysFullCycle;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
+    /* 0f */ u8 mStreamRestartBlocked;
+    /* 10 */ s32 mStreamSoundOwner;
+    /* 14 */ u32 mStreamVolume;
+    /* 18 */ u32 mStreamFadeTimer;
+    /* 1c */ u8 mStreamRequested;
     /* 20 */ HSN::FgmHandle mFgmHandle;
 };
 

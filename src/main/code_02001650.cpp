@@ -101,7 +101,7 @@ InputMgr::InputMgr() {
     mDemoPenInput[0] = 0;
     mDemoPenInput[1] = 0;
     mDemoPenInput[2] = 0;
-    mDemoPenBlock = (Unk020aef18C *) AllocBlock(4);
+    mDemoPenBlock = (DemoPenHandle *) AllocBlock(4);
 }
 
 InputMgr::~InputMgr() {
@@ -123,11 +123,11 @@ void SetDemoPenEnabled(InputMgr *input, s32 enabled) {
     input->mDemoPenInput[2] = empty[2];
     if (enabled != 0) {
         if (input->mDemoPenPlayer == NULL) {
-            input->mDemoPenPlayer = new (input->mDemoPenBlock) Unk020aef18C;
+            input->mDemoPenPlayer = new (input->mDemoPenBlock) DemoPenHandle;
         }
     } else {
         if (input->mDemoPenPlayer != NULL) {
-            input->mDemoPenPlayer->~Unk020aef18C();
+            input->mDemoPenPlayer->~DemoPenHandle();
             input->mDemoPenPlayer = NULL;
         }
     }

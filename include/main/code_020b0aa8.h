@@ -12,7 +12,7 @@ struct SignedArchive {
 
 struct ArchiveEntry {
     /* 00 */ s32 mOffset;
-    /* 04 */ char mUnk_04[0xc];
+    /* 04 */ char mName[0xc];
     /* 10 */ s32 mDataFileOffset;
     /* 14 */ s32 mDataFileSize;
     /* 18 */ u8 pad_18[0x10];

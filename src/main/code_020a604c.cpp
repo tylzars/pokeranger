@@ -538,15 +538,15 @@ void ClearRemovedRecords(Trial *trial) {
     s32 i;
     trial->mRemovedIndex = 0;
     for (i = 0; i < 32; i++) {
-        trial->mRemovedRecords[i].mUnk_00 = 0;
+        trial->mRemovedRecords[i].mCharacterId = 0;
         trial->mRemovedRecords[i].mSpeciesNo = 0;
     }
 }
 
 void AddRemovedRecord(Trial *trial, Pokemon *character, u8 flag) {
-    trial->mRemovedRecords[trial->mRemovedIndex].mUnk_00 = character->GetCharacterId();
+    trial->mRemovedRecords[trial->mRemovedIndex].mCharacterId = character->GetCharacterId();
     trial->mRemovedRecords[trial->mRemovedIndex].mSpeciesNo = character->GetNoInKind();
-    trial->mRemovedRecords[trial->mRemovedIndex].mUnk_08 = flag;
+    trial->mRemovedRecords[trial->mRemovedIndex].mCaptured = flag;
     trial->mRemovedIndex++;
     if (trial->mRemovedIndex == 32) {
         trial->mRemovedIndex = 0;

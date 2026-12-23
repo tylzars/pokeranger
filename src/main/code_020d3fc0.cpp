@@ -227,15 +227,15 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         return NULL;
     }
     request.mUnk_00 = 0;
-    request.mUnk_02 = 32;
+    request.mDigitCount = 32;
     ComputeDoubleDigits(&request, value, &number);
     if (fabs(value) == 0.0) {
         text = bufferEnd - 6;
         func_020d59ac((char *) text, "0x0p0");
         return text;
     }
-    if (number.mUnk_05[0] == 'I') {
-        if (number.mUnk_00 != 0) {
+    if (number.mDigits[0] == 'I') {
+        if (number.mSign != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
                 func_020d59ac((char *) text, "-INF");
@@ -252,8 +252,8 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         }
         return text;
     }
-    if (number.mUnk_05[0] == 'N') {
-        if (number.mUnk_00 != 0) {
+    if (number.mDigits[0] == 'N') {
+        if (number.mSign != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
                 func_020d59ac((char *) text, "-NAN");
@@ -328,7 +328,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         *--text = 'X';
     }
     *--text = '0';
-    if (number.mUnk_00 != 0) {
+    if (number.mSign != 0) {
         *--text = '-';
     } else if (signMode == 1) {
         *--text = '+';
@@ -350,16 +350,16 @@ void RoundDecimal(Unk020d4618 *number, s32 keep) {
 
     if (keep < 0) {
     zero:
-        number->mUnk_02 = 0;
-        number->mUnk_04 = 1;
-        number->mUnk_05[0] = '0';
+        number->mExponent = 0;
+        number->mDigitCount = 1;
+        number->mDigits[0] = '0';
         return;
     }
-    count = number->mUnk_04;
+    count = number->mDigitCount;
     if (keep >= count) {
         return;
     }
-    first = number->mUnk_05;
+    first = number->mDigits;
     cursor = first + keep + 1;
     digit = (u8) (*--cursor - '0');
     if (digit == 5) {
@@ -389,15 +389,15 @@ void RoundDecimal(Unk020d4618 *number, s32 keep) {
         } while (keep != 0);
     }
     if (carry != 0) {
-        number->mUnk_02++;
-        number->mUnk_04 = 1;
-        number->mUnk_05[0] = '1';
+        number->mExponent++;
+        number->mDigitCount = 1;
+        number->mDigits[0] = '1';
         return;
     }
     if (keep == 0) {
         goto zero;
     }
-    number->mUnk_04 = keep;
+    number->mDigitCount = keep;
 }
 
 #pragma optimize_for_size off
@@ -427,16 +427,16 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     alternate = spec.mAlt;
     signMode = spec.mSign;
     request.mUnk_00 = 0;
-    request.mUnk_02 = 32;
+    request.mDigitCount = 32;
     ComputeDoubleDigits(&request, value, &number);
-    digit = number.mUnk_05 + number.mUnk_04;
-    while (number.mUnk_04 > 1 && *--digit == '0') {
-        number.mUnk_04--;
-        number.mUnk_02++;
+    digit = number.mDigits + number.mDigitCount;
+    while (number.mDigitCount > 1 && *--digit == '0') {
+        number.mDigitCount--;
+        number.mExponent++;
     }
-    switch (number.mUnk_05[0]) {
+    switch (number.mDigits[0]) {
         case '0':
-            number.mUnk_02 = 0;
+            number.mExponent = 0;
             break;
         case 'I':
             if (value < 0.0) {
@@ -456,7 +456,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             }
             return text;
         case 'N':
-            if (number.mUnk_00 != 0) {
+            if (number.mSign != 0) {
                 text = bufferEnd - 5;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
                     func_020d59ac((char *) text, "-NAN");
@@ -476,20 +476,20 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             break;
     }
     text = bufferEnd;
-    number.mUnk_02 = number.mUnk_02 + (number.mUnk_04 - 1);
+    number.mExponent = number.mExponent + (number.mDigitCount - 1);
     *--text = 0;
     switch (conversion) {
         case 'g':
         case 'G':
-            if (number.mUnk_04 > precision) {
+            if (number.mDigitCount > precision) {
                 RoundDecimal(&number, precision);
             }
-            exponent = number.mUnk_02;
+            exponent = number.mExponent;
             if (exponent < -4 || exponent >= precision) {
                 if (alternate != 0) {
                     precision = precision - 1;
                 } else {
-                    precision = number.mUnk_04 - 1;
+                    precision = number.mDigitCount - 1;
                 }
                 conversion = conversion == 'g' ? 'e' : 'E';
             } else {
@@ -497,7 +497,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
                     precision = precision - (exponent + 1);
                     goto L_fixed;
                 }
-                precision = number.mUnk_04 - (exponent + 1);
+                precision = number.mDigitCount - (exponent + 1);
                 if (precision < 0) {
                     precision = 0;
                 }
@@ -505,10 +505,10 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             }
         case 'e':
         case 'E':
-            if (number.mUnk_04 > precision + 1) {
+            if (number.mDigitCount > precision + 1) {
                 RoundDecimal(&number, precision + 1);
             }
-            expValue = number.mUnk_02;
+            expValue = number.mExponent;
             expSign = '+';
             if (expValue < 0) {
                 expValue = -expValue;
@@ -523,22 +523,22 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             if (precision + (bufferEnd - text) > 509) {
                 return NULL;
             }
-            if (number.mUnk_04 < precision + 1) {
-                pad = precision + 2 - number.mUnk_04;
+            if (number.mDigitCount < precision + 1) {
+                pad = precision + 2 - number.mDigitCount;
                 while (--pad != 0) {
                     *--text = '0';
                 }
             }
-            digit = number.mUnk_05 + number.mUnk_04;
-            pad = number.mUnk_04;
+            digit = number.mDigits + number.mDigitCount;
+            pad = number.mDigitCount;
             while (--pad != 0) {
                 *--text = *--digit;
             }
             if (precision != 0 || alternate != 0) {
                 *--text = '.';
             }
-            *--text = number.mUnk_05[0];
-            if (number.mUnk_00 != 0) {
+            *--text = number.mDigits[0];
+            if (number.mSign != 0) {
                 *--text = '-';
             } else if (signMode == 1) {
                 *--text = '+';
@@ -549,16 +549,16 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         case 'f':
         case 'F':
         L_fixed:
-            intDigits = number.mUnk_02;
-            fracDigits = number.mUnk_04 - intDigits - 1;
+            intDigits = number.mExponent;
+            fracDigits = number.mDigitCount - intDigits - 1;
             if (fracDigits < 0) {
                 fracDigits = 0;
             }
             if (fracDigits > precision) {
                 fracDigits = fracDigits - precision;
-                RoundDecimal(&number, number.mUnk_04 - fracDigits);
-                intDigits = number.mUnk_02;
-                fracDigits = number.mUnk_04 - intDigits - 1;
+                RoundDecimal(&number, number.mDigitCount - fracDigits);
+                intDigits = number.mExponent;
+                fracDigits = number.mDigitCount - intDigits - 1;
                 if (fracDigits < 0) {
                     fracDigits = 0;
                 }
@@ -570,7 +570,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             if (intDigits + fracDigits > 509) {
                 return NULL;
             }
-            digit = number.mUnk_05 + number.mUnk_04;
+            digit = number.mDigits + number.mDigitCount;
             zeros = precision - fracDigits;
             written = 0;
             if (zeros > 0) {
@@ -580,7 +580,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
                 } while (written < zeros);
             }
             written = 0;
-            while (written < fracDigits && written < number.mUnk_04) {
+            while (written < fracDigits && written < number.mDigitCount) {
                 *--text = *--digit;
                 written++;
             }
@@ -595,11 +595,11 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             }
             if (intDigits != 0) {
                 intWritten = 0;
-                if (intDigits - number.mUnk_04 > 0) {
+                if (intDigits - number.mDigitCount > 0) {
                     do {
                         *--text = '0';
                         intWritten++;
-                    } while (intWritten < intDigits - number.mUnk_04);
+                    } while (intWritten < intDigits - number.mDigitCount);
                 }
                 while (intWritten < intDigits) {
                     *--text = *--digit;
@@ -608,7 +608,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             } else {
                 *--text = '0';
             }
-            if (number.mUnk_00 != 0) {
+            if (number.mSign != 0) {
                 *--text = '-';
             } else if (signMode == 1) {
                 *--text = '+';

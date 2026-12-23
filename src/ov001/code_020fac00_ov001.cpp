@@ -1104,9 +1104,9 @@ inline Forest2::Forest2() {
     mManky.Load(Unk020fd744_1, "/title/manky_t.dat", 35, 189, "/title/manky_p.dat", 64);
 }
 
-UnkStruct_020fb6cc::UnkStruct_020fb6cc()
-    : mElapsedFrames(0), mSceneryKind(0), mPlaysFullCycle(TRUE), mUnk_0f(FALSE), mUnk_14(0), mUnk_18(0),
-      mUnk_1c(FALSE) {
+WarningTitleAnim::WarningTitleAnim()
+    : mElapsedFrames(0), mSceneryKind(0), mPlaysFullCycle(TRUE), mStreamRestartBlocked(FALSE), mStreamVolume(0),
+      mStreamFadeTimer(0), mStreamRequested(FALSE) {
     G3X_InitMtxStack();
     reg_G2_BLDCNT = 0;
     reg_G3_SWAP_BUFFERS = 2;
@@ -1117,24 +1117,24 @@ UnkStruct_020fb6cc::UnkStruct_020fb6cc()
     new (mScenery) Land2;
 }
 
-UnkStruct_020fb6cc::~UnkStruct_020fb6cc() {
+WarningTitleAnim::~WarningTitleAnim() {
     FreeBlock(mScenery);
     delete mIntro;
     QueueCall(gCallQueue, 30);
     QueueCall(gCallQueue, 31);
-    StopSharedStream(&mUnk_10, 10);
+    StopSharedStream(&mStreamSoundOwner, 10);
 }
 
 // Advances the cycle, changes scenery and runs the streamed sound.
-void UnkStruct_020fb6cc::Update() {
+void WarningTitleAnim::Update() {
     u32 lastFrames;
     u32 frames;
     BOOL isMicrophoneLoud;
     s32 starTime;
     s32 lastStarTime;
-    if (mUnk_1c != 0) {
-        PlaySharedStream(&mUnk_10, 0xe2, 1);
-        mUnk_1c = FALSE;
+    if (mStreamRequested != 0) {
+        PlaySharedStream(&mStreamSoundOwner, 0xe2, 1);
+        mStreamRequested = FALSE;
     }
     reg_GX_POWCNT;
     mPlaysFullCycle = ((reg_GX_POWCNT & 0x8000) >> 15) == 0 ? TRUE : FALSE;
@@ -1175,27 +1175,28 @@ void UnkStruct_020fb6cc::Update() {
             }
         }
         if ((lastFrames - 1) / 0xc6c != (mElapsedFrames - 1) / 0xc6c) {
-            mUnk_18 = 60;
+            mStreamFadeTimer = 60;
         }
-        if (IsSharedStreamPlaying(&mUnk_10) == 0 && (lastFrames - 1) % 0xc6c < 0x168 &&
+        if (IsSharedStreamPlaying(&mStreamSoundOwner) == 0 && (lastFrames - 1) % 0xc6c < 0x168 &&
             (mElapsedFrames - 1) % 0xc6c >= 0x168) {
-            mUnk_1c = TRUE;
-            mUnk_18 = 0;
-            mUnk_14 = 0x7f;
+            mStreamRequested = TRUE;
+            mStreamFadeTimer = 0;
+            mStreamVolume = 0x7f;
         }
-    } else if (mUnk_0f == 0 && IsSharedStreamPlaying(&mUnk_10) == 0 && mElapsedFrames % 0xc6c > 13) {
-        mUnk_1c = TRUE;
-        mUnk_18 = 0;
-        mUnk_14 = 0x7f;
+    } else if (mStreamRestartBlocked == 0 && IsSharedStreamPlaying(&mStreamSoundOwner) == 0 &&
+               mElapsedFrames % 0xc6c > 13) {
+        mStreamRequested = TRUE;
+        mStreamFadeTimer = 0;
+        mStreamVolume = 0x7f;
     }
-    if (mUnk_18 != 0) {
-        mUnk_18 = mUnk_18 - 1;
-        if (mUnk_18 == 0) {
-            StopSharedStream(&mUnk_10, 1);
+    if (mStreamFadeTimer != 0) {
+        mStreamFadeTimer = mStreamFadeTimer - 1;
+        if (mStreamFadeTimer == 0) {
+            StopSharedStream(&mStreamSoundOwner, 1);
         }
-        SetStreamVolume(gStreamSound, mUnk_14 * mUnk_18 / 60);
+        SetStreamVolume(gStreamSound, mStreamVolume * mStreamFadeTimer / 60);
     } else {
-        SetStreamVolume(gStreamSound, mUnk_14);
+        SetStreamVolume(gStreamSound, mStreamVolume);
     }
 }
 
@@ -1223,7 +1224,7 @@ void DrawWarningTitleFade(s32 isBlack, s16 strength) {
 }
 
 // In the full cycle: intro, white screen, scenery fading in and at the end out to black; else scenery only.
-void UnkStruct_020fb6cc::Draw() {
+void WarningTitleAnim::Draw() {
     u32 frame;
     if (mPlaysFullCycle != 0) {
         frame = mElapsedFrames % 0xc6c;

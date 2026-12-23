@@ -129,7 +129,7 @@ public:
     /* 090 */ MessageTextMgr mMessages;
     /* 0c0 */ MessageWindowMgr mWindowMgr;
     /* 12c */ TitleAnimation mAnimation;
-    /* 15c */ HSN::HeapExpBuf mUnk_15c;
+    /* 15c */ HSN::HeapExpBuf mHeap;
     /* 194 */ MenuBase *mMenu;
     /* 198 */ s32 mTargetVolume;
     /* 19c */ s32 mVolumeFadeTimer;

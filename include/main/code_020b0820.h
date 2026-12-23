@@ -7,8 +7,8 @@ struct ItemTable;
 
 extern ItemTable *gItemTable;
 
-typedef struct Unk020f4fc8C {
+typedef struct ItemFlagEntry {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mStartValue;
     /* 06 */ u8 pad_06[0x2];
-} Unk020f4fc8C;
+} ItemFlagEntry;
