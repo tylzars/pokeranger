@@ -76,7 +76,7 @@ void Pokemon::SpawnNoticeEffect() {
     Vec3 position;
     s32 height;
     if (mNoticeEffectTimer == 0) {
-        if (mUnk_626 != 0 && mHidden != 0) {
+        if (mCanHide != 0 && mHidden != 0) {
             height = GetSizeClassExtent();
         } else {
             height = GetEffectHeight();

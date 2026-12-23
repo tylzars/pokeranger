@@ -352,7 +352,7 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
     s32 remaining;
     s32 timer;
     Pokemon *owner = number->mOwner;
-    if (owner->mUnk_63d == 0 || owner->func_0200234c() != 0) {
+    if (owner->mCaptureCount == 0 || owner->func_0200234c() != 0) {
         ResetCaptureNumber(mgr, number);
         return;
     }
@@ -362,7 +362,7 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
         number->mFlags &= ~CAPTURE_NUMBER_VISIBLE;
         return;
     }
-    remaining = number->mCountLimit - number->mOwner->mUnk_63d;
+    remaining = number->mCountLimit - number->mOwner->mCaptureCount;
     if (remaining > 0) {
         number->mValue = remaining;
         number->mFlags &= ~CAPTURE_NUMBER_MARKED;

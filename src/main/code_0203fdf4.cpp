@@ -7,18 +7,18 @@
 void Pokemon::PlayFgmByKind() {
     switch (mRecord->mUnk_30->mFgmKind) {
         case 0:
-            mUnk_4fc[0].func_v2(19);
+            mFgmHandle[0].func_v2(19);
             break;
         case 1:
-            mUnk_4fc[0].func_v2(20);
+            mFgmHandle[0].func_v2(20);
             break;
         case 2:
-            mUnk_4fc[0].func_v2(21);
+            mFgmHandle[0].func_v2(21);
             break;
     }
 }
 
-int Pokemon::func_0203fdf4() {
+int Pokemon::IsSpecies230To235() {
     switch (func_020022a4()) {
         case 230:
         case 231:

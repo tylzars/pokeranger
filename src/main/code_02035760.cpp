@@ -23,7 +23,8 @@
 
 #pragma thumb on
 
-void Pokemon::func_02035760(Vec3 *b) {
+// Held by a closed capture line: either vanish or break free
+void Pokemon::UpdateCapturedState(Vec3 *velocity) {
     int c;
     int d;
     int e;
@@ -32,29 +33,29 @@ void Pokemon::func_02035760(Vec3 *b) {
     switch (mStep) {
         case 0:
             SetGroundEffect(0);
-            if (mUnk_5f0 != 0) {
+            if (mOrbitEffectCount != 0) {
                 mStep = 40;
                 break;
             }
-            b->y = b->y + (-(mAnim.mOffsetY >> 8) << 9);
-            mUnk_4fc[0].func_v2(5);
+            velocity->y = velocity->y + (-(mAnim.mOffsetY >> 8) << 9);
+            mFgmHandle[0].func_v2(5);
             if (mGrown != 0) {
                 ResetGrowth();
             }
-            mUnk_628 = 0;
+            mCapturable = 0;
             mHidden = 0;
             if ((mPokemonFlags & 0x10) == 0) {
-                func_02035630();
+                SetRecordAnim();
             }
             ClearCaptureBlockedFlag();
             FaceHeading();
             StopEffects();
-            mUnk_637 = 1;
-            mUnk_62e = 0x1000;
-            mUnk_638 = 0;
+            mCaptureRingVisible = 1;
+            mRingScale = 0x1000;
+            mCaptureSucceeded = 0;
             mUnk_80 = 0;
-            e = mUnk_3b0;
-            i = mUnk_3a8;
+            e = mBodyOffsetZ;
+            i = mBodyOffsetX;
             mUnk_7c = i;
             mUnk_7e = e;
             mStateValue = 2;
@@ -76,18 +77,18 @@ void Pokemon::func_02035760(Vec3 *b) {
                 c = 120;
             }
             if (IsCaptureRollWon() != 0) {
-                mUnk_638 = 1;
+                mCaptureSucceeded = 1;
                 c = 120;
                 if (func_020022a4() == 139) {
                     RequestOtherKind2Leave();
                 }
             }
-            mStateTimer = c + (mUnk_639 - 1) * 8;
+            mStateTimer = c + (mCaptureOrder - 1) * 8;
             mStep = 1;
             break;
         case 1:
-            func_020355a4();
-            if (func_02040288(this) != 0) {
+            UpdateWobble();
+            if (IsFullyInView(this) != 0) {
                 if (mStateTimer == 0) {
                     mStep = 2;
                 }
@@ -96,25 +97,25 @@ void Pokemon::func_02035760(Vec3 *b) {
                 Vec3 k = GetFocusPosition(this);
                 c = func_02035760_inline2(this, k);
                 if (func_02035760_inline(this, k) > 0x2000) {
-                    AddHeadingStep(b, 1000, c);
+                    AddHeadingStep(velocity, 1000, c);
                 }
                 if (vfunc_08()->y > 0x2000) {
-                    b->y = -h;
+                    velocity->y = -h;
                 }
             }
             break;
         case 2:
             mVelocityY = 0x1000;
-            if (mUnk_638 != 0) {
+            if (mCaptureSucceeded != 0) {
                 mStep = 50;
                 break;
             }
             mUnk_80 = 0;
             if (func_020022cc() != 82) {
-                mUnk_62c = 4;
+                mAfterimageSpacing = 4;
             }
-            d = 0x64000 / mUnk_63e;
-            d = (d * mUnk_63d) >> 12;
+            d = 0x64000 / mCaptureCountNeeded;
+            d = (d * mCaptureCount) >> 12;
             if (d < 10) {
                 mStateTimer = 0;
             } else if (d <= 39) {
@@ -156,7 +157,7 @@ void Pokemon::func_02035760(Vec3 *b) {
             if (k2.y <= 0) {
                 k2.y = 0;
                 mVelocityY = 0x1000;
-                mUnk_4fc[0].func_v2(60);
+                mFgmHandle[0].func_v2(60);
                 mHidden = 0;
                 mStep = 30;
             } else if (func_020022cc() != 82) {
@@ -164,7 +165,7 @@ void Pokemon::func_02035760(Vec3 *b) {
                     mHidden = 0;
                 } else {
                     mHidden = 1;
-                    if (func_0203fdf4() != 0 && GetCapturePercent() >= 100 && GetAnimation() != 6) {
+                    if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100 && GetAnimation() != 6) {
                         d = GetFacing();
                         if (d == 1) {
                             d = 0;
@@ -188,7 +189,7 @@ void Pokemon::func_02035760(Vec3 *b) {
             if (k3.y <= 0) {
                 k3.y = 0;
                 mStep = 35;
-                if (func_0203fdf4() != 0 && GetCapturePercent() >= 100) {
+                if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100) {
                     SetAnimation(1);
                     mStep = 31;
                 }
@@ -212,10 +213,10 @@ void Pokemon::func_02035760(Vec3 *b) {
                     }
                 }
             }
-            mUnk_637 = 0;
-            mUnk_4fc[0].func_v2(6);
+            mCaptureRingVisible = 0;
+            mFgmHandle[0].func_v2(6);
             mStep = 40;
-            if (func_0203fdf4() != 0 && GetCapturePercent() >= 100) {
+            if (IsSpecies230To235() != 0 && GetCapturePercent() >= 100) {
                 mStep = 36;
             }
             break;
@@ -225,7 +226,7 @@ void Pokemon::func_02035760(Vec3 *b) {
             }
             break;
         case 40:
-            func_02035678();
+            EndCapturedState();
             break;
         case 50: {
             MapWeatherLayers *p = &mUnk_00->mUnk_0374;
@@ -239,11 +240,11 @@ void Pokemon::func_02035760(Vec3 *b) {
             break;
         }
         case 51:
-            func_020355a4();
+            UpdateWobble();
             if (mStateTimer == 0) {
                 mUnk_80 = 0;
                 if (func_020022cc() != 82) {
-                    mUnk_62c = 4;
+                    mAfterimageSpacing = 4;
                 }
                 PlayFgmByKind();
                 mUnk_660 = 1;
@@ -261,7 +262,7 @@ void Pokemon::func_02035760(Vec3 *b) {
             break;
         case 52:
             q = vfunc_08();
-            if (q->y > 0x1a000 && func_020403d0(this) != 0) {
+            if (q->y > 0x1a000 && HasRisenOutOfView(this) != 0) {
                 if (mSegmentChain != 0) {
                     for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
                         SegmentChain *m = mSegmentChain;
@@ -287,9 +288,9 @@ void Pokemon::func_02035760(Vec3 *b) {
             }
             Vec3 l = *vfunc_08();
             l.z = l.z - mVelocityY;
-            b->z = b->z - mVelocityY;
-            SpawnMoveKind9Effect(b, mUpdateFrames & 1);
-            b->z = b->z + mVelocityY;
+            velocity->z = velocity->z - mVelocityY;
+            SpawnMoveKind9Effect(velocity, mUpdateFrames & 1);
+            velocity->z = velocity->z + mVelocityY;
             func_02002474(&l);
             break;
         }
@@ -305,9 +306,9 @@ void Pokemon::func_02035760(Vec3 *b) {
             }
             mHidden = 1;
             mUnk_84 |= 1;
-            mUnk_520.mHidden = 1;
-            mUnk_418 &= ~0x10;
-            mUnk_4fc[0].func_v2(54);
+            mShadow.mHidden = 1;
+            mCharacterFlags &= ~0x10;
+            mFgmHandle[0].func_v2(54);
             SetState(115);
             break;
     }

@@ -10,10 +10,10 @@ void Pokemon::ResetActionFields() {
     mVelocityY = 0;
     mFallAccel = mBaseFallAccel;
     mUnk_666 = 0;
-    mUnk_668 = 0;
-    mUnk_66a = 0;
-    mUnk_675 = 0;
-    mUnk_66f = 0;
+    mLineHitIgnored = 0;
+    mIgnoresHits = 0;
+    mSightedLineEnd = 0;
+    mStopFollowingRequested = 0;
     mRepeatsEffect = 0;
     mHoldRest = FALSE;
     mRepeatRemaining = mRecord->mUnk_28->mRepeatCount;
@@ -28,8 +28,8 @@ void Pokemon::ResetActionFields() {
         } else {
             mUnk_06 = 0;
         }
-        mUnk_62c = mRecord->mUnk_24->mUnk_09;
-        mUnk_628 = 1;
+        mAfterimageSpacing = mRecord->mUnk_24->mUnk_09;
+        mCapturable = 1;
         return;
     }
     if (mKind == 1) {

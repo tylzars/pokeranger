@@ -80,7 +80,7 @@ Vec3 *Character::vfunc_5() {
 }
 
 s32 Character::vfunc_6() {
-    return (s32) (((s64) mUnk_3e8 * (s64) mUnk_3e4 + 0x800) >> 12);
+    return (s32) (((s64) mBodyRadius * (s64) mUnk_3e4 + 0x800) >> 12);
 }
 
 Vec3 *Character::vfunc_08() {
@@ -253,9 +253,9 @@ void Character::func_020023f4(s32 a) {}
 
 void Character::func_020023c8(s32 a) {
     if (a != 0) {
-        mUnk_418 |= 0x800;
+        mCharacterFlags |= 0x800;
     } else {
-        mUnk_418 &= ~0x800;
+        mCharacterFlags &= ~0x800;
     }
 }
 

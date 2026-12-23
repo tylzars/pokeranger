@@ -149,8 +149,8 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
                     mNoActionTimer = 240;
                 }
                 PlayLandingFgm();
-                if (mUnk_6f4 != 0) {
-                    SetState21WithAngle(mUnk_5f4);
+                if (mUsesSpawnHeading != 0) {
+                    SetState21WithAngle(mSpawnHeading);
                 } else {
                     SetState21();
                 }
@@ -239,7 +239,7 @@ void Pokemon::UpdateGroupLeadership() {
     }
     leader = NULL;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mLeadsGroup != 0 &&
+        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mLeadsGroup != 0 &&
             func_020022a4() == other->func_020022a4()) {
             position = other->vfunc_08();
             x = position->x;
@@ -256,7 +256,7 @@ void Pokemon::UpdateGroupLeadership() {
     }
     mLeadsGroup = 1;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mUnk_418 & 0x10) != 0 && (other->mKind == 0 || other->mKind == 2) &&
+        if (other != this && (other->mCharacterFlags & 0x10) != 0 && (other->mKind == 0 || other->mKind == 2) &&
             func_020022a4() == other->func_020022a4()) {
             position = other->vfunc_08();
             x = position->x;

@@ -28,7 +28,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
     int value;
     int secondValue;
     int thirdValue;
-    if (mUnk_623 == 0) {
+    if (mFlying == 0) {
         ApplyFall(move);
     }
     switch (mStep) {
@@ -38,7 +38,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 case 207:
                 case 208:
                 case 209:
-                    mUnk_66a = 1;
+                    mIgnoresHits = 1;
             }
             if (mRepeatsEffect == 0 || mRepeatRemaining == mRecord->mUnk_28->mRepeatCount) {
                 func_020426a4();
@@ -173,7 +173,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     if (mUnk_684 < value) {
                         mUnk_684 = value;
                     }
-                    mUnk_66a = 0;
+                    mIgnoresHits = 0;
                     if (mRepeatsEffect != 0 && mRepeatRemaining != 0) {
                         mRepeatRemaining = mRepeatRemaining - 1;
                         if (mRepeatRemaining != 0) {

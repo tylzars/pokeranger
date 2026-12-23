@@ -70,16 +70,17 @@ struct Unk02040018R {
     /* 12 */ s16 mUnk_12;
 };
 
-u16 func_02040098(Pokemon *a);
-void func_02040018(Unk0206a318C *p, Pokemon *a, u32 b, Vec3 *c, Vec3 *d, Vec3 *e, u16 f);
-Unk02040018G *func_020400c8(Pokemon *a, int b, Vec3 *c);
-Pokemon *func_02040140(Pokemon *a, int b, Vec3 *c, int d);
-int func_02040198(Pokemon *a);
-void func_020401cc(Pokemon *a);
-int func_020401d8(Pokemon *a);
-int func_020401ec(Pokemon *a);
-int func_02040258(Pokemon *a);
-int func_02040288(Pokemon *a);
-int func_02040310(Pokemon *a);
-int func_02040868(Pokemon *a, Vec3 *b, s32 *c, s32 *d);
-Vec3 func_02040abc(Pokemon *a);
+u16 GetCharacterEffectFlags(Pokemon *a);
+void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
+                          Vec3 *offset, u16 duration);
+Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position);
+Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *position, int heading);
+int IsSpecies231Or233Or235Captured(Pokemon *a);
+void RequestStopFollowing(Pokemon *a);
+int IsNotInHiddenWait(Pokemon *a);
+int ShouldLeaveMap(Pokemon *a);
+int IsFlyingOrGrounded(Pokemon *a);
+int IsFullyInView(Pokemon *character);
+int IsHeadingOutOfView(Pokemon *character);
+int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance);
+Vec3 GetPointPastFocus(Pokemon *a);

@@ -31,7 +31,7 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     Vec3 offset;
     Vec3 position;
     Vec3 *source;
-    SetVec(&offset, 0, mUnk_3ac, 1);
+    SetVec(&offset, 0, mBodyOffsetY, 1);
     source = vfunc_08();
     position.x = source->x;
     position.y = source->y;
@@ -93,7 +93,7 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     return result;
 }
 
-void Pokemon::func_020421ec() {
+void Pokemon::SpawnEffect9b() {
     Vec3 *forX = vfunc_08();
     Vec3 *forY = vfunc_08();
     Vec3 *forZ = vfunc_08();

@@ -12,7 +12,7 @@ void Pokemon::SpawnTimeLimitEffect() {
     Unk0206a318C handle;
     Vec3 *source;
     s32 height;
-    if (mUnk_626 != 0 && mHidden != 0) {
+    if (mCanHide != 0 && mHidden != 0) {
         height = GetSizeClassExtent();
     } else {
         height = GetEffectHeight();

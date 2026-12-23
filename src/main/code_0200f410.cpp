@@ -734,11 +734,11 @@ s32 Player::func_020022e0() {
 void Player::func_020024f8(s32 b) {
     mUnk_41e = b;
     if (b == 255) {
-        mUnk_418 = mUnk_418 & ~0x10000;
-        mUnk_418 = mUnk_418 & ~0x20000;
+        mCharacterFlags = mCharacterFlags & ~0x10000;
+        mCharacterFlags = mCharacterFlags & ~0x20000;
     } else {
-        mUnk_418 = mUnk_418 | 0x10000;
-        mUnk_418 = mUnk_418 | 0x20000;
+        mCharacterFlags = mCharacterFlags | 0x10000;
+        mCharacterFlags = mCharacterFlags | 0x20000;
     }
 }
 

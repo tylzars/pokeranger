@@ -144,10 +144,10 @@ Item::Item(Unk02040018R *b, Map *c, Unk02003260A *d) : Character(c) {
     mUnk_390.z = b->mUnk_04.z;
     mUnk_404 = 0;
     func_020053c8(this, 0);
-    mUnk_418 |= 0x10;
+    mCharacterFlags |= 0x10;
     if (func_020b024c(this) > 0) {
         mUnk_3e4 = 0x1000;
-        mUnk_3e8 = func_020b024c(this) << 9;
+        mBodyRadius = func_020b024c(this) << 9;
         mTargetMask = 1;
         mFlags |= 1;
     } else {
@@ -271,7 +271,7 @@ void Item::func_020023b8() {
                 AddToVec(&v, &x);
                 func_02002474(&v);
             } else {
-                mUnk_418 |= 4;
+                mCharacterFlags |= 4;
                 mUnk_490 = 3;
             }
             mUnk_4a0++;
@@ -334,7 +334,7 @@ void Item::func_0200455c() {
     s32 v7;
     u16 k;
     Unk020519ccG *q;
-    f = mUnk_418;
+    f = mCharacterFlags;
     if ((f & 3) == 0) {
         return;
     }
@@ -474,7 +474,7 @@ void func_020afb60(Item *a, UnkStruct_02007bc4 *b) {
     v = a->mUnk_494->mUnk_20;
     if (v == 0) {
         func_020afc34(a, b);
-        a->mUnk_418 |= 4;
+        a->mCharacterFlags |= 4;
         a->mUnk_490 = 3;
         a->mUnk_4a0 = 0;
     } else if (v == 1) {
@@ -491,7 +491,7 @@ void func_020afb60(Item *a, UnkStruct_02007bc4 *b) {
         l = data_020f18c8;
         x = b->vfunc_34();
         l->vfunc_61(x, a->func_020022a4());
-        a->mUnk_418 |= 4;
+        a->mCharacterFlags |= 4;
     }
 }
 

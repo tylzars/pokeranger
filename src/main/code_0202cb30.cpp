@@ -167,7 +167,7 @@ inline Shadow::Shadow(s32 a) {
 
 Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     : Character(map), mList(0), mNext(0), mPrev(0), mSegmentChain(0), mPokemonFlags(0), mUnk_4b0(0), mStaggerNumber(0),
-      mUnk_520(0) {
+      mShadow(0) {
     Pokemon *self = this;
     s32 i;
     PokemonList *list;
@@ -187,8 +187,8 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         slot++;
     } while (slot != self->mUnk_574 + 15);
     self->mUnk_5ec = 0;
-    self->mUnk_5f0 = 0;
-    self->mUnk_5f4 = 0;
+    self->mOrbitEffectCount = 0;
+    self->mSpawnHeading = 0;
     self->mBaseFallAccel = -409;
     self->mOtherObject = NULL;
     self->mUnk_610.mEffect = 0;
@@ -200,30 +200,30 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUpdateFrames = 0;
     self->mUnk_621 = 0;
     self->mFacesPlayer = 0;
-    self->mUnk_623 = 0;
+    self->mFlying = 0;
     self->mUsesFlyingCollision = 0;
     self->mUnk_625 = 0;
-    self->mUnk_626 = 0;
+    self->mCanHide = 0;
     self->mUnk_627 = 0;
-    self->mUnk_628 = 0;
+    self->mCapturable = 0;
     self->mFootstepsEnabled = 0;
     self->mGrown = 0;
     self->mToonShaded = 0;
-    self->mUnk_62c = 0;
-    self->mUnk_62e = 0x1000;
-    self->mUnk_630 = 0;
-    self->mUnk_632 = 0;
+    self->mAfterimageSpacing = 0;
+    self->mRingScale = 0x1000;
+    self->mHiddenInObjectTimer = 0;
+    self->mHiddenInObject = 0;
     self->mUnk_633 = 0;
-    self->mUnk_634 = 0;
+    self->mShrinkRingVisible = 0;
     self->mUnk_635 = 0;
-    self->mUnk_636 = 0;
-    self->mUnk_637 = 0;
-    self->mUnk_638 = 0;
-    self->mUnk_639 = 0;
+    self->mCaptureStarted = 0;
+    self->mCaptureRingVisible = 0;
+    self->mCaptureSucceeded = 0;
+    self->mCaptureOrder = 0;
     self->mUnk_63a = 0;
     self->mUnk_63c = 0;
-    self->mUnk_63d = 0;
-    self->mUnk_63e = 0;
+    self->mCaptureCount = 0;
+    self->mCaptureCountNeeded = 0;
     self->mUnk_63f = 0;
     self->mUnk_640 = 0;
     self->mApproachCancelled = 0;
@@ -256,20 +256,20 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_665 = 0;
     self->mUnk_666 = 0;
     self->mUnk_667 = 0;
-    self->mUnk_668 = 0;
+    self->mLineHitIgnored = 0;
     self->mUnk_669 = 0;
-    self->mUnk_66a = 0;
+    self->mIgnoresHits = 0;
     self->mIgnoresHomeArea = 0;
     self->mUnk_66c = 0;
     self->mLeaveRequested = 0;
     self->mUnk_66e = 0;
-    self->mUnk_66f = 0;
+    self->mStopFollowingRequested = 0;
     self->mRepeatsEffect = 0;
     self->mHoldRest = 0;
     self->mUnk_672 = 3;
     self->mUnk_673 = 0;
     self->mSmoothTurnTimer = 0;
-    self->mUnk_675 = 0;
+    self->mSightedLineEnd = 0;
     self->mUnk_676 = 0;
     self->mHopHitIgnoreTimer = 0;
     self->mRestOverrideState = 0;
@@ -299,10 +299,10 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mTargetHeading = 0;
     self->mUnk_6e0 = 0;
     self->mEffectHeading = 0;
-    self->mUnk_6f0 = 0;
+    self->mSpeciesTimer = 0;
     self->mUnk_6f2 = 0;
-    self->mUnk_6f3 = 0;
-    self->mUnk_6f4 = 0;
+    self->mSpeciesTimerExpired = 0;
+    self->mUsesSpawnHeading = 0;
     self->mUnk_6f5 = 0;
     self->mUnk_6f6 = 0;
     self->mMoveToSpeed = 0;
@@ -358,7 +358,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         self->mStaggerNumber = AllocStaggerNumber(self->mList);
     }
     Vec3 position = spawn->mUnk_0c;
-    if (self->mUnk_623 == 0) {
+    if (self->mFlying == 0) {
         if (self->mKind == 2) {
             if (data_020f18c8->vfunc_65(0) == 0) {
                 position.y = 0;
@@ -367,7 +367,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     }
     self->func_02002474(&position);
     SetBillboardPosition(&(Billboard &) *self, &position);
-    self->mUnk_5f4 = spawn->mUnk_18;
+    self->mSpawnHeading = spawn->mUnk_18;
     self->mHomePosition.x = position.x;
     self->mHomePosition.y = position.y;
     self->mHomePosition.z = position.z;
@@ -378,9 +378,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_70.x = scale.x;
     self->mUnk_70.y = scale.y;
     self->mUnk_70.z = scale.z;
-    self->mUnk_418 |= 0x10;
+    self->mCharacterFlags |= 0x10;
     self->SetBodyOffsetAndRadius(1);
-    self->mHeading = self->mUnk_5f4;
+    self->mHeading = self->mSpawnHeading;
     self->FaceHeading();
     if (self->mSegmentChain != NULL) {
         LayOutStartTrail(self->mSegmentChain, &position);
@@ -398,7 +398,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             if (self->mTimeLimitTimer != 0) {
                 self->mTimeLimitTimer = self->mTimeLimitTimer + 600;
             }
-            self->mUnk_628 = 1;
+            self->mCapturable = 1;
             break;
         case 1:
             self->mKindBits = 64;
@@ -424,12 +424,12 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
         case 1:
         case 2:
         case 3:
-            self->mUnk_418 |= 0x10000;
-            self->mUnk_418 |= 0x20000;
+            self->mCharacterFlags |= 0x10000;
+            self->mCharacterFlags |= 0x20000;
             break;
         default:
-            self->mUnk_418 &= 0xfffeffff;
-            self->mUnk_418 &= 0xfffdffff;
+            self->mCharacterFlags &= 0xfffeffff;
+            self->mCharacterFlags &= 0xfffdffff;
             break;
     }
     if (self->mKind != 1) {
@@ -469,7 +469,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             break;
         case 0x8c:
             if (self->mKind == 2) {
-                self->mUnk_5f0 = 10;
+                self->mOrbitEffectCount = 10;
             }
             break;
     }
@@ -516,18 +516,18 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     func_02005420((CachedDataFileRef *) &pokemon->mUnk_45c, billboard, filePath, gPokemonObjDescNames, 16, animSlots,
                   1);
     pokemon->mRecord = (Unk0203f27cB *) gPokemonDataTable->mEntries[pokemon->func_020022a4()].mRecord;
-    SetShadowSize(&pokemon->mUnk_520, (pokemon->mRecord->mUnk_24->mUnk_02 << 9) / 2);
-    pokemon->mUnk_3e8 = pokemon->mRecord->mBodyRadius << 9;
+    SetShadowSize(&pokemon->mShadow, (pokemon->mRecord->mUnk_24->mUnk_02 << 9) / 2);
+    pokemon->mBodyRadius = pokemon->mRecord->mBodyRadius << 9;
     pokemon->mBaseFallAccel = ComputeFallAccel(pokemon, pokemon->mRecord->mUnk_0e);
-    pokemon->mUnk_63e = pokemon->mRecord->mUnk_1f;
+    pokemon->mCaptureCountNeeded = pokemon->mRecord->mUnk_1f;
     if (pokemon->mKind == 2) {
-        pokemon->mUnk_62c = pokemon->mRecord->mUnk_24->mUnk_09;
+        pokemon->mAfterimageSpacing = pokemon->mRecord->mUnk_24->mUnk_09;
     }
     u8 size = pokemon->mRecord->mSize;
     pokemon->mUnk_10 = 0;
     pokemon->mUnk_24_w = size;
     pokemon->mMoveKind = pokemon->mRecord->mUnk_01;
-    pokemon->mUnk_623 = pokemon->mUnk_625 = pokemon->mUnk_626 = 0;
+    pokemon->mFlying = pokemon->mUnk_625 = pokemon->mCanHide = 0;
     pokemon->mHidden = 0;
     switch (pokemon->mMoveKind) {
         case 2:
@@ -543,7 +543,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
         case 23:
         case 24:
         case 37:
-            pokemon->mUnk_623 = 1;
+            pokemon->mFlying = 1;
             break;
         case 9:
             if (pokemon->mKind != 1) {
@@ -557,7 +557,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             if (pokemon->mKind == 0 || pokemon->mKind == 2) {
                 pokemon->mHidden = 1;
             }
-            pokemon->mUnk_626 = 1;
+            pokemon->mCanHide = 1;
             if (pokemon->mKind == 2) {
                 pokemon->SetCollisionEnabled(0);
             }
@@ -602,11 +602,11 @@ void DrawPokemon(Pokemon *pokemon) {
     s32 blue;
     s32 scaledRed;
     s32 scaledGreen;
-    if ((s32) pokemon->mUnk_62c > 0) {
-        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c, 16);
-        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c << 1, 8);
-        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c * 3, 4);
-        DrawPokemonTrailImage(pokemon, pokemon->mUnk_62c << 2, 2);
+    if ((s32) pokemon->mAfterimageSpacing > 0) {
+        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing, 16);
+        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing << 1, 8);
+        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing * 3, 4);
+        DrawPokemonTrailImage(pokemon, pokemon->mAfterimageSpacing << 2, 2);
     }
     full = (Unk0202cbecA) 31;
     color = pokemon->mUnk_40e;

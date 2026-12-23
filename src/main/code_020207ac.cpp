@@ -59,7 +59,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
         s32 deltaZ;
         s32 angle;
         s32 sine;
-        if ((character->mUnk_418 & 16) != 0 && (character->mFlags & 1) != 0 && character->mUnk_636 == 0 &&
+        if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & 1) != 0 && character->mCaptureStarted == 0 &&
             character->IsCapturableNow() != 0) {
             worldPos = character->vfunc_4();
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
@@ -103,7 +103,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                     } else {
                         character->RequestLineHitReaction();
                     }
-                    if (line->mUnk_4c9c == 0 && character->mUnk_668 == 0) {
+                    if (line->mUnk_4c9c == 0 && character->mLineHitIgnored == 0) {
                         if (line->mUnk_4c94 == 0) {
                             CopyVec(&line->mUnk_4ca0, &charPos);
                             CopyPosition(&line->mUnk_4cac, character->vfunc_4());

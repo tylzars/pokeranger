@@ -92,7 +92,7 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
     if ((pokemon->mFlags & 1) == 0) {
         return 0;
     }
-    if (pokemon->mUnk_639 != 0) {
+    if (pokemon->mCaptureOrder != 0) {
         return 0;
     }
     if (pokemon->mKind == 3) {

@@ -448,7 +448,7 @@ BOOL IsYakumonoAnimFinished(Yakumono *yakumono) {
 // Overrides the map cells the object covers.
 BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     Map *map;
-    if ((yakumono->mUnk_418 & 4) != 0) {
+    if ((yakumono->mCharacterFlags & 4) != 0) {
         return FALSE;
     }
     if (yakumono->mListHead == NULL) {

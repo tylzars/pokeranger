@@ -30,7 +30,8 @@
 
 enum Unk02036684A { Unk02036684A_0, Unk02036684A_1 };
 
-void Pokemon::func_02036f7c(Vec3 *b) {
+// Stay hidden until the player comes near or a map flag calls the character out
+void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
     Vec3 v;
     s32 c = 0;
     if (mNoActionTimer == 0 && GetPlayerDistance() < GetNearDistance()) {
@@ -46,7 +47,7 @@ void Pokemon::func_02036f7c(Vec3 *b) {
             SetCollisionEnabled(1);
         }
         mHidden = 0;
-        if (mUnk_6f4 == 0) {
+        if (mUsesSpawnHeading == 0) {
             if ((mPokemonFlags & 0x40) != 0) {
                 mVelocityY = 0;
                 Vec3 *p = GetPlayerPosition();
@@ -55,7 +56,7 @@ void Pokemon::func_02036f7c(Vec3 *b) {
                 mTarget.z = p->z;
                 mHeading = GetTargetHeading();
                 FaceHeading();
-                mUnk_4fc[0].func_v2(46);
+                mFgmHandle[0].func_v2(46);
                 SetState(15);
             } else if ((mPokemonFlags & 0x80) != 0) {
                 mVelocityY = 0;
@@ -71,7 +72,7 @@ void Pokemon::func_02036f7c(Vec3 *b) {
                 mUnk_6a4.z = v.z;
                 mUnk_6a0 = 0;
                 mUnk_06 = 2;
-                mUnk_4fc[0].func_v2(46);
+                mFgmHandle[0].func_v2(46);
                 SetState(15);
             } else {
                 s32 d = WrapRadians(GetPlayerHeading() + 0x3244);
@@ -93,7 +94,7 @@ void Pokemon::func_02036f7c(Vec3 *b) {
             }
         } else {
             Vec3 x = *vfunc_08();
-            mHeading = mUnk_5f4;
+            mHeading = mSpawnHeading;
             s32 d = mHeading;
             x.x = x.x - (d >= 0 ? gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
                                 : -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2]);
@@ -118,7 +119,7 @@ void Pokemon::func_02036f7c(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02036e08(Vec3 *b) {
+void Pokemon::UpdateApproachState(Vec3 *velocity) {
     if (IsCharacterHandleValid(&mApproachTarget) == 0 || mApproachCancelled != 0) {
         SetState(2);
         return;
@@ -128,7 +129,7 @@ void Pokemon::func_02036e08(Vec3 *b) {
             if (func_02002300() == 14) {
                 mStep = 10;
             } else {
-                func_02036a8c();
+                PickApproachPoint();
                 mStep = 1;
             }
             break;
@@ -144,7 +145,7 @@ void Pokemon::func_02036e08(Vec3 *b) {
             if (GetTargetDistance() < d * 2) {
                 mStep = 10;
             } else {
-                AddHeadingStep(b, d, c);
+                AddHeadingStep(velocity, d, c);
             }
             break;
         }
@@ -179,7 +180,7 @@ void Pokemon::func_02036e08(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02036a8c() {
+void Pokemon::PickApproachPoint() {
     Vec3 v;
     Vec3 w;
     Vec3 t2;
@@ -297,7 +298,7 @@ void Pokemon::func_02036a8c() {
             break;
         }
         default:
-            func_02036684(&v, 2);
+            FindSidePointNearPlayer(&v, 2);
             mTarget.x = v.x;
             mTarget.y = v.y;
             mTarget.z = v.z;
@@ -305,7 +306,8 @@ void Pokemon::func_02036a8c() {
     }
 }
 
-int Pokemon::func_02036684(Vec3 *b, s32 c) {
+// Take the point beside the other character that is nearest the player
+int Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
     Vec3 v1[4];
     v1[0].z = 0;
     v1[0].y = 0;
@@ -463,15 +465,15 @@ int Pokemon::func_02036684(Vec3 *b, s32 c) {
     return 0;
 }
 
-void Pokemon::func_0203639c(Vec3 *b) {
+void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
     s32 d = (gGameData->mUnk_7478 * 1000) >> 12;
     switch (mStep) {
         case 0:
         case 1:
             mUnk_66e = 1;
-            if (mUnk_623 == 0) {
+            if (mFlying == 0) {
                 if (vfunc_08()->y > 0) {
-                    ApplyFall(b);
+                    ApplyFall(velocity);
                     break;
                 }
             }
@@ -481,7 +483,7 @@ void Pokemon::func_0203639c(Vec3 *b) {
             switch (mMoveKind) {
                 case 9:
                     PlaySpeciesStreamSound();
-                    func_020421ec();
+                    SpawnEffect9b();
                     SetAnimation(6);
                     mStep = 20;
                     break;
@@ -496,7 +498,7 @@ void Pokemon::func_0203639c(Vec3 *b) {
                     mStep = 30;
                     break;
                 default:
-                    const Vec3 &v = func_02040480(this, 1);
+                    const Vec3 &v = GetViewSidePoint(this, 1);
                     mTarget.x = v.x;
                     mTarget.y = v.y;
                     mTarget.z = v.z;
@@ -526,8 +528,8 @@ void Pokemon::func_0203639c(Vec3 *b) {
             }
             break;
         case 10:
-            AdvanceMove(b, d);
-            if (func_02040444(this) != 0) {
+            AdvanceMove(velocity, d);
+            if (IsNearViewSide(this) != 0) {
                 PlaySpeciesStreamSound();
                 if (DoesVanish() != 0) {
                     if (mHidden == 0) {
@@ -535,15 +537,15 @@ void Pokemon::func_0203639c(Vec3 *b) {
                     }
                     mStep = 40;
                 } else {
-                    mUnk_62c = 4;
+                    mAfterimageSpacing = 4;
                     mStep = 11;
                 }
             }
             break;
         case 11:
-            b->y = b->y + 0x800;
-            AddHeadingStep(b, d, mHeading);
-            if (func_020403d0(this) != 0) {
+            velocity->y = velocity->y + 0x800;
+            AddHeadingStep(velocity, d, mHeading);
+            if (HasRisenOutOfView(this) != 0) {
                 mStep = 100;
             }
             break;
@@ -558,7 +560,7 @@ void Pokemon::func_0203639c(Vec3 *b) {
             }
             break;
         case 40:
-            mUnk_626 = 1;
+            mCanHide = 1;
             mHidden = 1;
             mUnk_61e = 64;
             mStep = 41;
@@ -572,7 +574,7 @@ void Pokemon::func_0203639c(Vec3 *b) {
             break;
         case 100:
             mForcedLeaveFinished = 1;
-            mUnk_418 = mUnk_418 & ~0x10;
+            mCharacterFlags = mCharacterFlags & ~0x10;
             SetState(115);
             if (mRemoveAfterLeave != 0) {
                 func_0203e924();
@@ -581,7 +583,7 @@ void Pokemon::func_0203639c(Vec3 *b) {
     }
 }
 
-void Pokemon::func_020362e8(Vec3 *b) {
+void Pokemon::UpdateHopState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mUnk_66e = 1;
@@ -597,18 +599,18 @@ void Pokemon::func_020362e8(Vec3 *b) {
             }
             break;
         case 1:
-            b->y = mVelocityY;
+            velocity->y = mVelocityY;
             mVelocityY = mVelocityY + mFallAccel;
-            if (b->y + vfunc_08()->y < 0) {
-                b->y = -vfunc_08()->y;
+            if (velocity->y + vfunc_08()->y < 0) {
+                velocity->y = -vfunc_08()->y;
                 func_0200232c();
             }
             break;
     }
 }
 
-void Pokemon::func_02036220(Vec3 *b) {
-    ApplyFall(b);
+void Pokemon::UpdateSpinState(Vec3 *velocity) {
+    ApplyFall(velocity);
     switch (mStep) {
         case 0:
             if (mMoveKind != 9) {
@@ -650,37 +652,37 @@ void Pokemon::func_02036220(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02035f40(Vec3 *b) {
+void Pokemon::UpdateLeaveState(Vec3 *velocity) {
     s32 d = (gGameData->mUnk_7478 * 1000) >> 12;
     s32 f;
     switch (mStep) {
         case 0:
-            if (mUnk_623 == 0) {
+            if (mFlying == 0) {
                 if (vfunc_08()->y > 0) {
-                    ApplyFall(b);
+                    ApplyFall(velocity);
                     break;
                 }
             }
             SetMoveAnimation();
             switch (mMoveKind) {
                 case 9:
-                    mUnk_4fc[0].func_v2(59);
-                    func_020421ec();
+                    mFgmHandle[0].func_v2(59);
+                    SpawnEffect9b();
                     SetAnimation(6);
                     mStep = 20;
                     break;
                 case 18:
-                    mUnk_4fc[0].func_v2(59);
+                    mFgmHandle[0].func_v2(59);
                     mUnk_680 = 1;
                     mStep = 30;
                     break;
                 case 10:
-                    mUnk_4fc[0].func_v2(59);
+                    mFgmHandle[0].func_v2(59);
                     SetAnimation(5);
                     mStep = 20;
                     break;
                 default:
-                    const Vec3 &v = func_02040480(this, 1);
+                    const Vec3 &v = GetViewSidePoint(this, 1);
                     mTarget.x = v.x;
                     mTarget.y = v.y;
                     mTarget.z = v.z;
@@ -688,11 +690,11 @@ void Pokemon::func_02035f40(Vec3 *b) {
                     mHeading = GetTargetHeading();
                     FaceHeading();
                     if (DoesVanish() != 0) {
-                        mUnk_4fc[0].func_v2(59);
+                        mFgmHandle[0].func_v2(59);
                         if (mHidden == 0) {
                             SpawnEffectPairBelow();
                         }
-                        mUnk_626 = 1;
+                        mCanHide = 1;
                         mHidden = 1;
                         mUnk_61e = 64;
                     } else {
@@ -704,33 +706,33 @@ void Pokemon::func_02035f40(Vec3 *b) {
             }
             break;
         case 10:
-            f = AdvanceMove(b, d);
+            f = AdvanceMove(velocity, d);
             if (DoesVanish() != 0) {
                 mUnk_61e = mUnk_61e - 1;
                 mAlpha = mUnk_61e >> 1;
                 if (mUnk_61e <= 0) {
                     mStep = 100;
                 }
-            } else if (func_02040444(this) != 0) {
+            } else if (IsNearViewSide(this) != 0) {
                 mStep = 11;
             } else if (f != 0) {
                 mStep = 0;
             }
             break;
         case 11:
-            f = AdvanceMove(b, d);
-            if (func_02040444(this) != 0) {
-                mUnk_4fc[0].func_v2(59);
-                mUnk_62c = 4;
+            f = AdvanceMove(velocity, d);
+            if (IsNearViewSide(this) != 0) {
+                mFgmHandle[0].func_v2(59);
+                mAfterimageSpacing = 4;
                 mStep = 12;
             } else if (f != 0) {
                 mStep = 0;
             }
             break;
         case 12:
-            b->y = b->y + 0x800;
-            AddHeadingStep(b, d, mHeading);
-            if (func_020403d0(this) != 0) {
+            velocity->y = velocity->y + 0x800;
+            AddHeadingStep(velocity, d, mHeading);
+            if (HasRisenOutOfView(this) != 0) {
                 mStep = 100;
             }
             break;
@@ -747,9 +749,9 @@ void Pokemon::func_02035f40(Vec3 *b) {
         case 100:
             mHidden = 1;
             mUnk_84 = mUnk_84 | 1;
-            mUnk_520.mHidden = 1;
-            mUnk_418 = mUnk_418 & ~0x10;
-            mUnk_626 = 0;
+            mShadow.mHidden = 1;
+            mCharacterFlags = mCharacterFlags & ~0x10;
+            mCanHide = 0;
             mPokemonFlags = mPokemonFlags & ~0x400;
             SetState(115);
             break;

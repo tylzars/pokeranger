@@ -9,19 +9,19 @@
 
 void func_02004150(Character *a, s32 b) {
     s32 c;
-    if ((a->mUnk_418 & 0xe000) != 0) {
+    if ((a->mCharacterFlags & 0xe000) != 0) {
         c = 1;
     } else {
         c = 0;
     }
     if (b != 0) {
-        a->mUnk_418 |= 0x4000;
+        a->mCharacterFlags |= 0x4000;
     } else {
-        a->mUnk_418 &= 0xffffbfff;
+        a->mCharacterFlags &= 0xffffbfff;
     }
     if (a->func_02002290() == 3 || a->func_02002290() == 4) {
         s32 d;
-        if ((a->mUnk_418 & 0xe000) != 0) {
+        if ((a->mCharacterFlags & 0xe000) != 0) {
             d = 1;
         } else {
             d = 0;
@@ -43,9 +43,9 @@ void func_02004150(Character *a, s32 b) {
 
 void func_0200411c(Character *a, s32 b) {
     if (b != 0) {
-        a->mUnk_418 |= 0x8000;
+        a->mCharacterFlags |= 0x8000;
     } else {
-        a->mUnk_418 &= 0xffff7fff;
+        a->mCharacterFlags &= 0xffff7fff;
     }
     func_02004238(a);
 }
@@ -64,7 +64,7 @@ s32 func_0200405c(Character *a) {
     s32 d;
     s32 e;
     s32 f;
-    if ((a->mUnk_418 & 0x800000) != 0) {
+    if ((a->mCharacterFlags & 0x800000) != 0) {
         return 1;
     }
     if ((a->TPTarget::mUnk_0c & 1) > 0) {

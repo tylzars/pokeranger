@@ -94,7 +94,7 @@ void Pokemon::func_0203b3d4() {
     if (mUnk_63a != 0) {
         mUnk_63a = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
-            if (other != this && (other->mUnk_418 & 0x10) != 0) {
+            if (other != this && (other->mCharacterFlags & 0x10) != 0) {
                 p = vfunc_08();
                 position.x = p->x;
                 position.y = p->y;
@@ -177,9 +177,9 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
 
     switch (GetSightAction()) {
         case 32:
-            state = func_0203fc18();
+            state = GetRecordEffectState();
             if (state != 0) {
-                if (func_02040288(this) != 0) {
+                if (IsFullyInView(this) != 0) {
                     mRepeatsEffect = 1;
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
@@ -190,7 +190,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 36:
             if (mState != 12) {
-                if (func_02040288(this) != 0) {
+                if (IsFullyInView(this) != 0) {
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(12);
                     return TRUE;
@@ -199,7 +199,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 54:
             if (mState != 13) {
-                if (func_02040288(this) != 0) {
+                if (IsFullyInView(this) != 0) {
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     SetState(13);
                     return TRUE;
@@ -219,7 +219,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 47:
             if (mState != 22) {
-                if (mUnk_626 == 0 || mHidden == 0) {
+                if (mCanHide == 0 || mHidden == 0) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
@@ -232,7 +232,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 49:
             if (mState != 24) {
-                if (mUnk_626 == 0 || mHidden == 0) {
+                if (mCanHide == 0 || mHidden == 0) {
                     mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
@@ -276,9 +276,9 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             SetState(84);
             return TRUE;
         case 56:
-            if (mUnk_632 == 0) {
+            if (mHiddenInObject == 0) {
                 if (mState != 52) {
-                    if (func_02040288(this) != 0) {
+                    if (IsFullyInView(this) != 0) {
                         SetState(52);
                         return TRUE;
                     }
@@ -287,7 +287,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 63:
             if (mState != 14) {
-                if (func_02040288(this) != 0) {
+                if (IsFullyInView(this) != 0) {
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
                     reach = GetIdleActionValue() << 9;
@@ -309,7 +309,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             break;
         case 57:
             if (mState != 32) {
-                if (func_02040288(this) != 0) {
+                if (IsFullyInView(this) != 0) {
                     SetState(32);
                     return TRUE;
                 }
@@ -329,7 +329,7 @@ int Pokemon::TryKind0Reaction(int turnToPlayer) {
     Vec3 *p;
 
     mHoldRest = FALSE;
-    c = func_02040258(this);
+    c = IsFlyingOrGrounded(this);
     if (c != 0 && TryReactToFollower()) {
         return TRUE;
     }

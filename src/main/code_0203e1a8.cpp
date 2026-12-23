@@ -13,13 +13,13 @@
 void Pokemon::UpdateCurrentState() {
     Vec3 velocity;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
-    if (mUnk_418 & 0x10) {
-        if (mKind == 0 && (mUnk_418 & 3) == 0) {
+    if (mCharacterFlags & 0x10) {
+        if (mKind == 0 && (mCharacterFlags & 3) == 0) {
             func_02004388((Character *) this);
             return;
         }
         func_02004a24((UnkStruct_02007bc4 *) this);
-        if (mUnk_5f0 != 0) {
+        if (mOrbitEffectCount != 0) {
             SpawnOrbitEffects();
         }
         if (UpdateBeforeState(this) == 0) {
@@ -84,7 +84,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdatePeekDelayState(&velocity);
                     break;
                 case 21:
-                    func_02036f7c(&velocity);
+                    UpdateHiddenWaitState(&velocity);
                     break;
                 case 22:
                     func_02032480(&velocity);
@@ -116,7 +116,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateFollowLeaderState(&velocity);
                     break;
                 case 31:
-                    func_02035230(&velocity);
+                    UpdateFadeOutState(&velocity);
                     break;
                 case 32:
                     UpdateState32(&velocity);
@@ -157,7 +157,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateState42(&velocity);
                     break;
                 case 43:
-                    func_0203515c(&velocity);
+                    UpdateWarpState(&velocity);
                     break;
                 case 44:
                     UpdateSinkState(&velocity);
@@ -270,13 +270,13 @@ void Pokemon::UpdateCurrentState() {
                     UpdateJumpSpinState(&velocity);
                     break;
                 case 80:
-                    func_02036e08(&velocity);
+                    UpdateApproachState(&velocity);
                     break;
                 case 81:
-                    func_0203639c(&velocity);
+                    UpdateForcedLeaveState(&velocity);
                     break;
                 case 82:
-                    func_020362e8(&velocity);
+                    UpdateHopState(&velocity);
                     break;
                 case 83:
                     if (!TryReact(0)) {
@@ -304,16 +304,16 @@ void Pokemon::UpdateCurrentState() {
                     break;
                 case 89:
                 case 90:
-                    func_02036220(&velocity);
+                    UpdateSpinState(&velocity);
                     break;
                 case 91:
-                    func_02035f40(&velocity);
+                    UpdateLeaveState(&velocity);
                     break;
                 case 92:
-                    func_02035760(&velocity);
+                    UpdateCapturedState(&velocity);
                     break;
                 case 93:
-                    func_020353cc(&velocity);
+                    UpdateShrinkRingState(&velocity);
                     break;
                 case 94:
                     UpdateNewSpeciesState(&velocity);
@@ -331,35 +331,35 @@ void Pokemon::UpdateCurrentState() {
                     UpdateAimedEffectState(&velocity);
                     break;
                 case 100:
-                    func_0203526c(&velocity);
+                    UpdateFlyAwayState(&velocity);
                     break;
                 case 101:
                     AdvanceMoveState(&velocity);
                     break;
                 case 102:
-                    func_02034f78(&velocity);
+                    UpdateCarryAwayState(&velocity);
                     break;
                 case 103:
-                    func_02034de8(&velocity);
+                    UpdateDeliverState(&velocity);
                     break;
                 case 104:
-                    func_02034ca0(&velocity);
+                    UpdateChaseLineTailState(&velocity);
                     break;
                 case 105:
-                    func_02034bcc(&velocity);
+                    UpdateCirclePointState(&velocity);
                     break;
                 case 106:
-                    func_02034a44(&velocity);
+                    UpdateState106(&velocity);
                     break;
                 case 107:
-                    func_020349d4(&velocity);
+                    UpdateState107(&velocity);
                     break;
                 case 108:
-                    func_020349a8(&velocity);
+                    UpdateState108(&velocity);
                     break;
                 case 109:
                 case 110:
-                    func_020346f0(&velocity);
+                    UpdateCenterEffectState(&velocity);
                     break;
                 case 111:
                     UpdateHealState(&velocity);

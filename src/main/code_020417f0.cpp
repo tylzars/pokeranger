@@ -12,12 +12,12 @@ void Pokemon::PlayLandingFgm() {
         case 0x80:
         case 0x100:
         case 0x200000:
-            mUnk_4fc[0].func_v2(94);
+            mFgmHandle[0].func_v2(94);
             break;
         case 4:
         case 8:
         case 0x10:
-            mUnk_4fc[0].func_v2(93);
+            mFgmHandle[0].func_v2(93);
             break;
     }
 }

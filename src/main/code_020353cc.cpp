@@ -12,21 +12,22 @@
 #include "main/code_02047210.h"
 
 #pragma thumb on
-void Pokemon::func_020353cc(Vec3 *b) {
+// Wobble, then shrink the ring around the character
+void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            mUnk_628 = 0;
+            mCapturable = 0;
             mHidden = 0;
             if ((mPokemonFlags & 0x10) == 0) {
                 SetAnimation(0);
             }
             ClearCaptureBlockedFlag();
             StopEffects();
-            mUnk_634 = 1;
-            mUnk_62e = 0x1000;
+            mShrinkRingVisible = 1;
+            mRingScale = 0x1000;
             mUnk_80 = 0;
-            s32 d = mUnk_3b0;
-            mUnk_7c = mUnk_3a8;
+            s32 d = mBodyOffsetZ;
+            mUnk_7c = mBodyOffsetX;
             mUnk_7e = d;
             mStateValue = 2;
             mUnk_714 = 0;
@@ -39,7 +40,7 @@ void Pokemon::func_020353cc(Vec3 *b) {
                 mStateTimer = 20;
                 mStep = 10;
             } else {
-                func_020355a4();
+                UpdateWobble();
             }
             break;
         case 10:
@@ -58,20 +59,20 @@ void Pokemon::func_020353cc(Vec3 *b) {
                 }
                 mStep = 20;
             } else {
-                mUnk_62e -= mUnk_62e / 20;
-                if (mUnk_62e < 0) {
-                    mUnk_62e = 0;
+                mRingScale -= mRingScale / 20;
+                if (mRingScale < 0) {
+                    mRingScale = 0;
                 }
             }
             break;
         case 20:
-            mUnk_634 = 0;
+            mShrinkRingVisible = 0;
             SetCollisionEnabled(1);
             ResetCaptureCount();
             ResetActionFields();
             if (DoesVanish() != 0) {
                 SpawnEffectPairBelow();
-                if (mUnk_626 != 0) {
+                if (mCanHide != 0) {
                     mHidden = 1;
                 }
             }

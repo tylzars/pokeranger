@@ -112,8 +112,8 @@ void FinishLineCaptures(CaptureLine *line) {
             } else {
                 character = noCharacter;
             }
-            if ((character->mUnk_418 & 0x10) && (character->mFlags & 1) && character->mUnk_636 == 0 &&
-                character->mUnk_639 == 0 && character->mUnk_63d != 0 && character->IsIgnoringHits() == 0) {
+            if ((character->mCharacterFlags & 0x10) && (character->mFlags & 1) && character->mCaptureStarted == 0 &&
+                character->mCaptureOrder == 0 && character->mCaptureCount != 0 && character->IsIgnoringHits() == 0) {
                 looped[loopedCount] = character;
                 loopedCount++;
                 character->SetCaptureRoll(RandomBelow(&data_020f44bc->mUnk_04, rollRange));
@@ -132,7 +132,7 @@ void FinishLineCaptures(CaptureLine *line) {
         neededCount = 0;
         other = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst;
         while (other != 0) {
-            if ((other->mUnk_418 & 0x10) && other->mKind == 2) {
+            if ((other->mCharacterFlags & 0x10) && other->mKind == 2) {
                 neededCount++;
             }
             other = other->mNext;
@@ -160,7 +160,7 @@ void FinishLineCaptures(CaptureLine *line) {
             func_02026444(line);
         }
         if (handled == 0) {
-            character->mUnk_639 = order + 1;
+            character->mCaptureOrder = order + 1;
             if (character->IsCaptureRollWon() != 0) {
                 ShowCaptureOk(&line->mUnk_5b48, character);
             }

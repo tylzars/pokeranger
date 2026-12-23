@@ -30,28 +30,28 @@ int Pokemon::TryStartActionState() {
     u32 action = func_02042d08();
     switch (func_020022a4()) {
         case 8:
-            if (mUnk_63d != 0 || mState == 0x5c) {
+            if (mCaptureCount != 0 || mState == 0x5c) {
                 SetPokemonSpecies(this, 6);
                 state = 0x5f;
             }
             break;
         case 0xdb:
-            if (mUnk_623 == 0) {
-                mUnk_623 = 1;
+            if (mFlying == 0) {
+                mFlying = 1;
                 state = 0x58;
             }
             break;
         case 0x88:
-            mUnk_6f3 = state;
-            mUnk_6f0 = MapRandomBelow(0xb4) + 0xe10;
+            mSpeciesTimerExpired = state;
+            mSpeciesTimer = MapRandomBelow(0xb4) + 0xe10;
             mUnk_704 = (mUnk_706 = state);
             SetPokemonSpecies(this, 0x89);
             state = 0x60;
             break;
         case 0x89:
-            if (mUnk_63d != 0 || mState == 0x5c) {
-                mUnk_6f3 = 0;
-                mUnk_6f0 = MapRandomBelow(300) + 0x2d0;
+            if (mCaptureCount != 0 || mState == 0x5c) {
+                mSpeciesTimerExpired = 0;
+                mSpeciesTimer = MapRandomBelow(300) + 0x2d0;
                 mUnk_704 = (mUnk_706 = 0);
                 SetPokemonSpecies(this, 0x88);
             }
@@ -74,16 +74,16 @@ int Pokemon::TryStartActionState() {
                 break;
             case 0x20:
                 mRepeatsEffect = 1;
-                state = func_0203fc18();
+                state = GetRecordEffectState();
                 break;
             case 0x24:
-                state = func_0203fc18();
+                state = GetRecordEffectState();
                 if (state == 8) {
                     state = 12;
                 }
                 break;
             case 0x38:
-                if (mUnk_632 == 0 && mState != 0x34) {
+                if (mHiddenInObject == 0 && mState != 0x34) {
                     state = 0x34;
                 }
                 break;
@@ -150,7 +150,7 @@ int Pokemon::TryStartActionState() {
     }
     if (state == 0 && func_020022a4() == 0xce && mUnk_00->mUnk_0374.mPulseKiriOn == 0) {
         SetPokemonSpecies(this, 0xcf);
-        mUnk_6f0 = 0x30c;
+        mSpeciesTimer = 0x30c;
         state = 0x2f;
     }
     if (state != 0) {

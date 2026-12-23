@@ -28,7 +28,7 @@ Pokemon *Pokemon::StateFindNearestFollower() {
     Pokemon *nearest = NULL;
     int nearestDist = 0x7fffffff;
     for (object = mList->mFirst; object != NULL; object = object->mNext) {
-        if (object != this && (object->mUnk_418 & 0x10) && object->mKind == 1) {
+        if (object != this && (object->mCharacterFlags & 0x10) && object->mKind == 1) {
             void *speciesTable = gPokemonDataTable;
             if (IsExcludedSpecies(speciesTable, object->func_020022a4()) == 0) {
                 Vec3 *pos = vfunc_08();
@@ -100,7 +100,7 @@ void Pokemon::UpdateState32(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateGrowState(Vec3 *velocity) {
-    u8 amount = mUnk_63d;
+    u8 amount = mCaptureCount;
     if (amount == 0) {
         SetState(2);
         return;
@@ -370,7 +370,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
             Vec3 position = GetFacingPointPosition(GetFacing());
             Vec3 targetPoint = mTarget;
             Unk020f46b0 *effectMgr = data_020f46b0;
-            func_020676ec(&ref, effectMgr, &position, &targetPoint, this, 16, func_02040098(this), 0, 10);
+            func_020676ec(&ref, effectMgr, &position, &targetPoint, this, 16, GetCharacterEffectFlags(this), 0, 10);
             mUnk_610.mEffect = ref.mEffect;
             mUnk_610.mId = ref.mId;
             mStep = 3;
@@ -438,8 +438,8 @@ void Pokemon::UpdateState40(Vec3 *velocity) {
                         mUnk_672 = mUnk_672 - 1;
                     }
                     Vec3 homePosition = mHomePosition;
-                    Pokemon *spawned = func_02040140(this, 0, &homePosition, mUnk_5f4);
-                    spawned->StartState18WithAngle(mUnk_5f4);
+                    Pokemon *spawned = SpawnPokemonFromCharacter(this, 0, &homePosition, mSpawnHeading);
+                    spawned->StartState18WithAngle(mSpawnHeading);
                 }
                 SetState(6);
             }
@@ -463,7 +463,7 @@ void Pokemon::UpdateState41(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mUnk_30)) {
                 u16 yakumonoId = mRecord->mUnk_14;
                 if (yakumonoId != 0) {
-                    func_020400c8(this, yakumonoId, vfunc_08());
+                    SpawnYakumonoFromCharacter(this, yakumonoId, vfunc_08());
                     func_0203e924();
                 } else {
                     SetState(6);
@@ -484,7 +484,7 @@ void Pokemon::UpdateState42(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
-    if (mUnk_66f) {
+    if (mStopFollowingRequested) {
         if (IsCharacterHandleValid(&mOtherObject)) {
             (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->ClearFollowerTarget();
         }

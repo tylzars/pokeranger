@@ -138,7 +138,7 @@ void Pokemon::func_0203306c(Vec3 *b) {
                         }
                     }
                 }
-                SetVec(&f, 0, mUnk_3ac, 1);
+                SetVec(&f, 0, mBodyOffsetY, 1);
                 if (IsEffectAlive(&mStateEffect) != 0) {
                     PlaceFollowEffect(&mStateEffect, &f);
                 }
@@ -507,7 +507,7 @@ void Pokemon::func_02032480(Vec3 *b) {
         if (mKind == 0) {
             TurnTowardPlayer();
         } else {
-            if (mUnk_669 == 0 && func_02040868(this, &e, &c, &d) != 0) {
+            if (mUnk_669 == 0 && FindLineEndInSight(this, &e, &c, &d) != 0) {
                 mTarget.x = e.x;
                 mTarget.y = e.y;
                 mTarget.z = e.z;
@@ -604,7 +604,7 @@ void Pokemon::func_02032480(Vec3 *b) {
                         f = 1;
                     }
                 }
-            } else if (mUnk_669 == 0 && func_02040868(this, &e, &c, &d) != 0) {
+            } else if (mUnk_669 == 0 && FindLineEndInSight(this, &e, &c, &d) != 0) {
                 mTarget.x = e.x;
                 mTarget.y = e.y;
                 mTarget.z = e.z;
@@ -678,7 +678,7 @@ void Pokemon::func_02032380(Vec3 *b) {
                 if (d < g) {
                     f = 1;
                 }
-            } else if (func_02040868(this, &e, &c, &d) != 0) {
+            } else if (FindLineEndInSight(this, &e, &c, &d) != 0) {
                 mTarget.x = e.x;
                 mTarget.y = e.y;
                 mTarget.z = e.z;
@@ -771,7 +771,7 @@ void Pokemon::func_02031ef0(Vec3 *b) {
             break;
         case 1:
             if (mKind != 0) {
-                if (func_02040868(this, &e, &c, &d) != 0) {
+                if (FindLineEndInSight(this, &e, &c, &d) != 0) {
                     TurnTowardHeading(c);
                 } else {
                     TurnTowardTarget();
@@ -799,7 +799,7 @@ void Pokemon::func_02031ef0(Vec3 *b) {
         case 10:
             PlayWazaSound(gWazaSound, 0x205a);
             if (mKind != 0) {
-                if (func_02040868(this, &e, &c, &d) == 0) {
+                if (FindLineEndInSight(this, &e, &c, &d) == 0) {
                     q = &mTarget;
                     i = *q;
                     CopyVec(&e, &i);

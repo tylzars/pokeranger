@@ -373,7 +373,7 @@ void func_02093a2c(Yakumono *a) {
 
 void func_02093818(Yakumono *a) {
     s32 i;
-    if (func_02093818_inline(a) != 0 && (a->mUnk_418 & 0x400) != 0) {
+    if (func_02093818_inline(a) != 0 && (a->mCharacterFlags & 0x400) != 0) {
         for (i = 0; i < 3; i++) {
             Billboard *p = a->mScatterBillboards[i];
             if (p != 0) {

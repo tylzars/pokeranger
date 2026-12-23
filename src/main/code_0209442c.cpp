@@ -228,12 +228,12 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     func_02002494(0x3244);
     mUnk_3dc = 0x6488;
     func_02094104(this);
-    mUnk_418 = mUnk_418 | 0x10;
+    mCharacterFlags = mCharacterFlags | 0x10;
     CollCommon::mFlags &= ~1;
     mHitEnabled = 0;
     if (mListEntry != 0 && mListEntry->mUnk_21 != 0) {
         mUnk_3e4 = 0x1000;
-        mUnk_3e8 = mListEntry->mUnk_21 << 9;
+        mBodyRadius = mListEntry->mUnk_21 << 9;
         if (mListEntry->mUnk_22 != 0) {
             CollCommon::mTargetMask = 1;
             CollCommon::mFlags |= 1;

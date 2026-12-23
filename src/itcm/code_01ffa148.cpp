@@ -53,7 +53,7 @@ extern "C" void func_01ffb280(Pokemon *a) {
     s32 c, d, e, f, b, g;
     s32 i;
 
-    if (a->mUnk_637 != 0 || a->mUnk_634 != 0) {
+    if (a->mCaptureRingVisible != 0 || a->mShrinkRingVisible != 0) {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
         p = a->vfunc_08();
@@ -66,11 +66,11 @@ extern "C" void func_01ffb280(Pokemon *a) {
         reg_G3_MTX_TRANS = x;
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
         reg_G3_POLYGON_ATTR = 0x120000c0 | ((data_020dd7cc[a->mUpdateFrames & 15] * 2 + 4) << 16);
-        c = (a->mRecord->mUnk_24->mUnk_06 << 9) * a->mUnk_62e >> 12;
+        c = (a->mRecord->mUnk_24->mUnk_06 << 9) * a->mRingScale >> 12;
         d = 0;
         if (a->func_0200234c() != 0) {
             e = 0x421f;
-        } else if (a->mUnk_634 == 0) {
+        } else if (a->mShrinkRingVisible == 0) {
             e = 0x3ff;
         } else {
             e = 0x7e10;
@@ -100,7 +100,7 @@ extern "C" void func_01ffb1d4(Pokemon *a) {
     Vec3 v;
     s32 b, c;
 
-    if ((a->mUnk_418 & 0x10) != 0 && a->mUnk_632 == 0) {
+    if ((a->mCharacterFlags & 0x10) != 0 && a->mHiddenInObject == 0) {
         *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_08();
         b = a->mRecord->mUnk_24->mUnk_04;
         c = a->mRecord->mUnk_24->mUnk_05;
@@ -111,8 +111,8 @@ extern "C" void func_01ffb1d4(Pokemon *a) {
         v.y = 0;
         v.x += b << 9;
         v.z += c << 9;
-        a->mUnk_520.mPosition = v;
-        DrawShadowQuad(&a->mUnk_520);
+        a->mShadow.mPosition = v;
+        DrawShadowQuad(&a->mShadow);
     }
 }
 

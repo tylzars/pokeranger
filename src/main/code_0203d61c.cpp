@@ -9,7 +9,7 @@ void Pokemon::AdvanceFade() {
         case 1:
             if (level > 1) {
                 mAlpha = level - 1;
-                SetShadowAlphaRate(&mUnk_520, level - 1);
+                SetShadowAlphaRate(&mShadow, level - 1);
                 if (level - 1 == 0) {
                     mHidden = 1;
                 }
@@ -18,7 +18,7 @@ void Pokemon::AdvanceFade() {
         case 2:
             if (level < 31) {
                 mAlpha = level + 1;
-                SetShadowAlphaRate(&mUnk_520, level + 1);
+                SetShadowAlphaRate(&mShadow, level + 1);
                 if (level + 1 >= 31) {
                     mAlpha = 30;
                 }

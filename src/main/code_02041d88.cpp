@@ -45,7 +45,7 @@ void Pokemon::SpawnEffectBelow(Unk0206a318C *outHandle) {
 }
 
 void Pokemon::SpawnFacingRecordEffect() {
-    if (func_0203fdf4() == 0) {
+    if (IsSpecies230To235() == 0) {
         Vec3 position;
         Unk0206a318C handle;
         position = GetFacingPointPosition(GetFacing());

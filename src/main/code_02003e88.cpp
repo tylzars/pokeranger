@@ -47,7 +47,7 @@ s32 Character::func_02003e88(s32 a) {
     Map *g;
     MapSpawnMgr *h;
     s32 d;
-    if ((mUnk_418 & 0xe000) != 0 || ((func_02002290() == 3 || func_02002290() == 4) && func_02002408() != 0)) {
+    if ((mCharacterFlags & 0xe000) != 0 || ((func_02002290() == 3 || func_02002290() == 4) && func_02002408() != 0)) {
         return 0;
     }
     if (mUnk_46c != 0) {

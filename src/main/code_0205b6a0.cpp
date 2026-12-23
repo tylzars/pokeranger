@@ -1465,7 +1465,7 @@ Pokemon *func_0205bfa4(Map *a, Vec3 *b) {
         r->func_02002474(b);
     }
     r->mDisabled = 1;
-    r->mUnk_418 |= 0x80000;
+    r->mCharacterFlags |= 0x80000;
     r->mUnk_470 = 0x12e0025;
     SetCharacterScript(data_020f1884, (Unk02003260A *) r, CHARACTER_SCRIPT_RANDOM_DIR);
     return r;
@@ -1490,8 +1490,8 @@ Pokemon *func_0205bea8(Map *a, Vec3 *b) {
     s.mUnk_12 = -1;
     o = (Pokemon *) new (func_020038b0(data_020f1884)) Yakumono(&s, a);
     o->mDisabled = 1;
-    o->mUnk_418 |= 0x80000;
-    o->mUnk_418 |= 0x200000;
+    o->mCharacterFlags |= 0x80000;
+    o->mCharacterFlags |= 0x200000;
     o->mUnk_470 = 0x12e002b;
     SetCharacterScript(data_020f1884, (Unk02003260A *) o, CHARACTER_SCRIPT_RANDOM_DIR);
     return o;

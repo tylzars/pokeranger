@@ -9,7 +9,7 @@ void Pokemon::FaceHeading() {
 void Pokemon::SetMoveAnimation() {
     if (func_020022cc() == 212) {
         SetAnimation(13);
-    } else if (mUnk_623 != 0) {
+    } else if (mFlying != 0) {
         SetAnimation(13);
     } else {
         SetAnimation(1);

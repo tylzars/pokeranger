@@ -19,7 +19,7 @@ u16 Pokemon::PickKind2IdleState() {
     }
     switch (GetIdleAction()) {
         case 26:
-            if (func_02040288(this) != 0) {
+            if (IsFullyInView(this) != 0) {
                 if (MapRandomBelow(100) < chance) {
                     if (mRestOverrideState == 0) {
                         mRestOverrideState = 1;
@@ -31,7 +31,7 @@ u16 Pokemon::PickKind2IdleState() {
             }
             break;
         case 27:
-            if (func_02040288(this) != 0) {
+            if (IsFullyInView(this) != 0) {
                 if (MapRandomBelow(100) < chance) {
                     mRunning = TRUE;
                 }
@@ -40,7 +40,7 @@ u16 Pokemon::PickKind2IdleState() {
     }
     if (noActionTimer == 0) {
         if (GetIdleAction() == 8) {
-            if (func_02040288(this) != 0 && MapRandomBelow(100) < chance) {
+            if (IsFullyInView(this) != 0 && MapRandomBelow(100) < chance) {
                 mUnk_680 = 1;
             } else {
                 mUnk_680 = 2;
@@ -53,99 +53,99 @@ u16 Pokemon::PickKind2IdleState() {
             if (func_020043d8() != 0) {
                 switch (GetIdleAction()) {
                     case 1:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             mRepeatsEffect = 1;
                             return 8;
                         }
                         break;
                     case 2:
-                        if (func_02040288(this) != 0 && func_02040310(this) == 0) {
+                        if (IsFullyInView(this) != 0 && IsHeadingOutOfView(this) == 0) {
                             mRepeatsEffect = 1;
                             return 8;
                         }
                         break;
                     case 3:
-                        if (func_02040288(this) != 0 && func_02040310(this) == 0) {
+                        if (IsFullyInView(this) != 0 && IsHeadingOutOfView(this) == 0) {
                             mRepeatsEffect = 1;
                             return 8;
                         }
                         return 10;
                     case 7:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 12;
                         }
                         break;
                     case 23:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 13;
                         }
                         break;
                     case 11:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 32;
                         }
                         break;
                     case 6:
                         return 51;
                     case 15:
-                        if (mUnk_632 == 0 && func_02040288(this) != 0) {
+                        if (mHiddenInObject == 0 && IsFullyInView(this) != 0) {
                             return 52;
                         }
                         break;
                     case 16:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 53;
                         }
                         break;
                     case 17:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 54;
                         }
                         break;
                     case 14:
                         return PickOtherAsTarget();
                     case 18:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 34;
                         }
                         break;
                     case 12:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 37;
                         }
                         break;
                     case 13:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 38;
                         }
                         break;
                     case 5:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 19;
                         }
                         break;
                     case 21:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 87;
                         }
                         break;
                     case 9:
-                        if (*(u16 *) &mUnk_680 == 0 && func_02040288(this) != 0) {
+                        if (*(u16 *) &mUnk_680 == 0 && IsFullyInView(this) != 0) {
                             return 35;
                         }
                         break;
                     case 20:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 39;
                         }
                         break;
                     case 24:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 43;
                         }
                         break;
                     case 25:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             s32 d = mHeading;
                             Vec3 *e = vfunc_08();
                             s32 h = e->x;
@@ -171,12 +171,12 @@ u16 Pokemon::PickKind2IdleState() {
                         }
                         break;
                     case 28:
-                        if (func_02040288(this) != 0) {
+                        if (IsFullyInView(this) != 0) {
                             return 105;
                         }
                         break;
                     case 29:
-                        if (mUnk_623 == 0 && func_02040288(this) != 0) {
+                        if (mFlying == 0 && IsFullyInView(this) != 0) {
                             return 88;
                         }
                         break;

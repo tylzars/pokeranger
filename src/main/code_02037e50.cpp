@@ -51,7 +51,7 @@ void Pokemon::UpdateOvershootTargetAndClearCount() {
     s32 deltaZ;
 
     if (mKind == 2 && GetSightAction() == 48) {
-        if (func_02040868(this, &targetPos, &heading, &distance)) {
+        if (FindLineEndInSight(this, &targetPos, &heading, &distance)) {
             angle = vfunc_08()->x - targetPos.x;
             deltaZ = vfunc_08()->z - targetPos.z;
             angle = WrapRadians(FX_Atan2(angle, deltaZ));
@@ -122,7 +122,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
                 if (GetAnimation() == 1) {
                     SetAnimation(7);
                     if (mUnk_625) {
-                        func_020421ec();
+                        SpawnEffect9b();
                         mHidden = 0;
                         PlayWazaSound(gWazaSound, 0x205c);
                     }
@@ -161,7 +161,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
                     SetState(2);
                 }
             } else if (mKind == 2) {
-                if (func_020401ec(this)) {
+                if (ShouldLeaveMap(this)) {
                     SetState(2);
                 }
             }

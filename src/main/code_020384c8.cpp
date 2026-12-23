@@ -46,7 +46,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     }
                 }
                 if (mTargetSet == 0 && mKind != 1) {
-                    func_02040518(this);
+                    PickMoveTarget(this);
                 }
             }
             if (mState == 11) {
@@ -68,10 +68,10 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                         }
                     }
                     SetCollisionEnabled(0);
-                    func_020421ec();
+                    SpawnEffect9b();
                     PlayWazaSound(gWazaSound, 0x205c);
                 }
-            } else if (mUnk_623 != 0) {
+            } else if (mFlying != 0) {
                 if (mUnk_4f8 != 0 && GetAnimation() != 13) {
                     SetAnimation(15);
                     mStep = 1;
@@ -127,7 +127,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             }
             break;
         case 10:
-            if (mKind == 0 && mUnk_623 == 0) {
+            if (mKind == 0 && mFlying == 0) {
 
                 int heading;
                 int angle;
@@ -241,7 +241,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             func_020425e0();
         }
     }
-    if (mUnk_623 == 0) {
+    if (mFlying == 0) {
         if (mMoveKind != 6 && mMoveKind != 7 && mMoveKind != 8) {
             ApplyFall(move);
         }

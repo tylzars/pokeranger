@@ -27,7 +27,7 @@
 #pragma thumb on
 
 void Pokemon::SpawnOrbitEffects() {
-    for (s32 slot = 0; slot < mUnk_5f0; slot++) {
+    for (s32 slot = 0; slot < mOrbitEffectCount; slot++) {
         Vec3 *source = vfunc_4();
         Vec3 position;
         position.x = source->x;
@@ -43,12 +43,12 @@ void Pokemon::SpawnOrbitEffects() {
 }
 
 void Pokemon::UpdateMoveEffects(Vec3 *velocity) {
-    if (mUnk_418 & 0x10) {
+    if (mCharacterFlags & 0x10) {
         UpdateOrbitEffects();
         if (mSlowed != 0 && (mUpdateFrames & 31) == 0) {
             SpawnSlowedEffect();
         }
-        if (mUnk_626 != 0) {
+        if (mCanHide != 0) {
             UpdateHiddenGroundEffect();
         } else {
             UpdateTerrainAndKindEffects(velocity);
@@ -268,7 +268,7 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
 }
 
 void Pokemon::UpdateShadowAlpha() {
-    if (mUnk_520.mHidden == 0) {
+    if (mShadow.mHidden == 0) {
         s32 height = vfunc_08()->y;
         if (mMoveKind == 20) {
             height = 0;
@@ -283,7 +283,7 @@ void Pokemon::UpdateShadowAlpha() {
             alpha = 32;
         }
         if ((u32) alpha < mAlpha) {
-            SetShadowAlphaRate(&mUnk_520, alpha);
+            SetShadowAlphaRate(&mShadow, alpha);
         }
     }
 }
@@ -308,15 +308,15 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
             mUnk_84 |= 1;
             mUnk_665 = 1;
         }
-        mUnk_520.mHidden = 1;
+        mShadow.mHidden = 1;
     } else {
         mUnk_84 &= ~2;
         mUnk_84 &= ~1;
         u32 state = mState;
         if (state == 43 || state == 52 || state == 54) {
-            mUnk_520.mHidden = 1;
+            mShadow.mHidden = 1;
         } else {
-            mUnk_520.mHidden = 0;
+            mShadow.mHidden = 0;
         }
     }
     if (mUnk_84 & 2) {
@@ -343,11 +343,11 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
 void Pokemon::UpdateHiddenGroundEffect() {
     if (mHidden != 0) {
         mUnk_84 |= 1;
-        mUnk_520.mHidden = 1;
+        mShadow.mHidden = 1;
     } else {
         mUnk_84 &= ~1;
         if (mMoveKind != 28) {
-            mUnk_520.mHidden = 0;
+            mShadow.mHidden = 0;
         }
     }
     if (mHidden != 0) {
@@ -366,7 +366,7 @@ void Pokemon::UpdateOrbitEffects() {
     s32 posZ;
     s32 angle;
     s32 slot;
-    for (slot = 0; slot < mUnk_5f0; slot++) {
+    for (slot = 0; slot < mOrbitEffectCount; slot++) {
         Vec3 *source = vfunc_4();
         posX = source->x;
         posY = source->y;
@@ -376,7 +376,7 @@ void Pokemon::UpdateOrbitEffects() {
             position.x = posX;
             position.y = posY;
             position.z = posZ;
-            angle = WrapRadians(mUnk_5ec + slot * (0x6488 / mUnk_5f0));
+            angle = WrapRadians(mUnk_5ec + slot * (0x6488 / mOrbitEffectCount));
             s32 sine;
             if (angle >= 0) {
                 sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -423,7 +423,7 @@ void Pokemon::UpdateAlphaFadeOutIn() {
                 if (alpha > 1) {
                     mAlpha = alpha - 1;
                     alpha = alpha - 1;
-                    SetShadowAlphaRate(&mUnk_520, alpha);
+                    SetShadowAlphaRate(&mShadow, alpha);
                 }
                 if (alpha <= 1) {
                     mUnk_680 = 2;
@@ -433,7 +433,7 @@ void Pokemon::UpdateAlphaFadeOutIn() {
                 if (alpha < 31) {
                     mAlpha = alpha + 1;
                     alpha = alpha + 1;
-                    SetShadowAlphaRate(&mUnk_520, alpha);
+                    SetShadowAlphaRate(&mShadow, alpha);
                 }
                 if (alpha >= 31) {
                     mAlpha = 30;

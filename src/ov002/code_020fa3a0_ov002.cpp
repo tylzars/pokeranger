@@ -2882,14 +2882,14 @@ found:
             h = 0x3244;
         }
         r.mPokemon.mUnk_00[0].mUnk_04 = h;
-        r.mPokemon.mUnk_00[0].mUnk_08 = (b->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
+        r.mPokemon.mUnk_00[0].mUnk_08 = (b->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
         k++;
     }
     l = (Pokemon *) c->vfunc_10()->mFirst;
     while (l != 0) {
         if (l != b) {
-            if (l->func_020024ec() == 255 && (l->mUnk_418 & 0x80000) == 0) {
-                if (func_020401d8(l) != 0) {
+            if (l->func_020024ec() == 255 && (l->mCharacterFlags & 0x80000) == 0) {
+                if (IsNotInHiddenWait(l) != 0) {
                     d = *l->vfunc_4();
                     e = *a;
                     SubtractFromVec(&d, &e);
@@ -2903,7 +2903,7 @@ found:
                         r.mPokemon.mUnk_00[k].mUnk_09 = 1;
                         SetCharacterHandle(&r.mPokemon.mUnk_00[k].mUnk_0c, (Unk02003260A *) l);
                         r.mPokemon.mUnk_00[k].mUnk_04 = l->mHeading;
-                        r.mPokemon.mUnk_00[k].mUnk_08 = (l->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
+                        r.mPokemon.mUnk_00[k].mUnk_08 = (l->mCharacterFlags & 0x1000000) != 0 ? 1 : 0;
                         k++;
                         if (k == 8) {
                             break;
@@ -7580,7 +7580,7 @@ s32 Unk020fb90c::func_ov002_020ffbe8() {
                 x = t;
             }
             if (x != 0) {
-                if (func_020401d8((Pokemon *) x) != 0) {
+                if (IsNotInHiddenWait((Pokemon *) x) != 0) {
                     continue;
                 }
             }
@@ -10278,7 +10278,7 @@ void Unk020fb90c::func_ov002_020fb74c() {
     if (mUnk_1c != NULL) {
         Pokemon *p = mUnk_1c->vfunc_10()->mFirst;
         while (p != NULL) {
-            func_020401cc(p);
+            RequestStopFollowing(p);
             p = p->mNext;
         }
     }

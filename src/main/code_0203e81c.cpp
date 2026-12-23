@@ -9,16 +9,16 @@
 #pragma thumb on
 
 void Pokemon::func_0203e924() {
-    mUnk_418 &= ~0x10;
+    mCharacterFlags &= ~0x10;
     SetState(0x73);
-    mUnk_418 |= 4;
+    mCharacterFlags |= 4;
 }
 
 int Pokemon::PickOtherInSightState() {
     Pokemon *best = NULL;
     s32 bestDistance = 0x7fffffff;
     for (Pokemon *other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mUnk_418 & 0x10) && other->mKind == 2 && other->mUnk_632 == 0 &&
+        if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 && other->mHiddenInObject == 0 &&
             other->mUnk_633 == 0) {
             if (func_020022a4() != other->func_020022a4()) {
                 Vec3 *e = vfunc_08();

@@ -25,7 +25,7 @@ void Pokemon::func_0200465c() {
         pokemon->mUnk_627 = 0;
         return;
     }
-    if (pokemon->mUnk_623 != 0 || pokemon->mUsesFlyingCollision != 0) {
+    if (pokemon->mFlying != 0 || pokemon->mUsesFlyingCollision != 0) {
         pokemon->mCollisionMask.mCollision = 0x20000002;
     } else {
         pokemon->mCollisionMask.mCollision = 0x20000096;
@@ -102,7 +102,7 @@ void DrawPokemonList(PokemonList *list) {
 void DrawFlaggedPokemon(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if (object->mUnk_418 & 0x100000) {
+        if (object->mCharacterFlags & 0x100000) {
             object->func_0200455c();
             if (object->mSegmentChain != NULL) {
                 DrawSegmentChain(object->mSegmentChain);
@@ -130,7 +130,7 @@ void DrawPokemonShadows(PokemonList *list) {
 BOOL IsOnlyKind3Active(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if (object->mKind != 3 && (object->mUnk_418 & 0x10)) {
+        if (object->mKind != 3 && (object->mCharacterFlags & 0x10)) {
             return FALSE;
         }
     }
@@ -142,7 +142,7 @@ void UpdateDiscLatch(PokemonList *list) {
     BOOL discShown = FALSE;
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if ((object->mUnk_418 & 0x10) && object->mKind == 2 && object->mUnk_637 != 0) {
+        if ((object->mCharacterFlags & 0x10) && object->mKind == 2 && object->mCaptureRingVisible != 0) {
             discShown = TRUE;
         }
     }
@@ -165,7 +165,7 @@ void ResetFollowersOnPartyChange(PokemonList *list) {
     }
     list->mPrevMemberCount = memberCount;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if (object->mUnk_418 & 0x10) {
+        if (object->mCharacterFlags & 0x10) {
             if (object->mKind == 1) {
                 object->mUnk_664 = 0;
                 object->mUnk_663 = 0;

@@ -147,7 +147,7 @@ BOOL IsPointNearView(Vec3 *point, s32 margin) {
 }
 
 void Pokemon::GetMemberFollowPosition(s32 player, s32 member, Vec3 *output) {
-    if (mUnk_623 != 0) {
+    if (mFlying != 0) {
         GetFlyingSidePosition(&gGameData->mParties[player], member, output);
     } else {
         GetGroundSidePosition(&gGameData->mParties[player], member, output);
@@ -158,8 +158,8 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
     Vec3 unused;
     SetVec(&unused, 0, 0, 0);
     if ((flags & 0x20) != 0 && mKind == 0) {
-        if (mUnk_6f4 != 0) {
-            SetState21WithAngle(mUnk_5f4);
+        if (mUsesSpawnHeading != 0) {
+            SetState21WithAngle(mSpawnHeading);
         } else {
             SetState21();
         }
@@ -182,7 +182,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
     } else if ((flags & 0x400) != 0) {
         mHidden = 1;
         mUnk_84 |= 1;
-        mUnk_520.mHidden = 1;
+        mShadow.mHidden = 1;
         SetGroundEffect(1);
     }
 }
@@ -192,27 +192,27 @@ int Pokemon::GetSpeciesIdWrapper() {
 }
 
 s32 Pokemon::IsCapturableNow() {
-    if (mUnk_626 != 0 && mHidden != 0) {
+    if (mCanHide != 0 && mHidden != 0) {
         return 0;
     }
-    return mUnk_628;
+    return mCapturable;
 }
 
 void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
     u8 previousCount;
-    if (mUnk_639 != 0) {
+    if (mCaptureOrder != 0) {
         return;
     }
-    previousCount = mUnk_63d;
-    if (mUnk_632 != 0) {
-        mUnk_630 = 0;
+    previousCount = mCaptureCount;
+    if (mHiddenInObject != 0) {
+        mHiddenInObjectTimer = 0;
         SetState(2);
     }
     if (loopCount > 255) {
         loopCount = 255;
     }
-    mUnk_63d = loopCount;
-    if (mUnk_63d != 0) {
+    mCaptureCount = loopCount;
+    if (mCaptureCount != 0) {
         mUnk_63c = 1;
     }
     switch (mState) {
@@ -287,8 +287,8 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
         mSurplusExperienceBonus = 0;
         mTargetCountExperienceBonus = 0;
     }
-    if (mUnk_5f0 != 0 && previousCount < loopCount) {
-        s32 offset = mUnk_5f0 - 1;
+    if (mOrbitEffectCount != 0 && previousCount < loopCount) {
+        s32 offset = mOrbitEffectCount - 1;
         if (IsEffectAlive(&mUnk_574[offset]) != 0) {
             Vec3 position = *GetEffectPos(&mUnk_574[offset]);
             Unk0206a318C newEffect;
@@ -303,10 +303,10 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
             PlayWazaSound(gWazaSound, 0x201b);
             SpawnPlainEffect(&newEffect, this, 0x129, &position, 0, 0, 0xffff);
         }
-        mUnk_5f0--;
-        if (mUnk_5f0 == 0) {
+        mOrbitEffectCount--;
+        if (mOrbitEffectCount == 0) {
             if (func_020022a4() == 0x8c) {
-                mUnk_6f0 = 1;
+                mSpeciesTimer = 1;
                 SetPokemonSpecies(this, 0x8d);
             }
         }
@@ -316,10 +316,10 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
 void Pokemon::ResetCaptureCount() {
     Map *map;
 
-    if (mUnk_639 != 0) {
+    if (mCaptureOrder != 0) {
         return;
     }
-    mUnk_63d = 0;
+    mCaptureCount = 0;
     if (mKind == 2) {
         map = data_020f44bc->mUnk_6f2c;
         if (map != 0 && map->mUnk_19e8 != 0) {
@@ -332,10 +332,10 @@ void Pokemon::ResetCaptureCount() {
 }
 
 void Pokemon::ReactToLineBreak() {
-    if (mUnk_639 != 0) {
+    if (mCaptureOrder != 0) {
         return;
     }
-    if (mUnk_63d == 0) {
+    if (mCaptureCount == 0) {
         return;
     }
     switch (func_020022a4()) {
@@ -354,13 +354,13 @@ void Pokemon::ReactToLineBreak() {
             }
             mUnk_640 = 0;
             StopEffects();
-            mUnk_6f0 = MapRandomBelow(0x3c) + 0x258;
-            mUnk_623 = 1;
+            mSpeciesTimer = MapRandomBelow(0x3c) + 0x258;
+            mFlying = 1;
     }
 }
 
 void Pokemon::SetCaptureRoll(s32 roll) {
-    if (mUnk_639 == 0) {
+    if (mCaptureOrder == 0) {
         mUnk_63f = roll;
     }
 }
@@ -412,11 +412,11 @@ s32 Pokemon::IgnoresLoops() {
     if ((mPokemonFlags & 0x10) != 0) {
         return 1;
     }
-    return mUnk_66a;
+    return mIgnoresHits;
 }
 
 s32 Pokemon::IsIgnoringHits() {
-    return mUnk_66a;
+    return mIgnoresHits;
 }
 // Always false.
 BOOL Pokemon::IsCapturedInstantly() {
@@ -424,7 +424,7 @@ BOOL Pokemon::IsCapturedInstantly() {
 }
 
 int Pokemon::GetCapturePercent() {
-    if ((s32) mUnk_63d >= (s32) mUnk_63e) {
+    if ((s32) mCaptureCount >= (s32) mCaptureCountNeeded) {
         return 100;
     }
     return 0;
@@ -455,7 +455,7 @@ void Pokemon::SpawnCaptureFullEffect() {
 
 BOOL Pokemon::IsCaptureRollWon() {
     u8 roll;
-    if (func_0203fdf4() != 0) {
+    if (IsSpecies230To235() != 0) {
         return FALSE;
     }
     roll = mUnk_63f;
@@ -472,7 +472,7 @@ void Pokemon::RequestLineHitReaction() {
     if ((mPokemonFlags & 0x10) != 0) {
         return;
     }
-    if (mUnk_66a != 0) {
+    if (mIgnoresHits != 0) {
         return;
     }
     if (IsActionEffectActive(this) != 0) {
@@ -543,10 +543,10 @@ void Pokemon::RequestLineHitReaction() {
 }
 
 int Pokemon::func_02043e38() {
-    if (mUnk_5f0 != 0) {
+    if (mOrbitEffectCount != 0) {
         return FALSE;
     }
-    if (mUnk_632 == 0) {
+    if (mHiddenInObject == 0) {
         return TRUE;
     }
     return FALSE;
@@ -611,7 +611,7 @@ int Pokemon::func_02043cf8() {
 }
 
 int Pokemon::IsHidden() {
-    if (mUnk_626 != 0 && mHidden != 0) {
+    if (mCanHide != 0 && mHidden != 0) {
         return TRUE;
     }
     if (mUnk_665 != 0 && (mUnk_84 & 1) != 0) {
@@ -714,7 +714,7 @@ void Pokemon::StartState22(Vec3 *position) {
             mUnk_669 = 1;
             mStateValue = 0;
             SetState(0x16);
-            if (func_02040868(this, &point, &index, &index2) != 0) {
+            if (FindLineEndInSight(this, &point, &index, &index2) != 0) {
                 mTarget.x = point.x;
                 mTarget.y = point.y;
                 mTarget.z = point.z;
@@ -728,8 +728,8 @@ void Pokemon::StartState22(Vec3 *position) {
 }
 
 void Pokemon::StartFadeOut() {
-    if (mUnk_632 != 0) {
-        mUnk_632 = 0;
+    if (mHiddenInObject != 0) {
+        mHiddenInObject = 0;
         func_02041d88();
         mAlpha = 2;
     }
@@ -744,7 +744,7 @@ void Pokemon::StartFadeOut() {
 void Pokemon::RequestOtherKind2Leave() {
     Pokemon *other;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2) {
+        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2) {
             if (func_020022a4() == 0x52) {
                 SetPokemonSpecies(this, 0x51);
             }
@@ -771,7 +771,7 @@ int Pokemon::SetState76Step2(Unk02003260A *target) {
         } else {
             SetAnimation(5);
         }
-        mUnk_4fc[0].func_v2(0x41);
+        mFgmHandle[0].func_v2(0x41);
         mStep = 2;
         return TRUE;
     }
@@ -784,8 +784,8 @@ void Pokemon::SetState21() {
 }
 
 void Pokemon::SetState21WithAngle(s32 angle) {
-    mUnk_6f4 = 1;
-    mUnk_5f4 = WrapRadians(angle);
+    mUsesSpawnHeading = 1;
+    mSpawnHeading = WrapRadians(angle);
     PrepareState21();
     SetState(21);
 }
@@ -808,7 +808,7 @@ void Pokemon::PrepareState21() {
     ResetCaptureCount();
     mHidden = 1;
     mUnk_84 |= 1;
-    mUnk_520.mHidden = 1;
+    mShadow.mHidden = 1;
     mUnk_06 = 0;
     mPokemonFlags |= 0x20;
 }
@@ -845,8 +845,8 @@ void Pokemon::StartState18Ahead(s32 angle) {
 }
 
 void Pokemon::StartState18WithAngle(s32 angle) {
-    mUnk_6f4 = 1;
-    mUnk_5f4 = WrapRadians(angle);
+    mUsesSpawnHeading = 1;
+    mSpawnHeading = WrapRadians(angle);
     mVelocityY = 0;
     SetCollisionEnabled(0);
     mUsesFlyingCollision = 1;
@@ -876,8 +876,8 @@ void Pokemon::EnterState115() {
     SetCollisionEnabled(0);
     mHidden = 1;
     mUnk_84 |= 1;
-    mUnk_520.mHidden = 1;
-    mUnk_418 &= ~0x10;
+    mShadow.mHidden = 1;
+    mCharacterFlags &= ~0x10;
     mUnk_06 = 0;
     SetTouchable(0);
     SetState(0x73);
@@ -888,8 +888,8 @@ void Pokemon::LeaveState115() {
     SetCollisionEnabled(1);
     mHidden = 0;
     mUnk_84 &= ~1;
-    mUnk_520.mHidden = 0;
-    mUnk_418 |= 0x10;
+    mShadow.mHidden = 0;
+    mCharacterFlags |= 0x10;
     SetState(0);
 }
 
@@ -1073,7 +1073,7 @@ s32 Pokemon::GetBestPercentAgainstSelf() {
     best = 0;
     other = mList->mFirst;
     while (other != NULL) {
-        if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2) {
+        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2) {
             percent = other->GetPercentAgainstKind(kind);
             if (percent > best) {
                 best = percent;
@@ -1101,7 +1101,7 @@ s32 Pokemon::GetPercentAgainstKind(s32 kind) {
         percent = FX_DivS32(value * percent, (table + kind)[18]);
     }
     if (remappedKind == 6 || remappedKind == 7 || remappedKind == 12) {
-        if (mUnk_623 == 0) {
+        if (mFlying == 0) {
             result = percent;
         }
     } else {

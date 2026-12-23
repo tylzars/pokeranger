@@ -19,7 +19,7 @@
 
 static inline s32 func_02040310_inline(Pokemon *a);
 
-Vec3 func_02040abc(Pokemon *a) {
+Vec3 GetPointPastFocus(Pokemon *a) {
     s32 d = a->mRecord->mSize;
     d = d + d;
     Vec3 p = GetFocusPosition(a);
@@ -40,8 +40,9 @@ Vec3 func_02040abc(Pokemon *a) {
     return p;
 }
 
-int func_02040868(Pokemon *a, Vec3 *b, s32 *c, s32 *d) {
-    s32 v3 = a->GetFarDistance();
+// Find the capture line end in sight, keeping to one already seen
+int FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, s32 *outDistance) {
+    s32 v3 = character->GetFarDistance();
     s32 d1;
     s32 d2;
     s32 g1;
@@ -54,90 +55,90 @@ int func_02040868(Pokemon *a, Vec3 *b, s32 *c, s32 *d) {
     Vec3 *o2;
     Vec3 v1;
     Vec3 v2;
-    s32 m = a->mUnk_675;
+    s32 m = character->mSightedLineEnd;
     if (GetLineTailMapPos(&v1) != 0) {
-        v1.z = v1.z + a->mTargetHeight;
-        o1 = a->vfunc_08();
-        d1 = ComputeLength2D(o1->x - v1.x, a->vfunc_08()->z - v1.z);
+        v1.z = v1.z + character->mTargetHeight;
+        o1 = character->vfunc_08();
+        d1 = ComputeLength2D(o1->x - v1.x, character->vfunc_08()->z - v1.z);
         if (m != 0 || d1 < v3) {
-            e1 = a->vfunc_08()->z - v1.z;
-            g1 = WrapRadians(FX_Atan2(a->vfunc_08()->x - v1.x, e1));
-            if (m != 0 || a->IsHeadingInView(g1) != 0) {
+            e1 = character->vfunc_08()->z - v1.z;
+            g1 = WrapRadians(FX_Atan2(character->vfunc_08()->x - v1.x, e1));
+            if (m != 0 || character->IsHeadingInView(g1) != 0) {
                 f1 = 1;
             }
         }
     }
     if (GetLineHeadMapPos(&v2) != 0) {
-        v2.z = v2.z + a->mTargetHeight;
-        o2 = a->vfunc_08();
-        d2 = ComputeLength2D(o2->x - v2.x, a->vfunc_08()->z - v2.z);
+        v2.z = v2.z + character->mTargetHeight;
+        o2 = character->vfunc_08();
+        d2 = ComputeLength2D(o2->x - v2.x, character->vfunc_08()->z - v2.z);
         if (m != 0 || d2 < v3) {
-            e2 = a->vfunc_08()->z - v2.z;
-            g2 = WrapRadians(FX_Atan2(a->vfunc_08()->x - v2.x, e2));
-            if (m != 0 || a->IsHeadingInView(g2) != 0) {
+            e2 = character->vfunc_08()->z - v2.z;
+            g2 = WrapRadians(FX_Atan2(character->vfunc_08()->x - v2.x, e2));
+            if (m != 0 || character->IsHeadingInView(g2) != 0) {
                 f2 = 1;
             }
         }
     }
     if (m == 0) {
-        m = a->mRecord->mUnk_30->mUnk_27;
+        m = character->mRecord->mUnk_30->mUnk_27;
     }
     switch (m) {
         case 1:
             if (f1 != 0 || f2 != 0) {
-                b->x = v1.x;
-                b->y = v1.y;
-                b->z = v1.z;
-                *c = g1;
-                *d = d1;
-                a->mUnk_675 = m;
+                outPosition->x = v1.x;
+                outPosition->y = v1.y;
+                outPosition->z = v1.z;
+                *outHeading = g1;
+                *outDistance = d1;
+                character->mSightedLineEnd = m;
                 return 1;
             }
             break;
         case 2:
             if (f1 != 0 || f2 != 0) {
-                b->x = v2.x;
-                b->y = v2.y;
-                b->z = v2.z;
-                *c = g2;
-                *d = d2;
-                a->mUnk_675 = m;
+                outPosition->x = v2.x;
+                outPosition->y = v2.y;
+                outPosition->z = v2.z;
+                *outHeading = g2;
+                *outDistance = d2;
+                character->mSightedLineEnd = m;
                 return 1;
             }
             break;
         default:
             if (f1 != 0 && f2 != 0) {
                 if (d1 < d2) {
-                    b->x = v1.x;
-                    b->y = v1.y;
-                    b->z = v1.z;
-                    *c = g1;
-                    *d = d1;
-                    a->mUnk_675 = 1;
+                    outPosition->x = v1.x;
+                    outPosition->y = v1.y;
+                    outPosition->z = v1.z;
+                    *outHeading = g1;
+                    *outDistance = d1;
+                    character->mSightedLineEnd = 1;
                 } else {
-                    b->x = v2.x;
-                    b->y = v2.y;
-                    b->z = v2.z;
-                    *c = g2;
-                    *d = d2;
-                    a->mUnk_675 = 2;
+                    outPosition->x = v2.x;
+                    outPosition->y = v2.y;
+                    outPosition->z = v2.z;
+                    *outHeading = g2;
+                    *outDistance = d2;
+                    character->mSightedLineEnd = 2;
                 }
                 return 1;
             } else if (f1 != 0) {
-                b->x = v1.x;
-                b->y = v1.y;
-                b->z = v1.z;
-                *c = g1;
-                *d = d1;
-                a->mUnk_675 = 1;
+                outPosition->x = v1.x;
+                outPosition->y = v1.y;
+                outPosition->z = v1.z;
+                *outHeading = g1;
+                *outDistance = d1;
+                character->mSightedLineEnd = 1;
                 return 1;
             } else if (f2 != 0) {
-                b->x = v2.x;
-                b->y = v2.y;
-                b->z = v2.z;
-                *c = g2;
-                *d = d2;
-                a->mUnk_675 = 2;
+                outPosition->x = v2.x;
+                outPosition->y = v2.y;
+                outPosition->z = v2.z;
+                *outHeading = g2;
+                *outDistance = d2;
+                character->mSightedLineEnd = 2;
                 return 1;
             }
             break;
@@ -145,28 +146,28 @@ int func_02040868(Pokemon *a, Vec3 *b, s32 *c, s32 *d) {
     return 0;
 }
 
-Vec3 func_02040720(Pokemon *a) {
-    Vec3 r;
-    if (a->mKind == 0) {
-        Vec3 t = a->mHomePosition;
-        s32 g = a->GetHomeAreaExtent();
-        r.y = t.y;
+Vec3 PickWanderPoint(Pokemon *character) {
+    Vec3 point;
+    if (character->mKind == 0) {
+        Vec3 t = character->mHomePosition;
+        s32 g = character->GetHomeAreaExtent();
+        point.y = t.y;
         s32 h = g >> 3;
         s32 z = t.z;
         do {
-            r.x = t.x + (MapRandomSigned(h) << 3);
-            r.z = z + (MapRandomSigned(h) << 3);
-        } while (a->IsBlockedPosition(&r) != 0);
-    } else if (a->mKind == 1) {
-        r.x = a->mFollowPoint.x;
-        r.y = a->mFollowPoint.y;
-        r.z = a->mFollowPoint.z;
-    } else if (a->mKind == 2) {
+            point.x = t.x + (MapRandomSigned(h) << 3);
+            point.z = z + (MapRandomSigned(h) << 3);
+        } while (character->IsBlockedPosition(&point) != 0);
+    } else if (character->mKind == 1) {
+        point.x = character->mFollowPoint.x;
+        point.y = character->mFollowPoint.y;
+        point.z = character->mFollowPoint.z;
+    } else if (character->mKind == 2) {
         s32 p;
         s32 q;
         s32 u;
         s32 v;
-        switch (a->mRecord->mUnk_30->mUnk_0f) {
+        switch (character->mRecord->mUnk_30->mUnk_0f) {
             case 1:
                 p = 0x40;
                 q = 0x4a;
@@ -198,19 +199,20 @@ Vec3 func_02040720(Pokemon *a) {
                 v = 0xaa;
                 break;
         }
-        r = GetMapOrigin(&a->mUnk_00);
-        r.x = r.x + ((p + MapRandomBelow(u - p)) << 9);
-        r.z = r.z + ((q + MapRandomBelow(v - q)) << 9);
+        point = GetMapOrigin(&character->mUnk_00);
+        point.x = point.x + ((p + MapRandomBelow(u - p)) << 9);
+        point.z = point.z + ((q + MapRandomBelow(v - q)) << 9);
     } else {
-        Vec3 *g = &a->mHomePosition;
-        r.x = g->x;
-        r.y = g->y;
-        r.z = g->z;
+        Vec3 *g = &character->mHomePosition;
+        point.x = g->x;
+        point.y = g->y;
+        point.z = g->z;
     }
-    return r;
+    return point;
 }
 
-void func_02040518(Pokemon *a) {
+// Choose the next point to move to
+void PickMoveTarget(Pokemon *a) {
     u32 v4;
     s32 i;
     u32 r;
@@ -220,7 +222,7 @@ void func_02040518(Pokemon *a) {
     Vec3 v;
     s32 f;
     if (a->func_020022cc() == 0xd4 && a->mKind == 2 && a->mState == 11) {
-        v = func_02040abc(a);
+        v = GetPointPastFocus(a);
     } else {
         a->GetMoveDistanceRange(&v6, &v7);
         f = 0;
@@ -228,7 +230,7 @@ void func_02040518(Pokemon *a) {
             r = a->GetRandomTargetChance();
             if (r != 0) {
                 if (MapRandomBelow(100) < r) {
-                    if (a->mKind == 2 && func_02040288(a) == 0) {
+                    if (a->mKind == 2 && IsFullyInView(a) == 0) {
                         v4 = a->mRecord->mUnk_30->mRandomTargetChance[1];
                         if (v4 != 0) {
                             if (MapRandomBelow(100) < v4) {
@@ -245,10 +247,10 @@ void func_02040518(Pokemon *a) {
             v = PickOffViewPoint(a);
         } else {
             for (i = 0; i < 8; i++) {
-                v = func_02040720(a);
+                v = PickWanderPoint(a);
                 s32 t = func_02035760_inline(a, v);
                 if (t >= v6 && t <= v7) {
-                    if (a->mUnk_623 != 0) {
+                    if (a->mFlying != 0) {
                         break;
                     }
                     s32 s = a->GetTargetHeading();
@@ -289,81 +291,82 @@ void func_02040518(Pokemon *a) {
     a->mTarget.z = v.z;
 }
 
-Vec3 func_02040480(Pokemon *a, int b) {
-    Vec3 p = *a->vfunc_08();
-    Unk02040018F t = GetMapScreenPosition(&a->mUnk_00, &p);
-    s32 e;
-    if (b != 0) {
-        if (t.mUnk_00 > 0x80) {
-            e = 0x20;
+Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
+    Vec3 position = *character->vfunc_08();
+    Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, &position);
+    s32 screenX;
+    if (farSide != 0) {
+        if (screenPos.mUnk_00 > 0x80) {
+            screenX = 0x20;
         } else {
-            e = 0xe0;
+            screenX = 0xe0;
         }
     } else {
-        if (t.mUnk_00 < 0x80) {
-            e = 0x20;
+        if (screenPos.mUnk_00 < 0x80) {
+            screenX = 0x20;
         } else {
-            e = 0xe0;
+            screenX = 0xe0;
         }
     }
-    p.x = p.x + ((e - t.mUnk_00) << 9);
-    if (t.mUnk_04 < 0x20) {
-        p.z = p.z + ((0x20 - t.mUnk_04) << 9);
-    } else if (t.mUnk_04 > 0xa0) {
-        p.z = p.z + ((0xa0 - t.mUnk_04) << 9);
+    position.x = position.x + ((screenX - screenPos.mUnk_00) << 9);
+    if (screenPos.mUnk_04 < 0x20) {
+        position.z = position.z + ((0x20 - screenPos.mUnk_04) << 9);
+    } else if (screenPos.mUnk_04 > 0xa0) {
+        position.z = position.z + ((0xa0 - screenPos.mUnk_04) << 9);
     }
-    return p;
+    return position;
 }
 
-int func_02040444(Pokemon *a) {
-    Unk02040018F t = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
-    if (t.mUnk_00 < 0x40 || t.mUnk_00 > 0xc0) {
+int IsNearViewSide(Pokemon *character) {
+    Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
+    if (screenPos.mUnk_00 < 0x40 || screenPos.mUnk_00 > 0xc0) {
         return 1;
     }
     return 0;
 }
 
-int func_020403d0(Pokemon *a) {
-    s32 r = a->mRecord->mSize << 9;
-    if (a->func_020022cc() == 0x52) {
-        r = 0xc0;
+int HasRisenOutOfView(Pokemon *character) {
+    s32 margin = character->mRecord->mSize << 9;
+    if (character->func_020022cc() == 0x52) {
+        margin = 0xc0;
     } else {
-        r = r + (r >> 1);
+        margin = margin + (margin >> 1);
     }
-    Unk02040018F t = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
-    if (t.mUnk_04 << 9 < -r) {
-        if (a->vfunc_08()->y > 0xc000) {
+    Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
+    if (screenPos.mUnk_04 << 9 < -margin) {
+        if (character->vfunc_08()->y > 0xc000) {
             return 1;
         }
     }
     return 0;
 }
 
-int func_02040310(Pokemon *a) {
-    Vec3 p = GetMapOrigin(&a->mUnk_00);
-    Vec3 q = *a->vfunc_08();
-    if (q.x > p.x + 0x5000 && q.x < p.x + 0x1b000 && q.z > p.z + 0x5000 && q.z < p.z + 0x13000) {
+int IsHeadingOutOfView(Pokemon *character) {
+    Vec3 origin = GetMapOrigin(&character->mUnk_00);
+    Vec3 position = *character->vfunc_08();
+    if (position.x > origin.x + 0x5000 && position.x < origin.x + 0x1b000 && position.z > origin.z + 0x5000 &&
+        position.z < origin.z + 0x13000) {
         return 0;
     }
-    s32 r = ComputeTurnStep(a->mHeading, WrapRadians(func_02040310_inline(a)), 0x3243);
-    if (r < 0) {
-        r = -r;
+    s32 turn = ComputeTurnStep(character->mHeading, WrapRadians(func_02040310_inline(character)), 0x3243);
+    if (turn < 0) {
+        turn = -turn;
     }
-    if (r < 0x10c1) {
+    if (turn < 0x10c1) {
         return 0;
     }
     return 1;
 }
 
-int func_02040288(Pokemon *a) {
-    Vec3 p = GetMapOrigin(&a->mUnk_00);
-    Vec3 q = *a->vfunc_08();
-    s32 t = a->mRecord->mSize << 9;
-    s32 d = t + (t >> 1);
-    if (q.x > p.x + d) {
-        if (q.x < p.x - d + 0x20000) {
-            if (q.z - q.y > p.z + d) {
-                if (q.z - q.y < p.z - d + 0x18000) {
+int IsFullyInView(Pokemon *character) {
+    Vec3 origin = GetMapOrigin(&character->mUnk_00);
+    Vec3 position = *character->vfunc_08();
+    s32 radius = character->mRecord->mSize << 9;
+    s32 margin = radius + (radius >> 1);
+    if (position.x > origin.x + margin) {
+        if (position.x < origin.x - margin + 0x20000) {
+            if (position.z - position.y > origin.z + margin) {
+                if (position.z - position.y < origin.z - margin + 0x18000) {
                     return 1;
                 }
             }
@@ -372,8 +375,8 @@ int func_02040288(Pokemon *a) {
     return 0;
 }
 
-int func_02040258(Pokemon *a) {
-    if (a->mUnk_623 != 0) {
+int IsFlyingOrGrounded(Pokemon *a) {
+    if (a->mFlying != 0) {
         return 1;
     }
     if (a->vfunc_08()->y == 0) {
@@ -397,7 +400,8 @@ static inline s32 func_02040310_inline(Pokemon *a) {
     return a->GetPointHeading(&w);
 }
 
-int func_020401ec(Pokemon *a) {
+// The character's time or the map's time is running out, or it was told to leave
+int ShouldLeaveMap(Pokemon *a) {
     if (data_020f18c8->vfunc_65(0) != 0) {
         return 0;
     }
@@ -415,7 +419,7 @@ int func_020401ec(Pokemon *a) {
     return 0;
 }
 
-int func_020401d8(Pokemon *a) {
+int IsNotInHiddenWait(Pokemon *a) {
     switch (a->mState) {
         case 21:
             return 0;
@@ -423,14 +427,14 @@ int func_020401d8(Pokemon *a) {
     return 1;
 }
 
-void func_020401cc(Pokemon *a) {
-    a->mUnk_66f = 1;
+void RequestStopFollowing(Pokemon *a) {
+    a->mStopFollowingRequested = 1;
 }
 
-int func_02040198(Pokemon *a) {
+int IsSpecies231Or233Or235Captured(Pokemon *a) {
     int v = a->func_020022a4();
     if (v == 0xe7 || v == 0xe9 || v == 0xeb) {
-        if (a->mUnk_639 != 0) {
+        if (a->mCaptureOrder != 0) {
             if (a->GetCapturePercent() >= 100) {
                 return 1;
             }
@@ -439,38 +443,39 @@ int func_02040198(Pokemon *a) {
     return 0;
 }
 
-Pokemon *func_02040140(Pokemon *a, int b, Vec3 *c, int d) {
-    Unk02040018S s;
-    s.mUnk_00 = b;
-    s.mUnk_04 = a->mKind;
-    s.mUnk_08 = 0;
-    s.mUnk_0c.x = c->x;
-    s.mUnk_0c.y = c->y;
-    s.mUnk_0c.z = c->z;
-    s.mUnk_18 = d;
-    s.mUnk_24 = 0;
-    s.mUnk_26 = -1;
-    s.mUnk_28 = 1;
-    s.mUnk_2a = 0;
-    s.mUnk_2c = a;
-    return (Pokemon *) new (func_020038b0(data_020f1884)) Pokemon(&s, a->mUnk_00);
+Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *position, int heading) {
+    Unk02040018S params;
+    params.mUnk_00 = species;
+    params.mUnk_04 = character->mKind;
+    params.mUnk_08 = 0;
+    params.mUnk_0c.x = position->x;
+    params.mUnk_0c.y = position->y;
+    params.mUnk_0c.z = position->z;
+    params.mUnk_18 = heading;
+    params.mUnk_24 = 0;
+    params.mUnk_26 = -1;
+    params.mUnk_28 = 1;
+    params.mUnk_2a = 0;
+    params.mUnk_2c = character;
+    return (Pokemon *) new (func_020038b0(data_020f1884)) Pokemon(&params, character->mUnk_00);
 }
 
-Unk02040018G *func_020400c8(Pokemon *a, int b, Vec3 *c) {
-    Unk02040018R s;
-    s.mUnk_00 = b;
-    s.mUnk_04.x = c->x;
-    s.mUnk_04.y = c->y;
-    s.mUnk_04.z = c->z;
-    s.mUnk_10 = a->func_020022ec();
-    s.mUnk_12 = a->func_020022e4();
-    Unk02040018G *r = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&s, a->mUnk_00);
-    func_02058c0c(a->mUnk_00->mUnk_19e4, (Unk02003260A *) r, a->mSpawnId);
-    r->mUnk_478 = a->mUnk_478;
-    return r;
+Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position) {
+    Unk02040018R params;
+    params.mUnk_00 = yakumonoId;
+    params.mUnk_04.x = position->x;
+    params.mUnk_04.y = position->y;
+    params.mUnk_04.z = position->z;
+    params.mUnk_10 = character->func_020022ec();
+    params.mUnk_12 = character->func_020022e4();
+    Unk02040018G *yakumono = (Unk02040018G *) new (func_020038b0(data_020f1884)) Yakumono(&params, character->mUnk_00);
+    func_02058c0c(character->mUnk_00->mUnk_19e4, (Unk02003260A *) yakumono, character->mSpawnId);
+    yakumono->mUnk_478 = character->mUnk_478;
+    return yakumono;
 }
 
-u16 func_02040098(Pokemon *a) {
+// Effect flags that depend on mKind
+u16 GetCharacterEffectFlags(Pokemon *a) {
     int g = 1;
     int v = a->mKind;
     if (v != 1 && v != 3) {
@@ -483,17 +488,19 @@ u16 func_02040098(Pokemon *a) {
     return r;
 }
 
-void func_02040018(Unk0206a318C *p, Pokemon *a, u32 b, Vec3 *c, Vec3 *d, Vec3 *e, u16 f) {
-    u16 u = func_02040098(a);
-    if (b == 0x123) {
+void SpawnCharacterEffect(Unk0206a318C *handle, Pokemon *character, u32 effectId, Vec3 *position, Vec3 *direction,
+                          Vec3 *offset, u16 duration) {
+    u16 u = GetCharacterEffectFlags(character);
+    if (effectId == 0x123) {
         u = u | 6;
     }
-    if (b - 0x19c <= 1) {
+    if (effectId - 0x19c <= 1) {
         u = 4;
     }
-    EffectEmitter *r = SpawnEffect(&a->mUnk_00->mUnk_19b0, b, a, c, d, e, f, u, a->mUnk_673, 1);
-    SetEffectHandle(p, r);
-    SetEffectViewCull(p, 0);
+    EffectEmitter *r = SpawnEffect(&character->mUnk_00->mUnk_19b0, effectId, character, position, direction, offset,
+                                   duration, u, character->mUnk_673, 1);
+    SetEffectHandle(handle, r);
+    SetEffectViewCull(handle, 0);
 }
 
 #pragma thumb off

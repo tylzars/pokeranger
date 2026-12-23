@@ -12,7 +12,7 @@ void Pokemon::ResetGrowth() {
     mUnk_70.x = start.x;
     mUnk_70.y = start.y;
     mUnk_70.z = start.z;
-    mUnk_3e8 = mRecord->mBodyRadius << 9;
+    mBodyRadius = mRecord->mBodyRadius << 9;
 }
 
 int Pokemon::IsBlockedPosition(Vec3 *position) {
@@ -44,7 +44,7 @@ int Pokemon::DoesVanish() {
         case 38:
             return TRUE;
     }
-    if (mUnk_626 != 0 && mHidden != 0) {
+    if (mCanHide != 0 && mHidden != 0) {
         return TRUE;
     }
     return FALSE;

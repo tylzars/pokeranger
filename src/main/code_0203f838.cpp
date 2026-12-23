@@ -44,7 +44,7 @@ int Pokemon::GetUnreactingRestState() {
     return 6;
 }
 
-int Pokemon::func_0203fc18() {
+int Pokemon::GetRecordEffectState() {
     if (mState == 8) {
         return 0;
     }
@@ -64,8 +64,8 @@ int Pokemon::func_0203fc18() {
     return 8;
 }
 
-void Pokemon::func_0203fbd8() {
-    mUnk_636 = 1;
+void Pokemon::StartCapturedState() {
+    mCaptureStarted = 1;
     SetCollisionEnabled(0);
     StopRecordEffect();
     StopEffects();
@@ -73,8 +73,8 @@ void Pokemon::func_0203fbd8() {
     SetState(0x5c);
 }
 
-void Pokemon::func_0203fb9c() {
-    mUnk_62c = mRecord->mUnk_24->mUnk_09;
+void Pokemon::StartSpinState() {
+    mAfterimageSpacing = mRecord->mUnk_24->mUnk_09;
     mAnim.mStepsPerCall = 1;
     if (TryStartActionState() == 0) {
         StopEffects();
@@ -88,7 +88,7 @@ int Pokemon::StartRunToViewEdge() {
     s32 distance;
     s32 side;
     if (mKind == 2) {
-        if (func_02040868(this, &seenPos, &angle, &distance) != 0) {
+        if (FindLineEndInSight(this, &seenPos, &angle, &distance) != 0) {
             side = GetPokemonHeadingQuadrant(angle);
             switch (side) {
                 case 0:
@@ -132,7 +132,7 @@ int Pokemon::StartRunToViewEdge() {
             target.z += height << 9;
             break;
     }
-    if (mUnk_623 != 0) {
+    if (mFlying != 0) {
         target.z += GetRandomHeight();
     }
     mTarget.x = target.x;
@@ -163,7 +163,7 @@ Pokemon *Pokemon::FindNearestFollower() {
     s32 bestDistance = 0x7fffffff;
     Pokemon *other = mList->mFirst;
     while (other != NULL) {
-        if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 1) {
+        if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
             if (IsExcludedSpecies(table, other->func_020022a4()) == 0) {
                 Vec3 *v1 = vfunc_08();
@@ -185,22 +185,22 @@ Pokemon *Pokemon::FindNearestFollower() {
     return nearest;
 }
 
-void Pokemon::func_0203f858(Pokemon *b) {
-    mUnk_632 = 1;
+void Pokemon::HideInObject(Pokemon *b) {
+    mHiddenInObject = 1;
     SetCharacterHandle((Unk02003260G *) &mOtherObject, (Unk02003260A *) b);
     if (func_020022cc() == 0x83) {
-        mUnk_630 = 0x1770;
+        mHiddenInObjectTimer = 0x1770;
     } else {
-        mUnk_630 = 0x21c;
+        mHiddenInObjectTimer = 0x21c;
     }
     mHidden = 1;
     SetCollisionEnabled(0);
     mUnk_84 |= 1;
-    mUnk_520.mHidden = 1;
-    if ((b->mUnk_418 & 0x20000) != 0) {
-        mUnk_418 |= 0x20000;
+    mShadow.mHidden = 1;
+    if ((b->mCharacterFlags & 0x20000) != 0) {
+        mCharacterFlags |= 0x20000;
     } else {
-        mUnk_418 &= 0xfffdffff;
+        mCharacterFlags &= 0xfffdffff;
     }
     SetState(0x34);
     mStep = 10;

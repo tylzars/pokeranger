@@ -64,15 +64,15 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
             break;
         case 2:
             if (mStateTimer == 0) {
-                func_02002474(&func_02040720(this));
+                func_02002474(&PickWanderPoint(this));
                 for (i = 0; i < 2; i++) {
                     species = func_020022a4();
                     if (species == 142) {
                         species = 143;
                     }
-                    Vec3 spawnPoint = func_02040720(this);
-                    spawned = func_02040140(this, species, &spawnPoint, mHeading);
-                    spawned->func_0203f858(this);
+                    Vec3 spawnPoint = PickWanderPoint(this);
+                    spawned = SpawnPokemonFromCharacter(this, species, &spawnPoint, mHeading);
+                    spawned->HideInObject(this);
                 }
                 mStep = 10;
             }
@@ -118,7 +118,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             SetAnimation(8);
             func_020426a4();
             PlaySpeciesStreamSound();
-            const Vec3 &point = func_02040720(this);
+            const Vec3 &point = PickWanderPoint(this);
             mTarget.x = point.x;
             mTarget.y = point.y;
             mTarget.z = point.z;
@@ -206,7 +206,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
             break;
         case 1:
             if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
-                const Vec3 &point = func_02040720(this);
+                const Vec3 &point = PickWanderPoint(this);
                 mTarget.x = point.x;
                 mTarget.y = point.y;
                 mTarget.z = point.z;
@@ -418,11 +418,11 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
                 if (time < 30) {
                     mNoActionTimer = 30;
                 }
-                mUnk_6f3 = 0;
-                if (mUnk_623 != 0) {
-                    mUnk_6f0 = MapRandomBelow(60) + 600;
+                mSpeciesTimerExpired = 0;
+                if (mFlying != 0) {
+                    mSpeciesTimer = MapRandomBelow(60) + 600;
                 } else {
-                    mUnk_6f0 = MapRandomBelow(300) + 1800;
+                    mSpeciesTimer = MapRandomBelow(300) + 1800;
                 }
                 SetState(2);
             } else {
@@ -634,11 +634,11 @@ void Pokemon::UpdateNewSpeciesState(Vec3 *velocity) {
             break;
         case 3:
             if (mStateTimer == 0) {
-                mUnk_6f3 = 0;
+                mSpeciesTimerExpired = 0;
                 if (func_020022a4() == 229) {
-                    mUnk_6f0 = MapRandomBelow(60) + 600;
+                    mSpeciesTimer = MapRandomBelow(60) + 600;
                 } else {
-                    mUnk_6f0 = MapRandomBelow(120) + 1320;
+                    mSpeciesTimer = MapRandomBelow(120) + 1320;
                 }
                 SetState(2);
             }
@@ -687,7 +687,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
             break;
         case 10:
             if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
-                mUnk_6f3 = 0;
+                mSpeciesTimerExpired = 0;
                 choice = MapRandomBelow(3);
                 if (choice == mUnk_6f2) {
                     choice++;
@@ -697,7 +697,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                 }
                 mUnk_6f2 = choice;
                 if (func_020022a4() == 7) {
-                    mUnk_6f0 = MapRandomBelow(60) + 600;
+                    mSpeciesTimer = MapRandomBelow(60) + 600;
                     switch (choice) {
                         case 0:
                             choice = 422;
@@ -711,9 +711,9 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                     }
                 } else {
                     if (func_020022a4() == 8) {
-                        mUnk_6f0 = MapRandomBelow(60) + 3600;
+                        mSpeciesTimer = MapRandomBelow(60) + 3600;
                     } else {
-                        mUnk_6f0 = MapRandomBelow(120) + 840;
+                        mSpeciesTimer = MapRandomBelow(120) + 840;
                     }
                     switch (choice) {
                         case 0:
@@ -773,13 +773,14 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
         case 1:
             if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 SetVec(&leftPoint, focusX - spacing, 0, focusZ);
-                spawned = func_02040140(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
+                spawned =
+                    SpawnPokemonFromCharacter(this, 82, &leftPoint, WrapRadians(GetPointHeading(&leftPoint) + 12868));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
-                    if ((mUnk_418 & 0x20000) != 0) {
-                        spawned->mUnk_418 |= 0x20000;
+                    if ((mCharacterFlags & 0x20000) != 0) {
+                        spawned->mCharacterFlags |= 0x20000;
                     } else {
-                        spawned->mUnk_418 &= ~0x20000;
+                        spawned->mCharacterFlags &= ~0x20000;
                     }
                 }
                 SetAnimation(0);
@@ -790,13 +791,14 @@ void Pokemon::UpdateSpawnFlanksState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 SetVec(&rightPoint, focusX + spacing, 0, focusZ);
-                spawned = func_02040140(this, 82, &rightPoint, WrapRadians(GetPointHeading(&rightPoint) + 12868));
+                spawned =
+                    SpawnPokemonFromCharacter(this, 82, &rightPoint, WrapRadians(GetPointHeading(&rightPoint) + 12868));
                 if (spawned != NULL) {
                     spawned->PlaySpeciesStreamSound();
-                    if ((mUnk_418 & 0x20000) != 0) {
-                        spawned->mUnk_418 |= 0x20000;
+                    if ((mCharacterFlags & 0x20000) != 0) {
+                        spawned->mCharacterFlags |= 0x20000;
                     } else {
-                        spawned->mUnk_418 &= ~0x20000;
+                        spawned->mCharacterFlags &= ~0x20000;
                     }
                 }
                 SetState(2);
@@ -850,9 +852,9 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
         case 1:
             if (IsAnimEnding(&mAnim, mUnk_30) != 0) {
                 if (func_020022a4() == 141) {
-                    mUnk_6f0 = 420;
+                    mSpeciesTimer = 420;
                 } else {
-                    mUnk_6f0 = 480;
+                    mSpeciesTimer = 480;
                 }
                 SetState(2);
             }
@@ -888,7 +890,7 @@ void Pokemon::vfunc_14() {
     if (MapAccess::mUnk_00 == NULL) {
         return;
     }
-    if (mUnk_626 != 0 && mHidden != 0) {
+    if (mCanHide != 0 && mHidden != 0) {
         x = 0;
         y = 0;
         z = 0;

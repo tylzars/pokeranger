@@ -116,10 +116,10 @@ int UpdateTimersAndFollow(Pokemon *object) {
             }
         }
     }
-    if (object->mUnk_6f0 != 0) {
-        object->mUnk_6f0--;
-        if (object->mUnk_6f0 == 0) {
-            object->mUnk_6f3 = 1;
+    if (object->mSpeciesTimer != 0) {
+        object->mSpeciesTimer--;
+        if (object->mSpeciesTimer == 0) {
+            object->mSpeciesTimerExpired = 1;
         }
     }
     if (object->mSmoothTurnTimer != 0) {
@@ -155,12 +155,12 @@ int UpdateTimersAndFollow(Pokemon *object) {
                     break;
             }
         }
-        if (object->mUnk_632 != 0) {
-            if (object->mUnk_630 != 0) {
-                object->mUnk_630--;
+        if (object->mHiddenInObject != 0) {
+            if (object->mHiddenInObjectTimer != 0) {
+                object->mHiddenInObjectTimer--;
             }
         }
-        if (object->mUnk_63d != 0) {
+        if (object->mCaptureCount != 0) {
             if (object->mUnk_63a < 0x270f) {
                 object->mUnk_63a++;
             }
@@ -168,11 +168,11 @@ int UpdateTimersAndFollow(Pokemon *object) {
             object->mUnk_63a = 0;
         }
         func_0203cd98(object);
-        if (object->mUnk_636 == 0) {
-            if (object->mUnk_639 != 0) {
-                object->func_0203fbd8();
+        if (object->mCaptureStarted == 0) {
+            if (object->mCaptureOrder != 0) {
+                object->StartCapturedState();
             } else if (object->mUnk_640 == 1) {
-                object->func_0203fb9c();
+                object->StartSpinState();
             }
         }
         if (object->mUnk_676 != 0) {

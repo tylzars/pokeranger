@@ -16,7 +16,7 @@
 
 // Applies the flags of an object that hit this one and enters the matching state.
 void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
-    u8 ignoreHits = mUnk_66a;
+    u8 ignoreHits = mIgnoresHits;
     s32 time = 0;
     u16 state = mState;
     s32 time7;
@@ -78,7 +78,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
         }
 
         case 0x10: {
-            if (mUnk_623 != 0) {
+            if (mFlying != 0) {
                 break;
             }
             if (vfunc_08()->y > 0) {
@@ -112,7 +112,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
         }
 
         case 0x100: {
-            if (mUnk_623 != 0) {
+            if (mFlying != 0) {
                 break;
             }
             if (vfunc_08()->y > 0) {
@@ -255,7 +255,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (mUnk_676 != 0) {
                 break;
             }
-            if (mUnk_623 != 0) {
+            if (mFlying != 0) {
                 break;
             }
             if (vfunc_08()->y > 0) {

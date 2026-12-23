@@ -15,9 +15,9 @@
 #pragma thumb on
 
 void Character::func_02004718() {
-    mUnk_39c.x = mUnk_384.x + mUnk_3a8;
-    mUnk_39c.y = mUnk_384.y + mUnk_3ac;
-    mUnk_39c.z = mUnk_384.z + mUnk_3b0;
+    mUnk_39c.x = mUnk_384.x + mBodyOffsetX;
+    mUnk_39c.y = mUnk_384.y + mBodyOffsetY;
+    mUnk_39c.z = mUnk_384.z + mBodyOffsetZ;
 }
 
 void Character::func_0200465c() {
@@ -39,7 +39,7 @@ void Character::func_020045d4() {
     Billboard *s;
     s32 a;
     u32 b;
-    if ((mUnk_418 & 0x400) != 0) {
+    if ((mCharacterFlags & 0x400) != 0) {
         if (func_02002290() != 3 && func_02002290() != 4 && mUnk_3f0 == 0) {
             b = mFacing;
             a = func_02005214(b, func_020024a0(), mUnk_404);
@@ -58,7 +58,7 @@ void Character::func_020045c0() {
 }
 
 void Character::func_0200455c() {
-    if ((mUnk_418 & 0xe000) == 0) {
+    if ((mCharacterFlags & 0xe000) == 0) {
         SetZSortPolygonAttr((ZSort *) ((u8 *) this + 8), 0, 0, 3, 0, mAlpha, 0);
         SetBillboardColor((u8 *) this + 8, 0x7fff);
         DrawOrAddZSort((u8 *) this + 8, vfunc_08()->z, 3);
@@ -66,7 +66,7 @@ void Character::func_0200455c() {
 }
 
 s32 func_0200446c(Character *a) {
-    u32 f = a->mUnk_418;
+    u32 f = a->mCharacterFlags;
     s32 k;
     if ((f & 0x80) != 0) {
         return GetVramPaletteOffset(&data_020f1884->mUnk_94[2]);
@@ -88,7 +88,7 @@ s32 func_0200446c(Character *a) {
         if (k == 2) {
             return GetVramPaletteOffset(&data_020f1884->mUnk_94[3]);
         }
-        if ((a->mUnk_418 & 0x80000) != 0) {
+        if ((a->mCharacterFlags & 0x80000) != 0) {
             return GetVramPaletteOffset(&data_020f1884->mUnk_94[3]);
         }
         return GetVramPaletteOffset(&data_020f1884->mUnk_94[0]);

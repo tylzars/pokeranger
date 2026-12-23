@@ -119,7 +119,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 if (mUnk_61e > 0 && data_020f4724->mUnk_204 < data_020f4724->mUnk_0b4.mUnk_104) {
                     func_02070838(data_020f4724);
-                    mUnk_4fc[0].func_v2(0x3a);
+                    mFgmHandle[0].func_v2(0x3a);
                     mUnk_61e--;
                 } else {
                     mUnk_61e = 0;
@@ -164,7 +164,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             break;
         case 20: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &sidePoint = func_02040480(this, 1);
+            const Vec3 &sidePoint = GetViewSidePoint(this, 1);
             mTarget.x = sidePoint.x;
             mTarget.y = sidePoint.y;
             mTarget.z = sidePoint.z;
@@ -176,14 +176,14 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
         }
         case 21:
             AdvanceMove(velocity, speed);
-            if (func_02040444(this) != 0) {
+            if (IsNearViewSide(this) != 0) {
                 mStep = 22;
             }
             break;
         case 22:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (func_020403d0(this) != 0) {
+            if (HasRisenOutOfView(this) != 0) {
                 data_020f18c8->vfunc_79(0);
                 if (data_020f44bc->mUnk_6f2c != NULL && data_020f44bc->mUnk_6f2c->mUnk_19e8 != NULL) {
                     func_020273bc(data_020f44bc->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
@@ -293,7 +293,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             break;
         case 20: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &v = func_02040480(this, 1);
+            const Vec3 &v = GetViewSidePoint(this, 1);
             mTarget.x = v.x;
             mTarget.y = v.y;
             mTarget.z = v.z;
@@ -306,14 +306,14 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
         }
         case 21:
             AdvanceMove(velocity, speed);
-            if (func_02040444(this) != 0) {
+            if (IsNearViewSide(this) != 0) {
                 mStep = 22;
             }
             break;
         case 22:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (func_020403d0(this) != 0) {
+            if (HasRisenOutOfView(this) != 0) {
                 if (data_020f44bc->mUnk_6f2c != NULL) {
                     data_020f44bc->mUnk_6f2c->vfunc_63();
                 }
@@ -385,8 +385,8 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 20: {
             Pokemon *other;
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
-                if (other != this && (other->mUnk_418 & 0x10) && other->mKind == 2 && (other->mFlags & 1) &&
-                    other->mUnk_639 == 0) {
+                if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 && (other->mFlags & 1) &&
+                    other->mCaptureOrder == 0) {
                     other->ApplyHit(0x400, NULL);
                 }
             }
@@ -395,7 +395,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
                 mStep = 23;
             } else {
                 mAnim.mStepsPerCall = 2;
-                const Vec3 &v = func_02040480(this, 1);
+                const Vec3 &v = GetViewSidePoint(this, 1);
                 mTarget.x = v.x;
                 mTarget.y = v.y;
                 mTarget.z = v.z;
@@ -409,14 +409,14 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         }
         case 21:
             AdvanceMove(velocity, speed);
-            if (func_02040444(this) != 0) {
+            if (IsNearViewSide(this) != 0) {
                 mStep = 22;
             }
             break;
         case 22:
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
-            if (func_020403d0(this) != 0) {
+            if (HasRisenOutOfView(this) != 0) {
                 mStep = 30;
             }
             break;
@@ -429,7 +429,8 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         case 30: {
             Pokemon *held;
             for (held = mList->mFirst; held != NULL; held = held->mNext) {
-                if (held != this && (held->mUnk_418 & 0x10) && (held->mUnk_418 & 0x10) && held->mKind == 2) {
+                if (held != this && (held->mCharacterFlags & 0x10) && (held->mCharacterFlags & 0x10) &&
+                    held->mKind == 2) {
                     held->SetState74Step10();
                 }
             }
@@ -481,7 +482,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
                 } else {
                     mStateTimer = 30;
                     ResetMoveState();
-                    func_02040518(this);
+                    PickMoveTarget(this);
                     mStep = 2;
                 }
             } else if ((mUpdateFrames & 7) == 0) {

@@ -38,11 +38,11 @@ s32 func_02003e48(Unk02003260A *a) {
 s32 Character::func_02003d78() {
     u32 f;
     if (func_02003e48((Unk02003260A *) this) != 0) {
-        if ((mUnk_418 & 0x400000) != 0) {
+        if ((mCharacterFlags & 0x400000) != 0) {
             return 7;
         }
         if (func_0200240c() != 0) {
-            f = mUnk_418;
+            f = mCharacterFlags;
             if ((f & 0x4000000) != 0) {
                 return 2;
             }

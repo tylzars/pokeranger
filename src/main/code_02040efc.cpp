@@ -29,22 +29,22 @@ void Pokemon::SetBodyOffsetAndRadius(s32 enable) {
         z = z << 9;
         if (mGrown != 0) {
             scale = mUnk_70.x / 16;
-            mUnk_3e8 = ((scale * mRecord->mBodyRadius) >> 12) << 9;
+            mBodyRadius = ((scale * mRecord->mBodyRadius) >> 12) << 9;
             x = (x * scale) >> 12;
             y = (y * scale) >> 12;
             z = (z * scale) >> 12;
         } else {
-            mUnk_3e8 = mRecord->mBodyRadius << 9;
+            mBodyRadius = mRecord->mBodyRadius << 9;
         }
         SetVec(&offset, x, y, z);
-        mUnk_3a8 = offset.x;
-        mUnk_3ac = offset.y;
-        mUnk_3b0 = offset.z;
+        mBodyOffsetX = offset.x;
+        mBodyOffsetY = offset.y;
+        mBodyOffsetZ = offset.z;
     } else {
         SetVec(&zero, 0, 0, 0);
-        mUnk_3a8 = zero.x;
-        mUnk_3ac = zero.y;
-        mUnk_3b0 = zero.z;
-        mUnk_3e8 = GetSizeClassExtent();
+        mBodyOffsetX = zero.x;
+        mBodyOffsetY = zero.y;
+        mBodyOffsetZ = zero.z;
+        mBodyRadius = GetSizeClassExtent();
     }
 }

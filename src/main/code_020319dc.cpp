@@ -79,7 +79,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     return;
                 }
             } else {
-                if (func_02040868(this, &targetPos, &heading, &distance) != 0) {
+                if (FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
                     mTarget.x = targetPos.x;
                     mTarget.y = targetPos.y;
                     mTarget.z = targetPos.z;
@@ -146,7 +146,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                 mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                 mStep = 3;
             } else if (mStateTimer == 0) {
-                if (mUnk_623 != 0 || vfunc_08()->y == 0) {
+                if (mFlying != 0 || vfunc_08()->y == 0) {
                     mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                     mStep = 3;
                 }

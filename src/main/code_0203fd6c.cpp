@@ -11,10 +11,10 @@ void Pokemon::SetState(s32 state) {
             case 96:
             case 97:
             case 98:
-                mUnk_66a = 1;
+                mIgnoresHits = 1;
                 break;
             default:
-                mUnk_66a = 0;
+                mIgnoresHits = 0;
                 break;
         }
         switch (state) {
@@ -22,10 +22,10 @@ void Pokemon::SetState(s32 state) {
             case 58:
             case 59:
             case 68:
-                mUnk_668 = 1;
+                mLineHitIgnored = 1;
                 break;
             default:
-                mUnk_668 = 0;
+                mLineHitIgnored = 0;
                 break;
         }
     }

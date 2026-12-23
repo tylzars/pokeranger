@@ -11,9 +11,9 @@
 
 void func_02004388(Character *a) {
     if (a->func_020043f4(a->vfunc_08(), a->mUnk_3ec) != 0) {
-        a->mUnk_418 &= 0xfdffffff;
+        a->mCharacterFlags &= 0xfdffffff;
     } else {
-        a->mUnk_418 |= 0x2000000;
+        a->mCharacterFlags |= 0x2000000;
     }
 }
 
@@ -21,7 +21,7 @@ void Character::Draw() {
     u16 h;
     Vec3 *p;
     Billboard::Draw();
-    if ((mUnk_418 & 0x3e0) != 0) {
+    if ((mCharacterFlags & 0x3e0) != 0) {
         s32 r = func_0200446c(this);
         if (r != 0) {
             mUnk_48 = r;
@@ -60,7 +60,7 @@ void Character::Draw() {
 }
 
 void func_02004238(Character *a) {
-    if ((a->mUnk_418 & 0xe000) != 0) {
+    if ((a->mCharacterFlags & 0xe000) != 0) {
         a->TPTarget::mUnk_0c &= ~2;
     } else {
         a->TPTarget::mUnk_0c |= 2;

@@ -101,7 +101,7 @@ int Pokemon::PickKind0IdleState() {
             case 6:
                 return 51;
             case 15:
-                if (mUnk_632 == 0) {
+                if (mHiddenInObject == 0) {
                     return 52;
                 }
                 break;
@@ -166,7 +166,7 @@ int Pokemon::TryKind1Follow(int e) {
     Vec3 *p;
     Vec3 *q;
     if (gGameData->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
-        if (mUnk_623 != 0 || vfunc_08()->y <= 0) {
+        if (mFlying != 0 || vfunc_08()->y <= 0) {
             if (mState != 1) {
                 ResetActionFields();
                 SetState(1);
@@ -210,10 +210,10 @@ int Pokemon::TryKind2Reaction(int b) {
     if (mUnk_00->vfunc_42() == 0) {
         return FALSE;
     }
-    if (func_02040258(this) == 0) {
+    if (IsFlyingOrGrounded(this) == 0) {
         return FALSE;
     }
-    if (func_020022a4() == 0x8e && mUnk_632 == 0) {
+    if (func_020022a4() == 0x8e && mHiddenInObject == 0) {
         if (TryGroupReaction() != 0) {
             return TRUE;
         }
@@ -223,7 +223,7 @@ int Pokemon::TryKind2Reaction(int b) {
             return TRUE;
         }
     }
-    if (func_02040868(this, &targetPos, &angle, &distance) != 0) {
+    if (FindLineEndInSight(this, &targetPos, &angle, &distance) != 0) {
         if (TryTimedReaction(&targetPos) != 0) {
             return TRUE;
         }
@@ -252,18 +252,19 @@ int Pokemon::TryGroupReaction() {
     int notState52Count;
     int inViewCount;
     Pokemon *other;
-    if (func_02040288(this) != 0) {
+    if (IsFullyInView(this) != 0) {
         groupCount = 0;
         notState52Count = 0;
         inViewCount = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
-            if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
+            if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2 &&
+                other->mHiddenInObject != 0) {
                 int group = func_020022cc();
                 if (group == other->func_020022cc()) {
                     groupCount++;
                     if (other->mState != 0x34) {
                         notState52Count++;
-                        if (func_02040288(other) != 0) {
+                        if (IsFullyInView(other) != 0) {
                             inViewCount++;
                         }
                     }
@@ -272,7 +273,8 @@ int Pokemon::TryGroupReaction() {
         }
         if (mUnk_684 == 0 && notState52Count >= 1 && groupCount == inViewCount) {
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
-                if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
+                if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2 &&
+                    other->mHiddenInObject != 0) {
                     int ownGroup = func_020022cc();
                     if (ownGroup == other->func_020022cc()) {
                         if (other->mState != 0x34) {

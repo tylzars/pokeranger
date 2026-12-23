@@ -77,7 +77,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
         if (isDrawnLoop != 0) {
             func_01ffa148(line, character);
         }
-        value = character->mUnk_63d - 1;
+        value = character->mCaptureCount - 1;
         if (value < 99) {
             s32 needed = character->GetRecordCaptureCountNeeded();
             if (needed > 0) {
@@ -86,7 +86,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
             value = GetLoopFgm(line, value, needed);
         } else {
             character->SetCaptureRoll(0);
-            character->mUnk_639 = slot + 1;
+            character->mCaptureOrder = slot + 1;
             ShowCaptureOk(&line->mUnk_5b48, character);
             character->mUnk_72c = 1;
             Map *map = data_020f44bc->mUnk_6f2c;
@@ -101,7 +101,7 @@ void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s3
     if (character->IsCapturedInstantly() != 0) {
         LineCharacter *loopedEntry = &line->mUnk_4cb8[slot];
         if (IsCharacterHandleValid(loopedEntry) != 0) {
-            character->mUnk_639 = slot + 1;
+            character->mCaptureOrder = slot + 1;
             SetCharacterHandle(&loopedEntry->mCharacter, cleared);
             if (*loopFgm < 53) {
                 *loopFgm = 53;
@@ -156,8 +156,8 @@ void UpdateRepeatLoops(CaptureLine *line) {
                     } else {
                         character = (Pokemon *) noCharacter;
                     }
-                    if ((character->mUnk_418 & 16) != 0 && (character->mFlags & 1) != 0 && character->mUnk_636 == 0 &&
-                        character->IsCapturableNow() != 0) {
+                    if ((character->mCharacterFlags & 16) != 0 && (character->mFlags & 1) != 0 &&
+                        character->mCaptureStarted == 0 && character->IsCapturableNow() != 0) {
                         AddCharacterLoop(line, isDrawnLoop, character, &loopFgm, entry[0x4d3a]);
                         looped = one;
                     }

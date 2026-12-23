@@ -75,14 +75,14 @@ void Yakumono::func_020023b8() {
     }
     func_020935ec(this);
     if (mState == YAKUMONO_STATE_REST) {
-        if ((mUnk_418 & 3) == 0) {
+        if ((mCharacterFlags & 3) == 0) {
             func_02004388(this);
             return;
         }
     }
     func_02004a24((UnkStruct_02007bc4 *) this);
     func_02004768((UnkStruct_02007bc4 *) this);
-    if ((mUnk_418 & 0xe000) == 0) {
+    if ((mCharacterFlags & 0xe000) == 0) {
         func_02095264(&mCommandRunner, this, r4);
     }
     if (mSegmentChain != 0) {
@@ -151,7 +151,7 @@ void Yakumono::func_020023b8() {
                         mObjectData->mUnk_04 = 5;
                     }
                 }
-                mUnk_418 = mUnk_418 | 4;
+                mCharacterFlags = mCharacterFlags | 4;
                 if (RestoreYakumonoCells(this) != 0) {
                     Yakumono *q = *mListHead;
                     while (q != 0) {
@@ -165,7 +165,7 @@ void Yakumono::func_020023b8() {
                     mObjectData->mUnk_04 = 6;
                     mObjectData->mYakumonoId = mReaction->mReplacementYakumonoId;
                 }
-                mUnk_418 = mUnk_418 | 4;
+                mCharacterFlags = mCharacterFlags | 4;
                 s.mUnk_00 = mReaction->mReplacementYakumonoId;
                 Vec3 *v = vfunc_08();
                 s.mUnk_04.x = v->x;
@@ -202,7 +202,7 @@ void Yakumono::func_020023b8() {
                     r7 = mUnk_5d4[i].mUnk_10;
                 }
                 r6 = mSpawnId;
-                if ((mUnk_418 & 4) == 0) {
+                if ((mCharacterFlags & 4) == 0) {
                     if (r5 != 0) {
                         if (mObjectData != 0) {
                             if (mObjectData->mSpawnSlotId == -1) {
@@ -262,7 +262,7 @@ void Yakumono::func_020023b8() {
                 Unk02040018G *r4 = (Unk02040018G *) (r8 != 0 ? (void *) r8 : (void *) v1);
                 if (r4 != 0) {
                     if (r5 != 0) {
-                        if ((mUnk_418 & 4) != 0) {
+                        if ((mCharacterFlags & 4) != 0) {
                             int r2 = func_02058cf0(r5, (Unk02003260A *) this);
                             if (r2 != -1) {
                                 func_02058c0c(r5, (Unk02003260A *) r4, r2);

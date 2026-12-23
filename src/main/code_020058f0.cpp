@@ -46,7 +46,7 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_3dc = 0;
     mUnk_3e0 = 0x1000;
     mUnk_3e4 = 0x1000;
-    mUnk_3e8 = 0x1000;
+    mBodyRadius = 0x1000;
     mUnk_3ec = 0;
     mUnk_3f0 = 0;
     mFacing = 0;
@@ -60,7 +60,7 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_410 = 0x7fff;
     mUnk_412 = 0;
     mUnk_414 = 0;
-    mUnk_418 = 0;
+    mCharacterFlags = 0;
     mUnk_41c = 0;
     mUnk_41e = 0xff;
     mAlpha = 0x1e;
@@ -82,12 +82,12 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_384.x = mUnk_384.y = mUnk_384.z = 0;
     mUnk_390.x = mUnk_390.y = mUnk_390.z = 0;
     mUnk_39c.x = mUnk_39c.y = mUnk_39c.z = 0;
-    mUnk_3a8 = mUnk_3ac = mUnk_3b0 = 0;
+    mBodyOffsetX = mBodyOffsetY = mBodyOffsetZ = 0;
     mUnk_3b4.x = mUnk_3b4.y = mUnk_3b4.z = 0;
     mUnk_3c0 = mUnk_3c4 = mUnk_3c8 = 0;
     mUnk_70.x = 0x1000;
     mUnk_70.y = 0x1000;
     mUnk_70.z = 0x1000;
-    mUnk_418 = 0x1c00;
+    mCharacterFlags = 0x1c00;
     ClearPaletteAnim();
 }

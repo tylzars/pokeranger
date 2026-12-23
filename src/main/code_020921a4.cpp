@@ -43,7 +43,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     HitAreaList *list;
     HitArea *area;
     Yakumono *none;
-    if ((yakumono->mUnk_418 & 3) == 0) {
+    if ((yakumono->mCharacterFlags & 3) == 0) {
         return;
     }
     if (yakumono->mHitEnabled == 0) {
@@ -80,7 +80,7 @@ void Yakumono::func_020045d4() {
         return;
     }
     Character::func_020045d4();
-    if (mSecondBillboard != NULL && (mUnk_418 & 0x400) != 0) {
+    if (mSecondBillboard != NULL && (mCharacterFlags & 0x400) != 0) {
         AdvanceBillboardAnim(mSecondBillboard);
     }
     if (mSegmentChain != NULL) {
@@ -167,7 +167,7 @@ void Yakumono::func_0200455c() {
         SetBillboardPosition((u8 *) this + 8, vfunc_08());
         return;
     }
-    if ((mUnk_418 & 0xe000) == 0) {
+    if ((mCharacterFlags & 0xe000) == 0) {
         if (mDrawDesc != NULL) {
             u16 color;
             u16 vertexColor;
@@ -310,7 +310,7 @@ void Yakumono::Draw() {
     s32 outlineExtras;
     func_020937bc(this);
     Character::Draw();
-    if ((mUnk_418 & 0x3e0) == 0) {
+    if ((mCharacterFlags & 0x3e0) == 0) {
         return;
     }
     outlinePalette = func_0200446c(this);
@@ -340,7 +340,7 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 alpha;
     s32 shadowAlpha;
     if (((Pokemon *) yakumono)->func_020043d8() != 0) {
-        if ((yakumono->mUnk_418 & 0xe000) == 0) {
+        if ((yakumono->mCharacterFlags & 0xe000) == 0) {
             Vec3 ground = *yakumono->vfunc_08();
             ground.y = 0;
             if (yakumono->mDrawDesc != NULL) {

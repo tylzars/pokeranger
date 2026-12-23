@@ -125,7 +125,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
         if (owner == NULL) {
             continue;
         }
-        if ((owner->mUnk_418 & 0xe000) != 0) {
+        if ((owner->mCharacterFlags & 0xe000) != 0) {
             continue;
         }
         if (owner->func_02002408() != 0) {
@@ -135,7 +135,7 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
             if (other->mKindBits != 0x20) {
                 continue;
             }
-            if ((owner->mUnk_418 & 0x80000) == 0) {
+            if ((owner->mCharacterFlags & 0x80000) == 0) {
                 continue;
             }
             if (owner->mUnk_474 == 0 && owner->mUnk_468 == 0) {

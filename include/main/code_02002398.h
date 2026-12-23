@@ -165,9 +165,9 @@ public:
     /* 384 */ Vec3 mUnk_384;
     /* 390 */ Vec3 mUnk_390;
     /* 39c */ Vec3 mUnk_39c;
-    /* 3a8 */ s32 mUnk_3a8;
-    /* 3ac */ s32 mUnk_3ac;
-    /* 3b0 */ s32 mUnk_3b0;
+    /* 3a8 */ s32 mBodyOffsetX;
+    /* 3ac */ s32 mBodyOffsetY;
+    /* 3b0 */ s32 mBodyOffsetZ;
     /* 3b4 */ Vec3 mUnk_3b4;
     /* 3c0 */ s32 mUnk_3c0;
     /* 3c4 */ s32 mUnk_3c4;
@@ -179,7 +179,7 @@ public:
     /* 3dc */ s32 mUnk_3dc;
     /* 3e0 */ s32 mUnk_3e0;
     /* 3e4 */ s32 mUnk_3e4;
-    /* 3e8 */ s32 mUnk_3e8;
+    /* 3e8 */ s32 mBodyRadius;
     /* 3ec */ s32 mUnk_3ec;
     /* 3f0 */ u8 mUnk_3f0;
     /* 3f1 */ u8 mUnk_3f1[3];
@@ -195,7 +195,7 @@ public:
     /* 412 */ u8 mUnk_412;
     /* 413 */ u8 pad_413;
     /* 414 */ s32 mUnk_414;
-    /* 418 */ u32 mUnk_418;
+    /* 418 */ u32 mCharacterFlags;
     /* 41c */ u16 mUnk_41c;
     /* 41e */ u8 mUnk_41e;
     /* 41f */ u8 mAlpha;

@@ -14,14 +14,14 @@
 
 void Map::vfunc_51() {}
 
-void Pokemon::func_02035678() {
+void Pokemon::EndCapturedState() {
     int b = GetCapturePercent();
     SetAnimation(0);
-    mUnk_636 = 0;
-    mUnk_639 = 0;
+    mCaptureStarted = 0;
+    mCaptureOrder = 0;
     ResetCaptureCount();
     SetCollisionEnabled(1);
-    mUnk_638 = 0;
+    mCaptureSucceeded = 0;
     ResetActionFields();
     s32 x = mNoActionTimer;
     if (x < 30) {
@@ -29,11 +29,11 @@ void Pokemon::func_02035678() {
     }
     if (DoesVanish()) {
         SpawnEffectPairBelow();
-        if (mUnk_626 != 0) {
+        if (mCanHide != 0) {
             mHidden = 1;
         }
     }
-    if (func_0203fdf4() != 0 && b >= 100) {
+    if (IsSpecies230To235() != 0 && b >= 100) {
         int c = func_020022a4();
         if (c == 231 || c == 233 || c == 235) {
             mUnk_00->vfunc_51();
@@ -47,7 +47,7 @@ void Pokemon::func_02035678() {
     }
 }
 
-void Pokemon::func_02035630() {
+void Pokemon::SetRecordAnim() {
     int b = 0;
     switch (mRecord->mUnk_30->mUnk_25) {
         case 1:
@@ -69,7 +69,8 @@ void Pokemon::func_02035630() {
     SetAnimation(b);
 }
 
-void Pokemon::func_020355a4() {
+// Rock the roll angle from side to side with random pauses
+void Pokemon::UpdateWobble() {
     s32 g;
     if (mUnk_714 == 0) {
         mStateValue = mStateValue + 1;
@@ -78,8 +79,8 @@ void Pokemon::func_020355a4() {
         s32 d = ((mStateValue >> 2 & 1) != 0) ? (1) : (-1);
         g = b * d;
         mUnk_80 = g + c;
-        s32 e = mUnk_3b0;
-        s32 f = mUnk_3a8;
+        s32 e = mBodyOffsetZ;
+        s32 f = mBodyOffsetX;
         mUnk_7c = f;
         mUnk_7e = e;
         if ((mStateValue - 2) % 16 == 0) {

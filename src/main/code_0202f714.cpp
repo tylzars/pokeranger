@@ -143,7 +143,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
                                 ->func_020024d8(&position);
                         }
                         SetCharacterHandle((Unk02003260G *) &mOtherObject, NULL);
-                        mUnk_4fc[0].func_v2(63);
+                        mFgmHandle[0].func_v2(63);
                         if (mAnimData11 != 0) {
                             SetAnimation(11);
                             break;
@@ -195,9 +195,9 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
     Pokemon *released;
     target->func_02002474(vfunc_08());
     velocity->y += 0x400;
-    if (func_020403d0(this) != 0) {
+    if (HasRisenOutOfView(this) != 0) {
         mUnk_06 = 0;
-        mUnk_418 &= ~0x10;
+        mCharacterFlags &= ~0x10;
         SetState(115);
         if (IsCharacterHandleValid(&mOtherObject) != 0) {
             released = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
@@ -355,7 +355,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             SpawnEffectPairBelow();
             mVelocityY = GetJumpVelocity();
             func_02002458(vfunc_08()->x, -0x8000, vfunc_08()->z);
-            func_02040518(this);
+            PickMoveTarget(this);
             mTurnHeading = mHeading;
             FaceHeading();
             mHidden = 0;
@@ -467,7 +467,7 @@ void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
             mUnk_61e = mUnk_61e - 1;
             mAlpha = mUnk_61e >> 1;
             if (mUnk_61e <= 0) {
-                func_02040518(this);
+                PickMoveTarget(this);
                 ResetMoveState();
                 mStep = 2;
             }
@@ -504,7 +504,7 @@ void Pokemon::UpdateLandingState(Vec3 *velocity) {
             SetMoveAnimation();
             func_020426a4();
             PlaySpeciesStreamSound();
-            const Vec3 &destination = func_02040720(this);
+            const Vec3 &destination = PickWanderPoint(this);
             mTarget.x = destination.x;
             mTarget.y = destination.y;
             mTarget.z = destination.z;
@@ -528,7 +528,7 @@ void Pokemon::UpdateLandingState(Vec3 *velocity) {
             mTarget.x = playerPosition->x;
             mTarget.y = playerPosition->y;
             mTarget.z = playerPosition->z;
-        } else if (func_02040868(this, &point, &i, &j) != 0) {
+        } else if (FindLineEndInSight(this, &point, &i, &j) != 0) {
             mTarget.x = point.x;
             mTarget.y = point.y;
             mTarget.z = point.z;

@@ -41,7 +41,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
                         mTargetHeight = 0;
                         break;
                     case 219:
-                        if (mUnk_623) {
+                        if (mFlying) {
                             mTargetHeight = GetRandomHeight();
                         } else {
                             mTargetHeight = 0;
