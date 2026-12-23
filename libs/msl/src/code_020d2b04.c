@@ -142,10 +142,10 @@ void exit(s32 a) {
             data_020f9e44 = 0;
         }
     }
-    func_020d2b04(a);
+    RunExitHandlers(a);
 }
 
-void func_020d2b04(s32 a) {
+void RunExitHandlers(s32 a) {
     if (TryLockMutex(&data_020f9f98[0].mMutex) == 0) {
         data_020f9f50.mUnk_00 = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_00 = 1;

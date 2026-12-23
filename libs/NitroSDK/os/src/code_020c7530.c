@@ -3,7 +3,7 @@
 
 OSHeapInfo *gHeapInfos[9];
 
-static inline Unk020c7530N *func_020c7530_inline(HeapDesc *e) {
+static inline Unk020c7530N *GetFreeBlocks(HeapDesc *e) {
     return e->mFree;
 }
 
@@ -68,7 +68,7 @@ s32 CheckHeap(s32 a, s32 b) {
         }
         n = m;
     }
-    n = func_020c7530_inline(e);
+    n = GetFreeBlocks(e);
     if (n != 0 && n->prev != 0) {
         goto done;
     }

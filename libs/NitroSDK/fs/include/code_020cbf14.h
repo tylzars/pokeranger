@@ -9,11 +9,11 @@ typedef struct OverlayTableImage {
     /* 04 */ u32 mSize;
 } OverlayTableImage;
 
-static inline const CARDRomRegion *func_0206a820_inline1(void) {
+static inline const CARDRomRegion *GetNameTableRegion(void) {
     return (const CARDRomRegion *) 0x027ffe40;
 }
 
-static inline const CARDRomRegion *func_0206a820_inline2(void) {
+static inline const CARDRomRegion *GetFileTableRegion(void) {
     return (const CARDRomRegion *) 0x027ffe48;
 }
 

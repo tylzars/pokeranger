@@ -59,15 +59,15 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     PM_GetBackLight(&top, &bottom);
     SetBackLight(2, 0);
     f = SYSTEM_WORK_PTR->mVblankCount;
-    while (f == func_0206ccf0_inline()) {
+    while (f == ReadVblankCount()) {
     }
     f = SYSTEM_WORK_PTR->mVblankCount;
     reg_GX_DISPCNT &= ~0x30000;
     reg_GXS_DB_DISPCNT &= ~0x10000;
-    while (f == func_0206ccf0_inline()) {
+    while (f == ReadVblankCount()) {
     }
     f = SYSTEM_WORK_PTR->mVblankCount;
-    while (f == func_0206ccf0_inline()) {
+    while (f == ReadVblankCount()) {
     }
     g = (u16) (trigger | (top << 5) | (bottom << 6));
     logic = logic | keyPattern;

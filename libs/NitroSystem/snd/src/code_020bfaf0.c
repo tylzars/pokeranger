@@ -86,7 +86,7 @@ BOOL SetupStrmPlayers(NNSSndHeap *heap) {
         if (memory == 0) {
             return FALSE;
         }
-        func_020c09a4(player);
+        ForceStopStream(player);
         player->mBuffer = memory;
         player->mBufferSize = bytes;
     }
@@ -182,7 +182,7 @@ void ArcStrmMain(void) {
             continue;
         }
         if (player->mFinishCounter == 0) {
-            func_020c09a4(player);
+            ForceStopStream(player);
             continue;
         }
         if (player->mStartFlag && player->mPrepareFlag != 0) {
@@ -202,7 +202,7 @@ void ArcStrmMain(void) {
             player->mVolume = volume;
         }
         if (player->mFadeOutFlag && NNSi_SndFaderIsFinished(&player->mFader)) {
-            func_020c09a4(player);
+            ForceStopStream(player);
         }
     }
 }
@@ -221,7 +221,7 @@ NNSSndStrmPlayer *AllocStrmPlayer(NNSSndStrmPlayer **handle, s32 playerNo, s32 p
         if (priority < player->mPrio) {
             return 0;
         }
-        func_020c09a4(player);
+        ForceStopStream(player);
     }
     player->mPrio = priority;
     player->mActiveFlag = 1;
@@ -318,11 +318,11 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
 
 void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps) {
     if (!player->mPlayFlag) {
-        func_020c09a4(player);
+        ForceStopStream(player);
         return;
     }
     if (fadeSteps == 0) {
-        func_020c09a4(player);
+        ForceStopStream(player);
         return;
     }
     NNSi_SndFaderSet(&player->mFader, 0, fadeSteps);
@@ -330,7 +330,7 @@ void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps) {
     player->mPrio = 0;
 }
 
-void func_020c09a4(NNSSndStrmPlayer *player) {
+void ForceStopStream(NNSSndStrmPlayer *player) {
     LockMutex(&sStrmThread.mMutex);
     if (sPrepareThread != 0) {
         LockMutex(&sPrepareThread->mMutex);
@@ -341,14 +341,14 @@ void func_020c09a4(NNSSndStrmPlayer *player) {
     if (player->mActiveFlag) {
         player->mStopFunc(player);
     }
-    func_020c0930(player);
+    ReleaseStreamPlayer(player);
     UnlockMutex(&sStrmThread.mMutex);
     if (sPrepareThread != 0) {
         UnlockMutex(&sPrepareThread->mMutex);
     }
 }
 
-void func_020c0930(NNSSndStrmPlayer *player) {
+void ReleaseStreamPlayer(NNSSndStrmPlayer *player) {
     if (!player->mActiveFlag) {
         return;
     }
@@ -455,7 +455,7 @@ void StrmBufferDisposeCallback(s32 memory, s32 size, NNSSndStrmPlayer *player) {
     if (sPrepareThread != 0) {
         LockMutex(&sPrepareThread->mMutex);
     }
-    func_020c09a4(player);
+    ForceStopStream(player);
     player->mBuffer = 0;
     player->mBufferSize = 0;
     player->mChannelCapacity = 0;

@@ -6,142 +6,142 @@
 #include "code_020d339c.h"
 #include "code_020d3544.h"
 
-struct Unk020a9b4cG {
+struct ArrayTag {
     /* 00 */ u8 mUnk_00;
 };
 
-inline void func_020af4c8_inline(const char *a) {
+inline void ReportFatalError(const char *a) {
     printf((u8 *) "Error: %s\n", a);
     abort();
 }
 
-template <class T> struct Unk020af48c {
-    static T *func_t8_inline(u32 n) {
+template <class T> struct ArrayMemory {
+    static T *Allocate(u32 n) {
         T *d = (T *) ::operator new(n * sizeof(T));
         if (d == 0) {
-            func_020af4c8_inline("Memory allocation failure");
+            ReportFatalError("Memory allocation failure");
         }
         return d;
     }
-    static void func_020af21c_inline(T *a) {
+    static void Free(T *a) {
         ::operator delete(a);
     }
-    static void func_t6_inline(T *a, u32 n) {
+    static void FillWithZeros(T *a, u32 n) {
         memset(a, 0, n * sizeof(T));
     }
 };
 
-template <class T> inline const T &func_020af418_inline2(const T &a, const T &b) {
+template <class T> inline const T &GetLarger(const T &a, const T &b) {
     return a < b ? b : a;
 }
 
-template <class T> struct Unk020af4f4 {
-    Unk020af4f4() : mUnk_00(0), mUnk_04(0), mUnk_08(0) {}
-    ~Unk020af4f4();
-    u32 func_020af418_inline() const {
+template <class T> struct GrowBufferBase {
+    GrowBufferBase() : mItems(0), mCount(0), mCapacity(0) {}
+    ~GrowBufferBase();
+    u32 GetMaxCount() const {
         return 0xffffffff / sizeof(T);
     }
-    void func_t7(u32 n, Unk020a9b4cG c);
-    void func_t7_inline(u32 n, Unk020a9b4cG c) {
-        func_t7(n, c);
+    void AllocateBufferStorage(u32 n, ArrayTag c);
+    void AllocateBuffer(u32 n, ArrayTag c) {
+        AllocateBufferStorage(n, c);
     }
 
-    /* 00 */ T *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ T *mItems;
+    /* 04 */ u32 mCount;
+    /* 08 */ u32 mCapacity;
 };
 
-template <class T> struct Unk020af4e4 : Unk020af4f4<T> {
-    Unk020af4e4(u32 *a) : mUnk_0c(a), mUnk_10(0) {}
-    ~Unk020af4e4();
+template <class T> struct GrowBuffer : GrowBufferBase<T> {
+    GrowBuffer(u32 *a) : mOwnerCapacity(a), mFrontOffset(0) {}
+    ~GrowBuffer();
 
-    /* 0c */ u32 *mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 0c */ u32 *mOwnerCapacity;
+    /* 10 */ u32 mFrontOffset;
 };
 
-template <bool B> struct Unk020af4c8 {
-    static void func_t9();
+template <bool B> struct ArrayLengthError {
+    static void Report();
 };
 
-template <class T> struct Unk020af21c {
-    Unk020af21c() : mUnk_00(0), mUnk_04(0), mUnk_08(0) {}
-    ~Unk020af21c();
-    u32 func_020af418_inline() const {
+template <class T> struct GrowingArray {
+    GrowingArray() : mItems(0), mCount(0), mCapacity(0) {}
+    ~GrowingArray();
+    u32 GetMaxCount() const {
         return 0xffffffff / sizeof(T);
     }
-    void func_020af244_inline(u32 n, const T &a) {
-        Unk020a9b4cG();
-        func_t4(n);
-        func_t3(n, a);
+    void AppendGrowing(u32 n, const T &a) {
+        ArrayTag();
+        ComputeGrownCapacity(n);
+        GrowAndAppend(n, a);
     }
-    u32 func_t4(u32 n);
-    void func_t3(u32 n, const T &a);
-    void func_t2(u32 n);
-    void func_t1(const T &a, Unk020a9b4cG c);
-    void func_020aef80_inline() {
-        u32 n = mUnk_04;
-        Unk020a9b4cG();
-        mUnk_04 -= n;
+    u32 ComputeGrownCapacity(u32 n);
+    void GrowAndAppend(u32 n, const T &a);
+    void Reallocate(u32 n);
+    void AppendSlow(const T &a, ArrayTag c);
+    void Clear() {
+        u32 n = mCount;
+        ArrayTag();
+        mCount -= n;
     }
-    void AddCom(const T &item, Unk020a9b4cG c) {
-        if (mUnk_04 < mUnk_08) {
-            mUnk_04++;
-            mUnk_00[mUnk_04 - 1] = item;
+    void AddCom(const T &item, ArrayTag c) {
+        if (mCount < mCapacity) {
+            mCount++;
+            mItems[mCount - 1] = item;
         } else {
-            func_t1(item, Unk020a9b4cG());
+            AppendSlow(item, ArrayTag());
         }
     }
     void AddCom(const T &item) {
-        AddCom(item, Unk020a9b4cG());
+        AddCom(item, ArrayTag());
     }
 
-    /* 00 */ T *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ T *mItems;
+    /* 04 */ u32 mCount;
+    /* 08 */ u32 mCapacity;
 };
 
-template <class T> struct Unk020ac358 : Unk020af21c<T> {
+template <class T> struct InnerComArray : GrowingArray<T> {
     void AddCom(const T &item) {
-        Unk020af21c<T>::AddCom(item);
+        GrowingArray<T>::AddCom(item);
     }
 };
 
-template <class T> struct Unk020ac358B : Unk020ac358<T> {
+template <class T> struct MiddleComArray : InnerComArray<T> {
     void AddCom(const T &item) {
-        Unk020ac358<T>::AddCom(item);
+        InnerComArray<T>::AddCom(item);
     }
 };
 
-template <class T> struct Unk020ac358C : Unk020ac358B<T> {
+template <class T> struct OuterComArray : MiddleComArray<T> {
     void AddCom(const T &item) {
-        Unk020ac358B<T>::AddCom(item);
+        MiddleComArray<T>::AddCom(item);
     }
 };
 
-template <class T> struct Unk020af304B {
-    u32 func_020af418_inline() const {
+template <class T> struct TableStorage {
+    u32 GetMaxCount() const {
         return 0xffffffff / sizeof(T);
     }
-    void func_t5(u32 n, Unk020a9b4cG c);
-    void func_t6(u32 n);
-    ~Unk020af304B();
+    void AllocateStorage(u32 n, ArrayTag c);
+    void AppendZeros(u32 n);
+    ~TableStorage();
 
-    /* 00 */ T *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ T *mItems;
+    /* 04 */ u32 mCount;
+    /* 08 */ u32 mCapacity;
 };
 
-template <class T> struct Unk020af304C : Unk020af304B<T> {
-    Unk020af304C() {
-        this->mUnk_00 = 0;
-        this->mUnk_04 = 0;
-        this->mUnk_08 = 0;
+template <class T> struct TableStorageInit : TableStorage<T> {
+    TableStorageInit() {
+        this->mItems = 0;
+        this->mCount = 0;
+        this->mCapacity = 0;
     }
-    ~Unk020af304C() {}
+    ~TableStorageInit() {}
 };
 
-template <class T> struct Unk020af304 : Unk020af304C<T> {
-    Unk020af304(u32 n) {
-        this->func_t6(n);
+template <class T> struct ZeroedTable : TableStorageInit<T> {
+    ZeroedTable(u32 n) {
+        this->AppendZeros(n);
     }
 };

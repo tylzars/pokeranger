@@ -8,7 +8,7 @@ _Z5raisei
 _Z20KeepStringReferencedv
 SoftFloatNan
 CompareDoublesThreeWay
-func_020d7aac
+CompareDoublesThreeWayTwin
 CompareDoublesEqualFlags
 CompareDoublesEqualNoNanCheck
 CompareDoublesOrderedFlags

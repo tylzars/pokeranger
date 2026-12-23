@@ -9,13 +9,13 @@ struct StaffrollBack;
 void ConstructStaffrollGlyph(StaffrollGlyph *glyph);
 StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize);
 
-struct Unk020fc4f4A {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+struct ByteTable {
+    /* 00 */ u8 *mItems;
+    /* 04 */ u32 mCount;
+    /* 08 */ u32 mCapacity;
 };
 
-struct Unk020fc4f4G;
+struct ByteTableTag;
 
 struct StaffrollKomaPos {
     /* 00 */ s8 mX;
@@ -30,24 +30,24 @@ struct StaffrollKomaTable {
 s32 GetAbsoluteValue(s32 value);
 u32 RoundUpToWord(u32 size);
 u32 RoundDownToWord(u32 value);
-void AppendNullPointers(PtrTable *list, u32 count, Unk020fc4f4G tag);
-Unk020fc4f4A *DestructStaffrollByteTable(Unk020fc4f4A *vector);
-void AppendZeroBytes(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag);
+void AppendNullPointers(PtrTable *list, u32 count, ByteTableTag tag);
+ByteTable *DestructStaffrollByteTable(ByteTable *vector);
+void AppendZeroBytes(ByteTable *vector, u32 count, ByteTableTag tag);
 void ReallocateAndAppendPointers(PtrTable *list, u32 count);
-void ReallocateAndAppendBytes(Unk020fc4f4A *vector, u32 count);
-u32 ComputeByteTableCapacity(Unk020fc4f4A *vector, u32 extraSize);
-Unk020fc4f4A *ClearAndDestructByteTable(Unk020fc4f4A *vector);
-Unk020fc4f4A *DestructByteTable(Unk020fc4f4A *vector);
-void InitByteTableStorage(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag);
+void ReallocateAndAppendBytes(ByteTable *vector, u32 count);
+u32 ComputeByteTableCapacity(ByteTable *vector, u32 extraSize);
+ByteTable *ClearAndDestructByteTable(ByteTable *vector);
+ByteTable *DestructByteTable(ByteTable *vector);
+void InitByteTableStorage(ByteTable *vector, u32 capacity, ByteTableTag tag);
 void UploadStaffrollEndPalette(void *end, s32 endFrames);
 void DrawStaffrollEnd(void *end, u32 endFrames);
 void DrawStaffrollKoma(s32 x, s32 y, s32 alpha, u32 frame);
 void DrawStaffrollEndPicture(u32 entryIndex);
 void DrawStaffrollQuad(s32 x, s32 y, s32 depth, s32 width, s32 height);
 
-struct Unk020fc4f4E : Unk020fc4f4A {
-    /* 0c */ u32 *mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+struct ByteTableGrowBuffer : ByteTable {
+    /* 0c */ u32 *mOwnerCapacity;
+    /* 10 */ u32 mFrontOffset;
 };
 
 void *InitStaffrollEnd(void *end);
@@ -59,11 +59,11 @@ class ModeStaffroll;
 
 void ModeStaffrollVBlank();
 
-struct Unk020fa8b0A {
+struct OamEntry {
     void SetOamEntry(s16 b, s16 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 l);
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
+    /* 00 */ u32 mAttrs;
+    /* 04 */ u16 mTileAndPalette;
+    /* 06 */ s16 mAffineParam;
 };
 
 struct StaffrollGlyph {
@@ -98,9 +98,9 @@ struct StaffrollGlyph {
 struct StaffrollBack {
     void QueueStaffrollBack();
 
-    /* 00 */ Unk020fc4f4A mChars;
-    /* 0c */ Unk020fc4f4A mScreenMap;
-    /* 18 */ Unk020fc4f4A mPalette;
+    /* 00 */ ByteTable mChars;
+    /* 0c */ ByteTable mScreenMap;
+    /* 18 */ ByteTable mPalette;
 };
 
 struct StaffrollEndRef {
@@ -138,10 +138,10 @@ public:
     /* 40 */ u32 mStaffrollFrames;
     /* 44 */ StaffrollEndPointer mStaffrollEnd;
     /* 48 */ PtrTable mBacks;
-    /* 54 */ Unk020fa8b0A *mBottomOam;
-    /* 58 */ Unk020fa8b0A *mTopOam;
+    /* 54 */ OamEntry *mBottomOam;
+    /* 58 */ OamEntry *mTopOam;
 };
 
-struct Unk020fc4f4G {
+struct ByteTableTag {
     /* 00 */ u8 mUnk_00;
 };

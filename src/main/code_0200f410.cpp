@@ -383,7 +383,7 @@ inline Shadow::Shadow(s32 size) {
     InitShadow(this, size);
 }
 
-static inline s32 func_02012ef4_inline(Map *map) {
+static inline s32 UsesRide4(Map *map) {
     s32 usesRide4 = 0;
     MapParams *params = map->mParams;
     if (params != NULL && params->mUseRide4 != 0) {
@@ -456,7 +456,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             self->mPlayerIdOrData = *(NpcParams **) &spawn->mIds;
             self->mPartyIndex = (signed char) spawn->mPlayerIndex;
             self->mUnk_55aB = 0;
-            if (map != NULL && func_02012ef4_inline(map)) {
+            if (map != NULL && UsesRide4(map)) {
                 self->SetupRide(4, FALSE);
                 if (self->GetPlayerKind() == 0) {
                     characterIndex = 45;

@@ -243,40 +243,40 @@ void UploadStaffrollEndPalette(void *end, s32 endFrames) {
     FreeBlock(palette);
 }
 
-void InitByteTableStorage(Unk020fc4f4A *vector, u32 capacity, Unk020fc4f4G tag) {
+void InitByteTableStorage(ByteTable *vector, u32 capacity, ByteTableTag tag) {
     u8 *memory = (u8 *) ::operator new(capacity);
     if (memory == 0) {
-        func_020af4c8_inline("Memory allocation failure");
+        ReportFatalError("Memory allocation failure");
     }
-    vector->mUnk_00 = memory;
-    vector->mUnk_08 = capacity;
+    vector->mItems = memory;
+    vector->mCapacity = capacity;
 }
 
-Unk020fc4f4A *DestructByteTable(Unk020fc4f4A *vector) {
+ByteTable *DestructByteTable(ByteTable *vector) {
     u32 size;
     u8 tag;
-    size = vector->mUnk_04;
+    size = vector->mCount;
     __clear(&tag, 1);
-    vector->mUnk_04 = vector->mUnk_04 - size;
-    if (vector->mUnk_00 != 0) {
-        ::operator delete(vector->mUnk_00);
+    vector->mCount = vector->mCount - size;
+    if (vector->mItems != 0) {
+        ::operator delete(vector->mItems);
     }
     return vector;
 }
 
-Unk020fc4f4A *ClearAndDestructByteTable(Unk020fc4f4A *vector) {
-    vector->mUnk_04 = 0;
+ByteTable *ClearAndDestructByteTable(ByteTable *vector) {
+    vector->mCount = 0;
     DestructByteTable(vector);
     return vector;
 }
 
-u32 ComputeByteTableCapacity(Unk020fc4f4A *vector, u32 extraSize) {
-    u32 capacity = vector->mUnk_08;
+u32 ComputeByteTableCapacity(ByteTable *vector, u32 extraSize) {
+    u32 capacity = vector->mCapacity;
     u32 growth;
     u32 halfGrowth;
     u32 *larger;
     if (extraSize > 0xffffffff - capacity) {
-        Unk020af4c8<true>::func_t9();
+        ArrayLengthError<true>::Report();
     }
     if (capacity < 0x55555555) {
         growth = (capacity + 1) * 3 / 5;
@@ -291,129 +291,129 @@ u32 ComputeByteTableCapacity(Unk020fc4f4A *vector, u32 extraSize) {
     return 0xffffffff;
 }
 
-void ReallocateAndAppendBytes(Unk020fc4f4A *vector, u32 count) {
-    Unk020fc4f4G tags[5];
-    Unk020fc4f4E buffer;
+void ReallocateAndAppendBytes(ByteTable *vector, u32 count) {
+    ByteTableTag tags[5];
+    ByteTableGrowBuffer buffer;
     u32 newCapacity;
     u32 j;
     u8 *k;
     u8 *end;
-    buffer.mUnk_00 = 0;
-    buffer.mUnk_04 = 0;
-    buffer.mUnk_08 = 0;
-    buffer.mUnk_0c = &vector->mUnk_08;
-    buffer.mUnk_10 = 0;
-    newCapacity = ComputeByteTableCapacity(vector, vector->mUnk_04 + count - vector->mUnk_08);
-    tags[4] = *(Unk020fc4f4G *) __clear(&tags[0], 1);
+    buffer.mItems = 0;
+    buffer.mCount = 0;
+    buffer.mCapacity = 0;
+    buffer.mOwnerCapacity = &vector->mCapacity;
+    buffer.mFrontOffset = 0;
+    newCapacity = ComputeByteTableCapacity(vector, vector->mCount + count - vector->mCapacity);
+    tags[4] = *(ByteTableTag *) __clear(&tags[0], 1);
     InitByteTableStorage(&buffer, newCapacity, tags[4]);
-    buffer.mUnk_10 = vector->mUnk_04;
+    buffer.mFrontOffset = vector->mCount;
     __clear(&tags[1], 1);
-    memset(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count);
-    buffer.mUnk_04 += count;
-    k = vector->mUnk_00;
-    end = k + vector->mUnk_04;
+    memset(buffer.mItems + buffer.mFrontOffset + buffer.mCount, 0, count);
+    buffer.mCount += count;
+    k = vector->mItems;
+    end = k + vector->mCount;
     __clear(&tags[2], 1);
     j = end - k;
-    buffer.mUnk_10 -= j;
-    memcpy(buffer.mUnk_00 + buffer.mUnk_10, k, j);
-    buffer.mUnk_04 += j;
+    buffer.mFrontOffset -= j;
+    memcpy(buffer.mItems + buffer.mFrontOffset, k, j);
+    buffer.mCount += j;
     __clear(&tags[3], 1);
-    vector->mUnk_04 = 0;
+    vector->mCount = 0;
     {
-        u32 *capacityPtr = &buffer.mUnk_08;
-        u32 savedCapacity = vector->mUnk_08;
-        vector->mUnk_08 = *capacityPtr;
+        u32 *capacityPtr = &buffer.mCapacity;
+        u32 savedCapacity = vector->mCapacity;
+        vector->mCapacity = *capacityPtr;
         *capacityPtr = savedCapacity;
     }
     {
-        u8 *savedData = vector->mUnk_00;
-        vector->mUnk_00 = buffer.mUnk_00;
-        buffer.mUnk_00 = savedData;
+        u8 *savedData = vector->mItems;
+        vector->mItems = buffer.mItems;
+        buffer.mItems = savedData;
     }
     {
-        u32 savedSize = vector->mUnk_04;
-        vector->mUnk_04 = buffer.mUnk_04;
-        buffer.mUnk_04 = savedSize;
+        u32 savedSize = vector->mCount;
+        vector->mCount = buffer.mCount;
+        buffer.mCount = savedSize;
     }
     ClearAndDestructByteTable(&buffer);
 }
 
 void ReallocateAndAppendPointers(PtrTable *list, u32 count) {
-    Unk020af4e4<Com *> buffer(&list->mUnk_08);
+    GrowBuffer<Com *> buffer(&list->mCapacity);
     u32 newCapacity;
     u32 size;
     Com **data;
     Com **end;
-    newCapacity = list->func_t4(list->mUnk_04 + count - list->mUnk_08);
-    buffer.func_t7_inline(newCapacity, Unk020a9b4cG());
-    buffer.mUnk_10 = list->mUnk_04;
-    Unk020a9b4cG();
-    memset(buffer.mUnk_00 + buffer.mUnk_10 + buffer.mUnk_04, 0, count * 4);
-    buffer.mUnk_04 += count;
-    data = list->mUnk_00;
-    end = data + list->mUnk_04;
-    Unk020a9b4cG();
+    newCapacity = list->ComputeGrownCapacity(list->mCount + count - list->mCapacity);
+    buffer.AllocateBuffer(newCapacity, ArrayTag());
+    buffer.mFrontOffset = list->mCount;
+    ArrayTag();
+    memset(buffer.mItems + buffer.mFrontOffset + buffer.mCount, 0, count * 4);
+    buffer.mCount += count;
+    data = list->mItems;
+    end = data + list->mCount;
+    ArrayTag();
     size = end - data;
-    buffer.mUnk_10 -= size;
-    memcpy(buffer.mUnk_00 + buffer.mUnk_10, data, size * 4);
-    buffer.mUnk_04 += size;
-    Unk020a9b4cG();
-    list->mUnk_04 = 0;
+    buffer.mFrontOffset -= size;
+    memcpy(buffer.mItems + buffer.mFrontOffset, data, size * 4);
+    buffer.mCount += size;
+    ArrayTag();
+    list->mCount = 0;
     {
-        u32 *capacityPtr = &buffer.mUnk_08;
-        u32 savedCapacity = list->mUnk_08;
-        list->mUnk_08 = *capacityPtr;
+        u32 *capacityPtr = &buffer.mCapacity;
+        u32 savedCapacity = list->mCapacity;
+        list->mCapacity = *capacityPtr;
         *capacityPtr = savedCapacity;
     }
     {
-        Com **savedData = list->mUnk_00;
-        list->mUnk_00 = buffer.mUnk_00;
-        buffer.mUnk_00 = savedData;
+        Com **savedData = list->mItems;
+        list->mItems = buffer.mItems;
+        buffer.mItems = savedData;
     }
     {
-        u32 savedSize = list->mUnk_04;
-        list->mUnk_04 = buffer.mUnk_04;
-        buffer.mUnk_04 = savedSize;
+        u32 savedSize = list->mCount;
+        list->mCount = buffer.mCount;
+        buffer.mCount = savedSize;
     }
 }
 
-void AppendZeroBytes(Unk020fc4f4A *vector, u32 count, Unk020fc4f4G tag) {
+void AppendZeroBytes(ByteTable *vector, u32 count, ByteTableTag tag) {
     u8 tagStorage[4];
     u32 extraCount;
-    if (count > vector->mUnk_08 || vector->mUnk_04 > vector->mUnk_08 - count) {
-        extraCount = vector->mUnk_04 + count - vector->mUnk_08;
+    if (count > vector->mCapacity || vector->mCount > vector->mCapacity - count) {
+        extraCount = vector->mCount + count - vector->mCapacity;
         __clear(&tagStorage[0], 1);
         ComputeByteTableCapacity(vector, extraCount);
     } else {
-        memset(vector->mUnk_00 + vector->mUnk_04, 0, count);
-        vector->mUnk_04 += count;
+        memset(vector->mItems + vector->mCount, 0, count);
+        vector->mCount += count;
         return;
     }
     ReallocateAndAppendBytes(vector, count);
 }
 
-Unk020fc4f4A *DestructStaffrollByteTable(Unk020fc4f4A *vector) {
+ByteTable *DestructStaffrollByteTable(ByteTable *vector) {
     u32 size;
     u8 tag;
-    size = vector->mUnk_04;
+    size = vector->mCount;
     __clear(&tag, 1);
-    vector->mUnk_04 = vector->mUnk_04 - size;
-    if (vector->mUnk_00 != 0) {
-        ::operator delete(vector->mUnk_00);
+    vector->mCount = vector->mCount - size;
+    if (vector->mItems != 0) {
+        ::operator delete(vector->mItems);
     }
     return vector;
 }
 
-void AppendNullPointers(PtrTable *list, u32 count, Unk020fc4f4G tag) {
+void AppendNullPointers(PtrTable *list, u32 count, ByteTableTag tag) {
     u8 tagStorage[4];
     u32 extraCount;
-    if (count > list->mUnk_08 || list->mUnk_04 > list->mUnk_08 - count) {
-        extraCount = list->mUnk_04 + count - list->mUnk_08;
+    if (count > list->mCapacity || list->mCount > list->mCapacity - count) {
+        extraCount = list->mCount + count - list->mCapacity;
         __clear(&tagStorage[0], 1);
-        list->func_t4(extraCount);
+        list->ComputeGrownCapacity(extraCount);
     } else {
-        memset(list->mUnk_00 + list->mUnk_04, 0, count * 4);
-        list->mUnk_04 += count;
+        memset(list->mItems + list->mCount, 0, count * 4);
+        list->mCount += count;
         return;
     }
     ReallocateAndAppendPointers(list, count);
@@ -510,65 +510,65 @@ void StaffrollGlyph::UpdateStaffrollGlyph(s32 touchX, s32 touchY, u32 isPressed,
 }
 
 StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
-    Unk020fc4f4G tags[9];
+    ByteTableTag tags[9];
     char path[67];
-    Unk020fc4f4A *screenBuffer;
-    Unk020fc4f4A *paletteBuffer;
+    ByteTable *screenBuffer;
+    ByteTable *paletteBuffer;
     CompressibleFile charFile;
     CompressibleFile paletteFile;
     CompressibleFile screenFile;
     u32 size;
     u32 oldSize;
-    back->mChars.mUnk_00 = 0;
-    back->mChars.mUnk_04 = 0;
-    back->mChars.mUnk_08 = 0;
-    back->mScreenMap.mUnk_00 = 0;
+    back->mChars.mItems = 0;
+    back->mChars.mCount = 0;
+    back->mChars.mCapacity = 0;
+    back->mScreenMap.mItems = 0;
     screenBuffer = &back->mScreenMap;
-    screenBuffer->mUnk_04 = 0;
-    screenBuffer->mUnk_08 = 0;
-    back->mPalette.mUnk_00 = 0;
+    screenBuffer->mCount = 0;
+    screenBuffer->mCapacity = 0;
+    back->mPalette.mItems = 0;
     paletteBuffer = &back->mPalette;
-    paletteBuffer->mUnk_04 = 0;
-    paletteBuffer->mUnk_08 = 0;
+    paletteBuffer->mCount = 0;
+    paletteBuffer->mCapacity = 0;
     sprintf(path, "/staffroll/staffroll_back%02d_c", numberOrSize);
     InitAndOpenFile(&charFile, path);
     size = RoundUpToWord(GetFileDataSize(&charFile));
-    tags[3] = *(Unk020fc4f4G *) __clear(&tags[0], 1);
-    oldSize = back->mChars.mUnk_04;
+    tags[3] = *(ByteTableTag *) __clear(&tags[0], 1);
+    oldSize = back->mChars.mCount;
     if (size > oldSize) {
         AppendZeroBytes(&back->mChars, size - oldSize, tags[3]);
     } else if (size < oldSize) {
         __clear(&tags[6], 1);
-        back->mChars.mUnk_04 = back->mChars.mUnk_04 - (oldSize - size);
+        back->mChars.mCount = back->mChars.mCount - (oldSize - size);
     }
-    ReadFileData(&charFile, back->mChars.mUnk_00, 0);
-    DC_FlushRange(back->mChars.mUnk_00, back->mChars.mUnk_04);
+    ReadFileData(&charFile, back->mChars.mItems, 0);
+    DC_FlushRange(back->mChars.mItems, back->mChars.mCount);
     sprintf(path, "/staffroll/staffroll_back%02d_p", numberOrSize);
     InitAndOpenFile(&paletteFile, path);
     size = RoundUpToWord(GetFileDataSize(&paletteFile));
-    tags[4] = *(Unk020fc4f4G *) __clear(&tags[1], 1);
-    oldSize = back->mPalette.mUnk_04;
+    tags[4] = *(ByteTableTag *) __clear(&tags[1], 1);
+    oldSize = back->mPalette.mCount;
     if (size > oldSize) {
         AppendZeroBytes(&back->mPalette, size - oldSize, tags[4]);
     } else if (size < oldSize) {
         __clear(&tags[7], 1);
-        back->mPalette.mUnk_04 = back->mPalette.mUnk_04 - (oldSize - size);
+        back->mPalette.mCount = back->mPalette.mCount - (oldSize - size);
     }
-    ReadFileData(&paletteFile, back->mPalette.mUnk_00, 0);
-    DC_FlushRange(back->mPalette.mUnk_00, back->mPalette.mUnk_04);
+    ReadFileData(&paletteFile, back->mPalette.mItems, 0);
+    DC_FlushRange(back->mPalette.mItems, back->mPalette.mCount);
     sprintf(path, "/staffroll/staffroll_back%02d_s", numberOrSize);
     InitAndOpenFile(&screenFile, path);
     numberOrSize = RoundUpToWord(GetFileDataSize(&screenFile));
-    tags[5] = *(Unk020fc4f4G *) __clear(&tags[2], 1);
-    size = back->mScreenMap.mUnk_04;
+    tags[5] = *(ByteTableTag *) __clear(&tags[2], 1);
+    size = back->mScreenMap.mCount;
     if (numberOrSize > size) {
         AppendZeroBytes(&back->mScreenMap, numberOrSize - size, tags[5]);
     } else if (numberOrSize < size) {
         __clear(&tags[8], 1);
-        back->mScreenMap.mUnk_04 = back->mScreenMap.mUnk_04 - (size - numberOrSize);
+        back->mScreenMap.mCount = back->mScreenMap.mCount - (size - numberOrSize);
     }
-    ReadFileData(&screenFile, back->mScreenMap.mUnk_00, 0);
-    DC_FlushRange(back->mScreenMap.mUnk_00, back->mScreenMap.mUnk_04);
+    ReadFileData(&screenFile, back->mScreenMap.mItems, 0);
+    DC_FlushRange(back->mScreenMap.mItems, back->mScreenMap.mCount);
     if (IsFileOpen(&screenFile) != 0) {
         FS_CloseFile(&screenFile);
     }
@@ -582,9 +582,9 @@ StaffrollBack *InitStaffrollBack(StaffrollBack *back, u32 numberOrSize) {
 }
 
 void StaffrollBack::QueueStaffrollBack() {
-    QueueCallThreeArgs(gCallQueue, 63, (s32) mChars.mUnk_00, 0, mChars.mUnk_04);
-    QueueCallThreeArgs(gCallQueue, 54, (s32) mPalette.mUnk_00, 0, mPalette.mUnk_04);
-    QueueCallThreeArgs(gCallQueue, 57, (s32) mScreenMap.mUnk_00, 0, mScreenMap.mUnk_04);
+    QueueCallThreeArgs(gCallQueue, 63, (s32) mChars.mItems, 0, mChars.mCount);
+    QueueCallThreeArgs(gCallQueue, 54, (s32) mPalette.mItems, 0, mPalette.mCount);
+    QueueCallThreeArgs(gCallQueue, 57, (s32) mScreenMap.mItems, 0, mScreenMap.mCount);
 }
 
 void ConstructStaffrollGlyph(StaffrollGlyph *glyph) {
@@ -652,7 +652,7 @@ static inline void PrintStaffrollChar(TextPrinter *printer, u32 character) {
 }
 
 ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
-    Unk020fc4f4G fillValues[3];
+    ByteTableTag fillValues[3];
     u32 *data;
     void *nameData;
     u16 **postTable;
@@ -672,8 +672,8 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     s16 y;
     s16 partX;
     u16 charCode;
-    mBottomOam = (Unk020fa8b0A *) AllocBlock(0x400);
-    mTopOam = (Unk020fa8b0A *) AllocBlock(0x400);
+    mBottomOam = (OamEntry *) AllocBlock(0x400);
+    mTopOam = (OamEntry *) AllocBlock(0x400);
     gModeStaffroll = this;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     QueueClearVideoMemory(*this);
@@ -746,16 +746,16 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
         s32 scaledCos = cosine >> 4;
         s32 negatedSin = -sine >> 4;
         s32 scaledSin = sine >> 4;
-        Unk020fa8b0A *oam = mBottomOam + i;
-        oam[0].mUnk_06 = scaledCos;
-        oam[1].mUnk_06 = negatedSin;
-        oam[2].mUnk_06 = scaledSin;
-        oam[3].mUnk_06 = scaledCos;
+        OamEntry *oam = mBottomOam + i;
+        oam[0].mAffineParam = scaledCos;
+        oam[1].mAffineParam = negatedSin;
+        oam[2].mAffineParam = scaledSin;
+        oam[3].mAffineParam = scaledCos;
         oam = mTopOam + i;
-        oam[0].mUnk_06 = scaledCos;
-        oam[1].mUnk_06 = negatedSin;
-        oam[2].mUnk_06 = scaledSin;
-        oam[3].mUnk_06 = scaledCos;
+        oam[0].mAffineParam = scaledCos;
+        oam[1].mAffineParam = negatedSin;
+        oam[2].mAffineParam = scaledSin;
+        oam[3].mAffineParam = scaledCos;
     }
     VBlankIntrWait();
     InitAndOpenFile(&frameFile, "/staffroll/staffroll_frame_t");
@@ -881,20 +881,20 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     if (IsFileOpen(&nameFile) != 0) {
         FS_CloseFile(&nameFile);
     }
-    fillValues[1] = *(Unk020fc4f4G *) __clear(&fillValues[0], 1);
-    length = mBacks.mUnk_04;
+    fillValues[1] = *(ByteTableTag *) __clear(&fillValues[0], 1);
+    length = mBacks.mCount;
     if (length < STAFFROLL_BACK_COUNT) {
         AppendNullPointers(&mBacks, STAFFROLL_BACK_COUNT - length, fillValues[1]);
     } else if (length > STAFFROLL_BACK_COUNT) {
         __clear(&fillValues[2], 1);
-        mBacks.mUnk_04 = mBacks.mUnk_04 - (length - STAFFROLL_BACK_COUNT);
+        mBacks.mCount = mBacks.mCount - (length - STAFFROLL_BACK_COUNT);
     }
     for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
         StaffrollBack *back = new StaffrollBack;
         if (back != 0) {
             back = InitStaffrollBack(back, i);
         }
-        mBacks.mUnk_00[i] = (Com *) back;
+        mBacks.mItems[i] = (Com *) back;
     }
     VBlankIntrWait();
     GX_DispOn();
@@ -923,7 +923,7 @@ ModeStaffroll::~ModeStaffroll() {
     u32 i;
     StaffrollBack *back;
     for (i = 0; i < STAFFROLL_BACK_COUNT; i++) {
-        back = (StaffrollBack *) mBacks.mUnk_00[i];
+        back = (StaffrollBack *) mBacks.mItems[i];
         if (back != 0) {
             DestructStaffrollByteTable(&back->mPalette);
             DestructStaffrollByteTable(&back->mScreenMap);
@@ -1033,7 +1033,7 @@ void ModeStaffroll::DrawMode() {
     if (mStaffrollFrames >= STAFFROLL_BACK_FRAME && mStaffrollFrames < STAFFROLL_END_FRAME) {
         backFrames = mStaffrollFrames - STAFFROLL_BACK_FRAME;
         if (backFrames % STAFFROLL_BACK_FRAME_COUNT == 0) {
-            ((StaffrollBack *) mBacks.mUnk_00[backFrames / STAFFROLL_BACK_FRAME_COUNT])->QueueStaffrollBack();
+            ((StaffrollBack *) mBacks.mItems[backFrames / STAFFROLL_BACK_FRAME_COUNT])->QueueStaffrollBack();
         }
     }
     if (mStaffrollFrames >= STAFFROLL_END_FRAME && mStaffrollFrames < STAFFROLL_EXIT_FRAME) {
@@ -1051,30 +1051,30 @@ s32 StaffrollGlyph::GetDrawY() {
     return mY + (mOffsetY >> 12);
 }
 
-void Unk020fa8b0A::SetOamEntry(s16 x, s16 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set, u32 attrBits,
-                                       u32 sizeBits, u32 flag13Set, u32 tile, u32 palette, u32 matrixIndex) {
+void OamEntry::SetOamEntry(s16 x, s16 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set, u32 attrBits, u32 sizeBits,
+                           u32 flag13Set, u32 tile, u32 palette, u32 matrixIndex) {
     if (attrBits == 0x100 || attrBits == 0x300) {
         if (attr0Bits == 3) {
-            mUnk_00 =
+            mAttrs =
                 attrBits | ((sizeBits | ((((y & 0xff) | (matrixIndex << 25)) | (attr0Bits << 10)) | (flag2Set << 12))) |
                             ((x & 0x1ff) << 16));
         } else {
-            mUnk_00 = attrBits |
-                      ((sizeBits | ((((y & 0xff) | ((matrixIndex << 25) | (flag13Set << 13))) | (attr0Bits << 10)) |
-                                    (flag2Set << 12))) |
-                       ((x & 0x1ff) << 16));
+            mAttrs = attrBits |
+                     ((sizeBits | ((((y & 0xff) | ((matrixIndex << 25) | (flag13Set << 13))) | (attr0Bits << 10)) |
+                                   (flag2Set << 12))) |
+                      ((x & 0x1ff) << 16));
         }
     } else {
         if (attr0Bits == 3) {
-            mUnk_00 =
+            mAttrs =
                 attrBits | ((sizeBits | ((((y & 0xff) | (attr0Bits << 10))) | (flag2Set << 12))) | ((x & 0x1ff) << 16));
         } else {
-            mUnk_00 =
+            mAttrs =
                 attrBits | ((sizeBits | ((((y & 0xff) | (flag13Set << 13)) | (attr0Bits << 10)) | (flag2Set << 12))) |
                             ((x & 0x1ff) << 16));
         }
     }
-    mUnk_04 = tile | (attr2Bits << 10) | (palette << 12);
+    mTileAndPalette = tile | (attr2Bits << 10) | (palette << 12);
 }
 
 void ModeStaffrollVBlank() {
@@ -1095,45 +1095,45 @@ void ModeStaffrollVBlank() {
         if (glyph->mIsPinned == 0) {
             y = glyph->mY + (glyph->mOffsetY >> 12);
             if (416 - scrollY + y >= 0 && 384 - scrollY + y <= 192 && topCount < 128) {
-                Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
+                OamEntry *oamEntry = &gModeStaffroll->mTopOam[topCount++];
                 s32 glyphX = glyph->GetDrawX();
                 s32 glyphY = glyph->GetDrawY();
-                oamEntry->SetOamEntry(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
-                                              glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
+                oamEntry->SetOamEntry(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0, glyph->mCharCode - 32,
+                                      0, (glyph->mAngle >> 7) & 31);
             }
         } else {
             y = glyph->mY + (glyph->mOffsetY >> 12);
             if (384 - scrollY + y <= 192 && topCount < 128) {
                 if (y + 384 - scrollY > 66) {
-                    Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
+                    OamEntry *oamEntry = &gModeStaffroll->mTopOam[topCount++];
                     s32 glyphX = glyph->GetDrawX();
                     s32 glyphY = glyph->GetDrawY();
                     oamEntry->SetOamEntry(glyphX, 384 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
-                                                  glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
+                                          glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
                 } else {
-                    Unk020fa8b0A *oamEntry = &gModeStaffroll->mTopOam[topCount++];
+                    OamEntry *oamEntry = &gModeStaffroll->mTopOam[topCount++];
                     s32 glyphX = glyph->GetDrawX();
                     s32 glyphY = glyph->GetDrawY();
-                    oamEntry->SetOamEntry(glyphX, 66 - y + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
-                                                  glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
+                    oamEntry->SetOamEntry(glyphX, 66 - y + glyphY, 0, 0, 0, 0x300, 0x8000, 0, glyph->mCharCode - 32, 0,
+                                          (glyph->mAngle >> 7) & 31);
                 }
             }
         }
         y = glyph->mY + (glyph->mOffsetY >> 12);
         if (408 - scrollY + y >= 192 && 384 - scrollY + y <= 384 && bottomCount < 128) {
-            Unk020fa8b0A *oamEntry = &gModeStaffroll->mBottomOam[bottomCount++];
+            OamEntry *oamEntry = &gModeStaffroll->mBottomOam[bottomCount++];
             s32 glyphX = glyph->GetDrawX();
             s32 glyphY = glyph->GetDrawY();
-            oamEntry->SetOamEntry(glyphX, 192 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0,
-                                          glyph->mCharCode - 32, 0, (glyph->mAngle >> 7) & 31);
+            oamEntry->SetOamEntry(glyphX, 192 - scrollY + glyphY, 0, 0, 0, 0x300, 0x8000, 0, glyph->mCharCode - 32, 0,
+                                  (glyph->mAngle >> 7) & 31);
         }
     }
     for (; bottomCount < 128; bottomCount++) {
-        gModeStaffroll->mBottomOam[bottomCount].mUnk_00 =
-            (gModeStaffroll->mBottomOam[bottomCount].mUnk_00 & 0xc1fffcff) | 0x200;
+        gModeStaffroll->mBottomOam[bottomCount].mAttrs =
+            (gModeStaffroll->mBottomOam[bottomCount].mAttrs & 0xc1fffcff) | 0x200;
     }
     for (; topCount < 128; topCount++) {
-        gModeStaffroll->mTopOam[topCount].mUnk_00 = (gModeStaffroll->mTopOam[topCount].mUnk_00 & 0xc1fffcff) | 0x200;
+        gModeStaffroll->mTopOam[topCount].mAttrs = (gModeStaffroll->mTopOam[topCount].mAttrs & 0xc1fffcff) | 0x200;
     }
     if (frames == STAFFROLL_END_FRAME) {
         reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;

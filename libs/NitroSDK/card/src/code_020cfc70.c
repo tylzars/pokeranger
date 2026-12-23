@@ -108,8 +108,8 @@ void RunCardBackupRequest(void *v) {
     }
 }
 
-u32 StartCardBackupRequest(u32 src, u32 dst, u32 size, void (*callback)(void *), void *callbackArg, u32 isAsync, u32 reqType,
-                  u32 reqRetry, u32 reqMode) {
+u32 StartCardBackupRequest(u32 src, u32 dst, u32 size, void (*callback)(void *), void *callbackArg, u32 isAsync,
+                           u32 reqType, u32 reqRetry, u32 reqMode) {
     CARDiCommon *const common = &gAccessState;
     u32 enabled;
 

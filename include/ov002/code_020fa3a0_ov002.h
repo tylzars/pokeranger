@@ -746,7 +746,7 @@ public:
     virtual s32 OnTouchDown(s32 b, TPTarget *c0);
     void UpdateHpGaugeSlide();
     void SetHpGaugeShowRequested(u8 b);
-    void func_ov002_02106e98(u8 b);
+    void SetHpGaugeHideRequestedByFreeze(u8 b);
     void SetHpGaugeHideRequested(u8 b);
     void ClearHpGaugeHidden();
     s32 IsFieldDetailMenuOpen(u8 b);
@@ -812,7 +812,7 @@ public:
     /* b99a */ u8 mMenuSaveEnabled;
     /* b99b */ u8 mHpGaugeHidden;
     /* b99c */ u8 mHpGaugeHideRequested;
-    /* b99d */ u8 mUnk_b99d;
+    /* b99d */ u8 mHpGaugeHideRequestedByFreeze;
     /* b99e */ u8 mHpGaugeShowRequested;
     /* b99f */ u8 mHpGaugeEnabled;
     /* b9a0 */ u8 mHpGaugeShowNowRequested;

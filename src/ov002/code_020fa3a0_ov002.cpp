@@ -577,8 +577,8 @@ ModeField::ModeField()
     : mMissionState(0), mMenuOpenMode(0), mCurrentSoundSeqId(-0x10000), mBaseSoundSeqId(-0x10000),
       mOverrideSoundSeqId(-0x10000), mHoldBaseSoundSeq(0), mMapFrozen(0), mMapUpdateFrozen(0), mExitRequested(0),
       mMessagesDisabled(0), mTouchDragDisabled(0), mMenuSaveEnabled(1), mHpGaugeHidden(0), mHpGaugeHideRequested(0),
-      mUnk_b99d(0), mHpGaugeShowRequested(0), mHpGaugeEnabled(0), mHpGaugeShowNowRequested(0), mHpGaugeShowTimer(0),
-      mFreezeFlags(0), mSaveData(0), mTelop(0) {
+      mHpGaugeHideRequestedByFreeze(0), mHpGaugeShowRequested(0), mHpGaugeEnabled(0), mHpGaugeShowNowRequested(0),
+      mHpGaugeShowTimer(0), mFreezeFlags(0), mSaveData(0), mTelop(0) {
     s32 *gameDataWords = &gGameData->mUnk_7448;
     gameDataWords[0] = gameDataWords[6];
     gameDataWords[1] = gameDataWords[7];
@@ -2669,7 +2669,7 @@ void ModeField::ClearFreezeFlags() {
 
 BOOL ModeField::SetFreezeFlag4(s32 enable) {
     if (enable != 0) {
-        func_ov002_02106e98(1);
+        SetHpGaugeHideRequestedByFreeze(1);
         mPlayers[0]->SetEnabledFlag32(0);
         gModeMgr->SetPlayerPriorityLimitRaised(gGameData->mLocalPlayerIndex, 0);
         if ((mFreezeFlags & 4) == 0) {
@@ -2686,7 +2686,7 @@ BOOL ModeField::SetFreezeFlag4(s32 enable) {
             mPlayers[0]->RequestAllStopFollowing();
         }
     } else {
-        func_ov002_02106e98(0);
+        SetHpGaugeHideRequestedByFreeze(0);
         mPlayers[0]->SetEnabledFlag32(1);
         gModeMgr->SetPlayerPriorityLimitRaised(gGameData->mLocalPlayerIndex, 1);
         ClearAllCharacterOutlines(gCharacterMgr);
@@ -3550,8 +3550,8 @@ void ModeField::SetHpGaugeHideRequested(u8 requested) {
     mHpGaugeHideRequested = requested;
 }
 
-void ModeField::func_ov002_02106e98(u8 requested) {
-    mUnk_b99d = requested;
+void ModeField::SetHpGaugeHideRequestedByFreeze(u8 requested) {
+    mHpGaugeHideRequestedByFreeze = requested;
 }
 
 void ModeField::SetHpGaugeShowRequested(u8 requested) {
@@ -3585,7 +3585,7 @@ void ModeField::UpdateHpGaugeSlide() {
     if (mHpGaugeHideRequested != 0) {
         hideOrSlideState = 1;
     }
-    if (mUnk_b99d != 0) {
+    if (mHpGaugeHideRequestedByFreeze != 0) {
         hideOrSlideState = 1;
     }
     if (mHpGaugeShowRequested != 0) {
@@ -7226,7 +7226,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 40);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
                 StartSubFadeToBlack(fieldPlayer->mModeField, 60);
-                fieldPlayer->mModeField->func_ov002_02106e98(1);
+                fieldPlayer->mModeField->SetHpGaugeHideRequestedByFreeze(1);
                 fieldPlayer->mModeField->StopCurrentSoundSeq(40);
                 fieldPlayer->mStep = 1;
                 break;
@@ -7253,7 +7253,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 SetMapFgmFade(fieldPlayer->mMap, MAP_FGM_FADE_STATE_OUT, 40);
                 SetMapBlackCover(fieldPlayer->mMap, 1, 60);
                 StartSubFadeToBlack(fieldPlayer->mModeField, 60);
-                fieldPlayer->mModeField->func_ov002_02106e98(1);
+                fieldPlayer->mModeField->SetHpGaugeHideRequestedByFreeze(1);
                 fieldPlayer->mModeField->StopCurrentSoundSeq(40);
                 fieldPlayer->mStep = 1;
                 break;

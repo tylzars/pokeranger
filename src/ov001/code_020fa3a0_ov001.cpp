@@ -174,30 +174,30 @@ ModeWarning::ModeWarning() {
     VBlankIntrWait();
     InitAndOpenFile(&charsFile, "/title/warning_c.dat");
     {
-        Unk020af304<u8> chars((GetFileDataSize(&charsFile) + 15) & ~15);
-        ReadFileData(&charsFile, chars.mUnk_00, 0);
-        DC_FlushRange(chars.mUnk_00, chars.mUnk_04);
-        LoadBG0CharSub(chars.mUnk_00, 0, chars.mUnk_04);
+        ZeroedTable<u8> chars((GetFileDataSize(&charsFile) + 15) & ~15);
+        ReadFileData(&charsFile, chars.mItems, 0);
+        DC_FlushRange(chars.mItems, chars.mCount);
+        LoadBG0CharSub(chars.mItems, 0, chars.mCount);
     }
     if (IsFileOpen(&charsFile) != 0) {
         FS_CloseFile(&charsFile);
     }
     InitAndOpenFile(&paletteFile, "/title/warning_p.dat");
     {
-        Unk020af304<u8> palette((GetFileDataSize(&paletteFile) + 15) & ~15);
-        ReadFileData(&paletteFile, palette.mUnk_00, 0);
-        DC_FlushRange(palette.mUnk_00, palette.mUnk_04);
-        GXS_LoadBGPltt(palette.mUnk_00, 0, palette.mUnk_04);
+        ZeroedTable<u8> palette((GetFileDataSize(&paletteFile) + 15) & ~15);
+        ReadFileData(&paletteFile, palette.mItems, 0);
+        DC_FlushRange(palette.mItems, palette.mCount);
+        GXS_LoadBGPltt(palette.mItems, 0, palette.mCount);
     }
     if (IsFileOpen(&paletteFile) != 0) {
         FS_CloseFile(&paletteFile);
     }
     InitAndOpenFile(&screenFile, "/title/warning_s.dat");
     {
-        Unk020af304<u8> screenMap((GetFileDataSize(&screenFile) + 15) & ~15);
-        ReadFileData(&screenFile, screenMap.mUnk_00, 0);
-        DC_FlushRange(screenMap.mUnk_00, screenMap.mUnk_04);
-        LoadBG0ScrSub(screenMap.mUnk_00, 0, screenMap.mUnk_04);
+        ZeroedTable<u8> screenMap((GetFileDataSize(&screenFile) + 15) & ~15);
+        ReadFileData(&screenFile, screenMap.mItems, 0);
+        DC_FlushRange(screenMap.mItems, screenMap.mCount);
+        LoadBG0ScrSub(screenMap.mItems, 0, screenMap.mCount);
     }
     if (IsFileOpen(&screenFile) != 0) {
         FS_CloseFile(&screenFile);

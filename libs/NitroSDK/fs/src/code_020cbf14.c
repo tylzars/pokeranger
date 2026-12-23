@@ -37,8 +37,8 @@ void FSi_InitRom(u32 dmaNo) {
         SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
         LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, ReadDummyCallback, WriteDummyCallback);
     } else {
-        const CARDRomRegion *const v1 = func_0206a820_inline1();
-        const CARDRomRegion *const v2 = func_0206a820_inline2();
+        const CARDRomRegion *const v1 = GetNameTableRegion();
+        const CARDRomRegion *const v2 = GetFileTableRegion();
         SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, 0x602);
         if (v1->mOffset == (void *) -1 || v1->mOffset == 0 || v2->mOffset == (void *) -1 || v2->mOffset == 0) {
             return;

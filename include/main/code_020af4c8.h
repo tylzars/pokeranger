@@ -2,157 +2,157 @@
 
 #include "main/code_020af21c.h"
 
-template <bool B> void Unk020af4c8<B>::func_t9() {
-    func_020af4c8_inline("vector length error");
+template <bool B> void ArrayLengthError<B>::Report() {
+    ReportFatalError("vector length error");
 }
 
-template <class T> void Unk020af304B<T>::func_t5(u32 n, Unk020a9b4cG c) {
-    if (n > func_020af418_inline()) {
-        Unk020af4c8<true>::func_t9();
+template <class T> void TableStorage<T>::AllocateStorage(u32 n, ArrayTag c) {
+    if (n > GetMaxCount()) {
+        ArrayLengthError<true>::Report();
     }
-    T *d = Unk020af48c<T>::func_t8_inline(n);
-    this->mUnk_00 = d;
-    this->mUnk_08 = n;
+    T *d = ArrayMemory<T>::Allocate(n);
+    this->mItems = d;
+    this->mCapacity = n;
 }
 
-template <class T> void Unk020af304B<T>::func_t6(u32 n) {
+template <class T> void TableStorage<T>::AppendZeros(u32 n) {
     if (n != 0) {
-        func_t5(n, Unk020a9b4cG());
-        Unk020a9b4cG();
-        Unk020af48c<T>::func_t6_inline(this->mUnk_00 + this->mUnk_04, n);
-        this->mUnk_04 += n;
+        AllocateStorage(n, ArrayTag());
+        ArrayTag();
+        ArrayMemory<T>::FillWithZeros(this->mItems + this->mCount, n);
+        this->mCount += n;
     }
 }
 
-template <class T> Unk020af304B<T>::~Unk020af304B() {
-    u32 n = mUnk_04;
-    Unk020a9b4cG();
-    mUnk_04 -= n;
-    if (mUnk_00 != 0) {
-        ::operator delete(mUnk_00);
+template <class T> TableStorage<T>::~TableStorage() {
+    u32 n = mCount;
+    ArrayTag();
+    mCount -= n;
+    if (mItems != 0) {
+        ::operator delete(mItems);
     }
 }
 
-template <class T> Unk020af4f4<T>::~Unk020af4f4() {
-    u32 n = mUnk_04;
-    Unk020a9b4cG();
-    mUnk_04 -= n;
-    if (mUnk_00 != 0) {
-        ::operator delete(mUnk_00);
+template <class T> GrowBufferBase<T>::~GrowBufferBase() {
+    u32 n = mCount;
+    ArrayTag();
+    mCount -= n;
+    if (mItems != 0) {
+        ::operator delete(mItems);
     }
 }
 
-template <class T> void Unk020af4f4<T>::func_t7(u32 n, Unk020a9b4cG c) {
-    if (n > func_020af418_inline()) {
-        Unk020af4c8<true>::func_t9();
+template <class T> void GrowBufferBase<T>::AllocateBufferStorage(u32 n, ArrayTag c) {
+    if (n > GetMaxCount()) {
+        ArrayLengthError<true>::Report();
     }
-    T *d = Unk020af48c<T>::func_t8_inline(n);
-    this->mUnk_00 = d;
-    this->mUnk_08 = n;
+    T *d = ArrayMemory<T>::Allocate(n);
+    this->mItems = d;
+    this->mCapacity = n;
 }
 
-template <class T> Unk020af4e4<T>::~Unk020af4e4() {
-    this->mUnk_04 = 0;
+template <class T> GrowBuffer<T>::~GrowBuffer() {
+    this->mCount = 0;
 }
 
-template <class T> Unk020af21c<T>::~Unk020af21c() {
-    func_020aef80_inline();
-    if (mUnk_00 != 0) {
-        Unk020af48c<T>::func_020af21c_inline(mUnk_00);
+template <class T> GrowingArray<T>::~GrowingArray() {
+    Clear();
+    if (mItems != 0) {
+        ArrayMemory<T>::Free(mItems);
     }
 }
 
-template <class T> void Unk020af21c<T>::func_t1(const T &a, Unk020a9b4cG c) {
-    func_020af244_inline(1, a);
+template <class T> void GrowingArray<T>::AppendSlow(const T &a, ArrayTag c) {
+    AppendGrowing(1, a);
 }
 
-template <class T> void Unk020af21c<T>::func_t2(u32 n) {
-    Unk020af304C<T> c;
+template <class T> void GrowingArray<T>::Reallocate(u32 n) {
+    TableStorageInit<T> c;
     T *d;
     T *e;
     u32 f;
-    c.func_t5(n, Unk020a9b4cG());
-    d = mUnk_00;
-    e = d + mUnk_04;
-    Unk020a9b4cG();
+    c.AllocateStorage(n, ArrayTag());
+    d = mItems;
+    e = d + mCount;
+    ArrayTag();
     f = e - d;
-    memcpy(c.mUnk_00 + c.mUnk_04, d, f * sizeof(T));
-    c.mUnk_04 += f;
-    Unk020a9b4cG();
-    mUnk_04 = 0;
+    memcpy(c.mItems + c.mCount, d, f * sizeof(T));
+    c.mCount += f;
+    ArrayTag();
+    mCount = 0;
     {
-        u32 *q = &c.mUnk_08;
-        u32 h = mUnk_08;
-        mUnk_08 = *q;
+        u32 *q = &c.mCapacity;
+        u32 h = mCapacity;
+        mCapacity = *q;
         *q = h;
     }
     {
-        T *h = mUnk_00;
-        mUnk_00 = c.mUnk_00;
-        c.mUnk_00 = h;
+        T *h = mItems;
+        mItems = c.mItems;
+        c.mItems = h;
     }
     {
-        u32 h = mUnk_04;
-        mUnk_04 = c.mUnk_04;
-        c.mUnk_04 = h;
+        u32 h = mCount;
+        mCount = c.mCount;
+        c.mCount = h;
     }
 }
 
-template <class T> void Unk020af21c<T>::func_t3(u32 b, const T &c) {
-    Unk020af4e4<T> z(&mUnk_08);
+template <class T> void GrowingArray<T>::GrowAndAppend(u32 b, const T &c) {
+    GrowBuffer<T> z(&mCapacity);
     u32 h;
     u32 j;
     T *k;
     T *l;
     T *d;
     u32 i;
-    h = func_t4(mUnk_04 + b - mUnk_08);
-    z.func_t7_inline(h, Unk020a9b4cG());
-    z.mUnk_10 = mUnk_04;
-    Unk020a9b4cG();
+    h = ComputeGrownCapacity(mCount + b - mCapacity);
+    z.AllocateBuffer(h, ArrayTag());
+    z.mFrontOffset = mCount;
+    ArrayTag();
     i = b;
-    d = z.mUnk_00 + z.mUnk_10 + z.mUnk_04;
+    d = z.mItems + z.mFrontOffset + z.mCount;
     for (; i != 0; i--) {
         *d++ = c;
     }
-    z.mUnk_04 += b;
-    k = mUnk_00;
-    l = k + mUnk_04;
-    Unk020a9b4cG();
+    z.mCount += b;
+    k = mItems;
+    l = k + mCount;
+    ArrayTag();
     j = l - k;
-    z.mUnk_10 -= j;
-    memcpy(z.mUnk_00 + z.mUnk_10, k, j * sizeof(T));
-    z.mUnk_04 += j;
-    Unk020a9b4cG();
-    mUnk_04 = 0;
+    z.mFrontOffset -= j;
+    memcpy(z.mItems + z.mFrontOffset, k, j * sizeof(T));
+    z.mCount += j;
+    ArrayTag();
+    mCount = 0;
     {
-        u32 *q = &z.mUnk_08;
-        u32 n = mUnk_08;
-        mUnk_08 = *q;
+        u32 *q = &z.mCapacity;
+        u32 n = mCapacity;
+        mCapacity = *q;
         *q = n;
     }
     {
-        T *n = mUnk_00;
-        mUnk_00 = z.mUnk_00;
-        z.mUnk_00 = n;
+        T *n = mItems;
+        mItems = z.mItems;
+        z.mItems = n;
     }
     {
-        u32 n = mUnk_04;
-        mUnk_04 = z.mUnk_04;
-        z.mUnk_04 = n;
+        u32 n = mCount;
+        mCount = z.mCount;
+        z.mCount = n;
     }
 }
 
-template <class T> u32 Unk020af21c<T>::func_t4(u32 b) {
-    u32 c = mUnk_08;
-    if (b > func_020af418_inline() - c) {
-        Unk020af4c8<true>::func_t9();
+template <class T> u32 GrowingArray<T>::ComputeGrownCapacity(u32 b) {
+    u32 c = mCapacity;
+    if (b > GetMaxCount() - c) {
+        ArrayLengthError<true>::Report();
     }
-    if (c < func_020af418_inline() / 3) {
-        return c + func_020af418_inline2((c + 1) * 3 / 5, b);
+    if (c < GetMaxCount() / 3) {
+        return c + GetLarger((c + 1) * 3 / 5, b);
     }
-    if (c < func_020af418_inline() / 3 * 2) {
-        return c + func_020af418_inline2((c + 1) >> 1, b);
+    if (c < GetMaxCount() / 3 * 2) {
+        return c + GetLarger((c + 1) >> 1, b);
     }
-    return func_020af418_inline();
+    return GetMaxCount();
 }

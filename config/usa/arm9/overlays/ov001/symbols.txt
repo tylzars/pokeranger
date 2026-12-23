@@ -14,9 +14,9 @@ _ZN11ModeWarning5StateD1Ev kind:function(thumb,size=0xc) addr:0x020faa04 weak
 _ZN6State06UpdateEv kind:function(thumb,size=0x78) addr:0x020faa10 weak
 _ZN6State16UpdateEv kind:function(thumb,size=0x8c) addr:0x020faa88 weak
 _ZN6State26UpdateEv kind:function(thumb,size=0x44) addr:0x020fab14 weak
-_ZN12Unk020af304BIhED2Ev kind:function(thumb,size=0x26) addr:0x020fab58 weak
-_ZN12Unk020af304BIhE7func_t6Ej kind:function(thumb,size=0x52) addr:0x020fab80 weak
-_ZN12Unk020af304BIhE7func_t5Ej12Unk020a9b4cG kind:function(thumb,size=0x2c) addr:0x020fabd4 weak
+_ZN12TableStorageIhED2Ev kind:function(thumb,size=0x26) addr:0x020fab58 weak
+_ZN12TableStorageIhE11AppendZerosEj kind:function(thumb,size=0x52) addr:0x020fab80 weak
+_ZN12TableStorageIhE15AllocateStorageEj8ArrayTag kind:function(thumb,size=0x2c) addr:0x020fabd4 weak
 _ZN16WarningTitleAnim4DrawEv kind:function(thumb,size=0xc4) addr:0x020fac00
 _Z20DrawWarningTitleFadeis kind:function(thumb,size=0xd8) addr:0x020facc4
 _ZN16WarningTitleAnim6UpdateEv kind:function(thumb,size=0x800) addr:0x020fad9c
@@ -74,7 +74,7 @@ _ZTVN11ModeWarning5StateE kind:data(any) addr:0x020feea4 weak
 data_ov001_020feeac kind:data(any) addr:0x020feeac
 _ZTSN11ModeWarning5StateE kind:data(any) addr:0x020feeb8 weak
 _ZTIN11ModeWarning5StateE kind:data(any) addr:0x020feed0 weak
-_ZZN11Unk020af48cIhE14func_t8_inlineEjEs kind:data(any) addr:0x020feed8 weak
+_ZZN11ArrayMemoryIhE8AllocateEjEs kind:data(any) addr:0x020feed8 weak
 gWarningFadeAlphaMax kind:data(any) addr:0x020feef4 local
 gWarningWaveTexTMax kind:data(any) addr:0x020feef8 local
 gWarningStarDepthMax kind:data(any) addr:0x020feefc local

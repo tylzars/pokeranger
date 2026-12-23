@@ -175,7 +175,7 @@ BOOL AllocStrmPlayerChannels(NNSSndStrmPlayer *player, s32 channelCount, u8 *cha
 extern "C" {
 #endif
 
-void func_020c0930(NNSSndStrmPlayer *player);
+void ReleaseStreamPlayer(NNSSndStrmPlayer *player);
 
 #ifdef __cplusplus
 }
@@ -185,7 +185,7 @@ void func_020c0930(NNSSndStrmPlayer *player);
 extern "C" {
 #endif
 
-void func_020c09a4(NNSSndStrmPlayer *player);
+void ForceStopStream(NNSSndStrmPlayer *player);
 void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps);
 
 #ifdef __cplusplus

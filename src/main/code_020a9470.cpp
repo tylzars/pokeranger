@@ -180,30 +180,30 @@ public:
     /* 5c */ DemoPenPoint mPoint;
     /* 68 */ HSN::HeapExpBuf mHeap;
     /* a0 */ PtrTable mCommands;
-    /* ac */ Unk020aef18D mCurrentCommand;
+    /* ac */ ComPosition mCurrentCommand;
 };
 
 void DemoPenScript::UpdateDemoPenScript() {
-    Unk020aef18D *current;
+    ComPosition *current;
     Com **command;
     Com **end;
     InputMgr *inputMgr;
     s32 keys;
     s32 penDown;
     s32 posY;
-    if (mCurrentCommand.mUnk_00 == mCommands.mUnk_00 + mCommands.mUnk_04) {
+    if (mCurrentCommand.mPosition == mCommands.mItems + mCommands.mCount) {
         return;
     }
     gDemoPenScriptFrames = mScriptFrames;
     current = &mCurrentCommand;
     for (;;) {
-        command = mCurrentCommand.mUnk_00;
+        command = mCurrentCommand.mPosition;
         if ((*command)->AdvancePen(mCommandFrames++, &mPoint) == 0) {
             break;
         }
-        end = mCommands.mUnk_00 + mCommands.mUnk_04;
-        current->mUnk_00++;
-        if (mCurrentCommand.mUnk_00 == end) {
+        end = mCommands.mItems + mCommands.mCount;
+        current->mPosition++;
+        if (mCurrentCommand.mPosition == end) {
             return;
         }
         mCommandFrames = 0;
@@ -223,11 +223,11 @@ void DemoPenScript::UpdateDemoPenScript() {
 
 void DemoPenScript::StartDemoPenScript(s32 demoId) {
     RunCallbackOnRange(mCommands.GetPtrTableBegin(), mCommands.GetPtrTableEnd(), ComDeleter());
-    mCommands.func_020aef80_inline();
+    mCommands.Clear();
     HeapSwap heapScope(&mHeap);
     mCommandFrames = 0;
     mScriptFrames = mCommandFrames;
-    mCurrentCommand.mUnk_00 = mCommands.mUnk_00;
+    mCurrentCommand.mPosition = mCommands.mItems;
     switch (demoId) {
         case 0:
             AddHayateDemo(&mPen, &mCommands);
@@ -277,7 +277,7 @@ void DemoPenHandle::StartDemoPenHandle(s32 demoId) {
 }
 
 BOOL DemoPenHandle::IsDemoPenHandleFinished() {
-    if (mScript->mCurrentCommand.mUnk_00 == mScript->mCommands.mUnk_00 + mScript->mCommands.mUnk_04) {
+    if (mScript->mCurrentCommand.mPosition == mScript->mCommands.mItems + mScript->mCommands.mCount) {
         return TRUE;
     }
     return FALSE;

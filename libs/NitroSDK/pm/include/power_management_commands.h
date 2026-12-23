@@ -20,7 +20,7 @@ typedef void (*PMCallback)(u32 result, void *arg);
 
 #define POWER_SWITCH_ARG_ON 1
 
-static inline u32 func_0206ccf0_inline(void) {
+static inline u32 ReadVblankCount(void) {
     return SYSTEM_WORK_PTR->mVblankCount;
 }
 

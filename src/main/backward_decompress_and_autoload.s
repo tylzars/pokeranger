@@ -12,7 +12,7 @@
 MIi_UncompressBackward:
     // r0 = 0: nothing compressed
     cmp r0, #0
-    beq func_02000934_return
+    beq BackwardDecompress_return
     stmfd sp!, {r4, r5, r6, r7}
     // r1 = lengths word, r2 = added size (the 8 bytes before r0)
     ldmdb r0, {r1, r2}
@@ -25,25 +25,25 @@ MIi_UncompressBackward:
     sub r1, r0, r1
     // r4 = the output end, kept for the cache loop
     mov r4, r2
-func_02000934_next_flags:
+BackwardDecompress_next_flags:
     // input used up: done
     cmp r3, r1
-    ble func_02000934_flush_cache
+    ble BackwardDecompress_flush_cache
     // r5 = the next flag byte (read backwards), r6 = its 8 blocks
     ldrb r5, [r3, #-1]!
     mov r6, #8
-func_02000934_next_block:
+BackwardDecompress_next_block:
     // the 8 blocks of this flag byte done: read the next flag byte
     subs r6, r6, #1
-    blt func_02000934_next_flags
+    blt BackwardDecompress_next_flags
     // flag bit 7 set: a match
     tst r5, #128
-    bne func_02000934_match
+    bne BackwardDecompress_match
     // flag bit 7 clear: copy one literal byte, backwards
     ldrb r0, [r3, #-1]!
     strb r0, [r2, #-1]!
-    b func_02000934_block_done
-func_02000934_match:
+    b BackwardDecompress_block_done
+BackwardDecompress_match:
     // ip = the high byte, r7 = high << 8 | low byte
     ldrb ip, [r3, #-1]!
     ldrb r7, [r3, #-1]!
@@ -53,31 +53,31 @@ func_02000934_match:
     add r7, r7, #2
     // ip = high byte + 0x20: counts down by 0x10 per byte, (high nibble) + 3 bytes in all
     add ip, ip, #32
-func_02000934_copy_match_byte:
+BackwardDecompress_copy_match_byte:
     // copy one byte from r7 bytes above, backwards
     ldrb r0, [r2, r7]
     strb r0, [r2, #-1]!
     subs ip, ip, #16
-    bge func_02000934_copy_match_byte
-func_02000934_block_done:
+    bge BackwardDecompress_copy_match_byte
+BackwardDecompress_block_done:
     // input left: shift the next flag bit into bit 7 and do the next block
     cmp r3, r1
     mov r5, r5, lsl #1
-    bgt func_02000934_next_block
-func_02000934_flush_cache:
+    bgt BackwardDecompress_next_block
+BackwardDecompress_flush_cache:
     // from the 32-byte line holding the compressed start to the output end
     mov r0, #0
     bic r3, r1, #31
-func_02000934_flush_line:
+BackwardDecompress_flush_line:
     // drain the write buffer, invalidate the instruction cache line, clean and invalidate the data cache line
     mcr p15, 0, r0, c7, c10, 4
     mcr p15, 0, r3, c7, c5, 1
     mcr p15, 0, r3, c7, c14, 1
     add r3, r3, #32
     cmp r3, r4
-    blt func_02000934_flush_line
+    blt BackwardDecompress_flush_line
     ldmfd sp!, {r4, r5, r6, r7}
-func_02000934_return:
+BackwardDecompress_return:
     bx lr
     .size MIi_UncompressBackward, . - MIi_UncompressBackward
 

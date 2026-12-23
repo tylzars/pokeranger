@@ -15,51 +15,51 @@
 
 class Com;
 
-struct Unk020aef18H {
-    Unk020aef18H(Com **a) : mUnk_00(a) {}
-    bool operator==(const Unk020aef18H &a) const {
-        return mUnk_00 == a.mUnk_00;
+struct ComIterator {
+    ComIterator(Com **a) : mPosition(a) {}
+    bool operator==(const ComIterator &a) const {
+        return mPosition == a.mPosition;
     }
-    bool operator!=(const Unk020aef18H &a) const {
+    bool operator!=(const ComIterator &a) const {
         return !(*this == a);
     }
     Com *&operator*() const {
-        return *mUnk_00;
+        return *mPosition;
     }
-    Unk020aef18H &operator++() {
-        ++mUnk_00;
+    ComIterator &operator++() {
+        ++mPosition;
         return *this;
     }
 
-    /* 00 */ Com **mUnk_00;
+    /* 00 */ Com **mPosition;
 };
 
-struct Unk020aef18D {
-    Unk020aef18D() {}
-    Unk020aef18D(const Unk020aef18H &a, void *b = 0) : mUnk_00(a.mUnk_00) {}
-    Unk020aef18D &operator=(const Unk020aef18D &a) {
-        mUnk_00 = a.mUnk_00;
+struct ComPosition {
+    ComPosition() {}
+    ComPosition(const ComIterator &a, void *b = 0) : mPosition(a.mPosition) {}
+    ComPosition &operator=(const ComPosition &a) {
+        mPosition = a.mPosition;
         return *this;
     }
 
-    /* 00 */ Com **mUnk_00;
+    /* 00 */ Com **mPosition;
 };
 
-struct PtrTable : Unk020ac358C<Com *> {
+struct PtrTable : OuterComArray<Com *> {
     PtrTable() {}
     ~PtrTable() {}
     void AddCom(Com *const &item) {
-        Unk020ac358C<Com *>::AddCom(item);
+        OuterComArray<Com *>::AddCom(item);
     }
-    Unk020aef18H GetPtrTableBegin() {
-        return Unk020aef18H(mUnk_00);
+    ComIterator GetPtrTableBegin() {
+        return ComIterator(mItems);
     }
-    Unk020aef18H GetPtrTableEnd() {
-        return Unk020aef18H(mUnk_00 + mUnk_04);
+    ComIterator GetPtrTableEnd() {
+        return ComIterator(mItems + mCount);
     }
     void ReservePtrTable(u32 a) {
-        if (a > mUnk_08) {
-            func_t2(a);
+        if (a > mCapacity) {
+            Reallocate(a);
         }
     }
 };

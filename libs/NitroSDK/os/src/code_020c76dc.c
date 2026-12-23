@@ -39,12 +39,12 @@ Unk020c7530N *DLInsert(Unk020c7530N *a, Unk020c7530N *b) {
     return b;
 }
 
-static inline u32 func_020c78e8_inline(void) {
+static inline u32 DisableHeapInterrupts(void) {
     return OS_DisableInterrupts();
 }
 
 void *OS_AllocFromHeap(OSArenaId id, OSHeapHandle heap, u32 size) {
-    u32 enabled = func_020c78e8_inline();
+    u32 enabled = DisableHeapInterrupts();
     OSHeapInfo *heapInfo = gHeapInfos[id];
     HeapDesc *hd;
     Unk020c7530N *freeList;

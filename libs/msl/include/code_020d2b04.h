@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020d2b04(s32 a);
+void RunExitHandlers(s32 a);
 void exit(s32 a);
 void abort(void);
 s32 FflushAll(void);

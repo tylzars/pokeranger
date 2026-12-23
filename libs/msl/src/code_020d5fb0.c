@@ -308,7 +308,7 @@ void DigitsPowerOfTwo(DecimalDigits *out, s32 e) {
     }
 }
 
-static inline int func_020d5fb0_inline(double v) {
+static inline int CountLowZeroMantissaBits(double v) {
     u32 *p = (u32 *) &v;
 
     if (p[0] != 0) {
@@ -345,7 +345,7 @@ void DoubleToDigits(DecimalDigits *out, double x) {
         x = 0.0 - x;
     }
     m = frexp(x, &e);
-    n = func_020d5fb0_inline(m);
+    n = CountLowZeroMantissaBits(m);
     shift = 53 - n;
     DigitsPowerOfTwo(&b, e - shift);
     DigitsFromU64(&a, (u64) ldexp(m, shift));
