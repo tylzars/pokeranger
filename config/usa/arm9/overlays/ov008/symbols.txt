@@ -23,12 +23,12 @@ _Z24ComputeByteTableCapacityP9ByteTablej kind:function(thumb,size=0x74) addr:0x0
 _Z25ClearAndDestructByteTableP9ByteTable kind:function(thumb,size=0x10) addr:0x020fc804
 _Z17DestructByteTableP9ByteTable kind:function(thumb,size=0x26) addr:0x020fc814
 _Z20InitByteTableStorageP9ByteTablej12ByteTableTag kind:function(thumb,size=0x2c) addr:0x020fc83c
-_Z25UploadStaffrollEndPalettePvi kind:function(thumb,size=0x70) addr:0x020fc868
-_Z16DrawStaffrollEndPvj kind:function(thumb,size=0xbc) addr:0x020fc8d8
+_ZN12StaffrollEnd25UploadStaffrollEndPaletteEi kind:function(thumb,size=0x70) addr:0x020fc868
+_ZN12StaffrollEnd16DrawStaffrollEndEj kind:function(thumb,size=0xbc) addr:0x020fc8d8
 _Z17DrawStaffrollKomaiiij kind:function(thumb,size=0x6c) addr:0x020fc994
 _Z23DrawStaffrollEndPicturej kind:function(thumb,size=0x90) addr:0x020fca00
 _Z17DrawStaffrollQuadiiiii kind:function(thumb,size=0xe8) addr:0x020fca90
-_Z16InitStaffrollEndPv kind:function(thumb,size=0x1e8) addr:0x020fcb78
+_Z16InitStaffrollEndP12StaffrollEnd kind:function(thumb,size=0x1e8) addr:0x020fcb78
 OV008_RODATA_START kind:data(any) addr:0x020fcd60
 gStaffrollKomaTable kind:data(any) addr:0x020fcd68 local
 OV008_DATA_START kind:data(any) addr:0x020fcf80

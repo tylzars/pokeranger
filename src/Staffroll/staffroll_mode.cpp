@@ -42,7 +42,7 @@ static const StaffrollKomaTable gStaffrollKomaTable = {
     189860689};
 
 // Loads the textures and palettes of the staff roll's end picture and small animated picture.
-void *InitStaffrollEnd(void *end) {
+StaffrollEnd *InitStaffrollEnd(StaffrollEnd *end) {
     CompressibleFile endTexFile;
     CompressibleFile endPlttFile;
     CompressibleFile komaTexFile;
@@ -164,7 +164,7 @@ void DrawStaffrollKoma(s32 x, s32 y, s32 alpha, u32 frame) {
     }
 }
 
-void DrawStaffrollEnd(void *end, u32 endFrames) {
+void StaffrollEnd::DrawStaffrollEnd(u32 endFrames) {
     StaffrollKomaTable table = gStaffrollKomaTable;
     StaffrollKomaPos *positions = table.mPositions;
     if (endFrames >= 60 && endFrames < 254) {
@@ -186,7 +186,7 @@ void DrawStaffrollEnd(void *end, u32 endFrames) {
 }
 
 // Entry i of the palette turns white once the end part is i + 60 frames old
-void UploadStaffrollEndPalette(void *end, s32 endFrames) {
+void StaffrollEnd::UploadStaffrollEndPalette(s32 endFrames) {
     u16 *palette;
     u32 i;
     u16 color;
@@ -596,9 +596,9 @@ static inline u32 GetStaffrollPaddedSize(CompressibleFile *file, s32 count) {
     return RoundUpToWord(GetFileDataSize(file)) * count;
 }
 
-static inline void SetStaffrollEndPointer(void **slot, StaffrollEndRef ref) {
-    void *end = ref.mStaffrollEnd;
-    void *oldEnd = *slot;
+static inline void SetStaffrollEndPointer(StaffrollEnd **slot, StaffrollEndRef ref) {
+    StaffrollEnd *end = ref.mStaffrollEnd;
+    StaffrollEnd *oldEnd = *slot;
     if (oldEnd != ref.mStaffrollEnd) {
         if (oldEnd != NULL) {
             ::operator delete(oldEnd);
@@ -877,7 +877,7 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     G3X_SetClearColor(0, 0, 0x7fff, 0, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     {
-        void *end = ::operator new(1);
+        StaffrollEnd *end = new StaffrollEnd;
         if (end != NULL) {
             end = InitStaffrollEnd(end);
         }
@@ -1016,7 +1016,7 @@ void ModeStaffroll::DrawMode() {
     if (mStaffrollFrames >= STAFFROLL_END_FRAME && mStaffrollFrames < STAFFROLL_EXIT_FRAME) {
         reg_G2_BLDCNT = 0;
         gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, 1);
-        DrawStaffrollEnd(mStaffrollEnd.mStaffrollEnd, mStaffrollFrames - STAFFROLL_END_FRAME);
+        mStaffrollEnd.mStaffrollEnd->DrawStaffrollEnd(mStaffrollFrames - STAFFROLL_END_FRAME);
     }
 }
 
@@ -1131,7 +1131,7 @@ void ModeStaffrollVBlank() {
         GXS_LoadOAM(gModeStaffroll->mTopOam, 0, 0x400);
     }
     IRQ_CHECK_FLAGS |= 1;
-    UploadStaffrollEndPalette(gModeStaffroll->mStaffrollEnd.mStaffrollEnd, frames - STAFFROLL_END_FRAME);
+    gModeStaffroll->mStaffrollEnd.mStaffrollEnd->UploadStaffrollEndPalette(frames - STAFFROLL_END_FRAME);
 }
 
 #pragma thumb on

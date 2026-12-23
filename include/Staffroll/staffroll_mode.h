@@ -36,8 +36,6 @@ u32 ComputeByteTableCapacity(ByteTable *vector, u32 extraSize);
 ByteTable *ClearAndDestructByteTable(ByteTable *vector);
 ByteTable *DestructByteTable(ByteTable *vector);
 void InitByteTableStorage(ByteTable *vector, u32 capacity, ByteTableTag tag);
-void UploadStaffrollEndPalette(void *end, s32 endFrames);
-void DrawStaffrollEnd(void *end, u32 endFrames);
 void DrawStaffrollKoma(s32 x, s32 y, s32 alpha, u32 frame);
 void DrawStaffrollEndPicture(u32 entryIndex);
 void DrawStaffrollQuad(s32 x, s32 y, s32 depth, s32 width, s32 height);
@@ -47,7 +45,13 @@ struct ByteTableGrowBuffer : ByteTable {
     /* 10 */ u32 mFrontOffset;
 };
 
-void *InitStaffrollEnd(void *end);
+class StaffrollEnd {
+public:
+    void DrawStaffrollEnd(u32 endFrames);
+    void UploadStaffrollEndPalette(s32 endFrames);
+};
+
+StaffrollEnd *InitStaffrollEnd(StaffrollEnd *end);
 
 #include "Mode/mode_bank.h"
 #include "Mode/mode_mgr.h"
@@ -105,25 +109,25 @@ struct StaffrollBack {
 };
 
 struct StaffrollEndRef {
-    /* 00 */ void *mStaffrollEnd;
+    /* 00 */ StaffrollEnd *mStaffrollEnd;
 };
 
 struct StaffrollEndPointer {
-    StaffrollEndPointer(void *staffrollEnd) : mStaffrollEnd(staffrollEnd) {}
+    StaffrollEndPointer(StaffrollEnd *staffrollEnd) : mStaffrollEnd(staffrollEnd) {}
     ~StaffrollEndPointer() {
         if (mStaffrollEnd != 0) {
             ::operator delete(mStaffrollEnd);
         }
     }
     StaffrollEndRef Detach() {
-        void *p = mStaffrollEnd;
+        StaffrollEnd *p = mStaffrollEnd;
         mStaffrollEnd = 0;
         StaffrollEndRef r;
         r.mStaffrollEnd = p;
         return r;
     }
 
-    /* 00 */ void *mStaffrollEnd;
+    /* 00 */ StaffrollEnd *mStaffrollEnd;
 };
 
 class ModeStaffroll : public Mode {
