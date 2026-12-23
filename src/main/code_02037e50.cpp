@@ -108,7 +108,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
                     if (mHidesWhileMoving) {
                         SpawnEffect9b();
                         mHidden = FALSE;
-                        PlayWazaSound(gWazaSound, 0x205c);
+                        PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_POP01));
                     }
                     mStep = 1;
                     break;

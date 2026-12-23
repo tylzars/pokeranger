@@ -552,7 +552,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
                     Pokemon *follower = mOtherObject.GetPokemon();
                     ModeMgr *modeMgr = gModeMgr;
                     modeMgr->AddMessagePair(GetCharacterPartyIndex(), this, follower);
-                    PlayWazaSound(gWazaSound, 0x2056);
+                    PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_KIDNAPS));
                     mOtherObject.GetPokemon()->DismissFollower(0);
                     SetCharacterHandle(&mOtherObject, 0);
                     StartFadeOut();

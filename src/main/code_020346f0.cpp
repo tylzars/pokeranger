@@ -19,7 +19,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetRecordAnim();
-            PlayWazaSound(gWazaSound, 0x201a);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_HEAL));
             switch (GetNoInKind()) {
                 case SPECIES_NO_DIGDA:
                 case SPECIES_NO_DAGTRIO:
@@ -91,7 +91,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
         case 1:
             if (mAnim.IsAnimEnding(mData)) {
                 if (mKind == 0 || mKind == 2) {
-                    PlayWazaSound(gWazaSound, 0x2053);
+                    PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_WARP_ON));
                 }
                 Vec3 destination;
                 Vec3 *position = GetPosition();

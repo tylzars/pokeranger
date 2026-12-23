@@ -71,7 +71,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     }
                     SetCollisionEnabled(FALSE);
                     SpawnEffect9b();
-                    PlayWazaSound(gWazaSound, 0x205c);
+                    PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_POP01));
                 }
             } else if (mFlying != 0) {
                 if (mStandFlyDesc != 0 && GetAnimation() != POKEMON_ANIM_FLY) {

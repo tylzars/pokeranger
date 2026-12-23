@@ -2511,7 +2511,7 @@ void UpdateWhiteFlash(MapSnatch *mapSnatch) {
         StopAllWazaSounds(gWazaSound, 0);
         gStreamSoundVolumeFollowsFade = 1;
         gWazaVolumeFollowsFade = 0;
-        PlayWazaSound(gWazaSound, 0x204b);
+        PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_ESP_PEN02));
         gModeMgr->StartMainScreenFadeToWhite(10);
         mapSnatch->mFlashState = WHITE_FLASH_STATE_HOLD;
         mapSnatch->mFlashStateFrames = 0;

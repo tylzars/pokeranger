@@ -8795,7 +8795,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
             StartMapWeatherWCircleAt(weather, &screenPos);
             mStep++;
         } else if (mStep == 1 && IsMapWeatherWCircleWhite(&weather->mWCircle)) {
-            PlayWazaSound(gWazaSound, 0x202e);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_FLASH));
             SetMapDarkTint(mMapSnatch, 0, 0, 0xffff);
             s32 mapId = mMapSnatch->mMapId;
             if (mapId == MAP_CAVE_G) {

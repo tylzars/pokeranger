@@ -1138,7 +1138,7 @@ void TitleAnimation::Update() {
         if (lastFrames % TITLE_CYCLE_FRAMES < TITLE_INTRO_FRAMES &&
             mElapsedFrames % TITLE_CYCLE_FRAMES >= TITLE_INTRO_FRAMES) {
             SetWazaVolume(gWazaSound, 127);
-            PlayWazaSound(gWazaSound, 0x2012);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_WARP));
         }
         if (lastFrames / TITLE_CYCLE_FRAMES != mElapsedFrames / TITLE_CYCLE_FRAMES) {
             mIntro->~TitleIntro();

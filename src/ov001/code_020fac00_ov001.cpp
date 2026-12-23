@@ -1144,7 +1144,7 @@ void WarningTitleAnim::Update() {
         }
         if (lastFrames % 0xc6c < 0x12c && mElapsedFrames % 0xc6c >= 0x12c) {
             SetWazaVolume(gWazaSound, 0x7f);
-            PlayWazaSound(gWazaSound, 0x2012);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_WARP));
         }
         if (lastFrames / 0xc6c != mElapsedFrames / 0xc6c) {
             mIntro->~WarningTitleIntro();

@@ -267,7 +267,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             if (mStateTimer == 0) {
                 mStateTimer = 10;
                 DecrementMenuHpGaugeHp(gMenuMgr);
-                PlayWazaSound(gWazaSound, 0x2051);
+                PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_EVIL_PEN03));
                 mStateExtraValue = mStateExtraValue + 0x168;
                 mStateValue = mStateValue - 1;
                 if (mStateValue <= 0) {
@@ -283,7 +283,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             break;
         case 12:
             if (mStateTimer == 0) {
-                PlayWazaSound(gWazaSound, 0x204c);
+                PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_EVILL_PEN01));
                 mStep = 13;
             }
             break;
@@ -437,7 +437,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
                     held->RequestHeldEnd();
                 }
             }
-            PlayWazaSound(gWazaSound, 0x2018);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_VOICE));
             if (gMapMgr->mCurrentMap != NULL) {
                 gMapMgr->mCurrentMap->StopHoldOthers();
             }

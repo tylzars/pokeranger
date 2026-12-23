@@ -194,7 +194,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
             }
             mVelocityY = 0x200;
             mFallAccel = ComputeFallAccel(0x800);
-            PlayWazaSound(gWazaSound, 0x204f);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_FLYING_PEN02));
             mStep = 1;
             break;
         case 1:
@@ -267,7 +267,7 @@ void Pokemon::UpdatePausedState(Vec3 *move) {
         case 1:
             if (mStateTimer == 0) {
                 if (HasFreeWazaPlayer(gWazaSound) != FALSE) {
-                    PlayWazaSound(gWazaSound, 0x2049);
+                    PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_FREEZE_PEN03));
                 }
                 worldPos = GetShapePosition();
                 map = gMapMgr->mCurrentMap;
@@ -795,7 +795,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             }
             break;
         case 10:
-            PlayWazaSound(gWazaSound, 0x205a);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_TACKLE_CHARGE));
             if (mKind != POKEMON_KIND_FIELD) {
                 if (FindLineEndInSight(this, &targetPos, &heading, &distance) == FALSE) {
                     goalPtr = &mTarget;

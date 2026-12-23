@@ -300,7 +300,7 @@ void Pokemon::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
             } else {
                 mOrbitEffects[offset].mSerial = 0;
             }
-            PlayWazaSound(gWazaSound, 0x201b);
+            PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_POUDER));
             SpawnPlainEffect(&newEffect, this, 0x129, &position, 0, 0, 0xffff);
         }
         // One species changes form when the last is gone.
@@ -1155,7 +1155,7 @@ void Pokemon::SetIgnoresHomeArea(u8 ignores) {
 void Pokemon::ApplyCondition8() {
     s32 frames;
     if ((mPokemonFlags & POKEMON_FLAG_CONDITION8) == 0) {
-        PlayWazaSound(gWazaSound, 0x202f);
+        PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_POISON_PEN01));
     }
     SetAnimation(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION8;

@@ -149,6 +149,9 @@
 #define STRM_TITLE 226
 #define STRM_TITLE10 227
 
+// A sound of the waza archive with its kind bit; only the low byte picks the sound.
+#define SOUND_WAZA_ID(se) (0x2000 | (se))
+
 // A piece of music with its group, as the mode functions take it.
 #define SOUND_SEQ_ID(group, seq) (((group) << 16) | 0x1000 | (seq))
 
