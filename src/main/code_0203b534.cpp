@@ -248,7 +248,7 @@ BOOL Pokemon::TryKind2Reaction(int turnToPlayer) {
     return FALSE;
 }
 
-// Sends the group to state 10 once the others are all in view; alone, enters state 52.
+// Turns the group to its focus once the others are all in view; alone, enters the spawn pair state.
 BOOL Pokemon::TryGroupReaction() {
     int groupCount;
     int notState52Count;

@@ -94,7 +94,7 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
 }
 
 // Runs at the player for a while; once it has hold of the player, turns round and throws them.
-void Pokemon::UpdateState76(Vec3 *velocity) {
+void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
     s32 timer;
     Vec3 *playerPosition;
     Vec3 *targetPoint;

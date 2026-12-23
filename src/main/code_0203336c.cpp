@@ -41,7 +41,7 @@
 #include "main/code_0201dba4.h"
 
 #pragma thumb on
-// State 111: restores HP one point at a time.
+// Restores HP one point at a time.
 void Pokemon::UpdateHealState(Vec3 *velocity) {
     s32 speed = GetRunSpeed() * 2;
     EffectHandle effectHandle;
@@ -221,7 +221,7 @@ s32 Pokemon::GetLineTypeHpCost() {
 
 void Map::StartHoldOthers(Pokemon *exceptPokemon) {}
 
-// State 112: spends HP and gives the line type a matching duration.
+// Spends HP and gives the line type a matching duration.
 void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
     s32 speed = GetRunSpeed() * 2;
     switch (mStep) {
@@ -328,7 +328,7 @@ void Map::StartWhiteFlash() {}
 
 void Map::StopHoldOthers() {}
 
-// State 113: holds other characters of kind 2 until the state ends.
+// Holds other characters of kind 2 until the state ends.
 void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
     s32 speed = GetRunSpeed() * 2;
     switch (mStep) {
@@ -432,7 +432,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             for (held = mList->mFirst; held != NULL; held = held->mNext) {
                 if (held != this && (held->mCharacterFlags & 0x10) && (held->mCharacterFlags & 0x10) &&
                     held->mKind == 2) {
-                    held->SetState74Step10();
+                    held->RequestHeldEnd();
                 }
             }
             PlayWazaSound(gWazaSound, 0x2018);
@@ -456,7 +456,7 @@ void Pokemon::UpdateAnimThenRestState(Vec3 *velocity) {
     }
 }
 
-// State 57: hops once, then runs between picked points until the count ends.
+// Hops once, then runs between picked points until the count ends.
 void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
@@ -719,7 +719,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
     }
 }
 
-// State 62: an effect circles the character while it turns.
+// An effect circles the character while it turns.
 void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
     Vec3 effectPosition;
     Vec3 *source = GetShapePosition();

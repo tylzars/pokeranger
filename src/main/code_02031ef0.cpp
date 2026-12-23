@@ -88,7 +88,7 @@ void Pokemon::UpdateState65(Vec3 *move) {
     ClearCaptureBlockedFlag();
 }
 
-void Pokemon::UpdateState66(Vec3 *move) {
+void Pokemon::UpdateConditionWaitState(Vec3 *move) {
     if (mStep == 0) {
         ClearCaptureBlockedFlag();
         SetAnimation(0);
@@ -251,7 +251,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
     mToonShaded = (mUpdateFrames & 3) == 0 ? 1 : 0;
 }
 
-void Pokemon::UpdateState69(Vec3 *move) {
+void Pokemon::UpdatePausedState(Vec3 *move) {
     Vec3 *worldPos;
     Map *map;
     ApplyFall(move);
@@ -331,7 +331,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
     }
 }
 
-void Pokemon::UpdateState71(Vec3 *move) {
+void Pokemon::UpdateHitBounceState(Vec3 *move) {
     ApplyFall(move);
     switch (mStep) {
         case 0:
@@ -391,7 +391,7 @@ void Pokemon::UpdateState72(Vec3 *move) {
     SetFacing(facing);
 }
 
-void Pokemon::UpdateState73(Vec3 *move) {
+void Pokemon::UpdateLookAroundState(Vec3 *move) {
     s32 facing;
     ApplyFall(move);
     facing = mFacing;
@@ -422,7 +422,7 @@ void Pokemon::UpdateState73(Vec3 *move) {
 }
 
 // Turns from side to side in place, hovering for most species, and is nudged back from the screen edges.
-void Pokemon::UpdateState74(Vec3 *move) {
+void Pokemon::UpdateHeldState(Vec3 *move) {
     Vec3 focus;
     Vec3 focusOut;
     s32 value;

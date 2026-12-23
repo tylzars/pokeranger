@@ -2319,7 +2319,7 @@ void FinishLineCaptures(CaptureLine *line) {
         }
         s32 handled = notHandled;
         if (success == 0 && specialPending != 0) {
-            character->SetState93();
+            character->SetShrinkRingState();
             specialPending = noSpecial;
             handled = one;
             AdvanceCaptureLineType(line);

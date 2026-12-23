@@ -39,7 +39,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
                 }
             }
             if (mState == POKEMON_STATE_MOVE_ATTACK) {
-                SetState11Animation();
+                SetMoveAttackAnim();
             } else if (GetAnimation() != 13) {
                 if (mAnimData15) {
                     SetAnimation(15);
@@ -54,7 +54,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
     }
     if (IsAnimEnding(&mAnim, mData)) {
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
-            SetState11Animation();
+            SetMoveAttackAnim();
             mMoveEffectFrames = 0;
         } else if (GetAnimation() == 15) {
             SetAnimation(13);

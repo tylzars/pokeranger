@@ -24,7 +24,7 @@ s32 Player::TryEnterState(s32 state) {
             accepted = TRUE;
             break;
         case PLAYER_STATE_SECOND_POSE:
-            EnterState2();
+            EnterSecondPoseState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_JUMP_DOWN:
@@ -33,7 +33,7 @@ s32 Player::TryEnterState(s32 state) {
             Vec3 position = *GetPosition();
             SetupJumpDown();
             if (state == PLAYER_STATE_JUMP_DOWN) {
-                EnterState41();
+                EnterJumpDownState();
             } else if (state == 42) {
                 EnterState42();
             }
@@ -58,7 +58,7 @@ s32 Player::TryEnterState(s32 state) {
             } else if (state == 44) {
                 EnterState44();
             } else if (state == PLAYER_STATE_FALL) {
-                EnterState45();
+                EnterFallState();
             }
             mPos.x = position.x;
             mPos.y = position.y;
@@ -106,17 +106,17 @@ s32 Player::TryEnterState(s32 state) {
             push = GetPushHeadingVector(this);
             ScaleVec(&push, -409);
             push.y = 0x300;
-            EnterState50(&push);
+            EnterPushBackState(&push);
             mUpdateHoldTimer = 0;
             accepted = TRUE;
             break;
         }
         case PLAYER_STATE_ARRIVE_WAIT:
-            EnterState52();
+            EnterArriveWaitState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_WALK_IN:
-            EnterState53();
+            EnterWalkInState();
             accepted = TRUE;
             break;
         case 54:
@@ -124,57 +124,57 @@ s32 Player::TryEnterState(s32 state) {
             accepted = TRUE;
             break;
         case PLAYER_STATE_SLIDE_IN:
-            EnterState55();
+            EnterSlideInState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_FADE_OUT:
-            EnterState56();
+            EnterFadeOutState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_FADE_IN:
-            EnterState57();
+            EnterFadeInState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_SPIN_IN:
-            EnterState58();
+            EnterSpinInState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_DELAYED_SLIDE_IN:
-            EnterState61(this, 0, 0);
+            EnterDelayedSlideInState(this, 0, 0);
             accepted = TRUE;
             break;
         case PLAYER_STATE_EXIT_WALK:
-            EnterState60(this, GetPosition(), 0, 0, 0);
+            EnterExitWalkState(this, GetPosition(), 0, 0, 0);
             accepted = TRUE;
             break;
         case PLAYER_STATE_SPIN_OUT:
-            EnterState59();
+            EnterSpinOutState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_EXIT_WAIT:
             if (mState != PLAYER_STATE_CATCH_HOLD) {
-                EnterState62();
+                EnterExitWaitState();
             }
             accepted = TRUE;
             break;
         case PLAYER_STATE_POSE:
-            EnterState9();
+            EnterPoseState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_HELD_POSE:
-            EnterState10();
+            EnterHeldPoseState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_STAND_FACE_DOWN:
-            EnterState27();
+            EnterStandFaceDownState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_RIDE_SPIN:
-            EnterState28();
+            EnterRideSpinState();
             accepted = TRUE;
             break;
         case PLAYER_STATE_HOVER:
-            EnterState29();
+            EnterHoverState();
             accepted = TRUE;
             break;
     }

@@ -109,7 +109,7 @@ void Pokemon::UpdateCurrentState() {
                     break;
                 case POKEMON_STATE_REMOVE_FOLLOWER:
                     if (!TryReact(1)) {
-                        UpdateState28(&velocity);
+                        UpdateRemoveFollowerState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_RETURN_HOME:
@@ -122,13 +122,13 @@ void Pokemon::UpdateCurrentState() {
                     UpdateFadeOutState(&velocity);
                     break;
                 case POKEMON_STATE_BLOCK_CAPTURE:
-                    UpdateState32(&velocity);
+                    UpdateBlockCaptureState(&velocity);
                     break;
                 case POKEMON_STATE_GROW:
                     UpdateGrowState(&velocity);
                     break;
                 case POKEMON_STATE_ATTACK:
-                    UpdateState34(&velocity);
+                    UpdateAttackState(&velocity);
                     break;
                 case POKEMON_STATE_ACTION_EFFECT:
                     UpdateActionEffectState(&velocity);
@@ -137,24 +137,24 @@ void Pokemon::UpdateCurrentState() {
                     UpdateRunAheadState(&velocity);
                     break;
                 case POKEMON_STATE_STREAM_SOUND:
-                    UpdateState37(&velocity);
+                    UpdateStreamSoundState(&velocity);
                     break;
                 case POKEMON_STATE_REACTING_STREAM_SOUND:
                     if (!TryReact(1)) {
-                        UpdateState37(&velocity);
+                        UpdateStreamSoundState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_AHEAD_EFFECT:
-                    UpdateState39(&velocity);
+                    UpdateAheadEffectState(&velocity);
                     break;
                 case POKEMON_STATE_POLYGON_EFFECT:
                     UpdatePolygonEffectState(&velocity);
                     break;
                 case POKEMON_STATE_SPAWN:
-                    UpdateState40(&velocity);
+                    UpdateSpawnState(&velocity);
                     break;
                 case POKEMON_STATE_BECOME_YAKUMONO:
-                    UpdateState41(&velocity);
+                    UpdateBecomeYakumonoState(&velocity);
                     break;
                 case 42:
                     UpdateState42(&velocity);
@@ -231,7 +231,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateState65(&velocity);
                     break;
                 case POKEMON_STATE_CONDITION_WAIT:
-                    UpdateState66(&velocity);
+                    UpdateConditionWaitState(&velocity);
                     break;
                 case POKEMON_STATE_FLOAT:
                     UpdateFloatState(&velocity);
@@ -240,28 +240,28 @@ void Pokemon::UpdateCurrentState() {
                     UpdateKnockbackState(&velocity);
                     break;
                 case POKEMON_STATE_PAUSED:
-                    UpdateState69(&velocity);
+                    UpdatePausedState(&velocity);
                     break;
                 case POKEMON_STATE_PUSH_SPIN:
                     UpdatePushSpinState(&velocity);
                     break;
                 case POKEMON_STATE_HIT_BOUNCE:
-                    UpdateState71(&velocity);
+                    UpdateHitBounceState(&velocity);
                     break;
                 case 72:
                     UpdateState72(&velocity);
                     break;
                 case POKEMON_STATE_LOOK_AROUND:
-                    UpdateState73(&velocity);
+                    UpdateLookAroundState(&velocity);
                     break;
                 case POKEMON_STATE_HELD:
-                    UpdateState74(&velocity);
+                    UpdateHeldState(&velocity);
                     break;
                 case POKEMON_STATE_FOLLOWER_TARGET:
                     UpdateFollowerTargetState(&velocity);
                     break;
                 case POKEMON_STATE_LAUNCH_PLAYER:
-                    UpdateState76(&velocity);
+                    UpdateLaunchPlayerState(&velocity);
                     break;
                 case POKEMON_STATE_RUN_TO_PLAYER:
                     UpdateRunToPlayerState(&velocity);
@@ -358,7 +358,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateState107(&velocity);
                     break;
                 case POKEMON_STATE_ATTACK_ANIM_HOLD:
-                    UpdateState108(&velocity);
+                    UpdateAttackAnimHoldState(&velocity);
                     break;
                 case POKEMON_STATE_ASSIST_CENTER_EFFECT:
                 case POKEMON_STATE_LEAVE_CENTER_EFFECT:

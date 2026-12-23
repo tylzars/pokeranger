@@ -2108,7 +2108,7 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
-    mapSnatch->mAssistPokemon->SetState109WithValue(gMenuMgr->mHpGauge.mPartnerGauge);
+    mapSnatch->mAssistPokemon->SetAssistCenterEffectState(gMenuMgr->mHpGauge.mPartnerGauge);
     SetMenuHpGaugePartnerValue(gMenuMgr, 0);
     SetMenuHpGaugePartnerFraction(gMenuMgr, 0);
     mapSnatch->SetMapIcon19Locked(1);
@@ -2136,7 +2136,7 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
-    mapSnatch->mAssistPokemon->SetState111();
+    mapSnatch->mAssistPokemon->SetHealState();
     ShowMenuHpGauge(gMenuMgr);
     mapSnatch->SetMapIcon19Locked(1);
     mapSnatch->SetMapIcon18Locked(1);
@@ -2163,7 +2163,7 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
-    mapSnatch->mAssistPokemon->SetState112();
+    mapSnatch->mAssistPokemon->SetHpToLineTypeState();
     mapSnatch->mOldHp = gMenuMgr->mHp;
     mapSnatch->mHpCost = mapSnatch->mAssistPokemon->GetLineTypeHpCost();
     ShowMenuHpGauge(gMenuMgr);
@@ -2179,12 +2179,12 @@ void RefreshPartnerHighlight(MapSnatch *mapSnatch) {
         if (pokemon != NULL) {
             if (mapSnatch->mLineup[i].mIsPartner != 0) {
                 if (gMenuMgr->mHpGauge.mPartnerGauge > 0) {
-                    pokemon->SetState108();
+                    pokemon->SetAttackAnimHoldState();
                 } else {
-                    pokemon->LeaveState108();
+                    pokemon->LeaveAttackAnimHoldState();
                 }
             } else {
-                pokemon->LeaveState108();
+                pokemon->LeaveAttackAnimHoldState();
             }
         }
     }
@@ -2211,7 +2211,7 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     params.mUnk_2a = 0;
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
-    mapSnatch->mAssistPokemon->SetState113();
+    mapSnatch->mAssistPokemon->SetHoldOthersState();
     mapSnatch->SetMapIcon19Locked(1);
     mapSnatch->SetMapIcon18Locked(1);
     StartAssistTint(mapSnatch, 0);
@@ -2333,9 +2333,9 @@ void UpdateLineupHighlight(MapSnatch *mapSnatch) {
                 pokemon = mapSnatch->mLineup[i].mPokemon;
                 if (pokemon != NULL) {
                     if (mapSnatch->mHighlightType == pokemon->GetLineType()) {
-                        pokemon->SetState108();
+                        pokemon->SetAttackAnimHoldState();
                     } else {
-                        pokemon->LeaveState108();
+                        pokemon->LeaveAttackAnimHoldState();
                     }
                 }
             }
@@ -2351,7 +2351,7 @@ void ClearLineupHighlight(MapSnatch *mapSnatch) {
         Pokemon *pokemon = mapSnatch->mLineup[i].mPokemon;
         if (pokemon != NULL && mapSnatch->mLineup[i].mIsPartner == 0) {
             if (pokemon != NULL) {
-                pokemon->LeaveState108();
+                pokemon->LeaveAttackAnimHoldState();
             }
         }
     }
@@ -2859,7 +2859,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_PARTNER_ASSIST:
             mIsPlayingState = 0;
-            if (mAssistPokemon->IsNotInState109() != 0) {
+            if (mAssistPokemon->IsNotInAssistCenterEffectState() != 0) {
                 mPartnerAssistPending = 0;
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
@@ -2875,7 +2875,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_HEAL_ASSIST:
             mIsPlayingState = 0;
-            if (mAssistPokemon->IsNotInState111() != 0) {
+            if (mAssistPokemon->IsNotInHealState() != 0) {
                 mHealAssistPending = 0;
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
@@ -2890,7 +2890,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_HP_TO_LINE_TYPE_ASSIST:
             mIsPlayingState = 0;
-            if (mAssistPokemon->IsNotInState112() != 0) {
+            if (mAssistPokemon->IsNotInHpToLineTypeState() != 0) {
                 value = mAssistPokemon->GetNameNo();
                 RequestCaptureMessage(this, 0xd60017, value, mOldHp, mHpCost);
                 delete mAssistPokemon;
@@ -2914,7 +2914,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case MAP_SNATCH_STATE_HOLD_OTHERS_ASSIST:
             mIsPlayingState = 0;
-            if (mAssistPokemon->IsNotInState113() != 0) {
+            if (mAssistPokemon->IsNotInHoldOthersState() != 0) {
                 mHoldOthersAssistPending = 0;
                 delete mAssistPokemon;
                 mAssistPokemon = 0;
@@ -3901,7 +3901,7 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             spawnParams.mSourcePokemon = 0;
             spawnParams.mUnk_2a = 0;
             pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawnParams, this);
-            pokemon->SetState15();
+            pokemon->SetFallState();
             for (j = 0; j < 8; j++) {
                 if (IsCharacterHandleValid(&mTargets[j]) == 0) {
                     SetCharacterHandle(&mTargets[j].mCharacter, pokemon);

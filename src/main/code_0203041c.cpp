@@ -51,7 +51,7 @@ Pokemon *Pokemon::StateFindNearestFollower() {
 }
 
 // Blocks capture for a few seconds, then lets the Pokemon decide what to do next.
-void Pokemon::UpdateState32(Vec3 *velocity) {
+void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
     ApplyFall(velocity);
     switch (mStep) {
         case 0:
@@ -206,7 +206,7 @@ void Pokemon::UpdateShrinkBack() {
 }
 
 // Attacks once: plays its animation and sound, shows any effect and can do harm until the animation ends.
-void Pokemon::UpdateState34(Vec3 *velocity) {
+void Pokemon::UpdateAttackState(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             EffectHandle effect;
@@ -311,7 +311,7 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
     }
 }
 
-void Pokemon::UpdateState37(Vec3 *velocity) {
+void Pokemon::UpdateStreamSoundState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -329,7 +329,7 @@ void Pokemon::UpdateState37(Vec3 *velocity) {
     }
 }
 
-void Pokemon::UpdateState39(Vec3 *velocity) {
+void Pokemon::UpdateAheadEffectState(Vec3 *velocity) {
     switch (mStep) {
         case 0: {
             Vec3 direction;
@@ -423,12 +423,13 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                 }
                 SetAnimation(0);
                 SetState(POKEMON_STATE_DECIDE);
+// The flag that guards the spawn is always off, so it never runs.
             }
             break;
     }
 }
 
-void Pokemon::UpdateState40(Vec3 *velocity) {
+void Pokemon::UpdateSpawnState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(5);
@@ -444,7 +445,7 @@ void Pokemon::UpdateState40(Vec3 *velocity) {
                     }
                     Vec3 homePosition = mHomePosition;
                     Pokemon *spawned = SpawnPokemonFromCharacter(this, 0, &homePosition, mSpawnHeading);
-                    spawned->StartState18WithAngle(mSpawnHeading);
+                    spawned->StartJumpAheadStateWithAngle(mSpawnHeading);
                 }
                 SetState(POKEMON_STATE_UNREACTING_GROUND_REST);
             }
@@ -452,7 +453,7 @@ void Pokemon::UpdateState40(Vec3 *velocity) {
     }
 }
 
-void Pokemon::UpdateState41(Vec3 *velocity) {
+void Pokemon::UpdateBecomeYakumonoState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (GetFacing() == 0) {

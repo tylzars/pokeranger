@@ -70,7 +70,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
             if (value != 0 || force != 0) {
                 s32 pokemonId = spawn->mId;
                 s32 startMode = 0;
-                BOOL useState18 = FALSE;
+                BOOL startsJumpingAhead = FALSE;
                 s32 raisedMode = 0;
                 s32 height = 0;
                 s32 directionIndex = 0;
@@ -79,8 +79,8 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                     if (option->mStartMode != 0) {
                         startMode = option->mStartMode;
                         directionIndex = option->mDirection;
-                    } else if (option->mStartsInState18 != 0) {
-                        useState18 = TRUE;
+                    } else if (option->mStartsJumpingAhead != 0) {
+                        startsJumpingAhead = TRUE;
                         directionIndex = option->mDirection;
                     } else if (option->mRaisedMode != 0) {
                         raisedMode = option->mRaisedMode;
@@ -88,16 +88,16 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
                     }
                 }
                 // A forced spawn ignores the start mode and the raised mode.
-                if (force != 0 && useState18 == 0) {
+                if (force != 0 && startsJumpingAhead == 0) {
                     SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, 0, 0);
                 } else if (raisedMode != 0) {
                     SpawnRaisedPokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, raisedMode, height);
-                } else if (useState18 != 0) {
-                    character =
-                        SpawnState18Pokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId, directionIndex);
+                } else if (startsJumpingAhead != 0) {
+                    character = SpawnJumpAheadPokemon(slot, pokemonId, spawn->mX, spawn->mZ, map, slot->mSpawnId,
+                                                      directionIndex);
                     if (force != 0 && character != NULL) {
-                        character->EnterState115();
-                        character->LeaveState115();
+                        character->EnterOutOfPlayState();
+                        character->LeaveOutOfPlayState();
                     }
                 } else {
                     SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, 0, map, slot->mSpawnId, startMode,

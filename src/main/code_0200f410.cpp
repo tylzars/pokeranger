@@ -1300,7 +1300,7 @@ s32 Player::FaceDownAndDisableTurn() {
 s32 Player::FaceDownAndEnableTurn() {
     SetHeading(0x3244);
     SetCharacterTurnEnabled(this, 1);
-    mState63VelocityZ = 0;
+    mAutoRunVelocityZ = 0;
     return TRUE;
 }
 
@@ -1319,7 +1319,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveY(this) < -0x2aa &&
                 SetupJump(0, 1, 0) != 0) {
                 SetHeading(0x3244);
-                EnterState38();
+                EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x400) {
@@ -1330,7 +1330,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveX(this) > 0x2aa &&
                 SetupJump(1, 0, 0) != 0) {
                 SetHeading(-0x1922);
-                EnterState38();
+                EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x200) {
@@ -1341,7 +1341,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < mPlayerParams->mJumpData[0].mAngleLimit * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 0) != 0) {
                 SetHeading(0x1922);
-                EnterState38();
+                EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x800) {
@@ -1352,7 +1352,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveY(this) < -0x2aa &&
                 SetupJump(0, 1, 1) != 0) {
                 SetHeading(0x3244);
-                EnterState38();
+                EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x2000) {
@@ -1363,7 +1363,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveX(this) > 0x2aa &&
                 SetupJump(1, 0, 1) != 0) {
                 SetHeading(-0x1922);
-                EnterState38();
+                EnterJumpStartState();
                 return TRUE;
             }
         } else if (cellFlags & 0x1000) {
@@ -1374,7 +1374,7 @@ BOOL Player::TryStartJump() {
             if (angleDiff < mPlayerParams->mJumpData[1].mAngleLimit * 7 && GetCharacterMoveX(this) < -0x2aa &&
                 SetupJump(-1, 0, 1) != 0) {
                 SetHeading(0x1922);
-                EnterState38();
+                EnterJumpStartState();
                 return TRUE;
             }
         }
@@ -1401,7 +1401,7 @@ BOOL Player::TryJumpDown() {
         }
         if (angleDiff < 210 && GetCharacterMoveY(this) < -682 && SetupJumpDown() != 0) {
             SetHeading(0x3244);
-            EnterState41();
+            EnterJumpDownState();
             return TRUE;
         }
     }
@@ -1416,7 +1416,7 @@ BOOL Player::TryStartFall() {
         return FALSE;
     }
     if (mTerrainEnabled != 0 && mState != PLAYER_STATE_LANDING && (mCollisionBits & 0x40) && SetupFall() != 0) {
-        EnterState45();
+        EnterFallState();
         return TRUE;
     }
     return FALSE;
@@ -1499,13 +1499,13 @@ BOOL Player::TryUseLadder() {
             if (mKind == 1 && (mCollisionBits & 0x80)) {
                 if (movement.z > 0) {
                     gModeMgr->RequestRecall(mPartyIndex);
-                    EnterState31();
+                    EnterLadderDownWaitState();
                 } else {
                     if (gModeMgr->IsDraggingOrHelping() != 0) {
                         return FALSE;
                     }
                     gModeMgr->RequestRecall(mPartyIndex);
-                    EnterState30();
+                    EnterLadderWaitState();
                 }
                 return TRUE;
             }
@@ -1524,10 +1524,10 @@ BOOL Player::TryUseLadder() {
     return FALSE;
 }
 
-BOOL Player::TryEnterState63() {
+BOOL Player::TryEnterAutoRunState() {
     if (mAccessMap != NULL && mAccessMap->mMapId == 61 && mTerrainEnabled != 0 &&
         (mState == PLAYER_STATE_REST || ((u32) (mState - PLAYER_STATE_TURN) <= 3)) && FaceDownAndEnableTurn() != 0) {
-        EnterState63();
+        EnterAutoRunState();
         return TRUE;
     }
     return FALSE;
@@ -1677,7 +1677,7 @@ void Player::ApplyHitArea(HitArea *area) {
             ResizeVec(&push, 0x199);
         }
         push.y = 0x300;
-        EnterState50(&push);
+        EnterPushBackState(&push);
     }
 }
 
@@ -1910,7 +1910,7 @@ void Player::EnterRestState() {
     mTerrainEnabled = 1;
 }
 
-void Player::EnterState2() {
+void Player::EnterSecondPoseState() {
     mState = PLAYER_STATE_SECOND_POSE;
     mStateFrames = 0;
     SetMotion(20);
@@ -1919,7 +1919,7 @@ void Player::EnterState2() {
     mTerrainEnabled = 1;
 }
 
-void Player::EnterState3() {
+void Player::EnterTurnState() {
     mState = PLAYER_STATE_TURN;
     mStateFrames = 0;
     SetMotion(1);
@@ -1937,7 +1937,7 @@ void Player::EnterWalkState() {
     mTerrainEnabled = 1;
 }
 
-void Player::EnterState5() {
+void Player::EnterRunState() {
     mState = PLAYER_STATE_RUN;
     mStateFrames = 0;
     SetMotion(3);
@@ -1947,7 +1947,7 @@ void Player::EnterState5() {
     mCharacterSpeed = mRunSpeedMax;
 }
 
-void Player::EnterState6() {
+void Player::EnterRunDecelState() {
     mState = PLAYER_STATE_RUN_DECEL;
     mStateFrames = 0;
     SetMotion(3);
@@ -2006,7 +2006,7 @@ void Player::EnterLadderDownState() {
     SubtractFromVec(&mLadderCameraOffset, mLadderEndPos);
 }
 
-void Player::EnterState30() {
+void Player::EnterLadderWaitState() {
     mState = PLAYER_STATE_LADDER_WAIT;
     mStateFrames = 0;
     SetMotion(1);
@@ -2017,7 +2017,7 @@ void Player::EnterState30() {
     SetCharacterTurnEnabled(this, 0);
 }
 
-void Player::EnterState31() {
+void Player::EnterLadderDownWaitState() {
     mState = PLAYER_STATE_LADDER_DOWN_WAIT;
     mStateFrames = 0;
     SetMotion(1);
@@ -2028,7 +2028,7 @@ void Player::EnterState31() {
     SetCharacterTurnEnabled(this, 0);
 }
 
-void Player::EnterState38() {
+void Player::EnterJumpStartState() {
     mState = PLAYER_STATE_JUMP_START;
     mStateFrames = 0;
     SetMotion(1);
@@ -2037,7 +2037,7 @@ void Player::EnterState38() {
     mTerrainEnabled = 1;
 }
 
-void Player::EnterState39() {
+void Player::EnterJumpState() {
     mState = PLAYER_STATE_JUMP;
     mStateFrames = 0;
     SetMotion(3);
@@ -2045,7 +2045,7 @@ void Player::EnterState39() {
     mHitAreaEnabled = 0;
 }
 
-void Player::EnterState41() {
+void Player::EnterJumpDownState() {
     mState = PLAYER_STATE_JUMP_DOWN;
     mStateFrames = 0;
     SetMotion(7);
@@ -2076,7 +2076,7 @@ void Player::EnterState44() {
     ResetStateFields();
 }
 
-void Player::EnterState45() {
+void Player::EnterFallState() {
     mState = PLAYER_STATE_FALL;
     mStateFrames = 0;
     SetMotion(6);
@@ -2159,7 +2159,7 @@ void Player::EnterRideDamageState(Vec3 *push, s32 gravity) {
     mInvincibleTimerPaused = 1;
 }
 
-void Player::EnterState47() {
+void Player::EnterDamageFallState() {
     mState = PLAYER_STATE_DAMAGE_FALL;
     mStateFrames = 0;
     SetMotion(6);
@@ -2217,7 +2217,7 @@ void Player::EnterState49(Vec3 *push) {
     }
 }
 
-void Player::EnterState50(Vec3 *push) {
+void Player::EnterPushBackState(Vec3 *push) {
     mState = PLAYER_STATE_PUSH_BACK;
     mStateFrames = 0;
     SetMotion(6);
@@ -2238,7 +2238,7 @@ void Player::EnterState50(Vec3 *push) {
     mInvincibleTimerPaused = 1;
 }
 
-void Player::EnterState51() {
+void Player::EnterPushBackWaitState() {
     mState = PLAYER_STATE_PUSH_BACK_WAIT;
     mStateFrames = 0;
     SetMotion(1);
@@ -2249,7 +2249,7 @@ void Player::EnterState51() {
     SetDamageFlash(1);
 }
 
-void Player::EnterState20() {
+void Player::EnterRideStandState() {
     mState = PLAYER_STATE_RIDE_STAND;
     mStateFrames = 0;
     SetMotion(14);
@@ -2258,7 +2258,7 @@ void Player::EnterState20() {
     mTerrainEnabled = 1;
 }
 
-void Player::EnterState21() {
+void Player::EnterRideWalkState() {
     mState = PLAYER_STATE_RIDE_WALK;
     mStateFrames = 0;
     SetMotion(15);
@@ -2268,7 +2268,7 @@ void Player::EnterState21() {
     mCharacterSpeed = mRunSpeedMax;
 }
 
-void Player::EnterState18() {
+void Player::EnterRideWaitState() {
     mState = PLAYER_STATE_RIDE_WAIT;
     mStateFrames = 0;
     SetMotion(1);
@@ -2277,7 +2277,7 @@ void Player::EnterState18() {
     mTerrainEnabled = 1;
 }
 
-void Player::EnterState19() {
+void Player::EnterRideMountState() {
     mState = PLAYER_STATE_RIDE_MOUNT;
     mStateFrames = 0;
     SetMotion(12);
@@ -2286,7 +2286,7 @@ void Player::EnterState19() {
     mTerrainEnabled = 1;
 }
 
-void Player::EnterState22() {
+void Player::EnterRideJumpOffState() {
     ReleaseRide();
     mState = PLAYER_STATE_RIDE_JUMP_OFF;
     mStateFrames = 0;

@@ -159,13 +159,14 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
             if (option->mStartMode != 0) {
                 pokemon = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, option->mStartMode,
                                        option->mDirection);
-            } else if (option->mStartsInState21 != 0) {
+            } else if (option->mStartsInHiddenWait != 0) {
                 pokemon = SpawnPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, 0, map, slotId, 2, option->mDirection);
             } else if (option->mRaisedMode != 0) {
                 pokemon = SpawnRaisedPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mRaisedMode,
                                              option->mHeight);
-            } else if (option->mStartsInState18 != 0) {
-                pokemon = SpawnState18Pokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mDirection);
+            } else if (option->mStartsJumpingAhead != 0) {
+                pokemon =
+                    SpawnJumpAheadPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mDirection);
             }
             if (pokemon != NULL) {
                 if (option->mHomeAreaMode == 2) {
@@ -366,11 +367,11 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
                 if (option->mStartMode != 0) {
                     character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId,
                                              option->mStartMode, option->mDirection);
-                } else if (option->mStartsInState21 != 0) {
+                } else if (option->mStartsInHiddenWait != 0) {
                     character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 1, 0);
-                } else if (option->mStartsInState18 != 0) {
-                    character = SpawnState18Pokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, map, slotId,
-                                                    option->mDirection);
+                } else if (option->mStartsJumpingAhead != 0) {
+                    character = SpawnJumpAheadPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, map, slotId,
+                                                      option->mDirection);
                 } else {
                     character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
                 }
@@ -443,9 +444,9 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
-        character->SetState21();
+        character->SetHiddenWaitState();
     } else if (mode == 2) {
-        character->SetState21WithAngle(GetDirectionAngle(direction));
+        character->SetHiddenWaitStateWithAngle(GetDirectionAngle(direction));
     }
     index = character->GetNoInKind();
     if (map->mSpeciesNoCaptureCounts != NULL) {
@@ -478,9 +479,9 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
     if (mode == 1) {
-        character->SetState21WithBit6();
+        character->SetHiddenWaitStateWithFall();
     } else if (mode == 2) {
-        character->SetState21WithBit7();
+        character->SetHiddenWaitStateWithFallAttack();
     }
     index = character->GetNoInKind();
     if (map->mSpeciesNoCaptureCounts != NULL) {
@@ -490,7 +491,7 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     return character;
 }
 
-Pokemon *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId, s32 direction) {
+Pokemon *SpawnJumpAheadPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId, s32 direction) {
     PokemonSpawnParams params;
     Pokemon *character;
     s32 index;
@@ -510,7 +511,7 @@ Pokemon *SpawnState18Pokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Ma
     params.mSourcePokemon = 0;
     params.mUnk_2a = 0;
     character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
-    character->StartState18WithAngle(GetDirectionAngle(direction));
+    character->StartJumpAheadStateWithAngle(GetDirectionAngle(direction));
     index = character->GetNoInKind();
     if (map->mSpeciesNoCaptureCounts != NULL) {
         map->mSpeciesNoCaptureCounts[index] = map->mSpeciesNoCaptureCounts[index] & 1;

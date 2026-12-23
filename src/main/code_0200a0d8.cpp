@@ -187,7 +187,7 @@ void Player::UpdateCurrentState() {
     if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
         // Try the ways of jumping, falling, climbing and sliding in turn; only the first that starts counts.
         if (TryStartJump() == 0 && TryJumpDown() == 0 && TryStartFall() == 0 && TryUseLadder() == 0) {
-            TryEnterState63();
+            TryEnterAutoRunState();
         }
     }
     mSpawnedOnLadder = FALSE;
@@ -226,11 +226,11 @@ void Player::UpdateCurrentState() {
                 ResizeVec(&mVelocity, value);
             }
             if (mRideKind != 0) {
-                EnterState20();
+                EnterRideStandState();
             } else if (mStatusValues.mSleepStatus != 0) {
-                EnterState26();
+                EnterSleepState();
             } else if (inputLength > PLAYER_INPUT_MIN_LENGTH) {
-                EnterState3();
+                EnterTurnState();
             }
             break;
         // Setting off: walking starts once the character has turned to face the input.
@@ -254,9 +254,9 @@ void Player::UpdateCurrentState() {
                 ResizeVec(&mVelocity, value);
             }
             if (mRideKind != 0) {
-                EnterState20();
+                EnterRideStandState();
             } else if (mStatusValues.mSleepStatus != 0) {
-                EnterState26();
+                EnterSleepState();
             } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH) {
                 EnterRestState();
             } else {
@@ -278,11 +278,11 @@ void Player::UpdateCurrentState() {
                 ResizeVec(&mVelocity, decelOrSpeed);
             }
             if (mRideKind != 0) {
-                EnterState21();
+                EnterRideWalkState();
             } else if (inputLength <= PLAYER_INPUT_MIN_LENGTH || mStatusValues.mSleepStatus != 0) {
                 EnterRestState();
             } else if (inputLength >= 0x1000 && decelOrSpeed == mWalkSpeedMax) {
-                EnterState5();
+                EnterRunState();
             }
             break;
         // Running: steps throw up effects at regular intervals; easing off the input slows down.
@@ -297,9 +297,9 @@ void Player::UpdateCurrentState() {
             CopyPlayerVecValue(
                 &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
             if (mRideKind != 0) {
-                EnterState21();
+                EnterRideWalkState();
             } else if (inputLength < 0x1000 || mStatusValues.mSleepStatus != 0) {
-                EnterState6();
+                EnterRunDecelState();
             } else {
                 value = VEC_Mag(&mVelocity);
                 if (value > 0) {
@@ -335,7 +335,7 @@ void Player::UpdateCurrentState() {
                     EnterWalkState();
                 }
             } else {
-                EnterState5();
+                EnterRunState();
             }
             break;
         // On a ladder: climb, or step off at either end.
@@ -417,7 +417,7 @@ void Player::UpdateCurrentState() {
             if (mStateFrames > mPlayerParams->mJumpData[mJumpKind].mStartDelayFrameCount) {
                 mJumpHeight = 0;
                 StartJumpFgm(mFgmHandles);
-                EnterState39();
+                EnterJumpState();
             }
             break;
         // In the air from a jump; some jumps pause on landing.
@@ -520,13 +520,13 @@ void Player::UpdateCurrentState() {
                 if ((value & 64) != 0) {
                     // Running into something starts a fall; which kind depends on what was hit.
                     SetupFall();
-                    EnterState45();
+                    EnterFallState();
                 } else {
                     SetupFallPastCells();
-                    EnterState47();
+                    EnterDamageFallState();
                 }
             } else if (mState == PLAYER_STATE_PUSH_BACK) {
-                EnterState51();
+                EnterPushBackWaitState();
             } else {
                 EnterRestState();
             }
@@ -550,10 +550,10 @@ void Player::UpdateCurrentState() {
                 break;
             }
             if (ridden != NULL) {
-                ridden->EnterState115();
+                ridden->EnterOutOfPlayState();
                 ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
             }
-            EnterState19();
+            EnterRideMountState();
             break;
         }
         // Jumping onto the ride.
@@ -562,10 +562,10 @@ void Player::UpdateCurrentState() {
             if (UpdateJump() != 0) {
                 Character *ridden = mRideHandle.GetCharacter();
                 if (ridden != NULL) {
-                    ridden->EnterState115();
+                    ridden->EnterOutOfPlayState();
                     ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;
                 }
-                EnterState19();
+                EnterRideMountState();
             }
             break;
         // Getting on: once the animation ends, free the mounting data and take over the ride.
@@ -586,7 +586,7 @@ void Player::UpdateCurrentState() {
                 mExtraBillboard = NULL;
             }
             ResetBillboardAnimator(&mRideAnimator);
-            EnterState20();
+            EnterRideStandState();
             break;
         case PLAYER_STATE_RIDE_JUMP_OFF:
             mTerrainEnabled = TRUE;
@@ -609,7 +609,7 @@ void Player::UpdateCurrentState() {
             rideRate = 0x1000;
             if (mRideKind == 4) {
                 if (IsAtScreenEdgeOrHit() != 0) {
-                    EnterState28();
+                    EnterRideSpinState();
                     MapSpecial *special = mAccessMap->mSpecial;
                     if (special != NULL) {
                         special->SlowDownScroll(1);
@@ -644,7 +644,7 @@ void Player::UpdateCurrentState() {
                 ResizeVec(&mVelocity, value);
             }
             if (inputLength > PLAYER_INPUT_MIN_LENGTH) {
-                EnterState21();
+                EnterRideWalkState();
             }
             break;
         // Riding and steering: top speed depends on whether the input is pushed all the way.
@@ -662,7 +662,7 @@ void Player::UpdateCurrentState() {
                 &mVelocity, ComputeSteeredVelocity(this, &direction, mRunAccel, mRunDecel, accelScale, decelOrSpeed));
             if (mRideKind == 4) {
                 if (IsAtScreenEdgeOrHit() != 0) {
-                    EnterState28();
+                    EnterRideSpinState();
                 } else {
                     MapParams *link = mAccessMap->mParams;
                     BOOL linkActive;
@@ -695,7 +695,7 @@ void Player::UpdateCurrentState() {
                     }
                 }
             } else {
-                EnterState20();
+                EnterRideStandState();
             }
             break;
         // Spinning out: turn round and round, drifting back to where the camera looks for two seconds.
@@ -707,7 +707,7 @@ void Player::UpdateCurrentState() {
             if (mCameraLookAtSet != 0) {
                 value = 120 - mStateFrames;
                 if (value < 1) {
-                    EnterState20();
+                    EnterRideStandState();
                     break;
                 }
                 Vec3 toGoal;
@@ -773,7 +773,7 @@ void Player::UpdateCurrentState() {
             if (mStateFrames > 60 || mStatusValues.mSleepStatus != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
                 ClearVelocity();
-                EnterState6();
+                EnterRunDecelState();
             }
             break;
         }
@@ -794,7 +794,7 @@ void Player::UpdateCurrentState() {
             }
             if (mRiseOffset == 0) {
                 SetCharacterTurnEnabled(this, TRUE);
-                EnterState6();
+                EnterRunDecelState();
             }
             break;
         // Leaving: tint the character, then fade it out.
@@ -846,7 +846,7 @@ void Player::UpdateCurrentState() {
             mDrawOffsetZ = -mRiseOffset;
             if (mRiseOffset == 0) {
                 SetCharacterTurnEnabled(this, TRUE);
-                EnterState6();
+                EnterRunDecelState();
             }
             break;
         // Spinning, ever more slowly, until facing down the screen.
@@ -950,7 +950,7 @@ void Player::UpdateCurrentState() {
                     mRiseOrEndDelayTimer = mRiseOrEndDelayTimer - 1;
                 } else {
                     SetCharacterTurnEnabled(this, TRUE);
-                    EnterState6();
+                    EnterRunDecelState();
                 }
             }
             mDrawOffsetZ = -mRiseOffset;
@@ -984,11 +984,11 @@ void Player::UpdateCurrentState() {
             SetCharacterHeading(this, value);
             CopyVec(&mVelocity, &PlayerVec3(GetFacingVector(value)));
             ScaleVec(&mVelocity, (mPlayerParams->mRunSpeedMax << 9) / 60);
-            mState63VelocityZ = mState63VelocityZ + 142;
-            if (mState63VelocityZ > 1280) {
-                mState63VelocityZ = 1280;
+            mAutoRunVelocityZ = mAutoRunVelocityZ + 142;
+            if (mAutoRunVelocityZ > 1280) {
+                mAutoRunVelocityZ = 1280;
             }
-            mVelocity.z = mState63VelocityZ;
+            mVelocity.z = mAutoRunVelocityZ;
             break;
         }
         // Vanishes after half a second.
@@ -1089,7 +1089,7 @@ void Player::UpdateCurrentState() {
             mVerticalVelocity = 0;
             ClearVelocity();
             if (GetPosition()->y > 0) {
-                EnterState15();
+                EnterDropFallState();
             }
             break;
         // Fall back to the ground.
@@ -1108,7 +1108,7 @@ void Player::UpdateCurrentState() {
                 mPos.y = ground.y;
                 mPos.z = ground.z;
             }
-            EnterState16(mPlayerParams->mLandingFrameCount);
+            EnterDropLandState(mPlayerParams->mLandingFrameCount);
             break;
         case PLAYER_STATE_DROP_LAND:
             mTerrainEnabled = TRUE;
@@ -1120,7 +1120,7 @@ void Player::UpdateCurrentState() {
                 NopSpawnLandingEffects(map, GetPosition());
             }
             if (mStateFrames >= mLandingFrameCount) {
-                EnterState14();
+                EnterDropWaitState();
             }
             break;
         case PLAYER_STATE_CHARACTER_JUMP:

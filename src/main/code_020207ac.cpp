@@ -78,7 +78,7 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
                         sine = (s16) - (sine << 2 >> 2);
                         angle = LookupCos(angle);
                         SetVec(&push, sine, 0, (s16) - (angle << 2 >> 2));
-                        character->StartState70WithVelocity(&push);
+                        character->StartPushSpinState(&push);
                         worldPos = character->GetShapePosition();
                         effectPos.x = worldPos->x;
                         effectPos.y = worldPos->y;

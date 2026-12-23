@@ -131,7 +131,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         if ((owner->mCharacterFlags & 0xe000) != 0) {
             continue;
         }
-        if (owner->HasEnteredState115() != 0) {
+        if (owner->IsHiddenOutOfPlay() != 0) {
             continue;
         }
         if (other->mKindBits != 2) {

@@ -143,11 +143,11 @@ s32 Character::StartLaunchToward(Vec3 *goal) {
     return 0;
 }
 
-s32 Character::StopAndEnterState17() {
+s32 Character::StopAndEnterFallHideState() {
     return 0;
 }
 
-BOOL Character::SetState76Step2(Character *target) {
+BOOL Character::TryStartPlayerLaunch(Character *target) {
     return 0;
 }
 
@@ -159,11 +159,11 @@ s32 Character::EndStateHoldAndRemove(Character *character) {
     return 0;
 }
 
-s32 Character::StopAndEnterState14() {
+s32 Character::StopAndEnterDropWaitState() {
     return 0;
 }
 
-s32 Character::HoldInState13() {
+s32 Character::HoldInCatchState() {
     return 0;
 }
 
@@ -211,21 +211,21 @@ Vec3 Character::GetEffectOffset() {
 
 void Character::UpdateMoveInput() {}
 
-void Character::SetState103WithTarget(Character *object, Vec3 *position) {}
+void Character::SetDeliverState(Character *object, Vec3 *position) {}
 
-void Character::SetState102AtObject(Character *object) {}
+void Character::SetCarryAwayState(Character *object) {}
 
 void Character::SetState107() {}
 
 void Character::SetState106() {}
 
-void Character::SetState8() {}
+void Character::SetRecordEffectState() {}
 
 BOOL Character::IsMovingToPoint() {
     return 0;
 }
 
-void Character::StartState101Toward(Vec3 *position, s32 callCount) {}
+void Character::StartMoveToPointState(Vec3 *position, s32 callCount) {}
 
 BOOL Character::IsHidden() {
     return 0;
@@ -235,13 +235,13 @@ BOOL Character::HasMapIcon() {
     return FALSE;
 }
 
-BOOL Character::HasEnteredState115() {
+BOOL Character::IsHiddenOutOfPlay() {
     return FALSE;
 }
 
-void Character::LeaveState115() {}
+void Character::LeaveOutOfPlayState() {}
 
-void Character::EnterState115() {}
+void Character::EnterOutOfPlayState() {}
 
 ObjDescEntry **Character::GetObjDescs() {
     return NULL;

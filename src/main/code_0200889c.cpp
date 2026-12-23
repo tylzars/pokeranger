@@ -117,26 +117,26 @@ s32 Player::RequestSpawnMapChange(s32 spawnId) {
 }
 
 // Stops and holds until a later call ends the hold.
-s32 Player::HoldInState12() {
+s32 Player::HoldInStandState() {
     mVerticalVelocity = 0;
     ClearVelocity();
-    EnterState12();
+    EnterStandHoldState();
     mStateHeld = TRUE;
     return 1;
 }
 
-s32 Player::HoldInState13() {
+s32 Player::HoldInCatchState() {
     mVerticalVelocity = 0;
     ClearVelocity();
-    EnterState13();
+    EnterCatchHoldState();
     mStateHeld = TRUE;
     return 1;
 }
 
-s32 Player::StopAndEnterState14() {
+s32 Player::StopAndEnterDropWaitState() {
     mVerticalVelocity = 0;
     ClearVelocity();
-    EnterState14();
+    EnterDropWaitState();
     return 1;
 }
 

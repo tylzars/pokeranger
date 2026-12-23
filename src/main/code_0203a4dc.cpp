@@ -5,7 +5,7 @@
 #include "main/code_0206efd8.h"
 #include "main/code_0206eca8.h"
 
-// In state 11 with animation 3, starts the move effect at the set call count.
+// In the move attack state with animation 3, starts the move effect at the set call count.
 void Pokemon::UpdateMoveEffect() {
     if (mState == POKEMON_STATE_MOVE_ATTACK) {
         if (GetAnimation() == 3 && mMoveEffectFrames == mRecord->mAttackParams->mEffectDelayFrameCount) {

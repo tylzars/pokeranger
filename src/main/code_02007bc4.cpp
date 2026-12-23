@@ -18,10 +18,10 @@
 
 #pragma thumb off
 
-s32 Player::StopAndEnterState17() {
+s32 Player::StopAndEnterFallHideState() {
     mVerticalVelocity = 0;
     ClearVelocity();
-    EnterState17();
+    EnterFallHideState();
     return 1;
 }
 
@@ -56,7 +56,7 @@ s32 Player::StartLaunchToward(Vec3 *goal) {
     }
     mJumpHeight = 0;
     SetDamageFlash(TRUE);
-    EnterState37(goal);
+    EnterLaunchState(goal);
     return 1;
 }
 
@@ -89,9 +89,9 @@ BOOL Player::StartRide(Character *pokemon) {
         heading = -0x25b3;
     }
     if (rideKind != 3) {
-        EnterState18();
+        EnterRideWaitState();
     } else {
-        EnterState24();
+        EnterLaplaceJumpOnState();
     }
     SetupRide(rideKind, TRUE);
     SetCharacterHeading(this, heading);
@@ -108,7 +108,7 @@ Character *Player::PlaceRidePokemon() {
         if (party->mMembers[index].mKind == 1) {
             party->mMembers[index].mData.mRidden = 0;
         }
-        pokemon->LeaveState115();
+        pokemon->LeaveOutOfPlayState();
         pokemon->SetPosition(GetPosition());
     } else {
         PokemonSpawnParams spawn;
@@ -159,9 +159,9 @@ BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 ridePokemonLeaves) {
     }
     if (isAnimated) {
         if (mRideKind == 3) {
-            EnterState25(goal);
+            EnterLaplaceJumpOffState(goal);
         } else {
-            EnterState22();
+            EnterRideJumpOffState();
         }
     } else {
         PlaceRidePokemon();
@@ -200,7 +200,7 @@ void Player::SetSecondPose(s32 isOn) {
 }
 
 s32 Player::StartCharacterJump() {
-    return EnterState32();
+    return EnterCharacterJumpState();
 }
 
 void Player::StopCharacterJump() {
@@ -223,7 +223,7 @@ BOOL Player::StartHover(s32 param_1) {
     if (param_1 == 0) {
         param_1 = 0x2000;
     }
-    EnterState29();
+    EnterHoverState();
     mUnk_6e8 = param_1;
     return TRUE;
 }
@@ -404,8 +404,8 @@ void Player::func_v2(CollCommon *other) {
             if (source == NULL) {
                 return;
             }
-            if (source->SetState76Step2(self) != 0) {
-                self->StopAndEnterState17();
+            if (source->TryStartPlayerLaunch(self) != 0) {
+                self->StopAndEnterFallHideState();
             }
         }
     } else if (self->mKind == 2) {

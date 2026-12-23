@@ -110,8 +110,7 @@ void LoadDeliveryMissions() {
         CompressibleFile compressibleFile;
         InitFile(&compressibleFile);
         if (OpenCompressibleFile(&compressibleFile, paths.mPaths[i])) {
-            DeliveryMissionFile *data =
-                (DeliveryMissionFile *) AllocBlock(GetFileTotalSize(&compressibleFile, 1));
+            DeliveryMissionFile *data = (DeliveryMissionFile *) AllocBlock(GetFileTotalSize(&compressibleFile, 1));
             ReadFileData(&compressibleFile, data, 0);
             DC_FlushRange(data, GetFileDataSize(&compressibleFile));
             RegisterDeliveryMission(gGameData, data);
@@ -1341,7 +1340,7 @@ Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
             }
         }
         if (member->mData.mRidden != 0) {
-            character->EnterState115();
+            character->EnterOutOfPlayState();
         }
         if (member->mData.mNotRemovable != 0) {
             character->mCharacterFlags |= 0x01000000;
@@ -1412,7 +1411,7 @@ void RecallMember(PartyMember *member) {
         if (character != NULL) {
             if (member->mKind == 1) {
                 if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
-                    character->EnterState115();
+                    character->EnterOutOfPlayState();
                 }
             } else if (member->mKind == 2) {
                 SetCharacterHidden(character, 1);
@@ -1433,7 +1432,7 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
             if (member->mKind == 1) {
                 if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
                     MemberPosition shifted;
-                    character->LeaveState115();
+                    character->LeaveOutOfPlayState();
                     shifted = *(MemberPosition *) position;
                     shifted.mVec.z -= 0x200;
                     character->SetPosition(&shifted.mVec);

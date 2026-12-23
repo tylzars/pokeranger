@@ -242,9 +242,9 @@ void Yakumono::UpdateCurrentState() {
                     if (IsSelfSpawning(this)) {
                         newPokemon->SetState42();
                     } else if (mUnk_5d4[i].mUnk_1a == 1) {
-                        newPokemon->StartState18WithAngle(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
+                        newPokemon->StartJumpAheadStateWithAngle(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     } else if (mUnk_5d4[i].mUnk_1a == 2) {
-                        newPokemon->StartState15Ahead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
+                        newPokemon->StartFallStateAhead(GetDirectionAngle(mUnk_5d4[i].mUnk_18));
                     }
                     // When a player caused it, the Pokemon can go straight into a capture.
                     if (IsTriggeredByPlayer() != 0) {

@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void Player::EnterState24() {
+void Player::EnterLaplaceJumpOnState() {
     mState = PLAYER_STATE_LAPLACE_JUMP_ON;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_FLY);
@@ -14,7 +14,7 @@ void Player::EnterState24() {
     SetupJumpTo(&position);
 }
 
-void Player::EnterState25(Vec3 *goal) {
+void Player::EnterLaplaceJumpOffState(Vec3 *goal) {
     Vec3 start;
     ReleaseRide();
     mState = PLAYER_STATE_LAPLACE_JUMP_OFF;
@@ -36,7 +36,7 @@ void Player::EnterState25(Vec3 *goal) {
     SetupJumpTo(goal);
 }
 
-void Player::EnterState9() {
+void Player::EnterPoseState() {
     mState = PLAYER_STATE_POSE;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_POSE);
@@ -46,7 +46,7 @@ void Player::EnterState9() {
     CreatePoseKoBillboard();
 }
 
-void Player::EnterState10() {
+void Player::EnterHeldPoseState() {
     mState = PLAYER_STATE_HELD_POSE;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_POSE);
@@ -56,7 +56,7 @@ void Player::EnterState10() {
     CreatePoseKoBillboard();
 }
 
-void Player::EnterState52() {
+void Player::EnterArriveWaitState() {
     mState = PLAYER_STATE_ARRIVE_WAIT;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -65,7 +65,7 @@ void Player::EnterState52() {
     mTerrainEnabled = TRUE;
 }
 
-void Player::EnterState53() {
+void Player::EnterWalkInState() {
     mState = PLAYER_STATE_WALK_IN;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_WALK);
@@ -85,7 +85,7 @@ void Player::EnterState54() {
     mTerrainEnabled = TRUE;
 }
 
-void Player::EnterState62() {
+void Player::EnterExitWaitState() {
     mState = PLAYER_STATE_EXIT_WAIT;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -94,7 +94,7 @@ void Player::EnterState62() {
     mTerrainEnabled = TRUE;
 }
 
-void Player::EnterState55() {
+void Player::EnterSlideInState() {
     mState = PLAYER_STATE_SLIDE_IN;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_WALK);
@@ -106,7 +106,7 @@ void Player::EnterState55() {
     SetupRiseOffset();
 }
 
-void Player::EnterState56() {
+void Player::EnterFadeOutState() {
     mState = PLAYER_STATE_FADE_OUT;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -115,7 +115,7 @@ void Player::EnterState56() {
     mTerrainEnabled = TRUE;
 }
 
-void Player::EnterState57() {
+void Player::EnterFadeInState() {
     mState = PLAYER_STATE_FADE_IN;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -128,7 +128,7 @@ void Player::EnterState57() {
     mAlpha = 0;
 }
 
-void Player::EnterState58() {
+void Player::EnterSpinInState() {
     mState = PLAYER_STATE_SPIN_IN;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -138,7 +138,7 @@ void Player::EnterState58() {
     mTerrainEnabled = TRUE;
 }
 
-void Player::EnterState59() {
+void Player::EnterSpinOutState() {
     mState = PLAYER_STATE_SPIN_OUT;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -148,7 +148,7 @@ void Player::EnterState59() {
     mTerrainEnabled = TRUE;
 }
 
-void EnterState60(Player *self, Vec3 *goal, s32 riseHeight, s32 startDelay, s32 hideDelay) {
+void EnterExitWalkState(Player *self, Vec3 *goal, s32 riseHeight, s32 startDelay, s32 hideDelay) {
     self->mState = PLAYER_STATE_EXIT_WALK;
     self->mStateFrames = 0;
     self->SetMotion(PLAYER_MOTION_STAND);
@@ -168,7 +168,7 @@ void EnterState60(Player *self, Vec3 *goal, s32 riseHeight, s32 startDelay, s32 
     self->mHideOrStartDelay = hideDelay;
 }
 
-void EnterState61(Player *self, s32 startDelay, s32 endDelay) {
+void EnterDelayedSlideInState(Player *self, s32 startDelay, s32 endDelay) {
     self->mState = PLAYER_STATE_DELAYED_SLIDE_IN;
     self->mStateFrames = 0;
     self->SetMotion(PLAYER_MOTION_WALK);
@@ -184,7 +184,7 @@ void EnterState61(Player *self, s32 startDelay, s32 endDelay) {
     self->mRiseOrEndDelayTimer = endDelay;
 }
 
-void Player::EnterState63() {
+void Player::EnterAutoRunState() {
     mState = PLAYER_STATE_AUTO_RUN;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_RUN);
@@ -202,7 +202,7 @@ void Player::EnterState11() {
     mTerrainEnabled = FALSE;
 }
 
-void Player::EnterState12() {
+void Player::EnterStandHoldState() {
     mState = PLAYER_STATE_STAND_HOLD;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -212,7 +212,7 @@ void Player::EnterState12() {
     mTerrainEnabled = FALSE;
 }
 
-void Player::EnterState13() {
+void Player::EnterCatchHoldState() {
     mState = PLAYER_STATE_CATCH_HOLD;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_CATCH);
@@ -223,7 +223,7 @@ void Player::EnterState13() {
     SetCharacterHeading(this, -0x25b3);
 }
 
-void Player::EnterState14() {
+void Player::EnterDropWaitState() {
     mState = PLAYER_STATE_DROP_WAIT;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -234,7 +234,7 @@ void Player::EnterState14() {
     SetCharacterHeading(this, 0x3244);
 }
 
-void Player::EnterState15() {
+void Player::EnterDropFallState() {
     mState = PLAYER_STATE_DROP_FALL;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_FLY);
@@ -246,7 +246,7 @@ void Player::EnterState15() {
     SetCharacterHeading(this, 0x3244);
 }
 
-void Player::EnterState16(s32 waitFrames) {
+void Player::EnterDropLandState(s32 waitFrames) {
     mState = PLAYER_STATE_DROP_LAND;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_LANDING);
@@ -258,7 +258,7 @@ void Player::EnterState16(s32 waitFrames) {
     SetCharacterHeading(this, 0x3244);
 }
 
-void Player::EnterState17() {
+void Player::EnterFallHideState() {
     mState = PLAYER_STATE_FALL_HIDE;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_FALL);
@@ -267,7 +267,7 @@ void Player::EnterState17() {
     mTerrainEnabled = FALSE;
 }
 
-void Player::EnterState37(Vec3 *goal) {
+void Player::EnterLaunchState(Vec3 *goal) {
     Vec3 offset;
     Vec3 position;
     mState = PLAYER_STATE_LAUNCH;
@@ -285,7 +285,7 @@ void Player::EnterState37(Vec3 *goal) {
     }
 }
 
-void Player::EnterState26() {
+void Player::EnterSleepState() {
     mState = PLAYER_STATE_SLEEP;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_SLEEP);
@@ -295,7 +295,7 @@ void Player::EnterState26() {
     SetCharacterTurnEnabled(this, FALSE);
 }
 
-void Player::EnterState27() {
+void Player::EnterStandFaceDownState() {
     mState = PLAYER_STATE_STAND_FACE_DOWN;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -306,7 +306,7 @@ void Player::EnterState27() {
     SetCharacterHeading(this, 0x3244);
 }
 
-void Player::EnterState28() {
+void Player::EnterRideSpinState() {
     mState = PLAYER_STATE_RIDE_SPIN;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_STAND);
@@ -318,7 +318,7 @@ void Player::EnterState28() {
     mInvincible = TRUE;
 }
 
-void Player::EnterState29() {
+void Player::EnterHoverState() {
     mState = PLAYER_STATE_HOVER;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_HOVER);
@@ -330,7 +330,7 @@ void Player::EnterState29() {
     mStatusValues.mStatusFlags = mStatusValues.mStatusFlags | 1;
 }
 
-s32 Player::EnterState32() {
+s32 Player::EnterCharacterJumpState() {
     mState = PLAYER_STATE_CHARACTER_JUMP;
     mStateFrames = 0;
     SetMotion(PLAYER_MOTION_FALL);

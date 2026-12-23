@@ -142,7 +142,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                ((Pokemon *) mOtherObject.GetCharacter())->HoldInState13();
+                ((Pokemon *) mOtherObject.GetCharacter())->HoldInCatchState();
                 Vec3 *playerPosition = GetPlayerPosition();
                 position.x = playerPosition->x;
                 position.y = playerPosition->y;
@@ -185,7 +185,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                ((Pokemon *) mOtherObject.GetCharacter())->StopAndEnterState14();
+                ((Pokemon *) mOtherObject.GetCharacter())->StopAndEnterDropWaitState();
                 Vec3 *playerPosition = GetPlayerPosition();
                 position.x = playerPosition->x;
                 position.y = playerPosition->y;
@@ -372,7 +372,7 @@ void Pokemon::UpdateState107(Vec3 *velocity) {
     }
 }
 
-void Pokemon::UpdateState108(Vec3 *velocity) {
+void Pokemon::UpdateAttackAnimHoldState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mAnim.mStepsPerCall = 1;

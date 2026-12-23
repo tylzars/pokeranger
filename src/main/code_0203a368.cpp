@@ -23,7 +23,7 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
         mMoveStarting = FALSE;
         switch (mState) {
             case POKEMON_STATE_MOVE_ATTACK:
-                SetState11Animation();
+                SetMoveAttackAnim();
                 break;
             case POKEMON_STATE_CHASE:
             case POKEMON_STATE_RUN_PAST:
@@ -52,7 +52,7 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
     }
     if (IsAnimEnding(&mAnim, mData)) {
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
-            SetState11Animation();
+            SetMoveAttackAnim();
             mMoveEffectFrames = 0;
         }
     }

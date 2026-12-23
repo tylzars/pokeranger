@@ -13,5 +13,5 @@
 #include "main/code_0205a898.h"
 #include "main/code_02058084.h"
 
-void EnterState61(Player *self, s32 startDelay, s32 endDelay);
-void EnterState60(Player *self, Vec3 *goal, s32 riseHeight, s32 startDelay, s32 hideDelay);
+void EnterDelayedSlideInState(Player *self, s32 startDelay, s32 endDelay);
+void EnterExitWalkState(Player *self, Vec3 *goal, s32 riseHeight, s32 startDelay, s32 hideDelay);

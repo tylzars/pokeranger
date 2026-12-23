@@ -104,10 +104,10 @@ struct MapSpawnSlot {
 
 struct MapObjectSpawnOption {
     /* 00 */ u8 mStartMode;
-    /* 01 */ u8 mStartsInState21;
+    /* 01 */ u8 mStartsInHiddenWait;
     /* 02 */ u16 mDirection;
     /* 04 */ u8 mRaisedMode;
-    /* 05 */ u8 mStartsInState18;
+    /* 05 */ u8 mStartsJumpingAhead;
     /* 06 */ u16 mHeight;
     /* 08 */ u8 mHomeAreaMode;
     /* 09 */ u8 pad_09[0x3];

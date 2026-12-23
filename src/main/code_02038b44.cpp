@@ -58,7 +58,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
                 break;
         }
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
-            SetState11Animation();
+            SetMoveAttackAnim();
         } else {
             if (mTargetHeight > 0 || GetPosition()->y > 0) {
                 if (GetAnimation() != 13) {
@@ -97,7 +97,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     if (IsAnimEnding(&mAnim, mData)) {
         mMoveEffectFrames = 0;
         if (mState == POKEMON_STATE_MOVE_ATTACK) {
-            SetState11Animation();
+            SetMoveAttackAnim();
         } else {
             switch (GetAnimation()) {
                 case 15:

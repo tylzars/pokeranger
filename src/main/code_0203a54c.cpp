@@ -1,7 +1,7 @@
 #include "main/code_0203a54c.h"
 #include "main/code_02041714.h"
 
-void Pokemon::SetState11Animation() {
+void Pokemon::SetMoveAttackAnim() {
     switch (GetAnimation()) {
         case 8:
             SetAnimation(3);

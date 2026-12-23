@@ -15,7 +15,7 @@
 
 #pragma thumb on
 
-BOOL Pokemon::HasEnteredState115() {
+BOOL Pokemon::IsHiddenOutOfPlay() {
     if ((mPokemonFlags & 0x200) != 0) {
         return TRUE;
     }
@@ -49,7 +49,7 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
     MapSpawnMgr *spawns;
     s32 mapScript;
     if ((mCharacterFlags & 0xe000) != 0 ||
-        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && HasEnteredState115() != 0)) {
+        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && IsHiddenOutOfPlay() != 0)) {
         return FALSE;
     }
     // Only the first found runs: own script, queued mission script, own message, then the others.

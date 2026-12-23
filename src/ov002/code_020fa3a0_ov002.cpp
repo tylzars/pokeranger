@@ -1426,7 +1426,7 @@ static inline BOOL IsTouchablePokemon(Character *character) {
     if (character->GetCharacterKind() != 4) {
         return FALSE;
     }
-    if (character->HasEnteredState115() != 0) {
+    if (character->IsHiddenOutOfPlay() != 0) {
         return FALSE;
     }
     if (((Pokemon *) character)->mClaimed != 0) {
@@ -1506,7 +1506,7 @@ static inline s32 StartCharacterSoloAction(Character *character) {
 }
 
 // Handles a new touch: selects and outlines what was touched; the result says drag or handled.
-s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarget *touched) {
+s32 ModeField::StartTouchWhileIdle(s32 playerIndex, Unk020346f0D *touchPos, TPTarget *touched) {
     FieldPlayer *player;
     s32 startsDrag;
     s32 showsInMenu;
@@ -1703,7 +1703,7 @@ static inline BOOL IsHeldTouchablePokemon(Character *character) {
         if (character->GetCharacterKind() != 4) {
             return FALSE;
         }
-        if (character->HasEnteredState115() != 0) {
+        if (character->IsHiddenOutOfPlay() != 0) {
             return FALSE;
         }
         if (((Pokemon *) character)->mClaimed != 0) {
@@ -1715,7 +1715,7 @@ static inline BOOL IsHeldTouchablePokemon(Character *character) {
 }
 
 // While the touch is held: follows the pointer from the pressed character to a possible target.
-s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player;
     s32 isSoloWazaDrag;
     s32 result;
@@ -1901,7 +1901,7 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
 }
 
 // Handles the pen lifting: a tap selects a character, a drag that ends on a partner adds it as a helper.
-s32 ModeField::StopTouchState1(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
     s32 result = 0;
     FieldPlayer *player = mPlayers[playerIndex];
     Character *nextActionObject;
@@ -2034,7 +2034,7 @@ s32 ModeField::StopTouchWhileHelping(s32 playerIndex, TPTarget *target) {
     return 0;
 }
 
-s32 ModeField::StartTouchState16(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::StartTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
     s32 result = 0;
     FieldPlayer *player = mPlayers[playerIndex];
     Character *touchedCharacter;
@@ -2061,11 +2061,11 @@ s32 ModeField::StartTouchState16(s32 playerIndex, TPTarget *touched) {
     return result != 0 ? 2 : 0;
 }
 
-s32 ModeField::UpdateTouchState16(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::UpdateTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
     return 0;
 }
 
-s32 ModeField::StopTouchState16(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::StopTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player->IsHelpIdle() != 0) {
         SetCharacterKindOutline(&player->mPressedCharacter, 0);
@@ -2074,7 +2074,7 @@ s32 ModeField::StopTouchState16(s32 playerIndex, TPTarget *touched) {
     return 0;
 }
 
-s32 ModeField::StartTouchState71(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::StartTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
     s32 result = 0;
     FieldPlayer *player = mPlayers[playerIndex];
     Character *touchedCharacter;
@@ -2100,15 +2100,15 @@ s32 ModeField::StartTouchState71(s32 playerIndex, TPTarget *touched) {
     return result != 0 ? 2 : 0;
 }
 
-s32 ModeField::StopTouchState71(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::StopTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
     return 0;
 }
 
-s32 ModeField::UpdateTouchState71(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::UpdateTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
     return 0;
 }
 
-s32 ModeField::StartTouchState9(s32 playerIndex, TPTarget *touched) {
+s32 ModeField::StartTouchWhileOnPartyMap(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player = mPlayers[playerIndex];
     s32 result = 0;
     s32 pickResult;
@@ -2156,16 +2156,16 @@ found:
     if (player != 0) {
         if (player->mState == FIELD_PLAYER_STATE_IDLE) {
             if (player->IsHelpRunning() == 0) {
-                result = StartTouchState1(playerIndex, touchPos, touched);
+                result = StartTouchWhileIdle(playerIndex, touchPos, touched);
             } else {
                 result = StartTouchWhileHelping(playerIndex, touched);
             }
         } else if (player->mState == FIELD_PLAYER_STATE_CAPTURE) {
-            result = StartTouchState16(playerIndex, touched);
+            result = StartTouchWhileCapturing(playerIndex, touched);
         } else if (player->mState == FIELD_PLAYER_STATE_TRIAL) {
-            result = StartTouchState71(playerIndex, touched);
+            result = StartTouchWhileInTrial(playerIndex, touched);
         } else if (player->mState == FIELD_PLAYER_STATE_PARTY_MAP_WAIT) {
-            result = StartTouchState9(playerIndex, touched);
+            result = StartTouchWhileOnPartyMap(playerIndex, touched);
         }
     }
     if (result & 1) {
@@ -2194,14 +2194,14 @@ found:
     if (player != 0) {
         if (player->mState == FIELD_PLAYER_STATE_IDLE) {
             if (player->IsHelpRunning() == 0) {
-                result = UpdateTouchState1(playerIndex, touched);
+                result = UpdateTouchWhileIdle(playerIndex, touched);
             } else {
                 result = UpdateTouchWhileHelping(playerIndex, touched);
             }
         } else if (player->mState == FIELD_PLAYER_STATE_CAPTURE) {
-            result = UpdateTouchState16(playerIndex, touched);
+            result = UpdateTouchWhileCapturing(playerIndex, touched);
         } else if (player->mState == FIELD_PLAYER_STATE_TRIAL) {
-            result = UpdateTouchState71(playerIndex, touched);
+            result = UpdateTouchWhileInTrial(playerIndex, touched);
         }
         if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
             UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[(gGameData->mPlayerRecordIndices + 1)[playerIndex]]);
@@ -2230,14 +2230,14 @@ found:
     if (player != 0) {
         if (player->mState == FIELD_PLAYER_STATE_IDLE) {
             if (player->IsHelpRunning() == 0) {
-                result = StopTouchState1(playerIndex, touched);
+                result = StopTouchWhileIdle(playerIndex, touched);
             } else {
                 result = StopTouchWhileHelping(playerIndex, touched);
             }
         } else if (player->mState == FIELD_PLAYER_STATE_CAPTURE) {
-            result = StopTouchState16(playerIndex, touched);
+            result = StopTouchWhileCapturing(playerIndex, touched);
         } else if (player->mState == FIELD_PLAYER_STATE_TRIAL) {
-            result = StopTouchState71(playerIndex, touched);
+            result = StopTouchWhileInTrial(playerIndex, touched);
         }
         SetCharacterKindOutline(&player->mPointedCharacter, 0);
         SetCharacterKindOutline(&player->mPressedCharacter, 0);
@@ -2534,7 +2534,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
             if (IsPartnerMember(&gGameData->mParties[playerIndex], memberIndex) != 0) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    memberCharacter->EnterState115();
+                    memberCharacter->EnterOutOfPlayState();
                 }
             }
         }
@@ -2555,7 +2555,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        EnterState61(memberCharacter, 0, 0);
+                        EnterDelayedSlideInState(memberCharacter, 0, 0);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -2568,7 +2568,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
                     if (memberCharacter->GetCharacterKind() == 1) {
-                        EnterState61(memberCharacter, 18, 200);
+                        EnterDelayedSlideInState(memberCharacter, 18, 200);
                     } else if (memberCharacter->GetCharacterKind() != 2) {
                         memberCharacter->GetCharacterKind();
                     }
@@ -4292,7 +4292,7 @@ inline BOOL IsSoloMemberReady(CharacterHandle *handle) {
     if (character->GetCharacterKind() != 4) {
         return FALSE;
     }
-    if (character->HasEnteredState115() != 0) {
+    if (character->IsHiddenOutOfPlay() != 0) {
         return FALSE;
     }
     if (((Pokemon *) character)->IsClaimed() != 0) {
@@ -4547,11 +4547,11 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 {
                     Player *character = GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), 0);
                     Character *carried;
-                    character->HoldInState12();
+                    character->HoldInStandState();
                     carried = fieldPlayer->mCarriedCharacter.GetCharacter();
                     RemoveActionControl(gCharacterMgr, carried);
                     carried->mCharacterFlags |= 2;
-                    carried->SetState102AtObject(character);
+                    carried->SetCarryAwayState(character);
                 }
                 fieldPlayer->mState = FIELD_PLAYER_STATE_CARRY_WAIT;
                 break;
@@ -4794,7 +4794,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         canUse = 0;
                     } else if (soloMember->GetCharacterKind() != 4) {
                         canUse = 0;
-                    } else if (soloMember->HasEnteredState115() != 0) {
+                    } else if (soloMember->IsHiddenOutOfPlay() != 0) {
                         canUse = 0;
                     } else if (((Pokemon *) soloMember)->IsClaimed() != 0) {
                         canUse = 0;
@@ -5352,7 +5352,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     Player *character =
                         GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), memberIndex);
                     if (character != NULL && character->GetCharacterKind() == 1) {
-                        EnterState60(character, &fieldPlayer->mExitPos, 0, 0, 0);
+                        EnterExitWalkState(character, &fieldPlayer->mExitPos, 0, 0, 0);
                     }
                 }
                 fieldPlayer->mStep = 60;
@@ -5361,7 +5361,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     Player *character =
                         GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), memberIndex);
                     if (character != NULL && character->GetCharacterKind() == 1) {
-                        EnterState60(character, &fieldPlayer->mExitPos, 8, 175, 60);
+                        EnterExitWalkState(character, &fieldPlayer->mExitPos, 8, 175, 60);
                     }
                 }
                 fieldPlayer->mStep = 300;
@@ -5988,7 +5988,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         canUse = 0;
                     } else if (candidate->GetCharacterKind() != 4) {
                         canUse = 0;
-                    } else if (candidate->HasEnteredState115() != 0) {
+                    } else if (candidate->IsHiddenOutOfPlay() != 0) {
                         canUse = 0;
                     } else if (((Pokemon *) candidate)->IsClaimed() != 0) {
                         canUse = 0;
@@ -6137,10 +6137,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 Vec3 *position = character->GetPosition();
                 StopPartyRide(fieldPlayer->mPlayerIndex, *position, 1, 0);
             }
-            character->HoldInState12();
+            character->HoldInStandState();
             soloMember = fieldPlayer->mSoloMember.GetCharacter();
             RemoveActionControl(gCharacterMgr, soloMember);
-            soloMember->SetState102AtObject(character);
+            soloMember->SetCarryAwayState(character);
             SetMapDim(fieldPlayer->mMap, 1, 0);
             fieldPlayer->SetOtherCharactersHidden(1, NULL, soloMember, 0, 0);
             SetWeatherLayersHidden(fieldPlayer->mMap, 1);
@@ -7669,7 +7669,7 @@ static inline BOOL IsReadyHelper(Pokemon *x) {
     if (x->GetCharacterKind() != 4) {
         return FALSE;
     }
-    if (x->HasEnteredState115() != 0) {
+    if (x->IsHiddenOutOfPlay() != 0) {
         return FALSE;
     }
     if (x->mClaimed != 0) {
@@ -8779,8 +8779,8 @@ BOOL FieldPlayer::SpawnCarriedPokemon(MapRecord *recordIndex, MapSnatch *mapSnat
         pokemon->mCharacterFlags |= 0x80000;
         pokemon->mCharacterFlags |= 0x200000;
         pokemon->mCharacterFlags |= 2;
-        pokemon->SetState103WithTarget(leader, &spawnPos);
-        leader->HoldInState13();
+        pokemon->SetDeliverState(leader, &spawnPos);
+        leader->HoldInCatchState();
         leader->SetPosition(&startPos);
         RecallFollowers(&gGameData->mParties[mPlayerIndex], 0);
         mFollowersRecalled = 1;
@@ -9006,7 +9006,7 @@ Vec3 Map::FindRecordPosBelow(Vec3 *pos) {
 }
 
 Vec3 Pokemon::InitPokemonYakumonoAbility(Yakumono *yakumono) {
-    EnterState115();
+    EnterOutOfPlayState();
     Vec3 pos = InitYakumonoAbility(yakumono, this);
     return pos;
 }
@@ -9024,7 +9024,7 @@ void FinishFieldYakumonoAbility(Yakumono *yakumono, Character *character) {
 }
 
 void Pokemon::ReleasePokemonYakumonoAbility(Yakumono *yakumono) {
-    LeaveState115();
+    LeaveOutOfPlayState();
     ReleaseYakumonoAbility(yakumono);
 }
 
@@ -9824,7 +9824,7 @@ s32 FieldPlayer::UpdateLeavingCharacters() {
             } else {
                 x = zeroCharacter;
             }
-            if (x->HasEnteredState115() == 0) {
+            if (x->IsHiddenOutOfPlay() == 0) {
                 if (x->HasFinishedForcedLeave() != 0 || ++mLeavingFrames[i] > 400) {
                     RemoveMemberCharacter(&gGameData->mParties[mPlayerIndex], x);
                     delete x;
@@ -9870,8 +9870,8 @@ BOOL FieldPlayer::PickRandomMember(s32 *removedIndex, s32 withEffect) {
                             ReturnRecalledMember(&GetRemovalPlayerParty(mPlayerIndex)->mMembers[i],
                                                  &GetRemovalPlayerParty(mPlayerIndex)->mPosition);
                         } else {
-                            if (memberCharacter->HasEnteredState115() != 0) {
-                                memberCharacter->LeaveState115();
+                            if (memberCharacter->IsHiddenOutOfPlay() != 0) {
+                                memberCharacter->LeaveOutOfPlayState();
                             }
                         }
                         candidates[candidateCount++] = i;

@@ -1361,7 +1361,7 @@ s32 ScriptThread::ScriptIsCharacterHidden(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != 0) {
         if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
-            BOOL isHidden = character->HasEnteredState115();
+            BOOL isHidden = character->IsHiddenOutOfPlay();
             mStack[++mStackTop] = isHidden;
         } else {
             s32 isHidden = (character->mCharacterFlags & 0xe000) != 0 ? 1 : 0;
@@ -3233,16 +3233,16 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         case 24:
             RemoveActionControl(gCharacterMgr, character);
-            if (character->HasEnteredState115() != 0) {
-                character->LeaveState115();
+            if (character->IsHiddenOutOfPlay() != 0) {
+                character->LeaveOutOfPlayState();
             }
             character->StartForcedLeave();
             mStack[++mStackTop] = 0;
             break;
         case 25:
             RemoveActionControl(gCharacterMgr, character);
-            if (character->HasEnteredState115() != 0) {
-                character->LeaveState115();
+            if (character->IsHiddenOutOfPlay() != 0) {
+                character->LeaveOutOfPlayState();
             }
             character->StartForcedLeaveWithEffect();
             mStack[++mStackTop] = 0;
@@ -4956,7 +4956,7 @@ s32 ScriptThread::ScriptStartMoveToMapPoint(s32) {
     position = GetMapPointPosition(gScriptMgr, pointId);
     position.y = height << 9;
     if (character != NULL) {
-        character->StartState101Toward(&position, callCount);
+        character->StartMoveToPointState(&position, callCount);
     }
     return 3;
 }
@@ -5158,11 +5158,11 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
     {
         switch (command) {
             case 0:
-                character->StartState18Ahead(GetEightWayHeading(mStack[mStackTop--] & 7));
+                character->StartJumpAheadState(GetEightWayHeading(mStack[mStackTop--] & 7));
                 mStack[++mStackTop] = 0;
                 break;
             case 1:
-                character->SetState15();
+                character->SetFallState();
                 mStack[++mStackTop] = 0;
                 break;
             case 2:
@@ -5174,7 +5174,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 mStack[++mStackTop] = 0;
                 break;
             case 4:
-                mStack[++mStackTop] = character->IsNotInState15To18();
+                mStack[++mStackTop] = character->IsNotInFallOrJumpState();
                 break;
             // Rebuild the Pokemon as the party's own, keeping its place and spawn slot.
             case 6: {

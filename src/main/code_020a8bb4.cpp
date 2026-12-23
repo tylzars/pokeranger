@@ -185,7 +185,7 @@ void MoveTrialCharacterToPoint(Trial *trial, Map *map, s32 slot, s32 offsetX, s3
         position.x += (offsetX + 128) << 9;
         position.z += (96 - offsetY) << 9;
         RemoveActionControl(gCharacterMgr, character);
-        character->StartState101Toward(&position, commandArg3);
+        character->StartMoveToPointState(&position, commandArg3);
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
@@ -195,7 +195,7 @@ void UnpinCharacter(Trial *trial, Map *map, s32 slot) {
     Character *character = entry->mRef.GetCharacter();
     if (character != NULL) {
         RemoveActionControl(gCharacterMgr, character);
-        character->SetState8();
+        character->SetRecordEffectState();
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
 }
@@ -205,7 +205,7 @@ void StartCharacterLeaving(Trial *trial, Map *map, s32 slot, s32 stateValue) {
     Character *character = entry->mRef.GetCharacter();
     if (character != NULL) {
         RemoveActionControl(gCharacterMgr, character);
-        ((Pokemon *) character)->SetState110WithValue(stateValue);
+        ((Pokemon *) character)->SetLeaveCenterEffectState(stateValue);
         trial->mCharacters[slot - 1].mLeaving = TRUE;
         trial->mCharacters[slot - 1].mPinned = FALSE;
     }
@@ -228,7 +228,7 @@ void RemoveDepartedCharacters(Trial *trial) {
         TrialCharacter *entry = &trial->mCharacters[i];
         Character *character = trial->mCharacters[i].mRef.GetCharacter();
         if (character != NULL && trial->mCharacters[i].mLeaving != 0 &&
-            ((Pokemon *) character)->IsNotInState110() != 0) {
+            ((Pokemon *) character)->IsNotInLeaveCenterEffectState() != 0) {
             trial->mCharacters[i].mLeaving = FALSE;
             delete character;
             SetCharacterHandle(&entry->mRef, NULL);

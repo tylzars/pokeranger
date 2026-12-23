@@ -82,7 +82,7 @@ void Pokemon::StartOthersCaptureReaction() {
                 position.x = source->x;
                 position.y = source->y;
                 position.z = source->z;
-                other->StartState22(&position);
+                other->StartChaseState(&position);
             }
         }
     }

@@ -154,9 +154,9 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
                 }
                 PlayLandingFgm();
                 if (mUsesSpawnHeading != 0) {
-                    SetState21WithAngle(mSpawnHeading);
+                    SetHiddenWaitStateWithAngle(mSpawnHeading);
                 } else {
-                    SetState21();
+                    SetHiddenWaitState();
                 }
             }
             break;
@@ -273,7 +273,7 @@ void Pokemon::UpdateGroupLeadership() {
 }
 
 // Attacks while the player is close; an attack that runs long enough also sends away the nearest follower.
-void Pokemon::UpdateState28(Vec3 *velocity) {
+void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
     Pokemon *follower;
     s32 distance;
     s32 step;
