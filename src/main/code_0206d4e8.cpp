@@ -221,28 +221,28 @@ void AdvanceEffectMotion(Unk020655e0B *effect) {
     u32 i;
     s32 size;
     Unk020f4730 *shadows;
-    Unk02090a0c *shadow;
+    Shadow *shadow;
     s32 byteOffset;
     AdvanceEffectSteering(effect);
-    if (effect->mUnk_33a_7 != 0 && data_020f4730 != NULL) {
+    if (effect->mUnk_33a_7 != 0 && gShadowMgr != NULL) {
         Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
         size = effect->mUnk_2cc >> 4;
         if (effect->mUnk_2e8 != 0x1000) {
             size = MUL_FIXED12_ROUNDED(size, effect->mUnk_2e8);
         }
         pos.y = 0;
-        shadows = data_020f4730;
+        shadows = gShadowMgr;
         for (i = 0; i < 12; i++) {
             if (shadows->mUnk_98[i] == 0) {
                 byteOffset = i * 0x34;
                 shadows->mUnk_98[i] = 1;
-                ((Unk02090a0c *) (shadows->mUnk_94 + byteOffset))->mUnk_33 = 0;
-                func_02090a4c((Unk02090a0c *) (shadows->mUnk_94 + byteOffset), size);
-                func_02090bd4((Unk02090a0c *) (shadows->mUnk_94 + byteOffset), 0x20);
-                shadow = (Unk02090a0c *) (shadows->mUnk_94 + byteOffset);
-                shadow->mUnk_04.x = pos.x;
-                shadow->mUnk_04.y = pos.y;
-                shadow->mUnk_04.z = pos.z;
+                ((Shadow *) (shadows->mUnk_94 + byteOffset))->mHidden = 0;
+                SetShadowSize((Shadow *) (shadows->mUnk_94 + byteOffset), size);
+                SetShadowAlphaRate((Shadow *) (shadows->mUnk_94 + byteOffset), 0x20);
+                shadow = (Shadow *) (shadows->mUnk_94 + byteOffset);
+                shadow->mPosition.x = pos.x;
+                shadow->mPosition.y = pos.y;
+                shadow->mPosition.z = pos.z;
                 break;
             }
         }

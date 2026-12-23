@@ -304,7 +304,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             mUnk_65d = 1;
             mUnk_8c |= 1;
-            mUnk_520.mUnk_33 = 1;
+            mUnk_520.mHidden = 1;
             mUnk_418 &= ~0x10;
             mUnk_4fc[0].func_v2(54);
             SetState(115);

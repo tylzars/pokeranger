@@ -362,7 +362,7 @@ void func_020138e8(void) {}
 #pragma thumb on
 
 inline Unk02012ef4E::Unk02012ef4E() {
-    func_02090c04((Unk02090a0c *) this, 0);
+    InitShadow((Shadow *) this, 0);
 }
 
 Player::Player(Unk02003260D *b, Unk02003260C *c)
@@ -630,7 +630,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
         if (a->mUnk_48c == 2) {
             a->mUnk_2fc.mCollisionMask.mCollision |= 0x40;
         }
-        func_02090a4c((Unk02090a0c *) &a->mUnk_4d4, a->mUnk_550->mUnk_07 << 9);
+        SetShadowSize((Shadow *) &a->mUnk_4d4, a->mUnk_550->mUnk_07 << 9);
         a->func_02013948();
         a->func_02010114();
         if (a->mUnk_5fc != 0) {

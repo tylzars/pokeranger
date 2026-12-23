@@ -8,11 +8,11 @@
 #define SHADOW_SIZE_S 1
 #define SHADOW_SIZE_M 2
 #define SHADOW_SIZE_L 3
-struct Unk02090a0c {
-    Unk02090a0c(s32 a);
+struct Shadow {
+    Shadow(s32 a);
 
     /* 00 */ s32 mSize;
-    /* 04 */ Vec3 mUnk_04;
+    /* 04 */ Vec3 mPosition;
     /* 10 */ s32 mScaleX;
     /* 14 */ s32 mScaleY;
     /* 18 */ s32 mScaleZ;
@@ -27,17 +27,17 @@ struct Unk02090a0c {
     /* 30 */ u8 mSizeShiftT : 4;
     /* 31 */ u8 mAlpha;
     /* 32 */ u8 mSizeClass;
-    /* 33 */ u8 mUnk_33;
+    /* 33 */ u8 mHidden;
 };
 
-void SetShadowScale(Unk02090a0c *shadow, s32 size);
+void SetShadowScale(Shadow *shadow, s32 size);
 
-struct Unk02090a0c;
+struct Shadow;
 
-void func_02090a4c(Unk02090a0c *shadow, s32 size);
+void SetShadowSize(Shadow *shadow, s32 size);
 
-void func_02090bd4(Unk02090a0c *shadow, s32 rate);
+void SetShadowAlphaRate(Shadow *shadow, s32 rate);
 
-s32 func_02090bfc(void *shadow);
+s32 GetShadowFullAlpha(void *shadow);
 
-Unk02090a0c *func_02090c04(Unk02090a0c *shadow, s32 size);
+Shadow *InitShadow(Shadow *shadow, s32 size);

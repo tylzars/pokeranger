@@ -12,26 +12,26 @@ static const s32 gShadowSizeDivisors[4] = {
     0x8000,
 };
 
-Unk02090a0c *func_02090c04(Unk02090a0c *shadow, s32 size) {
+Shadow *InitShadow(Shadow *shadow, s32 size) {
     shadow->mAlpha = SHADOW_FULL_ALPHA;
-    shadow->mUnk_33 = 0;
-    func_02090a4c(shadow, size);
+    shadow->mHidden = 0;
+    SetShadowSize(shadow, size);
     return shadow;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-s32 func_02090bfc(void *shadow) {
+s32 GetShadowFullAlpha(void *shadow) {
     return SHADOW_FULL_ALPHA;
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void func_02090bd4(Unk02090a0c *shadow, s32 rate) {
+void SetShadowAlphaRate(Shadow *shadow, s32 rate) {
     u32 fullAlpha;
-    fullAlpha = func_02090bfc(shadow);
+    fullAlpha = GetShadowFullAlpha(shadow);
     shadow->mAlpha = (u32) (fullAlpha * rate) >> 5;
 }
 #pragma thumb on
@@ -41,7 +41,7 @@ void func_02090bd4(Unk02090a0c *shadow, s32 rate) {
 enum Unk02090a4cA { Unk02090a4cA_0 };
 
 // Picks the texture by size, then sets scale, offsets and quad corners.
-void func_02090a4c(Unk02090a0c *shadow, s32 size) {
+void SetShadowSize(Shadow *shadow, s32 size) {
     u32 width;
     size = size << 1;
     width = size >> 9;
@@ -56,19 +56,19 @@ void func_02090a4c(Unk02090a0c *shadow, s32 size) {
     }
     SetShadowScale(shadow, size);
     Unk02090a4cA sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mTextureAddress = GetVramTextureOffset(&data_020f4730->mUnk_04[sizeClass]);
+    shadow->mTextureAddress = GetVramTextureOffset(&gShadowMgr->mUnk_04[sizeClass]);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mPaletteAddress = GetVramPaletteOffset(&data_020f4730->mUnk_04[sizeClass]);
+    shadow->mPaletteAddress = GetVramPaletteOffset(&gShadowMgr->mUnk_04[sizeClass]);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    s32 x = data_020f4730->mUnk_34[sizeClass].mUnk_00 << 5;
+    s32 x = gShadowMgr->mUnk_34[sizeClass].mUnk_00 << 5;
     shadow->mOffsetX = ((s64) x * shadow->mScaleX + 0x800) >> 12;
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    s32 y = data_020f4730->mUnk_34[sizeClass].mUnk_01 << 5;
+    s32 y = gShadowMgr->mUnk_34[sizeClass].mUnk_01 << 5;
     shadow->mOffsetY = ((s64) y * shadow->mScaleY + 0x800) >> 12;
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mSizeShiftS = data_020f4730->mUnk_34[sizeClass].mUnk_02;
+    shadow->mSizeShiftS = gShadowMgr->mUnk_34[sizeClass].mUnk_02;
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
-    shadow->mSizeShiftT = data_020f4730->mUnk_34[sizeClass].mUnk_03;
+    shadow->mSizeShiftT = gShadowMgr->mUnk_34[sizeClass].mUnk_03;
     shadow->mQuadWidth = (0x1000 << shadow->mSizeShiftS) >> 4;
     shadow->mQuadHeight = -(0x1000 << shadow->mSizeShiftT) >> 4;
 }
@@ -76,7 +76,7 @@ void func_02090a4c(Unk02090a0c *shadow, s32 size) {
 
 #pragma thumb off
 
-void SetShadowScale(Unk02090a0c *shadow, s32 size) {
+void SetShadowScale(Shadow *shadow, s32 size) {
     shadow->mSize = size;
     shadow->mScaleZ = DivideFixed(shadow->mSize, gShadowSizeDivisors[shadow->mSizeClass]) << 4;
     shadow->mScaleY = shadow->mScaleZ;

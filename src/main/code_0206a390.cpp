@@ -102,8 +102,8 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
                                        targetMask, (EffectEmitterView *) emitter,
                                        (EffectReqCsvRowView *) request) != 0) {
                 if (request->mChildEffectId != 0) {
-                    func_0206f048(&childHandle, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos,
-                                                            rawDirection, NULL, 0xffff, 0, 0, 6));
+                    SetEffectHandle(&childHandle, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos,
+                                                              rawDirection, NULL, 0xffff, 0, 0, 6));
                 }
                 return emitter;
             }
@@ -117,8 +117,8 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
         emitter->mUnk_3c = request->mUnk_2e;
         emitter->mUnk_3b = 0;
         if (request->mChildEffectId != 0) {
-            func_0206f048(&childHandle2, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
-                                                     NULL, 0xffff, 0, 0, 6));
+            SetEffectHandle(&childHandle2, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
+                                                       NULL, 0xffff, 0, 0, 6));
         }
         emitter->mUnk_48 = 0;
         if (request->mUnk_3c != 0xffff) {

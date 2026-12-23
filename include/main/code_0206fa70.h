@@ -7,7 +7,7 @@ struct Unk0206fa94B {
 };
 
 // A view of the eight flying effects and the count of arrivals not yet taken.
-struct Unk0206fa94 {
+struct FlyingEffectSet {
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mArrivedCount;
     /* 08 */ Unk0206fa94B mEffects[8];
@@ -15,5 +15,5 @@ struct Unk0206fa94 {
 
 s32 func_0206fc5c(Unk0206fa94B *a);
 
-void func_0206fa94(Unk0206fa94 *flyingEffects);
-s32 func_0206fab8(Unk0206fa94 *flyingEffects);
+void UpdateFlyingEffects(FlyingEffectSet *flyingEffects);
+s32 TryTakeArrivedEffect(FlyingEffectSet *flyingEffects);

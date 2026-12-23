@@ -179,7 +179,7 @@ void UnkStruct_020346f0::func_02044504(u32 b) {
     } else if ((b & 0x400) != 0) {
         mUnk_65d = 1;
         mUnk_8c |= 1;
-        mUnk_520.mUnk_33 = 1;
+        mUnk_520.mHidden = 1;
         SetGroundEffect(1);
     }
 }
@@ -286,10 +286,10 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
     }
     if (mUnk_5f0 != 0 && r7 < b) {
         s32 i = mUnk_5f0 - 1;
-        if (func_0206efd8(&mUnk_574[i]) != 0) {
-            Vec3 v = *func_0206ebb0(&mUnk_574[i]);
+        if (IsEffectAlive(&mUnk_574[i]) != 0) {
+            Vec3 v = *GetEffectPos(&mUnk_574[i]);
             Unk0206a318C o;
-            func_0206e858(&mUnk_574[i]);
+            StopEffect(&mUnk_574[i]);
             Unk0206a318B *z = 0;
             mUnk_574[i].mUnk_00 = z;
             if (z != 0) {
@@ -445,7 +445,7 @@ void UnkStruct_020346f0::func_02043fbc() {
     } else {
         r1 = 0xea;
     }
-    func_0206f048(&q, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, r1, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+    SetEffectHandle(&q, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, r1, 0, &v, 0, 0, 0xffff, 0, 0, 6));
 }
 
 int UnkStruct_020346f0::func_02043f8c() {
@@ -800,7 +800,7 @@ void UnkStruct_020346f0::func_02043818() {
     func_020441fc();
     mUnk_65d = 1;
     mUnk_8c |= 1;
-    mUnk_520.mUnk_33 = 1;
+    mUnk_520.mHidden = 1;
     mUnk_2be = 0;
     mUnk_4a8 |= 0x20;
 }
@@ -868,7 +868,7 @@ void UnkStruct_020346f0::func_02043650() {
     func_02042e3c(0);
     mUnk_65d = 1;
     mUnk_8c |= 1;
-    mUnk_520.mUnk_33 = 1;
+    mUnk_520.mHidden = 1;
     mUnk_418 &= ~0x10;
     mUnk_2be = 0;
     func_02040fe0(0);
@@ -880,7 +880,7 @@ void UnkStruct_020346f0::func_020435f8() {
     func_02042e3c(1);
     mUnk_65d = 0;
     mUnk_8c &= ~1;
-    mUnk_520.mUnk_33 = 0;
+    mUnk_520.mHidden = 0;
     mUnk_418 |= 0x10;
     SetState(0);
 }

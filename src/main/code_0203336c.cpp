@@ -635,7 +635,7 @@ void UnkStruct_020346f0::func_02033690(Vec3 *b) {
         v.y = w->y;
         v.z = w->z;
         Unk0206a318C t;
-        func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+        SetEffectHandle(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xa5, 0, &v, 0, 0, 0xffff, 0, 0, 6));
     }
 }
 
@@ -743,7 +743,7 @@ void UnkStruct_020346f0::func_0203336c(Vec3 *b) {
                 v.x += -(p * 0x3000) >> 12;
                 s32 q = o < 0 ? -o : o;
                 v.z += -(data_020df688[(((q << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
-                func_0206ec18(&mUnk_56c, &v);
+                SetEffectPos(&mUnk_56c, &v);
                 mUnk_714 = func_0204487c(o + 0x359);
                 mHeading = mUnk_714;
                 FaceHeading();

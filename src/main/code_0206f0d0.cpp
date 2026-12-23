@@ -14,7 +14,7 @@
 
 #pragma thumb on
 
-Unk0206f0a8 *gEffectColorAnimPool;
+EffectColorAnimPool *gEffectColorAnimPool;
 
 #define EFFECT_ANIM_CMD_WAIT 1
 #define EFFECT_ANIM_CMD_COLOR 2
@@ -201,7 +201,7 @@ s32 AdvanceEffectColorAnim(EffectColorAnim *anim) {
     return TRUE;
 }
 
-Unk02048accJ::Unk02048accJ() {
+EffectColorAnimMgr::EffectColorAnimMgr() {
     FSFile file;
     DataFile *table;
     mUsedList.mHead = NULL;
@@ -226,7 +226,7 @@ Unk02048accJ::Unk02048accJ() {
     }
 }
 
-Unk02048accJ::~Unk02048accJ() {
+EffectColorAnimMgr::~EffectColorAnimMgr() {
     func_020b20b0(mAnims);
     if (mScriptTable != NULL) {
         ::operator delete(mScriptTable);
@@ -235,7 +235,7 @@ Unk02048accJ::~Unk02048accJ() {
     gEffectColorAnimPool = NULL;
 }
 
-EffectColorAnim *StartEffectColorAnim(Unk0206f0a8 *pool, s32 scriptId) {
+EffectColorAnim *StartEffectColorAnim(EffectColorAnimPool *pool, s32 scriptId) {
     EffectColorAnim *anim = pool->mFreeList.mHead;
     if (anim != NULL) {
         anim->mScript = GetDataFileEntry(pool->mScriptTable, scriptId);

@@ -4078,7 +4078,7 @@ inline s32 func_ov002_021001a4_inline17(Unk02001af4 *h) {
 
 inline void func_ov002_021001a4_inline18(Unk0206a318B *a) {
     Unk0206a318C w;
-    func_0206f048(&w, a);
+    SetEffectHandle(&w, a);
 }
 
 static inline void func_ov002_021001a4_inline19(Vec3 *m, const Vec3 &q) {
@@ -8714,7 +8714,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
         if (mUnk_08 == 60) {
             Vec3 t = *GetPlayerCharacter(&gGameData->mParties[mUnk_0c])->vfunc_130();
             Unk0206a318C w;
-            func_0206f048(&w, SpawnEffect(&mUnk_1cC->mUnk_19b0, 0x10c, 0, &t, 0, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&w, SpawnEffect(&mUnk_1cC->mUnk_19b0, 0x10c, 0, &t, 0, 0, 0xffff, 0, 0, 6));
         } else if (mUnk_08 == 90) {
             GameData *d = gGameData;
             PlayerRecord *p = &d->mPlayerRecords[d->mUnk_56e6[mUnk_0c]];
@@ -9871,7 +9871,7 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
     Unk02003260A *p;
     Unk02003260A *q;
     if (b != 0) {
-        data_020f4730->mUnk_00 = 1;
+        gShadowMgr->mUnk_00 = 1;
         for (p = mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
             if (e != 0 || p->vfunc_08() == 2) {
                 func_0200411c((Character *) p, 1);
@@ -9893,7 +9893,7 @@ void Unk020fb90c::func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s
             func_0200411c((Character *) p, 1);
         }
     } else {
-        data_020f4730->mUnk_00 = 0;
+        gShadowMgr->mUnk_00 = 0;
         for (p = mUnk_1c->mUnk_1920.mUnk_00; p != 0; p = p->mUnk_484) {
             func_0200411c((Character *) p, 0);
         }

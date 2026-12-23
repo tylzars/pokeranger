@@ -112,7 +112,7 @@ extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
         v.y = 0;
         v.x += b << 9;
         v.z += c << 9;
-        a->mUnk_520.mUnk_04 = v;
+        a->mUnk_520.mPosition = v;
         func_01ffef2c(&a->mUnk_520);
     }
 }

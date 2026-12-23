@@ -27,9 +27,9 @@ struct Unk02048accH : public Unk020b2bfc {
     Unk02048accH();
 };
 
-struct Unk02048accB : public Unk020f4730 {
-    Unk02048accB();
-    ~Unk02048accB();
+struct ShadowMgr : public Unk020f4730 {
+    ShadowMgr();
+    ~ShadowMgr();
 };
 
 struct Unk02048accM {
@@ -80,21 +80,21 @@ struct Unk02048accD {
     /* 0x10 */ Unk02048accL *mUnk_10;
 };
 
-struct Unk02048accJ : public Unk0206f0a8 {
-    Unk02048accJ();
-    ~Unk02048accJ();
+struct EffectColorAnimMgr : public EffectColorAnimPool {
+    EffectColorAnimMgr();
+    ~EffectColorAnimMgr();
 };
 
-struct Unk02048accE {
-    Unk02048accE();
-    ~Unk02048accE();
+struct EffectSoundQueue {
+    EffectSoundQueue();
+    ~EffectSoundQueue();
 
-    /* 0x00 */ Unk0206fa4c mUnk_00[3];
+    /* 0x00 */ EffectSoundRequest mUnk_00[3];
 };
 
-struct Unk02048accF : public Unk0206f4cc {
-    Unk02048accF();
-    ~Unk02048accF();
+struct EffectSequenceMgr : public EffectSequencePool {
+    EffectSequenceMgr();
+    ~EffectSequenceMgr();
 };
 
 struct Unk02048accO {

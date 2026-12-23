@@ -110,14 +110,14 @@ void UnkStruct_020346f0::func_0203306c(Vec3 *b) {
             mUnk_718 = 0;
             EffectHandleResult t = SpawnSizedEffectPart(0);
             mUnk_56c = t;
-            func_0206eb08(&mUnk_56c, mUnk_714);
+            SetEffectUniformScale(&mUnk_56c, mUnk_714);
             mStep = 1;
             break;
         case 1:
             if (mStateTimer == 0) {
                 EffectHandleResult t = SpawnSizedEffectPart(1);
                 mUnk_56c = t;
-                func_0206eb08(&mUnk_56c, mUnk_714);
+                SetEffectUniformScale(&mUnk_56c, mUnk_714);
                 mStateTimer = mStateValue;
                 mStep = 2;
             }
@@ -139,14 +139,14 @@ void UnkStruct_020346f0::func_0203306c(Vec3 *b) {
                     }
                 }
                 func_020b1468(&f, 0, mUnk_3ac, 1);
-                if (func_0206efd8(&mUnk_56c) != 0) {
-                    func_0206eb78(&mUnk_56c, &f);
+                if (IsEffectAlive(&mUnk_56c) != 0) {
+                    PlaceFollowEffect(&mUnk_56c, &f);
                 }
             } else {
                 StopEffects();
                 EffectHandleResult t = SpawnSizedEffectPart(2);
                 mUnk_56c = t;
-                func_0206eb08(&mUnk_56c, mUnk_714);
+                SetEffectUniformScale(&mUnk_56c, mUnk_714);
                 mStateTimer = 20;
                 mStep = 3;
             }

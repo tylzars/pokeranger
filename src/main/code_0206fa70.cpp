@@ -5,9 +5,9 @@
 
 #pragma thumb on
 
-Unk0206fa4c *gEffectSoundQueue;
+EffectSoundRequest *gEffectSoundQueue;
 
-s32 func_0206fab8(Unk0206fa94 *flyingEffects) {
+s32 TryTakeArrivedEffect(FlyingEffectSet *flyingEffects) {
     if (flyingEffects->mArrivedCount != 0) {
         flyingEffects->mArrivedCount = flyingEffects->mArrivedCount - 1;
         return TRUE;
@@ -15,7 +15,7 @@ s32 func_0206fab8(Unk0206fa94 *flyingEffects) {
     return FALSE;
 }
 
-void func_0206fa94(Unk0206fa94 *flyingEffects) {
+void UpdateFlyingEffects(FlyingEffectSet *flyingEffects) {
     s32 i;
     for (i = 0; i < 8; i++) {
         if (func_0206fc5c(&flyingEffects->mEffects[i]) != 0) {
@@ -24,11 +24,11 @@ void func_0206fa94(Unk0206fa94 *flyingEffects) {
     }
 }
 
-Unk02048accE::Unk02048accE() {
+EffectSoundQueue::EffectSoundQueue() {
     gEffectSoundQueue = mUnk_00;
     MI_CpuFill8(this, 0, 12);
 }
 
-Unk02048accE::~Unk02048accE() {
+EffectSoundQueue::~EffectSoundQueue() {
     gEffectSoundQueue = NULL;
 }

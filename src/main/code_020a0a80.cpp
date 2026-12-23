@@ -507,7 +507,7 @@ s32 ScriptThread::func_020a0d8c(s32) {
         if (r != 0) {
             Vec3 v = GetMapPointPosition(data_020f475c, b);
             Unk0206a318C q;
-            func_0206f048(&q, SpawnEffect(&r->mUnk_19b0, c, 0, &v, 0, 0, (u16) a, 0, 0, 6));
+            SetEffectHandle(&q, SpawnEffect(&r->mUnk_19b0, c, 0, &v, 0, 0, (u16) a, 0, 0, 6));
         }
     }
     return 3;
@@ -523,7 +523,7 @@ s32 ScriptThread::func_020a0cdc(s32) {
         if (r != 0) {
             Vec3 v = GetMapPointPosition(data_020f475c, b);
             Unk0206a318C q;
-            func_0206f048(&q, SpawnEffect(&r->mUnk_19b0, c, 0, &v, 0, 0, (u16) a, 0, 0, 1));
+            SetEffectHandle(&q, SpawnEffect(&r->mUnk_19b0, c, 0, &v, 0, 0, (u16) a, 0, 0, 1));
         }
     }
     return 3;

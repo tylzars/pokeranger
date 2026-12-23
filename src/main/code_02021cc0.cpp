@@ -72,8 +72,8 @@ void func_02022078(CaptureLine *a) {
     func_02022ffc(a);
     func_02026ca8(a->mUnk_4dc0, 0x80);
     func_02022f98(a);
-    func_0206fa94((Unk0206fa94 *) &a->mUnk_01f8);
-    if (func_0206fab8((Unk0206fa94 *) &a->mUnk_01f8) != 0) {
+    UpdateFlyingEffects((FlyingEffectSet *) &a->mUnk_01f8);
+    if (TryTakeArrivedEffect((FlyingEffectSet *) &a->mUnk_01f8) != 0) {
         func_02070808(data_020f4724, 5);
     }
     MenuBase *p = data_020f4724->mUnk_09c;

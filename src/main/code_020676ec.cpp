@@ -85,7 +85,7 @@ void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStr
                 }
             }
         }
-        func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x105, e, &p->mUnk_80, 0, 0, 0, g, 0, 1));
+        SetEffectHandle(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x105, e, &p->mUnk_80, 0, 0, 0, g, 0, 1));
         p->mUnk_130.mUnk_00 = t.mUnk_00;
         p->mUnk_130.mUnk_04 = t.mUnk_04;
         UpdatePolygonEffect(p);

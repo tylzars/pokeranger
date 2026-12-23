@@ -406,7 +406,7 @@ public:
     /* 001c */ u16 mUnk_001c;
     /* 001e */ u16 mUnk_001e;
     /* 0020 */ Unk02048accH *mUnk_0020;
-    /* 0024 */ Unk0206f078 mUnk_0024;
+    /* 0024 */ EffectFileStore mUnk_0024;
 };
 
 class Map : public MapBase, public MapData {
@@ -1057,13 +1057,13 @@ public:
 
     /* 0x0004 */ Unk02048accH mUnk_04;
     /* 0x000c */ BillboardPool mUnk_0c;
-    /* 0x5614 */ Unk02048accB mUnk_5614;
+    /* 0x5614 */ ShadowMgr mUnk_5614;
     /* 0x56b8 */ CharacterMgr mUnk_56b8;
     /* 0x5a08 */ Unk020f44cc mUnk_5a08;
     /* 0x5ac8 */ Unk02048accD mUnk_5ac8;
-    /* 0x5adc */ Unk02048accJ mUnk_5adc;
-    /* 0x5af0 */ Unk02048accE mUnk_5af0;
-    /* 0x5afc */ Unk02048accF mUnk_5afc;
+    /* 0x5adc */ EffectColorAnimMgr mUnk_5adc;
+    /* 0x5af0 */ EffectSoundQueue mUnk_5af0;
+    /* 0x5afc */ EffectSequenceMgr mUnk_5afc;
     /* 0x5be4 */ Unk020f46b0 mUnk_5be4;
     /* 0x6b6c */ UnkStruct_02053f40 mUnk_6b6c[5];
     /* 0x6f18 */ UnkStruct_02053f40 *mUnk_6f18;

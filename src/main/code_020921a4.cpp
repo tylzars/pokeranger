@@ -348,9 +348,9 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
                 ground.x += yakumono->mUnk_498->mUnk_11 << 9;
                 ground.z -= yakumono->mUnk_498->mUnk_12 << 9;
             }
-            yakumono->mUnk_49c.mUnk_04 = ground;
+            yakumono->mUnk_49c.mPosition = ground;
             alpha = yakumono->mUnk_520.mUnk_7c;
-            shadowAlpha = (alpha - 1) * ((func_02090bfc(&yakumono->mUnk_49c) - 1) * 10000) / 29 / 10000 + 1;
+            shadowAlpha = (alpha - 1) * ((GetShadowFullAlpha(&yakumono->mUnk_49c) - 1) * 10000) / 29 / 10000 + 1;
             if (shadowAlpha > 30) {
                 shadowAlpha = 30;
             } else if (shadowAlpha < 1) {

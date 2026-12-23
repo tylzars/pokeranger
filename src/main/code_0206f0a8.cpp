@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-void StopEffectColorAnim(Unk0206f0a8 *pool, EffectColorAnim *anim) {
+void StopEffectColorAnim(EffectColorAnimPool *pool, EffectColorAnim *anim) {
     if (anim->mScript) {
         anim->mScript = NULL;
         RemoveEffectColorAnim(anim, &pool->mUsedList);

@@ -3,11 +3,11 @@
 #include "types.h"
 #include "main/code_02064824.h"
 
-class Unk0206f078 {
+class EffectFileStore {
 public:
-    Unk0206f078(s32 a);
-    ~Unk0206f078();
+    EffectFileStore(s32 a);
+    ~EffectFileStore();
 
-    /* 00 */ EffectFileEntry *mUnk_00;
-    /* 04 */ EffectFileCache *mUnk_04;
+    /* 00 */ EffectFileEntry *mBuffer;
+    /* 04 */ EffectFileCache *mCache;
 };

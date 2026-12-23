@@ -9,7 +9,7 @@ void UnkStruct_020346f0::AdvanceFade() {
         case 1:
             if (level > 1) {
                 mUnk_41f = level - 1;
-                func_02090bd4(&mUnk_520, level - 1);
+                SetShadowAlphaRate(&mUnk_520, level - 1);
                 if (level - 1 == 0) {
                     mUnk_65d = 1;
                 }
@@ -18,7 +18,7 @@ void UnkStruct_020346f0::AdvanceFade() {
         case 2:
             if (level < 31) {
                 mUnk_41f = level + 1;
-                func_02090bd4(&mUnk_520, level + 1);
+                SetShadowAlphaRate(&mUnk_520, level + 1);
                 if (level + 1 >= 31) {
                     mUnk_41f = 30;
                 }

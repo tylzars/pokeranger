@@ -572,7 +572,7 @@ public:
     /* 4fc */ MapFgmHandle mUnk_4fc[1];
     /* 51c */ u8 mUnk_51c;
     /* 51d */ u8 mUnk_51d[0x3];
-    /* 520 */ Unk02090a0c mUnk_520;
+    /* 520 */ Shadow mUnk_520;
     /* 554 */ Unk0206a318C mUnk_554;
     /* 55c */ Unk0206a318C mGroundEffect;
     /* 564 */ Unk0206a318C mRecordEffect;

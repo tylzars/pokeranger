@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-void func_0206e858(Unk0206a318C *handle) {
+void StopEffect(Unk0206a318C *handle) {
     Unk0206a318B *emitter = handle->mUnk_00;
     if (emitter != NULL) {
         if (emitter->mUnk_58_p != NULL) {

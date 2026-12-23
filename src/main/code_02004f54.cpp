@@ -12,8 +12,8 @@ void func_02004f54(Unk02003260A *a, int b) {
         }
     } else {
         a->mUnk_41c &= ~0x300;
-        if (func_0206efd8(&a->mUnk_454) != 0) {
-            func_0206e858(&a->mUnk_454);
+        if (IsEffectAlive(&a->mUnk_454) != 0) {
+            StopEffect(&a->mUnk_454);
         }
     }
 }

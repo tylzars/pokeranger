@@ -1731,7 +1731,7 @@ void MapSpecialSubmarine::func_v4() {
             y = func_020b2bb8(&data_020f44bc->mUnk_04, 0xc0);
             v.x += x << 9;
             v.z += y << 9;
-            func_0206f048(&d, SpawnEffect(&mUnk_08->mUnk_19b0, 0x143, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&d, SpawnEffect(&mUnk_08->mUnk_19b0, 0x143, 0, &v, 0, 0, 0xffff, 0, 0, 6));
             mUnk_a4 = 30;
         }
     }

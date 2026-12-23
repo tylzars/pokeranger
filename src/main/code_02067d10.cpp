@@ -33,7 +33,7 @@ void func_02067d10(Unk02068fa4 *a) {
             }
         }
     }
-    func_0206e858(&a->mUnk_130);
+    StopEffect(&a->mUnk_130);
     a->mUnk_34 = 0;
     a->mUnk_35 = 0;
 }

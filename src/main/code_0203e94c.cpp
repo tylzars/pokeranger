@@ -31,8 +31,8 @@ void UnkStruct_020346f0::StopEffects() {
             mUnk_610.mId = 0;
         }
     }
-    if (func_0206efd8(&mUnk_56c) != 0) {
-        func_0206e858(&mUnk_56c);
+    if (IsEffectAlive(&mUnk_56c) != 0) {
+        StopEffect(&mUnk_56c);
         r = NULL;
         mUnk_56c.mUnk_00 = r;
         if (r != NULL) {

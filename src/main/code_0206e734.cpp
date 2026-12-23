@@ -6,6 +6,6 @@ void PlayEmitterSound(EffectEmitterView *emitter, EffectReqCsvRowView *requestRo
     if (emitter->mUnk_41_7 == 0) {
         emitter->mUnk_48 = PlayEffectSound((void *) gEffectSoundQueue, requestRow->mUnk_3c);
     } else {
-        QueueEffectSound((Unk0206fa4c *) gEffectSoundQueue, requestRow->mUnk_3c);
+        QueueEffectSound((EffectSoundRequest *) gEffectSoundQueue, requestRow->mUnk_3c);
     }
 }

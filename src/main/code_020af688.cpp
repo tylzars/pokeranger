@@ -601,7 +601,7 @@ void func_020af688(Unk020af558A *a) {
     s32 b;
     for (i = 0; i < a->mUnk_bc; i++) {
         e = &a->mUnk_00[i].mUnk_00_b;
-        if (func_0206efd8(e) != 0 && c >= 0) {
+        if (IsEffectAlive(e) != 0 && c >= 0) {
             f = FindFirstEffectBySerial(&func_0200780c(&a->mUnk_a0)->mUnk_19b0, e);
             if (f == 0) {
                 continue;
@@ -665,12 +665,12 @@ void func_020af688(Unk020af558A *a) {
                     }
                 }
             }
-            func_0206ec18(e, &v);
-            func_0206eb08(e, p1);
-            func_0206e928(&a->mUnk_00[i].mUnk_00_b, p2);
+            SetEffectPos(e, &v);
+            SetEffectUniformScale(e, p1);
+            SetEffectAlphaMax(&a->mUnk_00[i].mUnk_00_b, p2);
             f->mUnk_80 = p3;
             if (c == a->mUnk_c0 + 100) {
-                func_0206e858(e);
+                StopEffect(e);
             }
         }
         s = s + a->mUnk_be;

@@ -4,7 +4,8 @@
 
 #pragma thumb on
 
-EffectSequence *StartEffectSequence(Unk0206f4cc *pool, u32 scriptId, u8 hitMask, u8 hitStrength, Unk02003260A *owner) {
+EffectSequence *StartEffectSequence(EffectSequencePool *pool, u32 scriptId, u8 hitMask, u8 hitStrength,
+                                    Unk02003260A *owner) {
     u32 i;
     u8 *script;
     EffectSequence *sequence;

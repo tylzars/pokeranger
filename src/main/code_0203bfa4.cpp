@@ -185,7 +185,7 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
         }
     } else {
         a->mUnk_8c |= 1;
-        a->mUnk_520.mUnk_33 = 1;
+        a->mUnk_520.mHidden = 1;
     }
     PolygonEffect *e = a->mUnk_610.mEffect;
     if (e == 0 || a->mUnk_610.mId != e->mId || e->mPresent == 0) {

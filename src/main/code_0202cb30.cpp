@@ -165,7 +165,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     s32 i;
     PokemonList *e;
     s32 k;
-    func_02090c04(&a->mUnk_520, 0);
+    InitShadow(&a->mUnk_520, 0);
     a->mUnk_554.mUnk_00 = 0;
     a->mUnk_554.mUnk_04 = 0;
     a->mGroundEffect.mUnk_00 = 0;
@@ -511,7 +511,7 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
     }
     func_02005420(&a->mUnk_45c, g, t, data_020dd80c, 16, f, 1);
     a->mRecord = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
-    func_02090a4c(&a->mUnk_520, (a->mRecord->mUnk_24->mUnk_02 << 9) / 2);
+    SetShadowSize(&a->mUnk_520, (a->mRecord->mUnk_24->mUnk_02 << 9) / 2);
     a->mUnk_3e8 = a->mRecord->mBodyRadius << 9;
     a->mUnk_604 = ComputeFallAccel(a, a->mRecord->mUnk_0e);
     a->mUnk_63e = a->mRecord->mUnk_1f;

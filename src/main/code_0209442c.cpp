@@ -91,8 +91,8 @@ s32 func_020950cc(Unk02040018E *a, s32 b) {
     return 0;
 }
 
-inline Unk02090a0c::Unk02090a0c(s32 a) {
-    func_02090c04(this, a);
+inline Shadow::Shadow(s32 a) {
+    InitShadow(this, a);
 }
 
 inline Unk02092d04B::Unk02092d04B() {
@@ -297,10 +297,10 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
     }
     ClearYakumonoTotals(this);
     if (mUnk_498 != 0 && mUnk_498->mUnk_0e == 1) {
-        func_02090a4c(&mUnk_49c, (s32) (((s64) ((mUnk_498->mUnk_0f << 9) / 2) * k + 0x800) >> 12));
-        mUnk_49c.mUnk_33 = 0;
+        SetShadowSize(&mUnk_49c, (s32) (((s64) ((mUnk_498->mUnk_0f << 9) / 2) * k + 0x800) >> 12));
+        mUnk_49c.mHidden = 0;
     } else {
-        mUnk_49c.mUnk_33 = 1;
+        mUnk_49c.mHidden = 1;
     }
     func_02091280(this);
 }

@@ -7,7 +7,7 @@
 
 void UnkStruct_020346f0::StopRecordEffect() {
     vfunc_7();
-    if (func_0206efd8(&mRecordEffect)) {
+    if (IsEffectAlive(&mRecordEffect)) {
         u16 r = mRecord->mUnk_28->mEffectId;
         RemoveEffectEmittersByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), r, (s32) this);
         if (r == 0x18e) {

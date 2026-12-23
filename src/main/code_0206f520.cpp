@@ -12,7 +12,7 @@
 
 #pragma thumb on
 
-Unk0206f4cc *gEffectSequencePool;
+EffectSequencePool *gEffectSequencePool;
 
 static inline u32 GetEffectSeqFileBytes(FSFile *file, s32 count) {
     return GetFileDataSize(file) * count;
@@ -22,7 +22,7 @@ static inline s32 IsEffectSeqFileOpen(FSFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-Unk02048accF::Unk02048accF() {
+EffectSequenceMgr::EffectSequenceMgr() {
     FSFile file;
     DataFile *table;
     mScriptFile = NULL;
@@ -43,7 +43,7 @@ Unk02048accF::Unk02048accF() {
     }
 }
 
-Unk02048accF::~Unk02048accF() {
+EffectSequenceMgr::~EffectSequenceMgr() {
     if (mScriptTable != NULL) {
         ::operator delete(mScriptTable);
     }
@@ -51,7 +51,7 @@ Unk02048accF::~Unk02048accF() {
     gEffectSequencePool = NULL;
 }
 
-void AdvanceEffectSequences(Unk0206f4cc *pool, Unk020519ccH *system) {
+void AdvanceEffectSequences(EffectSequencePool *pool, Unk020519ccH *system) {
     u32 i;
     for (i = 0; i < EFFECT_SEQUENCE_COUNT; i++) {
         AdvanceEffectSequence(&pool->mSequences[i], system);

@@ -76,7 +76,7 @@ void func_01ff9620(Unk02003260A *character) {
         position.y = 0;
     }
     character->mUnk_4d8 = RoundDownPosition(&position);
-    func_01ffef2c((Unk02090a0c *) &character->mUnk_4d4);
+    func_01ffef2c((Shadow *) &character->mUnk_4d4);
 }
 
 enum ProbeFlag { PROBE_FLAG_OFF, PROBE_FLAG_ON };

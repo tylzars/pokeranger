@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-Vec3 *func_0206ebb0(Unk0206a318C *handle) {
+Vec3 *GetEffectPos(Unk0206a318C *handle) {
     if (handle->mUnk_00 != NULL) {
         if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_00 != 0 && handle->mUnk_00->mUnk_4c == handle->mUnk_04) {
             if (IsSequenceEffectId(handle->mUnk_00->mUnk_00) == 0) {
@@ -19,14 +19,14 @@ Vec3 *func_0206ebb0(Unk0206a318C *handle) {
 }
 
 // Moves the emitter, and puts the effects of move kind 9 at their offset from the point.
-void func_0206eb78(Unk0206a318C *handle, Vec3 *position) {
+void PlaceFollowEffect(Unk0206a318C *handle, Vec3 *position) {
     SetEmitterPos(handle, position);
     if (handle->mUnk_00 != NULL) {
         PlaceFollowEffectBySerial(handle->mUnk_00->mUnk_58_p, handle, position);
     }
 }
 
-void func_0206eb40(void *rawHandle, Vec3 *offset) {
+void SetEffectOffset(void *rawHandle, Vec3 *offset) {
     Unk0206a318C *handle = (Unk0206a318C *) rawHandle;
     SetEmitterOffset(handle, offset);
     if (handle->mUnk_00 != NULL) {

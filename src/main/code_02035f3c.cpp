@@ -735,7 +735,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
         case 100:
             mUnk_65d = 1;
             mUnk_8c = mUnk_8c | 1;
-            mUnk_520.mUnk_33 = 1;
+            mUnk_520.mHidden = 1;
             mUnk_418 = mUnk_418 & ~0x10;
             mUnk_626 = 0;
             mUnk_4a8 = mUnk_4a8 & ~0x400;

@@ -4,7 +4,7 @@
 #pragma thumb on
 
 // Counts down queued sounds in order up to the first ready one, then plays and removes it.
-void AdvanceEffectSoundQueue(Unk0206fa4c *queue) {
+void AdvanceEffectSoundQueue(EffectSoundRequest *queue) {
     s32 i;
     for (i = 0; i < EFFECT_SOUND_QUEUE_COUNT; i++) {
         if (queue[i].mSoundId != 0) {

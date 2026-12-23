@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_0206f048(Unk0206a318C *handle, Unk0206a318B *emitter) {
+void SetEffectHandle(Unk0206a318C *handle, Unk0206a318B *emitter) {
     handle->mUnk_00 = emitter;
     if (emitter != NULL) {
         handle->mUnk_04 = emitter->mUnk_4c;

@@ -22,39 +22,39 @@
 
 u16 gLastShadowAlpha;
 u16 gLastShadowTexture;
-Unk020f4730 *data_020f4730;
+Unk020f4730 *gShadowMgr;
 
 #define SHADOW_TEX_FIRST_SPAN_S 1
 #define SHADOW_TEX_FIRST_SPAN_T 2
-Unk02090a0c *InitDefaultShadow(Unk02090a0c *shadow) {
-    return func_02090c04(shadow, 0);
+Shadow *InitDefaultShadow(Shadow *shadow) {
+    return InitShadow(shadow, 0);
 }
 
-Unk02048accB::Unk02048accB() {
+ShadowMgr::ShadowMgr() {
     __cxa_vec_ctor((u8 *) mUnk_04, 4, 12, (void (*)(void *)) ConstructTextureVram,
                    (void (*)(void *)) DestructTextureVram);
-    data_020f4730 = this;
+    gShadowMgr = this;
     mUnk_00 = 0;
     LoadShadowTextures(this);
     MI_CpuFill8(mUnk_98, 0, SHADOW_COUNT);
-    mUnk_94 = (s32) __cxa_vec_new(SHADOW_COUNT, 0x34, 0, (void (*)(void *)) InitDefaultShadow, 0);
+    mUnk_94 = (s32) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) InitDefaultShadow, 0);
 }
 
-Unk02048accB::~Unk02048accB() {
+ShadowMgr::~ShadowMgr() {
     func_020b20b0((void *) mUnk_94);
     func_020b20b0(mUnk_84[3]);
     func_020b20b0(mUnk_84[2]);
     func_020b20b0(mUnk_84[1]);
     func_020b20b0(mUnk_84[0]);
-    data_020f4730 = NULL;
+    gShadowMgr = NULL;
     __cxa_vec_cleanup((u8 *) mUnk_04, 4, 12, (void (*)(void *)) DestructTextureVram);
 }
 
-void func_020908d0(Unk020f4730 *mgr) {
+void DrawQueuedShadows(Unk020f4730 *mgr) {
     u32 i;
     for (i = 0; i < SHADOW_COUNT; i++) {
         if (mgr->mUnk_98[i] == 1) {
-            func_01ffef2c((Unk02090a0c *) (mgr->mUnk_94 + i * 0x34));
+            func_01ffef2c((Shadow *) (mgr->mUnk_94 + i * sizeof(Shadow)));
             mgr->mUnk_98[i] = 0;
         }
     }
@@ -129,7 +129,7 @@ void LoadShadowTextures(Unk020f4730 *mgr) {
     }
 }
 
-void func_020904dc(Unk020f4730 *mgr) {
+void SetupShadowDraw(Unk020f4730 *mgr) {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;

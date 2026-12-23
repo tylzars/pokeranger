@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_0206fa4c.h"
 
-void AdvanceEffectSoundQueue(Unk0206fa4c *queue);
+void AdvanceEffectSoundQueue(EffectSoundRequest *queue);

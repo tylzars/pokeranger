@@ -162,14 +162,14 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
         }
     }
     if (f != 0) {
-        if (func_0206efd8(&a->mUnk_7e8) == 0) {
+        if (IsEffectAlive(&a->mUnk_7e8) == 0) {
             func_0200de44(&s, a, i, a->mUnk_750 != 0);
             a->mUnk_7e8.mUnk_00 = s.mUnk_00;
             a->mUnk_7e8.mUnk_04 = s.mUnk_04;
         }
     } else {
-        if (func_0206efd8(&a->mUnk_7e8) != 0) {
-            func_0206e858(&a->mUnk_7e8);
+        if (IsEffectAlive(&a->mUnk_7e8) != 0) {
+            StopEffect(&a->mUnk_7e8);
         }
     }
     if (a->mUnk_750 != 0 && a->mUnk_6b8.mBillboard != 0) {
@@ -188,7 +188,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
             a->mUnk_6e0->mUnk_84 &= ~2;
         }
     }
-    b = func_02090bfc(&a->mUnk_4d4) * u >> 5;
+    b = GetShadowFullAlpha(&a->mUnk_4d4) * u >> 5;
     if (b > 31) {
         b = 31;
     } else if (b < 0) {

@@ -1120,7 +1120,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105858() {
                     break;
                 case 4:
                     if (mUnk_304 == r->mUnk_04) {
-                        func_0206f048(&t, SpawnEffect(data_ov013_021083e4, r->mUnk_08, 0, 0, 0, 0, 0xffff, 0, 0, 6));
+                        SetEffectHandle(&t, SpawnEffect(data_ov013_021083e4, r->mUnk_08, 0, 0, 0, 0, 0xffff, 0, 0, 6));
                         mUnk_2b4 = t.mUnk_00;
                         mUnk_2b8 = t.mUnk_04;
                     }
@@ -1771,7 +1771,7 @@ ModeCommuInit::ModeCommuInit() {
     func_020b1074(1, func_ov013_02104878);
     p = func_ov013_02104588_inline(::operator new(0x2c));
     data_ov013_021083e4 = p;
-    FindOrLoadEffectFile(p->mUnk_0024.mUnk_04, "ef/koori_pika_m.dat");
+    FindOrLoadEffectFile(p->mUnk_0024.mCache, "ef/koori_pika_m.dat");
 }
 
 static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {

@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-BOOL func_0206efd8(Unk0206a318C *handle) {
+BOOL IsEffectAlive(Unk0206a318C *handle) {
     BOOL isSame = FALSE;
     BOOL isUsed = FALSE;
     Unk0206a318B *emitter = handle->mUnk_00;

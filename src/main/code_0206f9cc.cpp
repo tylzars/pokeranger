@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-void StopEffectSound(Unk0206fa4c *queue, s32 playingId, s32 unused) {
+void StopEffectSound(EffectSoundRequest *queue, s32 playingId, s32 unused) {
     StopWazaSound(gWazaSound, playingId);
 }

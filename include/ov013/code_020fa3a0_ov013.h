@@ -490,9 +490,9 @@ public:
     /* 00ac */ ZSortCamera mUnk_00ac;
     /* 010c */ ZSortCamera mUnk_010c;
     /* 016c */ Unk020f46b4C mUnk_016c;
-    /* 0198 */ Unk02048accJ mUnk_0198;
-    /* 01ac */ Unk02048accF mUnk_01ac;
-    /* 0294 */ Unk02048accE mUnk_0294;
+    /* 0198 */ EffectColorAnimMgr mUnk_0198;
+    /* 01ac */ EffectSequenceMgr mUnk_01ac;
+    /* 0294 */ EffectSoundQueue mUnk_0294;
     /* 02a0 */ Unk020f46b0 mUnk_02a0;
     /* 1228 */ Unk020f1898B mUnk_1228;
     /* 1238 */ u32 mUnk_1238[0x13e0];

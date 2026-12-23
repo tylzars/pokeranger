@@ -886,11 +886,11 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
         func_02050a8c();
         if (mUnk_1a2d == 0) {
             if (a->func_02053b5c(this) != 0) {
-                func_020904dc(data_020f4730);
+                SetupShadowDraw(gShadowMgr);
                 func_02007a80((Unk02003260G *) &mUnk_1920);
                 DrawPokemonShadows((PokemonList *) &mUnk_1924);
                 func_02090d78(&mUnk_19a0);
-                func_020908d0(data_020f4730);
+                DrawQueuedShadows(gShadowMgr);
                 a->func_02053b44();
             }
         }
@@ -1585,7 +1585,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 mUnk_1bc8[e].mUnk_0e = 0;
             }
         }
-        FindOrLoadEffectFile(mUnk_19b0.mUnk_0024.mUnk_04, "ef/dekai_kira_l.dat");
+        FindOrLoadEffectFile(mUnk_19b0.mUnk_0024.mCache, "ef/dekai_kira_l.dat");
     }
     {
         Vec3 w;
@@ -3544,10 +3544,10 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
     }
     if (mUnk_1a28 == 0) {
         if (a->func_02053b5c(this) != 0) {
-            func_020904dc(data_020f4730);
+            SetupShadowDraw(gShadowMgr);
             DrawPokemonShadows((PokemonList *) &mUnk_1924);
             DrawPokemonShadows(&mUnk_1b4c);
-            func_020908d0(data_020f4730);
+            DrawQueuedShadows(gShadowMgr);
             a->func_02053b44();
         }
         if (a->func_02053b5c(this) != 0) {

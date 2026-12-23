@@ -108,14 +108,14 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                         IsCharacterHandleValid(&mUnk_648) ? (UnkStruct_020346f0 *) mUnk_648.mUnk_00 : NULL;
                     const Vec3 &otherPoint = other->vfunc_39(vfunc_17());
                     otherPos = otherPoint;
-                    if (func_0206efd8(&mRecordEffect) != 0) {
+                    if (IsEffectAlive(&mRecordEffect) != 0) {
                         value = GetPointDistance(&otherPos);
                         Vec3 spawnCopy;
                         spawnCopy = spawnPos;
                         if (value >= GetPointDistance(&spawnCopy)) {
-                            func_0206ec50(&mRecordEffect, &otherPos);
+                            AimEffectAtPoint(&mRecordEffect, &otherPos);
                         } else {
-                            func_0206ec50(&mRecordEffect, &spawnPos);
+                            AimEffectAtPoint(&mRecordEffect, &spawnPos);
                         }
                     }
                 }
@@ -193,9 +193,9 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 scaled = *func_020b13b4(&direction, 64);
                 push = *func_020b1344(&scaled, 0x1000);
                 func_020b144c(move, &push);
-                if (func_0206efd8(&mRecordEffect) != 0) {
+                if (IsEffectAlive(&mRecordEffect) != 0) {
                     facingPos = GetFacingPointPosition(GetFacing());
-                    func_0206eb78(&mRecordEffect, &facingPos);
+                    PlaceFollowEffect(&mRecordEffect, &facingPos);
                 }
             }
             break;

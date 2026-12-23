@@ -7,14 +7,14 @@
 #pragma thumb off
 
 // A handle outlives its emitter slot: the effects it made are still found by serial.
-void func_0206ead0(Unk0206a318C *handle, Vec3 *scale) {
+void SetEffectScale(Unk0206a318C *handle, Vec3 *scale) {
     SetEmitterScale(handle, scale);
     if (handle->mUnk_00 != NULL) {
         SetEffectScaleBySerial(handle->mUnk_00->mUnk_58_p, handle, scale);
     }
 }
 
-s32 func_0206ea58(Unk0206a318C *handle) {
+s32 GetEffectScaleX(Unk0206a318C *handle) {
     BOOL isSame;
     BOOL isUsed;
     Unk0206a318B *emitter;
@@ -44,7 +44,7 @@ s32 func_0206ea58(Unk0206a318C *handle) {
     return GetEffectScaleXBySerial(emitter->mUnk_58_p, handle);
 }
 
-s32 func_0206e9e0(Unk0206a318C *handle) {
+s32 GetEffectScaleY(Unk0206a318C *handle) {
     BOOL isSame;
     BOOL isUsed;
     Unk0206a318B *emitter;
@@ -74,7 +74,7 @@ s32 func_0206e9e0(Unk0206a318C *handle) {
     return GetEffectScaleYBySerial(emitter->mUnk_58_p, handle);
 }
 
-s32 func_0206e968(Unk0206a318C *handle) {
+s32 GetEffectScaleZ(Unk0206a318C *handle) {
     BOOL isSame;
     BOOL isUsed;
     Unk0206a318B *emitter;
@@ -104,28 +104,28 @@ s32 func_0206e968(Unk0206a318C *handle) {
     return GetEffectScaleZBySerial(emitter->mUnk_58_p, handle);
 }
 
-void func_0206e928(Unk0206a318C *handle, s32 alpha) {
+void SetEffectAlphaMax(Unk0206a318C *handle, s32 alpha) {
     SetEmitterAlphaMax(handle, alpha);
     if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
         SetEffectAlphaMaxBySerial(handle->mUnk_00->mUnk_58_p, handle, alpha);
     }
 }
 
-void func_0206e8f0(void *rawHandle, s32 hidden) {
+void SetEffectHidden(void *rawHandle, s32 hidden) {
     Unk0206a318C *handle = (Unk0206a318C *) rawHandle;
     if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
         SetEffectHiddenBySerial(handle->mUnk_00->mUnk_58_p, handle, hidden);
     }
 }
 
-void func_0206e8b8(void *rawHandle, s32 canCull) {
+void SetEffectViewCull(void *rawHandle, s32 canCull) {
     Unk0206a318C *handle = (Unk0206a318C *) rawHandle;
     if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
         SetEffectViewCullBySerial(handle->mUnk_00->mUnk_58_p, handle, canCull);
     }
 }
 
-void func_0206e888(Unk0206a318C *handle) {
+void RequestEffectFinish(Unk0206a318C *handle) {
     if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_58_p != NULL) {
         RequestEffectFinishBySerial(handle->mUnk_00->mUnk_58_p, handle);
     }

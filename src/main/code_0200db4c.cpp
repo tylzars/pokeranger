@@ -70,10 +70,10 @@ void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c) {
         Unk0206a318C s;
         func_020b13b4(&q, -256);
         if (u.mUnk_00 != 0) {
-            func_0206f048(&r, SpawnEffect(&a->mUnk_19b0, u.mUnk_00, 0, &p, &q, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&r, SpawnEffect(&a->mUnk_19b0, u.mUnk_00, 0, &p, &q, 0, 0xffff, 0, 0, 6));
         }
         if (u.mUnk_02 != 0) {
-            func_0206f048(&s, SpawnEffect(&a->mUnk_19b0, u.mUnk_02, 0, &p, &q, 0, 0xffff, 0, 0, 6));
+            SetEffectHandle(&s, SpawnEffect(&a->mUnk_19b0, u.mUnk_02, 0, &p, &q, 0, 0xffff, 0, 0, 6));
         }
     }
 }
@@ -84,8 +84,8 @@ void func_0200de44(Unk0206a318C *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     Unk02040018E *e = b->mUnk_2f8;
     Vec3 v;
     func_020b1468(&v, 0, c << 9, 1);
-    func_0206f048(a,
-                  SpawnEffect(&e->mUnk_19b0, func_0204fc68(e, d), (UnkStruct_020346f0 *) b, 0, 0, &v, 0xffff, 0, 0, 6));
+    SetEffectHandle(
+        a, SpawnEffect(&e->mUnk_19b0, func_0204fc68(e, d), (UnkStruct_020346f0 *) b, 0, 0, &v, 0xffff, 0, 0, 6));
 }
 
 s32 UnkStruct_02007bc4::func_0200dd70(s32 *b) {

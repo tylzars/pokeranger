@@ -9,7 +9,7 @@
 void UnkStruct_020346f0::UpdateMoveEffect() {
     if (mState == 11) {
         if (GetAnimation() == 3 && mMoveEffectFrames == mRecord->mUnk_28->mEffectDelayFrameCount) {
-            if (func_0206efd8(&mRecordEffect) == 0 || IsEffectTimerZero(&mRecordEffect) == 0) {
+            if (IsEffectAlive(&mRecordEffect) == 0 || IsEffectTimerZero(&mRecordEffect) == 0) {
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), 0, 0);
             }
         }

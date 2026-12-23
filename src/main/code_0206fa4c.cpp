@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-void QueueEffectSound(Unk0206fa4c *queue, s32 soundId) {
+void QueueEffectSound(EffectSoundRequest *queue, s32 soundId) {
     s32 i;
     for (i = 0; i < EFFECT_SOUND_QUEUE_COUNT; i++) {
         if (soundId == queue[i].mSoundId) {

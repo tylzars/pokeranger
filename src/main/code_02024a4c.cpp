@@ -149,27 +149,27 @@ void func_020254e8(CaptureLine *a) {
         }
         if (a->mUnk_4c81 != 0) {
             w.y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x156);
-            func_0206f048(&t,
-                          SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x156, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));
+            SetEffectHandle(&t,
+                            SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x156, 0, &w, 0, 0, 0xffff, 0x44, 0, 6));
             a->mUnk_ddd0.mUnk_00 = t.mUnk_00;
             a->mUnk_ddd0.mUnk_04 = t.mUnk_04;
-            if (func_0206efd8(&a->mUnk_ddd0)) {
+            if (IsEffectAlive(&a->mUnk_ddd0)) {
                 SetEffectHitCallbackBySerial(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_ddd0, func_020257e8);
-                func_0206eb08(&a->mUnk_ddd0, 0x4cc);
+                SetEffectUniformScale(&a->mUnk_ddd0, 0x4cc);
             }
         } else if (a->mUnk_4c80 != 0) {
-            if (func_0206efd8(&a->mUnk_ddd0)) {
-                if (func_0206efac(&a->mUnk_ddd0)) {
+            if (IsEffectAlive(&a->mUnk_ddd0)) {
+                if (IsEffectFinishing(&a->mUnk_ddd0)) {
                     func_020253a4_inline(&a->mUnk_ddd0, 0);
                 } else if (a->mUnk_1000 >= 0) {
-                    func_0206ec18(&a->mUnk_ddd0, &w);
-                    m = func_0206ea58(&a->mUnk_ddd0) + 0x5b;
+                    SetEffectPos(&a->mUnk_ddd0, &w);
+                    m = GetEffectScaleX(&a->mUnk_ddd0) + 0x5b;
                     if (m > 0x2000) {
                         m = 0x2000;
                     }
-                    func_0206eb08(&a->mUnk_ddd0, m);
+                    SetEffectUniformScale(&a->mUnk_ddd0, m);
                 } else {
-                    func_0206e888(&a->mUnk_ddd0);
+                    RequestEffectFinish(&a->mUnk_ddd0);
                     func_020253a4_inline(&a->mUnk_ddd0, 0);
                 }
             }
@@ -187,17 +187,17 @@ void func_020254e8(CaptureLine *a) {
 void func_020253a4(CaptureLine *a, Vec3 *b, Vec3 *c) {
     s32 r;
     Unk0206a318C t;
-    if (func_0206efd8(&a->mUnk_ddd0)) {
-        if (func_0206efac(&a->mUnk_ddd0)) {
+    if (IsEffectAlive(&a->mUnk_ddd0)) {
+        if (IsEffectFinishing(&a->mUnk_ddd0)) {
             func_020253a4_inline(&a->mUnk_ddd0, 0);
         } else {
-            r = func_0206ea58(&a->mUnk_ddd0);
+            r = GetEffectScaleX(&a->mUnk_ddd0);
             StopEffectBySerial(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_ddd0);
             func_020253a4_inline(&a->mUnk_ddd0, 0);
             b->y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x157);
             func_020248fc(&t, a, 0x157, b, a->mUnk_e0f0, 6, c, 0x44);
-            if (func_0206efd8(&t)) {
-                func_0206eb08(&t, r);
+            if (IsEffectAlive(&t)) {
+                SetEffectUniformScale(&t, r);
             }
         }
     }
@@ -241,14 +241,14 @@ void func_02025140(CaptureLine *a) {
         } else {
             if (a->mUnk_4c82 != 0 && a->mUnk_e1cc >= 0x4000) {
                 for (i = 0; i < 6; i++) {
-                    if (func_0206efd8(&a->mUnk_e168[i]) == 0) {
+                    if (IsEffectAlive(&a->mUnk_e168[i]) == 0) {
                         v = func_02027570(a);
                         w.x = v.x;
                         w.y = v.y;
                         w.z = v.z;
                         w.y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x86);
-                        func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x86, 0, &w, &a->mUnk_e1e0,
-                                                      0, 0xffff, 4, 0, 6));
+                        SetEffectHandle(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x86, 0, &w,
+                                                        &a->mUnk_e1e0, 0, 0xffff, 4, 0, 6));
                         a->mUnk_e168[i].mUnk_00 = t.mUnk_00;
                         a->mUnk_e168[i].mUnk_04 = t.mUnk_04;
                         break;
@@ -302,14 +302,14 @@ void func_02024edc(CaptureLine *a) {
         } else {
             if (a->mUnk_4c82 != 0 && a->mUnk_e1d0 >= 0x4000) {
                 for (i = 0; i < 6; i++) {
-                    if (func_0206efd8(&a->mUnk_e198[i]) == 0) {
+                    if (IsEffectAlive(&a->mUnk_e198[i]) == 0) {
                         v = func_02027570(a);
                         w.x = v.x;
                         w.y = v.y;
                         w.z = v.z;
                         w.y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x85);
-                        func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x85, 0, &w, &a->mUnk_e1ec,
-                                                      0, 0xffff, 4, 0, 6));
+                        SetEffectHandle(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x85, 0, &w,
+                                                        &a->mUnk_e1ec, 0, 0xffff, 4, 0, 6));
                         a->mUnk_e198[i].mUnk_00 = t.mUnk_00;
                         a->mUnk_e198[i].mUnk_04 = t.mUnk_04;
                         break;
@@ -333,12 +333,12 @@ void func_02024d84(CaptureLine *a, Vec3 *b) {
     v.y = b->y;
     v.z = b->z;
     for (i = 0; i < 4; i++) {
-        if (func_0206efd8(&a->mUnk_dd60[i].mUnk_14) == 0) {
+        if (IsEffectAlive(&a->mUnk_dd60[i].mUnk_14) == 0) {
             v.y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x87);
-            func_0206f048(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x87, 0, &v, 0, 0, 0xffff, 4, 0, 6));
+            SetEffectHandle(&t, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x87, 0, &v, 0, 0, 0xffff, 4, 0, 6));
             a->mUnk_dd60[i].mUnk_14.mUnk_00 = t.mUnk_00;
             a->mUnk_dd60[i].mUnk_14.mUnk_04 = t.mUnk_04;
-            if (func_0206efd8(&a->mUnk_dd60[i].mUnk_14)) {
+            if (IsEffectAlive(&a->mUnk_dd60[i].mUnk_14)) {
                 func_020b144c(&a->mUnk_dd60[i].mUnk_08, &v);
                 a->mUnk_dd60[i].mUnk_04 = 600;
                 a->mUnk_dd60[i].mUnk_00 = 0;
@@ -360,9 +360,9 @@ void func_02024a4c(CaptureLine *a) {
     s32 v1;
     Vec3 *q;
     for (i = 0; i < 4; i++) {
-        if (func_0206efd8(&a->mUnk_dd60[i].mUnk_14)) {
+        if (IsEffectAlive(&a->mUnk_dd60[i].mUnk_14)) {
             s = 0;
-            q = func_0206ebb0(&a->mUnk_dd60[i].mUnk_14);
+            q = GetEffectPos(&a->mUnk_dd60[i].mUnk_14);
             if (q) {
                 Vec3 t = *q;
                 Vec3 o;
@@ -389,11 +389,11 @@ void func_02024a4c(CaptureLine *a) {
                         v1 = -v1;
                     }
                     t.z += -(data_020df688[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 8) >> 12;
-                    func_0206ec18(&a->mUnk_dd60[i].mUnk_14, &t);
+                    SetEffectPos(&a->mUnk_dd60[i].mUnk_14, &t);
                 }
             }
             if (s != 0) {
-                if (func_0206efd8(&a->mUnk_dd60[i].mUnk_14)) {
+                if (IsEffectAlive(&a->mUnk_dd60[i].mUnk_14)) {
                     StopEffectBySerial(&data_020f44bc->mUnk_6f2c->mUnk_19b0, &a->mUnk_dd60[i].mUnk_14);
                 }
                 func_020253a4_inline(&a->mUnk_dd60[i].mUnk_14, 0);

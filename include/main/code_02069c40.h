@@ -13,7 +13,7 @@ struct SequenceEmitterView {
     /* 0x3e */ u8 mUnk_3e;
 };
 
-extern Unk0206f4cc *gEffectSequencePool;
+extern EffectSequencePool *gEffectSequencePool;
 
 int StartEffectSequenceById(void *manager, u32 effectId, Unk02003260A *owner, u8 hitTargets,
                             SequenceEmitterView *emitter);

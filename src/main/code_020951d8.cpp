@@ -31,8 +31,8 @@ void func_0209587c(Unk02092d04B *a) {
     a->mUnk_8c = 0;
     for (s32 i = 0; i < 3; i++) {
         Unk02092d04C *p = &a->mUnk_24[i];
-        if (func_0206efd8(p)) {
-            func_0206e858(p);
+        if (IsEffectAlive(p)) {
+            StopEffect(p);
         }
         a->mUnk_24[i].mUnk_08 = 0;
     }
@@ -59,15 +59,15 @@ void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c) {
     u.x += a->mUnk_4e << 9;
     u.y += a->mUnk_50 << 9;
     if (b->MapAccess::mUnk_00 != 0) {
-        func_0206f048(&e, SpawnEffect(&b->MapAccess::mUnk_00->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0, &u, 0xffff,
-                                      16, 0, 6));
-        if (func_0206efd8(&e)) {
+        SetEffectHandle(&e, SpawnEffect(&b->MapAccess::mUnk_00->mUnk_19b0, c, (UnkStruct_020346f0 *) b, &v, 0, &u,
+                                        0xffff, 16, 0, 6));
+        if (IsEffectAlive(&e)) {
             a->mUnk_20 = a->mUnk_20 + 1;
             if (a->mUnk_20 == 3) {
                 a->mUnk_20 = 0;
             }
-            if (func_0206efd8(&a->mUnk_24[a->mUnk_20])) {
-                func_0206e858(&a->mUnk_24[a->mUnk_20]);
+            if (IsEffectAlive(&a->mUnk_24[a->mUnk_20])) {
+                StopEffect(&a->mUnk_24[a->mUnk_20]);
             }
             Unk02092d04C *q = &a->mUnk_24[a->mUnk_20];
             q->mUnk_00 = e.mUnk_00;
@@ -78,8 +78,8 @@ void func_02095758(Unk02092d04B *a, Yakumono *b, u32 c) {
 }
 
 void func_02095738(Unk02092d04B *a, Unk02092d04C *b) {
-    if (func_0206efd8(b)) {
-        func_0206eb08(b, a->mUnk_84);
+    if (IsEffectAlive(b)) {
+        SetEffectUniformScale(b, a->mUnk_84);
     }
 }
 
@@ -87,8 +87,8 @@ void func_020956f8(Unk02092d04B *a, s32 b) {
     s32 z = 0;
     for (s32 i = 0; i < 3; i++) {
         if (b == a->mUnk_24[i].mUnk_08) {
-            if (func_0206efd8(&a->mUnk_24[i])) {
-                func_0206e858(&a->mUnk_24[i]);
+            if (IsEffectAlive(&a->mUnk_24[i])) {
+                StopEffect(&a->mUnk_24[i]);
             }
             a->mUnk_24[i].mUnk_08 = z;
         }
@@ -298,15 +298,15 @@ void func_020951d8(Unk02092d04B *a, s32 b) {
         if (a->mUnk_18 != 0) {
             for (s32 i = 0; i < 3; i++) {
                 Unk02092d04C *p = &a->mUnk_24[i];
-                if (func_0206efd8(p)) {
-                    func_0206e8f0(p, 1);
+                if (IsEffectAlive(p)) {
+                    SetEffectHidden(p, 1);
                 }
             }
         } else {
             for (s32 i = 0; i < 3; i++) {
                 Unk02092d04C *p = &a->mUnk_24[i];
-                if (func_0206efd8(p)) {
-                    func_0206e8f0(p, 0);
+                if (IsEffectAlive(p)) {
+                    SetEffectHidden(p, 0);
                 }
             }
         }

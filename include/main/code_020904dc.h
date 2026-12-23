@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02090a0c;
+struct Shadow;
 struct TexturePiece;
 struct Unk020f4730;
 
@@ -43,11 +43,11 @@ struct ShadowFile {
     /* 0x0c */ ShadowPalette *mPalette;
 };
 
-void func_020904dc(Unk020f4730 *mgr);
+void SetupShadowDraw(Unk020f4730 *mgr);
 void LoadShadowTextures(Unk020f4730 *mgr);
 void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass);
-void func_020908d0(Unk020f4730 *mgr);
-Unk02090a0c *InitDefaultShadow(Unk02090a0c *shadow);
+void DrawQueuedShadows(Unk020f4730 *mgr);
+Shadow *InitDefaultShadow(Shadow *shadow);
 
 extern u16 gLastShadowTexture;
 extern u16 gLastShadowAlpha;

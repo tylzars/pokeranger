@@ -10,7 +10,7 @@ void UnkStruct_020346f0::PickRecordEffectState(u16 *state) {
         case 0xd0:
         case 0xd1:
         case 0xd2:
-            if (func_0206efd8(&mRecordEffect) == 0) {
+            if (IsEffectAlive(&mRecordEffect) == 0) {
                 if (func_02040288(this) != 0) {
                     *state = 9;
                 }

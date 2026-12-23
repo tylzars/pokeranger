@@ -38,20 +38,20 @@ static inline void WriteShadowVertexXy(s16 x, s16 y) {
 }
 
 extern "C" void func_01ffef2c(void *record) {
-    Unk02090a0c *shadow = (Unk02090a0c *) record;
+    Shadow *shadow = (Shadow *) record;
     s32 texLeft;
     s32 texTop;
     s32 texRight;
     s32 texBottom;
     u32 alpha;
-    if (shadow->mUnk_33 != 0) {
+    if (shadow->mHidden != 0) {
         return;
     }
     alpha = shadow->mAlpha;
     if (alpha == 0) {
         return;
     }
-    if (data_020f4730 != NULL && data_020f4730->mUnk_00 != 0) {
+    if (gShadowMgr != NULL && gShadowMgr->mUnk_00 != 0) {
         return;
     }
     if (gLastShadowAlpha != alpha) {
@@ -63,14 +63,14 @@ extern "C" void func_01ffef2c(void *record) {
         WriteShadowPaletteBase(shadow->mPaletteAddress);
         gLastShadowTexture = shadow->mTextureAddress;
     }
-    texLeft = data_020f4730->mUnk_34[shadow->mSizeClass].mUnk_04 >> 8;
-    texTop = data_020f4730->mUnk_34[shadow->mSizeClass].mUnk_08 >> 8;
-    texRight = data_020f4730->mUnk_34[shadow->mSizeClass].mUnk_0c >> 8;
-    texBottom = data_020f4730->mUnk_34[shadow->mSizeClass].mUnk_10 >> 8;
+    texLeft = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_04 >> 8;
+    texTop = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_08 >> 8;
+    texRight = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_0c >> 8;
+    texBottom = gShadowMgr->mUnk_34[shadow->mSizeClass].mUnk_10 >> 8;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_MODE = 2;
-    WriteShadowTranslation(shadow->mUnk_04.x + shadow->mOffsetX, shadow->mUnk_04.y - shadow->mOffsetY,
-                           shadow->mUnk_04.z);
+    WriteShadowTranslation(shadow->mPosition.x + shadow->mOffsetX, shadow->mPosition.y - shadow->mOffsetY,
+                           shadow->mPosition.z);
     reg_G3_MTX_MODE = 1;
     WriteShadowScale(shadow->mScaleX, shadow->mScaleY, shadow->mScaleZ);
     reg_G3_BEGIN_VTXS = 1;
