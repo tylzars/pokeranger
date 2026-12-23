@@ -8,7 +8,7 @@
 CollCommon::CollCommon(u8 kindBits, Character *owner) {
     mKindBits = kindBits;
     mTargetMask = 0xff;
-    mHitKind = 0;
+    mHitKind = HIT_KIND_NONE;
     mFlags = (COLLISION_FLAG_ENABLED | COLLISION_FLAG_SOLID);
     InitCollisionShape(&mShape);
     mOwner = owner;

@@ -18,7 +18,7 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
     s32 distance = 0;
     s32 capturable = chain->mOwner->IsCapturableNow();
     s32 strength;
-    if (chain->mOwner->mHitKind == 2) {
+    if (chain->mOwner->mHitKind == HIT_KIND_KNOCKBACK) {
         strength = ~0;
     } else {
         strength = 0;

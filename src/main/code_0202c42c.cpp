@@ -88,10 +88,10 @@ s32 Pokemon::GetNoInKind() {
 }
 
 s32 Pokemon::GetCharacterKind() {
-    if (mKind == 0) {
+    if (mKind == POKEMON_KIND_FIELD) {
         return 3;
     }
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         return 4;
     }
     return 0;

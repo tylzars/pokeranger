@@ -18,6 +18,12 @@ Character *DestructCharacter(Character *a);
 #define COLLISION_HEIGHT_SLACK 0x1400
 class Character;
 
+// CollCommon::mHitKind: the kind of hit the shape gives
+#define HIT_KIND_NONE 0
+#define HIT_KIND_CAPTURE 1
+#define HIT_KIND_KNOCKBACK 2
+#define HIT_KIND_FORCED_CAPTURE 3
+#define HIT_KIND_PLAYER_LAUNCH 4
 class CollCommon {
 public:
     CollCommon();

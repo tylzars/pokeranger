@@ -3214,14 +3214,14 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         case SCRIPT_TARGET_SET_MAP_ICON7:
             if (mStack[mStackTop--] != 0) {
-                character->mCharacterFlags |= 0x00400000;
+                character->mCharacterFlags |= CHARACTER_FLAG_MAP_ICON7;
             } else {
-                character->mCharacterFlags &= 0xffbfffff;
+                character->mCharacterFlags &= ~CHARACTER_FLAG_MAP_ICON7;
             }
             mStack[++mStackTop] = 0;
             break;
         case SCRIPT_TARGET_HAS_MAP_ICON7:
-            mStack[++mStackTop] = (character->mCharacterFlags & 0x00400000) != 0 ? 1 : 0;
+            mStack[++mStackTop] = (character->mCharacterFlags & CHARACTER_FLAG_MAP_ICON7) != 0 ? 1 : 0;
             break;
         case SCRIPT_TARGET_START_FIRST_REACTION:
             StartYakumonoReactionByIndex(yakumono, 0, -1);

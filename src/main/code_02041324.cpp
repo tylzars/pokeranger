@@ -6,11 +6,11 @@ int Pokemon::GetWalkSpeed() {
     s32 kind;
 
     kind = mKind;
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         speed = mRecord->mFieldParams->mWalkSpeed;
-    } else if (kind == 1) {
+    } else if (kind == POKEMON_KIND_FOLLOWER) {
         speed = mRecord->mFollowerParams->mWalkSpeed;
-    } else if (kind == 2 || kind == 3) {
+    } else if (kind == POKEMON_KIND_CAPTURE || kind == POKEMON_KIND_ASSIST) {
         speed = mRecord->mCaptureParams->mWalkSpeed;
     }
     speed = ScaleBySpeedRate(speed);
@@ -25,11 +25,11 @@ int Pokemon::GetRunSpeed() {
     s32 kind;
 
     kind = mKind;
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         speed = mRecord->mFieldParams->mRunSpeed;
-    } else if (kind == 1) {
+    } else if (kind == POKEMON_KIND_FOLLOWER) {
         speed = mRecord->mFollowerParams->mRunSpeed;
-    } else if (kind == 2 || kind == 3) {
+    } else if (kind == POKEMON_KIND_CAPTURE || kind == POKEMON_KIND_ASSIST) {
         speed = mRecord->mCaptureParams->mRunSpeed;
     }
     speed = ScaleBySpeedRate(speed);

@@ -37,7 +37,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
             point.z = focus.z;
             mTurnHeading = WrapRadians(GetPointHeading(&point));
             // A certain animation is let finish first, then it snaps round.
-            if (GetAnimation() == 8) {
+            if (GetAnimation() == POKEMON_ANIM_STAND_ATTACK1) {
                 mStep = 2;
             } else {
                 mStep = 1;
@@ -89,7 +89,7 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                if (mKind == 0) {
+                if (mKind == POKEMON_KIND_FIELD) {
                     ResetActionFields();
                     Vec3 *playerPosition = GetPlayerPosition();
                     mTarget.x = playerPosition->x;

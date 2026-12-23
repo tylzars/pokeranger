@@ -218,7 +218,7 @@ void Yakumono::UpdateCurrentState() {
                     spawnPosition.z = spawnPosition.z + (mReaction->mSpawnOffsetZ << 9);
                     PokemonSpawnParams pokemonParams;
                     pokemonParams.mSpecies = pokemonId;
-                    pokemonParams.mKind = 0;
+                    pokemonParams.mKind = POKEMON_KIND_FIELD;
                     pokemonParams.mPokemonFlags = 0;
                     pokemonParams.mPosition = spawnPosition;
                     pokemonParams.mHeading = RADIANS_HALF_TURN;

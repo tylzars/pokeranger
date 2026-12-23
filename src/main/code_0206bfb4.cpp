@@ -16,6 +16,7 @@
 #include "main/code_0206d4e8.h"
 #include "main/code_020698d4.h"
 #include "main/code_020b2bd4.h"
+#include "main/code_02005214.h"
 
 #pragma thumb off
 
@@ -276,29 +277,29 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
     s32 animId = 0;
     if (effect->mVariant == 1) {
         switch (directionMode) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
+            case FACING_MODE_NONE:
+            case FACING_MODE_EIGHT_WAY:
+            case FACING_MODE_SIX_WAY:
+            case FACING_MODE_FOUR_WAY:
                 break;
-            case 4:
+            case FACING_MODE_FOUR_WAY_FROM_PREV:
                 if (ownerAnimIndex > 1) {
                     animId = 1;
                 }
                 break;
-            case 5:
+            case FACING_MODE_TWO_WAY:
                 break;
         }
         effect->mAnimId = (u8) animId;
         SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
     } else if (effect->mVariant == 2) {
         switch (directionMode) {
-            case 0:
+            case FACING_MODE_NONE:
                 break;
-            case 1:
+            case FACING_MODE_EIGHT_WAY:
                 animId = ownerAnimIndex >> 1;
                 break;
-            case 2:
+            case FACING_MODE_SIX_WAY:
                 switch (ownerAnimIndex) {
                     case 0:
                     case 1:
@@ -316,13 +317,13 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
                         break;
                 }
                 break;
-            case 3:
+            case FACING_MODE_FOUR_WAY:
                 animId = ownerAnimIndex;
                 break;
-            case 4:
+            case FACING_MODE_FOUR_WAY_FROM_PREV:
                 animId = ownerAnimIndex;
                 break;
-            case 5:
+            case FACING_MODE_TWO_WAY:
                 if (ownerAnimIndex != 0) {
                     animId = 3;
                 }

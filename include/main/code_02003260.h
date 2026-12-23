@@ -151,6 +151,8 @@ struct NpcParams {
     /* 0x12 */ u8 pad_12[0x6];
 };
 
+// StatusValues::mStatusFlags
+#define PLAYER_STATUS_FLAG_HOVERING 1
 struct StatusValues {
     /* 0x00 */ u16 mSleepStatus;
     /* 0x02 */ u16 mConditionFlag20Status;

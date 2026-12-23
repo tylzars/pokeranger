@@ -2292,7 +2292,7 @@ void FinishLineCaptures(CaptureLine *line) {
         neededCount = 0;
         other = gMapMgr->mCurrentMap->GetPokemonList()->mFirst;
         while (other != NULL) {
-            if ((other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 2) {
+            if ((other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == POKEMON_KIND_CAPTURE) {
                 neededCount++;
             }
             other = other->mNext;

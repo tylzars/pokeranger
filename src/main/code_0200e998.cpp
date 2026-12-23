@@ -326,7 +326,7 @@ void Player::EnterHoverState() {
     mTerrainEnabled = FALSE;
     mUnk_6ec = 0;
     mUnk_6e8 = 0x2000;
-    mStatusValues.mStatusFlags = mStatusValues.mStatusFlags | 1;
+    mStatusValues.mStatusFlags = mStatusValues.mStatusFlags | PLAYER_STATUS_FLAG_HOVERING;
 }
 
 s32 Player::EnterCharacterJumpState() {

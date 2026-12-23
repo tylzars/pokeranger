@@ -9,10 +9,10 @@ int Pokemon::GetRandomHeight() {
     u32 range;
     PokemonCaptureParams *record;
 
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         base = mRecord->mFieldParams->mHeightBase;
         range = mRecord->mFieldParams->mHeightRange;
-    } else if (kind == 1) {
+    } else if (kind == POKEMON_KIND_FOLLOWER) {
         base = mRecord->mFollowerParams->mHeightBase;
         range = mRecord->mFollowerParams->mHeightRange;
     } else if (kind - 2 <= 1) {

@@ -48,7 +48,7 @@ void AdvancePaletteAnim(Character *character) {
     if (commands == NULL) {
         return;
     }
-    if ((player->mFlags & 5) != 0) {
+    if ((player->mFlags & (PALETTE_ANIM_PAUSED | PALETTE_ANIM_DONE)) != 0) {
         return;
     }
     while (1) {
@@ -58,18 +58,18 @@ void AdvancePaletteAnim(Character *character) {
         }
         PaletteAnimCommand *command = &commands[player->mCommandPos];
         switch (commands[player->mCommandPos].mCode) {
-            case 0:
+            case PALETTE_ANIM_OP_NOP:
                 break;
 
-            case 1:
+            case PALETTE_ANIM_OP_WAIT:
                 player->mWaitTimer = command->mValue;
                 break;
 
-            case 2:
+            case PALETTE_ANIM_OP_LOOP_START:
                 player->mLoopStartPos = player->mCommandPos;
                 break;
 
-            case 3:
+            case PALETTE_ANIM_OP_LOOP_END:
                 if ((player->mFlags & PALETTE_ANIM_IN_LOOP) != 0) {
                     if (player->mLoopRemaining == 1) {
                         player->mFlags = player->mFlags & ~PALETTE_ANIM_IN_LOOP;
@@ -87,12 +87,12 @@ void AdvancePaletteAnim(Character *character) {
                 }
                 break;
 
-            case 4:
+            case PALETTE_ANIM_OP_JUMP:
                 player->mCommandPos = command->mValue;
                 player->mFlags = player->mFlags | PALETTE_ANIM_JUMPED;
                 break;
 
-            case 5: {
+            case PALETTE_ANIM_OP_SET_ROW: {
                 Billboard &billboard = *character;
                 TextureVram *billboardTexture = GetBillboardTexture(billboard);
                 ObjDescEntry *data = character->Billboard::mData;
@@ -107,8 +107,8 @@ void AdvancePaletteAnim(Character *character) {
                 break;
             }
 
-            case 6:
-                if ((player->mFlags & 2) != 0) {
+            case PALETTE_ANIM_OP_END:
+                if ((player->mFlags & PALETTE_ANIM_REPEAT) != 0) {
                     player->mCommandPos = 0;
                     player->mFlags = player->mFlags | PALETTE_ANIM_JUMPED;
                 } else {

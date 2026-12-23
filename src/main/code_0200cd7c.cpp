@@ -23,7 +23,7 @@ void Player::UpdateNpcCollision() {
         } else {
             wasEnabled = 0;
         }
-        if (mCharacterFlags & 0x40000000) {
+        if (mCharacterFlags & CHARACTER_FLAG_NO_NPC_COLLISION) {
             enable = 0;
         } else if (GetMemberIndex() != 255) {
             enable = 0;

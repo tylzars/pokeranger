@@ -8,10 +8,10 @@ void Pokemon::FaceHeading() {
 
 void Pokemon::SetMoveAnimation() {
     if (GetNoInKind() == SPECIES_NO_RAYQUAZA) {
-        SetAnimation(13);
+        SetAnimation(POKEMON_ANIM_FLY);
     } else if (mFlying != 0) {
-        SetAnimation(13);
+        SetAnimation(POKEMON_ANIM_FLY);
     } else {
-        SetAnimation(1);
+        SetAnimation(POKEMON_ANIM_WALK);
     }
 }

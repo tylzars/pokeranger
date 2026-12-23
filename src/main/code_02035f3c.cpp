@@ -73,7 +73,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 mAttackDirection.y = zeroVec.y;
                 mAttackDirection.z = zeroVec.z;
                 mAttackStrength = 0;
-                mHitKind = 2;
+                mHitKind = HIT_KIND_KNOCKBACK;
                 mFgmHandle[0].Play(SE_FALL);
                 SetState(POKEMON_STATE_FALL);
             } else {

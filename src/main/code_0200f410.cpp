@@ -60,6 +60,7 @@
 #include "main/code_02058828.h"
 #include "main/code_02096248.h"
 #include "main/code_020567c4.h"
+#include "main/code_02005214.h"
 
 static char gPlayerFallObjDescName[] = "fallObjDesc";
 
@@ -522,15 +523,15 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             self->mDrawFlags &= ~BILLBOARD_FLAG_REVERSE_PARTS;
         }
         if (self->mCharacterData->mDirectionModeIndex == 0) {
-            self->mFacingMode = 1;
+            self->mFacingMode = FACING_MODE_EIGHT_WAY;
         } else if (self->mCharacterData->mDirectionModeIndex == 1) {
-            self->mFacingMode = 3;
+            self->mFacingMode = FACING_MODE_FOUR_WAY;
         } else if (self->mCharacterData->mDirectionModeIndex == 2) {
-            self->mFacingMode = 4;
+            self->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         } else if (self->mCharacterData->mDirectionModeIndex == 3) {
-            self->mFacingMode = 2;
+            self->mFacingMode = FACING_MODE_SIX_WAY;
         } else if (self->mCharacterData->mDirectionModeIndex == 4) {
-            self->mFacingMode = 2;
+            self->mFacingMode = FACING_MODE_SIX_WAY;
         }
         const char *path = self->mCharacterData->mPath;
         // On all but a few maps the hero and heroine load the sprites without a ride.
@@ -632,7 +633,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             SetCondition4Effect(self, 1);
             self->SetRandomInputRotation();
         }
-        if ((self->mStatusValues.mStatusFlags & 1) > 0) {
+        if ((self->mStatusValues.mStatusFlags & PLAYER_STATUS_FLAG_HOVERING) > 0) {
             self->StartHover(0);
         }
         if (self->mKind == 2) {
@@ -1539,7 +1540,8 @@ void Player::SetStatusValues(StatusValues status) {
     mStatusValues.mCondition4Timer = status.mCondition4Timer;
     mStatusValues.mSlowTimer = status.mSlowTimer;
     mStatusValues.mStatusFlags = status.mStatusFlags;
-    if ((prevFlags & 1) == 0 && (mStatusValues.mStatusFlags & 1) != 0) {
+    if ((prevFlags & PLAYER_STATUS_FLAG_HOVERING) == 0 &&
+        (mStatusValues.mStatusFlags & PLAYER_STATUS_FLAG_HOVERING) != 0) {
         StartHover(0);
     }
 }

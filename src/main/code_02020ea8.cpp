@@ -181,7 +181,7 @@ void AddRepeatLoops(CaptureLine *line, Pokemon *character, s32 loopCharacterCoun
             EnumInt type = (EnumInt) character->mRecord->mTypeIndex;
             u8 *typeLines = gPokemonDataTable->mTypeLines;
             s32 totalLoops = (typeLines + type)[20];
-            s32 hitRate = character->GetHitRate(1);
+            s32 hitRate = character->GetHitRate(LINE_TYPE_KAKUTOU);
             if (totalLoops >= 2 && hitRate >= 100) {
                 SetCharacterHandle(&entry->mCharacter, character);
                 line->mRepeatLoopCharacters[i].mLoopCountOrTimer = 15;

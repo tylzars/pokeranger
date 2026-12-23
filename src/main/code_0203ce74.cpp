@@ -90,25 +90,25 @@ int UpdateTimersAndFollow(Pokemon *object) {
         object->mConditionTimer--;
         u32 timeLeft = object->mConditionTimer;
         if (timeLeft == 0) {
-            if (*(s32 *) &object->mPokemonFlags & 8) {
-                object->mPokemonFlags &= ~8;
+            if (*(s32 *) &object->mPokemonFlags & POKEMON_FLAG_CONDITION8) {
+                object->mPokemonFlags &= ~POKEMON_FLAG_CONDITION8;
                 SetCondition8Effect(object, 0);
             }
-            if (*(s32 *) &object->mPokemonFlags & 2) {
-                object->mPokemonFlags &= ~2;
+            if (*(s32 *) &object->mPokemonFlags & POKEMON_FLAG_CONDITION2) {
+                object->mPokemonFlags &= ~POKEMON_FLAG_CONDITION2;
             }
-            if (*(s32 *) &object->mPokemonFlags & 4) {
-                object->mPokemonFlags &= ~4;
+            if (*(s32 *) &object->mPokemonFlags & POKEMON_FLAG_CONDITION4) {
+                object->mPokemonFlags &= ~POKEMON_FLAG_CONDITION4;
                 SetCondition4Effect(object, 0);
             }
             if (*(s32 *) &object->mPokemonFlags & 0x800) {
                 object->mPokemonFlags &= 0xfffff7ff;
             }
         } else {
-            if ((object->mPokemonFlags & 2) && (timeLeft & 31) == 0) {
+            if ((object->mPokemonFlags & POKEMON_FLAG_CONDITION2) && (timeLeft & 31) == 0) {
                 object->SpawnCondition2Effect();
             }
-            if (object->mPokemonFlags & 4) {
+            if (object->mPokemonFlags & POKEMON_FLAG_CONDITION4) {
                 if ((s32) object->mNoActionTimer < 10) {
                     if ((s32) * (const u16 *) &object->mNoActionTimer < 10) {
                         object->mNoActionTimer = 10;

@@ -52,6 +52,7 @@
 #include "main/code_0206e34c.h"
 #include "main/code_0201dba4.h"
 #include "main/code_02003260.h"
+#include "main/code_02005214.h"
 
 #pragma thumb on
 
@@ -138,7 +139,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     mPrevPos.x = spawn->mPosition.x;
     mPrevPos.y = spawn->mPosition.y;
     mPrevPos.z = spawn->mPosition.z;
-    mFacingMode = 0;
+    mFacingMode = FACING_MODE_NONE;
     SetCharacterObjDesc(this, 0);
     mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
     if (GetItemCollisionRadius(this) > 0) {

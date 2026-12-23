@@ -8,7 +8,8 @@
 // In the move attack state with animation 3, starts the move effect at the set call count.
 void Pokemon::UpdateMoveEffect() {
     if (mState == POKEMON_STATE_MOVE_ATTACK) {
-        if (GetAnimation() == 3 && mMoveEffectFrames == mRecord->mAttackParams->mEffectDelayFrameCount) {
+        if (GetAnimation() == POKEMON_ANIM_ATTACK1 &&
+            mMoveEffectFrames == mRecord->mAttackParams->mEffectDelayFrameCount) {
             if (IsEffectAlive(&mRecordEffect) == FALSE || IsEffectTimerZero(&mRecordEffect) == FALSE) {
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), 0, 0);
             }

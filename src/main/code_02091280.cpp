@@ -26,6 +26,7 @@
 #include "main/code_020951d8.h"
 #include "main/code_020567c4.h"
 #include "main/code_0201dba4.h"
+#include "main/code_02005214.h"
 
 #pragma thumb off
 
@@ -320,7 +321,7 @@ void SetYakumonoSecondAnimPaused(Yakumono *yakumono, BOOL paused) {
 // Switches a yakumono to an action, setting its sprite set, heading or second sprite.
 void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     yakumono->mActionId = actionId;
-    yakumono->mFacingMode = 0;
+    yakumono->mFacingMode = FACING_MODE_NONE;
     yakumono->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     if (actionId == 1) {
         SetYakumonoObjDesc(yakumono, 0);
@@ -351,27 +352,27 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
     } else if (actionId == 22) {
         SetYakumonoObjDesc(yakumono, 18);
     } else if (actionId == 8) {
-        yakumono->mFacingMode = 4;
+        yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 0);
     } else if (actionId == 9) {
-        yakumono->mFacingMode = 4;
+        yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 0);
     } else if (actionId == 11) {
-        yakumono->mFacingMode = 4;
+        yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 9);
     } else if (actionId == 12) {
-        yakumono->mFacingMode = 4;
+        yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 9);
     } else if (actionId == 13) {
-        yakumono->mFacingMode = 4;
+        yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 10);
     } else if (actionId == 14) {
-        yakumono->mFacingMode = 4;
+        yakumono->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
         yakumono->SetHeading(-RADIANS_QUARTER_TURN);
         SetYakumonoObjDesc(yakumono, 10);
     } else if (actionId == 15) {

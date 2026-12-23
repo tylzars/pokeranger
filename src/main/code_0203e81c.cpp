@@ -18,8 +18,8 @@ int Pokemon::PickOtherInSightState() {
     Pokemon *best = NULL;
     s32 bestDistance = 0x7fffffff;
     for (Pokemon *other = mList->mFirst; other != NULL; other = other->mNext) {
-        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && other->mKind == 2 &&
-            other->mHiddenInObject == 0 && other->mTransformed == 0) {
+        if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) &&
+            other->mKind == POKEMON_KIND_CAPTURE && other->mHiddenInObject == 0 && other->mTransformed == 0) {
             if (GetCharacterId() != other->GetCharacterId()) {
                 Vec3 *ownPos = GetPosition();
                 Vec3 *otherPos = other->GetPosition();

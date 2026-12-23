@@ -813,7 +813,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 mTarget.z = goal.z;
             }
             ResetMoveState();
-            mHitKind = 2;
+            mHitKind = HIT_KIND_KNOCKBACK;
             mStep = 11;
             break;
         case 11:
@@ -828,9 +828,9 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 value += GetWalkSpeed();
                 if (GetAnimation() == POKEMON_ANIM_ABILITY && mAbilityStandDesc != 0) {
                     if (mKind == POKEMON_KIND_FIELD) {
-                        mHitKind = 1;
+                        mHitKind = HIT_KIND_CAPTURE;
                     } else {
-                        mHitKind = 0;
+                        mHitKind = HIT_KIND_NONE;
                     }
                     SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                 }

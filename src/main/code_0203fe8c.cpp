@@ -18,15 +18,15 @@ void Pokemon::ResetActionFields() {
     mHoldRest = FALSE;
     mRepeatRemaining = mRecord->mAttackParams->mRepeatCount;
     if (mKind == POKEMON_KIND_FIELD) {
-        mHitKind = 1;
+        mHitKind = HIT_KIND_CAPTURE;
         return;
     }
     if (mKind == POKEMON_KIND_CAPTURE) {
         if (mMoveKind == POKEMON_MOVE_KIND_HARMFUL_BODY) {
             mAttackStrength = mRecord->mAttackParams->mAttackStrength;
-            mHitKind = 2;
+            mHitKind = HIT_KIND_KNOCKBACK;
         } else {
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
         }
         mAfterimageSpacing = mRecord->mDrawParams->mAfterimageSpacing;
         mCapturable = 1;

@@ -4,46 +4,46 @@
 u32 Pokemon::GetHitRate(u32 hitType) {
     u32 rate = 0;
     switch (hitType) {
-        case 0:
+        case LINE_TYPE_NORMAL:
             rate = 100;
             break;
-        case 2:
+        case LINE_TYPE_DOKU:
             rate = mRecord->mHitRates->mHitType2Rate;
             break;
-        case 4:
+        case LINE_TYPE_HIKOU:
             rate = mRecord->mHitRates->mHitType4Rate;
             break;
-        case 7:
+        case LINE_TYPE_GHOST:
             rate = mRecord->mHitRates->mHitType7Rate;
             break;
-        case 9:
+        case LINE_TYPE_HONOO:
             rate = mRecord->mHitRates->mHitType9Rate;
             break;
-        case 10:
+        case LINE_TYPE_MIZU:
             rate = mRecord->mHitRates->mHitType10Rate;
             break;
-        case 12:
+        case LINE_TYPE_KUSA:
             rate = mRecord->mHitRates->mHitType12Rate;
             break;
-        case 13:
+        case LINE_TYPE_KOORI:
             rate = mRecord->mHitRates->mHitType13Rate;
             break;
-        case 5:
+        case LINE_TYPE_MUSI:
             rate = mRecord->mHitRates->mHitType5Rate;
             break;
-        case 3:
+        case LINE_TYPE_JIMEN:
             rate = mRecord->mHitRates->mHitType3Rate;
             break;
-        case 6:
+        case LINE_TYPE_IWA:
             rate = mRecord->mHitRates->mHitType6Rate;
             break;
-        case 14:
+        case LINE_TYPE_ESP:
             rate = mRecord->mHitRates->mHitType14Rate;
             break;
-        case 1:
+        case LINE_TYPE_KAKUTOU:
             rate = mRecord->mHitRates->mHitType1Rate;
             break;
-        case 11:
+        case LINE_TYPE_DENKI:
             rate = mRecord->mHitRates->mHitType11Rate;
             break;
         case 17:

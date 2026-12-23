@@ -242,7 +242,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
             } else if (mKind == POKEMON_KIND_CAPTURE) {
                 mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             }
-            mHitKind = 2;
+            mHitKind = HIT_KIND_KNOCKBACK;
             mStep = 1;
             break;
         }
@@ -251,7 +251,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
                 if ((s32) mNoActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
-                mHitKind = 0;
+                mHitKind = HIT_KIND_NONE;
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;

@@ -146,7 +146,7 @@ Character::Character(Map *map) : CollCommon(0, this), MapAccess(map), MapColl(0x
     mAnimation = 0;
     mMoveInputX = 0;
     mMoveInputY = 0;
-    mFacingMode = 0;
+    mFacingMode = FACING_MODE_NONE;
     mOutlineOffset = 0x400;
     mColorOffset = 0;
     mVertexColor = 0x7fff;
@@ -412,19 +412,19 @@ s32 GetEightWayAnimIndex(s32 heading) {
 s32 GetDirectionAnimIndex(u32 prevIndex, s32 heading, u32 directionMode) {
     s32 index = 0;
     switch (directionMode) {
-        case 1:
+        case FACING_MODE_EIGHT_WAY:
             index = GetEightWayAnimIndex(heading);
             break;
-        case 2:
+        case FACING_MODE_SIX_WAY:
             index = GetSixWayAnimIndex(heading);
             break;
-        case 3:
+        case FACING_MODE_FOUR_WAY:
             index = GetFourWayAnimIndex(heading);
             break;
-        case 4:
+        case FACING_MODE_FOUR_WAY_FROM_PREV:
             index = GetFourWayAnimIndexFromPrev(prevIndex, heading);
             break;
-        case 5:
+        case FACING_MODE_TWO_WAY:
             if (heading == 0 || heading == 0x3244 || heading == -0x3244) {
                 if (prevIndex == 1) {
                     index = 1;
@@ -435,7 +435,7 @@ s32 GetDirectionAnimIndex(u32 prevIndex, s32 heading, u32 directionMode) {
                 index = 1;
             }
             break;
-        case 6:
+        case FACING_MODE_SINGLE:
             break;
     }
     return index;
@@ -929,9 +929,9 @@ void Character::Draw() {
 
 void RefreshCharacterTouchable(Character *character) {
     if ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
-        character->TPTarget::mTouchFlags &= ~2;
+        character->TPTarget::mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
     } else {
-        character->TPTarget::mTouchFlags |= 2;
+        character->TPTarget::mTouchFlags |= TOUCH_TARGET_FLAG_TOUCHABLE;
     }
 }
 
@@ -1004,7 +1004,7 @@ BOOL IsCharacterOnScreen(Character *character) {
     if ((character->mCharacterFlags & CHARACTER_FLAG_ALWAYS_ON_SCREEN) != 0) {
         return TRUE;
     }
-    if ((character->TPTarget::mTouchFlags & 1) > 0) {
+    if ((character->TPTarget::mTouchFlags & TOUCH_TARGET_FLAG_LISTED) > 0) {
         position = GetTPTargetScreenPosition(character);
     } else {
         position = GetMapScreenPosition(&character->MapAccess::mAccessMap, character->GetPosition());
@@ -1134,21 +1134,21 @@ BOOL IsCharacterShownOnMap(Character *character) {
 s32 Character::GetMapIconKind() {
     u32 flags;
     if (IsCharacterShownOnMap(this) != FALSE) {
-        if ((mCharacterFlags & 0x400000) != 0) {
+        if ((mCharacterFlags & CHARACTER_FLAG_MAP_ICON7) != 0) {
             return 7;
         }
         if (HasMapIcon() != FALSE) {
             flags = mCharacterFlags;
-            if ((flags & 0x4000000) != 0) {
+            if ((flags & CHARACTER_FLAG_MAP_ICON2) != 0) {
                 return 2;
             }
-            if ((flags & 0x8000000) != 0) {
+            if ((flags & CHARACTER_FLAG_MAP_ICON4) != 0) {
                 return 4;
             }
-            if ((flags & 0x10000000) != 0) {
+            if ((flags & CHARACTER_FLAG_MAP_ICON3) != 0) {
                 return 3;
             }
-            if ((flags & 0x20000000) != 0) {
+            if ((flags & CHARACTER_FLAG_MAP_ICON5) != 0) {
                 return 5;
             }
             if (GetCharacterKind() == 1) {
@@ -1726,7 +1726,7 @@ s32 SpawnPokemonAtPoint(CharacterMgr *mgr, u32 characterId, Vec3 *point) {
         }
         if (characterId != 0) {
             init.mSpecies = characterId;
-            init.mKind = 0;
+            init.mKind = POKEMON_KIND_FIELD;
             init.mPokemonFlags = 0;
             init.mPosition = *point;
             init.mHeading = 0;

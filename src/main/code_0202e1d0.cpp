@@ -138,7 +138,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(POKEMON_ANIM_ATTACK1);
                 mAttackStrength = mRecord->mAttackParams->mAttackStrength;
-                mHitKind = 2;
+                mHitKind = HIT_KIND_KNOCKBACK;
                 facingOffset = GetFacingPointOffset(GetFacing());
                 offsetPtr = &facingOffset;
                 value = offsetPtr->y;
@@ -167,7 +167,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
             velocity->z = velocity->z + FROM_FIXED12(-(speed * LookupCos(mTurnHeading)));
             if (mStateTimer == 0) {
                 SetAnimation(POKEMON_ANIM_ATTACK1_STAND);
-                mHitKind = 0;
+                mHitKind = HIT_KIND_NONE;
                 mStep = 3;
             }
             break;

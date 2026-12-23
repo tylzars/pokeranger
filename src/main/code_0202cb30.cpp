@@ -46,6 +46,7 @@
 #include "main/code_020456cc.h"
 #include "main/code_02047210.h"
 #include "main/code_0201dba4.h"
+#include "main/code_02005214.h"
 
 #pragma thumb off
 
@@ -391,7 +392,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
         case POKEMON_KIND_FIELD:
             self->mKindBits = 32;
             self->mTargetMask = 0;
-            self->mHitKind = 1;
+            self->mHitKind = HIT_KIND_CAPTURE;
             break;
         case POKEMON_KIND_CAPTURE:
             self->mKindBits = 16;
@@ -412,7 +413,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
             self->mTargetMask = 0;
             break;
     }
-    self->mFacingMode = 4;
+    self->mFacingMode = FACING_MODE_FOUR_WAY_FROM_PREV;
     self->mCharacterSpeed = self->GetWalkSpeed();
     self->mVelocityMax = 0x7fffffff;
     self->mVelocityMin = 204;

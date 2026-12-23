@@ -10,7 +10,7 @@
 #pragma thumb on
 
 BOOL Pokemon::ShouldDoFieldAction(Character *object) {
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         return TRUE;
     }
     return FALSE;
@@ -89,7 +89,7 @@ BOOL Pokemon::HasFinishedForcedLeave() {
 }
 
 BOOL Pokemon::StartFlyAway() {
-    if (mKind != 3) {
+    if (mKind != POKEMON_KIND_ASSIST) {
         return FALSE;
     }
     if (mState == POKEMON_STATE_FLY_AWAY) {

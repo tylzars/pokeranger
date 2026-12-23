@@ -70,7 +70,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 PlaySpeciesStreamSound();
             }
             if (mKind == POKEMON_KIND_FIELD && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
-                mHitKind = 0;
+                mHitKind = HIT_KIND_NONE;
             }
             mStep = 10;
             break;
@@ -96,7 +96,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     PlaySpeciesStreamSound();
                 }
                 if (mKind == POKEMON_KIND_FIELD && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
-                    mHitKind = 0;
+                    mHitKind = HIT_KIND_NONE;
                 }
                 mStep = 10;
             }
@@ -141,7 +141,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                                 StopRecordEffect();
                             }
                             if (mKind == POKEMON_KIND_FIELD) {
-                                mHitKind = 1;
+                                mHitKind = HIT_KIND_CAPTURE;
                             }
                         } else {
                             mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;

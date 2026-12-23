@@ -130,7 +130,7 @@ void DrawPokemonShadows(PokemonList *list) {
 BOOL IsOnlyAssistActive(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if (object->mKind != 3 && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY)) {
+        if (object->mKind != POKEMON_KIND_ASSIST && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY)) {
             return FALSE;
         }
     }
@@ -142,7 +142,7 @@ void UpdateDiscLatch(PokemonList *list) {
     BOOL discShown = FALSE;
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        if ((object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && object->mKind == 2 &&
+        if ((object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) && object->mKind == POKEMON_KIND_CAPTURE &&
             object->mCaptureRingVisible != 0) {
             discShown = TRUE;
         }
@@ -167,7 +167,7 @@ void ResetFollowersOnPartyChange(PokemonList *list) {
     list->mPrevMemberCount = memberCount;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
         if (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) {
-            if (object->mKind == 1) {
+            if (object->mKind == POKEMON_KIND_FOLLOWER) {
                 object->mUnk_664 = 0;
                 object->mFollowPointPicked = 0;
             }

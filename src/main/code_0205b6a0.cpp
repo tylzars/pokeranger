@@ -1459,7 +1459,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
     if (laplace == NULL) {
         PokemonSpawnParams spawn;
         spawn.mSpecies = SPECIES_LAPLACE;
-        spawn.mKind = 0;
+        spawn.mKind = POKEMON_KIND_FIELD;
         spawn.mPokemonFlags = 0;
         spawn.mPosition.x = position->x;
         spawn.mPosition.y = position->y;
@@ -1484,7 +1484,8 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
 }
 
 MapSpecialLaplace::MapSpecialLaplace(Map *map, s32 entryIndex) {
-    if (GetPartyRideKind(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
+    if (GetPartyRideKind(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) !=
+        PLAYER_RIDE_KIND_LAPLACE) {
         Vec3 position = GetMapCollEntryCenter(map, entryIndex);
         position.x += 0x6000;
         SpawnOrMoveLaplace(map, &position);

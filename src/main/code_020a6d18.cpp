@@ -352,7 +352,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                         .mRecord->mSpeciesNo;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && otherSpeciesNo == character->GetNoInKind()) {
+                    if (character->mKind != POKEMON_KIND_ASSIST && otherSpeciesNo == character->GetNoInKind()) {
                         met = (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0 &&
                                       character->mCaptureStarted != 0
                                   ? 1
@@ -378,7 +378,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 count = 0;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && character->mCaptureStarted != 0) {
+                    if (character->mKind != POKEMON_KIND_ASSIST && character->mCaptureStarted != 0) {
                         count++;
                     }
                 }
@@ -409,7 +409,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 count = 0;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
+                    if (character->mKind != POKEMON_KIND_ASSIST &&
+                        (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
                         count++;
                     }
                 }
@@ -426,7 +427,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
                                 .mRecord->mSpeciesNo;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
-                    if (character->mKind != 3 && (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+                    if (character->mKind != POKEMON_KIND_ASSIST &&
+                        (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
                         speciesNo == character->GetNoInKind()) {
                         activeCount++;
                     }

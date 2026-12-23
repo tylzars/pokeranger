@@ -3,7 +3,7 @@
 void Pokemon::SetState(s32 state) {
     mState = state;
     mStep = 0;
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         switch (state) {
             case POKEMON_STATE_DROP_SHAKE:
             case POKEMON_STATE_NEW_SPECIES:

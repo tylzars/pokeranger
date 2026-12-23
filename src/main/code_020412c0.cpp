@@ -5,13 +5,13 @@
 #pragma thumb on
 
 s32 Pokemon::GetRandomRestTime() {
-    if (mKind == 0) {
+    if (mKind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mRestTimeBase + MapRandomBelow(mRecord->mFieldParams->mRestTimeRange);
     }
-    if (mKind == 1) {
+    if (mKind == POKEMON_KIND_FOLLOWER) {
         return mRecord->mFollowerParams->mRestTimeBase + MapRandomBelow(mRecord->mFollowerParams->mRestTimeRange);
     }
-    if (mKind == 2) {
+    if (mKind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mRestTimeBase + MapRandomBelow(mRecord->mCaptureParams->mRestTimeRange);
     }
 }

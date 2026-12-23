@@ -105,7 +105,7 @@ extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
         Vec3 position = *pokemon->GetPosition();
         offsetX = pokemon->mRecord->mDrawParams->mShadowOffsetX;
         offsetZ = pokemon->mRecord->mDrawParams->mShadowOffsetZ;
-        if (pokemon->GetFacing() >= 2) {
+        if (pokemon->GetFacing() >= POKEMON_FACING_UP_RIGHT) {
             offsetX = -offsetX;
         }
         offsetX += pokemon->mAnim.mOffsetX >> 8;

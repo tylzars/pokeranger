@@ -16,7 +16,7 @@ void Map::RequestStopCapture() {}
 
 void Pokemon::EndCapturedState() {
     int capturePercent = GetCapturePercent();
-    SetAnimation(0);
+    SetAnimation(POKEMON_ANIM_STAND);
     mCaptureStarted = 0;
     mCaptureOrder = 0;
     ResetCaptureCount();
@@ -49,22 +49,22 @@ void Pokemon::EndCapturedState() {
 }
 
 void Pokemon::SetRecordAnim() {
-    int anim = 0;
+    int anim = POKEMON_ANIM_STAND;
     switch (mRecord->mCaptureParams->mRecordAnimKind) {
         case 1:
-            anim = 1;
+            anim = POKEMON_ANIM_WALK;
             break;
         case 2:
-            anim = 3;
+            anim = POKEMON_ANIM_ATTACK1;
             break;
         case 3:
-            anim = 5;
+            anim = POKEMON_ANIM_ABILITY;
             break;
         case 4:
-            anim = 12;
+            anim = POKEMON_ANIM_HOVER;
             break;
         case 5:
-            anim = 13;
+            anim = POKEMON_ANIM_FLY;
             break;
     }
     SetAnimation(anim);

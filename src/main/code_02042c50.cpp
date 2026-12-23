@@ -2,11 +2,11 @@
 
 u8 Pokemon::GetHeightChangeChance() {
     s32 kind = mKind;
-    if (kind == 0) {
+    if (kind == POKEMON_KIND_FIELD) {
         return mRecord->mFieldParams->mHeightChangeChance;
-    } else if (kind == 1) {
+    } else if (kind == POKEMON_KIND_FOLLOWER) {
         return mRecord->mFollowerParams->mHeightChangeChance;
-    } else if (kind == 2) {
+    } else if (kind == POKEMON_KIND_CAPTURE) {
         return mRecord->mCaptureParams->mHeightChangeChance;
     }
     return mRecord->mFollowerParams->mHeightChangeChance;

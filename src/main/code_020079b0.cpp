@@ -1,4 +1,5 @@
 #include "main/code_020079b0.h"
+#include "main/code_02005214.h"
 
 void ResetBillboardAnimator(BillboardAnimator *anim) {
     anim->mBillboard = 0;
@@ -10,6 +11,6 @@ void ResetBillboardAnimator(BillboardAnimator *anim) {
     anim->mPlayRate = 0x1000;
     anim->mFrameFraction = 0;
     anim->mAngle = 0;
-    anim->mDirectionMode = 0;
+    anim->mDirectionMode = FACING_MODE_NONE;
     anim->mUnk_24 = 0;
 }

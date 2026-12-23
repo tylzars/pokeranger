@@ -38,6 +38,7 @@
 #include "main/code_0206fd84.h"
 #include "main/code_02059db8.h"
 #include "main/code_02058828.h"
+#include "main/code_02005214.h"
 
 #pragma thumb off
 
@@ -244,7 +245,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
             TryStartYakumonoCommands(this, 0, mYakumonoData->mStartCommands);
         }
     }
-    mFacingMode = 0;
+    mFacingMode = FACING_MODE_NONE;
     if (mYakumonoData != NULL) {
         SetYakumonoAction(this, mYakumonoData->mActionId);
     } else if (mListEntry != NULL) {

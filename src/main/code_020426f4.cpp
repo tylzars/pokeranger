@@ -15,7 +15,8 @@ void Pokemon::SpawnRateEffect(s32 kind) {
     Vec3 offset;
     Vec3 position;
     s32 rate;
-    if (mKind == POKEMON_KIND_CAPTURE && RemapKind(kind) != 0x12 && kind != 0 && kind != 0xb) {
+    if (mKind == POKEMON_KIND_CAPTURE && RemapKind(kind) != 0x12 && kind != LINE_TYPE_NORMAL &&
+        kind != LINE_TYPE_DENKI) {
         SetVec(&offset, 0, GetEffectHeight(), 0xb);
         position = *GetPosition();
         rate = GetPercentAgainstKind(kind);

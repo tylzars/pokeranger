@@ -61,22 +61,22 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             SetMoveAttackAnim();
         } else {
             if (mTargetHeight > 0 || GetPosition()->y > 0) {
-                if (GetAnimation() != 13) {
+                if (GetAnimation() != POKEMON_ANIM_FLY) {
                     if (mStandFlyDesc) {
-                        SetAnimation(15);
+                        SetAnimation(POKEMON_ANIM_STAND_FLY);
                     } else {
-                        SetAnimation(13);
+                        SetAnimation(POKEMON_ANIM_FLY);
                     }
                 }
             } else {
-                if (GetAnimation() == 13) {
+                if (GetAnimation() == POKEMON_ANIM_FLY) {
                     if (mFlyStandDesc) {
-                        SetAnimation(14);
+                        SetAnimation(POKEMON_ANIM_FLY_STAND);
                     } else {
-                        SetAnimation(1);
+                        SetAnimation(POKEMON_ANIM_WALK);
                     }
                 } else {
-                    SetAnimation(1);
+                    SetAnimation(POKEMON_ANIM_WALK);
                 }
             }
         }
@@ -100,11 +100,11 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             SetMoveAttackAnim();
         } else {
             switch (GetAnimation()) {
-                case 15:
-                    SetAnimation(13);
+                case POKEMON_ANIM_STAND_FLY:
+                    SetAnimation(POKEMON_ANIM_FLY);
                     break;
-                case 14:
-                    SetAnimation(1);
+                case POKEMON_ANIM_FLY_STAND:
+                    SetAnimation(POKEMON_ANIM_WALK);
                     break;
             }
         }
@@ -128,12 +128,12 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     }
     if (mTargetHeight == 0) {
         if (GetPosition()->y == 0) {
-            SetAnimation(1);
+            SetAnimation(POKEMON_ANIM_WALK);
         }
     }
     if (mState != POKEMON_STATE_MOVE_TO_POINT) {
         s32 animation = GetAnimation();
-        if (animation == 3 || animation == 13) {
+        if (animation == POKEMON_ANIM_ATTACK1 || animation == POKEMON_ANIM_FLY) {
             speed = GetRunSpeed();
         }
     }
@@ -142,7 +142,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         move->x = move->z = 0;
         if (mTargetHeight == GetPosition()->y) {
             s32 arriveAnimation = GetAnimation();
-            if (arriveAnimation != 14 && arriveAnimation != 15) {
+            if (arriveAnimation != POKEMON_ANIM_FLY_STAND && arriveAnimation != POKEMON_ANIM_STAND_FLY) {
                 nextState = GetRestState();
             }
         }

@@ -739,7 +739,7 @@ void Pokemon::StartFadeOut() {
     }
     StopRecordEffect();
     StopEffects();
-    mHitKind = 0;
+    mHitKind = HIT_KIND_NONE;
     SetCollisionEnabled(FALSE);
     SetState(POKEMON_STATE_FADE_OUT);
 }
@@ -760,7 +760,7 @@ void Pokemon::RequestOtherCaptureLeave() {
 
 BOOL Pokemon::StartRiseAwayState(Character *target) {
     SetCharacterHandle(&mOtherObject, target);
-    mHitKind = 0;
+    mHitKind = HIT_KIND_NONE;
     SetAnimation(POKEMON_ANIM_ABILITY);
     SetState(POKEMON_STATE_RISE_AWAY);
     return TRUE;
@@ -770,7 +770,7 @@ BOOL Pokemon::TryStartPlayerLaunch(Character *target) {
     if (mState == POKEMON_STATE_LAUNCH_PLAYER && mStep == 1) {
         SetCharacterHandle(&mOtherObject, target);
         mTarget = GetMapRecordOrCenter(&mAccessMap, GetSpawnId());
-        mHitKind = 0;
+        mHitKind = HIT_KIND_NONE;
         if (mStandAbilityDesc != 0) {
             SetAnimation(POKEMON_ANIM_STAND_ABILITY);
         } else {
@@ -814,7 +814,7 @@ void Pokemon::PrepareHiddenWaitState() {
     mHidden = 1;
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 1;
-    mHitKind = 0;
+    mHitKind = HIT_KIND_NONE;
     mPokemonFlags |= POKEMON_FLAG_HIDDEN_WAIT;
 }
 
@@ -883,7 +883,7 @@ void Pokemon::EnterOutOfPlayState() {
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 1;
     mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
-    mHitKind = 0;
+    mHitKind = HIT_KIND_NONE;
     SetTouchable(FALSE);
     SetState(POKEMON_STATE_OUT_OF_PLAY);
 }
@@ -1024,31 +1024,31 @@ void Pokemon::LeaveAttackAnimHoldState() {
 
 s32 RemapKind(s32 kind) {
     switch (kind) {
-        case 2:
+        case LINE_TYPE_DOKU:
             return 0;
-        case 4:
+        case LINE_TYPE_HIKOU:
             return 1;
-        case 7:
+        case LINE_TYPE_GHOST:
             return 2;
-        case 9:
+        case LINE_TYPE_HONOO:
             return 3;
-        case 10:
+        case LINE_TYPE_MIZU:
             return 4;
-        case 12:
+        case LINE_TYPE_KUSA:
             return 6;
-        case 13:
+        case LINE_TYPE_KOORI:
             return 7;
-        case 5:
+        case LINE_TYPE_MUSI:
             return 11;
-        case 3:
+        case LINE_TYPE_JIMEN:
             return 12;
-        case 6:
+        case LINE_TYPE_IWA:
             return 13;
-        case 14:
+        case LINE_TYPE_ESP:
             return 15;
-        case 1:
+        case LINE_TYPE_KAKUTOU:
             return 14;
-        case 11:
+        case LINE_TYPE_DENKI:
             return 5;
         case 17:
             return 16;

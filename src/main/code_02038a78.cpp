@@ -13,7 +13,7 @@ u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
         if (mState == POKEMON_STATE_RETREAT) {
             mSteersToTarget = FALSE;
         } else {
-            SetAnimation(1);
+            SetAnimation(POKEMON_ANIM_WALK);
         }
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;

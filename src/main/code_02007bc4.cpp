@@ -305,7 +305,7 @@ void Player::func_v2(CollCommon *other) {
         u8 hitKind = other->mHitKind;
         Character *source = other->mOwner;
         // Each kind of hit is taken only in the states that allow it.
-        if (hitKind == 1) {
+        if (hitKind == HIT_KIND_CAPTURE) {
             EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[7] == 0) {
                 return;
@@ -319,7 +319,7 @@ void Player::func_v2(CollCommon *other) {
             Party *party = &gGameData->mParties[self->mPartyIndex];
             gModeMgr->TryRequestCaptureAt(self->mPartyIndex, &party->mCameraGoal, source);
             self->mNoHitTimer = 60;
-        } else if (hitKind == 2) {
+        } else if (hitKind == HIT_KIND_KNOCKBACK) {
             EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[8] == 0) {
                 return;
@@ -370,7 +370,7 @@ void Player::func_v2(CollCommon *other) {
             } else {
                 self->mInvincible = FALSE;
             }
-        } else if (hitKind == 3) {
+        } else if (hitKind == HIT_KIND_FORCED_CAPTURE) {
             EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[9] == 0) {
                 return;
@@ -387,7 +387,7 @@ void Player::func_v2(CollCommon *other) {
             ScaleVec(&midpoint, 0x800);
             gModeMgr->ForceCaptureAt(self->mPartyIndex, &midpoint, source);
             self->mNoHitTimer = 3;
-        } else if (hitKind == 4) {
+        } else if (hitKind == HIT_KIND_PLAYER_LAUNCH) {
             EnumInt state = (EnumInt) self->mState;
             if (gPlayerStateFlags[state].mFlags[10] == 0) {
                 return;
@@ -421,8 +421,8 @@ void Player::func_v2(CollCommon *other) {
         }
         u8 hitKind = other->mHitKind;
         Character *source = other->mOwner;
-        if (hitKind != 1) {
-            if (hitKind != 2) {
+        if (hitKind != HIT_KIND_CAPTURE) {
+            if (hitKind != HIT_KIND_KNOCKBACK) {
                 return;
             }
         }

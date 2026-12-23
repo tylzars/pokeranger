@@ -27,11 +27,11 @@ BOOL Pokemon::TryStartTalkOrScript(s32 playerIndex) {
         return TRUE;
     }
     switch (mKind) {
-        case 0:
-        case 1:
-        case 2:
+        case POKEMON_KIND_FIELD:
+        case POKEMON_KIND_FOLLOWER:
+        case POKEMON_KIND_CAPTURE:
             break;
-        case 3:
+        case POKEMON_KIND_ASSIST:
             switch (mState) {
                 case POKEMON_STATE_FLY_AWAY:
                 case POKEMON_STATE_ASSIST_CENTER_EFFECT:
@@ -96,7 +96,7 @@ s32 CollidePokemonWithHitAreas(Pokemon *pokemon) {
     if (pokemon->mCaptureOrder != 0) {
         return 0;
     }
-    if (pokemon->mKind == 3) {
+    if (pokemon->mKind == POKEMON_KIND_ASSIST) {
         return 0;
     }
     count = 0;

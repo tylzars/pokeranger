@@ -40,11 +40,11 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
     Vec3 velocityCopy;
     switch (flags & 0x67ffff) {
         case HIT_AREA_KIND_HELD: {
-            s32 time14 = GetHitTime(14);
+            s32 time14 = GetHitTime(LINE_TYPE_ESP);
             if (ignoreHits == 0 && time14 != 0 && state != POKEMON_STATE_PAUSED) {
                 StopEffects();
                 mStateValue = time14;
-                mHitKind = 0;
+                mHitKind = HIT_KIND_NONE;
                 SetState(POKEMON_STATE_HELD);
             }
             break;
@@ -54,7 +54,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (mHopHitIgnoreTimer != 0) {
                 break;
             }
-            time9 = GetHitTime(9);
+            time9 = GetHitTime(LINE_TYPE_HONOO);
             if (ignoreHits != 0 || time9 == 0) {
                 break;
             }
@@ -73,7 +73,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             StartHopHitState(source->mStrength);
             break;
         }
@@ -85,7 +85,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (GetPosition()->y > 0) {
                 break;
             }
-            time12 = GetHitTime(12);
+            time12 = GetHitTime(LINE_TYPE_KUSA);
             if (ignoreHits != 0 || time12 == 0) {
                 break;
             }
@@ -107,7 +107,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(60);
             break;
         }
@@ -119,7 +119,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (GetPosition()->y > 0) {
                 break;
             }
-            time3 = GetHitTime(3);
+            time3 = GetHitTime(LINE_TYPE_JIMEN);
             if (ignoreHits != 0 || time3 == 0) {
                 break;
             }
@@ -141,13 +141,13 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(61);
             break;
         }
 
         case 0x800: {
-            time5 = GetHitTime(5);
+            time5 = GetHitTime(LINE_TYPE_MUSI);
             if (ignoreHits != 0 || time5 == 0) {
                 break;
             }
@@ -168,13 +168,13 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(63);
             break;
         }
 
         case 0x1000: {
-            time6 = GetHitTime(6);
+            time6 = GetHitTime(LINE_TYPE_IWA);
             if (ignoreHits != 0 || time6 == 0) {
                 break;
             }
@@ -196,14 +196,14 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 velocityPointer = &source->mVelocity;
                 areaVelocity = *velocityPointer;
                 CopyVec(&mHitVelocity, &areaVelocity);
-                mHitKind = 0;
+                mHitKind = HIT_KIND_NONE;
                 SetState(59);
             }
             break;
         }
 
         case HIT_AREA_KIND_FLOAT: {
-            time10 = GetHitTime(10);
+            time10 = GetHitTime(LINE_TYPE_MIZU);
             if (ignoreHits != 0 || time10 == 0 || source == NULL) {
                 break;
             }
@@ -221,7 +221,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 StopEffects();
                 mStateValue = time10 + GetHitEffectBonus(source) / 10;
                 StopHitEffect(source);
-                mHitKind = 0;
+                mHitKind = HIT_KIND_NONE;
                 SetState(POKEMON_STATE_FLOAT);
             } else {
                 RequestHitEffectFinish(source);
@@ -233,7 +233,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (state == POKEMON_STATE_KNOCKBACK) {
                 break;
             }
-            time4 = GetHitTime(4);
+            time4 = GetHitTime(LINE_TYPE_HIKOU);
             if (ignoreHits != 0 || time4 == 0 || state == POKEMON_STATE_PAUSED || source == NULL) {
                 break;
             }
@@ -247,7 +247,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             scaledVelocity = velocityCopy;
             pushVelocity = *DivideVec(&scaledVelocity, 0x4000);
             CopyVec(&mHitVelocity, &pushVelocity);
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(POKEMON_STATE_KNOCKBACK);
             break;
         }
@@ -262,7 +262,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (GetPosition()->y > 0) {
                 break;
             }
-            time13 = GetHitTime(13);
+            time13 = GetHitTime(LINE_TYPE_KOORI);
             if (ignoreHits != 0 || time13 == 0) {
                 break;
             }
@@ -282,13 +282,13 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             velocityPointer = &mCharacterVelocity;
             lastVelocity = *velocityPointer;
             CopyVec(&mHitVelocity, &lastVelocity);
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(POKEMON_STATE_PAUSED);
             break;
         }
 
         case HIT_AREA_KIND_CONDITION8: {
-            time2 = GetHitTime(2);
+            time2 = GetHitTime(LINE_TYPE_DOKU);
             if (ignoreHits != 0 || time2 == 0) {
                 break;
             }
@@ -310,13 +310,13 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(64);
             break;
         }
 
         case HIT_AREA_KIND_ORBIT: {
-            time7 = GetHitTime(7);
+            time7 = GetHitTime(LINE_TYPE_GHOST);
             if (ignoreHits != 0 || time7 == 0) {
                 break;
             }
@@ -334,7 +334,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(POKEMON_STATE_ORBITING_EFFECT);
             break;
         }
@@ -346,7 +346,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
         case 0x40000:
             switch (flags & 0x67ffff) {
                 case 8:
-                    time = GetHitTime(11);
+                    time = GetHitTime(LINE_TYPE_DENKI);
                     break;
 
                 case 0x20000:
@@ -369,19 +369,19 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);
             }
-            mHitKind = 0;
+            mHitKind = HIT_KIND_NONE;
             SetState(POKEMON_STATE_HIT_BOUNCE);
             break;
 
         default:
-            time = GetHitTime(0);
+            time = GetHitTime(LINE_TYPE_NORMAL);
             if (ignoreHits != 0 || time == 0) {
                 if (source != NULL && IsHitEffectKept(source) == 0) {
                     StopHitEffect(source);
                 }
             } else if (state != POKEMON_STATE_PAUSED && state != POKEMON_STATE_HIT_SPIN) {
                 StopEffects();
-                mHitKind = 0;
+                mHitKind = HIT_KIND_NONE;
                 SetState(POKEMON_STATE_HIT_SPIN);
             }
             break;

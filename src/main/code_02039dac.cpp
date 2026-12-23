@@ -13,7 +13,7 @@ u16 Pokemon::AdvanceWeaveMove(Vec3 *move, int speed) {
     s32 sine;
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
-        SetAnimation(1);
+        SetAnimation(POKEMON_ANIM_WALK);
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
         mMoveValues[0] = nextState;

@@ -240,7 +240,7 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
         saved->mMapState.mCharacters[entryIndex].mHeading = character->GetHeading();
         saved->mMapState.mCharacters[entryIndex].mKind = kind;
         saved->mMapState.mCharacters[entryIndex].mSpawnCharacterId = character->mSpawnCharacterId;
-        saved->mMapState.mCharacters[entryIndex].mCharacterFlags = character->mCharacterFlags & 0x1de9e01f;
+        saved->mMapState.mCharacters[entryIndex].mCharacterFlags = character->mCharacterFlags & CHARACTER_FLAGS_SAVED;
         saved->mMapState.mCharacters[entryIndex].mTalkScriptId = character->mTalkScriptId;
         saved->mMapState.mCharacters[entryIndex].mScriptId = GetCharacterControlScriptId(character);
         saved->mMapState.mCharacters[entryIndex].mTalkMessageId = character->mTalkMessageId;
@@ -391,8 +391,8 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
         hadBit9 != 0) {
         SetCharacterScriptHidden(character, 1);
     }
-    character->mCharacterFlags =
-        (character->mCharacterFlags & 0xe2161fe0) | saved->mMapState.mCharacters[entryIndex].mCharacterFlags;
+    character->mCharacterFlags = (character->mCharacterFlags & ~CHARACTER_FLAGS_SAVED) |
+                                 saved->mMapState.mCharacters[entryIndex].mCharacterFlags;
     character->mTalkScriptId = saved->mMapState.mCharacters[entryIndex].mTalkScriptId;
     if (saved->mMapState.mCharacters[entryIndex].mScriptId != 0) {
         SetCharacterScript(gCharacterMgr, character, saved->mMapState.mCharacters[entryIndex].mScriptId);

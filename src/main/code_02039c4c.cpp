@@ -19,7 +19,7 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
         }
         mMoveStarting = FALSE;
         mSteersToTarget = FALSE;
-        SetAnimation(1);
+        SetAnimation(POKEMON_ANIM_WALK);
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
@@ -34,7 +34,7 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
     }
     if (nextState == 0) {
         mMoveValues[1] += speed;
-        if (distance < speed * 25 && (mKind == 1 || mState == POKEMON_STATE_MOVE_TO_POINT)) {
+        if (distance < speed * 25 && (mKind == POKEMON_KIND_FOLLOWER || mState == POKEMON_STATE_MOVE_TO_POINT)) {
             mHeading = mTargetHeading;
             FaceHeading();
             AddHeadingStep(move, speed, mHeading);

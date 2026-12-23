@@ -21,7 +21,7 @@ u16 Pokemon::PickOtherAsTarget() {
 
     if (MapRandomBelow(100) < 50) {
         maxDistance = 9999;
-        if (mKind == 0) {
+        if (mKind == POKEMON_KIND_FIELD) {
             maxDistance = GetHomeAreaExtent();
         }
         count = 0;

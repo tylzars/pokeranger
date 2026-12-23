@@ -6,6 +6,14 @@
 #include "main/code_02002708.h"
 #include "main/code_02007818.h"
 
+// PaletteAnimCommand::mCode
+#define PALETTE_ANIM_OP_NOP 0
+#define PALETTE_ANIM_OP_WAIT 1
+#define PALETTE_ANIM_OP_LOOP_START 2
+#define PALETTE_ANIM_OP_LOOP_END 3
+#define PALETTE_ANIM_OP_JUMP 4
+#define PALETTE_ANIM_OP_SET_ROW 5
+#define PALETTE_ANIM_OP_END 6
 // How close to its point a walking or running control has to get
 #define CONTROL_WALK_ARRIVE_DISTANCE 0x100
 #define CONTROL_RUN_ARRIVE_DISTANCE 0x200
@@ -20,6 +28,8 @@ struct PaletteAnimCommand {
 };
 
 // PaletteAnimPlayer::mFlags
+#define PALETTE_ANIM_PAUSED 1
+#define PALETTE_ANIM_REPEAT 2
 #define PALETTE_ANIM_DONE 4
 #define PALETTE_ANIM_JUMPED 8
 #define PALETTE_ANIM_IN_LOOP 0x10

@@ -143,7 +143,7 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
 // Picks where to wander next: round home, at the follow spot or in a fixed part of the view, by kind.
 Vec3 PickWanderPoint(Pokemon *character) {
     Vec3 point;
-    if (character->mKind == 0) {
+    if (character->mKind == POKEMON_KIND_FIELD) {
         Vec3 homePos = character->mHomePosition;
         s32 extent = character->GetHomeAreaExtent();
         point.y = homePos.y;
@@ -153,11 +153,11 @@ Vec3 PickWanderPoint(Pokemon *character) {
             point.x = homePos.x + (MapRandomSigned(range) << 3);
             point.z = z + (MapRandomSigned(range) << 3);
         } while (character->IsBlockedPosition(&point) != FALSE);
-    } else if (character->mKind == 1) {
+    } else if (character->mKind == POKEMON_KIND_FOLLOWER) {
         point.x = character->mFollowPoint.x;
         point.y = character->mFollowPoint.y;
         point.z = character->mFollowPoint.z;
-    } else if (character->mKind == 2) {
+    } else if (character->mKind == POKEMON_KIND_CAPTURE) {
         s32 minX;
         s32 minZ;
         s32 maxX;
@@ -216,17 +216,17 @@ void PickMoveTarget(Pokemon *pokemon) {
     Vec3 aheadPos;
     Vec3 target;
     s32 useOffView;
-    if (pokemon->GetNoInKind() == SPECIES_NO_RAYQUAZA && pokemon->mKind == 2 &&
+    if (pokemon->GetNoInKind() == SPECIES_NO_RAYQUAZA && pokemon->mKind == POKEMON_KIND_CAPTURE &&
         pokemon->mState == POKEMON_STATE_MOVE_ATTACK) {
         target = GetPointPastFocus(pokemon);
     } else {
         pokemon->GetMoveDistanceRange(&minDistance, &maxDistance);
         useOffView = 0;
-        if (pokemon->mKind == 0 || pokemon->mKind == 2) {
+        if (pokemon->mKind == POKEMON_KIND_FIELD || pokemon->mKind == POKEMON_KIND_CAPTURE) {
             targetChance = pokemon->GetRandomTargetChance();
             if (targetChance != 0) {
                 if (MapRandomBelow(100) < targetChance) {
-                    if (pokemon->mKind == 2 && IsFullyInView(pokemon) == FALSE) {
+                    if (pokemon->mKind == POKEMON_KIND_CAPTURE && IsFullyInView(pokemon) == FALSE) {
                         outOfViewChance = pokemon->mRecord->mCaptureParams->mRandomTargetChance[1];
                         if (outOfViewChance != 0) {
                             if (MapRandomBelow(100) < outOfViewChance) {
@@ -263,7 +263,7 @@ void PickMoveTarget(Pokemon *pokemon) {
                     pokemon->mTurnOnly = 1;
                     break;
                 }
-                if (i == 7 && pokemon->mKind == 0 && pokemon->mKind == 2) {
+                if (i == 7 && pokemon->mKind == POKEMON_KIND_FIELD && pokemon->mKind == POKEMON_KIND_CAPTURE) {
                     Vec3 *homePos = &pokemon->mHomePosition;
                     target.x = homePos->x;
                     target.y = homePos->y;
@@ -468,11 +468,11 @@ Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *p
 u16 GetCharacterEffectFlags(Pokemon *pokemon) {
     int skipBaseFlags = 1;
     int kind = pokemon->mKind;
-    if (kind != 1 && kind != 3) {
+    if (kind != POKEMON_KIND_FOLLOWER && kind != POKEMON_KIND_ASSIST) {
         skipBaseFlags = 0;
     }
     u16 flags = skipBaseFlags ? 0 : (HIT_AREA_TARGET_CAPTURE_LINE | HIT_AREA_TARGET_PLAYER);
-    if (kind == 3) {
+    if (kind == POKEMON_KIND_ASSIST) {
         flags = flags | HIT_AREA_TARGET_OTHER_POKEMON;
     }
     return flags;

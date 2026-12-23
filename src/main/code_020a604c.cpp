@@ -507,7 +507,7 @@ void RemoveInactiveCharacters(Trial *trial) {
     Pokemon *next;
     while (character != NULL) {
         next = character->mNext;
-        if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0 && character->mKind != 3) {
+        if ((character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0 && character->mKind != POKEMON_KIND_ASSIST) {
             if (character->IsCaptured() != FALSE) {
                 AddRemovedRecord(trial, character, TRUE);
                 trial->mTrialCaptureCount++;

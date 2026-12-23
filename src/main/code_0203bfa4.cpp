@@ -457,7 +457,7 @@ void SetupInitialState(Pokemon *pokemon) {
     }
     if (pokemon->mKind == POKEMON_KIND_CAPTURE && pokemon->mMoveKind == POKEMON_MOVE_KIND_HARMFUL_BODY) {
         pokemon->mAttackStrength = pokemon->mRecord->mAttackParams->mAttackStrength;
-        pokemon->mHitKind = 2;
+        pokemon->mHitKind = HIT_KIND_KNOCKBACK;
     }
     pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
     // A Pokemon still without a state gets its starting one, partly chosen by its record.

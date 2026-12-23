@@ -16,7 +16,7 @@ s32 Pokemon::GetHitTime(u32 hitType) {
         return 0;
     }
     time = FX_DivS32(base * time, 100);
-    if (hitType != 1) {
+    if (hitType != LINE_TYPE_KAKUTOU) {
         time *= 10;
     }
     if (time == 0) {

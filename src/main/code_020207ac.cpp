@@ -84,7 +84,7 @@ BOOL CollideLineWithCharacters(CaptureLine *line) {
                             CopyVec(&line->mHitScreenPos, &charPos);
                             CopyPosition(&line->mHitMapPos, character->GetShapePosition());
                         }
-                        if (character->mHitKind == 2) {
+                        if (character->mHitKind == HIT_KIND_KNOCKBACK) {
                             strength = character->mAttackStrength / 10;
                             if (line->mHitStrength < strength) {
                                 CopyVec(&line->mHitScreenPos, &charPos);
