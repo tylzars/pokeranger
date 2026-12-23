@@ -179,10 +179,7 @@ public:
     RengerNet();
     virtual BOOL Update();
 
-    union {
-        /* 04 */ u8 pad_04[0x4];
-        /* 04 */ u32 mUnk_04;
-    };
+    /* 04 */ u32 mUnk_04;
     /* 08 */ SaveMessagePointer mMessage;
 };
 

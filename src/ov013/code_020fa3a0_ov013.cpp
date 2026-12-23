@@ -390,7 +390,7 @@ BOOL CommuCharCtrl::CommuChar::IsTapped(s32 touchX, s32 touchY) {
     return FALSE;
 }
 
-UnkStruct_02106a30::UnkStruct_02106a30() {
+CommuCharCtrl::CommuCharCtrl() {
     s32 i;
     s32 tick = OS_GetTickLo();
     mRandom = new RandomState(tick | 1);
@@ -401,7 +401,7 @@ UnkStruct_02106a30::UnkStruct_02106a30() {
     }
 }
 
-UnkStruct_02106a30::~UnkStruct_02106a30() {
+CommuCharCtrl::~CommuCharCtrl() {
     s32 i;
     for (i = 0; i < 2; i++) {
         if (mCommuChars[i] != 0) {
@@ -412,7 +412,7 @@ UnkStruct_02106a30::~UnkStruct_02106a30() {
 }
 
 // Runs the two characters each frame: moves each on when its animation ends or when it is tapped.
-void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
+void CommuCharCtrl::Update(s32 touchX, s32 touchY) {
     s32 i;
     s32 stopState = 0;
     CommuCharCtrl::CommuChar *p;
@@ -481,14 +481,14 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
     }
 }
 
-void UnkStruct_02106a30::Draw() {
+void CommuCharCtrl::Draw() {
     s32 i;
     for (i = 0; i < 2; i++) {
         mCommuChars[i]->DrawWithMaterial();
     }
 }
 
-void UnkStruct_02106a30::SetAllStates(s32 state) {
+void CommuCharCtrl::SetAllStates(s32 state) {
     s32 i;
     for (i = 0; i < 2; i++) {
         SetState(state, i);
@@ -496,7 +496,7 @@ void UnkStruct_02106a30::SetAllStates(s32 state) {
 }
 
 // Gives one of the two connection screen characters a new action, animation and movement.
-void UnkStruct_02106a30::SetState(s32 state, s32 index) {
+void CommuCharCtrl::SetState(s32 state, s32 index) {
     s32 endY;
     s32 otherEndX;
     s32 otherEndY;
@@ -679,8 +679,8 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
 }
 
 // true when the walking paths look crossed or both end at the same x or y
-BOOL UnkStruct_02106a30::DoPathsCross(s32 fromX, s32 fromY, s32 toX, s32 toY, s32 otherFromX, s32 otherFromY,
-                                      s32 otherToX, s32 otherToY) {
+BOOL CommuCharCtrl::DoPathsCross(s32 fromX, s32 fromY, s32 toX, s32 toY, s32 otherFromX, s32 otherFromY, s32 otherToX,
+                                 s32 otherToY) {
     s32 deltaY;
     s32 deltaX;
     s32 crossTermX;
@@ -834,7 +834,7 @@ void CommuMachineCtrl::CommuMachine::StartMove(s32 endY) {
     mMoving = 1;
 }
 
-UnkStruct_02105e88::UnkStruct_02105e88() : mHyouji(1), mMachine(0) {
+CommuMachineCtrl::CommuMachineCtrl() : mHyouji(1), mMachine(0) {
     Vec3 pos;
     pos.z = 0;
     pos.y = 0;
@@ -848,17 +848,17 @@ UnkStruct_02105e88::UnkStruct_02105e88() : mHyouji(1), mMachine(0) {
     mMachine.mAnim.mFlags |= ANIM_FLAG_PAUSED;
 }
 
-void UnkStruct_02105e88::Update() {
+void CommuMachineCtrl::Update() {
     mHyouji.Update();
     mMachine.Update();
 }
 
-void UnkStruct_02105e88::Draw() {
+void CommuMachineCtrl::Draw() {
     mHyouji.DrawWithMaterial();
     mMachine.DrawWithMaterial();
 }
 
-void UnkStruct_02105e88::Lower(s32 atOnce) {
+void CommuMachineCtrl::Lower(s32 atOnce) {
     if (atOnce == 0) {
         mHyouji.StartMove(0xfffffc00);
         mMachine.StartMove(0xfffffc00);
@@ -875,7 +875,7 @@ void UnkStruct_02105e88::Lower(s32 atOnce) {
     }
 }
 
-void UnkStruct_02105e88::SetMachineDesc(s32 descIndex) {
+void CommuMachineCtrl::SetMachineDesc(s32 descIndex) {
     mMachine.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     mMachine.SetDesc(descIndex);
 }
@@ -904,7 +904,7 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mScript(0), mEffectEmitter(0), m
     mAlpha = 0;
     mEndAlpha = 0;
     mAlphaTimer = 0;
-    mUnk_2f4 = 0;
+    mCurrentAngle = 0;
     mEndAngle = 0;
     mAngleTimer = 0;
     mScriptPos = 0;
@@ -952,9 +952,9 @@ void CommuEggCtrl::CommuEgg::Update() {
         mAlphaTimer--;
     }
     if (mAngleTimer != 0) {
-        mUnk_2f4 += (mEndAngle - mUnk_2f4) / mAngleTimer;
+        mCurrentAngle += (mEndAngle - mCurrentAngle) / mAngleTimer;
         mAngleTimer--;
-        mAngle = mUnk_2f4;
+        mAngle = mCurrentAngle;
     }
 }
 
@@ -1005,8 +1005,8 @@ void CommuEggCtrl::CommuEgg::StartAngle(s32 angle, s32 frames) {
     mEndAngle = angle;
     mAngleTimer = frames;
     if (frames == 0) {
-        mUnk_2f4 = angle;
-        mAngle = mUnk_2f4;
+        mCurrentAngle = angle;
+        mAngle = mCurrentAngle;
     }
 }
 
@@ -1085,7 +1085,7 @@ void CommuEggCtrl::CommuEgg::ExecScript() {
     }
 }
 
-UnkStruct_02105784::UnkStruct_02105784() {
+CommuEggCtrl::CommuEggCtrl() {
     DataFile data;
     CompressibleFile file;
     u8 i;
@@ -1112,7 +1112,7 @@ UnkStruct_02105784::UnkStruct_02105784() {
     }
 }
 
-UnkStruct_02105784::~UnkStruct_02105784() {
+CommuEggCtrl::~CommuEggCtrl() {
     u8 i;
     for (i = 0; i < 2; i++) {
         if (mEggs[i] != 0) {
@@ -1124,7 +1124,7 @@ UnkStruct_02105784::~UnkStruct_02105784() {
     }
 }
 
-void UnkStruct_02105784::Update() {
+void CommuEggCtrl::Update() {
     s32 i;
     s32 resetState = 0;
     s32 stopState = 0;
@@ -1154,14 +1154,14 @@ void UnkStruct_02105784::Update() {
     }
 }
 
-void UnkStruct_02105784::Draw() {
+void CommuEggCtrl::Draw() {
     s32 i;
     for (i = 0; i < 2; i++) {
         mEggs[i]->DrawWithAlpha();
     }
 }
 
-void UnkStruct_02105784::ResetPosition(s32 index) {
+void CommuEggCtrl::ResetPosition(s32 index) {
     Vec3 pos;
     pos.z = 0;
     pos.y = 0;
@@ -1178,7 +1178,7 @@ void UnkStruct_02105784::ResetPosition(s32 index) {
     SetBillboardPosition(*mEggs[index], pos);
 }
 
-void UnkStruct_02105784::SetAllStates(s32 state) {
+void CommuEggCtrl::SetAllStates(s32 state) {
     s32 i;
     for (i = 0; i < 2; i++) {
         SetState(state, i);
@@ -1186,7 +1186,7 @@ void UnkStruct_02105784::SetAllStates(s32 state) {
 }
 
 // Puts one egg in a state and starts the script or movement that goes with it.
-void UnkStruct_02105784::SetState(s32 state, s32 index) {
+void CommuEggCtrl::SetState(s32 state, s32 index) {
     mPrevStates[index] = mStates[index];
     mStates[index] = state;
     switch (mStates[index]) {
@@ -1230,7 +1230,7 @@ void UnkStruct_02105784::SetState(s32 state, s32 index) {
     }
 }
 
-void UnkStruct_02105784::SetAllScripts(s32 scriptIndex) {
+void CommuEggCtrl::SetAllScripts(s32 scriptIndex) {
     s32 i;
     for (i = 0; i < 2; i++) {
         mEggs[i]->SetScript(scriptIndex);
@@ -1413,7 +1413,7 @@ s32 CommuScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
     return -1;
 }
 
-UnkStruct_021048b0::UnkStruct_021048b0(u8 maxLength) {
+CommuSetString::CommuSetString(u8 maxLength) {
     DataFile data;
     CompressibleFile file;
     u8 *desc;
@@ -1450,7 +1450,7 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 maxLength) {
     }
 }
 
-UnkStruct_021048b0::~UnkStruct_021048b0() {
+CommuSetString::~CommuSetString() {
     if (mKeyCursor != 0) {
         delete mKeyCursor;
     }
@@ -1471,7 +1471,7 @@ UnkStruct_021048b0::~UnkStruct_021048b0() {
     }
 }
 
-void UnkStruct_021048b0::Reset() {
+void CommuSetString::Reset() {
     mPos = 0;
     mTextChanged = 0;
     mUnk_2c = 0;
@@ -1482,7 +1482,7 @@ static inline EffectMgr *ConstructCommuEffects(void *memory) {
 }
 
 // Runs the on-screen keyboard: shows its cursors and types or erases on a touch. TRUE when done is touched.
-BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
+BOOL CommuSetString::Update(u16 *text, s32 scrollY, s32 scrollX) {
     InputMgr *input;
     s32 x;
     s32 y;
@@ -1574,7 +1574,7 @@ BOOL UnkStruct_021048b0::Update(u16 *text, s32 scrollY, s32 scrollX) {
     return FALSE;
 }
 
-void UnkStruct_021048b0::Draw() {
+void CommuSetString::Draw() {
     mKeyCursor->DrawWithAlpha();
 }
 
@@ -5397,7 +5397,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
             mSubScrollState = SCROLL_STATE_IN;
             mTimer = 30;
             mStep = 1;
-            mPasswordKeys = new UnkStruct_021048b0(12);
+            mPasswordKeys = new CommuSetString(12);
             mPassword = (u16 *) AllocBlock(26);
             z = 0;
             MIi_CpuClear16(z, mPassword, 26);

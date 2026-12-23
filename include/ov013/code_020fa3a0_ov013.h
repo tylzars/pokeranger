@@ -5,26 +5,32 @@
 #include "main/code_0202ad04.h"
 #include "main/code_0206facc.h"
 #include "main/code_0201f8d4.h"
+#include "main/code_020b7ac8.h"
 
+// the keyboard that types a password
 class CommuSetString {
 public:
     class CommuCursor;
     class CommuCursorSub;
-};
 
-class CommuEggCtrl {
-public:
-    class CommuEgg;
-};
+    CommuSetString(u8 a);
+    ~CommuSetString();
+    void Draw();
+    BOOL Update(u16 *a, s32 b, s32 c);
+    void Reset();
 
-class CommuMachineCtrl {
-public:
-    class CommuMachine;
-};
-
-class CommuCharCtrl {
-public:
-    class CommuChar;
+    /* 00 */ HSN::FgmHandle mFgmHandle;
+    /* 10 */ CommuCursor *mKeyCursor;
+    /* 14 */ CommuCursorSub *mPosCursor;
+    /* 18 */ CommuCursorSub *mPosObj;
+    /* 1c */ CommuCursorSub *mTextObj;
+    /* 20 */ void *mCursorFile;
+    /* 24 */ void *mPasswordCursorFile;
+    /* 28 */ s8 mMaxLength;
+    /* 29 */ s8 mPos;
+    /* 2a */ u8 mEnabled;
+    /* 2b */ u8 mTextChanged;
+    /* 2c */ s8 mUnk_2c;
 };
 
 class CommuSetString::CommuCursorSub : public Obj {
@@ -109,6 +115,26 @@ inline BgMgr::~BgMgr() {
 #define CHAR_DESC_YATTA 7
 #define CHAR_DESC_ZANNEN 8
 
+struct RandomState;
+
+class CommuCharCtrl {
+public:
+    class CommuChar;
+
+    CommuCharCtrl();
+    ~CommuCharCtrl();
+    void SetAllStates(s32 a);
+    BOOL DoPathsCross(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+    void SetState(s32 a, s32 b);
+    void Draw();
+    void Update(s32 a, s32 b);
+
+    /* 00 */ RandomState *mRandom;
+    /* 04 */ CommuChar *mCommuChars[2];
+    /* 0c */ u8 mStates[2];
+    /* 0e */ u8 mPrevStates[2];
+};
+
 // a character of the delivery screen: it walks in, wanders and reacts
 class CommuCharCtrl::CommuChar : public Billboard {
 public:
@@ -135,23 +161,36 @@ public:
     /* 2ea */ u8 mTappable;
 };
 
-// one of the two machine sprites
-class CommuMachineCtrl::CommuMachine : public Billboard {
+// one machine and its display board (hyouji)
+class CommuMachineCtrl {
 public:
-    CommuMachine(s32 a);
-    virtual ~CommuMachine();
-    void SetDescAndLevel(s32 a, s32 b);
-    void StartMove(s32 a);
-    void SetDesc(s8 a);
-    void DrawWithMaterial();
+    // one of the two machine sprites
+    class CommuMachine : public Billboard {
+    public:
+        CommuMachine(s32 a);
+        virtual ~CommuMachine();
+        void SetDescAndLevel(s32 a, s32 b);
+        void StartMove(s32 a);
+        void SetDesc(s8 a);
+        void DrawWithMaterial();
+        void Update();
+
+        /* 2b0 */ void *mFile;
+        /* 2b4 */ ObjDescEntry *mDescs[2];
+        /* 2bc */ s32 mEndY;
+        /* 2c0 */ s32 mYPerFrame;
+        /* 2c4 */ u8 mDescIndex;
+        /* 2c5 */ u8 mMoving;
+    };
+
+    CommuMachineCtrl();
+    void SetMachineDesc(s32 a);
+    void Lower(s32 a);
+    void Draw();
     void Update();
 
-    /* 2b0 */ void *mFile;
-    /* 2b4 */ ObjDescEntry *mDescs[2];
-    /* 2bc */ s32 mEndY;
-    /* 2c0 */ s32 mYPerFrame;
-    /* 2c4 */ u8 mDescIndex;
-    /* 2c5 */ u8 mMoving;
+    /* 000 */ CommuMachine mHyouji;
+    /* 2c8 */ CommuMachine mMachine;
 };
 
 class CommuScrollBarCtrl : public ScrollBarBase {
@@ -230,35 +269,12 @@ class EffectMgr;
 void ModeCommuVBlank();
 void ShowObjAt(Obj *obj, s8 number, s32 x, s32 y);
 
-#include "main/code_020b7ac8.h"
-
-// the keyboard that types a password
-class UnkStruct_021048b0 {
+class CommuEggCtrl {
 public:
-    UnkStruct_021048b0(u8 a);
-    ~UnkStruct_021048b0();
-    void Draw();
-    BOOL Update(u16 *a, s32 b, s32 c);
-    void Reset();
+    class CommuEgg;
 
-    /* 00 */ HSN::FgmHandle mFgmHandle;
-    /* 10 */ CommuSetString::CommuCursor *mKeyCursor;
-    /* 14 */ CommuSetString::CommuCursorSub *mPosCursor;
-    /* 18 */ CommuSetString::CommuCursorSub *mPosObj;
-    /* 1c */ CommuSetString::CommuCursorSub *mTextObj;
-    /* 20 */ void *mCursorFile;
-    /* 24 */ void *mPasswordCursorFile;
-    /* 28 */ s8 mMaxLength;
-    /* 29 */ s8 mPos;
-    /* 2a */ u8 mEnabled;
-    /* 2b */ u8 mTextChanged;
-    /* 2c */ s8 mUnk_2c;
-};
-
-class UnkStruct_02105784 {
-public:
-    UnkStruct_02105784();
-    ~UnkStruct_02105784();
+    CommuEggCtrl();
+    ~CommuEggCtrl();
     void ResetPosition(s32 a);
     void SetAllScripts(s32 a);
     void SetState(s32 a, s32 b);
@@ -268,7 +284,7 @@ public:
 
     /* 00 */ void *mFile;
     /* 04 */ ObjDescEntry *mDescs[2];
-    /* 0c */ CommuEggCtrl::CommuEgg *mEggs[2];
+    /* 0c */ CommuEgg *mEggs[2];
     /* 14 */ u8 mStates[2];
     /* 16 */ u8 mPrevStates[2];
 };
@@ -312,44 +328,13 @@ public:
     /* 2e8 */ s32 mAlpha;
     /* 2ec */ s32 mEndAlpha;
     /* 2f0 */ s32 mAlphaTimer;
-    /* 2f4 */ s32 mUnk_2f4;
+    /* 2f4 */ s32 mCurrentAngle;
     /* 2f8 */ s32 mEndAngle;
     /* 2fc */ s32 mAngleTimer;
     /* 300 */ u16 mScriptPos;
     /* 302 */ s16 mScriptTimer;
     /* 304 */ u8 mIndex;
     /* 305 */ u8 mMoving;
-};
-
-// one machine and its display board (hyouji)
-class UnkStruct_02105e88 {
-public:
-    UnkStruct_02105e88();
-    void SetMachineDesc(s32 a);
-    void Lower(s32 a);
-    void Draw();
-    void Update();
-
-    /* 000 */ CommuMachineCtrl::CommuMachine mHyouji;
-    /* 2c8 */ CommuMachineCtrl::CommuMachine mMachine;
-};
-
-struct RandomState;
-
-class UnkStruct_02106a30 {
-public:
-    UnkStruct_02106a30();
-    ~UnkStruct_02106a30();
-    void SetAllStates(s32 a);
-    BOOL DoPathsCross(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-    void SetState(s32 a, s32 b);
-    void Draw();
-    void Update(s32 a, s32 b);
-
-    /* 00 */ RandomState *mRandom;
-    /* 04 */ CommuCharCtrl::CommuChar *mCommuChars[2];
-    /* 0c */ u8 mStates[2];
-    /* 0e */ u8 mPrevStates[2];
 };
 
 #define COMMU_STATE_TOP_MENU 0
@@ -581,11 +566,11 @@ public:
     /* b640 */ u8 *mRnet5Desc;
     /* b644 */ u8 *mRnet9UpDesc;
     /* b648 */ CommuScrollBarCtrl mScrollBar;
-    /* b678 */ UnkStruct_02106a30 mCommuChars;
-    /* b688 */ UnkStruct_02105e88 mMachines;
-    /* bc18 */ UnkStruct_02105784 mEggs;
+    /* b678 */ CommuCharCtrl mCommuChars;
+    /* b688 */ CommuMachineCtrl mMachines;
+    /* bc18 */ CommuEggCtrl mEggs;
     /* bc30 */ RandomState *mRandom;
-    /* bc34 */ UnkStruct_021048b0 *mPasswordKeys;
+    /* bc34 */ CommuSetString *mPasswordKeys;
     /* bc38 */ u16 *mPassword;
     /* bc3c */ s32 mBeaconStatus;
     /* bc40 */ s32 mDownloadTimer;
