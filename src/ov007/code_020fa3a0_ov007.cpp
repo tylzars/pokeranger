@@ -394,13 +394,13 @@ FactoryBase *ModeDistselect::UpdateMode() {
                     case MENU_ICON_KIND_YES:
                         mFgmHandle.Play(SE_ENTER_B);
                         mState = DISTSELECT_STATE_CONFIRM;
-                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
+                        CloseMenuIcons(&mPromptButtons, (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
                     case MENU_ICON_KIND_NO:
                         mFgmHandle.Play(SE_CLOSE_B);
                         mState = DISTSELECT_STATE_CANCEL;
-                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
+                        CloseMenuIcons(&mPromptButtons, (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
                                        MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
                 }

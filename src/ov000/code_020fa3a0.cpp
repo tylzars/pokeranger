@@ -792,7 +792,7 @@ s32 MenuFileSelect::UpdateMenu() {
             switch (menuPick) {
                 case MENU_ICON_KIND_YES:
                     mMenuFgm.Play(SE_TAP_A);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                    CloseMenuIcons(&mPromptButtons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
@@ -802,7 +802,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     break;
                 case MENU_ICON_KIND_NO:
                     mMenuFgm.Play(SE_TAPCANCEL);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                    CloseMenuIcons(&mPromptButtons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
@@ -855,7 +855,7 @@ s32 MenuFileSelect::UpdateMenu() {
             switch (menuPick) {
                 case MENU_ICON_KIND_YES:
                     mMenuFgm.Play(SE_TAP_A);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                    CloseMenuIcons(&mPromptButtons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
@@ -865,7 +865,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     break;
                 case MENU_ICON_KIND_NO:
                     mMenuFgm.Play(SE_TAPCANCEL);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                    CloseMenuIcons(&mPromptButtons, (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
                                    MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);

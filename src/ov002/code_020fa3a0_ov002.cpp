@@ -5274,7 +5274,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             if (fieldPlayer->mCaptureOwner.mForcedCapture != 0 &&
-                (u32) (fieldPlayer->mCaptureResults.mEndKind - 1) <= 2) {
+                (fieldPlayer->mCaptureResults.mEndKind - 1) <= 2) {
                 Character *captured;
                 captured = fieldPlayer->mCaptureResults.mResults[0].mCharacterHandle.GetCharacter();
                 if (captured != NULL) {
@@ -6381,7 +6381,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 }
             } else if (step >= 901 && step < 970) {
                 s32 statOrMissionId;
-                s32 readResult;
+                u32 readResult;
                 fieldPlayer->mStep = fieldPlayer->mStep + 1;
                 if (fieldPlayer->mStep == 970) {
                     statOrMissionId = GetStat(gPlayStats, 0x11000013);
@@ -6391,12 +6391,12 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         DC_FlushRange(fieldPlayer->mLoadedSave, sizeof(CommonData));
                         fieldPlayer->mLoadedSave->mDeliveryFlags = gGameData->mDeliveryFlags;
                         SetCommonData(gGameData, fieldPlayer->mLoadedSave);
-                    } else if ((u32) (readResult - SAVE_FILE_RESULT_NEEDS_FORMAT) <= 1) {
+                    } else if ((readResult - SAVE_FILE_RESULT_NEEDS_FORMAT) <= 1) {
                         InitCommonData(fieldPlayer->mLoadedSave);
                         SetCommonData(gGameData, fieldPlayer->mLoadedSave);
                         ::operator delete(fieldPlayer->mLoadedSave);
                         fieldPlayer->mLoadedSave = NULL;
-                    } else if ((u32) (readResult - SAVE_FILE_RESULT_FAILED) <= 2) {
+                    } else if ((readResult - SAVE_FILE_RESULT_FAILED) <= 2) {
                         ::operator delete(fieldPlayer->mLoadedSave);
                         fieldPlayer->mLoadedSave = NULL;
                         fieldPlayer->mStep = 0;
@@ -6409,12 +6409,12 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             DC_FlushRange(&fieldPlayer->mLoadedSave->mSaveData, 0x30d4);
                             ApplySaveData(gGameData, &fieldPlayer->mLoadedSave->mSaveData);
                             ::operator delete(fieldPlayer->mLoadedSave);
-                        } else if ((u32) (readResult - SAVE_FILE_RESULT_NEEDS_FORMAT) <= 1) {
+                        } else if ((readResult - SAVE_FILE_RESULT_NEEDS_FORMAT) <= 1) {
                             InitSaveData(&fieldPlayer->mLoadedSave->mSaveData);
                             ApplySaveData(gGameData, &fieldPlayer->mLoadedSave->mSaveData);
                             ::operator delete(fieldPlayer->mLoadedSave);
                             fieldPlayer->mLoadedSave = NULL;
-                        } else if ((u32) (readResult - SAVE_FILE_RESULT_FAILED) <= 2) {
+                        } else if ((readResult - SAVE_FILE_RESULT_FAILED) <= 2) {
                             ::operator delete(fieldPlayer->mLoadedSave);
                             fieldPlayer->mLoadedSave = NULL;
                             fieldPlayer->mStep = 0;

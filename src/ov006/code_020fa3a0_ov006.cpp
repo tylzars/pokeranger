@@ -139,7 +139,7 @@ ModeLetter::ModeLetter() {
         SetLetterTextPixels(this, textPixels.Detach());
     }
     s32 zero = 0;
-    for (s32 line = 0; (u32) line < (u32) mLineCount; line++) {
+    for (u32 line = 0; line < mLineCount; line++) {
         SetTextBuffer(&printer, 0x20, 3, (u32 *) (mTextPixels + line * 0xc00));
         ClearTextBuffer(&printer);
         SetTextPos(&printer, 0x10, zero);
@@ -245,13 +245,13 @@ FactoryBase *ModeLetter::UpdateMode() {
     // The text is loaded a row at a time as it scrolls into view on each screen.
     if (mLetterFrames >= LETTER_SCROLL_FRAME) {
         u32 textHeight = mLineCount * 24 + 0xc0;
-        u32 scroll = textHeight * (mLetterFrames - LETTER_SCROLL_FRAME) / 0xcf8;
+        s32 scroll = textHeight * (mLetterFrames - LETTER_SCROLL_FRAME) / 0xcf8;
         gLetterScrollY = scroll;
         if (scroll <= textHeight + 0xc0) {
             textHeight -= 0xc0;
             if (scroll < textHeight) {
-                s32 x = (((s32) scroll / 8) << 11) / 2;
-                s32 y = ((((s32) scroll + 0xc0) / 8) << 11) / 2;
+                s32 x = ((scroll / 8) << 11) / 2;
+                s32 y = (((scroll + 0xc0) / 8) << 11) / 2;
                 LoadBG1Char(mTextPixels + x, y & 0x7fff, 0x400);
             } else {
                 u8 *blank = (u8 *) AllocBlock(0x400);

@@ -103,7 +103,7 @@ struct TrialParams;
 #define CAPTURE_END_ONLY_KIND3 4
 #define CAPTURE_END_NOT_ALL_CAPTURED 5
 struct CaptureResults {
-    /* 0x00 */ s32 mEndKind;
+    /* 0x00 */ u32 mEndKind;
     /* 0x04 */ s16 mResultPlayerIndex;
     /* 0x06 */ s16 mResultPokemonCount;
     /* 0x08 */ s16 mTimeLimit;

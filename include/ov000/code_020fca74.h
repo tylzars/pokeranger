@@ -114,7 +114,7 @@ class Forest : public Back {
 public:
     Forest();
     virtual void DrawScenery(u32 frame);
-    void DrawManky(s16 x, s16 y, s32 depth, s16 scale, s32 hopFrame, u8 isFlipped);
+    void DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isFlipped);
     void DrawLeaf(s16 x, s16 y, s32 scale, s32 angle);
 
     /* 7c */ TitleBillboard mPokemonC;

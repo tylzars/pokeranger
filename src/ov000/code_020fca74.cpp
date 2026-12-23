@@ -128,8 +128,8 @@ TitleBillboard *TitleBillboard::Upload(s32 format, const void *texels, s32 width
     mTexOffset = gTitleIntro->mNextTexOffset;
     mPlttOffset = palette != NULL ? gTitleIntro->mNextPlttOffset : -1;
     VBlankIntrWait();
-    s32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    texSize = (u32) (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
+    u32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
+    texSize = (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
     GX_BeginLoadTex();
     GX_LoadTex(texels, gTitleIntro->mNextTexOffset, texSize);
     GX_EndLoadTex();
@@ -157,8 +157,8 @@ TitleBillboard *TitleBillboard::Load(s32 format, const char *texPath, s32 width,
     mTexOffset = gTitleIntro->mNextTexOffset;
     mPlttOffset = plttPath != NULL ? gTitleIntro->mNextPlttOffset : -1;
     VBlankIntrWait();
-    s32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    texSize = (u32) (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
+    u32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
+    texSize = (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
     InitAndOpenFile(&texFile, texPath);
     texels = AllocBlock(((GetFileDataSize(&texFile) >> 2) + 1) << 2);
     ReadFileData(&texFile, texels, 0);
@@ -205,8 +205,8 @@ static s32 gFadeAlphaMax = 0x1f;
 void TitleBillboard::Draw(s32 x, s32 y, s32 z) {
     s32 centerX = (x - TITLE_CENTER_X) / 128;
     s32 centerY = -(y - TITLE_CENTER_Y) / 96;
-    s32 halfWidth = (u32) (mWidth << 12) >> 8;
-    s32 halfHeight = (u32) (mHeight << 12) / 192;
+    s32 halfWidth = (mWidth << 12) >> 8;
+    s32 halfHeight = (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
@@ -222,8 +222,8 @@ void TitleBillboard::Draw(s32 x, s32 y, s32 z) {
 void TitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
     s32 centerX = (x - TITLE_CENTER_X) / 128;
     s32 centerY = -(y - TITLE_CENTER_Y) / 96;
-    s32 halfWidth = MUL_FIXED12_ROUNDED((s32) ((u32) (mWidth << 12) >> 8), scale);
-    s32 halfHeight = MUL_FIXED12_ROUNDED((s32) ((u32) (mHeight << 12) / 192), scale);
+    s32 halfWidth = MUL_FIXED12_ROUNDED((s32) ((mWidth << 12) >> 8), scale);
+    s32 halfHeight = MUL_FIXED12_ROUNDED((s32) ((mHeight << 12) / 192), scale);
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
@@ -246,7 +246,7 @@ static inline void SetTitleSpriteTexture(TitleBillboard *sprite, u32 params) {
     SetTitleTexParam((TitleTexFormat) sprite->mFormat, GetHighestBit(sprite->mWidth - 1) - 2,
                      GetHighestBit(sprite->mHeight - 1) - 2, sprite->mTexOffset, params);
     if (sprite->mPlttOffset != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) sprite->mPlttOffset >> (4 - (sprite->mFormat == 2));
+        reg_G3_TEXPLTT_BASE = sprite->mPlttOffset >> (4 - (sprite->mFormat == 2));
     }
 }
 
@@ -272,8 +272,8 @@ void DrawTitleBillboardPartScaled(TitleBillboard *sprite, s32 left, s16 top, s32
                                   s32 scale) {
     x = (x - TITLE_CENTER_X) / 0x80;
     y = -(y - TITLE_CENTER_Y) / 0x60;
-    s32 halfWidth = Abs((s32) ((_ll_mul(((right - left) << 12) / 0x100, scale) + 0x800) >> 12));
-    s32 halfHeight = Abs((s32) ((_ll_mul((((s32) bottom - top) << 12) / 0xc0, scale) + 0x800) >> 12));
+    s32 halfWidth = Abs((_ll_mul(((right - left) << 12) / 0x100, scale) + 0x800) >> 12);
+    s32 halfHeight = Abs((_ll_mul((((s32) bottom - top) << 12) / 0xc0, scale) + 0x800) >> 12);
     u32 topCoord = (u16) (s16) (top << 4) << 16;
     u32 leftCoord = (u16) (s16) (left << 4);
     reg_G3_TEXCOORD = leftCoord | topCoord;
@@ -330,7 +330,7 @@ void TitleIntro::Draw(s32 frame) {
         side.z = FIXED12_UNIT;
         VEC_CrossProduct(&axis, &side, &side);
         VEC_Normalize(&side, &side);
-        phase = (u32) (burstClock - star * 50 << 12) / 300;
+        phase = (burstClock - star * 50 << 12) / 300;
         value = FIXED12_UNIT - phase << 8;
         VEC_MultAdd(_ll_mul(TitleCos(phase = phase * 5), value) + 0x800 >> 12, &axis, &position, &position);
         VEC_MultAdd(_ll_mul(TitleSin(phase), value) + 0x800 >> 12, &side, &position, &position);
@@ -445,11 +445,11 @@ void Land::DrawScenery(u32 frame) {
     reg_G3_BEGIN_VTXS = 1;
     mPokemonA.Draw(TITLE_CENTER_X, TITLE_CENTER_Y, 0);
     reg_G3_END_VTXS = 0;
-    DrawTitleBillboardAlpha(&mStarA, 87, 18, (s16) (FIXED12_UNIT - (TitleCos(frame * 8000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(&mStarA, 216, 34, (s16) (FIXED12_UNIT - (TitleCos(frame * 7000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(&mStarB, 40, 20, (s16) (FIXED12_UNIT - (TitleCos(frame * 6000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(&mStarB, 15, 10, (s16) (FIXED12_UNIT - (TitleCos(frame * 5000) + FIXED12_UNIT) / 4));
-    DrawTitleBillboardAlpha(&mStarB, 240, 15, (s16) (FIXED12_UNIT - (TitleCos(frame * 4000) + FIXED12_UNIT) / 4));
+    DrawTitleBillboardAlpha(&mStarA, 87, 18, FIXED12_UNIT - (TitleCos(frame * 8000) + FIXED12_UNIT) / 4);
+    DrawTitleBillboardAlpha(&mStarA, 216, 34, FIXED12_UNIT - (TitleCos(frame * 7000) + FIXED12_UNIT) / 4);
+    DrawTitleBillboardAlpha(&mStarB, 40, 20, FIXED12_UNIT - (TitleCos(frame * 6000) + FIXED12_UNIT) / 4);
+    DrawTitleBillboardAlpha(&mStarB, 15, 10, FIXED12_UNIT - (TitleCos(frame * 5000) + FIXED12_UNIT) / 4);
+    DrawTitleBillboardAlpha(&mStarB, 240, 15, FIXED12_UNIT - (TitleCos(frame * 4000) + FIXED12_UNIT) / 4);
     drift = frame * 4;
     random.mSeed = 1;
     random.mValue = 1;
@@ -502,7 +502,7 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
     reg_G3_BEGIN_VTXS = 1;
     s32 baseX = (offsetX << 8) / 2;
     s64 scaledX = (s64) baseX * perspective;
-    mCloudA.DrawScaled((s32) ((scaledX + 0x800) >> 12) + TITLE_CENTER_X, perspective * 150 + 0x32000,
+    mCloudA.DrawScaled(((scaledX + 0x800) >> 12) + TITLE_CENTER_X, perspective * 150 + 0x32000,
                        -perspective / 1000 - 1, perspective * 2);
     reg_G3_END_VTXS = 0;
 }
@@ -690,9 +690,9 @@ void ComputeMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *
     s32 arc;
     fraction = DivideFixed((time & 0xfff) - 0x200, 0xc00);
     time = (time & 0xfffff000) | Max(Min(gHopPhaseMax, fraction), gHopPhaseMin);
-    *outX = startX + (s32) ((_ll_mul(endX - startX, progress) + 0x800) >> 12);
+    *outX = startX + ((_ll_mul(endX - startX, progress) + 0x800) >> 12);
     arc = (s32) ((_ll_mul((progress & 0xfff) << 2, (progress & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
-    *outY = startY + (arc + (s32) ((_ll_mul(endY - startY, progress) + 0x800) >> 12));
+    *outY = startY + (arc + ((_ll_mul(endY - startY, progress) + 0x800) >> 12));
     time &= 0xfff;
     if (time < 0x55) {
         *outFrame = 0;
@@ -1002,13 +1002,13 @@ void Forest::DrawScenery(u32 frame) {
     s32 hopFrame;
     s16 hopTime = frame * 96 + 0xdcc6;
     ComputeMankyHop(0xc0, 0x78, 0x40, 96, hopTime, &hopX, &hopY, &hopFrame);
-    DrawManky((s16) hopX, (s16) hopY, -3, FIXED12_UNIT, (s16) hopFrame, FALSE);
+    DrawManky(hopX, hopY, -3, FIXED12_UNIT, hopFrame, FALSE);
     s16 slowHopTime = scaledFrame + 0xd477;
     ComputeMankyHop(0x46, 0x9b, 0xaa, 0xa0, slowHopTime, &hopX, &hopY, &hopFrame);
-    DrawManky((s16) hopX, (s16) hopY, -3, 0x800, (s16) hopFrame, TRUE);
+    DrawManky(hopX, hopY, -3, 0x800, hopFrame, TRUE);
     slowHopTime = scaledFrame + 0xb3b2;
     ComputeMankyHop(0xc0, 0x64, 0x74, 0xa0, slowHopTime, &hopX, &hopY, &hopFrame);
-    DrawManky((s16) hopX, (s16) hopY, -1, 0x800, (s16) hopFrame, FALSE);
+    DrawManky(hopX, hopY, -1, 0x800, hopFrame, FALSE);
 }
 
 #pragma thumb off
@@ -1040,8 +1040,8 @@ void Forest::DrawLeaf(s16 x, s16 y, s32 scale, s32 angle) {
 }
 
 // One of seven manky frames, mirrored when isFlipped.
-void Forest::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s32 hopFrame, u8 isFlipped) {
-    hopFrame = (s16) (6 - hopFrame % 7);
+void Forest::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isFlipped) {
+    hopFrame = 6 - hopFrame % 7;
     SetTitleTexParamWrap((TitleTexFormat) mManky.mFormat, GetHighestBit(mManky.mWidth - 1) - 2,
                          GetHighestBit(mManky.mHeight - 1) - 2, mManky.mTexOffset, 0xf);
     if (mManky.mPlttOffset != -1) {
@@ -1053,10 +1053,10 @@ void Forest::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s32 hopFrame, u8 isFl
     }
     reg_G3_BEGIN_VTXS = 1;
     if (isFlipped == 0) {
-        DrawTitleBillboardPartScaled(&mManky, 0, (s16) (hopFrame * 27), 0x23, (s16) ((hopFrame + 1) * 27), x << 12,
+        DrawTitleBillboardPartScaled(&mManky, 0, hopFrame * 27, 0x23, (hopFrame + 1) * 27, x << 12,
                                      y << 12, depth, scale);
     } else {
-        DrawTitleBillboardPartScaled(&mManky, 0x23, (s16) (hopFrame * 27), 0, (s16) ((hopFrame + 1) * 27), x << 12,
+        DrawTitleBillboardPartScaled(&mManky, 0x23, hopFrame * 27, 0, (hopFrame + 1) * 27, x << 12,
                                      y << 12, depth, scale);
     }
     reg_G3_END_VTXS = 0;
@@ -1216,11 +1216,11 @@ void TitleAnimation::Draw() {
             mScenery->Draw(frame);
             // frame is at least TITLE_SCENERY_START_FRAME here, so this branch does not run.
             if (frame < TITLE_FADE_FRAMES) {
-                DrawTitleFade(TRUE, (s16) (((TITLE_FADE_FRAMES - frame) << 12) / TITLE_FADE_FRAMES));
+                DrawTitleFade(TRUE, ((TITLE_FADE_FRAMES - frame) << 12) / TITLE_FADE_FRAMES);
             } else if (frame >= TITLE_SCENERY_START_FRAME && frame < 0x1d6) {
-                DrawTitleFade(FALSE, (s16) (((0x1d6 - frame) << 12) / TITLE_FADE_FRAMES));
+                DrawTitleFade(FALSE, ((0x1d6 - frame) << 12) / TITLE_FADE_FRAMES);
             } else if (frame >= 0xc12 && frame < TITLE_CYCLE_FRAMES) {
-                DrawTitleFade(TRUE, (s16) (((frame - 0xc12) << 12) / TITLE_FADE_FRAMES));
+                DrawTitleFade(TRUE, ((frame - 0xc12) << 12) / TITLE_FADE_FRAMES);
             }
         }
     } else {

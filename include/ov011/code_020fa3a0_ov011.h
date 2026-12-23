@@ -35,8 +35,8 @@ public:
     void Draw(s32 x, s32 y, s32 z);
 
     /* 00 */ s32 mFormat;
-    /* 04 */ s32 mWidth;
-    /* 08 */ s32 mHeight;
+    /* 04 */ u32 mWidth;
+    /* 08 */ u32 mHeight;
     /* 0c */ u32 mTexOffset;
     /* 10 */ u32 mPlttOffset;
 };

@@ -19,6 +19,6 @@ public:
 
     /* 34 */ s32 mPressFrame;
     /* 38 */ u32 mLetterFrames;
-    /* 3c */ s32 mLineCount;
+    /* 3c */ u32 mLineCount;
     /* 40 */ u8 *mTextPixels;
 };

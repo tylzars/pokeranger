@@ -5144,7 +5144,7 @@ alias DrawTitleFade _Z13DrawTitleFadeis 0
 alias func_ov000_020fda54 _ZN4BackC2Ev 0
 alias func_ov000_020fdb38 _ZN14TitleAnimationD1Ev 0
 alias func_ov000_020fdb7c _ZN14TitleAnimationC1Ev 0
-alias DrawManky _ZN6Forest9DrawMankyEssisih 0
+alias DrawManky _ZN6Forest9DrawMankyEssissh 0
 alias DrawLeaf _ZN6Forest8DrawLeafEssii 0
 alias ComputeMankyHop _Z15ComputeMankyHopiiiijPiS_S_ 0
 alias DrawMantainOrLovecass _ZN3Sea21DrawMantainOrLovecassEiiiiii 0

@@ -152,8 +152,8 @@ void TravelTitleBillboard::SetTexture(u32 field29, u32 lowWrapBits, u32 highWrap
 void TravelTitleBillboard::Draw(s32 x, s32 y, s32 z) {
     s32 centerX = (x - 0x80000) / 128;
     s32 centerY = -(y - 0x60000) / 96;
-    s32 halfWidth = (u32) (mWidth << 12) >> 8;
-    s32 halfHeight = (u32) (mHeight << 12) / 192;
+    s32 halfWidth = (mWidth << 12) >> 8;
+    s32 halfHeight = (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
     reg_G3_VTX_16 = (u16) (s16) z;
