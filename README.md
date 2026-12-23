@@ -20,12 +20,14 @@ The section below is recorded from a build (`python3 tools/configure.py`):
 
 | Measure | Progress |
 |---|---|
-| Matched code | 99.74% (1,163,860 / 1,166,864 bytes) |
-| Linked code (complete units) | 99.74% (1,163,860 bytes) |
-| Overall accuracy (fuzzy) | 99.74% |
+| Matched code | 100.00% (1,166,864 / 1,166,864 bytes) |
+| Linked code (complete units) | 100.00% (1,166,864 bytes) |
+| Overall accuracy (fuzzy) | 100.00% |
 | Matched functions | 7,293 / 7,293 |
 | Matched data | 100.00% (150,376 / 150,376 bytes) |
 | Linked data (complete units) | 100.00% (150,376 bytes) |
+
+All code is linked from this repository's source and the ROM matches byte for byte.
 
 _Last updated 2026-12-23. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
 <!-- progress:usa:end -->

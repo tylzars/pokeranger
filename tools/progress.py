@@ -52,16 +52,31 @@ SERIES = [
 def image_code(kinds=("code",)) -> int:
     """Bytes of every module's sections of the given kinds (the section lines at the top of its delinks.txt)."""
     total = 0
+    sections, ends = [], []
     for module in modules():
         delinks = module_paths(module)[0] / "delinks.txt"
         if not delinks.is_file():
             continue
-        for line in delinks.read_text().splitlines():
+        lines = delinks.read_text().splitlines()
+        first_unit = len(lines)
+        for i, line in enumerate(lines):
             if line.strip() and not line[0].isspace():
+                first_unit = i
                 break  # the first unit: the section list is over
             f = dict(w.split(":", 1) for w in line.split()[1:] if ":" in w)
             if f.get("kind") in kinds:
-                total += int(f["end"], 16) - int(f["start"], 16)
+                sections.append((module, int(f["start"], 16), int(f["end"], 16), f["kind"]))
+        # unit ranges of the module, and .autobss_N units of any module (an autoload's .bss also holds those)
+        for name, a, b in re.findall(r"^\s+(\.\w+)\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)", "\n".join(lines[first_unit:]), re.M):
+            ends.append(("*" if name.startswith(".autobss") else module, int(a, 16), int(b, 16)))
+    for module, start, end, kind in sections:
+        total += end - start
+        # Fill under 32 bytes after the last unit of an overlay's or autoload's .data/.bss is linker padding, not data
+        # (the dsd patch ds-decomp-section-tail-padding treats it the same way; main keeps its tail)
+        if kind in ("data", "bss") and module != "main":
+            last = max((b for m, a, b in ends if m in (module, "*") and start <= a < end), default=0)
+            if last and 0 < end - last < 32:
+                total -= end - last
     return total
 
 
@@ -81,6 +96,34 @@ def read_report() -> dict:
                 row["total_functions"] -= 1
                 if fn.get("fuzzy_match_percent", 0) >= 100:
                     row["matched_functions"] -= 1
+    # What objdiff counts for a file is the sizes of its functions, not its code. Alignment padding after a function (the 2 bytes after a
+    # Thumb function whose size is not a multiple of 4) has no symbol: in code that matches 100%, it is matched too. Functions
+    # that run into each other (an assembly routine with several entries) are counted twice: the file has no more than its code.
+    # A complete unit is linked whole, its padding too, and the ROM compare covers all of it: its section row can stay below 100%
+    # although every function is at 100%.
+    credited = row["fuzzy_match_percent"] * row["total_code"] / 100
+    for unit in report["units"]:
+        code = [sec for sec in unit.get("sections", []) if sec["name"] in (".text", ".init")]
+        size, counted = sum(int(sec["size"]) for sec in code), int(unit["measures"].get("total_code", 0))
+        matched = int(unit["measures"].get("matched_code", 0))
+        complete = unit.get("metadata", {}).get("complete", False)
+        if not code or size == counted:
+            continue
+        if all(float(sec.get("fuzzy_match_percent", 0)) >= 100 for sec in code) or complete and matched == counted:
+            more = size - matched
+        elif size < counted:
+            more = min(size - matched, 0)
+        elif complete:
+            more = 0
+        else:
+            continue
+        if complete:
+            row["complete_code"] += size - int(unit["measures"].get("complete_code", 0))
+        row["total_code"] += size - counted
+        row["matched_code"] += more
+        credited += more
+    if row["total_code"]:
+        row["fuzzy_match_percent"] = round(100 * credited / row["total_code"], 3)
     return row
 
 
@@ -365,9 +408,8 @@ def readme_section(rows: list[dict]) -> str:
         f"| Matched data | {pct(r, 'matched_data'):.2f}% ({r['matched_data']:,} / {IMAGE_DATA:,} bytes) |",
         f"| Linked data (complete units) | {pct(r, 'complete_data'):.2f}% ({r['complete_data']:,} bytes) |",
         "",
-        *([("All code is linked from this repository's source and the ROM matches byte for byte. See "
-            "[docs/decompiling.md](docs/decompiling.md) for functions objdiff scores below 100% with identical "
-            "code."), ""] if r["complete_code"] == IMAGE_CODE else []),
+        *(["All code is linked from this repository's source and the ROM matches byte for byte.", ""]
+          if r["complete_code"] == IMAGE_CODE else []),
         f"_Last updated {r['date'][:10]}. Over time: [graph]({rel}/progress.svg), "
         f"[`{rel}/history.csv`]({rel}/history.csv)._",
         END,
@@ -377,6 +419,7 @@ def readme_section(rows: list[dict]) -> str:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("cmd", choices=["update", "check"])
+    p.add_argument("--date", help="time of the new point (ISO 8601) instead of now, for a point recorded later")
     a = p.parse_args()
 
     built = configured_version()
@@ -393,7 +436,8 @@ def main() -> None:
         return
 
     if not rows or not same(rows[-1], cur):
-        rows.append({"date": datetime.now(timezone.utc).isoformat(timespec="seconds"), **cur})
+        when = datetime.fromisoformat(a.date).astimezone(timezone.utc) if a.date else datetime.now(timezone.utc)
+        rows.append({"date": when.isoformat(timespec="seconds"), **cur})
         HISTORY.parent.mkdir(parents=True, exist_ok=True)
         with HISTORY.open("w", newline="") as f:
             wr = csv.DictWriter(f, FIELDS)
