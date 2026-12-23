@@ -1,3 +1,4 @@
+#include "Wireless/beacon_download.h"
 #include "Wireless/wireless_link.h"
 #include "Wireless/wireless_state.h"
 #include "wireless_link_level_and_channels.h"

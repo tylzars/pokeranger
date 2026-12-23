@@ -4,7 +4,7 @@
 #include "Graphics/vblank_interrupt.h"
 #include "vertical_and_horizontal_blank_interrupts.h"
 #include "overlay_load_start_and_unload.h"
-#include "Wireless/wireless_link.h"
+#include "Wireless/beacon_download.h"
 #include "Message/message_window_show_close.h"
 #include "File/cartridge_data_read.h"
 #include "Mode/game.h"

@@ -227,6 +227,7 @@ public:
     /* 20 */ CommuArrowObj *mArrowObjs[4];
 };
 
+#include "Wireless/beacon_download.h"
 #include "Wireless/wireless_link.h"
 
 struct WirelessGameParameter;
