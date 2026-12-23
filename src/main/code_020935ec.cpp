@@ -422,14 +422,14 @@ void RecordPlayerYakumonoReaction(Yakumono *yakumono, s32 partyIndex) {
 
 void PlayYakumonoSound(Yakumono *yakumono, s32 number) {
     if (number < 200) {
-        (&yakumono->mFgmHandle)->Play(number);
+        yakumono->mFgmHandle.Play(number);
     } else {
         PlaySharedStream(&yakumono->mStreamSound, number, 1);
     }
 }
 
 void StopYakumonoSound(Yakumono *yakumono, s32 fadeFrames) {
-    (&yakumono->mFgmHandle)->Stop(fadeFrames);
+    yakumono->mFgmHandle.Stop(fadeFrames);
     StopSharedStream(&yakumono->mStreamSound, fadeFrames);
 }
 
@@ -458,6 +458,6 @@ void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
         Unk020935ecA scale = Unk020935ecA_0;
         x = (x - 200) * 127 * scale / -1200000;
     }
-    (&yakumono->mFgmHandle)->SetVolume(x);
+    yakumono->mFgmHandle.SetVolume(x);
 }
 #pragma thumb on

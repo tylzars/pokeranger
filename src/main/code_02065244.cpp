@@ -24,7 +24,7 @@ void SetHitAreaEnabled(HitAreaList *list, s32 areaId, s32 enabled) {
 void UpdateHitAreas(HitAreaPool *pool) {
     HitArea *area;
     HitArea *next;
-    for (area = (&pool->mActiveList)->mHead; area != NULL; area = area->mNext) {
+    for (area = pool->mActiveList.mHead; area != NULL; area = area->mNext) {
         CollideHitAreaWithLater(area, pool);
     }
 

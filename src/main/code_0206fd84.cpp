@@ -3671,7 +3671,7 @@ void MenuMiniMapCapture::PrintSummary() {
     CompressibleFile secondFile;
     u32 *textPixels;
     buf = (u16 *) AllocBlock(200);
-    text = GetKindText(gMessageTextMgr, 5, (&gMapMgr->mMapParams[mUnk_0014.mMapId])->mNameTextIndex);
+    text = GetKindText(gMessageTextMgr, 5, gMapMgr->mMapParams[mUnk_0014.mMapId].mNameTextIndex);
     textPixels = mTextPixels;
     pixels = textPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, pixels);
@@ -14781,14 +14781,14 @@ void PrintDictionaryTitle(MenuDictionary *menu, u16 *text) {
     }
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 1, 3, 2);
-    (&menu->mTextPrinter)->mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~2;
     SetTextStart((&menu->mTextPrinter), 0, 3);
     SetTextSpacing((&menu->mTextPrinter), 0, 3);
     ClearTextBuffer((&menu->mTextPrinter));
     PrintTextCentered((&menu->mTextPrinter), text);
-    DC_FlushRange((&menu->mTextPrinter)->mPixels, (&menu->mTextPrinter)->mPixelsSize);
-    pixels = (&menu->mTextPrinter)->mPixels;
-    LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mTitleBg)) + 0x400, (&menu->mTextPrinter)->mPixelsSize);
+    DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
+    pixels = menu->mTextPrinter.mPixels;
+    LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mTitleBg)) + 0x400, menu->mTextPrinter.mPixelsSize);
 }
 
 void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
@@ -14863,15 +14863,15 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
             } else {
                 SetTextColors((&menu->mTextPrinter), 1, 4, 2);
             }
-            (&menu->mTextPrinter)->mFlags &= ~2;
+            menu->mTextPrinter.mFlags &= ~2;
             SetTextStart((&menu->mTextPrinter), 14, 0);
             SetTextSpacing((&menu->mTextPrinter), 0, 3);
             ClearTextBuffer((&menu->mTextPrinter));
             PrintText((&menu->mTextPrinter), line);
-            DC_FlushRange((&menu->mTextPrinter)->mPixels, (&menu->mTextPrinter)->mPixelsSize);
-            pixels = (&menu->mTextPrinter)->mPixels;
+            DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
+            pixels = menu->mTextPrinter.mPixels;
             LoadBG2Char(pixels, k * 0x780 + GetBlockOffset(GetBgCharsBlock(&menu->mViewBg)),
-                        (&menu->mTextPrinter)->mPixelsSize);
+                        menu->mTextPrinter.mPixelsSize);
             j = 0;
             k++;
             if (text[i] == 10) {
@@ -14921,15 +14921,15 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
         } else {
             SetTextColors((&menu->mTextPrinter), 1, 4, 2);
         }
-        (&menu->mTextPrinter)->mFlags &= ~2;
+        menu->mTextPrinter.mFlags &= ~2;
         SetTextStart((&menu->mTextPrinter), 0, 0);
         SetTextSpacing((&menu->mTextPrinter), 0, 3);
         ClearTextBuffer((&menu->mTextPrinter));
         PrintText((&menu->mTextPrinter), line);
-        DC_FlushRange((&menu->mTextPrinter)->mPixels, (&menu->mTextPrinter)->mPixelsSize);
-        pixels = (&menu->mTextPrinter)->mPixels;
+        DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
+        pixels = menu->mTextPrinter.mPixels;
         LoadBG2Char(pixels, k * 0x780 + GetBlockOffset(GetBgCharsBlock(&menu->mViewBg)),
-                    (&menu->mTextPrinter)->mPixelsSize);
+                    menu->mTextPrinter.mPixelsSize);
     }
     FreeBlock(line);
 }
@@ -14981,14 +14981,14 @@ void PrintDictionaryListText(MenuDictionary *menu, u16 *text) {
     }
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 1, 2, 0);
-    (&menu->mTextPrinter)->mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~2;
     SetTextStart((&menu->mTextPrinter), 2, 0);
     SetTextSpacing((&menu->mTextPrinter), 0, 3);
     ClearTextBuffer((&menu->mTextPrinter));
     PrintText((&menu->mTextPrinter), text);
-    DC_FlushRange((&menu->mTextPrinter)->mPixels, (&menu->mTextPrinter)->mPixelsSize);
-    pixels = (&menu->mTextPrinter)->mPixels;
-    LoadBG1CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mZitenBg)) + 32, (&menu->mTextPrinter)->mPixelsSize);
+    DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
+    pixels = menu->mTextPrinter.mPixels;
+    LoadBG1CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mZitenBg)) + 32, menu->mTextPrinter.mPixelsSize);
 }
 
 void PrintDictionaryButtonLabel(MenuDictionary *menu) {
@@ -15037,14 +15037,14 @@ void PrintDictionaryButtonLabel(MenuDictionary *menu) {
     }
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 2, 3, 0);
-    (&menu->mTextPrinter)->mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~2;
     SetTextStart((&menu->mTextPrinter), 0, 0);
     ClearTextBuffer((&menu->mTextPrinter));
     PrintText((&menu->mTextPrinter), GetKindText(gMessageTextMgr, 18, 0x00d80002));
-    DC_FlushRange((&menu->mTextPrinter)->mPixels, (&menu->mTextPrinter)->mPixelsSize);
-    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&menu->mTextPrinter)->mPixels,
+    DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400,
-                      (&menu->mTextPrinter)->mPixelsSize);
+                      menu->mTextPrinter.mPixelsSize);
 }
 
 void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
@@ -15098,11 +15098,11 @@ void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
     } else {
         SetTextColors((&menu->mTextPrinter), 1, 4, 2);
     }
-    (&menu->mTextPrinter)->mFlags &= ~2;
+    menu->mTextPrinter.mFlags &= ~2;
     SetTextStart((&menu->mTextPrinter), 0, 0);
     ClearTextBuffer((&menu->mTextPrinter));
     PrintText((&menu->mTextPrinter), text);
-    DC_FlushRange((&menu->mTextPrinter)->mPixels, (&menu->mTextPrinter)->mPixelsSize);
+    DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     if (row != 0) {
         row = row * 46 + 88;
         s32 rowOffset = row * 32;
@@ -15110,8 +15110,8 @@ void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
     } else {
         dest = menu->mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart + 0x580;
     }
-    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&menu->mTextPrinter)->mPixels, dest,
-                      (&menu->mTextPrinter)->mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels, dest,
+                      menu->mTextPrinter.mPixelsSize);
 }
 
 s32 GetTouchedDictionaryRow(MenuDictionary *menu, u16 x, u16 y) {

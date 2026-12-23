@@ -2683,7 +2683,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 StartMosaicIncrease(this);
                 mFgmFadeState = 2;
                 mFgmFadeTimer = 10;
-                (&mLineupFgm)->Play(29);
+                mLineupFgm.Play(29);
                 RefreshPartnerHighlight(this);
                 mState = 3;
             } else if (RecordFreshCaptures(this) != 0) {
@@ -2730,7 +2730,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 StartMosaicIncrease(this);
                 mFgmFadeState = 1;
                 mFgmFadeTimer = 10;
-                (&mLineupFgm)->Play(31);
+                mLineupFgm.Play(31);
                 if (mPickedIndex != -1) {
                     if (mLineup[mPickedIndex].mPokemon != 0) {
                         mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~0x200;

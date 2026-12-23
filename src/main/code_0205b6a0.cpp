@@ -448,11 +448,11 @@ void MapSpecial::StopScriptFgm(s32 fgmId, s32 fadeFrames) {
     if (fgmId != 0) {
         if (fgmId == mScriptFgms[0].mFgmId) {
             mScriptFgms[0].mFgmId = 0;
-            (&mScriptFgms[0].mFgmHandle)->Stop(fadeFrames);
+            mScriptFgms[0].mFgmHandle.Stop(fadeFrames);
         }
     } else if (mScriptFgms[0].mFgmId != 0) {
         mScriptFgms[0].mFgmId = 0;
-        (&mScriptFgms[0].mFgmHandle)->Stop(fadeFrames);
+        mScriptFgms[0].mFgmHandle.Stop(fadeFrames);
     }
 }
 

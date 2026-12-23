@@ -3586,11 +3586,11 @@ s32 ModeField::IsPointOnCaptureMenu(s32 x, s32 y) {
 }
 
 void ModeField::StartScreenTelop(s32 rowId, s32 variant) {
-    (&mTelop)->StartEx(rowId, variant);
+    mTelop.StartEx(rowId, variant);
 }
 
 BOOL ModeField::IsScreenTelopDone() {
-    if ((&mTelop)->IsDone() == 0) {
+    if (mTelop.IsDone() == 0) {
         return TRUE;
     }
     return FALSE;
