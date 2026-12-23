@@ -26,7 +26,7 @@ public:
 class ControlClear : public Control {
 public:
     virtual ~ControlClear();
-    virtual void func_v2(Character *a);
+    virtual void func_v2(Character *owner);
     virtual s32 func_v3();
     virtual s32 func_v4();
 };
@@ -34,7 +34,7 @@ public:
 class ControlWait : public Control {
 public:
     virtual ~ControlWait();
-    virtual void func_v2(Character *a);
+    virtual void func_v2(Character *owner);
     virtual s32 func_v3();
     virtual s32 func_v4();
 };
@@ -42,7 +42,7 @@ public:
 class ScriptControlWait : public Control {
 public:
     virtual ~ScriptControlWait();
-    virtual void func_v2(Character *a);
+    virtual void func_v2(Character *owner);
     virtual s32 func_v3();
     virtual s32 func_v4();
     virtual s32 GetScriptControlId();

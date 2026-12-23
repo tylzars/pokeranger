@@ -219,7 +219,7 @@ s32 Pokemon::GetLineTypeHpCost() {
     return cost;
 }
 
-void Map::StartHoldOthers(Pokemon *a) {}
+void Map::StartHoldOthers(Pokemon *exceptPokemon) {}
 
 // State 112: spends HP and gives the line type a matching duration.
 void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {

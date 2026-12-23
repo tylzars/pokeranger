@@ -14,28 +14,28 @@ s32 TPTargetMgr::OnTouchPressed(s32 player, Unk020346f0D *point, TPTarget *targe
     return 1;
 }
 
-void TPTargetMgr::SetDragHidden(s32 a, u8 b) {}
+void TPTargetMgr::SetDragHidden(s32 playerIndex, u8 isHidden) {}
 
 void TPTargetMgr::NopAfterPlayerTouch(s32 playerIndex) {}
 
-void TPTargetMgr::DrawDrag(s32 a) {}
+void TPTargetMgr::DrawDrag(s32 playerIndex) {}
 
-void TPTargetMgr::SetDragEndPoint(s32 a, Vec3 *b) {}
+void TPTargetMgr::SetDragEndPoint(s32 playerIndex, Vec3 *point) {}
 
-void TPTargetMgr::SetDragStartPoint(s32 a, Vec3 *b) {}
+void TPTargetMgr::SetDragStartPoint(s32 playerIndex, Vec3 *point) {}
 
-void TPTargetMgr::SetDragLocked(s32 a, u8 b) {}
+void TPTargetMgr::SetDragLocked(s32 playerIndex, u8 isLocked) {}
 
-void TPTargetMgr::FinishDrag(s32 a) {}
+void TPTargetMgr::FinishDrag(s32 playerIndex) {}
 
-void TPTargetMgr::StopDrag(s32 a) {}
+void TPTargetMgr::StopDrag(s32 playerIndex) {}
 
 void TPTargetMgr::SetHoldAfterDrag(s32 playerIndex, u8 holdAfterDrag) {}
 
-void TPTargetMgr::StartDrag(s32 a) {}
+void TPTargetMgr::StartDrag(s32 index) {}
 
 Character *TPTarget::func_v3() {
     return 0;
 }
 
-void TPTarget::func_v2(Character *a) {}
+void TPTarget::func_v2(Character *owner) {}

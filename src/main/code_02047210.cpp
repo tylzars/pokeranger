@@ -4902,7 +4902,7 @@ BOOL Map::IsCapturePlaying() {
 BOOL Map::IsTimerRunning() {
     return FALSE;
 }
-void Map::SetLineTypeTimerEnabled(u8 a) {}
+void Map::SetLineTypeTimerEnabled(u8 enabled) {}
 s32 Map::GetReleaseCount() {
     return 0;
 }
@@ -4910,7 +4910,7 @@ BOOL Map::IsReleaseSelectionDone() {
     return TRUE;
 }
 void Map::StartReleaseSelection() {}
-void Map::SetPickMessageHidden(s32 a) {}
+void Map::SetPickMessageHidden(s32 hidden) {}
 Character *Map::GetTarget(s32 targetIndex) {
     return 0;
 }
@@ -4920,7 +4920,7 @@ s64 Map::GetTotalLineLength() {
 BOOL Map::IsTelopEndActive() {
     return FALSE;
 }
-void Map::RequestTelopEnd(s16 a) {}
+void Map::RequestTelopEnd(s16 telopId) {}
 BOOL Map::IsShakeEventActive() {
     return FALSE;
 }
@@ -4934,22 +4934,22 @@ s32 Map::GetMaxCapturedAtOnce() {
 BOOL Map::IsMapIcon12Locked() {
     return FALSE;
 }
-void Map::SetMapIcon12Locked(s32 a) {}
+void Map::SetMapIcon12Locked(s32 locked) {}
 BOOL Map::IsMapIcon18Locked() {
     return FALSE;
 }
-void Map::SetMapIcon18Locked(s32 a) {}
+void Map::SetMapIcon18Locked(s32 locked) {}
 BOOL Map::IsMapIcon19Locked() {
     return FALSE;
 }
-void Map::SetMapIcon19Locked(s32 a) {}
-void Map::SetLineNeedsAllAtOnce(u8 a) {}
-void Map::SetScoringEnabled(u8 a) {}
-void Map::SetTimePenaltyEnabled(u8 a) {}
-void Map::SetLineLengthLimit(s32 a) {}
-void Map::SetMapIcon18Allowed(s32 a) {}
+void Map::SetMapIcon19Locked(s32 locked) {}
+void Map::SetLineNeedsAllAtOnce(u8 needsAllAtOnce) {}
+void Map::SetScoringEnabled(u8 enabled) {}
+void Map::SetTimePenaltyEnabled(u8 enabled) {}
+void Map::SetLineLengthLimit(s32 lengthLimit) {}
+void Map::SetMapIcon18Allowed(s32 allowed) {}
 void Map::StartSlowMotion() {}
-void Map::AddCaptureSpawns(MapCreateParams *a) {}
+void Map::AddCaptureSpawns(MapCreateParams *params) {}
 s32 Map::CountTargets() {
     return 0;
 }
@@ -4963,20 +4963,20 @@ BOOL Map::IsCaptureFinished() {
     return FALSE;
 }
 void Map::StopCapture() {}
-void Map::SetCaptureLineEnabled(s32 a) {}
+void Map::SetCaptureLineEnabled(s32 enabled) {}
 void Map::StartCapture() {}
 BOOL Map::IsTimeUp() {
     return FALSE;
 }
-void Map::SetTimeLimit(s32 a) {}
+void Map::SetTimeLimit(s32 frames) {}
 s32 Map::GetClockFrames() {
     return 0;
 }
 s32 Map::GetTimeLimit() {
     return 0;
 }
-void Map::SetTimeCountsUp(u8 a) {}
-void Map::SetTimerEnabled(s32 a) {}
+void Map::SetTimeCountsUp(u8 countsUp) {}
+void Map::SetTimerEnabled(s32 enabled) {}
 BOOL Map::HasTimeLimit() {
     return FALSE;
 }
@@ -4991,7 +4991,7 @@ s32 Map::PickPokemon(Pokemon *pokemon) {
     return 0;
 }
 void Map::DeleteAllTargets() {}
-void Map::DeleteTargetsOfSpecies(s32 a) {}
+void Map::DeleteTargetsOfSpecies(s32 species) {}
 
 Vec3 *Map::GetHomeLookAt() {
     return GetLookAt();

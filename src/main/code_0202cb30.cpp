@@ -49,37 +49,37 @@
 
 #pragma thumb off
 
-template <class T> void HSN::ObjLink<T>::AddToListBefore(ObjLink *b) {
+template <class T> void HSN::ObjLink<T>::AddToListBefore(ObjLink *link) {
     if (gFirstPokemonLink == 0) {
         return;
     }
     if (gFirstPokemonLink == this) {
-        gFirstPokemonLink = b;
+        gFirstPokemonLink = link;
     } else {
-        mPrevLink->mNextLink = b;
-        b->mPrevLink = mPrevLink;
+        mPrevLink->mNextLink = link;
+        link->mPrevLink = mPrevLink;
     }
-    b->mNextLink = this;
-    mPrevLink = b;
+    link->mNextLink = this;
+    mPrevLink = link;
     gPokemonLinkCount++;
 }
 
 template <class T> void HSN::ObjLink<T>::RemoveFromList() {
-    ObjLink *p;
+    ObjLink *neighbor;
     if (mPrevLink == NULL) {
-        p = mNextLink;
-        gFirstPokemonLink = p;
-        if (p != NULL) {
-            p->mPrevLink = NULL;
+        neighbor = mNextLink;
+        gFirstPokemonLink = neighbor;
+        if (neighbor != NULL) {
+            neighbor->mPrevLink = NULL;
         }
     } else {
         mPrevLink->mNextLink = mNextLink;
     }
     if (mNextLink == NULL) {
-        p = mPrevLink;
-        gLastPokemonLink = p;
-        if (p != NULL) {
-            p->mNextLink = NULL;
+        neighbor = mPrevLink;
+        gLastPokemonLink = neighbor;
+        if (neighbor != NULL) {
+            neighbor->mNextLink = NULL;
         }
     } else {
         mNextLink->mPrevLink = mPrevLink;

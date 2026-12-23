@@ -861,11 +861,11 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
     }
 }
 
-BOOL Pokemon::TryTouch(s32 a, s32 b) {
+BOOL Pokemon::TryTouch(s32 playerIndex, s32 mode) {
     if (mKind == 2) {
         return FALSE;
     }
-    if (Character::TryTouch(a, b) != 0) {
+    if (Character::TryTouch(playerIndex, mode) != 0) {
         return TRUE;
     }
     switch (mState) {

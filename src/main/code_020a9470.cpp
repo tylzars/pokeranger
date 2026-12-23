@@ -150,11 +150,11 @@ struct ComDeleter {
     /* 00 */ s8 mUnk_00;
 };
 
-template <class T, class F> inline F func_020aecec(T a, T b, F c) {
-    for (; a != b; ++a) {
-        c(*a);
+template <class T, class F> inline F func_020aecec(T first, T end, F func) {
+    for (; first != end; ++first) {
+        func(*first);
     }
-    return c;
+    return func;
 }
 
 // Plays a demonstration of pen input: runs its commands in order and moves the pen.

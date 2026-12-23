@@ -298,15 +298,15 @@ s32 GetCharacterDrawAlpha(Player *character) {
     return alpha;
 }
 
-MapCamera *ModeBase::GetCamera(s32 a) {
+MapCamera *ModeBase::GetCamera(s32 playerIndex) {
     return 0;
 }
 
-MapCamera *ModeMgr::GetCamera(s32 a) {
+MapCamera *ModeMgr::GetCamera(s32 playerIndex) {
     if (mCurrentMode == NULL) {
         return NULL;
     }
-    return mCurrentMode->GetCamera(a);
+    return mCurrentMode->GetCamera(playerIndex);
 }
 
 // Sweeps a move against walls, shifting to the free side of a wall that faces -z. TRUE when it hit.

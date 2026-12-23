@@ -234,7 +234,7 @@ public:
     virtual BOOL IsBusy();
     virtual void func_v2(CollCommon *a);
     virtual void UpdateTouchArea();
-    virtual BOOL TryTouch(s32 a, s32 b);
+    virtual BOOL TryTouch(s32 playerIndex, s32 mode);
 
     Player(PlayerMemberRecord *spawn, Map *map);
     Player *GetNextCharacter();
@@ -651,7 +651,7 @@ void DeleteControlClear(Unk02003260B *control);
 
 Character *DeleteCharacterClear(Character *character);
 s32 GetCharacterControlScriptId(Character *character);
-s32 SetCharacterAnim(Character *character, u32 b, s32 force);
+s32 SetCharacterAnim(Character *character, u32 facing, s32 force);
 void SetCharacterAnimPaused(Character *character, s32 paused);
 BOOL IsCharacterShownOnMap(Character *character);
 

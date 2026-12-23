@@ -1431,7 +1431,7 @@ s32 GetLadderStepFgm(s32 terrain) {
     return 0;
 }
 
-void ModeBase::RequestRecall(s32 b) {}
+void ModeBase::RequestRecall(s32 playerIndex) {}
 
 void ModeMgr::RequestRecall(s32 value) {
     if (mCurrentMode != NULL) {
@@ -1698,8 +1698,8 @@ void Player::StopCaptureReaction(s32 captureResult) {
     }
 }
 
-BOOL Player::TryTouch(s32 b, s32 c) {
-    Character::TryTouch(b, c);
+BOOL Player::TryTouch(s32 playerIndex, s32 mode) {
+    Character::TryTouch(playerIndex, mode);
     return TRUE;
 }
 

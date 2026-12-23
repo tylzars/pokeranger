@@ -169,7 +169,7 @@ s32 DirectionToAngle(s32 direction) {
     return direction;
 }
 
-void ModeBase::StartScriptThread(s32 b, s32 c, Character *d) {}
+void ModeBase::StartScriptThread(s32 playerIndex, s32 script, Character *owner) {}
 
 void ModeMgr::StartScriptThread(s32 b, s32 c, Character *d) {
     if (mCurrentMode != 0) {

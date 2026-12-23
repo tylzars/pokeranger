@@ -271,7 +271,7 @@ enum Unk02007bc4A { Unk02007bc4A_0 };
 void Player::func_v2(CollCommon *other) {
     Player *self = this;
     u8 type = other->mKindBits;
-    s32 a;
+    s32 knockbackSpeed;
     Vec3 push;
     Vec3 midpoint;
     Vec3 selfPos;
@@ -336,24 +336,25 @@ void Player::func_v2(CollCommon *other) {
             push.y = 0;
             push.x = 0;
             if (source) {
-                source->GetStoredOrPlayerDirection(&push, &a);
-                a = MUL_FIXED12_ROUNDED(a, (self->mPlayerParams->mKnockbackScalePercent << 12) / 100);
+                source->GetStoredOrPlayerDirection(&push, &knockbackSpeed);
+                knockbackSpeed =
+                    MUL_FIXED12_ROUNDED(knockbackSpeed, (self->mPlayerParams->mKnockbackScalePercent << 12) / 100);
             } else {
-                Vec3 *w = self->GetShapePosition();
-                selfPos.x = w->x;
-                selfPos.y = w->y;
-                selfPos.z = w->z;
+                Vec3 *selfShapePos = self->GetShapePosition();
+                selfPos.x = selfShapePos->x;
+                selfPos.y = selfShapePos->y;
+                selfPos.z = selfShapePos->z;
                 CopyVec(&push, &selfPos);
-                Vec3 *u = other->GetShapePosition();
-                hitPos.x = u->x;
-                hitPos.y = u->y;
-                hitPos.z = u->z;
+                Vec3 *otherShapePos = other->GetShapePosition();
+                hitPos.x = otherShapePos->x;
+                hitPos.y = otherShapePos->y;
+                hitPos.z = otherShapePos->z;
                 SubtractFromVec(&push, hitPos);
                 push.y = 0;
-                a = (self->mPlayerParams->mKnockbackSpeed << 12) / 100;
+                knockbackSpeed = (self->mPlayerParams->mKnockbackSpeed << 12) / 100;
             }
             if (IsZeroVec(&push) == 0) {
-                ResizeVec(&push, a);
+                ResizeVec(&push, knockbackSpeed);
                 push.y = (self->mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
                 if (self->mRideKind != 0) {
                     self->EnterRideDamageState(&push, (self->mPlayerParams->mKnockbackGravity << 9) / 3600);
@@ -369,9 +370,9 @@ void Player::func_v2(CollCommon *other) {
             }
             self->SetDamageFlash(TRUE);
             self->mUpdateHoldTimer = self->mPlayerParams->mKnockbackHoldFrameCount;
-            s32 x = self->mPlayerParams->mKnockbackInvincibleFrameCount;
-            self->mInvincibleTimer = x;
-            if (x > 0) {
+            s32 invincibleFrameCount = self->mPlayerParams->mKnockbackInvincibleFrameCount;
+            self->mInvincibleTimer = invincibleFrameCount;
+            if (invincibleFrameCount > 0) {
                 self->mInvincible = TRUE;
             } else {
                 self->mInvincible = FALSE;
@@ -384,14 +385,14 @@ void Player::func_v2(CollCommon *other) {
             if (source == NULL) {
                 return;
             }
-            Vec3 *w = self->GetShapePosition();
-            midpoint.x = w->x;
-            midpoint.y = w->y;
-            midpoint.z = w->z;
-            Vec3 *u = other->GetShapePosition();
-            hitPos2.x = u->x;
-            hitPos2.y = u->y;
-            hitPos2.z = u->z;
+            Vec3 *selfShapePos = self->GetShapePosition();
+            midpoint.x = selfShapePos->x;
+            midpoint.y = selfShapePos->y;
+            midpoint.z = selfShapePos->z;
+            Vec3 *otherShapePos = other->GetShapePosition();
+            hitPos2.x = otherShapePos->x;
+            hitPos2.y = otherShapePos->y;
+            hitPos2.z = otherShapePos->z;
             AddToVec(&midpoint, hitPos2);
             ScaleVec(&midpoint, 0x800);
             gModeMgr->ForceCaptureAt(self->mPartyIndex, &midpoint, source);
@@ -437,8 +438,8 @@ void Player::func_v2(CollCommon *other) {
         {
             Unk02007bc4A state = (Unk02007bc4A) self->mState;
             if (gPlayerStateFlags[state].mFlags[7] != 0) {
-                ModeMgr *g = gModeMgr;
-                g->TryRequestCaptureAt(self->mPartyIndex, self->GetPosition(), source);
+                ModeMgr *modeMgr = gModeMgr;
+                modeMgr->TryRequestCaptureAt(self->mPartyIndex, self->GetPosition(), source);
             }
         }
     }

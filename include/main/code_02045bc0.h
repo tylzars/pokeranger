@@ -15,11 +15,11 @@ class TPTarget {
 public:
     TPTarget();
     virtual ~TPTarget();
-    virtual void func_v2(Character *a);
+    virtual void func_v2(Character *owner);
     virtual Character *func_v3();
-    virtual s32 func_v4(s32 a, s32 b);
+    virtual s32 func_v4(s32 touchX, s32 touchY);
     virtual void UpdateTouchArea();
-    virtual s32 TryTouch(s32 a, s32 b);
+    virtual s32 TryTouch(s32 playerIndex, s32 mode);
 
     /* 04 */ TPTarget *mNextTPTarget;
     /* 08 */ TPTarget *mPrevTPTarget;
@@ -43,7 +43,7 @@ class TPTargetCharacter : public TPTarget {
 public:
     TPTargetCharacter();
     virtual ~TPTargetCharacter();
-    virtual void func_v2(Character *a);
+    virtual void func_v2(Character *owner);
     virtual Character *func_v3();
 
     /* 28 */ Character *mTouchOwner;
@@ -83,16 +83,16 @@ class TPTargetMgr {
 public:
     TPTargetMgr();
     virtual ~TPTargetMgr();
-    virtual void StartDrag(s32 a);
+    virtual void StartDrag(s32 index);
     virtual void SetHoldAfterDrag(s32 a, u8 b);
-    virtual void StopDrag(s32 a);
-    virtual void FinishDrag(s32 a);
-    virtual void SetDragLocked(s32 a, u8 b);
-    virtual void SetDragStartPoint(s32 a, Vec3 *b);
-    virtual void SetDragEndPoint(s32 a, Vec3 *b);
-    virtual void DrawDrag(s32 a);
+    virtual void StopDrag(s32 playerIndex);
+    virtual void FinishDrag(s32 playerIndex);
+    virtual void SetDragLocked(s32 playerIndex, u8 isLocked);
+    virtual void SetDragStartPoint(s32 playerIndex, Vec3 *point);
+    virtual void SetDragEndPoint(s32 playerIndex, Vec3 *point);
+    virtual void DrawDrag(s32 playerIndex);
     virtual void NopAfterPlayerTouch(s32 a);
-    virtual void SetDragHidden(s32 a, u8 b);
+    virtual void SetDragHidden(s32 playerIndex, u8 isHidden);
     virtual s32 OnTouchPressed(s32 player, Unk020346f0D *point, TPTarget *target);
     virtual s32 OnTouchReleased(s32 player, TPTarget *target);
     virtual s32 OnTouchDown(s32 player, TPTarget *target);

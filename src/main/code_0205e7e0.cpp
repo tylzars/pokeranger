@@ -8,12 +8,12 @@ const DragonFireEntry gDragonFireEntries71[19] = {{0x4000, 0}, {0x4004, 0}, {0x4
 
 #pragma thumb on
 
-void SetMapArrowsHidden(MapArrows *a, u8 b) {
-    a->mHidden = b;
+void SetMapArrowsHidden(MapArrows *mapArrows, u8 hidden) {
+    mapArrows->mHidden = hidden;
 }
 
-u8 IsMapArrowsHidden(MapArrows *a) {
-    return a->mHidden;
+u8 IsMapArrowsHidden(MapArrows *mapArrows) {
+    return mapArrows->mHidden;
 }
 
 const DragonFireEntry *GetDragonFireEntries71() {

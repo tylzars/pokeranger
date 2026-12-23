@@ -207,7 +207,7 @@ struct Yakumono : public Character {
     virtual void UpdateAnim();
     virtual void DrawCharacter();
     virtual void Draw();
-    virtual BOOL TryTouch(s32 a, s32 b);
+    virtual BOOL TryTouch(s32 playerIndex, s32 mode);
     virtual Vec3 GetEffectOffset();
     virtual void func_v2(CollCommon *a);
     virtual void ApplyHitArea(HitArea *area);

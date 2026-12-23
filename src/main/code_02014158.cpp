@@ -34,8 +34,8 @@ static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
 }
 
 // Turns the pad keys or the stylus position into this call's move.
-void PlayerPad::func_v2(Character *a) {
-    Character *p = a;
+void PlayerPad::func_v2(Character *owner) {
+    Character *character = owner;
     ScreenPoint screenPosCopy;
     ScreenPoint screenPos;
     Vec3 direction;
@@ -48,37 +48,37 @@ void PlayerPad::func_v2(Character *a) {
     s32 length;
     s32 i;
     Unk02001af4 *keys;
-    s32 k;
+    BOOL isKeyActive;
     Map *map;
     ScreenPoint *screenPosPtr;
     u16 touchY;
     SetVec(&direction, 0, 0, 0);
     pressed = GetPressedKeys(GetPlayerKeyState(this)) & 0x4000;
     keys = GetPlayerKeyState(this);
-    k = (GetPressedKeys(keys) & GetUpKeyMask(keys)) != 0;
-    pressed |= (k) ? (0x40) : (0);
+    isKeyActive = (GetPressedKeys(keys) & GetUpKeyMask(keys)) != 0;
+    pressed |= (isKeyActive) ? (0x40) : (0);
     keys = GetPlayerKeyState(this);
-    k = (GetPressedKeys(keys) & GetDownKeyMask(keys)) != 0;
-    pressed |= (k) ? (0x80) : (0);
+    isKeyActive = (GetPressedKeys(keys) & GetDownKeyMask(keys)) != 0;
+    pressed |= (isKeyActive) ? (0x80) : (0);
     keys = GetPlayerKeyState(this);
-    k = (GetPressedKeys(keys) & GetLeftKeyMask(keys)) != 0;
-    pressed |= (k) ? (0x20) : (0);
+    isKeyActive = (GetPressedKeys(keys) & GetLeftKeyMask(keys)) != 0;
+    pressed |= (isKeyActive) ? (0x20) : (0);
     keys = GetPlayerKeyState(this);
-    k = (GetPressedKeys(keys) & GetRightKeyMask(keys)) != 0;
-    pressed |= (k) ? (0x10) : (0);
+    isKeyActive = (GetPressedKeys(keys) & GetRightKeyMask(keys)) != 0;
+    pressed |= (isKeyActive) ? (0x10) : (0);
     held = GetHeldKeys(GetPlayerKeyState(this)) & 0x4000;
     keys = GetPlayerKeyState(this);
-    k = (GetHeldKeys(keys) & GetUpKeyMask(keys)) != 0;
-    held |= (k) ? (0x40) : (0);
+    isKeyActive = (GetHeldKeys(keys) & GetUpKeyMask(keys)) != 0;
+    held |= (isKeyActive) ? (0x40) : (0);
     keys = GetPlayerKeyState(this);
-    k = (GetHeldKeys(keys) & GetDownKeyMask(keys)) != 0;
-    held |= (k) ? (0x80) : (0);
+    isKeyActive = (GetHeldKeys(keys) & GetDownKeyMask(keys)) != 0;
+    held |= (isKeyActive) ? (0x80) : (0);
     keys = GetPlayerKeyState(this);
-    k = (GetHeldKeys(keys) & GetLeftKeyMask(keys)) != 0;
-    held |= (k) ? (0x20) : (0);
+    isKeyActive = (GetHeldKeys(keys) & GetLeftKeyMask(keys)) != 0;
+    held |= (isKeyActive) ? (0x20) : (0);
     keys = GetPlayerKeyState(this);
-    k = (GetHeldKeys(keys) & GetRightKeyMask(keys)) != 0;
-    held |= (k) ? (0x10) : (0);
+    isKeyActive = (GetHeldKeys(keys) & GetRightKeyMask(keys)) != 0;
+    held |= (isKeyActive) ? (0x10) : (0);
     mSteeredByTouch = FALSE;
     if (held != 0 && (mIgnoresHeldDirections != 0 || (held & 0xf0) == 0)) {
         if (mPrevHeldKeys == 0 && (pressed & held) == 0) {
@@ -98,9 +98,9 @@ void PlayerPad::func_v2(Character *a) {
         held = 0;
     }
     if ((held & 0x4000) != 0) {
-        map = p->mAccessMap;
+        map = character->mAccessMap;
         if (map != NULL) {
-            Vec3 *r = p->GetPosition();
+            Vec3 *r = character->GetPosition();
             screenY = r->z - map->mLookAtInMap.z - map->mOrigin.z >> 9;
             screenX = r->y - map->mLookAtInMap.y - map->mOrigin.y >> 9;
             screenY = screenY - screenX;

@@ -9,5 +9,5 @@ extern const DragonFireEntry gDragonFireEntries71[];
 
 s32 GetDragonFireEntryCount71();
 const DragonFireEntry *GetDragonFireEntries71();
-u8 IsMapArrowsHidden(MapArrows *a);
-void SetMapArrowsHidden(MapArrows *a, u8 b);
+u8 IsMapArrowsHidden(MapArrows *mapArrows);
+void SetMapArrowsHidden(MapArrows *mapArrows, u8 hidden);

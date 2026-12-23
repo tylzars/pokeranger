@@ -807,7 +807,7 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s
     s32 zero = 0;
     s32 baseParked = 0;
     s32 pointParked = 0;
-    s32 z2 = 0;
+    s32 topPointAnim = 0;
 
     count = view->mHpMax;
     if (count > HP_GAUGE_POINT_COUNT) {
@@ -840,7 +840,7 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s
         if (i >= barHp) {
             EmptyHpPoint(view->mPointObjs[i], view->mDropping, gradual);
         } else if (i == topIndex) {
-            FillHpPoint(view->mPointObjs[i], z2, gradual);
+            FillHpPoint(view->mPointObjs[i], topPointAnim, gradual);
         } else {
             FillHpPoint(view->mPointObjs[i], 3, gradual);
         }

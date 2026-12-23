@@ -1421,31 +1421,31 @@ void CommuScrollBarCtrl::InitArrows() {
     }
 }
 
-void CommuScrollBarCtrl::SetParked(s32 a) {
-    SetTouchObjParked(mArrowObjs[0], a);
-    if (a == 1) {
-        SetTouchObjParked(mArrowObjs[1], a);
-        SetTouchObjParked(mArrowObjs[2], a);
+void CommuScrollBarCtrl::SetParked(s32 parked) {
+    SetTouchObjParked(mArrowObjs[0], parked);
+    if (parked == 1) {
+        SetTouchObjParked(mArrowObjs[1], parked);
+        SetTouchObjParked(mArrowObjs[2], parked);
     }
-    SetTouchObjParked(mArrowObjs[3], a);
-    mUnk_19 = a == 0 ? TRUE : FALSE;
+    SetTouchObjParked(mArrowObjs[3], parked);
+    mUnk_19 = parked == 0 ? TRUE : FALSE;
 }
 
 void CommuScrollBarCtrl::RefreshKnob() {
     SetObjPosition(mArrowObjs[0], 240, mUnk_15 * 73 / mUnk_14 + 50);
 }
 
-s32 CommuScrollBarCtrl::GetInput(s32 a, s32 b) {
+s32 CommuScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
-        if (IsPointInTouchArea(mArrowObjs[0], a, b) != 0) {
+        if (IsPointInTouchArea(mArrowObjs[0], touchX, touchY) != 0) {
             return 0;
         }
     }
     if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
-            if (IsPointInTouchArea(mArrowObjs[i], a, b) != 0) {
+            if (IsPointInTouchArea(mArrowObjs[i], touchX, touchY) != 0) {
                 mUnk_1a = 1;
                 return i;
             }
@@ -1470,12 +1470,12 @@ s32 CommuScrollBarCtrl::GetInput(s32 a, s32 b) {
     return -1;
 }
 
-s32 CommuScrollBarCtrl::GetDraggedScroll(u32 a, u32 b) {
+s32 CommuScrollBarCtrl::GetDraggedScroll(u32 touchX, u32 touchY) {
     if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) ||
         (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mInput) & 0x4000) != 0)) {
-        if (IsPointInTouchArea(mArrowObjs[3], a, b) != 0) {
+        if (IsPointInTouchArea(mArrowObjs[3], touchX, touchY) != 0) {
             mUnk_1b = 1;
-            return func_0208db44(this, b, 42, 115);
+            return func_0208db44(this, touchY, 42, 115);
         }
         mUnk_1b = 0;
     }

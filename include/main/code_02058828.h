@@ -73,8 +73,8 @@ public:
     virtual void UpdateAnim();
     virtual void DrawCharacter();
     virtual void UpdateTouchArea();
-    virtual BOOL TryTouch(s32 a, s32 b);
-    virtual void func_v2(CollCommon *b);
+    virtual BOOL TryTouch(s32 playerIndex, s32 mode);
+    virtual void func_v2(CollCommon *other);
     Item *GetNextItem();
 
     /* 480 */ MapItemList *mList;

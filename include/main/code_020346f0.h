@@ -167,7 +167,7 @@ public:
     virtual void SetState107();
     virtual void SetState102AtObject(Character *object);
     virtual void SetState103WithTarget(Character *object, Vec3 *position);
-    virtual BOOL TryTouch(s32 a, s32 b);
+    virtual BOOL TryTouch(s32 playerIndex, s32 mode);
     virtual void RunTowardHitSource(HitArea *area, Character *source);
     virtual BOOL StartRiseAwayState(Character *target);
     virtual BOOL TryStartTalkOrScript(s32 playerIndex);

@@ -145,7 +145,7 @@ public:
     virtual void AddToListStart();
     virtual void AddToListEnd();
     virtual void RemoveFromList();
-    virtual void AddToListBefore(ObjLink *a);
+    virtual void AddToListBefore(ObjLink *link);
 
     /* 04 */ ObjLink *mPrevLink;
     /* 08 */ ObjLink *mNextLink;

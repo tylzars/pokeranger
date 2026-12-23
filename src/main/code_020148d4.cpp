@@ -3263,42 +3263,42 @@ u32 GetDeliveryMissionPlaceId(GameData *game, s32 missionId) {
     return game->mDeliveryMissions.mEntries[entryIndex].mPlaceId;
 }
 
-BOOL IsRengerNetUnlocked(GameData *a) {
-    return (a->mUnlockFlags & 1) > 0 ? TRUE : FALSE;
+BOOL IsRengerNetUnlocked(GameData *gameData) {
+    return (gameData->mUnlockFlags & 1) > 0 ? TRUE : FALSE;
 }
 
-void SetRengerNetUnlocked(GameData *a, s32 b) {
-    if (b != 0) {
-        a->mUnlockFlags |= 1;
+void SetRengerNetUnlocked(GameData *gameData, s32 isUnlocked) {
+    if (isUnlocked != 0) {
+        gameData->mUnlockFlags |= 1;
     } else {
-        a->mUnlockFlags &= ~1;
+        gameData->mUnlockFlags &= ~1;
     }
 }
 
-BOOL IsPasswordUnlocked(GameData *a) {
-    if ((a->mUnlockFlags & 2) > 0) {
+BOOL IsPasswordUnlocked(GameData *gameData) {
+    if ((gameData->mUnlockFlags & 2) > 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void SetPasswordUnlocked(GameData *a, s32 b) {
-    if (b != 0) {
-        a->mUnlockFlags |= 2;
+void SetPasswordUnlocked(GameData *gameData, s32 isUnlocked) {
+    if (isUnlocked != 0) {
+        gameData->mUnlockFlags |= 2;
     } else {
-        a->mUnlockFlags &= ~2;
+        gameData->mUnlockFlags &= ~2;
     }
 }
 
-void GetStampDate(GameData *a, u32 *b, s32 *c, u32 *d, s32 *e) {
-    *b = a->mStampYear;
-    *c = a->mStampMonth;
-    *d = a->mStampDay;
-    *e = a->mStampWeekday;
+void GetStampDate(GameData *gameData, u32 *year, s32 *month, u32 *day, s32 *weekday) {
+    *year = gameData->mStampYear;
+    *month = gameData->mStampMonth;
+    *day = gameData->mStampDay;
+    *weekday = gameData->mStampWeekday;
 }
 
-void ClearStampState(GameData *a) {
-    a->mStampState = STAMP_STATE_NONE;
+void ClearStampState(GameData *gameData) {
+    gameData->mStampState = STAMP_STATE_NONE;
 }
 
 void SetStampDate(GameData *gameData) {
@@ -3317,8 +3317,8 @@ void SetStampDate(GameData *gameData) {
     }
 }
 
-void SetStampSent(GameData *a) {
-    a->mStampState = STAMP_STATE_SENT;
+void SetStampSent(GameData *gameData) {
+    gameData->mStampState = STAMP_STATE_SENT;
 }
 
 // TRUE with no stamp yet, or with the state the password save set.
@@ -3331,28 +3331,28 @@ BOOL IsStampUndated(GameData *gameData) {
     return isUndated;
 }
 
-BOOL IsStampDated(GameData *a) {
-    if (a->mStampState == STAMP_STATE_DATED) {
+BOOL IsStampDated(GameData *gameData) {
+    if (gameData->mStampState == STAMP_STATE_DATED) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsStampSent(GameData *a) {
-    if (a->mStampState == STAMP_STATE_SENT) {
+BOOL IsStampSent(GameData *gameData) {
+    if (gameData->mStampState == STAMP_STATE_SENT) {
         return TRUE;
     }
     return FALSE;
 }
 
-void SetStampStateByPassword(GameData *a) {
-    if (a->mStampState == STAMP_STATE_NONE) {
-        a->mStampState = STAMP_STATE_PASSWORD;
+void SetStampStateByPassword(GameData *gameData) {
+    if (gameData->mStampState == STAMP_STATE_NONE) {
+        gameData->mStampState = STAMP_STATE_PASSWORD;
     }
 }
 
-BOOL IsStampStateSet(GameData *a) {
-    if (a->mStampState != STAMP_STATE_NONE) {
+BOOL IsStampStateSet(GameData *gameData) {
+    if (gameData->mStampState != STAMP_STATE_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -3544,7 +3544,7 @@ void IncrementPendingCount(GameData *gameData) {
     gameData->mPendingCount++;
 }
 
-void NopTrailPointConstructor(void *a) {}
+void NopTrailPointConstructor(void *point) {}
 
 Party *ConstructParty(Party *party) {
     PartyMember *member = party->mMembers;
@@ -3635,15 +3635,15 @@ GameData::~GameData() {
     __cxa_vec_cleanup(mParties, 1, 0x1340, (void (*)(void *)) DestructParty);
 }
 
-void NopTrailPointDestructor(void *a) {}
+void NopTrailPointDestructor(void *point) {}
 
 Party *DestructParty(Party *party) {
     __cxa_vec_cleanup(party->mTrail, 0x40, 0x24, NopTrailPointDestructor);
     return party;
 }
 
-s32 ComputeLineLengthLimit(LevelRow *a) {
-    return a->mLineLength * 43 / 100;
+s32 ComputeLineLengthLimit(LevelRow *levelRow) {
+    return levelRow->mLineLength * 43 / 100;
 }
 
 BOOL GameData::IsSaveLoadedWithStatZero() {

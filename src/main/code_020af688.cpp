@@ -414,14 +414,14 @@ void Item::DrawCharacter() {
     }
 }
 
-void Item::func_v2(CollCommon *b) {
-    if (b->mKindBits == 1) {
-        PickUpItem(this, (Player *) b->mOwner);
+void Item::func_v2(CollCommon *other) {
+    if (other->mKindBits == 1) {
+        PickUpItem(this, (Player *) other->mOwner);
     }
 }
 
-BOOL Item::TryTouch(s32 a, s32 b) {
-    Character::TryTouch(a, b);
+BOOL Item::TryTouch(s32 playerIndex, s32 mode) {
+    Character::TryTouch(playerIndex, mode);
     return TRUE;
 }
 

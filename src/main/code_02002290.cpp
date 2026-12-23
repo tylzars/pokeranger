@@ -7,11 +7,11 @@ BOOL Character::HasTargetPoint() {
     return FALSE;
 }
 
-Vec3 Character::GetReactionPointOffset(s32 a) {
+Vec3 Character::GetReactionPointOffset(s32 listId) {
     return *GetPosition();
 }
 
-Vec3 Character::GetReactionPoint(s32 a) {
+Vec3 Character::GetReactionPoint(s32 listId) {
     return *GetPosition();
 }
 
@@ -33,7 +33,7 @@ u32 Character::GetLineType() {
     return 0;
 }
 
-s32 Character::GetReactionValue(s32 a) {
+s32 Character::GetReactionValue(s32 listId) {
     return 0;
 }
 
@@ -53,11 +53,11 @@ BOOL Character::StartForcedLeave() {
     return TRUE;
 }
 
-BOOL Character::TryStartReaction(s32 a, s32 b, s32 c) {
+BOOL Character::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
     return FALSE;
 }
 
-s32 Character::CheckRequirement(s32 a, u32 b, s32 c) {
+s32 Character::CheckRequirement(s32 entryId, u32 amount, s32 includeSingle) {
     return 0;
 }
 
@@ -101,7 +101,7 @@ s32 Character::TryEnterState(s32 state) {
     return 0;
 }
 
-void Character::SetCharacterPartyIndex(s32 a) {}
+void Character::SetCharacterPartyIndex(s32 partyIndex) {}
 
 s32 Character::GetCharacterPartyIndex() {
     return 1;

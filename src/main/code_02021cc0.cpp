@@ -889,7 +889,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
 
 void Map::ApplyLineHitPenalty() {}
 
-void Map::StartDamageEffect(s32 a) {}
+void Map::StartDamageEffect(s32 level) {}
 
 void Map::ApplyLineBreakPenalty() {}
 

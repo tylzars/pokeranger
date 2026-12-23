@@ -22,11 +22,11 @@ BOOL Pokemon::HasEnteredState115() {
     return FALSE;
 }
 
-void ModeBase::func_v112(s32 b, s32 c, Character *d, u8 e) {}
+void ModeBase::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {}
 
-void ModeMgr::func_v112(s32 b, s32 c, Character *d, u8 e) {
+void ModeMgr::func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority) {
     if (mCurrentMode != 0) {
-        mCurrentMode->func_v112(b, c, d, e);
+        mCurrentMode->func_v112(playerIndex, script, owner, lowPriority);
     }
 }
 

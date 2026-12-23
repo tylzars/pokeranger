@@ -16,8 +16,8 @@
 
 #pragma thumb on
 
-static inline u32 GetTrialFileBytes(CompressibleFile *file, s32 n) {
-    return GetFileDataSize(file) * n;
+static inline u32 GetTrialFileBytes(CompressibleFile *file, s32 fileCount) {
+    return GetFileDataSize(file) * fileCount;
 }
 
 static inline BOOL IsTrialFileOpen(CompressibleFile *compressibleFile) {

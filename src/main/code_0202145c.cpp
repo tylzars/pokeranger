@@ -2,6 +2,6 @@
 
 #pragma thumb on
 
-void Map::AddCapture(Character *a, s32 b) {}
+void Map::AddCapture(Character *character, s32 capturedCount) {}
 
 #pragma thumb off

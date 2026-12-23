@@ -201,7 +201,7 @@ public:
     virtual s32 IsPointOnCaptureMenu(s32 a, s32 b);
     virtual void StartScreenTelop(s32 a, s32 b);
     virtual BOOL IsScreenTelopDone();
-    virtual MapCamera *GetCamera(s32 a);
+    virtual MapCamera *GetCamera(s32 playerIndex);
     virtual void ResetCameraToPlayer(s32 a, s32 b);
     virtual BOOL RequestSave(s32 b, s32 c);
     virtual BOOL IsSaveDone();
@@ -211,18 +211,18 @@ public:
     virtual void SetTouchDragDisabled(bool a);
     virtual void SetMessagesDisabled(bool a);
     virtual void SetMessageCharacter(Character *a);
-    virtual void SetHpGaugeEnabled(u8 a);
+    virtual void SetHpGaugeEnabled(u8 enabled);
     virtual void SetHpGaugeShowNowRequested(bool a);
     virtual void SetMenuSaveEnabled(bool a);
     virtual u8 IsMenuSaveEnabled();
     virtual void AddHealAmount(s32 a, s32 b, bool c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
-    virtual void StartScriptThread(s32 b, s32 c, Character *d);
-    virtual void func_v112(s32 b, s32 c, Character *d, u8 e);
+    virtual void StartScriptThread(s32 playerIndex, s32 script, Character *owner);
+    virtual void func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
     virtual BOOL RequestMenu(s32 b, s32 c, s32 d, s32 e);
     virtual s32 GetReleaseCount(s32 b);
-    virtual void RequestRecall(s32 b);
+    virtual void RequestRecall(s32 playerIndex);
 
     /* 04 */ s32 mSoundSeqId;
 };
@@ -498,7 +498,7 @@ public:
     virtual s32 IsPointOnCaptureMenu(s32 a, s32 b);
     virtual void StartScreenTelop(s32 a, s32 b);
     virtual BOOL IsScreenTelopDone();
-    virtual MapCamera *GetCamera(s32 a);
+    virtual MapCamera *GetCamera(s32 playerIndex);
     virtual void ResetCameraToPlayer(s32 a, s32 b);
     virtual BOOL RequestSave(s32 b, s32 c);
     virtual BOOL IsSaveDone();
@@ -516,7 +516,7 @@ public:
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
     virtual void StartScriptThread(s32 b, s32 c, Character *d);
-    virtual void func_v112(s32 b, s32 c, Character *d, u8 e);
+    virtual void func_v112(s32 playerIndex, s32 script, Character *owner, u8 lowPriority);
     virtual BOOL RequestMenu(s32 b, s32 c, s32 d, s32 e);
     virtual s32 GetReleaseCount(s32 b);
     virtual void RequestRecall(s32 b);

@@ -196,8 +196,8 @@ Vec3 Yakumono::GetTargetPoint() {
     return position;
 }
 
-BOOL Yakumono::TryTouch(s32 a, s32 b) {
-    Character::TryTouch(a, b);
+BOOL Yakumono::TryTouch(s32 playerIndex, s32 mode) {
+    Character::TryTouch(playerIndex, mode);
     return TRUE;
 }
 

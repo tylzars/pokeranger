@@ -27,7 +27,7 @@ s32 ControlClear::func_v3() {
     return 0;
 }
 
-void ControlClear::func_v2(Character *a) {}
+void ControlClear::func_v2(Character *owner) {}
 
 s32 GetCharacterClearObjDescs() {
     return 0;
@@ -41,7 +41,7 @@ s32 ScriptControlWait::func_v3() {
     return 0;
 }
 
-void ScriptControlWait::func_v2(Character *a) {}
+void ScriptControlWait::func_v2(Character *owner) {}
 
 s32 ScriptControlWait::GetScriptControlId() {
     return 0x8000;
@@ -55,13 +55,13 @@ s32 ControlWait::func_v3() {
     return 0;
 }
 
-void ControlWait::func_v2(Character *a) {}
+void ControlWait::func_v2(Character *owner) {}
 
 CharacterHandleKey::~CharacterHandleKey() {
     mSerial = 0;
 }
 
-s32 TPTarget::TryTouch(s32 a, s32 b) {
+s32 TPTarget::TryTouch(s32 playerIndex, s32 mode) {
     return 0;
 }
 

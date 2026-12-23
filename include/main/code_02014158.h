@@ -17,7 +17,7 @@ public:
           mKeepHeldInput(0), mUnk_1c(0), mCountedKeys(0), mKeyChangeTimer(0), mKeyChangeCount(0), mUnk_28(1),
           mFollowMoving(0), mUnk_2a(0), mUnk_2b(0), mUnk_40(0) {}
     inline virtual ~PlayerPad();
-    virtual void func_v2(Character *a);
+    virtual void func_v2(Character *owner);
     virtual s32 func_v3();
     virtual s32 func_v4();
     virtual BOOL IsDone();

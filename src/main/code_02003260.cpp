@@ -84,10 +84,10 @@ void SetCharacterAnimPaused(Character *character, s32 paused) {
     }
 }
 
-s32 SetCharacterAnim(Character *character, u32 b, s32 force) {
+s32 SetCharacterAnim(Character *character, u32 facing, s32 force) {
     if ((character->mCharacterFlags & 0x800) != 0 || force != 0) {
-        SetAnim(&character->mAnim, character->mData, b);
-        character->mFacing = b;
+        SetAnim(&character->mAnim, character->mData, facing);
+        character->mFacing = facing;
         character->mAnimWritten = 1;
     }
     return 1;

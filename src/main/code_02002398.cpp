@@ -71,7 +71,7 @@ void UpdateOutlinePalettes(CharacterMgr *mgr) {
     }
 }
 
-void Character::func_v2(CollCommon *a) {}
+void Character::func_v2(CollCommon *other) {}
 
 Vec3 *Character::GetShapePosition() {
     return &mCollisionPos;
@@ -99,7 +99,7 @@ s32 CollCommon::CanCollideWithPlayer() {
 
 void TPTarget::UpdateTouchArea() {}
 
-s32 TPTarget::func_v4(s32 a, s32 b) {
+s32 TPTarget::func_v4(s32 touchX, s32 touchY) {
     return 0;
 }
 
@@ -107,8 +107,8 @@ Character *TPTargetCharacter::func_v3() {
     return mTouchOwner;
 }
 
-void TPTargetCharacter::func_v2(Character *a) {
-    mTouchOwner = a;
+void TPTargetCharacter::func_v2(Character *owner) {
+    mTouchOwner = owner;
 }
 
 BOOL Character::IsBusy() {
@@ -129,7 +129,7 @@ s32 Character::GetMemberIndex() {
     return mMemberIndex;
 }
 
-void Character::StopCaptureReaction(s32 a) {}
+void Character::StopCaptureReaction(s32 captureResult) {}
 
 void Character::StartCaptureReaction() {}
 
@@ -139,7 +139,7 @@ s32 Character::func_020024dc() {
     return 1;
 }
 
-s32 Character::StartLaunchToward(Vec3 *a) {
+s32 Character::StartLaunchToward(Vec3 *goal) {
     return 0;
 }
 
@@ -155,7 +155,7 @@ s32 Character::EndStateHold(Character *character) {
     return 0;
 }
 
-s32 Character::EndStateHoldAndRemove(Character *a) {
+s32 Character::EndStateHoldAndRemove(Character *character) {
     return 0;
 }
 
@@ -167,7 +167,7 @@ s32 Character::HoldInState13() {
     return 0;
 }
 
-s32 Character::RequestSpawnMapChange(s32 a) {
+s32 Character::RequestSpawnMapChange(s32 spawnId) {
     return 0;
 }
 
@@ -251,7 +251,7 @@ s32 Character::GetHelpDoneScriptId() {
     return 0;
 }
 
-void Character::SetHelpDoneScriptId(s32 a) {}
+void Character::SetHelpDoneScriptId(s32 scriptId) {}
 
 void Character::SetAnimUpdatesEnabled(s32 isSet) {
     if (isSet != 0) {

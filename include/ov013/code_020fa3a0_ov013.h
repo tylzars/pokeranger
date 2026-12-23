@@ -177,11 +177,11 @@ public:
     CommuScrollBarCtrl(s32 a);
     ~CommuScrollBarCtrl();
     virtual void InitArrows();
-    virtual void SetParked(s32 a);
-    virtual void UpdateParts(s32 a, s32 b);
+    virtual void SetParked(s32 parked);
+    virtual void UpdateParts(s32 input, s32 touchY);
     virtual void RefreshKnob();
-    virtual s32 GetInput(s32 a, s32 b);
-    virtual s32 GetDraggedScroll(u32 a, u32 b);
+    virtual s32 GetInput(s32 touchX, s32 touchY);
+    virtual s32 GetDraggedScroll(u32 touchX, u32 touchY);
 
     /* 1c */ void *mFile;
     /* 20 */ CommuArrowObj *mArrowObjs[4];
