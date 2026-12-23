@@ -81,7 +81,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     mStateFrames = 0;
     mFlashes = 1;
     mMadeForCollector = 0;
-    mCollector.mCharacter = 0;
+    mCollector.mCharacter = NULL;
     mRiseVelocity = 0;
     mRiseOffset = 0;
     if (map != NULL) {
@@ -564,16 +564,16 @@ s32 Item::GetCharacterId() {
     return mItemId;
 }
 
-Unk020af558A::Unk020af558A() {
+EffectOrbit::EffectOrbit() {
     mOrbitFrames = 0;
     mCount = 0;
 }
 
-Unk020af558A::~Unk020af558A() {
+EffectOrbit::~EffectOrbit() {
     StopEffectOrbit(this);
 }
 
-void UpdateEffectOrbit(Unk020af558A *orbit) {
+void UpdateEffectOrbit(EffectOrbit *orbit) {
     s32 frame = orbit->mOrbitFrames;
     s32 remaining;
     s32 scale;
@@ -674,7 +674,7 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
     orbit->mOrbitFrames = orbit->mOrbitFrames + 1;
 }
 
-void StartEffectOrbit(Unk020af558A *orbit, Character *character, u32 count) {
+void StartEffectOrbit(EffectOrbit *orbit, Character *character, u32 count) {
     u32 i;
     s32 spawnArg;
     Unk0206a318C effect;
@@ -709,7 +709,7 @@ void StartEffectOrbit(Unk020af558A *orbit, Character *character, u32 count) {
     }
 }
 
-BOOL IsEffectOrbitFinished(Unk020af558A *orbit) {
+BOOL IsEffectOrbitFinished(EffectOrbit *orbit) {
     s16 count = orbit->mCount;
     if (count == 0) {
         return TRUE;
@@ -720,7 +720,7 @@ BOOL IsEffectOrbitFinished(Unk020af558A *orbit) {
     return FALSE;
 }
 
-BOOL IsEffectOrbitPast60Frames(Unk020af558A *orbit) {
+BOOL IsEffectOrbitPast60Frames(EffectOrbit *orbit) {
     if (IsEffectOrbitFinished(orbit)) {
         return TRUE;
     }
@@ -730,7 +730,7 @@ BOOL IsEffectOrbitPast60Frames(Unk020af558A *orbit) {
     return FALSE;
 }
 
-void StopEffectOrbit(Unk020af558A *orbit) {
+void StopEffectOrbit(EffectOrbit *orbit) {
     u32 i;
     EffectOrbitSlot *slot;
     for (i = 0; i < 20; i++) {

@@ -126,24 +126,24 @@ void SetKeyWaitObjParked(KeyWaitObj *obj, s32 parked);
 
 inline FontHolder::FontHolder() {
     gFontHolder = this;
-    mFont = 0;
+    mFont = NULL;
     FindOrLoadFont(&mFont, 0);
 }
 
 inline FontHolder::~FontHolder() {
     FontData *p = mFont;
-    if (p != 0) {
-        if (p != 0) {
-            if (p->mWidths != 0) {
+    if (p != NULL) {
+        if (p != NULL) {
+            if (p->mWidths != NULL) {
                 FreeBlock(p->mWidths);
             }
-            if (p->mGlyphs != 0) {
+            if (p->mGlyphs != NULL) {
                 FreeBlock(p->mGlyphs);
             }
             ::operator delete(p);
         }
     }
-    gFontHolder = 0;
+    gFontHolder = NULL;
 }
 
 #include "main/code_020b090c.h"
@@ -204,7 +204,7 @@ public:
     MsgWindowMgr();
     ~MsgWindowMgr();
 
-    /* 000 */ MessageTextReader mUnk_000;
+    /* 000 */ MessageTextReader mTextReader;
     /* 074 */ u8 pad_074[0x4b0];
     /* 524 */ FontHolder mFont;
     /* 528 */ u8 mClosesWindowOnKey;

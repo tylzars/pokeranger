@@ -73,7 +73,7 @@ struct Unk020346f0F {
     /* 0c */ u32 mPlayFrames;
 };
 
-struct Unk020346f0J {
+struct CompeResult {
     /* 00 */ u8 mCompeTimeUp;
     /* 01 */ u8 mCompeCancelled;
     /* 02 */ u8 mCompeKnockedOut;

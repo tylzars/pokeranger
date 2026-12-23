@@ -7082,10 +7082,10 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             Player *p = GetPlayerCharacter(GetFieldParty(gGameData, a->mPlayerIndex));
             s32 j = a->mStep;
             if (j == 0) {
-                Unk020af558A *q;
+                EffectOrbit *q;
                 a->mModeField->StopCurrentSoundSeq(120);
                 SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
-                q = new Unk020af558A;
+                q = new EffectOrbit;
                 a->mEffects = q;
                 StartEffectOrbit(a->mEffects, p, a->mEffectCount);
                 a->mStep = 1;
@@ -11297,7 +11297,7 @@ void ModeField::RequestTelop(s32 playerIndex, s32 b) {
     mPlayers[playerIndex]->RequestTelop(b);
 }
 
-Unk020346f0J *ModeField::GetCompeResult(s32 playerIndex) {
+CompeResult *ModeField::GetCompeResult(s32 playerIndex) {
     return &mPlayers[playerIndex]->mCompeResult;
 }
 

@@ -23,7 +23,7 @@
 
 #pragma thumb off
 
-static inline Map *func_02091160_inline(Yakumono *yakumono) {
+static inline Map *FindRestoreYakumonoMap(Yakumono *yakumono) {
     MapMgr *mapMgr = gMapMgr;
     Vec3 *position = yakumono->GetPosition();
     s32 i;
@@ -45,7 +45,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1 && yakumono->mCellOverrides != NULL) {
         map = yakumono->MapAccess::mAccessMap;
         if (map == NULL) {
-            map = func_02091160_inline(yakumono);
+            map = FindRestoreYakumonoMap(yakumono);
         }
         for (cellOverride = yakumono->mCellOverrides; cellOverride != NULL; cellOverride = cellOverride->mNext) {
             cell.mCollision = cellOverride->mCol;

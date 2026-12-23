@@ -57,7 +57,7 @@ ScriptThread *AppendListNode(void *mgr, NodeList *list, ScriptThread *node);
 
 struct ThreadOwnerRef : public CharacterHandle {
     ThreadOwnerRef() {
-        mCharacter = 0;
+        mCharacter = NULL;
     }
 };
 
@@ -69,7 +69,7 @@ struct ScriptThread {
           mMoveInputY(0) {
         mMessageWidth = 0;
         mMessageLines = 0;
-        mMessageWindow = 0;
+        mMessageWindow = NULL;
         mMessagePosition = 0xff;
     }
 

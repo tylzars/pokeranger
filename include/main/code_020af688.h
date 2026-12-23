@@ -34,9 +34,9 @@ struct EffectOrbitCharacterHandle : public CharacterHandle {
 };
 
 // Effects that appear around a character one after another, circle it and close in on it.
-struct Unk020af558A {
-    Unk020af558A();
-    ~Unk020af558A();
+struct EffectOrbit {
+    EffectOrbit();
+    ~EffectOrbit();
 
     /* 00 */ EffectOrbitSlot mSlots[20];
     /* a0 */ EffectOrbitCharacterHandle mCharacter;
@@ -47,11 +47,11 @@ struct Unk020af558A {
     /* c0 */ u32 mSpiralEndFrame;
 };
 
-void StopEffectOrbit(Unk020af558A *orbit);
-BOOL IsEffectOrbitPast60Frames(Unk020af558A *orbit);
-BOOL IsEffectOrbitFinished(Unk020af558A *orbit);
-void StartEffectOrbit(Unk020af558A *orbit, Character *character, u32 count);
-void UpdateEffectOrbit(Unk020af558A *orbit);
+void StopEffectOrbit(EffectOrbit *orbit);
+BOOL IsEffectOrbitPast60Frames(EffectOrbit *orbit);
+BOOL IsEffectOrbitFinished(EffectOrbit *orbit);
+void StartEffectOrbit(EffectOrbit *orbit, Character *character, u32 count);
+void UpdateEffectOrbit(EffectOrbit *orbit);
 void UpdateItemFlash(MapItemList *list);
 void DrawAllItems(MapItemList *list);
 void AnimateAllItems(MapItemList *list);

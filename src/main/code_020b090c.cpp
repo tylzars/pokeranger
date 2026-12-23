@@ -57,7 +57,7 @@ MessageTextReader::MessageTextReader(s32 bufferSize) {
 }
 
 MessageTextReader::~MessageTextReader() {
-    gMessageTextReader = 0;
+    gMessageTextReader = NULL;
     FreeBlock(mTextBuffer);
 }
 

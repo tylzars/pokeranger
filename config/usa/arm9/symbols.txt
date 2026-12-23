@@ -4806,7 +4806,7 @@ _ZN13DemoPenHandle18StartDemoPenHandleEi kind:function(thumb,size=0xc) addr:0x02
 _ZN13DemoPenHandle19UpdateDemoPenHandleEv kind:function(thumb,size=0xc) addr:0x020aecc0
 _ZN7DemoPenD1Ev kind:function(thumb,size=0x14) addr:0x020aeccc weak
 _ZN8PtrTableD1Ev kind:function(thumb,size=0xc) addr:0x020aece0 weak
-_Z13func_020aececI12Unk020aef18H12Unk020aef18GET0_T_S3_S2_ kind:function(thumb,size=0x28) addr:0x020aecec weak
+_Z13func_020aececI12Unk020aef18H10ComDeleterET0_T_S3_S2_ kind:function(thumb,size=0x28) addr:0x020aecec weak
 _ZN8PtrTable13func_020aed14Ev kind:function(thumb,size=0xc) addr:0x020aed14 weak
 _ZN8PtrTable13func_020aed20Ev kind:function(thumb,size=0x6) addr:0x020aed20 weak
 _ZN13DemoPenHandleD1Ev kind:function(thumb,size=0x70) addr:0x020aed28
@@ -4836,13 +4836,13 @@ _ZN11Unk020af4c8ILb1EE7func_t9Ev kind:function(thumb,size=0x1c) addr:0x020af4c8 
 _ZN11Unk020af4e4IP3ComED1Ev kind:function(thumb,size=0x10) addr:0x020af4e4 weak
 _ZN11Unk020af4f4IP3ComED2Ev kind:function(thumb,size=0x26) addr:0x020af4f4 weak
 _ZN11Unk020af4f4IP3ComE7func_t7Ej12Unk020a9b4cG kind:function(thumb,size=0x3c) addr:0x020af51c weak
-_Z15StopEffectOrbitP12Unk020af558A kind:function(thumb,size=0x22) addr:0x020af558
-_Z25IsEffectOrbitPast60FramesP12Unk020af558A kind:function(thumb,size=0x20) addr:0x020af57c
-_Z21IsEffectOrbitFinishedP12Unk020af558A kind:function(thumb,size=0x2e) addr:0x020af59c
-_Z16StartEffectOrbitP12Unk020af558AP9Characterj kind:function(thumb,size=0xbc) addr:0x020af5cc
-_Z17UpdateEffectOrbitP12Unk020af558A kind:function(thumb,size=0x378) addr:0x020af688
-_ZN12Unk020af558AD1Ev kind:function(thumb,size=0x14) addr:0x020afa00
-_ZN12Unk020af558AC1Ev kind:function(thumb,size=0x34) addr:0x020afa14
+_Z15StopEffectOrbitP11EffectOrbit kind:function(thumb,size=0x22) addr:0x020af558
+_Z25IsEffectOrbitPast60FramesP11EffectOrbit kind:function(thumb,size=0x20) addr:0x020af57c
+_Z21IsEffectOrbitFinishedP11EffectOrbit kind:function(thumb,size=0x2e) addr:0x020af59c
+_Z16StartEffectOrbitP11EffectOrbitP9Characterj kind:function(thumb,size=0xbc) addr:0x020af5cc
+_Z17UpdateEffectOrbitP11EffectOrbit kind:function(thumb,size=0x378) addr:0x020af688
+_ZN11EffectOrbitD1Ev kind:function(thumb,size=0x14) addr:0x020afa00
+_ZN11EffectOrbitC1Ev kind:function(thumb,size=0x34) addr:0x020afa14
 _ZN4Item14GetCharacterIdEv kind:function(thumb,size=0xc) addr:0x020afa48
 _ZN4Item11GetNoInKindEv kind:function(thumb,size=0xc) addr:0x020afa54
 _ZN4Item12GetSpeciesNoEv kind:function(thumb,size=0xc) addr:0x020afa60
@@ -8323,10 +8323,10 @@ _ZTI9DemoArrow kind:data(any) addr:0x020ef1e8 weak
 _ZZN9DemoArrowC1EvEs_0 kind:data(any) addr:0x020ef1f4 weak
 _ZZN9DemoArrowC1EvEs kind:data(any) addr:0x020ef204 weak
 @5126 kind:data(any) addr:0x020ef214 local
-_ZZN11Unk020a92d821func_020a92d8_inline3EvEs kind:data(any) addr:0x020ef228 weak
-_ZZN11Unk020a92d821func_020a92d8_inline4EvEs kind:data(any) addr:0x020ef234 weak
-_ZZN11Unk020a92d821func_020a92d8_inline5EvEs kind:data(any) addr:0x020ef23c weak
-_ZZN11Unk020a92d821func_020a92d8_inline6EvEs kind:data(any) addr:0x020ef244 weak
+_ZZN11Unk020a92d813GetTrialCountEvEs kind:data(any) addr:0x020ef228 weak
+_ZZN11Unk020a92d813GetTrialTableEvEs kind:data(any) addr:0x020ef234 weak
+_ZZN11Unk020a92d820GetTrialGroupEntriesEvEs kind:data(any) addr:0x020ef23c weak
+_ZZN11Unk020a92d820GetTrialGroupIdLimitEvEs kind:data(any) addr:0x020ef244 weak
 _ZTS3Com kind:data(any) addr:0x020ef254 weak
 _ZTS6ComArc kind:data(any) addr:0x020ef25c weak
 _ZTI3Com kind:data(any) addr:0x020ef264 weak

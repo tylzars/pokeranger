@@ -119,7 +119,7 @@ void Yakumono::func_020023b8() {
         case YAKUMONO_STATE_REACTION_3: {
             int c;
             AnimChannelCommand *p = mCommandRunner.mChannels[1].mCommand;
-            if (p == 0) {
+            if (p == NULL) {
                 c = 1;
             } else if (mCommandRunner.mChannels[1].mWaitTimer == -1) {
                 c = 1;

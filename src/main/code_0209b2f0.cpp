@@ -1014,7 +1014,7 @@ s32 ScriptThread::ScriptCloseMessage(s32 step) {
             SetAllCharacterGreenOutlines(gCharacterMgr, 0);
             return 1;
         }
-        mMessageWindow = 0;
+        mMessageWindow = NULL;
         return 3;
     }
     if (step == 0) {
@@ -1063,7 +1063,7 @@ s32 ScriptThread::ScriptShowMessage(s32 step) {
 s32 ScriptThread::ScriptCloseOwnMessage(s32 step) {
     if (step == 0) {
         mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
-        mMessageWindow = 0;
+        mMessageWindow = NULL;
         SetAllCharacterGreenOutlines(gCharacterMgr, 0);
         return 1;
     }
@@ -4956,7 +4956,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
     s32 i;
     switch (command) {
         case 0: {
-            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
+            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeTimeUp;
@@ -4968,7 +4968,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 1: {
-            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
+            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeScore;
@@ -5022,7 +5022,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             mStack[++mStackTop] = count;
             break;
         case 5: {
-            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
+            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeCancelled;
@@ -5034,7 +5034,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 6: {
-            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
+            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeKnockedOut;
@@ -5046,7 +5046,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 7: {
-            Unk020346f0J *q = gModeMgr->GetCompeResult(mPartyIndex);
+            CompeResult *q = gModeMgr->GetCompeResult(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mCompeCaptureCount;

@@ -142,7 +142,7 @@ struct DemoPenPoint : public Vec3 {
     }
 };
 
-struct Unk020aef18G {
+struct ComDeleter {
     void operator()(Com *a) const {
         delete a;
     }
@@ -166,7 +166,7 @@ public:
         SetObjParked(&mPen, 1);
     }
     ~DemoPenScript() {
-        func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), Unk020aef18G());
+        func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), ComDeleter());
     }
     void StartDemoPenScript(s32 demoId);
     void UpdateDemoPenScript();
@@ -222,7 +222,7 @@ void DemoPenScript::UpdateDemoPenScript() {
 }
 
 void DemoPenScript::StartDemoPenScript(s32 demoId) {
-    func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), Unk020aef18G());
+    func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), ComDeleter());
     mCommands.func_020aef80_inline();
     Unk020aef18E heapScope(&mHeap);
     mCommandFrames = 0;

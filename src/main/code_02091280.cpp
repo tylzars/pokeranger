@@ -446,7 +446,7 @@ BOOL IsYakumonoAnimFinished(Yakumono *yakumono) {
     return FALSE;
 }
 
-static inline Map *func_02091280_inline(Yakumono *yakumono) {
+static inline Map *FindOverrideYakumonoMap(Yakumono *yakumono) {
     MapMgr *mapMgr = gMapMgr;
     Vec3 *position = yakumono->GetPosition();
     s32 i;
@@ -470,7 +470,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1) {
         map = yakumono->MapAccess::mAccessMap;
         if (map == NULL) {
-            map = func_02091280_inline(yakumono);
+            map = FindOverrideYakumonoMap(yakumono);
         }
         if (yakumono->mCellOverrides == NULL) {
             Vec3 center = *yakumono->GetPosition();

@@ -9,7 +9,7 @@
 enum Unk0209b054C { Unk0209b054C_0 };
 #define MAP_POINT_ID_BASE 0x1000
 
-static inline Map *func_0209b054_inline(MapMgr *mapMgr, Unk0209b054C mapId) {
+static inline Map *FindMapPointMapById(MapMgr *mapMgr, Unk0209b054C mapId) {
     s32 i;
     for (i = 0; i < 4; i++) {
         Map *map = mapMgr->mMaps[i];
@@ -35,7 +35,7 @@ Vec3 GetMapPointPosition(ScriptMgr *mgr, s32 pointId) {
     mapMgr = gMapMgr;
     point = &mgr->mPoints[index];
     mapId = (Unk0209b054C) point->mMapId;
-    map = func_0209b054_inline(mapMgr, mapId);
+    map = FindMapPointMapById(mapMgr, mapId);
     if (map) {
         Vec3 origin;
         Vec3 mapPos = map->mOrigin;

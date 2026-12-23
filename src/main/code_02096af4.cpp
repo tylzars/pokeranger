@@ -319,7 +319,7 @@ FontData *FindOrLoadFont(FontData **fonts, s32 slot) {
 }
 
 MsgWindowMgr::MsgWindowMgr()
-    : mUnk_000(0x400), mFont(), mClosesWindowOnKey(0), mWindow(), mWindowKind(0), mCharsBlock(0), mPaletteBlock(0),
+    : mTextReader(0x400), mFont(), mClosesWindowOnKey(0), mWindow(), mWindowKind(0), mCharsBlock(0), mPaletteBlock(0),
       mWindowHead(0), mCloseDelayTimer(0), mScript(), mKeyWaitObj(0) {
     gMsgWindowMgr = this;
     mKeyWaitObj = new KeyWaitObj;

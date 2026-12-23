@@ -172,7 +172,7 @@ struct SaveDataView;
 struct GameData;
 class MapSnatch;
 
-struct Unk020af558A;
+struct EffectOrbit;
 class MapCamera;
 class EncountWipe;
 
@@ -458,7 +458,7 @@ struct FieldPlayer {
     /* 600 */ Yakumono *mSoloActionObject;
     /* 604 */ s32 mCompeTimer;
     /* 608 */ s32 mCompeScriptId;
-    /* 60c */ Unk020346f0J mCompeResult;
+    /* 60c */ CompeResult mCompeResult;
     /* 618 */ u8 mMissionClearTelopRequested;
     /* 619 */ u8 mTelopRequested;
     /* 61a */ u8 mItemRequested;
@@ -466,7 +466,7 @@ struct FieldPlayer {
     /* 61c */ u8 mEffectCount;
     /* 61d */ u8 pad_61d;
     /* 61e */ u16 mUnk_61e;
-    /* 620 */ Unk020af558A *mEffects;
+    /* 620 */ EffectOrbit *mEffects;
     /* 624 */ s32 mPrevHeading;
     /* 628 */ u16 mTelopCode;
     /* 62a */ u16 mTelopStep;
@@ -668,7 +668,7 @@ public:
     virtual CaptureResults *GetCaptureResult(s32 a);
     virtual BOOL RequestTrial(TrialParams *b);
     virtual Unk020346f0F *GetTrialResult(s32 a);
-    virtual Unk020346f0J *GetCompeResult(s32 a);
+    virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual BOOL IsTelopDone(s32 a);
     virtual void RequestMissionClearTelop(s32 a, s32 b);

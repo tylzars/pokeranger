@@ -52,7 +52,7 @@ struct SaveData;
 struct TrialParams;
 struct Unk020346f0F;
 struct CaptureResults;
-struct Unk020346f0J;
+struct CompeResult;
 class MapCamera;
 class Pokemon;
 struct ModeBank;
@@ -164,7 +164,7 @@ public:
     virtual CaptureResults *GetCaptureResult(s32 a);
     virtual BOOL RequestTrial(TrialParams *b);
     virtual Unk020346f0F *GetTrialResult(s32 a);
-    virtual Unk020346f0J *GetCompeResult(s32 a);
+    virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual BOOL IsTelopDone(s32 a);
     virtual void RequestMissionClearTelop(s32 a, s32 b);
@@ -461,7 +461,7 @@ public:
     virtual CaptureResults *GetCaptureResult(s32 a);
     virtual BOOL RequestTrial(TrialParams *b);
     virtual Unk020346f0F *GetTrialResult(s32 a);
-    virtual Unk020346f0J *GetCompeResult(s32 a);
+    virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual BOOL IsTelopDone(s32 a);
     virtual void RequestMissionClearTelop(s32 a, s32 b);

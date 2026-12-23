@@ -25,19 +25,19 @@ static inline BOOL IsTrialFileOpen(CompressibleFile *compressibleFile) {
 }
 
 struct Unk020a92d8 : DataFile {
-    s32 func_020a92d8_inline3() {
+    s32 GetTrialCount() {
         return *(s32 *) FindDataFileEntry(this, "trial_max");
     }
 
-    TrialTableEntry *func_020a92d8_inline4() {
+    TrialTableEntry *GetTrialTable() {
         return (TrialTableEntry *) FindDataFileEntry(this, "table");
     }
 
-    TrialGroupEntry *func_020a92d8_inline5() {
+    TrialGroupEntry *GetTrialGroupEntries() {
         return (TrialGroupEntry *) FindDataFileEntry(this, "group");
     }
 
-    s32 func_020a92d8_inline6() {
+    s32 GetTrialGroupIdLimit() {
         return *(s32 *) FindDataFileEntry(this, "trial_group_max");
     }
 };
@@ -61,10 +61,10 @@ TrialData::TrialData() {
     fileData = mFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, fileData, fileSize);
-    mTable = dataFile.func_020a92d8_inline4();
-    groupData = dataFile.func_020a92d8_inline5();
-    mTrialCount = dataFile.func_020a92d8_inline3();
-    mGroupIdLimit = dataFile.func_020a92d8_inline6();
+    mTable = dataFile.GetTrialTable();
+    groupData = dataFile.GetTrialGroupEntries();
+    mTrialCount = dataFile.GetTrialCount();
+    mGroupIdLimit = dataFile.GetTrialGroupIdLimit();
     mSummaries = (TrialSummary *) AllocBlock(mTrialCount << 3);
     for (i = 0; i < mTrialCount; i++) {
         TrialCommand *commands;

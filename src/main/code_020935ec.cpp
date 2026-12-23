@@ -275,7 +275,7 @@ Vec3 Yakumono::GetCellRectCorner(s32 corner) {
     offset.y = 0;
     offset.x = 0;
     entry = mListEntry;
-    if (entry != 0 && entry->mCellRectKind != 0) {
+    if (entry != NULL && entry->mCellRectKind != 0) {
         switch (corner) {
             case 0:
                 offset.x = entry->mCellRectMinX << 9;

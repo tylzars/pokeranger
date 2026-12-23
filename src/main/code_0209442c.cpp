@@ -327,7 +327,7 @@ Yakumono::~Yakumono() {
         FreeBillboard(gBillboardPool, mSecondBillboard);
     }
     SegmentChain *p = mSegmentChain;
-    if (p != 0) {
+    if (p != NULL) {
         delete p;
     }
     for (s32 i = 0; i < 3; i++) {

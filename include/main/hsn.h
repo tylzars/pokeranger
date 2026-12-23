@@ -41,7 +41,7 @@ public:
         RemoveFromList();
     }
     virtual s32 IsLinked() {
-        return func_02001418_inline();
+        return IsObjLinkLinked();
     }
     virtual ObjLinkM *GetPrevLink();
     virtual ObjLinkM *GetNextLink();
@@ -49,7 +49,7 @@ public:
     virtual void AddToListStart(Mgr *a);
     virtual void AddToListEnd(Mgr *a);
     virtual void RemoveFromList();
-    BOOL func_02001418_inline() {
+    BOOL IsObjLinkLinked() {
         if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mHead == this) {
             return TRUE;
         }

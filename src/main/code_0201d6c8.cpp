@@ -1010,7 +1010,7 @@ void ModeMgr::RequestTelop(s32 player, s32 telopCode) {
     }
 }
 
-Unk020346f0J *ModeMgr::GetCompeResult(s32 player) {
+CompeResult *ModeMgr::GetCompeResult(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->GetCompeResult(player);
     }
@@ -1489,7 +1489,7 @@ BOOL ModeBase::IsTelopDone(s32 player) {
 
 void ModeBase::RequestTelop(s32 player, s32 telopCode) {}
 
-Unk020346f0J *ModeBase::GetCompeResult(s32 player) {
+CompeResult *ModeBase::GetCompeResult(s32 player) {
     return NULL;
 }
 

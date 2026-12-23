@@ -155,7 +155,7 @@ void SetExceptionHandlerPointer(s32 *handler) {
 }
 
 void *ClearExceptionHandlerPointer(void *handler) {
-    gExceptionHandler = 0;
+    gExceptionHandler = NULL;
     return handler;
 }
 
