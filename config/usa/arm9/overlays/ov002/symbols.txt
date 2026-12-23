@@ -168,7 +168,7 @@ _ZN11FieldPlayer6IsIdleEv kind:function(thumb,size=0xe) addr:0x0210009c
 _ZN11FieldPlayer4DrawEv kind:function(thumb,size=0x44) addr:0x021000ac
 _ZN11FieldPlayer11PrepareDrawEv kind:function(thumb,size=0x20) addr:0x021000f0
 _ZN11FieldPlayer10NopByStateEv kind:function(thumb,size=0x94) addr:0x02100110
-_Z19func_ov002_021001a4P11FieldPlayer kind:function(thumb,size=0x5e04) addr:0x021001a4
+_Z17UpdateFieldPlayerP11FieldPlayer kind:function(thumb,size=0x5e04) addr:0x021001a4
 .L_02105f66 kind:label(thumb) addr:0x02105f66 local
 .L_02105f94 kind:label(thumb) addr:0x02105f94 local
 _Z14GetStreamSoundv kind:function(thumb,size=0xc) addr:0x02105fa8
@@ -416,6 +416,6 @@ data_ov002_0210c834 kind:data(any) addr:0x0210c834
 _ZTV13ModeFieldInit kind:data(any) addr:0x0210c8ac weak
 data_ov002_0210c8b4 kind:data(any) addr:0x0210c8b4
 _ZZN11FieldPlayer19ClearNextRecordNameEvEs kind:data(any) addr:0x0210ca94 weak
-data_ov002_0210caa0 kind:bss addr:0x0210caa0 local
-data_ov002_0210caa4 kind:bss addr:0x0210caa4 local
+gFieldSaveFrames kind:bss addr:0x0210caa0 local
+gHelpMessageIndex kind:bss addr:0x0210caa4 local
 data_ov002_0210caa8 kind:bss addr:0x0210caa8 local

@@ -526,7 +526,7 @@ struct Unk020ffd24A {
 
 class Unk0210b9d8C;
 
-s32 func_ov002_021001a4(FieldPlayer *a);
+s32 UpdateFieldPlayer(FieldPlayer *a);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
 void SetPartnerState107(s32 playerIndex);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
