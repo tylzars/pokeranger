@@ -9,6 +9,7 @@
 #include "Mode/game.h"
 #include "Input/input_mgr.h"
 #include "Message/message_window_show_close.h"
+#include "Message/text_ids.h"
 #include "File/data_file_load.h"
 #include "background_sprite_and_palette_loading.h"
 #define FILE_SELECT_STATE_LOAD_WAIT 1
@@ -73,7 +74,8 @@ static FileMenuItem gFileMenuSave[4] = {
     {0, 0, 0, 0, 0, 0},
 };
 static FileMenuItem *gFileMenuTables[4] = {gFileMenuNewCommu, gFileMenuSaveCommu, gFileMenuNew, gFileMenuSave};
-static s32 gFileMenuTextIds[5] = {0xd40080, 0xd40088, 0xd40082, 0xd40083, 0xd40084};
+static s32 gFileMenuTextIds[5] = {TEXT_ID_MENU_NEW_GAME, TEXT_ID_MENU_CONTINUE, TEXT_ID_MENU_SET_UP,
+                                  TEXT_ID_MENU_RANGER_NET, TEXT_ID_MENU_TOUCH_HEADING_FILE_SELECT};
 
 BOOL ModeTitleMsgWindow::ContainsPoint(s32 x, s32 y) {
     if (mTouchDisabled == 0) {
@@ -487,9 +489,9 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             if (mSaveResult == SAVE_FILE_RESULT_UNREADABLE) {
-                mMessageWindow = ShowMessageWithArgs(6, 0x012e0066, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_DATA_READ_FAILED, 0, 0, 0, 0);
             } else {
-                mMessageWindow = ShowMessageWithArgs(6, 0x012e006e, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_QUICKSAVE_CORRUPTED, 0, 0, 0, 0);
             }
             SetupMessageWindowBg(mMessageWindow, 4);
             mInputDelayTimer = 30;
@@ -720,7 +722,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
                 break;
             }
-            mMessageWindow = ShowMessageWithArgs(6, 0x012e002f, 0, 0, 0, 0);
+            mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_ASK_RESUME_PLAY_FROM, 0, 0, 0, 0);
             SetupMessageWindowBg(mMessageWindow, 4);
             mState = FILE_SELECT_STATE_RESUME_ASK_WAIT;
             break;
@@ -783,7 +785,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
                 break;
             }
-            mMessageWindow = ShowMessageWithArgs(6, 0x012e0031, 0, 0, 0, 0);
+            mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_ASK_DELETE_QUICKSAVE, 0, 0, 0, 0);
             SetupMessageWindowBg(mMessageWindow, 4);
             mState = FILE_SELECT_STATE_DISCARD_ASK_WAIT;
             break;
@@ -843,9 +845,9 @@ s32 MenuFileSelect::UpdateMenu() {
             FadeInSubScreen(30);
             SetSubVisiblePlanes(1);
             if (IsRengerNetUnlocked(gGameData) != FALSE) {
-                mMessageWindow = ShowMessageWithArgs(6, 0x00d4008d, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_MENU_NEW_GAME_WARNING_RANGER_NET, 0, 0, 0, 0);
             } else {
-                mMessageWindow = ShowMessageWithArgs(6, 0x00d4008b, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_MENU_NEW_GAME_WARNING, 0, 0, 0, 0);
             }
             SetupMessageWindowBg(mMessageWindow, 4);
             break;
@@ -1130,7 +1132,7 @@ void MenuFileSelect::PrintMenuHeader() {
     SetTextStart(&mTextPrinter, 0, 3);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40084));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 22, TEXT_ID_MENU_TOUCH_HEADING_FILE_SELECT));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     LoadBG1CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mSaveFrontBg)) + 0x60, mTextPrinter.mPixelsSize);

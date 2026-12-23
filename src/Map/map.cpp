@@ -12,6 +12,7 @@
 #include "Mode/mode_mgr.h"
 #include "Capture/time_bonus_numbers.h"
 #include "Message/message_window_show_close.h"
+#include "Message/text_ids.h"
 #include "File/compressible_file.h"
 #include "File/data_file_load.h"
 #include "Sound/sound_mgr.h"
@@ -2795,7 +2796,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             mIsPlayingState = 0;
             if (mAssistPokemon->IsNotInHpToLineTypeState() != FALSE) {
                 value = mAssistPokemon->GetNameNo();
-                RequestCaptureMessage(this, 0xd60017, value, mOldHp, mHpCost);
+                RequestCaptureMessage(this, TEXT_ID_POWERLINE_LENGTH_DOUBLED, value, mOldHp, mHpCost);
                 delete mAssistPokemon;
                 mAssistPokemon = NULL;
                 mState = MAP_SNATCH_STATE_HP_TO_LINE_TYPE_MESSAGE;
@@ -2870,7 +2871,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (mStep < 60) {
                 mStep = mStep + 1;
             } else if (mStep == 60) {
-                RequestCaptureSizedMessage(this, 0xda0019, 0);
+                RequestCaptureSizedMessage(this, TEXT_ID_MCARENA_TOUCH_LOWER_SCREEN, 0);
                 mStep = mStep + 1;
             } else {
                 if (IsCaptureMessageBusy(this) == FALSE) {
@@ -2906,9 +2907,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                             RequestCaptureMessage(this, mClearMessageId, 0, mGainedExperience, 0);
                         } else if (mGainedExperience == 0 ||
                                    GetNextLevelExperience(GetMapPlayerRecord(mPlayerIndex)) == 0) {
-                            RequestCaptureMessage(this, 0x12e0014, 0, mGainedExperience, 0);
+                            RequestCaptureMessage(this, TEXT_ID_SYSTEM_CAPTURE_COMPLETE, 0, mGainedExperience, 0);
                         } else {
-                            RequestCaptureMessage(this, 0x12e000a, 0, mGainedExperience, 0);
+                            RequestCaptureMessage(this, TEXT_ID_SYSTEM_CAPTURE_COMPLETE_EXPERIENCE, 0,
+                                                  mGainedExperience, 0);
                         }
                     }
                     if (value != 0) {
@@ -2968,7 +2970,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 k = newLevelRow->mShownLineLength - oldLevelRow->mShownLineLength;
                 mSavedSoundSeqId = gModeMgr->GetSoundSeqId();
                 gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_POWERUP_FANFARE, SEQ_POWERUP_FANFARE), 0);
-                RequestCaptureMessage(this, 0x12e000b, 0, hpGainOrMemberIndex, k);
+                RequestCaptureMessage(this, TEXT_ID_SYSTEM_STYLER_LEVEL_UP, 0, hpGainOrMemberIndex, k);
                 mStep = 1;
             } else {
                 if (gModeMgr->IsModeSoundSeqPlaying() == FALSE) {
@@ -3036,7 +3038,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 ClearReleaseSelection(this);
                 RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
                 CloseCaptureMessage(this);
-                RequestCaptureInstantMessage(this, 0x12e0005, 0, GetPartyExcessCount(mPlayerIndex), 0);
+                RequestCaptureInstantMessage(this, TEXT_ID_SYSTEM_ASK_REORGANIZE_PARTY, 0,
+                                             GetPartyExcessCount(mPlayerIndex), 0);
                 mState = MAP_SNATCH_STATE_RELEASE_ASK_WAIT;
             }
             break;
@@ -3079,7 +3082,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 if (IsMenuMgrChoiceOpen(gMenuMgr) == FALSE) {
                     ShowMapIcon12(this);
                     CloseCaptureMessage(this);
-                    RequestCaptureSizedInstantMessage(this, 0x12e0004, 0);
+                    RequestCaptureSizedInstantMessage(this, TEXT_ID_SYSTEM_TOUCH_AND_SELECT_POKEMON, 0);
                     mRefusedTimer = 0;
                     ClearLineupPick(this);
                     mState = MAP_SNATCH_STATE_RELEASE_SELECT;
@@ -3092,12 +3095,12 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (mRefusedTimer != 0) {
                 if (mRefusedTimer == 200) {
                     CloseCaptureMessage(this);
-                    RequestCaptureSizedInstantMessage(this, 0x12e0002, mRefusedName);
+                    RequestCaptureSizedInstantMessage(this, TEXT_ID_SYSTEM_CANNOT_RELEASE, mRefusedName);
                 }
                 mRefusedTimer = mRefusedTimer - 1;
                 if (mRefusedTimer == 0) {
                     CloseCaptureMessage(this);
-                    RequestCaptureSizedInstantMessage(this, 0x12e0004, 0);
+                    RequestCaptureSizedInstantMessage(this, TEXT_ID_SYSTEM_TOUCH_AND_SELECT_POKEMON, 0);
                 }
             }
             if (CountMarkedLineupPokemon(this) > 0) {
@@ -3182,9 +3185,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 }
                 CloseCaptureMessage(this);
                 if (soleMarkedPokemon != NULL) {
-                    RequestCaptureSizedInstantMessage(this, 0x12e0006, soleMarkedPokemon->GetNameNo());
+                    RequestCaptureSizedInstantMessage(this, TEXT_ID_SYSTEM_THANKS_SEE_YOU_AGAIN,
+                                                      soleMarkedPokemon->GetNameNo());
                 } else {
-                    RequestCaptureSizedInstantMessage(this, 0x12e0007, 0);
+                    RequestCaptureSizedInstantMessage(this, TEXT_ID_SYSTEM_THANKS_FRIENDS_SEE_YOU, 0);
                 }
                 mState = MAP_SNATCH_STATE_RELEASE_LEAVE_WAIT;
             }
@@ -3518,60 +3522,60 @@ BOOL ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly) {
         pokemon = mapSnatch->mLineup[mapSnatch->mPickedIndex].mPokemon;
         currentHp = 0;
         hpCost = 0;
-        messageId = 0xd60000;
+        messageId = TEXT_ID_POWERLINE_BLANK;
         typeSpeciesOrCost = pokemon->GetLineType();
         // A partner is told apart by species and needs some of the partner gauge.
         if (mapSnatch->mLineup[mapSnatch->mPickedIndex].mIsPartner != 0) {
             typeSpeciesOrCost = pokemon->GetCharacterId();
             if (gMenuMgr->mHpGauge.mPartnerGauge < 1) {
                 if (typeSpeciesOrCost == SPECIES_PLUSLE_PARTNER) {
-                    messageId = 0xd6001e;
+                    messageId = TEXT_ID_POWERLINE_PLUSLE_GAUGE_EMPTY;
                 } else if (typeSpeciesOrCost == SPECIES_MINUN_PARTNER) {
-                    messageId = 0xd60020;
+                    messageId = TEXT_ID_POWERLINE_MINUN_GAUGE_EMPTY;
                 }
                 isUsable = FALSE;
             } else if (typeSpeciesOrCost == SPECIES_PLUSLE_PARTNER) {
-                messageId = 0xd6001d;
+                messageId = TEXT_ID_POWERLINE_PLUSLE_DISCHARGE;
             } else if (typeSpeciesOrCost == SPECIES_MINUN_PARTNER) {
-                messageId = 0xd6001f;
+                messageId = TEXT_ID_POWERLINE_MINUN_DISCHARGE;
             }
         } else if (typeSpeciesOrCost == 16) {
             // This line type costs a share of HP, so it cannot be used with 1 HP or less.
             typeSpeciesOrCost = pokemon->GetLineTypeHpCost();
             if (typeSpeciesOrCost == 0) {
-                messageId = 0xd60015;
+                messageId = TEXT_ID_POWERLINE_ONE_HP_NO_DARK;
                 isUsable = currentHp;
             } else {
                 hpCost = typeSpeciesOrCost;
-                messageId = 0xd60012;
+                messageId = TEXT_ID_POWERLINE_HP_DOUBLES_LENGTH;
                 currentHp = gMenuMgr->mHp;
             }
         } else if (typeSpeciesOrCost == 9) {
-            messageId = 0xd60001;
+            messageId = TEXT_ID_POWERLINE_FLAMES;
         } else if (typeSpeciesOrCost == 12) {
-            messageId = 0xd60002;
+            messageId = TEXT_ID_POWERLINE_TALL_GRASS;
         } else if (typeSpeciesOrCost == 2) {
-            messageId = 0xd60003;
+            messageId = TEXT_ID_POWERLINE_POISON_FOG;
         } else if (typeSpeciesOrCost == 10) {
-            messageId = 0xd60004;
+            messageId = TEXT_ID_POWERLINE_BUBBLE;
         } else if (typeSpeciesOrCost == 4) {
-            messageId = 0xd60005;
+            messageId = TEXT_ID_POWERLINE_WIND_GUSTS;
         } else if (typeSpeciesOrCost == 7) {
-            messageId = 0xd60006;
+            messageId = TEXT_ID_POWERLINE_SHADOWY_GHOST;
         } else if (typeSpeciesOrCost == 13) {
-            messageId = 0xd60007;
+            messageId = TEXT_ID_POWERLINE_FROZEN_GROUND;
         } else if (typeSpeciesOrCost == 11) {
-            messageId = 0xd6001b;
+            messageId = TEXT_ID_POWERLINE_RECHARGE_STYLER;
         } else if (typeSpeciesOrCost == 14) {
-            messageId = 0xd60008;
+            messageId = TEXT_ID_POWERLINE_PSYCHIC_LEVITATE;
         } else if (typeSpeciesOrCost == 5) {
-            messageId = 0xd60021;
+            messageId = TEXT_ID_POWERLINE_STICKY_BLOBS;
         } else if (typeSpeciesOrCost == 3) {
-            messageId = 0xd60022;
+            messageId = TEXT_ID_POWERLINE_TORN_UP_SOIL;
         } else if (typeSpeciesOrCost == 6) {
-            messageId = 0xd60023;
+            messageId = TEXT_ID_POWERLINE_STONE_CHIPS;
         } else if (typeSpeciesOrCost == 1) {
-            messageId = 0xd60024;
+            messageId = TEXT_ID_POWERLINE_LOOP_COUNTS_TWICE;
         }
         if (checkOnly == 0) {
             CloseCaptureMessage(mapSnatch);

@@ -1,5 +1,6 @@
 #include "CheckSystem/check_system_mode.h"
 #include "Message/msg_window_and_script.h"
+#include "Message/text_ids.h"
 #include "Graphics/vblank_interrupt.h"
 #include "vertical_and_horizontal_blank_interrupts.h"
 #include "overlay_load_start_and_unload.h"
@@ -156,13 +157,13 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 switch (mSaveResult) {
                     case SAVE_FILE_RESULT_FAILED:
                     case SAVE_FILE_RESULT_BAD_DATA:
-                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0064, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_SAVE_DATA_CORRUPTED, 0, 0, 0, 0);
                         mState = CHECK_STATE_CLOSE_ERROR0;
                         break;
                     // One kind of failure stops here with reset turned off.
                     case SAVE_FILE_RESULT_UNREADABLE:
                         gModeMgr->mResetEnabled = 0;
-                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_DATA_READ_FAILED, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
                 }
@@ -183,7 +184,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         delete mMessageWindow;
                     }
-                    mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
+                    mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_PLEASE_WAIT, 0, 0, 0, 0);
                 }
             } else {
                 s32 result;
@@ -262,12 +263,12 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                 switch (mSaveResult) {
                     case SAVE_FILE_RESULT_FAILED:
                     case SAVE_FILE_RESULT_BAD_DATA:
-                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0064, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_SAVE_DATA_CORRUPTED, 0, 0, 0, 0);
                         mState = CHECK_STATE_CLOSE_ERROR1;
                         break;
                     case SAVE_FILE_RESULT_UNREADABLE:
                         gModeMgr->mResetEnabled = 0;
-                        mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
+                        mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_DATA_READ_FAILED, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
                 }
@@ -288,7 +289,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         delete mMessageWindow;
                     }
-                    mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
+                    mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_PLEASE_WAIT, 0, 0, 0, 0);
                 }
             } else {
                 s32 result;
@@ -327,7 +328,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                 delete mMessageWindow;
             }
-            mMessageWindow = ShowMessageWithArgs(6, 0x12e0069, 0, 0, 0, 0);
+            mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_SYSTEM_DATA_WRITE_FAILED, 0, 0, 0, 0);
             mState = CHECK_STATE_STOPPED;
             break;
         // A cartridge with data on it leads to the connection screen instead of the usual start.

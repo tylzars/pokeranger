@@ -9,6 +9,7 @@
 #include "Mode/sound_mgr_and_game.h"
 #include "Player/player.h"
 #include "Message/message_window_show_close.h"
+#include "Message/text_ids.h"
 #include "File/compressible_file.h"
 #include "Pokemon/pokemon_data_table.h"
 #include "Math/arc_cosine.h"
@@ -1023,7 +1024,7 @@ FactoryBase *ModeField::UpdateMode() {
                                            2);
             FadeInMainScreen(1);
             if (mLoadResult == MISSION_LOAD_SAVE_UNUSABLE) {
-                ShowMessageWithArgs(3, 0x012e0065, 0, 0, 0, 0);
+                ShowMessageWithArgs(3, TEXT_ID_SYSTEM_DELIVERY_MISSION_CORRUPTED, 0, 0, 0, 0);
                 gModeMgr->mResetEnabled = 0;
                 mSaveStep = 1;
             } else {
@@ -1033,7 +1034,7 @@ FactoryBase *ModeField::UpdateMode() {
             if (IsMessageWindowBusy(3) == FALSE) {
                 MessageWindow *messageWindow;
                 CloseMessageWindow(3);
-                messageWindow = ShowMessageWithArgs(3, 0x012e0067, 0, 0, 0, 0);
+                messageWindow = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_PLEASE_WAIT, 0, 0, 0, 0);
                 messageWindow->mKeyWaitFgmNumber = 0;
                 messageWindow->mEndFgmNumber = 0;
                 gModeMgr->mResetEnabled = 0;
@@ -1089,7 +1090,7 @@ FactoryBase *ModeField::UpdateMode() {
         } else if (saveStep == MODE_FIELD_SAVE_STEP_READ_ERROR) {
             MessageWindow *messageWindow;
             CloseMessageWindow(3);
-            messageWindow = ShowMessageWithArgs(3, 0x012e0066, 0, 0, 0, 0);
+            messageWindow = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_DATA_READ_FAILED, 0, 0, 0, 0);
             messageWindow->mKeyWaitFgmNumber = 0;
             messageWindow->mEndFgmNumber = 0;
             gModeMgr->mResetEnabled = 0;
@@ -1097,7 +1098,7 @@ FactoryBase *ModeField::UpdateMode() {
         } else if (saveStep == MODE_FIELD_SAVE_STEP_WRITE_ERROR) {
             MessageWindow *messageWindow;
             CloseMessageWindow(3);
-            messageWindow = ShowMessageWithArgs(3, 0x012e0069, 0, 0, 0, 0);
+            messageWindow = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_DATA_WRITE_FAILED, 0, 0, 0, 0);
             messageWindow->mKeyWaitFgmNumber = 0;
             messageWindow->mEndFgmNumber = 0;
             gModeMgr->mResetEnabled = 0;
@@ -5010,7 +5011,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 (ShowMessageWithArgs(
-                     3, 0x12e0054,
+                     3, TEXT_ID_SYSTEM_REGISTERED_ON_BROWSER,
                      GetRecordSpeciesNo(gPokemonDataTable->GetPokemonRecord(fieldPlayer->mNewPokemonIds[0])), 0, 0, 0))
                     ->SetSize(2, 0);
                 break;
@@ -5613,7 +5614,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     fieldPlayer->mMessagePairs[pairIndex].mSecondNameId =
                         fieldPlayer->mMessagePairs[pairIndex + 1].mSecondNameId;
                 }
-                ShowMessageWithArgs(3, 0x12e005b, firstNameId, secondNameId, 0, 0);
+                ShowMessageWithArgs(3, TEXT_ID_SYSTEM_TAKEN_AWAY_BY_WILD, firstNameId, secondNameId, 0, 0);
                 fieldPlayer->mStep = 1;
                 break;
             }
@@ -5635,7 +5636,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mStep != 0) {
                     break;
                 }
-                ShowMessageWithArgs(3, 0x12e0052,
+                ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_RIDE_MEMBER,
                                     GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex),
                                                        fieldPlayer->mAskedMemberIndex)
                                         ->GetNameNo(),
@@ -5732,32 +5733,37 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 if (wazaKind == WAZA_KIND_CARRY) {
-                    window = ShowMessageWithArgs(3, 0x12e0053, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
+                    window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_HELP_CARRY,
+                                                 GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                     break;
                 }
                 if (wazaKind == WAZA_KIND_WHITE_CIRCLE) {
-                    window = ShowMessageWithArgs(3, 0x12e0051, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
+                    window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_HELP_ILLUMINATE,
+                                                 GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                     break;
                 }
                 if (wazaKind == WAZA_KIND_HEAL_FULL) {
-                    window = ShowMessageWithArgs(3, 0x12e0047, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
+                    window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_HELP_RECHARGE,
+                                                 GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                     fieldPlayer->mModeField->SetHpGaugeShowRequested(TRUE);
                     break;
                 }
                 if (wazaKind == WAZA_KIND_HEAL) {
-                    window = ShowMessageWithArgs(3, 0x12e0047, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
+                    window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_HELP_RECHARGE,
+                                                 GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                     fieldPlayer->mModeField->SetHpGaugeShowRequested(TRUE);
                     break;
                 }
-                window = ShowMessageWithArgs(3, 0x12e0043, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
+                window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_GET_HELP,
+                                             GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0);
                 window->mKeyWaitFgmNumber = 0;
                 window->mEndFgmNumber = 0;
                 break;
@@ -5955,7 +5961,9 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             AddStat(GetPlayStats(), 0x11000011, 1);
             soloMember = fieldPlayer->mSoloMember.GetCharacter();
             TurnPlayerTo(fieldPlayer->mPlayerIndex, soloMember);
-            (ShowMessageWithArgs(3, 0x12e0041, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0, 0))->SetSize(1, 0);
+            (ShowMessageWithArgs(3, TEXT_ID_SYSTEM_THANK_YOU_NAME, GetCharacterNameNo(&fieldPlayer->mSoloMember), 0, 0,
+                                 0))
+                ->SetSize(1, 0);
             fieldPlayer->mState = FIELD_PLAYER_STATE_SOLO_LEAVE;
             break;
         }
@@ -6132,10 +6140,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     break;
                 }
                 if (CountRemovableMembers(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) == 1) {
-                    ShowMessageWithArgs(3, 0x12e0038, 0, 0, 0, 0);
+                    ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_RELEASE_THE_FOLLOWER, 0, 0, 0, 0);
                     break;
                 }
-                ShowMessageWithArgs(3, 0x12e0039, 0, 0, 0, 0);
+                ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_RELEASE_EVERY_FOLLOWER, 0, 0, 0, 0);
                 break;
             }
             if (IsMessageWindowBusy(3) != FALSE) {
@@ -6248,7 +6256,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else if (step < 90) {
                 fieldPlayer->mStep = step + 1;
             } else if (step == 90) {
-                ShowMessageWithArgs(3, 0x12e0033, 0, 0, 0, 0);
+                ShowMessageWithArgs(3, TEXT_ID_SYSTEM_STYLER_BROKE, 0, 0, 0, 0);
                 fieldPlayer->mStep = 900;
             } else if (step == 900) {
                 s32 memberIndex;
@@ -6329,7 +6337,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         fieldPlayer->mModeField->FadeInMainScreen(1);
                         fieldPlayer->mMap->mDrawHidden = 1;
                         StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
-                        window = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
+                        window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_RESUME_FROM_SAVE, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
                         RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
@@ -6375,7 +6383,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         fieldPlayer->mModeField->FadeInMainScreen(1);
                         fieldPlayer->mMap->mDrawHidden = 1;
                         StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
-                        window = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
+                        window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_REDO_MISSION, 0, 0, 0, 0);
                         window->mKeyWaitFgmNumber = 0;
                         window->mEndFgmNumber = 0;
                         RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 128, 96, 0);
@@ -6440,7 +6448,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 gModeMgr->StopCurrentSoundSeq(60);
                 messageId = gMissionState->mRestartMessageId;
                 if (messageId == 0) {
-                    messageId = 0x12e0009;
+                    messageId = TEXT_ID_SYSTEM_RETIRED_FROM_MISSION;
                 }
                 if (IsMessageWindowBusy(3) == FALSE) {
                     CloseMessageWindow(3);
@@ -6761,10 +6769,10 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 statIndex = fieldPlayer->mMap->mParams->mStatIndex;
                 switch (statIndex) {
                     case 20:
-                        messageIdOrScore = 0xd90016;
+                        messageIdOrScore = TEXT_ID_MCFISHER_ASK_RETIRE_CHALLENGE;
                         break;
                     case 12:
-                        messageIdOrScore = 0xdb0018;
+                        messageIdOrScore = TEXT_ID_MCHARAPPER_ASK_RETIRE_CHALLENGE;
                         break;
                 }
                 window = ShowMessageWithArgs(3, messageIdOrScore, 0, 0, 0, 0);
@@ -7122,7 +7130,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             fieldPlayer->mModeField->FadeInMainScreen(1);
             fieldPlayer->mMap->mDrawHidden = 1;
             StartMapExtraTint(fieldPlayer->mMapSnatch, 0, 0);
-            window = ShowMessageWithArgs(3, 0x12e002d, 0, 0, 0, 0);
+            window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_QUICKSAVE_TURN_OFF_POWER, 0, 0, 0, 0);
             window->mKeyWaitFgmNumber = 0;
             window->mEndFgmNumber = 0;
             fieldPlayer->mStep = 1;
@@ -7145,7 +7153,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mModeField->IsSubScreenFadeDone() == FALSE) {
                 break;
             }
-            window = ShowMessageWithArgs(3, 0x12e0069, 0, 0, 0, 0);
+            window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_DATA_WRITE_FAILED, 0, 0, 0, 0);
             window->mKeyWaitFgmNumber = 0;
             window->mEndFgmNumber = 0;
             GetModeMgr()->mResetEnabled = 0;
@@ -7172,7 +7180,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mModeField->IsSubScreenFadeDone() == FALSE) {
                 break;
             }
-            window = ShowMessageWithArgs(3, 0x12e0066, 0, 0, 0, 0);
+            window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_DATA_READ_FAILED, 0, 0, 0, 0);
             window->mKeyWaitFgmNumber = 0;
             window->mEndFgmNumber = 0;
             GetModeMgr()->mResetEnabled = 0;
@@ -7283,7 +7291,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (unlockedDelivery == 0) {
                     break;
                 }
-                ShowMessageWithArgs(3, 0x12e008d, 0, 0, 0, 0);
+                ShowMessageWithArgs(3, TEXT_ID_SYSTEM_RANGER_NET_NEW_MISSION, 0, 0, 0, 0);
                 fieldPlayer->mStep = 90;
             } else if (step == 90) {
                 if (IsMessageWindowBusy(3) != FALSE) {
@@ -7294,7 +7302,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             } else if (step == 2) {
                 fieldPlayer->mSaveCommonData = new CommonData;
                 fieldPlayer->mSaveData = new SaveData;
-                ShowMessageWithArgs(3, 0x12e0003, 0, 0, 0, 0);
+                ShowMessageWithArgs(3, TEXT_ID_SYSTEM_SAVING_AND_SAVED, 0, 0, 0, 0);
                 gFieldSaveFrames = 0;
                 fieldPlayer->mModeField->ModeBase::StartSoundSeqById(SOUND_SEQ_ID(GROUP_JINGLE, SEQ_SAVE_BRIDGE), 0);
                 AddStat(GetPlayStats(), 0x11000013, 1);
@@ -7713,9 +7721,9 @@ void FieldPlayer::StartEncountWipe() {
     if (mCaptureOwner.mEncountTextId != 0) {
         wipeParams.mTextId = mCaptureOwner.mEncountTextId;
     } else if (mCaptureOwner.mPokemonCount == 1) {
-        wipeParams.mTextId = 0x012e0049;
+        wipeParams.mTextId = TEXT_ID_SYSTEM_ITS_A_WILD;
     } else {
-        wipeParams.mTextId = 0x012e004a;
+        wipeParams.mTextId = TEXT_ID_SYSTEM_WILD_POKEMON;
     }
     // The transition is allocated from the high end of the heap.
     k.mAllocFromLow = 0;
@@ -9027,7 +9035,8 @@ void FieldPlayer::UpdateHelpers() {
                 mHelpFrames--;
                 if (mHelpFrames == 0) {
                     MessageWindow *window;
-                    window = ShowMessageWithArgs(3, 0x012e0043, GetCharacterNameNo(&mHelpers[0].mCharacter), 0, 0, 0);
+                    window = ShowMessageWithArgs(3, TEXT_ID_SYSTEM_ASK_GET_HELP,
+                                                 GetCharacterNameNo(&mHelpers[0].mCharacter), 0, 0, 0);
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
                 }
@@ -9377,13 +9386,15 @@ void FieldPlayer::UpdateHelpers() {
                     messageCharacter = handle->GetCharacter();
                     s32 characterIndex = FindOrAddCharacterHandle(gCharacterMgr, messageCharacter);
                     gMessageWindowMgr->mSpeciesNo1 = GetCharacterNameNo(&mSelectedMember);
-                    ShowCharacterMessage(1, characterIndex, 0x012e0041);
+                    ShowCharacterMessage(1, characterIndex, TEXT_ID_SYSTEM_THANK_YOU_NAME);
                 } else if (mModeField->mMessagesDisabled == 0) {
                     if (helperCount == 1) {
-                        (ShowMessageWithArgs(3, 0x012e0041, GetCharacterNameNo(&mSelectedMember), 0, 0, 0))
+                        (ShowMessageWithArgs(3, TEXT_ID_SYSTEM_THANK_YOU_NAME, GetCharacterNameNo(&mSelectedMember), 0,
+                                             0, 0))
                             ->SetSize(1, 0);
                     } else {
-                        s32 messageIds[4] = {0x012e0041, 0x012e0041, 0x012e0041, 0x012e0041};
+                        s32 messageIds[4] = {TEXT_ID_SYSTEM_THANK_YOU_NAME, TEXT_ID_SYSTEM_THANK_YOU_NAME,
+                                             TEXT_ID_SYSTEM_THANK_YOU_NAME, TEXT_ID_SYSTEM_THANK_YOU_NAME};
                         gHelpMessageIndex = (gHelpMessageIndex + 1) & 3;
                         (ShowMessageWithArgs(3, messageIds[gHelpMessageIndex], GetCharacterNameNo(&mSelectedMember), 0,
                                              0, 0))

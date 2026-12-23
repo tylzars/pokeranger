@@ -1,5 +1,6 @@
 #include "Save/save_message_task.h"
 #include "Message/message_window_show_close.h"
+#include "Message/text_ids.h"
 #include "Mode/mode_mgr.h"
 
 #pragma thumb off
@@ -14,7 +15,7 @@ SaveMessageTask::~SaveMessageTask() {}
 BOOL UpdateSaveMessageTask(SaveMessageTask *task) {
     switch (task->mState) {
         case SAVE_MESSAGE_STATE_START:
-            task->mMessageWindow = ShowMessageWithArgs(1, 0x012e0003, 0, 0, 0, 0);
+            task->mMessageWindow = ShowMessageWithArgs(1, TEXT_ID_SYSTEM_SAVING_AND_SAVED, 0, 0, 0, 0);
             {
                 MessageWindow *messageWindow = task->mMessageWindow;
                 messageWindow->mKeyWaitFgmNumber = 0;

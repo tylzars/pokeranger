@@ -1,6 +1,7 @@
 #include "Letter/letter_mode.h"
 #include "Mode/sound_mgr_and_game.h"
 #include "Message/menu_font_load.h"
+#include "Message/text_ids.h"
 #include "display_mode_and_brightness.h"
 #include "background_screen_and_character_addresses.h"
 #include "geometry_engine_reset_and_state.h"
@@ -83,7 +84,7 @@ ModeLetter::ModeLetter() {
         *screen1++ = *source;
     }
     MessageTextReader messageFiles(0x800);
-    u16 *scrollText = (u16 *) ReadBufferedMessageText(&messageFiles, 0xd00006, 0xd0);
+    u16 *scrollText = (u16 *) ReadBufferedMessageText(&messageFiles, TEXT_ID_OPENING_INVITATION, 0xd0);
     CompressibleFile textureFile;
     CompressibleFile paletteFile;
     FontHolder font;
@@ -129,7 +130,7 @@ ModeLetter::ModeLetter() {
     ClearTextBuffer(&printer);
     // The intro lines go straight into tile memory.
     i = 0;
-    u16 *introText = (u16 *) ReadBufferedMessageText(&messageFiles, 0xd00005, 0xd0);
+    u16 *introText = (u16 *) ReadBufferedMessageText(&messageFiles, TEXT_ID_OPENING_QUALIFIED_AS_RANGER, 0xd0);
     for (;;) {
         u16 character;
         SetTextPos(&printer, 0x20, i * 24 + 0x40);

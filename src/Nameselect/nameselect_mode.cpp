@@ -9,6 +9,7 @@
 #include "display_mode_and_brightness.h"
 #include "Mode/sound_mgr_and_game.h"
 #include "Message/message_window_show_close.h"
+#include "Message/text_ids.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #define NAMESELECT_PLAYER_DESC_STAND2 1
 #define NAMESELECT_PLAYER_DESC_POSE 2
@@ -28,12 +29,19 @@
 
 #pragma thumb on
 
-static u32 gNameselectLineTextIds[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0xce000a, 0xce000b, 0xce000c, 0xce000d};
+static u32 gNameselectLineTextIds[] = {TEXT_ID_NAMESELECT_PLEDGE_TITLE,
+                                       TEXT_ID_NAMESELECT_PLEDGE_BLANK_LINE,
+                                       TEXT_ID_NAMESELECT_PLEDGE_I_HEREBY,
+                                       TEXT_ID_NAMESELECT_PLEDGE_AID_THOSE_IN_NEED,
+                                       TEXT_ID_NAMESELECT_PLEDGE_SAFEGUARD_NATURE,
+                                       TEXT_ID_NAMESELECT_PLEDGE_OF_MY_ABILITY,
+                                       TEXT_ID_NAMESELECT_PLEDGE_ALWAYS_WITH_PRIDE,
+                                       TEXT_ID_NAMESELECT_PLEDGE_COURAGE_IN_HEART};
 static CharVariantRange gFirstVariantRanges[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
 #include "Message/menu_font_load.h"
-static u32 gNameselectKeyTextIds[] = {0xce0010};
+static u32 gNameselectKeyTextIds[] = {TEXT_ID_NAMESELECT_KEY_CHARS};
 static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
 // Not copied, as NameselectSetString.mPage stays 0.
 static u16 gNameselectKeyOverrides[] = {0x184, 0x196, 0x19c, 0x1a4, 0x1b6, 0x1bc, 0};
@@ -904,9 +912,9 @@ s32 MenuNameselectInput::UpdateMenu() {
                     u16 *defaultName;
                     s32 i;
                     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
-                        defaultName = GetKindText(gMessageTextMgr, 21, 0xce0011);
+                        defaultName = GetKindText(gMessageTextMgr, 21, TEXT_ID_NAMESELECT_LUNICK);
                     } else {
-                        defaultName = GetKindText(gMessageTextMgr, 21, 0xce0012);
+                        defaultName = GetKindText(gMessageTextMgr, 21, TEXT_ID_NAMESELECT_SOLANA);
                     }
                     for (i = 0; defaultName[i] != 0; i++) {
                         mName[i] = defaultName[i];
@@ -1066,7 +1074,7 @@ s32 MenuNameselectConfirm::UpdateMenu() {
     switch (mState) {
         case NAMESELECT_CONFIRM_STATE_FADE_IN:
             if (IsMainScreenFadeDone() != FALSE) {
-                mMessageWindow = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_NAMESELECT_CONFIRM_NAME, 0, 0, 0, 0);
                 SetupMessageWindowBg(mMessageWindow, 2);
                 MessageWindow *window = mMessageWindow;
                 window->mKeyWaitFgmNumber = 0;

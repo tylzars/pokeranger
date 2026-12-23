@@ -1,4 +1,5 @@
 #include "Message/message_text_mgr.h"
+#include "Message/text_ids.h"
 #include "Menu/menu_screens.h"
 #include "Runtime/string_functions.h"
 #include "File/file_seek.h"
@@ -867,10 +868,10 @@ MessageTextMgr::~MessageTextMgr() {
 
 u16 *GetPokemonName(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
     u32 variants[4] = {
-        0x01f700d5,
-        0x01f700d6,
-        0x01f700d7,
-        0x01f700d8,
+        TEXT_ID_POKEMON_NAME_DEOXYS_N,
+        TEXT_ID_POKEMON_NAME_DEOXYS_A,
+        TEXT_ID_POKEMON_NAME_DEOXYS_D,
+        TEXT_ID_POKEMON_NAME_DEOXYS_S,
     };
     if (speciesNo == SPECIES_NO_DEOXYS_N) {
         speciesNo = variants[variant];
@@ -882,10 +883,10 @@ u16 *GetPokemonName(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
 // bunrui: the category text of a pokemon
 u16 *GetPokemonBunrui(MessageTextMgr *mgr, u32 speciesNo, u8 variant) {
     u32 variants[4] = {
-        0x01f800d5,
-        0x01f800d6,
-        0x01f800d7,
-        0x01f800d8,
+        TEXT_ID_POKEMON_BUNRUI_DEOXYS_N,
+        TEXT_ID_POKEMON_BUNRUI_DEOXYS_A,
+        TEXT_ID_POKEMON_BUNRUI_DEOXYS_D,
+        TEXT_ID_POKEMON_BUNRUI_DEOXYS_S,
     };
     if (speciesNo == SPECIES_NO_DEOXYS_N) {
         speciesNo = variants[variant];

@@ -6,6 +6,7 @@
 #include "Player/player.h"
 #include "Map/scroll_path.h"
 #include "Mode/mode_mgr.h"
+#include "Message/text_ids.h"
 
 #pragma thumb on
 // states of the Kiri layers of MapSpecialMountain and MapSpecialForest2
@@ -1427,7 +1428,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
     }
     laplace->mDisabled = TRUE;
     laplace->mCharacterFlags |= 0x80000;
-    laplace->mTalkMessageId = 0x12e0025;
+    laplace->mTalkMessageId = TEXT_ID_SYSTEM_PUUW_WOO;
     SetCharacterScript(gCharacterMgr, laplace, CHARACTER_SCRIPT_RANDOM_DIR);
     return laplace;
 }
@@ -1454,7 +1455,7 @@ Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     object->mDisabled = TRUE;
     object->mCharacterFlags |= 0x80000;
     object->mCharacterFlags |= CHARACTER_FLAG_NOT_SHOWN_ON_MAP;
-    object->mTalkMessageId = 0x12e002b;
+    object->mTalkMessageId = TEXT_ID_SYSTEM_AQUAMOLE_REPAIRED;
     SetCharacterScript(gCharacterMgr, object, CHARACTER_SCRIPT_RANDOM_DIR);
     return object;
 }

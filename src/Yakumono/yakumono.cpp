@@ -16,6 +16,7 @@
 #include "Graphics/shape_hit_tests.h"
 #include "Mode/mode_mgr.h"
 #include "Sound/stream_sound.h"
+#include "Message/text_ids.h"
 
 static char gYakumonoStandObjDescName[] = "standObjDesc";
 static char gYakumonoShakeObjDescName[] = "shakeObjDesc";
@@ -1461,7 +1462,7 @@ BOOL Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
         return FALSE;
     }
     if (CheckRequirement(listId, amount, TRUE) == -1) {
-        gModeMgr->SetHelpMessage(playerIndex, 0x12e0063, this, 0, 0);
+        gModeMgr->SetHelpMessage(playerIndex, TEXT_ID_SYSTEM_NOT_ENOUGH_POWER, this, 0, 0);
         mTriggeredByPlayer = 0;
         return FALSE;
     }

@@ -1,6 +1,7 @@
 #include "Distselect/distselect_mode.h"
 #include "Sprite/billboard_draw.h"
 #include "Message/message_window_show_close.h"
+#include "Message/text_ids.h"
 #include "Graphics/texture_vram_mgr.h"
 #include "color_blend_and_background_affine.h"
 #include "geometry_engine_reset_and_state.h"
@@ -303,7 +304,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             if (IsSubScreenFadeDone() != FALSE) {
                 if (IsMainScreenFadeDone() != FALSE) {
                     MessageWindow *window;
-                    mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
+                    mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_NAMESELECT_ASK_BOY_OR_GIRL, 0, 0, 0, 0);
                     window = mMessageWindow;
                     window->mKeyWaitFgmNumber = 0;
                     window->mEndFgmNumber = 0;
@@ -322,14 +323,16 @@ FactoryBase *ModeDistselect::UpdateMode() {
                                 if (x >= 48 && x < 116) {
                                     mState = DISTSELECT_STATE_MOVE_WAIT;
                                     mSaveData.mPlayerKind = 0;
-                                    mMessageWindow = ShowMessageWithArgs(6, 0xce0004, 0, 0, 0, 0);
+                                    mMessageWindow =
+                                        ShowMessageWithArgs(6, TEXT_ID_NAMESELECT_YOU_ARE_A_BOY, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
                                     mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
                                     mFgmHandle.Play(SE_ENTER_B);
                                 } else if (x >= 136 && x < 204) {
                                     mState = DISTSELECT_STATE_MOVE_WAIT;
                                     mSaveData.mPlayerKind = 1;
-                                    mMessageWindow = ShowMessageWithArgs(6, 0xce0005, 0, 0, 0, 0);
+                                    mMessageWindow =
+                                        ShowMessageWithArgs(6, TEXT_ID_NAMESELECT_YOU_ARE_A_GIRL, 0, 0, 0, 0);
                                     mHeroIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
                                     mHeroineIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
                                     mFgmHandle.Play(SE_ENTER_B);
@@ -377,7 +380,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
                     mHeroIcon.StartMove(DISTSELECT_MOVE_FADE_IN);
                     mHeroineIcon.StartMove(DISTSELECT_MOVE_BACK);
                 }
-                mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
+                mMessageWindow = ShowMessageWithArgs(6, TEXT_ID_NAMESELECT_ASK_BOY_OR_GIRL, 0, 0, 0, 0);
                 mState = DISTSELECT_STATE_CHOOSE;
             }
             break;

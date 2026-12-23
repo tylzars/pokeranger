@@ -1,5 +1,6 @@
 #include "Dictionary/dictionary_mode.h"
 #include "Message/menu_font_load.h"
+#include "Message/text_ids.h"
 #include "File/data_file_load.h"
 #include "Graphics/texture_vram_mgr.h"
 #include "geometry_engine_reset_and_state.h"
@@ -481,7 +482,7 @@ void ModeDictionary::PrintTitle() {
     SetTextStart(&mTextPrinter, 2, 6);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
-    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80001));
+    PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 18, TEXT_ID_DICTIONARY_RANGER_GLOSSARY));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixels = mTextPrinter.mPixels;
     LoadBG1Char(pixels, GetBlockOffset(GetBgCharsBlock(&mRangerDict1Bg)) + 0x4c0, mTextPrinter.mPixelsSize);
@@ -579,7 +580,7 @@ void ModeDictionary::PrintBackLabel() {
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 2);
     ClearTextBuffer(&mTextPrinter);
-    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80002));
+    PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 18, TEXT_ID_DICTIONARY_BACK));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels,
                                   mBackButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);

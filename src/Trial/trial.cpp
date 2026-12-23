@@ -2,6 +2,7 @@
 #include "Input/input_mgr.h"
 #include "Mode/mode_mgr.h"
 #include "Message/message_window_show_close.h"
+#include "Message/text_ids.h"
 #include "Sprite/billboard_draw.h"
 #include "Sound/sound_mgr.h"
 #include "Yakumono/yakumono.h"
@@ -1796,7 +1797,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 break;
             }
             if (trial->mQuitStateFrames++ > 10) {
-                MessageWindow *window = ShowMessageWithArgs(3, 0xda0015, 0, 0, 0, 0);
+                MessageWindow *window = ShowMessageWithArgs(3, TEXT_ID_MCARENA_ASK_RETIRE_CHALLENGE, 0, 0, 0, 0);
                 window->mKeyWaitFgmNumber = 0;
                 window->mEndFgmNumber = 0;
                 RequestMenuByKind(gMenuMgr, MENU_KIND_YES_NO, 0x80, 0x60, 0);

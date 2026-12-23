@@ -2,6 +2,7 @@
 #include "Input/input_mgr.h"
 #include "Graphics/vblank_interrupt.h"
 #include "Message/msg_window_and_script.h"
+#include "Message/text_ids.h"
 #include "Mode/game.h"
 #include "Sound/sound_mgr.h"
 
@@ -177,7 +178,7 @@ static inline void ShowSaveMessage(SaveMessage *message, s32 textId) {
 
 inline Saving::Saving(GameData *saveBuffer) : mFailed(FALSE), mSaveRequestsDone(FALSE), mSaveFrames(0) {
     SaveMessage *message = &mMessage;
-    ShowSaveMessage(message, 0x012e0003);
+    ShowSaveMessage(message, TEXT_ID_SYSTEM_SAVING_AND_SAVED);
     mSaveBuffer = saveBuffer;
     gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_JINGLE, SEQ_SAVE_BRIDGE), 0);
 }
@@ -187,7 +188,7 @@ inline Error::Error(s32 textId) : mShownFrames(0) {
     ShowSaveMessage(message, textId);
 }
 
-inline RengerNet::RengerNet() : mUnk_04(0), mMessage(0x012e008c) {}
+inline RengerNet::RengerNet() : mUnk_04(0), mMessage(TEXT_ID_SYSTEM_RANGER_NET_ADDED) {}
 
 inline SaveDialog2::SaveDialog2(s32 textId) : SaveDialog(textId) {}
 
@@ -208,7 +209,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
             *(GameDataCopy *) buffer = *(GameDataCopy *) game;
             *(SaveDataCopy *) &buffer->mSaveData = *(SaveDataCopy *) &game->mSaveData;
         } else if (ShouldShowSaveDialog() != FALSE) {
-            mCurrentState = new SaveDialog0(0x012e001d);
+            mCurrentState = new SaveDialog0(TEXT_ID_SYSTEM_ASK_RECORD_ON_STYLER);
         } else {
             mCurrentState = new Saving(mSaveBuffer);
         }
@@ -217,7 +218,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
         if (dynamic_cast<RengerNet *>(mCurrentState) != NULL) {
             delete mCurrentState;
             if (ShouldShowSaveDialog() != FALSE) {
-                mCurrentState = new SaveDialog0(0x012e001d);
+                mCurrentState = new SaveDialog0(TEXT_ID_SYSTEM_ASK_RECORD_ON_STYLER);
             } else {
                 mCurrentState = new Saving(mSaveBuffer);
             }
@@ -225,9 +226,9 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
             u8 confirmed = dynamic_cast<SaveDialog0 *>(mCurrentState)->mPrompt.mConfirmed;
             delete mCurrentState;
             if (confirmed != FALSE) {
-                mCurrentState = new SaveDialog1(0x012e008e);
+                mCurrentState = new SaveDialog1(TEXT_ID_SYSTEM_ASK_LOSE_OTHER_FILE);
             } else {
-                mCurrentState = new SaveDialog2(0x012e008f);
+                mCurrentState = new SaveDialog2(TEXT_ID_SYSTEM_ASK_LOSE_UNSAVED_ACTIVITIES);
             }
         } else if (dynamic_cast<SaveDialog1 *>(mCurrentState) != NULL) {
             u8 confirmed = dynamic_cast<SaveDialog1 *>(mCurrentState)->mPrompt.mConfirmed;
@@ -235,7 +236,7 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
             if (confirmed != FALSE) {
                 mCurrentState = new Saving(mSaveBuffer);
             } else {
-                mCurrentState = new SaveDialog2(0x012e008f);
+                mCurrentState = new SaveDialog2(TEXT_ID_SYSTEM_ASK_LOSE_UNSAVED_ACTIVITIES);
             }
         } else if (dynamic_cast<SaveDialog2 *>(mCurrentState) != NULL) {
             // Every refusal leads here, which leaves for the title or starts the prompts over.
@@ -244,12 +245,12 @@ FactoryBase *ModeSaveComplete::UpdateMode() {
             if (confirmed != FALSE) {
                 return gFactoryModeTitle;
             }
-            mCurrentState = new SaveDialog0(0x012e001d);
+            mCurrentState = new SaveDialog0(TEXT_ID_SYSTEM_ASK_RECORD_ON_STYLER);
         } else if (dynamic_cast<Saving *>(mCurrentState) != NULL) {
             u8 failed = dynamic_cast<Saving *>(mCurrentState)->mFailed;
             delete mCurrentState;
             if (failed != FALSE) {
-                mCurrentState = new Error(0x012e0069);
+                mCurrentState = new Error(TEXT_ID_SYSTEM_DATA_WRITE_FAILED);
             } else {
                 return gFactoryModeTitle;
             }
