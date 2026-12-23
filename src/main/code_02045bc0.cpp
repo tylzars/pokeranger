@@ -277,8 +277,8 @@ struct TempScreenPoint : ScreenPoint {
     ~TempScreenPoint() {}
 };
 
-BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released, u8 ignorePoint,
-                  u8 aheadSearch) {
+BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released,
+                   u8 ignorePoint, u8 aheadSearch) {
     BOOL handled = FALSE;
     TempScreenPoint originCopy;
     TempScreenPoint pointCopy;
@@ -315,14 +315,14 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
         }
     } else if (down != 0) {
         TPTarget *downHit = FindTouchedObject(mgr, point, 2, player, ignorePoint, aheadSearch);
-        s32 accepted;
+        BOOL accepted;
         Vec3 dragPos;
         handled = downHit != NULL;
         SetVec(&dragPos, point->mX << 12, point->mY << 12, 0);
         mgr->SetDragEndPoint(player, &dragPos);
         accepted = mgr->OnTouchDown(player, downHit);
         if (IsDragEnabled(mgr, player) != FALSE) {
-            if (accepted != 0 && downHit != mgr->mPlayerStates[player].mPressedObject) {
+            if (accepted != FALSE && downHit != mgr->mPlayerStates[player].mPressedObject) {
                 u8 *startedFlag = &mgr->mPlayerStates[player].mDragStarted;
                 if (*startedFlag == 0) {
                     mgr->StartDrag(player);
@@ -340,7 +340,7 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
                 mgr->SetDragStartPoint(player, &objectPos);
             }
         }
-        if (accepted == 0) {
+        if (accepted == FALSE) {
             u8 *startedFlag = &mgr->mPlayerStates[player].mDragStarted;
             if (*startedFlag != 0) {
                 *startedFlag = FALSE;
@@ -350,7 +350,7 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
     } else if (released != 0) {
         TPTarget *releasedHit = FindTouchedObject(mgr, point, 1, player, ignorePoint, aheadSearch);
         handled = releasedHit != NULL;
-        if (mgr->OnTouchReleased(player, releasedHit) != 0) {
+        if (mgr->OnTouchReleased(player, releasedHit) != FALSE) {
             if (IsDragEnabled(mgr, player) != FALSE && mgr->mPlayerStates[player].mDragStarted != 0) {
                 mgr->FinishDrag(player);
             }

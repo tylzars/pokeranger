@@ -405,8 +405,8 @@ public:
     virtual BOOL IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
     virtual s32 GetCaptureRecords(MapCaptureRecord **records);
-    virtual s32 RecordCapture(Pokemon *pokemon);
-    virtual s32 BindFgmList();
+    virtual BOOL RecordCapture(Pokemon *pokemon);
+    virtual BOOL BindFgmList();
     virtual void UnbindFgmList();
 
     static void *operator new(unsigned long size) {
@@ -634,7 +634,7 @@ public:
     virtual BOOL IsCapturePlaying();
     virtual void RemoveMapLineCharacters();
     virtual s32 GetCaptureRecords(MapCaptureRecord **records);
-    virtual s32 RecordCapture(Pokemon *pokemon);
+    virtual BOOL RecordCapture(Pokemon *pokemon);
     void NopWaveEffectPokemon();
     void NopTintEffectPokemon();
 

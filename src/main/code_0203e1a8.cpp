@@ -25,7 +25,7 @@ void Pokemon::UpdateCurrentState() {
             SpawnOrbitEffects();
         }
         // The checks run first can take over the frame, and then the state is skipped.
-        if (UpdateBeforeState(this) == 0) {
+        if (UpdateBeforeState(this) == FALSE) {
             SetVec(&velocity, 0, 0, 0);
             // Each state fills in this frame's velocity; some first look for something to react to.
             switch (mState) {

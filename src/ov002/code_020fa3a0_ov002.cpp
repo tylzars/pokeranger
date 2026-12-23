@@ -1721,10 +1721,10 @@ static inline BOOL IsHeldTouchablePokemon(Character *character) {
 }
 
 // While the touch is held: follows the pointer from the pressed character to a possible target.
-s32 ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
+BOOL ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player;
     s32 isSoloWazaDrag;
-    s32 result;
+    BOOL result;
     s32 isDarkTint;
     Character *nextCharacter;
     Character *nextActionObject;
@@ -1737,7 +1737,7 @@ s32 ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
     s32 levelOrInputIndex;
     s32 testedKind;
     isSoloWazaDrag = 0;
-    result = 0;
+    result = FALSE;
     player = mPlayers[playerIndex];
     if (player->mMap != NULL) {
         isDarkTint = player->mMap->mDarkTintActive;
@@ -1826,30 +1826,30 @@ s32 ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
                 }
             }
             // The result says whether this held touch may still become a drag.
-            result = 1;
+            result = TRUE;
             if (mTouchDragDisabled != 0) {
-                result = 0;
+                result = FALSE;
             } else if (player->IsHelpRunning() != FALSE) {
-                result = 0;
+                result = FALSE;
             } else if (heldCharacter == NULL) {
-                result = 0;
+                result = FALSE;
             } else if (heldCharacter->GetCharacterKind() == 5) {
-                result = 0;
+                result = FALSE;
             } else if (heldCharacter->GetCharacterKind() == 3 || heldCharacter->GetCharacterKind() == 1 ||
                        heldCharacter->GetCharacterKind() == 2) {
-                result = 0;
+                result = FALSE;
             } else if (heldCharacter->GetCharacterKind() == 4) {
                 if (IsAllowedCharacter(heldCharacter) == FALSE && GetVariable(gMissionState, 0x10007b) == 0) {
-                    result = 0;
+                    result = FALSE;
                 } else {
                     wazaKind = heldCharacter->GetWazaKind();
                     if (((testedKind = heldCharacter->GetWazaKind()) > 22 && testedKind < 26) ||
                         ((testedKind = heldCharacter->GetWazaKind()) > 27 && testedKind < 31) ||
                         ((testedKind = heldCharacter->GetWazaKind()) > 32 && testedKind < 36)) {
-                        result = 0;
+                        result = FALSE;
                     }
                     if (IsYakumonoWazaKind(wazaKind) == FALSE) {
-                        result = 0;
+                        result = FALSE;
                     }
                 }
             }
@@ -1889,7 +1889,7 @@ s32 ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
             StartDrag(levelOrInputIndex);
             SetDragLocked(levelOrInputIndex, TRUE);
             StopDrag(levelOrInputIndex);
-            result = 0;
+            result = FALSE;
         } else {
             SetHoldAfterDrag(levelOrInputIndex, 0);
             SetCharacterOrangeOutline(&player->mSelectedMember, FALSE);
@@ -1907,8 +1907,8 @@ s32 ModeField::UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
 }
 
 // Handles the pen lifting: a tap selects a character, a drag that ends on a partner adds it as a helper.
-s32 ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
-    s32 result = 0;
+BOOL ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
+    BOOL result = FALSE;
     FieldPlayer *player = mPlayers[playerIndex];
     Character *nextActionObject;
     Character *nextSelectedMember;
@@ -1924,7 +1924,7 @@ s32 ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
                 if (pressedCharacter->GetCharacterKind() == 4) {
                     if (player->mPointedCharacter.GetCharacter() == releasedCharacter) {
                         if (player->AddHelper(releasedCharacter) != -1) {
-                            result = 1;
+                            result = TRUE;
                         }
                     }
                 }
@@ -1935,7 +1935,7 @@ s32 ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
                 } else if (player->mPointedCharacter.GetCharacter() == releasedCharacter) {
                     RemoveActionControl(gCharacterMgr, releasedCharacter);
                     if (player->AddHelper(releasedCharacter) != -1) {
-                        result = 1;
+                        result = TRUE;
                     }
                 }
             } else if (releasedCharacter->GetCharacterKind() == 3) {
@@ -1959,10 +1959,10 @@ s32 ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
                     nextSelectedMember = NULL;
                 } else if (player->mPointedCharacter.GetCharacter() == releasedCharacter) {
                     SetDragLocked(gGameData->mPlayerInputIndices[player->mPlayerIndex], TRUE);
-                    result = 1;
+                    result = TRUE;
                 }
             } else {
-                result = 0;
+                result = FALSE;
             }
             SetCharacterKindOutline(&player->mPointedCharacter, FALSE);
             SetCharacterHandle(&player->mPointedCharacter, 0);
@@ -2021,7 +2021,7 @@ s32 ModeField::StartTouchWhileHelping(s32 playerIndex, TPTarget *touched) {
     return 0;
 }
 
-s32 ModeField::UpdateTouchWhileHelping(s32 playerIndex, TPTarget *touched) {
+BOOL ModeField::UpdateTouchWhileHelping(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player->IsHelpIdle() != FALSE) {
         player->mSelectionTimer = 0xf0;
@@ -2032,12 +2032,12 @@ s32 ModeField::UpdateTouchWhileHelping(s32 playerIndex, TPTarget *touched) {
         SetCharacterKindOutline(&player->mActionObject, TRUE);
         SetCharacterKindOutline(&player->mPointedCharacter, TRUE);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeField::StopTouchWhileHelping(s32 playerIndex, TPTarget *target) {
+BOOL ModeField::StopTouchWhileHelping(s32 playerIndex, TPTarget *target) {
     mPlayers[playerIndex]->IsHelpIdle();
-    return 0;
+    return FALSE;
 }
 
 s32 ModeField::StartTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
@@ -2067,17 +2067,17 @@ s32 ModeField::StartTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
     return result != 0 ? 2 : 0;
 }
 
-s32 ModeField::UpdateTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
-    return 0;
+BOOL ModeField::UpdateTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
+    return FALSE;
 }
 
-s32 ModeField::StopTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
+BOOL ModeField::StopTouchWhileCapturing(s32 playerIndex, TPTarget *touched) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player->IsHelpIdle() != FALSE) {
         SetCharacterKindOutline(&player->mPressedCharacter, FALSE);
         SetCharacterHandle(&player->mPressedCharacter, 0);
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeField::StartTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
@@ -2106,12 +2106,12 @@ s32 ModeField::StartTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
     return result != 0 ? 2 : 0;
 }
 
-s32 ModeField::StopTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
-    return 0;
+BOOL ModeField::StopTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
+    return FALSE;
 }
 
-s32 ModeField::UpdateTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
-    return 0;
+BOOL ModeField::UpdateTouchWhileInTrial(s32 playerIndex, TPTarget *touched) {
+    return FALSE;
 }
 
 s32 ModeField::StartTouchWhileOnPartyMap(s32 playerIndex, TPTarget *touched) {
@@ -2182,8 +2182,8 @@ s32 ModeField::OnTouchPressed(s32 inputIndex, ScreenPoint *touchPos, TPTarget *t
     return result;
 }
 
-s32 ModeField::OnTouchDown(s32 inputIndex, TPTarget *touched) {
-    s32 result = 0;
+BOOL ModeField::OnTouchDown(s32 inputIndex, TPTarget *touched) {
+    BOOL result = FALSE;
     s32 playerIndex;
     FieldPlayer *player;
     playerIndex = FindPlayerOfInput(inputIndex);
@@ -2207,8 +2207,8 @@ s32 ModeField::OnTouchDown(s32 inputIndex, TPTarget *touched) {
     return result;
 }
 
-s32 ModeField::OnTouchReleased(s32 inputIndex, TPTarget *touched) {
-    s32 result = 0;
+BOOL ModeField::OnTouchReleased(s32 inputIndex, TPTarget *touched) {
+    BOOL result = FALSE;
     FieldPlayer *player;
     s32 playerIndex;
     playerIndex = FindPlayerOfInput(inputIndex);

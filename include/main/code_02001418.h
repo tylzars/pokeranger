@@ -12,7 +12,7 @@ class ModeMgr;
 BOOL IsSleepAllowed(Game *system);
 BOOL IsResetAllowed(Game *system);
 void DrawGameSystem(Game *system);
-s32 UpdateGameSystem(Game *input);
+BOOL UpdateGameSystem(Game *input);
 
 extern HSN::ControllerStd *gController;
 extern SaveFileMgr *gSaveFileMgr;

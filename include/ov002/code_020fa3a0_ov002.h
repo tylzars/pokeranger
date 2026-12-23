@@ -716,8 +716,8 @@ public:
     virtual void NopAfterPlayerTouch(s32 player);
     virtual void SetDragHidden(s32 playerIndex, BOOL isHidden);
     virtual s32 OnTouchPressed(s32 inputIndex, ScreenPoint *touchPos, TPTarget *touched);
-    virtual s32 OnTouchReleased(s32 inputIndex, TPTarget *touched);
-    virtual s32 OnTouchDown(s32 inputIndex, TPTarget *touched);
+    virtual BOOL OnTouchReleased(s32 inputIndex, TPTarget *touched);
+    virtual BOOL OnTouchDown(s32 inputIndex, TPTarget *touched);
     void UpdateHpGaugeSlide();
     void SetHpGaugeShowRequested(BOOL requested);
     void SetHpGaugeHideRequestedByFreeze(BOOL requested);
@@ -745,17 +745,17 @@ public:
     BOOL IsMenuRequestDone();
     void UpdateMenuRequest();
     s32 StartTouchWhileOnPartyMap(s32 playerIndex, TPTarget *touched);
-    s32 UpdateTouchWhileInTrial(s32 playerIndex, TPTarget *touched);
-    s32 StopTouchWhileInTrial(s32 playerIndex, TPTarget *touched);
+    BOOL UpdateTouchWhileInTrial(s32 playerIndex, TPTarget *touched);
+    BOOL StopTouchWhileInTrial(s32 playerIndex, TPTarget *touched);
     s32 StartTouchWhileInTrial(s32 playerIndex, TPTarget *touched);
-    s32 StopTouchWhileCapturing(s32 playerIndex, TPTarget *touched);
-    s32 UpdateTouchWhileCapturing(s32 playerIndex, TPTarget *touched);
+    BOOL StopTouchWhileCapturing(s32 playerIndex, TPTarget *touched);
+    BOOL UpdateTouchWhileCapturing(s32 playerIndex, TPTarget *touched);
     s32 StartTouchWhileCapturing(s32 playerIndex, TPTarget *touched);
-    s32 StopTouchWhileHelping(s32 playerIndex, TPTarget *target);
-    s32 UpdateTouchWhileHelping(s32 playerIndex, TPTarget *touched);
+    BOOL StopTouchWhileHelping(s32 playerIndex, TPTarget *target);
+    BOOL UpdateTouchWhileHelping(s32 playerIndex, TPTarget *touched);
     s32 StartTouchWhileHelping(s32 playerIndex, TPTarget *touched);
-    s32 StopTouchWhileIdle(s32 playerIndex, TPTarget *touched);
-    s32 UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched);
+    BOOL StopTouchWhileIdle(s32 playerIndex, TPTarget *touched);
+    BOOL UpdateTouchWhileIdle(s32 playerIndex, TPTarget *touched);
     s32 StartTouchWhileIdle(s32 playerIndex, ScreenPoint *touchPos, TPTarget *touched);
 
     /* 00c8 */ DataFileCache mDataFileCache;

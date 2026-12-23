@@ -111,8 +111,8 @@ public:
     virtual void NopAfterPlayerTouch(s32 playerIndex);
     virtual void SetDragHidden(s32 playerIndex, BOOL isHidden);
     virtual s32 OnTouchPressed(s32 player, ScreenPoint *point, TPTarget *target);
-    virtual s32 OnTouchReleased(s32 player, TPTarget *target);
-    virtual s32 OnTouchDown(s32 player, TPTarget *target);
+    virtual BOOL OnTouchReleased(s32 player, TPTarget *target);
+    virtual BOOL OnTouchDown(s32 player, TPTarget *target);
 
     void UpdatePlayerTouch(s32 player);
 

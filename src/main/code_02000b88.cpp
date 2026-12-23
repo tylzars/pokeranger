@@ -63,7 +63,7 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
             if (gTextureVramMgr != NULL) {
                 FreeDelayedVramRefs(gTextureVramMgr);
             }
-            if (UpdateGameSystem(system) != 0) {
+            if (UpdateGameSystem(system) != FALSE) {
                 break;
             }
             DrawGameSystem(system);

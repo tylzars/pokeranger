@@ -51,7 +51,7 @@ int IsActionEffectActive(Pokemon *object) {
 }
 
 // A nonzero result skips this call's state handler.
-int UpdateBeforeState(Pokemon *object) {
+BOOL UpdateBeforeState(Pokemon *object) {
     object->mHitsLineAnywhere = 0;
     object->mUnk_621++;
     if (object->mFacesPlayer != 0) {
@@ -60,7 +60,7 @@ int UpdateBeforeState(Pokemon *object) {
     return UpdateTimersAndFollow(object);
 }
 
-int UpdateFacingPlayer(Pokemon *object) {
+BOOL UpdateFacingPlayer(Pokemon *object) {
     switch (object->mState) {
         case 15:
         case 16:
@@ -81,7 +81,7 @@ int UpdateFacingPlayer(Pokemon *object) {
     return TRUE;
 }
 
-int UpdateTimersAndFollow(Pokemon *object) {
+BOOL UpdateTimersAndFollow(Pokemon *object) {
     object->mUpdateFrames++;
     if (object->mStateTimer != 0) {
         object->mStateTimer--;

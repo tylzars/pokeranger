@@ -33,7 +33,7 @@ Game::~Game() {
     FreeBlock(mUnk_146e0);
 }
 
-s32 UpdateGameSystem(Game *system) {
+BOOL UpdateGameSystem(Game *system) {
     u16 input[6];
     u16 *copy;
     gController->UpdateController();
@@ -57,7 +57,7 @@ s32 UpdateGameSystem(Game *system) {
                       INPUT_UPDATE_MAIN | INPUT_UPDATE_PLAYERS | INPUT_UPDATE_CAPTURE_LINE | INPUT_UPDATE_DIRECT, input,
                       &input[3]);
     gModeMgr->Update();
-    return 0;
+    return FALSE;
 }
 
 void Mode::DrawMode() {}

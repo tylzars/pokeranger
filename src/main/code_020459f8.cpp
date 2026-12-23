@@ -2,12 +2,12 @@
 
 #pragma thumb off
 
-s32 TPTargetMgr::OnTouchDown(s32 player, TPTarget *target) {
-    return 1;
+BOOL TPTargetMgr::OnTouchDown(s32 player, TPTarget *target) {
+    return TRUE;
 }
 
-s32 TPTargetMgr::OnTouchReleased(s32 player, TPTarget *target) {
-    return 1;
+BOOL TPTargetMgr::OnTouchReleased(s32 player, TPTarget *target) {
+    return TRUE;
 }
 
 s32 TPTargetMgr::OnTouchPressed(s32 player, ScreenPoint *point, TPTarget *target) {

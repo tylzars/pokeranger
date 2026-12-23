@@ -909,9 +909,9 @@ void Map::DrawAll(MapCamera *camera) {
     }
 }
 
-s32 Map::BindFgmList() {
+BOOL Map::BindFgmList() {
     gMapFgmList = &mFgmList;
-    return 1;
+    return TRUE;
 }
 
 void Map::UnbindFgmList() {
@@ -4097,11 +4097,11 @@ s32 MapSnatch::GetCaptureRecords(MapCaptureRecord **records) {
 }
 
 // Records a capture and grants its experience; returns nonzero when that reaches the next level.
-s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
-    s32 leveledUp;
+BOOL MapSnatch::RecordCapture(Pokemon *pokemon) {
+    BOOL leveledUp;
     s32 targetIndex;
     s32 i;
-    leveledUp = 0;
+    leveledUp = FALSE;
     targetIndex = -1;
     for (i = 0; i < 8; i++) {
         if (IsCharacterHandleValid(&mTargets[i])) {
@@ -4113,7 +4113,7 @@ s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
     }
     if (targetIndex != -1) {
         if (mTargets[targetIndex].mCaptureRecorded != 0) {
-            return 0;
+            return FALSE;
         }
     }
     if (targetIndex != -1) {
@@ -4143,17 +4143,17 @@ s32 MapSnatch::RecordCapture(Pokemon *pokemon) {
         {
             u16 level = playerRecord->mLevel;
             if (level == GetLevelCap(playerRecord)) {
-                return 0;
+                return FALSE;
             }
         }
         nextLevelExperience =
             GetNextLevelExperience(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]]);
         if (nextLevelExperience == 0) {
-            return 0;
+            return FALSE;
         }
         if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]].mExperience >=
             nextLevelExperience) {
-            leveledUp = 1;
+            leveledUp = TRUE;
         }
     }
     return leveledUp;
@@ -4168,7 +4168,7 @@ BOOL RecordFreshCaptures(MapSnatch *mapSnatch) {
         if (pokemon->IsCaptured() != FALSE) {
             u32 flags = pokemon->mCharacterFlags;
             if ((flags & CHARACTER_FLAG_IN_PLAY) == 0 && (flags & CHARACTER_FLAG_DELETE_REQUESTED) == 0) {
-                if (mapSnatch->RecordCapture(pokemon) != 0) {
+                if (mapSnatch->RecordCapture(pokemon) != FALSE) {
                     leveledUp = TRUE;
                 }
             }
@@ -4444,7 +4444,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
                     // Maps of one update mode rest while they are out of view.
                     if (isInView[index] != 0 || mMaps[index]->mUpdateMode != MAP_UPDATE_MODE_IN_VIEW) {
                         mCurrentMap = mMaps[index];
-                        if (mCurrentMap->BindFgmList() != 0) {
+                        if (mCurrentMap->BindFgmList() != FALSE) {
                             mCurrentMap->UpdateAll();
                             mCurrentMap->UnbindFgmList();
                         }
@@ -4463,7 +4463,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
                 if (mMaps[index] != 0) {
                     if (isInView[index] != 0 || mMaps[index]->mUpdateMode != MAP_UPDATE_MODE_IN_VIEW) {
                         mCurrentMap = mMaps[index];
-                        if (mCurrentMap->BindFgmList() != 0) {
+                        if (mCurrentMap->BindFgmList() != FALSE) {
                             mCurrentMap->Animate();
                             mCurrentMap->UnbindFgmList();
                         }
@@ -4475,7 +4475,7 @@ void MapMgr::UpdateMaps(s32 updateFlags) {
         for (index = 0; index < 4; index++) {
             if (mMaps[index] != 0) {
                 mCurrentMap = mMaps[index];
-                if (mCurrentMap->BindFgmList() != 0) {
+                if (mCurrentMap->BindFgmList() != FALSE) {
                     mCurrentMap->UpdateFgmVolume();
                     mCurrentMap->UnbindFgmList();
                 }
@@ -4516,7 +4516,7 @@ void MapMgr::DrawViewMap() {
         Vec3 lookAt = GetCameraLookAt(mMainCamera);
         mViewMap = FindLoadedMapAtPosition(this, &lookAt);
         if (mViewMap != NULL) {
-            if (mViewMap->BindFgmList() != 0) {
+            if (mViewMap->BindFgmList() != FALSE) {
                 Vec3 lookAtInMap = GetCameraLookAtInMap(mMainCamera, mViewMap);
                 mViewMap->SetLookAt(lookAtInMap);
                 mViewMap->DrawAll(mMainCamera);
@@ -4937,8 +4937,8 @@ Vec3 *MapSnatch::GetHomeLookAt() {
     return &mHomeLookAt;
 }
 
-s32 Map::RecordCapture(Pokemon *pokemon) {
-    return 0;
+BOOL Map::RecordCapture(Pokemon *pokemon) {
+    return FALSE;
 }
 s32 Map::GetCaptureRecords(MapCaptureRecord **records) {
     return 0;

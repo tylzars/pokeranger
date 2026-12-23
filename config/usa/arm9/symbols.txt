@@ -8420,10 +8420,10 @@ data_020ef754 kind:data(any) addr:0x020ef754
 data_020ef76c kind:data(any) addr:0x020ef76c
 data_020ef794 kind:data(any) addr:0x020ef794
 @7821 kind:data(any) addr:0x020ef7b4 local
-@2656 kind:data(any) addr:0x020ef7c4 local
-@2657 kind:data(any) addr:0x020ef7d8 local
-@2658 kind:data(any) addr:0x020ef7e4 local
-@2659 kind:data(any) addr:0x020ef7ec local
+@2652 kind:data(any) addr:0x020ef7c4 local
+@2653 kind:data(any) addr:0x020ef7d8 local
+@2654 kind:data(any) addr:0x020ef7e4 local
+@2655 kind:data(any) addr:0x020ef7ec local
 @5007 kind:data(any) addr:0x020ef7f0 local
 gReaderNpcNameDatName kind:data(any) addr:0x020ef7f4 local
 gReaderMapTextDatName kind:data(any) addr:0x020ef808 local
