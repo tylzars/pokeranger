@@ -690,7 +690,7 @@ struct TrialSpawnEntry {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-struct TrialSecondSpawn {
+struct TrialLineupSpawn {
     /* 0 */ s32 mSpecies;
     /* 4 */ u8 mIsPartner;
     /* 5 */ u8 pad_5;
@@ -733,10 +733,10 @@ struct MapCreateParams : MapLoadParams {
     /* 02c */ u8 mIsReleaseMap;
     /* 02d */ u8 mCountsLoopStat;
     /* 02e */ u16 mSpawnCount;
-    /* 030 */ u16 mSecondSpawnCount;
+    /* 030 */ u16 mLineupSpawnCount;
     /* 032 */ u8 pad_032[0x2];
     /* 034 */ TrialSpawnEntry mSpawns[8];
-    /* 134 */ TrialSecondSpawn mSecondSpawns[32];
+    /* 134 */ TrialLineupSpawn mLineupSpawns[32];
 };
 
 MapCreateParams MakeCaptureMapParams(s16 playerIndex, Map *map, Vec3 *pos);

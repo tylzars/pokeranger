@@ -3,22 +3,23 @@
 
 #pragma thumb off
 
-void SetBillboardData(Billboard *billboard, ObjDescEntry *data) {
-    billboard->mData = data;
-    billboard->mTexturePieces = billboard->mData->mTextures->mPieces;
-    billboard->mCells = billboard->mData->mCells->mFrames;
+void SetBillboardDesc(Billboard *billboard, ObjDescEntry *desc) {
+    billboard->mObjDesc = desc;
+    billboard->mTexturePieces = billboard->mObjDesc->mTextures->mPieces;
+    billboard->mCells = billboard->mObjDesc->mCells->mFrames;
     billboard->mDrawFlags |= BILLBOARD_FLAG_CHARS_DIRTY;
     billboard->mDrawFlags &= ~BILLBOARD_FLAG_ANIM_ADVANCED;
     if ((billboard->mDrawFlags & BILLBOARD_FLAG_STREAM_CHARS) == 0) {
-        TexturePieceSet *texture = billboard->mData->mTextures;
+        TexturePieceSet *texture = billboard->mObjDesc->mTextures;
         UploadVramTexture(&billboard->mTexture, 3, billboard->mTexturePieces->mData, texture->mSize, texture->mPieces,
                           0);
     }
-    UploadVramPalette(&billboard->mTexture, billboard->mData->mPalette->mColors, billboard->mData->mPalette->mSize);
+    UploadVramPalette(&billboard->mTexture, billboard->mObjDesc->mPalette->mColors,
+                      billboard->mObjDesc->mPalette->mSize);
 }
 
-void SetBillboardDataAndRestart(Billboard &billboard, ObjDescEntry *data) {
-    SetBillboardData(&billboard, data);
+void SetBillboardDescAndRestart(Billboard &billboard, ObjDescEntry *desc) {
+    SetBillboardDesc(&billboard, desc);
     billboard.mAnim.ResetPlayback();
     billboard.mOffsetVelocityZ = 0;
     billboard.mOffsetVelocityY = billboard.mOffsetVelocityZ;
@@ -55,7 +56,7 @@ s32 UpdateBillboardPalette(Billboard *billboard) {
     s32 result;
     if ((*(const u16 *) &billboard->mDrawFlags & BILLBOARD_FLAG_PALETTE_DIRTY) > 0) {
         billboard->mDrawFlags &= ~BILLBOARD_FLAG_PALETTE_DIRTY;
-        result = BlendBillboardPalette(&billboard->mPaletteBlend, billboard->mData);
+        result = BlendBillboardPalette(&billboard->mPaletteBlend, billboard->mObjDesc);
     } else {
         result = 0;
     }
@@ -77,7 +78,7 @@ TextureVram *GetBillboardTexture(Billboard &billboard) {
 void InitBillboard(Billboard *billboard) {
     billboard->mPaletteRow = 0;
     billboard->mPaletteOverride = 0;
-    billboard->mData = NULL;
+    billboard->mObjDesc = NULL;
     billboard->mTexturePieces = NULL;
     billboard->mCells = NULL;
     billboard->mBillboardPos.z = 0;
@@ -130,7 +131,7 @@ Billboard *AllocBillboard(BillboardPool *pool) {
 
 inline Billboard::Billboard(ObjDescEntry *data) {
     InitBillboard(this);
-    SetBillboardDataAndRestart(*this, data);
+    SetBillboardDescAndRestart(*this, data);
 }
 
 Billboard *CreateBillboard(BillboardPool *pool, ObjDescEntry *data) {

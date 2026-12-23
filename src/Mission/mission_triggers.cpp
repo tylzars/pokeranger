@@ -88,10 +88,8 @@ BOOL IsPointInTrigger(MissionState *missionState, AreaTrigger *trigger, Vec3 *or
 }
 
 BOOL MissionState::AreTriggerConditionsMet(AreaTrigger *trigger) {
-    if (CheckCondition(this, &trigger->mConditions[0]) &&
-        CheckCondition(this, &trigger->mConditions[1]) &&
-        CheckCondition(this, &trigger->mConditions[2]) &&
-        CheckCondition(this, &trigger->mConditions[3])) {
+    if (IsConditionMet(this, &trigger->mConditions[0]) && IsConditionMet(this, &trigger->mConditions[1]) &&
+        IsConditionMet(this, &trigger->mConditions[2]) && IsConditionMet(this, &trigger->mConditions[3])) {
         return TRUE;
     }
     return FALSE;

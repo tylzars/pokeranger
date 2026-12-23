@@ -296,7 +296,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                     s32 i;
                     for (i = 0; i < count0; i++, spawn++, oldSpawn++) {
                         spawn->mPlayerId = oldSpawn->mPlayerId;
-                        spawn->mPokemonId = zero0;
+                        spawn->mSpecies = zero0;
                         spawn->mYakumonoId = zero0;
                         spawn->mItemId = zero0;
                         spawn->mSpawnCharacterId = zero0;
@@ -333,7 +333,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                     s32 conditionIndex;
                     for (i = 0; i < count1; i++, spawn++, oldSpawn++) {
                         spawn->mPlayerId = oldSpawn->mPlayerId;
-                        spawn->mPokemonId = oldSpawn->mPokemonId;
+                        spawn->mSpecies = oldSpawn->mSpecies;
                         spawn->mYakumonoId = oldSpawn->mYakumonoId;
                         spawn->mItemId = oldSpawn->mItemId;
                         spawn->mSpawnCharacterId = oldSpawn->mSpawnCharacterId;
@@ -369,7 +369,7 @@ s32 LoadMissionFile(MissionData *missionData) {
                     for (i = 0; i < count2; i++, spawn++, oldSpawn++) {
                         s32 conditionIndex;
                         spawn->mPlayerId = oldSpawn->mPlayerId;
-                        spawn->mPokemonId = oldSpawn->mPokemonId;
+                        spawn->mSpecies = oldSpawn->mSpecies;
                         spawn->mYakumonoId = oldSpawn->mYakumonoId;
                         spawn->mItemId = oldSpawn->mItemId;
                         spawn->mSpawnCharacterId = oldSpawn->mSpawnCharacterId;
@@ -493,10 +493,10 @@ BOOL FindMapArrivalScript(MissionData *data, s32 mapId, s32 arrivalIndex, u32 *s
         for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
             if (entry->mMapId == mapId &&
                 (entry->mArrivalRecordIndex == MAP_EVENT_ANY || entry->mArrivalRecordIndex == arrivalIndex) &&
-                CheckCondition(gMissionState, &entry->mFirstCondition) &&
-                CheckCondition(gMissionState, &entry->mSecondCondition) &&
-                CheckCondition(gMissionState, &entry->mThirdCondition) &&
-                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                IsConditionMet(gMissionState, &entry->mFirstCondition) &&
+                IsConditionMet(gMissionState, &entry->mSecondCondition) &&
+                IsConditionMet(gMissionState, &entry->mThirdCondition) &&
+                IsConditionMet(gMissionState, &entry->mFourthCondition)) {
                 *scriptId = entry->mScriptId;
                 return TRUE;
             }
@@ -515,10 +515,10 @@ BOOL FindMapExitScript(MissionData *data, s32 mapId, s32 exitIndex, u32 *scriptI
         for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
             if (entry->mMapId == mapId &&
                 (entry->mExitEntryIndex == MAP_EVENT_ANY || entry->mExitEntryIndex == exitIndex) &&
-                CheckCondition(gMissionState, &entry->mFirstCondition) &&
-                CheckCondition(gMissionState, &entry->mSecondCondition) &&
-                CheckCondition(gMissionState, &entry->mThirdCondition) &&
-                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+                IsConditionMet(gMissionState, &entry->mFirstCondition) &&
+                IsConditionMet(gMissionState, &entry->mSecondCondition) &&
+                IsConditionMet(gMissionState, &entry->mThirdCondition) &&
+                IsConditionMet(gMissionState, &entry->mFourthCondition)) {
                 *scriptId = entry->mScriptId;
                 *allowsChange = entry->mAllowsMapChange != 0 ? 1 : 0;
                 return TRUE;
@@ -549,12 +549,13 @@ s32 FindYakuScriptId(MissionData *data, Character *character) {
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
-            if (!(entry->mPokemonId != 0 &&
+            if (!(entry->mSpawnCharacterIdOrSpecies != 0 &&
                   (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
-                  (entry->mPokemonId >= 0x4000
-                       ? (entry->mPokemonId == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mPokemonId == character->GetCharacterId() ? 1 : noPokemonIdMatch)) != 0) &&
+                  (entry->mSpawnCharacterIdOrSpecies >= 0x4000
+                       ? (entry->mSpawnCharacterIdOrSpecies == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
+                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                      0) &&
                 !(entry->mYakumonoId != 0 && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
@@ -562,10 +563,10 @@ s32 FindYakuScriptId(MissionData *data, Character *character) {
                 (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != character->mSpawnCharacterId)) {
                 continue;
             }
-            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
-                CheckCondition(gMissionState, &entry->mSecondCondition) &&
-                CheckCondition(gMissionState, &entry->mThirdCondition) &&
-                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+            if (IsConditionMet(gMissionState, &entry->mFirstCondition) &&
+                IsConditionMet(gMissionState, &entry->mSecondCondition) &&
+                IsConditionMet(gMissionState, &entry->mThirdCondition) &&
+                IsConditionMet(gMissionState, &entry->mFourthCondition)) {
                 return entry->mScriptId;
             }
         }
@@ -594,12 +595,13 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
-            if (!(entry->mPokemonId != 0 &&
+            if (!(entry->mSpawnCharacterIdOrSpecies != 0 &&
                   (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
-                  (entry->mPokemonId >= 0x4000
-                       ? (entry->mPokemonId == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mPokemonId == character->GetCharacterId() ? 1 : noPokemonIdMatch)) != 0) &&
+                  (entry->mSpawnCharacterIdOrSpecies >= 0x4000
+                       ? (entry->mSpawnCharacterIdOrSpecies == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
+                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                      0) &&
                 !(entry->mYakumonoId != 0 && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
@@ -607,10 +609,10 @@ s32 FindYakuMessageId(MissionData *data, Character *character) {
                 (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != character->mSpawnCharacterId)) {
                 continue;
             }
-            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
-                CheckCondition(gMissionState, &entry->mSecondCondition) &&
-                CheckCondition(gMissionState, &entry->mThirdCondition) &&
-                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+            if (IsConditionMet(gMissionState, &entry->mFirstCondition) &&
+                IsConditionMet(gMissionState, &entry->mSecondCondition) &&
+                IsConditionMet(gMissionState, &entry->mThirdCondition) &&
+                IsConditionMet(gMissionState, &entry->mFourthCondition)) {
                 return entry->mMessageId;
             }
         }
@@ -640,12 +642,13 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
                 continue;
             }
             // High ids name one spawned character, low ids every character of a kind.
-            if (!(entry->mPokemonId != 0 &&
+            if (!(entry->mSpawnCharacterIdOrSpecies != 0 &&
                   (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
-                  (entry->mPokemonId >= 0x4000
-                       ? (entry->mPokemonId == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mPokemonId == character->GetCharacterId() ? 1 : noPokemonIdMatch)) != 0) &&
+                  (entry->mSpawnCharacterIdOrSpecies >= 0x4000
+                       ? (entry->mSpawnCharacterIdOrSpecies == character->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
+                       : (entry->mSpawnCharacterIdOrSpecies == character->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                      0) &&
                 !(entry->mYakumonoId != 0 && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == character->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
@@ -653,10 +656,10 @@ s32 FindYakuQueuedScriptId(MissionData *data, Character *character) {
                 (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != character->mSpawnCharacterId)) {
                 continue;
             }
-            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
-                CheckCondition(gMissionState, &entry->mSecondCondition) &&
-                CheckCondition(gMissionState, &entry->mThirdCondition) &&
-                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+            if (IsConditionMet(gMissionState, &entry->mFirstCondition) &&
+                IsConditionMet(gMissionState, &entry->mSecondCondition) &&
+                IsConditionMet(gMissionState, &entry->mThirdCondition) &&
+                IsConditionMet(gMissionState, &entry->mFourthCondition)) {
                 return entry->mQueuedScriptId;
             }
         }
@@ -685,12 +688,13 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
             if (entry->mMapId != 0 && entry->mMapId != mapId) {
                 continue;
             }
-            if (!(entry->mPokemonId != 0 &&
+            if (!(entry->mSpawnCharacterIdOrSpecies != 0 &&
                   (yakumono->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
                    yakumono->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
-                  (entry->mPokemonId >= 0x4000
-                       ? (entry->mPokemonId == yakumono->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
-                       : (entry->mPokemonId == yakumono->GetCharacterId() ? 1 : noPokemonIdMatch)) != 0) &&
+                  (entry->mSpawnCharacterIdOrSpecies >= 0x4000
+                       ? (entry->mSpawnCharacterIdOrSpecies == yakumono->mSpawnCharacterId ? 1 : noPokemonOwnIdMatch)
+                       : (entry->mSpawnCharacterIdOrSpecies == yakumono->GetCharacterId() ? 1 : noPokemonIdMatch)) !=
+                      0) &&
                 !(entry->mYakumonoId != 0 && yakumono->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                   (entry->mYakumonoId >= 0x4000
                        ? (entry->mYakumonoId == yakumono->mSpawnCharacterId ? 1 : noYakumonoOwnIdMatch)
@@ -698,10 +702,10 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono) {
                 (entry->mSpawnCharacterId == 0 || entry->mSpawnCharacterId != yakumono->mSpawnCharacterId)) {
                 continue;
             }
-            if (CheckCondition(gMissionState, &entry->mFirstCondition) &&
-                CheckCondition(gMissionState, &entry->mSecondCondition) &&
-                CheckCondition(gMissionState, &entry->mThirdCondition) &&
-                CheckCondition(gMissionState, &entry->mFourthCondition)) {
+            if (IsConditionMet(gMissionState, &entry->mFirstCondition) &&
+                IsConditionMet(gMissionState, &entry->mSecondCondition) &&
+                IsConditionMet(gMissionState, &entry->mThirdCondition) &&
+                IsConditionMet(gMissionState, &entry->mFourthCondition)) {
                 return entry->mHelpDoneScriptId;
             }
         }

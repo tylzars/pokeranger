@@ -45,7 +45,7 @@ void Pokemon::ApplyCondition8() {
     if ((mPokemonFlags & POKEMON_FLAG_CONDITION8) == 0) {
         PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_POISON_PEN01));
     }
-    SetAnimation(POKEMON_ANIM_STAND);
+    SetAnim(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION8;
     SetCondition8Effect(this, TRUE);
     frames = (mRecord->mHitRates->mHitType2Rate * 240) / 100;
@@ -57,7 +57,7 @@ void Pokemon::ApplyCondition8() {
 
 void Pokemon::ApplyCondition4() {
     s32 frames;
-    SetAnimation(POKEMON_ANIM_STAND);
+    SetAnim(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION4;
     SetCondition4Effect(this, TRUE);
     frames = (mRecord->mHitRates->mCondition4TimeRate * 300) / 100;
@@ -69,7 +69,7 @@ void Pokemon::ApplyCondition4() {
 
 void Pokemon::ApplyCondition2() {
     s32 frames;
-    SetAnimation(POKEMON_ANIM_STAND);
+    SetAnim(POKEMON_ANIM_STAND);
     mPokemonFlags |= POKEMON_FLAG_CONDITION2;
     frames = (mRecord->mHitRates->mCondition2TimeRate * 180) / 100;
     if (mConditionTimer < frames) {

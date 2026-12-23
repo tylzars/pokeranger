@@ -25,38 +25,38 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
             }
             moveKind = mMoveKind;
             if (moveKind == POKEMON_MOVE_KIND_HIDE_WHILE_MOVING && mHidesWhileMoving == 0) {
-                SetAnimation(POKEMON_ANIM_STAND);
+                SetAnim(POKEMON_ANIM_STAND);
                 mStep = 2;
                 break;
             }
             if (moveKind == POKEMON_MOVE_KIND_ABILITY_ANIM) {
-                SetAnimation(POKEMON_ANIM_ABILITY);
+                SetAnim(POKEMON_ANIM_ABILITY);
                 mStep = 2;
                 break;
             }
             if (moveKind == POKEMON_MOVE_KIND_HIGH_JUMP) {
                 ResetMoveState();
-                SetAnimation(POKEMON_ANIM_WALK);
+                SetAnim(POKEMON_ANIM_WALK);
                 mStep = 2;
                 break;
             }
             if (mFlyStandDesc) {
-                if (GetAnimation() == POKEMON_ANIM_FLY || GetAnimation() == POKEMON_ANIM_HOVER) {
-                    SetAnimation(POKEMON_ANIM_FLY_STAND);
+                if (GetAnim() == POKEMON_ANIM_FLY || GetAnim() == POKEMON_ANIM_HOVER) {
+                    SetAnim(POKEMON_ANIM_FLY_STAND);
                     mStep = 1;
                     break;
                 }
             }
             if (mAttack1StandDesc) {
-                if (GetAnimation() == POKEMON_ANIM_ATTACK1) {
-                    SetAnimation(POKEMON_ANIM_ATTACK1_STAND);
+                if (GetAnim() == POKEMON_ANIM_ATTACK1) {
+                    SetAnim(POKEMON_ANIM_ATTACK1_STAND);
                     mStep = 1;
                     break;
                 }
             }
             if (mWalkStandDesc) {
-                if (GetAnimation() == POKEMON_ANIM_WALK) {
-                    SetAnimation(POKEMON_ANIM_WALK_STAND);
+                if (GetAnim() == POKEMON_ANIM_WALK) {
+                    SetAnim(POKEMON_ANIM_WALK_STAND);
                     if (mHidesWhileMoving) {
                         SpawnEffect9b();
                         mHidden = FALSE;
@@ -66,15 +66,15 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
                     break;
                 }
             }
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             if (mHidesWhileMoving) {
                 SetCollisionEnabled(TRUE);
             }
             mStep = 2;
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
-                SetAnimation(POKEMON_ANIM_STAND);
+            if (mAnim.IsAnimEnding(mObjDesc)) {
+                SetAnim(POKEMON_ANIM_STAND);
                 if (mHidesWhileMoving) {
                     SetCollisionEnabled(TRUE);
                 }
@@ -176,9 +176,9 @@ void Pokemon::UpdateAirRestState(Vec3 *move) {
                 break;
             }
             if (mMoveKind == POKEMON_MOVE_KIND_SLOPE) {
-                SetAnimation(POKEMON_ANIM_FLY);
+                SetAnim(POKEMON_ANIM_FLY);
             } else {
-                SetAnimation(POKEMON_ANIM_HOVER);
+                SetAnim(POKEMON_ANIM_HOVER);
             }
             if (mState == POKEMON_STATE_VIEW_EDGE_AIR_REST) {
                 mStateTimer = 1;

@@ -47,7 +47,7 @@ inline Billboard::~Billboard() {}
 
 inline Billboard::Billboard(ObjDescEntry *data) {
     InitBillboard(this);
-    SetBillboardDataAndRestart(*this, data);
+    SetBillboardDescAndRestart(*this, data);
 }
 
 inline NameselectPlayerS::SubEffect::SubEffect(ObjDescEntry *data) : Billboard(data) {}
@@ -66,7 +66,7 @@ NameselectPlayer::NameselectPlayer(u8 playerKind) : mFile(NULL) {
     ReadFileData(&file, mFile, 0);
     DC_FlushRange(mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mFile, GetFileDataSize(&file));
-    SetBillboardDataAndRestart(*this, FindObjDesc(&data, "standObjDesc"));
+    SetBillboardDescAndRestart(*this, FindObjDesc(&data, "standObjDesc"));
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
@@ -134,7 +134,7 @@ void UpdateNameselectPlayerS(NameselectPlayerS *player) {
     }
     if (player->mEffect != NULL) {
         AdvanceBillboardAnim(player->mEffect);
-        if (player->mEffect->mAnim.IsAnimEnding(player->mEffect->mData) != FALSE) {
+        if (player->mEffect->mAnim.IsAnimEnding(player->mEffect->mObjDesc) != FALSE) {
             delete player->mEffect;
             player->mEffect = NULL;
         }
@@ -154,7 +154,7 @@ void DrawNameselectPlayerS(NameselectPlayerS *player) {
 void SetNameselectPlayerSDesc(NameselectPlayerS *player, s32 descIndex) {
     NameselectPlayerS::SubEffect *effect;
     player->mDescIndex = descIndex;
-    SetBillboardDataAndRestart(*player, player->mDescs[player->mDescIndex]);
+    SetBillboardDescAndRestart(*player, player->mDescs[player->mDescIndex]);
     if (descIndex == NAMESELECT_PLAYER_DESC_POSE) {
         if (player->mPlayerKind == 0) {
             player->mFgmTimer = 150;
@@ -389,8 +389,8 @@ void DrawNameselectSetString(NameselectSetString *keys) {
 NameselectSetString::NameselectCursor::NameselectCursor(ObjDescEntry *desc) {
     mAnimId = 0;
     mAlpha = 15;
-    SetBillboardDataAndRestart(*this, desc);
-    SetAnim(&mAnim, mData, mAnimId);
+    SetBillboardDescAndRestart(*this, desc);
+    SetAnim(&mAnim, mObjDesc, mAnimId);
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
 }
 
@@ -416,7 +416,7 @@ void NameselectSetString::NameselectCursor::Place(s8 animId, s32 x, s32 y, s32 z
     Vec3 position;
     mAnimId = animId;
     mTimer = frames;
-    SetAnim(&mAnim, mData, mAnimId);
+    SetAnim(&mAnim, mObjDesc, mAnimId);
     if (mTimer == 0) {
         mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     } else {
@@ -882,7 +882,7 @@ s32 MenuNameselectInput::UpdateMenu() {
                 }
                 break;
             case NAMESELECT_PLAYER_DESC_STAND2:
-                if (mPlayer->mAnim.IsAnimEnding(mPlayer->mData) != FALSE) {
+                if (mPlayer->mAnim.IsAnimEnding(mPlayer->mObjDesc) != FALSE) {
                     SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_STAND);
                 }
                 break;
@@ -938,7 +938,7 @@ s32 MenuNameselectInput::UpdateMenu() {
             }
             break;
         case NAMESELECT_INPUT_STATE_POSE:
-            if (mPlayer->mAnim.IsAnimEnding(mPlayer->mData) != FALSE) {
+            if (mPlayer->mAnim.IsAnimEnding(mPlayer->mObjDesc) != FALSE) {
                 mPlayer->mAnim.mFlags |= ANIM_FLAG_PAUSED;
                 StartMenuClose();
             }

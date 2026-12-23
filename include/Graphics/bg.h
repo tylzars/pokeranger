@@ -114,14 +114,14 @@ struct BgData {
     /* 0x04 */ u16 mSize;
 };
 
-struct BgScreenData {
+struct BgScreenMapData {
     /* 0x00 */ u16 *mEntries;
     /* 0x04 */ u16 mHeight;
     /* 0x06 */ u16 mWidth;
 };
 
 struct BgDesc {
-    /* 0x00 */ BgScreenData *mScreenMap;
+    /* 0x00 */ BgScreenMapData *mScreenMap;
     /* 0x04 */ BgData *mChars;
     /* 0x08 */ BgData *mPalette;
 };

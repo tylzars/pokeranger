@@ -40,7 +40,7 @@ Bg::~Bg() {
         FreeRangeBlock(gRangeAllocator, mPaletteBlock);
     }
     if (mCharsBlock != NULL) {
-        FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
+        FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mBlock);
     }
     if (mNext != NULL) {
         mNext->mPrev = mPrev;
@@ -329,7 +329,7 @@ void SetupBgChars(Bg *background, u32 bgNumber) {
         u16 size = storedSize != 0 ? storedSize : background->mDesc->mChars->mSize;
         if (background->mDesc != NULL && (flags & BG_FLAG_CHARS_SIZE_SET) == 0 && background->mCharsBlock != NULL &&
             storedSize != size) {
-            FreeMainRegionBlock(gRegionAllocator, &background->mCharsBlock->mNode);
+            FreeMainRegionBlock(gRegionAllocator, &background->mCharsBlock->mBlock);
             background->mCharsBlock = NULL;
         }
         if (background->mCharsBlock == NULL) {
@@ -373,7 +373,7 @@ void SetupBgPalette(Bg *background) {
 void SetupBgScreenMap(Bg *background) {
     u32 count;
     u32 setCount;
-    BgScreenData *screen;
+    BgScreenMapData *screen;
 
     if ((background->mFlags & BG_FLAG_EXTERNAL_SCREEN_MAP) == 0) {
         setCount = background->mScreenEntryCount;
@@ -437,7 +437,7 @@ HeapBlock **GetBgPaletteBlock(Bg *background) {
 }
 
 void QueueBgDescScreenMap(Bg *background, u32 bgNumber, s32 tileX, s32 tileY) {
-    BgScreenData *screen = background->mDesc->mScreenMap;
+    BgScreenMapData *screen = background->mDesc->mScreenMap;
     QueueBgScreenRect(background, bgNumber, tileX, tileY, screen->mEntries, screen->mWidth, screen->mHeight);
 }
 
@@ -467,7 +467,6 @@ inline BgMgrBase::~BgMgrBase() {}
 inline BgMgr::~BgMgr() {
     gBgMgr = NULL;
 }
-
 
 BgMgrBase::BgMgrBase() {
     mBgListHead = NULL;

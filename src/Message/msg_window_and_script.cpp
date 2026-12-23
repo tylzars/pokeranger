@@ -36,9 +36,9 @@ MsgWindow::MsgWindow()
 MsgWindow::~MsgWindow() {
     if (mCharsBlock != NULL) {
         if (mBgNumber < 4) {
-            FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
+            FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mBlock);
         } else {
-            FreeSubRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
+            FreeSubRegionBlock(gRegionAllocator, &mCharsBlock->mBlock);
         }
     }
 }
@@ -81,8 +81,7 @@ void UploadMsgWindow(MsgWindow *msgWindow) {
     if (msgWindow->mCharsPending != 0) {
         DC_FlushRange(msgWindow->mTextPrinter.mPixels, msgWindow->mTextPrinter.mPixelsSize);
         u32 *pixels = msgWindow->mTextPrinter.mPixels;
-        msgWindow->mUploadCharsFunc(pixels, GetMsgWindowCharsOffset(msgWindow),
-                                    msgWindow->mTextPrinter.mPixelsSize);
+        msgWindow->mUploadCharsFunc(pixels, GetMsgWindowCharsOffset(msgWindow), msgWindow->mTextPrinter.mPixelsSize);
         msgWindow->mCharsPending = FALSE;
     }
     if (msgWindow->mScreenMapPending != 0) {
@@ -113,9 +112,9 @@ void CloseMsgWindow(MsgWindow *win) {
     ClearMsgWindowScreenMap(win);
     if (win->mCharsBlock != NULL) {
         if (win->mBgNumber < 4) {
-            FreeMainRegionBlock(gRegionAllocator, &win->mCharsBlock->mNode);
+            FreeMainRegionBlock(gRegionAllocator, &win->mCharsBlock->mBlock);
         } else {
-            FreeSubRegionBlock(gRegionAllocator, &win->mCharsBlock->mNode);
+            FreeSubRegionBlock(gRegionAllocator, &win->mCharsBlock->mBlock);
         }
         win->mCharsBlock = NULL;
     }
@@ -494,9 +493,9 @@ void InitMsgWindow(MsgWindowMgr *mgr, MsgWindow *win, s32 bgNumber, s32 width, s
 void ReleaseMsgWindowVram(MsgWindowMgr *mgr) {
     if (mgr->mCharsBlock != NULL) {
         if (mgr->mBgNumber < 4) {
-            FreeMainRegionBlock(gRegionAllocator, &mgr->mCharsBlock->mNode);
+            FreeMainRegionBlock(gRegionAllocator, &mgr->mCharsBlock->mBlock);
         } else {
-            FreeSubRegionBlock(gRegionAllocator, &mgr->mCharsBlock->mNode);
+            FreeSubRegionBlock(gRegionAllocator, &mgr->mCharsBlock->mBlock);
         }
         mgr->mCharsBlock = NULL;
     }

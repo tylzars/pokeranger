@@ -15,7 +15,7 @@
 // Screen centre in fx32 pixels.
 #define TITLE_CENTER_X 0x80000
 #define TITLE_CENTER_Y 0x60000
-// Values of TitleAnimation::mSceneryKind.
+// Values of TitleAnim::mSceneryKind.
 #define TITLE_SCENERY_LAND 0
 #define TITLE_SCENERY_SEA 1
 #define TITLE_SCENERY_FOREST 2
@@ -146,19 +146,19 @@ public:
 };
 
 void ComputeMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *outX, s32 *outY, s32 *outFrame);
-void DrawTitleBillboardPartScaled(TitleBillboard *sprite, s32 left, s16 top, s32 right, s16 bottom, s32 x, s32 y, s32 z,
-                                  s32 scale);
-void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right, s16 bottom, s32 x, s32 y, s32 z);
+void DrawTitleBillboardPartScaled(TitleBillboard *billboard, s32 left, s16 top, s32 right, s16 bottom, s32 x, s32 y,
+                                  s32 z, s32 scale);
+void DrawTitleBillboardPart(TitleBillboard *billboard, s32 left, s32 top, s32 right, s16 bottom, s32 x, s32 y, s32 z);
 void SetWaveTexCoord(s32 frame, s16 column, s16 row);
 
 s16 TitleCos(s32 angle);
 s16 TitleSin(s32 angle);
 
 // The title screen animation: an intro, then Land, Sea or Forest scenery, in turn, with a sound stream.
-class TitleAnimation {
+class TitleAnim {
 public:
-    TitleAnimation();
-    ~TitleAnimation();
+    TitleAnim();
+    ~TitleAnim();
     void Update();
     void StoreStreamVolume(s32 volume);
     s32 GetStreamVolume();
@@ -173,12 +173,12 @@ public:
 // TRUE: the cycle runs, with intro, fades and a change of scenery; FALSE: only the current scenery is drawn.
     /* 0e */ u8 mPlaysFullCycle;
     /* 0f */ u8 mStreamRestartBlocked;
-    /* 10 */ u8 mStream[0x4];
+    /* 10 */ u8 mStreamSoundOwner[0x4];
     /* 14 */ u32 mStreamVolume;
     /* 18 */ u32 mStreamFadeTimer;
     /* 1c */ u8 mStreamRequested;
     /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ HSN::FgmHandle mSoundPlayer;
+    /* 20 */ HSN::FgmHandle mFgmHandle;
 };
 
 void DrawTitleFade(BOOL isBlack, s16 strength);

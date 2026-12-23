@@ -53,7 +53,7 @@ public:
 
     /* 0034 */ DataFileCache mDataFileCache;
     /* 003c */ BgMgr mBgMgr;
-    /* 008c */ HSN::FgmHandle mSoundPlayer;
+    /* 008c */ HSN::FgmHandle mFgmHandle;
     /* 009c */ u32 mTextPixels;
     /* 00a0 */ u8 pad_00a0[0x207c];
     /* 211c */ u32 mBackLabelPixels;

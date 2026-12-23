@@ -270,21 +270,21 @@ void ZSortCamera::ReleaseView() {
 void AdvanceBillboardAnim(Billboard *billboard) {
     s32 cell;
 
-    if (billboard->mData == NULL) {
+    if (billboard->mObjDesc == NULL) {
         return;
     }
     billboard->mDrawFlags = billboard->mDrawFlags | BILLBOARD_FLAG_PALETTE_DIRTY;
     if (billboard->mDrawFlags & BILLBOARD_FLAG_STREAM_CHARS) {
-        AdvanceAnim(&billboard->mAnim, billboard->mData, &billboard->mOffsetVelocityX, &billboard->mOffsetAccelerationX,
-                    FALSE);
+        AdvanceAnim(&billboard->mAnim, billboard->mObjDesc, &billboard->mOffsetVelocityX,
+                    &billboard->mOffsetAccelerationX, FALSE);
         cell = billboard->mAnim.mCellIndex;
         if ((billboard->mDrawFlags & BILLBOARD_FLAG_CHARS_DIRTY) != 0 || billboard->mLoadedCell != cell) {
             QueueBillboardCellLoad(billboard, cell);
             billboard->mLoadedCell = cell;
         }
     } else {
-        AdvanceAnim(&billboard->mAnim, billboard->mData, &billboard->mOffsetVelocityX, &billboard->mOffsetAccelerationX,
-                    FALSE);
+        AdvanceAnim(&billboard->mAnim, billboard->mObjDesc, &billboard->mOffsetVelocityX,
+                    &billboard->mOffsetAccelerationX, FALSE);
     }
     billboard->mDrawFlags = billboard->mDrawFlags & ~BILLBOARD_FLAG_CHARS_DIRTY;
     billboard->mDrawFlags = billboard->mDrawFlags | BILLBOARD_FLAG_ANIM_ADVANCED;
@@ -334,7 +334,7 @@ void Billboard::Draw() {
     ObjStreamPart *parts;
     s32 partCount, reverseOffset, texOffset, i, texFarS, texEndS, texFarT, texEndT, quadWidth, quadHeight;
 
-    if (mData == NULL) {
+    if (mObjDesc == NULL) {
         return;
     }
     if ((mDrawFlags & BILLBOARD_FLAG_HIDDEN) != 0 || (mDrawFlags & BILLBOARD_FLAG_HIDDEN_AS_OTHER) != 0) {

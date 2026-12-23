@@ -8,7 +8,7 @@
 #define EFFECT_FILE_ENTRY_SIZE 0x28
 struct EffectFileEntry {
     /* 00 */ char mName[EFFECT_FILE_NAME_LENGTH];
-    /* 20 */ ObjDescEntry *mData;
+    /* 20 */ ObjDescEntry *mDesc;
     /* 24 */ EffectFileEntry *mNext;
 };
 

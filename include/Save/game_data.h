@@ -16,7 +16,7 @@ class Map;
 void MoveMemberToIndex(Party *party, Character *character, s32 targetIndex);
 void RemoveMemberCharacter(Party *party, Character *character);
 void RemoveMemberAt(Party *party, u32 index);
-s32 AddPlayerCharacter(Party *party, Character *character, s32 index);
+s32 AddNpcMember(Party *party, Character *character, s32 index);
 s32 InsertPokemonMember(Party *party, PokemonSpawnParams *source, u16 tag, s32 index);
 s32 CountRemovableMembers(Party *party);
 void SetCharacterRemovable(Party *party, Character *character, BOOL enabled);
@@ -92,7 +92,8 @@ struct TrailPoint {
 
 struct PlayerMemberIds {
     union {
-        /* 0x00 */ s32 mPlayerType;
+// the player id (1 or 2); an NPC keeps its data index and character index in these four bytes
+        /* 0x00 */ s32 mPlayerId;
         struct {
             /* 0x00 */ s16 mPlayerIdOrDataIndex;
             /* 0x02 */ s16 mCharacterIndex;
@@ -258,7 +259,7 @@ void CopyPartyFromSaveData(Party *party, SaveData *view);
 
 void SaveParty(Party *party, SaveData *save);
 void SetupStartMembers(Party *party, BOOL withPartner);
-void InitParty(Party *party, s32 playerIndex);
+void ResetParty(Party *party, s32 playerIndex);
 
 #include "Item/item_table.h"
 
@@ -489,7 +490,7 @@ struct StoredPartyMember {
         StoredSpawnIds mSpawnIds;
     };
     /* 0x2c */ union {
-        u32 mPlayerType;
+        u32 mPlayerId;
         StoredPlayerIndex mPokemonPlayerIndex;
     };
     /* 0x30 */ union {
@@ -867,8 +868,8 @@ void SetPartnerGauge(PlayerRecord *record, s32 value);
 void SetHp(PlayerRecord *record, s32 value);
 void SetReviveCount(PlayerRecord *record, s32 value);
 void SavePlayerRecord(PlayerRecord *record, SaveData *save);
-void LoadPlayerRecord(PlayerRecord *record, SaveData *save);
-u32 GetPlayerType(PlayerRecord *record);
+void CopyPlayerRecordFromSaveData(PlayerRecord *record, SaveData *save);
+u32 GetPlayerId(PlayerRecord *record);
 void ResetSaveData(GameData *game);
 SaveData *GetSaveData(GameData *game);
 void ApplySaveData(GameData *game, SaveData *save);

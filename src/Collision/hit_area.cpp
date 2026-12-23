@@ -123,16 +123,16 @@ void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool) {
 
 HitAreaPool::HitAreaPool() {
     s32 i;
-    gLastHitAreaId = 0;
+    gLastHitAreaSerial = 0;
     for (i = 0; i < HIT_AREA_COUNT; i++) {
         LinkHitArea(&mAreas[i], &mFreeList);
     }
 }
 
-HitArea *FindHitArea(HitAreaList *list, s32 areaId) {
+HitArea *FindHitArea(HitAreaList *list, s32 areaSerial) {
     HitArea *area = list->mHead;
     while (area != NULL) {
-        if (area->mSerial == areaId) {
+        if (area->mSerial == areaSerial) {
             return area;
         }
         area = area->mNext;
@@ -140,7 +140,7 @@ HitArea *FindHitArea(HitAreaList *list, s32 areaId) {
     return NULL;
 }
 
-s32 gLastHitAreaId;
+s32 gLastHitAreaSerial;
 
 // Moves a free area into use and returns its new serial, or 0 when none is free.
 s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
@@ -180,15 +180,15 @@ s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *veloci
         area->mScaledExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mExtent);
         area->mScaledHoleExtent = MUL_FIXED12_ROUNDED(area->mScale, area->mHoleExtent);
         area->mFlags = 0x11;
-        gLastHitAreaId = gLastHitAreaId + 1;
-        area->mSerial = gLastHitAreaId;
+        gLastHitAreaSerial = gLastHitAreaSerial + 1;
+        area->mSerial = gLastHitAreaSerial;
         return area->mSerial;
     }
     return 0;
 }
 
-BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId) {
-    HitArea *area = FindHitArea(list, areaId);
+BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaSerial) {
+    HitArea *area = FindHitArea(list, areaSerial);
     if (area) {
         area->mFlags = HIT_AREA_FLAG_REMOVAL_REQUESTED;
         return TRUE;
@@ -200,8 +200,8 @@ void RequestHitAreaRemoval(HitAreaList *list, HitArea *area) {
     area->mFlags = HIT_AREA_FLAG_REMOVAL_REQUESTED;
 }
 
-void SetHitAreaEnabled(HitAreaList *list, s32 areaId, BOOL enabled) {
-    HitArea *area = FindHitArea(list, areaId);
+void SetHitAreaEnabled(HitAreaList *list, s32 areaSerial, BOOL enabled) {
+    HitArea *area = FindHitArea(list, areaSerial);
     if (area == NULL) {
         return;
     }

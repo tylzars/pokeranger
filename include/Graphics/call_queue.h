@@ -187,7 +187,6 @@ typedef struct CallQueue {
     /* 0c */ QueuedCall mCalls[CALL_QUEUE_SIZE];
 } CallQueue;
 
-void *AllocFromIndexedHeap(u32 size, s32 heapIndex);
+void *AllocFromArenaHeap(u32 size, s32 heapIndex);
 void FlushCallQueue(CallQueue *queue);
 void RunCallQueue(CallQueue *queue);
-

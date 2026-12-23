@@ -77,7 +77,7 @@ void AdvancePaletteAnim(Character *character) {
             case PALETTE_ANIM_OP_SET_ROW: {
                 Billboard &billboard = *character;
                 TextureVram *billboardTexture = GetBillboardTexture(billboard);
-                ObjDescEntry *data = character->Billboard::mData;
+                ObjDescEntry *data = character->Billboard::mObjDesc;
                 u16 *destColors = data->mPalette->mColors + command->mValue * 16;
                 u32 colorIndex;
                 for (colorIndex = 0; colorIndex < 16; colorIndex++) {
@@ -209,7 +209,7 @@ void ControlMove::PlayMoveFgm(Character *character) {
     if (character != NULL &&
         (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
          character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
-        character->GetCharacterId() == SPECIES_DODO && character->mAnimation == POKEMON_ANIM_WALK) {
+        character->GetCharacterId() == SPECIES_DODO && character->mAnimId == POKEMON_ANIM_WALK) {
         s32 prevCommandPos = mPrevCommandPos;
         s32 commandPos = character->mAnim.mCommandPos;
         if ((prevCommandPos != commandPos && commandPos == 1) || (prevCommandPos != commandPos && commandPos == 5)) {

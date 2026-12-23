@@ -16,7 +16,7 @@ struct WazaSound {
     /* 00c */ void *mHeapBuffers[2];
     /* 014 */ NNSSndHeap *mSoundHeaps[2];
     /* 01c */ NNSSndArc mSoundArcs[2];
-    /* 134 */ NNSSndSeqPlayer *mSeqPlayers[2];
+    /* 134 */ NNSSndSeqPlayer *mSeqHandles[2];
     /* 13c */ s32 mHeapStates[2];
     /* 144 */ s32 mPlayingSerials[2];
     /* 14c */ s32 mVolume;
@@ -42,7 +42,7 @@ void InitWazaSoundPlayers(WazaSound *sounds);
 typedef struct StreamSound {
     StreamSound();
 
-    /* 00 */ struct NNSSndStrmPlayer *mStrmPlayer;
+    /* 00 */ struct NNSSndStrmPlayer *mStreamHandle;
     /* 04 */ struct NNSSndHeap *mSoundHeap;
     /* 08 */ void *mHeapBuffer;
     /* 0c */ s32 mSetupStatus;

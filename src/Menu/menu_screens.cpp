@@ -3197,7 +3197,7 @@ MenuMiniMapNormal::~MenuMiniMapNormal() {
 
 void MenuMiniMapNormal::UpdateRadarAnim() {
     if (mRadarAnimPlaying != 0) {
-        if (IsObjAnimFinished(mRadarIconObj) != FALSE) {
+        if (IsObjAnimEnding(mRadarIconObj) != FALSE) {
             ReleaseRadarAnim();
             mRadarAnimPlaying = 0;
         }
@@ -11371,7 +11371,7 @@ void CaptureWinObj::UpdateWindow() {
                 }
                 break;
             case CAPTURE_WIN_STATE_OPEN_ANIM:
-                if (IsObjAnimFinished(windowObj) != FALSE) {
+                if (IsObjAnimEnding(windowObj) != FALSE) {
                     OpenWindowNow(mX, mY);
                 }
                 break;
@@ -11385,7 +11385,7 @@ void CaptureWinObj::UpdateWindow() {
                 HideContents();
                 break;
             case CAPTURE_WIN_STATE_CLOSE_ANIM:
-                if (IsObjAnimFinished(windowObj) != FALSE) {
+                if (IsObjAnimEnding(windowObj) != FALSE) {
                     mState = CAPTURE_WIN_STATE_SLIDE_OUT;
                     ResetObjAnim(mWindowObj);
                     SetObjAnim(mWindowObj, 0);
@@ -15111,7 +15111,7 @@ void SetMenuPictureParked(MenuMgr *mgr, BOOL parked) {
 
 BOOL IsMenuPictureAnimDone(MenuMgr *mgr) {
     if (mgr->mPicture != NULL) {
-        return IsObjAnimFinished(mgr->mPicture);
+        return IsObjAnimEnding(mgr->mPicture);
     }
     return TRUE;
 }

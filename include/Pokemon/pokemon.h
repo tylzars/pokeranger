@@ -327,7 +327,7 @@ struct PokemonList {
 #define POKEMON_IDLE_ACTION_BLOCK_CAPTURE 11
 #define POKEMON_IDLE_ACTION_STREAM_SOUND 12
 #define POKEMON_IDLE_ACTION_REACTING_STREAM_SOUND 13
-#define POKEMON_IDLE_ACTION_TARGET_OTHER 14
+#define POKEMON_IDLE_ACTION_TARGET_YAKUMONO 14
 #define POKEMON_IDLE_ACTION_SPAWN_PAIR 15
 #define POKEMON_IDLE_ACTION_CIRCLING 16
 #define POKEMON_IDLE_ACTION_HIDDEN_RUN 17
@@ -344,7 +344,7 @@ struct PokemonList {
 #define POKEMON_IDLE_ACTION_CIRCLE_POINT 28
 #define POKEMON_IDLE_ACTION_DROP_SHAKE 29
 #define POKEMON_IDLE_ACTION_SINK_OR_EMERGE 30
-// mAnimation values of a Pokemon
+// mAnimId values of a Pokemon
 #define POKEMON_ANIM_STAND 0
 #define POKEMON_ANIM_WALK 1
 #define POKEMON_ANIM_RUN 2
@@ -694,7 +694,7 @@ public:
     BOOL ShouldEndRest();
     void UpdateGroundRestState(Vec3 *move);
     void UpdateOvershootTargetAndClearCount();
-    void AdvanceMoveState(Vec3 *move);
+    void UpdateMoveState(Vec3 *move);
     u16 AdvancePlainMove(Vec3 *move, s32 speed);
     u16 AdvanceSteadyHeightMove(Vec3 *move, s32 speed);
     s32 NextBobOffset(s32 speed);
@@ -723,7 +723,7 @@ public:
     BOOL TryUrgentTargetSightAction(Vec3 *targetPos);
     BOOL TryCloseReaction(s32 distance);
     BOOL TryTimedReaction(Vec3 *targetPos);
-    BOOL TryReactToOtherInSight();
+    BOOL TryTransformInSight();
     BOOL TryGroupReaction();
     BOOL TryCaptureReaction(BOOL turnToPlayer);
     BOOL TryFollowerFollow(BOOL turnToPlayer);
@@ -742,9 +742,9 @@ public:
     void UpdateTerrainAndKindEffects(Vec3 *velocity);
     void UpdateMoveEffects(Vec3 *velocity);
     void SpawnOrbitEffects();
-    s32 PickOtherInSightState();
+    s32 PickTransformState();
     s32 GetHitTime(u32 hitType);
-    u16 PickOtherAsTarget();
+    u16 PickYakumonoAsTarget();
     s32 GetPointQuadrant(Vec3 *point);
     BOOL DoesVanish();
     BOOL IsNoRestPosition(Vec3 *position);
@@ -870,12 +870,12 @@ public:
     s32 GetPointHeading(Vec3 *point);
     s32 GetTargetHeading();
     s32 GetPlayerHeading();
-    void SetMoveAnimation();
+    void SetMoveAnim();
     void FaceHeading();
     u32 GetFacing();
     void SetFacing(s32 facing);
-    s32 GetAnimation();
-    void SetAnimation(s32 animation);
+    s32 GetAnim();
+    void SetAnim(s32 animation);
     void SetEffectca(BOOL enable);
     void SetEffectc9(BOOL enable);
     void SetEffectd7(BOOL enable);

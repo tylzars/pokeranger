@@ -29,19 +29,19 @@ RangeAllocator::~RangeAllocator() {
 BlockSlot::~BlockSlot() {}
 
 void ResetRanges(RangeAllocator *allocator) {
-    if (allocator->mFirstRange.mHead != NULL) {
-        NopBlockHeap(&allocator->mFirstRange);
+    if (allocator->mMainRange.mHead != NULL) {
+        NopBlockHeap(&allocator->mMainRange);
     }
-    allocator->mFirstRange.mStart = 0;
-    allocator->mFirstRange.mEnd = RANGE_SIZE;
-    if (allocator->mSecondRange.mHead != NULL) {
-        NopBlockHeap(&allocator->mSecondRange);
+    allocator->mMainRange.mStart = 0;
+    allocator->mMainRange.mEnd = RANGE_SIZE;
+    if (allocator->mSubRange.mHead != NULL) {
+        NopBlockHeap(&allocator->mSubRange);
     }
-    allocator->mSecondRange.mStart = 0;
-    allocator->mSecondRange.mEnd = RANGE_SIZE;
+    allocator->mSubRange.mStart = 0;
+    allocator->mSubRange.mEnd = RANGE_SIZE;
 }
 
-HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, BOOL useFirst) {
+HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, BOOL useMain) {
     HeapBlock *node = allocator->mFreeNodes.mHead;
     HeapBlock *block;
     HeapBlock **slot;
@@ -51,10 +51,10 @@ HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, BOOL useFirst) {
         return NULL;
     }
     RemoveHeapBlock(node);
-    if (useFirst != 0) {
-        block = AllocHeapBlockFromStart(&allocator->mFirstRange, node, size, 0x20);
+    if (useMain != 0) {
+        block = AllocHeapBlockFromStart(&allocator->mMainRange, node, size, 0x20);
     } else {
-        block = AllocHeapBlockFromStart(&allocator->mSecondRange, node, size, 0x20);
+        block = AllocHeapBlockFromStart(&allocator->mSubRange, node, size, 0x20);
     }
     if (block != NULL) {
         slot = &allocator->mBlocks[0].mBlock;

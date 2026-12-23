@@ -621,7 +621,7 @@ s32 Map::UpdateEffectsAndState() {
         mSpecial->Update();
     }
     if (mArrows != NULL) {
-        UpdateMapArrowFacing(mArrows);
+        UpdateMapArrowPlayerHeading(mArrows);
     }
     UpdateMosaicShake();
     return 0;
@@ -664,7 +664,7 @@ s32 Map::UpdateAll() {
     MoveMapCharacters(&mCharacterList);
     UpdatePokemonMovement(&mPokemonList);
     UpdateMapCharactersAfterMove(&mCharacterList);
-    PlacePokemonSprites(&mPokemonList);
+    PlacePokemonBillboards(&mPokemonList);
     return result;
 }
 
@@ -818,7 +818,7 @@ void Map::DrawAll(MapCamera *camera) {
         // The flagged Pokemon are drawn once more, over the cover.
         if (DrawCoverPolygon() != FALSE) {
             if (camera->SetupMapView(this) != FALSE) {
-                DrawFlaggedPokemon(&mPokemonList);
+                DrawPokemonOverCover(&mPokemonList);
                 camera->ReleaseMapView();
             }
         }
@@ -1481,16 +1481,16 @@ MapSnatch::MapSnatch(MapCreateParams *params)
         lineupPosition.z = 0;
         lineupPosition.y = 0;
         lineupPosition.x = 0;
-        mLineupCount = params->mSecondSpawnCount;
+        mLineupCount = params->mLineupSpawnCount;
         for (lineupIndex = 0; lineupIndex < mLineupCount; lineupIndex++) {
             mLineup[lineupIndex].mPokemon =
-                CreateLineupPokemon(this, params->mSecondSpawns[lineupIndex].mSpecies, &lineupPosition, 0);
+                CreateLineupPokemon(this, params->mLineupSpawns[lineupIndex].mSpecies, &lineupPosition, 0);
             mLineup[lineupIndex].mPosition.x = lineupPosition.x;
             mLineup[lineupIndex].mPosition.y = lineupPosition.y;
             mLineup[lineupIndex].mPosition.z = lineupPosition.z;
-            mLineup[lineupIndex].mMemberIndex = params->mSecondSpawns[lineupIndex].mMemberIndex;
-            mLineup[lineupIndex].mIsPartner = params->mSecondSpawns[lineupIndex].mIsPartner;
-            mLineup[lineupIndex].mSpecies = params->mSecondSpawns[lineupIndex].mSpecies;
+            mLineup[lineupIndex].mMemberIndex = params->mLineupSpawns[lineupIndex].mMemberIndex;
+            mLineup[lineupIndex].mIsPartner = params->mLineupSpawns[lineupIndex].mIsPartner;
+            mLineup[lineupIndex].mSpecies = params->mLineupSpawns[lineupIndex].mSpecies;
         }
     }
     ArrangeLineup(this);
@@ -1962,8 +1962,8 @@ void MoveDoneTargetToLineup(MapSnatch *mapSnatch) {
                                         params.mStartsDarkTinted = 0;
                                         params.mStartsGrayTinted = 0;
                                         params.mAddsTargetsToLineup = 0;
-                                        params.mSecondSpawnCount = 1;
-                                        params.mSecondSpawns[0].mSpecies = pokemon->GetSpeciesId();
+                                        params.mLineupSpawnCount = 1;
+                                        params.mLineupSpawns[0].mSpecies = pokemon->GetSpeciesId();
                                         mapSnatch->AddCaptureSpawns(&params);
                                         return;
                                     }
@@ -3335,7 +3335,7 @@ s32 MapSnatch::UpdateAll() {
         if (mShowingLineup != 0) {
             UpdatePokemonList(&mLineupList);
             UpdatePokemonMovement(&mLineupList);
-            PlacePokemonSprites(&mLineupList);
+            PlacePokemonBillboards(&mLineupList);
         } else {
             // One state freezes the Pokemon while the effects and the line go on.
             updatesPokemon = 1;
@@ -3359,10 +3359,10 @@ s32 MapSnatch::UpdateAll() {
                 UpdatePokemonMovement(&mLineupList);
             }
             if (updatesPokemon != 0) {
-                PlacePokemonSprites(&mPokemonList);
+                PlacePokemonBillboards(&mPokemonList);
             }
             if (updatesPokemon != 0) {
-                PlacePokemonSprites(&mLineupList);
+                PlacePokemonBillboards(&mLineupList);
             }
             if (mState == MAP_SNATCH_STATE_PLAY || mState == MAP_SNATCH_STATE_CLEAR || mState == 19 ||
                 mState == MAP_SNATCH_STATE_SHAKE_EVENT || mState == MAP_SNATCH_STATE_TELOP_END ||
@@ -3816,15 +3816,15 @@ void MapSnatch::AddCaptureSpawns(MapCreateParams *params) {
             }
         }
     }
-    if (params->mSecondSpawnCount != 0) {
+    if (params->mLineupSpawnCount != 0) {
         lineupCount = mLineupCount;
-        for (k = 0; k < params->mSecondSpawnCount; k++) {
+        for (k = 0; k < params->mLineupSpawnCount; k++) {
             if (lineupCount < 32) {
                 Vec3 position;
                 SetVec(&position, 0, 0, 0);
                 mLineup[lineupCount].mPokemon =
-                    CreateLineupPokemon(this, params->mSecondSpawns[k].mSpecies, &position, 0);
-                mLineup[lineupCount].mSpecies = params->mSecondSpawns[k].mSpecies;
+                    CreateLineupPokemon(this, params->mLineupSpawns[k].mSpecies, &position, 0);
+                mLineup[lineupCount].mSpecies = params->mLineupSpawns[k].mSpecies;
                 mLineup[lineupCount].mMemberIndex = -1;
                 mLineup[lineupCount].mIsPartner = 0;
                 lineupCount++;
@@ -4626,7 +4626,7 @@ MapCreateParams MakeCaptureMapParams(s16 playerIndex, Map *map, Vec3 *pos) {
     }
     params.mAddsTargetsToLineup = addsTargets;
     params.mSpawnCount = 0;
-    params.mSecondSpawnCount = 0;
+    params.mLineupSpawnCount = 0;
     params.mPlayerIndex = playerIndex;
     params.mIcon18Allowed = 1;
     params.mIcon19Allowed = isIcon19Allowed;

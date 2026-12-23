@@ -62,16 +62,16 @@ struct SegmentChain {
     /* 000 */ const SegmentChainData *mData;
     /* 004 */ Pokemon *mOwner;
     /* 008 */ Billboard *mBillboards[10];
-    /* 030 */ ObjDescEntry *mAnimations[2][4];
+    /* 030 */ ObjDescEntry *mAnimDescs[2][4];
     /* 050 */ u16 mDistanceMoved;
     /* 052 */ u16 mOwnerAnimStepCount;
-    /* 054 */ Vec3 mLastOwnerPos;
+    /* 054 */ Vec3 mPrevOwnerPos;
     /* 060 */ s32 mHeadDistance;
     /* 064 */ u8 mTrailHead;
     /* 065 */ u8 mFlags;
     /* 066 */ u8 mAnimSet;
     /* 067 */ u8 mHitTargetMask;
-    /* 068 */ s32 mHitTypeBits;
+    /* 068 */ s32 mHitKindBits;
     /* 06c */ s32 mHitAreaIds[10];
     /* 094 */ Vec3 mTrailPoints[32];
     /* 214 */ BillboardAnimator mSegments[10];
@@ -85,7 +85,7 @@ void FillTrail(SegmentChain *chain, Vec3 *point);
 
 Vec3 *GetSegmentPosition(SegmentChain *chain, u32 index);
 
-void SetSegmentAnimation(SegmentChain *chain, s32 animSet, s32 index, BOOL advance);
+void SetSegmentAnim(SegmentChain *chain, s32 animSet, s32 index, BOOL advance);
 
 void UpdateSegmentHitAreas(SegmentChain *chain);
 

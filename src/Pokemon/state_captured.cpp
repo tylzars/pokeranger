@@ -148,7 +148,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 } else {
                     mHidden = 1;
                     if (IsDeoxysOtherThanN() != FALSE && GetCapturePercent() >= 100 &&
-                        GetAnimation() != POKEMON_ANIM_STAND_WALK) {
+                        GetAnim() != POKEMON_ANIM_STAND_WALK) {
                         value = GetFacing();
                         if (value == POKEMON_FACING_UP_LEFT) {
                             value = POKEMON_FACING_DOWN_LEFT;
@@ -158,7 +158,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                         }
                         mHeading = GetFacingHeading(value);
                         FaceHeading();
-                        SetAnimation(POKEMON_ANIM_STAND_WALK);
+                        SetAnim(POKEMON_ANIM_STAND_WALK);
                     }
                 }
             }
@@ -173,7 +173,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 hopPosition.y = 0;
                 mStep = 35;
                 if (IsDeoxysOtherThanN() != FALSE && GetCapturePercent() >= 100) {
-                    SetAnimation(POKEMON_ANIM_WALK);
+                    SetAnim(POKEMON_ANIM_WALK);
                     mStep = 31;
                 }
             }
@@ -181,8 +181,8 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         }
         case 31:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(POKEMON_ANIM_WALK_STAND);
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
+                SetAnim(POKEMON_ANIM_WALK_STAND);
                 mStep = 35;
             }
             break;
@@ -204,7 +204,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 36:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mStep = 40;
             }
             break;
@@ -278,7 +278,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         }
         case 60:
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             value = GetCharacterId();
             if (value != SPECIES_LIZAADON_A) {
                 if (value == SPECIES_TIRUTARISU_PULSE_KIRI_ON) {

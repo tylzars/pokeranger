@@ -44,7 +44,7 @@ struct ScrollPath {
     /* 0c */ Map *mMap;
     /* 10 */ s32 mRootIndex;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mDistance;
+    /* 18 */ s32 mPrevScrollDistance;
     /* 1c */ s32 mSegmentDistance;
     /* 20 */ s32 mSegmentLength;
     /* 24 */ s32 mUnk_24;

@@ -12,10 +12,10 @@ struct GeneConditions;
 class Map;
 
 void AddGeneConditionHits(GeneConditions *geneState, Character *object, s32 row);
-BOOL CanPickGeneListItem(GeneConditions *geneState, s32 index);
+BOOL CanPickGeneListPokemon(GeneConditions *geneState, s32 index);
 void AdvanceGeneConditions(GeneConditions *geneState, Map *map);
 u32 GetGeneScore(GeneList *list, u32 geneId);
-u32 PickGeneListItem(GeneList *list, s32 row);
+u32 PickGeneListPokemon(GeneList *list, s32 row);
 s32 GetTerrainStepFgm(Map **map, u32 mask);
 Vec3 GetMapRecordOrCenter(Map **map, s32 unused);
 u32 GetMapTintColor3(Map **map);
@@ -27,7 +27,7 @@ s32 GetTerrainSpeedScale(Map **map, s32 terrain);
 extern GeneList *gGeneList;
 
 struct GenePick {
-    /* 0x00 */ u16 mPokemonId;
+    /* 0x00 */ u16 mSpecies;
     /* 0x02 */ u16 mWeight;
     /* 0x04 */ u8 pad_04[0x4];
 };

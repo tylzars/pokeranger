@@ -40,10 +40,10 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             switch (mMoveKind) {
                 case 15:
                     if (mChaseEndsInEffect != 0) {
-                        SetMoveAnimation();
+                        SetMoveAnim();
                         mStep = 10;
                     } else {
-                        SetAnimation(POKEMON_ANIM_ABILITY);
+                        SetAnim(POKEMON_ANIM_ABILITY);
                         mStateTimer = 60;
                         mStep = 1;
                     }
@@ -52,25 +52,25 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 case POKEMON_MOVE_KIND_SLOWING:
                 case 38:
                     if (mChaseEndsInEffect != 0) {
-                        SetAnimation(POKEMON_ANIM_ABILITY);
+                        SetAnim(POKEMON_ANIM_ABILITY);
                         mStep = 10;
                     } else if (mStandAbilityDesc != 0) {
-                        SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+                        SetAnim(POKEMON_ANIM_STAND_ABILITY);
                         mStep = 2;
                     } else {
-                        SetAnimation(POKEMON_ANIM_ABILITY);
+                        SetAnim(POKEMON_ANIM_ABILITY);
                         mStep = 10;
                     }
                     break;
                 default:
                     if (mChaseEndsInEffect != 0) {
-                        SetMoveAnimation();
+                        SetMoveAnim();
                         mStep = 10;
                     } else if (mAbilityDesc != 0) {
-                        SetAnimation(POKEMON_ANIM_ABILITY);
+                        SetAnim(POKEMON_ANIM_ABILITY);
                         mStep = 3;
                     } else {
-                        SetMoveAnimation();
+                        SetMoveAnim();
                         mStep = 10;
                     }
                     break;
@@ -78,19 +78,19 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                SetMoveAnimation();
+                SetMoveAnim();
                 mStep = 10;
             }
             break;
         case 2:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(POKEMON_ANIM_ABILITY);
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
+                SetAnim(POKEMON_ANIM_ABILITY);
                 mStep = 10;
             }
             break;
         case 3:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetMoveAnimation();
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
+                SetMoveAnim();
                 mStep = 10;
             }
             break;
@@ -148,7 +148,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 if (mChaseEndsInEffect != 0) {
                     SetState(POKEMON_STATE_RECORD_EFFECT);
                 } else if (mAbilityStandDesc != 0) {
-                    SetAnimation(POKEMON_ANIM_ABILITY_STAND);
+                    SetAnim(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 100;
                 } else {
                     SetState((u16) GetUnreactingRestState());
@@ -156,7 +156,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
             }
             break;
         case 100:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 SetState((u16) GetUnreactingRestState());
             }
             break;
@@ -183,7 +183,7 @@ void Pokemon::UpdateRunToTargetState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ResetMoveState();
-            SetMoveAnimation();
+            SetMoveAnim();
             mStateTimer = 180;
             mStep = 10;
             break;
@@ -266,17 +266,17 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 FaceHeading();
             }
             mFootstepsEnabled = TRUE;
-            if (mWalkStandDesc != 0 && GetAnimation() == POKEMON_ANIM_WALK) {
-                SetAnimation(POKEMON_ANIM_WALK_STAND);
+            if (mWalkStandDesc != 0 && GetAnim() == POKEMON_ANIM_WALK) {
+                SetAnim(POKEMON_ANIM_WALK_STAND);
                 mStep = 1;
                 break;
             }
             if (mStandAbilityDesc != 0) {
-                SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+                SetAnim(POKEMON_ANIM_STAND_ABILITY);
                 PlaySpeciesStreamSound();
                 mStep = 1;
             } else {
-                SetAnimation(POKEMON_ANIM_ABILITY);
+                SetAnim(POKEMON_ANIM_ABILITY);
                 PlaySpeciesStreamSound();
                 mStep = 10;
             }
@@ -289,21 +289,21 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                     TurnTowardTarget();
                 }
             }
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
-                switch (GetAnimation()) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
+                switch (GetAnim()) {
                     case POKEMON_ANIM_WALK_STAND:
                         if (mStandAbilityDesc != 0) {
-                            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+                            SetAnim(POKEMON_ANIM_STAND_ABILITY);
                             PlaySpeciesStreamSound();
                         } else {
-                            SetAnimation(POKEMON_ANIM_ABILITY);
+                            SetAnim(POKEMON_ANIM_ABILITY);
                         }
                         break;
                     case POKEMON_ANIM_STAND_ABILITY:
-                        SetAnimation(POKEMON_ANIM_ABILITY);
+                        SetAnim(POKEMON_ANIM_ABILITY);
                         break;
                 }
-                if (GetAnimation() == POKEMON_ANIM_ABILITY) {
+                if (GetAnim() == POKEMON_ANIM_ABILITY) {
                     mStep = 10;
                 }
             }
@@ -340,13 +340,13 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 value *= distance;
                 value = value / 0x4000;
                 value += GetWalkSpeed();
-                if (GetAnimation() == POKEMON_ANIM_ABILITY && mAbilityStandDesc != 0) {
+                if (GetAnim() == POKEMON_ANIM_ABILITY && mAbilityStandDesc != 0) {
                     if (mKind == POKEMON_KIND_FIELD) {
                         mHitKind = HIT_KIND_CAPTURE;
                     } else {
                         mHitKind = HIT_KIND_NONE;
                     }
-                    SetAnimation(POKEMON_ANIM_ABILITY_STAND);
+                    SetAnim(POKEMON_ANIM_ABILITY_STAND);
                 }
             }
             if (AdvanceMove(move, value) != 0) {
@@ -358,7 +358,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             }
             break;
         case 12:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mStep = 20;
             }
             break;

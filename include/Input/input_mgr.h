@@ -56,7 +56,7 @@ struct InputMgr {
     /* b0 */ u8 mUseDemoPen;
     /* b1 */ u8 mDemoPenPaused;
     /* b2 */ u16 mDemoPenInput[3];
-    /* b8 */ DemoPenHandle *mDemoPenPlayer;
+    /* b8 */ DemoPenHandle *mDemoPenHandle;
     /* bc */ DemoPenHandle *mDemoPenBlock;
 };
 

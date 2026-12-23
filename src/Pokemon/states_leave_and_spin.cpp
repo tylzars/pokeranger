@@ -25,12 +25,12 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
                 case POKEMON_MOVE_KIND_HIDE_WHILE_MOVING:
                     PlaySpeciesStreamSound();
                     SpawnEffect9b();
-                    SetAnimation(POKEMON_ANIM_STAND_WALK);
+                    SetAnim(POKEMON_ANIM_STAND_WALK);
                     mStep = 20;
                     break;
                 case POKEMON_MOVE_KIND_WARP:
                     PlaySpeciesStreamSound();
-                    SetAnimation(POKEMON_ANIM_ABILITY);
+                    SetAnim(POKEMON_ANIM_ABILITY);
                     mStep = 20;
                     break;
                 case POKEMON_MOVE_KIND_WEAVE_FLY:
@@ -50,7 +50,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
                     }
                     mTargetSet = 1;
                     ResetMoveState();
-                    SetMoveAnimation();
+                    SetMoveAnim();
                     mHeading = GetTargetHeading();
                     FaceHeading();
                     mAnim.mStepsPerCall = 2;
@@ -92,7 +92,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
             }
             break;
         case 20:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mStep = 100;
             }
             break;
@@ -129,7 +129,7 @@ void Pokemon::UpdateHopState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mViewWarpDisabled = 1;
-            SetMoveAnimation();
+            SetMoveAnim();
             PlaySpeciesStreamSound();
             SpawnEffect77();
             if (ShouldSkipHop() != FALSE) {
@@ -158,9 +158,9 @@ void Pokemon::UpdateSpinState(Vec3 *velocity) {
         case 0:
             if (mMoveKind != POKEMON_MOVE_KIND_HIDE_WHILE_MOVING) {
                 if (mMoveKind == 36) {
-                    SetAnimation(POKEMON_ANIM_HOVER);
+                    SetAnim(POKEMON_ANIM_HOVER);
                 } else {
-                    SetMoveAnimation();
+                    SetMoveAnim();
                 }
             }
             mLineHitReaction = 2;
@@ -208,12 +208,12 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     break;
                 }
             }
-            SetMoveAnimation();
+            SetMoveAnim();
             switch (mMoveKind) {
                 case POKEMON_MOVE_KIND_HIDE_WHILE_MOVING:
                     mFgmHandle[0].Play(SE_RUNAWAY);
                     SpawnEffect9b();
-                    SetAnimation(POKEMON_ANIM_STAND_WALK);
+                    SetAnim(POKEMON_ANIM_STAND_WALK);
                     mStep = 20;
                     break;
                 case POKEMON_MOVE_KIND_WEAVE_FLY:
@@ -223,7 +223,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     break;
                 case POKEMON_MOVE_KIND_WARP:
                     mFgmHandle[0].Play(SE_RUNAWAY);
-                    SetAnimation(POKEMON_ANIM_ABILITY);
+                    SetAnim(POKEMON_ANIM_ABILITY);
                     mStep = 20;
                     break;
                 // Head for the side of the view; a kind that vanishes fades as it goes.
@@ -283,7 +283,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
             }
             break;
         case 20:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mStep = 100;
             }
             break;

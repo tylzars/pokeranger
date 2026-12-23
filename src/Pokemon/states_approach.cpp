@@ -24,7 +24,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
             }
             break;
         case 1:
-            SetMoveAnimation();
+            SetMoveAnim();
             SetFacing(GetPokemonHeadingQuadrant(GetTargetHeading()));
             mAnim.mStepsPerCall = 2;
             mStep = 2;

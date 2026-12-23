@@ -75,7 +75,7 @@ DistselectPlayer::DistselectPlayer(BOOL isHeroine) {
         LoadEffectBaseFile(this, "mainmenu/icon_heroine.dat");
     }
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
-    SetBillboardDataAndRestart(*this, mStandDesc);
+    SetBillboardDescAndRestart(*this, mStandDesc);
     mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     SetBillboardPosition(*this, *gDistselectIconPositions[mIsHeroine]);
     mDrawFlags |= BILLBOARD_FLAG_REVERSE_PARTS;

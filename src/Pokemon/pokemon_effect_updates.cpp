@@ -124,7 +124,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     UpdateClipAndShadow(onClipTerrain);
     // One species is cut off at ground level in one animation, and stirs the surface unless well above it.
     if (GetNoInKind() == SPECIES_NO_GYARADOS_F) {
-        if (mAnimation == POKEMON_ANIM_HOVER) {
+        if (mAnimId == POKEMON_ANIM_HOVER) {
             s32 depth = -GetPosition()->y << 7 >> 16;
             mClipHeight = depth;
             mDrawFlags |= BILLBOARD_FLAG_CLIPPED;

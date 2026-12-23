@@ -246,7 +246,7 @@ void SetObjDesc(Obj *obj, u8 *desc, u32 paletteCount, BOOL upload) {
     }
 }
 
-BOOL IsObjAnimFinished(Obj *obj) {
+BOOL IsObjAnimEnding(Obj *obj) {
     return obj->mAnim.IsAnimEnding(obj->mDesc);
 }
 

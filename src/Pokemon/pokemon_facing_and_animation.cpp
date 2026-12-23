@@ -23,27 +23,27 @@ void Pokemon::PlayLandingFgm() {
 }
 
 // Switches the animation and keeps the facing.
-void Pokemon::SetAnimation(s32 animation) {
-    int oldAnimation = mAnimation;
+void Pokemon::SetAnim(s32 anim) {
+    int oldAnim = mAnimId;
     int facing;
-    if (animation != oldAnimation) {
+    if (anim != oldAnim) {
         if (mAttack2Desc != 0) {
             facing = mFacing;
             // In these two animations mFacing holds one of two sides, turned back here.
-            if (oldAnimation == POKEMON_ANIM_ATTACK1) {
+            if (oldAnim == POKEMON_ANIM_ATTACK1) {
                 if (facing == 0) {
                     facing = POKEMON_FACING_DOWN_LEFT;
                 } else {
                     facing = POKEMON_FACING_DOWN_RIGHT;
                 }
-            } else if (oldAnimation == POKEMON_ANIM_ATTACK2) {
+            } else if (oldAnim == POKEMON_ANIM_ATTACK2) {
                 if (facing == 0) {
                     facing = POKEMON_FACING_UP_LEFT;
                 } else {
                     facing = POKEMON_FACING_UP_RIGHT;
                 }
             }
-            if (animation == POKEMON_ANIM_ATTACK1) {
+            if (anim == POKEMON_ANIM_ATTACK1) {
                 switch (facing) {
                     case POKEMON_FACING_DOWN_LEFT:
                         SetCharacterAnim(this, 0, TRUE);
@@ -63,17 +63,17 @@ void Pokemon::SetAnimation(s32 animation) {
                         break;
                 }
             } else {
-                SetCharacterObjDesc(this, animation);
+                SetCharacterObjDesc(this, anim);
                 SetCharacterAnim(this, facing, TRUE);
             }
         } else {
-            SetCharacterObjDesc(this, animation);
+            SetCharacterObjDesc(this, anim);
         }
     }
 }
 
-s32 Pokemon::GetAnimation() {
-    s32 anim = mAnimation;
+s32 Pokemon::GetAnim() {
+    s32 anim = mAnimId;
     if (anim == POKEMON_ANIM_ATTACK2) {
         anim = POKEMON_ANIM_ATTACK1;
     }
@@ -85,7 +85,7 @@ void Pokemon::SetFacing(s32 facing) {
     int oldFacing = mFacing;
     // In two animations of some species, a facing is one of two sprite sets shown on one of two sides.
     if (mAttack2Desc != 0) {
-        if (mAnimation == POKEMON_ANIM_ATTACK1) {
+        if (mAnimId == POKEMON_ANIM_ATTACK1) {
             switch (facing) {
                 case POKEMON_FACING_DOWN_LEFT:
                     if (oldFacing != 0) {
@@ -106,7 +106,7 @@ void Pokemon::SetFacing(s32 facing) {
                     }
                     break;
             }
-        } else if (mAnimation == POKEMON_ANIM_ATTACK2) {
+        } else if (mAnimId == POKEMON_ANIM_ATTACK2) {
             switch (facing) {
                 case POKEMON_FACING_DOWN_LEFT:
                     SetCharacterAnim(this, 0, TRUE);
@@ -137,13 +137,13 @@ void Pokemon::SetFacing(s32 facing) {
 
 u32 Pokemon::GetFacing() {
     if (mAttack2Desc != 0) {
-        if (mAnimation == POKEMON_ANIM_ATTACK1) {
+        if (mAnimId == POKEMON_ANIM_ATTACK1) {
             if (mFacing == 0) {
                 return POKEMON_FACING_DOWN_LEFT;
             }
             return POKEMON_FACING_DOWN_RIGHT;
         }
-        if (mAnimation == POKEMON_ANIM_ATTACK2) {
+        if (mAnimId == POKEMON_ANIM_ATTACK2) {
             if (mFacing == 0) {
                 return POKEMON_FACING_UP_LEFT;
             }
@@ -158,13 +158,13 @@ void Pokemon::FaceHeading() {
     SetFacing(GetPokemonHeadingQuadrant(mHeading));
 }
 
-void Pokemon::SetMoveAnimation() {
+void Pokemon::SetMoveAnim() {
     if (GetNoInKind() == SPECIES_NO_RAYQUAZA) {
-        SetAnimation(POKEMON_ANIM_FLY);
+        SetAnim(POKEMON_ANIM_FLY);
     } else if (mFlying != 0) {
-        SetAnimation(POKEMON_ANIM_FLY);
+        SetAnim(POKEMON_ANIM_FLY);
     } else {
-        SetAnimation(POKEMON_ANIM_WALK);
+        SetAnim(POKEMON_ANIM_WALK);
     }
 }
 

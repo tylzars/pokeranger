@@ -6,7 +6,7 @@
 #pragma thumb off
 
 // Makes a live effect from an emitter and the effect tables; NULL if none is free or the file fails.
-EffectControl *SpawnEmitterEffect(EffectMgr *manager, EffectEmitter *emitter) {
+EffectControl *EmitOneEffect(EffectMgr *manager, EffectEmitter *emitter) {
     EffectReqCsvRow *request;
     ObjDescEntry *data;
     EffectCsvRow *row;
@@ -25,7 +25,7 @@ EffectControl *SpawnEmitterEffect(EffectMgr *manager, EffectEmitter *emitter) {
             if (emitter->mEffectId == 0x12a || emitter->mEffectId == 300) {
                 GetBillboardTexture(*effect)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
             }
-            SetBillboardData(effect, data);
+            SetBillboardDesc(effect, data);
             ResetBillboardAnim(effect);
             effect->mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
             SetBillboardPosition(*effect, emitter->mPos);
@@ -63,7 +63,7 @@ EffectControl *SpawnEmitterEffect(EffectMgr *manager, EffectEmitter *emitter) {
                 SetEffectBaseAlpha(effect, effect->mFadeAlpha);
             }
             effect->mAnimId = 0;
-            SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
+            SetAnim(&effect->mAnim, effect->mObjDesc, effect->mAnimId);
             effect->mHitHoleExtentScale = GetDivideQuotient();
             StartDivide(row->mStartSizePercent << 16, 100);
             effect->mColorAnimId = row->mColorAnimId;
@@ -423,12 +423,12 @@ void EmitEffectFan(EffectMgr *manager, EffectEmitter *emitter, s32 angle) {
     Vec3 velocity;
     EffectControl *effect;
 
-    SpawnEmitterEffect(manager, emitter);
+    EmitOneEffect(manager, emitter);
     velocity.x = emitter->mVelocity.x;
     velocity.y = emitter->mVelocity.y;
     velocity.z = emitter->mVelocity.z;
     RotateVecY(&velocity, angle);
-    effect = SpawnEmitterEffect(manager, emitter);
+    effect = EmitOneEffect(manager, emitter);
     if (effect != NULL) {
         effect->mVelocity.x = velocity.x;
         effect->mVelocity.y = velocity.y;
@@ -438,7 +438,7 @@ void EmitEffectFan(EffectMgr *manager, EffectEmitter *emitter, s32 angle) {
     velocity.y = emitter->mVelocity.y;
     velocity.z = emitter->mVelocity.z;
     RotateVecY(&velocity, -angle);
-    effect = SpawnEmitterEffect(manager, emitter);
+    effect = EmitOneEffect(manager, emitter);
     if (effect != NULL) {
         effect->mVelocity.x = velocity.x;
         effect->mVelocity.y = velocity.y;
@@ -459,7 +459,7 @@ void EmitEffectRing(EffectMgr *manager, EffectEmitter *emitter) {
         velocity.z = emitter->mVelocity.z;
         RotateVecY(&velocity, angle);
         angle += angleStep;
-        effect = SpawnEmitterEffect(manager, emitter);
+        effect = EmitOneEffect(manager, emitter);
         if (effect != NULL) {
             if (velocity.x != 0 || velocity.z != 0) {
                 SetEffectAnimByHeading(effect, FX_Atan2(-velocity.x, -velocity.z));
@@ -481,7 +481,7 @@ void EmitEffectsAllAround(EffectMgr *manager, EffectEmitter *emitter) {
         velocity.y = emitter->mVelocity.y;
         velocity.z = emitter->mVelocity.z;
         RotateVecY(&velocity, RandomSigned(manager->mRandom, RADIANS_FULL_TURN));
-        effect = SpawnEmitterEffect(manager, emitter);
+        effect = EmitOneEffect(manager, emitter);
         if (effect != NULL) {
             effect->mVelocity.x = velocity.x;
             effect->mVelocity.y = velocity.y;
@@ -503,7 +503,7 @@ void EmitEffectsUpward(EffectMgr *manager, EffectEmitter *emitter) {
         velocity.y = speed;
         velocity.z = zero;
         RotateVecZ(&velocity, RandomSigned(manager->mRandom, 0x2ca));
-        effect = SpawnEmitterEffect(manager, emitter);
+        effect = EmitOneEffect(manager, emitter);
         if (effect != NULL) {
             effect->mVelocity.x = velocity.x;
             effect->mVelocity.y = velocity.y;
@@ -522,7 +522,7 @@ void EmitEffectsJittered(EffectMgr *manager, EffectEmitter *emitter) {
         velocity.y = emitter->mVelocity.y;
         velocity.z = emitter->mVelocity.z;
         RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x2ca));
-        effect = SpawnEmitterEffect(manager, emitter);
+        effect = EmitOneEffect(manager, emitter);
         if (effect != NULL) {
             effect->mVelocity.x = velocity.x;
             effect->mVelocity.y = velocity.y;
@@ -547,7 +547,7 @@ void EmitFallingEffects(EffectMgr *manager, EffectEmitter *emitter) {
         EffectControl *effect;
         Vec3 center = emitter->mPos;
         Vec3 position = center;
-        effect = SpawnEmitterEffect(manager, emitter);
+        effect = EmitOneEffect(manager, emitter);
         position.x += RandomSigned(manager->mRandom, 0x1000) << 4;
         position.y += RandomSigned(manager->mRandom, 0x1000) << 2;
         position.z += RandomSigned(manager->mRandom, 0x1000) << 4;
@@ -566,7 +566,7 @@ void EmitEffects(EffectMgr *manager, EffectEmitter *emitter) {
         case EFFECT_EMIT_NONE:
             break;
         case EFFECT_EMIT_SINGLE:
-            SpawnEmitterEffect(manager, emitter);
+            EmitOneEffect(manager, emitter);
             break;
         case EFFECT_EMIT_RING:
             EmitEffectRing(manager, emitter);
@@ -575,7 +575,7 @@ void EmitEffects(EffectMgr *manager, EffectEmitter *emitter) {
             EmitEffectsAllAround(manager, emitter);
             break;
         case EFFECT_EMIT_SINGLE_4:
-            SpawnEmitterEffect(manager, emitter);
+            EmitOneEffect(manager, emitter);
             break;
         case EFFECT_EMIT_UPWARD:
             EmitEffectsUpward(manager, emitter);
@@ -593,7 +593,7 @@ void EmitEffects(EffectMgr *manager, EffectEmitter *emitter) {
             EmitEffectFan(manager, emitter, RADIANS_EIGHTH_TURN);
             break;
         case EFFECT_EMIT_SINGLE_10:
-            SpawnEmitterEffect(manager, emitter);
+            EmitOneEffect(manager, emitter);
             break;
         case EFFECT_EMIT_FALLING:
             EmitFallingEffects(manager, emitter);

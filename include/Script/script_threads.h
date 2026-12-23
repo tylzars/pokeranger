@@ -56,8 +56,8 @@ struct ScriptMgr : public NodeList {
 u32 GetScriptSize(ScriptMgr *mgr, s32 scriptId);
 u8 *GetScriptCode(ScriptMgr *mgr, s32 scriptId);
 
-struct ThreadOwnerRef : public CharacterHandle {
-    ThreadOwnerRef() {
+struct ThreadOwnerHandle : public CharacterHandle {
+    ThreadOwnerHandle() {
         mCharacter = NULL;
     }
 };
@@ -359,7 +359,7 @@ struct ScriptThread {
     /* 13c */ s32 mCallStackTop;
     /* 140 */ s32 mSwitchStack[4];
     /* 150 */ s32 mSwitchStackTop;
-    /* 154 */ ThreadOwnerRef mOwner;
+    /* 154 */ ThreadOwnerHandle mOwner;
     /* 15c */ s32 mThreadNo;
     /* 160 */ s32 mPartyIndex;
     /* 164 */ s32 mParamBase;

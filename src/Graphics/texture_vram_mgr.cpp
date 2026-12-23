@@ -37,7 +37,7 @@ TextureVramMgr::TextureVramMgr()
         AllocHeapBlockFromStart(&mFreeNodeHeap, node, 1, 1);
         node++;
     }
-    ref = (VramRef *) ConstructArrayInBuffer((u8 *) AllocFromIndexedHeap(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
+    ref = (VramRef *) ConstructArrayInBuffer((u8 *) AllocFromArenaHeap(0x2808, 0), TEXTURE_VRAM_REF_COUNT, 0x14, 8,
                                              (void (*)(void *)) ConstructVramRef, (void (*)(void *)) DestructVramRef);
     for (i = 0; i < TEXTURE_VRAM_REF_COUNT; i++) {
         ref->mNext = mFreeRefs;
@@ -226,7 +226,7 @@ void ResetVramHeaps(TextureVramMgr *manager, u32 textureSize, u32 paletteSize) {
     }
     manager->mPaletteHeap.mStart = 16;
     manager->mPaletteHeap.mEnd = paletteSize;
-    NopVramManagerHeaps(manager);
+    NopVramMgrHeaps(manager);
 }
 
 void FreeAllReleasedVramRefs(TextureVramMgr *manager) {
@@ -260,7 +260,7 @@ void FreeDelayedVramRefs(TextureVramMgr *manager) {
     manager->mReleasedRefs = NULL;
 }
 
-void NopVramManagerHeaps(TextureVramMgr *manager) {
+void NopVramMgrHeaps(TextureVramMgr *manager) {
     NopBlockHeap(&manager->mTextureHeap);
     NopBlockHeap(&manager->mPaletteHeap);
 }

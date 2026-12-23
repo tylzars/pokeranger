@@ -5,8 +5,8 @@
 #include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
 
-u8 ExchangeFirstByte(u8 *dest, u8 *source);
-u8 ExchangeSecondByte(u8 *dest, u8 *source);
+u8 ExchangeAlignment(u8 *dest, u8 *source);
+u8 ExchangeAllocFromLow(u8 *dest, u8 *source);
 
 struct HeapSettingArg {
     HeapSettingArg() {}
@@ -21,8 +21,8 @@ public:
         HSN::HeapExpBase *p = gHeapMgr->mCurrentHeap;
         mHeap = p;
         alignment.mValue = 4;
-        mSavedAlignment = ExchangeFirstByte(&p->mAlignment, &alignment.mValue);
-        mSavedAllocFromLow = ExchangeSecondByte(&p->mAllocFromLow, &allocFromLow.mValue);
+        mSavedAlignment = ExchangeAlignment(&p->mAlignment, &alignment.mValue);
+        mSavedAllocFromLow = ExchangeAllocFromLow(&p->mAllocFromLow, &allocFromLow.mValue);
     }
     ~HeapSettingsScope() {
         mHeap->mAllocFromLow = mSavedAllocFromLow;

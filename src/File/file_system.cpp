@@ -8,7 +8,7 @@
 FileSystem *gFileSystem;
 u32 gCompressionHeader;
 
-u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex) {
+u32 FileSystemAllocFromArenaHeap(u32 size, u32 heapIndex) {
     return (u32) AllocArenaHeapBlock(gArenaHeaps, heapIndex, size);
 }
 
@@ -23,7 +23,7 @@ FileSystem::FileSystem(u32 dmaNo, ...) {
 BOOL LoadFileSystemTable(FileSystem *table) {
     u32 size;
     size = FS_TryLoadTable(0, 0);
-    table->mBuffer = FileSystemAllocFromIndexedHeap((size / 4) << 2, 0);
+    table->mBuffer = FileSystemAllocFromArenaHeap((size / 4) << 2, 0);
     if (FS_TryLoadTable(table->mBuffer, size) <= size) {
         return TRUE;
     }

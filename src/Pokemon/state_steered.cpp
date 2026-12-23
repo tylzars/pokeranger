@@ -82,33 +82,33 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             s32 diagonalSpeed;
             if (strength <= 0) {
                 if (pokemon->mFlying != 0 && pokemon->GetPosition()->y > 0) {
-                    if (pokemon->GetAnimation() != POKEMON_ANIM_HOVER) {
+                    if (pokemon->GetAnim() != POKEMON_ANIM_HOVER) {
                         SetCharacterObjDesc(pokemon, POKEMON_ANIM_HOVER);
                     }
                 } else {
-                    if (pokemon->GetAnimation() != POKEMON_ANIM_STAND) {
+                    if (pokemon->GetAnim() != POKEMON_ANIM_STAND) {
                         SetCharacterObjDesc(pokemon, POKEMON_ANIM_STAND);
                     }
                 }
             } else if (strength < 0x1000) {
                 if (pokemon->mFlying != 0) {
-                    if (pokemon->GetAnimation() != POKEMON_ANIM_FLY) {
+                    if (pokemon->GetAnim() != POKEMON_ANIM_FLY) {
                         SetCharacterObjDesc(pokemon, POKEMON_ANIM_FLY);
                     }
                 } else {
-                    if (pokemon->GetAnimation() != POKEMON_ANIM_WALK) {
+                    if (pokemon->GetAnim() != POKEMON_ANIM_WALK) {
                         SetCharacterObjDesc(pokemon, POKEMON_ANIM_WALK);
                     }
                 }
             } else {
-                if (pokemon->GetAnimation() != POKEMON_ANIM_RUN) {
+                if (pokemon->GetAnim() != POKEMON_ANIM_RUN) {
                     if (SetCharacterObjDesc(pokemon, POKEMON_ANIM_RUN) == FALSE) {
                         if (pokemon->mFlying != 0) {
-                            if (pokemon->GetAnimation() != POKEMON_ANIM_FLY) {
+                            if (pokemon->GetAnim() != POKEMON_ANIM_FLY) {
                                 SetCharacterObjDesc(pokemon, POKEMON_ANIM_FLY);
                             }
                         } else {
-                            if (pokemon->GetAnimation() != POKEMON_ANIM_WALK) {
+                            if (pokemon->GetAnim() != POKEMON_ANIM_WALK) {
                                 SetCharacterObjDesc(pokemon, POKEMON_ANIM_WALK);
                             }
                         }
@@ -168,7 +168,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             velocity->z = MUL_FIXED12_ROUNDED(velocity->z, strength);
         } else {
             // No direction: drop from a moving animation to standing or hovering.
-            switch (pokemon->GetAnimation()) {
+            switch (pokemon->GetAnim()) {
                 case POKEMON_ANIM_STAND:
                 case POKEMON_ANIM_HOVER:
                     break;

@@ -26,7 +26,7 @@ void UpdateBillboardDirection(BillboardAnimator *anim) {
         current = billboard->mAnim.mAnimIndex;
         wanted = GetDirectionAnimIndex(current, anim->mAngle, anim->mDirectionMode);
         if (current != wanted) {
-            SetAnim(&anim->mBillboard->mAnim, anim->mBillboard->mData, wanted);
+            SetAnim(&anim->mBillboard->mAnim, anim->mBillboard->mObjDesc, wanted);
             anim->mIsDirectionSet = TRUE;
         }
     }
@@ -69,7 +69,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
             frameIndex = &anim->mFrameIndex;
             for (; count < steps; count++) {
                 AdvanceBillboardAnim(anim->mBillboard);
-                if (anim->mBillboard->mAnim.IsAnimEnding(anim->mBillboard->mData) != FALSE) {
+                if (anim->mBillboard->mAnim.IsAnimEnding(anim->mBillboard->mObjDesc) != FALSE) {
                     anim->mFrameIndex = firstFrame;
                 } else {
                     *frameIndex = *frameIndex + 1;
@@ -86,7 +86,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
                 }
             } else {
                 // Stepping back past the start runs to the end first, to learn the length.
-                for (; (anim->mBillboard->*&Billboard::mAnim).IsAnimEnding(anim->mBillboard->mData) == FALSE;
+                for (; (anim->mBillboard->*&Billboard::mAnim).IsAnimEnding(anim->mBillboard->mObjDesc) == FALSE;
                      count++) {
                     AdvanceBillboardAnim(anim->mBillboard);
                 }

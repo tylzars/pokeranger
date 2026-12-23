@@ -85,7 +85,7 @@ void SetStat(PlayStats *stats, u32 statId, u32 value) {
             }
         }
         stats->mValues[index] = value;
-        UpdateTotalStats(stats, statId, 0);
+        RefreshTotalStats(stats, statId, 0);
     }
 }
 
@@ -101,19 +101,19 @@ void SetStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mAssistStats[entry])[index] < value) ||
             (mode == STAT_KEEP_MIN && (&stats->mAssistStats[entry])[index] > value)) {
             (&stats->mAssistStats[entry])[index] = value;
-            UpdateTotalStats(stats, statId, entry);
+            RefreshTotalStats(stats, statId, entry);
         }
     } else if (type == STAT_TYPE_ZUKAN) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mZukanStats[entry])[index] < value) ||
             (mode == STAT_KEEP_MIN && (&stats->mZukanStats[entry])[index] > value)) {
             (&stats->mZukanStats[entry])[index] = value;
-            UpdateTotalStats(stats, statId, entry);
+            RefreshTotalStats(stats, statId, entry);
         }
     } else if (type == STAT_TYPE_4) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mMapStats[entry])[index] < value) ||
             (mode == STAT_KEEP_MIN && (&stats->mMapStats[entry])[index] > value)) {
             (&stats->mMapStats[entry])[index] = value;
-            UpdateTotalStats(stats, statId, entry);
+            RefreshTotalStats(stats, statId, entry);
         }
     }
 }
@@ -136,7 +136,7 @@ void AddStat(PlayStats *stats, u32 statId, u32 value) {
     value = value + current;
     if (mode == 0 || (mode == STAT_KEEP_MAX && current < value) || (mode == STAT_KEEP_MIN && current > value)) {
         *slot = value;
-        UpdateTotalStats(stats, statId, 0);
+        RefreshTotalStats(stats, statId, 0);
     }
 }
 
@@ -157,7 +157,7 @@ void AddStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
         value = value + current;
         if (mode == 0 || (mode == STAT_KEEP_MAX && current < value) || (mode == STAT_KEEP_MIN && current > value)) {
             *slot = value;
-            UpdateTotalStats(stats, statId, entry);
+            RefreshTotalStats(stats, statId, entry);
         }
     } else if (type == STAT_TYPE_ZUKAN) {
         slot = &(&stats->mZukanStats[entry])[index];
@@ -165,7 +165,7 @@ void AddStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
         value = value + current;
         if (mode == 0 || (mode == STAT_KEEP_MAX && current < value) || (mode == STAT_KEEP_MIN && current > value)) {
             *slot = value;
-            UpdateTotalStats(stats, statId, entry);
+            RefreshTotalStats(stats, statId, entry);
         }
     } else if (type == STAT_TYPE_4) {
         slot = &(&stats->mMapStats[entry])[index];
@@ -173,7 +173,7 @@ void AddStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
         value = value + current;
         if (mode == 0 || (mode == STAT_KEEP_MAX && current < value) || (mode == STAT_KEEP_MIN && current > value)) {
             *slot = value;
-            UpdateTotalStats(stats, statId, entry);
+            RefreshTotalStats(stats, statId, entry);
         }
     }
 }
@@ -197,7 +197,7 @@ void SetStat64(PlayStats *stats, u32 statId, u64 value) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && stats->mValues64[index] < value) ||
             (mode == STAT_KEEP_MIN && value < stats->mValues64[index])) {
             stats->mValues64[index] = value;
-            UpdateTotalStats(stats, statId, 0);
+            RefreshTotalStats(stats, statId, 0);
         }
     }
 }
@@ -210,7 +210,7 @@ void AddStat64(PlayStats *stats, u32 statId, s32 delta) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && stats->mValues64[index] < sum) ||
             (mode == STAT_KEEP_MIN && sum < stats->mValues64[index])) {
             stats->mValues64[index] = sum;
-            UpdateTotalStats(stats, statId, 0);
+            RefreshTotalStats(stats, statId, 0);
         }
     }
 }
@@ -231,13 +231,13 @@ void AddSignedStat64(PlayStats *stats, u32 statId, s64 delta) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && stats->mSignedValues64[index] < sum) ||
             (mode == STAT_KEEP_MIN && sum < stats->mSignedValues64[index])) {
             stats->mSignedValues64[index] = sum;
-            UpdateTotalStats(stats, statId, 0);
+            RefreshTotalStats(stats, statId, 0);
         }
     }
 }
 
 // Only two stats act: one's entries are summed into another stat, the other is copied to mPlayFrames.
-void UpdateTotalStats(PlayStats *stats, u32 statId, u32 entry) {
+void RefreshTotalStats(PlayStats *stats, u32 statId, u32 entry) {
     u32 total;
     u32 highest;
     u32 value;

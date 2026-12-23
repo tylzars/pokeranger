@@ -97,7 +97,7 @@ struct MapWeatherKaze {
     /* 0c */ s32 mAngle;
     /* 10 */ s32 mSin;
     /* 14 */ s32 mCos;
-    /* 18 */ s32 mBackScroll;
+    /* 18 */ s32 mBackScrollX;
     /* 1c */ u16 mFadeFrames;
     /* 1e */ u16 mFadeFrameCount;
     /* 20 */ u16 mStrength;

@@ -57,7 +57,6 @@ static const EnemybaseSensorRow gEnemybaseSensorTable[5] = {
     {0, 0, {0}, 0, 0, 0, 0},
 };
 
-
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
 static inline BOOL IsMapWithoutExtras(Map *map) {
@@ -192,10 +191,10 @@ void MapSpecialFgmPoint::Update() {
             mFgmHandles[i].Stop(noFade);
             continue;
         }
-        if (CheckCondition(gMissionState, &mPoints[i].mFirstCondition) == FALSE) {
+        if (IsConditionMet(gMissionState, &mPoints[i].mFirstCondition) == FALSE) {
             continue;
         }
-        if (CheckCondition(gMissionState, &mPoints[i].mSecondCondition) == FALSE) {
+        if (IsConditionMet(gMissionState, &mPoints[i].mSecondCondition) == FALSE) {
             continue;
         }
         if (mFgmHandles[i].IsPlaying() == FALSE) {

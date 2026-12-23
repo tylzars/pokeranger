@@ -27,17 +27,17 @@ StreamSound::StreamSound() {
     mNextPlayerIndex = 0;
     mVolume = 0x7f;
     mSoundHeap = NULL;
-    InitStreamHeap(this);
+    InitStreamSound(this);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
 
-void InitStreamHeap(StreamSound *stream) {
+void InitStreamSound(StreamSound *stream) {
     stream->mHeapBuffer = AllocBlock(0x20e0);
     stream->mSoundHeap = NNS_SndHeapCreate((void *) (((u32) stream->mHeapBuffer + 31) & ~31), 0x20c0);
     InitStrmPlayers(10, stream->mSoundHeap);
-    InitStrmHandle(&stream->mStrmPlayer);
+    InitStrmHandle(&stream->mStreamHandle);
     stream->mSetupStatus = 0;
 }
 
@@ -52,22 +52,22 @@ BOOL IsSpeciesTableLoaded() {
 void PlayStream(StreamSound *stream, s32 number, BOOL isStreamNo) {
     if (IsSpeciesTableLoaded() != FALSE) {
         if (stream->mSetupStatus == -1) {
-            InitStreamHeap(stream);
+            InitStreamSound(stream);
         }
         if (isStreamNo == 0) {
             number = gPokemonDataTable->mEntries[number].mRecord->mSpeciesNo - 1;
         }
         SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
         if (GetStrmInfo(number)->mPlayerNo == 2) {
-            StartStrm(&stream->mStrmPlayer, -1, -1, number, 0);
+            StartStrm(&stream->mStreamHandle, -1, -1, number, 0);
         } else {
-            StartStrm(&stream->mStrmPlayer, stream->mNextPlayerIndex, -1, number, 0);
+            StartStrm(&stream->mStreamHandle, stream->mNextPlayerIndex, -1, number, 0);
             if (stream->mNextPlayerIndex == 0) {
                 stream->mNextPlayerIndex = 1;
             } else {
                 stream->mNextPlayerIndex = 0;
             }
-            MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
+            MoveStrmVolume(&stream->mStreamHandle, stream->mVolume, 0);
         }
     }
 }
@@ -75,7 +75,7 @@ void PlayStream(StreamSound *stream, s32 number, BOOL isStreamNo) {
 BOOL IsStreamPlaying(StreamSound *stream) {
     if (stream->mSetupStatus != -1) {
         SetCurrentSoundArchiveWrapper(&gSound->mSoundArchive);
-        if (GetStrmPlayPositionMs(&stream->mStrmPlayer) != 0) {
+        if (GetStrmPlayPositionMs(&stream->mStreamHandle) != 0) {
             return TRUE;
         }
         return FALSE;
@@ -98,5 +98,5 @@ void SetStreamVolume(StreamSound *stream, s32 volume) {
         volume = 127;
     }
     stream->mVolume = volume;
-    MoveStrmVolume(&stream->mStrmPlayer, stream->mVolume, 0);
+    MoveStrmVolume(&stream->mStreamHandle, stream->mVolume, 0);
 }

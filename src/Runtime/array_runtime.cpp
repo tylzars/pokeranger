@@ -6,7 +6,7 @@
 #pragma optimize_for_size off
 #pragma exceptions on
 
-void DestroyElementsDownTo(u8 *array, u8 *end, u32 size, void (*destructor)(void *)) {
+void DestructElementsDownTo(u8 *array, u8 *end, u32 size, void (*destructor)(void *)) {
     try {
         if (end <= array) {
             return;
@@ -49,7 +49,7 @@ extern "C" void *__cxa_vec_new(u32 count, u32 size, u32 header, void (*construct
             }
         } catch (...) {
             if (destructor != NULL) {
-                DestroyElementsDownTo(first, element, size, destructor);
+                DestructElementsDownTo(first, element, size, destructor);
             }
             FreeBlock(block);
             throw;
@@ -82,7 +82,7 @@ u8 *ConstructArrayInBuffer(u8 *buffer, u32 count, u32 size, u32 header, void (*c
                     element += size;
                 }
             } catch (...) {
-                DestroyElementsDownTo(first, element, size, destructor);
+                DestructElementsDownTo(first, element, size, destructor);
                 throw;
             }
         } else {
@@ -113,7 +113,7 @@ extern "C" void __cxa_vec_ctor(void *array, u32 count, u32 size, void (*construc
                 element += size;
             }
         } catch (...) {
-            DestroyElementsDownTo(first, element, size, destructor);
+            DestructElementsDownTo(first, element, size, destructor);
             throw;
         }
     } else {
@@ -127,7 +127,7 @@ extern "C" void __cxa_vec_ctor(void *array, u32 count, u32 size, void (*construc
 #pragma optimize_for_size off
 #pragma exceptions on
 
-void DestroyArrayElements(void *array, u32 count, u32 size, void (*destructor)(void *)) {
+void DestructArrayElements(void *array, u32 count, u32 size, void (*destructor)(void *)) {
     u8 *element;
 
     if (destructor == NULL) {
@@ -180,7 +180,7 @@ extern "C" void __cxa_vec_delete(void *array, u32 size, u32 header, void (*destr
         return;
     }
     if (destructor != NULL) {
-        DestroyArrayElements(array, ((u32 *) array)[-1], size, destructor);
+        DestructArrayElements(array, ((u32 *) array)[-1], size, destructor);
     }
     FreeBlock((u8 *) array - header);
 }

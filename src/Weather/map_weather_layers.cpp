@@ -24,7 +24,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     s32 oldestTimer;
     s32 count;
     s32 j;
-    HeapByteSwap swap;
+    WipeFileHeapSettings swap;
     HSN::HeapExpBase *heap;
 
     if ((size & 3) != 0) {
@@ -55,17 +55,17 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
         slot = count;
         set->mFileCount++;
     }
-    swap.mSecondByte = 0;
+    swap.mAllocFromLow = 0;
     heap = gHeapMgr->mCurrentHeap;
     swap.mHeap = heap;
-    swap.mFirstByte = 4;
-    swap.mOldFirstByte = ExchangeFirstByte(&heap->mAlignment, &swap.mFirstByte);
-    swap.mOldSecondByte = ExchangeSecondByte(&heap->mAllocFromLow, &swap.mSecondByte);
+    swap.mAlignment = 4;
+    swap.mSavedAlignment = ExchangeAlignment(&heap->mAlignment, &swap.mAlignment);
+    swap.mSavedAllocFromLow = ExchangeAllocFromLow(&heap->mAllocFromLow, &swap.mAllocFromLow);
     set->mFiles[slot].mName = name;
     set->mFiles[slot].mTimer = WIPE_FILE_TIMER_MAX;
     set->mFiles[slot].mData = AllocBlock(size);
-    swap.mHeap->mAllocFromLow = swap.mOldSecondByte;
-    swap.mHeap->mAlignment = swap.mOldFirstByte;
+    swap.mHeap->mAllocFromLow = swap.mSavedAllocFromLow;
+    swap.mHeap->mAlignment = swap.mSavedAlignment;
     return set->mFiles[slot].mData;
 }
 
@@ -1028,7 +1028,7 @@ MapWeatherKaze::MapWeatherKaze(Map *map) : mMap(map), mRandom(7) {
     s32 i;
 
     mState = MAP_WEATHER_FADE_OFF;
-    mBackScroll = 0;
+    mBackScrollX = 0;
     mFadeFrames = 0;
     mFadeFrameCount = 0;
     mStrength = 30;
@@ -1100,9 +1100,9 @@ void AnimateMapWeatherKaze(MapWeatherKaze *kaze) {
                 kaze->mStreaks[i].mTravel = 0;
             }
         }
-        kaze->mBackScroll = kaze->mBackScroll + 0x3000;
-        if (kaze->mBackScroll > WIPE_SCROLL_WRAP) {
-            kaze->mBackScroll = kaze->mBackScroll - WIPE_SCROLL_WRAP;
+        kaze->mBackScrollX = kaze->mBackScrollX + 0x3000;
+        if (kaze->mBackScrollX > WIPE_SCROLL_WRAP) {
+            kaze->mBackScrollX = kaze->mBackScrollX - WIPE_SCROLL_WRAP;
         }
     }
 }
@@ -1238,7 +1238,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     reg_G3_TEXIMAGE_PARAM = (texels >> 3) | 0x5a430000;
     palette = GetVramPaletteOffset(&kaze->mKazeBgDat);
     reg_G3_TEXPLTT_BASE = palette >> 4;
-    scroll = WIPE_SCROLL_WRAP - kaze->mBackScroll;
+    scroll = WIPE_SCROLL_WRAP - kaze->mBackScrollX;
     reg_G3_BEGIN_VTXS = 1;
     texLeft = scroll << 8 >> 16;
     reg_G3_TEXCOORD = texLeft;

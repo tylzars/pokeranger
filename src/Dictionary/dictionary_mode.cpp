@@ -802,7 +802,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                     }
                     mScrolling = TRUE;
                     if (mScrollBar.mKnobGrabbed != 0) {
-                        mSoundPlayer.Play(SE_TAPCANCEL);
+                        mFgmHandle.Play(SE_TAPCANCEL);
                     }
                 } else {
                     mTappedRow = GetTappedRow(touchX, touchY);
@@ -812,12 +812,12 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 PressCursorObj(&mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mCursorObj, 0, 0, 1, 0, 0);
                 mEntryIndex = mEntryIds[mScroll + mTappedRow];
                 SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mEntryIndex);
-                mSoundPlayer.Play(SE_OPEN_A);
+                mFgmHandle.Play(SE_OPEN_A);
                 mStep = DICTIONARY_STEP_PICKED;
             } else {
                 if (IsBackPressed(touchX, touchY) != FALSE) {
                     PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                    mSoundPlayer.Play(SE_CLOSE_B);
+                    mFgmHandle.Play(SE_CLOSE_B);
                     mStep = DICTIONARY_STEP_LEAVE;
                 }
             }
@@ -888,7 +888,7 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                mSoundPlayer.Play(SE_TAPCANCEL);
+                mFgmHandle.Play(SE_TAPCANCEL);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
@@ -933,7 +933,7 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                mSoundPlayer.Play(SE_TAPCANCEL);
+                mFgmHandle.Play(SE_TAPCANCEL);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
@@ -980,7 +980,7 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
                 PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
-                mSoundPlayer.Play(SE_TAPCANCEL);
+                mFgmHandle.Play(SE_TAPCANCEL);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;

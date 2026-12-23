@@ -34,7 +34,7 @@ public:
     /* 2834 */ BlockHeap mPaletteHeap;
 };
 
-void NopVramManagerHeaps(TextureVramMgr *manager);
+void NopVramMgrHeaps(TextureVramMgr *manager);
 void FreeDelayedVramRefs(TextureVramMgr *manager);
 void FreeAllReleasedVramRefs(TextureVramMgr *manager);
 void ResetVramHeaps(TextureVramMgr *manager, u32 textureSize, u32 paletteSize);

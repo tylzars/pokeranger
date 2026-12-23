@@ -11,7 +11,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
             Vec3 position;
             Vec3 direction;
             int effectId;
-            SetAnimation(POKEMON_ANIM_ATTACK1);
+            SetAnim(POKEMON_ANIM_ATTACK1);
             PlaySpeciesStreamSound();
             SpawnOverheadEffect();
             effectId = GetIdleActionValue();
@@ -43,7 +43,7 @@ void Pokemon::UpdateAttackState(Vec3 *velocity) {
             break;
         }
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 if ((s32) mNoActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
@@ -74,7 +74,7 @@ void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
 void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetAnimation(POKEMON_ANIM_ATTACK1);
+            SetAnim(POKEMON_ANIM_ATTACK1);
             PlaySpeciesStreamSound();
             SpawnOverheadEffect();
             mStateTimer = 180;
@@ -113,12 +113,12 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
 void Pokemon::UpdateStreamSoundState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetAnimation(POKEMON_ANIM_ABILITY);
+            SetAnim(POKEMON_ANIM_ABILITY);
             PlaySpeciesStreamSound();
             mStep = 1;
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 if ((s32) mNoActionTimer < 60) {
                     mNoActionTimer = 60;
                 }
@@ -133,7 +133,7 @@ void Pokemon::UpdateAheadEffectState(Vec3 *velocity) {
         case 0: {
             Vec3 direction;
             EffectHandle effect;
-            SetAnimation(POKEMON_ANIM_ABILITY);
+            SetAnim(POKEMON_ANIM_ABILITY);
             PlaySpeciesStreamSound();
             SpawnOverheadEffect();
             direction = GetAngleVector(mHeading);
@@ -143,7 +143,7 @@ void Pokemon::UpdateAheadEffectState(Vec3 *velocity) {
             break;
         }
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
@@ -155,16 +155,16 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (mStandAttack1Desc) {
-                SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
+                SetAnim(POKEMON_ANIM_STAND_ATTACK1);
                 mStep = 1;
             } else {
-                SetAnimation(POKEMON_ANIM_ATTACK1);
+                SetAnim(POKEMON_ANIM_ATTACK1);
                 mStep = 2;
             }
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
-                SetAnimation(POKEMON_ANIM_ATTACK1);
+            if (mAnim.IsAnimEnding(mObjDesc)) {
+                SetAnim(POKEMON_ANIM_ATTACK1);
                 mStep = 2;
             }
             break;
@@ -202,25 +202,25 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
                 }
             }
             if (mAttack1StandDesc) {
-                SetAnimation(POKEMON_ANIM_ATTACK1_STAND);
+                SetAnim(POKEMON_ANIM_ATTACK1_STAND);
                 mStep = 4;
             } else {
                 int noActionTime = GetNoActionTime();
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
                 }
-                SetAnimation(POKEMON_ANIM_STAND);
+                SetAnim(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
         }
         case 4:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 int noActionTime = GetNoActionTime();
                 if (mNoActionTimer < noActionTime) {
                     mNoActionTimer = noActionTime;
                 }
-                SetAnimation(POKEMON_ANIM_STAND);
+                SetAnim(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
 // The flag that guards the spawn is always off, so it never runs.
             }
@@ -231,12 +231,12 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
 void Pokemon::UpdateSpawnState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetAnimation(POKEMON_ANIM_ABILITY);
+            SetAnim(POKEMON_ANIM_ABILITY);
             PlaySpeciesStreamSound();
             mStep = 1;
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 EnumInt enabled = ENUM_INT_ZERO;
                 if (enabled) {
                     if (mSpawnsRemaining != 0) {
@@ -256,16 +256,16 @@ void Pokemon::UpdateBecomeYakumonoState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (GetFacing() == POKEMON_FACING_DOWN_LEFT) {
-                SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+                SetAnim(POKEMON_ANIM_STAND_ABILITY);
                 PlaySpeciesStreamSound();
                 mStep = 1;
             } else {
                 TurnTowardHeading(GetFacingHeading(POKEMON_FACING_DOWN_LEFT));
-                SetMoveAnimation();
+                SetMoveAnim();
             }
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 u16 yakumonoId = mRecord->mYakumonoId;
                 if (yakumonoId != 0) {
                     SpawnYakumonoFromCharacter(this, yakumonoId, GetPosition());
@@ -279,11 +279,11 @@ void Pokemon::UpdateBecomeYakumonoState(Vec3 *velocity) {
 }
 
 void Pokemon::UpdateState42(Vec3 *velocity) {
-    if (mAnim.IsAnimEnding(mData)) {
+    if (mAnim.IsAnimEnding(mObjDesc)) {
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }
-        SetAnimation(POKEMON_ANIM_STAND);
+        SetAnim(POKEMON_ANIM_STAND);
         SetState(POKEMON_STATE_DECIDE);
     }
 }
@@ -306,7 +306,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
     }
     switch (mStep) {
         case 0:
-            SetMoveAnimation();
+            SetMoveAnim();
             ResetMoveState();
             mStep = 1;
             break;
@@ -322,7 +322,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             mTarget.z = followerPosition->z;
             if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
                 mOtherObject.GetPokemon()->StartFollowerJumpSpin(this);
-                SetAnimation(POKEMON_ANIM_ATTACK1);
+                SetAnim(POKEMON_ANIM_ATTACK1);
                 PlaySpeciesStreamSound();
                 mStateTimer = 300;
                 mStep = 2;

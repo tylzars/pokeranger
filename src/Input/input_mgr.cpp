@@ -89,7 +89,7 @@ InputMgr::InputMgr() {
     mRepeatIntervalFrameCount = 6;
     mUseDemoPen = FALSE;
     mDemoPenPaused = FALSE;
-    mDemoPenPlayer = NULL;
+    mDemoPenHandle = NULL;
     mDemoPenBlock = NULL;
     gInputMgr = this;
     mDemoPenInput[0] = 0;
@@ -116,26 +116,26 @@ void SetDemoPenEnabled(InputMgr *input, BOOL enabled) {
     input->mDemoPenInput[1] = empty[1];
     input->mDemoPenInput[2] = empty[2];
     if (enabled != 0) {
-        if (input->mDemoPenPlayer == NULL) {
-            input->mDemoPenPlayer = new (input->mDemoPenBlock) DemoPenHandle;
+        if (input->mDemoPenHandle == NULL) {
+            input->mDemoPenHandle = new (input->mDemoPenBlock) DemoPenHandle;
         }
     } else {
-        if (input->mDemoPenPlayer != NULL) {
-            input->mDemoPenPlayer->~DemoPenHandle();
-            input->mDemoPenPlayer = NULL;
+        if (input->mDemoPenHandle != NULL) {
+            input->mDemoPenHandle->~DemoPenHandle();
+            input->mDemoPenHandle = NULL;
         }
     }
 }
 
 void StartDemoPen(InputMgr *input, s32 pathSet) {
     if (input->mUseDemoPen != 0) {
-        input->mDemoPenPlayer->StartDemoPenHandle(pathSet);
+        input->mDemoPenHandle->StartDemoPenHandle(pathSet);
     }
 }
 
 BOOL IsDemoPenFinished(InputMgr *input) {
     if (input->mUseDemoPen != 0) {
-        return input->mDemoPenPlayer->IsDemoPenHandleFinished();
+        return input->mDemoPenHandle->IsDemoPenHandleFinished();
     }
     return TRUE;
 }
@@ -143,7 +143,7 @@ BOOL IsDemoPenFinished(InputMgr *input) {
 void UpdateDemoPen(InputMgr *input) {
     if (input->mUseDemoPen != 0) {
         if (input->mDemoPenPaused == 0) {
-            input->mDemoPenPlayer->UpdateDemoPenHandle();
+            input->mDemoPenHandle->UpdateDemoPenHandle();
         }
     }
 }

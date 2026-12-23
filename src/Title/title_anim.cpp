@@ -23,7 +23,7 @@ static const u8 gShineTexels[128] = {
     0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1,
 };
 
-// The intro now alive; sprites take their VRAM offsets from it.
+// The intro now alive; billboards take their VRAM offsets from it.
 static TitleIntro *gTitleIntro;
 
 inline TitleIntro::TitleIntro() : mNextTexOffset(0), mNextPlttOffset(0) {
@@ -221,16 +221,16 @@ static inline void SetTitleTexParam(TitleTexFormat format, s32 sizeS, s32 sizeT,
         ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) | params;
 }
 
-static inline void SetTitleSpriteTexture(TitleBillboard *sprite, u32 params) {
-    SetTitleTexParam(sprite->mFormat, GetHighestBit(sprite->mWidth - 1) - 2,
-                     GetHighestBit(sprite->mHeight - 1) - 2, sprite->mTexOffset, params);
-    if (sprite->mPlttOffset != -1) {
-        reg_G3_TEXPLTT_BASE = sprite->mPlttOffset >> (4 - (sprite->mFormat == 2));
+static inline void SetTitleBillboardTexture(TitleBillboard *billboard, u32 params) {
+    SetTitleTexParam(billboard->mFormat, GetHighestBit(billboard->mWidth - 1) - 2,
+                     GetHighestBit(billboard->mHeight - 1) - 2, billboard->mTexOffset, params);
+    if (billboard->mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = billboard->mPlttOffset >> (4 - (billboard->mFormat == 2));
     }
 }
 
 // Draws a texel rectangle of the texture centred on (x, y).
-void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right, s16 bottom, s32 x, s32 y, s32 z) {
+void DrawTitleBillboardPart(TitleBillboard *billboard, s32 left, s32 top, s32 right, s16 bottom, s32 x, s32 y, s32 z) {
     x = (x - TITLE_CENTER_X) / 0x80;
     y = -(y - TITLE_CENTER_Y) / 0x60;
     s32 halfWidth = Abs(((right - left) << 12) / 0x100);
@@ -246,9 +246,9 @@ void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(x - halfWidth, y - halfHeight);
 }
 
-// As DrawTitleSpritePart, with the size multiplied by scale.
-void DrawTitleBillboardPartScaled(TitleBillboard *sprite, s32 left, s16 top, s32 right, s16 bottom, s32 x, s32 y, s32 z,
-                                  s32 scale) {
+// As DrawTitleBillboardPart, with the size multiplied by scale.
+void DrawTitleBillboardPartScaled(TitleBillboard *billboard, s32 left, s16 top, s32 right, s16 bottom, s32 x, s32 y,
+                                  s32 z, s32 scale) {
     x = (x - TITLE_CENTER_X) / 0x80;
     y = -(y - TITLE_CENTER_Y) / 0x60;
     s32 halfWidth = Abs((_ll_mul(((right - left) << 12) / 0x100, scale) + 0x800) >> 12);
@@ -289,7 +289,7 @@ void TitleIntro::Draw(s32 frame) {
     Vec3 position;
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    SetTitleSpriteTexture(&mStarC, 0x200f0000);
+    SetTitleBillboardTexture(&mStarC, 0x200f0000);
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     burstClock = (frame + 300) * (frame + 300) * (frame + 300) / 0x493e0;
     first = (burstClock - 250) / 50;
@@ -330,7 +330,7 @@ void TitleIntro::Draw(s32 frame) {
     if (scale > 0) {
         scale = InvertFixed(scale);
     }
-    SetTitleSpriteTexture(&mPokemonD, 0x200f0000);
+    SetTitleBillboardTexture(&mPokemonD, 0x200f0000);
     scale = Min(gIntroScaleMax, scale);
     zoom = scale - FIXED12_UNIT;
     reg_G3_MTX_SCALE = zoom / 4;
@@ -375,22 +375,22 @@ void Back::Draw(s32 frame) {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_COLOR = COLOR15_WHITE;
     DrawScenery(frame);
-    SetTitleSpriteTexture(&mCopyright, 0x200f0000);
+    SetTitleBillboardTexture(&mCopyright, 0x200f0000);
     reg_G3_POLYGON_ATTR = 0x001f00c0;
     reg_G3_BEGIN_VTXS = 1;
     mCopyright.Draw(TITLE_CENTER_X, 0xb0000, -10);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x211f00c0;
-    SetTitleSpriteTexture(&mRangerLogoBack, 0x200f0000);
+    SetTitleBillboardTexture(&mRangerLogoBack, 0x200f0000);
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogoBack.Draw(0x89000, 0x42000, -9);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x211f00c0;
-    SetTitleSpriteTexture(&mRangerLogo, 0x200f0000);
+    SetTitleBillboardTexture(&mRangerLogo, 0x200f0000);
     reg_G3_BEGIN_VTXS = 1;
     mRangerLogo.Draw(0x92000, 0x44000, -10);
     reg_G3_END_VTXS = 0;
-    SetTitleSpriteTexture(&mShine, 0x00050000);
+    SetTitleBillboardTexture(&mShine, 0x00050000);
     reg_G3_POLYGON_ATTR = 0x211f40c0;
     u32 shineFrames = frame - 0x1c2;
     if (((shineFrames / 40) & 15) == 0) {
@@ -420,7 +420,7 @@ void Land::DrawScenery(u32 frame) {
     s32 cosX;
     s32 sinY;
     s32 cosScale;
-    SetTitleSpriteTexture(&mPokemonA, 0x000f0000);
+    SetTitleBillboardTexture(&mPokemonA, 0x000f0000);
     reg_G3_POLYGON_ATTR = 0x001f00d0;
     reg_G3_BEGIN_VTXS = 1;
     mPokemonA.Draw(TITLE_CENTER_X, TITLE_CENTER_Y, 0);
@@ -451,12 +451,12 @@ void Land::DrawScenery(u32 frame) {
                  ANGLE_QUARTER_TURN);
 }
 
-// Draws a sprite at a pixel position with the given alpha, 0x1000 being opaque.
-void Land::DrawTitleBillboardAlpha(TitleBillboard *sprite, s32 x, s32 y, s16 alpha) {
-    SetTitleSpriteTexture(sprite, 0x000f0000);
+// Draws a billboard at a pixel position with the given alpha, 0x1000 being opaque.
+void Land::DrawTitleBillboardAlpha(TitleBillboard *billboard, s32 x, s32 y, s16 alpha) {
+    SetTitleBillboardTexture(billboard, 0x000f0000);
     reg_G3_POLYGON_ATTR = (((alpha * 31) / FIXED12_UNIT) << 16) | 0x010000c0;
     reg_G3_BEGIN_VTXS = 1;
-    sprite->Draw(x << 12, y << 12, -1);
+    billboard->Draw(x << 12, y << 12, -1);
     reg_G3_END_VTXS = 0;
 }
 
@@ -465,15 +465,15 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
     s32 perspective;
     switch (kind) {
         case 0: {
-            SetTitleSpriteTexture(&mCloudA, 0x200f0000);
+            SetTitleBillboardTexture(&mCloudA, 0x200f0000);
             break;
         }
         case 1: {
-            SetTitleSpriteTexture(&mCloudB, 0x200f0000);
+            SetTitleBillboardTexture(&mCloudB, 0x200f0000);
             break;
         }
         case 2: {
-            SetTitleSpriteTexture(&mCloudC, 0x200f0000);
+            SetTitleBillboardTexture(&mCloudC, 0x200f0000);
             break;
         }
     }
@@ -482,8 +482,8 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
     reg_G3_BEGIN_VTXS = 1;
     s32 baseX = (offsetX << 8) / 2;
     s64 scaledX = (s64) baseX * perspective;
-    mCloudA.DrawScaled(((scaledX + 0x800) >> 12) + TITLE_CENTER_X, perspective * 150 + 0x32000,
-                       -perspective / 1000 - 1, perspective * 2);
+    mCloudA.DrawScaled(((scaledX + 0x800) >> 12) + TITLE_CENTER_X, perspective * 150 + 0x32000, -perspective / 1000 - 1,
+                       perspective * 2);
     reg_G3_END_VTXS = 0;
 }
 
@@ -491,7 +491,7 @@ void Land::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
 void Land::DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle) {
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x011e00d0;
-    SetTitleSpriteTexture(&mOnidrill1, 0x200c0000);
+    SetTitleBillboardTexture(&mOnidrill1, 0x200c0000);
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
@@ -538,7 +538,7 @@ void Sea::DrawScenery(u32 frame) {
     s32 column;
     u32 swimmer;
     u32 phase;
-    SetTitleSpriteTexture(&mPokemonB, 0xf0000);
+    SetTitleBillboardTexture(&mPokemonB, 0xf0000);
     reg_G3_POLYGON_ATTR = 0x021f00d0;
     topZ = 0;
     bottomZ = 0;
@@ -561,7 +561,7 @@ void Sea::DrawScenery(u32 frame) {
         } while (column < 17);
         reg_G3_END_VTXS = bottomZ;
     }
-    SetTitleSpriteTexture(&mLight, 0x200f0000);
+    SetTitleBillboardTexture(&mLight, 0x200f0000);
     reg_G3_POLYGON_ATTR = ((TitleCos(frame * 0xfa0) + FIXED12_UNIT) / 2 * 12 / FIXED12_UNIT + 19 << 16) | 0x010000c0;
     reg_G3_BEGIN_VTXS = 1;
     mLight.Draw(0x5e000, 0x55000, -1);
@@ -606,8 +606,8 @@ void Sea::DrawScenery(u32 frame) {
 void Sea::DrawBubble(s32 x, s32 y, s32 phase, s32 size) {
     s32 perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
     s32 scale = MUL_FIXED12_ROUNDED(perspective, size);
-    SetTitleTexParamWrap(mBubble.mFormat, GetHighestBit(mBubble.mWidth - 1) - 2,
-                         GetHighestBit(mBubble.mHeight - 1) - 2, mBubble.mTexOffset, 0xf);
+    SetTitleTexParamWrap(mBubble.mFormat, GetHighestBit(mBubble.mWidth - 1) - 2, GetHighestBit(mBubble.mHeight - 1) - 2,
+                         mBubble.mTexOffset, 0xf);
     if (mBubble.mPlttOffset != -1) {
         s32 shiftReduction = 0;
         if (mBubble.mFormat == 2) {
@@ -1004,8 +1004,8 @@ void Forest::DrawLeaf(s16 x, s16 y, s32 scale, s32 angle) {
     reg_G3_MTX_TRANS = 0xfff30000;
     reg_G3_MTX_TRANS = 0xfff50000;
     reg_G3_MTX_TRANS = 0;
-    SetTitleTexParamWrap(mLeaf00.mFormat, GetHighestBit(mLeaf00.mWidth - 1) - 2,
-                         GetHighestBit(mLeaf00.mHeight - 1) - 2, mLeaf00.mTexOffset, 0xf);
+    SetTitleTexParamWrap(mLeaf00.mFormat, GetHighestBit(mLeaf00.mWidth - 1) - 2, GetHighestBit(mLeaf00.mHeight - 1) - 2,
+                         mLeaf00.mTexOffset, 0xf);
     if (mLeaf00.mPlttOffset != -1) {
         s32 shiftReduction = 0;
         if (mLeaf00.mFormat == 2) {
@@ -1022,8 +1022,8 @@ void Forest::DrawLeaf(s16 x, s16 y, s32 scale, s32 angle) {
 // One of seven manky frames, mirrored when isFlipped.
 void Forest::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isFlipped) {
     hopFrame = 6 - hopFrame % 7;
-    SetTitleTexParamWrap(mManky.mFormat, GetHighestBit(mManky.mWidth - 1) - 2,
-                         GetHighestBit(mManky.mHeight - 1) - 2, mManky.mTexOffset, 0xf);
+    SetTitleTexParamWrap(mManky.mFormat, GetHighestBit(mManky.mWidth - 1) - 2, GetHighestBit(mManky.mHeight - 1) - 2,
+                         mManky.mTexOffset, 0xf);
     if (mManky.mPlttOffset != -1) {
         s32 shiftReduction = 0;
         if (mManky.mFormat == 2) {
@@ -1033,16 +1033,16 @@ void Forest::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s16 hopFrame, u8 isFl
     }
     reg_G3_BEGIN_VTXS = 1;
     if (isFlipped == 0) {
-        DrawTitleBillboardPartScaled(&mManky, 0, hopFrame * 27, 0x23, (hopFrame + 1) * 27, x << 12,
-                                     y << 12, depth, scale);
+        DrawTitleBillboardPartScaled(&mManky, 0, hopFrame * 27, 0x23, (hopFrame + 1) * 27, x << 12, y << 12, depth,
+                                     scale);
     } else {
-        DrawTitleBillboardPartScaled(&mManky, 0x23, hopFrame * 27, 0, (hopFrame + 1) * 27, x << 12,
-                                     y << 12, depth, scale);
+        DrawTitleBillboardPartScaled(&mManky, 0x23, hopFrame * 27, 0, (hopFrame + 1) * 27, x << 12, y << 12, depth,
+                                     scale);
     }
     reg_G3_END_VTXS = 0;
 }
 
-TitleAnimation::TitleAnimation()
+TitleAnim::TitleAnim()
     : mElapsedFrames(0), mSceneryKind(TITLE_SCENERY_LAND), mPlaysFullCycle(TRUE), mStreamRestartBlocked(FALSE),
       mStreamVolume(0), mStreamFadeTimer(0), mStreamRequested(FALSE) {
     G3X_InitMtxStack();
@@ -1055,7 +1055,7 @@ TitleAnimation::TitleAnimation()
     new (mScenery) Land;
 }
 
-TitleAnimation::~TitleAnimation() {
+TitleAnim::~TitleAnim() {
     FreeBlock(mScenery);
     delete mIntro;
     gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_BANKS);
@@ -1065,7 +1065,7 @@ TitleAnimation::~TitleAnimation() {
 #pragma thumb on
 
 // Advances the cycle, changes scenery and runs the stream.
-void TitleAnimation::Update() {
+void TitleAnim::Update() {
     BOOL changed;
     u32 lastFrames;
     u32 frames;
@@ -1073,7 +1073,7 @@ void TitleAnimation::Update() {
     s32 lastStarTime;
 
     if (mStreamRequested != 0) {
-        PlaySharedStream(&mStream, STRM_TITLE, TRUE);
+        PlaySharedStream(&mStreamSoundOwner, STRM_TITLE, TRUE);
         mStreamRequested = FALSE;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
@@ -1112,7 +1112,7 @@ void TitleAnimation::Update() {
             lastStarTime = lastFrames % TITLE_CYCLE_FRAMES + 300;
             if (starTime * starTime * starTime / 300000 / 50 !=
                 lastStarTime * lastStarTime * lastStarTime / 300000 / 50) {
-                mSoundPlayer.Play(SE_TITLE_SE01);
+                mFgmHandle.Play(SE_TITLE_SE01);
             }
         }
         if (lastFrames % TITLE_CYCLE_FRAMES < TITLE_INTRO_FRAMES &&
@@ -1139,7 +1139,7 @@ void TitleAnimation::Update() {
         if (changed != 0 || (lastFrames - 1) / TITLE_CYCLE_FRAMES != (mElapsedFrames - 1) / TITLE_CYCLE_FRAMES) {
             mStreamFadeTimer = TITLE_STREAM_FADE_FRAMES;
         }
-        if (IsSharedStreamPlaying(&mStream) == FALSE &&
+        if (IsSharedStreamPlaying(&mStreamSoundOwner) == FALSE &&
             (lastFrames - 1) % TITLE_CYCLE_FRAMES < TITLE_SCENERY_START_FRAME &&
             (mElapsedFrames - 1) % TITLE_CYCLE_FRAMES >= TITLE_SCENERY_START_FRAME) {
             mStreamRequested = TRUE;
@@ -1147,7 +1147,7 @@ void TitleAnimation::Update() {
             mStreamVolume = TITLE_STREAM_VOLUME_MAX;
         }
     } else {
-        if (mStreamRestartBlocked == 0 && IsSharedStreamPlaying(&mStream) == FALSE &&
+        if (mStreamRestartBlocked == 0 && IsSharedStreamPlaying(&mStreamSoundOwner) == FALSE &&
             mElapsedFrames % TITLE_CYCLE_FRAMES > 13) {
             mStreamRequested = TRUE;
             mStreamFadeTimer = 0;
@@ -1157,7 +1157,7 @@ void TitleAnimation::Update() {
     if (mStreamFadeTimer != 0) {
         mStreamFadeTimer = mStreamFadeTimer - 1;
         if (mStreamFadeTimer == 0) {
-            StopSharedStream(&mStream, 1);
+            StopSharedStream(&mStreamSoundOwner, 1);
         }
         SetStreamVolume(gStreamSound, mStreamVolume * mStreamFadeTimer / TITLE_STREAM_FADE_FRAMES);
     } else {
@@ -1185,7 +1185,7 @@ void DrawTitleFade(BOOL isBlack, s16 strength) {
 }
 
 // In the full cycle: intro, white screen, scenery fading in and at the end out to black; else scenery only.
-void TitleAnimation::Draw() {
+void TitleAnim::Draw() {
     if (mPlaysFullCycle != 0) {
         u32 frame = mElapsedFrames % TITLE_CYCLE_FRAMES;
         if (frame < TITLE_INTRO_FRAMES) {
@@ -1208,20 +1208,20 @@ void TitleAnimation::Draw() {
     }
 }
 
-void TitleAnimation::RequestStream() {
+void TitleAnim::RequestStream() {
     mStreamRequested = TRUE;
 }
 
-void TitleAnimation::FadeOutStream(s32 frames) {
+void TitleAnim::FadeOutStream(s32 frames) {
     mStreamRestartBlocked = TRUE;
     mStreamFadeTimer = frames;
 }
 
-s32 TitleAnimation::GetStreamVolume() {
+s32 TitleAnim::GetStreamVolume() {
     return mStreamVolume;
 }
 
-void TitleAnimation::StoreStreamVolume(s32 volume) {
+void TitleAnim::StoreStreamVolume(s32 volume) {
     mStreamVolume = volume;
 }
 

@@ -31,7 +31,7 @@ struct Trial;
 #define QUIT_PROMPT_ASKED 2
 class Pokemon;
 
-void InitStreamHeap(StreamSound *stream);
+void InitStreamSound(StreamSound *stream);
 void StopSharedStream(void *owner, s32 fadeFrames);
 BOOL IsSharedStreamPlaying(void *owner);
 void PlaySharedStream(void *owner, s32 number, BOOL isStreamNo);
@@ -39,7 +39,7 @@ Map *GetTrialMap(Trial *trial);
 void UpdateHpRecovery(Trial *trial);
 void AddRemovedRecord(Trial *trial, Pokemon *character, u8 flag);
 void ClearRemovedRecords(Trial *trial);
-void RemoveInactiveCharacters(Trial *trial);
+void RemoveOutOfPlayPokemon(Trial *trial);
 void DrawTrialArrow(Trial *trial);
 s32 UpdateTrial(Trial *trial);
 u8 UpdateQuitPrompt(Trial *trial);
@@ -247,7 +247,7 @@ struct TrialParams {
     /* 00 */ s32 mPlayerIndex;
     /* 04 */ s32 mTrialId;
     /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUseEndEffect;
+    /* 09 */ u8 mUseEndTelop;
     /* 0a */ u8 mCarriesProgress;
     /* 0c */ TrialProgress mCarriedProgress;
 };
@@ -286,7 +286,7 @@ struct Trial {
     /* 2e6 */ u8 mUnk_2e6;
     /* 2e7 */ u8 mUseDemoPen;
     /* 2e8 */ u8 mUsedDemoPen;
-    /* 2e9 */ u8 mUseEndEffect;
+    /* 2e9 */ u8 mUseEndTelop;
     /* 2ea */ u8 mHasMap;
     /* 2eb */ u8 mUseTimer;
     /* 2ec */ u8 mTimeCountsUp;
@@ -308,16 +308,16 @@ struct Trial {
     /* 304 */ s32 mPlayFrames;
     /* 308 */ s32 mCaptureCount;
     /* 30c */ s16 mEndTimer;
-    /* 30e */ s16 mEndEffectTimer;
-    /* 310 */ s32 mEndEffect;
+    /* 30e */ s16 mEndTelopTimer;
+    /* 310 */ s32 mEndTelopId;
     /* 314 */ s32 mScore;
     /* 318 */ Map *mMap;
     /* 31c */ u8 pad_31c[0x8];
-    /* 324 */ u16 mStartEffectArg;
-    /* 326 */ u16 mStartEffectRunning;
+    /* 324 */ u16 mStartTelopVariant;
+    /* 326 */ u16 mStartTelopRunning;
     /* 328 */ u16 mStartTimer;
     /* 32a */ u8 pad_32a[0x2];
-    /* 32c */ s32 mStartEffect;
+    /* 32c */ s32 mStartTelopId;
     /* 330 */ u16 mHoldTimer;
     /* 332 */ u8 mHeld;
     /* 333 */ u8 mQuitState;
@@ -335,7 +335,7 @@ struct Trial {
     /* 34c */ u8 mHpTimer;
     /* 34d */ u8 mHpEffectOn;
     /* 34e */ u8 pad_34e[0x2];
-    /* 350 */ HSN::FgmHandle mSound;
+    /* 350 */ HSN::FgmHandle mFgmHandle;
     /* 360 */ TrialGroup *mExtraGroup;
     /* 364 */ u16 mExtraInterval;
     /* 366 */ u16 mExtraRemaining;

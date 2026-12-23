@@ -76,7 +76,7 @@ BOOL StartEffectSequenceById(EffectMgr *manager, u32 effectId, Character *owner,
 void InitEffectEmitter(EffectMgr *manager, u32 effectId, Character *owner, u16 targetMask, u16 strength,
                        EffectEmitter *emitter, EffectReqCsvRow *request);
 
-EffectControl *SpawnEmitterEffect(EffectMgr *manager, EffectEmitter *emitter);
+EffectControl *EmitOneEffect(EffectMgr *manager, EffectEmitter *emitter);
 
 void EmitEffects(EffectMgr *manager, EffectEmitter *emitter);
 void EmitFallingEffects(EffectMgr *manager, EffectEmitter *emitter);

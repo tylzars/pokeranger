@@ -30,7 +30,7 @@ inline void Anchor::LoadNormalAnchor(s32 type) {
         file->mFlags &= ~DATA_FILE_RELOAD_IN_PLACE;
     }
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
-    SetBillboardDataAndRestart(*this, mStandDesc);
+    SetBillboardDescAndRestart(*this, mStandDesc);
 }
 
 static char *gLineDescNames[18] = {
@@ -59,7 +59,7 @@ inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     SetEffectBaseAlpha(this, 0x1e);
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     mHideDesc = FindEffectBaseEntry(this, "hideObjDesc");
-    SetBillboardDataAndRestart(*this, mStandDesc);
+    SetBillboardDescAndRestart(*this, mStandDesc);
     SetVec(&position, 0, 0, 0x800);
     SetBillboardPosition(*this, position);
 }
@@ -1923,11 +1923,11 @@ void UpdateLineBillboards(CaptureLine *line) {
             line->mTailPos.y = (y - 96) << 5;
             line->mAnchor.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
             SetBillboardPosition(line->mAnchor, line->mTailPos);
-            SetBillboardDataAndRestart(line->mAnchor, line->mAnchor.mStandDesc);
+            SetBillboardDescAndRestart(line->mAnchor, line->mAnchor.mStandDesc);
             line->mAnchor.mAngle = -0x8000;
             line->mLineFlash.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
             SetBillboardPosition(line->mLineFlash, line->mTailPos);
-            SetBillboardDataAndRestart(line->mLineFlash, line->mLineFlash.mStandDesc);
+            SetBillboardDescAndRestart(line->mLineFlash, line->mLineFlash.mStandDesc);
             line->mLineFlash.mAngle = -0x8000;
         }
         Vec3 touchPos;

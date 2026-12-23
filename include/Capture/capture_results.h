@@ -27,7 +27,7 @@ struct CaptureResult {
         mCharacterHandle.mCharacter = 0;
     }
 
-    /* 00 */ s32 mPokemonId;
+    /* 00 */ s32 mSpecies;
     /* 04 */ u8 mCaptured;
     /* 05 */ u8 pad_05[0x3];
     /* 08 */ CharacterHandle mCharacterHandle;

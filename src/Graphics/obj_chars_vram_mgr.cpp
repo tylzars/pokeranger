@@ -4,7 +4,7 @@
 
 CharsVramRef *FreeCharsVramRef(CharsVramRef *ref) {
     if (ref->mBlock != NULL) {
-        FreeCharsVramBlock(ref->mMgr, &ref->mBlock);
+        FreeCharsVramBlockAndClearPointer(ref->mMgr, &ref->mBlock);
     }
     return ref;
 }
@@ -66,7 +66,7 @@ CharsVramRef *AllocCharsVram(ObjCharsVramMgr *mgr, u32 size, u32 alignment) {
     return NULL;
 }
 
-void FreeCharsVramBlock(ObjCharsVramMgr *mgr, HeapBlock **block) {
+void FreeCharsVramBlockAndClearPointer(ObjCharsVramMgr *mgr, HeapBlock **block) {
     if (block != NULL) {
         if (*block != NULL) {
             RemoveHeapBlock(*block);

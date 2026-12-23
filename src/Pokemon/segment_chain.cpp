@@ -67,15 +67,15 @@ static inline void SetScaleXy(Billboard *billboard, s32 scale) {
     billboard->mScale.z = 0x1000;
 }
 
-static inline void InitSegmentAnimator(BillboardAnimator *animator, Billboard *billboard, ObjDescEntry **dataTable) {
+static inline void InitSegmentAnimator(BillboardAnimator *animator, Billboard *billboard, ObjDescEntry **descTable) {
     ResetBillboardAnimator(animator);
     animator->mBillboard = billboard;
-    animator->mDataTable = dataTable;
+    animator->mDescTable = descTable;
 }
 
 static inline void StartSegmentAnimator(BillboardAnimator *animator) {
-    if (animator->mBillboard != NULL && *animator->mDataTable != NULL) {
-        SetBillboardDataAndRestart(*animator->mBillboard, *animator->mDataTable);
+    if (animator->mBillboard != NULL && *animator->mDescTable != NULL) {
+        SetBillboardDescAndRestart(*animator->mBillboard, *animator->mDescTable);
         animator->mAnimId = 0;
         animator->mPrevFrameIndex = -1;
         animator->mFrameIndex = 0;
@@ -87,7 +87,7 @@ static inline void StartSegmentAnimator(BillboardAnimator *animator) {
 // Builds the body segments of a Pokemon from its table entry, each at a random point of its animation.
 SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     : mOwner(character), mDistanceMoved(0), mOwnerAnimStepCount(0), mTrailHead(0), mFlags(0), mAnimSet(0),
-      mHitTargetMask(HIT_AREA_TARGET_CAPTURE_LINE), mHitTypeBits(0) {
+      mHitTargetMask(HIT_AREA_TARGET_CAPTURE_LINE), mHitKindBits(0) {
     unsigned long i;
     u32 j;
     Vec3 scale;
@@ -104,7 +104,7 @@ SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     mFlags |= SEGMENT_CHAIN_HIT_AREAS_ENABLED;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            mAnimations[i][j] = character->FindPokemonDataFileRefEntry(BuildSegmentDescName(i, j));
+            mAnimDescs[i][j] = character->FindPokemonDataFileRefEntry(BuildSegmentDescName(i, j));
         }
     }
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
@@ -113,7 +113,7 @@ SegmentChain::SegmentChain(Pokemon *character, s32 kind)
         u32 step;
         mBillboards[i] = AllocBillboard(gBillboardPool);
         SetScaleFromVec(mBillboards[i], &scale);
-        InitSegmentAnimator(&mSegments[i], mBillboards[i], &mAnimations[mAnimSet][mData->mSegmentDefs[i].mPart]);
+        InitSegmentAnimator(&mSegments[i], mBillboards[i], &mAnimDescs[mAnimSet][mData->mSegmentDefs[i].mPart]);
         SetScaleXy(mSegments[i].mBillboard, mData->mSegmentDefs[i].mScale);
         StartSegmentAnimator(&mSegments[i]);
         advanceCount = GetRandomAnimAdvanceCount();
@@ -127,9 +127,9 @@ SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     }
     {
         Vec3 *ownerPos = character->GetPosition();
-        mLastOwnerPos.x = ownerPos->x;
-        mLastOwnerPos.y = ownerPos->y;
-        mLastOwnerPos.z = ownerPos->z;
+        mPrevOwnerPos.x = ownerPos->x;
+        mPrevOwnerPos.y = ownerPos->y;
+        mPrevOwnerPos.z = ownerPos->z;
     }
 }
 
@@ -172,16 +172,16 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             BOOL setChanged;
             u32 index;
             BOOL noAdvance;
-            s32 movedZ = chain->mLastOwnerPos.z - position.z;
+            s32 movedZ = chain->mPrevOwnerPos.z - position.z;
             if (movedZ < 0) {
                 movedZ = -movedZ;
             }
-            movedX = chain->mLastOwnerPos.x - position.x;
+            movedX = chain->mPrevOwnerPos.x - position.x;
             if (movedX < 0) {
                 movedX = -movedX;
             }
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
-            chain->mLastOwnerPos = position;
+            chain->mPrevOwnerPos = position;
             // One species also counts its animation steps, starting over with each loop.
             if (chain->mOwner->GetCharacterKind() != CHARACTER_KIND_YAKUMONO &&
                 chain->mOwner->GetNoInKind() == SPECIES_NO_GYARADOS_F) {
@@ -196,8 +196,8 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             noAdvance = FALSE;
             for (index = 0; index < chain->mData->mSegmentCount; index++) {
                 if (setChanged != FALSE) {
-                    SetSegmentAnimation(chain, animSet, index,
-                                        (chain->mFlags & SEGMENT_CHAIN_RANDOM_ANIM_START) != 0 ? 1 : noAdvance);
+                    SetSegmentAnim(chain, animSet, index,
+                                   (chain->mFlags & SEGMENT_CHAIN_RANDOM_ANIM_START) != 0 ? 1 : noAdvance);
                 }
                 UpdateBillboardDirection(&chain->mSegments[index]);
                 AdvanceBillboardAnimator(&chain->mSegments[index]);
@@ -292,7 +292,7 @@ void PlaceSegmentsAlongTrail(SegmentChain *chain) {
         distance += chain->mData->mSegmentDefs[i].mSpacing;
         SampleTrail(chain, &distance, &segmentPos, &octant);
         SetBillboardPosition(*chain->mSegments[i].mBillboard, segmentPos);
-        SetAnim(&chain->mSegments[i].mBillboard->mAnim, chain->mSegments[i].mBillboard->mData, octant);
+        SetAnim(&chain->mSegments[i].mBillboard->mAnim, chain->mSegments[i].mBillboard->mObjDesc, octant);
     }
     if ((chain->mFlags & SEGMENT_CHAIN_OLD_END_EXTENDED) != 0) {
         Vec3 headPos;
@@ -466,7 +466,7 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
                 area->mPos.y = position.y;
                 area->mPos.z = position.z;
                 area->mFlags |= HIT_AREA_FLAG_ENABLED;
-                area->mKindBits = chain->mHitTypeBits;
+                area->mKindBits = chain->mHitKindBits;
                 area->mTargetMask = chain->mHitTargetMask;
             } else {
                 area->mFlags &= ~HIT_AREA_FLAG_ENABLED;
@@ -524,18 +524,18 @@ Vec3 *GetOldestTrailPoint(SegmentChain *chain) {
 }
 
 // With advance set, the new animation starts a random number of steps in.
-void SetSegmentAnimation(SegmentChain *chain, s32 animSet, s32 index, BOOL advance) {
+void SetSegmentAnim(SegmentChain *chain, s32 animSet, s32 index, BOOL advance) {
     Billboard *billboard;
-    ObjDescEntry **animation;
+    ObjDescEntry **animDesc;
     BillboardAnimator *animator;
     u32 i;
     u32 stepCount;
     chain->mAnimSet = animSet;
-    animation = &chain->mAnimations[animSet][chain->mData->mSegmentDefs[index].mPart];
+    animDesc = &chain->mAnimDescs[animSet][chain->mData->mSegmentDefs[index].mPart];
     billboard = chain->mBillboards[index];
     ResetBillboardAnimator(&chain->mSegments[index]);
     chain->mSegments[index].mBillboard = billboard;
-    chain->mSegments[index].mDataTable = animation;
+    chain->mSegments[index].mDescTable = animDesc;
     if (advance != 0) {
         stepCount = GetRandomAnimAdvanceCount();
         animator = chain->mSegments;

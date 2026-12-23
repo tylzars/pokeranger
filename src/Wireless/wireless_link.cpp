@@ -28,10 +28,10 @@ MacHead GetMacHead(u8 *address) {
 
 BOOL ResetIfEndRequested() {
     if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
-        WirelessControl *control = GetWirelessControl();
-        if (control->mIsEndResetSent == FALSE) {
+        WirelessSession *session = GetWirelessSession();
+        if (session->mIsEndResetSent == FALSE) {
             ResetWireless();
-            control->mIsEndResetSent = TRUE;
+            session->mIsEndResetSent = TRUE;
         }
         return TRUE;
     }
@@ -390,17 +390,17 @@ void ReceiveConnectReply(WirelessMessage *message) {
                     break;
                 case 7:
                     SetOwnAid(message->mUnk_0a);
-                    SetConnectedFlag(TRUE);
-                    SetDisconnectedFlag(FALSE);
+                    SetWirelessConnected(TRUE);
+                    SetWirelessWasDisconnected(FALSE);
                     if (!StartWirelessMp()) {
                         AbortWireless();
                     }
                     break;
                 case 9:
-                    if (GetConnectedFlag()) {
-                        SetDisconnectedFlag(TRUE);
+                    if (IsWirelessConnected()) {
+                        SetWirelessWasDisconnected(TRUE);
                     }
-                    SetConnectedFlag(FALSE);
+                    SetWirelessConnected(FALSE);
                     break;
                 default:
                     NopWirelessError(message->mResultCode);
@@ -575,19 +575,19 @@ void ReceivePortMessage(WirelessMessage *message) {
                 }
                 break;
             case 7:
-                SetConnectedFlag(TRUE);
-                SetDisconnectedFlag(FALSE);
+                SetWirelessConnected(TRUE);
+                SetWirelessWasDisconnected(FALSE);
                 break;
             case 9:
-                if (GetConnectedFlag()) {
-                    SetDisconnectedFlag(TRUE);
+                if (IsWirelessConnected()) {
+                    SetWirelessWasDisconnected(TRUE);
                 }
                 switch (GetWirelessState()) {
                     case WIRELESS_STATE_PARENT_LINKED:
                         ClearChildConnection(message->mAid);
                         break;
                     case WIRELESS_STATE_CHILD_LINKED:
-                        SetConnectedFlag(FALSE);
+                        SetWirelessConnected(FALSE);
                         break;
                 }
                 break;
@@ -624,7 +624,7 @@ void ReceiveResetReply(WirelessMessage *message) {
     if (message->mResultCode == 0) {
         SetOwnAid(0);
         if (GetRequestedState() == WIRELESS_STATE_FINISHED) {
-            if (!EndWireless()) {
+            if (!ReleaseWireless()) {
                 OS_Terminate();
             } else {
                 SetWirelessState(WIRELESS_STATE_BUSY);
@@ -801,7 +801,7 @@ BOOL ResetWireless() {
     return TRUE;
 }
 
-BOOL EndWireless() {
+BOOL ReleaseWireless() {
     s32 result = WM_End(ReceiveEndReply);
     if (result != 2) {
         NopWirelessError(result);
@@ -858,56 +858,56 @@ enum BeaconTagWord {};
 u16 InitWireless(WirelessGameParameter *gameParameter, u32 workMemory) {
     u8 ownMac[8];
     GetParentParameter();
-    WirelessControl *control = GetWirelessControl();
+    WirelessSession *session = GetWirelessSession();
     u32 remainder = workMemory & 31;
     if (remainder != 0) {
         workMemory += 32 - remainder;
     }
     OS_GetMacAddress(ownMac);
-    control->mState = WIRELESS_STATE_INIT;
-    control->mRequestedState = 0;
-    control->mRole = 0;
-    control->mDataPort = 4;
-    control->mGgid = WIRELESS_GGID;
-    control->mOwnAid = 0;
-    control->mWmBuffer = workMemory;
+    session->mState = WIRELESS_STATE_INIT;
+    session->mRequestedState = 0;
+    session->mRole = 0;
+    session->mDataPort = 4;
+    session->mGgid = WIRELESS_GGID;
+    session->mOwnAid = 0;
+    session->mWmBuffer = workMemory;
     workMemory += 0xf00;
-    control->mSendBuffer = workMemory;
-    control->mSendBufferSize = GetFixedSendBufferSize();
-    workMemory += control->mSendBufferSize;
-    control->mRecvBuffer = workMemory;
-    control->mRecvBufferSize = GetFixedRecvBufferSize();
-    workMemory += control->mRecvBufferSize;
-    control->mBeaconBuffer = workMemory;
-    control->mScanParameter = workMemory + 0xc0;
+    session->mSendBuffer = workMemory;
+    session->mSendBufferSize = GetFixedSendBufferSize();
+    workMemory += session->mSendBufferSize;
+    session->mRecvBuffer = workMemory;
+    session->mRecvBufferSize = GetFixedRecvBufferSize();
+    workMemory += session->mRecvBufferSize;
+    session->mBeaconBuffer = workMemory;
+    session->mScanParameter = workMemory + 0xc0;
     workMemory += 0xe0;
-    WM_Init((void *) control->mWmBuffer, 2);
-    control->mIsCallbackSet = SetWirelessIndicationCallback();
-    control->mIsConnected = FALSE;
-    control->mWasDisconnected = FALSE;
-    control->mIsEndResetSent = FALSE;
-    control->mIsFinished = FALSE;
-    control->mBeaconTags[0].mProtocolId = 15;
-    control->mBeaconTags[0].mVersion = 1;
-    control->mBeaconTags[0].mEncryption = WIRELESS_SCRAMBLED;
-    control->mBeaconTags[1].mProtocolId = gameParameter->mGameTag.mProtocolId;
-    control->mBeaconTags[1].mVersion = gameParameter->mGameTag.mVersion;
-    control->mBeaconTags[1].mEncryption = gameParameter->mGameTag.mEncryption;
-    control->mBeaconTags[1].mSeedOrMatchId = gameParameter->mGameTag.mSeedOrMatchId;
+    WM_Init((void *) session->mWmBuffer, 2);
+    session->mIsCallbackSet = SetWirelessIndicationCallback();
+    session->mIsConnected = FALSE;
+    session->mWasDisconnected = FALSE;
+    session->mIsEndResetSent = FALSE;
+    session->mIsFinished = FALSE;
+    session->mBeaconTags[0].mProtocolId = 15;
+    session->mBeaconTags[0].mVersion = 1;
+    session->mBeaconTags[0].mScrambleMode = WIRELESS_SCRAMBLED;
+    session->mBeaconTags[1].mProtocolId = gameParameter->mGameTag.mProtocolId;
+    session->mBeaconTags[1].mVersion = gameParameter->mGameTag.mVersion;
+    session->mBeaconTags[1].mScrambleMode = gameParameter->mGameTag.mScrambleMode;
+    session->mBeaconTags[1].mSeedOrMatchId = gameParameter->mGameTag.mSeedOrMatchId;
     u16 *firstWords = gameParameter->mFirstWords;
     u16 *secondWords = gameParameter->mSecondWords;
     u32 i = 0;
     for (; firstWords != NULL && i < 12; i++, firstWords++, secondWords++) {
-        control->mFirstWords[i] = *firstWords;
-        control->mSecondWords[i] = *secondWords;
+        session->mFirstWords[i] = *firstWords;
+        session->mSecondWords[i] = *secondWords;
     }
-    BeaconTagWord linkTagWord = (BeaconTagWord) control->mBeaconTagWords[0];
-    u32 gameTagWord = control->mBeaconTagWords[1];
-    control->mSsid[0] = linkTagWord;
-    control->mSsid[1] = gameTagWord;
+    BeaconTagWord linkTagWord = (BeaconTagWord) session->mBeaconTagWords[0];
+    u32 gameTagWord = session->mBeaconTagWords[1];
+    session->mSsid[0] = linkTagWord;
+    session->mSsid[1] = gameTagWord;
     ClearTransferMode();
     GetTransfer()->mSendPacket = (WirelessPacket *) workMemory;
-    workMemory += control->mSendBufferSize;
+    workMemory += session->mSendBufferSize;
     GetTransfer()->mRecvPacket = (WirelessPacket *) workMemory;
     return WM_GetNextTgid();
 }
@@ -1012,7 +1012,7 @@ void UpdateWireless() {
                     UpdateWirelessParent();
                     break;
                 default:
-                    GetWirelessControl();
+                    GetWirelessSession();
                     GetWirelessState();
                     break;
             }
@@ -1127,7 +1127,7 @@ void DisconnectOtherPeers(u32 peerId) {
 }
 
 s32 GetLinkLevelUnlessFinished() {
-    if (GetWirelessControl()->mIsFinished != FALSE) {
+    if (GetWirelessSession()->mIsFinished != FALSE) {
         return 0;
     }
     return GetLinkLevel();
@@ -1258,7 +1258,7 @@ BOOL HasConnectedPeer() {
         }
         return FALSE;
     }
-    return GetConnectedFlag();
+    return IsWirelessConnected();
 }
 
 BOOL HasReadyPeer() {
@@ -1278,15 +1278,15 @@ void RequestWirelessEnd() {
             break;
         case WIRELESS_STATE_PARENT_OPEN:
         case WIRELESS_STATE_CHILD_JOINED:
-            if (GetConnectedFlag() == FALSE) {
-                WirelessControl *control = GetWirelessControl();
+            if (IsWirelessConnected() == FALSE) {
+                WirelessSession *session = GetWirelessSession();
                 ResetWireless();
-                control->mIsEndResetSent = TRUE;
+                session->mIsEndResetSent = TRUE;
             }
             break;
     }
 }
 
 BOOL IsWirelessFinished() {
-    return GetWirelessControl()->mIsFinished;
+    return GetWirelessSession()->mIsFinished;
 }

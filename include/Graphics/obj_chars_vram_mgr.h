@@ -25,7 +25,7 @@ struct ObjCharsVramMgr {
     /* 0x2820 */ CharsVramRef mRefs[CHARS_VRAM_BLOCK_COUNT];
 };
 
-void FreeCharsVramBlock(ObjCharsVramMgr *mgr, HeapBlock **block);
+void FreeCharsVramBlockAndClearPointer(ObjCharsVramMgr *mgr, HeapBlock **block);
 CharsVramRef *AllocCharsVram(ObjCharsVramMgr *mgr, u32 size, u32 alignment);
 
 CharsVramRef *FreeCharsVramRef(CharsVramRef *ref);

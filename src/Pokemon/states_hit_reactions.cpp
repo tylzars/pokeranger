@@ -9,7 +9,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetMoveAnimation();
+            SetMoveAnim();
             mStateCounter = mStateValue;
             if (ShouldSkipHop() != FALSE) {
                 mStep = 2;
@@ -26,7 +26,7 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
                 velocity->y = -GetPosition()->y;
                 if (mStateCounter == 0) {
                     mHopHitIgnoreTimer = 60;
-                    SetAnimation(POKEMON_ANIM_STAND);
+                    SetAnim(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 } else {
                     mStateTimer = 30;
@@ -61,7 +61,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetMoveAnimation();
+            SetMoveAnim();
             mHeading = WrapRadians(mHeading + RADIANS_HALF_TURN);
             FaceHeading();
             if (ShouldSkipHop() != FALSE) {
@@ -98,7 +98,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
                 mConditionTimer = 0;
             }
             mHopHitIgnoreTimer = 40;
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             SetState(POKEMON_STATE_DECIDE);
             break;
     }
@@ -110,8 +110,8 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(POKEMON_ANIM_STAND);
-            SetMoveAnimation();
+            SetAnim(POKEMON_ANIM_STAND);
+            SetMoveAnim();
             mVelocityY = 0x555;
             velocity->y = velocity->y + mVelocityY;
             mStep = 1;
@@ -123,7 +123,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
             velocity->z = mHitVelocity.z;
             if (velocity->y + GetPosition()->y < 0) {
                 velocity->y = -GetPosition()->y;
-                SetMoveAnimation();
+                SetMoveAnim();
                 mAnim.mStepsPerCall = 2;
                 mStateCounter = mStateValue;
                 mStateTimer = 0;
@@ -147,7 +147,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffectca(FALSE);
-                    SetAnimation(POKEMON_ANIM_STAND);
+                    SetAnim(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -161,7 +161,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetMoveAnimation();
+            SetMoveAnim();
             velocity->y = -GetPosition()->y;
             mAnim.mStepsPerCall = 2;
             mStateCounter = mStateValue;
@@ -184,7 +184,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffecte0(FALSE);
-                    SetAnimation(POKEMON_ANIM_STAND);
+                    SetAnim(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -207,7 +207,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetMoveAnimation();
+            SetMoveAnim();
             velocity->y = -GetPosition()->y;
             mAnim.mStepsPerCall = 2;
             mStateCounter = mStateValue;
@@ -230,7 +230,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffectd7(FALSE);
-                    SetAnimation(POKEMON_ANIM_STAND);
+                    SetAnim(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -243,7 +243,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetMoveAnimation();
+            SetMoveAnim();
             mAnim.mStepsPerCall = 2;
             mStateCounter = mStateValue;
             mStateTimer = 0;
@@ -281,7 +281,7 @@ void Pokemon::UpdateOrbitingEffectState(Vec3 *velocity) {
     effectPosition.z = source->z;
     switch (mStep) {
         case 0: {
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             ClearCaptureBlockedFlag();
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
             mStateTimer = mStateValue;
@@ -324,7 +324,7 @@ void Pokemon::UpdateState64(Vec3 *move) {
         case 0:
             mFallAccel = mBaseFallAccel;
             ClearCaptureBlockedFlag();
-            SetMoveAnimation();
+            SetMoveAnim();
             mAnim.mStepsPerCall = 2;
             mStateCounter = mStateValue;
             mStateTimer = 0;
@@ -349,7 +349,7 @@ void Pokemon::UpdateState64(Vec3 *move) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
                     SetEffect152(FALSE);
-                    SetAnimation(POKEMON_ANIM_STAND);
+                    SetAnim(POKEMON_ANIM_STAND);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }
@@ -364,7 +364,7 @@ void Pokemon::UpdateState65(Vec3 *move) {
 void Pokemon::UpdateConditionWaitState(Vec3 *move) {
     if (mStep == 0) {
         ClearCaptureBlockedFlag();
-        SetAnimation(POKEMON_ANIM_STAND);
+        SetAnim(POKEMON_ANIM_STAND);
         ApplyFall(move);
         if ((mPokemonFlags & POKEMON_FLAG_CONDITION2) == 0) {
             SetState(POKEMON_STATE_DECIDE);
@@ -378,7 +378,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             mStateTimer = 20;
             mLineLoopCount = 0;
             EffectHandleResult startHandle = SpawnSizedEffectPart(0);
@@ -457,7 +457,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             mStateTimer = mStateValue / 2;
             // One that skips the hop only spins while it slides.
             if (ShouldSkipHop() != FALSE) {
@@ -549,7 +549,7 @@ void Pokemon::UpdatePausedState(Vec3 *move) {
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 SetSizedEffect14e(FALSE);
                 mState69HitIgnoreTimer = 60;
-                SetAnimation(POKEMON_ANIM_STAND);
+                SetAnim(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
@@ -565,7 +565,7 @@ void Pokemon::UpdatePushSpinState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             mStateTimer = 3;
             mStep = 1;
         case 1:
@@ -609,7 +609,7 @@ void Pokemon::UpdateHitBounceState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             mStateTimer = mStateValue;
             mStep = 1;
             mVelocityY = 0;
@@ -636,7 +636,7 @@ void Pokemon::UpdateState72(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             mStateTimer = 15;
             mStep = 1;
             break;
@@ -680,7 +680,7 @@ void Pokemon::UpdateLookAroundState(Vec3 *move) {
                 facing = POKEMON_FACING_DOWN_RIGHT;
             }
             SetFacing(facing);
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             mStateTimer = 60;
             mStep = 1;
             break;
@@ -703,7 +703,7 @@ void Pokemon::UpdateHeldState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetMoveAnimation();
+            SetMoveAnim();
             mAnim.mStepsPerCall = 2;
             mStateCounter = mStateValue;
             mStateTimer = 0;

@@ -12,7 +12,7 @@ _Z19StartBeaconDownloadPhPFvjEj kind:function(thumb,size=0x78) addr:0x021086a8
 _Z23ReceiveBeaconResetReplyP15WirelessMessage kind:function(thumb,size=0x3c) addr:0x02108720
 _Z16ResetBeaconRadiov kind:function(thumb,size=0x28) addr:0x0210875c
 _Z18StopBeaconDownloadv kind:function(thumb,size=0x28) addr:0x02108784
-_Z14EndBeaconRadiov kind:function(thumb,size=0x54) addr:0x021087ac
+_Z15StopBeaconRadiov kind:function(thumb,size=0x54) addr:0x021087ac
 _Z22ReceiveBeaconInitReplyP15WirelessMessage kind:function(thumb,size=0x40) addr:0x02108800
 _Z15InitBeaconRadiov kind:function(thumb,size=0x38) addr:0x02108840
 _Z23ReceiveBeaconIndicationP15WirelessMessage kind:function(thumb,size=0x30) addr:0x02108878
@@ -60,7 +60,7 @@ _Z22GetFixedSendBufferSizev kind:function(thumb,size=0x8) addr:0x0210938c
 _Z18SendWirelessPacketP14WirelessPacketjt kind:function(thumb,size=0x26) addr:0x02109394
 _Z23EnableWirelessIfStoppedv kind:function(thumb,size=0x1c) addr:0x021093bc
 _Z29SetWirelessIndicationCallbackv kind:function(thumb,size=0x24) addr:0x021093d8
-_Z11EndWirelessv kind:function(thumb,size=0x24) addr:0x021093fc
+_Z15ReleaseWirelessv kind:function(thumb,size=0x24) addr:0x021093fc
 _Z13ResetWirelessv kind:function(thumb,size=0x24) addr:0x02109420
 _Z16PowerOffWirelessv kind:function(thumb,size=0x24) addr:0x02109444
 _Z15PowerOnWirelessv kind:function(thumb,size=0x20) addr:0x02109468
@@ -112,7 +112,7 @@ _Z13AbortWirelessv kind:function(thumb,size=0x12) addr:0x0210a1ac
 _Z13IsPacketCrcOkP14WirelessPacket kind:function(thumb,size=0x20) addr:0x0210a1c0
 _Z24UnscrambleWirelessPacketP18WirelessPacketView kind:function(thumb,size=0x30) addr:0x0210a1e0
 _ZN14WirelessPacket11BuildPacketEPvjjj kind:function(thumb,size=0xe0) addr:0x0210a210
-_Z13XorWithRandomjjPj kind:function(thumb,size=0x48) addr:0x0210a2f0
+_Z19ScramblePacketWordsjjPj kind:function(thumb,size=0x48) addr:0x0210a2f0
 _Z16MakeScrambleSeedv kind:function(thumb,size=0x18) addr:0x0210a338
 _Z19GetPacketHeaderSizev kind:function(thumb,size=0x4) addr:0x0210a350
 _Z15BuildPeerIdTextj kind:function(thumb,size=0xbc) addr:0x0210a354
@@ -133,9 +133,9 @@ _Z13GetChildTablev kind:function(thumb,size=0x8) addr:0x0210a514
 _Z14GetParentTablev kind:function(thumb,size=0x8) addr:0x0210a51c
 _Z16GetRoleTableAreav kind:function(thumb,size=0xe) addr:0x0210a524
 _Z19SetWirelessFinishedi kind:function(thumb,size=0xc) addr:0x0210a534
-_Z19SetDisconnectedFlagi kind:function(thumb,size=0xc) addr:0x0210a540
-_Z16SetConnectedFlagi kind:function(thumb,size=0xc) addr:0x0210a54c
-_Z16GetConnectedFlagv kind:function(thumb,size=0xe) addr:0x0210a558
+_Z26SetWirelessWasDisconnectedi kind:function(thumb,size=0xc) addr:0x0210a540
+_Z20SetWirelessConnectedi kind:function(thumb,size=0xc) addr:0x0210a54c
+_Z19IsWirelessConnectedv kind:function(thumb,size=0xe) addr:0x0210a558
 _Z9SetOwnAidt kind:function(thumb,size=0xc) addr:0x0210a568
 _Z15GetBeaconBufferv kind:function(thumb,size=0xe) addr:0x0210a574
 _Z13GetRecvBufferv kind:function(thumb,size=0xe) addr:0x0210a584
@@ -150,7 +150,7 @@ _Z17SetRequestedStateh kind:function(thumb,size=0xc) addr:0x0210a600
 _Z17GetRequestedStatev kind:function(thumb,size=0xe) addr:0x0210a60c
 _Z16SetWirelessStateh kind:function(thumb,size=0xc) addr:0x0210a61c
 _Z16GetWirelessStatev kind:function(thumb,size=0xe) addr:0x0210a628
-_Z18GetWirelessControlv kind:function(thumb,size=0x8) addr:0x0210a638
+_Z18GetWirelessSessionv kind:function(thumb,size=0x8) addr:0x0210a638
 _Z18GetParentParameterv kind:function(thumb,size=0x8) addr:0x0210a640
 _Z17NopWirelessPacketP14WirelessPacket kind:function(thumb,size=0x2) addr:0x0210a648
 _Z13NopChildTableP10ChildTable kind:function(thumb,size=0x2) addr:0x0210a64c
@@ -176,4 +176,4 @@ gParentParameter kind:data(any) addr:0x0210a7e0 local
 gBeaconDownload kind:bss addr:0x0210a820 local
 gBeaconDebugPrint kind:bss addr:0x0210a824 local
 gPeerIdText kind:bss addr:0x0210a828 local
-gWirelessControlMemory kind:bss addr:0x0210a83c local
+gWirelessSessionMemory kind:bss addr:0x0210a83c local

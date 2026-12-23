@@ -24,7 +24,7 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mStateTimer = 0;
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             SpawnOverheadEffect();
             mStep = 1;
         case 1:
@@ -33,10 +33,10 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
                 if (distance < GetNearDistance()) {
                     if (mStateTimer == 0) {
                         if (mStandAttack1Desc != 0) {
-                            SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
+                            SetAnim(POKEMON_ANIM_STAND_ATTACK1);
                             mStep = 2;
                         } else {
-                            SetAnimation(POKEMON_ANIM_ATTACK1);
+                            SetAnim(POKEMON_ANIM_ATTACK1);
                             mStep = 3;
                         }
                     }
@@ -46,8 +46,8 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(POKEMON_ANIM_ATTACK1);
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
+                SetAnim(POKEMON_ANIM_ATTACK1);
                 mStep = 3;
             }
             break;
@@ -61,19 +61,19 @@ void Pokemon::UpdateRemoveFollowerState(Vec3 *velocity) {
             mStep = 10;
             break;
         case 10:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 if (mAttack1StandDesc != 0) {
-                    SetAnimation(POKEMON_ANIM_ATTACK1_STAND);
+                    SetAnim(POKEMON_ANIM_ATTACK1_STAND);
                     mStep = 11;
                 } else {
-                    SetAnimation(POKEMON_ANIM_STAND);
+                    SetAnim(POKEMON_ANIM_STAND);
                     mStep = 1;
                 }
             }
             break;
         case 11:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetAnimation(POKEMON_ANIM_STAND);
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
+                SetAnim(POKEMON_ANIM_STAND);
                 mStep = 1;
             }
             break;

@@ -38,23 +38,23 @@ GeneList::~GeneList() {
     }
 }
 
-u32 PickGeneListItem(GeneList *list, s32 row) {
+u32 PickGeneListPokemon(GeneList *list, s32 row) {
     s32 total = 0;
     s32 roll;
     GeneListEntry *entry = &list->mGeneTable[row];
-    GenePick *item = entry->mPicks;
+    GenePick *summedPick = entry->mPicks;
     GenePick *pick;
-    while (item->mPokemonId != 0) {
-        total += item->mWeight;
-        item++;
+    while (summedPick->mSpecies != 0) {
+        total += summedPick->mWeight;
+        summedPick++;
     }
 
     roll = RandomBelow(&list->mRandom, total);
-    for (pick = entry->mPicks; pick->mPokemonId != 0; pick++) {
+    for (pick = entry->mPicks; pick->mSpecies != 0; pick++) {
         if (roll > pick->mWeight) {
             roll -= pick->mWeight;
         } else {
-            return pick->mPokemonId;
+            return pick->mSpecies;
         }
     }
 
@@ -265,7 +265,7 @@ void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {
     }
 }
 
-BOOL CanPickGeneListItem(GeneConditions *geneState, s32 index) {
+BOOL CanPickGeneListPokemon(GeneConditions *geneState, s32 index) {
     if (geneState->mEntries[index].mInEffect != 0 && geneState->mEntries[index].mBlocked == 0) {
         if (gGeneList->mGeneTable[index].mCanRepick != 0) {
             return TRUE;

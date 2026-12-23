@@ -675,7 +675,7 @@ void SpawnTrailEffect(EffectControl *effect) {
     }
 }
 
-void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
+void SpawnEndEffect(EffectControl *effect, u32 effectId, u16 targetMask) {
     EffectEmitter *child;
     Character *owner;
     Vec3 pos = *effect->GetPosition();
@@ -701,10 +701,10 @@ void FinishEffect(EffectControl *effect) {
         QueueEffectSound(gEffectSoundQueue, effect->mEndSoundId);
     }
     if (effect->mEndEffectId != 0) {
-        SpawnEffectAtObject(effect, effect->mEndEffectId, 0);
+        SpawnEndEffect(effect, effect->mEndEffectId, 0);
     }
     if (effect->mEndHitEffectId != 0) {
-        SpawnEffectAtObject(effect, effect->mEndHitEffectId, effect->mTargetMask);
+        SpawnEndEffect(effect, effect->mEndHitEffectId, effect->mTargetMask);
     }
 }
 
@@ -734,7 +734,7 @@ void AdvanceEffectAnimAndEnd(EffectControl *effect) {
             effect->mColorAnim = NULL;
         }
     }
-    s32 animEnding = effect->mAnim.IsAnimEnding(effect->mData);
+    s32 animEnding = effect->mAnim.IsAnimEnding(effect->mObjDesc);
     if (animEnding != 0) {
         if (effect->mStopAnimAtEnd == 1) {
             effect->mAnim.mFlags |= ANIM_FLAG_PAUSED;
@@ -1012,16 +1012,16 @@ void SetEffectAnimByHeading(EffectControl *effect, s32 heading) {
         s32 quadrant = GetHeadingQuadrant(heading);
         if (quadrant == 2 || quadrant == 3) {
             effect->mAnimId = 1;
-            SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
+            SetAnim(&effect->mAnim, effect->mObjDesc, effect->mAnimId);
             return;
         }
         effect->mAnimId = 0;
-        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mObjDesc, effect->mAnimId);
         return;
     }
     if (effect->mVariant == EFFECT_VARIANT_FOUR_ANIMS) {
         effect->mAnimId = GetHeadingQuadrant(heading);
-        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mObjDesc, effect->mAnimId);
     }
 }
 
@@ -1044,7 +1044,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
                 break;
         }
         effect->mAnimId = (u8) animId;
-        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mObjDesc, effect->mAnimId);
     } else if (effect->mVariant == EFFECT_VARIANT_FOUR_ANIMS) {
         switch (directionMode) {
             case FACING_MODE_NONE:
@@ -1083,7 +1083,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
                 break;
         }
         effect->mAnimId = (u8) animId;
-        SetAnim(&effect->mAnim, effect->mData, effect->mAnimId);
+        SetAnim(&effect->mAnim, effect->mObjDesc, effect->mAnimId);
     }
 }
 

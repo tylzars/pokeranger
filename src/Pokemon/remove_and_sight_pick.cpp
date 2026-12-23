@@ -11,7 +11,7 @@ void Pokemon::RemoveFromPlay() {
 }
 
 // Takes the nearest kind 2 Pokemon of another species in sight; returns the transform state if any, else 0.
-s32 Pokemon::PickOtherInSightState() {
+s32 Pokemon::PickTransformState() {
     Pokemon *best = NULL;
     s32 bestDistance = 0x7fffffff;
     for (Pokemon *other = mList->mFirst; other != NULL; other = other->mNext) {

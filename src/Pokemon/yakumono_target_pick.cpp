@@ -3,7 +3,7 @@
 #pragma thumb on
 
 // Half of the time, if one is in range of home, heads for a random marked object; otherwise runs ahead.
-u16 Pokemon::PickOtherAsTarget() {
+u16 Pokemon::PickYakumonoAsTarget() {
     Yakumono *candidates[10];
     s32 count;
     s32 maxDistance;

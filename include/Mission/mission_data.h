@@ -26,7 +26,7 @@ struct CharacterSpawnFormat0 {
 
 struct CharacterSpawnFormat1 {
     /* 00 */ u16 mPlayerId;
-    /* 02 */ u16 mPokemonId;
+    /* 02 */ u16 mSpecies;
     /* 04 */ u16 mYakumonoId;
     /* 06 */ u16 mItemId;
     /* 08 */ u16 mSpawnCharacterId;
@@ -43,7 +43,7 @@ struct CharacterSpawnFormat1 {
 
 struct CharacterSpawnFormat2 {
     /* 00 */ u16 mPlayerId;
-    /* 02 */ u16 mPokemonId;
+    /* 02 */ u16 mSpecies;
     /* 04 */ u16 mYakumonoId;
     /* 06 */ u16 mItemId;
     /* 08 */ u16 mSpawnCharacterId;
@@ -138,7 +138,7 @@ struct ScenarioListEntry {
 
 struct YakuMessageEntry {
     /* 0x00 */ u16 mYakumonoId;
-    /* 0x02 */ u16 mPokemonId;
+    /* 0x02 */ u16 mSpawnCharacterIdOrSpecies;
     /* 0x04 */ u16 mMapId;
     /* 0x06 */ u16 mMessageId;
     /* 0x08 */ u16 mScriptId;

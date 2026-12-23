@@ -164,7 +164,7 @@ ModeTitle::~ModeTitle() {
 FactoryBase *ModeTitle::UpdateMode() {
     s32 nextMenu;
     s32 menu;
-    mAnimation.Update();
+    mTitleAnim.Update();
     UpdateMessageWindows(&mWindowMgr);
     {
         HeapSwap heapScope(&mHeap);
@@ -193,7 +193,7 @@ FactoryBase *ModeTitle::UpdateMode() {
 }
 
 void ModeTitle::DrawMode() {
-    mAnimation.Draw();
+    mTitleAnim.Draw();
 }
 
 void ModeTitle::SetMenu(s32 menu, BOOL isFirstMenu) {
@@ -221,7 +221,7 @@ void ModeTitle::FadeVolume(s32 volume, s32 frames) {
         mTargetVolume = volume;
         mVolumeFadeTimer = frames;
     } else {
-        mAnimation.StoreStreamVolume(volume);
+        mTitleAnim.StoreStreamVolume(volume);
     }
 }
 
@@ -230,7 +230,7 @@ void ModeTitle::UpdateVolumeFade() {
     s32 target;
     s32 step;
     if (mVolumeFadeTimer != 0) {
-        volume = mAnimation.GetStreamVolume();
+        volume = mTitleAnim.GetStreamVolume();
         target = mTargetVolume;
         step = (target - volume) / mVolumeFadeTimer;
         if (target > volume) {
@@ -245,7 +245,7 @@ void ModeTitle::UpdateVolumeFade() {
             }
         }
         mVolumeFadeTimer--;
-        mAnimation.StoreStreamVolume(volume);
+        mTitleAnim.StoreStreamVolume(volume);
     }
 }
 
@@ -518,7 +518,7 @@ s32 MenuFileSelect::UpdateMenu() {
             mSaveResult = SAVE_FILE_RESULT_NONE;
             mState = FILE_SELECT_STATE_MENU_OPEN;
             gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
-            gModeTitle->mAnimation.RequestStream();
+            gModeTitle->mTitleAnim.RequestStream();
             break;
         }
         case FILE_SELECT_STATE_ENTER:
@@ -656,7 +656,7 @@ s32 MenuFileSelect::UpdateMenu() {
                     }
                 case FILE_CHOICE_CONTINUE:
                 case FILE_CHOICE_COMMU:
-                    gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
+                    gModeTitle->mTitleAnim.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
                     StartMainFadeToBlack(60);
                     StartSubFadeToBlack(60);
                     break;
@@ -760,7 +760,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsAnyMenuIconUsed(&mPromptButtons) != FALSE) {
                 break;
             }
-            gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
+            gModeTitle->mTitleAnim.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
             StartMainFadeToBlack(60);
             StartSubFadeToBlack(60);
             mState = FILE_SELECT_STATE_RESUME_LOAD;
@@ -828,7 +828,7 @@ s32 MenuFileSelect::UpdateMenu() {
             EraseHazelSaveFile(gSaveFileMgr);
             mSaveResult = SAVE_FILE_RESULT_NONE;
             gModeTitle->FadeVolume(TITLE_STREAM_VOLUME_MAX, 0);
-            gModeTitle->mAnimation.RequestStream();
+            gModeTitle->mTitleAnim.RequestStream();
             break;
         // Warning before a new game, then wait for a press.
         case FILE_SELECT_STATE_NEW_GAME_FADE:
@@ -863,7 +863,7 @@ s32 MenuFileSelect::UpdateMenu() {
             }
             mState = FILE_SELECT_STATE_LEAVE;
             mChoice = FILE_CHOICE_NEW_GAME;
-            gModeTitle->mAnimation.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
+            gModeTitle->mTitleAnim.FadeOutStream(TITLE_STREAM_FADE_FRAMES);
             StartMainFadeToBlack(60);
             StartSubFadeToBlack(60);
             break;

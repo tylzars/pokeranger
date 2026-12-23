@@ -233,7 +233,7 @@ void ReceiveBeaconInitReply(WirelessMessage *message) {
     }
 }
 
-BOOL EndBeaconRadio() {
+BOOL StopBeaconRadio() {
     if (gBeaconDownload->mState != BEACON_STATE_IDLE) {
         OS_Terminate();
     }
@@ -250,7 +250,7 @@ BOOL EndBeaconRadio() {
 
 void StopBeaconDownload() {
     if (gBeaconDownload->mState == BEACON_STATE_IDLE) {
-        EndBeaconRadio();
+        StopBeaconRadio();
     } else {
         ResetBeaconRadio();
     }
@@ -275,7 +275,7 @@ void ReceiveBeaconResetReply(WirelessMessage *message) {
         }
     } else {
         SetBeaconState(BEACON_STATE_IDLE);
-        EndBeaconRadio();
+        StopBeaconRadio();
     }
 }
 

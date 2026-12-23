@@ -174,7 +174,7 @@ struct HelperSlot {
 
 struct UsedPokemon {
     /* 00 */ s16 mMemberIndex;
-    /* 02 */ u16 mPokemonId;
+    /* 02 */ u16 mSpecies;
 };
 
 struct MessagePair {
@@ -740,7 +740,7 @@ public:
     /* 00c8 */ DataFileCache mDataFileCache;
     /* 00d0 */ MissionState *mMissionState;
     /* 00d4 */ PlayerData mPlayerData;
-    /* 00e4 */ MapObjectRecordView mMapObjectRecords;
+    /* 00e4 */ MapObjectRecordTable mMapObjectRecords;
     /* 08e4 */ EffectCsvTables mEffectCsvTables;
     /* 0910 */ MapMgr mMapMgr;
     /* 7ce0 */ MsgWindowMgr mMsgWindowMgr;

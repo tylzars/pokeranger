@@ -593,7 +593,7 @@ void ModeBase::RequestMission(s32 missionId, s32 missionInfoIndex) {
     PlayerRecord *record;
     s32 player;
     gGameData->SetupNewGame();
-    InitParty(gGameData->mParties, 0);
+    ResetParty(gGameData->mParties, 0);
     record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
     if (missionId > 0x1000) {
         record->mMissionRecords[missionId - 0x1000].mStatus = MISSION_STATUS_STARTED;

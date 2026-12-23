@@ -7,7 +7,7 @@
 #include "Wireless/wireless_link.h"
 
 // XORs the words with a linear congruential stream; the same call scrambles and unscrambles.
-u32 XorWithRandom(u32 seed, u32 size, u32 *data) {
+u32 ScramblePacketWords(u32 seed, u32 size, u32 *data) {
     u32 i = 0;
     u32 wordCount = size >> 2;
     u32 *word = data;
@@ -29,11 +29,11 @@ void WirelessPacket::BuildPacket(void *data, u32 size, u32 resend, u32 transferI
     WirelessTag *tags = GetBeaconTags();
     mLinkTag.mProtocolId = tags[0].mProtocolId;
     mLinkTag.mVersion = tags[0].mVersion;
-    mLinkTag.mEncryption = tags[0].mEncryption;
+    mLinkTag.mScrambleMode = tags[0].mScrambleMode;
     mLinkTag.mSeedOrMatchId = MakeScrambleSeed();
     mGameTag.mProtocolId = tags[1].mProtocolId;
     mGameTag.mVersion = tags[1].mVersion;
-    mGameTag.mEncryption = tags[1].mEncryption;
+    mGameTag.mScrambleMode = tags[1].mScrambleMode;
     mGameTag.mSeedOrMatchId = 0;
     mTransferId = transferId;
     mResend = resend;
@@ -44,14 +44,14 @@ void WirelessPacket::BuildPacket(void *data, u32 size, u32 resend, u32 transferI
         MI_CpuCopy8(data, (u8 *) this + mHeaderSize, size);
     }
     NopWirelessPacket(this);
-    if (tags[0].mEncryption == WIRELESS_SCRAMBLED) {
-        XorWithRandom(mLinkTag.mSeedOrMatchId, size + mHeaderSize - sizeof(WirelessTag), (u32 *) &mGameTag);
+    if (tags[0].mScrambleMode == WIRELESS_SCRAMBLED) {
+        ScramblePacketWords(mLinkTag.mSeedOrMatchId, size + mHeaderSize - sizeof(WirelessTag), (u32 *) &mGameTag);
     }
 }
 
 struct WirelessPacketView {
     u32 mIdAndVersion : 12;
-    u32 mEncryption : 4;
+    u32 mScrambleMode : 4;
     u32 mSeed : 16;
     u32 mScrambledHeader[2];
     u32 mHeaderSize : 8;
@@ -61,9 +61,9 @@ struct WirelessPacketView {
 
 void UnscrambleWirelessPacket(WirelessPacketView *packet) {
     GetBeaconTags();
-    if (packet->mEncryption == WIRELESS_SCRAMBLED) {
-        u32 seed = XorWithRandom(packet->mSeed, 12, packet->mScrambledHeader);
-        XorWithRandom(seed, packet->mHeaderSize + packet->mDataSize - 16, packet->mData);
+    if (packet->mScrambleMode == WIRELESS_SCRAMBLED) {
+        u32 seed = ScramblePacketWords(packet->mSeed, 12, packet->mScrambledHeader);
+        ScramblePacketWords(seed, packet->mHeaderSize + packet->mDataSize - 16, packet->mData);
     }
 }
 

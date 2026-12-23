@@ -29,7 +29,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
                 mTarget.y = home->y;
                 mTarget.z = home->z;
                 mTurnHeading = GetTargetHeading();
-                SetMoveAnimation();
+                SetMoveAnim();
                 mAnim.mStepsPerCall = 2;
                 ResetMoveState();
                 mStep = 1;

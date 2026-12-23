@@ -107,7 +107,7 @@ struct SaveStore {
     u32 ScrambleCopyHeader(SaveCopyHeader *header, ...);
     u32 ScrambleData(u32 key, u32 size, void *data, ...);
     void ClearSaveFileEntry(SaveFileEntry *entry);
-    u32 RoundUpToSector(u32 size, ...);
+    u32 RoundUpToPage(u32 size, ...);
     char *CopyPaddedString(char *dest, const char *source, u32 size, ...);
     u32 MakeSaveScrambleKey();
     u8 GetPackedDateTime(PackedDate *date, PackedTime *time);
@@ -136,7 +136,6 @@ extern CardBackup *gCardBackup;
 extern SaveStore *gSaveStore;
 
 #define SAVE_FILE_MIRRORED 1
-
 
 struct PackedDate {
     /* 00 */ u16 mYear : 7;
@@ -211,7 +210,7 @@ s32 LoadSaveCopyData(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *hea
 s32 LoadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, u32 *dataKey, s32 copy, ...);
 s32 ReadSaveBytes(SaveStore *store, s32 offset, s32 size, void *buffer, ...);
 s32 ReadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *header, s32 copy, ...);
-s32 ProbeSaveFileEntry(SaveStore *store, SaveFileEntry *entry);
+s32 GetErrorUnlessSaveFileReadable(SaveStore *store, SaveFileEntry *entry);
 s32 LoadSaveDirectory(SaveStore *store, s32 copy, ...);
 u8 IsDataCrcValid(SaveStore *store, u16 expectedCrc, u32 size, void *data, ...);
 BOOL CreateSaveFileRef(SaveFileRef *ref, const char *name, void *data, u32 size, s32 copies, u16 flags, u8 isAsync,

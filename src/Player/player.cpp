@@ -502,7 +502,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         Billboard *billboard = this;
         ResetBillboardAnimator(&self->mAnimator);
         self->mAnimator.mBillboard = billboard;
-        self->mAnimator.mDataTable = self->mObjDescs;
+        self->mAnimator.mDescTable = self->mObjDescs;
         SetVec(&scale, 0x10000, 0x10000, 0x1000);
         self->mScale.x = scale.x;
         self->mScale.y = scale.y;
@@ -764,8 +764,8 @@ BOOL Player::ApplyMotion(s32 motion) {
                 mAnimator.mIsDirectionSet = 0;
             }
             mFacingMode = gPlayerMotions[descIndex].mDirectionModes[mCharacterData->mDirectionModeIndex];
-            if (mAnimator.mBillboard != NULL && mAnimator.mDataTable[descIndex] != 0) {
-                SetBillboardDataAndRestart(*mAnimator.mBillboard, mAnimator.mDataTable[descIndex]);
+            if (mAnimator.mBillboard != NULL && mAnimator.mDescTable[descIndex] != 0) {
+                SetBillboardDescAndRestart(*mAnimator.mBillboard, mAnimator.mDescTable[descIndex]);
                 mAnimator.mAnimId = descIndex;
                 mAnimator.mPrevFrameIndex = -1;
                 mAnimator.mFrameIndex = 0;
@@ -781,8 +781,8 @@ BOOL Player::ApplyMotion(s32 motion) {
                 mRideAnimator.mDirectionMode = gPlayerMotions[rideDescIndex].mRidePokemonDirectionMode;
                 mRideAnimator.mIsDirectionSet = 0;
             }
-            if (mRideAnimator.mBillboard != 0 && mRideAnimator.mDataTable[rideDescIndex] != 0) {
-                SetBillboardDataAndRestart(*mRideAnimator.mBillboard, mRideAnimator.mDataTable[rideDescIndex]);
+            if (mRideAnimator.mBillboard != 0 && mRideAnimator.mDescTable[rideDescIndex] != 0) {
+                SetBillboardDescAndRestart(*mRideAnimator.mBillboard, mRideAnimator.mDescTable[rideDescIndex]);
                 mRideAnimator.mAnimId = rideDescIndex;
                 mRideAnimator.mPrevFrameIndex = -1;
                 mRideAnimator.mFrameIndex = 0;
@@ -817,7 +817,7 @@ void Player::ResetOccasionalMotionTimer(s32 motion) {
 void Player::UpdateOccasionalMotion() {
     s32 occasionalMotion;
     if (mOccasionalMotion != 0) {
-        if (mAnim.IsAnimEnding(mData) != FALSE) {
+        if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
             ApplyMotion(mMotion);
             ResetOccasionalMotionTimer(mMotion);
         }
@@ -1033,10 +1033,10 @@ BOOL Player::SetupJumpTo(Vec3 *goal) {
     return TRUE;
 }
 
-static inline void SetVecToFacing(Vec3 *vec, s32 angle) {
-    Vec3 facing;
-    facing = GetFacingVector(angle);
-    CopyVec(vec, &facing);
+static inline void SetVecToHeading(Vec3 *vec, s32 angle) {
+    Vec3 forward;
+    forward = GetHeadingVector(angle);
+    CopyVec(vec, &forward);
 }
 
 // Moves a jump along its arc for a frame; TRUE once the player has landed.
@@ -1061,7 +1061,7 @@ BOOL Player::UpdateJump() {
         // The speed spreads the distance still left over the frames still left.
         speed = DivideFixed(VEC_Mag(&remaining), mJumpFrameCount - (mStateFrames << 12));
         angle = GetHeading();
-        SetVecToFacing(&mVelocity, angle);
+        SetVecToHeading(&mVelocity, angle);
         ScaleVec(&mVelocity, speed);
         mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
         mJumpHeight = mJumpHeight + mJumpRiseSpeed;
@@ -1454,7 +1454,7 @@ BOOL Player::TryUseLadder() {
 BOOL Player::TryEnterAutoRunState() {
     if (mAccessMap != NULL && mAccessMap->mMapId == MAP_CAVE2_P && mTerrainEnabled != 0 &&
         (mState == PLAYER_STATE_REST || ((u32) (mState - PLAYER_STATE_TURN) <= 3)) &&
-            FaceDownAndEnableTurn() != FALSE) {
+        FaceDownAndEnableTurn() != FALSE) {
         EnterAutoRunState();
         return TRUE;
     }
@@ -1770,7 +1770,7 @@ void Player::SetupRide(s32 rideKind, BOOL loadFile) {
                 Billboard *rideBillboard = mExtraBillboard;
                 ResetBillboardAnimator(&mRideAnimator);
                 mRideAnimator.mBillboard = rideBillboard;
-                mRideAnimator.mDataTable = mRideObjDescs;
+                mRideAnimator.mDescTable = mRideObjDescs;
             }
         }
     }
@@ -1805,11 +1805,11 @@ void Player::CreatePoseKoBillboard() {
             Billboard *animatorBillboard = mExtraBillboard;
             ResetBillboardAnimator(&mRideAnimator);
             mRideAnimator.mBillboard = animatorBillboard;
-            mRideAnimator.mDataTable = mObjDescs;
+            mRideAnimator.mDescTable = mObjDescs;
             if (mRideAnimator.mBillboard != 0) {
-                ObjDescEntry *objDesc = mRideAnimator.mDataTable[19];
+                ObjDescEntry *objDesc = mRideAnimator.mDescTable[19];
                 if (objDesc != NULL) {
-                    SetBillboardDataAndRestart(*mRideAnimator.mBillboard, objDesc);
+                    SetBillboardDescAndRestart(*mRideAnimator.mBillboard, objDesc);
                     mRideAnimator.mAnimId = 19;
                     mRideAnimator.mPrevFrameIndex = -1;
                     mRideAnimator.mFrameIndex = 0;
@@ -2624,7 +2624,7 @@ s32 Player::TryEnterState(s32 state) {
         case PLAYER_STATE_DAMAGE: {
             // The next four states start with a knockback; only the last ignores the player's settings.
             Vec3 push;
-            push = GetFacingVector(GetHeading());
+            push = GetHeadingVector(GetHeading());
             ScaleVec(&push, -((mPlayerParams->mKnockbackSpeed << 12) / 100));
             push.y = (mPlayerParams->mKnockbackRiseSpeed << 9) / 60;
             EnterDamageState(&push, (mPlayerParams->mKnockbackGravity << 9) / 3600);
@@ -2634,7 +2634,7 @@ s32 Player::TryEnterState(s32 state) {
         }
         case 49: {
             Vec3 push;
-            push = GetFacingVector(GetHeading());
+            push = GetHeadingVector(GetHeading());
             ScaleVec(&push, -((mPlayerParams->mState49PushSpeed << 12) / 100));
             push.y = (mPlayerParams->mState49RiseSpeed << 9) / 60;
             EnterState49(&push);
@@ -2644,7 +2644,7 @@ s32 Player::TryEnterState(s32 state) {
         }
         case 48: {
             Vec3 push;
-            push = GetFacingVector(GetHeading());
+            push = GetHeadingVector(GetHeading());
             ScaleVec(&push, -((mPlayerParams->mState48PushSpeed << 12) / 100));
             push.y = (mPlayerParams->mState48RiseSpeed << 9) / 60;
             EnterState48(&push);
@@ -2654,7 +2654,7 @@ s32 Player::TryEnterState(s32 state) {
         }
         case PLAYER_STATE_PUSH_BACK: {
             Vec3 push;
-            push = GetFacingVector(GetHeading());
+            push = GetHeadingVector(GetHeading());
             ScaleVec(&push, -409);
             push.y = 0x300;
             EnterPushBackState(&push);
@@ -2774,7 +2774,7 @@ void SpawnStepEffects(Map *map, Vec3 *position, s32 heading) {
     if (effects.mFirstEffectId != 0 || effects.mSecondEffectId != 0) {
         Vec3 start = *position;
         Vec3 velocity;
-        Vec3 forward = GetFacingVector(heading);
+        Vec3 forward = GetHeadingVector(heading);
         velocity = forward;
         EffectHandle first;
         EffectHandle second;
@@ -3029,15 +3029,15 @@ void Player::UpdateSounds() {
     } else if ((u32) (mState - PLAYER_STATE_TURN) <= 3) {
         // While moving on some terrain, a sound plays only when the movement is against the facing direction.
         if ((ground & 0x3800) != 0) {
-            Vec3 facing;
+            Vec3 forward;
             Vec3 move;
             angle = GetHeading();
-            facing = GetFacingVector(angle);
+            forward = GetHeadingVector(angle);
             move = mVelocity;
             if (GetVecLengthXZ(&move) > 0) {
                 move.y = 0;
                 NormalizeVec(&move);
-                if (VEC_DotProduct(&facing, &move) < 0) {
+                if (VEC_DotProduct(&forward, &move) < 0) {
                     if (stateFgmHandle->IsNotPlayingNumber(SE_SLIPTURN) != FALSE) {
                         stateFgmHandle->Stop(0);
                         stateFgmHandle->Play(SE_SLIPTURN);
@@ -3615,7 +3615,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mPos.x = mLadderEndPos.x;
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
@@ -3630,7 +3630,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mPos.x = mLadderEndPos.x;
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
@@ -3690,7 +3690,7 @@ void Player::UpdateCurrentState() {
         case PLAYER_STATE_DAMAGE_FALL:
             mTerrainEnabled = FALSE;
             ClearVelocity();
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 SetMotion(PLAYER_MOTION_FLY);
             }
             value = mVerticalVelocity + GetPosition()->y;
@@ -3809,7 +3809,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mAnim.IsAnimEnding(mData) == FALSE && mAnimator.mAnimId != 1) {
+            if (mAnim.IsAnimEnding(mObjDesc) == FALSE && mAnimator.mAnimId != 1) {
                 break;
             }
             SetCharacterTurnEnabled(this, TRUE);
@@ -3973,7 +3973,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 StopPose();
             }
             break;
@@ -3981,7 +3981,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mAnim.mFlags = mAnim.mFlags | ANIM_FLAG_PAUSED;
             }
             break;
@@ -4004,7 +4004,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             value = GetHeading();
-            CopyVec(&mVelocity, &PlayerVec3(GetFacingVector(value)));
+            CopyVec(&mVelocity, &PlayerVec3(GetHeadingVector(value)));
             ScaleVec(&mVelocity, 0x222);
             if (mStateFrames > 60 || mStatusValues.mSleepStatus != 0) {
                 SetCharacterTurnEnabled(this, TRUE);
@@ -4218,7 +4218,7 @@ void Player::UpdateCurrentState() {
                 }
             }
             SetCharacterHeading(this, value);
-            CopyVec(&mVelocity, &PlayerVec3(GetFacingVector(value)));
+            CopyVec(&mVelocity, &PlayerVec3(GetHeadingVector(value)));
             ScaleVec(&mVelocity, (mPlayerParams->mRunSpeedMax << 9) / 60);
             mAutoRunVelocityZ = mAutoRunVelocityZ + 142;
             if (mAutoRunVelocityZ > 1280) {

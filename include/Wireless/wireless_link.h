@@ -143,7 +143,7 @@ BOOL StartBeaconDownload(u8 *dataBuffer, void (*eventCallback)(u32), u32 workMem
 void ReceiveBeaconResetReply(WirelessMessage *message);
 BOOL ResetBeaconRadio();
 void StopBeaconDownload();
-BOOL EndBeaconRadio();
+BOOL StopBeaconRadio();
 void ReceiveBeaconInitReply(WirelessMessage *message);
 BOOL InitBeaconRadio();
 void ReceiveBeaconIndication(WirelessMessage *message);
@@ -191,7 +191,7 @@ u32 GetFixedSendBufferSize();
 void SendWirelessPacket(WirelessPacket *packet, u32 size, u16 aidBits);
 void EnableWirelessIfStopped();
 BOOL SetWirelessIndicationCallback();
-BOOL EndWireless();
+BOOL ReleaseWireless();
 BOOL ResetWireless();
 BOOL PowerOffWireless();
 BOOL PowerOnWireless();
@@ -210,7 +210,7 @@ BOOL SendWirelessData(void *data, u32 size, u16 aidBits);
 struct WirelessTag {
     u32 mProtocolId : 8;
     u32 mVersion : 4;
-    u32 mEncryption : 4;
+    u32 mScrambleMode : 4;
     u32 mSeedOrMatchId : 16;
 };
 
@@ -271,7 +271,7 @@ struct WirelessTransfer {
     /* 0x1c */ u8 mTransferId;
 };
 
-struct WirelessControl {
+struct WirelessSession {
     /* 0x00 */ u8 mState;
     /* 0x01 */ u8 mRequestedState;
     /* 0x02 */ u8 mRole;

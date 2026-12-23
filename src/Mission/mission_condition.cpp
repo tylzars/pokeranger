@@ -3,7 +3,7 @@
 #pragma thumb on
 
 // Whether a mission condition holds; a condition without a variable always does.
-BOOL CheckCondition(MissionState *missionState, Condition *condition) {
+BOOL IsConditionMet(MissionState *missionState, Condition *condition) {
     if (condition->mVariableId == 0) {
         return TRUE;
     }

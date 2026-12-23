@@ -92,7 +92,7 @@ ScrollPath::ScrollPath(Map *map) {
     mMap = map;
     mRootIndex = 0;
     mUnk_14 = 0;
-    mDistance = 0;
+    mPrevScrollDistance = 0;
     mSegmentDistance = 0;
     mSegmentLength = 0;
     mUnk_24 = 0;
@@ -120,7 +120,7 @@ void ScrollPath::SetScrollPathFocus(Vec3 *focus) {
 
 void ScrollPath::AdvanceScrollPath(s32 distance) {
     ScrollPathNode *next;
-    s32 growth = distance - mDistance;
+    s32 growth = distance - mPrevScrollDistance;
     s32 position;
 
     mSegmentLength = DivideFixed(0x40000, mPoints->mSpeed);
@@ -150,7 +150,7 @@ void ScrollPath::AdvanceScrollPath(s32 distance) {
     } else {
         mSegmentDistance = position;
     }
-    mDistance = distance;
+    mPrevScrollDistance = distance;
 }
 
 Vec3 *ScrollPath::ComputeScrollPathPosition() {

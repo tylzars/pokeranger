@@ -6,7 +6,7 @@ void Map::RequestStopCapture() {}
 
 void Pokemon::EndCapturedState() {
     s32 capturePercent = GetCapturePercent();
-    SetAnimation(POKEMON_ANIM_STAND);
+    SetAnim(POKEMON_ANIM_STAND);
     mCaptureStarted = 0;
     mCaptureOrder = 0;
     ResetCaptureCount();
@@ -57,7 +57,7 @@ void Pokemon::SetRecordAnim() {
             anim = POKEMON_ANIM_FLY;
             break;
     }
-    SetAnimation(anim);
+    SetAnim(anim);
 }
 
 // Rock the roll angle from side to side with random pauses

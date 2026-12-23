@@ -660,8 +660,8 @@ s32 FindSpawnTypeId(MapSpawnMgr *mgr, u32 spawnCharacterId) {
             if (mgr->mCharacterSpawns[j].mPlayerId != 0) {
                 return mgr->mCharacterSpawns[j].mPlayerId;
             }
-            if (mgr->mCharacterSpawns[j].mPokemonId != 0) {
-                return mgr->mCharacterSpawns[j].mPokemonId;
+            if (mgr->mCharacterSpawns[j].mSpecies != 0) {
+                return mgr->mCharacterSpawns[j].mSpecies;
             }
             if (mgr->mCharacterSpawns[j].mYakumonoId != 0) {
                 return mgr->mCharacterSpawns[j].mYakumonoId;

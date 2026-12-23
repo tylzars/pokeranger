@@ -13,7 +13,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
             mStateTimer = 0;
             mStep = 1;
         case 1:
-            SetMoveAnimation();
+            SetMoveAnim();
             if (IsCharacterHandleValid(&mOtherObject) != FALSE && mOtherObject.GetPokemon()->mLeadsGroup != 0) {
                 if (mStateTimer == 0) {
                     mStateTimer = 120;
@@ -34,7 +34,7 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
             }
             break;
         case 2:
-            SetAnimation(POKEMON_ANIM_STAND);
+            SetAnim(POKEMON_ANIM_STAND);
             if (IsCharacterHandleValid(&mOtherObject) != FALSE && mOtherObject.GetPokemon()->mLeadsGroup != 0) {
                 Vec3 point2 = *GetCharacterHandlePosition(&mOtherObject);
                 position = GetPosition();

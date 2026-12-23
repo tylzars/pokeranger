@@ -33,7 +33,7 @@ struct PlayStats {
 u32 GetStatEntry(PlayStats *stats, u32 statId, u32 entry);
 u32 GetStat(PlayStats *stats, u32 statId);
 
-void UpdateTotalStats(PlayStats *stats, u32 statId, u32 entry);
+void RefreshTotalStats(PlayStats *stats, u32 statId, u32 entry);
 
 void AddSignedStat64(PlayStats *stats, u32 statId, s64 delta);
 s64 GetSignedStat64(PlayStats *stats, u32 statId);

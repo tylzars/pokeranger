@@ -592,7 +592,7 @@ void Pokemon::StopCaptureReaction(s32 damageKind) {
         mNoActionTimer = 240;
     }
     if (mMoveKind == POKEMON_MOVE_KIND_HIDE_WHILE_MOVING) {
-        SetAnimation(POKEMON_ANIM_STAND);
+        SetAnim(POKEMON_ANIM_STAND);
     }
 }
 
@@ -649,7 +649,7 @@ void Pokemon::SetState42() {
     if (mAbilityStandDesc != 0) {
         SetFacing(POKEMON_FACING_DOWN_LEFT);
         mHeading = GetFacingHeading(GetFacing());
-        SetAnimation(POKEMON_ANIM_ABILITY_STAND);
+        SetAnim(POKEMON_ANIM_ABILITY_STAND);
         PlaySpeciesStreamSound();
         SetState(0x2a);
     }
@@ -658,7 +658,7 @@ void Pokemon::SetState42() {
 void Pokemon::StartTurnToFocusState() {
     if (mState != POKEMON_STATE_TURN_TO_FOCUS) {
         if (mStandAttack1Desc != 0) {
-            SetAnimation(POKEMON_ANIM_STAND_ATTACK1);
+            SetAnim(POKEMON_ANIM_STAND_ATTACK1);
         }
         mLineHitReaction = 0;
         SetState(POKEMON_STATE_TURN_TO_FOCUS);
@@ -719,7 +719,7 @@ void Pokemon::RequestOtherCaptureLeave() {
 BOOL Pokemon::StartRiseAwayState(Character *target) {
     SetCharacterHandle(&mOtherObject, target);
     mHitKind = HIT_KIND_NONE;
-    SetAnimation(POKEMON_ANIM_ABILITY);
+    SetAnim(POKEMON_ANIM_ABILITY);
     SetState(POKEMON_STATE_RISE_AWAY);
     return TRUE;
 }
@@ -730,9 +730,9 @@ BOOL Pokemon::TryStartPlayerLaunch(Character *target) {
         mTarget = GetMapRecordOrCenter(&mAccessMap, GetSpawnId());
         mHitKind = HIT_KIND_NONE;
         if (mStandAbilityDesc != 0) {
-            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+            SetAnim(POKEMON_ANIM_STAND_ABILITY);
         } else {
-            SetAnimation(POKEMON_ANIM_ABILITY);
+            SetAnim(POKEMON_ANIM_ABILITY);
         }
         mFgmHandle[0].Play(SE_EAT03);
         mStep = 2;
@@ -776,11 +776,11 @@ void Pokemon::PrepareHiddenWaitState() {
     mPokemonFlags |= POKEMON_FLAG_HIDDEN_WAIT;
 }
 
-static s32 gIndexedAnimationIds[14] = {
-    POKEMON_ANIM_STAND,         POKEMON_ANIM_WALK,          POKEMON_ANIM_ATTACK1,       POKEMON_ANIM_ABILITY,
-    POKEMON_ANIM_STAND_WALK,    POKEMON_ANIM_WALK_STAND,    POKEMON_ANIM_STAND_ATTACK1, POKEMON_ANIM_ATTACK1_STAND,
-    POKEMON_ANIM_STAND_ABILITY, POKEMON_ANIM_ABILITY_STAND, POKEMON_ANIM_HOVER,         POKEMON_ANIM_FLY,
-    POKEMON_ANIM_FLY_STAND,     POKEMON_ANIM_STAND_FLY};
+static s32 gIndexedAnimIds[14] = {POKEMON_ANIM_STAND,         POKEMON_ANIM_WALK,          POKEMON_ANIM_ATTACK1,
+                                  POKEMON_ANIM_ABILITY,       POKEMON_ANIM_STAND_WALK,    POKEMON_ANIM_WALK_STAND,
+                                  POKEMON_ANIM_STAND_ATTACK1, POKEMON_ANIM_ATTACK1_STAND, POKEMON_ANIM_STAND_ABILITY,
+                                  POKEMON_ANIM_ABILITY_STAND, POKEMON_ANIM_HOVER,         POKEMON_ANIM_FLY,
+                                  POKEMON_ANIM_FLY_STAND,     POKEMON_ANIM_STAND_FLY};
 
 void Pokemon::StartJumpAheadState(s32 angle) {
     s32 aheadX;
@@ -870,7 +870,7 @@ void Pokemon::StartMoveToPointState(Vec3 *position, s32 callCount) {
 
 void Pokemon::StartIndexedAction(s32 index) {
     if (index <= 13) {
-        SetAnimation(gIndexedAnimationIds[index]);
+        SetAnim(gIndexedAnimIds[index]);
         mHidden = 0;
         SetState(POKEMON_STATE_ANIM_THEN_REST);
     } else if (index == 14) {
@@ -975,7 +975,7 @@ void Pokemon::SetAttackAnimHoldState() {
 
 void Pokemon::LeaveAttackAnimHoldState() {
     if (mState == POKEMON_STATE_ATTACK_ANIM_HOLD) {
-        SetAnimation(POKEMON_ANIM_STAND);
+        SetAnim(POKEMON_ANIM_STAND);
         SetState(POKEMON_STATE_DECIDE);
     }
 }

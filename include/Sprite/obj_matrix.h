@@ -42,7 +42,7 @@ void SetObjPosition(Obj *obj, s32 posX, s32 posY);
 
 void SetObjParked(Obj *obj, BOOL parked);
 
-BOOL IsObjAnimFinished(Obj *obj);
+BOOL IsObjAnimEnding(Obj *obj);
 
 void SetObjDesc(Obj *obj, u8 *desc, u32 paletteCount, BOOL upload);
 

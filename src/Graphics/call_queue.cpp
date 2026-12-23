@@ -630,7 +630,7 @@ void FlushCallQueue(CallQueue *queue) {
     RunCallQueue(queue);
 }
 
-void *AllocFromIndexedHeap(u32 size, s32 heapIndex) {
+void *AllocFromArenaHeap(u32 size, s32 heapIndex) {
     return AllocArenaHeapBlock(gArenaHeaps, heapIndex, size);
 }
 #pragma thumb on

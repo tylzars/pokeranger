@@ -25,7 +25,7 @@ struct TitleStems {
     const char *mStems[4];
 };
 
-struct TitleLoaders {
+struct TitleUploaders {
     void (*mUploaders[4])(const void *, u32, u32);
 };
 
@@ -34,10 +34,10 @@ struct TitleBankFuncs {
 };
 
 static const TitleSuffixes gTitleSuffixes = {{"c", "p", "s"}};
-static const TitleLoaders gTitleCharsLoaders = {{LoadBG0CharSub, LoadBG0Char, LoadBG1CharSub, LoadBG1Char}};
-static const TitleLoaders gTitlePaletteLoaders = {
+static const TitleUploaders gTitleCharsUploaders = {{LoadBG0CharSub, LoadBG0Char, LoadBG1CharSub, LoadBG1Char}};
+static const TitleUploaders gTitlePaletteUploaders = {
     {GXS_LoadBGExtPltt, GX_LoadBGExtPltt, GXS_LoadBGExtPltt, GX_LoadBGExtPltt}};
-static const TitleLoaders gTitleScreenLoaders = {{LoadBG0ScrSub, LoadBG0Scr, LoadBG1ScrSub, LoadBG1Scr}};
+static const TitleUploaders gTitleScreenMapUploaders = {{LoadBG0ScrSub, LoadBG0Scr, LoadBG1ScrSub, LoadBG1Scr}};
 static const TitleBankFuncs gTitlePlttBankFuncs = {
     {{BeginLoadBGExtPltt, EndLoadBGExtPltt}, {GX_BeginLoadBGExtPltt, GX_EndLoadBGExtPltt}}};
 static const TitleStems gTitleStems = {{"pokemonco", "nintendo", "creatures", "hallab"}};
@@ -77,9 +77,9 @@ ModeCopyright::ModeCopyright() {
     VBlankIntrWait();
     i = 0;
     TitleStems stems = gTitleStems;
-    TitleLoaders charLoaders = gTitleCharsLoaders;
-    TitleLoaders paletteLoaders = gTitlePaletteLoaders;
-    TitleLoaders screenLoaders = gTitleScreenLoaders;
+    TitleUploaders charUploaders = gTitleCharsUploaders;
+    TitleUploaders paletteUploaders = gTitlePaletteUploaders;
+    TitleUploaders screenMapUploaders = gTitleScreenMapUploaders;
     TitleBankFuncs bankFuncs = gTitlePlttBankFuncs;
     char path[0x40];
     CompressibleFile file;
@@ -94,15 +94,15 @@ ModeCopyright::ModeCopyright() {
             DC_FlushRange(data, size);
             switch (kind) {
                 case TITLE_KIND_CHARS:
-                    charLoaders.mUploaders[i](data, charOffset, size);
+                    charUploaders.mUploaders[i](data, charOffset, size);
                     break;
                 case TITLE_KIND_PALETTE:
                     bankFuncs.mBankFuncs[i & 1][0]();
-                    paletteLoaders.mUploaders[i](data, (i >> 1) << 13, size);
+                    paletteUploaders.mUploaders[i](data, (i >> 1) << 13, size);
                     bankFuncs.mBankFuncs[i & 1][1]();
                     break;
                 case TITLE_KIND_SCREEN_MAP:
-                    screenLoaders.mUploaders[i](data, screenOffset, size);
+                    screenMapUploaders.mUploaders[i](data, screenOffset, size);
                     break;
             }
             FreeBlock(data);

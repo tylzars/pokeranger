@@ -31,7 +31,7 @@ static inline void MoveAlongHeading(Vec3 *position, s32 step, s32 heading) {
     position->z = position->z + (-(step * trig) >> 12);
 }
 
-static inline Vec3 GetFacingVector(s32 angle) {
+static inline Vec3 GetHeadingVector(s32 angle) {
     s32 sine;
     sine = LookupSin(angle);
     Vec3 direction;

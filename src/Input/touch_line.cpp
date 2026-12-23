@@ -7,13 +7,13 @@ static const Vec4 gTouchLineOrthoBounds = {-0xc00, 0xc00, 0x1000, -0x1000};
 
 TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocked(0), mHoldTimer(16), mDotPhase(0) {
     LoadEffectBaseFile(&mTopBillboard, "fieldline/top.dat");
-    SetBillboardDataAndRestart(mTopBillboard, GetEffectBaseEntry(&mTopBillboard, 1));
+    SetBillboardDescAndRestart(mTopBillboard, GetEffectBaseEntry(&mTopBillboard, 1));
     SetEffectBaseAlpha(&mTopBillboard, 30);
     mTopBillboard.mScale.x = 0x1000;
     mTopBillboard.mScale.y = 0x1000;
     mTopBillboard.mScale.z = 0x1000;
     LoadEffectBaseFile(&mBodyBillboard, "fieldline/body.dat");
-    SetBillboardDataAndRestart(mBodyBillboard, GetEffectBaseEntry(&mBodyBillboard, 0));
+    SetBillboardDescAndRestart(mBodyBillboard, GetEffectBaseEntry(&mBodyBillboard, 0));
     SetEffectBaseAlpha(&mBodyBillboard, 30);
     mBodyBillboard.mScale.x = 0x1000;
     mBodyBillboard.mScale.y = 0x1000;

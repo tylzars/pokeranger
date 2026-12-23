@@ -535,7 +535,7 @@ MapBg::~MapBg() {
         FreeBlock(mTintedPalette);
     }
     if (mCharsBlock != 0) {
-        FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
+        FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mBlock);
         mCharsBlock = 0;
     }
     LineScrollMgr *lineScrollMgr = gLineScrollMgr;
@@ -1050,7 +1050,7 @@ void MapBg::SetupHandleBg() {
 
 void MapBg::ReleaseBg() {
     mFullUploadPending = TRUE;
-    FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mNode);
+    FreeMainRegionBlock(gRegionAllocator, &mCharsBlock->mBlock);
     mCharsBlock = NULL;
     LineScrollMgr *lineScrollMgr = gLineScrollMgr;
     StopLineScrollWaves(lineScrollMgr, GetBgBit(mBgNumber));

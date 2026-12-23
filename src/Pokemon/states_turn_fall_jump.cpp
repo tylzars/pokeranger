@@ -19,7 +19,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
             point.z = focus.z;
             mTurnHeading = WrapRadians(GetPointHeading(&point));
             // A certain animation is let finish first, then it snaps round.
-            if (GetAnimation() == POKEMON_ANIM_STAND_ATTACK1) {
+            if (GetAnim() == POKEMON_ANIM_STAND_ATTACK1) {
                 mStep = 2;
             } else {
                 mStep = 1;
@@ -39,7 +39,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
             FaceHeading();
             break;
         case 2:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 mHeading = mTurnHeading;
                 FaceHeading();
                 SetState(POKEMON_STATE_RECORD_EFFECT);
@@ -94,7 +94,7 @@ void Pokemon::UpdateJumpState(Vec3 *velocity) {
 
     switch (mStep) {
         case 0:
-            SetMoveAnimation();
+            SetMoveAnim();
             PlaySpeciesStreamSound();
             mHeading = GetTargetHeading();
             FaceHeading();

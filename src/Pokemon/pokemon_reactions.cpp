@@ -89,7 +89,7 @@ BOOL Pokemon::TryCaptureReaction(BOOL turnToPlayer) {
         }
     }
     if (mNoActionTimer == 0) {
-        if (TryReactToOtherInSight() != FALSE) {
+        if (TryTransformInSight() != FALSE) {
             return TRUE;
         }
     }
@@ -165,11 +165,11 @@ BOOL Pokemon::TryGroupReaction() {
 }
 
 // Sight action 62: aims at another object in sight and enters the state for it.
-BOOL Pokemon::TryReactToOtherInSight() {
+BOOL Pokemon::TryTransformInSight() {
     int state;
 
     if (GetSightAction() == POKEMON_ACTION_REACT_TO_OTHER && mState != POKEMON_STATE_TRANSFORM) {
-        state = PickOtherInSightState();
+        state = PickTransformState();
         if (state != 0) {
             SetState(state);
             return TRUE;

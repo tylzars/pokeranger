@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-// mOp values of a yakumono command
+// mOpcode values of a yakumono command
 #define YAKUMONO_OP_WAIT 1
 #define YAKUMONO_OP_STOP 2
 #define YAKUMONO_OP_LOOP_START 3
@@ -30,7 +30,7 @@
 #define YAKUMONO_OP_MOVE_Z 25
 #define YAKUMONO_OP_SOUND 26
 typedef struct AnimChannelCommand {
-    /* 00 */ s32 mOp;
+    /* 00 */ s32 mOpcode;
     /* 04 */ s16 mArg1;
     /* 06 */ s16 mArg2;
 } AnimChannelCommand;

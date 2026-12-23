@@ -39,8 +39,8 @@ static const MissionProgressRow gMissionProgressTable[13] = {
 };
 
 void RefreshAllTotalStats(PlayStats *stats) {
-    UpdateTotalStats(stats, 0x21000000, 0);
-    UpdateTotalStats(stats, 0x13000000, 0);
+    RefreshTotalStats(stats, 0x21000000, 0);
+    RefreshTotalStats(stats, 0x13000000, 0);
 }
 
 void LoadDeliveryMissions() {
@@ -146,7 +146,7 @@ void ApplySaveData(GameData *game, SaveData *save) {
     SetLocalRecordIndex(game);
     game->mPlayerInputIndices[0] = 0;
     game->mPlayerCount = 1;
-    LoadPlayerRecord(game->mPlayerRecords, save);
+    CopyPlayerRecordFromSaveData(game->mPlayerRecords, save);
     if (save->mMissionState.mIsWritten != 0) {
         gMissionData->mRequestedId = save->mMissionState.mMissionId;
         game->mNextMissionId = save->mMissionState.mMissionId;
@@ -166,14 +166,14 @@ void ResetSaveData(GameData *game) {
     InitSaveData(&game->mSaveData);
 }
 
-u32 GetPlayerType(PlayerRecord *record) {
+u32 GetPlayerId(PlayerRecord *record) {
     if (record->mPlayerKind == 0) {
         return 1;
     }
     return 2;
 }
 
-void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
+void CopyPlayerRecordFromSaveData(PlayerRecord *record, SaveData *save) {
     u16 *name = save->mName.mChars;
     s32 i;
     for (i = 0; i < 16; i++) {
@@ -982,7 +982,7 @@ void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
     }
 }
 
-void InitParty(Party *party, s32 playerIndex) {
+void ResetParty(Party *party, s32 playerIndex) {
     s32 i;
     party->mPlayerIndex = playerIndex;
     party->mSpacing = FOLLOW_SPACING_MAX;
@@ -1011,8 +1011,8 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
     party->mMembers[0].mData.mRecord.mPlayer.mPosition.mVec.y = party->mPosition.y;
     party->mMembers[0].mData.mRecord.mPlayer.mPosition.mVec.z = party->mPosition.z;
     party->mMembers[0].mData.mRecord.mPlayer.mHeading = 0;
-    party->mMembers[0].mData.mRecord.mPlayer.mIds.mPlayerType =
-        GetPlayerType(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[party->mPlayerIndex]);
+    party->mMembers[0].mData.mRecord.mPlayer.mIds.mPlayerId =
+        GetPlayerId(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[party->mPlayerIndex]);
     party->mMembers[0].mTalkScriptId = 0;
     party->mMembers[0].mUnk_10 = 0;
     party->mMembers[0].mRecalled = 0;
@@ -1061,9 +1061,9 @@ void SaveParty(Party *party, SaveData *save) {
             save->mParty.mMembers[i].mStatusValues = party->mMembers[i].mData.mRecord.mPlayer.mStatusValues;
             save->mParty.mMembers[i].mPlayerPosition = party->mMembers[i].mData.mRecord.mPlayer.mPosition;
             save->mParty.mMembers[i].mPlayerHeading = party->mMembers[i].mData.mRecord.mPlayer.mHeading;
-            EnumInt x = (EnumInt) party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerType;
+            EnumInt x = (EnumInt) party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerId;
             u32 y = party->mMembers[i].mData.mRecord.mPlayer.mIds.mSpawnId;
-            save->mParty.mMembers[i].mPlayerType = x;
+            save->mParty.mMembers[i].mPlayerId = x;
             save->mParty.mMembers[i].mPlayerSpawnId = y;
         } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
             save->mParty.mMembers[i].mIsPlayer = 0;
@@ -1111,9 +1111,9 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
             party->mMembers[i].mData.mRecord.mPlayer.mStatusValues = save->mParty.mMembers[i].mStatusValues;
             party->mMembers[i].mData.mRecord.mPlayer.mPosition = save->mParty.mMembers[i].mPlayerPosition;
             party->mMembers[i].mData.mRecord.mPlayer.mHeading = save->mParty.mMembers[i].mPlayerHeading;
-            EnumInt x = (EnumInt) save->mParty.mMembers[i].mPlayerType;
+            EnumInt x = (EnumInt) save->mParty.mMembers[i].mPlayerId;
             EnumInt y = (EnumInt) save->mParty.mMembers[i].mPlayerSpawnId;
-            party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerType = x;
+            party->mMembers[i].mData.mRecord.mPlayer.mIds.mPlayerId = x;
             party->mMembers[i].mData.mRecord.mPlayer.mIds.mSpawnId = y;
         } else {
             party->mMembers[i].mKind = PARTY_MEMBER_POKEMON;
@@ -1164,7 +1164,7 @@ void UpdatePartyAndPlayFrames(Party *party) {
 void SetupStartAtMission1010(GameData *game) {
     NewMissionRequest nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
-    InitParty(&game->mParties[0], 0);
+    ResetParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
     gMissionData->mRequestedId = 0x1010;
     gModeMgr->ResetSoundGroups();
@@ -1185,7 +1185,7 @@ void SetupStartAtMission1010(GameData *game) {
 void SetupStartAtMission1011(GameData *game) {
     NewMissionRequest nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
-    InitParty(&game->mParties[0], 0);
+    ResetParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
     gMissionData->mRequestedId = 0x1011;
     nextMission.mMapId = 0;
@@ -1201,7 +1201,7 @@ void SetupStartAtMission1011(GameData *game) {
 void SetupStartAtMission1012(GameData *game) {
     NewMissionRequest nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
-    InitParty(&game->mParties[0], 0);
+    ResetParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
     gMissionData->mRequestedId = 0x1012;
     nextMission.mMapId = 0;
@@ -1716,12 +1716,12 @@ s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
     mMembers[index].mData.mRecord.mPlayer.mStatusValues = source->mStatusValues;
     mMembers[index].mData.mRecord.mPlayer.mPosition = source->mPosition;
     {
-        EnumInt playerType;
+        EnumInt playerId;
         s32 spawnId;
         mMembers[index].mData.mRecord.mPlayer.mHeading = source->mHeading;
-        playerType = (EnumInt) source->mIds.mPlayerType;
+        playerId = (EnumInt) source->mIds.mPlayerId;
         spawnId = source->mIds.mSpawnId;
-        mMembers[index].mData.mRecord.mPlayer.mIds.mPlayerType = playerType;
+        mMembers[index].mData.mRecord.mPlayer.mIds.mPlayerId = playerId;
         mMembers[index].mData.mRecord.mPlayer.mIds.mSpawnId = spawnId;
     }
     mMembers[index].mSpawnCharacterId = tag;
@@ -1763,8 +1763,8 @@ s32 InsertPokemonMember(Party *party, PokemonSpawnParams *source, u16 tag, s32 i
     return index;
 }
 
-// Takes a player-class character on the map into the party and returns its member index.
-s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
+// Takes an NPC on the map into the party and returns its member index; for other kinds does nothing and gives 0.
+s32 AddNpcMember(Party *party, Character *character, s32 index) {
     PlayerMemberRecord entry;
     u16 zeroes[6];
     s32 i;
@@ -3307,7 +3307,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mMembers[0].mPlayerPosition.mVec.y = blank.mPositionY;
     save->mParty.mMembers[0].mPlayerPosition.mVec.z = blank.mPositionZ;
     save->mParty.mMembers[0].mPlayerHeading = 0;
-    save->mParty.mMembers[0].mPlayerType = save->mPlayerKind == 0 ? 1 : 2;
+    save->mParty.mMembers[0].mPlayerId = save->mPlayerKind == 0 ? 1 : 2;
     save->mParty.mMemberCount++;
     save->mParty.mMembers[1].mIsPlayer = 0;
     save->mParty.mMembers[1].mRecalled = 0;
@@ -3454,7 +3454,7 @@ GameData::GameData() : mUnk_56e0(0) {
     void *fileData;
     parties = mParties;
     __cxa_vec_ctor(parties, 1, 0x1340, (void (*)(void *)) ConstructParty, (void (*)(void *)) DestructParty);
-    InitParty(parties, 0);
+    ResetParty(parties, 0);
     InitTuningValues(&mTuningValues);
     gGameData = this;
     mSaveDataLoaded = 0;

@@ -12,23 +12,23 @@ public:
     /* 0008 */ HitArea mAreas[HIT_AREA_COUNT];
 };
 
-HitArea *FindHitArea(HitAreaList *list, s32 areaId);
+HitArea *FindHitArea(HitAreaList *list, s32 areaSerial);
 void UnlinkHitArea(HitArea *area, HitAreaList *list);
 void LinkHitArea(HitArea *area, HitAreaList *list);
 BOOL IsHitEffectKept(HitArea *area);
 u32 GetHitEffectBonus(HitArea *area);
 void UpdateHitAreas(HitAreaPool *pool);
-void SetHitAreaEnabled(HitAreaList *list, s32 areaId, BOOL enabled);
+void SetHitAreaEnabled(HitAreaList *list, s32 areaSerial, BOOL enabled);
 void RequestHitAreaRemoval(HitAreaList *list, HitArea *area);
 
-BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaId);
+BOOL RequestHitAreaRemovalBySerial(HitAreaList *list, s32 areaSerial);
 
 class Character;
 
 s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
                s32 strength);
 
-extern s32 gLastHitAreaId;
+extern s32 gLastHitAreaSerial;
 
 void CollideHitAreaWithLater(HitArea *area, HitAreaPool *pool);
 HitArea *GetNextHitArea(HitArea *area);

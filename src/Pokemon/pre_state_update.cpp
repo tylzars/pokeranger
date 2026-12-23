@@ -47,10 +47,10 @@ BOOL UpdateFacingPlayer(Pokemon *object) {
             return TRUE;
     }
     if (object->mMoveKind == POKEMON_MOVE_KIND_ABILITY_ANIM) {
-        object->SetAnimation(POKEMON_ANIM_ABILITY);
+        object->SetAnim(POKEMON_ANIM_ABILITY);
         object->SetState(POKEMON_STATE_DECIDE);
     } else {
-        object->SetMoveAnimation();
+        object->SetMoveAnim();
         object->SetState(POKEMON_STATE_DECIDE);
     }
     object->mHeading = object->GetPlayerHeading();
@@ -336,7 +336,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
                 return FALSE;
         }
     }
-    if (pokemon->GetAnimation() == POKEMON_ANIM_WALK) {
+    if (pokemon->GetAnim() == POKEMON_ANIM_WALK) {
         pokemon->mFootstepShakeFrames = pokemon->mFootstepShakeFrames + 1;
         if (isFootstepFrame != 0) {
             if (pokemon->mKind == POKEMON_KIND_FIELD) {
@@ -361,7 +361,7 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
             }
             StartMapShake(1);
         }
-        if (pokemon->mAnim.IsAnimEnding(pokemon->mData) != FALSE) {
+        if (pokemon->mAnim.IsAnimEnding(pokemon->mObjDesc) != FALSE) {
             pokemon->mFootstepShakeFrames = 0;
         }
     } else {

@@ -95,7 +95,7 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
     }
     channel->mWaitTimer = wait - 1;
     while (channel->mWaitTimer == 0) {
-        switch (channel->mCommand->mOp) {
+        switch (channel->mCommand->mOpcode) {
             case 0:
                 break;
             case YAKUMONO_OP_WAIT:
@@ -121,7 +121,7 @@ void ExecYakumonoCommands(YakumonoCommandRunner *commands, AnimChannel *channel,
                         break;
                     }
                 }
-                while (channel->mCommand->mOp != YAKUMONO_OP_LOOP_START) {
+                while (channel->mCommand->mOpcode != YAKUMONO_OP_LOOP_START) {
                     channel->mCommand--;
                 }
                 break;

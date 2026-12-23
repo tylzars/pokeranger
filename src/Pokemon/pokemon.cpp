@@ -549,7 +549,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             }
         }
     }
-    SetCharacterObjDesc(pokemon, pokemon->mAnimation);
+    SetCharacterObjDesc(pokemon, pokemon->mAnimId);
     Billboard &base = *pokemon;
     ResetBillboardAnim(&base);
     pokemon->mFacing = POKEMON_FACING_DOWN_LEFT;

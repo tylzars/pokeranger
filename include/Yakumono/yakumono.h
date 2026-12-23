@@ -287,7 +287,7 @@ struct Yakumono : public Character {
     /* 4fc */ s32 mClipZ;
     /* 500 */ s32 mActionId;
     /* 504 */ s32 mHelpDoneScriptId;
-    /* 508 */ u32 mHitTypeBits;
+    /* 508 */ u32 mHitKindBits;
     /* 50c */ s32 mState;
     /* 510 */ YakumonoObjectData *mObjectData;
     /* 514 */ s16 mSpawnMapId;
@@ -341,7 +341,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono);
 void ClearYakumonoTotals(Yakumono *view);
 
 struct YakumonoSpawnEntry {
-    /* 00 */ u16 mPokemonId;
+    /* 00 */ u16 mSpecies;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mWeight;
     /* 06 */ u16 mDirection;

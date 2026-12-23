@@ -24,7 +24,7 @@ struct MapArrow {
     /* 10 */ s32 mX;
     /* 14 */ s32 mZ;
     /* 18 */ u8 mEnabled;
-    /* 19 */ u8 mFacing;
+    /* 19 */ u8 mIsPlayerHeadingAlong;
     /* 1a */ u8 mDirection;
     /* 1b */ u8 mFadeLevel;
 };
@@ -45,7 +45,7 @@ struct MapArrows {
 
 void DrawMapArrows(MapArrows *arrows);
 void AnimateMapArrows(MapArrows *arrows);
-void UpdateMapArrowFacing(MapArrows *arrows);
+void UpdateMapArrowPlayerHeading(MapArrows *arrows);
 void BuildMapArrows(MapArrows *arrows);
 BOOL IsMapArrowsHidden(MapArrows *mapArrows);
 void SetMapArrowsHidden(MapArrows *mapArrows, u8 hidden);

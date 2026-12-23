@@ -45,7 +45,7 @@ u64 _ll_mul(u64 firstFactor, u64 secondFactor);
 }
 
 BOOL LoadFileSystemTable(FileSystem *table);
-u32 FileSystemAllocFromIndexedHeap(u32 size, u32 heapIndex);
+u32 FileSystemAllocFromArenaHeap(u32 size, u32 heapIndex);
 BOOL PollMicReady(Microphone *mic);
 u32 SampleMicrophone(Microphone *mic);
 void SetMicrophoneEnabled(Microphone *mic, u8 enable, ...);

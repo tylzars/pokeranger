@@ -204,29 +204,29 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
         secondMet = FALSE;
         firstMet = FALSE;
         if (gMissionState != NULL) {
-            if (CheckCondition(gMissionState, &spawn->mFirstCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &spawn->mFirstCondition) != FALSE) {
                 firstMet = TRUE;
             }
         }
         if (firstMet != 0) {
-            if (CheckCondition(gMissionState, &spawn->mSecondCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &spawn->mSecondCondition) != FALSE) {
                 secondMet = TRUE;
             }
         }
         if (secondMet != 0) {
-            if (CheckCondition(gMissionState, &spawn->mThirdCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &spawn->mThirdCondition) != FALSE) {
                 thirdMet = TRUE;
             }
         }
         if (thirdMet != 0) {
-            if (CheckCondition(gMissionState, &spawn->mFourthCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &spawn->mFourthCondition) != FALSE) {
                 allMet = TRUE;
             }
         }
         if (allMet != 0) {
-            if (spawn->mPokemonId != 0) {
+            if (spawn->mSpecies != 0) {
                 Pokemon *pokemon =
-                    SpawnPokemon(slot, spawn->mPokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map, slotId,
+                    SpawnPokemon(slot, spawn->mSpecies, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map, slotId,
                                  (spawn->mFlags & SPAWN_FLAG_STARTS_HIDDEN) != 0 ? 1 : 0, 0);
                 character = pokemon;
                 if (pokemon != NULL) {
@@ -288,7 +288,7 @@ Vec3 GetPartyPosition(s32 party) {
 // Sets up a slot that draws its Pokemon from a gene list.
 void InitGeneListSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 slotId) {
     manager->mGeneConditions.mEntries[spawn->mId].mUsedOnMap = 1;
-    slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
+    slot->mSpecies = PickGeneListPokemon(gGeneList, spawn->mId);
 }
 
 // Spawns the slot's gene list Pokemon while its gene condition is in effect, repicking if asked.
@@ -297,7 +297,7 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
     Character *character;
     BOOL ready;
     s32 value;
-    if (slot->mPokemonId != 0) {
+    if (slot->mSpecies != 0) {
         value = spawn->mId;
         ready = FALSE;
         if (manager->mGeneConditions.mEntries[value].mInEffect != 0 &&
@@ -306,9 +306,9 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
         }
         if (ready != 0) {
             if (slot->mNeedsRepick != 0) {
-                if (CanPickGeneListItem(&manager->mGeneConditions, value) != FALSE) {
-                    slot->mPokemonId = PickGeneListItem(gGeneList, spawn->mId);
-                    if (slot->mPokemonId == 0) {
+                if (CanPickGeneListPokemon(&manager->mGeneConditions, value) != FALSE) {
+                    slot->mSpecies = PickGeneListPokemon(gGeneList, spawn->mId);
+                    if (slot->mSpecies == 0) {
                         return NULL;
                     }
                     slot->mNeedsRepick = 0;
@@ -319,19 +319,19 @@ Character *SpawnGeneListPokemon(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObj
             option = spawn->mOption;
             if (option != NULL) {
                 if (option->mStartMode != 0) {
-                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId,
+                    character = SpawnPokemon(slot, slot->mSpecies, spawn->mX, spawn->mZ, 0, map, slotId,
                                              option->mStartMode, option->mDirection);
                 } else if (option->mStartsInHiddenWait != 0) {
-                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId,
+                    character = SpawnPokemon(slot, slot->mSpecies, spawn->mX, spawn->mZ, 0, map, slotId,
                                              SPAWN_START_HIDDEN_WAIT, 0);
                 } else if (option->mStartsJumpingAhead != 0) {
-                    character = SpawnJumpAheadPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, map, slotId,
+                    character = SpawnJumpAheadPokemon(slot, slot->mSpecies, spawn->mX, spawn->mZ, map, slotId,
                                                       option->mDirection);
                 } else {
-                    character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
+                    character = SpawnPokemon(slot, slot->mSpecies, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
                 }
             } else {
-                character = SpawnPokemon(slot, slot->mPokemonId, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
+                character = SpawnPokemon(slot, slot->mSpecies, spawn->mX, spawn->mZ, 0, map, slotId, 0, 0);
             }
             if (character != NULL) {
                 value = FindYakuScriptId(gMissionData, character);
@@ -514,22 +514,22 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
         value = 0;
         firstMetOrFlags = 0;
         if (gMissionState != NULL) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFirstCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mPlayerSpawn->mFirstCondition) != FALSE) {
                 firstMetOrFlags = 1;
             }
         }
         if (firstMetOrFlags != 0) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mSecondCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mPlayerSpawn->mSecondCondition) != FALSE) {
                 value = 1;
             }
         }
         if (value != 0) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mThirdCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mPlayerSpawn->mThirdCondition) != FALSE) {
                 thirdMet = TRUE;
             }
         }
         if (thirdMet != 0) {
-            if (CheckCondition(gMissionState, &slot->mPlayerSpawn->mFourthCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mPlayerSpawn->mFourthCondition) != FALSE) {
                 allMet = TRUE;
             }
         }
@@ -539,22 +539,22 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
         value = 0;
         firstMetOrFlags = 0;
         if (gMissionState != NULL) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFirstCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mCharacterSpawn->mFirstCondition) != FALSE) {
                 firstMetOrFlags = 1;
             }
         }
         if (firstMetOrFlags != 0) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != FALSE) {
                 value = 1;
             }
         }
         if (value != 0) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != FALSE) {
                 thirdMet = TRUE;
             }
         }
         if (thirdMet != 0) {
-            if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != FALSE) {
+            if (IsConditionMet(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != FALSE) {
                 allMet = TRUE;
             }
         }
@@ -828,7 +828,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
     if (spawn == NULL) {
         return;
     }
-    if (spawn->mPokemonId != 0) {
+    if (spawn->mSpecies != 0) {
         kind = SPAWN_KIND_POKEMON;
     } else if (spawn->mYakumonoId != 0) {
         kind = SPAWN_KIND_YAKUMONO;
@@ -843,22 +843,22 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
     firstMet = FALSE;
     // The four conditions are checked in order; all must hold.
     if (gMissionState != NULL) {
-        if (CheckCondition(gMissionState, &spawn->mFirstCondition) != FALSE) {
+        if (IsConditionMet(gMissionState, &spawn->mFirstCondition) != FALSE) {
             firstMet = TRUE;
         }
     }
     if (firstMet != 0) {
-        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != FALSE) {
+        if (IsConditionMet(gMissionState, &slot->mCharacterSpawn->mSecondCondition) != FALSE) {
             secondMet = TRUE;
         }
     }
     if (secondMet != 0) {
-        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != FALSE) {
+        if (IsConditionMet(gMissionState, &slot->mCharacterSpawn->mThirdCondition) != FALSE) {
             thirdMet = TRUE;
         }
     }
     if (thirdMet != 0) {
-        if (CheckCondition(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != FALSE) {
+        if (IsConditionMet(gMissionState, &slot->mCharacterSpawn->mFourthCondition) != FALSE) {
             fourthMet = TRUE;
         }
     }
@@ -886,7 +886,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             u16 offsetX = slot->mCharacterSpawn->mX;
             if (IsCharacterPointNearPlayer(map, offsetX, offsetZ) != FALSE || force != 0) {
                 spawn = slot->mCharacterSpawn;
-                s32 pokemonId = spawn->mPokemonId;
+                s32 pokemonId = spawn->mSpecies;
                 s32 startMode = (spawn->mFlags & SPAWN_FLAG_STARTS_HIDDEN) != 0 ? 1 : 0;
                 if (force != 0) {
                     character = SpawnPokemon(slot, pokemonId, spawn->mX, spawn->mZ, spawn->mHeadingDegrees, map,

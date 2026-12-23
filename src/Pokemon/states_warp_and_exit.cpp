@@ -29,12 +29,12 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             break;
         case 2:
             if (mStateTimer == 0) {
-                SetAnimation(POKEMON_ANIM_STAND_WALK);
+                SetAnim(POKEMON_ANIM_STAND_WALK);
                 mStep = 3;
             }
             break;
         case 3:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 mHidden = 1;
                 mDrawFlags = mDrawFlags | BILLBOARD_FLAG_HIDDEN;
                 mShadow.mHidden = 1;
@@ -71,12 +71,12 @@ void Pokemon::UpdateFadeOutState(Vec3 *velocity) {
 void Pokemon::UpdateWarpState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetAnimation(POKEMON_ANIM_ABILITY);
+            SetAnim(POKEMON_ANIM_ABILITY);
             PickMoveTarget(this);
             mStep = 1;
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 if (mKind == POKEMON_KIND_FIELD || mKind == POKEMON_KIND_CAPTURE) {
                     PlayWazaSound(gWazaSound, SOUND_WAZA_ID(SE_WAZA_WARP_ON));
                 }
@@ -88,13 +88,13 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
                 destination.x = mTarget.x;
                 destination.z = mTarget.z;
                 SetPosition(&destination);
-                SetAnimation(POKEMON_ANIM_ABILITY_STAND);
+                SetAnim(POKEMON_ANIM_ABILITY_STAND);
                 mStep = 2;
             }
             break;
         case 2:
-            if (mAnim.IsAnimEnding(mData)) {
-                SetAnimation(POKEMON_ANIM_STAND);
+            if (mAnim.IsAnimEnding(mObjDesc)) {
+                SetAnim(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_GROUND_REST);
             }
             break;

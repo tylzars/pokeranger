@@ -18,7 +18,7 @@ typedef struct TrialTableEntry {
     /* 12 */ u8 mKeepsStats;
     /* 13 */ u8 pad_13[0x2];
     /* 15 */ u8 mKeepsBestResults;
-    /* 16 */ u8 mUseEndEffect;
+    /* 16 */ u8 mUseEndTelop;
     /* 17 */ u8 mKeepsDataFiles;
     /* 18 */ s32 mNameTextId;
     /* 1c */ s32 mRankNameTextId;

@@ -12,7 +12,7 @@ void NopParentTable(ParentTable *table) {}
 void NopChildTable(ChildTable *table) {}
 
 static u16 gPeerIdText[10];
-static WirelessControl gWirelessControlMemory;
+static WirelessSession gWirelessSessionMemory;
 
 static ParentParameter gParentParameter
     __attribute__((aligned(32))) = {0, 0, {0, 0}, WIRELESS_GGID, 0, 1, 9, 0, 0, 0, 200, {0}, 0, 0x40, 0x40};
@@ -23,84 +23,84 @@ ParentParameter *GetParentParameter() {
     return &gParentParameter;
 }
 
-WirelessControl *GetWirelessControl() {
-    return &gWirelessControlMemory;
+WirelessSession *GetWirelessSession() {
+    return &gWirelessSessionMemory;
 }
 
 u8 GetWirelessState() {
-    return GetWirelessControl()->mState;
+    return GetWirelessSession()->mState;
 }
 
 void SetWirelessState(u8 state) {
-    GetWirelessControl()->mState = state;
+    GetWirelessSession()->mState = state;
 }
 
 u8 GetRequestedState() {
-    return GetWirelessControl()->mRequestedState;
+    return GetWirelessSession()->mRequestedState;
 }
 
 void SetRequestedState(u8 state) {
-    GetWirelessControl()->mRequestedState = state;
+    GetWirelessSession()->mRequestedState = state;
 }
 
 u8 GetWirelessRole() {
-    return GetWirelessControl()->mRole;
+    return GetWirelessSession()->mRole;
 }
 
 void SetWirelessRole(u8 role) {
-    GetWirelessControl()->mRole = role;
+    GetWirelessSession()->mRole = role;
 }
 
 u32 GetDataPort() {
-    return GetWirelessControl()->mDataPort;
+    return GetWirelessSession()->mDataPort;
 }
 
 WirelessScanParameter *GetScanParameter() {
-    return (WirelessScanParameter *) GetWirelessControl()->mScanParameter;
+    return (WirelessScanParameter *) GetWirelessSession()->mScanParameter;
 }
 
 u32 GetSendBufferSize() {
-    return GetWirelessControl()->mSendBufferSize;
+    return GetWirelessSession()->mSendBufferSize;
 }
 
 u32 GetRecvBufferSize() {
-    return GetWirelessControl()->mRecvBufferSize;
+    return GetWirelessSession()->mRecvBufferSize;
 }
 
 void *GetSendBuffer() {
-    return (void *) GetWirelessControl()->mSendBuffer;
+    return (void *) GetWirelessSession()->mSendBuffer;
 }
 
 void *GetRecvBuffer() {
-    return (void *) GetWirelessControl()->mRecvBuffer;
+    return (void *) GetWirelessSession()->mRecvBuffer;
 }
 
 ScannedBeacon *GetBeaconBuffer() {
-    return (ScannedBeacon *) GetWirelessControl()->mBeaconBuffer;
+    return (ScannedBeacon *) GetWirelessSession()->mBeaconBuffer;
 }
 
 void SetOwnAid(u16 aid) {
-    GetWirelessControl()->mOwnAid = aid;
+    GetWirelessSession()->mOwnAid = aid;
 }
 
-BOOL GetConnectedFlag() {
-    return GetWirelessControl()->mIsConnected;
+BOOL IsWirelessConnected() {
+    return GetWirelessSession()->mIsConnected;
 }
 
-void SetConnectedFlag(BOOL connected) {
-    GetWirelessControl()->mIsConnected = connected;
+void SetWirelessConnected(BOOL connected) {
+    GetWirelessSession()->mIsConnected = connected;
 }
 
-void SetDisconnectedFlag(BOOL disconnected) {
-    GetWirelessControl()->mWasDisconnected = disconnected;
+void SetWirelessWasDisconnected(BOOL disconnected) {
+    GetWirelessSession()->mWasDisconnected = disconnected;
 }
 
 void SetWirelessFinished(BOOL finished) {
-    GetWirelessControl()->mIsFinished = finished;
+    GetWirelessSession()->mIsFinished = finished;
 }
 
 u8 *GetRoleTableArea() {
-    return GetWirelessControl()->mRoleTableArea;
+    return GetWirelessSession()->mRoleTableArea;
 }
 
 ParentTable *GetParentTable() {
@@ -116,7 +116,7 @@ void ClearChildTable() {
 }
 
 WirelessTransfer *GetTransfer() {
-    return &GetWirelessControl()->mTransfer;
+    return &GetWirelessSession()->mTransfer;
 }
 
 void ClearTransferMode() {
@@ -124,19 +124,19 @@ void ClearTransferMode() {
 }
 
 u32 GetWirelessGgid() {
-    return GetWirelessControl()->mGgid;
+    return GetWirelessSession()->mGgid;
 }
 
 u8 GetLinkTagProtocolId() {
-    return GetWirelessControl()->mBeaconTags[0].mProtocolId;
+    return GetWirelessSession()->mBeaconTags[0].mProtocolId;
 }
 
 u32 GetLinkTagVersion() {
-    return GetWirelessControl()->mBeaconTags[0].mVersion;
+    return GetWirelessSession()->mBeaconTags[0].mVersion;
 }
 
 u16 GetGameTagMatchId() {
-    return GetWirelessControl()->mBeaconTags[1].mSeedOrMatchId;
+    return GetWirelessSession()->mBeaconTags[1].mSeedOrMatchId;
 }
 
 u32 GetBeaconGameInfoSize() {
@@ -144,11 +144,11 @@ u32 GetBeaconGameInfoSize() {
 }
 
 WirelessTag *GetBeaconTags() {
-    return GetWirelessControl()->mBeaconTags;
+    return GetWirelessSession()->mBeaconTags;
 }
 
 u32 *GetConnectSsid() {
-    return GetWirelessControl()->mSsid;
+    return GetWirelessSession()->mSsid;
 }
 
 u32 ReadMacTail(u8 *address) {

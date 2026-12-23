@@ -38,9 +38,9 @@ struct ScannedBeacon;
 
 u8 *GetRoleTableArea();
 void SetWirelessFinished(BOOL finished);
-void SetDisconnectedFlag(BOOL disconnected);
-void SetConnectedFlag(BOOL connected);
-BOOL GetConnectedFlag();
+void SetWirelessWasDisconnected(BOOL disconnected);
+void SetWirelessConnected(BOOL connected);
+BOOL IsWirelessConnected();
 void SetOwnAid(u16 aid);
 ScannedBeacon *GetBeaconBuffer();
 
@@ -66,9 +66,9 @@ void SetWirelessState(u8 state);
 u8 GetWirelessState();
 
 struct WirelessPacket;
-struct WirelessControl;
+struct WirelessSession;
 
-WirelessControl *GetWirelessControl();
+WirelessSession *GetWirelessSession();
 ParentParameter *GetParentParameter();
 void NopWirelessPacket(WirelessPacket *packet);
 

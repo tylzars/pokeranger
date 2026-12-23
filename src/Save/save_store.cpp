@@ -3,7 +3,7 @@
 #include "Script/script_commands.h"
 #include "card_locks_init_and_backup_identify.h"
 
-static u32 gSaveProbeBuffer[2];
+static u32 gSaveCheckBuffer[2];
 
 #pragma optimization_level 0
 
@@ -47,7 +47,7 @@ u32 GetSaveFileRefSize(SaveFileRef *ref) {
 BOOL IsSaveFileReadable(SaveFileRef *ref) {
     s32 result;
     if (ref->mEntry != NULL) {
-        result = ProbeSaveFileEntry(gSaveStore, ref->mEntry);
+        result = GetErrorUnlessSaveFileReadable(gSaveStore, ref->mEntry);
         if (result == SAVE_RESULT_OK) {
             return TRUE;
         }
@@ -70,8 +70,8 @@ s32 ReadSaveFileRef(SaveFileRef *ref, void *buffer, ...) {
     return SAVE_RESULT_NOT_FOUND;
 }
 
-static inline s32 CallWriteSaveFileEntry(SaveStore *store, SaveFileRef *ref, void *data, u8 isAsync, u8 isSplit,
-                                         SaveCopyHeader *header) {
+static inline s32 WriteSaveFileEntryWrapper(SaveStore *store, SaveFileRef *ref, void *data, u8 isAsync, u8 isSplit,
+                                            SaveCopyHeader *header) {
     return WriteSaveFileEntry(store, ref->mEntry, data, isAsync, isSplit, header);
 }
 
@@ -79,7 +79,7 @@ BOOL WriteSaveFileRef(SaveFileRef *ref, void *data, u8 isAsync, ...) {
     s32 result;
     SaveCopyHeader header;
     if (ref->mEntry != NULL) {
-        result = CallWriteSaveFileEntry(gSaveStore, ref, data, isAsync, FALSE, &header);
+        result = WriteSaveFileEntryWrapper(gSaveStore, ref, data, isAsync, FALSE, &header);
         if (result == SAVE_RESULT_OK) {
             ref->mHasSavedStamp = 1;
             ref->mSavedTime = header.mTime;
@@ -95,7 +95,7 @@ BOOL WriteSaveFileRefExceptTail(SaveFileRef *ref, void *data, ...) {
     s32 result;
     SaveCopyHeader header;
     if (ref->mEntry != NULL) {
-        result = CallWriteSaveFileEntry(gSaveStore, ref, data, TRUE, TRUE, &header);
+        result = WriteSaveFileEntryWrapper(gSaveStore, ref, data, TRUE, TRUE, &header);
         if (result == SAVE_RESULT_OK) {
             ref->mHasSavedStamp = 1;
             ref->mSavedTime = header.mTime;
@@ -129,8 +129,8 @@ BOOL EraseSaveFileRef(SaveFileRef *ref) {
     return FALSE;
 }
 
-static inline s32 CallCreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data, s32 copies,
-                                          u16 flags, u8 isAsync, SaveCopyHeader *header) {
+static inline s32 CreateSaveFileEntryWrapper(SaveStore *store, const char *name, u32 size, void *data, s32 copies,
+                                             u16 flags, u8 isAsync, SaveCopyHeader *header) {
     return CreateSaveFileEntry(store, name, size, data, copies, flags, isAsync, header);
 }
 
@@ -138,7 +138,7 @@ BOOL CreateSaveFileRef(SaveFileRef *ref, const char *name, void *data, u32 size,
                        ...) {
     s32 result;
     SaveCopyHeader header;
-    result = CallCreateSaveFileEntry(gSaveStore, name, size, data, copies, flags, isAsync, &header);
+    result = CreateSaveFileEntryWrapper(gSaveStore, name, size, data, copies, flags, isAsync, &header);
     if (result == SAVE_RESULT_OK) {
         ref->mEntry = FindSaveFileEntry(gSaveStore, name);
         ref->mHasSavedStamp = 1;
@@ -182,11 +182,11 @@ s32 LoadSaveDirectory(SaveStore *store, s32 copy, ...) {
     return SAVE_RESULT_READ_FAILED;
 }
 
-s32 ProbeSaveFileEntry(SaveStore *store, SaveFileEntry *entry) {
+s32 GetErrorUnlessSaveFileReadable(SaveStore *store, SaveFileEntry *entry) {
     s32 offset;
     s32 isRead;
     offset = GetSaveCopyOffset(store, entry, 0, TRUE);
-    isRead = ReadCardBackup(gCardBackup, entry->mOffset + offset, gSaveProbeBuffer, 4);
+    isRead = ReadCardBackup(gCardBackup, entry->mOffset + offset, gSaveCheckBuffer, 4);
     if (isRead == 0) {
         return SAVE_RESULT_READ_FAILED;
     }
@@ -811,7 +811,7 @@ s32 MountSaveStore(SaveStore *store, SaveStoreParams *params) {
     store->mEntryMax = params->mEntryMax;
     size = store->mEntryMax * SAVE_ENTRY_SIZE + SAVE_DIRECTORY_HEADER_SIZE;
     IdentifyCardBackup(gCardBackup, params->mBackupType);
-    store->mDirectorySize = store->RoundUpToSector(size);
+    store->mDirectorySize = store->RoundUpToPage(size);
     store->mDirectory = (SaveDirectory *) AllocArenaHeapBlock(gArenaHeaps, 0, store->mDirectorySize);
     result = LoadSaveDirectory(store, 0);
     if (result != SAVE_RESULT_OK) {
@@ -876,9 +876,9 @@ s32 CreateSaveFileEntry(SaveStore *store, const char *name, u32 size, void *data
     s32 headerResult;
     entry = FindFreeSaveFileEntry(store);
     if (entry != NULL) {
-        span = store->RoundUpToSector(size + SAVE_COPY_HEADER_SIZE);
+        span = store->RoundUpToPage(size + SAVE_COPY_HEADER_SIZE);
         if ((flags & SAVE_ENTRY_MIRRORED) != 0) {
-            span += store->RoundUpToSector(size);
+            span += store->RoundUpToPage(size);
         }
         if (copies > 1) {
             span *= copies;
@@ -957,15 +957,15 @@ BOOL IsWrongSaveMagic(SaveStore *store, SaveDirectory *directory, ...) {
     return FALSE;
 }
 
-u32 SaveStore::RoundUpToSector(u32 size, ...) {
-    u32 sector;
+u32 SaveStore::RoundUpToPage(u32 size, ...) {
+    u32 pageSize;
     u32 count;
-    sector = GetBackupPageSize(gCardBackup);
-    count = size / sector;
-    if (size % sector != 0) {
+    pageSize = GetBackupPageSize(gCardBackup);
+    count = size / pageSize;
+    if (size % pageSize != 0) {
         count++;
     }
-    count = count * sector;
+    count = count * pageSize;
     size = count;
     return size;
 }
@@ -1038,10 +1038,10 @@ s32 GetSaveCopyOffset(SaveStore *store, SaveFileEntry *entry, s32 copy, u8 isMai
     u32 blockSize;
     u32 copySpan;
     s32 offset;
-    blockSize = store->RoundUpToSector(entry->mDataSize + SAVE_COPY_HEADER_SIZE);
+    blockSize = store->RoundUpToPage(entry->mDataSize + SAVE_COPY_HEADER_SIZE);
     copySpan = blockSize;
     if ((entry->mFlags & SAVE_ENTRY_MIRRORED) != 0) {
-        copySpan += store->RoundUpToSector(entry->mDataSize);
+        copySpan += store->RoundUpToPage(entry->mDataSize);
     }
     switch (copy) {
         case 0:

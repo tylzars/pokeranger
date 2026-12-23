@@ -47,7 +47,7 @@ BOOL HSN::CameraStd::SetupView() {
             LoadOrWriteMatrix44(mFovSinOrLeft, mFovCosOrRight, mAspectOrTop, mNear, mFar, 0x1000, 1, 0);
             break;
         case CAMERA_PROJECTION_ORTHO:
-            LoadOrthoProjection(this, mAspectOrTop, mBottom, mFovSinOrLeft, mFovCosOrRight, mNear, mFar, NULL);
+            SetCameraOrthoProjection(this, mAspectOrTop, mBottom, mFovSinOrLeft, mFovCosOrRight, mNear, mFar, NULL);
             break;
     }
     G3i_LookAt_(&mPosition, &mUpVector, &mLookAt, 1, NULL);
@@ -57,8 +57,8 @@ BOOL HSN::CameraStd::SetupView() {
 }
 
 // Loads an orthographic projection matrix and copies it to outMatrix when one is given.
-void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far,
-                         Matrix4x4 *outMatrix) {
+void SetCameraOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far,
+                              Matrix4x4 *outMatrix) {
     s64 invWidth;
     s32 scaleX;
     s64 invHeight;

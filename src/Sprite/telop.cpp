@@ -236,20 +236,20 @@ void Telop::StartEx(s32 rowId, s32 variant) {
         strcpy(descName, gTelopTable[rowId].mDescPrefix);
         strcat(descName, "ObjDesc");
         objDesc = FindObjDesc(mDataFile, descName);
-        SetBillboardDataAndRestart(mBillboard, objDesc);
+        SetBillboardDescAndRestart(mBillboard, objDesc);
         SetVec(&position, 0, gTelopTable[rowId].mPositionY << 9, 0x800);
         mPosition.x = position.x;
         mPosition.y = position.y;
         mPosition.z = position.z;
         mPosition.y += 0x100;
         SetBillboardPosition(mBillboard, mPosition);
-        SetAnim(&mBillboard.mAnim, mBillboard.mData, gTelopTable[rowId].mAnimId);
+        SetAnim(&mBillboard.mAnim, mBillboard.mObjDesc, gTelopTable[rowId].mAnimId);
         AdvanceBillboardAnim(&mBillboard);
         s32 secondIndex = gTelopTable[rowId].mSecondAnimId;
         if (secondIndex != -1) {
-            SetBillboardDataAndRestart(mSecondBillboard, objDesc);
+            SetBillboardDescAndRestart(mSecondBillboard, objDesc);
             SetBillboardPosition(mSecondBillboard, mPosition);
-            SetAnim(&mSecondBillboard.mAnim, mSecondBillboard.mData, variant + secondIndex);
+            SetAnim(&mSecondBillboard.mAnim, mSecondBillboard.mObjDesc, variant + secondIndex);
             AdvanceBillboardAnim(&mSecondBillboard);
             mSecondBillboardVisible = TRUE;
         } else {

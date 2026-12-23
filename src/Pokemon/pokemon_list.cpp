@@ -69,7 +69,7 @@ void UpdatePokemonMovement(PokemonList *list) {
     }
 }
 
-void PlacePokemonSprites(PokemonList *list) {
+void PlacePokemonBillboards(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->UpdateBillboardPosition();
@@ -88,7 +88,7 @@ void DrawPokemonList(PokemonList *list) {
     }
 }
 
-void DrawFlaggedPokemon(PokemonList *list) {
+void DrawPokemonOverCover(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
         if (object->mCharacterFlags & CHARACTER_FLAG_DRAW_OVER_COVER) {

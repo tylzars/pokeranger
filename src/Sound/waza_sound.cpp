@@ -23,7 +23,7 @@ WazaSound::WazaSound() {
 WazaSound::~WazaSound() {
     s32 i;
     for (i = 0; i < 2; i++) {
-        NNS_SndHandleReleaseSeq(&mSeqPlayers[i]);
+        NNS_SndHandleReleaseSeq(&mSeqHandles[i]);
         FreeBlock(mHeapBuffers[i]);
     }
     FreeBlock(mBankNos);
@@ -45,7 +45,7 @@ void InitWazaSoundPlayers(WazaSound *sounds) {
         NNS_SndArcPlayerSetup(sounds->mSoundHeaps[i]);
         ArcSetup(arc, sounds->mSoundHeaps[i], zeroFlag);
         ArcLoadSeqArc(zeroPlayer, sounds->mSoundHeaps[i]);
-        HandleInit(&sounds->mSeqPlayers[i]);
+        HandleInit(&sounds->mSeqHandles[i]);
         sounds->mHeapStates[i] = NNS_SndHeapSaveState(sounds->mSoundHeaps[i]);
     }
     sounds->mNextPlayerIndex = 0;
@@ -63,13 +63,13 @@ s32 PlayWazaSoundEx(WazaSound *waza, u32 soundId, s32 volume) {
         waza->mLastSerial = 1;
     }
     NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
-    NNSSndSeqPlayer **seqPlayer = &waza->mSeqPlayers[i];
-    NNS_SndPlayerStopSeq(seqPlayer, 0);
+    NNSSndSeqPlayer **seqHandle = &waza->mSeqHandles[i];
+    NNS_SndPlayerStopSeq(seqHandle, 0);
     NNS_SndHeapLoadState(waza->mSoundHeaps[i], waza->mHeapStates[i]);
     soundId &= 0xff;
     ArcLoadBank(waza->mBankNos[soundId], waza->mSoundHeaps[i]);
-    NNS_SndArcPlayerStartSeqArcEx(seqPlayer, i + 10, -1, -1, 0, soundId);
-    NNS_SndPlayerSetVolume(seqPlayer, volume);
+    NNS_SndArcPlayerStartSeqArcEx(seqHandle, i + 10, -1, -1, 0, soundId);
+    NNS_SndPlayerSetVolume(seqHandle, volume);
     waza->mPlayingSerials[i] = waza->mLastSerial;
     return waza->mLastSerial;
 }
@@ -88,7 +88,7 @@ void StopWazaSound(WazaSound *waza, s32 serial) {
         if (serial == waza->mPlayingSerials[i]) {
             waza->mPlayingSerials[i] = 0;
             NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
-            NNS_SndPlayerStopSeq(&waza->mSeqPlayers[i], 0);
+            NNS_SndPlayerStopSeq(&waza->mSeqHandles[i], 0);
             return;
         }
     }
@@ -98,7 +98,7 @@ void StopAllWazaSounds(WazaSound *waza, s32 fadeFrames) {
     s32 i;
     for (i = 0; i < 2; i++) {
         NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
-        NNS_SndPlayerStopSeq(&waza->mSeqPlayers[i], fadeFrames);
+        NNS_SndPlayerStopSeq(&waza->mSeqHandles[i], fadeFrames);
     }
 }
 
@@ -110,7 +110,7 @@ BOOL HasFreeWazaPlayer(WazaSound *waza) {
             return TRUE;
         }
         NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
-        s32 playing = (waza->mSeqPlayers[i] != 0) ? 1 : zero;
+        s32 playing = (waza->mSeqHandles[i] != 0) ? 1 : zero;
         if (playing == 0) {
             return TRUE;
         }
@@ -129,7 +129,7 @@ void SetWazaVolume(WazaSound *waza, s32 volume) {
     waza->mVolume = volume;
     for (i = 0; i < 2; i++) {
         NNS_SndArcSetCurrent(&waza->mSoundArcs[i]);
-        NNS_SndPlayerSetVolume(&waza->mSeqPlayers[i], volume);
+        NNS_SndPlayerSetVolume(&waza->mSeqHandles[i], volume);
     }
 }
 

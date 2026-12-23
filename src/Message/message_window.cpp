@@ -299,13 +299,13 @@ void MessageWindow::InitTextVram(s32 width, s32 height) {
 void MessageWindow::ReleaseVram(BOOL shouldFree) {
     if (shouldFree != FALSE) {
         if (mBlankCharBlock != NULL) {
-            FreeBgCharsBlock(mBgNumber, &mBlankCharBlock->mNode);
+            FreeBgCharsBlock(mBgNumber, &mBlankCharBlock->mBlock);
         }
         if (mTextCharsBlock != NULL) {
-            FreeBgCharsBlock(mBgNumber, &mTextCharsBlock->mNode);
+            FreeBgCharsBlock(mBgNumber, &mTextCharsBlock->mBlock);
         }
         if (mBorderCharsBlock != NULL) {
-            FreeBgCharsBlock(mBgNumber, &mBorderCharsBlock->mNode);
+            FreeBgCharsBlock(mBgNumber, &mBorderCharsBlock->mBlock);
         }
         if (mBorderPaletteBlock != NULL) {
             FreeRangeBlock(gRangeAllocator, mBorderPaletteBlock);

@@ -5,9 +5,9 @@ _ZN13ModeCopyrightD1Ev kind:function(thumb,size=0x4c) addr:0x020fa500
 _ZN13ModeCopyrightC1Ev kind:function(thumb,size=0x25c) addr:0x020fa54c
 gTitleSuffixes kind:data(any) addr:0x020fa7a8 local
 gTitleStems kind:data(any) addr:0x020fa7b4 local
-gTitleCharsLoaders kind:data(any) addr:0x020fa7c4 local
-gTitlePaletteLoaders kind:data(any) addr:0x020fa7d4 local
-gTitleScreenLoaders kind:data(any) addr:0x020fa7e4 local
+gTitleCharsUploaders kind:data(any) addr:0x020fa7c4 local
+gTitlePaletteUploaders kind:data(any) addr:0x020fa7d4 local
+gTitleScreenMapUploaders kind:data(any) addr:0x020fa7e4 local
 gTitlePlttBankFuncs kind:data(any) addr:0x020fa7f4 local
 OV010_DATA_START kind:data(any) addr:0x020fa820
 @7064 kind:data(any) addr:0x020fa824 local

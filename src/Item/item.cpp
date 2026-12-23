@@ -247,7 +247,7 @@ void Item::UpdateCurrentState() {
 }
 
 void Item::UpdateAnim() {
-    if (mBillboardFiles[mAnimation] != 0) {
+    if (mBillboardFiles[mAnimId] != 0) {
         Character::UpdateAnim();
     }
 }

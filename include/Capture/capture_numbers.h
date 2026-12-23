@@ -47,10 +47,10 @@ struct CaptureNumberMgr {
     CaptureNumberMgr();
     ~CaptureNumberMgr();
 
-    /* 0x00 */ ObjDescEntry *mDigitData;
-    /* 0x04 */ ObjDescEntry *mCurrentDigitData;
-    /* 0x08 */ ObjDescEntry *mOkData;
-    /* 0x0c */ ObjDescEntry *mMarkData;
+    /* 0x00 */ ObjDescEntry *mDigitDesc;
+    /* 0x04 */ ObjDescEntry *mCurrentDigitDesc;
+    /* 0x08 */ ObjDescEntry *mOkDesc;
+    /* 0x0c */ ObjDescEntry *mMarkDesc;
     /* 0x10 */ void *mDigitFile;
     /* 0x14 */ void *mOkFile;
     /* 0x18 */ void *mMarkFile;

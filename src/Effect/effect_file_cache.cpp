@@ -24,9 +24,9 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
     EffectFileEntry *last;
     u32 size;
     u8 *fileData;
-    ObjDescEntry *data;
+    ObjDescEntry *desc;
     if (entry != NULL) {
-        return entry->mData;
+        return entry->mDesc;
     }
     entry = TakeEffectFileEntry(cache);
     if (entry != NULL) {
@@ -44,12 +44,12 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
             size = GetFileDataSize(&file);
             ClearDataFile(&archive);
             LoadDataFileData(&archive, fileData, size);
-            entry->mData = GetObjDesc(&archive, 0);
-            data = entry->mData;
+            entry->mDesc = GetObjDesc(&archive, 0);
+            desc = entry->mDesc;
             if (IsFileOpen(&file)) {
                 FS_CloseFile(&file);
             }
-            return data;
+            return desc;
         }
         if (IsFileOpen(&file)) {
             FS_CloseFile(&file);
@@ -60,7 +60,7 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
 
 void ClearEffectFileEntry(EffectFileCache *cache, EffectFileEntry *entry) {
     entry->mName[0] = 0;
-    entry->mData = NULL;
+    entry->mDesc = NULL;
     entry->mNext = NULL;
 }
 

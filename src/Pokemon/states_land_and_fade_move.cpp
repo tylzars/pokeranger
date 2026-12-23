@@ -51,7 +51,7 @@ void Pokemon::UpdateLandingState(Vec3 *velocity) {
     Vec3 point;
     switch (mStep) {
         case 0:
-            SetMoveAnimation();
+            SetMoveAnim();
             SpawnOverheadEffect();
             PlaySpeciesStreamSound();
             const Vec3 &destination = PickWanderPoint(this);

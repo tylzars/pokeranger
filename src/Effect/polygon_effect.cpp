@@ -5,7 +5,7 @@
 #include "Map/map.h"
 #include "Graphics/geometry_commands.h"
 
-static const s16 gBeamJitterByVariant[8] = {
+static const s16 gBeamJitterByTextureKind[8] = {
     0x0400, 0x0800, 0x0000, 0x1000, 0x1400, 0x1400, 0x1400, 0x0000,
 };
 
@@ -654,7 +654,7 @@ void DrawJaggedBeamEffect(PolygonEffect *effect) {
         WriteBeamTexCoord(texS, texT);
         WriteBeamVertexXZ(jitterX - sideX, jitterZ - sideZ);
         texS -= stepLength << 3;
-        s16 jitter = (gBeamJitterByVariant[params->mTextureKind] * RandomSigned(&random, 16)) >> 4;
+        s16 jitter = (gBeamJitterByTextureKind[params->mTextureKind] * RandomSigned(&random, 16)) >> 4;
         length += stepLength;
         jitterX = MultiplyBeamFixed(jitter, GetBeamSin(params->mHeading));
         jitterZ = MultiplyBeamFixed(jitter, -GetBeamCos(params->mHeading));

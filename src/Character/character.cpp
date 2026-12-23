@@ -59,7 +59,7 @@ Character::Character(Map *map) : CollCommon(0, this), MapAccess(map), MapColl(0x
     mViewExtent = 0;
     mAnimWritten = 0;
     mFacing = 0;
-    mAnimation = 0;
+    mAnimId = 0;
     mMoveInputX = 0;
     mMoveInputY = 0;
     mFacingMode = FACING_MODE_NONE;
@@ -128,9 +128,8 @@ void TurnCharacterTowardHeading(Character *character, s32 targetHeading) {
     if (difference > RADIANS_HALF_TURN) {
         difference -= FX_DivS32(difference + RADIANS_HALF_TURN, RADIANS_FULL_TURN) * RADIANS_FULL_TURN;
     } else if (difference < -RADIANS_HALF_TURN) {
-        difference +=
-            FX_DivS32((difference < 0 ? -difference : difference) + RADIANS_HALF_TURN, RADIANS_FULL_TURN) *
-            RADIANS_FULL_TURN;
+        difference += FX_DivS32((difference < 0 ? -difference : difference) + RADIANS_HALF_TURN, RADIANS_FULL_TURN) *
+                      RADIANS_FULL_TURN;
     }
     if ((difference < 0 ? -difference : difference) < turnStep) {
         heading = targetHeading;
@@ -240,8 +239,8 @@ ObjDescEntry *Pokemon::FindPokemonDataFileRefEntry(const char *name) {
 BOOL SetCharacterObjDesc(Character *character, s32 descIndex) {
     ObjDescEntry **descs = character->GetObjDescs();
     if (descs != NULL && descs[descIndex] != NULL) {
-        SetBillboardDataAndRestart(*character, descs[descIndex]);
-        character->mAnimation = descIndex;
+        SetBillboardDescAndRestart(*character, descs[descIndex]);
+        character->mAnimId = descIndex;
         return TRUE;
     }
     return FALSE;
@@ -1107,7 +1106,7 @@ void SetCharacterAnimPaused(Character *character, s32 paused) {
 
 s32 SetCharacterAnim(Character *character, u32 facing, s32 force) {
     if ((character->mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) != 0 || force != 0) {
-        SetAnim(&character->mAnim, character->mData, facing);
+        SetAnim(&character->mAnim, character->mObjDesc, facing);
         character->mFacing = facing;
         character->mAnimWritten = 1;
     }

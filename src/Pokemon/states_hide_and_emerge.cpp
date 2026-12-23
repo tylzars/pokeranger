@@ -10,14 +10,14 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
         case 0:
             SpawnEffectPairBelow();
             SetGroundEffect(FALSE);
-            SetAnimation(POKEMON_ANIM_ATTACK1);
+            SetAnim(POKEMON_ANIM_ATTACK1);
             mHidden = 0;
             SetCollisionEnabled(TRUE);
             PlaySpeciesStreamSound();
             mStep = 1;
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 SpawnEffectPairBelow();
                 mHidden = 1;
                 SetCollisionEnabled(FALSE);
@@ -25,7 +25,7 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
                 if (timer < 180) {
                     mNoActionTimer = 180;
                 }
-                SetAnimation(POKEMON_ANIM_STAND);
+                SetAnim(POKEMON_ANIM_STAND);
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;
@@ -52,7 +52,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
     }
     switch (mStep) {
         case 0:
-            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+            SetAnim(POKEMON_ANIM_STAND_ABILITY);
             mStep = 1;
             break;
         case 1:
@@ -78,7 +78,7 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
         case 0:
             SetGroundEffect(FALSE);
             SpawnEffectPairBelow();
-            SetAnimation(POKEMON_ANIM_ABILITY_STAND);
+            SetAnim(POKEMON_ANIM_ABILITY_STAND);
             mVelocityY = GetJumpVelocity();
             SetPosition(GetPosition()->x, -0x8000, GetPosition()->z);
             mStep = 1;
@@ -122,9 +122,9 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (mAbilityStandDesc != 0) {
-                SetAnimation(POKEMON_ANIM_ABILITY_STAND);
+                SetAnim(POKEMON_ANIM_ABILITY_STAND);
             } else {
-                SetAnimation(POKEMON_ANIM_WALK);
+                SetAnim(POKEMON_ANIM_WALK);
             }
             SetGroundEffect(FALSE);
             SpawnEffectPairBelow();
@@ -137,9 +137,9 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
-                if (GetAnimation() == POKEMON_ANIM_ABILITY_STAND) {
-                    SetAnimation(POKEMON_ANIM_WALK);
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
+                if (GetAnim() == POKEMON_ANIM_ABILITY_STAND) {
+                    SetAnim(POKEMON_ANIM_WALK);
                 }
             }
             if (mSegmentChain != NULL) {
@@ -175,7 +175,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                     } else {
                         velocity->y = -GetPosition()->y;
                         if (mStandAbilityDesc != 0) {
-                            SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+                            SetAnim(POKEMON_ANIM_STAND_ABILITY);
                             mStep = 2;
                         } else {
                             mStep = 10;
@@ -185,7 +185,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             }
             break;
         case 2:
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 mStep = 10;
             }
             break;

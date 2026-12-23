@@ -253,7 +253,7 @@ void CommuCharCtrl::CommuChar::DrawWithMaterial() {
 void CommuCharCtrl::CommuChar::SetDesc(s8 descIndex) {
     mDescIndex = descIndex;
     ResetBillboardAnim(this);
-    SetBillboardDataAndRestart(*this, mDescs[mDescIndex]);
+    SetBillboardDescAndRestart(*this, mDescs[mDescIndex]);
 }
 
 void CommuCharCtrl::CommuChar::StartMove(s32 endX, s32 endY, s32 speed) {
@@ -344,13 +344,13 @@ void CommuCharCtrl::Update(s32 touchX, s32 touchY) {
             case CHAR_STATE_ENTER:
                 if (mCommuChars[i]->mMoving == 0) {
                     if ((s8) mCommuChars[i]->mDescIndex != CHAR_DESC_KYOROKYORO ||
-                        mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mData) != FALSE) {
+                        mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mObjDesc) != FALSE) {
                         SetState(CHAR_STATE_WANDER, i);
                     }
                 }
                 break;
             case CHAR_STATE_HURIMUKI:
-                if (mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mData) != FALSE) {
+                if (mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mObjDesc) != FALSE) {
                     SetState(mPrevStates[i], i);
                 }
                 break;
@@ -362,7 +362,7 @@ void CommuCharCtrl::Update(s32 touchX, s32 touchY) {
                 p = mCommuChars[i];
                 if (p->mMoving == 0) {
                     if ((s8) p->mDescIndex == CHAR_DESC_KYOROKYORO) {
-                        if (p->mAnim.IsAnimEnding(p->mData) == FALSE) {
+                        if (p->mAnim.IsAnimEnding(p->mObjDesc) == FALSE) {
                             break;
                         }
                     }
@@ -370,7 +370,7 @@ void CommuCharCtrl::Update(s32 touchX, s32 touchY) {
                 }
                 break;
             case CHAR_STATE_MITSUKETA:
-                if (mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mData) != FALSE) {
+                if (mCommuChars[i]->mAnim.IsAnimEnding(mCommuChars[i]->mObjDesc) != FALSE) {
                     SetState(CHAR_STATE_JUNBI, i);
                 }
                 break;
@@ -743,7 +743,7 @@ void CommuMachineCtrl::CommuMachine::DrawWithMaterial() {
 void CommuMachineCtrl::CommuMachine::SetDesc(s8 descIndex) {
     mDescIndex = descIndex;
     ResetBillboardAnim(this);
-    SetBillboardDataAndRestart(*this, mDescs[descIndex]);
+    SetBillboardDescAndRestart(*this, mDescs[descIndex]);
 }
 
 void CommuMachineCtrl::CommuMachine::StartMove(s32 endY) {
@@ -800,14 +800,14 @@ void CommuMachineCtrl::SetMachineDesc(s32 descIndex) {
 void CommuMachineCtrl::CommuMachine::SetDescAndLevel(s32 descIndex, s32 level) {
     mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     if (descIndex == 1) {
-        SetAnim(&mAnim, mData, 0);
+        SetAnim(&mAnim, mObjDesc, 0);
         SetDesc(descIndex);
         return;
     }
     if (descIndex != mDescIndex) {
         SetDesc(descIndex);
     }
-    SetAnim(&mAnim, mData, level);
+    SetAnim(&mAnim, mObjDesc, level);
 }
 
 CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mScript(0), mEffectEmitter(0), mEffectSerial(0) {
@@ -885,8 +885,8 @@ void CommuEggCtrl::CommuEgg::DrawWithAlpha() {
 
 void CommuEggCtrl::CommuEgg::SetDesc(ObjDescEntry *desc) {
     ResetBillboardAnim(this);
-    SetBillboardDataAndRestart(*this, desc);
-    SetAnim(&mAnim, mData, mIndex);
+    SetBillboardDescAndRestart(*this, desc);
+    SetAnim(&mAnim, mObjDesc, mIndex);
 }
 
 void CommuEggCtrl::CommuEgg::StartMove(s32 endY) {
@@ -1056,7 +1056,7 @@ void CommuEggCtrl::Update() {
                 break;
             case 7: {
                 CommuEggCtrl::CommuEgg *egg = mEggs[i];
-                if (egg->mAnim.IsAnimEnding(egg->mData) != FALSE) {
+                if (egg->mAnim.IsAnimEnding(egg->mObjDesc) != FALSE) {
                     SetState(resetState, i);
                 }
                 break;
@@ -1501,8 +1501,8 @@ CommuSetString::CommuCursor::CommuCursor(ObjDescEntry *desc) {
     mZ = 0;
     mAnimId = 0;
     mAlpha = 15;
-    SetBillboardDataAndRestart(*this, desc);
-    SetAnim(&mAnim, mData, 0);
+    SetBillboardDescAndRestart(*this, desc);
+    SetAnim(&mAnim, mObjDesc, 0);
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
 }
 
@@ -1541,7 +1541,7 @@ void CommuSetString::CommuCursor::Place(u8 animId, s32 x, s32 y, s32 z, s8 frame
     mZ = z;
     mAnimId = animId;
     mTimer = frames;
-    SetAnim(&mAnim, mData, mAnimId);
+    SetAnim(&mAnim, mObjDesc, mAnimId);
     if (mTimer == 0) {
         mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     } else {

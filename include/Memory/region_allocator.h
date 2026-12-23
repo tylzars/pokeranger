@@ -17,7 +17,7 @@ struct RegionBlock {
     RegionBlock();
     ~RegionBlock();
 
-    /* 0x00 */ HeapBlock *mNode;
+    /* 0x00 */ HeapBlock *mBlock;
     /* 0x04 */ u32 mOffset;
 };
 

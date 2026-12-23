@@ -10,7 +10,7 @@
 inline DemoArrow::DemoArrow() : EffectBase("demo/arrow.dat") {
     Vec3 position;
     mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
-    SetBillboardDataAndRestart(*this, mStandDesc);
+    SetBillboardDescAndRestart(*this, mStandDesc);
     SetVec(&position, 0, 0, 0x800);
     SetBillboardPosition(*this, position);
     SetEffectBasePolygonId(this, 21);
@@ -70,7 +70,7 @@ void InitTrialFields(Trial *trial) {
 }
 
 // Saves the map manager's random value; a fixed-seed trial then reseeds it with a constant.
-Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
+Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mFgmHandle() {
     TrialCharacter *character = mCharacters;
     do {
         character->mRef.mCharacter = NULL;
@@ -80,7 +80,7 @@ Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
     mTrialId = params->mTrialId;
     mPlayerIndex = params->mPlayerIndex;
     mUnk_2e6 = params->mUnk_08;
-    mUseEndEffect = params->mUseEndEffect;
+    mUseEndTelop = params->mUseEndTelop;
     if (params->mCarriesProgress != 0) {
         mScore = params->mCarriedProgress.mScore;
         mStartTime = params->mCarriedProgress.mStartTime;
@@ -232,16 +232,16 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
         case TRIAL_COMMAND_START:
             trial->mStartPending = TRUE;
             if (command->mVariant == TRIAL_START_ROUND) {
-                trial->mStartEffect = TELOP_ID_ROUND;
-                trial->mStartEffectArg = command->mArg1;
+                trial->mStartTelopId = TELOP_ID_ROUND;
+                trial->mStartTelopVariant = command->mArg1;
             } else if (command->mVariant == TRIAL_START_COUNTDOWN_END) {
-                trial->mStartEffect = TELOP_ID_COUNTDOWN_END;
-                trial->mStartEffectArg = 0;
+                trial->mStartTelopId = TELOP_ID_COUNTDOWN_END;
+                trial->mStartTelopVariant = 0;
             } else if (command->mVariant == TRIAL_START_COUNTDOWN) {
-                trial->mStartEffect = TELOP_ID_COUNTDOWN;
-                trial->mStartEffectArg = 0;
+                trial->mStartTelopId = TELOP_ID_COUNTDOWN;
+                trial->mStartTelopVariant = 0;
             } else {
-                trial->mStartEffect = TELOP_ID_NONE;
+                trial->mStartTelopId = TELOP_ID_NONE;
             }
             trial->mHoldTimer = 0;
             command++;
@@ -469,13 +469,13 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
     s32 pickCount;
     s32 j;
     s16 effect;
-    s32 secondCount;
+    s32 lineupCount;
     s32 maxLineLength;
 
     // Spawns asked for by consecutive commands are collected and added together at the end.
     running = TRUE;
     params.mSpawnCount = 0;
-    params.mSecondSpawnCount = 0;
+    params.mLineupSpawnCount = 0;
     params.mUsesSmallEffectStore = running;
     params.mNeedsAllAtOnce = 0;
     params.mStartsDarkTinted = 0;
@@ -524,14 +524,14 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     }
                 } else if (command->mVariant == TRIAL_SPAWN_LINEUP) {
                     // Pokemon for the lineup.
-                    secondCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
-                    for (j = 0; j < secondCount; j++) {
+                    lineupCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
+                    for (j = 0; j < lineupCount; j++) {
                         if (params.mSpawnCount < 32) {
-                            params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = picks[j].mSpecies;
-                            params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
+                            params.mLineupSpawns[params.mLineupSpawnCount].mSpecies = picks[j].mSpecies;
+                            params.mLineupSpawns[params.mLineupSpawnCount].mIsPartner =
                                 command->mArg1 == PARTNER_SPECIES_ID ? 1 : 0;
-                            params.mSecondSpawns[params.mSecondSpawnCount].mMemberIndex = -1;
-                            params.mSecondSpawnCount++;
+                            params.mLineupSpawns[params.mLineupSpawnCount].mMemberIndex = -1;
+                            params.mLineupSpawnCount++;
                         }
                     }
                 } else if (command->mVariant == TRIAL_SPAWN_PLACE_LAST) {
@@ -686,7 +686,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 break;
         }
     }
-    if (params.mSpawnCount != 0 || params.mSecondSpawnCount != 0) {
+    if (params.mSpawnCount != 0 || params.mLineupSpawnCount != 0) {
         trial->mMap->AddCaptureSpawns(&params);
         trial->mSpawnCount += params.mSpawnCount;
     }
@@ -696,7 +696,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
 void SetupTrialMap(Trial *trial) {
     MapCreateParams params;
     TrialSpawnPick picks[32];
-    TrialSpawnPick secondPicks[32];
+    TrialSpawnPick lineupPicks[32];
     TrialCommand *command;
     Pokemon *character;
     TrialCommand *next;
@@ -724,7 +724,7 @@ void SetupTrialMap(Trial *trial) {
     params.mTime = 60;
     params.mPlayerIndex = trial->mPlayerIndex;
     params.mSpawnCount = 0;
-    params.mSecondSpawnCount = 0;
+    params.mLineupSpawnCount = 0;
     params.mTimeCountsUp = 0;
     params.mTimePenaltyEnabled = 0;
     params.mScoringEnabled = 0;
@@ -885,14 +885,14 @@ void SetupTrialMap(Trial *trial) {
                         trial->mExtraGroup = NULL;
                     }
                 } else if (command->mVariant == TRIAL_SPAWN_LINEUP) {
-                    pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, secondPicks, command->mArg3);
+                    pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, lineupPicks, command->mArg3);
                     for (j = 0; j < pickCount; j++) {
                         if (params.mSpawnCount < 32) {
-                            params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = secondPicks[j].mSpecies;
-                            params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
+                            params.mLineupSpawns[params.mLineupSpawnCount].mSpecies = lineupPicks[j].mSpecies;
+                            params.mLineupSpawns[params.mLineupSpawnCount].mIsPartner =
                                 (command->mArg1 == PARTNER_SPECIES_ID) ? (1) : (0);
-                            params.mSecondSpawns[params.mSecondSpawnCount].mMemberIndex = -1;
-                            params.mSecondSpawnCount++;
+                            params.mLineupSpawns[params.mLineupSpawnCount].mMemberIndex = -1;
+                            params.mLineupSpawnCount++;
                         }
                     }
 
@@ -1041,7 +1041,7 @@ void ResetTrial(Trial *trial) {
     trial->mFailed = FALSE;
     trial->mEndRequested = FALSE;
     trial->mStartPending = FALSE;
-    trial->mStartEffectArg = 0;
+    trial->mStartTelopVariant = 0;
     trial->mStartTimer = 0;
     trial->mHoldTimer = 0;
     trial->mHeld = FALSE;
@@ -1220,7 +1220,7 @@ void UpdateTrialSpawns(Trial *trial) {
             }
             if (number > 0) {
                 params.mSpawnCount = 0;
-                params.mSecondSpawnCount = 0;
+                params.mLineupSpawnCount = 0;
                 params.mStartsDarkTinted = 0;
                 params.mStartsGrayTinted = 0;
                 params.mAddsTargetsToLineup = 0;
@@ -1626,7 +1626,7 @@ BOOL IsTrialQuitAllowed(Trial *trial) {
     if (trial->mEnding != 0) {
         return FALSE;
     }
-    if (trial->mStartEffect == TELOP_ID_NONE) {
+    if (trial->mStartTelopId == TELOP_ID_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -1642,31 +1642,31 @@ BOOL CanOpenQuitPrompt(Trial *trial) {
     return FALSE;
 }
 
-// Plays the start effect if one is set; returns TRUE while it is running.
+// Plays the start telop if one is set; returns TRUE while it is running.
 BOOL UpdateTrialStart(Trial *trial) {
     s32 started = FALSE;
     if (trial->mStartPending != 0) {
-        if (trial->mStartEffect != TELOP_ID_NONE) {
+        if (trial->mStartTelopId != TELOP_ID_NONE) {
             ReleaseMenuHpGauge(gMenuMgr);
             trial->mMap->SetMapIcon19Locked(TRUE);
             trial->mMap->SetMapIcon18Locked(TRUE);
-            gModeMgr->StartScreenTelop(trial->mStartEffect, trial->mStartEffectArg);
-            trial->mStartEffectRunning = TRUE;
+            gModeMgr->StartScreenTelop(trial->mStartTelopId, trial->mStartTelopVariant);
+            trial->mStartTelopRunning = TRUE;
             trial->mStartTimer = 10;
         } else {
-            trial->mStartEffectRunning = started;
+            trial->mStartTelopRunning = started;
             started = TRUE;
         }
         trial->mStartPending = FALSE;
     }
-    if (trial->mStartEffectRunning == TRUE) {
+    if (trial->mStartTelopRunning == TRUE) {
         if (gModeMgr->IsScreenTelopDone() == FALSE) {
             if (trial->mStartTimer != 0) {
                 trial->mStartTimer--;
             } else {
                 gModeMgr->StartScreenTelop(TELOP_ID_NONE, 0);
-                trial->mStartEffect = TELOP_ID_NONE;
-                trial->mStartEffectRunning = FALSE;
+                trial->mStartTelopId = TELOP_ID_NONE;
+                trial->mStartTelopRunning = FALSE;
                 started = TRUE;
             }
         }
@@ -1684,7 +1684,7 @@ BOOL UpdateTrialStart(Trial *trial) {
         }
         trial->mMap->StartCapture();
     }
-    if (trial->mStartEffectRunning != 0 || trial->mStartTimer != 0) {
+    if (trial->mStartTelopRunning != 0 || trial->mStartTimer != 0) {
         return TRUE;
     }
     return FALSE;
@@ -1714,17 +1714,17 @@ void RequestTrialLineupToggle(Trial *trial) {
 
 void StartTrialSuccess(Trial *trial) {
     trial->mEnding = TRUE;
-    trial->mEndEffectTimer = 0x78;
+    trial->mEndTelopTimer = 0x78;
     trial->mEndTimer = 0x78;
-    if (trial->mUseEndEffect != 0) {
+    if (trial->mUseEndTelop != 0) {
         if (GetMetConditionKind(trial) == MET_TIME) {
-            trial->mEndEffect = TELOP_ID_TIME_UP;
+            trial->mEndTelopId = TELOP_ID_TIME_UP;
         } else {
-            trial->mEndEffect = TELOP_ID_SUCCESS;
+            trial->mEndTelopId = TELOP_ID_SUCCESS;
             gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_FANFARE01), 0);
         }
     } else {
-        trial->mEndEffectTimer = 30;
+        trial->mEndTelopTimer = 30;
         trial->mEndTimer = 30;
     }
     trial->mMap->RemoveMapLineCharacters();
@@ -1734,16 +1734,16 @@ void StartTrialSuccess(Trial *trial) {
 
 void StartTrialFailure(Trial *trial) {
     trial->mEnding = TRUE;
-    trial->mEndEffectTimer = 0x78;
+    trial->mEndTelopTimer = 0x78;
     trial->mEndTimer = 0x78;
-    if (trial->mUseEndEffect != 0) {
+    if (trial->mUseEndTelop != 0) {
         if (GetMetConditionKind(trial) == MET_TIME) {
-            trial->mEndEffect = TELOP_ID_FAILURE_TIME;
+            trial->mEndTelopId = TELOP_ID_FAILURE_TIME;
         } else {
-            trial->mEndEffect = TELOP_ID_FAILURE;
+            trial->mEndTelopId = TELOP_ID_FAILURE;
         }
     } else {
-        trial->mEndEffectTimer = 30;
+        trial->mEndTelopTimer = 30;
         trial->mEndTimer = 30;
     }
     if (GetMetConditionKind(trial) == MET_HP) {
@@ -1752,10 +1752,10 @@ void StartTrialFailure(Trial *trial) {
 }
 
 s32 UpdateTrialEnd(Trial *trial) {
-    if (trial->mEndEffectTimer > 0) {
-        trial->mEndEffectTimer--;
-        if (trial->mEndEffectTimer == 0 && trial->mUseEndEffect != 0) {
-            gModeMgr->StartScreenTelop(trial->mEndEffect, 0);
+    if (trial->mEndTelopTimer > 0) {
+        trial->mEndTelopTimer--;
+        if (trial->mEndTelopTimer == 0 && trial->mUseEndTelop != 0) {
+            gModeMgr->StartScreenTelop(trial->mEndTelopId, 0);
         }
     } else if (trial->mEndTimer > 0) {
         trial->mEndTimer--;
@@ -1928,7 +1928,7 @@ s32 UpdateTrial(Trial *trial) {
     if (held == 0) {
         trial->mPlayFrames++;
     }
-    RemoveInactiveCharacters(trial);
+    RemoveOutOfPlayPokemon(trial);
     UpdateHpRecovery(trial);
     if (trial->mUseDemoPen != 0) {
         InputMgr *input = gInputMgr;
@@ -1967,8 +1967,8 @@ void DrawTrialArrow(Trial *trial) {
     }
 }
 
-// Records and deletes every character that is no longer active, except kind 3.
-void RemoveInactiveCharacters(Trial *trial) {
+// Records and deletes every Pokemon that is out of play, except assists.
+void RemoveOutOfPlayPokemon(Trial *trial) {
     Pokemon *character = trial->mMap->GetPokemonList()->mFirst;
     Pokemon *next;
     while (character != NULL) {
@@ -2034,7 +2034,7 @@ void UpdateHpRecovery(Trial *trial) {
                 changed = TRUE;
             } else {
                 IncrementMenuHpGaugeHp(gMenuMgr);
-                trial->mSound.Play(SE_ICON_HEAL);
+                trial->mFgmHandle.Play(SE_ICON_HEAL);
                 trial->mPendingHp--;
                 trial->mHpTimer = 10;
                 changed = TRUE;

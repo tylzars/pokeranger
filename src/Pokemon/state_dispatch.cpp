@@ -32,7 +32,7 @@ void Pokemon::UpdateCurrentState() {
                     break;
                 case POKEMON_STATE_MOVE:
                     if (!TryReact(FALSE)) {
-                        AdvanceMoveState(&velocity);
+                        UpdateMoveState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_GROUND_REST:
@@ -59,7 +59,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateTurnToFocusState(&velocity);
                     break;
                 case POKEMON_STATE_MOVE_ATTACK:
-                    AdvanceMoveState(&velocity);
+                    UpdateMoveState(&velocity);
                     break;
                 case POKEMON_STATE_SMOKE_EFFECT:
                 case POKEMON_STATE_WEIGHTED_SMOKE_EFFECT:
@@ -175,7 +175,7 @@ void Pokemon::UpdateCurrentState() {
                     break;
                 case POKEMON_STATE_RANDOM_TARGET_MOVE:
                     if (!TryReact(FALSE)) {
-                        AdvanceMoveState(&velocity);
+                        UpdateMoveState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_LANDING:
@@ -276,7 +276,7 @@ void Pokemon::UpdateCurrentState() {
                     break;
                 case POKEMON_STATE_RUN_TO_VIEW_EDGE:
                     if (!TryReact(FALSE)) {
-                        AdvanceMoveState(&velocity);
+                        UpdateMoveState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_JUMP_THEN_RUN_OFF:
@@ -330,7 +330,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateFlyAwayState(&velocity);
                     break;
                 case POKEMON_STATE_MOVE_TO_POINT:
-                    AdvanceMoveState(&velocity);
+                    UpdateMoveState(&velocity);
                     break;
                 case POKEMON_STATE_CARRY_AWAY:
                     UpdateCarryAwayState(&velocity);

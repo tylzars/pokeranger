@@ -5,7 +5,7 @@ u32 GetBlockOffset(RegionBlock *block) {
 }
 
 RegionBlock::RegionBlock() {
-    mNode = NULL;
+    mBlock = NULL;
 }
 
 #pragma thumb off
@@ -237,13 +237,13 @@ RegionBlock *AllocInRegion(RegionAllocator *allocator, s32 region, u32 size, u32
     }
     record = NULL;
     for (i = 0; i < REGION_BLOCK_COUNT; i++) {
-        if (allocator->mBlocks[i].mNode == NULL) {
+        if (allocator->mBlocks[i].mBlock == NULL) {
             record = &allocator->mBlocks[i];
             break;
         }
     }
     record->mOffset = position - start;
-    record->mNode = block;
+    record->mBlock = block;
     return record;
 }
 

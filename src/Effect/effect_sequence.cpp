@@ -93,7 +93,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
     }
 }
 
-void EndSequenceLoop(EffectSequence *sequence, s8 *command) {
+void AdvanceSequenceLoop(EffectSequence *sequence, s8 *command) {
     if ((sequence->mFlags & EFFECT_SEQ_IN_LOOP) != 0) {
         if (sequence->mLoopsRemaining == 1) {
             sequence->mFlags &= ~EFFECT_SEQ_IN_LOOP;
@@ -111,7 +111,7 @@ void EndSequenceLoop(EffectSequence *sequence, s8 *command) {
     }
 }
 
-void EndSequence(EffectSequence *sequence) {
+void FinishSequence(EffectSequence *sequence) {
     if ((sequence->mFlags & EFFECT_SEQ_REPEAT) != 0) {
         sequence->mCommandIndex = 0;
         sequence->mFlags |= EFFECT_SEQ_JUMPED;
@@ -183,14 +183,14 @@ void AdvanceEffectSequence(EffectSequence *sequence, EffectMgr *system) {
                 sequence->mLoopStartIndex = sequence->mCommandIndex;
                 break;
             case EFFECT_SEQ_CMD_LOOP_END:
-                EndSequenceLoop(sequence, command);
+                AdvanceSequenceLoop(sequence, command);
                 break;
             case EFFECT_SEQ_CMD_JUMP:
                 sequence->mCommandIndex = command[1];
                 sequence->mFlags |= EFFECT_SEQ_JUMPED;
                 break;
             case EFFECT_SEQ_CMD_END:
-                EndSequence(sequence);
+                FinishSequence(sequence);
                 return;
             case EFFECT_SEQ_CMD_VELOCITY:
                 SetSequenceVelocity(sequence, command);

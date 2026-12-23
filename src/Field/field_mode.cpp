@@ -2746,8 +2746,7 @@ BOOL ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind)
                                 }
                                 if (j >= count) {
                                     player->mUsedPokemon[count].mMemberIndex = i;
-                                    player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId =
-                                        pokemon->GetSpeciesId();
+                                    player->mUsedPokemon[player->mUsedPokemonCount].mSpecies = pokemon->GetSpeciesId();
                                     player->mUsedPokemonCount++;
                                     return TRUE;
                                 }
@@ -2757,7 +2756,7 @@ BOOL ModeField::AddUsedPokemon(s32 playerIndex, Pokemon *pokemon, s32 entryKind)
                 }
             } else if (entryKind == LINEUP_ENTRY_NOT_MEMBER) {
                 player->mUsedPokemon[player->mUsedPokemonCount].mMemberIndex = -1;
-                player->mUsedPokemon[player->mUsedPokemonCount].mPokemonId = pokemon->GetSpeciesId();
+                player->mUsedPokemon[player->mUsedPokemonCount].mSpecies = pokemon->GetSpeciesId();
                 player->mUsedPokemonCount++;
                 return TRUE;
             }
@@ -7724,8 +7723,8 @@ void FieldPlayer::StartEncountWipe() {
     heap = gHeapMgr->mCurrentHeap;
     k.mHeap = heap;
     k.mAlignment = 4;
-    k.mSavedAlignment = ExchangeFirstByte(&heap->mAlignment, &k.mAlignment);
-    k.mSavedAllocFromLow = ExchangeSecondByte(&heap->mAllocFromLow, &k.mAllocFromLow);
+    k.mSavedAlignment = ExchangeAlignment(&heap->mAlignment, &k.mAlignment);
+    k.mSavedAllocFromLow = ExchangeAllocFromLow(&heap->mAllocFromLow, &k.mAllocFromLow);
     wipe = new EncountWipe(&wipeParams);
     k.mHeap->mAllocFromLow = k.mSavedAllocFromLow;
     k.mHeap->mAlignment = k.mSavedAlignment;
@@ -7901,7 +7900,7 @@ void FieldPlayer::ApplyCaptureResult() {
                     pokemon->IsCaptured();
                     AddStat(gPlayStats, 0x11000002, 1);
                     character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetPokemon();
-                    mCaptureResults.mResults[i].mPokemonId = pokemonId;
+                    mCaptureResults.mResults[i].mSpecies = pokemonId;
                     mCaptureResults.mResults[i].mCaptured = 1;
                     SetCharacterHandle(&mCaptureResults.mResults[i].mCharacterHandle, NULL);
                     if (mMap->mIsCompe != 0) {
@@ -7910,11 +7909,11 @@ void FieldPlayer::ApplyCaptureResult() {
                     } else {
                         replacedUsed = 0;
                         for (k = 0; k < mUsedPokemonCount; k++) {
-                            if (mUsedPokemon[k].mMemberIndex == -1 && mUsedPokemon[k].mPokemonId != 0) {
+                            if (mUsedPokemon[k].mMemberIndex == -1 && mUsedPokemon[k].mSpecies != 0) {
                                 usedSpeciesNo =
-                                    gPokemonDataTable->mEntries[mUsedPokemon[k].mPokemonId].mRecord->mSpeciesNo;
+                                    gPokemonDataTable->mEntries[mUsedPokemon[k].mSpecies].mRecord->mSpeciesNo;
                                 if (usedSpeciesNo == pokemon->GetNoInKind()) {
-                                    mUsedPokemon[k].mPokemonId = 0;
+                                    mUsedPokemon[k].mSpecies = 0;
                                     replacedUsed = 1;
                                     break;
                                 }
@@ -7963,7 +7962,7 @@ void FieldPlayer::ApplyCaptureResult() {
                 if (speciesNo == pokemon->GetNoInKind()) {
                     AddStat(gPlayStats, 0x11000003, 1);
                     character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetPokemon();
-                    mCaptureResults.mResults[i].mPokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
+                    mCaptureResults.mResults[i].mSpecies = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
                     mCaptureResults.mResults[i].mCaptured = 0;
                     mCaptureResults.mResults[i].mCharacterHandle.mCharacter =
                         mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
@@ -8067,7 +8066,7 @@ Map *FieldPlayer::CreateCaptureMap() {
         mapParams.mExperienceEnabled = 0;
     }
     SetStat(gPlayStats, 0x11200001, mCaptureOwner.mPokemonCount);
-    mapParams.mSecondSpawnCount = 0;
+    mapParams.mLineupSpawnCount = 0;
     if (mCaptureOwner.mNoPartners == 0) {
         Party *party = &gGameData->mParties[mPlayerIndex];
         s32 memberCount = party->mMemberCount;
@@ -8075,16 +8074,16 @@ Map *FieldPlayer::CreateCaptureMap() {
             Player *memberCharacter = GetMemberCharacter(party, i);
             if (memberCharacter != NULL && memberCharacter->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) != FALSE) {
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies = memberCharacter->GetSpeciesId();
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 1;
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
-                    mapParams.mSecondSpawnCount++;
+                    mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mSpecies = memberCharacter->GetSpeciesId();
+                    mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mIsPartner = 1;
+                    mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mMemberIndex = i;
+                    mapParams.mLineupSpawnCount++;
                 } else if (memberCharacter->GetLineType() != LINE_TYPE_NORMAL && memberCharacter->GetLineType() != 17 &&
                            memberCharacter->GetLineType() != 18 && IsAllowedCharacter(memberCharacter) != FALSE) {
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies = memberCharacter->GetSpeciesId();
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 0;
-                    mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
-                    mapParams.mSecondSpawnCount++;
+                    mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mSpecies = memberCharacter->GetSpeciesId();
+                    mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mIsPartner = 0;
+                    mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mMemberIndex = i;
+                    mapParams.mLineupSpawnCount++;
                 }
             }
         }
@@ -10380,8 +10379,8 @@ void FieldPlayer::CreateTrial() {
         HSN::HeapExpBase *heap = gHeapMgr->mCurrentHeap;
         heapState.mHeap = heap;
         heapState.mAlignment = 4;
-        heapState.mSavedAlignment = ExchangeFirstByte(&heap->mAlignment, &heapState.mAlignment);
-        heapState.mSavedAllocFromLow = ExchangeSecondByte(&heap->mAllocFromLow, &heapState.mAllocFromLow);
+        heapState.mSavedAlignment = ExchangeAlignment(&heap->mAlignment, &heapState.mAlignment);
+        heapState.mSavedAllocFromLow = ExchangeAllocFromLow(&heap->mAllocFromLow, &heapState.mAllocFromLow);
         wipe = new EncountWipe(&wipeParams);
         heapState.mHeap->mAllocFromLow = heapState.mSavedAllocFromLow;
         heapState.mHeap->mAlignment = heapState.mSavedAlignment;
@@ -10423,10 +10422,10 @@ void FieldPlayer::CreatePartyMap() {
             if (memberCharacter->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                 if (IsPartnerMember(&gGameData->mParties[mPlayerIndex], i) == FALSE) {
                     if (IsExtraPokemonMember(&gGameData->mParties[mPlayerIndex], i) == FALSE) {
-                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mSpecies = memberCharacter->GetSpeciesId();
-                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mIsPartner = 0;
-                        mapParams.mSecondSpawns[mapParams.mSecondSpawnCount].mMemberIndex = i;
-                        mapParams.mSecondSpawnCount++;
+                        mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mSpecies = memberCharacter->GetSpeciesId();
+                        mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mIsPartner = 0;
+                        mapParams.mLineupSpawns[mapParams.mLineupSpawnCount].mMemberIndex = i;
+                        mapParams.mLineupSpawnCount++;
                     }
                 }
             }
@@ -10682,13 +10681,13 @@ void EncountWipe::Draw() {
     }
     if (mCharBillboard != NULL) {
         AdvanceBillboardAnim(mCharBillboard);
-        if (mCharBillboard->mAnim.IsAnimEnding(mCharBillboard->mData)) {
+        if (mCharBillboard->mAnim.IsAnimEnding(mCharBillboard->mObjDesc)) {
             mCharBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }
     if (mStandBillboard != NULL) {
         AdvanceBillboardAnim(mStandBillboard);
-        if (mStandBillboard->mAnim.IsAnimEnding(mStandBillboard->mData)) {
+        if (mStandBillboard->mAnim.IsAnimEnding(mStandBillboard->mObjDesc)) {
             mStandBillboard->mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
     }

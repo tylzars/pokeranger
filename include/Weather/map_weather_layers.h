@@ -121,13 +121,13 @@ class MapWeatherSet;
 // Texture scroll per frame and the offset at which it wraps.
 #define WIPE_SCROLL_PER_FRAME 0x13b
 #define WIPE_SCROLL_WRAP 0x80000
-struct HeapByteSwap {
-    /* 00 */ u8 mSecondByte;
-    /* 01 */ u8 mFirstByte;
+struct WipeFileHeapSettings {
+    /* 00 */ u8 mAllocFromLow;
+    /* 01 */ u8 mAlignment;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ HSN::HeapExpBase *mHeap;
-    /* 08 */ u8 mOldFirstByte;
-    /* 09 */ u8 mOldSecondByte;
+    /* 08 */ u8 mSavedAlignment;
+    /* 09 */ u8 mSavedAllocFromLow;
 };
 
 #define KOMOREBI_BEAM_COUNT 6u

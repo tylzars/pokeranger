@@ -13,7 +13,7 @@ ShadowMgr *gShadowMgr;
 
 #define SHADOW_TEX_FIRST_SPAN_S 1
 #define SHADOW_TEX_FIRST_SPAN_T 2
-Shadow *InitDefaultShadow(Shadow *shadow) {
+Shadow *ConstructDefaultShadow(Shadow *shadow) {
     return InitShadow(shadow, 0);
 }
 
@@ -22,7 +22,7 @@ ShadowMgr::ShadowMgr() {
     mHidden = 0;
     LoadShadowTextures(this);
     MI_CpuFill8(mShadowQueued, 0, SHADOW_COUNT);
-    mShadows = (Shadow *) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) InitDefaultShadow, 0);
+    mShadows = (Shadow *) __cxa_vec_new(SHADOW_COUNT, sizeof(Shadow), 0, (void (*)(void *)) ConstructDefaultShadow, 0);
 }
 
 ShadowMgr::~ShadowMgr() {

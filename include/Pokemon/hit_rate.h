@@ -10,7 +10,7 @@
 #define FLYING_SOUND_NORMAL 0
 #define FLYING_SOUND_HEAVY 1
 #define FLYING_SOUND_LIGHT 2
-// mSoundMode: from 1 the attack plays a stream sound, at 2 on every repeat too.
+// mStreamSoundMode: from 1 the attack plays a stream sound, at 2 on every repeat too.
 #define ATTACK_SOUND_STREAM 1
 #define ATTACK_SOUND_STREAM_EVERY_REPEAT 2
 struct PokemonHitRates {
@@ -58,9 +58,9 @@ struct PokemonAttackParams {
     /* 0x02 */ u16 mEffectDelayFrameCount;
     /* 0x04 */ u8 mEffectCountBase;
     /* 0x05 */ u8 mEffectCountRange;
-    /* 0x06 */ u8 mSoundMode;
+    /* 0x06 */ u8 mStreamSoundMode;
     /* 0x07 */ u8 mAttackStrength;
-    /* 0x08 */ u8 mShakeLevel;
+    /* 0x08 */ u8 mShakePatternId;
     /* 0x09 */ u8 mRepeatCount;
     /* 0x0a */ u16 mEffectSpeed;
     /* 0x0c */ FacingPointOffset mFacingPointOffsets[2];
@@ -110,7 +110,7 @@ struct PokemonCaptureParams {
     /* 0x0e */ u8 mLineTypeExtraValue;
     /* 0x0f */ u8 mWanderAreaKind;
     /* 0x10 */ u8 mFgmKind;
-    /* 0x11 */ u8 mTimeLimit;
+    /* 0x11 */ u8 mTimeLimitSeconds;
     /* 0x12 */ u16 mWalkSpeed;
     /* 0x14 */ u16 mRunSpeed;
     /* 0x16 */ u16 mRestTimeBase;

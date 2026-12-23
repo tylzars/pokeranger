@@ -9,16 +9,16 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
             mPokemonFlags |= POKEMON_FLAG_CAPTURE_BLOCKED;
             SpawnFacingRecordEffect();
             if (mStandAbilityDesc) {
-                SetAnimation(POKEMON_ANIM_STAND_ABILITY);
+                SetAnim(POKEMON_ANIM_STAND_ABILITY);
                 mStep = 1;
             } else {
-                SetAnimation(POKEMON_ANIM_ABILITY);
+                SetAnim(POKEMON_ANIM_ABILITY);
                 mStep = 2;
             }
             break;
         case 1:
-            if (mAnim.IsAnimEnding(mData)) {
-                SetAnimation(POKEMON_ANIM_ABILITY);
+            if (mAnim.IsAnimEnding(mObjDesc)) {
+                SetAnim(POKEMON_ANIM_ABILITY);
                 mStep = 2;
             }
             break;
@@ -29,7 +29,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
         case 3:
             if (mStateTimer == 0) {
                 if (mAbilityStandDesc) {
-                    SetAnimation(POKEMON_ANIM_ABILITY_STAND);
+                    SetAnim(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 4;
                 } else {
                     mStep = 10;
@@ -37,7 +37,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
             }
             break;
         case 4:
-            if (mAnim.IsAnimEnding(mData)) {
+            if (mAnim.IsAnimEnding(mObjDesc)) {
                 mStep = 10;
             }
             break;
@@ -69,7 +69,7 @@ void Pokemon::UpdateGrowState(Vec3 *velocity) {
                 return;
             }
             mGrown = 1;
-            SetAnimation(POKEMON_ANIM_ATTACK1);
+            SetAnim(POKEMON_ANIM_ATTACK1);
             mStateValue = GetNextGrowSize(x);
             mStep = 1;
             break;

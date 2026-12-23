@@ -22,7 +22,7 @@ static const u8 gMapArrowPalette[8] = {
     0x00, 0x00, 0x5a, 0x6b, 0xff, 0x7f, 0x00, 0x00,
 };
 
-// Arrows drawn at the edges of map zones; each shows while the current actor stands in its zone facing its way.
+// Arrows drawn at the edges of map zones; each shows while the current actor stands in its zone heading its way.
 MapArrows::MapArrows(Map *map) : mMap(map), mHidden(FALSE), mScrollFrames(0), mScrollOffset(0) {
     mArrows = NULL;
     mArrowCount = mMap->mArrowCount;
@@ -65,7 +65,7 @@ void BuildMapArrows(MapArrows *arrows) {
         arrow->mMaxX = origin.x + ((record->mMaxX + 1) << 12);
         arrow->mMaxZ = originZ + ((record->mMaxZ + 1) << 12);
         arrow->mEnabled = TRUE;
-        arrow->mFacing = zero;
+        arrow->mIsPlayerHeadingAlong = zero;
         arrow->mFadeLevel = zero;
         switch (record->mDirection) {
             case MAP_DIRECTION_NEG_Z:
@@ -139,32 +139,32 @@ static inline BOOL IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZe
 }
 
 // Marks each enabled arrow whose box holds the local player heading its way.
-void UpdateMapArrowFacing(MapArrows *arrows) {
+void UpdateMapArrowPlayerHeading(MapArrows *arrows) {
     Player *actor = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
     Vec3 actorPos = *actor->GetPosition();
     s32 i = 0;
     s32 angleZero = 0;
     s32 turnedAway = 0;
     s32 noAngle = 0;
-    s32 notFacing = 0;
+    s32 notHeadingAlong = 0;
     s32 actorZ;
     for (i = 0; i < arrows->mArrowCount; i++) {
         MapArrow *arrow = &arrows->mArrows[i];
         s32 heading;
-        s32 facing;
+        s32 isHeadingAlong;
         if (arrow->mEnabled == 0) {
             continue;
         }
         if (arrow->mMinX <= actorPos.x && arrow->mMaxX >= actorPos.x && arrow->mMinZ <= (actorZ = actorPos.z) &&
             arrow->mMaxZ >= actorZ) {
             heading = actor->GetHeading();
-            facing = IsHeadingAlongArrow(arrow, heading, angleZero, turnedAway, noAngle);
-            if (facing != 0) {
-                arrow->mFacing = TRUE;
+            isHeadingAlong = IsHeadingAlongArrow(arrow, heading, angleZero, turnedAway, noAngle);
+            if (isHeadingAlong != 0) {
+                arrow->mIsPlayerHeadingAlong = TRUE;
                 continue;
             }
         }
-        arrow->mFacing = notFacing;
+        arrow->mIsPlayerHeadingAlong = notHeadingAlong;
     }
 }
 
@@ -182,14 +182,14 @@ void AnimateMapArrows(MapArrows *arrows) {
         if (arrow->mEnabled == 0) {
             continue;
         }
-        if (arrow->mFacing != 0) {
+        if (arrow->mIsPlayerHeadingAlong != 0) {
             if (arrow->mFadeLevel < 10) {
                 arrow->mFadeLevel++;
             }
         } else if (arrow->mFadeLevel != 0) {
             arrow->mFadeLevel--;
         }
-        if (arrow->mFacing != 0 || arrow->mFadeLevel != 0) {
+        if (arrow->mIsPlayerHeadingAlong != 0 || arrow->mFadeLevel != 0) {
             arrows->mAnyShown = TRUE;
         }
     }
@@ -245,7 +245,7 @@ void DrawMapArrows(MapArrows *arrows) {
         if (arrow->mEnabled == 0) {
             continue;
         }
-        if (arrow->mFacing == 0 && arrow->mFadeLevel == 0) {
+        if (arrow->mIsPlayerHeadingAlong == 0 && arrow->mFadeLevel == 0) {
             continue;
         }
         alpha = arrow->mFadeLevel * 0x3000 >> 12;

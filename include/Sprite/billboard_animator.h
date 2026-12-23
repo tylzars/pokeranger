@@ -17,7 +17,7 @@ struct BillboardAnimator {
     ~BillboardAnimator() {}
 
     /* 0x00 */ Billboard *mBillboard;
-    /* 0x04 */ ObjDescEntry **mDataTable;
+    /* 0x04 */ ObjDescEntry **mDescTable;
     /* 0x08 */ u8 mIsDirectionSet;
     /* 0x09 */ u8 pad_09;
     /* 0x0a */ s16 mAnimId;

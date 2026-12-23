@@ -66,11 +66,11 @@ void SetupInitialState(Pokemon *pokemon) {
             break;
     }
     if (pokemon->mMoveKind == POKEMON_MOVE_KIND_ABILITY_ANIM) {
-        pokemon->SetAnimation(POKEMON_ANIM_ABILITY);
+        pokemon->SetAnim(POKEMON_ANIM_ABILITY);
     } else if (pokemon->mFlying != 0 && pokemon->GetPosition()->y > 0) {
-        pokemon->SetAnimation(POKEMON_ANIM_HOVER);
+        pokemon->SetAnim(POKEMON_ANIM_HOVER);
     } else {
-        pokemon->SetAnimation(POKEMON_ANIM_STAND);
+        pokemon->SetAnim(POKEMON_ANIM_STAND);
     }
     if (pokemon->mKind == POKEMON_KIND_FIELD || pokemon->mKind == POKEMON_KIND_CAPTURE) {
         if (pokemon->GetIdleAction() == POKEMON_IDLE_ACTION_FADE) {
@@ -386,8 +386,8 @@ u16 Pokemon::PickCaptureIdleState() {
                             return POKEMON_STATE_HIDDEN_RUN;
                         }
                         break;
-                    case POKEMON_IDLE_ACTION_TARGET_OTHER:
-                        return PickOtherAsTarget();
+                    case POKEMON_IDLE_ACTION_TARGET_YAKUMONO:
+                        return PickYakumonoAsTarget();
                     case POKEMON_IDLE_ACTION_ATTACK:
                         if (IsFullyInView(this) != FALSE) {
                             return POKEMON_STATE_ATTACK;
@@ -516,8 +516,8 @@ s32 Pokemon::PickFieldIdleState() {
             case POKEMON_IDLE_ACTION_RUN:
                 mRunning = TRUE;
                 break;
-            case POKEMON_IDLE_ACTION_TARGET_OTHER:
-                return PickOtherAsTarget();
+            case POKEMON_IDLE_ACTION_TARGET_YAKUMONO:
+                return PickYakumonoAsTarget();
             case POKEMON_IDLE_ACTION_ACTION_EFFECT:
                 if (mActionEffectTimer == 0) {
                     return POKEMON_STATE_ACTION_EFFECT;

@@ -129,7 +129,7 @@ public:
     /* 08c */ FontHolder mFont;
     /* 090 */ MessageTextMgr mMessages;
     /* 0c0 */ MessageWindowMgr mWindowMgr;
-    /* 12c */ TitleAnimation mAnimation;
+    /* 12c */ TitleAnim mTitleAnim;
     /* 15c */ HSN::HeapExpBuf mHeap;
     /* 194 */ MenuBase *mMenu;
     /* 198 */ s32 mTargetVolume;

@@ -80,7 +80,7 @@ static inline YakumonoRow *GetYakumonoRow(YakumonoCsv *csv, EnumInt index) {
 Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
     : Character(map), mListHead(0), mPrev(0), mNext(0), mShadow(0), mHitEnabled(0), mTriggeredByPlayer(0),
       mSpawnsChosen(0), mAutoReactTimerDisabled(0), mSegmentChain(0), mActionId(0), mHelpDoneScriptId(0),
-      mHitTypeBits(0), mState(YAKUMONO_STATE_REST), mAutoReactTimer(0), mReaction(0), mShakeX(0), mShakeZ(0),
+      mHitKindBits(0), mState(YAKUMONO_STATE_REST), mAutoReactTimer(0), mReaction(0), mShakeX(0), mShakeZ(0),
       mSecondBillboard(0), mScatterFrames(0), mCellOverrides(0), mAbilityPokemonId(0) {
     mYakumonoId = spawnParams->mObjectId;
     mSpawnMapId = spawnParams->mSpawnMapId;
@@ -202,9 +202,9 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         u32 *hitType = mListEntry->mHitTypes;
         if (hitType != NULL) {
             for (; *hitType != 0; hitType++) {
-                mHitTypeBits = mHitTypeBits | *hitType;
+                mHitKindBits = mHitKindBits | *hitType;
             }
-            if (mHitTypeBits != 0) {
+            if (mHitKindBits != 0) {
                 mHitEnabled = 1;
             }
         }
@@ -496,7 +496,7 @@ void InitYakumonoSpawns(Yakumono *yakumono) {
                             if (roll > entry->mWeight) {
                                 roll -= entry->mWeight;
                             } else {
-                                yakumono->mReactionSpawns[i].mSpecies = entry->mPokemonId;
+                                yakumono->mReactionSpawns[i].mSpecies = entry->mSpecies;
                                 yakumono->mReactionSpawns[i].mUnk_12 = entry->mUnk_02;
                                 yakumono->mReactionSpawns[i].mTriggerDistance = table->mTriggerDistance << 9;
                                 yakumono->mReactionSpawns[i].mDirection = entry->mDirection;
@@ -657,7 +657,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
             Billboard *billboard = yakumono->mScatterBillboards[i];
             if (billboard != NULL) {
                 AdvanceBillboardAnim(billboard);
-                if (billboard->mAnim.IsAnimEnding(billboard->Billboard::mData) != FALSE) {
+                if (billboard->mAnim.IsAnimEnding(billboard->Billboard::mObjDesc) != FALSE) {
                     Vec3 position = *yakumono->GetPosition();
                     position.x += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
                     position.z += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
@@ -665,7 +665,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
                 }
             }
         }
-        if (yakumono->mAnim.IsAnimEnding(yakumono->Billboard::mData) != FALSE) {
+        if (yakumono->mAnim.IsAnimEnding(yakumono->Billboard::mObjDesc) != FALSE) {
             yakumono->mShakeX = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
             yakumono->mShakeZ = NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
         }
@@ -825,8 +825,8 @@ void Yakumono::UpdateCurrentState() {
                 isCommandDone = 1;
             } else if (mCommandRunner.mChannels[1].mWaitTimer == -1) {
                 isCommandDone = 1;
-                if (command->mOp != 2) {
-                    if (command->mOp != 24) {
+                if (command->mOpcode != 2) {
+                    if (command->mOpcode != 24) {
                         isCommandDone = 0;
                     }
                 }
@@ -837,7 +837,7 @@ void Yakumono::UpdateCurrentState() {
                 break;
             }
             if (mReaction->mActionId != 0) {
-                if (mAnim.IsAnimEnding(Billboard::mData) == FALSE) {
+                if (mAnim.IsAnimEnding(Billboard::mObjDesc) == FALSE) {
                     break;
                 }
             }
@@ -1071,7 +1071,7 @@ void Yakumono::UpdateAnim() {
         IsInView() == FALSE) {
         return;
     }
-    if (mObjDescs[mAnimation] == NULL) {
+    if (mObjDescs[mAnimId] == NULL) {
         return;
     }
     Character::UpdateAnim();
@@ -1083,7 +1083,7 @@ void Yakumono::UpdateAnim() {
     }
     AdvanceYakumonoExtras(this);
     if (IsOneShotYakumonoAction(mActionId) != FALSE) {
-        if (mAnim.IsAnimEnding(Billboard::mData) != FALSE) {
+        if (mAnim.IsAnimEnding(Billboard::mObjDesc) != FALSE) {
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
         if (IsYakumonoSecondAnimDone(this) == FALSE) {
@@ -1647,7 +1647,7 @@ void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
     }
     if (yakumono->mAbilityPokemonId != 0) {
         if (yakumono->mAbilityObjDescs[descIndex] != NULL) {
-            SetBillboardDataAndRestart(*yakumono->mSecondBillboard, yakumono->mAbilityObjDescs[descIndex]);
+            SetBillboardDescAndRestart(*yakumono->mSecondBillboard, yakumono->mAbilityObjDescs[descIndex]);
         }
     }
     if (yakumono->mSecondBillboard != NULL) {
@@ -1676,7 +1676,7 @@ BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono) {
     if (billboard == NULL) {
         return TRUE;
     }
-    return billboard->mAnim.IsAnimEnding(billboard->mData);
+    return billboard->mAnim.IsAnimEnding(billboard->mObjDesc);
 }
 
 void SetYakumonoSecondAnimPaused(Yakumono *yakumono, BOOL paused) {
@@ -1811,7 +1811,7 @@ BOOL IsYakumonoAnimFinished(Yakumono *yakumono) {
         return TRUE;
     }
     if (yakumono->mCommandRunner.mChannels[0].mWaitTimer == -1) {
-        s32 commandOp = yakumono->mCommandRunner.mChannels[0].mCommand->mOp;
+        s32 commandOp = yakumono->mCommandRunner.mChannels[0].mCommand->mOpcode;
         BOOL finished = TRUE;
         if (commandOp != 2 && commandOp != 24) {
             finished = FALSE;
@@ -1936,7 +1936,7 @@ void Yakumono::ApplyHitArea(HitArea *area) {
             }
         }
         if (isSelfSpawning != FALSE) {
-            if ((mHitTypeBits & area->mKindBits) != 0) {
+            if ((mHitKindBits & area->mKindBits) != 0) {
                 StartYakumonoSpawnAction(this);
             }
         }
@@ -1989,7 +1989,7 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
-        SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mData, 1);
+        SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mObjDesc, 1);
         SetYakumonoAction(yakumono, YAKUMONO_ACTION_SECOND_ABILITY_STAND);
         SetCharacterHidden(user, 0);
     } else if (yakumono->mAbilityPokemonId == SPECIES_KABIGON || yakumono->mAbilityPokemonId == SPECIES_BANEBOO) {

@@ -51,5 +51,5 @@ s32 *ClearExceptionHandlerPointer(s32 *handler);
 void SetExceptionHandlerPointer(s32 *handler);
 void OnUserException(ExceptionContext *context);
 void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position);
-void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far,
-                         Matrix4x4 *outMatrix);
+void SetCameraOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, s32 right, s32 near, s32 far,
+                              Matrix4x4 *outMatrix);

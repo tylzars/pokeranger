@@ -30,21 +30,21 @@ void BillboardRef::SetRefPosition(Vec3 *pos) {
     }
 }
 
-void BillboardRef::SetRefData(ObjDescEntry *data) {
+void BillboardRef::SetRefDesc(ObjDescEntry *desc) {
     if (mBillboard != NULL) {
-        SetBillboardDataAndRestart(*mBillboard, data);
+        SetBillboardDescAndRestart(*mBillboard, desc);
     }
 }
 
 void BillboardRef::SetRefAnim(s32 animIndex) {
     if (mBillboard != NULL) {
-        SetAnim(&mBillboard->mAnim, mBillboard->mData, animIndex);
+        SetAnim(&mBillboard->mAnim, mBillboard->mObjDesc, animIndex);
     }
 }
 
 BOOL BillboardRef::IsRefAnimEnding() {
     if (mBillboard != NULL) {
-        return mBillboard->mAnim.IsAnimEnding(mBillboard->mData);
+        return mBillboard->mAnim.IsAnimEnding(mBillboard->mObjDesc);
     }
     return TRUE;
 }
@@ -123,11 +123,11 @@ void TimeBonusNumber::DrawTimeBonusNumber() {
     }
 }
 
-void TimeBonusNumber::SetTimeBonusData(ObjDescEntry *data) {
+void TimeBonusNumber::SetTimeBonusDesc(ObjDescEntry *desc) {
     s32 i;
-    mData = data;
+    mDesc = desc;
     for (i = 0; i < 3; i++) {
-        mBillboards[i].SetRefData(mData);
+        mBillboards[i].SetRefDesc(mDesc);
     }
 }
 
@@ -195,7 +195,7 @@ TimeBonusMgr::TimeBonusMgr() {
         void *block = mFile;
         ClearDataFile(&dataFile);
         LoadDataFileData(&dataFile, block, size);
-        mData = GetObjDesc(&dataFile, 0);
+        mDesc = GetObjDesc(&dataFile, 0);
     }
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
@@ -208,7 +208,7 @@ TimeBonusMgr::~TimeBonusMgr() {
 
 void TimeBonusMgr::SpawnTimeBonus(Vec3 *pos, s32 value) {
     mNumbers[mNextIndex].AllocTimeBonusBillboards();
-    mNumbers[mNextIndex].SetTimeBonusData(mData);
+    mNumbers[mNextIndex].SetTimeBonusDesc(mDesc);
     mNumbers[mNextIndex].StartTimeBonusNumber(pos, value);
     mNextIndex = mNextIndex + 1;
     if (mNextIndex >= 4) {

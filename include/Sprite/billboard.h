@@ -46,7 +46,7 @@ struct Billboard : public ZSort {
     inline virtual Vec3 *GetPosition();
     inline virtual ~Billboard();
 
-    /* 0x030 */ ObjDescEntry *mData;
+    /* 0x030 */ ObjDescEntry *mObjDesc;
     /* 0x034 */ TexturePiece *mTexturePieces;
     /* 0x038 */ ObjStreamFrame *mCells;
     /* 0x03c */ TextureVram mTexture;
@@ -96,7 +96,7 @@ Billboard *AllocBillboard(BillboardPool *pool);
 // Returns a billboard's slot to the pool and destroys the billboard.
 void FreeBillboard(BillboardPool *pool, Billboard *billboard);
 
-void SetBillboardDataAndRestart(Billboard &billboard, ObjDescEntry *data);
+void SetBillboardDescAndRestart(Billboard &billboard, ObjDescEntry *desc);
 
 Billboard *CreateBillboard(BillboardPool *pool, ObjDescEntry *data);
 
@@ -116,7 +116,7 @@ s32 UpdateBillboardPalette(Billboard *billboard);
 void ResetBillboardColors(Billboard *billboard);
 void SetBillboardPosition(Billboard &billboard, const Vec3 &position);
 
-void SetBillboardData(Billboard *billboard, ObjDescEntry *data);
+void SetBillboardDesc(Billboard *billboard, ObjDescEntry *desc);
 
 struct BillboardPool;
 extern BillboardPool *gBillboardPool;

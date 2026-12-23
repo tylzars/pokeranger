@@ -82,7 +82,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                     return;
                 }
             }
-            SetMoveAnimation();
+            SetMoveAnim();
             mTurnHeading = GetTargetHeading();
             mAnim.mStepsPerCall = 2;
             mRunning = TRUE;
@@ -152,13 +152,13 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             }
             if (angle < 0x648) {
                 mHeading = GetTargetHeading();
-                SetAnimation(POKEMON_ANIM_ABILITY);
+                SetAnim(POKEMON_ANIM_ABILITY);
                 mStep = 11;
             }
             break;
         case 11:
             AdvanceMove(move, GetRunSpeed());
-            if (mAnim.IsAnimEnding(mData) != FALSE) {
+            if (mAnim.IsAnimEnding(mObjDesc) != FALSE) {
                 heading = WrapRadians(mHeading + RADIANS_HALF_TURN);
                 mHeading = heading;
                 SetState(POKEMON_STATE_DECIDE);

@@ -1052,7 +1052,7 @@ s32 ScriptThread::ScriptCountCapturedPokemonOfId(s32) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < entries->mResultPokemonCount; i++) {
-        if (entries->mResults[i].mCaptured != 0 && entryId == entries->mResults[i].mPokemonId) {
+        if (entries->mResults[i].mCaptured != 0 && entryId == entries->mResults[i].mSpecies) {
             count++;
         }
     }
@@ -2116,7 +2116,7 @@ s32 ScriptThread::ScriptRequestModeCheckSystem(s32) {
 s32 ScriptThread::ScriptAddNpcMember(s32) {
     s32 npcId = mStack[mStackTop--];
     Character *npc = FindCharacter(gCharacterMgr, FindNpc(gCharacterMgr, npcId));
-    AddPlayerCharacter(&gGameData->mParties[mPartyIndex], npc, -1);
+    AddNpcMember(&gGameData->mParties[mPartyIndex], npc, -1);
     return 3;
 }
 
@@ -2126,7 +2126,7 @@ s32 ScriptThread::ScriptSpawnNpcMember(s32) {
     Vec3 position = *player->GetPosition();
     Character *npc = FindCharacter(gCharacterMgr, SpawnNpc(gCharacterMgr, npcId, &position));
     npc->SetHeading(0);
-    AddPlayerCharacter(&gGameData->mParties[mPartyIndex], npc, -1);
+    AddNpcMember(&gGameData->mParties[mPartyIndex], npc, -1);
     return 3;
 }
 
@@ -3098,7 +3098,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
                 break;
             }
-            AddPlayerCharacter(&gGameData->mParties[mPartyIndex], character, -1);
+            AddNpcMember(&gGameData->mParties[mPartyIndex], character, -1);
             mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
             break;
         case SCRIPT_TARGET_GET_PLAYER_KIND:
@@ -3355,7 +3355,7 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             s32 i = 0;
             s32 resultCount = record->mResultPokemonCount;
             for (; i < resultCount; i++) {
-                if (x == record->mResults[i].mPokemonId) {
+                if (x == record->mResults[i].mSpecies) {
                     result++;
                 }
             }
@@ -3379,7 +3379,7 @@ s32 ScriptThread::ScriptGetCaptureResult(s32) {
             resultCount = record->mResultPokemonCount;
             for (; i < resultCount; i++) {
                 if (record->mResults[i].mCaptured != 0) {
-                    if (x == record->mResults[i].mPokemonId) {
+                    if (x == record->mResults[i].mSpecies) {
                         result++;
                     }
                 }
@@ -4805,7 +4805,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             request.mPlayerIndex = mPartyIndex;
             request.mUnk_08 = mStack[mStackTop--] != 0 ? 1 : 0;
             request.mTrialId = mStack[mStackTop--];
-            request.mUseEndEffect = gTrialData->mTable[request.mTrialId].mUseEndEffect != 0 ? 1 : 0;
+            request.mUseEndTelop = gTrialData->mTable[request.mTrialId].mUseEndTelop != 0 ? 1 : 0;
             request.mCarriesProgress = 0;
             mStack[++mStackTop] = gModeMgr->RequestTrial(&request);
             break;

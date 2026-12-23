@@ -18,4 +18,4 @@ struct Condition {
     /* 0x08 */ u32 mValue;
 };
 
-BOOL CheckCondition(MissionState *missionState, Condition *condition);
+BOOL IsConditionMet(MissionState *missionState, Condition *condition);

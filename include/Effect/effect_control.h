@@ -143,7 +143,7 @@ BOOL IsEffectInViewOrCull(EffectControl *effect);
 void AdvanceEffectAnimAndEnd(EffectControl *effect);
 void ShiftEffectHitArea(EffectControl *effect);
 void FinishEffect(EffectControl *effect);
-void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask);
+void SpawnEndEffect(EffectControl *effect, u32 effectId, u16 targetMask);
 void SpawnTrailEffect(EffectControl *effect);
 void AdvanceEffectAlpha(EffectControl *effect);
 void AdvanceEffectResize(EffectControl *effect);
@@ -153,7 +153,6 @@ s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding);
 void RefreshEffectScale(EffectControl *effect);
 
 class Character;
-
 
 void AdvanceEffectMotion(EffectControl *effect);
 void AdvanceEffectFollowOwnerXz(EffectControl *effect);

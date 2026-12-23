@@ -9,4 +9,4 @@ void UnscrambleWirelessPacket(WirelessPacketView *packet);
 
 struct WirelessPacket;
 
-u32 XorWithRandom(u32 seed, u32 size, u32 *data);
+u32 ScramblePacketWords(u32 seed, u32 size, u32 *data);

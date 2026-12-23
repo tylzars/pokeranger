@@ -76,7 +76,7 @@ struct PlayerSpawn {
 
 struct CharacterSpawn {
     /* 00 */ u16 mPlayerId;
-    /* 02 */ u16 mPokemonId;
+    /* 02 */ u16 mSpecies;
     /* 04 */ u16 mYakumonoId;
     /* 06 */ u16 mItemId;
     /* 08 */ u16 mSpawnCharacterId;
@@ -108,7 +108,7 @@ struct MapSpawnSlot {
     /* 0d */ u8 mEnabled;
     /* 0e */ u16 mRespawnTimer;
     /* 10 */ s16 mSpawnId;
-    /* 12 */ u16 mPokemonId;
+    /* 12 */ u16 mSpecies;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mSpawnCharacterId;
     /* 18 */ u16 mScriptId;

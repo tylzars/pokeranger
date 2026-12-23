@@ -424,7 +424,7 @@ public:
     /* 3f0 */ u8 mAnimWritten;
     /* 3f1 */ u8 pad_3f1[3];
     /* 3f4 */ u32 mFacing;
-    /* 3f8 */ s32 mAnimation;
+    /* 3f8 */ s32 mAnimId;
     /* 3fc */ s32 mMoveInputX;
     /* 400 */ s32 mMoveInputY;
     /* 404 */ s32 mFacingMode;

@@ -47,7 +47,7 @@ void SetupShadowDraw(ShadowMgr *mgr);
 void LoadShadowTextures(ShadowMgr *mgr);
 void SetupShadowTexture(ShadowMgr *mgr, ShadowFile *file, s32 sizeClass);
 void DrawQueuedShadows(ShadowMgr *mgr);
-Shadow *InitDefaultShadow(Shadow *shadow);
+Shadow *ConstructDefaultShadow(Shadow *shadow);
 
 extern u16 gLastShadowTexture;
 extern u16 gLastShadowAlpha;
