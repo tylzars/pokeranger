@@ -456,7 +456,7 @@ void Pokemon::SpawnCaptureFullEffect() {
 
 BOOL Pokemon::IsCaptureRollWon() {
     u8 roll;
-    if (IsSpecies230To235() != FALSE) {
+    if (IsDeoxysOtherThanN() != FALSE) {
         return FALSE;
     }
     roll = mCaptureRoll;
@@ -689,7 +689,7 @@ void Pokemon::FollowGroupLeader(Character *leader) {
 }
 
 void Pokemon::SetState42() {
-    if (mAnimData11 != 0) {
+    if (mAbilityStandDesc != 0) {
         SetFacing(POKEMON_FACING_DOWN_LEFT);
         mHeading = GetFacingHeading(GetFacing());
         SetAnimation(POKEMON_ANIM_ABILITY_STAND);
@@ -744,8 +744,8 @@ void Pokemon::StartFadeOut() {
     SetState(POKEMON_STATE_FADE_OUT);
 }
 
-// Asks every other active object of kind 2 to leave.
-void Pokemon::RequestOtherKind2Leave() {
+// Asks every other active capture Pokemon to leave.
+void Pokemon::RequestOtherCaptureLeave() {
     Pokemon *other;
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
@@ -771,7 +771,7 @@ BOOL Pokemon::TryStartPlayerLaunch(Character *target) {
         SetCharacterHandle(&mOtherObject, target);
         mTarget = GetMapRecordOrCenter(&mAccessMap, GetSpawnId());
         mHitKind = 0;
-        if (mAnimData10 != 0) {
+        if (mStandAbilityDesc != 0) {
             SetAnimation(POKEMON_ANIM_STAND_ABILITY);
         } else {
             SetAnimation(POKEMON_ANIM_ABILITY);

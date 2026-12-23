@@ -540,7 +540,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                     if (mChaseEndsInEffect != 0) {
                         SetAnimation(POKEMON_ANIM_ABILITY);
                         mStep = 10;
-                    } else if (mAnimData10 != 0) {
+                    } else if (mStandAbilityDesc != 0) {
                         SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                         mStep = 2;
                     } else {
@@ -552,7 +552,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                     if (mChaseEndsInEffect != 0) {
                         SetMoveAnimation();
                         mStep = 10;
-                    } else if (mAnimData5 != 0) {
+                    } else if (mAbilityDesc != 0) {
                         SetAnimation(POKEMON_ANIM_ABILITY);
                         mStep = 3;
                     } else {
@@ -633,7 +633,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 }
                 if (mChaseEndsInEffect != 0) {
                     SetState(POKEMON_STATE_RECORD_EFFECT);
-                } else if (mAnimData11 != 0) {
+                } else if (mAbilityStandDesc != 0) {
                     SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 100;
                 } else {
@@ -757,7 +757,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 mStep = 1;
                 break;
             }
-            if (mAnimData10 != 0) {
+            if (mStandAbilityDesc != 0) {
                 SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 PlaySpeciesStreamSound();
                 mStep = 1;
@@ -778,7 +778,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 switch (GetAnimation()) {
                     case POKEMON_ANIM_WALK_STAND:
-                        if (mAnimData10 != 0) {
+                        if (mStandAbilityDesc != 0) {
                             SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                             PlaySpeciesStreamSound();
                         } else {
@@ -826,7 +826,7 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                 value *= distance;
                 value = value / 0x4000;
                 value += GetWalkSpeed();
-                if (GetAnimation() == POKEMON_ANIM_ABILITY && mAnimData11 != 0) {
+                if (GetAnimation() == POKEMON_ANIM_ABILITY && mAbilityStandDesc != 0) {
                     if (mKind == POKEMON_KIND_FIELD) {
                         mHitKind = 1;
                     } else {

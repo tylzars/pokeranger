@@ -3381,8 +3381,8 @@ void MenuMiniMapNormal::PrintSummary() {
     text = GetKindText(gMessageTextMgr, 22, 0xd40014);
     PrintText(&mTextPrinter, text);
     // The line with how many Pokemon are held and how many can be.
-    AppendMenuMessageAt(AppendNumberAt(AppendMenuMessageAt(AppendPokemonLimitCount(0, buf), buf, 0xd40015, 0),
-                                       buf, GetMenuLimitExceptPartner(), 1, 0, 0),
+    AppendMenuMessageAt(AppendNumberAt(AppendMenuMessageAt(AppendPokemonLimitCount(0, buf), buf, 0xd40015, 0), buf,
+                                       GetMenuLimitExceptPartner(), 1, 0, 0),
                         buf, 0xd40016, 1);
     mTextPrinter.mPenX = 80;
     PrintText(&mTextPrinter, buf);
@@ -3544,8 +3544,7 @@ s32 MenuMiniMapNormal::PrintList(BOOL forced) {
             } else {
                 limitOrSpecies = 0;
             }
-            animId =
-                LookupWazaKindAnim(gPokemonDataTable->mEntries[limitOrSpecies].mRecord->mFieldParams->mWazaKind);
+            animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[limitOrSpecies].mRecord->mFieldParams->mWazaKind);
             if (animId != ~0) {
                 for (j = 0; j < 3; j++) {
                     if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -6930,8 +6929,8 @@ void MenuPokemon::PrintDescription() {
     PrintText(&mTextPrinter, text);
     length = AppendPokemonLimitCount(0, textBuffer);
     length = AppendMenuMessageAt(length, textBuffer, 0xd40015, 0);
-    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(), 1, 0, 0), textBuffer,
-                        0xd40016, 1);
+    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(), 1, 0, 0), textBuffer, 0xd40016,
+                        1);
     mTextPrinter.mPenX = 80;
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -7476,8 +7475,8 @@ void MenuPokemonTap::PrintDescription() {
     PrintText(&mTextPrinter, text);
     length = AppendPokemonLimitCount(0, textBuffer);
     length = AppendMenuMessageAt(length, textBuffer, 0xd40015, 0);
-    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(), 1, 0, 0), textBuffer,
-                        0xd40016, 1);
+    AppendMenuMessageAt(AppendNumberAt(length, textBuffer, GetMenuLimitExceptPartner(), 1, 0, 0), textBuffer, 0xd40016,
+                        1);
     mTextPrinter.mPenX = 80;
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -10356,10 +10355,10 @@ void MenuFile::BuildFileList() {
     mRow = 0;
     switch (mListKind) {
         case MENU_FILE_LIST_KIND_POKEMON:
-            BuildListKind1(sortRows);
+            BuildPokemonList(sortRows);
             break;
         case MENU_FILE_LIST_KIND_POKEMON_GROUP:
-            BuildListKind2(sortRows);
+            BuildPokemonGroupList(sortRows);
             break;
         case 8:
             BuildListKind8(sortRows);
@@ -10368,25 +10367,25 @@ void MenuFile::BuildFileList() {
             BuildListKind9(sortRows);
             break;
         case MENU_FILE_LIST_KIND_POKEMON_TYPE:
-            BuildListKind3();
+            BuildPokemonTypeList();
             break;
         case MENU_FILE_LIST_KIND_POKEMON_LINE_TYPE:
-            BuildListKind6();
+            BuildPokemonLineTypeList();
             break;
         case MENU_FILE_LIST_KIND_POKEMON_WAZA:
-            BuildListKind7();
+            BuildPokemonWazaList();
             break;
         case 10:
             BuildListKind10(sortRows);
             break;
         case MENU_FILE_LIST_KIND_YAKUMONO:
-            BuildListKind12();
+            BuildYakumonoList();
             break;
         case MENU_FILE_LIST_KIND_YAKUMONO_GROUP:
-            BuildListKind13(sortRows);
+            BuildYakumonoGroupList(sortRows);
             break;
         case MENU_FILE_LIST_KIND_YAKUMONO_WAZA:
-            BuildListKind15();
+            BuildYakumonoWazaList();
             break;
         case 16:
             BuildListKind16(sortRows);
@@ -10438,7 +10437,7 @@ u16 MenuFile::GetSortedFileEntry(ZukanSortRow *sortRows, u16 rowIndex) {
 }
 
 // Lists Pokemon by number, gaps and all, up to the last known one, or only the known ones in sorted order.
-void MenuFile::BuildListKind1(ZukanSortRow *sortRows) {
+void MenuFile::BuildPokemonList(ZukanSortRow *sortRows) {
     s32 seenRemaining = mListData.mSeenCount;
     u16 k = 0;
     s32 j;
@@ -10481,7 +10480,7 @@ void MenuFile::BuildListKind1(ZukanSortRow *sortRows) {
     }
 }
 
-void MenuFile::BuildListKind2(ZukanSortRow *sortRows) {
+void MenuFile::BuildPokemonGroupList(ZukanSortRow *sortRows) {
     u16 k = 0;
     s32 j = 0;
     u16 entry;
@@ -10553,7 +10552,7 @@ void MenuFile::BuildListKind9(ZukanSortRow *sortRows) {
     }
 }
 
-void MenuFile::BuildListKind3() {
+void MenuFile::BuildPokemonTypeList() {
     u16 k;
     s32 j;
     u16 typeIndex = mListFilter - 10;
@@ -10579,7 +10578,7 @@ void MenuFile::BuildListKind3() {
 }
 
 // Lists the captured Pokemon with the capture line type the filter picks.
-void MenuFile::BuildListKind6() {
+void MenuFile::BuildPokemonLineTypeList() {
     u16 k;
     s32 j;
     u16 lineType = mListFilter - 10;
@@ -10625,7 +10624,7 @@ void MenuFile::BuildListKind6() {
 }
 
 // Lists the captured Pokemon that have the Waza the filter picks.
-void MenuFile::BuildListKind7() {
+void MenuFile::BuildPokemonWazaList() {
     s32 wazaKind;
     u16 k;
     s32 j;
@@ -10724,7 +10723,7 @@ void MenuFile::BuildListKind10(ZukanSortRow *sortRows) {
     }
 }
 
-void MenuFile::BuildListKind12() {
+void MenuFile::BuildYakumonoList() {
     u16 k = 0;
     s32 j = 0;
     s16 *listCount = &mListCount;
@@ -10743,7 +10742,7 @@ void MenuFile::BuildListKind12() {
     }
 }
 
-void MenuFile::BuildListKind13(ZukanSortRow *sortRows) {
+void MenuFile::BuildYakumonoGroupList(ZukanSortRow *sortRows) {
     u16 k = 0;
     s32 j = 0;
     u16 entry;
@@ -10768,7 +10767,7 @@ void MenuFile::BuildListKind13(ZukanSortRow *sortRows) {
 }
 
 // Lists the known Yakumono that ask for the Waza the filter picks.
-void MenuFile::BuildListKind15() {
+void MenuFile::BuildYakumonoWazaList() {
     s32 wazaKind;
     u16 k;
     s32 j;

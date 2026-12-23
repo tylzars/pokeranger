@@ -472,7 +472,7 @@ void SetupInitialState(Pokemon *pokemon) {
                     return;
                 case POKEMON_START_SPECIES:
                     if (TryStartSpeciesState(pokemon) == FALSE) {
-                        pokemon->SetKind2IdleState();
+                        pokemon->SetCaptureIdleState();
                     }
                     return;
                 default:
@@ -534,9 +534,9 @@ void UpdateDecideState(Pokemon *pokemon) {
             pokemon->SetState(POKEMON_STATE_MOVE);
         }
     } else if (pokemon->mKind == POKEMON_KIND_CAPTURE) {
-        pokemon->SetKind2IdleState();
+        pokemon->SetCaptureIdleState();
     } else if (pokemon->mKind == POKEMON_KIND_FIELD) {
-        pokemon->SetKind0IdleState();
+        pokemon->SetFieldIdleState();
     }
 }
 

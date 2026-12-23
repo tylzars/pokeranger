@@ -9,7 +9,7 @@ void Pokemon::SetAnimation(int animation) {
     int oldAnimation = mAnimation;
     int facing;
     if (animation != oldAnimation) {
-        if (mAnimData4 != 0) {
+        if (mAttack2Desc != 0) {
             facing = mFacing;
             // In these two animations mFacing holds one of two sides, turned back here.
             if (oldAnimation == POKEMON_ANIM_ATTACK1) {

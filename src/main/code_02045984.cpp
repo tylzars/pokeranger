@@ -6,7 +6,7 @@
 
 const SegmentChainData *GetSegmentChainData(int kind) {
     if (kind == SPECIES_HAGANEIL) {
-        return GetKind119ChainData();
+        return GetHaganeilChainData();
     }
     return NULL;
 }

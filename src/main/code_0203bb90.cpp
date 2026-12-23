@@ -9,7 +9,7 @@
 #pragma thumb on
 
 // Picks an idle Pokemon's next state from its idle action and chance; zero means no change.
-u16 Pokemon::PickKind2IdleState() {
+u16 Pokemon::PickCaptureIdleState() {
     u32 chance = GetIdleActionChance();
     u32 noActionTimer = mNoActionTimer;
     // A newly set up Pokemon always acts; outside a capture it never does.

@@ -1,6 +1,6 @@
 #include "main/code_0205e7d4.h"
 
-const DragonFireEntry gDragonFireEntries106[45] = {
+const DragonFireEntry gDragonFireEntriesDragonN[45] = {
     {0x4000, 0}, {0x4004, 0}, {0x4006, 0}, {0x4008, 0}, {0x400b, 0}, {0x4001, 1}, {0x4005, 1}, {0x4009, 1},
     {0x400c, 1}, {0x4018, 1}, {0x4002, 2}, {0x4003, 2}, {0x4007, 2}, {0x400a, 2}, {0x4016, 2}, {0x400d, 3},
     {0x4012, 3}, {0x4015, 3}, {0x401a, 3}, {0x401d, 3}, {0x400e, 4}, {0x4010, 4}, {0x4014, 4}, {0x4017, 4},
@@ -10,10 +10,10 @@ const DragonFireEntry gDragonFireEntries106[45] = {
 
 #pragma thumb on
 
-const DragonFireEntry *GetDragonFireEntries106() {
-    return gDragonFireEntries106;
+const DragonFireEntry *GetDragonFireEntriesDragonN() {
+    return gDragonFireEntriesDragonN;
 }
 
-s32 GetDragonFireEntryCount106() {
+s32 GetDragonFireEntryCountDragonN() {
     return 45;
 }

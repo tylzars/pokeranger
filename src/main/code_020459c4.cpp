@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-// Animation names by body part; sebire is the fourth, which alternates with body in the kind 119 chain.
+// Animation names by body part; sebire is the fourth, which alternates with body in the Haganeil chain.
 static char gStandNeckName[] = "stand_neck";
 static char gStandBodyName[] = "stand_body";
 static char gStandTailName[] = "stand_tail";

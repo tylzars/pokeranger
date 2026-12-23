@@ -420,7 +420,7 @@ void RequestStopFollowing(Pokemon *pokemon) {
     pokemon->mStopFollowingRequested = 1;
 }
 
-BOOL IsSpecies231Or233Or235Captured(Pokemon *pokemon) {
+BOOL IsOutOfPlayDeoxysCaptured(Pokemon *pokemon) {
     int species = pokemon->GetCharacterId();
     if (species == SPECIES_DEOXYS_A_OUT_OF_PLAY || species == SPECIES_DEOXYS_D_OUT_OF_PLAY ||
         species == SPECIES_DEOXYS_S_OUT_OF_PLAY) {

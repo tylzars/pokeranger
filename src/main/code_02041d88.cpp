@@ -45,7 +45,7 @@ void Pokemon::SpawnEffectBelow(EffectHandle *outHandle) {
 }
 
 void Pokemon::SpawnFacingRecordEffect() {
-    if (IsSpecies230To235() == FALSE) {
+    if (IsDeoxysOtherThanN() == FALSE) {
         Vec3 position;
         EffectHandle handle;
         position = GetFacingPointPosition(GetFacing());

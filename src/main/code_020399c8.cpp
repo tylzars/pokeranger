@@ -41,7 +41,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
             if (mState == POKEMON_STATE_MOVE_ATTACK) {
                 SetMoveAttackAnim();
             } else if (GetAnimation() != POKEMON_ANIM_FLY) {
-                if (mAnimData15) {
+                if (mStandFlyDesc) {
                     SetAnimation(POKEMON_ANIM_STAND_FLY);
                 } else {
                     SetAnimation(POKEMON_ANIM_FLY);

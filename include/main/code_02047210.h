@@ -347,7 +347,7 @@ public:
     virtual void DeleteAllTargets();
     virtual s32 PickPokemon(Character *pokemon);
     virtual void RequestLineupToggle();
-    virtual BOOL IsOnlyKind3ActiveOnMap();
+    virtual BOOL IsOnlyAssistActiveOnMap();
     virtual BOOL AreAllPokemonCaptured();
     virtual BOOL HasTimeLimit();
     virtual void SetTimerEnabled(BOOL enabled);
@@ -576,7 +576,7 @@ public:
     virtual void DeleteAllTargets();
     virtual s32 PickPokemon(Character *pokemon);
     virtual void RequestLineupToggle();
-    virtual BOOL IsOnlyKind3ActiveOnMap();
+    virtual BOOL IsOnlyAssistActiveOnMap();
     virtual BOOL AreAllPokemonCaptured();
     virtual BOOL HasTimeLimit();
     virtual void SetTimerEnabled(BOOL enabled);

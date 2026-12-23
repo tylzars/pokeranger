@@ -62,7 +62,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         } else {
             if (mTargetHeight > 0 || GetPosition()->y > 0) {
                 if (GetAnimation() != 13) {
-                    if (mAnimData15) {
+                    if (mStandFlyDesc) {
                         SetAnimation(15);
                     } else {
                         SetAnimation(13);

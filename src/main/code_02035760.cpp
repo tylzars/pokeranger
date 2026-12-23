@@ -81,7 +81,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 mCaptureSucceeded = 1;
                 timerOrHeading = 120;
                 if (GetCharacterId() == SPECIES_ENTEI_SPAWN_FLANKS) {
-                    RequestOtherKind2Leave();
+                    RequestOtherCaptureLeave();
                 }
             }
             mStateTimer = timerOrHeading + (mCaptureOrder - 1) * 8;
@@ -166,7 +166,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                     mHidden = 0;
                 } else {
                     mHidden = 1;
-                    if (IsSpecies230To235() != FALSE && GetCapturePercent() >= 100 && GetAnimation() != 6) {
+                    if (IsDeoxysOtherThanN() != FALSE && GetCapturePercent() >= 100 && GetAnimation() != 6) {
                         value = GetFacing();
                         if (value == 1) {
                             value = 0;
@@ -190,7 +190,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             if (hopPosition.y <= 0) {
                 hopPosition.y = 0;
                 mStep = 35;
-                if (IsSpecies230To235() != FALSE && GetCapturePercent() >= 100) {
+                if (IsDeoxysOtherThanN() != FALSE && GetCapturePercent() >= 100) {
                     SetAnimation(1);
                     mStep = 31;
                 }
@@ -217,7 +217,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             mCaptureRingVisible = 0;
             mFgmHandle[0].Play(SE_DAMAGE01);
             mStep = 40;
-            if (IsSpecies230To235() != FALSE && GetCapturePercent() >= 100) {
+            if (IsDeoxysOtherThanN() != FALSE && GetCapturePercent() >= 100) {
                 mStep = 36;
             }
             break;
@@ -290,7 +290,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             Vec3 flyPosition = *GetPosition();
             flyPosition.z = flyPosition.z - mVelocityY;
             velocity->z = velocity->z - mVelocityY;
-            SpawnMoveKind9Effect(velocity, mUpdateFrames & 1);
+            SpawnHideWhileMovingEffect(velocity, mUpdateFrames & 1);
             velocity->z = velocity->z + mVelocityY;
             SetPosition(&flyPosition);
             break;

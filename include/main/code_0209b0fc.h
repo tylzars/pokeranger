@@ -149,7 +149,7 @@ struct ScriptThread {
     s32 ScriptTurnToHeading(s32 step);
     s32 ScriptPlaceCharacterAtRecord(s32 step);
     s32 NopScriptCommand3F(s32 step);
-    s32 ScriptDeleteSpecies58Members(s32 step);
+    s32 ScriptDeleteBetbeterMembers(s32 step);
     s32 ScriptDisableCharacterCollisionFlag(s32 step);
     s32 ScriptExecCapture(s32 step);
     s32 ScriptPushOffsetMapPoint(s32 step);
@@ -327,7 +327,7 @@ struct ScriptThread {
     void ScriptPushByte();
     s32 ScriptRandomBelow(s32 step);
     void ScriptAllocLocals();
-    s32 ScriptRemoveKind1PokemonMember(s32 step);
+    s32 ScriptRemoveFollowerMember(s32 step);
     s32 ScriptExecMap(s32 step);
     s32 ScriptDeletePokemon(s32 step);
     s32 ScriptSpawnPokemon(s32 step);

@@ -5059,7 +5059,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 break;
             }
             if (fieldPlayer->mCaptureMap->IsCaptureFinished() != FALSE &&
-                fieldPlayer->mCaptureMap->IsOnlyKind3ActiveOnMap() != FALSE) {
+                fieldPlayer->mCaptureMap->IsOnlyAssistActiveOnMap() != FALSE) {
                 if (fieldPlayer->mModeField->mMenuMgr->mMenu != NULL) {
                     fieldPlayer->mModeField->mMenuMgr->mMenu->SlideOutMenuIcon(MENU_ICON_KIND_ESCAPE);
                 }

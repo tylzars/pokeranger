@@ -145,7 +145,7 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
                         }
                         SetCharacterHandle(&mOtherObject, NULL);
                         mFgmHandle[0].Play(SE_HAKU02);
-                        if (mAnimData11 != 0) {
+                        if (mAbilityStandDesc != 0) {
                             SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                             break;
                         }
@@ -347,7 +347,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
     Vec3 *segment;
     switch (mStep) {
         case 0:
-            if (mAnimData11 != 0) {
+            if (mAbilityStandDesc != 0) {
                 SetAnimation(POKEMON_ANIM_ABILITY_STAND);
             } else {
                 SetAnimation(POKEMON_ANIM_WALK);
@@ -400,7 +400,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                         mStep = 3;
                     } else {
                         velocity->y = -GetPosition()->y;
-                        if (mAnimData10 != 0) {
+                        if (mStandAbilityDesc != 0) {
                             SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                             mStep = 2;
                         } else {

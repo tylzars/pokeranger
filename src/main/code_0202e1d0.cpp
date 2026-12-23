@@ -312,7 +312,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
         case 0:
             SpawnOverheadEffect();
             mAttackStrength = mRecord->mAttackParams->mAttackStrength;
-            if (mAnimData10 != 0) {
+            if (mStandAbilityDesc != 0) {
                 SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 mStep = 1;
                 return;

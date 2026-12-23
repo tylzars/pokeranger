@@ -19,7 +19,7 @@ void Pokemon::PlayFgmByKind() {
     }
 }
 
-BOOL Pokemon::IsSpecies230To235() {
+BOOL Pokemon::IsDeoxysOtherThanN() {
     switch (GetCharacterId()) {
         case SPECIES_DEOXYS_A_TO_N:
         case SPECIES_DEOXYS_A_OUT_OF_PLAY:

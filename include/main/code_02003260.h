@@ -697,8 +697,8 @@ extern const OutlineColorPulse gOutlinePulseColors[5];
 
 s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius);
 s32 FindYakumono(CharacterMgr *mgr, u32 characterId);
-s32 FindKind2Character(CharacterMgr *mgr, u32 characterId);
-s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position);
+s32 FindNpc(CharacterMgr *mgr, u32 characterId);
+s32 SpawnNpc(CharacterMgr *mgr, u32 characterId, Vec3 *position);
 Character *FindCharacter(CharacterMgr *mgr, u32 characterId);
 s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character);
 ControlSlot *FindFreeControl(CharacterMgr *mgr);

@@ -7,7 +7,7 @@ struct DragonFireEntry {
     /* 02 */ u16 mGroup;
 };
 
-extern const DragonFireEntry gDragonFireEntries106[];
+extern const DragonFireEntry gDragonFireEntriesDragonN[];
 
-s32 GetDragonFireEntryCount106();
-const DragonFireEntry *GetDragonFireEntries106();
+s32 GetDragonFireEntryCountDragonN();
+const DragonFireEntry *GetDragonFireEntriesDragonN();

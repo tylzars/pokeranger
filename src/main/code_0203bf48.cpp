@@ -6,12 +6,12 @@
 
 #pragma thumb on
 
-void Pokemon::SetKind2IdleState() {
+void Pokemon::SetCaptureIdleState() {
     u16 state = 0;
     NopPickIdleState();
     PickRecordEffectState(&state);
     if (state == 0) {
-        state = PickKind2IdleState();
+        state = PickCaptureIdleState();
     }
     if (state == 0) {
         state = POKEMON_STATE_MOVE;

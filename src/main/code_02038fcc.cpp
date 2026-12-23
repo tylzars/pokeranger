@@ -21,7 +21,7 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
         if (mMoveStarting != 0) {
             mMoveStarting = nextState;
             if (GetAnimation() != POKEMON_ANIM_FLY) {
-                if (mAnimData15 != 0) {
+                if (mStandFlyDesc != 0) {
                     SetAnimation(POKEMON_ANIM_STAND_FLY);
                 }
             }
@@ -118,7 +118,7 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         if (mMoveStarting != 0) {
             mMoveStarting = FALSE;
             if (GetAnimation() != POKEMON_ANIM_FLY) {
-                if (mAnimData15 != 0) {
+                if (mStandFlyDesc != 0) {
                     SetAnimation(POKEMON_ANIM_STAND_FLY);
                 } else {
                     SetAnimation(POKEMON_ANIM_FLY);
@@ -183,7 +183,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         if (GetAnimation() != POKEMON_ANIM_FLY) {
-            if (mAnimData15 != 0) {
+            if (mStandFlyDesc != 0) {
                 SetAnimation(POKEMON_ANIM_STAND_FLY);
             } else {
                 SetAnimation(POKEMON_ANIM_FLY);
@@ -264,7 +264,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             mMoveValues[0] = 0;
         }
         if (mState != POKEMON_STATE_RUN_PAST && GetAnimation() != POKEMON_ANIM_FLY) {
-            if (mAnimData15 != 0) {
+            if (mStandFlyDesc != 0) {
                 SetAnimation(POKEMON_ANIM_STAND_FLY);
             } else {
                 SetAnimation(POKEMON_ANIM_FLY);

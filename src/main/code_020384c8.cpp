@@ -63,7 +63,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             }
             if (mMoveKind == POKEMON_MOVE_KIND_HIDE_WHILE_MOVING) {
                 if (mHidesWhileMoving != 0) {
-                    if (mAnimData6 != 0) {
+                    if (mStandWalkDesc != 0) {
                         if (GetAnimation() == POKEMON_ANIM_STAND) {
                             SetAnimation(POKEMON_ANIM_STAND_WALK);
                             mStep = 1;
@@ -74,14 +74,14 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     PlayWazaSound(gWazaSound, 0x205c);
                 }
             } else if (mFlying != 0) {
-                if (mAnimData15 != 0 && GetAnimation() != POKEMON_ANIM_FLY) {
+                if (mStandFlyDesc != 0 && GetAnimation() != POKEMON_ANIM_FLY) {
                     SetAnimation(POKEMON_ANIM_STAND_FLY);
                     mStep = 1;
                 } else {
                     SetAnimation(POKEMON_ANIM_FLY);
                 }
             } else {
-                if (mAnimData6 != 0 && GetAnimation() != POKEMON_ANIM_WALK) {
+                if (mStandWalkDesc != 0 && GetAnimation() != POKEMON_ANIM_WALK) {
                     SetAnimation(POKEMON_ANIM_STAND_WALK);
                     mStep = 1;
                 } else {

@@ -4,4 +4,4 @@
 
 struct SegmentChainData;
 
-const SegmentChainData *GetKind119ChainData();
+const SegmentChainData *GetHaganeilChainData();

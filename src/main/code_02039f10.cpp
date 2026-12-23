@@ -118,7 +118,7 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         if (mState != POKEMON_STATE_RUN_AHEAD && GetAnimation() != POKEMON_ANIM_FLY) {
-            if (mAnimData15 != 0) {
+            if (mStandFlyDesc != 0) {
                 SetAnimation(POKEMON_ANIM_STAND_FLY);
             } else {
                 SetAnimation(POKEMON_ANIM_FLY);

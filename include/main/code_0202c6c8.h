@@ -13,6 +13,6 @@ void DrawPokemonList(PokemonList *list);
 void DrawFlaggedPokemon(PokemonList *list);
 void DrawPokemonDiscs(PokemonList *list);
 void DrawPokemonShadows(PokemonList *list);
-BOOL IsOnlyKind3Active(PokemonList *list);
+BOOL IsOnlyAssistActive(PokemonList *list);
 void UpdateDiscLatch(PokemonList *list);
 void ResetFollowersOnPartyChange(PokemonList *list);

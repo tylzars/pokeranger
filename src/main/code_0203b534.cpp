@@ -19,10 +19,10 @@
 
 #pragma thumb on
 
-void Pokemon::SetKind0IdleState() {
+void Pokemon::SetFieldIdleState() {
     int state;
     if (mNoActionTimer == 0) {
-        state = PickKind0IdleState();
+        state = PickFieldIdleState();
         if (state == 0) {
             state = POKEMON_STATE_MOVE;
         }
@@ -37,7 +37,7 @@ void Pokemon::SetKind0IdleState() {
 }
 
 // Chooses a state from the idle action, a random target or the record; 0 for none.
-int Pokemon::PickKind0IdleState() {
+int Pokemon::PickFieldIdleState() {
     u32 chance = GetIdleActionChance();
     u32 targetChance;
     if (MapRandomBelow(100) < chance) {
@@ -142,26 +142,26 @@ BOOL Pokemon::TryReact(BOOL turnToPlayer) {
             if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
-            result = TryKind1Follow(turnToPlayer);
+            result = TryFollowerFollow(turnToPlayer);
             break;
         case POKEMON_KIND_CAPTURE:
             if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
-            result = TryKind2Reaction(turnToPlayer);
+            result = TryCaptureReaction(turnToPlayer);
             break;
         case POKEMON_KIND_FIELD:
             if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
-            result = TryKind0Reaction(turnToPlayer);
+            result = TryFieldReaction(turnToPlayer);
             break;
     }
     return result;
 }
 
-// Keeps a kind 1 object beside the player at its follow point.
-BOOL Pokemon::TryKind1Follow(BOOL turnToPlayer) {
+// Keeps a follower beside the player at its follow point.
+BOOL Pokemon::TryFollowerFollow(BOOL turnToPlayer) {
     s32 followXOrDistance;
     s32 followZ;
     Vec3 *posForX;
@@ -206,7 +206,7 @@ BOOL Pokemon::TryKind1Follow(BOOL turnToPlayer) {
 }
 
 // Tries the reactions to others and to the drawn line in order of priority; TRUE once one starts.
-BOOL Pokemon::TryKind2Reaction(BOOL turnToPlayer) {
+BOOL Pokemon::TryCaptureReaction(BOOL turnToPlayer) {
     Vec3 targetPos;
     s32 angle;
     s32 distance;

@@ -85,11 +85,11 @@ static const DragonFireTiming gDragonFireTimingTable[9] = {
     {220, 120, 120, 30, 60}, {250, 120, 120, 30, 60}, {280, 120, 120, 30, 60},
 };
 
-static const SunlightCell gSunlightCellsMap29[2] = {{0x474, 0x288}, {0, 0}};
+static const SunlightCell gSunlightCellsForestA[2] = {{0x474, 0x288}, {0, 0}};
 
-static const SunlightCell gSunlightCellsMap74[2] = {{0x80, 0xa4}, {0, 0}};
+static const SunlightCell gSunlightCellsForest2A[2] = {{0x80, 0xa4}, {0, 0}};
 
-static const SunlightCell gSunlightCellsMap262[2] = {{0x1ca, 0xfd}, {0, 0}};
+static const SunlightCell gSunlightCellsForest2G[2] = {{0x1ca, 0xfd}, {0, 0}};
 
 // The middle of the white mist on the tide map, from the map's origin.
 static const Vec3 gSeaTideKiriCenter = {0xd8c00, 0, 0x9d200};
@@ -137,10 +137,11 @@ MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap) {
             mapSpecial = new MapSpecialDragonWind(map);
             break;
         case MAP_DRAGON_N:
-            mapSpecial = new MapSpecialDragonFire(map, GetDragonFireEntries106(), GetDragonFireEntryCount106());
+            mapSpecial = new MapSpecialDragonFire(map, GetDragonFireEntriesDragonN(), GetDragonFireEntryCountDragonN());
             break;
         case MAP_VOLCANO_L:
-            mapSpecial = new MapSpecialDragonFire(map, GetDragonFireEntries71(), GetDragonFireEntryCount71());
+            mapSpecial =
+                new MapSpecialDragonFire(map, GetDragonFireEntriesVolcanoL(), GetDragonFireEntryCountVolcanoL());
             break;
         case MAP_FOREST_A:
         case MAP_FOREST2_A:
@@ -851,11 +852,11 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Map *map) : MapSpecial(map) {
     s32 j;
     s32 value;
     if (mapId == MAP_FOREST_A) {
-        cells = gSunlightCellsMap29;
+        cells = gSunlightCellsForestA;
     } else if (mapId == MAP_FOREST2_A) {
-        cells = gSunlightCellsMap74;
+        cells = gSunlightCellsForest2A;
     } else if (mapId == MAP_FOREST2_G) {
-        cells = gSunlightCellsMap262;
+        cells = gSunlightCellsForest2G;
     }
     i = 0;
     mSpotCount = 0;

@@ -89,7 +89,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             }
             mHeading = GetFacingHeading(facing);
             FaceHeading();
-            if (mAnimData10 != 0) {
+            if (mStandAbilityDesc != 0) {
                 SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 mStep = 11;
             } else {
@@ -142,7 +142,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 StopEffects();
                 StopAllEffectsByOwner(&mAccessMap->mEffectMgr, this);
-                if (mAnimData11 != 0) {
+                if (mAbilityStandDesc != 0) {
                     SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 15;
                 } else {

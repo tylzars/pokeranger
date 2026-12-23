@@ -1,7 +1,7 @@
 #include "main/code_020415d8.h"
 
 u32 Pokemon::GetFacing() {
-    if (mAnimData4 != 0) {
+    if (mAttack2Desc != 0) {
         if (mAnimation == 3) {
             if (mFacing == 0) {
                 return 0;

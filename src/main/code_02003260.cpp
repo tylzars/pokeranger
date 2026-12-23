@@ -362,7 +362,7 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
     return NULL;
 }
 
-s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
+s32 SpawnNpc(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
     Map *map;
     PlayerMemberRecord params;
     u16 zeroes[6];
@@ -403,7 +403,7 @@ s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
 }
 
 // Returns the handle index of a match, from the handles or else the characters, adding one if needed; or -1.
-s32 FindKind2Character(CharacterMgr *mgr, u32 characterId) {
+s32 FindNpc(CharacterMgr *mgr, u32 characterId) {
     CharacterHandle *handle;
     u32 i;
     Character *character;

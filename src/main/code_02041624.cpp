@@ -8,7 +8,7 @@
 void Pokemon::SetFacing(int facing) {
     int oldFacing = mFacing;
     // In two animations of some species, a facing is one of two sprite sets shown on one of two sides.
-    if (mAnimData4 != 0) {
+    if (mAttack2Desc != 0) {
         if (mAnimation == POKEMON_ANIM_ATTACK1) {
             switch (facing) {
                 case POKEMON_FACING_DOWN_LEFT:

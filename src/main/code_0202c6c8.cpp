@@ -127,7 +127,7 @@ void DrawPokemonShadows(PokemonList *list) {
     }
 }
 
-BOOL IsOnlyKind3Active(PokemonList *list) {
+BOOL IsOnlyAssistActive(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
         if (object->mKind != 3 && (object->mCharacterFlags & CHARACTER_FLAG_IN_PLAY)) {

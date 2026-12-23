@@ -1734,8 +1734,8 @@ void MapSnatch::UpdateFgmVolume() {
     Map::UpdateFgmVolume();
 }
 
-BOOL MapSnatch::IsOnlyKind3ActiveOnMap() {
-    return IsOnlyKind3Active(&mPokemonList);
+BOOL MapSnatch::IsOnlyAssistActiveOnMap() {
+    return IsOnlyAssistActive(&mPokemonList);
 }
 
 BOOL MapSnatch::AreAllPokemonCaptured() {
@@ -2374,7 +2374,7 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
             if (pokemon->mCaptureFinished != 0) {
                 continue;
             }
-            if (IsSpecies231Or233Or235Captured(pokemon) == FALSE) {
+            if (IsOutOfPlayDeoxysCaptured(pokemon) == FALSE) {
                 hasUncaptured = 1;
                 break;
             }
@@ -4192,7 +4192,7 @@ BOOL ShouldEndCapture(MapSnatch *mapSnatch) {
     if (mapSnatch->AreAllPokemonCaptured() != FALSE) {
         return TRUE;
     }
-    return mapSnatch->IsOnlyKind3ActiveOnMap();
+    return mapSnatch->IsOnlyAssistActiveOnMap();
 }
 
 void MapSnatch::StartDamageEffect(s32 level) {
@@ -5031,7 +5031,7 @@ BOOL Map::HasTimeLimit() {
 BOOL Map::AreAllPokemonCaptured() {
     return FALSE;
 }
-BOOL Map::IsOnlyKind3ActiveOnMap() {
+BOOL Map::IsOnlyAssistActiveOnMap() {
     return FALSE;
 }
 void Map::RequestLineupToggle() {}

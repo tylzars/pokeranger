@@ -102,11 +102,11 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
         switch (mMoveKind) {
             case POKEMON_MOVE_KIND_TRAIL_EFFECT:
                 if (mKind != POKEMON_KIND_FOLLOWER) {
-                    SpawnMoveKind11Effect(velocity);
+                    SpawnMoveTrailEffect(velocity);
                 }
                 break;
             case POKEMON_MOVE_KIND_HIDE_WHILE_MOVING:
-                SpawnMoveKind9Effect(velocity, mUpdateFrames);
+                SpawnHideWhileMovingEffect(velocity, mUpdateFrames);
                 break;
         }
     }
@@ -170,7 +170,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
 }
 
 // Some species leave effects on or beside their path while they move along the ground.
-void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
+void Pokemon::SpawnMoveTrailEffect(Vec3 *velocity) {
     s32 effectId = 0;
     switch (GetNoInKind()) {
         case SPECIES_NO_BETBETER:
@@ -224,7 +224,7 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
     }
 }
 
-void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
+void Pokemon::SpawnHideWhileMovingEffect(Vec3 *velocity, int frames) {
     s32 scatters = 0;
     if (GetPosition()->y == 0) {
         switch (GetNoInKind()) {

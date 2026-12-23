@@ -66,7 +66,7 @@ void SpawnCharacterEffect(EffectHandle *handle, Pokemon *character, u32 effectId
 struct Yakumono;
 Yakumono *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position);
 Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *position, int heading);
-BOOL IsSpecies231Or233Or235Captured(Pokemon *pokemon);
+BOOL IsOutOfPlayDeoxysCaptured(Pokemon *pokemon);
 void RequestStopFollowing(Pokemon *pokemon);
 BOOL IsNotInHiddenWait(Pokemon *pokemon);
 BOOL ShouldLeaveMap(Pokemon *pokemon);

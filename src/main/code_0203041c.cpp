@@ -60,7 +60,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
             mFallAccel = mBaseFallAccel;
             mPokemonFlags |= POKEMON_FLAG_CAPTURE_BLOCKED;
             SpawnFacingRecordEffect();
-            if (mAnimData10) {
+            if (mStandAbilityDesc) {
                 SetAnimation(POKEMON_ANIM_STAND_ABILITY);
                 mStep = 1;
             } else {
@@ -80,7 +80,7 @@ void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {
             break;
         case 3:
             if (mStateTimer == 0) {
-                if (mAnimData11) {
+                if (mAbilityStandDesc) {
                     SetAnimation(POKEMON_ANIM_ABILITY_STAND);
                     mStep = 4;
                 } else {
