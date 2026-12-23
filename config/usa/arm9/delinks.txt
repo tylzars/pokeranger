@@ -137,12 +137,7 @@ src/Character/map_characters_and_player_ids.cpp:
 // provisional: file name and boundaries
 src/Player/player_states_and_movement.cpp:
     complete
-    .text       start:0x02007bc4 end:0x0200f410
-
-// provisional: file name and boundaries
-src/Player/player.cpp:
-    complete
-    .text       start:0x0200f410 end:0x02014158
+    .text       start:0x02007bc4 end:0x02014158
     .rodata     start:0x020dc730 end:0x020dd254
     .data       start:0x020e4c1c end:0x020e5050
 
@@ -1082,15 +1077,9 @@ src/Effect/effect_base.cpp:
 // provisional: file name and boundaries
 src/Effect/polygon_effect_spawn_and_list.cpp:
     complete
-    .text       start:0x02066e28 end:0x020676ec
-    .data       start:0x020e826c end:0x020e8434
-
-// provisional: file name and boundaries
-src/Effect/polygon_effect.cpp:
-    complete
-    .text       start:0x020676ec end:0x020697bc
+    .text       start:0x02066e28 end:0x020697bc
     .rodata     start:0x020de478 end:0x020de488
-    .data       start:0x020e8434 end:0x020e843c
+    .data       start:0x020e826c end:0x020e843c
     .bss        start:0x020f46b0 end:0x020f46b4
 
 // provisional: file name and boundaries
@@ -1216,12 +1205,7 @@ src/Yakumono/yakumono_csv.cpp:
 // provisional: file name and boundaries
 src/Yakumono/yakumono.cpp:
     complete
-    .text       start:0x02090d04 end:0x0209442c
-
-// provisional: file name and boundaries
-src/Yakumono/yakumono_setup.cpp:
-    complete
-    .text       start:0x0209442c end:0x020951d8
+    .text       start:0x02090d04 end:0x020951d8
     .rodata     start:0x020de4b0 end:0x020de548
     .data       start:0x020eb908 end:0x020ebcac
 

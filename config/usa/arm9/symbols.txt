@@ -6524,45 +6524,45 @@ data_020e4be8 kind:data(any) addr:0x020e4be8
 _ZTSN3HSN9CameraStdE kind:data(any) addr:0x020e4bf0 weak
 _ZTV5ZSort kind:data(any) addr:0x020e4c04
 data_020e4c0c kind:data(any) addr:0x020e4c0c
-@7002 kind:data(any) addr:0x020e4c1c local
+@7568 kind:data(any) addr:0x020e4c1c local
 _ZTS6Player kind:data(any) addr:0x020e4c20 weak
-@6983 kind:data(any) addr:0x020e4c28 local
-@6981 kind:data(any) addr:0x020e4c34 local
+@7549 kind:data(any) addr:0x020e4c28 local
+@7547 kind:data(any) addr:0x020e4c34 local
 gPlayerFallObjDescName kind:data(any) addr:0x020e4c40 local
 gPlayerRideObjDescName kind:data(any) addr:0x020e4c4c local
-@6980 kind:data(any) addr:0x020e4c58 local
+@7546 kind:data(any) addr:0x020e4c58 local
 gPlayerPoseObjDescName kind:data(any) addr:0x020e4c64 local
 _ZTI6Player kind:data(any) addr:0x020e4c70 weak
 gPlayerHoverObjDescName kind:data(any) addr:0x020e4c7c local
 gPlayerCatchObjDescName kind:data(any) addr:0x020e4c8c local
 gPlayerStandObjDescName kind:data(any) addr:0x020e4c9c local
-@6988 kind:data(any) addr:0x020e4cac local
-@6990 kind:data(any) addr:0x020e4cbc local
-@6979 kind:data(any) addr:0x020e4ccc local
-@6982 kind:data(any) addr:0x020e4cdc local
-@6984 kind:data(any) addr:0x020e4cec local
-@6987 kind:data(any) addr:0x020e4cfc local
-@6989 kind:data(any) addr:0x020e4d0c local
-@6991 kind:data(any) addr:0x020e4d1c local
-@6993 kind:data(any) addr:0x020e4d2c local
-@6999 kind:data(any) addr:0x020e4d3c local
-@6985 kind:data(any) addr:0x020e4d50 local
-@6992 kind:data(any) addr:0x020e4d64 local
-@6994 kind:data(any) addr:0x020e4d78 local
-@6998 kind:data(any) addr:0x020e4d8c local
-@6986 kind:data(any) addr:0x020e4da0 local
-@6996 kind:data(any) addr:0x020e4db4 local
-@6997 kind:data(any) addr:0x020e4dc8 local
-@7000 kind:data(any) addr:0x020e4ddc local
-@7001 kind:data(any) addr:0x020e4df0 local
-@6995 kind:data(any) addr:0x020e4e04 local
+@7554 kind:data(any) addr:0x020e4cac local
+@7556 kind:data(any) addr:0x020e4cbc local
+@7545 kind:data(any) addr:0x020e4ccc local
+@7548 kind:data(any) addr:0x020e4cdc local
+@7550 kind:data(any) addr:0x020e4cec local
+@7553 kind:data(any) addr:0x020e4cfc local
+@7555 kind:data(any) addr:0x020e4d0c local
+@7557 kind:data(any) addr:0x020e4d1c local
+@7559 kind:data(any) addr:0x020e4d2c local
+@7565 kind:data(any) addr:0x020e4d3c local
+@7551 kind:data(any) addr:0x020e4d50 local
+@7558 kind:data(any) addr:0x020e4d64 local
+@7560 kind:data(any) addr:0x020e4d78 local
+@7564 kind:data(any) addr:0x020e4d8c local
+@7552 kind:data(any) addr:0x020e4da0 local
+@7562 kind:data(any) addr:0x020e4db4 local
+@7563 kind:data(any) addr:0x020e4dc8 local
+@7566 kind:data(any) addr:0x020e4ddc local
+@7567 kind:data(any) addr:0x020e4df0 local
+@7561 kind:data(any) addr:0x020e4e04 local
 _ZTV6Player kind:data(any) addr:0x020e4e18
 data_020e4e20 kind:data(any) addr:0x020e4e20
 data_020e4fc4 kind:data(any) addr:0x020e4fc4
 data_020e4fdc kind:data(any) addr:0x020e4fdc
 data_020e5004 kind:data(any) addr:0x020e5004
-@9923 kind:data(any) addr:0x020e5024 local
-@9924 kind:data(any) addr:0x020e5038 local
+@15631 kind:data(any) addr:0x020e5024 local
+@15632 kind:data(any) addr:0x020e5038 local
 _ZTS9PlayerPad kind:data(any) addr:0x020e5050 weak
 _ZTI9PlayerPad kind:data(any) addr:0x020e505c weak
 _ZTV9PlayerPad kind:data(any) addr:0x020e5068
@@ -7184,7 +7184,7 @@ _ZTV13PolygonEffect kind:data(any) addr:0x020e83d4
 data_020e83dc kind:data(any) addr:0x020e83dc
 gEffectTextureNames kind:data(any) addr:0x020e83ec local
 gEffectPaletteNames kind:data(any) addr:0x020e8410 local
-@6697 kind:data(any) addr:0x020e8434 local
+@7188 kind:data(any) addr:0x020e8434 local
 @4126 kind:data(any) addr:0x020e843c local
 @4162 kind:data(any) addr:0x020e8440 local
 @4163 kind:data(any) addr:0x020e8454 local
@@ -7660,17 +7660,17 @@ gYakumonoAction2ObjDescName kind:data(any) addr:0x020eb9dc local
 gYakumonoAction3ObjDescName kind:data(any) addr:0x020eb9ec local
 gYakumonoAbilityObjDescName kind:data(any) addr:0x020eb9fc local
 gYakumonoAttack1ObjDescName kind:data(any) addr:0x020eba0c local
-@6519 kind:data(any) addr:0x020eba1c local
-@6520 kind:data(any) addr:0x020eba30 local
-@6517 kind:data(any) addr:0x020eba44 local
-@6518 kind:data(any) addr:0x020eba5c local
+@7305 kind:data(any) addr:0x020eba1c local
+@7306 kind:data(any) addr:0x020eba30 local
+@7303 kind:data(any) addr:0x020eba44 local
+@7304 kind:data(any) addr:0x020eba5c local
 gCharacterObjDescNames kind:data(any) addr:0x020eba74
 _ZTV8Yakumono kind:data(any) addr:0x020eba94
 data_020eba9c kind:data(any) addr:0x020eba9c
 data_020ebc40 kind:data(any) addr:0x020ebc40
 data_020ebc58 kind:data(any) addr:0x020ebc58
 data_020ebc80 kind:data(any) addr:0x020ebc80
-@7494 kind:data(any) addr:0x020ebca0 local
+@11446 kind:data(any) addr:0x020ebca0 local
 @4662 kind:data(any) addr:0x020ebcac local
 _ZTI9MsgWindow kind:data(any) addr:0x020ebcb0 weak
 _ZTS9MsgWindow kind:data(any) addr:0x020ebcb8 weak
