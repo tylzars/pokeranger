@@ -45,9 +45,9 @@ struct Unk020aef18D {
     /* 00 */ Com **mUnk_00;
 };
 
-struct Unk020a9b4cA : Unk020ac358C<Com *> {
-    Unk020a9b4cA() {}
-    ~Unk020a9b4cA() {}
+struct PtrTable : Unk020ac358C<Com *> {
+    PtrTable() {}
+    ~PtrTable() {}
     void AddCom(Com *const &item) {
         Unk020ac358C<Com *>::AddCom(item);
     }
@@ -80,12 +80,12 @@ public:
     /* 00 */ DemoPenScript *mUnk_00;
 };
 
-void AddGlideDemo(void *pen, Unk020a9b4cA *list);
-void AddTapAndLiftDemo(void *pen, Unk020a9b4cA *list);
-void AddHoldDemo(void *pen, Unk020a9b4cA *list);
-void AddArcDemo(void *pen, Unk020a9b4cA *list);
-void AddTapDemo(void *pen, Unk020a9b4cA *list);
-void AddDoctor48Demo(void *pen, Unk020a9b4cA *list);
-void AddDoctor20Demo(void *pen, Unk020a9b4cA *list);
-void AddHeroineDemo(void *pen, Unk020a9b4cA *list);
-void AddHayateDemo(void *pen, Unk020a9b4cA *list);
+void AddGlideDemo(void *pen, PtrTable *list);
+void AddTapAndLiftDemo(void *pen, PtrTable *list);
+void AddHoldDemo(void *pen, PtrTable *list);
+void AddArcDemo(void *pen, PtrTable *list);
+void AddTapDemo(void *pen, PtrTable *list);
+void AddDoctor48Demo(void *pen, PtrTable *list);
+void AddDoctor20Demo(void *pen, PtrTable *list);
+void AddHeroineDemo(void *pen, PtrTable *list);
+void AddHayateDemo(void *pen, PtrTable *list);

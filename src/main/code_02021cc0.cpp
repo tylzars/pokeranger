@@ -206,7 +206,7 @@ CaptureLine::CaptureLine()
     mUnk_5888.mDrawFlags |= 1;
     ((vu8 *) &reg_G2_MOSAIC)[0] = 0;
     reg_G2_BG3CNT |= 0x40;
-    mUnk_e3cc = func_020200e8(data_020f18c8);
+    mUnk_e3cc = func_020200e8(gModeMgr);
     func_020273bc(this, 0, 0, 0);
     if ((f.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f);
@@ -884,7 +884,7 @@ void AdvanceCaptureLineType(CaptureLine *captureLine) {
             captureLine->mUnk_e208[i].mUnk_0c = captureLine->mUnk_e208[i + 1].mUnk_0c;
         }
     } else {
-        data_020f18c8->vfunc_79(0);
+        gModeMgr->vfunc_79(0);
         func_020273bc(captureLine, 0, 0, 0);
     }
 }
@@ -1102,7 +1102,7 @@ void func_02025a54(CaptureLine *a) {
     a->mUnk_4c80 = (GetHeldKeys(&gInputMgr->mUnk_54) & 0x4000) ? 1 : 0;
     y = (s16) gInputMgr->mUnk_54.mTouchY;
     x = (s16) gInputMgr->mUnk_54.mTouchX;
-    if (data_020f18c8->vfunc_91(x, y) != 0) {
+    if (gModeMgr->vfunc_91(x, y) != 0) {
         if (a->mUnk_4c81 != 0) {
             a->mUnk_4c80 = 0;
             a->mUnk_4c81 = a->mUnk_4c80;
@@ -2497,7 +2497,7 @@ void DrawScreenFlash(CaptureLine *line) {
         reg_G3_VTX_XY = 0x1000f000;
         reg_G3_END_VTXS = 0;
     } else {
-        func_02020114(data_020f18c8, line->mUnk_e3cc);
+        func_02020114(gModeMgr, line->mUnk_e3cc);
     }
 }
 

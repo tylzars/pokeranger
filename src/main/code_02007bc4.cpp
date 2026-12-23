@@ -248,24 +248,24 @@ void UnkStruct_02007bc4::func_02008194() {
     }
 }
 
-s32 ModeBase::func_v51(s32 player, Vec3 *position, Unk0210b404B *character) {
+s32 ModeBase::TryRequestCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
     return 0;
 }
 
-s32 ModeMgr::func_v51(s32 player, Vec3 *position, Unk0210b404B *character) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v51(player, position, character);
+s32 ModeMgr::TryRequestCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->TryRequestCaptureAt(player, position, character);
     }
     return 0;
 }
 
-s32 ModeBase::func_v52(s32 player, Vec3 *position, Unk0210b404B *character) {
+s32 ModeBase::ForceCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
     return 0;
 }
 
-s32 ModeMgr::func_v52(s32 player, Vec3 *position, Unk0210b404B *character) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v52(player, position, character);
+s32 ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->ForceCaptureAt(player, position, character);
     }
     return 0;
 }
@@ -330,7 +330,7 @@ void Player::func_v2(CollCommon *b) {
                 return;
             }
             Party *y = &gGameData->mParties[self->mUnk_558];
-            data_020f18c8->vfunc_51(self->mUnk_558, &y->mCameraGoal, v2);
+            gModeMgr->vfunc_51(self->mUnk_558, &y->mCameraGoal, v2);
             self->mUnk_61a = 60;
         } else if (v1 == 2) {
             Unk02007bc4A i1 = (Unk02007bc4A) self->mUnk_5f0;
@@ -399,7 +399,7 @@ void Player::func_v2(CollCommon *b) {
             d3.z = u->z;
             AddToVec(&c3, &d3);
             ScaleVec(&c3, 0x800);
-            data_020f18c8->vfunc_52(self->mUnk_558, &c3, v2);
+            gModeMgr->vfunc_52(self->mUnk_558, &c3, v2);
             self->mUnk_61a = 3;
         } else if (v1 == 4) {
             Unk02007bc4A i3 = (Unk02007bc4A) self->mUnk_5f0;
@@ -442,7 +442,7 @@ void Player::func_v2(CollCommon *b) {
         {
             Unk02007bc4A i4 = (Unk02007bc4A) self->mUnk_5f0;
             if (gPlayerStateFlags[i4].mFlags[7] != 0) {
-                UnkStruct_020f18c8 *g = data_020f18c8;
+                UnkStruct_020f18c8 *g = gModeMgr;
                 g->vfunc_51(self->mUnk_558, self->vfunc_130(), v2);
             }
         }

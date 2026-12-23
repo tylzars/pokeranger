@@ -62,7 +62,7 @@ static inline int CanCountSelfSpawnTimer(const Yakumono *yakumono) {
     if (!IsSelfSpawningConst(yakumono)) {
         return 0;
     }
-    if (data_020f18c8->vfunc_66() != 0) {
+    if (gModeMgr->vfunc_66() != 0) {
         return 0;
     }
     return 1;
@@ -241,22 +241,22 @@ void Yakumono::func_020023b8() {
                     }
                     if (func_02002318() != 0) {
                         if (mReaction->mUnk_1f != 0) {
-                            UnkStruct_020f18c8 *g = data_020f18c8;
-                            UnkStruct_0201f3d0 e = g->vfunc_50(vfunc_08(), newPokemon);
+                            UnkStruct_020f18c8 *g = gModeMgr;
+                            CaptureRequest e = g->vfunc_50(vfunc_08(), newPokemon);
                             e.mPartyIndex = mPlayerIndex;
                             if (e.mPokemonCount < 7) {
-                                e.mPokemon.mUnk_00[e.mPokemonCount].mUnk_00 = pokemonId;
-                                SetCharacterHandle(&e.mPokemon.mUnk_00[e.mPokemonCount].mUnk_0c, newPokemon);
-                                e.mPokemon.mUnk_00[e.mPokemonCount].mUnk_04 = newPokemon->vfunc_138();
+                                e.mPokemon.mUnk_00[e.mPokemonCount].mSpecies = pokemonId;
+                                SetCharacterHandle(&e.mPokemon.mUnk_00[e.mPokemonCount].mHandle, newPokemon);
+                                e.mPokemon.mUnk_00[e.mPokemonCount].mHeading = newPokemon->vfunc_138();
                                 e.mPokemon.mUnk_00[e.mPokemonCount].mUnk_08 = 0;
                                 e.mPokemonCount = e.mPokemonCount + 1;
                             } else {
-                                e.mPokemon.mUnk_00[0].mUnk_00 = pokemonId;
-                                SetCharacterHandle(&e.mPokemon.mUnk_00[0].mUnk_0c, newPokemon);
-                                e.mPokemon.mUnk_00[0].mUnk_04 = newPokemon->vfunc_138();
+                                e.mPokemon.mUnk_00[0].mSpecies = pokemonId;
+                                SetCharacterHandle(&e.mPokemon.mUnk_00[0].mHandle, newPokemon);
+                                e.mPokemon.mUnk_00[0].mHeading = newPokemon->vfunc_138();
                                 e.mPokemon.mUnk_00[0].mUnk_08 = 0;
                             }
-                            data_020f18c8->vfunc_53(&e);
+                            gModeMgr->vfunc_53(&e);
                         }
                     }
                 }
@@ -285,13 +285,13 @@ void Yakumono::func_020023b8() {
                 }
             }
             if (func_02002318() != 0) {
-                data_020f18c8->vfunc_32(mPlayerIndex, mReaction->mUnk_04, this, newYakumono, newPokemon);
+                gModeMgr->vfunc_32(mPlayerIndex, mReaction->mUnk_04, this, newYakumono, newPokemon);
                 if (mUnk_504 != 0) {
-                    data_020f18c8->vfunc_33(mPlayerIndex, mUnk_504);
+                    gModeMgr->vfunc_33(mPlayerIndex, mUnk_504);
                 } else if (gMissionState != 0) {
                     s32 r2 = FindYakuHelpDoneScriptId(gMissionData, this);
                     if (r2 != 0) {
-                        data_020f18c8->vfunc_33(mPlayerIndex, r2);
+                        gModeMgr->vfunc_33(mPlayerIndex, r2);
                     }
                 }
             }

@@ -136,15 +136,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                     map = trial->mMap;
                     map->mUnk_1a1c = 3;
                     map->mUnk_1a20 = 30;
-                    data_020f18c8->vfunc_43(trial->mPlayerIndex, 0);
-                    data_020f18c8->vfunc_44(trial->mPlayerIndex, 0);
+                    gModeMgr->vfunc_43(trial->mPlayerIndex, 0);
+                    gModeMgr->vfunc_44(trial->mPlayerIndex, 0);
                 } else if (command->mVariant == 23) {
                     CloseMessageWindow(6);
                     map = trial->mMap;
                     map->mUnk_1a1c = 1;
                     map->mUnk_1a20 = 30;
-                    data_020f18c8->vfunc_43(trial->mPlayerIndex, 1);
-                    data_020f18c8->vfunc_44(trial->mPlayerIndex, 1);
+                    gModeMgr->vfunc_43(trial->mPlayerIndex, 1);
+                    gModeMgr->vfunc_44(trial->mPlayerIndex, 1);
                 }
             }
             command++;
@@ -209,9 +209,9 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 28:
             if (command->mVariant == 77) {
-                data_020f18c8->vfunc_84(command->mArg2, command->mArg3);
+                gModeMgr->vfunc_84(command->mArg2, command->mArg3);
             } else if (command->mVariant == 78) {
-                data_020f18c8->vfunc_85(command->mArg1);
+                gModeMgr->vfunc_85(command->mArg1);
             }
             command++;
             break;

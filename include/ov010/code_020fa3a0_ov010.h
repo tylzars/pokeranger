@@ -12,8 +12,8 @@ public:
     }
     ModeCopyright();
     virtual ~ModeCopyright();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
 
     /* 34 */ u32 mShownFrames;
 };

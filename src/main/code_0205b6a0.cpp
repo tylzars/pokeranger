@@ -1421,8 +1421,7 @@ void MapSpecialSeaTide::Update() {
             if (point != -1) {
                 enum SeaTidePoint { Unk0205c1fcA_0 };
                 SeaTidePoint mapId = (SeaTidePoint) mMap->mUnk_04;
-                data_020f18c8->vfunc_14(i, mapId, gSeaTidePointTable[mTidePoints[point].mRowIndex].mDestPointName,
-                                        0x68);
+                gModeMgr->vfunc_14(i, mapId, gSeaTidePointTable[mTidePoints[point].mRowIndex].mDestPointName, 0x68);
                 break;
             }
         }

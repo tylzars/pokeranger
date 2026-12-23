@@ -298,15 +298,15 @@ s32 GetCharacterDrawAlpha(Unk02003260A *character) {
     return alpha;
 }
 
-s32 ModeBase::func_v94(s32 a) {
+s32 ModeBase::GetCamera(s32 a) {
     return 0;
 }
 
-s32 ModeMgr::func_v94(s32 a) {
-    if (mUnk_00064 == NULL) {
+s32 ModeMgr::GetCamera(s32 a) {
+    if (mCurrentMode == NULL) {
         return NULL;
     }
-    return mUnk_00064->func_v94(a);
+    return mCurrentMode->GetCamera(a);
 }
 
 // Sweeps a move against walls, shifting to the free side of a wall that faces -z. TRUE when it hit.
@@ -585,15 +585,15 @@ void UnkStruct_02007bc4::func_020090d8() {
     mUnk_38c = resultPos.z;
 }
 
-s32 ModeBase::func_v13(s32 a, s32 b, s32 c) {
+s32 ModeBase::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-s32 ModeMgr::func_v13(s32 a, s32 b, s32 c) {
-    if (mUnk_00064 == NULL) {
+s32 ModeMgr::RequestMapChangeByEntry(s32 a, s32 b, s32 c) {
+    if (mCurrentMode == NULL) {
         return 0;
     }
-    return mUnk_00064->func_v13(a, b, c);
+    return mCurrentMode->RequestMapChangeByEntry(a, b, c);
 }
 
 // Runs move triggers and map entries for a player's move; FALSE when one of them stops the move.
@@ -635,7 +635,7 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
                         if (mayChangeMap == 0) {
                             return FALSE;
                         }
-                        return data_020f18c8->vfunc_13(character->mUnk_558, map->mUnk_04, entryIndex);
+                        return gModeMgr->vfunc_13(character->mUnk_558, map->mUnk_04, entryIndex);
                     }
                 }
             }
@@ -647,14 +647,13 @@ BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, V
                 if (entry->mUnk_08 == 0x69 || entry->mUnk_0b == 0x69) {
                     if (GetVariable(gMissionState, 0x100000) > 0) {
                         if (mayChangeMap != 0) {
-                            data_020f18c8->vfunc_13(character->mUnk_558, map->mUnk_04, entryIndex);
+                            gModeMgr->vfunc_13(character->mUnk_558, map->mUnk_04, entryIndex);
                         }
                         return FALSE;
                     }
                 } else if (entry->mUnk_09 == 8) {
                     if (mayChangeMap != 0 || (mayChangeKind100 != 0 && entry->mUnk_08 == 100)) {
-                        return data_020f18c8->vfunc_13(character->mUnk_558, map->mUnk_04, entryIndex) != 0 ? TRUE
-                                                                                                           : FALSE;
+                        return gModeMgr->vfunc_13(character->mUnk_558, map->mUnk_04, entryIndex) != 0 ? TRUE : FALSE;
                     }
                     return FALSE;
                 }

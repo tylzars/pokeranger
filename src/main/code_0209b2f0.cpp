@@ -446,19 +446,19 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
 void RequestScriptMode(s32 request, s32 party) {
     switch (request) {
         case 0:
-            func_0201f158(data_020f18c8, data_020f18d4);
+            RequestNextFactory(gModeMgr, gFactoryModeCheckSystem);
             break;
         case 1:
-            func_0201f158(data_020f18c8, data_020f18f4);
+            RequestNextFactory(gModeMgr, gFactoryModeNameselect);
             break;
         case 2:
-            func_0201f158(data_020f18c8, data_020f18ec);
+            RequestNextFactory(gModeMgr, gFactoryModeLetter);
             break;
         case 3:
-            func_0201f158(data_020f18c8, data_020f18e0);
+            RequestNextFactory(gModeMgr, gFactoryModeTravel);
             break;
         case 4:
-            data_020f18c8->vfunc_99(party);
+            gModeMgr->vfunc_99(party);
             break;
     }
 }
@@ -916,23 +916,23 @@ s32 ScriptThread::ScriptWait(s32) {
 }
 
 s32 ScriptThread::ScriptRaiseAllPriorityLimits(s32) {
-    ((ModeMgr *) data_020f18c8)->func_0201e834(1);
+    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(1);
     return 3;
 }
 
 // Puts every player's touch priority limit back to 3.
 s32 ScriptThread::ScriptRestoreAllPriorityLimits(s32) {
-    ((ModeMgr *) data_020f18c8)->func_0201e834(0);
+    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(0);
     return 3;
 }
 
 s32 ScriptThread::ScriptSetFreezeFlag4(s32) {
-    data_020f18c8->vfunc_49(1);
+    gModeMgr->vfunc_49(1);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearFreezeFlag4(s32) {
-    data_020f18c8->vfunc_49(0);
+    gModeMgr->vfunc_49(0);
     return 3;
 }
 
@@ -1082,27 +1082,27 @@ s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
 s32 ScriptThread::ScriptSetCaptureEndScript(s32) {
     s32 flag = mStack[mStackTop--];
     s32 valueIndex = mStackTop--;
-    data_020f18c8->vfunc_68(mPartyIndex, mStack[valueIndex], flag != 0 ? 1 : 0);
+    gModeMgr->vfunc_68(mPartyIndex, mStack[valueIndex], flag != 0 ? 1 : 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearCaptureEndScript(s32) {
-    data_020f18c8->vfunc_68(mPartyIndex, 0, 0);
+    gModeMgr->vfunc_68(mPartyIndex, 0, 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptSetEnabledFlag1(s32) {
-    data_020f18c8->vfunc_46(1);
+    gModeMgr->vfunc_46(1);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearEnabledFlag1(s32) {
-    data_020f18c8->vfunc_46(0);
+    gModeMgr->vfunc_46(0);
     return 3;
 }
 
 s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
-    Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
+    Unk020346f0H *entries = gModeMgr->vfunc_54(0);
     s32 count = 0;
     s32 i;
     for (i = 0; i < entries->mUnk_06; i++) {
@@ -1116,7 +1116,7 @@ s32 ScriptThread::ScriptCountCapturedPokemon(s32) {
 
 s32 ScriptThread::ScriptCountCapturedPokemonOfId(s32) {
     s32 entryId = mStack[mStackTop--];
-    Unk020346f0H *entries = data_020f18c8->vfunc_54(0);
+    Unk020346f0H *entries = gModeMgr->vfunc_54(0);
     s32 count = 0;
     s32 i;
     for (i = 0; i < entries->mUnk_06; i++) {
@@ -1911,50 +1911,50 @@ s32 ScriptThread::func_020a2b8c(s32) {
 }
 
 s32 ScriptThread::func_020a2b68(s32) {
-    FadeInMainScreen(data_020f18c8, mStack[mStackTop--]);
+    FadeInMainScreen(gModeMgr, mStack[mStackTop--]);
     return 3;
 }
 
 s32 ScriptThread::func_020a2b3c(s32) {
-    FadeInMainScreen(data_020f18c8, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
+    FadeInMainScreen(gModeMgr, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
     return 3;
 }
 
 s32 ScriptThread::func_020a2b1c(s32) {
-    return IsMainScreenFadeDone(data_020f18c8) ? 3 : 1;
+    return IsMainScreenFadeDone(gModeMgr) ? 3 : 1;
 }
 
 s32 ScriptThread::func_020a2af8(s32) {
-    StartMainFadeToBlack(data_020f18c8, mStack[mStackTop--]);
+    StartMainFadeToBlack(gModeMgr, mStack[mStackTop--]);
     return 3;
 }
 
 s32 ScriptThread::func_020a2acc(s32) {
-    StartMainFadeToBlack(data_020f18c8, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
+    StartMainFadeToBlack(gModeMgr, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
     return 3;
 }
 
 s32 ScriptThread::func_020a2aa8(s32) {
-    StartMainScreenFadeToWhite(data_020f18c8, mStack[mStackTop--]);
+    StartMainScreenFadeToWhite(gModeMgr, mStack[mStackTop--]);
     return 3;
 }
 
 s32 ScriptThread::func_020a2a7c(s32) {
-    StartMainScreenFadeToWhite(data_020f18c8, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
+    StartMainScreenFadeToWhite(gModeMgr, GetScriptParam(mScriptMgr, mStack[mStackTop--]));
     return 3;
 }
 
 s32 ScriptThread::func_020a2a3c(s32) {
     s32 x = mStack[mStackTop--];
     s32 y = mStack[mStackTop--];
-    data_020f18c8->vfunc_16(mPartyIndex, y, x, 0);
+    gModeMgr->vfunc_16(mPartyIndex, y, x, 0);
     return 3;
 }
 
 s32 ScriptThread::func_020a2a04(s32) {
     s32 x = mStack[mStackTop--];
     s32 y = mStack[mStackTop--];
-    data_020f18c8->vfunc_18(mPartyIndex, y, x);
+    gModeMgr->vfunc_18(mPartyIndex, y, x);
     return 3;
 }
 
@@ -1998,7 +1998,7 @@ s32 ScriptThread::func_020a28e4(s32) {
 
 s32 ScriptThread::func_020a28ac(s32) {
     s32 x = mStack[mStackTop--];
-    UnkStruct_02053f40 *r = data_020f18c8->vfunc_94(mPartyIndex);
+    UnkStruct_02053f40 *r = gModeMgr->vfunc_94(mPartyIndex);
     r->func_02053b28(x);
     return 3;
 }
@@ -2008,7 +2008,7 @@ s32 ScriptThread::func_020a2848(s32) {
     s32 y = mStack[mStackTop--];
     CharacterMgr *g = gCharacterMgr;
     Unk02003260A *q = FindCharacter(g, FindKind2Character(g, y));
-    UnkStruct_02053f40 *r = data_020f18c8->vfunc_94(mPartyIndex);
+    UnkStruct_02053f40 *r = gModeMgr->vfunc_94(mPartyIndex);
     if (q != 0 && r != 0) {
         r->func_02053a20(q, x);
     }
@@ -2023,7 +2023,7 @@ s32 ScriptThread::func_020a27e0(s32) {
     s32 x = mStack[mStackTop--];
     Vec3 t = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
     Vec3 v = t;
-    data_020f18c8->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
+    gModeMgr->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
     return 3;
 }
 
@@ -2032,7 +2032,7 @@ s32 ScriptThread::func_020a2764(s32) {
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
         Vec3 v = *o->vfunc_130();
-        data_020f18c8->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
+        gModeMgr->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
     }
     return 3;
 }
@@ -2044,7 +2044,7 @@ s32 ScriptThread::func_020a26e8(s32) {
     Unk02003260A *q = FindCharacter(g, FindKind2Character(g, y));
     if (q != 0) {
         Vec3 v = *q->vfunc_130();
-        data_020f18c8->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
+        gModeMgr->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
     }
     return 3;
 }
@@ -2054,7 +2054,7 @@ s32 ScriptThread::func_020a26e4(s32) {
 }
 
 s32 ScriptThread::func_020a26a8(s32) {
-    UnkStruct_02053f40 *r = data_020f18c8->vfunc_94(mPartyIndex);
+    UnkStruct_02053f40 *r = gModeMgr->vfunc_94(mPartyIndex);
     if (r->mUnk_8c != r->mUnk_90) {
         return 1;
     }
@@ -2062,17 +2062,17 @@ s32 ScriptThread::func_020a26a8(s32) {
 }
 
 s32 ScriptThread::ScriptStartSoundSeqById(s32) {
-    data_020f18c8->vfunc_84(mStack[mStackTop--], 0);
+    gModeMgr->vfunc_84(mStack[mStackTop--], 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptSetBaseSoundSeq(s32) {
-    data_020f18c8->vfunc_83(mStack[mStackTop--], 0);
+    gModeMgr->vfunc_83(mStack[mStackTop--], 0);
     return 3;
 }
 
 s32 ScriptThread::ScriptStopCurrentSoundSeq(s32) {
-    data_020f18c8->vfunc_85(mStack[mStackTop--]);
+    gModeMgr->vfunc_85(mStack[mStackTop--]);
     return 3;
 }
 
@@ -2206,7 +2206,7 @@ s32 ScriptThread::func_020a2084(s32) {
 }
 
 s32 ScriptThread::func_020a2064(s32) {
-    func_0201f158(data_020f18c8, data_020f18d4);
+    RequestNextFactory(gModeMgr, gFactoryModeCheckSystem);
     return 3;
 }
 
@@ -2534,16 +2534,16 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
     }
     if (character != NULL) {
         Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
-        UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
-        UnkStruct_020f18c8 *modeMgr = data_020f18c8;
+        UnkStruct_02053f40 *camera = gModeMgr->vfunc_94(mPartyIndex);
+        UnkStruct_020f18c8 *modeMgr = gModeMgr;
         const Vec3 &lookAt = func_02053dd0(camera, map);
-        UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
+        CaptureRequest request = modeMgr->vfunc_50(&lookAt, 0);
         request.mPartyIndex = mPartyIndex;
         request.mPokemonCount = 1;
-        request.mPokemon.mUnk_00[0].mUnk_00 = character->vfunc_10();
+        request.mPokemon.mUnk_00[0].mSpecies = character->vfunc_10();
         request.mPokemon.mUnk_00[0].mUnk_09 = 1;
-        SetCharacterHandle(&request.mPokemon.mUnk_00[0].mUnk_0c, character);
-        request.mPokemon.mUnk_00[0].mUnk_04 = character->vfunc_138();
+        SetCharacterHandle(&request.mPokemon.mUnk_00[0].mHandle, character);
+        request.mPokemon.mUnk_00[0].mHeading = character->vfunc_138();
         request.mPokemon.mUnk_00[0].mUnk_08 = (character->mUnk_418 & 0x1000000) != 0;
         if (requestValue != 0) {
             request.mUnk_02 = requestValue;
@@ -2552,7 +2552,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
             captureValue = 0x91003;
         }
         request.mUnk_20 = captureValue;
-        data_020f18c8->vfunc_53(&request);
+        gModeMgr->vfunc_53(&request);
     }
     return 3;
 }
@@ -2579,23 +2579,23 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
         second = NULL;
     }
     Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
-    UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
-    UnkStruct_020f18c8 *modeMgr = data_020f18c8;
+    UnkStruct_02053f40 *camera = gModeMgr->vfunc_94(mPartyIndex);
+    UnkStruct_020f18c8 *modeMgr = gModeMgr;
     const Vec3 &lookAt = func_02053dd0(camera, map);
-    UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
+    CaptureRequest request = modeMgr->vfunc_50(&lookAt, 0);
     request.mPartyIndex = mPartyIndex;
     request.mPokemonCount = 1;
-    request.mPokemon.mUnk_00[0].mUnk_00 = first->vfunc_10();
+    request.mPokemon.mUnk_00[0].mSpecies = first->vfunc_10();
     request.mPokemon.mUnk_00[0].mUnk_09 = 1;
-    SetCharacterHandle(&request.mPokemon.mUnk_00[0].mUnk_0c, first);
-    request.mPokemon.mUnk_00[0].mUnk_04 = first->vfunc_138();
+    SetCharacterHandle(&request.mPokemon.mUnk_00[0].mHandle, first);
+    request.mPokemon.mUnk_00[0].mHeading = first->vfunc_138();
     request.mPokemon.mUnk_00[0].mUnk_08 = (first->mUnk_418 & 0x1000000) != 0;
     if (second != NULL) {
         request.mPokemonCount = 2;
-        request.mPokemon.mUnk_00[1].mUnk_00 = second->vfunc_10();
+        request.mPokemon.mUnk_00[1].mSpecies = second->vfunc_10();
         request.mPokemon.mUnk_00[1].mUnk_09 = 1;
-        SetCharacterHandle(&request.mPokemon.mUnk_00[1].mUnk_0c, second);
-        request.mPokemon.mUnk_00[1].mUnk_04 = second->vfunc_138();
+        SetCharacterHandle(&request.mPokemon.mUnk_00[1].mHandle, second);
+        request.mPokemon.mUnk_00[1].mHeading = second->vfunc_138();
         request.mPokemon.mUnk_00[1].mUnk_08 = (second->mUnk_418 & 0x1000000) != 0;
     }
     if (requestValue != 0) {
@@ -2605,7 +2605,7 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
         captureValue = 0x91003;
     }
     request.mUnk_20 = captureValue;
-    data_020f18c8->vfunc_53(&request);
+    gModeMgr->vfunc_53(&request);
     return 3;
 }
 
@@ -2803,7 +2803,7 @@ s32 ScriptThread::ScriptWaitBothCharacterControls(s32) {
 
 s32 ScriptThread::ScriptResetCameraToPlayer(s32) {
     s32 frames = mStack[mStackTop--];
-    data_020f18c8->vfunc_95(mPartyIndex, frames);
+    gModeMgr->vfunc_95(mPartyIndex, frames);
     return 3;
 }
 
@@ -2812,7 +2812,7 @@ s32 ScriptThread::ScriptCameraToCharacter(s32) {
     s32 frames = mStack[mStackTop--];
     Unk02003260A *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
+        UnkStruct_02053f40 *camera = gModeMgr->vfunc_94(mPartyIndex);
         if (isFollowing != 0) {
             camera->func_02053a20(character, frames);
         } else {
@@ -2844,15 +2844,15 @@ s32 ScriptThread::ScriptGetParam(s32) {
 }
 
 s32 ScriptThread::ScriptFreezeWithLimitsRestored(s32) {
-    ((ModeMgr *) data_020f18c8)->func_0201e834(FALSE);
-    data_020f18c8->vfunc_49(TRUE);
+    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(FALSE);
+    gModeMgr->vfunc_49(TRUE);
     return 3;
 }
 
 s32 ScriptThread::ScriptUnfreezeWithLimitsRaised(s32) {
-    data_020f18c8->vfunc_49(FALSE);
-    ((ModeMgr *) data_020f18c8)->func_0201e834(TRUE);
-    data_020f18c8->vfunc_105(0);
+    gModeMgr->vfunc_49(FALSE);
+    ((ModeMgr *) gModeMgr)->SetAllPriorityLimitsRaised(TRUE);
+    gModeMgr->vfunc_105(0);
     func_020a5320(mPartyIndex, TRUE);
     return 3;
 }
@@ -3329,7 +3329,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 33:
-            data_020f18c8->vfunc_102(mStack[mStackTop--] != 0 ? TRUE : FALSE);
+            gModeMgr->vfunc_102(mStack[mStackTop--] != 0 ? TRUE : FALSE);
             mStack[++mStackTop] = 0;
             break;
         case 34:
@@ -3398,13 +3398,13 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
             s32 v = x != 0;
-            data_020f18c8->vfunc_70(mPartyIndex, mStack[mStackTop--], y, v);
+            gModeMgr->vfunc_70(mPartyIndex, mStack[mStackTop--], y, v);
             mStack[++mStackTop] = 0;
             break;
         }
 
         case 1: {
-            s32 v = data_020f18c8->vfunc_71(mPartyIndex) != 0 ? 1 : 0;
+            s32 v = gModeMgr->vfunc_71(mPartyIndex) != 0 ? 1 : 0;
             mStack[++mStackTop] = v;
             break;
         }
@@ -3412,13 +3412,13 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
         case 2: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            data_020f18c8->vfunc_72(mPartyIndex, y, x);
+            gModeMgr->vfunc_72(mPartyIndex, y, x);
             mStack[++mStackTop] = 0;
             break;
         }
 
         case 3: {
-            s32 v = data_020f18c8->vfunc_73(mPartyIndex) != 0 ? 1 : 0;
+            s32 v = gModeMgr->vfunc_73(mPartyIndex) != 0 ? 1 : 0;
             mStack[++mStackTop] = v;
             break;
         }
@@ -3429,7 +3429,7 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
 
 s32 ScriptThread::ScriptGetCaptureResult(s32) {
     s32 operation = mStack[mStackTop--];
-    Unk020346f0H *record = data_020f18c8->vfunc_54(0);
+    Unk020346f0H *record = gModeMgr->vfunc_54(0);
     s32 result = 0;
     switch (operation) {
         case 0:
@@ -3541,7 +3541,7 @@ s32 ScriptThread::ScriptExecCapture(s32) {
         }
         case 8: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_75(mPartyIndex, x);
+            gModeMgr->vfunc_75(mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -3766,20 +3766,20 @@ s32 ScriptThread::func_0209e674(s32 b) {
             break;
         }
         case 19:
-            data_020f18c8->vfunc_74(mPartyIndex, mStack[mStackTop--]);
+            gModeMgr->vfunc_74(mPartyIndex, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 20:
-            data_020f18c8->vfunc_96(0, 0);
+            gModeMgr->vfunc_96(0, 0);
             mStack[++mStackTop] = 0;
         case 21:
-            if (data_020f18c8->vfunc_97() == 0) {
+            if (gModeMgr->vfunc_97() == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
             break;
         case 42:
-            data_020f18c8->vfunc_96(0, mStack[mStackTop--]);
+            gModeMgr->vfunc_96(0, mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 22: {
@@ -3796,7 +3796,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mStack[++mStackTop] = 0;
             break;
         case 24:
-            data_020f18c8->vfunc_100(mStack[mStackTop--]);
+            gModeMgr->vfunc_100(mStack[mStackTop--]);
             mStack[++mStackTop] = 0;
             break;
         case 25: {
@@ -3817,11 +3817,11 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mStack[++mStackTop] = 0;
             break;
         case 27:
-            data_020f18c8->vfunc_101(mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_101(mStack[mStackTop--] != 0 ? 1 : 0);
             mStack[++mStackTop] = 0;
             break;
         case 28:
-            data_020f18c8->vfunc_105(mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_105(mStack[mStackTop--] != 0 ? 1 : 0);
             mStack[++mStackTop] = 0;
             break;
         case 29: {
@@ -3843,16 +3843,16 @@ s32 ScriptThread::func_0209e674(s32 b) {
                     mMessageWidth = 0;
                     mMessageLines = 0;
                 }
-                data_020f18c8->vfunc_96(0, 0);
+                gModeMgr->vfunc_96(0, 0);
                 return 1;
             }
-            if (data_020f18c8->vfunc_97() == 0) {
+            if (gModeMgr->vfunc_97() == 0) {
                 break;
             }
             return 1;
         }
         case 31:
-            data_020f18c8->vfunc_106(mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_106(mStack[mStackTop--] != 0 ? 1 : 0);
             mStack[++mStackTop] = 0;
             break;
         case 32: {
@@ -3867,7 +3867,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mStack[++mStackTop] = 0;
             break;
         case 34:
-            data_020f18c8->vfunc_36(mPartyIndex, mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_36(mPartyIndex, mStack[mStackTop--] != 0 ? 1 : 0);
             mStack[++mStackTop] = 0;
             break;
         case 35: {
@@ -4075,28 +4075,28 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
             mStack[++mStackTop] = 0;
             break;
         case 17:
-            data_020f18c8->vfunc_3();
+            gModeMgr->vfunc_3();
             mStack[++mStackTop] = 0;
             break;
         case 18: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_4(mStack[mStackTop--], x);
+            gModeMgr->vfunc_4(mStack[mStackTop--], x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 19: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_5(mStack[mStackTop--], x);
+            gModeMgr->vfunc_5(mStack[mStackTop--], x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 20: {
             s32 x = mStack[mStackTop--];
             if (b == 0) {
-                data_020f18c8->vfunc_58(mPartyIndex, x);
+                gModeMgr->vfunc_58(mPartyIndex, x);
                 return 1;
             }
-            if (data_020f18c8->vfunc_59(mPartyIndex) == 0) {
+            if (gModeMgr->vfunc_59(mPartyIndex) == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4112,7 +4112,7 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
             break;
         }
         case 22:
-            data_020f18c8->vfunc_6();
+            gModeMgr->vfunc_6();
             mStack[++mStackTop] = 0;
             break;
         default:
@@ -4191,7 +4191,7 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 x = mStack[mStackTop--];
             r->mUnk_1a1c = 2;
             r->mUnk_1a20 = x;
-            func_0202017c(data_020f18c8, mPartyIndex, x);
+            func_0202017c(gModeMgr, mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4199,14 +4199,14 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 x = mStack[mStackTop--];
             r->mUnk_1a1c = 1;
             r->mUnk_1a20 = x;
-            func_02020150(data_020f18c8, mPartyIndex, x);
+            func_02020150(gModeMgr, mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 8:
             r->mUnk_1a1c = 1;
             r->mUnk_1a20 = 30;
-            func_02020130(data_020f18c8, 0);
+            func_02020130(gModeMgr, 0);
             mStack[++mStackTop] = 0;
             break;
         case 9: {
@@ -4231,18 +4231,18 @@ s32 ScriptThread::func_0209d900(s32) {
             break;
         case 12: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_18(mPartyIndex, mStack[mStackTop--], x);
+            gModeMgr->vfunc_18(mPartyIndex, mStack[mStackTop--], x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 13:
-            if (data_020f18c8->vfunc_63(mPartyIndex) != 0) {
+            if (gModeMgr->vfunc_63(mPartyIndex) != 0) {
                 mStack[++mStackTop] = 0;
                 return 3;
             }
             return 1;
         case 14:
-            mStack[++mStackTop] = data_020f18c8->vfunc_63(mPartyIndex);
+            mStack[++mStackTop] = gModeMgr->vfunc_63(mPartyIndex);
             break;
         case 15: {
             s32 x = mStack[mStackTop--];
@@ -4263,7 +4263,7 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 y = mStack[mStackTop--];
             s32 k = mStackTop--;
             s32 f = x != 0 ? 1 : 0;
-            data_020f18c8->vfunc_16(mPartyIndex, mStack[k], y, f);
+            gModeMgr->vfunc_16(mPartyIndex, mStack[k], y, f);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4278,7 +4278,7 @@ s32 ScriptThread::func_0209d900(s32) {
             s32 y = mStack[mStackTop--];
             Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (o != 0) {
-                data_020f18c8->vfunc_15(mPartyIndex, y, o, x != 0 ? 1 : 0, 0);
+                gModeMgr->vfunc_15(mPartyIndex, y, o, x != 0 ? 1 : 0, 0);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4319,7 +4319,7 @@ s32 ScriptThread::func_0209d900(s32) {
         }
         case 23: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_13(mPartyIndex, mStack[mStackTop--], x);
+            gModeMgr->vfunc_13(mPartyIndex, mStack[mStackTop--], x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4330,12 +4330,12 @@ s32 ScriptThread::func_0209d900(s32) {
                 func_0204f930(r, 1, x);
                 r->mUnk_1a1c = 2;
                 r->mUnk_1a20 = x;
-                StartSubFadeToBlack(data_020f18c8, x);
+                StartSubFadeToBlack(gModeMgr, x);
             } else {
                 func_0204f930(r, 0, x);
                 r->mUnk_1a1c = 1;
                 r->mUnk_1a20 = x;
-                FadeInSubScreen(data_020f18c8, x);
+                FadeInSubScreen(gModeMgr, x);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4430,10 +4430,10 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
         case 10: {
             s32 x = mStack[mStackTop--];
             if (b == 0) {
-                data_020f18c8->vfunc_60(mPartyIndex, x != 0 ? 1 : 0);
+                gModeMgr->vfunc_60(mPartyIndex, x != 0 ? 1 : 0);
                 return 1;
             }
-            if (data_020f18c8->vfunc_63(mPartyIndex) == 0) {
+            if (gModeMgr->vfunc_63(mPartyIndex) == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4466,7 +4466,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
         }
         case 14: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_62(mPartyIndex, x);
+            gModeMgr->vfunc_62(mPartyIndex, x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4559,12 +4559,12 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             if (y == -1) {
                 y = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax;
             }
-            data_020f18c8->vfunc_108(mPartyIndex, y, x != 0 ? 1 : 0);
+            gModeMgr->vfunc_108(mPartyIndex, y, x != 0 ? 1 : 0);
             mStack[++mStackTop] = 0;
             break;
         }
         case 25:
-            if (data_020f18c8->vfunc_109(mPartyIndex) == 0) {
+            if (gModeMgr->vfunc_109(mPartyIndex) == 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4574,12 +4574,12 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
 }
 
 void func_0209cf58(s32 a, s32 b, s32 c) {
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e590(3);
-    data_020f18c8->mUnk_08.func_0201e590(2);
-    data_020f18c8->mUnk_08.func_0201e584(6);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
     func_0204f5b4(GetMemberCharacter(&gGameData->mParties[a], 0)->mUnk_2f8);
-    data_020f18c8->vfunc_83(b, c);
+    gModeMgr->vfunc_83(b, c);
 }
 
 s32 ScriptThread::func_0209ced4(s32) {
@@ -4599,11 +4599,11 @@ s32 ScriptThread::func_0209ced4(s32) {
 
 s32 ScriptThread::func_0209cb24(s32) {
     s32 r5 = mStack[mStackTop--];
-    s32 v = data_020f18c8->vfunc_87();
+    s32 v = gModeMgr->vfunc_87();
     switch (r5) {
         case 0: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_84(x, 0);
+            gModeMgr->vfunc_84(x, 0);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4618,7 +4618,7 @@ s32 ScriptThread::func_0209cb24(s32) {
         }
         case 2: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_85(x);
+            gModeMgr->vfunc_85(x);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4639,24 +4639,24 @@ s32 ScriptThread::func_0209cb24(s32) {
             if (x == 0x270f) {
                 x = 0x11000;
             }
-            data_020f18c8->vfunc_82(x, 0);
+            gModeMgr->vfunc_82(x, 0);
             mStack[++mStackTop] = 0;
             break;
         }
         case 6:
-            data_020f18c8->vfunc_82(0xffff0000, 0);
+            gModeMgr->vfunc_82(0xffff0000, 0);
             mStack[++mStackTop] = 0;
             break;
         case 10: {
             s32 x = mStack[mStackTop--];
-            data_020f18c8->vfunc_82(0xffff0000, x);
+            gModeMgr->vfunc_82(0xffff0000, x);
             mStack[++mStackTop] = 0;
             break;
         }
         case 7: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            data_020f18c8->vfunc_84(x, y);
+            gModeMgr->vfunc_84(x, y);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4673,13 +4673,13 @@ s32 ScriptThread::func_0209cb24(s32) {
             if (x == -1) {
                 func_0209cf58(mPartyIndex, v, y);
             } else {
-                data_020f18c8->vfunc_84(x, y);
+                gModeMgr->vfunc_84(x, y);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 11:
-            data_020f18c8->mUnk_08.func_0201e6e4();
+            gModeMgr->mUnk_08.UnloadSoundGroupsFromKind2();
             mStack[++mStackTop] = 0;
             break;
         case 12: {
@@ -4798,7 +4798,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             break;
         case 4: {
             s32 x = mStack[mStackTop--];
-            UnkStruct_020f18c8 *modeMgr = data_020f18c8;
+            UnkStruct_020f18c8 *modeMgr = gModeMgr;
             modeMgr->vfunc_103(FindCharacter(gCharacterMgr, x));
             break;
         }
@@ -4845,7 +4845,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
                 GetLeadingClearedTrialCount(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
             break;
         case 4:
-            mStack[++mStackTop] = data_020f18c8->vfunc_65(mPartyIndex);
+            mStack[++mStackTop] = gModeMgr->vfunc_65(mPartyIndex);
             break;
         case 3: {
             Unk020346f0G request;
@@ -4853,13 +4853,13 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             request.mUnk_08 = mStack[mStackTop--] != 0 ? 1 : 0;
             request.mUnk_04 = mStack[mStackTop--];
             request.mUnk_09 =
-                OFFSET_PTR(TrialTableEntry, gTrialData->mUnk_0c, request.mUnk_04 * 40)->mUseEndEffect != 0 ? 1 : 0;
+                OFFSET_PTR(TrialTableEntry, gTrialData->mTable, request.mUnk_04 * 40)->mUseEndEffect != 0 ? 1 : 0;
             request.mUnk_0a = 0;
-            mStack[++mStackTop] = data_020f18c8->vfunc_55(&request);
+            mStack[++mStackTop] = gModeMgr->vfunc_55(&request);
             break;
         }
         case 5: {
-            Unk020346f0F *result = data_020f18c8->vfunc_56(mPartyIndex);
+            Unk020346f0F *result = gModeMgr->vfunc_56(mPartyIndex);
             if (result->mUnk_00 != 0) {
                 mStack[++mStackTop] = 1;
             } else if (result->mUnk_01 != 0) {
@@ -4870,7 +4870,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             break;
         }
         case 6:
-            if (data_020f18c8->vfunc_65(mPartyIndex) != 0) {
+            if (gModeMgr->vfunc_65(mPartyIndex) != 0) {
                 return 1;
             }
             mStack[++mStackTop] = 0;
@@ -4884,7 +4884,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 9: {
-            Unk020346f0F *result = data_020f18c8->vfunc_56(mPartyIndex);
+            Unk020346f0F *result = gModeMgr->vfunc_56(mPartyIndex);
             switch (mStack[mStackTop--]) {
                 case 0:
                     if (result->mUnk_02 == 0) {
@@ -4922,7 +4922,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
 s32 ScriptThread::ScriptRequestMission(s32) {
     s32 x = mStack[mStackTop--];
     s32 y = mStack[mStackTop--];
-    data_020f18c8->vfunc_2(y, x);
+    gModeMgr->vfunc_2(y, x);
     return 3;
 }
 
@@ -4930,7 +4930,7 @@ s32 ScriptThread::ScriptRequestCompe(s32) {
     s32 x = mStack[mStackTop--];
     mStackTop--;
     mStackTop--;
-    data_020f18c8->vfunc_19(mPartyIndex, x);
+    gModeMgr->vfunc_19(mPartyIndex, x);
     return 3;
 }
 
@@ -4955,7 +4955,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
     s32 i;
     switch (command) {
         case 0: {
-            Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
+            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mUnk_00;
@@ -4967,7 +4967,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 1: {
-            Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
+            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mUnk_04;
@@ -5016,11 +5016,11 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 4:
-            data_020f18c8->vfunc_20(mPartyIndex);
+            gModeMgr->vfunc_20(mPartyIndex);
             mStack[++mStackTop] = count;
             break;
         case 5: {
-            Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
+            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mUnk_01;
@@ -5032,7 +5032,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 6: {
-            Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
+            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mUnk_02;
@@ -5044,7 +5044,7 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 7: {
-            Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
+            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
                     s32 t = q->mUnk_08;
@@ -5307,10 +5307,10 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
         return;
     }
     UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
-    UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(partyIndex);
-    UnkStruct_020f18c8 *g = data_020f18c8;
+    UnkStruct_02053f40 *t = gModeMgr->vfunc_94(partyIndex);
+    UnkStruct_020f18c8 *g = gModeMgr;
     Unk02053e88A v = func_02053dd0(t, leader->mUnk_2f8);
-    UnkStruct_0201f3d0 request = g->vfunc_50(&v, 0);
+    CaptureRequest request = g->vfunc_50(&v, 0);
     request.mPartyIndex = partyIndex;
     request.mPokemonCount = entryCount;
     request.mUnk_14 = mgr->mUnk_458;
@@ -5360,20 +5360,20 @@ void RequestListedCapture(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
         s32 entry = mgr->mPokemonEntries[i];
         if ((entry & 0xff000000) == 0) {
             Unk02003260A *character = FindCharacter(gCharacterMgr, entry);
-            request.mPokemon.mUnk_00[i].mUnk_00 = character->vfunc_10();
+            request.mPokemon.mUnk_00[i].mSpecies = character->vfunc_10();
             request.mPokemon.mUnk_00[i].mUnk_09 = 1;
-            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mUnk_0c, character);
-            request.mPokemon.mUnk_00[i].mUnk_04 = character->vfunc_138();
+            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mHandle, character);
+            request.mPokemon.mUnk_00[i].mHeading = character->vfunc_138();
             request.mPokemon.mUnk_00[i].mUnk_08 = (character->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
         } else {
-            request.mPokemon.mUnk_00[i].mUnk_00 = entry & 0xffffff;
+            request.mPokemon.mUnk_00[i].mSpecies = entry & 0xffffff;
             request.mPokemon.mUnk_00[i].mUnk_09 = 0;
-            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mUnk_0c, NULL);
-            request.mPokemon.mUnk_00[i].mUnk_04 = 0x3244;
+            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mHandle, NULL);
+            request.mPokemon.mUnk_00[i].mHeading = 0x3244;
             request.mPokemon.mUnk_00[i].mUnk_08 = 0;
         }
     }
-    data_020f18c8->vfunc_53(&request);
+    gModeMgr->vfunc_53(&request);
     AddPokemonEntryOrReset(mgr, -1);
 }
 

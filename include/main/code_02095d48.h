@@ -6,8 +6,8 @@
 class ObjPlttVramMainMgr;
 class ObjPlttVramSubMgr;
 
-extern ObjPlttVramMainMgr *data_020f473c;
-extern ObjPlttVramSubMgr *data_020f4740;
+extern ObjPlttVramMainMgr *gObjPlttVramMainMgr;
+extern ObjPlttVramSubMgr *gObjPlttVramSubMgr;
 
 class ObjPlttVramMgrBase;
 

@@ -148,7 +148,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
                     break;
                 default:
                     if ((object->mUpdateFrames & 31) == 0) {
-                        if (data_020f18c8->vfunc_24(0) == 0) {
+                        if (gModeMgr->vfunc_24(0) == 0) {
                             object->SpawnTimeLimitEffect();
                         }
                     }

@@ -142,8 +142,8 @@ class ModeNameselect : public ModeNameselectInit {
 public:
     ModeNameselect();
     virtual ~ModeNameselect();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
     void func_ov005_020fbdbc(s32 a);
 
     /* 034 */ DataFileCache mUnk_34;

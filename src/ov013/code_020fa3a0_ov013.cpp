@@ -1718,13 +1718,13 @@ ModeCommuInit::ModeCommuInit() {
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();
     IC_InvalidateAll();
-    func_0201ef40(*this);
-    func_0201f0b4(*this, 3);
-    func_0201f074(*this, 4);
-    func_0201f114(*this, 8);
-    func_0201f094(*this, 0x10);
-    func_0201f0f4(*this, 0x60);
-    func_0201f054(*this, 0x100);
+    QueueClearVideoMemory(*this);
+    SetTexBank(*this, 3);
+    SetSubBgBank(*this, 4);
+    SetBgBank(*this, 8);
+    SetTexPlttBank(*this, 0x10);
+    SetObjBank(*this, 0x60);
+    SetSubObjBank(*this, 0x100);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
@@ -1760,10 +1760,10 @@ ModeCommuInit::ModeCommuInit() {
     SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000,
                       0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e584(3);
-    data_020f18c8->mUnk_08.func_0201e584(2);
-    data_020f18c8->mUnk_08.func_0201e584(0x46);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(2);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(0x46);
     SetIntrHandler(1, func_ov013_02104878);
     p = func_ov013_02104588_inline(::operator new(0x2c));
     data_ov013_021083e4 = p;
@@ -2092,14 +2092,14 @@ ModeCommu::~ModeCommu() {
     reg_G2S_DB_BLDCNT = 0;
     RemoveUnusedDataFiles(GetDataFileCache());
     SetIntrHandler(1, 0);
-    data_020f18c8->mUnk_14605 = 1;
-    data_020f18c8->mUnk_14604 = 1;
+    gModeMgr->mUnk_14605 = 1;
+    gModeMgr->mUnk_14604 = 1;
     DC_FlushAll();
     IC_InvalidateAll();
     FS_UnloadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
 }
 
-FactoryBase *ModeCommu::func_v118() {
+FactoryBase *ModeCommu::UpdateMode() {
     FactoryBase *r = 0;
     u16 c;
     u16 b;
@@ -2122,10 +2122,10 @@ FactoryBase *ModeCommu::func_v118() {
     }
     if (mUnk_bd88 != 0xffff0000) {
         if (mUnk_bd84 != 0xffff0000) {
-            func_v85(mUnk_bd8c);
+            StopCurrentSoundSeq(mUnk_bd8c);
             mUnk_bd84 = 0xffff0000;
-        } else if (data_020f18c8->mUnk_08.func_0201e4b4() == 0) {
-            func_v84(mUnk_bd88, 0);
+        } else if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+            StartSoundSeqById(mUnk_bd88, 0);
             mUnk_bd84 = mUnk_bd88;
             mUnk_bd88 = 0xffff0000;
         }
@@ -2193,7 +2193,7 @@ FactoryBase *ModeCommu::func_v118() {
     return r;
 }
 
-void ModeCommu::func_v119() {
+void ModeCommu::DrawMode() {
     if (mUnk_00ac.func_v0() != 0) {
         if (mUnk_bc34 != 0) {
             mUnk_bc34->func_ov013_02104b64();
@@ -3295,8 +3295,8 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
         case 0:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    data_020f18c8->mUnk_14605 = 0;
-                    data_020f18c8->mUnk_14604 = 0;
+                    gModeMgr->mUnk_14605 = 0;
+                    gModeMgr->mUnk_14604 = 0;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 16, 16);
                     mUnk_bd6b = 0;
                     if (mUnk_bd90 != 0) {
@@ -3449,14 +3449,14 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             if (mUnk_b600->mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
-                func_v85(60);
+                StopCurrentSoundSeq(60);
                 mUnk_bd6e = 11;
             }
             break;
         case 11:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    return data_020f18fc;
+                    return gFactoryModeTitle;
                 }
             }
             break;
@@ -3674,7 +3674,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
                 if (mUnk_bd80 == 0) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_bd6e = 21;
                 } else {
                     mUnk_bd6e = 3;
@@ -3731,8 +3731,8 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    func_0201e320(data_020f18c8, mUnk_bd34[mUnk_bd7c + mUnk_bd5c] + DELIVERY_MISSION_FIRST_ID);
-                    return data_020f18f8;
+                    SetupGameForMission(gModeMgr, mUnk_bd34[mUnk_bd7c + mUnk_bd5c] + DELIVERY_MISSION_FIRST_ID);
+                    return gFactoryModeField;
                 }
             }
             break;
@@ -3806,7 +3806,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
                 if (mUnk_bd80 == 0) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_009c.Stop(0);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
@@ -3819,7 +3819,7 @@ FactoryBase *ModeCommu::func_ov013_020fe7e4(s32 b, s32 c) {
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    return data_020f18fc;
+                    return gFactoryModeTitle;
                 }
             }
             break;
@@ -3881,7 +3881,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
                 if (mUnk_bd80 == 1) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
                     StopBeaconDownload();
@@ -3913,7 +3913,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
                 if (mUnk_bd80 == 0) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
                     StopBeaconDownload();
@@ -3925,7 +3925,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    return data_020f18fc;
+                    return gFactoryModeTitle;
                 }
             }
             break;
@@ -4006,7 +4006,7 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
                     mUnk_009c.Stop(0);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_bd6e = 21;
                     mUnk_b618->func_ov013_02106eb8(0);
                     StopBeaconDownload();
@@ -4018,7 +4018,7 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    return data_020f18fc;
+                    return gFactoryModeTitle;
                 }
             }
             break;
@@ -4071,8 +4071,8 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
         case 1:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    data_020f18c8->mUnk_14605 = 0;
-                    data_020f18c8->mUnk_14604 = 0;
+                    gModeMgr->mUnk_14605 = 0;
+                    gModeMgr->mUnk_14604 = 0;
                     mUnk_bd6e = 4;
                 }
             }
@@ -4117,7 +4117,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 if (mUnk_bd80 == 1) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_bd6e = 21;
                 } else {
                     mUnk_bd6e = 9;
@@ -4151,7 +4151,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 if (mUnk_bd80 == 0) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_bd6e = 21;
                 } else {
                     mUnk_bd6e = 3;
@@ -4161,7 +4161,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    return data_020f18fc;
+                    return gFactoryModeTitle;
                 }
             }
             break;
@@ -4216,7 +4216,7 @@ FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
                 if (mUnk_bd80 == 0) {
                     StartMainFadeToBlack(this, 60);
                     StartSubFadeToBlack(this, 60);
-                    func_v85(60);
+                    StopCurrentSoundSeq(60);
                     mUnk_bd6e = 21;
                 } else {
                     mUnk_bd6e = 3;
@@ -4226,7 +4226,7 @@ FactoryBase *ModeCommu::func_ov013_020fdb10(s32 b, s32 c) {
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    return data_020f18fc;
+                    return gFactoryModeTitle;
                 }
             }
             break;
@@ -4419,14 +4419,14 @@ FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
             if (mUnk_b600->mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
-                func_v85(60);
+                StopCurrentSoundSeq(60);
                 mUnk_bd6e = 21;
             }
             break;
         case 21:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    return data_020f18fc;
+                    return gFactoryModeTitle;
                 }
             }
             break;
@@ -5376,13 +5376,13 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                         func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
-                        func_v85(60);
+                        StopCurrentSoundSeq(60);
                         mUnk_bd6e = 21;
                     } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                         mUnk_008c.Play(0x20);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
-                        func_v85(60);
+                        StopCurrentSoundSeq(60);
                         mUnk_bd6e = 21;
                     }
                 }
@@ -5399,7 +5399,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
             if (mUnk_b600->mPressTimer == 0) {
                 if (IsMainScreenFadeDone(this)) {
                     if (IsSubScreenFadeDone(this)) {
-                        return data_020f18fc;
+                        return gFactoryModeTitle;
                     }
                 }
             }
@@ -5684,7 +5684,7 @@ void ModeCommu::func_ov013_020faf54() {
     }
     StartMainFadeToBlack(this, 60);
     StartSubFadeToBlack(this, 60);
-    func_v85(60);
+    StopCurrentSoundSeq(60);
     func_ov013_020fafb4(10);
 }
 

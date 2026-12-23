@@ -184,7 +184,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             velocity->y = velocity->y + 0x800;
             AddHeadingStep(velocity, speed, mHeading);
             if (HasRisenOutOfView(this) != 0) {
-                data_020f18c8->vfunc_79(0);
+                gModeMgr->vfunc_79(0);
                 if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
                     func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
                 }
@@ -438,7 +438,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
             if (gMapMgr->mUnk_6f2c != NULL) {
                 gMapMgr->mUnk_6f2c->vfunc_63();
             }
-            data_020f18c8->vfunc_79(0);
+            gModeMgr->vfunc_79(0);
             if (gMapMgr->mUnk_6f2c != NULL && gMapMgr->mUnk_6f2c->mUnk_19e8 != NULL) {
                 func_020273bc(gMapMgr->mUnk_6f2c->mUnk_19e8, 0, 0, 0);
             }

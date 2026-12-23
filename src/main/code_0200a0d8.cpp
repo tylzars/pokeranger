@@ -131,7 +131,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         mUnk_4a9 = 1;
     }
     if (mUnk_464 != 0 && mUnk_48c == 1) {
-        data_020f18c8->vfunc_104(0);
+        gModeMgr->vfunc_104(0);
     }
     if (ShouldSkipUpdate(this) != 0) {
         return;

@@ -63,16 +63,16 @@ public:
 
 class Com {
 public:
-    Com(s32 a) : mUnk_04(a) {}
-    virtual s32 func_v0(u32 step, Vec3 *point) = 0;
+    Com(s32 a) : mFrameCount(a) {}
+    virtual s32 AdvancePen(u32 step, Vec3 *point) = 0;
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mFrameCount;
 };
 
 class ComDebug : public Com {
 public:
     ComDebug(s32 a, const char *const &b) : Com(a), mLabel(b) {}
-    virtual s32 func_v0(u32 step, Vec3 *point) {
+    virtual s32 AdvancePen(u32 step, Vec3 *point) {
         gDemoPenDebugFrames = gDemoPenScriptFrames;
         return 1;
     }
@@ -86,9 +86,9 @@ public:
 class ComWait : public Com {
 public:
     ComWait(s32 a, s32 b) : Com(a), mPenState(b) {}
-    virtual s32 func_v0(u32 step, Vec3 *point) {
+    virtual s32 AdvancePen(u32 step, Vec3 *point) {
         point->z = mPenState;
-        if (step >= mUnk_04) {
+        if (step >= mFrameCount) {
             return 1;
         }
         return 0;
@@ -103,7 +103,7 @@ public:
 class ComLinear : public Com {
 public:
     ComLinear(s32 a, s32 b, s32 c, s32 d) : Com(a), mPenState(b), mEndX(c), mEndY(d) {}
-    virtual s32 func_v0(u32 step, Vec3 *point);
+    virtual s32 AdvancePen(u32 step, Vec3 *point);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
@@ -119,7 +119,7 @@ class ComArc : public Com {
 public:
     ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
         : Com(a), mPenState(b), mCenterX(c), mCenterY(d), mInnerRadius(e), mInnerSweep(f), mOuterSweep(g) {}
-    virtual s32 func_v0(u32 step, Vec3 *point);
+    virtual s32 AdvancePen(u32 step, Vec3 *point);
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
@@ -179,7 +179,7 @@ public:
     /* 58 */ s32 mCommandFrames;
     /* 5c */ DemoPenPoint mPoint;
     /* 68 */ HSN::HeapExpBuf mHeap;
-    /* a0 */ Unk020a9b4cA mCommands;
+    /* a0 */ PtrTable mCommands;
     /* ac */ Unk020aef18D mCurrentCommand;
 };
 
@@ -198,7 +198,7 @@ void DemoPenScript::UpdateDemoPenScript() {
     current = &mCurrentCommand;
     for (;;) {
         command = mCurrentCommand.mUnk_00;
-        if ((*command)->func_v0(mCommandFrames++, &mPoint) == 0) {
+        if ((*command)->AdvancePen(mCommandFrames++, &mPoint) == 0) {
             break;
         }
         end = mCommands.mUnk_00 + mCommands.mUnk_04;
@@ -283,24 +283,24 @@ BOOL Unk020aef18C::IsDemoPenHandleFinished() {
     return FALSE;
 }
 
-s32 ComLinear::func_v0(u32 step, Vec3 *point) {
+s32 ComLinear::AdvancePen(u32 step, Vec3 *point) {
     s32 ratio;
     if (step == 0) {
         mStartX = point->x;
         mStartY = point->y;
     } else {
-        ratio = DivideFixed(step << 12, mUnk_04 << 12);
+        ratio = DivideFixed(step << 12, mFrameCount << 12);
         point->x = ComputeLinearBlend(mStartX, mEndX, ratio);
         point->y = ComputeLinearBlend(mStartY, mEndY, ratio);
     }
     point->z = mPenState;
-    if (step >= mUnk_04) {
+    if (step >= mFrameCount) {
         return 1;
     }
     return 0;
 }
 
-s32 ComArc::func_v0(u32 step, Vec3 *point) {
+s32 ComArc::AdvancePen(u32 step, Vec3 *point) {
     s32 offsetX;
     s32 offsetY;
     s64 ratio;
@@ -315,7 +315,7 @@ s32 ComArc::func_v0(u32 step, Vec3 *point) {
             FROM_FIXED12(FX_Sqrt(MUL_FIXED12_ROUNDED(offsetX, offsetX) + MUL_FIXED12_ROUNDED(offsetY, offsetY)));
         mStartAngle = FX_Atan2Idx(offsetY, offsetX) >> 4;
     } else {
-        ratio = DivideFixed(step << 12, mUnk_04 << 12);
+        ratio = DivideFixed(step << 12, mFrameCount << 12);
         angle = mStartAngle + MUL_FIXED12_ROUNDED(mInnerSweep, ratio);
         tableAngle = ((angle << 4) & 0xffff) >> 4;
         cosine = gSinCosTable[tableAngle * 2 + 1];
@@ -330,13 +330,13 @@ s32 ComArc::func_v0(u32 step, Vec3 *point) {
         point->y += MUL_FIXED12_ROUNDED(sine, mStartDistance - mInnerRadius);
     }
     point->z = mPenState;
-    if (step >= mUnk_04) {
+    if (step >= mFrameCount) {
         return 1;
     }
     return 0;
 }
 
-void AddHayateDemo(void *pen, Unk020a9b4cA *list) {
+void AddHayateDemo(void *pen, PtrTable *list) {
     HeapSettingsScope s;
     list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
     list->AddCom(new ComDebug(0, "HAYATE_30"));
@@ -394,7 +394,7 @@ void AddHayateDemo(void *pen, Unk020a9b4cA *list) {
     list->AddCom(new ComDebug(0, "HAYATE_42"));
 }
 
-void AddHeroineDemo(void *pen, Unk020a9b4cA *list) {
+void AddHeroineDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
     list->AddCom(new ComDebug(0, "HIROINE_HIRO_04"));
     list->AddCom(new ComWait(90, DEMO_PEN_HIDDEN));
@@ -428,7 +428,7 @@ void AddHeroineDemo(void *pen, Unk020a9b4cA *list) {
     list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
 }
 
-void AddDoctor20Demo(void *pen, Unk020a9b4cA *list) {
+void AddDoctor20Demo(void *pen, PtrTable *list) {
     list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
     list->AddCom(new ComDebug(0, "DOCTOR_20"));
     list->AddCom(new ComLinear(120, DEMO_PEN_HIDDEN, 64, 180));
@@ -499,7 +499,7 @@ void AddDoctor20Demo(void *pen, Unk020a9b4cA *list) {
     list->AddCom(new ComWait(120, DEMO_PEN_HIDDEN));
 }
 
-void AddDoctor48Demo(void *pen, Unk020a9b4cA *list) {
+void AddDoctor48Demo(void *pen, PtrTable *list) {
     list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 64, 180));
     list->AddCom(new ComDebug(0, "DOCTOR_48"));
     list->AddCom(new ComWait(10, DEMO_PEN_HIDDEN));
@@ -566,31 +566,31 @@ void AddDoctor48Demo(void *pen, Unk020a9b4cA *list) {
     list->AddCom(new ComDebug(0, "DOCTOR_62"));
 }
 
-void AddTapDemo(void *pen, Unk020a9b4cA *list) {
+void AddTapDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComLinear(1, DEMO_PEN_HIDDEN, 107, 116));
     list->AddCom(new ComWait(59, DEMO_PEN_UP));
     list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
 }
 
-void AddArcDemo(void *pen, Unk020a9b4cA *list) {
+void AddArcDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
     list->AddCom(new ComArc(40, DEMO_PEN_DOWN, 50, 70, 0, 0, -850));
     list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
 }
 
-void AddHoldDemo(void *pen, Unk020a9b4cA *list) {
+void AddHoldDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComLinear(1, DEMO_PEN_DOWN, 104, 25));
     list->AddCom(new ComWait(119, DEMO_PEN_DOWN));
 }
 
-void AddTapAndLiftDemo(void *pen, Unk020a9b4cA *list) {
+void AddTapAndLiftDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 104, 25));
     list->AddCom(new ComWait(30, DEMO_PEN_UP));
     list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
     list->AddCom(new ComWait(30, DEMO_PEN_UP));
 }
 
-void AddGlideDemo(void *pen, Unk020a9b4cA *list) {
+void AddGlideDemo(void *pen, PtrTable *list) {
     list->AddCom(new ComLinear(1, DEMO_PEN_UP, 104, 25));
     list->AddCom(new ComLinear(59, DEMO_PEN_UP, 54, 100));
     list->AddCom(new ComWait(30, DEMO_PEN_DOWN));

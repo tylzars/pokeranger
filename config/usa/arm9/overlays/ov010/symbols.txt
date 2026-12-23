@@ -1,5 +1,5 @@
-_ZN13ModeCopyright9func_v119Ev kind:function(thumb,size=0x74) addr:0x020fa3a0
-_ZN13ModeCopyright9func_v118Ev kind:function(thumb,size=0x98) addr:0x020fa414
+_ZN13ModeCopyright8DrawModeEv kind:function(thumb,size=0x74) addr:0x020fa3a0
+_ZN13ModeCopyright10UpdateModeEv kind:function(thumb,size=0x98) addr:0x020fa414
 _ZN13ModeCopyrightD0Ev kind:function(thumb,size=0x54) addr:0x020fa4ac
 _ZN13ModeCopyrightD1Ev kind:function(thumb,size=0x4c) addr:0x020fa500
 _ZN13ModeCopyrightC1Ev kind:function(thumb,size=0x25c) addr:0x020fa54c

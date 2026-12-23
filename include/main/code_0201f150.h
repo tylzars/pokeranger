@@ -6,7 +6,7 @@
 #include "main/code_02003260G.h"
 
 class UnkStruct_020f18c8;
-class UnkStruct_0201f3d0;
+class CaptureRequest;
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 extern "C" char SDK_OVERLAY_OV001_ID[];
@@ -23,33 +23,33 @@ extern "C" char SDK_OVERLAY_OV013_ID[];
 extern "C" char SDK_OVERLAY_OV014_ID[];
 extern "C" char SDK_OVERLAY_OV015_ID[];
 
-void func_0201f150(UnkStruct_020f18c8 *a, FactoryBase *b);
-void func_0201f158(UnkStruct_020f18c8 *a, FactoryBase *b);
-void func_0201f15c(UnkStruct_020f18c8 *a);
-UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a);
+void RequestFirstFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory);
+void RequestNextFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory);
+void CreateModeFactories(UnkStruct_020f18c8 *modeMgr);
+CaptureRequest *ConstructCaptureRequest(CaptureRequest *request);
 
-struct Unk0201f3d0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct CaptureRequestEntry {
+    /* 00 */ s32 mSpecies;
+    /* 04 */ s32 mHeading;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
-    /* 0c */ CharacterHandle mUnk_0c;
+    /* 0c */ CharacterHandle mHandle;
 };
 
 struct Unk020fb90cI {
-    /* 00 */ Unk0201f3d0B mUnk_00[8];
+    /* 00 */ CaptureRequestEntry mUnk_00[8];
 };
 
-class UnkStruct_0201f3d0 {
+class CaptureRequest {
 public:
-    UnkStruct_0201f3d0();
-    UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a);
+    CaptureRequest();
+    CaptureRequest(const CaptureRequest &a);
 
     /* 00 */ s16 mPartyIndex;
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mPokemonCount;
-    /* 08 */ Vec3 mUnk_08;
+    /* 08 */ Vec3 mPosX;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -68,6 +68,6 @@ public:
     /* 30 */ Unk020fb90cI mPokemon;
 };
 
-inline UnkStruct_0201f3d0::UnkStruct_0201f3d0() {
-    func_0201f4d4(this);
+inline CaptureRequest::CaptureRequest() {
+    ConstructCaptureRequest(this);
 }

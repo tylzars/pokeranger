@@ -47,9 +47,9 @@ inline s32 RengerNet::func_v2() {
 }
 
 ModeSaveCompleteInit::ModeSaveCompleteInit() {
-    func_0201ef40(*this);
-    func_0201f114(*this, 1);
-    func_0201f0f4(*this, 2);
+    QueueClearVideoMemory(*this);
+    SetBgBank(*this, 1);
+    SetObjBank(*this, 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     QueueCallThreeArgs(gCallQueue, 39, 1, 0, 1);
@@ -158,7 +158,7 @@ s32 Saving::func_v2() {
             return 1;
         }
         if (mUnk_08 == 0x15e) {
-            data_020f18c8->vfunc_85(0);
+            gModeMgr->vfunc_85(0);
         }
     }
     mUnk_08++;
@@ -199,7 +199,7 @@ inline Saving::Saving(GameData *a) : mUnk_04(0), mUnk_05(0), mUnk_08(0) {
     Unk020fa3a0 *t = &mUnk_0c;
     func_ov009_020fa558_inline(t, 0x012e0003);
     mUnk_10 = a;
-    data_020f18c8->vfunc_84(0x0031104f, 0);
+    gModeMgr->vfunc_84(0x0031104f, 0);
 }
 
 inline Error::Error(s32 a) : mUnk_04(0) {
@@ -215,7 +215,7 @@ inline SaveDialog1::SaveDialog1(s32 a) : SaveDialog(a) {}
 
 inline SaveDialog0::SaveDialog0(s32 a) : SaveDialog(a) {}
 
-FactoryBase *ModeSaveComplete::func_v118() {
+FactoryBase *ModeSaveComplete::UpdateMode() {
     func_02098b48(data_020f4754);
     if (mUnk_e4B == 0) {
         if (IsRengerNetUnlocked(gGameData) == 0) {
@@ -260,7 +260,7 @@ FactoryBase *ModeSaveComplete::func_v118() {
             u8 b = dynamic_cast<SaveDialog2 *>(mUnk_e4B)->mUnk_0c.mUnk_00;
             delete mUnk_e4B;
             if (b != 0) {
-                return data_020f18fc;
+                return gFactoryModeTitle;
             }
             mUnk_e4B = new SaveDialog0(0x012e001d);
         } else if (dynamic_cast<Saving *>(mUnk_e4B) != 0) {
@@ -269,17 +269,17 @@ FactoryBase *ModeSaveComplete::func_v118() {
             if (b != 0) {
                 mUnk_e4B = new Error(0x012e0069);
             } else {
-                return data_020f18fc;
+                return gFactoryModeTitle;
             }
         } else if (dynamic_cast<Error *>(mUnk_e4B) != 0) {
             delete mUnk_e4B;
-            return data_020f18fc;
+            return gFactoryModeTitle;
         }
     }
     return 0;
 }
 
-void ModeSaveComplete::func_v119() {
+void ModeSaveComplete::DrawMode() {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_COLOR = 0;
     reg_G3_BEGIN_VTXS = 1;
@@ -292,5 +292,5 @@ void ModeSaveComplete::func_v119() {
 }
 
 inline Saving::~Saving() {
-    data_020f18c8->vfunc_85(0);
+    gModeMgr->vfunc_85(0);
 }

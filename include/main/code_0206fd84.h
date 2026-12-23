@@ -1005,9 +1005,9 @@ public:
 };
 
 struct Unk020f4754;
-struct Unk020f4fbc;
+struct TrialData;
 
-extern Unk020f4fbc *gTrialData;
+extern TrialData *gTrialData;
 
 class MenuMission : public MenuMissionQuestBase {
 public:

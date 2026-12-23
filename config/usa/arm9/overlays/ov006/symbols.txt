@@ -1,6 +1,6 @@
 _Z16ModeLetterVBlankv kind:function(thumb,size=0x44) addr:0x020fa3a0
-_ZN10ModeLetter9func_v119Ev kind:function(thumb,size=0x148) addr:0x020fa3e4
-_ZN10ModeLetter9func_v118Ev kind:function(thumb,size=0x208) addr:0x020fa52c
+_ZN10ModeLetter8DrawModeEv kind:function(thumb,size=0x148) addr:0x020fa3e4
+_ZN10ModeLetter10UpdateModeEv kind:function(thumb,size=0x208) addr:0x020fa52c
 _ZN10ModeLetterD0Ev kind:function(thumb,size=0x68) addr:0x020fa734
 _ZN10ModeLetterD1Ev kind:function(thumb,size=0x64) addr:0x020fa79c
 _ZN10ModeLetterC1Ev kind:function(thumb,size=0x45c) addr:0x020fa800

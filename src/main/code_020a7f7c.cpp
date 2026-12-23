@@ -54,7 +54,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     }
                 } else if (command->mVariant == 52) {
                     if (command->mArg2 > 0) {
-                        trial->mSpawnGroup = gTrialData->mUnk_14 + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
+                        trial->mSpawnGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mSpawnTimer = 0;
                         trial->mSpawnInterval = command->mArg2;
                     } else {
@@ -62,7 +62,7 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                     }
                 } else if (command->mVariant == 37) {
                     if (command->mArg2 > 0) {
-                        trial->mExtraGroup = gTrialData->mUnk_14 + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
+                        trial->mExtraGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mExtraInterval = command->mArg2;
                         trial->mExtraRemaining = command->mArg3;
                     } else {

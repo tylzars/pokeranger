@@ -1,6 +1,6 @@
-_ZN15ModeCheckSystem9func_v119Ev kind:function(thumb,size=0x2) addr:0x020fa3a0
+_ZN15ModeCheckSystem8DrawModeEv kind:function(thumb,size=0x2) addr:0x020fa3a0
 _ZN15ModeCheckSystem15LoadSaveBlackBgEv kind:function(thumb,size=0xe0) addr:0x020fa3a4
-_ZN15ModeCheckSystem9func_v118Ev kind:function(thumb,size=0x5f4) addr:0x020fa484
+_ZN15ModeCheckSystem10UpdateModeEv kind:function(thumb,size=0x5f4) addr:0x020fa484
 _ZN15ModeCheckSystemD0Ev kind:function(thumb,size=0x118) addr:0x020faa78
 _ZN15ModeCheckSystemD1Ev kind:function(thumb,size=0x114) addr:0x020fab90
 _ZN15ModeCheckSystemC1Ev kind:function(thumb,size=0xec) addr:0x020faca4

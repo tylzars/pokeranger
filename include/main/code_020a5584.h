@@ -60,16 +60,16 @@ public:
 };
 
 struct WazaSound;
-struct Unk020f4fb0;
+struct MicrophoneHistory;
 
 s32 FindNearestPlayerIndex(Vec3 *position, s32 range);
-u8 GetMicrophoneHistoryValue(Unk020f4fb0 *history, u8 *values, s32 offset);
-void RefreshMicrophoneStats(Unk020f4fb0 *history);
-BOOL IsMicrophoneLoud(Unk020f4fb0 *history, u32 strength);
-void UpdateMicrophoneHistory(Unk020f4fb0 *history);
-Unk020f4fb0 *ReleaseMicrophoneHistory(Unk020f4fb0 *history);
-Unk020f4fb0 *InitMicrophoneHistory(Unk020f4fb0 *history);
+u8 GetMicrophoneHistoryValue(MicrophoneHistory *history, u8 *values, s32 offset);
+void RefreshMicrophoneStats(MicrophoneHistory *history);
+BOOL IsMicrophoneLoud(MicrophoneHistory *history, u32 strength);
+void UpdateMicrophoneHistory(MicrophoneHistory *history);
+MicrophoneHistory *ReleaseMicrophoneHistory(MicrophoneHistory *history);
+MicrophoneHistory *InitMicrophoneHistory(MicrophoneHistory *history);
 void func_020a5b90(u32 taggedId);
 void SetWazaVolume(WazaSound *waza, s32 volume);
 
-extern Unk020f4fb0 *gMicrophoneHistory;
+extern MicrophoneHistory *gMicrophoneHistory;

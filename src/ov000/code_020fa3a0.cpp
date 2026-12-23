@@ -148,11 +148,11 @@ void ModeTitleVBlank() {
 
 ModeTitleInit::ModeTitleInit() {
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x20, -16);
-    func_0201ef40(*this);
-    func_0201f0b4(*this, 3);
-    func_0201f074(*this, 4);
-    func_0201f094(*this, 0x70);
-    func_0201f054(*this, 0x100);
+    QueueClearVideoMemory(*this);
+    SetTexBank(*this, 3);
+    SetSubBgBank(*this, 4);
+    SetTexPlttBank(*this, 0x70);
+    SetSubObjBank(*this, 0x100);
     func_02020114(this, 0x11);
     func_020200cc(this, 0);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 4, 1);
@@ -193,11 +193,11 @@ inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
 ModeTitle::ModeTitle() : mUnk_15c(0x20000), mMenu(0), mTargetVolume(-1), mVolumeFadeTimer(0) {
     SetMenu(30, TRUE);
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e590(3);
-    data_020f18c8->mUnk_08.func_0201e590(2);
-    data_020f18c8->mUnk_08.func_0201e584(6);
-    data_020f18c8->mUnk_08.func_0201e54c(4);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
+    gModeMgr->mUnk_08.LoadKind3SoundGroup(4);
     FadeInMainScreen(this, 60);
     gModeTitle = this;
 }
@@ -206,10 +206,10 @@ ModeTitle::~ModeTitle() {
     SetIntrHandler(1, NULL);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2S_DB_BLDCNT = 0;
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e590(3);
-    data_020f18c8->mUnk_08.func_0201e590(2);
-    data_020f18c8->mUnk_08.func_0201e584(6);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
     if (mMenu != NULL) {
         delete mMenu;
         mMenu = NULL;
@@ -217,7 +217,7 @@ ModeTitle::~ModeTitle() {
     RemoveUnusedDataFiles(GetDataFileCache());
 }
 
-FactoryBase *ModeTitle::func_v118() {
+FactoryBase *ModeTitle::UpdateMode() {
     s32 nextMenu;
     s32 menu;
     mAnimation.Update();
@@ -234,11 +234,11 @@ FactoryBase *ModeTitle::func_v118() {
                 case FILE_CHOICE_SET_UP:
                     break;
                 case FILE_CHOICE_CONTINUE:
-                    return data_020f18f8;
+                    return gFactoryModeField;
                 case FILE_CHOICE_NEW_GAME:
-                    return data_020f18ec;
+                    return gFactoryModeLetter;
                 case FILE_CHOICE_COMMU:
-                    return data_020f18d0;
+                    return gFactoryModeCommu;
             }
         } else {
             SetMenu(nextMenu, FALSE);
@@ -248,7 +248,7 @@ FactoryBase *ModeTitle::func_v118() {
     return 0;
 }
 
-void ModeTitle::func_v119() {
+void ModeTitle::DrawMode() {
     mAnimation.Draw();
 }
 
@@ -550,7 +550,7 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             if (mSaveResult == 4) {
-                data_020f18c8->mUnk_14604 = 0;
+                gModeMgr->mUnk_14604 = 0;
                 break;
             }
             if (IsMessageWindowBusy(6) != 0) {

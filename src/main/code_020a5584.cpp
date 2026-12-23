@@ -52,7 +52,7 @@
 #pragma thumb on
 
 StreamSound *gStreamSound;
-Unk020f4fb0 *gMicrophoneHistory;
+MicrophoneHistory *gMicrophoneHistory;
 
 static inline s32 func_020a56b8_inline(RandomState *r, u32 n) {
     u32 a;
@@ -88,7 +88,7 @@ void func_020a5b90(u32 taggedId) {
             handle.HSN::FgmHandle::Play(taggedId & 0xffff0fff);
             break;
         case 0x1000:
-            data_020f18c8->vfunc_84(taggedId & 0xffff0fff, 0);
+            gModeMgr->vfunc_84(taggedId & 0xffff0fff, 0);
             break;
         case 0x2000:
             PlayWazaSound(gWazaSound, taggedId & 0xffff0fff);
@@ -96,44 +96,44 @@ void func_020a5b90(u32 taggedId) {
     }
 }
 
-Unk020f4fb0 *InitMicrophoneHistory(Unk020f4fb0 *history) {
+MicrophoneHistory *InitMicrophoneHistory(MicrophoneHistory *history) {
     s32 i;
-    history->mUnk_40 = 0;
-    history->mUnk_44 = 0;
-    history->mUnk_48 = 0;
-    history->mUnk_4c = FALSE;
-    history->mUnk_4d = FALSE;
+    history->mWriteIndex = 0;
+    history->mLevelSum = 0;
+    history->mPeakLevel = 0;
+    history->mSumsValid = FALSE;
+    history->mMicrophoneDisabled = FALSE;
     gMicrophoneHistory = history;
-    history->mUnk_3c = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
+    history->mLastQueryVBlank = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
     for (i = 0; i < 30; i++) {
-        history->mUnk_00[i] = 0;
-        history->mUnk_1e[i] = 0;
+        history->mLevels[i] = 0;
+        history->mLevelChanges[i] = 0;
     }
     SetMicrophoneEnabled(gMicrophone, TRUE);
     return history;
 }
 
-Unk020f4fb0 *ReleaseMicrophoneHistory(Unk020f4fb0 *history) {
+MicrophoneHistory *ReleaseMicrophoneHistory(MicrophoneHistory *history) {
     SetMicrophoneEnabled(gMicrophone, FALSE);
     gMicrophoneHistory = NULL;
     return history;
 }
 
 // Sample the microphone into the level and change rings.
-void UpdateMicrophoneHistory(Unk020f4fb0 *history) {
+void UpdateMicrophoneHistory(MicrophoneHistory *history) {
     u32 sample;
-    if (((OSSystemWork *) 0x027ffc00)->mVblankCount - history->mUnk_3c > 600) {
-        if (history->mUnk_4d == 0) {
+    if (((OSSystemWork *) 0x027ffc00)->mVblankCount - history->mLastQueryVBlank > 600) {
+        if (history->mMicrophoneDisabled == 0) {
             SetMicrophoneEnabled(gMicrophone, FALSE);
-            history->mUnk_4d = TRUE;
+            history->mMicrophoneDisabled = TRUE;
         }
-    } else if (history->mUnk_4d == 1) {
+    } else if (history->mMicrophoneDisabled == 1) {
         SetMicrophoneEnabled(gMicrophone, TRUE);
-        history->mUnk_4d = FALSE;
+        history->mMicrophoneDisabled = FALSE;
     }
-    if (history->mUnk_4d != 0) {
-        history->mUnk_00[history->mUnk_40] = 0;
-        history->mUnk_1e[history->mUnk_40] = 0;
+    if (history->mMicrophoneDisabled != 0) {
+        history->mLevels[history->mWriteIndex] = 0;
+        history->mLevelChanges[history->mWriteIndex] = 0;
     } else {
         u8 previousLevel;
         u32 threshold;
@@ -141,7 +141,7 @@ void UpdateMicrophoneHistory(Unk020f4fb0 *history) {
         s32 change;
         s32 amplitude;
         sample = SampleMicrophone(gMicrophone);
-        previousLevel = GetMicrophoneHistoryValue(history, history->mUnk_00, -1);
+        previousLevel = GetMicrophoneHistoryValue(history, history->mLevels, -1);
         if (previousLevel > 2) {
             threshold = 1;
         } else {
@@ -155,51 +155,51 @@ void UpdateMicrophoneHistory(Unk020f4fb0 *history) {
         if (level < threshold) {
             level = 0;
         }
-        history->mUnk_00[history->mUnk_40] = level;
+        history->mLevels[history->mWriteIndex] = level;
         change = level - previousLevel;
         if (change < 0) {
             change = -change;
         }
-        history->mUnk_1e[history->mUnk_40] = change;
+        history->mLevelChanges[history->mWriteIndex] = change;
     }
-    history->mUnk_40 = history->mUnk_40 + 1;
-    if (history->mUnk_40 >= 30) {
-        history->mUnk_40 = 0;
+    history->mWriteIndex = history->mWriteIndex + 1;
+    if (history->mWriteIndex >= 30) {
+        history->mWriteIndex = 0;
     }
-    history->mUnk_4c = FALSE;
+    history->mSumsValid = FALSE;
 }
 
 // Peak level and level total both pass limits that grow with strength.
-BOOL IsMicrophoneLoud(Unk020f4fb0 *history, u32 strength) {
-    history->mUnk_3c = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
+BOOL IsMicrophoneLoud(MicrophoneHistory *history, u32 strength) {
+    history->mLastQueryVBlank = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
     RefreshMicrophoneStats(history);
     if (strength > 100) {
         strength = 100;
     }
-    if ((strength >> 2) + 4 <= history->mUnk_48 && ((strength >> 1) + 1) * 15 <= history->mUnk_44) {
+    if ((strength >> 2) + 4 <= history->mPeakLevel && ((strength >> 1) + 1) * 15 <= history->mLevelSum) {
         return TRUE;
     }
     return FALSE;
 }
 
-void RefreshMicrophoneStats(Unk020f4fb0 *history) {
-    if (history->mUnk_4c == 0) {
+void RefreshMicrophoneStats(MicrophoneHistory *history) {
+    if (history->mSumsValid == 0) {
         u32 i;
-        history->mUnk_48 = 0;
-        history->mUnk_44 = 0;
+        history->mPeakLevel = 0;
+        history->mLevelSum = 0;
         for (i = 0; i < 30; i++) {
-            if (history->mUnk_48 < history->mUnk_00[i]) {
-                history->mUnk_48 = history->mUnk_00[i];
+            if (history->mPeakLevel < history->mLevels[i]) {
+                history->mPeakLevel = history->mLevels[i];
             }
-            history->mUnk_44 += history->mUnk_00[i];
+            history->mLevelSum += history->mLevels[i];
         }
-        history->mUnk_4c = TRUE;
+        history->mSumsValid = TRUE;
     }
 }
 
 // Ring entry at an offset from the write index.
-u8 GetMicrophoneHistoryValue(Unk020f4fb0 *history, u8 *values, s32 offset) {
-    s32 index = history->mUnk_40 + offset;
+u8 GetMicrophoneHistoryValue(MicrophoneHistory *history, u8 *values, s32 offset) {
+    s32 index = history->mWriteIndex + offset;
     if (index > 30) {
         while (index > 30) {
             index -= 30;

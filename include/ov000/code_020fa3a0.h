@@ -121,8 +121,8 @@ class ModeTitle : public ModeTitleInit {
 public:
     ModeTitle();
     virtual ~ModeTitle();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
     void UpdateVolumeFade();
     void FadeVolume(s32 a, s32 b);
     void SetMenu(s32 a, s32 b);

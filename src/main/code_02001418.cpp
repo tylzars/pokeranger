@@ -58,15 +58,15 @@ s32 func_020014c0(Game *c) {
     a[5] = a[2];
     UpdateDemoPen(gInputMgr);
     UpdateInputStates(gInputMgr, 30, a, &a[3]);
-    func_0201e8d0(data_020f18c8);
+    Update(gModeMgr);
     return 0;
 }
 
-void Mode::func_v119() {}
+void Mode::DrawMode() {}
 
 void func_02001494(Game *a) {
-    if (a->mModeMgr.mUnk_00064 != 0) {
-        a->mModeMgr.mUnk_00064->func_v119();
+    if (a->mModeMgr.mCurrentMode != 0) {
+        a->mModeMgr.mCurrentMode->DrawMode();
     }
     func_0201f8d4(&a->mModeMgr);
 }
@@ -77,7 +77,7 @@ s32 func_02001464(Game *a) {
             return 0;
         }
     }
-    if (a->mModeMgr.mUnk_14604 == 0) {
+    if (a->mModeMgr.mResetEnabled == 0) {
         return 0;
     }
     return 1;
@@ -89,7 +89,7 @@ s32 func_02001434(Game *a) {
             return 0;
         }
     }
-    if (a->mModeMgr.mUnk_14605 == 0) {
+    if (a->mModeMgr.mSleepEnabled == 0) {
         return 0;
     }
     return 1;

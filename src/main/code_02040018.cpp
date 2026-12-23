@@ -402,7 +402,7 @@ static inline s32 func_02040310_inline(Pokemon *a) {
 
 // The character's time or the map's time is running out, or it was told to leave
 int ShouldLeaveMap(Pokemon *a) {
-    if (data_020f18c8->vfunc_65(0) != 0) {
+    if (gModeMgr->vfunc_65(0) != 0) {
         return 0;
     }
     if (a->mUnk_00->vfunc_30() < 60) {

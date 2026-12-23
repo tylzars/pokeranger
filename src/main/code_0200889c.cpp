@@ -77,10 +77,10 @@ s32 ModeBase::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char
 }
 
 s32 ModeMgr::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char *recordName, s32 arrivalKind) {
-    if (mUnk_00064 == NULL) {
+    if (mCurrentMode == NULL) {
         return 0;
     }
-    return mUnk_00064->RequestMapChangeWithArrival(playerIndex, mapId, recordName, arrivalKind);
+    return mCurrentMode->RequestMapChangeWithArrival(playerIndex, mapId, recordName, arrivalKind);
 }
 
 s32 ModeBase::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordIndex, u8 usesRecord) {
@@ -88,10 +88,10 @@ s32 ModeBase::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordIn
 }
 
 s32 ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordIndex, u8 usesRecord) {
-    if (mUnk_00064 == NULL) {
+    if (mCurrentMode == NULL) {
         return 0;
     }
-    return mUnk_00064->RequestIndexedMapChange(playerIndex, mapIndex, recordIndex, usesRecord);
+    return mCurrentMode->RequestIndexedMapChange(playerIndex, mapIndex, recordIndex, usesRecord);
 }
 
 s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
@@ -102,15 +102,15 @@ s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
         if (spawn != NULL) {
             MapChangeOption *option = spawn->mOption;
             if (option != NULL && option->mMapId != 0 && option->mRecordName != 0) {
-                requested = data_020f18c8->vfunc_17(mUnk_558, option->mMapId, option->mRecordName, 1);
+                requested = gModeMgr->vfunc_17(mUnk_558, option->mMapId, option->mRecordName, 1);
             }
         }
     }
     if (requested == 0) {
-        requested = data_020f18c8->vfunc_16(mUnk_558, map->mUnk_04, 1, 0);
+        requested = gModeMgr->vfunc_16(mUnk_558, map->mUnk_04, 1, 0);
     }
     if (requested != 0) {
-        StartMainFadeToBlack(data_020f18c8, 10);
+        StartMainFadeToBlack(gModeMgr, 10);
     }
     return requested;
 }

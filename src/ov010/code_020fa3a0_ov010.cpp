@@ -73,11 +73,11 @@ ModeCopyright::ModeCopyright() {
     reg_GXS_DB_DISPCNT &= 0xfffeffff;
     VBlankIntrWait();
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
-    func_0201ef40(*this);
-    func_0201f114(*this, 1);
-    func_0201f0d4(*this, 16);
-    func_0201f074(*this, 4);
-    func_0201f034(*this, 128);
+    QueueClearVideoMemory(*this);
+    SetBgBank(*this, 1);
+    SetBgExtPlttBank(*this, 16);
+    SetSubBgBank(*this, 4);
+    SetSubBgExtPlttBank(*this, 128);
     GX_SetGraphicsMode(1, 0, 0);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x84;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x194;
@@ -132,7 +132,7 @@ ModeCopyright::~ModeCopyright() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
 }
 
-FactoryBase *ModeCopyright::func_v118() {
+FactoryBase *ModeCopyright::UpdateMode() {
     u32 phase = mShownFrames % COPYRIGHT_PAGE_FRAMES;
     u32 frames;
     mShownFrames = mShownFrames + 1;
@@ -140,7 +140,7 @@ FactoryBase *ModeCopyright::func_v118() {
     if (frames >= COPYRIGHT_END_FRAMES) {
         FadeInMainScreen(this, 0);
         StartSubFadeToBlack(this, 0);
-        return data_020f18fc;
+        return gFactoryModeTitle;
     }
     if (frames % COPYRIGHT_PAGE_FRAMES < COPYRIGHT_FADE_FRAMES && (phase == 0 || phase > COPYRIGHT_FADE_OUT_FRAME)) {
         FadeInMainScreen(this, COPYRIGHT_FADE_FRAMES);
@@ -157,7 +157,7 @@ FactoryBase *ModeCopyright::func_v118() {
     return NULL;
 }
 
-void ModeCopyright::func_v119() {
+void ModeCopyright::DrawMode() {
     if (mShownFrames > 1) {
         GX_DispOn();
         reg_GXS_DB_DISPCNT |= 0x10000;

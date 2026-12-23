@@ -360,7 +360,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     Vec3 position = spawn->mUnk_0c;
     if (self->mFlying == 0) {
         if (self->mKind == 2) {
-            if (data_020f18c8->vfunc_65(0) == 0) {
+            if (gModeMgr->vfunc_65(0) == 0) {
                 position.y = 0;
             }
         }

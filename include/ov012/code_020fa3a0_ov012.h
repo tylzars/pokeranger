@@ -25,8 +25,8 @@ public:
     ModeCheckSystem();
     void LoadSaveBlackBg();
     virtual ~ModeCheckSystem();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
 
     /* 0034 */ u8 mSaveData0[0x260c];
     /* 2640 */ SaveData mSaveData1;

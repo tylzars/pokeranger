@@ -86,19 +86,19 @@ s32 Yakumono::func_02002328(s32 listId, s32 amount, s32 playerIndex) {
         return 0;
     }
     if (func_02002324(listId, amount, 1) == -1) {
-        data_020f18c8->vfunc_32(playerIndex, 0x12e0063, this, 0, 0);
+        gModeMgr->vfunc_32(playerIndex, 0x12e0063, this, 0, 0);
         mTriggeredByPlayer = 0;
         return 0;
     }
     reaction = AddAndFindYakumonoReaction(this, listId, amount);
     if (reaction != NULL) {
-        data_020f18c8->vfunc_67(playerIndex);
+        gModeMgr->vfunc_67(playerIndex);
         ClearYakumonoTotals(this);
         StartYakumonoReaction(this, reaction, playerIndex);
         mTriggeredByPlayer = 1;
     } else {
         reaction = FindYakumonoEntryById(this, listId);
-        data_020f18c8->vfunc_32(playerIndex, reaction->mNoReactionMessageId, this, 0, 0);
+        gModeMgr->vfunc_32(playerIndex, reaction->mNoReactionMessageId, this, 0, 0);
         mTriggeredByPlayer = 0;
     }
     return 1;

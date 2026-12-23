@@ -432,7 +432,7 @@ s32 Item::func_02003e88(s32 a) {
         return 1;
     }
     if (mParam->mUnk_18 != 0 && IsCharacterOnScreen(this) != 0 && gMissionState != 0) {
-        data_020f18c8->vfunc_30(a, mParam->mUnk_18, this);
+        gModeMgr->vfunc_30(a, mParam->mUnk_18, this);
         return 1;
     }
     return 0;
@@ -488,7 +488,7 @@ void PickUpItem(Item *item, UnkStruct_02007bc4 *player) {
         GiveItemToPlayer(item, player);
         item->mState = 4;
         item->mStateFrames = 0;
-        mode = data_020f18c8;
+        mode = gModeMgr;
         playerIndex = player->vfunc_34();
         mode->vfunc_61(playerIndex, item->func_020022a4());
         item->mCharacterFlags |= 4;

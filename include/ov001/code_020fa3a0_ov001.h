@@ -10,8 +10,8 @@ public:
 
     ModeWarning();
     virtual ~ModeWarning();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
 
     /* 34 */ UnkStruct_020fb6cc *mUnk_34;
     /* 38 */ State *mUnk_38;

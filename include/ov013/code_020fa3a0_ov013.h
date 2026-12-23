@@ -393,8 +393,8 @@ public:
     }
     ModeCommu();
     virtual ~ModeCommu();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
     void func_ov013_020fa420(s32 a, s32 b);
     void func_ov013_020fa500(Unk020fa500B *a);
     s32 func_ov013_020fa55c(u8 *a);

@@ -3,12 +3,12 @@
 #include "types.h"
 
 struct TrialCommand;
-struct Unk020f4fbc;
+struct TrialData;
 
-extern Unk020f4fbc *gTrialData;
+extern TrialData *gTrialData;
 
-Unk020f4fbc *ReleaseTrialData(Unk020f4fbc *data);
-Unk020f4fbc *LoadTrialData(Unk020f4fbc *data);
+TrialData *ReleaseTrialData(TrialData *data);
+TrialData *LoadTrialData(TrialData *data);
 
 typedef struct TrialTableEntry {
     /* 00 */ u8 pad_00[0x4];

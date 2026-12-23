@@ -9,7 +9,7 @@ class ControllerStd;
 }
 class UnkStruct_020f18c8;
 
-void func_0201e8d0(UnkStruct_020f18c8 *a);
+void Update(UnkStruct_020f18c8 *a);
 
 s32 func_02001434(Game *a);
 s32 func_02001464(Game *a);

@@ -8,7 +8,7 @@ void SetObjMatrix(Obj *obj, s32 *values) {
     ObjMgrBase *mgr = GetObjMgr(obj);
     ObjMatrix *matrix;
     if (obj->mMatrixIndex == -1) {
-        obj->mMatrixIndex = AllocBit(&mgr->mUnk_3c38);
+        obj->mMatrixIndex = AllocBit(&mgr->mUsedMatrixMask);
     }
     matrix = &mgr->mUnk_0008[obj->mMatrixIndex];
     matrix->mEntries[0].mMatrixElement = values[0] >> 4;
@@ -19,7 +19,7 @@ void SetObjMatrix(Obj *obj, s32 *values) {
 
 void FreeObjMatrix(Obj *obj) {
     if (obj->mMatrixIndex != -1) {
-        u32 *usedMask = &GetObjMgr(obj)->mUnk_3c38;
+        u32 *usedMask = &GetObjMgr(obj)->mUsedMatrixMask;
         FreeBit(usedMask, obj->mMatrixIndex);
         obj->mMatrixIndex = -1;
     }

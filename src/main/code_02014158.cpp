@@ -153,7 +153,7 @@ void PlayerPad::func_v2(Unk02003260A *a) {
         mUnk_20 = c;
         mUnk_24 = 20;
     }
-    data_020f18c8->vfunc_104(c == 0);
+    gModeMgr->vfunc_104(c == 0);
     mUnk_14 = c;
 }
 

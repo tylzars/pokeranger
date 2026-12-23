@@ -48,7 +48,7 @@ s32 Pokemon::func_02003e88(s32 playerIndex) {
                 case 107:
                 case 108:
                 default:
-                    if (data_020f18c8->vfunc_76(playerIndex, (Pokemon *) this) != 0) {
+                    if (gModeMgr->vfunc_76(playerIndex, (Pokemon *) this) != 0) {
                         return 1;
                     }
                     break;

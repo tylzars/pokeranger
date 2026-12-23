@@ -78,7 +78,7 @@ u8 *ObjBase::FindDesc(const char *name) {
 }
 
 void UpdateAllObjs(ObjMgrBase *mgr) {
-    Obj *obj = mgr->mUnk_0408;
+    Obj *obj = mgr->mObjHead;
     while (obj != NULL) {
         obj->vfunc_08();
         obj = obj->mNext;
@@ -86,7 +86,7 @@ void UpdateAllObjs(ObjMgrBase *mgr) {
 }
 
 void AnimateAllObjs(ObjMgrBase *mgr) {
-    Obj *obj = mgr->mUnk_0408;
+    Obj *obj = mgr->mObjHead;
     while (obj != NULL) {
         obj->vfunc_0c();
         obj = obj->mNext;
@@ -95,25 +95,25 @@ void AnimateAllObjs(ObjMgrBase *mgr) {
 
 // Draws every listed sprite, pushes the unused entries off screen and loads the table.
 void DrawAllObjs(ObjMgrBase *mgr) {
-    Obj *obj = mgr->mUnk_0408;
-    u32 prevCount = mgr->mUnk_0004;
-    mgr->mUnk_0004 = 0;
+    Obj *obj = mgr->mObjHead;
+    u32 prevCount = mgr->mEntryCount;
+    mgr->mEntryCount = 0;
     while (obj != NULL) {
         obj->DrawObj();
         obj = obj->mNext;
     }
-    u32 i = mgr->mUnk_0004;
+    u32 i = mgr->mEntryCount;
     if (prevCount != i) {
         for (; i < 128; i++) {
             mgr->mUnk_0008[0].mEntries[i].mY = 0xc0;
         }
     }
     DC_FlushRange(&mgr->mUnk_0008, 0x400);
-    mgr->func_v3((s32) mgr->mUnk_0008, 0x400);
+    mgr->QueueOamLoad((s32) mgr->mUnk_0008, 0x400);
 }
 
 ObjEntry *TakeOamEntry(ObjMgrBase *mgr) {
-    ObjEntry *entry = &mgr->mUnk_0008[0].mEntries[mgr->mUnk_0004];
-    mgr->mUnk_0004 = mgr->mUnk_0004 + 1;
+    ObjEntry *entry = &mgr->mUnk_0008[0].mEntries[mgr->mEntryCount];
+    mgr->mEntryCount = mgr->mEntryCount + 1;
     return entry;
 }

@@ -42,9 +42,9 @@ struct Unk020a92d8 : DataFile {
     }
 };
 
-Unk020f4fbc *gTrialData;
+TrialData *gTrialData;
 
-Unk020f4fbc *LoadTrialData(Unk020f4fbc *data) {
+TrialData *LoadTrialData(TrialData *data) {
     Unk020a92d8 dataFile;
     CompressibleFile file;
     TrialGroupEntry *groupData;
@@ -54,54 +54,54 @@ Unk020f4fbc *LoadTrialData(Unk020f4fbc *data) {
     u8 *fileData;
     gTrialData = data;
     InitAndOpenFile(&file, "trial/trial_csv.dat");
-    data->mUnk_08 = AllocBlock(GetTrialFileBytes(&file, 1));
-    ReadFileData(&file, data->mUnk_08, 0);
-    DC_FlushRange(data->mUnk_08, GetFileDataSize(&file));
+    data->mFile = AllocBlock(GetTrialFileBytes(&file, 1));
+    ReadFileData(&file, data->mFile, 0);
+    DC_FlushRange(data->mFile, GetFileDataSize(&file));
     fileSize = GetFileDataSize(&file);
-    fileData = (u8 *) data->mUnk_08;
+    fileData = (u8 *) data->mFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, fileData, fileSize);
-    data->mUnk_0c = dataFile.func_020a92d8_inline4();
+    data->mTable = dataFile.func_020a92d8_inline4();
     groupData = dataFile.func_020a92d8_inline5();
-    data->mUnk_00 = dataFile.func_020a92d8_inline3();
-    data->mUnk_04 = dataFile.func_020a92d8_inline6();
-    data->mUnk_10 = (TrialSummary *) AllocBlock(data->mUnk_00 << 3);
-    for (i = 0; i < data->mUnk_00; i++) {
+    data->mTrialCount = dataFile.func_020a92d8_inline3();
+    data->mGroupIdLimit = dataFile.func_020a92d8_inline6();
+    data->mSummaries = (TrialSummary *) AllocBlock(data->mTrialCount << 3);
+    for (i = 0; i < data->mTrialCount; i++) {
         TrialCommand *q;
-        data->mUnk_10[i].mUnk_00 = 0;
-        data->mUnk_10[i].mUnk_02 = 0;
-        data->mUnk_10[i].mUnk_04 = 0;
-        data->mUnk_10[i].mUnk_06 = 0;
-        q = data->mUnk_0c[i].mCommands;
+        data->mSummaries[i].mUnk_00 = 0;
+        data->mSummaries[i].mUnk_02 = 0;
+        data->mSummaries[i].mUnk_04 = 0;
+        data->mSummaries[i].mUnk_06 = 0;
+        q = data->mTable[i].mCommands;
         if (q != NULL) {
             TrialCommand *p = q;
             while (p->mKind != 6) {
                 if (p->mKind == 2) {
                     if (p->mVariant == 21) {
-                        data->mUnk_10[i].mUnk_02 = p->mArg1;
+                        data->mSummaries[i].mUnk_02 = p->mArg1;
                     } else if (p->mVariant == 9) {
-                        data->mUnk_10[i].mUnk_04 = p->mArg1;
+                        data->mSummaries[i].mUnk_04 = p->mArg1;
                     } else if (p->mVariant == 10) {
-                        data->mUnk_10[i].mUnk_06 = p->mArg1;
+                        data->mSummaries[i].mUnk_06 = p->mArg1;
                     }
                 }
                 p++;
             }
-            data->mUnk_10[i].mUnk_00 = (p - q + 1) << 4;
+            data->mSummaries[i].mUnk_00 = (p - q + 1) << 4;
         }
     }
-    data->mUnk_14 = (TrialGroup *) AllocBlock((data->mUnk_04 - FIRST_SPAWN_GROUP_ID) << 3);
-    for (j = 0; groupData->mGroupId != data->mUnk_04; j++) {
+    data->mGroups = (TrialGroup *) AllocBlock((data->mGroupIdLimit - FIRST_SPAWN_GROUP_ID) << 3);
+    for (j = 0; groupData->mGroupId != data->mGroupIdLimit; j++) {
         u16 x = 0;
         u16 y = 0;
-        data->mUnk_14[j].mEntries = groupData;
+        data->mGroups[j].mEntries = groupData;
         do {
             x += groupData->mWeight;
             groupData++;
             y++;
         } while (groupData->mGroupId == 0);
-        data->mUnk_14[j].mTotalWeight = x;
-        data->mUnk_14[j].mEntryCount = y;
+        data->mGroups[j].mTotalWeight = x;
+        data->mGroups[j].mEntryCount = y;
     }
     if (func_020a92d8_inline2(&file)) {
         FS_CloseFile(&file);
@@ -109,10 +109,10 @@ Unk020f4fbc *LoadTrialData(Unk020f4fbc *data) {
     return data;
 }
 
-Unk020f4fbc *ReleaseTrialData(Unk020f4fbc *data) {
+TrialData *ReleaseTrialData(TrialData *data) {
     gTrialData = NULL;
-    FreeBlock(data->mUnk_14);
-    FreeBlock(data->mUnk_10);
-    FreeBlock(data->mUnk_08);
+    FreeBlock(data->mGroups);
+    FreeBlock(data->mSummaries);
+    FreeBlock(data->mFile);
     return data;
 }

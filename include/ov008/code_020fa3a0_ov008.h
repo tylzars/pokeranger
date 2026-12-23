@@ -76,15 +76,15 @@ class ModeStaffroll : public Mode {
 public:
     ModeStaffroll();
     virtual ~ModeStaffroll();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
 
     /* 34 */ StaffrollGlyph *mGlyphs;
     /* 38 */ u32 mGlyphCount;
     /* 3c */ s32 mTextHeight;
     /* 40 */ u32 mStaffrollFrames;
     /* 44 */ Unk020fb0c0B mStaffrollEnd;
-    /* 48 */ Unk020a9b4cA mBacks;
+    /* 48 */ PtrTable mBacks;
     /* 54 */ Unk020fa8b0A *mBottomOam;
     /* 58 */ Unk020fa8b0A *mTopOam;
 };

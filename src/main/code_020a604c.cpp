@@ -182,7 +182,7 @@ BOOL UpdateTrialStart(Trial *trial) {
             func_020707c8(data_020f4724);
             trial->mMap->func_v52(1);
             trial->mMap->func_v54(1);
-            data_020f18c8->vfunc_92(trial->mStartEffect, trial->mStartEffectArg);
+            gModeMgr->vfunc_92(trial->mStartEffect, trial->mStartEffectArg);
             trial->mStartEffectRunning = TRUE;
             trial->mStartTimer = 10;
         } else {
@@ -192,11 +192,11 @@ BOOL UpdateTrialStart(Trial *trial) {
         trial->mStartPending = FALSE;
     }
     if (trial->mStartEffectRunning == TRUE) {
-        if (data_020f18c8->vfunc_93() == 0) {
+        if (gModeMgr->vfunc_93() == 0) {
             if (trial->mStartTimer != 0) {
                 trial->mStartTimer--;
             } else {
-                data_020f18c8->vfunc_92(0, 0);
+                gModeMgr->vfunc_92(0, 0);
                 trial->mStartEffect = 0;
                 trial->mStartEffectRunning = FALSE;
                 started = TRUE;
@@ -211,7 +211,7 @@ BOOL UpdateTrialStart(Trial *trial) {
             if (trial->mUseHp != 0) {
                 func_020707e8(data_020f4724);
             }
-            data_020f18c8->vfunc_42(trial->mPlayerIndex);
+            gModeMgr->vfunc_42(trial->mPlayerIndex);
             trial->mStarted = TRUE;
         }
         trial->mMap->func_v33();
@@ -253,7 +253,7 @@ void StartTrialSuccess(Trial *trial) {
             trial->mEndEffect = 5;
         } else {
             trial->mEndEffect = 12;
-            data_020f18c8->vfunc_84(0x91001, 0);
+            gModeMgr->vfunc_84(0x91001, 0);
         }
     } else {
         trial->mEndEffectTimer = 30;
@@ -287,12 +287,12 @@ s32 UpdateTrialEnd(Trial *trial) {
     if (trial->mEndEffectTimer > 0) {
         trial->mEndEffectTimer--;
         if (trial->mEndEffectTimer == 0 && trial->mUseEndEffect != 0) {
-            data_020f18c8->vfunc_92(trial->mEndEffect, 0);
+            gModeMgr->vfunc_92(trial->mEndEffect, 0);
         }
     } else if (trial->mEndTimer > 0) {
         trial->mEndTimer--;
     } else if (trial->mEndDone == 0) {
-        if (data_020f18c8->vfunc_93() == 0) {
+        if (gModeMgr->vfunc_93() == 0) {
             trial->mEndDone = TRUE;
         }
     }
@@ -332,7 +332,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 window->mUnk_f4 = 0;
                 window->mUnk_f6 = 0;
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
-                func_0201ff94(data_020f18c8, 30);
+                func_0201ff94(gModeMgr, 30);
                 trial->mQuitState = QUIT_STATE_ASKING;
                 result = QUIT_PROMPT_ASKED;
             } else {
@@ -347,7 +347,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 if (data_020f4724->mUnk_09c != NULL) {
                     data_020f4724->mUnk_09c->func_v11(15);
                 }
-                func_0201ff94(data_020f18c8, 127);
+                func_0201ff94(gModeMgr, 127);
                 input = gInputMgr;
                 state = &input->mUnk_54;
                 result = 0;
@@ -393,7 +393,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             if (trial->mQuitStateFrames++ > 60) {
                 Unk02001af4 *state;
                 InputMgr *input;
-                func_0201ff94(data_020f18c8, 127);
+                func_0201ff94(gModeMgr, 127);
                 input = gInputMgr;
                 state = &input->mUnk_54;
                 state->mDisabled = FALSE;

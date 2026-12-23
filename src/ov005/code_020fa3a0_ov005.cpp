@@ -483,13 +483,13 @@ void func_ov005_020fc8d8() {
 }
 
 ModeNameselectInit::ModeNameselectInit() {
-    func_0201ef40(*this);
-    func_0201f0b4(*this, 1);
-    func_0201f114(*this, 2);
-    func_0201f074(*this, 4);
-    func_0201f094(*this, 0x10);
-    func_0201f0f4(*this, 0x60);
-    func_0201f054(*this, 0x100);
+    QueueClearVideoMemory(*this);
+    SetTexBank(*this, 1);
+    SetBgBank(*this, 2);
+    SetSubBgBank(*this, 4);
+    SetTexPlttBank(*this, 0x10);
+    SetObjBank(*this, 0x60);
+    SetSubObjBank(*this, 0x100);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -625,7 +625,7 @@ ModeNameselect::~ModeNameselect() {
     RemoveUnusedDataFiles(GetDataFileCache());
 }
 
-FactoryBase *ModeNameselect::func_v118() {
+FactoryBase *ModeNameselect::UpdateMode() {
     HeapView *volatile a;
     HeapView *b;
     HeapView *c;
@@ -639,14 +639,14 @@ FactoryBase *ModeNameselect::func_v118() {
     if (d != mUnk_190->func_v6()) {
         if (d == 26) {
             SetupStartAtMission1012(gGameData);
-            return data_020f18f8;
+            return gFactoryModeField;
         }
         func_ov005_020fbdbc(d);
     }
     return 0;
 }
 
-void ModeNameselect::func_v119() {
+void ModeNameselect::DrawMode() {
     mUnk_190->func_v3();
 }
 

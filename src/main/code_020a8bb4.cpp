@@ -119,14 +119,14 @@ Trial::Trial(Unk020fb90cC *params) : mRandom(7), mArrow(), mSound() {
         mUnk_308 = params->mUnk_0c.mUnk_10;
     }
     Unk020a8f84A commandsIndex = (Unk020a8f84A) params->mUnk_04;
-    mCommands = gTrialData->mUnk_0c[(s32) commandsIndex].mCommands;
+    mCommands = gTrialData->mTable[(s32) commandsIndex].mCommands;
     Unk020a8f84C bestResultsIndex = (Unk020a8f84C) params->mUnk_04;
-    mKeepsBestResults = gTrialData->mUnk_0c[(s32) bestResultsIndex].mKeepsBestResults != 0 ? 1 : 0;
+    mKeepsBestResults = gTrialData->mTable[(s32) bestResultsIndex].mKeepsBestResults != 0 ? 1 : 0;
     Unk020a8f84D statsIndex = (Unk020a8f84D) params->mUnk_04;
-    mKeepsStats = gTrialData->mUnk_0c[(s32) statsIndex].mKeepsStats != 0 ? 1 : 0;
+    mKeepsStats = gTrialData->mTable[(s32) statsIndex].mKeepsStats != 0 ? 1 : 0;
     mSavedMapSeed = gMapMgr->mUnk_04.mValue;
     Unk020a8f84E i3 = (Unk020a8f84E) params->mUnk_04;
-    if (gTrialData->mUnk_0c[(s32) i3].mUseFixedSeed != 0) {
+    if (gTrialData->mTable[(s32) i3].mUseFixedSeed != 0) {
         MapMgr *g = gMapMgr;
         RandomState *t = &g->mUnk_04;
         t->mValue = 15;
@@ -147,7 +147,7 @@ Trial::~Trial() {
         func_020476d4(gMapMgr, (Map *) mMap);
     }
     ResetTrial(this);
-    data_020f18c8->vfunc_92(0, 0);
+    gModeMgr->vfunc_92(0, 0);
     if (mUseDemoPen != 0) {
         SetDemoPenEnabled(gInputMgr, FALSE);
     }

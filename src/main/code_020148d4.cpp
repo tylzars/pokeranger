@@ -1233,11 +1233,11 @@ void SetupStartAtMission1010(GameData *game) {
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
     gMissionData->mUnk_002 = 0x1010;
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e590(3);
-    data_020f18c8->mUnk_08.func_0201e590(2);
-    data_020f18c8->mUnk_08.func_0201e584(6);
-    data_020f18c8->mUnk_08.func_0201e578(32);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
+    gModeMgr->mUnk_08.LoadKind2SoundGroup(32);
     nextMission.mUnk_08 = 0;
     nextMission.mUnk_0d = 0;
     nextMission.mUnk_0c = 0;
@@ -3001,18 +3001,18 @@ void SetMenuStatus(Party *party) {
     }
 }
 
-void ModeBase::func_v98(SaveData *save) {}
+void ModeBase::FillSaveData(SaveData *save) {}
 
-void ModeMgr::func_v98(SaveData *save) {
-    if (mUnk_00064 != 0) {
-        mUnk_00064->func_v98(save);
+void ModeMgr::FillSaveData(SaveData *save) {
+    if (mCurrentMode != 0) {
+        mCurrentMode->FillSaveData(save);
     }
 }
 
 void BuildSaveData(GameData *game, SaveData *save) {
     MI_CpuFill8(save, 0, 0x30d4);
     InitSaveData(save);
-    data_020f18c8->vfunc_98(save);
+    gModeMgr->vfunc_98(save);
     SaveParty(game->mParties, save);
     SavePlayerRecord(game->mPlayerRecords, save);
     SavePlayStats(gPlayStats, save);

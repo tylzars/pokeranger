@@ -167,22 +167,22 @@ void TravelTitleBillboard::Draw(s32 x, s32 y, s32 z) {
 }
 
 ModeTravelInit::ModeTravelInit() {
-    func_0201ef40(*this);
+    QueueClearVideoMemory(*this);
     VBlankIntrWait();
-    func_0201f0b4(*this, 3);
-    func_0201f094(*this, 0x10);
+    SetTexBank(*this, 3);
+    SetTexPlttBank(*this, 0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1100;
     func_020200cc(this, 0);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 4, 1);
     QueueCallOneArg(gCallQueue, 0x55, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
-    func_0201f0f4(*this, 0x60);
+    SetObjBank(*this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     SetIntrHandler(1, ModeTravelVBlank);
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e590(3);
-    data_020f18c8->mUnk_08.func_0201e590(2);
-    data_020f18c8->mUnk_08.func_0201e584(6);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
 }
 
 void ModeTravelVBlank() {
@@ -223,14 +223,14 @@ ModeTravel::~ModeTravel() {
     SetIntrHandler(1, NULL);
 }
 
-FactoryBase *ModeTravel::func_v118() {
+FactoryBase *ModeTravel::UpdateMode() {
     if (mElapsedFrames == TRAVEL_FADE_IN_FRAME) {
         FadeInMainScreen(this, TRAVEL_FADE_FRAMES);
     } else if (mElapsedFrames == TRAVEL_FADE_OUT_FRAME) {
         StartMainScreenFadeToWhite(this, TRAVEL_FADE_FRAMES);
     }
     if (mElapsedFrames == TRAVEL_SPARK_FRAME) {
-        data_020f18c8->mUnk_08.func_0201e54c(41);
+        gModeMgr->mUnk_08.LoadKind3SoundGroup(41);
         mFgmHandle.Play(108);
     }
     if (mElapsedFrames > TRAVEL_PLAYER_FRAME && mElapsedFrames < TRAVEL_SPARK_RETURN_FRAME) {
@@ -244,12 +244,12 @@ FactoryBase *ModeTravel::func_v118() {
     mElapsedFrames++;
     if (mElapsedFrames >= TRAVEL_END_FRAME) {
         SetupStartAtMission1011(gGameData);
-        return data_020f18f8;
+        return gFactoryModeField;
     }
     return NULL;
 }
 
-void ModeTravel::func_v119() {
+void ModeTravel::DrawMode() {
     u32 frame;
     s32 playerX;
     s32 shineX;

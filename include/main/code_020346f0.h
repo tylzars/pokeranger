@@ -33,7 +33,7 @@ struct Unk02040018S;
 struct CaptureLine;
 struct Unk0203f27cB;
 
-class UnkStruct_0201f3d0;
+class CaptureRequest;
 class Pokemon;
 struct Yakumono;
 struct SegmentChain;
@@ -155,10 +155,10 @@ public:
     virtual void vfunc_47();
     virtual void vfunc_48();
     virtual void vfunc_49(s32 a);
-    virtual UnkStruct_0201f3d0 vfunc_50(const Vec3 *a, void *b);
+    virtual CaptureRequest vfunc_50(const Vec3 *a, void *b);
     virtual void vfunc_51(s16 a, Vec3 *b, Unk02003260A *c);
     virtual void vfunc_52(s16 a, Vec3 *b, Unk02003260A *c);
-    virtual void vfunc_53(UnkStruct_0201f3d0 *a);
+    virtual void vfunc_53(CaptureRequest *a);
     virtual Unk020346f0H *vfunc_54(s32 a);
     virtual s32 vfunc_55(Unk020346f0G *a);
     virtual Unk020346f0F *vfunc_56(s32 a);
@@ -893,7 +893,7 @@ public:
     /* 00 */ Pokemon *mUnk_00;
 };
 
-extern UnkStruct_020f18c8 *data_020f18c8;
+extern UnkStruct_020f18c8 *gModeMgr;
 extern s16 gSinCosTable[];
 
 static inline int func_02035760_inline2(Pokemon *a, const Vec3 &b) {

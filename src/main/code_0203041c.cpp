@@ -543,7 +543,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
                 mTarget.z = z + 0x1000;
                 if (AdvanceMove(velocity, GetRunSpeed())) {
                     Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
-                    UnkStruct_020f18c8 *modeMgr = data_020f18c8;
+                    UnkStruct_020f18c8 *modeMgr = gModeMgr;
                     modeMgr->vfunc_31(func_020022f4(), this, follower);
                     PlayWazaSound(gWazaSound, 0x2056);
                     (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->DismissFollower(0);

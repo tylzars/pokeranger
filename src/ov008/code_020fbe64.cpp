@@ -324,7 +324,7 @@ void func_ov008_020fc6bc(Unk020fc4f4A *a, u32 b) {
     func_ov008_020fc804(&e);
 }
 
-void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b) {
+void func_ov008_020fc5d8(PtrTable *a, u32 b) {
     Unk020af4e4<Com *> e(&a->mUnk_08);
     u32 h;
     u32 j;
@@ -390,7 +390,7 @@ Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *a) {
     return a;
 }
 
-void func_ov008_020fc510(Unk020a9b4cA *a, u32 b, Unk020fc4f4G c) {
+void func_ov008_020fc510(PtrTable *a, u32 b, Unk020fc4f4G c) {
     u8 e[4];
     u32 f;
     if (b > a->mUnk_08 || a->mUnk_04 > a->mUnk_08 - b) {

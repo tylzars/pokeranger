@@ -7,11 +7,11 @@
 
 #pragma thumb off
 
-void ModeBase::func_v104(u8 a) {}
+void ModeBase::SetHpGaugeEnabled(u8 a) {}
 
-void ModeMgr::func_v104(u8 enabled) {
-    if (mUnk_00064 != 0) {
-        mUnk_00064->func_v104(enabled);
+void ModeMgr::SetHpGaugeEnabled(u8 enabled) {
+    if (mCurrentMode != 0) {
+        mCurrentMode->SetHpGaugeEnabled(enabled);
     }
 }
 

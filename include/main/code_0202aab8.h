@@ -20,10 +20,10 @@ extern ObjMainMgr *gObjMainMgr;
 class ObjPlttVramMainMgr : public ObjPlttVramMgrBase {
 public:
     ObjPlttVramMainMgr() {
-        data_020f473c = this;
+        gObjPlttVramMainMgr = this;
     }
     ~ObjPlttVramMainMgr() {
-        data_020f473c = NULL;
+        gObjPlttVramMainMgr = NULL;
     }
     virtual s32 HasExtPaletteBank() {
         return GetObjExtPlttBank() != 0;
@@ -33,10 +33,10 @@ public:
 class ObjPlttVramSubMgr : public ObjPlttVramMgrBase {
 public:
     ObjPlttVramSubMgr() {
-        data_020f4740 = this;
+        gObjPlttVramSubMgr = this;
     }
     ~ObjPlttVramSubMgr() {
-        data_020f4740 = NULL;
+        gObjPlttVramSubMgr = NULL;
     }
     virtual s32 HasExtPaletteBank() {
         return GetSubObjExtPlttBank() != 0;
@@ -46,26 +46,26 @@ public:
 class ObjMgrBase {
 public:
     ObjMgrBase(s32 b) {
-        mUnk_0004 = -1;
-        mUnk_0408 = 0;
-        mUnk_040c = 0;
-        mUnk_0410 = 0;
-        mUnk_0414 = 0;
-        InitObjCharsVramMgr(&mUnk_0418, b);
-        ClearBitMask(&mUnk_3c38);
+        mEntryCount = -1;
+        mObjHead = 0;
+        mParkedObjHead = 0;
+        mObjTail = 0;
+        mParkedObjTail = 0;
+        InitObjCharsVramMgr(&mCharsVramMgr, b);
+        ClearBitMask(&mUsedMatrixMask);
     }
     virtual ~ObjMgrBase() {}
-    virtual void func_v2(s32 a, s32 b) = 0;
-    virtual void func_v3(s32 a, s32 b) = 0;
+    virtual void SetMosaic(s32 a, s32 b) = 0;
+    virtual void QueueOamLoad(s32 a, s32 b) = 0;
 
-    /* 0004 */ u32 mUnk_0004;
+    /* 0004 */ u32 mEntryCount;
     /* 0008 */ ObjMatrix mUnk_0008[32];
-    /* 0408 */ Obj *mUnk_0408;
-    /* 040c */ Obj *mUnk_040c;
-    /* 0410 */ Obj *mUnk_0410;
-    /* 0414 */ Obj *mUnk_0414;
-    /* 0418 */ ObjCharsVramMgr mUnk_0418;
-    /* 3c38 */ u32 mUnk_3c38;
+    /* 0408 */ Obj *mObjHead;
+    /* 040c */ Obj *mParkedObjHead;
+    /* 0410 */ Obj *mObjTail;
+    /* 0414 */ Obj *mParkedObjTail;
+    /* 0418 */ ObjCharsVramMgr mCharsVramMgr;
+    /* 3c38 */ u32 mUsedMatrixMask;
 };
 
 class ObjMainMgr : public ObjMgrBase {
@@ -74,14 +74,14 @@ public:
     virtual ~ObjMainMgr() {
         gObjMainMgr = NULL;
     }
-    virtual void func_v2(s32 a, s32 b) {
+    virtual void SetMosaic(s32 a, s32 b) {
         ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
     }
-    virtual void func_v3(s32 a, s32 b) {
+    virtual void QueueOamLoad(s32 a, s32 b) {
         QueueCallThreeArgs(gCallQueue, 53, a, 0, b);
     }
 
-    /* 3c3c */ ObjPlttVramMainMgr mUnk_3c3c;
+    /* 3c3c */ ObjPlttVramMainMgr mPlttVramMgr;
 };
 
 class ObjSubMgr : public ObjMgrBase {
@@ -90,12 +90,12 @@ public:
     virtual ~ObjSubMgr() {
         gObjSubMgr = NULL;
     }
-    virtual void func_v2(s32 a, s32 b) {
+    virtual void SetMosaic(s32 a, s32 b) {
         ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);
     }
-    virtual void func_v3(s32 a, s32 b) {
+    virtual void QueueOamLoad(s32 a, s32 b) {
         QueueCallThreeArgs(gCallQueue, 102, a, 0, b);
     }
 
-    /* 3c3c */ ObjPlttVramSubMgr mUnk_3c3c;
+    /* 3c3c */ ObjPlttVramSubMgr mPlttVramMgr;
 };

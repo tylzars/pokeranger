@@ -162,12 +162,12 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     mTopOam = (Unk020fa8b0A *) AllocBlock(0x400);
     gModeStaffroll = this;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_0201ef40(*this);
-    func_0201f114(*this, 4);
-    func_0201f0f4(*this, 2);
-    func_0201f054(*this, 8);
-    func_0201f0b4(*this, 1);
-    func_0201f094(*this, 16);
+    QueueClearVideoMemory(*this);
+    SetBgBank(*this, 4);
+    SetObjBank(*this, 2);
+    SetSubObjBank(*this, 8);
+    SetTexBank(*this, 1);
+    SetTexPlttBank(*this, 16);
     GX_SetGraphicsMode(1, 0, 1);
     QueueCallOneArg(gCallQueue, 50, 0x00200010);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x00200010;
@@ -430,7 +430,7 @@ ModeStaffroll::~ModeStaffroll() {
     gModeStaffroll = 0;
 }
 
-FactoryBase *ModeStaffroll::func_v118() {
+FactoryBase *ModeStaffroll::UpdateMode() {
     Unk02001af4 *input;
     s32 scrollY;
     s32 loudness;
@@ -445,7 +445,7 @@ FactoryBase *ModeStaffroll::func_v118() {
     mStaffrollFrames = prevFrames + 1;
     frames = mStaffrollFrames;
     if (prevFrames < 120 && frames >= 120) {
-        func_v84(0x441049, 0);
+        StartSoundSeqById(0x441049, 0);
     }
     if (mStaffrollFrames >= STAFFROLL_SCROLL_FRAME && mStaffrollFrames < STAFFROLL_END_FRAME) {
         input = &gInputMgr->mUnk_1c;
@@ -473,10 +473,10 @@ FactoryBase *ModeStaffroll::func_v118() {
         StartMainFadeToBlack(this, 60);
         StartSubFadeToBlack(this, 60);
     }
-    return mStaffrollFrames >= STAFFROLL_EXIT_FRAME ? data_020f18d8 : 0;
+    return mStaffrollFrames >= STAFFROLL_EXIT_FRAME ? gFactoryModeSaveComplete : 0;
 }
 
-void ModeStaffroll::func_v119() {
+void ModeStaffroll::DrawMode() {
     u32 backFrames;
     u32 alpha;
     u32 frames = mStaffrollFrames;

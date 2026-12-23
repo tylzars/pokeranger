@@ -192,7 +192,7 @@ void SetupTrialMap(Trial *trial) {
 
                 } else if (command->mVariant == 52) {
                     if (command->mArg2 > 0) {
-                        trial->mSpawnGroup = gTrialData->mUnk_14 + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
+                        trial->mSpawnGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mSpawnTimer = 0;
                         trial->mSpawnInterval = command->mArg2;
                     } else {
@@ -201,7 +201,7 @@ void SetupTrialMap(Trial *trial) {
                 } else if (command->mVariant == 37) {
                     if (command->mArg2 > 0) {
                         extraGroupId = command->mArg1;
-                        trial->mExtraGroup = gTrialData->mUnk_14 + (extraGroupId - FIRST_SPAWN_GROUP_ID);
+                        trial->mExtraGroup = gTrialData->mGroups + (extraGroupId - FIRST_SPAWN_GROUP_ID);
                         trial->mExtraInterval = command->mArg2;
                         trial->mExtraRemaining = command->mArg3;
                     } else {

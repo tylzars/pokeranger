@@ -66,54 +66,54 @@
 
 #pragma thumb off
 
-template <class F, class M> Mode *Factory<F, M>::func_v0() {
+template <class F, class M> Mode *Factory<F, M>::CreateMode() {
     return new M();
 }
 
 #pragma thumb on
 
-FactoryModeTravel *data_020f18e0;
-FactoryModeCopyright *data_020f18e4;
-FactoryModeField *data_020f18f8;
-FactoryModeCommu *data_020f18d0;
-FactoryModeDistselect *data_020f18f0;
-FactoryModeWarning *data_020f18e8;
-FactoryModeLetter *data_020f18ec;
-FactoryModeTitle *data_020f18fc;
-FactoryModeNameselect *data_020f18f4;
-FactoryModeCheckSystem *data_020f18d4;
-FactoryModeSaveComplete *data_020f18d8;
-FactoryModeStaffroll *data_020f18dc;
-FactoryModeDictionary *data_020f18cc;
-UnkStruct_020f18c8 *data_020f18c8;
+FactoryModeTravel *gFactoryModeTravel;
+FactoryModeCopyright *gFactoryModeCopyright;
+FactoryModeField *gFactoryModeField;
+FactoryModeCommu *gFactoryModeCommu;
+FactoryModeDistselect *gFactoryModeDistselect;
+FactoryModeWarning *gFactoryModeWarning;
+FactoryModeLetter *gFactoryModeLetter;
+FactoryModeTitle *gFactoryModeTitle;
+FactoryModeNameselect *gFactoryModeNameselect;
+FactoryModeCheckSystem *gFactoryModeCheckSystem;
+FactoryModeSaveComplete *gFactoryModeSaveComplete;
+FactoryModeStaffroll *gFactoryModeStaffroll;
+FactoryModeDictionary *gFactoryModeDictionary;
+UnkStruct_020f18c8 *gModeMgr;
 
-UnkStruct_0201f3d0 *func_0201f4d4(UnkStruct_0201f3d0 *a) {
-    Unk0201f3d0B *p = a->mPokemon.mUnk_00;
-    Unk0201f3d0B *q = &a->mPokemon.mUnk_00[8];
+CaptureRequest *ConstructCaptureRequest(CaptureRequest *request) {
+    CaptureRequestEntry *entry = request->mPokemon.mUnk_00;
+    CaptureRequestEntry *unusedEnd = &request->mPokemon.mUnk_00[8];
     do {
-        p->mUnk_0c.mCharacter = 0;
-        p++;
-    } while (p != &a->mPokemon.mUnk_00[8]);
-    return a;
+        entry->mHandle.mCharacter = 0;
+        entry++;
+    } while (entry != &request->mPokemon.mUnk_00[8]);
+    return request;
 }
 
 enum Unk0201f3d0C { Unk0201f3d0C_0 };
 enum Unk0201f3d0D { Unk0201f3d0D_0 };
 
-UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
+CaptureRequest::CaptureRequest(const CaptureRequest &a) {
     s32 i;
-    Unk0201f3d0B *p = mPokemon.mUnk_00;
+    CaptureRequestEntry *p = mPokemon.mUnk_00;
     do {
-        p->mUnk_0c.mCharacter = 0;
+        p->mHandle.mCharacter = 0;
         p++;
     } while (p != &mPokemon.mUnk_00[8]);
     mPartyIndex = a.mPartyIndex;
     mUnk_02 = a.mUnk_02;
     mUnk_04 = a.mUnk_04;
     mPokemonCount = a.mPokemonCount;
-    mUnk_08.x = a.mUnk_08.x;
-    mUnk_08.y = a.mUnk_08.y;
-    mUnk_08.z = a.mUnk_08.z;
+    mPosX.x = a.mPosX.x;
+    mPosX.y = a.mPosX.y;
+    mPosX.z = a.mPosX.z;
     mUnk_14 = a.mUnk_14;
     mUnk_18 = a.mUnk_18;
     mUnk_1c = a.mUnk_1c;
@@ -130,57 +130,59 @@ UnkStruct_0201f3d0::UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a) {
     mUnk_2e = a.mUnk_2e;
     mUnk_2f = a.mUnk_2f;
     for (i = 0; i < 8; i++) {
-        mPokemon.mUnk_00[i].mUnk_00 = a.mPokemon.mUnk_00[i].mUnk_00;
-        mPokemon.mUnk_00[i].mUnk_04 = a.mPokemon.mUnk_00[i].mUnk_04;
+        mPokemon.mUnk_00[i].mSpecies = a.mPokemon.mUnk_00[i].mSpecies;
+        mPokemon.mUnk_00[i].mHeading = a.mPokemon.mUnk_00[i].mHeading;
         mPokemon.mUnk_00[i].mUnk_08 = a.mPokemon.mUnk_00[i].mUnk_08;
         mPokemon.mUnk_00[i].mUnk_09 = a.mPokemon.mUnk_00[i].mUnk_09;
-        Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mUnk_00[i].mUnk_0c.mCharacter;
-        Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mUnk_00[i].mUnk_0c.mSerial;
-        mPokemon.mUnk_00[i].mUnk_0c.mCharacter = (Unk02003260A *) t;
-        mPokemon.mUnk_00[i].mUnk_0c.mSerial = u;
+        Unk0201f3d0C t = (Unk0201f3d0C) a.mPokemon.mUnk_00[i].mHandle.mCharacter;
+        Unk0201f3d0D u = (Unk0201f3d0D) a.mPokemon.mUnk_00[i].mHandle.mSerial;
+        mPokemon.mUnk_00[i].mHandle.mCharacter = (Unk02003260A *) t;
+        mPokemon.mUnk_00[i].mHandle.mSerial = u;
     }
 }
 
 inline ModeBase::ModeBase() {
-    mUnk_04 = -0x10000;
+    mSoundSeqId = -0x10000;
 }
 
 Mode::Mode() {}
 
 Mode::~Mode() {}
 
-inline FactoryModeTitle::FactoryModeTitle() : Factory<FactoryModeTitle, ModeTitle>(&data_020f18fc) {}
+inline FactoryModeTitle::FactoryModeTitle() : Factory<FactoryModeTitle, ModeTitle>(&gFactoryModeTitle) {}
 
-inline FactoryModeField::FactoryModeField() : Factory<FactoryModeField, ModeField>(&data_020f18f8) {}
+inline FactoryModeField::FactoryModeField() : Factory<FactoryModeField, ModeField>(&gFactoryModeField) {}
 
 inline FactoryModeNameselect::FactoryModeNameselect()
-    : Factory<FactoryModeNameselect, ModeNameselect>(&data_020f18f4) {}
+    : Factory<FactoryModeNameselect, ModeNameselect>(&gFactoryModeNameselect) {}
 
 inline FactoryModeDistselect::FactoryModeDistselect()
-    : Factory<FactoryModeDistselect, ModeDistselect>(&data_020f18f0) {}
+    : Factory<FactoryModeDistselect, ModeDistselect>(&gFactoryModeDistselect) {}
 
-inline FactoryModeLetter::FactoryModeLetter() : Factory<FactoryModeLetter, ModeLetter>(&data_020f18ec) {}
+inline FactoryModeLetter::FactoryModeLetter() : Factory<FactoryModeLetter, ModeLetter>(&gFactoryModeLetter) {}
 
-inline FactoryModeWarning::FactoryModeWarning() : Factory<FactoryModeWarning, ModeWarning>(&data_020f18e8) {}
+inline FactoryModeWarning::FactoryModeWarning() : Factory<FactoryModeWarning, ModeWarning>(&gFactoryModeWarning) {}
 
-inline FactoryModeCopyright::FactoryModeCopyright() : Factory<FactoryModeCopyright, ModeCopyright>(&data_020f18e4) {}
+inline FactoryModeCopyright::FactoryModeCopyright()
+    : Factory<FactoryModeCopyright, ModeCopyright>(&gFactoryModeCopyright) {}
 
-inline FactoryModeTravel::FactoryModeTravel() : Factory<FactoryModeTravel, ModeTravel>(&data_020f18e0) {}
+inline FactoryModeTravel::FactoryModeTravel() : Factory<FactoryModeTravel, ModeTravel>(&gFactoryModeTravel) {}
 
-inline FactoryModeStaffroll::FactoryModeStaffroll() : Factory<FactoryModeStaffroll, ModeStaffroll>(&data_020f18dc) {}
+inline FactoryModeStaffroll::FactoryModeStaffroll()
+    : Factory<FactoryModeStaffroll, ModeStaffroll>(&gFactoryModeStaffroll) {}
 
 inline FactoryModeSaveComplete::FactoryModeSaveComplete()
-    : Factory<FactoryModeSaveComplete, ModeSaveComplete>(&data_020f18d8) {}
+    : Factory<FactoryModeSaveComplete, ModeSaveComplete>(&gFactoryModeSaveComplete) {}
 
 inline FactoryModeCheckSystem::FactoryModeCheckSystem()
-    : Factory<FactoryModeCheckSystem, ModeCheckSystem>(&data_020f18d4) {}
+    : Factory<FactoryModeCheckSystem, ModeCheckSystem>(&gFactoryModeCheckSystem) {}
 
-inline FactoryModeCommu::FactoryModeCommu() : Factory<FactoryModeCommu, ModeCommu>(&data_020f18d0) {}
+inline FactoryModeCommu::FactoryModeCommu() : Factory<FactoryModeCommu, ModeCommu>(&gFactoryModeCommu) {}
 
 inline FactoryModeDictionary::FactoryModeDictionary()
-    : Factory<FactoryModeDictionary, ModeDictionary>(&data_020f18cc) {}
+    : Factory<FactoryModeDictionary, ModeDictionary>(&gFactoryModeDictionary) {}
 
-void func_0201f15c(UnkStruct_020f18c8 *a) {
+void CreateModeFactories(UnkStruct_020f18c8 *modeMgr) {
     new FactoryModeTitle;
     new FactoryModeField;
     new FactoryModeNameselect;
@@ -194,81 +196,81 @@ void func_0201f15c(UnkStruct_020f18c8 *a) {
     new FactoryModeCheckSystem;
     new FactoryModeCommu;
     new FactoryModeDictionary;
-    func_0201f150(a, data_020f18d4);
+    RequestFirstFactory(modeMgr, gFactoryModeCheckSystem);
 }
 
-void func_0201f158(UnkStruct_020f18c8 *a, FactoryBase *b) {
-    a->mUnk_6c = b;
+void RequestNextFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory) {
+    modeMgr->mUnk_6c = factory;
 }
 
-void func_0201f150(UnkStruct_020f18c8 *a, FactoryBase *b) {
-    func_0201f158(a, b);
+void RequestFirstFactory(UnkStruct_020f18c8 *modeMgr, FactoryBase *factory) {
+    RequestNextFactory(modeMgr, factory);
 }
 
 ModeBank::ModeBank() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mBgBank = 0;
+    mObjBank = 0;
+    mBgExtPlttBank = 0;
     mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
+    mTexBank = 0;
+    mTexPlttBank = 0;
     mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_24 = 0;
+    mSubBgBank = 0;
+    mSubObjBank = 0;
+    mSubBgExtPlttBank = 0;
     mUnk_28 = 0;
 }
 
-void func_0201f114(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 1, b);
-    a.mUnk_00 = b;
+void SetBgBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 1, value);
+    bank.mBgBank = value;
 }
 
-void func_0201f0f4(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 2, b);
-    a.mUnk_04 = b;
+void SetObjBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 2, value);
+    bank.mObjBank = value;
 }
 
-void func_0201f0d4(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 3, b);
-    a.mUnk_08 = b;
+void SetBgExtPlttBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 3, value);
+    bank.mBgExtPlttBank = value;
 }
 
-void func_0201f0b4(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 5, b);
-    a.mUnk_10 = b;
+void SetTexBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 5, value);
+    bank.mTexBank = value;
 }
 
-void func_0201f094(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 6, b);
-    a.mUnk_14 = b;
+void SetTexPlttBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 6, value);
+    bank.mTexPlttBank = value;
 }
 
-void func_0201f074(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 8, b);
-    a.mUnk_1c = b;
+void SetSubBgBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 8, value);
+    bank.mSubBgBank = value;
 }
 
-void func_0201f054(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 9, b);
-    a.mUnk_20 = b;
+void SetSubObjBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 9, value);
+    bank.mSubObjBank = value;
 }
 
-void func_0201f034(ModeBank &a, s32 b) {
-    QueueCallOneArg(gCallQueue, 10, b);
-    a.mUnk_24 = b;
+void SetSubBgExtPlttBank(ModeBank &bank, s32 value) {
+    QueueCallOneArg(gCallQueue, 10, value);
+    bank.mSubBgExtPlttBank = value;
 }
 
 #pragma thumb off
 
-void func_0201f008(void *a, u32 b) {
-    vu32 m = 0;
-    MIi_CpuClearFast(m, a, b);
+void ClearMemoryFast(void *dest, u32 size) {
+    vu32 zero = 0;
+    MIi_CpuClearFast(zero, dest, size);
 }
 
-void func_0201efe8(void *a, u32 b, u32 c) {
-    vu32 m = b;
-    MIi_CpuClearFast(m, a, c);
+void FillMemoryFast(void *dest, u32 value, u32 size) {
+    vu32 fill = value;
+    MIi_CpuClearFast(fill, dest, size);
 }
 
 #pragma thumb on
@@ -277,21 +279,23 @@ enum Unk0201ef40A { Unk0201ef40A_0 };
 enum Unk0201ef40B { Unk0201ef40B_0 };
 enum Unk0201ef40C { Unk0201ef40C_0 };
 enum Unk0201ef40D { Unk0201ef40D_0 };
-void func_0201ef40(ModeBank &a) {
+// Queues the calls that clear video memory, both OAMs and both palettes.
+void QueueClearVideoMemory(ModeBank &bank) {
     QueueCallOneArg(gCallQueue, 13, 0x1ff);
-    Unk0201ef40A f = (Unk0201ef40A) (s32) func_0201f008;
-    QueueCallThreeArgs(gCallQueue, 149, f, 0x6800000, 0xa4000);
+    Unk0201ef40A clearFunc = (Unk0201ef40A) (s32) ClearMemoryFast;
+    QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x6800000, 0xa4000);
     QueueCall(gCallQueue, 38);
-    Unk0201ef40D k = (Unk0201ef40D) 0x400;
-    Unk0201ef40C c = (Unk0201ef40C) 0xc0;
-    Unk0201ef40B g = (Unk0201ef40B) (s32) func_0201efe8;
-    QueueCallFourArgs(gCallQueue, 150, g, 0x7000000, c, k);
-    QueueCallThreeArgs(gCallQueue, 149, f, 0x5000000, k);
-    QueueCallFourArgs(gCallQueue, 150, g, 0x7000400, c, k);
-    QueueCallThreeArgs(gCallQueue, 149, f, 0x5000400, k);
+    Unk0201ef40D regionSize = (Unk0201ef40D) 0x400;
+    Unk0201ef40C oamValue = (Unk0201ef40C) 0xc0;
+    Unk0201ef40B fillFunc = (Unk0201ef40B) (s32) FillMemoryFast;
+    QueueCallFourArgs(gCallQueue, 150, fillFunc, 0x7000000, oamValue, regionSize);
+    QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x5000000, regionSize);
+    QueueCallFourArgs(gCallQueue, 150, fillFunc, 0x7000400, oamValue, regionSize);
+    QueueCallThreeArgs(gCallQueue, 149, clearFunc, 0x5000400, regionSize);
 }
 
-void func_0201eec4(ModeBank *a) {
+// Queues the calls that release the video memory banks from their uses.
+void QueueDisableVramBanks(ModeBank *bank) {
     QueueCall(gCallQueue, 26);
     QueueCall(gCallQueue, 27);
     QueueCall(gCallQueue, 28);
@@ -307,23 +311,23 @@ void func_0201eec4(ModeBank *a) {
 
 inline ModeSoundLoad::~ModeSoundLoad() {}
 
-ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
+ModeMgr::ModeMgr() : mCurrentMode(NULL), mCurrentFactory(NULL), mNextFactory(NULL) {
     InitWazaSound(&mUnk_0c850);
     gPlayStats = &mUnk_0c9a4;
     LoadPokemonDataTable(&mUnk_0ce9c);
-    LoadYakumonoCsv(&mUnk_0ceac);
+    LoadYakumonoCsv(&mYakumonoCsv);
     InitItemTable(&mUnk_0cec0);
     LoadTrialData(&mUnk_0ced4);
     InitLineScroll(&mUnk_0ceec);
     InitMicrophoneHistory(&mUnk_0cf14);
     mUnk_0cf64.Init();
     InitMissionData(&mUnk_143e0);
-    mUnk_14604 = 1;
-    mUnk_14605 = 1;
-    mUnk_14606 = 0;
-    mUnk_14607 = 0;
-    mUnk_14608 = 0;
-    data_020f18c8 = (UnkStruct_020f18c8 *) this;
+    mResetEnabled = 1;
+    mSleepEnabled = 1;
+    mPauseTimer = 0;
+    mPauseDelayTimer = 0;
+    mPendingPauseFrameCount = 0;
+    gModeMgr = (UnkStruct_020f18c8 *) this;
     QueueCall(gCallQueue, 42);
     QueueCall(gCallQueue, 46);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 16);
@@ -333,1016 +337,1020 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
 }
 
 ModeMgr::~ModeMgr() {
-    if (mUnk_00064 != NULL) {
-        delete mUnk_00064;
+    if (mCurrentMode != NULL) {
+        delete mCurrentMode;
     }
-    data_020f18c8 = NULL;
+    gModeMgr = NULL;
     ReleaseMissionData(&mUnk_143e0);
     mUnk_0cf64.Release();
     ReleaseMicrophoneHistory(&mUnk_0cf14);
     gLineScrollMgr = NULL;
     ReleaseTrialData(&mUnk_0ced4);
     ReleaseItemTable(&mUnk_0cec0);
-    ReleaseYakumonoCsv(&mUnk_0ceac);
+    ReleaseYakumonoCsv(&mYakumonoCsv);
     ReleasePokemonDataTable(&mUnk_0ce9c);
     gPlayStats = NULL;
     ReleaseWazaSound(&mUnk_0c850);
 }
 
-void ModeMgr::func_0201e8d0() {
-    FactoryBase *r = mUnk_0006c;
-    if (r != NULL) {
-        mUnk_0006c = NULL;
-        if (mUnk_00064 != NULL) {
-            ModeBank t = *mUnk_00064;
-            delete mUnk_00064;
-            func_0201eec4(&t);
-            if (mUnk_0006c != NULL) {
-                r = mUnk_0006c;
-                mUnk_0006c = NULL;
+// One frame: switches modes if requested, then updates the mode and the objects.
+void ModeMgr::Update() {
+    FactoryBase *factory = mNextFactory;
+    if (factory != NULL) {
+        mNextFactory = NULL;
+        if (mCurrentMode != NULL) {
+            ModeBank bank = *mCurrentMode;
+            delete mCurrentMode;
+            QueueDisableVramBanks(&bank);
+            if (mNextFactory != NULL) {
+                factory = mNextFactory;
+                mNextFactory = NULL;
             }
         }
-        if (mUnk_00068 != NULL) {
+        if (mCurrentFactory != NULL) {
             DC_FlushAll();
             IC_InvalidateAll();
-            FS_UnloadOverlay(0, mUnk_00068->func_v1());
+            FS_UnloadOverlay(0, mCurrentFactory->GetOverlayId());
         }
-        FS_LoadOverlay(0, r->func_v1());
+        FS_LoadOverlay(0, factory->GetOverlayId());
         DC_FlushAll();
         IC_InvalidateAll();
-        mUnk_00068 = r;
-        mUnk_00064 = r->func_v0();
+        mCurrentFactory = factory;
+        mCurrentMode = factory->CreateMode();
     }
-    if (mUnk_00064 != NULL) {
-        FactoryBase *t = mUnk_00064->func_v118();
-        if (mUnk_0006c == NULL) {
-            mUnk_0006c = t;
+    if (mCurrentMode != NULL) {
+        FactoryBase *nextFactory = mCurrentMode->UpdateMode();
+        if (mNextFactory == NULL) {
+            mNextFactory = nextFactory;
         }
     }
-    if (mUnk_14606 != 0) {
-        mUnk_14606--;
+    if (mPauseTimer != 0) {
+        mPauseTimer--;
     }
-    if (mUnk_14607 != 0) {
-        mUnk_14607--;
-        if (mUnk_14607 == 0) {
-            mUnk_14606 = mUnk_14608;
-            mUnk_14608 = 0;
+    if (mPauseDelayTimer != 0) {
+        mPauseDelayTimer--;
+        if (mPauseDelayTimer == 0) {
+            mPauseTimer = mPendingPauseFrameCount;
+            mPendingPauseFrameCount = 0;
         }
     }
-    UpdateAllObjs(&mUnk_01360.mUnk_0000);
-    UpdateAllObjs(&mUnk_01360.mUnk_5a78);
-    AnimateAllObjs(&mUnk_01360.mUnk_0000);
-    AnimateAllObjs(&mUnk_01360.mUnk_5a78);
-    DrawAllObjs(&mUnk_01360.mUnk_0000);
-    DrawAllObjs(&mUnk_01360.mUnk_5a78);
+    UpdateAllObjs(&mObjMgrs.mObjMainMgr);
+    UpdateAllObjs(&mObjMgrs.mObjSubMgr);
+    AnimateAllObjs(&mObjMgrs.mObjMainMgr);
+    AnimateAllObjs(&mObjMgrs.mObjSubMgr);
+    DrawAllObjs(&mObjMgrs.mObjMainMgr);
+    DrawAllObjs(&mObjMgrs.mObjSubMgr);
     func_0201ffac(this);
     UpdateMicrophoneHistory(&mUnk_0cf14);
     UpdateLineScrolls(&mUnk_0ceec);
 }
 
-s32 ModeMgr::func_v0(s32 a, u8 b) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v0((&gGameData->mPlayerInputIndices)[a], b);
-        return b;
+s32 ModeMgr::SetPlayerDragVisible(s32 player, u8 visible) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetPlayerDragVisible((&gGameData->mPlayerInputIndices)[player], visible);
+        return visible;
     }
     return 0;
 }
 
-s32 ModeMgr::func_0201e868(s32 a, s32 b) {
-    if (mUnk_00064 != NULL) {
-        s32 t = (&gGameData->mPlayerInputIndices)[a];
-        if (b != 0) {
-            mUnk_00064->func_v1(t, 7);
+s32 ModeMgr::SetPlayerPriorityLimitRaised(s32 player, s32 raised) {
+    if (mCurrentMode != NULL) {
+        s32 inputIndex = (&gGameData->mPlayerInputIndices)[player];
+        if (raised != 0) {
+            mCurrentMode->SetPlayerPriorityLimit(inputIndex, 7);
         } else {
-            mUnk_00064->func_v1(t, 3);
+            mCurrentMode->SetPlayerPriorityLimit(inputIndex, 3);
         }
-        return b;
+        return raised;
     }
     return 0;
 }
 
-s32 ModeMgr::func_0201e834(s32 a) {
-    s32 n = gGameData->mPlayerCount;
-    s32 i = 0;
-    for (; i < n; i++) {
-        func_0201e868(i, a);
+s32 ModeMgr::SetAllPriorityLimitsRaised(s32 raised) {
+    s32 count = gGameData->mPlayerCount;
+    s32 player = 0;
+    for (; player < count; player++) {
+        SetPlayerPriorityLimitRaised(player, raised);
     }
-    return a;
+    return raised;
 }
 
-s32 ModeMgr::func_0201e7f8(s32 a, s32 b) {
-    if (mUnk_00064 != NULL) {
-        s32 t = (&gGameData->mPlayerInputIndices)[a];
-        if (b != 0) {
-            mUnk_00064->func_v1(t, 7);
+s32 ModeMgr::SetMenuPriorityLimitRaised(s32 player, s32 raised) {
+    if (mCurrentMode != NULL) {
+        s32 inputIndex = (&gGameData->mPlayerInputIndices)[player];
+        if (raised != 0) {
+            mCurrentMode->SetPlayerPriorityLimit(inputIndex, 7);
         } else {
-            mUnk_00064->func_v1(t, 3);
+            mCurrentMode->SetPlayerPriorityLimit(inputIndex, 3);
         }
-        return b;
+        return raised;
     }
     return 0;
 }
 
-s32 ModeSoundLoad::func_0201e7cc(s32 b) {
-    s32 i = 0;
-    s32 n = mGroupCount;
-    for (; i < n; i++) {
-        if (mGroups[i].mUnk_00 != 3 && b == mGroups[i].mUnk_04) {
-            return 1;
+BOOL ModeSoundLoad::IsSoundGroupLoadedBelowKind3(s32 groupNo) {
+    s32 index = 0;
+    s32 count = mGroupCount;
+    for (; index < count; index++) {
+        if (mGroups[index].mUnk_00 != 3 && groupNo == mGroups[index].mUnk_04) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeSoundLoad::func_0201e7a4(s32 b, s32 c) {
-    s32 i = 0;
-    s32 n = mGroupCount;
-    for (; i < n; i++) {
-        if (b == mGroups[i].mUnk_00 && c == mGroups[i].mUnk_04) {
-            return 1;
+BOOL ModeSoundLoad::IsSoundGroupLoadedAsKind(s32 kind, s32 groupNo) {
+    s32 index = 0;
+    s32 count = mGroupCount;
+    for (; index < count; index++) {
+        if (kind == mGroups[index].mUnk_00 && groupNo == mGroups[index].mUnk_04) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 ModeSoundLoad::func_0201e784(s32 b) {
-    s32 i = 0;
-    s32 n = mGroupCount;
-    for (; i < n; i++) {
-        if (b == mGroups[i].mUnk_04) {
-            return 1;
+BOOL ModeSoundLoad::IsSoundGroupLoaded(s32 groupNo) {
+    s32 index = 0;
+    s32 count = mGroupCount;
+    for (; index < count; index++) {
+        if (groupNo == mGroups[index].mUnk_04) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void ModeSoundLoad::func_0201e754() {
-    s32 i;
+void ModeSoundLoad::ResetSoundGroups() {
+    s32 kind;
     StopAllSoundSeqs(gSound, 0);
     ReloadSoundArchive(gSound);
     mPendingHeapState = -1;
     mGroupCount = 0;
-    for (i = 0; i < 4; i++) {
-        mKindHeapStates[i] = -1;
+    for (kind = 0; kind < 4; kind++) {
+        mKindHeapStates[kind] = -1;
     }
 }
 
 enum Unk0201e6fcA { Unk0201e6fcA_0 };
 
-void ModeSoundLoad::func_0201e6fc(s32 b) {
-    s32 v = mKindHeapStates[b];
-    if (v != -1) {
-        s32 i;
-        s32 n;
-        mPendingHeapState = v;
+void ModeSoundLoad::UnloadSoundGroupsFromKind(s32 kind) {
+    s32 heapState = mKindHeapStates[kind];
+    if (heapState != -1) {
+        s32 index;
+        s32 count;
+        mPendingHeapState = heapState;
         LoadSoundHeapState(gSound, mPendingHeapState);
-        for (i = 0, n = mGroupCount; i < n; i++) {
-            if (b == mGroups[i].mUnk_00) {
-                mGroupCount = i;
+        for (index = 0, count = mGroupCount; index < count; index++) {
+            if (kind == mGroups[index].mUnk_00) {
+                mGroupCount = index;
                 break;
             }
         }
-        Unk0201e6fcA m = (Unk0201e6fcA) -1;
-        for (; b < 4; b++) {
-            mKindHeapStates[b] = m;
+        Unk0201e6fcA none = (Unk0201e6fcA) -1;
+        for (; kind < 4; kind++) {
+            mKindHeapStates[kind] = none;
         }
     }
 }
 
-void ModeSoundLoad::func_0201e6f0() {
-    func_0201e6fc(1);
+void ModeSoundLoad::UnloadSoundGroupsFromKind1() {
+    UnloadSoundGroupsFromKind(1);
 }
 
-void ModeSoundLoad::func_0201e6e4() {
-    func_0201e6fc(2);
+void ModeSoundLoad::UnloadSoundGroupsFromKind2() {
+    UnloadSoundGroupsFromKind(2);
 }
 
-void ModeSoundLoad::func_0201e65c(s32 b) {
-    LoadedSoundGroup t[8];
-    s32 i;
-    s32 n = mGroupCount;
-    for (i = 0; i < n; i++) {
-        t[i] = mGroups[i];
+// Resets the sound heap and loads the groups again up to the first one of the kind.
+void ModeSoundLoad::ReloadSoundGroupsBeforeKind(s32 kind) {
+    LoadedSoundGroup groups[8];
+    s32 index;
+    s32 count = mGroupCount;
+    for (index = 0; index < count; index++) {
+        groups[index] = mGroups[index];
     }
-    func_0201e754();
-    for (i = 0; i < n; i++) {
-        if (b == t[i].mUnk_00) {
+    ResetSoundGroups();
+    for (index = 0; index < count; index++) {
+        if (kind == groups[index].mUnk_00) {
             return;
         }
-        switch (t[i].mUnk_00) {
+        switch (groups[index].mUnk_00) {
             case 0:
-                func_0201e590(t[i].mUnk_04);
+                LoadKind0SoundGroup(groups[index].mUnk_04);
                 break;
             case 1:
-                func_0201e584(t[i].mUnk_04);
+                LoadKind1SoundGroup(groups[index].mUnk_04);
                 break;
             case 2:
-                func_0201e578(t[i].mUnk_04);
+                LoadKind2SoundGroup(groups[index].mUnk_04);
                 break;
             case 3:
-                func_0201e54c(t[i].mUnk_04);
+                LoadKind3SoundGroup(groups[index].mUnk_04);
                 break;
         }
     }
 }
 
-s32 ModeSoundLoad::func_0201e5d0(s32 b, s32 c) {
-    s32 v;
-    s32 i;
+// Loads a sound group unless loaded, keeping the heap state from before each kind.
+BOOL ModeSoundLoad::AddSoundGroup(s32 kind, s32 groupNo) {
+    s32 heapState;
+    s32 index;
     if (mGroupCount < 8) {
-        if (func_0201e784(c) != 0) {
-            return 1;
+        if (IsSoundGroupLoaded(groupNo) != 0) {
+            return TRUE;
         }
-        if (mKindHeapStates[b] == -1) {
-            v = mPendingHeapState;
-            if (v == -1) {
-                v = SaveSoundHeapState(gSound);
+        if (mKindHeapStates[kind] == -1) {
+            heapState = mPendingHeapState;
+            if (heapState == -1) {
+                heapState = SaveSoundHeapState(gSound);
             }
-            for (i = 0; i <= b; i++) {
-                if (mKindHeapStates[i] == -1) {
-                    mKindHeapStates[i] = v;
+            for (index = 0; index <= kind; index++) {
+                if (mKindHeapStates[index] == -1) {
+                    mKindHeapStates[index] = heapState;
                 }
             }
         }
-        LoadSoundGroup(gSound, c);
-        mGroups[mGroupCount].mUnk_00 = b;
-        mGroups[mGroupCount].mUnk_04 = c;
+        LoadSoundGroup(gSound, groupNo);
+        mGroups[mGroupCount].mUnk_00 = kind;
+        mGroups[mGroupCount].mUnk_04 = groupNo;
         mGroupCount++;
         mPendingHeapState = -1;
     } else {
-        return 0;
+        return FALSE;
     }
 }
 
-s32 ModeSoundLoad::func_0201e59c(s32 b, s32 c) {
-    if (func_0201e7a4(b, c) == 0 && mKindHeapStates[b] != -1) {
-        func_0201e6fc(b);
+BOOL ModeSoundLoad::SetSoundGroup(s32 kind, s32 groupNo) {
+    if (IsSoundGroupLoadedAsKind(kind, groupNo) == 0 && mKindHeapStates[kind] != -1) {
+        UnloadSoundGroupsFromKind(kind);
     }
-    return func_0201e5d0(b, c);
+    return AddSoundGroup(kind, groupNo);
 }
 
-void ModeSoundLoad::func_0201e590(s32 b) {
-    func_0201e5d0(0, b);
+void ModeSoundLoad::LoadKind0SoundGroup(s32 groupNo) {
+    AddSoundGroup(0, groupNo);
 }
 
-void ModeSoundLoad::func_0201e584(s32 b) {
-    func_0201e5d0(1, b);
+void ModeSoundLoad::LoadKind1SoundGroup(s32 groupNo) {
+    AddSoundGroup(1, groupNo);
 }
 
-void ModeSoundLoad::func_0201e578(s32 b) {
-    func_0201e59c(2, b);
+void ModeSoundLoad::LoadKind2SoundGroup(s32 groupNo) {
+    SetSoundGroup(2, groupNo);
 }
 
-void ModeSoundLoad::func_0201e54c(s32 b) {
-    if (func_0201e59c(3, b) == 0) {
-        func_0201e65c(3);
-        func_0201e59c(3, b);
-    }
-}
-
-void ModeSoundLoad::func_0201e4d4(s32 b, s32 c, s32 d) {
-    func_0201e54c(b);
-    c &= 0xffff0fff;
-    if (StartSoundSeq(gSound, c, d) == 0) {
-        data_020f18c8->mUnk_08.func_0201e754();
-        data_020f18c8->mUnk_08.func_0201e590(3);
-        data_020f18c8->mUnk_08.func_0201e590(2);
-        data_020f18c8->mUnk_08.func_0201e584(6);
-        func_0201e54c(b);
-        StartSoundSeq(gSound, c, d);
+void ModeSoundLoad::LoadKind3SoundGroup(s32 groupNo) {
+    if (SetSoundGroup(3, groupNo) == 0) {
+        ReloadSoundGroupsBeforeKind(3);
+        SetSoundGroup(3, groupNo);
     }
 }
 
-s32 ModeSoundLoad::func_0201e4c4(s32 b) {
-    return StopSoundSeq(gSound, b);
+// Starts a sequence with its group; if that fails, rebuilds the groups and tries again.
+void ModeSoundLoad::StartSoundSeqWithGroup(s32 groupNo, s32 seqNo, s32 fadeFrames) {
+    LoadKind3SoundGroup(groupNo);
+    seqNo &= 0xffff0fff;
+    if (StartSoundSeq(gSound, seqNo, fadeFrames) == 0) {
+        gModeMgr->mUnk_08.ResetSoundGroups();
+        gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
+        gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
+        gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
+        LoadKind3SoundGroup(groupNo);
+        StartSoundSeq(gSound, seqNo, fadeFrames);
+    }
 }
 
-s32 ModeSoundLoad::func_0201e4b4() {
+s32 ModeSoundLoad::StopModeSoundSeq(s32 fadeFrames) {
+    return StopSoundSeq(gSound, fadeFrames);
+}
+
+s32 ModeSoundLoad::IsModeSoundSeqPlaying() {
     return IsSoundSeqPlaying(gSound);
 }
 
-void ModeBase::func_v82(s32 a, s32 b) {
-    mUnk_04 = a;
-    data_020f18c8->mUnk_08.func_0201e4d4(a, b, 0);
+void ModeBase::SetOverrideSoundSeq(s32 groupNo, s32 seqNo) {
+    mSoundSeqId = groupNo;
+    gModeMgr->mUnk_08.StartSoundSeqWithGroup(groupNo, seqNo, 0);
 }
 
-void ModeBase::func_v83(s32 a, s32 b) {
-    mUnk_04 = a;
-    data_020f18c8->mUnk_08.func_0201e4d4(a, b, 0);
+void ModeBase::SetBaseSoundSeq(s32 groupNo, s32 seqNo) {
+    mSoundSeqId = groupNo;
+    gModeMgr->mUnk_08.StartSoundSeqWithGroup(groupNo, seqNo, 0);
 }
 
-void ModeBase::func_v84(s32 a, s32 b) {
-    mUnk_04 = a;
-    data_020f18c8->mUnk_08.func_0201e4d4((u32) a >> 16, a & 0xffff, b);
+void ModeBase::StartSoundSeqById(s32 seqId, s32 fadeFrames) {
+    mSoundSeqId = seqId;
+    gModeMgr->mUnk_08.StartSoundSeqWithGroup((u32) seqId >> 16, seqId & 0xffff, fadeFrames);
 }
 
-void ModeBase::func_v85(s32 a) {
-    mUnk_04 = -0x10000;
-    data_020f18c8->mUnk_08.func_0201e4c4(a);
+void ModeBase::StopCurrentSoundSeq(s32 fadeFrames) {
+    mSoundSeqId = -0x10000;
+    gModeMgr->mUnk_08.StopModeSoundSeq(fadeFrames);
 }
 
-void ModeBase::func_v2(s32 a, s32 b) {
-    volatile Unk0201e330 t;
-    GameData *q;
-    PlayerRecord *p;
-    s32 i;
+void ModeBase::func_v2(s32 missionId, s32 arg) {
+    volatile Unk0201e330 request;
+    GameData *game;
+    PlayerRecord *record;
+    s32 player;
     gGameData->SetupNewGame();
     InitParty(gGameData->mParties, 0);
-    p = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
-    if (a > 0x1000) {
-        p->mMissionRecords[a - 0x1000].mUnk_00 = 2;
-        SetProgressVariable(p);
+    record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
+    if (missionId > 0x1000) {
+        record->mMissionRecords[missionId - 0x1000].mUnk_00 = 2;
+        SetProgressVariable(record);
     }
-    for (i = 0; i < gGameData->mPlayerCount; i++) {
-        SetupStartMembers((*(GameData **) &gGameData)->mParties + i, 1);
+    for (player = 0; player < gGameData->mPlayerCount; player++) {
+        SetupStartMembers((*(GameData **) &gGameData)->mParties + player, 1);
     }
-    func_02018864(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], a);
-    if (a >= DELIVERY_MISSION_FIRST_ID && a <= DELIVERY_MISSION_LAST_ID) {
-        gGameData->SetupForMission(a);
+    func_02018864(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], missionId);
+    if (missionId >= DELIVERY_MISSION_FIRST_ID && missionId <= DELIVERY_MISSION_LAST_ID) {
+        gGameData->SetupForMission(missionId);
     }
-    gMissionData->mUnk_002 = a;
-    t.mUnk_08 = 0;
-    t.mUnk_0d = 0;
-    t.mUnk_0c = 0;
-    q = gGameData;
-    q->mNextMissionId = a;
-    q->mNextMissionInfoIndex = b;
-    q->mNextMapId = t.mUnk_08;
-    q->mNextIsFreeMode = t.mUnk_0c;
-    q->mUnk_7429 = t.mUnk_0d;
+    gMissionData->mUnk_002 = missionId;
+    request.mUnk_08 = 0;
+    request.mUnk_0d = 0;
+    request.mUnk_0c = 0;
+    game = gGameData;
+    game->mNextMissionId = missionId;
+    game->mNextMissionInfoIndex = arg;
+    game->mNextMapId = request.mUnk_08;
+    game->mNextIsFreeMode = request.mUnk_0c;
+    game->mUnk_7429 = request.mUnk_0d;
 }
 
-void func_0201e320(void *a, s32 b) {
-    gGameData->SetupForMission(b);
+void SetupGameForMission(void *unused, s32 missionId) {
+    gGameData->SetupForMission(missionId);
 }
 
-s32 ModeBase::func_v1(s32 player, s32 limit) {
+s32 ModeBase::SetPlayerPriorityLimit(s32 player, s32 limit) {
     return 1;
 }
 
 s32 ModeMgr::func_v114(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v114(player);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v114(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v113(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v113(request, requestArg1, requestArg2, requestArg3);
+s32 ModeMgr::RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestMenu(request, requestArg1, requestArg2, requestArg3);
     }
     return 0;
 }
 
-void ModeMgr::func_v110(s32 player) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v110(player);
+void ModeMgr::SetRestartScript(s32 player) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetRestartScript(player);
     }
 }
 
-BOOL ModeMgr::func_v109(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v109(player);
+BOOL ModeMgr::IsHealDone(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsHealDone(player);
     }
-    return 0;
+    return FALSE;
 }
 
-void ModeMgr::func_v108(s32 player, s32 amount, u8 showsEffect) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v108(player, amount, showsEffect);
+void ModeMgr::AddHealAmount(s32 player, s32 amount, u8 showsEffect) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->AddHealAmount(player, amount, showsEffect);
     }
 }
 
 u8 ModeMgr::func_v107() {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v107();
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v107();
     }
     return 1;
 }
 
 void ModeMgr::func_v106(u8 value) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v106(value);
+    if (mCurrentMode != NULL) {
+        mCurrentMode->func_v106(value);
     }
 }
 
-void ModeMgr::func_v105(u8 requested) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v105(requested);
+void ModeMgr::SetHpGaugeShowNowRequested(u8 requested) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetHpGaugeShowNowRequested(requested);
     }
 }
 
-void ModeMgr::func_v103(Unk02003260A *character) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v103(character);
+void ModeMgr::SetMessageCharacter(Unk02003260A *character) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetMessageCharacter(character);
     }
 }
 
-void ModeMgr::func_v102(u8 disabled) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v102(disabled);
+void ModeMgr::SetMessagesDisabled(u8 disabled) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetMessagesDisabled(disabled);
     }
 }
 
-void ModeMgr::func_v101(u8 disabled) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v101(disabled);
+void ModeMgr::SetTouchDragDisabled(u8 disabled) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetTouchDragDisabled(disabled);
     }
 }
 
-void ModeMgr::func_v100(s32 openMode) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v100(openMode);
+void ModeMgr::SetMenuOpenMode(s32 openMode) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetMenuOpenMode(openMode);
     }
 }
 
-void ModeMgr::func_v99(s32 player) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v99(player);
+void ModeMgr::RequestStaffroll(s32 player) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestStaffroll(player);
     }
 }
 
-s32 ModeMgr::func_v97() {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v97();
-    }
-    return 0;
-}
-
-s32 ModeMgr::func_v96(s32 saveKind, s32 saveArgument) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v96(saveKind, saveArgument);
+s32 ModeMgr::IsSaveDone() {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsSaveDone();
     }
     return 0;
 }
 
-void ModeMgr::func_v95(s32 player, s32 frames) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v95(player, frames);
-    }
-}
-
-s32 ModeMgr::func_v91(s32 x, s32 y) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v91(x, y);
+s32 ModeMgr::RequestSave(s32 saveKind, s32 saveArgument) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestSave(saveKind, saveArgument);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v93() {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v93();
+void ModeMgr::ResetCameraToPlayer(s32 player, s32 frames) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->ResetCameraToPlayer(player, frames);
+    }
+}
+
+s32 ModeMgr::IsPointOnCaptureMenu(s32 x, s32 y) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsPointOnCaptureMenu(x, y);
     }
     return 0;
 }
 
-void ModeMgr::func_v92(s32 rowId, s32 variant) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v92(rowId, variant);
-    }
-}
-
-s32 ModeMgr::func_v90(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v90(player);
+s32 ModeMgr::IsScreenTelopDone() {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsScreenTelopDone();
     }
     return 0;
 }
 
-s32 ModeMgr::func_v89(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v89(player);
+void ModeMgr::StartScreenTelop(s32 rowId, s32 variant) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->StartScreenTelop(rowId, variant);
+    }
+}
+
+s32 ModeMgr::IsCaptureTimed(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsCaptureTimed(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v88(s32 player, u32 memberIndex) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v88(player, memberIndex);
+s32 ModeMgr::GetCaptureTime(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetCaptureTime(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v87() {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v87();
+s32 ModeMgr::RequestRemoveMember(s32 player, u32 memberIndex) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestRemoveMember(player, memberIndex);
+    }
+    return 0;
+}
+
+s32 ModeMgr::GetBaseSoundSeqId() {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetBaseSoundSeqId();
     }
     return -0x10000;
 }
 
-s32 ModeMgr::func_v86() {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v86();
+s32 ModeMgr::GetSoundSeqId() {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetSoundSeqId();
     }
     return -0x10000;
 }
 
-void ModeMgr::func_v85(s32 fadeFrames) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v85(fadeFrames);
+void ModeMgr::StopCurrentSoundSeq(s32 fadeFrames) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->StopCurrentSoundSeq(fadeFrames);
     }
 }
 
-void ModeMgr::func_v84(s32 seqId, s32 fadeFrames) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v84(seqId, fadeFrames);
+void ModeMgr::StartSoundSeqById(s32 seqId, s32 fadeFrames) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->StartSoundSeqById(seqId, fadeFrames);
     }
 }
 
-void ModeMgr::func_v83(s32 seqId, s32 fadeFrames) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v83(seqId, fadeFrames);
+void ModeMgr::SetBaseSoundSeq(s32 seqId, s32 fadeFrames) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetBaseSoundSeq(seqId, fadeFrames);
     }
 }
 
-void ModeMgr::func_v82(s32 seqId, s32 fadeFrames) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v82(seqId, fadeFrames);
+void ModeMgr::SetOverrideSoundSeq(s32 seqId, s32 fadeFrames) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetOverrideSoundSeq(seqId, fadeFrames);
     }
 }
 
-void ModeMgr::func_v81(s32 player) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v81(player);
+void ModeMgr::RequestCaptureEnd(s32 player) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestCaptureEnd(player);
     }
 }
 
 void ModeMgr::func_v80(s32 player) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v80(player);
+    if (mCurrentMode != NULL) {
+        mCurrentMode->func_v80(player);
     }
 }
 
 s32 ModeMgr::func_v79(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v79(player);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v79(player);
     }
     return 0;
 }
 
 s32 ModeMgr::func_v78(s32 player, Pokemon *character) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v78(player, character);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v78(player, character);
     }
     return 0;
 }
 
 s32 ModeMgr::func_v77(s32 player, Pokemon *character, s32 entryKind) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v77(player, character, entryKind);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v77(player, character, entryKind);
     }
     return 0;
 }
 
 s32 ModeMgr::func_v76(s32 player, Pokemon *character) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v76(player, character);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v76(player, character);
     }
     return 0;
 }
 
-void ModeMgr::func_v75(s32 player, s32 scriptId) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v75(player, scriptId);
+void ModeMgr::SetCaptureBlockScript(s32 player, s32 scriptId) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetCaptureBlockScript(player, scriptId);
     }
 }
 
-void ModeMgr::func_v74(s32 player, s32 scriptId) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v74(player, scriptId);
+void ModeMgr::SetMenuCloseScript(s32 player, s32 scriptId) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetMenuCloseScript(player, scriptId);
     }
 }
 
-s32 ModeMgr::func_v73(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v73(player);
-    }
-    return 0;
-}
-
-void ModeMgr::func_v72(s32 player, s32 scriptId, s32 delayFrames) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v72(player, scriptId, delayFrames);
-    }
-}
-
-s32 ModeMgr::func_v71(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v71(player);
+s32 ModeMgr::GetDelayedScript(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetDelayedScript(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v70(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v70(player, scriptId, delayFrames, cancelsOnMove);
+void ModeMgr::SetDelayedScript(s32 player, s32 scriptId, s32 delayFrames) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetDelayedScript(player, scriptId, delayFrames);
     }
 }
 
-s32 ModeMgr::func_v69(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v69(player);
+s32 ModeMgr::GetIdleScript(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetIdleScript(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v68(s32 player, s32 scriptId, u8 keepsScript) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v68(player, scriptId, keepsScript);
+void ModeMgr::SetIdleScript(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetIdleScript(player, scriptId, delayFrames, cancelsOnMove);
     }
 }
 
-void ModeMgr::func_v67(s32 player) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v67(player);
+s32 ModeMgr::GetCaptureEndScript(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetCaptureEndScript(player);
+    }
+    return 0;
+}
+
+void ModeMgr::SetCaptureEndScript(s32 player, s32 scriptId, u8 keepsScript) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetCaptureEndScript(player, scriptId, keepsScript);
     }
 }
 
-u8 ModeMgr::func_v65(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v65(player);
+void ModeMgr::RequestHelpDone(s32 player) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestHelpDone(player);
+    }
+}
+
+u8 ModeMgr::IsTrialRequested(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsTrialRequested(player);
     }
     return FALSE;
 }
 
-u8 ModeMgr::func_v64(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v64(player);
+u8 ModeMgr::IsCaptureRequested(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsCaptureRequested(player);
     }
     return FALSE;
 }
 
-s32 ModeMgr::func_v63(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v63(player);
+s32 ModeMgr::IsIdle(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsIdle(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v62(s32 player, u8 effectCount) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v62(player, effectCount);
+void ModeMgr::RequestEffects(s32 player, u8 effectCount) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestEffects(player, effectCount);
     }
 }
 
-void ModeMgr::func_v61(s32 player, s32 itemKind) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v61(player, itemKind);
+void ModeMgr::RequestItem(s32 player, s32 itemKind) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestItem(player, itemKind);
     }
 }
 
-void ModeMgr::func_v60(s32 player, s32 requested) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v60(player, requested);
+void ModeMgr::RequestMissionClearTelop(s32 player, s32 requested) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestMissionClearTelop(player, requested);
     }
 }
 
-s32 ModeMgr::func_v59(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v59(player);
+s32 ModeMgr::IsTelopDone(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsTelopDone(player);
     }
     return 1;
 }
 
-void ModeMgr::func_v58(s32 player, s32 telopCode) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v58(player, telopCode);
+void ModeMgr::RequestTelop(s32 player, s32 telopCode) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestTelop(player, telopCode);
     }
 }
 
-u8 *ModeMgr::func_v57(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v57(player);
+u8 *ModeMgr::GetCompeResult(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetCompeResult(player);
     }
-    return 0;
+    return NULL;
 }
 
-u8 *ModeMgr::func_v56(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v56(player);
+u8 *ModeMgr::GetTrialResult(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetTrialResult(player);
     }
-    return 0;
+    return NULL;
 }
 
-s32 ModeMgr::func_v55(Unk020fb90cC *params) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v55(params);
-    }
-    return 0;
-}
-
-s32 *ModeMgr::func_v54(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v54(player);
+s32 ModeMgr::RequestTrial(Unk020fb90cC *params) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestTrial(params);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v53(UnkStruct_0201f3d0 *request) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v53(request);
+s32 *ModeMgr::GetCaptureResult(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetCaptureResult(player);
+    }
+    return NULL;
+}
+
+s32 ModeMgr::RequestCapture(CaptureRequest *request) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestCapture(request);
     }
     return 0;
 }
 
-UnkStruct_0201f3d0 ModeMgr::func_v50(Vec3 *pos, Pokemon *character) {
-    return mUnk_00064 != NULL ? mUnk_00064->func_v50(pos, character) : func_v50(pos, character);
+CaptureRequest ModeMgr::MakeCaptureRequest(Vec3 *pos, Pokemon *character) {
+    return mCurrentMode != NULL ? mCurrentMode->MakeCaptureRequest(pos, character) : MakeCaptureRequest(pos, character);
 }
 
-s32 ModeMgr::func_v49(s32 frozen) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v49(frozen);
+s32 ModeMgr::SetFreezeFlag4(s32 frozen) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetFreezeFlag4(frozen);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v48(s32 enabled) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v48(enabled);
+s32 ModeMgr::SetEnabledFlag4(s32 enabled) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetEnabledFlag4(enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v47(s32 enabled) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v47(enabled);
+s32 ModeMgr::SetEnabledFlag2(s32 enabled) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetEnabledFlag2(enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v46(s32 enabled) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v46(enabled);
+s32 ModeMgr::SetEnabledFlag1(s32 enabled) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetEnabledFlag1(enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v45(s32 player, s32 locked) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v45(player, locked);
+s32 ModeMgr::SetCaptureMenuLocked(s32 player, s32 locked) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetCaptureMenuLocked(player, locked);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v44(s32 player, s32 enabled) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v44(player, enabled);
+s32 ModeMgr::SetMenuItem18Enabled(s32 player, s32 enabled) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetMenuItem18Enabled(player, enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v43(s32 player, s32 enabled) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v43(player, enabled);
+s32 ModeMgr::SetMenuItem19Enabled(s32 player, s32 enabled) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetMenuItem19Enabled(player, enabled);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v42(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v42(player);
+s32 ModeMgr::SetupCaptureMenuButtons(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetupCaptureMenuButtons(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v41(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v41(player);
+s32 ModeMgr::CloseLocalMenu(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->CloseLocalMenu(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v40(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v40(player);
+s32 ModeMgr::OpenPlayerNoteTapMenu(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->OpenPlayerNoteTapMenu(player);
     }
     return 0;
 }
 
 s32 ModeMgr::OpenPlayerCaptureMenu(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->OpenPlayerCaptureMenu(player);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->OpenPlayerCaptureMenu(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v38(s32 player, Pokemon *character) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v38(player, character);
+s32 ModeMgr::ShowCharacterInMenu(s32 player, Pokemon *character) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->ShowCharacterInMenu(player, character);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v37(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v37(player);
+s32 ModeMgr::RequestReload(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestReload(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v36(s32 player, u8 blocked) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v36(player, blocked);
+void ModeMgr::SetMenuBlocked(s32 player, u8 blocked) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->SetMenuBlocked(player, blocked);
     }
 }
 
 s32 ModeMgr::func_v35(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v35(player);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v35(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v34(s32 player, s32 open) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v34(player, open);
+s32 ModeMgr::RequestMenuOpen(s32 player, s32 open) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestMenuOpen(player, open);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v33(s32 player, s32 scriptId) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v33(player, scriptId);
+s32 ModeMgr::SetHelpDoneScript(s32 player, s32 scriptId) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetHelpDoneScript(player, scriptId);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v32(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
-                      Pokemon *thirdCharacter) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v32(player, messageId, firstCharacter, secondCharacter, thirdCharacter);
+s32 ModeMgr::SetHelpMessage(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
+                            Pokemon *thirdCharacter) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->SetHelpMessage(player, messageId, firstCharacter, secondCharacter, thirdCharacter);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v31(s32 player, Pokemon *firstCharacter, Pokemon *secondCharacter) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v31(player, firstCharacter, secondCharacter);
+s32 ModeMgr::AddMessagePair(s32 player, Pokemon *firstCharacter, Pokemon *secondCharacter) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->AddMessagePair(player, firstCharacter, secondCharacter);
     }
     return 0;
 }
 
-void ModeMgr::func_v29(s32 player, s32 unused) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v29(player, unused);
+void ModeMgr::NopModeBase(s32 player, s32 unused) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->NopModeBase(player, unused);
     }
 }
 
-s32 ModeMgr::func_v28(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v28(player);
+s32 ModeMgr::GetPlayerTrialTime(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetPlayerTrialTime(player);
     }
     return 0;
 }
 
 s32 ModeMgr::func_v27(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v27(player);
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->func_v27(player);
     }
     return 0;
 }
 
-void ModeMgr::func_v26(s32 player, s32 score) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v26(player, score);
+void ModeMgr::AddTrialScore(s32 player, s32 score) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->AddTrialScore(player, score);
     }
 }
 
-s32 ModeMgr::func_v25(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v25(player);
-    }
-    return 0;
-}
-
-s32 ModeMgr::func_v24(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v24(player);
+s32 ModeMgr::GetTrialScore(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetTrialScore(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v23(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v23(player);
+s32 ModeMgr::IsKeepingBestResults(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsKeepingBestResults(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v22(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v22(player);
+s32 ModeMgr::GetCompeTimer(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetCompeTimer(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v21(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v21(player);
+s32 ModeMgr::GetCompeScore(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->GetCompeScore(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v20(s32 player) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v20(player);
+s32 ModeMgr::IsCompeRunning(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->IsCompeRunning(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v19(s32 player, s32 scriptId) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v19(player, scriptId);
+s32 ModeMgr::CancelCompe(s32 player) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->CancelCompe(player);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v18(s32 player, s32 mapIndex, u8 recordIndex) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v18(player, mapIndex, recordIndex);
+s32 ModeMgr::RequestCompe(s32 player, s32 scriptId) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestCompe(player, scriptId);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v14(s32 player, s32 mapId, const char *recordName, s32 exitKind) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v14(player, mapId, recordName, exitKind);
+s32 ModeMgr::RequestIndexedMapChangeNoScript(s32 player, s32 mapIndex, u8 recordIndex) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestIndexedMapChangeNoScript(player, mapIndex, recordIndex);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v15(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v15(player, mapId, character, fades, isolatesCharacter);
+s32 ModeMgr::RequestMapChangeByName(s32 player, s32 mapId, const char *recordName, s32 exitKind) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestMapChangeByName(player, mapId, recordName, exitKind);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v12(s32 player, s32 memberIndex) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v12(player, memberIndex);
+s32 ModeMgr::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestMapChangeWithCharacter(player, mapId, character, fades, isolatesCharacter);
     }
     return 0;
 }
 
-s32 ModeMgr::func_v11(s32 player, u32 memberIndex, s32 enabled) {
-    if (mUnk_00064 != NULL) {
-        return mUnk_00064->func_v11(player, memberIndex, enabled);
+s32 ModeMgr::StartSoloAction(s32 player, s32 memberIndex) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->StartSoloAction(player, memberIndex);
     }
     return 0;
 }
 
-void ModeMgr::func_v10() {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v10();
+s32 ModeMgr::RequestMemberAsk(s32 player, u32 memberIndex, s32 enabled) {
+    if (mCurrentMode != NULL) {
+        return mCurrentMode->RequestMemberAsk(player, memberIndex, enabled);
+    }
+    return 0;
+}
+
+void ModeMgr::RequestExit() {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestExit();
     }
 }
 
-void ModeMgr::func_v9() {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v9();
+void ModeMgr::UnfreezeMap() {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->UnfreezeMap();
     }
 }
 
-void ModeMgr::func_v8() {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v8();
+void ModeMgr::FreezeMapUpdate() {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->FreezeMapUpdate();
     }
 }
 
-void ModeMgr::func_v7() {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v7();
+void ModeMgr::FreezeMap() {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->FreezeMap();
     }
 }
 
-void ModeMgr::func_v6() {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v6();
+void ModeMgr::FinishDeliveryMission() {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->FinishDeliveryMission();
     }
 }
 
-void ModeMgr::func_v5(s32 missionId, s32 arg) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v5(missionId, arg);
+void ModeMgr::FinishAndStartMission(s32 missionId, s32 arg) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->FinishAndStartMission(missionId, arg);
     }
 }
 
-void ModeMgr::func_v3() {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v3();
+void ModeMgr::FinishMission() {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->FinishMission();
     }
 }
 
-void ModeMgr::func_v4(s32 mapIndex, u8 recordIndex) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v4(mapIndex, recordIndex);
+void ModeMgr::FinishMissionAndChangeMap(s32 mapIndex, u8 recordIndex) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->FinishMissionAndChangeMap(mapIndex, recordIndex);
     }
 }
 
 void ModeMgr::func_v2(s32 missionId, s32 arg) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v2(missionId, arg);
+    if (mCurrentMode != NULL) {
+        mCurrentMode->func_v2(missionId, arg);
     }
 }
 
@@ -1350,17 +1358,17 @@ s32 ModeBase::func_v114(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v113(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3) {
+s32 ModeBase::RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 requestArg3) {
     return 0;
 }
 
-void ModeBase::func_v110(s32 player) {}
+void ModeBase::SetRestartScript(s32 player) {}
 
-BOOL ModeBase::func_v109(s32 player) {
+BOOL ModeBase::IsHealDone(s32 player) {
     return TRUE;
 }
 
-void ModeBase::func_v108(s32 player, s32 amount, u8 showsEffect) {}
+void ModeBase::AddHealAmount(s32 player, s32 amount, u8 showsEffect) {}
 
 u8 ModeBase::func_v107() {
     return 1;
@@ -1368,59 +1376,59 @@ u8 ModeBase::func_v107() {
 
 void ModeBase::func_v106(u8 value) {}
 
-void ModeBase::func_v105(u8 requested) {}
+void ModeBase::SetHpGaugeShowNowRequested(u8 requested) {}
 
-void ModeBase::func_v103(Unk02003260A *character) {}
+void ModeBase::SetMessageCharacter(Unk02003260A *character) {}
 
-void ModeBase::func_v102(u8 disabled) {}
+void ModeBase::SetMessagesDisabled(u8 disabled) {}
 
-void ModeBase::func_v101(u8 disabled) {}
+void ModeBase::SetTouchDragDisabled(u8 disabled) {}
 
-void ModeBase::func_v100(s32 openMode) {}
+void ModeBase::SetMenuOpenMode(s32 openMode) {}
 
-void ModeBase::func_v99(s32 player) {}
+void ModeBase::RequestStaffroll(s32 player) {}
 
-s32 ModeBase::func_v97() {
+s32 ModeBase::IsSaveDone() {
     return 0;
 }
 
-s32 ModeBase::func_v96(s32 saveKind, s32 saveArgument) {
+s32 ModeBase::RequestSave(s32 saveKind, s32 saveArgument) {
     return 0;
 }
 
-void ModeBase::func_v95(s32 player, s32 frames) {}
+void ModeBase::ResetCameraToPlayer(s32 player, s32 frames) {}
 
-s32 ModeBase::func_v93() {
+s32 ModeBase::IsScreenTelopDone() {
     return 0;
 }
 
-void ModeBase::func_v92(s32 rowId, s32 variant) {}
+void ModeBase::StartScreenTelop(s32 rowId, s32 variant) {}
 
-s32 ModeBase::func_v91(s32 x, s32 y) {
+s32 ModeBase::IsPointOnCaptureMenu(s32 x, s32 y) {
     return 0;
 }
 
-s32 ModeBase::func_v90(s32 player) {
+s32 ModeBase::IsCaptureTimed(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v89(s32 player) {
+s32 ModeBase::GetCaptureTime(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v88(s32 player, u32 memberIndex) {
+s32 ModeBase::RequestRemoveMember(s32 player, u32 memberIndex) {
     return 0;
 }
 
-s32 ModeBase::func_v87() {
-    return mUnk_04;
+s32 ModeBase::GetBaseSoundSeqId() {
+    return mSoundSeqId;
 }
 
-s32 ModeBase::func_v86() {
-    return mUnk_04;
+s32 ModeBase::GetSoundSeqId() {
+    return mSoundSeqId;
 }
 
-void ModeBase::func_v81(s32 player) {}
+void ModeBase::RequestCaptureEnd(s32 player) {}
 
 void ModeBase::func_v80(s32 player) {}
 
@@ -1440,115 +1448,115 @@ s32 ModeBase::func_v76(s32 player, Pokemon *character) {
     return 0;
 }
 
-void ModeBase::func_v75(s32 player, s32 scriptId) {}
+void ModeBase::SetCaptureBlockScript(s32 player, s32 scriptId) {}
 
-void ModeBase::func_v74(s32 player, s32 scriptId) {}
+void ModeBase::SetMenuCloseScript(s32 player, s32 scriptId) {}
 
-s32 ModeBase::func_v73(s32 player) {
+s32 ModeBase::GetDelayedScript(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v72(s32 player, s32 scriptId, s32 delayFrames) {}
+void ModeBase::SetDelayedScript(s32 player, s32 scriptId, s32 delayFrames) {}
 
-s32 ModeBase::func_v71(s32 player) {
+s32 ModeBase::GetIdleScript(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v70(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {}
+void ModeBase::SetIdleScript(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {}
 
-s32 ModeBase::func_v69(s32 player) {
+s32 ModeBase::GetCaptureEndScript(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v68(s32 player, s32 scriptId, u8 keepsScript) {}
+void ModeBase::SetCaptureEndScript(s32 player, s32 scriptId, u8 keepsScript) {}
 
-void ModeBase::func_v67(s32 player) {}
+void ModeBase::RequestHelpDone(s32 player) {}
 
-u8 ModeBase::func_v65(s32 player) {
+u8 ModeBase::IsTrialRequested(s32 player) {
     return FALSE;
 }
 
-u8 ModeBase::func_v64(s32 player) {
+u8 ModeBase::IsCaptureRequested(s32 player) {
     return FALSE;
 }
 
-s32 ModeBase::func_v63(s32 player) {
+s32 ModeBase::IsIdle(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v62(s32 player, u8 effectCount) {}
+void ModeBase::RequestEffects(s32 player, u8 effectCount) {}
 
-void ModeBase::func_v61(s32 player, s32 itemKind) {}
+void ModeBase::RequestItem(s32 player, s32 itemKind) {}
 
-void ModeBase::func_v60(s32 player, s32 requested) {}
+void ModeBase::RequestMissionClearTelop(s32 player, s32 requested) {}
 
-s32 ModeBase::func_v59(s32 player) {
+s32 ModeBase::IsTelopDone(s32 player) {
     return 1;
 }
 
-void ModeBase::func_v58(s32 player, s32 telopCode) {}
+void ModeBase::RequestTelop(s32 player, s32 telopCode) {}
 
-u8 *ModeBase::func_v57(s32 player) {
+u8 *ModeBase::GetCompeResult(s32 player) {
     return NULL;
 }
 
-u8 *ModeBase::func_v56(s32 player) {
+u8 *ModeBase::GetTrialResult(s32 player) {
     return NULL;
 }
 
-s32 ModeBase::func_v55(Unk020fb90cC *params) {
+s32 ModeBase::RequestTrial(Unk020fb90cC *params) {
     return 0;
 }
 
-s32 *ModeBase::func_v54(s32 player) {
+s32 *ModeBase::GetCaptureResult(s32 player) {
     return NULL;
 }
 
-s32 ModeBase::func_v53(UnkStruct_0201f3d0 *request) {
+s32 ModeBase::RequestCapture(CaptureRequest *request) {
     return 0;
 }
 
-UnkStruct_0201f3d0 ModeBase::func_v50(Vec3 *pos, Pokemon *character) {
-    return UnkStruct_0201f3d0();
+CaptureRequest ModeBase::MakeCaptureRequest(Vec3 *pos, Pokemon *character) {
+    return CaptureRequest();
 }
 
-s32 ModeBase::func_v49(s32 frozen) {
+s32 ModeBase::SetFreezeFlag4(s32 frozen) {
     return frozen;
 }
 
-s32 ModeBase::func_v48(s32 enabled) {
+s32 ModeBase::SetEnabledFlag4(s32 enabled) {
     return enabled;
 }
 
-s32 ModeBase::func_v47(s32 enabled) {
+s32 ModeBase::SetEnabledFlag2(s32 enabled) {
     return enabled;
 }
 
-s32 ModeBase::func_v46(s32 enabled) {
+s32 ModeBase::SetEnabledFlag1(s32 enabled) {
     return enabled;
 }
 
-s32 ModeBase::func_v45(s32 player, s32 locked) {
+s32 ModeBase::SetCaptureMenuLocked(s32 player, s32 locked) {
     return 0;
 }
 
-s32 ModeBase::func_v44(s32 player, s32 enabled) {
+s32 ModeBase::SetMenuItem18Enabled(s32 player, s32 enabled) {
     return 0;
 }
 
-s32 ModeBase::func_v43(s32 player, s32 enabled) {
+s32 ModeBase::SetMenuItem19Enabled(s32 player, s32 enabled) {
     return 0;
 }
 
-s32 ModeBase::func_v42(s32 player) {
+s32 ModeBase::SetupCaptureMenuButtons(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v41(s32 player) {
+s32 ModeBase::CloseLocalMenu(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v40(s32 player) {
+s32 ModeBase::OpenPlayerNoteTapMenu(s32 player) {
     return 0;
 }
 
@@ -1556,40 +1564,40 @@ s32 ModeBase::OpenPlayerCaptureMenu(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v38(s32 player, Pokemon *character) {
+s32 ModeBase::ShowCharacterInMenu(s32 player, Pokemon *character) {
     return 0;
 }
 
-s32 ModeBase::func_v37(s32 player) {
+s32 ModeBase::RequestReload(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v36(s32 player, u8 blocked) {}
+void ModeBase::SetMenuBlocked(s32 player, u8 blocked) {}
 
 s32 ModeBase::func_v35(s32 player) {
     return 1;
 }
 
-s32 ModeBase::func_v34(s32 player, s32 open) {
+s32 ModeBase::RequestMenuOpen(s32 player, s32 open) {
     return 0;
 }
 
-s32 ModeBase::func_v33(s32 player, s32 scriptId) {
+s32 ModeBase::SetHelpDoneScript(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeBase::func_v32(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
-                       Pokemon *thirdCharacter) {
+s32 ModeBase::SetHelpMessage(s32 player, s32 messageId, Pokemon *firstCharacter, Pokemon *secondCharacter,
+                             Pokemon *thirdCharacter) {
     return 0;
 }
 
-s32 ModeBase::func_v31(s32 player, Pokemon *firstCharacter, Pokemon *secondCharacter) {
+s32 ModeBase::AddMessagePair(s32 player, Pokemon *firstCharacter, Pokemon *secondCharacter) {
     return 0;
 }
 
-void ModeBase::func_v29(s32 player, s32 unused) {}
+void ModeBase::NopModeBase(s32 player, s32 unused) {}
 
-s32 ModeBase::func_v28(s32 player) {
+s32 ModeBase::GetPlayerTrialTime(s32 player) {
     return 0;
 }
 
@@ -1597,73 +1605,73 @@ s32 ModeBase::func_v27(s32 player) {
     return 0;
 }
 
-void ModeBase::func_v26(s32 player, s32 score) {}
+void ModeBase::AddTrialScore(s32 player, s32 score) {}
 
-s32 ModeBase::func_v25(s32 player) {
+s32 ModeBase::GetTrialScore(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v24(s32 player) {
+s32 ModeBase::IsKeepingBestResults(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v23(s32 player) {
+s32 ModeBase::GetCompeTimer(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v22(s32 player) {
+s32 ModeBase::GetCompeScore(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v21(s32 player) {
+s32 ModeBase::IsCompeRunning(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v20(s32 player) {
+s32 ModeBase::CancelCompe(s32 player) {
     return 0;
 }
 
-s32 ModeBase::func_v19(s32 player, s32 scriptId) {
+s32 ModeBase::RequestCompe(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeBase::func_v18(s32 player, s32 mapIndex, u8 recordIndex) {
+s32 ModeBase::RequestIndexedMapChangeNoScript(s32 player, s32 mapIndex, u8 recordIndex) {
     return 0;
 }
 
-s32 ModeBase::func_v14(s32 player, s32 mapId, const char *recordName, s32 exitKind) {
+s32 ModeBase::RequestMapChangeByName(s32 player, s32 mapId, const char *recordName, s32 exitKind) {
     return 0;
 }
 
-s32 ModeBase::func_v15(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
+s32 ModeBase::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
     return 0;
 }
 
-s32 ModeBase::func_v12(s32 player, s32 memberIndex) {
+s32 ModeBase::StartSoloAction(s32 player, s32 memberIndex) {
     return 0;
 }
 
-s32 ModeBase::func_v11(s32 player, u32 memberIndex, s32 enabled) {
+s32 ModeBase::RequestMemberAsk(s32 player, u32 memberIndex, s32 enabled) {
     return 0;
 }
 
-void ModeBase::func_v10() {}
+void ModeBase::RequestExit() {}
 
-void ModeBase::func_v9() {}
+void ModeBase::UnfreezeMap() {}
 
-void ModeBase::func_v8() {}
+void ModeBase::FreezeMapUpdate() {}
 
-void ModeBase::func_v7() {}
+void ModeBase::FreezeMap() {}
 
-void ModeBase::func_v6() {}
+void ModeBase::FinishDeliveryMission() {}
 
-void ModeBase::func_v5(s32 missionId, s32 arg) {}
+void ModeBase::FinishAndStartMission(s32 missionId, s32 arg) {}
 
-void ModeBase::func_v3() {}
+void ModeBase::FinishMission() {}
 
-void ModeBase::func_v4(s32 mapIndex, u8 recordIndex) {}
+void ModeBase::FinishMissionAndChangeMap(s32 mapIndex, u8 recordIndex) {}
 
-s32 ModeBase::func_v0(s32 player, u8 visible) {
+s32 ModeBase::SetPlayerDragVisible(s32 player, u8 visible) {
     return 1;
 }
 

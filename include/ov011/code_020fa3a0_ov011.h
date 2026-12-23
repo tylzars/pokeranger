@@ -64,8 +64,8 @@ class ModeTravel : public ModeTravelInit {
 public:
     ModeTravel();
     virtual ~ModeTravel();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
 
     /* 034 */ TravelTitleVramOffsets mVramOffsets;
     /* 03c */ TravelTitleLoadedBillboard mRangerLogo;

@@ -53,7 +53,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             }
             break;
         case 10: {
-            UnkStruct_020f18c8 *o = data_020f18c8;
+            UnkStruct_020f18c8 *o = gModeMgr;
             o->vfunc_78(func_020022f4(), this);
             mHidden = 1;
             mDrawFlags = mDrawFlags | 1;
@@ -486,7 +486,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             AddHeadingStep(velocity, a, mHeading);
             if (HasRisenOutOfView(this)) {
                 if (mState == 109) {
-                    data_020f18c8->vfunc_79(0);
+                    gModeMgr->vfunc_79(0);
                     Map *b = gMapMgr->mUnk_6f2c;
                     if (b) {
                         if (b->mUnk_19e8) {

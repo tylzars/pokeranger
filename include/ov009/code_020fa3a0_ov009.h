@@ -25,8 +25,8 @@ public:
     }
     ModeSaveComplete();
     virtual ~ModeSaveComplete();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
 
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;

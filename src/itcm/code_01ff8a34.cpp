@@ -114,7 +114,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
         mapParam = (character->mUnk_2f8)->mUnk_1a68;
         mapParamFlag = mapParam != NULL ? mapParam->mUnk_16 != 0 : FALSE;
         if (mapParamFlag != 0) {
-            camera = data_020f18c8->vfunc_94(character->mUnk_558);
+            camera = gModeMgr->vfunc_94(character->mUnk_558);
             if (character->mUnk_7fc == 0) {
                 Unk02053e88A firstViewPos = func_02053dd0(camera, character->mUnk_2f8);
                 character->mUnk_7f0 = firstViewPos.x;

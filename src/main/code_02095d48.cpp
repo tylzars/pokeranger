@@ -1,8 +1,8 @@
 #include "main/code_02095d48.h"
 #include "main/code_020b51f8.h"
 
-ObjPlttVramMainMgr *data_020f473c;
-ObjPlttVramSubMgr *data_020f4740;
+ObjPlttVramMainMgr *gObjPlttVramMainMgr;
+ObjPlttVramSubMgr *gObjPlttVramSubMgr;
 
 #pragma thumb off
 

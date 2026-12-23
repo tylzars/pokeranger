@@ -14,8 +14,8 @@ public:
     }
     ModeLetter();
     virtual ~ModeLetter();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
 
     /* 34 */ s32 mPressFrame;
     /* 38 */ u32 mLetterFrames;

@@ -10,23 +10,23 @@ struct LoadedSoundGroup {
 class ModeSoundLoad {
 public:
     virtual ~ModeSoundLoad();
-    s32 func_0201e4b4();
-    s32 func_0201e4c4(s32 b);
-    void func_0201e4d4(s32 b, s32 c, s32 d);
-    void func_0201e54c(s32 b);
-    void func_0201e578(s32 b);
-    void func_0201e584(s32 b);
-    void func_0201e590(s32 b);
-    s32 func_0201e59c(s32 b, s32 c);
-    s32 func_0201e5d0(s32 b, s32 c);
-    void func_0201e65c(s32 b);
-    void func_0201e6e4();
-    void func_0201e6f0();
-    void func_0201e6fc(s32 b);
-    void func_0201e754();
-    s32 func_0201e784(s32 b);
-    s32 func_0201e7a4(s32 b, s32 c);
-    s32 func_0201e7cc(s32 b);
+    s32 IsModeSoundSeqPlaying();
+    s32 StopModeSoundSeq(s32 b);
+    void StartSoundSeqWithGroup(s32 b, s32 c, s32 d);
+    void LoadKind3SoundGroup(s32 b);
+    void LoadKind2SoundGroup(s32 b);
+    void LoadKind1SoundGroup(s32 b);
+    void LoadKind0SoundGroup(s32 b);
+    BOOL SetSoundGroup(s32 b, s32 c);
+    BOOL AddSoundGroup(s32 b, s32 c);
+    void ReloadSoundGroupsBeforeKind(s32 b);
+    void UnloadSoundGroupsFromKind2();
+    void UnloadSoundGroupsFromKind1();
+    void UnloadSoundGroupsFromKind(s32 b);
+    void ResetSoundGroups();
+    BOOL IsSoundGroupLoaded(s32 b);
+    BOOL IsSoundGroupLoadedAsKind(s32 b, s32 c);
+    BOOL IsSoundGroupLoadedBelowKind3(s32 b);
 
     /* 04 */ s32 mPendingHeapState;
     /* 08 */ s32 mGroupCount;

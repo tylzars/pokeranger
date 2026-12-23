@@ -366,7 +366,7 @@ void AdvanceCaptureCountNumber(CaptureNumberMgr *mgr, CaptureNumber *number) {
         number->mValue = remaining;
         number->mFlags &= ~CAPTURE_NUMBER_MARKED;
     } else {
-        if (data_020f18c8->vfunc_24(0)) {
+        if (gModeMgr->vfunc_24(0)) {
             number->mValue = -remaining;
             if (number->mValue > 10) {
                 number->mValue = 10;
@@ -473,7 +473,7 @@ void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number) {
     u16 color;
     u32 flashTimer;
     if ((number->mFlags & CAPTURE_NUMBER_MARKED) != 0) {
-        if (data_020f18c8->vfunc_24(0)) {
+        if (gModeMgr->vfunc_24(0)) {
             if (number->mOwner && number->mOwner->func_02002340() == 11) {
                 color = 0x3ff;
             } else {

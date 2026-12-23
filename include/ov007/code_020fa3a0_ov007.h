@@ -67,8 +67,8 @@ class ModeDistselect : public ModeDistselectInit {
 public:
     ModeDistselect();
     virtual ~ModeDistselect();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
     s32 GetPromptButton(s32 b, s32 c);
 
     /* 0034 */ DataFileCache mDataFileCache;

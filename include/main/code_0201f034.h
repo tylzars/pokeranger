@@ -4,24 +4,24 @@
 
 struct ModeBank {
     ModeBank();
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mBgBank;
+    /* 04 */ s32 mObjBank;
+    /* 08 */ s32 mBgExtPlttBank;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ s32 mTexBank;
+    /* 14 */ s32 mTexPlttBank;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 1c */ s32 mSubBgBank;
+    /* 20 */ s32 mSubObjBank;
+    /* 24 */ s32 mSubBgExtPlttBank;
     /* 28 */ s32 mUnk_28;
 };
 
-void func_0201f114(ModeBank &a, s32 b);
-void func_0201f0f4(ModeBank &a, s32 b);
-void func_0201f0d4(ModeBank &a, s32 b);
-void func_0201f0b4(ModeBank &a, s32 b);
-void func_0201f094(ModeBank &a, s32 b);
-void func_0201f074(ModeBank &a, s32 b);
-void func_0201f054(ModeBank &a, s32 b);
-void func_0201f034(ModeBank &a, s32 b);
+void SetBgBank(ModeBank &bank, s32 value);
+void SetObjBank(ModeBank &bank, s32 value);
+void SetBgExtPlttBank(ModeBank &bank, s32 value);
+void SetTexBank(ModeBank &bank, s32 value);
+void SetTexPlttBank(ModeBank &bank, s32 value);
+void SetSubBgBank(ModeBank &bank, s32 value);
+void SetSubObjBank(ModeBank &bank, s32 value);
+void SetSubBgExtPlttBank(ModeBank &bank, s32 value);

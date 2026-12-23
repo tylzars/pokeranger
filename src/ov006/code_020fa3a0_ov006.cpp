@@ -87,11 +87,11 @@ ModeLetter::ModeLetter() {
     gModeLetter = this;
     gLetterScrollY = 0;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
-    func_0201ef40(*this);
-    func_0201f114(*this, 2);
-    func_0201f074(*this, 4);
-    func_0201f0b4(*this, 1);
-    func_0201f094(*this, 0x40);
+    QueueClearVideoMemory(*this);
+    SetBgBank(*this, 2);
+    SetSubBgBank(*this, 4);
+    SetTexBank(*this, 1);
+    SetTexPlttBank(*this, 0x40);
     VBlankIntrWait();
     GX_SetGraphicsMode(1, 0, 1);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
@@ -235,7 +235,7 @@ ModeLetter::~ModeLetter() {
     ::operator delete(mTextPixels);
 }
 
-FactoryBase *ModeLetter::func_v118() {
+FactoryBase *ModeLetter::UpdateMode() {
     u32 oldFrames = mLetterFrames++;
     if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4001) != 0) {
         mPressFrame = mLetterFrames;
@@ -247,10 +247,10 @@ FactoryBase *ModeLetter::func_v118() {
     }
     if (mLetterFrames > LETTER_END_FRAME) {
         SetupStartAtMission1011(gGameData);
-        return data_020f18f0;
+        return gFactoryModeDistselect;
     }
     if (mLetterFrames >= LETTER_PICTURE_FRAME && oldFrames < LETTER_PICTURE_FRAME) {
-        func_v84(0x331032, 0x28);
+        StartSoundSeqById(0x331032, 0x28);
         u16 *pixel = (u16 *) G2_GetBG1CharPtr();
         for (u32 i = 0; i < 0x3000; i++) {
             *pixel++ = 0;
@@ -295,7 +295,7 @@ FactoryBase *ModeLetter::func_v118() {
     return NULL;
 }
 
-void ModeLetter::func_v119() {
+void ModeLetter::DrawMode() {
     if (mLetterFrames >= LETTER_END_FRAME) {
         return;
     }

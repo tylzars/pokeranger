@@ -250,11 +250,11 @@ void ModeDistselectVBlank() {
 }
 
 ModeDistselectInit::ModeDistselectInit() {
-    func_0201ef40(*this);
-    func_0201f0b4(*this, 1);
-    func_0201f114(*this, 2);
-    func_0201f094(*this, 0x10);
-    func_0201f0f4(*this, 0x60);
+    QueueClearVideoMemory(*this);
+    SetTexBank(*this, 1);
+    SetBgBank(*this, 2);
+    SetTexPlttBank(*this, 0x10);
+    SetObjBank(*this, 0x60);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
@@ -346,7 +346,7 @@ static inline s32 IsDistselectPlayerMoving(DistselectPlayer *player) {
     return player->mMoveTimer != 0 ? TRUE : FALSE;
 }
 
-FactoryBase *ModeDistselect::func_v118() {
+FactoryBase *ModeDistselect::UpdateMode() {
     func_02098b48(&mWindowMgr);
     switch (mState) {
         case 0:
@@ -453,7 +453,7 @@ FactoryBase *ModeDistselect::func_v118() {
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 30, mBrightness >> 12);
             } else if (mHeroIcon.mShrinking == 0 && mHeroineIcon.mShrinking == 0) {
                 StartMainFadeToBlack(this, 0x3c);
-                func_v85(0x3c);
+                StopCurrentSoundSeq(0x3c);
                 mState = 8;
             }
             break;
@@ -461,7 +461,7 @@ FactoryBase *ModeDistselect::func_v118() {
             if (IsMainScreenFadeDone(this) != 0) {
                 ApplySaveData(gGameData, &mSaveData);
                 SetupStartAtMission1010(gGameData);
-                return data_020f18f8;
+                return gFactoryModeField;
             }
             break;
     }
@@ -471,7 +471,7 @@ FactoryBase *ModeDistselect::func_v118() {
     return NULL;
 }
 
-void ModeDistselect::func_v119() {
+void ModeDistselect::DrawMode() {
     if (mCamera.func_v0() != 0) {
         mHeroIcon.func_v6();
         mHeroineIcon.func_v6();

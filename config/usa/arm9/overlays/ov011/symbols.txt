@@ -1,5 +1,5 @@
-_ZN10ModeTravel9func_v119Ev kind:function(thumb,size=0x450) addr:0x020fa3a0
-_ZN10ModeTravel9func_v118Ev kind:function(thumb,size=0xc4) addr:0x020fa7f0
+_ZN10ModeTravel8DrawModeEv kind:function(thumb,size=0x450) addr:0x020fa3a0
+_ZN10ModeTravel10UpdateModeEv kind:function(thumb,size=0xc4) addr:0x020fa7f0
 _ZN10ModeTravelD0Ev kind:function(thumb,size=0x80) addr:0x020fa8b4
 _ZN10ModeTravelD1Ev kind:function(thumb,size=0x7c) addr:0x020fa934
 _ZN10ModeTravelC1Ev kind:function(thumb,size=0x214) addr:0x020fa9b0

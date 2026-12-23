@@ -1457,23 +1457,23 @@ s32 GetLadderStepFgm(s32 terrain) {
     return 0;
 }
 
-void ModeBase::func_v115(s32 b) {}
+void ModeBase::RequestRecall(s32 b) {}
 
-void ModeMgr::func_v115(s32 value) {
-    if (mUnk_00064 != NULL) {
-        mUnk_00064->func_v115(value);
+void ModeMgr::RequestRecall(s32 value) {
+    if (mCurrentMode != NULL) {
+        mCurrentMode->RequestRecall(value);
     }
 }
 
-s32 ModeBase::func_v66() {
+s32 ModeBase::IsDraggingOrHelping() {
     return 0;
 }
 
-s32 ModeMgr::func_v66() {
-    if (mUnk_00064 == NULL) {
+s32 ModeMgr::IsDraggingOrHelping() {
+    if (mCurrentMode == NULL) {
         return 0;
     }
-    return mUnk_00064->func_v66();
+    return mCurrentMode->IsDraggingOrHelping();
 }
 
 BOOL UnkStruct_02007bc4::TryUseLadder() {
@@ -1501,13 +1501,13 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
             v.y = 0;
             if (mUnk_48c == 1 && (mUnk_604 & 0x80)) {
                 if (v.z > 0) {
-                    data_020f18c8->vfunc_115(mUnk_558);
+                    gModeMgr->vfunc_115(mUnk_558);
                     EnterState31();
                 } else {
-                    if (data_020f18c8->vfunc_66() != 0) {
+                    if (gModeMgr->vfunc_66() != 0) {
                         return FALSE;
                     }
-                    data_020f18c8->vfunc_115(mUnk_558);
+                    gModeMgr->vfunc_115(mUnk_558);
                     EnterState30();
                 }
                 return TRUE;
@@ -1746,11 +1746,11 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
                 e = GetSpawnTalkScriptId(d, mUnk_560);
                 f = GetSpawnTalkMessageId(d, mUnk_560);
                 if (e != 0) {
-                    data_020f18c8->vfunc_112(b, e, this, 0);
+                    gModeMgr->vfunc_112(b, e, this, 0);
                     return 1;
                 }
                 if (f != 0) {
-                    data_020f18c8->vfunc_30(b, f, this);
+                    gModeMgr->vfunc_30(b, f, this);
                     return 1;
                 }
             }

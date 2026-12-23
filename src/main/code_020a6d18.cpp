@@ -35,15 +35,15 @@ void StartTrial(Trial *trial) {
         command++;
     }
     if (command->mVariant == 1) {
-        if (data_020f18c8->mUnk_08.func_0201e7cc(6) == 0) {
-            data_020f18c8->mUnk_08.func_0201e6f0();
-            data_020f18c8->mUnk_08.func_0201e584(6);
+        if (gModeMgr->mUnk_08.IsSoundGroupLoadedBelowKind3(6) == 0) {
+            gModeMgr->mUnk_08.UnloadSoundGroupsFromKind1();
+            gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
         }
         SkipTrialMapSetup(trial);
     } else if (command->mVariant == 2) {
-        if (data_020f18c8->mUnk_08.func_0201e7cc(10) == 0) {
-            data_020f18c8->mUnk_08.func_0201e6f0();
-            data_020f18c8->mUnk_08.func_0201e584(10);
+        if (gModeMgr->mUnk_08.IsSoundGroupLoadedBelowKind3(10) == 0) {
+            gModeMgr->mUnk_08.UnloadSoundGroupsFromKind1();
+            gModeMgr->mUnk_08.LoadKind1SoundGroup(10);
         }
         SetupTrialMap(trial);
     }
@@ -198,9 +198,9 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
             picks[i].mUnk_08 = 0;
         }
     } else if (variant == 35) {
-        PickUnusedGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
+        PickUnusedGroupEntries(trial, gTrialData->mGroups + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
     } else {
-        PickGroupEntries(trial, gTrialData->mUnk_14 + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
+        PickGroupEntries(trial, gTrialData->mGroups + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
     }
     return count;
 }

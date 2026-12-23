@@ -33,10 +33,10 @@ struct StaffrollKomaTable {
 s32 GetAbsoluteValue(s32 a);
 u32 RoundUpToWord(u32 a);
 u32 RoundDownToWord(u32 a);
-void func_ov008_020fc510(Unk020a9b4cA *a, u32 b, Unk020fc4f4G c);
+void func_ov008_020fc510(PtrTable *a, u32 b, Unk020fc4f4G c);
 Unk020fc4f4A *func_ov008_020fc560(Unk020fc4f4A *a);
 void func_ov008_020fc588(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c);
-void func_ov008_020fc5d8(Unk020a9b4cA *a, u32 b);
+void func_ov008_020fc5d8(PtrTable *a, u32 b);
 void func_ov008_020fc6bc(Unk020fc4f4A *a, u32 b);
 u32 func_ov008_020fc790(Unk020fc4f4A *a, u32 b);
 Unk020fc4f4A *func_ov008_020fc804(Unk020fc4f4A *a);

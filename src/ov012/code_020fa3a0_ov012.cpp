@@ -84,10 +84,10 @@ ModeCheckSystemInit::ModeCheckSystemInit() {
     FS_LoadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
     DC_FlushAll();
     IC_InvalidateAll();
-    func_0201ef40(*this);
-    func_0201f074(*this, 4);
-    func_0201f114(*this, 8);
-    func_0201f0f4(*this, 0x60);
+    QueueClearVideoMemory(*this);
+    SetSubBgBank(*this, 4);
+    SetBgBank(*this, 8);
+    SetObjBank(*this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0xa00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8008;
@@ -116,9 +116,9 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     LoadSaveBlackBg();
     mBeaconDownloadWork = new PixelByte[GetBeaconDownloadWorkSize()];
     mUnk_6040 = AllocBlock(0xf000);
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e584(3);
-    data_020f18c8->mUnk_08.func_0201e584(2);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(2);
     gModeCheckSystem = this;
 }
 
@@ -147,7 +147,7 @@ ModeCheckSystem::~ModeCheckSystem() {
 
 #pragma thumb on
 
-FactoryBase *ModeCheckSystem::func_v118() {
+FactoryBase *ModeCheckSystem::UpdateMode() {
     func_02098b48(&mWindowMgr);
     switch (mState) {
         case CHECK_STATE_READ_DATA0:
@@ -196,7 +196,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                         mState = CHECK_STATE_CLOSE_ERROR0;
                         break;
                     case 4:
-                        data_020f18c8->mUnk_14604 = 0;
+                        gModeMgr->mUnk_14604 = 0;
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
@@ -299,7 +299,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                         mState = CHECK_STATE_CLOSE_ERROR1;
                         break;
                     case 4:
-                        data_020f18c8->mUnk_14604 = 0;
+                        gModeMgr->mUnk_14604 = 0;
                         mMessageWindow = ShowMessageWithArgs(6, 0x12e0066, 0, 0, 0, 0);
                         mState = CHECK_STATE_STOPPED;
                         break;
@@ -365,9 +365,9 @@ FactoryBase *ModeCheckSystem::func_v118() {
         case CHECK_STATE_LEAVE:
             if (IsMainScreenFadeDone(this) != 0) {
                 if (GetCartridgeDataSize() != 0) {
-                    return data_020f18d0;
+                    return gFactoryModeCommu;
                 }
-                return data_020f18e4;
+                return gFactoryModeCopyright;
             }
             break;
         case 16:
@@ -385,9 +385,9 @@ FactoryBase *ModeCheckSystem::func_v118() {
             break;
         case 17:
             if ((u32) (mUnk_6038 - 4) <= 2) {
-                data_020f18c8->mUnk_14605 = 1;
-                data_020f18c8->mUnk_14604 = 1;
-                return data_020f18e4;
+                gModeMgr->mUnk_14605 = 1;
+                gModeMgr->mUnk_14604 = 1;
+                return gFactoryModeCopyright;
             }
             break;
     }
@@ -429,4 +429,4 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     }
 }
 
-void ModeCheckSystem::func_v119() {}
+void ModeCheckSystem::DrawMode() {}

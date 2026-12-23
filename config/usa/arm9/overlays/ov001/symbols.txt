@@ -1,5 +1,5 @@
-_ZN11ModeWarning9func_v119Ev kind:function(thumb,size=0xc) addr:0x020fa3a0
-_ZN11ModeWarning9func_v118Ev kind:function(thumb,size=0x1bc) addr:0x020fa3ac
+_ZN11ModeWarning8DrawModeEv kind:function(thumb,size=0xc) addr:0x020fa3a0
+_ZN11ModeWarning10UpdateModeEv kind:function(thumb,size=0x1bc) addr:0x020fa3ac
 _ZN11ModeWarning5StateD0Ev kind:function(thumb,size=0x14) addr:0x020fa568 weak
 _ZN11ModeWarningD0Ev kind:function(thumb,size=0x88) addr:0x020fa57c
 _ZN11ModeWarningD1Ev kind:function(thumb,size=0x80) addr:0x020fa604

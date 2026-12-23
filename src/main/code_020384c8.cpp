@@ -37,7 +37,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             mTurnOnly = FALSE;
             if (mState != 101) {
                 if (mKind == 1) {
-                    if (data_020f18c8->vfunc_66()) {
+                    if (gModeMgr->vfunc_66()) {
                         Map *view = mUnk_00;
                         if (func_0204fe90(view, vfunc_08(), -32, -32)) {
                             SetState(4);

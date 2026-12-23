@@ -147,13 +147,13 @@ void ModeDictionaryVBlank() {
 }
 
 ModeDictionaryInit::ModeDictionaryInit() {
-    func_0201ef40(*this);
-    func_0201f0b4(*this, 3);
-    func_0201f074(*this, 4);
-    func_0201f114(*this, 8);
-    func_0201f094(*this, 0x10);
-    func_0201f0f4(*this, 0x60);
-    func_0201f054(*this, 0x100);
+    QueueClearVideoMemory(*this);
+    SetTexBank(*this, 3);
+    SetSubBgBank(*this, 4);
+    SetBgBank(*this, 8);
+    SetTexPlttBank(*this, 0x10);
+    SetObjBank(*this, 0x60);
+    SetSubObjBank(*this, 0x100);
     QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
@@ -185,10 +185,10 @@ ModeDictionaryInit::ModeDictionaryInit() {
     SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x14000, 0x14000, 0x1c000, 0x4000,
                       0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e584(3);
-    data_020f18c8->mUnk_08.func_0201e584(2);
-    func_v84(0x281024, 30);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(2);
+    StartSoundSeqById(0x281024, 30);
     SetIntrHandler(1, ModeDictionaryVBlank);
 }
 
@@ -294,7 +294,7 @@ ModeDictionary::~ModeDictionary() {
     SetIntrHandler(1, NULL);
 }
 
-FactoryBase *ModeDictionary::func_v118() {
+FactoryBase *ModeDictionary::UpdateMode() {
     u16 touchX = gInputMgr->mUnk_1c.mTouchX;
     u16 touchY = gInputMgr->mUnk_1c.mTouchY;
     switch (mState) {
@@ -311,7 +311,7 @@ FactoryBase *ModeDictionary::func_v118() {
     }
 }
 
-void ModeDictionary::func_v119() {}
+void ModeDictionary::DrawMode() {}
 
 void ModeDictionary::LoadParams() {
     DataFile pack;
@@ -1011,14 +1011,14 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             if (mBackButton->mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
-                func_v85(30);
+                StopCurrentSoundSeq(30);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
             }
             break;
         case DICTIONARY_STEP_WAIT_LEAVE:
             if (IsMainScreenFadeDone(this) != 0) {
                 if (IsSubScreenFadeDone(this) != 0) {
-                    return data_020f18f8;
+                    return gFactoryModeField;
                 }
             }
             break;

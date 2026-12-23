@@ -47,8 +47,8 @@ class ModeDictionary : public ModeDictionaryInit {
 public:
     ModeDictionary();
     virtual ~ModeDictionary();
-    virtual FactoryBase *func_v118();
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode();
+    virtual void DrawMode();
     void LoadSubBgByIndex(u32 index);
     FactoryBase *UpdateList(s32 touchX, s32 touchY);
     void SetState(signed char state);

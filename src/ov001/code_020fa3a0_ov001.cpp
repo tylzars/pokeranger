@@ -37,8 +37,8 @@
 inline s32 State2::func_v2() {
     mUnk_04++;
     if (mUnk_04 == 270) {
-        StartMainScreenFadeToWhite(data_020f18c8, 30);
-        StartSubScreenFadeToWhite(data_020f18c8, 30);
+        StartMainScreenFadeToWhite(gModeMgr, 30);
+        StartSubScreenFadeToWhite(gModeMgr, 30);
     }
     return mUnk_04 > 300;
 }
@@ -53,7 +53,7 @@ inline s32 State1::func_v2() {
         }
         if (mUnk_04 > 90 && (mUnk_04 > 0xe10 || data_020f1874->mUnk_10 != 0)) {
             mUnk_08 = 1;
-            StartSubScreenFadeToWhite(data_020f18c8, 30);
+            StartSubScreenFadeToWhite(gModeMgr, 30);
         }
     } else {
         mUnk_08++;
@@ -75,7 +75,7 @@ inline s32 State0::func_v2() {
         }
         if (data_020f1874->mUnk_10 != 0) {
             mUnk_08 = 1;
-            StartSubScreenFadeToWhite(data_020f18c8, 30);
+            StartSubScreenFadeToWhite(gModeMgr, 30);
         }
     } else {
         mUnk_08++;
@@ -106,7 +106,7 @@ inline State1::State1() : mUnk_04(0), mUnk_08(0) {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 1;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xa0b4;
-    FadeInSubScreen(data_020f18c8, 30);
+    FadeInSubScreen(gModeMgr, 30);
 }
 
 inline State2::State2() : mUnk_04(0) {
@@ -118,7 +118,7 @@ inline State2::State2() : mUnk_04(0) {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x20;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0x3c82;
-    FadeInSubScreen(data_020f18c8, 30);
+    FadeInSubScreen(gModeMgr, 30);
 }
 
 struct Unk020fa684B {
@@ -159,10 +159,10 @@ ModeWarning::ModeWarning() {
     p = new State0;
     mUnk_38 = p;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_0201ef40(*this);
-    func_0201f074(*this, 4);
-    func_0201f0b4(*this, 3);
-    func_0201f094(*this, 0x70);
+    QueueClearVideoMemory(*this);
+    SetSubBgBank(*this, 4);
+    SetTexBank(*this, 3);
+    SetTexPlttBank(*this, 0x70);
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x8084;
@@ -199,17 +199,17 @@ ModeWarning::ModeWarning() {
     if ((f3.mStat & 0x10) != 0 ? 1 : 0) {
         FS_CloseFile(&f3);
     }
-    data_020f18c8->mUnk_08.func_0201e754();
-    data_020f18c8->mUnk_08.func_0201e590(3);
-    data_020f18c8->mUnk_08.func_0201e590(2);
-    data_020f18c8->mUnk_08.func_0201e584(6);
-    data_020f18c8->mUnk_08.func_0201e54c(4);
+    gModeMgr->mUnk_08.ResetSoundGroups();
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
+    gModeMgr->mUnk_08.LoadKind0SoundGroup(2);
+    gModeMgr->mUnk_08.LoadKind1SoundGroup(6);
+    gModeMgr->mUnk_08.LoadKind3SoundGroup(4);
     {
         Unk020fa684A m(new UnkStruct_020fb6cc);
         func_ov001_020fa684_inline2(this, m.func_ov001_020fa684_inline3());
     }
-    FadeInMainScreen(data_020f18c8, 30);
-    FadeInSubScreen(data_020f18c8, 30);
+    FadeInMainScreen(gModeMgr, 30);
+    FadeInSubScreen(gModeMgr, 30);
 }
 
 ModeWarning::~ModeWarning() {
@@ -225,7 +225,7 @@ ModeWarning::~ModeWarning() {
     delete mUnk_34;
 }
 
-FactoryBase *ModeWarning::func_v118() {
+FactoryBase *ModeWarning::UpdateMode() {
     if (mUnk_38->func_v2()) {
         if (dynamic_cast<State0 *>(mUnk_38)) {
             delete mUnk_38;
@@ -234,13 +234,13 @@ FactoryBase *ModeWarning::func_v118() {
             delete mUnk_38;
             mUnk_38 = new State2;
         } else if (dynamic_cast<State2 *>(mUnk_38)) {
-            return data_020f18e4;
+            return gFactoryModeCopyright;
         }
     }
     mUnk_34->func_ov001_020fad9c();
     return 0;
 }
 
-void ModeWarning::func_v119() {
+void ModeWarning::DrawMode() {
     mUnk_34->func_ov001_020fac00();
 }

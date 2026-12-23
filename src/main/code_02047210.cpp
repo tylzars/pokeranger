@@ -1465,7 +1465,7 @@ s32 func_0204f5ec(Map *a, Unk02003260A *b) {
 void func_0204f5b4(Map *a) {
     Unk02003260P *p = a->mUnk_1a68;
     if (p != 0) {
-        data_020f18c8->mUnk_08.func_0201e578(p->mUnk_28);
+        gModeMgr->mUnk_08.LoadKind2SoundGroup(p->mUnk_28);
     }
 }
 
@@ -1504,7 +1504,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
     mUnk_1cb4 = 0;
     mUnk_1fbc = 0;
     mUnk_2024 = 0;
-    mUnk_1bbc = func_020200e8(data_020f18c8);
+    mUnk_1bbc = func_020200e8(gModeMgr);
     if (mUnk_1b03 != 0) {
         mUnk_1b48 = new TimeBonusMgr;
     }
@@ -2249,11 +2249,11 @@ void func_0204d618(MapSnatch *a) {
     gInputMgr->mUnk_54.mKeysDisabled = 1;
     func_0204a894(a, 0);
     func_0204ff28(a, 0, 30);
-    data_020f18c8->vfunc_92(a->mUnk_1b80, 0);
+    gModeMgr->vfunc_92(a->mUnk_1b80, 0);
 }
 
 void func_0204d5e0(MapSnatch *a) {
-    data_020f18c8->vfunc_92(0, 0);
+    gModeMgr->vfunc_92(0, 0);
     a->mUnk_1b79 = 0;
 }
 
@@ -2515,18 +2515,18 @@ void func_0204ce38(MapSnatch *a) {
         data_020f1908 = 1;
         data_020f1904 = 0;
         PlayWazaSound(gWazaSound, 0x204b);
-        StartMainScreenFadeToWhite(data_020f18c8, 10);
+        StartMainScreenFadeToWhite(gModeMgr, 10);
         a->mUnk_1b30 = 2;
         a->mUnk_1b32 = 0;
     } else if (a->mUnk_1b30 == 2) {
-        if (IsMainScreenFadeDone(data_020f18c8) != 0) {
+        if (IsMainScreenFadeDone(gModeMgr) != 0) {
             if (a->mUnk_1b32 > 70) {
-                FadeInMainScreen(data_020f18c8, 20);
+                FadeInMainScreen(gModeMgr, 20);
                 a->mUnk_1b30 = 3;
             }
         }
     } else if (a->mUnk_1b30 == 3) {
-        if (IsMainScreenFadeDone(data_020f18c8) != 0) {
+        if (IsMainScreenFadeDone(gModeMgr) != 0) {
             data_020f1908 = 1;
             data_020f1904 = 1;
             a->mUnk_1b30 = 0;
@@ -2621,7 +2621,7 @@ s32 MapSnatch::vfunc_2() {
     }
     a = 0;
     if (mUnk_1a31 == 0) {
-        if (IsMainScreenFadedIn(data_020f18c8) != 0) {
+        if (IsMainScreenFadedIn(gModeMgr) != 0) {
             if (mUnk_1b04 != 0) {
                 if (vfunc_39() > 0) {
                     a = 1;
@@ -2639,10 +2639,10 @@ s32 MapSnatch::vfunc_2() {
         case 1:
             a = 0;
             mUnk_1b01 = 0;
-            if (IsMainScreenFadeDone(data_020f18c8) != 0) {
+            if (IsMainScreenFadeDone(gModeMgr) != 0) {
                 data_020f1908 = 1;
                 data_020f1904 = 1;
-                FadeInMainScreen(data_020f18c8, 10);
+                FadeInMainScreen(gModeMgr, 10);
                 func_0204d010(this);
                 mUnk_1ba4 = 0;
                 a = 1;
@@ -2694,7 +2694,7 @@ s32 MapSnatch::vfunc_2() {
                 mUnk_1ba8 = 0;
                 mUnk_1ba2 = 10;
                 func_020707c8(data_020f4724);
-                StartMainFadeToBlack(data_020f18c8, 10);
+                StartMainFadeToBlack(gModeMgr, 10);
                 func_0204cff8(this);
                 mUnk_1a1c = 2;
                 mUnk_1a20 = 10;
@@ -2714,7 +2714,7 @@ s32 MapSnatch::vfunc_2() {
             break;
         case 3:
             mUnk_1b01 = 0;
-            if (IsMainScreenFadeDone(data_020f18c8) != 0) {
+            if (IsMainScreenFadeDone(gModeMgr) != 0) {
                 StopStream(gStreamSound, 0);
                 data_020f1908 = 1;
                 data_020f1904 = 0;
@@ -2724,7 +2724,7 @@ s32 MapSnatch::vfunc_2() {
                 vfunc_56(0);
                 func_02049bf4(this);
                 func_0204d8e0(this);
-                FadeInMainScreen(data_020f18c8, 10);
+                FadeInMainScreen(gModeMgr, 10);
                 func_0204d010(this);
                 mUnk_1b2f = 1;
                 func_0204ea7c(this);
@@ -2741,7 +2741,7 @@ s32 MapSnatch::vfunc_2() {
             if (a != 0) {
                 mUnk_1ba8 = 0;
                 mUnk_1ba2 = 10;
-                StartMainFadeToBlack(data_020f18c8, 10);
+                StartMainFadeToBlack(gModeMgr, 10);
                 func_0204cff8(this);
                 mUnk_1a1c = 1;
                 mUnk_1a20 = 10;
@@ -2768,7 +2768,7 @@ s32 MapSnatch::vfunc_2() {
                     gWazaSound->mUseFullVolume = 0;
                     mUnk_1ba8 = 0;
                     mUnk_1ba2 = 10;
-                    StartMainFadeToBlack(data_020f18c8, 10);
+                    StartMainFadeToBlack(gModeMgr, 10);
                     func_0204cff8(this);
                     mUnk_1a1c = 1;
                     mUnk_1a20 = 10;
@@ -2809,7 +2809,7 @@ s32 MapSnatch::vfunc_2() {
                 gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mUnk_1ca8, (Unk02003260A *) q);
                 q->mCharacterFlags &= ~0x200;
-                data_020f18c8->vfunc_77(mUnk_1af0, q, mUnk_1cbc[mUnk_1cb0].mUnk_10 != -1 ? 1 : 2);
+                gModeMgr->vfunc_77(mUnk_1af0, q, mUnk_1cbc[mUnk_1cb0].mUnk_10 != -1 ? 1 : 2);
                 q->StartFlyAway();
                 if (mUnk_1cbc[mUnk_1cb0].mUnk_12 == 0) {
                     mUnk_1cbc[mUnk_1cb0].mUnk_00 = 0;
@@ -2970,15 +2970,15 @@ s32 MapSnatch::vfunc_2() {
                 vfunc_52(1);
                 vfunc_54(1);
                 if (vfunc_59() > 0) {
-                    data_020f18c8->vfunc_84(0x91001, 0);
+                    gModeMgr->vfunc_84(0x91001, 0);
                     mUnk_1ba2 = 1;
                 } else {
                     mUnk_1ba2 = 0;
-                    data_020f18c8->vfunc_85(10);
+                    gModeMgr->vfunc_85(10);
                     mUnk_1aec = 29;
                 }
             } else if (mUnk_1ba2 == 1) {
-                if (data_020f18c8->mUnk_08.func_0201e4b4() == 0) {
+                if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
                     c = func_020490f4(this);
                     if (mUnk_1a2b == 0) {
                         if (mUnk_1b9c != 0) {
@@ -2996,8 +2996,8 @@ s32 MapSnatch::vfunc_2() {
                     }
                 }
             } else {
-                if (data_020f18c8->mUnk_08.func_0201e4b4() == 0) {
-                    data_020f18c8->vfunc_84(0x2c102c, 600);
+                if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+                    gModeMgr->vfunc_84(0x2c102c, 600);
                 }
                 if (func_0204eb40(this) == 0) {
                     func_0204eb6c(this);
@@ -3042,13 +3042,13 @@ s32 MapSnatch::vfunc_2() {
                 g = GetLevelRowForExperience(func_0204ac68_inline(mUnk_1af0));
                 j = g->mHpMax - h->mHpMax;
                 k = g->mUnk_08 - h->mUnk_08;
-                mUnk_1b94 = data_020f18c8->vfunc_86();
-                data_020f18c8->vfunc_84(0x38103d, 0);
+                mUnk_1b94 = gModeMgr->vfunc_86();
+                gModeMgr->vfunc_84(0x38103d, 0);
                 func_0204eb14(this, 0x12e000b, 0, j, k);
                 mUnk_1ba2 = 1;
             } else {
-                if (data_020f18c8->mUnk_08.func_0201e4b4() == 0) {
-                    data_020f18c8->vfunc_84(0x2c102c, 600);
+                if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+                    gModeMgr->vfunc_84(0x2c102c, 600);
                 }
                 if (func_0204eb40(this) == 0) {
                     func_0204eb6c(this);
@@ -3059,8 +3059,8 @@ s32 MapSnatch::vfunc_2() {
             break;
         case 11:
             mUnk_1b01 = 0;
-            if (data_020f18c8->mUnk_08.func_0201e4b4() == 0) {
-                data_020f18c8->vfunc_84(0x2c102c, 600);
+            if (gModeMgr->mUnk_08.IsModeSoundSeqPlaying() == 0) {
+                gModeMgr->vfunc_84(0x2c102c, 600);
             }
             if (mUnk_1ba2 == 0) {
                 func_02070878(data_020f4724, GetLevelRowForExperience(func_0204ac68_inline(mUnk_1af0))->mHpMax);
@@ -3068,10 +3068,10 @@ s32 MapSnatch::vfunc_2() {
             } else if (mUnk_1ba2 < 60) {
                 mUnk_1ba2 = mUnk_1ba2 + 1;
             } else if (mUnk_1ba2 == 60) {
-                data_020f18c8->vfunc_108(mUnk_1af0, data_020f4724->mUnk_0b4.mHpMax, 0);
+                gModeMgr->vfunc_108(mUnk_1af0, data_020f4724->mUnk_0b4.mHpMax, 0);
                 mUnk_1ba2 = 100;
             } else if (mUnk_1ba2 == 100) {
-                if (data_020f18c8->vfunc_109(mUnk_1af0) != 0) {
+                if (gModeMgr->vfunc_109(mUnk_1af0) != 0) {
                     mUnk_1ba2 = 0;
                     mUnk_1aec = 14;
                 }
@@ -3095,7 +3095,7 @@ s32 MapSnatch::vfunc_2() {
                 x[1] = *x;
                 mUnk_1a1c = 1;
                 mUnk_1a20 = 45;
-                data_020f18c8->vfunc_84(mUnk_1b94, 120);
+                gModeMgr->vfunc_84(mUnk_1b94, 120);
                 mUnk_1ba2 = 0;
                 mUnk_1aec = 2;
             }
@@ -3105,7 +3105,7 @@ s32 MapSnatch::vfunc_2() {
             mUnk_1ba4 = 0x60000;
             if (mUnk_1b22 != 0) {
                 mUnk_1b22 = mUnk_1b22 - 1;
-            } else if (IsMainScreenFadedIn(data_020f18c8) != 0) {
+            } else if (IsMainScreenFadedIn(gModeMgr) != 0) {
                 func_02048d0c(this);
                 func_02070aac(data_020f4724, 7, 128, 96, 0);
                 func_0204eb6c(this);
@@ -3147,7 +3147,7 @@ s32 MapSnatch::vfunc_2() {
             mUnk_1ba4 = 0x60000;
             if (mUnk_1b22 != 0) {
                 mUnk_1b22 = mUnk_1b22 - 1;
-            } else if (IsMainScreenFadedIn(data_020f18c8) != 0) {
+            } else if (IsMainScreenFadedIn(gModeMgr) != 0) {
                 if (func_020708b0(data_020f4724) == 0) {
                     func_02048ca8(this);
                     func_0204eb6c(this);
@@ -3352,7 +3352,7 @@ s32 MapSnatch::vfunc_2() {
                         j2 = j2 * d2;
                     }
                     if (j2 > 0) {
-                        data_020f18c8->vfunc_26(mUnk_1af0, j2);
+                        gModeMgr->vfunc_26(mUnk_1af0, j2);
                     }
                 }
                 SetCharacterHandle(&mUnk_1c48[i].mUnk_00, 0);
@@ -3642,7 +3642,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
     s32 f;
     s32 x;
     s32 y;
-    if (IsMainScreenFadedIn(data_020f18c8) == 0) {
+    if (IsMainScreenFadedIn(gModeMgr) == 0) {
         return 0;
     }
     if (mUnk_1afe == 0 && mUnk_1b04 == 0 && mUnk_1b05 == 0 && mUnk_1b06 == 0) {
@@ -3687,7 +3687,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                         }
                         a->mCharacterFlags |= 0x200;
                         mUnk_1cb0 = i;
-                        UnkStruct_020f18c8 *o = data_020f18c8;
+                        UnkStruct_020f18c8 *o = gModeMgr;
                         x = a->func_020022a4();
                         y = a->func_020022cc();
                         o->vfunc_113(2, x, y, 0);
@@ -3737,7 +3737,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                     mUnk_1af8 = 200;
                     mUnk_1af4 = a->func_020022f0();
                     if (mUnk_1cb0 != k) {
-                        UnkStruct_020f18c8 *o = data_020f18c8;
+                        UnkStruct_020f18c8 *o = gModeMgr;
                         l = a->func_020022a4();
                         m = a->func_020022cc();
                         o->vfunc_113(2, l, m, 0);
@@ -3747,7 +3747,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                 if ((*(s32 *) &a->mCharacterFlags & 0x3e0) == 0) {
                     a->mCharacterFlags |= 0x200;
                     if (mUnk_1cb0 != k) {
-                        UnkStruct_020f18c8 *o = data_020f18c8;
+                        UnkStruct_020f18c8 *o = gModeMgr;
                         l = a->func_020022a4();
                         m = a->func_020022cc();
                         o->vfunc_113(2, l, m, 0);
@@ -3755,7 +3755,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                     return 3;
                 }
                 a->mCharacterFlags &= ~0x200;
-                data_020f18c8->vfunc_113(2, 0, 0, 0);
+                gModeMgr->vfunc_113(2, 0, 0, 0);
                 func_0204ea7c(this);
                 return 4;
             }
@@ -3792,7 +3792,7 @@ void MapSnatch::vfunc_35() {
     mUnk_1afe = 1;
     vfunc_79();
     gInputMgr->mUnk_54.mKeysDisabled = 1;
-    if (data_020f18c8->vfunc_65(mUnk_1af0) == 0) {
+    if (gModeMgr->vfunc_65(mUnk_1af0) == 0) {
         func_0204a894(this, 1);
     }
 }
@@ -3817,12 +3817,12 @@ void MapSnatch::vfunc_56(s32 a) {
 }
 
 void func_02049bf4(MapSnatch *a) {
-    data_020f18c8->vfunc_45(a->mUnk_1af0, 1);
+    gModeMgr->vfunc_45(a->mUnk_1af0, 1);
     a->mUnk_1b13 = 0;
 }
 
 void func_02049ba0(MapSnatch *a) {
-    data_020f18c8->vfunc_45(a->mUnk_1af0, 0);
+    gModeMgr->vfunc_45(a->mUnk_1af0, 0);
     a->mUnk_1b12 = 0;
     a->mUnk_1b13 = 1;
     a->vfunc_56(1);
@@ -3883,7 +3883,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
 }
 
 void MapSnatch::vfunc_44() {
-    data_020f18c8->vfunc_85(0);
+    gModeMgr->vfunc_85(0);
     mUnk_1a1c = 2;
     mUnk_1a20 = 0;
     mUnk_1afc = 1;
@@ -4225,10 +4225,10 @@ void func_02048e28(MapSnatch *a) {
             reg_G3_VTX_XY = 0x10001000;
             reg_G3_VTX_XY = 0x1000f000;
             reg_G3_END_VTXS = 0;
-            func_02020114(data_020f18c8, 1);
+            func_02020114(gModeMgr, 1);
         }
     } else {
-        func_02020114(data_020f18c8, a->mUnk_1bbc);
+        func_02020114(gModeMgr, a->mUnk_1bbc);
     }
 }
 
@@ -4254,7 +4254,7 @@ void func_02048d0c(MapSnatch *a) {
             a->mUnk_1cbc[i].mUnk_00->mCharacterFlags &= ~0x200;
         }
     }
-    data_020f18c8->vfunc_113(2, 0, 0, 0);
+    gModeMgr->vfunc_113(2, 0, 0, 0);
     if (data_020f4724->mUnk_09c != 0) {
         data_020f4724->mUnk_09c->func_v11(12);
     }
@@ -4267,7 +4267,7 @@ void func_02048d0c(MapSnatch *a) {
 void Unk020f4724B::vfunc_10(s32 a) {}
 
 void func_02048ca8(MapSnatch *a) {
-    data_020f18c8->vfunc_113(2, 0, 0, 0);
+    gModeMgr->vfunc_113(2, 0, 0, 0);
     if (data_020f4724->mUnk_09c != 0) {
         data_020f4724->mUnk_09c->func_v10(12);
     }
@@ -4429,7 +4429,7 @@ void MapMgr::func_020480ec(s32 a) {
                 mUnk_6b6c[b].func_02053c00();
             }
         }
-        if (data_020f18c8->mUnk_14606 == 0 && (a & 2) != 0) {
+        if (gModeMgr->mUnk_14606 == 0 && (a & 2) != 0) {
             for (b = 0; b < 4; b++) {
                 if (mUnk_6f1c[b] != 0) {
                     if (f[b] != 0 || mUnk_6f1c[b]->mUnk_1a64 != 2) {
@@ -4496,10 +4496,10 @@ void MapMgr::func_02047f58() {
         }
     }
     if (mUnk_6f30 != 0) {
-        UnkStruct_020f18c8 *g = data_020f18c8;
+        UnkStruct_020f18c8 *g = gModeMgr;
         func_0201ff7c(g, mUnk_6f30->func_020510f8());
     } else {
-        func_0201ff7c(data_020f18c8, 0x7f);
+        func_0201ff7c(gModeMgr, 0x7f);
     }
 }
 

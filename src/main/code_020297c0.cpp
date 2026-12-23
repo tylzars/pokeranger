@@ -22,9 +22,9 @@ void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
     }
     if (obj->mCharsVram == NULL) {
         if ((obj->mFlags & OBJ_FLAG_STREAM_CHARS) == 0) {
-            obj->mCharsVram = AllocCharsVram(&gObjMainMgr->mUnk_0418, obj->mDesc->mChars->mSize, 0x20);
+            obj->mCharsVram = AllocCharsVram(&gObjMainMgr->mCharsVramMgr, obj->mDesc->mChars->mSize, 0x20);
         } else {
-            obj->mCharsVram = AllocCharsVram(&gObjMainMgr->mUnk_0418, obj->mDesc->mFrames->mSize << 5, 0x20);
+            obj->mCharsVram = AllocCharsVram(&gObjMainMgr->mCharsVramMgr, obj->mDesc->mFrames->mSize << 5, 0x20);
         }
     }
     if (upload != 0) {
@@ -46,7 +46,8 @@ void SetMainObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
         } else {
             paletteCount <<= 5;
         }
-        obj->mPaletteVram = AllocPaletteVram(&gObjMainMgr->mUnk_3c3c, obj->mDesc->mPalette->mData, 0x10, paletteCount);
+        obj->mPaletteVram =
+            AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, obj->mDesc->mPalette->mData, 0x10, paletteCount);
     }
     if (upload != 0) {
         QueueMainObjPalette(obj, obj->mDesc->mPalette->mData, (u16) paletteCount);
@@ -62,9 +63,9 @@ void SetSubObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
         }
     }
     if ((obj->mFlags & OBJ_FLAG_STREAM_CHARS) == 0) {
-        obj->mCharsVram = AllocCharsVram(&gObjSubMgr->mUnk_0418, obj->mDesc->mChars->mSize, 0x20);
+        obj->mCharsVram = AllocCharsVram(&gObjSubMgr->mCharsVramMgr, obj->mDesc->mChars->mSize, 0x20);
     } else {
-        obj->mCharsVram = AllocCharsVram(&gObjSubMgr->mUnk_0418, obj->mDesc->mFrames->mSize << 5, 0x20);
+        obj->mCharsVram = AllocCharsVram(&gObjSubMgr->mCharsVramMgr, obj->mDesc->mFrames->mSize << 5, 0x20);
     }
     if (upload != 0) {
         QueueSubObjChars(obj, obj->mDesc->mChars->mData, obj->mDesc->mChars->mSize);
@@ -79,7 +80,7 @@ void SetSubObjDesc(Obj *obj, u8 *desc, u32 paletteCount, s32 upload) {
     } else {
         paletteCount <<= 5;
     }
-    obj->mPaletteVram = AllocPaletteVram(&gObjSubMgr->mUnk_3c3c, obj->mDesc->mPalette->mData, 0x10, paletteCount);
+    obj->mPaletteVram = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, obj->mDesc->mPalette->mData, 0x10, paletteCount);
     if (upload != 0) {
         QueueSubObjPalette(obj, obj->mDesc->mPalette->mData, (u16) paletteCount);
     }

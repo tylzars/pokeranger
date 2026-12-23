@@ -57,11 +57,11 @@ struct TrialTableEntry;
 struct TrialGroup;
 struct TrialSummary;
 class Mode;
-class UnkStruct_0201f3d0;
+class CaptureRequest;
 
-void func_0201ef40(ModeBank &a);
+void QueueClearVideoMemory(ModeBank &bank);
 
-void func_0201eec4(ModeBank *a);
+void QueueDisableVramBanks(ModeBank *bank);
 
 struct Unk0201e330 {
     /* 00 */ u8 pad_00[0x8];
@@ -71,149 +71,149 @@ struct Unk0201e330 {
     /* 0e */ u8 pad_0e[0x2];
 };
 
-void func_0201e320(void *a, s32 b);
+void SetupGameForMission(void *unused, s32 missionId);
 
-typedef struct Unk020f4fb0 {
-    /* 00 */ u8 mUnk_00[0x1e];
-    /* 1e */ u8 mUnk_1e[0x1e];
-    /* 3c */ u32 mUnk_3c;
-    /* 40 */ u32 mUnk_40;
-    /* 44 */ u32 mUnk_44;
-    /* 48 */ u32 mUnk_48;
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
-} Unk020f4fb0;
+typedef struct MicrophoneHistory {
+    /* 00 */ u8 mLevels[0x1e];
+    /* 1e */ u8 mLevelChanges[0x1e];
+    /* 3c */ u32 mLastQueryVBlank;
+    /* 40 */ u32 mWriteIndex;
+    /* 44 */ u32 mLevelSum;
+    /* 48 */ u32 mPeakLevel;
+    /* 4c */ u8 mSumsValid;
+    /* 4d */ u8 mMicrophoneDisabled;
+} MicrophoneHistory;
 
-typedef struct Unk020f4fbc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ TrialTableEntry *mUnk_0c;
-    /* 10 */ TrialSummary *mUnk_10;
-    /* 14 */ TrialGroup *mUnk_14;
-} Unk020f4fbc;
+typedef struct TrialData {
+    /* 00 */ s32 mTrialCount;
+    /* 04 */ s32 mGroupIdLimit;
+    /* 08 */ void *mFile;
+    /* 0c */ TrialTableEntry *mTable;
+    /* 10 */ TrialSummary *mSummaries;
+    /* 14 */ TrialGroup *mGroups;
+} TrialData;
 
 class ModeBase {
 public:
     ModeBase();
-    virtual s32 func_v0(s32 b, u8 c);
-    virtual s32 func_v1(s32 b, s32 c);
+    virtual s32 SetPlayerDragVisible(s32 b, u8 c);
+    virtual s32 SetPlayerPriorityLimit(s32 b, s32 c);
     virtual void func_v2(s32 b, s32 c);
-    virtual void func_v3();
-    virtual void func_v4(s32 b, u8 c);
-    virtual void func_v5(s32 b, s32 c);
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual s32 func_v11(s32 a, u32 b, s32 c);
-    virtual s32 func_v12(s32 a, s32 b);
-    virtual s32 func_v13(s32 a, s32 b, s32 c);
-    virtual s32 func_v14(s32 a, s32 b, const char *c, s32 d);
-    virtual s32 func_v15(s32 a, s32 b, Pokemon *c, u8 d, u8 e);
+    virtual void FinishMission();
+    virtual void FinishMissionAndChangeMap(s32 b, u8 c);
+    virtual void FinishAndStartMission(s32 b, s32 c);
+    virtual void FinishDeliveryMission();
+    virtual void FreezeMap();
+    virtual void FreezeMapUpdate();
+    virtual void UnfreezeMap();
+    virtual void RequestExit();
+    virtual s32 RequestMemberAsk(s32 a, u32 b, s32 c);
+    virtual s32 StartSoloAction(s32 a, s32 b);
+    virtual s32 RequestMapChangeByEntry(s32 a, s32 b, s32 c);
+    virtual s32 RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
+    virtual s32 RequestMapChangeWithCharacter(s32 a, s32 b, Pokemon *c, u8 d, u8 e);
     virtual s32 RequestIndexedMapChange(s32 a, s32 b, u8 c, u8 d);
     virtual s32 RequestMapChangeWithArrival(s32 a, s32 b, const char *c, s32 d);
-    virtual s32 func_v18(s32 a, s32 b, u8 c);
-    virtual s32 func_v19(s32 a, s32 b);
-    virtual s32 func_v20(s32 a);
-    virtual s32 func_v21(s32 a);
-    virtual s32 func_v22(s32 a);
-    virtual s32 func_v23(s32 a);
-    virtual s32 func_v24(s32 a);
-    virtual s32 func_v25(s32 a);
-    virtual void func_v26(s32 a, s32 b);
+    virtual s32 RequestIndexedMapChangeNoScript(s32 a, s32 b, u8 c);
+    virtual s32 RequestCompe(s32 a, s32 b);
+    virtual s32 CancelCompe(s32 a);
+    virtual s32 IsCompeRunning(s32 a);
+    virtual s32 GetCompeScore(s32 a);
+    virtual s32 GetCompeTimer(s32 a);
+    virtual s32 IsKeepingBestResults(s32 a);
+    virtual s32 GetTrialScore(s32 a);
+    virtual void AddTrialScore(s32 a, s32 b);
     virtual s32 func_v27(s32 a);
-    virtual s32 func_v28(s32 a);
-    virtual void func_v29(s32 a, s32 b);
-    virtual s32 func_v30(s32 a, s32 b, Unk02003260A *c);
-    virtual s32 func_v31(s32 a, Pokemon *b, Pokemon *c);
-    virtual s32 func_v32(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
-    virtual s32 func_v33(s32 a, s32 b);
-    virtual s32 func_v34(s32 a, s32 b);
+    virtual s32 GetPlayerTrialTime(s32 a);
+    virtual void NopModeBase(s32 a, s32 b);
+    virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
+    virtual s32 AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
+    virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
+    virtual s32 SetHelpDoneScript(s32 a, s32 b);
+    virtual s32 RequestMenuOpen(s32 a, s32 b);
     virtual s32 func_v35(s32 a);
-    virtual void func_v36(s32 a, u8 b);
-    virtual s32 func_v37(s32 a);
-    virtual s32 func_v38(s32 a, Pokemon *b);
+    virtual void SetMenuBlocked(s32 a, u8 b);
+    virtual s32 RequestReload(s32 a);
+    virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
     virtual s32 OpenPlayerCaptureMenu(s32 a);
-    virtual s32 func_v40(s32 a);
-    virtual s32 func_v41(s32 a);
-    virtual s32 func_v42(s32 a);
-    virtual s32 func_v43(s32 a, s32 b);
-    virtual s32 func_v44(s32 a, s32 b);
-    virtual s32 func_v45(s32 a, s32 b);
-    virtual s32 func_v46(s32 a);
-    virtual s32 func_v47(s32 a);
-    virtual s32 func_v48(s32 a);
-    virtual s32 func_v49(s32 a);
-    virtual UnkStruct_0201f3d0 func_v50(Vec3 *a, Pokemon *b);
-    virtual s32 func_v51(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 func_v52(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 func_v53(UnkStruct_0201f3d0 *b);
-    virtual s32 *func_v54(s32 a);
-    virtual s32 func_v55(Unk020fb90cC *b);
-    virtual u8 *func_v56(s32 a);
-    virtual u8 *func_v57(s32 a);
-    virtual void func_v58(s32 a, s32 b);
-    virtual s32 func_v59(s32 a);
-    virtual void func_v60(s32 a, s32 b);
-    virtual void func_v61(s32 a, s32 b);
-    virtual void func_v62(s32 a, u8 b);
-    virtual s32 func_v63(s32 a);
-    virtual u8 func_v64(s32 a);
-    virtual u8 func_v65(s32 a);
-    virtual s32 func_v66();
-    virtual void func_v67(s32 a);
-    virtual void func_v68(s32 a, s32 b, u8 c);
-    virtual s32 func_v69(s32 a);
-    virtual void func_v70(s32 a, s32 b, s32 c, u8 d);
-    virtual s32 func_v71(s32 a);
-    virtual void func_v72(s32 a, s32 b, s32 c);
-    virtual s32 func_v73(s32 a);
-    virtual void func_v74(s32 a, s32 b);
-    virtual void func_v75(s32 a, s32 b);
+    virtual s32 OpenPlayerNoteTapMenu(s32 a);
+    virtual s32 CloseLocalMenu(s32 a);
+    virtual s32 SetupCaptureMenuButtons(s32 a);
+    virtual s32 SetMenuItem19Enabled(s32 a, s32 b);
+    virtual s32 SetMenuItem18Enabled(s32 a, s32 b);
+    virtual s32 SetCaptureMenuLocked(s32 a, s32 b);
+    virtual s32 SetEnabledFlag1(s32 a);
+    virtual s32 SetEnabledFlag2(s32 a);
+    virtual s32 SetEnabledFlag4(s32 a);
+    virtual s32 SetFreezeFlag4(s32 a);
+    virtual CaptureRequest MakeCaptureRequest(Vec3 *a, Pokemon *b);
+    virtual s32 TryRequestCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
+    virtual s32 ForceCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
+    virtual s32 RequestCapture(CaptureRequest *b);
+    virtual s32 *GetCaptureResult(s32 a);
+    virtual s32 RequestTrial(Unk020fb90cC *b);
+    virtual u8 *GetTrialResult(s32 a);
+    virtual u8 *GetCompeResult(s32 a);
+    virtual void RequestTelop(s32 a, s32 b);
+    virtual s32 IsTelopDone(s32 a);
+    virtual void RequestMissionClearTelop(s32 a, s32 b);
+    virtual void RequestItem(s32 a, s32 b);
+    virtual void RequestEffects(s32 a, u8 b);
+    virtual s32 IsIdle(s32 a);
+    virtual u8 IsCaptureRequested(s32 a);
+    virtual u8 IsTrialRequested(s32 a);
+    virtual s32 IsDraggingOrHelping();
+    virtual void RequestHelpDone(s32 a);
+    virtual void SetCaptureEndScript(s32 a, s32 b, u8 c);
+    virtual s32 GetCaptureEndScript(s32 a);
+    virtual void SetIdleScript(s32 a, s32 b, s32 c, u8 d);
+    virtual s32 GetIdleScript(s32 a);
+    virtual void SetDelayedScript(s32 a, s32 b, s32 c);
+    virtual s32 GetDelayedScript(s32 a);
+    virtual void SetMenuCloseScript(s32 a, s32 b);
+    virtual void SetCaptureBlockScript(s32 a, s32 b);
     virtual s32 func_v76(s32 a, Pokemon *b);
     virtual s32 func_v77(s32 a, Pokemon *b, s32 c);
     virtual s32 func_v78(s32 a, Pokemon *b);
     virtual s32 func_v79(s32 a);
     virtual void func_v80(s32 a);
-    virtual void func_v81(s32 a);
-    virtual void func_v82(s32 a, s32 b);
-    virtual void func_v83(s32 a, s32 b);
-    virtual void func_v84(s32 a, s32 b);
-    virtual void func_v85(s32 a);
-    virtual s32 func_v86();
-    virtual s32 func_v87();
-    virtual s32 func_v88(s32 a, u32 b);
-    virtual s32 func_v89(s32 a);
-    virtual s32 func_v90(s32 a);
-    virtual s32 func_v91(s32 a, s32 b);
-    virtual void func_v92(s32 a, s32 b);
-    virtual s32 func_v93();
-    virtual s32 func_v94(s32 a);
-    virtual void func_v95(s32 a, s32 b);
-    virtual s32 func_v96(s32 b, s32 c);
-    virtual s32 func_v97();
-    virtual void func_v98(SaveData *b);
-    virtual void func_v99(s32 a);
-    virtual void func_v100(s32 a);
-    virtual void func_v101(u8 a);
-    virtual void func_v102(u8 a);
-    virtual void func_v103(Unk02003260A *a);
-    virtual void func_v104(u8 a);
-    virtual void func_v105(u8 a);
+    virtual void RequestCaptureEnd(s32 a);
+    virtual void SetOverrideSoundSeq(s32 a, s32 b);
+    virtual void SetBaseSoundSeq(s32 a, s32 b);
+    virtual void StartSoundSeqById(s32 a, s32 b);
+    virtual void StopCurrentSoundSeq(s32 a);
+    virtual s32 GetSoundSeqId();
+    virtual s32 GetBaseSoundSeqId();
+    virtual s32 RequestRemoveMember(s32 a, u32 b);
+    virtual s32 GetCaptureTime(s32 a);
+    virtual s32 IsCaptureTimed(s32 a);
+    virtual s32 IsPointOnCaptureMenu(s32 a, s32 b);
+    virtual void StartScreenTelop(s32 a, s32 b);
+    virtual s32 IsScreenTelopDone();
+    virtual s32 GetCamera(s32 a);
+    virtual void ResetCameraToPlayer(s32 a, s32 b);
+    virtual s32 RequestSave(s32 b, s32 c);
+    virtual s32 IsSaveDone();
+    virtual void FillSaveData(SaveData *b);
+    virtual void RequestStaffroll(s32 a);
+    virtual void SetMenuOpenMode(s32 a);
+    virtual void SetTouchDragDisabled(u8 a);
+    virtual void SetMessagesDisabled(u8 a);
+    virtual void SetMessageCharacter(Unk02003260A *a);
+    virtual void SetHpGaugeEnabled(u8 a);
+    virtual void SetHpGaugeShowNowRequested(u8 a);
     virtual void func_v106(u8 a);
     virtual u8 func_v107();
-    virtual void func_v108(s32 a, s32 b, u8 c);
-    virtual BOOL func_v109(s32 a);
-    virtual void func_v110(s32 a);
-    virtual void func_v111(s32 b, s32 c, Unk02003260A *d);
+    virtual void AddHealAmount(s32 a, s32 b, u8 c);
+    virtual BOOL IsHealDone(s32 a);
+    virtual void SetRestartScript(s32 a);
+    virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
-    virtual s32 func_v113(s32 b, s32 c, s32 d, s32 e);
+    virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
     virtual s32 func_v114(s32 b);
-    virtual void func_v115(s32 b);
+    virtual void RequestRecall(s32 b);
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mSoundSeqId;
 };
 
 #include "main/code_0201f034.h"
@@ -235,8 +235,8 @@ class ModeDictionary;
 
 class FactoryBase {
 public:
-    virtual Mode *func_v0() = 0;
-    virtual s32 func_v1() = 0;
+    virtual Mode *CreateMode() = 0;
+    virtual s32 GetOverlayId() = 0;
 };
 
 template <class F, class M> class Factory : public FactoryBase {
@@ -244,13 +244,13 @@ public:
     Factory(F **p) {
         *p = (F *) this;
     }
-    virtual Mode *func_v0();
+    virtual Mode *CreateMode();
 };
 
 class FactoryModeTitle : public Factory<FactoryModeTitle, ModeTitle> {
 public:
     inline FactoryModeTitle();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV000_ID;
     }
 };
@@ -258,7 +258,7 @@ public:
 class FactoryModeField : public Factory<FactoryModeField, ModeField> {
 public:
     inline FactoryModeField();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV002_ID;
     }
 };
@@ -266,7 +266,7 @@ public:
 class FactoryModeNameselect : public Factory<FactoryModeNameselect, ModeNameselect> {
 public:
     inline FactoryModeNameselect();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV005_ID;
     }
 };
@@ -274,7 +274,7 @@ public:
 class FactoryModeDistselect : public Factory<FactoryModeDistselect, ModeDistselect> {
 public:
     inline FactoryModeDistselect();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV007_ID;
     }
 };
@@ -282,7 +282,7 @@ public:
 class FactoryModeLetter : public Factory<FactoryModeLetter, ModeLetter> {
 public:
     inline FactoryModeLetter();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV006_ID;
     }
 };
@@ -290,7 +290,7 @@ public:
 class FactoryModeWarning : public Factory<FactoryModeWarning, ModeWarning> {
 public:
     inline FactoryModeWarning();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV001_ID;
     }
 };
@@ -298,7 +298,7 @@ public:
 class FactoryModeCopyright : public Factory<FactoryModeCopyright, ModeCopyright> {
 public:
     inline FactoryModeCopyright();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV010_ID;
     }
 };
@@ -306,7 +306,7 @@ public:
 class FactoryModeTravel : public Factory<FactoryModeTravel, ModeTravel> {
 public:
     inline FactoryModeTravel();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV011_ID;
     }
 };
@@ -314,7 +314,7 @@ public:
 class FactoryModeStaffroll : public Factory<FactoryModeStaffroll, ModeStaffroll> {
 public:
     inline FactoryModeStaffroll();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV008_ID;
     }
 };
@@ -322,7 +322,7 @@ public:
 class FactoryModeSaveComplete : public Factory<FactoryModeSaveComplete, ModeSaveComplete> {
 public:
     inline FactoryModeSaveComplete();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV009_ID;
     }
 };
@@ -330,7 +330,7 @@ public:
 class FactoryModeCheckSystem : public Factory<FactoryModeCheckSystem, ModeCheckSystem> {
 public:
     inline FactoryModeCheckSystem();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV012_ID;
     }
 };
@@ -338,7 +338,7 @@ public:
 class FactoryModeCommu : public Factory<FactoryModeCommu, ModeCommu> {
 public:
     inline FactoryModeCommu();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV013_ID;
     }
 };
@@ -346,38 +346,39 @@ public:
 class FactoryModeDictionary : public Factory<FactoryModeDictionary, ModeDictionary> {
 public:
     inline FactoryModeDictionary();
-    virtual s32 func_v1() {
+    virtual s32 GetOverlayId() {
         return (s32) SDK_OVERLAY_OV014_ID;
     }
 };
 
-extern FactoryModeDictionary *data_020f18cc;
-extern FactoryModeCommu *data_020f18d0;
-extern FactoryModeCheckSystem *data_020f18d4;
-extern FactoryModeSaveComplete *data_020f18d8;
-extern FactoryModeStaffroll *data_020f18dc;
-extern FactoryModeTravel *data_020f18e0;
-extern FactoryModeCopyright *data_020f18e4;
-extern FactoryModeWarning *data_020f18e8;
-extern FactoryModeLetter *data_020f18ec;
-extern FactoryModeDistselect *data_020f18f0;
-extern FactoryModeNameselect *data_020f18f4;
-extern FactoryModeField *data_020f18f8;
-extern FactoryModeTitle *data_020f18fc;
+extern FactoryModeDictionary *gFactoryModeDictionary;
+extern FactoryModeCommu *gFactoryModeCommu;
+extern FactoryModeCheckSystem *gFactoryModeCheckSystem;
+extern FactoryModeSaveComplete *gFactoryModeSaveComplete;
+extern FactoryModeStaffroll *gFactoryModeStaffroll;
+extern FactoryModeTravel *gFactoryModeTravel;
+extern FactoryModeCopyright *gFactoryModeCopyright;
+extern FactoryModeWarning *gFactoryModeWarning;
+extern FactoryModeLetter *gFactoryModeLetter;
+extern FactoryModeDistselect *gFactoryModeDistselect;
+extern FactoryModeNameselect *gFactoryModeNameselect;
+extern FactoryModeField *gFactoryModeField;
+extern FactoryModeTitle *gFactoryModeTitle;
 
-struct Unk0201ecd4A {
-    Unk0201ecd4A() : mUnk_0000(0x10000), mUnk_5a78(0x4000) {}
+// The object managers of the two screens.
+struct ObjMgrPair {
+    ObjMgrPair() : mObjMainMgr(0x10000), mObjSubMgr(0x4000) {}
 
-    /* 0000 */ ObjMainMgr mUnk_0000;
-    /* 5a78 */ ObjSubMgr mUnk_5a78;
+    /* 0000 */ ObjMainMgr mObjMainMgr;
+    /* 5a78 */ ObjSubMgr mObjSubMgr;
 };
 
 class Mode : public ModeBank, public ModeBase, public ModeFade {
 public:
     Mode();
     virtual ~Mode();
-    virtual FactoryBase *func_v118() = 0;
-    virtual void func_v119();
+    virtual FactoryBase *UpdateMode() = 0;
+    virtual void DrawMode();
 };
 
 typedef struct LineScrollMgr {
@@ -391,152 +392,152 @@ extern LineScrollMgr *gLineScrollMgr;
 class ModeMgr : public ModeBase, public ModeFade, public ModeSoundLoad {
 public:
     ModeMgr();
-    virtual s32 func_v0(s32 b, u8 c);
+    virtual s32 SetPlayerDragVisible(s32 b, u8 c);
     virtual void func_v2(s32 b, s32 c);
-    virtual void func_v3();
-    virtual void func_v4(s32 b, u8 c);
-    virtual void func_v5(s32 b, s32 c);
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual s32 func_v11(s32 a, u32 b, s32 c);
-    virtual s32 func_v12(s32 a, s32 b);
-    virtual s32 func_v13(s32 a, s32 b, s32 c);
-    virtual s32 func_v14(s32 a, s32 b, const char *c, s32 d);
-    virtual s32 func_v15(s32 a, s32 b, Pokemon *c, u8 d, u8 e);
+    virtual void FinishMission();
+    virtual void FinishMissionAndChangeMap(s32 b, u8 c);
+    virtual void FinishAndStartMission(s32 b, s32 c);
+    virtual void FinishDeliveryMission();
+    virtual void FreezeMap();
+    virtual void FreezeMapUpdate();
+    virtual void UnfreezeMap();
+    virtual void RequestExit();
+    virtual s32 RequestMemberAsk(s32 a, u32 b, s32 c);
+    virtual s32 StartSoloAction(s32 a, s32 b);
+    virtual s32 RequestMapChangeByEntry(s32 a, s32 b, s32 c);
+    virtual s32 RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
+    virtual s32 RequestMapChangeWithCharacter(s32 a, s32 b, Pokemon *c, u8 d, u8 e);
     virtual s32 RequestIndexedMapChange(s32 a, s32 b, u8 c, u8 d);
     virtual s32 RequestMapChangeWithArrival(s32 a, s32 b, const char *c, s32 d);
-    virtual s32 func_v18(s32 a, s32 b, u8 c);
-    virtual s32 func_v19(s32 a, s32 b);
-    virtual s32 func_v20(s32 a);
-    virtual s32 func_v21(s32 a);
-    virtual s32 func_v22(s32 a);
-    virtual s32 func_v23(s32 a);
-    virtual s32 func_v24(s32 a);
-    virtual s32 func_v25(s32 a);
-    virtual void func_v26(s32 a, s32 b);
+    virtual s32 RequestIndexedMapChangeNoScript(s32 a, s32 b, u8 c);
+    virtual s32 RequestCompe(s32 a, s32 b);
+    virtual s32 CancelCompe(s32 a);
+    virtual s32 IsCompeRunning(s32 a);
+    virtual s32 GetCompeScore(s32 a);
+    virtual s32 GetCompeTimer(s32 a);
+    virtual s32 IsKeepingBestResults(s32 a);
+    virtual s32 GetTrialScore(s32 a);
+    virtual void AddTrialScore(s32 a, s32 b);
     virtual s32 func_v27(s32 a);
-    virtual s32 func_v28(s32 a);
-    virtual void func_v29(s32 a, s32 b);
-    virtual s32 func_v30(s32 a, s32 b, Unk02003260A *c);
-    virtual s32 func_v31(s32 a, Pokemon *b, Pokemon *c);
-    virtual s32 func_v32(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
-    virtual s32 func_v33(s32 a, s32 b);
-    virtual s32 func_v34(s32 a, s32 b);
+    virtual s32 GetPlayerTrialTime(s32 a);
+    virtual void NopModeBase(s32 a, s32 b);
+    virtual s32 StartTalk(s32 a, s32 b, Unk02003260A *c);
+    virtual s32 AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
+    virtual s32 SetHelpMessage(s32 a, s32 b, Pokemon *c, Pokemon *d, Pokemon *e);
+    virtual s32 SetHelpDoneScript(s32 a, s32 b);
+    virtual s32 RequestMenuOpen(s32 a, s32 b);
     virtual s32 func_v35(s32 a);
-    virtual void func_v36(s32 a, u8 b);
-    virtual s32 func_v37(s32 a);
-    virtual s32 func_v38(s32 a, Pokemon *b);
+    virtual void SetMenuBlocked(s32 a, u8 b);
+    virtual s32 RequestReload(s32 a);
+    virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
     virtual s32 OpenPlayerCaptureMenu(s32 a);
-    virtual s32 func_v40(s32 a);
-    virtual s32 func_v41(s32 a);
-    virtual s32 func_v42(s32 a);
-    virtual s32 func_v43(s32 a, s32 b);
-    virtual s32 func_v44(s32 a, s32 b);
-    virtual s32 func_v45(s32 a, s32 b);
-    virtual s32 func_v46(s32 a);
-    virtual s32 func_v47(s32 a);
-    virtual s32 func_v48(s32 a);
-    virtual s32 func_v49(s32 a);
-    virtual UnkStruct_0201f3d0 func_v50(Vec3 *a, Pokemon *b);
-    virtual s32 func_v51(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 func_v52(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 func_v53(UnkStruct_0201f3d0 *b);
-    virtual s32 *func_v54(s32 a);
-    virtual s32 func_v55(Unk020fb90cC *b);
-    virtual u8 *func_v56(s32 a);
-    virtual u8 *func_v57(s32 a);
-    virtual void func_v58(s32 a, s32 b);
-    virtual s32 func_v59(s32 a);
-    virtual void func_v60(s32 a, s32 b);
-    virtual void func_v61(s32 a, s32 b);
-    virtual void func_v62(s32 a, u8 b);
-    virtual s32 func_v63(s32 a);
-    virtual u8 func_v64(s32 a);
-    virtual u8 func_v65(s32 a);
-    virtual s32 func_v66();
-    virtual void func_v67(s32 a);
-    virtual void func_v68(s32 a, s32 b, u8 c);
-    virtual s32 func_v69(s32 a);
-    virtual void func_v70(s32 a, s32 b, s32 c, u8 d);
-    virtual s32 func_v71(s32 a);
-    virtual void func_v72(s32 a, s32 b, s32 c);
-    virtual s32 func_v73(s32 a);
-    virtual void func_v74(s32 a, s32 b);
-    virtual void func_v75(s32 a, s32 b);
+    virtual s32 OpenPlayerNoteTapMenu(s32 a);
+    virtual s32 CloseLocalMenu(s32 a);
+    virtual s32 SetupCaptureMenuButtons(s32 a);
+    virtual s32 SetMenuItem19Enabled(s32 a, s32 b);
+    virtual s32 SetMenuItem18Enabled(s32 a, s32 b);
+    virtual s32 SetCaptureMenuLocked(s32 a, s32 b);
+    virtual s32 SetEnabledFlag1(s32 a);
+    virtual s32 SetEnabledFlag2(s32 a);
+    virtual s32 SetEnabledFlag4(s32 a);
+    virtual s32 SetFreezeFlag4(s32 a);
+    virtual CaptureRequest MakeCaptureRequest(Vec3 *a, Pokemon *b);
+    virtual s32 TryRequestCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
+    virtual s32 ForceCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
+    virtual s32 RequestCapture(CaptureRequest *b);
+    virtual s32 *GetCaptureResult(s32 a);
+    virtual s32 RequestTrial(Unk020fb90cC *b);
+    virtual u8 *GetTrialResult(s32 a);
+    virtual u8 *GetCompeResult(s32 a);
+    virtual void RequestTelop(s32 a, s32 b);
+    virtual s32 IsTelopDone(s32 a);
+    virtual void RequestMissionClearTelop(s32 a, s32 b);
+    virtual void RequestItem(s32 a, s32 b);
+    virtual void RequestEffects(s32 a, u8 b);
+    virtual s32 IsIdle(s32 a);
+    virtual u8 IsCaptureRequested(s32 a);
+    virtual u8 IsTrialRequested(s32 a);
+    virtual s32 IsDraggingOrHelping();
+    virtual void RequestHelpDone(s32 a);
+    virtual void SetCaptureEndScript(s32 a, s32 b, u8 c);
+    virtual s32 GetCaptureEndScript(s32 a);
+    virtual void SetIdleScript(s32 a, s32 b, s32 c, u8 d);
+    virtual s32 GetIdleScript(s32 a);
+    virtual void SetDelayedScript(s32 a, s32 b, s32 c);
+    virtual s32 GetDelayedScript(s32 a);
+    virtual void SetMenuCloseScript(s32 a, s32 b);
+    virtual void SetCaptureBlockScript(s32 a, s32 b);
     virtual s32 func_v76(s32 a, Pokemon *b);
     virtual s32 func_v77(s32 a, Pokemon *b, s32 c);
     virtual s32 func_v78(s32 a, Pokemon *b);
     virtual s32 func_v79(s32 a);
     virtual void func_v80(s32 a);
-    virtual void func_v81(s32 a);
-    virtual void func_v82(s32 a, s32 b);
-    virtual void func_v83(s32 a, s32 b);
-    virtual void func_v84(s32 a, s32 b);
-    virtual void func_v85(s32 a);
-    virtual s32 func_v86();
-    virtual s32 func_v87();
-    virtual s32 func_v88(s32 a, u32 b);
-    virtual s32 func_v89(s32 a);
-    virtual s32 func_v90(s32 a);
-    virtual s32 func_v91(s32 a, s32 b);
-    virtual void func_v92(s32 a, s32 b);
-    virtual s32 func_v93();
-    virtual s32 func_v94(s32 a);
-    virtual void func_v95(s32 a, s32 b);
-    virtual s32 func_v96(s32 b, s32 c);
-    virtual s32 func_v97();
-    virtual void func_v98(SaveData *b);
-    virtual void func_v99(s32 a);
-    virtual void func_v100(s32 a);
-    virtual void func_v101(u8 a);
-    virtual void func_v102(u8 a);
-    virtual void func_v103(Unk02003260A *a);
-    virtual void func_v104(u8 a);
-    virtual void func_v105(u8 a);
+    virtual void RequestCaptureEnd(s32 a);
+    virtual void SetOverrideSoundSeq(s32 a, s32 b);
+    virtual void SetBaseSoundSeq(s32 a, s32 b);
+    virtual void StartSoundSeqById(s32 a, s32 b);
+    virtual void StopCurrentSoundSeq(s32 a);
+    virtual s32 GetSoundSeqId();
+    virtual s32 GetBaseSoundSeqId();
+    virtual s32 RequestRemoveMember(s32 a, u32 b);
+    virtual s32 GetCaptureTime(s32 a);
+    virtual s32 IsCaptureTimed(s32 a);
+    virtual s32 IsPointOnCaptureMenu(s32 a, s32 b);
+    virtual void StartScreenTelop(s32 a, s32 b);
+    virtual s32 IsScreenTelopDone();
+    virtual s32 GetCamera(s32 a);
+    virtual void ResetCameraToPlayer(s32 a, s32 b);
+    virtual s32 RequestSave(s32 b, s32 c);
+    virtual s32 IsSaveDone();
+    virtual void FillSaveData(SaveData *b);
+    virtual void RequestStaffroll(s32 a);
+    virtual void SetMenuOpenMode(s32 a);
+    virtual void SetTouchDragDisabled(u8 a);
+    virtual void SetMessagesDisabled(u8 a);
+    virtual void SetMessageCharacter(Unk02003260A *a);
+    virtual void SetHpGaugeEnabled(u8 a);
+    virtual void SetHpGaugeShowNowRequested(u8 a);
     virtual void func_v106(u8 a);
     virtual u8 func_v107();
-    virtual void func_v108(s32 a, s32 b, u8 c);
-    virtual BOOL func_v109(s32 a);
-    virtual void func_v110(s32 a);
-    virtual void func_v111(s32 b, s32 c, Unk02003260A *d);
+    virtual void AddHealAmount(s32 a, s32 b, u8 c);
+    virtual BOOL IsHealDone(s32 a);
+    virtual void SetRestartScript(s32 a);
+    virtual void StartScriptThread(s32 b, s32 c, Unk02003260A *d);
     virtual void func_v112(s32 b, s32 c, Unk02003260A *d, u8 e);
-    virtual s32 func_v113(s32 b, s32 c, s32 d, s32 e);
+    virtual s32 RequestMenu(s32 b, s32 c, s32 d, s32 e);
     virtual s32 func_v114(s32 b);
-    virtual void func_v115(s32 b);
+    virtual void RequestRecall(s32 b);
     virtual ~ModeMgr();
-    void func_0201e8d0();
-    s32 func_0201e7f8(s32 a, s32 b);
-    s32 func_0201e834(s32 a);
-    s32 func_0201e868(s32 a, s32 b);
+    void Update();
+    s32 SetMenuPriorityLimitRaised(s32 a, s32 b);
+    s32 SetAllPriorityLimitsRaised(s32 a);
+    s32 SetPlayerPriorityLimitRaised(s32 a, s32 b);
 
-    /* 00064 */ Mode *mUnk_00064;
-    /* 00068 */ FactoryBase *mUnk_00068;
-    /* 0006c */ FactoryBase *mUnk_0006c;
-    /* 00070 */ BgHandleTable mUnk_00070;
-    /* 00170 */ RegionAllocator mUnk_00170;
-    /* 01030 */ RangeAllocator mUnk_01030;
-    /* 01360 */ Unk0201ecd4A mUnk_01360;
+    /* 00064 */ Mode *mCurrentMode;
+    /* 00068 */ FactoryBase *mCurrentFactory;
+    /* 0006c */ FactoryBase *mNextFactory;
+    /* 00070 */ BgHandleTable mBgHandleTable;
+    /* 00170 */ RegionAllocator mRegionAllocator;
+    /* 01030 */ RangeAllocator mRangeAllocator;
+    /* 01360 */ ObjMgrPair mObjMgrs;
     /* 0c850 */ WazaSound mUnk_0c850;
     /* 0c9a4 */ PlayStats mUnk_0c9a4;
     /* 0ce6c */ u8 pad_0ce6c[0x30];
     /* 0ce9c */ PokemonDataTable mUnk_0ce9c;
-    /* 0ceac */ YakumonoCsv mUnk_0ceac;
+    /* 0ceac */ YakumonoCsv mYakumonoCsv;
     /* 0cec0 */ ItemTable mUnk_0cec0;
-    /* 0ced4 */ Unk020f4fbc mUnk_0ced4;
+    /* 0ced4 */ TrialData mUnk_0ced4;
     /* 0ceec */ LineScrollMgr mUnk_0ceec;
-    /* 0cf14 */ Unk020f4fb0 mUnk_0cf14;
+    /* 0cf14 */ MicrophoneHistory mUnk_0cf14;
     /* 0cf64 */ GameData mUnk_0cf64;
     /* 143e0 */ MissionData mUnk_143e0;
     /* 145c8 */ u8 pad_145c8[0x3c];
-    /* 14604 */ u8 mUnk_14604;
-    /* 14605 */ u8 mUnk_14605;
-    /* 14606 */ u8 mUnk_14606;
-    /* 14607 */ u8 mUnk_14607;
-    /* 14608 */ u8 mUnk_14608;
+    /* 14604 */ u8 mResetEnabled;
+    /* 14605 */ u8 mSleepEnabled;
+    /* 14606 */ u8 mPauseTimer;
+    /* 14607 */ u8 mPauseDelayTimer;
+    /* 14608 */ u8 mPendingPauseFrameCount;
 };
 
-void func_0201f008(void *a, u32 b);
-void func_0201efe8(void *a, u32 b, u32 c);
+void ClearMemoryFast(void *dest, u32 size);
+void FillMemoryFast(void *dest, u32 value, u32 size);

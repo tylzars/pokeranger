@@ -169,11 +169,11 @@ s32 DirectionToAngle(s32 direction) {
     return direction;
 }
 
-void ModeBase::func_v111(s32 b, s32 c, Unk02003260A *d) {}
+void ModeBase::StartScriptThread(s32 b, s32 c, Unk02003260A *d) {}
 
-void ModeMgr::func_v111(s32 b, s32 c, Unk02003260A *d) {
-    if (mUnk_00064 != 0) {
-        mUnk_00064->func_v111(b, c, d);
+void ModeMgr::StartScriptThread(s32 b, s32 c, Unk02003260A *d) {
+    if (mCurrentMode != 0) {
+        mCurrentMode->StartScriptThread(b, c, d);
     }
 }
 
@@ -248,7 +248,7 @@ Map *CreateMissionMap(MissionState *state) {
             }
         }
         if (info->mStartEventId != 0) {
-            data_020f18c8->vfunc_111(gGameData->mLocalPlayerIndex, info->mStartEventId, 0);
+            gModeMgr->vfunc_111(gGameData->mLocalPlayerIndex, info->mStartEventId, 0);
         }
     } else {
         Vec3 defaultPosition = FindStartPosition(map);
