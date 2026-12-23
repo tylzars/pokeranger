@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 advance) {
+void SetSegmentAnimation(SegmentChain *chain, s32 animSet, s32 index, s32 advance) {
     Billboard *billboard;
     Unk02007048B **animation;
     BillboardAnimator *animator;

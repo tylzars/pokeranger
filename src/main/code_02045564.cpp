@@ -12,7 +12,7 @@ struct OwnerBillboardView {
     s16 mCommandPos;
 };
 
-void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
+void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
     u8 flags = chain->mFlags;
     BOOL enabled;
     if ((flags & 1) == 0) {
@@ -45,10 +45,10 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
             chain->mLastOwnerPos = position;
             if (chain->mOwner->func_02002290() != 5 && chain->mOwner->func_020022cc() == 0x52) {
-                chain->mUnk_052 = chain->mUnk_052 + chain->mOwner->mAnim.mStepsPerCall;
+                chain->mUnk_52 = chain->mUnk_52 + chain->mOwner->mAnim.mStepsPerCall;
                 OwnerBillboardView *ownerBillboard = (OwnerBillboardView *) ((u8 *) chain->mOwner + 8);
                 if (ownerBillboard->mCommandPos == 0 && ownerBillboard->mFrameTimer == 10) {
-                    chain->mUnk_052 = 0;
+                    chain->mUnk_52 = 0;
                 }
             }
             animSet = GetSegmentAnimSet(animKind);

@@ -846,6 +846,5 @@ void SetColorFadeValue(struct ColorFade *fade, u32 color, u32 alpha);
 #include "main/code_020077e0.h"
 #include "main/code_02053a20.h"
 
-#include "main/code_02048acc.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"

@@ -1,3 +1,5 @@
+#pragma thumb off
+
 #include "main/code_0200f410.h"
 #include "main/code_0201dba4.h"
 #include "main/code_020148d4.h"
@@ -52,17 +54,13 @@
 #include "main/code_02096248.h"
 #include "main/code_020567c4.h"
 
-static char gPlayerHoverObjDescName[] = "hoverObjDesc";
+static char gPlayerFallObjDescName[] = "fallObjDesc";
 
-static char gPlayerCatchObjDescName[] = "catchObjDesc";
+static char gPlayerHoverObjDescName[] = "hoverObjDesc";
 
 static char gPlayerRideObjDescName[] = "rideObjDesc";
 
-static char gPlayerStandObjDescName[] = "standObjDesc";
-
-static char gPlayerPoseObjDescName[] = "poseObjDesc";
-
-static char gPlayerFallObjDescName[] = "fallObjDesc";
+static char gPlayerCatchObjDescName[] = "catchObjDesc";
 
 static const PlayerMotion gPlayerMotions[31] = {
     {0, 0, 0, 0, 0, {0, 0, 0, 0, 0, 0}, 1, 0},   {1, 2, 0, 14, 1, {1, 0, 0, 2, 1, 0}, 1, 4},
@@ -82,6 +80,10 @@ static const PlayerMotion gPlayerMotions[31] = {
     {28, 0, 0, 0, 3, {1, 0, 0, 1, 5, 0}, 1, 4},  {29, 0, 0, 0, 1, {1, 0, 0, 1, 1, 0}, 1, 4},
     {30, 0, 0, 0, 3, {1, 0, 0, 1, 1, 0}, 1, 4},
 };
+
+static char gPlayerStandObjDescName[] = "standObjDesc";
+
+static char gPlayerPoseObjDescName[] = "poseObjDesc";
 
 static const Unk020054e0B gPlayerObjDescNames[31] = {
     {0, gPlayerStandObjDescName},
@@ -181,8 +183,6 @@ static inline void RemoveCharacterFromList(Unk02003260A *character) {
         character->mUnk_480 = NULL;
     }
 }
-
-#pragma thumb off
 
 void SetCharacterHeading(Unk02003260A *character, s32 heading) {
     character->mUnk_3cc = heading;
@@ -379,15 +379,17 @@ inline Control::~Control() {
 
 inline PlayerPad::~PlayerPad() {}
 
-void DestructSegmentAnimator(void) {}
-
 #pragma thumb on
 
 inline Unk02012ef4E::Unk02012ef4E() {
     InitShadow((Shadow *) this, 0);
 }
 
-Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), mUnk_484(NULL), mUnk_488(NULL) {
+Player::Player(Unk02003260D *spawn, Map *map)
+    : Character(map), mUnk_480(NULL), mUnk_484(NULL), mUnk_488(NULL), mUnk_54c(0), mUnk_600(1), mUnk_601(0),
+      mUnk_604(0), mUnk_608(0), mUnk_60c(0), mUnk_60d(0), mUnk_60e(0), mUnk_610(0), mUnk_612(0), mUnk_613(0),
+      mUnk_614(0), mUnk_615(0), mUnk_616(0), mUnk_617(0), mUnk_618(0), mUnk_61a(0), mUnk_67c(0), mUnk_680(0),
+      mUnk_684(0), mUnk_688(0) {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     Vec3 v;
     s32 characterIndex;
@@ -396,30 +398,6 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
     s32 h;
     u32 d;
     u32 k;
-    a->mUnk_54c = 0;
-    a->mUnk_600 = 1;
-    a->mUnk_601 = 0;
-    a->mUnk_604 = 0;
-    a->mUnk_608 = 0;
-    a->mUnk_60c = 0;
-    a->mUnk_60d = 0;
-    a->mUnk_60e = 0;
-    a->mUnk_610 = 0;
-    a->mUnk_612 = 0;
-    a->mUnk_613 = 0;
-    a->mUnk_614 = 0;
-    a->mUnk_615 = 0;
-    a->mUnk_616 = 0;
-    a->mUnk_617 = 0;
-    a->mUnk_618 = 0;
-    a->mUnk_61a = 0;
-    a->mUnk_650.x = a->mUnk_650.y = a->mUnk_650.z = 0;
-    a->mUnk_67c = 0;
-    a->mUnk_680 = 0;
-    a->mUnk_684 = 0;
-    a->mUnk_688 = 0;
-    ResetBillboardAnimator(&a->mUnk_68c);
-    ResetBillboardAnimator(&a->mUnk_6b8);
     a->mUnk_6e0 = NULL;
     a->mUnk_702 = 0;
     a->mUnk_703 = 0;

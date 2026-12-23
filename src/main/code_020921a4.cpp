@@ -84,7 +84,7 @@ void Yakumono::func_020045d4() {
         AdvanceBillboardAnim(mSecondBillboard);
     }
     if (mSegmentChain != NULL) {
-        AnimateSegmentChain((SegmentChainView *) mSegmentChain, 0);
+        AnimateSegmentChain(mSegmentChain, 0);
     }
     AdvanceYakumonoExtras(this);
     if (IsOneShotYakumonoAction(mActionId) != 0) {

@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-const Unk02045748D *GetSegmentChainData(int kind) {
+const SegmentChainData *GetSegmentChainData(int kind) {
     if (kind == 0x77) {
         return GetKind119ChainData();
     }

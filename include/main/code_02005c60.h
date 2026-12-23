@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "main/code_02002708.h"
-#include "main/code_02045bc0.h"
 
 struct Unk02003260A;
 
@@ -30,16 +29,6 @@ public:
     virtual void func_v2(Unk02003260A *a);
     virtual s32 func_v3();
     virtual s32 func_v4();
-};
-
-class TPTargetCharacter : public TPTarget {
-public:
-    TPTargetCharacter();
-    virtual ~TPTargetCharacter();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-
-    /* 28 */ s32 mUnk_28;
 };
 
 class ControlWait : public Control {

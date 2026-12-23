@@ -1,14 +1,21 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020079b0.h"
+#include "main/code_02044af8.h"
 
 class Pokemon;
 struct Billboard;
+struct SegmentChain;
+struct Unk02007048B;
+
+void FreeSegmentChain(SegmentChain *chain);
 
 struct SegmentDef {
-    /* 00 */ u8 pad_00[4];
+    /* 00 */ u16 mPart;
+    /* 02 */ u8 pad_02[2];
     /* 04 */ s32 mSpacing;
-    /* 08 */ u8 pad_08[4];
+    /* 08 */ s32 mScale;
 };
 
 struct SegmentHitAreaDef {
@@ -18,30 +25,39 @@ struct SegmentHitAreaDef {
 
 struct SegmentChainData {
     /* 00 */ u16 mSegmentCount;
-    /* 02 */ u8 pad_02[6];
-    /* 08 */ SegmentDef *mSegmentDefs;
+    /* 02 */ u8 mFlags;
+    /* 03 */ u8 pad_03[5];
+    /* 08 */ const SegmentDef *mSegmentDefs;
     /* 0c */ SegmentHitAreaDef *mHitAreaDefs;
-};
-
-struct SegmentAnimator {
-    /* 00 */ Billboard *mBillboard;
-    /* 04 */ u8 pad_04[0x24];
 };
 
 // Chain of billboard segments placed along a ring of past positions.
 struct SegmentChain {
-    /* 00 */ SegmentChainData *mData;
-    /* 04 */ Pokemon *mOwner;
-    /* 08 */ struct Billboard *mBillboards[22];
-    /* 60 */ s32 mHeadDistance;
-    /* 64 */ u8 mTrailHead;
-    /* 65 */ u8 mFlags;
-    /* 66 */ u8 pad_66[0x1];
-    /* 67 */ u8 mHitTargetMask;
-    /* 68 */ s32 mHitTypeBits;
-    /* 6c */ s32 mHitAreaIds[10];
-    /* 94 */ Vec3 mTrailPoints[32];
-    /* 214 */ SegmentAnimator mSegments[1];
+    SegmentChain(Pokemon *b, s32 c);
+    ~SegmentChain();
+    static void *operator new(unsigned long a) {
+        return AllocSegmentChain(a);
+    }
+    static void operator delete(void *a) {
+        FreeSegmentChain((SegmentChain *) a);
+    }
+
+    /* 000 */ const SegmentChainData *mData;
+    /* 004 */ Pokemon *mOwner;
+    /* 008 */ Billboard *mBillboards[10];
+    /* 030 */ Unk02007048B *mAnimations[2][4];
+    /* 050 */ u16 mDistanceMoved;
+    /* 052 */ u16 mUnk_52;
+    /* 054 */ Vec3 mLastOwnerPos;
+    /* 060 */ s32 mHeadDistance;
+    /* 064 */ u8 mTrailHead;
+    /* 065 */ u8 mFlags;
+    /* 066 */ u8 mAnimSet;
+    /* 067 */ u8 mHitTargetMask;
+    /* 068 */ s32 mHitTypeBits;
+    /* 06c */ s32 mHitAreaIds[10];
+    /* 094 */ Vec3 mTrailPoints[32];
+    /* 214 */ BillboardAnimator mSegments[10];
 };
 
 Vec3 *GetOldestTrailPoint(SegmentChain *chain);

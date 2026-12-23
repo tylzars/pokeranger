@@ -1,9 +1,9 @@
+#include "main/code_0202c42c.h"
 #include "main/code_0202cb30.h"
 #include "main/code_0202df28.h"
 #include "main/code_020346f0.h"
 #include "main/code_0206549c.h"
 #include "main/code_0202e1d0.h"
-#include "main/code_0202c42c.h"
 #include "main/code_02041584.h"
 #include "main/code_020058f0.h"
 #include "main/code_020053c8.h"
@@ -136,8 +136,8 @@ HSN::ObjLink<Pokemon> *gFirstPokemonLink;
 
 #pragma thumb on
 
-static char gRunObjDescName[] = "runObjDesc";
 static char gFlyObjDescName[] = "flyObjDesc";
+static char gRunObjDescName[] = "runObjDesc";
 static char gWalkObjDescName[] = "walkObjDesc";
 static char gHoverObjDescName[] = "hoverObjDesc";
 static char gPokemonStandObjDescName[] = "standObjDesc";
@@ -495,16 +495,13 @@ Pokemon::~Pokemon() {
     }
     p = mSegmentChain;
     if (p != NULL) {
-        if (p != NULL) {
-            ReleaseSegmentChain(p);
-            FreeSegmentChain(p);
-        }
+        delete p;
     }
 }
 
 void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     u32 i;
-    Unk02045748 *newChain;
+    SegmentChain *newChain;
     pokemon->mUnk_49c = species;
     // The range test below is never true.
     if (pokemon->mUnk_49c <= 0 && pokemon->mUnk_49c >= 236) {
@@ -565,8 +562,8 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     }
     if (HasSegmentChain(pokemon->func_020022a4()) != 0) {
         if (pokemon->mSegmentChain == NULL) {
-            newChain = new Unk02045748(pokemon, 0);
-            pokemon->mSegmentChain = (SegmentChain *) newChain;
+            newChain = new SegmentChain(pokemon, 0);
+            pokemon->mSegmentChain = newChain;
         }
         if (pokemon->mSegmentChain->mData != NULL) {
             pokemon->mSegmentChain->mFlags |= 1;

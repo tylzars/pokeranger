@@ -9,8 +9,3 @@ int GetSegmentAnimSet(int kind) {
     }
     return 0;
 }
-
-BillboardAnimator *InitBillboardAnimator(BillboardAnimator *animator) {
-    ResetBillboardAnimator(animator);
-    return animator;
-}

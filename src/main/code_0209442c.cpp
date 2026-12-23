@@ -60,8 +60,8 @@ static char gYakumonoCut1ObjDescName[] = "cut1ObjDesc";
 static char gYakumonoActionObjDescName[] = "actionObjDesc";
 static char gYakumonoBreakObjDescName[] = "breakObjDesc";
 static char gYakumonoAttack1ObjDescName[] = "attack1ObjDesc";
-static char gYakumonoHoverObjDescName[] = "hoverObjDesc";
 static char gYakumonoSleepObjDescName[] = "sleepObjDesc";
+static char gYakumonoHoverObjDescName[] = "hoverObjDesc";
 static char gYakumonoBoroObjDescName[] = "boroObjDesc";
 static char gYakumonoPukaObjDescName[] = "pukaObjDesc";
 static char gYakumonoDislikeObjDescName[] = "dislikeObjDesc";
@@ -77,8 +77,9 @@ static const Unk020054e0B gYakumonoObjDescNames[19] = {
     {15, gYakumonoAction2ObjDescName}, {16, gYakumonoAction2ObjDescName}, {17, gYakumonoAction3ObjDescName},
     {18, gYakumonoAction3ObjDescName},
 };
-char *gCharacterObjDescNames[8] = {gYakumonoStandObjDescName,          "stand_abilityObjDesc", gYakumonoAbilityObjDescName, gYakumonoAbilityObjDescName,
-                          "ability_standObjDesc", "stand_hoverObjDesc",   gYakumonoHoverObjDescName, "hover_standObjDesc"};
+char *gCharacterObjDescNames[8] = {gYakumonoStandObjDescName,   "stand_abilityObjDesc", gYakumonoAbilityObjDescName,
+                                   gYakumonoAbilityObjDescName, "ability_standObjDesc", "stand_hoverObjDesc",
+                                   gYakumonoHoverObjDescName,   "hover_standObjDesc"};
 
 MapObjectSpawnView *FindMapObjectSpawn(Map *map, s32 spawnId) {
     if (map != 0 && map->mUnk_19e4 != 0) {
@@ -325,10 +326,7 @@ Yakumono::~Yakumono() {
     }
     SegmentChain *p = mSegmentChain;
     if (p != 0) {
-        if (p != 0) {
-            ReleaseSegmentChain(p);
-            FreeSegmentChain(p);
-        }
+        delete p;
     }
     for (s32 i = 0; i < 3; i++) {
         if (mScatterBillboards[i] != 0) {

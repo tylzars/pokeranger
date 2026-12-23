@@ -700,8 +700,8 @@ _ZN6PlayerD0Ev kind:function(arm,size=0x144) addr:0x02012c6c
 _ZN6PlayerD1Ev kind:function(arm,size=0x144) addr:0x02012db0
 _ZN6PlayerC1EP12Unk02003260DP3Map kind:function(thumb,size=0x9f4) addr:0x02012ef4
 .L_020138bc kind:label(thumb) addr:0x020138bc
-_Z23DestructSegmentAnimatorv kind:function(arm,size=0x4) addr:0x020138e8
-_ZN9PlayerPadD1Ev kind:function(arm,size=0x24) addr:0x020138ec
+_ZN17BillboardAnimatorD1Ev kind:function(arm,size=0x4) addr:0x020138e8 weak
+_ZN9PlayerPadD1Ev kind:function(arm,size=0x24) addr:0x020138ec weak
 _ZN12MapFgmHandleC1Ev kind:function(arm,size=0x38) addr:0x02013910
 _ZN18UnkStruct_02007bc415SetupMoveParamsEv kind:function(arm,size=0x56c) addr:0x02013948
 _ZN18UnkStruct_02007bc416SetupProbeRadiusEv kind:function(arm,size=0x28) addr:0x02013eb4
@@ -714,15 +714,15 @@ _Z13func_02013fdcP18UnkStruct_02007bc4 kind:function(arm,size=0x5c) addr:0x02013
 _Z13func_02014038P18UnkStruct_02007bc4 kind:function(arm,size=0x5c) addr:0x02014038
 _ZN18UnkStruct_02007bc414SetRideHeadingEi kind:function(arm,size=0x18) addr:0x02014094
 _Z19SetCharacterHeadingP12Unk02003260Ai kind:function(arm,size=0x1c) addr:0x020140ac
-_ZThn8_N6PlayerD0Ev kind:function(arm,size=0x10) addr:0x020140c8
-_ZThn8_N6PlayerD1Ev kind:function(arm,size=0x10) addr:0x020140d8
-_ZThn696_N6PlayerD0Ev kind:function(arm,size=0x10) addr:0x020140e8
-_ZThn696_N6Player7func_v2EP10CollCommon kind:function(arm,size=0x10) addr:0x020140f8
-_ZThn696_N6PlayerD1Ev kind:function(arm,size=0x10) addr:0x02014108
-_ZThn836_N6Player8func_v70Eii kind:function(arm,size=0x10) addr:0x02014118
-_ZThn836_N6Player8vfunc_14Ev kind:function(arm,size=0x10) addr:0x02014128
-_ZThn836_N6PlayerD0Ev kind:function(arm,size=0x10) addr:0x02014138
-_ZThn836_N6PlayerD1Ev kind:function(arm,size=0x10) addr:0x02014148
+_ZThn8_N6PlayerD0Ev kind:function(arm,size=0x10) addr:0x020140c8 weak
+_ZThn8_N6PlayerD1Ev kind:function(arm,size=0x10) addr:0x020140d8 weak
+_ZThn696_N6PlayerD0Ev kind:function(arm,size=0x10) addr:0x020140e8 weak
+_ZThn696_N6Player7func_v2EP10CollCommon kind:function(arm,size=0x10) addr:0x020140f8 weak
+_ZThn696_N6PlayerD1Ev kind:function(arm,size=0x10) addr:0x02014108 weak
+_ZThn836_N6Player8func_v70Eii kind:function(arm,size=0x10) addr:0x02014118 weak
+_ZThn836_N6Player8vfunc_14Ev kind:function(arm,size=0x10) addr:0x02014128 weak
+_ZThn836_N6PlayerD0Ev kind:function(arm,size=0x10) addr:0x02014138 weak
+_ZThn836_N6PlayerD1Ev kind:function(arm,size=0x10) addr:0x02014148 weak
 _ZN9PlayerPadD0Ev kind:function(thumb,size=0x20) addr:0x02014158 weak
 _ZN9PlayerPad7func_v5Ev kind:function(thumb,size=0x4) addr:0x02014178
 _Z13func_0201417cP9PlayerPadP18UnkStruct_02007bc4ii kind:function(thumb,size=0x1fc) addr:0x0201417c
@@ -2120,7 +2120,7 @@ _Z14MapRandomBelowi kind:function(thumb,size=0x14) addr:0x02044ab4
 _Z16FreeSegmentChainP12SegmentChain kind:function(thumb,size=0x30) addr:0x02044ac8
 _Z17AllocSegmentChainj kind:function(thumb,size=0x30) addr:0x02044af8
 _Z18GetSegmentPositionP12SegmentChainj kind:function(thumb,size=0x30) addr:0x02044b28
-_Z19SetSegmentAnimationP16SegmentChainViewiii kind:function(thumb,size=0x7c) addr:0x02044b58
+_Z19SetSegmentAnimationP12SegmentChainiii kind:function(thumb,size=0x7c) addr:0x02044b58
 _Z19GetOldestTrailPointP12SegmentChain kind:function(thumb,size=0x1a) addr:0x02044bd4
 _Z13GetTrailPointP12SegmentChainj kind:function(thumb,size=0x20) addr:0x02044bf0
 _Z20PushOldestTrailPointP12SegmentChainP4Vec3 kind:function(thumb,size=0x42) addr:0x02044c10
@@ -2136,10 +2136,10 @@ _Z19AdvanceSegmentChainP12SegmentChain kind:function(thumb,size=0x24) addr:0x020
 _Z23PlaceSegmentsAlongTrailP12SegmentChain kind:function(thumb,size=0xc0) addr:0x020452c4
 _Z16DrawSegmentChainP12SegmentChain kind:function(thumb,size=0x1e0) addr:0x02045384
 _Z13ComputeOctantii kind:function(thumb,size=0x2c) addr:0x02045564
-_Z19AnimateSegmentChainP16SegmentChainViewi kind:function(thumb,size=0x13c) addr:0x02045590
-_Z19ReleaseSegmentChainP12SegmentChain kind:function(thumb,size=0x7c) addr:0x020456cc
-_ZN11Unk02045748C1EP7Pokemoni kind:function(thumb,size=0x218) addr:0x02045748
-_Z21InitBillboardAnimatorP17BillboardAnimator kind:function(thumb,size=0xc) addr:0x02045960
+_Z19AnimateSegmentChainP12SegmentChaini kind:function(thumb,size=0x13c) addr:0x02045590
+_ZN12SegmentChainD1Ev kind:function(thumb,size=0x7c) addr:0x020456cc
+_ZN12SegmentChainC1EP7Pokemoni kind:function(thumb,size=0x218) addr:0x02045748
+_ZN17BillboardAnimatorC1Ev kind:function(thumb,size=0xc) addr:0x02045960 weak
 _Z17GetSegmentAnimSeti kind:function(thumb,size=0x16) addr:0x0204596c
 _Z19GetSegmentChainDatai kind:function(thumb,size=0x14) addr:0x02045984
 _Z15HasSegmentChaini kind:function(thumb,size=0xc) addr:0x02045998
@@ -6252,20 +6252,11 @@ _ZZN9LineFlash20func_020273bc_inlineEiE13data_020dc684 kind:data(any) addr:0x020
 data_020dc6ac kind:data(any) addr:0x020dc6ac
 data_020dc6d4 kind:data(any) addr:0x020dc6d4
 data_020dc714 kind:data(any) addr:0x020dc714
-gPlayerIdCharacters kind:data(any) addr:0x020dc730
-data_020dc734 kind:data(any) addr:0x020dc734
-gRideData kind:data(any) addr:0x020dc748
-gPlayerObjDescNames kind:data(any) addr:0x020dc784
-gPlayerMotions kind:data(any) addr:0x020dc87c
-data_020dc880 kind:data(any) addr:0x020dc880
-data_020dc888 kind:data(any) addr:0x020dc888
-data_020dc88c kind:data(any) addr:0x020dc88c
-data_020dc890 kind:data(any) addr:0x020dc890
-data_020dc89c kind:data(any) addr:0x020dc89c
-data_020dc8a0 kind:data(any) addr:0x020dc8a0
+gPlayerIdCharacters kind:data(any) addr:0x020dc730 local
+gRideData kind:data(any) addr:0x020dc748 local
+gPlayerObjDescNames kind:data(any) addr:0x020dc784 local
+gPlayerMotions kind:data(any) addr:0x020dc87c local
 gPlayerStateFlags kind:data(any) addr:0x020dcd54
-data_020dcd58 kind:data(any) addr:0x020dcd58
-data_020dcd59 kind:data(any) addr:0x020dcd59
 data_020dcd5a kind:data(any) addr:0x020dcd5a
 data_020dcd5b kind:data(any) addr:0x020dcd5b
 data_020dcd5c kind:data(any) addr:0x020dcd5c
@@ -6278,7 +6269,6 @@ data_020dcd63 kind:data(any) addr:0x020dcd63
 gTrailJumpColumn kind:data(any) addr:0x020dcd64
 gTrailLadderColumn kind:data(any) addr:0x020dcd65
 data_020dcd66 kind:data(any) addr:0x020dcd66
-data_020dcd67 kind:data(any) addr:0x020dcd67
 gExcludedVariableIds kind:data(any) addr:0x020dd254
 gDeliveryMissionPaths kind:data(any) addr:0x020dd264
 gMissionProgressTable kind:data(any) addr:0x020dd284 local
@@ -6533,44 +6523,45 @@ data_020e4be8 kind:data(any) addr:0x020e4be8
 _ZTSN3HSN9CameraStdE kind:data(any) addr:0x020e4bf0 weak
 _ZTV5ZSort kind:data(any) addr:0x020e4c04
 data_020e4c0c kind:data(any) addr:0x020e4c0c
-data_020e4c1c kind:data(any) addr:0x020e4c1c
-data_020e4c20 kind:data(any) addr:0x020e4c20
-data_020e4c28 kind:data(any) addr:0x020e4c28
-data_020e4c34 kind:data(any) addr:0x020e4c34
-gPlayerFallObjDescName kind:data(any) addr:0x020e4c40
-gPlayerRideObjDescName kind:data(any) addr:0x020e4c4c
-data_020e4c58 kind:data(any) addr:0x020e4c58
-gPlayerPoseObjDescName kind:data(any) addr:0x020e4c64
-data_020e4c70 kind:data(any) addr:0x020e4c70
-gPlayerHoverObjDescName kind:data(any) addr:0x020e4c7c
-gPlayerCatchObjDescName kind:data(any) addr:0x020e4c8c
-gPlayerStandObjDescName kind:data(any) addr:0x020e4c9c
-data_020e4cac kind:data(any) addr:0x020e4cac
-data_020e4cbc kind:data(any) addr:0x020e4cbc
-data_020e4ccc kind:data(any) addr:0x020e4ccc
-data_020e4cdc kind:data(any) addr:0x020e4cdc
-data_020e4cec kind:data(any) addr:0x020e4cec
-data_020e4cfc kind:data(any) addr:0x020e4cfc
-data_020e4d0c kind:data(any) addr:0x020e4d0c
-data_020e4d1c kind:data(any) addr:0x020e4d1c
-data_020e4d2c kind:data(any) addr:0x020e4d2c
-data_020e4d3c kind:data(any) addr:0x020e4d3c
-data_020e4d50 kind:data(any) addr:0x020e4d50
-data_020e4d64 kind:data(any) addr:0x020e4d64
-data_020e4d78 kind:data(any) addr:0x020e4d78
-data_020e4d8c kind:data(any) addr:0x020e4d8c
-data_020e4da0 kind:data(any) addr:0x020e4da0
-data_020e4db4 kind:data(any) addr:0x020e4db4
-data_020e4dc8 kind:data(any) addr:0x020e4dc8
-data_020e4ddc kind:data(any) addr:0x020e4ddc
-data_020e4df0 kind:data(any) addr:0x020e4df0
-data_020e4e04 kind:data(any) addr:0x020e4e04
+@5582 kind:data(any) addr:0x020e4c1c local
+_ZTS6Player kind:data(any) addr:0x020e4c20 weak
+@5563 kind:data(any) addr:0x020e4c28 local
+@5561 kind:data(any) addr:0x020e4c34 local
+gPlayerFallObjDescName kind:data(any) addr:0x020e4c40 local
+gPlayerRideObjDescName kind:data(any) addr:0x020e4c4c local
+@5560 kind:data(any) addr:0x020e4c58 local
+gPlayerPoseObjDescName kind:data(any) addr:0x020e4c64 local
+_ZTI6Player kind:data(any) addr:0x020e4c70 weak
+gPlayerHoverObjDescName kind:data(any) addr:0x020e4c7c local
+gPlayerCatchObjDescName kind:data(any) addr:0x020e4c8c local
+gPlayerStandObjDescName kind:data(any) addr:0x020e4c9c local
+@5568 kind:data(any) addr:0x020e4cac local
+@5570 kind:data(any) addr:0x020e4cbc local
+@5559 kind:data(any) addr:0x020e4ccc local
+@5562 kind:data(any) addr:0x020e4cdc local
+@5564 kind:data(any) addr:0x020e4cec local
+@5567 kind:data(any) addr:0x020e4cfc local
+@5569 kind:data(any) addr:0x020e4d0c local
+@5571 kind:data(any) addr:0x020e4d1c local
+@5573 kind:data(any) addr:0x020e4d2c local
+@5579 kind:data(any) addr:0x020e4d3c local
+@5565 kind:data(any) addr:0x020e4d50 local
+@5572 kind:data(any) addr:0x020e4d64 local
+@5574 kind:data(any) addr:0x020e4d78 local
+@5578 kind:data(any) addr:0x020e4d8c local
+@5566 kind:data(any) addr:0x020e4da0 local
+@5576 kind:data(any) addr:0x020e4db4 local
+@5577 kind:data(any) addr:0x020e4dc8 local
+@5580 kind:data(any) addr:0x020e4ddc local
+@5581 kind:data(any) addr:0x020e4df0 local
+@5575 kind:data(any) addr:0x020e4e04 local
+_ZTV6Player kind:data(any) addr:0x020e4e18
 data_020e4e20 kind:data(any) addr:0x020e4e20
 data_020e4fc4 kind:data(any) addr:0x020e4fc4
 data_020e4fdc kind:data(any) addr:0x020e4fdc
 data_020e5004 kind:data(any) addr:0x020e5004
-data_020e5024 kind:data(any) addr:0x020e5024
-data_020e5038 kind:data(any) addr:0x020e5038
+@8440 kind:data(any) addr:0x020e5024 local
+@8441 kind:data(any) addr:0x020e5038 local
 _ZTS9PlayerPad kind:data(any) addr:0x020e5050 weak
 _ZTI9PlayerPad kind:data(any) addr:0x020e505c weak
 _ZTV9PlayerPad kind:data(any) addr:0x020e5068

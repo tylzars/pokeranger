@@ -34,7 +34,6 @@ struct MapCollHeader {
     /* 18 */ s32 mRecordCount;
 };
 
-
 struct FlowKind {
     /* 00 */ s32 mSpeed;
     /* 04 */ s32 mMode;
@@ -59,6 +58,15 @@ public:
     /* 30 */ Vec3 mReflectPos;
     /* 3c */ MapCellAttr mHitCollision;
     /* 44 */ Map *mMap;
+};
+
+class MapAccess {
+public:
+    MapAccess(Map *a) {
+        mUnk_00 = a;
+    }
+
+    /* 00 */ Map *mUnk_00;
 };
 
 struct Unk02058450E {

@@ -136,10 +136,8 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
     s32 j;
     s32 z;
     if (yakumono->mListEntry != 0 && yakumono->mListEntry->mExtraKind != 4 && yakumono->mListEntry->mExtraKind == 5) {
-        Unk02045748 *chain;
         Vec3 start = *yakumono->vfunc_08();
-        chain = new Unk02045748((Pokemon *) yakumono, 119);
-        yakumono->mSegmentChain = (SegmentChain *) chain;
+        yakumono->mSegmentChain = new SegmentChain((Pokemon *) yakumono, 119);
         if (yakumono->mSegmentChain->mData != 0) {
             yakumono->mSegmentChain->mFlags |= 1;
         } else {

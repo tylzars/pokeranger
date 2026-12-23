@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk02045748D;
+struct SegmentChainData;
 
-const Unk02045748D *GetKind119ChainData();
+const SegmentChainData *GetKind119ChainData();

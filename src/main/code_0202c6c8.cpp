@@ -68,7 +68,7 @@ void AnimatePokemonList(PokemonList *list) {
     for (object = list->mFirst; object != NULL; object = object->mNext) {
         object->func_020045d4();
         if (object->mSegmentChain != NULL) {
-            AnimateSegmentChain((SegmentChainView *) object->mSegmentChain, partArg);
+            AnimateSegmentChain(object->mSegmentChain, partArg);
         }
     }
 }

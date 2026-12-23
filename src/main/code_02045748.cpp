@@ -28,13 +28,13 @@ static inline void SetScaleXy(Billboard *billboard, s32 scale) {
     billboard->mUnk_70.z = 0x1000;
 }
 
-static inline void InitSegmentAnimator(Unk02045748B *animator, Billboard *billboard, Unk02007048B **dataTable) {
+static inline void InitSegmentAnimator(BillboardAnimator *animator, Billboard *billboard, Unk02007048B **dataTable) {
     ResetBillboardAnimator(animator);
     animator->mBillboard = billboard;
     animator->mDataTable = dataTable;
 }
 
-static inline void StartSegmentAnimator(Unk02045748B *animator) {
+static inline void StartSegmentAnimator(BillboardAnimator *animator) {
     if (animator->mBillboard != NULL && *animator->mDataTable != NULL) {
         SetBillboardDataAndRestart(animator->mBillboard, *animator->mDataTable);
         animator->mAnimId = 0;
@@ -45,7 +45,7 @@ static inline void StartSegmentAnimator(Unk02045748B *animator) {
     }
 }
 
-Unk02045748::Unk02045748(Pokemon *character, s32 kind)
+SegmentChain::SegmentChain(Pokemon *character, s32 kind)
     : mOwner(character), mDistanceMoved(0), mUnk_52(0), mTrailHead(0), mFlags(0), mAnimSet(0), mHitTargetMask(1),
       mHitTypeBits(0) {
     unsigned long i;

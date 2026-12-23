@@ -15,6 +15,7 @@ void func_02047be0(void *a, s32 b);
 void func_02047c34(void *a, s32 b, u32 c);
 
 #include "code_020c7d94.h"
+#include "main/code_02006e80.h"
 #include "main/code_02048acc.h"
 #include "main/code_0200a0d8.h"
 #include "main/code_0206e77c.h"

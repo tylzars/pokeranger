@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02045a44.h"
 #include "main/code_02003260G.h"
+#include "main/code_02053f40.h"
 
 void SetTouchListed(Unk02045a44B *object, int listed);
 
@@ -34,7 +35,15 @@ public:
     };
 };
 
-#include "main/code_02053f40.h"
+class TPTargetCharacter : public TPTarget {
+public:
+    TPTargetCharacter();
+    virtual ~TPTargetCharacter();
+    virtual void func_v2(s32 a);
+    virtual s32 func_v3();
+
+    /* 28 */ s32 mUnk_28;
+};
 
 struct Unk020346f0D;
 struct Unk02003260A;

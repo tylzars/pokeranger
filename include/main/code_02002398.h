@@ -2,11 +2,12 @@
 
 #include "types.h"
 #include "main/code_02006fb8.h"
+#include "main/code_020585a8.h"
 #include "main/code_02005c60.h"
+#include "main/code_0200568c.h"
+#include "main/code_02045bc0.h"
 #include "main/code_02007048.h"
 #include "main/code_020075cc.h"
-#include "main/code_0200568c.h"
-#include "main/code_020585a8.h"
 #include "main/code_0206a318.h"
 
 struct Unk020065d0A;
@@ -23,15 +24,6 @@ void func_0200267c(CharacterMgr *mgr);
 void UpdateOutlinePalettes(CharacterMgr *mgr);
 s32 GetDefaultCollisionScale();
 s32 func_02002538();
-
-class MapAccess {
-public:
-    MapAccess(Map *a) {
-        mUnk_00 = a;
-    }
-
-    /* 00 */ Map *mUnk_00;
-};
 
 inline MapColl::MapColl(s32 a) {
     mDisabled = 0;

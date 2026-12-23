@@ -20,6 +20,12 @@ struct Unk02012ef4E {
     /* 0x00 */ u8 mUnk_00[0x34];
 };
 
+struct Unk02012ef4F : public Vec3 {
+    Unk02012ef4F() {
+        x = y = z = 0;
+    }
+};
+
 extern PlayerData *gPlayerData;
 
 typedef struct Unk020f18b4B {
@@ -37,8 +43,6 @@ typedef struct Unk020f18b4B {
     /* 2c */ u16 mUnk_2c;
     /* 2e */ u16 mUnk_2e;
 } Unk020f18b4B;
-
-void DestructSegmentAnimator(void);
 
 struct PlayerMotion {
     /* 0x00 */ s32 mDescIndex;
@@ -73,11 +77,6 @@ struct Unk0201233cE {
     MapFgmHandle mUnk_00[2];
 };
 
-extern u8 data_020e4e20[];
-extern u8 data_020e4fc4[];
-extern u8 data_020e4fdc[];
-extern u8 data_020e5004[];
-
 BOOL ShouldSkipUpdate(UnkStruct_02007bc4 *character);
 void func_02012c44(UnkStruct_02007bc4 *character);
 void func_02012c50(UnkStruct_02007bc4 *character);
@@ -111,14 +110,32 @@ public:
     virtual s32 func_020022f0();
     virtual s32 func_020022f4();
     virtual void func_020022f8(s32 a);
+    virtual s32 func_020022fc(s32 a);
+    virtual s32 func_02003e88(s32 a);
+    virtual void func_020023b8();
     virtual s32 func_02005668();
+    virtual void func_020023c8(s32 a);
     virtual Unk02007048B **func_020023fc();
     virtual s32 func_0200240c();
+    virtual void func_02002430();
+    virtual void func_0200465c();
+    virtual void func_020045d4();
+    virtual void func_0200455c();
     virtual Vec3 func_02002434();
+    virtual void func_02002474(Vec3 *a);
     virtual void func_02002458(s32 a, s32 b, s32 c);
+    virtual void func_020024ac(HitArea *a);
     virtual void func_020024b0();
+    virtual s32 func_020024b8(s32 a, s32 b);
+    virtual s32 func_020024bc(s32 a);
+    virtual s32 func_020024c0();
+    virtual s32 func_020024c4();
+    virtual s32 func_020024c8(Character *a);
     virtual s32 func_020024cc(Character *a);
+    virtual s32 func_020024d4();
+    virtual s32 func_020024d8(Vec3 *a);
     virtual void func_020024e4();
+    virtual void func_020024e8(s32 a);
     virtual void func_020024f8(s32 a);
     virtual s32 func_02002524();
     virtual void func_v2(CollCommon *a);
@@ -134,23 +151,90 @@ public:
     /* 490 */ PlayerPad mUnk_490;
     /* 4d4 */ Unk02012ef4E mUnk_4d4;
     /* 508 */ MapFgmHandle mUnk_508[2];
-    /* 548 */ u8 pad_548[0x8];
+    /* 548 */ s32 mUnk_548;
+    /* 54c */ s32 mUnk_54c;
     /* 550 */ Unk02003260O *mUnk_550;
     /* 554 */ Unk02003260M *mUnk_554;
     /* 558 */ s16 mUnk_558;
     /* 55a */ s16 mUnk_55a;
-    /* 55c */ u8 pad_55c[0x4];
+    /* 55c */ s16 mUnk_55c;
+    /* 55e */ u16 mUnk_55e;
     /* 560 */ s32 mUnk_560;
-    /* 564 */ u8 pad_564[0x10];
+    /* 564 */ u8 mUnk_564;
+    /* 565 */ u8 mUnk_565;
+    /* 566 */ u8 mUnk_566;
+    /* 567 */ u8 mUnk_567[0xd];
     /* 574 */ Unk02007048B *mUnk_574[31];
     /* 5f0 */ s32 mUnk_5f0;
-    /* 5f4 */ u8 pad_5f4[0x26];
+    /* 5f4 */ u16 mUnk_5f4;
+    /* 5f6 */ u16 mUnk_5f6;
+    /* 5f8 */ u16 mUnk_5f8;
+    /* 5fa */ u16 mUnk_5fa;
+    /* 5fc */ u16 mUnk_5fc;
+    /* 5fe */ u16 mUnk_5fe;
+    /* 600 */ u8 mUnk_600;
+    /* 601 */ u8 mUnk_601;
+    /* 602 */ u8 mUnk_602[0x2];
+    /* 604 */ s32 mUnk_604;
+    /* 608 */ u16 mUnk_608;
+    /* 60a */ s16 mUnk_60a;
+    /* 60c */ u8 mUnk_60c;
+    /* 60d */ u8 mUnk_60d;
+    /* 60e */ u8 mUnk_60e;
+    /* 60f */ u8 mUnk_60f;
+    /* 610 */ u16 mUnk_610;
+    /* 612 */ u8 mUnk_612;
+    /* 613 */ u8 mUnk_613;
+    /* 614 */ u8 mUnk_614;
+    /* 615 */ u8 mUnk_615;
+    /* 616 */ u8 mUnk_616;
+    /* 617 */ u8 mUnk_617;
+    /* 618 */ u16 mUnk_618;
     /* 61a */ u16 mUnk_61a;
-    /* 61c */ u8 pad_61c[0x54];
+    /* 61c */ s32 mUnk_61c;
+    /* 620 */ s32 mUnk_620;
+    /* 624 */ s32 mUnk_624;
+    /* 628 */ s32 mUnk_628;
+    /* 62c */ Unk02003260L *mUnk_62c;
+    /* 630 */ s32 mUnk_630;
+    /* 634 */ s32 mUnk_634;
+    /* 638 */ s32 mUnk_638;
+    /* 63c */ s32 mUnk_63c;
+    /* 640 */ s32 mUnk_640;
+    /* 644 */ s32 mUnk_644;
+    /* 648 */ s32 mUnk_648;
+    /* 64c */ s32 mUnk_64c;
+    /* 650 */ Unk02012ef4F mUnk_650;
+    /* 65c */ s32 mUnk_65c;
+    /* 660 */ s32 mUnk_660;
+    /* 664 */ s32 mUnk_664;
+    /* 668 */ u8 mUnk_668;
+    /* 669 */ u8 mUnk_669[0x3];
+    /* 66c */ s32 mUnk_66c;
     /* 670 */ s32 mUnk_670;
     /* 674 */ s32 mUnk_674;
     /* 678 */ s32 mUnk_678;
-    /* 67c */ u8 pad_67c[0x87];
+    /* 67c */ s32 mUnk_67c;
+    /* 680 */ u16 mUnk_680;
+    /* 682 */ u8 mUnk_682[0x2];
+    /* 684 */ s32 mUnk_684;
+    /* 688 */ u16 mUnk_688;
+    /* 68a */ u8 mUnk_68a[0x2];
+    /* 68c */ BillboardAnimator mUnk_68c;
+    /* 6b4 */ s32 mUnk_6b4;
+    /* 6b8 */ BillboardAnimator mUnk_6b8;
+    /* 6e0 */ Billboard *mUnk_6e0;
+    /* 6e4 */ u16 mUnk_6e4;
+    /* 6e6 */ u16 mUnk_6e6;
+    /* 6e8 */ s32 mUnk_6e8;
+    /* 6ec */ s32 mUnk_6ec;
+    /* 6f0 */ s32 mUnk_6f0;
+    /* 6f4 */ s32 mUnk_6f4;
+    /* 6f8 */ s32 mUnk_6f8;
+    /* 6fc */ u16 mUnk_6fc;
+    /* 6fe */ u16 mUnk_6fe;
+    /* 700 */ u16 mUnk_700;
+    /* 702 */ u8 mUnk_702;
     /* 703 */ u8 mUnk_703;
 };
 

@@ -24,6 +24,6 @@ void LayOutStartTrail(SegmentChain *chain, Vec3 *start) {
     j = 0;
     for (i = 0; i < 2; i++) {
         PlaceSegmentsAlongTrail(chain);
-        AnimateSegmentChain((SegmentChainView *) chain, j);
+        AnimateSegmentChain(chain, j);
     }
 }

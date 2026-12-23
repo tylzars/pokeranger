@@ -39,6 +39,7 @@ public:
 #include "main/code_0208fc40.h"
 #include "main/code_0206fd84.h"
 #include "main/code_02007048.h"
+#include "main/code_02048acc.h"
 #include "main/code_0206a318.h"
 
 struct Unk02007048B;

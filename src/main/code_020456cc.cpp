@@ -9,21 +9,18 @@
 
 #pragma thumb on
 
-SegmentChain *ReleaseSegmentChain(SegmentChain *chain) {
+SegmentChain::~SegmentChain() {
     HitAreaList *hitAreas;
     u32 i;
     if (gMapMgr != NULL && gMapMgr->mUnk_6f2c != NULL &&
         (hitAreas = &gMapMgr->mUnk_6f2c->mUnk_0798.mActiveList) != NULL) {
         for (i = 0; i < 32; i++) {
-            SegmentChain *entry = (SegmentChain *) ((u8 *) chain + i * 4);
-            if (entry->mHitAreaIds[0] != 0) {
-                RequestHitAreaRemovalBySerial(hitAreas, entry->mHitAreaIds[0]);
+            if (mHitAreaIds[i] != 0) {
+                RequestHitAreaRemovalBySerial(hitAreas, mHitAreaIds[i]);
             }
         }
     }
-    for (i = 0; i < chain->mData->mSegmentCount; i++) {
-        FreeBillboard(gBillboardPool, chain->mBillboards[i]);
+    for (i = 0; i < mData->mSegmentCount; i++) {
+        FreeBillboard(gBillboardPool, mBillboards[i]);
     }
-    __cxa_vec_cleanup((u8 *) chain->mSegments, 10, 40, (void (*)(void *)) DestructSegmentAnimator);
-    return chain;
 }

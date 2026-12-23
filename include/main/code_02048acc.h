@@ -2,13 +2,11 @@
 
 #include "types.h"
 #include "main/code_0201c184.h"
-#include "main/code_02006e80.h"
 #include "main/code_02003260.h"
 #include "main/code_020f4730.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_02053f40.h"
 #include "main/code_02053f70.h"
-#include "main/code_02007048.h"
 #include "main/code_02067a20.h"
 #include "main/code_020b20e8.h"
 #include "main/code_0206f0a8.h"
