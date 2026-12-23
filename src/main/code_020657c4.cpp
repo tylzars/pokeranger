@@ -189,9 +189,9 @@ void UpdateScreenShake(MapScreenShake *shake) {
     Vec3 *offset = &shake->mRandomOffset;
     view = gMapMgr->mMainCamera;
     if (view != NULL) {
-        view->mOffsetX.x = offset->x;
-        view->mOffsetX.y = offset->y;
-        view->mOffsetX.z = offset->z;
+        view->mOffset.x = offset->x;
+        view->mOffset.y = offset->y;
+        view->mOffset.z = offset->z;
     }
     // A pattern plays a list of offsets, ending or looping at its markers.
     if (shake->mPatternId != 0) {
@@ -219,9 +219,9 @@ void UpdateScreenShake(MapScreenShake *shake) {
         AddToVec(&patternOffset, shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
         if (view != NULL) {
-            view->mOffsetX.x = patternOffset.x;
-            view->mOffsetX.y = patternOffset.y;
-            view->mOffsetX.z = patternOffset.z;
+            view->mOffset.x = patternOffset.x;
+            view->mOffset.y = patternOffset.y;
+            view->mOffset.z = patternOffset.z;
         }
         if (gMenuMgr != NULL) {
             SetHpGaugeShakeOffset(&gMenuMgr->mHpGauge, &patternOffset);
@@ -231,9 +231,9 @@ void UpdateScreenShake(MapScreenShake *shake) {
         AddToVec(&noPatternOffset, shake->mDriveOffset);
         view = gMapMgr->mMainCamera;
         if (view != NULL) {
-            view->mOffsetX.x = noPatternOffset.x;
-            view->mOffsetX.y = noPatternOffset.y;
-            view->mOffsetX.z = noPatternOffset.z;
+            view->mOffset.x = noPatternOffset.x;
+            view->mOffset.y = noPatternOffset.y;
+            view->mOffset.z = noPatternOffset.z;
         }
         if (gMenuMgr != NULL) {
             ClearHpGaugeShakeOffset(&gMenuMgr->mHpGauge);

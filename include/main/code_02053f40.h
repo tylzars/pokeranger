@@ -33,9 +33,9 @@ public:
     /* 00 */ ZSortCamera mCamera;
     /* 60 */ u8 mEnabled;
     /* 61 */ u8 pad_61[0x3];
-    /* 64 */ Vec3 mLookAtX;
-    /* 70 */ Vec3 mStartLookAtX;
-    /* 7c */ Vec3 mOffsetX;
+    /* 64 */ Vec3 mLookAt;
+    /* 70 */ Vec3 mStartLookAt;
+    /* 7c */ Vec3 mOffset;
     /* 88 */ s32 mViewScale;
     /* 8c */ s32 mBlendFrames;
     /* 90 */ s32 mBlendFrameCount;

@@ -20,9 +20,9 @@ MapCamera::MapCamera() {
 MapCamera::~MapCamera() {}
 
 void MapCamera::ResetMapCamera() {
-    mOffsetX.x = 0;
-    mOffsetX.y = 0;
-    mOffsetX.z = 0;
+    mOffset.x = 0;
+    mOffset.y = 0;
+    mOffset.z = 0;
     mViewScale = 0x1000;
     mGoalKind = 0;
     mBlendFrames = 0;
@@ -36,15 +36,15 @@ void MapCamera::ResetMapCamera() {
     Vec3 upVector;
     SetVec(&upVector, 0, 0xb50, -0xb50);
     CopyPosition(&mCamera.mUpVector, &upVector);
-    mLookAtX.x = zero.x;
-    mLookAtX.y = zero.y;
-    mLookAtX.z = zero.z;
+    mLookAt.x = zero.x;
+    mLookAt.y = zero.y;
+    mLookAt.z = zero.z;
     AdvanceLookAt();
 }
 
 Vec3Result GetCameraLookAt(MapCamera *camera) {
     Vec3 point;
-    VEC_Add(&camera->mLookAtX, &camera->mOffsetX, &point);
+    VEC_Add(&camera->mLookAt, &camera->mOffset, &point);
     return (Vec3Result &) point;
 }
 
@@ -139,9 +139,9 @@ void MapCamera::AdvanceLookAt() {
                 y = position->y;
                 z = position->z;
             } else {
-                x = mLookAtX.x;
-                y = mLookAtX.y;
-                z = mLookAtX.z;
+                x = mLookAt.x;
+                y = mLookAt.y;
+                z = mLookAt.z;
             }
             break;
     }
@@ -152,9 +152,9 @@ void MapCamera::AdvanceLookAt() {
         blended.z = z;
         mBlendFrames = mBlendFrames + 1;
         s32 weight = (mBlendFrames << 12) / mBlendFrameCount;
-        SubtractVec(&blended, &mStartLookAtX);
+        SubtractVec(&blended, &mStartLookAt);
         ScaleVec(&blended, weight);
-        AddCopyToVec(&blended, mStartLookAtX);
+        AddCopyToVec(&blended, mStartLookAt);
         x = blended.x;
         y = blended.y;
         z = blended.z;
@@ -162,9 +162,9 @@ void MapCamera::AdvanceLookAt() {
         mBlendFrameCount = 0;
         mBlendFrames = mBlendFrameCount;
     }
-    mLookAtX.x = x;
-    mLookAtX.y = y;
-    mLookAtX.z = z;
+    mLookAt.x = x;
+    mLookAt.y = y;
+    mLookAt.z = z;
 }
 
 BOOL MapCamera::SetupMapView(Map *map) {
@@ -206,9 +206,9 @@ void MapCamera::LookAtPoint(Vec3 *point, s32 frameCount) {
     mSourceOrGoalX = point->x;
     mGoalY = point->y;
     mGoalZ = point->z;
-    mStartLookAtX.x = mLookAtX.x;
-    mStartLookAtX.y = mLookAtX.y;
-    mStartLookAtX.z = mLookAtX.z;
+    mStartLookAt.x = mLookAt.x;
+    mStartLookAt.y = mLookAt.y;
+    mStartLookAt.z = mLookAt.z;
     mBlendFrames = 0;
     mBlendFrameCount = frameCount;
     if (mBlendFrameCount == 0) {
@@ -219,9 +219,9 @@ void MapCamera::LookAtPoint(Vec3 *point, s32 frameCount) {
 void MapCamera::FollowPoint(Vec3 *point, s32 frameCount) {
     mGoalKind = CAMERA_GOAL_POINTER;
     mFollowedPoint = point;
-    mStartLookAtX.x = mLookAtX.x;
-    mStartLookAtX.y = mLookAtX.y;
-    mStartLookAtX.z = mLookAtX.z;
+    mStartLookAt.x = mLookAt.x;
+    mStartLookAt.y = mLookAt.y;
+    mStartLookAt.z = mLookAt.z;
     mBlendFrames = 0;
     mBlendFrameCount = frameCount;
     if (mBlendFrameCount == 0) {
@@ -232,9 +232,9 @@ void MapCamera::FollowPoint(Vec3 *point, s32 frameCount) {
 void MapCamera::FollowParty(s32 partyIndex, s32 frameCount) {
     mGoalKind = CAMERA_GOAL_PARTY;
     mSourceOrGoalX = partyIndex;
-    mStartLookAtX.x = mLookAtX.x;
-    mStartLookAtX.y = mLookAtX.y;
-    mStartLookAtX.z = mLookAtX.z;
+    mStartLookAt.x = mLookAt.x;
+    mStartLookAt.y = mLookAt.y;
+    mStartLookAt.z = mLookAt.z;
     mBlendFrames = 0;
     mBlendFrameCount = frameCount;
     if (mBlendFrameCount == 0) {
@@ -245,9 +245,9 @@ void MapCamera::FollowParty(s32 partyIndex, s32 frameCount) {
 void MapCamera::FollowCharacter(Character *character, s32 frameCount) {
     mGoalKind = CAMERA_GOAL_CHARACTER;
     SetCharacterHandle(&mGoalCharacter, character);
-    mStartLookAtX.x = mLookAtX.x;
-    mStartLookAtX.y = mLookAtX.y;
-    mStartLookAtX.z = mLookAtX.z;
+    mStartLookAt.x = mLookAt.x;
+    mStartLookAt.y = mLookAt.y;
+    mStartLookAt.z = mLookAt.z;
     mBlendFrames = 0;
     mBlendFrameCount = frameCount;
     if (mBlendFrameCount == 0) {
