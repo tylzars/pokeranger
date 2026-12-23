@@ -2,7 +2,7 @@
 #include "code_020cf5cc.h"
 #include "code_020cf668.h"
 #include "code_020c6950.h"
-#include "main/code_02000b44.h"
+#include "Runtime/game_startup_stubs.h"
 #include "build_info.h"
 #include "code_020c61a4.h"
 #include "code_020c64f4.h"

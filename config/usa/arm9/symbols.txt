@@ -6241,12 +6241,12 @@ _ZNSt9type_infoD1Ev kind:function(arm,size=0x10) addr:0x020db2dc
 @EX@020db250 kind:data(word[3]) addr:0x020db538 local
 @EX@020db270 kind:data(word[3]) addr:0x020db544 local
 @EX@020db2bc kind:data(word[3]) addr:0x020db550 local
-__sinit_code_0201f8d4.cpp kind:function(thumb,size=0x3c) addr:0x020db55c local
-__sinit_code_02047210.cpp kind:function(arm,size=0x40) addr:0x020db598 local
-__sinit_code_020db5d8.cpp kind:function(thumb,size=0x1b8) addr:0x020db5d8 local
-__sinit_code_020db790.cpp kind:function(arm,size=0x4) addr:0x020db790 local
-__sinit_code_0206bfb4.cpp kind:function(arm,size=0x14) addr:0x020db794 local
-__sinit_code_0209b2f0.cpp kind:function(thumb,size=0xedc) addr:0x020db7a8 local
+__sinit_screen_fade.cpp kind:function(thumb,size=0x3c) addr:0x020db55c local
+__sinit_map.cpp kind:function(arm,size=0x40) addr:0x020db598 local
+__sinit_scroll_path_points.cpp kind:function(thumb,size=0x1b8) addr:0x020db5d8 local
+__sinit_empty_static_init.cpp kind:function(arm,size=0x4) addr:0x020db790 local
+__sinit_effect_mgr.cpp kind:function(arm,size=0x14) addr:0x020db794 local
+__sinit_script_commands.cpp kind:function(thumb,size=0xedc) addr:0x020db7a8 local
 _ZZ24LookupFlashPaletteNumberiE20gFlashPaletteNumbers kind:data(any) addr:0x020dc684 weak
 @5063 kind:data(any) addr:0x020dc698 local
 gOutlinePulseColors kind:data(any) addr:0x020dc6ac
@@ -6365,11 +6365,11 @@ gOverlayDigestKey kind:data(any) addr:0x020e3cf8 local
 gCharTypeFlags kind:data(any) addr:0x020e3d38
 __ptmf_null kind:data(any) addr:0x020e3e38
 ARM9_CTOR_START kind:data(word) addr:0x020e3e40
-.p__sinit_code_02047210.cpp kind:data(word) addr:0x020e3e44 local
-.p__sinit_code_020db5d8.cpp kind:data(word) addr:0x020e3e48 local
-.p__sinit_code_020db790.cpp kind:data(word) addr:0x020e3e4c local
-.p__sinit_code_0206bfb4.cpp kind:data(word) addr:0x020e3e50 local
-.p__sinit_code_0209b2f0.cpp kind:data(word) addr:0x020e3e54 local
+.p__sinit_map.cpp kind:data(word) addr:0x020e3e44 local
+.p__sinit_scroll_path_points.cpp kind:data(word) addr:0x020e3e48 local
+.p__sinit_empty_static_init.cpp kind:data(word) addr:0x020e3e4c local
+.p__sinit_effect_mgr.cpp kind:data(word) addr:0x020e3e50 local
+.p__sinit_script_commands.cpp kind:data(word) addr:0x020e3e54 local
 @6092 kind:data(any) addr:0x020e3e60 local
 @6099 kind:data(any) addr:0x020e3e64 local
 @6098 kind:data(any) addr:0x020e3e68 local

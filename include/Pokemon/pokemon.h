@@ -1,0 +1,99 @@
+#pragma once
+
+#include "types.h"
+#include "Character/script_control_create.h"
+#include "Runtime/hsn_templates.h"
+
+// species ids (rows of the Pokemon table); rows that share a file stem get a word for what sets that one apart
+#define SPECIES_LIZAADON_A 8
+#define SPECIES_ONIDRILL 16
+#define SPECIES_PIKACHU 19
+#define SPECIES_PURIN 21
+#define SPECIES_KONPAN 29
+#define SPECIES_DIGDA 30
+#define SPECIES_DAGTRIO 31
+#define SPECIES_DODO 56
+#define SPECIES_DODORIO 57
+#define SPECIES_BETBETER 58
+#define SPECIES_BETBETON 59
+#define SPECIES_BUUBAA_FLANK 82
+#define SPECIES_GYARADOS_D 89
+#define SPECIES_LAPLACE 90
+#define SPECIES_ARIADOS 109
+#define SPECIES_HAGANEIL 119
+#define SPECIES_MAGUMAGGU 124
+#define SPECIES_MAGUKARUGO 125
+#define SPECIES_RAIKOU_SERIES_OFF 136
+#define SPECIES_RAIKOU_SERIES_ON 137
+#define SPECIES_ENTEI_SPAWN_FLANKS 139
+#define SPECIES_ENTEI_ORBIT 140
+#define SPECIES_ENTEI_NO_ORBIT 141
+#define SPECIES_SUIKUN_SPAWNER 142
+#define SPECIES_SUIKUN_SPAWNED 143
+#define SPECIES_KEMUSSO 159
+#define SPECIES_KARASALIS 160
+#define SPECIES_AGEHUNT 161
+#define SPECIES_SUBAME 168
+#define SPECIES_PERIPPER 171
+#define SPECIES_TUTININ 178
+#define SPECIES_ENECO 186
+#define SPECIES_PLUSLE_PARTNER 191
+#define SPECIES_MINUN_PARTNER 193
+#define SPECIES_FRYGON 204
+#define SPECIES_TIRUTARISU_PULSE_KIRI_OFF 206
+#define SPECIES_TIRUTARISU_PULSE_KIRI_ON 207
+#define SPECIES_BOOMANDA 219
+#define SPECIES_REGIROCK 223
+#define SPECIES_REGICE 224
+#define SPECIES_REGISTEEL 225
+#define SPECIES_RAYQUAZA 228
+#define SPECIES_DEOXYS_N 229
+#define SPECIES_DEOXYS_A_TO_N 230
+#define SPECIES_DEOXYS_A_OUT_OF_PLAY 231
+#define SPECIES_DEOXYS_D_TO_N 232
+#define SPECIES_DEOXYS_D_OUT_OF_PLAY 233
+#define SPECIES_DEOXYS_S_TO_N 234
+#define SPECIES_DEOXYS_S_OUT_OF_PLAY 235
+// species numbers (the number a species has for its name and picture)
+#define SPECIES_NO_LIZAADON 6
+#define SPECIES_NO_DIGDA 28
+#define SPECIES_NO_DAGTRIO 29
+#define SPECIES_NO_BETBETER 55
+#define SPECIES_NO_BETBETON 56
+#define SPECIES_NO_HITODEMAN 72
+#define SPECIES_NO_STARMIE 73
+#define SPECIES_NO_GYARADOS_F 82
+#define SPECIES_NO_HAGANEIL 112
+#define SPECIES_NO_MAGUMAGGU 117
+#define SPECIES_NO_MAGUKARUGO 118
+#define SPECIES_NO_RAIKOU 129
+#define SPECIES_NO_ENTEI 130
+#define SPECIES_NO_SUIKUN 131
+#define SPECIES_NO_BANGIRASU 134
+#define SPECIES_NO_PLUSLE 179
+#define SPECIES_NO_MINUN 180
+#define SPECIES_NO_BOOMANDA 203
+#define SPECIES_NO_REGIROCK 207
+#define SPECIES_NO_REGICE 208
+#define SPECIES_NO_REGISTEEL 209
+#define SPECIES_NO_KYOGRE 210
+#define SPECIES_NO_GROUDON 211
+#define SPECIES_NO_RAYQUAZA 212
+#define SPECIES_NO_DEOXYS_N 213
+#define SPECIES_UTSUDON 47
+#define SPECIES_UTSUBOT 48
+#define SPECIES_KABIGON 96
+#define SPECIES_BANEBOO 203
+class Pokemon;
+
+void SetPokemonSpecies(Pokemon *pokemon, s32 species);
+void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha);
+
+class Character;
+class Map;
+struct PokemonSpawnParams;
+
+extern HSN::ObjLink<Pokemon> *gFirstPokemonLink;
+extern HSN::ObjLink<Pokemon> *gLastPokemonLink;
+
+extern s32 gPokemonLinkCount;

@@ -5,7 +5,7 @@
     .bss        start:0x021083e0 end:0x02108400 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov013/code_020fa3a0_ov013.cpp:
+src/Commu/commu_mode.cpp:
     complete
     .text       start:0x020fa3a0 end:0x02106fa0
     .rodata     start:0x0210702c end:0x02107058
@@ -13,7 +13,7 @@ src/ov013/code_020fa3a0_ov013.cpp:
     .bss        start:0x021083e0 end:0x02108400
 
 // provisional: file name and boundaries
-src/ov013/code_02106fa0.cpp:
+src/Commu/text_digest_check.cpp:
     complete
     .text       start:0x02106fa0 end:0x0210702c
     .data       start:0x021083c0 end:0x021083e0

@@ -5,13 +5,13 @@
     .bss        start:0x020ff620 end:0x020ff640 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov001/code_020fa3a0_ov001.cpp:
+src/Warning/warning_mode.cpp:
     complete
     .text       start:0x020fa3a0 end:0x020fac00
     .data       start:0x020febe0 end:0x020feef4
 
 // provisional: file name and boundaries
-src/ov001/code_020fac00_ov001.cpp:
+src/Warning/warning_title_anim.cpp:
     complete
     .text       start:0x020fac00 end:0x020feafc
     .rodata     start:0x020feafc end:0x020febc0

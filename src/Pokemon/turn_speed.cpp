@@ -1,0 +1,12 @@
+#include "Pokemon/turn_speed.h"
+
+s32 Pokemon::GetTurnSpeed() {
+    s32 speed = mRecord->mTurnSpeed;
+    if (mRunning != 0) {
+        speed <<= 1;
+        if (speed < 200) {
+            speed = 200;
+        }
+    }
+    return speed;
+}

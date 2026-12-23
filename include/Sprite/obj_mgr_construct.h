@@ -1,0 +1,96 @@
+#pragma once
+
+#include "types.h"
+#include "Yakumono/yakumono_csv.h"
+#include "Sprite/obj_matrix.h"
+#include "Graphics/obj_chars_vram_mgr.h"
+#include "Graphics/obj_palette_vram_mgr.h"
+#include "Sprite/obj_staging_words.h"
+#include "Graphics/call_queue.h"
+#include "code_020c22f0.h"
+#include "registers.h"
+
+class ObjPlttVramSubMgr;
+class ObjPlttVramMainMgr;
+class ObjMainMgr;
+class ObjSubMgr;
+
+extern ObjMainMgr *gObjMainMgr;
+
+class ObjPlttVramMainMgr : public ObjPlttVramMgrBase {
+public:
+    ObjPlttVramMainMgr() {
+        gObjPlttVramMainMgr = this;
+    }
+    ~ObjPlttVramMainMgr() {
+        gObjPlttVramMainMgr = NULL;
+    }
+    virtual BOOL HasExtPaletteBank() {
+        return GetObjExtPlttBank() != 0;
+    }
+};
+
+class ObjPlttVramSubMgr : public ObjPlttVramMgrBase {
+public:
+    ObjPlttVramSubMgr() {
+        gObjPlttVramSubMgr = this;
+    }
+    ~ObjPlttVramSubMgr() {
+        gObjPlttVramSubMgr = NULL;
+    }
+    virtual BOOL HasExtPaletteBank() {
+        return GetSubObjExtPlttBank() != 0;
+    }
+};
+
+class ObjMgrBase {
+public:
+    ObjMgrBase(s32 vramSize)
+        : mEntryCount(-1), mObjHead(0), mParkedObjHead(0), mObjTail(0), mParkedObjTail(0), mCharsVramMgr(vramSize) {
+        ClearBitMask(&mUsedMatrixMask);
+    }
+    virtual ~ObjMgrBase() {}
+    virtual void SetMosaic(s32 lowNibble, s32 highNibble) = 0;
+    virtual void QueueOamLoad(const ObjMatrix *oamBuffer, s32 size) = 0;
+
+    /* 0004 */ u32 mEntryCount;
+    /* 0008 */ ObjMatrix mOamBuffer[32];
+    /* 0408 */ Obj *mObjHead;
+    /* 040c */ Obj *mParkedObjHead;
+    /* 0410 */ Obj *mObjTail;
+    /* 0414 */ Obj *mParkedObjTail;
+    /* 0418 */ ObjCharsVramMgr mCharsVramMgr;
+    /* 3c38 */ u32 mUsedMatrixMask;
+};
+
+class ObjMainMgr : public ObjMgrBase {
+public:
+    ObjMainMgr(s32 vramSize);
+    virtual ~ObjMainMgr() {
+        gObjMainMgr = NULL;
+    }
+    virtual void SetMosaic(s32 lowNibble, s32 highNibble) {
+        ((u8 *) &reg_G2_MOSAIC)[1] = lowNibble | (highNibble << 4);
+    }
+    virtual void QueueOamLoad(const ObjMatrix *oamBuffer, s32 size) {
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OAM, oamBuffer, 0, size);
+    }
+
+    /* 3c3c */ ObjPlttVramMainMgr mPlttVramMgr;
+};
+
+class ObjSubMgr : public ObjMgrBase {
+public:
+    ObjSubMgr(s32 vramSize);
+    virtual ~ObjSubMgr() {
+        gObjSubMgr = NULL;
+    }
+    virtual void SetMosaic(s32 lowNibble, s32 highNibble) {
+        ((u8 *) &reg_G2S_DB_MOSAIC)[1] = lowNibble | (highNibble << 4);
+    }
+    virtual void QueueOamLoad(const ObjMatrix *oamBuffer, s32 size) {
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OAM, oamBuffer, 0, size);
+    }
+
+    /* 3c3c */ ObjPlttVramSubMgr mPlttVramMgr;
+};

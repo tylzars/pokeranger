@@ -1,0 +1,19 @@
+#include "Map/dragon_fire_entries_106.h"
+
+const DragonFireEntry gDragonFireEntriesDragonN[45] = {
+    {0x4000, 0}, {0x4004, 0}, {0x4006, 0}, {0x4008, 0}, {0x400b, 0}, {0x4001, 1}, {0x4005, 1}, {0x4009, 1},
+    {0x400c, 1}, {0x4018, 1}, {0x4002, 2}, {0x4003, 2}, {0x4007, 2}, {0x400a, 2}, {0x4016, 2}, {0x400d, 3},
+    {0x4012, 3}, {0x4015, 3}, {0x401a, 3}, {0x401d, 3}, {0x400e, 4}, {0x4010, 4}, {0x4014, 4}, {0x4017, 4},
+    {0x401b, 4}, {0x400f, 5}, {0x4011, 5}, {0x4013, 5}, {0x4019, 5}, {0x401c, 5}, {0x401e, 6}, {0x4021, 6},
+    {0x4026, 6}, {0x4029, 6}, {0x402c, 6}, {0x401f, 7}, {0x4023, 7}, {0x4024, 7}, {0x4028, 7}, {0x402a, 7},
+    {0x4020, 8}, {0x4022, 8}, {0x4025, 8}, {0x4027, 8}, {0x402b, 8}};
+
+#pragma thumb on
+
+const DragonFireEntry *GetDragonFireEntriesDragonN() {
+    return gDragonFireEntriesDragonN;
+}
+
+s32 GetDragonFireEntryCountDragonN() {
+    return 45;
+}

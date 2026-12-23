@@ -2,7 +2,7 @@
 #include "code_020cf5cc.h"
 #include "code_020cf694.h"
 #include "card_removal_handling.h"
-#include "main/code_02000b44.h"
+#include "Runtime/game_startup_stubs.h"
 #include "build_info.h"
 #include "code_020c6258.h"
 #include "code_020c615c.h"

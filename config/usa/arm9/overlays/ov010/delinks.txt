@@ -5,7 +5,7 @@
     .bss        start:0x020faa80 end:0x020faa80 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov010/code_020fa3a0_ov010.cpp:
+src/Copyright/copyright_mode.cpp:
     complete
     .text       start:0x020fa3a0 end:0x020fa7a8
     .rodata     start:0x020fa7a8 end:0x020fa804

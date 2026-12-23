@@ -5,7 +5,7 @@
     .bss        start:0x020fba60 end:0x020fba60 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov007/code_020fa3a0_ov007.cpp:
+src/Distselect/distselect_mode.cpp:
     complete
     .text       start:0x020fa3a0 end:0x020fb4d8
     .rodata     start:0x020fb4d8 end:0x020fb4e8

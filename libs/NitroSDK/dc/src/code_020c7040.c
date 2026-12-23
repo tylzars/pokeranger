@@ -6,7 +6,7 @@
 #include "code_020c7d94.h"
 #include "code_020c8100.h"
 #include "code_020c9fb8.h"
-#include "main/code_0209ade8.h"
+#include "File/cartridge_data_read.h"
 #include "card_backup_identify_and_requests.h"
 #include "code_020cfc70.h"
 #include "decompression_context_and_init.h"

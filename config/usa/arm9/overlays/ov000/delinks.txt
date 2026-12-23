@@ -5,7 +5,7 @@
     .bss        start:0x02101ec0 end:0x02101ee0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov000/code_020fa3a0.cpp:
+src/Title/title_mode_and_file_select.cpp:
     complete
     .text       start:0x020fa3a0 end:0x020fca74
     .rodata     start:0x02100fac end:0x02100fc4
@@ -13,7 +13,7 @@ src/ov000/code_020fa3a0.cpp:
     .bss        start:0x02101ec0 end:0x02101ec4
 
 // provisional: file name and boundaries
-src/ov000/code_020fca74.cpp:
+src/Title/title_anim.cpp:
     complete
     .text       start:0x020fca74 end:0x02100fac
     .rodata     start:0x02100fc4 end:0x02101088

@@ -2,65 +2,65 @@
     .bss        start:0x01fff760 end:0x01fff760 kind:bss align:32
 
 // provisional: file name and boundaries
-src/itcm/code_01ff8000.cpp:
+src/Sprite/anim_command_runner.cpp:
     complete
     .text       start:0x01ff8000 end:0x01ff838c
 
 // provisional: file name and boundaries
-src/itcm/code_01ff838c.cpp:
+src/Sprite/billboard_draw.cpp:
     complete
     .text       start:0x01ff838c end:0x01ff8a34
     .maindata   start:0x020e4b88 end:0x020e4ba0
 
 // provisional: file name and boundaries
-src/itcm/code_01ff8a34.cpp:
+src/Sprite/character_and_billboard.cpp:
     complete
     .text       start:0x01ff8a34 end:0x01ff97a8
 
 // provisional: file name and boundaries
-src/itcm/code_01ff97a8.cpp:
+src/Player/player_draw.cpp:
     complete
     .text       start:0x01ff97a8 end:0x01ff9ddc
 
 // provisional: file name and boundaries
-src/itcm/code_01ff9ddc.cpp:
+src/Capture/capture_line_edges_and_touch.cpp:
     complete
     .text       start:0x01ff9ddc end:0x01ffa148
 
 // provisional: file name and boundaries
-src/itcm/code_01ffa148.cpp:
+src/Sprite/capture_and_obj_draw.cpp:
     complete
     .text       start:0x01ffa148 end:0x01ffb4d0
     .mainrodata start:0x020dd7cc end:0x020dd80c
     .maindata   start:0x020e6460 end:0x020e6478
 
 // provisional: file name and boundaries
-src/itcm/code_01ffb4f0.cpp:
+src/Collision/wall_moves_and_map_bg.cpp:
     complete
     .text       start:0x01ffb4d0 end:0x01ffc51c
 
 // provisional: file name and boundaries
-src/itcm/code_01ffc51c.cpp:
+src/Collision/wall_sweep.cpp:
     complete
     .text       start:0x01ffc51c end:0x01ffe218
 
 // provisional: file name and boundaries
-src/itcm/code_01ffe218.cpp:
+src/Collision/wall_push_sides.cpp:
     complete
     .text       start:0x01ffe218 end:0x01ffe2dc
 
 // provisional: file name and boundaries
-src/itcm/code_01ffe2dc.cpp:
+src/Collision/wall_overlap_sides.cpp:
     complete
     .text       start:0x01ffe2dc end:0x01ffe930
 
 // provisional: file name and boundaries
-src/itcm/code_01ffe930.cpp:
+src/Graphics/line_scroll_and_shape_overlap.cpp:
     complete
     .text       start:0x01ffe930 end:0x01ffece4
 
 // provisional: file name and boundaries
-src/itcm/code_01ffece4.cpp:
+src/Graphics/shadow_quad_draw.cpp:
     complete
     .text       start:0x01ffece4 end:0x01fff170
 

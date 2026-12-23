@@ -1,9 +1,0 @@
-#pragma once
-
-#include "types.h"
-#include "main/code_02006fc0.h"
-
-class Character;
-
-void RefreshCharacterTouchable(Character *character);
-void UpdateCharacterInView(Character *character);

@@ -23,7 +23,7 @@ src/main/backward_decompress_and_autoload.s:
     .text       start:0x02000934 end:0x02000a58
 
 // provisional: file name and boundaries
-src/main/code_02000a58.cpp:
+src/Runtime/autoload_callback.cpp:
     complete
     .text       start:0x02000a58 end:0x02000a5c
 
@@ -33,7 +33,7 @@ src/main/cp15_init.s:
     .text       start:0x02000a5c end:0x02000b44
 
 // provisional: file name and boundaries
-src/main/code_02000b44.cpp:
+src/Runtime/game_startup_stubs.cpp:
     complete
     .text       start:0x02000b44 end:0x02000b4c
 
@@ -43,7 +43,7 @@ libs/NitroSDK/init/src/build_info.c:
     .text       start:0x02000b4c end:0x02000b88
 
 // provisional: file name and boundaries
-src/main/code_02000b88.cpp:
+src/Mode/game_main_loop.cpp:
     complete
     .text       start:0x02000b88 end:0x02001434
     .rodata     start:0x020dc684 end:0x020dc698
@@ -51,20 +51,20 @@ src/main/code_02000b88.cpp:
     .bss        start:0x020f16a0 end:0x020f1860
 
 // provisional: file name and boundaries
-src/main/code_02001418.cpp:
+src/Mode/game.cpp:
     complete
     .text       start:0x02001434 end:0x02001650
     .data       start:0x020e41e0 end:0x020e41ec
     .bss        start:0x020f1860 end:0x020f1878
 
 // provisional: file name and boundaries
-src/main/code_02001650.cpp:
+src/Input/input_mgr_and_random_player_id.cpp:
     complete
     .text       start:0x02001650 end:0x02001afc
     .bss        start:0x020f1878 end:0x020f187c
 
 // provisional: file name and boundaries
-src/main/code_02001afc.cpp:
+src/Save/save_file_mgr_and_key_masks.cpp:
     complete
     .text       start:0x02001afc end:0x020020d4
     .rodata     start:0x020dc698 end:0x020dc6ac
@@ -72,12 +72,12 @@ src/main/code_02001afc.cpp:
     .bss        start:0x020f187c end:0x020f1880
 
 // provisional: file name and boundaries
-src/main/code_020020d4.cpp:
+src/Sprite/anim_player.cpp:
     complete
     .text       start:0x020020d4 end:0x02002290
 
 // provisional: file name and boundaries
-src/main/character.cpp:
+src/Character/character.cpp:
     complete
     .text       start:0x02002290 end:0x02005fe8
     .rodata     start:0x020dc6ac end:0x020dc714
@@ -85,82 +85,82 @@ src/main/character.cpp:
     .bss        start:0x020f1880 end:0x020f1888
 
 // provisional: file name and boundaries
-src/main/code_02005fe8.cpp:
+src/Character/move_controls_and_palette_anim.cpp:
     complete
     .text       start:0x02005fe8 end:0x02006d54
     .rodata     start:0x020dc714 end:0x020dc730
     .data       start:0x020e4918 end:0x020e4b88
 
 // provisional: file name and boundaries
-src/main/code_02006d54.cpp:
+src/Sprite/billboard_delete.cpp:
     complete
     .text       start:0x02006d54 end:0x02006d90
 
 // provisional: file name and boundaries
-src/main/code_02006d90.cpp:
+src/Sprite/billboard.cpp:
     complete
     .text       start:0x02006d90 end:0x020071b0
     .bss        start:0x020f1888 end:0x020f188c
 
 // provisional: file name and boundaries
-src/main/code_020071b0.cpp:
+src/Graphics/zsort_and_polygon_attr.cpp:
     complete
     .text       start:0x020071b0 end:0x02007558
     .data       start:0x020e4ba0 end:0x020e4c1c
     .bss        start:0x020f188c end:0x020f1898
 
 // provisional: file name and boundaries
-src/main/code_02007558.cpp:
+src/Graphics/palette_blend.cpp:
     complete
     .text       start:0x02007558 end:0x02007590
 
 // provisional: file name and boundaries
-src/main/code_02007590.cpp:
+src/Graphics/color_fade.cpp:
     complete
     .text       start:0x02007590 end:0x02007610
 
 // provisional: file name and boundaries
-src/main/code_02007610.cpp:
+src/Character/character_handle.cpp:
     complete
     .text       start:0x02007610 end:0x0200783c
 
 // provisional: file name and boundaries
-src/main/code_0200783c.cpp:
+src/Sprite/billboard_animator.cpp:
     complete
     .text       start:0x0200783c end:0x020079d4
 
 // provisional: file name and boundaries
-src/main/code_020079d4.cpp:
+src/Character/map_characters_and_player_ids.cpp:
     complete
     .text       start:0x020079d4 end:0x02007bc4
 
 // provisional: file name and boundaries
-src/main/code_02007bc4.cpp:
+src/Player/player_states_and_movement.cpp:
     complete
     .text       start:0x02007bc4 end:0x0200f410
 
 // provisional: file name and boundaries
-src/main/code_0200f410.cpp:
+src/Player/player.cpp:
     complete
     .text       start:0x0200f410 end:0x02014158
     .rodata     start:0x020dc730 end:0x020dd254
     .data       start:0x020e4c1c end:0x020e5050
 
 // provisional: file name and boundaries
-src/main/code_02014158.cpp:
+src/Player/player_pad.cpp:
     complete
     .text       start:0x02014158 end:0x020147d4
     .data       start:0x020e5050 end:0x020e5098
 
 // provisional: file name and boundaries
-src/main/code_020147d4.cpp:
+src/Player/player_data.cpp:
     complete
     .text       start:0x020147d4 end:0x020148d4
     .data       start:0x020e5098 end:0x020e50d8
     .bss        start:0x020f1898 end:0x020f189c
 
 // provisional: file name and boundaries
-src/main/code_020148d4.cpp:
+src/Save/game_data.cpp:
     complete
     .text       start:0x020148d4 end:0x0201a0ac
     .rodata     start:0x020dd254 end:0x020dd2ec
@@ -168,74 +168,74 @@ src/main/code_020148d4.cpp:
     .bss        start:0x020f189c end:0x020f18b0
 
 // provisional: file name and boundaries
-src/main/code_0201a0ac.cpp:
+src/Save/play_stats.cpp:
     complete
     .text       start:0x0201a0ac end:0x0201a654
     .bss        start:0x020f18b0 end:0x020f18b4
 
 // provisional: file name and boundaries
-src/main/code_0201a654.cpp:
+src/Mission/mission_load_and_play_stats.cpp:
     complete
     .text       start:0x0201a654 end:0x0201b174
     .data       start:0x020e5220 end:0x020e5250
 
 // provisional: file name and boundaries
-src/main/code_0201b174.cpp:
+src/Mission/mission_file_load.cpp:
     complete
     .text       start:0x0201b174 end:0x0201b854
     .data       start:0x020e5250 end:0x020e5310
 
 // provisional: file name and boundaries
-src/main/code_0201b854.cpp:
+src/Mission/mission_data_and_triggers.cpp:
     complete
     .text       start:0x0201b854 end:0x0201c184
     .data       start:0x020e5310 end:0x020e5340
     .bss        start:0x020f18b4 end:0x020f18b8
 
 // provisional: file name and boundaries
-src/main/code_0201c184.cpp:
+src/Mission/mission_condition.cpp:
     complete
     .text       start:0x0201c184 end:0x0201c21c
 
 // provisional: file name and boundaries
-src/main/code_0201c21c.cpp:
+src/Mission/mission_variables.cpp:
     complete
     .text       start:0x0201c21c end:0x0201c424
 
 // provisional: file name and boundaries
-src/main/code_0201c424.cpp:
+src/Mission/mission_state.cpp:
     complete
     .text       start:0x0201c424 end:0x0201c968
     .bss        start:0x020f18b8 end:0x020f18bc
 
 // provisional: file name and boundaries
-src/main/code_0201c968.cpp:
+src/Memory/region_allocator.cpp:
     complete
     .text       start:0x0201c968 end:0x0201cf54
     .bss        start:0x020f18bc end:0x020f18c0
 
 // provisional: file name and boundaries
-src/main/code_0201cf54.cpp:
+src/Memory/range_allocator.cpp:
     complete
     .text       start:0x0201cf54 end:0x0201d0dc
     .bss        start:0x020f18c0 end:0x020f18c4
 
 // provisional: file name and boundaries
-src/main/code_0201d0dc.cpp:
+src/Graphics/bg_handle.cpp:
     complete
     .text       start:0x0201d0dc end:0x0201d6d4
     .data       start:0x020e5340 end:0x020e5394
     .bss        start:0x020f18c4 end:0x020f18c8
 
 // provisional: file name and boundaries
-src/main/code_0201d6c8.cpp:
+src/Mode/mode_mgr_and_mode_setup.cpp:
     complete
     .text       start:0x0201d6d4 end:0x0201f8d4
     .data       start:0x020e5394 end:0x020e61b8
     .bss        start:0x020f18c8 end:0x020f1900
 
 // provisional: file name and boundaries
-src/main/code_0201f8d4.cpp:
+src/Graphics/screen_fade.cpp:
     complete
     .text       start:0x0201f8d4 end:0x02020478
     .init       start:0x020db55c end:0x020db598
@@ -245,114 +245,114 @@ src/main/code_0201f8d4.cpp:
     .bss        start:0x020f1900 end:0x020f197c
 
 // provisional: file name and boundaries
-src/main/code_02020478.cpp:
+src/Capture/capture_line_fgm.cpp:
     complete
     .text       start:0x02020478 end:0x020207ac
 
 // provisional: file name and boundaries
-src/main/code_020207ac.cpp:
+src/Capture/capture_line_collision.cpp:
     complete
     .text       start:0x020207ac end:0x02020e9c
 
 // provisional: file name and boundaries
-src/main/code_02020e9c.cpp:
+src/Map/map_pokemon_list.cpp:
     complete
     .text       start:0x02020e9c end:0x02020ea8
 
 // provisional: file name and boundaries
-src/main/code_02020ea8.cpp:
+src/Capture/character_loop_count.cpp:
     complete
     .text       start:0x02020ea8 end:0x0202145c
 
 // provisional: file name and boundaries
-src/main/code_0202145c.cpp:
+src/Map/map_add_capture_default.cpp:
     complete
     .text       start:0x0202145c end:0x02021460
 
 // provisional: file name and boundaries
-src/main/code_02021460.cpp:
+src/Capture/capture_line.cpp:
     complete
     .text       start:0x02021460 end:0x0202803c
     .rodata     start:0x020dd754 end:0x020dd7cc
     .data       start:0x020e61c0 end:0x020e642c
 
 // provisional: file name and boundaries
-src/main/code_0202803c.cpp:
+src/Capture/capture_numbers.cpp:
     complete
     .text       start:0x0202803c end:0x02028da8
     .data       start:0x020e642c end:0x020e6450
 
 // provisional: file name and boundaries
-src/main/code_02028da8.cpp:
+src/Capture/time_bonus_numbers.cpp:
     complete
     .text       start:0x02028da8 end:0x02029284
     .data       start:0x020e6450 end:0x020e6460
 
 // provisional: file name and boundaries
-src/main/code_02029284.cpp:
+src/Sprite/obj_base.cpp:
     complete
     .text       start:0x02029284 end:0x020295fc
     .data       start:0x020e6478 end:0x020e6494
 
 // provisional: file name and boundaries
-src/main/code_020295fc.cpp:
+src/Sprite/obj.cpp:
     complete
     .text       start:0x020295fc end:0x0202aab8
     .data       start:0x020e6494 end:0x020e64b0
 
 // provisional: file name and boundaries
-src/main/code_0202aab8.cpp:
+src/Sprite/obj_mgr_construct.cpp:
     complete
     .text       start:0x0202aab8 end:0x0202ac08
     .bss        start:0x020f197c end:0x020f1980
 
 // provisional: file name and boundaries
-src/main/code_0202ac08.cpp:
+src/Sprite/obj_mgr_bits.cpp:
     complete
     .text       start:0x0202ac08 end:0x0202ac88
 
 // provisional: file name and boundaries
-src/main/code_0202ac88.cpp:
+src/Sprite/obj_staging_words.cpp:
     complete
     .text       start:0x0202ac88 end:0x0202acd0
     .bss        start:0x020f1980 end:0x020f3988
 
 // provisional: file name and boundaries
-src/main/code_0202acd0.cpp:
+src/Sprite/obj_matrix_read.cpp:
     complete
     .text       start:0x0202acd0 end:0x0202ad04
 
 // provisional: file name and boundaries
-src/main/code_0202ad04.cpp:
+src/Graphics/bg.cpp:
     complete
     .text       start:0x0202ad04 end:0x0202c408
     .data       start:0x020e64b0 end:0x020e651c
     .bss        start:0x020f3988 end:0x020f398c
 
 // provisional: file name and boundaries
-src/main/code_0202c408.cpp:
+src/Pokemon/waza_icon_count.cpp:
     complete
     .text       start:0x0202c408 end:0x0202c42c
 
 // provisional: file name and boundaries
-src/main/code_0202c42c.cpp:
+src/Pokemon/pokemon_data.cpp:
     complete
     .text       start:0x0202c42c end:0x0202c634
     .data       start:0x020e651c end:0x020e6570
     .bss        start:0x020f398c end:0x020f3990
 
 // provisional: file name and boundaries
-src/main/code_0202c634.cpp:
+src/Pokemon/stagger_number.cpp:
     complete
     .text       start:0x0202c634 end:0x0202c6c8
 
 // provisional: file name and boundaries
-src/main/code_0202c6c8.cpp:
+src/Pokemon/pokemon_list_update_and_draw.cpp:
     complete
     .text       start:0x0202c6c8 end:0x0202cb30
 
 // provisional: file name and boundaries
-src/main/code_0202cb30.cpp:
+src/Pokemon/pokemon.cpp:
     complete
     .text       start:0x0202cb30 end:0x0202df28
     .rodata     start:0x020dd80c end:0x020dd88c
@@ -360,519 +360,519 @@ src/main/code_0202cb30.cpp:
     .bss        start:0x020f3990 end:0x020f399c
 
 // provisional: file name and boundaries
-src/main/code_0202df28.cpp:
+src/Pokemon/pokemon_hit_and_talk.cpp:
     complete
     .text       start:0x0202df28 end:0x0202e1d0
 
 // provisional: file name and boundaries
-src/main/code_0202e1d0.cpp:
+src/Pokemon/states_spawn_shake_and_effects.cpp:
     complete
     .text       start:0x0202e1d0 end:0x0202f714
 
 // provisional: file name and boundaries
-src/main/code_0202f714.cpp:
+src/Pokemon/states_jump_and_emerge.cpp:
     complete
     .text       start:0x0202f714 end:0x0203041c
 
 // provisional: file name and boundaries
-src/main/code_0203041c.cpp:
+src/Pokemon/states_grow_and_attack.cpp:
     complete
     .text       start:0x0203041c end:0x020310fc
 
 // provisional: file name and boundaries
-src/main/code_020310fc.cpp:
+src/Pokemon/states_group_follow.cpp:
     complete
     .text       start:0x020310fc end:0x020318ec
 
 // provisional: file name and boundaries
-src/main/code_020318ec.cpp:
+src/Pokemon/state_run_halfway.cpp:
     complete
     .text       start:0x020318ec end:0x020319dc
 
 // provisional: file name and boundaries
-src/main/code_020319dc.cpp:
+src/Pokemon/state_retreat.cpp:
     complete
     .text       start:0x020319dc end:0x02031ef0
 
 // provisional: file name and boundaries
-src/main/code_02031ef0.cpp:
+src/Pokemon/states_hit_and_chase.cpp:
     complete
     .text       start:0x02031ef0 end:0x0203336c
 
 // provisional: file name and boundaries
-src/main/code_0203336c.cpp:
+src/Pokemon/states_heal_and_hold.cpp:
     complete
     .text       start:0x0203336c end:0x020346f0
 
 // provisional: file name and boundaries
-src/main/code_020346f0.cpp:
+src/Pokemon/states_fly_away_and_circle.cpp:
     complete
     .text       start:0x020346f0 end:0x020353cc
 
 // provisional: file name and boundaries
-src/main/code_020353cc.cpp:
+src/Pokemon/state_shrink_ring.cpp:
     complete
     .text       start:0x020353cc end:0x020355a4
 
 // provisional: file name and boundaries
-src/main/code_020355a4.cpp:
+src/Pokemon/state_captured_end.cpp:
     complete
     .text       start:0x020355a4 end:0x02035760
 
 // provisional: file name and boundaries
-src/main/code_02035760.cpp:
+src/Pokemon/state_captured.cpp:
     complete
     .text       start:0x02035760 end:0x02035f3c
 
 // provisional: file name and boundaries
-src/main/code_02035f3c.cpp:
+src/Pokemon/states_approach_and_hide.cpp:
     complete
     .text       start:0x02035f3c end:0x02037290
 
 // provisional: file name and boundaries
-src/main/code_02037290.cpp:
+src/Pokemon/states_turn_fall_jump.cpp:
     complete
     .text       start:0x02037290 end:0x020375f0
 
 // provisional: file name and boundaries
-src/main/code_020375f0.cpp:
+src/Pokemon/record_effect_spawn.cpp:
     complete
     .text       start:0x020375f0 end:0x020378d0
     .rodata     start:0x020dd88c end:0x020dd8ac
 
 // provisional: file name and boundaries
-src/main/code_020378d0.cpp:
+src/Pokemon/state_record_effect.cpp:
     complete
     .text       start:0x020378d0 end:0x02037e50
 
 // provisional: file name and boundaries
-src/main/code_02037e50.cpp:
+src/Pokemon/states_rest.cpp:
     complete
     .text       start:0x02037e50 end:0x020384c8
 
 // provisional: file name and boundaries
-src/main/code_020384c8.cpp:
+src/Pokemon/pokemon_movement.cpp:
     complete
     .text       start:0x020384c8 end:0x0203aa08
 
 // provisional: file name and boundaries
-src/main/code_0203aa08.cpp:
+src/Pokemon/pokemon_state_choice_and_reactions.cpp:
     complete
     .text       start:0x0203aa08 end:0x0203ce74
     .rodata     start:0x020dd8ac end:0x020dd8ec
 
 // provisional: file name and boundaries
-src/main/code_0203ce74.cpp:
+src/Pokemon/pre_state_update.cpp:
     complete
     .text       start:0x0203ce74 end:0x0203d61c
 
 // provisional: file name and boundaries
-src/main/code_0203d61c.cpp:
+src/Pokemon/pokemon_fade.cpp:
     complete
     .text       start:0x0203d61c end:0x0203d68c
 
 // provisional: file name and boundaries
-src/main/code_0203d68c.cpp:
+src/Pokemon/pokemon_effect_updates.cpp:
     complete
     .text       start:0x0203d68c end:0x0203e1a8
 
 // provisional: file name and boundaries
-src/main/code_0203e1a8.cpp:
+src/Pokemon/state_dispatch.cpp:
     complete
     .text       start:0x0203e1a8 end:0x0203e81c
 
 // provisional: file name and boundaries
-src/main/code_0203e81c.cpp:
+src/Pokemon/remove_and_sight_pick.cpp:
     complete
     .text       start:0x0203e81c end:0x0203e94c
 
 // provisional: file name and boundaries
-src/main/code_0203e94c.cpp:
+src/Pokemon/pokemon_hit.cpp:
     complete
     .text       start:0x0203e94c end:0x0203f354
 
 // provisional: file name and boundaries
-src/main/code_0203f354.cpp:
+src/Pokemon/random_target_and_action.cpp:
     complete
     .text       start:0x0203f354 end:0x0203f704
 
 // provisional: file name and boundaries
-src/main/code_0203f704.cpp:
+src/Pokemon/pick_other_target.cpp:
     complete
     .text       start:0x0203f704 end:0x0203f838
 
 // provisional: file name and boundaries
-src/main/code_0203f838.cpp:
+src/Pokemon/follow_hide_and_rest.cpp:
     complete
     .text       start:0x0203f838 end:0x0203fcf4
 
 // provisional: file name and boundaries
-src/main/code_0203fcf4.cpp:
+src/Pokemon/rest_state_get.cpp:
     complete
     .text       start:0x0203fcf4 end:0x0203fd6c
 
 // provisional: file name and boundaries
-src/main/code_0203fd6c.cpp:
+src/Pokemon/state_set.cpp:
     complete
     .text       start:0x0203fd6c end:0x0203fdf4
 
 // provisional: file name and boundaries
-src/main/code_0203fdf4.cpp:
+src/Pokemon/fgm_kind_and_species_test.cpp:
     complete
     .text       start:0x0203fdf4 end:0x0203fe78
 
 // provisional: file name and boundaries
-src/main/code_0203fe78.cpp:
+src/Pokemon/capture_blocked_clear.cpp:
     complete
     .text       start:0x0203fe78 end:0x0203fe8c
 
 // provisional: file name and boundaries
-src/main/code_0203fe8c.cpp:
+src/Pokemon/action_fields_reset.cpp:
     complete
     .text       start:0x0203fe8c end:0x0203ff9c
 
 // provisional: file name and boundaries
-src/main/code_0203ff9c.cpp:
+src/Effect/plain_effect_spawn.cpp:
     complete
     .text       start:0x0203ff9c end:0x0203ffe0
 
 // provisional: file name and boundaries
-src/main/code_0203ffe0.cpp:
+src/Effect/kind_flag_effect_spawn.cpp:
     complete
     .text       start:0x0203ffe0 end:0x02040018
 
 // provisional: file name and boundaries
-src/main/code_02040018.cpp:
+src/Pokemon/move_target_view_and_spawn.cpp:
     complete
     .text       start:0x02040018 end:0x02040b80
 
 // provisional: file name and boundaries
-src/main/code_02040b80.cpp:
+src/Pokemon/view_points.cpp:
     complete
     .text       start:0x02040b80 end:0x02040d7c
 
 // provisional: file name and boundaries
-src/main/code_02040d7c.cpp:
+src/Pokemon/focus_position.cpp:
     complete
     .text       start:0x02040d7c end:0x02040ddc
 
 // provisional: file name and boundaries
-src/main/code_02040ddc.cpp:
+src/Pokemon/growth_position_vanish_and_hop.cpp:
     complete
     .text       start:0x02040ddc end:0x02040efc
 
 // provisional: file name and boundaries
-src/main/code_02040efc.cpp:
+src/Pokemon/body_shape.cpp:
     complete
     .text       start:0x02040efc end:0x02040fe0
 
 // provisional: file name and boundaries
-src/main/code_02040fe0.cpp:
+src/Pokemon/pokemon_touchable.cpp:
     complete
     .text       start:0x02040fe0 end:0x02041028
 
 // provisional: file name and boundaries
-src/main/code_02041028.cpp:
+src/Pokemon/facing_point_position.cpp:
     complete
     .text       start:0x02041028 end:0x02041078
 
 // provisional: file name and boundaries
-src/main/code_02041078.cpp:
+src/Pokemon/facing_point_offset.cpp:
     complete
     .text       start:0x02041078 end:0x02041110
 
 // provisional: file name and boundaries
-src/main/code_02041110.cpp:
+src/Pokemon/home_distance.cpp:
     complete
     .text       start:0x02041110 end:0x020411d0
 
 // provisional: file name and boundaries
-src/main/code_020411d0.cpp:
+src/Pokemon/target_distance.cpp:
     complete
     .text       start:0x020411d0 end:0x02041210
 
 // provisional: file name and boundaries
-src/main/code_02041210.cpp:
+src/Pokemon/player_distance.cpp:
     complete
     .text       start:0x02041210 end:0x0204124c
 
 // provisional: file name and boundaries
-src/main/code_0204124c.cpp:
+src/Pokemon/rest_time_and_home_extent.cpp:
     complete
     .text       start:0x0204124c end:0x020412c0
 
 // provisional: file name and boundaries
-src/main/code_020412c0.cpp:
+src/Pokemon/random_rest_time.cpp:
     complete
     .text       start:0x020412c0 end:0x02041324
 
 // provisional: file name and boundaries
-src/main/code_02041324.cpp:
+src/Pokemon/pokemon_speeds.cpp:
     complete
     .text       start:0x02041324 end:0x020413cc
 
 // provisional: file name and boundaries
-src/main/code_020413cc.cpp:
+src/Pokemon/fall_accel_and_speed_rate.cpp:
     complete
     .text       start:0x020413cc end:0x020413f0
 
 // provisional: file name and boundaries
-src/main/code_020413f0.cpp:
+src/Pokemon/pokemon_turn.cpp:
     complete
     .text       start:0x020413f0 end:0x020414fc
 
 // provisional: file name and boundaries
-src/main/code_020414fc.cpp:
+src/Pokemon/pokemon_headings.cpp:
     complete
     .text       start:0x020414fc end:0x02041584
 
 // provisional: file name and boundaries
-src/main/code_02041584.cpp:
+src/Pokemon/face_heading.cpp:
     complete
     .text       start:0x02041584 end:0x020415d8
 
 // provisional: file name and boundaries
-src/main/code_020415d8.cpp:
+src/Pokemon/facing_get.cpp:
     complete
     .text       start:0x020415d8 end:0x02041624
 
 // provisional: file name and boundaries
-src/main/code_02041624.cpp:
+src/Pokemon/facing_set.cpp:
     complete
     .text       start:0x02041624 end:0x02041714
 
 // provisional: file name and boundaries
-src/main/code_02041714.cpp:
+src/Pokemon/anim_get.cpp:
     complete
     .text       start:0x02041714 end:0x02041724
 
 // provisional: file name and boundaries
-src/main/code_02041724.cpp:
+src/Pokemon/anim_set.cpp:
     complete
     .text       start:0x02041724 end:0x020417f0
 
 // provisional: file name and boundaries
-src/main/code_020417f0.cpp:
+src/Pokemon/landing_fgm.cpp:
     complete
     .text       start:0x020417f0 end:0x0204186c
 
 // provisional: file name and boundaries
-src/main/code_0204186c.cpp:
+src/Pokemon/effects_c9_ca.cpp:
     complete
     .text       start:0x0204186c end:0x02041954
 
 // provisional: file name and boundaries
-src/main/code_02041954.cpp:
+src/Pokemon/effect_152_at.cpp:
     complete
     .text       start:0x02041954 end:0x0204198c
 
 // provisional: file name and boundaries
-src/main/code_0204198c.cpp:
+src/Pokemon/effect_152_set.cpp:
     complete
     .text       start:0x0204198c end:0x02041a04
 
 // provisional: file name and boundaries
-src/main/code_02041a04.cpp:
+src/Pokemon/effect_d7_at.cpp:
     complete
     .text       start:0x02041a04 end:0x02041a28
 
 // provisional: file name and boundaries
-src/main/code_02041a28.cpp:
+src/Pokemon/effect_d7_set.cpp:
     complete
     .text       start:0x02041a28 end:0x02041a8c
 
 // provisional: file name and boundaries
-src/main/code_02041a8c.cpp:
+src/Pokemon/effect_e0_at.cpp:
     complete
     .text       start:0x02041a8c end:0x02041ab0
 
 // provisional: file name and boundaries
-src/main/code_02041ab0.cpp:
+src/Pokemon/effect_e0_set.cpp:
     complete
     .text       start:0x02041ab0 end:0x02041b14
 
 // provisional: file name and boundaries
-src/main/code_02041b14.cpp:
+src/Pokemon/sized_effect_158.cpp:
     complete
     .text       start:0x02041b14 end:0x02041bf4
 
 // provisional: file name and boundaries
-src/main/code_02041bf4.cpp:
+src/Pokemon/sized_effect_14e.cpp:
     complete
     .text       start:0x02041bf4 end:0x02041ce8
 
 // provisional: file name and boundaries
-src/main/code_02041ce8.cpp:
+src/Pokemon/condition2_effect.cpp:
     complete
     .text       start:0x02041ce8 end:0x02041d88
 
 // provisional: file name and boundaries
-src/main/code_02041d88.cpp:
+src/Pokemon/ground_and_fade_effects.cpp:
     complete
     .text       start:0x02041d88 end:0x02041f44
 
 // provisional: file name and boundaries
-src/main/code_02041f44.cpp:
+src/Pokemon/ground_effect_set.cpp:
     complete
     .text       start:0x02041f44 end:0x0204204c
 
 // provisional: file name and boundaries
-src/main/code_0204204c.cpp:
+src/Pokemon/footstep_and_pair_effects.cpp:
     complete
     .text       start:0x0204204c end:0x02042474
 
 // provisional: file name and boundaries
-src/main/code_02042474.cpp:
+src/Pokemon/sized_effect_fb.cpp:
     complete
     .text       start:0x02042474 end:0x02042518
 
 // provisional: file name and boundaries
-src/main/code_02042518.cpp:
+src/Pokemon/time_limit_slow_effects.cpp:
     complete
     .text       start:0x02042518 end:0x020425e0
 
 // provisional: file name and boundaries
-src/main/code_020425e0.cpp:
+src/Pokemon/effects_78_7a.cpp:
     complete
     .text       start:0x020425e0 end:0x020426a4
 
 // provisional: file name and boundaries
-src/main/code_020426a4.cpp:
+src/Pokemon/overhead_effect.cpp:
     complete
     .text       start:0x020426a4 end:0x020426f4
 
 // provisional: file name and boundaries
-src/main/code_020426f4.cpp:
+src/Pokemon/notice_rate_numbered_effects.cpp:
     complete
     .text       start:0x020426f4 end:0x02042a5c
 
 // provisional: file name and boundaries
-src/main/code_02042a5c.cpp:
+src/Pokemon/size_class_extent.cpp:
     complete
     .text       start:0x02042a5c end:0x02042a8c
 
 // provisional: file name and boundaries
-src/main/code_02042a8c.cpp:
+src/Pokemon/effect_offset.cpp:
     complete
     .text       start:0x02042a8c end:0x02042ab4
 
 // provisional: file name and boundaries
-src/main/code_02042ab4.cpp:
+src/Pokemon/effect_height.cpp:
     complete
     .text       start:0x02042ab4 end:0x02042acc
 
 // provisional: file name and boundaries
-src/main/code_02042acc.cpp:
+src/Pokemon/record_effect_stop.cpp:
     complete
     .text       start:0x02042acc end:0x02042b4c
 
 // provisional: file name and boundaries
-src/main/code_02042b4c.cpp:
+src/Pokemon/jump_velocity.cpp:
     complete
     .text       start:0x02042b4c end:0x02042b5c
 
 // provisional: file name and boundaries
-src/main/code_02042b5c.cpp:
+src/Pokemon/turn_first_test.cpp:
     complete
     .text       start:0x02042b5c end:0x02042b68
 
 // provisional: file name and boundaries
-src/main/code_02042b68.cpp:
+src/Pokemon/turn_speed.cpp:
     complete
     .text       start:0x02042b68 end:0x02042b8c
 
 // provisional: file name and boundaries
-src/main/code_02042b8c.cpp:
+src/Pokemon/no_action_time.cpp:
     complete
     .text       start:0x02042b8c end:0x02042b98
 
 // provisional: file name and boundaries
-src/main/code_02042b98.cpp:
+src/Pokemon/time_limit_seconds.cpp:
     complete
     .text       start:0x02042b98 end:0x02042bb8
 
 // provisional: file name and boundaries
-src/main/code_02042bb8.cpp:
+src/Pokemon/move_distance_range.cpp:
     complete
     .text       start:0x02042bb8 end:0x02042c50
 
 // provisional: file name and boundaries
-src/main/code_02042c50.cpp:
+src/Pokemon/height_change_chance.cpp:
     complete
     .text       start:0x02042c50 end:0x02042c94
 
 // provisional: file name and boundaries
-src/main/code_02042c94.cpp:
+src/Pokemon/random_height.cpp:
     complete
     .text       start:0x02042c94 end:0x02042ce8
 
 // provisional: file name and boundaries
-src/main/code_02042ce8.cpp:
+src/Pokemon/sight_capture_actions.cpp:
     complete
     .text       start:0x02042ce8 end:0x02042d84
 
 // provisional: file name and boundaries
-src/main/code_02042d84.cpp:
+src/Pokemon/collision_size_and_idle.cpp:
     complete
     .text       start:0x02042d84 end:0x02042e7c
 
 // provisional: file name and boundaries
-src/main/code_02042e7c.cpp:
+src/Pokemon/pokemon_scripted_actions.cpp:
     complete
     .text       start:0x02042e7c end:0x02043054
 
 // provisional: file name and boundaries
-src/main/code_02043054.cpp:
+src/Pokemon/hop_hit_start.cpp:
     complete
     .text       start:0x02043054 end:0x0204307c
 
 // provisional: file name and boundaries
-src/main/code_0204307c.cpp:
+src/Pokemon/pokemon_capture_and_state_sets.cpp:
     complete
     .text       start:0x0204307c end:0x0204487c
     .data       start:0x020e6958 end:0x020e69a0
 
 // provisional: file name and boundaries
-src/main/code_0204487c.cpp:
+src/Math/wrap_radians.cpp:
     complete
     .text       start:0x0204487c end:0x020448bc
 
 // provisional: file name and boundaries
-src/main/code_020448bc.cpp:
+src/Party/party_and_map_shake_calls.cpp:
     complete
     .text       start:0x020448bc end:0x02044934
 
 // provisional: file name and boundaries
-src/main/code_02044934.cpp:
+src/Player/player_position.cpp:
     complete
     .text       start:0x02044934 end:0x02044948
 
 // provisional: file name and boundaries
-src/main/code_02044948.cpp:
+src/Capture/line_end_map_positions.cpp:
     complete
     .text       start:0x02044948 end:0x02044aa0
 
 // provisional: file name and boundaries
-src/main/code_02044aa0.cpp:
+src/Math/map_random.cpp:
     complete
     .text       start:0x02044aa0 end:0x02044ac8
 
 // provisional: file name and boundaries
-src/main/code_02044ac8.cpp:
+src/Pokemon/segment_chain.cpp:
     complete
     .text       start:0x02044ac8 end:0x020459f0
     .data       start:0x020e69a0 end:0x020e6a3c
     .bss        start:0x020f399c end:0x020f44b4
 
 // provisional: file name and boundaries
-src/main/code_020459f0.cpp:
+src/Pokemon/segment_chain_data_119.cpp:
     complete
     .text       start:0x020459f0 end:0x020459f8
     .rodata     start:0x020dd8ec end:0x020dd95c
     .data       start:0x020e6a3c end:0x020e6a74
 
 // provisional: file name and boundaries
-src/main/code_020459f8.cpp:
+src/Input/tp_target_mgr.cpp:
     complete
     .text       start:0x020459f8 end:0x02046ed8
     .rodata     start:0x020dd95c end:0x020dd980
@@ -880,14 +880,14 @@ src/main/code_020459f8.cpp:
     .bss        start:0x020f44b4 end:0x020f44b8
 
 // provisional: file name and boundaries
-src/main/code_02046ed8.cpp:
+src/Input/touch_line.cpp:
     complete
     .text       start:0x02046ed8 end:0x02047210
     .rodata     start:0x020dd980 end:0x020dd990
     .data       start:0x020e6af4 end:0x020e6b1c
 
 // provisional: file name and boundaries
-src/main/code_02047210.cpp:
+src/Map/map.cpp:
     complete
     .text       start:0x02047210 end:0x02053a20
     .init       start:0x020db598 end:0x020db5d8
@@ -897,12 +897,12 @@ src/main/code_02047210.cpp:
     .bss        start:0x020f44b8 end:0x020f44cc
 
 // provisional: file name and boundaries
-src/main/code_02053a20.cpp:
+src/Camera/map_camera.cpp:
     complete
     .text       start:0x02053a20 end:0x02053f70
 
 // provisional: file name and boundaries
-src/main/code_02053f70.cpp:
+src/Map/map_bg.cpp:
     complete
     .text       start:0x02053f70 end:0x0205611c
     .rodata     start:0x020ddaf4 end:0x020ddb08
@@ -910,183 +910,183 @@ src/main/code_02053f70.cpp:
     .bss        start:0x020f44cc end:0x020f44d0
 
 // provisional: file name and boundaries
-src/main/code_0205611c.cpp:
+src/Map/terrain_params_and_gene_lists.cpp:
     complete
     .text       start:0x0205611c end:0x020567c4
     .data       start:0x020e6ff4 end:0x020e7018
     .bss        start:0x020f44d0 end:0x020f44d4
 
 // provisional: file name and boundaries
-src/main/code_020567c4.cpp:
+src/Map/map_screen_position.cpp:
     complete
     .text       start:0x020567c4 end:0x02056824
 
 // provisional: file name and boundaries
-src/main/code_02056824.cpp:
+src/Map/map_size_get.cpp:
     complete
     .text       start:0x02056824 end:0x0205683c
 
 // provisional: file name and boundaries
-src/main/code_0205683c.cpp:
+src/Map/map_origin_get.cpp:
     complete
     .text       start:0x0205683c end:0x02056854
 
 // provisional: file name and boundaries
-src/main/code_02056854.cpp:
+src/Map/map_data.cpp:
     complete
     .text       start:0x02056854 end:0x02057210
     .data       start:0x020e7018 end:0x020e7160
 
 // provisional: file name and boundaries
-src/main/code_02057210.cpp:
+src/Map/spawn_section_nop.cpp:
     complete
     .text       start:0x02057210 end:0x02057214
 
 // provisional: file name and boundaries
-src/main/code_02057214.cpp:
+src/Collision/map_collision.cpp:
     complete
     .text       start:0x02057214 end:0x02058828
 
 // provisional: file name and boundaries
-src/main/code_02058828.cpp:
+src/Map/map_spawn_mgr_and_fgm_handles.cpp:
     complete
     .text       start:0x02058828 end:0x02059db8
     .data       start:0x020e7160 end:0x020e71cc
     .bss        start:0x020f44d4 end:0x020f44d8
 
 // provisional: file name and boundaries
-src/main/code_02059db8.cpp:
+src/Map/spawn_slot.cpp:
     complete
     .text       start:0x02059db8 end:0x0205b6a0
     .rodata     start:0x020ddb08 end:0x020ddb28
 
 // provisional: file name and boundaries
-src/main/code_0205b6a0.cpp:
+src/Map/map_special.cpp:
     complete
     .text       start:0x0205b6a0 end:0x0205e7d4
     .rodata     start:0x020ddb28 end:0x020ddbf4
     .data       start:0x020e71cc end:0x020e7b44
 
 // provisional: file name and boundaries
-src/main/code_0205e7d4.cpp:
+src/Map/dragon_fire_entries_106.cpp:
     complete
     .text       start:0x0205e7d4 end:0x0205e7e0
     .rodata     start:0x020ddbf4 end:0x020ddca8
 
 // provisional: file name and boundaries
-src/main/code_0205e7e0.cpp:
+src/Map/dragon_fire_71_and_arrows.cpp:
     complete
     .text       start:0x0205e7e0 end:0x0205e7f4
     .rodata     start:0x020ddca8 end:0x020ddcf4
 
 // provisional: file name and boundaries
-src/main/code_0205e7f4.cpp:
+src/Map/map_arrows.cpp:
     complete
     .text       start:0x0205e7f4 end:0x0205ed84
     .rodata     start:0x020ddcf4 end:0x020dddfc
 
 // provisional: file name and boundaries
-src/main/code_0205ed84.cpp:
+src/Map/scroll_path.cpp:
     complete
     .text       start:0x0205ed84 end:0x0205f2c4
 
 // provisional: file name and boundaries
-src/main/code_0205f2c4.cpp:
+src/Weather/map_weather_and_scroll_paths.cpp:
     complete
     .text       start:0x0205f2c4 end:0x0205f51c
     .data       start:0x020e7b44 end:0x020e7b6c
 
 // provisional: file name and boundaries
-src/main/code_0205f51c.cpp:
+src/Weather/smoke_starts.cpp:
     complete
     .text       start:0x0205f51c end:0x0205f6f8
 
 // provisional: file name and boundaries
-src/main/code_0205f6f8.cpp:
+src/Weather/kaze_switch.cpp:
     complete
     .text       start:0x0205f6f8 end:0x0205f738
 
 // provisional: file name and boundaries
-src/main/code_0205f738.cpp:
+src/Weather/pulse_kiri_switch.cpp:
     complete
     .text       start:0x0205f738 end:0x0205f778
 
 // provisional: file name and boundaries
-src/main/code_0205f778.cpp:
+src/Weather/map_weather_layers.cpp:
     complete
     .text       start:0x0205f778 end:0x020621c0
     .data       start:0x020e7b6c end:0x020e7d24
 
 // provisional: file name and boundaries
-src/main/code_020621c0.cpp:
+src/Memory/heap_setting_exchange.cpp:
     complete
     .text       start:0x020621c0 end:0x020621d8
 
 // provisional: file name and boundaries
-src/main/code_020621d8.cpp:
+src/Menu/hp_gauge.cpp:
     complete
     .text       start:0x020621d8 end:0x02063c64
     .data       start:0x020e7d24 end:0x020e7ec8
 
 // provisional: file name and boundaries
-src/main/code_02063c04.cpp:
+src/Sprite/billboard_and_telop.cpp:
     complete
     .text       start:0x02063c64 end:0x02064420
     .rodata     start:0x020dddfc end:0x020de250
     .data       start:0x020e7ec8 end:0x020e8204
 
 // provisional: file name and boundaries
-src/main/code_02064420.cpp:
+src/File/data_file_cache.cpp:
     complete
     .text       start:0x02064420 end:0x02064824
     .bss        start:0x020f4580 end:0x020f4584
 
 // provisional: file name and boundaries
-src/main/code_02064824.cpp:
+src/Effect/effect_file_cache.cpp:
     complete
     .text       start:0x02064824 end:0x020649b8
 
 // provisional: file name and boundaries
-src/main/code_020649b8.cpp:
+src/Collision/coll_common.cpp:
     complete
     .text       start:0x020649b8 end:0x02065244
     .data       start:0x020e8204 end:0x020e822c
     .bss        start:0x020f4584 end:0x020f4588
 
 // provisional: file name and boundaries
-src/main/code_02065244.cpp:
+src/Collision/hit_area.cpp:
     complete
     .text       start:0x02065244 end:0x0206576c
     .bss        start:0x020f4588 end:0x020f458c
 
 // provisional: file name and boundaries
-src/main/code_0206576c.cpp:
+src/Camera/map_screen_shake.cpp:
     complete
     .text       start:0x0206576c end:0x02065b34
     .rodata     start:0x020de250 end:0x020de458
     .data       start:0x020e822c end:0x020e8254
 
 // provisional: file name and boundaries
-src/main/code_02065b34.cpp:
+src/Graphics/line_scroll_mgr.cpp:
     complete
     .text       start:0x02065b34 end:0x02066774
     .rodata     start:0x020de458 end:0x020de478
     .bss        start:0x020f458c end:0x020f46b0
 
 // provisional: file name and boundaries
-src/main/code_02066774.cpp:
+src/Effect/effect_base.cpp:
     complete
     .text       start:0x02066774 end:0x02066e28
     .data       start:0x020e8254 end:0x020e826c
 
 // provisional: file name and boundaries
-src/main/code_02066e28.cpp:
+src/Effect/polygon_effect_spawn_and_list.cpp:
     complete
     .text       start:0x02066e28 end:0x020676ec
     .data       start:0x020e826c end:0x020e8434
 
 // provisional: file name and boundaries
-src/main/code_020676ec.cpp:
+src/Effect/polygon_effect.cpp:
     complete
     .text       start:0x020676ec end:0x020697bc
     .rodata     start:0x020de478 end:0x020de488
@@ -1094,30 +1094,30 @@ src/main/code_020676ec.cpp:
     .bss        start:0x020f46b0 end:0x020f46b4
 
 // provisional: file name and boundaries
-src/main/code_020697bc.cpp:
+src/Effect/effect_csv_tables.cpp:
     complete
     .text       start:0x020697bc end:0x020698d4
     .data       start:0x020e843c end:0x020e846c
     .bss        start:0x020f46b4 end:0x020f46b8
 
 // provisional: file name and boundaries
-src/main/code_020698d4.cpp:
+src/Effect/jagged_beam_create_and_stops.cpp:
     complete
     .text       start:0x020698d4 end:0x02069c40
 
 // provisional: file name and boundaries
-src/main/code_02069c40.cpp:
+src/Effect/effect_emitter.cpp:
     complete
     .text       start:0x02069c40 end:0x0206b158
     .data       start:0x020e846c end:0x020e8470
 
 // provisional: file name and boundaries
-src/main/code_0206b158.cpp:
+src/Effect/effect_mgr_by_serial_and_owner.cpp:
     complete
     .text       start:0x0206b158 end:0x0206bfb4
 
 // provisional: file name and boundaries
-src/main/code_0206bfb4.cpp:
+src/Effect/effect_mgr.cpp:
     complete
     .text       start:0x0206bfb4 end:0x0206cb2c
     .init       start:0x020db794 end:0x020db7a8
@@ -1125,68 +1125,68 @@ src/main/code_0206bfb4.cpp:
     .bss        start:0x020f46b8 end:0x020f4718
 
 // provisional: file name and boundaries
-src/main/code_0206cb2c.cpp:
+src/Effect/effect_control.cpp:
     complete
     .text       start:0x0206cb2c end:0x0206e688
     .data       start:0x020e8470 end:0x020e84a4
 
 // provisional: file name and boundaries
-src/main/code_0206e688.cpp:
+src/Effect/point_in_view.cpp:
     complete
     .text       start:0x0206e688 end:0x0206e734
 
 // provisional: file name and boundaries
-src/main/code_0206e734.cpp:
+src/Effect/emitter_sound.cpp:
     complete
     .text       start:0x0206e734 end:0x0206e77c
 
 // provisional: file name and boundaries
-src/main/code_0206e77c.cpp:
+src/Effect/emitter_release.cpp:
     complete
     .text       start:0x0206e77c end:0x0206e808
 
 // provisional: file name and boundaries
-src/main/code_0206e808.cpp:
+src/Effect/effect_id_kind.cpp:
     complete
     .text       start:0x0206e808 end:0x0206e858
 
 // provisional: file name and boundaries
-src/main/code_0206e858.cpp:
+src/Effect/effect_handle.cpp:
     complete
     .text       start:0x0206e858 end:0x0206f064
 
 // provisional: file name and boundaries
-src/main/code_0206f064.cpp:
+src/Effect/effect_file_store.cpp:
     complete
     .text       start:0x0206f064 end:0x0206f0a8
 
 // provisional: file name and boundaries
-src/main/code_0206f0a8.cpp:
+src/Effect/effect_color_anim.cpp:
     complete
     .text       start:0x0206f0a8 end:0x0206f4cc
     .data       start:0x020e84a4 end:0x020e84bc
     .bss        start:0x020f4718 end:0x020f471c
 
 // provisional: file name and boundaries
-src/main/code_0206f4cc.cpp:
+src/Effect/effect_sequence.cpp:
     complete
     .text       start:0x0206f4cc end:0x0206f9cc
     .data       start:0x020e84bc end:0x020e84d8
     .bss        start:0x020f471c end:0x020f4720
 
 // provisional: file name and boundaries
-src/main/code_0206f9cc.cpp:
+src/Effect/effect_sound_queue_and_flights.cpp:
     complete
     .text       start:0x0206f9cc end:0x0206facc
     .bss        start:0x020f4720 end:0x020f4724
 
 // provisional: file name and boundaries
-src/main/code_0206facc.cpp:
+src/Effect/flying_effect.cpp:
     complete
     .text       start:0x0206facc end:0x0206fd84
 
 // provisional: file name and boundaries
-src/main/code_0206fd84.cpp:
+src/Menu/menu_screens.cpp:
     complete
     .text       start:0x0206fd84 end:0x020904dc
     .rodata     start:0x020de488 end:0x020de4a0
@@ -1194,72 +1194,72 @@ src/main/code_0206fd84.cpp:
     .bss        start:0x020f4724 end:0x020f4728
 
 // provisional: file name and boundaries
-src/main/code_020904dc.cpp:
+src/Graphics/shadow_mgr.cpp:
     complete
     .text       start:0x020904dc end:0x02090a0c
     .data       start:0x020eb87c end:0x020eb8bc
     .bss        start:0x020f4728 end:0x020f4734
 
 // provisional: file name and boundaries
-src/main/code_02090a0c.cpp:
+src/Graphics/shadow_settings.cpp:
     complete
     .text       start:0x02090a0c end:0x02090c28
     .rodata     start:0x020de4a0 end:0x020de4b0
 
 // provisional: file name and boundaries
-src/main/code_02090c28.cpp:
+src/Yakumono/yakumono_csv.cpp:
     complete
     .text       start:0x02090c28 end:0x02090d04
     .data       start:0x020eb8bc end:0x020eb908
     .bss        start:0x020f4734 end:0x020f4738
 
 // provisional: file name and boundaries
-src/main/code_02090d04.cpp:
+src/Yakumono/yakumono.cpp:
     complete
     .text       start:0x02090d04 end:0x0209442c
 
 // provisional: file name and boundaries
-src/main/code_0209442c.cpp:
+src/Yakumono/yakumono_setup.cpp:
     complete
     .text       start:0x0209442c end:0x020951d8
     .rodata     start:0x020de4b0 end:0x020de548
     .data       start:0x020eb908 end:0x020ebcac
 
 // provisional: file name and boundaries
-src/main/code_020951d8.cpp:
+src/Yakumono/yakumono_commands.cpp:
     complete
     .text       start:0x020951d8 end:0x02095940
 
 // provisional: file name and boundaries
-src/main/code_02095940.cpp:
+src/Sprite/anim_channel_reset.cpp:
     complete
     .text       start:0x02095940 end:0x02095958
 
 // provisional: file name and boundaries
-src/main/code_02095958.cpp:
+src/Yakumono/map_object_records.cpp:
     complete
     .text       start:0x02095958 end:0x02095b14
     .bss        start:0x020f4738 end:0x020f473c
 
 // provisional: file name and boundaries
-src/main/code_02095b14.cpp:
+src/Graphics/obj_chars_vram_mgr.cpp:
     complete
     .text       start:0x02095b14 end:0x02095d48
 
 // provisional: file name and boundaries
-src/main/code_02095d48.cpp:
+src/Graphics/obj_palette_vram_mgr.cpp:
     complete
     .text       start:0x02095d48 end:0x02096248
     .bss        start:0x020f473c end:0x020f4744
 
 // provisional: file name and boundaries
-src/main/code_02096248.cpp:
+src/Message/text_printer.cpp:
     complete
     .text       start:0x02096248 end:0x02096674
     .rodata     start:0x020de548 end:0x020de948
 
 // provisional: file name and boundaries
-src/main/code_02096674.cpp:
+src/Message/msg_window_and_script.cpp:
     complete
     .text       start:0x02096674 end:0x02097b48
     .rodata     start:0x020de948 end:0x020dea88
@@ -1267,12 +1267,12 @@ src/main/code_02096674.cpp:
     .bss        start:0x020f4744 end:0x020f4748
 
 // provisional: file name and boundaries
-src/main/code_02097b48.cpp:
+src/Save/save_message_task.cpp:
     complete
     .text       start:0x02097b48 end:0x02097c4c
 
 // provisional: file name and boundaries
-src/main/code_02097c4c.cpp:
+src/Message/message_bitmap.cpp:
     complete
     .text       start:0x02097c4c end:0x02097f4c
     .rodata     start:0x020dea88 end:0x020deaa8
@@ -1280,14 +1280,14 @@ src/main/code_02097c4c.cpp:
     .bss        start:0x020f4748 end:0x020f4750
 
 // provisional: file name and boundaries
-src/main/code_02097f4c.cpp:
+src/Message/message_text_mgr.cpp:
     complete
     .text       start:0x02097f4c end:0x02098a3c
     .rodata     start:0x020deaa8 end:0x020df148
     .data       start:0x020ec128 end:0x020ed60c
 
 // provisional: file name and boundaries
-src/main/code_02098a3c.cpp:
+src/Message/message_window.cpp:
     complete
     .text       start:0x02098a3c end:0x0209aaf8
     .rodata     start:0x020df148 end:0x020df1d8
@@ -1295,35 +1295,35 @@ src/main/code_02098a3c.cpp:
     .bss        start:0x020f4750 end:0x020f4758
 
 // provisional: file name and boundaries
-src/main/code_0209aaf8.cpp:
+src/Graphics/bg_chars_blocks.cpp:
     complete
     .text       start:0x0209aaf8 end:0x0209abc0
 
 // provisional: file name and boundaries
-src/main/code_0209abc0.cpp:
+src/Message/message_window_show_close.cpp:
     complete
     .text       start:0x0209abc0 end:0x0209ade8
     .rodata     start:0x020df1d8 end:0x020df228
     .bss        start:0x020f4758 end:0x020f475c
 
 // provisional: file name and boundaries
-src/main/code_0209ade8.cpp:
+src/File/cartridge_data_read.cpp:
     complete
     .text       start:0x0209ade8 end:0x0209af3c
     .data       start:0x020edc08 end:0x020edc34
 
 // provisional: file name and boundaries
-src/main/code_0209af3c.cpp:
+src/Script/map_point.cpp:
     complete
     .text       start:0x0209af3c end:0x0209b0fc
 
 // provisional: file name and boundaries
-src/main/code_0209b0fc.cpp:
+src/Script/script_threads.cpp:
     complete
     .text       start:0x0209b0fc end:0x0209b2f0
 
 // provisional: file name and boundaries
-src/main/code_0209b2f0.cpp:
+src/Script/script_commands.cpp:
     complete
     .text       start:0x0209b2f0 end:0x020a5584
     .init       start:0x020db7a8 end:0x020dc684
@@ -1333,55 +1333,55 @@ src/main/code_0209b2f0.cpp:
     .bss        start:0x020f475c end:0x020f4fb0
 
 // provisional: file name and boundaries
-src/main/code_020a5584.cpp:
+src/Character/script_control_and_microphone.cpp:
     complete
     .text       start:0x020a5584 end:0x020a5c54
     .data       start:0x020ef0a0 end:0x020ef1a8
     .bss        start:0x020f4fb0 end:0x020f4fb8
 
 // provisional: file name and boundaries
-src/main/code_020a5c54.cpp:
+src/Sound/stream_and_waza_sound.cpp:
     complete
     .text       start:0x020a5c54 end:0x020a604c
     .data       start:0x020ef1a8 end:0x020ef1c4
     .bss        start:0x020f4fb8 end:0x020f4fbc
 
 // provisional: file name and boundaries
-src/main/code_020a604c.cpp:
+src/Trial/trial.cpp:
     complete
     .text       start:0x020a604c end:0x020a92b4
     .data       start:0x020ef1c4 end:0x020ef214
 
 // provisional: file name and boundaries
-src/main/code_020a92b4.cpp:
+src/Trial/trial_data_tables.cpp:
     complete
     .text       start:0x020a92b4 end:0x020a9470
     .data       start:0x020ef214 end:0x020ef254
     .bss        start:0x020f4fbc end:0x020f4fc0
 
 // provisional: file name and boundaries
-src/main/code_020a9470.cpp:
+src/Input/demo_pen_script.cpp:
     complete
     .text       start:0x020a9470 end:0x020af558
     .data       start:0x020ef254 end:0x020ef578
     .bss        start:0x020f4fc0 end:0x020f4fc8
 
 // provisional: file name and boundaries
-src/main/code_020af688.cpp:
+src/Item/item.cpp:
     complete
     .text       start:0x020af558 end:0x020b0820
     .rodata     start:0x020df250 end:0x020df260
     .data       start:0x020ef578 end:0x020ef7c4
 
 // provisional: file name and boundaries
-src/main/code_020b0820.cpp:
+src/Item/item_table.cpp:
     complete
     .text       start:0x020b0820 end:0x020b090c
     .data       start:0x020ef7c4 end:0x020ef7f0
     .bss        start:0x020f4fc8 end:0x020f4fcc
 
 // provisional: file name and boundaries
-src/main/code_020b090c.cpp:
+src/Message/message_text_reader.cpp:
     complete
     .text       start:0x020b090c end:0x020b0aa8
     .rodata     start:0x020df260 end:0x020df4b8
@@ -1389,122 +1389,122 @@ src/main/code_020b090c.cpp:
     .bss        start:0x020f4fcc end:0x020f4fd0
 
 // provisional: file name and boundaries
-src/main/code_020b0aa8.cpp:
+src/File/signed_archive.cpp:
     complete
     .text       start:0x020b0aa8 end:0x020b0be8
     .rodata     start:0x020df4b8 end:0x020df538
 
 // provisional: file name and boundaries
-src/main/code_020b0be8.cpp:
+src/Memory/startup_memory_and_devices.cpp:
     complete
     .text       start:0x020b0be8 end:0x020b1064
     .data       start:0x020f005c end:0x020f0094
     .bss        start:0x020f4fd0 end:0x020f4fd4
 
 // provisional: file name and boundaries
-src/main/code_020b1064.cpp:
+src/Graphics/vblank_interrupt.cpp:
     complete
     .text       start:0x020b1064 end:0x020b11c4
     .bss        start:0x020f4fd4 end:0x020f4fd8
 
 // provisional: file name and boundaries
-src/main/code_020b11c4.cpp:
+src/Math/hardware_divide.cpp:
     complete
     .text       start:0x020b11c4 end:0x020b1218
 
 // provisional: file name and boundaries
-src/main/code_020b1218.cpp:
+src/Math/arc_cosine.cpp:
     complete
     .text       start:0x020b1218 end:0x020b126c
     .data       start:0x020f0094 end:0x020f1094
 
 // provisional: file name and boundaries
-src/main/code_020b126c.cpp:
+src/Math/vector_length_xz.cpp:
     complete
     .text       start:0x020b126c end:0x020b12cc
 
 // provisional: file name and boundaries
-src/main/code_020b12cc.cpp:
+src/Math/vector_normalize_planes.cpp:
     complete
     .text       start:0x020b12cc end:0x020b12fc
 
 // provisional: file name and boundaries
-src/main/code_020b12fc.cpp:
+src/Math/vector_resize.cpp:
     complete
     .text       start:0x020b12fc end:0x020b132c
 
 // provisional: file name and boundaries
-src/main/code_020b132c.cpp:
+src/Math/vector_arithmetic.cpp:
     complete
     .text       start:0x020b132c end:0x020b1478
 
 // provisional: file name and boundaries
-src/main/code_020b1478.cpp:
+src/Math/normalize_length_and_rotate.cpp:
     complete
     .text       start:0x020b1478 end:0x020b187c
 
 // provisional: file name and boundaries
-src/main/code_020b187c.cpp:
+src/Math/b_spline.cpp:
     complete
     .text       start:0x020b187c end:0x020b20b0
 
 // provisional: file name and boundaries
-src/main/code_020b20b0.cpp:
+src/Memory/new_and_delete.cpp:
     complete
     .text       start:0x020b20b0 end:0x020b2148
 
 // provisional: file name and boundaries
-src/main/code_020b2148.cpp:
+src/Memory/two_end_heap.cpp:
     complete
     .text       start:0x020b2148 end:0x020b2658
 
 // provisional: file name and boundaries
-src/main/code_020b2658.cpp:
+src/Memory/heap_mgr.cpp:
     complete
     .text       start:0x020b2658 end:0x020b2760
 
 // provisional: file name and boundaries
-src/main/code_020b2760.cpp:
+src/Memory/heap_base.cpp:
     complete
     .text       start:0x020b2760 end:0x020b27dc
 
 // provisional: file name and boundaries
-src/main/code_020b27dc.cpp:
+src/Input/touch_and_keys.cpp:
     complete
     .text       start:0x020b27dc end:0x020b2bb8
     .data       start:0x020f1094 end:0x020f1124
 
 // provisional: file name and boundaries
-src/main/code_020b2bb8.cpp:
+src/Math/random.cpp:
     complete
     .text       start:0x020b2bb8 end:0x020b2c1c
 
 // provisional: file name and boundaries
-src/main/code_020b2c1c.cpp:
+src/Save/save_store.cpp:
     complete
     .text       start:0x020b2c1c end:0x020b447c
     .data       start:0x020f1124 end:0x020f1134
     .bss        start:0x020f4fd8 end:0x020f4fe8
 
 // provisional: file name and boundaries
-src/main/code_020b447c.cpp:
+src/File/file_seek.cpp:
     complete
     .text       start:0x020b447c end:0x020b44a0
 
 // provisional: file name and boundaries
-src/main/code_020b44a0.cpp:
+src/File/compressible_file.cpp:
     complete
     .text       start:0x020b44a0 end:0x020b46fc
     .data       start:0x020f1134 end:0x020f114c
 
 // provisional: file name and boundaries
-src/main/code_020b46fc.cpp:
+src/File/file_system_and_microphone.cpp:
     complete
     .text       start:0x020b46fc end:0x020b494c
     .bss        start:0x020f4fe8 end:0x020f4ff8
 
 // provisional: file name and boundaries
-src/main/code_020b494c.cpp:
+src/Camera/camera.cpp:
     complete
     .text       start:0x020b494c end:0x020b4f84
     .rodata     start:0x020df538 end:0x020df550
@@ -1512,85 +1512,85 @@ src/main/code_020b494c.cpp:
     .bss        start:0x020f4ff8 end:0x020f5004
 
 // provisional: file name and boundaries
-src/main/code_020b4f84.cpp:
+src/File/data_file_entry_get.cpp:
     complete
     .text       start:0x020b4f84 end:0x020b4fb0
 
 // provisional: file name and boundaries
-src/main/code_020b4fb0.cpp:
+src/File/data_file_entry_find.cpp:
     complete
     .text       start:0x020b4fb0 end:0x020b4ffc
 
 // provisional: file name and boundaries
-src/main/code_020b4ffc.cpp:
+src/File/data_file_relocate.cpp:
     complete
     .text       start:0x020b4ffc end:0x020b5148
 
 // provisional: file name and boundaries
-src/main/code_020b5148.cpp:
+src/File/data_file_load.cpp:
     complete
     .text       start:0x020b5148 end:0x020b51f8
 
 // provisional: file name and boundaries
-src/main/code_020b51f8.cpp:
+src/Memory/block_heap.cpp:
     complete
     .text       start:0x020b51f8 end:0x020b5504
 
 // provisional: file name and boundaries
-src/main/code_020b5504.cpp:
+src/Graphics/texture_vram_mgr.cpp:
     complete
     .text       start:0x020b5504 end:0x020b5bec
     .bss        start:0x020f5004 end:0x020f5008
 
 // provisional: file name and boundaries
-src/main/code_020b5bec.cpp:
+src/Graphics/vram_upload.cpp:
     complete
     .text       start:0x020b5bec end:0x020b62ac
 
 // provisional: file name and boundaries
-src/main/code_020b62ac.cpp:
+src/Graphics/texture_vram.cpp:
     complete
     .text       start:0x020b62ac end:0x020b6508
 
 // provisional: file name and boundaries
-src/main/code_020b6508.cpp:
+src/Graphics/call_queue.cpp:
     complete
     .text       start:0x020b6508 end:0x020b799c
     .bss        start:0x020f5008 end:0x020f500c
 
 // provisional: file name and boundaries
-src/main/code_020b799c.cpp:
+src/Sound/fgm_handle.cpp:
     complete
     .text       start:0x020b799c end:0x020b7b88
     .data       start:0x020f116c end:0x020f11a0
 
 // provisional: file name and boundaries
-src/main/code_020b7b88.cpp:
+src/Sound/current_sound_archive.cpp:
     complete
     .text       start:0x020b7b88 end:0x020b7b9c
 
 // provisional: file name and boundaries
-src/main/code_020b7b9c.cpp:
+src/Sound/sound_handle_control.cpp:
     complete
     .text       start:0x020b7b9c end:0x020b7ca4
 
 // provisional: file name and boundaries
-src/main/code_020b7ca4.cpp:
+src/Sound/sound_handle_release.cpp:
     complete
     .text       start:0x020b7ca4 end:0x020b7cb8
 
 // provisional: file name and boundaries
-src/main/code_020b7cb8.cpp:
+src/Sound/sound_handle_init.cpp:
     complete
     .text       start:0x020b7cb8 end:0x020b7ccc
 
 // provisional: file name and boundaries
-src/main/code_020b7ccc.cpp:
+src/Sound/current_sound_archive_wrapper.cpp:
     complete
     .text       start:0x020b7ccc end:0x020b7ce0
 
 // provisional: file name and boundaries
-src/main/code_020b7ce0.cpp:
+src/Sound/sound_mgr.cpp:
     complete
     .text       start:0x020b7ce0 end:0x020b7f44
     .bss        start:0x020f500c end:0x020f5010
@@ -3155,7 +3155,7 @@ libs/msl/src/code_020d3544.c:
     .text       start:0x020d3544 end:0x020d3740
 
 // provisional: file name and boundaries
-src/main/code_020d3740.cpp:
+src/Runtime/printf_formatting.cpp:
     complete
     .text       start:0x020d3740 end:0x020d5044
     .data       start:0x020f14a4 end:0x020f14e4
@@ -3167,33 +3167,33 @@ libs/msl/src/code_020d5044.c:
     .rodata     start:0x020e3d38 end:0x020e3e38
 
 // provisional: file name and boundaries
-src/main/code_020d5614.cpp:
+src/Runtime/signal_raise.cpp:
     complete
     .text       start:0x020d5614 end:0x020d5758
     .bss        start:0x020fa370 end:0x020fa38c
 
 // provisional: file name and boundaries
-src/main/code_020d5758.cpp:
+src/Runtime/string_find_last_char.cpp:
     complete
     .text       start:0x020d5758 end:0x020d579c
 
 // provisional: file name and boundaries
-src/main/code_020d579c.cpp:
+src/Runtime/string_compare_n_and_find_char.cpp:
     complete
     .text       start:0x020d579c end:0x020d580c
 
 // provisional: file name and boundaries
-src/main/code_020d580c.cpp:
+src/Runtime/string_append_and_compare.cpp:
     complete
     .text       start:0x020d580c end:0x020d5948
 
 // provisional: file name and boundaries
-src/main/code_020d5948.cpp:
+src/Runtime/string_copy_limited.cpp:
     complete
     .text       start:0x020d5948 end:0x020d59ac
 
 // provisional: file name and boundaries
-src/main/code_020d59ac.cpp:
+src/Runtime/string_copy.cpp:
     complete
     .text       start:0x020d59ac end:0x020d5a74
 
@@ -3324,7 +3324,7 @@ libs/msl/src/init_function_run_and_nops.c:
     .text       start:0x020d8fd0 end:0x020d8fd8
 
 // provisional: file name and boundaries
-src/main/code_020d8fd8.cpp:
+src/Runtime/program_exit_call.cpp:
     complete
     .text       start:0x020d8fd8 end:0x020d8fe4
     .exceptix   start:0x020db3ac end:0x020db3b8
@@ -3335,7 +3335,7 @@ libs/msl/src/restore_registers_and_rethrow.s:
     .text       start:0x020d8fe4 end:0x020d9060
 
 // provisional: file name and boundaries
-src/main/code_020d9060.cpp:
+src/Runtime/unwind_frame_tables.cpp:
     complete
     .text       start:0x020d9060 end:0x020d91b0
     .exceptix   start:0x020db3b8 end:0x020db3d0
@@ -3346,38 +3346,38 @@ libs/msl/src/swi_runtime_support_2.s:
     .text       start:0x020d91b0 end:0x020d91e8
 
 // provisional: file name and boundaries
-src/main/code_020d91e8.cpp:
+src/Runtime/packed_read_and_swi_stream.cpp:
     complete
     .text       start:0x020d91e8 end:0x020d93b4
     .exceptix   start:0x020db3d0 end:0x020db3e8
 
 // provisional: file name and boundaries
-src/main/code_020d93b4.cpp:
+src/Runtime/memory_clear.cpp:
     complete
     .text       start:0x020d93b4 end:0x020d93dc
 
 // provisional: file name and boundaries
-src/main/code_020d93dc.cpp:
+src/Runtime/catch_end.cpp:
     complete
     .text       start:0x020d93dc end:0x020d9418
     .exceptix   start:0x020db3e8 end:0x020db3f4
 
 // provisional: file name and boundaries
-src/main/code_020d9418.cpp:
+src/Runtime/exception_dispatch.cpp:
     complete
     .text       start:0x020d9418 end:0x020d9978
     .exception  start:0x020db2ec end:0x020db304
     .exceptix   start:0x020db3f4 end:0x020db430
 
 // provisional: file name and boundaries
-src/main/code_020d9978.cpp:
+src/Runtime/unwind_actions.cpp:
     complete
     .text       start:0x020d9978 end:0x020da1f4
     .exception  start:0x020db304 end:0x020db314
     .exceptix   start:0x020db430 end:0x020db43c
 
 // provisional: file name and boundaries
-src/main/code_020da1f4.cpp:
+src/Runtime/unwind_action_step.cpp:
     complete
     .text       start:0x020da1f4 end:0x020da588
     .exception  start:0x020db314 end:0x020db31c
@@ -3389,24 +3389,24 @@ libs/msl/src/swi_runtime_support_4.c:
     .text       start:0x020da588 end:0x020da5a4
 
 // provisional: file name and boundaries
-src/main/code_020da5a4.cpp:
+src/Runtime/unwind_info_lookup.cpp:
     complete
     .text       start:0x020da5a4 end:0x020da6b4
     .exceptix   start:0x020db448 end:0x020db454
 
 // provisional: file name and boundaries
-src/main/code_020da6b4.cpp:
+src/Runtime/unwind_table_search.cpp:
     complete
     .text       start:0x020da6b4 end:0x020da718
 
 // provisional: file name and boundaries
-src/main/code_020da718.cpp:
+src/Runtime/static_init_and_destroy.cpp:
     complete
     .text       start:0x020da718 end:0x020da798
     .exceptix   start:0x020db454 end:0x020db46c
 
 // provisional: file name and boundaries
-src/main/code_020da798.cpp:
+src/Runtime/catch_type_match.cpp:
     complete
     .text       start:0x020da798 end:0x020da984
 
@@ -3417,7 +3417,7 @@ libs/NitroSDK/ctrdg/src/type_string_match_and_global_object_register.c:
     .bss        start:0x020fa38c end:0x020fa3a0
 
 // provisional: file name and boundaries
-src/main/code_020da9a4.cpp:
+src/Runtime/array_runtime.cpp:
     complete
     .text       start:0x020da9a4 end:0x020dadac
     .exceptix   start:0x020db46c end:0x020db4d8
@@ -3425,13 +3425,13 @@ src/main/code_020da9a4.cpp:
     .exception  start:0x020db31c end:0x020db3ac
 
 // provisional: file name and boundaries
-src/main/code_020dadac.cpp:
+src/Runtime/dynamic_cast.cpp:
     complete
     .text       start:0x020dadac end:0x020db178
     .exceptix   start:0x020db4d8 end:0x020db4f0
 
 // provisional: file name and boundaries
-src/main/code_020db178.cpp:
+src/Runtime/type_info_classes.cpp:
     complete
     .text       start:0x020db178 end:0x020db2ec
     .exceptix   start:0x020db4f0 end:0x020db55c
@@ -3443,14 +3443,14 @@ libs/msl/src/data_020e3e38.c:
     .rodata     start:0x020e3e38 end:0x020e3e40
 
 // provisional: file name and boundaries
-src/main/code_020db5d8.cpp:
+src/Map/scroll_path_points.cpp:
     complete
     .init       start:0x020db5d8 end:0x020db790
     .ctor       start:0x020e3e48 end:0x020e3e4c
     .bss        start:0x020f44d8 end:0x020f4580
 
 // provisional: file name and boundaries
-src/main/code_020db790.cpp:
+src/Runtime/empty_static_init.cpp:
     complete
     .init       start:0x020db790 end:0x020db794
     .ctor       start:0x020e3e4c end:0x020e3e50

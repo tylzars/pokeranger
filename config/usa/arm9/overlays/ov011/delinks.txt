@@ -5,7 +5,7 @@
     .bss        start:0x020fb6e0 end:0x020fb700 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov011/code_020fa3a0_ov011.cpp:
+src/Travel/travel_mode.cpp:
     complete
     .text       start:0x020fa3a0 end:0x020fb060
     .rodata     start:0x020fb060 end:0x020fb124
