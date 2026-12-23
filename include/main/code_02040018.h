@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02044ab4.h"
 #include "main/code_0205f51c.h"
+#include "main/code_0205f2c4.h"
 #include "main/code_020346f0.h"
 #include "main/code_02003260.h"
 #include "main/code_0206a318.h"
@@ -36,11 +37,6 @@ struct MapSpawnMgr;
 
 struct Unk02040480A {
     /* 00 */ s32 mWords[3];
-};
-
-struct Unk02040018F {
-    /* 00 */ s32 mX;
-    /* 04 */ s32 mY;
 };
 
 struct PokemonSpawnParams {

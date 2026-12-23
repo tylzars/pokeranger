@@ -1769,7 +1769,7 @@ BOOL Player::TryStartTalkOrScript(s32 b) {
 void Player::UpdateTouchArea() {
     Player *a = this;
     if (a->mUnk_00 != NULL) {
-        Unk02040018F q = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
+        ScreenPoint q = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
         s32 x = q.mX;
         s32 y = q.mY;
         if (a->mKind == 1) {

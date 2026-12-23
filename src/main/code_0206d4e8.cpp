@@ -218,7 +218,7 @@ void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
 void AdvanceEffectMotion(EffectControl *effect) {
     u32 i;
     s32 size;
-    Unk020f4730 *shadows;
+    ShadowMgr *shadows;
     Shadow *shadow;
     AdvanceEffectSteering(effect);
     if (effect->mUseShadow != 0 && gShadowMgr != NULL) {

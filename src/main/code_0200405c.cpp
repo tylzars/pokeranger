@@ -50,15 +50,15 @@ void SetCharacterHidden(Character *character, s32 hidden) {
     RefreshCharacterTouchable(character);
 }
 
-static inline Unk02040018F GetTPTargetScreenPosition(Character *character) {
-    Unk02040018F position;
+static inline ScreenPoint GetTPTargetScreenPosition(Character *character) {
+    ScreenPoint position;
     position.mX = character->TPTarget::mScreenX;
     position.mY = character->TPTarget::mScreenY;
     return position;
 }
 
 BOOL IsCharacterOnScreen(Character *character) {
-    Unk02040018F position;
+    ScreenPoint position;
     s32 extent;
     s32 top;
     s32 bottom;

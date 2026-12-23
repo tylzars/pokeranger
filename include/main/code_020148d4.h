@@ -335,8 +335,7 @@ struct PlayerRecord {
     void SetItemFlag(u32 b, u32 c);
     /* 0x000 */ u8 mPlayerKind;
     /* 0x001 */ u8 pad_001[0x1];
-    /* 0x002 */ u16 mName;
-    /* 0x004 */ u16 mUnk_004[0xf];
+    /* 0x002 */ u16 mName[16];
     /* 0x022 */ u8 pad_022[0x2];
     /* 0x024 */ u32 mVariables[0x100];
     /* 0x424 */ u32 mSecondaryVariables[0x7b];

@@ -294,7 +294,7 @@ void PickMoveTarget(Pokemon *a) {
 
 Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
     Vec3 position = *character->vfunc_08();
-    Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, &position);
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, &position);
     s32 screenX;
     if (farSide != 0) {
         if (screenPos.mX > 0x80) {
@@ -319,7 +319,7 @@ Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
 }
 
 BOOL IsNearViewSide(Pokemon *character) {
-    Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
     if (screenPos.mX < 0x40 || screenPos.mX > 0xc0) {
         return TRUE;
     }
@@ -333,7 +333,7 @@ BOOL HasRisenOutOfView(Pokemon *character) {
     } else {
         margin = margin + (margin >> 1);
     }
-    Unk02040018F screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
     if (screenPos.mY << 9 < -margin) {
         if (character->vfunc_08()->y > 0xc000) {
             return TRUE;

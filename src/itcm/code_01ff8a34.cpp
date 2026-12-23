@@ -1,6 +1,7 @@
 #include "itcm/code_01ff8a34.h"
 #include "itcm/code_01ff8000.h"
 #include "main/code_020071b0.h"
+#include "main/code_020295fc.h"
 #include "main/code_020b11c4.h"
 #include "main/code_020b6508.h"
 #include "main/code_020b62ac.h"
@@ -501,7 +502,7 @@ void AdvanceBillboardAnim(Billboard *billboard) {
 
 void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     s32 loadedSize;
-    Unk01ff8a34B *parts;
+    ObjStreamPart *parts;
     u32 partCount;
     s32 texAddress;
     u32 i;
@@ -509,7 +510,7 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     u32 irqMask;
     TexturePiece *texture;
 
-    parts = (Unk01ff8a34B *) billboard->mCells[cell].mData;
+    parts = (ObjStreamPart *) billboard->mCells[cell].mData;
     loadedSize = 0;
     texAddress = GetVramTextureOffset(&billboard->mTexture);
     partCount = billboard->mCells[cell].mSize;

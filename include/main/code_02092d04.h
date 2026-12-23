@@ -115,15 +115,6 @@ struct YakumonoReactionSpawn {
     /* 1b */ u8 mUnk_1b;
 };
 
-struct Unk02092d04R {
-    /* 00 */ s32 mUnk_00;
-};
-
-struct Unk02092d04Q {
-    /* 00 */ u8 pad_00[0x65];
-    /* 65 */ u8 mUnk_65;
-};
-
 struct YakumonoEffect : Unk0206a318C {
     YakumonoEffect() {
         mUnk_00 = NULL;

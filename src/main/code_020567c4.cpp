@@ -2,9 +2,9 @@
 #include "main/code_02047210.h"
 
 // World position to screen pixels; height moves a point up the screen.
-Unk02040018F GetMapScreenPosition(Map **map, Vec3 *position) {
+ScreenPoint GetMapScreenPosition(Map **map, Vec3 *position) {
     Map *view = *map;
-    Unk02040018F screen;
+    ScreenPoint screen;
     s32 v1 = (position->z - view->mLookAtInMap.z - view->mOrigin.z) >> 9;
     s32 v2 = (position->y - view->mLookAtInMap.y - view->mOrigin.y) >> 9;
     s32 v3 = (position->x - view->mLookAtInMap.x - view->mOrigin.x) >> 9;

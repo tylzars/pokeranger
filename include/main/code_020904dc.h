@@ -4,7 +4,7 @@
 
 struct Shadow;
 struct TexturePiece;
-struct Unk020f4730;
+struct ShadowMgr;
 
 #define SHADOW_COUNT 12
 // Header of a shadow texture file.
@@ -43,10 +43,10 @@ struct ShadowFile {
     /* 0x0c */ ShadowPalette *mPalette;
 };
 
-void SetupShadowDraw(Unk020f4730 *mgr);
-void LoadShadowTextures(Unk020f4730 *mgr);
-void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass);
-void DrawQueuedShadows(Unk020f4730 *mgr);
+void SetupShadowDraw(ShadowMgr *mgr);
+void LoadShadowTextures(ShadowMgr *mgr);
+void SetupShadowTexture(ShadowMgr *mgr, ShadowFile *file, s32 sizeClass);
+void DrawQueuedShadows(ShadowMgr *mgr);
 Shadow *InitDefaultShadow(Shadow *shadow);
 
 extern u16 gLastShadowTexture;

@@ -14,7 +14,10 @@ typedef struct ShadowSizeClass {
     /* 10 */ s32 mTexBottom;
 } ShadowSizeClass;
 
-typedef struct Unk020f4730 {
+struct ShadowMgr {
+    ShadowMgr();
+    ~ShadowMgr();
+
     /* 00 */ u8 mHidden;
     /* 01 */ u8 pad_01[0x3];
     /* 04 */ TextureVram mUnk_04[4];
@@ -22,5 +25,5 @@ typedef struct Unk020f4730 {
     /* 84 */ void *mUnk_84[4];
     /* 94 */ struct Shadow *mUnk_94;
     /* 98 */ u8 mUnk_98[0xc];
-} Unk020f4730;
-extern Unk020f4730 *gShadowMgr;
+};
+extern ShadowMgr *gShadowMgr;

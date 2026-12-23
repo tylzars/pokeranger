@@ -8,11 +8,6 @@
 #include "main/code_020346f0.h"
 #include "main/code_020921a4.h"
 
-struct Unk02090d04B {
-    /* 0x00 */ u8 pad_00[0x48];
-    /* 0x48 */ u32 mUnk_48;
-};
-
 void DrawAllYakumonoShadows(MapYakumonoList *list);
 void DrawAllYakumono(MapYakumonoList *list);
 void AnimateAllYakumono(MapYakumonoList *list);

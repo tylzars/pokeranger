@@ -36,6 +36,7 @@
 #include "file_archive_access_7.h"
 #include "main/code_0201a654.h"
 #include "main/code_020b090c.h"
+#include "main/code_02097f4c.h"
 #include "main/code_02003e88.h"
 
 #pragma thumb on
@@ -133,7 +134,7 @@ static char gReaderMapNameDatName[] = "text/map_name.dat";
 static char gReaderMapTextDatName[] = "text/map_text.dat";
 static char gReaderNpcNameDatName[] = "text/npc_name.dat";
 
-static const Unk020df260 gReaderTextFileTable[] = {
+static const TextFileRow gReaderTextFileTable[] = {
     {500, gReaderNpcNameDatName},
     {501, gReaderYakumonoNameDatName},
     {502, gReaderScenarioNameDatName},
@@ -216,7 +217,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     MissionData *missionData;
     char path[64];
     CompressibleFile file;
-    Unk020af688A header;
+    TextFileBuffer header;
     u8 *text;
     s32 g;
     s32 j;
@@ -252,10 +253,10 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     reader->mTextBuffer[1] = 0;
     reader->mTextBuffer[0] = reader->mTextBuffer[1];
     InitFile(&file);
-    header.mUnk_000 = 0;
+    header.mTableSize = 0;
     if (OpenCompressibleFile(&file, path) != 0) {
-        ReadFileData(&file, &header.mUnk_000, 4);
-        ReadFileData(&file, header.mUnk_004, header.mUnk_000);
+        ReadFileData(&file, &header.mTableSize, 4);
+        ReadFileData(&file, header.mOffsets, header.mTableSize);
         isOpened = 1;
     } else {
         isOpened = 0;
@@ -263,12 +264,12 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
     if (isOpened != 0) {
         text = reader->mTextBuffer;
         textId &= 0xffff;
-        j = (header.mUnk_004[textId + 1] - header.mUnk_004[textId]) << 2;
-        SeekFileFromStart(&file, header.mUnk_000 + (header.mUnk_004[textId] << 2) + 4);
+        j = (header.mOffsets[textId + 1] - header.mOffsets[textId]) << 2;
+        SeekFileFromStart(&file, header.mTableSize + (header.mOffsets[textId] << 2) + 4);
         ReadFileData(&file, text, j);
     }
     text = reader->mTextBuffer;
-    header.mUnk_000 = 0;
+    header.mTableSize = 0;
     if (IsReaderFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }

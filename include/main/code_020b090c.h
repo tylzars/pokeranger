@@ -22,14 +22,4 @@ public:
 
 class MessageTextReader;
 
-struct Unk020af688A {
-    /* 000 */ s32 mUnk_000;
-    /* 004 */ u16 mUnk_004[400];
-};
-
-typedef struct Unk020df260 {
-    /* 00 */ s32 mFileId;
-    /* 04 */ const char *mPath;
-} Unk020df260;
-
 u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId);

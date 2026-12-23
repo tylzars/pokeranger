@@ -180,11 +180,6 @@ struct CharacterTableRow {
 
 class Pokemon;
 
-struct Unk0201233cB {
-    /* 0x00 */ s32 mX;
-    /* 0x04 */ s32 mY;
-};
-
 #include "main/code_02002398.h"
 #include "main/code_02014158.h"
 #include "main/code_02090a0c.h"

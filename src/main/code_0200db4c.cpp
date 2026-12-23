@@ -115,7 +115,7 @@ void Player::NopPlayerRide() {}
 
 // TRUE near the screen edge or outside it, else whether the last move hit a wall.
 BOOL Player::IsAtScreenEdgeOrHit() {
-    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
+    ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
     if (screenPos.mX < 8 || screenPos.mY < 8 || screenPos.mX > 248 || screenPos.mY > 184) {
         return TRUE;
     }

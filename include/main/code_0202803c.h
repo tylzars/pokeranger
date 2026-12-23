@@ -61,17 +61,12 @@ struct CaptureNumberMgr {
     /* 0x20 */ CaptureNumber mNumbers[8];
 };
 
-struct Unk0202817c {
-    /* 0x000 */ u8 pad_000[0x4b8];
-    /* 0x4b8 */ PokemonRecord *mRecord;
-};
-
 void ResetCaptureNumbers(CaptureNumberMgr *mgr);
 void ResetCaptureNumber(CaptureNumberMgr *mgr, CaptureNumber *number);
 void SetCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number, u16 color);
 void StartNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number);
 void AdvanceCaptureNumberColor(CaptureNumberMgr *mgr, CaptureNumber *number);
-u8 func_0202817c(Unk0202817c *a);
+u8 func_0202817c(Pokemon *a);
 s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number);
 s32 AdvanceNumberBounce(CaptureNumberMgr *mgr, CaptureNumber *number);
 void DrawCaptureNumbers(CaptureNumberMgr *mgr);

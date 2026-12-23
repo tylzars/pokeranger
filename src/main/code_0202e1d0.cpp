@@ -921,7 +921,7 @@ void Pokemon::UpdateTouchArea() {
     SetVec(&v, x, y, z);
     w = *vfunc_08();
     AddToVec(&v, w);
-    Unk02040018F r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
+    ScreenPoint r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
     TPTarget::mScreenX = r.mX;
     TPTarget::mScreenY = r.mY;
     TPTarget::mTouchDepth = v.z;

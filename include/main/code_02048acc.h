@@ -25,11 +25,6 @@ struct Unk02048accH : public RandomState {
     Unk02048accH();
 };
 
-struct ShadowMgr : public Unk020f4730 {
-    ShadowMgr();
-    ~ShadowMgr();
-};
-
 struct GenePick {
     /* 0x00 */ u16 mPokemonId;
     /* 0x02 */ u16 mWeight;

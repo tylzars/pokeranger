@@ -8,7 +8,7 @@ void SetBillboardPosition(Billboard &billboard, const Vec3 &position) {
     billboard.mBillboardPos.z = position.z;
 }
 
-void ResetBillboardColors(Unk02007010 *billboard) {
+void ResetBillboardColors(Billboard *billboard) {
     billboard->mColor = 0x7fff;
     ResetPaletteBlend(&billboard->mPaletteBlend);
 }

@@ -244,9 +244,9 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     u16 *name = save->mName.mChars;
     s32 i;
     for (i = 0; i < 16; i++) {
-        (&record->mName)[i] = *name++;
+        record->mName[i] = *name++;
     }
-    record->mUnk_004[14] = 0;
+    record->mName[15] = 0;
     record->mPlayerKind = save->mPlayerKind;
     for (i = 0; i < 0x100; i++) {
         record->mVariables[i] = save->mVariables.mValues[i];
@@ -298,7 +298,7 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
 }
 
 void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
-    u16 *name = &record->mName;
+    u16 *name = record->mName;
     s32 i;
     for (i = 0; i < 16; i++) {
         save->mName.mChars[i] = name[i];
@@ -3582,7 +3582,7 @@ GameData::GameData() {
     p->mReviveMax = 1;
     p->mHpMax = 1;
     p->mPokemonMax = 2;
-    p->mName = 0;
+    p->mName[0] = 0;
     for (i = 0; i < 0x100; i++) {
         p->mVariables[i] = 0;
     }

@@ -441,7 +441,7 @@ enum Unk020935ecA { Unk020935ecA_0 = 10000 };
 
 // Volume falls off with the screen distance from the centre
 void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
-    Unk02040018F screenPoint = GetMapScreenPosition(&yakumono->MapAccess::mUnk_00, yakumono->vfunc_08());
+    ScreenPoint screenPoint = GetMapScreenPosition(&yakumono->MapAccess::mUnk_00, yakumono->vfunc_08());
     s32 x = screenPoint.mX - 128;
     s32 y;
     if (x < 0) {

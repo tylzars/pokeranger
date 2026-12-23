@@ -46,7 +46,7 @@ static inline Vec3 GetFacingVector(s32 angle) {
 }
 
 void Player::UpdateSounds() {
-    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
+    ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
     s32 dist = screenPos.mX - 128;
     if (dist < 0) {
         dist = -dist;

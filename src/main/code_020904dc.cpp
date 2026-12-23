@@ -22,7 +22,7 @@
 
 u16 gLastShadowAlpha;
 u16 gLastShadowTexture;
-Unk020f4730 *gShadowMgr;
+ShadowMgr *gShadowMgr;
 
 #define SHADOW_TEX_FIRST_SPAN_S 1
 #define SHADOW_TEX_FIRST_SPAN_T 2
@@ -49,7 +49,7 @@ ShadowMgr::~ShadowMgr() {
     __cxa_vec_cleanup(mUnk_04, 4, 12, (void (*)(void *)) DestructTextureVram);
 }
 
-void DrawQueuedShadows(Unk020f4730 *mgr) {
+void DrawQueuedShadows(ShadowMgr *mgr) {
     u32 i;
     for (i = 0; i < SHADOW_COUNT; i++) {
         if (mgr->mUnk_98[i] == 1) {
@@ -59,7 +59,7 @@ void DrawQueuedShadows(Unk020f4730 *mgr) {
     }
 }
 
-void SetupShadowTexture(Unk020f4730 *mgr, ShadowFile *file, s32 sizeClass) {
+void SetupShadowTexture(ShadowMgr *mgr, ShadowFile *file, s32 sizeClass) {
     ShadowHeader *header;
     TextureVram *texture;
     header = file->mHeader->mRef->mHeader;
@@ -90,7 +90,7 @@ static inline BOOL IsShadowFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-void LoadShadowTextures(Unk020f4730 *mgr) {
+void LoadShadowTextures(ShadowMgr *mgr) {
     DataFile table;
     CompressibleFile file;
     void *data;
@@ -128,7 +128,7 @@ void LoadShadowTextures(Unk020f4730 *mgr) {
     }
 }
 
-void SetupShadowDraw(Unk020f4730 *mgr) {
+void SetupShadowDraw(ShadowMgr *mgr) {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;

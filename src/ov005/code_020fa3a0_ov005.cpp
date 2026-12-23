@@ -1021,9 +1021,9 @@ s32 MenuNameselectInput::UpdateMenu() {
                 u16 *name = mName;
                 PlayerRecord *record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
                 for (j = 0; j < 16; j++) {
-                    (&record->mName)[j] = *name++;
+                    record->mName[j] = *name++;
                 }
-                record->mUnk_004[14] = 0;
+                record->mName[15] = 0;
                 SetNameselectPlayerSDesc(mPlayer, NAMESELECT_PLAYER_DESC_POSE);
                 mKeys.mEnabled = FALSE;
                 mState = NAMESELECT_INPUT_STATE_POSE;

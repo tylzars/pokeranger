@@ -467,7 +467,7 @@ s32 AdvanceOkScale(CaptureNumberMgr *mgr, CaptureNumber *number) {
     return 0x1000;
 }
 
-u8 func_0202817c(Unk0202817c *a) {
+u8 func_0202817c(Pokemon *a) {
     return a->mRecord->mCaptureParams->mLineType;
 }
 

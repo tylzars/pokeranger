@@ -1,3 +1,4 @@
+#include "main/code_0205f2c4.h"
 #include "main/code_02014158.h"
 #include "main/code_0200f410.h"
 #include "main/code_020b20b0.h"
@@ -35,8 +36,8 @@ static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
 // Turns the pad keys or the stylus position into this call's move.
 void PlayerPad::func_v2(Character *a) {
     Character *p = a;
-    Unk0201233cB screenPosCopy;
-    Unk0201233cB screenPos;
+    ScreenPoint screenPosCopy;
+    ScreenPoint screenPos;
     Vec3 direction;
     s32 pressed;
     s32 held;
@@ -49,7 +50,7 @@ void PlayerPad::func_v2(Character *a) {
     Unk02001af4 *keys;
     s32 k;
     Map *map;
-    Unk0201233cB *screenPosPtr;
+    ScreenPoint *screenPosPtr;
     u16 touchY;
     SetVec(&direction, 0, 0, 0);
     pressed = GetPressedKeys(GetPlayerKeyState(this)) & 0x4000;
@@ -105,11 +106,11 @@ void PlayerPad::func_v2(Character *a) {
             screenY = screenY - screenX;
             screenX = (r->x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 0x80;
             screenPos.mX = screenX;
-            screenPosPtr = (Unk0201233cB *) (&screenPos);
+            screenPosPtr = (ScreenPoint *) (&screenPos);
             screenY = screenY + 0x60;
             screenPosPtr->mY = screenY;
-            ((Unk0201233cB *) (&screenPosCopy))->mX = screenX;
-            ((Unk0201233cB *) (&screenPosCopy))->mY = screenY;
+            ((ScreenPoint *) (&screenPosCopy))->mX = screenX;
+            ((ScreenPoint *) (&screenPosCopy))->mY = screenY;
             touchY = gInputMgr->mInput.mTouchY;
             direction.x = gInputMgr->mInput.mTouchX - screenX << 12;
             direction.y = -(touchY - screenY) << 12;

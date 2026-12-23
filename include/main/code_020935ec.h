@@ -41,9 +41,4 @@ void func_020936cc(Yakumono *yakumono, s32 number);
 void func_02093698(Yakumono *yakumono, s32 fadeFrames);
 void SetYakumonoVolumeByDistance(Yakumono *yakumono);
 
-typedef struct Unk020942a0 {
-    /* 000 */ u8 pad_000[0x4f8];
-    /* 4f8 */ s32 mUnk_4f8;
-} Unk020942a0;
-
 BOOL HasYakumonoSegmentChain(Yakumono *yakumono);

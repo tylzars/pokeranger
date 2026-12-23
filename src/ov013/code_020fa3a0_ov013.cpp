@@ -3174,7 +3174,7 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 0x11, 0xd50041));
     mUnk_61b8.mPenX = 100;
     PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-    PrintText(&mUnk_61b8, &g->mName);
+    PrintText(&mUnk_61b8, g->mName);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
     LoadBG0CharSub(mUnk_61b8.mPixels, 0x1ee0, mUnk_61b8.mPixelsSize);
 }
@@ -5218,7 +5218,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                     MIi_CpuClear16(z, mUnk_bc5c, 4);
                     n = gGameData->mRandomPlayerId;
                     g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-                    p = &g->mName;
+                    p = g->mName;
                     for (i = 0; p[i] != 0; i++) {
                         mUnk_bc5c->mUnk_00[i] = p[i];
                     }
@@ -6037,7 +6037,7 @@ void ModeCommu::func_ov013_020fa440() {
     s32 i;
     s32 j;
     PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]];
-    u16 *p = &g->mName;
+    u16 *p = g->mName;
     __clear(b, 20);
     SplitIntoFourDigitGroups(gGameData->mRandomPlayerId, &c, &d);
     for (i = 3; i >= 0; i--) {

@@ -24,8 +24,4 @@ struct AnimList {
     /* 0x04 */ u16 mCount;
 };
 
-struct Unk020021e8 {
-    /* 0x00 */ AnimList *mAnimList;
-};
-
 BOOL SetAnim(AnimPlayer *player, ObjDescEntry *source, s32 animIndex);
