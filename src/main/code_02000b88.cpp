@@ -75,7 +75,7 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
             if (resetArmed != 0) {
                 if (((u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff) & SOFT_RESET_KEYS) ==
                         SOFT_RESET_KEYS &&
-                    IsResetAllowed(system) != 0) {
+                    IsResetAllowed(system) != FALSE) {
                     if (system->mResetCallback != NULL) {
                         system->mResetCallback();
                     }

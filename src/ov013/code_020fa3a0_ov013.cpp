@@ -2047,7 +2047,7 @@ FactoryBase *ModeCommu::UpdateMode() {
     UpdateSubBlend();
     if (mWirelessRunning != 0) {
         UpdateWireless();
-        if (IsWirelessFinished() != 0) {
+        if (IsWirelessFinished() != FALSE) {
             mWirelessRunning = 0;
             mAntennaIcon->SetVisible(FALSE);
         }

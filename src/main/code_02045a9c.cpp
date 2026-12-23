@@ -14,7 +14,7 @@ void UpdateTouch(TPTargetMgr &mgr) {
 }
 
 void DrawTouchDrag(TPTargetMgr &mgr) {
-    if (IsDragVisible(&mgr, 0) != 0) {
+    if (IsDragVisible(&mgr, 0) != FALSE) {
         mgr.DrawDrag(0);
     }
 }

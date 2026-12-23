@@ -1342,7 +1342,7 @@ static inline Map *GetViewedMap(MapMgr *mapMgr) {
     Vec3Result viewPoint = GetCameraLookAt(mapMgr->mMainCamera);
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&viewPoint) != 0) {
+        if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&viewPoint) != FALSE) {
             return mapMgr->mMaps[i];
         }
     }
@@ -3191,7 +3191,7 @@ BOOL ModeField::IsKeepingBestResults(s32 playerIndex) {
     if (player != NULL) {
         return player->IsKeepingBestResults();
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeField::GetTrialScore(s32 playerIndex) {
@@ -4260,7 +4260,7 @@ inline BOOL IsSoloMemberReady(CharacterHandle *handle) {
     if (character->IsHiddenOutOfPlay() != FALSE) {
         return FALSE;
     }
-    if (((Pokemon *) character)->IsClaimed() != 0) {
+    if (((Pokemon *) character)->IsClaimed() != FALSE) {
         return FALSE;
     }
     return TRUE;
@@ -4768,7 +4768,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         canUse = 0;
                     } else if (soloMember->IsHiddenOutOfPlay() != FALSE) {
                         canUse = 0;
-                    } else if (((Pokemon *) soloMember)->IsClaimed() != 0) {
+                    } else if (((Pokemon *) soloMember)->IsClaimed() != FALSE) {
                         canUse = 0;
                     } else {
                         canUse = 1;
@@ -5971,7 +5971,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                         canUse = 0;
                     } else if (candidate->IsHiddenOutOfPlay() != FALSE) {
                         canUse = 0;
-                    } else if (((Pokemon *) candidate)->IsClaimed() != 0) {
+                    } else if (((Pokemon *) candidate)->IsClaimed() != FALSE) {
                         canUse = 0;
                     } else {
                         canUse = 1;
@@ -10197,7 +10197,7 @@ BOOL FieldPlayer::IsKeepingBestResults() {
     if (mTrial != NULL) {
         return mTrial->mKeepsBestResults;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 FieldPlayer::GetTrialScore() {

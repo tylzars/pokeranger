@@ -154,7 +154,7 @@ BOOL CollideLineWithHitAreas(CaptureLine *line) {
                     }
                     hit = TRUE;
                 }
-                if (IsHitEffectKept(area) == 0) {
+                if (IsHitEffectKept(area) == FALSE) {
                     RequestHitAreaRemoval(areas, area);
                 }
             }

@@ -239,7 +239,7 @@ void DrawMapArrows(MapArrows *arrows) {
     s32 rightBits;
     s32 alpha;
     s32 posZ;
-    if (IsMapArrowsHidden(arrows) != 0) {
+    if (IsMapArrowsHidden(arrows) != FALSE) {
         return;
     }
     if (arrows->mAnyShown == 0) {

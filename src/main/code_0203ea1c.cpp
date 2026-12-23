@@ -60,7 +60,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             }
             if (state == POKEMON_STATE_HOP_THEN_RUN || state == POKEMON_STATE_HOP_BACK ||
                 state == POKEMON_STATE_PAUSED) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -70,7 +70,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 time9 += GetHitEffectBonus(source) / 10;
             }
             mStateValue = time9;
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = HIT_KIND_NONE;
@@ -90,7 +90,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 break;
             }
             if (state == 60) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -104,7 +104,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 effectPositionE0 = source->mPos;
                 SpawnEffecte0At(&effectPositionE0);
             }
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = HIT_KIND_NONE;
@@ -124,7 +124,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 break;
             }
             if (state == 61) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -138,7 +138,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 effectPositionD7 = source->mPos;
                 SpawnEffectd7At(&effectPositionD7);
             }
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = HIT_KIND_NONE;
@@ -152,7 +152,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 break;
             }
             if (state == 63) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -165,7 +165,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (source != NULL) {
                 SetEffectc9(TRUE);
             }
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = HIT_KIND_NONE;
@@ -179,7 +179,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 break;
             }
             if (state == 59) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -189,7 +189,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 time6 += GetHitEffectBonus(source) / 10;
             }
             mStateValue = time6;
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             if (source != NULL) {
@@ -208,7 +208,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 break;
             }
             if (GetHitEffectId(source) != 0x157) {
-                if (IsHitEffectKept(source) == 0) {
+                if (IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -239,7 +239,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             }
             StopEffects();
             mStateValue = time4 + GetHitEffectBonus(source) / 10;
-            if (IsHitEffectKept(source) == 0) {
+            if (IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             velocityPointer = &source->mVelocity;
@@ -276,7 +276,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 time13 += GetHitEffectBonus(source) / 10;
             }
             mStateValue = time13;
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             velocityPointer = &mCharacterVelocity;
@@ -293,7 +293,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 break;
             }
             if (state == 64) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -307,7 +307,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 effectPosition152 = source->mPos;
                 SpawnEffect152At(&effectPosition152);
             }
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = HIT_KIND_NONE;
@@ -321,7 +321,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 break;
             }
             if (state == POKEMON_STATE_ORBITING_EFFECT) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     RequestHitEffectFinish(source);
                 }
                 break;
@@ -331,7 +331,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 time7 += GetHitEffectBonus(source) / 10;
             }
             mStateValue = time7;
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = HIT_KIND_NONE;
@@ -366,7 +366,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
                 time += GetHitEffectBonus(source) / 10;
             }
             mStateValue = time;
-            if (source != NULL && IsHitEffectKept(source) == 0) {
+            if (source != NULL && IsHitEffectKept(source) == FALSE) {
                 RequestHitEffectFinish(source);
             }
             mHitKind = HIT_KIND_NONE;
@@ -376,7 +376,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
         default:
             time = GetHitTime(LINE_TYPE_NORMAL);
             if (ignoreHits != 0 || time == 0) {
-                if (source != NULL && IsHitEffectKept(source) == 0) {
+                if (source != NULL && IsHitEffectKept(source) == FALSE) {
                     StopHitEffect(source);
                 }
             } else if (state != POKEMON_STATE_PAUSED && state != POKEMON_STATE_HIT_SPIN) {

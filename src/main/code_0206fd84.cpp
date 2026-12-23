@@ -763,7 +763,7 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, BOOL hasShadow, u8 ena
         mLoaded = 1;
         SetMenuIconEnabled(this, enabled);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -928,8 +928,8 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
                         icon->mState = MENU_ICON_STATE_OPEN;
                     }
                     SetMenuIconAttrBits(icon, 0);
-                    if (icon->mSetIndex == 16 && IsObjParked(&icon->mObj) == 1) {
-                    } else if (IsObjParked(&icon->mObj) == 0) {
+                    if (icon->mSetIndex == 16 && IsObjParked(&icon->mObj) == TRUE) {
+                    } else if (IsObjParked(&icon->mObj) == FALSE) {
                         SetMenuIconCopyParked(icon, 0);
                     }
                     return TRUE;
@@ -1383,9 +1383,9 @@ s32 UpdateMenuIcons(MenuIconGroup *group) {
     s32 firstIndex = 0;
     s32 prevState;
     for (i = 0; i < 9; i++) {
-        if (group->mIcons[i] != 0 && UpdateMenuIconPress(group->mIcons[i]) == 0) {
+        if (group->mIcons[i] != 0 && UpdateMenuIconPress(group->mIcons[i]) == FALSE) {
             prevState = group->mIcons[i]->mState;
-            if (UpdateMenuIcon(group->mIcons[i]) != 0) {
+            if (UpdateMenuIcon(group->mIcons[i]) != FALSE) {
                 s32 k;
                 for (k = firstIndex; k < 9; k++) {
                     if (prevState == group->mIcons[i]->mState) {
@@ -1942,7 +1942,7 @@ void SetSubTextureObjDesc(SubTextureObj *obj, s32 paletteCount) {
 }
 
 void SubTextureObj::AnimateObj() {
-    if (IsObjParked(this) == 0) {
+    if (IsObjParked(this) == FALSE) {
         AdvanceObjAnim(this);
     }
 }
@@ -1972,25 +1972,25 @@ void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY) {
                     scrollBar->UpdateParts(input, touchY);
                     break;
                 case SCROLL_BAR_INPUT_ROW_UP:
-                    if (MoveScrollBarUp(scrollBar, 1) != 0) {
+                    if (MoveScrollBarUp(scrollBar, 1) != FALSE) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
                     }
                     break;
                 case SCROLL_BAR_INPUT_ROW_DOWN:
-                    if (MoveScrollBarDown(scrollBar, 1) != 0) {
+                    if (MoveScrollBarDown(scrollBar, 1) != FALSE) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
                     }
                     break;
                 case SCROLL_BAR_INPUT_PAGE_UP:
-                    if (MoveScrollBarUp(scrollBar, scrollBar->mPageRows) != 0) {
+                    if (MoveScrollBarUp(scrollBar, scrollBar->mPageRows) != FALSE) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
                     }
                     break;
                 case SCROLL_BAR_INPUT_PAGE_DOWN:
-                    if (MoveScrollBarDown(scrollBar, scrollBar->mPageRows) != 0) {
+                    if (MoveScrollBarDown(scrollBar, scrollBar->mPageRows) != FALSE) {
                         scrollBar->UpdateParts(input, touchY);
                         scrollBar->mFgm.Play(SE_ENTER_B);
                     }
@@ -2204,14 +2204,14 @@ void ScrollBarCtrl::RefreshKnob() {
 s32 ScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
-        if (IsPointInTouchArea(mArrows[0], touchX, touchY) != 0) {
+        if (IsPointInTouchArea(mArrows[0], touchX, touchY) != FALSE) {
             return SCROLL_BAR_INPUT_KNOB;
         }
     }
     if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
         (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         for (i = 1; i < 3; i++) {
-            if (IsPointInTouchArea(mArrows[i], touchX, touchY) != 0) {
+            if (IsPointInTouchArea(mArrows[i], touchX, touchY) != FALSE) {
                 mArrowHeld = 1;
                 return i;
             }
@@ -2354,14 +2354,14 @@ void DictionaryScrollBarCtrl::RefreshKnob() {
 s32 DictionaryScrollBarCtrl::GetInput(s32 touchX, s32 touchY) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
-        if (IsPointInTouchArea(mArrows[0], touchX, touchY) != 0) {
+        if (IsPointInTouchArea(mArrows[0], touchX, touchY) != FALSE) {
             return SCROLL_BAR_INPUT_KNOB;
         }
     }
     if ((mArrowHeld == 0 && (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) ||
         (mArrowHeld != 0 && (GetRepeatKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0)) {
         for (i = 1; i < 3; i++) {
-            if (IsPointInTouchArea(mArrows[i], touchX, touchY) != 0) {
+            if (IsPointInTouchArea(mArrows[i], touchX, touchY) != FALSE) {
                 mArrowHeld = 1;
                 return i;
             }
@@ -2764,7 +2764,7 @@ s32 MenuMiniMapFirst::GetMenuPick(s32 x, s32 y) {
 }
 
 s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *menu, s32 x, s32 y) {
-    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
+    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != FALSE) {
         u8 icon;
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = GetTouchedMenuIcon(&menu->mMenuIcons, x, y);
@@ -2902,7 +2902,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
         FreeBlock(mMapIconFile);
     }
     gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         MessageWindow *window = mMessageWindow;
         delete window;
     }
@@ -2942,10 +2942,10 @@ s32 MenuMiniMapBase::UpdateMenu() {
                 break;
             // Waits for the buttons to leave before showing the ones for picking another town.
             case MENU_MINI_MAP_STATE_TOWN_WAIT:
-                if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+                if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                     mState = MENU_MINI_MAP_STATE_TOWN_INPUT;
                     OpenMenuIconSet(29);
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         MessageWindow *window = mMessageWindow;
                         delete window;
                     }
@@ -2988,8 +2988,8 @@ s32 MenuMiniMapBase::UpdateMenu() {
                 break;
             // The result is only given once the buttons are gone.
             case MENU_MINI_MAP_STATE_PICKED:
-                if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-                    if (IsHpGaugeParked(&gMenuMgr->mHpGauge) != 0) {
+                if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
+                    if (IsHpGaugeParked(&gMenuMgr->mHpGauge) != FALSE) {
                         ShowMenuHpGauge(gMenuMgr);
                     }
                     mChoice = mPendingChoice;
@@ -2997,12 +2997,12 @@ s32 MenuMiniMapBase::UpdateMenu() {
                 }
                 break;
             case 6:
-                if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                     MessageWindow *window = mMessageWindow;
                     delete window;
                 }
-                if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-                    if (IsHpGaugeParked(&gMenuMgr->mHpGauge) != 0) {
+                if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
+                    if (IsHpGaugeParked(&gMenuMgr->mHpGauge) != FALSE) {
                         ShowMenuHpGauge(gMenuMgr);
                     }
                 }
@@ -3058,7 +3058,7 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
         // The heading picks one of eight animations of the player's icon.
         SetObjAnim(menu->mMapIconObjs[0],
                    ((0x388c - GetPlayerCharacter(gGameData->mParties)->GetHeading()) / RADIANS_EIGHTH_TURN & 7) + 5);
-        SetObjParked(menu->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == 0);
+        SetObjParked(menu->mMapIconObjs[0], IsCharacterShownOnMap(GetPlayerCharacter(gGameData->mParties)) == FALSE);
         entryCount = 0;
         map = GetPlayerCharacter(gGameData->mParties)->mAccessMap;
         collEntryCount = map->mCollEntryCount;
@@ -3188,7 +3188,7 @@ void LoadMiniMapWazaIcons(MenuMiniMapBase *owner) {
             SetObjPosition(owner->mWazaIconObjs[i * 3 + j], j * 16 + 192, i * 16 + 32);
         }
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -3215,7 +3215,7 @@ void LoadMiniMapIcons(MenuMiniMapBase *owner) {
         owner->mMapIconObjs[i] = new Obj(*owner->mMapIconObjs[0]);
         SetObjPriority(owner->mMapIconObjs[i], 2);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -3237,7 +3237,7 @@ s32 MenuMiniMapBase::GetMenuPick(s32 x, s32 y) {
 }
 
 s32 GetMiniMapIconInput(MenuMiniMapBase *menu, s32 x, s32 y) {
-    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
+    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != FALSE) {
         s32 icon;
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = menu->GetMenuPick(x, y);
@@ -3288,7 +3288,7 @@ MenuMiniMapNormal::~MenuMiniMapNormal() {
 
 void MenuMiniMapNormal::UpdateRadarAnim() {
     if (mRadarAnimPlaying != 0) {
-        if (IsObjAnimFinished(mRadarIconObj) != 0) {
+        if (IsObjAnimFinished(mRadarIconObj) != FALSE) {
             ReleaseRadarAnim();
             mRadarAnimPlaying = 0;
         }
@@ -3356,7 +3356,7 @@ void MenuMiniMapNormal::PrintSummary() {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
         }
@@ -3418,7 +3418,7 @@ void MenuMiniMapNormal::PrintSummary() {
             secondFont->mWidths = (u8 *) AllocBlock(secondSize);
             ReadFileData(&secondFile, secondFont->mWidths, 0);
             DC_FlushRange(secondFont->mWidths, secondSize);
-            if (IsFileOpen(&secondFile) != 0) {
+            if (IsFileOpen(&secondFile) != FALSE) {
                 FS_CloseFile(&secondFile);
             }
         }
@@ -3522,7 +3522,7 @@ s32 MenuMiniMapNormal::PrintList(BOOL forced) {
                 font->mWidths = (u8 *) AllocBlock(size);
                 ReadFileData(&file, font->mWidths, 0);
                 DC_FlushRange(font->mWidths, size);
-                if (IsFileOpen(&file) != 0) {
+                if (IsFileOpen(&file) != FALSE) {
                     FS_CloseFile(&file);
                 }
             }
@@ -3614,7 +3614,7 @@ void MenuMiniMapNormal::StartRadarAnim(s32 row) {
         SetObjParked(mRadarIconObj, FALSE);
         SetObjPosition(mRadarIconObj, 188, row * 16 + 40);
         mRadarAnimPlaying = 1;
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -3702,7 +3702,7 @@ void MenuMiniMapCapture::PrintSummary() {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
         }
@@ -3764,7 +3764,7 @@ void MenuMiniMapCapture::PrintSummary() {
             secondFont->mWidths = (u8 *) AllocBlock(secondSize);
             ReadFileData(&secondFile, secondFont->mWidths, 0);
             DC_FlushRange(secondFont->mWidths, secondSize);
-            if (IsFileOpen(&secondFile) != 0) {
+            if (IsFileOpen(&secondFile) != FALSE) {
                 FS_CloseFile(&secondFile);
             }
         }
@@ -3898,7 +3898,7 @@ MenuPlayerSub::~MenuPlayerSub() {
 void UpdatePlayerSub(MenuPlayerSub *menu) {
     if (menu->mLoaded != 0) {
         if (menu->mCompleteShown == 0) {
-            if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
+            if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != FALSE) {
                 SetObjParked(menu->mCompleteIconObj, FALSE);
                 menu->mCompleteShown = 1;
             }
@@ -3947,7 +3947,7 @@ void LoadPlayerSubBgs(MenuPlayerSub *menu) {
     SetupBg(&menu->mBackBg, bgDesc, 6, 0, 0);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -4023,14 +4023,14 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     SetObjPriority(owner->mCompleteIconObj, 1);
     SetObjPosition(owner->mCompleteIconObj, 234, 46);
     SetObjReverseParts(owner->mCompleteIconObj, TRUE);
-    if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
+    if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != FALSE) {
         SetObjParked(owner->mCompleteIconObj, FALSE);
         owner->mCompleteShown = 1;
     } else {
         SetObjParked(owner->mCompleteIconObj, TRUE);
         owner->mCompleteShown = 0;
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -4231,7 +4231,7 @@ MenuPlayer::~MenuPlayer() {
     if (mSaveTask != 0) {
         delete mSaveTask;
     }
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         MessageWindow *window = mMessageWindow;
         delete window;
     }
@@ -4250,7 +4250,7 @@ s32 MenuPlayer::UpdateMenu() {
             case MENU_PLAYER_STATE_FADE_IN:
                 if (IsMainScreenFadeDone() != FALSE) {
                     if (IsSubScreenFadeDone() != FALSE) {
-                        if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
+                        if (IsAnyMenuIconOpen(&mMenuIcons) != FALSE) {
                             mState = MENU_PLAYER_STATE_INPUT;
                             mPickedIcon = 0;
                         }
@@ -4300,7 +4300,7 @@ s32 MenuPlayer::UpdateMenu() {
                             mState = MENU_PLAYER_STATE_PRESS;
                             break;
                         case MENU_ICON_KIND_RETURN:
-                            if (gModeMgr->StopMenuTint(0) != 0) {
+                            if (gModeMgr->StopMenuTint(0) != FALSE) {
                                 mMenuFgm.Play(SE_CLOSE_A);
                                 FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
                                 ClosePlayerTitleIcon(this);
@@ -4314,7 +4314,7 @@ s32 MenuPlayer::UpdateMenu() {
                 break;
             case MENU_PLAYER_STATE_PRESS:
                 // Once the press is over, fades out the screen or screens that go with the picked menu.
-                if (IsAnyMenuIconPressing(&mMenuIcons) == 0) {
+                if (IsAnyMenuIconPressing(&mMenuIcons) == FALSE) {
                     switch (mPickedIcon) {
                         case MENU_ICON_KIND_MEMO:
                         case MENU_ICON_KIND_MISSION:
@@ -4334,7 +4334,7 @@ s32 MenuPlayer::UpdateMenu() {
                 }
                 break;
             case MENU_PLAYER_STATE_CLOSE:
-                if (IsMenuCloseDone() != 0) {
+                if (IsMenuCloseDone() != FALSE) {
                     switch (mPickedIcon) {
                         case MENU_ICON_KIND_MEMO:
                             return MENU_ID_NOTE;
@@ -4361,7 +4361,7 @@ s32 MenuPlayer::UpdateMenu() {
                 break;
             case MENU_PLAYER_STATE_SAVE_MESSAGE:
                 // The save question gets its yes and no buttons once its text is out.
-                if (IsMessageWindowBusy(6) == 0) {
+                if (IsMessageWindowBusy(6) == FALSE) {
                     mState = MENU_PLAYER_STATE_SAVE_ASK;
                     OpenMenuIcons(&mMenuIcons, 15, mParams.mIconOriginX, mParams.mIconOriginY, 30, 0);
                 }
@@ -4369,7 +4369,7 @@ s32 MenuPlayer::UpdateMenu() {
             case MENU_PLAYER_STATE_SAVE_ASK: {
                 s32 menuPick = GetPlayerIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
                 if (menuPick == 0) {
-                    if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
+                    if (IsAnyMenuIconOpen(&mMenuIcons) != FALSE) {
                         if (mMenuIcons.mOpenTimer == 0) {
                             if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0) {
                                 mParams.mCloseRequested = 1;
@@ -4397,16 +4397,16 @@ s32 MenuPlayer::UpdateMenu() {
                 break;
             }
             case MENU_PLAYER_STATE_SAVE_ACCEPT:
-                if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                     delete mMessageWindow;
                 }
-                if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+                if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                     mSaveTask = new SaveMessageTask(1);
                     mState = MENU_PLAYER_STATE_SAVING;
                 }
                 break;
             case MENU_PLAYER_STATE_SAVING:
-                if (UpdateSaveMessageTask(mSaveTask) == 1) {
+                if (UpdateSaveMessageTask(mSaveTask) == TRUE) {
                     if (mSaveTask != NULL) {
                         delete mSaveTask;
                         mSaveTask = NULL;
@@ -4415,8 +4415,8 @@ s32 MenuPlayer::UpdateMenu() {
                 }
                 break;
             case MENU_PLAYER_STATE_SAVE_CANCEL:
-                if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+                if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                         delete mMessageWindow;
                     }
                     OpenPlayerMenuIcons(this);
@@ -4439,7 +4439,7 @@ void MenuPlayer::StartMenuClose() {
 BOOL MenuPlayer::IsMenuCloseDone() {
     if (IsMainScreenFadeDone() != FALSE) {
         if (IsSubScreenFadeDone() != FALSE) {
-            if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+            if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                 return TRUE;
             }
         }
@@ -4454,7 +4454,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
         enabledKind = MENU_ICON_KIND_POKE;
     }
     if (GetVariable(gMissionState, 0x10006a) != 2) {
-        if (gModeMgr->IsMenuSaveEnabled() == 0) {
+        if (gModeMgr->IsMenuSaveEnabled() == FALSE) {
             gameData = gGameData;
             if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) ==
                 MISSION_ID_NONE) {
@@ -4476,7 +4476,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
             }
         }
     } else {
-        if (gModeMgr->IsMenuSaveEnabled() == 0) {
+        if (gModeMgr->IsMenuSaveEnabled() == FALSE) {
             gameData = gGameData;
             if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) ==
                 MISSION_ID_NONE) {
@@ -4503,7 +4503,7 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
 // Returns the icon picked this frame by touch, or by the A or B button when buttons are on; 0 for none.
 u8 GetPlayerIconInput(MenuPlayer *menu, s32 x, s32 y) {
     u8 icon;
-    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
+    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != FALSE) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = GetTouchedMenuIcon(&menu->mMenuIcons, x, y);
             if (icon != 0) {
@@ -4647,7 +4647,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     // A place's icon is shown once the play statistics have an entry for it.
     for (i = 0; i < 29; i++) {
         s32 iconIndex = gMapStatIconIndices[i];
-        if (IsObjParked(mMapIconObjs[iconIndex]) == 1) {
+        if (IsObjParked(mMapIconObjs[iconIndex]) == TRUE) {
             if (GetStatEntry(gPlayStats, 0x41000000, i) != 0) {
                 SetObjParked(mMapIconObjs[iconIndex], FALSE);
             }
@@ -4717,7 +4717,7 @@ void MenuNoteBase::PrintPlaceName() {
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, 0);
             DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
         }
@@ -4756,7 +4756,7 @@ MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile
     SetBgScreenMap(&mToumeiBg, &mToumeiScreenMap[2]);
     InitBg(&mToumeiBg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mToumeiBg, bgDesc, 1, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[MENU_ICON_KIND_MEMO].mFileName);
@@ -4785,7 +4785,7 @@ s32 MenuNote::UpdateMenu() {
     switch (mState) {
         case MENU_NOTE_STATE_FADE_IN:
             if (IsSubScreenFadeDone() != FALSE) {
-                if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
+                if (IsAnyMenuIconOpen(&mMenuIcons) != FALSE) {
                     mState = MENU_NOTE_STATE_INPUT;
                     mPickedIcon = 0;
                 }
@@ -4859,7 +4859,7 @@ s32 MenuNote::UpdateMenu() {
             }
             break;
         case MENU_NOTE_STATE_CLOSE:
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 switch (mPickedIcon) {
                     case MENU_ICON_KIND_MISSION:
                     case MENU_ICON_KIND_JITEN:
@@ -4882,7 +4882,7 @@ void MenuNote::StartMenuClose() {
 BOOL MenuNote::IsMenuCloseDone() {
     if (IsMainScreenFadeDone() != FALSE) {
         if (IsSubScreenFadeDone() != FALSE) {
-            if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+            if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                 return TRUE;
             }
         }
@@ -4986,7 +4986,7 @@ void MenuMissionQuestBase::StartMenuClose() {
 BOOL MenuMissionQuestBase::IsMenuCloseDone() {
     if (IsMainScreenFadeDone() != FALSE) {
         if (IsSubScreenFadeDone() != FALSE) {
-            if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+            if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                 return TRUE;
             }
         }
@@ -5231,7 +5231,7 @@ void MenuMissionQuestBase::SetMissionBaseObjsParked(BOOL parked) {
 }
 
 s32 MenuMissionQuestBase::GetMissionBaseIconInput(u16 x, u16 y) {
-    if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
+    if (IsAnyMenuIconOpen(&mMenuIcons) != FALSE) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             s32 icon = GetMenuPick(x, y);
             if (icon != 0) {
@@ -5304,7 +5304,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
 
 MenuMission::~MenuMission() {
     MessageWindow *window;
-    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
         window = mMessageWindow;
         delete window;
     }
@@ -5317,8 +5317,8 @@ s32 MenuMission::UpdateScreen() {
     MessageWindow *window;
     switch (mState) {
         case MENU_MISSION_STATE_OPEN:
-            if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
-                if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+            if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
+                if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                     window = mMessageWindow;
                     delete window;
                 }
@@ -5335,7 +5335,7 @@ s32 MenuMission::UpdateScreen() {
                 }
             }
             if (IsSubScreenFadeDone() != FALSE) {
-                if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
+                if (IsAnyMenuIconOpen(&mMenuIcons) != FALSE) {
                     mState = MENU_MISSION_STATE_INPUT;
                 }
             }
@@ -5369,13 +5369,13 @@ s32 MenuMission::UpdateScreen() {
             }
             break;
         case MENU_MISSION_STATE_RESTART_PRESS:
-            if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+            if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                 mState = MENU_MISSION_STATE_RESTART_MESSAGE;
                 mMessageWindow = ShowMessageWithArgs(6, 0x12e0008, 0, 0, 0, 0);
             }
             break;
         case MENU_MISSION_STATE_RESTART_MESSAGE:
-            if (IsMessageWindowBusy(6) == 0) {
+            if (IsMessageWindowBusy(6) == FALSE) {
                 OpenMenuIcons(&mMenuIcons, 15, 128, 96, 30, 0);
                 mState = MENU_MISSION_STATE_RESTART_ASK;
             }
@@ -5401,13 +5401,13 @@ s32 MenuMission::UpdateScreen() {
             }
             break;
         case MENU_MISSION_STATE_RESTART:
-            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != FALSE) {
                 window = mMessageWindow;
                 delete window;
             }
             break;
         case MENU_MISSION_STATE_CLOSE:
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 return MENU_ID_PLAYER;
             }
             break;
@@ -5627,7 +5627,7 @@ static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32
             font->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, font->mWidths, widthMaxSize);
             DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
         }
@@ -5709,13 +5709,13 @@ s32 MenuRankingBase::UpdateMenu() {
 
 void MenuRankingBase::StartMenuClose() {
     FadeOutMenuScreens(this, FALSE, TRUE, 10, FALSE);
-    if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+    if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
         CloseMenuIcons(&mMenuIcons, 0, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
     }
 }
 
 BOOL MenuRankingBase::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadeDone() != FALSE && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadeDone() != FALSE && IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -5733,7 +5733,7 @@ void MenuRankingBase::OpenMenuIconSet(s32 setIndex) {
 }
 
 s32 MenuRankingBase::GetRankingIconInput(u16 x, u16 y) {
-    if (IsAnyMenuIconOpen(&mMenuIcons) != 0) {
+    if (IsAnyMenuIconOpen(&mMenuIcons) != FALSE) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             s32 icon = GetMenuPick(x, y);
             if (icon != 0) {
@@ -5932,7 +5932,7 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
             }
             break;
         case MENU_SET_UP_INPUT_STEP_CLOSE:
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 return mReturnMenuId;
             }
             break;
@@ -6134,7 +6134,7 @@ void MenuSetUpBase::CreateButtons() {
             SetObjPosition(mMarkObjs[i], 21, i * 34 + 59);
         }
         PrintButtonLabels();
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -6162,7 +6162,7 @@ s32 MenuSetUpBase::GetMenuPick(s32 x, s32 y) {
     s32 i;
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
         for (i = 0; i < 5; i++) {
-            if (IsPointInTouchArea(&mButtonObjs[i]->mCursorObj, x, y) != 0) {
+            if (IsPointInTouchArea(&mButtonObjs[i]->mCursorObj, x, y) != FALSE) {
                 return i;
             }
         }
@@ -6206,7 +6206,7 @@ void MenuSetUp::SetupHandleBg() {
     SetBgScreenMap(&mCreateBg, mScreenMap);
     InitBg(&mCreateBg, mBgIndex, 0x2200, 64, 0x800);
     SetupBg(&mCreateBg, mBgDesc, mBgIndex, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -6255,7 +6255,7 @@ void MenuSetUp::LoadSetUpBgs() {
     ActivateBgHandle(*this);
     QueueMessageWindowStyleSample();
     CreateButtons();
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -6310,7 +6310,7 @@ void MenuSetUpSub::LoadSetUpSubBgs() {
     SetupBg(&mCreateBg, mBgDesc, mBgIndex, 0, 0);
     QueueMessageWindowStyleSample();
     CreateButtons();
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -6344,16 +6344,16 @@ BOOL LoadZukanList(ZukanList *list, s32 menuId) {
             for (i = 1; i < 214; i++) {
                 // Entries only seen and entries captured both count as seen.
                 if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                         list->mPokemonEntries[i].mSpeciesNo) == 1) {
+                                         list->mPokemonEntries[i].mSpeciesNo) == TRUE) {
                     list->mSeenCount++;
                 }
                 if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                         list->mPokemonEntries[i].mSpeciesNo) == 1) {
+                                         list->mPokemonEntries[i].mSpeciesNo) == TRUE) {
                     list->mCapturedCount++;
                     list->mSeenCount++;
                 }
             }
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
             return TRUE;
@@ -6372,21 +6372,21 @@ BOOL LoadZukanList(ZukanList *list, s32 menuId) {
             list->mCapturedCount = 0;
             for (i = 1; i < 47; i++) {
                 if (IsYakumonoEntrySeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                        list->mYakumonoEntries[i].mYakumonoId) == 1) {
+                                        list->mYakumonoEntries[i].mYakumonoId) == TRUE) {
                     list->mSeenCount++;
                 }
                 if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                           list->mYakumonoEntries[i].mYakumonoId) == 1) {
+                                           list->mYakumonoEntries[i].mYakumonoId) == TRUE) {
                     list->mCapturedCount++;
                 }
             }
-            if (IsFileOpen(&file) != 0) {
+            if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
             }
             return TRUE;
         }
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
     return FALSE;
@@ -6459,7 +6459,7 @@ void MenuPokemonBase::StartMenuClose() {
 }
 
 BOOL MenuPokemonBase::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadedOut() != 0) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadedOut() != FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -6735,7 +6735,7 @@ s32 MenuPokemon::UpdateScreen() {
             }
             break;
         case MENU_POKEMON_STATE_CLOSE:
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 if (mMenuId == MENU_ID_POKEMON_FROM_CAPTURE) {
                     gModeMgr->func_v80(0);
                 }
@@ -6785,7 +6785,7 @@ void MenuPokemon::LoadBgs() {
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 128, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -6818,7 +6818,7 @@ void MenuPokemon::PrintProfile() {
     text = GetKindText(gMessageTextMgr, 22, 0xd40079);
     PrintText(&mTextPrinter, text);
     mTextPrinter.mPenX = 75;
-    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         EnumInt typeSpecies = (EnumInt) mSpecies;
         text = GetKindText(gMessageTextMgr, 22,
@@ -6836,7 +6836,7 @@ void MenuPokemon::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40075);
     PrintText(&mTextPrinter, text);
-    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 ||
+    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE ||
         mParams.mDetailsHidden == 1) {
         mTextPrinter.mPenX = 75;
         text = GetKindText(gMessageTextMgr, 22, 0xd40070);
@@ -6856,7 +6856,7 @@ void MenuPokemon::PrintProfile() {
     text = GetKindText(gMessageTextMgr, 22, 0xd40076);
     PrintText(&mTextPrinter, text);
     mTextPrinter.mPenX = 75;
-    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         EnumInt lineTypeSpecies = (EnumInt) mSpecies;
         AppendMenuMessageAt(
@@ -6942,7 +6942,7 @@ void MenuPokemon::PrintDescription() {
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         text = GetKindText(gMessageTextMgr, 20, mSpeciesNo);
     } else {
@@ -7015,7 +7015,7 @@ void MenuPokemon::SetupWazaIcons() {
         animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[mSpecies].mRecord->mFieldParams->mWazaKind);
     }
     if (animId != -1 && mParams.mDetailsHidden == 0 &&
-        IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
+        IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE) {
         iconCount = GetWazaIconCount(gPokemonDataTable, mSpecies);
         parked = 0;
         for (j = 0; j < 3; j++) {
@@ -7033,7 +7033,7 @@ void MenuPokemon::SetupWazaIcons() {
             SetObjParked(mWazaIconObjs[j], TRUE);
         }
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -7065,7 +7065,7 @@ void LoadPartyCountObjs(MenuPokemon *owner) {
     SetObjAnim(owner->mCountObjs[3], 10);
     SetObjPosition(owner->mCountObjs[4], 59, 37);
     SetObjAnim(owner->mCountObjs[4], 11);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -7247,7 +7247,7 @@ void MenuPokemonTap::StartMenuClose() {
 }
 
 BOOL MenuPokemonTap::IsMenuCloseDone() {
-    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadedOut() != 0 && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+    if (IsMainScreenFadeDone() != FALSE && IsSubScreenFadedOut() != FALSE && IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -7272,13 +7272,13 @@ s32 MenuPokemonTap::UpdateScreen() {
     s32 iconKind;
     switch (mState) {
         case MENU_POKEMON_TAP_STATE_IDLE:
-            if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+            if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                 mChoiceOpen = 0;
             }
             break;
         case MENU_POKEMON_TAP_STATE_CHOOSE:
             if (IsSubScreenFadeDone() != FALSE) {
-                if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+                if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                     OpenMenuIcons(&mMenuIcons, 15, mParams.mIconOriginX, mParams.mIconOriginY, 30, 0);
                 } else {
                     iconKind = GetPokemonTapIconInput(this, gInputMgr->mInput.mTouchX, gInputMgr->mInput.mTouchY);
@@ -7306,13 +7306,13 @@ s32 MenuPokemonTap::UpdateScreen() {
             }
             break;
         case MENU_POKEMON_TAP_STATE_CHOSEN:
-            if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+            if (IsAnyMenuIconUsed(&mMenuIcons) == FALSE) {
                 mChoiceOpen = 0;
                 mState = MENU_POKEMON_TAP_STATE_CLOSE;
             }
             break;
         case MENU_POKEMON_TAP_STATE_CLOSE:
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 mParams.mTitleIconX = 24;
                 mParams.mTitleIconY = -32;
                 return MENU_ID_MINI_MAP;
@@ -7360,7 +7360,7 @@ void MenuPokemonTap::LoadBgs() {
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -7397,7 +7397,7 @@ void MenuPokemonTap::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40079));
     mTextPrinter.mPenX = 75;
-    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         species = (EnumInt) mSpecies;
         PrintText(&mTextPrinter,
@@ -7413,7 +7413,7 @@ void MenuPokemonTap::PrintProfile() {
     SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x200);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40075));
-    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 ||
+    if (IsZukanEntrySeenOnly(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE ||
         mParams.mDetailsHidden == 1) {
         mTextPrinter.mPenX = 75;
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
@@ -7432,7 +7432,7 @@ void MenuPokemonTap::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
     mTextPrinter.mPenX = 75;
-    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         species = (EnumInt) mSpecies;
         AppendMenuMessageAt(0, textBuffer,
@@ -7488,7 +7488,7 @@ void MenuPokemonTap::PrintDescription() {
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1 &&
+    if (IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE &&
         mParams.mDetailsHidden == 0) {
         text = GetKindText(gMessageTextMgr, 20, mSpeciesNo);
     } else {
@@ -7544,7 +7544,7 @@ void MenuPokemonTap::SetupWazaIcons() {
     EnumInt species = (EnumInt) mSpecies;
     animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
     if (animId != -1 && mParams.mDetailsHidden == 0 &&
-        IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == 1) {
+        IsZukanEntryCaptured(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mSpeciesNo) == TRUE) {
         iconCount = GetWazaIconCount(gPokemonDataTable, mSpecies);
         for (i = 0; i < 3; i++) {
             if (i < iconCount) {
@@ -7575,7 +7575,7 @@ void MenuPokemonTap::SetupWazaIcons() {
         SetObjPosition(mNoPictureIconObj, 0, 210);
         SetObjParked(mNoPictureIconObj, TRUE);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -7736,7 +7736,7 @@ void MenuPokemonNewEntry::LoadBgs() {
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -7906,7 +7906,7 @@ void MenuPokemonNewEntry::SetupWazaIcons() {
             SetObjParked(mWazaIconObjs[i], TRUE);
         }
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -8002,7 +8002,7 @@ void MenuYakumono::LoadBgs() {
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
     SetupBg(&mBackBg, bgDesc, 6, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -8168,14 +8168,14 @@ void MenuYakumono::SetupWazaIcons() {
             }
         }
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
 
 // Returns the icon picked this frame by touch, or by the A or B button when buttons are on; -1 for none.
 s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y) {
-    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != 0) {
+    if (IsAnyMenuIconOpen(&menu->mMenuIcons) != FALSE) {
         u8 icon;
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             icon = GetTouchedMenuIcon(&menu->mMenuIcons, x, y);
@@ -8282,7 +8282,7 @@ MenuFile::MenuFile(const MenuParams &params)
     AddStat(gPlayStats, 0x1100000f, 1);
     StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 18, 3, 127);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -8393,7 +8393,7 @@ s32 MenuFile::UpdateMenu() {
             PlaceDetailObjs();
             UpdatePageState();
             if (mClosePending == 1) {
-                if (IsMenuCloseDone() != 0) {
+                if (IsMenuCloseDone() != FALSE) {
                     mParams.mTitleIconX = 24;
                     mParams.mTitleIconY = -32;
                     return MENU_ID_PLAYER;
@@ -8427,7 +8427,7 @@ s32 MenuFile::GetMenuPick(s32 x, s32 y) {
                     return 0;
                 }
                 if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-                    if (IsPointInTouchArea(&mPageButtons[i]->mObj, x, y) != 0) {
+                    if (IsPointInTouchArea(&mPageButtons[i]->mObj, x, y) != FALSE) {
                         return i;
                     }
                 } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_START) {
@@ -8464,7 +8464,7 @@ void MenuFile::SetupHandleBg() {
     InitBg(&mListBg, 2, 0x2c00, 32, 0x800);
     SetupBg(&mListBg, bgDesc, 2, 0, 0);
     gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 3);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -8657,7 +8657,7 @@ void MenuFile::LoadFileScreen() {
         }
     }
     RefreshFileListMarks();
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -10031,13 +10031,13 @@ void MenuFile::RefreshFileListMarks() {
         if (16 - mListScrollX >= 0) {
             entryNo = mListEntries[mScroll + i];
             if (mListKind < 11) {
-                if (entryNo != 0 && IsFilePokemonCaptured(entryNo) != 0) {
+                if (entryNo != 0 && IsFilePokemonCaptured(entryNo) != FALSE) {
                     SetObjParked(mCheckObjs[i], parked);
                 } else {
                     SetObjParked(mCheckObjs[i], TRUE);
                 }
             } else {
-                if (entryNo != 0 && IsFileYakumonoReactionSeen(entryNo) != 0) {
+                if (entryNo != 0 && IsFileYakumonoReactionSeen(entryNo) != FALSE) {
                     SetObjParked(mCheckObjs[i], parked);
                 } else {
                     SetObjParked(mCheckObjs[i], TRUE);
@@ -10209,7 +10209,7 @@ void MenuFile::PrintFileRows() {
                 PokemonZukanEntry pokemonEntry = mListData.mPokemonEntries[entryNo];
                 if (entryNo != 0) {
                     length = BuildFileEntryNumber(textBuffer, entryNo);
-                    if (IsFilePokemonSeenOnly(entryNo) != 0 || IsFilePokemonCaptured(entryNo) != 0) {
+                    if (IsFilePokemonSeenOnly(entryNo) != FALSE || IsFilePokemonCaptured(entryNo) != FALSE) {
                         if (pokemonEntry.mSpeciesNo == SPECIES_NO_DEOXYS_N) {
                             name = GetPokemonName(gMessageTextMgr, pokemonEntry.mSpeciesNo, mDeoxysForm);
                         } else {
@@ -10314,7 +10314,7 @@ void MenuFile::OpenFileList(s32 menuId) {
     if (mListData.mHoldsPokemonList == 0 && menuId == 10) {
         mDetailPage = 0;
     }
-    if (LoadZukanList(&mListData, menuId) != 0) {
+    if (LoadZukanList(&mListData, menuId) != FALSE) {
         mUnk_81ae = 1;
     }
     BuildFileList();
@@ -10394,7 +10394,7 @@ void MenuFile::BuildFileList() {
             break;
     }
     FreeBlock(buffer);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -10447,7 +10447,7 @@ void MenuFile::BuildPokemonList(ZukanSortRow *sortRows) {
                 while (k < 214) {
                     k = k + 1;
                     if (seenRemaining != 0) {
-                        if (IsFilePokemonSeenOnly(k) != 0 || IsFilePokemonCaptured(k) != 0) {
+                        if (IsFilePokemonSeenOnly(k) != FALSE || IsFilePokemonCaptured(k) != FALSE) {
                             seenRemaining = seenRemaining - 1;
                         }
                         mListEntries[j] = k;
@@ -10465,7 +10465,7 @@ void MenuFile::BuildPokemonList(ZukanSortRow *sortRows) {
                 while (k <= 214) {
                     entry = GetSortedFileEntry(sortRows, k);
                     k = k + 1;
-                    if (IsFilePokemonSeenOnly(entry) != 0 || IsFilePokemonCaptured(entry) != 0) {
+                    if (IsFilePokemonSeenOnly(entry) != FALSE || IsFilePokemonCaptured(entry) != FALSE) {
                         mListEntries[j] = entry;
                         mListCount = mListCount + 1;
                         break;
@@ -10488,7 +10488,7 @@ void MenuFile::BuildPokemonGroupList(ZukanSortRow *sortRows) {
             entry = GetSortedFileEntry(sortRows, k);
             k = k + 1;
             if (entry != 0) {
-                if (IsFilePokemonSeenOnly(entry) != 0 || IsFilePokemonCaptured(entry) != 0) {
+                if (IsFilePokemonSeenOnly(entry) != FALSE || IsFilePokemonCaptured(entry) != FALSE) {
                     mListEntries[j] = entry;
                     mListCount = mListCount + 1;
                     break;
@@ -10512,7 +10512,7 @@ void MenuFile::BuildListKind8(ZukanSortRow *sortRows) {
             entry = GetSortedFileEntry(sortRows, k);
             k = k + 1;
             if (entry != 0) {
-                if (IsFilePokemonCaptured(entry) != 0) {
+                if (IsFilePokemonCaptured(entry) != FALSE) {
                     mListEntries[j] = entry;
                     mListCount = mListCount + 1;
                     break;
@@ -10536,7 +10536,7 @@ void MenuFile::BuildListKind9(ZukanSortRow *sortRows) {
             entry = GetSortedFileEntry(sortRows, k);
             k = k + 1;
             if (entry != 0) {
-                if (IsFilePokemonCaptured(entry) != 0) {
+                if (IsFilePokemonCaptured(entry) != FALSE) {
                     mListEntries[j] = entry;
                     mListCount = mListCount + 1;
                     break;
@@ -10564,7 +10564,7 @@ void MenuFile::BuildPokemonTypeList() {
             k = k + 1;
             PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[k];
             if ((zukanEntry.mTypeIndex == typeIndex || zukanEntry.mSecondTypeIndex == typeIndex) &&
-                IsFilePokemonCaptured(k) != 0) {
+                IsFilePokemonCaptured(k) != FALSE) {
                 mListEntries[j] = k;
                 mListCount = mListCount + 1;
                 break;
@@ -10592,7 +10592,7 @@ void MenuFile::BuildPokemonLineTypeList() {
                 k = k + 1;
                 PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[k];
                 if ((zukanEntry.mSpecies == SPECIES_PLUSLE_PARTNER || zukanEntry.mSpecies == SPECIES_MINUN_PARTNER) &&
-                    IsFilePokemonCaptured(k) != 0) {
+                    IsFilePokemonCaptured(k) != FALSE) {
                     mListEntries[j] = k;
                     mListCount = mListCount + 1;
                     break;
@@ -10609,7 +10609,7 @@ void MenuFile::BuildPokemonLineTypeList() {
                 PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[k];
                 if (zukanEntry.mSpecies != 0 &&
                     lineType == gPokemonDataTable->mEntries[zukanEntry.mSpecies].mRecord->mCaptureParams->mLineType &&
-                    IsFilePokemonCaptured(k) != 0) {
+                    IsFilePokemonCaptured(k) != FALSE) {
                     mListEntries[j] = k;
                     mListCount = mListCount + 1;
                     break;
@@ -10686,7 +10686,7 @@ void MenuFile::BuildPokemonWazaList() {
             PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[k];
             if (zukanEntry.mSpecies != 0 &&
                 wazaKind == gPokemonDataTable->mEntries[zukanEntry.mSpecies].mRecord->mFieldParams->mWazaKind &&
-                IsFilePokemonCaptured(k) != 0) {
+                IsFilePokemonCaptured(k) != FALSE) {
                 mListEntries[j] = k;
                 mListCount = mListCount + 1;
                 break;
@@ -10707,7 +10707,7 @@ void MenuFile::BuildListKind10(ZukanSortRow *sortRows) {
             entry = GetSortedFileEntry(sortRows, k);
             k = k + 1;
             if (entry != 0) {
-                if (IsFilePokemonSeenOnly(entry) != 0 || IsFilePokemonCaptured(entry) != 0) {
+                if (IsFilePokemonSeenOnly(entry) != FALSE || IsFilePokemonCaptured(entry) != FALSE) {
                     mListEntries[j] = entry;
                     mListCount = mListCount + 1;
                     break;
@@ -10729,7 +10729,7 @@ void MenuFile::BuildYakumonoList() {
     for (; j < 46; j++) {
         while (k < 46) {
             k = k + 1;
-            if (IsFileYakumonoSeen(k) != 0 || IsFileYakumonoReactionSeen(k) != 0) {
+            if (IsFileYakumonoSeen(k) != FALSE || IsFileYakumonoReactionSeen(k) != FALSE) {
                 mListEntries[j] = k;
                 *listCount = *listCount + 1;
                 break;
@@ -10750,7 +10750,7 @@ void MenuFile::BuildYakumonoGroupList(ZukanSortRow *sortRows) {
             entry = GetSortedFileEntry(sortRows, k);
             k = k + 1;
             if (entry != 0) {
-                if (IsFileYakumonoSeen(entry) != 0 || IsFileYakumonoReactionSeen(entry) != 0) {
+                if (IsFileYakumonoSeen(entry) != FALSE || IsFileYakumonoReactionSeen(entry) != FALSE) {
                     mListEntries[j] = entry;
                     mListCount = mListCount + 1;
                     break;
@@ -10817,7 +10817,7 @@ void MenuFile::BuildYakumonoWazaList() {
                                         ->mRequirements[requirementIndex]
                                         .mRequiredAmounts[amountIndex]
                                         .mId) {
-                        if (IsFileYakumonoSeen(k) != 0 || IsFileYakumonoReactionSeen(k) != 0) {
+                        if (IsFileYakumonoSeen(k) != FALSE || IsFileYakumonoReactionSeen(k) != FALSE) {
                             mListEntries[j] = k;
                             mListCount = mListCount + 1;
                         }
@@ -10845,7 +10845,7 @@ void MenuFile::BuildListKind16(ZukanSortRow *sortRows) {
             entry = GetSortedFileEntry(sortRows, k);
             k = k + 1;
             if (entry != 0) {
-                if (IsFileYakumonoReactionSeen(entry) != 0) {
+                if (IsFileYakumonoReactionSeen(entry) != FALSE) {
                     mListEntries[j] = entry;
                     mListCount = mListCount + 1;
                     break;
@@ -10869,7 +10869,7 @@ void MenuFile::BuildListKind17(ZukanSortRow *sortRows) {
             entry = GetSortedFileEntry(sortRows, k);
             k = k + 1;
             if (entry != 0) {
-                if (IsFileYakumonoReactionSeen(entry) != 0) {
+                if (IsFileYakumonoReactionSeen(entry) != FALSE) {
                     mListEntries[j] = entry;
                     mListCount = mListCount + 1;
                     break;
@@ -10935,7 +10935,7 @@ BOOL MenuFile::IsFileYakumonoSeen(s32 entry) {
 BOOL MenuFile::IsFileYakumonoReactionSeen(s32 entry) {
     YakumonoZukanEntry zukanEntry = mListData.mYakumonoEntries[entry];
     if (IsYakumonoReactionSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                               zukanEntry.mYakumonoId) == 1) {
+                               zukanEntry.mYakumonoId) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -10977,7 +10977,7 @@ void MenuFile::LoadFileDetailBg() {
         chars->mSize = 0x1060;
     }
     SetupBg(&mDetailBg, bgDesc, 5, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -11009,7 +11009,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mTextPrinter, 2, 0);
         SetTextSpacing(&mTextPrinter, 0, 3);
-        if (IsFilePokemonCaptured(entry) == 0) {
+        if (IsFilePokemonCaptured(entry) == FALSE) {
             textPos = AppendMenuMessageAt(0, textBuffer, 0xd40070, 0);
         } else {
             textPos = AppendTextAt(0, textBuffer,
@@ -11028,7 +11028,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         ClearTextBuffer(&mTextPrinter);
         text = GetKindText(gMessageTextMgr, 22, 0xd40077);
         PrintText(&mTextPrinter, text);
-        if (IsFilePokemonCaptured(entry) == 0) {
+        if (IsFilePokemonCaptured(entry) == FALSE) {
             AppendMenuMessageAt(0, textBuffer, 0xd40070, 1);
         } else {
             u16 totalHundredths = zukanEntry.mHeight;
@@ -11046,7 +11046,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         ClearTextBuffer(&mTextPrinter);
         text = GetKindText(gMessageTextMgr, 22, 0xd40078);
         PrintText(&mTextPrinter, text);
-        if (IsFilePokemonCaptured(entry) == 0) {
+        if (IsFilePokemonCaptured(entry) == FALSE) {
             textPos = AppendMenuMessageAt(0, textBuffer, 0xd40070, 0);
         } else {
             u16 totalTenths = zukanEntry.mWeight;
@@ -11064,7 +11064,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         text = GetKindText(gMessageTextMgr, 22, 0xd40074);
         PrintText(&mTextPrinter, text);
         mTextPrinter.mPenX = 40;
-        if (IsFilePokemonCaptured(entry) == 0) {
+        if (IsFilePokemonCaptured(entry) == FALSE) {
             AppendMenuMessageAt(0, textBuffer, 0xd40070, 1);
             PrintText(&mTextPrinter, textBuffer);
         } else {
@@ -11106,7 +11106,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         text = GetKindText(gMessageTextMgr, 22, 0xd40079);
         PrintText(&mTextPrinter, text);
         mTextPrinter.mPenX = 75;
-        if (IsFilePokemonCaptured(entry) == 0) {
+        if (IsFilePokemonCaptured(entry) == FALSE) {
             text = GetKindText(gMessageTextMgr, 22, 0xd40070);
             PrintText(&mTextPrinter, text);
         } else {
@@ -11120,7 +11120,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         ClearTextBuffer(&mTextPrinter);
         text = GetKindText(gMessageTextMgr, 22, 0xd40075);
         PrintText(&mTextPrinter, text);
-        if (IsFilePokemonCaptured(entry) == 0) {
+        if (IsFilePokemonCaptured(entry) == FALSE) {
             mTextPrinter.mPenX = 75;
             text = GetKindText(gMessageTextMgr, 22, 0xd40070);
             PrintText(&mTextPrinter, text);
@@ -11135,7 +11135,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         ClearTextBuffer(&mTextPrinter);
         text = GetKindText(gMessageTextMgr, 22, 0xd40076);
         PrintText(&mTextPrinter, text);
-        if (IsFilePokemonCaptured(entry) == 0) {
+        if (IsFilePokemonCaptured(entry) == FALSE) {
             AppendMenuMessageAt(0, textBuffer, 0xd40070, 1);
         } else if (zukanEntry.mSpecies != 0) {
             AppendMenuMessageAt(
@@ -11153,7 +11153,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     }
     SetTextBuffer(&mTextPrinter, 10, 2, &mDetailTextPixels);
     ClearTextBuffer(&mTextPrinter);
-    if (IsFilePokemonSeenOnly(entry) != 0 || IsFilePokemonCaptured(entry) != 0) {
+    if (IsFilePokemonSeenOnly(entry) != FALSE || IsFilePokemonCaptured(entry) != FALSE) {
         if (speciesNo == SPECIES_NO_DEOXYS_N) {
             PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, speciesNo, mDeoxysForm));
         } else {
@@ -11176,7 +11176,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     pixels = mTextPrinter.mPixels;
     LoadBG0CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 28, 5, &mDetailTextPixels);
-    if (IsFilePokemonCaptured(entry) == 0) {
+    if (IsFilePokemonCaptured(entry) == FALSE) {
         text = GetKindText(gMessageTextMgr, 22, 0xd40070);
     } else {
         text = GetKindText(gMessageTextMgr, 20, speciesNo);
@@ -11348,7 +11348,7 @@ void MenuFile::ShowSelectedPicture() {
     PokemonZukanEntry zukanEntry = mListData.mPokemonEntries[entry];
     EnumInt species = (EnumInt) zukanEntry.mSpecies;
     u16 speciesNo = zukanEntry.mSpeciesNo;
-    if (species != 0 && (IsFilePokemonSeenOnly(entry) != 0 || IsFilePokemonCaptured(entry) != 0)) {
+    if (species != 0 && (IsFilePokemonSeenOnly(entry) != FALSE || IsFilePokemonCaptured(entry) != FALSE)) {
         if (speciesNo == SPECIES_NO_DEOXYS_N) {
             ShowMenuDeoxysPicture(gMenuMgr, mDeoxysForm);
             mDeoxysForm = mDeoxysForm + 1;
@@ -11379,7 +11379,7 @@ void MenuFile::ShowSelectedWazaIcons() {
             animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
             iconCount = GetWazaIconCount(gPokemonDataTable, species);
             if (animId != -1) {
-                if (IsFilePokemonCaptured(entry) == 1) {
+                if (IsFilePokemonCaptured(entry) == TRUE) {
                     parked = 0;
                     for (i = 0; i < iconCount; i++) {
                         SetObjPosition(mWazaIconObjs[i], i * 16 + 194 - mDetailScrollX, 88);
@@ -11457,7 +11457,7 @@ void CaptureWinObj::UpdateWindow() {
                 }
                 break;
             case CAPTURE_WIN_STATE_OPEN_ANIM:
-                if (IsObjAnimFinished(windowObj) != 0) {
+                if (IsObjAnimFinished(windowObj) != FALSE) {
                     OpenWindowNow(mX, mY);
                 }
                 break;
@@ -11471,7 +11471,7 @@ void CaptureWinObj::UpdateWindow() {
                 HideContents();
                 break;
             case CAPTURE_WIN_STATE_CLOSE_ANIM:
-                if (IsObjAnimFinished(windowObj) != 0) {
+                if (IsObjAnimFinished(windowObj) != FALSE) {
                     mState = CAPTURE_WIN_STATE_SLIDE_OUT;
                     ResetObjAnim(mWindowObj);
                     SetObjAnim(mWindowObj, 0);
@@ -11970,7 +11970,7 @@ s32 MenuCapture::UpdateMenu() {
         case MENU_CAPTURE_STATE_INIT:
             ClearCaptureText(this);
             PrintCaptureNames(this);
-            if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
+            if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == FALSE) {
                 mParams.mFadeInSubScreen = 0;
             }
             FadeInMenuScreens(this, 10);
@@ -12032,7 +12032,7 @@ s32 MenuCapture::UpdateMenu() {
             }
             break;
         case MENU_CAPTURE_STATE_CLOSE:
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 if (menu->mNextMenuId != 0) {
                     return menu->mNextMenuId;
                 }
@@ -12044,7 +12044,7 @@ s32 MenuCapture::UpdateMenu() {
 
 void MenuCapture::StartMenuClose() {
     FadeOutMenuScreens(this, FALSE, TRUE, 16, FALSE);
-    if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
+    if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == FALSE) {
         mParams.mTitleIconX = 24;
         mParams.mTitleIconY = -32;
     }
@@ -12084,7 +12084,7 @@ void MenuCapture::OpenMenuIconSet(s32 setIndex) {
     s32 topRightIndex;
     switch (setIndex) {
         case 16:
-            if (gModeMgr->IsCompeRunning(0) == 0) {
+            if (gModeMgr->IsCompeRunning(0) == FALSE) {
                 if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
                     ShowMenuIcons(&menu->mMenuIcons, 16, 0);
                 } else {
@@ -12790,7 +12790,7 @@ void LoadContestBg(MenuContest *menu) {
     SetBgScreenMap(&menu->mBg, &menu->mScreenMap);
     InitBg(&menu->mBg, 6, 0x4000, 0x80, 0x400);
     SetupBg(&menu->mBg, bgDesc, 6, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -12810,7 +12810,7 @@ void LoadContestObjs(MenuContest *owner) {
         DC_FlushRange(owner->mObjFile, GetFileDataSize(&file));
         LoadDataFileData(&data, owner->mObjFile, GetFileDataSize(&file));
         owner->mStandObjDesc = FindDataFileEntry(&data, "standObjDesc");
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -13284,7 +13284,7 @@ void MenuClearChecker::SetupHandleBg() {
     InitBg(&mRecord2Bg, 2, 0x2c00, 0x20, 0x800);
     SetupBg(&mRecord2Bg, bgDesc, 2, 0, 0);
     gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13346,7 +13346,7 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
     PrintClearCheckerButtonLabel(owner);
     owner->mScrollBar.InitArrows();
     SetupScrollBar(&owner->mScrollBar, 16, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13373,7 +13373,7 @@ void LoadClearCheckerBg(MenuClearChecker *menu) {
     gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 0);
     PrintClearCheckerTitle(menu);
     ActivateBgHandle(*menu);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13562,8 +13562,8 @@ MenuDictionary::MenuDictionary(const MenuParams &params)
     i = 1;
     entryCount = &mEntryCount;
     for (; i < 0x50; i++) {
-        if (IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
-            IsDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
+        if (IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != FALSE ||
+            IsDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != FALSE) {
             u8 listIndex = mEntryCount;
             *entryCount = *entryCount + 1;
             mListEntries[listIndex] = i;
@@ -13643,7 +13643,7 @@ void MenuDictionary::SetupHandleBg() {
     SetBgScreenEntryCount(&mViewBg, 0x800);
     SetBgScreenMap(&mViewBg, mViewScreenMap);
     InitBg(&mViewBg, 2, 0x4000, 0x20, 0x800);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13692,7 +13692,7 @@ void LoadDictionaryData(MenuDictionary *menu) {
         DC_FlushRange(menu->mDictionaryCsvFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mDictionaryCsvFile, GetFileDataSize(&file));
         menu->mEntries = (DictionaryEntry *) FindDataFileEntry(&data, "dictionary_param");
-        if (IsFileOpen(&file) != 0) {
+        if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
     }
@@ -13717,7 +13717,7 @@ void LoadDictionaryZitenBg(MenuDictionary *menu) {
     SetBgScreenMap(&menu->mZitenBg, menu->mZitenScreenMap);
     InitBg(&menu->mZitenBg, 5, 0xe00, 0x20, 0x800);
     SetupBg(&menu->mZitenBg, bgDesc, 5, 0, 0);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13758,7 +13758,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
         menu->mEntryBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangerdict3Desc");
     }
     ActivateBgHandle(*menu);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13794,7 +13794,7 @@ void LoadDictionaryPicture(MenuDictionary *menu, s32 pictureIndex) {
     LoadDataFileData(&data, menu->mPictureFile, GetFileDataSize(&file));
     SetupBg(&menu->mPictureBg, (BgDesc *) GetDataFileEntry(&data, 0), 6, 0, 0);
     FreeBlock(nameData);
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13850,7 +13850,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
         menu->mArrowButtonObjDesc = FindDataFileEntry(&data, "standObjDesc");
     }
     menu->mScrollBar.InitArrows();
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13897,7 +13897,7 @@ void CreateDictionaryRowButtons(MenuDictionary *menu) {
             menu->mRowMarkObjs[i] = new Obj(*menu->mRowMarkObjs[0]);
         }
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -13936,7 +13936,7 @@ void CreateDictionaryArrows(MenuDictionary *menu) {
         SetCursorObjPosition(&menu->mArrowButtons[0]->mCursorObj, 234, 200);
         SetCursorObjPosition(&menu->mArrowButtons[1]->mCursorObj, 22, 176);
     }
-    if (IsFileOpen(&file) != 0) {
+    if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
@@ -14186,7 +14186,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                      i * 30 + 49);
                 SetObjParked(mRowMarkObjs[buttonIndex],
                              IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                     mListEntries[mScroll + i]) == 0);
+                                                     mListEntries[mScroll + i]) == FALSE);
                 SetCursorObjFollowObj(&mRowButtons[buttonIndex]->mCursorObj, mRowMarkObjs[buttonIndex], -93, 0);
             }
             // The scroll bar only has a range when more entries are known than fit.
@@ -14247,7 +14247,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                 SetObjParked(mRowMarkObjs[buttonIndex],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
-                                                                     mListEntries[mScroll + i]) == 0);
+                                                                     mListEntries[mScroll + i]) == FALSE);
                                 SetCursorObjFollowObj(&mRowButtons[buttonIndex]->mCursorObj, mRowMarkObjs[buttonIndex],
                                                       -93, 0);
                             }
@@ -14258,7 +14258,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                             SetObjParked(
                                 mRowMarkObjs[reusedIndex],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                        mListEntries[mScroll + 5]) == 0);
+                                                        mListEntries[mScroll + 5]) == FALSE);
                             SetCursorObjPosition(&mRowButtons[reusedIndex]->mCursorObj,
                                                  (s16) GetObjX(&mRowButtons[0]->mCursorObj), 199);
                             for (i = 0; i < 6; i++) {
@@ -14271,7 +14271,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                     SetObjParked(mRowMarkObjs[buttonIndex],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                              gGameData->mPlayerRecordIndices[0],
-                                                                         mListEntries[mScroll + i]) == 0);
+                                                                         mListEntries[mScroll + i]) == FALSE);
                                     SetCursorObjFollowObj(&mRowButtons[buttonIndex]->mCursorObj,
                                                           mRowMarkObjs[buttonIndex], -93, 0);
                                 }
@@ -14294,7 +14294,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                 SetObjParked(mRowMarkObjs[buttonIndex],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
-                                                                     mListEntries[mScroll + i]) == 0);
+                                                                     mListEntries[mScroll + i]) == FALSE);
                                 SetCursorObjFollowObj(&mRowButtons[buttonIndex]->mCursorObj, mRowMarkObjs[buttonIndex],
                                                       -93, 0);
                             }
@@ -14307,7 +14307,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                             SetObjParked(
                                 mRowMarkObjs[reusedIndex],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                        mListEntries[mScroll - 1]) == 0
+                                                        mListEntries[mScroll - 1]) == FALSE
                                     ? 1
                                     : 0);
                             for (i = 0; i < 6; i++) {
@@ -14320,7 +14320,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                                     SetObjParked(mRowMarkObjs[buttonIndex],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                              gGameData->mPlayerRecordIndices[0],
-                                                                         mListEntries[mScroll + i]) == 0);
+                                                                         mListEntries[mScroll + i]) == FALSE);
                                     SetCursorObjFollowObj(&mRowButtons[buttonIndex]->mCursorObj,
                                                           mRowMarkObjs[buttonIndex], -93, 0);
                                 }
@@ -14345,7 +14345,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
                 mDictionaryFgm.Play(SE_OPEN_A);
                 mState = MENU_DICTIONARY_STATE_PRESS;
             } else {
-                if (IsDictionaryCloseChosen(this, touchX, touchY) != 0 || mParams.mCloseRequested == 1) {
+                if (IsDictionaryCloseChosen(this, touchX, touchY) != FALSE || mParams.mCloseRequested == 1) {
                     PressCursorObj(&mCloseButton->mCursorObj, 0, 2, 1, 0, 0);
                     mDictionaryFgm.Play(SE_CLOSE_B);
                     mState = MENU_DICTIONARY_STATE_CLOSE_PRESS;
@@ -14375,7 +14375,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             }
             break;
         case MENU_DICTIONARY_STATE_CLOSE:
-            if (IsMenuCloseDone() != 0) {
+            if (IsMenuCloseDone() != FALSE) {
                 return MENU_ID_PLAYER;
             }
             break;
@@ -14416,7 +14416,7 @@ s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y) {
             }
             break;
         case MENU_DICTIONARY_STATE_INPUT:
-            if (IsDictionaryCloseChosen(menu, x, y) != 0) {
+            if (IsDictionaryCloseChosen(menu, x, y) != FALSE) {
                 PressCursorObj(&menu->mCloseButton->mCursorObj, 0, 2, 1, 0, 0);
                 menu->mDictionaryFgm.Play(SE_TAPCANCEL);
                 menu->mState = MENU_DICTIONARY_STATE_CLOSE_PRESS;
@@ -14560,7 +14560,7 @@ void UpdateMenuMgr(MenuMgr *mgr) {
     }
     if (mgr->mMenuRequested != 0) {
         if (mgr->mMenu != NULL) {
-            if (mgr->mMenu->IsMenuCloseDone() != 0) {
+            if (mgr->mMenu->IsMenuCloseDone() != FALSE) {
                 ChangeOpenMenu(mgr, mgr->mNextMenuId);
             }
         } else {
@@ -14582,7 +14582,7 @@ void RequestNextMenu(MenuMgr *mgr, s32 menuId) {
         mgr->mMenu->StartMenuClose();
     }
     if (menuId == MENU_ID_MINI_MAP_FIRST || menuId == MENU_ID_MINI_MAP) {
-        if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
+        if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == FALSE) {
             mgr->mNextMenuId = MENU_ID_MINI_MAP_FIRST;
         } else {
             mgr->mNextMenuId = MENU_ID_MINI_MAP;

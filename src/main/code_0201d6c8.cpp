@@ -407,7 +407,7 @@ BOOL ModeMgr::SetPlayerPriorityLimitRaised(s32 player, BOOL raised) {
         }
         return raised;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL ModeMgr::SetAllPriorityLimitsRaised(BOOL raised) {
@@ -429,7 +429,7 @@ BOOL ModeMgr::SetMenuPriorityLimitRaised(s32 player, BOOL raised) {
         }
         return raised;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL ModeSoundLoad::IsSoundGroupLoadedBelowKind3(s32 groupNo) {
@@ -707,7 +707,7 @@ BOOL ModeMgr::IsMenuSaveEnabled() {
     if (mCurrentMode != NULL) {
         return mCurrentMode->IsMenuSaveEnabled();
     }
-    return 1;
+    return TRUE;
 }
 
 void ModeMgr::SetMenuSaveEnabled(bool value) {
@@ -1209,7 +1209,7 @@ BOOL ModeMgr::IsKeepingBestResults(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->IsKeepingBestResults(player);
     }
-    return 0;
+    return FALSE;
 }
 
 s32 ModeMgr::GetCompeTimer(s32 player) {
@@ -1354,7 +1354,7 @@ BOOL ModeBase::IsHealDone(s32 player) {
 void ModeBase::AddHealAmount(s32 player, s32 amount, bool showsEffect) {}
 
 BOOL ModeBase::IsMenuSaveEnabled() {
-    return 1;
+    return TRUE;
 }
 
 void ModeBase::SetMenuSaveEnabled(bool value) {}
@@ -1595,7 +1595,7 @@ s32 ModeBase::GetTrialScore(s32 player) {
 }
 
 BOOL ModeBase::IsKeepingBestResults(s32 player) {
-    return 0;
+    return FALSE;
 }
 
 s32 ModeBase::GetCompeTimer(s32 player) {

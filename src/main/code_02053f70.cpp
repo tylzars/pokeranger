@@ -583,7 +583,7 @@ void QueueCellMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
     mapBg->mWindowOffsetY = scrollY - mapBg->mLoadedScrollY;
     cellSlots = mapBg->mCellSlots;
     slotCells = mapBg->mSlotCells;
-    oldOrNewCells = (IsMapBgFullUploadPending(mapBg) != 0) ? NULL : mapBg->mUploadedSlotCells;
+    oldOrNewCells = (IsMapBgFullUploadPending(mapBg) != FALSE) ? NULL : mapBg->mUploadedSlotCells;
     cellTiles = mapBg->mParams.mCellTiles;
     windowHeight = mapBg->mWindowCellHeight;
     windowWidth = mapBg->mWindowCellWidth;

@@ -296,7 +296,7 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
         TPTarget *pressedHit = FindTouchedObject(mgr, point, 0, player, ignorePoint, aheadSearch);
         s32 result = mgr->OnTouchPressed(player, point, pressedHit);
         handled = (result & 2) != 0;
-        if ((result & 1) != 0 && IsDragEnabled(mgr, player) != 0) {
+        if ((result & 1) != 0 && IsDragEnabled(mgr, player) != FALSE) {
             Vec3 pressPos;
             mgr->mPlayerStates[player].mPressedObject = pressedHit;
             if (pressedHit != NULL) {
@@ -321,7 +321,7 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
         SetVec(&dragPos, point->mX << 12, point->mY << 12, 0);
         mgr->SetDragEndPoint(player, &dragPos);
         accepted = mgr->OnTouchDown(player, downHit);
-        if (IsDragEnabled(mgr, player) != 0) {
+        if (IsDragEnabled(mgr, player) != FALSE) {
             if (accepted != 0 && downHit != mgr->mPlayerStates[player].mPressedObject) {
                 u8 *startedFlag = &mgr->mPlayerStates[player].mDragStarted;
                 if (*startedFlag == 0) {
@@ -351,11 +351,11 @@ BOOL DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed
         TPTarget *releasedHit = FindTouchedObject(mgr, point, 1, player, ignorePoint, aheadSearch);
         handled = releasedHit != NULL;
         if (mgr->OnTouchReleased(player, releasedHit) != 0) {
-            if (IsDragEnabled(mgr, player) != 0 && mgr->mPlayerStates[player].mDragStarted != 0) {
+            if (IsDragEnabled(mgr, player) != FALSE && mgr->mPlayerStates[player].mDragStarted != 0) {
                 mgr->FinishDrag(player);
             }
         } else {
-            if (IsDragEnabled(mgr, player) != 0 && mgr->mPlayerStates[player].mDragStarted != 0) {
+            if (IsDragEnabled(mgr, player) != FALSE && mgr->mPlayerStates[player].mDragStarted != 0) {
                 mgr->StopDrag(player);
             }
         }

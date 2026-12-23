@@ -131,11 +131,11 @@ int UpdateTimersAndFollow(Pokemon *object) {
     if (object->mHistoryIndex >= 41) {
         object->mHistoryIndex = 0;
     }
-    if (object->mFootstepShakeDisabled == 0 && UpdateFootstepShake(object) == 0) {
+    if (object->mFootstepShakeDisabled == 0 && UpdateFootstepShake(object) == FALSE) {
         object->mFootstepShakeDisabled = 1;
     }
     if (object->mKind == 2) {
-        if (object->mAccessMap->IsCaptureActive() != 0) {
+        if (object->mAccessMap->IsCaptureActive() != FALSE) {
             if (object->mTimeLimitTimer != 0) {
                 object->mTimeLimitTimer--;
             }
@@ -149,7 +149,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
                     break;
                 default:
                     if ((object->mUpdateFrames & 31) == 0) {
-                        if (gModeMgr->IsKeepingBestResults(0) == 0) {
+                        if (gModeMgr->IsKeepingBestResults(0) == FALSE) {
                             object->SpawnTimeLimitEffect();
                         }
                     }
@@ -214,10 +214,10 @@ void UpdateFollowPoint(Pokemon *object) {
         object->GetMemberFollowPosition(player, member, point);
         return;
     }
-    if (gGameData->mParties[player].IsMemberTrailClear(member) == 0) {
+    if (gGameData->mParties[player].IsMemberTrailClear(member) == FALSE) {
         return;
     }
-    if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {
+    if (gGameData->mParties[player].CanMemberSkipAhead(member) != FALSE) {
         return;
     }
     object->mFollowsAtSide = 0;
@@ -253,7 +253,7 @@ void UpdateFollowPoint(Pokemon *object) {
         point->x += sine * 0xa00 >> 12;
         point->z +=
             gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
-        if (object->IsBlockedPosition(point) != 0) {
+        if (object->IsBlockedPosition(point) != FALSE) {
             if (step <= 2) {
                 object->mFollowsAtSide = 1;
                 object->GetMemberFollowPosition(player, member, point);
@@ -275,17 +275,17 @@ void UpdateFollowPoint(Pokemon *object) {
 
 int TryWarpOffView(Pokemon *object) {
     s32 range;
-    if (object->IsInView() == 0) {
+    if (object->IsInView() == FALSE) {
         int player = object->GetCharacterPartyIndex();
         s32 member = object->GetMemberIndex();
-        if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {
+        if (gGameData->mParties[player].CanMemberSkipAhead(member) != FALSE) {
             Vec3 point = gGameData->mParties[player].GetMemberSkipPosition(member);
             s32 size = object->mRecord->mSize;
             s32 halfSize = size / 2;
             range = 0;
             range = (s32) (range + size);
             range += halfSize;
-            if (IsPointNearView(&point, range) == 0) {
+            if (IsPointNearView(&point, range) == FALSE) {
                 object->SetPosition(&point);
                 SetBillboardPosition(*object, point);
                 gGameData->mParties[player].SkipMemberAhead(member);

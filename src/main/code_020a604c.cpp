@@ -229,7 +229,7 @@ BOOL IsTrialTimed(Trial *trial) {
 }
 
 s32 GetTrialTime(Trial *trial) {
-    if (IsTrialTimed(trial) == 0) {
+    if (IsTrialTimed(trial) == FALSE) {
         return 0;
     }
     if (trial->mHasMap != 0) {

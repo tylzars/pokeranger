@@ -51,7 +51,7 @@ void SetMessageDefaultColor(MessageScript *runner) {
 void UpdateMessageScript(MessageScript *runner) {
     BOOL isHeld;
     BOOL isPressed;
-    if (IsObjOpenWinBusy(&runner->mOpenWin) != 0) {
+    if (IsObjOpenWinBusy(&runner->mOpenWin) != FALSE) {
         return;
     }
     if (runner->mUnk_2423 != 8 && runner->mUnk_2423 != 2) {

@@ -2699,7 +2699,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mLineupFgm.Play(SE_OPEN_A);
                 RefreshPartnerHighlight(this);
                 mState = MAP_SNATCH_STATE_LINEUP_OPEN;
-            } else if (RecordFreshCaptures(this) != 0) {
+            } else if (RecordFreshCaptures(this) != FALSE) {
                 SetMapIcon19Locked(TRUE);
                 SetMapIcon18Locked(TRUE);
                 mStep = 0;
