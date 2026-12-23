@@ -1366,13 +1366,12 @@ s32 UpdateMenuIcons(MenuIconGroup *group) {
     s32 firstIndex = 0;
     s32 prevState;
     for (i = 0; i < 9; i++) {
-        MenuIconGroup *shiftedGroup = (MenuIconGroup *) ((u8 *) group + i * 4);
-        if (shiftedGroup->mIcons[0] != 0 && UpdateMenuIconPress(shiftedGroup->mIcons[0]) == 0) {
-            prevState = shiftedGroup->mIcons[0]->mState;
-            if (UpdateMenuIcon(shiftedGroup->mIcons[0]) != 0) {
+        if (group->mIcons[i] != 0 && UpdateMenuIconPress(group->mIcons[i]) == 0) {
+            prevState = group->mIcons[i]->mState;
+            if (UpdateMenuIcon(group->mIcons[i]) != 0) {
                 s32 k;
                 for (k = firstIndex; k < 9; k++) {
-                    if (prevState == shiftedGroup->mIcons[0]->mState) {
+                    if (prevState == group->mIcons[i]->mState) {
                         break;
                     }
                 }

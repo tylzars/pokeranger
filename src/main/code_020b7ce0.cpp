@@ -111,7 +111,7 @@ BOOL IsSoundSeqPlaying(SoundMgr *sound) {
     return IsSoundHandlePlaying(sound, &sound->mSeqHandles[sound->mSeqHandleIndex]);
 }
 
-void StopAllSoundSeqs(SoundMgr *sound, ...) {
+void StopAllSoundSeqs(SoundMgr *sound, u32 fadeSteps, ...) {
     SetCurrentSoundArchive(&sound->mSoundArchive);
-    NNS_SndPlayerStopSeqAll(*(u32 *) (&sound + 1));
+    NNS_SndPlayerStopSeqAll(fadeSteps);
 }

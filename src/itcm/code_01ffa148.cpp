@@ -30,6 +30,7 @@
 #include "main/code_020147d4.h"
 #include "main/code_020148d4.h"
 #include "main/code_02047210.h"
+#include "main/code_02007048.h"
 
 #pragma thumb off
 
@@ -228,7 +229,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
     ObjEntry *entry;
 
     cellIndex = obj->mAnim.mCellIndex;
-    partCount = (*((ObjDescStreamView *) obj->mDesc)->mFrameTable)[cellIndex].mCount;
+    partCount = obj->mDesc->mCells->mFrames[cellIndex].mCount;
     switch (obj->mFlags & 2) {
         default:
             flag2Set = 1;
@@ -241,7 +242,7 @@ extern "C" void DrawObjTileParts(Obj *obj) {
     if (matrixIndex == -1) {
         matrixIndex = 0;
     }
-    frame = &(*((ObjDescStreamView *) obj->mDesc)->mFrameTable)[cellIndex];
+    frame = &obj->mDesc->mCells->mFrames[cellIndex];
     tileOffset = 0;
     // In reverse order the tile offset starts past the last part and counts down.
     if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) != 0) {

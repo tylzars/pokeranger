@@ -5,4 +5,4 @@
 
 struct SoundMgr;
 
-void ReleaseSoundHandle(SoundMgr *sound, ...);
+void ReleaseSoundHandle(SoundMgr *sound, NNSSndSeqPlayer **handle, ...);

@@ -43,7 +43,7 @@ void AdvanceEffectEmitters(EffectMgr *mgr) {
             if (emitter->mSequence != NULL) {
                 hasScript = emitter->mSequence->mScript != NULL ? 1 : noScript;
                 if (hasScript == 0) {
-                    emitter->mSequence = (EffectSequence *) zeroFinished;
+                    emitter->mSequence = NULL;
                     emitter->mEffectId = zeroFinished;
                 }
             } else {

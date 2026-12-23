@@ -304,7 +304,7 @@ public:
     /* 4b1 */ u8 mUnk_4b1[0x3];
     /* 4b4 */ s32 mStaggerNumber;
     /* 4b8 */ struct PokemonRecord *mRecord;
-    /* 4bc */ s32 mStandDesc;
+    /* 4bc */ ObjDescEntry *mStandDesc;
     /* 4c0 */ u8 mWalkRunDescs[0x8];
     /* 4c8 */ s32 mAttack1Desc;
     /* 4cc */ s32 mAnimData4;

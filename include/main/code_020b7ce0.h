@@ -112,7 +112,7 @@
 
 struct SoundMgr;
 
-void StopAllSoundSeqs(SoundMgr *sound, ...);
+void StopAllSoundSeqs(SoundMgr *sound, u32 fadeSteps, ...);
 BOOL IsSoundSeqPlaying(SoundMgr *sound);
 u32 StopSoundSeq(SoundMgr *sound, u32 fadeFrames, ...);
 BOOL StartSoundSeq(SoundMgr *sound, s32 seqNo, s32 fadeFrames, ...);

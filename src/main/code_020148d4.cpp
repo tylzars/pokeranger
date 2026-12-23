@@ -1310,8 +1310,8 @@ void ResetPartyMember(PartyMember *member) {
 }
 
 // Creates a party member's map character, replacing the map's own copy of the same spawn.
-Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
-    Player *character = NULL;
+Character *SpawnMemberCharacter(PartyMember *member, Map *map) {
+    Character *character = NULL;
     if (member->mKind == 2) {
         MapSpawnMgr *spawns;
         character = new (TakeFreeCharacter(gCharacterMgr)) Player(&member->mData.mRecord.mPlayer, map);
@@ -1327,7 +1327,7 @@ Player *SpawnMemberCharacter(PartyMember *member, Map *map) {
         }
     } else if (member->mKind == 1) {
         MapSpawnMgr *spawns;
-        character = (Player *) new (TakeFreeCharacter(gCharacterMgr))
+        character = new (TakeFreeCharacter(gCharacterMgr))
             Pokemon((PokemonSpawnParams *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mMapId &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {
@@ -1474,7 +1474,7 @@ void SetPartyPosition(Party *party, Vec3 *position, s32 angle) {
 }
 
 Character *SpawnPartyCharacter(Party *party, s32 index, Map *map) {
-    Player *character = SpawnMemberCharacter(&party->mMembers[index], map);
+    Character *character = SpawnMemberCharacter(&party->mMembers[index], map);
     if (character != NULL) {
         character->SetMemberIndex(index);
     }
@@ -1506,9 +1506,9 @@ Player *GetPlayerCharacter(Party *party) {
     return NULL;
 }
 
-static inline Player *GetMemberCharacterInline(Party *party, u32 memberIndex) {
+static inline Character *GetMemberCharacterInline(Party *party, u32 memberIndex) {
     if (IsCharacterHandleValid((u8 *) &party->mMembers[memberIndex] + 4)) {
-        return (Player *) party->mMembers[memberIndex].mCharacter.mCharacter;
+        return party->mMembers[memberIndex].mCharacter.mCharacter;
     }
     return NULL;
 }

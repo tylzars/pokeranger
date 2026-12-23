@@ -7715,17 +7715,11 @@ void FieldPlayer::RequestCapture(CaptureRequest *request, u8 forced) {
 BOOL FieldPlayer::StartCapturePokemon() {
     s32 i;
     s32 j;
-    Character *nullCharacter = NULL;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         if (mCaptureOwner.mPokemon.mEntries[i].mHasCharacter != 0) {
-            Character *x;
-            if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != FALSE) {
-                x = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
-            } else {
-                x = nullCharacter;
-            }
+            Pokemon *x = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetPokemon();
             if (x != NULL) {
-                if (IsNotInHiddenWait((Pokemon *) x) != FALSE) {
+                if (IsNotInHiddenWait(x) != FALSE) {
                     continue;
                 }
             }
@@ -7961,7 +7955,7 @@ void FieldPlayer::ApplyCaptureResult() {
     s32 usedSpeciesNo;
     s32 j;
     s32 pokemonId;
-    Character *character;
+    Pokemon *character;
     u16 insertTag;
     u8 isNotRemovable;
     MapCaptureRecord *capturedEntries;
@@ -8003,7 +7997,7 @@ void FieldPlayer::ApplyCaptureResult() {
                 if (speciesNo == pokemon->GetNoInKind()) {
                     pokemon->IsCaptured();
                     AddStat(gPlayStats, 0x11000002, 1);
-                    character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
+                    character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetPokemon();
                     mCaptureResults.mResults[i].mPokemonId = pokemonId;
                     mCaptureResults.mResults[i].mCaptured = 1;
                     SetCharacterHandle(&mCaptureResults.mResults[i].mCharacterHandle, NULL);
@@ -8034,7 +8028,7 @@ void FieldPlayer::ApplyCaptureResult() {
                             newMember.mSpawnMapId = mMap->mMapId;
                             if (character != NULL) {
                                 newMember.mPosition.mVec = *character->GetPosition();
-                                newMember.mHeading = ((Pokemon *) character)->mHeading;
+                                newMember.mHeading = character->mHeading;
                                 newMember.mSpawnId =
                                     (mMap->mSpawnMgr != NULL) ? (FindSpawnId(mMap->mSpawnMgr, character)) : (-1);
                                 insertTag = character->mSpawnCharacterId;
@@ -8065,7 +8059,7 @@ void FieldPlayer::ApplyCaptureResult() {
             } else {
                 if (speciesNo == pokemon->GetNoInKind()) {
                     AddStat(gPlayStats, 0x11000003, 1);
-                    character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
+                    character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetPokemon();
                     mCaptureResults.mResults[i].mPokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
                     mCaptureResults.mResults[i].mCaptured = 0;
                     mCaptureResults.mResults[i].mCharacterHandle.mCharacter =
@@ -8073,7 +8067,7 @@ void FieldPlayer::ApplyCaptureResult() {
                     mCaptureResults.mResults[i].mCharacterHandle.mSerial =
                         mCaptureOwner.mPokemon.mEntries[i].mHandle.mSerial;
                     if (character != NULL) {
-                        ((Pokemon *) character)->ApplyPokemonFlags(pokemon->mPokemonFlags);
+                        character->ApplyPokemonFlags(pokemon->mPokemonFlags);
                     }
                 }
                 SetCharacterHandle(&mCaptureOwner.mPokemon.mEntries[i].mHandle, NULL);
@@ -8122,9 +8116,9 @@ void FieldPlayer::ApplyCaptureResult() {
     }
 
     for (k = 0; k < j; k++) {
-        character = usedCharacters[k];
-        RemoveMemberCharacter(&gGameData->mParties[mPlayerIndex], character);
-        delete character;
+        Character *usedCharacter = usedCharacters[k];
+        RemoveMemberCharacter(&gGameData->mParties[mPlayerIndex], usedCharacter);
+        delete usedCharacter;
     }
 
     for (k = 0; k < doomedCount; k++) {
@@ -9340,8 +9334,7 @@ void FieldPlayer::UpdateHelpers() {
         }
     }
     if (mHelpState == FIELD_HELP_JUMP_ONE_APPROACH && IsCharacterControlDone(&mSelectedMember) != FALSE) {
-        x = mSelectedMember.GetCharacter();
-        Vec3 startPos = ((Pokemon *) x)->InitPokemonYakumonoAbility(mActionYakumono);
+        Vec3 startPos = mSelectedMember.GetPokemon()->InitPokemonYakumonoAbility(mActionYakumono);
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (character != NULL) {
             character->mFallDisabled = 1;
@@ -9421,8 +9414,7 @@ void FieldPlayer::UpdateHelpers() {
         mJumps[0].Update();
         if (mJumps[0].mDone != 0) {
             RecordPlayerYakumonoReaction(mActionYakumono, mPlayerIndex);
-            x = mSelectedMember.GetCharacter();
-            ((Pokemon *) x)->ReleasePokemonYakumonoAbility(mActionYakumono);
+            mSelectedMember.GetPokemon()->ReleasePokemonYakumonoAbility(mActionYakumono);
             memberCount = gGameData->mParties[mPlayerIndex].mMemberCount;
             for (i = 0; i < memberCount; i++) {
                 character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], i);

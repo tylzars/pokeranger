@@ -6,7 +6,7 @@
 #pragma thumb off
 
 void *operator new(unsigned long size) {
-    FontData *block = (FontData *) AllocFromCurrentHeap(gHeapMgr, size);
+    void *block = AllocFromCurrentHeap(gHeapMgr, size);
     if (block == NULL) {
         *(s32 *) 0 = 0;
     }

@@ -517,7 +517,7 @@ alias FindFreePaletteVramRef _Z22FindFreePaletteVramRefP18ObjPlttVramMgrBase 0
 alias FindFreePaletteVramEntry _Z24FindFreePaletteVramEntryP18ObjPlttVramMgrBase 0
 alias QueueCallOneArg _ZN9CallQueue15QueueCallOneArgEii 0
 alias QueueCall _ZN9CallQueue9QueueCallEi 0
-alias ReleaseSoundHandle _Z18ReleaseSoundHandleP8SoundMgrz 0
+alias ReleaseSoundHandle _Z18ReleaseSoundHandleP8SoundMgrPP15NNSSndSeqPlayerz 0
 alias strrchr _Z7strrchrPci 0
 alias strcmp _Z6strcmpPKcS0_ 0
 alias strcat _Z6strcatPcPKc 0
@@ -676,7 +676,7 @@ alias ReleaseVramTexture _Z18ReleaseVramTextureP11TextureVram 0
 alias func_020b7ac8 _ZN3HSN9FgmHandleD2Ev 0
 alias func_020b7b10 _ZN3HSN9FgmHandleD1Ev 0
 alias SetCurrentSoundArchive _Z22SetCurrentSoundArchiveP9NNSSndArcz 0
-alias InitSoundHandle _Z15InitSoundHandleP8SoundMgrz 0
+alias InitSoundHandle _Z15InitSoundHandleP8SoundMgrPP15NNSSndSeqPlayerz 0
 alias _ZN5ZSortC1Ev _ZN5ZSortC2Ev 0
 alias func_02002970 _ZN12MapFgmHandleD1Ev 0
 alias AllocBillboard _Z14AllocBillboardP13BillboardPool 0
@@ -1926,7 +1926,7 @@ alias _Z16ReleaseTrialDataPv _ZN9TrialDataD1Ev 0
 alias _Z13LoadTrialDataPv _ZN9TrialDataC1Ev 0
 alias _Z16ReleaseItemTablePv _ZN9ItemTableD1Ev 0
 alias _Z13InitItemTablePv _ZN9ItemTableC1Ev 0
-alias _Z16StopAllSoundSeqsP8SoundMgri _Z16StopAllSoundSeqsP8SoundMgrz 0
+alias _Z16StopAllSoundSeqsP8SoundMgri _Z16StopAllSoundSeqsP8SoundMgrjz 0
 alias _Z12StopSoundSeqP8SoundMgr _Z12StopSoundSeqP8SoundMgrjz 0
 alias _Z13StartSoundSeqP8SoundMgrii _Z13StartSoundSeqP8SoundMgriiz 0
 alias _Z14LoadSoundGroupP8SoundMgri _Z14LoadSoundGroupP8SoundMgriz 0

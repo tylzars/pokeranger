@@ -58,7 +58,7 @@ s32 Pokemon::GetHeading() {
 }
 
 ObjDescEntry **Pokemon::GetObjDescs() {
-    return (ObjDescEntry **) &mStandDesc;
+    return &mStandDesc;
 }
 
 s32 Pokemon::GetSpawnMapId() {

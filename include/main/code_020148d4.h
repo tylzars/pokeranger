@@ -230,7 +230,7 @@ void RecallMember(PartyMember *member);
 void ReleaseMemberCharacter(PartyMember *member);
 void SaveMemberState(PartyMember *member);
 void NopPartyMember(PartyMember *member);
-Player *SpawnMemberCharacter(PartyMember *member, Map *map);
+Character *SpawnMemberCharacter(PartyMember *member, Map *map);
 
 #include "main/code_02003260.h"
 
