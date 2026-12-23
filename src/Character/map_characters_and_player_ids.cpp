@@ -65,7 +65,7 @@ void Player::SetPosition(s32 x, s32 y, s32 z) {
 }
 
 void Player::SetCharacterPartyIndex(s32 partyIndex) {
-    if (mKind != 1) {
+    if (mKind != PLAYER_CHARACTER_PLAYER) {
         mPartyIndex = partyIndex;
     }
 }
@@ -79,7 +79,7 @@ s32 Player::GetNameNo() {
 }
 
 s32 Player::GetSpawnId() {
-    return mKind == 2 ? mSpawnId : -1;
+    return mKind == PLAYER_CHARACTER_NPC ? mSpawnId : -1;
 }
 
 s32 Player::GetNoInKind() {
@@ -87,9 +87,9 @@ s32 Player::GetNoInKind() {
 }
 
 s32 Player::GetCharacterId() {
-    return mKind == 1 ? (s32) mPlayerIdOrData : mCharacterId;
+    return mKind == PLAYER_CHARACTER_PLAYER ? (s32) mPlayerIdOrData : mCharacterId;
 }
 
 s32 Player::GetCharacterKind() {
-    return mKind == 1 ? 1 : 2;
+    return mKind == PLAYER_CHARACTER_PLAYER ? CHARACTER_KIND_PLAYER : CHARACTER_KIND_NPC;
 }

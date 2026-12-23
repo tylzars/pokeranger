@@ -125,7 +125,7 @@ void Pokemon::ApplyHitArea(HitArea *area) {
 }
 
 void Pokemon::RunTowardHitSource(HitArea *area, Character *source) {
-    if (source->GetCharacterKind() == 1) {
+    if (source->GetCharacterKind() == CHARACTER_KIND_PLAYER) {
         if (GetHitEffectId(area) == 29) {
             SpawnOverheadEffect();
             Vec3 *sourcePos = source->GetPosition();

@@ -43,6 +43,17 @@ inline void MapColl::SetRadius(s32 radius) {
     mRadius = AdjustProbeRadius(*this, radius);
 }
 
+// What GetCharacterKind and GetShownKind give
+#define CHARACTER_KIND_OTHER 0
+#define CHARACTER_KIND_PLAYER 1
+#define CHARACTER_KIND_NPC 2
+#define CHARACTER_KIND_FIELD_POKEMON 3
+#define CHARACTER_KIND_FOLLOWER 4
+#define CHARACTER_KIND_YAKUMONO 5
+#define CHARACTER_KIND_ITEM 6
+// Player::mKind: a party's player, or an NPC
+#define PLAYER_CHARACTER_PLAYER 1
+#define PLAYER_CHARACTER_NPC 2
 // Character::mCharacterFlags
 #define CHARACTER_FLAG_NEAR_VIEW 1
 #define CHARACTER_FLAG_ALWAYS_UPDATE 2
@@ -122,7 +133,7 @@ public:
     Character(Map *map);
     virtual ~Character();
     virtual s32 GetCharacterKind() {
-        return 0;
+        return CHARACTER_KIND_OTHER;
     }
     virtual s32 GetShownKind() {
         return GetCharacterKind();

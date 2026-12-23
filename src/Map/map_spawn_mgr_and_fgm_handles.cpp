@@ -206,19 +206,19 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
         }
     }
     kind = character->GetCharacterKind();
-    if (kind == 2) {
+    if (kind == CHARACTER_KIND_NPC) {
         needsSave = TRUE;
         saved->mMapState.mCharacters[entryIndex].mKindValue = GetStatusValues((Player *) character);
-    } else if (kind == 3) {
+    } else if (kind == CHARACTER_KIND_FIELD_POKEMON) {
         Pokemon *pokemon = (Pokemon *) character;
         if ((pokemon->mPokemonFlags & POKEMON_FLAG_HIDDEN_WAIT) == 0) {
             needsSave = TRUE;
             *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue = pokemon->mPokemonFlags;
         }
-    } else if (kind == 4) {
+    } else if (kind == CHARACTER_KIND_FOLLOWER) {
         needsSave = TRUE;
         *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue = ((Pokemon *) character)->mPokemonFlags;
-    } else if (kind == 5) {
+    } else if (kind == CHARACTER_KIND_YAKUMONO) {
         if (character->GetHelpDoneScriptId() != 0) {
             needsSave = TRUE;
         }
@@ -257,7 +257,7 @@ s32 Yakumono::GetSpawnId() {
 }
 
 s32 Yakumono::GetCharacterKind() {
-    return 5;
+    return CHARACTER_KIND_YAKUMONO;
 }
 
 s32 Item::GetSpawnId() {
@@ -265,7 +265,7 @@ s32 Item::GetSpawnId() {
 }
 
 s32 Item::GetCharacterKind() {
-    return 6;
+    return CHARACTER_KIND_ITEM;
 }
 
 // Writes into the map state every character that has to come back when the map is loaded again.
@@ -314,7 +314,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     }
     // Then come those that no spawn slot holds.
     for (player = map->mCharacterList.mFirst; player != NULL; player = player->mNextCharacter) {
-        if (player->GetSpawnId() == -1 && player->GetCharacterKind() == 2) {
+        if (player->GetSpawnId() == -1 && player->GetCharacterKind() == CHARACTER_KIND_NPC) {
             if (TrySaveCharacter(mgr, saved, count, NULL, player) != FALSE) {
                 count++;
             }
@@ -322,11 +322,11 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     }
     for (pokemon = map->mPokemonList.mFirst; pokemon != NULL; pokemon = pokemon->mNext) {
         if (pokemon->GetSpawnId() == -1) {
-            if (pokemon->GetCharacterKind() == 3) {
+            if (pokemon->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON) {
                 if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != FALSE) {
                     count++;
                 }
-            } else if (pokemon->GetCharacterKind() == 4) {
+            } else if (pokemon->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                 if (pokemon->GetMemberIndex() == 255) {
                     if (TrySaveCharacter(mgr, saved, count, NULL, pokemon) != FALSE) {
                         count++;
@@ -336,14 +336,14 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         }
     }
     for (yakumono = map->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
-        if (yakumono->GetSpawnId() == -1 && yakumono->GetCharacterKind() == 5) {
+        if (yakumono->GetSpawnId() == -1 && yakumono->GetCharacterKind() == CHARACTER_KIND_YAKUMONO) {
             if (TrySaveCharacter(mgr, saved, count, NULL, yakumono) != FALSE) {
                 count++;
             }
         }
     }
     for (item = map->mItemList.mHead; item != NULL; item = item->mNext) {
-        if (item->GetSpawnId() == -1 && item->GetCharacterKind() == 6) {
+        if (item->GetSpawnId() == -1 && item->GetCharacterKind() == CHARACTER_KIND_ITEM) {
             if (TrySaveCharacter(mgr, saved, count, NULL, item) != FALSE) {
                 count++;
             }
@@ -360,9 +360,9 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
         return;
     }
     hadBit9 = FALSE;
-    if (kind == 2) {
+    if (kind == CHARACTER_KIND_NPC) {
         ((Player *) character)->SetStatusValues(saved->mMapState.mCharacters[entryIndex].mKindValue);
-    } else if (kind == 3) {
+    } else if (kind == CHARACTER_KIND_FIELD_POKEMON) {
         u32 flags = *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue;
         // One Pokemon flag is not restored as it is: it hides the character instead.
         if ((flags & POKEMON_FLAG_HIDDEN_OUT_OF_PLAY) != 0) {
@@ -372,7 +372,7 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
         Pokemon *pokemon = (Pokemon *) character;
         pokemon->mPokemonFlags = flags;
         pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
-    } else if (kind == 4) {
+    } else if (kind == CHARACTER_KIND_FOLLOWER) {
         u32 flags = *(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue;
         if ((flags & POKEMON_FLAG_HIDDEN_OUT_OF_PLAY) != 0) {
             flags &= ~POKEMON_FLAG_HIDDEN_OUT_OF_PLAY;
@@ -381,7 +381,7 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
         Pokemon *pokemon = (Pokemon *) character;
         pokemon->mPokemonFlags = flags;
         pokemon->ApplyPokemonFlags(pokemon->mPokemonFlags);
-    } else if (kind == 5) {
+    } else if (kind == CHARACTER_KIND_YAKUMONO) {
         character->SetHelpDoneScriptId(*(u32 *) &saved->mMapState.mCharacters[entryIndex].mKindValue);
     }
     character->SetPosition(&saved->mMapState.mCharacters[entryIndex].mPosition);
@@ -411,10 +411,10 @@ void RestoreSlotCharacter(MapSpawnSlot *slot, SaveData *saved, u32 entryIndex, M
 Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, Map *map, s32 spawnId) {
     Character *character;
     s32 mapId = spawnId != -1 ? map->mMapId : 0;
-    if (saved->mMapState.mCharacters[entryIndex].mKind == 2) {
+    if (saved->mMapState.mCharacters[entryIndex].mKind == CHARACTER_KIND_NPC) {
         PlayerMemberRecord params;
         u16 zeroes[6];
-        params.mPlayerKind = 2;
+        params.mPlayerKind = PLAYER_CHARACTER_NPC;
         params.mRideKind = PLAYER_RIDE_KIND_NONE;
         __clear(zeroes, 12);
         params.mStatusValues.mValues[0] = zeroes[0];
@@ -432,7 +432,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mIds.mSpawnId = -1;
         params.mIds.mPlayerIdOrDataIndex = saved->mMapState.mCharacters[entryIndex].mCharacterId;
         character = new (TakeFreeCharacter(gCharacterMgr)) Player(&params, map);
-    } else if (saved->mMapState.mCharacters[entryIndex].mKind == 3) {
+    } else if (saved->mMapState.mCharacters[entryIndex].mKind == CHARACTER_KIND_FIELD_POKEMON) {
         PokemonSpawnParams params;
         params.mSpecies = saved->mMapState.mCharacters[entryIndex].mCharacterId;
         params.mKind = POKEMON_KIND_FIELD;
@@ -447,7 +447,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mSourcePokemon = NULL;
         params.mUnk_2a = 0;
         character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
-    } else if (saved->mMapState.mCharacters[entryIndex].mKind == 4) {
+    } else if (saved->mMapState.mCharacters[entryIndex].mKind == CHARACTER_KIND_FOLLOWER) {
         PokemonSpawnParams params;
         params.mSpecies = saved->mMapState.mCharacters[entryIndex].mCharacterId;
         params.mKind = POKEMON_KIND_FOLLOWER;
@@ -462,7 +462,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mSourcePokemon = NULL;
         params.mUnk_2a = 0;
         character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, map);
-    } else if (saved->mMapState.mCharacters[entryIndex].mKind == 5) {
+    } else if (saved->mMapState.mCharacters[entryIndex].mKind == CHARACTER_KIND_YAKUMONO) {
         MapObjectSpawnParams params;
         params.mObjectId = saved->mMapState.mCharacters[entryIndex].mCharacterId;
         params.mPosition.x = saved->mMapState.mCharacters[entryIndex].mPosition.x;
@@ -471,7 +471,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
         params.mSpawnMapId = 0;
         params.mSpawnId = -1;
         character = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&params, map);
-    } else if (saved->mMapState.mCharacters[entryIndex].mKind == 6) {
+    } else if (saved->mMapState.mCharacters[entryIndex].mKind == CHARACTER_KIND_ITEM) {
         MapObjectSpawnParams params;
         params.mObjectId = saved->mMapState.mCharacters[entryIndex].mCharacterId;
         params.mPosition.x = saved->mMapState.mCharacters[entryIndex].mPosition.x;

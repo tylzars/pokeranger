@@ -133,7 +133,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
         }
     }
     if ((character->mControl == NULL || (character->mCharacterFlags & CHARACTER_FLAG_FLOW_UNDER_CONTROL) != 0) &&
-        character->mKind == 1) {
+        character->mKind == PLAYER_CHARACTER_PLAYER) {
         Vec3Result flowPush = GetFlowPushAt(*character, character->GetPosition(), character->mTerrainEnabled);
         push = flowPush;
         pushLength = VEC_Mag(&push);

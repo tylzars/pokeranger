@@ -5,7 +5,7 @@
 class Character;
 struct CharacterMgr;
 // SetAllWaitControls flag: leaves characters of kind 4 alone.
-#define WAIT_CONTROLS_SKIP_KIND4 1
+#define WAIT_CONTROLS_SKIP_FOLLOWERS 1
 // SetAllWaitControls flag: leaves characters that have a control alone.
 #define WAIT_CONTROLS_SKIP_CONTROLLED 2
 

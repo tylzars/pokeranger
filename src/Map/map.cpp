@@ -1365,7 +1365,7 @@ void StopMapAnimByIndex(Map *map, s32 index) {
 
 void CountMapSpeciesNoCapture(Map *map, Character *character) {
     if (map->mSpeciesNoCaptureCounts != NULL) {
-        if (character->GetCharacterKind() == 3) {
+        if (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON) {
             if (map->mSpawnMgr != NULL) {
                 SetSpawnCaptured(map->mSpawnMgr, character, FindSpawnId(map->mSpawnMgr, character));
             }
@@ -1415,7 +1415,7 @@ void StartMapSecondFgmSequence(Map *map, s32 sequenceId) {
 }
 
 s32 FindMapYakumonoMessage(Map *map, Character *character) {
-    if (character->GetCharacterKind() != 5) {
+    if (character->GetCharacterKind() != CHARACTER_KIND_YAKUMONO) {
         return 0;
     }
     if (map->mYakumonoMessageCount == 0) {

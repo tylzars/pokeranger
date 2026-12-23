@@ -371,7 +371,7 @@ void Player::SetupMoveParams() {
     }
     mTurnPerFrame = mBaseTurnPerFrame;
     // A mission character in the party walks at its own speed and runs at twice that.
-    if (mKind == 2 && GetMemberIndex() != 0xff && mPlayerIdOrData != NULL) {
+    if (mKind == PLAYER_CHARACTER_NPC && GetMemberIndex() != 0xff && mPlayerIdOrData != NULL) {
         mWalkSpeedMax = (mPlayerIdOrData->mWalkSpeedMax << 9) / 0x3c;
         mRunSpeedMax = mWalkSpeedMax << 1;
     }
@@ -455,7 +455,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if (rideKind == PLAYER_RIDE_KIND_SUBMARINE) {
             rideKind = characterIndex;
         }
-        if (self->mKind == 1) {
+        if (self->mKind == PLAYER_CHARACTER_PLAYER) {
             self->mPlayerIdOrData = *(NpcParams **) &spawn->mIds;
             self->mPartyIndex = (signed char) spawn->mPlayerIndex;
             self->mRecentPositionCount = 0;
@@ -482,7 +482,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
             self->mPlayerPad.mPlayerIndex = spawn->mPlayerIndex;
             self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT0_DISABLED;
             self->mCharacterFlags |= CHARACTER_FLAG_MAP_TINT3_DISABLED;
-        } else if (self->mKind == 2) {
+        } else if (self->mKind == PLAYER_CHARACTER_NPC) {
             if (gMissionData != NULL) {
                 self->mCharacterId = spawn->mIds.mPlayerIdOrDataIndex;
                 self->mCharacterIndex = spawn->mIds.mCharacterIndex;
@@ -579,7 +579,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         TPTarget &base = *self;
         base.SetTouchOwner(self);
         self->mTouchPriority = 4;
-        if (self->mKind == 1) {
+        if (self->mKind == PLAYER_CHARACTER_PLAYER) {
             SetTouchListed(*self, FALSE);
             self->mTouchFlags &= ~TOUCH_TARGET_FLAG_TOUCHABLE;
         } else if (self->mCharacterData->mTouchShapeKind == TOUCH_KIND_NONE) {
@@ -620,7 +620,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->mBodyOffsetY = bodyOffset.y;
         self->mBodyOffsetZ = bodyOffset.z;
         self->SetupBodyRadius();
-        if (self->mKind == 1) {
+        if (self->mKind == PLAYER_CHARACTER_PLAYER) {
             self->mKindBits = 1;
             self->mFlags |= COLLISION_FLAG_ENABLED;
         } else {
@@ -631,7 +631,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         self->SetupProbeRadius();
         self->mMoveSpeed = 0;
         self->mMoveSpeedEasing = 0;
-        if (self->mKind == 2) {
+        if (self->mKind == PLAYER_CHARACTER_NPC) {
             self->mCollisionMask.mCollision |= 0x40;
         }
         SetShadowSize(&self->mShadow, self->mCharacterData->mShadowSize << 9);
@@ -653,7 +653,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if ((self->mStatusValues.mStatusFlags & PLAYER_STATUS_FLAG_HOVERING) > 0) {
             self->StartHover(0);
         }
-        if (self->mKind == 2) {
+        if (self->mKind == PLAYER_CHARACTER_NPC) {
             self->mCharacterFlags |= 0x80000;
         }
         self->mSpawnedOnLadder =
@@ -696,9 +696,9 @@ void KeepPlayerHeldInput(Player *character) {
 s32 Player::GetPlayerKind() {
     s32 entryIndex;
     NpcParams *entry;
-    if (mKind == 1) {
+    if (mKind == PLAYER_CHARACTER_PLAYER) {
         return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPlayerKind;
-    } else if (mKind == 2) {
+    } else if (mKind == PLAYER_CHARACTER_NPC) {
         entryIndex = GetCharacterId();
         if (entryIndex < 0) {
             return 2;
@@ -1399,7 +1399,7 @@ BOOL Player::TryJumpDown() {
 }
 
 BOOL Player::TryStartFall() {
-    if (mKind != 1) {
+    if (mKind != PLAYER_CHARACTER_PLAYER) {
         return FALSE;
     }
     if (mFallDisabled != 0) {
@@ -1487,7 +1487,7 @@ BOOL Player::TryUseLadder() {
             SubtractFromVec(&movement, lastPositionCopy);
             movement.y = 0;
             // On this kind of ladder cell the rest of the party is called back first.
-            if (mKind == 1 && (mCollisionBits & MAP_ATTR_RECALL_LADDER)) {
+            if (mKind == PLAYER_CHARACTER_PLAYER && (mCollisionBits & MAP_ATTR_RECALL_LADDER)) {
                 if (movement.z > 0) {
                     gModeMgr->RequestRecall(mPartyIndex);
                     EnterLadderDownWaitState();
@@ -1724,7 +1724,7 @@ BOOL Player::TryStartTalkOrScript(s32 playerIndex) {
     MapSpawnMgr *spawnMgr;
     s32 scriptId;
     s32 talkId;
-    if (mKind == 2) {
+    if (mKind == PLAYER_CHARACTER_NPC) {
         if (IsCharacterOnScreen(this) == FALSE) {
             return FALSE;
         }
@@ -1732,7 +1732,7 @@ BOOL Player::TryStartTalkOrScript(s32 playerIndex) {
     if ((this)->Character::TryStartTalkOrScript(playerIndex) != FALSE) {
         return TRUE;
     }
-    if (mKind != 1 && mKind == 2) {
+    if (mKind != PLAYER_CHARACTER_PLAYER && mKind == PLAYER_CHARACTER_NPC) {
         if (mSpawnId != -1) {
             spawnMgr = mAccessMap->mSpawnMgr;
             if (spawnMgr != NULL) {
@@ -1758,7 +1758,7 @@ void Player::UpdateTouchArea() {
         ScreenPoint screenPosition = GetMapScreenPosition(&player->mAccessMap, player->GetPosition());
         s32 x = screenPosition.mX;
         s32 y = screenPosition.mY;
-        if (player->mKind == 1) {
+        if (player->mKind == PLAYER_CHARACTER_PLAYER) {
             player->mScreenX = x;
             player->mScreenY = *(s32 *) &screenPosition.mY - 20;
         } else {
@@ -3021,8 +3021,8 @@ void Player::UpdateSounds() {
     if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
         return;
     }
-    if (mKind != 1) {
-        if (mKind != 2) {
+    if (mKind != PLAYER_CHARACTER_PLAYER) {
+        if (mKind != PLAYER_CHARACTER_NPC) {
             return;
         }
         if (mControl == NULL) {
@@ -3141,7 +3141,7 @@ void Player::UpdateNpcCollision() {
     s32 enable;
     s32 unused;
     Vec3 movement;
-    if (mKind == 2) {
+    if (mKind == PLAYER_CHARACTER_NPC) {
         if (mCharacterFlags & 0x80000) {
             mTargetMask = 1;
         } else {
@@ -3187,7 +3187,7 @@ void Player::UpdateMoveInput() {
     if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
         SetCharacterTurnEnabled(this, FALSE);
     }
-    if (mKind == 1) {
+    if (mKind == PLAYER_CHARACTER_PLAYER) {
         s32 memberIndex = GetMemberIndex();
         if (memberIndex == 0) {
             if (mRideKind == PLAYER_RIDE_KIND_SUBMARINE) {
@@ -3221,7 +3221,7 @@ void Player::UpdateMoveInput() {
             mMoveInputX = mPlayerPad.GetMoveX();
             mMoveInputY = mPlayerPad.GetMoveY();
         }
-    } else if (mKind == 2 && mPartyIndex != -1) {
+    } else if (mKind == PLAYER_CHARACTER_NPC && mPartyIndex != -1) {
         s32 memberIndex = GetMemberIndex();
         if (memberIndex == 0) {
             mMoveInputX = 0;
@@ -3244,7 +3244,7 @@ void Player::UpdateMoveInput() {
 // An NPC in the party that stays blocked for over 60 frames passes walls until the spot is free.
 void UpdateNpcWallPass(Player *npc) {
     Vec3 movement;
-    if (npc->GetMemberIndex() != 255 && npc->mKind == 2) {
+    if (npc->GetMemberIndex() != 255 && npc->mKind == PLAYER_CHARACTER_NPC) {
         if (npc->mPassingWalls == 0) {
             u8 blocked = npc->mHit;
             movement = *npc->GetPosition();
@@ -3412,13 +3412,13 @@ void Player::UpdateCurrentState() {
     s32 heading;
     s32 playRate;
     s32 decelOrSpeed;
-    if (mKind == 1) {
+    if (mKind == PLAYER_CHARACTER_PLAYER) {
         NopPlayerUpdate();
     }
     if (mControl != NULL) {
         mPlayerPad.mHeldInputIgnored = 1;
     }
-    if (mControl != NULL && mKind == 1) {
+    if (mControl != NULL && mKind == PLAYER_CHARACTER_PLAYER) {
         gModeMgr->SetHpGaugeEnabled(FALSE);
     }
     if (ShouldSkipUpdate(this) != FALSE) {
@@ -3452,9 +3452,9 @@ void Player::UpdateCurrentState() {
         CopyVec(&direction, &input);
         NormalizeVecXZ(&direction);
     }
-    if (mKind == 1) {
+    if (mKind == PLAYER_CHARACTER_PLAYER) {
         mKindBits = 1;
-    } else if (mKind == 2 && mPartyIndex != -1) {
+    } else if (mKind == PLAYER_CHARACTER_NPC && mPartyIndex != -1) {
         mKindBits = 4;
     } else {
         mKindBits = 2;
@@ -3654,7 +3654,7 @@ void Player::UpdateCurrentState() {
                 if (mPrevPos.z < GetPosition()->z) {
                     SetCharacterHeading(this, 0);
                 }
-                if (mKind == 1) {
+                if (mKind == PLAYER_CHARACTER_PLAYER) {
                     ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
                 }
                 EnterRestState();
@@ -3683,7 +3683,7 @@ void Player::UpdateCurrentState() {
                 mPos.x = mLadderEndPos.x;
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
-                if (mKind == 1) {
+                if (mKind == PLAYER_CHARACTER_PLAYER) {
                     ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
                 }
                 EnterRestState();
@@ -3769,7 +3769,7 @@ void Player::UpdateCurrentState() {
             mPos.x = mLandingPos.x;
             mPos.y = mLandingPos.y;
             mPos.z = mLandingPos.z;
-            if (mState == PLAYER_STATE_DAMAGE_FALL && mKind == 1) {
+            if (mState == PLAYER_STATE_DAMAGE_FALL && mKind == PLAYER_CHARACTER_PLAYER) {
                 ReturnRecalledFollowers(&gGameData->mParties[mPartyIndex]);
             }
             EnterLandingState(mPlayerParams->mLandingFrameCount);
@@ -4614,7 +4614,7 @@ void Player::UpdateAnim() {
     if (mUpdateHeld != 0) {
         return;
     }
-    if (mKind == 2 && mState == PLAYER_STATE_REST && IsInView() == FALSE) {
+    if (mKind == PLAYER_CHARACTER_NPC && mState == PLAYER_STATE_REST && IsInView() == FALSE) {
         return;
     }
     AdvanceBillboardAnimator(&mAnimator);
@@ -4637,7 +4637,7 @@ void UpdateCharacterAfterMove(Player *character) {
     if (character->mUpdateHeld != 0) {
         return;
     }
-    if (character->mKind == 1) {
+    if (character->mKind == PLAYER_CHARACTER_PLAYER) {
         position = *character->GetPosition();
         SetPartyPositionFromVec(&gGameData->mParties[character->mPartyIndex], position);
         s32 state = character->mState;
@@ -4699,7 +4699,7 @@ void UpdateCharacterAfterMove(Player *character) {
                 break;
             }
         }
-    } else if (character->mKind == 2) {
+    } else if (character->mKind == PLAYER_CHARACTER_NPC) {
         if (actor->GetMemberIndex() == 255 || character->mControl != NULL || character->IsInView() != FALSE) {
             character->mRecallTimer = MEMBER_RECALL_DELAY_FRAMES;
             return;
@@ -4884,7 +4884,7 @@ BOOL MoveAndSlideToFreeSide(Player *character, Vec3 pos, Vec3 target, Vec3 *resu
 void PushRecentPosition(Player *character, Vec3 *position) {
     s32 i;
     u8 count;
-    if (character->mKind != 1) {
+    if (character->mKind != PLAYER_CHARACTER_PLAYER) {
         return;
     }
     count = character->mRecentPositionCount;
@@ -4918,7 +4918,7 @@ BOOL PopRecentPosition(Player *character, Vec3 *position) {
 }
 
 BOOL PushPlayerOutOfCharacters(Player *character, Vec3 *newPosition, Vec3 *pushedPosition) {
-    if (character->mKind == 1) {
+    if (character->mKind == PLAYER_CHARACTER_PLAYER) {
         if (PushOutOfCharacters(*character, newPosition, pushedPosition) != FALSE) {
             return TRUE;
         }
@@ -4937,7 +4937,7 @@ void Player::UpdateMovement() {
     BOOL check;
     BOOL isMember;
     Vec3 *position;
-    if (mKind == 2) {
+    if (mKind == PLAYER_CHARACTER_NPC) {
         UpdateNpcWallPass(this);
     }
     mHit = 0;
@@ -4960,7 +4960,7 @@ void Player::UpdateMovement() {
     mPushedByCharacter = PushPlayerOutOfCharacters(this, &nextPos, &wantedPos);
     // Walls are skipped for a non-player character standing still outside the party, or a stuck member.
     flag = FALSE;
-    if (mKind == 2) {
+    if (mKind == PLAYER_CHARACTER_NPC) {
         skipsCollision = TRUE;
         isStill = FALSE;
         isSameXz = FALSE;
@@ -5074,7 +5074,7 @@ BOOL TryPassTriggersAndMapEntries(Player *character, Vec3 *oldPos, Vec3 *newPos)
     s32 heading;
     BOOL isEntryDirection;
     map = character->mAccessMap;
-    if (character->mKind != 1) {
+    if (character->mKind != PLAYER_CHARACTER_PLAYER) {
         return TRUE;
     }
     if (character->mControl != NULL) {
@@ -5149,7 +5149,7 @@ void Player::CollideWithHitAreas() {
     if (hitAreas == NULL) {
         return;
     }
-    if (mKind == 1) {
+    if (mKind == PLAYER_CHARACTER_PLAYER) {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
@@ -5165,7 +5165,7 @@ void Player::CollideWithHitAreas() {
                 }
             }
         }
-    } else if (mKind == 2) {
+    } else if (mKind == PLAYER_CHARACTER_NPC) {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & HIT_AREA_FLAG_ENABLED) != 0) {
@@ -5358,7 +5358,7 @@ Character *Player::PlaceRidePokemon() {
     if (pokemon) {
         s32 index = FindMemberIndex(&gGameData->mParties[mPartyIndex], pokemon);
         Party *party = &gGameData->mParties[mPartyIndex];
-        if (party->mMembers[index].mKind == 1) {
+        if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
             party->mMembers[index].mData.mRidden = 0;
         }
         pokemon->LeaveOutOfPlayState();
@@ -5390,7 +5390,7 @@ Character *Player::PlaceRidePokemon() {
 
 static inline BOOL IsMemberRidden(Party *party, s32 index) {
     s32 found = 0;
-    if (party->mMembers[index].mKind == 1 && party->mMembers[index].mData.mRidden != 0) {
+    if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON && party->mMembers[index].mData.mRidden != 0) {
         found = 1;
     }
     return found;
@@ -5399,7 +5399,7 @@ static inline BOOL IsMemberRidden(Party *party, s32 index) {
 BOOL Player::StopRide(Vec3 *goal, BOOL isAnimated, s32 ridePokemonLeaves) {
     mRidePokemonLeaves = ridePokemonLeaves;
     SetCharacterHandle(&mRideHandle, NULL);
-    if (mKind == 1) {
+    if (mKind == PLAYER_CHARACTER_PLAYER) {
         Party *party = &gGameData->mParties[mPartyIndex];
         s32 count = party->mMemberCount;
         s32 i;
@@ -5461,10 +5461,10 @@ void Player::StopCharacterJump() {
 }
 
 BOOL Player::HasMapIcon() {
-    if (mKind == 1) {
+    if (mKind == PLAYER_CHARACTER_PLAYER) {
         return TRUE;
     }
-    if (mKind == 2) {
+    if (mKind == PLAYER_CHARACTER_NPC) {
         if (GetMemberIndex() == 0xff) {
             return TRUE;
         }
@@ -5524,7 +5524,7 @@ void Player::OnCollide(CollCommon *other) {
     Vec3 midpoint;
     Vec3 selfPos;
     Vec3 hitPos;
-    if (self->mKind == 1) {
+    if (self->mKind == PLAYER_CHARACTER_PLAYER) {
         if (self->mInvincible != 0) {
             return;
         }
@@ -5656,7 +5656,7 @@ void Player::OnCollide(CollCommon *other) {
                 self->StopAndEnterFallHideState();
             }
         }
-    } else if (self->mKind == 2) {
+    } else if (self->mKind == PLAYER_CHARACTER_NPC) {
         // A non-player character only starts captures, and only when flagged for it.
         if ((self->mCharacterFlags & 0x80000) == 0) {
             return;

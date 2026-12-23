@@ -85,12 +85,12 @@ s32 Pokemon::GetNoInKind() {
 
 s32 Pokemon::GetCharacterKind() {
     if (mKind == POKEMON_KIND_FIELD) {
-        return 3;
+        return CHARACTER_KIND_FIELD_POKEMON;
     }
     if (mKind == POKEMON_KIND_FOLLOWER) {
-        return 4;
+        return CHARACTER_KIND_FOLLOWER;
     }
-    return 0;
+    return CHARACTER_KIND_OTHER;
 }
 
 // Loads the Pokemon, type line and experience files.

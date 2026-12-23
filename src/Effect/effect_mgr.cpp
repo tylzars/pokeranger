@@ -68,7 +68,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     owner = ownerRefPtr->GetCharacter();
     if (owner != NULL) {
         s32 kind = owner->GetCharacterKind();
-        if (kind == 3 || kind == 4) {
+        if (kind == CHARACTER_KIND_FIELD_POKEMON || kind == CHARACTER_KIND_FOLLOWER) {
             // Some species leave one effect of their own undrawn while a draw flag is set on them.
             ownerNumber = owner->GetCharacterId();
             if (ownerNumber == SPECIES_DIGDA || ownerNumber == SPECIES_DAGTRIO || ownerNumber == SPECIES_TUTININ) {

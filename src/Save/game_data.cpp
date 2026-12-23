@@ -1044,7 +1044,7 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
     u16 zeroes[6];
     party->mMemberCount = 1;
     party->mMembers[0].mKind = PARTY_MEMBER_PLAYER;
-    party->mMembers[0].mData.mRecord.mPlayer.mPlayerKind = 1;
+    party->mMembers[0].mData.mRecord.mPlayer.mPlayerKind = PLAYER_CHARACTER_PLAYER;
     party->mMembers[0].mData.mRecord.mPlayer.mRideKind = PLAYER_RIDE_KIND_NONE;
     __clear(zeroes, 12);
     party->mMembers[0].mData.mRecord.mPlayer.mStatusValues.mValues[0] = zeroes[0];
@@ -1065,10 +1065,10 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
     party->mMembers[0].mRecalled = 0;
     if (withPartner != 0) {
         party->mMemberCount = 2;
-        party->mMembers[PARTY_MEMBER_POKEMON].mKind = 1;
+        party->mMembers[1].mKind = PARTY_MEMBER_POKEMON;
         party->mMembers[1].mData.mRecord.mPokemon.mSpecies =
             GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[party->mPlayerIndex]);
-        party->mMembers[1].mData.mRecord.mPokemon.mKind = 1;
+        party->mMembers[1].mData.mRecord.mPokemon.mKind = POKEMON_KIND_FOLLOWER;
         party->mMembers[1].mData.mRecord.mPokemon.mPokemonFlags = 0;
         party->mMembers[1].mData.mRecord.mPokemon.mPosition.mVec.x = party->mPosition.x;
         party->mMembers[1].mData.mRecord.mPokemon.mPosition.mVec.y = party->mPosition.y;
@@ -1191,7 +1191,7 @@ void DetachPartyFromSpawns(Party *party) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            if (party->mMembers[i].mData.mRecord.mPlayer.mPlayerKind == 2) {
+            if (party->mMembers[i].mData.mRecord.mPlayer.mPlayerKind == PLAYER_CHARACTER_NPC) {
                 RemoveMemberAt(party, i);
                 DetachPartyFromSpawns(party);
                 return;
@@ -1301,10 +1301,11 @@ void ResetPartyMember(PartyMember *member) {
 // Creates a party member's map character, replacing the map's own copy of the same spawn.
 Character *SpawnMemberCharacter(PartyMember *member, Map *map) {
     Character *character = NULL;
-    if (member->mKind == 2) {
+    if (member->mKind == PARTY_MEMBER_PLAYER) {
         MapSpawnMgr *spawns;
         character = new (TakeFreeCharacter(gCharacterMgr)) Player(&member->mData.mRecord.mPlayer, map);
-        if (member->mData.mRecord.mPlayer.mPlayerKind == 2 && member->mData.mRecord.mPlayer.mIds.mSpawnId != -1) {
+        if (member->mData.mRecord.mPlayer.mPlayerKind == PLAYER_CHARACTER_NPC &&
+            member->mData.mRecord.mPlayer.mIds.mSpawnId != -1) {
             spawns = map->mSpawnMgr;
             if (spawns != NULL) {
                 Character *oldCharacter = GetSpawnedCharacter(spawns, member->mData.mRecord.mPlayer.mIds.mSpawnId);
@@ -1314,7 +1315,7 @@ Character *SpawnMemberCharacter(PartyMember *member, Map *map) {
                 SetSpawnSlotCharacter(spawns, character, member->mData.mRecord.mPlayer.mIds.mSpawnId);
             }
         }
-    } else if (member->mKind == 1) {
+    } else if (member->mKind == PARTY_MEMBER_POKEMON) {
         MapSpawnMgr *spawns;
         character = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&member->mData.mRecord.mPokemon, map);
         if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mMapId &&
@@ -1352,7 +1353,7 @@ void SaveMemberState(PartyMember *member) {
     if (IsCharacterHandleValid(&member->mCharacter)) {
         Player *character = (Player *) member->mCharacter.GetCharacter();
         if (character != NULL) {
-            if (member->mKind == 2) {
+            if (member->mKind == PARTY_MEMBER_PLAYER) {
                 Vec3 *position = character->GetPosition();
                 StoredStatusValues copy;
                 member->mData.mRecord.mPlayer.mPosition.mVec.x = position->x;
@@ -1367,7 +1368,7 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mRecord.mPlayer.mStatusValues.mValues[3] = copy.mValues[3];
                 member->mData.mRecord.mPlayer.mStatusValues.mValues[4] = copy.mValues[4];
                 member->mData.mRecord.mPlayer.mStatusValues.mValues[5] = copy.mValues[5];
-            } else if (member->mKind == 1) {
+            } else if (member->mKind == PARTY_MEMBER_POKEMON) {
                 Vec3 *position = character->GetPosition();
                 member->mData.mRecord.mPokemon.mPosition.mVec.x = position->x;
                 member->mData.mRecord.mPokemon.mPosition.mVec.y = position->y;
@@ -1398,11 +1399,11 @@ void RecallMember(PartyMember *member) {
     if (member->mRecalled == 0) {
         Character *character = member->mCharacter.GetCharacter();
         if (character != NULL) {
-            if (member->mKind == 1) {
-                if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
+            if (member->mKind == PARTY_MEMBER_POKEMON) {
+                if (!(member->mKind == PARTY_MEMBER_POKEMON && member->mData.mRidden != 0)) {
                     character->EnterOutOfPlayState();
                 }
-            } else if (member->mKind == 2) {
+            } else if (member->mKind == PARTY_MEMBER_PLAYER) {
                 SetCharacterHidden(character, 1);
             }
         }
@@ -1418,15 +1419,15 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
     if (member->mRecalled != 0) {
         Character *character = member->mCharacter.GetCharacter();
         if (character != NULL) {
-            if (member->mKind == 1) {
-                if (!(member->mKind == 1 && member->mData.mRidden != 0)) {
+            if (member->mKind == PARTY_MEMBER_POKEMON) {
+                if (!(member->mKind == PARTY_MEMBER_POKEMON && member->mData.mRidden != 0)) {
                     MemberPosition shifted;
                     character->LeaveOutOfPlayState();
                     shifted = *(MemberPosition *) position;
                     shifted.mVec.z -= 0x200;
                     character->SetPosition(&shifted.mVec);
                 }
-            } else if (member->mKind == 2) {
+            } else if (member->mKind == PARTY_MEMBER_PLAYER) {
                 SetCharacterHidden(character, 0);
                 character->SetPosition(position);
             }
@@ -1447,12 +1448,12 @@ void SetPartyPosition(Party *party, Vec3 *position, s32 angle) {
     party->mPosition = *position;
     party->mCameraGoal = *position;
     for (i = 0; i < party->mMemberCount; i++) {
-        if (party->mMembers[i].mKind == 2) {
+        if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
             party->mMembers[i].mData.mRecord.mPlayer.mPosition.mVec.x = position->x;
             party->mMembers[i].mData.mRecord.mPlayer.mPosition.mVec.y = position->y;
             party->mMembers[i].mData.mRecord.mPlayer.mPosition.mVec.z = position->z;
             party->mMembers[i].mData.mRecord.mPlayer.mHeading = angle;
-        } else if (party->mMembers[i].mKind == 1) {
+        } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
             party->mMembers[i].mData.mRecord.mPokemon.mPosition.mVec.x = position->x;
             party->mMembers[i].mData.mRecord.mPokemon.mPosition.mVec.y = position->y;
             party->mMembers[i].mData.mRecord.mPokemon.mPosition.mVec.z = position->z;
@@ -1690,7 +1691,7 @@ BOOL IsRemovableCharacter(Party *party, Character *character) {
     if (memberIndex != -1) {
         return IsRemovableMember(party, memberIndex);
     }
-    if (character->GetCharacterKind() == 4) {
+    if (character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
         PokemonDataTable *pokemonDataTable;
         if (character->mCharacterFlags & CHARACTER_FLAG_NOT_REMOVABLE) {
             return FALSE;
@@ -1818,10 +1819,10 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
     s32 typeId;
     MapSpawnMgr *spawnMgr;
     s32 kind = character->GetCharacterKind();
-    if (kind != 1 && kind == 2) {
+    if (kind != CHARACTER_KIND_PLAYER && kind == CHARACTER_KIND_NPC) {
         Player *player = (Player *) character;
         spawnMgr = character->mAccessMap->mSpawnMgr;
-        entry.mPlayerKind = 2;
+        entry.mPlayerKind = PLAYER_CHARACTER_NPC;
         entry.mRideKind = PLAYER_RIDE_KIND_NONE;
         __clear(zeroes, 12);
         entry.mStatusValues.mValues[0] = zeroes[0];
@@ -1834,7 +1835,7 @@ s32 AddPlayerCharacter(Party *party, Character *character, s32 index) {
         entry.mIds.mPlayerIdOrDataIndex = character->GetCharacterId();
         typeId = character->GetCharacterId();
         x = -1;
-        if (typeId == x && player->mKind == 2) {
+        if (typeId == x && player->mKind == PLAYER_CHARACTER_NPC) {
             x = player->mCharacterIndex;
         }
         entry.mIds.mCharacterIndex = x;
@@ -1866,7 +1867,7 @@ void RemoveMemberCharacter(Party *party, Character *character) {
     for (i = 0; i < party->mMemberCount; i++) {
         if (GetMemberCharacterInline(party, i) == character) {
             RemoveMemberAt(party, i);
-            if (character->GetCharacterKind() == 2) {
+            if (character->GetCharacterKind() == CHARACTER_KIND_NPC) {
                 character->SetCharacterPartyIndex(-1);
                 character->SetMemberIndex(0xff);
             }
@@ -2679,7 +2680,7 @@ void UpdateFollowSpacing(Party *party) {
     s32 offscreenRadius = 0;
     Character *noCharacter = 0;
     for (u32 i = 0; i < party->mMemberCount; i++) {
-        if (party->mMembers[i].mKind == 1) {
+        if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
             Character *character = IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)
                                        ? party->mMembers[i].mCharacter.mCharacter
                                        : noCharacter;
@@ -3339,7 +3340,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mMembers[0].mTalkScriptId = 0;
     save->mParty.mMembers[0].mSpawnCharacterId = 0;
     save->mParty.mMembers[0].mUnk_3c = 0;
-    save->mParty.mMembers[0].mKind = 1;
+    save->mParty.mMembers[0].mKind = PLAYER_CHARACTER_PLAYER;
     save->mParty.mMembers[0].mRideKind = 0;
     __clear(blank.mStatusValues, 12);
     save->mParty.mMembers[0].mStatusValues.mValues[0] = blank.mStatusValues[0];
@@ -3371,7 +3372,7 @@ void GameData::SetupForMission(s32 missionId) {
         }
         save->mParty.mMembers[1].mSpecies = species;
     }
-    save->mParty.mMembers[1].mKind = 1;
+    save->mParty.mMembers[1].mKind = POKEMON_KIND_FOLLOWER;
     save->mParty.mMembers[1].mPokemonFlags = 0;
     save->mParty.mMembers[1].mPokemonPosition.mVec.x = blank.mPositionX;
     save->mParty.mMembers[1].mPokemonPosition.mVec.y = blank.mPositionY;

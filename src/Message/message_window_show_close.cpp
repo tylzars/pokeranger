@@ -63,7 +63,8 @@ MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId) {
     Character *speaker = FindCharacter(gCharacterMgr, speakerId);
     MessageWindow *window = SetupMessageWindow(kind);
     if (speaker != NULL) {
-        if (speaker->GetCharacterKind() == 3 || speaker->GetCharacterKind() == 4) {
+        if (speaker->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
+            speaker->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
             window->SetHighlightColors(2);
         } else if (speaker->GetPlayerKind() == 0) {
             window->SetHighlightColors(0);

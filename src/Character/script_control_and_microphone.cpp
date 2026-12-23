@@ -295,7 +295,7 @@ void ScriptControlRandomWalk::UpdateControl(Character *ownerAddress) {
         mPickTimer = RandomBelow(&gMapMgr->mRandom, 0x12c) + 0x12c;
         // Characters listed by the mission have their own walking range.
         range = 0x4000;
-        if (character->GetCharacterKind() == 2) {
+        if (character->GetCharacterKind() == CHARACTER_KIND_NPC) {
             s32 i = character->GetCharacterId();
             MissionDataView *table = gMissionData->mLoadedData;
             NpcParams *record;

@@ -223,7 +223,9 @@ ControlMove::~ControlMove() {
 }
 
 void ControlMove::PlayMoveFgm(Character *character) {
-    if (character != NULL && (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) &&
+    if (character != NULL &&
+        (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
+         character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
         character->GetCharacterId() == SPECIES_DODO && character->mAnimation == POKEMON_ANIM_WALK) {
         s32 prevCommandPos = mPrevCommandPos;
         s32 commandPos = character->mAnim.mCommandPos;

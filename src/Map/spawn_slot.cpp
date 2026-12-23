@@ -607,7 +607,7 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
             if (slot->mCharacterSpawn != NULL) {
                 firstMetOrFlags = slot->mCharacterSpawn->mFlags;
             }
-            params.mPlayerKind = 2;
+            params.mPlayerKind = PLAYER_CHARACTER_NPC;
             params.mRideKind = PLAYER_RIDE_KIND_NONE;
             __clear(zeroes, 12);
             params.mStatusValues.mValues[0] = zeroes[0];
@@ -829,7 +829,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         if (IsNearAnyPlayer(position) != FALSE) {
             return;
         }
-        if (GetCharacterHandleKind(&slot->mCharacter) == 4) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == CHARACTER_KIND_FOLLOWER) {
             return;
         }
         object = slot->mCharacter.GetCharacter();
@@ -981,7 +981,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         slot->mScriptId = scriptId;
         FindOrAddCharacterHandle(gCharacterMgr, object);
     } else if (fourthMet == 0) {
-        if (GetCharacterHandleKind(&slot->mCharacter) == 4) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == CHARACTER_KIND_FOLLOWER) {
             return;
         }
         object = slot->mCharacter.GetCharacter();
@@ -999,13 +999,13 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
             return;
         }
         // Some kinds are never removed this way.
-        if (GetCharacterHandleKind(&slot->mCharacter) == 5) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == CHARACTER_KIND_YAKUMONO) {
             return;
         }
-        if (GetCharacterHandleKind(&slot->mCharacter) == 6) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == CHARACTER_KIND_ITEM) {
             return;
         }
-        if (GetCharacterHandleKind(&slot->mCharacter) == 4) {
+        if (GetCharacterHandleKind(&slot->mCharacter) == CHARACTER_KIND_FOLLOWER) {
             return;
         }
         object = slot->mCharacter.GetCharacter();

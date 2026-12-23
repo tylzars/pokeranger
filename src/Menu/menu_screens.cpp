@@ -2583,7 +2583,7 @@ s32 CountMenuPartyPokemon() {
     i = count;
     if (memberCount > 0) {
         for (; i < memberCount; i++) {
-            if (party->mMembers[i].mKind == 1) {
+            if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
                 count++;
             }
         }
@@ -2631,7 +2631,7 @@ void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
         case 0:
             menu->mMemberIndex = 0;
             for (i = 0; i < memberCount; i++) {
-                if (gGameData->mParties[0].mMembers[menu->mMemberIndex].mKind == 1) {
+                if (gGameData->mParties[0].mMembers[menu->mMemberIndex].mKind == PARTY_MEMBER_POKEMON) {
                     return;
                 }
                 menu->mMemberIndex += 1;
@@ -2649,7 +2649,7 @@ void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
             }
             for (i = 0; i < memberCount; i++) {
                 party = &gGameData->mParties[0];
-                if (party->mMembers[menu->mMemberIndex].mKind == 1) {
+                if (party->mMembers[menu->mMemberIndex].mKind == PARTY_MEMBER_POKEMON) {
                     return;
                 }
                 ++menu->mMemberIndex;
@@ -2673,7 +2673,7 @@ void ChangeSelectedMember(MenuBase *menu, s32 moveKind) {
 
             for (i = 0; i < memberCount; i++) {
                 u16 memberIndex = menu->mMemberIndex;
-                if (gGameData->mParties[0].mMembers[memberIndex].mKind == 1) {
+                if (gGameData->mParties[0].mMembers[memberIndex].mKind == PARTY_MEMBER_POKEMON) {
                     return;
                 }
                 if (memberIndex != 0) {

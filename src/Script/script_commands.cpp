@@ -507,8 +507,9 @@ void SetPartyMembersFlag(s32 party, s32 enable) {
     s32 i;
     for (i = 0; i < memberCount; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[party], i);
-        if (member != NULL && member->GetCharacterKind() == 2 && member->GetCharacterKind() == 1 &&
-            member->GetCharacterKind() == 4) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_NPC &&
+            member->GetCharacterKind() == CHARACTER_KIND_PLAYER &&
+            member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
             if (enable != 0) {
                 member->mFlags |= COLLISION_FLAG_SOLID;
             } else {
@@ -1355,7 +1356,8 @@ s32 ScriptThread::ScriptShowCharacter(s32) {
 s32 ScriptThread::ScriptIsCharacterHidden(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
+        if (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
+            character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
             BOOL isHidden = character->IsHiddenOutOfPlay();
             mStack[++mStackTop] = isHidden;
         } else {
@@ -1795,7 +1797,7 @@ s32 ScriptThread::ScriptRemoveNpcMember(s32) {
     index = -1;
     for (; i < count; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 2 && member->GetCharacterId() == npcId) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_NPC && member->GetCharacterId() == npcId) {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
             index = FindOrAddCharacterHandle(gCharacterMgr, member);
             break;
@@ -1835,7 +1837,8 @@ s32 ScriptThread::ScriptRemoveFollowerMember(s32) {
     count = gGameData->mParties[mPartyIndex].mMemberCount;
     for (; i < count; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 4 && member->GetCharacterId() == pokemonId) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER &&
+            member->GetCharacterId() == pokemonId) {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
             SetWaitControl(gCharacterMgr, member);
             index = FindOrAddCharacterHandle(gCharacterMgr, member);
@@ -2203,7 +2206,7 @@ s32 ScriptThread::ScriptRemoveNpcMemberNoResult(s32) {
     count = gGameData->mParties[mPartyIndex].mMemberCount;
     for (i = 0; i < count; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 2 && npcId == member->GetCharacterId()) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_NPC && npcId == member->GetCharacterId()) {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
             break;
         }
@@ -2220,7 +2223,8 @@ s32 ScriptThread::ScriptHasPokemonMember(s32) {
     found = FALSE;
     for (i = 0; i < count; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 4 && species == member->GetCharacterId()) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER &&
+            species == member->GetCharacterId()) {
             found = TRUE;
             break;
         }
@@ -2256,7 +2260,7 @@ s32 ScriptThread::ScriptHasNpcMember(s32) {
     found = FALSE;
     for (i = 0; i < count; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 2 && npcId == member->GetCharacterId()) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_NPC && npcId == member->GetCharacterId()) {
             found = TRUE;
             break;
         }
@@ -2285,7 +2289,8 @@ s32 ScriptThread::ScriptDeleteBetbeterMembers(s32) {
     s32 i = 0;
     do {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 4 && member->GetCharacterId() == SPECIES_BETBETER) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER &&
+            member->GetCharacterId() == SPECIES_BETBETER) {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
             delete member;
         } else {
@@ -2476,7 +2481,7 @@ s32 ScriptThread::ScriptDeletePokemonMembers(s32) {
     s32 i;
     for (i = gGameData->mParties[mPartyIndex].mMemberCount - 1; i > 0; i--) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 4) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
             s32 species = member->GetCharacterId();
             if (species != SPECIES_PLUSLE_PARTNER && species != SPECIES_MINUN_PARTNER) {
                 RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
@@ -2606,7 +2611,7 @@ s32 ScriptThread::ScriptHideMapWeatherKiri3(s32) {
 s32 ScriptThread::ScriptSetHelpDoneScriptByIndex(s32) {
     s32 scriptId = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != NULL && character->GetCharacterKind() == 5) {
+    if (character != NULL && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO) {
         character->SetHelpDoneScriptId(scriptId);
     }
     return 3;
@@ -2628,7 +2633,7 @@ s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
     spawnData.mSpawnMapId = 0;
     spawnData.mSpawnId = -1;
     spawnData.mSourcePokemon = 0;
-    spawnData.mKind = 1;
+    spawnData.mKind = POKEMON_KIND_FOLLOWER;
     spawnData.mPartyIndex = mPartyIndex;
     spawnData.mUnk_2a = 0;
     Character *pokemon = SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],
@@ -2657,7 +2662,8 @@ s32 ScriptThread::ScriptCountPokemonMembers(s32) {
     s32 i;
     for (i = 0; i < count; i++) {
         Character *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-        if (member != NULL && member->GetCharacterKind() == 4 && species == member->GetCharacterId()) {
+        if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER &&
+            species == member->GetCharacterId()) {
             matches++;
         }
     }
@@ -2718,7 +2724,7 @@ s32 ScriptThread::ScriptClearCharacterTalkScript(s32) {
 
 s32 ScriptThread::ScriptClearHelpDoneScriptByIndex(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-    if (character != NULL && character->GetCharacterKind() == 5) {
+    if (character != NULL && character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO) {
         character->SetHelpDoneScriptId(0);
     }
     return 3;
@@ -3140,7 +3146,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             break;
         // Join the party; a character of one kind is rebuilt as a party member first.
         case SCRIPT_TARGET_JOIN_PARTY:
-            if (character->GetCharacterKind() == 3) {
+            if (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON) {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 spawnData.mSpecies = character->GetCharacterId();
                 spawnData.mPokemonFlags = 0;
@@ -3148,7 +3154,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 spawnData.mSpawnMapId = character->GetSpawnMapId();
                 spawnData.mSpawnId = character->GetSpawnId();
                 spawnData.mSourcePokemon = 0;
-                spawnData.mKind = 1;
+                spawnData.mKind = POKEMON_KIND_FOLLOWER;
                 spawnData.mPartyIndex = mPartyIndex;
                 spawnData.mUnk_2a = 0;
                 s32 spawnCharacterId = character->mSpawnCharacterId;
@@ -3262,7 +3268,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             s32 i = gGameData->mParties[mPartyIndex].mMemberCount - 1;
             for (; i > 0; i--) {
                 Player *member = GetMemberCharacter(&gGameData->mParties[mPartyIndex], i);
-                if (member != NULL && member->GetCharacterKind() == 4) {
+                if (member != NULL && member->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                     s32 species = member->GetCharacterId();
                     if (species != SPECIES_PLUSLE_PARTNER && species != SPECIES_MINUN_PARTNER && species == operand) {
                         RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], member);
@@ -3553,7 +3559,7 @@ s32 ScriptThread::ScriptExecCharacterScript(s32) {
         case SCRIPT_CHARACTER_OP_HELP_DONE: {
             Character *character = FindCharacter(gCharacterMgr, lookupId);
             if (character != NULL) {
-                if (character->GetCharacterKind() == 5) {
+                if (character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO) {
                     character->SetHelpDoneScriptId(value);
                 }
             }
@@ -4347,7 +4353,8 @@ s32 ScriptThread::ScriptExecPlayer(BOOL isWaiting) {
         case 0: {
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                if (character->GetCharacterKind() == 1 || character->GetCharacterKind() == 2) {
+                if (character->GetCharacterKind() == CHARACTER_KIND_PLAYER ||
+                    character->GetCharacterKind() == CHARACTER_KIND_NPC) {
                     ((Player *) character)->StartPose(FALSE);
                 }
             }
@@ -4472,7 +4479,7 @@ s32 ScriptThread::ScriptExecPlayer(BOOL isWaiting) {
         // Spawn an extra player character at a map point.
         case 15: {
             position = GetMapPointPosition(gScriptMgr, mStack[mStackTop--]);
-            spawn.mPlayerKind = 2;
+            spawn.mPlayerKind = PLAYER_CHARACTER_NPC;
             spawn.mRideKind = PLAYER_RIDE_KIND_DODORIO;
             __clear(zeroes, 12);
             spawn.mStatusValues.mValues[0] = zeroes[0];
@@ -5150,7 +5157,8 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
             mStack[++mStackTop] = 0;
             return 3;
         }
-        if (character->GetCharacterKind() != 3 && character->GetCharacterKind() != 4) {
+        if (character->GetCharacterKind() != CHARACTER_KIND_FIELD_POKEMON &&
+            character->GetCharacterKind() != CHARACTER_KIND_FOLLOWER) {
             mStack[++mStackTop] = 0;
             return 3;
         }

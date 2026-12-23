@@ -403,7 +403,7 @@ void SetYakumonoMovePosition(Yakumono *yakumono, Vec3 *position) {
 
 s32 Yakumono::GetShownKind() {
     if (mListEntry != NULL && mListEntry->mSpecies != 0) {
-        return 3;
+        return CHARACTER_KIND_FIELD_POKEMON;
     }
     return GetCharacterKind();
 }

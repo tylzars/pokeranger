@@ -134,7 +134,7 @@ BOOL UpdateTimersAndFollow(Pokemon *object) {
     if (object->mFootstepShakeDisabled == 0 && UpdateFootstepShake(object) == FALSE) {
         object->mFootstepShakeDisabled = 1;
     }
-    if (object->mKind == 2) {
+    if (object->mKind == POKEMON_KIND_CAPTURE) {
         if (object->mAccessMap->IsCaptureActive() != FALSE) {
             if (object->mTimeLimitTimer != 0) {
                 object->mTimeLimitTimer--;
@@ -185,7 +185,7 @@ BOOL UpdateTimersAndFollow(Pokemon *object) {
         if (object->mIdleActionTimer != 0) {
             object->mIdleActionTimer--;
         }
-    } else if (object->mKind == 1) {
+    } else if (object->mKind == POKEMON_KIND_FOLLOWER) {
         UpdateFollowPoint(object);
         if (object->mViewWarpDisabled == 0 && TryWarpOffView(object) != FALSE) {
             return TRUE;

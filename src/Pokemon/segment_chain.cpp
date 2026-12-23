@@ -207,7 +207,8 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             chain->mDistanceMoved = chain->mDistanceMoved + (movedX + movedZ);
             chain->mLastOwnerPos = position;
             // One species also counts its animation steps, starting over with each loop.
-            if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetNoInKind() == SPECIES_NO_GYARADOS_F) {
+            if (chain->mOwner->GetCharacterKind() != CHARACTER_KIND_YAKUMONO &&
+                chain->mOwner->GetNoInKind() == SPECIES_NO_GYARADOS_F) {
                 chain->mOwnerAnimStepCount = chain->mOwnerAnimStepCount + chain->mOwner->mAnim.mStepsPerCall;
                 Billboard &ownerBillboard = *chain->mOwner;
                 if (ownerBillboard.mAnim.mCommandPos == 0 && ownerBillboard.mAnim.mFrameTimer == 10) {
@@ -281,8 +282,8 @@ void DrawSegmentChain(SegmentChain *chain) {
             billboard->mPaletteBlend.mTintColor = chain->mOwner->mTintColor;
             billboard->mPaletteBlend.mTintWeight = alpha;
             billboard->mDrawFlags |= BILLBOARD_FLAG_PALETTE_DIRTY;
-            if (chain->mOwner->GetCharacterKind() != 5 && chain->mOwner->GetCharacterKind() != 3 &&
-                chain->mOwner->mToonShaded != 0) {
+            if (chain->mOwner->GetCharacterKind() != CHARACTER_KIND_YAKUMONO &&
+                chain->mOwner->GetCharacterKind() != CHARACTER_KIND_FIELD_POKEMON && chain->mOwner->mToonShaded != 0) {
                 reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
                 G3X_SetToonTable(GetToonTable());
                 SetZSortPolygonAttr(*chain->mSegments[i].mBillboard, toonAttr, 2, 3, 16, chain->mOwner->mAlpha,
@@ -452,7 +453,7 @@ void SampleTrail(SegmentChain *chain, s32 *distance, Vec3 *outPosition, s32 *out
 
 // Keeps a hit area at each set spot along the chain, on only while its owner can be captured.
 void UpdateSegmentHitAreas(SegmentChain *chain) {
-    if (chain->mOwner->GetCharacterKind() == 5) {
+    if (chain->mOwner->GetCharacterKind() == CHARACTER_KIND_YAKUMONO) {
         return;
     }
     SegmentHitAreaDef *areaDef = chain->mData->mHitAreaDefs;
@@ -478,7 +479,7 @@ void UpdateSegmentHitAreas(SegmentChain *chain) {
             if ((chain->mFlags & SEGMENT_CHAIN_HIT_AREAS_ENABLED) != 0 && capturable != 0) {
                 Vec3 position = *GetTrailPoint(chain, (distance - chain->mHeadDistance) >> 11);
                 if (strength == ~0) {
-                    if (chain->mOwner->GetCharacterKind() != 3) {
+                    if (chain->mOwner->GetCharacterKind() != CHARACTER_KIND_FIELD_POKEMON) {
                         strength = chain->mOwner->mAttackStrength;
                     } else {
                         strength = 0;

@@ -199,7 +199,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, ScreenPoint *outPoint, s32 distance) {
     if (character == NULL) {
         return FALSE;
     }
-    if (character->GetCharacterKind() != 1) {
+    if (character->GetCharacterKind() != CHARACTER_KIND_PLAYER) {
         return FALSE;
     }
     if (character->mControl != NULL) {

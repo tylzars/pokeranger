@@ -776,7 +776,8 @@ void Character::UpdateAnim() {
     s32 animIndex;
     u32 prevAnimIndex;
     if ((mCharacterFlags & CHARACTER_FLAG_ANIM_ADVANCES) != 0) {
-        if (GetCharacterKind() != 3 && GetCharacterKind() != 4 && mAnimWritten == 0) {
+        if (GetCharacterKind() != CHARACTER_KIND_FIELD_POKEMON && GetCharacterKind() != CHARACTER_KIND_FOLLOWER &&
+            mAnimWritten == 0) {
             prevAnimIndex = mFacing;
             animIndex = GetDirectionAnimIndex(prevAnimIndex, GetHeading(), mFacingMode);
             if (animIndex != mFacing) {
@@ -812,16 +813,16 @@ s32 GetCharacterOutlinePalette(Character *character) {
     }
     if ((flags & CHARACTER_FLAG_KIND_OUTLINE) != 0) {
         kind = character->GetShownKind();
-        if (kind == 4 || kind == 0) {
+        if (kind == CHARACTER_KIND_FOLLOWER || kind == CHARACTER_KIND_OTHER) {
             return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[1]);
         }
-        if (kind == 5) {
+        if (kind == CHARACTER_KIND_YAKUMONO) {
             return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
         }
-        if (kind == 6) {
+        if (kind == CHARACTER_KIND_ITEM) {
             return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
         }
-        if (kind == 2) {
+        if (kind == CHARACTER_KIND_NPC) {
             return GetVramPaletteOffset(&gCharacterMgr->mOutlinePaletteVram[3]);
         }
         if ((character->mCharacterFlags & 0x80000) != 0) {
@@ -953,7 +954,8 @@ void SetCharacterScriptHidden(Character *character, s32 hidden) {
     } else {
         character->mCharacterFlags &= ~CHARACTER_FLAG_SCRIPT_HIDDEN;
     }
-    if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
+    if (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
+        character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
         s32 isHidden;
         if ((character->mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0) {
             isHidden = 1;
@@ -1066,7 +1068,8 @@ BOOL Character::TryStartTalkOrScript(s32 playerIndex) {
     MapSpawnMgr *spawns;
     s32 mapScript;
     if ((mCharacterFlags & CHARACTER_FLAGS_HIDDEN) != 0 ||
-        ((GetCharacterKind() == 3 || GetCharacterKind() == 4) && IsHiddenOutOfPlay() != FALSE)) {
+        ((GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON || GetCharacterKind() == CHARACTER_KIND_FOLLOWER) &&
+         IsHiddenOutOfPlay() != FALSE)) {
         return FALSE;
     }
     // Only the first found runs: own script, queued mission script, own message, then the others.
@@ -1148,19 +1151,19 @@ s32 Character::GetMapIconKind() {
             if ((flags & CHARACTER_FLAG_MAP_ICON5) != 0) {
                 return 5;
             }
-            if (GetCharacterKind() == 1) {
+            if (GetCharacterKind() == CHARACTER_KIND_PLAYER) {
                 return 1;
             }
-            if (GetCharacterKind() == 2) {
+            if (GetCharacterKind() == CHARACTER_KIND_NPC) {
                 return 2;
             }
-            if (GetCharacterKind() == 4) {
+            if (GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                 return 4;
             }
-            if (GetCharacterKind() == 3) {
+            if (GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON) {
                 return 3;
             }
-            if (GetCharacterKind() == 5) {
+            if (GetCharacterKind() == CHARACTER_KIND_YAKUMONO) {
                 return 5;
             }
         }
@@ -1454,7 +1457,7 @@ s32 SpawnNpc(CharacterMgr *mgr, u32 characterId, Vec3 *position) {
             characterId = FindMapSpawnTypeId(map, characterId);
         }
         if (characterId != 0) {
-            params.mPlayerKind = 2;
+            params.mPlayerKind = PLAYER_CHARACTER_NPC;
             params.mRideKind = PLAYER_RIDE_KIND_NONE;
             __clear(zeroes, 12);
             params.mStatusValues.mValues[0] = zeroes[0];
@@ -1492,7 +1495,7 @@ s32 FindNpc(CharacterMgr *mgr, u32 characterId) {
         u32 spawnId = (u16) characterId;
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 2 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == CHARACTER_KIND_NPC &&
                 spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return i;
             }
@@ -1500,7 +1503,7 @@ s32 FindNpc(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 2 &&
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == CHARACTER_KIND_NPC &&
                 spawnId == character->mSpawnCharacterId) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
@@ -1508,7 +1511,7 @@ s32 FindNpc(CharacterMgr *mgr, u32 characterId) {
     } else {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 2 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == CHARACTER_KIND_NPC &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 return i;
             }
@@ -1516,7 +1519,7 @@ s32 FindNpc(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 2 &&
+            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == CHARACTER_KIND_NPC &&
                 characterId == character->GetCharacterId()) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
@@ -1538,7 +1541,7 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         u32 spawnId = (u16) characterId;
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == CHARACTER_KIND_YAKUMONO &&
                 spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 return i;
             }
@@ -1546,15 +1549,15 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
-                spawnId == character->mSpawnCharacterId) {
+            if (character->CharacterHandleKey::mSerial != 0 &&
+                character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO && spawnId == character->mSpawnCharacterId) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
         }
     } else {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == CHARACTER_KIND_YAKUMONO &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 return i;
             }
@@ -1562,7 +1565,8 @@ s32 FindYakumono(CharacterMgr *mgr, u32 characterId) {
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
+            if (character->CharacterHandleKey::mSerial != 0 &&
+                character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                 characterId == character->GetCharacterId()) {
                 return FindOrAddCharacterHandle(mgr, character);
             }
@@ -1584,7 +1588,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         Character *character;
 
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == CHARACTER_KIND_YAKUMONO &&
                 spawnId == GetCharacterHandleSpawnCharacterId(handle)) {
                 Vec3 offset;
                 Vec3 origin;
@@ -1599,8 +1603,8 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
-                spawnId == character->mSpawnCharacterId) {
+            if (character->CharacterHandleKey::mSerial != 0 &&
+                character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO && spawnId == character->mSpawnCharacterId) {
                 Vec3 offset;
                 Vec3 origin;
                 offset = *character->GetPosition();
@@ -1620,7 +1624,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         Character *character;
 
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
-            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == 5 &&
+            if (IsCharacterHandleValid(handle) != FALSE && GetCharacterHandleKind(handle) == CHARACTER_KIND_YAKUMONO &&
                 characterId == GetCharacterHandleTypeId(handle)) {
                 Vec3 offset;
                 Vec3 origin;
@@ -1635,7 +1639,8 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
         characters = mgr->mCharacters;
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
-            if (character->CharacterHandleKey::mSerial != 0 && character->GetCharacterKind() == 5 &&
+            if (character->CharacterHandleKey::mSerial != 0 &&
+                character->GetCharacterKind() == CHARACTER_KIND_YAKUMONO &&
                 characterId == character->GetCharacterId()) {
                 Vec3 offset;
                 Vec3 origin;
@@ -1666,7 +1671,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != FALSE) {
-                if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
+                if (GetCharacterHandleKind(handle) == CHARACTER_KIND_FIELD_POKEMON ||
+                    GetCharacterHandleKind(handle) == CHARACTER_KIND_FOLLOWER) {
                     if (tag == GetCharacterHandleSpawnCharacterId(handle)) {
                         return i;
                     }
@@ -1677,7 +1683,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->CharacterHandleKey::mSerial != 0) {
-                if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
+                if (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
+                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                     if (tag == character->mSpawnCharacterId) {
                         return FindOrAddCharacterHandle(mgr, character);
                     }
@@ -1688,7 +1695,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         handle = mgr->mCharacterHandles;
         for (i = 0; i < mgr->mCharacterCount; i++, handle++) {
             if (IsCharacterHandleValid(handle) != FALSE) {
-                if (GetCharacterHandleKind(handle) == 3 || GetCharacterHandleKind(handle) == 4) {
+                if (GetCharacterHandleKind(handle) == CHARACTER_KIND_FIELD_POKEMON ||
+                    GetCharacterHandleKind(handle) == CHARACTER_KIND_FOLLOWER) {
                     if (characterId == GetCharacterHandleTypeId(handle)) {
                         return i;
                     }
@@ -1699,7 +1707,8 @@ s32 FindPokemonIndex(CharacterMgr *mgr, u32 characterId) {
         for (j = 0; j < mgr->mCharacterCount; j++) {
             character = &characters[j];
             if (character->CharacterHandleKey::mSerial != 0) {
-                if (character->GetCharacterKind() == 3 || character->GetCharacterKind() == 4) {
+                if (character->GetCharacterKind() == CHARACTER_KIND_FIELD_POKEMON ||
+                    character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                     if (characterId == character->GetCharacterId()) {
                         return FindOrAddCharacterHandle(mgr, character);
                     }
@@ -1847,14 +1856,14 @@ void SetWaitControl(CharacterMgr *mgr, Character *character) {
 void SetAllWaitControls(CharacterMgr *mgr, u32 flags) {
     Player *characters = mgr->mCharacters;
     u32 i = 0;
-    s32 skipKind4 = flags & WAIT_CONTROLS_SKIP_KIND4;
+    s32 skipFollowers = flags & WAIT_CONTROLS_SKIP_FOLLOWERS;
     s32 skipControlled = flags & WAIT_CONTROLS_SKIP_CONTROLLED;
     Character *character;
     for (; i < mgr->mCharacterCount; i++) {
         character = &characters[i];
         if (character->CharacterHandleKey::mSerial != 0) {
-            if (skipKind4 != 0) {
-                if (character->GetCharacterKind() == 4) {
+            if (skipFollowers != 0) {
+                if (character->GetCharacterKind() == CHARACTER_KIND_FOLLOWER) {
                     continue;
                 }
             }
