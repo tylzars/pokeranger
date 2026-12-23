@@ -279,7 +279,7 @@ void PickMoveTarget(Pokemon *pokemon) {
     pokemon->mTarget.z = target.z;
 }
 
-Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
+Vec3 GetViewSidePoint(Pokemon *character, BOOL farSide) {
     Vec3 position = *character->GetPosition();
     ScreenPoint screenPos = GetMapScreenPosition(&character->mAccessMap, &position);
     s32 screenX;

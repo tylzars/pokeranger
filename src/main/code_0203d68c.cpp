@@ -59,7 +59,7 @@ void Pokemon::UpdateMoveEffects(Vec3 *velocity) {
 
 // Runs each frame: spawns footstep and other effects for the ground and the species.
 void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
-    s32 onClipTerrain = 0;
+    BOOL onClipTerrain = FALSE;
     s32 skipKindEffect = 0;
     s32 terrain = GetProbeTerrainAt(*this, GetPosition());
     // Effects depend on the terrain underfoot, at ground level only.
@@ -69,7 +69,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 if ((mUpdateFrames & 15) == 0) {
                     SpawnEffect53Pair();
                 }
-                onClipTerrain = 1;
+                onClipTerrain = TRUE;
                 skipKindEffect = onClipTerrain;
             }
             break;
@@ -281,7 +281,7 @@ void Pokemon::UpdateShadowAlpha() {
 }
 
 // Hides or clips the sprite when hidden or on covering terrain and decides whether its shadow shows.
-void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
+void Pokemon::UpdateClipAndShadow(BOOL onClipTerrain) {
     mHiddenByTerrain = 0;
     u8 hidden = mHidden;
     if (hidden != 0 || onClipTerrain != 0) {
@@ -347,7 +347,7 @@ void Pokemon::UpdateHiddenGroundEffect() {
     if (mHidden != 0) {
         if (GetPosition()->y <= 0) {
             if ((mUpdateFrames & 31) == 0) {
-                SetGroundEffect(1);
+                SetGroundEffect(TRUE);
             }
             SetGroundEffectLevel(mAlpha);
         }

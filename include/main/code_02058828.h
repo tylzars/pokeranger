@@ -47,7 +47,7 @@ s32 EnableObjectSpawnSlot(MapSpawnMgr *mgr, u32 slotIndex);
 s32 TakeObjectSpawnSlot(MapSpawnMgr *mgr);
 BOOL IsYakumonoSpawn(MapSpawnMgr *mgr, s32 spawnId);
 MapObjectSpawn *GetObjectSpawn(MapSpawnMgr *mgr, s32 spawnId);
-void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, s32 ignoreScreen);
+void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, BOOL ignoreScreen);
 void AdvanceSpawnGeneConditions(MapSpawnMgr *mgr, Map *map);
 void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map);
 Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, Map *map, s32 spawnId);

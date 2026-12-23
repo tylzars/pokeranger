@@ -41,12 +41,12 @@ void Pokemon::StopEffects() {
             mStateEffect.mSerial = 0;
         }
     }
-    SetSizedEffect14e(0);
-    SetSizedEffect158(0);
-    SetEffecte0(0);
-    SetEffectd7(0);
-    SetEffect152(0);
-    SetEffectc9(0);
-    SetEffectca(0);
+    SetSizedEffect14e(FALSE);
+    SetSizedEffect158(FALSE);
+    SetEffecte0(FALSE);
+    SetEffectd7(FALSE);
+    SetEffect152(FALSE);
+    SetEffectc9(FALSE);
+    SetEffectca(FALSE);
     mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
 }

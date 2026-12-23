@@ -54,6 +54,6 @@ typedef struct StreamSound {
 void SetStreamVolume(StreamSound *stream, s32 volume);
 void StopStream(StreamSound *stream, s32 fadeFrames);
 BOOL IsStreamPlaying(StreamSound *stream);
-void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo);
+void PlayStream(StreamSound *stream, s32 number, BOOL isStreamNo);
 
 BOOL IsSpeciesTableLoaded();

@@ -9,7 +9,7 @@
 class TPTarget;
 class Character;
 
-void SetTouchListed(TPTarget &object, int listed);
+void SetTouchListed(TPTarget &object, BOOL listed);
 
 // An object the stylus can touch.
 class TPTarget {

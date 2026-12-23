@@ -215,7 +215,7 @@ BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCoun
     loopFgm = -1;
     for (i = 0; i < insideCount; i++) {
         Pokemon *looped = inside[i];
-        AddCharacterLoop(line, 1, looped, &loopFgm, insideCount);
+        AddCharacterLoop(line, TRUE, looped, &loopFgm, insideCount);
         if (line->mType == 1) {
             AddRepeatLoops(line, looped, insideCount);
         }

@@ -10,7 +10,7 @@
 #pragma thumb off
 
 // Counts a loop around a Pokemon, with its number, sound and effects, and captures it when due.
-void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, Pokemon *character, s32 *loopFgm, s32 loopCharacterCount) {
+void AddCharacterLoop(CaptureLine *line, BOOL isDrawnLoop, Pokemon *character, s32 *loopFgm, s32 loopCharacterCount) {
     s32 slot;
     s32 ignored;
     s32 i;
@@ -134,7 +134,7 @@ void UpdateRepeatLoops(CaptureLine *line) {
     s32 looped = 0;
     s32 i;
     Character *cleared = 0;
-    s32 isDrawnLoop = 0;
+    BOOL isDrawnLoop = FALSE;
     s32 one = 1;
     s32 loopFgm = -1;
     u8 *entry;

@@ -25,8 +25,8 @@ struct InfoHpGaugePointObj : public InfoHpGaugeObj {
     /* 52 */ u8 mTimer;
 };
 
-void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, int gradual);
-void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual);
+void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, BOOL gradual);
+void EmptyHpPoint(InfoHpGaugePointObj *point, BOOL dropping, BOOL gradual);
 
 #define HP_GAUGE_HP_MAX 90
 // HP shown by one row of points.
@@ -60,9 +60,9 @@ void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount);
 u8 GetHpGaugeLevel(InfoHpGauge *view, u16 index);
 
 void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy);
-void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s32 gradual);
+void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, BOOL gradual);
 
-void SetHpGaugeParked(InfoHpGauge *view, s32 parked);
+void SetHpGaugeParked(InfoHpGauge *view, BOOL parked);
 
 #include "main/code_020b2624.h"
 #include "main/code_02000dd8.h"
@@ -131,7 +131,7 @@ struct InfoHpGauge {
 
 void UpdateHpGaugePositions(InfoHpGauge *gauge);
 
-void SetHpGaugeEffectVisible(InfoHpGauge *gauge, s32 visible);
+void SetHpGaugeEffectVisible(InfoHpGauge *gauge, BOOL visible);
 
 BOOL IsHpGaugeParked(InfoHpGauge *gauge);
 

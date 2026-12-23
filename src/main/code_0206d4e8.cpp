@@ -86,7 +86,7 @@ void AdvanceEffectStraight(EffectControl *effect) {
     SetBillboardPosition(*effect, pos);
 }
 
-void AdvanceEffectArcPos(EffectControl *effect, s32 isUp) {
+void AdvanceEffectArcPos(EffectControl *effect, BOOL isUp) {
     Vec3 pos = *effect->GetPosition();
     pos.x += effect->mVelocity.x >> 1;
     pos.z += effect->mVelocity.z >> 1;

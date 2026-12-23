@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-void Pokemon::SetSizedEffect158(int enable) {
+void Pokemon::SetSizedEffect158(BOOL enable) {
     if (enable) {
         Vec3 *position = GetShapePosition();
         Vec3 spawnPos;

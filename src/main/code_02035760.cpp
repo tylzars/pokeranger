@@ -33,7 +33,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
     Vec3 *position;
     switch (mStep) {
         case 0:
-            SetGroundEffect(0);
+            SetGroundEffect(FALSE);
             if (mOrbitEffectCount != 0) {
                 mStep = 40;
                 break;
@@ -232,7 +232,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
         case 50: {
             MapWeatherLayers *weather = &mAccessMap->mWeather;
             if (weather->mPulseKiriOn != 0) {
-                SetMapWeatherPulseKiri(weather, 0, 30);
+                SetMapWeatherPulseKiri(weather, FALSE, 30);
             }
             SpawnCaptureFullEffect();
             mCaptured = 1;

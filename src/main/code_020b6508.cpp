@@ -554,61 +554,61 @@ void CallQueue::RunQueuedCall(QueuedCall *call) {
 
 #pragma thumb off
 
-void QueueCall(CallQueue *queue, s32 code) {
-    queue->mCalls[queue->mWriteIndex].mCode = code;
-    queue->mWriteIndex++;
-    if (queue->mWriteIndex >= CALL_QUEUE_SIZE) {
-        queue->mWriteIndex = 0;
+void CallQueue::QueueCall(s32 code) {
+    mCalls[mWriteIndex].mCode = code;
+    mWriteIndex++;
+    if (mWriteIndex >= CALL_QUEUE_SIZE) {
+        mWriteIndex = 0;
     }
 }
 
-void QueueCallOneArg(CallQueue *queue, s32 code, s32 arg) {
-    QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
+void CallQueue::QueueCallOneArg(s32 code, s32 arg) {
+    QueuedCall *call = &mCalls[mWriteIndex];
 
     call->mCode = code;
     call->mArg = arg;
-    queue->mWriteIndex++;
-    if (queue->mWriteIndex >= CALL_QUEUE_SIZE) {
-        queue->mWriteIndex = 0;
+    mWriteIndex++;
+    if (mWriteIndex >= CALL_QUEUE_SIZE) {
+        mWriteIndex = 0;
     }
 }
 #pragma thumb on
 
 #pragma thumb off
 
-void QueueCallTwoArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo) {
-    QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
+void CallQueue::QueueCallTwoArgs(s32 code, s32 arg, s32 argTwo) {
+    QueuedCall *call = &mCalls[mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
     call->mArgTwo = argTwo;
-    queue->mWriteIndex = queue->mWriteIndex + 1;
-    if (queue->mWriteIndex >= CALL_QUEUE_SIZE) {
-        queue->mWriteIndex = 0;
+    mWriteIndex = mWriteIndex + 1;
+    if (mWriteIndex >= CALL_QUEUE_SIZE) {
+        mWriteIndex = 0;
     }
 }
 
-void QueueCallThreeArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree) {
-    QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
+void CallQueue::QueueCallThreeArgs(s32 code, s32 arg, s32 argTwo, s32 argThree) {
+    QueuedCall *call = &mCalls[mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
     call->mArgTwo = argTwo;
     call->mArgThree = argThree;
-    queue->mWriteIndex = queue->mWriteIndex + 1;
-    if (queue->mWriteIndex >= CALL_QUEUE_SIZE) {
-        queue->mWriteIndex = 0;
+    mWriteIndex = mWriteIndex + 1;
+    if (mWriteIndex >= CALL_QUEUE_SIZE) {
+        mWriteIndex = 0;
     }
 }
 
-void QueueCallFourArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour) {
-    QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
+void CallQueue::QueueCallFourArgs(s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour) {
+    QueuedCall *call = &mCalls[mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
     call->mArgTwo = argTwo;
     call->mArgThree = argThree;
     call->mArgFour = argFour;
-    queue->mWriteIndex = queue->mWriteIndex + 1;
-    if (queue->mWriteIndex >= CALL_QUEUE_SIZE) {
-        queue->mWriteIndex = 0;
+    mWriteIndex = mWriteIndex + 1;
+    if (mWriteIndex >= CALL_QUEUE_SIZE) {
+        mWriteIndex = 0;
     }
 }
 #pragma thumb on
@@ -616,17 +616,17 @@ void QueueCallFourArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argT
 #pragma thumb off
 #pragma optimize_for_size off
 
-void QueueCallFiveArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive) {
-    QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
+void CallQueue::QueueCallFiveArgs(s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive) {
+    QueuedCall *call = &mCalls[mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
     call->mArgTwo = argTwo;
     call->mArgThree = argThree;
     call->mArgFour = argFour;
     call->mArgFive = argFive;
-    queue->mWriteIndex = queue->mWriteIndex + 1;
-    if (queue->mWriteIndex >= CALL_QUEUE_SIZE) {
-        queue->mWriteIndex = 0;
+    mWriteIndex = mWriteIndex + 1;
+    if (mWriteIndex >= CALL_QUEUE_SIZE) {
+        mWriteIndex = 0;
     }
 }
 

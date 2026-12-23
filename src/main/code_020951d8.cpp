@@ -305,7 +305,7 @@ void StartYakumonoCommands(YakumonoCommandRunner *commands, s32 channel, AnimCha
     ExecYakumonoCommands(commands, &commands->mChannels[channel], yakumono);
 }
 
-void SetYakumonoEffectsHidden(YakumonoCommandRunner *commands, s32 hidden) {
+void SetYakumonoEffectsHidden(YakumonoCommandRunner *commands, BOOL hidden) {
     if (commands->mHidden != hidden) {
         commands->mHidden = hidden;
         if (commands->mHidden != 0) {

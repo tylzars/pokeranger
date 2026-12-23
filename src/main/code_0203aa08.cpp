@@ -306,7 +306,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
 }
 
 // Reacts to the player inside the sight range and angle; returns TRUE after a state change.
-BOOL Pokemon::TryKind0Reaction(int turnToPlayer) {
+BOOL Pokemon::TryKind0Reaction(BOOL turnToPlayer) {
     s32 groundOrDistance;
     s32 homeOrNear;
     BOOL isFadedIdle;

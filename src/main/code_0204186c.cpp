@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-void Pokemon::SetEffectc9(int enable) {
+void Pokemon::SetEffectc9(BOOL enable) {
     if (enable) {
         Vec3 *position = GetPosition();
         Vec3 spawnPos;
@@ -23,7 +23,7 @@ void Pokemon::SetEffectc9(int enable) {
     }
 }
 
-void Pokemon::SetEffectca(int enable) {
+void Pokemon::SetEffectca(BOOL enable) {
     if (enable) {
         Vec3 *position = GetPosition();
         Vec3 spawnPos;

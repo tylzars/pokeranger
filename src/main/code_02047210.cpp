@@ -186,7 +186,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
             case 118:
             case 119:
                 if (GetVariable(gMissionState, 0x100072) > 0) {
-                    SetMapGrayTint(this, 1, 0, 0xffff);
+                    SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
             case 109:
@@ -197,14 +197,14 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
             case 116:
             case 120:
                 if (GetVariable(gMissionState, 0x100071) > 0) {
-                    SetMapGrayTint(this, 1, 0, 0xffff);
+                    SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
             case 117:
             case 124:
             case 125:
                 if (GetVariable(gMissionState, 0x100079) > 0) {
-                    SetMapGrayTint(this, 1, 0, 0xffff);
+                    SetMapGrayTint(this, TRUE, 0, 0xffff);
                 }
                 break;
         }
@@ -510,7 +510,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
         }
     }
     if (reloadState != NULL && reloadState->mMapState.mIsWritten != 0 && reloadState->mMapState.mGrayTintOn != 0) {
-        SetMapGrayTint(this, 1, 0, reloadState->mMapState.mGrayTintColor);
+        SetMapGrayTint(this, TRUE, 0, reloadState->mMapState.mGrayTintColor);
     }
     if (reloadState != NULL && reloadState->mMapState.mShakePatternId != 0) {
         StartShakePattern(&mScreenShake, reloadState->mMapState.mShakePatternId);
@@ -596,9 +596,9 @@ void Map::UpdateMosaicShake() {
         reg_G2_BG3CNT |= 0x40;
         if (mMosaicShakeFrames < 43) {
             s32 mosaicSize = (mMosaicShakeFrames / 3) & 7;
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, mosaicSize, mosaicSize);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, mosaicSize, mosaicSize);
         } else {
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, 0, 0);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, 0, 0);
         }
         u8 frames = mMosaicShakeFrames;
         if (frames == 0) {
@@ -714,7 +714,7 @@ s32 Map::UpdateSpawns() {
     Map *previousMap = gMapMgr->mCurrentMap;
     gMapMgr->mCurrentMap = this;
     if (mSpawnMgr != NULL) {
-        UpdateSpawnSlots(mSpawnMgr, this, 0);
+        UpdateSpawnSlots(mSpawnMgr, this, FALSE);
     }
     gMapMgr->mCurrentMap = previousMap;
     return 0;
@@ -1311,7 +1311,7 @@ void SetMapDarkTint(Map *map, s32 enabled, s32 frames, s32 color) {
     }
 }
 
-void SetMapGrayTint(Map *map, s32 enabled, s32 frames, s32 color) {
+void SetMapGrayTint(Map *map, BOOL enabled, s32 frames, s32 color) {
     if (color == 0xffff) {
         if (enabled != 0) {
             color = 0x5210;
@@ -1323,7 +1323,7 @@ void SetMapGrayTint(Map *map, s32 enabled, s32 frames, s32 color) {
     map->mGrayTintOn = enabled;
 }
 
-void SetMapDim(Map *map, s32 enabled, s32 frames) {
+void SetMapDim(Map *map, BOOL enabled, s32 frames) {
     if (enabled != 0) {
         if (map->UsesBlackDim() != FALSE) {
             StartColorFade(&map->mColorFades[2], 0, 16, frames);
@@ -1339,7 +1339,7 @@ void SetMapDim(Map *map, s32 enabled, s32 frames) {
     }
 }
 
-void SetMapWhiteCover(Map *map, s32 enabled, s32 frames) {
+void SetMapWhiteCover(Map *map, BOOL enabled, s32 frames) {
     if (enabled != 0) {
         StartColorFade(&map->mColorFades[4], 0x7fff, 0, 0);
         StartColorFade(&map->mColorFades[4], 0x7fff, 30, frames);
@@ -1349,7 +1349,7 @@ void SetMapWhiteCover(Map *map, s32 enabled, s32 frames) {
     }
 }
 
-void SetMapBlackCover(Map *map, s32 enabled, s32 frames) {
+void SetMapBlackCover(Map *map, BOOL enabled, s32 frames) {
     if (enabled != 0) {
         StartColorFade(&map->mColorFades[4], 0, 0, 0);
         StartColorFade(&map->mColorFades[4], 0, 30, frames);
@@ -1510,7 +1510,7 @@ MapSnatch::MapSnatch(MapCreateParams *params)
         SetMapDarkTint(this, 1, 0, 0xffff);
     }
     if (params->mStartsGrayTinted != 0) {
-        SetMapGrayTint(this, 1, 0, 0xffff);
+        SetMapGrayTint(this, TRUE, 0, 0xffff);
     }
     // A release map has no capture line and no Pokemon to capture.
     if (params->mIsReleaseMap == 0) {
@@ -2094,9 +2094,9 @@ void StartPartnerAssist(MapSnatch *mapSnatch) {
     mapSnatch->mAssistPokemon->SetAssistCenterEffectState(gMenuMgr->mHpGauge.mPartnerGauge);
     SetMenuHpGaugePartnerValue(gMenuMgr, 0);
     SetMenuHpGaugePartnerFraction(gMenuMgr, 0);
-    mapSnatch->SetMapIcon19Locked(1);
-    mapSnatch->SetMapIcon18Locked(1);
-    StartAssistTint(mapSnatch, 0);
+    mapSnatch->SetMapIcon19Locked(TRUE);
+    mapSnatch->SetMapIcon18Locked(TRUE);
+    StartAssistTint(mapSnatch, FALSE);
 }
 
 void StartHealAssist(MapSnatch *mapSnatch) {
@@ -2121,9 +2121,9 @@ void StartHealAssist(MapSnatch *mapSnatch) {
     mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetHealState();
     ShowMenuHpGauge(gMenuMgr);
-    mapSnatch->SetMapIcon19Locked(1);
-    mapSnatch->SetMapIcon18Locked(1);
-    StartAssistTint(mapSnatch, 1);
+    mapSnatch->SetMapIcon19Locked(TRUE);
+    mapSnatch->SetMapIcon18Locked(TRUE);
+    StartAssistTint(mapSnatch, TRUE);
 }
 
 void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
@@ -2150,9 +2150,9 @@ void StartHpToLineTypeAssist(MapSnatch *mapSnatch) {
     mapSnatch->mOldHp = gMenuMgr->mHp;
     mapSnatch->mHpCost = mapSnatch->mAssistPokemon->GetLineTypeHpCost();
     ShowMenuHpGauge(gMenuMgr);
-    mapSnatch->SetMapIcon19Locked(1);
-    mapSnatch->SetMapIcon18Locked(1);
-    StartAssistTint(mapSnatch, 1);
+    mapSnatch->SetMapIcon19Locked(TRUE);
+    mapSnatch->SetMapIcon18Locked(TRUE);
+    StartAssistTint(mapSnatch, TRUE);
 }
 
 void RefreshPartnerHighlight(MapSnatch *mapSnatch) {
@@ -2195,9 +2195,9 @@ void StartHoldOthersAssist(MapSnatch *mapSnatch) {
     pokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, mapSnatch);
     mapSnatch->mAssistPokemon = pokemon;
     mapSnatch->mAssistPokemon->SetHoldOthersState();
-    mapSnatch->SetMapIcon19Locked(1);
-    mapSnatch->SetMapIcon18Locked(1);
-    StartAssistTint(mapSnatch, 0);
+    mapSnatch->SetMapIcon19Locked(TRUE);
+    mapSnatch->SetMapIcon18Locked(TRUE);
+    StartAssistTint(mapSnatch, FALSE);
 }
 
 void StartShakeEvent(MapSnatch *mapSnatch) {
@@ -2241,7 +2241,7 @@ void StartTelopEnd(MapSnatch *mapSnatch) {
     mapSnatch->mStep = 0;
     mapSnatch->RemoveMapLineCharacters();
     gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
-    SetCaptureLineStopping(mapSnatch, 0);
+    SetCaptureLineStopping(mapSnatch, FALSE);
     StartMapExtraTint(mapSnatch, 0, 30);
     gModeMgr->StartScreenTelop(mapSnatch->mTelopId, 0);
 }
@@ -2418,11 +2418,11 @@ void UpdateCaptureMenuButtons(MapSnatch *mapSnatch) {
     }
     if (mapSnatch->CountLineupPokemon() > 0 || isIcon18Off == 0) {
         if (gMenuMgr->mMenu != NULL) {
-            gMenuMgr->mMenu->SetMenuIconKindParked(19, 0);
+            gMenuMgr->mMenu->SetMenuIconKindParked(19, FALSE);
         }
     } else {
         if (gMenuMgr->mMenu != NULL) {
-            gMenuMgr->mMenu->SetMenuIconKindParked(19, 1);
+            gMenuMgr->mMenu->SetMenuIconKindParked(19, TRUE);
         }
     }
     if (mapSnatch->mIcon18Off != isIcon18Off) {
@@ -2543,7 +2543,7 @@ void QueueCaptureMosaic(MapSnatch *mapSnatch) {
         }
     }
     reg_G2_BG3CNT |= 0x40;
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, mosaicSize, mosaicSize);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, mosaicSize, mosaicSize);
 }
 
 void SpawnAssistRateEffects(MapSnatch *mapSnatch) {
@@ -2610,7 +2610,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
     }
     if (mSlowMotion != 0) {
         mSlowMotionFrames++;
-        SetCaptureLineStopping(this, 0);
+        SetCaptureLineStopping(this, FALSE);
     }
     // Set when the player asked to open or close the party lineup this frame.
     flag = 0;
@@ -2661,9 +2661,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 } else {
                     ShowMenuHpGauge(gMenuMgr);
                     if (CountLineupPokemon() > 0) {
-                        SetMapIcon19Locked(0);
+                        SetMapIcon19Locked(FALSE);
                     }
-                    SetMapIcon18Locked(0);
+                    SetMapIcon18Locked(FALSE);
                     mState = MAP_SNATCH_STATE_PLAY;
                 }
             }
@@ -2672,9 +2672,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
         case MAP_SNATCH_STATE_PLAY:
             mIsPlayingState = 1;
             if (CountLineupPokemon() > 0) {
-                SetMapIcon19Locked(0);
+                SetMapIcon19Locked(FALSE);
             }
-            SetMapIcon18Locked(0);
+            SetMapIcon18Locked(FALSE);
             if (ShouldEndCapture(this) != FALSE) {
                 mStep = 0;
                 mState = MAP_SNATCH_STATE_CLEAR;
@@ -2698,8 +2698,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 RefreshPartnerHighlight(this);
                 mState = MAP_SNATCH_STATE_LINEUP_OPEN;
             } else if (RecordFreshCaptures(this) != 0) {
-                SetMapIcon19Locked(1);
-                SetMapIcon18Locked(1);
+                SetMapIcon19Locked(TRUE);
+                SetMapIcon18Locked(TRUE);
                 mStep = 0;
                 mState = MAP_SNATCH_STATE_LEVEL_UP_WAIT;
             } else if (mStopRequested != 0) {
@@ -2716,9 +2716,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 gStreamSoundVolumeFollowsFade = 1;
                 gWazaVolumeFollowsFade = 0;
                 mCameraOffsetZ = 0x60000;
-                SetMapIcon19Locked(1);
-                SetMapIcon18Locked(1);
-                SetMapIcon12Locked(0);
+                SetMapIcon19Locked(TRUE);
+                SetMapIcon18Locked(TRUE);
+                SetMapIcon12Locked(FALSE);
                 LockMapCaptureMenu(this);
                 RefreshPartnerHighlight(this);
                 gModeMgr->FadeInMainScreen(10);
@@ -2812,7 +2812,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 if (mLineup[mPickedIndex].mIsPartner == 0) {
                     mLineup[mPickedIndex].mPokemon = 0;
                 }
-                SetMapIcon19Locked(1);
+                SetMapIcon19Locked(TRUE);
                 // The partner has its own assist; for any other Pokemon the line type decides.
                 mAssistType = pickedPokemon->GetLineType();
                 if (mAssistType != 0) {
@@ -2847,9 +2847,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 RecreatePartnerLineupPokemon(this);
                 ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
-                    SetMapIcon19Locked(0);
+                    SetMapIcon19Locked(FALSE);
                 }
-                SetMapIcon18Locked(0);
+                SetMapIcon18Locked(FALSE);
                 StopAssistTint(this);
                 mState = MAP_SNATCH_STATE_PLAY;
             }
@@ -2862,9 +2862,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mAssistPokemon = NULL;
                 ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
-                    SetMapIcon19Locked(0);
+                    SetMapIcon19Locked(FALSE);
                 }
-                SetMapIcon18Locked(0);
+                SetMapIcon18Locked(FALSE);
                 StopAssistTint(this);
                 mState = MAP_SNATCH_STATE_PLAY;
             }
@@ -2886,9 +2886,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mHpToLineTypeAssistPending = 0;
                 ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
-                    SetMapIcon19Locked(0);
+                    SetMapIcon19Locked(FALSE);
                 }
-                SetMapIcon18Locked(0);
+                SetMapIcon18Locked(FALSE);
                 StopAssistTint(this);
                 mState = MAP_SNATCH_STATE_PLAY;
             }
@@ -2901,9 +2901,9 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mAssistPokemon = NULL;
                 ShowMenuHpGauge(gMenuMgr);
                 if (CountLineupPokemon() > 0) {
-                    SetMapIcon19Locked(0);
+                    SetMapIcon19Locked(FALSE);
                 }
-                SetMapIcon18Locked(0);
+                SetMapIcon18Locked(FALSE);
                 StopAssistTint(this);
                 mState = MAP_SNATCH_STATE_PLAY;
             }
@@ -2963,10 +2963,10 @@ s32 MapSnatch::UpdateEffectsAndState() {
             if (mStep == 0) {
                 RemoveMapLineCharacters();
                 gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
-                SetCaptureLineStopping(this, 1);
-                SetTimerEnabled(0);
-                SetMapIcon19Locked(1);
-                SetMapIcon18Locked(1);
+                SetCaptureLineStopping(this, TRUE);
+                SetTimerEnabled(FALSE);
+                SetMapIcon19Locked(TRUE);
+                SetMapIcon18Locked(TRUE);
                 if (GetCaptureCount() > 0) {
                     gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_CAPTURE_BGM, SEQ_FANFARE01), 0);
                     mStep = 1;
@@ -3002,8 +3002,8 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 if (IsCaptureMessageBusy(this) == FALSE) {
                     CloseCaptureMessage(this);
                     if (mStep == 2) {
-                        SetMapIcon19Locked(1);
-                        SetMapIcon18Locked(1);
+                        SetMapIcon19Locked(TRUE);
+                        SetMapIcon18Locked(TRUE);
                         mStep = 0;
                         mState = MAP_SNATCH_STATE_LEVEL_UP_WAIT;
                     } else {
@@ -3017,7 +3017,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             mIsPlayingState = 0;
             RemoveMapLineCharacters();
             gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
-            SetCaptureLineStopping(this, 1);
+            SetCaptureLineStopping(this, TRUE);
             if (mStep == 0) {
                 mFgmFadeState = MAP_FGM_FADE_STATE_OUT;
                 mFgmFadeTimer = 45;
@@ -3093,7 +3093,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 mStep = 0;
                 mState = MAP_SNATCH_STATE_DONE;
             } else {
-                SetCaptureLineStopping(this, 0);
+                SetCaptureLineStopping(this, FALSE);
                 u8 *disabledFlags = &gInputMgr->mCaptureLineInput.mDisabled;
                 *disabledFlags = 0;
                 disabledFlags[1] = *disabledFlags;
@@ -3492,7 +3492,7 @@ void MapSnatch::Animate() {
     }
 }
 
-void SetCaptureLineStopping(MapSnatch *mapSnatch, s32 stopping) {
+void SetCaptureLineStopping(MapSnatch *mapSnatch, BOOL stopping) {
     if (stopping != 0) {
         if (mapSnatch->mLineStopFrames == 0) {
             mapSnatch->mLineStopFrames = 1;
@@ -3584,7 +3584,7 @@ void MapSnatch::DrawAll(MapCamera *camera) {
 }
 
 // Returns whether the picked lineup Pokemon can be used now and, unless only checking, shows its message.
-int ShowPickMessage(MapSnatch *mapSnatch, s32 checkOnly) {
+int ShowPickMessage(MapSnatch *mapSnatch, BOOL checkOnly) {
     s32 isUsable;
     Pokemon *pokemon;
     s32 currentHp;
@@ -3667,7 +3667,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
     s32 previousPickedIndex;
     s32 releaseCharacterId;
     s32 releaseNoInKind;
-    s32 isAlreadyPicked;
+    BOOL isAlreadyPicked;
     s32 pickedCharacterId;
     s32 pickedNoInKind;
     if (gModeMgr->IsMainScreenFadedIn() == FALSE) {
@@ -3680,7 +3680,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                 if (gMenuMgr->mMenu != NULL) {
                     gMenuMgr->mMenu->CloseMenuIconSet(0x12);
                 }
-                SetMapIcon12Locked(0);
+                SetMapIcon12Locked(FALSE);
                 if (mPickedIndex != -1) {
                     if (mLineup[mPickedIndex].mPokemon != 0) {
                         mLineup[mPickedIndex].mPokemon->mCharacterFlags &= ~CHARACTER_FLAG_PURPLE_OUTLINE;
@@ -3705,9 +3705,9 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
             for (i = 0; i < mLineupCount; i++) {
                 if (mLineup[i].mPokemon == pokemon) {
                     if (mPickedIndex == i) {
-                        isAlreadyPicked = 1;
+                        isAlreadyPicked = TRUE;
                     } else {
-                        isAlreadyPicked = 0;
+                        isAlreadyPicked = FALSE;
                     }
                     if (isAlreadyPicked == 0) {
                         if (mPickedIndex != -1) {
@@ -3726,7 +3726,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                     if (mState == MAP_SNATCH_STATE_LINEUP) {
                         if (isUsableOrLineupCount != 0) {
                             RequestMenuByKind(gMenuMgr, 9, 0x80, 0x60, 0);
-                            SetMapIcon12Locked(1);
+                            SetMapIcon12Locked(TRUE);
                             mState = MAP_SNATCH_STATE_LINEUP_CONFIRM;
                             if (mLineup[i].mMemberIndex != -1) {
                                 return 1;
@@ -3744,7 +3744,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
                         if (gMenuMgr->mMenu != NULL) {
                             gMenuMgr->mMenu->CloseMenuIconSet(0x12);
                         }
-                        SetMapIcon12Locked(0);
+                        SetMapIcon12Locked(FALSE);
                         mState = MAP_SNATCH_STATE_LINEUP;
                         return 0;
                     }
@@ -3797,7 +3797,7 @@ s32 MapSnatch::PickPokemon(Character *pokemon) {
 
 void MapSnatch::StartCapture() {
     mUpdateDisabled = 0;
-    SetCaptureLineEnabled(1);
+    SetCaptureLineEnabled(TRUE);
     if (mState != MAP_SNATCH_STATE_IDLE) {
         return;
     }
@@ -3805,13 +3805,13 @@ void MapSnatch::StartCapture() {
     mIcon19Off = 0;
     mIcon12Off = 1;
     if (CountLineupPokemon() > 0 && mIcon19Forbidden == 0) {
-        SetMapIcon19Locked(0);
+        SetMapIcon19Locked(FALSE);
     }
     if (mIcon19Forbidden != 0 && gMenuMgr->mMenu != NULL) {
-        gMenuMgr->mMenu->SetMenuIconKindParked(19, 1);
+        gMenuMgr->mMenu->SetMenuIconKindParked(19, TRUE);
     }
     if (mIcon18Forbidden == 0) {
-        SetMapIcon18Locked(0);
+        SetMapIcon18Locked(FALSE);
     }
     StopLineDrawing();
     mState = MAP_SNATCH_STATE_PLAY;
@@ -3822,7 +3822,7 @@ void MapSnatch::StopCapture() {
     RemoveMapLineCharacters();
     gInputMgr->mCaptureLineInput.mKeysDisabled = 1;
     if (gModeMgr->IsTrialRequested(mPlayerIndex) == FALSE) {
-        SetCaptureLineStopping(this, 1);
+        SetCaptureLineStopping(this, TRUE);
     }
 }
 
@@ -3830,31 +3830,31 @@ BOOL MapSnatch::IsCaptureFinished() {
     return mState == MAP_SNATCH_STATE_DONE;
 }
 
-void MapSnatch::SetMapIcon19Locked(s32 locked) {
+void MapSnatch::SetMapIcon19Locked(BOOL locked) {
     mIcon19Unlocked = locked == 0;
 }
 
-void MapSnatch::SetMapIcon18Locked(s32 locked) {
+void MapSnatch::SetMapIcon18Locked(BOOL locked) {
     if (locked == 0 && mIcon18Forbidden != 0) {
         return;
     }
     mIcon18Unlocked = locked == 0;
 }
 
-void MapSnatch::SetMapIcon12Locked(s32 locked) {
+void MapSnatch::SetMapIcon12Locked(BOOL locked) {
     mIcon12Unlocked = locked == 0;
 }
 
 void LockMapCaptureMenu(MapSnatch *mapSnatch) {
-    gModeMgr->SetCaptureMenuLocked(mapSnatch->mPlayerIndex, 1);
+    gModeMgr->SetCaptureMenuLocked(mapSnatch->mPlayerIndex, TRUE);
     mapSnatch->mIcon12Off = 0;
 }
 
 void UnlockMapCaptureMenu(MapSnatch *mapSnatch) {
-    gModeMgr->SetCaptureMenuLocked(mapSnatch->mPlayerIndex, 0);
+    gModeMgr->SetCaptureMenuLocked(mapSnatch->mPlayerIndex, FALSE);
     mapSnatch->mIcon19Off = 0;
     mapSnatch->mIcon12Off = 1;
-    mapSnatch->SetMapIcon12Locked(1);
+    mapSnatch->SetMapIcon12Locked(TRUE);
 }
 
 // Drops more Pokemon to capture into the running map and adds more to the lineup.
@@ -4042,7 +4042,7 @@ void MapSnatch::StopHoldOthers() {
     }
 }
 
-void StartAssistTint(MapSnatch *mapSnatch, s32 assistOnly) {
+void StartAssistTint(MapSnatch *mapSnatch, BOOL assistOnly) {
     Pokemon *pokemon;
     StartMapExtraTint(mapSnatch, 0x5294, 20);
     for (pokemon = mapSnatch->mPokemonList.mFirst; pokemon != NULL; pokemon = pokemon->mNext) {
@@ -4262,7 +4262,7 @@ void UpdateDamageFlash(MapSnatch *mapSnatch) {
     }
 }
 
-void MapSnatch::SetPickMessageHidden(s32 hidden) {
+void MapSnatch::SetPickMessageHidden(BOOL hidden) {
     if (hidden != 0) {
         if (IsCaptureMessageBusy(this) == FALSE) {
             return;
@@ -4271,7 +4271,7 @@ void MapSnatch::SetPickMessageHidden(s32 hidden) {
         return;
     }
     if (mState == MAP_SNATCH_STATE_LINEUP || mState == MAP_SNATCH_STATE_LINEUP_CONFIRM) {
-        ShowPickMessage(this, 0);
+        ShowPickMessage(this, FALSE);
     }
 }
 
@@ -4609,7 +4609,7 @@ void MapMgr::SpawnMapPartyCharacter(s32 playerIndex, s32 index, Map *map) {
     SpawnPartyCharacter(&gGameData->mParties[playerIndex], index, map);
 }
 
-void MapMgr::SpawnMapPartyCharacters(s32 playerIndex, Map *map, s32 leaderOnly) {
+void MapMgr::SpawnMapPartyCharacters(s32 playerIndex, Map *map, BOOL leaderOnly) {
     u32 i;
     if (leaderOnly != 0) {
         SpawnMapPartyCharacter(playerIndex, 0, map);
@@ -4721,7 +4721,7 @@ void ForceMapSpawns(MapMgr *mapMgr) {
     for (i = 0; i < 4; i++) {
         Map *map = mapMgr->mMaps[i];
         if (map != NULL && map->mSpawnMgr != NULL) {
-            UpdateSpawnSlots(map->mSpawnMgr, map, 1);
+            UpdateSpawnSlots(map->mSpawnMgr, map, TRUE);
         }
     }
 }
@@ -4873,7 +4873,7 @@ s32 MapSnatch::GetCaptureCount() {
     return mCaptureCount;
 }
 
-void MapSnatch::SetMapIcon18Allowed(s32 allowed) {
+void MapSnatch::SetMapIcon18Allowed(BOOL allowed) {
     mIcon18Forbidden = allowed == 0;
 }
 
@@ -4881,7 +4881,7 @@ void MapSnatch::RequestLineupToggle() {
     mLineupToggleRequested = 1;
 }
 
-void MapSnatch::SetCaptureLineEnabled(s32 enabled) {
+void MapSnatch::SetCaptureLineEnabled(BOOL enabled) {
     mCaptureLineEnabled = enabled;
 }
 
@@ -4923,7 +4923,7 @@ void MapSnatch::SetTimeCountsUp(u8 countsUp) {
     mTimeCountsUp = countsUp;
 }
 
-void MapSnatch::SetTimerEnabled(s32 enabled) {
+void MapSnatch::SetTimerEnabled(BOOL enabled) {
     mTimerEnabled = enabled;
 }
 
@@ -4956,7 +4956,7 @@ BOOL Map::IsReleaseSelectionDone() {
     return TRUE;
 }
 void Map::StartReleaseSelection() {}
-void Map::SetPickMessageHidden(s32 hidden) {}
+void Map::SetPickMessageHidden(BOOL hidden) {}
 Character *Map::GetTarget(s32 targetIndex) {
     return NULL;
 }
@@ -4980,20 +4980,20 @@ s32 Map::GetMaxCapturedAtOnce() {
 BOOL Map::IsMapIcon12Locked() {
     return FALSE;
 }
-void Map::SetMapIcon12Locked(s32 locked) {}
+void Map::SetMapIcon12Locked(BOOL locked) {}
 BOOL Map::IsMapIcon18Locked() {
     return FALSE;
 }
-void Map::SetMapIcon18Locked(s32 locked) {}
+void Map::SetMapIcon18Locked(BOOL locked) {}
 BOOL Map::IsMapIcon19Locked() {
     return FALSE;
 }
-void Map::SetMapIcon19Locked(s32 locked) {}
+void Map::SetMapIcon19Locked(BOOL locked) {}
 void Map::SetLineNeedsAllAtOnce(u8 needsAllAtOnce) {}
 void Map::SetScoringEnabled(u8 enabled) {}
 void Map::SetTimePenaltyEnabled(u8 enabled) {}
 void Map::SetLineLengthLimit(s32 lengthLimit) {}
-void Map::SetMapIcon18Allowed(s32 allowed) {}
+void Map::SetMapIcon18Allowed(BOOL allowed) {}
 void Map::StartSlowMotion() {}
 void Map::AddCaptureSpawns(MapCreateParams *params) {}
 s32 Map::CountTargets() {
@@ -5009,7 +5009,7 @@ BOOL Map::IsCaptureFinished() {
     return FALSE;
 }
 void Map::StopCapture() {}
-void Map::SetCaptureLineEnabled(s32 enabled) {}
+void Map::SetCaptureLineEnabled(BOOL enabled) {}
 void Map::StartCapture() {}
 BOOL Map::IsTimeUp() {
     return FALSE;
@@ -5022,7 +5022,7 @@ s32 Map::GetTimeLimit() {
     return 0;
 }
 void Map::SetTimeCountsUp(u8 countsUp) {}
-void Map::SetTimerEnabled(s32 enabled) {}
+void Map::SetTimerEnabled(BOOL enabled) {}
 BOOL Map::HasTimeLimit() {
     return FALSE;
 }

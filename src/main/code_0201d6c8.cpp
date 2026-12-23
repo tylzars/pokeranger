@@ -218,42 +218,42 @@ ModeBank::ModeBank() {
 }
 
 void SetBgBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG_BANKS, value);
     bank.mBgBank = value;
 }
 
 void SetObjBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_OBJ_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_OBJ_BANKS, value);
     bank.mObjBank = value;
 }
 
 void SetBgExtPlttBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG_EXT_PALETTE_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG_EXT_PALETTE_BANKS, value);
     bank.mBgExtPlttBank = value;
 }
 
 void SetTexBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_TEXTURE_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_TEXTURE_BANKS, value);
     bank.mTexBank = value;
 }
 
 void SetTexPlttBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_TEXTURE_PALETTE_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_TEXTURE_PALETTE_BANKS, value);
     bank.mTexPlttBank = value;
 }
 
 void SetSubBgBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_BG_BANKS, value);
     bank.mSubBgBank = value;
 }
 
 void SetSubObjBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_OBJ_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_OBJ_BANKS, value);
     bank.mSubObjBank = value;
 }
 
 void SetSubBgExtPlttBank(ModeBank &bank, s32 value) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG_EXT_PALETTE_BANKS, value);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_BG_EXT_PALETTE_BANKS, value);
     bank.mSubBgExtPlttBank = value;
 }
 
@@ -273,32 +273,32 @@ void FillMemoryFast(void *dest, u32 value, u32 size) {
 
 // Queues the calls that clear video memory, both OAMs and both palettes.
 void QueueClearVideoMemory(ModeBank &bank) {
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_LCDC_BANKS, 0x1ff);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_LCDC_BANKS, 0x1ff);
     EnumInt clearFunc = (EnumInt) (s32) ClearMemoryFast;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x6800000, 0xa4000);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_LCDC_BANKS);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x6800000, 0xa4000);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_LCDC_BANKS);
     EnumInt regionSize = (EnumInt) 0x400;
     EnumInt oamValue = (EnumInt) 0xc0;
     EnumInt fillFunc = (EnumInt) (s32) FillMemoryFast;
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000000, oamValue, regionSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x5000000, regionSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000400, oamValue, regionSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x5000400, regionSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000000, oamValue, regionSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x5000000, regionSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000400, oamValue, regionSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x5000400, regionSize);
 }
 
 // Queues the calls that release the video memory banks from their uses.
 void QueueDisableVramBanks(ModeBank *bank) {
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_OBJ_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_EXT_PALETTE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_OBJ_EXT_PALETTE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_CLEAR_IMAGE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_BG_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_OBJ_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_BG_EXT_PALETTE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_OBJ_EXT_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_MAIN_OBJ_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_MAIN_BG_EXT_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_MAIN_OBJ_EXT_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_CLEAR_IMAGE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_SUB_BG_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_SUB_OBJ_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_SUB_BG_EXT_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_SUB_OBJ_EXT_PALETTE_BANKS);
 }
 
 inline ModeSoundLoad::~ModeSoundLoad() {}
@@ -322,8 +322,8 @@ ModeMgr::ModeMgr() : mCurrentMode(NULL), mCurrentFactory(NULL), mNextFactory(NUL
     mPauseDelayTimer = 0;
     mPendingPauseFrameCount = 0;
     gModeMgr = this;
-    QueueCall(gCallQueue, QUEUED_CALL_TURN_ON_MAIN_DISPLAY);
-    QueueCall(gCallQueue, QUEUED_CALL_TURN_ON_SUB_DISPLAY);
+    gCallQueue->QueueCall(QUEUED_CALL_TURN_ON_MAIN_DISPLAY);
+    gCallQueue->QueueCall(QUEUED_CALL_TURN_ON_SUB_DISPLAY);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 16);
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, 16);
     StartMainScreenFadeToWhite(0);
@@ -397,7 +397,7 @@ s32 ModeMgr::SetPlayerDragVisible(s32 player, u8 visible) {
     return 0;
 }
 
-s32 ModeMgr::SetPlayerPriorityLimitRaised(s32 player, s32 raised) {
+BOOL ModeMgr::SetPlayerPriorityLimitRaised(s32 player, BOOL raised) {
     if (mCurrentMode != NULL) {
         s32 inputIndex = gGameData->mPlayerInputIndices[player];
         if (raised != 0) {
@@ -410,7 +410,7 @@ s32 ModeMgr::SetPlayerPriorityLimitRaised(s32 player, s32 raised) {
     return 0;
 }
 
-s32 ModeMgr::SetAllPriorityLimitsRaised(s32 raised) {
+BOOL ModeMgr::SetAllPriorityLimitsRaised(BOOL raised) {
     s32 count = gGameData->mPlayerCount;
     s32 player = 0;
     for (; player < count; player++) {
@@ -419,7 +419,7 @@ s32 ModeMgr::SetAllPriorityLimitsRaised(s32 raised) {
     return raised;
 }
 
-s32 ModeMgr::SetMenuPriorityLimitRaised(s32 player, s32 raised) {
+BOOL ModeMgr::SetMenuPriorityLimitRaised(s32 player, BOOL raised) {
     if (mCurrentMode != NULL) {
         s32 inputIndex = gGameData->mPlayerInputIndices[player];
         if (raised != 0) {
@@ -644,7 +644,7 @@ void ModeBase::RequestMission(s32 missionId, s32 missionInfoIndex) {
         SetProgressVariable(record);
     }
     for (player = 0; player < gGameData->mPlayerCount; player++) {
-        SetupStartMembers((*(GameData **) &gGameData)->mParties + player, 1);
+        SetupStartMembers((*(GameData **) &gGameData)->mParties + player, TRUE);
     }
     CompleteEarlierMissions(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], missionId);
     if (missionId >= DELIVERY_MISSION_FIRST_ID && missionId <= DELIVERY_MISSION_LAST_ID) {
@@ -981,7 +981,7 @@ void ModeMgr::RequestItem(s32 player, s32 itemKind) {
     }
 }
 
-void ModeMgr::RequestMissionClearTelop(s32 player, s32 requested) {
+void ModeMgr::RequestMissionClearTelop(s32 player, BOOL requested) {
     if (mCurrentMode != NULL) {
         mCurrentMode->RequestMissionClearTelop(player, requested);
     }
@@ -1039,49 +1039,49 @@ CaptureRequest ModeMgr::MakeCaptureRequest(const Vec3 *pos, Character *character
     return mCurrentMode != NULL ? mCurrentMode->MakeCaptureRequest(pos, character) : MakeCaptureRequest(pos, character);
 }
 
-BOOL ModeMgr::SetFreezeFlag4(s32 frozen) {
+BOOL ModeMgr::SetFreezeFlag4(BOOL frozen) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetFreezeFlag4(frozen);
     }
     return FALSE;
 }
 
-BOOL ModeMgr::SetEnabledFlag4(s32 enabled) {
+BOOL ModeMgr::SetEnabledFlag4(BOOL enabled) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetEnabledFlag4(enabled);
     }
     return FALSE;
 }
 
-BOOL ModeMgr::SetEnabledFlag2(s32 enabled) {
+BOOL ModeMgr::SetEnabledFlag2(BOOL enabled) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetEnabledFlag2(enabled);
     }
     return FALSE;
 }
 
-BOOL ModeMgr::SetEnabledFlag1(s32 enabled) {
+BOOL ModeMgr::SetEnabledFlag1(BOOL enabled) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetEnabledFlag1(enabled);
     }
     return FALSE;
 }
 
-BOOL ModeMgr::SetCaptureMenuLocked(s32 player, s32 locked) {
+BOOL ModeMgr::SetCaptureMenuLocked(s32 player, BOOL locked) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetCaptureMenuLocked(player, locked);
     }
     return FALSE;
 }
 
-BOOL ModeMgr::SetMenuItem18Enabled(s32 player, s32 enabled) {
+BOOL ModeMgr::SetMenuItem18Enabled(s32 player, BOOL enabled) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetMenuItem18Enabled(player, enabled);
     }
     return FALSE;
 }
 
-BOOL ModeMgr::SetMenuItem19Enabled(s32 player, s32 enabled) {
+BOOL ModeMgr::SetMenuItem19Enabled(s32 player, BOOL enabled) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->SetMenuItem19Enabled(player, enabled);
     }
@@ -1143,7 +1143,7 @@ BOOL ModeMgr::StopMenuTint(s32 player) {
     return FALSE;
 }
 
-BOOL ModeMgr::RequestMenuOpen(s32 player, s32 open) {
+BOOL ModeMgr::RequestMenuOpen(s32 player, BOOL open) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->RequestMenuOpen(player, open);
     }
@@ -1276,7 +1276,7 @@ BOOL ModeMgr::StartSoloAction(s32 player, s32 memberIndex) {
     return FALSE;
 }
 
-BOOL ModeMgr::RequestMemberAsk(s32 player, u32 memberIndex, s32 enabled) {
+BOOL ModeMgr::RequestMemberAsk(s32 player, u32 memberIndex, BOOL enabled) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->RequestMemberAsk(player, memberIndex, enabled);
     }
@@ -1471,7 +1471,7 @@ void ModeBase::RequestEffects(s32 player, s32 effectCount) {}
 
 void ModeBase::RequestItem(s32 player, s32 itemKind) {}
 
-void ModeBase::RequestMissionClearTelop(s32 player, s32 requested) {}
+void ModeBase::RequestMissionClearTelop(s32 player, BOOL requested) {}
 
 BOOL ModeBase::IsTelopDone(s32 player) {
     return TRUE;
@@ -1503,31 +1503,31 @@ CaptureRequest ModeBase::MakeCaptureRequest(const Vec3 *pos, Character *characte
     return CaptureRequest();
 }
 
-BOOL ModeBase::SetFreezeFlag4(s32 frozen) {
+BOOL ModeBase::SetFreezeFlag4(BOOL frozen) {
     return frozen;
 }
 
-BOOL ModeBase::SetEnabledFlag4(s32 enabled) {
+BOOL ModeBase::SetEnabledFlag4(BOOL enabled) {
     return enabled;
 }
 
-BOOL ModeBase::SetEnabledFlag2(s32 enabled) {
+BOOL ModeBase::SetEnabledFlag2(BOOL enabled) {
     return enabled;
 }
 
-BOOL ModeBase::SetEnabledFlag1(s32 enabled) {
+BOOL ModeBase::SetEnabledFlag1(BOOL enabled) {
     return enabled;
 }
 
-BOOL ModeBase::SetCaptureMenuLocked(s32 player, s32 locked) {
+BOOL ModeBase::SetCaptureMenuLocked(s32 player, BOOL locked) {
     return FALSE;
 }
 
-BOOL ModeBase::SetMenuItem18Enabled(s32 player, s32 enabled) {
+BOOL ModeBase::SetMenuItem18Enabled(s32 player, BOOL enabled) {
     return FALSE;
 }
 
-BOOL ModeBase::SetMenuItem19Enabled(s32 player, s32 enabled) {
+BOOL ModeBase::SetMenuItem19Enabled(s32 player, BOOL enabled) {
     return FALSE;
 }
 
@@ -1561,7 +1561,7 @@ BOOL ModeBase::StopMenuTint(s32 player) {
     return TRUE;
 }
 
-BOOL ModeBase::RequestMenuOpen(s32 player, s32 open) {
+BOOL ModeBase::RequestMenuOpen(s32 player, BOOL open) {
     return FALSE;
 }
 
@@ -1635,7 +1635,7 @@ BOOL ModeBase::StartSoloAction(s32 player, s32 memberIndex) {
     return FALSE;
 }
 
-BOOL ModeBase::RequestMemberAsk(s32 player, u32 memberIndex, s32 enabled) {
+BOOL ModeBase::RequestMemberAsk(s32 player, u32 memberIndex, BOOL enabled) {
     return FALSE;
 }
 

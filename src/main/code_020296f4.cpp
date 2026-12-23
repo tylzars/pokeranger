@@ -7,9 +7,9 @@
 void AdvanceObjAnim(Obj *obj) {
     if ((obj->mFlags & OBJ_FLAG_ANIM_PAUSED) == 0) {
         if ((obj->mFlags & OBJ_FLAG_ANIM_ONCE) != 0) {
-            AdvanceAnim(&obj->mAnim, (ObjDescEntry *) obj->mDesc, &obj->mVelocityX, &obj->mAccelerationX, 1);
+            AdvanceAnim(&obj->mAnim, (ObjDescEntry *) obj->mDesc, &obj->mVelocityX, &obj->mAccelerationX, TRUE);
         } else {
-            AdvanceAnim(&obj->mAnim, (ObjDescEntry *) obj->mDesc, &obj->mVelocityX, &obj->mAccelerationX, 0);
+            AdvanceAnim(&obj->mAnim, (ObjDescEntry *) obj->mDesc, &obj->mVelocityX, &obj->mAccelerationX, FALSE);
         }
         if ((obj->mFlags & OBJ_FLAG_STREAM_CHARS) != 0) {
             u8 cell = obj->mAnim.mCellIndex;

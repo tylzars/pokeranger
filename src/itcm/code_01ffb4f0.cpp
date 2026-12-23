@@ -411,7 +411,7 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         if (mapBg->mBgNumber == 2) {
             u32 layers = dispCnt.mBits.mVisibleLayers;
             if ((layers & 4) == 0) {
-                QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, layers | 4);
+                gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, layers | 4);
             }
         }
     }
@@ -480,22 +480,22 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
     // Only BG2 and BG3, the affine layers, are placed here, together with their scale.
     if (mapBg->mBgNumber == 2) {
         SetScaleMatrix2x2(gBg2Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
-        QueueCallFiveArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_AFFINE, (s32) &gBg2Matrix, scrollX, scrollY,
-                          scrollX - 128, scrollY - 96);
+        gCallQueue->QueueCallFiveArgs(QUEUED_CALL_SET_MAIN_BG2_AFFINE, &gBg2Matrix, scrollX, scrollY, scrollX - 128,
+                                      scrollY - 96);
         BgAffineMgr *bgStates = gBgAffineMgr;
         bgStates->mNextMatrices.mMatrices[2] = gBg2Matrix;
         bgStates->mNextScrollX.mValues[2] = scrollX;
         bgStates->mNextScrollY.mValues[2] = scrollY;
-        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, mapBg->mParams.mPriority);
+        gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, mapBg->mParams.mPriority);
     } else if (mapBg->mBgNumber == 3) {
         SetScaleMatrix2x2(gBg3Matrix.mUnk_00, mapBg->mScale, mapBg->mScale);
-        QueueCallFiveArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG3_AFFINE, (s32) &gBg3Matrix, scrollX, scrollY,
-                          scrollX - 128, scrollY - 96);
+        gCallQueue->QueueCallFiveArgs(QUEUED_CALL_SET_MAIN_BG3_AFFINE, &gBg3Matrix, scrollX, scrollY, scrollX - 128,
+                                      scrollY - 96);
         BgAffineMgr *bgStates = gBgAffineMgr;
         bgStates->mNextMatrices.mMatrices[3] = gBg3Matrix;
         bgStates->mNextScrollX.mValues[3] = scrollX;
         bgStates->mNextScrollY.mValues[3] = scrollY;
-        QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG3_PRIORITY, mapBg->mParams.mPriority);
+        gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG3_PRIORITY, mapBg->mParams.mPriority);
     }
 }
 

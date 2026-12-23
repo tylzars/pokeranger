@@ -566,19 +566,19 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         base.func_v2(self);
         self->mTouchPriority = 4;
         if (self->mKind == 1) {
-            SetTouchListed(*self, 0);
+            SetTouchListed(*self, FALSE);
             self->mTouchFlags &= ~2;
         } else if (self->mCharacterData->mTouchShapeKind == 0) {
-            SetTouchListed(*self, 0);
+            SetTouchListed(*self, FALSE);
             self->mTouchFlags &= ~2;
         } else if (self->mCharacterData->mTouchShapeKind == 1) {
-            SetTouchListed(*self, 1);
+            SetTouchListed(*self, TRUE);
             self->mTouchFlags |= 2;
             halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
             self->mTouchShape = 0;
             self->mTouchExtent = halfWidth;
         } else if (self->mCharacterData->mTouchShapeKind == 2) {
-            SetTouchListed(*self, 1);
+            SetTouchListed(*self, TRUE);
             self->mTouchFlags |= 2;
             halfHeight = (u32) self->mCharacterData->mTouchHeight >> 1;
             halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
@@ -882,7 +882,7 @@ void Player::UpdateOccasionalMotion() {
     }
 }
 
-void Player::SetAnimUpdatesEnabled(s32 enabled) {
+void Player::SetAnimUpdatesEnabled(BOOL enabled) {
     if (enabled == ((mCharacterFlags & CHARACTER_FLAG_ANIM_UPDATES) != 0)) {
         return;
     }
@@ -1788,7 +1788,7 @@ void Player::ReleaseRide() {
     SetupMoveParams();
 }
 
-void Player::SetupRide(s32 rideKind, s32 loadFile) {
+void Player::SetupRide(s32 rideKind, BOOL loadFile) {
     Vec3 scale;
     if (loadFile != 0) {
         if (mRideKind != 0) {

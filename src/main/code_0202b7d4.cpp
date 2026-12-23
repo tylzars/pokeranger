@@ -20,9 +20,9 @@ void SetupBgPalette(Bg *background) {
         }
         if (background->mPaletteBlock == NULL) {
             if ((background->mFlags & BG_FLAG_SUB_SCREEN) != 0 || background->mBgNumber >= BG_SUB_BASE) {
-                background->mPaletteBlock = AllocInRange(gRangeAllocator, size, 0);
+                background->mPaletteBlock = AllocInRange(gRangeAllocator, size, FALSE);
             } else {
-                background->mPaletteBlock = AllocInRange(gRangeAllocator, size, 1);
+                background->mPaletteBlock = AllocInRange(gRangeAllocator, size, TRUE);
             }
         }
         background->mPaletteSize = size;

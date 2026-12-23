@@ -5,5 +5,5 @@
 #include "main/code_0206549c.h"
 
 void UpdateHitAreas(HitAreaPool *pool);
-void SetHitAreaEnabled(HitAreaList *list, s32 areaId, s32 enabled);
+void SetHitAreaEnabled(HitAreaList *list, s32 areaId, BOOL enabled);
 void RequestHitAreaRemoval(HitAreaList *list, HitArea *area);

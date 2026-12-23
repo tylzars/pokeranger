@@ -55,7 +55,7 @@ s32 GetCharacterNameNo(CharacterHandle *handle) {
     return handle->mCharacter->GetNameNo();
 }
 
-void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
+void SetCharacterKindOutline(CharacterHandle *handle, BOOL enable) {
     if (IsCharacterHandleValid(handle) != FALSE) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
@@ -66,7 +66,7 @@ void SetCharacterKindOutline(CharacterHandle *handle, s32 enable) {
     }
 }
 
-void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
+void SetCharacterCyanOutline(CharacterHandle *handle, BOOL enable) {
     if (IsCharacterHandleValid(handle) != FALSE) {
         Character *character = handle->mCharacter;
         if (enable != 0) {
@@ -77,7 +77,7 @@ void SetCharacterCyanOutline(CharacterHandle *handle, s32 enable) {
     }
 }
 
-void SetCharacterOrangeOutline(CharacterHandle *handle, s32 enable) {
+void SetCharacterOrangeOutline(CharacterHandle *handle, BOOL enable) {
     if (IsCharacterHandleValid(handle) != FALSE) {
         Character *character = handle->mCharacter;
         if (enable != 0) {

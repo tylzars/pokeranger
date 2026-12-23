@@ -109,7 +109,7 @@ public:
     virtual void FreezeMapUpdate();
     virtual void UnfreezeMap();
     virtual void RequestExit();
-    virtual BOOL RequestMemberAsk(s32 a, u32 b, s32 c);
+    virtual BOOL RequestMemberAsk(s32 a, u32 b, BOOL c);
     virtual BOOL StartSoloAction(s32 a, s32 b);
     virtual BOOL RequestMapChangeByEntry(s32 playerIndex, s32 mapId, s32 recordIndex);
     virtual BOOL RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
@@ -132,7 +132,7 @@ public:
     virtual BOOL AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
     virtual BOOL SetHelpMessage(s32 a, s32 b, Character *c, Character *d, Character *e);
     virtual BOOL SetHelpDoneScript(s32 a, s32 b);
-    virtual BOOL RequestMenuOpen(s32 a, s32 b);
+    virtual BOOL RequestMenuOpen(s32 a, BOOL b);
     virtual BOOL StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, bool b);
     virtual BOOL RequestReload(s32 a);
@@ -141,13 +141,13 @@ public:
     virtual BOOL OpenPlayerNoteTapMenu(s32 a);
     virtual BOOL CloseLocalMenu(s32 a);
     virtual BOOL SetupCaptureMenuButtons(s32 a);
-    virtual BOOL SetMenuItem19Enabled(s32 a, s32 b);
-    virtual BOOL SetMenuItem18Enabled(s32 a, s32 b);
-    virtual BOOL SetCaptureMenuLocked(s32 a, s32 b);
-    virtual BOOL SetEnabledFlag1(s32 a);
-    virtual BOOL SetEnabledFlag2(s32 a);
-    virtual BOOL SetEnabledFlag4(s32 a);
-    virtual BOOL SetFreezeFlag4(s32 a);
+    virtual BOOL SetMenuItem19Enabled(s32 a, BOOL b);
+    virtual BOOL SetMenuItem18Enabled(s32 a, BOOL b);
+    virtual BOOL SetCaptureMenuLocked(s32 a, BOOL b);
+    virtual BOOL SetEnabledFlag1(BOOL a);
+    virtual BOOL SetEnabledFlag2(BOOL a);
+    virtual BOOL SetEnabledFlag4(BOOL a);
+    virtual BOOL SetFreezeFlag4(BOOL a);
     virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Character *b);
     virtual BOOL TryRequestCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL ForceCaptureAt(s32 b, Vec3 *c, Character *d);
@@ -158,7 +158,7 @@ public:
     virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual BOOL IsTelopDone(s32 a);
-    virtual void RequestMissionClearTelop(s32 a, s32 b);
+    virtual void RequestMissionClearTelop(s32 a, BOOL b);
     virtual void RequestItem(s32 a, s32 b);
     virtual void RequestEffects(s32 a, s32 b);
     virtual BOOL IsIdle(s32 a);
@@ -407,7 +407,7 @@ public:
     virtual void FreezeMapUpdate();
     virtual void UnfreezeMap();
     virtual void RequestExit();
-    virtual BOOL RequestMemberAsk(s32 a, u32 b, s32 c);
+    virtual BOOL RequestMemberAsk(s32 a, u32 b, BOOL c);
     virtual BOOL StartSoloAction(s32 a, s32 b);
     virtual BOOL RequestMapChangeByEntry(s32 playerIndex, s32 mapId, s32 recordIndex);
     virtual BOOL RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
@@ -430,7 +430,7 @@ public:
     virtual BOOL AddMessagePair(s32 a, Pokemon *b, Pokemon *c);
     virtual BOOL SetHelpMessage(s32 a, s32 b, Character *c, Character *d, Character *e);
     virtual BOOL SetHelpDoneScript(s32 a, s32 b);
-    virtual BOOL RequestMenuOpen(s32 a, s32 b);
+    virtual BOOL RequestMenuOpen(s32 a, BOOL b);
     virtual BOOL StopMenuTint(s32 a);
     virtual void SetMenuBlocked(s32 a, bool b);
     virtual BOOL RequestReload(s32 a);
@@ -439,13 +439,13 @@ public:
     virtual BOOL OpenPlayerNoteTapMenu(s32 a);
     virtual BOOL CloseLocalMenu(s32 a);
     virtual BOOL SetupCaptureMenuButtons(s32 a);
-    virtual BOOL SetMenuItem19Enabled(s32 a, s32 b);
-    virtual BOOL SetMenuItem18Enabled(s32 a, s32 b);
-    virtual BOOL SetCaptureMenuLocked(s32 a, s32 b);
-    virtual BOOL SetEnabledFlag1(s32 a);
-    virtual BOOL SetEnabledFlag2(s32 a);
-    virtual BOOL SetEnabledFlag4(s32 a);
-    virtual BOOL SetFreezeFlag4(s32 a);
+    virtual BOOL SetMenuItem19Enabled(s32 a, BOOL b);
+    virtual BOOL SetMenuItem18Enabled(s32 a, BOOL b);
+    virtual BOOL SetCaptureMenuLocked(s32 a, BOOL b);
+    virtual BOOL SetEnabledFlag1(BOOL a);
+    virtual BOOL SetEnabledFlag2(BOOL a);
+    virtual BOOL SetEnabledFlag4(BOOL a);
+    virtual BOOL SetFreezeFlag4(BOOL a);
     virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Character *b);
     virtual BOOL TryRequestCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual BOOL ForceCaptureAt(s32 b, Vec3 *c, Character *d);
@@ -456,7 +456,7 @@ public:
     virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual BOOL IsTelopDone(s32 a);
-    virtual void RequestMissionClearTelop(s32 a, s32 b);
+    virtual void RequestMissionClearTelop(s32 a, BOOL b);
     virtual void RequestItem(s32 a, s32 b);
     virtual void RequestEffects(s32 a, s32 b);
     virtual BOOL IsIdle(s32 a);
@@ -514,9 +514,9 @@ public:
     virtual void RequestRecall(s32 b);
     virtual ~ModeMgr();
     void Update();
-    s32 SetMenuPriorityLimitRaised(s32 a, s32 b);
-    s32 SetAllPriorityLimitsRaised(s32 a);
-    s32 SetPlayerPriorityLimitRaised(s32 a, s32 b);
+    BOOL SetMenuPriorityLimitRaised(s32 a, BOOL b);
+    BOOL SetAllPriorityLimitsRaised(BOOL a);
+    BOOL SetPlayerPriorityLimitRaised(s32 a, BOOL b);
 
     /* 00064 */ Mode *mCurrentMode;
     /* 00068 */ FactoryBase *mCurrentFactory;

@@ -42,7 +42,7 @@ BOOL IsSpeciesTableLoaded() {
 #pragma thumb on
 
 // unless the last argument is set, the number names a species and its stream is played
-void PlayStream(StreamSound *stream, s32 number, s32 isStreamNo) {
+void PlayStream(StreamSound *stream, s32 number, BOOL isStreamNo) {
     if (IsSpeciesTableLoaded() != FALSE) {
         if (stream->mSetupStatus == -1) {
             InitStreamHeap(stream);

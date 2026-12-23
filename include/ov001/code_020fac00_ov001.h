@@ -8,7 +8,7 @@
 
 extern "C" void VBlankIntrWait();
 
-void DrawWarningTitleFade(s32 isBlack, s16 strength);
+void DrawWarningTitleFade(BOOL isBlack, s16 strength);
 
 enum WarningTitleTexFormat {
     WARNING_TITLE_TEX_FORMAT_0,

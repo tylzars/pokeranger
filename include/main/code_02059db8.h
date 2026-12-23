@@ -164,7 +164,7 @@ struct MapSpawnMgr {
     /* 278 */ s32 mCharacterSpawnCount;
 };
 
-void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 ignoreScreen, u8 force);
+void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, BOOL ignoreScreen, u8 force);
 
 static inline BOOL IsNearAnyPlayer(const Vec3 *pos) {
     s32 i;

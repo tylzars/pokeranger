@@ -66,7 +66,7 @@ int Pokemon::GetRecordEffectState() {
 
 void Pokemon::StartCapturedState() {
     mCaptureStarted = 1;
-    SetCollisionEnabled(0);
+    SetCollisionEnabled(FALSE);
     StopRecordEffect();
     StopEffects();
     StopFollowEffectsByOwner(&mAccessMap->mEffectMgr, this);
@@ -196,7 +196,7 @@ void Pokemon::HideInObject(Pokemon *object) {
         mHiddenInObjectTimer = 0x21c;
     }
     mHidden = 1;
-    SetCollisionEnabled(0);
+    SetCollisionEnabled(FALSE);
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 1;
     if ((object->mCharacterFlags & CHARACTER_FLAG_MAP_TINT3_DISABLED) != 0) {

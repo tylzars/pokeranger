@@ -122,11 +122,11 @@ void AdvanceEffectAlpha(EffectControl *effect) {
         if (effect->mTargetMask != 0) {
             if (effect->mFadeAlpha <= 10) {
                 if (effect->mMgr->mHitAreas != NULL) {
-                    SetHitAreaEnabled(&effect->mMgr->mHitAreas->mActiveList, effect->mHitAreaSerial, 0);
+                    SetHitAreaEnabled(&effect->mMgr->mHitAreas->mActiveList, effect->mHitAreaSerial, FALSE);
                 }
             } else if (effect->mHitAreaDisabled == 0) {
                 if (effect->mMgr->mHitAreas != NULL) {
-                    SetHitAreaEnabled(&effect->mMgr->mHitAreas->mActiveList, effect->mHitAreaSerial, 1);
+                    SetHitAreaEnabled(&effect->mMgr->mHitAreas->mActiveList, effect->mHitAreaSerial, TRUE);
                 }
             }
         }

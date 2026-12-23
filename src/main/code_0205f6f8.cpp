@@ -5,7 +5,7 @@
 
 #pragma thumb on
 
-void SetMapWeatherKaze(MapWeatherSet *set, s32 shown, s32 frames) {
+void SetMapWeatherKaze(MapWeatherSet *set, BOOL shown, s32 frames) {
     if (frames == -1) {
         frames = MAP_WEATHER_DEFAULT_FADE_FRAMES;
     }

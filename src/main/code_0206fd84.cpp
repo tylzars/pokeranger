@@ -642,7 +642,7 @@ static inline void ReopenPokemonMenuIcon(MenuIconGroup *group, s32 index, s32 st
 
 static inline MapParams *GetYakumonoMapMgrRecord(s32 mapIndex);
 
-static inline void QueueYakumonoTextChars(s32 pixels, u16 size, s32 dest);
+static inline void QueueYakumonoTextChars(u32 *pixels, u16 size, s32 dest);
 
 static inline YakumonoRow *GetMenuYakumonoRow(EnumInt yakumonoIndex);
 
@@ -681,7 +681,7 @@ void MenuIcon::ReleaseIcon() {
 }
 
 // Loads the icon file of one kind and builds the icon's objects, with a shadow if asked, then turns it on or off.
-void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enabled, u8 priority) {
+void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, BOOL hasShadow, u8 enabled, u8 priority) {
     u8 priorityCopy;
     DataFile data;
     CompressibleFile file;
@@ -702,10 +702,10 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enab
     SetObjAnim(&mObj, 0);
     FreeObjMatrix(&mObj);
     RewindObjAnim(&mObj);
-    SetObjAnimPaused(&mObj, 0);
+    SetObjAnimPaused(&mObj, FALSE);
     priorityCopy = priority;
     SetObjPriority(&mObj, priorityCopy);
-    SetObjReverseParts(&mObj, 1);
+    SetObjReverseParts(&mObj, TRUE);
     MIi_CpuCopy16(mStandObjDesc->mPalette->mColors, &mDimPalette, 0x20);
     // A dimmed copy of the palette, each colour channel at half strength, is used while the icon is turned off.
     for (i = 0; i < 16; i++) {
@@ -723,11 +723,11 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enab
         RewindObjAnim(mCopyObj);
         SetObjPriority(mCopyObj, priorityCopy);
         if (mCopyVisible == 1) {
-            SetObjAnimPaused(mCopyObj, 0);
+            SetObjAnimPaused(mCopyObj, FALSE);
             SetObjAnim(mCopyObj, 1);
         } else {
             SetObjAnim(mCopyObj, 0);
-            SetObjAnimPaused(mCopyObj, 1);
+            SetObjAnimPaused(mCopyObj, TRUE);
             SetMenuIconCopyParked(this, 1);
         }
         if (hasShadow != 0) {
@@ -760,7 +760,7 @@ void SetMenuIconParked(MenuIcon *icon, s32 parked) {
         if (icon->mCopyVisible != 0) {
             SetObjParked(icon->mCopyObj, parked);
         } else {
-            SetObjParked(icon->mCopyObj, 1);
+            SetObjParked(icon->mCopyObj, TRUE);
         }
     }
 }
@@ -771,12 +771,12 @@ void SetMenuIconCopyParked(MenuIcon *icon, s32 parked) {
         if (icon->mCopyVisible != 0) {
             SetObjParked(copyObj, parked);
         } else {
-            SetObjParked(copyObj, 1);
+            SetObjParked(copyObj, TRUE);
         }
     }
 }
 
-void SetMenuIconShadowParked(MenuIcon *icon, s32 parked) {
+void SetMenuIconShadowParked(MenuIcon *icon, BOOL parked) {
     if (icon->mShadowObj != NULL) {
         SetObjParked(icon->mShadowObj, parked);
     }
@@ -1047,7 +1047,7 @@ BOOL UpdateMenuIcon(MenuIcon *icon) {
                 icon->mMoveTimer -= 1;
                 if (icon->mMoveTimer == 0) {
                     SetMenuIconCopyParked(icon, 1);
-                    SetMenuIconShadowParked(icon, 1);
+                    SetMenuIconShadowParked(icon, TRUE);
                 }
             }
             break;
@@ -1077,13 +1077,13 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
         if ((objFlags & 0x20) != 0) {
             mShadowPaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, this, 16, 32);
             DC_FlushRange(this, 32);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) this,
-                               mShadowPaletteRef->mEntry->mBlock->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, this,
+                                           mShadowPaletteRef->mEntry->mBlock->mStart, 32);
         } else {
             mShadowPaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, this, 16, 32);
             DC_FlushRange(this, 32);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) this,
-                               mShadowPaletteRef->mEntry->mBlock->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, this,
+                                           mShadowPaletteRef->mEntry->mBlock->mStart, 32);
         }
     }
     if (mWhitePaletteRef == NULL) {
@@ -1093,13 +1093,13 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
         if ((objFlags & 0x20) != 0) {
             mWhitePaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, mWhitePalette, 16, 32);
             DC_FlushRange(mWhitePalette, 32);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) mWhitePalette,
-                               mWhitePaletteRef->mEntry->mBlock->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, mWhitePalette,
+                                           mWhitePaletteRef->mEntry->mBlock->mStart, 32);
         } else {
             mWhitePaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, mWhitePalette, 16, 32);
             DC_FlushRange(mWhitePalette, 32);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) mWhitePalette,
-                               mWhitePaletteRef->mEntry->mBlock->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, mWhitePalette,
+                                           mWhitePaletteRef->mEntry->mBlock->mStart, 32);
         }
     }
     for (i = 0; i < 9; i++) {
@@ -1135,12 +1135,12 @@ static inline MenuIconSet *GetMenuIconSet(s32 setIndex) {
 
 void OpenMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY, s32 openTimer, u8 enabledKind) {
     group->mOpenTimer = openTimer;
-    SetupMenuIcons(group, setIndex, originX, originY, 1, enabledKind);
+    SetupMenuIcons(group, setIndex, originX, originY, TRUE, enabledKind);
 }
 
 void ShowMenuIcons(MenuIconGroup *group, s32 setIndex, s32 openTimer) {
     group->mOpenTimer = openTimer;
-    SetupMenuIcons(group, setIndex, 0, 0, 0, 0);
+    SetupMenuIcons(group, setIndex, 0, 0, FALSE, 0);
 }
 
 void LoadMenuIconSlot(MenuIconGroup *group, s32 slot, s32 kind, u8 enabled, u8 priority) {
@@ -1153,13 +1153,13 @@ void LoadMenuIconSlot(MenuIconGroup *group, s32 slot, s32 kind, u8 enabled, u8 p
         } else {
             paletteRow = 0;
         }
-        icon->LoadIcon(kind, paletteRow, 1, enabled, priority);
+        icon->LoadIcon(kind, paletteRow, TRUE, enabled, priority);
     }
 }
 
 // Loads the icons of one set into free slots, either fanning out from the given point or placed where they belong.
 // Only the given kind is turned on, or every icon when no kind is given.
-void SetupMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY, s32 moveOut, s32 enabledKind) {
+void SetupMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY, BOOL moveOut, s32 enabledKind) {
     s32 iconIndex;
     s32 delayTimer;
     u8 defaultEnabled;
@@ -1484,7 +1484,7 @@ void LoadMenuTitleIcon(MenuTitleIcon *icon, const char *path) {
     SetObjAnim(&icon->mObj, 0);
     FreeObjMatrix(&icon->mObj);
     RewindObjAnim(&icon->mObj);
-    SetObjAnimPaused(&icon->mObj, 0);
+    SetObjAnimPaused(&icon->mObj, FALSE);
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
@@ -1510,7 +1510,7 @@ void UpdateMenuTitleIcon(MenuTitleIcon *icon) {
             y = ComputeNextTowardTarget((s16) GetObjY(&icon->mObj), icon->mTargetY, *OFFSET_PTR(u16, icon, 0xe50));
             SetObjPosition(&icon->mObj, x, y);
             if (y < 192) {
-                SetObjParked(&icon->mObj, 0);
+                SetObjParked(&icon->mObj, FALSE);
             }
             icon->mMoveTimer = icon->mMoveTimer - 1;
             break;
@@ -1797,7 +1797,7 @@ void SetCursorObjPosition(CursorObjBase *cursor, s32 x, s32 y) {
     }
 }
 
-void SetCursorObjPriority(CursorObjBase *cursor, u32 priority, s32 offsetShadowPriority) {
+void SetCursorObjPriority(CursorObjBase *cursor, u32 priority, BOOL offsetShadowPriority) {
     SetObjPriority(cursor, priority);
     if (cursor->mShadowObj != NULL) {
         if (offsetShadowPriority == 0 || priority == 3) {
@@ -1817,18 +1817,20 @@ void InitCursorObjWithWhitePalette(WhitePaletteCursorObj *cursor, u8 *desc, s32 
     }
     DC_FlushRange(cursor->mWhitePalette, 32);
     if ((cursor->mCursorObj.mDesc != NULL && (cursor->mCursorObj.mFlags & OBJ_FLAG_SUB_SCREEN) != 0 ? 1 : 0) == 0) {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) cursor->mWhitePalette,
-                           ((paletteCount - 1) << 5) + cursor->mCursorObj.mPaletteVram->mEntry->mBlock->mStart, 32);
+        gCallQueue->QueueCallThreeArgs(
+            QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, cursor->mWhitePalette,
+            ((paletteCount - 1) << 5) + cursor->mCursorObj.mPaletteVram->mEntry->mBlock->mStart, 32);
     } else {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) cursor->mWhitePalette,
-                           ((paletteCount - 1) << 5) + cursor->mCursorObj.mPaletteVram->mEntry->mBlock->mStart, 32);
+        gCallQueue->QueueCallThreeArgs(
+            QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, cursor->mWhitePalette,
+            ((paletteCount - 1) << 5) + cursor->mCursorObj.mPaletteVram->mEntry->mBlock->mStart, 32);
     }
 }
 
 void InitCursorObj(CursorObjBase *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY, s32 paletteCount, u8 upload,
                    u8 hasShadow) {
     SetObjDesc(cursor, desc, paletteCount, upload);
-    SetObjReverseParts(cursor, 1);
+    SetObjReverseParts(cursor, TRUE);
     if (hasShadow != 0) {
         CreateCursorObjShadow(cursor, shadowOffsetX, shadowOffsetY, -1);
     }
@@ -2014,7 +2016,7 @@ void SetupScrollBar(ScrollBarBase *scrollBar, u8 scrollMax, u8 scroll) {
     scrollBar->mScrollMax = scrollMax;
     scrollBar->mScroll = scroll;
     scrollBar->RefreshKnob();
-    scrollBar->SetParked(0);
+    scrollBar->SetParked(FALSE);
 }
 
 BOOL MoveScrollBarDown(ScrollBarBase *scrollBar, s32 rows) {
@@ -2172,7 +2174,7 @@ void ScrollBarCtrl::InitArrows() {
     }
 }
 
-void ScrollBarCtrl::SetParked(s32 parked) {
+void ScrollBarCtrl::SetParked(BOOL parked) {
     SetTouchObjParked(mArrows[0], parked);
     SetTouchObjParked(mArrows[1], parked);
     SetTouchObjParked(mArrows[2], parked);
@@ -2322,7 +2324,7 @@ void DictionaryScrollBarCtrl::InitArrows() {
     }
 }
 
-void DictionaryScrollBarCtrl::SetParked(s32 parked) {
+void DictionaryScrollBarCtrl::SetParked(BOOL parked) {
     SetTouchObjParked(mArrows[0], parked);
     SetTouchObjParked(mArrows[1], parked);
     SetTouchObjParked(mArrows[2], parked);
@@ -2490,7 +2492,7 @@ void CreateMenuCompeTimerObjs(MenuCompeTimer *timer, s32 showMode) {
         timer->mDigitObjs[0] = new Obj(0);
         SetObjDesc(timer->mDigitObjs[0], timer->mStandObjDesc, 1, 1);
         SetObjPriority(timer->mDigitObjs[0], 2);
-        SetObjParked(timer->mDigitObjs[0], 0);
+        SetObjParked(timer->mDigitObjs[0], FALSE);
         for (i = 1; i < 7; i++) {
             timer->mDigitObjs[i] = new Obj(*timer->mDigitObjs[0]);
         }
@@ -2505,7 +2507,7 @@ void DeleteMenuCompeTimerObjs(MenuCompeTimer *timer) {
     s32 i;
     for (i = 0; i < 7; i++) {
         if (timer->mDigitObjs[i] != 0) {
-            SetObjParked(timer->mDigitObjs[i], 1);
+            SetObjParked(timer->mDigitObjs[i], TRUE);
             delete timer->mDigitObjs[i];
             timer->mDigitObjs[i] = 0;
         }
@@ -2883,7 +2885,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
     if (mMapIconFile != 0) {
         FreeBlock(mMapIconFile);
     }
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         MessageWindow *window = mMessageWindow;
         delete window;
@@ -2895,12 +2897,12 @@ s32 MenuMiniMapBase::UpdateMenu() {
     s32 menuPick;
     UpdateMenuIcons(&mMenuIcons);
     if (mFirstDrawPending != 0) {
-        PrintList(1);
+        PrintList(TRUE);
         PrintSummary();
         mFirstDrawPending = 0;
     } else {
         UpdateMiniMap(this);
-        if (PrintList(0) != 0) {
+        if (PrintList(FALSE) != 0) {
             PrintSummary();
         }
         UpdateRadarAnim();
@@ -3034,8 +3036,8 @@ void UpdateMiniMap(MenuMiniMapBase *menu) {
     Vec3 entryCenter;
     playerMapX = (u32) playerPos.x << 7 >> 16;
     playerMapZ = (u32) playerPos.z << 7 >> 16;
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, (u16) (playerMapX >> 2 & 255),
-                     (u16) (playerMapZ >> 2 & 255));
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, (u16) (playerMapX >> 2 & 255),
+                                 (u16) (playerMapZ >> 2 & 255));
     if (menu->mMapIconFile != NULL) {
         // The heading picks one of eight animations of the player's icon.
         SetObjAnim(menu->mMapIconObjs[0],
@@ -3160,10 +3162,10 @@ void LoadMiniMapWazaIcons(MenuMiniMapBase *owner) {
     desc = GetDataFileEntry(&data, 0);
     owner->mWazaIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
     SetObjDesc(owner->mWazaIconObjs[0], desc, 4, 1);
-    SetObjParked(owner->mWazaIconObjs[0], 1);
+    SetObjParked(owner->mWazaIconObjs[0], TRUE);
     for (i = 1; i < 21; i++) {
         owner->mWazaIconObjs[i] = new Obj(*owner->mWazaIconObjs[0]);
-        SetObjParked(owner->mWazaIconObjs[i], 1);
+        SetObjParked(owner->mWazaIconObjs[i], TRUE);
     }
     for (i = 0; i < 7; i++) {
         for (j = 0; j < 3; j++) {
@@ -3354,7 +3356,7 @@ void MenuMiniMapNormal::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x180;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     SetTextBuffer(&mTextPrinter, 14, 2, (u32 *) ((u8 *) mTextPixels + 0x380));
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
@@ -3370,7 +3372,7 @@ void MenuMiniMapNormal::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x500;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 4, pixels + 0x1c0);
     secondHolder = gFontHolder;
@@ -3420,12 +3422,12 @@ void MenuMiniMapNormal::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x880;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     FreeBlock(buf);
 }
 
 // Redraws the rows of held Pokemon when the count or limit changed, or when asked to; returns 0 when it drew nothing.
-s32 MenuMiniMapNormal::PrintList(s32 forced) {
+s32 MenuMiniMapNormal::PrintList(BOOL forced) {
     s32 printed = 1;
     u16 charTile;
     u16 pixelsTile;
@@ -3536,14 +3538,14 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
                     }
                     if (j < (s32) GetWazaIconCount(gPokemonDataTable, limitOrSpecies)) {
                         SetObjAnim(mWazaIconObjs[j + i * 3], animId);
-                        SetObjParked(mWazaIconObjs[j + i * 3], 0);
+                        SetObjParked(mWazaIconObjs[j + i * 3], FALSE);
                     } else {
-                        SetObjParked(mWazaIconObjs[j + i * 3], 1);
+                        SetObjParked(mWazaIconObjs[j + i * 3], TRUE);
                     }
                 }
             } else {
                 for (j = 0; j < 3; j++) {
-                    SetObjParked(mWazaIconObjs[j + i * 3], 1);
+                    SetObjParked(mWazaIconObjs[j + i * 3], TRUE);
                 }
             }
             if (CountPokemonMembers(gGameData->mParties) != 0) {
@@ -3555,7 +3557,7 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
             ChangeSelectedMember(this, 1);
         } else {
             for (j = 0; j < 3; j++) {
-                SetObjParked(mWazaIconObjs[j + i * 3], 1);
+                SetObjParked(mWazaIconObjs[j + i * 3], TRUE);
             }
             text = data_020e8548;
         }
@@ -3569,7 +3571,7 @@ s32 MenuMiniMapNormal::PrintList(s32 forced) {
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         pixelsSize = mTextPrinter.mPixelsSize;
         dest = GetBlockOffset(GetBgCharsBlock(&mRadarBg)) + (charTile << 5);
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
         charTile += 30;
         pixelsTile += 30;
     }
@@ -3594,7 +3596,7 @@ void MenuMiniMapNormal::StartRadarAnim(s32 row) {
         SetObjDesc(mRadarIconObj, desc, 1, 1);
         SetObjAnim(mRadarIconObj, 0);
         SetObjPriority(mRadarIconObj, 1);
-        SetObjParked(mRadarIconObj, 0);
+        SetObjParked(mRadarIconObj, FALSE);
         SetObjPosition(mRadarIconObj, 188, row * 16 + 40);
         mRadarAnimPlaying = 1;
         if (IsFileOpen(&file) != 0) {
@@ -3701,7 +3703,7 @@ void MenuMiniMapCapture::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x180;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     AppendMenuMessageAt(AppendNumberAt(0, buf, gMenuMgr->mCapturedCount, 3, 0, 0), buf, 0xd40016, 1);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 14, 2, pixels + 0xe0);
@@ -3715,7 +3717,7 @@ void MenuMiniMapCapture::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x500;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     scoreLabel = GetKindText(gMessageTextMgr, 22, 0xd40017);
     pixels = mTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 4, pixels + 0x1c0);
@@ -3765,12 +3767,12 @@ void MenuMiniMapCapture::PrintSummary() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mRadarMesBg)) + 0x880;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     FreeBlock(buf);
 }
 
 // Redraws the list of the last seven captured Pokemon, newest first, when it changed or when asked to.
-s32 MenuMiniMapCapture::PrintList(s32 forced) {
+s32 MenuMiniMapCapture::PrintList(BOOL forced) {
     s32 printed = 1;
     u16 charTile;
     u16 pixelsTile;
@@ -3821,8 +3823,7 @@ s32 MenuMiniMapCapture::PrintList(s32 forced) {
             DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
             pixelsSize = mTextPrinter.mPixelsSize;
             dest = GetBlockOffset(GetBgCharsBlock(&mRadarBg)) + (charTile << 5);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, dest,
-                               pixelsSize);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
             charTile += 30;
             pixelsTile += 30;
         }
@@ -3840,8 +3841,8 @@ MenuPlayerSub::MenuPlayerSub(const MenuParams &params)
     for (i = 0; i < 10; i++) {
         mRankIconObjs[i] = 0;
     }
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
 }
 
 MenuPlayerSub::~MenuPlayerSub() {
@@ -3883,7 +3884,7 @@ void UpdatePlayerSub(MenuPlayerSub *menu) {
     if (menu->mLoaded != 0) {
         if (menu->mCompleteShown == 0) {
             if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
-                SetObjParked(menu->mCompleteIconObj, 0);
+                SetObjParked(menu->mCompleteIconObj, FALSE);
                 menu->mCompleteShown = 1;
             }
         }
@@ -3956,7 +3957,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     SetObjDesc(owner->mRankIconObjs[0], desc, 1, 1);
     SetObjAnim(owner->mRankIconObjs[0], 0);
     SetObjPriority(owner->mRankIconObjs[0], 1);
-    SetObjParked(owner->mRankIconObjs[0], 1);
+    SetObjParked(owner->mRankIconObjs[0], TRUE);
     SetObjPosition(owner->mRankIconObjs[0], 15, 173);
     for (i = 1; i < 10; i++) {
         owner->mRankIconObjs[i] = new Obj(*owner->mRankIconObjs[0]);
@@ -3970,7 +3971,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     EnumInt storedRank = (EnumInt) gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mRank;
     rank = (u16) storedRank;
     for (i = 0; i < rank; i++) {
-        SetObjParked(owner->mRankIconObjs[i], 0);
+        SetObjParked(owner->mRankIconObjs[i], FALSE);
     }
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&file, "menu/icon_hero.dat");
@@ -3985,13 +3986,13 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     owner->mPlayerIconObj = new Obj(OBJ_FLAG_SUB_SCREEN);
     SetObjDesc(owner->mPlayerIconObj, desc, 1, 1);
     SetObjPriority(owner->mPlayerIconObj, 0);
-    SetObjParked(owner->mPlayerIconObj, 0);
+    SetObjParked(owner->mPlayerIconObj, FALSE);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         SetObjPosition(owner->mPlayerIconObj, 188, 52);
     } else {
         SetObjPosition(owner->mPlayerIconObj, 185, 52);
     }
-    SetObjReverseParts(owner->mPlayerIconObj, 1);
+    SetObjReverseParts(owner->mPlayerIconObj, TRUE);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         OpenCompressibleFile(&file, "menu/icon_complete.dat");
     } else {
@@ -4006,12 +4007,12 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     SetObjDesc(owner->mCompleteIconObj, desc, 2, 1);
     SetObjPriority(owner->mCompleteIconObj, 1);
     SetObjPosition(owner->mCompleteIconObj, 234, 46);
-    SetObjReverseParts(owner->mCompleteIconObj, 1);
+    SetObjReverseParts(owner->mCompleteIconObj, TRUE);
     if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
-        SetObjParked(owner->mCompleteIconObj, 0);
+        SetObjParked(owner->mCompleteIconObj, FALSE);
         owner->mCompleteShown = 1;
     } else {
-        SetObjParked(owner->mCompleteIconObj, 1);
+        SetObjParked(owner->mCompleteIconObj, TRUE);
         owner->mCompleteShown = 0;
     }
     if (IsFileOpen(&file) != 0) {
@@ -4027,7 +4028,7 @@ void OpenPlayerTitleIcon(MenuPlayerSub *menu, s32 x, s32 y, u16 frames) {
     }
     SetObjPosition(&menu->mTitleIcon.mObj, x, y);
     SetMenuTitleIconTarget(&menu->mTitleIcon, 25, 19);
-    SetObjParked(&menu->mTitleIcon.mObj, 0);
+    SetObjParked(&menu->mTitleIcon.mObj, FALSE);
     menu->mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     menu->mTitleIcon.mMoveTimer = frames;
     menu->mTitleIcon.mDelayTimer = 0;
@@ -4077,8 +4078,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x1600;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
-                       pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, menu->mTextPrinter.mPixels, dest, pixelsSize);
     u32 *namePixelsBase = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, namePixelsBase + 0x180);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -4092,8 +4092,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x1c00;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
-                       pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, menu->mTextPrinter.mPixels, dest, pixelsSize);
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x2b0);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -4111,8 +4110,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x20c0;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
-                       pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, menu->mTextPrinter.mPixels, dest, pixelsSize);
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x3e0);
     ClearTextBuffer(&menu->mTextPrinter);
@@ -4124,8 +4122,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x2580;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
-                       pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, menu->mTextPrinter.mPixels, dest, pixelsSize);
     levelStartExperience = GetLevelExperience(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]);
     experience =
         ((PlayerRecord *) ((u8 *) gGameData + 0x56ec + gGameData->mPlayerRecordIndices[0] * 0x9f0))->mExperience;
@@ -4168,8 +4165,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x2a40;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
-                       pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, menu->mTextPrinter.mPixels, dest, pixelsSize);
     pixels = menu->mTextPixels;
     SetTextBuffer(&menu->mTextPrinter, 19, 2, pixels + 0x640);
     ClearTextBuffer(&menu->mTextPrinter);
@@ -4182,8 +4178,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     pixelsSize = menu->mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&menu->mPlayerMenuBg)) + 0x2f00;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) menu->mTextPrinter.mPixels, dest,
-                       pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, menu->mTextPrinter.mPixels, dest, pixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -4611,7 +4606,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
     SetObjPosition(mMapIconObjs[0], gMapIconPositions[0].mX, gMapIconPositions[0].mY);
     SetObjAnim(mMapIconObjs[0], 0);
     SetObjPriority(mMapIconObjs[0], 1);
-    SetObjParked(mMapIconObjs[0], 1);
+    SetObjParked(mMapIconObjs[0], TRUE);
     for (i = 1; i < 22; i++) {
         mMapIconObjs[i] = new Obj(*mMapIconObjs[0]);
         // The last icon is the player, put on the icon of the current map.
@@ -4624,7 +4619,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
             }
             s32 iconIndex = gMapStatIconIndices[gMapMgr->mMapParams[mParams.mMapId].mStatIndex];
             SetObjPosition(mMapIconObjs[i], gMapIconPositions[iconIndex].mX, gMapIconPositions[iconIndex].mY);
-            SetObjParked(mMapIconObjs[i], 0);
+            SetObjParked(mMapIconObjs[i], FALSE);
         } else {
             SetObjAnim(mMapIconObjs[i], i);
             SetObjPosition(mMapIconObjs[i], gMapIconPositions[i].mX, gMapIconPositions[i].mY);
@@ -4635,7 +4630,7 @@ MenuNoteBase::MenuNoteBase(const MenuParams &params)
         s32 iconIndex = gMapStatIconIndices[i];
         if (IsObjParked(mMapIconObjs[iconIndex]) == 1) {
             if (GetStatEntry(gPlayStats, 0x41000000, i) != 0) {
-                SetObjParked(mMapIconObjs[iconIndex], 0);
+                SetObjParked(mMapIconObjs[iconIndex], FALSE);
             }
         }
     }
@@ -4721,7 +4716,7 @@ void MenuNoteBase::PrintPlaceName() {
     void *pixels = mTextPrinter.mPixels;
     u16 pixelsSize = mTextPrinter.mPixelsSize;
     u32 dest = GetBlockOffset(GetBgCharsBlock(&mWorldMapBg)) + 0xfa0;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) pixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, pixels, dest, pixelsSize);
 }
 
 MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile(0), mToumeiBg(0), mMenuIcons(0, 3) {
@@ -4747,7 +4742,7 @@ MenuNote::MenuNote(const MenuParams &params) : MenuNoteBase(params), mToumeiFile
     }
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[1].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 8;
     mTitleIcon.mDelayTimer = 0;
@@ -4879,7 +4874,7 @@ BOOL MenuNote::IsMenuCloseDone() {
 MenuNoteTap::MenuNoteTap(const MenuParams &params) : MenuNoteBase(params), mUnk_24e4(0), mUnk_24e8(0) {
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[1].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 8;
     mTitleIcon.mDelayTimer = 0;
@@ -4930,7 +4925,7 @@ MenuMissionQuestBase::MenuMissionQuestBase(const MenuParams &params)
 
 MenuMissionQuestBase::~MenuMissionQuestBase() {
     s32 i;
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     if (mClientPicture != 0) {
         delete mClientPicture;
     }
@@ -5123,7 +5118,7 @@ void MenuMissionQuestBase::UpdatePageScroll() {
     switch (mScrollState) {
         case MENU_MISSION_SCROLL_STATE_OUT_RIGHT:
             mScrollX = (mScrollX - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0x100) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_IN_RIGHT;
                 SetMissionId(1);
@@ -5136,7 +5131,7 @@ void MenuMissionQuestBase::UpdatePageScroll() {
             break;
         case MENU_MISSION_SCROLL_STATE_OUT_LEFT:
             mScrollX = (mScrollX + 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0x100) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_IN_LEFT;
                 SetMissionId(2);
@@ -5149,18 +5144,18 @@ void MenuMissionQuestBase::UpdatePageScroll() {
             break;
         case MENU_MISSION_SCROLL_STATE_IN_RIGHT:
             mScrollX = (mScrollX - 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_NONE;
-                SetMissionBaseObjsParked(0);
+                SetMissionBaseObjsParked(FALSE);
             }
             break;
         case MENU_MISSION_SCROLL_STATE_IN_LEFT:
             mScrollX = (mScrollX + 32) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, mScrollX, mScrollY);
             if (mScrollX == 0) {
                 mScrollState = MENU_MISSION_SCROLL_STATE_NONE;
-                SetMissionBaseObjsParked(0);
+                SetMissionBaseObjsParked(FALSE);
             }
             break;
     }
@@ -5192,13 +5187,13 @@ void MenuMissionQuestBase::LoadClientPicture() {
             LoadSubTextureObjEntry(mClientPicture, gPlayerData->mCharacterTable[characterIndex].mPath, "standObjDesc",
                                    1);
             RewindObjAnim(mClientPicture);
-            SetObjParked(mClientPicture, 0);
+            SetObjParked(mClientPicture, FALSE);
             SetObjPriority(mClientPicture, 1);
         } else {
-            SetObjParked(mClientPicture, 1);
+            SetObjParked(mClientPicture, TRUE);
         }
     } else {
-        SetObjParked(mClientPicture, 1);
+        SetObjParked(mClientPicture, TRUE);
     }
 }
 
@@ -5208,7 +5203,7 @@ void MenuMissionQuestBase::UpdateClientPicturePosition() {
     }
 }
 
-void MenuMissionQuestBase::SetMissionBaseObjsParked(s32 parked) {
+void MenuMissionQuestBase::SetMissionBaseObjsParked(BOOL parked) {
     for (s32 i = 0; i < 2; i++) {
         if (mUnk_54e4[i] != 0) {
             SetObjParked(mUnk_54e4[i], parked);
@@ -5277,7 +5272,7 @@ MenuMission::MenuMission(const MenuParams &params) : MenuMissionQuestBase(params
     SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     SetMenuTitleIconTarget(&mTitleIcon, 22, 21);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 8;
@@ -5445,7 +5440,7 @@ MenuRangerTest::MenuRangerTest(const MenuParams &params) : MenuMissionQuestBase(
     SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[26].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 30;
     zero = 0;
@@ -5564,7 +5559,7 @@ MenuCaptureCompe::MenuCaptureCompe(const MenuParams &params) : MenuMissionQuestB
     SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[27].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 30;
     zero = 0;
@@ -5768,7 +5763,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const MenuParams &params) : MenuRan
     SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 30;
     mTitleIcon.mDelayTimer = 0;
@@ -5809,7 +5804,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const MenuParams &params) : Men
     SetSubVisiblePlanes(22);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[7].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 30;
     mTitleIcon.mDelayTimer = 0;
@@ -5885,8 +5880,8 @@ s32 MenuSetUpBase::UpdateSetUpButtons() {
                         if (textSpeed != button) {
                             gGameData->mTextSpeed = button;
                             mMenuFgm.Play(SE_ENTER_A);
-                            SetSetUpButtonPressed(this, textSpeed, 0);
-                            SetSetUpButtonPressed(this, button, 1);
+                            SetSetUpButtonPressed(this, textSpeed, FALSE);
+                            SetSetUpButtonPressed(this, button, TRUE);
                         }
                         break;
                     case 3:
@@ -6031,11 +6026,11 @@ void MenuSetUpBase::PrintButtonLabels() {
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         dest = ((vramTile + 20) << 5) + mButtonObjs[0]->mCursorObj.mCharsVram->mBlock->mStart;
         if (mBgIndex == 2) {
-            QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                              dest, mTextPrinter.mPixelsSize);
+            gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels, dest,
+                                          mTextPrinter.mPixelsSize);
         } else if (mBgIndex == 7) {
-            QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ,
-                              (s32) mTextPrinter.mPixels, dest, mTextPrinter.mPixelsSize);
+            gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, mTextPrinter.mPixels, dest,
+                                          mTextPrinter.mPixelsSize);
         }
         tileCount = label->mWidth * label->mHeight;
         vramTile = vramTile + tileCount;
@@ -6126,14 +6121,14 @@ void MenuSetUpBase::CreateButtons() {
     textSpeed = gGameData->mTextSpeed;
     for (i = 0; i < 5; i++) {
         if (i == textSpeed) {
-            SetSetUpButtonPressed(this, i, 1);
+            SetSetUpButtonPressed(this, i, TRUE);
         } else {
-            SetSetUpButtonPressed(this, i, 0);
+            SetSetUpButtonPressed(this, i, FALSE);
         }
     }
 }
 
-void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, s32 pressed) {
+void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, BOOL pressed) {
     if (pressed != 0) {
         PressCursorObj(&menu->mButtonObjs[button]->mCursorObj, 2, 2, 3, 1, 1);
     } else {
@@ -6161,16 +6156,16 @@ MenuSetUp::MenuSetUp(const MenuParams &params) : MenuSetUpBase(params) {
     mSampleBgIndex = 1;
     mBgIndex = 2;
     mObjFlags = 0;
-    gModeMgr->SetMenuPriorityLimitRaised(0, 0);
+    gModeMgr->SetMenuPriorityLimitRaised(0, FALSE);
     LoadPlayerSub(this);
     PrintPlayerDataIfLoaded(this);
     OpenPlayerTitleIcon(this, 24, -32, 8);
 }
 
 MenuSetUp::~MenuSetUp() {
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-    gModeMgr->SetMenuPriorityLimitRaised(0, 1);
+    gModeMgr->SetMenuPriorityLimitRaised(0, TRUE);
     DeactivateBgHandle(*this);
 }
 
@@ -6179,8 +6174,8 @@ void MenuSetUp::vfunc_2() {
     CompressibleFile file;
     ClearDataFile(&data);
     InitFile(&file);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
-    QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
+    gCallQueue->QueueCallFourArgs(74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_create.dat");
     mBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mBgFile, 0);
@@ -6197,8 +6192,8 @@ void MenuSetUp::vfunc_2() {
 }
 
 void MenuSetUp::ReleaseBg() {
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
-    QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
+    gCallQueue->QueueCallFourArgs(76, 2, 0, 1, 4);
 }
 
 s32 MenuSetUp::UpdateScreen() {
@@ -6409,7 +6404,7 @@ MenuPokemonBase::MenuPokemonBase(const MenuParams &params)
 }
 
 MenuPokemonBase::~MenuPokemonBase() {
-    SetMenuPictureParked(gMenuMgr, 1);
+    SetMenuPictureParked(gMenuMgr, TRUE);
     ReleaseMenuPicture(gMenuMgr);
     if (mUnk_5028 != 0) {
         FreeBlock(mUnk_5028);
@@ -6493,7 +6488,7 @@ MenuPokemon::MenuPokemon(const MenuParams &params, s32 menuId, s32 returnMenuId)
     ShowPicture();
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     if (mMenuId == 13) {
         gModeMgr->RequestRemoveMember(0, 0);
     }
@@ -6507,7 +6502,7 @@ MenuPokemon::MenuPokemon(const MenuParams &params, s32 menuId, s32 returnMenuId)
 
 MenuPokemon::~MenuPokemon() {
     s32 i;
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
     for (i = 0; i < 5; i++) {
         if (mCountObjs[i] != 0) {
             delete mCountObjs[i];
@@ -6795,8 +6790,8 @@ void MenuPokemon::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0xfa0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0xfa0,
+                                   mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x100);
     ClearTextBuffer(&mTextPrinter);
@@ -6814,8 +6809,8 @@ void MenuPokemon::PrintProfile() {
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x13a0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x13a0,
+                                   mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x200);
     ClearTextBuffer(&mTextPrinter);
@@ -6833,8 +6828,8 @@ void MenuPokemon::PrintProfile() {
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x17a0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x17a0,
+                                   mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, pixels + 0x300);
     ClearTextBuffer(&mTextPrinter);
@@ -6853,8 +6848,8 @@ void MenuPokemon::PrintProfile() {
         PrintText(&mTextPrinter, text);
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1ba0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1ba0,
+                                   mTextPrinter.mPixelsSize);
     pixels = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 10, 2, pixels + 0x400);
     if (mParams.mDetailsHidden == 0) {
@@ -6865,8 +6860,8 @@ void MenuPokemon::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1fa0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1fa0,
+                                   mTextPrinter.mPixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -6920,7 +6915,7 @@ void MenuPokemon::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 32;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, length);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
     holder = LoadFont(0);
@@ -6940,7 +6935,7 @@ void MenuPokemon::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, length);
     FreeBlock(textBuffer);
 }
 
@@ -6966,7 +6961,7 @@ void MenuPokemon::UpdateObjPositions() {
 
 void MenuPokemon::ShowPicture() {
     if (mState != MENU_POKEMON_STATE_CLOSE) {
-        ShowMenuPokemonPicture(gMenuMgr, mSpeciesNo, 0);
+        ShowMenuPokemonPicture(gMenuMgr, mSpeciesNo, FALSE);
     }
 }
 
@@ -7010,12 +7005,12 @@ void MenuPokemon::SetupWazaIcons() {
                 RewindObjAnim(mWazaIconObjs[j]);
                 SetObjParked(mWazaIconObjs[j], parked);
             } else {
-                SetObjParked(mWazaIconObjs[j], 1);
+                SetObjParked(mWazaIconObjs[j], TRUE);
             }
         }
     } else {
         for (j = 0; j < 3; j++) {
-            SetObjParked(mWazaIconObjs[j], 1);
+            SetObjParked(mWazaIconObjs[j], TRUE);
         }
     }
     if (IsFileOpen(&file) != 0) {
@@ -7040,7 +7035,7 @@ void LoadPartyCountObjs(MenuPokemon *owner) {
         desc = GetDataFileEntry(&data, 0);
         owner->mCountObjs[0] = new Obj(0);
         SetObjDesc(owner->mCountObjs[0], desc, 2, 1);
-        SetObjParked(owner->mCountObjs[0], 0);
+        SetObjParked(owner->mCountObjs[0], FALSE);
         for (i = 1; i < 5; i++) {
             owner->mCountObjs[i] = new Obj(*owner->mCountObjs[0]);
         }
@@ -7074,9 +7069,9 @@ void UpdatePartyCountObjs(MenuPokemon *menu) {
             if (tens != 0) {
                 SetObjPosition(menu->mCountObjs[0], 7, 12);
                 SetObjAnim(menu->mCountObjs[0], tens);
-                SetObjParked(menu->mCountObjs[0], 0);
+                SetObjParked(menu->mCountObjs[0], FALSE);
             } else {
-                SetObjParked(menu->mCountObjs[0], 1);
+                SetObjParked(menu->mCountObjs[0], TRUE);
             }
             SetObjPosition(menu->mCountObjs[1], 19, 12);
             SetObjAnim(menu->mCountObjs[1], ones);
@@ -7147,7 +7142,7 @@ void UpdatePokemonScroll(MenuPokemon *menu) {
             }
             break;
     }
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, menu->mScrollX & 0x1ff, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, menu->mScrollX & 0x1ff, 0);
 }
 
 void StartPokemonScroll(MenuPokemon *menu, s32 scrollState) {
@@ -7199,7 +7194,7 @@ MenuPokemonTap::MenuPokemonTap(const MenuParams &params, s32 menuId) : MenuPokem
     ShowPicture();
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 8;
     mTitleIcon.mDelayTimer = 0;
@@ -7375,8 +7370,8 @@ void MenuPokemonTap::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0xfa0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0xfa0,
+                                   mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x100);
     ClearTextBuffer(&mTextPrinter);
@@ -7392,8 +7387,8 @@ void MenuPokemonTap::PrintProfile() {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x13a0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x13a0,
+                                   mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x200);
     ClearTextBuffer(&mTextPrinter);
@@ -7410,8 +7405,8 @@ void MenuPokemonTap::PrintProfile() {
         }
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x17a0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x17a0,
+                                   mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 16, 2, buf + 0x300);
     ClearTextBuffer(&mTextPrinter);
@@ -7428,8 +7423,8 @@ void MenuPokemonTap::PrintProfile() {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1ba0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1ba0,
+                                   mTextPrinter.mPixelsSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 10, 2, buf + 0x400);
     if (mParams.mDetailsHidden == 0) {
@@ -7440,8 +7435,8 @@ void MenuPokemonTap::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1fa0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1fa0,
+                                   mTextPrinter.mPixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -7466,7 +7461,7 @@ void MenuPokemonTap::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 32;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, length);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
     holder = LoadFont(0);
@@ -7486,17 +7481,17 @@ void MenuPokemonTap::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     length = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) mTextPrinter.mPixels, dest, length);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, mTextPrinter.mPixels, dest, length);
     FreeBlock(textBuffer);
 }
 
 void MenuPokemonTap::ShowPicture() {
     if (mParams.mDetailsHidden != 0) {
-        SetMenuPictureParked(gMenuMgr, 1);
-        SetObjParked(mNoPictureIconObj, 0);
+        SetMenuPictureParked(gMenuMgr, TRUE);
+        SetObjParked(mNoPictureIconObj, FALSE);
     } else {
-        ShowMenuPokemonPicture(gMenuMgr, mSpeciesNo, 0);
-        SetObjParked(mNoPictureIconObj, 1);
+        ShowMenuPokemonPicture(gMenuMgr, mSpeciesNo, FALSE);
+        SetObjParked(mNoPictureIconObj, TRUE);
     }
 }
 
@@ -7538,12 +7533,12 @@ void MenuPokemonTap::SetupWazaIcons() {
                 RewindObjAnim(mWazaIconObjs[i]);
                 SetObjParked(mWazaIconObjs[i], parked);
             } else {
-                SetObjParked(mWazaIconObjs[i], 1);
+                SetObjParked(mWazaIconObjs[i], TRUE);
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
-            SetObjParked(mWazaIconObjs[i], 1);
+            SetObjParked(mWazaIconObjs[i], TRUE);
         }
     }
     if (mNoPictureIconFile == NULL) {
@@ -7558,7 +7553,7 @@ void MenuPokemonTap::SetupWazaIcons() {
         RewindObjAnim(mNoPictureIconObj);
         SetObjPriority(mNoPictureIconObj, 1);
         SetObjPosition(mNoPictureIconObj, 0, 210);
-        SetObjParked(mNoPictureIconObj, 1);
+        SetObjParked(mNoPictureIconObj, TRUE);
     }
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -7665,7 +7660,7 @@ MenuPokemonNewEntry::MenuPokemonNewEntry(const MenuParams &params) : MenuPokemon
     ShowPicture();
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 8;
     mTitleIcon.mDelayTimer = 0;
@@ -7743,8 +7738,8 @@ void MenuPokemonNewEntry::PrintProfile() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0xfa0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0xfa0,
+                                   mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x100);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40079));
@@ -7754,8 +7749,8 @@ void MenuPokemonNewEntry::PrintProfile() {
               GetKindText(gMessageTextMgr, 22,
                           gTypeNameTextIds[gPokemonDataTable->mEntries[typeSpecies].mRecord->mTypeIndex]));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x13a0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x13a0,
+                                   mTextPrinter.mPixelsSize);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&mTextPrinter, 2, 3, 1);
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x200);
@@ -7767,8 +7762,8 @@ void MenuPokemonNewEntry::PrintProfile() {
         PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40056));
     }
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x17a0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x17a0,
+                                   mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 16, 2, (u32 *) &mTextPixels + 0x300);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40076));
@@ -7779,14 +7774,14 @@ void MenuPokemonNewEntry::PrintProfile() {
     mTextPrinter.mPenX = 75;
     PrintText(&mTextPrinter, textBuffer);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1ba0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1ba0,
+                                   mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 10, 2, (u32 *) &mTextPixels + 0x400);
     ClearTextBuffer(&mTextPrinter);
     PrintTextCentered(&mTextPrinter, GetPokemonName(gMessageTextMgr, mParams.mNoInKind, 0));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, 0x1fa0,
-                       mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, 0x1fa0,
+                                   mTextPrinter.mPixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -7808,7 +7803,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     printedPixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) printedPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, printedPixels, dest, pixelsSize);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
     u16 *text = GetKindText(gMessageTextMgr, 20, mParams.mNoInKind);
@@ -7822,7 +7817,7 @@ void MenuPokemonNewEntry::PrintDescription() {
     printedPixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, (s32) printedPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, printedPixels, dest, pixelsSize);
     FreeBlock(textBuffer);
 }
 
@@ -7844,7 +7839,7 @@ void MenuPokemonNewEntry::UpdateObjPositions() {
 }
 
 void MenuPokemonNewEntry::ShowPicture() {
-    ShowMenuPokemonPicture(gMenuMgr, mParams.mNoInKind, 0);
+    ShowMenuPokemonPicture(gMenuMgr, mParams.mNoInKind, FALSE);
 }
 
 void MenuPokemonNewEntry::SetupWazaIcons() {
@@ -7881,14 +7876,14 @@ void MenuPokemonNewEntry::SetupWazaIcons() {
                 SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
                 SetObjAnim(mWazaIconObjs[i], animId);
                 RewindObjAnim(mWazaIconObjs[i]);
-                SetObjParked(mWazaIconObjs[i], 0);
+                SetObjParked(mWazaIconObjs[i], FALSE);
             } else {
-                SetObjParked(mWazaIconObjs[i], 1);
+                SetObjParked(mWazaIconObjs[i], TRUE);
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
-            SetObjParked(mWazaIconObjs[i], 1);
+            SetObjParked(mWazaIconObjs[i], TRUE);
         }
     }
     if (IsFileOpen(&file) != 0) {
@@ -7908,7 +7903,7 @@ MenuYakumono::MenuYakumono(const MenuParams &params) : MenuPokemonBase(params) {
     ShowPicture();
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[3].mFileName);
     SetObjPosition(&mTitleIcon.mObj, mParams.mTitleIconX, mParams.mTitleIconY);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 8;
     mTitleIcon.mDelayTimer = 0;
@@ -8009,8 +8004,7 @@ void MenuYakumono::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     EnumInt labelSize = (EnumInt) mTextPrinter.mPixelsSize;
     u32 labelDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1560;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, labelDest,
-                       (u16) labelSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, labelDest, (u16) labelSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 13, 2, buf + 0x1c0);
     holder = LoadFont(0);
@@ -8026,8 +8020,7 @@ void MenuYakumono::PrintProfile() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     EnumInt nameSize = (EnumInt) mTextPrinter.mPixelsSize;
     u32 nameDest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + 0x1c60;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, (s32) mTextPrinter.mPixels, nameDest,
-                       (u16) nameSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG1_CHARS, mTextPrinter.mPixels, nameDest, (u16) nameSize);
 }
 
 void MenuYakumono::PrintDescription() {
@@ -8050,7 +8043,7 @@ void MenuYakumono::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     printedPixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
-    QueueYakumonoTextChars((s32) printedPixels, pixelsSize, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20);
+    QueueYakumonoTextChars(printedPixels, pixelsSize, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
     holder = LoadFont(0);
@@ -8066,7 +8059,7 @@ void MenuYakumono::PrintDescription() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     printedPixels = mTextPrinter.mPixels;
     pixelsSize = mTextPrinter.mPixelsSize;
-    QueueYakumonoTextChars((s32) printedPixels, pixelsSize, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0);
+    QueueYakumonoTextChars(printedPixels, pixelsSize, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x3e0);
 }
 
 void MenuYakumono::UpdateObjPositions() {
@@ -8087,7 +8080,7 @@ void MenuYakumono::UpdateObjPositions() {
 }
 
 void MenuYakumono::ShowPicture() {
-    ShowMenuYakumonoPicture(gMenuMgr, mParams.mNoInKind, 0);
+    ShowMenuYakumonoPicture(gMenuMgr, mParams.mNoInKind, FALSE);
 }
 
 void MenuYakumono::SetupWazaIcons() {
@@ -8149,9 +8142,9 @@ void MenuYakumono::SetupWazaIcons() {
             if (animId != -1 && wazaKinds.mWazaKinds[i] != 50 && j < amounts[i]) {
                 SetObjPosition(mWazaIconObjs[j + i * 3], j * 30 + 154, 95);
                 SetObjAnim(mWazaIconObjs[j + i * 3], animId);
-                SetObjParked(mWazaIconObjs[j + i * 3], 0);
+                SetObjParked(mWazaIconObjs[j + i * 3], FALSE);
             } else {
-                SetObjParked(mWazaIconObjs[j + i * 3], 1);
+                SetObjParked(mWazaIconObjs[j + i * 3], TRUE);
             }
         }
     }
@@ -8249,10 +8242,10 @@ MenuFile::MenuFile(const MenuParams &params)
     desc = GetDataFileEntry(&data, 0);
     mWazaIconObjs[0] = new Obj(32);
     SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
-    SetObjParked(mWazaIconObjs[0], 1);
+    SetObjParked(mWazaIconObjs[0], TRUE);
     for (i = 1; i < 3; i++) {
         mWazaIconObjs[i] = new Obj(*mWazaIconObjs[0]);
-        SetObjParked(mWazaIconObjs[i], 1);
+        SetObjParked(mWazaIconObjs[i], TRUE);
     }
     ShowSelectedPicture();
     ShowSelectedWazaIcons();
@@ -8262,10 +8255,10 @@ MenuFile::MenuFile(const MenuParams &params)
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
     mTitleIcon.mMoveTimer = 4;
     mTitleIcon.mDelayTimer = 0;
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     LoadFileScreen();
-    gModeMgr->SetMenuPriorityLimitRaised(0, 0);
+    gModeMgr->SetMenuPriorityLimitRaised(0, FALSE);
     AddStat(gPlayStats, 0x1100000f, 1);
     StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 18, 3, 127);
@@ -8276,7 +8269,7 @@ MenuFile::MenuFile(const MenuParams &params)
 
 MenuFile::~MenuFile() {
     s32 i;
-    SetMenuPictureParked(gMenuMgr, 1);
+    SetMenuPictureParked(gMenuMgr, TRUE);
     ReleaseMenuPicture(gMenuMgr);
     for (i = 0; i < 3; i++) {
         WhitePaletteCursorObj *cursor = mCursors[i];
@@ -8352,11 +8345,11 @@ MenuFile::~MenuFile() {
     }
     DeactivateBgHandle(*this);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
-    gModeMgr->SetMenuPriorityLimitRaised(0, 1);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
+    gModeMgr->SetMenuPriorityLimitRaised(0, TRUE);
     StopLineScrollsOfKind(gLineScrollMgr, 16, LINE_SCROLL_TYPE_SPLIT);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
 }
@@ -8436,8 +8429,8 @@ void MenuFile::vfunc_2() {
     s32 count = 1;
     ClearDataFile(&data);
     InitFile(&file);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
-    QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
+    gCallQueue->QueueCallFourArgs(74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_zukan3.dat");
     if (mListBgFile == NULL) {
         mListBgFile = AllocBlock(GetFileBufferSize(&file, count));
@@ -8450,14 +8443,14 @@ void MenuFile::vfunc_2() {
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 2, 0x2c00, 32, 0x800);
     SetupBg(&mListBg, bgDesc, 2, 0, 0);
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 3);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 3);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
 
-static inline void QueueYakumonoTextChars(s32 pixels, u16 size, s32 dest) {
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, pixels, dest, size);
+static inline void QueueYakumonoTextChars(u32 *pixels, u16 size, s32 dest) {
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG0_CHARS, pixels, dest, size);
 }
 
 static inline MapParams *GetYakumonoMapMgrRecord(s32 mapIndex) {
@@ -8465,10 +8458,10 @@ static inline MapParams *GetYakumonoMapMgrRecord(s32 mapIndex) {
 }
 
 void MenuFile::ReleaseBg() {
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
-    QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
+    gCallQueue->QueueCallFourArgs(76, 2, 0, 1, 4);
     reg_G2_BG1OFS = 0;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 1);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 1);
 }
 
 void MenuFile::UpdateFileKeyRepeat() {
@@ -8548,7 +8541,7 @@ void MenuFile::LoadFileScreen() {
     ClearDataFile(&data);
     InitFile(&file);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, 4);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG1_SCROLL, 0, 4);
     OpenCompressibleFile(&file, "menubg/menu_zukan2.dat");
     mPageBgFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mPageBgFile, 0);
@@ -8559,7 +8552,7 @@ void MenuFile::LoadFileScreen() {
     SetBgScreenMap(&mPageBg, &mPageScreenMap);
     InitBg(&mPageBg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mPageBg, bgDesc, 1, 0, 0);
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
     ActivateBgHandle(*this);
     OpenCompressibleFile(&file, "menu/icon_zukanmoji.dat");
     mLabelFile = AllocBlock(GetFileBufferSize(&file, 1));
@@ -8581,7 +8574,7 @@ void MenuFile::LoadFileScreen() {
     SetObjDesc(mPageIconObjs[0], desc, 4, 1);
     SetObjPosition(mPageIconObjs[0], 0, 200);
     SetObjPriority(mPageIconObjs[0], 1);
-    SetObjParked(mPageIconObjs[0], 0);
+    SetObjParked(mPageIconObjs[0], FALSE);
     OpenCompressibleFile(&file, "menu/icon_zukanbase.dat");
     mButtonFile = AllocBlock(GetFileBufferSize(&file, 1));
     ReadFileData(&file, mButtonFile, 0);
@@ -8617,7 +8610,7 @@ void MenuFile::LoadFileScreen() {
     desc = GetDataFileEntry(&data, 0);
     mCheckObjs[0] = new Obj(0);
     SetObjDesc(mCheckObjs[0], desc, 1, 1);
-    SetObjParked(mCheckObjs[0], 1);
+    SetObjParked(mCheckObjs[0], TRUE);
     for (i = 1; i < 7; i++) {
         mCheckObjs[i] = new Obj(*mCheckObjs[0]);
     }
@@ -9805,7 +9798,7 @@ void MenuFile::PrintPageLabels(s32 page) {
         }
         for (; i < 14; i++) {
             SetObjPosition(mLabelObjs[i], 0, 200);
-            SetObjParked(mLabelObjs[i], 1);
+            SetObjParked(mLabelObjs[i], TRUE);
         }
     }
 }
@@ -9874,9 +9867,9 @@ void MenuFile::PrintPageLabel(s32 page, s32 button) {
         SetObjAnim(mLabelObjs[button], labelAnim);
         SetCursorObjFollowObj(&mPageButtons[button]->mObj, mLabelObjs[button], 0, 4);
         if (layout->mButtonTextIds[button] != 0xd40001) {
-            SetObjParked(mLabelObjs[button], 0);
+            SetObjParked(mLabelObjs[button], FALSE);
         } else {
-            SetObjParked(mLabelObjs[button], 1);
+            SetObjParked(mLabelObjs[button], TRUE);
         }
     }
 }
@@ -9951,17 +9944,17 @@ void MenuFile::RefreshFileListMarks() {
                 if (entryNo != 0 && IsFilePokemonCaptured(entryNo) != 0) {
                     SetObjParked(mCheckObjs[i], parked);
                 } else {
-                    SetObjParked(mCheckObjs[i], 1);
+                    SetObjParked(mCheckObjs[i], TRUE);
                 }
             } else {
                 if (entryNo != 0 && IsFileYakumonoReactionSeen(entryNo) != 0) {
                     SetObjParked(mCheckObjs[i], parked);
                 } else {
-                    SetObjParked(mCheckObjs[i], 1);
+                    SetObjParked(mCheckObjs[i], TRUE);
                 }
             }
         } else {
-            SetObjParked(mCheckObjs[i], 1);
+            SetObjParked(mCheckObjs[i], TRUE);
         }
     }
 }
@@ -10055,7 +10048,7 @@ void MenuFile::PrintFileTitle() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x260;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
     if ((u32) mPage <= 1) {
         pageText = GetKindText(gMessageTextMgr, 22, 0xd4007b);
     } else if (mPage == 11) {
@@ -10076,7 +10069,7 @@ void MenuFile::PrintFileTitle() {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     pixelsSize = mTextPrinter.mPixelsSize;
     dest = GetBlockOffset(GetBgCharsBlock(&mPageBg)) + 0x560;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG1_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
 
     FreeBlock(textBuffer);
 }
@@ -10162,7 +10155,7 @@ void MenuFile::PrintFileRows() {
         DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
         pixelsSize = mTextPrinter.mPixelsSize;
         dest = GetBlockOffset(GetBgCharsBlock(&mListBg)) + (destTile << 5);
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, (s32) mTextPrinter.mPixels, dest, pixelsSize);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, mTextPrinter.mPixels, dest, pixelsSize);
         destTile += 38;
         bufferTile += 38;
     }
@@ -10818,7 +10811,7 @@ void MenuFile::UpdateListSlide() {
             }
             break;
     }
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, mListScrollX & 0x1ff, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, mListScrollX & 0x1ff, 0);
 }
 
 BOOL MenuFile::IsFilePokemonSeenOnly(s32 entry) {
@@ -11219,7 +11212,7 @@ void MenuFile::UpdateDetailSlide() {
         case MENU_FILE_DETAIL_SLIDE_STATE_HIDDEN:
             break;
     }
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, mDetailScrollX & 0x1ff, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, mDetailScrollX & 0x1ff, 0);
 }
 
 void MenuFile::StartDetailSlide(u8 slideState) {
@@ -11271,10 +11264,10 @@ void MenuFile::ShowSelectedPicture() {
                 mDeoxysForm = 0;
             }
         } else {
-            ShowMenuPokemonPicture(gMenuMgr, speciesNo, 0);
+            ShowMenuPokemonPicture(gMenuMgr, speciesNo, FALSE);
         }
     } else {
-        SetMenuPictureParked(gMenuMgr, 1);
+        SetMenuPictureParked(gMenuMgr, TRUE);
     }
 }
 
@@ -11288,7 +11281,7 @@ void MenuFile::ShowSelectedWazaIcons() {
         u32 species = zukanEntry.mSpecies;
         s32 i;
         for (i = 0; i < 3; i++) {
-            SetObjParked(mWazaIconObjs[i], 1);
+            SetObjParked(mWazaIconObjs[i], TRUE);
         }
         if (mDetailPage == 0 && species != 0) {
             animId = LookupWazaKindAnim(gPokemonDataTable->mEntries[species].mRecord->mFieldParams->mWazaKind);
@@ -11465,7 +11458,7 @@ void CaptureWinObj::LoadWindow(const char *fileName) {
         SetObjDesc(mWindowObj, objDesc, 2, 1);
         SetObjPriority(mWindowObj, 0);
         SetObjPosition(mWindowObj, mX, mY);
-        SetObjReverseParts(mWindowObj, 1);
+        SetObjReverseParts(mWindowObj, TRUE);
     }
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
@@ -11576,7 +11569,7 @@ void CaptureTimeWinObj::LoadTimeWindow() {
         mDigitObjs[0] = new Obj(0x20);
         SetObjDesc(mDigitObjs[0], objDesc, 1, 1);
         SetObjPriority(mDigitObjs[0], 0);
-        SetObjParked(mDigitObjs[0], 1);
+        SetObjParked(mDigitObjs[0], TRUE);
         for (s32 i = 1; i < 5; i++) {
             mDigitObjs[i] = new Obj(*mDigitObjs[0]);
         }
@@ -11589,7 +11582,7 @@ void CaptureTimeWinObj::LoadTimeWindow() {
 void CaptureTimeWinObj::ShowContents() {
     PlaceTimeDigits();
     for (s32 i = 0; i < 5; i++) {
-        SetObjParked(mDigitObjs[i], 0);
+        SetObjParked(mDigitObjs[i], FALSE);
     }
 }
 
@@ -11611,7 +11604,7 @@ void CaptureTimeWinObj::OpenTimeWindowForKind(s32 x, s32 y, s32 delayTimer, u32 
 
 void CaptureTimeWinObj::HideContents() {
     for (s32 i = 0; i < 5; i++) {
-        SetObjParked(mDigitObjs[i], 1);
+        SetObjParked(mDigitObjs[i], TRUE);
     }
 }
 
@@ -11680,8 +11673,8 @@ void CaptureExpWinObj::LoadExpWindow() {
         SetObjDesc(mIconObj, objDesc, 3, 1);
         SetObjPriority(mIconObj, 0);
         SetObjPosition(mIconObj, -64, -200);
-        SetObjParked(mIconObj, 0);
-        SetObjReverseParts(mIconObj, 1);
+        SetObjParked(mIconObj, FALSE);
+        SetObjReverseParts(mIconObj, TRUE);
     }
     if (mPaletteFile == NULL) {
         OpenCompressibleFile(&file, "menubg/menu_capwin2_paPalt.dat");
@@ -11780,8 +11773,8 @@ MenuCapture::MenuCapture(const MenuParams &params)
     ClearDataFile(&dataFile);
     InitFile(&file);
     SetSubVisiblePlanes(22);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     OpenCompressibleFile(&file, "menubg/menu_capture1.dat");
@@ -11831,7 +11824,7 @@ MenuCapture::MenuCapture(const MenuParams &params)
 
 MenuCapture::~MenuCapture() {
     MenuCapture *menu = this;
-    SetMenuPictureParked(gMenuMgr, 1);
+    SetMenuPictureParked(gMenuMgr, TRUE);
     ReleaseMenuPicture(gMenuMgr);
     if (menu->mColorPaletteFile != 0) {
         FreeBlock(menu->mColorPaletteFile);
@@ -11854,9 +11847,9 @@ MenuCapture::~MenuCapture() {
     if (menu->mCapture1File != 0) {
         FreeBlock(menu->mCapture1File);
     }
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG0_SCROLL, 0, 4);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG0_SCROLL, 0, 4);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
 }
@@ -12132,7 +12125,7 @@ void MenuCapture::SetMenuShownTime(s32 shownTime) {
     menu->mTimeWindow.SetShownTime(shownTime);
 }
 
-void MenuCapture::SetMenuIconKindParked(s32 iconKind, s32 parked) {
+void MenuCapture::SetMenuIconKindParked(s32 iconKind, BOOL parked) {
     MenuCapture *menu = this;
     s32 iconIndex = FindMenuIcon(&menu->mMenuIcons, iconKind);
     MenuIcon **iconSlot;
@@ -12172,15 +12165,15 @@ void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 ani
         menu->mShownPokemonId = pokemonId;
         if ((u16) (menu->mShownSpeciesNo + 0xffe4) <= 1) {
             if (animated == 0) {
-                ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "standObjDesc", 0);
+                ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "standObjDesc", FALSE);
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_SHOWN;
             } else {
-                ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "walk_standObjDesc", 1);
+                ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "walk_standObjDesc", TRUE);
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_TO_STAND;
             }
             SetMenuPicturePosition(gMenuMgr, 78, 130 - menu->mPictureBobY);
         } else {
-            ShowMenuPokemonPicture(gMenuMgr, menu->mShownSpeciesNo, 0);
+            ShowMenuPokemonPicture(gMenuMgr, menu->mShownSpeciesNo, FALSE);
             if (animated == 0) {
                 SetMenuPicturePosition(gMenuMgr, 78, 130);
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_SHOWN;
@@ -12203,7 +12196,7 @@ void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 ani
 void MenuCapture::HideMenuCapturePokemon() {
     MenuCapture *menu = this;
     if ((u16) (menu->mShownSpeciesNo + 0xffe4) <= 1) {
-        ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "stand_walkObjDesc", 1);
+        ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "stand_walkObjDesc", TRUE);
         SetMenuPicturePosition(gMenuMgr, 78, 130 - menu->mPictureBobY);
         menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_TO_WALK;
     } else {
@@ -12250,7 +12243,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
             break;
         case MENU_CAPTURE_PICTURE_STATE_TO_STAND:
             if (IsMenuPictureAnimDone(gMenuMgr) != FALSE) {
-                ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "standObjDesc", 1);
+                ShowMenuPokemonPictureEntry(gMenuMgr, menu->mShownSpeciesNo, "standObjDesc", TRUE);
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_SHOWN;
             }
             SetMenuPicturePosition(gMenuMgr, 78, 130 - menu->mPictureBobY);
@@ -12284,7 +12277,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_NONE;
                 menu->mShownSpeciesNo = 0;
                 menu->mShownPokemonId = 0;
-                SetMenuPictureParked(gMenuMgr, 1);
+                SetMenuPictureParked(gMenuMgr, TRUE);
             }
             break;
         case MENU_CAPTURE_PICTURE_STATE_TO_WALK:
@@ -12293,7 +12286,7 @@ void UpdateCapturePicture(MenuCapture *owner) {
                 menu->mPictureState = MENU_CAPTURE_PICTURE_STATE_NONE;
                 menu->mShownSpeciesNo = 0;
                 menu->mShownPokemonId = 0;
-                SetMenuPictureParked(gMenuMgr, 1);
+                SetMenuPictureParked(gMenuMgr, TRUE);
             }
             break;
     }
@@ -12336,8 +12329,9 @@ void PrintCaptureNames(MenuCapture *owner) {
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, text);
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      menu->mTimeWindow.mWindowObj->mCharsVram->mBlock->mStart + 0x1a0, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels,
+                                  menu->mTimeWindow.mWindowObj->mCharsVram->mBlock->mStart + 0x1a0,
+                                  menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 10, 2, menu->mTextPixels + 0x420);
     SetTextColors(&menu->mTextPrinter, 2, 3, 1);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -12349,8 +12343,9 @@ void PrintCaptureNames(MenuCapture *owner) {
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, text);
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      menu->mNameWindow.mWindowObj->mCharsVram->mBlock->mStart + 0xc0, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels,
+                                  menu->mNameWindow.mWindowObj->mCharsVram->mBlock->mStart + 0xc0,
+                                  menu->mTextPrinter.mPixelsSize);
 }
 
 void MenuCapture::SetMenuWindowOffset(s32 *offset) {
@@ -12360,8 +12355,8 @@ void MenuCapture::SetMenuWindowOffset(s32 *offset) {
     menu->mWindowOffsetSet = 1;
     offsetX = offset[0] >> 8;
     offsetY = offset[2] >> 8;
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, offsetX, offsetY);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, offsetX, offsetY);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, offsetX, offsetY);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, offsetX, offsetY);
     menu->mNameWindow.mOffsetX = offsetX;
     menu->mNameWindow.mOffsetY = offsetY;
     menu->mTimeWindow.mOffsetX = offsetX;
@@ -12374,8 +12369,8 @@ void MenuCapture::ClearMenuWindowOffset() {
     MenuCapture *menu = this;
     if (menu->mWindowOffsetSet != 0) {
         menu->mWindowOffsetSet = 0;
-        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
-        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
+        gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG1_SCROLL, 0, 0);
+        gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
         menu->mNameWindow.mOffsetX = 0;
         menu->mNameWindow.mOffsetY = 0;
         menu->mTimeWindow.mOffsetX = 0;
@@ -12465,7 +12460,7 @@ void UpdateCapturePictureBob(MenuCapture *owner) {
         }
     }
     menu->mBobFrames += 1;
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, menu->mPictureBobY);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, menu->mPictureBobY);
 }
 
 MenuContest::MenuContest(const MenuParams &params)
@@ -12781,36 +12776,36 @@ void PrintContestLabels(MenuContest *menu) {
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40028));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1280;
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      dest, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
+                                  menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 8, 2, menu->GetLabelPixels() + 0xc0);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40029));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1580;
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      dest, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
+                                  menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 5, 2, menu->GetLabelPixels() + 0x140);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002a));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1780;
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      dest, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
+                                  menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 13, 2, menu->GetLabelPixels() + 0x190);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002b));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x18c0;
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      dest, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
+                                  menu->mTextPrinter.mPixelsSize);
     SetTextBuffer(&menu->mTextPrinter, 5, 2, menu->GetLabelPixels() + 0x260);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002c));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1c00;
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      dest, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GXS_LoadOBJ, menu->mTextPrinter.mPixels, dest,
+                                  menu->mTextPrinter.mPixelsSize);
 }
 
 // Draws the trial time as minutes, seconds and hundredths, in a second palette for the last ten seconds.
@@ -12887,14 +12882,14 @@ void MenuContest::UpdateContestScoreDisplay() {
         showsDigit = 1;
         for (i = 0; i < 7; i++) {
             if (showsDigit) {
-                SetObjParked(mScoreDigitObjs[6 - i], 0);
+                SetObjParked(mScoreDigitObjs[6 - i], FALSE);
                 SetObjAnim(mScoreDigitObjs[6 - i], score % 10 + 10);
                 score = score / 10;
                 if (score == 0) {
                     showsDigit = 0;
                 }
             } else {
-                SetObjParked(mScoreDigitObjs[6 - i], 1);
+                SetObjParked(mScoreDigitObjs[6 - i], TRUE);
             }
         }
     }
@@ -12915,14 +12910,14 @@ void MenuContest::UpdateContestRemovedDisplay() {
         showsDigit = 1;
         for (i = 0; i < 4; i++) {
             if (showsDigit) {
-                SetObjParked(mRemovedCountDigitObjs[3 - i], 0);
+                SetObjParked(mRemovedCountDigitObjs[3 - i], FALSE);
                 SetObjAnim(mRemovedCountDigitObjs[3 - i], removedCount % 10);
                 removedCount = removedCount / 10;
                 if (removedCount == 0) {
                     showsDigit = 0;
                 }
             } else {
-                SetObjParked(mRemovedCountDigitObjs[3 - i], 1);
+                SetObjParked(mRemovedCountDigitObjs[3 - i], TRUE);
             }
         }
     }
@@ -12941,7 +12936,7 @@ MenuClearChecker::MenuClearChecker(const MenuParams &params)
     PrintPlayerDataIfLoaded(this);
     LoadMenuTitleIcon(&mTitleIcon, gMenuIconDataTable[9].mFileName);
     SetObjPosition(&mTitleIcon.mObj, 24, -32);
-    SetObjParked(&mTitleIcon.mObj, 0);
+    SetObjParked(&mTitleIcon.mObj, FALSE);
     mTitleIcon.mState = MENU_TITLE_ICON_STATE_MOVE_IN;
     mTitleIcon.mMoveTimer = 8;
     mTitleIcon.mDelayTimer = 0;
@@ -12974,7 +12969,7 @@ MenuClearChecker::~MenuClearChecker() {
         FreeBlock(mRecord2BgFile);
     }
     DeactivateBgHandle(*this);
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 1);
 }
 
 // Each frame of the record screen: moves its four rows with the scroll bar and leaves on the close button or a key.
@@ -13182,8 +13177,8 @@ void MenuClearChecker::vfunc_2() {
     ClearDataFile(&dataFile);
     InitFile(&file);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
-    QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
+    gCallQueue->QueueCallFourArgs(74, 1, 0, 1, 4);
     OpenCompressibleFile(&file, "menubg/menu_record2_R.dat");
     if (mRecord2BgFile == NULL) {
         mRecord2BgFile = AllocBlock(GetFileBufferSize(&file, 1));
@@ -13196,16 +13191,16 @@ void MenuClearChecker::vfunc_2() {
     SetBgScreenMap(&mRecord2Bg, &mScreenMaps[0x800]);
     InitBg(&mRecord2Bg, 2, 0x2c00, 0x20, 0x800);
     SetupBg(&mRecord2Bg, bgDesc, 2, 0, 0);
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
 }
 
 void MenuClearChecker::ReleaseBg() {
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
-    QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, 0);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
+    gCallQueue->QueueCallFourArgs(76, 2, 0, 1, 4);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
 }
 
@@ -13246,7 +13241,7 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
         InitCursorObjWithWhitePalette(owner->mRowObjs[0], desc, 0, 0, 2, 1, 0);
         SetCursorObjPosition(&owner->mRowObjs[0]->mCursorObj, 112, 64);
         SetCursorObjAnim(&owner->mRowObjs[0]->mCursorObj, 0);
-        SetCursorObjPriority(&owner->mRowObjs[0]->mCursorObj, 1, 1);
+        SetCursorObjPriority(&owner->mRowObjs[0]->mCursorObj, 1, TRUE);
         PrintClearCheckerValue(owner, 0, 0);
         for (i = 1; i < 4; i++) {
             cursorCopy = new WhitePaletteCursorObj(owner->mRowObjs[0]->mCursorObj);
@@ -13283,7 +13278,7 @@ void LoadClearCheckerBg(MenuClearChecker *menu) {
     SetBgScreenMap(&menu->mRecord1Bg, &menu->mScreenMaps);
     InitBg(&menu->mRecord1Bg, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&menu->mRecord1Bg, bgDesc, 1, 0, 0);
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 0);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG1_PRIORITY, 0);
     PrintClearCheckerTitle(menu);
     ActivateBgHandle(*menu);
     if (IsFileOpen(&file) != 0) {
@@ -13320,9 +13315,9 @@ void PrintClearCheckerButtonLabel(MenuClearChecker *menu) {
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40013));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x480,
-                      menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, menu->mTextPrinter.mPixels,
+                                  menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x480,
+                                  menu->mTextPrinter.mPixelsSize);
 }
 
 // Draws one line of the record list into a row: its title and its value, capped at the line's maximum.
@@ -13395,9 +13390,9 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mTitleTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      titleOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
-                      menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                                  titleOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
+                                  menu->mTextPrinter.mPixelsSize);
     row = row * 0x4c + 0x30;
     valueOffset = row;
     valueOffset <<= 5;
@@ -13410,23 +13405,23 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     PrintTextRightAligned(&menu->mTextPrinter,
                           GetKindText(gMessageTextMgr, 19, gClearCheckerRows[lineIndex].mValueTextId));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      valueOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
-                      menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
+                                  valueOffset + menu->mRowObjs[0]->mCursorObj.mCharsVram->mBlock->mStart,
+                                  menu->mTextPrinter.mPixelsSize);
 }
 
 void UpdateClearCheckerScroll(MenuClearChecker *menu) {
     switch (menu->mScrollState) {
         case MENU_CLEAR_CHECKER_SCROLL_STATE_PREV:
             menu->mScrollY = (menu->mScrollY - 16) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
             if (menu->mScrollY == 0) {
                 menu->mScrollState = MENU_CLEAR_CHECKER_SCROLL_STATE_NONE;
             }
             break;
         case MENU_CLEAR_CHECKER_SCROLL_STATE_NEXT:
             menu->mScrollY = (menu->mScrollY + 16) & 0x1ff;
-            QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
+            gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
             if (menu->mScrollY == 0x30) {
                 menu->mScrollState = MENU_CLEAR_CHECKER_SCROLL_STATE_NONE;
             }
@@ -13442,7 +13437,7 @@ void StartClearCheckerScroll(MenuClearChecker *menu, int scrollState) {
     if (scrollState == MENU_CLEAR_CHECKER_SCROLL_STATE_NEXT) {
         menu->mScrollY = 0;
     }
-    QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
+    gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG2_SCROLL, 0, menu->mScrollY);
 }
 
 // Lists the dictionary entries the player has unlocked, then loads the screen at its last scroll.
@@ -13551,8 +13546,8 @@ void MenuDictionary::vfunc_2() {
     CompressibleFile file;
     ClearDataFile(&dataFile);
     InitFile(&file);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
-    QueueCallFourArgs(gCallQueue, 0x4a, 1, 0, 1, 4);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 3, 1);
+    gCallQueue->QueueCallFourArgs(0x4a, 1, 0, 1, 4);
     SetBgScreenEntryCount(&mViewBg, 0x800);
     SetBgScreenMap(&mViewBg, mViewScreenMap);
     InitBg(&mViewBg, 2, 0x4000, 0x20, 0x800);
@@ -13562,8 +13557,8 @@ void MenuDictionary::vfunc_2() {
 }
 
 void MenuDictionary::ReleaseBg() {
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
-    QueueCallFourArgs(gCallQueue, 0x4c, 2, 0, 1, 4);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 5, 1);
+    gCallQueue->QueueCallFourArgs(0x4c, 2, 0, 1, 4);
 }
 
 s32 MenuDictionary::UpdateMenu() {
@@ -13749,7 +13744,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
         InitCursorObjWithWhitePalette(menu->mCloseButton, menu->mCloseButtonObjDesc, 0, 2, 2, 1, 1);
         SetCursorObjPosition(&menu->mCloseButton->mCursorObj, 0xd7, 0x14);
         SetCursorObjAnim(&menu->mCloseButton->mCursorObj, 0);
-        SetCursorObjPriority(&menu->mCloseButton->mCursorObj, 0, 1);
+        SetCursorObjPriority(&menu->mCloseButton->mCursorObj, 0, TRUE);
         SetTouchObjArea(&menu->mCloseButton->mCursorObj, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
         menu->mCloseButton->mCursorObj.mTouchEnabled = 1;
     }
@@ -13783,7 +13778,7 @@ void CreateDictionaryRowButtons(MenuDictionary *menu) {
         InitCursorObjWithWhitePalette(menu->mRowButtons[0], menu->mRowButtonObjDesc, 0, 0, 2, 1, 0);
         SetCursorObjPosition(&menu->mRowButtons[0]->mCursorObj, 0x73, 0x31);
         SetCursorObjAnim(&menu->mRowButtons[0]->mCursorObj, 0);
-        SetCursorObjPriority(&menu->mRowButtons[0]->mCursorObj, 3, 1);
+        SetCursorObjPriority(&menu->mRowButtons[0]->mCursorObj, 3, TRUE);
         SetTouchObjArea(&menu->mRowButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
         menu->mRowButtons[0]->mCursorObj.mTouchEnabled = 1;
     }
@@ -13793,7 +13788,7 @@ void CreateDictionaryRowButtons(MenuDictionary *menu) {
             menu->mRowButtons[i] = cursor;
             SetCursorObjPosition(&menu->mRowButtons[i]->mCursorObj, 0x73, i * 30 + 0x31);
             SetCursorObjAnim(&menu->mRowButtons[i]->mCursorObj, i);
-            SetCursorObjPriority(&menu->mRowButtons[i]->mCursorObj, 3, 1);
+            SetCursorObjPriority(&menu->mRowButtons[i]->mCursorObj, 3, TRUE);
             SetTouchObjArea(&menu->mRowButtons[i]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
             menu->mRowButtons[i]->mCursorObj.mTouchEnabled = 1;
         }
@@ -13803,7 +13798,7 @@ void CreateDictionaryRowButtons(MenuDictionary *menu) {
         SetObjDesc(menu->mRowMarkObjs[0], menu->mRowMarkObjDesc, 1, 1);
         SetObjAnim(menu->mRowMarkObjs[0], 0);
         SetObjPriority(menu->mRowMarkObjs[0], 2);
-        SetObjParked(menu->mRowMarkObjs[0], 1);
+        SetObjParked(menu->mRowMarkObjs[0], TRUE);
     }
     for (i = 1; i < 6; i++) {
         if (menu->mRowMarkObjs[i] == 0) {
@@ -13828,7 +13823,7 @@ void CreateDictionaryArrows(MenuDictionary *menu) {
         CreateCursorObjShadow(&menu->mArrowButtons[0]->mCursorObj, 0, 2, 1);
         SetCursorObjPosition(&menu->mArrowButtons[0]->mCursorObj, 234, 176);
         SetCursorObjAnim(&menu->mArrowButtons[0]->mCursorObj, 0);
-        SetCursorObjPriority(&menu->mArrowButtons[0]->mCursorObj, 0, 1);
+        SetCursorObjPriority(&menu->mArrowButtons[0]->mCursorObj, 0, TRUE);
         SetTouchObjArea(&menu->mArrowButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -12, -8, 16, 8);
         menu->mArrowButtons[0]->mCursorObj.mTouchEnabled = 1;
     }
@@ -13838,7 +13833,7 @@ void CreateDictionaryArrows(MenuDictionary *menu) {
         CreateCursorObjShadow(&menu->mArrowButtons[1]->mCursorObj, 0, 2, 3);
         SetCursorObjPosition(&menu->mArrowButtons[1]->mCursorObj, 22, 176);
         SetCursorObjAnim(&menu->mArrowButtons[1]->mCursorObj, 2);
-        SetCursorObjPriority(&menu->mArrowButtons[1]->mCursorObj, 0, 1);
+        SetCursorObjPriority(&menu->mArrowButtons[1]->mCursorObj, 0, TRUE);
         SetTouchObjArea(&menu->mArrowButtons[1]->mCursorObj, TOUCH_AREA_AT_OBJ, -12, -8, 16, 8);
         menu->mArrowButtons[1]->mCursorObj.mTouchEnabled = 1;
     }
@@ -13991,9 +13986,9 @@ void PrintDictionaryButtonLabel(MenuDictionary *menu) {
     ClearTextBuffer((&menu->mTextPrinter));
     PrintText((&menu->mTextPrinter), GetKindText(gMessageTextMgr, 18, 0x00d80002));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400,
-                      menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, menu->mTextPrinter.mPixels,
+                                  menu->mCloseButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400,
+                                  menu->mTextPrinter.mPixelsSize);
 }
 
 // Draws an entry's title into the object graphics of one of the six row buttons.
@@ -14020,8 +14015,8 @@ void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
     } else {
         dest = menu->mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart + 0x580;
     }
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
-                      dest, menu->mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, menu->mTextPrinter.mPixels, dest,
+                                  menu->mTextPrinter.mPixelsSize);
 }
 
 s32 GetTouchedDictionaryRow(MenuDictionary *menu, u16 x, u16 y) {
@@ -14276,7 +14271,7 @@ s32 MenuDictionary::UpdateDictionaryList(u16 touchX, u16 touchY) {
             if (IsMainScreenFadeDone() != FALSE) {
                 if (IsSubScreenFadeDone() != FALSE) {
                     DeleteDictionaryRowButtons(this);
-                    mScrollBar.SetParked(1);
+                    mScrollBar.SetParked(TRUE);
                     SetDictionaryView(this, mEntries[mEntryIndex].mView);
                 }
             }
@@ -14851,12 +14846,12 @@ void AddMenuHpGaugePartnerFraction(MenuMgr *mgr, s32 amount) {
 
 void ShowMenuHpGauge(MenuMgr *mgr) {
     SetupHpGaugeObjs(&mgr->mHpGauge);
-    SetHpGaugeParked(&mgr->mHpGauge, 0);
+    SetHpGaugeParked(&mgr->mHpGauge, FALSE);
     UpdateHpGaugePositions(&mgr->mHpGauge);
 }
 
 void ReleaseMenuHpGauge(MenuMgr *mgr) {
-    SetHpGaugeParked(&mgr->mHpGauge, 1);
+    SetHpGaugeParked(&mgr->mHpGauge, TRUE);
     PlaceHpGaugeOffScreen(&mgr->mHpGauge);
     ReleaseHpGaugeObjs(&mgr->mHpGauge);
 }
@@ -14909,7 +14904,7 @@ void ClearMenuYesChosen(MenuMgr *mgr) {
 }
 
 // Shows a Pokemon's picture in the menus; a picture number of zero hides it.
-void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
+void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, BOOL reload) {
     DataFile data;
     CompressibleFile file;
     void *buffer;
@@ -14918,7 +14913,7 @@ void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
         if (mgr->mPicture->mLoaded != 0) {
             ReleaseSubTextureObj(mgr->mPicture);
         }
-        SetObjParked(mgr->mPicture, 1);
+        SetObjParked(mgr->mPicture, TRUE);
     } else {
         // The same picture is not loaded again, only restarted.
         if (mgr->mPokemonPictureId == pokemonPictureId && reload == 0) {
@@ -14952,16 +14947,16 @@ void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload) {
         }
         SetObjPosition(mgr->mPicture, -40, 220);
         RewindObjAnim(mgr->mPicture);
-        SetObjParked(mgr->mPicture, 0);
+        SetObjParked(mgr->mPicture, FALSE);
         SetObjPriority(mgr->mPicture, 1);
-        SetObjReverseParts(mgr->mPicture, 1);
+        SetObjReverseParts(mgr->mPicture, TRUE);
     }
     mgr->mPokemonPictureId = pokemonPictureId;
     mgr->mYakumonoPictureId = 0;
 }
 
 // Like the plain picture display, but with the animation given by name.
-void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char *entryName, s32 reload) {
+void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char *entryName, BOOL reload) {
     DataFile data;
     CompressibleFile file;
     void *buffer;
@@ -14969,7 +14964,7 @@ void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char 
         if (mgr->mPicture->mLoaded != 0) {
             ReleaseSubTextureObj(mgr->mPicture);
         }
-        SetObjParked(mgr->mPicture, 1);
+        SetObjParked(mgr->mPicture, TRUE);
     } else {
         if (mgr->mPokemonPictureId == pokemonPictureId && reload == 0) {
             if (mgr->mPicture->mLoaded != 0) {
@@ -14998,9 +14993,9 @@ void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char 
         }
         SetObjPosition(mgr->mPicture, -40, 220);
         RewindObjAnim(mgr->mPicture);
-        SetObjParked(mgr->mPicture, 0);
+        SetObjParked(mgr->mPicture, FALSE);
         SetObjPriority(mgr->mPicture, 1);
-        SetObjReverseParts(mgr->mPicture, 1);
+        SetObjReverseParts(mgr->mPicture, TRUE);
     }
     mgr->mPokemonPictureId = pokemonPictureId;
     mgr->mYakumonoPictureId = 0;
@@ -15027,19 +15022,19 @@ void ShowMenuDeoxysPicture(MenuMgr *mgr, s32 deoxysIndex) {
     }
     SetObjPosition(mgr->mPicture, -40, 220);
     RewindObjAnim(mgr->mPicture);
-    SetObjParked(mgr->mPicture, 0);
+    SetObjParked(mgr->mPicture, FALSE);
     SetObjPriority(mgr->mPicture, 1);
-    SetObjReverseParts(mgr->mPicture, 1);
+    SetObjReverseParts(mgr->mPicture, TRUE);
     mgr->mPokemonPictureId = 213;
     mgr->mYakumonoPictureId = 0;
 }
 
-void ShowMenuYakumonoPicture(MenuMgr *mgr, s32 yakumonoPictureId, s32 reload) {
+void ShowMenuYakumonoPicture(MenuMgr *mgr, s32 yakumonoPictureId, BOOL reload) {
     if (yakumonoPictureId == 0) {
         if (mgr->mPicture->mLoaded != 0) {
             ReleaseSubTextureObj(mgr->mPicture);
         }
-        SetObjParked(mgr->mPicture, 1);
+        SetObjParked(mgr->mPicture, TRUE);
     } else {
         if (mgr->mYakumonoPictureId == yakumonoPictureId && reload == 0) {
             if (mgr->mPicture->mLoaded != 0) {
@@ -15055,9 +15050,9 @@ void ShowMenuYakumonoPicture(MenuMgr *mgr, s32 yakumonoPictureId, s32 reload) {
         }
         SetObjPosition(mgr->mPicture, -40, 220);
         RewindObjAnim(mgr->mPicture);
-        SetObjParked(mgr->mPicture, 0);
+        SetObjParked(mgr->mPicture, FALSE);
         SetObjPriority(mgr->mPicture, 1);
-        SetObjReverseParts(mgr->mPicture, 1);
+        SetObjReverseParts(mgr->mPicture, TRUE);
     }
     mgr->mYakumonoPictureId = yakumonoPictureId;
     mgr->mPokemonPictureId = 0;
@@ -15092,7 +15087,7 @@ s32 GetMenuPictureY(MenuMgr *mgr) {
     return 0;
 }
 
-void SetMenuPictureParked(MenuMgr *mgr, s32 parked) {
+void SetMenuPictureParked(MenuMgr *mgr, BOOL parked) {
     if (mgr->mPicture != NULL) {
         SetObjParked(mgr->mPicture, parked);
     }

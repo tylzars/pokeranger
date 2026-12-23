@@ -373,7 +373,7 @@ YakumonoReaction *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
     return NULL;
 }
 
-s32 Yakumono::CheckRequirement(s32 entryId, u32 amount, s32 includeSingle) {
+s32 Yakumono::CheckRequirement(s32 entryId, u32 amount, BOOL includeSingle) {
     s32 result = -1;
     s32 i;
     if (mState != YAKUMONO_STATE_REST) {

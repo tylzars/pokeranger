@@ -585,16 +585,16 @@ public:
     BOOL TryAnyRangeSightAction();
     BOOL TryUrgentSightAction();
     BOOL TryReactToFollower();
-    BOOL TryKind0Reaction(int b);
+    BOOL TryKind0Reaction(BOOL b);
     BOOL TryTargetSightAction(int b, Vec3 *c, int d);
     BOOL TryUrgentTargetSightAction(Vec3 *b);
     BOOL TryCloseReaction(int b);
     BOOL TryTimedReaction(Vec3 *b);
     BOOL TryReactToOtherInSight();
     BOOL TryGroupReaction();
-    BOOL TryKind2Reaction(int b);
-    BOOL TryKind1Follow(int b);
-    BOOL TryReact(int b);
+    BOOL TryKind2Reaction(BOOL b);
+    BOOL TryKind1Follow(BOOL b);
+    BOOL TryReact(BOOL b);
     int PickKind0IdleState();
     void PickRecordEffectState(u16 *b);
     void NopPickIdleState();
@@ -603,7 +603,7 @@ public:
     void UpdateActionEffect(Vec3 *b);
     void UpdateOrbitEffects();
     void UpdateHiddenGroundEffect();
-    void UpdateClipAndShadow(int b);
+    void UpdateClipAndShadow(BOOL b);
     void UpdateShadowAlpha();
     void SpawnMoveKind11Effect(Vec3 *b);
     void UpdateTerrainAndKindEffects(Vec3 *b);
@@ -625,7 +625,7 @@ public:
     void TurnTowardPlayer();
     void PlayLandingFgm();
     void SpawnEffect152At(Vec3 *b);
-    void SetEffect152(int b);
+    void SetEffect152(BOOL b);
     void SpawnEffectd7At(Vec3 *b);
     void SpawnEffecte0At(Vec3 *b);
     void SpawnFacingRecordEffect();
@@ -722,8 +722,8 @@ public:
     BOOL ShouldSkipHop();
     BOOL IsBlockedPosition(Vec3 *b);
     void ResetGrowth();
-    void SetBodyOffsetAndRadius(s32 b);
-    void SetTouchable(s32 b);
+    void SetBodyOffsetAndRadius(BOOL b);
+    void SetTouchable(BOOL b);
     Vec3 GetFacingPointPosition(int b);
     Vec3 GetFacingPointOffset(u32 b);
     int GetPointDistance(Vec3 *b);
@@ -743,16 +743,16 @@ public:
     void SetFacing(int b);
     s32 GetAnimation();
     void SetAnimation(int b);
-    void SetEffectca(int b);
-    void SetEffectc9(int b);
-    void SetEffectd7(int b);
-    void SetEffecte0(int b);
-    void SetSizedEffect158(int b);
-    void SetSizedEffect14e(int b);
+    void SetEffectca(BOOL b);
+    void SetEffectc9(BOOL b);
+    void SetEffectd7(BOOL b);
+    void SetEffecte0(BOOL b);
+    void SetSizedEffect158(BOOL b);
+    void SetSizedEffect14e(BOOL b);
     void SpawnCondition2Effect();
     void SpawnFadeOutEffect();
     void SpawnGroundEffect();
-    void SetGroundEffect(int b);
+    void SetGroundEffect(BOOL b);
     void SpawnEffectPairBelow();
     void SpawnSizedEffectfb();
     void SpawnTimeLimitEffect();
@@ -772,7 +772,7 @@ public:
     u8 GetIdleAction();
     BOOL IsLargeSize();
     BOOL IsSmallSize();
-    void SetCollisionEnabled(int b);
+    void SetCollisionEnabled(BOOL b);
     void PlaySpeciesStreamSound();
     BOOL StartHopThenRemove();
     struct EffectHandleResult SpawnSizedEffectPart(int b);
@@ -877,7 +877,7 @@ static inline int GetPokemonPointDistance(Pokemon *pokemon, const Vec3 &point) {
     return pokemon->GetPointDistance(&copy);
 }
 
-Vec3 GetViewSidePoint(Pokemon *character, int farSide);
+Vec3 GetViewSidePoint(Pokemon *character, BOOL farSide);
 Vec3 PickWanderPoint(Pokemon *character);
 BOOL HasRisenOutOfView(Pokemon *character);
 BOOL IsNearViewSide(Pokemon *character);

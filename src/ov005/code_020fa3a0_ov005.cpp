@@ -502,13 +502,13 @@ ModeNameselectInit::ModeNameselectInit() {
     SetTexPlttBank(*this, 0x10);
     SetObjBank(*this, 0x60);
     SetSubObjBank(*this, 0x100);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 1);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x3f, 0x10, 0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1OFS = 0;
@@ -859,7 +859,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     : MenuBase(params), mToumeiFile(NULL), mKeyBgFile(NULL), mToumeiBg(0), mKeyBg(0), mNameWindow(NULL), mKeys(7),
       mPlayer(NULL), mStandTimer(600), mState(NAMESELECT_INPUT_STATE_FADE_IN), mFadingOut(FALSE) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 0);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 0);
     vu16 fillValue = 0;
     MIi_CpuClear16(fillValue, mName, 32);
     LoadBgs(0);
@@ -886,7 +886,7 @@ MenuNameselectInput::MenuNameselectInput(const MenuParams &params)
     fgmWindow->mEndFgmNumber = 0;
     SetMessageColors(mNameWindow, (MessageColors){1, 7, 0});
     mNameWindow->Reset();
-    SetMessageProportional(mNameWindow, 0);
+    SetMessageProportional(mNameWindow, FALSE);
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = gNameselectOrthoBounds.mTop;
     mCamera.mBottom = gNameselectOrthoBounds.mBottom;
@@ -923,7 +923,7 @@ MenuNameselectInput::~MenuNameselectInput() {
     if (mKeyBgFile != NULL) {
         FreeBlock(mKeyBgFile);
     }
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
 }
 
 // Runs name entry: the player figure's idle motions, typing, then a pose before closing.
@@ -1073,8 +1073,8 @@ void MenuNameselectInput::LoadBgs(s32 page) {
     SetupBg(&mKeyBg, keyDesc, 3, 0, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 1) {
         s32 paletteData = (s32) keyDesc->mPalette->mData;
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, paletteData + 32,
-                           (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, paletteData + 32,
+                                       (*GetBgPaletteBlock(&mKeyBg))->mStart, 32);
     }
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
@@ -1085,7 +1085,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const MenuParams &params)
     : MenuBase(params), mToumeiFile(NULL), mCharmakeBackFile(NULL), mToumeiBg(0), mCharmakeBackBg(0),
       mMessageWindow(NULL), mPromptButtons(0, 2), mNextMenuId(0), mState(NAMESELECT_CONFIRM_STATE_FADE_IN) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 0);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 0);
     LoadBgs();
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = gNameselectOrthoBounds.mTop;
@@ -1118,7 +1118,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
     if (mPlayer != NULL) {
         delete mPlayer;
     }
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
 }
 
 // Asks to confirm the name and returns the menu to show once an answer is given.

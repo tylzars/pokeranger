@@ -22,7 +22,7 @@ void RemoveUnusedDataFiles(DataFileCache *cache) {
     }
 }
 
-void SetDeleteOnRelease(DataFileCache *cache, s32 enable) {
+void SetDeleteOnRelease(DataFileCache *cache, BOOL enable) {
     if (enable != 0) {
         cache->mFlags |= DATA_FILE_DELETE_ON_RELEASE;
     } else {

@@ -75,7 +75,7 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             if (velocity->y + GetPosition()->y < 0) {
                 velocity->y = -GetPosition()->y;
-                SetCollisionEnabled(1);
+                SetCollisionEnabled(TRUE);
                 mUsesFlyingCollision = 0;
                 flags = mPokemonFlags;
                 if (flags & POKEMON_FLAG_REVEAL_FALL_ATTACK) {
@@ -136,7 +136,7 @@ void Pokemon::UpdateJumpState(Vec3 *velocity) {
             mVelocityY += mFallAccel;
             if (velocity->y + GetPosition()->y < 0) {
                 velocity->y = -GetPosition()->y;
-                SetCollisionEnabled(1);
+                SetCollisionEnabled(TRUE);
                 mUsesFlyingCollision = 0;
                 if (mState == POKEMON_STATE_JUMP_AHEAD) {
                     mTurnHeading = GetPlayerHeading();

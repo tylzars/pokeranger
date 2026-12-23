@@ -25,4 +25,4 @@ struct RangeAllocator {
 };
 
 void FreeRangeBlock(RangeAllocator *allocator, HeapBlock **block);
-HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, s32 useFirst);
+HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, BOOL useFirst);

@@ -51,7 +51,7 @@ public:
     }
     virtual ~ObjMgrBase() {}
     virtual void SetMosaic(s32 a, s32 b) = 0;
-    virtual void QueueOamLoad(s32 a, s32 b) = 0;
+    virtual void QueueOamLoad(const ObjMatrix *a, s32 b) = 0;
 
     /* 0004 */ u32 mEntryCount;
     /* 0008 */ ObjMatrix mOamBuffer[32];
@@ -72,8 +72,8 @@ public:
     virtual void SetMosaic(s32 a, s32 b) {
         ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
     }
-    virtual void QueueOamLoad(s32 a, s32 b) {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OAM, a, 0, b);
+    virtual void QueueOamLoad(const ObjMatrix *a, s32 b) {
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OAM, a, 0, b);
     }
 
     /* 3c3c */ ObjPlttVramMainMgr mPlttVramMgr;
@@ -88,8 +88,8 @@ public:
     virtual void SetMosaic(s32 a, s32 b) {
         ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);
     }
-    virtual void QueueOamLoad(s32 a, s32 b) {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OAM, a, 0, b);
+    virtual void QueueOamLoad(const ObjMatrix *a, s32 b) {
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_OAM, a, 0, b);
     }
 
     /* 3c3c */ ObjPlttVramSubMgr mPlttVramMgr;

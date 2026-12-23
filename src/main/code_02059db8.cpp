@@ -19,7 +19,7 @@ static inline BOOL IsCharacterPointNearPlayer(Map *map, s32 offsetX, s32 offsetZ
     return FALSE;
 }
 // Updates one spawn point: spawns when its conditions hold and removes what should be gone.
-void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, s32 ignoreScreen, u8 force) {
+void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map, BOOL ignoreScreen, u8 force) {
     CharacterSpawn *spawn;
     Pokemon *character;
     Character *object;

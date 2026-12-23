@@ -267,11 +267,11 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
         switch (mDrawDesc->mTouchShape) {
             case YAKUMONO_TOUCH_NONE:
             default:
-                SetTouchListed(*this, 0);
+                SetTouchListed(*this, FALSE);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
                 break;
             case YAKUMONO_TOUCH_CIRCLE: {
-                SetTouchListed(*this, 1);
+                SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 touchWidth = mDrawDesc->mTouchWidth;
                 TPTarget::mTouchShape = 0;
@@ -279,7 +279,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
                 break;
             }
             case YAKUMONO_TOUCH_RECT: {
-                SetTouchListed(*this, 1);
+                SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 halfHeight = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 halfWidth = (u32) mDrawDesc->mTouchWidth >> 1;
@@ -290,7 +290,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
             }
         }
     } else {
-        SetTouchListed(*this, 0);
+        SetTouchListed(*this, FALSE);
         TPTarget::mTouchFlags = TPTarget::mTouchFlags & ~2;
     }
     ClearYakumonoTotals(this);

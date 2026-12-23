@@ -1078,8 +1078,8 @@ TitleAnimation::TitleAnimation()
 TitleAnimation::~TitleAnimation() {
     FreeBlock(mScenery);
     delete mIntro;
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
 }
 
 #pragma thumb on
@@ -1093,7 +1093,7 @@ void TitleAnimation::Update() {
     s32 lastStarTime;
 
     if (mStreamRequested != 0) {
-        PlaySharedStream(&mStream, STRM_TITLE, 1);
+        PlaySharedStream(&mStream, STRM_TITLE, TRUE);
         mStreamRequested = FALSE;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {

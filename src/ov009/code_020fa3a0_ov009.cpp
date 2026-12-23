@@ -54,7 +54,7 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
     SetObjBank(*this, 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1OFS = 0;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;

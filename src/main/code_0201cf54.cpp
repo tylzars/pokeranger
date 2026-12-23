@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, s32 useFirst) {
+HeapBlock **AllocInRange(RangeAllocator *allocator, u32 size, BOOL useFirst) {
     HeapBlock *node = allocator->mFreeNodes.mHead;
     HeapBlock *block;
     HeapBlock **slot;

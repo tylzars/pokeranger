@@ -39,15 +39,15 @@ public:
     virtual s32 GetMenuExitChoice();
     virtual s32 GetMenuPick(s32 a, s32 b);
 
-    void SetSaveSelectIconParked(s32 b);
-    void SetSaveIconParked(s32 b);
-    void SetCommuIconsParked(s32 b);
-    void SetRankIconsParked(s32 b);
+    void SetSaveSelectIconParked(BOOL b);
+    void SetSaveIconParked(BOOL b);
+    void SetCommuIconsParked(BOOL b);
+    void SetRankIconsParked(BOOL b);
     void PrintMenuHeader();
     void LoadIcons();
     void LoadMenuSaveBg();
-    void LoadMenuSaveFrontBg(s32 a);
-    void SetupItemWindow(s32 a, s32 b);
+    void LoadMenuSaveFrontBg(BOOL a);
+    void SetupItemWindow(s32 a, BOOL b);
 
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mTextPixels;
@@ -121,7 +121,7 @@ public:
     virtual void DrawMode();
     void UpdateVolumeFade();
     void FadeVolume(s32 a, s32 b);
-    void SetMenu(s32 a, s32 b);
+    void SetMenu(s32 a, BOOL b);
 
     /* 034 */ DataFileCache mDataFileCache;
     /* 03c */ BgMgr mBgMgr;

@@ -59,7 +59,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
         case 1:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 mHidden = 1;
-                SetCollisionEnabled(0);
+                SetCollisionEnabled(FALSE);
                 mStateTimer = 30;
                 mStep = 2;
             }
@@ -95,7 +95,7 @@ void Pokemon::UpdateSpawnPairState(Vec3 *velocity) {
         case 12:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SetAnimation(0);
-                SetCollisionEnabled(1);
+                SetCollisionEnabled(TRUE);
                 time = mNoActionTimer;
                 if (time < 480) {
                     mNoActionTimer = 480;
@@ -192,8 +192,8 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
         case 0:
             PlayWazaSound(gWazaSound, 0x2057);
             SetAnimation(5);
-            SetCollisionEnabled(0);
-            SetTouchable(0);
+            SetCollisionEnabled(FALSE);
+            SetTouchable(FALSE);
             mStep = 1;
             break;
         case 1:
@@ -217,7 +217,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
             break;
         case 3:
             if (mAnim.IsAnimEnding(mData) != FALSE) {
-                SetCollisionEnabled(1);
+                SetCollisionEnabled(TRUE);
                 time = mNoActionTimer;
                 if (time < 240) {
                     mNoActionTimer = 240;
@@ -451,7 +451,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 weather = &mAccessMap->mWeather;
                 if (weather->mPulseKiriOn == 0) {
-                    SetMapWeatherPulseKiri(weather, 1, 60);
+                    SetMapWeatherPulseKiri(weather, TRUE, 60);
                 }
                 position = *GetPosition();
                 SpawnPlainEffect(&effect, this, 52, &position, 0, 0, 0xffff);
@@ -484,7 +484,7 @@ void Pokemon::UpdatePulseKiriOffState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, GetWalkSpeed()) != 0) {
-                SetMapWeatherPulseKiri(&mAccessMap->mWeather, 0, 60);
+                SetMapWeatherPulseKiri(&mAccessMap->mWeather, FALSE, 60);
                 SetAnimation(3);
                 mStateTimer = 0;
                 mStateCounter = 2;

@@ -68,7 +68,7 @@ void Pokemon::UpdateShrinkRingState(Vec3 *velocity) {
             break;
         case 20:
             mShrinkRingVisible = 0;
-            SetCollisionEnabled(1);
+            SetCollisionEnabled(TRUE);
             ResetCaptureCount();
             ResetActionFields();
             if (DoesVanish() != FALSE) {

@@ -75,7 +75,7 @@ BOOL QueueMapBgChars(MapBg *mapBg);
 BOOL QueueBlankMapBgChars(MapBg *mapBg);
 void QueueBg3CharsUpload(s32 src, s32 destOffset, s32 size);
 void QueueBg2CharsUpload(s32 src, s32 destOffset, s32 size);
-BOOL QueueCellMapBgChars(MapBg *mapBg, s32 uploadAll);
+BOOL QueueCellMapBgChars(MapBg *mapBg, BOOL uploadAll);
 BOOL QueuePlainMapBgChars(MapBg *mapBg);
 void SetMapBgLayout(MapBg *mapBg, s32 bgNumber, s32 vramMapWidth, s32 vramMapHeight, s32 charsVramSize);
 

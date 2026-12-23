@@ -173,7 +173,7 @@ public:
     DemoPenScript() : mScriptFrames(0), mCommandFrames(0), mHeap(0x800) {
         mCommands.ReservePtrTable(0x80);
         mCurrentCommand = mCommands.GetPtrTableEnd();
-        SetObjParked(&mPen, 1);
+        SetObjParked(&mPen, TRUE);
     }
     ~DemoPenScript() {
         RunCallbackOnRange(mCommands.GetPtrTableBegin(), mCommands.GetPtrTableEnd(), ComDeleter());

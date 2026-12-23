@@ -134,7 +134,7 @@ int Pokemon::PickKind0IdleState() {
     return 0;
 }
 
-BOOL Pokemon::TryReact(int turnToPlayer) {
+BOOL Pokemon::TryReact(BOOL turnToPlayer) {
     BOOL result = FALSE;
     switch (mKind) {
         case 1:
@@ -160,7 +160,7 @@ BOOL Pokemon::TryReact(int turnToPlayer) {
 }
 
 // Keeps a kind 1 object beside the player at its follow point.
-BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
+BOOL Pokemon::TryKind1Follow(BOOL turnToPlayer) {
     s32 followXOrDistance;
     s32 followZ;
     Vec3 *posForX;
@@ -205,7 +205,7 @@ BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
 }
 
 // Tries the reactions to others and to the drawn line in order of priority; TRUE once one starts.
-BOOL Pokemon::TryKind2Reaction(int turnToPlayer) {
+BOOL Pokemon::TryKind2Reaction(BOOL turnToPlayer) {
     Vec3 targetPos;
     s32 angle;
     s32 distance;

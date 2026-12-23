@@ -18,7 +18,7 @@ struct PixelByte {
 };
 
 void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u32 *pixels);
-void SetMessageProportional(MessageBitmap *bitmap, s32 proportional);
+void SetMessageProportional(MessageBitmap *bitmap, BOOL proportional);
 
 struct FontData;
 

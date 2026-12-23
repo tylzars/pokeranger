@@ -304,7 +304,7 @@ BOOL MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
 }
 
 // Returns the push of the flow at a point: what covers the whole map plus what the cell itself has.
-Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
+Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, BOOL applyAll) {
     Vec3 push;
     Vec3 cellPush;
     Vec3 center;

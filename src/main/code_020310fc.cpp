@@ -112,7 +112,7 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
         case 2:
             result = AdvanceMove(velocity, speed);
             if (GetHomeDistance() < 0x4000) {
-                SetCollisionEnabled(0);
+                SetCollisionEnabled(FALSE);
                 mVelocityY = 0x1000;
                 mStep = 10;
             } else if (result != 0) {

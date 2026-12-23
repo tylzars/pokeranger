@@ -26,7 +26,7 @@ MessageBitmap::~MessageBitmap() {
 
 #pragma thumb on
 
-void SetMessageProportional(MessageBitmap *bitmap, s32 proportional) {
+void SetMessageProportional(MessageBitmap *bitmap, BOOL proportional) {
     if (proportional != 0) {
         bitmap->mFlags |= MESSAGE_BITMAP_PROPORTIONAL;
     } else {

@@ -1108,8 +1108,8 @@ WarningTitleAnim::WarningTitleAnim()
 WarningTitleAnim::~WarningTitleAnim() {
     FreeBlock(mScenery);
     delete mIntro;
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
     StopSharedStream(&mStreamSoundOwner, 10);
 }
 
@@ -1121,7 +1121,7 @@ void WarningTitleAnim::Update() {
     s32 starTime;
     s32 lastStarTime;
     if (mStreamRequested != 0) {
-        PlaySharedStream(&mStreamSoundOwner, STRM_TITLE, 1);
+        PlaySharedStream(&mStreamSoundOwner, STRM_TITLE, TRUE);
         mStreamRequested = FALSE;
     }
     reg_GX_POWCNT;
@@ -1188,7 +1188,7 @@ void WarningTitleAnim::Update() {
     }
 }
 
-void DrawWarningTitleFade(s32 isBlack, s16 strength) {
+void DrawWarningTitleFade(BOOL isBlack, s16 strength) {
     s32 alpha;
     s32 *limit;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;

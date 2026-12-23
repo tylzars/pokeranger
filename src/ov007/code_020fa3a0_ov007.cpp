@@ -249,7 +249,7 @@ ModeDistselectInit::ModeDistselectInit() {
     SetBgBank(*this, 2);
     SetTexPlttBank(*this, 0x10);
     SetObjBank(*this, 0x60);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;

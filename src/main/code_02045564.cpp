@@ -28,7 +28,7 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             s32 animSet;
             BOOL setChanged;
             u32 index;
-            s32 noAdvance;
+            BOOL noAdvance;
             s32 movedZ = chain->mLastOwnerPos.z - position.z;
             if (movedZ < 0) {
                 movedZ = -movedZ;
@@ -49,7 +49,7 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             }
             animSet = GetSegmentAnimSet(animKind);
             setChanged = animSet != chain->mAnimSet;
-            noAdvance = 0;
+            noAdvance = FALSE;
             for (index = 0; index < chain->mData->mSegmentCount; index++) {
                 if (setChanged != FALSE) {
                     SetSegmentAnimation(chain, animSet, index, (chain->mFlags & 2) != 0 ? 1 : noAdvance);

@@ -163,7 +163,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             }
             mStateValue = time5;
             if (source != NULL) {
-                SetEffectc9(1);
+                SetEffectc9(TRUE);
             }
             if (source != NULL && IsHitEffectKept(source) == 0) {
                 RequestHitEffectFinish(source);

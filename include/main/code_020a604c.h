@@ -27,7 +27,7 @@ class Pokemon;
 void InitStreamHeap(StreamSound *stream);
 void StopSharedStream(void *owner, s32 fadeFrames);
 BOOL IsSharedStreamPlaying(void *owner);
-void PlaySharedStream(void *owner, s32 number, s32 isStreamNo);
+void PlaySharedStream(void *owner, s32 number, BOOL isStreamNo);
 Map *GetTrialMap(Trial *trial);
 void UpdateHpRecovery(Trial *trial);
 void AddRemovedRecord(Trial *trial, Pokemon *character, u8 flag);

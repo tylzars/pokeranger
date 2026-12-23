@@ -626,7 +626,7 @@ BOOL TryStartSpeciesState(Pokemon *pokemon) {
             case 0xce: {
                 MapWeatherLayers *weather = &pokemon->mAccessMap->mWeather;
                 if (weather->mPulseKiriOn != 0) {
-                    SetMapWeatherPulseKiri(weather, 0, 60);
+                    SetMapWeatherPulseKiri(weather, FALSE, 60);
                 }
                 return FALSE;
             }

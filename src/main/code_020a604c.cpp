@@ -179,8 +179,8 @@ BOOL UpdateTrialStart(Trial *trial) {
     if (trial->mStartPending != 0) {
         if (trial->mStartEffect != 0) {
             ReleaseMenuHpGauge(gMenuMgr);
-            trial->mMap->SetMapIcon19Locked(1);
-            trial->mMap->SetMapIcon18Locked(1);
+            trial->mMap->SetMapIcon19Locked(TRUE);
+            trial->mMap->SetMapIcon18Locked(TRUE);
             gModeMgr->StartScreenTelop(trial->mStartEffect, trial->mStartEffectArg);
             trial->mStartEffectRunning = TRUE;
             trial->mStartTimer = 10;
@@ -204,7 +204,7 @@ BOOL UpdateTrialStart(Trial *trial) {
     }
     if (started != 0 && trial->mHasMap != 0) {
         if (trial->mUseTimer != 0) {
-            trial->mMap->SetTimerEnabled(1);
+            trial->mMap->SetTimerEnabled(TRUE);
         }
         if (trial->mStarted == 0) {
             if (trial->mUseHp != 0) {
@@ -574,11 +574,11 @@ void UpdateHpRecovery(Trial *trial) {
     if (changed != 0) {
         if (trial->mPendingHp > 0) {
             if (trial->mHpEffectOn == 0) {
-                SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 1);
+                SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, TRUE);
                 trial->mHpEffectOn = TRUE;
             }
         } else if (trial->mHpEffectOn != 0) {
-            SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 0);
+            SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, FALSE);
             trial->mHpEffectOn = FALSE;
         }
     }
@@ -588,7 +588,7 @@ Map *GetTrialMap(Trial *trial) {
     return trial->mMap;
 }
 
-void PlaySharedStream(void *owner, s32 number, s32 isStreamNo) {
+void PlaySharedStream(void *owner, s32 number, BOOL isStreamNo) {
     PlayStream(gStreamSound, number, isStreamNo);
 }
 

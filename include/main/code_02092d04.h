@@ -190,7 +190,7 @@ struct Yakumono : public Character {
     virtual BOOL StartApproachAction();
     virtual BOOL IsTriggeredByPlayer();
     virtual BOOL HasFinishedApproachAction();
-    virtual s32 CheckRequirement(s32 a, u32 b, s32 c);
+    virtual s32 CheckRequirement(s32 a, u32 b, BOOL c);
     virtual BOOL TryStartReaction(s32 a, s32 b, s32 c);
     virtual s32 GetReactionValue(s32 a);
     virtual BOOL IsPointInView(Vec3 *position, s32 radius);

@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void SetObjAnimPaused(Obj *obj, s32 paused) {
+void SetObjAnimPaused(Obj *obj, BOOL paused) {
     if (paused != 0) {
         obj->mFlags |= OBJ_FLAG_ANIM_PAUSED;
     } else {
@@ -10,7 +10,7 @@ void SetObjAnimPaused(Obj *obj, s32 paused) {
     }
 }
 
-void SetObjReverseParts(Obj *obj, s32 reverse) {
+void SetObjReverseParts(Obj *obj, BOOL reverse) {
     if (reverse != 0) {
         obj->mFlags |= OBJ_FLAG_REVERSE_PARTS;
     } else {

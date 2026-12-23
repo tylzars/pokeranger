@@ -10,7 +10,7 @@
 #pragma thumb on
 
 // Turns the effect on the ground under the object on or off.
-void Pokemon::SetGroundEffect(int enable) {
+void Pokemon::SetGroundEffect(BOOL enable) {
     if (enable) {
         Vec3 position;
         EffectHandle largeEffect;

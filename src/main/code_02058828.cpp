@@ -503,7 +503,7 @@ void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
                 if (character != NULL) {
                     delete character;
                 }
-                UpdateObjectSpawnSlot(&mgr->mObjectSlots[spawnId], mgr, &mgr->mObjectSpawns[spawnId], map, 1);
+                UpdateObjectSpawnSlot(&mgr->mObjectSlots[spawnId], mgr, &mgr->mObjectSpawns[spawnId], map, TRUE);
                 RestoreSlotCharacter(&mgr->mObjectSlots[spawnId], saved, i, map);
             } else {
                 SetSpawnSlotCharacter(mgr, CreateSavedCharacter(mgr, saved, i, map, spawnId), spawnId);
@@ -516,7 +516,7 @@ void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
                     if (character != NULL) {
                         delete character;
                     }
-                    UpdateCharacterSpawnSlot(&mgr->mCharacterSlots[j], mgr, map, 0, 1);
+                    UpdateCharacterSpawnSlot(&mgr->mCharacterSlots[j], mgr, map, FALSE, 1);
                     RestoreSlotCharacter(&mgr->mCharacterSlots[j], saved, i, map);
                 }
             }
@@ -528,12 +528,12 @@ void AdvanceSpawnGeneConditions(MapSpawnMgr *mgr, Map *map) {
     AdvanceGeneConditions(&mgr->mGeneConditions, map);
 }
 
-void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, s32 ignoreScreen) {
+void UpdateSpawnSlots(MapSpawnMgr *mgr, Map *map, BOOL ignoreScreen) {
     u32 i;
     s32 j;
     for (i = 0; i < mgr->mObjectSpawnCount; i++) {
         if (mgr->mObjectSlots[i].mEnabled != 0) {
-            UpdateObjectSpawnSlot(&mgr->mObjectSlots[i], mgr, &mgr->mObjectSpawns[i], map, 0);
+            UpdateObjectSpawnSlot(&mgr->mObjectSlots[i], mgr, &mgr->mObjectSpawns[i], map, FALSE);
         }
     }
     for (j = 0; j < mgr->mCharacterSlotCount; j++) {

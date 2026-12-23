@@ -185,7 +185,7 @@ public:
 
     CommuMachineCtrl();
     void SetMachineDesc(s32 a);
-    void Lower(s32 a);
+    void Lower(BOOL a);
     void Draw();
     void Update();
 
@@ -216,7 +216,7 @@ public:
     CommuScrollBarCtrl(s32 a);
     ~CommuScrollBarCtrl();
     virtual void InitArrows();
-    virtual void SetParked(s32 parked);
+    virtual void SetParked(BOOL parked);
     virtual void UpdateParts(s32 input, s32 touchY);
     virtual void RefreshKnob();
     virtual s32 GetInput(s32 touchX, s32 touchY);
@@ -411,7 +411,7 @@ public:
     void SetBeaconStatus(s32 a);
     void PlaceCharacterObj();
     BOOL UpdatePrompt();
-    void ShowTextWindow(s32 a, s32 b, s32 c, s32 d, s32 e);
+    void ShowTextWindow(BOOL a, s32 b, s32 c, s32 d, s32 e);
     void HideTextWindow();
     void SetSaveErrorState();
     void SetErrorState(u8 a);
@@ -423,7 +423,7 @@ public:
     void PrintStartButtonText();
     void PrintConfirmButtonText(u32 a);
     void PrintListButtonText(u32 a, u16 *b);
-    void PrintMenuButtonText(u32 a, u16 *b, s32 c);
+    void PrintMenuButtonText(u32 a, u16 *b, BOOL c);
     void PrintBackButtonText(u32 a);
     void ReleaseRnet9UpObj();
     void ReleaseDayCountObj();

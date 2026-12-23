@@ -2042,9 +2042,9 @@ void UpdateLineMosaic(CaptureLine *line) {
     if (line->mMosaicTimer != 0) {
         line->mMosaicTimer = line->mMosaicTimer - 1;
         s32 level = line->mMosaicTimer >> 2;
-        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, level, level);
+        gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, level, level);
     } else {
-        QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, 0, 0);
+        gCallQueue->QueueCallTwoArgs(QUEUED_CALL_SET_MAIN_BG_MOSAIC_SIZE, 0, 0);
     }
 }
 

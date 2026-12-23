@@ -86,7 +86,7 @@ BOOL Yakumono::TryStartReaction(s32 listId, s32 amount, s32 playerIndex) {
     if (mState != YAKUMONO_STATE_REST) {
         return FALSE;
     }
-    if (CheckRequirement(listId, amount, 1) == -1) {
+    if (CheckRequirement(listId, amount, TRUE) == -1) {
         gModeMgr->SetHelpMessage(playerIndex, 0x12e0063, this, 0, 0);
         mTriggeredByPlayer = 0;
         return FALSE;
@@ -305,7 +305,7 @@ BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono) {
     return billboard->mAnim.IsAnimEnding(billboard->mData);
 }
 
-void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
+void SetYakumonoSecondAnimPaused(Yakumono *yakumono, BOOL paused) {
     Billboard *billboard = yakumono->mSecondBillboard;
     if (billboard == NULL) {
         return;

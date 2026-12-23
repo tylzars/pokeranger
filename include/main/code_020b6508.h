@@ -141,6 +141,7 @@ typedef struct QueuedCall {
 } QueuedCall;
 
 struct CallQueue;
+struct Matrix2x2;
 extern CallQueue *gCallQueue;
 
 // Ring of calls made later, drained from the vblank handler
@@ -153,6 +154,22 @@ typedef struct CallQueue {
         gCallQueue = this;
     }
     void RunQueuedCall(QueuedCall *call);
+    void QueueCall(s32 code);
+    void QueueCallOneArg(s32 code, s32 arg);
+    void QueueCallTwoArgs(s32 code, s32 arg, s32 argTwo);
+    void QueueCallThreeArgs(s32 code, s32 arg, s32 argTwo, s32 argThree);
+    void QueueCallFourArgs(s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour);
+    void QueueCallFiveArgs(s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive);
+    void QueueCallThreeArgs(s32 code, const void *source, s32 offset, s32 size) {
+        QueueCallThreeArgs(code, (s32) source, offset, size);
+    }
+    void QueueCallFourArgs(s32 code, void (*function)(const void *, u32, u32), const void *source, s32 offset,
+                           s32 size) {
+        QueueCallFourArgs(code, (s32) function, (s32) source, offset, size);
+    }
+    void QueueCallFiveArgs(s32 code, const Matrix2x2 *matrix, s32 centerX, s32 centerY, s32 x, s32 y) {
+        QueueCallFiveArgs(code, (s32) matrix, centerX, centerY, x, y);
+    }
 
     /* 00 */ u8 mHeld;
     /* 01 */ u8 mRunSkipped;
@@ -162,13 +179,7 @@ typedef struct CallQueue {
     /* 0c */ QueuedCall mCalls[CALL_QUEUE_SIZE];
 } CallQueue;
 
-void QueueCall(CallQueue *queue, s32 code);
-void QueueCallOneArg(CallQueue *queue, s32 code, s32 arg);
-void QueueCallFourArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour);
-void QueueCallThreeArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree);
-void QueueCallTwoArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo);
-
 void *AllocFromIndexedHeap(u32 size, s32 heapIndex);
 void FlushCallQueue(CallQueue *queue);
 void RunCallQueue(CallQueue *queue);
-void QueueCallFiveArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive);
+

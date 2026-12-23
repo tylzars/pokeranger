@@ -156,24 +156,24 @@ ModeTitleInit::ModeTitleInit() {
     SetSubObjBank(*this, 0x100);
     SetMainVisiblePlanes(0x11);
     SetSubVisiblePlanes(0);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 4, 1);
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 0);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 4, 1);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG0_PRIORITY, 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT &= ~3;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG0_MOSAIC_ENABLED, 0);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_BG0_MOSAIC_ENABLED, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x108;
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG1_MOSAIC_ENABLED, 0);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_BG1_MOSAIC_ENABLED, 0);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x210;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG2_MOSAIC_ENABLED, 0);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_BG2_MOSAIC_ENABLED, 0);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x31c;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BG3_MOSAIC_ENABLED, 0);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_BG3_MOSAIC_ENABLED, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     SetRegionRangesEx(gRegionAllocator, 0, 0, 0, 0, 0, 0, 0, 0, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x1c000,
                       0x1c000, 0x20000);
@@ -253,7 +253,7 @@ void ModeTitle::DrawMode() {
     mAnimation.Draw();
 }
 
-void ModeTitle::SetMenu(s32 menu, s32 isFirstMenu) {
+void ModeTitle::SetMenu(s32 menu, BOOL isFirstMenu) {
     MenuParams carried;
     ClearMenuParams(&carried);
     if (mMenu != NULL) {
@@ -328,9 +328,8 @@ MenuFileSelect::MenuFileSelect(const MenuParams &params, s32 isFirstMenu)
     mBlankPalette = AllocBlock(32);
     fillValue = 0;
     MIi_CpuClear16(fillValue, mBlankPalette, 32);
-    mPaletteBlock = AllocInRange(gRangeAllocator, 32, 0);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) mBlankPalette, (*mPaletteBlock)->mStart,
-                       32);
+    mPaletteBlock = AllocInRange(gRangeAllocator, 32, FALSE);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, mBlankPalette, (*mPaletteBlock)->mStart, 32);
     for (i = 0; i < 10; i++) {
         mRankIcons[i] = NULL;
     }
@@ -526,7 +525,7 @@ s32 MenuFileSelect::UpdateMenu() {
                 break;
             }
             gModeTitle->FadeVolume(0, 0x2d);
-            LoadMenuSaveFrontBg(0);
+            LoadMenuSaveFrontBg(FALSE);
             SetSubVisiblePlanes(17);
             SetSaveIconParked(TRUE);
             SetSaveSelectIconParked(TRUE);
@@ -581,14 +580,14 @@ s32 MenuFileSelect::UpdateMenu() {
         case FILE_SELECT_STATE_ENTER:
             if (mShowsTitleFirst != 0) {
                 if (IsSubScreenFadeDone() != FALSE) {
-                    LoadMenuSaveFrontBg(0);
+                    LoadMenuSaveFrontBg(FALSE);
                     SetSaveIconParked(FALSE);
                     SetSaveSelectIconParked(FALSE);
                     mState = FILE_SELECT_STATE_TITLE;
                     FadeInSubScreen(30);
                 }
             } else {
-                LoadMenuSaveFrontBg(1);
+                LoadMenuSaveFrontBg(TRUE);
                 PrintMenuHeader();
                 SetRankIconsParked(FALSE);
                 SetCommuIconsParked(FALSE);
@@ -642,7 +641,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
-            LoadMenuSaveFrontBg(1);
+            LoadMenuSaveFrontBg(TRUE);
             PrintMenuHeader();
             SetSaveIconParked(TRUE);
             SetSaveSelectIconParked(TRUE);
@@ -730,7 +729,7 @@ s32 MenuFileSelect::UpdateMenu() {
             if (IsSubScreenFadeDone() == FALSE) {
                 break;
             }
-            LoadMenuSaveFrontBg(0);
+            LoadMenuSaveFrontBg(FALSE);
             SetSaveIconParked(FALSE);
             SetSaveSelectIconParked(FALSE);
             SetRankIconsParked(TRUE);
@@ -963,7 +962,7 @@ s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
 }
 
 // Writes a menu entry's text into its window, with name and play time for the save entry.
-void MenuFileSelect::SetupItemWindow(s32 item, s32 isPicked) {
+void MenuFileSelect::SetupItemWindow(s32 item, BOOL isPicked) {
     FileMenuItem *items = gFileMenuTables[mMenuKind];
     u16 totalMinutes;
     u16 hours;
@@ -1008,12 +1007,12 @@ void MenuFileSelect::SetupItemWindow(s32 item, s32 isPicked) {
         StartMessageTextById(mItemWindows[item], gFileMenuTextIds[textIndexCopy[0]]);
         RequestMessageForceDraw(gMessageWindowMgr, mItemWindows[item]->mBgNumber);
         if (isPicked != 0) {
-            SetMessageWindowPalette(*slot, 0);
+            SetMessageWindowPalette(*slot, FALSE);
         }
     }
 }
 
-void MenuFileSelect::LoadMenuSaveFrontBg(s32 useSave2) {
+void MenuFileSelect::LoadMenuSaveFrontBg(BOOL useSave2) {
     DataFile data;
     CompressibleFile file;
     BgDesc *desc;
@@ -1193,7 +1192,7 @@ void MenuFileSelect::PrintMenuHeader() {
     LoadBG1CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mSaveFrontBg)) + 0x60, mTextPrinter.mPixelsSize);
 }
 
-void MenuFileSelect::SetRankIconsParked(s32 parked) {
+void MenuFileSelect::SetRankIconsParked(BOOL parked) {
     s32 i;
     for (i = 0; i < mRankIconCount; i++) {
         if (mRankIcons[i] != NULL) {
@@ -1202,7 +1201,7 @@ void MenuFileSelect::SetRankIconsParked(s32 parked) {
     }
 }
 
-void MenuFileSelect::SetCommuIconsParked(s32 parked) {
+void MenuFileSelect::SetCommuIconsParked(BOOL parked) {
     if (mWirelessIcon != NULL) {
         SetObjParked(mWirelessIcon, parked);
     }
@@ -1211,13 +1210,13 @@ void MenuFileSelect::SetCommuIconsParked(s32 parked) {
     }
 }
 
-void MenuFileSelect::SetSaveIconParked(s32 parked) {
+void MenuFileSelect::SetSaveIconParked(BOOL parked) {
     if (mSaveIcon != NULL) {
         SetObjParked(mSaveIcon, parked);
     }
 }
 
-void MenuFileSelect::SetSaveSelectIconParked(s32 parked) {
+void MenuFileSelect::SetSaveSelectIconParked(BOOL parked) {
     if (mSaveSelectIcon != NULL) {
         SetObjParked(mSaveSelectIcon, parked);
     }

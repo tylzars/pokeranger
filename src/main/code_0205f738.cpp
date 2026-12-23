@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void SetMapWeatherPulseKiri(MapWeatherLayers *view, int shown, int frames) {
+void SetMapWeatherPulseKiri(MapWeatherLayers *view, BOOL shown, int frames) {
     if (frames == -1) {
         frames = MAP_WEATHER_DEFAULT_FADE_FRAMES;
     }

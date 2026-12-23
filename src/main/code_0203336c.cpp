@@ -127,12 +127,12 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
                     mStateCounter = 0;
                 }
                 if (mStateCounter <= 0) {
-                    SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 0);
+                    SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, FALSE);
                     mStep = 14;
                 } else {
                     if (mStateValue == 0) {
                         mStateValue = 1;
-                        SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, 1);
+                        SetHpGaugeEffectVisible(&gMenuMgr->mHpGauge, TRUE);
                     }
                     mStateTimer = 10;
                 }
@@ -166,7 +166,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             break;
         case 20: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &sidePoint = GetViewSidePoint(this, 1);
+            const Vec3 &sidePoint = GetViewSidePoint(this, TRUE);
             mTarget.x = sidePoint.x;
             mTarget.y = sidePoint.y;
             mTarget.z = sidePoint.z;
@@ -295,7 +295,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
             break;
         case 20: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &targetPoint = GetViewSidePoint(this, 1);
+            const Vec3 &targetPoint = GetViewSidePoint(this, TRUE);
             mTarget.x = targetPoint.x;
             mTarget.y = targetPoint.y;
             mTarget.z = targetPoint.z;
@@ -397,7 +397,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
                 mStep = 23;
             } else {
                 mAnim.mStepsPerCall = 2;
-                const Vec3 &targetPoint = GetViewSidePoint(this, 1);
+                const Vec3 &targetPoint = GetViewSidePoint(this, TRUE);
                 mTarget.x = targetPoint.x;
                 mTarget.y = targetPoint.y;
                 mTarget.z = targetPoint.z;
@@ -580,7 +580,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
                 mAnim.mStepsPerCall = 2;
                 mStateCounter = mStateValue;
                 mStateTimer = 0;
-                SetEffectca(1);
+                SetEffectca(TRUE);
                 mStep = 10;
             }
             break;
@@ -598,7 +598,7 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
             if (mStateCounter != 0) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
-                    SetEffectca(0);
+                    SetEffectca(FALSE);
                     SetAnimation(0);
                     SetState(POKEMON_STATE_DECIDE);
                 }
@@ -634,7 +634,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
             if (mStateCounter != 0) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
-                    SetEffecte0(0);
+                    SetEffecte0(FALSE);
                     SetAnimation(0);
                     SetState(POKEMON_STATE_DECIDE);
                 }
@@ -678,7 +678,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
             if (mStateCounter != 0) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
-                    SetEffectd7(0);
+                    SetEffectd7(FALSE);
                     SetAnimation(0);
                     SetState(POKEMON_STATE_DECIDE);
                 }
@@ -712,7 +712,7 @@ void Pokemon::UpdateState63(Vec3 *velocity) {
             if (mStateCounter != 0) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
-                    SetEffectc9(0);
+                    SetEffectc9(FALSE);
                     SetState(POKEMON_STATE_DECIDE);
                 }
             }

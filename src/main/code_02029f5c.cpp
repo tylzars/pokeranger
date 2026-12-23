@@ -6,7 +6,7 @@
 #pragma thumb off
 
 // Parking moves a sprite to a list that is neither updated nor drawn; one that stays linked only gets the flag.
-void SetObjParked(Obj *obj, s32 parked) {
+void SetObjParked(Obj *obj, BOOL parked) {
     Obj **head;
     if (parked != 0) {
         if ((obj->mFlags & OBJ_FLAG_PARKED) == 0 && (obj->mFlags & OBJ_FLAG_STAY_LINKED) == 0) {

@@ -436,13 +436,13 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames) {
     Character *leader = GetMemberCharacter(&gGameData->mParties[party], 0);
     switch (color) {
         case 0:
-            SetMapGrayTint(leader->mAccessMap, 0, frames, 0);
+            SetMapGrayTint(leader->mAccessMap, FALSE, frames, 0);
             break;
         case 1:
-            SetMapGrayTint(leader->mAccessMap, 0, frames, 0xffff);
+            SetMapGrayTint(leader->mAccessMap, FALSE, frames, 0xffff);
             break;
         case 2:
-            SetMapGrayTint(leader->mAccessMap, 1, frames, 0xffff);
+            SetMapGrayTint(leader->mAccessMap, TRUE, frames, 0xffff);
             break;
     }
 }
@@ -921,23 +921,23 @@ s32 ScriptThread::ScriptWait(s32) {
 }
 
 s32 ScriptThread::ScriptRaiseAllPriorityLimits(s32) {
-    gModeMgr->SetAllPriorityLimitsRaised(1);
+    gModeMgr->SetAllPriorityLimitsRaised(TRUE);
     return 3;
 }
 
 // Puts every player's touch priority limit back to 3.
 s32 ScriptThread::ScriptRestoreAllPriorityLimits(s32) {
-    gModeMgr->SetAllPriorityLimitsRaised(0);
+    gModeMgr->SetAllPriorityLimitsRaised(FALSE);
     return 3;
 }
 
 s32 ScriptThread::ScriptSetFreezeFlag4(s32) {
-    gModeMgr->SetFreezeFlag4(1);
+    gModeMgr->SetFreezeFlag4(TRUE);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearFreezeFlag4(s32) {
-    gModeMgr->SetFreezeFlag4(0);
+    gModeMgr->SetFreezeFlag4(FALSE);
     return 3;
 }
 
@@ -1093,12 +1093,12 @@ s32 ScriptThread::ScriptClearCaptureEndScript(s32) {
 }
 
 s32 ScriptThread::ScriptSetEnabledFlag1(s32) {
-    gModeMgr->SetEnabledFlag1(1);
+    gModeMgr->SetEnabledFlag1(TRUE);
     return 3;
 }
 
 s32 ScriptThread::ScriptClearEnabledFlag1(s32) {
-    gModeMgr->SetEnabledFlag1(0);
+    gModeMgr->SetEnabledFlag1(FALSE);
     return 3;
 }
 
@@ -1655,12 +1655,12 @@ s32 ScriptThread::NopScriptCommand56(s32) {
 
 // While disabled, plain anim and heading changes do not show on the player's character.
 s32 ScriptThread::ScriptEnablePlayerAnimUpdates(s32) {
-    GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->SetAnimUpdatesEnabled(1);
+    GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->SetAnimUpdatesEnabled(TRUE);
     return 3;
 }
 
 s32 ScriptThread::ScriptDisablePlayerAnimUpdates(s32) {
-    GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->SetAnimUpdatesEnabled(0);
+    GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->SetAnimUpdatesEnabled(FALSE);
     return 3;
 }
 
@@ -2263,7 +2263,7 @@ s32 ScriptThread::ScriptHasNpcMember(s32) {
 }
 
 s32 ScriptThread::ScriptPlayStreamSound(s32) {
-    PlayStream(gStreamSound, mStack[mStackTop--], 0);
+    PlayStream(gStreamSound, mStack[mStackTop--], FALSE);
     return 3;
 }
 
@@ -3780,7 +3780,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
         case 25: {
             s32 x = mStack[mStackTop--];
             if (isResumed == 0) {
-                SetDemoPenEnabled(gInputMgr, 1);
+                SetDemoPenEnabled(gInputMgr, TRUE);
                 StartDemoPen(gInputMgr, x);
                 return 1;
             }
@@ -3791,7 +3791,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             break;
         }
         case 26:
-            SetDemoPenEnabled(gInputMgr, 0);
+            SetDemoPenEnabled(gInputMgr, FALSE);
             mStack[++mStackTop] = 0;
             break;
         case 27:
@@ -4342,7 +4342,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
                 if (character->GetCharacterKind() == 1 || character->GetCharacterKind() == 2) {
-                    ((Player *) character)->StartPose(0);
+                    ((Player *) character)->StartPose(FALSE);
                 }
             }
             mStack[++mStackTop] = 0;
@@ -4489,7 +4489,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         case 16: {
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                ((Player *) character)->StopRide(character->GetPosition(), 0, 0);
+                ((Player *) character)->StopRide(character->GetPosition(), FALSE, 0);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -5205,7 +5205,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 mStack[++mStackTop] = character->IsInSteeredState();
                 break;
             case 9:
-                StartFollowerRunsToPosition(&gGameData->mParties[mPartyIndex], 0);
+                StartFollowerRunsToPosition(&gGameData->mParties[mPartyIndex], FALSE);
                 mStack[++mStackTop] = 0;
                 break;
             case 10:

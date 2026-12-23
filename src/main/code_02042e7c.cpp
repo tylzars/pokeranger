@@ -51,8 +51,8 @@ BOOL Pokemon::IsActionPending() {
 
 BOOL Pokemon::StartForcedLeave() {
     if (mState != POKEMON_STATE_FORCED_LEAVE) {
-        SetTouchable(0);
-        SetCollisionEnabled(0);
+        SetTouchable(FALSE);
+        SetCollisionEnabled(FALSE);
         mForcedLeaveFinished = 0;
         SetState(POKEMON_STATE_FORCED_LEAVE);
     }
@@ -62,8 +62,8 @@ BOOL Pokemon::StartForcedLeave() {
 
 BOOL Pokemon::StartForcedLeaveWithEffect() {
     if (mState != POKEMON_STATE_FORCED_LEAVE) {
-        SetTouchable(0);
-        SetCollisionEnabled(0);
+        SetTouchable(FALSE);
+        SetCollisionEnabled(FALSE);
         mForcedLeaveFinished = 0;
         SetState(POKEMON_STATE_FORCED_LEAVE);
         mStep = 1;
@@ -74,8 +74,8 @@ BOOL Pokemon::StartForcedLeaveWithEffect() {
 
 BOOL Pokemon::StartHopThenRemove() {
     if (mState != POKEMON_STATE_HOP_THEN_REMOVE) {
-        SetTouchable(0);
-        SetCollisionEnabled(0);
+        SetTouchable(FALSE);
+        SetCollisionEnabled(FALSE);
         mForcedLeaveFinished = 0;
         mRemoveAfterLeave = 1;
         SetState(POKEMON_STATE_HOP_THEN_REMOVE);
@@ -108,6 +108,6 @@ BOOL Pokemon::IsOutOfPlay() {
 
 void Pokemon::PlaySpeciesStreamSound() {
     if (IsInView()) {
-        PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), 0);
+        PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), FALSE);
     }
 }

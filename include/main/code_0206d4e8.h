@@ -18,7 +18,7 @@ void AdvanceEffectWave(EffectControl *effect);
 void AdvanceEffectOutAndBack(EffectControl *effect);
 void AdvanceEffectArcDown(EffectControl *effect);
 void AdvanceEffectArcUp(EffectControl *effect);
-void AdvanceEffectArcPos(EffectControl *effect, s32 isUp);
+void AdvanceEffectArcPos(EffectControl *effect, BOOL isUp);
 void AdvanceEffectStraight(EffectControl *effect);
 void AdvanceEffectArcSpeed(EffectControl *effect);
 void AdvanceActiveEffect(EffectControl *effect);

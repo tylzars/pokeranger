@@ -81,13 +81,13 @@ void QueueMessagePlttLoad(s32 bgNumber, void *source, u32 offset, s32 size) {
         case 1:
         case 2:
         case 3:
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) source, offset, size);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, source, offset, size);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) source, offset, size);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, source, offset, size);
             break;
         case 8:
         case 9:
@@ -327,7 +327,7 @@ void MessageWindow::InitTextVram(s32 width, s32 height) {
     UploadMessageChars(this);
 }
 
-void MessageWindow::ReleaseVram(s32 shouldFree) {
+void MessageWindow::ReleaseVram(BOOL shouldFree) {
     if (shouldFree != FALSE) {
         if (mBlankCharBlock != NULL) {
             FreeBgCharsBlock(mBgNumber, &mBlankCharBlock->mNode);
@@ -405,7 +405,7 @@ void MessageWindow::LoadStyle() {
     }
 }
 
-void SetMessageWindowPalette(MessageWindow *window, s32 useFirst) {
+void SetMessageWindowPalette(MessageWindow *window, BOOL useFirst) {
     if (useFirst != FALSE) {
         DC_FlushRange(window->mFirstPaletteData, 32);
         QueueMessagePlttLoad(window->mBgNumber, window->mFirstPaletteData, (*window->mBorderPaletteBlock)->mStart, 32);
@@ -461,7 +461,7 @@ MessageWindowObject *MessageWindow::CreateObject(s32 kind, s32 x, s32 y) {
     return object;
 }
 
-void MessageWindow::ShowObject(s32 kind, s32 x, s32 y, s32 shouldReuse) {
+void MessageWindow::ShowObject(s32 kind, s32 x, s32 y, BOOL shouldReuse) {
     MessageWindowObject *object;
     if (shouldReuse == TRUE) {
         object = FindMessageObjectByKind(mObjects, kind);
@@ -535,7 +535,7 @@ static inline s32 GetPrintGlyphAdvance(MessageWindow *window, s32 code) {
     return width;
 }
 
-void MessageWindow::PrintGlyph(s32 code, s32 keepPen) {
+void MessageWindow::PrintGlyph(s32 code, BOOL keepPen) {
     s32 penX = mPenX;
     s32 penY = mPenY;
     s32 maxX = mTileWidth << 3;
@@ -805,7 +805,7 @@ void MessageWindow::ExecCodes() {
                 break;
             case MSG_CODE_STREAM_SOUND:
                 mNextCode = mNextCode + 1;
-                PlaySharedStream(&mChoice, *mNextCode, 0);
+                PlaySharedStream(&mChoice, *mNextCode, FALSE);
                 break;
             case MSG_CODE_SOUND:
             case MSG_CODE_SOUND_FF08:
@@ -1120,18 +1120,18 @@ MessageWindowMgr *ReleaseMessageWindowMgr(MessageWindowMgr *mgr) {
     return mgr;
 }
 
-void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, s32 isAdded) {
+void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, BOOL isAdded) {
     s32 i;
     if (IsMainScreenBg(window->mBgNumber) != FALSE) {
         if (mgr->mMainFontNPaletteBlock == NULL) {
             mgr->mMainFontNPaletteBlock = AllocInRange(gRangeAllocator, 32, TRUE);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, TRUE),
-                               (*mgr->mMainFontNPaletteBlock)->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, TRUE),
+                                           (*mgr->mMainFontNPaletteBlock)->mStart, 32);
         }
     } else if (mgr->mSubFontNPaletteBlock == NULL) {
         mgr->mSubFontNPaletteBlock = AllocInRange(gRangeAllocator, 32, FALSE);
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, TRUE),
-                           (*mgr->mSubFontNPaletteBlock)->mStart, 32);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, TRUE),
+                                       (*mgr->mSubFontNPaletteBlock)->mStart, 32);
     }
     if (isAdded == FALSE) {
         for (i = 0; i < 8; i++) {
@@ -1143,7 +1143,7 @@ void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, s32 isAdded)
     }
 }
 
-void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst) {
+void *FindOrLoadFontPalette(MessageWindowMgr *mgr, BOOL useFirst) {
     CompressibleFile file;
     void *data;
     InitFile(&file);
@@ -1252,20 +1252,20 @@ void UpdateMessageWindows(MessageWindowMgr *mgr) {
             UploadNonBlankCells(mgr, bgNum, blankTile);
         }
         if (mgr->mMainFontNPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, TRUE),
-                               bgNum = (*mgr->mMainFontNPaletteBlock)->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, FindOrLoadFontPalette(mgr, TRUE),
+                                           bgNum = (*mgr->mMainFontNPaletteBlock)->mStart, 32);
         }
         if (mgr->mMainFontBPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, FALSE),
-                               bgNum = (*mgr->mMainFontBPaletteBlock)->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, FindOrLoadFontPalette(mgr, FALSE),
+                                           bgNum = (*mgr->mMainFontBPaletteBlock)->mStart, 32);
         }
         if (mgr->mSubFontNPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, TRUE),
-                               bgNum = (*mgr->mSubFontNPaletteBlock)->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, FindOrLoadFontPalette(mgr, TRUE),
+                                           bgNum = (*mgr->mSubFontNPaletteBlock)->mStart, 32);
         }
         if (mgr->mSubFontBPaletteBlock != NULL) {
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, (s32) FindOrLoadFontPalette(mgr, FALSE),
-                               bgNum = (*mgr->mSubFontBPaletteBlock)->mStart, 32);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_SUB_BG_PALETTE, FindOrLoadFontPalette(mgr, FALSE),
+                                           bgNum = (*mgr->mSubFontBPaletteBlock)->mStart, 32);
         }
     }
     for (slot = 0; slot < 8; slot++) {

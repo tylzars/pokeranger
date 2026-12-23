@@ -112,11 +112,11 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
                                         dest, rowBytes);
                             DC_FlushRange(dest, rowBytes);
                             if (background == 2) {
-                                QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, (s32) dest,
-                                                   vramOffset + destOffset, rowBytes);
+                                gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG2_CHARS, dest,
+                                                               vramOffset + destOffset, rowBytes);
                             } else if (background == 3) {
-                                QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS, (s32) dest,
-                                                   vramOffset + destOffset, rowBytes);
+                                gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG3_CHARS, dest,
+                                                               vramOffset + destOffset, rowBytes);
                             }
                         }
                     }

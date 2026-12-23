@@ -179,7 +179,7 @@ void Pokemon::ApplyPokemonFlags(u32 flags) {
         mHidden = 1;
         mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         mShadow.mHidden = 1;
-        SetGroundEffect(1);
+        SetGroundEffect(TRUE);
     }
 }
 
@@ -654,7 +654,7 @@ int Pokemon::GetExperienceReward() {
 BOOL Pokemon::StartFollowerJumpSpin(Character *target) {
     if (mKind == 1) {
         SetCharacterHandle(&mOtherObject, target);
-        SetTouchable(0);
+        SetTouchable(FALSE);
         mClaimed = 1;
         SetState(POKEMON_STATE_JUMP_SPIN);
         return TRUE;
@@ -665,7 +665,7 @@ BOOL Pokemon::StartFollowerJumpSpin(Character *target) {
 BOOL Pokemon::DismissFollower(s32 unused) {
     if (mKind == 1) {
         RemovePartyCharacter(GetCharacterPartyIndex(), this);
-        SetCollisionEnabled(0);
+        SetCollisionEnabled(FALSE);
         SetState(POKEMON_STATE_FADE_OUT);
         return TRUE;
     }
@@ -740,7 +740,7 @@ void Pokemon::StartFadeOut() {
     StopRecordEffect();
     StopEffects();
     mHitKind = 0;
-    SetCollisionEnabled(0);
+    SetCollisionEnabled(FALSE);
     SetState(POKEMON_STATE_FADE_OUT);
 }
 
@@ -807,8 +807,8 @@ void Pokemon::SetHiddenWaitStateWithFallAttack() {
 }
 
 void Pokemon::PrepareHiddenWaitState() {
-    SetTouchable(0);
-    SetCollisionEnabled(0);
+    SetTouchable(FALSE);
+    SetCollisionEnabled(FALSE);
     ResetCaptureCount();
     mHidden = 1;
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
@@ -848,7 +848,7 @@ void Pokemon::StartJumpAheadStateWithAngle(s32 angle) {
     mUsesSpawnHeading = 1;
     mSpawnHeading = WrapRadians(angle);
     mVelocityY = 0;
-    SetCollisionEnabled(0);
+    SetCollisionEnabled(FALSE);
     mUsesFlyingCollision = 1;
     StartJumpAheadState(angle);
 }
@@ -860,7 +860,7 @@ void Pokemon::SetFallState() {
 
 void Pokemon::StartFallStateAhead(s32 angle) {
     mVelocityY = 0;
-    SetCollisionEnabled(0);
+    SetCollisionEnabled(FALSE);
     mUsesFlyingCollision = 1;
     StartJumpAheadState(angle);
     SetState(POKEMON_STATE_FALL);
@@ -873,19 +873,19 @@ void Pokemon::StartPushSpinState(Vec3 *velocity) {
 
 void Pokemon::EnterOutOfPlayState() {
     mPokemonFlags |= POKEMON_FLAG_HIDDEN_OUT_OF_PLAY;
-    SetCollisionEnabled(0);
+    SetCollisionEnabled(FALSE);
     mHidden = 1;
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 1;
     mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
     mHitKind = 0;
-    SetTouchable(0);
+    SetTouchable(FALSE);
     SetState(POKEMON_STATE_OUT_OF_PLAY);
 }
 
 void Pokemon::LeaveOutOfPlayState() {
     mPokemonFlags &= ~POKEMON_FLAG_HIDDEN_OUT_OF_PLAY;
-    SetCollisionEnabled(1);
+    SetCollisionEnabled(TRUE);
     mHidden = 0;
     mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     mShadow.mHidden = 0;
@@ -1135,7 +1135,7 @@ void Pokemon::SetDeliverState(Character *object, Vec3 *position) {
 
 void Pokemon::SetShrinkRingState() {
     if (mState != POKEMON_STATE_SHRINK_RING) {
-        SetCollisionEnabled(0);
+        SetCollisionEnabled(FALSE);
         StopRecordEffect();
         StopEffects();
         SetState(POKEMON_STATE_SHRINK_RING);

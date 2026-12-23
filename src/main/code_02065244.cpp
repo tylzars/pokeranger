@@ -8,7 +8,7 @@ void RequestHitAreaRemoval(HitAreaList *list, HitArea *area) {
     area->mFlags = HIT_AREA_FLAG_REMOVAL_REQUESTED;
 }
 
-void SetHitAreaEnabled(HitAreaList *list, s32 areaId, s32 enabled) {
+void SetHitAreaEnabled(HitAreaList *list, s32 areaId, BOOL enabled) {
     HitArea *area = FindHitArea(list, areaId);
     if (area == NULL) {
         return;

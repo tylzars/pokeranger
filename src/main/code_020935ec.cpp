@@ -401,7 +401,7 @@ void PlayYakumonoSound(Yakumono *yakumono, s32 number) {
     if (number < 200) {
         yakumono->mFgmHandle.Play(number);
     } else {
-        PlaySharedStream(&yakumono->mStreamSound, number, 1);
+        PlaySharedStream(&yakumono->mStreamSound, number, TRUE);
     }
 }
 

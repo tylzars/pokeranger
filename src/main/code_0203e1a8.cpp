@@ -38,17 +38,17 @@ void Pokemon::UpdateCurrentState() {
                     UpdateDecideState(this);
                     break;
                 case POKEMON_STATE_MOVE:
-                    if (!TryReact(0)) {
+                    if (!TryReact(FALSE)) {
                         AdvanceMoveState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_GROUND_REST:
-                    if (!TryReact(1)) {
+                    if (!TryReact(TRUE)) {
                         UpdateGroundRestState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_AIR_REST:
-                    if (!TryReact(1)) {
+                    if (!TryReact(TRUE)) {
                         UpdateAirRestState(&velocity);
                     }
                     break;
@@ -108,7 +108,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateFadeMoveState(&velocity);
                     break;
                 case POKEMON_STATE_REMOVE_FOLLOWER:
-                    if (!TryReact(1)) {
+                    if (!TryReact(TRUE)) {
                         UpdateRemoveFollowerState(&velocity);
                     }
                     break;
@@ -140,7 +140,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateStreamSoundState(&velocity);
                     break;
                 case POKEMON_STATE_REACTING_STREAM_SOUND:
-                    if (!TryReact(1)) {
+                    if (!TryReact(TRUE)) {
                         UpdateStreamSoundState(&velocity);
                     }
                     break;
@@ -181,7 +181,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateTurningEffectState(&velocity);
                     break;
                 case POKEMON_STATE_RANDOM_TARGET_MOVE:
-                    if (!TryReact(0)) {
+                    if (!TryReact(FALSE)) {
                         AdvanceMoveState(&velocity);
                     }
                     break;
@@ -282,7 +282,7 @@ void Pokemon::UpdateCurrentState() {
                     UpdateHopState(&velocity);
                     break;
                 case POKEMON_STATE_RUN_TO_VIEW_EDGE:
-                    if (!TryReact(0)) {
+                    if (!TryReact(FALSE)) {
                         AdvanceMoveState(&velocity);
                     }
                     break;
@@ -290,12 +290,12 @@ void Pokemon::UpdateCurrentState() {
                     UpdateJumpThenRunOffState(&velocity);
                     break;
                 case POKEMON_STATE_VIEW_EDGE_GROUND_REST:
-                    if (!TryReact(0)) {
+                    if (!TryReact(FALSE)) {
                         UpdateGroundRestState(&velocity);
                     }
                     break;
                 case POKEMON_STATE_VIEW_EDGE_AIR_REST:
-                    if (!TryReact(1)) {
+                    if (!TryReact(TRUE)) {
                         UpdateAirRestState(&velocity);
                     }
                     break;

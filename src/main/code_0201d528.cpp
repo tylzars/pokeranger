@@ -6,7 +6,7 @@
 
 #pragma thumb off
 
-void SetBgHandleRegistered(BgHandle *handle, int registered) {
+void SetBgHandleRegistered(BgHandle *handle, BOOL registered) {
     if (registered) {
         if (handle->mIsRegistered == 0) {
             AddBgHandle(gBgHandleEntries, handle);

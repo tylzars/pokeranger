@@ -68,7 +68,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                             mStep = 1;
                         }
                     }
-                    SetCollisionEnabled(0);
+                    SetCollisionEnabled(FALSE);
                     SpawnEffect9b();
                     PlayWazaSound(gWazaSound, 0x205c);
                 }

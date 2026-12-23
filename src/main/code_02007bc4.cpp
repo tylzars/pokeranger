@@ -139,7 +139,7 @@ static inline BOOL IsMemberRidden(Party *party, s32 index) {
     return found;
 }
 
-BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 ridePokemonLeaves) {
+BOOL Player::StopRide(Vec3 *goal, BOOL isAnimated, s32 ridePokemonLeaves) {
     mRidePokemonLeaves = ridePokemonLeaves;
     SetCharacterHandle(&mRideHandle, NULL);
     if (mKind == 1) {
@@ -167,7 +167,7 @@ BOOL Player::StopRide(Vec3 *goal, s32 isAnimated, s32 ridePokemonLeaves) {
     return TRUE;
 }
 
-void Player::StartPose(s32 isHeld) {
+void Player::StartPose(BOOL isHeld) {
     EnumInt state = (EnumInt) mState;
     if (gPlayerStateFlags[state].mFlags[11] != 0) {
         if (isHeld) {
@@ -187,7 +187,7 @@ void Player::StopPose() {
     EnterRestState();
 }
 
-void Player::SetSecondPose(s32 isOn) {
+void Player::SetSecondPose(BOOL isOn) {
     if (isOn) {
         TryEnterState(PLAYER_STATE_SECOND_POSE);
     } else {

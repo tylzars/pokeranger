@@ -27,7 +27,7 @@ void UpdateInputStates(InputMgr *input, u32 updateMask, u16 *firstInput, u16 *se
 void UpdateDemoPen(InputMgr *input);
 BOOL IsDemoPenFinished(InputMgr *input);
 void StartDemoPen(InputMgr *input, s32 pathSet);
-void SetDemoPenEnabled(InputMgr *input, s32 enabled);
+void SetDemoPenEnabled(InputMgr *input, BOOL enabled);
 BOOL IsBit3KeyPressed(InputState *state);
 void UpdateInputState(InputState *state, u16 *input);
 void UpdateInputStateEmpty(InputState *state);

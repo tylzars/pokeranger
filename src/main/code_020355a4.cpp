@@ -20,7 +20,7 @@ void Pokemon::EndCapturedState() {
     mCaptureStarted = 0;
     mCaptureOrder = 0;
     ResetCaptureCount();
-    SetCollisionEnabled(1);
+    SetCollisionEnabled(TRUE);
     mCaptureSucceeded = 0;
     ResetActionFields();
     s32 noActionTimer = mNoActionTimer;

@@ -4,7 +4,7 @@
 // Resets the per-action flags and values to their starting values.
 void Pokemon::ResetActionFields() {
     mAnim.mStepsPerCall = 1;
-    SetTouchable(1);
+    SetTouchable(TRUE);
     mRunning = FALSE;
     mFootstepsEnabled = 0;
     mVelocityY = 0;

@@ -88,7 +88,7 @@ void ExecAnimCommands(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32
     }
 }
 
-void AdvanceAnim(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32 *accel, s32 stopAtEnd) {
+void AdvanceAnim(AnimPlayer *player, ObjDescEntry *data, u32 *velocity, u32 *accel, BOOL stopAtEnd) {
     s32 i;
     s16 *commandPos;
 

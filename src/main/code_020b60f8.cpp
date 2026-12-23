@@ -12,24 +12,23 @@ void UploadOrQueueTexture(TextureVram *handle, VramRef *ref, s32 format, const v
                           TexturePiece *pieces, s32 indexSize) {
     u32 address = ref->mBlock->mStart;
     if (!(handle->mFlags & TEXTURE_VRAM_UPLOAD_NOW)) {
-        QueueCall(gCallQueue, QUEUED_CALL_START_TEXTURE_UPLOAD);
+        gCallQueue->QueueCall(QUEUED_CALL_START_TEXTURE_UPLOAD);
         if (format == TEXTURE_FORMAT_TWO_PART) {
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_TEXTURE, (s32) texels, address, size);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_TEXTURE, (s32) pieces, (address >> 1) + 0x20000,
-                               indexSize);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, texels, address, size);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, pieces, (address >> 1) + 0x20000, indexSize);
         } else if (pieces != NULL) {
             do {
-                QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_TEXTURE, (s32) pieces->mData,
-                                   address + pieces->mOffset, pieces->mSize);
+                gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, pieces->mData, address + pieces->mOffset,
+                                               pieces->mSize);
                 if (pieces->mSize + pieces->mOffset >= size) {
                     break;
                 }
                 pieces++;
             } while (1);
         } else {
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_TEXTURE, (s32) texels, address, size);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_TEXTURE, texels, address, size);
         }
-        QueueCall(gCallQueue, QUEUED_CALL_FINISH_TEXTURE_UPLOAD);
+        gCallQueue->QueueCall(QUEUED_CALL_FINISH_TEXTURE_UPLOAD);
     } else {
         MI_WaitDma(GXi_DmaId);
         GX_BeginLoadTex();

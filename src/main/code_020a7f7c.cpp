@@ -162,11 +162,11 @@ TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
                 break;
             case 17:
                 if (command->mVariant == 16) {
-                    trial->mMap->SetMapIcon18Allowed(1);
-                    trial->mMap->SetMapIcon18Locked(0);
+                    trial->mMap->SetMapIcon18Allowed(TRUE);
+                    trial->mMap->SetMapIcon18Locked(FALSE);
                 } else if (command->mVariant == 17) {
-                    trial->mMap->SetMapIcon18Allowed(0);
-                    trial->mMap->SetMapIcon18Locked(1);
+                    trial->mMap->SetMapIcon18Allowed(FALSE);
+                    trial->mMap->SetMapIcon18Locked(TRUE);
                 }
                 command++;
                 break;

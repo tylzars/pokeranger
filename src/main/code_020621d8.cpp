@@ -99,7 +99,7 @@ void InfoHpGaugePointObj::UpdateObj() {
     }
 }
 
-void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual) {
+void EmptyHpPoint(InfoHpGaugePointObj *point, BOOL dropping, BOOL gradual) {
     if (point->mState == HP_POINT_FILLING) {
         if (GetObjAnim(point) != 2) {
             SetObjAnim(point, 1);
@@ -129,7 +129,7 @@ void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual) {
     point->mRestAnimId = 1;
 }
 
-void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, int gradual) {
+void FillHpPoint(InfoHpGaugePointObj *point, int restAnimId, BOOL gradual) {
     u8 state = point->mState;
     if (state == HP_POINT_EMPTYING || state == HP_POINT_DROP_EMPTYING) {
         if (GetObjAnim(point) != 2) {
@@ -771,7 +771,7 @@ void AddHpGaugePartnerFraction(InfoHpGauge *gauge, s32 amount) {
     }
 }
 
-void SetHpGaugeParked(InfoHpGauge *view, s32 parked) {
+void SetHpGaugeParked(InfoHpGauge *view, BOOL parked) {
     u32 index;
     if (view->mBaseObj != NULL) {
         SetObjParked(view->mBaseObj, parked);
@@ -808,7 +808,7 @@ BOOL IsHpGaugeParked(InfoHpGauge *gauge) {
 }
 
 // Fills and empties the gauge's points to show the HP, one bar at a time.
-void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s32 gradual) {
+void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, BOOL gradual) {
     u16 barHp = hitPoints;
     s32 count;
     u32 i;
@@ -836,7 +836,7 @@ void RefreshHpGaugePoints(InfoHpGauge *view, u16 prevHitPoints, u16 hitPoints, s
                 }
             }
             if (prevHitPoints > hitPoints && barHp == HP_GAUGE_POINT_COUNT) {
-                EmptyHpPoint(view->mPointObjs[0], 0, FALSE);
+                EmptyHpPoint(view->mPointObjs[0], FALSE, FALSE);
                 for (i = 1; i < count; i++) {
                     FillHpPoint(view->mPointObjs[i], 3, FALSE);
                 }
@@ -908,14 +908,14 @@ void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy) {
         secondSource = paletteBase + 18;
     }
     if (copy != FALSE) {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, colorSource,
-                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 50, 14);
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, secondSource,
-                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 18, 14);
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, GetPointPaletteAddress(view) + 162,
-                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 34, 14);
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, GetPointPaletteAddress(view) + 242,
-                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 66, 14);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, colorSource,
+                                       view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 50, 14);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, secondSource,
+                                       view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 18, 14);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, GetPointPaletteAddress(view) + 162,
+                                       view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 34, 14);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, GetPointPaletteAddress(view) + 242,
+                                       view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 66, 14);
     }
     if (view->mDropping != FALSE) {
         view->mColorFrames = 0;
@@ -952,8 +952,8 @@ void UpdateHpGaugeColors(InfoHpGauge *view, u16 hitPoints, s32 copy) {
         view->mColorFrames++;
     }
     if (copy != FALSE) {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, colorSource,
-                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 2, 14);
+        gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, colorSource,
+                                       view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 2, 14);
     }
 }
 
@@ -1006,8 +1006,8 @@ void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
         } else if (i < filledCount) {
             SetObjAnim(view->mPartnerGaugeObjs[i], (gPartnerGaugeSegmentAnims + row)[1]);
         } else if (i == filledCount) {
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, filledSource, destPalette, filledSize);
-            QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, restSource, restDest, restSize);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, filledSource, destPalette, filledSize);
+            gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, restSource, restDest, restSize);
             SetObjAnim(view->mPartnerGaugeObjs[i], gPartnerGaugeSegmentAnims[row]);
         } else {
             SetObjAnim(view->mPartnerGaugeObjs[i], (gPartnerGaugeSegmentAnims + row)[2]);
@@ -1026,7 +1026,7 @@ void RefreshHpMaxDigits(InfoHpGauge *view) {
 
 inline InfoHpGaugeObj::~InfoHpGaugeObj() {}
 
-void SetHpGaugeEffectVisible(InfoHpGauge *gauge, s32 visible) {
+void SetHpGaugeEffectVisible(InfoHpGauge *gauge, BOOL visible) {
     gauge->mEffectVisible = visible;
     if (gauge->mEffectObj != NULL) {
         if (gauge->mEffectVisible != FALSE) {

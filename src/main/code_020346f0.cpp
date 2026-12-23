@@ -59,7 +59,7 @@ void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {
             mHidden = 1;
             mDrawFlags = mDrawFlags | BILLBOARD_FLAG_HIDDEN;
             mShadow.mHidden = 1;
-            SetCollisionEnabled(0);
+            SetCollisionEnabled(FALSE);
             mCharacterFlags &= ~CHARACTER_FLAG_IN_PLAY;
             SetState(POKEMON_STATE_OUT_OF_PLAY);
             break;
@@ -464,7 +464,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             break;
         case 20: {
             mAnim.mStepsPerCall = 2;
-            const Vec3 &sidePoint = GetViewSidePoint(this, 1);
+            const Vec3 &sidePoint = GetViewSidePoint(this, TRUE);
             mTarget.x = sidePoint.x;
             mTarget.y = sidePoint.y;
             mTarget.z = sidePoint.z;

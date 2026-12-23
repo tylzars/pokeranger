@@ -6,7 +6,7 @@
 
 #pragma thumb on
 
-void Pokemon::SetEffectd7(int enable) {
+void Pokemon::SetEffectd7(BOOL enable) {
     if (enable) {
         Vec3 *position = GetPosition();
         Vec3 spawnPos;

@@ -114,7 +114,7 @@ InputMgr::~InputMgr() {
     }
 }
 
-void SetDemoPenEnabled(InputMgr *input, s32 enabled) {
+void SetDemoPenEnabled(InputMgr *input, BOOL enabled) {
     u16 empty[3];
     input->mUseDemoPen = enabled;
     __clear(empty, 6);

@@ -183,12 +183,12 @@ void ModeFade::StartMainScreenWipeFadeOut(s32 unused) {
 
 void ModeFade::SetMainVisiblePlanes(s32 planes) {
     gMainVisiblePlanes = planes;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, gMainVisiblePlanes);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, gMainVisiblePlanes);
 }
 
 void ModeFade::CombineMainVisiblePlanes(s32 planes) {
     gMainVisiblePlanes |= planes;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, gMainVisiblePlanes);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, gMainVisiblePlanes);
 }
 
 s32 ModeFade::GetMainVisiblePlanes() {
@@ -197,7 +197,7 @@ s32 ModeFade::GetMainVisiblePlanes() {
 
 void ModeFade::SetSubVisiblePlanes(s32 planes) {
     gSubVisiblePlanes = planes;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_VISIBLE_PLANES, planes);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_VISIBLE_PLANES, planes);
 }
 
 // Steps the fade of each screen once a frame, after its delay has run out.
@@ -345,9 +345,9 @@ void ModeFade::SetMapVolumeLimit(s32 limit) {
 void ModeFade::QueueScreenBrightness(s32 screen, s32 brightness) {
     if (brightness != gScreenBrightness[screen]) {
         if (screen == 0) {
-            QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BRIGHTNESS, brightness);
+            gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BRIGHTNESS, brightness);
         } else {
-            QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_BRIGHTNESS, brightness);
+            gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_BRIGHTNESS, brightness);
         }
         gScreenBrightness[screen] = brightness;
     }

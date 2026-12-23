@@ -4,4 +4,4 @@
 
 class BgHandle;
 
-void SetBgHandleRegistered(BgHandle *handle, int registered);
+void SetBgHandleRegistered(BgHandle *handle, BOOL registered);

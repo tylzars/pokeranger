@@ -6,7 +6,7 @@
 #pragma thumb on
 
 // Sets the body offset and radius for the facing and scale, or a zero offset when off.
-void Pokemon::SetBodyOffsetAndRadius(s32 enable) {
+void Pokemon::SetBodyOffsetAndRadius(BOOL enable) {
     Vec3 offset;
     Vec3 zero;
     s32 yShift;

@@ -21,10 +21,10 @@
 static TPTargetMgr *gTPTargetList;
 
 TPTarget::~TPTarget() {
-    SetTouchListed(*this, 0);
+    SetTouchListed(*this, FALSE);
 }
 
-void SetTouchListed(TPTarget &object, int listed) {
+void SetTouchListed(TPTarget &object, BOOL listed) {
     if ((object.mTouchFlags & 1) > 0) {
         if (listed == 0) {
             UnlinkTPTarget(gTPTargetList, &object);

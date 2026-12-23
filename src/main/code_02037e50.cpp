@@ -115,7 +115,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
             }
             SetAnimation(0);
             if (mHidesWhileMoving) {
-                SetCollisionEnabled(1);
+                SetCollisionEnabled(TRUE);
             }
             mStep = 2;
             break;
@@ -123,7 +123,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
             if (mAnim.IsAnimEnding(mData)) {
                 SetAnimation(0);
                 if (mHidesWhileMoving) {
-                    SetCollisionEnabled(1);
+                    SetCollisionEnabled(TRUE);
                 }
                 mStep = 2;
             }
@@ -179,7 +179,7 @@ BOOL Pokemon::TryStartRestAction() {
     if (mKind == 2 && GetIdleAction() == 30 && mIdleActionTimer == 0) {
         roll = MapRandomBelow(100);
         if (roll < GetIdleActionChance()) {
-            SetCollisionEnabled(0);
+            SetCollisionEnabled(FALSE);
             if (mHidden) {
                 mIdleActionTimer = GetIdleActionValue();
                 SetState(POKEMON_STATE_EMERGE);

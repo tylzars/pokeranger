@@ -381,7 +381,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mScale.y = scale.y;
     self->mScale.z = scale.z;
     self->mCharacterFlags |= CHARACTER_FLAG_IN_PLAY;
-    self->SetBodyOffsetAndRadius(1);
+    self->SetBodyOffsetAndRadius(TRUE);
     self->mHeading = self->mSpawnHeading;
     self->FaceHeading();
     if (self->mSegmentChain != NULL) {
@@ -419,11 +419,11 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mTurnPerFrame = 0x860;
     self->SetHeading(spawn->mHeading);
     SetCharacterObjDesc(self, 0);
-    SetTouchListed(*self, 1);
+    SetTouchListed(*self, TRUE);
     self->mTouchPriority = 4;
     TPTarget &base = *self;
     base.func_v2(self);
-    self->SetTouchable(1);
+    self->SetTouchable(TRUE);
     switch (self->mKind) {
         case 1:
         case 2:
@@ -560,7 +560,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             }
             pokemon->mCanHide = 1;
             if (pokemon->mKind == 2) {
-                pokemon->SetCollisionEnabled(0);
+                pokemon->SetCollisionEnabled(FALSE);
             }
             break;
     }

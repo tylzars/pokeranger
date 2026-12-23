@@ -74,7 +74,7 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
         case 2:
             if (mStateTimer == 0) {
                 mStateTimer = 120;
-                PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), 0);
+                PlaySharedStream(&mStreamSoundOwner, GetCharacterId(), FALSE);
             }
             if (IsCharacterHandleValid(&mOtherObject) != FALSE) {
                 SetAnimation(0);
@@ -236,10 +236,10 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SpawnEffectPairBelow();
-            SetGroundEffect(0);
+            SetGroundEffect(FALSE);
             SetAnimation(3);
             mHidden = 0;
-            SetCollisionEnabled(1);
+            SetCollisionEnabled(TRUE);
             PlaySpeciesStreamSound();
             mStep = 1;
             break;
@@ -247,7 +247,7 @@ void Pokemon::UpdatePeekOutState(Vec3 *velocity) {
             if (mAnim.IsAnimEnding(mData) != FALSE) {
                 SpawnEffectPairBelow();
                 mHidden = 1;
-                SetCollisionEnabled(0);
+                SetCollisionEnabled(FALSE);
                 timer = mNoActionTimer;
                 if (timer < 180) {
                     mNoActionTimer = 180;
@@ -293,7 +293,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
                 mHidden = 0;
                 mClipHeight = -GetPosition()->y >> 9;
                 mDrawFlags |= BILLBOARD_FLAG_CLIPPED;
-                SetGroundEffect(1);
+                SetGroundEffect(TRUE);
             }
             break;
     }
@@ -302,7 +302,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
 void Pokemon::UpdateEmergeState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
-            SetGroundEffect(0);
+            SetGroundEffect(FALSE);
             SpawnEffectPairBelow();
             SetAnimation(11);
             mVelocityY = GetJumpVelocity();
@@ -327,7 +327,7 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
             if (velocity->y < 0) {
                 if (velocity->y + GetPosition()->y <= 0) {
                     velocity->y = -GetPosition()->y;
-                    SetCollisionEnabled(1);
+                    SetCollisionEnabled(TRUE);
                     SpawnEffectPairBelow();
                     SetState(POKEMON_STATE_MOVE);
                 }
@@ -352,7 +352,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             } else {
                 SetAnimation(1);
             }
-            SetGroundEffect(0);
+            SetGroundEffect(FALSE);
             SpawnEffectPairBelow();
             mVelocityY = GetJumpVelocity();
             SetPositionCoords(GetPosition()->x, -0x8000, GetPosition()->z);
@@ -459,7 +459,7 @@ void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
     s32 timer;
     switch (mStep) {
         case 0:
-            SetCollisionEnabled(0);
+            SetCollisionEnabled(FALSE);
             mStateCounter = 64;
             SpawnNoticeEffect();
             mStep = 1;
@@ -488,7 +488,7 @@ void Pokemon::UpdateFadeMoveState(Vec3 *velocity) {
                 if (timer < 300) {
                     mNoActionTimer = 300;
                 }
-                SetCollisionEnabled(1);
+                SetCollisionEnabled(TRUE);
                 SetState(POKEMON_STATE_DECIDE);
             }
             break;

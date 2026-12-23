@@ -137,15 +137,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                     map = trial->mMap;
                     map->mFgmFadeState = MAP_FGM_FADE_STATE_HALF;
                     map->mFgmFadeTimer = 30;
-                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, 0);
-                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, 0);
+                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, FALSE);
+                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, FALSE);
                 } else if (command->mVariant == 23) {
                     CloseMessageWindow(6);
                     map = trial->mMap;
                     map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
                     map->mFgmFadeTimer = 30;
-                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, 1);
-                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, 1);
+                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, TRUE);
+                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, TRUE);
                 }
             }
             command++;
@@ -227,9 +227,9 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 31:
             if (command->mVariant == 16) {
-                trial->mMap->SetPickMessageHidden(0);
+                trial->mMap->SetPickMessageHidden(FALSE);
             } else if (command->mVariant == 17) {
-                trial->mMap->SetPickMessageHidden(1);
+                trial->mMap->SetPickMessageHidden(TRUE);
             }
             command++;
             break;

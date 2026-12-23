@@ -42,7 +42,7 @@ BOOL MissionState::AreTriggerConditionsMet(AreaTrigger *trigger) {
 }
 
 // Checks a move against the event areas of the mission; with fire set it also starts the event met.
-BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, s32 fire) {
+BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *oldPos, Vec3 *newPos, BOOL fire) {
     s32 mapId;
     s32 i;
     Vec3 *origin;
@@ -319,6 +319,6 @@ void DeleteDeliveryMission(MissionData *missionData) {
         strcpy(name, slash != NULL ? slash + 1 : missionData->mFilePath);
         EraseSaveFile(gSaveFileMgr, name);
         gGameData->ClearDeliveryMission(missionData->mMissionId);
-        SetDeliveryMissionNew(gGameData, missionData->mMissionId, 0);
+        SetDeliveryMissionNew(gGameData, missionData->mMissionId, FALSE);
     }
 }

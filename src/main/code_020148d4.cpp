@@ -1051,7 +1051,7 @@ void InitParty(Party *party, s32 playerIndex) {
     ResetTrail(party);
 }
 
-void SetupStartMembers(Party *party, s32 withPartner) {
+void SetupStartMembers(Party *party, BOOL withPartner) {
     u16 zeroes[6];
     party->mMemberCount = 1;
     party->mMembers[0].mKind = PARTY_MEMBER_PLAYER;
@@ -1714,7 +1714,7 @@ BOOL IsRemovableCharacter(Party *party, Character *character) {
     return TRUE;
 }
 
-void SetMemberRemovable(Party *party, s32 index, s32 removable) {
+void SetMemberRemovable(Party *party, s32 index, BOOL removable) {
     if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
         BOOL isExcluded;
         Character *character;
@@ -1735,7 +1735,7 @@ void SetMemberRemovable(Party *party, s32 index, s32 removable) {
     }
 }
 
-void SetCharacterRemovable(Party *party, Character *character, s32 enabled) {
+void SetCharacterRemovable(Party *party, Character *character, BOOL enabled) {
     s32 index = FindMemberIndex(party, character);
     if (index != -1) {
         SetMemberRemovable(party, index, enabled);
@@ -2155,7 +2155,7 @@ static inline Vec3 *GetTrailPointPosition(TrailPoint *point) {
 }
 
 // Adds the leader's position to the trail the followers walk, once it has moved far enough.
-void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 hasFlag8) {
+void AddTrailPoint(Party *party, Vec3 *position, BOOL jumping, BOOL onLadder, u8 hasFlag8) {
     Vec3 delta;
     Vec3 previousDelta;
     Vec3 linkDelta;
@@ -2744,7 +2744,7 @@ BOOL AreFollowerControlsDone(Party *party) {
     return TRUE;
 }
 
-void RecallFollowers(Party *party, s32 plainOnly) {
+void RecallFollowers(Party *party, BOOL plainOnly) {
     u32 i;
     if (plainOnly != 0) {
         for (i = 1; i < party->mMemberCount; i++) {
@@ -2771,7 +2771,7 @@ void RecallFollowers(Party *party, s32 plainOnly) {
 }
 
 // Sends every follower that has not been recalled running to the party's position.
-void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
+void StartFollowerRunsToPosition(Party *party, BOOL paceByDistance) {
     Vec3 target = party->mPosition;
     u32 i;
     if (paceByDistance != 0) {
@@ -3037,7 +3037,7 @@ s32 RegisterDeliveryMission(GameData *game, DeliveryMissionFile *file) {
             entry->mClientOffset = 0;
         }
         if (wasUsed == 0) {
-            SetDeliveryMissionNew(game, number + 0x1038, 1);
+            SetDeliveryMissionNew(game, number + 0x1038, TRUE);
         }
     }
     return number - 1;
@@ -3093,7 +3093,7 @@ BOOL IsDeliveryMissionNew(GameData *game, s32 missionId) {
     return FALSE;
 }
 
-void SetDeliveryMissionNew(GameData *game, s32 missionId, s32 isNew) {
+void SetDeliveryMissionNew(GameData *game, s32 missionId, BOOL isNew) {
     s32 isDelivery = 0;
     if (missionId < DELIVERY_MISSION_FIRST_ID) {
     } else if (missionId <= DELIVERY_MISSION_LAST_ID) {
@@ -3198,7 +3198,7 @@ BOOL IsRengerNetUnlocked(GameData *gameData) {
     return (gameData->mUnlockFlags & 1) > 0 ? TRUE : FALSE;
 }
 
-void SetRengerNetUnlocked(GameData *gameData, s32 isUnlocked) {
+void SetRengerNetUnlocked(GameData *gameData, BOOL isUnlocked) {
     if (isUnlocked != 0) {
         gameData->mUnlockFlags |= 1;
     } else {
@@ -3213,7 +3213,7 @@ BOOL IsPasswordUnlocked(GameData *gameData) {
     return FALSE;
 }
 
-void SetPasswordUnlocked(GameData *gameData, s32 isUnlocked) {
+void SetPasswordUnlocked(GameData *gameData, BOOL isUnlocked) {
     if (isUnlocked != 0) {
         gameData->mUnlockFlags |= 2;
     } else {

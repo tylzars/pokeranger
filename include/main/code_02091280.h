@@ -13,7 +13,7 @@ void StartYakumonoAnim(Yakumono *yakumono, s32 animId);
 BOOL TryStartYakumonoAnim(Yakumono *yakumono, s32 channel, s32 animId);
 BOOL TryStartYakumonoCommands(Yakumono *yakumono, s32 channel, AnimChannelCommand *commands);
 void SetYakumonoAction(Yakumono *yakumono, s32 actionId);
-void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused);
+void SetYakumonoSecondAnimPaused(Yakumono *yakumono, BOOL paused);
 BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono);
 void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex);
 BOOL SetYakumonoObjDesc(Yakumono *yakumono, s32 descIndex);

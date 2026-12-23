@@ -175,10 +175,10 @@ extern MenuMgr *gMenuMgr;
 
 void SetMenuPicturePosition(MenuMgr *mgr, s32 x, s32 y);
 void ReleaseMenuPicture(MenuMgr *mgr);
-void ShowMenuYakumonoPicture(MenuMgr *mgr, s32 yakumonoPictureId, s32 reload);
+void ShowMenuYakumonoPicture(MenuMgr *mgr, s32 yakumonoPictureId, BOOL reload);
 void ShowMenuDeoxysPicture(MenuMgr *mgr, s32 deoxysIndex);
-void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char *entryName, s32 reload);
-void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, s32 reload);
+void ShowMenuPokemonPictureEntry(MenuMgr *mgr, s32 pokemonPictureId, const char *entryName, BOOL reload);
+void ShowMenuPokemonPicture(MenuMgr *mgr, s32 pokemonPictureId, BOOL reload);
 void ClearMenuYesChosen(MenuMgr *mgr);
 void AddMenuCaptureListEntry(MenuMgr *mgr, s32 speciesNo, s32 score);
 void ClearMenuCaptureList(MenuMgr *mgr);
@@ -471,7 +471,7 @@ public:
     }
 
     virtual void InitArrows() = 0;
-    virtual void SetParked(s32 parked) = 0;
+    virtual void SetParked(BOOL parked) = 0;
     virtual void UpdateParts(s32 input, s32 touchY) = 0;
     virtual void RefreshKnob() = 0;
     virtual s32 GetInput(s32 touchX, s32 touchY) = 0;
@@ -493,7 +493,7 @@ public:
     ScrollBarCtrl(s32 pageRows);
     ~ScrollBarCtrl();
     virtual void InitArrows();
-    virtual void SetParked(s32 parked);
+    virtual void SetParked(BOOL parked);
     virtual void UpdateParts(s32 input, s32 touchY);
     virtual void RefreshKnob();
     virtual s32 GetInput(s32 touchX, s32 touchY);
@@ -518,7 +518,7 @@ public:
     DictionaryScrollBarCtrl(s32 pageRows);
     ~DictionaryScrollBarCtrl();
     virtual void InitArrows();
-    virtual void SetParked(s32 parked);
+    virtual void SetParked(BOOL parked);
     virtual void UpdateParts(s32 input, s32 touchY);
     virtual void RefreshKnob();
     virtual s32 GetInput(s32 touchX, s32 touchY);
@@ -662,7 +662,7 @@ public:
     virtual void SlideOutMenuEscapeIcons() {}
     virtual void ShowMenuEscapeIcons() {}
     virtual void SetMenuShownTime(s32 shownTime) {}
-    virtual void SetMenuIconKindParked(s32 iconKind, s32 parked) {}
+    virtual void SetMenuIconKindParked(s32 iconKind, BOOL parked) {}
     virtual BOOL IsMenuChoiceOpen() {
         return FALSE;
     }
@@ -739,7 +739,7 @@ public:
     virtual void UpdateRadarAnim() = 0;
     virtual void NopMiniMapClose() = 0;
     virtual void PrintSummary() = 0;
-    virtual s32 PrintList(s32 forced) = 0;
+    virtual s32 PrintList(BOOL forced) = 0;
 
     /* 0042 */ u8 pad_0042[0x2];
     /* 0044 */ u32 mTextPixels[0xbd0];
@@ -777,7 +777,7 @@ public:
     virtual void UpdateRadarAnim();
     virtual void NopMiniMapClose() {}
     virtual void PrintSummary();
-    virtual s32 PrintList(s32 forced);
+    virtual s32 PrintList(BOOL forced);
     void ReleaseRadarAnim();
     void StartRadarAnim(s32 a);
 
@@ -794,7 +794,7 @@ public:
     virtual void UpdateRadarAnim();
     virtual void NopMiniMapClose();
     virtual void PrintSummary();
-    virtual s32 PrintList(s32 forced);
+    virtual s32 PrintList(BOOL forced);
 };
 
 s32 GetMiniMapFirstIconInput(MenuMiniMapFirst *a, s32 b, s32 c);
@@ -873,7 +873,7 @@ struct MenuIconSet {
 };
 
 void OpenOtherTownMenuIcons(MenuIconGroup *group, s32 townStatIndex);
-void SetupMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY, s32 moveOut, s32 enabledKind);
+void SetupMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY, BOOL moveOut, s32 enabledKind);
 void LoadMenuIconSlot(MenuIconGroup *group, s32 slot, s32 kind, u8 enabled, u8 priority);
 void ShowMenuIcons(MenuIconGroup *group, s32 setIndex, s32 openTimer);
 void OpenMenuIcons(MenuIconGroup *group, s32 setIndex, s16 originX, s16 originY, s32 openTimer, u8 enabledKind);
@@ -887,7 +887,7 @@ void SetMenuIconAttrBits(MenuIcon *icon, s32 attrBits);
 void StartMenuIconScale(MenuIcon *icon, s32 scale, s32 targetScale, s32 scalePerFrame);
 void SetMenuIconTimers(MenuIcon *icon, u16 moveTimer, u16 delayTimer);
 void SetMenuIconKind(MenuIcon *icon, u8 kind);
-void SetMenuIconShadowParked(MenuIcon *icon, s32 parked);
+void SetMenuIconShadowParked(MenuIcon *icon, BOOL parked);
 void SetMenuIconCopyParked(MenuIcon *icon, s32 parked);
 void SetMenuIconParked(MenuIcon *icon, s32 parked);
 void SetMenuIconPosition(MenuIcon *icon, s32 x, s32 y);
@@ -949,7 +949,7 @@ public:
     }
     ~MenuIcon();
     void ReleaseIcon();
-    void LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enabled, u8 priority);
+    void LoadIcon(s32 kind, signed char paletteRow, BOOL hasShadow, u8 enabled, u8 priority);
 
     /* 000 */ ObjDescEntry *mStandObjDesc;
     /* 004 */ u8 mFile[0xc00];
@@ -1094,7 +1094,7 @@ public:
     virtual BOOL HasMission() = 0;
     virtual void PrintDetail();
     s32 GetMissionBaseIconInput(u16 a, u16 b);
-    void SetMissionBaseObjsParked(s32 parked);
+    void SetMissionBaseObjsParked(BOOL parked);
     void UpdateClientPicturePosition();
     void LoadClientPicture();
     void UpdatePageScroll();
@@ -1497,7 +1497,7 @@ public:
 s32 FindZukanYakumonoEntry(ZukanList *list, s32 yakumonoId);
 s32 FindZukanPokemonEntry(ZukanList *list, s32 speciesNo);
 BOOL LoadZukanList(ZukanList *list, s32 menuId);
-void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, s32 pressed);
+void SetSetUpButtonPressed(MenuSetUpBase *menu, s32 button, BOOL pressed);
 
 class MenuPokemonNewEntry : public MenuPokemonBase {
 public:
@@ -1896,7 +1896,7 @@ public:
     virtual void SlideOutMenuEscapeIcons();
     virtual void ShowMenuEscapeIcons();
     virtual void SetMenuShownTime(s32 shownTime);
-    virtual void SetMenuIconKindParked(s32 iconKind, s32 parked);
+    virtual void SetMenuIconKindParked(s32 iconKind, BOOL parked);
     virtual BOOL IsMenuChoiceOpen() {
         return IsAnyMenuIconUsed(&mYesNoIcons);
     }
@@ -2028,7 +2028,7 @@ void InitCursorObj(CursorObjBase *cursor, u8 *desc, s32 shadowOffsetX, s32 shado
                    u8 hasShadow);
 void InitCursorObjWithWhitePalette(WhitePaletteCursorObj *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY,
                                    s32 paletteCount, u8 upload, u8 hasShadow);
-void SetCursorObjPriority(CursorObjBase *cursor, u32 priority, s32 offsetShadowPriority);
+void SetCursorObjPriority(CursorObjBase *cursor, u32 priority, BOOL offsetShadowPriority);
 void SetCursorObjPosition(CursorObjBase *cursor, s32 x, s32 y);
 void SetCursorObjAnim(CursorObjBase *cursor, s32 animId);
 void PressZukanIcon(ZukanIcon *icon, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
@@ -2231,7 +2231,7 @@ public:
     /* 764e */ u8 mRowsMoving;
 };
 
-void SetMenuPictureParked(MenuMgr *mgr, s32 parked);
+void SetMenuPictureParked(MenuMgr *mgr, BOOL parked);
 s32 GetMenuPictureY(MenuMgr *mgr);
 s32 GetMenuPictureX(MenuMgr *mgr);
 void ShowMenuHpGauge(MenuMgr *mgr);

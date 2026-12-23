@@ -75,7 +75,7 @@ void Pokemon::UpdateState64(Vec3 *move) {
             if (mStateCounter != 0) {
                 mStateCounter--;
                 if (mStateCounter == 0) {
-                    SetEffect152(0);
+                    SetEffect152(FALSE);
                     SetAnimation(0);
                     SetState(POKEMON_STATE_DECIDE);
                 }
@@ -258,7 +258,7 @@ void Pokemon::UpdatePausedState(Vec3 *move) {
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
-            SetSizedEffect14e(1);
+            SetSizedEffect14e(TRUE);
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
             mStateTimer = mStateValue;
             mStep = 1;
@@ -274,7 +274,7 @@ void Pokemon::UpdatePausedState(Vec3 *move) {
                     SpawnCyanLineParticles(map->mCaptureLine, worldPos);
                 }
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
-                SetSizedEffect14e(0);
+                SetSizedEffect14e(FALSE);
                 mState69HitIgnoreTimer = 60;
                 SetAnimation(0);
                 SetState(POKEMON_STATE_DECIDE);
@@ -457,7 +457,7 @@ void Pokemon::UpdateHeldState(Vec3 *move) {
                     mStateCounter--;
                     if (mStateCounter == 0) {
                         mVelocityY = 0;
-                        SetEffect152(0);
+                        SetEffect152(FALSE);
                         if (GetPosition()->y > 0) {
                             mStep = 20;
                         } else {

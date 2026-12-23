@@ -93,11 +93,11 @@ ModeLetter::ModeLetter() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1CNT &= ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, 3);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_VISIBLE_PLANES, 3);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
     reg_G2S_DB_BG0CNT &= ~3;
-    QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_SUB_VISIBLE_PLANES, 1);
+    gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_SUB_VISIBLE_PLANES, 1);
     GX_LoadBGPltt(gLetterPalette, 0, 8);
     GXS_LoadBGPltt(gLetterPalette, 0, 8);
     u16 *screen1 = (u16 *) G2_GetBG1ScrPtr();
@@ -200,10 +200,10 @@ ModeLetter::ModeLetter() {
 }
 
 ModeLetter::~ModeLetter() {
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
-    QueueCall(gCallQueue, QUEUED_CALL_DISABLE_SUB_BG_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_TEXTURE_PALETTE_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_MAIN_BG_BANKS);
+    gCallQueue->QueueCall(QUEUED_CALL_DISABLE_SUB_BG_BANKS);
     SetIntrHandler(1, NULL);
     SetIntrHandler(1, NULL);
     gModeLetter = NULL;

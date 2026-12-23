@@ -41,9 +41,9 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
         }
     }
     if (isRevealed != 0) {
-        SetTouchable(1);
+        SetTouchable(TRUE);
         if (IsBlockedPosition(GetPosition()) == FALSE) {
-            SetCollisionEnabled(1);
+            SetCollisionEnabled(TRUE);
         }
         mHidden = 0;
         if (mUsesSpawnHeading == 0) {
@@ -156,7 +156,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
         }
         case 11:
             if (mApproachActionRequested != 0) {
-                SetTouchable(0);
+                SetTouchable(FALSE);
                 switch (GetWazaKind()) {
                     case 7:
                         SetState(POKEMON_STATE_HEAL);
@@ -477,7 +477,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
                     mStep = 30;
                     break;
                 default:
-                    const Vec3 &sidePoint = GetViewSidePoint(this, 1);
+                    const Vec3 &sidePoint = GetViewSidePoint(this, TRUE);
                     mTarget.x = sidePoint.x;
                     mTarget.y = sidePoint.y;
                     mTarget.z = sidePoint.z;
@@ -666,7 +666,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
                     break;
                 // Head for the side of the view; a kind that vanishes fades as it goes.
                 default:
-                    const Vec3 &sidePoint = GetViewSidePoint(this, 1);
+                    const Vec3 &sidePoint = GetViewSidePoint(this, TRUE);
                     mTarget.x = sidePoint.x;
                     mTarget.y = sidePoint.y;
                     mTarget.z = sidePoint.z;

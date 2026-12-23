@@ -5,4 +5,4 @@
 #include "main/code_020079b0.h"
 #include "main/code_02044bd4.h"
 
-void SetSegmentAnimation(SegmentChain *chain, s32 animSet, s32 index, s32 advance);
+void SetSegmentAnimation(SegmentChain *chain, s32 animSet, s32 index, BOOL advance);

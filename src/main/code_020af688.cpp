@@ -156,11 +156,11 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
         switch (mDesc->mTouchShape) {
             case 0:
             default:
-                SetTouchListed(*this, 0);
+                SetTouchListed(*this, FALSE);
                 TPTarget::mTouchFlags &= ~2;
                 break;
             case 1:
-                SetTouchListed(*this, 1);
+                SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags |= 2;
                 {
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
@@ -169,7 +169,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
                 }
                 break;
             case 2:
-                SetTouchListed(*this, 1);
+                SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags |= 2;
                 {
                     s32 y = (u32) mDesc->mTouchHeight >> 1;
@@ -181,7 +181,7 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
                 break;
         }
     } else {
-        SetTouchListed(*this, 0);
+        SetTouchListed(*this, FALSE);
         TPTarget::mTouchFlags &= ~2;
     }
     if (collector != NULL) {

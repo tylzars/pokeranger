@@ -29,7 +29,7 @@ static inline BOOL IsGeneListSpawnNearPlayer(Map *map, MapObjectSpawn *spawn) {
     return FALSE;
 }
 // Runs an object's spawn slot: spawns when the mission allows, removes it once far away.
-void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, s32 force) {
+void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSpawn *spawn, Map *map, BOOL force) {
     Character *object;
     Character *character;
     s32 progress;

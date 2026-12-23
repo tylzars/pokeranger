@@ -96,7 +96,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     SetTexPlttBank(*this, 0x10);
     SetObjBank(*this, 0x60);
     SetSubObjBank(*this, 0x100);
-    QueueCallThreeArgs(gCallQueue, QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
+    gCallQueue->QueueCallThreeArgs(QUEUED_CALL_SET_MAIN_DISPLAY_MODE, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -412,7 +412,7 @@ void ModeDictionary::LoadListObjs() {
         InitCursorObjWithWhitePalette(mRowButtons[0], mRowButtonDesc, 0, 0, 2, 1, 0);
         SetCursorObjPosition(&mRowButtons[0]->mCursorObj, buttonX, 49);
         SetCursorObjAnim(&mRowButtons[0]->mCursorObj, 0);
-        SetCursorObjPriority(&mRowButtons[0]->mCursorObj, 3, 1);
+        SetCursorObjPriority(&mRowButtons[0]->mCursorObj, 3, TRUE);
         SetTouchObjArea(&mRowButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
         mRowButtons[0]->mCursorObj.mTouchEnabled = TRUE;
     }
@@ -422,7 +422,7 @@ void ModeDictionary::LoadListObjs() {
             mRowButtons[i] = button;
             SetCursorObjPosition(&mRowButtons[i]->mCursorObj, buttonX, i * 30 + 49);
             SetCursorObjAnim(&mRowButtons[i]->mCursorObj, i);
-            SetCursorObjPriority(&mRowButtons[i]->mCursorObj, 3, 1);
+            SetCursorObjPriority(&mRowButtons[i]->mCursorObj, 3, TRUE);
             SetTouchObjArea(&mRowButtons[i]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
             mRowButtons[i]->mCursorObj.mTouchEnabled = TRUE;
         }
@@ -463,7 +463,7 @@ void ModeDictionary::LoadListObjs() {
         InitCursorObjWithWhitePalette(mBackButton, mBackButtonDesc, 0, 2, 2, 1, 1);
         SetCursorObjPosition(&mBackButton->mCursorObj, 215, 20);
         SetCursorObjAnim(&mBackButton->mCursorObj, 0);
-        SetCursorObjPriority(&mBackButton->mCursorObj, 0, 1);
+        SetCursorObjPriority(&mBackButton->mCursorObj, 0, TRUE);
         SetTouchObjArea(&mBackButton->mCursorObj, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
         mBackButton->mCursorObj.mTouchEnabled = TRUE;
     }
@@ -628,8 +628,8 @@ void ModeDictionary::PrintBackLabel() {
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80002));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      mBackButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels,
+                                  mBackButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
 }
 
 void ModeDictionary::PrintRowName(s32 row, u16 *name) {
@@ -655,8 +655,8 @@ void ModeDictionary::PrintRowName(s32 row, u16 *name) {
     } else {
         dest = mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart + 0x580;
     }
-    QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, dest,
-                      mTextPrinter.mPixelsSize);
+    gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, GX_LoadOBJ, mTextPrinter.mPixels, dest,
+                                  mTextPrinter.mPixelsSize);
 }
 
 s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {

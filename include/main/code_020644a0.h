@@ -3,5 +3,5 @@
 #include "types.h"
 #include "main/code_02064648.h"
 
-void SetDeleteOnRelease(DataFileCache *cache, s32 enable);
+void SetDeleteOnRelease(DataFileCache *cache, BOOL enable);
 void RemoveUnusedDataFiles(DataFileCache *cache);

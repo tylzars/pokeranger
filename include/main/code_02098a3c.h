@@ -43,8 +43,8 @@ u32 FindOrLoadFontPaletteNumber(MessageWindowMgr *mgr, u32 bgNumber, s32 useFirs
 void UpdateMessageWindows(MessageWindowMgr *mgr);
 void UploadNonBlankCells(MessageWindowMgr *mgr, s32 bgNumber, u32 blankTile);
 HeapBlock **AllocFontPaletteBlock(MessageWindowMgr *mgr, u32 bgNumber);
-void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst);
-void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, s32 isAdded);
+void *FindOrLoadFontPalette(MessageWindowMgr *mgr, BOOL useFirst);
+void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, BOOL isAdded);
 MessageWindowMgr *ReleaseMessageWindowMgr(MessageWindowMgr *mgr);
 MessageWindowMgr *InitMessageWindowMgr(MessageWindowMgr *mgr);
 void WriteMessageBorderCells(MessageWindow *window, u16 *screenMap);
@@ -71,7 +71,7 @@ void SetMessageTextOrigin(MessageWindow *window, u8 textX, u8 textY);
 void StartMessageTextById(MessageWindow *window, s32 textId);
 void RestartMessageWithText(MessageWindow *window, u16 *text);
 
-void SetMessageWindowPalette(MessageWindow *window, s32 useFirst);
+void SetMessageWindowPalette(MessageWindow *window, BOOL useFirst);
 
 struct MessageWindowParams {
     /* 0x00 */ s32 mBgNumber;
@@ -125,14 +125,14 @@ public:
     void DeleteObjects(MessageWindowObject *object);
     void SetHighlightColors(s32 kind);
     void PrintNewline();
-    void PrintGlyph(s32 code, s32 keepPen);
+    void PrintGlyph(s32 code, BOOL keepPen);
     void RestartWithTextId(s32 textId);
     void StartText(u16 *text);
-    void ShowObject(s32 kind, s32 x, s32 y, s32 shouldReuse);
+    void ShowObject(s32 kind, s32 x, s32 y, BOOL shouldReuse);
     MessageWindowObject *CreateObject(s32 kind, s32 x, s32 y);
     void LoadIconFile(s32 kind);
     void LoadStyle();
-    void ReleaseVram(s32 shouldFree);
+    void ReleaseVram(BOOL shouldFree);
     void InitTextVram(s32 width, s32 height);
     void ResetFlagsAndArgs();
     void InitWindow(MessageWindowParams *params);

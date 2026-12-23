@@ -101,7 +101,7 @@ void DrawAllObjs(ObjMgrBase *mgr) {
         }
     }
     DC_FlushRange(&mgr->mOamBuffer, 0x400);
-    mgr->QueueOamLoad((s32) mgr->mOamBuffer, 0x400);
+    mgr->QueueOamLoad(mgr->mOamBuffer, 0x400);
 }
 
 ObjEntry *TakeOamEntry(ObjMgrBase *mgr) {

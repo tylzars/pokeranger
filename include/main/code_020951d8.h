@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02092d04.h"
 
-void SetYakumonoEffectsHidden(YakumonoCommandRunner *commands, s32 hidden);
+void SetYakumonoEffectsHidden(YakumonoCommandRunner *commands, BOOL hidden);
 void StartYakumonoCommands(YakumonoCommandRunner *commands, s32 channel, AnimChannelCommand *script,
                            Yakumono *yakumono);
 void AdvanceYakumonoCommands(YakumonoCommandRunner *commands, Yakumono *yakumono, int isControlled);
