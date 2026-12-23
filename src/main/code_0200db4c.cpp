@@ -107,7 +107,7 @@ s32 UnkStruct_02007bc4::func_0200dd70(s32 *b) {
 void UnkStruct_02007bc4::func_0200dd6c() {}
 
 s32 UnkStruct_02007bc4::func_0200dd00() {
-    Unk02040018F u = func_020567c4(&mUnk_2f8, vfunc_130());
+    Unk02040018F u = GetMapScreenPosition(&mUnk_2f8, vfunc_130());
     if (u.mUnk_00 < 8 || u.mUnk_04 < 8 || u.mUnk_00 > 248 || u.mUnk_04 > 184) {
         return 1;
     }

@@ -91,7 +91,7 @@ s32 func_020209b0(CaptureLine *a) {
                         }
                         k = data_020df688[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
                         func_020b1468(&t, l, 0, (s16) - (k << 2 >> 2));
-                        c->func_020436b8(&t);
+                        c->StartState70WithVelocity(&t);
                         s = c->vfunc_80();
                         w.x = s->x;
                         w.y = s->y;

@@ -1760,7 +1760,7 @@ s32 UnkStruct_02007bc4::func_020105f4(s32 b) {
 void Player::vfunc_14() {
     UnkStruct_02007bc4 *a = (UnkStruct_02007bc4 *) this;
     if (a->mUnk_2f8 != 0) {
-        Unk02040018F q = func_020567c4(&a->mUnk_2f8, a->vfunc_130());
+        Unk02040018F q = GetMapScreenPosition(&a->mUnk_2f8, a->vfunc_130());
         s32 x = q.mUnk_00;
         s32 y = q.mUnk_04;
         if (a->mUnk_48c == 1) {

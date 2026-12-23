@@ -54,7 +54,7 @@ void UnkStruct_020346f0::UpdateOvershootTargetAndClearCount() {
         if (func_02040868(this, &targetPos, &heading, &distance)) {
             angle = vfunc_76()->x - targetPos.x;
             deltaZ = vfunc_76()->z - targetPos.z;
-            angle = func_0204487c(FX_Atan2(angle, deltaZ));
+            angle = WrapRadians(FX_Atan2(angle, deltaZ));
             Vec3 position = targetPos;
             RestAddHeadingStep(&position, 0xa000, angle);
             mTargetX = position.x;
@@ -289,7 +289,7 @@ void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
                     }
                     heading = mHeading;
                     if (mTurnHeading != heading) {
-                        mHeading = func_0204487c(heading + func_02044728(heading, mTurnHeading, GetTurnSpeed()));
+                        mHeading = WrapRadians(heading + ComputeTurnStep(heading, mTurnHeading, GetTurnSpeed()));
                         FaceHeading();
                     }
                 }

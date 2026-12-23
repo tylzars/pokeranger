@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-BOOL func_02045998(int kind);
+BOOL HasSegmentChain(int kind);

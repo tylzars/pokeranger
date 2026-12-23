@@ -88,7 +88,7 @@ public:
     /* 48c */ struct PokemonList *mUnk_48c;
     /* 490 */ Pokemon *mUnk_490;
     /* 494 */ Pokemon *mUnk_494;
-    /* 498 */ struct Unk02044bd4 *mUnk_498;
+    /* 498 */ struct SegmentChain *mUnk_498;
     /* 49c */ s32 mUnk_49c;
     /* 4a0 */ s32 mUnk_4a0;
     /* 4a4 */ u8 pad_4a4[0x4];

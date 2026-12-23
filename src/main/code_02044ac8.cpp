@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void func_02044ac8(Unk02044bd4 *chain) {
+void FreeSegmentChain(SegmentChain *chain) {
     u32 i;
     for (i = 0; i < 3; i++) {
         SegmentChainSlot *slot = &gSegmentChainSlots[i];

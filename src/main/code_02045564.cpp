@@ -54,12 +54,12 @@ void AnimateSegmentChain(SegmentChainView *chain, s32 animKind) {
             animSet = GetSegmentAnimSet(animKind);
             setChanged = animSet != chain->mAnimSet;
             noAdvance = 0;
-            for (index = 0; index < chain->mData->mUnk_00; index++) {
+            for (index = 0; index < chain->mData->mSegmentCount; index++) {
                 if (setChanged != 0) {
                     SetSegmentAnimation(chain, animSet, index, (chain->mFlags & 2) != 0 ? 1 : noAdvance);
                 }
-                UpdateBillboardDirection((BillboardAnimator *) &chain->mUnk_214[index]);
-                AdvanceBillboardAnimator((BillboardAnimator *) &chain->mUnk_214[index]);
+                UpdateBillboardDirection((BillboardAnimator *) &chain->mSegments[index]);
+                AdvanceBillboardAnimator((BillboardAnimator *) &chain->mSegments[index]);
             }
         }
     }

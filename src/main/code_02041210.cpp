@@ -6,8 +6,8 @@
 
 int UnkStruct_020346f0::GetPlayerDistance() {
     Vec3 *position = vfunc_76();
-    Vec3 *player = func_02044934();
+    Vec3 *player = GetPlayerPosition();
     Vec3 *positionAgain = vfunc_76();
-    Vec3 *playerAgain = func_02044934();
-    return func_020446f0(position->x - player->x, positionAgain->z - playerAgain->z);
+    Vec3 *playerAgain = GetPlayerPosition();
+    return ComputeLength2D(position->x - player->x, positionAgain->z - playerAgain->z);
 }

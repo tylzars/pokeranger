@@ -139,11 +139,11 @@ void func_02094104(Yakumono *a) {
         Unk02045748 *p;
         Vec3 v = *a->vfunc_08();
         p = new Unk02045748((UnkStruct_020346f0 *) a, 119);
-        a->mUnk_4f8 = (Unk02044bd4 *) p;
-        if (a->mUnk_4f8->mUnk_00 != 0) {
-            a->mUnk_4f8->mUnk_65 |= 1;
+        a->mUnk_4f8 = (SegmentChain *) p;
+        if (a->mUnk_4f8->mData != 0) {
+            a->mUnk_4f8->mFlags |= 1;
         } else {
-            a->mUnk_4f8->mUnk_65 &= ~1;
+            a->mUnk_4f8->mFlags &= ~1;
         }
         Vec3 w = v;
         z = v.z;
@@ -161,7 +161,7 @@ void func_02094104(Yakumono *a) {
                     }
                     w.x = v.x + MUL_FIXED12_ROUNDED(s, 0x800);
                     w.z = z - (j + (i << 2)) * 0x1800;
-                    func_020450c4(a->mUnk_4f8, &w);
+                    ExtendTrailTo(a->mUnk_4f8, &w);
                 }
 
                 i--;
@@ -437,7 +437,7 @@ void func_02093698(Yakumono *a, s32 b) {
 enum Unk020935ecA { Unk020935ecA_0 = 10000 };
 
 void func_020935ec(Yakumono *a) {
-    Unk02040018F q = func_020567c4(&a->MapAccess::mUnk_00, a->vfunc_08());
+    Unk02040018F q = GetMapScreenPosition(&a->MapAccess::mUnk_00, a->vfunc_08());
     s32 x = q.mUnk_00 - 128;
     s32 y;
     if (x < 0) {

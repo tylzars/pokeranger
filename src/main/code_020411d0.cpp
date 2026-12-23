@@ -6,5 +6,5 @@
 int UnkStruct_020346f0::GetTargetDistance() {
     Vec3 *p = vfunc_76();
     Vec3 *q = vfunc_76();
-    return func_020446f0(p->x - mTargetX, q->z - mTargetZ);
+    return ComputeLength2D(p->x - mTargetX, q->z - mTargetZ);
 }

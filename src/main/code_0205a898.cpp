@@ -175,9 +175,9 @@ MapSpawnSlot *func_0205b3ec(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, 
             }
             if (o != 0) {
                 if (p->mUnk_08 == 2) {
-                    ((UnkStruct_020346f0 *) o)->func_02043198(0);
+                    ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(0);
                 } else if (p->mUnk_08 == 1) {
-                    ((UnkStruct_020346f0 *) o)->func_02043198(1);
+                    ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(1);
                 }
             }
         } else {
@@ -291,9 +291,9 @@ MapSpawnSlot *func_0205b184(MapSpawnSlot *a, MapSpawnMgr *b, CharacterSpawn *c, 
                         o->mUnk_418 |= 0x200000;
                     }
                     if ((c->mFlags & 0x10) != 0) {
-                        ((UnkStruct_020346f0 *) o)->func_02043198(0);
+                        ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(0);
                     } else if ((c->mFlags & 0x20) != 0) {
-                        ((UnkStruct_020346f0 *) o)->func_02043198(1);
+                        ((UnkStruct_020346f0 *) o)->SetIgnoresHomeArea(1);
                     }
                 }
             } else if (c->mYakumonoId != 0) {
@@ -337,7 +337,7 @@ Vec3 func_0205b12c(s32 a) {
 
 void func_0205b10c(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Map *d, s32 e) {
     b->mUnk_08.mUnk_08[c->mId].mUnk_04 = 1;
-    a->mPokemonId = func_02056650(data_020f44d0, c->mId);
+    a->mPokemonId = PickGeneListItem(gGeneList, c->mId);
 }
 
 Unk02003260A *func_0205afc8(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, Unk02040018E *d, s32 e) {
@@ -353,8 +353,8 @@ Unk02003260A *func_0205afc8(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, 
         }
         if (f != 0) {
             if (a->mUnk_0c != 0) {
-                if (func_020561bc(&b->mUnk_08, n) != 0) {
-                    a->mPokemonId = func_02056650(data_020f44d0, c->mId);
+                if (CanPickGeneListItem(&b->mUnk_08, n) != 0) {
+                    a->mPokemonId = PickGeneListItem(gGeneList, c->mId);
                     if (a->mPokemonId == 0) {
                         return 0;
                     }
@@ -440,9 +440,9 @@ Unk02003260A *func_0205ae30(MapSpawnSlot *a, s32 b, s32 c, s32 d, s32 e, Unk0204
     s.mUnk_2a = 0;
     o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, f);
     if (h == 1) {
-        ((UnkStruct_020346f0 *) o)->func_020438e0();
+        ((UnkStruct_020346f0 *) o)->SetState21();
     } else if (h == 2) {
-        ((UnkStruct_020346f0 *) o)->func_020438b4(func_0205b688(i));
+        ((UnkStruct_020346f0 *) o)->SetState21WithAngle(func_0205b688(i));
     }
     n = o->vfunc_1c();
     if (f->mUnk_1a38 != 0) {
@@ -474,9 +474,9 @@ Unk02003260A *func_0205ad54(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *
     s.mUnk_2a = 0;
     o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, e);
     if (g == 1) {
-        ((UnkStruct_020346f0 *) o)->func_02043890();
+        ((UnkStruct_020346f0 *) o)->SetState21WithBit6();
     } else if (g == 2) {
-        ((UnkStruct_020346f0 *) o)->func_0204386c();
+        ((UnkStruct_020346f0 *) o)->SetState21WithBit7();
     }
     n = o->vfunc_1c();
     if (e->mUnk_1a38 != 0) {
@@ -506,7 +506,7 @@ Unk02003260A *func_0205ac88(MapSpawnSlot *a, s32 b, s32 c, s32 d, Unk02040018E *
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
     o = (Unk02003260A *) new (func_020038b0(data_020f1884)) Pokemon(&s, e);
-    ((UnkStruct_020346f0 *) o)->func_0204371c(func_0205b688(g));
+    ((UnkStruct_020346f0 *) o)->StartState18WithAngle(func_0205b688(g));
     n = o->vfunc_1c();
     if (e->mUnk_1a38 != 0) {
         e->mUnk_1a38[n] = e->mUnk_1a38[n] & 1;

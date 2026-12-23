@@ -319,7 +319,7 @@ void UnkStruct_020346f0::func_02032c20(Vec3 *b) {
                 return;
             }
             mTurnHeading += 0x1ac;
-            mTurnHeading = func_0204487c(mTurnHeading);
+            mTurnHeading = WrapRadians(mTurnHeading);
             if (mTurnHeading >= 0) {
                 d = data_020df688[(((mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
@@ -474,7 +474,7 @@ void UnkStruct_020346f0::func_02032854(Vec3 *b) {
                     b->y = b->y + 0x800;
                 }
             }
-            Unk02040018F c = func_020567c4(&mUnk_2f8, vfunc_76());
+            Unk02040018F c = GetMapScreenPosition(&mUnk_2f8, vfunc_76());
             if (c.mUnk_00 < 32 || c.mUnk_00 > 224 || c.mUnk_04 < 52 || c.mUnk_04 > 160) {
                 e = GetFocusPosition(this);
                 f = e;
@@ -588,7 +588,7 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
             mStep = 11;
         case 11:
             if (mKind == 0) {
-                h = func_02044934();
+                h = GetPlayerPosition();
                 mTargetX = h->x;
                 mTargetY = h->y;
                 mTargetZ = h->z;
@@ -670,7 +670,7 @@ void UnkStruct_020346f0::func_02032380(Vec3 *b) {
         case 10:
             g = (mRecord->mBodyRadius << 10) + 0x2000;
             if (mKind == 0) {
-                h = func_02044934();
+                h = GetPlayerPosition();
                 mTargetX = h->x;
                 mTargetY = h->y;
                 mTargetZ = h->z;
@@ -721,10 +721,10 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
         case 0:
             func_020426a4();
             if (mKind == 0) {
-                j = vfunc_76()->x - func_02044934()->x;
-                k = vfunc_76()->z - func_02044934()->z;
-                c = func_0204487c(FX_Atan2(j, k));
-                h = *func_02044934();
+                j = vfunc_76()->x - GetPlayerPosition()->x;
+                k = vfunc_76()->z - GetPlayerPosition()->z;
+                c = WrapRadians(FX_Atan2(j, k));
+                h = *GetPlayerPosition();
                 func_020b144c(&f, &h);
                 if (c >= 0) {
                     m = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -805,7 +805,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                     func_020b144c(&e, &i);
                     j = vfunc_76()->x - e.x;
                     k = vfunc_76()->z - e.z;
-                    c = func_0204487c(FX_Atan2(j, k));
+                    c = WrapRadians(FX_Atan2(j, k));
                 }
                 func_020b144c(&f, &e);
                 if (c >= 0) {

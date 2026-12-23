@@ -185,7 +185,7 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
             if (b->x != 0 || b->z != 0) {
                 if (vfunc_76()->y == 0) {
                     s32 d = FX_Atan2(b->x, b->z);
-                    d = func_0204487c(d + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
+                    d = WrapRadians(d + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
                     s32 e = func_02044ab4(0x400);
                     Vec3 *f = vfunc_76();
                     Vec3 g;
@@ -242,7 +242,7 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
     if (d != 0 && (c & 7) == 0) {
         if (b->x != 0 || b->z != 0) {
             s32 f = FX_Atan2(b->x, b->z);
-            f = func_0204487c(f + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
+            f = WrapRadians(f + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
             s32 g = func_02044ab4(0x800);
             Vec3 *h = vfunc_76();
             Vec3 i;
@@ -375,7 +375,7 @@ void UnkStruct_020346f0::func_0203d758() {
             g.x = d;
             g.y = e;
             g.z = f;
-            h = func_0204487c(mUnk_5ec + b * (0x6488 / mUnk_5f0));
+            h = WrapRadians(mUnk_5ec + b * (0x6488 / mUnk_5f0));
             s32 i;
             if (h >= 0) {
                 i = data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -392,7 +392,7 @@ void UnkStruct_020346f0::func_0203d758() {
             SetEffectPos(j, &g);
         }
     }
-    mUnk_5ec = func_0204487c(mUnk_5ec + 0x8e);
+    mUnk_5ec = WrapRadians(mUnk_5ec + 0x8e);
 }
 
 void UnkStruct_020346f0::func_0203d708(Vec3 *b) {

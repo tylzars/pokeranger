@@ -34,21 +34,21 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                     switch (i) {
                         case 0:
                             angle = GetPlayerHeading();
-                            heading = func_0204487c(angle + 0x3244 + func_02044aa0(0xc91));
+                            heading = WrapRadians(angle + 0x3244 + func_02044aa0(0xc91));
                             break;
                         case 1:
-                            heading = func_0204487c(GetPlayerHeading() + 0x4b66);
+                            heading = WrapRadians(GetPlayerHeading() + 0x4b66);
                             break;
                         case 2:
-                            heading = func_0204487c(GetPlayerHeading() + 0x1922);
+                            heading = WrapRadians(GetPlayerHeading() + 0x1922);
                             break;
                         case 3:
                             angle = GetPlayerHeading();
-                            heading = func_0204487c(angle + 0x3244 + func_02044aa0(0x1922));
+                            heading = WrapRadians(angle + 0x3244 + func_02044aa0(0x1922));
                             break;
                     }
-                    goal = *func_02044934();
-                    length = (func_02043d84() >> 9) * 2;
+                    goal = *GetPlayerPosition();
+                    length = (GetNearDistance() >> 9) * 2;
                     if (heading >= 0) {
                         sine = sineTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
@@ -84,10 +84,10 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                     mTargetY = targetPos.y;
                     mTargetZ = targetPos.z;
                     angle = GetTargetHeading();
-                    heading = func_0204487c(angle + 0x3244 + func_02044aa0(0xc91));
+                    heading = WrapRadians(angle + 0x3244 + func_02044aa0(0xc91));
                     target = (Vec3 *) &mTargetX;
                     goal = *target;
-                    length = (func_02043d44() >> 9) * 2 / 8;
+                    length = (GetFarDistance() >> 9) * 2 / 8;
                     if (heading >= 0) {
                         sine = data_020df688[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
@@ -126,7 +126,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                 mHeading = mTurnHeading;
                 FaceHeading();
             }
-            angle = func_02044728(mHeading, mTurnHeading, 0x3243);
+            angle = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
             if (angle < 0) {
                 angle = -angle;
             }
@@ -143,11 +143,11 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                 }
             }
             if (AdvanceMove(move, GetRunSpeed()) != 0 || i != 0) {
-                mTurnHeading = func_0204487c(mTurnHeading + 0x3244);
+                mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                 mStep = 3;
             } else if (mStateTimer == 0) {
                 if (mUnk_623 != 0 || vfunc_76()->y == 0) {
-                    mTurnHeading = func_0204487c(mTurnHeading + 0x3244);
+                    mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                     mStep = 3;
                 }
             }
@@ -159,7 +159,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                 mHeading = mTurnHeading;
                 FaceHeading();
             }
-            angle = func_02044728(mHeading, mTurnHeading, 0x3243);
+            angle = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
             if (angle < 0) {
                 angle = -angle;
             }
@@ -169,9 +169,9 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             }
             break;
         case 10:
-            heading = func_0204487c(mTurnHeading + 0x3244);
+            heading = WrapRadians(mTurnHeading + 0x3244);
             TurnTowardHeading(heading);
-            angle = func_02044728(mHeading, heading, 0x3243);
+            angle = ComputeTurnStep(mHeading, heading, 0x3243);
             if (angle < 0) {
                 angle = -angle;
             }
@@ -184,7 +184,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
         case 11:
             AdvanceMove(move, GetRunSpeed());
             if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
-                heading = func_0204487c(mHeading + 0x3244);
+                heading = WrapRadians(mHeading + 0x3244);
                 mHeading = heading;
                 SetState(2);
             }

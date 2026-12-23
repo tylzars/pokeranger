@@ -107,13 +107,13 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            p = func_02044934();
+            p = GetPlayerPosition();
             mTargetX = p->x;
             mTargetY = p->y;
             mTargetZ = p->z;
             AdvanceMove(b, GetRunSpeed());
             if (mStateTimer == 0 ||
-                (GetHomeDistance() > GetHomeAreaExtent() && GetPlayerDistance() > func_02043d44())) {
+                (GetHomeDistance() > GetHomeAreaExtent() && GetPlayerDistance() > GetFarDistance())) {
                 k = mNoActionTimer;
                 if (k < 240) {
                     mNoActionTimer = 240;
@@ -175,12 +175,12 @@ void UnkStruct_020346f0::func_0203007c(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            p = func_02044934();
+            p = GetPlayerPosition();
             mTargetX = p->x;
             mTargetY = p->y;
             mTargetZ = p->z;
             AdvanceMove(b, GetRunSpeed());
-            if (GetPlayerDistance() > func_02043d44() || mStateTimer == 0) {
+            if (GetPlayerDistance() > GetFarDistance() || mStateTimer == 0) {
                 SetState(2);
             }
             break;
@@ -363,15 +363,15 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
                 }
             }
             if (mUnk_498 != 0) {
-                for (i = 0; i < mUnk_498->mUnk_00->mUnk_00; i++) {
-                    p = func_02044b28(mUnk_498, i);
+                for (i = 0; i < mUnk_498->mData->mSegmentCount; i++) {
+                    p = GetSegmentPosition(mUnk_498, i);
                     if (p->y > 0) {
-                        if (mUnk_498->mUnk_00 != 0 && i <= mUnk_498->mUnk_00->mUnk_00) {
-                            mUnk_498->mUnk_214[i].mUnk_00->mUnk_84 &= ~1;
+                        if (mUnk_498->mData != 0 && i <= mUnk_498->mData->mSegmentCount) {
+                            mUnk_498->mSegments[i].mBillboard->mUnk_84 &= ~1;
                         }
                     } else {
-                        if (mUnk_498->mUnk_00 != 0 && i <= mUnk_498->mUnk_00->mUnk_00) {
-                            mUnk_498->mUnk_214[i].mUnk_00->mUnk_84 |= 1;
+                        if (mUnk_498->mData != 0 && i <= mUnk_498->mData->mSegmentCount) {
+                            mUnk_498->mSegments[i].mBillboard->mUnk_84 |= 1;
                         }
                         if (n == 0 && (mUpdateFrames & 15) == 0) {
                             n = 1;
@@ -412,12 +412,12 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
         case 3:
             mVelocityY += mUnk_604;
             b->y = mVelocityY;
-            for (i = n; i < mUnk_498->mUnk_00->mUnk_00; i++) {
-                p = func_02044b28(mUnk_498, i);
+            for (i = n; i < mUnk_498->mData->mSegmentCount; i++) {
+                p = GetSegmentPosition(mUnk_498, i);
                 if (p->y > 0) {
                     f = 1;
-                    if (mUnk_498->mUnk_00 != 0 && i <= mUnk_498->mUnk_00->mUnk_00) {
-                        mUnk_498->mUnk_214[i].mUnk_00->mUnk_84 &= ~1;
+                    if (mUnk_498->mData != 0 && i <= mUnk_498->mData->mSegmentCount) {
+                        mUnk_498->mSegments[i].mBillboard->mUnk_84 &= ~1;
                     }
                     if (n == 0 && (mUpdateFrames & 15) == 0) {
                         n = 1;
@@ -427,8 +427,8 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
                         SpawnEffectPairAt(&w);
                     }
                 } else {
-                    if (mUnk_498->mUnk_00 != 0 && i <= mUnk_498->mUnk_00->mUnk_00) {
-                        mUnk_498->mUnk_214[i].mUnk_00->mUnk_84 |= 1;
+                    if (mUnk_498->mData != 0 && i <= mUnk_498->mData->mSegmentCount) {
+                        mUnk_498->mSegments[i].mBillboard->mUnk_84 |= 1;
                     }
                 }
             }
@@ -518,7 +518,7 @@ void UnkStruct_020346f0::func_0202f714(Vec3 *b) {
     }
     if (GetSightAction() == 35) {
         if (mKind == 0) {
-            Vec3 *p = func_02044934();
+            Vec3 *p = GetPlayerPosition();
             mTargetX = p->x;
             mTargetY = p->y;
             mTargetZ = p->z;

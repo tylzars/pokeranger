@@ -206,7 +206,7 @@ s32 Yakumono::func_02003e88(s32 a) {
 void Yakumono::vfunc_14() {
     Unk02040018F *b;
     if (MapAccess::mUnk_00 != 0) {
-        Unk02040018F u = func_020567c4(&this->MapAccess::mUnk_00, vfunc_08());
+        Unk02040018F u = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
         s32 x = u.mUnk_00;
         b = (Unk02040018F *) (&u);
         s32 y = b->mUnk_04;
@@ -321,7 +321,7 @@ void func_02091574(Yakumono *a, s32 b) {
     if (b == 1) {
         func_02091a38(a, 0);
         if (a->mUnk_4f8 != 0) {
-            a->mUnk_4f8->mUnk_65 &= ~4;
+            a->mUnk_4f8->mFlags &= ~4;
         }
     } else if (b == 2) {
         func_02091a38(a, 1);
@@ -377,12 +377,12 @@ void func_02091574(Yakumono *a, s32 b) {
     } else if (b == 17) {
         func_02091a38(a, 13);
         if (a->mUnk_4f8 != 0) {
-            a->mUnk_4f8->mUnk_65 |= 4;
+            a->mUnk_4f8->mFlags |= 4;
         }
     } else if (b == 18) {
         func_02091a38(a, 14);
         if (a->mUnk_4f8 != 0) {
-            a->mUnk_4f8->mUnk_65 &= ~4;
+            a->mUnk_4f8->mFlags &= ~4;
         }
     } else if (b == 23) {
         func_0209193c(a, 0);

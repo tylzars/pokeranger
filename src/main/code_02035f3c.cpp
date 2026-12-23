@@ -32,7 +32,7 @@ enum Unk02036684A { Unk02036684A_0, Unk02036684A_1 };
 void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
     Vec3 v;
     s32 c = 0;
-    if (mNoActionTimer == 0 && GetPlayerDistance() < func_02043d84()) {
+    if (mNoActionTimer == 0 && GetPlayerDistance() < GetNearDistance()) {
         c = 1;
     } else if (func_020043d8() != 0) {
         if (mUnk_2f8->mUnk_1a2a != 0) {
@@ -48,7 +48,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
         if (mUnk_6f4 == 0) {
             if ((mUnk_4a8 & 0x40) != 0) {
                 mVelocityY = 0;
-                Vec3 *p = func_02044934();
+                Vec3 *p = GetPlayerPosition();
                 mTargetX = p->x;
                 mTargetY = p->y;
                 mTargetZ = p->z;
@@ -58,7 +58,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                 SetState(15);
             } else if ((mUnk_4a8 & 0x80) != 0) {
                 mVelocityY = 0;
-                Vec3 *p = func_02044934();
+                Vec3 *p = GetPlayerPosition();
                 mTargetX = p->x;
                 mTargetY = p->y;
                 mTargetZ = p->z;
@@ -73,7 +73,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                 mUnk_4fc[0].func_v2(46);
                 SetState(15);
             } else {
-                s32 d = func_0204487c(GetPlayerHeading() + 0x3244);
+                s32 d = WrapRadians(GetPlayerHeading() + 0x3244);
                 Vec3 w = *vfunc_76();
                 w.x = w.x - (d >= 0 ? data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
                                     : -data_020df688[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2]);
@@ -412,12 +412,12 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
             }
         }
         m2 = i * 12;
-        v5[i] = func_020446f0(func_02044934()->x - v1[i].x, func_02044934()->z - v1[i].z);
+        v5[i] = ComputeLength2D(GetPlayerPosition()->x - v1[i].x, GetPlayerPosition()->z - v1[i].z);
         v6[i] = z1;
         if (c == 0) {
             d1 = v1[i].x - vfunc_76()->x;
             d2 = v1[i].z - vfunc_76()->z;
-            e = func_0204487c(FX_Atan2(d1, d2));
+            e = WrapRadians(FX_Atan2(d1, d2));
             d1 = (-(e >= 0 ? data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2]
                            : -data_020df688[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2])) /
                  2;

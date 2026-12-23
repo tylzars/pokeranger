@@ -2349,7 +2349,7 @@ static inline Party *func_ov002_02108254_inline3(u32 b) {
     return &gGameData->mParties[b];
 }
 
-s32 ModeField::func_ov002_02108254(s32 b, Unk02056854B *c, Unk02040018E *d, s32 e, s32 f) {
+s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Unk02040018E *d, s32 e, s32 f) {
     s32 i;
     s32 n;
     s32 r;
@@ -4132,7 +4132,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
     s32 g;
     s32 h;
     s32 i;
-    Unk02056854B *record;
+    MapRecord *record;
 
     if (a->mUnk_10 != 0 && a->mUnk_11 == 0) {
         a->func_ov002_02100084();
@@ -4461,8 +4461,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                                 func_ov002_02108994(
                                     a->mUnk_0c,
                                     func_02050244(a->mUnk_1c,
-                                                  func_0205687c(a->mUnk_1cD->mUnk_04,
-                                                                func_0205689c(a->mUnk_1cD->mUnk_04, a->mUnk_6c))),
+                                                  GetMapRecord(a->mUnk_1cD->mUnk_04,
+                                                               FindMapRecordIndex(a->mUnk_1cD->mUnk_04, a->mUnk_6c))),
                                     1, 1);
                             }
                             a->mUnk_08 = 0;
@@ -5307,7 +5307,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         case 46: {
             s32 n;
             Unk0204efa8E v4;
-            Unk02056854B *rec;
+            MapRecord *rec;
             a->func_ov002_020fb854(0);
             n = gMissionState->mMissionId;
             if (n >= 0x1000) {
@@ -5326,17 +5326,17 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     a->mUnk_1c = func_02047814(data_020f44bc, (Unk0204efa8A *) &v4, 0);
                 }
                 if (a->mUnk_a4 != 0) {
-                    a->mUnk_a0 = func_02056854((Unk02056854A *) a->mUnk_1cD->mUnk_04);
+                    a->mUnk_a0 = LookupMapRecordIndex((Unk02056854A *) a->mUnk_1cD->mUnk_04);
                 } else {
-                    a->mUnk_a0 = func_0205689c(a->mUnk_1cD->mUnk_04, a->mUnk_6c);
+                    a->mUnk_a0 = FindMapRecordIndex(a->mUnk_1cD->mUnk_04, a->mUnk_6c);
                 }
-                record = func_0205687c(a->mUnk_1cD->mUnk_04, a->mUnk_a0);
+                record = GetMapRecord(a->mUnk_1cD->mUnk_04, a->mUnk_a0);
             } else if (a->mUnk_a0 != -1) {
                 v4.mUnk_00 = func_ov002_02108820(a->mUnk_9cB);
                 if (a->mUnk_1c == 0) {
                     a->mUnk_1c = func_02047814(data_020f44bc, (Unk0204efa8A *) &v4, 0);
                 }
-                record = func_0205687c(a->mUnk_1cD->mUnk_04, a->mUnk_a0);
+                record = GetMapRecord(a->mUnk_1cD->mUnk_04, a->mUnk_a0);
             }
             if (a->mUnk_1c != 0) {
                 func_0204f5b4(a->mUnk_1cB);
@@ -5444,7 +5444,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             if (func_ov002_021001a4_inline12(a->mUnk_1cD) == 127) {
-                Vec3 v = func_02050244(a->mUnk_1c, func_0205687c(a->mUnk_1cD->mUnk_04, a->mUnk_a0));
+                Vec3 v = func_02050244(a->mUnk_1c, GetMapRecord(a->mUnk_1cD->mUnk_04, a->mUnk_a0));
                 UnkStruct_02007bc4 *q = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), 0);
                 if (a->mUnk_a0 == 2) {
                     v.x += 0xa0000;
@@ -8563,7 +8563,7 @@ static inline void func_ov002_020fe284_inline2(Party *g, const Vec3 &v) {
     g->mUnk_10.z = v.z;
 }
 
-s32 Unk020fb90c::func_ov002_020fe284(Unk02056854B *a, MapSnatch *b) {
+s32 Unk020fb90c::func_ov002_020fe284(MapRecord *a, MapSnatch *b) {
     if (mUnk_a4B != 0) {
         UnkStruct_02007bc4 *r6 = GetMemberCharacter(&gGameData->mParties[mUnk_0c], 0);
         if (r6 == 0) {
@@ -8816,7 +8816,7 @@ Vec3 Unk02040018E::func_ov002_020fdbd0(Vec3 *b) {
         n = 0;
     }
     for (i = 1; i < n; i++) {
-        Unk02056854B *r = func_0205687c((u8 *) this + 4, i);
+        MapRecord *r = GetMapRecord((u8 *) this + 4, i);
         if (r->mUnk_0d != 0) {
             Vec3 p = func_02050244(this, r);
             d = p.x - b->x;
@@ -10129,7 +10129,7 @@ void Unk020fb90c::func_ov002_020fbaf8(s32 b) {
 }
 
 void Unk020fb90c::func_ov002_020fbaa8(s32 b) {
-    s32 r = func_02056634(data_020f44d0, b);
+    s32 r = GetGeneScore(gGeneList, b);
     func_02070700(data_020f4724, data_020f398c->mUnk_00[b].mUnk_00->mUnk_22, r);
     mUnk_610 += r;
     mUnk_614 += 1;

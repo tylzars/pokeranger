@@ -578,11 +578,11 @@ s32 ScriptThread::func_0209bc7c(s32) {
     {
         switch (x) {
             case 0:
-                ((UnkStruct_020346f0 *) o)->func_02043764(func_0209c084(mUnk_34[mStackTop--] & 7));
+                ((UnkStruct_020346f0 *) o)->StartState18Ahead(func_0209c084(mUnk_34[mStackTop--] & 7));
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 1:
-                ((UnkStruct_020346f0 *) o)->func_02043708();
+                ((UnkStruct_020346f0 *) o)->SetState15();
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 2:
@@ -625,7 +625,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 break;
             }
             case 7:
-                ((UnkStruct_020346f0 *) o)->func_02043574(mUnk_34[mStackTop--]);
+                ((UnkStruct_020346f0 *) o)->StartIndexedAction(mUnk_34[mStackTop--]);
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 8:

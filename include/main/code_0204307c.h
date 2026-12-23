@@ -5,15 +5,15 @@
 #include "main/code_02003260.h"
 #include "main/code_0203f27c.h"
 
-int func_020446f0(int a, int b);
-int func_02044728(int a, int b, int c);
-Vec3 func_020447c0(s32 a);
+int ComputeLength2D(int sideX, int sideZ);
+int ComputeTurnStep(int fromAngle, int toAngle, int maxStep);
+Vec3 GetAngleVector(s32 angle);
 
 extern s32 data_020e6958[];
 
 s32 func_02044844(s32 a);
 int func_02044854(int a);
 
-s32 func_02043364(s32 a);
+s32 RemapKind(s32 kind);
 
 s32 func_02044678(Vec3 *a, s32 b);

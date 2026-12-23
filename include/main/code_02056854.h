@@ -9,7 +9,7 @@ struct Unk02056854A {
 
 struct Unk02096248F;
 
-struct Unk02056854B {
+struct MapRecord {
     /* 00 */ char *mName;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
@@ -26,6 +26,6 @@ struct Unk02056854B {
     /* 14 */ Unk02096248F *mUnk_14;
 };
 
-s32 func_02056854(Unk02056854A *object);
-Unk02056854B *func_0205687c(void *object, s32 index);
-s32 func_0205689c(void *object, const char *name);
+s32 LookupMapRecordIndex(Unk02056854A *object);
+MapRecord *GetMapRecord(void *object, s32 index);
+s32 FindMapRecordIndex(void *object, const char *name);

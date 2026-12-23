@@ -22,7 +22,7 @@ u16 UnkStruct_020346f0::AdvancePlainMove(Vec3 *move, int speed) {
     if (distance < speed * 2) {
         nextState = GetRestState();
     } else {
-        int e = func_02044728(mHeading, mTargetHeading, 0x3243);
+        int e = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
         if (e < 0) {
             e = -e;
         }

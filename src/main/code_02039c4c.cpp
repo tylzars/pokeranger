@@ -41,7 +41,7 @@ u16 UnkStruct_020346f0::AdvanceZigzagMove(Vec3 *move, int speed) {
                 nextState = GetRestState();
             }
         } else {
-            mHeading = func_0204487c(mTargetHeading + mUnk_6e4[0]);
+            mHeading = WrapRadians(mTargetHeading + mUnk_6e4[0]);
             FaceHeading();
             AddHeadingStep(move, speed, mHeading);
             if (distance < speed * 8) {

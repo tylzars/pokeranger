@@ -377,7 +377,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mHeading = a->mUnk_5f4;
     a->FaceHeading();
     if (a->mUnk_498 != 0) {
-        func_02044efc(a->mUnk_498, &v);
+        LayOutStartTrail(a->mUnk_498, &v);
     }
     switch (a->mKind) {
         case 0:
@@ -471,7 +471,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
 }
 
 Pokemon::~Pokemon() {
-    Unk02044bd4 *p;
+    SegmentChain *p;
     if (mUnk_48c != 0) {
         FreeStaggerNumber(mUnk_48c, (u32) mUnk_4b4);
         if (mUnk_48c != 0) {
@@ -490,8 +490,8 @@ Pokemon::~Pokemon() {
     p = mUnk_498;
     if (p != 0) {
         if (p != 0) {
-            func_020456cc(p);
-            func_02044ac8(p);
+            ReleaseSegmentChain(p);
+            FreeSegmentChain(p);
         }
     }
 }
@@ -558,26 +558,26 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
             }
             break;
     }
-    if (func_02045998(a->vfunc_4()) != 0) {
+    if (HasSegmentChain(a->vfunc_4()) != 0) {
         if (a->mUnk_498 == 0) {
             q = new Unk02045748(a, 0);
-            a->mUnk_498 = (Unk02044bd4 *) q;
+            a->mUnk_498 = (SegmentChain *) q;
         }
-        if (a->mUnk_498->mUnk_00 != 0) {
-            a->mUnk_498->mUnk_65 |= 1;
+        if (a->mUnk_498->mData != 0) {
+            a->mUnk_498->mFlags |= 1;
         } else {
-            a->mUnk_498->mUnk_65 &= ~1;
+            a->mUnk_498->mFlags &= ~1;
         }
-        for (i = 0; i < ((const Unk02044bd4 *) a->mUnk_498)->mUnk_00->mUnk_00; i++) {
+        for (i = 0; i < ((const SegmentChain *) a->mUnk_498)->mData->mSegmentCount; i++) {
             if (a->mMoveKind == 30) {
-                Unk02044bd4 *m = a->mUnk_498;
-                if (m->mUnk_00 != 0 && i <= m->mUnk_00->mUnk_00) {
-                    m->mUnk_214[i].mUnk_00->mUnk_84 |= 1;
+                SegmentChain *m = a->mUnk_498;
+                if (m->mData != 0 && i <= m->mData->mSegmentCount) {
+                    m->mSegments[i].mBillboard->mUnk_84 |= 1;
                 }
             } else {
-                Unk02044bd4 *m = a->mUnk_498;
-                if (m->mUnk_00 != 0 && i <= m->mUnk_00->mUnk_00) {
-                    m->mUnk_214[i].mUnk_00->mUnk_84 &= ~1;
+                SegmentChain *m = a->mUnk_498;
+                if (m->mData != 0 && i <= m->mData->mSegmentCount) {
+                    m->mSegments[i].mBillboard->mUnk_84 &= ~1;
                 }
             }
         }

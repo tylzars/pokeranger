@@ -4,10 +4,10 @@
 
 #pragma thumb on
 
-s32 func_0205689c(void *object, const char *name) {
+s32 FindMapRecordIndex(void *object, const char *name) {
     Unk0201b854G *table = *(Unk0201b854G **) ((u8 *) object + 0x350);
     if (table != NULL) {
-        Unk02056854B *record = table->mUnk_14;
+        MapRecord *record = table->mUnk_14;
         if (record != NULL) {
             u32 i;
             u32 count;
@@ -24,10 +24,10 @@ s32 func_0205689c(void *object, const char *name) {
     return 0;
 }
 
-Unk02056854B *func_0205687c(void *object, s32 index) {
+MapRecord *GetMapRecord(void *object, s32 index) {
     Unk0201b854G *table = *(Unk0201b854G **) ((u8 *) object + 0x350);
     if (table != NULL) {
-        Unk02056854B *records = table->mUnk_14;
+        MapRecord *records = table->mUnk_14;
         if (records != NULL) {
             return &records[index];
         }
@@ -36,7 +36,7 @@ Unk02056854B *func_0205687c(void *object, s32 index) {
 }
 
 // Fixed record index for four map values.
-s32 func_02056854(Unk02056854A *object) {
+s32 LookupMapRecordIndex(Unk02056854A *object) {
     s32 value = object->mUnk_04;
     if (value == 87) {
         return 11;

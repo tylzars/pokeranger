@@ -7,13 +7,13 @@
 int UnkStruct_020346f0::GetPointDistance(Vec3 *point) {
     Vec3 *forX = vfunc_76();
     Vec3 *forZ = vfunc_76();
-    return func_020446f0(forX->x - point->x, forZ->z - point->z);
+    return ComputeLength2D(forX->x - point->x, forZ->z - point->z);
 }
 
 int UnkStruct_020346f0::GetHomeDistance() {
     Vec3 *forX = vfunc_76();
     Vec3 *forZ = vfunc_76();
-    return func_020446f0(forX->x - mHomePosition.x, forZ->z - mHomePosition.z);
+    return ComputeLength2D(forX->x - mHomePosition.x, forZ->z - mHomePosition.z);
 }
 
 int UnkStruct_020346f0::IsInHomeArea(Vec3 *point) {

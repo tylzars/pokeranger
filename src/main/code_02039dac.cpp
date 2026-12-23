@@ -36,7 +36,7 @@ u16 UnkStruct_020346f0::AdvanceWeaveMove(Vec3 *move, int speed) {
         } else {
             k = -data_020df688[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        AddHeadingStep(move, speed, func_0204487c(v + k));
+        AddHeadingStep(move, speed, WrapRadians(v + k));
         if (distance < speed * 16) {
             nextState = GetRestState();
         }

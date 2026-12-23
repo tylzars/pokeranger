@@ -98,8 +98,8 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
     }
     if (mUnk_6d3 != 0 && mUnk_6d2 == 0) {
         mTargetHeading = GetTargetHeading();
-        s32 h = func_02044728(mHeading, mTargetHeading, e);
-        h = func_0204487c(h + mHeading);
+        s32 h = ComputeTurnStep(mHeading, mTargetHeading, e);
+        h = WrapRadians(h + mHeading);
         mHeading = h;
         if (mUnk_6e0 == 0) {
             FaceHeading();

@@ -33,8 +33,8 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
             if (infoKind == 2) {
                 r = other->vfunc_76();
                 s = other->vfunc_76();
-                distance = func_020446f0(r->x - mHomePosition.x, s->z - mHomePosition.z);
-                if (distance > func_02043d84() && distance < maxDistance) {
+                distance = ComputeLength2D(r->x - mHomePosition.x, s->z - mHomePosition.z);
+                if (distance > GetNearDistance() && distance < maxDistance) {
                     candidates[count++] = other;
                     if (count >= 10) {
                         break;

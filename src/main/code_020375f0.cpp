@@ -49,13 +49,13 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
             value = 3;
         }
     }
-    heading = func_0204487c(func_02044844(value));
+    heading = WrapRadians(func_02044844(value));
     if (value == 0 || value == 2) {
         mEffectHeading = heading - 0x429;
     } else {
         mEffectHeading = heading + 0x429;
     }
-    Vec3 velocity = func_020447c0(mEffectHeading);
+    Vec3 velocity = GetAngleVector(mEffectHeading);
     Vec3 position;
     Vec3 raisedPos;
     Vec3 facingPos;

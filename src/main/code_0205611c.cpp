@@ -23,7 +23,7 @@
 
 #pragma thumb on
 
-Unk02048accD *data_020f44d0;
+GeneList *gGeneList;
 
 s32 func_020567b8(Unk02040018E **a, s32 b) {
     return func_0205008c(*a, b);
@@ -51,7 +51,7 @@ u32 func_02056768(Unk02040018E **a) {
     return 0x7fff;
 }
 
-Vec3 func_0205675c(Unk02040018E **map, s32 unused) {
+Vec3 GetMapRecordOrCenter(Unk02040018E **map, s32 unused) {
     return func_0204fd64(*map);
 }
 
@@ -63,7 +63,7 @@ static inline BOOL IsGeneListFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-Unk02048accD::Unk02048accD() {
+GeneList::GeneList() {
     CompressibleFile f;
     DataFile g;
     u32 n;
@@ -71,7 +71,7 @@ Unk02048accD::Unk02048accD() {
     mUnk_00.mUnk_00 = 7;
     mUnk_00.mUnk_04 = 7;
     mUnk_08 = 0;
-    data_020f44d0 = this;
+    gGeneList = this;
     InitAndOpenFile(&f, "map/gene_csv");
     mUnk_08 = (u8 *) func_020b20e8(GetFileDataSize(&f) * (this != 0 ? 1 : 1));
     ReadFileData(&f, mUnk_08, 0);
@@ -87,14 +87,14 @@ Unk02048accD::Unk02048accD() {
     }
 }
 
-Unk02048accD::~Unk02048accD() {
-    data_020f44d0 = NULL;
+GeneList::~GeneList() {
+    gGeneList = NULL;
     if (mUnk_08 != NULL) {
         func_020b20b0(mUnk_08);
     }
 }
 
-u32 func_02056650(Unk02048accD *list, s32 row) {
+u32 PickGeneListItem(GeneList *list, s32 row) {
     s32 total = 0;
     s32 roll;
     Unk02048accK *entry = &list->mUnk_0c[row];
@@ -117,7 +117,7 @@ u32 func_02056650(Unk02048accD *list, s32 row) {
     return 0;
 }
 
-u32 func_02056634(Unk02048accD *list, u32 geneId) {
+u32 GetGeneScore(GeneList *list, u32 geneId) {
     Unk02048accL *entry = list->mUnk_10;
     if (entry != NULL) {
         while (entry->mUnk_00 != 0) {
@@ -130,7 +130,7 @@ u32 func_02056634(Unk02048accD *list, u32 geneId) {
     return 0;
 }
 
-Unk02059db8I *func_0205658c(Unk02059db8I *geneState) {
+Unk02059db8I *InitGeneConditions(Unk02059db8I *geneState) {
     s32 i;
     geneState->mUnk_00 = 0;
     for (i = 0; i < 36; i++) {
@@ -151,7 +151,7 @@ Unk02059db8I *func_0205658c(Unk02059db8I *geneState) {
     return geneState;
 }
 
-void func_02056588(Unk02059db8I *geneState) {}
+void NopGeneConditions(Unk02059db8I *geneState) {}
 
 s32 func_02056584() {
     return 0;
@@ -165,7 +165,7 @@ s32 func_0205657c() {
     return 0;
 }
 
-void func_020561ec(Unk02059db8I *geneState, Map *map) {
+void AdvanceGeneConditions(Unk02059db8I *geneState, Map *map) {
     Unk02048accK *row;
     s32 activated = 0;
     s32 anyBlocked = 0;
@@ -177,7 +177,7 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
         Unk02059db8K *e = &geneState->mUnk_08[i];
         if (e->mUnk_04 != 0 && e->mUnk_00 == 0 && e->mUnk_03 == 0) {
             s32 k = 1;
-            row = &data_020f44d0->mUnk_0c[i];
+            row = &gGeneList->mUnk_0c[i];
             if (row->mUnk_0a != 0 && e->mUnk_05 == 0) {
                 k = 0;
             }
@@ -246,10 +246,10 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
         for (slot = 0; slot < 36; slot++) {
             Unk02059db8K *e = &geneState->mUnk_08[slot];
             if (e->mUnk_01 != 0) {
-                row = &data_020f44d0->mUnk_0c[slot];
+                row = &gGeneList->mUnk_0c[slot];
                 if (row->mUnk_22 != 0) {
                     for (s32 m = 0; m < 36; m++) {
-                        s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
+                        s32 t = gGeneList->mUnk_0c[m].mUnk_00;
                         if (t == row->mUnk_22) {
                             geneState->mUnk_08[m].mUnk_02 = 1;
                             anyBlocked = 1;
@@ -262,7 +262,7 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
                 }
                 if (row->mUnk_26 != 0) {
                     for (s32 m = 0; m < 36; m++) {
-                        s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
+                        s32 t = gGeneList->mUnk_0c[m].mUnk_00;
                         if (t == row->mUnk_26) {
                             geneState->mUnk_08[m].mUnk_03 = 1;
                             anyBlocked = 1;
@@ -285,11 +285,11 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
             Unk02059db8K *e = &geneState->mUnk_08[j];
             if (e->mUnk_00 != 0) {
                 if (e->mUnk_02 != 0 || e->mUnk_03 != 0) {
-                    row = &data_020f44d0->mUnk_0c[j];
+                    row = &gGeneList->mUnk_0c[j];
                     if (row->mUnk_2a != 0) {
                         if (row->mUnk_22 != 0) {
                             for (s32 m = 0; m < 36; m++) {
-                                s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
+                                s32 t = gGeneList->mUnk_0c[m].mUnk_00;
                                 if (t == row->mUnk_22) {
                                     geneState->mUnk_08[m].mUnk_02 = 0;
                                 }
@@ -302,7 +302,7 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
                     if (row->mUnk_2b != 0) {
                         if (row->mUnk_26 != 0) {
                             for (s32 m = 0; m < 36; m++) {
-                                s32 t = data_020f44d0->mUnk_0c[m].mUnk_00;
+                                s32 t = gGeneList->mUnk_0c[m].mUnk_00;
                                 if (t == row->mUnk_26) {
                                     geneState->mUnk_08[m].mUnk_03 = 0;
                                 }
@@ -332,23 +332,23 @@ void func_020561ec(Unk02059db8I *geneState, Map *map) {
     }
 }
 
-BOOL func_020561bc(Unk02059db8I *geneState, s32 index) {
+BOOL CanPickGeneListItem(Unk02059db8I *geneState, s32 index) {
     if (geneState->mUnk_08[index].mUnk_00 != 0 && geneState->mUnk_08[index].mUnk_02 == 0) {
-        if (data_020f44d0->mUnk_0c[index].mUnk_08 != 0) {
+        if (gGeneList->mUnk_0c[index].mUnk_08 != 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-void func_0205611c(Unk02059db8I *geneState, Unk02003260A *object, s32 row) {
+void AddGeneConditionHits(Unk02059db8I *geneState, Unk02003260A *object, s32 row) {
     s32 kind = object->vfunc_10();
-    u32 geneId = data_020f44d0->mUnk_0c[row].mUnk_00;
+    u32 geneId = gGeneList->mUnk_0c[row].mUnk_00;
     s32 i;
     for (i = 0; i < 36; i++) {
         Unk02059db8K *entry = &geneState->mUnk_08[i];
         if (entry->mUnk_04 != 0) {
-            Unk02048accK *entryRow = &data_020f44d0->mUnk_0c[i];
+            Unk02048accK *entryRow = &gGeneList->mUnk_0c[i];
             if (entryRow->mUnk_1e == 1) {
                 u16 wanted = entryRow->mUnk_14;
                 if ((wanted != 0 && wanted == geneId) || entryRow->mUnk_16 == kind || entryRow->mUnk_18 == kind ||

@@ -262,10 +262,10 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             q = vfunc_76();
             if (q->y > 0x1a000 && func_020403d0(this) != 0) {
                 if (mUnk_498 != 0) {
-                    for (i = 0; (u32) i < ((const Unk02044bd4 *) mUnk_498)->mUnk_00->mUnk_00; i++) {
-                        Unk02044bd4 *m = mUnk_498;
-                        if (m->mUnk_00 != 0 && (u32) i <= m->mUnk_00->mUnk_00) {
-                            m->mUnk_214[i].mUnk_00->mUnk_84 |= 1;
+                    for (i = 0; (u32) i < ((const SegmentChain *) mUnk_498)->mData->mSegmentCount; i++) {
+                        SegmentChain *m = mUnk_498;
+                        if (m->mData != 0 && (u32) i <= m->mData->mSegmentCount) {
+                            m->mSegments[i].mBillboard->mUnk_84 |= 1;
                         }
                     }
                 }

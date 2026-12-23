@@ -111,9 +111,9 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
         a->mUnk_6f6 = a->mUnk_6f6 + 1;
         if (b != 0) {
             if (a->mKind == 0) {
-                Vec3 *p = func_02044934();
+                Vec3 *p = GetPlayerPosition();
                 s32 d = p->x - a->vfunc_76()->x;
-                p = func_02044934();
+                p = GetPlayerPosition();
                 s32 e = p->z - a->vfunc_76()->z;
                 s32 f = FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e));
                 if (f < 0x50000) {
@@ -484,7 +484,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     }
     u32 b = a->mUnk_4a8;
     if ((b & 2) != 0) {
-        a->func_0204307c();
+        a->ApplyCondition2();
         return;
     }
     if ((b & 0x10) != 0) {
@@ -498,7 +498,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
         s32 d = a->mFollowPoint.z;
         Vec3 *p = a->vfunc_76();
         Vec3 *q = a->vfunc_76();
-        if (func_020446f0(p->x - c, q->z - d) < 0x2000) {
+        if (ComputeLength2D(p->x - c, q->z - d) < 0x2000) {
             a->SetState((u16) a->GetRestState());
         } else {
             a->SetState(3);

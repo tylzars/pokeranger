@@ -319,11 +319,11 @@ Yakumono::~Yakumono() {
     if (mUnk_5c0 != 0) {
         FreeBillboard(data_020f1888, mUnk_5c0);
     }
-    Unk02044bd4 *p = mUnk_4f8;
+    SegmentChain *p = mUnk_4f8;
     if (p != 0) {
         if (p != 0) {
-            func_020456cc(p);
-            func_02044ac8(p);
+            ReleaseSegmentChain(p);
+            FreeSegmentChain(p);
         }
     }
     for (s32 i = 0; i < 3; i++) {
@@ -369,12 +369,12 @@ Vec3 *func_02094474(Yakumono *a) {
     if (func_020942a0(a) == 0) {
         return &a->mUnk_384;
     }
-    return func_02044bd4(a->mUnk_4f8);
+    return GetOldestTrailPoint(a->mUnk_4f8);
 }
 
 void func_0209442c(Yakumono *a, Vec3 *b) {
     if (func_020942a0(a)) {
-        func_02044fa8(a->mUnk_4f8, b);
+        ExtendTrailOldEndTo(a->mUnk_4f8, b);
     } else {
         a->func_02002474(b);
     }

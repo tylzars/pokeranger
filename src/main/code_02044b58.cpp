@@ -15,12 +15,12 @@ void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 ad
     chain->mAnimSet = animSet;
     animation = chain->mAnimations + animSet * 16 + (chain->mData->mSegmentDefs[index].mPart << 2);
     billboard = chain->mBillboards[index];
-    ResetBillboardAnimator((BillboardAnimator *) (&chain->mUnk_214[index]));
-    chain->mUnk_214[index].mUnk_00 = billboard;
-    chain->mUnk_214[index].mAnimation = animation;
+    ResetBillboardAnimator((BillboardAnimator *) (&chain->mSegments[index]));
+    chain->mSegments[index].mBillboard = billboard;
+    chain->mSegments[index].mAnimation = animation;
     if (advance != 0) {
         stepCount = func_020459a4();
-        animator = chain->mUnk_214;
+        animator = chain->mSegments;
         animator += index;
         UpdateBillboardDirection((BillboardAnimator *) animator);
         for (i = 0; i < stepCount; i++) {

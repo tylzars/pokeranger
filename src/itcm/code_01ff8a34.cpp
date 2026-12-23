@@ -196,13 +196,13 @@ Vec3 func_01ff91f0(Unk02003260A *character) {
         position.y = 0;
     }
     if (character->mUnk_2f8 != NULL) {
-        const Vec3 &mapOrigin = func_0205683c(&character->mUnk_2f8);
+        const Vec3 &mapOrigin = GetMapOrigin(&character->mUnk_2f8);
         pointX = mapOrigin.x;
         MapHeightValue originY = (MapHeightValue) mapOrigin.y;
         pointZ = mapOrigin.z;
         Vec3 corner;
         Vec3 mapSize;
-        mapSize = func_02056824(&character->mUnk_2f8);
+        mapSize = GetMapSize(&character->mUnk_2f8);
         corner.x = pointX;
         corner.y = originY;
         corner.z = pointZ;

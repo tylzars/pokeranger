@@ -19,7 +19,7 @@ void UnkStruct_020346f0::UpdateRunHalfwayState(Vec3 *step) {
     halfway.x = 0;
     switch (mStep) {
         case 0:
-            playerPos = *func_02044934();
+            playerPos = *GetPlayerPosition();
             func_020b144c(&halfway, &playerPos);
             halfway.x = (halfway.x + vfunc_76()->x) / 2;
             halfway.z = (halfway.z + vfunc_76()->z) / 2;
@@ -31,7 +31,7 @@ void UnkStruct_020346f0::UpdateRunHalfwayState(Vec3 *step) {
         case 1:
             angle = GetTargetHeading();
             TurnTowardHeading(angle);
-            angle = func_02044728(mHeading, angle, 0x3243);
+            angle = ComputeTurnStep(mHeading, angle, 0x3243);
             if (angle < 0) {
                 angle = -angle;
             }

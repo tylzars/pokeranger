@@ -41,7 +41,7 @@ Vec3 func_02040abc(UnkStruct_020346f0 *a) {
 }
 
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
-    s32 v3 = a->func_02043d44();
+    s32 v3 = a->GetFarDistance();
     s32 d1;
     s32 d2;
     s32 g1;
@@ -58,10 +58,10 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     if (func_02044948(&v1) != 0) {
         v1.z = v1.z + a->mTargetHeight;
         o1 = a->vfunc_76();
-        d1 = func_020446f0(o1->x - v1.x, a->vfunc_76()->z - v1.z);
+        d1 = ComputeLength2D(o1->x - v1.x, a->vfunc_76()->z - v1.z);
         if (m != 0 || d1 < v3) {
             e1 = a->vfunc_76()->z - v1.z;
-            g1 = func_0204487c(FX_Atan2(a->vfunc_76()->x - v1.x, e1));
+            g1 = WrapRadians(FX_Atan2(a->vfunc_76()->x - v1.x, e1));
             if (m != 0 || a->IsHeadingInView(g1) != 0) {
                 f1 = 1;
             }
@@ -70,10 +70,10 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     if (func_020449f4(&v2) != 0) {
         v2.z = v2.z + a->mTargetHeight;
         o2 = a->vfunc_76();
-        d2 = func_020446f0(o2->x - v2.x, a->vfunc_76()->z - v2.z);
+        d2 = ComputeLength2D(o2->x - v2.x, a->vfunc_76()->z - v2.z);
         if (m != 0 || d2 < v3) {
             e2 = a->vfunc_76()->z - v2.z;
-            g2 = func_0204487c(FX_Atan2(a->vfunc_76()->x - v2.x, e2));
+            g2 = WrapRadians(FX_Atan2(a->vfunc_76()->x - v2.x, e2));
             if (m != 0 || a->IsHeadingInView(g2) != 0) {
                 f2 = 1;
             }
@@ -198,7 +198,7 @@ Vec3 func_02040720(UnkStruct_020346f0 *a) {
                 v = 0xaa;
                 break;
         }
-        r = func_0205683c(&a->mUnk_2f8);
+        r = GetMapOrigin(&a->mUnk_2f8);
         r.x = r.x + ((p + func_02044ab4(u - p)) << 9);
         r.z = r.z + ((q + func_02044ab4(v - q)) << 9);
     } else {
@@ -291,7 +291,7 @@ void func_02040518(UnkStruct_020346f0 *a) {
 
 Vec3 func_02040480(UnkStruct_020346f0 *a, int b) {
     Vec3 p = *a->vfunc_76();
-    Unk02040018F t = func_020567c4(&a->mUnk_2f8, &p);
+    Unk02040018F t = GetMapScreenPosition(&a->mUnk_2f8, &p);
     s32 e;
     if (b != 0) {
         if (t.mUnk_00 > 0x80) {
@@ -316,7 +316,7 @@ Vec3 func_02040480(UnkStruct_020346f0 *a, int b) {
 }
 
 int func_02040444(UnkStruct_020346f0 *a) {
-    Unk02040018F t = func_020567c4(&a->mUnk_2f8, a->vfunc_76());
+    Unk02040018F t = GetMapScreenPosition(&a->mUnk_2f8, a->vfunc_76());
     if (t.mUnk_00 < 0x40 || t.mUnk_00 > 0xc0) {
         return 1;
     }
@@ -330,7 +330,7 @@ int func_020403d0(UnkStruct_020346f0 *a) {
     } else {
         r = r + (r >> 1);
     }
-    Unk02040018F t = func_020567c4(&a->mUnk_2f8, a->vfunc_76());
+    Unk02040018F t = GetMapScreenPosition(&a->mUnk_2f8, a->vfunc_76());
     if (t.mUnk_04 << 9 < -r) {
         if (a->vfunc_76()->y > 0xc000) {
             return 1;
@@ -340,12 +340,12 @@ int func_020403d0(UnkStruct_020346f0 *a) {
 }
 
 int func_02040310(UnkStruct_020346f0 *a) {
-    Vec3 p = func_0205683c(&a->mUnk_2f8);
+    Vec3 p = GetMapOrigin(&a->mUnk_2f8);
     Vec3 q = *a->vfunc_76();
     if (q.x > p.x + 0x5000 && q.x < p.x + 0x1b000 && q.z > p.z + 0x5000 && q.z < p.z + 0x13000) {
         return 0;
     }
-    s32 r = func_02044728(a->mHeading, func_0204487c(func_02040310_inline(a)), 0x3243);
+    s32 r = ComputeTurnStep(a->mHeading, WrapRadians(func_02040310_inline(a)), 0x3243);
     if (r < 0) {
         r = -r;
     }
@@ -356,7 +356,7 @@ int func_02040310(UnkStruct_020346f0 *a) {
 }
 
 int func_02040288(UnkStruct_020346f0 *a) {
-    Vec3 p = func_0205683c(&a->mUnk_2f8);
+    Vec3 p = GetMapOrigin(&a->mUnk_2f8);
     Vec3 q = *a->vfunc_76();
     s32 t = a->mRecord->mSize << 9;
     s32 d = t + (t >> 1);

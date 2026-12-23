@@ -424,7 +424,7 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
             UnkStruct_020346f0 *p;
             for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
                 if (p != this && (p->mUnk_418 & 0x10) && (p->mUnk_418 & 0x10) && p->mKind == 2) {
-                    p->func_02043418();
+                    p->SetState74Step10();
                 }
             }
             PlayWazaSound(gWazaSound, 0x2018);
@@ -504,7 +504,7 @@ void UnkStruct_020346f0::func_02033938(Vec3 *b) {
         case 0:
             func_0203fe78();
             SetMoveAnimation();
-            mHeading = func_0204487c(mHeading + 0x3244);
+            mHeading = WrapRadians(mHeading + 0x3244);
             FaceHeading();
             if (ShouldSkipHop() != 0) {
                 mStep = 10;
@@ -744,7 +744,7 @@ void UnkStruct_020346f0::func_0203336c(Vec3 *b) {
                 s32 q = o < 0 ? -o : o;
                 v.z += -(data_020df688[(((q << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
                 SetEffectPos(&mUnk_56c, &v);
-                mUnk_714 = func_0204487c(o + 0x359);
+                mUnk_714 = WrapRadians(o + 0x359);
                 mHeading = mUnk_714;
                 FaceHeading();
             }

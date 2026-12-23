@@ -339,7 +339,7 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
             nextState = 2;
         }
     } else if (distance < speed * 60) {
-        s32 g = func_02044728(mHeading, mTargetHeading, 0x3243);
+        s32 g = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
         if (g < 0) {
             g = -g;
         }

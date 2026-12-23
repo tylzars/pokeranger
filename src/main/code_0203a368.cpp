@@ -60,7 +60,7 @@ u16 UnkStruct_020346f0::AdvanceWalkMove(Vec3 *move, s32 speed) {
     if (distance < speed * 2) {
         nextState = GetRestState();
     } else if (distance < speed * 60) {
-        s32 e = func_02044728(mHeading, mTargetHeading, 0x3243);
+        s32 e = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
         if (e < 0) {
             e = -e;
         }

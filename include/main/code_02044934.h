@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-Vec3 *func_02044934();
+Vec3 *GetPlayerPosition();

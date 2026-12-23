@@ -145,7 +145,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
         case 2:
             m = GetRunSpeed();
             p = &mStateValue;
-            *p = func_0204487c(*p - 428);
+            *p = WrapRadians(*p - 428);
             b->x = b->x + (-(m * ((*p >= 0) ? (data_020df688[(((*p << 16) / 0x6488 & 0xffff) >> 4) * 2])
                                             : (-data_020df688[(((-(*p) << 16) / 0x6488 & 0xffff) >> 4) * 2]))) >>
                            12);
@@ -270,7 +270,7 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            t = func_020447c0(func_02044aa0(12868));
+            t = GetAngleVector(func_02044aa0(12868));
             func_020b1468(&v, mStateValue + t.x * 6, 0, mUnk_714 + t.z * 6);
             mTargetX = v.x;
             mTargetY = v.y;
@@ -472,7 +472,7 @@ void UnkStruct_020346f0::func_0202eac8(Vec3 *b) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            v = func_0205683c(&mUnk_2f8);
+            v = GetMapOrigin(&mUnk_2f8);
             mTargetX = v.x + 0x10000;
             mTargetY = v.y;
             mTargetZ = v.z + 0xe000;
@@ -533,7 +533,7 @@ void UnkStruct_020346f0::func_0202e9c4(Vec3 *b) {
             if (mStateTimer == 0) {
                 func_02042e7c();
                 t = GetFacing();
-                v = func_020447c0(mHeading);
+                v = GetAngleVector(mHeading);
                 Vec3 w = GetFacingPointPosition(t);
                 SpawnKindFlagEffect(&r, this, 371, &w, &v, 0xffff);
                 t++;
@@ -767,7 +767,7 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
                 func_020b1468(&v, x - c, 0, z);
-                p = func_02040140(this, 82, &v, func_0204487c(GetPointHeading(&v) + 12868));
+                p = func_02040140(this, 82, &v, WrapRadians(GetPointHeading(&v) + 12868));
                 if (p != 0) {
                     p->func_02042e7c();
                     if ((mUnk_418 & 0x20000) != 0) {
@@ -784,7 +784,7 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
         case 2:
             if (mStateTimer == 0) {
                 func_020b1468(&w, x + c, 0, z);
-                p = func_02040140(this, 82, &w, func_0204487c(GetPointHeading(&w) + 12868));
+                p = func_02040140(this, 82, &w, WrapRadians(GetPointHeading(&w) + 12868));
                 if (p != 0) {
                     p->func_02042e7c();
                     if ((mUnk_418 & 0x20000) != 0) {
@@ -808,7 +808,7 @@ void UnkStruct_020346f0::func_0202e338(Vec3 *b) {
             SetAnimation(5);
             func_02042e7c();
             func_020426a4();
-            v = func_020447c0(mHeading);
+            v = GetAngleVector(mHeading);
             Vec3 w = GetFacingPointPosition(GetFacing());
             if (vfunc_4() == 141) {
                 switch (func_02044ab4(3)) {
@@ -913,7 +913,7 @@ void Pokemon::vfunc_14() {
     func_020b1468(&v, x, y, z);
     w = *vfunc_08();
     func_020b1434(&v, &w);
-    Unk02040018F r = func_020567c4(&this->MapAccess::mUnk_00, &v);
+    Unk02040018F r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
     TPTarget::mUnk_18 = r.mUnk_00;
     TPTarget::mUnk_1c = r.mUnk_04;
     TPTarget::mUnk_20 = v.z;

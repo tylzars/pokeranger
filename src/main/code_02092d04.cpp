@@ -84,7 +84,7 @@ void Yakumono::func_020023b8() {
         func_02095264(&mUnk_520, this, r4);
     }
     if (mUnk_4f8 != 0) {
-        func_020452a0(mUnk_4f8);
+        AdvanceSegmentChain(mUnk_4f8);
     }
     func_02093a2c(this);
     if (r4 != 0) {
@@ -231,9 +231,9 @@ void Yakumono::func_020023b8() {
                     if (func_02092d04_inline(this)) {
                         ((UnkStruct_020346f0 *) v1)->func_02043b2c();
                     } else if (mUnk_5d4[i].mUnk_1a == 1) {
-                        ((UnkStruct_020346f0 *) v1)->func_0204371c(func_0205b688(mUnk_5d4[i].mUnk_18));
+                        ((UnkStruct_020346f0 *) v1)->StartState18WithAngle(func_0205b688(mUnk_5d4[i].mUnk_18));
                     } else if (mUnk_5d4[i].mUnk_1a == 2) {
-                        ((UnkStruct_020346f0 *) v1)->func_020436d4(func_0205b688(mUnk_5d4[i].mUnk_18));
+                        ((UnkStruct_020346f0 *) v1)->StartState15Ahead(func_0205b688(mUnk_5d4[i].mUnk_18));
                     }
                     if (func_02002318() != 0) {
                         if (mUnk_51c->mUnk_1f != 0) {

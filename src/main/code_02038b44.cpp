@@ -147,7 +147,7 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             }
         }
     } else if (distance < speed * 60) {
-        s32 i = func_02044728(mHeading, mTargetHeading, 0x3243);
+        s32 i = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
         if (i < 0) {
             i = -i;
         }

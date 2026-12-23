@@ -101,7 +101,7 @@ class UnkStruct_020346f0;
 class UnkStruct_02053f40;
 struct CaptureLine;
 struct SaveData;
-struct Unk02056854B;
+struct MapRecord;
 struct MapSpawnMgr;
 struct MapArrows;
 
@@ -152,7 +152,7 @@ struct Unk0205dbd4A {
     /* 54 */ Unk0205dbd4B mUnk_54[4];
 };
 
-struct Unk02056854B;
+struct MapRecord;
 
 struct Unk020519ccB {
     /* 0000 */ u8 pad_0000[0x14e0];
@@ -968,8 +968,8 @@ s32 func_02050008(void *a, u32 b);
 s32 func_0205008c(void *a, u32 b);
 s32 func_02050110(void *a, u32 b);
 s32 func_0205017c(void *a, u32 b);
-s32 func_020501e4(void *a, Unk02056854B *b);
-Vec3 func_02050244(void *a, Unk02056854B *b);
+s32 func_020501e4(void *a, MapRecord *b);
+Vec3 func_02050244(void *a, MapRecord *b);
 s32 func_020502bc(Unk02040018E *a, s32 b);
 void func_02050318(Unk02040018E *a, s32 b, s32 c);
 Vec3 func_0205032c(Unk02040018E *a, s32 b);
@@ -1060,7 +1060,7 @@ public:
     /* 0x5614 */ ShadowMgr mUnk_5614;
     /* 0x56b8 */ CharacterMgr mUnk_56b8;
     /* 0x5a08 */ Unk020f44cc mUnk_5a08;
-    /* 0x5ac8 */ Unk02048accD mUnk_5ac8;
+    /* 0x5ac8 */ GeneList mUnk_5ac8;
     /* 0x5adc */ EffectColorAnimMgr mUnk_5adc;
     /* 0x5af0 */ EffectSoundQueue mUnk_5af0;
     /* 0x5afc */ EffectSequenceMgr mUnk_5afc;

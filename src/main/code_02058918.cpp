@@ -42,7 +42,7 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
     s32 m;
     s32 f;
     a->mMissionProgress = 0;
-    func_0205658c(&a->mUnk_08);
+    InitGeneConditions(&a->mUnk_08);
     a->mObjectSpawns = 0;
     a->mObjectSlots = 0;
     a->mObjectSpawnCount = 0;
@@ -83,7 +83,7 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
         a->mUnk_00 = data_020f44bc->mUnk_04.mUnk_04;
     }
     {
-        Unk02048accD *g = data_020f44d0;
+        GeneList *g = gGeneList;
         g->mUnk_00.mUnk_04 = a->mUnk_00;
         g->mUnk_00.mUnk_00 = g->mUnk_00.mUnk_04;
     }
@@ -174,7 +174,7 @@ MapSpawnMgr *func_020599e4(MapSpawnMgr *a) {
     if (a->mCharacterSlots != 0) {
         __cxa_vec_delete(a->mCharacterSlots, 36, 8, (void (*)(void *)) func_0205b154);
     }
-    func_02056588(&a->mUnk_08);
+    NopGeneConditions(&a->mUnk_08);
     return a;
 }
 
@@ -514,7 +514,7 @@ void func_02058f54(MapSpawnMgr *a, Unk020519ccB *b, Map *c) {
 }
 
 void func_02058f48(MapSpawnMgr *a, Map *b) {
-    func_020561ec(&a->mUnk_08, b);
+    AdvanceGeneConditions(&a->mUnk_08, b);
 }
 
 void func_02058ebc(MapSpawnMgr *a, Unk02040018E *b, s32 c) {
@@ -760,7 +760,7 @@ void func_02058a00(MapSpawnMgr *a, Unk02003260A *b, s32 c) {
             }
         }
     }
-    func_0205611c(&a->mUnk_08, b, v);
+    AddGeneConditionHits(&a->mUnk_08, b, v);
 }
 
 u8 func_020589d4(MapSpawnMgr *a, s32 b) {

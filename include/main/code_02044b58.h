@@ -9,13 +9,13 @@ struct SegmentDefView {
 };
 
 struct SegmentChainDataView {
-    /* 0x00 */ u16 mUnk_00;
+    /* 0x00 */ u16 mSegmentCount;
     /* 0x02 */ u8 pad_02[0x6];
     /* 0x08 */ SegmentDefView *mSegmentDefs;
 };
 
 struct SegmentAnimatorView {
-    /* 0x00 */ void *mUnk_00;
+    /* 0x00 */ void *mBillboard;
     /* 0x04 */ void *mAnimation;
     /* 0x08 */ u8 pad_08[0x20];
 };
@@ -32,7 +32,7 @@ struct SegmentChainView {
     /* 0x065 */ u8 mFlags;
     /* 0x066 */ u8 mAnimSet;
     /* 0x067 */ u8 pad_067[0x1ad];
-    /* 0x214 */ SegmentAnimatorView mUnk_214[1];
+    /* 0x214 */ SegmentAnimatorView mSegments[1];
 };
 
 void SetSegmentAnimation(SegmentChainView *chain, s32 animSet, s32 index, s32 advance);

@@ -125,9 +125,9 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
                     }
                     u16 spawnFlags = slot->mCharacterSpawn->mFlags;
                     if ((spawnFlags & 0x10) != 0) {
-                        ((UnkStruct_020346f0 *) character)->func_02043198(0);
+                        ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(0);
                     } else if ((spawnFlags & 0x20) != 0) {
-                        ((UnkStruct_020346f0 *) character)->func_02043198(1);
+                        ((UnkStruct_020346f0 *) character)->SetIgnoresHomeArea(1);
                     }
                 }
                 slot->mRespawnTimer = SPAWN_RESPAWN_FRAMES;

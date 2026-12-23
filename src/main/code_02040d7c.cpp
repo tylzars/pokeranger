@@ -6,9 +6,9 @@
 Vec3 GetFocusPosition(UnkStruct_020346f0 *object) {
     Vec3 position;
     if (object->mKind == 0) {
-        position = *func_02044934();
+        position = *GetPlayerPosition();
     } else {
-        position = func_0205683c(&object->mUnk_2f8);
+        position = GetMapOrigin(&object->mUnk_2f8);
         position.x = position.x + 0x10000;
         position.z = position.z + 0xc000;
     }

@@ -443,7 +443,7 @@ s32 Item::func_02003e88(s32 a) {
 
 void Item::vfunc_14() {
     if (MapAccess::mUnk_00 != 0) {
-        Unk02040018F t = func_020567c4(&this->MapAccess::mUnk_00, vfunc_08());
+        Unk02040018F t = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
         TPTarget::mUnk_18 = t.mUnk_00;
         TPTarget::mUnk_1c = t.mUnk_04;
         TPTarget::mUnk_20 = vfunc_08()->z;

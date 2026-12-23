@@ -1,6 +1,6 @@
 #pragma once
 
-struct Unk02056854B;
+struct MapRecord;
 
 #include "types.h"
 
@@ -9,7 +9,7 @@ class ModeField;
 
 struct Unk02003260A;
 struct Unk020fb90c;
-struct Unk02056854B;
+struct MapRecord;
 struct MissionState;
 class UnkStruct_02007bc4;
 class UnkStruct_020346f0;
@@ -298,7 +298,7 @@ struct Unk020fb90c {
     void func_ov002_020fb854(BOOL a);
     void func_ov002_020fb898(s32 a, Unk02003260A *b, u8 c);
     s32 func_ov002_020fdeb4();
-    s32 func_ov002_020fe284(Unk02056854B *a, MapSnatch *b);
+    s32 func_ov002_020fe284(MapRecord *a, MapSnatch *b);
     s32 func_ov002_020fe4a4(s32 a);
     s32 func_ov002_020fe4c8(s32 a);
     s32 func_ov002_020fe4ec(s32 a);
@@ -809,7 +809,7 @@ s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *a);
 
 struct MissionState;
 struct Unk020fb90cC;
-struct Unk02056854B;
+struct MapRecord;
 
 class Unk0210b404B {
 public:
@@ -1036,7 +1036,7 @@ public:
     s32 func_ov002_02108048(s32 b);
     s32 func_ov002_021080ac(s32 b, s32 c);
     void func_ov002_02108238();
-    s32 func_ov002_02108254(s32 b, Unk02056854B *c, Unk02040018E *d, s32 e, s32 f);
+    s32 func_ov002_02108254(s32 b, MapRecord *c, Unk02040018E *d, s32 e, s32 f);
     void func_ov002_0210b4c0();
     void func_ov002_0210b4f8();
     void func_ov002_0210b530();

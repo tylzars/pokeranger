@@ -15,10 +15,10 @@ void UnkStruct_020346f0::SpawnRateEffect(s32 code) {
     Vec3 offset;
     Vec3 position;
     s32 rate;
-    if (mKind == 2 && func_02043364(code) != 0x12 && code != 0 && code != 0xb) {
+    if (mKind == 2 && RemapKind(code) != 0x12 && code != 0 && code != 0xb) {
         func_020b1468(&offset, 0, GetEffectHeight(), 0xb);
         position = *vfunc_76();
-        rate = func_02043270(code);
+        rate = GetPercentAgainstKind(code);
         if (rate > 100) {
             SpawnPlainEffect(&effectUp, this, 0x18a, &position, 0, &offset, 0xffff);
         } else if (rate < 100) {

@@ -15,7 +15,7 @@
 struct Billboard;
 struct Unk02007048B;
 class Unk02040018E;
-struct Unk02044bd4;
+struct SegmentChain;
 struct Unk0204fc00B;
 struct HitArea;
 struct Unk0206a318B;
@@ -272,7 +272,7 @@ struct Yakumono : public Character {
     /* 4f3 */ u8 mUnk_4f3;
     /* 4f4 */ u8 mUnk_4f4;
     /* 4f5 */ u8 pad_4f5[0x3];
-    /* 4f8 */ Unk02044bd4 *mUnk_4f8;
+    /* 4f8 */ SegmentChain *mUnk_4f8;
     /* 4fc */ s32 mUnk_4fc;
     /* 500 */ s32 mUnk_500;
     /* 504 */ s32 mUnk_504;

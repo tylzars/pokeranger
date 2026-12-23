@@ -6,33 +6,33 @@
 #pragma thumb on
 
 // Adds the position once it is over half a unit from the newest point; returns the distance, less half a unit if added.
-s32 RecordTrailPoint(Unk02044bd4 *chain, Vec3 *position) {
-    if (chain->mUnk_65 & 0x40) {
-        chain->mUnk_65 &= ~0x40;
+s32 RecordTrailPoint(SegmentChain *chain, Vec3 *position) {
+    if (chain->mFlags & 0x40) {
+        chain->mFlags &= ~0x40;
         FillTrail(chain, position);
         return 0;
     }
     Vec3 delta;
-    VEC_Subtract(position, func_02044bf0(chain, 0), &delta);
+    VEC_Subtract(position, GetTrailPoint(chain, 0), &delta);
     s32 length = FX_Sqrt(
         ((s32) (((s64) delta.z * delta.z + 0x800) >> 12)) +
         (((s32) (((s64) delta.x * delta.x + 0x800) >> 12)) + ((s32) (((s64) delta.y * delta.y + 0x800) >> 12))));
     if (length > 0x800) {
         PushTrailPoint(chain, position);
         length -= 0x800;
-        chain->mUnk_65 &= ~0x80;
+        chain->mFlags &= ~0x80;
     }
     return length;
 }
 
-void func_020450c4(Unk02044bd4 *chain, Vec3 *goal) {
-    if (chain->mUnk_65 & 0x40) {
-        chain->mUnk_65 &= ~0x40;
+void ExtendTrailTo(SegmentChain *chain, Vec3 *goal) {
+    if (chain->mFlags & 0x40) {
+        chain->mFlags &= ~0x40;
         FillTrail(chain, goal);
         return;
     }
     Vec3 step;
-    Vec3 point = *func_02044bf0(chain, 0);
+    Vec3 point = *GetTrailPoint(chain, 0);
     VEC_Subtract(goal, &point, &step);
     s32 length =
         FX_Sqrt(((s32) (((s64) step.z * step.z + 0x800) >> 12)) +

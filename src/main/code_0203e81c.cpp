@@ -27,9 +27,9 @@ int UnkStruct_020346f0::PickOtherInSightState() {
                 e = vfunc_76();
                 f = other->vfunc_76();
                 s32 h = e->z - f->z;
-                s32 distance = func_020446f0(g, h);
-                if (distance < func_02043d44() && distance < bestDistance) {
-                    if (IsHeadingInView(func_0204487c(FX_Atan2(g, h))) != 0) {
+                s32 distance = ComputeLength2D(g, h);
+                if (distance < GetFarDistance() && distance < bestDistance) {
+                    if (IsHeadingInView(WrapRadians(FX_Atan2(g, h))) != 0) {
                         best = other;
                         bestDistance = distance;
                     }

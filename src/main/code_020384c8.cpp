@@ -118,7 +118,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
         case 2:
             mTurnHeading = GetTargetHeading();
             TurnTowardHeading(mTurnHeading);
-            d = func_02044728(mHeading, mTurnHeading, 0x3243);
+            d = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
             if (d < 0) {
                 d = -d;
             }
@@ -139,7 +139,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                 blocked = 0;
                 k = 0;
                 for (; k < 5; k++) {
-                    angle = func_0204487c(heading + spread);
+                    angle = WrapRadians(heading + spread);
                     spread += 0xc91;
                     if (angle >= 0) {
                         sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -159,7 +159,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                 }
                 if (blocked != 0) {
                     mTurnHeading = GetTargetHeading();
-                    d = func_02044728(mHeading, mTurnHeading, 0x3243);
+                    d = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
                     if (d < 0) {
                         d = -d;
                     }
@@ -227,7 +227,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
         case 20:
             mTurnHeading = GetTargetHeading();
             TurnTowardHeading(mTurnHeading);
-            d = func_02044728(mHeading, mTurnHeading, 0x3243);
+            d = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
             if (d < 0) {
                 d = -d;
             }

@@ -9,7 +9,7 @@ struct Unk02045a44B {
 
     /* 04 */ Unk02045a44B *mNext;
     /* 08 */ Unk02045a44B *mPrev;
-    /* 0c */ u8 mUnk_0c;
+    /* 0c */ u8 mFlags;
 };
 
 struct Unk02045a44A {
@@ -17,5 +17,5 @@ struct Unk02045a44A {
     /* 04 */ Unk02045a44B *mHead;
 };
 
-void func_02045a44(Unk02045a44A *list, Unk02045a44B *node);
-void func_02045a78(Unk02045a44A *list, Unk02045a44B *node);
+void UnlinkTPTarget(Unk02045a44A *list, Unk02045a44B *node);
+void LinkTPTarget(Unk02045a44A *list, Unk02045a44B *node);

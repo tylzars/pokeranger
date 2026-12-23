@@ -3,13 +3,13 @@
 
 #pragma thumb on
 
-void SampleTrail(Unk02044bd4 *chain, s32 *distance, Vec3 *outPosition, s32 *outOctant) {
+void SampleTrail(SegmentChain *chain, s32 *distance, Vec3 *outPosition, s32 *outOctant) {
     s32 behind = *distance - *(s32 *) ((u8 *) chain + 0x60);
     s32 index = behind >> 11;
     s32 fraction = behind & 0x7ff;
-    Vec3 *newer = func_02044bf0(chain, index);
+    Vec3 *newer = GetTrailPoint(chain, index);
     *outPosition = *newer;
-    Vec3 span = *func_02044bf0(chain, index + 1);
+    Vec3 span = *GetTrailPoint(chain, index + 1);
     span.x -= outPosition->x;
     span.y -= outPosition->y;
     span.z -= outPosition->z;

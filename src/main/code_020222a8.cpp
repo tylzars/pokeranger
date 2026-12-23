@@ -152,7 +152,7 @@ void func_020222a8(CaptureLine *a) {
         }
         s32 k = z2;
         if (g == 0 && g2 != 0) {
-            e->func_020431a4();
+            e->SetState93();
             g2 = z3;
             k = o;
             func_02026444(a);

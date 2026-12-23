@@ -29,11 +29,11 @@ struct AreaTrigger {
     /* 0x4c */ Condition mUnk_4c;
 };
 
-struct Unk02056854B;
+struct MapRecord;
 
 struct Unk0201b854G {
     /* 0x00 */ u8 pad_00[0x14];
-    /* 0x14 */ Unk02056854B *mUnk_14;
+    /* 0x14 */ MapRecord *mUnk_14;
     /* 0x18 */ s32 mUnk_18;
 };
 

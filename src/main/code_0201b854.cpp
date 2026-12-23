@@ -155,7 +155,7 @@ Vec3 FindStartPosition(Unk02040018E *map) {
 
     n = map->mUnk_354 != 0 ? map->mUnk_354->mUnk_18 : 0;
     while (n > 1) {
-        result = func_02050244(map, func_0205687c(map->mUnk_04, 1));
+        result = func_02050244(map, GetMapRecord(map->mUnk_04, 1));
         return result;
     }
     Vec3 areaOrigin = map->mUnk_19ec;

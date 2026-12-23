@@ -109,7 +109,7 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
     } else {
         side = func_02044ab4(4);
     }
-    Vec3 target = func_0205683c(&mUnk_2f8);
+    Vec3 target = GetMapOrigin(&mUnk_2f8);
     s32 margin = 16 - mStateValue;
     s32 width = 0x100 - margin;
     s32 height = 0xc0 - margin;
@@ -169,7 +169,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
                 Vec3 *v2 = other->vfunc_76();
                 Vec3 *v3 = vfunc_76();
                 Vec3 *v4 = other->vfunc_76();
-                s32 distance = func_020446f0(v1->x - v2->x, v3->z - v4->z);
+                s32 distance = ComputeLength2D(v1->x - v2->x, v3->z - v4->z);
                 if (distance < bestDistance) {
                     nearest = other;
                     bestDistance = distance;
@@ -178,7 +178,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
         }
         other = other->mUnk_490;
     }
-    if (bestDistance > func_02043d44()) {
+    if (bestDistance > GetFarDistance()) {
         nearest = NULL;
     }
     return nearest;

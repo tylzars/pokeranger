@@ -9,30 +9,30 @@
 
 #pragma thumb on
 
-void PlaceSegmentsAlongTrail(Unk02044bd4 *chain) {
+void PlaceSegmentsAlongTrail(SegmentChain *chain) {
     s32 distance;
     s32 octant;
     s32 headOctant;
     Vec3 *position;
     u32 i;
 
-    if ((chain->mUnk_65 & 0x80) == 0) {
-        position = chain->mUnk_04->vfunc_76();
+    if ((chain->mFlags & 0x80) == 0) {
+        position = chain->mOwner->vfunc_76();
         Vec3 ownerPosition = *position;
-        chain->mUnk_60 = RecordTrailPoint(chain, &ownerPosition);
+        chain->mHeadDistance = RecordTrailPoint(chain, &ownerPosition);
     }
     distance = 0;
-    for (i = 0; i < chain->mUnk_00->mUnk_00; i++) {
+    for (i = 0; i < chain->mData->mSegmentCount; i++) {
         Vec3 segmentPos;
-        distance += chain->mUnk_00->mSegmentDefs[i].mUnk_04;
+        distance += chain->mData->mSegmentDefs[i].mSpacing;
         SampleTrail(chain, &distance, &segmentPos, &octant);
-        SetBillboardPosition(chain->mUnk_214[i].mUnk_00, &segmentPos);
-        func_020021e8(&chain->mUnk_214[i].mUnk_00->mUnk_2a0, (u32) chain->mUnk_214[i].mUnk_00->mUnk_30, octant);
+        SetBillboardPosition(chain->mSegments[i].mBillboard, &segmentPos);
+        func_020021e8(&chain->mSegments[i].mBillboard->mUnk_2a0, (u32) chain->mSegments[i].mBillboard->mUnk_30, octant);
     }
-    if ((chain->mUnk_65 & 0x80) != 0) {
+    if ((chain->mFlags & 0x80) != 0) {
         Vec3 headPos;
-        distance = chain->mUnk_60;
+        distance = chain->mHeadDistance;
         SampleTrail(chain, &distance, &headPos, &headOctant);
-        chain->mUnk_04->vfunc_74(headPos);
+        chain->mOwner->vfunc_74(headPos);
     }
 }

@@ -33,7 +33,7 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
             d.x = c.x;
             d.y = c.y;
             d.z = c.z;
-            mTurnHeading = func_0204487c(GetPointHeading(&d));
+            mTurnHeading = WrapRadians(GetPointHeading(&d));
             if (GetAnimation() == 8) {
                 mStep = 2;
             } else {
@@ -41,7 +41,7 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
             }
             break;
         case 1:
-            e = func_02044728(mHeading, mTurnHeading, 0x3243);
+            e = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
             if (e < 0) {
                 e = -e;
             }
@@ -50,7 +50,7 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
                 break;
             }
             f = mHeading;
-            mHeading = func_0204487c(f + func_02044728(f, mTurnHeading, GetTurnSpeed()));
+            mHeading = WrapRadians(f + ComputeTurnStep(f, mTurnHeading, GetTurnSpeed()));
             FaceHeading();
             break;
         case 2:
@@ -88,7 +88,7 @@ void UnkStruct_020346f0::func_02037400(Vec3 *b) {
             if (mStateTimer == 0) {
                 if (mKind == 0) {
                     ResetActionFields();
-                    Vec3 *p = func_02044934();
+                    Vec3 *p = GetPlayerPosition();
                     mTargetX = p->x;
                     mTargetY = p->y;
                     mTargetZ = p->z;
@@ -145,7 +145,7 @@ void UnkStruct_020346f0::func_02037290(Vec3 *b) {
         case 2:
             mHeading = mTurnHeading;
             FaceHeading();
-            c = func_02044728(mHeading, mTurnHeading, 0x3243);
+            c = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
             if (c < 0) {
                 c = -c;
             }

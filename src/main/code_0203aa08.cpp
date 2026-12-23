@@ -344,7 +344,7 @@ int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
             if (IsInHomeArea(&position) == 0) {
                 d = 0;
             }
-            p = func_02044934();
+            p = GetPlayerPosition();
             playerPos.x = p->x;
             playerPos.y = p->y;
             playerPos.z = p->z;
@@ -352,7 +352,7 @@ int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
                 d = 0;
             }
         }
-        if (d != 0 && c < func_02043d44()) {
+        if (d != 0 && c < GetFarDistance()) {
             if (turnToPlayer != 0) {
                 TurnTowardPlayer();
             }
@@ -365,7 +365,7 @@ int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
                 mNoticedPlayer = TRUE;
                 SpawnNoticeEffect();
             }
-            d = func_02043d84();
+            d = GetNearDistance();
             if (c < d) {
                 if (TryUrgentSightAction()) {
                     return TRUE;
@@ -438,7 +438,7 @@ int UnkStruct_020346f0::TryUrgentSightAction() {
             break;
         case 51:
             if (mState != 17) {
-                b = func_02044934();
+                b = GetPlayerPosition();
                 mTargetX = b->x;
                 mTargetY = b->y;
                 mTargetZ = b->z;

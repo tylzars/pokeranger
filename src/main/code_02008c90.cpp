@@ -180,9 +180,9 @@ void func_02009b68(Unk02003260A *a) {
             if (c == 41 || c == 43 || c == 45 || c == 47 || c == 46 || c == 37) {
                 v.z = v.z - v.y;
                 v.y = 0;
-                Vec3 p2 = func_0205683c(&a->mUnk_2f8);
+                Vec3 p2 = GetMapOrigin(&a->mUnk_2f8);
                 Vec3 p4;
-                p4 = func_02056824(&a->mUnk_2f8);
+                p4 = GetMapSize(&a->mUnk_2f8);
                 func_02009b68_inline5(&p4, p2);
                 if (v.z < p2.z + 0x800) {
                     v.z = p2.z + 0x800;

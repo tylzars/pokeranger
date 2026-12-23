@@ -120,14 +120,14 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
             if (func_020043d8()) {
                 p->y = p->y + 0x600;
             } else {
-                Vec3 *r = func_02044934();
+                Vec3 *r = GetPlayerPosition();
                 v.x = r->x;
                 v.y = r->y;
                 v.z = r->z;
                 v.y = v.y + 0x4000;
                 v.x = v.x - 0x20000;
                 vfunc_74(v);
-                r = func_02044934();
+                r = GetPlayerPosition();
                 mTargetX = r->x;
                 mTargetY = r->y;
                 mTargetZ = r->z;
@@ -141,7 +141,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
         case 1:
             if (AdvanceMove(p, 0x600)) {
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_88();
-                Vec3 *r = func_02044934();
+                Vec3 *r = GetPlayerPosition();
                 v.x = r->x;
                 v.y = r->y;
                 v.z = r->z;
@@ -183,7 +183,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
         case 1:
             if (AdvanceMove(p, 0x600)) {
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->vfunc_89();
-                Vec3 *r = func_02044934();
+                Vec3 *r = GetPlayerPosition();
                 v.x = r->x;
                 v.y = r->y;
                 v.z = r->z;
@@ -228,11 +228,11 @@ void UnkStruct_020346f0::func_02034ca0(Vec3 *p) {
                 Vec3 *q = vfunc_76();
                 Vec3 *r = vfunc_76();
                 int t;
-                if (func_020446f0(q->x - v.x, r->z - v.z) > 0) {
+                if (ComputeLength2D(q->x - v.x, r->z - v.z) > 0) {
                     t = func_02034ac8();
                 } else {
                     int a = vfunc_76()->z - v.z;
-                    t = func_0204487c(FX_Atan2(vfunc_76()->x - v.x, a));
+                    t = WrapRadians(FX_Atan2(vfunc_76()->x - v.x, a));
                 }
                 mHeading = t;
                 mTargetHeading = mHeading;
@@ -288,7 +288,7 @@ void UnkStruct_020346f0::func_02034bcc(Vec3 *p) {
 }
 
 int UnkStruct_020346f0::func_02034ac8() {
-    s32 a = func_0204487c(GetTargetHeading() + 0x3ebf);
+    s32 a = WrapRadians(GetTargetHeading() + 0x3ebf);
     s32 b = a < 0 ? -a : a;
     s16 s = data_020df688[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     s32 c;

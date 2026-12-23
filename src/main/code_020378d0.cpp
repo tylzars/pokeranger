@@ -176,7 +176,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                         mRepeatRemaining = mRepeatRemaining - 1;
                         if (mRepeatRemaining != 0) {
                             value = func_02044ab4(2) != 0 ? 0x1922 : -0x1922;
-                            mHeading = func_0204487c(value + mHeading);
+                            mHeading = WrapRadians(value + mHeading);
                             FaceHeading();
                             SetState(8);
                             break;
@@ -185,7 +185,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                     SetState(2);
                 }
             } else if (mKind == 2 && GetAnimation() == 3 && mRecord->mUnk_28->mEffectId == 4) {
-                const Vec3 &backward = func_020447c0(func_0204487c(mEffectHeading + 0x3244));
+                const Vec3 &backward = GetAngleVector(WrapRadians(mEffectHeading + 0x3244));
                 Vec3 push;
                 Vec3 scaled;
                 Vec3 direction;

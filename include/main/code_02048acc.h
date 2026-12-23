@@ -70,9 +70,9 @@ struct Unk02048accL {
     /* 0x02 */ u16 mUnk_02;
 };
 
-struct Unk02048accD {
-    Unk02048accD();
-    ~Unk02048accD();
+struct GeneList {
+    GeneList();
+    ~GeneList();
 
     /* 0x00 */ Unk020b2bfc mUnk_00;
     /* 0x08 */ u8 *mUnk_08;

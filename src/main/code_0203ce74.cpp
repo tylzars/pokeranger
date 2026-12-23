@@ -222,7 +222,7 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
         return;
     }
     object->mUnk_663 = 1;
-    *point = *func_02044934();
+    *point = *GetPlayerPosition();
     if (count == 3) {
         switch (member) {
             case 1:
@@ -235,7 +235,7 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
         }
 
     } else {
-        angle = func_0204487c(0x6488 / (count - 1) * (member - 1));
+        angle = WrapRadians(0x6488 / (count - 1) * (member - 1));
     }
     if (angle >= 0) {
         sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];

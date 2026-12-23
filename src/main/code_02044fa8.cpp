@@ -6,13 +6,13 @@
 #pragma thumb on
 
 // Extends the oldest end of the trail toward the point; the owner is then moved along the trail.
-void func_02044fa8(Unk02044bd4 *chain, Vec3 *goal) {
-    if (chain->mUnk_65 & 0x40) {
-        chain->mUnk_65 &= ~0x40;
+void ExtendTrailOldEndTo(SegmentChain *chain, Vec3 *goal) {
+    if (chain->mFlags & 0x40) {
+        chain->mFlags &= ~0x40;
         FillTrail(chain, goal);
     }
     Vec3 step;
-    Vec3 point = *func_02044bd4(chain);
+    Vec3 point = *GetOldestTrailPoint(chain);
     VEC_Subtract(goal, &point, &step);
     s32 length =
         FX_Sqrt(((s32) (((s64) step.z * step.z + 0x800) >> 12)) +
@@ -24,7 +24,7 @@ void func_02044fa8(Unk02044bd4 *chain, Vec3 *goal) {
         step.x >>= 1;
         step.y >>= 1;
         step.z >>= 1;
-        chain->mUnk_65 |= 0x80;
+        chain->mFlags |= 0x80;
         for (i = 0; i < stepCount; i++) {
             point.x += step.x;
             point.y += step.y;

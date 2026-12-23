@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-void func_020452a0(Unk02044bd4 *chain) {
-    s32 enabled = (chain->mUnk_65 & 1) != 0;
+void AdvanceSegmentChain(SegmentChain *chain) {
+    s32 enabled = (chain->mFlags & 1) != 0;
     if (enabled) {
         PlaceSegmentsAlongTrail(chain);
         func_02044cc0(chain);

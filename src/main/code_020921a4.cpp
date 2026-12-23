@@ -245,12 +245,12 @@ void Yakumono::func_0200455c() {
                 }
             }
             if (mUnk_4f8 != NULL) {
-                for (i = 0; i < mUnk_4f8->mUnk_00->mUnk_00; i++) {
-                    Vec3 *segmentPos = func_02044b28(mUnk_4f8, i);
+                for (i = 0; i < mUnk_4f8->mData->mSegmentCount; i++) {
+                    Vec3 *segmentPos = GetSegmentPosition(mUnk_4f8, i);
                     if (segmentPos != NULL) {
                         s32 hidden = func_02094288(this, segmentPos);
-                        if (mUnk_4f8->mUnk_00 != NULL && i <= mUnk_4f8->mUnk_00->mUnk_00) {
-                            Billboard *billboard = mUnk_4f8->mUnk_214[i].mUnk_00;
+                        if (mUnk_4f8->mData != NULL && i <= mUnk_4f8->mData->mSegmentCount) {
+                            Billboard *billboard = mUnk_4f8->mSegments[i].mBillboard;
                             if (hidden != 0) {
                                 billboard->mUnk_84 |= 1;
                             } else {

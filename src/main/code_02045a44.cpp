@@ -2,7 +2,7 @@
 
 #pragma thumb off
 
-void func_02045a78(Unk02045a44A *list, Unk02045a44B *node) {
+void LinkTPTarget(Unk02045a44A *list, Unk02045a44B *node) {
     node->mNext = list->mHead;
     if (node->mNext != NULL) {
         node->mNext->mPrev = node;
@@ -11,7 +11,7 @@ void func_02045a78(Unk02045a44A *list, Unk02045a44B *node) {
     list->mHead = node;
 }
 
-void func_02045a44(Unk02045a44A *list, Unk02045a44B *node) {
+void UnlinkTPTarget(Unk02045a44A *list, Unk02045a44B *node) {
     if (node->mNext != NULL) {
         node->mNext->mPrev = node->mPrev;
     }

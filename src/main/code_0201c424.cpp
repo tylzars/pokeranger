@@ -229,13 +229,13 @@ Unk02040018E *CreateMissionMap(MissionState *state) {
     z.z = 0;
     if (info != NULL) {
         for (player = 0; player < gGameData->mPlayerCount; player++) {
-            Unk02056854B *q = NULL;
+            MapRecord *q = NULL;
             s32 v = info->mStartPointIds[player];
             if (v != ~z.z) {
                 if (v == 0) {
                     v = 1;
                 }
-                q = func_0205687c((u8 *) r + 4, v);
+                q = GetMapRecord((u8 *) r + 4, v);
             }
             if (q != 0) {
                 Vec3 u = func_02050244(r, q);

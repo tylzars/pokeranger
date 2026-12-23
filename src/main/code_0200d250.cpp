@@ -46,7 +46,7 @@ static inline Vec3 GetFacingVector(s32 angle) {
 }
 
 void UnkStruct_02007bc4::UpdateSounds() {
-    Unk02040018F screenPos = func_020567c4(&mUnk_2f8, vfunc_130());
+    Unk02040018F screenPos = GetMapScreenPosition(&mUnk_2f8, vfunc_130());
     s32 dist = screenPos.mUnk_00 - 128;
     if (dist < 0) {
         dist = -dist;

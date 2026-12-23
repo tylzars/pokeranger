@@ -47,7 +47,7 @@ void UpdatePokemonList(PokemonList *list) {
     for (object = list->mFirst; object != NULL; object = object->mUnk_490) {
         object->vfunc_43();
         if (object->mUnk_498 != NULL) {
-            func_020452a0(object->mUnk_498);
+            AdvanceSegmentChain(object->mUnk_498);
         }
     }
     for (object = list->mFirst; object != NULL; object = object->mUnk_490) {

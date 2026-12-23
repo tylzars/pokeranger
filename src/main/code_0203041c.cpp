@@ -35,7 +35,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::StateFindNearestFollower() {
                 Vec3 *otherPos = object->vfunc_76();
                 Vec3 *pos2 = vfunc_76();
                 Vec3 *otherPos2 = object->vfunc_76();
-                int dist = func_020446f0(pos->x - otherPos->x, pos2->z - otherPos2->z);
+                int dist = ComputeLength2D(pos->x - otherPos->x, pos2->z - otherPos2->z);
                 if (dist < nearestDist) {
                     nearest = object;
                     nearestDist = dist;
@@ -43,7 +43,7 @@ UnkStruct_020346f0 *UnkStruct_020346f0::StateFindNearestFollower() {
             }
         }
     }
-    if (nearestDist > func_02043d44()) {
+    if (nearestDist > GetFarDistance()) {
         nearest = NULL;
     }
     return nearest;
@@ -214,7 +214,7 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
             r = GetIdleActionValue();
             if (r) {
                 a = GetFacingPointPosition(GetFacing());
-                b = func_020447c0(mHeading);
+                b = GetAngleVector(mHeading);
                 Vec3 c = GetFacingPointOffset(GetFacing());
                 c.z = 0;
                 c.x = 0;
@@ -223,9 +223,9 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
             if (mKind == 0) {
                 Vec3 n;
                 Vec3 *v = vfunc_76();
-                s32 v1 = v->x - func_02044934()->x;
+                s32 v1 = v->x - GetPlayerPosition()->x;
                 Vec3 *w = vfunc_76();
-                s32 v2 = w->z - func_02044934()->z;
+                s32 v2 = w->z - GetPlayerPosition()->z;
                 func_020b1468(&n, -v1, 0, -v2);
                 func_020b132c(&n);
                 mUnk_6a4.x = n.x;
@@ -278,7 +278,7 @@ void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *step) {
             break;
         case 1: {
             Vec3 t;
-            t = func_020447c0(mHeading);
+            t = GetAngleVector(mHeading);
             s32 a = t.x;
             s32 b = t.z;
             Vec3 w = *vfunc_76();
@@ -332,7 +332,7 @@ void UnkStruct_020346f0::UpdateState39(Vec3 *step) {
             SetAnimation(5);
             func_02042e7c();
             func_020426a4();
-            w = func_020447c0(mHeading);
+            w = GetAngleVector(mHeading);
             Vec3 u = GetFacingPointPosition(GetFacing());
             SpawnKindFlagEffect(&e, this, GetIdleActionValue(), &u, &w, 0xffff);
             mStep = 1;
@@ -439,7 +439,7 @@ void UnkStruct_020346f0::UpdateState40(Vec3 *step) {
                     }
                     Vec3 v = mHomePosition;
                     UnkStruct_020346f0 *r = func_02040140(this, 0, &v, mUnk_5f4);
-                    r->func_0204371c(mUnk_5f4);
+                    r->StartState18WithAngle(mUnk_5f4);
                 }
                 SetState(6);
             }

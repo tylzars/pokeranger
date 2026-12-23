@@ -61,11 +61,11 @@ int UnkStruct_020346f0::PickKind0IdleState() {
                 return 32;
             case 10: {
                 s32 d = GetPlayerDistance();
-                if (d < func_02043d44()) {
+                if (d < GetFarDistance()) {
                     if ((s32) mUnk_672 > 0) {
                         d = GetHomeDistance();
                         if (d > 0x2000) {
-                            if (d < func_02043d44()) {
+                            if (d < GetFarDistance()) {
                                 return 40;
                             }
                         }
@@ -80,7 +80,7 @@ int UnkStruct_020346f0::PickKind0IdleState() {
                 return 38;
             case 4: {
                 s32 d = GetHomeDistance();
-                if (d > func_02043d84()) {
+                if (d > GetNearDistance()) {
                     Vec3 *e = &mHomePosition;
                     mTargetX = e->x;
                     mTargetY = e->y;
@@ -113,9 +113,9 @@ int UnkStruct_020346f0::PickKind0IdleState() {
     }
     targetChance = GetRandomTargetChance();
     if (targetChance != 0 && func_02044ab4(100) < targetChance) {
-        Vec3 *p = func_02044934();
-        Vec3 *q = func_02044934();
-        s32 d = func_020446f0(p->x - mHomePosition.x, q->z - mHomePosition.z);
+        Vec3 *p = GetPlayerPosition();
+        Vec3 *q = GetPlayerPosition();
+        s32 d = ComputeLength2D(p->x - mHomePosition.x, q->z - mHomePosition.z);
         if (d < GetHomeAreaExtent()) {
             int r = TryPickRandomTarget();
             if (r != 0) {
@@ -176,14 +176,14 @@ int UnkStruct_020346f0::TryKind1Follow(int e) {
     followZ = mFollowPoint.z;
     p = vfunc_76();
     q = vfunc_76();
-    followXOrDistance = func_020446f0(p->x - followXOrDistance, q->z - followZ);
+    followXOrDistance = ComputeLength2D(p->x - followXOrDistance, q->z - followZ);
     if (mFollowSettled != 0 && mUnk_662 != 0) {
         if (followXOrDistance <= GetPlayerDistance()) {
             mFollowSettled = FALSE;
         }
     }
     if (mFollowSettled == 0 && followXOrDistance > 0x1800) {
-        if (followXOrDistance > func_02043d44()) {
+        if (followXOrDistance > GetFarDistance()) {
             mUnk_2b6 = 2;
             mRunning = TRUE;
         }
@@ -228,7 +228,7 @@ int UnkStruct_020346f0::TryKind2Reaction(int b) {
         if (TryCloseReaction(distance) != 0) {
             return TRUE;
         }
-        if (distance < func_02043d44()) {
+        if (distance < GetFarDistance()) {
             if (IsHeadingInView(angle) != 0) {
                 if (TryUrgentTargetSightAction(&targetPos) != 0) {
                     return TRUE;
