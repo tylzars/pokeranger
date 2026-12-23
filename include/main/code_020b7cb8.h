@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-void InitSoundHandle(s32 sound, ...);
+struct Unk020f500c;
+
+void InitSoundHandle(Unk020f500c *sound, ...);

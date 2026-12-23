@@ -13,7 +13,7 @@ s16 GetVectorHeading(Vec3 *vector) {
 }
 
 u8 GetHeadingQuadrant(s32 heading) {
-    if (heading < (s32) 0xffffe6de) {
+    if (heading < -0x1922) {
         return 3;
     }
     if (heading < 0) {

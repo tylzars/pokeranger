@@ -21,7 +21,7 @@ u32 GetFileDataSize(CompressibleFile *file) {
             FSFile copy = *file;
             ReadFile(&copy, &gCompressionHeader, 4);
             DC_FlushRange(&gCompressionHeader, 4);
-            size = (u32) gCompressionHeader >> 8;
+            size = gCompressionHeader >> 8;
         }
     } else {
         size = 0;
@@ -44,7 +44,7 @@ BOOL ReadFileData(CompressibleFile *file, void *buffer, s32 maxSize, ...) {
         chunk = (u8 *) AllocBlock(FILE_READ_CHUNK_SIZE);
         ReadFile(file, &gCompressionHeader, 4);
         DC_FlushRange(&gCompressionHeader, 4);
-        size = (u32) gCompressionHeader >> 8;
+        size = gCompressionHeader >> 8;
         type = gCompressionHeader & 0xf0;
         if (type == 0x10) {
             MI_InitUncompContextLZ(&context, (u8 *) buffer, (const MICompressionHeader *) &gCompressionHeader);

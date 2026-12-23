@@ -32,7 +32,7 @@ s32 GetShadowFullAlpha(void *shadow) {
 void SetShadowAlphaRate(Shadow *shadow, s32 rate) {
     u32 fullAlpha;
     fullAlpha = GetShadowFullAlpha(shadow);
-    shadow->mAlpha = (u32) (fullAlpha * rate) >> 5;
+    shadow->mAlpha = (fullAlpha * rate) >> 5;
 }
 #pragma thumb on
 
@@ -61,10 +61,10 @@ void SetShadowSize(Shadow *shadow, s32 size) {
     shadow->mPaletteAddress = GetVramPaletteOffset(&gShadowMgr->mUnk_04[sizeClass]);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
     s32 x = gShadowMgr->mSizeClasses[sizeClass].mOffsetX << 5;
-    shadow->mOffsetX = ((s64) x * shadow->mScaleX + 0x800) >> 12;
+    shadow->mOffsetX = MUL_FIXED12_ROUNDED(x, shadow->mScaleX);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
     s32 y = gShadowMgr->mSizeClasses[sizeClass].mOffsetY << 5;
-    shadow->mOffsetY = ((s64) y * shadow->mScaleY + 0x800) >> 12;
+    shadow->mOffsetY = MUL_FIXED12_ROUNDED(y, shadow->mScaleY);
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;
     shadow->mSizeShiftS = gShadowMgr->mSizeClasses[sizeClass].mSizeShiftS;
     sizeClass = (Unk02090a4cA) shadow->mSizeClass;

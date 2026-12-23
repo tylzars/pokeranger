@@ -185,7 +185,7 @@ s32 AdvanceEffectColorAnim(EffectColorAnim *anim) {
                     anim->mFlags |= EFFECT_ANIM_LEVEL_FADING;
                     break;
                 case EFFECT_ANIM_CMD_SOUND:
-                    PlayEffectSound((void *) gEffectSoundQueue, command[1]);
+                    PlayEffectSound(gEffectSoundQueue, command[1]);
                     break;
             }
             if ((anim->mFlags & EFFECT_ANIM_DONE) != 0) {

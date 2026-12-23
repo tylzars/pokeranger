@@ -184,7 +184,7 @@ MapWeatherKomorebi *InitMapWeatherKomorebi(MapWeatherKomorebi *komorebi, Map *ma
     komorebi->mOffsetX = 0;
     komorebi->mOffsetY = 0;
     komorebi->mBeamStates = (KomorebiBeamState *) AllocBlock(KOMOREBI_BEAM_COUNT * sizeof(KomorebiBeamState));
-    for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
+    for (i = 0; i < KOMOREBI_BEAM_COUNT; i++) {
         komorebi->mBeamStates[i].mJitterFrames = RandomBelow(&komorebi->mRandom, 100);
         komorebi->mBeamStates[i].mTexOffsetX = RandomBelow(&komorebi->mRandom, 8);
         komorebi->mBeamStates[i].mAlpha = 0;
@@ -206,7 +206,7 @@ void AnimateMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {
     s32 i;
 
     if (komorebi->mLevel != 0 && komorebi->mLoaded != 0 && komorebi->mBeamStates != NULL) {
-        for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
+        for (i = 0; i < KOMOREBI_BEAM_COUNT; i++) {
             komorebi->mBeamStates[i].mJitterFrames++;
             if ((komorebi->mBeamStates[i].mJitterFrames & 15) == 0) {
                 komorebi->mBeamStates[i].mTexOffsetX = RandomBelow(&komorebi->mRandom, 8);
@@ -243,7 +243,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
         layer->mLoaded = TRUE;
     }
     level = layer->mLevel;
-    for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
+    for (i = 0; i < KOMOREBI_BEAM_COUNT; i++) {
         beam = &gKomorebiBeams[i];
         if (level > beam->mFullLevel) {
             layer->mBeamStates[i].mAlpha = beam->mAlpha << 12;
@@ -268,7 +268,7 @@ void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer) {
     reg_G3_MTX_IDENTITY = 0;
     offsetX = layer->mOffsetX;
     offsetY = layer->mOffsetY;
-    for (i = 0; (u32) i < KOMOREBI_BEAM_COUNT; i++) {
+    for (i = 0; i < KOMOREBI_BEAM_COUNT; i++) {
         alpha = layer->mBeamStates[i].mAlpha >> 12;
         if (alpha > 0) {
             reg_G3_POLYGON_ATTR = (alpha << 16) | 0x010000c0;
@@ -431,7 +431,7 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
     } else if (level >= 0) {
         ratio = DivideFixed(level, 0x800);
         fullAlpha = kiri->mKiri3Alpha;
-        alpha = (s32) (((s64) fullAlpha * ratio + 0x800) >> 12);
+        alpha = MUL_FIXED12_ROUNDED(fullAlpha, ratio);
         if (alpha > fullAlpha) {
             alpha = fullAlpha;
         } else if (alpha < 0) {
@@ -470,7 +470,7 @@ void DrawMapWeatherKiri(MapWeatherKiri *kiri) {
         } else {
             ratio = DivideFixed(level, 0x1000);
             fullAlpha = kiri->mKiriZentaiAlpha;
-            alpha = (s32) (((s64) fullAlpha * ratio + 0x800) >> 12);
+            alpha = MUL_FIXED12_ROUNDED(fullAlpha, ratio);
             if (alpha > fullAlpha) {
                 alpha = fullAlpha;
             } else if (alpha < 0) {
@@ -653,7 +653,7 @@ void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxA
             if (level > 0x1000) {
                 alpha = maxAlpha;
             } else if (level >= 0) {
-                alpha = (s32) (((s64) maxAlpha * level + 0x800) >> 12);
+                alpha = MUL_FIXED12_ROUNDED(maxAlpha, level);
                 if (alpha > maxAlpha) {
                     alpha = maxAlpha;
                 } else if (alpha < 0) {
@@ -759,11 +759,8 @@ void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
             kiri->mFadeLevel = kiri->mFadeTargetLevel;
         } else {
             start = kiri->mFadeStartLevel;
-            kiri->mFadeLevel =
-                start +
-                (s32) (((s64) (kiri->mFadeTargetLevel - start) * ((kiri->mFadeFrames << 12) / kiri->mFadeFrameCount) +
-                        0x800) >>
-                       12);
+            kiri->mFadeLevel = start + MUL_FIXED12_ROUNDED(kiri->mFadeTargetLevel - start,
+                                                           (kiri->mFadeFrames << 12) / kiri->mFadeFrameCount);
             if (kiri->mFadeLevel > 0x1000) {
                 kiri->mFadeLevel = 0x1000;
             } else if (kiri->mFadeLevel < 0) {
@@ -793,11 +790,11 @@ void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
 
     if (kiri->mFadeLevel != kiri->mFadeTargetLevel) {
         angle = (Unk0206118cA) gPulseAnglePerFrame;
-        angle = (Unk0206118cA) (s32) (kiri->mPulseAngle + (s32) angle);
-        if ((s32) angle > 0xffff) {
+        angle = (Unk0206118cA) (kiri->mPulseAngle + angle);
+        if (angle > 0xffff) {
             kiri->mPulseAngle = 0;
         } else {
-            kiri->mPulseAngle = (s32) angle;
+            kiri->mPulseAngle = angle;
         }
         kiri->mPulsePauseTimer = 0;
     }
@@ -807,12 +804,12 @@ void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
         }
     } else {
         angle = (Unk0206118cA) gPulseAnglePerFrame;
-        angle = (Unk0206118cA) (s32) (kiri->mPulseAngle + (s32) angle);
-        if ((s32) angle > 0xffff) {
+        angle = (Unk0206118cA) (kiri->mPulseAngle + angle);
+        if (angle > 0xffff) {
             kiri->mPulseAngle = 0;
             kiri->mPulsePauseTimer = gPulsePauseFrameCount;
         } else {
-            kiri->mPulseAngle = (s32) angle;
+            kiri->mPulseAngle = angle;
         }
     }
     if (kiri->mFadeLevel > 0) {
@@ -867,7 +864,7 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
         } else if (kiri->mFadeLevel < 0) {
             tintAlpha = 0;
         } else {
-            tintAlpha = (s32) (((s64) tintMax * kiri->mFadeLevel + 0x800) >> 12);
+            tintAlpha = MUL_FIXED12_ROUNDED(tintMax, kiri->mFadeLevel);
             if (tintAlpha > tintMax) {
                 tintAlpha = tintMax;
             } else if (tintAlpha < 0) {
@@ -950,9 +947,7 @@ void MapWeatherSmoke::Update() {
             mFadeLevel = mFadeTargetLevel;
         } else {
             start = mFadeStartLevel;
-            mFadeLevel =
-                start +
-                (s32) (((s64) (mFadeTargetLevel - start) * ((mFadeFrames << 12) / mFadeFrameCount) + 0x800) >> 12);
+            mFadeLevel = start + MUL_FIXED12_ROUNDED(mFadeTargetLevel - start, (mFadeFrames << 12) / mFadeFrameCount);
             if (mFadeLevel > 0x1000) {
                 mFadeLevel = 0x1000;
             } else if (mFadeLevel < 0) {
@@ -971,11 +966,11 @@ void MapWeatherSmoke::Animate() {
 
     if (mFadeLevel != mFadeTargetLevel) {
         angle = (Unk02060df4A) gPulseAnglePerFrame;
-        angle = (Unk02060df4A) (s32) (mPulseAngle + (s32) angle);
-        if ((s32) angle > 0xffff) {
+        angle = (Unk02060df4A) (mPulseAngle + angle);
+        if (angle > 0xffff) {
             mPulseAngle = 0;
         } else {
-            mPulseAngle = (s32) angle;
+            mPulseAngle = angle;
         }
         mPulsePauseTimer = 0;
     }
@@ -985,12 +980,12 @@ void MapWeatherSmoke::Animate() {
         }
     } else {
         angle = (Unk02060df4A) gPulseAnglePerFrame;
-        angle = (Unk02060df4A) (s32) (mPulseAngle + (s32) angle);
-        if ((s32) angle > 0xffff) {
+        angle = (Unk02060df4A) (mPulseAngle + angle);
+        if (angle > 0xffff) {
             mPulseAngle = 0;
             mPulsePauseTimer = gPulsePauseFrameCount;
         } else {
-            mPulseAngle = (s32) angle;
+            mPulseAngle = angle;
         }
     }
     if (mFadeLevel > 0) {
@@ -1052,7 +1047,7 @@ void MapWeatherSmoke::Draw() {
         } else if (mFadeLevel < 0) {
             tintAlpha = 0;
         } else {
-            tintAlpha = (s32) (((s64) fullTintAlpha * mFadeLevel + 0x800) >> 12);
+            tintAlpha = MUL_FIXED12_ROUNDED(fullTintAlpha, mFadeLevel);
             if (tintAlpha > fullTintAlpha) {
                 tintAlpha = fullTintAlpha;
             } else if (tintAlpha < 0) {
@@ -1285,7 +1280,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
         alpha = 0;
     } else if (kaze->mStrength < 31) {
         ratio = (kaze->mStrength << 12) / 30;
-        alpha = (s32) (((s64) alpha * ratio + 0x800) >> 12);
+        alpha = MUL_FIXED12_ROUNDED(alpha, ratio);
         if (alpha > 0x1000) {
             alpha = 0x1000;
         } else if (alpha < 0) {
@@ -1314,7 +1309,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     } else if (alpha == 0x1000) {
         streakAlpha = 30;
     } else {
-        streakAlpha = (s32) (((s64) alpha * 30 + 0x800) >> 12);
+        streakAlpha = MUL_FIXED12_ROUNDED(alpha, 30);
         if (streakAlpha > 30) {
             streakAlpha = 30;
         } else if (streakAlpha < 0) {
@@ -1352,7 +1347,7 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
     } else if (alpha == 0x1000) {
         alpha = 16;
     } else {
-        alpha = (s32) (((s64) alpha * 16 + 0x800) >> 12);
+        alpha = MUL_FIXED12_ROUNDED(alpha, 16);
         if (alpha > 16) {
             alpha = 16;
         } else if (alpha < 0) {
@@ -1429,7 +1424,7 @@ void UpdateMapWeatherSandstorm(MapWeatherSandstorm *layer) {
 
 void AnimateMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     if (sandstorm->mState != MAP_WEATHER_FADE_OFF) {
-        sandstorm->mScroll = sandstorm->mScroll + (s32) (((s64) sandstorm->mScrollScale * 0x3000 + 0x800) >> 12);
+        sandstorm->mScroll = sandstorm->mScroll + MUL_FIXED12_ROUNDED(sandstorm->mScrollScale, 0x3000);
         if (sandstorm->mScroll > WIPE_SCROLL_WRAP) {
             sandstorm->mScroll = sandstorm->mScroll - WIPE_SCROLL_WRAP;
         }
@@ -1475,7 +1470,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
         alpha = 0;
     } else if (sandstorm->mStrength < 31) {
         ratio = (sandstorm->mStrength << 12) / 30;
-        alpha = (s32) (((s64) alpha * ratio + 0x800) >> 12);
+        alpha = MUL_FIXED12_ROUNDED(alpha, ratio);
         if (alpha > 0x1000) {
             alpha = 0x1000;
         } else if (alpha < 0) {
@@ -1504,7 +1499,7 @@ void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm) {
     } else if (alpha == 0x1000) {
         alpha = 16;
     } else {
-        alpha = (s32) (((s64) alpha * 16 + 0x800) >> 12);
+        alpha = MUL_FIXED12_ROUNDED(alpha, 16);
         if (alpha > 16) {
             alpha = 16;
         } else if (alpha < 0) {

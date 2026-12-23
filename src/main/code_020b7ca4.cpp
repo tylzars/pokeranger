@@ -2,7 +2,7 @@
 
 #pragma thumb on
 
-void ReleaseSoundHandle(s32 sound, ...) {
+void ReleaseSoundHandle(Unk020f500c *sound, ...) {
     NNS_SndHandleReleaseSeq(*(NNSSndSeqPlayer ***) (&sound + 1));
 }
 

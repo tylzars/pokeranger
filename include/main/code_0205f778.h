@@ -133,7 +133,7 @@ struct HeapByteSwap {
     /* 09 */ u8 mOldSecondByte;
 };
 
-#define KOMOREBI_BEAM_COUNT 6
+#define KOMOREBI_BEAM_COUNT 6u
 struct KomorebiBeam {
     /* 00 */ s16 mX;
     /* 02 */ s16 mY;

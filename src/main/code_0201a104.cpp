@@ -19,7 +19,7 @@ void AddStat64(PlayStats *stats, u32 statId, s32 delta) {
     u32 index = statId & STAT_INDEX_MASK;
     u32 mode = statId & STAT_KEEP_MASK;
     if ((statId & STAT_TYPE_MASK) == STAT_TYPE_VALUE) {
-        u64 sum = (s64) delta + stats->mValues64[index];
+        u64 sum = delta + stats->mValues64[index];
         if (mode == 0 || (mode == STAT_KEEP_MAX && stats->mValues64[index] < sum) ||
             (mode == STAT_KEEP_MIN && sum < stats->mValues64[index])) {
             stats->mValues64[index] = sum;

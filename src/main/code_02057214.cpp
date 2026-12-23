@@ -60,8 +60,8 @@ static inline MapCellAttr *GetMapCellAttr(Map *map, Vec3 *pos) {
     MapCollHeader *header;
     MapCellAttr *attr;
     header = map->mCollHeader;
-    if (header != NULL && cell.mCollision >= 0 && (u32) cell.mCollision < header->mWidth && cell.mTerrain >= 0 &&
-        (u32) cell.mTerrain < header->mHeight) {
+    if (header != NULL && cell.mCollision >= 0 && cell.mCollision < header->mWidth && cell.mTerrain >= 0 &&
+        cell.mTerrain < header->mHeight) {
         u16 *row = header->mCells + header->mWidth * cell.mTerrain;
         u16 value = row[cell.mCollision];
         if ((value & MAP_CELL_OVERRIDE) > 0) {

@@ -12,7 +12,7 @@ s32 GetCellTerrain(MapColl *probe, MapCellAttr *cell) {
         s32 y = cell->mTerrain;
         s32 x = cell->mCollision;
         MapCellAttr *attr;
-        if (header != NULL && x >= 0 && (u32) x < header->mWidth && y >= 0 && (u32) y < header->mHeight) {
+        if (header != NULL && x >= 0 && x < header->mWidth && y >= 0 && y < header->mHeight) {
             u16 *row = header->mCells + header->mWidth * y;
             u16 value = row[x];
             if ((value & MAP_CELL_OVERRIDE) > 0) {

@@ -5,7 +5,7 @@
 
 #pragma thumb off
 
-CollCommon::CollCommon(u8 b, s32 c) {
+CollCommon::CollCommon(u8 b, Character *c) {
     mKindBits = b;
     mTargetMask = 0xff;
     mHitKind = 0;

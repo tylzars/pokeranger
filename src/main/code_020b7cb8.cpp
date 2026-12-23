@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-void InitSoundHandle(s32 sound, ...) {
+void InitSoundHandle(Unk020f500c *sound, ...) {
     HandleInit(*(NNSSndSeqPlayer ***) (&sound + 1));
 }

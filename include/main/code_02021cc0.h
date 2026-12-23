@@ -48,10 +48,7 @@ BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos);
 struct Unk02024a4c;
 
 struct Unk02022808D {
-    /* 0x0 */ s32 mUnk_00;
-    /* 0x4 */ s32 mUnk_04;
-    /* 0x8 */ s32 mUnk_08;
-    /* 0xc */ s32 mUnk_0c;
+    /* 0x0 */ s32 mUnk_00[4];
 };
 
 struct LinePoint {

@@ -15,7 +15,7 @@
 #pragma optimization_level 0
 
 Microphone *gMicrophone;
-s32 gCompressionHeader;
+u32 gCompressionHeader;
 FileSystem *gFileSystem;
 s32 gMicBufferFullCount;
 

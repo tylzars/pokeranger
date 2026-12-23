@@ -45,7 +45,7 @@ MapCellAttr GetMaskedCellAttr(MapColl *probe, s32 column, s32 row) {
     if (map != NULL) {
         MapCollHeader *header = map->mCollHeader;
         MapCellAttr *attr;
-        if (header != NULL && column >= 0 && (u32) column < header->mWidth && row >= 0 && (u32) row < header->mHeight) {
+        if (header != NULL && column >= 0 && column < header->mWidth && row >= 0 && row < header->mHeight) {
             u16 *cellRow = header->mCells + header->mWidth * row;
             u16 value = cellRow[column];
             if ((value & MAP_CELL_OVERRIDE) > 0) {

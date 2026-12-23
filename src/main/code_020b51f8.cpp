@@ -50,14 +50,14 @@ HeapBlock *AllocHeapBlockFromStart(BlockHeap *heap, HeapBlock *node, u32 size, u
     block = heap->mHead;
     if (block == NULL) {
         space = heap->mEnd - start;
-        if (space > 0 && (u32) space >= size) {
+        if (space > 0 && space >= size) {
             block = NULL;
         } else {
             return NULL;
         }
     } else {
         space = block->mStart - start;
-        if (space > 0 && (u32) space >= size) {
+        if (space > 0 && space >= size) {
             block = NULL;
         } else {
             while (block != NULL) {
@@ -74,7 +74,7 @@ HeapBlock *AllocHeapBlockFromStart(BlockHeap *heap, HeapBlock *node, u32 size, u
                 } else {
                     space = heap->mEnd - start;
                 }
-                if (space > 0 && (u32) space >= size) {
+                if (space > 0 && space >= size) {
                     break;
                 }
                 block = nextBlock;

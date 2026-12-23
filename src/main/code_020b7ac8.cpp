@@ -7,9 +7,9 @@
 #pragma optimization_level 0
 
 HSN::FgmHandle::FgmHandle() : mSeqArcNo(0), mFgmNumber(-1) {
-    InitSoundHandle((s32) gSound, &mHandle);
+    InitSoundHandle(gSound, &mHandle);
 }
 
 HSN::FgmHandle::~FgmHandle() {
-    ReleaseSoundHandle((s32) gSound, &mHandle);
+    ReleaseSoundHandle(gSound, &mHandle);
 }

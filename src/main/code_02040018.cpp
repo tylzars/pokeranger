@@ -457,7 +457,7 @@ Pokemon *SpawnPokemonFromCharacter(Pokemon *character, int species, Vec3 *positi
     params.mPartyIndex = 1;
     params.mUnk_2a = 0;
     params.mUnk_2c = character;
-    return (Pokemon *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mUnk_00);
+    return new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&params, character->mUnk_00);
 }
 
 Unk02040018G *SpawnYakumonoFromCharacter(Pokemon *character, int yakumonoId, Vec3 *position) {

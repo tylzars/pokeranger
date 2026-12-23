@@ -23,10 +23,12 @@ extern u8 data_020e48ec[];
 #define COLLISION_FLAG_SOLID 0x20
 // Height slack used for the two kind pairs tested with it.
 #define COLLISION_HEIGHT_SLACK 0x1400
+class Character;
+
 class CollCommon {
 public:
     CollCommon();
-    CollCommon(u8 b, s32 c);
+    CollCommon(u8 b, Character *c);
     virtual ~CollCommon();
     virtual void func_v2(CollCommon *a);
     virtual s32 vfunc_3();
@@ -40,7 +42,7 @@ public:
     /* 06 */ u8 mHitKind;
     /* 07 */ u8 mFlags;
     /* 08 */ CollisionShape mShape;
-    /* 34 */ s32 mOwner;
+    /* 34 */ Character *mOwner;
     /* 38 */ CollCommon *mPrev;
     /* 3c */ CollCommon *mNext;
 };

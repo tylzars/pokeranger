@@ -27,14 +27,14 @@ void SetEffectViewCullBySerial(EffectMgr *manager, Unk0206a318C *handle, s32 cul
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (handle->mUnk_04 == effect->mSerial) {
-            effect->mCullDisabled = (u8) (cull == 0 ? 1 : 0);
+            effect->mCullDisabled = cull == 0 ? 1 : 0;
         }
     }
     for (i = 0; i < manager->mEmitterCount; i++) {
         Unk0206e77c *emitter = &manager->mEmitters[i];
         if (emitter->mEffectId != 0) {
             if (handle->mUnk_04 == emitter->mSerial) {
-                emitter->mCullDisabled = (u8) (cull == 0 ? 1 : 0);
+                emitter->mCullDisabled = cull == 0 ? 1 : 0;
             }
         }
     }

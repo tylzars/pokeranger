@@ -16,7 +16,7 @@ void ReleaseEffectEmitter(Unk0206e77c *emitter) {
             emitter->mSequence = NULL;
         }
     } else if (IsPolygonEffectId(emitter->mEffectId) != 0) {
-        PolygonEffect *polygon = FindPolygonEffectById((PolygonEffect *) gPolygonEffectMgr, emitter->mPolygonEffectId);
+        PolygonEffect *polygon = FindPolygonEffectById(gPolygonEffectMgr->mEffects, emitter->mPolygonEffectId);
         if (polygon != NULL) {
             RemovePolygonEffect((Unk02068fa4 *) polygon);
             if (emitter->mPlayingSoundId != 0) {

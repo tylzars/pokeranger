@@ -70,10 +70,10 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
         }
         line->mTextureScroll = line->mTextureScroll - 0x1000;
     }
-    previousLeftX = ((points->mEdge.mUnk_00 - 0x80000) << 9) >> 16;
-    previousLeftY = (s16) (points->mEdge.mUnk_04 - 0x60000 >> 7);
-    previousRightX = (s16) (points->mEdge.mUnk_08 - 0x80000 >> 7);
-    previousRightY = ((points->mEdge.mUnk_0c - 0x60000) << 9) >> 16;
+    previousLeftX = ((points->mEdge.mUnk_00[0] - 0x80000) << 9) >> 16;
+    previousLeftY = (s16) (points->mEdge.mUnk_00[1] - 0x60000 >> 7);
+    previousRightX = (s16) (points->mEdge.mUnk_00[2] - 0x80000 >> 7);
+    previousRightY = ((points->mEdge.mUnk_00[3] - 0x60000) << 9) >> 16;
     polygonId = 4;
     for (point = 1; point <= segmentCount; point++) {
         s32 leftX;
@@ -87,11 +87,11 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
             texturePosition -= 0x20000;
         }
         edge = &points[point].mEdge;
-        leftX = edge->mUnk_00 - 0x80000 >> 7;
+        leftX = edge->mUnk_00[0] - 0x80000 >> 7;
         leftX = (s16) leftX;
-        leftY = points[point].mEdge.mUnk_04 - 0x60000 << 9 >> 16;
-        rightX = (s16) (points[point].mEdge.mUnk_08 - 0x80000 >> 7);
-        rightY = points[point].mEdge.mUnk_0c - 0x60000 << 9 >> 16;
+        leftY = points[point].mEdge.mUnk_00[1] - 0x60000 << 9 >> 16;
+        rightX = (s16) (points[point].mEdge.mUnk_00[2] - 0x80000 >> 7);
+        rightY = points[point].mEdge.mUnk_00[3] - 0x60000 << 9 >> 16;
         temp = texturePosition;
         texturePosition += points[point].mLength;
         startCoord = (u16) ((temp << 8) >> 16);

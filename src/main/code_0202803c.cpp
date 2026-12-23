@@ -193,7 +193,7 @@ void ShowCaptureNumber(CaptureNumberMgr *mgr, Pokemon *character) {
             continue;
         }
         Unk020288b0A k = (Unk020288b0A) mgr->mNumbers[i].mOwnerSerial;
-        if ((s32) k == character->CharacterHandleKey::mSerial) {
+        if (k == character->CharacterHandleKey::mSerial) {
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0x3c);
             return;
         }
@@ -219,7 +219,7 @@ void ShowCaptureOk(CaptureNumberMgr *mgr, Pokemon *character) {
             continue;
         }
         Unk02028814A k = (Unk02028814A) mgr->mNumbers[i].mOwnerSerial;
-        if ((s32) k == character->CharacterHandleKey::mSerial) {
+        if (k == character->CharacterHandleKey::mSerial) {
             mgr->mNumbers[i].mFlags = CAPTURE_NUMBER_OK;
             StartCaptureNumber(mgr, &mgr->mNumbers[i], character, 0xf0);
             mgr->mNumbers[i].mScaleTimer = 0x34;

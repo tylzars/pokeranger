@@ -36,7 +36,7 @@ inline TPTargetCharacter::TPTargetCharacter() {
     mTouchOwner = 0;
 }
 
-Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(0x1000) {
+Character::Character(Map *b) : CollCommon(0, this), MapAccess(b), MapColl(0x1000) {
     mMgrNext = 0;
     mMgrPrev = 0;
     mCharacterHeading = 0;
@@ -64,8 +64,8 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mConditionFlags = 0;
     mMemberIndex = 0xff;
     mAlpha = 0x1e;
-    ConstructColorFadeEx((ColorFade *) &mConditionFade, 0, 0);
-    ConstructColorFadeEx((ColorFade *) &mDamageFlashFade, 0, 0);
+    ConstructColorFadeEx(&mConditionFade, 0, 0);
+    ConstructColorFadeEx(&mDamageFlashFade, 0, 0);
     mEffectsHidden = 0;
     mUnk_44c.mUnk_00 = 0;
     mUnk_44c.mUnk_04 = 0;

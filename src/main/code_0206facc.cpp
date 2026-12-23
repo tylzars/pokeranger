@@ -79,8 +79,8 @@ void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
     g = &gMapMgr->mRandom;
     e = NextRandom(g);
     f = RandomBelow(g, 24) + 16;
-    mUnk_08 = (s32) (((s64) f * gSinCosTable[(e >> 4) * 2 + 1] + 0x800) >> 12);
-    mUnk_10 = (s32) (((s64) f * gSinCosTable[(e >> 4) * 2] + 0x800) >> 12);
+    mUnk_08 = MUL_FIXED12_ROUNDED(f, gSinCosTable[(e >> 4) * 2 + 1]);
+    mUnk_10 = MUL_FIXED12_ROUNDED(f, gSinCosTable[(e >> 4) * 2]);
     mUnk_0c = 0;
     SetEffectHandle(&d, SpawnEffect(mUnk_20, 0x145, 0, 0, 0, 0, 0xffff, 0, 0, 6));
     mUnk_00.mUnk_00 = d.mUnk_00;

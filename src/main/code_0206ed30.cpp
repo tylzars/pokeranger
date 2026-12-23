@@ -46,6 +46,6 @@ void SetEmitterAlphaMax(Unk0206a318C *handle, s32 alpha) {
         emitter = NULL;
     }
     if (emitter) {
-        emitter->mAlphaMax = (u8) alpha;
+        emitter->mAlphaMax = alpha;
     }
 }

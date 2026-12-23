@@ -3,4 +3,6 @@
 #include "types.h"
 #include "code_020bd20c.h"
 
-void ReleaseSoundHandle(s32 sound, ...);
+struct Unk020f500c;
+
+void ReleaseSoundHandle(Unk020f500c *sound, ...);

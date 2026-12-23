@@ -12,4 +12,4 @@ s32 MI_ReadUncompLZ8(MIUncompContextLZ *a, void *b, s32 c);
 BOOL ReadFileData(CompressibleFile *file, void *buffer, s32 maxSize, ...);
 u32 GetFileDataSize(CompressibleFile *file);
 
-extern s32 gCompressionHeader;
+extern u32 gCompressionHeader;
