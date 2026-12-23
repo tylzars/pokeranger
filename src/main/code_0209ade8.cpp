@@ -50,7 +50,7 @@ BOOL ReadCartridgeData(u8 *dest, s32 size) {
     if (size == 0) {
         size = GetCartridgeDataSize();
     }
-    result = CopyCartridge16(0x08100010, (u32) dest, size) != 0 ? 1 : 0;
+    result = CopyCartridge16(0x08100010, dest, size) != 0 ? 1 : 0;
     if (CTRDG_IsExisting() == 0) {
         return FALSE;
     }

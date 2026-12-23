@@ -908,7 +908,7 @@ void Pokemon::UpdateTouchArea() {
         s32 q = mRecord->mTouchOffsetY;
         s32 k = mRecord->mTouchOffsetZ;
         z = k;
-        if ((u32) GetFacing() >= 2) {
+        if (GetFacing() >= 2) {
             p = -p;
         }
         x = p + (Billboard::mAnim.mOffsetX >> 8) << 9;

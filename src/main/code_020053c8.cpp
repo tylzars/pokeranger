@@ -7,7 +7,7 @@
 BOOL SetCharacterObjDesc(Character *character, int descIndex) {
     ObjDescEntry **descs = character->GetObjDescs();
     if (descs != NULL && descs[descIndex] != NULL) {
-        SetBillboardDataAndRestart(*OFFSET_PTR(Billboard, character, 8), descs[descIndex]);
+        SetBillboardDataAndRestart(*character, descs[descIndex]);
         character->mAnimation = descIndex;
         return TRUE;
     }

@@ -186,27 +186,25 @@ void MapCamera::AdvanceLookAt() {
     mLookAtX.z = z;
 }
 
-enum Unk02053b5cA { Unk02053b5cA_0 };
-
 BOOL MapCamera::SetupMapView(Map *map) {
     if (mEnabled == 0) {
         return FALSE;
     }
     s32 top = 0x11750;
     s32 bottom = 0x7d0;
-    Unk02053b5cA left = (Unk02053b5cA) 0;
+    s32 left = 0;
     s32 right = 0x20000;
     s32 scale = mViewScale;
     if (scale != 0x1000) {
         top = MUL_FIXED12_ROUNDED(scale, 0x11750);
         bottom = MUL_FIXED12_ROUNDED(scale, 0x7d0);
         right = MUL_FIXED12_ROUNDED(scale, 0x20000);
-        left = (Unk02053b5cA) 0;
+        left = 0;
     }
     mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = top;
     mCamera.mBottom = bottom;
-    mCamera.mFovSinOrLeft = (s32) left;
+    mCamera.mFovSinOrLeft = left;
     mCamera.mFovCosOrRight = right;
     PlaceInMap(map);
     return mCamera.SetupView();

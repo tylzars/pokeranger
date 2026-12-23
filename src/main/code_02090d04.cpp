@@ -52,7 +52,7 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             cell.mTerrain = cellOverride->mRow;
             RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
         }
-        FreeMapCellOverrides(yakumono->MapAccess::mUnk_00, (MapCellOverride *) yakumono->mCellOverrides);
+        FreeMapCellOverrides(yakumono->MapAccess::mUnk_00, yakumono->mCellOverrides);
         yakumono->mCellOverrides = NULL;
         return TRUE;
     }
@@ -195,7 +195,7 @@ Vec3 Yakumono::func_02002434() {
 }
 
 ObjDescEntry **Yakumono::GetObjDescs() {
-    return (ObjDescEntry **) mObjDescs;
+    return mObjDescs;
 }
 
 s32 Yakumono::GetSpeciesNo() {

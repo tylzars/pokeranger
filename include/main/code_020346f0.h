@@ -641,7 +641,7 @@ public:
     s32 GetPlayerHeading();
     void SetMoveAnimation();
     void FaceHeading();
-    int GetFacing();
+    u32 GetFacing();
     void SetFacing(int b);
     s32 GetAnimation();
     void SetAnimation(int b);

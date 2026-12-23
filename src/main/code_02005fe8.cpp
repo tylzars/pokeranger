@@ -334,8 +334,8 @@ void ControlWalk::func_v2(Character *owner) {
 
 void ControlRun::func_v2(Character *owner) {
     ControlMove::func_v2(owner);
-    mMoveX = (s32) ((((s64) mMoveX << 12) + 0x800) >> 12);
-    mMoveY = (s32) ((((s64) mMoveY << 12) + 0x800) >> 12);
+    mMoveX = (((s64) mMoveX << 12) + 0x800) >> 12;
+    mMoveY = (((s64) mMoveY << 12) + 0x800) >> 12;
     if (mRunSpeed != 0 && owner->mCharacterSpeed != 0) {
         s32 scale = MUL_FIXED12_ROUNDED(DivideFixed(mRunSpeed, owner->mCharacterSpeed), 0xd56) + 0x2aa;
         s32 factor = (scale << 12) / 0x1000;

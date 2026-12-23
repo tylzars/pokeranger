@@ -42,7 +42,7 @@ static inline BOOL IsOneShotYakumonoAction(s32 actionId) {
 void CheckYakumonoHits(Yakumono *yakumono) {
     HitAreaList *list;
     HitArea *area;
-    Yakumono *none;
+    Character *none;
     if ((yakumono->mCharacterFlags & 3) == 0) {
         return;
     }
@@ -57,8 +57,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     for (area = list->mHead; area != NULL; area = GetNextHitArea(area)) {
         if ((area->mFlags & 1) != 0) {
             if ((area->mTargetMask & 8) != 0) {
-                if (((IsCharacterHandleValid(&area->mOwner) != FALSE) ? ((Yakumono *) area->mOwner.mCharacter)
-                                                                      : (none)) != yakumono) {
+                if (((IsCharacterHandleValid(&area->mOwner) != FALSE) ? area->mOwner.mCharacter : none) != yakumono) {
                     CollCommon &coll = *yakumono;
                     RefreshCollisionShape(coll);
                     if (DoShapesOverlap(area, &yakumono->CollCommon::mShape) != FALSE) {

@@ -19,7 +19,7 @@ void Pokemon::SetBodyOffsetAndRadius(s32 enable) {
         x = record->mBodyOffsetX;
         y = record->mBodyOffsetY;
         z = record->mBodyOffsetZ;
-        if ((u32) GetFacing() >= 2) {
+        if (GetFacing() >= 2) {
             x = -x;
         }
         x = (x + (mAnim.mOffsetX >> 8)) << 9;

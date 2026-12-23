@@ -7,8 +7,8 @@
 
 s32 OS_UnLockCartridge(u16 a);
 
-s32 CopyCartridge16(u32 a, u32 b, u32 c) {
-    return CopyCartridge(0, (void *) a, (void *) b, c, 0x11);
+s32 CopyCartridge16(u32 a, void *b, u32 c) {
+    return CopyCartridge(0, (void *) a, b, c, 0x11);
 }
 
 s32 CopyCartridge(u32 a, void *b, void *c, u32 d, u32 e) {

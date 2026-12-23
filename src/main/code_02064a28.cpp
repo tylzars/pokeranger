@@ -110,7 +110,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
     i = 0;
     object.mShape.mPos = *newPosition;
     for (other = gCollisionListPointer->mHead; other != NULL; other = other->mNext) {
-        Pokemon *owner;
+        Character *owner;
         s32 distance;
         if (other == &object) {
             continue;
@@ -121,7 +121,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
         if ((other->mFlags & COLLISION_FLAG_SOLID) == 0) {
             continue;
         }
-        owner = (Pokemon *) other->mOwner;
+        owner = other->mOwner;
         if (owner == NULL) {
             continue;
         }

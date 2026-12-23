@@ -28,7 +28,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     u32 i;
     u32 screenOffset;
     u32 j;
-    s32 endTile;
+    u32 endTile;
     u32 paletteOffset;
     s32 byteCounts[2];
     u16 *rowMap;
@@ -58,11 +58,11 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     } else if (tileX <= 32) {
         endTile = tileX;
         endTile += width;
-        if ((u32) endTile <= 32) {
+        if (endTile <= 32) {
             colSpans[1] = width;
         } else {
             colSpans[1] = 32 - tileX;
-            if ((u32) (endTile - 32) <= 32) {
+            if (endTile - 32 <= 32) {
                 colSpans[2] = endTile - 32;
             } else {
                 colSpans[2] = 32;
@@ -72,7 +72,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     } else {
         endTile = tileX;
         endTile += width;
-        if ((u32) endTile <= 64) {
+        if (endTile <= 64) {
             colSpans[2] = width;
         } else {
             colSpans[2] = 64 - tileX;
@@ -90,11 +90,11 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     } else if (tileY <= 32) {
         endTile = tileY;
         endTile += height;
-        if ((u32) endTile <= 32) {
+        if (endTile <= 32) {
             rowSpans[1] = height;
         } else {
             rowSpans[1] = 32 - tileY;
-            if ((u32) (endTile - 32) <= 32) {
+            if (endTile - 32 <= 32) {
                 rowSpans[2] = endTile - 32;
             } else {
                 rowSpans[2] = 32;
@@ -104,7 +104,7 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     } else {
         endTile = tileY;
         endTile += height;
-        if ((u32) endTile <= 64) {
+        if (endTile <= 64) {
             rowSpans[2] = height;
         } else {
             rowSpans[2] = 64 - tileY;

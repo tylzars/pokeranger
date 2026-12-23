@@ -106,7 +106,7 @@ extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
         *(Unk01ffb1d4A *) &position = *(Unk01ffb1d4A *) pokemon->vfunc_08();
         offsetX = pokemon->mRecord->mDrawParams->mShadowOffsetX;
         offsetZ = pokemon->mRecord->mDrawParams->mShadowOffsetZ;
-        if ((u32) pokemon->GetFacing() >= 2) {
+        if (pokemon->GetFacing() >= 2) {
             offsetX = -offsetX;
         }
         offsetX += pokemon->mAnim.mOffsetX >> 8;
