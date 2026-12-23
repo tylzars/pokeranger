@@ -54,12 +54,12 @@ public:
     void DrawWithAlpha();
     void Update(s32 a);
 
-    /* 2b0 */ s16 mUnk_2b0;
-    /* 2b2 */ s16 mUnk_2b2;
-    /* 2b4 */ s16 mUnk_2b4;
-    /* 2b6 */ s8 mUnk_2b6;
-    /* 2b7 */ s8 mUnk_2b7;
-    /* 2b8 */ u8 mUnk_2b8;
+    /* 2b0 */ s16 mX;
+    /* 2b2 */ s16 mY;
+    /* 2b4 */ s16 mZ;
+    /* 2b6 */ s8 mAnimId;
+    /* 2b7 */ s8 mTimer;
+    /* 2b8 */ u8 mAlpha;
 };
 
 // Which link level the antenna shows.
@@ -124,15 +124,15 @@ public:
     BOOL IsTapped(s32 a, s32 b);
     void StartMove(s32 b, s32 c, s32 d);
 
-    /* 2b0 */ void *mUnk_2b0;
-    /* 2b4 */ ObjDescEntry *mUnk_2b4[9];
-    /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ s32 mUnk_2e0;
-    /* 2e4 */ s32 mUnk_2e4;
-    /* 2e8 */ u8 mUnk_2e8;
-    /* 2e9 */ u8 mUnk_2e9;
-    /* 2ea */ u8 mUnk_2ea;
+    /* 2b0 */ void *mFile;
+    /* 2b4 */ ObjDescEntry *mDescs[9];
+    /* 2d8 */ s32 mEndX;
+    /* 2dc */ s32 mEndY;
+    /* 2e0 */ s32 mXPerFrame;
+    /* 2e4 */ s32 mYPerFrame;
+    /* 2e8 */ u8 mDescIndex;
+    /* 2e9 */ u8 mMoving;
+    /* 2ea */ u8 mTappable;
 };
 
 // one of the two machine sprites
@@ -146,12 +146,12 @@ public:
     void DrawWithMaterial();
     void Update();
 
-    /* 2b0 */ void *mUnk_2b0;
-    /* 2b4 */ ObjDescEntry *mUnk_2b4[2];
-    /* 2bc */ s32 mUnk_2bc;
-    /* 2c0 */ s32 mUnk_2c0;
-    /* 2c4 */ u8 mUnk_2c4;
-    /* 2c5 */ u8 mUnk_2c5;
+    /* 2b0 */ void *mFile;
+    /* 2b4 */ ObjDescEntry *mDescs[2];
+    /* 2bc */ s32 mEndY;
+    /* 2c0 */ s32 mYPerFrame;
+    /* 2c4 */ u8 mDescIndex;
+    /* 2c5 */ u8 mMoving;
 };
 
 class CommuScrollBarCtrl : public ScrollBarBase {
@@ -162,16 +162,16 @@ public:
             ::operator delete(a);
         }
         CommuArrowObj(u16 a) : ArrowObj(a) {
-            mUnk_70 = 0;
+            mShowTimer = 0;
         }
         CommuArrowObj(CommuArrowObj &a) : ArrowObj(a) {
-            mUnk_70 = a.mUnk_70;
+            mShowTimer = a.mShowTimer;
         }
         virtual ~CommuArrowObj() {}
         virtual void UpdateObj();
         void ShowBriefly();
 
-        /* 70 */ s32 mUnk_70;
+        /* 70 */ s32 mShowTimer;
     };
 
     CommuScrollBarCtrl(s32 a);
@@ -298,27 +298,27 @@ public:
     void StartAlpha(s32 a, s32 b);
     void DrawWithAlpha();
 
-    /* 2b0 */ EggCommand *mUnk_2b0;
-    /* 2b4 */ EffectEmitter *mUnk_2b4;
-    /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ HSN::FgmHandle mUnk_2bc;
-    /* 2cc */ s32 mUnk_2cc;
-    /* 2d0 */ s32 mUnk_2d0;
-    /* 2d4 */ s32 mUnk_2d4;
-    /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ s32 mUnk_2e0;
-    /* 2e4 */ s32 mUnk_2e4;
-    /* 2e8 */ s32 mUnk_2e8;
-    /* 2ec */ s32 mUnk_2ec;
-    /* 2f0 */ s32 mUnk_2f0;
+    /* 2b0 */ EggCommand *mScript;
+    /* 2b4 */ EffectEmitter *mEffectEmitter;
+    /* 2b8 */ s32 mEffectSerial;
+    /* 2bc */ HSN::FgmHandle mFgmHandle;
+    /* 2cc */ s32 mEndY;
+    /* 2d0 */ s32 mYPerFrame;
+    /* 2d4 */ s32 mScaleX;
+    /* 2d8 */ s32 mScaleY;
+    /* 2dc */ s32 mEndScaleX;
+    /* 2e0 */ s32 mEndScaleY;
+    /* 2e4 */ s32 mScaleTimer;
+    /* 2e8 */ s32 mAlpha;
+    /* 2ec */ s32 mEndAlpha;
+    /* 2f0 */ s32 mAlphaTimer;
     /* 2f4 */ s32 mUnk_2f4;
-    /* 2f8 */ s32 mUnk_2f8;
-    /* 2fc */ s32 mUnk_2fc;
-    /* 300 */ u16 mUnk_300;
-    /* 302 */ s16 mUnk_302;
-    /* 304 */ u8 mUnk_304;
-    /* 305 */ u8 mUnk_305;
+    /* 2f8 */ s32 mEndAngle;
+    /* 2fc */ s32 mAngleTimer;
+    /* 300 */ u16 mScriptPos;
+    /* 302 */ s16 mScriptTimer;
+    /* 304 */ u8 mIndex;
+    /* 305 */ u8 mMoving;
 };
 
 // one machine and its display board (hyouji)

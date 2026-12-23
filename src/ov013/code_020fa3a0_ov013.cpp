@@ -264,13 +264,13 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     DataFile data;
     CompressibleFile file;
     s32 i;
-    mUnk_2b0 = 0;
-    mUnk_2d8 = 0;
-    mUnk_2dc = 0;
-    mUnk_2e0 = 0;
-    mUnk_2e4 = 0;
-    mUnk_2e8 = 0;
-    mUnk_2e9 = 0;
+    mFile = 0;
+    mEndX = 0;
+    mEndY = 0;
+    mXPerFrame = 0;
+    mYPerFrame = 0;
+    mDescIndex = 0;
+    mMoving = 0;
     ClearDataFile(&data);
     InitFile(&file);
     if (charIndex == 0) {
@@ -278,53 +278,53 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
     } else {
         OpenCompressibleFile(&file, "mainmenu/DLminun.dat");
     }
-    mUnk_2b0 = AllocBlock(GetFileBufferSize(&file, 1));
-    ReadFileData(&file, mUnk_2b0, 0);
-    DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
-    LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
+    mFile = AllocBlock(GetFileBufferSize(&file, 1));
+    ReadFileData(&file, mFile, 0);
+    DC_FlushRange(mFile, GetFileDataSize(&file));
+    LoadDataFileData(&data, mFile, GetFileDataSize(&file));
     for (i = 0; i < 9; i++) {
-        mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gCharDescNames[i]);
+        mDescs[i] = (ObjDescEntry *) FindDataFileEntry(&data, gCharDescNames[i]);
     }
     GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
-    SetDesc(mUnk_2e8);
+    SetDesc(mDescIndex);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
 
 CommuCharCtrl::CommuChar::~CommuChar() {
-    if (mUnk_2b0 != 0) {
-        FreeBlock(mUnk_2b0);
+    if (mFile != 0) {
+        FreeBlock(mFile);
     }
 }
 
 void CommuCharCtrl::CommuChar::Update() {
-    if (mUnk_2e9 != 0) {
+    if (mMoving != 0) {
         Vec3 pos = *GetPosition();
-        if (pos.x > mUnk_2d8) {
-            pos.x -= mUnk_2e0;
-            if (pos.x <= mUnk_2d8) {
-                pos.x = mUnk_2d8;
+        if (pos.x > mEndX) {
+            pos.x -= mXPerFrame;
+            if (pos.x <= mEndX) {
+                pos.x = mEndX;
             }
-        } else if (pos.x < mUnk_2d8) {
-            pos.x += mUnk_2e0;
-            if (pos.x >= mUnk_2d8) {
-                pos.x = mUnk_2d8;
-            }
-        }
-        if (pos.y > mUnk_2dc) {
-            pos.y -= mUnk_2e4;
-            if (pos.y <= mUnk_2dc) {
-                pos.y = mUnk_2dc;
-            }
-        } else if (pos.y < mUnk_2dc) {
-            pos.y += mUnk_2e4;
-            if (pos.y >= mUnk_2dc) {
-                pos.y = mUnk_2dc;
+        } else if (pos.x < mEndX) {
+            pos.x += mXPerFrame;
+            if (pos.x >= mEndX) {
+                pos.x = mEndX;
             }
         }
-        if (pos.x == mUnk_2d8 && pos.y == mUnk_2dc) {
-            mUnk_2e9 = 0;
+        if (pos.y > mEndY) {
+            pos.y -= mYPerFrame;
+            if (pos.y <= mEndY) {
+                pos.y = mEndY;
+            }
+        } else if (pos.y < mEndY) {
+            pos.y += mYPerFrame;
+            if (pos.y >= mEndY) {
+                pos.y = mEndY;
+            }
+        }
+        if (pos.x == mEndX && pos.y == mEndY) {
+            mMoving = 0;
         }
         SetBillboardPosition(*this, pos);
     }
@@ -339,9 +339,9 @@ void CommuCharCtrl::CommuChar::DrawWithMaterial() {
 }
 
 void CommuCharCtrl::CommuChar::SetDesc(s8 descIndex) {
-    mUnk_2e8 = descIndex;
+    mDescIndex = descIndex;
     ResetBillboardAnim(this);
-    SetBillboardDataAndRestart(*this, mUnk_2b4[mUnk_2e8]);
+    SetBillboardDataAndRestart(*this, mDescs[mDescIndex]);
 }
 
 void CommuCharCtrl::CommuChar::StartMove(s32 endX, s32 endY, s32 speed) {
@@ -361,11 +361,11 @@ void CommuCharCtrl::CommuChar::StartMove(s32 endX, s32 endY, s32 speed) {
         distance = -distance;
     }
     posOrDistance.y = distance;
-    mUnk_2e9 = 1;
-    mUnk_2d8 = endX;
-    mUnk_2dc = endY;
-    mUnk_2e0 = speed * posOrDistance.x / (posOrDistance.x + posOrDistance.y) + 1;
-    mUnk_2e4 = speed * posOrDistance.y / (posOrDistance.x + posOrDistance.y) + 1;
+    mMoving = 1;
+    mEndX = endX;
+    mEndY = endY;
+    mXPerFrame = speed * posOrDistance.x / (posOrDistance.x + posOrDistance.y) + 1;
+    mYPerFrame = speed * posOrDistance.y / (posOrDistance.x + posOrDistance.y) + 1;
 }
 
 void CommuCharCtrl::CommuChar::SetMirrored(s32 mirrored) {
@@ -381,7 +381,7 @@ void CommuCharCtrl::CommuChar::SetMirrored(s32 mirrored) {
 }
 
 BOOL CommuCharCtrl::CommuChar::IsTapped(s32 touchX, s32 touchY) {
-    if (mUnk_2ea == 1) {
+    if (mTappable == 1) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
             Vec3 screenPos = *GetPosition();
             screenPos.x = (screenPos.x >> 5) + 128;
@@ -430,8 +430,8 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
                 }
             // A wandering character that was not tapped goes on like an entering one.
             case CHAR_STATE_ENTER:
-                if (mCommuChars[i]->mUnk_2e9 == 0) {
-                    if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_KYOROKYORO ||
+                if (mCommuChars[i]->mMoving == 0) {
+                    if ((s8) mCommuChars[i]->mDescIndex != CHAR_DESC_KYOROKYORO ||
                         IsAnimEnding(&mCommuChars[i]->mAnim, mCommuChars[i]->mData) != FALSE) {
                         SetState(CHAR_STATE_WANDER, i);
                     }
@@ -448,8 +448,8 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
                     break;
                 }
                 p = mCommuChars[i];
-                if (p->mUnk_2e9 == 0) {
-                    if ((s8) p->mUnk_2e8 == CHAR_DESC_KYOROKYORO) {
+                if (p->mMoving == 0) {
+                    if ((s8) p->mDescIndex == CHAR_DESC_KYOROKYORO) {
                         if (IsAnimEnding(&p->mAnim, p->mData) == FALSE) {
                             break;
                         }
@@ -463,21 +463,21 @@ void UnkStruct_02106a30::Update(s32 touchX, s32 touchY) {
                 }
                 break;
             case CHAR_STATE_JUNBI:
-                if (mCommuChars[i]->mUnk_2e9 == 0) {
-                    if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_JUNBI) {
+                if (mCommuChars[i]->mMoving == 0) {
+                    if ((s8) mCommuChars[i]->mDescIndex != CHAR_DESC_JUNBI) {
                         SetState(CHAR_STATE_JUNBI, i);
                     }
                 }
                 break;
             case CHAR_STATE_BIRIBIRI:
-                if (mCommuChars[i]->mUnk_2e9 == 0) {
-                    if ((s8) mCommuChars[i]->mUnk_2e8 != CHAR_DESC_BIRIBIRI) {
+                if (mCommuChars[i]->mMoving == 0) {
+                    if ((s8) mCommuChars[i]->mDescIndex != CHAR_DESC_BIRIBIRI) {
                         SetState(CHAR_STATE_BIRIBIRI, i);
                     }
                 }
                 break;
             case CHAR_STATE_LEAVE:
-                if (mCommuChars[i]->mUnk_2e9 == 0) {
+                if (mCommuChars[i]->mMoving == 0) {
                     SetState(stopState, i);
                 }
                 break;
@@ -517,7 +517,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
     mStates[index] = state;
     switch (mStates[index]) {
         case CHAR_STATE_STOP:
-            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->mMoving = 0;
             break;
         // The first comes in from the left, the second from the right.
         case CHAR_STATE_ENTER:
@@ -535,17 +535,17 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 mCommuChars[index]->StartMove(0x700, -0x400, 32);
             }
             mCommuChars[index]->SetDesc(CHAR_DESC_RUN);
-            mCommuChars[index]->mUnk_2ea = 1;
+            mCommuChars[index]->mTappable = 1;
             break;
         case CHAR_STATE_WANDER:
             CopyPosition(&pos, mCommuChars[index]->GetPosition());
             if (index == 0) {
-                otherEndX = mCommuChars[1]->mUnk_2d8;
-                otherEndY = mCommuChars[1]->mUnk_2dc;
+                otherEndX = mCommuChars[1]->mEndX;
+                otherEndY = mCommuChars[1]->mEndY;
                 CopyPosition(&otherPos, mCommuChars[1]->GetPosition());
             } else {
-                otherEndX = mCommuChars[0]->mUnk_2d8;
-                otherEndY = mCommuChars[0]->mUnk_2dc;
+                otherEndX = mCommuChars[0]->mEndX;
+                otherEndY = mCommuChars[0]->mEndY;
                 CopyPosition(&otherPos, mCommuChars[0]->GetPosition());
             }
             // Try a few random spots for one whose path does not cross the other character's.
@@ -557,7 +557,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 }
             }
             if (i == 10 || pos.x == endX) {
-                mCommuChars[index]->mUnk_2e9 = 0;
+                mCommuChars[index]->mMoving = 0;
                 mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
             } else {
                 s32 distance = pos.x - endX;
@@ -576,22 +576,22 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             break;
         case CHAR_STATE_HURIMUKI:
             mCommuChars[index]->SetDesc(CHAR_DESC_HURIMUKI);
-            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->mMoving = 0;
             break;
         case CHAR_STATE_KYOROKYORO:
             // The first request only looks around; asking again sets off running.
-            if ((s8) mCommuChars[index]->mUnk_2e8 != CHAR_DESC_KYOROKYORO) {
-                mCommuChars[index]->mUnk_2e9 = 0;
+            if ((s8) mCommuChars[index]->mDescIndex != CHAR_DESC_KYOROKYORO) {
+                mCommuChars[index]->mMoving = 0;
                 mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
             } else {
                 CopyPosition(&pos, mCommuChars[index]->GetPosition());
                 if (index == 0) {
-                    lookOtherEndX = mCommuChars[1]->mUnk_2d8;
-                    lookOtherEndY = mCommuChars[1]->mUnk_2dc;
+                    lookOtherEndX = mCommuChars[1]->mEndX;
+                    lookOtherEndY = mCommuChars[1]->mEndY;
                     CopyPosition(&otherPos, mCommuChars[1]->GetPosition());
                 } else {
-                    lookOtherEndX = mCommuChars[0]->mUnk_2d8;
-                    lookOtherEndY = mCommuChars[0]->mUnk_2dc;
+                    lookOtherEndX = mCommuChars[0]->mEndX;
+                    lookOtherEndY = mCommuChars[0]->mEndY;
                     CopyPosition(&otherPos, mCommuChars[0]->GetPosition());
                 }
                 for (i = 0; i < 10; i++) {
@@ -603,7 +603,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                     }
                 }
                 if (i == 10 || pos.x == endX) {
-                    mCommuChars[index]->mUnk_2e9 = 0;
+                    mCommuChars[index]->mMoving = 0;
                     mCommuChars[index]->SetDesc(CHAR_DESC_KYOROKYORO);
                 } else {
                     mCommuChars[index]->StartMove(endX, endY, 32);
@@ -612,7 +612,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
             }
             break;
         case CHAR_STATE_MITSUKETA:
-            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->mMoving = 0;
             mCommuChars[index]->SetDesc(CHAR_DESC_MITSUKETA);
             break;
         case CHAR_STATE_JUNBI:
@@ -632,7 +632,7 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 }
             }
             mCommuChars[index]->SetMirrored(0);
-            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->mMoving = 0;
             mCommuChars[index]->SetDesc(CHAR_DESC_JUNBI);
             break;
         case CHAR_STATE_BIRIBIRI:
@@ -651,17 +651,17 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 }
             }
             mCommuChars[index]->SetMirrored(0);
-            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->mMoving = 0;
             mCommuChars[index]->SetDesc(CHAR_DESC_BIRIBIRI);
             break;
         case CHAR_STATE_YATTA:
             mCommuChars[index]->SetMirrored(0);
-            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->mMoving = 0;
             mCommuChars[index]->SetDesc(CHAR_DESC_YATTA);
             break;
         case CHAR_STATE_ZANNEN:
             mCommuChars[index]->SetMirrored(0);
-            mCommuChars[index]->mUnk_2e9 = 0;
+            mCommuChars[index]->mMoving = 0;
             mCommuChars[index]->SetDesc(CHAR_DESC_ZANNEN);
             break;
         // Run off toward the nearest corner.
@@ -753,66 +753,66 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
     DataFile data;
     CompressibleFile file;
     s32 i;
-    mUnk_2b0 = 0;
-    mUnk_2bc = 0;
-    mUnk_2c0 = 0;
-    mUnk_2c4 = 0;
-    mUnk_2c5 = 0;
+    mFile = 0;
+    mEndY = 0;
+    mYPerFrame = 0;
+    mDescIndex = 0;
+    mMoving = 0;
     ClearDataFile(&data);
     InitFile(&file);
     if (machineKind == 0) {
         OpenCompressibleFile(&file, "mainmenu/DLmachine.dat");
-        mUnk_2b0 = AllocBlock(GetFileBufferSize(&file, 1));
-        ReadFileData(&file, mUnk_2b0, 0);
-        DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
-        LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
+        mFile = AllocBlock(GetFileBufferSize(&file, 1));
+        ReadFileData(&file, mFile, 0);
+        DC_FlushRange(mFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mFile, GetFileDataSize(&file));
         for (i = 0; i < 2; i++) {
-            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gMachineDescNames[i]);
+            mDescs[i] = (ObjDescEntry *) FindDataFileEntry(&data, gMachineDescNames[i]);
         }
     } else {
         OpenCompressibleFile(&file, "mainmenu/DLmachine_hyouji.dat");
-        mUnk_2b0 = AllocBlock(GetFileBufferSize(&file, 1));
-        ReadFileData(&file, mUnk_2b0, 0);
-        DC_FlushRange(mUnk_2b0, GetFileDataSize(&file));
-        LoadDataFileData(&data, mUnk_2b0, GetFileDataSize(&file));
+        mFile = AllocBlock(GetFileBufferSize(&file, 1));
+        ReadFileData(&file, mFile, 0);
+        DC_FlushRange(mFile, GetFileDataSize(&file));
+        LoadDataFileData(&data, mFile, GetFileDataSize(&file));
         for (i = 0; i < 2; i++) {
-            mUnk_2b4[i] = (ObjDescEntry *) FindDataFileEntry(&data, gHyoujiDescNames[i]);
+            mDescs[i] = (ObjDescEntry *) FindDataFileEntry(&data, gHyoujiDescNames[i]);
         }
     }
     GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
-    SetDesc(mUnk_2c4);
+    SetDesc(mDescIndex);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
 }
 
 CommuMachineCtrl::CommuMachine::~CommuMachine() {
-    if (mUnk_2b0 != 0) {
-        FreeBlock(mUnk_2b0);
+    if (mFile != 0) {
+        FreeBlock(mFile);
     }
 }
 
 void CommuMachineCtrl::CommuMachine::Update() {
-    if (mUnk_2c5 != 0) {
+    if (mMoving != 0) {
         Vec3 v = *GetPosition();
-        if (v.y != mUnk_2bc) {
-            if (mUnk_2c0 != 0xc0) {
-                mUnk_2c0 += 16;
-                if (mUnk_2c0 > 0xc0) {
-                    mUnk_2c0 = 0xc0;
+        if (v.y != mEndY) {
+            if (mYPerFrame != 0xc0) {
+                mYPerFrame += 16;
+                if (mYPerFrame > 0xc0) {
+                    mYPerFrame = 0xc0;
                 }
             }
-            if (v.y > mUnk_2bc) {
-                v.y -= mUnk_2c0;
-                if (v.y <= mUnk_2bc) {
-                    v.y = mUnk_2bc;
-                    mUnk_2c5 = 0;
+            if (v.y > mEndY) {
+                v.y -= mYPerFrame;
+                if (v.y <= mEndY) {
+                    v.y = mEndY;
+                    mMoving = 0;
                 }
-            } else if (v.y < mUnk_2bc) {
-                v.y += mUnk_2c0;
-                if (v.y >= mUnk_2bc) {
-                    v.y = mUnk_2bc;
-                    mUnk_2c5 = 0;
+            } else if (v.y < mEndY) {
+                v.y += mYPerFrame;
+                if (v.y >= mEndY) {
+                    v.y = mEndY;
+                    mMoving = 0;
                 }
             }
         }
@@ -829,14 +829,14 @@ void CommuMachineCtrl::CommuMachine::DrawWithMaterial() {
 }
 
 void CommuMachineCtrl::CommuMachine::SetDesc(s8 descIndex) {
-    mUnk_2c4 = descIndex;
+    mDescIndex = descIndex;
     ResetBillboardAnim(this);
-    SetBillboardDataAndRestart(*this, mUnk_2b4[descIndex]);
+    SetBillboardDataAndRestart(*this, mDescs[descIndex]);
 }
 
 void CommuMachineCtrl::CommuMachine::StartMove(s32 endY) {
-    mUnk_2bc = endY;
-    mUnk_2c5 = 1;
+    mEndY = endY;
+    mMoving = 1;
 }
 
 UnkStruct_02105e88::UnkStruct_02105e88() : mHyouji(1), mMachine(0) {
@@ -892,30 +892,30 @@ void CommuMachineCtrl::CommuMachine::SetDescAndLevel(s32 descIndex, s32 level) {
         SetDesc(descIndex);
         return;
     }
-    if (descIndex != mUnk_2c4) {
+    if (descIndex != mDescIndex) {
         SetDesc(descIndex);
     }
     SetAnim(&mAnim, mData, level);
 }
 
-CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
-    mUnk_2cc = 0;
-    mUnk_2d0 = 0;
-    mUnk_2d4 = 0x1000;
-    mUnk_2d8 = 0x1000;
-    mUnk_2dc = 0x1000;
-    mUnk_2e0 = 0x1000;
-    mUnk_2e4 = 0;
-    mUnk_2e8 = 0;
-    mUnk_2ec = 0;
-    mUnk_2f0 = 0;
+CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mScript(0), mEffectEmitter(0), mEffectSerial(0) {
+    mEndY = 0;
+    mYPerFrame = 0;
+    mScaleX = 0x1000;
+    mScaleY = 0x1000;
+    mEndScaleX = 0x1000;
+    mEndScaleY = 0x1000;
+    mScaleTimer = 0;
+    mAlpha = 0;
+    mEndAlpha = 0;
+    mAlphaTimer = 0;
     mUnk_2f4 = 0;
-    mUnk_2f8 = 0;
-    mUnk_2fc = 0;
-    mUnk_300 = 0;
-    mUnk_302 = 0;
-    mUnk_304 = eggIndex;
-    mUnk_305 = 0;
+    mEndAngle = 0;
+    mAngleTimer = 0;
+    mScriptPos = 0;
+    mScriptTimer = 0;
+    mIndex = eggIndex;
+    mMoving = 0;
     GetBillboardTexture(*this)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
 }
 
@@ -923,48 +923,48 @@ CommuEggCtrl::CommuEgg::CommuEgg(u8 eggIndex) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2
 void CommuEggCtrl::CommuEgg::Update() {
     ExecScript();
     AdvanceBillboardAnim(this);
-    if (mUnk_305 != 0) {
+    if (mMoving != 0) {
         Vec3 v = *GetPosition();
-        if (v.y != mUnk_2cc) {
-            if (v.y > mUnk_2cc) {
-                v.y -= mUnk_2d0;
-                if (v.y <= mUnk_2cc) {
-                    v.y = mUnk_2cc;
-                    mUnk_305 = 0;
+        if (v.y != mEndY) {
+            if (v.y > mEndY) {
+                v.y -= mYPerFrame;
+                if (v.y <= mEndY) {
+                    v.y = mEndY;
+                    mMoving = 0;
                 }
-            } else if (v.y < mUnk_2cc) {
-                v.y += mUnk_2d0;
-                if (v.y >= mUnk_2cc) {
-                    v.y = mUnk_2cc;
-                    mUnk_305 = 0;
+            } else if (v.y < mEndY) {
+                v.y += mYPerFrame;
+                if (v.y >= mEndY) {
+                    v.y = mEndY;
+                    mMoving = 0;
                 }
             }
         }
         SetBillboardPosition(*this, v);
     }
-    if (mUnk_2e4 != 0) {
-        s32 scaleStepY = (mUnk_2e0 - mUnk_2d8) / mUnk_2e4;
-        mUnk_2d4 += (mUnk_2dc - mUnk_2d4) / mUnk_2e4;
-        mUnk_2d8 += scaleStepY;
-        mUnk_2e4--;
-        s32 scaleY = mUnk_2d8;
-        mScale.x = mUnk_2d4;
+    if (mScaleTimer != 0) {
+        s32 scaleStepY = (mEndScaleY - mScaleY) / mScaleTimer;
+        mScaleX += (mEndScaleX - mScaleX) / mScaleTimer;
+        mScaleY += scaleStepY;
+        mScaleTimer--;
+        s32 scaleY = mScaleY;
+        mScale.x = mScaleX;
         mScale.y = scaleY;
         mScale.z = 0x1000;
     }
-    if (mUnk_2f0 != 0) {
-        mUnk_2e8 += (mUnk_2ec - mUnk_2e8) / mUnk_2f0;
-        mUnk_2f0--;
+    if (mAlphaTimer != 0) {
+        mAlpha += (mEndAlpha - mAlpha) / mAlphaTimer;
+        mAlphaTimer--;
     }
-    if (mUnk_2fc != 0) {
-        mUnk_2f4 += (mUnk_2f8 - mUnk_2f4) / mUnk_2fc;
-        mUnk_2fc--;
+    if (mAngleTimer != 0) {
+        mUnk_2f4 += (mEndAngle - mUnk_2f4) / mAngleTimer;
+        mAngleTimer--;
         mAngle = mUnk_2f4;
     }
 }
 
 void CommuEggCtrl::CommuEgg::DrawWithAlpha() {
-    s32 alpha = mUnk_2e8 >> 12;
+    s32 alpha = mAlpha >> 12;
     if (alpha != 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, 21, alpha, 0);
         DrawOrAddZSort(*this, GetPosition()->z, 3);
@@ -974,41 +974,41 @@ void CommuEggCtrl::CommuEgg::DrawWithAlpha() {
 void CommuEggCtrl::CommuEgg::SetDesc(ObjDescEntry *desc) {
     ResetBillboardAnim(this);
     SetBillboardDataAndRestart(*this, desc);
-    SetAnim(&mAnim, mData, mUnk_304);
+    SetAnim(&mAnim, mData, mIndex);
 }
 
 void CommuEggCtrl::CommuEgg::StartMove(s32 endY) {
-    mUnk_2cc = endY;
-    mUnk_2d0 = 0x140;
-    mUnk_305 = 1;
+    mEndY = endY;
+    mYPerFrame = 0x140;
+    mMoving = 1;
 }
 
 void CommuEggCtrl::CommuEgg::StartAlpha(s32 alpha, s32 frames) {
     s32 alphaFx = alpha << 12;
-    mUnk_2ec = alphaFx;
-    mUnk_2f0 = frames;
+    mEndAlpha = alphaFx;
+    mAlphaTimer = frames;
     if (frames == 0) {
-        mUnk_2e8 = alphaFx;
+        mAlpha = alphaFx;
     }
 }
 
 void CommuEggCtrl::CommuEgg::StartScale(s32 scaleX, s32 scaleY, s32 frames) {
-    mUnk_2dc = scaleX;
-    mUnk_2e0 = scaleY;
-    mUnk_2e4 = frames;
+    mEndScaleX = scaleX;
+    mEndScaleY = scaleY;
+    mScaleTimer = frames;
     if (frames == 0) {
-        mUnk_2d4 = scaleX;
-        mUnk_2d8 = scaleY;
-        s32 appliedY = mUnk_2d8;
-        mScale.x = mUnk_2d4;
+        mScaleX = scaleX;
+        mScaleY = scaleY;
+        s32 appliedY = mScaleY;
+        mScale.x = mScaleX;
         mScale.y = appliedY;
         mScale.z = 0x1000;
     }
 }
 
 void CommuEggCtrl::CommuEgg::StartAngle(s32 angle, s32 frames) {
-    mUnk_2f8 = angle;
-    mUnk_2fc = frames;
+    mEndAngle = angle;
+    mAngleTimer = frames;
     if (frames == 0) {
         mUnk_2f4 = angle;
         mAngle = mUnk_2f4;
@@ -1017,73 +1017,73 @@ void CommuEggCtrl::CommuEgg::StartAngle(s32 angle, s32 frames) {
 
 void CommuEggCtrl::CommuEgg::SetScript(s32 scriptIndex) {
     if (scriptIndex == -1) {
-        mUnk_2b0 = 0;
+        mScript = 0;
     } else {
-        mUnk_2b0 = gEggScripts[scriptIndex];
+        mScript = gEggScripts[scriptIndex];
     }
-    mUnk_300 = 0;
-    mUnk_302 = 0;
+    mScriptPos = 0;
+    mScriptTimer = 0;
 }
 
 // Runs the script of the egg until it reaches a wait or the script ends.
 void CommuEggCtrl::CommuEgg::ExecScript() {
     EffectHandle effect;
-    if (mUnk_2b0 == 0) {
+    if (mScript == 0) {
         return;
     }
-    if (mUnk_302 != 0) {
-        mUnk_302 = mUnk_302 - 1;
+    if (mScriptTimer != 0) {
+        mScriptTimer = mScriptTimer - 1;
     }
-    if (mUnk_302 == 0) {
-        while (mUnk_302 == 0) {
-            s32 pos = mUnk_300;
-            EggCommand *command = &mUnk_2b0[pos];
-            switch (mUnk_2b0[pos].mCommand) {
+    if (mScriptTimer == 0) {
+        while (mScriptTimer == 0) {
+            s32 pos = mScriptPos;
+            EggCommand *command = &mScript[pos];
+            switch (mScript[pos].mCommand) {
                 case 0:
-                    mUnk_300++;
-                    mUnk_302 = mUnk_2b0[(u32) pos].mFrameCount;
+                    mScriptPos++;
+                    mScriptTimer = mScript[(u32) pos].mFrameCount;
                     break;
                 case 1:
                     StartScale(command->mFirstArg, command->mSecondArg, command->mFrameCount);
-                    mUnk_300++;
+                    mScriptPos++;
                     break;
                 // Some commands differ, or are skipped, by which of the eggs this is.
                 case 2:
-                    if (mUnk_304 == 0) {
+                    if (mIndex == 0) {
                         StartAlpha(command->mFirstArg, command->mFrameCount);
-                    } else if (mUnk_304 == 1) {
+                    } else if (mIndex == 1) {
                         StartAlpha(command->mSecondArg, command->mFrameCount);
                     }
-                    mUnk_300++;
+                    mScriptPos++;
                     break;
                 case 3:
                     StartAngle(command->mFirstArg, command->mFrameCount);
-                    mUnk_300++;
+                    mScriptPos++;
                     break;
                 case 4:
-                    if (mUnk_304 == command->mFirstArg) {
+                    if (mIndex == command->mFirstArg) {
                         SetEffectHandle(&effect,
                                         SpawnEffect(gCommuEffects, command->mSecondArg, 0, 0, 0, 0, 0xffff, 0, 0, 6));
-                        mUnk_2b4 = effect.mEmitter;
-                        mUnk_2b8 = effect.mUnk_04;
+                        mEffectEmitter = effect.mEmitter;
+                        mEffectSerial = effect.mUnk_04;
                     }
-                    mUnk_300++;
+                    mScriptPos++;
                     break;
                 case 5:
-                    if (mUnk_304 == command->mFirstArg) {
-                        mUnk_2bc.Play(command->mSecondArg);
+                    if (mIndex == command->mFirstArg) {
+                        mFgmHandle.Play(command->mSecondArg);
                     }
-                    mUnk_300++;
+                    mScriptPos++;
                     break;
                 case 6:
-                    mUnk_300 = 0;
+                    mScriptPos = 0;
                     break;
                 case 7:
                     SetScript(command->mFirstArg);
                     break;
                 case 8:
-                    mUnk_2b0 = 0;
-                    mUnk_302 = -1;
+                    mScript = 0;
+                    mScriptTimer = -1;
                     break;
             }
         }
@@ -1138,7 +1138,7 @@ void UnkStruct_02105784::Update() {
         mEggs[i]->Update();
         switch (mStates[i]) {
             case 1:
-                if (mEggs[i]->mUnk_305 == 0) {
+                if (mEggs[i]->mMoving == 0) {
                     SetState(9, i);
                 }
                 break;
@@ -1150,7 +1150,7 @@ void UnkStruct_02105784::Update() {
                 break;
             }
             case 8:
-                if (mEggs[i]->mUnk_305 == 0) {
+                if (mEggs[i]->mMoving == 0) {
                     SetState(stopState, i);
                     SetAllScripts(noScript);
                 }
@@ -1198,7 +1198,7 @@ void UnkStruct_02105784::SetState(s32 state, s32 index) {
         case 0:
             ResetPosition(index);
             mEggs[index]->SetDesc(mDescs[0]);
-            mEggs[index]->mUnk_305 = 0;
+            mEggs[index]->mMoving = 0;
             break;
         case 1:
             ResetPosition(index);
@@ -1244,16 +1244,16 @@ void UnkStruct_02105784::SetAllScripts(s32 scriptIndex) {
 
 void CommuScrollBarCtrl::CommuArrowObj::UpdateObj() {
     ScrollBarBase::ArrowObj::UpdateObj();
-    if (mUnk_70 != 0) {
-        mUnk_70 -= 1;
-        if (mUnk_70 == 0) {
+    if (mShowTimer != 0) {
+        mShowTimer -= 1;
+        if (mShowTimer == 0) {
             SetTouchObjParked(this, TRUE);
         }
     }
 }
 
 void CommuScrollBarCtrl::CommuArrowObj::ShowBriefly() {
-    mUnk_70 = 10;
+    mShowTimer = 10;
     SetTouchObjParked(this, FALSE);
 }
 
@@ -1584,11 +1584,11 @@ void UnkStruct_021048b0::Draw() {
 }
 
 CommuSetString::CommuCursor::CommuCursor(ObjDescEntry *desc) {
-    mUnk_2b0 = 0;
-    mUnk_2b2 = 0;
-    mUnk_2b4 = 0;
-    mUnk_2b6 = 0;
-    mUnk_2b8 = 15;
+    mX = 0;
+    mY = 0;
+    mZ = 0;
+    mAnimId = 0;
+    mAlpha = 15;
     SetBillboardDataAndRestart(*this, desc);
     SetAnim(&mAnim, mData, 0);
     mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
@@ -1599,43 +1599,43 @@ CommuSetString::CommuCursor::~CommuCursor() {}
 void CommuSetString::CommuCursor::Update(s32 scrollY) {
     s16 y;
     Vec3 v;
-    if (mUnk_2b7 > 0) {
-        mUnk_2b7 = mUnk_2b7 - 1;
-        if (mUnk_2b7 == 0) {
+    if (mTimer > 0) {
+        mTimer = mTimer - 1;
+        if (mTimer == 0) {
             mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
         }
     }
-    y = mUnk_2b2 + scrollY;
+    y = mY + scrollY;
     if (y > 0x200) {
         y -= 0x200;
     } else if (y < 0) {
         y += 0x200;
     }
-    SetVec(&v, (mUnk_2b0 - 128) << 5, (y - 96) << 5, mUnk_2b4);
+    SetVec(&v, (mX - 128) << 5, (y - 96) << 5, mZ);
     SetBillboardPosition(*this, v);
 }
 
 void CommuSetString::CommuCursor::DrawWithAlpha() {
-    if (mUnk_2b8 != 0) {
-        SetZSortPolygonAttr(*this, 0, 0, 3, 21, mUnk_2b8, 0);
+    if (mAlpha != 0) {
+        SetZSortPolygonAttr(*this, 0, 0, 3, 21, mAlpha, 0);
         DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 
 void CommuSetString::CommuCursor::Place(u8 animId, s32 x, s32 y, s32 z, s8 frames) {
     Vec3 pos;
-    mUnk_2b0 = x;
-    mUnk_2b2 = y;
-    mUnk_2b4 = z;
-    mUnk_2b6 = animId;
-    mUnk_2b7 = frames;
-    SetAnim(&mAnim, mData, mUnk_2b6);
-    if (mUnk_2b7 == 0) {
+    mX = x;
+    mY = y;
+    mZ = z;
+    mAnimId = animId;
+    mTimer = frames;
+    SetAnim(&mAnim, mData, mAnimId);
+    if (mTimer == 0) {
         mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
     } else {
         mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
     }
-    SetVec(&pos, (mUnk_2b0 - 128) << 5, (mUnk_2b2 - 96) << 5, mUnk_2b4);
+    SetVec(&pos, (mX - 128) << 5, (mY - 96) << 5, mZ);
     SetBillboardPosition(*this, pos);
 }
 
@@ -3743,8 +3743,8 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
                     mStateFgmHandle.Stop(0);
                     StopBeaconDownload();
                 }
-            } else if ((s8) mCommuChars.mCommuChars[0]->mUnk_2e8 == CHAR_DESC_JUNBI &&
-                       (s8) mCommuChars.mCommuChars[1]->mUnk_2e8 == CHAR_DESC_JUNBI) {
+            } else if ((s8) mCommuChars.mCommuChars[0]->mDescIndex == CHAR_DESC_JUNBI &&
+                       (s8) mCommuChars.mCommuChars[1]->mDescIndex == CHAR_DESC_JUNBI) {
                 mTimer--;
                 if (mTimer == 0) {
                     SetState(COMMU_STATE_BEACON_INFO);
@@ -5529,7 +5529,7 @@ FactoryBase *ModeCommu::UpdatePasswordAcceptState(s32 touchX, s32 touchY) {
             mStep = 1;
             break;
         case 1:
-            if (mCommuChars.mCommuChars[0]->mUnk_2e9 == 0 && mCommuChars.mCommuChars[1]->mUnk_2e9 == 0) {
+            if (mCommuChars.mCommuChars[0]->mMoving == 0 && mCommuChars.mCommuChars[1]->mMoving == 0) {
                 if (--mTimer == 0) {
                     mMachines.SetMachineDesc(1);
                     PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50009));
