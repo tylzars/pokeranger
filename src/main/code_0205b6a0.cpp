@@ -33,7 +33,7 @@
 #include "main/code_0202cb30.h"
 #include "main/code_020346f0.h"
 #include "main/code_0205f738.h"
-#include "main/code_02015cb4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02091280.h"
 #include "main/code_02092d04.h"
 #include "main/code_02095958.h"
@@ -45,7 +45,6 @@
 #include "main/code_02007bc4.h"
 #include "main/code_0200f410.h"
 #include "main/code_02002e90.h"
-#include "main/code_02019288.h"
 #include "main/code_0202c42c.h"
 #include "main/code_0204307c.h"
 #include "main/code_0205611c.h"
@@ -56,8 +55,6 @@
 #include "main/code_0206a318.h"
 #include "main/code_020b2bb8.h"
 #include "main/code_02096248.h"
-#include "main/code_02017a30.h"
-#include "main/code_020194b0.h"
 #include "main/code_020af688.h"
 
 #pragma thumb on

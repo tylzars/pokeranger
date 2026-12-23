@@ -1,7 +1,7 @@
 #include "main/code_0203f224.h"
 #include "fixed_vector_math.h"
 #include "main/code_0203f27c.h"
-#include "main/code_02016f20.h"
+#include "main/code_020148d4.h"
 
 // State time for one hit type, scaled by this object's rate for it; 0 for no effect.
 s32 UnkStruct_020346f0::GetHitTime(u32 type) {

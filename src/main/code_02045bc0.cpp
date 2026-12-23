@@ -3,7 +3,7 @@
 #include "main/code_02007bc4.h"
 #include "main/code_0200f410.h"
 #include "main/code_02045a9c.h"
-#include "main/code_02017b34.h"
+#include "main/code_020148d4.h"
 #include "main/code_02002e6c.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
@@ -12,11 +12,9 @@
 #include "main/code_02003260.h"
 #include "main/code_020b132c.h"
 #include "main/code_02007818.h"
-#include "main/code_02019288.h"
 #include "types.h"
 #include "main/code_02001af4.h"
 #include "main/code_02001650.h"
-#include "main/code_020194b0.h"
 
 #pragma thumb off
 

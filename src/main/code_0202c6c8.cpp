@@ -7,6 +7,7 @@
 #include "registers.h"
 #include "main/code_02044bd4.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02002398.h"
 #include "main/code_02001afc.h"
 #include "itcm/code_01ffa148.h"

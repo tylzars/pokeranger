@@ -21,6 +21,7 @@
 #include "main/code_020414fc.h"
 #include "main/code_0203e81c.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
 #include "main/code_02042d84.h"
 #include "main/code_02047210.h"

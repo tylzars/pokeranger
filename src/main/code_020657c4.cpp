@@ -8,6 +8,7 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_0206fd84.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 
 #pragma thumb on
 

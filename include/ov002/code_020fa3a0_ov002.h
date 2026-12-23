@@ -730,9 +730,7 @@ void func_ov002_020ff76c(s32 a);
 #include "main/code_0201a654.h"
 #include "main/code_0201dba4.h"
 #include "main/code_0206fd84.h"
-#include "main/code_02019218.h"
-#include "main/code_02019288.h"
-#include "main/code_02016f20.h"
+#include "main/code_020148d4.h"
 #include "main/code_020b20b0.h"
 
 struct Unk020ff9c8K {

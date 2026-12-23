@@ -6,6 +6,7 @@
 #include "main/code_0200db4c.h"
 #include "main/code_02002e6c.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02047210.h"
 #include "main/code_020db7a8.h"
 #include "main/code_02001afc.h"
@@ -13,8 +14,6 @@
 #include "main/code_0200cc8c.h"
 #include "types.h"
 #include "main/code_0200cd7c.h"
-#include "main/code_02015cb4.h"
-#include "main/code_02017b34.h"
 #include "main/code_0205611c.h"
 
 #pragma thumb off

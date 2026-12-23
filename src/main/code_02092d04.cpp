@@ -18,6 +18,7 @@
 #include "main/code_02005450.h"
 #include "main/code_02006dbc.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02040018.h"
 #include "main/code_02044bd4.h"
 #include "main/code_02047210.h"

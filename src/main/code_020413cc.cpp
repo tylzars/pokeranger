@@ -1,5 +1,6 @@
 #include "main/code_020413cc.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
 
 s32 ComputeFallAccel(void *a, s32 value) {

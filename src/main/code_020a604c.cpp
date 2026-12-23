@@ -31,7 +31,7 @@
 #include "main/code_02097e70.h"
 #include "main/code_02098a3c.h"
 #include "main/code_020a2fb4.h"
-#include "main/code_02019218.h"
+#include "main/code_020148d4.h"
 #include "main/code_020147d4.h"
 
 #pragma thumb on

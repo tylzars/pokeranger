@@ -37,6 +37,7 @@
 #include "main/code_0205f778.h"
 #include "main/code_0206fd84.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 
 #pragma thumb on
 void UnkStruct_020346f0::func_0203431c(Vec3 *b) {

@@ -6575,10 +6575,10 @@ _ZTS9PlayerPad kind:data(any) addr:0x020e5050 weak
 _ZTI9PlayerPad kind:data(any) addr:0x020e505c weak
 _ZTV9PlayerPad kind:data(any) addr:0x020e5068
 data_020e5070 kind:data(any) addr:0x020e5070
-gPlayerCsvName kind:data(any) addr:0x020e5098
-gCharacterSectionName kind:data(any) addr:0x020e50ac
-gMyCharCsvName kind:data(any) addr:0x020e50b8
-gPlayerParamSectionName kind:data(any) addr:0x020e50cc
+@5762 kind:data(any) addr:0x020e5098 local
+@5763 kind:data(any) addr:0x020e50ac local
+@5764 kind:data(any) addr:0x020e50b8 local
+@5765 kind:data(any) addr:0x020e50cc local
 data_020e50d8 kind:data(any) addr:0x020e50d8 local
 data_020e50dc kind:data(any) addr:0x020e50dc local
 data_020e50e0 kind:data(any) addr:0x020e50e0
@@ -6590,12 +6590,12 @@ data_020e5154 kind:data(any) addr:0x020e5154 local
 data_020e5170 kind:data(any) addr:0x020e5170 local
 data_020e518c kind:data(any) addr:0x020e518c local
 data_020e51a8 kind:data(any) addr:0x020e51a8 local
-gGlobalCsvName kind:data(any) addr:0x020e51c4
-gRankSectionName kind:data(any) addr:0x020e51dc
-gRankMaxSectionName kind:data(any) addr:0x020e51e8
-gLevelSectionName kind:data(any) addr:0x020e51f4
-gLevelMaxSectionName kind:data(any) addr:0x020e5200
-gScenarioSectionName kind:data(any) addr:0x020e5210
+@8846 kind:data(any) addr:0x020e51c4 local
+@8847 kind:data(any) addr:0x020e51dc local
+@8848 kind:data(any) addr:0x020e51e8 local
+@8849 kind:data(any) addr:0x020e51f4 local
+@8850 kind:data(any) addr:0x020e5200 local
+@9243 kind:data(any) addr:0x020e5210 local
 data_020e5220 kind:data(any) addr:0x020e5220 local
 data_020e5224 kind:data(any) addr:0x020e5224 local
 @4470 kind:data(any) addr:0x020e5230 local

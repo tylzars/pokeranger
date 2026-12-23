@@ -18,6 +18,7 @@
 #include "main/code_02047210.h"
 #include "main/code_0206facc.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 
 #pragma thumb off
 

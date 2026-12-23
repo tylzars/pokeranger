@@ -21,6 +21,7 @@ public:
 #include "main/code_020b494c.h"
 #include "main/code_020075cc.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02064648.h"
 #include "main/code_02007340.h"
 #include "main/code_02098a3c.h"

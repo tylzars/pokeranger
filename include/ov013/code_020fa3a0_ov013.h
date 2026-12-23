@@ -354,6 +354,7 @@ class ModeCommu;
 #include "main/code_02097f4c.h"
 #include "main/code_02053f40.h"
 #include "main/code_020147d4.h"
+#include "main/code_020148d4.h"
 #include "main/code_02096af4.h"
 #include "main/code_02098a3c.h"
 #include "main/code_020697bc.h"
