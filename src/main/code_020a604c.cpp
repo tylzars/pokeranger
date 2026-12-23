@@ -36,6 +36,8 @@
 #include "main/code_020147d4.h"
 #include "main/code_0201dba4.h"
 #include "main/code_020b7ce0.h"
+#include "main/code_020a7828.h"
+#include "main/code_0202c42c.h"
 
 #pragma thumb on
 
@@ -79,7 +81,7 @@ BOOL ApplyTrialConditions(Trial *trial) {
             trial->mNextCommand++;
         }
         if (trial->mNextCommand->mKind == TRIAL_COMMAND_SKIP_END) {
-            if (trial->mNextCommand->mVariant == 14) {
+            if (trial->mNextCommand->mVariant == TRIAL_SKIP_END_CLEAR_CONDITIONS) {
                 s32 j;
                 TrialCondition *slot;
                 for (slot = trial->mConditions, j = 0; j < 16; slot++, j++) {
@@ -87,7 +89,7 @@ BOOL ApplyTrialConditions(Trial *trial) {
                         slot->mUsed = FALSE;
                     }
                 }
-            } else if (trial->mNextCommand->mVariant == 15) {
+            } else if (trial->mNextCommand->mVariant == TRIAL_SKIP_END_CLEAR_MET) {
                 s32 j;
                 TrialCondition *slot;
                 for (slot = trial->mConditions, j = 0; j < 16; slot++, j++) {
@@ -128,13 +130,13 @@ s32 GetMetConditionKind(Trial *trial) {
     for (i = 0; i < 16; i++) {
         if (trial->mConditions[i].mUsed != 0 && trial->mConditions[i].mMet != 0) {
             u16 variant = trial->mConditions[i].mCommand.mVariant;
-            if (variant == 0x34) {
+            if (variant == (TRIAL_CONDITION_FIRST + TRIAL_CONDITION_TIME)) {
                 return MET_TIME;
             }
-            if (variant == 0x35) {
+            if (variant == (TRIAL_CONDITION_FIRST + TRIAL_CONDITION_HP)) {
                 return MET_HP;
             }
-            if (variant == 0x27) {
+            if (variant == (TRIAL_CONDITION_FIRST + TRIAL_CONDITION_SPECIES_CAPTURED)) {
                 return MET_REMOVED;
             }
         }
@@ -511,7 +513,7 @@ void RemoveInactiveCharacters(Trial *trial) {
                 trial->mTrialCaptureCount++;
                 trial->mCaptureCount++;
                 trial->mCapturedSinceCutCount++;
-                if (trial->mKeepsBestResults != 0 && character->GetWazaKind() == 7) {
+                if (trial->mKeepsBestResults != 0 && character->GetWazaKind() == WAZA_KIND_HEAL) {
                     s32 points = character->mExtraLoopCount - 1;
                     if (points > 0) {
                         if (points > 10) {

@@ -2,6 +2,11 @@
 
 #include "types.h"
 #include "code_020d0988.h"
+// mParentState
+#define PARENT_STATE_OPENING 1
+#define PARENT_STATE_OPEN 2
+// No transfer id: a new receive holds it; a send refuses ids above 240.
+#define TRANSFER_ID_NONE 254
 #define WIRELESS_SCRAMBLED 1
 #define BEACON_STATE_STOP 0
 #define BEACON_STATE_IDLE 1

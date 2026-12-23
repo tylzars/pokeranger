@@ -569,21 +569,21 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if (self->mKind == 1) {
             SetTouchListed(*self, FALSE);
             self->mTouchFlags &= ~2;
-        } else if (self->mCharacterData->mTouchShapeKind == 0) {
+        } else if (self->mCharacterData->mTouchShapeKind == TOUCH_KIND_NONE) {
             SetTouchListed(*self, FALSE);
             self->mTouchFlags &= ~2;
-        } else if (self->mCharacterData->mTouchShapeKind == 1) {
+        } else if (self->mCharacterData->mTouchShapeKind == TOUCH_KIND_ROUND) {
             SetTouchListed(*self, TRUE);
             self->mTouchFlags |= 2;
             halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
-            self->mTouchShape = 0;
+            self->mTouchShape = TOUCH_SHAPE_ROUND;
             self->mTouchExtent = halfWidth;
-        } else if (self->mCharacterData->mTouchShapeKind == 2) {
+        } else if (self->mCharacterData->mTouchShapeKind == TOUCH_KIND_RECT) {
             SetTouchListed(*self, TRUE);
             self->mTouchFlags |= 2;
             halfHeight = (u32) self->mCharacterData->mTouchHeight >> 1;
             halfWidth = (u32) self->mCharacterData->mTouchWidth >> 1;
-            self->mTouchShape = 1;
+            self->mTouchShape = TOUCH_SHAPE_RECT;
             self->mTouchExtentX = halfWidth;
             self->mTouchExtentY = halfHeight;
         }

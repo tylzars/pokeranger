@@ -786,8 +786,8 @@ s32 GetLeadingClearedTrialCount(PlayerRecord *record) {
 
 s32 FindFlaggedMissionByStatus(PlayerRecord *record) {
     s32 i;
-    if (gMissionState != NULL && GetVariable(gMissionState, 0x1000d1) == 0x1000) {
-        return 0x1000;
+    if (gMissionState != NULL && GetVariable(gMissionState, 0x1000d1) == MISSION_ID_NONE) {
+        return MISSION_ID_NONE;
     }
     for (i = 0; i < 0x41; i++) {
         s32 missionId = i + 0x1000;
@@ -814,7 +814,7 @@ s32 FindFlaggedMissionByStatus(PlayerRecord *record) {
             }
         }
     }
-    return 0x1000;
+    return MISSION_ID_NONE;
 }
 
 // Fills the record as if all missions before this one were done, progress variables included.

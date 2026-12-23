@@ -2,6 +2,11 @@
 
 #include "types.h"
 
+// Results of LoadRequestedMission and LoadMissionFile
+#define MISSION_LOAD_NONE 0
+#define MISSION_LOAD_OK 1
+#define MISSION_LOAD_FAILED 2
+#define MISSION_LOAD_SAVE_UNUSABLE 3
 struct ScenarioListEntry;
 struct MissionDataView;
 struct CharacterSpawn;

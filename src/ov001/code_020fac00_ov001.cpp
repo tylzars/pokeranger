@@ -1093,8 +1093,8 @@ inline Forest2::Forest2() {
 }
 
 WarningTitleAnim::WarningTitleAnim()
-    : mElapsedFrames(0), mSceneryKind(0), mPlaysFullCycle(TRUE), mStreamRestartBlocked(FALSE), mStreamVolume(0),
-      mStreamFadeTimer(0), mStreamRequested(FALSE) {
+    : mElapsedFrames(0), mSceneryKind(WARNING_SCENERY_LAND), mPlaysFullCycle(TRUE), mStreamRestartBlocked(FALSE),
+      mStreamVolume(0), mStreamFadeTimer(0), mStreamRequested(FALSE) {
     G3X_InitMtxStack();
     reg_G2_BLDCNT = 0;
     reg_G3_SWAP_BUFFERS = 2;
@@ -1149,15 +1149,15 @@ void WarningTitleAnim::Update() {
         if (lastFrames / 0xc6c != mElapsedFrames / 0xc6c) {
             mIntro->~WarningTitleIntro();
             new (mIntro) WarningTitleIntro;
-            mSceneryKind = (mSceneryKind + 1) % 3;
+            mSceneryKind = (mSceneryKind + 1) % WARNING_SCENERY_COUNT;
             switch (mSceneryKind) {
-                case 0:
+                case WARNING_SCENERY_LAND:
                     new (mScenery) Land2;
                     break;
-                case 1:
+                case WARNING_SCENERY_SEA:
                     new (mScenery) Sea2;
                     break;
-                case 2:
+                case WARNING_SCENERY_FOREST:
                     new (mScenery) Forest2;
                     break;
             }

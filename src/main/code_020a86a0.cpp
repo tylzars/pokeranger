@@ -11,6 +11,7 @@
 #include "main/code_0209abc0.h"
 #include "main/code_020a604c.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020a7828.h"
 
 #pragma thumb on
 
@@ -27,13 +28,13 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
     switch (command->mKind) {
         case TRIAL_COMMAND_START:
             trial->mStartPending = TRUE;
-            if (command->mVariant == 3) {
+            if (command->mVariant == TRIAL_START_ROUND) {
                 trial->mStartEffect = 8;
                 trial->mStartEffectArg = command->mArg1;
-            } else if (command->mVariant == 79) {
+            } else if (command->mVariant == TRIAL_START_COUNTDOWN_END) {
                 trial->mStartEffect = 9;
                 trial->mStartEffectArg = 0;
-            } else if (command->mVariant == 4) {
+            } else if (command->mVariant == TRIAL_START_COUNTDOWN) {
                 trial->mStartEffect = 1;
                 trial->mStartEffectArg = 0;
             } else {
@@ -44,13 +45,13 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             break;
 
         case TRIAL_COMMAND_HOLD:
-            if (command->mVariant == 7) {
+            if (command->mVariant == TRIAL_HOLD_TIMED) {
                 trial->mHoldTimer = command->mArg1;
                 trial->mHeld = FALSE;
-            } else if (command->mVariant == 8) {
+            } else if (command->mVariant == TRIAL_HOLD_UNTIL_RELEASED) {
                 trial->mHoldTimer = 0;
                 trial->mHeld = TRUE;
-            } else if (command->mVariant == 17) {
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                 trial->mHoldTimer = 0;
                 trial->mHeld = FALSE;
             }
@@ -67,7 +68,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 trial->mSucceeded = TRUE;
             } else if (command->mVariant == ACTION_FAIL) {
                 trial->mFailed = TRUE;
-            } else if (command->mVariant == 13) {
+            } else if (command->mVariant == ACTION_NEXT_TRIAL) {
                 trial->mNextTrialId = command->mArg1;
                 trial->mEndRequested = TRUE;
             } else if (command->mVariant == ACTION_END) {
@@ -82,20 +83,20 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             command++;
             break;
 
-        case 10:
+        case TRIAL_COMMAND_NOP:
             command++;
             break;
 
         case TRIAL_COMMAND_TIMER:
-            if (command->mVariant == 16) {
+            if (command->mVariant == TRIAL_VARIANT_ON) {
                 trial->mUseTimer = TRUE;
                 trial->mTimeCountsUp = 0;
                 trial->mMap->SetTimeLimit(command->mArg1 * 60);
                 trial->mMap->SetTimeCountsUp(0);
-            } else if (command->mVariant == 17) {
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                 trial->mUseTimer = FALSE;
                 trial->mTimeCountsUp = 0;
-            } else if (command->mVariant == 62) {
+            } else if (command->mVariant == TRIAL_TIMER_COUNT_UP) {
                 trial->mUseTimer = FALSE;
                 trial->mTimeCountsUp = 1;
                 trial->mMap->SetTimeLimit(command->mArg1 * 60);
@@ -105,7 +106,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             break;
 
         case TRIAL_COMMAND_HP:
-            if (command->mVariant == 16) {
+            if (command->mVariant == TRIAL_VARIANT_ON) {
                 trial->mUseHp = TRUE;
                 value = command->mArg1;
                 if (value <= 0) {
@@ -113,15 +114,15 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 }
                 SetMenuHpGaugeHp(gMenuMgr, value);
                 SetMenuHpGaugeHpMax(gMenuMgr, value);
-            } else if (command->mVariant == 17) {
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                 trial->mUseHp = FALSE;
-            } else if (command->mVariant == 91) {
+            } else if (command->mVariant == TRIAL_HP_SET_MAX) {
                 value = command->mArg1;
                 if (value == 0) {
                     value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHpMax;
                 }
                 SetMenuHpGaugeHpMax(gMenuMgr, value);
-            } else if (command->mVariant == 76) {
+            } else if (command->mVariant == TRIAL_HP_SET) {
                 value = command->mArg1;
                 if (value == 0) {
                     value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHp;
@@ -132,14 +133,14 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case TRIAL_COMMAND_MESSAGE:
             if (command->mVariant != 21 && command->mVariant != 9 && command->mVariant != 10) {
-                if (command->mVariant == 22) {
+                if (command->mVariant == TRIAL_MESSAGE_SHOW) {
                     ShowMessageWithArgs(6, command->mArg1, 0, 0, 0, 0);
                     map = trial->mMap;
                     map->mFgmFadeState = MAP_FGM_FADE_STATE_HALF;
                     map->mFgmFadeTimer = 30;
                     gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, FALSE);
                     gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, FALSE);
-                } else if (command->mVariant == 23) {
+                } else if (command->mVariant == TRIAL_MESSAGE_CLOSE) {
                     CloseMessageWindow(6);
                     map = trial->mMap;
                     map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
@@ -155,23 +156,23 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case TRIAL_COMMAND_SECOND_CHARACTER:
             slot = command->mKind - 22;
-            if (command->mVariant == 66) {
+            if (command->mVariant == TRIAL_CHARACTER_PIN) {
                 PinCharacter(trial, trial->mMap, slot);
-            } else if (command->mVariant == 67) {
+            } else if (command->mVariant == TRIAL_CHARACTER_MOVE_TO_POINT) {
                 MoveTrialCharacterToPoint(trial, trial->mMap, slot, command->mArg1, command->mArg2, command->mArg3);
-            } else if (command->mVariant == 68) {
+            } else if (command->mVariant == TRIAL_CHARACTER_UNPIN) {
                 UnpinCharacter(trial, trial->mMap, slot);
-            } else if (command->mVariant == 69) {
+            } else if (command->mVariant == TRIAL_CHARACTER_LEAVE) {
                 StartCharacterLeaving(trial, trial->mMap, slot, command->mArg1);
             }
             command++;
             break;
 
         case TRIAL_COMMAND_INPUT:
-            if (command->mVariant == 17) {
+            if (command->mVariant == TRIAL_VARIANT_OFF) {
                 gInputMgr->mInput.mDisabled = TRUE;
                 gInputMgr->mCaptureLineInput.mDisabled = TRUE;
-            } else if (command->mVariant == 16) {
+            } else if (command->mVariant == TRIAL_VARIANT_ON) {
                 input = gInputMgr;
                 keys = &input->mInput;
                 keys->mKeysDisabled = (input->mInput.mDisabled = FALSE);
@@ -179,10 +180,10 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 keys = &input->mCaptureLineInput;
                 enabledKeys = keys;
                 keys->mKeysDisabled = (enabledKeys->mDisabled = FALSE);
-            } else if (command->mVariant == 80) {
+            } else if (command->mVariant == TRIAL_INPUT_DISABLE_KEYS) {
                 gInputMgr->mInput.mKeysDisabled = TRUE;
                 gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
-            } else if (command->mVariant == 60) {
+            } else if (command->mVariant == TRIAL_INPUT_DEMO_PEN_OFF) {
                 trial->mUseDemoPen = FALSE;
                 SetDemoPenEnabled(gInputMgr, FALSE);
                 input = gInputMgr;
@@ -192,7 +193,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
                 keys = &input->mCaptureLineInput;
                 offKeys = keys;
                 keys->mKeysDisabled = (offKeys->mDisabled = FALSE);
-            } else if (command->mVariant == 61) {
+            } else if (command->mVariant == TRIAL_INPUT_DEMO_PEN_START) {
                 trial->mUseDemoPen = TRUE;
                 trial->mUsedDemoPen = TRUE;
                 SetDemoPenEnabled(gInputMgr, TRUE);
@@ -209,16 +210,16 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             break;
 
         case TRIAL_COMMAND_SOUND:
-            if (command->mVariant == 77) {
+            if (command->mVariant == TRIAL_SOUND_START_SEQ) {
                 gModeMgr->StartSoundSeqById(command->mArg2, command->mArg3);
-            } else if (command->mVariant == 78) {
+            } else if (command->mVariant == TRIAL_SOUND_STOP_SEQ) {
                 gModeMgr->StopCurrentSoundSeq(command->mArg1);
             }
             command++;
             break;
 
         case TRIAL_COMMAND_REWIND:
-            if (command->mVariant == 79) {
+            if (command->mVariant == TRIAL_REWIND_TO_START) {
                 while ((command - 1)->mKind != TRIAL_COMMAND_START) {
                     command--;
                 }
@@ -226,18 +227,18 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
             break;
 
         case TRIAL_COMMAND_PICK_MESSAGE:
-            if (command->mVariant == 16) {
+            if (command->mVariant == TRIAL_VARIANT_ON) {
                 trial->mMap->SetPickMessageHidden(FALSE);
-            } else if (command->mVariant == 17) {
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                 trial->mMap->SetPickMessageHidden(TRUE);
             }
             command++;
             break;
 
         case TRIAL_COMMAND_LINE_TYPE_TIMER:
-            if (command->mVariant == 16) {
+            if (command->mVariant == TRIAL_VARIANT_ON) {
                 trial->mMap->SetLineTypeTimerEnabled(1);
-            } else if (command->mVariant == 17) {
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                 trial->mMap->SetLineTypeTimerEnabled(0);
             }
             command++;

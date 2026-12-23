@@ -66,7 +66,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             }
             SetAnimation(POKEMON_ANIM_ATTACK1);
             mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
-            if (mRecord->mAttackParams->mSoundMode >= 1) {
+            if (mRecord->mAttackParams->mSoundMode >= ATTACK_SOUND_STREAM) {
                 PlaySpeciesStreamSound();
             }
             if (mKind == POKEMON_KIND_FIELD && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
@@ -92,7 +92,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             }
             if (GetAnimation() == POKEMON_ANIM_ATTACK1) {
                 mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
-                if (mRecord->mAttackParams->mSoundMode >= 1) {
+                if (mRecord->mAttackParams->mSoundMode >= ATTACK_SOUND_STREAM) {
                     PlaySpeciesStreamSound();
                 }
                 if (mKind == POKEMON_KIND_FIELD && mRecord->mFieldParams->mAttackClearsHitKind != 0) {
@@ -145,7 +145,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                             }
                         } else {
                             mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
-                            if (mRecord->mAttackParams->mSoundMode == 2) {
+                            if (mRecord->mAttackParams->mSoundMode == ATTACK_SOUND_STREAM_EVERY_REPEAT) {
                                 PlaySpeciesStreamSound();
                             }
                             mStep = 10;

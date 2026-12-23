@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+// mArrivalWalkKind: the players slide in at once, or after a delay.
+#define ARRIVAL_WALK_AT_ONCE 1
+#define ARRIVAL_WALK_DELAYED 2
 struct BgAnimCommand;
 
 struct MapRecord {

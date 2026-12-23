@@ -61,7 +61,7 @@ s32 LoadRequestedMission(MissionData *data) {
         }
         return LoadMissionFile(data);
     }
-    return 0;
+    return MISSION_LOAD_NONE;
 }
 
 void LoadMapMission(MissionData *data, s32 playerIndex, s32 mapId) {
@@ -70,7 +70,7 @@ void LoadMapMission(MissionData *data, s32 playerIndex, s32 mapId) {
     char paramPath[64];
 
     UnloadMissionFile(data);
-    data->mMissionId = 0x1000;
+    data->mMissionId = MISSION_ID_NONE;
     GetMissionFilePaths(gMissionData, playerIndex, mapId, path, scriptPath, paramPath);
     if (strlen((const u8 *) path) != 0) {
         strcpy(data->mFilePath, gMissionDir);

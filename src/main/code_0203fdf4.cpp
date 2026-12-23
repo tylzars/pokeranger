@@ -7,13 +7,13 @@
 
 void Pokemon::PlayFgmByKind() {
     switch (mRecord->mCaptureParams->mFgmKind) {
-        case 0:
+        case FLYING_SOUND_NORMAL:
             mFgmHandle[0].Play(SE_FLYINGBALL);
             break;
-        case 1:
+        case FLYING_SOUND_HEAVY:
             mFgmHandle[0].Play(SE_FLYINGBALL_HEAVY);
             break;
-        case 2:
+        case FLYING_SOUND_LIGHT:
             mFgmHandle[0].Play(SE_FLYINGBALL_LIGHT);
             break;
     }

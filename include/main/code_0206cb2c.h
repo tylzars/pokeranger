@@ -5,6 +5,8 @@
 #include "main/code_0206e34c.h"
 #include "main/code_0206df10.h"
 #include "main/code_0206f0d0.h"
+#define EFFECT_SPIN_NONE 0
+#define EFFECT_RESIZE_NONE 0
 #define EFFECT_SPIN_SUBTRACT 1
 #define EFFECT_SPIN_ADD 2
 #define EFFECT_RESIZE_BOTH 1

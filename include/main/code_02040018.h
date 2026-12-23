@@ -22,6 +22,9 @@
 #include "main/code_0206e888.h"
 #include "main/code_02044aa0.h"
 
+// mSightedLineEnd and mPreferredLineEnd
+#define LINE_END_TAIL 1
+#define LINE_END_HEAD 2
 class MapSpecial;
 
 struct MapArrows;

@@ -525,7 +525,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
         pokemon->mAfterimageSpacing = pokemon->mRecord->mDrawParams->mAfterimageSpacing;
     }
     u8 size = pokemon->mRecord->mSize;
-    pokemon->mTouchShape = 0;
+    pokemon->mTouchShape = TOUCH_SHAPE_ROUND;
     pokemon->mTouchExtent = size;
     pokemon->mMoveKind = pokemon->mRecord->mMoveKind;
     pokemon->mFlying = pokemon->mHidesWhileMoving = pokemon->mCanHide = 0;

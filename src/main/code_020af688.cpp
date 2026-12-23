@@ -51,6 +51,7 @@
 #include "main/code_02058828.h"
 #include "main/code_0206e34c.h"
 #include "main/code_0201dba4.h"
+#include "main/code_02003260.h"
 
 #pragma thumb on
 
@@ -154,27 +155,27 @@ Item::Item(MapObjectSpawnParams *spawn, Map *map, Character *collector) : Charac
     // The item's description gives its touch area: none, round or rectangular.
     if (mDesc != NULL) {
         switch (mDesc->mTouchShape) {
-            case 0:
+            case TOUCH_KIND_NONE:
             default:
                 SetTouchListed(*this, FALSE);
                 TPTarget::mTouchFlags &= ~2;
                 break;
-            case 1:
+            case TOUCH_KIND_ROUND:
                 SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags |= 2;
                 {
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
-                    TPTarget::mTouchShape = 0;
+                    TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
                     TPTarget::mTouchExtent = x;
                 }
                 break;
-            case 2:
+            case TOUCH_KIND_RECT:
                 SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags |= 2;
                 {
                     s32 y = (u32) mDesc->mTouchHeight >> 1;
                     s32 x = (u32) mDesc->mTouchWidth >> 1;
-                    TPTarget::mTouchShape = 1;
+                    TPTarget::mTouchShape = TOUCH_SHAPE_RECT;
                     TPTarget::mTouchExtentX = x;
                     TPTarget::mTouchExtentY = y;
                 }
@@ -392,9 +393,9 @@ void Item::DrawCharacter() {
     // A lying item sorts by its depth mode.
     if (mState != ITEM_STATE_IDLE) {
         DrawOrAddZSort(*this, drawPos.z, 3);
-    } else if (mDesc->mDepthMode == 1) {
+    } else if (mDesc->mDepthMode == ITEM_DEPTH_MODE_POSITION) {
         DrawOrAddZSort(*this, drawPos.z, 3);
-    } else if (mDesc->mDepthMode == 0) {
+    } else if (mDesc->mDepthMode == ITEM_DEPTH_MODE_LOWERED) {
         DrawOrAddZSort(*this, drawPos.z - 0x1f4000, 3);
     }
 }

@@ -27,6 +27,7 @@
 #include "main/code_02047210.h"
 #include "main/code_020b7ce0.h"
 #include "main/code_02092d04.h"
+#include "main/code_0202c42c.h"
 
 #pragma thumb on
 
@@ -159,7 +160,7 @@ void Pokemon::UpdateApproachState(Vec3 *velocity) {
             if (mApproachActionRequested != 0) {
                 SetTouchable(FALSE);
                 switch (GetWazaKind()) {
-                    case 7:
+                    case WAZA_KIND_HEAL:
                         SetState(POKEMON_STATE_HEAL);
                         break;
                     case 14:

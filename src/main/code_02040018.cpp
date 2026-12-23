@@ -78,7 +78,7 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
         lineEnd = character->mRecord->mCaptureParams->mPreferredLineEnd;
     }
     switch (lineEnd) {
-        case 1:
+        case LINE_END_TAIL:
             if (isTailSeen != 0 || isHeadSeen != 0) {
                 outPosition->x = tailPos.x;
                 outPosition->y = tailPos.y;
@@ -89,7 +89,7 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
                 return TRUE;
             }
             break;
-        case 2:
+        case LINE_END_HEAD:
             if (isTailSeen != 0 || isHeadSeen != 0) {
                 outPosition->x = headPos.x;
                 outPosition->y = headPos.y;
@@ -108,14 +108,14 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
                     outPosition->z = tailPos.z;
                     *outHeading = tailHeading;
                     *outDistance = tailDistance;
-                    character->mSightedLineEnd = 1;
+                    character->mSightedLineEnd = LINE_END_TAIL;
                 } else {
                     outPosition->x = headPos.x;
                     outPosition->y = headPos.y;
                     outPosition->z = headPos.z;
                     *outHeading = headHeading;
                     *outDistance = headDistance;
-                    character->mSightedLineEnd = 2;
+                    character->mSightedLineEnd = LINE_END_HEAD;
                 }
                 return TRUE;
             } else if (isTailSeen != 0) {
@@ -124,7 +124,7 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
                 outPosition->z = tailPos.z;
                 *outHeading = tailHeading;
                 *outDistance = tailDistance;
-                character->mSightedLineEnd = 1;
+                character->mSightedLineEnd = LINE_END_TAIL;
                 return TRUE;
             } else if (isHeadSeen != 0) {
                 outPosition->x = headPos.x;
@@ -132,7 +132,7 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
                 outPosition->z = headPos.z;
                 *outHeading = headHeading;
                 *outDistance = headDistance;
-                character->mSightedLineEnd = 2;
+                character->mSightedLineEnd = LINE_END_HEAD;
                 return TRUE;
             }
             break;

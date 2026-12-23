@@ -143,7 +143,7 @@ void Yakumono::UpdateCurrentState() {
             if (mReaction->mAfterKind == YAKUMONO_AFTER_REMOVE) {
                 if (!IsSelfSpawning(this)) {
                     if (mObjectData != NULL) {
-                        mObjectData->mYakumonoStatus = 5;
+                        mObjectData->mYakumonoStatus = YAKUMONO_STATUS_REMOVED;
                     }
                 }
                 mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_DELETE_REQUESTED;
@@ -157,7 +157,7 @@ void Yakumono::UpdateCurrentState() {
             } else if (mReaction->mAfterKind == YAKUMONO_AFTER_REPLACE) {
                 MapObjectSpawnParams spawnParams;
                 if (mObjectData != NULL) {
-                    mObjectData->mYakumonoStatus = 6;
+                    mObjectData->mYakumonoStatus = YAKUMONO_STATUS_REPLACED;
                     mObjectData->mYakumonoId = mReaction->mReplacementYakumonoId;
                 }
                 mCharacterFlags = mCharacterFlags | CHARACTER_FLAG_DELETE_REQUESTED;
@@ -230,9 +230,9 @@ void Yakumono::UpdateCurrentState() {
                     newPokemon = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&pokemonParams, MapAccess::mAccessMap);
                     if (IsSelfSpawning(this)) {
                         newPokemon->SetState42();
-                    } else if (mReactionSpawns[i].mStartKind == 1) {
+                    } else if (mReactionSpawns[i].mStartKind == REACTION_SPAWN_START_JUMP) {
                         newPokemon->StartJumpAheadStateWithAngle(GetDirectionAngle(mReactionSpawns[i].mDirection));
-                    } else if (mReactionSpawns[i].mStartKind == 2) {
+                    } else if (mReactionSpawns[i].mStartKind == REACTION_SPAWN_START_FALL) {
                         newPokemon->StartFallStateAhead(GetDirectionAngle(mReactionSpawns[i].mDirection));
                     }
                     // When a player caused it, the Pokemon can go straight into a capture.

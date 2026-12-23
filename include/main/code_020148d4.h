@@ -402,6 +402,8 @@ u32 GetPartnerSpecies(PlayerRecord *record);
 
 struct MenuMgr;
 
+// No mission: what FindFlaggedMissionByStatus gives and the menus hold without one.
+#define MISSION_ID_NONE 0x1000
 // mission ids of the delivery missions
 #define DELIVERY_MISSION_FIRST_ID 0x1039
 #define DELIVERY_MISSION_LAST_ID 0x103f

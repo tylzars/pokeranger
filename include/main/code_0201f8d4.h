@@ -51,6 +51,7 @@ extern TextureVram gFadeIrisTexture;
 extern TextureVram gFadeWipeTexture;
 
 // How a screen fade is drawn: toward black, toward white, a circle around a character, a gradient sweep.
+#define SCREEN_FADE_MODE_NONE 0
 #define SCREEN_FADE_MODE_BLACK 1
 #define SCREEN_FADE_MODE_WHITE 2
 #define SCREEN_FADE_MODE_IRIS 3

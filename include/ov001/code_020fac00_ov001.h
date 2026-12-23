@@ -6,6 +6,11 @@
 #include "code_020c1734.h"
 #include "main/sin_cos.h"
 
+// mSceneryKind
+#define WARNING_SCENERY_LAND 0
+#define WARNING_SCENERY_SEA 1
+#define WARNING_SCENERY_FOREST 2
+#define WARNING_SCENERY_COUNT 3
 extern "C" void VBlankIntrWait();
 
 void DrawWarningTitleFade(BOOL isBlack, s16 strength);

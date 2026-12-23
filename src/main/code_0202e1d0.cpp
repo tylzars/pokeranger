@@ -40,6 +40,7 @@
 #include "main/code_02042b8c.h"
 #include "main/code_02047210.h"
 #include "main/code_020b132c.h"
+#include "main/code_02045bc0.h"
 
 #pragma thumb on
 
@@ -908,7 +909,7 @@ void Pokemon::UpdateTouchArea() {
         } else {
             extent = 16;
         }
-        TPTarget::mTouchShape = 0;
+        TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
         TPTarget::mTouchExtent = extent;
     } else {
         s32 offsetX = mRecord->mTouchOffsetX;
@@ -922,7 +923,7 @@ void Pokemon::UpdateTouchArea() {
         y = offsetY - (Billboard::mAnim.mOffsetY >> 8) << 9;
         z <<= 9;
         extent = mRecord->mSize;
-        TPTarget::mTouchShape = 0;
+        TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
         TPTarget::mTouchExtent = extent;
     }
     SetVec(&touchPoint, x, y, z);

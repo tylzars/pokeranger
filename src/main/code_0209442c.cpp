@@ -274,7 +274,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
                 SetTouchListed(*this, TRUE);
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 touchWidth = mDrawDesc->mTouchWidth;
-                TPTarget::mTouchShape = 0;
+                TPTarget::mTouchShape = TOUCH_SHAPE_ROUND;
                 TPTarget::mTouchExtent = touchWidth >> 1;
                 break;
             }
@@ -283,7 +283,7 @@ Yakumono::Yakumono(MapObjectSpawnParams *spawnParams, Map *map)
                 TPTarget::mTouchFlags = TPTarget::mTouchFlags | 2;
                 u32 halfHeight = (u32) mDrawDesc->mTouchHeight >> 1;
                 u32 halfWidth = (u32) mDrawDesc->mTouchWidth >> 1;
-                TPTarget::mTouchShape = 1;
+                TPTarget::mTouchShape = TOUCH_SHAPE_RECT;
                 TPTarget::mTouchExtentX = halfWidth;
                 TPTarget::mTouchExtentY = halfHeight;
                 break;

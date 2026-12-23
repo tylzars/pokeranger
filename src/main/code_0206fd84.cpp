@@ -487,7 +487,8 @@ static u8 gMenuIconSet5Kinds[7] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,  
                                    MENU_ICON_KIND_POKE,   MENU_ICON_KIND_JITEN, MENU_ICON_KIND_PROFILE,
                                    MENU_ICON_KIND_RETURN};
 static const char *gColorPaletteFileNames[2] = {"menubg/menu_capcolPalt.dat", "menubg/menu_capcol_bPalt.dat"};
-static const MenuYakumonoWazaKinds gEmptyWazaKinds = {{0x32, 0x32, 0x32, 0x32}};
+static const MenuYakumonoWazaKinds gEmptyWazaKinds = {
+    {MENU_WAZA_SLOT_EMPTY, MENU_WAZA_SLOT_EMPTY, MENU_WAZA_SLOT_EMPTY, MENU_WAZA_SLOT_EMPTY}};
 static u8 gMenuIconSet32Kinds[4] = {MENU_ICON_KIND_RINGTOWN, MENU_ICON_KIND_FOLCITY, MENU_ICON_KIND_SAMALAND,
                                     MENU_ICON_KIND_YAMERU};
 static u8 gMenuIconSet4Kinds[8] = {MENU_ICON_KIND_CONFIG, MENU_ICON_KIND_MEMO,  MENU_ICON_KIND_MISSION,
@@ -2858,7 +2859,7 @@ MenuMiniMapBase::MenuMiniMapBase(const MenuParams &params)
     LoadMiniMapIcons(this);
     mParams.mCaptureSpeciesNo = 0;
     mParams.mCaptureCharacterId = 0;
-    if (mParams.mReturnMenuId == 29) {
+    if (mParams.mReturnMenuId == MENU_ID_DICTIONARY) {
         mState = MENU_MINI_MAP_STATE_TOWN_WAIT;
     }
     UpdateMiniMap(this);
@@ -4116,7 +4117,7 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     text = GetKindText(gMessageTextMgr, 22, 0xd4001f);
     PrintText(&menu->mTextPrinter, text);
     menu->mTextPrinter.mPenX = 100;
-    if (FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) == 0x1000) {
+    if (FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) == MISSION_ID_NONE) {
         text = GetKindText(gMessageTextMgr, 22, 0xd40020);
         PrintText(&menu->mTextPrinter, text);
     } else {
@@ -4457,7 +4458,8 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
     if (GetVariable(gMissionState, 0x10006a) != 2) {
         if (gModeMgr->IsMenuSaveEnabled() == 0) {
             gameData = gGameData;
-            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) ==
+                MISSION_ID_NONE) {
                 OpenMenuIcons(&menu->mMenuIcons, 1, menu->mParams.mIconOriginX, menu->mParams.mIconOriginY, 0,
                               enabledKind);
             } else {
@@ -4466,7 +4468,8 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
             }
         } else {
             gameData = gGameData;
-            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) ==
+                MISSION_ID_NONE) {
                 OpenMenuIcons(&menu->mMenuIcons, 3, menu->mParams.mIconOriginX, menu->mParams.mIconOriginY, 0,
                               enabledKind);
             } else {
@@ -4477,7 +4480,8 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
     } else {
         if (gModeMgr->IsMenuSaveEnabled() == 0) {
             gameData = gGameData;
-            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) ==
+                MISSION_ID_NONE) {
                 OpenMenuIcons(&menu->mMenuIcons, 5, menu->mParams.mIconOriginX, menu->mParams.mIconOriginY, 0,
                               enabledKind);
             } else {
@@ -4486,7 +4490,8 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
             }
         } else {
             gameData = gGameData;
-            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(gameData->mPlayerRecords + gameData->mPlayerRecordIndices[0]) ==
+                MISSION_ID_NONE) {
                 OpenMenuIcons(&menu->mMenuIcons, 7, menu->mParams.mIconOriginX, menu->mParams.mIconOriginY, 0,
                               enabledKind);
             } else {
@@ -4924,7 +4929,7 @@ MenuMissionQuestBase::MenuMissionQuestBase(const MenuParams &params)
     : MenuBase(params), mTextPrinter(), mBgFile(0), mBackBgFile(0), mBg(0), mBackBg(0), mTitleIcon(), mMenuIcons(0, 4),
       mUnk_4808() {
     s32 i;
-    mMissionId = 0x1000;
+    mMissionId = MISSION_ID_NONE;
     mHasMission = 0;
     mChoice = -1;
     mInputDisabled = 0;
@@ -5029,7 +5034,7 @@ void MenuMissionQuestBase::PrintDetail() {
     s32 clampedIndex;
     u32 *pixels;
     s32 rawIndex;
-    if (mMissionId == 0x1000) {
+    if (mMissionId == MISSION_ID_NONE) {
         return;
     }
     labelBuffer = (u16 *) AllocBlock(200);
@@ -5187,7 +5192,7 @@ void MenuMissionQuestBase::LoadClientPicture() {
         ReleaseSubTextureObj(mClientPicture);
     }
     missionId = mMissionId;
-    if (missionId != 0x1000) {
+    if (missionId != MISSION_ID_NONE) {
         if (missionId >= DELIVERY_MISSION_FIRST_ID && missionId < 0x1040) {
             characterIndex =
                 gGameData->mDeliveryMissions.mEntries[missionId - DELIVERY_MISSION_FIRST_ID].mClientCharacterIndex;
@@ -5321,7 +5326,7 @@ s32 MenuMission::UpdateScreen() {
                 }
                 OpenMenuIcons(&mMenuIcons, 10, mParams.mIconOriginX, mParams.mIconOriginY, 0, 0);
                 // The restart button is switched off and hidden when there is no mission or no restart script.
-                if (mMissionId == 0x1000 || gMissionState->mRestartScriptId <= 0) {
+                if (mMissionId == MISSION_ID_NONE || gMissionState->mRestartScriptId <= 0) {
                     iconSlot = &mMenuIcons.mIcons[FindMenuIcon(&mMenuIcons, MENU_ICON_KIND_RETIRE)];
                     if (*iconSlot != 0) {
                         SetMenuIconEnabled(*iconSlot, 0);
@@ -5415,12 +5420,13 @@ s32 MenuMission::UpdateScreen() {
 void MenuMission::SetMissionId(s32 scrollDirection) {
     mMissionId = GetVariable(gMissionState, 0x1000d1);
     if (mMissionId == 0) {
-        mMissionId = 0x1000;
+        mMissionId = MISSION_ID_NONE;
     }
 }
 
 BOOL MenuMission::HasMission() {
-    return FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0x1000;
+    return FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) !=
+           MISSION_ID_NONE;
 }
 
 // Sets up the ranger test page: loads both backgrounds and flies in the title icon.
@@ -5493,7 +5499,7 @@ s32 MenuRangerTest::UpdateScreen() {
 }
 
 void MenuRangerTest::SetMissionId(s32 scrollDirection) {
-    mMissionId = 0x1000;
+    mMissionId = MISSION_ID_NONE;
 }
 
 BOOL MenuRangerTest::HasMission() {
@@ -5657,7 +5663,7 @@ s32 MenuCaptureCompe::UpdateScreen() {
 }
 
 void MenuCaptureCompe::SetMissionId(s32 scrollDirection) {
-    mMissionId = 0x1000;
+    mMissionId = MISSION_ID_NONE;
 }
 
 BOOL MenuCaptureCompe::HasMission() {
@@ -8123,7 +8129,7 @@ void MenuYakumono::SetupWazaIcons() {
             amount = GetMenuYakumonoRow((EnumInt) mParams.mNoInKind)->mRequirements[i].mRequiredAmounts[j].mAmount;
             if (wazaKind != 0) {
                 for (s32 k = 0; k < 4; k++) {
-                    if (wazaKinds.mWazaKinds[k] == 50) {
+                    if (wazaKinds.mWazaKinds[k] == MENU_WAZA_SLOT_EMPTY) {
                         wazaKinds.mWazaKinds[k] = wazaKind;
                         amounts[k] = amount;
                         break;
@@ -8155,7 +8161,7 @@ void MenuYakumono::SetupWazaIcons() {
     for (i = 0; i < 4; i++) {
         animId = LookupWazaKindAnim(wazaKinds.mWazaKinds[i]);
         for (j = 0; j < 3; j++) {
-            if (animId != -1 && wazaKinds.mWazaKinds[i] != 50 && j < amounts[i]) {
+            if (animId != -1 && wazaKinds.mWazaKinds[i] != MENU_WAZA_SLOT_EMPTY && j < amounts[i]) {
                 SetObjPosition(mWazaIconObjs[j + i * 3], j * 30 + 154, 95);
                 SetObjAnim(mWazaIconObjs[j + i * 3], animId);
                 SetObjParked(mWazaIconObjs[j + i * 3], FALSE);
@@ -13429,11 +13435,11 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     if (statId != 0) {
         u32 statGroup = statId & 0x0f000000;
         switch (statGroup) {
-            case 0x01000000:
+            case STAT_ID_GROUP_PLAY:
                 value = GetStat(gPlayStats, statId);
                 break;
 
-            case 0x02000000:
+            case STAT_ID_GROUP_NOP:
                 value = NopGetStat(gPlayStats, statId);
                 break;
         }
@@ -14776,7 +14782,7 @@ void RequestMenuByKind(MenuMgr *mgr, s32 kind, s32 x, s32 y, u8 pokeIconOnly) {
                 mgr->mMenu->OpenMenuIconSet(29);
             } else {
                 RequestMapMenu(mgr, mgr->mParams.mMapId);
-                mgr->mParams.mReturnMenuId = 29;
+                mgr->mParams.mReturnMenuId = MENU_ID_DICTIONARY;
             }
             break;
     }
@@ -15132,7 +15138,7 @@ void ShowMenuYakumonoPicture(MenuMgr *mgr, s32 yakumonoPictureId, BOOL reload) {
             }
             SetSubTextureObjDesc(mgr->mPicture, 3);
         } else if (mgr->mYakumonoPictureId != 0 && mgr->mYakumonoPictureId == yakumonoPictureId && reload == 0) {
-        } else if (mgr->mParams.mNoInKind == 46) {
+        } else if (mgr->mParams.mNoInKind == YAKUMONO_NO_HAGANEIL) {
             LoadSubTextureObj(mgr->mPicture, "pz/haganeil_z.dat", 1);
         } else {
             const char *fileName = GetMenuYakumonoPictureFileName(gYakumonoCsv, yakumonoPictureId);

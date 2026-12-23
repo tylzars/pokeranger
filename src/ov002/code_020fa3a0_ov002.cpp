@@ -936,7 +936,7 @@ void SaveDataView::ResetForNextMission(s32 missionId) {
         }
         mMemberCount = count;
     }
-    mIsMissionStateWritten = 1;
+    mIsMissionStateWritten = TRUE;
     mMissionId = missionId;
     mMissionInfoIndex = 0;
     mIsFreeMode = 0;
@@ -1034,7 +1034,7 @@ FactoryBase *ModeField::UpdateMode() {
         ResetPlayerValues(gGameData->mLocalPlayerIndex);
         // Two results mean the mission is usable; anything else goes to the error screens.
         mLoadResult = LoadRequestedMission(gMissionData);
-        if (mLoadResult != 1 && mLoadResult != 0) {
+        if (mLoadResult != MISSION_LOAD_OK && mLoadResult != MISSION_LOAD_NONE) {
             mSaveStep = 0;
             mState = MODE_FIELD_STATE_LOAD_ERROR;
             goto L5;
@@ -1043,7 +1043,7 @@ FactoryBase *ModeField::UpdateMode() {
             {
                 MissionData *missionData = gMissionData;
                 if (!IsNonFreeModeMission(missionData)) {
-                    request.mIsFreeMode = 1;
+                    request.mIsFreeMode = TRUE;
                 }
             }
             fieldMissionState = new MissionState(&request, saveData);
@@ -1158,7 +1158,7 @@ FactoryBase *ModeField::UpdateMode() {
             gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG_PALETTE, gBlackColor, (**mPaletteBlock).mStart,
                                            2);
             FadeInMainScreen(1);
-            if (mLoadResult == 3) {
+            if (mLoadResult == MISSION_LOAD_SAVE_UNUSABLE) {
                 ShowMessageWithArgs(3, 0x012e0065, 0, 0, 0, 0);
                 gModeMgr->mResetEnabled = 0;
                 mSaveStep = 1;
@@ -2535,7 +2535,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
         }
     }
     if (usesArrivalRecord != 0) {
-        if (arrivalRecord->mArrivalWalkKind == 1) {
+        if (arrivalRecord->mArrivalWalkKind == ARRIVAL_WALK_AT_ONCE) {
             RecallFollowers(&gGameData->mParties[playerIndex], FALSE);
             followersRecalled = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -2548,7 +2548,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *arrivalRecord, Map *m
                     }
                 }
             }
-        } else if (arrivalRecord->mArrivalWalkKind == 2) {
+        } else if (arrivalRecord->mArrivalWalkKind == ARRIVAL_WALK_DELAYED) {
             RecallFollowers(&gGameData->mParties[playerIndex], FALSE);
             followersRecalled = 1;
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
@@ -4592,7 +4592,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 {
                     s32 memberCount = GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)->mMemberCount;
                     s32 memberIndex;
-                    if (fieldPlayer->mMapExitKind == 103) {
+                    if (fieldPlayer->mMapExitKind == MAP_EXIT_KIND_FADE_OUT) {
                         for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                             Player *character =
                                 GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), memberIndex);
@@ -4604,7 +4604,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             }
                         }
                         fieldPlayer->mStep = 40;
-                    } else if (fieldPlayer->mMapExitKind == 104 || fieldPlayer->mExitKind == 104) {
+                    } else if (fieldPlayer->mMapExitKind == MAP_EXIT_KIND_SPIN_OUT ||
+                               fieldPlayer->mExitKind == MAP_EXIT_KIND_SPIN_OUT) {
                         for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                             Player *character =
                                 GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), memberIndex);
@@ -4616,11 +4617,12 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                             }
                         }
                         fieldPlayer->mStep = 150;
-                    } else if (fieldPlayer->mExitKind == 1) {
+                    } else if (fieldPlayer->mExitKind == EXIT_KIND_WALK) {
                         runsFollowers = 1;
-                    } else if (fieldPlayer->mExitKind == 2) {
+                    } else if (fieldPlayer->mExitKind == EXIT_KIND_DELAYED_WALK) {
                         runsFollowers = 1;
-                    } else if (fieldPlayer->mMapExitKind == 105 || fieldPlayer->mExitKind == 105) {
+                    } else if (fieldPlayer->mMapExitKind == MAP_EXIT_KIND_PARTY_RIDE ||
+                               fieldPlayer->mExitKind == MAP_EXIT_KIND_PARTY_RIDE) {
                         if (fieldPlayer->mNextMapId == GetFieldMapId(fieldPlayer->mMap)) {
                             if (GetPartyRideKind(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)) !=
                                 PLAYER_RIDE_KIND_LAPLACE) {
@@ -4668,7 +4670,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 } else {
                     if (fieldPlayer->mExitBgAnim != NULL) {
                         StartMapBgAnim(fieldPlayer->mMap->mMapBg, fieldPlayer->mExitBgAnim);
-                    } else if (fieldPlayer->mExitKind == 2) {
+                    } else if (fieldPlayer->mExitKind == EXIT_KIND_DELAYED_WALK) {
                         Yakumono *yakumono = fieldPlayer->mMap->GetYakumonoList()->GetFirstYakumono();
                         while (yakumono != NULL) {
                             if (yakumono->GetCharacterId() == YAKUMONO_OOKINAIWA_KITI) {
@@ -5329,7 +5331,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             RecallFollowers(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), FALSE);
             memberCount = GetFieldParty(gGameData, fieldPlayer->mPlayerIndex)->mMemberCount;
-            if (fieldPlayer->mExitKind == 1) {
+            if (fieldPlayer->mExitKind == EXIT_KIND_WALK) {
                 for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                     Player *character =
                         GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), memberIndex);
@@ -5338,7 +5340,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     }
                 }
                 fieldPlayer->mStep = 60;
-            } else if (fieldPlayer->mExitKind == 2) {
+            } else if (fieldPlayer->mExitKind == EXIT_KIND_DELAYED_WALK) {
                 for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                     Player *character =
                         GetMemberCharacter(GetFieldParty(gGameData, fieldPlayer->mPlayerIndex), memberIndex);
@@ -5347,16 +5349,17 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                     }
                 }
                 fieldPlayer->mStep = 300;
-            } else if (fieldPlayer->mMapExitKind == 105 || fieldPlayer->mExitKind == 105) {
+            } else if (fieldPlayer->mMapExitKind == MAP_EXIT_KIND_PARTY_RIDE ||
+                       fieldPlayer->mExitKind == MAP_EXIT_KIND_PARTY_RIDE) {
                 Pokemon *ridePokemon = FindRidePokemon(fieldPlayer->mMap);
                 StartPartyRide(fieldPlayer->mPlayerIndex, ridePokemon);
                 if (GetFieldMapId(fieldPlayer->mMap) == 45) {
                     RunPlayerInCurve(fieldPlayer->mPlayerIndex, ridePokemon->GetPosition());
                     fieldPlayer->mStep = 100;
-                } else if (fieldPlayer->mMapExitKind == 2) {
+                } else if (fieldPlayer->mMapExitKind == MAP_EXIT_KIND_RIDE_X) {
                     RunPlayerToOffsetX(fieldPlayer->mPlayerIndex, ridePokemon->GetPosition());
                     fieldPlayer->mStep = 90;
-                } else if (fieldPlayer->mMapExitKind == 4) {
+                } else if (fieldPlayer->mMapExitKind == MAP_EXIT_KIND_RIDE_Z) {
                     RunPlayerToOffsetZ(fieldPlayer->mPlayerIndex, ridePokemon->GetPosition());
                     fieldPlayer->mStep = 90;
                 }
@@ -5364,7 +5367,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             }
             if (fieldPlayer->mExitBgAnim != NULL) {
                 StartMapBgAnim(fieldPlayer->mMap->mMapBg, fieldPlayer->mExitBgAnim);
-            } else if (fieldPlayer->mExitKind == 2) {
+            } else if (fieldPlayer->mExitKind == EXIT_KIND_DELAYED_WALK) {
                 Yakumono *yakumono = fieldPlayer->mMap->GetYakumonoList()->GetFirstYakumono();
                 while (yakumono != NULL) {
                     if (yakumono->GetCharacterId() == YAKUMONO_OOKINAIWA_KITI) {
@@ -5413,11 +5416,11 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 if (fieldPlayer->mFadesOnExit != 0) {
                     if (IsCharacterHandleValid(&fieldPlayer->mCarriedCharacter) != FALSE) {
                         fieldPlayer->mModeField->StartMainScreenFadeToWhite(45);
-                    } else if (fieldPlayer->mExitKind == 104) {
+                    } else if (fieldPlayer->mExitKind == MAP_EXIT_KIND_SPIN_OUT) {
                         fieldPlayer->mModeField->StartMainFadeToBlack(45);
-                    } else if (fieldPlayer->mExitKind == 1) {
+                    } else if (fieldPlayer->mExitKind == EXIT_KIND_WALK) {
                         fieldPlayer->mModeField->StartMainFadeToBlack(45);
-                    } else if (fieldPlayer->mExitKind == 2) {
+                    } else if (fieldPlayer->mExitKind == EXIT_KIND_DELAYED_WALK) {
                         fieldPlayer->mModeField->StartMainFadeToBlack(45);
                     } else {
                         s32 prevHasIrisGroup = gMapMgr->mMapParams[prevMapId].mIrisFadeGroup != 0 ? 1 : 0;
@@ -5531,7 +5534,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
             if (fieldPlayer->mUsesArrivalRecord != 0) {
                 if (record->mBgAnimScript != NULL) {
                     StartMapBgAnim(fieldPlayer->mMap->mMapBg, record->mBgAnimScript);
-                } else if (record->mArrivalWalkKind == 2) {
+                } else if (record->mArrivalWalkKind == ARRIVAL_WALK_DELAYED) {
                     Yakumono *yakumono = fieldPlayer->mMap->GetYakumonoList()->GetFirstYakumono();
                     while (yakumono != NULL) {
                         if (yakumono->GetCharacterId() == YAKUMONO_OOKINAIWA_KITI) {
@@ -10667,7 +10670,7 @@ EncountWipe::~EncountWipe() {
     FreeBlock(mCaptureonFile);
     SetMapWhiteCover(mMap, FALSE, 0);
     gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG3_PRIORITY, 2);
-    if (mMap->mParams->mSecondBgKind == 1) {
+    if (mMap->mParams->mSecondBgKind == SECOND_BG_KIND_FRONT) {
         gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 1);
     }
 }
@@ -10783,7 +10786,7 @@ void EncountWipe::Update() {
 
 void EncountWipe::Draw() {
     gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG3_PRIORITY, 2);
-    if (mMap->mParams->mSecondBgKind == 1) {
+    if (mMap->mParams->mSecondBgKind == SECOND_BG_KIND_FRONT) {
         gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 2);
     }
     if (mCharBillboard != NULL) {
@@ -10826,7 +10829,7 @@ ModeField::TPTargetHpgauge::TPTargetHpgauge() {
     mTouchFlags |= 2;
     mTouchPriority = 1;
     mTouchFlags |= 4;
-    mTouchShape = 2;
+    mTouchShape = TOUCH_SHAPE_CUSTOM;
 }
 
 ModeField::TPTargetHpgauge::~TPTargetHpgauge() {}

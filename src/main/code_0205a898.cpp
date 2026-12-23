@@ -170,9 +170,9 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
                     SpawnJumpAheadPokemon(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId, option->mDirection);
             }
             if (pokemon != NULL) {
-                if (option->mHomeAreaMode == 2) {
+                if (option->mHomeAreaMode == SPAWN_HOME_AREA_KEPT) {
                     pokemon->SetIgnoresHomeArea(0);
-                } else if (option->mHomeAreaMode == 1) {
+                } else if (option->mHomeAreaMode == SPAWN_HOME_AREA_IGNORED) {
                     pokemon->SetIgnoresHomeArea(1);
                 }
             }
@@ -402,7 +402,7 @@ Character *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Map *
         record = FindMapObjectData(gMapObjectRecords, map->mMapId, slotId);
         // A saved record can keep the object away, or switch on the spawn slot it names.
         if (record != NULL) {
-            if (record->mYakumonoStatus == 5) {
+            if (record->mYakumonoStatus == YAKUMONO_STATUS_REMOVED) {
                 return NULL;
             }
             if (record->mSpawnSlotId != -1) {

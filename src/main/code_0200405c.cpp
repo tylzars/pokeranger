@@ -4,6 +4,7 @@
 #include "main/code_020567c4.h"
 #include "main/code_02096248.h"
 #include "main/code_02002398.h"
+#include "main/code_02045bc0.h"
 
 #pragma thumb on
 
@@ -72,13 +73,13 @@ BOOL IsCharacterOnScreen(Character *character) {
     } else {
         position = GetMapScreenPosition(&character->MapAccess::mAccessMap, character->GetPosition());
     }
-    if (character->TPTarget::mTouchShape == 0) {
+    if (character->TPTarget::mTouchShape == TOUCH_SHAPE_ROUND) {
         extent = character->TPTarget::mTouchExtent;
         top = position.mY - extent;
         bottom = position.mY + extent;
         left = position.mX - extent;
         right = position.mX + extent;
-    } else if (character->TPTarget::mTouchShape == 1) {
+    } else if (character->TPTarget::mTouchShape == TOUCH_SHAPE_RECT) {
         extent = character->TPTarget::mTouchExtentY;
         top = position.mY - extent;
         bottom = position.mY + extent;

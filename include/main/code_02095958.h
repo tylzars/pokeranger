@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+// mYakumonoStatus: the object was taken away and is not spawned again.
+#define YAKUMONO_STATUS_REMOVED 5
+#define YAKUMONO_STATUS_REPLACED 6
 struct SaveData;
 
 struct YakumonoObjectData {

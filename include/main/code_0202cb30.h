@@ -80,6 +80,10 @@
 #define SPECIES_NO_GROUDON 211
 #define SPECIES_NO_RAYQUAZA 212
 #define SPECIES_NO_DEOXYS_N 213
+#define SPECIES_UTSUDON 47
+#define SPECIES_UTSUBOT 48
+#define SPECIES_KABIGON 96
+#define SPECIES_BANEBOO 203
 class Pokemon;
 
 void SetPokemonSpecies(Pokemon *pokemon, s32 species);

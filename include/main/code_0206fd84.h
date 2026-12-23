@@ -32,6 +32,13 @@
 #include "main/code_02000b88.h"
 #include "main/code_020b0be8.h"
 
+// A waza icon slot of the Yakumono menu that holds no kind.
+#define MENU_WAZA_SLOT_EMPTY 50
+// NoInKind of the yakumono whose menu picture is the haganeil species file.
+#define YAKUMONO_NO_HAGANEIL 46
+// Bits 24..27 of a clear checker statistic id: which getter reads it.
+#define STAT_ID_GROUP_PLAY 0x01000000
+#define STAT_ID_GROUP_NOP 0x02000000
 struct MenuMgr;
 struct YakumonoCsv;
 struct MenuParams;

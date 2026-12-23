@@ -553,6 +553,14 @@ BOOL IsAllowedCharacter(Character *character);
 #include "main/code_020697bc.h"
 #include "main/code_02064648.h"
 
+// FieldPlayer::mMapExitKind and mExitKind
+#define MAP_EXIT_KIND_FADE_OUT 103
+#define MAP_EXIT_KIND_SPIN_OUT 104
+#define MAP_EXIT_KIND_PARTY_RIDE 105
+#define EXIT_KIND_WALK 1
+#define EXIT_KIND_DELAYED_WALK 2
+#define MAP_EXIT_KIND_RIDE_X 2
+#define MAP_EXIT_KIND_RIDE_Z 4
 struct MissionState;
 struct TrialParams;
 struct MapRecord;

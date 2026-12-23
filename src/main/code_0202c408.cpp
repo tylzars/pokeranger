@@ -8,7 +8,7 @@
 u32 GetWazaIconCount(PokemonDataTable *table, s32 species) {
     PokemonFieldParams *record = table->mEntries[species].mRecord->mFieldParams;
     u32 level = record->mWazaLevel;
-    if (record->mWazaKind == 7) {
+    if (record->mWazaKind == WAZA_KIND_HEAL) {
         if (level < 6) {
             return 1;
         }

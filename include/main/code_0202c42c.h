@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020346f0.h"
 
+// Waza kind that heals.
+#define WAZA_KIND_HEAL 7
 struct PokemonRecord;
 struct PokemonSpawnParams;
 struct PokemonDataTable;

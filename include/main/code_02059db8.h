@@ -10,6 +10,9 @@
 #include "main/code_020148d4.h"
 #include "main/code_02001afc.h"
 #include "main/code_020b132c.h"
+// mHomeAreaMode of a spawn option
+#define SPAWN_HOME_AREA_IGNORED 1
+#define SPAWN_HOME_AREA_KEPT 2
 #define SPAWN_RESPAWN_FRAMES 0x708
 #define SPAWN_KIND_YAKUMONO 0
 #define SPAWN_KIND_POKEMON 1

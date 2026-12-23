@@ -82,10 +82,10 @@ void SetupTrialMap(Trial *trial) {
                 break;
 
             case TRIAL_COMMAND_INPUT:
-                if (command->mVariant == 17) {
+                if (command->mVariant == TRIAL_VARIANT_OFF) {
                     gInputMgr->mInput.mDisabled = TRUE;
                     gInputMgr->mCaptureLineInput.mDisabled = TRUE;
-                } else if (command->mVariant == 16) {
+                } else if (command->mVariant == TRIAL_VARIANT_ON) {
                     inputMgr = gInputMgr;
                     input = &inputMgr->mInput;
                     input->mKeysDisabled = (inputMgr->mInput.mDisabled = 0);
@@ -93,7 +93,7 @@ void SetupTrialMap(Trial *trial) {
                     otherInput = &inputMgr->mCaptureLineInput;
                     input = otherInput;
                     input->mKeysDisabled = (otherInput->mDisabled = 0);
-                } else if (command->mVariant == 80) {
+                } else if (command->mVariant == TRIAL_INPUT_DISABLE_KEYS) {
                     gInputMgr->mInput.mKeysDisabled = TRUE;
                     gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
                 }
@@ -101,24 +101,24 @@ void SetupTrialMap(Trial *trial) {
                 break;
 
             case TRIAL_COMMAND_SOUND:
-                if (command->mVariant == 77) {
+                if (command->mVariant == TRIAL_SOUND_START_SEQ) {
                     trial->mSoundSeqId = command->mArg2;
-                } else if (command->mVariant == 78) {
+                } else if (command->mVariant == TRIAL_SOUND_STOP_SEQ) {
                     trial->mSoundSeqId = SOUND_SEQ_ID(GROUP_BGMOFF, SEQ_BGMOFF);
                 }
                 command++;
                 break;
 
             case TRIAL_COMMAND_TIMER:
-                if (command->mVariant == 16) {
+                if (command->mVariant == TRIAL_VARIANT_ON) {
                     trial->mUseTimer = TRUE;
                     trial->mTimeCountsUp = FALSE;
                     params.mTime = command->mArg1 * 60;
-                } else if (command->mVariant == 17) {
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                     trial->mUseTimer = FALSE;
                     trial->mTimeCountsUp = FALSE;
                     params.mTime = 0x1734;
-                } else if (command->mVariant == 62) {
+                } else if (command->mVariant == TRIAL_TIMER_COUNT_UP) {
                     trial->mUseTimer = TRUE;
                     trial->mTimeCountsUp = TRUE;
                     params.mTime = command->mArg1 * 60;
@@ -128,7 +128,7 @@ void SetupTrialMap(Trial *trial) {
                 break;
 
             case TRIAL_COMMAND_SCORE:
-                if (command->mVariant == 16) {
+                if (command->mVariant == TRIAL_VARIANT_ON) {
                     params.mScoringEnabled = 1;
                 } else {
                     params.mScoringEnabled = 0;
@@ -137,22 +137,22 @@ void SetupTrialMap(Trial *trial) {
                 break;
 
             case TRIAL_COMMAND_HP:
-                if (command->mVariant == 16) {
+                if (command->mVariant == TRIAL_VARIANT_ON) {
                     trial->mUseHp = TRUE;
                     k = command->mArg1;
                     if (k <= 0) {
                         k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHpMax;
                     }
                     SetMenuHpGaugeHpNow(gMenuMgr, k, k);
-                } else if (command->mVariant == 17) {
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                     trial->mUseHp = FALSE;
-                } else if (command->mVariant == 91) {
+                } else if (command->mVariant == TRIAL_HP_SET_MAX) {
                     k = command->mArg1;
                     if (k == 0) {
                         k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHpMax;
                     }
                     SetMenuHpGaugeHpMax(gMenuMgr, k);
-                } else if (command->mVariant == 76) {
+                } else if (command->mVariant == TRIAL_HP_SET) {
                     k = command->mArg1;
                     if (k == 0) {
                         k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHp;
@@ -163,10 +163,10 @@ void SetupTrialMap(Trial *trial) {
                 break;
 
             case TRIAL_COMMAND_PEN_ICON:
-                if (command->mVariant == 16) {
+                if (command->mVariant == TRIAL_VARIANT_ON) {
                     params.mIcon19Allowed = 1;
                     trial->mIcon19Allowed = TRUE;
-                } else if (command->mVariant == 17) {
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                     params.mIcon19Allowed = 0;
                     trial->mIcon19Allowed = FALSE;
                 }
@@ -174,7 +174,8 @@ void SetupTrialMap(Trial *trial) {
                 break;
 
             case TRIAL_COMMAND_SPAWN:
-                if (command->mVariant == 2 || command->mVariant == 35) {
+                if (command->mVariant == TRIAL_SPAWN_NEAR_MIDDLE ||
+                    command->mVariant == TRIAL_SPAWN_NEAR_MIDDLE_NO_REPEAT) {
                     pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
                     for (j = 0; j < pickCount; j++) {
                         if (params.mSpawnCount < 8) {
@@ -191,7 +192,7 @@ void SetupTrialMap(Trial *trial) {
                         }
                     }
 
-                } else if (command->mVariant == 52) {
+                } else if (command->mVariant == TRIAL_SPAWN_INTERVAL_GROUP) {
                     if (command->mArg2 > 0) {
                         trial->mSpawnGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
                         trial->mSpawnTimer = 0;
@@ -199,7 +200,7 @@ void SetupTrialMap(Trial *trial) {
                     } else {
                         trial->mSpawnGroup = NULL;
                     }
-                } else if (command->mVariant == 37) {
+                } else if (command->mVariant == TRIAL_SPAWN_EXTRA_GROUP) {
                     if (command->mArg2 > 0) {
                         extraGroupId = command->mArg1;
                         trial->mExtraGroup = gTrialData->mGroups + (extraGroupId - FIRST_SPAWN_GROUP_ID);
@@ -208,7 +209,7 @@ void SetupTrialMap(Trial *trial) {
                     } else {
                         trial->mExtraGroup = NULL;
                     }
-                } else if (command->mVariant == 30) {
+                } else if (command->mVariant == TRIAL_SPAWN_LINEUP) {
                     pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, secondPicks, command->mArg3);
                     for (j = 0; j < pickCount; j++) {
                         if (params.mSpawnCount < 32) {
@@ -220,53 +221,53 @@ void SetupTrialMap(Trial *trial) {
                         }
                     }
 
-                } else if (command->mVariant == 31) {
+                } else if (command->mVariant == TRIAL_SPAWN_PLACE_LAST) {
                     if (params.mSpawnCount != 0) {
                         params.mSpawns[params.mSpawnCount - 1].mPosX = command->mArg1 << 9;
                         params.mSpawns[params.mSpawnCount - 1].mPosY = command->mArg2 << 9;
                         params.mSpawns[params.mSpawnCount - 1].mPosZ = -command->mArg3 << 9;
                     }
-                } else if (command->mVariant == 32) {
-                } else if (command->mVariant == 33) {
+                } else if (command->mVariant == TRIAL_SPAWN_NOP) {
+                } else if (command->mVariant == TRIAL_SPAWN_SPEED_UP) {
                     trial->mRemovedPerCut = command->mArg1;
                     trial->mIntervalCut = command->mArg2;
                     trial->mMinSpawnInterval = command->mArg3;
                     trial->mCapturedSinceCutCount = 0;
-                } else if (command->mVariant == 38) {
+                } else if (command->mVariant == TRIAL_SPAWN_LIMIT) {
                     trial->mSpawnLimit = command->mArg1;
                 }
                 command++;
                 break;
 
             case TRIAL_COMMAND_ESCAPE_ICON:
-                if (command->mVariant == 16) {
+                if (command->mVariant == TRIAL_VARIANT_ON) {
                     params.mIcon18Allowed = 1;
-                } else if (command->mVariant == 17) {
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
                     params.mIcon18Allowed = 0;
                 }
                 command++;
                 break;
 
             case TRIAL_COMMAND_LINE_AND_PARTNER:
-                if (command->mVariant == 70) {
+                if (command->mVariant == TRIAL_LINE_LENGTH_LIMIT) {
                     if (command->mArg1 > 0) {
                         lineParam = command->mArg1;
                     }
-                } else if (command->mVariant == 74) {
+                } else if (command->mVariant == TRIAL_LINE_NEED_ALL_ON) {
                     params.mNeedsAllAtOnce = 1;
-                } else if (command->mVariant == 75) {
+                } else if (command->mVariant == TRIAL_LINE_NEED_ALL_OFF) {
                     params.mNeedsAllAtOnce = 0;
-                } else if (command->mVariant == 71) {
+                } else if (command->mVariant == TRIAL_PARTNER_GAUGE_VALUE) {
                     SetMenuHpGaugePartnerValue(gMenuMgr, command->mArg1);
                     SetMenuHpGaugePartnerFraction(gMenuMgr, command->mArg2);
-                } else if (command->mVariant == 72) {
+                } else if (command->mVariant == TRIAL_PARTNER_GAUGE_MAX) {
                     SetMenuHpGaugePartnerMax(gMenuMgr, command->mArg1);
                 }
                 command++;
                 break;
 
             case TRIAL_COMMAND_TIME_PENALTY:
-                if (command->mVariant == 53) {
+                if (command->mVariant == TRIAL_TIME_PENALTY_DISABLE) {
                     params.mTimePenaltyEnabled = 0;
                 } else if (command->mArg1 == 52) {
                     params.mTimePenaltyEnabled = 1;
@@ -278,7 +279,7 @@ void SetupTrialMap(Trial *trial) {
 
             case TRIAL_COMMAND_SECOND_CHARACTER:
                 i = command->mKind - 22;
-                if (command->mVariant == 66) {
+                if (command->mVariant == TRIAL_CHARACTER_PIN) {
                     trial->mCharacters[i - 1].mPinned = TRUE;
                 }
                 command++;

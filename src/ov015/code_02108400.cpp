@@ -86,7 +86,7 @@ u32 TakeMeasureChannel() {
 
 BOOL InitChannelMeasure() {
     ChildTable *table = GetChildTable();
-    table->mParentState = 1;
+    table->mParentState = PARENT_STATE_OPENING;
     table->mChannelsToMeasure = WM_GetAllowedChannel();
     if (table->mChannelsToMeasure == 0 || table->mChannelsToMeasure == 0x8000) {
         return FALSE;
@@ -223,8 +223,8 @@ void ReceiveParentModeReply(WirelessMessage *message) {
         if (ResetIfEndRequested()) {
             return;
         }
-        if (table->mParentState == 1) {
-            table->mParentState = 2;
+        if (table->mParentState == PARENT_STATE_OPENING) {
+            table->mParentState = PARENT_STATE_OPEN;
         }
         switch (message->mReplyState) {
             case 0:
@@ -239,7 +239,7 @@ void ReceiveParentModeReply(WirelessMessage *message) {
             case 7:
                 NopChildTable(GetChildTable());
                 // Only a child whose tags match this game is taken in.
-                if (table->mParentState == 2) {
+                if (table->mParentState == PARENT_STATE_OPEN) {
                     WirelessTag *tags = (WirelessTag *) message->mPeerBytes;
                     if (tags[0].mProtocolId == GetLinkTagProtocolId() && tags[0].mVersion <= GetLinkTagVersion() &&
                         tags[1].mSeedOrMatchId == GetGameTagMatchId()) {
@@ -436,7 +436,7 @@ void StartWirelessRole() {
     if (role != WIRELESS_ROLE_CHILD) {
         if (role == WIRELESS_ROLE_PARENT) {
             if (InitChannelMeasure() && MeasureWirelessChannel(TakeMeasureChannel())) {
-                GetChildTable()->mParentState = 1;
+                GetChildTable()->mParentState = PARENT_STATE_OPENING;
                 SetWirelessState(WIRELESS_STATE_BUSY);
             } else {
                 AbortWireless();
@@ -1073,7 +1073,7 @@ u32 CountConnectedChildren() {
     }
     if (role == WIRELESS_ROLE_PARENT) {
         ChildTable *table = GetChildTable();
-        if (table->mParentState == 2) {
+        if (table->mParentState == PARENT_STATE_OPEN) {
             u32 i;
             for (i = 0; i < 8; i++) {
                 if (table->mChildren[i].mMacTail != 0 && table->mChildren[i].mIsConnected != 0) {
@@ -1093,7 +1093,7 @@ u32 CountReadyChildren() {
     }
     if (role == WIRELESS_ROLE_PARENT) {
         ChildTable *table = GetChildTable();
-        if (table->mParentState == 2) {
+        if (table->mParentState == PARENT_STATE_OPEN) {
             u32 i;
             for (i = 0; i < 8; i++) {
                 if (table->mChildren[i].mMacTail != 0 && table->mChildren[i].mIsReady != 0 &&
@@ -1225,7 +1225,7 @@ void StartTransferReceive(void *buffer) {
     transfer->mDataSize = 0;
     transfer->mTimer = 120;
     transfer->mRepliesRemaining = 0;
-    transfer->mTransferId = 254;
+    transfer->mTransferId = TRANSFER_ID_NONE;
 }
 
 BOOL IsTransferSendDone() {

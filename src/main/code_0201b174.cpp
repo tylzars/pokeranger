@@ -61,7 +61,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             missionData->mParamDataSize = 0;
             result = loaded;
         } else {
-            result = 2;
+            result = MISSION_LOAD_FAILED;
         }
         if (IsFileOpen(&file)) {
             FS_CloseFile(&file);
@@ -76,10 +76,10 @@ s32 LoadMissionFile(MissionData *missionData) {
                 loaded = 1;
                 result = loaded;
             } else {
-                result = 2;
+                result = MISSION_LOAD_FAILED;
             }
         } else {
-            result = 2;
+            result = MISSION_LOAD_FAILED;
         }
         if (IsFileOpen(&deliveryFile)) {
             FS_CloseFile(&deliveryFile);
@@ -101,17 +101,17 @@ s32 LoadMissionFile(MissionData *missionData) {
                         loaded = 1;
                         result = loaded;
                     } else {
-                        result = 2;
+                        result = MISSION_LOAD_FAILED;
                     }
                     break;
                 case SAVE_FILE_RESULT_NEEDS_FORMAT:
                 case SAVE_FILE_RESULT_FAILED:
                 case SAVE_FILE_RESULT_UNREADABLE:
-                    result = 2;
+                    result = MISSION_LOAD_FAILED;
                     break;
                 case SAVE_FILE_RESULT_NO_DATA:
                 case SAVE_FILE_RESULT_BAD_DATA:
-                    result = 3;
+                    result = MISSION_LOAD_SAVE_UNUSABLE;
                     break;
             }
         }

@@ -158,6 +158,12 @@ struct StatusValues {
     /* 0x06 */ u16 mCondition4Timer;
     /* 0x08 */ u16 mSlowTimer;
     /* 0x0a */ u16 mStatusFlags;
+// CharacterTableRow::mTouchShapeKind and the touch shape of an item description
+#define TOUCH_KIND_NONE 0
+#define TOUCH_KIND_ROUND 1
+#define TOUCH_KIND_RECT 2
+// mSecondBgKind: the second background gets priority 1.
+#define SECOND_BG_KIND_FRONT 1
 };
 
 struct CharacterTableRow {

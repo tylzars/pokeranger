@@ -114,13 +114,13 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 
                     if (aheadSearch != 0 && (object->mTouchFlags & 8) <= 0) {
                         continue;
                     }
-                    if (object->mTouchShape == 0) {
+                    if (object->mTouchShape == TOUCH_SHAPE_ROUND) {
                         if ((object->mScreenX - point->mX) * (object->mScreenX - point->mX) +
                                 (object->mScreenY - point->mY) * (object->mScreenY - point->mY) >
                             object->mTouchExtent * object->mTouchExtent) {
                             continue;
                         }
-                    } else if (object->mTouchShape == 1) {
+                    } else if (object->mTouchShape == TOUCH_SHAPE_RECT) {
                         s32 offsetX = object->mScreenX - point->mX;
                         s32 offsetY = object->mScreenY - point->mY;
                         if (offsetX < 0) {
@@ -135,7 +135,7 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 
                         if (offsetY > object->mTouchExtentY) {
                             continue;
                         }
-                    } else if (object->mTouchShape == 2) {
+                    } else if (object->mTouchShape == TOUCH_SHAPE_CUSTOM) {
                         if (!object->func_v4(point->mX, point->mY)) {
                             continue;
                         }

@@ -42,7 +42,8 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
     if (yakumono->mListHead == NULL) {
         return FALSE;
     }
-    if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1 && yakumono->mCellOverrides != NULL) {
+    if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == CELL_RECT_KIND_OVERRIDE &&
+        yakumono->mCellOverrides != NULL) {
         map = yakumono->MapAccess::mAccessMap;
         if (map == NULL) {
             map = FindRestoreYakumonoMap(yakumono);
@@ -96,13 +97,13 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->GetPosition());
     yakumono->mSecondBillboard->mPaletteRow = pokemon->mPaletteRow;
     Vec3 userPosition = *yakumono->GetPosition();
-    if (yakumono->mAbilityPokemonId == 47 || yakumono->mAbilityPokemonId == 48) {
+    if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
         SetYakumonoAction(yakumono, 23);
         userPosition.z -= 0x1000;
-    } else if (yakumono->mAbilityPokemonId == 96) {
+    } else if (yakumono->mAbilityPokemonId == SPECIES_KABIGON) {
         SetYakumonoAction(yakumono, 28);
         userPosition.z -= 0x3000;
-    } else if (yakumono->mAbilityPokemonId == 203) {
+    } else if (yakumono->mAbilityPokemonId == SPECIES_BANEBOO) {
         SetYakumonoAction(yakumono, 23);
         userPosition.z -= 0x1000;
     }
@@ -110,7 +111,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
 }
 
 void StartYakumonoAbility(Yakumono *yakumono, Character *user) {
-    if (yakumono->mAbilityPokemonId == 47 || yakumono->mAbilityPokemonId == 48) {
+    if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
         SetYakumonoAction(yakumono, 24);
         user->SetPosition(yakumono->GetPosition());
         SetCharacterHidden(user, 1);
@@ -122,11 +123,11 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 }
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
-    if (yakumono->mAbilityPokemonId == 47 || yakumono->mAbilityPokemonId == 48) {
+    if (yakumono->mAbilityPokemonId == SPECIES_UTSUDON || yakumono->mAbilityPokemonId == SPECIES_UTSUBOT) {
         SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mData, 1);
         SetYakumonoAction(yakumono, 27);
         SetCharacterHidden(user, 0);
-    } else if (yakumono->mAbilityPokemonId == 96 || yakumono->mAbilityPokemonId == 203) {
+    } else if (yakumono->mAbilityPokemonId == SPECIES_KABIGON || yakumono->mAbilityPokemonId == SPECIES_BANEBOO) {
         SetYakumonoAction(yakumono, 25);
     }
 }

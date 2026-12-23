@@ -82,7 +82,7 @@ void ModeFade::SetSubScreenFadeDelay(s16 delay) {
 
 void ModeFade::FadeInMainScreenEx(s32 frames, s32 delay) {
     switch (gScreenFades[0].mMode) {
-        case 0:
+        case SCREEN_FADE_MODE_NONE:
         case SCREEN_FADE_MODE_BLACK:
         case SCREEN_FADE_MODE_WHITE:
             break;
@@ -109,7 +109,7 @@ void ModeFade::FadeInMainScreen(s32 frames) {
 // Fades the sub screen in, keeping its current fade mode.
 void ModeFade::FadeInSubScreen(s32 frames) {
     switch (gScreenFades[1].mMode) {
-        case 0:
+        case SCREEN_FADE_MODE_NONE:
         case SCREEN_FADE_MODE_IRIS:
         case SCREEN_FADE_MODE_WIPE:
             break;

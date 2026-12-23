@@ -1752,15 +1752,18 @@ s32 ScriptThread::NopScriptCommand60(s32) {
     return 3;
 }
 
+// What ScriptGetPlayerIdOrPokemonLimit is asked for.
+#define SCRIPT_GET_PLAYER_ID 1
+#define SCRIPT_GET_POKEMON_MAX 2
 s32 ScriptThread::ScriptGetPlayerIdOrPokemonLimit(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     s32 valueKind = mStack[mStackTop--];
     if (player != NULL) {
         switch (valueKind) {
-            case 1:
+            case SCRIPT_GET_PLAYER_ID:
                 mStack[++mStackTop] = player->GetCharacterId();
                 break;
-            case 2: {
+            case SCRIPT_GET_POKEMON_MAX: {
                 s32 memberLimit = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPokemonMax;
                 mStack[++mStackTop] = memberLimit;
                 break;
@@ -4050,7 +4053,7 @@ s32 ScriptThread::ScriptExecMission(s32 isResumed) {
         }
         case 15: {
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
-            mStack[++mStackTop] = FindFlaggedMissionByStatus(record) != 0x1000 ? 1 : 0;
+            mStack[++mStackTop] = FindFlaggedMissionByStatus(record) != MISSION_ID_NONE ? 1 : 0;
             break;
         }
         case 16:

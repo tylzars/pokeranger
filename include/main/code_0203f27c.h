@@ -3,6 +3,17 @@
 #include "types.h"
 #include "main/code_020346f0.h"
 
+// mStartStateKind: the state a Pokemon of kind 2 starts in.
+#define POKEMON_START_MOVE 1
+#define POKEMON_START_REST 2
+#define POKEMON_START_SPECIES 3
+// mFgmKind: which flying ball sound plays.
+#define FLYING_SOUND_NORMAL 0
+#define FLYING_SOUND_HEAVY 1
+#define FLYING_SOUND_LIGHT 2
+// mSoundMode: from 1 the attack plays a stream sound, at 2 on every repeat too.
+#define ATTACK_SOUND_STREAM 1
+#define ATTACK_SOUND_STREAM_EVERY_REPEAT 2
 struct PokemonHitRates {
     /* 0x00 */ u8 mHitType2Rate;
     /* 0x01 */ u8 mHitType4Rate;

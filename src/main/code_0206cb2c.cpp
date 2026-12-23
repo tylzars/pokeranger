@@ -54,7 +54,7 @@ s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding) {
 
 void AdvanceEffectSpin(EffectControl *effect) {
     switch (effect->mSpinKind) {
-        case 0:
+        case EFFECT_SPIN_NONE:
             break;
         case EFFECT_SPIN_SUBTRACT:
             effect->mSpinAngle = effect->mSpinAngle - effect->mSpinSpeed;
@@ -71,7 +71,7 @@ void AdvanceEffectSpin(EffectControl *effect) {
 
 void AdvanceEffectResize(EffectControl *effect) {
     switch (effect->mResizeKind) {
-        case 0:
+        case EFFECT_RESIZE_NONE:
             break;
         case EFFECT_RESIZE_BOTH:
             if (effect->mResizeTimer != 0) {

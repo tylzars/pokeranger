@@ -8,6 +8,9 @@
 #include "main/code_02003260G.h"
 #include "main/code_020b7ac8.h"
 
+// mDepthMode of an item description: where a lying item sorts.
+#define ITEM_DEPTH_MODE_LOWERED 0
+#define ITEM_DEPTH_MODE_POSITION 1
 class Character;
 class Map;
 struct ObjDescEntry;

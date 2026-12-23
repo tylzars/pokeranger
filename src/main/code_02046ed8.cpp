@@ -31,7 +31,7 @@ TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocke
     Vec3 *end = &mEndPos;
     mStartPos = *end;
     Vec4 values = gTouchLineOrthoBounds;
-    mCamera.mProjectionMode = 2;
+    mCamera.mProjectionMode = CAMERA_PROJECTION_ORTHO;
     mCamera.mAspectOrTop = values.x;
     mCamera.mBottom = values.y;
     mCamera.mFovSinOrLeft = values.z;

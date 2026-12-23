@@ -6,6 +6,10 @@
 #include "main/code_02003260G.h"
 #include "main/code_02053f40.h"
 
+// TPTarget::mTouchShape
+#define TOUCH_SHAPE_ROUND 0
+#define TOUCH_SHAPE_RECT 1
+#define TOUCH_SHAPE_CUSTOM 2
 class TPTarget;
 class Character;
 

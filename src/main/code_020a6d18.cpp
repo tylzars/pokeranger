@@ -25,6 +25,7 @@
 #include "main/code_020a604c.h"
 #include "main/code_0203f27c.h"
 #include "main/code_020b7ce0.h"
+#include "main/code_020a7828.h"
 
 #pragma thumb on
 
@@ -36,13 +37,13 @@ void StartTrial(Trial *trial) {
         }
         command++;
     }
-    if (command->mVariant == 1) {
+    if (command->mVariant == TRIAL_MAP_FIELD) {
         if (gModeMgr->IsSoundGroupLoadedBelowKind3(GROUP_FIELD_FGM) == FALSE) {
             gModeMgr->UnloadSoundGroupsFromKind1();
             gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
         }
         SkipTrialMapSetup(trial);
-    } else if (command->mVariant == 2) {
+    } else if (command->mVariant == TRIAL_MAP_CAPTURE) {
         if (gModeMgr->IsSoundGroupLoadedBelowKind3(GROUP_CAPTURE_FGM) == FALSE) {
             gModeMgr->UnloadSoundGroupsFromKind1();
             gModeMgr->LoadKind1SoundGroup(GROUP_CAPTURE_FGM);
@@ -201,7 +202,7 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
             picks[i].mScore = 0;
             picks[i].mTimeBonusSeconds = 0;
         }
-    } else if (variant == 35) {
+    } else if (variant == TRIAL_SPAWN_NEAR_MIDDLE_NO_REPEAT) {
         PickUnusedGroupEntries(trial, gTrialData->mGroups + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
     } else {
         PickGroupEntries(trial, gTrialData->mGroups + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
@@ -331,8 +332,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
         }
         // kind 8 conditions are met when the test fails; the time and HP tests then compare with <=
         negated = condition->mCommand.mKind == TRIAL_COMMAND_CONDITION_NOT ? 1 : 0;
-        switch (condition->mCommand.mVariant - 39) {
-            case 0:
+        switch (condition->mCommand.mVariant - TRIAL_CONDITION_FIRST) {
+            case TRIAL_CONDITION_SPECIES_CAPTURED:
                 for (speciesNo = GetTrialPokemonDataEntry((EnumInt) condition->mCommand.mArg1)->mRecord->mSpeciesNo,
                     indexOrYakumonoId = 0;
                      indexOrYakumonoId < 32; indexOrYakumonoId++) {
@@ -345,7 +346,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     }
                 }
                 break;
-            case 1:
+            case TRIAL_CONDITION_SPECIES_CAPTURING:
                 otherSpeciesNo =
                     gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
                         .mRecord->mSpeciesNo;
@@ -365,7 +366,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     }
                 }
                 break;
-            case 2:
+            case TRIAL_CONDITION_CAPTURE_COUNT:
                 met = trial->mTrialCaptureCount >= condition->mCommand.mArg1 ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
@@ -373,7 +374,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
-            case 3:
+            case TRIAL_CONDITION_CAPTURING_COUNT:
                 count = 0;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
@@ -388,7 +389,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
-            case 4:
+            case TRIAL_CONDITION_SPECIES_CAPTURE_COUNT:
                 removedCount = 0;
                 removedSpeciesNo = GetTrialPokemonDataEntry((EnumInt) condition->mCommand.mArg1)->mRecord->mSpeciesNo;
                 for (indexOrYakumonoId = 0; indexOrYakumonoId < 32; indexOrYakumonoId++) {
@@ -404,7 +405,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg3;
                 }
                 break;
-            case 8:
+            case TRIAL_CONDITION_IN_PLAY_COUNT:
                 count = 0;
                 character = trial->mMap->GetPokemonList()->mFirst;
                 for (; character != NULL; character = character->mNext) {
@@ -419,7 +420,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
-            case 9:
+            case TRIAL_CONDITION_SPECIES_IN_PLAY_COUNT:
                 activeCount = 0;
                 speciesNo = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
                                 .mRecord->mSpeciesNo;
@@ -437,7 +438,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg3;
                 }
                 break;
-            case 11:
+            case TRIAL_CONDITION_YAKUMONO_COUNT:
                 count = 0;
                 for (yakumono = trial->mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
                     count++;
@@ -449,7 +450,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
-            case 12:
+            case TRIAL_CONDITION_YAKUMONO_ID_COUNT:
                 count = 0;
                 for (yakumono = trial->mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
                     indexOrYakumonoId = yakumono->GetCharacterId();
@@ -464,7 +465,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg2;
                 }
                 break;
-            case 13:
+            case TRIAL_CONDITION_TIME:
                 if (trial->mMap->CountPendingScores() == 0) {
                     if (negated == 0) {
                         if (GetTrialTime(trial) >= condition->mCommand.mArg1 * 60) {
@@ -481,7 +482,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     }
                 }
                 break;
-            case 14:
+            case TRIAL_CONDITION_HP:
                 count = trial->mPendingHp + gMenuMgr->mHp;
                 if (negated == 0) {
                     if (count >= condition->mCommand.mArg1) {
@@ -497,7 +498,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     }
                 }
                 break;
-            case 19:
+            case TRIAL_CONDITION_DEMO_PEN_FINISHED:
                 met = IsDemoPenFinished(gInputMgr);
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
@@ -505,7 +506,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg1;
                 }
                 break;
-            case 20:
+            case TRIAL_CONDITION_MESSAGE_CLOSED:
                 met = IsMessageWindowBusy(6) == FALSE ? 1 : 0;
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
@@ -513,7 +514,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                     condition->mAction = condition->mCommand.mArg1;
                 }
                 break;
-            case 10:
+            case TRIAL_CONDITION_NONE_LEAVING:
                 met = IsNoCharacterLeaving(trial, trial->mMap);
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;

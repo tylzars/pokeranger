@@ -468,7 +468,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     if (yakumono->mListHead == NULL) {
         return FALSE;
     }
-    if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1) {
+    if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == CELL_RECT_KIND_OVERRIDE) {
         map = yakumono->MapAccess::mAccessMap;
         if (map == NULL) {
             map = FindOverrideYakumonoMap(yakumono);

@@ -247,7 +247,7 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     if (mParams->mSecondBgKind != 0 && mBgParts[1].mChars != 0) {
         bgParams.mIsBlank = 0;
         bgParams.mBgNumber = 2;
-        if (mParams->mSecondBgKind == 1) {
+        if (mParams->mSecondBgKind == SECOND_BG_KIND_FRONT) {
             bgParams.mPriority = 1;
         } else {
             bgParams.mPriority = 3;
@@ -2670,7 +2670,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         // Normal play: check for the ways it can end or be interrupted, in order of priority.
         case MAP_SNATCH_STATE_PLAY:
-            mIsPlayingState = 1;
+            mIsPlayingState = TRUE;
             if (CountLineupPokemon() > 0) {
                 SetMapIcon19Locked(FALSE);
             }
@@ -2828,7 +2828,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                     value = pickedPokemon->GetLineTypeValue();
                     lineTypeExtraValue = pickedPokemon->GetLineTypeExtraValue();
                     SetLineType(mCaptureLine, mAssistType, value, lineTypeExtraValue);
-                    mHpToLineTypeAssistPending = 1;
+                    mHpToLineTypeAssistPending = TRUE;
                 } else {
                     value = pickedPokemon->GetLineTypeValue();
                     lineTypeExtraValue = pickedPokemon->GetLineTypeExtraValue();

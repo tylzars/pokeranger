@@ -12,6 +12,11 @@
 #include "main/code_0209b0fc.h"
 #include "main/code_020452a0.h"
 
+// mStartKind of a reaction spawn
+#define REACTION_SPAWN_START_JUMP 1
+#define REACTION_SPAWN_START_FALL 2
+// mCellRectKind: the object overrides map cells.
+#define CELL_RECT_KIND_OVERRIDE 1
 struct Billboard;
 struct ObjDescEntry;
 class Map;

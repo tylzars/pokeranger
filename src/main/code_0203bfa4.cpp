@@ -464,13 +464,13 @@ void SetupInitialState(Pokemon *pokemon) {
     if (pokemon->mState == POKEMON_STATE_INITIAL) {
         if (pokemon->mKind == POKEMON_KIND_CAPTURE) {
             switch (pokemon->mRecord->mCaptureParams->mStartStateKind) {
-                case 1:
+                case POKEMON_START_MOVE:
                     pokemon->SetState(POKEMON_STATE_MOVE);
                     return;
-                case 2:
+                case POKEMON_START_REST:
                     pokemon->SetState((u16) pokemon->GetRestState());
                     return;
-                case 3:
+                case POKEMON_START_SPECIES:
                     if (TryStartSpeciesState(pokemon) == FALSE) {
                         pokemon->SetKind2IdleState();
                     }

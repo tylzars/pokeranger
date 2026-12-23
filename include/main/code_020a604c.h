@@ -9,6 +9,7 @@ struct Trial;
 #define ACTION_SUCCEED 9
 #define ACTION_FAIL 10
 #define ACTION_SKIP 11
+#define ACTION_NEXT_TRIAL 13
 #define ACTION_END 12
 #define MET_TIME 1
 #define MET_HP 2
