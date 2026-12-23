@@ -168,10 +168,10 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     func_02090c04(&a->mUnk_520, 0);
     a->mUnk_554.mUnk_00 = 0;
     a->mUnk_554.mUnk_04 = 0;
-    a->mUnk_55c.mUnk_00 = 0;
-    a->mUnk_55c.mUnk_04 = 0;
-    a->mUnk_564.mUnk_00 = 0;
-    a->mUnk_564.mUnk_04 = 0;
+    a->mGroundEffect.mUnk_00 = 0;
+    a->mGroundEffect.mUnk_04 = 0;
+    a->mRecordEffect.mUnk_00 = 0;
+    a->mRecordEffect.mUnk_04 = 0;
     a->mUnk_56c.mUnk_00 = 0;
     a->mUnk_56c.mUnk_04 = 0;
     Unk0206a318C *n = a->mUnk_574;
@@ -184,14 +184,14 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_5f0 = 0;
     a->mUnk_5f4 = 0;
     a->mUnk_604 = -409;
-    a->mUnk_608 = 0;
+    a->mOtherObject = 0;
     a->mUnk_610.mEffect = 0;
     a->mUnk_610.mId = 0;
     a->mState = 0;
     a->mStep = 0;
-    a->mUnk_61c = 0;
+    a->mStateTimer = 0;
     a->mUnk_61e = 0;
-    a->mUnk_620 = 0;
+    a->mUpdateFrames = 0;
     a->mUnk_621 = 0;
     a->mUnk_622 = 0;
     a->mUnk_623 = 0;
@@ -229,9 +229,9 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_650 = 0;
     a->mUnk_651 = 0;
     a->mRunning = 0;
-    a->mUnk_653 = 0;
-    a->mUnk_654 = 0;
-    a->mUnk_655 = 0;
+    a->mTargetSet = 0;
+    a->mTurnOnly = 0;
+    a->mNoticedPlayer = 0;
     a->mUnk_656 = 0;
     a->mUnk_657 = 0;
     a->mSlowed = 0;
@@ -243,7 +243,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_65e = 0;
     a->mUnk_65f = 0;
     a->mUnk_660 = 0;
-    a->mUnk_661 = 0;
+    a->mFollowSettled = 0;
     a->mUnk_662 = 0;
     a->mUnk_663 = 0;
     a->mUnk_664 = 0;
@@ -259,7 +259,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_66e = 0;
     a->mUnk_66f = 0;
     a->mRepeatsEffect = 0;
-    a->mUnk_671 = 0;
+    a->mHoldRest = 0;
     a->mUnk_672 = 3;
     a->mUnk_673 = 0;
     a->mSmoothTurnTimer = 0;
@@ -268,13 +268,13 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_677 = 0;
     a->mRestOverrideState = 0;
     a->mRepeatRemaining = 0;
-    a->mUnk_67a = 0;
+    a->mNoticeEffectTimer = 0;
     a->mIdleActionTimer = 0;
     a->mUnk_67e = 0;
     a->mUnk_680 = 0;
-    a->mUnk_682 = 0;
+    a->mNoActionTimer = 0;
     a->mUnk_684 = 0;
-    a->mUnk_686 = 0;
+    a->mTimeLimitTimer = 0;
     a->mUnk_6a0 = 0;
     a->mUnk_6b0.x = a->mUnk_6b0.y = a->mUnk_6b0.z = 0;
     a->mHeading = 0;
@@ -289,7 +289,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_6d4 = 0;
     a->mRetargetTimer = 0;
     a->mUnk_6d8 = 0;
-    a->mUnk_6da = 0;
+    a->mMoveEffectFrames = 0;
     a->mTargetHeading = 0;
     a->mUnk_6e0 = 0;
     a->mEffectHeading = 0;
@@ -373,7 +373,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_78.y = t.y;
     a->mUnk_78.z = t.z;
     a->mUnk_418 |= 0x10;
-    a->func_02040efc(1);
+    a->SetBodyOffsetAndRadius(1);
     a->mHeading = a->mUnk_5f4;
     a->FaceHeading();
     if (a->mUnk_498 != 0) {
@@ -388,9 +388,9 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
         case 2:
             a->mUnk_2bc = 16;
             a->mUnk_2bd = 0;
-            a->mUnk_686 = a->func_02042b98() * 60;
-            if (a->mUnk_686 != 0) {
-                a->mUnk_686 = a->mUnk_686 + 600;
+            a->mTimeLimitTimer = a->GetTimeLimitSeconds() * 60;
+            if (a->mTimeLimitTimer != 0) {
+                a->mTimeLimitTimer = a->mTimeLimitTimer + 600;
             }
             a->mUnk_628 = 1;
             break;
@@ -433,7 +433,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
         a->mUnk_6e4[i] = 0;
     }
     for (i = 0; i < 2; i++) {
-        (&a->mUnk_710)[i] = 0;
+        (&a->mStateValue)[i] = 0;
     }
     a->mHistoryIndex = 0;
     for (i = 0; i < 41; i++) {
@@ -448,7 +448,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     func_020b1468(&w, 0, 0, 0);
     {
         Vec3 *q = func_020b144c(&a->mUnk_6b0, &w);
-        a->mUnk_694 = a->mUnk_370 = a->mUnk_6a4 = *q;
+        a->mFollowPoint = a->mUnk_370 = a->mUnk_6a4 = *q;
     }
     if (a->vfunc_99() != 255) {
         a->mUnk_4b0 = b->mUnk_28;
@@ -510,18 +510,18 @@ void func_0202cd68(UnkStruct_020346f0 *a, s32 b) {
         g = (Billboard *) ((u8 *) a + 8);
     }
     func_02005420(&a->mUnk_45c, g, t, data_020dd80c, 16, f, 1);
-    a->mUnk_4b8 = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
-    func_02090a4c(&a->mUnk_520, (a->mUnk_4b8->mUnk_24->mUnk_02 << 9) / 2);
-    a->mUnk_3e8 = a->mUnk_4b8->mBodyRadius << 9;
-    a->mUnk_604 = ComputeFallAccel(a, a->mUnk_4b8->mUnk_0e);
-    a->mUnk_63e = a->mUnk_4b8->mUnk_1f;
+    a->mRecord = (Unk0203f27cB *) data_020f398c->mUnk_00[a->vfunc_4()].mUnk_00;
+    func_02090a4c(&a->mUnk_520, (a->mRecord->mUnk_24->mUnk_02 << 9) / 2);
+    a->mUnk_3e8 = a->mRecord->mBodyRadius << 9;
+    a->mUnk_604 = ComputeFallAccel(a, a->mRecord->mUnk_0e);
+    a->mUnk_63e = a->mRecord->mUnk_1f;
     if (a->mKind == 2) {
-        a->mUnk_62c = a->mUnk_4b8->mUnk_24->mUnk_09;
+        a->mUnk_62c = a->mRecord->mUnk_24->mUnk_09;
     }
-    u8 x = a->mUnk_4b8->mUnk_08;
+    u8 x = a->mRecord->mSize;
     a->mUnk_354 = 0;
     a->mUnk_368 = x;
-    a->mMoveKind = a->mUnk_4b8->mUnk_01;
+    a->mMoveKind = a->mRecord->mUnk_01;
     a->mUnk_623 = a->mUnk_625 = a->mUnk_626 = 0;
     a->mUnk_65d = 0;
     switch (a->mMoveKind) {

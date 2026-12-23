@@ -20,7 +20,7 @@
 static inline s32 func_02040310_inline(UnkStruct_020346f0 *a);
 
 Vec3 func_02040abc(UnkStruct_020346f0 *a) {
-    s32 d = a->mUnk_4b8->mUnk_08;
+    s32 d = a->mRecord->mSize;
     d = d + d;
     Vec3 p = GetFocusPosition(a);
     s32 s = func_02035760_inline2(a, p);
@@ -80,7 +80,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
         }
     }
     if (m == 0) {
-        m = a->mUnk_4b8->mUnk_30->mUnk_27;
+        m = a->mRecord->mUnk_30->mUnk_27;
     }
     switch (m) {
         case 1:
@@ -158,15 +158,15 @@ Vec3 func_02040720(UnkStruct_020346f0 *a) {
             r.z = z + (func_02044aa0(h) << 3);
         } while (a->IsBlockedPosition(&r) != 0);
     } else if (a->mKind == 1) {
-        r.x = a->mUnk_694.x;
-        r.y = a->mUnk_694.y;
-        r.z = a->mUnk_694.z;
+        r.x = a->mFollowPoint.x;
+        r.y = a->mFollowPoint.y;
+        r.z = a->mFollowPoint.z;
     } else if (a->mKind == 2) {
         s32 p;
         s32 q;
         s32 u;
         s32 v;
-        switch (a->mUnk_4b8->mUnk_30->mUnk_0f) {
+        switch (a->mRecord->mUnk_30->mUnk_0f) {
             case 1:
                 p = 0x40;
                 q = 0x4a;
@@ -222,14 +222,14 @@ void func_02040518(UnkStruct_020346f0 *a) {
     if (a->vfunc_7() == 0xd4 && a->mKind == 2 && a->mState == 11) {
         v = func_02040abc(a);
     } else {
-        a->func_02042be8(&v6, &v7);
+        a->GetMoveDistanceRange(&v6, &v7);
         f = 0;
         if (a->mKind == 0 || a->mKind == 2) {
-            r = a->func_02042bb8();
+            r = a->GetRandomTargetChance();
             if (r != 0) {
                 if (func_02044ab4(100) < r) {
                     if (a->mKind == 2 && func_02040288(a) == 0) {
-                        v4 = a->mUnk_4b8->mUnk_30->mRandomTargetChance[1];
+                        v4 = a->mRecord->mUnk_30->mRandomTargetChance[1];
                         if (v4 != 0) {
                             if (func_02044ab4(100) < v4) {
                                 f = 1;
@@ -269,7 +269,7 @@ void func_02040518(UnkStruct_020346f0 *a) {
                     }
                 }
                 if (v6 == 0 && v7 == 0) {
-                    a->mUnk_654 = 1;
+                    a->mTurnOnly = 1;
                     break;
                 }
                 if (i == 7 && a->mKind == 0 && a->mKind == 2) {
@@ -324,7 +324,7 @@ int func_02040444(UnkStruct_020346f0 *a) {
 }
 
 int func_020403d0(UnkStruct_020346f0 *a) {
-    s32 r = a->mUnk_4b8->mUnk_08 << 9;
+    s32 r = a->mRecord->mSize << 9;
     if (a->vfunc_7() == 0x52) {
         r = 0xc0;
     } else {
@@ -358,7 +358,7 @@ int func_02040310(UnkStruct_020346f0 *a) {
 int func_02040288(UnkStruct_020346f0 *a) {
     Vec3 p = func_0205683c(&a->mUnk_2f8);
     Vec3 q = *a->vfunc_76();
-    s32 t = a->mUnk_4b8->mUnk_08 << 9;
+    s32 t = a->mRecord->mSize << 9;
     s32 d = t + (t >> 1);
     if (q.x > p.x + d) {
         if (q.x < p.x - d + 0x20000) {
@@ -404,8 +404,8 @@ int func_020401ec(UnkStruct_020346f0 *a) {
     if (a->mUnk_2f8->vfunc_30() < 60) {
         return 1;
     }
-    if (a->mUnk_686 == 0) {
-        if (a->func_02042b98() != 0) {
+    if (a->mTimeLimitTimer == 0) {
+        if (a->GetTimeLimitSeconds() != 0) {
             return 1;
         }
     }

@@ -47,10 +47,10 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
             nextState = AdvanceSlowingMove(move, speed);
             break;
         case 14:
-            nextState = func_02039f10(move, speed);
+            nextState = AdvanceSwerveMove(move, speed);
             break;
         case 10:
-            nextState = func_02039ed8(move, speed);
+            nextState = AdvanceFacingMove(move, speed);
             break;
         case 12:
             nextState = AdvanceWeaveMove(move, speed);
@@ -61,19 +61,19 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
         case 21:
         case 24:
             f = 1;
-            nextState = func_020399c8(move, speed);
+            nextState = AdvanceGlideMove(move, speed);
             break;
         case 22:
             f = 1;
-            nextState = func_020396d0(move, speed);
+            nextState = AdvanceSlopeMove(move, speed);
             break;
         case 16:
             f = 1;
-            nextState = func_020394c4(move, speed);
+            nextState = AdvanceRiseAndFallMove(move, speed);
             break;
         case 20:
             f = 1;
-            nextState = func_020392cc(move, speed);
+            nextState = AdvanceHoverMove(move, speed);
             break;
         case 15:
         case 17:
@@ -86,14 +86,14 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
             break;
         case 2:
             f = 1;
-            nextState = func_02038b44(move, speed);
+            nextState = AdvanceSteadyHeightMove(move, speed);
             break;
         case 4:
-            nextState = func_02038a78(move, speed);
+            nextState = AdvancePlainMove(move, speed);
             break;
         default:
             f = 1;
-            nextState = func_0203a368(move, speed);
+            nextState = AdvanceWalkMove(move, speed);
             break;
     }
     if (mUnk_6d3 != 0 && mUnk_6d2 == 0) {
@@ -129,7 +129,8 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
     if (nextState != 0 && mState == 83 && distance < 0x1000) {
         u16 t = mTargetHeight > 0 ? 86 : 85;
         nextState = t;
-    } else if (nextState != 0 && mKind == 2 && vfunc_7() == 203 && mUnk_682 == 0 && mUnk_6f3 != 0 && mUnk_623 != 0) {
+    } else if (nextState != 0 && mKind == 2 && vfunc_7() == 203 && mNoActionTimer == 0 && mUnk_6f3 != 0 &&
+               mUnk_623 != 0) {
         mUnk_623 = 0;
         nextState = 88;
     }
@@ -139,7 +140,7 @@ s32 UnkStruct_020346f0::AdvanceMove(Vec3 *move, s32 speed) {
             move->x = move->z;
         }
         if (nextState != 0) {
-            func_02042acc();
+            StopRecordEffect();
         }
     }
     return nextState;

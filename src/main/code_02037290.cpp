@@ -80,19 +80,19 @@ void UnkStruct_020346f0::func_02037400(Vec3 *b) {
                 } else if (c & 0x40) {
                     mUnk_4fc[0].func_v2(0x40);
                 }
-                mUnk_61c = 10;
+                mStateTimer = 10;
                 mStep = 1;
             }
             break;
         case 1:
-            if (mUnk_61c == 0) {
+            if (mStateTimer == 0) {
                 if (mKind == 0) {
-                    func_0203fe8c();
+                    ResetActionFields();
                     Vec3 *p = func_02044934();
                     mTargetX = p->x;
                     mTargetY = p->y;
                     mTargetZ = p->z;
-                    mUnk_653 = 1;
+                    mTargetSet = 1;
                     SetState(3);
                 } else {
                     SetState(2);
@@ -107,7 +107,7 @@ void UnkStruct_020346f0::func_02037290(Vec3 *b) {
 
     switch (mStep) {
         case 0:
-            func_02041584();
+            SetMoveAnimation();
             func_02042e7c();
             mHeading = GetTargetHeading();
             FaceHeading();
@@ -118,17 +118,17 @@ void UnkStruct_020346f0::func_02037290(Vec3 *b) {
                     mVelocityY = 0x1000;
                 }
                 mFallAccel = ComputeFallAccel(this, 0x1000);
-                mUnk_710 = func_020413cc(this, 0x400);
+                mStateValue = ScaleBySpeedRate(this, 0x400);
             } else {
                 mVelocityY = GetJumpVelocity();
                 mFallAccel = mUnk_604;
-                mUnk_710 = GetRunSpeed();
+                mStateValue = GetRunSpeed();
             }
             mStep = 1;
             break;
         case 1:
             b->y = mVelocityY;
-            AddHeadingStep(b, mUnk_710, mHeading);
+            AddHeadingStep(b, mStateValue, mHeading);
             mVelocityY += mFallAccel;
             if (b->y + vfunc_76()->y < 0) {
                 b->y = -vfunc_76()->y;

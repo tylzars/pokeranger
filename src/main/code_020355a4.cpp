@@ -22,10 +22,10 @@ void UnkStruct_020346f0::func_02035678() {
     func_020441fc();
     func_02042e3c(1);
     mUnk_638 = 0;
-    func_0203fe8c();
-    s32 x = mUnk_682;
+    ResetActionFields();
+    s32 x = mNoActionTimer;
     if (x < 30) {
-        mUnk_682 = 30;
+        mNoActionTimer = 30;
     }
     if (DoesVanish()) {
         SpawnEffectPairBelow();
@@ -39,17 +39,17 @@ void UnkStruct_020346f0::func_02035678() {
             mUnk_2f8->vfunc_51();
             SetState(115);
         } else {
-            mUnk_710 = 1;
+            mStateValue = 1;
             SetState(94);
         }
-    } else if (func_0203f354() == 0) {
+    } else if (TryStartActionState() == 0) {
         SetState(2);
     }
 }
 
 void UnkStruct_020346f0::func_02035630() {
     int b = 0;
-    switch (mUnk_4b8->mUnk_30->mUnk_25) {
+    switch (mRecord->mUnk_30->mUnk_25) {
         case 1:
             b = 1;
             break;
@@ -72,17 +72,17 @@ void UnkStruct_020346f0::func_02035630() {
 void UnkStruct_020346f0::func_020355a4() {
     s32 g;
     if (mUnk_714 == 0) {
-        mUnk_710 = mUnk_710 + 1;
-        s32 b = mUnk_4b8->mUnk_24->mUnk_0a;
+        mStateValue = mStateValue + 1;
+        s32 b = mRecord->mUnk_24->mUnk_0a;
         s32 c = (s16) mUnk_88;
-        s32 d = ((mUnk_710 >> 2 & 1) != 0) ? (1) : (-1);
+        s32 d = ((mStateValue >> 2 & 1) != 0) ? (1) : (-1);
         g = b * d;
         mUnk_88 = g + c;
         s32 e = mUnk_3b0;
         s32 f = mUnk_3a8;
         mUnk_84 = f;
         mUnk_86 = e;
-        if ((mUnk_710 - 2) % 16 == 0) {
+        if ((mStateValue - 2) % 16 == 0) {
             mUnk_714 = (u8) func_02044ab4(20);
         }
     } else {

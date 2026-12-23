@@ -4,8 +4,8 @@
 
 #pragma thumb on
 
-Vec3 UnkStruct_020346f0::func_02042a8c() {
+Vec3 UnkStruct_020346f0::GetEffectOffset() {
     Vec3 b;
-    func_020b1468(&b, 0, func_02042ab4(), 1);
+    func_020b1468(&b, 0, GetEffectHeight(), 1);
     return b;
 }

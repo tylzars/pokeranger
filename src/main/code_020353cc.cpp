@@ -21,29 +21,29 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
                 SetAnimation(0);
             }
             func_0203fe78();
-            func_0203e94c();
+            StopEffects();
             mUnk_634 = 1;
             mUnk_62e = 0x1000;
             mUnk_88 = 0;
             s32 d = mUnk_3b0;
             mUnk_84 = mUnk_3a8;
             mUnk_86 = d;
-            mUnk_710 = 2;
+            mStateValue = 2;
             mUnk_714 = 0;
-            mUnk_61c = 90;
+            mStateTimer = 90;
             mStep = 1;
             break;
         case 1:
-            if (mUnk_61c == 0) {
+            if (mStateTimer == 0) {
                 mUnk_88 = 0;
-                mUnk_61c = 20;
+                mStateTimer = 20;
                 mStep = 10;
             } else {
                 func_020355a4();
             }
             break;
         case 10:
-            if (mUnk_61c == 0) {
+            if (mStateTimer == 0) {
                 Vec3 v;
                 Vec3 *w = vfunc_80();
                 s32 e;
@@ -68,7 +68,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             mUnk_634 = 0;
             func_02042e3c(1);
             func_020441fc();
-            func_0203fe8c();
+            ResetActionFields();
             if (DoesVanish() != 0) {
                 SpawnEffectPairBelow();
                 if (mUnk_626 != 0) {
@@ -77,7 +77,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
             }
             if (vfunc_33() == 0) {
                 SetState(73);
-            } else if (func_0203f354() == 0) {
+            } else if (TryStartActionState() == 0) {
                 SetState(2);
             }
             break;

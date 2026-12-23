@@ -12,17 +12,17 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::func_0203a368(Vec3 *move, s32 speed) {
+u16 UnkStruct_020346f0::AdvanceWalkMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
-            mUnk_6da = 0;
+            mMoveEffectFrames = 0;
         }
         mMoveStarting = 0;
         switch (mState) {
             case 11:
-                func_0203a54c();
+                SetState11Animation();
                 break;
             case 22:
             case 24:
@@ -51,11 +51,11 @@ u16 UnkStruct_020346f0::func_0203a368(Vec3 *move, s32 speed) {
     }
     if (func_020020d4(&mUnk_2a8, mUnk_38)) {
         if (mState == 11) {
-            func_0203a54c();
-            mUnk_6da = 0;
+            SetState11Animation();
+            mMoveEffectFrames = 0;
         }
     }
-    func_0203a4dc();
+    UpdateMoveEffect();
     AddHeadingStep(move, speed, mHeading);
     if (distance < speed * 2) {
         nextState = GetRestState();

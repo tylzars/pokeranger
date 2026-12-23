@@ -40,13 +40,13 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 case 209:
                     mUnk_66a = 1;
             }
-            if (mRepeatsEffect == 0 || mRepeatRemaining == mUnk_4b8->mUnk_28->mRepeatCount) {
+            if (mRepeatsEffect == 0 || mRepeatRemaining == mRecord->mUnk_28->mRepeatCount) {
                 func_020426a4();
             }
-            func_02042acc();
-            mUnk_61e = mUnk_4b8->mUnk_28->mEffectCountBase;
-            if (mUnk_4b8->mUnk_28->mEffectCountRange != 0) {
-                mUnk_61e = mUnk_61e + (s16) func_02044ab4(mUnk_4b8->mUnk_28->mEffectCountRange + 1);
+            StopRecordEffect();
+            mUnk_61e = mRecord->mUnk_28->mEffectCountBase;
+            if (mRecord->mUnk_28->mEffectCountRange != 0) {
+                mUnk_61e = mUnk_61e + (s16) func_02044ab4(mRecord->mUnk_28->mEffectCountRange + 1);
             }
             if (GetAnimation() == 1 && mMoveKind == 9 && mUnk_625 != 0) {
                 secondValue = 1;
@@ -64,11 +64,11 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 break;
             }
             SetAnimation(3);
-            mUnk_61c = mUnk_4b8->mUnk_28->mUnk_02;
-            if (mUnk_4b8->mUnk_28->mSoundMode >= 1) {
+            mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
+            if (mRecord->mUnk_28->mSoundMode >= 1) {
                 func_02042e7c();
             }
-            if (mKind == 0 && mUnk_4b8->mUnk_2c->mUnk_1f != 0) {
+            if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
                 mUnk_2be = 0;
             }
             mStep = 10;
@@ -90,37 +90,37 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                     break;
             }
             if (GetAnimation() == 3) {
-                mUnk_61c = mUnk_4b8->mUnk_28->mUnk_02;
-                if (mUnk_4b8->mUnk_28->mSoundMode >= 1) {
+                mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
+                if (mRecord->mUnk_28->mSoundMode >= 1) {
                     func_02042e7c();
                 }
-                if (mKind == 0 && mUnk_4b8->mUnk_2c->mUnk_1f != 0) {
+                if (mKind == 0 && mRecord->mUnk_2c->mUnk_1f != 0) {
                     mUnk_2be = 0;
                 }
                 mStep = 10;
             }
             break;
         case 10:
-            if (GetAnimation() == 3 && mUnk_61c == 0) {
-                SpawnRecordEffect(&mUnk_564, GetFacing(), NULL, &spawnPos);
+            if (GetAnimation() == 3 && mStateTimer == 0) {
+                SpawnRecordEffect(&mRecordEffect, GetFacing(), NULL, &spawnPos);
                 if (mUnk_643 != 0 && mUnk_641 == 0 && IsCharacterHandleValid(&mUnk_648) != 0) {
                     UnkStruct_020346f0 *other =
                         IsCharacterHandleValid(&mUnk_648) ? (UnkStruct_020346f0 *) mUnk_648.mUnk_00 : NULL;
                     const Vec3 &otherPoint = other->vfunc_39(vfunc_17());
                     otherPos = otherPoint;
-                    if (func_0206efd8(&mUnk_564) != 0) {
+                    if (func_0206efd8(&mRecordEffect) != 0) {
                         value = GetPointDistance(&otherPos);
                         Vec3 spawnCopy;
                         spawnCopy = spawnPos;
                         if (value >= GetPointDistance(&spawnCopy)) {
-                            func_0206ec50(&mUnk_564, &otherPos);
+                            func_0206ec50(&mRecordEffect, &otherPos);
                         } else {
-                            func_0206ec50(&mUnk_564, &spawnPos);
+                            func_0206ec50(&mRecordEffect, &spawnPos);
                         }
                     }
                 }
-                if (mUnk_4b8->mUnk_28->mShakeLevel != 0) {
-                    func_020448fc(mUnk_4b8->mUnk_28->mShakeLevel);
+                if (mRecord->mUnk_28->mShakeLevel != 0) {
+                    func_020448fc(mRecord->mUnk_28->mShakeLevel);
                 }
                 mStep = 11;
             }
@@ -136,20 +136,20 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                                 SetAnimation(0);
                             }
                             if (mState != 9 && mState != 13) {
-                                func_02042acc();
+                                StopRecordEffect();
                             }
                             if (mKind == 0) {
                                 mUnk_2be = 1;
                             }
                         } else {
-                            mUnk_61c = mUnk_4b8->mUnk_28->mUnk_02;
-                            if (mUnk_4b8->mUnk_28->mSoundMode == 2) {
+                            mStateTimer = mRecord->mUnk_28->mEffectDelayFrameCount;
+                            if (mRecord->mUnk_28->mSoundMode == 2) {
                                 func_02042e7c();
                             }
                             mStep = 10;
                         }
-                        if (mUnk_4b8->mUnk_28->mUnk_00 == 1) {
-                            func_02042acc();
+                        if (mRecord->mUnk_28->mEffectId == 1) {
+                            StopRecordEffect();
                         }
                         break;
                     case 9:
@@ -163,11 +163,11 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                         thirdValue = vfunc_13();
                         func_02007748(&mUnk_648, value, secondValue, thirdValue);
                     }
-                    value = func_02042b8c();
-                    if (mUnk_682 < value) {
-                        mUnk_682 = value;
+                    value = GetNoActionTime();
+                    if (mNoActionTimer < value) {
+                        mNoActionTimer = value;
                     }
-                    value = func_02042b8c();
+                    value = GetNoActionTime();
                     if (mUnk_684 < value) {
                         mUnk_684 = value;
                     }
@@ -184,7 +184,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                     }
                     SetState(2);
                 }
-            } else if (mKind == 2 && GetAnimation() == 3 && mUnk_4b8->mUnk_28->mUnk_00 == 4) {
+            } else if (mKind == 2 && GetAnimation() == 3 && mRecord->mUnk_28->mEffectId == 4) {
                 const Vec3 &backward = func_020447c0(func_0204487c(mEffectHeading + 0x3244));
                 Vec3 push;
                 Vec3 scaled;
@@ -193,9 +193,9 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 scaled = *func_020b13b4(&direction, 64);
                 push = *func_020b1344(&scaled, 0x1000);
                 func_020b144c(move, &push);
-                if (func_0206efd8(&mUnk_564) != 0) {
+                if (func_0206efd8(&mRecordEffect) != 0) {
                     facingPos = GetFacingPointPosition(GetFacing());
-                    func_0206eb78(&mUnk_564, &facingPos);
+                    func_0206eb78(&mRecordEffect, &facingPos);
                 }
             }
             break;

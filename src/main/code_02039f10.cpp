@@ -46,7 +46,7 @@ u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
         }
         if (move->y + vfunc_76()->y < 0) {
             move->y = -vfunc_76()->y;
-            mRetargetTimer = mUnk_4b8->mUnk_16;
+            mRetargetTimer = mRecord->mUnk_16;
             if (mRetargetTimer > 1) {
                 SetAnimation(0);
             } else {
@@ -106,7 +106,7 @@ u16 UnkStruct_020346f0::AdvanceSlowingMove(Vec3 *move, int speed) {
 }
 
 // Throws the heading off to a random side at each retarget.
-u16 UnkStruct_020346f0::func_02039f10(Vec3 *move, int speed) {
+u16 UnkStruct_020346f0::AdvanceSwerveMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 v;

@@ -7,22 +7,22 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::func_0203bb90() {
-    u32 b = GetIdleActionChance();
-    u32 c = mUnk_682;
+u16 UnkStruct_020346f0::PickKind2IdleState() {
+    u32 chance = GetIdleActionChance();
+    u32 noActionTimer = mNoActionTimer;
     if (mState == 0) {
-        b = 100;
-        c = 0;
+        chance = 100;
+        noActionTimer = 0;
     } else if (mUnk_2f8->vfunc_42() == 0) {
-        b = 0;
+        chance = 0;
     }
     switch (GetIdleAction()) {
         case 26:
             if (func_02040288(this) != 0) {
-                if (func_02044ab4(100) < b) {
+                if (func_02044ab4(100) < chance) {
                     if (mRestOverrideState == 0) {
                         mRestOverrideState = 1;
-                        mUnk_710 = GetIdleActionValue();
+                        mStateValue = GetIdleActionValue();
                         return GetRestState();
                     }
                     mRestOverrideState = 0;
@@ -31,21 +31,21 @@ u16 UnkStruct_020346f0::func_0203bb90() {
             break;
         case 27:
             if (func_02040288(this) != 0) {
-                if (func_02044ab4(100) < b) {
+                if (func_02044ab4(100) < chance) {
                     mRunning = TRUE;
                 }
             }
             break;
     }
-    if (c == 0) {
+    if (noActionTimer == 0) {
         if (GetIdleAction() == 8) {
-            if (func_02040288(this) != 0 && func_02044ab4(100) < b) {
+            if (func_02040288(this) != 0 && func_02044ab4(100) < chance) {
                 mUnk_680 = 1;
             } else {
                 mUnk_680 = 2;
             }
         }
-        if (b > func_02044ab4(100)) {
+        if (chance > func_02044ab4(100)) {
             if (GetIdleAction() == 22) {
                 return 11;
             }

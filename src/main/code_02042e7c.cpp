@@ -11,20 +11,20 @@
 
 int UnkStruct_020346f0::func_02043040() {
     if (mKind == 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_02042ff4(Unk02003260A *b, u8 c) {
-    SetCharacterHandle(&mUnk_648, b);
+int UnkStruct_020346f0::func_02042ff4(Unk02003260A *target, u8 c) {
+    SetCharacterHandle(&mUnk_648, target);
     mUnk_645 = c;
     mUnk_641 = 0;
     mUnk_642 = 0;
     mUnk_643 = 0;
     mUnk_644 = 0;
     SetState(0x50);
-    return 1;
+    return TRUE;
 }
 
 u8 UnkStruct_020346f0::func_02042fe8() {
@@ -33,12 +33,12 @@ u8 UnkStruct_020346f0::func_02042fe8() {
 
 int UnkStruct_020346f0::func_02042fd8() {
     mUnk_643 = 1;
-    return 1;
+    return TRUE;
 }
 
 int UnkStruct_020346f0::func_02042fc8() {
     mUnk_641 = 1;
-    return 1;
+    return TRUE;
 }
 
 u8 UnkStruct_020346f0::func_02042fbc() {
@@ -56,8 +56,8 @@ int UnkStruct_020346f0::func_02042f7c() {
         mUnk_650 = 0;
         SetState(0x51);
     }
-    func_0203e94c();
-    return 1;
+    StopEffects();
+    return TRUE;
 }
 
 int UnkStruct_020346f0::func_02042f38() {
@@ -68,8 +68,8 @@ int UnkStruct_020346f0::func_02042f38() {
         SetState(0x51);
         mStep = 1;
     }
-    func_0203e94c();
-    return 1;
+    StopEffects();
+    return TRUE;
 }
 
 int UnkStruct_020346f0::func_02042ef4() {
@@ -80,8 +80,8 @@ int UnkStruct_020346f0::func_02042ef4() {
         mUnk_651 = 1;
         SetState(0x52);
     }
-    func_0203e94c();
-    return 1;
+    StopEffects();
+    return TRUE;
 }
 
 u8 UnkStruct_020346f0::func_02042ee8() {
@@ -90,20 +90,20 @@ u8 UnkStruct_020346f0::func_02042ee8() {
 
 int UnkStruct_020346f0::func_02042eb8() {
     if (mKind != 3) {
-        return 0;
+        return FALSE;
     }
     if (mState == 100) {
-        return 0;
+        return FALSE;
     }
     SetState(100);
-    return 1;
+    return TRUE;
 }
 
 int UnkStruct_020346f0::func_02042ea4() {
     if (mState == 0x73) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void UnkStruct_020346f0::func_02042e7c() {

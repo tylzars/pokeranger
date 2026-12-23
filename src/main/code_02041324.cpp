@@ -7,13 +7,13 @@ int UnkStruct_020346f0::GetWalkSpeed() {
 
     kind = mKind;
     if (kind == 0) {
-        speed = mUnk_4b8->mUnk_2c->mWalkSpeed;
+        speed = mRecord->mUnk_2c->mWalkSpeed;
     } else if (kind == 1) {
-        speed = mUnk_4b8->mUnk_34->mWalkSpeed;
+        speed = mRecord->mUnk_34->mWalkSpeed;
     } else if (kind == 2 || kind == 3) {
-        speed = mUnk_4b8->mUnk_30->mWalkSpeed;
+        speed = mRecord->mUnk_30->mWalkSpeed;
     }
-    speed = func_020413cc(this, speed);
+    speed = ScaleBySpeedRate(this, speed);
     if (mSlowed != 0) {
         speed >>= 1;
     }
@@ -26,13 +26,13 @@ int UnkStruct_020346f0::GetRunSpeed() {
 
     kind = mKind;
     if (kind == 0) {
-        speed = mUnk_4b8->mUnk_2c->mRunSpeed;
+        speed = mRecord->mUnk_2c->mRunSpeed;
     } else if (kind == 1) {
-        speed = mUnk_4b8->mUnk_34->mRunSpeed;
+        speed = mRecord->mUnk_34->mRunSpeed;
     } else if (kind == 2 || kind == 3) {
-        speed = mUnk_4b8->mUnk_30->mRunSpeed;
+        speed = mRecord->mUnk_30->mRunSpeed;
     }
-    speed = func_020413cc(this, speed);
+    speed = ScaleBySpeedRate(this, speed);
     if (mSlowed != 0) {
         speed >>= 1;
     }

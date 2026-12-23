@@ -55,15 +55,15 @@ void func_0203cd98(UnkStruct_020346f0 *a) {
         if (b >= c) {
             a->mUnk_62b = 1;
         } else if (b >= c - 1) {
-            if ((a->mUnk_620 & 1) == 0) {
+            if ((a->mUpdateFrames & 1) == 0) {
                 a->mUnk_62b = 1;
             }
         } else if (b >= c - 2) {
-            if ((a->mUnk_620 & 3) == 0) {
+            if ((a->mUpdateFrames & 3) == 0) {
                 a->mUnk_62b = 1;
             }
         } else if (b >= c - 3) {
-            if ((a->mUnk_620 & 7) == 0) {
+            if ((a->mUpdateFrames & 7) == 0) {
                 a->mUnk_62b = 1;
             }
         }
@@ -150,16 +150,16 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
         case 9:
         case 12:
         case 13:
-            if ((s32) a->mUnk_682 < 60) {
-                a->mUnk_682 = 60;
+            if ((s32) a->mNoActionTimer < 60) {
+                a->mNoActionTimer = 60;
             }
             if ((s32) a->mUnk_684 < 60) {
                 a->mUnk_684 = 60;
             }
             break;
         default:
-            if ((s32) ((const UnkStruct_020346f0 *) a)->mUnk_682 > 0) {
-                a->mUnk_682--;
+            if ((s32) ((const UnkStruct_020346f0 *) a)->mNoActionTimer > 0) {
+                a->mNoActionTimer--;
             }
             if ((s32) ((const UnkStruct_020346f0 *) a)->mUnk_684 > 0) {
                 a->mUnk_684--;
@@ -168,15 +168,15 @@ void func_0203ca1c(UnkStruct_020346f0 *a) {
     }
     if (a->mUnk_626 != 0 && a->mUnk_65d != 0) {
         a->mUnk_4a8 |= 0x400;
-        a->func_02040efc(0);
+        a->SetBodyOffsetAndRadius(0);
     } else {
         a->mUnk_4a8 &= ~0x400;
-        a->func_02040efc(1);
+        a->SetBodyOffsetAndRadius(1);
     }
     if ((a->mUnk_418 & 0x10) != 0) {
         if (a->mUnk_632 != 0 && a->mState != 31) {
-            if (IsCharacterHandleValid(&a->mUnk_608) == 0 ||
-                ((IsCharacterHandleValid(&a->mUnk_608) != 0 ? a->mUnk_608 : 0)->mUnk_418 & 0x10) == 0) {
+            if (IsCharacterHandleValid(&a->mOtherObject) == 0 ||
+                ((IsCharacterHandleValid(&a->mOtherObject) != 0 ? a->mOtherObject : 0)->mUnk_418 & 0x10) == 0) {
                 a->func_02043a2c();
             }
         }
@@ -402,7 +402,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
         case 0xd5:
             if (a->mKind == 2) {
                 if (a->vfunc_4() == 0xe5) {
-                    a->mUnk_710 = 0;
+                    a->mStateValue = 0;
                     a->SetState(0x5e);
                 } else {
                     a->mUnk_6f0 = 0x528;
@@ -410,8 +410,8 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
             }
             break;
         default:
-            if ((s32) a->mUnk_682 < 0) {
-                a->mUnk_682 = 0;
+            if ((s32) a->mNoActionTimer < 0) {
+                a->mNoActionTimer = 0;
             }
             break;
     }
@@ -426,17 +426,17 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
         if (a->GetIdleAction() == 8) {
             a->mUnk_680 = 1;
             a->mUnk_41f = 2;
-            a->func_0203d61c();
+            a->AdvanceFade();
         }
     }
     if (a->mKind == 2 && a->mMoveKind == 34) {
-        a->mUnk_6a0 = a->mUnk_4b8->mUnk_28->mUnk_07;
+        a->mUnk_6a0 = a->mRecord->mUnk_28->mUnk_07;
         a->mUnk_2be = 2;
     }
     a->func_02044504(a->mUnk_4a8);
     if (a->mState == 0) {
         if (a->mKind == 2) {
-            switch (a->mUnk_4b8->mUnk_30->mUnk_26) {
+            switch (a->mRecord->mUnk_30->mUnk_26) {
                 case 1:
                     a->SetState(3);
                     return;
@@ -445,7 +445,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
                     return;
                 case 3:
                     if (func_0203bfa4(a) == 0) {
-                        a->func_0203bf48();
+                        a->SetKind2IdleState();
                     }
                     return;
                 default:
@@ -462,7 +462,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     if (a->mUnk_65d != 0 && (a->mUnk_8c & 1) == 0) {
         a->SpawnEffectPairBelow();
     }
-    a->func_0203fe8c();
+    a->ResetActionFields();
     if (a->mKind == 2 && func_020401ec(a) != 0) {
         a->func_02042e3c(0);
         a->func_020441fc();
@@ -494,8 +494,8 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     if (a->mKind == 3) {
         a->SetState(0x63);
     } else if (a->mKind == 1) {
-        s32 c = a->mUnk_694.x;
-        s32 d = a->mUnk_694.z;
+        s32 c = a->mFollowPoint.x;
+        s32 d = a->mFollowPoint.z;
         Vec3 *p = a->vfunc_76();
         Vec3 *q = a->vfunc_76();
         if (func_020446f0(p->x - c, q->z - d) < 0x2000) {
@@ -504,9 +504,9 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
             a->SetState(3);
         }
     } else if (a->mKind == 2) {
-        a->func_0203bf48();
+        a->SetKind2IdleState();
     } else if (a->mKind == 0) {
-        a->func_0203bb00();
+        a->SetKind0IdleState();
     }
 }
 
@@ -549,7 +549,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                         a->mUnk_6f0 = 30;
                         break;
                     }
-                    a->mUnk_710 = 0;
+                    a->mStateValue = 0;
                     a->SetState(0x5e);
                     return 1;
                 }
@@ -587,7 +587,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
             }
             case 0x8c:
             case 0x8d:
-                a->func_02042acc();
+                a->StopRecordEffect();
                 a->SetState(0x62);
                 return 1;
         }

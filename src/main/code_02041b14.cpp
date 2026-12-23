@@ -6,22 +6,22 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041b14(int b) {
-    if (b) {
-        Vec3 *q = vfunc_80();
-        Vec3 v;
-        v.x = q->x;
-        v.y = q->y;
-        v.z = q->z;
+void UnkStruct_020346f0::func_02041b14(int enable) {
+    if (enable) {
+        Vec3 *position = vfunc_80();
+        Vec3 spawnPos;
+        spawnPos.x = position->x;
+        spawnPos.y = position->y;
+        spawnPos.z = position->z;
         if (IsLargeSize()) {
             Unk0206a318C t;
-            func_0203ff9c(&t, this, 0x15a, &v, 0, 0, 0xffff);
+            SpawnPlainEffect(&t, this, 0x15a, &spawnPos, 0, 0, 0xffff);
         } else if (IsSmallSize()) {
             Unk0206a318C t;
-            func_0203ff9c(&t, this, 0x158, &v, 0, 0, 0xffff);
+            SpawnPlainEffect(&t, this, 0x158, &spawnPos, 0, 0, 0xffff);
         } else {
             Unk0206a318C t;
-            func_0203ff9c(&t, this, 0x159, &v, 0, 0, 0xffff);
+            SpawnPlainEffect(&t, this, 0x159, &spawnPos, 0, 0, 0xffff);
         }
     } else if (IsLargeSize()) {
         StopEffectFamilyByOwner(&mUnk_2f8->mUnk_19b0, 0x15a, (s32) this);

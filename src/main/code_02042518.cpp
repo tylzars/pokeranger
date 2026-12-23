@@ -13,16 +13,16 @@ void UnkStruct_020346f0::SpawnTimeLimitEffect() {
     Vec3 *source;
     s32 height;
     if (mUnk_626 != 0 && mUnk_65d != 0) {
-        height = func_02042a5c();
+        height = GetSizeClassExtent();
     } else {
-        height = func_02042ab4();
+        height = GetEffectHeight();
     }
     func_020b1468(&offset, 0, height, 4);
     source = vfunc_76();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
-    func_0203ff9c(&handle, this, 0x111, &position, NULL, &offset, 0xffff);
+    SpawnPlainEffect(&handle, this, 0x111, &position, NULL, &offset, 0xffff);
 }
 
 void UnkStruct_020346f0::SpawnSlowedEffect() {
@@ -30,10 +30,10 @@ void UnkStruct_020346f0::SpawnSlowedEffect() {
     Vec3 position;
     Unk0206a318C handle;
     Vec3 *source;
-    func_020b1468(&offset, 0, func_02042ab4(), 8);
+    func_020b1468(&offset, 0, GetEffectHeight(), 8);
     source = vfunc_76();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
-    func_0203ff9c(&handle, this, 0x7d, &position, NULL, &offset, 0xffff);
+    SpawnPlainEffect(&handle, this, 0x7d, &position, NULL, &offset, 0xffff);
 }

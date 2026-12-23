@@ -26,35 +26,36 @@
 
 #pragma thumb on
 
-void func_0203d5fc(UnkStruct_020346f0 *a) {
-    s32 b = a->mUnk_680 - 1;
-    a->mUnk_680 = b;
-    if (b == 0) {
-        func_0203d5c4(a);
+void DecrementActionEffectTimer(UnkStruct_020346f0 *object) {
+    s32 time = object->mUnk_680 - 1;
+    object->mUnk_680 = time;
+    if (time == 0) {
+        StopActionEffect(object);
     }
 }
 
-void func_0203d5c4(UnkStruct_020346f0 *a) {
+void StopActionEffect(UnkStruct_020346f0 *a) {
     if (a->GetIdleAction() == 9) {
         StopEffectByIdOwner(&a->mUnk_2f8->mUnk_19b0, a->GetIdleActionValue(), (s32) a);
     }
     a->mUnk_680 = 0;
 }
 
-int func_0203d5a4(UnkStruct_020346f0 *a) {
+int IsActionEffectActive(UnkStruct_020346f0 *a) {
     if (a->GetIdleAction() == 9 && (s32) a->mUnk_680 > 0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int func_0203d56c(UnkStruct_020346f0 *a) {
+// A nonzero result skips this call's state handler.
+int UpdateBeforeState(UnkStruct_020346f0 *a) {
     a->mUnk_65e = 0;
     a->mUnk_621++;
     if (a->mUnk_622 != 0) {
         return func_0203d4f4(a);
     }
-    return func_0203d1ec(a);
+    return UpdateTimersAndFollow(a);
 }
 
 int func_0203d4f4(UnkStruct_020346f0 *a) {
@@ -64,24 +65,24 @@ int func_0203d4f4(UnkStruct_020346f0 *a) {
         case 17:
         case 32:
         case 75:
-            return 1;
+            return TRUE;
     }
     if (a->mMoveKind == 26) {
         a->SetAnimation(5);
         a->SetState(2);
     } else {
-        a->func_02041584();
+        a->SetMoveAnimation();
         a->SetState(2);
     }
     a->mHeading = a->GetPlayerHeading();
     a->FaceHeading();
-    return 1;
+    return TRUE;
 }
 
-int func_0203d1ec(UnkStruct_020346f0 *a) {
-    a->mUnk_620++;
-    if (a->mUnk_61c != 0) {
-        a->mUnk_61c--;
+int UpdateTimersAndFollow(UnkStruct_020346f0 *a) {
+    a->mUpdateFrames++;
+    if (a->mStateTimer != 0) {
+        a->mStateTimer--;
     }
     if (a->mUnk_67e != 0) {
         a->mUnk_67e--;
@@ -106,9 +107,9 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
                 a->func_02041ce8();
             }
             if (a->mUnk_4a8 & 4) {
-                if ((s32) a->mUnk_682 < 10) {
-                    if ((s32) * (const u16 *) &a->mUnk_682 < 10) {
-                        a->mUnk_682 = 10;
+                if ((s32) a->mNoActionTimer < 10) {
+                    if ((s32) * (const u16 *) &a->mNoActionTimer < 10) {
+                        a->mNoActionTimer = 10;
                     }
                 }
             }
@@ -133,11 +134,11 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
     }
     if (a->mKind == 2) {
         if (a->mUnk_2f8->vfunc_42() != 0) {
-            if (a->mUnk_686 != 0) {
-                a->mUnk_686--;
+            if (a->mTimeLimitTimer != 0) {
+                a->mTimeLimitTimer--;
             }
         }
-        if (a->mUnk_686 < 0x258 && a->func_02042b98() != 0) {
+        if (a->mTimeLimitTimer < 0x258 && a->GetTimeLimitSeconds() != 0) {
             switch (a->mState) {
                 case 44:
                 case 45:
@@ -145,7 +146,7 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
                 case 92:
                     break;
                 default:
-                    if ((a->mUnk_620 & 31) == 0) {
+                    if ((a->mUpdateFrames & 31) == 0) {
                         if (data_020f18c8->vfunc_24(0) == 0) {
                             a->SpawnTimeLimitEffect();
                         }
@@ -183,110 +184,115 @@ int func_0203d1ec(UnkStruct_020346f0 *a) {
             a->mIdleActionTimer--;
         }
     } else if (a->mKind == 1) {
-        func_0203cf30(a);
-        if (a->mUnk_66e == 0 && func_0203ce74(a) != 0) {
-            return 1;
+        UpdateFollowPoint(a);
+        if (a->mUnk_66e == 0 && TryWarpOffView(a) != 0) {
+            return TRUE;
         }
     }
-    if (a->mUnk_67a != 0) {
-        a->mUnk_67a--;
+    if (a->mNoticeEffectTimer != 0) {
+        a->mNoticeEffectTimer--;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0203cf30(UnkStruct_020346f0 *a) {
-    s32 b = a->vfunc_13();
-    s32 c = a->vfunc_99();
-    Vec3 *d = &a->mUnk_694;
-    s32 e = func_020448bc(b);
-    s32 f;
-    s32 g;
-    if (e < 3 || func_02044920() < 45 ||
-        ((a->mUnk_2f8->mUnk_1a68 != 0) ? ((a->mUnk_2f8->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
-        a->mUnk_662 = 1;
-        a->mUnk_663 = 0;
-        a->mUnk_664 = 0;
-        a->func_0204462c(b, c, d);
+// Picks the member's follow point around the player, stepping outward until it is blocked.
+void UpdateFollowPoint(UnkStruct_020346f0 *object) {
+    s32 player = object->vfunc_13();
+    s32 member = object->vfunc_99();
+    Vec3 *point = &object->mFollowPoint;
+    s32 count = func_020448bc(player);
+    s32 angle;
+    s32 sine;
+    if (count < 3 || func_02044920() < 45 ||
+        ((object->mUnk_2f8->mUnk_1a68 != 0) ? ((object->mUnk_2f8->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
+        object->mUnk_662 = 1;
+        object->mUnk_663 = 0;
+        object->mUnk_664 = 0;
+        object->func_0204462c(player, member, point);
         return;
     }
-    if (gGameData->mParties[b].func_020161f4(c) == 0) {
+    if (gGameData->mParties[player].func_020161f4(member) == 0) {
         return;
     }
-    if (gGameData->mParties[b].func_02016144(c) != 0) {
+    if (gGameData->mParties[player].func_02016144(member) != 0) {
         return;
     }
-    a->mUnk_662 = 0;
-    if (a->mUnk_663 != 0) {
+    object->mUnk_662 = 0;
+    if (object->mUnk_663 != 0) {
         return;
     }
-    a->mUnk_663 = 1;
-    *d = *func_02044934();
-    if (e == 3) {
-        switch (c) {
+    object->mUnk_663 = 1;
+    *point = *func_02044934();
+    if (count == 3) {
+        switch (member) {
             case 1:
-                f = 0x1922;
+                angle = 0x1922;
                 break;
 
             case 2:
-                f = 0x4b66;
+                angle = 0x4b66;
                 break;
         }
 
     } else {
-        f = func_0204487c(0x6488 / (e - 1) * (c - 1));
+        angle = func_0204487c(0x6488 / (count - 1) * (member - 1));
     }
-    if (f >= 0) {
-        g = data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    if (angle >= 0) {
+        sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        g = -data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -data_020df688[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
-    d->x += g * 0x1400 >> 12;
-    d->z += data_020df688[(((((f < 0) ? (-f) : (f)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
-    for (s32 h = 0; h < e; h++) {
-        if (f >= 0) {
-            g = *((s16 *) ((u8 *) data_020df688 + (((f << 16) / 0x6488 & 0xffff) >> 4) * 4));
+    point->x += sine * 0x1400 >> 12;
+    point->z +=
+        data_020df688[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
+    for (s32 step = 0; step < count; step++) {
+        if (angle >= 0) {
+            sine = *((s16 *) ((u8 *) data_020df688 + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
         } else {
-            g = -*((s16 *) ((u8 *) data_020df688 + (((-f << 16) / 0x6488 & 0xffff) >> 4) * 4));
+            sine = -*((s16 *) ((u8 *) data_020df688 + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
         }
-        d->x += g * 0xa00 >> 12;
-        d->z += data_020df688[(((((f < 0) ? (-f) : (f)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
-        if (a->IsBlockedPosition(d) != 0) {
-            if (h <= 2) {
-                a->mUnk_662 = 1;
-                a->func_0204462c(b, c, d);
+        point->x += sine * 0xa00 >> 12;
+        point->z +=
+            data_020df688[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
+        if (object->IsBlockedPosition(point) != 0) {
+            if (step <= 2) {
+                object->mUnk_662 = 1;
+                object->func_0204462c(player, member, point);
                 return;
             }
-            if (f >= 0) {
-                g = *((s16 *) ((s32) data_020df688 + (((f << 16) / 0x6488 & 0xffff) >> 4) * 4));
+            if (angle >= 0) {
+                sine = *((s16 *) ((s32) data_020df688 + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
             } else {
-                g = -*((s16 *) ((s32) data_020df688 + (((-f << 16) / 0x6488 & 0xffff) >> 4) * 4));
+                sine = -*((s16 *) ((s32) data_020df688 + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
             }
-            d->x -= g * 0xa00 >> 12;
-            d->z -= data_020df688[(((((f < 0) ? (-f) : (f)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
+            point->x -= sine * 0xa00 >> 12;
+            point->z -=
+                data_020df688[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >>
+                12;
             return;
         }
     }
 }
 
-int func_0203ce74(UnkStruct_020346f0 *a) {
-    s32 f;
-    if (a->func_020043d8() == 0) {
-        int b = a->vfunc_13();
-        s32 c = a->vfunc_99();
-        if (gGameData->mParties[b].func_02016144(c) != 0) {
-            Vec3 d = gGameData->mParties[b].func_020160c0(c);
-            s32 e = a->mUnk_4b8->mUnk_08;
-            s32 g = e / 2;
-            f = 0;
-            f = (s32) (f + e);
-            f += g;
-            if (func_02044678(&d, f) == 0) {
-                a->vfunc_74(d);
-                SetBillboardPosition(&a->mUnk_08, &d);
-                gGameData->mParties[b].func_02016048(c);
-                return 1;
+int TryWarpOffView(UnkStruct_020346f0 *object) {
+    s32 range;
+    if (object->func_020043d8() == 0) {
+        int player = object->vfunc_13();
+        s32 member = object->vfunc_99();
+        if (gGameData->mParties[player].func_02016144(member) != 0) {
+            Vec3 point = gGameData->mParties[player].func_020160c0(member);
+            s32 size = object->mRecord->mSize;
+            s32 halfSize = size / 2;
+            range = 0;
+            range = (s32) (range + size);
+            range += halfSize;
+            if (func_02044678(&point, range) == 0) {
+                object->vfunc_74(point);
+                SetBillboardPosition(&object->mUnk_08, &point);
+                gGameData->mParties[player].func_02016048(member);
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }

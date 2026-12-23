@@ -14,12 +14,13 @@
 
 #pragma thumb on
 
-u16 UnkStruct_020346f0::func_02038b44(Vec3 *move, s32 speed) {
+// Height goes to the target height at a step recomputed at each retarget.
+u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
-            mUnk_6da = 0;
+            mMoveEffectFrames = 0;
             mMoveStarting = 0;
         }
         switch (mState) {
@@ -57,7 +58,7 @@ u16 UnkStruct_020346f0::func_02038b44(Vec3 *move, s32 speed) {
                 break;
         }
         if (mState == 11) {
-            func_0203a54c();
+            SetState11Animation();
         } else {
             if (mTargetHeight > 0 || vfunc_76()->y > 0) {
                 if (GetAnimation() != 13) {
@@ -94,9 +95,9 @@ u16 UnkStruct_020346f0::func_02038b44(Vec3 *move, s32 speed) {
         mRetargetTimer = 300;
     }
     if (func_020020d4(&mUnk_2a8, mUnk_38)) {
-        mUnk_6da = 0;
+        mMoveEffectFrames = 0;
         if (mState == 11) {
-            func_0203a54c();
+            SetState11Animation();
         } else {
             switch (GetAnimation()) {
                 case 15:
@@ -108,7 +109,7 @@ u16 UnkStruct_020346f0::func_02038b44(Vec3 *move, s32 speed) {
             }
         }
     }
-    func_0203a4dc();
+    UpdateMoveEffect();
     if (vfunc_76()->y < mTargetHeight) {
         move->y = mUnk_6e4[0];
     }

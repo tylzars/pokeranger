@@ -11,7 +11,8 @@
 #include "main/code_02042c50.h"
 #include "main/code_02044ab4.h"
 
-u16 UnkStruct_020346f0::func_020396d0(Vec3 *move, int speed) {
+// Height step set at each retarget, climbs in half the time; a target of 0 recomputes each call.
+u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -108,7 +109,8 @@ u16 UnkStruct_020346f0::func_020396d0(Vec3 *move, int speed) {
     return nextState;
 }
 
-s32 UnkStruct_020346f0::func_020394c4(Vec3 *move, int speed) {
+// Climbs to a picked height, then comes down to the ground.
+s32 UnkStruct_020346f0::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -173,7 +175,8 @@ s32 UnkStruct_020346f0::func_020394c4(Vec3 *move, int speed) {
     return nextState;
 }
 
-s32 UnkStruct_020346f0::func_020392cc(Vec3 *move, int speed) {
+// Follows the target height and ends in the air rest state.
+s32 UnkStruct_020346f0::AdvanceHoverMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -330,7 +333,7 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
     if (distance < speed * 2 || mUnk_627 != 0) {
         if (mKind == 3) {
             nextState = 99;
-        } else if (func_0204127c() > 0) {
+        } else if (GetMaxRestTime() > 0) {
             nextState = 5;
         } else {
             nextState = 2;

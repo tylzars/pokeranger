@@ -12,7 +12,7 @@ void UnkStruct_020346f0::ResetGrowth() {
     mUnk_78.x = start.x;
     mUnk_78.y = start.y;
     mUnk_78.z = start.z;
-    mUnk_3e8 = mUnk_4b8->mBodyRadius << 9;
+    mUnk_3e8 = mRecord->mBodyRadius << 9;
 }
 
 int UnkStruct_020346f0::IsBlockedPosition(Vec3 *position) {

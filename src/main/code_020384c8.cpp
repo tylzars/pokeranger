@@ -20,43 +20,43 @@
 #pragma thumb on
 
 // State handler for moving: turns to the target, moves, then picks the next state.
-void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
-    int l;
-    int c;
+void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
+    int blocked;
+    int nextState;
     int d;
-    s32 e;
-    s32 f;
-    s32 g;
-    int i;
-    Vec3 q;
-    Vec3 w;
+    s32 sine;
+    s32 probeX;
+    s32 cosine;
+    int speed;
+    Vec3 position;
+    Vec3 probe;
     UpdateOvershootTargetAndClearCount();
     switch (mStep) {
         case 0:
             mHeading = func_02044844(GetFacing());
-            mUnk_654 = FALSE;
+            mTurnOnly = FALSE;
             if (mState != 101) {
                 if (mKind == 1) {
                     if (data_020f18c8->vfunc_66()) {
-                        Unk0204fe90 *m = (Unk0204fe90 *) mUnk_2f8;
-                        if (func_0204fe90(m, vfunc_76(), -32, -32)) {
+                        Unk0204fe90 *view = (Unk0204fe90 *) mUnk_2f8;
+                        if (func_0204fe90(view, vfunc_76(), -32, -32)) {
                             SetState(4);
                             return;
                         }
                     }
                 }
-                if (mUnk_653 == 0 && mKind != 1) {
+                if (mTargetSet == 0 && mKind != 1) {
                     func_02040518(this);
                 }
             }
             if (mState == 11) {
                 func_020426a4();
                 func_02042e7c();
-                func_02042acc();
+                StopRecordEffect();
             }
-            mUnk_653 = FALSE;
-            mStep = func_02042b5c() ? 2 : 10;
-            if (mUnk_654 != 0) {
+            mTargetSet = FALSE;
+            mStep = ShouldTurnFirst() ? 2 : 10;
+            if (mTurnOnly != 0) {
                 mStep = 20;
             }
             if (mMoveKind == 9) {
@@ -102,15 +102,15 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
                 }
                 if (mUnk_625 != 0) {
                     mUnk_65d = 1;
-                    if (func_02042b5c()) {
+                    if (ShouldTurnFirst()) {
                         mHeading = GetTargetHeading();
                         FaceHeading();
                     }
                     mStep = 10;
                 } else {
-                    mStep = func_02042b5c() ? 2 : 10;
+                    mStep = ShouldTurnFirst() ? 2 : 10;
                 }
-                if (mUnk_654 != 0) {
+                if (mTurnOnly != 0) {
                     mStep = 20;
                 }
             }
@@ -129,35 +129,35 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
         case 10:
             if (mKind == 0 && mUnk_623 == 0) {
 
-                int m;
-                int h;
+                int heading;
+                int angle;
                 int k;
-                s32 j;
-                m = mHeading;
-                q = *vfunc_76();
-                j = -6434;
-                l = 0;
+                s32 spread;
+                heading = mHeading;
+                position = *vfunc_76();
+                spread = -6434;
+                blocked = 0;
                 k = 0;
                 for (; k < 5; k++) {
-                    h = func_0204487c(m + j);
-                    j += 0xc91;
-                    if (h >= 0) {
-                        e = data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    angle = func_0204487c(heading + spread);
+                    spread += 0xc91;
+                    if (angle >= 0) {
+                        sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        e = -data_020df688[(((-h << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = -data_020df688[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
-                    f = q.x + (-e << 1);
-                    if (h < 0) {
-                        h = -h;
+                    probeX = position.x + (-sine << 1);
+                    if (angle < 0) {
+                        angle = -angle;
                     }
-                    g = data_020df688[((((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
-                    func_020b1468(&w, f, q.y, q.z + (-g << 1));
-                    if (IsBlockedPosition(&w)) {
-                        l = 1;
+                    cosine = data_020df688[((((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
+                    func_020b1468(&probe, probeX, position.y, position.z + (-cosine << 1));
+                    if (IsBlockedPosition(&probe)) {
+                        blocked = 1;
                         break;
                     }
                 }
-                if (l != 0) {
+                if (blocked != 0) {
                     mTurnHeading = GetTargetHeading();
                     d = func_02044728(mHeading, mTurnHeading, 0x3243);
                     if (d < 0) {
@@ -172,51 +172,51 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
             mStep = 11;
         case 11:
             if (mKind == 1) {
-                s32 x = mUnk_694.x;
-                s32 y = mUnk_694.y;
-                s32 z = mUnk_694.z;
+                s32 x = mFollowPoint.x;
+                s32 y = mFollowPoint.y;
+                s32 z = mFollowPoint.z;
                 mTargetX = x;
                 mTargetY = y;
                 mTargetZ = z;
             }
             if (mState == 101) {
-                i = mUnk_6f8;
+                speed = mUnk_6f8;
             } else if (mRunning != 0) {
-                i = GetRunSpeed();
+                speed = GetRunSpeed();
             } else {
-                i = GetWalkSpeed();
+                speed = GetWalkSpeed();
             }
-            if (i > 0) {
-                c = AdvanceMove(b, i);
-                if (c == 0) {
+            if (speed > 0) {
+                nextState = AdvanceMove(move, speed);
+                if (nextState == 0) {
                     break;
                 }
                 if (mKind == 0 || mKind == 2) {
-                    func_0203d5c4(this);
+                    StopActionEffect(this);
                 }
                 switch (mState) {
                     case 50:
-                        switch (c) {
+                        switch (nextState) {
                             case 4:
                             case 5:
-                                c = 2;
+                                nextState = 2;
                                 break;
                         }
                         break;
                     case 11:
-                        d = func_02042b8c();
-                        if (mUnk_682 < d) {
-                            mUnk_682 = d;
+                        d = GetNoActionTime();
+                        if (mNoActionTimer < d) {
+                            mNoActionTimer = d;
                         }
                         break;
                     case 101:
-                        c = 2;
+                        nextState = 2;
                         break;
                 }
                 if (mUnk_663 != 0) {
                     mUnk_664 = 1;
                 }
-                SetState(c);
+                SetState(nextState);
             } else {
                 if (mUnk_663 != 0) {
                     mUnk_664 = 1;
@@ -237,13 +237,13 @@ void UnkStruct_020346f0::func_020384c8(Vec3 *b) {
             break;
     }
     if (mUnk_666 != 0) {
-        if ((mUnk_620 & 0x1f) == 0) {
+        if ((mUpdateFrames & 0x1f) == 0) {
             func_020425e0();
         }
     }
     if (mUnk_623 == 0) {
         if (mMoveKind != 6 && mMoveKind != 7 && mMoveKind != 8) {
-            ApplyFall(b);
+            ApplyFall(move);
         }
     }
 }

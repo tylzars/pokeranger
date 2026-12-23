@@ -17,37 +17,38 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0203bb00() {
-    int b;
-    if (mUnk_682 == 0) {
-        b = func_0203b908();
-        if (b == 0) {
-            b = 3;
+void UnkStruct_020346f0::SetKind0IdleState() {
+    int state;
+    if (mNoActionTimer == 0) {
+        state = PickKind0IdleState();
+        if (state == 0) {
+            state = 3;
         }
     } else {
-        b = 3;
+        state = 3;
     }
-    if ((mMoveKind == 32 || mMoveKind == 35) && b == 3) {
-        b = 4;
+    if ((mMoveKind == 32 || mMoveKind == 35) && state == 3) {
+        state = 4;
     }
-    SetState(b);
+    SetState(state);
 }
 
-int UnkStruct_020346f0::func_0203b908() {
-    u32 b = GetIdleActionChance();
-    u32 c;
-    if (func_02044ab4(100) < b) {
+// Chooses a state from the idle action, a random target or the record; 0 for none.
+int UnkStruct_020346f0::PickKind0IdleState() {
+    u32 chance = GetIdleActionChance();
+    u32 targetChance;
+    if (func_02044ab4(100) < chance) {
         switch (GetIdleAction()) {
             case 26:
                 if (mRestOverrideState == 0) {
                     mRestOverrideState = 1;
-                    mUnk_710 = GetIdleActionValue();
+                    mStateValue = GetIdleActionValue();
                     return (u16) GetRestState();
                 }
                 mRestOverrideState = 0;
                 break;
             case 27:
-                mRunning = 1;
+                mRunning = TRUE;
                 break;
             case 14:
                 return PickOtherAsTarget();
@@ -59,7 +60,7 @@ int UnkStruct_020346f0::func_0203b908() {
             case 11:
                 return 32;
             case 10: {
-                s32 d = func_02041210();
+                s32 d = GetPlayerDistance();
                 if (d < func_02043d44()) {
                     if ((s32) mUnk_672 > 0) {
                         d = GetHomeDistance();
@@ -84,8 +85,8 @@ int UnkStruct_020346f0::func_0203b908() {
                     mTargetX = e->x;
                     mTargetY = e->y;
                     mTargetZ = e->z;
-                    mUnk_653 = 1;
-                    mRunning = 1;
+                    mTargetSet = TRUE;
+                    mRunning = TRUE;
                     return 3;
                 }
             } break;
@@ -110,8 +111,8 @@ int UnkStruct_020346f0::func_0203b908() {
                 return 43;
         }
     }
-    c = func_02042bb8();
-    if (c != 0 && func_02044ab4(100) < c) {
+    targetChance = GetRandomTargetChance();
+    if (targetChance != 0 && func_02044ab4(100) < targetChance) {
         Vec3 *p = func_02044934();
         Vec3 *q = func_02044934();
         s32 d = func_020446f0(p->x - mHomePosition.x, q->z - mHomePosition.z);
@@ -122,8 +123,8 @@ int UnkStruct_020346f0::func_0203b908() {
             }
         }
     }
-    if (mUnk_4b8->mUnk_14 != 0) {
-        if (func_02044ab4(100) < b) {
+    if (mRecord->mUnk_14 != 0) {
+        if (func_02044ab4(100) < chance) {
             return 41;
         }
     }
@@ -131,158 +132,160 @@ int UnkStruct_020346f0::func_0203b908() {
     return 0;
 }
 
-int UnkStruct_020346f0::func_0203b884(int b) {
-    int r = 0;
+int UnkStruct_020346f0::TryReact(int turnToPlayer) {
+    BOOL result = FALSE;
     switch (mKind) {
         case 1:
-            if ((mUnk_4b4 & 3) != (mUnk_620 & 3)) {
-                return r;
+            if ((mUnk_4b4 & 3) != (mUpdateFrames & 3)) {
+                return result;
             }
-            r = func_0203b740(b);
+            result = TryKind1Follow(turnToPlayer);
             break;
         case 2:
-            if ((mUnk_4b4 & 3) != (mUnk_620 & 3)) {
-                return r;
+            if ((mUnk_4b4 & 3) != (mUpdateFrames & 3)) {
+                return result;
             }
-            r = func_0203b658(b);
+            result = TryKind2Reaction(turnToPlayer);
             break;
         case 0:
-            if ((mUnk_4b4 & 3) != (mUnk_620 & 3)) {
-                return r;
+            if ((mUnk_4b4 & 3) != (mUpdateFrames & 3)) {
+                return result;
             }
-            r = func_0203ad64(b);
+            result = TryKind0Reaction(turnToPlayer);
             break;
     }
-    return r;
+    return result;
 }
 
-int UnkStruct_020346f0::func_0203b740(int e) {
-    s32 b;
-    s32 c;
+// Keeps a kind 1 object beside the player at its follow point.
+int UnkStruct_020346f0::TryKind1Follow(int e) {
+    s32 followXOrDistance;
+    s32 followZ;
     Vec3 *p;
     Vec3 *q;
     if (gGameData->mUnk_7468 != 0 || mUnk_464 != 0 || mUnk_474 != 0 || mUnk_468 != 0) {
         if (mUnk_623 != 0 || vfunc_76()->y <= 0) {
             if (mState != 1) {
-                func_0203fe8c();
+                ResetActionFields();
                 SetState(1);
             }
-            return 1;
+            return TRUE;
         }
     }
-    b = mUnk_694.x;
-    c = mUnk_694.z;
+    followXOrDistance = mFollowPoint.x;
+    followZ = mFollowPoint.z;
     p = vfunc_76();
     q = vfunc_76();
-    b = func_020446f0(p->x - b, q->z - c);
-    if (mUnk_661 != 0 && mUnk_662 != 0) {
-        if (b <= func_02041210()) {
-            mUnk_661 = 0;
+    followXOrDistance = func_020446f0(p->x - followXOrDistance, q->z - followZ);
+    if (mFollowSettled != 0 && mUnk_662 != 0) {
+        if (followXOrDistance <= GetPlayerDistance()) {
+            mFollowSettled = FALSE;
         }
     }
-    if (mUnk_661 == 0 && b > 0x1800) {
-        if (b > func_02043d44()) {
+    if (mFollowSettled == 0 && followXOrDistance > 0x1800) {
+        if (followXOrDistance > func_02043d44()) {
             mUnk_2b6 = 2;
-            mRunning = 1;
+            mRunning = TRUE;
         }
         if (mState != 3) {
             SetState(3);
-            return 1;
+            return TRUE;
         }
     } else {
-        if (mUnk_661 == 0 && mUnk_662 == 0) {
-            mUnk_661 = 1;
+        if (mFollowSettled == 0 && mUnk_662 == 0) {
+            mFollowSettled = TRUE;
         }
         mUnk_2b6 = 1;
-        mRunning = 0;
+        mRunning = FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203b658(int b) {
-    Vec3 v;
-    s32 c;
-    s32 d;
+int UnkStruct_020346f0::TryKind2Reaction(int b) {
+    Vec3 targetPos;
+    s32 angle;
+    s32 distance;
     if (mUnk_2f8->vfunc_42() == 0) {
-        return 0;
+        return FALSE;
     }
     if (func_02040258(this) == 0) {
-        return 0;
+        return FALSE;
     }
     if (vfunc_4() == 0x8e && mUnk_632 == 0) {
-        if (func_0203b534() != 0) {
-            return 1;
+        if (TryGroupReaction() != 0) {
+            return TRUE;
         }
     }
-    if (mUnk_682 == 0) {
-        if (func_0203b500() != 0) {
-            return 1;
+    if (mNoActionTimer == 0) {
+        if (TryReactToOtherInSight() != 0) {
+            return TRUE;
         }
     }
-    if (func_02040868(this, &v, &c, &d) != 0) {
-        if (func_0203b440(&v) != 0) {
-            return 1;
+    if (func_02040868(this, &targetPos, &angle, &distance) != 0) {
+        if (TryTimedReaction(&targetPos) != 0) {
+            return TRUE;
         }
-        if (func_0203b3a0(d) != 0) {
-            return 1;
+        if (TryCloseReaction(distance) != 0) {
+            return TRUE;
         }
-        if (d < func_02043d44()) {
-            if (IsHeadingInView(c) != 0) {
-                if (func_0203b294(&v) != 0) {
-                    return 1;
+        if (distance < func_02043d44()) {
+            if (IsHeadingInView(angle) != 0) {
+                if (TryUrgentTargetSightAction(&targetPos) != 0) {
+                    return TRUE;
                 }
-                if (mUnk_682 == 0) {
-                    if (func_0203aec8(d, &v, c) != 0) {
-                        return 1;
+                if (mNoActionTimer == 0) {
+                    if (TryTargetSightAction(distance, &targetPos, angle) != 0) {
+                        return TRUE;
                     }
                 }
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203b534() {
-    int c;
-    int d;
-    int e;
-    UnkStruct_020346f0 *p;
+// Sends the group to state 10 once the others are all in view; alone, enters state 52.
+int UnkStruct_020346f0::TryGroupReaction() {
+    int groupCount;
+    int notState52Count;
+    int inViewCount;
+    UnkStruct_020346f0 *other;
     if (func_02040288(this) != 0) {
-        c = 0;
-        d = 0;
-        e = 0;
-        for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
-            if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 2 && p->mUnk_632 != 0) {
-                int f = vfunc_7();
-                if (f == p->vfunc_7()) {
-                    c++;
-                    if (p->mState != 0x34) {
-                        d++;
-                        if (func_02040288(p) != 0) {
-                            e++;
+        groupCount = 0;
+        notState52Count = 0;
+        inViewCount = 0;
+        for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+            if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
+                int group = vfunc_7();
+                if (group == other->vfunc_7()) {
+                    groupCount++;
+                    if (other->mState != 0x34) {
+                        notState52Count++;
+                        if (func_02040288(other) != 0) {
+                            inViewCount++;
                         }
                     }
                 }
             }
         }
-        if (mUnk_684 == 0 && d >= 1 && c == e) {
-            for (p = mUnk_48c->mFirst; p != 0; p = p->mUnk_490) {
-                if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 2 && p->mUnk_632 != 0) {
-                    int g = vfunc_7();
-                    if (g == p->vfunc_7()) {
-                        if (p->mState != 0x34) {
-                            p->func_02043af4();
+        if (mUnk_684 == 0 && notState52Count >= 1 && groupCount == inViewCount) {
+            for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+                if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 2 && other->mUnk_632 != 0) {
+                    int ownGroup = vfunc_7();
+                    if (ownGroup == other->vfunc_7()) {
+                        if (other->mState != 0x34) {
+                            other->func_02043af4();
                         }
                     }
                 }
             }
             func_02043af4();
-            return 1;
+            return TRUE;
         }
-        if (c == 0 && mState != 0x34) {
+        if (groupCount == 0 && mState != 0x34) {
             SetState(0x34);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

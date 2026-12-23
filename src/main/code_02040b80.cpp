@@ -30,7 +30,7 @@ Vec3 PickOffViewPoint(UnkStruct_020346f0 *actor) {
     } else {
         quadrant = (actor->GetPointQuadrant(&point) + 2) & 3;
     }
-    s32 margin = actor->mUnk_4b8->mUnk_08;
+    s32 margin = actor->mRecord->mSize;
     margin = margin + margin;
     switch (quadrant) {
         case 0:

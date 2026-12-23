@@ -5,18 +5,18 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0204198c(int b) {
-    if (b) {
-        Vec3 *q = vfunc_76();
-        Vec3 v;
-        Vec3 w;
-        Unk0206a318C t;
-        v.x = q->x;
-        v.y = q->y;
-        v.z = q->z;
-        func_020b1468(&w, 0, 0, 1);
-        v.z = v.z + 0x200;
-        func_0203ff9c(&t, this, 338, &v, 0, &w, 0xffff);
+void UnkStruct_020346f0::func_0204198c(int enable) {
+    if (enable) {
+        Vec3 *position = vfunc_76();
+        Vec3 spawnPos;
+        Vec3 offset;
+        Unk0206a318C effect;
+        spawnPos.x = position->x;
+        spawnPos.y = position->y;
+        spawnPos.z = position->z;
+        func_020b1468(&offset, 0, 0, 1);
+        spawnPos.z = spawnPos.z + 0x200;
+        SpawnPlainEffect(&effect, this, 338, &spawnPos, 0, &offset, 0xffff);
     } else {
         StopEffectByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 338, (s32) this);
     }

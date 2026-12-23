@@ -34,7 +34,7 @@ void UnkStruct_020346f0::func_0203e130() {
         d.z = c->z;
         if (func_0206efd8(&mUnk_574[b]) == 0) {
             Unk0206a318C e;
-            func_0203fffc(&e, this, 0x127, &d, 0, 0xffff);
+            SpawnKindFlagEffect(&e, this, 0x127, &d, 0, 0xffff);
             mUnk_574[b].mUnk_00 = e.mUnk_00;
             mUnk_574[b].mUnk_04 = e.mUnk_04;
         }
@@ -44,7 +44,7 @@ void UnkStruct_020346f0::func_0203e130() {
 void UnkStruct_020346f0::func_0203e0cc(Vec3 *b) {
     if (mUnk_418 & 0x10) {
         func_0203d758();
-        if (mSlowed != 0 && (mUnk_620 & 31) == 0) {
+        if (mSlowed != 0 && (mUpdateFrames & 31) == 0) {
             SpawnSlowedEffect();
         }
         if (mUnk_626 != 0) {
@@ -63,7 +63,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
     switch (e) {
         case 0x100:
             if (vfunc_76()->y == 0) {
-                if ((mUnk_620 & 15) == 0) {
+                if ((mUpdateFrames & 15) == 0) {
                     func_020428ec();
                 }
                 c = 1;
@@ -74,7 +74,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
         case 16:
             if (vfunc_76()->y == 0) {
                 if (mMoveKind != 26) {
-                    if ((mUnk_620 & 15) == 0) {
+                    if ((mUpdateFrames & 15) == 0) {
                         if (b->x != 0 || b->z != 0) {
                             func_02042818();
                         }
@@ -86,7 +86,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
         default:
             if (vfunc_76()->y == 0) {
                 if (mFootstepsEnabled != 0) {
-                    if ((mUnk_620 & 15) == 0) {
+                    if ((mUpdateFrames & 15) == 0) {
                         if (b->x != 0 || b->z != 0) {
                             SpawnFootstepEffect();
                         }
@@ -103,20 +103,20 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
                 }
                 break;
             case 9:
-                func_0203db0c(b, mUnk_620);
+                func_0203db0c(b, mUpdateFrames);
                 break;
         }
     }
-    if (mKind == 2 && mMoveKind == 39 && (mUnk_620 & 31) == 0) {
+    if (mKind == 2 && mMoveKind == 39 && (mUpdateFrames & 31) == 0) {
         Vec3 f;
-        func_020b1468(&f, 0, func_02042ab4(), 4);
+        func_020b1468(&f, 0, GetEffectHeight(), 4);
         Vec3 *g = vfunc_76();
         Vec3 h;
         h.x = g->x;
         h.y = g->y;
         h.z = g->z;
         Unk0206a318C i;
-        func_0203ff9c(&i, this, 0x148, &h, 0, &f, 0xffff);
+        SpawnPlainEffect(&i, this, 0x148, &h, 0, &f, 0xffff);
     }
     if (mKind == 2 && vfunc_4() == 137) {
         if (mUnk_706 != 0) {
@@ -133,9 +133,9 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
                 g.y = f->y;
                 g.z = f->z;
                 Unk0206a318C h;
-                func_0203fffc(&h, this, 0x11e, &g, 0, 0xffff);
+                SpawnKindFlagEffect(&h, this, 0x11e, &g, 0, 0xffff);
                 Unk0206a318C i;
-                func_0203fffc(&i, this, 0x187, &g, 0, 0xffff);
+                SpawnKindFlagEffect(&i, this, 0x187, &g, 0, 0xffff);
             }
         }
     }
@@ -145,7 +145,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
             s32 f = -vfunc_76()->y << 7 >> 16;
             mUnk_8a = f;
             mUnk_8c |= 2;
-            if (f >= -96 && (mUnk_620 & 15) == 0) {
+            if (f >= -96 && (mUpdateFrames & 15) == 0) {
                 s32 g = vfunc_76()->x;
                 s32 h = vfunc_76()->z + 0x1000;
                 Vec3 i;
@@ -181,7 +181,7 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
             break;
     }
     if (c != 0) {
-        if ((mUnk_620 & 31) == 0) {
+        if ((mUpdateFrames & 31) == 0) {
             if (b->x != 0 || b->z != 0) {
                 if (vfunc_76()->y == 0) {
                     s32 d = FX_Atan2(b->x, b->z);
@@ -204,7 +204,7 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
                     }
                     g.z += -(e * data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
                     Unk0206a318C i;
-                    func_0203fffc(&i, this, c, &g, 0, 0xffff);
+                    SpawnKindFlagEffect(&i, this, c, &g, 0, 0xffff);
                 }
             }
         }
@@ -213,7 +213,7 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
             case 72:
             case 73:
                 if (vfunc_76()->y == 0) {
-                    if ((mUnk_620 & 15) == 0) {
+                    if ((mUpdateFrames & 15) == 0) {
                         if (b->x != 0 || b->z != 0) {
                             func_02042818();
                         }
@@ -261,7 +261,7 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
             }
             i.z += -(g * data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
             Unk0206a318C k;
-            func_0203ff9c(&k, this, 0x65, &i, 0, 0, 0xffff);
+            SpawnPlainEffect(&k, this, 0x65, &i, 0, 0, 0xffff);
         }
     }
 }
@@ -293,7 +293,7 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
     if (c != 0 || b != 0) {
         if (c != 0) {
             mUnk_8c |= 1;
-        } else if (mUnk_4b8->mUnk_13 == 1) {
+        } else if (mRecord->mUnk_13 == 1) {
             s32 d = GetRampedTerrainHeight(&mUnk_2fc, vfunc_76());
             s32 e = d - (vfunc_76()->y >> 9);
             if (e > 0) {
@@ -351,8 +351,8 @@ void UnkStruct_020346f0::func_0203d86c() {
     }
     if (mUnk_65d != 0) {
         if (vfunc_76()->y <= 0) {
-            if ((mUnk_620 & 31) == 0) {
-                func_02041f44(1);
+            if ((mUpdateFrames & 31) == 0) {
+                SetGroundEffect(1);
             }
             SetGroundEffectLevel(mUnk_41f);
         }
@@ -403,19 +403,19 @@ void UnkStruct_020346f0::func_0203d708(Vec3 *b) {
         }
         switch (GetIdleAction()) {
             case 8:
-                if ((mUnk_620 & 3) == 0) {
-                    func_0203d61c();
+                if ((mUpdateFrames & 3) == 0) {
+                    AdvanceFade();
                 }
                 break;
             case 9:
-                func_0203d5fc(this);
+                DecrementActionEffectTimer(this);
                 break;
         }
     }
 }
 
 void UnkStruct_020346f0::func_0203d68c() {
-    if ((mUnk_620 & 3) == 0) {
+    if ((mUpdateFrames & 3) == 0) {
         u32 b = mUnk_41f;
         switch (mUnk_680) {
             case 1:

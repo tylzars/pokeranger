@@ -4,10 +4,10 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::func_02041210() {
-    Vec3 *b = vfunc_76();
-    Vec3 *c = func_02044934();
-    Vec3 *d = vfunc_76();
-    Vec3 *e = func_02044934();
-    return func_020446f0(b->x - c->x, d->z - e->z);
+int UnkStruct_020346f0::GetPlayerDistance() {
+    Vec3 *position = vfunc_76();
+    Vec3 *player = func_02044934();
+    Vec3 *positionAgain = vfunc_76();
+    Vec3 *playerAgain = func_02044934();
+    return func_020446f0(position->x - player->x, positionAgain->z - playerAgain->z);
 }

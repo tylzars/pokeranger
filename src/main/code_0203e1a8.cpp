@@ -22,7 +22,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
         if (mUnk_5f0 != 0) {
             func_0203e130();
         }
-        if (func_0203d56c(this) == 0) {
+        if (UpdateBeforeState(this) == 0) {
             func_020b1468(&v, 0, 0, 0);
             switch (mState) {
                 case 0:
@@ -35,17 +35,17 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_0203c23c(this);
                     break;
                 case 3:
-                    if (!func_0203b884(0)) {
-                        func_020384c8(&v);
+                    if (!TryReact(0)) {
+                        AdvanceMoveState(&v);
                     }
                     break;
                 case 4:
-                    if (!func_0203b884(1)) {
+                    if (!TryReact(1)) {
                         UpdateGroundRestState(&v);
                     }
                     break;
                 case 5:
-                    if (!func_0203b884(1)) {
+                    if (!TryReact(1)) {
                         UpdateAirRestState(&v);
                     }
                     break;
@@ -63,7 +63,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_0203750c(&v);
                     break;
                 case 11:
-                    func_020384c8(&v);
+                    AdvanceMoveState(&v);
                     break;
                 case 12:
                 case 13:
@@ -105,7 +105,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_0202f814(&v);
                     break;
                 case 28:
-                    if (!func_0203b884(1)) {
+                    if (!TryReact(1)) {
                         func_020310fc(&v);
                     }
                     break;
@@ -137,7 +137,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     UpdateState37(&v);
                     break;
                 case 38:
-                    if (!func_0203b884(1)) {
+                    if (!TryReact(1)) {
                         UpdateState37(&v);
                     }
                     break;
@@ -178,8 +178,8 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_0202e9c4(&v);
                     break;
                 case 50:
-                    if (!func_0203b884(0)) {
-                        func_020384c8(&v);
+                    if (!TryReact(0)) {
+                        AdvanceMoveState(&v);
                     }
                     break;
                 case 51:
@@ -279,20 +279,20 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_020362e8(&v);
                     break;
                 case 83:
-                    if (!func_0203b884(0)) {
-                        func_020384c8(&v);
+                    if (!TryReact(0)) {
+                        AdvanceMoveState(&v);
                     }
                     break;
                 case 84:
                     func_0202ff2c(&v);
                     break;
                 case 85:
-                    if (!func_0203b884(0)) {
+                    if (!TryReact(0)) {
                         UpdateGroundRestState(&v);
                     }
                     break;
                 case 86:
-                    if (!func_0203b884(1)) {
+                    if (!TryReact(1)) {
                         UpdateAirRestState(&v);
                     }
                     break;
@@ -334,7 +334,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
                     func_0203526c(&v);
                     break;
                 case 101:
-                    func_020384c8(&v);
+                    AdvanceMoveState(&v);
                     break;
                 case 102:
                     func_02034f78(&v);

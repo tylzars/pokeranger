@@ -12,11 +12,11 @@
 #include "main/code_02067cc0.h"
 #include "main/code_0206b4ac.h"
 
-void UnkStruct_020346f0::func_0203e94c() {
+void UnkStruct_020346f0::StopEffects() {
     PolygonEffect *p;
     PolygonEffect *q;
     Unk0206a318B *r;
-    func_02042acc();
+    StopRecordEffect();
     p = mUnk_610.mEffect;
     if (!(p != NULL && mUnk_610.mId == p->mId && p->mPresent != 0)) {
         p = NULL;

@@ -16,7 +16,7 @@ int UnkStruct_020346f0::TryPickRandomTarget() {
         mTargetX = targetPos.x;
         mTargetY = targetPos.y;
         mTargetZ = targetPos.z;
-        mUnk_653 = TRUE;
+        mTargetSet = TRUE;
         mRunning = TRUE;
         return 0x32;
     }
@@ -24,28 +24,28 @@ int UnkStruct_020346f0::TryPickRandomTarget() {
 }
 
 // Enters a state picked by group number and record action; TRUE when handled.
-int UnkStruct_020346f0::func_0203f354() {
-    s32 r5 = 0;
-    u32 r6 = func_02042d08();
+int UnkStruct_020346f0::TryStartActionState() {
+    s32 state = 0;
+    u32 action = func_02042d08();
     switch (vfunc_4()) {
         case 8:
             if (mUnk_63d != 0 || mState == 0x5c) {
                 func_0202cd68(this, 6);
-                r5 = 0x5f;
+                state = 0x5f;
             }
             break;
         case 0xdb:
             if (mUnk_623 == 0) {
                 mUnk_623 = 1;
-                r5 = 0x58;
+                state = 0x58;
             }
             break;
         case 0x88:
-            mUnk_6f3 = r5;
+            mUnk_6f3 = state;
             mUnk_6f0 = func_02044ab4(0xb4) + 0xe10;
-            mUnk_704 = (mUnk_706 = r5);
+            mUnk_704 = (mUnk_706 = state);
             func_0202cd68(this, 0x89);
-            r5 = 0x60;
+            state = 0x60;
             break;
         case 0x89:
             if (mUnk_63d != 0 || mState == 0x5c) {
@@ -57,67 +57,67 @@ int UnkStruct_020346f0::func_0203f354() {
             break;
         case 0xe4:
             if (mState != 0x5c) {
-                return 1;
+                return TRUE;
             }
             break;
     }
-    if (r5 == 0) {
-        switch (r6) {
+    if (state == 0) {
+        switch (action) {
             case 0x40:
                 mRestOverrideState = 1;
-                mUnk_710 = func_02042ce8();
-                r5 = (u16) GetRestState();
+                mStateValue = func_02042ce8();
+                state = (u16) GetRestState();
                 break;
             case 0x28:
-                r5 = TryPickRandomTarget();
+                state = TryPickRandomTarget();
                 break;
             case 0x20:
                 mRepeatsEffect = 1;
-                r5 = func_0203fc18();
+                state = func_0203fc18();
                 break;
             case 0x24:
-                r5 = func_0203fc18();
-                if (r5 == 8) {
-                    r5 = 12;
+                state = func_0203fc18();
+                if (state == 8) {
+                    state = 12;
                 }
                 break;
             case 0x38:
                 if (mUnk_632 == 0 && mState != 0x34) {
-                    r5 = 0x34;
+                    state = 0x34;
                 }
                 break;
             case 0x2a:
                 mUnk_666 = 1;
                 mUnk_667 = 0;
-                mUnk_710 = func_02042ce8();
-                r5 = 0x54;
+                mStateValue = func_02042ce8();
+                state = 0x54;
                 break;
             case 0x2b:
                 mUnk_666 = 0;
                 mUnk_667 = 0;
-                mUnk_710 = func_02042ce8();
-                r5 = 0x54;
+                mStateValue = func_02042ce8();
+                state = 0x54;
                 break;
             case 0x39:
-                r5 = 0x20;
+                state = 0x20;
                 break;
             case 0x3a:
-                r5 = 0x57;
+                state = 0x57;
                 break;
             case 0x3b:
-                r5 = 0x36;
+                state = 0x36;
                 break;
             case 0x3c:
-                r5 = 0x2b;
+                state = 0x2b;
                 break;
             case 0x3d:
                 if (mState != 0x25) {
-                    r5 = 0x25;
+                    state = 0x25;
                 }
                 break;
             case 0x3f:
                 if (mState != 0xe) {
-                    r5 = mHeading;
+                    state = mHeading;
                     Vec3 *p = vfunc_76();
                     s32 x = p->x;
                     s32 y = p->y;
@@ -125,42 +125,42 @@ int UnkStruct_020346f0::func_0203f354() {
                     s32 m = GetIdleActionValue() << 9;
                     s32 t;
                     s32 u;
-                    if (r5 >= 0) {
-                        t = ((r5 << 16) / 0x6488) & 0xffff;
+                    if (state >= 0) {
+                        t = ((state << 16) / 0x6488) & 0xffff;
                         u = data_020df688[(t >> 4) * 2];
                     } else {
-                        t = ((-r5 << 16) / 0x6488) & 0xffff;
+                        t = ((-state << 16) / 0x6488) & 0xffff;
                         u = -data_020df688[(t >> 4) * 2];
                     }
                     x += -(m * u) >> 12;
-                    if (r5 < 0) {
-                        r5 = -r5;
+                    if (state < 0) {
+                        state = -state;
                     }
-                    t = ((r5 << 16) / 0x6488) & 0xffff;
+                    t = ((state << 16) / 0x6488) & 0xffff;
                     m *= data_020df688[(t >> 4) * 2 + 1];
                     z += -m >> 12;
                     mTargetX = x;
                     mTargetY = y;
                     mTargetZ = z;
-                    r5 = 0xe;
+                    state = 0xe;
                 }
                 break;
         }
     }
-    if (r5 == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
+    if (state == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
         func_0202cd68(this, 0xcf);
         mUnk_6f0 = 0x30c;
-        r5 = 0x2f;
+        state = 0x2f;
     }
-    if (r5 != 0) {
+    if (state != 0) {
         mUnk_640 = 0;
-        func_0203e94c();
+        StopEffects();
         mUnk_2b6 = 1;
-        if (r5 != 0x32) {
-            mUnk_653 = FALSE;
+        if (state != 0x32) {
+            mTargetSet = FALSE;
         }
-        SetState(r5);
-        return 1;
+        SetState(state);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

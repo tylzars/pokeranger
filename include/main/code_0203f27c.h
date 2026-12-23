@@ -44,8 +44,8 @@ struct Unk0203f27cI {
 };
 
 struct Unk0203f27cE {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
+    /* 0x00 */ u16 mEffectId;
+    /* 0x02 */ u16 mEffectDelayFrameCount;
     /* 0x04 */ u8 mEffectCountBase;
     /* 0x05 */ u8 mEffectCountRange;
     /* 0x06 */ u8 mSoundMode;
@@ -135,7 +135,7 @@ struct Unk0203f27cB {
     /* 0x05 */ signed char mUnk_05;
     /* 0x06 */ signed char mUnk_06;
     /* 0x07 */ signed char mUnk_07;
-    /* 0x08 */ u8 mUnk_08;
+    /* 0x08 */ u8 mSize;
     /* 0x09 */ s8 mUnk_09;
     /* 0x0a */ s8 mUnk_0a;
     /* 0x0b */ s8 mUnk_0b;

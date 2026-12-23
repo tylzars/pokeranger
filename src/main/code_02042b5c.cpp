@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-u8 UnkStruct_020346f0::func_02042b5c() {
-    return mUnk_4b8->mTurnsFirst;
+u8 UnkStruct_020346f0::ShouldTurnFirst() {
+    return mRecord->mTurnsFirst;
 }

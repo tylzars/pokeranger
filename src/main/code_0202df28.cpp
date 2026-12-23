@@ -124,7 +124,7 @@ s32 func_0202dfa0(UnkStruct_020346f0 *a) {
 }
 
 void func_0202df94(UnkStruct_020346f0 *a, HitArea *b) {
-    a->func_0203ea1c(b->mKindBits, (Unk020655e0 *) b);
+    a->ApplyHit(b->mKindBits, (Unk020655e0 *) b);
 }
 
 void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c) {
@@ -135,7 +135,7 @@ void func_0202df28(UnkStruct_020346f0 *a, Unk020655e0 *b, UnkStruct_020346f0 *c)
             a->mTargetX = v->x;
             a->mTargetY = v->y;
             a->mTargetZ = v->z;
-            a->mUnk_653 = 1;
+            a->mTargetSet = 1;
             a->mRunning = 1;
             a->SetState(3);
         }

@@ -58,14 +58,14 @@ extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
         p = a->vfunc_76();
         x = p->z;
         h = p->y;
-        z = a->mUnk_4b8->mUnk_24->mUnk_07;
+        z = a->mRecord->mUnk_24->mUnk_07;
         i = h + (z << 9);
         reg_G3_MTX_TRANS = p->x;
         reg_G3_MTX_TRANS = i;
         reg_G3_MTX_TRANS = x;
         reg_G3_TEXIMAGE_PARAM = 0x20000000;
-        reg_G3_POLYGON_ATTR = 0x120000c0 | ((data_020dd7cc[a->mUnk_620 & 15] * 2 + 4) << 16);
-        c = (a->mUnk_4b8->mUnk_24->mUnk_06 << 9) * a->mUnk_62e >> 12;
+        reg_G3_POLYGON_ATTR = 0x120000c0 | ((data_020dd7cc[a->mUpdateFrames & 15] * 2 + 4) << 16);
+        c = (a->mRecord->mUnk_24->mUnk_06 << 9) * a->mUnk_62e >> 12;
         d = 0;
         if (a->vfunc_36() != 0) {
             e = 0x421f;
@@ -103,8 +103,8 @@ extern "C" void func_01ffb1d4(UnkStruct_020346f0 *a) {
 
     if ((a->mUnk_418 & 0x10) != 0 && a->mUnk_632 == 0) {
         *(Unk01ffb1d4A *) &v = *(Unk01ffb1d4A *) a->vfunc_76();
-        b = a->mUnk_4b8->mUnk_24->mUnk_04;
-        c = a->mUnk_4b8->mUnk_24->mUnk_05;
+        b = a->mRecord->mUnk_24->mUnk_04;
+        c = a->mRecord->mUnk_24->mUnk_05;
         if ((u32) a->GetFacing() >= 2) {
             b = -b;
         }

@@ -5,7 +5,7 @@
 #pragma thumb on
 
 void UnkStruct_020346f0::func_0203fe28() {
-    switch (mUnk_4b8->mUnk_30->mUnk_10) {
+    switch (mRecord->mUnk_30->mUnk_10) {
         case 0:
             mUnk_4fc[0].func_v2(19);
             break;
@@ -26,7 +26,7 @@ int UnkStruct_020346f0::func_0203fdf4() {
         case 233:
         case 234:
         case 235:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }

@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02041a8c(Vec3 *b) {
-    Unk0206a318C c;
-    func_0203ff9c(&c, this, 0xe0, b, 0, 0, 0xffff);
+void UnkStruct_020346f0::func_02041a8c(Vec3 *position) {
+    Unk0206a318C effect;
+    SpawnPlainEffect(&effect, this, 0xe0, position, 0, 0, 0xffff);
 }

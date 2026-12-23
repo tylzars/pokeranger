@@ -6,7 +6,7 @@ void UnkStruct_020346f0::FaceHeading() {
     SetFacing(func_02044854(mHeading));
 }
 
-void UnkStruct_020346f0::func_02041584() {
+void UnkStruct_020346f0::SetMoveAnimation() {
     if (vfunc_7() == 212) {
         SetAnimation(13);
     } else if (mUnk_623 != 0) {

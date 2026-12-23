@@ -6,18 +6,18 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_0203bf48() {
-    u16 b = 0;
-    func_0203bb8c();
-    func_0203bb40(&b);
-    if (b == 0) {
-        b = func_0203bb90();
+void UnkStruct_020346f0::SetKind2IdleState() {
+    u16 state = 0;
+    NopPickIdleState();
+    PickRecordEffectState(&state);
+    if (state == 0) {
+        state = PickKind2IdleState();
     }
-    if (b == 0) {
-        b = 3;
+    if (state == 0) {
+        state = 3;
     }
-    if (mMoveKind == 0x23 && b == 3) {
-        b = 4;
+    if (mMoveKind == 0x23 && state == 3) {
+        state = 4;
     }
-    SetState(b);
+    SetState(state);
 }

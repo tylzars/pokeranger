@@ -7,25 +7,25 @@
 #pragma thumb on
 
 void UnkStruct_020346f0::func_02042654() {
-    Unk0206a318C b;
-    Vec3 c;
-    Vec3 d;
-    func_020b1468(&c, 0, func_02042ab4(), 7);
-    d = *vfunc_76();
-    func_0203ff9c(&b, this, 0x78, &d, 0, &c, 0xffff);
+    Unk0206a318C effect;
+    Vec3 offset;
+    Vec3 position;
+    func_020b1468(&offset, 0, GetEffectHeight(), 7);
+    position = *vfunc_76();
+    SpawnPlainEffect(&effect, this, 0x78, &position, 0, &offset, 0xffff);
 }
 
 void UnkStruct_020346f0::func_020425e0() {
-    Unk0206a318C b;
-    Vec3 c;
-    Vec3 d;
-    s32 e;
+    Unk0206a318C effect;
+    Vec3 offset;
+    Vec3 position;
+    s32 height;
     if (mUnk_626 != 0 && mUnk_65d != 0) {
-        e = func_02042a5c();
+        height = GetSizeClassExtent();
     } else {
-        e = func_02042ab4();
+        height = GetEffectHeight();
     }
-    func_020b1468(&c, 0, e, 4);
-    d = *vfunc_76();
-    func_0203ff9c(&b, this, 0x7a, &d, 0, &c, 0xffff);
+    func_020b1468(&offset, 0, height, 4);
+    position = *vfunc_76();
+    SpawnPlainEffect(&effect, this, 0x7a, &position, 0, &offset, 0xffff);
 }

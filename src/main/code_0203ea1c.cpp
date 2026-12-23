@@ -14,20 +14,20 @@
 #include "main/code_0204186c.h"
 
 // Applies the flags of an object that hit this one and enters the matching state.
-void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
-    u8 f = mUnk_66a;
-    s32 v = 0;
-    u16 g = mState;
-    s32 h1;
-    s32 h2;
-    s32 h3;
-    s32 h4;
-    s32 h5;
-    s32 h6;
-    s32 h7;
-    s32 h8;
-    s32 h9;
-    s32 h10;
+void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
+    u8 ignoreHits = mUnk_66a;
+    s32 time = 0;
+    u16 state = mState;
+    s32 time7;
+    s32 time2;
+    s32 time13;
+    s32 time6;
+    s32 time5;
+    s32 time3;
+    s32 time12;
+    s32 time9;
+    s32 time10;
+    s32 time4;
     Vec3 t1;
     Vec3 t2;
     Vec3 t3;
@@ -35,14 +35,14 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
     Vec3 t5;
     Vec3 t6;
     Vec3 t7;
-    Vec3 *w;
-    Vec3 d;
-    switch (b & 0x67ffff) {
+    Vec3 *direction;
+    Vec3 directionCopy;
+    switch (flags & 0x67ffff) {
         case 0x400: {
-            s32 h = func_0203f224(14);
-            if (f == 0 && h != 0 && g != 69) {
-                func_0203e94c();
-                mUnk_710 = h;
+            s32 time14 = GetHitTime(14);
+            if (ignoreHits == 0 && time14 != 0 && state != 69) {
+                StopEffects();
+                mStateValue = time14;
                 mUnk_2be = 0;
                 SetState(74);
             }
@@ -53,26 +53,26 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
             if (mUnk_677 != 0) {
                 break;
             }
-            h8 = func_0203f224(9);
-            if (f != 0 || h8 == 0) {
+            time9 = GetHitTime(9);
+            if (ignoreHits != 0 || time9 == 0) {
                 break;
             }
-            if (g == 57 || g == 58 || g == 69) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (state == 57 || state == 58 || state == 69) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                h8 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time9 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h8;
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            mStateValue = time9;
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
             mUnk_2be = 0;
-            StartHopHitState(c->mUnk_46);
+            StartHopHitState(source->mUnk_46);
             break;
         }
 
@@ -83,27 +83,27 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
             if (vfunc_76()->y > 0) {
                 break;
             }
-            h7 = func_0203f224(12);
-            if (f != 0 || h7 == 0) {
+            time12 = GetHitTime(12);
+            if (ignoreHits != 0 || time12 == 0) {
                 break;
             }
-            if (g == 60) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (state == 60) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                h7 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time12 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h7;
-            if (c != 0) {
-                t2 = c->mUnk_00;
+            mStateValue = time12;
+            if (source != 0) {
+                t2 = source->mUnk_00;
                 func_02041a8c(&t2);
             }
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
             mUnk_2be = 0;
             SetState(60);
@@ -117,27 +117,27 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
             if (vfunc_76()->y > 0) {
                 break;
             }
-            h6 = func_0203f224(3);
-            if (f != 0 || h6 == 0) {
+            time3 = GetHitTime(3);
+            if (ignoreHits != 0 || time3 == 0) {
                 break;
             }
-            if (g == 61) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (state == 61) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                h6 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time3 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h6;
-            if (c != 0) {
-                t3 = c->mUnk_00;
+            mStateValue = time3;
+            if (source != 0) {
+                t3 = source->mUnk_00;
                 func_02041a04(&t3);
             }
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
             mUnk_2be = 0;
             SetState(61);
@@ -145,26 +145,26 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
         }
 
         case 0x800: {
-            h5 = func_0203f224(5);
-            if (f != 0 || h5 == 0) {
+            time5 = GetHitTime(5);
+            if (ignoreHits != 0 || time5 == 0) {
                 break;
             }
-            if (g == 63) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (state == 63) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                h5 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time5 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h5;
-            if (c != 0) {
+            mStateValue = time5;
+            if (source != 0) {
                 func_020418e0(1);
             }
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
             mUnk_2be = 0;
             SetState(63);
@@ -172,27 +172,27 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
         }
 
         case 0x1000: {
-            h4 = func_0203f224(6);
-            if (f != 0 || h4 == 0) {
+            time6 = GetHitTime(6);
+            if (ignoreHits != 0 || time6 == 0) {
                 break;
             }
-            if (g == 59) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (state == 59) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                h4 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time6 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h4;
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            mStateValue = time6;
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
-            if (c != 0) {
-                w = (Vec3 *) (&c->mUnk_0c);
-                t1 = *w;
+            if (source != 0) {
+                direction = (Vec3 *) (&source->mUnk_0c);
+                t1 = *direction;
                 func_020b144c(&mUnk_6b0, &t1);
                 mUnk_2be = 0;
                 SetState(59);
@@ -201,48 +201,48 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
         }
 
         case 0x4: {
-            h9 = func_0203f224(10);
-            if (f != 0 || h9 == 0 || c == 0) {
+            time10 = GetHitTime(10);
+            if (ignoreHits != 0 || time10 == 0 || source == 0) {
                 break;
             }
-            if (GetHitEffectId(c) != 0x157) {
-                if (IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (GetHitEffectId(source) != 0x157) {
+                if (IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            if (g == 67 || g == 69) {
+            if (state == 67 || state == 69) {
                 break;
             }
-            mUnk_714 = c->mUnk_34->mUnk_2e8;
+            mUnk_714 = source->mUnk_34->mUnk_2e8;
             if (mUnk_714 >= 0x1000) {
-                func_0203e94c();
-                mUnk_710 = h9 + GetHitEffectBonus(c) / 10;
-                StopHitEffect(c);
+                StopEffects();
+                mStateValue = time10 + GetHitEffectBonus(source) / 10;
+                StopHitEffect(source);
                 mUnk_2be = 0;
                 SetState(67);
             } else {
-                RequestHitEffectFinish(c);
+                RequestHitEffectFinish(source);
             }
             break;
         }
 
         case 0x200: {
-            if (g == 68) {
+            if (state == 68) {
                 break;
             }
-            h10 = func_0203f224(4);
-            if (f != 0 || h10 == 0 || g == 69 || c == 0) {
+            time4 = GetHitTime(4);
+            if (ignoreHits != 0 || time4 == 0 || state == 69 || source == 0) {
                 break;
             }
-            func_0203e94c();
-            mUnk_710 = h10 + GetHitEffectBonus(c) / 10;
-            if (IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            StopEffects();
+            mStateValue = time4 + GetHitEffectBonus(source) / 10;
+            if (IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
-            w = (Vec3 *) (&c->mUnk_0c);
-            d = *w;
-            t5 = d;
+            direction = (Vec3 *) (&source->mUnk_0c);
+            directionCopy = *direction;
+            t5 = directionCopy;
             t4 = *func_020b1344(&t5, 0x4000);
             func_020b144c(&mUnk_6b0, &t4);
             mUnk_2be = 0;
@@ -260,25 +260,25 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
             if (vfunc_76()->y > 0) {
                 break;
             }
-            h3 = func_0203f224(13);
-            if (f != 0 || h3 == 0) {
+            time13 = GetHitTime(13);
+            if (ignoreHits != 0 || time13 == 0) {
                 break;
             }
-            if (g == 69) {
+            if (state == 69) {
                 mUnk_659 = 1;
                 break;
             }
             mUnk_659 = 1;
-            func_0203e94c();
-            if (c != 0) {
-                h3 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time13 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h3;
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            mStateValue = time13;
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
-            w = &mUnk_3b4;
-            t6 = *w;
+            direction = &mUnk_3b4;
+            t6 = *direction;
             func_020b144c(&mUnk_6b0, &t6);
             mUnk_2be = 0;
             SetState(69);
@@ -286,27 +286,27 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
         }
 
         case 0x80: {
-            h2 = func_0203f224(2);
-            if (f != 0 || h2 == 0) {
+            time2 = GetHitTime(2);
+            if (ignoreHits != 0 || time2 == 0) {
                 break;
             }
-            if (g == 64) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (state == 64) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                h2 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time2 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h2;
-            if (c != 0) {
-                t7 = c->mUnk_00;
+            mStateValue = time2;
+            if (source != 0) {
+                t7 = source->mUnk_00;
                 func_02041954(&t7);
             }
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
             mUnk_2be = 0;
             SetState(64);
@@ -314,23 +314,23 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
         }
 
         case 0x2000: {
-            h1 = func_0203f224(7);
-            if (f != 0 || h1 == 0) {
+            time7 = GetHitTime(7);
+            if (ignoreHits != 0 || time7 == 0) {
                 break;
             }
-            if (g == 62) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    RequestHitEffectFinish(c);
+            if (state == 62) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    RequestHitEffectFinish(source);
                 }
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                h1 += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time7 += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = h1;
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            mStateValue = time7;
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
             mUnk_2be = 0;
             SetState(62);
@@ -342,43 +342,43 @@ void UnkStruct_020346f0::func_0203ea1c(u32 b, Unk020655e0 *c) {
         case 0x20000:
 
         case 0x40000:
-            switch (b & 0x67ffff) {
+            switch (flags & 0x67ffff) {
                 case 8:
-                    v = func_0203f224(11);
+                    time = GetHitTime(11);
                     break;
 
                 case 0x20000:
-                    v = func_0203f224(17);
+                    time = GetHitTime(17);
                     break;
 
                 case 0x40000:
-                    v = func_0203f224(18);
+                    time = GetHitTime(18);
                     break;
             }
 
-            if (f != 0 || v == 0) {
+            if (ignoreHits != 0 || time == 0) {
                 break;
             }
-            func_0203e94c();
-            if (c != 0) {
-                v += GetHitEffectBonus(c) / 10;
+            StopEffects();
+            if (source != 0) {
+                time += GetHitEffectBonus(source) / 10;
             }
-            mUnk_710 = v;
-            if (c != 0 && IsHitEffectKept(c) == 0) {
-                RequestHitEffectFinish(c);
+            mStateValue = time;
+            if (source != 0 && IsHitEffectKept(source) == 0) {
+                RequestHitEffectFinish(source);
             }
             mUnk_2be = 0;
             SetState(71);
             break;
 
         default:
-            v = func_0203f224(0);
-            if (f != 0 || v == 0) {
-                if (c != 0 && IsHitEffectKept(c) == 0) {
-                    StopHitEffect(c);
+            time = GetHitTime(0);
+            if (ignoreHits != 0 || time == 0) {
+                if (source != 0 && IsHitEffectKept(source) == 0) {
+                    StopHitEffect(source);
                 }
-            } else if (g != 69 && g != 90) {
-                func_0203e94c();
+            } else if (state != 69 && state != 90) {
+                StopEffects();
                 mUnk_2be = 0;
                 SetState(90);
             }

@@ -24,7 +24,7 @@
 
 #pragma thumb on
 
-static inline void func_0203a91c_inline(Vec3 *position, int step, int heading) {
+static inline void RestAddHeadingStep(Vec3 *position, int step, int heading) {
     s32 trig;
     s32 index;
 
@@ -50,13 +50,13 @@ void UnkStruct_020346f0::UpdateOvershootTargetAndClearCount() {
     s32 angle;
     s32 deltaZ;
 
-    if (mKind == 2 && func_02042d58() == 48) {
+    if (mKind == 2 && GetSightAction() == 48) {
         if (func_02040868(this, &targetPos, &heading, &distance)) {
             angle = vfunc_76()->x - targetPos.x;
             deltaZ = vfunc_76()->z - targetPos.z;
             angle = func_0204487c(FX_Atan2(angle, deltaZ));
             Vec3 position = targetPos;
-            func_0203a91c_inline(&position, 0xa000, angle);
+            RestAddHeadingStep(&position, 0xa000, angle);
             mTargetX = position.x;
             mTargetY = position.y;
             mTargetZ = position.z;
@@ -75,14 +75,14 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
 
     switch (mStep) {
         case 0:
-            func_0203fe8c();
+            ResetActionFields();
             if (TryStartRestAction()) {
                 return;
             }
             if (ShouldEndRest()) {
                 minFrames = 30;
-                if (mUnk_682 < minFrames) {
-                    mUnk_682 = minFrames;
+                if (mNoActionTimer < minFrames) {
+                    mNoActionTimer = minFrames;
                 }
                 SetState(2);
                 return;
@@ -147,17 +147,17 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
             break;
         case 2:
             if (mState == 85) {
-                mUnk_61c = 1;
+                mStateTimer = 1;
             } else if (mRestOverrideState == 1) {
                 mRestOverrideState = 2;
-                mUnk_61c = mUnk_710;
+                mStateTimer = mStateValue;
             } else {
-                mUnk_61c = func_020412c0();
+                mStateTimer = GetRandomRestTime();
             }
             mStep = 3;
         case 3:
-            if (mUnk_61c == 0) {
-                if (mUnk_671 == 0) {
+            if (mStateTimer == 0) {
+                if (mHoldRest == 0) {
                     SetState(2);
                 }
             } else if (mKind == 2) {
@@ -211,7 +211,7 @@ int UnkStruct_020346f0::TryStartRestAction() {
             SetState(46);
             return TRUE;
         }
-        if (mUnk_682 == 0 && GetIdleAction() == 19) {
+        if (mNoActionTimer == 0 && GetIdleAction() == 19) {
             roll = func_02044ab4(100);
             if (roll < GetIdleActionChance()) {
                 SetState(46);
@@ -229,11 +229,11 @@ void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
 
     switch (mStep) {
         case 0:
-            func_0203fe8c();
+            ResetActionFields();
             if (ShouldEndRest()) {
                 limit = 30;
-                if (mUnk_682 < limit) {
-                    mUnk_682 = limit;
+                if (mNoActionTimer < limit) {
+                    mNoActionTimer = limit;
                 }
                 SetState(2);
                 break;
@@ -244,12 +244,12 @@ void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
                 SetAnimation(12);
             }
             if (mState == 86) {
-                mUnk_61c = 1;
+                mStateTimer = 1;
             } else if (mRestOverrideState == 1) {
                 mRestOverrideState = 2;
-                mUnk_61c = mUnk_710;
+                mStateTimer = mStateValue;
             } else {
-                mUnk_61c = func_020412c0();
+                mStateTimer = GetRandomRestTime();
             }
             mUnk_61e = 0;
             mTurnHeading = mHeading;
@@ -272,13 +272,13 @@ void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
                 TurnTowardPlayer();
                 break;
             }
-            if (mUnk_61c == 0 && mUnk_671 == 0) {
+            if (mStateTimer == 0 && mHoldRest == 0) {
                 SetState(2);
             }
-            if (mUnk_655 == 0) {
+            if (mNoticedPlayer == 0) {
                 if (mMoveKind != 2 && mMoveKind != 18 && mMoveKind != 19) {
                     limit = 45;
-                    if (mUnk_61c > limit) {
+                    if (mStateTimer > limit) {
                         mUnk_61e = mUnk_61e + 1;
                         if (mUnk_61e > 20) {
                             if (func_02044ab4(20) == 0) {

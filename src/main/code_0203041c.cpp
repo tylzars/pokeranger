@@ -71,11 +71,11 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *step) {
             }
             break;
         case 2:
-            mUnk_61c = func_02044ab4(120) + 180;
+            mStateTimer = func_02044ab4(120) + 180;
             mStep = 3;
             break;
         case 3:
-            if (mUnk_61c == 0) {
+            if (mStateTimer == 0) {
                 if (mUnk_4e8) {
                     SetAnimation(11);
                     mStep = 4;
@@ -91,8 +91,8 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *step) {
             break;
         case 10:
             func_0203fe78();
-            if ((s32) mUnk_682 < 240) {
-                mUnk_682 = 240;
+            if ((s32) mNoActionTimer < 240) {
+                mNoActionTimer = 240;
             }
             SetState(2);
             break;
@@ -117,12 +117,12 @@ void UnkStruct_020346f0::UpdateGrowState(Vec3 *step) {
             }
             mGrown = 1;
             SetAnimation(3);
-            mUnk_710 = GetNextGrowSize(x);
+            mStateValue = GetNextGrowSize(x);
             mStep = 1;
             break;
         case 1:
             if (mUnk_66c) {
-                if (mUnk_620 & 2) {
+                if (mUpdateFrames & 2) {
                     x += 0x8000;
                 } else {
                     y += 0x8000;
@@ -131,9 +131,9 @@ void UnkStruct_020346f0::UpdateGrowState(Vec3 *step) {
                 x += 0x1000;
                 y += 0x1000;
             }
-            if (x >= mUnk_710) {
-                x = mUnk_710;
-                y = mUnk_710;
+            if (x >= mStateValue) {
+                x = mStateValue;
+                y = mStateValue;
                 SetState(2);
             }
             mUnk_78.x = x;
@@ -178,7 +178,7 @@ void UnkStruct_020346f0::UpdateShrinkBack() {
             s32 z = size->z;
             if (x > 0x10000) {
                 if (mUnk_66c) {
-                    if (mUnk_620 & 2) {
+                    if (mUpdateFrames & 2) {
                         x -= 0x2000;
                     } else {
                         y -= 0x2000;
@@ -218,7 +218,7 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
                 Vec3 c = GetFacingPointOffset(GetFacing());
                 c.z = 0;
                 c.x = 0;
-                func_0203ffe0(&e, this, r, &a, &b, &c, 0xffff);
+                SpawnKindFlagOffsetEffect(&e, this, r, &a, &b, &c, 0xffff);
             }
             if (mKind == 0) {
                 Vec3 n;
@@ -233,7 +233,7 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
                 mUnk_6a4.z = n.z;
                 mUnk_6a0 = 0x1000;
             } else if (mKind == 2) {
-                mUnk_6a0 = mUnk_4b8->mUnk_28->mUnk_07;
+                mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
             }
             mUnk_2be = 2;
             mStep = 1;
@@ -241,8 +241,8 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
         }
         case 1:
             if (func_020020d4(mUnk_2a8, mUnk_38)) {
-                if ((s32) mUnk_682 < 240) {
-                    mUnk_682 = 240;
+                if ((s32) mNoActionTimer < 240) {
+                    mNoActionTimer = 240;
                 }
                 mUnk_2be = 0;
                 SetState(2);
@@ -263,7 +263,7 @@ void UnkStruct_020346f0::UpdateActionEffectState(Vec3 *step) {
     v.x = p->x;
     v.y = p->y;
     v.z = p->z;
-    func_0203fffc(&e, this, r, &v, &z, 0xffff);
+    SpawnKindFlagEffect(&e, this, r, &v, &z, 0xffff);
     SetState(2);
 }
 
@@ -273,7 +273,7 @@ void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *step) {
             SetAnimation(3);
             func_02042e7c();
             func_020426a4();
-            mUnk_61c = 180;
+            mStateTimer = 180;
             mStep = 1;
             break;
         case 1: {
@@ -287,17 +287,17 @@ void UnkStruct_020346f0::UpdateRunAheadState(Vec3 *step) {
             mTargetX = w.x;
             mTargetY = w.y;
             mTargetZ = w.z;
-            if ((mUnk_620 & 0x3f) == 0) {
+            if ((mUpdateFrames & 0x3f) == 0) {
                 Unk0206a318C z;
                 z.mUnk_00 = 0;
                 z.mUnk_04 = 0;
                 SpawnRecordEffect(&z, GetFacing(), 0, 0);
             }
             AdvanceMove(step, GetRunSpeed());
-            if (mUnk_61c == 0) {
-                int r = func_02042b8c();
-                if (mUnk_682 < r) {
-                    mUnk_682 = r;
+            if (mStateTimer == 0) {
+                int r = GetNoActionTime();
+                if (mNoActionTimer < r) {
+                    mNoActionTimer = r;
                 }
                 SetState(2);
             }
@@ -315,8 +315,8 @@ void UnkStruct_020346f0::UpdateState37(Vec3 *step) {
             break;
         case 1:
             if (func_020020d4(mUnk_2a8, mUnk_38)) {
-                if ((s32) mUnk_682 < 60) {
-                    mUnk_682 = 60;
+                if ((s32) mNoActionTimer < 60) {
+                    mNoActionTimer = 60;
                 }
                 SetState(2);
             }
@@ -334,7 +334,7 @@ void UnkStruct_020346f0::UpdateState39(Vec3 *step) {
             func_020426a4();
             w = func_020447c0(mHeading);
             Vec3 u = GetFacingPointPosition(GetFacing());
-            func_0203fffc(&e, this, GetIdleActionValue(), &u, &w, 0xffff);
+            SpawnKindFlagEffect(&e, this, GetIdleActionValue(), &u, &w, 0xffff);
             mStep = 1;
             break;
         }
@@ -399,9 +399,9 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *step) {
                 SetAnimation(9);
                 mStep = 4;
             } else {
-                int r = func_02042b8c();
-                if (mUnk_682 < r) {
-                    mUnk_682 = r;
+                int r = GetNoActionTime();
+                if (mNoActionTimer < r) {
+                    mNoActionTimer = r;
                 }
                 SetAnimation(0);
                 SetState(2);
@@ -410,9 +410,9 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *step) {
         }
         case 4:
             if (func_020020d4(mUnk_2a8, mUnk_38)) {
-                int r = func_02042b8c();
-                if (mUnk_682 < r) {
-                    mUnk_682 = r;
+                int r = GetNoActionTime();
+                if (mNoActionTimer < r) {
+                    mNoActionTimer = r;
                 }
                 SetAnimation(0);
                 SetState(2);
@@ -456,12 +456,12 @@ void UnkStruct_020346f0::UpdateState41(Vec3 *step) {
                 mStep = 1;
             } else {
                 TurnTowardHeading(func_02044844(0));
-                func_02041584();
+                SetMoveAnimation();
             }
             break;
         case 1:
             if (func_020020d4(mUnk_2a8, mUnk_38)) {
-                u16 v = mUnk_4b8->mUnk_14;
+                u16 v = mRecord->mUnk_14;
                 if (v != 0) {
                     func_020400c8(this, v, vfunc_76());
                     func_0203e924();
@@ -475,8 +475,8 @@ void UnkStruct_020346f0::UpdateState41(Vec3 *step) {
 
 void UnkStruct_020346f0::UpdateState42(Vec3 *step) {
     if (func_020020d4(mUnk_2a8, mUnk_38)) {
-        if ((s32) mUnk_682 < 240) {
-            mUnk_682 = 240;
+        if ((s32) mNoActionTimer < 240) {
+            mNoActionTimer = 240;
         }
         SetAnimation(0);
         SetState(2);
@@ -485,40 +485,40 @@ void UnkStruct_020346f0::UpdateState42(Vec3 *step) {
 
 void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
     if (mUnk_66f) {
-        if (IsCharacterHandleValid(&mUnk_608)) {
-            (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL)->func_02043ba8();
+        if (IsCharacterHandleValid(&mOtherObject)) {
+            (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->func_02043ba8();
         }
-        SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
+        SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
     }
-    if (IsCharacterHandleValid(&mUnk_608) == 0) {
-        SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
-        if ((s32) mUnk_682 < 240) {
-            mUnk_682 = 240;
+    if (IsCharacterHandleValid(&mOtherObject) == 0) {
+        SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
+        if ((s32) mNoActionTimer < 240) {
+            mNoActionTimer = 240;
         }
         SetState(2);
         return;
     }
     switch (mStep) {
         case 0:
-            func_02041584();
+            SetMoveAnimation();
             ResetMoveState();
             mStep = 1;
             break;
         case 1: {
-            UnkStruct_020346f0 *q = IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL;
+            UnkStruct_020346f0 *q = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
             if (q->mUnk_65c) {
-                SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
+                SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
                 return;
             }
-            Vec3 *v = GetCharacterHandlePosition((Unk02003260G *) &mUnk_608);
+            Vec3 *v = GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
             mTargetX = v->x;
             mTargetY = v->y;
             mTargetZ = v->z;
-            if (GetTargetDistance() < (mUnk_4b8->mBodyRadius << 9) + 0x1000) {
-                (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL)->func_02043c00((Unk02003260A *) this);
+            if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
+                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->func_02043c00((Unk02003260A *) this);
                 SetAnimation(3);
                 func_02042e7c();
-                mUnk_61c = 300;
+                mStateTimer = 300;
                 mStep = 2;
             } else {
                 AdvanceMove(step, GetRunSpeed());
@@ -526,13 +526,13 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
             break;
         }
         case 2:
-            if (mUnk_61c == 0) {
+            if (mStateTimer == 0) {
                 mStep = 3;
             }
             break;
         case 3:
-            if (IsCharacterHandleValid(&mUnk_608)) {
-                Vec3 *v = GetCharacterHandlePosition((Unk02003260G *) &mUnk_608);
+            if (IsCharacterHandleValid(&mOtherObject)) {
+                Vec3 *v = GetCharacterHandlePosition((Unk02003260G *) &mOtherObject);
                 s32 y = v->y;
                 s32 z = v->z;
                 s32 x = v->x;
@@ -540,12 +540,12 @@ void UnkStruct_020346f0::UpdateFollowerTargetState(Vec3 *step) {
                 mTargetY = y;
                 mTargetZ = z + 0x1000;
                 if (AdvanceMove(step, GetRunSpeed())) {
-                    UnkStruct_020346f0 *q = IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL;
+                    UnkStruct_020346f0 *q = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
                     UnkStruct_020f18c8 *o = data_020f18c8;
                     o->vfunc_31(vfunc_13(), this, q);
                     PlayWazaSound(gWazaSound, 0x2056);
-                    (IsCharacterHandleValid(&mUnk_608) ? mUnk_608 : NULL)->func_02043bcc(0);
-                    SetCharacterHandle((Unk02003260G *) &mUnk_608, 0);
+                    (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->func_02043bcc(0);
+                    SetCharacterHandle((Unk02003260G *) &mOtherObject, 0);
                     func_02043a2c();
                 }
             }

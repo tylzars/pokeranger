@@ -2583,7 +2583,7 @@ void func_0204cd5c(MapSnatch *a) {
         while (p != NULL) {
             if (p->mKind != 3) {
                 if ((p->mUnk_418 & 0x10) != 0) {
-                    p->func_020429b8(a->mUnk_1cb4);
+                    p->SpawnRateEffect(a->mUnk_1cb4);
                 }
             }
             p = p->mUnk_490;

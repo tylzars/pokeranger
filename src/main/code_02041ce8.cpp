@@ -14,10 +14,10 @@ void UnkStruct_020346f0::func_02041ce8() {
     func_020b1468(&b, 0, 0, 8);
     c = *vfunc_76();
     if (IsLargeSize() != 0) {
-        func_0203ff9c(&d, this, 0x138, &c, 0, &b, 0xffff);
+        SpawnPlainEffect(&d, this, 0x138, &c, 0, &b, 0xffff);
     } else if (IsSmallSize() != 0) {
-        func_0203ff9c(&e, this, 0x136, &c, 0, &b, 0xffff);
+        SpawnPlainEffect(&e, this, 0x136, &c, 0, &b, 0xffff);
     } else {
-        func_0203ff9c(&f, this, 0x137, &c, 0, &b, 0xffff);
+        SpawnPlainEffect(&f, this, 0x137, &c, 0, &b, 0xffff);
     }
 }

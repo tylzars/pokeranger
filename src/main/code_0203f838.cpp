@@ -20,7 +20,7 @@
 
 #pragma thumb on
 
-int UnkStruct_020346f0::func_0203fc7c() {
+int UnkStruct_020346f0::GetUnreactingRestState() {
     switch (mMoveKind) {
         case 15:
         case 17:
@@ -66,127 +66,127 @@ int UnkStruct_020346f0::func_0203fc18() {
 void UnkStruct_020346f0::func_0203fbd8() {
     mUnk_636 = 1;
     func_02042e3c(0);
-    func_02042acc();
-    func_0203e94c();
+    StopRecordEffect();
+    StopEffects();
     StopFollowEffectsByOwner(&mUnk_2f8->mUnk_19b0, this);
     SetState(0x5c);
 }
 
 void UnkStruct_020346f0::func_0203fb9c() {
-    mUnk_62c = mUnk_4b8->mUnk_24->mUnk_09;
+    mUnk_62c = mRecord->mUnk_24->mUnk_09;
     mUnk_2b6 = 1;
-    if (func_0203f354() == 0) {
-        func_0203e94c();
+    if (TryStartActionState() == 0) {
+        StopEffects();
         SetState(0x59);
     }
 }
 
 int UnkStruct_020346f0::StartRunToViewEdge() {
-    Vec3 w;
-    s32 i;
-    s32 j;
-    s32 r5;
+    Vec3 seenPos;
+    s32 angle;
+    s32 distance;
+    s32 side;
     if (mKind == 2) {
-        if (func_02040868(this, &w, &i, &j) != 0) {
-            r5 = func_02044854(i);
-            switch (r5) {
+        if (func_02040868(this, &seenPos, &angle, &distance) != 0) {
+            side = func_02044854(angle);
+            switch (side) {
                 case 0:
-                    r5 = func_02044ab4(2) == 0 ? 2 : 1;
+                    side = func_02044ab4(2) == 0 ? 2 : 1;
                     break;
                 case 1:
-                    r5 = func_02044ab4(2) == 0 ? 3 : 1;
+                    side = func_02044ab4(2) == 0 ? 3 : 1;
                     break;
                 case 2:
-                    r5 = func_02044ab4(2) == 0 ? 3 : 0;
+                    side = func_02044ab4(2) == 0 ? 3 : 0;
                     break;
                 case 3:
-                    r5 = func_02044ab4(2) == 0 ? 2 : 0;
+                    side = func_02044ab4(2) == 0 ? 2 : 0;
                     break;
             }
         } else {
-            r5 = func_02044ab4(4);
+            side = func_02044ab4(4);
         }
     } else {
-        r5 = func_02044ab4(4);
+        side = func_02044ab4(4);
     }
-    Vec3 v = func_0205683c(&mUnk_2f8);
-    s32 r6 = 16 - mUnk_710;
-    s32 k = 0x100 - r6;
-    s32 r7 = 0xc0 - r6;
-    switch (r5) {
+    Vec3 target = func_0205683c(&mUnk_2f8);
+    s32 margin = 16 - mStateValue;
+    s32 width = 0x100 - margin;
+    s32 height = 0xc0 - margin;
+    switch (side) {
         case 0:
-            v.x += r6 << 9;
-            v.z += func_02044ab4(r7) << 9;
+            target.x += margin << 9;
+            target.z += func_02044ab4(height) << 9;
             break;
         case 1:
-            v.x += k << 9;
-            v.z += func_02044ab4(r7) << 9;
+            target.x += width << 9;
+            target.z += func_02044ab4(height) << 9;
             break;
         case 2:
-            v.x += func_02044ab4(k) << 9;
-            v.z += r6 << 9;
+            target.x += func_02044ab4(width) << 9;
+            target.z += margin << 9;
             break;
         default:
-            v.x += func_02044ab4(k) << 9;
-            v.z += r7 << 9;
+            target.x += func_02044ab4(width) << 9;
+            target.z += height << 9;
             break;
     }
     if (mUnk_623 != 0) {
-        v.z += GetRandomHeight();
+        target.z += GetRandomHeight();
     }
-    mTargetX = v.x;
-    mTargetY = v.y;
-    mTargetZ = v.z;
-    mUnk_653 = 1;
-    mRunning = 1;
-    if ((s32) mUnk_682 < 60) {
-        mUnk_682 = 60;
+    mTargetX = target.x;
+    mTargetY = target.y;
+    mTargetZ = target.z;
+    mTargetSet = TRUE;
+    mRunning = TRUE;
+    if ((s32) mNoActionTimer < 60) {
+        mNoActionTimer = 60;
     }
     SetState(0x53);
     return 1;
 }
 
-int UnkStruct_020346f0::func_0203f9d0() {
+int UnkStruct_020346f0::PickFollowerTargetState() {
     if (mState != 0x4b) {
-        UnkStruct_020346f0 *p = func_0203f908();
-        if (p != 0) {
-            SetCharacterHandle((Unk02003260G *) &mUnk_608, (Unk02003260A *) p);
+        UnkStruct_020346f0 *follower = FindNearestFollower();
+        if (follower != NULL) {
+            SetCharacterHandle((Unk02003260G *) &mOtherObject, (Unk02003260A *) follower);
             return 0x4b;
         }
     }
     return 0;
 }
 
-UnkStruct_020346f0 *UnkStruct_020346f0::func_0203f908() {
-    UnkStruct_020346f0 *r7 = 0;
-    s32 r6 = 0x7fffffff;
-    UnkStruct_020346f0 *p = mUnk_48c->mFirst;
-    while (p != 0) {
-        if (p != this && (p->mUnk_418 & 0x10) != 0 && p->mKind == 1) {
-            void *d = data_020f398c;
-            if (func_0202c42c(d, p->vfunc_4()) == 0) {
+UnkStruct_020346f0 *UnkStruct_020346f0::FindNearestFollower() {
+    UnkStruct_020346f0 *nearest = NULL;
+    s32 bestDistance = 0x7fffffff;
+    UnkStruct_020346f0 *other = mUnk_48c->mFirst;
+    while (other != NULL) {
+        if (other != this && (other->mUnk_418 & 0x10) != 0 && other->mKind == 1) {
+            void *table = data_020f398c;
+            if (func_0202c42c(table, other->vfunc_4()) == 0) {
                 Vec3 *v1 = vfunc_76();
-                Vec3 *v2 = p->vfunc_76();
+                Vec3 *v2 = other->vfunc_76();
                 Vec3 *v3 = vfunc_76();
-                Vec3 *v4 = p->vfunc_76();
-                s32 r = func_020446f0(v1->x - v2->x, v3->z - v4->z);
-                if (r < r6) {
-                    r7 = p;
-                    r6 = r;
+                Vec3 *v4 = other->vfunc_76();
+                s32 distance = func_020446f0(v1->x - v2->x, v3->z - v4->z);
+                if (distance < bestDistance) {
+                    nearest = other;
+                    bestDistance = distance;
                 }
             }
         }
-        p = p->mUnk_490;
+        other = other->mUnk_490;
     }
-    if (r6 > func_02043d44()) {
-        r7 = 0;
+    if (bestDistance > func_02043d44()) {
+        nearest = NULL;
     }
-    return r7;
+    return nearest;
 }
 
 void UnkStruct_020346f0::func_0203f858(UnkStruct_020346f0 *b) {
     mUnk_632 = 1;
-    SetCharacterHandle((Unk02003260G *) &mUnk_608, (Unk02003260A *) b);
+    SetCharacterHandle((Unk02003260G *) &mOtherObject, (Unk02003260A *) b);
     if (vfunc_7() == 0x83) {
         mUnk_630 = 0x1770;
     } else {
@@ -208,7 +208,7 @@ void UnkStruct_020346f0::func_0203f858(UnkStruct_020346f0 *b) {
 s32 Yakumono::func_02002394() {
     Unk02092d04I *p = mUnk_494;
     int r;
-    if (p != 0) {
+    if (p != NULL) {
         r = p->mUnk_15;
     } else {
         r = 0;

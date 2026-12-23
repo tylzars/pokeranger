@@ -11,7 +11,7 @@ void UnkStruct_020346f0::func_02042e3c(int enable) {
 }
 
 int UnkStruct_020346f0::IsSmallSize() {
-    s32 size = mUnk_4b8->mUnk_08;
+    s32 size = mRecord->mSize;
     if (size < 12) {
         return TRUE;
     }
@@ -19,7 +19,7 @@ int UnkStruct_020346f0::IsSmallSize() {
 }
 
 int UnkStruct_020346f0::IsLargeSize() {
-    s32 size = mUnk_4b8->mUnk_08;
+    s32 size = mRecord->mSize;
     if (size >= 18) {
         return TRUE;
     }
@@ -29,9 +29,9 @@ int UnkStruct_020346f0::IsLargeSize() {
 u8 UnkStruct_020346f0::GetIdleAction() {
     s32 kind = mKind;
     if (kind == 0) {
-        return mUnk_4b8->mUnk_2c->mIdleAction;
+        return mRecord->mUnk_2c->mIdleAction;
     } else if (kind == 2) {
-        return mUnk_4b8->mUnk_30->mIdleAction;
+        return mRecord->mUnk_30->mIdleAction;
     }
     return 0;
 }
@@ -39,9 +39,9 @@ u8 UnkStruct_020346f0::GetIdleAction() {
 u8 UnkStruct_020346f0::GetIdleActionChance() {
     s32 kind = mKind;
     if (kind == 0) {
-        return mUnk_4b8->mUnk_2c->mIdleActionChance;
+        return mRecord->mUnk_2c->mIdleActionChance;
     } else if (kind == 2) {
-        return mUnk_4b8->mUnk_30->mIdleActionChance;
+        return mRecord->mUnk_30->mIdleActionChance;
     }
     return 0;
 }
@@ -49,9 +49,9 @@ u8 UnkStruct_020346f0::GetIdleActionChance() {
 s16 UnkStruct_020346f0::GetIdleActionValue() {
     s32 kind = mKind;
     if (kind == 0) {
-        return mUnk_4b8->mUnk_2c->mIdleActionValue;
+        return mRecord->mUnk_2c->mIdleActionValue;
     } else if (kind == 2) {
-        return mUnk_4b8->mUnk_30->mIdleActionValue;
+        return mRecord->mUnk_30->mIdleActionValue;
     }
     return 0;
 }

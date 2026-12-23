@@ -14,30 +14,31 @@ void UnkStruct_020346f0::func_0203e924() {
     mUnk_418 |= 4;
 }
 
-int UnkStruct_020346f0::func_0203e81c() {
-    UnkStruct_020346f0 *b = 0;
-    s32 c = 0x7fffffff;
-    for (UnkStruct_020346f0 *d = mUnk_48c->mFirst; d != 0; d = d->mUnk_490) {
-        if (d != this && (d->mUnk_418 & 0x10) && d->mKind == 2 && d->mUnk_632 == 0 && d->mUnk_633 == 0) {
-            if (vfunc_4() != d->vfunc_4()) {
+int UnkStruct_020346f0::PickOtherInSightState() {
+    UnkStruct_020346f0 *best = NULL;
+    s32 bestDistance = 0x7fffffff;
+    for (UnkStruct_020346f0 *other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+        if (other != this && (other->mUnk_418 & 0x10) && other->mKind == 2 && other->mUnk_632 == 0 &&
+            other->mUnk_633 == 0) {
+            if (vfunc_4() != other->vfunc_4()) {
                 Vec3 *e = vfunc_76();
-                Vec3 *f = d->vfunc_76();
+                Vec3 *f = other->vfunc_76();
                 s32 g = e->x - f->x;
                 e = vfunc_76();
-                f = d->vfunc_76();
+                f = other->vfunc_76();
                 s32 h = e->z - f->z;
-                s32 i = func_020446f0(g, h);
-                if (i < func_02043d44() && i < c) {
+                s32 distance = func_020446f0(g, h);
+                if (distance < func_02043d44() && distance < bestDistance) {
                     if (IsHeadingInView(func_0204487c(FX_Atan2(g, h))) != 0) {
-                        b = d;
-                        c = i;
+                        best = other;
+                        bestDistance = distance;
                     }
                 }
             }
         }
     }
-    if (b != 0) {
-        SetCharacterHandle((Unk02003260G *) &mUnk_608, (Unk02003260A *) b);
+    if (best != NULL) {
+        SetCharacterHandle((Unk02003260G *) &mOtherObject, (Unk02003260A *) best);
         return 55;
     }
     return 0;

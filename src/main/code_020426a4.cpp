@@ -6,10 +6,10 @@
 #pragma thumb on
 
 void UnkStruct_020346f0::func_020426a4() {
-    Unk0206a318C b;
-    Vec3 c;
-    Vec3 d;
-    func_020b1468(&c, 0, func_02042ab4(), 10);
-    d = *vfunc_76();
-    func_0203ff9c(&b, this, 0x7f, &d, 0, &c, 0xffff);
+    Unk0206a318C effect;
+    Vec3 offset;
+    Vec3 position;
+    func_020b1468(&offset, 0, GetEffectHeight(), 10);
+    position = *vfunc_76();
+    SpawnPlainEffect(&effect, this, 0x7f, &position, 0, &offset, 0xffff);
 }

@@ -4,24 +4,24 @@
 #include "main/code_02016f20.h"
 
 // State time for one hit type, scaled by this object's rate for it; 0 for no effect.
-s32 UnkStruct_020346f0::func_0203f224(u32 b) {
-    s32 r = func_0203f27c(b);
-    u32 v;
-    if (r == 0) {
+s32 UnkStruct_020346f0::GetHitTime(u32 type) {
+    s32 time = GetHitRate(type);
+    u32 base;
+    if (time == 0) {
         return 0;
     }
     enum Unk0203f224A { Unk0203f224A_0 };
-    Unk0203f224A k = (Unk0203f224A) mUnk_4b8->mUnk_02;
-    v = (data_020f398c->mUnk_08 + k)[b * 20];
-    if (v == 0) {
+    Unk0203f224A k = (Unk0203f224A) mRecord->mUnk_02;
+    base = (data_020f398c->mUnk_08 + k)[type * 20];
+    if (base == 0) {
         return 0;
     }
-    r = FX_DivS32(v * r, 100);
-    if (b != 1) {
-        r *= 10;
+    time = FX_DivS32(base * time, 100);
+    if (type != 1) {
+        time *= 10;
     }
-    if (r == 0) {
-        r = 1;
+    if (time == 0) {
+        time = 1;
     }
-    return r;
+    return time;
 }

@@ -26,7 +26,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
     Vec3 *target;
     switch (mStep) {
         case 0:
-            func_02042794();
+            SpawnNoticeEffect();
             if (mKind == 0) {
 
                 s16 *sineTable = data_020df688;
@@ -107,7 +107,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                     return;
                 }
             }
-            func_02041584();
+            SetMoveAnimation();
             mTurnHeading = GetTargetHeading();
             mUnk_2b6 = 2;
             mRunning = TRUE;
@@ -131,7 +131,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                 angle = -angle;
             }
             if (angle < 0x648) {
-                mUnk_61c = 60;
+                mStateTimer = 60;
                 mStep = 2;
             }
             break;
@@ -145,7 +145,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             if (AdvanceMove(move, GetRunSpeed()) != 0 || i != 0) {
                 mTurnHeading = func_0204487c(mTurnHeading + 0x3244);
                 mStep = 3;
-            } else if (mUnk_61c == 0) {
+            } else if (mStateTimer == 0) {
                 if (mUnk_623 != 0 || vfunc_76()->y == 0) {
                     mTurnHeading = func_0204487c(mTurnHeading + 0x3244);
                     mStep = 3;
@@ -190,7 +190,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             }
             break;
     }
-    if (mUnk_666 != 0 && (mUnk_620 & 0x1f) == 0 && mUnk_65d == 0) {
+    if (mUnk_666 != 0 && (mUpdateFrames & 0x1f) == 0 && mUnk_65d == 0) {
         func_020425e0();
     }
 }

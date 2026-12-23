@@ -5,20 +5,20 @@
 
 #pragma thumb on
 
-void UnkStruct_020346f0::func_02042acc() {
+void UnkStruct_020346f0::StopRecordEffect() {
     vfunc_7();
-    if (func_0206efd8(&mUnk_564)) {
-        u16 r = mUnk_4b8->mUnk_28->mUnk_00;
+    if (func_0206efd8(&mRecordEffect)) {
+        u16 r = mRecord->mUnk_28->mEffectId;
         RemoveEffectEmittersByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), r, (s32) this);
         if (r == 0x18e) {
             RemoveEffectEmittersByIdOwner((Unk020698d4 *) ((u8 *) mUnk_2f8 + 0x19b0), 0x18f, (s32) this);
         }
     }
     Unk0206a318B *p = NULL;
-    mUnk_564.mUnk_00 = p;
+    mRecordEffect.mUnk_00 = p;
     if (p != NULL) {
-        mUnk_564.mUnk_04 = p->mUnk_4c;
+        mRecordEffect.mUnk_04 = p->mUnk_4c;
     } else {
-        mUnk_564.mUnk_04 = 0;
+        mRecordEffect.mUnk_04 = 0;
     }
 }

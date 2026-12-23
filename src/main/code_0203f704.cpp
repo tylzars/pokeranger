@@ -6,56 +6,56 @@
 #pragma thumb on
 
 u16 UnkStruct_020346f0::PickOtherAsTarget() {
-    UnkStruct_020346f0 *v1[10];
-    s32 n;
-    s32 v2;
-    s32 d;
-    u32 k;
-    UnkStruct_020346f0 *q;
-    UnkStruct_020346f0 *p;
+    UnkStruct_020346f0 *candidates[10];
+    s32 count;
+    s32 maxDistance;
+    s32 distance;
+    u32 infoKind;
+    UnkStruct_020346f0 *info;
+    UnkStruct_020346f0 *other;
     Vec3 *r;
     Vec3 *s;
 
     if (func_02044ab4(100) < 50) {
-        v2 = 9999;
+        maxDistance = 9999;
         if (mKind == 0) {
-            v2 = GetHomeAreaExtent();
+            maxDistance = GetHomeAreaExtent();
         }
-        n = 0;
-        p = mUnk_2f8->mUnk_19a0;
-        for (; p != 0; p = p->mUnk_488) {
-            q = p->mUnk_494;
-            if (q != 0) {
-                k = q->mUnk_15;
+        count = 0;
+        other = mUnk_2f8->mUnk_19a0;
+        for (; other != NULL; other = other->mUnk_488) {
+            info = other->mUnk_494;
+            if (info != NULL) {
+                infoKind = info->mUnk_15;
             } else {
-                k = 0;
+                infoKind = 0;
             }
-            if (k == 2) {
-                r = p->vfunc_76();
-                s = p->vfunc_76();
-                d = func_020446f0(r->x - mHomePosition.x, s->z - mHomePosition.z);
-                if (d > func_02043d84() && d < v2) {
-                    v1[n++] = p;
-                    if (n >= 10) {
+            if (infoKind == 2) {
+                r = other->vfunc_76();
+                s = other->vfunc_76();
+                distance = func_020446f0(r->x - mHomePosition.x, s->z - mHomePosition.z);
+                if (distance > func_02043d84() && distance < maxDistance) {
+                    candidates[count++] = other;
+                    if (count >= 10) {
                         break;
                     }
                 }
             }
         }
-        if (n > 0) {
-            p = v1[func_02044ab4(n)];
-            if (p->vfunc_41()) {
-                const Vec3 &w = p->vfunc_42();
-                mTargetX = w.x;
-                mTargetY = w.y;
-                mTargetZ = w.z;
+        if (count > 0) {
+            other = candidates[func_02044ab4(count)];
+            if (other->vfunc_41()) {
+                const Vec3 &target = other->vfunc_42();
+                mTargetX = target.x;
+                mTargetY = target.y;
+                mTargetZ = target.z;
             } else {
-                r = p->vfunc_76();
+                r = other->vfunc_76();
                 mTargetX = r->x;
                 mTargetY = r->y;
                 mTargetZ = r->z;
             }
-            mUnk_653 = 1;
+            mTargetSet = TRUE;
             return 3;
         }
     }

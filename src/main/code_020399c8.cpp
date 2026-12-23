@@ -16,7 +16,7 @@
 #pragma thumb on
 
 // Height and ground distance run out together.
-u16 UnkStruct_020346f0::func_020399c8(Vec3 *move, s32 speed) {
+u16 UnkStruct_020346f0::AdvanceGlideMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
     s32 e;
@@ -24,7 +24,7 @@ u16 UnkStruct_020346f0::func_020399c8(Vec3 *move, s32 speed) {
     mTargetHeading = GetTargetHeading();
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
-            mUnk_6da = 0;
+            mMoveEffectFrames = 0;
             mMoveStarting = 0;
             if (mState == 22) {
                 mTargetHeight = 0;
@@ -39,7 +39,7 @@ u16 UnkStruct_020346f0::func_020399c8(Vec3 *move, s32 speed) {
                 }
             }
             if (mState == 11) {
-                func_0203a54c();
+                SetState11Animation();
             } else if (GetAnimation() != 13) {
                 if (mUnk_4f8) {
                     SetAnimation(15);
@@ -54,13 +54,13 @@ u16 UnkStruct_020346f0::func_020399c8(Vec3 *move, s32 speed) {
     }
     if (func_020020d4(&mUnk_2a8, mUnk_38)) {
         if (mState == 11) {
-            func_0203a54c();
-            mUnk_6da = 0;
+            SetState11Animation();
+            mMoveEffectFrames = 0;
         } else if (GetAnimation() == 15) {
             SetAnimation(13);
         }
     }
-    func_0203a4dc();
+    UpdateMoveEffect();
     e = FX_DivS32(distance, speed);
     if (e < 1) {
         e = 1;

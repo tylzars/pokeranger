@@ -5,7 +5,7 @@
 #include "main/code_0203fcf4.h"
 #include "main/code_0204307c.h"
 
-u16 UnkStruct_020346f0::func_02038a78(Vec3 *move, int speed) {
+u16 UnkStruct_020346f0::AdvancePlainMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     int distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {

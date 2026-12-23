@@ -59,7 +59,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     Vec3 position;
     Vec3 raisedPos;
     Vec3 facingPos;
-    speed = mUnk_4b8->mUnk_28->mEffectSpeed;
+    speed = mRecord->mUnk_28->mEffectSpeed;
     velocity.x = (velocity.x * speed) >> 12;
     velocity.z = (velocity.z * speed) >> 12;
     facingPos = GetFacingPointPosition(value);
@@ -71,7 +71,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
         spawnPos->y = position.y;
         spawnPos->z = position.z;
     }
-    value = mUnk_4b8->mUnk_28->mUnk_00;
+    value = mRecord->mUnk_28->mEffectId;
     if (value == 0x18e) {
         if (func_02044ab4(2) != 0) {
             value = 0x18f;
@@ -89,13 +89,13 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
             }
         }
     }
-    mUnk_673 = mUnk_4b8->mUnk_28->mUnk_07;
+    mUnk_673 = mRecord->mUnk_28->mUnk_07;
     if (offset != NULL) {
-        func_0203ffe0(&offsetHandle, this, value, &position, &velocity, offset, 0xffff);
+        SpawnKindFlagOffsetEffect(&offsetHandle, this, value, &position, &velocity, offset, 0xffff);
         handle->mUnk_00 = offsetHandle.mUnk_00;
         handle->mUnk_04 = offsetHandle.mUnk_04;
     } else {
-        func_0203fffc(&plainHandle, this, value, &position, &velocity, 0xffff);
+        SpawnKindFlagEffect(&plainHandle, this, value, &position, &velocity, 0xffff);
         handle->mUnk_00 = plainHandle.mUnk_00;
         handle->mUnk_04 = plainHandle.mUnk_04;
     }
@@ -105,7 +105,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
         raisedPos.y = position.y;
         raisedPos.z = position.z;
         raisedPos.y = position.y + 0x8000;
-        func_0203fffc(&raisedHandle, this, 0x164, &raisedPos, &velocity, 0xffff);
+        SpawnKindFlagEffect(&raisedHandle, this, 0x164, &raisedPos, &velocity, 0xffff);
     }
     switch (mState) {
         case 12:
@@ -147,7 +147,7 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
             while (other != NULL) {
                 if (other != this && (other->mUnk_418 & 16) && other->mKind == 0) {
                     if (other->func_020043d8() != 0) {
-                        other->func_0203ea1c(hitFlags, 0);
+                        other->ApplyHit(hitFlags, 0);
                     }
                 }
                 other = other->mUnk_490;

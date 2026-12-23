@@ -17,48 +17,49 @@
 
 #pragma thumb on
 
-static inline void func_0203a91c_inline(Vec3 *b, int c, int d) {
-    s32 e;
-    s32 f;
+static inline void ReactionAddHeadingStep(Vec3 *move, int length, int angle) {
+    s32 trig;
+    s32 index;
 
-    if (d >= 0) {
-        e = data_020df688[((((d << 16) / 0x6488) & 0xffff) >> 4) << 1];
+    if (angle >= 0) {
+        trig = data_020df688[((((angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
     } else {
-        e = -data_020df688[((((-d << 16) / 0x6488) & 0xffff) >> 4) << 1];
+        trig = -data_020df688[((((-angle << 16) / 0x6488) & 0xffff) >> 4) << 1];
     }
-    b->x = b->x + (-(c * e) >> 12);
-    if (d < 0) {
-        d = -d;
+    move->x = move->x + (-(length * trig) >> 12);
+    if (angle < 0) {
+        angle = -angle;
     }
-    f = (((d << 16) / 0x6488) & 0xffff) >> 4;
-    e = data_020df688[(f << 1) + 1];
-    b->z = b->z + (-(c * e) >> 12);
+    index = (((angle << 16) / 0x6488) & 0xffff) >> 4;
+    trig = data_020df688[(index << 1) + 1];
+    move->z = move->z + (-(length * trig) >> 12);
 }
 
-int UnkStruct_020346f0::func_0203b500() {
-    int b;
+// Sight action 62: aims at another object in sight and enters the state for it.
+int UnkStruct_020346f0::TryReactToOtherInSight() {
+    int state;
 
-    if (func_02042d58() == 62 && mState != 55) {
-        b = func_0203e81c();
-        if (b != 0) {
-            SetState(b);
-            return 1;
+    if (GetSightAction() == 62 && mState != 55) {
+        state = PickOtherInSightState();
+        if (state != 0) {
+            SetState(state);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203b440(Vec3 *b) {
+int UnkStruct_020346f0::TryTimedReaction(Vec3 *targetPos) {
     switch (func_02042d08()) {
         case 51:
             if (mState != 17) {
                 if (mUnk_63a > func_02042ce8()) {
-                    mTargetX = b->x;
-                    mTargetY = b->y;
-                    mTargetZ = b->z;
+                    mTargetX = targetPos->x;
+                    mTargetY = targetPos->y;
+                    mTargetZ = targetPos->z;
                     mUnk_63a = 0;
                     SetState(17);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
@@ -67,7 +68,7 @@ int UnkStruct_020346f0::func_0203b440(Vec3 *b) {
                 if (mUnk_63a > func_02042ce8()) {
                     mUnk_63a = 0;
                     SetState(56);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
@@ -76,209 +77,210 @@ int UnkStruct_020346f0::func_0203b440(Vec3 *b) {
                 if (mUnk_63a > func_02042ce8()) {
                     mUnk_63a = 0;
                     SetState(49);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
+// When its counter is non-zero, clears it and passes this position to the other active objects.
 void UnkStruct_020346f0::func_0203b3d4() {
-    UnkStruct_020346f0 *b;
-    Vec3 c;
+    UnkStruct_020346f0 *other;
+    Vec3 position;
     Vec3 *p;
 
     if (mUnk_63a != 0) {
         mUnk_63a = 0;
-        for (b = mUnk_48c->mFirst; b != 0; b = b->mUnk_490) {
-            if (b != this && (b->mUnk_418 & 0x10) != 0) {
+        for (other = mUnk_48c->mFirst; other != NULL; other = other->mUnk_490) {
+            if (other != this && (other->mUnk_418 & 0x10) != 0) {
                 p = vfunc_76();
-                c.x = p->x;
-                c.y = p->y;
-                c.z = p->z;
-                b->func_02043a78(&c);
+                position.x = p->x;
+                position.y = p->y;
+                position.z = p->z;
+                other->func_02043a78(&position);
             }
         }
     }
 }
 
-int UnkStruct_020346f0::func_0203b3a0(int b) {
-    if (func_02042d58() == 34 && b < (mUnk_4b8->mBodyRadius << 9)) {
+int UnkStruct_020346f0::TryCloseReaction(int distance) {
+    if (GetSightAction() == 34 && distance < (mRecord->mBodyRadius << 9)) {
         SetState(20);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203b294(Vec3 *b) {
-    int c;
+int UnkStruct_020346f0::TryUrgentTargetSightAction(Vec3 *targetPos) {
+    int state;
 
-    switch (func_02042d58()) {
+    switch (GetSightAction()) {
         case 44:
             if (mState != 25) {
                 mUnk_666 = 1;
                 SetState(25);
-                return 1;
+                return TRUE;
             }
             break;
         case 45:
             if (mState != 25) {
                 mUnk_666 = 0;
                 SetState(25);
-                return 1;
+                return TRUE;
             }
             break;
         case 51:
             if (mState != 17) {
-                mTargetX = b->x;
-                mTargetY = b->y;
-                mTargetZ = b->z;
+                mTargetX = targetPos->x;
+                mTargetY = targetPos->y;
+                mTargetZ = targetPos->z;
                 SetState(17);
-                return 1;
+                return TRUE;
             }
             break;
         case 40:
-            c = TryPickRandomTarget();
-            if (c != 0) {
-                SetState(c);
-                return 1;
+            state = TryPickRandomTarget();
+            if (state != 0) {
+                SetState(state);
+                return TRUE;
             }
             break;
         case 55:
             if (mState != 27) {
                 SetState(27);
-                return 1;
+                return TRUE;
             }
             break;
         case 59:
             if (mState != 54) {
                 SetState(54);
-                return 1;
+                return TRUE;
             }
             break;
         case 60:
             if (mState != 43) {
                 SetState(43);
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
-    Vec3 f;
+int UnkStruct_020346f0::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
+    Vec3 point;
     Vec3 *p;
-    s32 e;
-    s32 g;
+    s32 state;
+    s32 reach;
 
-    switch (func_02042d58()) {
+    switch (GetSightAction()) {
         case 32:
-            e = func_0203fc18();
-            if (e != 0) {
+            state = func_0203fc18();
+            if (state != 0) {
                 if (func_02040288(this) != 0) {
                     mRepeatsEffect = 1;
-                    mHeading = d;
-                    SetFacing(func_02044854(d));
-                    SetState(e);
-                    return 1;
+                    mHeading = angle;
+                    SetFacing(func_02044854(angle));
+                    SetState(state);
+                    return TRUE;
                 }
             }
             break;
         case 36:
             if (mState != 12) {
                 if (func_02040288(this) != 0) {
-                    SetFacing(func_02044854(d));
+                    SetFacing(func_02044854(angle));
                     SetState(12);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
         case 54:
             if (mState != 13) {
                 if (func_02040288(this) != 0) {
-                    SetFacing(func_02044854(d));
+                    SetFacing(func_02044854(angle));
                     SetState(13);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
         case 46:
             if (mState != 22) {
-                mTargetX = c->x;
-                mTargetY = c->y;
-                mTargetZ = c->z;
+                mTargetX = targetPos->x;
+                mTargetY = targetPos->y;
+                mTargetZ = targetPos->z;
                 mUnk_669 = 0;
-                mUnk_710 = 0;
+                mStateValue = 0;
                 SetState(22);
-                return 1;
+                return TRUE;
             }
             break;
         case 47:
             if (mState != 22) {
                 if (mUnk_626 == 0 || mUnk_65d == 0) {
-                    mTargetX = c->x;
-                    mTargetY = c->y;
-                    mTargetZ = c->z;
+                    mTargetX = targetPos->x;
+                    mTargetY = targetPos->y;
+                    mTargetZ = targetPos->z;
                     mUnk_669 = 1;
-                    mUnk_710 = func_02042d28();
+                    mStateValue = GetSightActionTime();
                     SetState(22);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
         case 49:
             if (mState != 24) {
                 if (mUnk_626 == 0 || mUnk_65d == 0) {
-                    mUnk_6a0 = mUnk_4b8->mUnk_28->mUnk_07;
-                    mHeading = d;
-                    SetFacing(func_02044854(d));
+                    mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
+                    mHeading = angle;
+                    SetFacing(func_02044854(angle));
                     func_020426a4();
-                    mTargetX = c->x;
-                    mTargetY = c->y;
-                    mTargetZ = c->z;
+                    mTargetX = targetPos->x;
+                    mTargetY = targetPos->y;
+                    mTargetZ = targetPos->z;
                     SetState(24);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
         case 41:
             if (mState != 23) {
-                mTargetX = c->x;
-                mTargetY = c->y;
-                mTargetZ = c->z;
+                mTargetX = targetPos->x;
+                mTargetY = targetPos->y;
+                mTargetZ = targetPos->z;
                 SetState(23);
-                return 1;
+                return TRUE;
             }
             break;
         case 35:
             if (mState != 51) {
-                mTargetX = c->x;
-                mTargetY = c->y;
-                mTargetZ = c->z;
+                mTargetX = targetPos->x;
+                mTargetY = targetPos->y;
+                mTargetZ = targetPos->z;
                 SetState(51);
-                return 1;
+                return TRUE;
             }
             break;
         case 42:
             mUnk_666 = 1;
             mUnk_667 = 1;
-            mUnk_710 = func_02042d28();
+            mStateValue = GetSightActionTime();
             SetState(84);
-            return 1;
+            return TRUE;
         case 43:
             mUnk_666 = 0;
             mUnk_667 = 1;
-            mUnk_710 = func_02042d28();
+            mStateValue = GetSightActionTime();
             SetState(84);
-            return 1;
+            return TRUE;
         case 56:
             if (mUnk_632 == 0) {
                 if (mState != 52) {
                     if (func_02040288(this) != 0) {
                         SetState(52);
-                        return 1;
+                        return TRUE;
                     }
                 }
             }
@@ -286,22 +288,22 @@ int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
         case 63:
             if (mState != 14) {
                 if (func_02040288(this) != 0) {
-                    mHeading = d;
-                    SetFacing(func_02044854(d));
-                    g = GetIdleActionValue() << 9;
-                    if (b > g) {
-                        g = b;
+                    mHeading = angle;
+                    SetFacing(func_02044854(angle));
+                    reach = GetIdleActionValue() << 9;
+                    if (distance > reach) {
+                        reach = distance;
                     }
                     p = vfunc_76();
-                    f.x = p->x;
-                    f.y = p->y;
-                    f.z = p->z;
-                    func_0203a91c_inline(&f, g, d);
-                    mTargetX = f.x;
-                    mTargetY = f.y;
-                    mTargetZ = f.z;
+                    point.x = p->x;
+                    point.y = p->y;
+                    point.z = p->z;
+                    ReactionAddHeadingStep(&point, reach, angle);
+                    mTargetX = point.x;
+                    mTargetY = point.y;
+                    mTargetZ = point.z;
                     SetState(14);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
@@ -309,48 +311,49 @@ int UnkStruct_020346f0::func_0203aec8(int b, Vec3 *c, int d) {
             if (mState != 32) {
                 if (func_02040288(this) != 0) {
                     SetState(32);
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203ad64(int b) {
+// Reacts to the player inside the sight range and angle; returns TRUE after a state change.
+int UnkStruct_020346f0::TryKind0Reaction(int turnToPlayer) {
     s32 c;
     s32 d;
     s32 e;
-    Vec3 f;
-    Vec3 g;
+    Vec3 position;
+    Vec3 playerPos;
     Vec3 *p;
 
-    mUnk_671 = 0;
+    mHoldRest = FALSE;
     c = func_02040258(this);
-    if (c != 0 && func_0203ad30()) {
-        return 1;
+    if (c != 0 && TryReactToFollower()) {
+        return TRUE;
     }
     if (c != 0 && IsHeadingInView(GetPlayerHeading()) != 0) {
-        c = func_02041210();
+        c = GetPlayerDistance();
         d = 1;
         if (mIgnoresHomeArea == 0) {
             p = vfunc_76();
-            f.x = p->x;
-            f.y = p->y;
-            f.z = p->z;
-            if (IsInHomeArea(&f) == 0) {
+            position.x = p->x;
+            position.y = p->y;
+            position.z = p->z;
+            if (IsInHomeArea(&position) == 0) {
                 d = 0;
             }
             p = func_02044934();
-            g.x = p->x;
-            g.y = p->y;
-            g.z = p->z;
-            if (IsInHomeArea(&g) == 0) {
+            playerPos.x = p->x;
+            playerPos.y = p->y;
+            playerPos.z = p->z;
+            if (IsInHomeArea(&playerPos) == 0) {
                 d = 0;
             }
         }
         if (d != 0 && c < func_02043d44()) {
-            if (b != 0) {
+            if (turnToPlayer != 0) {
                 TurnTowardPlayer();
             }
             if (GetIdleAction() == 8 && mUnk_680 == 1) {
@@ -358,78 +361,78 @@ int UnkStruct_020346f0::func_0203ad64(int b) {
             } else {
                 e = 0;
             }
-            if (mUnk_65d == 0 && mUnk_655 == 0 && e == 0) {
-                mUnk_655 = 1;
-                func_02042794();
+            if (mUnk_65d == 0 && mNoticedPlayer == 0 && e == 0) {
+                mNoticedPlayer = TRUE;
+                SpawnNoticeEffect();
             }
             d = func_02043d84();
             if (c < d) {
-                if (func_0203abfc()) {
-                    return 1;
+                if (TryUrgentSightAction()) {
+                    return TRUE;
                 }
             }
-            if (mUnk_682 == 0) {
-                if (func_0203abd4()) {
-                    return 1;
+            if (mNoActionTimer == 0) {
+                if (TryAnyRangeSightAction()) {
+                    return TRUE;
                 }
                 if (c < d) {
-                    if (func_0203aabc()) {
-                        return 1;
+                    if (TryNearSightAction()) {
+                        return TRUE;
                     }
                 }
-                if (func_0203aa08()) {
-                    return 1;
+                if (TryHoldOrEnterRest()) {
+                    return TRUE;
                 }
             }
         } else {
-            mUnk_655 = 0;
+            mNoticedPlayer = FALSE;
         }
     } else {
-        mUnk_655 = 0;
+        mNoticedPlayer = FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203ad30() {
-    int b;
+int UnkStruct_020346f0::TryReactToFollower() {
+    int state;
 
-    if (func_02042d58() == 37 && mUnk_682 == 0) {
-        b = func_0203f9d0();
-        if (b != 0) {
-            SetState(b);
-            return 1;
+    if (GetSightAction() == 37 && mNoActionTimer == 0) {
+        state = PickFollowerTargetState();
+        if (state != 0) {
+            SetState(state);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203abfc() {
+int UnkStruct_020346f0::TryUrgentSightAction() {
     Vec3 *b;
 
-    switch (func_02042d58()) {
+    switch (GetSightAction()) {
         case 44:
             if (mState != 25) {
                 mUnk_666 = 1;
                 SetState(25);
-                return 1;
+                return TRUE;
             }
             break;
         case 45:
             if (mState != 25) {
                 mUnk_666 = 0;
                 SetState(25);
-                return 1;
+                return TRUE;
             }
             break;
         case 33:
             if (vfunc_76()->y == 0) {
                 if (mState != 25 && mState != 29) {
-                    if (mUnk_682 == 0) {
+                    if (mNoActionTimer == 0) {
                         SetState(29);
                     } else {
                         SetState(25);
                     }
-                    return 1;
+                    return TRUE;
                 }
             }
             break;
@@ -440,107 +443,108 @@ int UnkStruct_020346f0::func_0203abfc() {
                 mTargetY = b->y;
                 mTargetZ = b->z;
                 SetState(17);
-                return 1;
+                return TRUE;
             }
             break;
         case 55:
             if (mState != 27) {
                 SetState(27);
-                return 1;
+                return TRUE;
             }
             break;
         case 59:
             if (mState != 54) {
                 SetState(54);
-                return 1;
+                return TRUE;
             }
             break;
         case 60:
             if (mState != 43) {
                 SetState(43);
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203abd4() {
-    if (func_02042d58() == 50 && mState != 28) {
+int UnkStruct_020346f0::TryAnyRangeSightAction() {
+    if (GetSightAction() == 50 && mState != 28) {
         SetState(28);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203aabc() {
-    switch (func_02042d58()) {
+int UnkStruct_020346f0::TryNearSightAction() {
+    switch (GetSightAction()) {
         case 46:
             if (mState != 22) {
                 mUnk_669 = 0;
-                mUnk_710 = 0;
+                mStateValue = 0;
                 SetState(22);
-                return 1;
+                return TRUE;
             }
             break;
         case 47:
             if (mState != 22) {
                 mUnk_669 = 1;
-                mUnk_710 = 0;
+                mStateValue = 0;
                 SetState(22);
-                return 1;
+                return TRUE;
             }
             break;
         case 41:
             if (mState != 23) {
                 SetState(23);
-                return 1;
+                return TRUE;
             }
             break;
         case 49:
             if (mState != 24) {
                 SetState(24);
-                return 1;
+                return TRUE;
             }
             break;
         case 32:
             if (mState != 8) {
                 SetState(8);
-                return 1;
+                return TRUE;
             }
             break;
         case 36:
             if (mState != 12) {
                 SetState(12);
-                return 1;
+                return TRUE;
             }
             break;
         case 35:
             if (mState != 51) {
                 SetState(51);
-                return 1;
+                return TRUE;
             }
             break;
         case 39:
             if (mState != 76) {
                 SetState(76);
-                return 1;
+                return TRUE;
             }
             break;
         case 38:
             if (mState != 77) {
                 SetState(77);
-                return 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_0203aa08() {
-    s32 b;
+// Some sight actions only set the rest hold; the others enter the rest state when they can.
+int UnkStruct_020346f0::TryHoldOrEnterRest() {
+    s32 state;
 
-    switch (func_02042d58()) {
+    switch (GetSightAction()) {
         case 32:
         case 33:
         case 36:
@@ -559,15 +563,15 @@ int UnkStruct_020346f0::func_0203aa08() {
             }
         case 4:
         case 5:
-            mUnk_671 = 1;
+            mHoldRest = TRUE;
             break;
         default:
-            b = GetRestState();
-            if (b == 5 || vfunc_76()->y == 0) {
-                SetState((u16) b);
-                return 1;
+            state = GetRestState();
+            if (state == 5 || vfunc_76()->y == 0) {
+                SetState((u16) state);
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }

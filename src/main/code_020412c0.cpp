@@ -4,14 +4,14 @@
 
 #pragma thumb on
 
-s32 UnkStruct_020346f0::func_020412c0() {
+s32 UnkStruct_020346f0::GetRandomRestTime() {
     if (mKind == 0) {
-        return mUnk_4b8->mUnk_2c->mRestTimeBase + func_02044ab4(mUnk_4b8->mUnk_2c->mRestTimeRange);
+        return mRecord->mUnk_2c->mRestTimeBase + func_02044ab4(mRecord->mUnk_2c->mRestTimeRange);
     }
     if (mKind == 1) {
-        return mUnk_4b8->mUnk_34->mRestTimeBase + func_02044ab4(mUnk_4b8->mUnk_34->mRestTimeRange);
+        return mRecord->mUnk_34->mRestTimeBase + func_02044ab4(mRecord->mUnk_34->mRestTimeRange);
     }
     if (mKind == 2) {
-        return mUnk_4b8->mUnk_30->mRestTimeBase + func_02044ab4(mUnk_4b8->mUnk_30->mRestTimeRange);
+        return mRecord->mUnk_30->mRestTimeBase + func_02044ab4(mRecord->mUnk_30->mRestTimeRange);
     }
 }
