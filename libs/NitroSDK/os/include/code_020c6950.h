@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "lock_word_and_bus_ownership_4.h"
-#include "sound_archive_load.h"
+#include "thread_and_mutex_types.h"
 
 #define HW_CHECK_DEBUGGER_SW ((u16 *) 0x027ffc10)
 

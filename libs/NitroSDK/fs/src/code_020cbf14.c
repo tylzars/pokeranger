@@ -4,7 +4,7 @@
 #include "code_020caef8.h"
 #include "code_020cb358.h"
 #include "code_020cfc70.h"
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 #include "code_020cc0b4.h"
 #include "code_020cc0c4.h"
 #include "code_020cc15c.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "sound_archive_load.h"
+#include "thread_and_mutex_types.h"
 #include "code_020cf55c.h"
 
 typedef struct CardCommandArg {

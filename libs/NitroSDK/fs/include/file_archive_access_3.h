@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "file_command_handlers.h"
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 
 enum {
     ARCHIVE_COMMAND_RESULT_SUCCESS = 0,

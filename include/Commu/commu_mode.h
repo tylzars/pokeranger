@@ -258,7 +258,6 @@ struct TitleBodyIds {
 #include "file_archive_access_7.h"
 #include "Character/character_mgr.h"
 
-#include "sound_archive_load.h"
 
 struct SubBgFileNames {
     /* 00 */ const char *mSubBg0Name;

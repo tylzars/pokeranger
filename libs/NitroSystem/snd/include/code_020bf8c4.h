@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "linked_list_ops.h"
-#include "sound_archive_load.h"
+#include "thread_and_mutex_types.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -24,7 +24,7 @@ void FreeCommandBuffer(LoadCommand *command);
 }
 #endif
 
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 #include "sound_fader.h"
 #include "code_020bd43c.h"
 #include "code_020bdf8c.h"

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_020cc1b8.h"
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 
 #ifdef __cplusplus
 extern "C" {

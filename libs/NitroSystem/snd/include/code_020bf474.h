@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "code_020c931c.h"
-#include "sound_archive_load.h"
 #include "sound_fader.h"
 #include "code_020bc990.h"
 #include "code_020beeb4.h"

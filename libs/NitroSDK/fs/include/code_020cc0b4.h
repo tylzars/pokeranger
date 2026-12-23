@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 
 enum {
     ARCHIVE_RESULT_SUCCESS = 0,

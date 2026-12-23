@@ -35,9 +35,6 @@ typedef struct NNSSndSeqArcSeqInfo {
     /* 04 */ NNSSndSeqParam mParam;
 } NNSSndSeqArcSeqInfo;
 
-#define TEX4X4_PALETTE_FOUR_COLOR 0x8000
-#define TEXTURE_PALETTE_FEW_COLORS 0x8000
-
 #ifdef __cplusplus
 extern "C" {
 #endif

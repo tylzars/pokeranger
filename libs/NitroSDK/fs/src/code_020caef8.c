@@ -11,7 +11,7 @@
 #include "code_020cb898.h"
 #include "callees_020ca000.h"
 #include "cpu_copy_fill_2.h"
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 
 FSArchive *arc_list;
 FileCommandData gCurrentDirectory;

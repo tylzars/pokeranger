@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "sound_archive_load.h"
 #include "sound_fader.h"
 #include "code_020c6ad0.h"
 

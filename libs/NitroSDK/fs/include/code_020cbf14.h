@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_020c6950.h"
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 
 typedef struct OverlayTableImage {
     /* 00 */ u32 mData;

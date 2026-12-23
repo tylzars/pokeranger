@@ -72,7 +72,6 @@
 #include "Pokemon/pokemon_data.h"
 #include "Yakumono/yakumono_spawns_and_extras.h"
 #include "Graphics/bg_queue_wrappers.h"
-#include "sound_archive_load.h"
 #include "Graphics/bg_chars_block.h"
 #include "Save/save_message_task.h"
 #include "Message/message_window_show_close.h"

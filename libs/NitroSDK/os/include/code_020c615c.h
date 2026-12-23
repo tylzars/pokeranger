@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "sound_archive_load.h"
+#include "thread_and_mutex_types.h"
 
 typedef void (*SwitchThreadCallback)(OSThread *a, OSThread *b);
 #ifdef __cplusplus

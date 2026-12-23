@@ -3,7 +3,7 @@
 #include "types.h"
 #include "file_command_handlers.h"
 #include "file_archive_access_3.h"
-#include "sound_archive_load.h"
+#include "file_and_archive_types.h"
 
 typedef enum ArchiveCommand {
     ARCHIVE_COMMAND_INDEX_MOVE_DIR_CURSOR = 2,

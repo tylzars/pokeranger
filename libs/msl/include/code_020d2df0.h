@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "print_memory_multibyte_write.h"
-#include "sound_archive_load.h"
+#include "thread_and_mutex_types.h"
 
 typedef struct FileLock {
     /* 00 */ OSMutex mMutex;

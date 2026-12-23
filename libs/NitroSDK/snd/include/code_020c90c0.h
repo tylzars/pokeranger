@@ -4,7 +4,7 @@
 #include "types.h"
 #include "code_020c6f30.h"
 #include "sound_command_requests.h"
-#include "sound_archive_load.h"
+#include "thread_and_mutex_types.h"
 
 #ifdef __cplusplus
 extern "C" {

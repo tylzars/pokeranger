@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_020bdd10.h"
+#include "file_and_archive_types.h"
 
 #ifdef __cplusplus
 extern "C" {
