@@ -130,10 +130,10 @@ inline Unk020f4fd0::~Unk020f4fd0() {
     if (p != 0) {
         if (p != 0) {
             if (p->mWidths != 0) {
-                func_020b20b0(p->mWidths);
+                FreeBlock(p->mWidths);
             }
             if (p->mGlyphs != 0) {
-                func_020b20b0(p->mGlyphs);
+                FreeBlock(p->mGlyphs);
             }
             ::operator delete(p);
         }

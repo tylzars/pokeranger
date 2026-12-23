@@ -125,12 +125,12 @@ static inline Unk020f4fd0 *LoadDictionaryFont() {
             fontData->mGlyphHeight = height;
             InitAndOpenFile(&file, fontName);
             size = GetFileDataSize(&file);
-            fontData->mGlyphs = (u8 *) func_020b20e8(size);
+            fontData->mGlyphs = (u8 *) AllocBlock(size);
             ReadFileData(&file, fontData->mGlyphs, 0);
             DC_FlushRange(fontData->mGlyphs, size);
             OpenCompressibleFile(&file, tableName);
             size = GetFileDataSize(&file);
-            fontData->mWidths = (u8 *) func_020b20e8(size);
+            fontData->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, fontData->mWidths, 0);
             DC_FlushRange(fontData->mWidths, size);
             if (IsFontOrIconFileOpen(&file) != 0) {
@@ -189,7 +189,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     data_020f18c8->mUnk_08.func_0201e584(3);
     data_020f18c8->mUnk_08.func_0201e584(2);
     func_v84(0x281024, 30);
-    func_020b1074(1, ModeDictionaryVBlank);
+    SetIntrHandler(1, ModeDictionaryVBlank);
 }
 
 ModeDictionary::ModeDictionary()
@@ -258,40 +258,40 @@ ModeDictionary::~ModeDictionary() {
         delete mZitenICNObj;
     }
     if (mRowButtonFile != NULL) {
-        func_020b20b0(mRowButtonFile);
+        FreeBlock(mRowButtonFile);
     }
     if (mUnreadMarkFile != NULL) {
-        func_020b20b0(mUnreadMarkFile);
+        FreeBlock(mUnreadMarkFile);
     }
     if (mBackButtonFile != NULL) {
-        func_020b20b0(mBackButtonFile);
+        FreeBlock(mBackButtonFile);
     }
     if (mZitenFrameFile != NULL) {
-        func_020b20b0(mZitenFrameFile);
+        FreeBlock(mZitenFrameFile);
     }
     if (mZitenICNFile != NULL) {
-        func_020b20b0(mZitenICNFile);
+        FreeBlock(mZitenICNFile);
     }
     if (mRangerDict1File != NULL) {
-        func_020b20b0(mRangerDict1File);
+        FreeBlock(mRangerDict1File);
     }
     if (mRangerDict2File != NULL) {
-        func_020b20b0(mRangerDict2File);
+        FreeBlock(mRangerDict2File);
     }
     if (mRangerDict3File != NULL) {
-        func_020b20b0(mRangerDict3File);
+        FreeBlock(mRangerDict3File);
     }
     if (mZitenTXFile != NULL) {
-        func_020b20b0(mZitenTXFile);
+        FreeBlock(mZitenTXFile);
     }
     if (mSubBgFile != NULL) {
-        func_020b20b0(mSubBgFile);
+        FreeBlock(mSubBgFile);
     }
     if (mParamFile != NULL) {
-        func_020b20b0(mParamFile);
+        FreeBlock(mParamFile);
     }
     RemoveUnusedDataFiles(GetDataFileCache());
-    func_020b1074(1, NULL);
+    SetIntrHandler(1, NULL);
 }
 
 FactoryBase *ModeDictionary::func_v118() {
@@ -321,7 +321,7 @@ void ModeDictionary::LoadParams() {
         InitFile(&file);
         OpenCompressibleFile(&file, "mainmenu/dictionary_csv.dat");
         if (mParamFile == NULL) {
-            mParamFile = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+            mParamFile = AllocBlock(GetBgOrParamBufferSize(&file, 1));
         }
         ReadFileData(&file, mParamFile, 0);
         DC_FlushRange(mParamFile, GetFileDataSize(&file));
@@ -340,7 +340,7 @@ void ModeDictionary::LoadSubBgs() {
     ClearDataFile(&pack);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/ziten_TX.dat");
-    mZitenTXFile = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+    mZitenTXFile = AllocBlock(GetBgOrParamBufferSize(&file, 1));
     ReadFileData(&file, mZitenTXFile, 0);
     DC_FlushRange(mZitenTXFile, GetFileDataSize(&file));
     LoadDataFileData(&pack, mZitenTXFile, GetFileDataSize(&file));
@@ -365,7 +365,7 @@ void ModeDictionary::LoadMainBgs() {
     InitFile(&file);
     if (mRangerDict1File == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict1.dat");
-        mRangerDict1File = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+        mRangerDict1File = AllocBlock(GetBgOrParamBufferSize(&file, 1));
         ReadFileData(&file, mRangerDict1File, 0);
         DC_FlushRange(mRangerDict1File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict1File, GetFileDataSize(&file));
@@ -379,7 +379,7 @@ void ModeDictionary::LoadMainBgs() {
     }
     if (mRangerDict2File == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict2.dat");
-        mRangerDict2File = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+        mRangerDict2File = AllocBlock(GetBgOrParamBufferSize(&file, 1));
         ReadFileData(&file, mRangerDict2File, 0);
         DC_FlushRange(mRangerDict2File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict2File, GetFileDataSize(&file));
@@ -387,7 +387,7 @@ void ModeDictionary::LoadMainBgs() {
     }
     if (mRangerDict3File == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict3.dat");
-        mRangerDict3File = func_020b20e8(GetBgOrParamBufferSize(&file, 1));
+        mRangerDict3File = AllocBlock(GetBgOrParamBufferSize(&file, 1));
         ReadFileData(&file, mRangerDict3File, 0);
         DC_FlushRange(mRangerDict3File, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRangerDict3File, GetFileDataSize(&file));
@@ -424,7 +424,7 @@ void ModeDictionary::LoadSubBgByIndex(u32 index) {
     ClearDataFile(&pack);
     InitFile(&file);
     if (mSubBgFile == NULL) {
-        mSubBgFile = func_020b20e8(0x4000);
+        mSubBgFile = AllocBlock(0x4000);
     }
     OpenCompressibleFile(&file, gDictionarySubBgNames[index]);
     ReadFileData(&file, mSubBgFile, 0);
@@ -460,7 +460,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mRowButtonFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict1.dat");
-        mRowButtonFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        mRowButtonFile = AllocBlock(GetIconBufferSize(&file, 1));
         ReadFileData(&file, mRowButtonFile, 0);
         DC_FlushRange(mRowButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mRowButtonFile, GetFileDataSize(&file));
@@ -489,7 +489,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mUnreadMarkFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict4.dat");
-        mUnreadMarkFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        mUnreadMarkFile = AllocBlock(GetIconBufferSize(&file, 1));
         ReadFileData(&file, mUnreadMarkFile, 0);
         DC_FlushRange(mUnreadMarkFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mUnreadMarkFile, GetFileDataSize(&file));
@@ -511,7 +511,7 @@ void ModeDictionary::LoadListObjs() {
     }
     if (mBackButtonFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/icon_rangerdict2.dat");
-        mBackButtonFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        mBackButtonFile = AllocBlock(GetIconBufferSize(&file, 1));
         ReadFileData(&file, mBackButtonFile, 0);
         DC_FlushRange(mBackButtonFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mBackButtonFile, GetFileDataSize(&file));
@@ -541,7 +541,7 @@ void ModeDictionary::LoadZitenObjs() {
     InitFile(&file);
     if (mZitenFrameFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/ziten_ICN_frame.dat");
-        mZitenFrameFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        mZitenFrameFile = AllocBlock(GetIconBufferSize(&file, 1));
         ReadFileData(&file, mZitenFrameFile, 0);
         DC_FlushRange(mZitenFrameFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mZitenFrameFile, GetFileDataSize(&file));
@@ -557,7 +557,7 @@ void ModeDictionary::LoadZitenObjs() {
     }
     if (mZitenICNFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/ziten_ICN.dat");
-        mZitenICNFile = func_020b20e8(GetIconBufferSize(&file, 1));
+        mZitenICNFile = AllocBlock(GetIconBufferSize(&file, 1));
         ReadFileData(&file, mZitenICNFile, 0);
         DC_FlushRange(mZitenICNFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mZitenICNFile, GetFileDataSize(&file));
@@ -618,7 +618,7 @@ void ModeDictionary::PrintBody(u16 *text) {
     FontData *fontData2;
     u32 *pixels;
     u32 *pixels2;
-    lineText = (u16 *) func_020b20e8(40);
+    lineText = (u16 *) AllocBlock(40);
     pos = 0;
     length = 0;
     line = 0;
@@ -646,12 +646,12 @@ void ModeDictionary::PrintBody(u16 *text) {
                     fontData->mGlyphHeight = height;
                     InitAndOpenFile(&file, fontName);
                     size = GetFileDataSize(&file);
-                    fontData->mGlyphs = (u8 *) func_020b20e8(size);
+                    fontData->mGlyphs = (u8 *) AllocBlock(size);
                     ReadFileData(&file, fontData->mGlyphs, 0);
                     DC_FlushRange(fontData->mGlyphs, size);
                     OpenCompressibleFile(&file, tableName);
                     size = GetFileDataSize(&file);
-                    fontData->mWidths = (u8 *) func_020b20e8(size);
+                    fontData->mWidths = (u8 *) AllocBlock(size);
                     ReadFileData(&file, fontData->mWidths, 0);
                     DC_FlushRange(fontData->mWidths, size);
                     if (((file.mStat & 0x10) != 0 ? TRUE : FALSE) != 0) {
@@ -703,12 +703,12 @@ void ModeDictionary::PrintBody(u16 *text) {
                 fontData2->mGlyphHeight = height2;
                 InitAndOpenFile(&file2, fontName2);
                 size2 = GetFileDataSize(&file2);
-                fontData2->mGlyphs = (u8 *) func_020b20e8(size2);
+                fontData2->mGlyphs = (u8 *) AllocBlock(size2);
                 ReadFileData(&file2, fontData2->mGlyphs, 0);
                 DC_FlushRange(fontData2->mGlyphs, size2);
                 OpenCompressibleFile(&file2, tableName2);
                 size2 = GetFileDataSize(&file2);
-                fontData2->mWidths = (u8 *) func_020b20e8(size2);
+                fontData2->mWidths = (u8 *) AllocBlock(size2);
                 ReadFileData(&file2, fontData2->mWidths, 0);
                 DC_FlushRange(fontData2->mWidths, size2);
                 if (((file2.mStat & 0x10) != 0 ? TRUE : FALSE) != 0) {
@@ -732,7 +732,7 @@ void ModeDictionary::PrintBody(u16 *text) {
         pixels2 = mTextPrinter.mPixels;
         LoadBG2Char(pixels2, GetBlockOffset(GetBgCharsBlock(&mPageBg)) + line * 0x640, mTextPrinter.mPixelsSize);
     }
-    func_020b20b0(lineText);
+    FreeBlock(lineText);
 }
 
 void ModeDictionary::PrintSubScreenHeading(u16 *text) {

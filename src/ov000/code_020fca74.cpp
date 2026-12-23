@@ -110,11 +110,11 @@ inline Forest::Forest() {
 
 // Cosine and sine of an angle of 0x10000 per turn.
 s16 func_ov000_02100f84(s32 a) {
-    return data_020df688[((a & 0xffff) >> 4) * 2 + 1];
+    return gSinCosTable[((a & 0xffff) >> 4) * 2 + 1];
 }
 
 s16 func_ov000_02100f6c(s32 a) {
-    return data_020df688[((a & 0xffff) >> 4) * 2];
+    return gSinCosTable[((a & 0xffff) >> 4) * 2];
 }
 
 // Copies texels and an optional palette in memory to the next free texture and palette VRAM.
@@ -163,7 +163,7 @@ Unk02101820B *Unk02101820B::func_ov000_02100d68(s32 format, const char *texPath,
     s32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     texSize = (u32) (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
     InitAndOpenFile(&texFile, texPath);
-    texels = func_020b20e8(((GetFileDataSize(&texFile) >> 2) + 1) << 2);
+    texels = AllocBlock(((GetFileDataSize(&texFile) >> 2) + 1) << 2);
     ReadFileData(&texFile, texels, 0);
     DC_FlushRange(texels, GetFileDataSize(&texFile));
     GX_BeginLoadTex();
@@ -171,20 +171,20 @@ Unk02101820B *Unk02101820B::func_ov000_02100d68(s32 format, const char *texPath,
     GX_EndLoadTex();
     if (plttPath != NULL) {
         InitAndOpenFile(&plttFile, plttPath);
-        palette = func_020b20e8(((GetFileDataSize(&plttFile) >> 2) + 1) << 2);
+        palette = AllocBlock(((GetFileDataSize(&plttFile) >> 2) + 1) << 2);
         ReadFileData(&plttFile, palette, 0);
         DC_FlushRange(palette, GetFileDataSize(&plttFile));
         GX_BeginLoadTexPltt();
         LoadTexPltt(palette, gTitleIntro->mUnk_04, plttSize);
         EndLoadTexPltt();
         gTitleIntro->mUnk_04 += plttSize;
-        func_020b20b0(palette);
+        FreeBlock(palette);
         if (IsSpriteFileOpen(&plttFile) != 0) {
             FS_CloseFile(&plttFile);
         }
     }
     gTitleIntro->mUnk_00 += texSize;
-    func_020b20b0(texels);
+    FreeBlock(texels);
     if (IsSpriteFileOpen(&texFile) != 0) {
         FS_CloseFile(&texFile);
     }
@@ -312,17 +312,17 @@ void func_ov000_02100910(Unk02101820B *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32
 }
 
 // A random number below limit, from two steps of the generator.
-static inline s32 TitleRandom(Unk020b2bfc *random, u32 limit) {
+static inline s32 TitleRandom(RandomState *random, u32 limit) {
     u32 high;
-    random->mUnk_04 *= 0x5d588b65;
-    high = random->mUnk_04;
-    random->mUnk_04 *= 0x5d588b65;
-    return (u64) ((s64) ((high & 0xffff0000) | (random->mUnk_04 >> 16)) * limit) >> 32;
+    random->mValue *= RANDOM_MULTIPLIER;
+    high = random->mValue;
+    random->mValue *= RANDOM_MULTIPLIER;
+    return (u64) ((s64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
 }
 
 // One intro frame: stars burst out around the pokemonD picture.
 void Unk020fdb7cB::func_ov000_021005d0(s32 frame) {
-    Unk020b2bfc random;
+    RandomState random;
     s32 phase;
     s32 value;
     s32 kind;
@@ -344,13 +344,13 @@ void Unk020fdb7cB::func_ov000_021005d0(s32 frame) {
     star = TitleMax(first, gFirstStarMin);
     work = burstClock / 50;
     for (; star <= work; star++) {
-        random.mUnk_00 = star * 130 + 0x10e1;
-        random.mUnk_04 = star * 130 + 0x10e1;
+        random.mSeed = star * 130 + 0x10e1;
+        random.mValue = star * 130 + 0x10e1;
         __clear(&position, 12);
         value = TitleRandom(&random, 0x10000);
         axis.x = func_ov000_02100f84(value);
         axis.y = func_ov000_02100f6c(value);
-        axis.z = func_020b2bd4(&random, 0x1000) - 0x800;
+        axis.z = RandomBelow(&random, 0x1000) - 0x800;
         VEC_Normalize(&axis, &axis);
         side.y = 0;
         side.x = 0;
@@ -366,7 +366,7 @@ void Unk020fdb7cB::func_ov000_021005d0(s32 frame) {
         } else {
             value = FIXED12_UNIT;
         }
-        kind = func_020b2bd4(&random, 4);
+        kind = RandomBelow(&random, 4);
         func_ov000_02100500(kind, position.x, position.y, position.z / 32, value);
     }
     G3X_InitMtxStack();
@@ -459,7 +459,7 @@ void Back::func_ov000_0210021c(s32 frame) {
 }
 
 void Land::func_v0(u32 frame) {
-    Unk020b2bfc random;
+    RandomState random;
     u32 i;
     s32 drift;
     s32 onidrillFrame;
@@ -483,12 +483,12 @@ void Land::func_v0(u32 frame) {
     func_ov000_020ffee4(this, &mUnk_e0, 240, 15,
                         (s16) (FIXED12_UNIT - (func_ov000_02100f84(frame * 4000) + FIXED12_UNIT) / 4));
     drift = frame * 4;
-    random.mUnk_00 = 1;
-    random.mUnk_04 = 1;
+    random.mSeed = 1;
+    random.mValue = 1;
     for (i = 0; i < 12; i++) {
-        s32 cloudKind = func_020b2bd4(&random, 3);
-        s32 offsetX = func_020b2bd4(&random, 0x6000);
-        s32 phaseOffset = func_020b2bd4(&random, 0x8000);
+        s32 cloudKind = RandomBelow(&random, 3);
+        s32 offsetX = RandomBelow(&random, 0x6000);
+        s32 phaseOffset = RandomBelow(&random, 0x8000);
         func_ov000_020ffcfc(cloudKind, offsetX - 0x3000, (drift + phaseOffset) & 0xfff);
     }
     angle = frame * 48;
@@ -617,7 +617,7 @@ void Sea::func_v0(u32 frame) {
     reg_G3_BEGIN_VTXS = 1;
     mUnk_90.func_ov000_02100c84(0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
-    Unk020b2bfc random(13);
+    RandomState random(13);
     swimAngle = frame * 16;
     cosine = func_ov000_02100f84(swimAngle);
     func_ov000_020ff448(0, cosine * 2, -func_ov000_02100f6c(swimAngle) / 2, -2, FIXED12_UNIT, ANGLE_QUARTER_TURN);
@@ -631,23 +631,23 @@ void Sea::func_v0(u32 frame) {
     bubblePhase = frame * 8;
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     for (bubble = 0; bubble < 32; bubble++) {
-        phase = (bubblePhase + func_020b2bd4(&random, 0x8000)) & 0xfff;
+        phase = (bubblePhase + RandomBelow(&random, 0x8000)) & 0xfff;
         randomA = TitleRandom(&random, 0x1f4000);
         swayAngle = phase * 500;
         bubbleX = randomA + func_ov000_02100f84(swayAngle) * 2;
         randomB = TitleRandom(&random, 0x1f4000);
         bubbleY = randomB + func_ov000_02100f6c(swayAngle) * 2;
-        func_ov000_020ff5d8(bubbleX, bubbleY, phase, FIXED12_UNIT - func_020b2bd4(&random, 0x800));
+        func_ov000_020ff5d8(bubbleX, bubbleY, phase, FIXED12_UNIT - RandomBelow(&random, 0x800));
         extraBubble = 0;
         driftAngle = phase * 800;
-        for (; extraBubble < func_020b2bd4(&random, 4); extraBubble++) {
+        for (; extraBubble < RandomBelow(&random, 4); extraBubble++) {
             randomA = TitleRandom(&random, 0x40);
             randomB = TitleRandom(&random, 0x40000);
             offsetX = TitleRandom(&random, 0x40000);
             cosine = func_ov000_02100f84(driftAngle);
             sine = func_ov000_02100f6c(driftAngle);
             func_ov000_020ff5d8(bubbleX + offsetX - 0x20000 + cosine * 5, bubbleY + randomB - 0x20000 + sine * 5,
-                                phase + randomA - 32, (FIXED12_UNIT - func_020b2bd4(&random, 0x800)) >> 2);
+                                phase + randomA - 32, (FIXED12_UNIT - RandomBelow(&random, 0x800)) >> 2);
         }
     }
 }
@@ -1103,12 +1103,12 @@ UnkStruct_020fdb7c::UnkStruct_020fdb7c()
     G3X_SetClearColor(0, 31, COLOR15_WHITE, 63, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     mUnk_00 = new Unk020fdb7cB;
-    mUnk_04 = (Back *) func_020b20e8(sizeof(Forest));
+    mUnk_04 = (Back *) AllocBlock(sizeof(Forest));
     new (mUnk_04) Land;
 }
 
 UnkStruct_020fdb7c::~UnkStruct_020fdb7c() {
-    func_020b20b0(mUnk_04);
+    FreeBlock(mUnk_04);
     delete mUnk_00;
     QueueCall(gCallQueue, 30);
     QueueCall(gCallQueue, 31);

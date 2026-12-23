@@ -236,7 +236,7 @@ s32 ScriptThread::func_0209f880(s32) {
         case 32:
             v5 = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
             v4 = v5;
-            func_020b144c(&v3, &v4);
+            CopyVec(&v3, &v4);
             func_02002a50(data_020f1884, o, &v3, mUnk_34[mStackTop--] << 16);
             o->mUnk_418 |= 2;
             mUnk_34[++mStackTop] = 0;

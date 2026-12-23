@@ -7,7 +7,7 @@
 
 EffectFileStore::EffectFileStore(s32 size) {
     EffectFileCache *cache;
-    mBuffer = (EffectFileEntry *) func_020b20e8(size & ~3);
+    mBuffer = (EffectFileEntry *) AllocBlock(size & ~3);
     cache = (EffectFileCache *) ::operator new(12);
     if (cache != NULL) {
         cache = InitEffectFileCache(cache, mBuffer, size);
@@ -17,5 +17,5 @@ EffectFileStore::EffectFileStore(s32 size) {
 
 EffectFileStore::~EffectFileStore() {
     ::operator delete(mCache);
-    func_020b20b0(mBuffer);
+    FreeBlock(mBuffer);
 }

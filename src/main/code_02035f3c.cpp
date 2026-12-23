@@ -65,7 +65,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
                 mTargetZ = p->z;
                 mHeading = GetTargetHeading();
                 FaceHeading();
-                func_020b1468(&v, 0, 0, 0);
+                SetVec(&v, 0, 0, 0);
                 mUnk_6a4.x = v.x;
                 mUnk_6a4.y = v.y;
                 mUnk_6a4.z = v.z;
@@ -76,12 +76,12 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
             } else {
                 s32 d = WrapRadians(GetPlayerHeading() + 0x3244);
                 Vec3 w = *vfunc_76();
-                w.x = w.x - (d >= 0 ? data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                    : -data_020df688[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2]);
+                w.x = w.x - (d >= 0 ? gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
+                                    : -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2]);
                 if (d < 0) {
                     d = -d;
                 }
-                w.z = w.z - data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                w.z = w.z - gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
                 mTargetX = w.x;
                 mTargetY = w.y;
                 mTargetZ = w.z;
@@ -95,12 +95,12 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
             Vec3 x = *vfunc_76();
             mHeading = mUnk_5f4;
             s32 d = mHeading;
-            x.x = x.x - (d >= 0 ? data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                : -data_020df688[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2]);
+            x.x = x.x - (d >= 0 ? gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
+                                : -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2]);
             if (d < 0) {
                 d = -d;
             }
-            x.z = x.z - data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+            x.z = x.z - gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
             mTargetX = x.x;
             mTargetY = x.y;
             mTargetZ = x.z;
@@ -346,7 +346,7 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
             k = (Unk02036684A) (i & 3);
             u = t;
             m = i * 12;
-            func_020b144c(&v1[i], &u);
+            CopyVec(&v1[i], &u);
             w = GetFacingPointOffset((i + 2) & 3);
             v4 = w.x + v1[i].x;
             switch (i) {
@@ -363,7 +363,7 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
                     }
                     break;
             }
-            func_020b1434(&v1[i], b);
+            AddToVec(&v1[i], b);
             switch (k) {
                 case 0:
                     v1[i].x = v1[i].x & 0xfffff000;
@@ -384,7 +384,7 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
             }
         } else {
             m = i * 12;
-            func_020b144c(&v1[i], b);
+            CopyVec(&v1[i], b);
             switch (i & 3) {
                 case 0:
                     t0 = (IsCharacterHandleValid(&mUnk_648) != 0 ? (Unk02003260H *) mUnk_648.mUnk_00 : n2)
@@ -419,13 +419,13 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
             d1 = v1[i].x - vfunc_76()->x;
             d2 = v1[i].z - vfunc_76()->z;
             e = WrapRadians(FX_Atan2(d1, d2));
-            d1 = (-(e >= 0 ? data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                           : -data_020df688[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2])) /
+            d1 = (-(e >= 0 ? gSinCosTable[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2]
+                           : -gSinCosTable[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2])) /
                  2;
             if (e < 0) {
                 e = -e;
             }
-            d2 = (-data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) / 2;
+            d2 = (-gSinCosTable[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) / 2;
             s.x = v1[i].x;
             s.y = v1[i].y;
             s.z = v1[i].z;
@@ -446,7 +446,7 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
         }
     }
     if (v3 >= 0) {
-        func_020b144c(b, &v1[v3]);
+        CopyVec(b, &v1[v3]);
         return 1;
     }
     return 0;

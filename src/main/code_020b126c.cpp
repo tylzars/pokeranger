@@ -3,7 +3,7 @@
 
 #pragma thumb off
 
-s32 func_020b126c(Vec3 *vec) {
+s32 GetVecLengthXZ(Vec3 *vec) {
     s64 lengthSquared = (s64) vec->x * vec->x + (s64) vec->z * vec->z;
     reg_CP_SQRTCNT = 1;
     reg_CP_SQRT_PARAM = lengthSquared << 2;

@@ -27,15 +27,15 @@ Vec3 func_02040abc(UnkStruct_020346f0 *a) {
     d = 0x80 - d;
     s32 c;
     if (s >= 0) {
-        c = data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        c = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        c = -data_020df688[(((-s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        c = -gSinCosTable[(((-s << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     p.x = p.x + d * -(c >> 3);
     if (s < 0) {
         s = -s;
     }
-    s32 k = data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    s32 k = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     p.z = p.z + d * -(k >> 3);
     return p;
 }
@@ -255,15 +255,15 @@ void func_02040518(UnkStruct_020346f0 *a) {
                     q = *a->vfunc_76();
                     s32 c;
                     if (s >= 0) {
-                        c = data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        c = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        c = -data_020df688[(((-s << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        c = -gSinCosTable[(((-s << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
                     q.x = q.x - c;
                     if (s < 0) {
                         s = -s;
                     }
-                    q.z = q.z - data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                    q.z = q.z - gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
                     if (a->IsBlockedPosition(&q) == 0) {
                         break;
                     }

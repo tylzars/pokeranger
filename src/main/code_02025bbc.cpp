@@ -85,21 +85,21 @@ void func_0202601c(CaptureLine *a) {
         s16 f;
         s32 g;
         s32 h;
-        Unk020b2bfc *p = &data_020f44bc->mUnk_04;
-        s32 k = func_020b2bd4(p, 0x6488);
-        Unk020b2bfc *q;
+        RandomState *p = &data_020f44bc->mUnk_04;
+        s32 k = RandomBelow(p, 0x6488);
+        RandomState *q;
         if (k >= 0) {
-            e = data_020df688[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            e = gSinCosTable[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            e = -data_020df688[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            e = -gSinCosTable[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        e *= func_020b2bd4(p, 20) + 20;
+        e *= RandomBelow(p, 20) + 20;
         f = (s16) (e >> 12);
         q = &data_020f44bc->mUnk_04;
-        h = func_020b2bd4(q, 0x6488);
+        h = RandomBelow(q, 0x6488);
         h = (h < 0) ? -h : h;
-        g = func_020b2bd4(q, 20);
-        h = data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        g = RandomBelow(q, 20);
+        h = gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         h *= g + 20;
         if (func_02026608(a, j, x, y, f, (s16) (h >> 12), 0) == -1) {
             break;
@@ -124,12 +124,12 @@ void func_02025bbc(CaptureLine *a) {
             s32 n = FX_Atan2(l - m1, m - m2);
             s32 o;
             if (n >= 0) {
-                o = data_020df688[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                o = gSinCosTable[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                o = -data_020df688[(((-n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                o = -gSinCosTable[(((-n << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             s32 p = -(o << 5);
-            s32 q = -(data_020df688[((((n < 0 ? -n : n) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
+            s32 q = -(gSinCosTable[((((n < 0 ? -n : n) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 5);
             s32 x = l << 12;
             s32 y = m << 12;
             n += 0x1922;
@@ -144,15 +144,15 @@ void func_02025bbc(CaptureLine *a) {
             }
             s32 f;
             if (n >= 0) {
-                f = data_020df688[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                f = gSinCosTable[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                f = -data_020df688[(((-n << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                f = -gSinCosTable[(((-n << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             s32 r = -(f << 14) >> 12;
             if (n < 0) {
                 n = -n;
             }
-            s32 s = -(data_020df688[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 14) >> 12;
+            s32 s = -(gSinCosTable[(((n << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 14) >> 12;
             s32 v = 1;
             if (a->mUnk_4c94 > 0) {
                 if (a->mUnk_4c94 <= 4) {

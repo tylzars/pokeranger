@@ -84,11 +84,9 @@ extern "C" void func_01ffb280(UnkStruct_020346f0 *a) {
             reg_G3_VTX_16 = 0;
             reg_G3_COLOR = e;
             d += 0x800;
-            reg_G3_VTX_XY =
-                (u16) (b * data_020df688[g] * 16 >> 16) | ((u16) (c * data_020df688[g + 1] * 16 >> 16) << 16);
+            reg_G3_VTX_XY = (u16) (b * gSinCosTable[g] * 16 >> 16) | ((u16) (c * gSinCosTable[g + 1] * 16 >> 16) << 16);
             g = ((d & 0xffff) >> 4) * 2;
-            reg_G3_VTX_XY =
-                (u16) (b * data_020df688[g] * 16 >> 16) | ((u16) (c * data_020df688[g + 1] * 16 >> 16) << 16);
+            reg_G3_VTX_XY = (u16) (b * gSinCosTable[g] * 16 >> 16) | ((u16) (c * gSinCosTable[g + 1] * 16 >> 16) << 16);
         }
         reg_G3_END_VTXS = 0;
         reg_G3_MTX_POP = 1;
@@ -582,8 +580,8 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
             r = x << 12;
             s = y << 12;
             t = FX_Atan2Idx(dx, dy) >> 4;
-            u2 = -(data_020df688[t * 2] << 5);
-            u3 = -(data_020df688[t * 2 + 1] << 5);
+            u2 = -(gSinCosTable[t * 2] << 5);
+            u3 = -(gSinCosTable[t * 2 + 1] << 5);
             while (n <= m) {
                 n += 0x1000;
                 r += u2;
@@ -597,7 +595,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
                     o += 0x10000;
                     aa = (u16) (FX_Sqrt((sx * sx + sy * sy) << 2) << 4 >> 16);
                     ab = FX_Atan2Idx(sx, sy) >> 4;
-                    if (func_02026608(a, ty, cx, cy, -(data_020df688[ab * 2] >> 5), -(data_020df688[ab * 2 + 1] >> 5),
+                    if (func_02026608(a, ty, cx, cy, -(gSinCosTable[ab * 2] >> 5), -(gSinCosTable[ab * 2 + 1] >> 5),
                                       aa >> 2) == -1) {
                         break;
                     }
@@ -611,7 +609,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
         func_02062d74(&data_020f4724->mUnk_0b4, &x2, &y2);
         x2 = u0 + ((x2 + 8) << 9);
         y2 = u1 + ((y2 + 3) << 9);
-        func_020b1468(&q, x2, 0, y2);
+        SetVec(&q, x2, 0, y2);
         ((UnkStruct_0206facc *) &a->mUnk_01f8)->func_0206facc(&w, &q);
     }
 }

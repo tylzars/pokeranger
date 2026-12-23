@@ -115,7 +115,7 @@ s32 Character::func_02002524() {
 
 Vec3 Character::func_02002504(s32 a) {
     Vec3 v;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     return v;
 }
 
@@ -203,7 +203,7 @@ void Character::func_02002458(s32 a, s32 b, s32 c) {
 
 Vec3 Character::func_02002434() {
     Vec3 v;
-    func_020b1468(&v, 0, 0x4000, 0);
+    SetVec(&v, 0, 0x4000, 0);
     return v;
 }
 

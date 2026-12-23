@@ -4,6 +4,10 @@
 #include "main/code_020a9b4c.h"
 #include "main/code_020aef18.h"
 
+// Pen state a demo command writes each frame
+#define DEMO_PEN_DOWN 0
+#define DEMO_PEN_UP 1
+#define DEMO_PEN_HIDDEN 2
 class ComArc : public Com {
 public:
     ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
@@ -12,19 +16,19 @@ public:
         return ::operator new(a);
     }
 
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 08 */ s32 mPenState;
+    /* 0c */ s32 mCenterX;
+    /* 10 */ s32 mCenterY;
+    /* 14 */ s32 mInnerRadius;
+    /* 18 */ s32 mStartDistance;
+    /* 1c */ s32 mStartAngle;
+    /* 20 */ s32 mInnerSweep;
+    /* 24 */ s32 mOuterSweep;
 };
 
-void func_020ac358(Unk020a9b4cA *a, Com **b);
+void AddCom(Unk020a9b4cA *list, Com **item);
 
-inline void func_020ac358_inline2(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c) {
+inline void AddComTagged(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c) {
     if (a->mUnk_04 < a->mUnk_08) {
         a->mUnk_04++;
         a->mUnk_00[a->mUnk_04 - 1] = *b;
@@ -33,6 +37,6 @@ inline void func_020ac358_inline2(Unk020a9b4cA *a, Com **b, Unk020a9b4cG c) {
     }
 }
 
-inline void func_020ac358_inline(Unk020a9b4cA *a, Com **b) {
-    func_020ac358_inline2(a, b, Unk020a9b4cG());
+inline void AddComInline(Unk020a9b4cA *a, Com **b) {
+    AddComTagged(a, b, Unk020a9b4cG());
 }

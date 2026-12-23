@@ -29,16 +29,16 @@ static inline void RestAddHeadingStep(Vec3 *position, int step, int heading) {
     s32 index;
 
     if (heading >= 0) {
-        trig = data_020df688[((((heading << 16) / 0x6488) & 0xffff) >> 4) << 1];
+        trig = gSinCosTable[((((heading << 16) / 0x6488) & 0xffff) >> 4) << 1];
     } else {
-        trig = -data_020df688[((((-heading << 16) / 0x6488) & 0xffff) >> 4) << 1];
+        trig = -gSinCosTable[((((-heading << 16) / 0x6488) & 0xffff) >> 4) << 1];
     }
     position->x = position->x + (-(step * trig) >> 12);
     if (heading < 0) {
         heading = -heading;
     }
     index = (((heading << 16) / 0x6488) & 0xffff) >> 4;
-    trig = data_020df688[(index << 1) + 1];
+    trig = gSinCosTable[(index << 1) + 1];
     position->z = position->z + (-(step * trig) >> 12);
 }
 

@@ -38,11 +38,11 @@ s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 
     c.y = origin->y;
     c.z = origin->z + (trigger->mCorners[3] << 9);
     g1 = c;
-    f1 = *func_020b141c(&g1, &e);
-    func_020b144c(&a, &f1);
+    f1 = *SubtractFromVec(&g1, &e);
+    CopyVec(&a, &f1);
     i1 = *point;
-    h1 = *func_020b141c(&i1, &e);
-    func_020b144c(&b, &h1);
+    h1 = *SubtractFromVec(&i1, &e);
+    CopyVec(&b, &h1);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
         return FALSE;
@@ -51,11 +51,11 @@ s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 
     d.y = origin->y;
     d.z = origin->z + (trigger->mCorners[5] << 9);
     g2 = d;
-    f2 = *func_020b141c(&g2, &c);
-    func_020b144c(&a, &f2);
+    f2 = *SubtractFromVec(&g2, &c);
+    CopyVec(&a, &f2);
     i2 = *point;
-    h2 = *func_020b141c(&i2, &c);
-    func_020b144c(&b, &h2);
+    h2 = *SubtractFromVec(&i2, &c);
+    CopyVec(&b, &h2);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
         return FALSE;
@@ -64,21 +64,21 @@ s32 IsPointInTrigger(MissionState *p0, AreaTrigger *trigger, Vec3 *origin, Vec3 
     c.y = origin->y;
     c.z = origin->z + (trigger->mCorners[7] << 9);
     g3 = c;
-    f3 = *func_020b141c(&g3, &d);
-    func_020b144c(&a, &f3);
+    f3 = *SubtractFromVec(&g3, &d);
+    CopyVec(&a, &f3);
     i3 = *point;
-    h3 = *func_020b141c(&i3, &d);
-    func_020b144c(&b, &h3);
+    h3 = *SubtractFromVec(&i3, &d);
+    CopyVec(&b, &h3);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
         return FALSE;
     }
     g4 = e;
-    f4 = *func_020b141c(&g4, &c);
-    func_020b144c(&a, &f4);
+    f4 = *SubtractFromVec(&g4, &c);
+    CopyVec(&a, &f4);
     i4 = *point;
-    h4 = *func_020b141c(&i4, &c);
-    func_020b144c(&b, &h4);
+    h4 = *SubtractFromVec(&i4, &c);
+    CopyVec(&b, &h4);
     VEC_CrossProduct(&b, &a, &b);
     if (b.y < 0) {
         return FALSE;

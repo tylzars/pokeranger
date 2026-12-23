@@ -115,7 +115,7 @@ void func_020257e8(Unk02024a4c *a, Unk020655e0 *b) {
     if (GetHitEffectAliveFrames((Unk020655e0 *) a) >= 60) {
         if (GetHitEffectId(b) == 138) {
             p = &a->mUnk_0c;
-            func_020b1468(&v, -p->x, -p->y, -p->z);
+            SetVec(&v, -p->x, -p->y, -p->z);
             a->mUnk_0c.x = v.x;
             a->mUnk_0c.y = v.y;
             a->mUnk_0c.z = v.z;
@@ -137,16 +137,16 @@ void func_020254e8(CaptureLine *a) {
     w.z = v.z;
     if (a->mUnk_e1f8 == 10) {
         if (a->mUnk_1000 >= 1) {
-            func_020b1468(&d, (x - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_00) << 9, 0,
-                          (y - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_02) << 9);
+            SetVec(&d, (x - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_00) << 9, 0,
+                   (y - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_02) << 9);
             m = VEC_Mag(&d);
             if (m > 0) {
                 if (m < 0x800) {
                     m = 0x800;
                 }
-                func_020b12fc(&d, m);
+                ResizeVec(&d, m);
             }
-            func_020b144c(&a->mUnk_e1d4, &d);
+            CopyVec(&a->mUnk_e1d4, &d);
         }
         if (a->mUnk_4c81 != 0) {
             w.y += GetEffectBaseHitExtent(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x156);
@@ -216,8 +216,8 @@ void func_02025140(CaptureLine *a) {
     if (a->mUnk_e1f8 == 6) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1000 >= 1) {
             if (a->mUnk_1004 != a->mUnk_1000) {
-                func_020b1468(&d, (x - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_00) << 9, 0,
-                              (y - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_02) << 9);
+                SetVec(&d, (x - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_00) << 9, 0,
+                       (y - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_02) << 9);
                 m = VEC_Mag(&d);
                 if (m > 0) {
                     a->mUnk_e1cc += m;
@@ -230,8 +230,8 @@ void func_02025140(CaptureLine *a) {
                     if (m < 0x800) {
                         m = 0x800;
                     }
-                    func_020b12fc(&d, m);
-                    func_020b144c(&a->mUnk_e1e0, &d);
+                    ResizeVec(&d, m);
+                    CopyVec(&a->mUnk_e1e0, &d);
                 }
             } else {
                 a->mUnk_e1cc -= 0x1000;
@@ -277,8 +277,8 @@ void func_02024edc(CaptureLine *a) {
     if (a->mUnk_e1f8 == 5) {
         if (a->mUnk_4c80 != 0 && a->mUnk_1000 >= 1) {
             if (a->mUnk_1004 != a->mUnk_1000) {
-                func_020b1468(&d, (x - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_00) << 9, 0,
-                              (y - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_02) << 9);
+                SetVec(&d, (x - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_00) << 9, 0,
+                       (y - (s16) a->mUnk_0400[a->mUnk_1000 - 1].mUnk_02) << 9);
                 m = VEC_Mag(&d);
                 if (m > 0) {
                     a->mUnk_e1d0 += m;
@@ -291,8 +291,8 @@ void func_02024edc(CaptureLine *a) {
                     if (m < 0x800) {
                         m = 0x800;
                     }
-                    func_020b12fc(&d, m);
-                    func_020b144c(&a->mUnk_e1ec, &d);
+                    ResizeVec(&d, m);
+                    CopyVec(&a->mUnk_e1ec, &d);
                 }
             } else {
                 a->mUnk_e1d0 -= 0x1000;
@@ -340,7 +340,7 @@ void func_02024d84(CaptureLine *a, Vec3 *b) {
             a->mUnk_dd60[i].mUnk_14.mUnk_00 = t.mUnk_00;
             a->mUnk_dd60[i].mUnk_14.mUnk_04 = t.mUnk_04;
             if (IsEffectAlive(&a->mUnk_dd60[i].mUnk_14)) {
-                func_020b144c(&a->mUnk_dd60[i].mUnk_08, &v);
+                CopyVec(&a->mUnk_dd60[i].mUnk_08, &v);
                 a->mUnk_dd60[i].mUnk_04 = 600;
                 a->mUnk_dd60[i].mUnk_00 = 0;
                 break;
@@ -374,22 +374,22 @@ void func_02024a4c(CaptureLine *a) {
                     if (func_02024a4c_inline2(&a->mUnk_dd60[i].mUnk_08, &t) < 0x800) {
                         Vec3 g;
                         g = func_02024a4c_inline();
-                        s32 x = func_020b2bd4(&data_020f44bc->mUnk_04, 256);
-                        m = func_020b2bd4(&data_020f44bc->mUnk_04, 192);
-                        func_020b1468(&o, g.x + ((x + 8) << 9), 0, g.z + ((m + 3) << 9));
-                        func_020b144c(&a->mUnk_dd60[i].mUnk_08, &o);
+                        s32 x = RandomBelow(&data_020f44bc->mUnk_04, 256);
+                        m = RandomBelow(&data_020f44bc->mUnk_04, 192);
+                        SetVec(&o, g.x + ((x + 8) << 9), 0, g.z + ((m + 3) << 9));
+                        CopyVec(&a->mUnk_dd60[i].mUnk_08, &o);
                     }
                     v1 = FX_Atan2(t.x - a->mUnk_dd60[i].mUnk_08.x, t.z - a->mUnk_dd60[i].mUnk_08.z);
                     if (v1 >= 0) {
-                        m = data_020df688[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        m = gSinCosTable[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        m = -data_020df688[(((-v1 << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        m = -gSinCosTable[(((-v1 << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
                     t.x += -(m << 8) >> 12;
                     if (v1 < 0) {
                         v1 = -v1;
                     }
-                    t.z += -(data_020df688[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 8) >> 12;
+                    t.z += -(gSinCosTable[(((v1 << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 8) >> 12;
                     SetEffectPos(&a->mUnk_dd60[i].mUnk_14, &t);
                 }
             }

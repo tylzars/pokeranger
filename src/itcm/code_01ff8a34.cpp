@@ -56,19 +56,19 @@ void DrawCharacterShadow(Unk02003260A *character) {
     if (character->mUnk_5f0 == 7) {
         if (((UnkStruct_02007bc4 *) character)->func_02011824(&freePos) != 0) {
             freePosCopy = freePos;
-            func_020b144c(&position, &freePosCopy);
+            CopyVec(&position, &freePosCopy);
         } else {
             basePos = *character->vfunc_130();
-            func_020b144c(&position, &basePos);
+            CopyVec(&position, &basePos);
         }
         position.y = 0;
     } else {
         ownPos = *character->vfunc_130();
-        func_020b144c(&position, &ownPos);
+        CopyVec(&position, &ownPos);
         offset.x = character->mUnk_670;
         offset.y = character->mUnk_674;
         offset.z = character->mUnk_678;
-        func_020b1434(&position, &offset);
+        AddToVec(&position, &offset);
         position.y = 0;
     }
     character->mUnk_4d8 = RoundDownPosition(&position);
@@ -108,7 +108,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
     speed = character->mUnk_66c;
     velocity = character->mUnk_650;
     if (VEC_Mag(&velocity) > 0) {
-        func_020b12fc(&velocity, speed);
+        ResizeVec(&velocity, speed);
     }
     if (character->mUnk_750 == 4) {
         mapParam = ((Unk02003260C *) character->mUnk_2f8)->mUnk_1a68;
@@ -131,7 +131,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
             Vec3 cameraTarget;
             Unk02053e88A cameraTargetResult = func_02053e88(camera);
             cameraTarget = cameraTargetResult;
-            func_020b144c(&position, &cameraTarget);
+            CopyVec(&position, &cameraTarget);
             character->mUnk_7f0 = pointX;
             character->mUnk_7f4 = pointY;
             character->mUnk_7f8 = pointZ;
@@ -161,32 +161,32 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
         }
         if (pushLength > 0) {
             if (speed > pushLength) {
-                func_020b1434(&velocity, &push);
+                AddToVec(&velocity, &push);
             } else {
                 kept = velocity;
                 if (VEC_Mag(&kept) > 0) {
                     pushDir = push;
-                    func_020b132c(&pushDir);
+                    NormalizeVec(&pushDir);
                     speed = VEC_DotProduct(&kept, &pushDir);
                     if (speed < 0) {
                         speed = -speed;
                     }
-                    func_020b12fc(&kept, speed);
+                    ResizeVec(&kept, speed);
                     Vec3 rest;
                     Vec3 velocityCopy;
                     velocityCopy = velocity;
-                    rest = *func_020b141c(&velocityCopy, &kept);
-                    func_020b144c(&kept, &rest);
+                    rest = *SubtractFromVec(&velocityCopy, &kept);
+                    CopyVec(&kept, &rest);
                 }
                 Vec3 total;
                 Vec3 keptCopy;
                 keptCopy = kept;
-                total = *func_020b1434(&keptCopy, &push);
-                func_020b144c(&velocity, &total);
+                total = *AddToVec(&keptCopy, &push);
+                CopyVec(&velocity, &total);
             }
         }
     }
-    func_020b1434(&position, &velocity);
+    AddToVec(&position, &velocity);
     position.y = position.y + character->mUnk_65c;
     if (position.y < 0) {
         position.y = 0;
@@ -202,7 +202,7 @@ Vec3 ComputeCharacterNextPos(Unk02003260A *character) {
         corner.x = pointX;
         corner.y = originY;
         corner.z = pointZ;
-        Vec3 *farCorner = func_020b1434(&corner, &mapSize);
+        Vec3 *farCorner = AddToVec(&corner, &mapSize);
         s32 maxX = farCorner->x;
         s32 maxZ = farCorner->z;
         if (position.x < pointX) {
@@ -238,7 +238,7 @@ s32 AdvanceColorFade(ColorFade *fade) {
     remaining = fade->mFadeTimer;
     if (remaining > 0) {
         total = fade->mFadeFrameCount;
-        func_020b11e8(0x4000, total);
+        StartDivide(0x4000, total);
         startColor = fade->mStartColor;
         startAlpha = fade->mStartAlpha;
         alphaDelta = fade->mEndAlpha - startAlpha;
@@ -246,7 +246,7 @@ s32 AdvanceColorFade(ColorFade *fade) {
         startGreen = (startColor & 0x3e0) >> 5;
         startBlue = (startColor & 0x7c00) >> 10;
         endColor = fade->mEndColor;
-        ratio = (total - remaining) * func_020b11c4();
+        ratio = (total - remaining) * GetDivideQuotient();
         s32 redDelta = (endColor & 0x1f) - startRed;
         s32 greenDelta = ((endColor & 0x3e0) >> 5) - startGreen;
         s32 blueDelta = ((endColor & 0x7c00) >> 10) - startBlue;
@@ -432,9 +432,9 @@ void ZSortCamera::func_v1() {
     ZSort *entry;
     s32 k;
 
-    func_020b11e8(gZSortMinX + gZSortMaxX, 3);
+    StartDivide(gZSortMinX + gZSortMaxX, 3);
     ClearPolygonAttr(&mUnk_44);
-    leftBound = func_020b11c4();
+    leftBound = GetDivideQuotient();
     rightBound = leftBound * 2;
     rightId = 23;
     leftId = 23;

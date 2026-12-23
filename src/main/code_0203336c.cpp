@@ -737,13 +737,13 @@ void UnkStruct_020346f0::func_0203336c(Vec3 *b) {
                 s32 o = mUnk_714;
                 s32 p;
                 if (o >= 0) {
-                    p = data_020df688[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    p = gSinCosTable[(((o << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 } else {
-                    p = -data_020df688[(((-o << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    p = -gSinCosTable[(((-o << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
                 v.x += -(p * 0x3000) >> 12;
                 s32 q = o < 0 ? -o : o;
-                v.z += -(data_020df688[(((q << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
+                v.z += -(gSinCosTable[(((q << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
                 SetEffectPos(&mUnk_56c, &v);
                 mUnk_714 = WrapRadians(o + 0x359);
                 mHeading = mUnk_714;

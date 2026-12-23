@@ -20,7 +20,7 @@ public:
     virtual ~MapBase();
 };
 
-struct Unk02048accH : public Unk020b2bfc {
+struct Unk02048accH : public RandomState {
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
@@ -74,7 +74,7 @@ struct GeneList {
     GeneList();
     ~GeneList();
 
-    /* 0x00 */ Unk020b2bfc mUnk_00;
+    /* 0x00 */ RandomState mUnk_00;
     /* 0x08 */ u8 *mUnk_08;
     /* 0x0c */ Unk02048accK *mUnk_0c;
     /* 0x10 */ Unk02048accL *mUnk_10;

@@ -690,11 +690,11 @@ static inline void CallBackupCallback(CardBackup *backup) {
 
 void FinishCardBackupWrite(void *arg) {
     UnlockBackup(gCardBackup->mLockId);
-    gCardBackup->mFlags &= ~1;
+    gCardBackup->mFlags &= ~BACKUP_WRITING;
     CallBackupCallback(gCardBackup);
 }
 
-CardBackup *func_020b2e34(CardBackup *backup) {
+CardBackup *InitCardBackup(CardBackup *backup) {
     backup->mType = 0;
     backup->mFlags = 0;
     backup->mCallback = NULL;
@@ -703,7 +703,7 @@ CardBackup *func_020b2e34(CardBackup *backup) {
     return backup;
 }
 
-void func_020b2e10(CardBackup *backup) {
+void SetupCardBackup(CardBackup *backup) {
     u32 lockId;
     if (IsCardInitialized() == 0) {
         func_020cff10();
@@ -766,11 +766,11 @@ s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...)
 
 void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size, void (*callback)(void *, ...),
                           void *callbackArg, ...) {
-    if ((backup->mFlags & 1) != 0) {
+    if ((backup->mFlags & BACKUP_WRITING) != 0) {
         WaitBackupAsync();
     }
     CARD_LockBackup(backup->mLockId);
-    backup->mFlags |= 1;
+    backup->mFlags |= BACKUP_WRITING;
     switch (backup->mType) {
         case 0x901:
         case 0xd01:

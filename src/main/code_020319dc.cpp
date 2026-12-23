@@ -29,7 +29,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             SpawnNoticeEffect();
             if (mKind == 0) {
 
-                s16 *sineTable = data_020df688;
+                s16 *sineTable = gSinCosTable;
                 for (; i < 4; i++) {
                     switch (i) {
                         case 0:
@@ -89,16 +89,16 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
                     goal = *target;
                     length = (GetFarDistance() >> 9) * 2 / 8;
                     if (heading >= 0) {
-                        sine = data_020df688[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        sine = -data_020df688[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
                     goal.x = goal.x - length * sine;
                     angle = heading;
                     if (angle < 0) {
                         angle = -angle;
                     }
-                    goal.z = goal.z - length * data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+                    goal.z = goal.z - length * gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
                     mTargetX = goal.x;
                     mTargetY = goal.y;
                     mTargetZ = goal.z;

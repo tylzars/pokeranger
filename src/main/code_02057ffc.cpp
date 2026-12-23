@@ -17,7 +17,7 @@ void func_02057ffc(MapCellAttr *a, Unk02003260C *b, Vec3 *c) {
     Vec3 e = b->mUnk_19ec;
     f = e;
 
-    func_020b141c(&d, &f);
+    SubtractFromVec(&d, &f);
     s32 g = d.x >> 12;
     s32 h = d.z >> 12;
     w.g = g;

@@ -65,7 +65,7 @@ void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
     Unk0206a318C d;
     u16 e;
     s32 f;
-    Unk020b2bfc *g;
+    RandomState *g;
     mUnk_20 = a;
     mUnk_24.x = b->x;
     mUnk_24.y = b->y;
@@ -77,10 +77,10 @@ void UnkStruct_0206fb6c::func_0206fb6c(void *a, Vec3 *b, Vec3 *c) {
     mUnk_18 = 0;
     func_0206fb58();
     g = &data_020f44bc->mUnk_04;
-    e = func_020b2bfc(g);
-    f = func_020b2bd4(g, 24) + 16;
-    mUnk_08 = (s32) (((s64) f * data_020df688[(e >> 4) * 2 + 1] + 0x800) >> 12);
-    mUnk_10 = (s32) (((s64) f * data_020df688[(e >> 4) * 2] + 0x800) >> 12);
+    e = NextRandom(g);
+    f = RandomBelow(g, 24) + 16;
+    mUnk_08 = (s32) (((s64) f * gSinCosTable[(e >> 4) * 2 + 1] + 0x800) >> 12);
+    mUnk_10 = (s32) (((s64) f * gSinCosTable[(e >> 4) * 2] + 0x800) >> 12);
     mUnk_0c = 0;
     SetEffectHandle(&d, SpawnEffect(mUnk_20, 0x145, 0, 0, 0, 0, 0xffff, 0, 0, 6));
     mUnk_00.mUnk_00 = d.mUnk_00;

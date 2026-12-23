@@ -19,11 +19,11 @@ void SetupBgScreenMap(Bg *background) {
         }
         if ((background->mFlags & BG_FLAG_ENTRY_COUNT_SET) == 0 && background->mScreenMap != NULL &&
             setCount != count) {
-            func_020b20b0(background->mScreenMap);
+            FreeBlock(background->mScreenMap);
             background->mScreenMap = NULL;
         }
         if (background->mScreenMap == NULL) {
-            background->mScreenMap = func_020b20e8(count * 2);
+            background->mScreenMap = AllocBlock(count * 2);
         }
         background->mScreenEntryCount = count;
     }

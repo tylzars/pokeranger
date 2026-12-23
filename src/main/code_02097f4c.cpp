@@ -521,8 +521,8 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     s32 inTag;
     u16 *start;
     char *numberText;
-    u16 *part = (u16 *) func_020b20e8(0x80);
-    numberText = (char *) func_020b20e8(12);
+    u16 *part = (u16 *) AllocBlock(0x80);
+    numberText = (char *) AllocBlock(12);
     start = dest;
     inTag = 0;
     char format[12];
@@ -641,8 +641,8 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     }
     *dest = 0;
     args->mLength = (u32) ((u8 *) dest - (u8 *) start) >> 1;
-    func_020b20b0(numberText);
-    func_020b20b0(part);
+    FreeBlock(numberText);
+    FreeBlock(part);
     return dest;
 }
 
@@ -702,10 +702,10 @@ u32 LoadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
     u16 *resolved;
     raw[0] = 0;
     size = ReadMessageText(args, textId, raw);
-    resolved = (u16 *) func_020b20e8((size + 16) * 2);
+    resolved = (u16 *) AllocBlock((size + 16) * 2);
     ExpandMessageTags(args, ResolveMessageConditions(args, resolved, raw), raw);
     MIi_CpuCopy16(raw, dest, args->mLength * 2 + 2);
-    func_020b20b0(resolved);
+    FreeBlock(resolved);
     return size;
 }
 
@@ -861,14 +861,14 @@ MessageTextMgr::MessageTextMgr() {
     if (gMessageTextMgr == NULL) {
         gMessageTextMgr = this;
     }
-    mTextBuffer = (u16 *) func_020b20e8(0x800);
+    mTextBuffer = (u16 *) AllocBlock(0x800);
 }
 
 MessageTextMgr::~MessageTextMgr() {
     if (gMessageTextMgr == this) {
         gMessageTextMgr = NULL;
     }
-    func_020b20b0(mTextBuffer);
+    FreeBlock(mTextBuffer);
 }
 
 u16 *GetPokemonName(MessageTextMgr *mgr, u32 pokemonId, u8 variant) {

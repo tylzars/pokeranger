@@ -55,7 +55,7 @@ s32 LoadMissionFile(MissionData *missionData) {
         if (OpenCompressibleFile(&file, missionData->mUnk_164)) {
             loaded = 1;
             size = GetFileDataSize(&file);
-            missionData->mMissionFile = (u8 *) func_020b20e8(size);
+            missionData->mMissionFile = (u8 *) AllocBlock(size);
             ReadFileData(&file, missionData->mMissionFile, 0);
             DC_FlushRange(missionData->mMissionFile, size);
             bytes = missionData->mMissionFile;
@@ -74,7 +74,7 @@ s32 LoadMissionFile(MissionData *missionData) {
     } else {
         InitFile(&deliveryFile);
         if (OpenCompressibleFile(&deliveryFile, missionData->mUnk_164)) {
-            missionData->mMissionFile = (u8 *) func_020b20e8(func_0201b174_inline2(&deliveryFile, 1));
+            missionData->mMissionFile = (u8 *) AllocBlock(func_0201b174_inline2(&deliveryFile, 1));
             if (ReadFileData(&deliveryFile, missionData->mMissionFile, 0)) {
                 DC_FlushRange(missionData->mMissionFile, GetFileDataSize(&deliveryFile));
                 loaded = 1;
@@ -93,9 +93,9 @@ s32 LoadMissionFile(MissionData *missionData) {
             func_020d59ac(name, c1 != 0 ? c1 + 1 : missionData->mUnk_164);
             r6 = GetSaveFileSize(data_020f187c, name);
             if (r6 == 0) {
-                missionData->mMissionFile = (u8 *) func_020b20e8(0x20);
+                missionData->mMissionFile = (u8 *) AllocBlock(0x20);
             } else {
-                missionData->mMissionFile = (u8 *) func_020b20e8(r6);
+                missionData->mMissionFile = (u8 *) AllocBlock(r6);
             }
             switch (ReadSaveFileByName(data_020f187c, missionData->mMissionFile, r6, name)) {
                 case 0:
@@ -189,7 +189,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             if (v == 0) {
                 k1 = 0;
                 m1 = (u32) n16 / 0x50;
-                missionData->mConvertedNpcList = (Unk0201b174B *) func_020b20e8(m1 * 0x5c);
+                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(m1 * 0x5c);
                 {
                     Unk0201b174B *w = missionData->mConvertedNpcList;
                     Unk0201b174C *x = (Unk0201b174C *) s;
@@ -221,7 +221,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             } else if (v == 1) {
                 k2 = 0;
                 m2 = (u32) n16 / 0x50;
-                missionData->mConvertedNpcList = (Unk0201b174B *) func_020b20e8(m2 * 0x5c);
+                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(m2 * 0x5c);
                 {
                     Unk0201b174B *w = missionData->mConvertedNpcList;
                     Unk0201b174D *x = (Unk0201b174D *) s;
@@ -254,7 +254,7 @@ s32 LoadMissionFile(MissionData *missionData) {
             } else if (v == 2) {
                 k3 = 0;
                 m3 = (u32) n16 / 0x54;
-                missionData->mConvertedNpcList = (Unk0201b174B *) func_020b20e8(m3 * 0x5c);
+                missionData->mConvertedNpcList = (Unk0201b174B *) AllocBlock(m3 * 0x5c);
                 {
                     Unk0201b174B *w = missionData->mConvertedNpcList;
                     Unk0201b174E *x = (Unk0201b174E *) s;

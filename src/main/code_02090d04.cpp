@@ -87,7 +87,7 @@ Vec3 func_02090f98(Yakumono *a, UnkStruct_020346f0 *b) {
     }
     a->mUnk_5c0 = CreateBillboard(data_020f1888, a->mUnk_6a0[0]);
     SetBillboardColor(a->mUnk_5c0, 0x7fff);
-    func_020b1468(&t, 0x10000, 0x10000, 0x1000);
+    SetVec(&t, 0x10000, 0x10000, 0x1000);
     w = a->mUnk_5c0;
     w->mUnk_70 = t.x;
     w->mUnk_74 = t.y;
@@ -189,7 +189,7 @@ void Yakumono::func_020023f4(s32 a) {
 
 Vec3 Yakumono::func_02002434() {
     Vec3 v;
-    func_020b1468(&v, 0, 0x5000, 0);
+    SetVec(&v, 0, 0x5000, 0);
     return v;
 }
 

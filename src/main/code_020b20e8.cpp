@@ -13,7 +13,7 @@ void *operator new(unsigned long a) {
     return b;
 }
 
-void *func_020b20e8(u32 size) {
+void *AllocBlock(u32 size) {
     void *block = AllocFromCurrentHeap(data_020f1864, size);
     if (block == NULL) {
         *(s32 *) 0 = 0;

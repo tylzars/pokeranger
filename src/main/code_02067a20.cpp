@@ -50,11 +50,11 @@ Unk020f46b0::Unk020f46b0() {
     s32 i;
     __cxa_vec_ctor(mUnk_0f70, 2, 12, (void (*)(void *)) ConstructTextureVram, (void (*)(void *)) DestructTextureVram);
     data_020f46b0 = this;
-    mUnk_0f60 = func_020b20e8(32);
-    mUnk_0f64 = func_020b20e8(32);
+    mUnk_0f60 = AllocBlock(32);
+    mUnk_0f64 = AllocBlock(32);
     for (i = 0; i < 3; i++) {
-        mUnk_0f00[i].mUnk_00 = func_020b20e8(1024);
-        mUnk_0f00[i].mUnk_04 = func_020b20e8(32);
+        mUnk_0f00[i].mUnk_00 = AllocBlock(1024);
+        mUnk_0f00[i].mUnk_04 = AllocBlock(32);
         mUnk_0f00[i].mUnk_1c = -1;
     }
     func_02066efc(this);
@@ -63,11 +63,11 @@ Unk020f46b0::Unk020f46b0() {
 Unk020f46b0::~Unk020f46b0() {
     s32 i;
     for (i = 0; i < 3; i++) {
-        func_020b20b0(mUnk_0f00[i].mUnk_00);
-        func_020b20b0(mUnk_0f00[i].mUnk_04);
+        FreeBlock(mUnk_0f00[i].mUnk_00);
+        FreeBlock(mUnk_0f00[i].mUnk_04);
     }
-    func_020b20b0(mUnk_0f64);
-    func_020b20b0(mUnk_0f60);
+    FreeBlock(mUnk_0f64);
+    FreeBlock(mUnk_0f60);
     data_020f46b0 = 0;
     __cxa_vec_cleanup(mUnk_0f70, 2, 12, (void (*)(void *)) DestructTextureVram);
 }

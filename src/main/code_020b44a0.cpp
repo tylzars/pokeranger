@@ -41,7 +41,7 @@ BOOL ReadFileData(CompressibleFile *file, void *buffer, s32 maxSize, ...) {
         }
         size = ReadFile(file, buffer, maxSize);
     } else {
-        chunk = (u8 *) func_020b20e8(FILE_READ_CHUNK_SIZE);
+        chunk = (u8 *) AllocBlock(FILE_READ_CHUNK_SIZE);
         ReadFile(file, &gCompressionHeader, 4);
         DC_FlushRange(&gCompressionHeader, 4);
         size = (u32) gCompressionHeader >> 8;
@@ -61,7 +61,7 @@ BOOL ReadFileData(CompressibleFile *file, void *buffer, s32 maxSize, ...) {
         } else {
             size = 0;
         }
-        func_020b20b0(chunk);
+        FreeBlock(chunk);
     }
     if (size >= 0) {
         return TRUE;

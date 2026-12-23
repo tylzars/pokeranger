@@ -2032,13 +2032,13 @@ public:
 class Unk0208f8c8E {
 public:
     Unk0208f8c8E() {
-        mUnk_00 = data_020f1864->mUnk_00;
+        mUnk_00 = data_020f1864->mCurrentHeap;
         mUnk_04 = 1;
     }
     ~Unk0208f8c8E() {
-        mUnk_00->mUnk_21 = mUnk_04;
+        mUnk_00->mReuseFreed = mUnk_04;
     }
 
-    /* 0x00 */ UnkStruct_020b2690 *mUnk_00;
+    /* 0x00 */ HeapView *mUnk_00;
     /* 0x04 */ u8 mUnk_04;
 };

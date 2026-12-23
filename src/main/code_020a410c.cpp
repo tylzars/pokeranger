@@ -871,15 +871,15 @@ s32 ScriptThread::func_020a410c(s32) {
         __clear(&v, 12);
         s32 d;
         if (c >= 0) {
-            d = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            d = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            d = -data_020df688[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            d = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         v.x = -d;
         if (c < 0) {
             c = -c;
         }
-        v.z = -data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        v.z = -gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);

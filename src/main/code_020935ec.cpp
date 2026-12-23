@@ -117,12 +117,12 @@ static inline int func_02093e28_inline(Yakumono *a) {
     return r;
 }
 
-static inline s32 func_02093a2c_inline(Unk020b2bfc *r, u32 n) {
+static inline s32 func_02093a2c_inline(RandomState *r, u32 n) {
     u32 a;
-    r->mUnk_04 *= 0x5d588b65;
-    a = r->mUnk_04;
-    r->mUnk_04 *= 0x5d588b65;
-    return ((u64) ((a & 0xffff0000) | (r->mUnk_04 >> 16)) * n) >> 32;
+    r->mValue *= RANDOM_MULTIPLIER;
+    a = r->mValue;
+    r->mValue *= RANDOM_MULTIPLIER;
+    return ((u64) ((a & 0xffff0000) | (r->mValue >> 16)) * n) >> 32;
 }
 
 s32 func_02094288(Yakumono *a, Vec3 *b) {
@@ -153,9 +153,9 @@ void func_02094104(Yakumono *a) {
                     s32 t = j * 0x1922;
                     s32 s;
                     if (t >= 0) {
-                        s = data_020df688[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        s = gSinCosTable[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        s = -data_020df688[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        s = -gSinCosTable[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
                     w.x = v.x + MUL_FIXED12_ROUNDED(s, 0x800);
                     w.z = z - (j + (i << 2)) * 0x1800;
@@ -208,7 +208,7 @@ void func_02093ec8(Yakumono *a) {
                 if (r9 != 0 && r9->mUnk_10 != 0) {
                     Unk020935ecC *c = &r9->mUnk_10[i];
                     if (c->mUnk_04 != 0 && (u32) c->mUnk_00 > 0x2000000) {
-                        s32 n = func_020b2bd4(&data_020f44bc->mUnk_04, c->mUnk_06);
+                        s32 n = RandomBelow(&data_020f44bc->mUnk_04, c->mUnk_06);
                         Unk020935ecD *e = c->mUnk_00;
                         for (k = 0; k < c->mUnk_04; e++, k++) {
                             if (n > e->mUnk_04) {
@@ -315,7 +315,7 @@ s32 func_02093c1c(Yakumono *a) {
                 v.x = c->x;
                 v.y = c->y;
                 v.z = c->z;
-                func_020b141c(&u, &v);
+                SubtractFromVec(&u, &v);
                 if (VEC_Mag(&u) < a->mUnk_5d4[i].mUnk_14) {
                     Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
                     ClearYakumonoTotals(a);
@@ -355,7 +355,7 @@ void func_02093a2c(Yakumono *a) {
                     } else {
                         e = (d << 12) / 100;
                     }
-                    func_020b1468(&f, e << 4, e << 4, 0x1000);
+                    SetVec(&f, e << 4, e << 4, 0x1000);
                     p->mUnk_70 = f.x;
                     p->mUnk_74 = f.y;
                     p->mUnk_78 = f.z;

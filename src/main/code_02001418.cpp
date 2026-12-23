@@ -28,7 +28,7 @@ Unk020011fc::~Unk020011fc() {
         ReleaseSound(b);
         ::operator delete(b);
     }
-    func_020b20b0(mUnk_146e0);
+    FreeBlock(mUnk_146e0);
 }
 
 s32 func_020014c0(Unk020011fc *c) {

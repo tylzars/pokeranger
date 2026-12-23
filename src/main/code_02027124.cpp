@@ -72,7 +72,7 @@ static inline void func_02027860_inline(Anchor *m) {
 static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
     Vec3 t;
     t = *b;
-    func_020b144c(a, &t);
+    CopyVec(a, &t);
 }
 
 inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
@@ -89,7 +89,7 @@ inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     }
     mUnk_2b8 = func_02066a98(this, data_020e6404);
     SetBillboardDataAndRestart(this, mUnk_2b8);
-    func_020b1468(&v0, 0, 0, 0x800);
+    SetVec(&v0, 0, 0, 0x800);
     SetBillboardPosition(this, &v0);
 }
 
@@ -101,7 +101,7 @@ inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     mUnk_2b8 = func_02066a98(this, "standObjDesc");
     mUnk_2bc = func_02066a98(this, "hideObjDesc");
     SetBillboardDataAndRestart(this, mUnk_2b8);
-    func_020b1468(&v1, 0, 0, 0x800);
+    SetVec(&v1, 0, 0, 0x800);
     SetBillboardPosition(this, &v1);
 }
 
@@ -141,12 +141,12 @@ CaptureLine::CaptureLine()
     mUnk_0004.mUnk_34 = data_020dd754[1];
     mUnk_0004.mUnk_38 = data_020dd754[2];
     mUnk_0004.mUnk_3c = data_020dd754[3];
-    func_020b1468(&v2, 0, 0, 0x1000);
+    SetVec(&v2, 0, 0, 0x1000);
     SetCameraPosition(&mUnk_0004, &v2);
-    func_020b1468(&v3, 0, 0, 0);
+    SetVec(&v3, 0, 0, 0);
     func_02027860_inline2(&mUnk_0004.mUnk_10, &v3);
     InitAndOpenFile(&f, "line.dat");
-    mUnk_48 = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    mUnk_48 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
     ReadFileData(&f, mUnk_48, 0);
     DC_FlushRange(mUnk_48, GetFileDataSize(&f));
     ClearDataFile(&u);
@@ -212,9 +212,9 @@ inline Billboard::~Billboard() {
 inline CaptureEffect::~CaptureEffect() {}
 
 inline Unk02028004::~Unk02028004() {
-    func_020b20b0(mUnk_18);
-    func_020b20b0(mUnk_14);
-    func_020b20b0(mUnk_10);
+    FreeBlock(mUnk_18);
+    FreeBlock(mUnk_14);
+    FreeBlock(mUnk_10);
 }
 
 Unk02027124C::~Unk02027124C() {}
@@ -271,7 +271,7 @@ Vec3 func_02027570(CaptureLine *b) {
     Vec3 v;
     Vec3 w;
     v = func_02027124_inline(data_020f44bc->mUnk_6f2c);
-    func_020b1468(&w, v.x + ((b->mUnk_4c84 + 8) << 9), 0, v.z + ((b->mUnk_4c86 + 3) << 9));
+    SetVec(&w, v.x + ((b->mUnk_4c84 + 8) << 9), 0, v.z + ((b->mUnk_4c86 + 3) << 9));
     return w;
 }
 
@@ -377,21 +377,21 @@ void func_02027274(CaptureLine *a, Vec3 *b) {
         s32 f;
         s32 g;
         s32 h;
-        Unk020b2bfc *p = &data_020f44bc->mUnk_04;
-        s32 k = func_020b2bd4(p, 0x6488);
-        Unk020b2bfc *q;
+        RandomState *p = &data_020f44bc->mUnk_04;
+        s32 k = RandomBelow(p, 0x6488);
+        RandomState *q;
         if (k >= 0) {
-            e = data_020df688[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            e = gSinCosTable[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            e = -data_020df688[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            e = -gSinCosTable[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        e *= func_020b2bd4(p, 20) + 20;
+        e *= RandomBelow(p, 20) + 20;
         f = (e << 4) >> 16;
         q = &data_020f44bc->mUnk_04;
-        h = func_020b2bd4(q, 0x6488);
+        h = RandomBelow(q, 0x6488);
         h = (h < 0) ? -h : h;
-        g = func_020b2bd4(q, 20);
-        g = (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g) << 4) >> 16;
+        g = RandomBelow(q, 20);
+        g = (gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g) << 4) >> 16;
         if (func_02026608(a, 10, c, d, (s16) (f * 2), (s16) (g * 2), 60) == ~j) {
             break;
         }
@@ -412,22 +412,22 @@ void func_02027124(CaptureLine *a, Vec3 *b) {
         s16 f;
         s32 g;
         s32 h;
-        Unk020b2bfc *p = &data_020f44bc->mUnk_04;
-        s32 k = func_020b2bd4(p, 0x6488);
-        Unk020b2bfc *q;
+        RandomState *p = &data_020f44bc->mUnk_04;
+        s32 k = RandomBelow(p, 0x6488);
+        RandomState *q;
         if (k >= 0) {
-            e = data_020df688[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            e = gSinCosTable[(((k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            e = -data_020df688[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            e = -gSinCosTable[(((-k << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        e *= func_020b2bd4(p, 20) + 20;
+        e *= RandomBelow(p, 20) + 20;
         f = (s16) (e >> 12);
         q = &data_020f44bc->mUnk_04;
-        h = func_020b2bb8(q, 0x1922);
+        h = RandomSigned(q, 0x1922);
         h = (h < 0) ? (-h) : (h);
-        g = func_020b2bd4(q, 20);
+        g = RandomBelow(q, 20);
         g = (s16) -
-            ((u32) (data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g)) >> 12);
+            ((u32) (gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * func_02027124_inline2(g)) >> 12);
         if (func_02026608(a, 11, c, d, f, g * 3, 60) == ~j) {
             break;
         }

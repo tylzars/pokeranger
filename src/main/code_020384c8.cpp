@@ -142,16 +142,16 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
                     angle = WrapRadians(heading + spread);
                     spread += 0xc91;
                     if (angle >= 0) {
-                        sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        sine = -data_020df688[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
                     probeX = position.x + (-sine << 1);
                     if (angle < 0) {
                         angle = -angle;
                     }
-                    cosine = data_020df688[((((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
-                    func_020b1468(&probe, probeX, position.y, position.z + (-cosine << 1));
+                    cosine = gSinCosTable[((((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
+                    SetVec(&probe, probeX, position.y, position.z + (-cosine << 1));
                     if (IsBlockedPosition(&probe)) {
                         blocked = 1;
                         break;

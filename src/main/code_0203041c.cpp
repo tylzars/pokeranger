@@ -226,8 +226,8 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
                 s32 v1 = v->x - GetPlayerPosition()->x;
                 Vec3 *w = vfunc_76();
                 s32 v2 = w->z - GetPlayerPosition()->z;
-                func_020b1468(&n, -v1, 0, -v2);
-                func_020b132c(&n);
+                SetVec(&n, -v1, 0, -v2);
+                NormalizeVec(&n);
                 mUnk_6a4.x = n.x;
                 mUnk_6a4.y = n.y;
                 mUnk_6a4.z = n.z;
@@ -258,7 +258,7 @@ void UnkStruct_020346f0::UpdateActionEffectState(Vec3 *step) {
     func_02042e7c();
     mUnk_680 = 300;
     int r = GetIdleActionValue();
-    func_020b1468(&z, 0, 0, 0);
+    SetVec(&z, 0, 0, 0);
     Vec3 *p = vfunc_80();
     v.x = p->x;
     v.y = p->y;

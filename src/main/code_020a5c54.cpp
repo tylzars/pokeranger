@@ -105,7 +105,7 @@ WazaSound *InitWazaSound(WazaSound *waza) {
     CompressibleFile file;
     InitFile(&file);
     OpenCompressibleFile(&file, "snd_waza.sad");
-    waza->mBankNos = (u8 *) func_020b20e8(func_020a5ec8_inline2(&file, 1));
+    waza->mBankNos = (u8 *) AllocBlock(func_020a5ec8_inline2(&file, 1));
     ReadFileData(&file, waza->mBankNos, 0);
     waza->mVolume = 0x7f;
     waza->mUseFullVolume = FALSE;
@@ -121,9 +121,9 @@ WazaSound *ReleaseWazaSound(WazaSound *waza) {
     s32 i;
     for (i = 0; i < 2; i++) {
         NNS_SndHandleReleaseSeq(&waza->mSeqPlayers[i]);
-        func_020b20b0(waza->mHeapBuffers[i]);
+        FreeBlock(waza->mHeapBuffers[i]);
     }
-    func_020b20b0(waza->mBankNos);
+    FreeBlock(waza->mBankNos);
     gWazaSound = NULL;
     return waza;
 }
@@ -135,7 +135,7 @@ void InitWazaSoundPlayers(WazaSound *sounds) {
     s32 zeroPlayer = 0;
     for (i = 0; i < 2; i++) {
         NNSSndArc *arc;
-        sounds->mHeapBuffers[i] = func_020b20e8(0x6f00);
+        sounds->mHeapBuffers[i] = AllocBlock(0x6f00);
         sounds->mSoundHeaps[i] = NNS_SndHeapCreate((void *) (((u32) sounds->mHeapBuffers[i] + 31) & ~31), 0x6ee0);
         arc = &sounds->mSoundArcs[i];
         ArcInit(arc, (const u8 *) "waza.sad", sounds->mSoundHeaps[i], zeroGroup);

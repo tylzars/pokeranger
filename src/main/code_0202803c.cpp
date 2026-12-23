@@ -61,7 +61,7 @@ void func_02028cd4(const char *a, void **b, Unk02007048B **c) {
     u32 s;
     u8 *p;
     InitAndOpenFile(&f, a);
-    *b = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    *b = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
     ReadFileData(&f, *b, 0);
     DC_FlushRange(*b, GetFileDataSize(&f));
     s = GetFileDataSize(&f);
@@ -282,33 +282,33 @@ void func_0202857c(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
     u32 q;
     u32 r;
     if (f > 999) {
-        func_020b11e8(f, 1000);
+        StartDivide(f, 1000);
         func_02028780(a, b, c, 3, e);
-        func_020b117c(&q, &r);
+        GetDivideResults(&q, &r);
         func_020021e8(&b->mUnk_01c[3].mUnk_2a0, (u32) b->mUnk_01c[3].mUnk_30, q);
-        func_020b11e8(r, 100);
+        StartDivide(r, 100);
         func_02028710(a, b, 3, d);
-        func_020b117c(&q, &r);
+        GetDivideResults(&q, &r);
         func_020021e8(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
-        func_020b11e8(r, 10);
-        func_020b117c(&q, &r);
+        StartDivide(r, 10);
+        GetDivideResults(&q, &r);
         func_020021e8(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
         func_020021e8(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
     } else if (f > 99) {
-        func_020b11e8(f, 100);
+        StartDivide(f, 100);
         func_02028780(a, b, c, 2, e);
-        func_020b117c(&q, &r);
+        GetDivideResults(&q, &r);
         func_020021e8(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
-        func_020b11e8(r, 10);
+        StartDivide(r, 10);
         func_02028710(a, b, 2, d);
-        func_020b117c(&q, &r);
+        GetDivideResults(&q, &r);
         func_020021e8(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
         func_020021e8(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
     } else if (f > 9) {
-        func_020b11e8(f, 10);
+        StartDivide(f, 10);
         func_02028780(a, b, c, 1, e);
         func_02028710(a, b, 1, d);
-        func_020b117c(&q, &r);
+        GetDivideResults(&q, &r);
         func_020021e8(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
         func_020021e8(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
     } else {

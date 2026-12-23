@@ -28,11 +28,11 @@ void func_0200cd0c(Vec3 *a, Vec3 *b) {
 }
 
 void func_0200ccdc(Vec3 *a, Vec3 *b, s32 c) {
-    *a = *func_020b13b4(b, c);
+    *a = *ScaleVec(b, c);
 }
 
 void func_0200ccac(Vec3 *a, Vec3 *b, Vec3 *c) {
-    *a = *func_020b141c(b, c);
+    *a = *SubtractFromVec(b, c);
 }
 
 s32 func_0200cca0(Vec3 *a) {

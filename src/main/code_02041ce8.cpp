@@ -11,7 +11,7 @@ void UnkStruct_020346f0::func_02041ce8() {
     Unk0206a318C d;
     Unk0206a318C e;
     Unk0206a318C f;
-    func_020b1468(&b, 0, 0, 8);
+    SetVec(&b, 0, 0, 8);
     c = *vfunc_76();
     if (IsLargeSize() != 0) {
         SpawnPlainEffect(&d, this, 0x138, &c, 0, &b, 0xffff);

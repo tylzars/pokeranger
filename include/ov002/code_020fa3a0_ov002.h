@@ -105,7 +105,7 @@ struct Unk0210b130A {
 
 struct Billboard;
 class Item;
-class UnkStruct_020b2690;
+class HeapView;
 
 class UnkStruct_0204774c;
 class Map;
@@ -120,7 +120,7 @@ struct Unk0210b9d8D {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ UnkStruct_020b2690 *mUnk_04;
+    /* 04 */ HeapView *mUnk_04;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
 };

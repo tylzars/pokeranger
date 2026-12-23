@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+// Bit of CardBackup::mFlags
+#define BACKUP_WRITING 1
 #define SAVE_COPY_HEADER_SIZE 24
 #define SAVE_NAME_SIZE 28
 #define SAVE_ENTRY_SIZE 48
@@ -41,8 +43,8 @@ void WriteCardBackupAsync(CardBackup *backup, s32 offset, void *source, s32 size
 s32 WriteCardBackup(CardBackup *backup, s32 offset, void *source, s32 size, ...);
 u8 ReadCardBackup(CardBackup *backup, s32 offset, void *dest, s32 size, ...);
 void IdentifyCardBackup(CardBackup *backup, u32 type);
-void func_020b2e10(CardBackup *backup);
-CardBackup *func_020b2e34(CardBackup *backup);
+void SetupCardBackup(CardBackup *backup);
+CardBackup *InitCardBackup(CardBackup *backup);
 void FinishCardBackupWrite(void *arg);
 char *CopyPaddedString(void *store, char *dest, const char *source, u32 size, ...);
 s32 GetSaveStoreStatus(SaveStore *store);

@@ -323,7 +323,7 @@ public:
     /* 2c8 */ CommuMachineCtrl::CommuMachine mUnk_2c8;
 };
 
-struct Unk020b2bfc;
+struct RandomState;
 
 class UnkStruct_02106a30 {
 public:
@@ -335,7 +335,7 @@ public:
     void func_ov013_0210685c();
     void func_ov013_02106878(s32 a, s32 b);
 
-    /* 00 */ Unk020b2bfc *mUnk_00;
+    /* 00 */ RandomState *mUnk_00;
     /* 04 */ CommuCharCtrl::CommuChar *mUnk_04[2];
     /* 0c */ u8 mUnk_0c[2];
     /* 0e */ u8 mUnk_0e[2];
@@ -562,7 +562,7 @@ public:
     /* b678 */ UnkStruct_02106a30 mUnk_b678;
     /* b688 */ UnkStruct_02105e88 mUnk_b688;
     /* bc18 */ UnkStruct_02105784 mUnk_bc18;
-    /* bc30 */ Unk020b2bfc *mUnk_bc30;
+    /* bc30 */ RandomState *mUnk_bc30;
     /* bc34 */ UnkStruct_021048b0 *mUnk_bc34;
     /* bc38 */ u16 *mUnk_bc38;
     /* bc3c */ s32 mUnk_bc3c;

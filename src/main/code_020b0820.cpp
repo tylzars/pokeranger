@@ -28,7 +28,7 @@ Unk020f4fc8 *func_020b0838(Unk020f4fc8 *a) {
     a->mUnk_10 = 0;
     data_020f4fc8 = a;
     InitAndOpenFile(&f, "item/item_csv.dat");
-    a->mUnk_08 = func_020b20e8(func_020b0838_inline2(&f, 1));
+    a->mUnk_08 = AllocBlock(func_020b0838_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_08, 0);
     DC_FlushRange(a->mUnk_08, GetFileDataSize(&f));
     n = GetFileDataSize(&f);
@@ -54,6 +54,6 @@ Unk020f4fc8 *data_020f4fc8;
 
 Unk020f4fc8 *func_020b0820(Unk020f4fc8 *a) {
     data_020f4fc8 = 0;
-    func_020b20b0(a->mUnk_08);
+    FreeBlock(a->mUnk_08);
     return a;
 }

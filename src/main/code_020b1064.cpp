@@ -9,7 +9,7 @@
 
 void (*gVBlankCallback)();
 
-void func_020b117c(u32 *quotient, u32 *remainder) {
+void GetDivideResults(u32 *quotient, u32 *remainder) {
     while ((reg_CP_DIVCNT & 0x8000) != 0) {
     }
     *quotient = reg_CP_DIV_RESULT_L;
@@ -34,7 +34,7 @@ void RunVBlankIntr() {
     NopAfterVBlankIntr();
 }
 
-void func_020b10c0(void *unused) {
+void InitVBlankIntr(void *unused) {
     gVBlankCallback = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) RunVBlankIntr);
     OS_EnableIrqMask(1);
@@ -44,7 +44,7 @@ void func_020b10c0(void *unused) {
     OS_EnableInterrupts();
 }
 
-void func_020b1074(u32 mask, void (*handler)()) {
+void SetIntrHandler(u32 mask, void (*handler)()) {
     if ((mask & 1) != 0) {
         gVBlankCallback = handler;
         OS_SetIrqFunction(mask | 1, (void (*)(u32)) RunVBlankIntr);

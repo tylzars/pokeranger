@@ -96,7 +96,7 @@ extern "C" void DrawBillboard(Billboard *billboard) {
         texFarS = 0;
         texFarT = 0;
         s32 angleIndex = (billboard->mUnk_80 & 0xffff) >> 4;
-        s16 *sinCos = data_020df688;
+        s16 *sinCos = gSinCosTable;
         s32 cosAngle = sinCos[angleIndex * 2 + 1];
         s32 sinAngle = sinCos[angleIndex * 2];
         texEndS = (8 << part->mUnk_02) << 12;

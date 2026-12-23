@@ -68,12 +68,12 @@ GeneList::GeneList() {
     DataFile g;
     u32 n;
     u8 *q;
-    mUnk_00.mUnk_00 = 7;
-    mUnk_00.mUnk_04 = 7;
+    mUnk_00.mSeed = 7;
+    mUnk_00.mValue = 7;
     mUnk_08 = 0;
     gGeneList = this;
     InitAndOpenFile(&f, "map/gene_csv");
-    mUnk_08 = (u8 *) func_020b20e8(GetFileDataSize(&f) * (this != 0 ? 1 : 1));
+    mUnk_08 = (u8 *) AllocBlock(GetFileDataSize(&f) * (this != 0 ? 1 : 1));
     ReadFileData(&f, mUnk_08, 0);
     DC_FlushRange(mUnk_08, GetFileDataSize(&f));
     n = GetFileDataSize(&f);
@@ -90,7 +90,7 @@ GeneList::GeneList() {
 GeneList::~GeneList() {
     gGeneList = NULL;
     if (mUnk_08 != NULL) {
-        func_020b20b0(mUnk_08);
+        FreeBlock(mUnk_08);
     }
 }
 
@@ -105,7 +105,7 @@ u32 PickGeneListItem(GeneList *list, s32 row) {
         item++;
     }
 
-    roll = func_020b2bd4(&list->mUnk_00, total);
+    roll = RandomBelow(&list->mUnk_00, total);
     for (pick = entry->mUnk_04; pick->mUnk_00 != 0; pick++) {
         if (roll > pick->mUnk_02) {
             roll -= pick->mUnk_02;

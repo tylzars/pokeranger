@@ -9,6 +9,6 @@ void operator delete(void *a) {
     FreeInOwningHeap(data_020f1864, (u32) a);
 }
 
-void func_020b20b0(void *block) {
+void FreeBlock(void *block) {
     FreeInOwningHeap(data_020f1864, (u32) block);
 }

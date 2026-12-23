@@ -6,7 +6,7 @@
 #include "code_020c1734.h"
 
 extern "C" void VBlankIntrWait();
-extern s16 data_020df688[];
+extern s16 gSinCosTable[];
 
 void func_ov001_020facc4(s32 a, s16 b);
 

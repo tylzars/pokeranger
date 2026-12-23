@@ -19,8 +19,8 @@
 #pragma thumb off
 
 inline Unk02048accH::Unk02048accH() {
-    mUnk_00 = 7;
-    mUnk_04 = 7;
+    mSeed = 7;
+    mValue = 7;
 }
 
 s32 func_0206ca98(s32 a) {
@@ -105,12 +105,12 @@ void func_0206c838(Unk020655e0B *a, s32 b) {
         s = ((EffectBase *) a)->vfunc_08()->z;
     }
     c = a->mUnk_332;
-    func_020b11e8((b & 31) * (c & 31), 31);
+    StartDivide((b & 31) * (c & 31), 31);
     f = (Unk0206c838A) (((b & 0x3e0) >> 5) * ((c & 0x3e0) >> 5));
-    d = func_020b11c4();
-    func_020b11e8((s32) f, 31);
+    d = GetDivideQuotient();
+    StartDivide((s32) f, 31);
     e = ((b & 0x7c00) >> 10) * ((c & 0x7c00) >> 10);
-    m = func_020b11c4();
+    m = GetDivideQuotient();
     e = FX_DivS32(e, 31);
     SetBillboardColor(a, (u16) (d | (m << 5) | (e << 10)));
     SetZSortPolygonAttr((EffectBase *) a, 0, 0, 3, 0, (u8) h, 0);
@@ -197,8 +197,8 @@ void func_0206c650(Unk020655e0B *a) {
 
 void func_0206c598(Unk020655e0B *a) {
     s32 m;
-    a->mUnk_340 = func_020b2bd4(a->mUnk_364->mUnk_20, 0x100) + 0x200;
-    a->mUnk_344 = func_020b2bd4(a->mUnk_364->mUnk_20, 0xd6) + 0x8e;
+    a->mUnk_340 = RandomBelow(a->mUnk_364->mUnk_20, 0x100) + 0x200;
+    a->mUnk_344 = RandomBelow(a->mUnk_364->mUnk_20, 0xd6) + 0x8e;
     a->mUnk_348 = 0;
     switch (a->mUnk_33c) {
         case 4:
@@ -360,7 +360,7 @@ Unk020519ccH::~Unk020519ccH() {
         ::operator delete(mUnk_0020);
     }
     func_02066e70(data_020f46b0);
-    func_020b20b0(mUnk_0004);
+    FreeBlock(mUnk_0004);
     for (n = mUnk_000c; n != 0; n = next) {
         next = n->mUnk_360;
         if (n != 0) {

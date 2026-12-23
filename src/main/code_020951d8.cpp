@@ -144,11 +144,11 @@ void func_020953ec(Unk02092d04B *a, AnimChannel *b, Yakumono *c) {
                 break;
             case 6:
                 a->mUnk_48 = b->mCommand->mArg1 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                             RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 7:
                 a->mUnk_4a = b->mCommand->mArg1 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                             RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 8:
                 a->mUnk_48 = a->mUnk_48 + b->mCommand->mArg1;
@@ -191,11 +191,11 @@ void func_020953ec(Unk02092d04B *a, AnimChannel *b, Yakumono *c) {
                 break;
             case 15:
                 a->mUnk_4e = b->mCommand->mArg1 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                             RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 16:
                 a->mUnk_50 = b->mCommand->mArg1 +
-                             func_020b2bd4(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
+                             RandomBelow(&data_020f44bc->mUnk_04, b->mCommand->mArg2 - b->mCommand->mArg1 + 1);
                 break;
             case 17:
                 func_02095758(a, c, b->mCommand->mArg1);

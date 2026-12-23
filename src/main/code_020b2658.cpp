@@ -8,6 +8,6 @@ void FreeInOwningHeap(void *mgr, u32 address) {
     if (address == 0) {
         return;
     }
-    UnkStruct_020b2690 *heap = FindContainingHeap(mgr, address, 0, &data_020f1864->mRootHeap);
-    heap->vfunc_38(address);
+    HeapView *heap = FindContainingHeap(mgr, address, 0, &data_020f1864->mRootHeap);
+    heap->FreeBytes(address);
 }

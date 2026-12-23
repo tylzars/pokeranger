@@ -48,7 +48,7 @@ inline DemoArrow::DemoArrow(char *a) : EffectBase(a) {
     Vec3 v;
     mUnk_2b8 = func_02066a98(this, "standObjDesc");
     SetBillboardDataAndRestart(this, mUnk_2b8);
-    func_020b1468(&v, 0, 0, 0x800);
+    SetVec(&v, 0, 0, 0x800);
     SetBillboardPosition(this, &v);
     func_020669d8(this, 21);
 }
@@ -63,7 +63,7 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
     u8 *m;
     gTrialData = a;
     InitAndOpenFile(&f, "trial/trial_csv.dat");
-    a->mUnk_08 = func_020b20e8(func_020a92d8_inline(&f, 1));
+    a->mUnk_08 = AllocBlock(func_020a92d8_inline(&f, 1));
     ReadFileData(&f, a->mUnk_08, 0);
     DC_FlushRange(a->mUnk_08, GetFileDataSize(&f));
     k = GetFileDataSize(&f);
@@ -74,7 +74,7 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
     r = FindDataFileEntry(&c, "group");
     a->mUnk_00 = *(s32 *) FindDataFileEntry(&c, "trial_max");
     a->mUnk_04 = *(s32 *) FindDataFileEntry(&c, "trial_group_max");
-    a->mUnk_10 = (Unk020f4fbcE *) func_020b20e8(a->mUnk_00 << 3);
+    a->mUnk_10 = (Unk020f4fbcE *) AllocBlock(a->mUnk_00 << 3);
     for (i = 0; i < a->mUnk_00; i++) {
         TrialCommand *q;
         a->mUnk_10[i].mUnk_00 = 0;
@@ -99,7 +99,7 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
             a->mUnk_10[i].mUnk_00 = (p - q + 1) << 4;
         }
     }
-    a->mUnk_14 = (TrialGroup *) func_020b20e8((a->mUnk_04 - 1000) << 3);
+    a->mUnk_14 = (TrialGroup *) AllocBlock((a->mUnk_04 - 1000) << 3);
     for (j = 0; ((TrialGroupEntry *) r)->mGroupId != a->mUnk_04; j++) {
         u16 x = 0;
         u16 y = 0;
@@ -120,9 +120,9 @@ Unk020f4fbc *func_020a92d8(Unk020f4fbc *a) {
 
 Unk020f4fbc *func_020a92b4(Unk020f4fbc *a) {
     gTrialData = 0;
-    func_020b20b0(a->mUnk_14);
-    func_020b20b0(a->mUnk_10);
-    func_020b20b0(a->mUnk_08);
+    FreeBlock(a->mUnk_14);
+    FreeBlock(a->mUnk_10);
+    FreeBlock(a->mUnk_08);
     return a;
 }
 
@@ -131,8 +131,8 @@ inline DemoArrow::~DemoArrow() {}
 void func_020a9110(Trial *a) {
     Vec3 v;
     s32 i;
-    a->mRandom.mUnk_04 = (s32) OS_GetTick() | 1;
-    a->mRandom.mUnk_00 = a->mRandom.mUnk_04;
+    a->mRandom.mValue = (s32) OS_GetTick() | 1;
+    a->mRandom.mSeed = a->mRandom.mValue;
     a->mPlayerIndex = 0;
     a->mTrialId = 0;
     a->mMap = 0;
@@ -143,7 +143,7 @@ void func_020a9110(Trial *a) {
     a->mUseDemoPen = 0;
     a->mUsedDemoPen = 0;
     a->mArrow.mUnk_84 |= 1;
-    func_020b1468(&v, 0x10000, 0x10000, 0x1000);
+    SetVec(&v, 0x10000, 0x10000, 0x1000);
     a->mArrow.mUnk_70 = v.x;
     a->mArrow.mUnk_74 = v.y;
     a->mArrow.mUnk_78 = v.z;
@@ -208,25 +208,25 @@ Trial::Trial(Unk020fb90cC *b) : mRandom(7), mArrow(data_020ef204), mSound() {
     mKeepsBestResults = gTrialData->mUnk_0c[(s32) i1].mUnk_15 != 0 ? 1 : 0;
     Unk020a8f84D i2 = (Unk020a8f84D) b->mUnk_04;
     mKeepsStats = gTrialData->mUnk_0c[(s32) i2].mUnk_12 != 0 ? 1 : 0;
-    mSavedMapSeed = data_020f44bc->mUnk_04.mUnk_04;
+    mSavedMapSeed = data_020f44bc->mUnk_04.mValue;
     Unk020a8f84E i3 = (Unk020a8f84E) b->mUnk_04;
     if (gTrialData->mUnk_0c[(s32) i3].mUnk_11 != 0) {
         MapMgr *g = data_020f44bc;
-        Unk020b2bfc *t = &g->mUnk_04;
-        t->mUnk_04 = 15;
-        t->mUnk_00 = t->mUnk_04;
+        RandomState *t = &g->mUnk_04;
+        t->mValue = 15;
+        t->mSeed = t->mValue;
     }
     ResetTrial(this);
 }
 
 Trial::~Trial() {
     MapMgr *g = data_020f44bc;
-    Unk020b2bfc *t;
+    RandomState *t;
     Unk02048accH *a;
     t = &g->mUnk_04;
     a = (Unk02048accH *) t;
-    t->mUnk_04 = mSavedMapSeed;
-    a->mUnk_00 = t->mUnk_04;
+    t->mValue = mSavedMapSeed;
+    a->mSeed = t->mValue;
     if (mMap != 0) {
         func_020476d4(data_020f44bc, (Unk02003260C *) mMap);
     }

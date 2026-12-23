@@ -145,7 +145,7 @@ ModeTitleInit::ModeTitleInit() {
     SetRegionRangesEx(gRegionAllocator, 0, 0, 0, 0, 0, 0, 0, 0, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x1c000,
                       0x1c000, 0x20000);
     ResetRanges(gRangeAllocator);
-    func_020b1074(1, func_ov000_020fc9cc);
+    SetIntrHandler(1, func_ov000_020fc9cc);
 }
 
 inline BgMgrBase::~BgMgrBase() {}
@@ -155,7 +155,7 @@ inline BgMgr::~BgMgr() {
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
-    : std::auto_ptr<u8>(static_cast<u8 *>(func_020b20e8(a))), HeapExp((u32 *) get(), a) {}
+    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
@@ -183,7 +183,7 @@ ModeTitle::ModeTitle() : mUnk_15c(0x20000), mUnk_194(0), mUnk_198(-1), mUnk_19c(
 }
 
 ModeTitle::~ModeTitle() {
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2S_DB_BLDCNT = 0;
     data_020f18c8->mUnk_08.func_0201e754();
@@ -302,7 +302,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     ModeTitleMsgWindow *c2 = 0;
     s32 c3 = 0;
     s32 c4 = 0;
-    mUnk_1840 = func_020b20e8(32);
+    mUnk_1840 = AllocBlock(32);
     z = 0;
     MIi_CpuClear16(z, mUnk_1840, 32);
     mUnk_1848 = AllocInRange(gRangeAllocator, 32, 0);
@@ -399,7 +399,7 @@ MenuFileSelect::~MenuFileSelect() {
         delete mUnk_185c;
     }
     if (mUnk_6fb4 != 0) {
-        func_020b20b0(mUnk_6fb4);
+        FreeBlock(mUnk_6fb4);
     }
     if (mUnk_1844 != 0) {
         func_0201c970(gRegionAllocator, mUnk_1844);
@@ -434,28 +434,28 @@ MenuFileSelect::~MenuFileSelect() {
         delete mUnk_7000;
     }
     if (mUnk_6fb8 != 0) {
-        func_020b20b0(mUnk_6fb8);
+        FreeBlock(mUnk_6fb8);
     }
     if (mUnk_6fbc != 0) {
-        func_020b20b0(mUnk_6fbc);
+        FreeBlock(mUnk_6fbc);
     }
     if (mUnk_6fc0 != 0) {
-        func_020b20b0(mUnk_6fc0);
+        FreeBlock(mUnk_6fc0);
     }
     if (mUnk_6fc4 != 0) {
-        func_020b20b0(mUnk_6fc4);
+        FreeBlock(mUnk_6fc4);
     }
     if (mUnk_6fc8 != 0) {
-        func_020b20b0(mUnk_6fc8);
+        FreeBlock(mUnk_6fc8);
     }
     if (mUnk_17e8 != 0) {
-        func_020b20b0(mUnk_17e8);
+        FreeBlock(mUnk_17e8);
     }
     if (mUnk_17ec != 0) {
-        func_020b20b0(mUnk_17ec);
+        FreeBlock(mUnk_17ec);
     }
     if (mUnk_1840 != 0) {
-        func_020b20b0(mUnk_1840);
+        FreeBlock(mUnk_1840);
     }
     reg_G2S_DB_BLDCNT = 0;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffff1fff;
@@ -478,7 +478,7 @@ s32 MenuFileSelect::func_v2() {
                         p = GetKindText(gMessageTextMgr, 5, mUnk_3ee4);
                     }
                     if (mUnk_6fb4 == 0) {
-                        mUnk_6fb4 = func_020b20e8(0x50);
+                        mUnk_6fb4 = AllocBlock(0x50);
                     }
                     MIi_CpuCopy16(p, mUnk_6fb4, 0x28);
                     gMessageTextMgr->mText1 = (u32) mUnk_6fb4;
@@ -941,12 +941,12 @@ static inline Unk020f4fd0 *func_020fa448_inline() {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_020fa5ac_inline(&f) != 0) {
@@ -1042,7 +1042,7 @@ void MenuFileSelect::func_ov000_020fab38(s32 a) {
     ClearDataFile(&u);
     InitFile(&f);
     if (mUnk_17e8 == 0) {
-        mUnk_17e8 = func_020b20e8(0x1400);
+        mUnk_17e8 = AllocBlock(0x1400);
     }
     if (a == 0) {
         OpenCompressibleFile(&f, "mainmenu/menu_saveblack.dat");
@@ -1071,7 +1071,7 @@ void MenuFileSelect::func_ov000_020faa54() {
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_save.dat");
     if (mUnk_17ec == 0) {
-        mUnk_17ec = func_020b20e8(func_020fa5ac_inline2(&f, 1));
+        mUnk_17ec = AllocBlock(func_020fa5ac_inline2(&f, 1));
     }
     ReadFileData(&f, mUnk_17ec, 0);
     DC_FlushRange(mUnk_17ec, GetFileDataSize(&f));
@@ -1099,7 +1099,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
         if (mUnk_700d != 0) {
             if (mUnk_6fb8 == 0) {
                 OpenCompressibleFile(&f, "menu/icon_rangerrank.dat");
-                mUnk_6fb8 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
+                mUnk_6fb8 = AllocBlock(func_020fa5ac_inline2(&f, 1));
                 ReadFileData(&f, mUnk_6fb8, 0);
                 DC_FlushRange(mUnk_6fb8, GetFileDataSize(&f));
                 LoadDataFileData(&u, mUnk_6fb8, GetFileDataSize(&f));
@@ -1121,7 +1121,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
     if (mUnk_700a <= 1) {
         if (mUnk_6fc4 == 0) {
             OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
-            mUnk_6fc4 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
+            mUnk_6fc4 = AllocBlock(func_020fa5ac_inline2(&f, 1));
             ReadFileData(&f, mUnk_6fc4, 0);
             DC_FlushRange(mUnk_6fc4, GetFileDataSize(&f));
             LoadDataFileData(&u, mUnk_6fc4, GetFileDataSize(&f));
@@ -1142,7 +1142,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
             if (IsDeliveryMissionUnlocked(gGameData, k) != 0 && IsDeliveryMissionNew(gGameData, k) != 0) {
                 if (mUnk_6fc8 == 0) {
                     OpenCompressibleFile(&f, "mainmenu/icon_rnet_obj.dat");
-                    mUnk_6fc8 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
+                    mUnk_6fc8 = AllocBlock(func_020fa5ac_inline2(&f, 1));
                     ReadFileData(&f, mUnk_6fc8, 0);
                     DC_FlushRange(mUnk_6fc8, GetFileDataSize(&f));
                     LoadDataFileData(&u, mUnk_6fc8, GetFileDataSize(&f));
@@ -1164,7 +1164,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
     }
     if (mUnk_6fbc == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_save.dat");
-        mUnk_6fbc = func_020b20e8(func_020fa5ac_inline2(&f, 1));
+        mUnk_6fbc = AllocBlock(func_020fa5ac_inline2(&f, 1));
         ReadFileData(&f, mUnk_6fbc, 0);
         DC_FlushRange(mUnk_6fbc, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_6fbc, GetFileDataSize(&f));
@@ -1178,7 +1178,7 @@ void MenuFileSelect::func_ov000_020fa5ac() {
     }
     if (mUnk_6fc0 == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_save_select.dat");
-        mUnk_6fc0 = func_020b20e8(func_020fa5ac_inline2(&f, 1));
+        mUnk_6fc0 = AllocBlock(func_020fa5ac_inline2(&f, 1));
         ReadFileData(&f, mUnk_6fc0, 0);
         DC_FlushRange(mUnk_6fc0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_6fc0, GetFileDataSize(&f));

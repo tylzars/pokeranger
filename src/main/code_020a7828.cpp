@@ -181,9 +181,9 @@ void SetupTrialMap(Trial *trial) {
                             params.mSpawns[params.mSpawnCount].mUnk_18 = picks[j].mUnk_04;
                             params.mSpawns[params.mSpawnCount].mUnk_1a = picks[j].mUnk_08 * 60;
                             params.mSpawns[params.mSpawnCount].mUnk_04 = 0;
-                            params.mSpawns[params.mSpawnCount].mPosX = func_020b2bb8(&trial->mRandom, 96) << 9;
+                            params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                             params.mSpawns[params.mSpawnCount].mPosY = 0;
-                            params.mSpawns[params.mSpawnCount].mPosZ = func_020b2bb8(&trial->mRandom, 64) << 9;
+                            params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
                             params.mSpawns[params.mSpawnCount].mUnk_14 = 0x3244;
                             params.mSpawns[params.mSpawnCount].mUnk_1c = 0;
                             params.mSpawnCount++;

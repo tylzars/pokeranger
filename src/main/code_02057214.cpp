@@ -105,7 +105,7 @@ static inline void func_02057314_inline2(Vec3 *vec, Vec3 *subtracted) {
     copy.x = subtracted->x;
     copy.y = subtracted->y;
     copy.z = subtracted->z;
-    func_020b141c(vec, &copy);
+    SubtractFromVec(vec, &copy);
 }
 
 s32 GetMapNonFlowCollisionAt(Vec3 *pos) {
@@ -291,8 +291,8 @@ s32 FindSidestepDirection(MapColl *probe, Vec3 *pos, Vec3 *move, Vec3 *direction
     }
     return FALSE;
 found:
-    func_020b1468(&dir, stepX << 12, 0, stepZ << 12);
-    func_020b132c(&dir);
+    SetVec(&dir, stepX << 12, 0, stepZ << 12);
+    NormalizeVec(&dir);
     *direction = dir;
     return TRUE;
 }
@@ -331,7 +331,7 @@ Vec3 GetBaseFlowVelocity(Unk02057214B *mapSpecial) {
     velocity.x = mapSpecial->mBaseFlowX;
     velocity.y = mapSpecial->mBaseFlowY;
     velocity.z = mapSpecial->mBaseFlowZ;
-    func_020b13b4(&velocity, mapSpecial->mBaseFlowSpeed);
+    ScaleVec(&velocity, mapSpecial->mBaseFlowSpeed);
     return velocity;
 }
 
@@ -352,7 +352,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
     Vec3 cellPush;
     Vec3 center;
     Vec3 basePush;
-    func_020b1468(&push, 0, 0, 0);
+    SetVec(&push, 0, 0, 0);
     if (probe->mMap != NULL) {
         Unk02003260Y *mapSpecial = probe->mMap->mUnk_1ae0;
         s32 mode;
@@ -368,7 +368,7 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
         if (applyAll != 0 || (mode == 1 && applyAll == 0) || mode == 3) {
             mapSpecial = probe->mMap->mUnk_1ae0;
             basePush = func_02057314_inline(mapSpecial, pos);
-            func_020b1434(&push, &basePush);
+            AddToVec(&push, &basePush);
         }
         if ((func_02057214_inline(probe, pos) & 0x80000000) == 0) {
             goto end;
@@ -424,12 +424,12 @@ Unk02053e88A GetFlowPushAt(MapColl *probe, Vec3 *pos, s32 applyAll) {
             }
             func_02057314_inline2(&center, pos);
             center.y = 0;
-            if (func_020b126c(&center) > 0x200) {
-                func_020b12fc(&center, 0x200);
+            if (GetVecLengthXZ(&center) > 0x200) {
+                ResizeVec(&center, 0x200);
             }
-            func_020b1434(&cellPush, &center);
+            AddToVec(&cellPush, &center);
         }
-        func_020b1434(&push, &cellPush);
+        AddToVec(&push, &cellPush);
     }
 end:
     return (Unk02053e88A &) push;

@@ -70,10 +70,10 @@ MapBg::MapBg(Unk02096248C *b) {
     } while (p != &mUnk_f8[16]);
     func_0205539c(this, b->mUnk_02, 0x40, 0x40, 0x10000);
     if (mUnk_10.mUnk_01 != 0) {
-        mUnk_64 = func_020b20e8(2);
+        mUnk_64 = AllocBlock(2);
         *(s16 *) mUnk_64 = 0;
         DC_FlushRange(mUnk_64, 1);
-        mUnk_68 = (s16 *) func_020b20e8(0x80);
+        mUnk_68 = (s16 *) AllocBlock(0x80);
         for (c = 0; c < 32; c++) {
             mUnk_68[c] = 0;
         }
@@ -105,7 +105,7 @@ MapBg::MapBg(Unk02096248C *b) {
             e = mUnk_e4.mUnk_0c[3] - mUnk_e4.mUnk_0c[1] + 1;
             f = mUnk_10.mUnk_10;
             f = f * (d * e);
-            mUnk_60 = func_020b20e8(f);
+            mUnk_60 = AllocBlock(f);
             if (d == 16) {
                 MI_CpuCopy8((u8 *) mUnk_10.mUnk_08 + mUnk_10.mUnk_10 * (mUnk_e4.mUnk_0c[0] + mUnk_e4.mUnk_0c[1] * 16),
                             mUnk_60, f);
@@ -124,7 +124,7 @@ MapBg::MapBg(Unk02096248C *b) {
             mUnk_e4.mUnk_00 = t.mUnk_00;
             mUnk_e4.mUnk_02 = t.mUnk_02;
             g = (mUnk_e4.mUnk_02 - mUnk_e4.mUnk_00 + 1) * 2;
-            mUnk_64 = func_020b20e8(g * 2);
+            mUnk_64 = AllocBlock(g * 2);
             MI_CpuCopy8((u8 *) mUnk_10.mUnk_14 + mUnk_e4.mUnk_00, mUnk_64, g);
             DC_FlushRange(mUnk_64, g);
         } else {
@@ -138,7 +138,7 @@ MapBg::MapBg(Unk02096248C *b) {
             h = mUnk_e4.mUnk_04[2] - mUnk_e4.mUnk_04[0] + 1;
             i = mUnk_e4.mUnk_04[3] - mUnk_e4.mUnk_04[1] + 1;
             j = h * i * 2;
-            mUnk_68 = (s16 *) func_020b20e8(j * 2);
+            mUnk_68 = (s16 *) AllocBlock(j * 2);
             if (h == mUnk_10.mUnk_20) {
                 MI_CpuCopy8((u8 *) mUnk_10.mUnk_1c + (mUnk_e4.mUnk_04[0] + mUnk_e4.mUnk_04[1] * mUnk_10.mUnk_20) * 2,
                             mUnk_68, j);
@@ -171,15 +171,15 @@ MapBg::MapBg(Unk02096248C *b) {
             mUnk_86++;
         }
         c = (mUnk_84 * mUnk_86) * 2;
-        mUnk_78 = (s16 *) func_020b20e8(c);
-        mUnk_7c = (s16 *) func_020b20e8(c);
+        mUnk_78 = (s16 *) AllocBlock(c);
+        mUnk_7c = (s16 *) AllocBlock(c);
         c = mUnk_10.mUnk_24 * mUnk_10.mUnk_26;
-        mUnk_80 = (s16 *) func_020b20e8(c * 2);
+        mUnk_80 = (s16 *) AllocBlock(c * 2);
         for (d = 0; d < c; d++) {
             mUnk_80[d] = -1;
         }
         c = c * mUnk_10.mUnk_28;
-        mUnk_74 = func_020b20e8(mUnk_10.mUnk_28 * c * 2);
+        mUnk_74 = AllocBlock(mUnk_10.mUnk_28 * c * 2);
         mUnk_88 = (void *) mUnk_10.mUnk_14;
     }
     k = 0;
@@ -225,7 +225,7 @@ MapBg::MapBg(Unk02096248C *b) {
         *o = k;
         o++;
     }
-    mUnk_dc = func_020b20e8(mUnk_10.mUnk_18 & ~1);
+    mUnk_dc = AllocBlock(mUnk_10.mUnk_18 & ~1);
     MIi_CpuCopy16((u8 *) mUnk_10.mUnk_14, mUnk_dc, mUnk_10.mUnk_18);
 }
 
@@ -233,28 +233,28 @@ MapBg::MapBg(Unk02096248C *b) {
 
 MapBg::~MapBg() {
     if (mUnk_78 != 0) {
-        func_020b20b0(mUnk_78);
+        FreeBlock(mUnk_78);
     }
     if (mUnk_7c != 0) {
-        func_020b20b0(mUnk_7c);
+        FreeBlock(mUnk_7c);
     }
     if (mUnk_80 != 0) {
-        func_020b20b0(mUnk_80);
+        FreeBlock(mUnk_80);
     }
     if (mUnk_74 != 0) {
-        func_020b20b0(mUnk_74);
+        FreeBlock(mUnk_74);
     }
     if (mUnk_60 != 0) {
-        func_020b20b0(mUnk_60);
+        FreeBlock(mUnk_60);
     }
     if (mUnk_64 != 0) {
-        func_020b20b0(mUnk_64);
+        FreeBlock(mUnk_64);
     }
     if (mUnk_68 != 0) {
-        func_020b20b0(mUnk_68);
+        FreeBlock(mUnk_68);
     }
     if (mUnk_dc != 0) {
-        func_020b20b0(mUnk_dc);
+        FreeBlock(mUnk_dc);
     }
     if (mUnk_0c != 0) {
         func_0201c970(gRegionAllocator, &mUnk_0c->mNode);
@@ -586,7 +586,7 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
         }
     } else {
         s32 l = g * f;
-        t = (s16 *) func_020b20e8(l * 2);
+        t = (s16 *) AllocBlock(l * 2);
         s32 q = 0;
         for (s32 k = 0; k < l; k++) {
             s[k] = -1;
@@ -617,7 +617,7 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
                 }
             }
         }
-        func_020b20b0(t);
+        FreeBlock(t);
     }
     e2 = a->mUnk_10.mUnk_28;
     u[0] = 0;
@@ -782,14 +782,14 @@ void func_020541e0(MapBg *a) {
         u16 c = a->mUnk_d8;
         u16 e = *s;
         if (c != 0x7fff) {
-            func_020b11e8((e & 31) * (c & 31), 31);
+            StartDivide((e & 31) * (c & 31), 31);
             enum Unk020541e0A { Unk020541e0A_0 };
             Unk020541e0A g = (Unk020541e0A) (((e & 0x3e0) >> 5) * ((c & 0x3e0) >> 5));
-            j = func_020b11c4();
-            func_020b11e8(g, 31);
+            j = GetDivideQuotient();
+            StartDivide(g, 31);
             enum Unk020541e0B { Unk020541e0B_0 };
             Unk020541e0B h = (Unk020541e0B) (((e & 0x7c00) >> 10) * ((c & 0x7c00) >> 10));
-            l = func_020b11c4();
+            l = GetDivideQuotient();
             k = FX_DivS32(h, 31);
             j |= l << 5;
             e = (k << 10) | j;

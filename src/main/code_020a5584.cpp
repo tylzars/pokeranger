@@ -55,12 +55,12 @@
 Unk020f4fb0 *data_020f4fb0;
 StreamSound *gStreamSound;
 
-static inline s32 func_020a56b8_inline(Unk020b2bfc *r, u32 n) {
+static inline s32 func_020a56b8_inline(RandomState *r, u32 n) {
     u32 a;
-    r->mUnk_04 *= 0x5d588b65;
-    a = r->mUnk_04;
-    r->mUnk_04 *= 0x5d588b65;
-    return (u64) ((s64) ((a & 0xffff0000) | (r->mUnk_04 >> 16)) * n) >> 32;
+    r->mValue *= RANDOM_MULTIPLIER;
+    a = r->mValue;
+    r->mValue *= RANDOM_MULTIPLIER;
+    return (u64) ((s64) ((a & 0xffff0000) | (r->mValue >> 16)) * n) >> 32;
 }
 
 inline Control::~Control() {
@@ -227,8 +227,8 @@ s32 func_020a5938(Vec3 *a, s32 b) {
         w.x = a->x;
         w.y = a->y;
         w.z = a->z;
-        func_020b141c(&v, &w);
-        d = func_020b126c(&v);
+        SubtractFromVec(&v, &w);
+        d = GetVecLengthXZ(&v);
         if (b > d) {
             b = d;
             r = i;
@@ -250,13 +250,13 @@ void ScriptControlRandomDir::func_v2(Unk02003260A *a) {
             mUnk_10 = r;
             mUnk_20 = 0;
         } else {
-            s32 r = func_020b2bb8(&data_020f44bc->mUnk_04, 4) * 0xc91;
+            s32 r = RandomSigned(&data_020f44bc->mUnk_04, 4) * 0xc91;
             mUnk_1c = 1;
             mUnk_1d = 0;
             mUnk_1e = 0;
             mUnk_10 = r;
         }
-        mUnk_24 = func_020b2bd4(&data_020f44bc->mUnk_04, 0x4b0) + 0x258;
+        mUnk_24 = RandomBelow(&data_020f44bc->mUnk_04, 0x4b0) + 0x258;
     }
     if (mUnk_1d == 0) {
         ControlTurn::func_v2(a);
@@ -296,7 +296,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *a) {
         mUnk_64 = v->x;
         mUnk_68 = v->y;
         mUnk_6c = v->z;
-        mUnk_60 = func_020b2bd4(&data_020f44bc->mUnk_04, 0x12c) + 0x12c;
+        mUnk_60 = RandomBelow(&data_020f44bc->mUnk_04, 0x12c) + 0x12c;
         mUnk_18.x = mUnk_64;
         mUnk_18.y = mUnk_68;
         mUnk_18.z = mUnk_6c;
@@ -308,7 +308,7 @@ void ScriptControlRandomWalk::func_v2(Unk02003260A *a) {
     } else {
         s32 n;
         u32 m;
-        mUnk_60 = func_020b2bd4(&data_020f44bc->mUnk_04, 0x12c) + 0x12c;
+        mUnk_60 = RandomBelow(&data_020f44bc->mUnk_04, 0x12c) + 0x12c;
         n = 0x4000;
         if (p->vfunc_08() == 2) {
             s32 i = p->vfunc_10();

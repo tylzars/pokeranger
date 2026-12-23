@@ -154,7 +154,7 @@ MapData::MapData(s32 mapId) {
     }
     InitFile(&mapFile);
     OpenCompressibleFile(&mapFile, mapRecord->mUnk_00);
-    mUnk_0310 = func_020b20e8((GetFileDataSize(&mapFile) + 4) >> 2 << 2);
+    mUnk_0310 = AllocBlock((GetFileDataSize(&mapFile) + 4) >> 2 << 2);
     ReadFileData(&mapFile, mUnk_0310, 0);
     DC_FlushRange(mUnk_0310, GetFileDataSize(&mapFile));
     dataFile = (DataFile *) ::operator new(0x3c);
@@ -211,7 +211,7 @@ MapData::MapData(s32 mapId) {
         mUnk_0318[0].mUnk_0c = (u32) bmpData->mWidth >> 3;
         mUnk_0318[0].mUnk_0e = (u32) bmpData->mHeight >> 3;
         mUnk_0318[0].mUnk_00 =
-            (s32) func_020b20e8(bmpData->mBlockTiles * (bmpData->mBlockTiles * (k * blockPixelsOrRows)) * 2);
+            (s32) AllocBlock(bmpData->mBlockTiles * (bmpData->mBlockTiles * (k * blockPixelsOrRows)) * 2);
         mUnk_0348 = k;
         mUnk_034a = blockPixelsOrRows;
         mUnk_034c = bmpData->mBlockTiles;
@@ -268,12 +268,12 @@ MapData::MapData(s32 mapId) {
 
 MapData::~MapData() {
     if (mUnk_034c != 0) {
-        func_020b20b0((void *) mUnk_0318[0].mUnk_00);
+        FreeBlock((void *) mUnk_0318[0].mUnk_00);
     }
     if (mUnk_0314 != NULL) {
         ::operator delete(mUnk_0314);
     }
-    func_020b20b0(mUnk_0310);
+    FreeBlock(mUnk_0310);
 }
 
 Unk020519ccM *MapData::GetMapCollEntry(s32 entryIndex) {

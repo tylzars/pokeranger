@@ -35,7 +35,7 @@ s32 UnkStruct_02007bc4::func_02008744(Vec3 *param_1) {
     b.x = w->x;
     b.y = w->y;
     b.z = w->z;
-    func_020b141c(&a, &b);
+    SubtractFromVec(&a, &b);
     a.y = 0;
     s32 m = VEC_Mag(&a);
     s32 q = (mUnk_62c->mUnk_be << 9) / 3600;
@@ -347,17 +347,17 @@ void Player::func_v2(CollCommon *b) {
                 c.x = w->x;
                 c.y = w->y;
                 c.z = w->z;
-                func_020b144c(&v, &c);
+                CopyVec(&v, &c);
                 Vec3 *u = param_1->vfunc_4();
                 d.x = u->x;
                 d.y = u->y;
                 d.z = u->z;
-                func_020b141c(&v, &d);
+                SubtractFromVec(&v, &d);
                 v.y = 0;
                 a = (self->mUnk_62c->mUnk_a8 << 12) / 100;
             }
-            if (func_020b1228(&v) == 0) {
-                func_020b12fc(&v, a);
+            if (IsZeroVec(&v) == 0) {
+                ResizeVec(&v, a);
                 v.y = (self->mUnk_62c->mUnk_aa << 9) / 60;
                 if (self->mUnk_750 != 0) {
                     self->func_0200f8f8(&v, (self->mUnk_62c->mUnk_ac << 9) / 3600);
@@ -396,8 +396,8 @@ void Player::func_v2(CollCommon *b) {
             d3.x = u->x;
             d3.y = u->y;
             d3.z = u->z;
-            func_020b1434(&c3, &d3);
-            func_020b13b4(&c3, 0x800);
+            AddToVec(&c3, &d3);
+            ScaleVec(&c3, 0x800);
             data_020f18c8->vfunc_52(self->mUnk_558, &c3, v2);
             self->mUnk_61a = 3;
         } else if (v1 == 4) {

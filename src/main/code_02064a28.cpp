@@ -158,13 +158,13 @@ s32 PushOutOfCharacters(CollCommon *object, Vec3 *newPosition, Vec3 *pushedPosit
         toNew = *newPosition;
         Vec3 *otherShapePosition = (Vec3 *) &other->mShape;
         otherPosition = *otherShapePosition;
-        func_020b141c(&toNew, &otherPosition);
+        SubtractFromVec(&toNew, &otherPosition);
         toNew.y = 0;
-        distance = func_020b126c(&toNew);
+        distance = GetVecLengthXZ(&toNew);
         if (distance <= 0) {
             continue;
         }
-        func_020b12cc(&toNew);
+        NormalizeVecXZ(&toNew);
         distance = object->mShape.mScaledExtent + other->mShape.mScaledExtent - distance;
         pushX[i] = toNew.x * distance >> 12;
         pushZ[i] = toNew.z * distance >> 12;

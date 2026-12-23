@@ -59,38 +59,38 @@ static inline Vec3 func_0200a0d8_inline(UnkStruct_02007bc4 *a, Vec3 *b, const s3
     r = r + p;
     func_0200cd0c(&l, b);
     func_0200ccdc(&m, &l, r);
-    func_020b144c(&i, &m);
+    CopyVec(&i, &m);
     s32 s = func_0200cca0(&k);
     if (s > q) {
         s -= q;
-        func_020b12fc(&k, s);
+        ResizeVec(&k, s);
     } else if (s >= -q) {
         k.x = k.y = k.z = 0;
     } else {
         s += q;
-        func_020b12fc(&k, s);
+        ResizeVec(&k, s);
     }
-    func_020b1434(&i, &k);
+    AddToVec(&i, &k);
     s32 t = func_0200cca0(&i);
     if (t <= 0) {
         g.x = g.y = g.z = 0;
     } else {
-        Vec3 *u = func_020b12fc(&i, t);
-        func_020b144c(&g, u);
+        Vec3 *u = ResizeVec(&i, t);
+        CopyVec(&g, u);
     }
     return g;
 }
 
 static inline void func_0200a0d8_inline2(Vec3 *a, const Unk0200a0d8A &b) {
-    func_020b144c(a, (Vec3 *) &b);
+    CopyVec(a, (Vec3 *) &b);
 }
 
 static inline void func_0200a0d8_inline3(Vec3 *a, const Unk0200a0d8A &b) {
-    func_020b141c(a, (Vec3 *) &b);
+    SubtractFromVec(a, (Vec3 *) &b);
 }
 
 static inline Vec3 *func_0200a0d8_inline4(const Unk0200a0d8A &a, s32 b) {
-    return func_020b13b4((Vec3 *) &a, b);
+    return ScaleVec((Vec3 *) &a, b);
 }
 
 static inline Vec3 func_0200a0d8_inline6(Unk02040018E *a, const Vec3 &b) {
@@ -101,9 +101,9 @@ static inline Vec3 func_0200a0d8_inline6(Unk02040018E *a, const Vec3 &b) {
 static inline Vec3 func_0200a0d8_inline5(s32 a) {
     s32 b;
     if (a >= 0) {
-        b = data_020df688[(((a << 16) / 0x6488) & 0xffff) >> 4 << 1];
+        b = gSinCosTable[(((a << 16) / 0x6488) & 0xffff) >> 4 << 1];
     } else {
-        b = -data_020df688[(((-a << 16) / 0x6488) & 0xffff) >> 4 << 1];
+        b = -gSinCosTable[(((-a << 16) / 0x6488) & 0xffff) >> 4 << 1];
     }
     Vec3 c;
     c.x = -b;
@@ -111,7 +111,7 @@ static inline Vec3 func_0200a0d8_inline5(s32 a) {
     if (a < 0) {
         a = -a;
     }
-    c.z = -data_020df688[((((a << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
+    c.z = -gSinCosTable[((((a << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
     return c;
 }
 
@@ -152,15 +152,15 @@ void UnkStruct_02007bc4::func_0200a0d8() {
     mUnk_604 = GetProbeNonFlowCollisionAt(&mUnk_2fc, vfunc_130());
     func_02004768(this);
     s32 i = func_02005208(this);
-    func_020b1468(&a, i, 0, -func_020051fc(this));
-    f = func_020b126c(&a);
+    SetVec(&a, i, 0, -func_020051fc(this));
+    f = GetVecLengthXZ(&a);
     Vec3 b;
     b.x = b.y = b.z = 0;
     if (f < 0x2aa) {
         b.x = b.y = b.z = 0;
     } else {
-        func_020b144c(&b, &a);
-        func_020b12cc(&b);
+        CopyVec(&b, &a);
+        NormalizeVecXZ(&b);
     }
     if (mUnk_48c == 1) {
         mUnk_2bc[0] = 1;
@@ -226,7 +226,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (z < 0) {
                     z = 0;
                 }
-                func_020b12fc(&mUnk_650, z);
+                ResizeVec(&mUnk_650, z);
             }
             if (mUnk_750 != 0) {
                 func_0200f594();
@@ -253,7 +253,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (z < 0) {
                     z = 0;
                 }
-                func_020b12fc(&mUnk_650, z);
+                ResizeVec(&mUnk_650, z);
             }
             if (mUnk_750 != 0) {
                 func_0200f594();
@@ -275,7 +275,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             g = VEC_Mag(&mUnk_650);
             if (g > 0 && g > mUnk_640) {
                 g = mUnk_640;
-                func_020b12fc(&mUnk_650, g);
+                ResizeVec(&mUnk_650, g);
             }
             if (mUnk_750 != 0) {
                 func_0200f54c();
@@ -303,7 +303,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (z > 0) {
                     s32 n = (s32) (((s64) mUnk_64c * f + 0x800) >> 12);
                     if (z > n) {
-                        func_020b12fc(&mUnk_650, n);
+                        ResizeVec(&mUnk_650, n);
                     }
                 }
             }
@@ -326,7 +326,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                     if (z < 0) {
                         z = 0;
                     }
-                    func_020b12fc(&mUnk_650, z);
+                    ResizeVec(&mUnk_650, z);
                 }
                 if (z <= mUnk_640) {
                     func_02010060();
@@ -622,7 +622,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (z < 0) {
                     z = 0;
                 }
-                func_020b12fc(&mUnk_650, z);
+                ResizeVec(&mUnk_650, z);
             }
             if (f > 0x2aa) {
                 func_0200f54c();
@@ -660,8 +660,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (z > 0) {
                     s32 n = (s32) (((s64) mUnk_64c * f + 0x800) >> 12);
                     if (z > n) {
-                        func_020b12fc(&mUnk_650, n);
-                        func_020b12fc(&mUnk_650, n);
+                        ResizeVec(&mUnk_650, n);
+                        ResizeVec(&mUnk_650, n);
                     }
                 }
             } else if (f > 0x2aa) {
@@ -669,8 +669,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 if (z > 0) {
                     s32 n = mUnk_640;
                     if (z > n) {
-                        func_020b12fc(&mUnk_650, n);
-                        func_020b12fc(&mUnk_650, n);
+                        ResizeVec(&mUnk_650, n);
+                        ResizeVec(&mUnk_650, n);
                     }
                 }
             } else {
@@ -701,7 +701,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 n.x = n.x / z;
                 n.y = n.y / z;
                 n.z = n.z / z;
-                func_020b144c(&mUnk_650, &n);
+                CopyVec(&mUnk_650, &n);
             } else {
                 func_0200dc84();
             }
@@ -747,8 +747,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = 1;
             mUnk_65c = 0;
             z = vfunc_138();
-            func_020b144c(&mUnk_650, &Unk0200a0d8A(func_0200a0d8_inline5(z)));
-            func_020b13b4(&mUnk_650, 0x222);
+            CopyVec(&mUnk_650, &Unk0200a0d8A(func_0200a0d8_inline5(z)));
+            ScaleVec(&mUnk_650, 0x222);
             if (mUnk_60a > 60 || mUnk_5f4 != 0) {
                 func_02005530(this, 1);
                 func_0200dc84();
@@ -865,10 +865,10 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             func_020140ac(this, l - z);
             Unk0200a0d8A s(func_0200a0d8_inline6(mUnk_2f8, *vfunc_130()));
             func_0200a0d8_inline3(&s, *vfunc_130());
-            if (func_020b126c(&s) > 0) {
+            if (GetVecLengthXZ(&s) > 0) {
                 s.y = 0;
-                func_020b12fc(&s, 136);
-                func_020b144c(&mUnk_650, &s);
+                ResizeVec(&s, 136);
+                CopyVec(&mUnk_650, &s);
             }
             break;
         }
@@ -957,8 +957,8 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 }
             }
             func_020140ac(this, z);
-            func_020b144c(&mUnk_650, &Unk0200a0d8A(func_0200a0d8_inline5(z)));
-            func_020b13b4(&mUnk_650, (mUnk_62c->mUnk_0e << 9) / 60);
+            CopyVec(&mUnk_650, &Unk0200a0d8A(func_0200a0d8_inline5(z)));
+            ScaleVec(&mUnk_650, (mUnk_62c->mUnk_0e << 9) / 60);
             mUnk_660 = mUnk_660 + 142;
             if (mUnk_660 > 1280) {
                 mUnk_660 = 1280;
@@ -981,7 +981,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 func_0200a0d8_inline2(&mUnk_650, *(Vec3 *) &mUnk_724);
                 func_0200a0d8_inline3(&mUnk_650, *vfunc_130());
                 mUnk_650.y = 0;
-                func_020b12fc(&mUnk_650, mUnk_664);
+                ResizeVec(&mUnk_650, mUnk_664);
                 if (mUnk_708 > 0) {
                     s32 p = DivideFixed(mUnk_664, (mUnk_62c->mUnk_be << 9) / 3600);
                     s32 q = DivideFixed(mUnk_708, mUnk_70c);
@@ -1019,7 +1019,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 y.y = mUnk_650.y;
                 y.z = mUnk_650.z;
                 if (VEC_Mag(&y) > 0) {
-                    func_020b132c(&y);
+                    NormalizeVec(&y);
                     if (mUnk_67c == 5) {
                         vfunc_134(FX_Atan2(y.x, y.z));
                     } else {

@@ -58,7 +58,7 @@ PlayerData *LoadPlayerData(PlayerData *a) {
     DataFile g;
     gPlayerData = a;
     InitAndOpenFile(&f, "player/player_csv");
-    a->mPlayerFile = func_020b20e8(func_020147d4_inline(&f, 1));
+    a->mPlayerFile = AllocBlock(func_020147d4_inline(&f, 1));
     ReadFileData(&f, a->mPlayerFile, 0);
     DC_FlushRange(a->mPlayerFile, GetFileDataSize(&f));
     {
@@ -72,7 +72,7 @@ PlayerData *LoadPlayerData(PlayerData *a) {
         FS_CloseFile(&f);
     }
     InitAndOpenFile(&h, "player/mychar_csv");
-    a->mMyCharFile = func_020b20e8(func_020147d4_inline(&h, 1));
+    a->mMyCharFile = AllocBlock(func_020147d4_inline(&h, 1));
     ReadFileData(&h, a->mMyCharFile, 0);
     DC_FlushRange(a->mMyCharFile, GetFileDataSize(&h));
     {

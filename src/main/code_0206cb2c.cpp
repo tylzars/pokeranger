@@ -143,10 +143,10 @@ void AdvanceEffectAlpha(Unk020655e0B *effect) {
 void SpawnTrailEffect(Unk020655e0B *effect) {
     UnkStruct_020346f0 *owner;
     if (effect->mUnk_2fc != 0) {
-        if (func_020b2bd4(effect->mUnk_364->mUnk_20, 6) == 0) {
+        if (RandomBelow(effect->mUnk_364->mUnk_20, 6) == 0) {
             Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
-            pos.x += func_020b2bb8(effect->mUnk_364->mUnk_20, 0x1000);
-            pos.z += func_020b2bb8(effect->mUnk_364->mUnk_20, 0x1000);
+            pos.x += RandomSigned(effect->mUnk_364->mUnk_20, 0x1000);
+            pos.z += RandomSigned(effect->mUnk_364->mUnk_20, 0x1000);
             owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
             SpawnEffect(effect->mUnk_364, effect->mUnk_2fc, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }

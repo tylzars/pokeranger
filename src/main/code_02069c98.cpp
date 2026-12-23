@@ -141,7 +141,7 @@ void EmitEffectsAllAround(Unk0206a944 *manager, Unk0206a318B *emitter) {
         velocity.x = emitter->mUnk_1c.x;
         velocity.y = emitter->mUnk_1c.y;
         velocity.z = emitter->mUnk_1c.z;
-        RotateVecY(&velocity, func_020b2bb8(manager->mRandom, 0x6488));
+        RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x6488));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             effect->mUnk_2c0 = velocity.x;
@@ -162,7 +162,7 @@ void EmitEffectsUpward(Unk0206a944 *manager, Unk0206a318B *emitter) {
         velocity.x = zero;
         velocity.y = speed;
         velocity.z = zero;
-        RotateVecZ(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
+        RotateVecZ(&velocity, RandomSigned(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             effect->mUnk_2c0 = velocity.x;
@@ -181,7 +181,7 @@ void EmitEffectsJittered(Unk0206a944 *manager, Unk0206a318B *emitter) {
         velocity.x = emitter->mUnk_1c.x;
         velocity.y = emitter->mUnk_1c.y;
         velocity.z = emitter->mUnk_1c.z;
-        RotateVecY(&velocity, func_020b2bb8(manager->mRandom, 0x2ca));
+        RotateVecY(&velocity, RandomSigned(manager->mRandom, 0x2ca));
         effect = SpawnEmitterEffect(manager, emitter);
         if (effect != NULL) {
             effect->mUnk_2c0 = velocity.x;
@@ -208,9 +208,9 @@ void EmitFallingEffects(Unk0206a944 *manager, Unk0206a318B *emitter) {
         Vec3 center = emitter->mUnk_04;
         Vec3 position = center;
         effect = SpawnEmitterEffect(manager, emitter);
-        position.x += func_020b2bb8(manager->mRandom, 0x1000) << 4;
-        position.y += func_020b2bb8(manager->mRandom, 0x1000) << 2;
-        position.z += func_020b2bb8(manager->mRandom, 0x1000) << 4;
+        position.x += RandomSigned(manager->mRandom, 0x1000) << 4;
+        position.y += RandomSigned(manager->mRandom, 0x1000) << 2;
+        position.z += RandomSigned(manager->mRandom, 0x1000) << 4;
         position.y += 0x18000;
         if (effect != NULL) {
             SetBillboardPosition(effect, &position);

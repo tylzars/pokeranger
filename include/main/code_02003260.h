@@ -1015,7 +1015,7 @@ s32 func_02003e48(Unk02003260A *a);
 // callees without a header yet
 BOOL IsCharacterHandleValid(void *self);
 Vec3 *GetCharacterHandlePosition(Unk02003260G *handle);
-Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
+Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other);
 void operator delete(void *a);
 void SetColorFadeValue(void *self, u32 color, u32 alpha);
 

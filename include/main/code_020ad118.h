@@ -16,18 +16,18 @@ struct Unk020ad118B {
 class UnkStruct_020ad118 {
 public:
     UnkStruct_020ad118(const Unk020ad118B &a = 0, const Unk020ad118B &b = Unk020ad118B()) {
-        UnkStruct_020b2690 *p = data_020f1864->mUnk_00;
+        HeapView *p = data_020f1864->mCurrentHeap;
         mUnk_00 = p;
         b.mUnk_00 = 4;
-        mUnk_04 = ExchangeFirstByte(&p->mUnk_20, &b.mUnk_00);
-        mUnk_05 = ExchangeSecondByte(&p->mUnk_22, &a.mUnk_00);
+        mUnk_04 = ExchangeFirstByte(&p->mAlignment, &b.mUnk_00);
+        mUnk_05 = ExchangeSecondByte(&p->mAllocFromLow, &a.mUnk_00);
     }
     ~UnkStruct_020ad118() {
-        mUnk_00->mUnk_22 = mUnk_05;
-        mUnk_00->mUnk_20 = mUnk_04;
+        mUnk_00->mAllocFromLow = mUnk_05;
+        mUnk_00->mAlignment = mUnk_04;
     }
 
-    /* 00 */ UnkStruct_020b2690 *mUnk_00;
+    /* 00 */ HeapView *mUnk_00;
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
 };
@@ -39,4 +39,4 @@ public:
     /* 08 */ Com *mUnk_08[54];
 };
 
-void func_020ad118(void *param_1, Unk020a9b4cA *b);
+void AddHayateDemo(void *pen, Unk020a9b4cA *list);

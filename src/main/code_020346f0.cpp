@@ -290,21 +290,21 @@ void UnkStruct_020346f0::func_02034bcc(Vec3 *p) {
 int UnkStruct_020346f0::func_02034ac8() {
     s32 a = WrapRadians(GetTargetHeading() + 0x3ebf);
     s32 b = a < 0 ? -a : a;
-    s16 s = data_020df688[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    s16 s = gSinCosTable[(((b << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     s32 c;
     if (a >= 0) {
-        c = data_020df688[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        c = -data_020df688[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     Vec3 v;
-    func_020b1468(&v, -c, 0, -s);
-    func_020b13b4(&v, func_02034ab0() << 9);
+    SetVec(&v, -c, 0, -s);
+    ScaleVec(&v, func_02034ab0() << 9);
     Vec3 w;
     w.x = mTargetX;
     w.y = mTargetY;
     w.z = mTargetZ;
-    Vec3 *r = func_020b1434(&w, &v);
+    Vec3 *r = AddToVec(&w, &v);
     s32 x = r->x;
     s32 y = r->y;
     s32 z = r->z;
@@ -316,7 +316,7 @@ int UnkStruct_020346f0::func_02034ac8() {
     u.x = mTargetX;
     u.y = mTargetY;
     u.z = mTargetZ;
-    r = func_020b141c(&u, &v);
+    r = SubtractFromVec(&u, &v);
     s32 x2 = r->x;
     s32 y2 = r->y;
     s32 z2 = r->z;
@@ -423,7 +423,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             const Vec3 &o2 = GetFocusPosition(this);
             s32 x = o2.x;
             x = (s64) x;
-            func_020b1468(&m, x, vfunc_76()->y, o2.z);
+            SetVec(&m, x, vfunc_76()->y, o2.z);
             vfunc_74(m);
             switch (mStateValue) {
                 case 0:

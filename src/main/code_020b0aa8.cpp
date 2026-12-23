@@ -15,57 +15,57 @@ static const u8 gSignatureKey[128] = {
     0xd4, 0xf3, 0x09, 0xad, 0x18, 0x4a, 0x60, 0x44, 0x36, 0x3d, 0xa4, 0xbc, 0x5e, 0x5d,
 };
 
-void func_020b0bdc(Unk020b0aa8A *archive, u8 *data, s32 size) {
-    archive->mUnk_00 = data;
-    archive->mUnk_04 = size;
+void SetSignedArchive(SignedArchive *archive, u8 *data, s32 size) {
+    archive->mData = data;
+    archive->mSize = size;
 }
 
-s32 func_020b0bb0(Unk020b0aa8A *archive) {
-    Unk020b0aa8B *entry = (Unk020b0aa8B *) (archive->mUnk_00 + SIGNATURE_SIZE);
+s32 CountArchiveEntries(SignedArchive *archive) {
+    ArchiveEntry *entry = (ArchiveEntry *) (archive->mData + SIGNATURE_SIZE);
     s32 i = 0;
-    for (; entry->mUnk_00 != 0;) {
+    for (; entry->mOffset != 0;) {
         entry++;
         i++;
     }
     return i - 1;
 }
 
-s32 func_020b0b78(Unk020b0aa8A *archive, s32 index) {
-    Unk020b0aa8B *table = (Unk020b0aa8B *) (archive->mUnk_00 + SIGNATURE_SIZE);
-    Unk020b0aa8B *entry = &table[index + 1];
-    s32 nextOffset = entry[1].mUnk_00;
+s32 GetArchiveEntrySize(SignedArchive *archive, s32 index) {
+    ArchiveEntry *table = (ArchiveEntry *) (archive->mData + SIGNATURE_SIZE);
+    ArchiveEntry *entry = &table[index + 1];
+    s32 nextOffset = entry[1].mOffset;
     if (nextOffset == 0) {
-        return archive->mUnk_04 - entry->mUnk_00 - SIGNATURE_SIZE;
+        return archive->mSize - entry->mOffset - SIGNATURE_SIZE;
     }
-    return nextOffset - entry->mUnk_00;
+    return nextOffset - entry->mOffset;
 }
 
-u8 *func_020b0b58(Unk020b0aa8A *archive, s32 index) {
-    Unk020b0aa8B *table = (Unk020b0aa8B *) (archive->mUnk_00 + SIGNATURE_SIZE);
-    s32 offset = table[index + 1].mUnk_00;
+u8 *GetArchiveEntryData(SignedArchive *archive, s32 index) {
+    ArchiveEntry *table = (ArchiveEntry *) (archive->mData + SIGNATURE_SIZE);
+    s32 offset = table[index + 1].mOffset;
     return (u8 *) offset + (s32) table;
 }
 
-const char *func_020b0b3c(Unk020b0aa8A *archive, s32 index) {
-    Unk020b0aa8B *table = (Unk020b0aa8B *) (archive->mUnk_00 + SIGNATURE_SIZE);
+const char *GetArchiveEntryName(SignedArchive *archive, s32 index) {
+    ArchiveEntry *table = (ArchiveEntry *) (archive->mData + SIGNATURE_SIZE);
     return (const char *) &table[index + 1].pad_04[0];
 }
 
-u16 *func_020b0b28(Unk020b0aa8A *archive) {
-    u8 *table = archive->mUnk_00 + SIGNATURE_SIZE;
+u16 *GetArchiveText(SignedArchive *archive) {
+    u8 *table = archive->mData + SIGNATURE_SIZE;
     return (u16 *) (table + *(s32 *) table);
 }
 
-s32 func_020b0b0c(Unk020b0aa8A *archive) {
-    return VerifySignature(archive->mUnk_00 + SIGNATURE_SIZE, archive->mUnk_04 - SIGNATURE_SIZE, archive->mUnk_00);
+s32 VerifySignedArchive(SignedArchive *archive) {
+    return VerifySignature(archive->mData + SIGNATURE_SIZE, archive->mSize - SIGNATURE_SIZE, archive->mData);
 }
 
 void *AllocSignatureWork(u32 size) {
-    return func_020b20e8(size);
+    return AllocBlock(size);
 }
 
 void FreeSignatureWork(void *block) {
-    func_020b20b0(block);
+    FreeBlock(block);
 }
 
 BOOL VerifySignature(u8 *data, s32 size, u8 *signature) {

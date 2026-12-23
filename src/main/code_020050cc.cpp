@@ -19,7 +19,7 @@ void func_020050cc(Unk02003260A *a, int b) {
             c = a->vfunc_124();
             p = a->vfunc_130();
             d = *p;
-            func_020b1434(&d, &c);
+            AddToVec(&d, &c);
             SetEffectHandle(
                 &q, SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7d, (UnkStruct_020346f0 *) a, &d, 0, 0, 0xffff, 0, 0, 6));
             a->mUnk_44c.mUnk_00 = q.mUnk_00;

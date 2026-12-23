@@ -288,8 +288,8 @@ s32 ScriptThread::func_020a15bc(s32) {
         a.z = q->z;
         Vec3 b;
         b = GetMapPointPosition(data_020f475c, x);
-        func_020b141c(&b, &a);
-        func_020b132c(&b);
+        SubtractFromVec(&b, &a);
+        NormalizeVec(&b);
         o->vfunc_134(FX_Atan2(-b.x, -b.z));
     }
     return 3;

@@ -50,7 +50,7 @@ s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 
     if (a->mUnk_2c > 0) {
         g = a->mUnk_34;
         h = *newPos;
-        func_020b141c(&g, &h);
+        SubtractFromVec(&g, &h);
         if (a->mUnk_30 == 0) {
             if (oldPos->x != newPos->x || oldPos->z != newPos->z) {
                 if (fire != 0) {
@@ -58,7 +58,7 @@ s32 CheckMoveTriggers(MissionState *a, s32 playerIndex, Unk02040018E *map, Vec3 
                 }
                 return TRUE;
             }
-        } else if (func_020b126c(&g) >> 9 > a->mUnk_30) {
+        } else if (GetVecLengthXZ(&g) >> 9 > a->mUnk_30) {
             if (fire != 0) {
                 data_020f18c8->vfunc_112(playerIndex, a->mUnk_2c, 0, 0);
             }
@@ -266,7 +266,7 @@ MissionData *InitMissionData(MissionData *missionData) {
     gMissionData = (Unk020f18b4 *) missionData;
     InitFile(&f);
     if (OpenCompressibleFile(&f, "scenario/scenario_csv.dat") != 0) {
-        missionData->mScenarioFile = (u8 *) func_020b20e8(func_0201b944_inline2(&f, 1));
+        missionData->mScenarioFile = (u8 *) AllocBlock(func_0201b944_inline2(&f, 1));
         ReadFileData(&f, missionData->mScenarioFile, 0);
         DC_FlushRange(missionData->mScenarioFile, GetFileDataSize(&f));
         size = GetFileDataSize(&f);
@@ -289,13 +289,13 @@ MissionData *InitMissionData(MissionData *missionData) {
 
 MissionData *ReleaseMissionData(MissionData *missionData) {
     if (missionData->mMissionFile != NULL) {
-        func_020b20b0(missionData->mMissionFile);
+        FreeBlock(missionData->mMissionFile);
     }
     if (missionData->mConvertedNpcList != NULL) {
-        func_020b20b0(missionData->mConvertedNpcList);
+        FreeBlock(missionData->mConvertedNpcList);
     }
     if (missionData->mScenarioFile != NULL) {
-        func_020b20b0(missionData->mScenarioFile);
+        FreeBlock(missionData->mScenarioFile);
     }
     gMissionData = NULL;
     return missionData;
@@ -303,10 +303,10 @@ MissionData *ReleaseMissionData(MissionData *missionData) {
 
 void UnloadMissionFile(MissionData *missionData) {
     if (missionData->mMissionFile != NULL) {
-        func_020b20b0(missionData->mMissionFile);
+        FreeBlock(missionData->mMissionFile);
         missionData->mMissionFile = NULL;
         if (missionData->mConvertedNpcList != NULL) {
-            func_020b20b0(missionData->mConvertedNpcList);
+            FreeBlock(missionData->mConvertedNpcList);
             missionData->mConvertedNpcList = NULL;
         }
     }

@@ -74,7 +74,7 @@ s32 func_02090108(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
     s32 l;
     s32 k;
     s32 r;
-    g = (u16 *) func_020b20e8(20);
+    g = (u16 *) AllocBlock(20);
     MI_CpuFill8(g, 0, 20);
     if (d < 1) {
         d = 1;
@@ -84,7 +84,7 @@ s32 func_02090108(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
         c = c / 10;
     }
     if (e == 0) {
-        h = (u16 *) func_020b20e8(60);
+        h = (u16 *) AllocBlock(60);
         MI_CpuFill8(h, 0, 60);
         j = 0;
         for (k = 0; k < d - 1; k++) {
@@ -100,11 +100,11 @@ s32 func_02090108(s32 a, u16 *b, s32 c, s32 d, u8 e, u8 f) {
             h[j + l] = g[k];
         }
         r = func_0209026c(a, b, h, f);
-        func_020b20b0(h);
+        FreeBlock(h);
     } else {
         r = func_0209026c(a, b, g, f);
     }
-    func_020b20b0(g);
+    FreeBlock(g);
     return r;
 }
 

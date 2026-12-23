@@ -102,23 +102,23 @@ void func_020657c4(Unk020519ccE *a) {
             s32 r;
             if (a->mRandomOffset.x > 0) {
                 s32 h = a->mRandomExtent / 2;
-                s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
+                s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
                 r = MUL_FIXED12_ROUNDED(-f, h);
             } else {
                 s32 h = a->mRandomExtent / 2;
-                s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
+                s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
                 r = MUL_FIXED12_ROUNDED(f, h);
             }
             a->mRandomOffset.x = r;
         }
         {
             s32 t = a->mRandomExtent;
-            s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
+            s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
             a->mRandomOffset.y = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
         }
         {
             s32 t = a->mRandomExtent;
-            s32 f = func_020b2bd4(&data_020f44bc->mUnk_04, 0x1000);
+            s32 f = RandomBelow(&data_020f44bc->mUnk_04, 0x1000);
             a->mRandomOffset.z = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
         }
         a->mRandomExtent = a->mRandomExtent + a->mExtentPerFrame;
@@ -159,8 +159,8 @@ void func_020657c4(Unk020519ccE *a) {
                 a->mPatternIndex = a->mPatternIndex + 1;
                 break;
         }
-        func_020b1468(&v, a->mPatternOffsetX << 9, 0, a->mPatternOffsetZ << 9);
-        func_020b1434(&v, &a->mUnk_0034);
+        SetVec(&v, a->mPatternOffsetX << 9, 0, a->mPatternOffsetZ << 9);
+        AddToVec(&v, &a->mUnk_0034);
         q = (Unk020657c4C *) data_020f44bc->mUnk_6f18;
         if (q != 0) {
             q->mUnk_7c = v.x;
@@ -171,8 +171,8 @@ void func_020657c4(Unk020519ccE *a) {
             func_0206323c(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), &v);
         }
     } else {
-        func_020b1468(&w, 0, 0, 0);
-        func_020b1434(&w, &a->mUnk_0034);
+        SetVec(&w, 0, 0, 0);
+        AddToVec(&w, &a->mUnk_0034);
         q = (Unk020657c4C *) data_020f44bc->mUnk_6f18;
         if (q != 0) {
             q->mUnk_7c = w.x;
@@ -191,8 +191,8 @@ void func_020657c4(Unk020519ccE *a) {
             a->mUnk_0050 = a->mUnk_0050 + 1;
         }
         r = (0x200 - a->mUnk_0050) * 8;
-        func_020b13b4(&a->mUnk_0034, r);
-        func_020b13b4(&a->mUnk_0040, r);
+        ScaleVec(&a->mUnk_0034, r);
+        ScaleVec(&a->mUnk_0040, r);
         m = VEC_Mag(&a->mUnk_0034);
         n = VEC_Mag(&a->mUnk_0040);
         if (m <= 0x1000 && n <= 0x1000) {
@@ -201,10 +201,10 @@ void func_020657c4(Unk020519ccE *a) {
             a->mUnk_0034.z = 0;
             a->mUnk_0034.x = a->mUnk_0034.z;
         } else {
-            func_020b1434(&a->mUnk_0034, &a->mUnk_0040);
-            func_020b1468(&x, -a->mUnk_0034.x, 0, -a->mUnk_0034.z);
-            func_020b12fc(&x, 0x1000);
-            func_020b1434(&a->mUnk_0040, &x);
+            AddToVec(&a->mUnk_0034, &a->mUnk_0040);
+            SetVec(&x, -a->mUnk_0034.x, 0, -a->mUnk_0034.z);
+            ResizeVec(&x, 0x1000);
+            AddToVec(&a->mUnk_0040, &x);
         }
     }
 }

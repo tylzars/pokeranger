@@ -125,7 +125,7 @@ void UnkStruct_020346f0::func_0203306c(Vec3 *b) {
         case 2:
             if (mStateTimer != 0) {
                 if (ShouldSkipHop() == 0) {
-                    b->y += data_020df688[((mUnk_718 & 0xffff) >> 4) * 2] / 32;
+                    b->y += gSinCosTable[((mUnk_718 & 0xffff) >> 4) * 2] / 32;
                     mUnk_718 += 0x222;
                     if (b->y < 0) {
                         if (b->y + vfunc_76()->y < 0) {
@@ -138,7 +138,7 @@ void UnkStruct_020346f0::func_0203306c(Vec3 *b) {
                         }
                     }
                 }
-                func_020b1468(&f, 0, mUnk_3ac, 1);
+                SetVec(&f, 0, mUnk_3ac, 1);
                 if (IsEffectAlive(&mUnk_56c) != 0) {
                     PlaceFollowEffect(&mUnk_56c, &f);
                 }
@@ -175,10 +175,10 @@ void UnkStruct_020346f0::func_02032e50(Vec3 *b) {
     d.y = mUnk_6b0.y;
     d.z = mUnk_6b0.z;
     g = d;
-    e = *func_020b13b4(&g, 0xf31);
-    func_020b144c(&d, &e);
-    func_020b144c(&mUnk_6b0, &d);
-    func_020b1434(b, &d);
+    e = *ScaleVec(&g, 0xf31);
+    CopyVec(&d, &e);
+    CopyVec(&mUnk_6b0, &d);
+    AddToVec(b, &d);
     switch (mStep) {
         case 0:
             func_0203fe78();
@@ -292,7 +292,7 @@ void UnkStruct_020346f0::func_02032c20(Vec3 *b) {
             mStateTimer = 3;
             mStep = 1;
         case 1:
-            func_020b1434(b, &mUnk_6b0);
+            AddToVec(b, &mUnk_6b0);
             if (mStateTimer == 0) {
                 mTurnHeading = func_02044aa0(0x3244);
                 mStateTimer = 120;
@@ -321,16 +321,16 @@ void UnkStruct_020346f0::func_02032c20(Vec3 *b) {
             mTurnHeading += 0x1ac;
             mTurnHeading = WrapRadians(mTurnHeading);
             if (mTurnHeading >= 0) {
-                d = data_020df688[(((mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                d = gSinCosTable[(((mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                d = -data_020df688[(((-mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                d = -gSinCosTable[(((-mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             b->x += d >> 5;
             d = mTurnHeading;
             if (d < 0) {
                 d = -d;
             }
-            b->z += data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] >> 5;
+            b->z += gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] >> 5;
             return;
     }
 }
@@ -725,23 +725,23 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                 k = vfunc_76()->z - GetPlayerPosition()->z;
                 c = WrapRadians(FX_Atan2(j, k));
                 h = *GetPlayerPosition();
-                func_020b144c(&f, &h);
+                CopyVec(&f, &h);
                 if (c >= 0) {
-                    m = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    m = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 } else {
-                    m = -data_020df688[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    m = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
                 f.x = f.x - m * 4;
                 m = c;
                 if (m < 0) {
                     m = -m;
                 }
-                f.z = f.z - data_020df688[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                f.z = f.z - gSinCosTable[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
                 mTargetX = f.x;
                 mTargetY = f.y;
                 mTargetZ = f.z;
-                func_020b1468(&g, -j, 0, -k);
-                func_020b132c(&g);
+                SetVec(&g, -j, 0, -k);
+                NormalizeVec(&g);
                 j = (u32) GetIdleActionValue() / 10 << 12;
                 if (j < 0x1000) {
                     j = 0x1000;
@@ -802,23 +802,23 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                 if (func_02040868(this, &e, &c, &d) == 0) {
                     q = (Vec3 *) &mTargetX;
                     i = *q;
-                    func_020b144c(&e, &i);
+                    CopyVec(&e, &i);
                     j = vfunc_76()->x - e.x;
                     k = vfunc_76()->z - e.z;
                     c = WrapRadians(FX_Atan2(j, k));
                 }
-                func_020b144c(&f, &e);
+                CopyVec(&f, &e);
                 if (c >= 0) {
-                    m = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    m = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 } else {
-                    m = -data_020df688[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    m = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
                 f.x = f.x - m * 4;
                 m = c;
                 if (m < 0) {
                     m = -m;
                 }
-                f.z = f.z - data_020df688[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                f.z = f.z - gSinCosTable[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
                 mTargetX = f.x;
                 mTargetY = f.y;
                 mTargetZ = f.z;

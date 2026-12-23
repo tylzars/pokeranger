@@ -367,7 +367,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mUnk_4ac = b->mUnk_26;
     a->mUnk_4ae = b->mUnk_24;
     Vec3 t;
-    func_020b1468(&t, 0x10000, 0x10000, 0x1000);
+    SetVec(&t, 0x10000, 0x10000, 0x1000);
     a->mUnk_78.x = t.x;
     a->mUnk_78.y = t.y;
     a->mUnk_78.z = t.z;
@@ -444,9 +444,9 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     a->mTargetY = 0;
     a->mTargetZ = 0;
     Vec3 w;
-    func_020b1468(&w, 0, 0, 0);
+    SetVec(&w, 0, 0, 0);
     {
-        Vec3 *q = func_020b144c(&a->mUnk_6b0, &w);
+        Vec3 *q = CopyVec(&a->mUnk_6b0, &w);
         a->mFollowPoint = a->mUnk_370 = a->mUnk_6a4 = *q;
     }
     if (a->vfunc_99() != 255) {
@@ -603,14 +603,14 @@ void func_0202cbec(UnkStruct_020346f0 *a) {
     }
     k = (Unk0202cbecA) 31;
     c = a->mUnk_40e;
-    func_020b11e8(k * (c & k), k);
+    StartDivide(k * (c & k), k);
     m = 31;
     m *= (c & 0x3e0) >> 5;
-    r = func_020b11c4();
-    func_020b11e8(m, 31);
+    r = GetDivideQuotient();
+    StartDivide(m, 31);
     n = 31;
     n *= (c & 0x7c00) >> 10;
-    d = func_020b11c4();
+    d = GetDivideQuotient();
     s32 q = FX_DivS32(n, 31);
     SetBillboardColor((u8 *) a + 8, (u16) ((q << 10) | (r | (d << 5))));
     a->mUnk_a2 = a->mUnk_40c;

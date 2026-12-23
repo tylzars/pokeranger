@@ -28,7 +28,7 @@ EffectSequenceMgr::EffectSequenceMgr() {
     mScriptFile = NULL;
     gEffectSequencePool = this;
     InitAndOpenFile(&file, "ef/effect_sequence_csv.dat");
-    mScriptFile = func_020b20e8(GetEffectSeqFileBytes(&file, 1));
+    mScriptFile = AllocBlock(GetEffectSeqFileBytes(&file, 1));
     ReadFileData(&file, mScriptFile, 0);
     table = (DataFile *) ::operator new(60);
     if (table != NULL) {
@@ -47,7 +47,7 @@ EffectSequenceMgr::~EffectSequenceMgr() {
     if (mScriptTable != NULL) {
         ::operator delete(mScriptTable);
     }
-    func_020b20b0(mScriptFile);
+    FreeBlock(mScriptFile);
     gEffectSequencePool = NULL;
 }
 

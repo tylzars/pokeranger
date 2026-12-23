@@ -8,9 +8,9 @@ static inline Vec3 func_0200e164_inline(UnkStruct_02007bc4 *a) {
     s32 c = a->vfunc_138();
     s32 d;
     if (c >= 0) {
-        d = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        d = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        d = -data_020df688[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        d = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     Vec3 e;
     e.x = -d;
@@ -18,7 +18,7 @@ static inline Vec3 func_0200e164_inline(UnkStruct_02007bc4 *a) {
     if (c < 0) {
         c = -c;
     }
-    e.z = -data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    e.z = -gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     return e;
 }
 
@@ -78,7 +78,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 b) {
         case 46: {
             Vec3 g1;
             g1 = func_0200e164_inline(this);
-            func_020b13b4(&g1, -((mUnk_62c->mUnk_a8 << 12) / 100));
+            ScaleVec(&g1, -((mUnk_62c->mUnk_a8 << 12) / 100));
             g1.y = (mUnk_62c->mUnk_aa << 9) / 60;
             func_0200f9dc(&g1, (mUnk_62c->mUnk_ac << 9) / 3600);
             mUnk_610 = 0;
@@ -88,7 +88,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 b) {
         case 49: {
             Vec3 g2;
             g2 = func_0200e164_inline(this);
-            func_020b13b4(&g2, -((mUnk_62c->mUnk_9c << 12) / 100));
+            ScaleVec(&g2, -((mUnk_62c->mUnk_9c << 12) / 100));
             g2.y = (mUnk_62c->mUnk_9e << 9) / 60;
             func_0200f6fc(&g2);
             mUnk_610 = 0;
@@ -98,7 +98,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 b) {
         case 48: {
             Vec3 g3;
             g3 = func_0200e164_inline(this);
-            func_020b13b4(&g3, -((mUnk_62c->mUnk_90 << 12) / 100));
+            ScaleVec(&g3, -((mUnk_62c->mUnk_90 << 12) / 100));
             g3.y = (mUnk_62c->mUnk_92 << 9) / 60;
             func_0200f7e0(&g3);
             mUnk_610 = 0;
@@ -108,7 +108,7 @@ s32 UnkStruct_02007bc4::func_0200e164(s32 b) {
         case 50: {
             Vec3 g4;
             g4 = func_0200e164_inline(this);
-            func_020b13b4(&g4, -409);
+            ScaleVec(&g4, -409);
             g4.y = 0x300;
             func_0200f628(&g4);
             mUnk_610 = 0;

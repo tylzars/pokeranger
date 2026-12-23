@@ -5,4 +5,4 @@
 #include "main/code_02003260G.h"
 #include "main/code_0209b0fc.h"
 
-extern s16 data_020df688[];
+extern s16 gSinCosTable[];

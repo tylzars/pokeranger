@@ -79,12 +79,12 @@ MapSpawnMgr *func_02059a24(MapSpawnMgr *a, Map *b, MapObjectSpawnList *c, Unk020
     if (d != 0 && d->mUnk_1e48 != 0) {
         a->mUnk_00 = d->mUnk_1e58;
     } else {
-        a->mUnk_00 = data_020f44bc->mUnk_04.mUnk_04;
+        a->mUnk_00 = data_020f44bc->mUnk_04.mValue;
     }
     {
         GeneList *g = gGeneList;
-        g->mUnk_00.mUnk_04 = a->mUnk_00;
-        g->mUnk_00.mUnk_00 = g->mUnk_00.mUnk_04;
+        g->mUnk_00.mValue = a->mUnk_00;
+        g->mUnk_00.mSeed = g->mUnk_00.mValue;
     }
     if (a->mObjectSlotCount != 0) {
         a->mObjectSlots = (MapSpawnSlot *) __cxa_vec_new(a->mObjectSlotCount, 36, 8, (void (*)(void *)) func_0205b5e4,

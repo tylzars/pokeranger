@@ -36,12 +36,12 @@ void UnkStruct_020346f0::SetBodyOffsetAndRadius(s32 enable) {
         } else {
             mUnk_3e8 = mRecord->mBodyRadius << 9;
         }
-        func_020b1468(&offset, x, y, z);
+        SetVec(&offset, x, y, z);
         mUnk_3a8 = offset.x;
         mUnk_3ac = offset.y;
         mUnk_3b0 = offset.z;
     } else {
-        func_020b1468(&zero, 0, 0, 0);
+        SetVec(&zero, 0, 0, 0);
         mUnk_3a8 = zero.x;
         mUnk_3ac = zero.y;
         mUnk_3b0 = zero.z;

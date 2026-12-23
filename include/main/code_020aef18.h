@@ -79,15 +79,15 @@ public:
 class Unk020aef18E {
 public:
     Unk020aef18E(void *a) {
-        UnkStruct_020b2690 *l = (UnkStruct_020b2690 *) a;
-        mUnk_00 = func_0200140c(&data_020f1864->mUnk_00, &l);
+        HeapView *l = (HeapView *) a;
+        mUnk_00 = func_0200140c(&data_020f1864->mCurrentHeap, &l);
     }
     ~Unk020aef18E() {
-        UnkStruct_020b2690 *k = mUnk_00;
-        func_0200140c(&data_020f1864->mUnk_00, &k);
+        HeapView *k = mUnk_00;
+        func_0200140c(&data_020f1864->mCurrentHeap, &k);
     }
 
-    /* 00 */ UnkStruct_020b2690 *mUnk_00;
+    /* 00 */ HeapView *mUnk_00;
 };
 
 struct Unk020af558B {

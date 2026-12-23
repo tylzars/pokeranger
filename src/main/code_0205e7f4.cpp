@@ -54,7 +54,7 @@ MapArrows *InitMapArrows(MapArrows *arrows, Map *map) {
 MapArrows *ReleaseMapArrows(MapArrows *arrows) {
     ReleaseTextureVram(&arrows->mTexture);
     if (arrows->mArrows != 0) {
-        func_020b20b0(arrows->mArrows);
+        FreeBlock(arrows->mArrows);
     }
     DestructTextureVram(&arrows->mTexture);
     return arrows;
@@ -75,7 +75,7 @@ void BuildMapArrows(MapArrows *arrows) {
     Map *map = arrows->mMap;
     Vec3 origin = map->mUnk_19ec;
     source = (MapArrowSource *) map->mUnk_0354;
-    arrows->mArrows = (MapArrow *) func_020b20e8(count * 28);
+    arrows->mArrows = (MapArrow *) AllocBlock(count * 28);
     arrow = arrows->mArrows;
     i = 0;
     originZ = origin.z;

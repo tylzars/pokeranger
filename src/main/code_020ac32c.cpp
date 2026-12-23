@@ -4,9 +4,9 @@
 
 #pragma thumb on
 
-void func_020ac358(Unk020a9b4cA *a, Com **b) {
-    func_020ac358_inline2(a, b, Unk020a9b4cG());
+void AddCom(Unk020a9b4cA *list, Com **item) {
+    AddComTagged(list, item, Unk020a9b4cG());
 }
 
 ComArc::ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
-    : Com(a), mUnk_08(b), mUnk_0c(c), mUnk_10(d), mUnk_14(e), mUnk_20(f), mUnk_24(g) {}
+    : Com(a), mPenState(b), mCenterX(c), mCenterY(d), mInnerRadius(e), mInnerSweep(f), mOuterSweep(g) {}

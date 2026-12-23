@@ -12,15 +12,15 @@ inline void func_0200dd70_inline(Vec3 *q, UnkStruct_02007bc4 *a) {
     w.x = a->mUnk_7f0;
     w.y = a->mUnk_7f4;
     w.z = a->mUnk_7f8;
-    func_020b141c(q, &w);
+    SubtractFromVec(q, &w);
 }
 
 static inline Vec3 func_0200ded8_inline(s32 c) {
     s32 d;
     if (c >= 0) {
-        d = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        d = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        d = -data_020df688[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        d = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     Vec3 e;
     e.x = -d;
@@ -28,7 +28,7 @@ static inline Vec3 func_0200ded8_inline(s32 c) {
     if (c < 0) {
         c = -c;
     }
-    e.z = -data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    e.z = -gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     return e;
 }
 
@@ -68,7 +68,7 @@ void func_0200ded8(Unk02040018E *a, Vec3 *b, s32 c) {
         q = v;
         Unk0206a318C r;
         Unk0206a318C s;
-        func_020b13b4(&q, -256);
+        ScaleVec(&q, -256);
         if (u.mUnk_00 != 0) {
             SetEffectHandle(&r, SpawnEffect(&a->mUnk_19b0, u.mUnk_00, 0, &p, &q, 0, 0xffff, 0, 0, 6));
         }
@@ -83,7 +83,7 @@ void func_0200ded4(Unk02040018E *a, Vec3 *b) {}
 void func_0200de44(Unk0206a318C *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     Unk02040018E *e = b->mUnk_2f8;
     Vec3 v;
-    func_020b1468(&v, 0, c << 9, 1);
+    SetVec(&v, 0, c << 9, 1);
     SetEffectHandle(
         a, SpawnEffect(&e->mUnk_19b0, func_0204fc68(e, d), (UnkStruct_020346f0 *) b, 0, 0, &v, 0xffff, 0, 0, 6));
 }
@@ -94,9 +94,9 @@ s32 UnkStruct_02007bc4::func_0200dd70(s32 *b) {
         const Vec3 &r = func_02053dd0(data_020f18c8->vfunc_94(mUnk_558), (Unk02003260C *) mUnk_2f8);
         q = r;
         func_0200dd70_inline(&q, this);
-        if (func_020b126c(&q) > 0) {
+        if (GetVecLengthXZ(&q) > 0) {
             q.y = 0;
-            func_020b132c(&q);
+            NormalizeVec(&q);
             *b = FX_Atan2(-q.x, -q.z);
             return 1;
         }

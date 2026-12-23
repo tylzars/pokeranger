@@ -102,8 +102,8 @@
 
 inline Unk02048accH::Unk02048accH() {
     u32 t = OS_GetTick() | 1;
-    mUnk_00 = t;
-    mUnk_04 = t;
+    mSeed = t;
+    mValue = t;
 }
 
 inline Unk020f4584::~Unk020f4584() {
@@ -216,7 +216,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
     }
     if (mUnk_0350 != 0) {
-        mUnk_1ae8 = (Unk020519ccI *) func_020b20e8(0xa000);
+        mUnk_1ae8 = (Unk020519ccI *) AllocBlock(0xa000);
         p = mUnk_1ae8;
         for (g = 0; g < 0x800; g++) {
             p->mUnk_00 = p - 1;
@@ -372,7 +372,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     }
     g = mUnk_0360;
     if (g > 0) {
-        mUnk_1a34 = (u8 *) func_020b20e8(g);
+        mUnk_1a34 = (u8 *) AllocBlock(g);
         for (s32 j = 0; j < g; j++) {
             mUnk_1a34[j] = 1;
         }
@@ -393,7 +393,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
     }
     if (mUnk_1a68->mUnk_0d == 0) {
-        mUnk_1a38 = (u8 *) func_020b20e8(0xd6);
+        mUnk_1a38 = (u8 *) AllocBlock(0xd6);
         if (mUnk_1a38 != 0) {
             for (s32 j = 0; j < 0xd6; j++) {
                 mUnk_1a38[j] = func_020519cc_inline2(mUnk_1a38, j);
@@ -473,7 +473,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
         if (f1 > 0) {
             s32 q = 0;
-            Unk02003260Q *l = (Unk02003260Q *) func_020b20e8(f1 * 0x58);
+            Unk02003260Q *l = (Unk02003260Q *) AllocBlock(f1 * 0x58);
             for (s32 j = 0; j < g; j++) {
                 Unk02003260Q *m = &k[j];
                 if (m->mUnk_04 == mUnk_04) {
@@ -502,7 +502,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
         }
         if (f > 0) {
             s32 q = 0;
-            Unk02003260R *l = (Unk02003260R *) func_020b20e8(f * 0x3c);
+            Unk02003260R *l = (Unk02003260R *) AllocBlock(f * 0x3c);
             for (s32 j = 0; j < g; j++) {
                 Unk02003260R *m = &k[j];
                 if (m->mUnk_04 == mUnk_04) {
@@ -536,7 +536,7 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
 
 Map::~Map() {
     if (mUnk_1a38 != 0) {
-        func_020b20b0(mUnk_1a38);
+        FreeBlock(mUnk_1a38);
     }
     if (mUnk_19dc != 0) {
         delete mUnk_19dc;
@@ -562,19 +562,19 @@ Map::~Map() {
         delete mUnk_1ae0;
     }
     if (mUnk_1ae8 != 0) {
-        func_020b20b0(mUnk_1ae8);
+        FreeBlock(mUnk_1ae8);
     }
     if (mUnk_1a34 != 0) {
-        func_020b20b0(mUnk_1a34);
+        FreeBlock(mUnk_1a34);
     }
     if (mUnk_1a40.func_v6() != 0) {
         mUnk_1a40.func_v4(0);
     }
     if (mUnk_1a70 != 0) {
-        func_020b20b0(mUnk_1a70);
+        FreeBlock(mUnk_1a70);
     }
     if (mUnk_1a78 != 0) {
-        func_020b20b0(mUnk_1a78);
+        FreeBlock(mUnk_1a78);
     }
 }
 
@@ -673,14 +673,14 @@ s32 Map::vfunc_2() {
     s32 m;
     s32 n;
     s32 o;
-    func_020b11e8((f & 31) * (g & 31), 31);
+    StartDivide((f & 31) * (g & 31), 31);
     h = (f & 0x3e0) >> 5;
     h *= (g & 0x3e0) >> 5;
-    m = func_020b11c4();
-    func_020b11e8(h, 31);
+    m = GetDivideQuotient();
+    StartDivide(h, 31);
     i = (f & 0x7c00) >> 10;
     i *= (g & 0x7c00) >> 10;
-    n = func_020b11c4();
+    n = GetDivideQuotient();
     o = FX_DivS32(i, 31);
     u16 f2 = m | (n << 5) | (o << 10);
     AdvanceColorFade(&mUnk_1a7c[2]);
@@ -688,26 +688,26 @@ s32 Map::vfunc_2() {
         mUnk_1a30 = mUnk_1a2f;
     }
     g = mUnk_1a7c[2].mColor;
-    func_020b11e8((f2 & 31) * (g & 31), 31);
+    StartDivide((f2 & 31) * (g & 31), 31);
     h = (f2 & 0x3e0) >> 5;
     h *= (g & 0x3e0) >> 5;
-    m = func_020b11c4();
-    func_020b11e8(h, 31);
+    m = GetDivideQuotient();
+    StartDivide(h, 31);
     i = (f2 & 0x7c00) >> 10;
     i *= (g & 0x7c00) >> 10;
-    n = func_020b11c4();
+    n = GetDivideQuotient();
     o = FX_DivS32(i, 31);
     AdvanceColorFade(&mUnk_1a7c[3]);
     f = m | (n << 5) | (o << 10);
     g = mUnk_1a7c[3].mColor;
-    func_020b11e8((f & 31) * (g & 31), 31);
+    StartDivide((f & 31) * (g & 31), 31);
     h = (f & 0x3e0) >> 5;
     h *= (g & 0x3e0) >> 5;
-    m = func_020b11c4();
-    func_020b11e8(h, 31);
+    m = GetDivideQuotient();
+    StartDivide(h, 31);
     i = (f & 0x7c00) >> 10;
     i *= (g & 0x7c00) >> 10;
-    n = func_020b11c4();
+    n = GetDivideQuotient();
     o = FX_DivS32(i, 31);
     u16 c = m | (n << 5) | (o << 10);
     if (mUnk_19dc != 0) {
@@ -1211,12 +1211,12 @@ Vec3 func_0204fd64(Unk02040018E *a) {
     v.x = a->mUnk_19f8.x;
     v.y = a->mUnk_19f8.y;
     v.z = a->mUnk_19f8.z;
-    func_020b13b4(&v, 0x800);
+    ScaleVec(&v, 0x800);
     Vec3 w;
     w.x = a->mUnk_19ec.x;
     w.y = a->mUnk_19ec.y;
     w.z = a->mUnk_19ec.z;
-    func_020b1434(&v, &w);
+    AddToVec(&v, &w);
     v.y = 0;
     return v;
 }
@@ -1779,7 +1779,7 @@ struct Unk0204e0a4C {
 };
 
 void func_0204e0a4(MapSnatch *a) {
-    Unk020b2bfc x;
+    RandomState x;
     Vec3 d;
     Vec3 e;
     Unk0204e0a4A b[32];
@@ -1802,8 +1802,8 @@ void func_0204e0a4(MapSnatch *a) {
     s32 t2;
     s32 j1;
     s32 m1;
-    x.mUnk_00 = 1;
-    x.mUnk_04 = 1;
+    x.mSeed = 1;
+    x.mValue = 1;
     if (a->mUnk_1cb8 == 0) {
         return;
     }
@@ -1863,7 +1863,7 @@ void func_0204e0a4(MapSnatch *a) {
         if (l0 == 1) {
             Unk0204e0a4A *u = &b[c[j1].mUnk_06];
             u->mUnk_08 = u->mUnk_04;
-            u->mUnk_0a = func_020b2bb8(&x, 18);
+            u->mUnk_0a = RandomSigned(&x, 18);
         } else {
             for (s32 m0 = 0; m0 < l0; m0++) {
                 if (m0 & 1) {
@@ -3888,7 +3888,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
         for (k = 0; k < a->mUnk_30; k++) {
             if (n < 32) {
                 Vec3 w;
-                func_020b1468(&w, 0, 0, 0);
+                SetVec(&w, 0, 0, 0);
                 mUnk_1cbc[n].mUnk_00 =
                     (UnkStruct_020346f0 *) func_0204e954(this, a->mUnk_134[k].mUnk_00, &w, (Unk02003260A *) 0);
                 mUnk_1cbc[n].mUnk_14 = a->mUnk_134[k].mUnk_00;
@@ -4331,7 +4331,7 @@ void MapMgr::func_020486f4() {
     CompressibleFile f;
     DataFile d;
     InitAndOpenFile(&f, "map/map_csv");
-    mUnk_6f34 = func_020b20e8(func_020486f4_inline(&f, 1));
+    mUnk_6f34 = AllocBlock(func_020486f4_inline(&f, 1));
     ReadFileData(&f, mUnk_6f34, 0);
     DC_FlushRange(mUnk_6f34, GetFileDataSize(&f));
     {
@@ -4403,7 +4403,7 @@ MapMgr::~MapMgr() {
             }
         }
     }
-    func_020b20b0(mUnk_6f34);
+    FreeBlock(mUnk_6f34);
     data_020f44bc = 0;
 }
 
@@ -4630,7 +4630,7 @@ void func_02047be0(void *a, s32 b) {
 
 Vec3 func_02047acc(MapMgr *a, u32 b) {
     Vec3 v;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     Unk020f18b4B *p = gMissionData->mUnk_134;
     Unk020f18b4C *t = p ? p->mUnk_14 : 0;
     if (t) {
@@ -4652,7 +4652,7 @@ Vec3 func_02047acc(MapMgr *a, u32 b) {
             u.x = w.x;
             u.y = w.y;
             u.z = w.z;
-            func_020b144c(&v, &u);
+            CopyVec(&v, &u);
             v.x += t[b].mUnk_04 << 9;
             v.z += t[b].mUnk_08 << 9;
         }
@@ -4727,7 +4727,7 @@ s32 func_0204790c(MapMgr *a, s32 b, s32 c) {
 }
 
 void func_02047900(MapMgr *a, SaveData *b) {
-    b->mUnk_0cb8 = a->mUnk_04.mUnk_04;
+    b->mUnk_0cb8 = a->mUnk_04.mValue;
 }
 
 Unk02003260C *func_02047814(MapMgr *a, Unk0204efa8A *b, Unk020519ccB *c) {

@@ -15,7 +15,7 @@ void UnkStruct_020346f0::SpawnFootstepEffect() {
     Unk0206a318C largeHandle;
     Unk0206a318C smallHandle;
     Unk0206a318C middleHandle;
-    func_020b1468(&position, forX->x, 0, forZ->z + 3);
+    SetVec(&position, forX->x, 0, forZ->z + 3);
     if (IsLargeSize() != 0) {
         SpawnPlainEffect(&largeHandle, this, 0x5a, &position, NULL, NULL, 0xffff);
     } else if (IsSmallSize() != 0) {
@@ -31,7 +31,7 @@ EffectHandleResult UnkStruct_020346f0::SpawnSizedEffectPart(int part) {
     Vec3 offset;
     Vec3 position;
     Vec3 *source;
-    func_020b1468(&offset, 0, mUnk_3ac, 1);
+    SetVec(&offset, 0, mUnk_3ac, 1);
     source = vfunc_76();
     position.x = source->x;
     position.y = source->y;
@@ -99,7 +99,7 @@ void UnkStruct_020346f0::func_020421ec() {
     Vec3 *forZ = vfunc_76();
     Vec3 position;
     Unk0206a318C handle;
-    func_020b1468(&position, forX->x, forY->y, forZ->z + 2);
+    SetVec(&position, forX->x, forY->y, forZ->z + 2);
     SpawnPlainEffect(&handle, this, 0x9b, &position, NULL, NULL, 0xffff);
 }
 
@@ -109,7 +109,7 @@ void UnkStruct_020346f0::SpawnEffectPairBelow() {
     Vec3 position;
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
-    func_020b1468(&position, forX->x, 0, forZ->z + 0x1000);
+    SetVec(&position, forX->x, 0, forZ->z + 0x1000);
     SpawnPlainEffect(&firstHandle, this, 0x6f, &position, NULL, NULL, 0xffff);
     SpawnPlainEffect(&secondHandle, this, 0x9a, &position, NULL, NULL, 0xffff);
 }
@@ -118,7 +118,7 @@ void UnkStruct_020346f0::SpawnEffectPairAt(Vec3 *point) {
     Vec3 position;
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
-    func_020b1468(&position, point->x, point->y, point->z + 0x1000);
+    SetVec(&position, point->x, point->y, point->z + 0x1000);
     SpawnPlainEffect(&firstHandle, this, 0x6f, &position, NULL, NULL, 0xffff);
     SpawnPlainEffect(&secondHandle, this, 0x9a, &position, NULL, NULL, 0xffff);
 }
@@ -130,7 +130,7 @@ void UnkStruct_020346f0::SpawnTerrainEffect() {
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
     Unk0206a318C thirdHandle;
-    func_020b1468(&position, forX->x, 0, forZ->z + 0x200);
+    SetVec(&position, forX->x, 0, forZ->z + 0x200);
     u32 terrain = GetProbeTerrainAt(&mUnk_2fc, vfunc_76());
     switch (terrain) {
         case 8:

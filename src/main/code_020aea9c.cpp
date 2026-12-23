@@ -136,26 +136,26 @@ s32 ComArc::func_v0(u32 b, Vec3 *c) {
     s32 i;
     s32 j;
     if (b == 0) {
-        d = TO_FIXED12(c->x - mUnk_0c);
-        e = TO_FIXED12(c->y - mUnk_10);
-        mUnk_18 = FROM_FIXED12(FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e)));
-        mUnk_1c = FX_Atan2Idx(e, d) >> 4;
+        d = TO_FIXED12(c->x - mCenterX);
+        e = TO_FIXED12(c->y - mCenterY);
+        mStartDistance = FROM_FIXED12(FX_Sqrt(MUL_FIXED12_ROUNDED(d, d) + MUL_FIXED12_ROUNDED(e, e)));
+        mStartAngle = FX_Atan2Idx(e, d) >> 4;
     } else {
         f = DivideFixed(b << 12, mUnk_04 << 12);
-        g = mUnk_1c + MUL_FIXED12_ROUNDED(mUnk_20, f);
+        g = mStartAngle + MUL_FIXED12_ROUNDED(mInnerSweep, f);
         h = ((g << 4) & 0xffff) >> 4;
-        i = data_020df688[h * 2 + 1];
-        j = data_020df688[h * 2];
-        c->x = mUnk_0c + MUL_FIXED12_ROUNDED(i, mUnk_14);
-        c->y = mUnk_10 + MUL_FIXED12_ROUNDED(j, mUnk_14);
-        g = mUnk_1c + MUL_FIXED12_ROUNDED(mUnk_24, f);
+        i = gSinCosTable[h * 2 + 1];
+        j = gSinCosTable[h * 2];
+        c->x = mCenterX + MUL_FIXED12_ROUNDED(i, mInnerRadius);
+        c->y = mCenterY + MUL_FIXED12_ROUNDED(j, mInnerRadius);
+        g = mStartAngle + MUL_FIXED12_ROUNDED(mOuterSweep, f);
         h = ((g << 4) & 0xffff) >> 4;
-        i = data_020df688[h * 2 + 1];
-        j = data_020df688[h * 2];
-        c->x += MUL_FIXED12_ROUNDED(i, mUnk_18 - mUnk_14);
-        c->y += MUL_FIXED12_ROUNDED(j, mUnk_18 - mUnk_14);
+        i = gSinCosTable[h * 2 + 1];
+        j = gSinCosTable[h * 2];
+        c->x += MUL_FIXED12_ROUNDED(i, mStartDistance - mInnerRadius);
+        c->y += MUL_FIXED12_ROUNDED(j, mStartDistance - mInnerRadius);
     }
-    c->z = mUnk_08;
+    c->z = mPenState;
     if (b >= mUnk_04) {
         return 1;
     }

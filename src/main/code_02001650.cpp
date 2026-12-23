@@ -101,7 +101,7 @@ UnkStruct_020f1878::UnkStruct_020f1878() {
     mUnk_b2[0] = 0;
     mUnk_b2[1] = 0;
     mUnk_b2[2] = 0;
-    mUnk_bc = (Unk020aef18C *) func_020b20e8(4);
+    mUnk_bc = (Unk020aef18C *) AllocBlock(4);
 }
 
 UnkStruct_020f1878::~UnkStruct_020f1878() {
@@ -110,7 +110,7 @@ UnkStruct_020f1878::~UnkStruct_020f1878() {
         func_0200188c(this, FALSE);
     }
     if (mUnk_bc != NULL) {
-        func_020b20b0(mUnk_bc);
+        FreeBlock(mUnk_bc);
     }
 }
 
@@ -219,7 +219,7 @@ u32 ComputeRandomFromMacAndTime() {
     u32 macTail;
     u8 macAddress[6];
     u32 seed;
-    Unk020b2bfc random;
+    RandomState random;
     u32 time[3];
     u32 steps;
     u32 i;
@@ -231,15 +231,15 @@ u32 ComputeRandomFromMacAndTime() {
     }
     seed ^= ((time[2] & 0x3f) << 1) | (((time[0] & 0x1f) << 12) | ((time[1] & 0x3f) << 7));
     steps = (OS_GetTickLo() & 0x1f) + 2;
-    random.mUnk_00 = *(u32 *) &seed | 1;
-    random.mUnk_04 = random.mUnk_00;
+    random.mSeed = *(u32 *) &seed | 1;
+    random.mValue = random.mSeed;
     for (i = 0; i < steps; i++) {
-        func_020b2bfc(&random);
+        NextRandom(&random);
     }
-    random.mUnk_04 *= 0x5d588b65;
-    u32 first = random.mUnk_04;
-    random.mUnk_04 = first * 0x5d588b65;
-    return (first & 0xffff0000) | (random.mUnk_04 >> 16);
+    random.mValue *= RANDOM_MULTIPLIER;
+    u32 first = random.mValue;
+    random.mValue = first * RANDOM_MULTIPLIER;
+    return (first & 0xffff0000) | (random.mValue >> 16);
 }
 
 #pragma thumb off

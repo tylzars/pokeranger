@@ -209,7 +209,7 @@ EffectColorAnimMgr::EffectColorAnimMgr() {
     mScriptFile = NULL;
     gEffectColorAnimPool = this;
     InitAndOpenFile(&file, "ef/effect_anim_csv.dat");
-    mScriptFile = func_020b20e8(GetEffectAnimFileBytes(&file, 1));
+    mScriptFile = AllocBlock(GetEffectAnimFileBytes(&file, 1));
     ReadFileData(&file, mScriptFile, 0);
     table = (DataFile *) ::operator new(60);
     if (table != NULL) {
@@ -227,11 +227,11 @@ EffectColorAnimMgr::EffectColorAnimMgr() {
 }
 
 EffectColorAnimMgr::~EffectColorAnimMgr() {
-    func_020b20b0(mAnims);
+    FreeBlock(mAnims);
     if (mScriptTable != NULL) {
         ::operator delete(mScriptTable);
     }
-    func_020b20b0(mScriptFile);
+    FreeBlock(mScriptFile);
     gEffectColorAnimPool = NULL;
 }
 

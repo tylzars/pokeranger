@@ -151,7 +151,7 @@ s32 Yakumono::func_0200233c(s32 a) {
 
 Vec3 func_02091d78(Yakumono *a) {
     Vec3 v;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     if (a->mUnk_51c != 0) {
         v.x = a->mUnk_51c->mUnk_08 << 9;
         v.y = a->mUnk_51c->mUnk_0a << 9;
@@ -163,7 +163,7 @@ Vec3 func_02091d78(Yakumono *a) {
 Vec3 Yakumono::func_02002374(s32 a) {
     Vec3 v;
     Unk02092d04L *p;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     p = FindYakumonoEntryById(this, a);
     if (p != 0) {
         v.x = p->mUnk_08 << 9;
@@ -181,7 +181,7 @@ Vec3 Yakumono::func_02002354(s32 a) {
     v.y = p->y;
     v.z = p->z;
     w = func_02002374(a);
-    func_020b1434(&v, &w);
+    AddToVec(&v, &w);
     return v;
 }
 
@@ -284,7 +284,7 @@ void func_0209193c(Yakumono *a, s32 b) {
         } else {
             d = (d << 12) / 100;
         }
-        func_020b1468(&v, d << 4, d << 4, 0x1000);
+        SetVec(&v, d << 4, d << 4, 0x1000);
         Billboard *p = a->mUnk_5c0;
         p->mUnk_70 = v.x;
         p->mUnk_74 = v.y;

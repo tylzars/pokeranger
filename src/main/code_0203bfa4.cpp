@@ -70,14 +70,14 @@ void func_0203cd98(UnkStruct_020346f0 *a) {
         }
         if (a->mUnk_636 != 0) {
             Vec3 v;
-            func_020b1468(&v, 0x10000, 0x10000, 0x1000);
+            SetVec(&v, 0x10000, 0x10000, 0x1000);
             a->mUnk_78.x = v.x;
             a->mUnk_78.y = v.y;
             a->mUnk_78.z = v.z;
         }
     } else {
         Vec3 w;
-        func_020b1468(&w, 0x10000, 0x10000, 0x1000);
+        SetVec(&w, 0x10000, 0x10000, 0x1000);
         a->mUnk_78.x = w.x;
         a->mUnk_78.y = w.y;
         a->mUnk_78.z = w.z;

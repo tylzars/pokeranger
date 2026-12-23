@@ -36,12 +36,12 @@ void UnkStruct_02007bc4::func_02004ed4(s32 b) {
 enum Unk02004a24A { Unk02004a24A_0 };
 
 static inline u16 func_02004a24_inline(s32 a, s32 b) {
-    func_020b11e8((a & 31) * (b & 31), 31);
+    StartDivide((a & 31) * (b & 31), 31);
     Unk02004a24A g = (Unk02004a24A) (((a & 0x3e0) >> 5) * ((b & 0x3e0) >> 5));
-    s32 j = func_020b11c4();
-    func_020b11e8(g, 31);
+    s32 j = GetDivideQuotient();
+    StartDivide(g, 31);
     Unk02004a24A h = (Unk02004a24A) (((a & 0x7c00) >> 10) * ((b & 0x7c00) >> 10));
-    s32 l = func_020b11c4();
+    s32 l = GetDivideQuotient();
     s32 k = FX_DivS32(h, 31);
     return (k << 10) | (j | l << 5);
 }
@@ -115,7 +115,7 @@ void func_02004a24(UnkStruct_02007bc4 *a) {
     if ((a->mUnk_41c & 0xc) > 0 && (a->mUnk_448 & 31) == 0 && a->mUnk_44b == 0) {
         c = a->vfunc_124();
         d = *a->vfunc_130();
-        func_020b1434(&d, &c);
+        AddToVec(&d, &c);
         SetEffectHandle(
             &g, SpawnEffect(&a->mUnk_2f8->mUnk_19b0, 0x7d, (UnkStruct_020346f0 *) a, &d, 0, 0, 0xffff, 0, 0, 6));
         a->mUnk_44c.mUnk_00 = g.mUnk_00;
@@ -199,9 +199,9 @@ void func_02004768(UnkStruct_02007bc4 *a) {
         b = (s32) (((s64) a->mUnk_3d0 * a->mUnk_3e0 + 0x800) >> 12);
         d = a->mUnk_3cc;
         if (d >= 0) {
-            c = data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            c = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            c = -data_020df688[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            c = -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         a->mUnk_3b4 = -(c * b) >> 12;
         a->mUnk_3b8 = 0;
@@ -210,7 +210,7 @@ void func_02004768(UnkStruct_02007bc4 *a) {
         if (d < 0) {
             d = -d;
         }
-        c = data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        c = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         a->mUnk_3bc = -(c * b) >> 12;
     }
     c = VEC_Mag((Vec3 *) &a->mUnk_3b4);

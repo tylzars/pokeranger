@@ -17,7 +17,7 @@ void UnkStruct_020346f0::SpawnTimeLimitEffect() {
     } else {
         height = GetEffectHeight();
     }
-    func_020b1468(&offset, 0, height, 4);
+    SetVec(&offset, 0, height, 4);
     source = vfunc_76();
     position.x = source->x;
     position.y = source->y;
@@ -30,7 +30,7 @@ void UnkStruct_020346f0::SpawnSlowedEffect() {
     Vec3 position;
     Unk0206a318C handle;
     Vec3 *source;
-    func_020b1468(&offset, 0, GetEffectHeight(), 8);
+    SetVec(&offset, 0, GetEffectHeight(), 8);
     source = vfunc_76();
     position.x = source->x;
     position.y = source->y;

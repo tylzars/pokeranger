@@ -28,7 +28,7 @@ struct MapWeatherKomorebi {
     /* 18 */ s32 mOffsetX;
     /* 1c */ s32 mOffsetY;
     /* 20 */ Unk0200298c *mBeamStates;
-    /* 24 */ Unk020b2bfc mRandom;
+    /* 24 */ RandomState mRandom;
 };
 
 struct MapWeatherKiri3 {
@@ -84,7 +84,7 @@ struct MapWeatherKaze {
     /* 1e */ u16 mFadeFrameCount;
     /* 20 */ u16 mStrength;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ Unk020b2bfc mRandom;
+    /* 24 */ RandomState mRandom;
     /* 2c */ WindStreak mStreaks[10];
     /* a4 */ Unk020b63a0 mKaze4Dat;
     /* b0 */ Unk020b63a0 mKazeBgDat;
@@ -104,7 +104,7 @@ struct MapWeatherSandstorm {
     /* 22 */ u16 mFadeFrameCount;
     /* 24 */ u16 mStrength;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ Unk020b2bfc mRandom;
+    /* 28 */ RandomState mRandom;
     /* 30 */ Unk020b63a0 mSandstormDat;
 };
 

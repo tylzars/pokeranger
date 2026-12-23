@@ -4,8 +4,8 @@
 
 #pragma thumb off
 
-Vec3 *func_020b12fc(Vec3 *vec, s32 length) {
+Vec3 *ResizeVec(Vec3 *vec, s32 length) {
     VEC_Normalize(vec, vec);
-    func_020b13b4(vec, length);
+    ScaleVec(vec, length);
     return vec;
 }

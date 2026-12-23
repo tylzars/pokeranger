@@ -73,10 +73,10 @@ void *func_ov008_020fcb78(void *a) {
     u32 n;
     u32 k = 1;
     InitAndOpenFile(&f1, "/staffroll/staffroll_end_t");
-    p = (u8 *) func_020b20e8(GetFileDataSize(&f1) * k);
+    p = (u8 *) AllocBlock(GetFileDataSize(&f1) * k);
     ReadFileData(&f1, p, 0);
     InitAndOpenFile(&f2, "/staffroll/staffroll_end_p");
-    q = (u16 *) func_020b20e8(((GetFileDataSize(&f2) >> 1) + 1) << 1);
+    q = (u16 *) AllocBlock(((GetFileDataSize(&f2) >> 1) + 1) << 1);
     ReadFileData(&f2, q, 0);
     for (i = 0; i < GetFileDataSize(&f1); i++) {
         r = p + i;
@@ -86,12 +86,12 @@ void *func_ov008_020fcb78(void *a) {
             *r = ((v & 0x3c0) >> 2) | ((v & 0x1e) >> 1);
         }
     }
-    func_020b20b0(q);
+    FreeBlock(q);
     DC_FlushRange(p, GetFileDataSize(&f1));
     GX_BeginLoadTex();
     GX_LoadTex(p, 0x10000, GetFileDataSize(&f1));
     GX_EndLoadTex();
-    func_020b20b0(p);
+    FreeBlock(p);
     if (func_ov008_020fcb78_inline(&f2) != 0) {
         FS_CloseFile(&f2);
     }
@@ -99,21 +99,21 @@ void *func_ov008_020fcb78(void *a) {
         FS_CloseFile(&f1);
     }
     InitAndOpenFile(&f3, "/staffroll/staffroll_koma_t");
-    p = (u8 *) func_020b20e8(GetFileDataSize(&f3) * k);
+    p = (u8 *) AllocBlock(GetFileDataSize(&f3) * k);
     ReadFileData(&f3, p, 0);
     DC_FlushRange(p, GetFileDataSize(&f3));
     GX_BeginLoadTex();
     GX_LoadTex(p, 0x14000, GetFileDataSize(&f3));
     GX_EndLoadTex();
-    func_020b20b0(p);
+    FreeBlock(p);
     InitAndOpenFile(&f4, "/staffroll/staffroll_koma_p");
-    q = (u16 *) func_020b20e8(((GetFileDataSize(&f4) >> 1) + 1) << 1);
+    q = (u16 *) AllocBlock(((GetFileDataSize(&f4) >> 1) + 1) << 1);
     ReadFileData(&f4, q, 0);
     DC_FlushRange(q, GetFileDataSize(&f4));
     GX_BeginLoadTexPltt();
     LoadTexPltt(q, 0x1200, ((GetFileDataSize(&f4) >> 1) + 1) << 1);
     EndLoadTexPltt();
-    func_020b20b0(q);
+    FreeBlock(q);
     if (func_ov008_020fcb78_inline(&f4) != 0) {
         FS_CloseFile(&f4);
     }
@@ -207,7 +207,7 @@ void func_ov008_020fc868(void *a, s32 b) {
     u16 *p;
     u32 i;
     u16 v;
-    p = (u16 *) func_020b20e8(0x200);
+    p = (u16 *) AllocBlock(0x200);
     vu32 m = 0;
     MIi_CpuClearFast(m, p, 0x200);
     i = 1;
@@ -224,7 +224,7 @@ void func_ov008_020fc868(void *a, s32 b) {
     GX_BeginLoadTexPltt();
     LoadTexPltt(p, 0x1000, 0x200);
     EndLoadTexPltt();
-    func_020b20b0(p);
+    FreeBlock(p);
 }
 
 void func_ov008_020fc83c(Unk020fc4f4A *a, u32 b, Unk020fc4f4G c) {
@@ -418,7 +418,7 @@ s32 func_ov008_020fc4f4(s32 a) {
     return a;
 }
 
-extern s16 data_020df688[];
+extern s16 gSinCosTable[];
 
 static inline s32 func_ov008_020fbf0c_inline(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
@@ -444,8 +444,8 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
             if (r7 > 0) {
                 i = FX_Atan2Idx(i, r5) >> 4 << 1;
                 r1 = r7;
-                j = data_020df688[i + 1];
-                r7 = data_020df688[i];
+                j = gSinCosTable[i + 1];
+                r7 = gSinCosTable[i];
                 i = j;
                 r1 >>= d + 5;
                 if (r1 < 0x1000) {
@@ -479,7 +479,7 @@ void func_ov008_020fc1e4(Unk020fa8b0B *a, s32 b, s32 c, u32 d, bool e, s32 f, s3
         h = MUL_FIXED12_ROUNDED(h, DivideFixed(0x1000 - r1, 0x1000 + r1));
     }
     a->mUnk_1c = a->mUnk_1c + (h >> 2);
-    a->mUnk_1c = a->mUnk_1c - (data_020df688[((a->mUnk_18 << 4 & 0xffff) >> 4) * 2] >> 4);
+    a->mUnk_1c = a->mUnk_1c - (gSinCosTable[((a->mUnk_18 << 4 & 0xffff) >> 4) * 2] >> 4);
     a->mUnk_1c = a->mUnk_1c >> 2;
     if (a->mUnk_1c > 512) {
         a->mUnk_1c = 512;

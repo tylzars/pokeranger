@@ -31,14 +31,14 @@ void UnkStruct_02053f40::func_02053ea8() {
     mUnk_9c = 0;
     mUnk_a0 = 0;
     Vec3 v;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     Vec3 w;
-    func_020b1468(&w, 0, 0xb50, -0xb50);
+    SetVec(&w, 0, 0xb50, -0xb50);
     Vec3 u;
     u.x = w.x;
     u.y = w.y;
     u.z = w.z;
-    func_020b144c(&mUnk_00.mUnk_1c, &u);
+    CopyVec(&mUnk_00.mUnk_1c, &u);
     mUnk_64 = v.x;
     mUnk_68 = v.y;
     mUnk_6c = v.z;
@@ -66,7 +66,7 @@ Unk02053e88A func_02053dd0(UnkStruct_02053f40 *a, Unk02003260C *b) {
     if (b) {
         func_02053dd0_inline(&q, b->mUnk_19ec);
         func_02053dd0_inline(&t, b->mUnk_19f8);
-        func_020b1434(&t, &q);
+        AddToVec(&t, &q);
         q.x += 0x10000;
         q.z += 0xc000;
         t.x -= 0x10000;
@@ -92,7 +92,7 @@ static inline void func_02053d2c_inline(Vec3 *a, Vec3 *b) {
     u.x = b->x;
     u.y = b->y;
     u.z = b->z;
-    func_020b144c(a, &u);
+    CopyVec(a, &u);
 }
 
 void UnkStruct_02053f40::func_02053d2c(Map *a) {
@@ -166,13 +166,13 @@ void UnkStruct_02053f40::func_02053c00() {
         b.x = mUnk_70;
         b.y = mUnk_74;
         b.z = mUnk_78;
-        func_020b141c(&a, &b);
-        func_020b13b4(&a, t);
+        SubtractFromVec(&a, &b);
+        ScaleVec(&a, t);
         Vec3 c;
         c.x = mUnk_70;
         c.y = mUnk_74;
         c.z = mUnk_78;
-        func_020b1434(&a, &c);
+        AddToVec(&a, &c);
         x = a.x;
         y = a.y;
         z = a.z;

@@ -190,9 +190,9 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 Vec3 scaled;
                 Vec3 direction;
                 direction = backward;
-                scaled = *func_020b13b4(&direction, 64);
-                push = *func_020b1344(&scaled, 0x1000);
-                func_020b144c(move, &push);
+                scaled = *ScaleVec(&direction, 64);
+                push = *DivideVec(&scaled, 0x1000);
+                CopyVec(move, &push);
                 if (IsEffectAlive(&mRecordEffect) != 0) {
                     facingPos = GetFacingPointPosition(GetFacing());
                     PlaceFollowEffect(&mRecordEffect, &facingPos);

@@ -15,7 +15,7 @@ void UnkStruct_020346f0::func_02041bf4(int enable) {
         spawnPos.x = position->x;
         spawnPos.y = position->y;
         spawnPos.z = position->z;
-        func_020b1468(&offset, 0, 0, 1);
+        SetVec(&offset, 0, 0, 1);
         if (IsLargeSize()) {
             Unk0206a318C t;
             SpawnPlainEffect(&t, this, 0x150, &spawnPos, 0, &offset, 0xffff);

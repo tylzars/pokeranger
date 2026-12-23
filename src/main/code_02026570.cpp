@@ -120,12 +120,12 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
     o = ((c << 13) + 0x5555 & 0xffff) >> 4 << 1;
     n = ((c << 13) + 0xaaaa & 0xffff) >> 4 << 1;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    k = data_020df688[m + 1];
-    l = data_020df688[m];
-    p = data_020df688[o + 1];
-    q = data_020df688[o];
-    r = data_020df688[n + 1];
-    s = data_020df688[n];
+    k = gSinCosTable[m + 1];
+    l = gSinCosTable[m];
+    p = gSinCosTable[o + 1];
+    q = gSinCosTable[o];
+    r = gSinCosTable[n + 1];
+    s = gSinCosTable[n];
     for (i = 0; i < b; i++) {
         Unk02022808K *e;
         w = a[i].mUnk_00;
@@ -177,8 +177,8 @@ void func_02026864(Unk02022808K *a, s32 b, s32 c) {
                 reg_G3_MTX_TRANS = j;
                 reg_G3_MTX_TRANS = t;
                 reg_G3_MTX_TRANS = -1024;
-                s32 x = data_020df688[m + 1];
-                s32 y = data_020df688[m];
+                s32 x = gSinCosTable[m + 1];
+                s32 y = gSinCosTable[m];
                 MultRotationX(y, x);
                 MultRotationY(y, x);
                 reg_G3_BEGIN_VTXS = 0;
@@ -253,10 +253,10 @@ s32 func_02026608(CaptureLine *a, s32 b, s16 c, s16 d, s16 e, s16 f, u8 g) {
             break;
         case 10:
         case 11:
-            a->mUnk_4dc0[i].mUnk_08 += e * func_020b2bd4(&data_020f44bc->mUnk_04, 8);
-            a->mUnk_4dc0[i].mUnk_0a += f * func_020b2bd4(&data_020f44bc->mUnk_04, 8);
-            a->mUnk_4dc0[i].mUnk_06 = func_020b2bfc(&data_020f44bc->mUnk_04);
-            a->mUnk_4dc0[i].mUnk_02 = func_020b2bd4(&data_020f44bc->mUnk_04, 128) + 256;
+            a->mUnk_4dc0[i].mUnk_08 += e * RandomBelow(&data_020f44bc->mUnk_04, 8);
+            a->mUnk_4dc0[i].mUnk_0a += f * RandomBelow(&data_020f44bc->mUnk_04, 8);
+            a->mUnk_4dc0[i].mUnk_06 = NextRandom(&data_020f44bc->mUnk_04);
+            a->mUnk_4dc0[i].mUnk_02 = RandomBelow(&data_020f44bc->mUnk_04, 128) + 256;
             if (b == 10) {
                 a->mUnk_4dc0[i].mUnk_04 = 0x3ff;
             } else {

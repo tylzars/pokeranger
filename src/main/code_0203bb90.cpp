@@ -153,15 +153,15 @@ u16 UnkStruct_020346f0::PickKind2IdleState() {
                             s32 f = GetIdleActionValue() << 9;
                             s32 g;
                             if (d >= 0) {
-                                g = data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) << 1];
+                                g = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) << 1];
                             } else {
-                                g = -data_020df688[(((-d << 16) / 0x6488 & 0xffff) >> 4) << 1];
+                                g = -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) << 1];
                             }
                             h += -(f * g) >> 12;
                             if (d < 0) {
                                 d = -d;
                             }
-                            f *= data_020df688[((((d << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
+                            f *= gSinCosTable[((((d << 16) / 0x6488 & 0xffff) >> 4) << 1) + 1];
                             j += -f >> 12;
                             mTargetX = h;
                             mTargetY = i;

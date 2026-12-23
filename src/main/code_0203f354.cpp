@@ -127,17 +127,17 @@ int UnkStruct_020346f0::TryStartActionState() {
                     s32 u;
                     if (state >= 0) {
                         t = ((state << 16) / 0x6488) & 0xffff;
-                        u = data_020df688[(t >> 4) * 2];
+                        u = gSinCosTable[(t >> 4) * 2];
                     } else {
                         t = ((-state << 16) / 0x6488) & 0xffff;
-                        u = -data_020df688[(t >> 4) * 2];
+                        u = -gSinCosTable[(t >> 4) * 2];
                     }
                     x += -(m * u) >> 12;
                     if (state < 0) {
                         state = -state;
                     }
                     t = ((state << 16) / 0x6488) & 0xffff;
-                    m *= data_020df688[(t >> 4) * 2 + 1];
+                    m *= gSinCosTable[(t >> 4) * 2 + 1];
                     z += -m >> 12;
                     mTargetX = x;
                     mTargetY = y;

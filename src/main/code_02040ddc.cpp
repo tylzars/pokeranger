@@ -8,7 +8,7 @@
 void UnkStruct_020346f0::ResetGrowth() {
     Vec3 start;
     mGrown = FALSE;
-    func_020b1468(&start, 0x10000, 0x10000, 0x1000);
+    SetVec(&start, 0x10000, 0x10000, 0x1000);
     mUnk_78.x = start.x;
     mUnk_78.y = start.y;
     mUnk_78.z = start.z;

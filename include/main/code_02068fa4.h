@@ -108,7 +108,7 @@ typedef struct Unk020691fc {
     /* 138 */ void *mUnk_138;
 } Unk020691fc;
 
-extern s16 data_020df688[];
+extern s16 gSinCosTable[];
 
 extern "C" s32 _u32_div_f(s32 a, s32 b);
 void func_020695b0(s32 a, s32 b, Vec3 *c);

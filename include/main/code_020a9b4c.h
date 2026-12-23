@@ -14,4 +14,4 @@ public:
 
 struct Unk020a9b4cA : Unk020af21c<Com *> {};
 
-void func_020a9b4c(void *param_1, Unk020a9b4cA *b);
+void AddDoctor48Demo(void *pen, Unk020a9b4cA *list);

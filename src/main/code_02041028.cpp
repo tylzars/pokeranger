@@ -10,6 +10,6 @@ Vec3 UnkStruct_020346f0::GetFacingPointPosition(int facing) {
     position = *vfunc_76();
     offset = GetFacingPointOffset(facing);
     offsetCopy = offset;
-    func_020b1434(&position, &offsetCopy);
+    AddToVec(&position, &offsetCopy);
     return position;
 }

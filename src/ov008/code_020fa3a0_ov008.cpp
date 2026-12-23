@@ -40,7 +40,7 @@
 #include "code_020c1734.h"
 #include "code_020c5094.h"
 
-extern s16 data_020df688[];
+extern s16 gSinCosTable[];
 
 static ModeStaffroll *data_ov008_020fd320;
 
@@ -81,12 +81,12 @@ static inline Unk020f4fd0 *func_ov008_020fb0c0_inline2() {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_ov008_020fb0c0_inline(&f) != 0) {
@@ -156,8 +156,8 @@ ModeStaffroll::ModeStaffroll() {
     Unk020a9b4cA *p0 = &mUnk_48;
     p0->mUnk_04 = 0;
     p0->mUnk_08 = 0;
-    mUnk_54 = (Unk020fa8b0A *) func_020b20e8(0x400);
-    mUnk_58 = (Unk020fa8b0A *) func_020b20e8(0x400);
+    mUnk_54 = (Unk020fa8b0A *) AllocBlock(0x400);
+    mUnk_58 = (Unk020fa8b0A *) AllocBlock(0x400);
     data_ov008_020fd320 = this;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_0201ef40(*this);
@@ -174,7 +174,7 @@ ModeStaffroll::ModeStaffroll() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-    r7 = (u32 *) func_020b20e8(0x9880);
+    r7 = (u32 *) AllocBlock(0x9880);
     Unk020f4fd0 g;
     TextPrinter font;
     DataFile u;
@@ -193,8 +193,8 @@ ModeStaffroll::ModeStaffroll() {
         ClearTextBuffer(&font);
         for (j = 0; j < 32; j++) {
             s32 t = (s32) ((j << 12) & 0xffff) >> 4;
-            a0 = data_020df688[t * 2 + 1];
-            b0 = data_020df688[t * 2];
+            a0 = gSinCosTable[t * 2 + 1];
+            b0 = gSinCosTable[t * 2];
             if (a0 > 0x800) {
                 a0 = 1;
             } else if (a0 < -0x800) {
@@ -219,14 +219,14 @@ ModeStaffroll::ModeStaffroll() {
     DC_FlushRange(r7, 0x9880);
     GX_LoadOBJ(r7, 0, 0x9880);
     GXS_LoadOBJ(r7, 0, 0x9880);
-    func_020b20b0(r7);
+    FreeBlock(r7);
     u16 pal[4] = {0, 0x7fff, 0x318c, 0x7fff};
     QueueCallThreeArgs(gCallQueue, 55, (s32) pal, 0, 8);
     QueueCallThreeArgs(gCallQueue, 104, (s32) pal, 0, 8);
     for (i = 0; i < 128; i += 4) {
         s32 t = (s32) (i << 9) >> 4;
-        v1 = data_020df688[t * 2];
-        v2 = data_020df688[t * 2 + 1];
+        v1 = gSinCosTable[t * 2];
+        v2 = gSinCosTable[t * 2 + 1];
         s32 a1 = v2 >> 4;
         s32 a2 = -v1 >> 4;
         s32 a3 = v1 >> 4;
@@ -243,21 +243,21 @@ ModeStaffroll::ModeStaffroll() {
     }
     VBlankIntrWait();
     InitAndOpenFile(&f1, "/staffroll/staffroll_frame_t");
-    r7 = (u32 *) func_020b20e8(func_ov008_020fb0c0_inline3(&f1, 1));
+    r7 = (u32 *) AllocBlock(func_ov008_020fb0c0_inline3(&f1, 1));
     ReadFileData(&f1, r7, 0);
     DC_FlushRange(r7, GetFileDataSize(&f1));
     GX_BeginLoadTex();
     GX_LoadTex(r7, 0, GetFileDataSize(&f1));
     GX_EndLoadTex();
-    func_020b20b0(r7);
+    FreeBlock(r7);
     InitAndOpenFile(&f2, "/staffroll/staffroll_frame_p");
-    r7 = (u32 *) func_020b20e8(func_ov008_020fb0c0_inline4(&f2, 1));
+    r7 = (u32 *) AllocBlock(func_ov008_020fb0c0_inline4(&f2, 1));
     ReadFileData(&f2, r7, 0);
     DC_FlushRange(r7, GetFileDataSize(&f2));
     GX_BeginLoadTexPltt();
     LoadTexPltt(r7, 0, func_ov008_020fc4fc(GetFileDataSize(&f2)));
     EndLoadTexPltt();
-    func_020b20b0(r7);
+    FreeBlock(r7);
     if (func_ov008_020fb0c0_inline(&f2) != 0) {
         FS_CloseFile(&f2);
     }
@@ -265,7 +265,7 @@ ModeStaffroll::ModeStaffroll() {
         FS_CloseFile(&f1);
     }
     InitAndOpenFile(&f3, "/staffroll/staffroll_name");
-    b3 = func_020b20e8(func_ov008_020fb0c0_inline3(&f3, 1));
+    b3 = AllocBlock(func_ov008_020fb0c0_inline3(&f3, 1));
     ReadFileData(&f3, b3, 0);
     n = GetFileDataSize(&f3);
     ClearDataFile(&u);
@@ -361,7 +361,7 @@ ModeStaffroll::ModeStaffroll() {
         i++;
     }
     mUnk_3c = y;
-    func_020b20b0(b3);
+    FreeBlock(b3);
     if (func_ov008_020fb0c0_inline(&f3) != 0) {
         FS_CloseFile(&f3);
     }
@@ -398,7 +398,7 @@ ModeStaffroll::ModeStaffroll() {
     }
     func_020202dc(this, 60);
     func_02020294(this, 60);
-    func_020b1074(1, func_ov008_020fa3a0);
+    SetIntrHandler(1, func_ov008_020fa3a0);
     func_02001ab8(&data_020f1878->mUnk_1c);
     func_ov008_020fb0c0_inline6(&data_020f1878->mUnk_1c);
 }
@@ -415,16 +415,16 @@ ModeStaffroll::~ModeStaffroll() {
             ::operator delete(e);
         }
     }
-    func_020b20b0(mUnk_54);
-    func_020b20b0(mUnk_58);
-    func_020b20b0(mUnk_34);
+    FreeBlock(mUnk_54);
+    FreeBlock(mUnk_58);
+    FreeBlock(mUnk_34);
     QueueCall(gCallQueue, 27);
     QueueCall(gCallQueue, 26);
     QueueCall(gCallQueue, 34);
     QueueCall(gCallQueue, 30);
     QueueCall(gCallQueue, 31);
     StopSoundSeq(data_020f500c, 0);
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
     data_ov008_020fd320 = 0;
     mUnk_48.func_t0();
     if (mUnk_44 != 0) {

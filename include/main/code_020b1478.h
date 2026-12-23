@@ -3,7 +3,7 @@
 #include "types.h"
 #include "registers.h"
 
-extern s16 data_020df688[];
+extern s16 gSinCosTable[];
 
 void RotateVecZ(Vec3 *vec, s32 angle);
 void RotateVecY(Vec3 *vec, s32 angle);

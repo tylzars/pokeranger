@@ -23,7 +23,7 @@ void UnkStruct_020346f0::func_0203e1a8() {
             func_0203e130();
         }
         if (UpdateBeforeState(this) == 0) {
-            func_020b1468(&v, 0, 0, 0);
+            SetVec(&v, 0, 0, 0);
             switch (mState) {
                 case 0:
                     func_0203c3c8(this);

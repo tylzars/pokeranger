@@ -290,21 +290,21 @@ s32 UnkStruct_020346f0::AdvanceBobMove(Vec3 *move, int speed) {
             move->y = mVelocityY + e;
             v = mHeading;
             if (f >= 0) {
-                k = data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                k = gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                k = -data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                k = -gSinCosTable[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             AddHeadingStep(move, speed, v + k);
             break;
         case 18:
-            f = data_020df688[(((mUnk_6e4[0] << 10) & 0xffff) >> 4) << 1] * 0xc91 >> 12;
+            f = gSinCosTable[(((mUnk_6e4[0] << 10) & 0xffff) >> 4) << 1] * 0xc91 >> 12;
             mUnk_6e4[0]++;
             move->y = mVelocityY + e;
             v = mHeading;
             if (f >= 0) {
-                k = data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                k = gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                k = -data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                k = -gSinCosTable[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             AddHeadingStep(move, speed, v + k);
             break;

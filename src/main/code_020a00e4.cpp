@@ -195,7 +195,7 @@ s32 ScriptThread::func_020a03a4(s32) {
 
 s32 ScriptThread::func_020a0374(s32) {
     s32 x = mUnk_34[mStackTop--];
-    mUnk_34[++mStackTop] = func_020b2bd4(&data_020f44bc->mUnk_04, x);
+    mUnk_34[++mStackTop] = RandomBelow(&data_020f44bc->mUnk_04, x);
     return 3;
 }
 

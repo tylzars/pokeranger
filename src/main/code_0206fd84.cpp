@@ -1800,7 +1800,7 @@ ScrollBarCtrl::~ScrollBarCtrl() {
         }
     }
     if (mUnk_1c != 0) {
-        func_020b20b0(mUnk_1c);
+        FreeBlock(mUnk_1c);
     }
 }
 
@@ -1840,7 +1840,7 @@ void ScrollBarCtrl::func_v0() {
     InitFile(&d);
     if (mUnk_1c == 0) {
         OpenCompressibleFile(&d, "menu/icon_record3.dat");
-        mUnk_1c = func_020b20e8(func_0208d814_inline(&d, 1));
+        mUnk_1c = AllocBlock(func_0208d814_inline(&d, 1));
         ReadFileData(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
@@ -1963,7 +1963,7 @@ DictionaryScrollBarCtrl::~DictionaryScrollBarCtrl() {
         }
     }
     if (mUnk_1c != 0) {
-        func_020b20b0(mUnk_1c);
+        FreeBlock(mUnk_1c);
     }
 }
 
@@ -1998,7 +1998,7 @@ void DictionaryScrollBarCtrl::func_v0() {
     InitFile(&d);
     if (mUnk_1c == 0) {
         OpenCompressibleFile(&d, "mainmenu/icon_rangerdict3.dat");
-        mUnk_1c = func_020b20e8(func_0208cca4_inline(&d, 1));
+        mUnk_1c = AllocBlock(func_0208cca4_inline(&d, 1));
         ReadFileData(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
@@ -2110,7 +2110,7 @@ MenuCompeTimer::MenuCompeTimer() : mUnk_04(0xf80) {
 MenuCompeTimer::~MenuCompeTimer() {
     func_0208cd44(this);
     if (mUnk_3c != 0) {
-        func_020b20b0(mUnk_3c);
+        FreeBlock(mUnk_3c);
     }
 }
 
@@ -2170,16 +2170,16 @@ void MenuCompeTimer::func_v2() {
 }
 
 void func_0208ce24(MenuCompeTimer *a) {
-    UnkStruct_020b2690 *v[3];
+    HeapView *v[3];
     DataFile f;
     CompressibleFile g;
-    v[1] = OFFSET_PTR(UnkStruct_020b2690, a, 4);
-    v[0] = func_0200140c(&data_020f1864->mUnk_00, &v[1]);
+    v[1] = OFFSET_PTR(HeapView, a, 4);
+    v[0] = func_0200140c(&data_020f1864->mCurrentHeap, &v[1]);
     if (a->mUnk_3c == 0) {
         ClearDataFile(&f);
         InitFile(&g);
         OpenCompressibleFile(&g, "menu/icon_capcompe.dat");
-        a->mUnk_3c = func_020b20e8(func_0208cca4_inline(&g, 1));
+        a->mUnk_3c = AllocBlock(func_0208cca4_inline(&g, 1));
         ReadFileData(&g, a->mUnk_3c, 0);
         DC_FlushRange(a->mUnk_3c, GetFileDataSize(&g));
         LoadDataFileData(&f, a->mUnk_3c, GetFileDataSize(&g));
@@ -2189,15 +2189,15 @@ void func_0208ce24(MenuCompeTimer *a) {
         }
     }
     v[2] = v[0];
-    func_0200140c(&data_020f1864->mUnk_00, &v[2]);
+    func_0200140c(&data_020f1864->mCurrentHeap, &v[2]);
 }
 
 void func_0208cd80(MenuCompeTimer *a, s32 b) {
-    UnkStruct_020b2690 *v[3];
+    HeapView *v[3];
     s32 i;
     a->mUnk_60 = b;
-    v[1] = OFFSET_PTR(UnkStruct_020b2690, a, 4);
-    v[0] = func_0200140c(&data_020f1864->mUnk_00, &v[1]);
+    v[1] = OFFSET_PTR(HeapView, a, 4);
+    v[0] = func_0200140c(&data_020f1864->mCurrentHeap, &v[1]);
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
         func_0202a088(a->mUnk_44[0], (s32) a->mUnk_40, 1, 1);
@@ -2210,7 +2210,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     func_0208cf98(a, data_020f18c8->vfunc_23(0));
     func_0208cd18(a);
     v[2] = v[0];
-    func_0200140c(&data_020f1864->mUnk_00, &v[2]);
+    func_0200140c(&data_020f1864->mCurrentHeap, &v[2]);
 }
 
 void func_0208cd44(MenuCompeTimer *a) {
@@ -2420,7 +2420,7 @@ static inline s32 func_0208c1e0_inline2(CompressibleFile *f) {
 
 MenuMiniMapFirst::~MenuMiniMapFirst() {
     if (mUnk_0844 != 0) {
-        func_020b20b0(mUnk_0844);
+        FreeBlock(mUnk_0844);
     }
 }
 
@@ -2504,7 +2504,7 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_radarmes.dat");
-    mUnk_57ac = func_020b20e8(func_0208c1e0_inline(&d, 1));
+    mUnk_57ac = AllocBlock(func_0208c1e0_inline(&d, 1));
     ReadFileData(&d, mUnk_57ac, 0);
     DC_FlushRange(mUnk_57ac, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_57ac, GetFileDataSize(&d));
@@ -2514,7 +2514,7 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
     InitBg(&mUnk_57e0, 4, 0x4000, 32, 0x400);
     SetupBg(&mUnk_57e0, e, 4, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_radar.dat");
-    mUnk_57b0 = func_020b20e8(func_0208c1e0_inline(&d, 1));
+    mUnk_57b0 = AllocBlock(func_0208c1e0_inline(&d, 1));
     ReadFileData(&d, mUnk_57b0, 0);
     DC_FlushRange(mUnk_57b0, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_57b0, GetFileDataSize(&d));
@@ -2529,7 +2529,7 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
     if (f < GetFileDataSize(&d)) {
         f = GetFileDataSize(&d);
     }
-    mUnk_57b4 = func_020b20e8(((f >> 2) + 1) << 2);
+    mUnk_57b4 = AllocBlock(((f >> 2) + 1) << 2);
     ReadFileData(&d, mUnk_57b4, 0);
     DC_FlushRange(mUnk_57b4, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_57b4, GetFileDataSize(&d));
@@ -2570,16 +2570,16 @@ MenuMiniMapBase::MenuMiniMapBase(const Unk020737c8D &a)
 MenuMiniMapBase::~MenuMiniMapBase() {
     s32 i;
     if (mUnk_57a8 != 0) {
-        func_020b20b0(mUnk_57a8);
+        FreeBlock(mUnk_57a8);
     }
     if (mUnk_57ac != 0) {
-        func_020b20b0(mUnk_57ac);
+        FreeBlock(mUnk_57ac);
     }
     if (mUnk_57b0 != 0) {
-        func_020b20b0(mUnk_57b0);
+        FreeBlock(mUnk_57b0);
     }
     if (mUnk_57b4 != 0) {
-        func_020b20b0(mUnk_57b4);
+        FreeBlock(mUnk_57b4);
     }
     for (i = 0; i < 21; i++) {
         if (mUnk_5860[i] != 0) {
@@ -2594,10 +2594,10 @@ MenuMiniMapBase::~MenuMiniMapBase() {
         }
     }
     if (mUnk_5858 != 0) {
-        func_020b20b0(mUnk_5858);
+        FreeBlock(mUnk_5858);
     }
     if (mUnk_585c != 0) {
-        func_020b20b0(mUnk_585c);
+        FreeBlock(mUnk_585c);
     }
     QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
@@ -2872,7 +2872,7 @@ void func_0208b800(MenuMiniMapBase *a) {
     InitFile(&f);
     ClearDataFile(&g);
     OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-    a->mUnk_5858 = func_020b20e8(func_0208acc4_inline2(&f, 1));
+    a->mUnk_5858 = AllocBlock(func_0208acc4_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_5858, 0);
     DC_FlushRange(a->mUnk_5858, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_5858, GetFileDataSize(&f));
@@ -2903,7 +2903,7 @@ void func_0208b708(MenuMiniMapBase *a) {
     InitFile(&f);
     ClearDataFile(&g);
     OpenCompressibleFile(&f, "menu/icon_minimap.dat");
-    a->mUnk_585c = func_020b20e8(func_0208acc4_inline2(&f, 1));
+    a->mUnk_585c = AllocBlock(func_0208acc4_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_585c, 0);
     DC_FlushRange(a->mUnk_585c, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_585c, GetFileDataSize(&f));
@@ -3024,7 +3024,7 @@ void MenuMiniMapNormal::func_v28() {
     CompressibleFile f;
     CompressibleFile f2;
 
-    buf = (u16 *) func_020b20e8(200);
+    buf = (u16 *) AllocBlock(200);
     rec = &data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00];
     w = GetKindText(gMessageTextMgr, 5, rec->mUnk_04);
     p = mUnk_0044;
@@ -3048,12 +3048,12 @@ void MenuMiniMapNormal::func_v28() {
             q->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            q->mGlyphs = (u8 *) func_020b20e8(n);
+            q->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, q->mGlyphs, 0);
             DC_FlushRange(q->mGlyphs, n);
             OpenCompressibleFile(&f, v);
             n = GetFileDataSize(&f);
-            q->mWidths = (u8 *) func_020b20e8(n);
+            q->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, q->mWidths, 0);
             DC_FlushRange(q->mWidths, n);
             if (func_0208acc4_inline(&f) != 0) {
@@ -3109,12 +3109,12 @@ void MenuMiniMapNormal::func_v28() {
             q1->mGlyphHeight = d;
             InitAndOpenFile(&f2, u1);
             n1 = GetFileDataSize(&f2);
-            q1->mGlyphs = (u8 *) func_020b20e8(n1);
+            q1->mGlyphs = (u8 *) AllocBlock(n1);
             ReadFileData(&f2, q1->mGlyphs, 0);
             DC_FlushRange(q1->mGlyphs, n1);
             OpenCompressibleFile(&f2, v2);
             n1 = GetFileDataSize(&f2);
-            q1->mWidths = (u8 *) func_020b20e8(n1);
+            q1->mWidths = (u8 *) AllocBlock(n1);
             ReadFileData(&f2, q1->mWidths, 0);
             DC_FlushRange(q1->mWidths, n1);
             if (func_0208acc4_inline(&f2) != 0) {
@@ -3137,7 +3137,7 @@ void MenuMiniMapNormal::func_v28() {
     z = mUnk_2f84.mPixelsSize;
     q2 = GetBlockOffset(GetBgCharsBlock(&mUnk_57e0)) + 0x880;
     QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
-    func_020b20b0(buf);
+    FreeBlock(buf);
 }
 
 s32 MenuMiniMapNormal::func_v29(s32 b) {
@@ -3209,12 +3209,12 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
                 q->mGlyphHeight = d;
                 InitAndOpenFile(&f, u);
                 n = GetFileDataSize(&f);
-                q->mGlyphs = (u8 *) func_020b20e8(n);
+                q->mGlyphs = (u8 *) AllocBlock(n);
                 ReadFileData(&f, q->mGlyphs, 0);
                 DC_FlushRange(q->mGlyphs, n);
                 OpenCompressibleFile(&f, v);
                 n = GetFileDataSize(&f);
-                q->mWidths = (u8 *) func_020b20e8(n);
+                q->mWidths = (u8 *) AllocBlock(n);
                 ReadFileData(&f, q->mWidths, 0);
                 DC_FlushRange(q->mWidths, n);
                 if (func_0208acc4_inline(&f) != 0) {
@@ -3306,7 +3306,7 @@ void MenuMiniMapNormal::func_0208abc8(s32 a) {
         ClearDataFile(&g);
         InitFile(&f);
         OpenCompressibleFile(&f, "menu/icon_radar.dat");
-        mUnk_59b4 = func_020b20e8(func_02089abc_inline2(&f, 1));
+        mUnk_59b4 = AllocBlock(func_02089abc_inline2(&f, 1));
         ReadFileData(&f, mUnk_59b4, 0);
         DC_FlushRange(mUnk_59b4, GetFileDataSize(&f));
         LoadDataFileData(&g, mUnk_59b4, GetFileDataSize(&f));
@@ -3330,7 +3330,7 @@ void MenuMiniMapNormal::func_0208ab90() {
         mUnk_59b8 = 0;
     }
     if (mUnk_59b4 != 0) {
-        func_020b20b0(mUnk_59b4);
+        FreeBlock(mUnk_59b4);
         mUnk_59b4 = 0;
     }
 }
@@ -3372,7 +3372,7 @@ void MenuMiniMapCapture::func_v28() {
     CompressibleFile f;
     CompressibleFile f2;
     u32 *a;
-    buf = (u16 *) func_020b20e8(200);
+    buf = (u16 *) AllocBlock(200);
     w = GetKindText(gMessageTextMgr, 5, (&data_020f44bc->mUnk_6f38[mUnk_0014.mUnk_00])->mUnk_04);
     a = mUnk_0044;
     p = a;
@@ -3397,12 +3397,12 @@ void MenuMiniMapCapture::func_v28() {
             q->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            q->mGlyphs = (u8 *) func_020b20e8(n);
+            q->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, q->mGlyphs, 0);
             DC_FlushRange(q->mGlyphs, n);
             OpenCompressibleFile(&f, v);
             n = GetFileDataSize(&f);
-            q->mWidths = (u8 *) func_020b20e8(n);
+            q->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, q->mWidths, 0);
             DC_FlushRange(q->mWidths, n);
             if (func_02089abc_inline(&f) != 0) {
@@ -3459,12 +3459,12 @@ void MenuMiniMapCapture::func_v28() {
             q1->mGlyphHeight = d;
             InitAndOpenFile(&f2, u1);
             n1 = GetFileDataSize(&f2);
-            q1->mGlyphs = (u8 *) func_020b20e8(n1);
+            q1->mGlyphs = (u8 *) AllocBlock(n1);
             ReadFileData(&f2, q1->mGlyphs, 0);
             DC_FlushRange(q1->mGlyphs, n1);
             OpenCompressibleFile(&f2, v2);
             n1 = GetFileDataSize(&f2);
-            q1->mWidths = (u8 *) func_020b20e8(n1);
+            q1->mWidths = (u8 *) AllocBlock(n1);
             ReadFileData(&f2, q1->mWidths, 0);
             DC_FlushRange(q1->mWidths, n1);
             if (func_02089abc_inline(&f2) != 0) {
@@ -3486,7 +3486,7 @@ void MenuMiniMapCapture::func_v28() {
     z = mUnk_2f84.mPixelsSize;
     q2 = GetBlockOffset(GetBgCharsBlock(&mUnk_57e0)) + 0x880;
     QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
-    func_020b20b0(buf);
+    FreeBlock(buf);
 }
 
 s32 MenuMiniMapCapture::func_v29(s32 b) {
@@ -3515,7 +3515,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
     } else {
         s = 71;
         t = 0;
-        buf = (u16 *) func_020b20e8(200);
+        buf = (u16 *) AllocBlock(200);
         i = 0;
         data_020f4724->mUnk_2aa = i;
         for (i = 0; i < 7; i++) {
@@ -3541,12 +3541,12 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
                     q->mGlyphHeight = d;
                     InitAndOpenFile(&f, u);
                     n = GetFileDataSize(&f);
-                    q->mGlyphs = (u8 *) func_020b20e8(n);
+                    q->mGlyphs = (u8 *) AllocBlock(n);
                     ReadFileData(&f, q->mGlyphs, 0);
                     DC_FlushRange(q->mGlyphs, n);
                     OpenCompressibleFile(&f, v);
                     n = GetFileDataSize(&f);
-                    q->mWidths = (u8 *) func_020b20e8(n);
+                    q->mWidths = (u8 *) AllocBlock(n);
                     ReadFileData(&f, q->mWidths, 0);
                     DC_FlushRange(q->mWidths, n);
                     if (func_02089abc_inline(&f) != 0) {
@@ -3583,7 +3583,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
             s += 30;
             t += 30;
         }
-        func_020b20b0(buf);
+        FreeBlock(buf);
     }
     return r;
 }
@@ -3620,19 +3620,19 @@ MenuPlayerSub::~MenuPlayerSub() {
         delete p;
     }
     if (mUnk_3680 != 0) {
-        func_020b20b0(mUnk_3680);
+        FreeBlock(mUnk_3680);
     }
     if (mUnk_3684 != 0) {
-        func_020b20b0(mUnk_3684);
+        FreeBlock(mUnk_3684);
     }
     if (mUnk_3688 != 0) {
-        func_020b20b0(mUnk_3688);
+        FreeBlock(mUnk_3688);
     }
     if (mUnk_3628 != 0) {
-        func_020b20b0(mUnk_3628);
+        FreeBlock(mUnk_3628);
     }
     if (mUnk_362c != 0) {
-        func_020b20b0(mUnk_362c);
+        FreeBlock(mUnk_362c);
     }
 }
 
@@ -3663,7 +3663,7 @@ void func_02089e3c(MenuPlayerSub *a) {
     ClearDataFile(&g);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/player_menu.dat");
-    a->mUnk_3628 = func_020b20e8(func_02089abc_inline2(&f, 1));
+    a->mUnk_3628 = AllocBlock(func_02089abc_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_3628, 0);
     DC_FlushRange(a->mUnk_3628, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_3628, GetFileDataSize(&f));
@@ -3677,7 +3677,7 @@ void func_02089e3c(MenuPlayerSub *a) {
         QueueBgPaletteWrapper(&a->mUnk_3630, 5, b->mPalette->mData + 32, 32);
     }
     OpenCompressibleFile(&f, "menubg/menu_back.dat");
-    a->mUnk_362c = func_020b20e8(func_02089abc_inline2(&f, 1));
+    a->mUnk_362c = AllocBlock(func_02089abc_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_362c, 0);
     DC_FlushRange(a->mUnk_362c, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_362c, GetFileDataSize(&f));
@@ -3703,7 +3703,7 @@ void func_02089abc(MenuPlayerSub *a) {
     ClearDataFile(&g);
     InitFile(&f);
     OpenCompressibleFile(&f, "menu/icon_rangerrank.dat");
-    a->mUnk_3680 = func_020b20e8(func_02089abc_inline2(&f, 1));
+    a->mUnk_3680 = AllocBlock(func_02089abc_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_3680, 0);
     DC_FlushRange(a->mUnk_3680, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_3680, GetFileDataSize(&f));
@@ -3733,7 +3733,7 @@ void func_02089abc(MenuPlayerSub *a) {
     } else {
         OpenCompressibleFile(&f, "menu/icon_heroine.dat");
     }
-    a->mUnk_3684 = func_020b20e8(func_02089abc_inline2(&f, 1));
+    a->mUnk_3684 = AllocBlock(func_02089abc_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_3684, 0);
     DC_FlushRange(a->mUnk_3684, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_3684, GetFileDataSize(&f));
@@ -3753,7 +3753,7 @@ void func_02089abc(MenuPlayerSub *a) {
     } else {
         OpenCompressibleFile(&f, "menu/icon_complete2.dat");
     }
-    a->mUnk_3688 = func_020b20e8(func_02089abc_inline2(&f, 1));
+    a->mUnk_3688 = AllocBlock(func_02089abc_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_3688, 0);
     DC_FlushRange(a->mUnk_3688, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_3688, GetFileDataSize(&f));
@@ -3806,7 +3806,7 @@ static inline s32 func_020893d8_inline(CompressibleFile *f) {
 }
 
 void func_020893d8(MenuPlayerSub *a) {
-    u16 *r6 = (u16 *) func_020b20e8(200);
+    u16 *r6 = (u16 *) AllocBlock(200);
     u32 d = gGameData->mUnk_0010;
     u32 q = d / 10000;
     u32 m = d % 10000;
@@ -3846,12 +3846,12 @@ void func_020893d8(MenuPlayerSub *a) {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_020893d8_inline(&f) != 0) {
@@ -3969,7 +3969,7 @@ void func_020893d8(MenuPlayerSub *a) {
     z = a->mUnk_1e04.mPixelsSize;
     q2 = GetBlockOffset(GetBgCharsBlock(&a->mUnk_3630)) + 0x2f00;
     QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
-    func_020b20b0(r6);
+    FreeBlock(r6);
 }
 
 static inline u32 func_02089290_inline(CompressibleFile *f, s32 n) {
@@ -3990,7 +3990,7 @@ MenuPlayer::MenuPlayer(const Unk020737c8D &a)
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_toumei.dat");
-    mUnk_4d18 = func_020b20e8(func_02089290_inline(&d, 1));
+    mUnk_4d18 = AllocBlock(func_02089290_inline(&d, 1));
     ReadFileData(&d, mUnk_4d18, 0);
     DC_FlushRange(mUnk_4d18, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_4d18, GetFileDataSize(&d));
@@ -4009,7 +4009,7 @@ MenuPlayer::MenuPlayer(const Unk020737c8D &a)
 
 MenuPlayer::~MenuPlayer() {
     if (mUnk_4d18 != 0) {
-        func_020b20b0(mUnk_4d18);
+        FreeBlock(mUnk_4d18);
     }
     if (mUnk_4d44 != 0) {
         delete mUnk_4d44;
@@ -4304,7 +4304,7 @@ MenuPlayerNoMenu::MenuPlayerNoMenu(const Unk020737c8D &a) : MenuPlayerSub(a), mU
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_toumei.dat");
-    mUnk_4d18 = func_020b20e8(func_020883b0_inline(&d, 1));
+    mUnk_4d18 = AllocBlock(func_020883b0_inline(&d, 1));
     ReadFileData(&d, mUnk_4d18, 0);
     DC_FlushRange(mUnk_4d18, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_4d18, GetFileDataSize(&d));
@@ -4322,7 +4322,7 @@ MenuPlayerNoMenu::MenuPlayerNoMenu(const Unk020737c8D &a) : MenuPlayerSub(a), mU
 
 MenuPlayerNoMenu::~MenuPlayerNoMenu() {
     if (mUnk_4d18 != 0) {
-        func_020b20b0(mUnk_4d18);
+        FreeBlock(mUnk_4d18);
     }
 }
 
@@ -4361,7 +4361,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_worldmap2.dat");
-    mUnk_1c2c = func_020b20e8(func_020883b0_inline(&d, 1));
+    mUnk_1c2c = AllocBlock(func_020883b0_inline(&d, 1));
     ReadFileData(&d, mUnk_1c2c, 0);
     DC_FlushRange(mUnk_1c2c, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_1c2c, GetFileDataSize(&d));
@@ -4371,7 +4371,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
     InitBg(&mUnk_1c58, 6, 0x4c00, 0x100, 0x400);
     SetupBg(&mUnk_1c58, mUnk_1c80, 6, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_worldmap.dat");
-    mUnk_1c28 = func_020b20e8(func_020883b0_inline(&d, 1));
+    mUnk_1c28 = AllocBlock(func_020883b0_inline(&d, 1));
     ReadFileData(&d, mUnk_1c28, 0);
     DC_FlushRange(mUnk_1c28, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_1c28, GetFileDataSize(&d));
@@ -4385,7 +4385,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mUnk_0404(), mU
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     OpenCompressibleFile(&d, "menu/icon_worldmap.dat");
-    mUnk_1c84 = func_020b20e8(func_020883b0_inline(&d, 1));
+    mUnk_1c84 = AllocBlock(func_020883b0_inline(&d, 1));
     ReadFileData(&d, mUnk_1c84, 0);
     DC_FlushRange(mUnk_1c84, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_1c84, GetFileDataSize(&d));
@@ -4436,13 +4436,13 @@ MenuNoteBase::~MenuNoteBase() {
         }
     }
     if (mUnk_1c84 != 0) {
-        func_020b20b0(mUnk_1c84);
+        FreeBlock(mUnk_1c84);
     }
     if (mUnk_1c28 != 0) {
-        func_020b20b0(mUnk_1c28);
+        FreeBlock(mUnk_1c28);
     }
     if (mUnk_1c2c != 0) {
-        func_020b20b0(mUnk_1c2c);
+        FreeBlock(mUnk_1c2c);
     }
 }
 
@@ -4481,12 +4481,12 @@ void MenuNoteBase::func_0208802c() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_0208802c_inline(&f) != 0) {
@@ -4523,7 +4523,7 @@ MenuNote::MenuNote(const Unk020737c8D &param_1) : MenuNoteBase(param_1), mUnk_24
     ClearDataFile(&a);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/menu_toumei.dat");
-    mUnk_24e4 = func_020b20e8(func_02087dbc_inline(&f, 1));
+    mUnk_24e4 = AllocBlock(func_02087dbc_inline(&f, 1));
     ReadFileData(&f, mUnk_24e4, 0);
     DC_FlushRange(mUnk_24e4, GetFileDataSize(&f));
     LoadDataFileData(&a, mUnk_24e4, GetFileDataSize(&f));
@@ -4547,7 +4547,7 @@ MenuNote::MenuNote(const Unk020737c8D &param_1) : MenuNoteBase(param_1), mUnk_24
 
 MenuNote::~MenuNote() {
     if (mUnk_24e4 != 0) {
-        func_020b20b0(mUnk_24e4);
+        FreeBlock(mUnk_24e4);
     }
 }
 
@@ -4672,7 +4672,7 @@ MenuNoteTap::MenuNoteTap(const Unk020737c8D &a) : MenuNoteBase(a), mUnk_24e4(0) 
 
 MenuNoteTap::~MenuNoteTap() {
     if (mUnk_24e4 != 0) {
-        func_020b20b0(mUnk_24e4);
+        FreeBlock(mUnk_24e4);
     }
 }
 
@@ -4730,13 +4730,13 @@ MenuMissionQuestBase::~MenuMissionQuestBase() {
         }
     }
     if (mUnk_54e0 != 0) {
-        func_020b20b0(mUnk_54e0);
+        FreeBlock(mUnk_54e0);
     }
     if (mUnk_38e8 != 0) {
-        func_020b20b0(mUnk_38e8);
+        FreeBlock(mUnk_38e8);
     }
     if (mUnk_38ec != 0) {
-        func_020b20b0(mUnk_38ec);
+        FreeBlock(mUnk_38ec);
     }
 }
 
@@ -4814,11 +4814,11 @@ void MenuMissionQuestBase::func_v29() {
     if (mUnk_54d0 == 0x1000) {
         return;
     }
-    a = (u16 *) func_020b20e8(200);
-    b = (u16 *) func_020b20e8(0x40);
-    c = (u16 *) func_020b20e8(0x28);
-    d = (u16 *) func_020b20e8(0x28);
-    e = (u16 *) func_020b20e8(0x200);
+    a = (u16 *) AllocBlock(200);
+    b = (u16 *) AllocBlock(0x40);
+    c = (u16 *) AllocBlock(0x28);
+    d = (u16 *) AllocBlock(0x28);
+    e = (u16 *) AllocBlock(0x200);
     if (mUnk_54d0 >= DELIVERY_MISSION_FIRST_ID && mUnk_54d0 < 0x1040) {
         func_020872ec(b, func_02015408(gGameData, mUnk_54d0));
         func_020872ec(c, GetKindText(gMessageTextMgr, 5, func_02015348(gGameData, mUnk_54d0)));
@@ -4886,12 +4886,12 @@ void MenuMissionQuestBase::func_v29() {
             r->mGlyphHeight = t;
             InitAndOpenFile(&s, v);
             n = GetFileDataSize(&s);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&s, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&s, u);
             n = GetFileDataSize(&s);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&s, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02086e50_inline(&s) != 0) {
@@ -4934,11 +4934,11 @@ void MenuMissionQuestBase::func_v29() {
     DC_FlushRange(mUnk_20c4.mPixels, mUnk_20c4.mPixelsSize);
     q = mUnk_20c4.mPixels;
     LoadBG1CharSub(q, GetBlockOffset(GetBgCharsBlock(&mUnk_38f0)) + 0xd60, mUnk_20c4.mPixelsSize);
-    func_020b20b0(b);
-    func_020b20b0(c);
-    func_020b20b0(d);
-    func_020b20b0(e);
-    func_020b20b0(a);
+    FreeBlock(b);
+    FreeBlock(c);
+    FreeBlock(d);
+    FreeBlock(e);
+    FreeBlock(a);
 }
 
 static inline s32 func_02085d20_inline(CompressibleFile *f, s32 z) {
@@ -5086,7 +5086,7 @@ MenuMission::MenuMission(const Unk020737c8D &param_1) : MenuMissionQuestBase(par
     InitFile(&d);
     if (mUnk_38e8 == 0) {
         OpenCompressibleFile(&d, "menubg/menu_mission.dat");
-        mUnk_38e8 = func_020b20e8(func_02085d20_inline2(&d, 1));
+        mUnk_38e8 = AllocBlock(func_02085d20_inline2(&d, 1));
         ReadFileData(&d, mUnk_38e8, 0);
         DC_FlushRange(mUnk_38e8, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_38e8, GetFileDataSize(&d));
@@ -5098,7 +5098,7 @@ MenuMission::MenuMission(const Unk020737c8D &param_1) : MenuMissionQuestBase(par
     }
     if (mUnk_38ec == 0) {
         OpenCompressibleFile(&d, "menubg/menu_mission_b.dat");
-        mUnk_38ec = func_020b20e8(func_02085d20_inline2(&d, 1));
+        mUnk_38ec = AllocBlock(func_02085d20_inline2(&d, 1));
         ReadFileData(&d, mUnk_38ec, 0);
         DC_FlushRange(mUnk_38ec, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_38ec, GetFileDataSize(&d));
@@ -5259,7 +5259,7 @@ MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBa
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_rangertest.dat");
-    mUnk_38e8 = func_020b20e8(func_02085d20_inline2(&d, 1));
+    mUnk_38e8 = AllocBlock(func_02085d20_inline2(&d, 1));
     ReadFileData(&d, mUnk_38e8, 0);
     DC_FlushRange(mUnk_38e8, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38e8, GetFileDataSize(&d));
@@ -5269,7 +5269,7 @@ MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBa
     InitBg(&mUnk_38f0, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mUnk_38f0, e, 5, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_rangertest_b.dat");
-    mUnk_38ec = func_020b20e8(func_02085d20_inline2(&d, 1));
+    mUnk_38ec = AllocBlock(func_02085d20_inline2(&d, 1));
     ReadFileData(&d, mUnk_38ec, 0);
     DC_FlushRange(mUnk_38ec, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38ec, GetFileDataSize(&d));
@@ -5352,12 +5352,12 @@ void MenuRangerTest::func_v29() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02085f24_inline(&f) != 0) {
@@ -5412,7 +5412,7 @@ MenuCaptureCompe::MenuCaptureCompe(const Unk020737c8D &param_1) : MenuMissionQue
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_capturecompe.dat");
-    mUnk_38e8 = func_020b20e8(func_02085d20_inline2(&d, 1));
+    mUnk_38e8 = AllocBlock(func_02085d20_inline2(&d, 1));
     ReadFileData(&d, mUnk_38e8, 0);
     DC_FlushRange(mUnk_38e8, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38e8, GetFileDataSize(&d));
@@ -5422,7 +5422,7 @@ MenuCaptureCompe::MenuCaptureCompe(const Unk020737c8D &param_1) : MenuMissionQue
     InitBg(&mUnk_38f0, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mUnk_38f0, e, 5, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_capturecompe_b.dat");
-    mUnk_38ec = func_020b20e8(func_02085d20_inline2(&d, 1));
+    mUnk_38ec = AllocBlock(func_02085d20_inline2(&d, 1));
     ReadFileData(&d, mUnk_38ec, 0);
     DC_FlushRange(mUnk_38ec, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38ec, GetFileDataSize(&d));
@@ -5489,12 +5489,12 @@ static inline Unk020f4fd0 *func_02084888_inline2(s32 m, s32 n, s32 o, s32 z) {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             l = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(l);
+            r->mGlyphs = (u8 *) AllocBlock(l);
             ReadFileData(&f, r->mGlyphs, n);
             DC_FlushRange(r->mGlyphs, l);
             OpenCompressibleFile(&f, s);
             l = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(l);
+            r->mWidths = (u8 *) AllocBlock(l);
             ReadFileData(&f, r->mWidths, o);
             DC_FlushRange(r->mWidths, l);
             if (func_02084888_inline(&f, z) != 0) {
@@ -5535,12 +5535,12 @@ static inline Unk020f4fd0 *func_02084af8_inline2() {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             l = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(l);
+            r->mGlyphs = (u8 *) AllocBlock(l);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, l);
             OpenCompressibleFile(&f, s);
             l = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(l);
+            r->mWidths = (u8 *) AllocBlock(l);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, l);
             if (func_02084af8_inline(&f) != 0) {
@@ -5584,10 +5584,10 @@ s32 MenuCaptureCompe::func_v28() {
 
 MenuRankingBase::~MenuRankingBase() {
     if (mUnk_38e8 != 0) {
-        func_020b20b0(mUnk_38e8);
+        FreeBlock(mUnk_38e8);
     }
     if (mUnk_38ec != 0) {
-        func_020b20b0(mUnk_38ec);
+        FreeBlock(mUnk_38ec);
     }
 }
 
@@ -5673,7 +5673,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const Unk020737c8D &a) : MenuRankin
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_rangertest.dat");
-    mUnk_38e8 = func_020b20e8(func_02085324_inline(&d, 1));
+    mUnk_38e8 = AllocBlock(func_02085324_inline(&d, 1));
     ReadFileData(&d, mUnk_38e8, 0);
     DC_FlushRange(mUnk_38e8, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38e8, GetFileDataSize(&d));
@@ -5683,7 +5683,7 @@ MenuRangerTestRanking::MenuRangerTestRanking(const Unk020737c8D &a) : MenuRankin
     InitBg(&mUnk_38f0, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mUnk_38f0, e, 5, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_rangertest_b.dat");
-    mUnk_38ec = func_020b20e8(func_02085324_inline(&d, 1));
+    mUnk_38ec = AllocBlock(func_02085324_inline(&d, 1));
     ReadFileData(&d, mUnk_38ec, 0);
     DC_FlushRange(mUnk_38ec, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38ec, GetFileDataSize(&d));
@@ -5714,7 +5714,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const Unk020737c8D &a) : MenuRa
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_capturecompe.dat");
-    mUnk_38e8 = func_020b20e8(func_02085324_inline(&d, 1));
+    mUnk_38e8 = AllocBlock(func_02085324_inline(&d, 1));
     ReadFileData(&d, mUnk_38e8, 0);
     DC_FlushRange(mUnk_38e8, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38e8, GetFileDataSize(&d));
@@ -5724,7 +5724,7 @@ MenuCaptureCompeRanking::MenuCaptureCompeRanking(const Unk020737c8D &a) : MenuRa
     InitBg(&mUnk_38f0, 5, 0x4000, 0x60, 0x800);
     SetupBg(&mUnk_38f0, e, 5, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_capturecompe_b.dat");
-    mUnk_38ec = func_020b20e8(func_02085324_inline(&d, 1));
+    mUnk_38ec = AllocBlock(func_02085324_inline(&d, 1));
     ReadFileData(&d, mUnk_38ec, 0);
     DC_FlushRange(mUnk_38ec, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_38ec, GetFileDataSize(&d));
@@ -5774,13 +5774,13 @@ MenuSetUpBase::~MenuSetUpBase() {
         }
     }
     if (mUnk_7038 != 0) {
-        func_020b20b0(mUnk_7038);
+        FreeBlock(mUnk_7038);
     }
     if (mUnk_6fd8 != 0) {
-        func_020b20b0(mUnk_6fd8);
+        FreeBlock(mUnk_6fd8);
     }
     if (mUnk_6fdc != 0) {
-        func_020b20b0(mUnk_6fdc);
+        FreeBlock(mUnk_6fdc);
     }
 }
 
@@ -5922,7 +5922,7 @@ void MenuSetUpBase::func_02084af8() {
 void MenuSetUpBase::func_02084888() {
     u16 k = 0;
     u16 j = 0;
-    u16 *e = (u16 *) func_020b20e8(200);
+    u16 *e = (u16 *) AllocBlock(200);
     s8 v = gGameData->mUnk_0002;
     s32 i = 0;
     s32 m = 0;
@@ -5971,7 +5971,7 @@ void MenuSetUpBase::func_02084888() {
             k += 24;
         }
     }
-    func_020b20b0(e);
+    FreeBlock(e);
 }
 
 static inline s32 func_020834ec_inline(CompressibleFile *f) {
@@ -6000,7 +6000,7 @@ void MenuSetUpBase::func_020845f4() {
         ClearDataFile(&c);
         InitFile(&d);
         OpenCompressibleFile(&d, "menu/icon_create.dat");
-        mUnk_7038 = func_020b20e8(func_020834ec_inline2(&d, 1));
+        mUnk_7038 = AllocBlock(func_020834ec_inline2(&d, 1));
         ReadFileData(&d, mUnk_7038, 0);
         DC_FlushRange(mUnk_7038, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_7038, GetFileDataSize(&d));
@@ -6112,7 +6112,7 @@ void MenuSetUp::vfunc_2() {
     QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&d, "menubg/menu_create.dat");
-    mUnk_6fdc = func_020b20e8(func_020834ec_inline2(&d, 1));
+    mUnk_6fdc = AllocBlock(func_020834ec_inline2(&d, 1));
     ReadFileData(&d, mUnk_6fdc, 0);
     DC_FlushRange(mUnk_6fdc, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_6fdc, GetFileDataSize(&d));
@@ -6157,7 +6157,7 @@ void MenuSetUp::func_0208405c() {
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_create2.dat");
-    mUnk_6fd8 = func_020b20e8(func_020834ec_inline2(&d, 1));
+    mUnk_6fd8 = AllocBlock(func_020834ec_inline2(&d, 1));
     ReadFileData(&d, mUnk_6fd8, 0);
     DC_FlushRange(mUnk_6fd8, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_6fd8, GetFileDataSize(&d));
@@ -6203,7 +6203,7 @@ void MenuSetUpSub::func_02083e1c() {
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menubg/menu_create2.dat");
-    mUnk_6fd8 = func_020b20e8(func_020834ec_inline2(&d, 1));
+    mUnk_6fd8 = AllocBlock(func_020834ec_inline2(&d, 1));
     ReadFileData(&d, mUnk_6fd8, 0);
     DC_FlushRange(mUnk_6fd8, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_6fd8, GetFileDataSize(&d));
@@ -6214,7 +6214,7 @@ void MenuSetUpSub::func_02083e1c() {
     InitBg(&mUnk_6fe0, mUnk_7058, 0x1000, 32, 0x400);
     SetupBg(&mUnk_6fe0, mUnk_7030, mUnk_7058, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_create.dat");
-    mUnk_6fdc = func_020b20e8(func_020834ec_inline2(&d, 1));
+    mUnk_6fdc = AllocBlock(func_020834ec_inline2(&d, 1));
     ReadFileData(&d, mUnk_6fdc, 0);
     DC_FlushRange(mUnk_6fdc, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_6fdc, GetFileDataSize(&d));
@@ -6232,7 +6232,7 @@ void MenuSetUpSub::func_02083e1c() {
 
 Unk02083c0c::~Unk02083c0c() {
     if (mUnk_00 != 0) {
-        func_020b20b0(mUnk_00);
+        FreeBlock(mUnk_00);
     }
 }
 
@@ -6243,7 +6243,7 @@ BOOL func_02083c0c(Unk02083c0c *a, s32 b) {
     ClearDataFile(&c);
     InitFile(&d);
     if (a->mUnk_00 == 0) {
-        a->mUnk_00 = func_020b20e8(0x1880);
+        a->mUnk_00 = AllocBlock(0x1880);
     }
     if (b == 10 || b == 11) {
         if (a->mUnk_04 == 0 || a->mUnk_14 == 0) {
@@ -6335,16 +6335,16 @@ MenuPokemonBase::~MenuPokemonBase() {
     func_0207018c(data_020f4724, 1);
     func_020701e4(data_020f4724);
     if (mUnk_5028 != 0) {
-        func_020b20b0(mUnk_5028);
+        FreeBlock(mUnk_5028);
     }
     if (mUnk_502c != 0) {
-        func_020b20b0(mUnk_502c);
+        FreeBlock(mUnk_502c);
     }
     if (mUnk_5030 != 0) {
-        func_020b20b0(mUnk_5030);
+        FreeBlock(mUnk_5030);
     }
     if (mUnk_5034 != 0) {
-        func_020b20b0(mUnk_5034);
+        FreeBlock(mUnk_5034);
     }
 }
 
@@ -6462,12 +6462,12 @@ static inline void func_02082234_inline(Unk020f4fd0 *g) {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02081f78_inline(&f) != 0) {
@@ -6492,10 +6492,10 @@ MenuPokemon::~MenuPokemon() {
         }
     }
     if (mUnk_5fc0 != 0) {
-        func_020b20b0(mUnk_5fc0);
+        FreeBlock(mUnk_5fc0);
     }
     if (mUnk_5fc4 != 0) {
-        func_020b20b0(mUnk_5fc4);
+        FreeBlock(mUnk_5fc4);
     }
 }
 
@@ -6706,7 +6706,7 @@ void MenuPokemon::func_v27() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/menu_mes3x.dat");
-    mUnk_502c = func_020b20e8(func_02081f78_inline2(&f, 1));
+    mUnk_502c = AllocBlock(func_02081f78_inline2(&f, 1));
     ReadFileData(&f, mUnk_502c, 0);
     DC_FlushRange(mUnk_502c, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_502c, GetFileDataSize(&f));
@@ -6716,7 +6716,7 @@ void MenuPokemon::func_v27() {
     InitBg(&mUnk_5060, 4, 0x4000, 32, 0x400);
     SetupBg(&mUnk_5060, b, 4, 0, 0);
     OpenCompressibleFile(&f, "menubg/poke_menu.dat");
-    mUnk_5030 = func_020b20e8(func_02081f78_inline2(&f, 1));
+    mUnk_5030 = AllocBlock(func_02081f78_inline2(&f, 1));
     ReadFileData(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5030, GetFileDataSize(&f));
@@ -6727,7 +6727,7 @@ void MenuPokemon::func_v27() {
     InitBg(&mUnk_5088, 5, 0x3c00, 64, 0x800);
     SetupBg(&mUnk_5088, b, 5, 0, 0);
     OpenCompressibleFile(&f, "menubg/menu_back.dat");
-    mUnk_5034 = func_020b20e8(func_02081f78_inline2(&f, 1));
+    mUnk_5034 = AllocBlock(func_02081f78_inline2(&f, 1));
     ReadFileData(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5034, GetFileDataSize(&f));
@@ -6742,7 +6742,7 @@ void MenuPokemon::func_v27() {
 }
 
 void MenuPokemon::func_v28() {
-    u16 *b = (u16 *) func_020b20e8(200);
+    u16 *b = (u16 *) AllocBlock(200);
     s32 i = func_02083be0(&mUnk_514c, mUnk_60d8);
     u32 *p;
     u16 *t;
@@ -6820,7 +6820,7 @@ void MenuPokemon::func_v28() {
     PrintTextCentered(&mUnk_2804, t);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
-    func_020b20b0(b);
+    FreeBlock(b);
 }
 
 static inline void func_02083114_inline(UnkStruct_0208eebc *p, s32 i, s32 x) {
@@ -6847,7 +6847,7 @@ static inline void func_02083114_inline(UnkStruct_0208eebc *p, s32 i, s32 x) {
 }
 
 void MenuPokemon::func_v29() {
-    u16 *b = (u16 *) func_020b20e8(200);
+    u16 *b = (u16 *) AllocBlock(200);
     u32 *p;
     u16 *t;
     s32 r;
@@ -6893,7 +6893,7 @@ void MenuPokemon::func_v29() {
     r = mUnk_2804.mPixelsSize;
     q = GetBlockOffset(GetBgCharsBlock(&mUnk_5060)) + 0x3e0;
     QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2804.mPixels, q, r);
-    func_020b20b0(b);
+    FreeBlock(b);
 }
 
 void MenuPokemon::func_v30() {
@@ -6935,7 +6935,7 @@ void MenuPokemon::func_v31() {
     InitFile(&f);
     if (mUnk_5fc4 == 0) {
         OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-        mUnk_5fc4 = func_020b20e8(func_02081f78_inline2(&f, 1));
+        mUnk_5fc4 = AllocBlock(func_02081f78_inline2(&f, 1));
         ReadFileData(&f, mUnk_5fc4, 0);
         DC_FlushRange(mUnk_5fc4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_5fc4, GetFileDataSize(&f));
@@ -7007,12 +7007,12 @@ static inline Unk020f4fd0 *func_02080a50_inline2() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02080a50_inline(&f) != 0) {
@@ -7051,12 +7051,12 @@ static inline void func_02080a50_inline3(Unk020f4fd0 *g) {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02080a50_inline(&f) != 0) {
@@ -7079,7 +7079,7 @@ void func_02081e50(MenuPokemon *a) {
     InitFile(&f);
     if (a->mUnk_5fc0 == 0) {
         OpenCompressibleFile(&f, "menu/icon_release.dat");
-        a->mUnk_5fc0 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+        a->mUnk_5fc0 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
         ReadFileData(&f, a->mUnk_5fc0, 0);
         DC_FlushRange(a->mUnk_5fc0, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_5fc0, GetFileDataSize(&f));
@@ -7262,10 +7262,10 @@ MenuPokemonTap::~MenuPokemonTap() {
         }
     }
     if (mUnk_5fc0 != 0) {
-        func_020b20b0(mUnk_5fc0);
+        FreeBlock(mUnk_5fc0);
     }
     if (mUnk_5fc4 != 0) {
-        func_020b20b0(mUnk_5fc4);
+        FreeBlock(mUnk_5fc4);
     }
 }
 
@@ -7358,7 +7358,7 @@ void MenuPokemonTap::func_v27() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/menu_mes3x.dat");
-    mUnk_502c = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_502c = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_502c, 0);
     DC_FlushRange(mUnk_502c, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_502c, GetFileDataSize(&f));
@@ -7368,7 +7368,7 @@ void MenuPokemonTap::func_v27() {
     InitBg(&mUnk_5060, 4, 0x4000, 0x20, 0x400);
     SetupBg(&mUnk_5060, (BgDesc *) q, 4, 0, 0);
     OpenCompressibleFile(&f, "menubg/poke_menu.dat");
-    mUnk_5030 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_5030 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5030, GetFileDataSize(&f));
@@ -7379,7 +7379,7 @@ void MenuPokemonTap::func_v27() {
     InitBg(&mUnk_5088, 5, 0x3c00, 0x40, 0x800);
     SetupBg(&mUnk_5088, (BgDesc *) q, 5, 0, 0);
     OpenCompressibleFile(&f, "menubg/menu_back.dat");
-    mUnk_5034 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_5034 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5034, GetFileDataSize(&f));
@@ -7395,7 +7395,7 @@ void MenuPokemonTap::func_v27() {
 
 void MenuPokemonTap::func_v28() {
     u32 *buf;
-    u16 *r = (u16 *) func_020b20e8(200);
+    u16 *r = (u16 *) AllocBlock(200);
     s32 e = func_02083be0(&mUnk_514c, mUnk_5fdc);
     Unk020f4fd0 *g;
     Unk02081964B k;
@@ -7474,11 +7474,11 @@ void MenuPokemonTap::func_v28() {
     PrintTextCentered(&mUnk_2804, t);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
-    func_020b20b0(r);
+    FreeBlock(r);
 }
 
 void MenuPokemonTap::func_v29() {
-    u16 *b = (u16 *) func_020b20e8(200);
+    u16 *b = (u16 *) AllocBlock(200);
     u32 *p;
     u16 *t;
     s32 r;
@@ -7517,7 +7517,7 @@ void MenuPokemonTap::func_v29() {
     r = mUnk_2804.mPixelsSize;
     q = GetBlockOffset(GetBgCharsBlock(&mUnk_5060)) + 0x3e0;
     QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2804.mPixels, q, r);
-    func_020b20b0(b);
+    FreeBlock(b);
 }
 
 void MenuPokemonTap::func_v32() {
@@ -7544,7 +7544,7 @@ void MenuPokemonTap::func_v31() {
     InitFile(&f);
     if (mUnk_5fc4 == 0) {
         OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-        mUnk_5fc4 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+        mUnk_5fc4 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
         ReadFileData(&f, mUnk_5fc4, 0);
         DC_FlushRange(mUnk_5fc4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_5fc4, GetFileDataSize(&f));
@@ -7577,7 +7577,7 @@ void MenuPokemonTap::func_v31() {
     }
     if (mUnk_5fc0 == 0) {
         OpenCompressibleFile(&f, "menu/icon_unknown.dat");
-        mUnk_5fc0 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+        mUnk_5fc0 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
         ReadFileData(&f, mUnk_5fc0, 0);
         DC_FlushRange(mUnk_5fc0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
@@ -7631,12 +7631,12 @@ static inline Unk020f4fd0 *func_0207f60c_inline2() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_0207f60c_inline(&f) != 0) {
@@ -7765,7 +7765,7 @@ MenuPokemonNewEntry::~MenuPokemonNewEntry() {
         }
     }
     if (mUnk_5fc0 != 0) {
-        func_020b20b0(mUnk_5fc0);
+        FreeBlock(mUnk_5fc0);
     }
 }
 
@@ -7777,7 +7777,7 @@ void MenuPokemonNewEntry::func_v27() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/menu_mes3x.dat");
-    mUnk_502c = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_502c = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_502c, 0);
     DC_FlushRange(mUnk_502c, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_502c, GetFileDataSize(&f));
@@ -7787,7 +7787,7 @@ void MenuPokemonNewEntry::func_v27() {
     InitBg(&mUnk_5060, 4, 0x4000, 0x20, 0x400);
     SetupBg(&mUnk_5060, (BgDesc *) q, 4, 0, 0);
     OpenCompressibleFile(&f, "menubg/poke_menu.dat");
-    mUnk_5030 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_5030 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5030, GetFileDataSize(&f));
@@ -7798,7 +7798,7 @@ void MenuPokemonNewEntry::func_v27() {
     InitBg(&mUnk_5088, 5, 0x3c00, 0x40, 0x800);
     SetupBg(&mUnk_5088, (BgDesc *) q, 5, 0, 0);
     OpenCompressibleFile(&f, "menubg/menu_back.dat");
-    mUnk_5034 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_5034 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5034, GetFileDataSize(&f));
@@ -7813,7 +7813,7 @@ void MenuPokemonNewEntry::func_v27() {
 }
 
 void MenuPokemonNewEntry::func_v28() {
-    u16 *r = (u16 *) func_020b20e8(200);
+    u16 *r = (u16 *) AllocBlock(200);
     s32 e = func_02083be0(&mUnk_514c, mUnk_0014.mUnk_0c);
     Unk020f4fd0 *g;
     SetTextBuffer(&mUnk_2804, 16, 2, &mUnk_0044);
@@ -7862,11 +7862,11 @@ void MenuPokemonNewEntry::func_v28() {
     PrintTextCentered(&mUnk_2804, GetPokemonName(gMessageTextMgr, mUnk_0014.mUnk_0c, 0));
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
-    func_020b20b0(r);
+    FreeBlock(r);
 }
 
 void MenuPokemonNewEntry::func_v29() {
-    u16 *r = (u16 *) func_020b20e8(200);
+    u16 *r = (u16 *) AllocBlock(200);
     u32 *w;
     u16 v;
     s32 q;
@@ -7898,7 +7898,7 @@ void MenuPokemonNewEntry::func_v29() {
     v = mUnk_2804.mPixelsSize;
     q = GetBlockOffset(GetBgCharsBlock(&mUnk_5060)) + 0x3e0;
     QueueCallThreeArgs(gCallQueue, 111, (s32) w, q, v);
-    func_020b20b0(r);
+    FreeBlock(r);
 }
 
 void MenuPokemonNewEntry::func_v30() {
@@ -7936,7 +7936,7 @@ void MenuPokemonNewEntry::func_v31() {
     InitFile(&f);
     if (mUnk_5fc0 == 0) {
         OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-        mUnk_5fc0 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+        mUnk_5fc0 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
         ReadFileData(&f, mUnk_5fc0, 0);
         DC_FlushRange(mUnk_5fc0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
@@ -7998,7 +7998,7 @@ MenuYakumono::~MenuYakumono() {
         }
     }
     if (mUnk_5fc0 != 0) {
-        func_020b20b0(mUnk_5fc0);
+        FreeBlock(mUnk_5fc0);
     }
 }
 
@@ -8032,7 +8032,7 @@ void MenuYakumono::func_v27() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/menu_mes3x.dat");
-    mUnk_502c = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_502c = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_502c, 0);
     DC_FlushRange(mUnk_502c, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_502c, GetFileDataSize(&f));
@@ -8042,7 +8042,7 @@ void MenuYakumono::func_v27() {
     InitBg(&mUnk_5060, 4, 0x4000, 0x20, 0x400);
     SetupBg(&mUnk_5060, (BgDesc *) q, 4, 0, 0);
     OpenCompressibleFile(&f, "menubg/menu_yaku.dat");
-    mUnk_5030 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_5030 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_5030, 0);
     DC_FlushRange(mUnk_5030, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5030, GetFileDataSize(&f));
@@ -8052,7 +8052,7 @@ void MenuYakumono::func_v27() {
     InitBg(&mUnk_5088, 5, 0x3c00, 0x40, 0x800);
     SetupBg(&mUnk_5088, (BgDesc *) q, 5, 0, 0);
     OpenCompressibleFile(&f, "menubg/menu_back.dat");
-    mUnk_5034 = func_020b20e8((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
+    mUnk_5034 = AllocBlock((((GetFileDataSize(&f) >> 2) + 1) << 2) * m);
     ReadFileData(&f, mUnk_5034, 0);
     DC_FlushRange(mUnk_5034, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_5034, GetFileDataSize(&f));
@@ -8138,12 +8138,12 @@ static inline Unk020f4fd0 *func_0207e270_inline3() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_0207e270_inline2(&f) != 0) {
@@ -8255,7 +8255,7 @@ void MenuYakumono::func_v31() {
     }
     if (mUnk_5fc0 == 0) {
         OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-        mUnk_5fc0 = func_020b20e8(func_0207e270_inline(&f, m));
+        mUnk_5fc0 = AllocBlock(func_0207e270_inline(&f, m));
         ReadFileData(&f, mUnk_5fc0, 0);
         DC_FlushRange(mUnk_5fc0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_5fc0, GetFileDataSize(&f));
@@ -8352,7 +8352,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     func_0207a9a0();
     func_020200cc(this, 31);
     OpenCompressibleFile(&f, "menubg/menu_mes3x.dat");
-    mUnk_6fc0 = func_020b20e8(func_0207e270_inline(&f, m));
+    mUnk_6fc0 = AllocBlock(func_0207e270_inline(&f, m));
     ReadFileData(&f, mUnk_6fc0, 0);
     DC_FlushRange(mUnk_6fc0, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_6fc0, GetFileDataSize(&f));
@@ -8364,7 +8364,7 @@ MenuFile::MenuFile(const Unk020737c8D &a)
     mUnk_6fbc = 0;
     func_02079dd8();
     OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-    mUnk_7078 = func_020b20e8(func_0207e270_inline(&f, m));
+    mUnk_7078 = AllocBlock(func_0207e270_inline(&f, m));
     ReadFileData(&f, mUnk_7078, 0);
     DC_FlushRange(mUnk_7078, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7078, GetFileDataSize(&f));
@@ -8449,34 +8449,34 @@ MenuFile::~MenuFile() {
         }
     }
     if (mUnk_7064 != 0) {
-        func_020b20b0(mUnk_7064);
+        FreeBlock(mUnk_7064);
     }
     if (mUnk_7074 != 0) {
-        func_020b20b0(mUnk_7074);
+        FreeBlock(mUnk_7074);
     }
     if (mUnk_7068 != 0) {
-        func_020b20b0(mUnk_7068);
+        FreeBlock(mUnk_7068);
     }
     if (mUnk_706c != 0) {
-        func_020b20b0(mUnk_706c);
+        FreeBlock(mUnk_706c);
     }
     if (mUnk_7070 != 0) {
-        func_020b20b0(mUnk_7070);
+        FreeBlock(mUnk_7070);
     }
     if (mUnk_7078 != 0) {
-        func_020b20b0(mUnk_7078);
+        FreeBlock(mUnk_7078);
     }
     if (mUnk_6fb4 != 0) {
-        func_020b20b0(mUnk_6fb4);
+        FreeBlock(mUnk_6fb4);
     }
     if (mUnk_6fb8 != 0) {
-        func_020b20b0(mUnk_6fb8);
+        FreeBlock(mUnk_6fb8);
     }
     if (mUnk_6fbc != 0) {
-        func_020b20b0(mUnk_6fbc);
+        FreeBlock(mUnk_6fbc);
     }
     if (mUnk_6fc0 != 0) {
-        func_020b20b0(mUnk_6fc0);
+        FreeBlock(mUnk_6fc0);
     }
     DeactivateBgHandle(*this);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
@@ -8568,7 +8568,7 @@ void MenuFile::vfunc_2() {
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&f, "menubg/menu_zukan3.dat");
     if (mUnk_6fb8 == 0) {
-        mUnk_6fb8 = func_020b20e8(func_0207e270_inline(&f, m));
+        mUnk_6fb8 = AllocBlock(func_0207e270_inline(&f, m));
     }
     ReadFileData(&f, mUnk_6fb8, 0);
     DC_FlushRange(mUnk_6fb8, GetFileDataSize(&f));
@@ -8684,7 +8684,7 @@ void MenuFile::func_0207dae0() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
     QueueCallTwoArgs(gCallQueue, 96, 0, 4);
     OpenCompressibleFile(&f, "menubg/menu_zukan2.dat");
-    mUnk_6fb4 = func_020b20e8(func_0207dae0_inline2(&f, 1));
+    mUnk_6fb4 = AllocBlock(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_6fb4, 0);
     DC_FlushRange(mUnk_6fb4, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_6fb4, GetFileDataSize(&f));
@@ -8696,7 +8696,7 @@ void MenuFile::func_0207dae0() {
     QueueCallOneArg(gCallQueue, 86, 1);
     ActivateBgHandle(&(BgHandle &) *this);
     OpenCompressibleFile(&f, "menu/icon_zukanmoji.dat");
-    mUnk_706c = func_020b20e8(func_0207dae0_inline2(&f, 1));
+    mUnk_706c = AllocBlock(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_706c, 0);
     DC_FlushRange(mUnk_706c, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_706c, GetFileDataSize(&f));
@@ -8706,7 +8706,7 @@ void MenuFile::func_0207dae0() {
     func_02029f10(mUnk_70c8[0], 0, 200);
     func_02029ee4(mUnk_70c8[0], 1);
     OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-    mUnk_7070 = func_020b20e8(func_0207dae0_inline2(&f, 1));
+    mUnk_7070 = AllocBlock(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_7070, 0);
     DC_FlushRange(mUnk_7070, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7070, GetFileDataSize(&f));
@@ -8717,7 +8717,7 @@ void MenuFile::func_0207dae0() {
     func_02029ee4(mUnk_7100[0], 1);
     func_02029f5c(mUnk_7100[0], 0);
     OpenCompressibleFile(&f, "menu/icon_zukanbase.dat");
-    mUnk_7068 = func_020b20e8(func_0207dae0_inline2(&f, 1));
+    mUnk_7068 = AllocBlock(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_7068, 0);
     DC_FlushRange(mUnk_7068, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7068, GetFileDataSize(&f));
@@ -8744,7 +8744,7 @@ void MenuFile::func_0207dae0() {
         func_0208e2fc(mUnk_7088[i], 0, 200);
     }
     OpenCompressibleFile(&f, "menu/icon_check.dat");
-    mUnk_7074 = func_020b20e8(func_0207dae0_inline2(&f, 1));
+    mUnk_7074 = AllocBlock(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_7074, 0);
     DC_FlushRange(mUnk_7074, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7074, GetFileDataSize(&f));
@@ -8756,7 +8756,7 @@ void MenuFile::func_0207dae0() {
         mUnk_7128[i] = new Obj(*mUnk_7128[0]);
     }
     OpenCompressibleFile(&f, "menu/icon_zukanarrow.dat");
-    mUnk_7064 = func_020b20e8(func_0207dae0_inline2(&f, 1));
+    mUnk_7064 = AllocBlock(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_7064, 0);
     DC_FlushRange(mUnk_7064, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_7064, GetFileDataSize(&f));
@@ -9645,12 +9645,12 @@ static inline Unk020f4fd0 *func_0207b7c0_inline2() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if ((f.mStat & 0x10) != 0 ? 1 : 0) {
@@ -10156,12 +10156,12 @@ static inline Unk020f4fd0 *func_0207b038_inline2() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_0207b038_inline(&f) != 0) {
@@ -10186,7 +10186,7 @@ void MenuFile::func_0207b038() {
     SetTextFont(&mUnk_3f90, g->mUnk_00);
     SetTextColors(&mUnk_3f90, 1, 2, 3);
     mUnk_3f90.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
-    r = (u16 *) func_020b20e8(200);
+    r = (u16 *) AllocBlock(200);
     switch (mUnk_8178) {
         case 1:
             switch (mUnk_817c) {
@@ -10282,7 +10282,7 @@ void MenuFile::func_0207b038() {
     q = GetBlockOffset(GetBgCharsBlock(&mUnk_6fc4)) + 0x560;
     QueueCallThreeArgs(gCallQueue, 63, (s32) mUnk_3f90.mPixels, q, h);
 
-    func_020b20b0(r);
+    FreeBlock(r);
 }
 
 static inline void func_0207acdc_inline(TextPrinter *a, u8 *p, u32 o) {
@@ -10305,12 +10305,12 @@ static inline FontData *func_0207acdc_inline3(UnkStruct_020e89dc *e) {
         r->mGlyphHeight = a;
         InitAndOpenFile(&f, u);
         n = GetFileDataSize(&f);
-        r->mGlyphs = (u8 *) func_020b20e8(n);
+        r->mGlyphs = (u8 *) AllocBlock(n);
         ReadFileData(&f, r->mGlyphs, 0);
         DC_FlushRange(r->mGlyphs, n);
         OpenCompressibleFile(&f, s);
         n = GetFileDataSize(&f);
-        r->mWidths = (u8 *) func_020b20e8(n);
+        r->mWidths = (u8 *) AllocBlock(n);
         ReadFileData(&f, r->mWidths, 0);
         DC_FlushRange(r->mWidths, n);
         if ((f.mStat & 0x10) != 0 ? 1 : 0) {
@@ -10359,7 +10359,7 @@ void MenuFile::func_0207acdc() {
     u16 v;
     u16 *w;
     u32 q;
-    w = (u16 *) func_020b20e8(200);
+    w = (u16 *) AllocBlock(200);
     a = 63;
     b = 0;
     for (i = 0; i < 7; i++) {
@@ -10416,7 +10416,7 @@ void MenuFile::func_0207acdc() {
         a += 38;
         b += 38;
     }
-    func_020b20b0(w);
+    FreeBlock(w);
 }
 
 static inline s32 func_02079dd8_inline(CompressibleFile *f) {
@@ -10509,14 +10509,14 @@ void MenuFile::func_0207a9a0() {
     InitFile(&f);
     if (mUnk_8178 < 11) {
         OpenCompressibleFile(&f, "menu/pokemon_sort.dat");
-        n = func_020b20e8(func_0207a9a0_inline(&f, 1));
+        n = AllocBlock(func_0207a9a0_inline(&f, 1));
         ReadFileData(&f, n, 0);
         DC_FlushRange(n, GetFileDataSize(&f));
         LoadDataFileData(&u, n, GetFileDataSize(&f));
         p = (Unk0207e554F *) FindDataFileEntry(&u, "pokemon_sort");
     } else {
         OpenCompressibleFile(&f, "menu/yakumono_sort.dat");
-        n = func_020b20e8(func_0207a9a0_inline(&f, 1));
+        n = AllocBlock(func_0207a9a0_inline(&f, 1));
         ReadFileData(&f, n, 0);
         DC_FlushRange(n, GetFileDataSize(&f));
         LoadDataFileData(&u, n, GetFileDataSize(&f));
@@ -10567,7 +10567,7 @@ void MenuFile::func_0207a9a0() {
             func_0207a0e8(p);
             break;
     }
-    func_020b20b0(n);
+    FreeBlock(n);
     if (func_02079dd8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -11119,7 +11119,7 @@ void MenuFile::func_02079dd8() {
         if (n < m) {
             n = GetFileDataSize(&f);
         }
-        mUnk_6fbc = func_020b20e8(((n >> 2) + 1) << 2);
+        mUnk_6fbc = AllocBlock(((n >> 2) + 1) << 2);
         SetBgScreenEntryCount(&mUnk_7014, 0x800);
         SetBgScreenMap(&mUnk_7014, mUnk_5fb4);
         InitBg(&mUnk_7014, 5, 0x2800, 0x60, 0x800);
@@ -11169,12 +11169,12 @@ static inline FontData *func_0207932c_inline3(UnkStruct_020e89dc *e) {
         r->mGlyphHeight = a;
         InitAndOpenFile(&f, u);
         n = GetFileDataSize(&f);
-        r->mGlyphs = (u8 *) func_020b20e8(n);
+        r->mGlyphs = (u8 *) AllocBlock(n);
         ReadFileData(&f, r->mGlyphs, 0);
         DC_FlushRange(r->mGlyphs, n);
         OpenCompressibleFile(&f, s);
         n = GetFileDataSize(&f);
-        r->mWidths = (u8 *) func_020b20e8(n);
+        r->mWidths = (u8 *) AllocBlock(n);
         ReadFileData(&f, r->mWidths, 0);
         DC_FlushRange(r->mWidths, n);
         if (func_0207932c_inline(&f) != 0) {
@@ -11205,7 +11205,7 @@ static inline Unk020f4fd0 *func_0207932c_inline2() {
 }
 
 void MenuFile::func_0207932c(s32 a) {
-    u16 *r = (u16 *) func_020b20e8(200);
+    u16 *r = (u16 *) AllocBlock(200);
     u16 t = 125;
     Unk0207e554C v = mUnk_7150.mUnk_04[a];
     u32 b = v.mUnk_02;
@@ -11395,7 +11395,7 @@ void MenuFile::func_0207932c(s32 a) {
     DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
     w = mUnk_3f90.mPixels;
     LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mUnk_703c)) + 0x3e0, mUnk_3f90.mPixelsSize);
-    func_020b20b0(r);
+    FreeBlock(r);
 }
 
 static inline s32 func_02078df0_inline(CompressibleFile *f) {
@@ -11431,12 +11431,12 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02078df0_inline(&f) != 0) {
@@ -11449,7 +11449,7 @@ static inline Unk020f4fd0 *func_02078df0_inline2() {
 }
 
 void MenuFile::func_02078df0(u16 a) {
-    u16 *r = (u16 *) func_020b20e8(200);
+    u16 *r = (u16 *) AllocBlock(200);
     Unk0207e554B v = mUnk_7150.mUnk_08[a];
     Unk020f4fd0 *g;
     u16 *t;
@@ -11510,7 +11510,7 @@ void MenuFile::func_02078df0(u16 a) {
     DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
     w = mUnk_3f90.mPixels;
     LoadBG0CharSub(w, GetBlockOffset(GetBgCharsBlock(&mUnk_703c)) + 0x3e0, mUnk_3f90.mPixelsSize);
-    func_020b20b0(r);
+    FreeBlock(r);
 }
 
 void MenuFile::func_02078cdc() {
@@ -11657,7 +11657,7 @@ CaptureWinObj::~CaptureWinObj() {
         delete mUnk_04;
     }
     if (mUnk_08 != 0) {
-        func_020b20b0(mUnk_08);
+        FreeBlock(mUnk_08);
     }
 }
 
@@ -11799,7 +11799,7 @@ void CaptureWinObj::func_020785fc(const char *a) {
     InitFile(&d);
     if (mUnk_08 == 0) {
         OpenCompressibleFile(&d, a);
-        mUnk_08 = func_020b20e8(func_02077398_inline(&d, 1));
+        mUnk_08 = AllocBlock(func_02077398_inline(&d, 1));
         ReadFileData(&d, mUnk_08, 0);
         DC_FlushRange(mUnk_08, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_08, GetFileDataSize(&d));
@@ -11833,7 +11833,7 @@ CaptureNameWinObj::CaptureNameWinObj(s16 a, s16 b) : CaptureWinObj(a, b) {
 
 CaptureNameWinObj::~CaptureNameWinObj() {
     if (mUnk_1c != 0) {
-        func_020b20b0(mUnk_1c);
+        FreeBlock(mUnk_1c);
     }
 }
 
@@ -11845,7 +11845,7 @@ void CaptureNameWinObj::func_020784ec() {
         ClearDataFile(&c);
         InitFile(&d);
         OpenCompressibleFile(&d, "menubg/menu_capwin1_paPalt.dat");
-        mUnk_1c = func_020b20e8(func_02077398_inline(&d, 1));
+        mUnk_1c = AllocBlock(func_02077398_inline(&d, 1));
         ReadFileData(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
@@ -11900,7 +11900,7 @@ CaptureTimeWinObj::~CaptureTimeWinObj() {
         }
     }
     if (mUnk_1c != 0) {
-        func_020b20b0(mUnk_1c);
+        FreeBlock(mUnk_1c);
     }
 }
 
@@ -11913,7 +11913,7 @@ void CaptureTimeWinObj::func_020782a0() {
         ClearDataFile(&c);
         InitFile(&d);
         OpenCompressibleFile(&d, "menu/menu_capture.dat");
-        mUnk_1c = func_020b20e8(func_02077398_inline(&d, 1));
+        mUnk_1c = AllocBlock(func_02077398_inline(&d, 1));
         ReadFileData(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
@@ -12000,10 +12000,10 @@ CaptureExpWinObj::~CaptureExpWinObj() {
         delete p;
     }
     if (mUnk_1c != 0) {
-        func_020b20b0(mUnk_1c);
+        FreeBlock(mUnk_1c);
     }
     if (mUnk_24 != 0) {
-        func_020b20b0(mUnk_24);
+        FreeBlock(mUnk_24);
     }
 }
 
@@ -12016,7 +12016,7 @@ void CaptureExpWinObj::func_02077f80() {
     InitFile(&d);
     if (mUnk_1c == 0) {
         OpenCompressibleFile(&d, "menu/menu_capicon.dat");
-        mUnk_1c = func_020b20e8(func_02077398_inline(&d, 1));
+        mUnk_1c = AllocBlock(func_02077398_inline(&d, 1));
         ReadFileData(&d, mUnk_1c, 0);
         DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_1c, GetFileDataSize(&d));
@@ -12030,7 +12030,7 @@ void CaptureExpWinObj::func_02077f80() {
     }
     if (mUnk_24 == 0) {
         OpenCompressibleFile(&d, "menubg/menu_capwin2_paPalt.dat");
-        mUnk_24 = func_020b20e8(func_02077398_inline(&d, 1));
+        mUnk_24 = AllocBlock(func_02077398_inline(&d, 1));
         ReadFileData(&d, mUnk_24, 0);
         DC_FlushRange(mUnk_24, GetFileDataSize(&d));
         LoadDataFileData(&c, mUnk_24, GetFileDataSize(&d));
@@ -12126,7 +12126,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     OpenCompressibleFile(&d, "menubg/menu_capture1.dat");
-    mUnk_3b6c = func_020b20e8(func_02077398_inline(&d, 1));
+    mUnk_3b6c = AllocBlock(func_02077398_inline(&d, 1));
     ReadFileData(&d, mUnk_3b6c, 0);
     DC_FlushRange(mUnk_3b6c, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_3b6c, GetFileDataSize(&d));
@@ -12136,7 +12136,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     InitBg(&mUnk_3ba0, 4, 0x4000, 32, 0x400);
     SetupBg(&mUnk_3ba0, e, 4, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_capture3.dat");
-    mUnk_3b70 = func_020b20e8(func_02077398_inline(&d, 1));
+    mUnk_3b70 = AllocBlock(func_02077398_inline(&d, 1));
     ReadFileData(&d, mUnk_3b70, 0);
     DC_FlushRange(mUnk_3b70, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_3b70, GetFileDataSize(&d));
@@ -12146,7 +12146,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     InitBg(&mUnk_3bc8, 5, 0x2400, 0x60, 0x800);
     SetupBg(&mUnk_3bc8, e, 5, 0, 0);
     OpenCompressibleFile(&d, "menubg/menu_capture2.dat");
-    mUnk_3b74 = func_020b20e8(func_02077398_inline(&d, 1));
+    mUnk_3b74 = AllocBlock(func_02077398_inline(&d, 1));
     ReadFileData(&d, mUnk_3b74, 0);
     DC_FlushRange(mUnk_3b74, GetFileDataSize(&d));
     LoadDataFileData(&c, mUnk_3b74, GetFileDataSize(&d));
@@ -12156,7 +12156,7 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     InitBg(&mUnk_3bf0, 6, 0x1c00, 0x40, 0x400);
     SetupBg(&mUnk_3bf0, mUnk_3c24, 6, 0, 0);
     OpenCompressibleFile(&d, data_020e8580[0]);
-    mUnk_3c20 = func_020b20e8(func_02077398_inline(&d, 1));
+    mUnk_3c20 = AllocBlock(func_02077398_inline(&d, 1));
     if (a.mUnk_14 != 0) {
         func_02076dd0(this, a.mUnk_18, a.mUnk_14, 0);
         func_0207675c(this);
@@ -12175,25 +12175,25 @@ MenuCapture::~MenuCapture() {
     func_0207018c(data_020f4724, 1);
     func_020701e4(data_020f4724);
     if (t->mUnk_3c20 != 0) {
-        func_020b20b0(t->mUnk_3c20);
+        FreeBlock(t->mUnk_3c20);
     }
     if (t->mUnk_3c1c != 0) {
-        func_020b20b0(t->mUnk_3c1c);
+        FreeBlock(t->mUnk_3c1c);
     }
     if (t->mUnk_3c18 != 0) {
-        func_020b20b0(t->mUnk_3c18);
+        FreeBlock(t->mUnk_3c18);
     }
     if (t->mUnk_3b68 != 0) {
-        func_020b20b0(t->mUnk_3b68);
+        FreeBlock(t->mUnk_3b68);
     }
     if (t->mUnk_3b70 != 0) {
-        func_020b20b0(t->mUnk_3b70);
+        FreeBlock(t->mUnk_3b70);
     }
     if (t->mUnk_3b74 != 0) {
-        func_020b20b0(t->mUnk_3b74);
+        FreeBlock(t->mUnk_3b74);
     }
     if (t->mUnk_3b6c != 0) {
-        func_020b20b0(t->mUnk_3b6c);
+        FreeBlock(t->mUnk_3b6c);
     }
     QueueCallTwoArgs(gCallQueue, 127, 0, 4);
     QueueCallTwoArgs(gCallQueue, 128, 0, 0);
@@ -12327,12 +12327,12 @@ static inline Unk020f4fd0 *func_02075fcc_inline3() {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02075fcc_inline(&f) != 0) {
@@ -12774,7 +12774,7 @@ void func_020765e0(MenuCapture *a, s32 b) {
     InitFile(&d);
     OpenCompressibleFile(&d, data_020e9514[b]);
     if (t->mUnk_3c1c == 0) {
-        t->mUnk_3c1c = func_020b20e8(func_02075fcc_inline2(&d, 1));
+        t->mUnk_3c1c = AllocBlock(func_02075fcc_inline2(&d, 1));
     }
     ReadFileData(&d, t->mUnk_3c1c, 0);
     DC_FlushRange(t->mUnk_3c1c, GetFileDataSize(&d));
@@ -12889,10 +12889,10 @@ MenuContest::~MenuContest() {
         }
     }
     if (mUnk_1328 != 0) {
-        func_020b20b0(mUnk_1328);
+        FreeBlock(mUnk_1328);
     }
     if (mUnk_143c != 0) {
-        func_020b20b0(mUnk_143c);
+        FreeBlock(mUnk_143c);
     }
 }
 
@@ -12952,12 +12952,12 @@ static inline FontData *func_020756c4_inline4(UnkStruct_020e89dc *e) {
         r->mGlyphHeight = b;
         InitAndOpenFile(&f, u);
         n = GetFileDataSize(&f);
-        r->mGlyphs = (u8 *) func_020b20e8(n);
+        r->mGlyphs = (u8 *) AllocBlock(n);
         ReadFileData(&f, r->mGlyphs, 0);
         DC_FlushRange(r->mGlyphs, n);
         OpenCompressibleFile(&f, s);
         n = GetFileDataSize(&f);
-        r->mWidths = (u8 *) func_020b20e8(n);
+        r->mWidths = (u8 *) AllocBlock(n);
         ReadFileData(&f, r->mWidths, 0);
         DC_FlushRange(r->mWidths, n);
         if (func_020756c4_inline(&f) != 0) {
@@ -13127,7 +13127,7 @@ void func_02075bf4(MenuContest *a) {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/capture_taikai_BG.dat");
-    a->mUnk_1328 = func_020b20e8(func_020756c4_inline2(&f, 1));
+    a->mUnk_1328 = AllocBlock(func_020756c4_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_1328, 0);
     DC_FlushRange(a->mUnk_1328, GetFileDataSize(&f));
     LoadDataFileData(&u, a->mUnk_1328, GetFileDataSize(&f));
@@ -13150,7 +13150,7 @@ void func_020759fc(MenuContest *a) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "menu/capture_taikai.dat");
-        a->mUnk_143c = func_020b20e8(func_020756c4_inline2(&f, 1));
+        a->mUnk_143c = AllocBlock(func_020756c4_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_143c, 0);
         DC_FlushRange(a->mUnk_143c, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_143c, GetFileDataSize(&f));
@@ -13391,16 +13391,16 @@ MenuClearChecker::~MenuClearChecker() {
         }
     }
     if (mUnk_a2c4 != 0) {
-        func_020b20b0(mUnk_a2c4);
+        FreeBlock(mUnk_a2c4);
     }
     if (mUnk_a2c0 != 0) {
-        func_020b20b0(mUnk_a2c0);
+        FreeBlock(mUnk_a2c0);
     }
     if (mUnk_8748 != 0) {
-        func_020b20b0(mUnk_8748);
+        FreeBlock(mUnk_8748);
     }
     if (mUnk_874c != 0) {
-        func_020b20b0(mUnk_874c);
+        FreeBlock(mUnk_874c);
     }
     DeactivateBgHandle(*this);
     QueueCallOneArg(gCallQueue, 0x56, 1);
@@ -13619,12 +13619,12 @@ static inline Unk020f4fd0 *func_02073eb8_inline2() {
             r->mGlyphHeight = a;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02073eb8_inline(&f) != 0) {
@@ -13656,7 +13656,7 @@ void MenuClearChecker::vfunc_2() {
     QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&f, "menubg/menu_record2_R.dat");
     if (mUnk_874c == 0) {
-        mUnk_874c = func_020b20e8(func_020745ec_inline(&f, 1));
+        mUnk_874c = AllocBlock(func_020745ec_inline(&f, 1));
     }
     ReadFileData(&f, mUnk_874c, 0);
     DC_FlushRange(mUnk_874c, GetFileDataSize(&f));
@@ -13690,7 +13690,7 @@ void func_020746f8(MenuClearChecker *a) {
     InitFile(&f);
     if (a->mUnk_a2c0 == 0) {
         OpenCompressibleFile(&f, "menu/icon_record2.dat");
-        a->mUnk_a2c0 = func_020b20e8(func_020745ec_inline(&f, 1));
+        a->mUnk_a2c0 = AllocBlock(func_020745ec_inline(&f, 1));
         ReadFileData(&f, a->mUnk_a2c0, 0);
         DC_FlushRange(a->mUnk_a2c0, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_a2c0, GetFileDataSize(&f));
@@ -13705,7 +13705,7 @@ void func_020746f8(MenuClearChecker *a) {
     }
     if (a->mUnk_a2c4 == 0) {
         OpenCompressibleFile(&f, "menu/icon_record1.dat");
-        a->mUnk_a2c4 = func_020b20e8(func_020745ec_inline(&f, 1));
+        a->mUnk_a2c4 = AllocBlock(func_020745ec_inline(&f, 1));
         ReadFileData(&f, a->mUnk_a2c4, 0);
         DC_FlushRange(a->mUnk_a2c4, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_a2c4, GetFileDataSize(&f));
@@ -13745,7 +13745,7 @@ void func_020745ec(MenuClearChecker *a) {
     InitFile(&f);
     OpenCompressibleFile(&f, "menubg/menu_record1_R.dat");
     if (a->mUnk_8748 == 0) {
-        a->mUnk_8748 = func_020b20e8(func_020745ec_inline(&f, 1));
+        a->mUnk_8748 = AllocBlock(func_020745ec_inline(&f, 1));
     }
     ReadFileData(&f, a->mUnk_8748, 0);
     DC_FlushRange(a->mUnk_8748, GetFileDataSize(&f));
@@ -13981,40 +13981,40 @@ MenuDictionary::~MenuDictionary() {
         delete mUnk_75b0;
     }
     if (mUnk_7540 != 0) {
-        func_020b20b0(mUnk_7540);
+        FreeBlock(mUnk_7540);
     }
     if (mUnk_7544 != 0) {
-        func_020b20b0(mUnk_7544);
+        FreeBlock(mUnk_7544);
     }
     if (mUnk_7548 != 0) {
-        func_020b20b0(mUnk_7548);
+        FreeBlock(mUnk_7548);
     }
     if (mUnk_754c != 0) {
-        func_020b20b0(mUnk_754c);
+        FreeBlock(mUnk_754c);
     }
     if (mUnk_7550 != 0) {
-        func_020b20b0(mUnk_7550);
+        FreeBlock(mUnk_7550);
     }
     if (mUnk_7554 != 0) {
-        func_020b20b0(mUnk_7554);
+        FreeBlock(mUnk_7554);
     }
     if (mUnk_7484 != 0) {
-        func_020b20b0(mUnk_7484);
+        FreeBlock(mUnk_7484);
     }
     if (mUnk_7488 != 0) {
-        func_020b20b0(mUnk_7488);
+        FreeBlock(mUnk_7488);
     }
     if (mUnk_748c != 0) {
-        func_020b20b0(mUnk_748c);
+        FreeBlock(mUnk_748c);
     }
     if (mUnk_7490 != 0) {
-        func_020b20b0(mUnk_7490);
+        FreeBlock(mUnk_7490);
     }
     if (mUnk_7494 != 0) {
-        func_020b20b0(mUnk_7494);
+        FreeBlock(mUnk_7494);
     }
     if (mUnk_75e8 != 0) {
-        func_020b20b0(mUnk_75e8);
+        FreeBlock(mUnk_75e8);
     }
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
     DeactivateBgHandle(*this);
@@ -14073,7 +14073,7 @@ void func_020735e8(MenuDictionary *a) {
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/dictionary_csv.dat");
         if (a->mUnk_75e8 == 0) {
-            a->mUnk_75e8 = func_020b20e8(func_02072d54_inline2(&f, 1));
+            a->mUnk_75e8 = AllocBlock(func_02072d54_inline2(&f, 1));
         }
         ReadFileData(&f, a->mUnk_75e8, 0);
         DC_FlushRange(a->mUnk_75e8, GetFileDataSize(&f));
@@ -14095,7 +14095,7 @@ void func_020734f4(MenuDictionary *a) {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/ziten_TX.dat");
-    a->mUnk_7490 = func_020b20e8(func_02072d54_inline2(&f, 1));
+    a->mUnk_7490 = AllocBlock(func_02072d54_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_7490, 0);
     DC_FlushRange(a->mUnk_7490, GetFileDataSize(&f));
     LoadDataFileData(&u, a->mUnk_7490, GetFileDataSize(&f));
@@ -14117,7 +14117,7 @@ void func_02073320(MenuDictionary *a) {
     InitFile(&f);
     if (a->mUnk_7484 == 0) {
         OpenCompressibleFile(&f, "mainmenu/menu_rangerdict1.dat");
-        a->mUnk_7484 = func_020b20e8(func_02072d54_inline2(&f, 1));
+        a->mUnk_7484 = AllocBlock(func_02072d54_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_7484, 0);
         DC_FlushRange(a->mUnk_7484, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_7484, GetFileDataSize(&f));
@@ -14130,7 +14130,7 @@ void func_02073320(MenuDictionary *a) {
     }
     if (a->mUnk_7488 == 0) {
         OpenCompressibleFile(&f, "mainmenu/menu_rangerdict2.dat");
-        a->mUnk_7488 = func_020b20e8(func_02072d54_inline2(&f, 1));
+        a->mUnk_7488 = AllocBlock(func_02072d54_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_7488, 0);
         DC_FlushRange(a->mUnk_7488, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_7488, GetFileDataSize(&f));
@@ -14138,7 +14138,7 @@ void func_02073320(MenuDictionary *a) {
     }
     if (a->mUnk_748c == 0) {
         OpenCompressibleFile(&f, "mainmenu/menu_rangerdict3.dat");
-        a->mUnk_748c = func_020b20e8(func_02072d54_inline2(&f, 1));
+        a->mUnk_748c = AllocBlock(func_02072d54_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_748c, 0);
         DC_FlushRange(a->mUnk_748c, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_748c, GetFileDataSize(&f));
@@ -14165,13 +14165,13 @@ void func_020731a0(MenuDictionary *a, s32 b) {
     ClearDataFile(&u);
     InitFile(&f);
     if (a->mUnk_7494 == 0) {
-        a->mUnk_7494 = func_020b20e8(0x6400);
+        a->mUnk_7494 = AllocBlock(0x6400);
         SetBgScreenEntryCount(&a->mUnk_7510, 0x400);
         SetBgScreenMap(&a->mUnk_7510, a->mUnk_6c84);
         InitBg(&a->mUnk_7510, 6, 0x5000, 0x1e0, 0x400);
     }
     OpenCompressibleFile(&f, "mainmenu/dictionary_filename_csv.dat");
-    p = func_020b20e8(func_02072d54_inline2(&f, 1));
+    p = AllocBlock(func_02072d54_inline2(&f, 1));
     ReadFileData(&f, p, 0);
     DC_FlushRange(p, GetFileDataSize(&f));
     LoadDataFileData(&u, p, GetFileDataSize(&f));
@@ -14180,7 +14180,7 @@ void func_020731a0(MenuDictionary *a, s32 b) {
     DC_FlushRange(a->mUnk_7494, GetFileDataSize(&f));
     LoadDataFileData(&u, a->mUnk_7494, GetFileDataSize(&f));
     SetupBg(&a->mUnk_7510, (BgDesc *) GetDataFileEntry(&u, 0), 6, 0, 0);
-    func_020b20b0(p);
+    FreeBlock(p);
     if (func_02072d54_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -14194,7 +14194,7 @@ void func_02072f14(MenuDictionary *a) {
     InitFile(&f);
     if (a->mUnk_7540 == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_rangerdict1.dat");
-        a->mUnk_7540 = func_020b20e8(func_02072d54_inline2(&f, 1));
+        a->mUnk_7540 = AllocBlock(func_02072d54_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_7540, 0);
         DC_FlushRange(a->mUnk_7540, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_7540, GetFileDataSize(&f));
@@ -14202,7 +14202,7 @@ void func_02072f14(MenuDictionary *a) {
     }
     if (a->mUnk_7544 == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_rangerdict4.dat");
-        a->mUnk_7544 = func_020b20e8(func_02072d54_inline2(&f, 1));
+        a->mUnk_7544 = AllocBlock(func_02072d54_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_7544, 0);
         DC_FlushRange(a->mUnk_7544, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_7544, GetFileDataSize(&f));
@@ -14210,7 +14210,7 @@ void func_02072f14(MenuDictionary *a) {
     }
     if (a->mUnk_7548 == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_rangerdict2.dat");
-        a->mUnk_7548 = func_020b20e8(func_02072d54_inline2(&f, 1));
+        a->mUnk_7548 = AllocBlock(func_02072d54_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_7548, 0);
         DC_FlushRange(a->mUnk_7548, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_7548, GetFileDataSize(&f));
@@ -14229,7 +14229,7 @@ void func_02072f14(MenuDictionary *a) {
     func_02072390(a);
     if (a->mUnk_754c == 0) {
         OpenCompressibleFile(&f, "mainmenu/icon_rangerdict5.dat");
-        a->mUnk_754c = func_020b20e8(func_02072d54_inline2(&f, 1));
+        a->mUnk_754c = AllocBlock(func_02072d54_inline2(&f, 1));
         ReadFileData(&f, a->mUnk_754c, 0);
         DC_FlushRange(a->mUnk_754c, GetFileDataSize(&f));
         LoadDataFileData(&u, a->mUnk_754c, GetFileDataSize(&f));
@@ -14394,12 +14394,12 @@ void func_020729b8(MenuDictionary *a, u16 *b) {
             r->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_020721ec_inline(&f) != 0) {
@@ -14444,7 +14444,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
     const char *u2;
     FontData *r;
     FontData *r2;
-    t = (u16 *) func_020b20e8(0x5c);
+    t = (u16 *) AllocBlock(0x5c);
     i = 0;
     j = 0;
     k = 0;
@@ -14472,12 +14472,12 @@ void func_02072650(MenuDictionary *a, u16 *b) {
                     r->mGlyphHeight = d;
                     InitAndOpenFile(&f, u);
                     n = GetFileDataSize(&f);
-                    r->mGlyphs = (u8 *) func_020b20e8(n);
+                    r->mGlyphs = (u8 *) AllocBlock(n);
                     ReadFileData(&f, r->mGlyphs, 0);
                     DC_FlushRange(r->mGlyphs, n);
                     OpenCompressibleFile(&f, s);
                     n = GetFileDataSize(&f);
-                    r->mWidths = (u8 *) func_020b20e8(n);
+                    r->mWidths = (u8 *) AllocBlock(n);
                     ReadFileData(&f, r->mWidths, 0);
                     DC_FlushRange(r->mWidths, n);
                     if (func_020721ec_inline(&f) != 0) {
@@ -14529,12 +14529,12 @@ void func_02072650(MenuDictionary *a, u16 *b) {
                 r2->mGlyphHeight = d;
                 InitAndOpenFile(&f2, u2);
                 n2 = GetFileDataSize(&f2);
-                r2->mGlyphs = (u8 *) func_020b20e8(n2);
+                r2->mGlyphs = (u8 *) AllocBlock(n2);
                 ReadFileData(&f2, r2->mGlyphs, 0);
                 DC_FlushRange(r2->mGlyphs, n2);
                 OpenCompressibleFile(&f2, s2);
                 n2 = GetFileDataSize(&f2);
-                r2->mWidths = (u8 *) func_020b20e8(n2);
+                r2->mWidths = (u8 *) AllocBlock(n2);
                 ReadFileData(&f2, r2->mWidths, 0);
                 DC_FlushRange(r2->mWidths, n2);
                 if (func_020721ec_inline(&f2) != 0) {
@@ -14558,7 +14558,7 @@ void func_02072650(MenuDictionary *a, u16 *b) {
         w = (&a->mUnk_4460)->mPixels;
         LoadBG2Char(w, k * 0x780 + GetBlockOffset(GetBgCharsBlock(&a->mUnk_74c0)), (&a->mUnk_4460)->mPixelsSize);
     }
-    func_020b20b0(t);
+    FreeBlock(t);
 }
 
 void func_02072500(MenuDictionary *a, u16 *b) {
@@ -14592,12 +14592,12 @@ void func_02072500(MenuDictionary *a, u16 *b) {
             r->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_020721ec_inline(&f) != 0) {
@@ -14648,12 +14648,12 @@ void func_02072390(MenuDictionary *a) {
             r->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_020721ec_inline(&f) != 0) {
@@ -14704,12 +14704,12 @@ void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
             r->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_020721ec_inline(&f) != 0) {
@@ -14986,7 +14986,7 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
 }
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
-    : std::auto_ptr<u8>(static_cast<u8 *>(func_020b20e8(a))), HeapExp((u32 *) get(), a) {}
+    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
@@ -15109,9 +15109,9 @@ void func_020714f8(MenuDictionary *a, s32 b) {
 
 MenuMgr::MenuMgr()
     : mUnk_004(0x22500), mUnk_09c(0), mUnk_0a0(0), mUnk_0a4(0), mUnk_0a8(0), mUnk_0ac(0), mUnk_0b0(0), mUnk_204(0) {
-    UnkStruct_020b2690 *volatile f;
-    UnkStruct_020b2690 *e;
-    UnkStruct_020b2690 *g;
+    HeapView *volatile f;
+    HeapView *e;
+    HeapView *g;
     mUnk_2d0 = 0;
     mUnk_2d4 = 1;
     mUnk_2d8 = 46;
@@ -15126,20 +15126,20 @@ MenuMgr::MenuMgr()
     func_02070750(this);
     func_0208ccec(&mUnk_2ac);
     mUnk_2ac.mUnk_1f = 1;
-    e = (UnkStruct_020b2690 *) &mUnk_004;
-    f = func_0200140c(&data_020f1864->mUnk_00, &e);
+    e = (HeapView *) &mUnk_004;
+    f = func_0200140c(&data_020f1864->mCurrentHeap, &e);
     if (mUnk_0a8 == 0) {
         mUnk_0a8 = new SubTextureObj();
     }
     g = f;
-    func_0200140c(&data_020f1864->mUnk_00, &g);
+    func_0200140c(&data_020f1864->mCurrentHeap, &g);
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
 inline SubTextureObj::SubTextureObj() : Obj(0x60) {
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
-    mUnk_4c = func_020b20e8(0x6400);
+    mUnk_4c = AllocBlock(0x6400);
 }
 
 MenuMgr::~MenuMgr() {
@@ -15154,13 +15154,13 @@ MenuMgr::~MenuMgr() {
 }
 
 void func_02071104(MenuMgr *a) {
-    UnkStruct_020b2690 *volatile c;
-    UnkStruct_020b2690 *b;
-    UnkStruct_020b2690 *d;
+    HeapView *volatile c;
+    HeapView *b;
+    HeapView *d;
     func_020629d0(&a->mUnk_0b4);
     a->mUnk_208.func_v2();
-    b = OFFSET_PTR(UnkStruct_020b2690, a, 4);
-    c = func_0200140c(&data_020f1864->mUnk_00, &b);
+    b = OFFSET_PTR(HeapView, a, 4);
+    c = func_0200140c(&data_020f1864->mCurrentHeap, &b);
     if (a->mUnk_09c != 0) {
         s32 e = a->mUnk_09c->func_v2();
         if (e != a->mUnk_0a0) {
@@ -15178,7 +15178,7 @@ void func_02071104(MenuMgr *a) {
         }
     }
     d = c;
-    func_0200140c(&data_020f1864->mUnk_00, &d);
+    func_0200140c(&data_020f1864->mCurrentHeap, &d);
 }
 
 void func_020710ec(MenuMgr *a) {
@@ -15634,7 +15634,7 @@ void func_02070578(MenuMgr *a, s32 b, s32 c) {
             ClearDataFile(&d);
             InitFile(&e);
             OpenCompressibleFile(&e, "menu/pokemon_filename.dat");
-            f = func_020b20e8(func_02070318_inline(&e, 1));
+            f = AllocBlock(func_02070318_inline(&e, 1));
             ReadFileData(&e, f, 0);
             DC_FlushRange(f, GetFileDataSize(&e));
             LoadDataFileData(&d, f, GetFileDataSize(&e));
@@ -15644,7 +15644,7 @@ void func_02070578(MenuMgr *a, s32 b, s32 c) {
             } else {
                 func_0208de18(a->mUnk_0a8, ((char **) g)[b], 1);
             }
-            func_020b20b0(f);
+            FreeBlock(f);
             if (func_02070318_inline2(&e)) {
                 FS_CloseFile(&e);
             }
@@ -15682,12 +15682,12 @@ void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d) {
             ClearDataFile(&e);
             InitFile(&f);
             OpenCompressibleFile(&f, "menu/pokemon_filename.dat");
-            g = func_020b20e8(func_02070318_inline(&f, 1));
+            g = AllocBlock(func_02070318_inline(&f, 1));
             ReadFileData(&f, g, 0);
             DC_FlushRange(g, GetFileDataSize(&f));
             LoadDataFileData(&e, g, GetFileDataSize(&f));
             func_0208dea0(a->mUnk_0a8, ((char **) FindDataFileEntry(&e, "pokemon_filename"))[b], c, 1);
-            func_020b20b0(g);
+            FreeBlock(g);
             if (func_02070318_inline2(&f)) {
                 FS_CloseFile(&f);
             }
@@ -15712,12 +15712,12 @@ void func_02070318(MenuMgr *a, s32 b) {
     ClearDataFile(&c);
     InitFile(&d);
     OpenCompressibleFile(&d, "menu/pokemon_filename.dat");
-    e = func_020b20e8(func_02070318_inline(&d, 1));
+    e = AllocBlock(func_02070318_inline(&d, 1));
     ReadFileData(&d, e, 0);
     DC_FlushRange(e, GetFileDataSize(&d));
     LoadDataFileData(&c, e, GetFileDataSize(&d));
     func_0208de18(a->mUnk_0a8, ((char **) FindDataFileEntry(&c, "pokemon_deoxys_filename"))[b], 1);
-    func_020b20b0(e);
+    FreeBlock(e);
     if (func_02070318_inline2(&d)) {
         FS_CloseFile(&d);
     }
@@ -16045,5 +16045,5 @@ void SubTextureObj::vfunc_10() {
 }
 
 SubTextureObj::~SubTextureObj() {
-    func_020b20b0(mUnk_4c);
+    FreeBlock(mUnk_4c);
 }

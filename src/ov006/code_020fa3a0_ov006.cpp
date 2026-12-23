@@ -139,12 +139,12 @@ ModeLetter::ModeLetter() {
             fontData->mGlyphHeight = height;
             InitAndOpenFile(&file, fontName);
             size = GetFileDataSize(&file);
-            fontData->mGlyphs = (u8 *) func_020b20e8(size);
+            fontData->mGlyphs = (u8 *) AllocBlock(size);
             ReadFileData(&file, fontData->mGlyphs, 0);
             DC_FlushRange(fontData->mGlyphs, size);
             OpenCompressibleFile(&file, tableName);
             size = GetFileDataSize(&file);
-            fontData->mWidths = (u8 *) func_020b20e8(size);
+            fontData->mWidths = (u8 *) AllocBlock(size);
             ReadFileData(&file, fontData->mWidths, 0);
             DC_FlushRange(fontData->mWidths, size);
             if (IsLetterFileOpen(&file) != 0) {
@@ -161,7 +161,7 @@ ModeLetter::ModeLetter() {
         }
     }
     {
-        LetterBuffer m((u8 *) func_020b20e8(mLineCount * 0xc00));
+        LetterBuffer m((u8 *) AllocBlock(mLineCount * 0xc00));
         SetLetterTextPixels(this, m.Detach());
     }
     s32 zero = 0;
@@ -195,7 +195,7 @@ ModeLetter::ModeLetter() {
         i++;
     }
     InitAndOpenFile(&textureFile, "/letter/letter_t.dat");
-    u8 *data = (u8 *) func_020b20e8(((GetFileDataSize(&textureFile) >> 2) + 1) << 2);
+    u8 *data = (u8 *) AllocBlock(((GetFileDataSize(&textureFile) >> 2) + 1) << 2);
     ReadFileData(&textureFile, data, 0);
     DC_FlushRange(data, GetFileDataSize(&textureFile));
     GX_BeginLoadTex();
@@ -203,7 +203,7 @@ ModeLetter::ModeLetter() {
     GX_EndLoadTex();
     ::operator delete(data);
     InitAndOpenFile(&paletteFile, "/letter/letter_p.dat");
-    data = (u8 *) func_020b20e8(((GetFileDataSize(&paletteFile) >> 2) + 1) << 2);
+    data = (u8 *) AllocBlock(((GetFileDataSize(&paletteFile) >> 2) + 1) << 2);
     ReadFileData(&paletteFile, data, 0);
     DC_FlushRange(data, GetFileDataSize(&paletteFile));
     GX_BeginLoadTexPltt();
@@ -218,7 +218,7 @@ ModeLetter::ModeLetter() {
     }
     func_020202dc(this, LETTER_FADE_FRAMES);
     func_02020294(this, LETTER_FADE_FRAMES);
-    func_020b1074(1, ModeLetterVBlank);
+    SetIntrHandler(1, ModeLetterVBlank);
     VBlankIntrWait();
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
@@ -229,8 +229,8 @@ ModeLetter::~ModeLetter() {
     QueueCall(gCallQueue, 31);
     QueueCall(gCallQueue, 26);
     QueueCall(gCallQueue, 33);
-    func_020b1074(1, NULL);
-    func_020b1074(1, NULL);
+    SetIntrHandler(1, NULL);
+    SetIntrHandler(1, NULL);
     gModeLetter = NULL;
     ::operator delete(mTextPixels);
 }
@@ -276,13 +276,13 @@ FactoryBase *ModeLetter::func_v118() {
                 s32 y = ((((s32) scroll + 0xc0) / 8) << 11) / 2;
                 LoadBG1Char(mTextPixels + x, y & 0x7fff, 0x400);
             } else {
-                u8 *blank = (u8 *) func_020b20e8(0x400);
+                u8 *blank = (u8 *) AllocBlock(0x400);
                 for (u32 i = 0; i < 0x400; i++) {
                     blank[i] = 0;
                 }
                 DC_FlushRange(blank, 0x400);
                 LoadBG1Char(blank, ((((gLetterScrollY + 0xc0) / 8) << 11) / 2) & 0x7fff, 0x400);
-                func_020b20b0(blank);
+                FreeBlock(blank);
             }
         }
         s32 scrollY = gLetterScrollY;

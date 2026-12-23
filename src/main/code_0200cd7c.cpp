@@ -29,8 +29,8 @@ void UnkStruct_02007bc4::func_0200d140() {
             Vec3 *q = &mUnk_390;
             v = *q;
             w = *vfunc_130();
-            func_020b141c(&v, &w);
-            c = func_020b126c(&v) < 512;
+            SubtractFromVec(&v, &w);
+            c = GetVecLengthXZ(&v) < 512;
         }
         if (c != 0) {
             if (e == 0 && mUnk_464 == 0) {
@@ -118,8 +118,8 @@ void func_0200cd7c(UnkStruct_02007bc4 *a) {
             v = *a->vfunc_130();
             Vec3 *q = &a->mUnk_390;
             w = *q;
-            func_020b141c(&v, &w);
-            if (func_020b126c(&v) > 1024) {
+            SubtractFromVec(&v, &w);
+            if (GetVecLengthXZ(&v) > 1024) {
                 c = 0;
             }
             if (c != 0) {

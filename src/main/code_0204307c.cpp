@@ -72,13 +72,13 @@ Vec3 GetAngleVector(s32 angle) {
     s32 sine;
     s32 cosine;
 
-    cosine = data_020df688[((((((angle < 0) ? -angle : angle) << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
+    cosine = gSinCosTable[((((((angle < 0) ? -angle : angle) << 16) / 0x6488) & 0xffff) >> 4 << 1) + 1];
     if (angle >= 0) {
-        sine = data_020df688[(((angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
+        sine = gSinCosTable[(((angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
     } else {
-        sine = -data_020df688[(((-angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
+        sine = -gSinCosTable[(((-angle << 16) / 0x6488) & 0xffff) >> 4 << 1];
     }
-    func_020b1468(&direction, -sine, 0, -cosine);
+    SetVec(&direction, -sine, 0, -cosine);
     return direction;
 }
 
@@ -154,7 +154,7 @@ void UnkStruct_020346f0::func_0204462c(s32 b, s32 c, Vec3 *d) {
 
 void UnkStruct_020346f0::func_02044504(u32 b) {
     Vec3 v;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     if ((b & 0x20) != 0 && mKind == 0) {
         if (mUnk_6f4 != 0) {
             SetState21WithAngle(mUnk_5f4);
@@ -561,8 +561,8 @@ void UnkStruct_020346f0::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale)
     } else {
         offsetX = vfunc_76()->x - GetPlayerPosition()->x;
         offsetZ = vfunc_76()->z - GetPlayerPosition()->z;
-        func_020b1468(&toPlayer, -offsetX, 0, -offsetZ);
-        func_020b132c(&toPlayer);
+        SetVec(&toPlayer, -offsetX, 0, -offsetZ);
+        NormalizeVec(&toPlayer);
         direction->x = toPlayer.x;
         direction->y = toPlayer.y;
         direction->z = toPlayer.z;
@@ -823,15 +823,15 @@ void UnkStruct_020346f0::StartState18Ahead(s32 angle) {
     selfZ = position->z;
     angle = WrapRadians(angle);
     if (angle >= 0) {
-        sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        sine = -data_020df688[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     aheadX -= sine;
     if (angle < 0) {
         angle = -angle;
     }
-    aheadZ = selfZ - ((const s16 *) data_020df688)[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    aheadZ = selfZ - ((const s16 *) gSinCosTable)[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     mTargetX = aheadX;
     mTargetY = aheadY;
     mTargetZ = aheadZ;
@@ -861,7 +861,7 @@ void UnkStruct_020346f0::StartState15Ahead(s32 angle) {
 }
 
 void UnkStruct_020346f0::StartState70WithVelocity(Vec3 *velocity) {
-    func_020b144c(&mUnk_6b0, velocity);
+    CopyVec(&mUnk_6b0, velocity);
     SetState(0x46);
 }
 

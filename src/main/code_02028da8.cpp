@@ -159,7 +159,7 @@ void UnkStruct_02028ee4::func_0202902c(Unk02007048B *a) {
 
 void UnkStruct_02028ee4::func_02028f20(Vec3 *a, s32 b) {
     s32 i;
-    Unk020b2bfc *p = &data_020f44bc->mUnk_04;
+    RandomState *p = &data_020f44bc->mUnk_04;
     if (b > 99) {
         b = 99;
     }
@@ -169,9 +169,9 @@ void UnkStruct_02028ee4::func_02028f20(Vec3 *a, s32 b) {
     mUnk_10.x = a->x;
     mUnk_10.y = a->y;
     mUnk_10.z = a->z;
-    mUnk_1c = func_020b2bd4(p, 0);
-    mUnk_20 = func_020b2bd4(p, 0) + 0x1000;
-    mUnk_24 = func_020b2bd4(p, 0);
+    mUnk_1c = RandomBelow(p, 0);
+    mUnk_20 = RandomBelow(p, 0) + 0x1000;
+    mUnk_24 = RandomBelow(p, 0);
     mUnk_00[0].func_020291e0(b % 10);
     mUnk_00[1].func_020291e0(b / 10);
     mUnk_00[2].func_020291e0(12);
@@ -214,7 +214,7 @@ UnkStruct_02028da8::UnkStruct_02028da8() {
     mUnk_c8 = 0;
     InitFile(&f);
     if (OpenCompressibleFile(&f, "timebonus.dat")) {
-        mUnk_c0 = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+        mUnk_c0 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
         ReadFileData(&f, mUnk_c0, 0);
         DC_FlushRange(mUnk_c0, GetFileDataSize(&f));
         u32 n = GetFileDataSize(&f);
@@ -229,7 +229,7 @@ UnkStruct_02028da8::UnkStruct_02028da8() {
 }
 
 UnkStruct_02028da8::~UnkStruct_02028da8() {
-    func_020b20b0(mUnk_c0);
+    FreeBlock(mUnk_c0);
 }
 
 void UnkStruct_02028da8::func_02028da8(Vec3 *a, s32 b) {

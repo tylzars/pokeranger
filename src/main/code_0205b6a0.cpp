@@ -167,7 +167,7 @@ MapSpecialFgmPoint::MapSpecialFgmPoint(Unk02040018E *a, Unk0205e2d0B *b, s32 c) 
     mUnk_10 = c;
     mUnk_12 = 127;
     mUnk_08 = new MapFgmHandle[mUnk_10];
-    mUnk_0c = (Unk0205e2d0A *) func_020b20e8(mUnk_10 * 0x30);
+    mUnk_0c = (Unk0205e2d0A *) AllocBlock(mUnk_10 * 0x30);
     for (i = 0; i < mUnk_10; i++) {
         Unk0205e2d0B *p;
         mUnk_08[i].func_v8(0);
@@ -193,7 +193,7 @@ MapSpecialFgmPoint::~MapSpecialFgmPoint() {
         mUnk_08[i].func_v4(0);
     }
     delete[] mUnk_08;
-    func_020b20b0(mUnk_0c);
+    FreeBlock(mUnk_0c);
 }
 
 void MapSpecialFgmPoint::func_0205e2bc(s32 a) {
@@ -249,7 +249,7 @@ void MapSpecialFgmPoint::func_0205e140() {
             } else {
                 w.x = mUnk_0c[i].mUnk_00 - v1;
                 w.z = mUnk_0c[i].mUnk_04 - v2;
-                d = func_020b126c(&w);
+                d = GetVecLengthXZ(&w);
             }
             if (d <= mUnk_0c[i].mUnk_08) {
                 v = mUnk_0c[i].mUnk_10;
@@ -289,13 +289,13 @@ MapSpecial::MapSpecial(Unk02040018E *a)
         } else if (t > 0x6488) {
             t -= 0x6488;
         }
-        c = data_020df688[((((t < 0 ? -t : t) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        c = gSinCosTable[((((t < 0 ? -t : t) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         if (t >= 0) {
-            s = data_020df688[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            s = gSinCosTable[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            s = -data_020df688[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            s = -gSinCosTable[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        func_020b1468(&v, -s, 0, -c);
+        SetVec(&v, -s, 0, -c);
         func_v11(&v);
         func_v12((p->mUnk_34 << 9) / 60);
     }
@@ -463,7 +463,7 @@ void MapSpecialDragonWind::func_0205d9c4() {
 
 MapSpecialDragonWind::MapSpecialDragonWind(Unk02040018E *a) : MapSpecial(a) {
     Vec3 v;
-    func_020b1468(&v, 0x1000, 0, 0);
+    SetVec(&v, 0x1000, 0, 0);
     func_v11(&v);
     func_v12(0);
     func_0205d9c4();
@@ -542,7 +542,7 @@ void MapSpecialDragonWind::func_v4() {
                     switch (t) {
                         case 0: {
                             Vec3 v;
-                            func_020b1468(&v, 0, 0, 0x1000);
+                            SetVec(&v, 0, 0, 0x1000);
                             if (mUnk_08->mUnk_1ae0 != 0) {
                                 mUnk_08->mUnk_1ae0->func_v11(&v);
                             }
@@ -550,7 +550,7 @@ void MapSpecialDragonWind::func_v4() {
                         }
                         case 1: {
                             Vec3 v;
-                            func_020b1468(&v, -0x1000, 0, 0);
+                            SetVec(&v, -0x1000, 0, 0);
                             if (mUnk_08->mUnk_1ae0 != 0) {
                                 mUnk_08->mUnk_1ae0->func_v11(&v);
                             }
@@ -558,7 +558,7 @@ void MapSpecialDragonWind::func_v4() {
                         }
                         case 2: {
                             Vec3 v;
-                            func_020b1468(&v, 0, 0, -0x1000);
+                            SetVec(&v, 0, 0, -0x1000);
                             if (mUnk_08->mUnk_1ae0 != 0) {
                                 mUnk_08->mUnk_1ae0->func_v11(&v);
                             }
@@ -591,12 +591,12 @@ void MapSpecialDragonWind::func_v4() {
             x = func_v13()->x;
             t = FX_Atan2(func_v13()->z, x);
             p->mKaze.mAngle = t;
-            p->mKaze.mSin = t >= 0 ? data_020df688[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                                   : -data_020df688[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            p->mKaze.mSin = t >= 0 ? gSinCosTable[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2]
+                                   : -gSinCosTable[(((-t << 16) / 0x6488 & 0xffff) >> 4) * 2];
             if (t < 0) {
                 t = -t;
             }
-            p->mKaze.mCos = data_020df688[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+            p->mKaze.mCos = gSinCosTable[(((t << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         } else {
             if (p->mKazeOn != 0) {
                 SetMapWeatherKaze(p, 0, 0);
@@ -659,19 +659,19 @@ Vec3 MapSpecialDragonWind::func_v10(const Vec3 *a) {
             q.x = mUnk_3c.x;
             q.y = mUnk_3c.y;
             q.z = mUnk_3c.z;
-            func_020b13b4(&q, mUnk_48);
+            ScaleVec(&q, mUnk_48);
             *(Unk02040480A *) &r = *(Unk02040480A *) &q;
             s.x = r.x;
             s.y = r.y;
             s.z = r.z;
-            func_020b13b4(&s, t);
+            ScaleVec(&s, t);
             return s;
         }
     }
     p.x = mUnk_3c.x;
     p.y = mUnk_3c.y;
     p.z = mUnk_3c.z;
-    func_020b13b4(&p, mUnk_48);
+    ScaleVec(&p, mUnk_48);
     return p;
 }
 
@@ -707,7 +707,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Unk02040018E *a, const Unk0205d34cA *
 }
 
 MapSpecialDragonFire::~MapSpecialDragonFire() {
-    func_020b20b0(mUnk_88);
+    FreeBlock(mUnk_88);
 }
 
 void MapSpecialDragonFire::func_v2(Unk0205dbd4A *a) {
@@ -807,7 +807,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
         p.x = a->x;
         p.y = a->y;
         p.z = a->z;
-        func_020b141c(&w, &p);
+        SubtractFromVec(&w, &p);
         m = VEC_Mag(&w);
         if (m < x0) {
             if (m < x4) {
@@ -825,7 +825,7 @@ s32 func_0205d0d4(Vec3 *a, Unk0205d0d4A *b, s32 c, Vec3 *d) {
                 if (q > 0x1000) {
                     q = 0x1000;
                 }
-                func_020b12fc(&w, q * 24);
+                ResizeVec(&w, q * 24);
                 d->x = w.x;
                 d->y = w.y;
                 d->z = w.z;
@@ -860,7 +860,7 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Unk02040018E *a) : MapSpecial
         mUnk_84++;
     }
     Vec3 v = mUnk_08->mUnk_19ec;
-    mUnk_80 = (Unk0205d0d4A *) func_020b20e8(mUnk_84 * 20);
+    mUnk_80 = (Unk0205d0d4A *) AllocBlock(mUnk_84 * 20);
     for (h = 0; h < mUnk_84; h++) {
         mUnk_80[h].mUnk_08 = v.x + (t[h].mUnk_00 << 9);
         mUnk_80[h].mUnk_0c = 0;
@@ -882,7 +882,7 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Unk02040018E *a) : MapSpecial
             q.x = u[0];
             q.y = u[1];
             q.z = u[2];
-            func_020b141c(&p, &q);
+            SubtractFromVec(&p, &q);
             m = VEC_Mag(&p) - 0x1000;
             if (m < mUnk_80[l].mUnk_00 + mUnk_80[j].mUnk_00) {
                 h = m / 2;
@@ -904,7 +904,7 @@ MapSpecialForestSunlight::MapSpecialForestSunlight(Unk02040018E *a) : MapSpecial
 }
 
 MapSpecialForestSunlight::~MapSpecialForestSunlight() {
-    func_020b20b0(mUnk_80);
+    FreeBlock(mUnk_80);
 }
 
 void MapSpecialForestSunlight::func_v4() {
@@ -1316,8 +1316,8 @@ s32 MapSpecialSeaTide::func_0205c3f4(Vec3 *a) {
     for (i = 0; i < mUnk_84; i++) {
         Vec3 d;
         s32 m;
-        func_020b1468(&d, mUnk_80[i].mUnk_00 - a->x, z, mUnk_80[i].mUnk_04 - a->z);
-        m = func_020b126c(&d);
+        SetVec(&d, mUnk_80[i].mUnk_00 - a->x, z, mUnk_80[i].mUnk_04 - a->z);
+        m = GetVecLengthXZ(&d);
         if (m < v1 && m < data_020ddb4c[mUnk_80[i].mUnk_08].mUnk_04) {
             v1 = m;
             v2 = i;
@@ -1332,7 +1332,7 @@ Vec3 MapSpecialSeaTide::func_v22(Vec3 *a) {
     if (i == -1) {
         return *a;
     }
-    func_020b1468(&r, mUnk_80[i].mUnk_00, 0, mUnk_80[i].mUnk_04);
+    SetVec(&r, mUnk_80[i].mUnk_00, 0, mUnk_80[i].mUnk_04);
     return r;
 }
 
@@ -1352,7 +1352,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
     }
     mUnk_84 = n;
     if (mUnk_84 > 0) {
-        mUnk_80 = (Unk0205c1fcA *) func_020b20e8(mUnk_84 * 12);
+        mUnk_80 = (Unk0205c1fcA *) AllocBlock(mUnk_84 * 12);
         k = 0;
         for (j = Unk0205c24cA_0; (u32) j < 1; j = (Unk0205c24cA) (j + 1)) {
             const Unk0205c1fcB *e = &data_020ddb4c[j];
@@ -1372,7 +1372,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
         mUnk_80 = 0;
     }
     if (f != 0 && a->mUnk_1a2b != 0) {
-        mUnk_88 = func_020b2bd4(&data_020f44bc->mUnk_04, 3);
+        mUnk_88 = RandomBelow(&data_020f44bc->mUnk_04, 3);
     } else {
         mUnk_88 = 1;
     }
@@ -1381,7 +1381,7 @@ MapSpecialSeaTide::MapSpecialSeaTide(Unk02040018E *a) {
 
 MapSpecialSeaTide::~MapSpecialSeaTide() {
     if (mUnk_80 != 0) {
-        func_020b20b0(mUnk_80);
+        FreeBlock(mUnk_80);
     }
 }
 
@@ -1417,10 +1417,10 @@ void MapSpecialSeaTide::func_v5() {
         Vec3 z;
         s32 m;
         s32 r;
-        func_020b141c(&u, &w);
+        SubtractFromVec(&u, &w);
         z = b;
-        func_020b141c(&u, &z);
-        m = func_020b126c(&u);
+        SubtractFromVec(&u, &z);
+        m = GetVecLengthXZ(&u);
         if (m < 0x8000) {
             r = 0x1000;
         } else if (m > 0x40000) {
@@ -1646,7 +1646,7 @@ void MapSpecialScroll::func_0205ba44() {
     e.x = d.x;
     e.y = d.y;
     e.z = d.z;
-    func_020b141c(&c, &e);
+    SubtractFromVec(&c, &e);
     SetScrollPathFocus(mUnk_98, &c);
 }
 
@@ -1724,8 +1724,8 @@ void MapSpecialSubmarine::func_v4() {
             v.x = p->x;
             v.y = p->y;
             v.z = p->z;
-            x = func_020b2bb8(&data_020f44bc->mUnk_04, 0x100);
-            y = func_020b2bb8(&data_020f44bc->mUnk_04, 0xc0);
+            x = RandomSigned(&data_020f44bc->mUnk_04, 0x100);
+            y = RandomSigned(&data_020f44bc->mUnk_04, 0xc0);
             v.x += x << 9;
             v.z += y << 9;
             SetEffectHandle(&d, SpawnEffect(&mUnk_08->mUnk_19b0, 0x143, 0, &v, 0, 0, 0xffff, 0, 0, 6));

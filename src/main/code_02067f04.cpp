@@ -35,11 +35,11 @@ static inline s32 func_02067f04_inline5(s32 a, s32 b) {
 }
 
 static inline s16 func_02067f04_inline6(s32 a) {
-    return data_020df688[(a >> 4) * 2];
+    return gSinCosTable[(a >> 4) * 2];
 }
 
 static inline s16 func_02067f04_inline7(s32 a) {
-    return data_020df688[(a >> 4) * 2 + 1];
+    return gSinCosTable[(a >> 4) * 2 + 1];
 }
 
 static inline void func_02067f04_inline8() {
@@ -60,7 +60,7 @@ static inline void func_02067f04_inline11(s32 a) {
 
 void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
     Unk02068fa4_B *params = &effect->mUnk_3c;
-    Unk020b2bfc random(params->mUnk_10);
+    RandomState random(params->mUnk_10);
     u32 texAddress;
     s32 stepZ;
     s32 lowField;
@@ -183,7 +183,7 @@ void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
     func_02067f04_inline10();
     func_02067f04_inline11(1);
     while (length < *(s32 *) &params->mUnk_1c - 0x2000) {
-        roll = func_020b2bd4(&random, 16);
+        roll = RandomBelow(&random, 16);
         stepLength = (roll << 11 >> 4) + 0x1000;
         stepX = func_02067f04_inline5(func_02067f04_inline7(params->mUnk_12), stepLength);
         stepZ = func_02067f04_inline5(func_02067f04_inline6(params->mUnk_12), stepLength);
@@ -195,7 +195,7 @@ void DrawJaggedBeamEffect(Unk02068fa4 *effect) {
         func_02067f04_inline(texS, texT);
         func_02067f04_inline3(jitterX - sideX, jitterZ - sideZ);
         texS -= stepLength << 3;
-        s16 jitter = (gBeamJitterByVariant[params->mUnk_c_0] * func_020b2bb8(&random, 16)) >> 4;
+        s16 jitter = (gBeamJitterByVariant[params->mUnk_c_0] * RandomSigned(&random, 16)) >> 4;
         length += stepLength;
         jitterX = func_02067f04_inline5(jitter, func_02067f04_inline6(params->mUnk_12));
         jitterZ = func_02067f04_inline5(jitter, -func_02067f04_inline7(params->mUnk_12));

@@ -13,7 +13,7 @@ extern "C" void *__cxa_vec_new(u32 count, u32 size, u32 header, void (*construct
     u8 *block;
     u8 *first;
 
-    block = (u8 *) func_020b20e8(count * size + header);
+    block = (u8 *) AllocBlock(count * size + header);
     if (block == NULL) {
         return NULL;
     }
@@ -35,7 +35,7 @@ extern "C" void *__cxa_vec_new(u32 count, u32 size, u32 header, void (*construct
             if (destructor != NULL) {
                 DestroyElementsDownTo(first, element, size, destructor);
             }
-            func_020b20b0(block);
+            FreeBlock(block);
             throw;
         }
     }

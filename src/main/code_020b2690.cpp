@@ -2,19 +2,19 @@
 
 #pragma thumb off
 
-UnkStruct_020b2690 *FindContainingHeap(void *mgr, u32 address, u32 size, UnkStruct_020b2690 *heap) {
-    if (heap->vfunc_24() <= address) {
-        u32 start = heap->vfunc_24();
-        u32 length = heap->vfunc_28();
+HeapView *FindContainingHeap(void *mgr, u32 address, u32 size, HeapView *heap) {
+    if (heap->GetStart() <= address) {
+        u32 start = heap->GetStart();
+        u32 length = heap->GetSize();
         if (address + size <= start + length) {
-            UnkStruct_020b2690 *child = heap->mUnk_18;
+            HeapView *child = heap->mFirstChild;
             if (child != NULL) {
                 do {
-                    UnkStruct_020b2690 *found = FindContainingHeap(mgr, address, size, child);
+                    HeapView *found = FindContainingHeap(mgr, address, size, child);
                     if (found != NULL) {
                         return found;
                     }
-                    child = child->vfunc_10();
+                    child = child->GetNextHeap();
                 } while (child != NULL);
             }
             return heap;
@@ -24,6 +24,6 @@ UnkStruct_020b2690 *FindContainingHeap(void *mgr, u32 address, u32 size, UnkStru
 }
 
 void *AllocFromCurrentHeap(HeapMgr *mgr, u32 size) {
-    UnkStruct_020b2690 *heap = mgr->mUnk_00;
-    return heap->vfunc_34(size);
+    HeapView *heap = mgr->mCurrentHeap;
+    return heap->AllocBytes(size);
 }

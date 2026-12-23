@@ -17,7 +17,7 @@ void UnkStruct_020346f0::SetGroundEffect(int enable) {
         Unk0206a318C f;
         Vec3 *p = vfunc_76();
         Vec3 *q = vfunc_76();
-        func_020b1468(&position, p->x, 0, q->z);
+        SetVec(&position, p->x, 0, q->z);
         if (IsLargeSize() != 0) {
             if (IsEffectAlive(&mGroundEffect) == 0) {
                 SpawnPlainEffect(&d, this, 0xc1, &position, 0, 0, 0xffff);

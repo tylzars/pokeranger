@@ -116,11 +116,11 @@ void LoadDeliveryMissions() {
         CompressibleFile f;
         InitFile(&f);
         if (OpenCompressibleFile(&f, paths.mUnk_00[i])) {
-            u8 *data = (u8 *) func_020b20e8(func_02019ff8_inline2(&f, 1));
+            u8 *data = (u8 *) AllocBlock(func_02019ff8_inline2(&f, 1));
             ReadFileData(&f, data, 0);
             DC_FlushRange(data, GetFileDataSize(&f));
             RegisterDeliveryMission(gGameData, (Unk020155c8 *) data);
-            func_020b20b0(data);
+            FreeBlock(data);
         }
         if (func_02019ff8_inline(&f)) {
             FS_CloseFile(&f);
@@ -2061,11 +2061,11 @@ void Party::CutTrailLoops() {
         TrailPoint *g1 = &mTrail[r7];
         v1 = &g1->mPosition;
         t1 = *v1;
-        func_020b1434(&v8, &t1);
+        AddToVec(&v8, &t1);
         TrailPoint *g2 = &mTrail[v];
         v1 = &g2->mPosition;
         t2 = *v1;
-        func_020b1434(&v8, &t2);
+        AddToVec(&v8, &t2);
         v8.x >>= 1;
         v8.y >>= 1;
         v8.z >>= 1;
@@ -2218,7 +2218,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 c, s32 d, u8 e) {
         Vec3 *q7 = &n7->mPosition;
         v1 = *q7;
         v2 = *position;
-        func_020b141c(&v1, &v2);
+        SubtractFromVec(&v1, &v2);
         moved = VEC_Mag(&v1);
         if (moved < 0x200) {
             return;
@@ -2238,7 +2238,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 c, s32 d, u8 e) {
             } else {
                 v3 = *func_0201676c_inline(n1);
                 v4 = *position;
-                func_020b141c(&v3, &v4);
+                SubtractFromVec(&v3, &v4);
                 moved = VEC_Mag(&v3);
                 addPoint = 0;
             }
@@ -2302,8 +2302,8 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 c, s32 d, u8 e) {
                             v7 = &i->mPosition;
                             v5 = *v7;
                             v6 = *position;
-                            func_020b141c(&v5, &v6);
-                            s32 m = func_020b126c(&v5);
+                            SubtractFromVec(&v5, &v6);
+                            s32 m = GetVecLengthXZ(&v5);
                             if (v11 > m) {
                                 v11 = m;
                                 v10 = r7;
@@ -2366,13 +2366,13 @@ void ResetTrail(Party *party) {
 static inline void func_020162ac_inline(Vec3 *a, const Vec3 &b) {
     Vec3 c;
     c = b;
-    func_020b141c(a, &c);
+    SubtractFromVec(a, &c);
 }
 
 static inline void func_020162ac_inline2(Vec3 *a, const Vec3 &b) {
     Vec3 c;
     c = b;
-    func_020b1434(a, &c);
+    AddToVec(a, &c);
 }
 
 static inline Vec3 *func_020162ac_inline3(Party *a) {
@@ -2406,7 +2406,7 @@ s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 e, u8 f) 
                         Vec3 w;
                         w = *func_0201676c_inline(q);
                         func_020162ac_inline(&w, *func_0201676c_inline(p));
-                        func_020b12fc(&w, r);
+                        ResizeVec(&w, r);
                         func_020162ac_inline2(&w, *func_0201676c_inline(p));
                         *output = w;
                     }
@@ -2441,7 +2441,7 @@ s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 e, u8 f) 
                 Vec3 w;
                 w = *func_0201676c_inline(n);
                 func_020162ac_inline(&w, *func_0201676c_inline(m));
-                func_020b12fc(&w, r7);
+                ResizeVec(&w, r7);
                 func_020162ac_inline2(&w, *func_0201676c_inline(m));
                 *output = w;
             }
@@ -2449,8 +2449,8 @@ s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 e, u8 f) 
                 Vec3 u;
                 u = *func_0201676c_inline(m);
                 func_020162ac_inline(&u, *func_0201676c_inline(n));
-                if (func_020b126c(&u) > 0) {
-                    func_020b12cc(&u);
+                if (GetVecLengthXZ(&u) > 0) {
+                    NormalizeVecXZ(&u);
                     u.x = MUL_FIXED12_ROUNDED(u.x, 0x1000);
                     u.z = MUL_FIXED12_ROUNDED(u.z, 0x1000);
                     member &= 1;
@@ -2646,14 +2646,14 @@ void UpdateTrailTargets(Party *party) {
                     Vec3 *q = &v9->mPosition;
                     v1 = *q;
                     v2 = *p;
-                    func_020b141c(&v1, &v2);
-                    d1 = func_020b126c(&v1);
+                    SubtractFromVec(&v1, &v2);
+                    d1 = GetVecLengthXZ(&v1);
                     q = &m->mPosition;
                     v3 = *q;
-                    func_020b144c(&v1, &v3);
+                    CopyVec(&v1, &v3);
                     v4 = *p;
-                    func_020b141c(&v1, &v4);
-                    s32 d2 = func_020b126c(&v1);
+                    SubtractFromVec(&v1, &v4);
+                    s32 d2 = GetVecLengthXZ(&v1);
                     s32 r2 = e->mKind == PARTY_MEMBER_POKEMON ? v7 : 0;
                     v6 = &v9->mFlags;
                     s32 v11 = *v6 & 2;
@@ -2791,8 +2791,8 @@ s32 func_02015c08(Party *party) {
                 q.x = p->x;
                 q.y = p->y;
                 q.z = p->z;
-                func_020b141c(&w, &q);
-                if (func_020b126c(&w) >= 0x1000) {
+                SubtractFromVec(&w, &q);
+                if (GetVecLengthXZ(&w) >= 0x1000) {
                     if (o->mUnk_464 == 0) {
                         return TRUE;
                     }
@@ -2856,12 +2856,12 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     q.x = p->x;
                     q.y = p->y;
                     q.z = p->z;
-                    func_020b141c(&w, &q);
+                    SubtractFromVec(&w, &q);
                     w.y = 0;
-                    if (func_020b126c(&w) < 0x2000) {
+                    if (GetVecLengthXZ(&w) < 0x2000) {
                         t = 0;
                     } else {
-                        t = func_020b126c(&w) / 30;
+                        t = GetVecLengthXZ(&w) / 30;
                     }
                     func_02002a50(data_020f1884, o, &target, t);
                 }
@@ -3603,7 +3603,7 @@ GameData *GameData::Init() {
     mUnk_7440 = 0;
     mUnk_56e1 = 2;
     InitAndOpenFile(&f, "player/global_csv.dat");
-    mGlobalFile = func_020b20e8(func_020147d4_inline(&f, 1));
+    mGlobalFile = AllocBlock(func_020147d4_inline(&f, 1));
     ReadFileData(&f, mGlobalFile, 0);
     DC_FlushRange(mGlobalFile, GetFileDataSize(&f));
     s = GetFileDataSize(&f);

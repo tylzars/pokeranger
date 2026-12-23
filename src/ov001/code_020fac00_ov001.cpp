@@ -74,11 +74,11 @@ static inline s32 func_ov001_020fe8b8_inline(CompressibleFile *f) {
 }
 
 s16 func_ov001_020fead4(s32 a) {
-    return data_020df688[(((a & 0xffff) >> 4) << 1) + 1];
+    return gSinCosTable[(((a & 0xffff) >> 4) << 1) + 1];
 }
 
 s16 func_ov001_020feabc(s32 a) {
-    return data_020df688[((a & 0xffff) >> 4) << 1];
+    return gSinCosTable[((a & 0xffff) >> 4) << 1];
 }
 
 Unk020fb59cC *Unk020fb59cC::func_ov001_020fea0c(s32 b, const void *c, s32 d, s32 e, const void *f, s32 g) {
@@ -120,7 +120,7 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32
     s32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     n = (u32) (t[b] * (e * (2 << GetHighestBit(d - 1)))) >> 2;
     InitAndOpenFile(&f1, c);
-    p = func_020b20e8(((GetFileDataSize(&f1) >> 2) + 1) << 2);
+    p = AllocBlock(((GetFileDataSize(&f1) >> 2) + 1) << 2);
     ReadFileData(&f1, p, 0);
     DC_FlushRange(p, GetFileDataSize(&f1));
     GX_BeginLoadTex();
@@ -128,20 +128,20 @@ Unk020fb59cC *Unk020fb59cC::func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32
     GX_EndLoadTex();
     if (f != 0) {
         InitAndOpenFile(&f2, f);
-        q = func_020b20e8(((GetFileDataSize(&f2) >> 2) + 1) << 2);
+        q = AllocBlock(((GetFileDataSize(&f2) >> 2) + 1) << 2);
         ReadFileData(&f2, q, 0);
         DC_FlushRange(q, GetFileDataSize(&f2));
         GX_BeginLoadTexPltt();
         LoadTexPltt(q, data_ov001_020ff620->mUnk_04, g);
         EndLoadTexPltt();
         data_ov001_020ff620->mUnk_04 += g;
-        func_020b20b0(q);
+        FreeBlock(q);
         if (func_ov001_020fe8b8_inline(&f2) != 0) {
             FS_CloseFile(&f2);
         }
     }
     data_ov001_020ff620->mUnk_00 += n;
-    func_020b20b0(p);
+    FreeBlock(p);
     if (func_ov001_020fe8b8_inline(&f1) != 0) {
         FS_CloseFile(&f1);
     }
@@ -262,16 +262,16 @@ void func_ov001_020fe460(Unk020fb59cC *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32
     reg_G3_VTX_XY = x1 | y2;
 }
 
-static inline s32 func_ov001_020fe120_inline(Unk020b2bfc *r, u32 n) {
+static inline s32 func_ov001_020fe120_inline(RandomState *r, u32 n) {
     u32 a;
-    r->mUnk_04 *= 0x5d588b65;
-    a = r->mUnk_04;
-    r->mUnk_04 *= 0x5d588b65;
-    return ((u64) ((a & 0xffff0000) | (r->mUnk_04 >> 16)) * n) >> 32;
+    r->mValue *= RANDOM_MULTIPLIER;
+    a = r->mValue;
+    r->mValue *= RANDOM_MULTIPLIER;
+    return ((u64) ((a & 0xffff0000) | (r->mValue >> 16)) * n) >> 32;
 }
 
 void Unk020fb6ccB::func_ov001_020fe120(s32 b) {
-    Unk020b2bfc r;
+    RandomState r;
     s32 q;
     s32 n;
     s32 k;
@@ -293,13 +293,13 @@ void Unk020fb6ccB::func_ov001_020fe120(s32 b) {
     i = func_ov001_020fe050_inline(y, data_ov001_020fef00);
     z = x / 50;
     for (; i <= z; i++) {
-        r.mUnk_00 = i * 130 + 0x10e1;
-        r.mUnk_04 = i * 130 + 0x10e1;
+        r.mSeed = i * 130 + 0x10e1;
+        r.mValue = i * 130 + 0x10e1;
         __clear(&p, 12);
         n = func_ov001_020fe120_inline(&r, 0x10000);
         u.x = func_ov001_020fead4(n);
         u.y = func_ov001_020feabc(n);
-        u.z = func_020b2bd4(&r, 0x1000) - 0x800;
+        u.z = RandomBelow(&r, 0x1000) - 0x800;
         VEC_Normalize(&u, &u);
         v.y = 0;
         v.x = 0;
@@ -315,7 +315,7 @@ void Unk020fb6ccB::func_ov001_020fe120(s32 b) {
         } else {
             n = 0x1000;
         }
-        k = func_020b2bd4(&r, 4);
+        k = RandomBelow(&r, 4);
         func_ov001_020fe050(k, p.x, p.y, p.z / 32, n);
     }
     G3X_InitMtxStack();
@@ -408,7 +408,7 @@ void Back2::func_ov001_020fdd6c(s32 b) {
 }
 
 void Land2::func_v0(u32 b) {
-    Unk020b2bfc r;
+    RandomState r;
     s32 q;
     s32 n;
     s32 k;
@@ -430,12 +430,12 @@ void Land2::func_v0(u32 b) {
     func_ov001_020fda34(this, &mUnk_e0, 0xf, 0xa, 0x1000 - (func_ov001_020fead4(b * 0x1388) + 0x1000) / 4);
     func_ov001_020fda34(this, &mUnk_e0, 0xf0, 0xf, 0x1000 - (func_ov001_020fead4(b * 0xfa0) + 0x1000) / 4);
     s = b * 4;
-    r.mUnk_00 = 1;
-    r.mUnk_04 = 1;
+    r.mSeed = 1;
+    r.mValue = 1;
     for (i = 0; i < 12; i++) {
-        s32 x = func_020b2bd4(&r, 3);
-        s32 y = func_020b2bd4(&r, 0x6000);
-        s32 z = func_020b2bd4(&r, 0x8000);
+        s32 x = RandomBelow(&r, 3);
+        s32 y = RandomBelow(&r, 0x6000);
+        s32 z = RandomBelow(&r, 0x8000);
         func_ov001_020fd84c(x, y - 0x3000, (s + z) & 0xfff);
     }
     d = b * 0x30;
@@ -527,7 +527,7 @@ void Sea2::func_v0(u32 b) {
     s32 j;
     u32 m;
     u32 b6;
-    Unk020b2bfc r;
+    RandomState r;
     func_ov001_020fd744_inline(&mUnk_7c, 0xf0000);
     reg_G3_POLYGON_ATTR = 0x021f00d0;
     z1 = 0;
@@ -556,8 +556,8 @@ void Sea2::func_v0(u32 b) {
     reg_G3_BEGIN_VTXS = 1;
     mUnk_90.func_ov001_020fe7d4(0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
-    r.mUnk_00 = 13;
-    r.mUnk_04 = 13;
+    r.mSeed = 13;
+    r.mValue = 13;
     s56 = b * 16;
     c1 = func_ov001_020fead4(s56);
     func_ov001_020fcf98(0, c1 * 2, -func_ov001_020feabc(s56) / 2, -2, 0x1000, 0x4000);
@@ -572,23 +572,23 @@ void Sea2::func_v0(u32 b) {
     reg_G3_POLYGON_ATTR = 0x021f00c0;
     k = 0;
     while (k < 32) {
-        b6 = (s28 + func_020b2bd4(&r, 0x8000)) & 0xfff;
+        b6 = (s28 + RandomBelow(&r, 0x8000)) & 0xfff;
         t1 = func_ov001_020fe120_inline(&r, 0x1f4000);
         s60 = b6 * 500;
         t5 = t1 + func_ov001_020fead4(s60) * 2;
         t2 = func_ov001_020fe120_inline(&r, 0x1f4000);
         t6 = t2 + func_ov001_020feabc(s60) * 2;
-        func_ov001_020fd128(t5, t6, b6, 0x1000 - func_020b2bd4(&r, 0x800));
+        func_ov001_020fd128(t5, t6, b6, 0x1000 - RandomBelow(&r, 0x800));
         n = 0;
         s40 = b6 * 800;
-        for (; n < func_020b2bd4(&r, 4); n++) {
+        for (; n < RandomBelow(&r, 4); n++) {
             t1 = func_ov001_020fe120_inline(&r, 0x40);
             t2 = func_ov001_020fe120_inline(&r, 0x40000);
             t3 = func_ov001_020fe120_inline(&r, 0x40000);
             c1 = func_ov001_020fead4(s40);
             c2 = func_ov001_020feabc(s40);
             func_ov001_020fd128(t5 + t3 - 0x20000 + c1 * 5, t6 + t2 - 0x20000 + c2 * 5, b6 + t1 - 32,
-                                (0x1000 - func_020b2bd4(&r, 0x800)) >> 2);
+                                (0x1000 - RandomBelow(&r, 0x800)) >> 2);
         }
         k++;
     }
@@ -1080,12 +1080,12 @@ UnkStruct_020fb6cc::UnkStruct_020fb6cc()
     G3X_SetClearColor(0, 31, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     mUnk_00 = new Unk020fb6ccB;
-    mUnk_04 = (Back2 *) func_020b20e8(sizeof(Forest2));
+    mUnk_04 = (Back2 *) AllocBlock(sizeof(Forest2));
     new (mUnk_04) Land2;
 }
 
 UnkStruct_020fb6cc::~UnkStruct_020fb6cc() {
-    func_020b20b0(mUnk_04);
+    FreeBlock(mUnk_04);
     delete mUnk_00;
     QueueCall(gCallQueue, 30);
     QueueCall(gCallQueue, 31);

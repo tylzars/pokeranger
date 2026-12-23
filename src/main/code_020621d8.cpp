@@ -164,7 +164,7 @@ inline HSN::HeapExpBase::~HeapExpBase() {}
 inline HSN::HeapExp::~HeapExp() {}
 
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
-    : std::auto_ptr<u8>(static_cast<u8 *>(func_020b20e8(a))), HeapExp((u32 *) get(), a) {}
+    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
 
 Unk02063384::Unk02063384()
     : mUnk_000(0xf00), mUnk_038(0), mUnk_03c(0), mUnk_040(0), mUnk_044(0), mUnk_048(0), mUnk_04c(0), mUnk_050(0),
@@ -192,10 +192,10 @@ inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
 Unk02063384::~Unk02063384() {
     func_02062d9c(this);
-    func_020b20b0(mUnk_054);
-    func_020b20b0(mUnk_050);
-    func_020b20b0(mUnk_04c);
-    func_020b20b0(mUnk_048);
+    FreeBlock(mUnk_054);
+    FreeBlock(mUnk_050);
+    FreeBlock(mUnk_04c);
+    FreeBlock(mUnk_048);
 }
 
 void func_02063534(Unk02063384 *a) {
@@ -204,26 +204,26 @@ void func_02063534(Unk02063384 *a) {
     InitFile(&f);
     ClearDataFile(&g);
     OpenCompressibleFile(&f, "menu/base.dat");
-    a->mUnk_048 = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    a->mUnk_048 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
     ReadFileData(&f, a->mUnk_048, 0);
     DC_FlushRange(a->mUnk_048, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_048, GetFileDataSize(&f));
     a->mUnk_038 = (s32) GetDataFileEntry(&g, 0);
     OpenCompressibleFile(&f, "menu/disk.dat");
-    a->mUnk_04c = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    a->mUnk_04c = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
     ReadFileData(&f, a->mUnk_04c, 0);
     DC_FlushRange(a->mUnk_04c, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_04c, GetFileDataSize(&f));
     a->mUnk_03c = (s32) GetDataFileEntry(&g, 0);
     OpenCompressibleFile(&f, "menu/point.dat");
-    a->mUnk_050 = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    a->mUnk_050 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
     ReadFileData(&f, a->mUnk_050, 0);
     DC_FlushRange(a->mUnk_050, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_050, GetFileDataSize(&f));
     a->mUnk_040 = (Unk02063534B *) GetDataFileEntry(&g, 0);
     a->mUnk_040->mUnk_0c->mUnk_04 = 0x60;
     OpenCompressibleFile(&f, "menu/boost.dat");
-    a->mUnk_054 = func_020b20e8(((GetFileDataSize(&f) >> 2) + 1) << 2);
+    a->mUnk_054 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
     ReadFileData(&f, a->mUnk_054, 0);
     DC_FlushRange(a->mUnk_054, GetFileDataSize(&f));
     LoadDataFileData(&g, a->mUnk_054, GetFileDataSize(&f));
@@ -343,7 +343,7 @@ void func_02063260(Unk02063384 *a) {
 }
 
 struct Unk02062ea0A {
-    UnkStruct_020b2690 *v;
+    HeapView *v;
     Unk02062ea0A() {}
     ~Unk02062ea0A() {}
 };
@@ -369,9 +369,9 @@ static signed char data_020e7d3c[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4
 
 void func_02062ea0(Unk02063384 *a) {
     Unk02062ea0A c;
-    UnkStruct_020b2690 *b = (UnkStruct_020b2690 *) a;
-    c.v = func_0200140c(&data_020f1864->mUnk_00, &b);
-    UnkStruct_020b2690 *d;
+    HeapView *b = (HeapView *) a;
+    c.v = func_0200140c(&data_020f1864->mCurrentHeap, &b);
+    HeapView *d;
     u32 i;
     if (a->mUnk_0b0[0] == 0) {
         a->mUnk_0b0[0] = new InfoHpGaugeObj(0);
@@ -449,7 +449,7 @@ void func_02062ea0(Unk02063384 *a) {
         func_02029f5c(a->mUnk_070, 1);
     }
     d = c.v;
-    func_0200140c(&data_020f1864->mUnk_00, &d);
+    func_0200140c(&data_020f1864->mCurrentHeap, &d);
 }
 
 void func_02062d9c(Unk02063384 *a) {

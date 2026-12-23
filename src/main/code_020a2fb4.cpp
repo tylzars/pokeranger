@@ -323,8 +323,8 @@ s32 ScriptThread::func_020a3224(s32) {
         b.x = q->x;
         b.y = q->y;
         b.z = q->z;
-        func_020b141c(&b, &a);
-        func_020b132c(&b);
+        SubtractFromVec(&b, &a);
+        NormalizeVec(&b);
         o->vfunc_134(FX_Atan2(-b.x, -b.z));
         o->mUnk_418 = o->mUnk_418 | 2;
     }
@@ -348,15 +348,15 @@ s32 ScriptThread::func_020a30e8(s32) {
         __clear(&v, 12);
         s32 c;
         if (a >= 0) {
-            c = data_020df688[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            c = -data_020df688[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         v.x = -c;
         if (a < 0) {
             a = -a;
         }
-        v.z = -data_020df688[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        v.z = -gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);
@@ -374,15 +374,15 @@ s32 ScriptThread::func_020a2fb4(s32) {
         __clear(&v, 12);
         s32 c;
         if (a >= 0) {
-            c = data_020df688[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            c = gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            c = -data_020df688[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            c = -gSinCosTable[(((-a << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         v.x = -c;
         if (a < 0) {
             a = -a;
         }
-        v.z = -data_020df688[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+        v.z = -gSinCosTable[(((a << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
         Vec3 w = *o->vfunc_130();
         w.x = w.x + (s32) (((s64) v.x * 0x2000 + 0x800) >> 12);
         w.z = w.z + (s32) (((s64) v.z * 0x2000 + 0x800) >> 12);

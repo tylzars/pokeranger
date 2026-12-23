@@ -12,7 +12,7 @@ class MessageBitmap;
 
 struct PixelByte {
     static void *operator new[](unsigned long a) {
-        return func_020b20e8(a);
+        return AllocBlock(a);
     }
     /* 00 */ u8 mValue;
 };

@@ -5,7 +5,7 @@
 
 Unk020646a0 *DestroyDataFile(Unk020646a0 *node) {
     if (node->mData != NULL) {
-        func_020b20b0(node->mData);
+        FreeBlock(node->mData);
     }
     return node;
 }

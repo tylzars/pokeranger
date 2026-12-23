@@ -133,7 +133,7 @@ Item::Item(Unk02040018R *b, Unk02003260C *c, Unk02003260A *d) : Character((Unk02
         mUnk_87 = mUnk_498->mUnk_04;
     }
     mUnk_3dc = 0x3244;
-    func_020b1468(&v, 0x10000, 0x10000, 0x1000);
+    SetVec(&v, 0x10000, 0x10000, 0x1000);
     mUnk_70 = v.x;
     mUnk_74 = v.y;
     mUnk_78 = v.z;
@@ -261,13 +261,13 @@ void Item::func_020023b8() {
                 w.x = p->x;
                 w.y = p->y;
                 w.z = p->z;
-                func_020b141c(&v, &w);
-                func_020b1344(&v, 0x2000);
+                SubtractFromVec(&v, &w);
+                DivideVec(&v, 0x2000);
                 p = vfunc_08();
                 x.x = p->x;
                 x.y = p->y;
                 x.z = p->z;
-                func_020b1434(&v, &x);
+                AddToVec(&v, &x);
                 func_02002474(&v);
             } else {
                 mUnk_418 |= 4;
@@ -288,13 +288,13 @@ void Item::func_020023b8() {
                 y.x = p->x;
                 y.y = p->y;
                 y.z = p->z;
-                func_020b141c(&u, &y);
-                func_020b1344(&u, e);
+                SubtractFromVec(&u, &y);
+                DivideVec(&u, e);
                 p = vfunc_08();
                 z.x = p->x;
                 z.y = p->y;
                 z.z = p->z;
-                func_020b1434(&u, &z);
+                AddToVec(&u, &z);
                 func_02002474(&u);
             } else {
                 mUnk_490 = 4;
@@ -621,8 +621,8 @@ void func_020af688(Unk020af558A *a) {
                 d = 30 - c;
                 s += ((u32) (d * d) << 20) >> 16;
                 x = (s >> 4) << 1;
-                v.x += MUL_FIXED12_ROUNDED_S64(data_020df688[x], ((s64) (d * d * 0x40 + 0x8000)));
-                v.z -= MUL_FIXED12_ROUNDED_S64(data_020df688[x + 1], ((s64) (d * d * 0x40 + 0x8000)));
+                v.x += MUL_FIXED12_ROUNDED_S64(gSinCosTable[x], ((s64) (d * d * 0x40 + 0x8000)));
+                v.z -= MUL_FIXED12_ROUNDED_S64(gSinCosTable[x + 1], ((s64) (d * d * 0x40 + 0x8000)));
                 p2 = (u16) ((c * 30) / 30);
                 p3 = ((u32) d << 27) >> 16;
                 a->mUnk_c0 = a->mUnk_b8 + 1;
@@ -633,26 +633,26 @@ void func_020af688(Unk020af558A *a) {
                 k = a->mUnk_c0;
                 if ((u32) c < k + 50) {
                     x = (s >> 4) << 1;
-                    v.x += (s32) ((((s64) data_020df688[x] << 15) + 0x800) >> 12);
-                    v.z -= (s32) ((((s64) data_020df688[x + 1] << 15) + 0x800) >> 12);
+                    v.x += (s32) ((((s64) gSinCosTable[x] << 15) + 0x800) >> 12);
+                    v.z -= (s32) ((((s64) gSinCosTable[x + 1] << 15) + 0x800) >> 12);
                     p3 = 0;
                 } else {
                     h = k;
                     h += 60;
                     if ((u32) c < h) {
                         x = (s >> 4) << 1;
-                        v.x += (s32) ((((s64) data_020df688[x] << 15) + 0x800) >> 12);
-                        v.z -= (s32) ((((s64) data_020df688[x + 1] << 15) + 0x800) >> 12);
+                        v.x += (s32) ((((s64) gSinCosTable[x] << 15) + 0x800) >> 12);
+                        v.z -= (s32) ((((s64) gSinCosTable[x + 1] << 15) + 0x800) >> 12);
                         g = (u16) ((((s32) h - c) << 15) / 10);
                         g = g >> 4;
                         p1 = 0x1000;
-                        p1 += data_020df688[g * 2];
+                        p1 += gSinCosTable[g * 2];
                         p3 = (u16) (p3 - 0x800);
                     } else if ((u32) c < k + 100) {
                         n = (k + 100) - c;
                         x = (s >> 4) << 1;
-                        v.x += (s32) ((((s64) data_020df688[x] << 15) + 0x800) >> 12);
-                        v.z -= (s32) ((((s64) data_020df688[x + 1] << 15) + 0x800) >> 12);
+                        v.x += (s32) ((((s64) gSinCosTable[x] << 15) + 0x800) >> 12);
+                        v.z -= (s32) ((((s64) gSinCosTable[x + 1] << 15) + 0x800) >> 12);
                         b = 40 - n;
                         v.x = (v.x * n + v1 * b) / 40;
                         v.z = (v.z * n + (v2 - 0x1000) * b) / 40;

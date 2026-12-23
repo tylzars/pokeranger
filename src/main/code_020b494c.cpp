@@ -32,9 +32,9 @@ s32 HSN::Camera::func_v0() {
 }
 
 HSN::CameraStd::CameraStd() {
-    func_020b1468(&mUnk_04, 0, 0, 0);
-    func_020b1468(&mUnk_10, 0, 0, 0x1000);
-    func_020b1468(&mUnk_1c, 0, 0x1000, 0);
+    SetVec(&mUnk_04, 0, 0, 0);
+    SetVec(&mUnk_10, 0, 0, 0x1000);
+    SetVec(&mUnk_1c, 0, 0x1000, 0);
     mUnk_28 = 0x1000;
     mUnk_2c = 0x190000;
     mUnk_40 = 0;
@@ -136,7 +136,7 @@ void LoadOrthoProjection(HSN::CameraStd *camera, s32 top, s32 bottom, s32 left, 
 void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position) {
     Vec3 copy;
     copy = *position;
-    func_020b144c(&camera->mUnk_04, &copy);
+    CopyVec(&camera->mUnk_04, &copy);
 }
 
 void OnUserException(ExceptionContext *context) {

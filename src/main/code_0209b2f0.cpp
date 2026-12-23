@@ -435,7 +435,7 @@ s32 ScriptThread::func_0209c18c(s32) {
             mUnk_34[++mStackTop] = n;
             break;
         case 3: {
-            u8 *t2 = (u8 *) func_020b20e8(214);
+            u8 *t2 = (u8 *) AllocBlock(214);
             func_020d342c(t2, n, 214);
             for (i = 0; i < 214; i++) {
                 s32 f = r6->mUnk_1a38 != 0 ? ((r6->mUnk_1a38[i] & 1) > 0 ? 1 : 0) : 0;
@@ -905,7 +905,7 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
             }
             InitFile(&f);
             if (OpenCompressibleFile(&f, r4)) {
-                a->mScriptData = func_020b20e8((GetFileDataSize(&f) + 4) >> 2 << 2);
+                a->mScriptData = AllocBlock((GetFileDataSize(&f) + 4) >> 2 << 2);
                 ReadFileData(&f, a->mScriptData, 0);
                 DC_FlushRange(a->mScriptData, GetFileDataSize(&f));
                 n = GetFileDataSize(&f);
@@ -916,7 +916,7 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
                 a->mScriptCount = *(s32 *) a->mScripts;
             }
             if (OpenCompressibleFile(&f, r6)) {
-                a->mParamData = func_020b20e8((GetFileDataSize(&f) + 4) >> 2 << 2);
+                a->mParamData = AllocBlock((GetFileDataSize(&f) + 4) >> 2 << 2);
                 ReadFileData(&f, a->mParamData, 0);
                 DC_FlushRange(a->mParamData, GetFileDataSize(&f));
                 n = GetFileDataSize(&f);
@@ -968,10 +968,10 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
 ScriptMgr *func_0209b3c8(ScriptMgr *a) {
     ScriptThread *p;
     if (a->mParamData != 0) {
-        func_020b20b0(a->mParamData);
+        FreeBlock(a->mParamData);
     }
     if (a->mScriptData != 0) {
-        func_020b20b0(a->mScriptData);
+        FreeBlock(a->mScriptData);
     }
     while (a->mFirst != 0) {
         p = (ScriptThread *) RemoveLastListNode(a, a);

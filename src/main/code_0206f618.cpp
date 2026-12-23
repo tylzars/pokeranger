@@ -129,9 +129,9 @@ void SetSequenceVelocity(EffectSequence *sequence, u8 *command) {
 void SetSequenceEffectAngle(EffectSequence *sequence, u8 *command, Unk020519ccH *system) {
     s32 angle = (s8) command[1] << 1;
     if ((s8) command[2] != 0) {
-        angle += func_020b2bb8(system->mUnk_0020, (s8) command[2]) << 1;
+        angle += RandomSigned(system->mUnk_0020, (s8) command[2]) << 1;
     }
-    if (func_020b2bd4(system->mUnk_0020, 2) != 0) {
+    if (RandomBelow(system->mUnk_0020, 2) != 0) {
         angle = -angle;
     }
     sequence->mEffectAngle = angle;

@@ -59,7 +59,7 @@ typedef struct Unk0206a944 {
     /* 1a */ u16 mEmitterCount;
     /* 1c */ u8 pad_1c[2];
     /* 1e */ u16 mFreeCount;
-    /* 20 */ Unk020b2bfc *mRandom;
+    /* 20 */ RandomState *mRandom;
     /* 24 */ u8 pad_24[4];
     /* 28 */ EffectFileCache *mFileCache;
 } Unk0206a944;

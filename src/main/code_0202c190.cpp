@@ -23,7 +23,7 @@ Bg::Bg(u16 flags) {
 
 Bg::~Bg() {
     if ((mFlags & BG_FLAG_EXTERNAL_SCREEN_MAP) == 0 && mScreenMap != NULL) {
-        func_020b20b0(mScreenMap);
+        FreeBlock(mScreenMap);
     }
     if (mPaletteBlock != NULL) {
         FreeRangeBlock(gRangeAllocator, mPaletteBlock);

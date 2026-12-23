@@ -16,7 +16,7 @@ static inline s32 IsCompressibleFileOpen(CompressibleFile *file) {
 }
 
 static inline void *AllocPathBuffer(u32 count, u32 unit) {
-    return func_020b20e8(count * unit);
+    return AllocBlock(count * unit);
 }
 
 u32 OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
@@ -51,6 +51,6 @@ u32 OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
         }
         isOpened = FS_OpenFile(file, fullPath);
     }
-    func_020b20b0(fullPath);
+    FreeBlock(fullPath);
     return isOpened != 0 ? 1 : 0;
 }

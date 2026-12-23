@@ -140,7 +140,7 @@ HSN::Initialize::Initialize(Unk02000b88B *a) {
     data_020f1870 = mUnk_04;
     SetExceptionHandlerPointer((s32) &mUnk_1c);
     data_020f186c = &mUnk_20;
-    func_020b2e34(&mUnk_24);
+    InitCardBackup(&mUnk_24);
     func_020b0d20();
     if (a->mUnk_04 != -1) {
         SetGxDmaChannel(a->mUnk_04);
@@ -153,11 +153,11 @@ HSN::Initialize::Initialize(Unk02000b88B *a) {
 void HSN::Initialize::func_020b0d20() {
     func_020b0e14();
     func_020b0dc0();
-    func_020b10c0(&mUnk_20);
+    InitVBlankIntr(&mUnk_20);
     InstallExceptionHandler(&mUnk_1c);
     u32 l = OS_GetLockID();
     mUnk_34 = l;
-    func_020b2e10(&mUnk_24);
+    SetupCardBackup(&mUnk_24);
 }
 
 static inline s32 func_020b0ce0_inline(const Unk02000b88B *a) {

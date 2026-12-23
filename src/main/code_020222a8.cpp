@@ -114,7 +114,7 @@ void func_020222a8(CaptureLine *a) {
                 e->func_02044064() == 0) {
                 v1[n] = e;
                 n++;
-                e->func_02044148(func_020b2bd4(&data_020f44bc->mUnk_04, h));
+                e->func_02044148(RandomBelow(&data_020f44bc->mUnk_04, h));
                 if (a->mUnk_4da8 != 0) {
                     if (e->func_02043f8c() == 0) {
                         f = o;

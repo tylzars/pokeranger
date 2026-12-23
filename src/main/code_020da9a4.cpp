@@ -14,7 +14,7 @@ extern "C" void __cxa_vec_delete(void *array, u32 size, u32 header, void (*destr
     if (destructor != NULL) {
         DestroyArrayElements(array, ((u32 *) array)[-1], size, destructor);
     }
-    func_020b20b0((u8 *) array - header);
+    FreeBlock((u8 *) array - header);
 }
 
 void DefaultTerminateHandler(void) {

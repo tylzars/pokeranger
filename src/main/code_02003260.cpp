@@ -141,7 +141,7 @@ CharacterMgr::CharacterMgr(u32 b) {
     __cxa_vec_ctor((u8 *) mUnk_94, 5, 12, (void (*)(void *)) ConstructTextureVram,
                    (void (*)(void *)) DestructTextureVram);
     data_020f1884 = this;
-    mUnk_08 = (Unk02003260A *) func_020b20e8(mUnk_04 * 0x920);
+    mUnk_08 = (Unk02003260A *) AllocBlock(mUnk_04 * 0x920);
     q = mUnk_08;
     e = 0;
     for (i = 0; i < mUnk_04; i++) {
@@ -154,7 +154,7 @@ CharacterMgr::CharacterMgr(u32 b) {
     mUnk_10 = (Unk02003260G *) __cxa_vec_new(mUnk_04, 8, 0, (void (*)(void *)) func_02003ca0, 0);
     mUnk_14 = (Unk02003260G *) __cxa_vec_new(8, 8, 0, (void (*)(void *)) func_02003ca0, 0);
     mUnk_18 = 0;
-    mUnk_0c = (Unk02003260B *) func_020b20e8(mUnk_04 * 0x74);
+    mUnk_0c = (Unk02003260B *) AllocBlock(mUnk_04 * 0x74);
     s = mUnk_0c;
     for (j = 0; j < mUnk_04; j++) {
         r = s + j;
@@ -170,10 +170,10 @@ CharacterMgr::CharacterMgr(u32 b) {
 
 CharacterMgr::~CharacterMgr() {
     data_020f1884 = 0;
-    func_020b20b0(mUnk_08);
-    func_020b20b0(mUnk_14);
-    func_020b20b0(mUnk_10);
-    func_020b20b0(mUnk_0c);
+    FreeBlock(mUnk_08);
+    FreeBlock(mUnk_14);
+    FreeBlock(mUnk_10);
+    FreeBlock(mUnk_0c);
     __cxa_vec_cleanup((u8 *) mUnk_94, 5, 12, (void (*)(void *)) DestructTextureVram);
     __cxa_vec_cleanup((u8 *) mUnk_30, 5, 20, func_02003a78);
 }
@@ -230,7 +230,7 @@ static inline s32 func_020038c8_inline(Unk02003260A *a, UnkStruct_02053f40 *b) {
     v.y = 0;
     const Vec3 &u = func_02053e88(b);
     w = u;
-    func_020b141c(&v, &w);
+    SubtractFromVec(&v, &w);
     if ((v.x < 0 ? -v.x : v.x) < 0x1f400 && (v.z < 0 ? -v.z : v.z) < 0x1f400) {
         return 1;
     }
@@ -528,7 +528,7 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
                 Vec3 w;
                 v = *GetCharacterHandlePosition(p);
                 w = *c;
-                func_020b141c(&v, &w);
+                SubtractFromVec(&v, &w);
                 if (VEC_Mag(&v) < v2) {
                     return i;
                 }
@@ -542,7 +542,7 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
                 Vec3 w;
                 v = *q->vfunc_130();
                 w = *c;
-                func_020b141c(&v, &w);
+                SubtractFromVec(&v, &w);
                 if (VEC_Mag(&v) < v2) {
                     return func_02003810(a, q);
                 }
@@ -562,7 +562,7 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
                 Vec3 w;
                 v = *GetCharacterHandlePosition(p);
                 w = *c;
-                func_020b141c(&v, &w);
+                SubtractFromVec(&v, &w);
                 if (VEC_Mag(&v) < v2) {
                     return i;
                 }
@@ -576,7 +576,7 @@ s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d) {
                 Vec3 w;
                 v = *q->vfunc_130();
                 w = *c;
-                func_020b141c(&v, &w);
+                SubtractFromVec(&v, &w);
                 if (VEC_Mag(&v) < v2) {
                     return func_02003810(a, q);
                 }

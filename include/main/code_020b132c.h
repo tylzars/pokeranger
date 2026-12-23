@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-Vec3 *func_020b132c(Vec3 *vec);
-Vec3 *func_020b1344(Vec3 *vec, s32 divisor);
-Vec3 *func_020b13b4(Vec3 *a, s32 b);
-Vec3 *func_020b141c(Vec3 *a, Vec3 *b);
-Vec3 *func_020b1434(Vec3 *a, Vec3 *b);
-Vec3 *func_020b144c(Vec3 *vec, Vec3 *source);
-void func_020b1468(Vec3 *a, s32 b, s32 c, s32 d);
+Vec3 *NormalizeVec(Vec3 *vec);
+Vec3 *DivideVec(Vec3 *vec, s32 divisor);
+Vec3 *ScaleVec(Vec3 *vec, s32 scale);
+Vec3 *SubtractFromVec(Vec3 *vec, Vec3 *other);
+Vec3 *AddToVec(Vec3 *vec, Vec3 *other);
+Vec3 *CopyVec(Vec3 *vec, Vec3 *source);
+void SetVec(Vec3 *vec, s32 x, s32 y, s32 z);

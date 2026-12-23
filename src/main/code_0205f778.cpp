@@ -67,7 +67,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
     s32 count;
     s32 j;
     HeapByteSwap swap;
-    UnkStruct_020b2690 *heap;
+    HeapView *heap;
 
     if ((size & 3) != 0) {
         size += 4 - (size & 3);
@@ -92,22 +92,22 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
         if (slot == -1) {
             return 0;
         }
-        func_020b20b0(set->mFiles[slot].mData);
+        FreeBlock(set->mFiles[slot].mData);
     } else {
         slot = count;
         set->mFileCount++;
     }
     swap.mSecondByte = 0;
-    heap = data_020f1864->mUnk_00;
+    heap = data_020f1864->mCurrentHeap;
     swap.mHeap = heap;
     swap.mFirstByte = 4;
-    swap.mOldFirstByte = ExchangeFirstByte(&heap->mUnk_20, &swap.mFirstByte);
-    swap.mOldSecondByte = ExchangeSecondByte(&heap->mUnk_22, &swap.mSecondByte);
+    swap.mOldFirstByte = ExchangeFirstByte(&heap->mAlignment, &swap.mFirstByte);
+    swap.mOldSecondByte = ExchangeSecondByte(&heap->mAllocFromLow, &swap.mSecondByte);
     set->mFiles[slot].mName = name;
     set->mFiles[slot].mTimer = 20;
-    set->mFiles[slot].mData = func_020b20e8(size);
-    swap.mHeap->mUnk_22 = swap.mOldSecondByte;
-    swap.mHeap->mUnk_20 = swap.mOldFirstByte;
+    set->mFiles[slot].mData = AllocBlock(size);
+    swap.mHeap->mAllocFromLow = swap.mOldSecondByte;
+    swap.mHeap->mAlignment = swap.mOldFirstByte;
     return set->mFiles[slot].mData;
 }
 
@@ -122,7 +122,7 @@ void UpdateWipeFileBuffers(MapWeatherSet *set) {
     }
     for (j = 0; j < set->mFileCount; j++) {
         if (set->mFiles[j].mTimer == 0) {
-            func_020b20b0(set->mFiles[j].mData);
+            FreeBlock(set->mFiles[j].mData);
             while (j < set->mFileCount - 1) {
                 set->mFiles[j].mName = set->mFiles[j + 1].mName;
                 set->mFiles[j].mData = set->mFiles[j + 1].mData;
@@ -178,16 +178,16 @@ MapWeatherKomorebi *InitMapWeatherKomorebi(MapWeatherKomorebi *komorebi, Map *ma
 
     komorebi->mMap = map;
     ConstructTextureVram(&komorebi->mKomorebiDat);
-    komorebi->mRandom.mUnk_00 = 7;
-    komorebi->mRandom.mUnk_04 = 7;
+    komorebi->mRandom.mSeed = 7;
+    komorebi->mRandom.mValue = 7;
     komorebi->mLoaded = 0;
     komorebi->mLevel = 0;
     komorebi->mOffsetX = 0;
     komorebi->mOffsetY = 0;
-    komorebi->mBeamStates = (Unk0200298c *) func_020b20e8(0x48);
+    komorebi->mBeamStates = (Unk0200298c *) AllocBlock(0x48);
     for (i = 0; (u32) i < 6; i++) {
-        komorebi->mBeamStates[i].mUnk_00 = func_020b2bd4(&komorebi->mRandom, 100);
-        komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4(&komorebi->mRandom, 8);
+        komorebi->mBeamStates[i].mUnk_00 = RandomBelow(&komorebi->mRandom, 100);
+        komorebi->mBeamStates[i].mUnk_04 = RandomBelow(&komorebi->mRandom, 8);
         komorebi->mBeamStates[i].mUnk_08 = 0;
     }
     return komorebi;
@@ -195,7 +195,7 @@ MapWeatherKomorebi *InitMapWeatherKomorebi(MapWeatherKomorebi *komorebi, Map *ma
 
 MapWeatherKomorebi *ReleaseMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {
     if (komorebi->mBeamStates != 0) {
-        func_020b20b0(komorebi->mBeamStates);
+        FreeBlock(komorebi->mBeamStates);
     }
     DestructTextureVram(&komorebi->mKomorebiDat);
     return komorebi;
@@ -210,7 +210,7 @@ void AnimateMapWeatherKomorebi(MapWeatherKomorebi *komorebi) {
         for (i = 0; (u32) i < 6; i++) {
             komorebi->mBeamStates[i].mUnk_00++;
             if ((komorebi->mBeamStates[i].mUnk_00 & 15) == 0) {
-                komorebi->mBeamStates[i].mUnk_04 = func_020b2bd4(&komorebi->mRandom, 8);
+                komorebi->mBeamStates[i].mUnk_04 = RandomBelow(&komorebi->mRandom, 8);
             }
         }
     }
@@ -851,7 +851,7 @@ void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri) {
     s32 tintAlpha;
 
     if (kiri->mLoaded != 0 && kiri->mFadeLevel > 0) {
-        swing = (0x1000 - data_020df688[((kiri->mPulseAngle >> 4) << 1) + 1]) >> 1;
+        swing = (0x1000 - gSinCosTable[((kiri->mPulseAngle >> 4) << 1) + 1]) >> 1;
         alpha = gPulseKiriAlphaMax;
         if (swing > 0) {
             alpha = alpha - ((swing * (alpha - gPulseKiriAlphaMin)) >> 12);
@@ -1022,7 +1022,7 @@ void MapWeatherSmoke::Draw() {
     if (mFadeLevel <= 0) {
         return;
     }
-    cosine = data_020df688[((mPulseAngle >> 4) << 1) + 1];
+    cosine = gSinCosTable[((mPulseAngle >> 4) << 1) + 1];
     blend = (0x1000 - cosine) >> 1;
     if (mPulses != 0) {
         if (blend > 0) {
@@ -1138,8 +1138,8 @@ MapWeatherKaze *InitMapWeatherKaze(MapWeatherKaze *kaze, Map *map) {
     MapWeatherKaze *slot;
 
     kaze->mMap = map;
-    kaze->mRandom.mUnk_00 = 7;
-    kaze->mRandom.mUnk_04 = 7;
+    kaze->mRandom.mSeed = 7;
+    kaze->mRandom.mValue = 7;
     ConstructTextureVram(&kaze->mKaze4Dat);
     ConstructTextureVram(&kaze->mKazeBgDat);
     kaze->mState = MAP_WEATHER_FADE_OFF;
@@ -1149,15 +1149,15 @@ MapWeatherKaze *InitMapWeatherKaze(MapWeatherKaze *kaze, Map *map) {
     kaze->mStrength = 30;
     kaze->mLoaded = 0;
     kaze->mAngle = 0;
-    kaze->mSin = data_020df688[0];
-    kaze->mCos = data_020df688[1];
+    kaze->mSin = gSinCosTable[0];
+    kaze->mCos = gSinCosTable[1];
     for (i = 0; i < 10; i++) {
         Unk02060a94A offset = (Unk02060a94A) (i * 12);
-        s16 startX = func_020b2bb8(&kaze->mRandom, 0x1680);
+        s16 startX = RandomSigned(&kaze->mRandom, 0x1680);
         slot = (MapWeatherKaze *) ((u8 *) kaze + (s32) offset);
         slot->mStreaks[0].mX = startX;
-        slot->mStreaks[0].mY = func_020b2bb8(&kaze->mRandom, 0xc00);
-        slot->mStreaks[0].mTravel = func_020b2bd4(&kaze->mRandom, 0x78) << 12;
+        slot->mStreaks[0].mY = RandomSigned(&kaze->mRandom, 0xc00);
+        slot->mStreaks[0].mTravel = RandomBelow(&kaze->mRandom, 0x78) << 12;
         if (i < 3) {
             slot->mStreaks[0].mTravelPerFrame = 0x1000;
         } else if (i < 6) {
@@ -1214,7 +1214,7 @@ void UpdateMapWeatherKaze(MapWeatherKaze *kaze) {
 static inline void SubtractSmokePosition(MapWeatherSmokeWhite *smoke, Vec3 *vector) {
     Vec3 position;
     position = smoke->mPosition;
-    func_020b141c(vector, &position);
+    SubtractFromVec(vector, &position);
 }
 
 void AnimateMapWeatherKaze(MapWeatherKaze *kaze) {
@@ -1225,7 +1225,7 @@ void AnimateMapWeatherKaze(MapWeatherKaze *kaze) {
             kaze->mStreaks[i].mTravel = kaze->mStreaks[i].mTravel + kaze->mStreaks[i].mTravelPerFrame;
             if (kaze->mStreaks[i].mTravel >> 12 > 120) {
                 kaze->mStreaks[i].mX = -0xe80;
-                kaze->mStreaks[i].mY = func_020b2bb8(&kaze->mRandom, 0xc00);
+                kaze->mStreaks[i].mY = RandomSigned(&kaze->mRandom, 0xc00);
                 kaze->mStreaks[i].mTravel = 0;
             }
         }
@@ -1385,8 +1385,8 @@ void DrawMapWeatherKaze(MapWeatherKaze *kaze) {
 
 MapWeatherSandstorm *InitMapWeatherSandstorm(MapWeatherSandstorm *sandstorm, Map *map) {
     sandstorm->mMap = map;
-    sandstorm->mRandom.mUnk_00 = 7;
-    sandstorm->mRandom.mUnk_04 = 7;
+    sandstorm->mRandom.mSeed = 7;
+    sandstorm->mRandom.mValue = 7;
     ConstructTextureVram(&sandstorm->mSandstormDat);
     sandstorm->mState = MAP_WEATHER_FADE_OFF;
     sandstorm->mScroll = 0;
@@ -1395,8 +1395,8 @@ MapWeatherSandstorm *InitMapWeatherSandstorm(MapWeatherSandstorm *sandstorm, Map
     sandstorm->mStrength = 30;
     sandstorm->mLoaded = 0;
     sandstorm->mAngle = 0;
-    sandstorm->mSin = data_020df688[0];
-    sandstorm->mCos = data_020df688[1];
+    sandstorm->mSin = gSinCosTable[0];
+    sandstorm->mCos = gSinCosTable[1];
     sandstorm->mScrollScale = 0x1000;
     return sandstorm;
 }
@@ -1849,8 +1849,8 @@ void StartMapWeatherKiriZentaiZoom(MapWeatherKiriZentai *kiri) {
 MapWeatherNoise *InitMapWeatherNoise(MapWeatherNoise *noise, Map *map) {
     noise->mMap = map;
     ConstructTextureVram(&noise->mNoiseDat);
-    noise->mRandom.mUnk_00 = 7;
-    noise->mRandom.mUnk_04 = 7;
+    noise->mRandom.mSeed = 7;
+    noise->mRandom.mValue = 7;
     noise->mVisible = 0;
     noise->mLoaded = 0;
     noise->mTexOffsetX = 0;
@@ -1880,9 +1880,9 @@ void AnimateMapWeatherNoise(MapWeatherNoise *noise) {
             noise->mJitterTimer--;
             return;
         }
-        noise->mJitterTimer = func_020b2bd4(&noise->mRandom, 4) + 1;
-        noise->mTexOffsetX = func_020b2bd4(&noise->mRandom, 16);
-        noise->mTexOffsetY = func_020b2bd4(&noise->mRandom, 16);
+        noise->mJitterTimer = RandomBelow(&noise->mRandom, 4) + 1;
+        noise->mTexOffsetX = RandomBelow(&noise->mRandom, 16);
+        noise->mTexOffsetY = RandomBelow(&noise->mRandom, 16);
     }
 }
 
@@ -1951,7 +1951,7 @@ MapWeatherSet::~MapWeatherSet() {
     s32 i;
 
     for (i = 0; i < mFileCount; i++) {
-        func_020b20b0(mFiles[i].mData);
+        FreeBlock(mFiles[i].mData);
     }
     mFileCount = 0;
     ReleaseMapWeatherKiriZentai(&mKiriZentai);

@@ -46,7 +46,7 @@ void SetTextBuffer(TextPrinter *printer, u8 tileWidth, u8 tileHeight, u32 *pixel
         printer->mPixels = pixels;
         printer->mOwnsPixels = FALSE;
     } else {
-        printer->mPixels = (u32 *) func_020b20e8(printer->mPixelsSize);
+        printer->mPixels = (u32 *) AllocBlock(printer->mPixelsSize);
         printer->mOwnsPixels = TRUE;
     }
 }

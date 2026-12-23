@@ -619,7 +619,7 @@ StreamSound *InitStreamSound(StreamSound *stream) {
 }
 
 void InitStreamHeap(StreamSound *stream) {
-    stream->mHeapBuffer = func_020b20e8(0x20e0);
+    stream->mHeapBuffer = AllocBlock(0x20e0);
     stream->mSoundHeap = NNS_SndHeapCreate((void *) (((u32) stream->mHeapBuffer + 31) & ~31), 0x20c0);
     InitStrmPlayers(10, stream->mSoundHeap);
     InitStrmHandle(&stream->mStrmPlayer);

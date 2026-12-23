@@ -1117,7 +1117,7 @@ public:
 };
 
 extern UnkStruct_020f18c8 *data_020f18c8;
-extern s16 data_020df688[];
+extern s16 gSinCosTable[];
 
 static inline int func_02035760_inline2(UnkStruct_020346f0 *a, const Vec3 &b) {
     Vec3 g;

@@ -16,12 +16,12 @@ s32 func_ov013_02106fa0(u16 *a, u32 b) {
     s32 r;
     u8 *p;
     u8 *q;
-    p = (u8 *) func_020b20e8(20);
+    p = (u8 *) AllocBlock(20);
     MI_CpuFill8(p, 0xff, 20);
     for (i = 0; i < b; i++) {
         p[i] = a[i];
     }
-    q = (u8 *) func_020b20e8(20);
+    q = (u8 *) AllocBlock(20);
     ComputeHashDigest(q, p, 20);
     r = 0;
     for (j = 0; j < 1; j++) {
@@ -36,7 +36,7 @@ s32 func_ov013_02106fa0(u16 *a, u32 b) {
             break;
         }
     }
-    func_020b20b0(q);
-    func_020b20b0(p);
+    FreeBlock(q);
+    FreeBlock(p);
     return r;
 }

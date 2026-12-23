@@ -16,8 +16,8 @@ inline Control::~Control() {
 }
 
 Unk020147b4A *func_020147b4(Unk020147b4A *a) {
-    func_020b20b0(a->mUnk_00);
-    func_020b20b0(a->mUnk_04);
+    FreeBlock(a->mUnk_00);
+    FreeBlock(a->mUnk_04);
     gPlayerData = 0;
     return a;
 }
@@ -48,7 +48,7 @@ void PlayerPad::func_v2(Unk02003260A *a) {
     Unk02040018E *q;
     Unk0201233cB *j;
     u16 l;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     b = func_02001af4(func_02014378_inline(this)) & 0x4000;
     t = func_02014378_inline(this);
     k = (func_02001af4(t) & func_02001b68(t)) != 0;
@@ -132,8 +132,8 @@ void PlayerPad::func_v2(Unk02003260A *a) {
         if (func_020147b0() != 0 && (c & 0x100) != 0) {
             h = h << 3;
         }
-        func_020b12e4(&v);
-        func_020b13b4(&v, h);
+        NormalizeVecXY(&v);
+        ScaleVec(&v, h);
         mUnk_08 = v.x;
         mUnk_0c = v.y;
     }
@@ -191,7 +191,7 @@ void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     x.x = v.x;
     x.y = v.y;
     x.z = v.z;
-    func_020b141c(&w, &x);
+    SubtractFromVec(&w, &x);
     g = VEC_Mag(&w);
     if (a->mUnk_29 != 0) {
         if (g < 0x800) {
@@ -216,7 +216,7 @@ void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
             l = -l;
         }
         if (l > 0x1922) {
-            func_020b12fc(&w, 0x2aa);
+            ResizeVec(&w, 0x2aa);
             a->mUnk_08 = w.x;
             a->mUnk_0c = -w.z;
         } else {
@@ -224,11 +224,11 @@ void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
                 g = a->mUnk_3c + g - h;
             }
             if (g > 0x6000) {
-                func_020b12fc(&w, 0x1400);
+                ResizeVec(&w, 0x1400);
             } else if (g > 0xc00) {
-                func_020b12fc(&w, 0x1020);
+                ResizeVec(&w, 0x1020);
             } else {
-                func_020b12fc(&w, 0x955);
+                ResizeVec(&w, 0x955);
             }
             a->mUnk_08 = w.x;
             a->mUnk_0c = -w.z;

@@ -174,9 +174,9 @@ found:
 
 static inline s32 func_02046638_inline(s32 r) {
     if (r >= 0) {
-        return data_020df688[((((r << 16) / 0x6488) & 0xffff) >> 4) << 1];
+        return gSinCosTable[((((r << 16) / 0x6488) & 0xffff) >> 4) << 1];
     }
-    return -data_020df688[((((-r << 16) / 0x6488) & 0xffff) >> 4) << 1];
+    return -gSinCosTable[((((-r << 16) / 0x6488) & 0xffff) >> 4) << 1];
 }
 
 enum Unk02046638A { Unk02046638A_0, Unk02046638A_1, Unk02046638A_2 };
@@ -236,7 +236,7 @@ int func_02046638(s32 a, Unk020346f0D *b, s32 c) {
     if (r < 0) {
         r = -r;
     }
-    w.z += c * -data_020df688[(((r << 16) / 0x6488 & 0xffff) >> 4 << 1) + 1] >> 12;
+    w.z += c * -gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4 << 1) + 1] >> 12;
     Unk020346f0D u = func_02046638_inline2((w.x - q->mUnk_1a10.x - q->mUnk_19ec.x >> 9) + 128,
                                            (Unk02046638A) ((w.z - q->mUnk_1a10.z - q->mUnk_19ec.z >> 9) -
                                                            (w.y - q->mUnk_1a10.y - q->mUnk_19ec.y >> 9) + 96));
@@ -322,7 +322,7 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
                 c->mUnk_00 = t2.mUnk_00;
                 c->mUnk_04 = t2.mUnk_04;
             }
-            func_020b1468(&v, c->mUnk_00 << 12, c->mUnk_04 << 12, 0);
+            SetVec(&v, c->mUnk_00 << 12, c->mUnk_04 << 12, 0);
             a->vfunc_6(b, 0);
             a->vfunc_7(b, &v);
             a->vfunc_8(b, &v);
@@ -333,7 +333,7 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
         s32 t;
         Vec3 w;
         r4 = x != 0;
-        func_020b1468(&w, c->mUnk_00 << 12, c->mUnk_04 << 12, 0);
+        SetVec(&w, c->mUnk_00 << 12, c->mUnk_04 << 12, 0);
         a->vfunc_8(b, &w);
         t = a->vfunc_14(b, x);
         if (func_02045b08(a, b) != 0) {
@@ -351,7 +351,7 @@ int func_020460e4(TPTargetMgr *a, s32 b, Unk020346f0D *c, u32 d, u32 e, u32 f, u
                 s1.mUnk_00 = y->mUnk_35c;
                 s1.mUnk_04 = y->mUnk_360;
                 s2 = s1;
-                func_020b1468(&v, s2.mUnk_00 << 12, s2.mUnk_04 << 12, 0);
+                SetVec(&v, s2.mUnk_00 << 12, s2.mUnk_04 << 12, 0);
                 a->vfunc_7(b, &v);
             }
         }

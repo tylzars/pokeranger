@@ -210,7 +210,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         k = 0x1000;
     }
     Vec3 v;
-    func_020b1468(&v, k << 4, k << 4, 0x1000);
+    SetVec(&v, k << 4, k << 4, 0x1000);
     mUnk_70 = v.x;
     mUnk_74 = v.y;
     Billboard::mUnk_78 = v.z;
@@ -248,7 +248,7 @@ Yakumono::Yakumono(Unk02040018R *b, Unk02040018E *c)
         }
     }
     if (func_02094888_inline(this)) {
-        mUnk_518 = func_020b2bd4(&data_020f44bc->mUnk_04, 300) + 300;
+        mUnk_518 = RandomBelow(&data_020f44bc->mUnk_04, 300) + 300;
     }
     if (mUnk_494 != 0) {
         if (mUnk_494->mUnk_00 == 0 && mUnk_494->mUnk_10 != 0) {

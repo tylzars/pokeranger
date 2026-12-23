@@ -52,12 +52,12 @@ UnkStruct_020b0a74::UnkStruct_020b0a74(s32 a) {
     mUnk_064 = mUnk_068 = 0;
     mUnk_06c = mUnk_070 = 0;
     mUnk_044 = -1;
-    mUnk_040 = (u8 *) func_020b20e8(a);
+    mUnk_040 = (u8 *) AllocBlock(a);
 }
 
 UnkStruct_020b0a74::~UnkStruct_020b0a74() {
     data_020f4fcc = 0;
-    func_020b20b0(mUnk_040);
+    FreeBlock(mUnk_040);
 }
 
 static char data_020effd4[] = "mission/message_freenpcnorth.dat";

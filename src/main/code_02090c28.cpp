@@ -27,7 +27,7 @@ YakumonoCsv *LoadYakumonoCsv(YakumonoCsv *tables) {
     tables->mKindMax = 0xa1;
     gYakumonoCsv = tables;
     InitAndOpenFile(&file, "yakumono/yakumono_csv");
-    tables->mFile = func_020b20e8(GetFileDataSize(&file) * (tables != 0 ? 1 : 1));
+    tables->mFile = AllocBlock(GetFileDataSize(&file) * (tables != 0 ? 1 : 1));
     ReadFileData(&file, tables->mFile, 0);
     DC_FlushRange(tables->mFile, GetFileDataSize(&file));
     size = GetFileDataSize(&file);
@@ -49,7 +49,7 @@ YakumonoCsv *LoadYakumonoCsv(YakumonoCsv *tables) {
 
 YakumonoCsv *ReleaseYakumonoCsv(YakumonoCsv *tables) {
     gYakumonoCsv = NULL;
-    func_020b20b0(tables->mFile);
+    FreeBlock(tables->mFile);
     tables->mYakumonoList = NULL;
     return tables;
 }

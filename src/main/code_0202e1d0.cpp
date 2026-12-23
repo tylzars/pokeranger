@@ -135,7 +135,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
                 t = GetFacingPointOffset(GetFacing());
                 d = &t;
                 e = d->y;
-                func_020b1468(&w, 0, e, 0);
+                SetVec(&w, 0, e, 0);
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), &w, 0);
                 mStateTimer = 180;
                 mStep = 2;
@@ -146,19 +146,19 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
             m = GetRunSpeed();
             p = &mStateValue;
             *p = WrapRadians(*p - 428);
-            b->x = b->x + (-(m * ((*p >= 0) ? (data_020df688[(((*p << 16) / 0x6488 & 0xffff) >> 4) * 2])
-                                            : (-data_020df688[(((-(*p) << 16) / 0x6488 & 0xffff) >> 4) * 2]))) >>
+            b->x = b->x + (-(m * ((*p >= 0) ? (gSinCosTable[(((*p << 16) / 0x6488 & 0xffff) >> 4) * 2])
+                                            : (-gSinCosTable[(((-(*p) << 16) / 0x6488 & 0xffff) >> 4) * 2]))) >>
                            12);
             c = mStateValue;
             if (c < 0) {
                 c = -c;
             }
-            b->z = b->z + (-(m * data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
+            b->z = b->z + (-(m * gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
             c = mTurnHeading;
             if (c >= 0) {
-                e = data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                e = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                e = -data_020df688[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                e = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             m = m / 2;
             b->x = b->x + (-(m * e) >> 12);
@@ -166,7 +166,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
             if (c < 0) {
                 c = -c;
             }
-            b->z = b->z + (-(m * data_020df688[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
+            b->z = b->z + (-(m * gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12);
             if (mStateTimer == 0) {
                 SetAnimation(9);
                 mUnk_2be = 0;
@@ -271,7 +271,7 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
             break;
         case 1:
             t = GetAngleVector(func_02044aa0(12868));
-            func_020b1468(&v, mStateValue + t.x * 6, 0, mUnk_714 + t.z * 6);
+            SetVec(&v, mStateValue + t.x * 6, 0, mUnk_714 + t.z * 6);
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
@@ -282,7 +282,7 @@ void UnkStruct_020346f0::func_0202effc(Vec3 *b) {
             break;
         case 2:
             if (AdvanceMove(b, 4000) != 0) {
-                func_020b1468(&w, mStateValue, 0, mUnk_714);
+                SetVec(&w, mStateValue, 0, mUnk_714);
                 mTargetX = w.x;
                 mTargetY = w.y;
                 mTargetZ = w.z;
@@ -571,7 +571,7 @@ void UnkStruct_020346f0::func_0202e838(Vec3 *b) {
             break;
         case 1:
             w = *vfunc_80();
-            func_020b1468(&v, 0, 0, 1);
+            SetVec(&v, 0, 0, 1);
             SpawnPlainEffect(&r, this, 301, &w, 0, &v, 0xffff);
             mStateTimer = 60;
             mStep = 2;
@@ -766,7 +766,7 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
             break;
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
-                func_020b1468(&v, x - c, 0, z);
+                SetVec(&v, x - c, 0, z);
                 p = func_02040140(this, 82, &v, WrapRadians(GetPointHeading(&v) + 12868));
                 if (p != 0) {
                     p->func_02042e7c();
@@ -783,7 +783,7 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
             break;
         case 2:
             if (mStateTimer == 0) {
-                func_020b1468(&w, x + c, 0, z);
+                SetVec(&w, x + c, 0, z);
                 p = func_02040140(this, 82, &w, WrapRadians(GetPointHeading(&w) + 12868));
                 if (p != 0) {
                     p->func_02042e7c();
@@ -910,9 +910,9 @@ void Pokemon::vfunc_14() {
         TPTarget::mUnk_10 = 0;
         *(s32 *) &this->TPTarget::mUnk_24 = t;
     }
-    func_020b1468(&v, x, y, z);
+    SetVec(&v, x, y, z);
     w = *vfunc_08();
-    func_020b1434(&v, &w);
+    AddToVec(&v, &w);
     Unk02040018F r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
     TPTarget::mUnk_18 = r.mUnk_00;
     TPTarget::mUnk_1c = r.mUnk_04;

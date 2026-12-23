@@ -101,7 +101,7 @@ ModeCopyright::ModeCopyright() {
             sprintf(path, "/title/%s_%s.dat", stems.mUnk_00[i], GetTitleSuffix(suffixes, kind));
             InitAndOpenFile(&file, (const char *) path);
             size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
-            data = func_020b20e8(size);
+            data = AllocBlock(size);
             ReadFileData(&file, data, readOffset);
             DC_FlushRange(data, size);
             switch (kind) {
@@ -117,7 +117,7 @@ ModeCopyright::ModeCopyright() {
                     screenLoaders.mUnk_00[i](data, screenOffset, size);
                     break;
             }
-            func_020b20b0(data);
+            FreeBlock(data);
             if (IsTitleFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }

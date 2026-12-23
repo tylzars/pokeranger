@@ -152,7 +152,7 @@ static inline void SubtractVec(Vec3 *vec, const Vec3 *subtracted) {
     copy.x = subtracted->x;
     copy.y = subtracted->y;
     copy.z = subtracted->z;
-    func_020b141c(vec, &copy);
+    SubtractFromVec(vec, &copy);
 }
 
 static inline s32 IsNearAnyPlayer(const Vec3 *pos) {

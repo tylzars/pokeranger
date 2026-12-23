@@ -140,11 +140,11 @@ void AdvanceEffectWave(Unk020655e0B *effect) {
         if (phase < 0) {
             phase = -phase;
         }
-        wave = data_020df688[((((phase << 16) / 0x6488) & 0xffff) >> 4) * 2 + 1];
+        wave = gSinCosTable[((((phase << 16) / 0x6488) & 0xffff) >> 4) * 2 + 1];
     } else if (effect->mUnk_348 >= 0) {
-        wave = data_020df688[((((effect->mUnk_348 << 16) / 0x6488) & 0xffff) >> 4) * 2];
+        wave = gSinCosTable[((((effect->mUnk_348 << 16) / 0x6488) & 0xffff) >> 4) * 2];
     } else {
-        wave = -data_020df688[((((-effect->mUnk_348 << 16) / 0x6488) & 0xffff) >> 4) * 2];
+        wave = -gSinCosTable[((((-effect->mUnk_348 << 16) / 0x6488) & 0xffff) >> 4) * 2];
     }
     offsetY = MUL_FIXED12_ROUNDED(wave, effect->mUnk_340);
     effect->mUnk_348 = effect->mUnk_348 + effect->mUnk_344;

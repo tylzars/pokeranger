@@ -37,7 +37,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             BuildEffectReqFilePath((EffectPathView *) gEffectCsvTables, (const char *) request)->mText);
         if (chars != NULL) {
             row = (Unk0206a944C *) GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
-            func_020b11e8(row->mHitExtentPercent << 12, 100);
+            StartDivide(row->mHitExtentPercent << 12, 100);
             if (emitter->mUnk_00 == 0x12a || emitter->mUnk_00 == 300) {
                 GetBillboardTexture((Billboard *) effect)->mFlags |= 0x20;
             }
@@ -65,8 +65,8 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             effect->mUnk_2d8.x = emitter->mUnk_10.x;
             effect->mUnk_2d8.y = emitter->mUnk_10.y;
             effect->mUnk_2d8.z = emitter->mUnk_10.z;
-            effect->mUnk_30c = func_020b11c4();
-            func_020b11e8(row->mHitHoleExtentPercent << 12, 100);
+            effect->mUnk_30c = GetDivideQuotient();
+            StartDivide(row->mHitHoleExtentPercent << 12, 100);
             effect->mUnk_2f0_0 = row->mStartAlpha;
             effect->mUnk_2f2_0 = row->mEndAlpha;
             effect->mUnk_2f0_5 = row->mFadeDelayFrameCount;
@@ -79,8 +79,8 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             }
             effect->mUnk_2f6_0 = 0;
             func_020021e8(&effect->mUnk_2a0, effect->mUnk_30, effect->mUnk_2f6_0);
-            effect->mUnk_310 = func_020b11c4();
-            func_020b11e8(row->mStartSizePercent << 16, 100);
+            effect->mUnk_310 = GetDivideQuotient();
+            StartDivide(row->mStartSizePercent << 16, 100);
             effect->mUnk_2f6_4 = row->mColorAnimId;
             effect->mUnk_338_4 = row->mUnk_0c_31;
             if (effect->mUnk_2f6_4 == 0) {
@@ -93,8 +93,8 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             effect->mUnk_2fc = request->mTrailEffectId;
             effect->mUnk_2fe = request->mEndEffectId;
             effect->mUnk_300 = request->mEndHitEffectId;
-            effect->mUnk_314 = func_020b11c4();
-            func_020b11e8(row->mEndSizePercent << 16, 100);
+            effect->mUnk_314 = GetDivideQuotient();
+            StartDivide(row->mEndSizePercent << 16, 100);
             effect->mUnk_2f4_5 = row->mResizeFrameCount;
             effect->mUnk_2e8 = emitter->mUnk_34;
             effect->mUnk_2ea = emitter->mUnk_36;
@@ -120,7 +120,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             effect->mUnk_339_0 = 1;
             effect->mUnk_339_3 = 0;
             effect->mUnk_33a_0 = row->mResizeKind;
-            effect->mUnk_2e4 = func_020b11c4();
+            effect->mUnk_2e4 = GetDivideQuotient();
             endKind = emitter->mUnk_3d_4;
             if (endKind != 6) {
                 effect->mUnk_33a_3 = (u8) endKind;

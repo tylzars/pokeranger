@@ -92,7 +92,7 @@ s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32
         weightLeft = group->mTotalWeight;
         for (pickIndex = 0; pickIndex < count; pickIndex++) {
             TrialGroupEntry *entries;
-            roll = func_020b2bd4(&trial->mRandom, weightLeft);
+            roll = RandomBelow(&trial->mRandom, weightLeft);
             entries = group->mEntries;
             for (j = 0; roll > 0; j++) {
                 if (taken[j] == 0) {
@@ -158,7 +158,7 @@ s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *pick
     } else {
         for (i = 0; i < count; i++) {
             TrialGroupEntry *entry;
-            countOrRoll = func_020b2bd4(&trial->mRandom, weightSum);
+            countOrRoll = RandomBelow(&trial->mRandom, weightSum);
             for (j = 0; countOrRoll > 0; j++) {
                 countOrRoll -= entries[unused[j]].mWeight;
                 if (countOrRoll <= 0) {
@@ -246,9 +246,9 @@ void UpdateTrialSpawns(Trial *trial) {
                 params.mSpawns[params.mSpawnCount].mUnk_18 = pick.mUnk_04;
                 params.mSpawns[params.mSpawnCount].mUnk_1a = pick.mUnk_08 * 60;
                 params.mSpawns[params.mSpawnCount].mUnk_04 = 0;
-                params.mSpawns[params.mSpawnCount].mPosX = func_020b2bb8(&trial->mRandom, 96) << 9;
+                params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
                 params.mSpawns[params.mSpawnCount].mPosY = 0;
-                params.mSpawns[params.mSpawnCount].mPosZ = func_020b2bb8(&trial->mRandom, 64) << 9;
+                params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
                 params.mSpawns[params.mSpawnCount].mUnk_14 = 0x3244;
                 params.mSpawnCount++;
                 trial->mMap->func_v43(&params);

@@ -84,7 +84,7 @@ void func_020b2964(Unk020f1874B *a) {
             a->mUnk_00 = s1 >> 1;
             break;
         case 3:
-            func_020b11e8(s1, c1);
+            StartDivide(s1, c1);
             f = 1;
             break;
         case 4:
@@ -106,7 +106,7 @@ void func_020b2964(Unk020f1874B *a) {
             break;
         case 3:
             if (f != 0) {
-                a->mUnk_00 = func_020b11c4();
+                a->mUnk_00 = GetDivideQuotient();
                 f = 0;
             }
             a->mUnk_02 = FX_DivS32(s2, c2);
@@ -124,7 +124,7 @@ void func_020b2964(Unk020f1874B *a) {
         a->mUnk_06 = 1;
     }
     if (f != 0) {
-        a->mUnk_00 = func_020b11c4();
+        a->mUnk_00 = GetDivideQuotient();
     }
 }
 

@@ -19,7 +19,7 @@ MessageBitmap::MessageBitmap() {
 
 MessageBitmap::~MessageBitmap() {
     if ((mFlags & MESSAGE_BITMAP_OWNS_PIXELS) != 0) {
-        func_020b20b0(mPixels);
+        FreeBlock(mPixels);
     }
 }
 #pragma thumb off
@@ -27,7 +27,7 @@ MessageBitmap::~MessageBitmap() {
 #pragma thumb on
 
 static inline void *AllocMessageBytes(s32 count, s32 size) {
-    return func_020b20e8(count * size);
+    return AllocBlock(count * size);
 }
 
 void SetMessageProportional(MessageBitmap *bitmap, s32 proportional) {

@@ -14,7 +14,7 @@
 EffectCsvTables *gEffectCsvTables;
 
 static inline void *func_02069824_inline(CompressibleFile *f, s32 n) {
-    return func_020b20e8(GetFileDataSize(f) * n);
+    return AllocBlock(GetFileDataSize(f) * n);
 }
 
 static inline BOOL func_02069824_inline2(CompressibleFile *f) {
@@ -46,8 +46,8 @@ EffectCsvTables *LoadEffectCsvTables(EffectCsvTables *tables) {
 }
 
 EffectCsvTables *ReleaseEffectCsvTables(EffectCsvTables *tables) {
-    func_020b20b0(tables->mEffectCsv);
-    func_020b20b0(tables->mEffectReqCsv);
+    FreeBlock(tables->mEffectCsv);
+    FreeBlock(tables->mEffectReqCsv);
     gEffectCsvTables = NULL;
     return tables;
 }

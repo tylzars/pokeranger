@@ -69,11 +69,11 @@ void Pokemon::func_v2(CollCommon *a) {
         case 64:
             v = *a->vfunc_4();
             w = *vfunc_4();
-            u = *func_020b141c(&w, &v);
-            func_020b144c(&v, &u);
-            if (func_020b1228(&v) == 0) {
-                func_020b132c(&v);
-                func_020b13b4(&v, 0x800);
+            u = *SubtractFromVec(&w, &v);
+            CopyVec(&v, &u);
+            if (IsZeroVec(&v) == 0) {
+                NormalizeVec(&v);
+                ScaleVec(&v, 0x800);
                 mUnk_370 = v.x;
                 mUnk_374 = v.y;
                 mUnk_378 = v.z;

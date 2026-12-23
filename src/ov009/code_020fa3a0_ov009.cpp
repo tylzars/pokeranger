@@ -78,7 +78,7 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
 }
 
 ModeSaveComplete::~ModeSaveComplete() {
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
     ::operator delete(mUnk_3c);
     func_02098f18(&mUnk_78);
 }

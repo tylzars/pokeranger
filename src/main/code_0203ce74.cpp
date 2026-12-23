@@ -238,22 +238,22 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
         angle = WrapRadians(0x6488 / (count - 1) * (member - 1));
     }
     if (angle >= 0) {
-        sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        sine = -data_020df688[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     point->x += sine * 0x1400 >> 12;
     point->z +=
-        data_020df688[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
+        gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1400 >> 12;
     for (s32 step = 0; step < count; step++) {
         if (angle >= 0) {
-            sine = *((s16 *) ((u8 *) data_020df688 + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+            sine = *((s16 *) ((u8 *) gSinCosTable + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
         } else {
-            sine = -*((s16 *) ((u8 *) data_020df688 + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+            sine = -*((s16 *) ((u8 *) gSinCosTable + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
         }
         point->x += sine * 0xa00 >> 12;
         point->z +=
-            data_020df688[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
+            gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >> 12;
         if (object->IsBlockedPosition(point) != 0) {
             if (step <= 2) {
                 object->mUnk_662 = 1;
@@ -261,13 +261,13 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
                 return;
             }
             if (angle >= 0) {
-                sine = *((s16 *) ((s32) data_020df688 + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+                sine = *((s16 *) ((s32) gSinCosTable + (((angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
             } else {
-                sine = -*((s16 *) ((s32) data_020df688 + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
+                sine = -*((s16 *) ((s32) gSinCosTable + (((-angle << 16) / 0x6488 & 0xffff) >> 4) * 4));
             }
             point->x -= sine * 0xa00 >> 12;
             point->z -=
-                data_020df688[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >>
+                gSinCosTable[(((((angle < 0) ? (-angle) : (angle)) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0xa00 >>
                 12;
             return;
         }

@@ -95,7 +95,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     u32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
     n = (t[a] * (d * (2 << GetHighestBit(c - 1)))) >> 2;
     InitAndOpenFile(&g, (const char *) b);
-    p = func_020b20e8(((GetFileDataSize(&g) >> 2) + 1) << 2);
+    p = AllocBlock(((GetFileDataSize(&g) >> 2) + 1) << 2);
     ReadFileData(&g, p, 0);
     DC_FlushRange(p, GetFileDataSize(&g));
     GX_BeginLoadTex();
@@ -105,7 +105,7 @@ UnkStruct_020fae20::UnkStruct_020fae20(s32 a, const char *b, s32 c, s32 d, const
     if (e != 0) {
         CompressibleFile h;
         InitAndOpenFile(&h, (const char *) e);
-        p = func_020b20e8(((GetFileDataSize(&h) >> 2) + 1) << 2);
+        p = AllocBlock(((GetFileDataSize(&h) >> 2) + 1) << 2);
         ReadFileData(&h, p, 0);
         DC_FlushRange(p, GetFileDataSize(&h));
         GX_BeginLoadTexPltt();
@@ -173,7 +173,7 @@ ModeTravelInit::ModeTravelInit() {
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     func_0201f0f4(*this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_020b1074(1, func_ov011_020fabc4);
+    SetIntrHandler(1, func_ov011_020fabc4);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e590(3);
     data_020f18c8->mUnk_08.func_0201e590(2);
@@ -212,9 +212,9 @@ ModeTravel::~ModeTravel() {
     DisableBankForTex();
     DisableBankForTexPltt();
     DisableBankForOBJ();
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
     StopSoundSeq(data_020f500c, 0x50);
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
 }
 
 FactoryBase *ModeTravel::func_v118() {
@@ -264,7 +264,7 @@ void ModeTravel::func_v119() {
             func_02029f5c(&mUnk_0bc, 0);
             q = (s32) ((240 - (c - 0x3a2)) << 9) / 240;
             func_02029f10(&mUnk_0bc, q - 128,
-                          data_020df688[((((s32) (mUnk_15c * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
+                          gSinCosTable[((((s32) (mUnk_15c * 100) & 0xffff) >> 4) * 2)] / 0x400 + 100);
         } else {
             func_02029f5c(&mUnk_0bc, 1);
         }
@@ -295,11 +295,11 @@ void ModeTravel::func_v119() {
             r4 = 54;
             r6 = 144;
             i = (r7 >> 4) * 2;
-            r4 += data_020df688[i + 1] * 256 / 0x1000 - 256;
-            r6 += -data_020df688[i] * 256 / 0x1000;
+            r4 += gSinCosTable[i + 1] * 256 / 0x1000 - 256;
+            r6 += -gSinCosTable[i] * 256 / 0x1000;
             j = (((r7 * 36) & 0xffff) >> 4) * 2;
-            r4 += MUL_FIXED12_ROUNDED_S64(-data_020df688[j], (r7 * 10 / 0x200));
-            r6 += MUL_FIXED12_ROUNDED_S64(data_020df688[j + 1], (r7 * 10 / 0x200));
+            r4 += MUL_FIXED12_ROUNDED_S64(-gSinCosTable[j], (r7 * 10 / 0x200));
+            r6 += MUL_FIXED12_ROUNDED_S64(gSinCosTable[j + 1], (r7 * 10 / 0x200));
             func_02029f10(&mUnk_10c, r4, r6);
         } else {
             func_02029f5c(&mUnk_10c, 1);

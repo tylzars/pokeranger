@@ -37,12 +37,12 @@ s32 func_0209af74(ScriptMgr *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {
     Vec3 w;
     Unk02003260C *t;
     s32 z = b.z;
-    func_020b1468(&v, 0, 0, 0);
+    SetVec(&v, 0, 0, 0);
     t = func_0209af74_inline((s64) e, func_0209af74_inline2());
     if (t != 0) {
         Vec3 u = t->mUnk_19ec;
         w = u;
-        func_020b144c(&v, &w);
+        CopyVec(&v, &w);
     }
     return func_0209b00c(a, c + (b.x - v.x >> 9), d + (z - v.z >> 9), e, f);
 }

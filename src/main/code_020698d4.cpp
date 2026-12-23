@@ -31,7 +31,7 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
     PolygonEffectRef ref;
     s32 extent;
 
-    func_020b11e8(row->mHitExtentPercent << 12, 100);
+    StartDivide(row->mHitExtentPercent << 12, 100);
     switch (effectId) {
         case 1:
             widthScale = 0x1000;
@@ -78,7 +78,7 @@ BOOL CreateJaggedBeamEffect(s32 manager, s32 effectId, Unk02003260A *owner, Vec3
             textureKind = 4;
             break;
     }
-    extent = func_020b11c4();
+    extent = GetDivideQuotient();
     Vec3 v = *position;
     func_02067214(&ref, data_020f46b0, &v, direction, textureKind, widthScale, owner, request->mHitTypeBits, hitTargets,
                   row->mDepthLayer, extent, lifetime, emitter->mStrength);

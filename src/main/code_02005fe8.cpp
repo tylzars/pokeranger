@@ -46,7 +46,7 @@ static inline s32 func_02006984_inline(s32 c) {
 inline void func_v2_inline(Vec3 *v, Unk02003260A *p) {
     Vec3 w;
     w = *p->vfunc_130();
-    func_020b141c(v, &w);
+    SubtractFromVec(v, &w);
 }
 
 void func_02006c08(Character *a) {
@@ -195,16 +195,16 @@ void ControlTurn::func_v2(Unk02003260A *a) {
     s32 e = mUnk_14;
     s32 s;
     if (e >= 0) {
-        s = data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        s = gSinCosTable[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        s = -data_020df688[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        s = -gSinCosTable[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     mUnk_08 = -(s32) (((s64) s * 0x155 + 0x800) >> 12);
     e = mUnk_14;
     if (e < 0) {
         e = -e;
     }
-    s = data_020df688[((((e << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
+    s = gSinCosTable[((((e << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
     mUnk_0c = (s32) (((s64) s * 0x155 + 0x800) >> 12);
 }
 
@@ -215,9 +215,9 @@ void ControlTurnChar::func_v2(Unk02003260A *a) {
     if (IsCharacterHandleValid(&mUnk_20) != 0) {
         v = *p->vfunc_130();
         w = *GetCharacterHandlePosition(&mUnk_20);
-        func_020b141c(&w, &v);
-        if (func_020b1228(&w) == 0) {
-            func_020b132c(&w);
+        SubtractFromVec(&w, &v);
+        if (IsZeroVec(&w) == 0) {
+            NormalizeVec(&w);
             mUnk_10 = FX_Atan2(-w.x, -w.z);
             ControlTurn::func_v2(a);
             if (mUnk_28 != 0 && mUnk_1d != 0) {
@@ -265,7 +265,7 @@ void ControlMove::func_v2(Unk02003260A *a) {
     v.z = mUnk_18.z;
     func_v2_inline(&v, p);
     v.y = 0;
-    l = func_020b126c(&v);
+    l = GetVecLengthXZ(&v);
     if (mUnk_53 < 2) {
         (&mUnk_54)[mUnk_53] = l;
         mUnk_53 = mUnk_53 + 1;
@@ -298,7 +298,7 @@ void ControlMove::func_v2(Unk02003260A *a) {
         }
         mUnk_50 = 1;
     } else {
-        func_020b132c(&v);
+        NormalizeVec(&v);
         mUnk_08 = v.x;
         mUnk_0c = -v.z;
     }

@@ -149,7 +149,7 @@ static inline void SubtractCopyFromVec(Vec3 *target, Vec3 *source) {
     copy.x = source->x;
     copy.y = source->y;
     copy.z = source->z;
-    func_020b141c(target, &copy);
+    SubtractFromVec(target, &copy);
 }
 
 extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target) {
@@ -172,7 +172,7 @@ extern "C" s32 SweepProbeAgainstWalls(MapColl *probe, Vec3 *start, Vec3 *target)
     delta.y = start->y;
     delta.z = start->z;
     SubtractCopyFromVec(&delta, target);
-    func_020b126c(&delta);
+    GetVecLengthXZ(&delta);
     probe->mHit = FALSE;
     probe->mStuck = FALSE;
     probe->mHitCollision.mCollision = 0;

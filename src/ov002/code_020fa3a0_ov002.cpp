@@ -293,7 +293,7 @@ ModeFieldInit::ModeFieldInit() {
     SetRegionRangesEx(gRegionAllocator, 0, 0, 0x8000, 0x10000, 0x10000, 0x20000, 0x20000, 0x40000, 0, 0x8000, 0, 0x8000,
                       0, 0x8000, 0, 0x8000);
     ResetRanges(gRangeAllocator);
-    func_020b1074(1, func_ov002_0210c0a4);
+    SetIntrHandler(1, func_ov002_0210c0a4);
     func_0201f074(*this, 128);
     func_0201f054(*this, 256);
     GXS_SetGraphicsMode(0);
@@ -341,7 +341,7 @@ ModeField::~ModeField() {
     func_ov002_0210b530();
     RemoveUnusedDataFiles(GetDataFileCache());
     FreeAllReleasedVramRefs(gTextureVramMgr);
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
     data_020f1908 = 0;
     data_020f1904 = 0;
 }
@@ -1080,23 +1080,23 @@ s32 func_ov002_0210a5e8(s32 a, Unk020346f0D *b, Unk02003260A *c) {
             q = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[a])->vfunc_130();
             e = v;
             func_ov002_0210a5e8_inline(&u, q);
-            func_020b141c(&e, &u);
+            SubtractFromVec(&e, &u);
             e.y = 0;
-            n = func_020b126c(&e);
+            n = GetVecLengthXZ(&e);
             if (n > 0x800) {
                 f = GetMapNonFlowCollisionBitsAt(&v, 2) != 0 ? 1 : 0;
                 h = 0;
-                func_020b132c(&e);
+                NormalizeVec(&e);
                 k = 0x800;
                 for (;;) {
                     func_ov002_0210a5e8_inline(&s, q);
                     if (k < n) {
                         g1 = e;
-                        g = *func_020b13b4(&g1, k);
-                        func_020b1434(&s, &g);
+                        g = *ScaleVec(&g1, k);
+                        AddToVec(&s, &g);
                     } else {
                         g2 = v;
-                        func_020b144c(&s, &g2);
+                        CopyVec(&s, &g2);
                     }
                     if (GetMapNonFlowCollisionBitsAt(&s, 2) != 0) {
                         if (f == 0) {
@@ -2126,9 +2126,9 @@ void func_ov002_02108d70(s32 a, Unk02003260A *b) {
     UnkStruct_02007bc4 *o = GetPlayerCharacter(&gGameData->mParties[a]);
     s = *o->vfunc_130();
     t = *b->vfunc_130();
-    func_020b141c(&t, &s);
-    if (func_020b1228(&t) == 0) {
-        func_020b132c(&t);
+    SubtractFromVec(&t, &s);
+    if (IsZeroVec(&t) == 0) {
+        NormalizeVec(&t);
         o->vfunc_134(FX_Atan2(-t.x, -t.z));
     }
     func_02002cd8(data_020f1884, o, b, 0x3244);
@@ -2140,9 +2140,9 @@ void func_ov002_02108cdc(s32 a, Vec3 *b) {
     UnkStruct_02007bc4 *o = GetPlayerCharacter(&gGameData->mParties[a]);
     s = *o->vfunc_130();
     t = *b;
-    func_020b141c(&t, &s);
-    if (func_020b1228(&t) == 0) {
-        func_020b132c(&t);
+    SubtractFromVec(&t, &s);
+    if (IsZeroVec(&t) == 0) {
+        NormalizeVec(&t);
         o->vfunc_134(FX_Atan2(-t.x, -t.z));
     }
     func_02002af4(data_020f1884, o, b);
@@ -2162,19 +2162,19 @@ void func_ov002_02108bc0(s32 a) {
     v.y = 0;
     v.x = 0;
     r = o->vfunc_138();
-    v.x = r >= 0 ? data_020df688[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2]
-                 : -data_020df688[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
+    v.x = r >= 0 ? gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2]
+                 : -gSinCosTable[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
     v.y = 0;
     if (r < 0) {
         r = -r;
     }
-    v.z = data_020df688[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    v.z = gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     v.y = 0;
     if (v.x != 0 || v.z != 0) {
-        func_020b12fc(&v, 0x4000);
+        ResizeVec(&v, 0x4000);
     }
     t = *o->vfunc_130();
-    func_020b1434(&v, &t);
+    AddToVec(&v, &t);
     func_02002bcc(data_020f1884, o, &v);
 }
 
@@ -2893,11 +2893,11 @@ found:
                 if (func_020401d8(l) != 0) {
                     d = *l->vfunc_80();
                     e = *a;
-                    func_020b141c(&d, &e);
+                    SubtractFromVec(&d, &e);
                     o = (Unk020fdeb4B *) &l->mUnk_2b8;
                     f = o->vfunc_7();
                     g = l->vfunc_79();
-                    n = func_020b126c(&d);
+                    n = GetVecLengthXZ(&d);
                     z = n < MUL_FIXED12_ROUNDED(g, f) + 0x8000 ? 1 : 0;
                     if (z != 0) {
                         r.mUnk_30[k].mUnk_00 = l->vfunc_5();
@@ -4070,7 +4070,7 @@ static inline void func_ov002_021001a4_inline19(Vec3 *m, const Vec3 &q) {
     t.x = p.x;
     t.y = p.y;
     t.z = p.z;
-    func_020b1434(m, &t);
+    AddToVec(m, &t);
 }
 
 static inline void func_ov002_021001a4_inline20(Vec3 &v, const Unk02053e88A &a) {
@@ -6155,7 +6155,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->func_ov002_020fc264(&k, 1) != 0) {
                     RemoveMemberAt(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), k);
                 }
-                a->mUnk_5e2 = func_020b2bd4(&data_020f44bc->mUnk_04, 25) + 5;
+                a->mUnk_5e2 = RandomBelow(&data_020f44bc->mUnk_04, 25) + 5;
                 break;
             }
             if (a->mUnk_08 > 0) {
@@ -6372,7 +6372,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     RemoveMemberAt(func_ov002_021001a4_inline(gGameData, a->mUnk_0c), k);
                 }
             }
-            a->mUnk_5e2 = func_020b2bd4(&data_020f44bc->mUnk_04, 25) + 5;
+            a->mUnk_5e2 = RandomBelow(&data_020f44bc->mUnk_04, 25) + 5;
             break;
         }
         case 41:
@@ -6456,7 +6456,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         UnkStruct_0204774c *p = GetTrialMap(a->mUnk_428);
                         UnkStruct_02053f40 *q = data_020f44bc->mUnk_6f18;
                         Vec3 m;
-                        func_020b1468(&m, 0x11000, 0, 0xc800);
+                        SetVec(&m, 0x11000, 0, 0xc800);
                         func_ov002_021001a4_inline19(&m, p->mUnk_19ec);
                         q->func_02053adc(&m, 0);
                     }
@@ -7699,7 +7699,7 @@ void Unk020fb90c::func_ov002_020ff9c8() {
         b.mUnk_20 = 0x012e004a;
     }
     k.mUnk_00 = 0;
-    g = (u8 *) data_020f1864->mUnk_00;
+    g = (u8 *) data_020f1864->mCurrentHeap;
     k.mUnk_04 = g;
     k.mUnk_01 = 4;
     k.mUnk_08 = ExchangeFirstByte(g + 32, &k.mUnk_01);
@@ -8028,7 +8028,7 @@ static inline void func_ov002_020fed34_inline(Vec3 *a, const Vec3 *b) {
     t.x = b->x;
     t.y = b->y;
     t.z = b->z;
-    func_020b144c(a, &t);
+    CopyVec(a, &t);
 }
 
 Unk02003260C *Unk020fb90c::func_ov002_020fed34() {
@@ -8105,9 +8105,9 @@ Unk02003260C *Unk020fb90c::func_ov002_020fed34() {
                 if (c == 0) {
                     w.x = w.y = w.z = 0;
                 } else {
-                    w.x = func_020b2bb8(&data_020f44bc->mUnk_04, 96) << 9;
+                    w.x = RandomSigned(&data_020f44bc->mUnk_04, 96) << 9;
                     w.y = 0;
-                    w.z = func_020b2bb8(&data_020f44bc->mUnk_04, 64) << 9;
+                    w.z = RandomSigned(&data_020f44bc->mUnk_04, 64) << 9;
                 }
                 c++;
             }
@@ -8566,7 +8566,7 @@ s32 Unk020fb90c::func_ov002_020fe284(MapRecord *a, MapSnatch *b) {
         func_ov002_020fe284_inline(&s24, b->mUnk_19ec);
         Vec3 s36;
         func_ov002_020fe284_inline(&s36, b->mUnk_19f8);
-        func_020b1434(&s36, &s24);
+        AddToVec(&s36, &s24);
         if (s12.x <= s24.x) {
             s12.x = s24.x + 0x200;
         }
@@ -8744,21 +8744,21 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
     s32 i;
     w = *b->vfunc_130();
     t1 = *c->vfunc_130();
-    func_020b141c(&w, &t1);
-    if (func_020b126c(&w) < 0x4000) {
+    SubtractFromVec(&w, &t1);
+    if (GetVecLengthXZ(&w) < 0x4000) {
         o = *b->vfunc_130();
     } else {
-        func_020b12fc(&w, 0x4000);
+        ResizeVec(&w, 0x4000);
         t2 = *c->vfunc_130();
-        func_020b1434(&w, &t2);
+        AddToVec(&w, &t2);
         o = w;
         t3 = *b->vfunc_130();
-        func_020b141c(&w, &t3);
-        n = func_020b126c(&w) / 0x2000 + 1;
-        func_020b1344(&w, n << 12);
+        SubtractFromVec(&w, &t3);
+        n = GetVecLengthXZ(&w) / 0x2000 + 1;
+        DivideVec(&w, n << 12);
         v = *b->vfunc_130();
         u = v;
-        func_020b1434(&u, &w);
+        AddToVec(&u, &w);
         s = b->mUnk_2fc;
         if (SetProbeMap(&s, (Unk02003260C *) b->mUnk_2f8) != 0) {
             for (i = 0; i < n; i++) {
@@ -8767,8 +8767,8 @@ void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c) {
                     o = t4;
                     break;
                 } else {
-                    func_020b144c(&v, &u);
-                    func_020b1434(&u, &w);
+                    CopyVec(&v, &u);
+                    AddToVec(&u, &w);
                 }
             }
             NopMapCollProbe(&s);
@@ -8874,10 +8874,10 @@ Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c) {
     w.x = b->x;
     w.y = b->y;
     w.z = b->z;
-    func_020b141c(&v, &w);
+    SubtractFromVec(&v, &w);
     v.y = 0;
-    if (func_020b126c(&v) > 0) {
-        func_020b132c(&v);
+    if (GetVecLengthXZ(&v) > 0) {
+        NormalizeVec(&v);
     }
     r.z = 0;
     r.y = 0;
@@ -8888,14 +8888,14 @@ Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c) {
     if (v1 > v2) {
         if (v.x > 0) {
             t1 = *c;
-            func_020b144c(&r, &t1);
+            CopyVec(&r, &t1);
             r.x += 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
             }
         } else {
             t2 = *c;
-            func_020b144c(&r, &t2);
+            CopyVec(&r, &t2);
             r.x -= 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
@@ -8903,14 +8903,14 @@ Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c) {
         }
         if (v.z > 0) {
             t3 = *c;
-            func_020b144c(&r, &t3);
+            CopyVec(&r, &t3);
             r.z += 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
             }
         } else {
             t4 = *c;
-            func_020b144c(&r, &t4);
+            CopyVec(&r, &t4);
             r.z -= 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
@@ -8919,14 +8919,14 @@ Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c) {
     } else {
         if (v.z > 0) {
             t5 = *c;
-            func_020b144c(&r, &t5);
+            CopyVec(&r, &t5);
             r.z += 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
             }
         } else {
             t6 = *c;
-            func_020b144c(&r, &t6);
+            CopyVec(&r, &t6);
             r.z -= 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
@@ -8934,14 +8934,14 @@ Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c) {
         }
         if (v.x > 0) {
             t7 = *c;
-            func_020b144c(&r, &t7);
+            CopyVec(&r, &t7);
             r.x += 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
             }
         } else {
             t8 = *c;
-            func_020b144c(&r, &t8);
+            CopyVec(&r, &t8);
             r.x -= 0x2000;
             if (IsProbeAreaFree(&s, &r) != 0) {
                 goto done;
@@ -8949,7 +8949,7 @@ Vec3 func_ov002_020fd94c(Unk02003260C *a, Vec3 *b, Vec3 *c) {
         }
     }
     t9 = *c;
-    func_020b144c(&r, &t9);
+    CopyVec(&r, &t9);
 done:
     NopMapCollProbe(&s);
     return r;
@@ -9793,7 +9793,7 @@ s32 Unk020fb90c::func_ov002_020fc264(s32 *b, s32 c) {
             }
         }
         if (n > 0) {
-            s32 k = func_020b2bd4(&data_020f44bc->mUnk_04, n);
+            s32 k = RandomBelow(&data_020f44bc->mUnk_04, n);
             s32 v2 = v1[k];
             if (func_ov002_020fc544(v2, c) != 0) {
                 *b = v2;
@@ -9926,7 +9926,7 @@ Unk02003260A *Unk020fb90c::func_ov002_020fbf24(s32 b, s32 c) {
             s32 x;
             s32 z;
             d1 = *p->vfunc_130();
-            func_020b141c(&d1, (Vec3 *) &(const Unk020fbf24A &) Unk020fbf24A(v3, v4, v5));
+            SubtractFromVec(&d1, (Vec3 *) &(const Unk020fbf24A &) Unk020fbf24A(v3, v4, v5));
             x = d1.x;
             if (x < 0) {
                 x = -x;
@@ -9938,7 +9938,7 @@ Unk02003260A *Unk020fb90c::func_ov002_020fbf24(s32 b, s32 c) {
                 }
                 if (z < 0xb000) {
                     if (p->vfunc_68(b, c, 1) == 1) {
-                        s32 v6 = func_020b126c(&d1);
+                        s32 v6 = GetVecLengthXZ(&d1);
                         if (v1 > v6) {
                             v1 = v6;
                             v2 = p;
@@ -10346,26 +10346,26 @@ void UnkStruct_020fb560::func_ov002_020fb560() {
     d2.x = mUnk_10.x;
     d2.y = mUnk_10.y;
     d2.z = mUnk_10.z;
-    func_020b141c(&d1, &d2);
+    SubtractFromVec(&d1, &d2);
     if (mUnk_0c < 45) {
         if (VEC_Mag(&d1) > 0) {
-            func_020b144c(&v0, &d1);
-            func_020b13b4(&v0, mUnk_0c * 91);
+            CopyVec(&v0, &d1);
+            ScaleVec(&v0, mUnk_0c * 91);
             d3.x = mUnk_10.x;
             d3.y = mUnk_10.y;
             d3.z = mUnk_10.z;
-            func_020b1434(&v0, &d3);
+            AddToVec(&v0, &d3);
         } else {
             d4.x = mUnk_1c.x;
             d4.y = mUnk_1c.y;
             d4.z = mUnk_1c.z;
-            func_020b144c(&v0, &d4);
+            CopyVec(&v0, &d4);
         }
     } else {
         d5.x = mUnk_1c.x;
         d5.y = mUnk_1c.y;
         d5.z = mUnk_1c.z;
-        func_020b144c(&v0, &d5);
+        CopyVec(&v0, &d5);
     }
     mUnk_2c = mUnk_2c + mUnk_28;
     if (mUnk_2c < 0) {
@@ -10374,8 +10374,8 @@ void UnkStruct_020fb560::func_ov002_020fb560() {
     mUnk_28 = mUnk_28 - 50;
     v0.y = v0.y + mUnk_2c;
     d1.y = 0;
-    if (func_020b126c(&d1) > 0) {
-        func_020b132c(&d1);
+    if (GetVecLengthXZ(&d1) > 0) {
+        NormalizeVec(&d1);
         r6 = FX_Atan2(-d1.x, -d1.z);
     } else {
         r6 = 0;
@@ -10456,14 +10456,14 @@ void Unk020fb90c::func_ov002_020fb350() {
         }
         a.mUnk_20 = gTrialData->mUnk_0c[r6].mUnk_0c;
         s.mUnk_00 = 0;
-        UnkStruct_020b2690 *t = data_020f1864->mUnk_00;
+        HeapView *t = data_020f1864->mCurrentHeap;
         s.mUnk_04 = t;
         s.mUnk_01 = 4;
-        s.mUnk_08 = ExchangeFirstByte(&t->mUnk_20, &s.mUnk_01);
-        s.mUnk_09 = ExchangeSecondByte(&t->mUnk_22, &s.mUnk_00);
+        s.mUnk_08 = ExchangeFirstByte(&t->mAlignment, &s.mUnk_01);
+        s.mUnk_09 = ExchangeSecondByte(&t->mAllocFromLow, &s.mUnk_00);
         q = new UnkStruct_020fae10(&a);
-        s.mUnk_04->mUnk_22 = s.mUnk_09;
-        s.mUnk_04->mUnk_20 = s.mUnk_08;
+        s.mUnk_04->mAllocFromLow = s.mUnk_09;
+        s.mUnk_04->mAlignment = s.mUnk_08;
         mUnk_1e8 = q;
     } else {
         mUnk_42c = r4;
@@ -10560,22 +10560,22 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     mUnk_3c.mUnk_34 = -6019;
     mUnk_3c.mUnk_38 = 0;
     mUnk_3c.mUnk_3c = 0x2000;
-    func_020b1468(&v1, 0, 0, 256);
+    SetVec(&v1, 0, 0, 256);
     SetCameraPosition(&mUnk_3c, &v1);
-    func_020b1468(&v2, 0, 0, -255);
+    SetVec(&v2, 0, 0, -255);
     v3.x = v2.x;
     v3.y = v2.y;
     v3.z = v2.z;
-    func_020b144c(&mUnk_3c.mUnk_10, &v3);
-    func_020b1468(&v4, 0, 256, 0);
+    CopyVec(&mUnk_3c.mUnk_10, &v3);
+    SetVec(&v4, 0, 256, 0);
     v5.x = v4.x;
     v5.y = v4.y;
     v5.z = v4.z;
-    func_020b144c(&mUnk_3c.mUnk_1c, &v5);
+    CopyVec(&mUnk_3c.mUnk_1c, &v5);
     InitFile(&f);
     OpenCompressibleFile(&f, (const char *) r4);
     n = GetFileDataSize(&f);
-    mUnk_34 = (u8 *) func_020b20e8(n);
+    mUnk_34 = (u8 *) AllocBlock(n);
     ReadFileData(&f, mUnk_34, 0);
     DC_FlushRange(mUnk_34, n);
     r4 = mUnk_34;
@@ -10607,7 +10607,7 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     InitFile(&g);
     OpenCompressibleFile(&g, r7);
     n = GetFileDataSize(&g);
-    mUnk_38 = (u8 *) func_020b20e8(n);
+    mUnk_38 = (u8 *) AllocBlock(n);
     ReadFileData(&g, mUnk_38, 0);
     DC_FlushRange(mUnk_38, n);
     r4 = mUnk_38;
@@ -10632,8 +10632,8 @@ UnkStruct_020fae10::~UnkStruct_020fae10() {
     FreeBillboard(data_020f1888, mUnk_30);
     FreeBillboard(data_020f1888, mUnk_2c);
     FreeBillboard(data_020f1888, mUnk_28);
-    func_020b20b0(mUnk_34);
-    func_020b20b0(mUnk_38);
+    FreeBlock(mUnk_34);
+    FreeBlock(mUnk_38);
     func_0204f9b8(mUnk_04, 0, 0);
     QueueCallOneArg(gCallQueue, 88, 2);
     if (mUnk_04->mUnk_1a68->mUnk_17 == 1) {

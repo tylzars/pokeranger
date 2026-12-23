@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void func_020b20b0(void *block);
+void FreeBlock(void *block);
 void operator delete(void *a);

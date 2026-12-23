@@ -146,7 +146,7 @@ void func_020242a0(CaptureLine *a) {
                 s32 m;
                 a->mUnk_e1c8 = 0;
                 k = (Unk02022808B *) ((u8 *) &((Unk02022808B *) a)[a->mUnk_1000 - 1] + 0x400);
-                func_020b1468(&v, (x - k->mUnk_00_s) << 9, 0, (y - k->mUnk_02_s) << 9);
+                SetVec(&v, (x - k->mUnk_00_s) << 9, 0, (y - k->mUnk_02_s) << 9);
                 m = VEC_Mag(&v);
                 if (m > 0) {
                     Unk020655e0B *p;
@@ -159,7 +159,7 @@ void func_020242a0(CaptureLine *a) {
                     if (m < 0x800) {
                         m = 0x800;
                     }
-                    func_020b12fc(&v, m);
+                    ResizeVec(&v, m);
                     p = FindFirstEffectByIdOwner(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x84, 0);
                     while (p != 0) {
                         SetEffectSteerDirection(p, &v, 0x1000U / (((u32) p->mUnk_334 + 1) << 4));
@@ -288,11 +288,10 @@ void func_02023d78(CaptureLine *a) {
                 if (v1 * v1 + v2 * v2 >= 0x900) {
                     Unk0206a318C u;
                     s32 v3 = FX_Atan2Idx(v1 << 12, v2 << 12);
-                    s32 v4 = (u16) (v3 + func_020b2bb8(&data_020f44bc->mUnk_04, 0x4000)) >> 4;
-                    a->mUnk_de78[i].mUnk_06 += (s16) ((data_020df688[v4 * 2] * 16) >> 12);
-                    a->mUnk_de78[i].mUnk_08 += (s16) ((data_020df688[v4 * 2 + 1] * 16) >> 12);
-                    func_020b1468(&w, x + ((a->mUnk_de78[i].mUnk_06 + 8) << 9), 0,
-                                  z + ((a->mUnk_de78[i].mUnk_08 + 3) << 9));
+                    s32 v4 = (u16) (v3 + RandomSigned(&data_020f44bc->mUnk_04, 0x4000)) >> 4;
+                    a->mUnk_de78[i].mUnk_06 += (s16) ((gSinCosTable[v4 * 2] * 16) >> 12);
+                    a->mUnk_de78[i].mUnk_08 += (s16) ((gSinCosTable[v4 * 2 + 1] * 16) >> 12);
+                    SetVec(&w, x + ((a->mUnk_de78[i].mUnk_06 + 8) << 9), 0, z + ((a->mUnk_de78[i].mUnk_08 + 3) << 9));
                     SetEffectHandle(
                         &u, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0x8d, 0, &w, 0, 0, 0xffff, 4, 0, 6));
                     if (IsEffectAlive(&u)) {
@@ -412,19 +411,19 @@ void func_02023760(CaptureLine *a) {
         switch (r8) {
             case 0: {
                 s32 m = (k.mUnk_00 < 0x80) ? -0x1922 : 0x1922;
-                r7 = m + func_020b2bb8(&data_020f44bc->mUnk_04, 0x648);
+                r7 = m + RandomSigned(&data_020f44bc->mUnk_04, 0x648);
                 r6 = 0x1000;
                 r8 = 1;
             }
             case 1: {
                 s32 s;
                 if (r7 >= 0) {
-                    s = data_020df688[((((r7 << 16) / 0x6488) & 0xffff) >> 4) * 2];
+                    s = gSinCosTable[((((r7 << 16) / 0x6488) & 0xffff) >> 4) * 2];
                 } else {
-                    s = -data_020df688[((((-r7 << 16) / 0x6488) & 0xffff) >> 4) * 2];
+                    s = -gSinCosTable[((((-r7 << 16) / 0x6488) & 0xffff) >> 4) * 2];
                 }
                 s32 e = -(s << 9) >> 12;
-                s32 f = -(data_020df688[((((r7 < 0 ? -r7 : r7) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 9) >> 12;
+                s32 f = -(gSinCosTable[((((r7 < 0 ? -r7 : r7) << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] << 9) >> 12;
                 v2.x += e;
                 v2.z += f;
                 v2.y += r6;

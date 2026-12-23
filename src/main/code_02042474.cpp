@@ -13,7 +13,7 @@ void UnkStruct_020346f0::func_02042474() {
     Unk0206a318C effectLarge;
     Unk0206a318C effectSmall;
     Unk0206a318C effectMid;
-    func_020b1468(&spawnPos, posX->x, posY->y, posZ->z + 0x400);
+    SetVec(&spawnPos, posX->x, posY->y, posZ->z + 0x400);
     if (IsLargeSize() != 0) {
         SpawnPlainEffect(&effectLarge, this, 0xfd, &spawnPos, 0, 0, 0xffff);
     } else if (IsSmallSize() != 0) {

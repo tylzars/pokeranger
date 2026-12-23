@@ -68,7 +68,7 @@ void func_020232e0(CaptureLine *a, s32 b, s32 c, s32 d) {
     Unk0206a318C t4;
     s32 i;
     v = func_02024a4c_inline();
-    func_020b1468(&v1, v.x + ((b + 8) << 9), 0, v.z + ((c + 3) << 9));
+    SetVec(&v1, v.x + ((b + 8) << 9), 0, v.z + ((c + 3) << 9));
     switch (a->mUnk_e1f8) {
         case 9:
             if (d > 0x100000) {
@@ -115,7 +115,7 @@ void func_02023168(CaptureLine *a) {
             a->mUnk_5888.mUnk_80 = -0x8000;
         }
         Vec3 w;
-        func_020b1468(&w, (x - 128) << 5, (y - 96) << 5, 0x400);
+        SetVec(&w, (x - 128) << 5, (y - 96) << 5, 0x400);
         SetBillboardPosition(&a->mUnk_55cc, &w);
         SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
     } else if (a->mUnk_4c82 != 0) {

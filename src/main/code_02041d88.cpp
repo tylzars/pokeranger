@@ -26,7 +26,7 @@ void UnkStruct_020346f0::func_02041e98() {
     Vec3 *forZ = vfunc_76();
     Vec3 position;
     Unk0206a318C handle;
-    func_020b1468(&position, forX->x, 0, forZ->z);
+    SetVec(&position, forX->x, 0, forZ->z);
     SpawnPlainEffect(&handle, this, 0x21, &position, NULL, NULL, 0xffff);
 }
 
@@ -36,8 +36,8 @@ void UnkStruct_020346f0::SpawnEffectBelow(Unk0206a318C *outHandle) {
     Vec3 position;
     Vec3 direction;
     Unk0206a318C handle;
-    func_020b1468(&position, forX->x, 0, forZ->z);
-    func_020b1468(&direction, 0, 0, 1);
+    SetVec(&position, forX->x, 0, forZ->z);
+    SetVec(&direction, 0, 0, 1);
     SpawnPlainEffect(&handle, this, 0xc3, &position, NULL, &direction, 0xffff);
     outHandle->mUnk_00 = handle.mUnk_00;
     outHandle->mUnk_04 = handle.mUnk_04;
@@ -58,6 +58,6 @@ void UnkStruct_020346f0::func_02041d88() {
     Vec3 *forZ = vfunc_76();
     Vec3 position;
     Unk0206a318C handle;
-    func_020b1468(&position, forX->x, forY->y, forZ->z + 1);
+    SetVec(&position, forX->x, forY->y, forZ->z + 1);
     SpawnPlainEffect(&handle, this, 0x68, &position, NULL, NULL, 0xffff);
 }

@@ -156,7 +156,7 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
         case 1:
             mUnk_58 = 1;
             OpenCompressibleFile(&f, "obj_next_msg.dat");
-            mUnk_54 = func_020b20e8(func_0209a910_inline2(&f, 1));
+            mUnk_54 = AllocBlock(func_0209a910_inline2(&f, 1));
             ReadFileData(&f, mUnk_54, 0);
             DC_FlushRange(mUnk_54, GetFileDataSize(&f));
             LoadDataFileData(&g, mUnk_54, GetFileDataSize(&f));
@@ -168,7 +168,7 @@ MessageWindowObject::MessageWindowObject(s32 b, s32 c, s32 d, u8 *e) : Obj(0) {
         case 2:
             mUnk_58 = 1;
             OpenCompressibleFile(&f, "obj_msg_icon.dat");
-            mUnk_54 = func_020b20e8(func_0209a910_inline2(&f, 1));
+            mUnk_54 = AllocBlock(func_0209a910_inline2(&f, 1));
             ReadFileData(&f, mUnk_54, 0);
             DC_FlushRange(mUnk_54, GetFileDataSize(&f));
             LoadDataFileData(&g, mUnk_54, GetFileDataSize(&f));
@@ -202,7 +202,7 @@ MessageWindowObject::MessageWindowObject(Obj &a, s32 b, s32 c, s32 d) : Obj(a) {
 
 MessageWindowObject::~MessageWindowObject() {
     if (mUnk_54 != 0) {
-        func_020b20b0(mUnk_54);
+        FreeBlock(mUnk_54);
     }
     mUnk_54 = 0;
     if (mUnk_59 != 0) {
@@ -213,7 +213,7 @@ MessageWindowObject::~MessageWindowObject() {
 
 void func_0209a830(Obj *a, s32 b, s32 c) {
     Vec3 v;
-    func_020b1468(&v, b, c, 0x800);
+    SetVec(&v, b, c, 0x800);
     func_02029efc(a, &v);
 }
 
@@ -254,19 +254,19 @@ MessageWindow::MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f) {
 
 MessageWindow::~MessageWindow() {
     func_0209a2b0(1);
-    func_020b20b0(mUnk_48);
-    func_020b20b0(mUnk_6c);
+    FreeBlock(mUnk_48);
+    FreeBlock(mUnk_6c);
     if (mUnk_74 != 0) {
-        func_020b20b0(mUnk_74);
+        FreeBlock(mUnk_74);
     }
     if (mUnk_78 != 0) {
-        func_020b20b0(mUnk_78);
+        FreeBlock(mUnk_78);
     }
     if (mUnk_7c != 0) {
-        func_020b20b0(mUnk_7c);
+        FreeBlock(mUnk_7c);
     }
     if (mUnk_5c != 0) {
-        func_020b20b0(mUnk_5c);
+        FreeBlock(mUnk_5c);
     }
     func_02099e88(mUnk_e8);
     mUnk_ec = 0;
@@ -288,7 +288,7 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     func_02098e70(data_020f4754, this, 0);
     c = gMissionState;
     if (c != 0) {
-        SetVariable(c, 0x001000d4, func_020b2bd4(&data_020f44bc->mUnk_04, 12));
+        SetVariable(c, 0x001000d4, RandomBelow(&data_020f44bc->mUnk_04, 12));
     }
     mUnk_51 = b->mUnk_04;
     mUnk_52 = b->mUnk_08;
@@ -317,8 +317,8 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
     mUnk_a0.mUnk_00 = b->mUnk_20.mUnk_00;
     mUnk_a0.mUnk_04 = b->mUnk_20.mUnk_04;
     mUnk_a0.mUnk_08 = b->mUnk_20.mUnk_08;
-    mUnk_48 = (u16 *) func_020b20e8(0x1000);
-    mUnk_6c = func_020b20e8(0x20);
+    mUnk_48 = (u16 *) AllocBlock(0x1000);
+    mUnk_6c = AllocBlock(0x20);
     for (i = 0; i < 32; i++) {
         ((u8 *) mUnk_6c)[i] = 0;
     }
@@ -342,12 +342,12 @@ void MessageWindow::func_0209a3a8(Unk0209a3a8 *b) {
             r->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_0209a910_inline(&f) != 0) {
@@ -429,10 +429,10 @@ void MessageWindow::func_0209a0ac() {
     }
     if (OpenCompressibleFile(&f, data_020eda80[mUnk_70].mUnk_00)) {
         if (mUnk_74 != 0) {
-            func_020b20b0(mUnk_74);
+            FreeBlock(mUnk_74);
         }
         r = GetFileDataSize(&f);
-        mUnk_74 = func_020b20e8(r);
+        mUnk_74 = AllocBlock(r);
         ReadFileData(&f, mUnk_74, 0);
         DC_FlushRange(mUnk_74, r);
         if (mUnk_80 == 0) {
@@ -443,9 +443,9 @@ void MessageWindow::func_0209a0ac() {
     }
     if (OpenCompressibleFile(&f, data_020eda80[mUnk_70].mUnk_04)) {
         if (mUnk_78 != 0) {
-            func_020b20b0(mUnk_78);
+            FreeBlock(mUnk_78);
         }
-        mUnk_78 = func_020b20e8(0x20);
+        mUnk_78 = AllocBlock(0x20);
         SeekFileFromStart(&f, data_020eda80[mUnk_70].mUnk_0c << 5);
         ReadFileData(&f, mUnk_78, 0x20);
         if (mUnk_84 == 0) {
@@ -455,9 +455,9 @@ void MessageWindow::func_0209a0ac() {
     }
     if (OpenCompressibleFile(&f, data_020eda80[mUnk_70].mUnk_08)) {
         if (mUnk_7c != 0) {
-            func_020b20b0(mUnk_7c);
+            FreeBlock(mUnk_7c);
         }
-        mUnk_7c = func_020b20e8(0x20);
+        mUnk_7c = AllocBlock(0x20);
         SeekFileFromStart(&f, data_020eda80[mUnk_70].mUnk_0c << 5);
         ReadFileData(&f, mUnk_7c, 0x20);
         if (mUnk_84 == 0) {
@@ -501,7 +501,7 @@ void MessageWindow::func_02099f88(s32 b) {
                 }
             } else {
                 OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
-                mUnk_5c = func_020b20e8(func_0209a910_inline2(&f, 1));
+                mUnk_5c = AllocBlock(func_0209a910_inline2(&f, 1));
                 ReadFileData(&f, mUnk_5c, 0);
                 DC_FlushRange(mUnk_5c, GetFileDataSize(&f));
                 LoadDataFileData(&c, mUnk_5c, GetFileDataSize(&f));
@@ -1155,7 +1155,7 @@ Unk020f4754 *func_02098fac(Unk020f4754 *a) {
     a->mUnk_5c = 0;
     a->mUnk_58 = 0;
     a->mUnk_60 = 0;
-    a->mUnk_2c = (u16 *) func_020b20e8(0x800);
+    a->mUnk_2c = (u16 *) AllocBlock(0x800);
     a->mUnk_30 = 0;
     a->mUnk_64 = 0;
     func_02098da8(a, 1);
@@ -1173,7 +1173,7 @@ Unk020f4754 *func_02098f18(Unk020f4754 *a) {
         }
         a->mUnk_34[i] = 0;
     }
-    func_020b20b0(a->mUnk_2c);
+    FreeBlock(a->mUnk_2c);
     if (a->mUnk_54 != 0) {
         FreeRangeBlock(gRangeAllocator, a->mUnk_54);
     }
@@ -1187,10 +1187,10 @@ Unk020f4754 *func_02098f18(Unk020f4754 *a) {
         FreeRangeBlock(gRangeAllocator, a->mUnk_60);
     }
     if (a->mUnk_64 != 0) {
-        func_020b20b0(a->mUnk_64);
+        FreeBlock(a->mUnk_64);
     }
     if (a->mUnk_68 != 0) {
-        func_020b20b0(a->mUnk_68);
+        FreeBlock(a->mUnk_68);
     }
     data_020f4754 = 0;
     return a;
@@ -1228,7 +1228,7 @@ void *func_02098da8(Unk020f4754 *a, s32 b) {
     if (b != 0) {
         if (a->mUnk_64 == 0) {
             OpenCompressibleFile(&f, "window/msgwin_font_n.dat");
-            a->mUnk_64 = func_020b20e8(GetFileDataSize(&f) / 2 * 2);
+            a->mUnk_64 = AllocBlock(GetFileDataSize(&f) / 2 * 2);
             ReadFileData(&f, a->mUnk_64, 0);
             DC_FlushRange(a->mUnk_64, GetFileDataSize(&f));
         }
@@ -1240,7 +1240,7 @@ void *func_02098da8(Unk020f4754 *a, s32 b) {
     }
     if (a->mUnk_68 == 0) {
         OpenCompressibleFile(&f, "window/msgwin_font_b.dat");
-        a->mUnk_68 = func_020b20e8(GetFileDataSize(&f) / 2 * 2);
+        a->mUnk_68 = AllocBlock(GetFileDataSize(&f) / 2 * 2);
         ReadFileData(&f, a->mUnk_68, 0);
         DC_FlushRange(a->mUnk_68, GetFileDataSize(&f));
     }

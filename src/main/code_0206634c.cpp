@@ -104,9 +104,9 @@ void func_0206634c(s32 a, s32 b) {
     s32 v = p[1] << 12;
     s32 s;
     if (r >= 0) {
-        s = data_020df688[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        s = gSinCosTable[(((r << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        s = -data_020df688[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        s = -gSinCosTable[(((-r << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     s32 m = MUL_FIXED12_ROUNDED(v, s);
     if (func_020666fc(b) == 0) {

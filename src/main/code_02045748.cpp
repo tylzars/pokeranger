@@ -66,7 +66,7 @@ Unk02045748::Unk02045748(UnkStruct_020346f0 *b, s32 c)
             mUnk_30[i][j] = b->func_02005400(BuildSegmentDescName(i, j));
         }
     }
-    func_020b1468(&v, 0x10000, 0x10000, 0x1000);
+    SetVec(&v, 0x10000, 0x10000, 0x1000);
     for (i = 0; i < mUnk_00->mUnk_00; i++) {
         u32 n;
         u32 k;

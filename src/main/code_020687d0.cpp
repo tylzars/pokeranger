@@ -173,10 +173,10 @@ void DrawParticleEffect(PolygonEffect *effect) {
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x141e00d0;
     params = OFFSET_PTR(ParticleEffectParams, effect, 0x3c);
-    cosTilt2 = data_020df688[(params->mSecondTiltAngle >> 4) * 2 + 1];
-    sinTilt1 = data_020df688[(params->mFirstTiltAngle >> 4) * 2];
-    cosSpin = data_020df688[(params->mSpinAngle >> 4) * 2 + 1];
-    sinSpin = data_020df688[(params->mSpinAngle >> 4) * 2];
+    cosTilt2 = gSinCosTable[(params->mSecondTiltAngle >> 4) * 2 + 1];
+    sinTilt1 = gSinCosTable[(params->mFirstTiltAngle >> 4) * 2];
+    cosSpin = gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1];
+    sinSpin = gSinCosTable[(params->mSpinAngle >> 4) * 2];
     halfCos = cosSpin >> 1;
     halfSin = sinSpin >> 1;
     quarterSin = sinSpin >> 2;
@@ -189,7 +189,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
         view = (EffectParticleView *) ((u8 *) params + index * 14);
         func_020687d0_inline3(v.x + (view->mParticle.mOffsetX << 4), v.y + (view->mParticle.mOffsetY << 4), v.z + 1);
         func_020687d0_inline4(view->mParticle.mScale, view->mParticle.mScale, view->mParticle.mScale);
-        brightness = (data_020df688[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;
+        brightness = (gSinCosTable[(params->mSpinAngle >> 4) * 2 + 1] * 8) >> 12;
         if (brightness > 0) {
             green = (view->mParticle.mColor & 0x3e0) ? 31 : brightness;
             red = (view->mParticle.mColor & 0x1f) ? 31 : brightness;

@@ -125,8 +125,8 @@ UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
     Vec3 t3;
     Vec3 t4;
     Vec3 u;
-    func_020b1468(&t1, 0, 0, 0x1000);
-    func_020b1468(&t2, 0, 0, 0);
+    SetVec(&t1, 0, 0, 0x1000);
+    SetVec(&t2, 0, 0, 0);
     l.x += 0x7d0;
     l.y += 0x7d0;
     t2.y += 0x7d0;
@@ -140,10 +140,10 @@ UnkStruct_02063c04::UnkStruct_02063c04(s32 a)
     u.x = t2.x;
     u.y = t2.y;
     u.z = t2.z;
-    func_020b144c(&mUnk_56c.mUnk_10, &u);
-    func_020b1468(&t3, 0, 0, 0x800);
+    CopyVec(&mUnk_56c.mUnk_10, &u);
+    SetVec(&t3, 0, 0, 0x800);
     SetBillboardPosition(&mUnk_00c, &t3);
-    func_020b1468(&t4, 0, 0, 0x800);
+    SetVec(&t4, 0, 0, 0x800);
     SetBillboardPosition(&mUnk_2bc, &t4);
     GetBillboardTexture(&mUnk_00c)->mFlags |= 0x20;
     GetBillboardTexture(&mUnk_2bc)->mFlags |= TEXTURE_VRAM_LARGE_PALETTE;
@@ -156,7 +156,7 @@ UnkStruct_02063c04::~UnkStruct_02063c04() {
 
 void UnkStruct_02063c04::func_020641a4() {
     if (mUnk_004 != 0) {
-        func_020b20b0(mUnk_004);
+        FreeBlock(mUnk_004);
         mUnk_004 = 0;
     }
     if (mUnk_000 != 0) {
@@ -269,7 +269,7 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
             mUnk_008 = GetFileDataSize(&f);
             {
                 UnkStruct_020ad118 g;
-                mUnk_004 = func_020b20e8(mUnk_008);
+                mUnk_004 = AllocBlock(mUnk_008);
                 ReadFileData(&f, mUnk_004, 0);
                 DC_FlushRange(mUnk_004, mUnk_008);
                 DataFile *p = (DataFile *) ::operator new(0x3c);
@@ -292,7 +292,7 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
         func_020d5918(s, "ObjDesc");
         v = (Unk02007048B *) FindDataFileEntry(mUnk_000, s);
         SetBillboardDataAndRestart(&mUnk_00c, v);
-        func_020b1468(&t, 0, data_020dde0c[a].mUnk_15 << 9, 0x800);
+        SetVec(&t, 0, data_020dde0c[a].mUnk_15 << 9, 0x800);
         mUnk_5c0.x = t.x;
         mUnk_5c0.y = t.y;
         mUnk_5c0.z = t.z;

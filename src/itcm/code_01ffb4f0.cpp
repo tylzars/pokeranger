@@ -173,14 +173,14 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             if (tries > 20) {
                 Vec3 startCopy;
                 startCopy = *start;
-                func_020b144c(&wanted, &startCopy);
+                CopyVec(&wanted, &startCopy);
                 break;
             }
             if (sidestepped != 0) {
                 Vec3 hitCopy;
                 Vec3 hitPos = probe->mHitPos;
                 hitCopy = hitPos;
-                func_020b144c(&wanted, &hitCopy);
+                CopyVec(&wanted, &hitCopy);
                 break;
             }
             Vec3 nextFrom = probe->mHitPos;
@@ -191,36 +191,36 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             slide = slidePos;
             Vec3 fromCopy;
             fromCopy = from;
-            func_020b141c(&slide, &fromCopy);
+            SubtractFromVec(&slide, &fromCopy);
             length = VEC_Mag(&slide);
             if (length == 0) {
                 Vec3 stopPos;
                 stopPos = from;
-                func_020b144c(&wanted, &stopPos);
+                CopyVec(&wanted, &stopPos);
                 break;
             }
-            func_020b132c(&slide);
+            NormalizeVec(&slide);
             Vec3 normalCopy;
             normalCopy = normal;
             VEC_CrossProduct(&normalCopy, &slide, &normalCopy);
             cross = normalCopy;
             crossLength = VEC_Mag(&cross);
             if (crossLength == 0) {
-                func_020b13b4(&slide, reverse);
+                ScaleVec(&slide, reverse);
                 if (FindSidestepDirection(probe, &from, &slide, &slide) != 0) {
                     Vec3 sidePos;
                     Vec3 sideBase;
                     Vec3 sideStep;
                     Vec3 sideDir;
                     sideDir = slide;
-                    sideStep = *func_020b13b4(&sideDir, length);
+                    sideStep = *ScaleVec(&sideDir, length);
                     sideBase = from;
-                    sidePos = *func_020b1434(&sideBase, &sideStep);
-                    func_020b144c(&wanted, &sidePos);
+                    sidePos = *AddToVec(&sideBase, &sideStep);
+                    CopyVec(&wanted, &sidePos);
                 } else {
                     Vec3 fromStop;
                     fromStop = from;
-                    func_020b144c(&wanted, &fromStop);
+                    CopyVec(&wanted, &fromStop);
                     break;
                 }
             } else {
@@ -230,17 +230,17 @@ extern "C" s32 MoveAndSidestepAtWalls(MapColl *probe, Vec3 *start, Vec3 *target,
                 Vec3 slideBase;
                 Vec3 slideStep;
                 Vec3 slideUnit;
-                func_020b132c(&cross);
+                NormalizeVec(&cross);
                 slideCross = cross;
                 VEC_CrossProduct(&slideCross, &normal, &slideCross);
                 slideDir = slideCross;
-                func_020b144c(&slide, &slideDir);
-                func_020b132c(&slide);
+                CopyVec(&slide, &slideDir);
+                NormalizeVec(&slide);
                 slideUnit = slide;
-                slideStep = *func_020b13b4(&slideUnit, length);
+                slideStep = *ScaleVec(&slideUnit, length);
                 slideBase = from;
-                slideEnd = *func_020b1434(&slideBase, &slideStep);
-                func_020b144c(&wanted, &slideEnd);
+                slideEnd = *AddToVec(&slideBase, &slideStep);
+                CopyVec(&wanted, &slideEnd);
                 sidestepped = TRUE;
             }
             tries++;
@@ -276,14 +276,14 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             if (tries > 20) {
                 Vec3 startCopy;
                 startCopy = *start;
-                func_020b144c(&wanted, &startCopy);
+                CopyVec(&wanted, &startCopy);
                 break;
             }
             if (slid != 0) {
                 Vec3 hitCopy;
                 Vec3 hitPos = probe->mHitPos;
                 hitCopy = hitPos;
-                func_020b144c(&wanted, &hitCopy);
+                CopyVec(&wanted, &hitCopy);
                 break;
             }
             Vec3 nextFrom = probe->mHitPos;
@@ -294,15 +294,15 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             slide = slidePos;
             Vec3 fromCopy;
             fromCopy = from;
-            func_020b141c(&slide, &fromCopy);
+            SubtractFromVec(&slide, &fromCopy);
             length = VEC_Mag(&slide);
             if (length == 0) {
                 Vec3 stopPos;
                 stopPos = from;
-                func_020b144c(&wanted, &stopPos);
+                CopyVec(&wanted, &stopPos);
                 break;
             }
-            func_020b132c(&slide);
+            NormalizeVec(&slide);
             Vec3 normalCopy;
             normalCopy = normal;
             VEC_CrossProduct(&normalCopy, &slide, &normalCopy);
@@ -311,7 +311,7 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             if (along == 0) {
                 Vec3 headOnStop;
                 headOnStop = from;
-                func_020b144c(&wanted, &headOnStop);
+                CopyVec(&wanted, &headOnStop);
                 break;
             }
             Vec3 wantedCopy;
@@ -324,19 +324,19 @@ extern "C" s32 MoveAndSlideAlongWalls(MapColl *probe, Vec3 *start, Vec3 *target,
             Vec3 slideUnit;
             fromBase = from;
             wantedCopy = wanted;
-            move = *func_020b141c(&wantedCopy, &fromBase);
-            func_020b132c(&cross);
+            move = *SubtractFromVec(&wantedCopy, &fromBase);
+            NormalizeVec(&cross);
             crossCopy = cross;
             VEC_CrossProduct(&crossCopy, &normal, &crossCopy);
             alongCross = crossCopy;
-            func_020b144c(&slide, &alongCross);
-            func_020b132c(&slide);
+            CopyVec(&slide, &alongCross);
+            NormalizeVec(&slide);
             along = VEC_DotProduct(&move, &slide);
             slideUnit = slide;
-            slideStep = *func_020b13b4(&slideUnit, along);
+            slideStep = *ScaleVec(&slideUnit, along);
             slideBase = from;
-            slideEnd = *func_020b1434(&slideBase, &slideStep);
-            func_020b144c(&wanted, &slideEnd);
+            slideEnd = *AddToVec(&slideBase, &slideStep);
+            CopyVec(&wanted, &slideEnd);
             slid = TRUE;
             tries++;
         }

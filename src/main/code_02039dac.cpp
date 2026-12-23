@@ -32,9 +32,9 @@ u16 UnkStruct_020346f0::AdvanceWeaveMove(Vec3 *move, int speed) {
         mUnk_6e4[0] += e ? 107 : -107;
         e = mUnk_6e4[0];
         if (e >= 0) {
-            k = data_020df688[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            k = gSinCosTable[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            k = -data_020df688[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            k = -gSinCosTable[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
         AddHeadingStep(move, speed, WrapRadians(v + k));
         if (distance < speed * 16) {

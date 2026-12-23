@@ -170,11 +170,11 @@ void DistselectPlayer::func_020fb0c0(s32 b) {
             mUnk_2ba = 1;
         case 1:
             w = t[0];
-            func_020b144c(&mUnk_2d4, &w);
+            CopyVec(&mUnk_2d4, &w);
             break;
         case 2:
             x = t[0];
-            func_020b144c(&mUnk_2d4, &x);
+            CopyVec(&mUnk_2d4, &x);
             c = mUnk_2e0;
             mUnk_2b6 = c;
             mUnk_2b8 = c;
@@ -182,7 +182,7 @@ void DistselectPlayer::func_020fb0c0(s32 b) {
             break;
         case 3:
             y = t[0];
-            func_020b144c(&mUnk_2d4, &y);
+            CopyVec(&mUnk_2d4, &y);
             v.z = 0x800;
             SetBillboardPosition(this, &v);
             c = mUnk_2e0;
@@ -192,7 +192,7 @@ void DistselectPlayer::func_020fb0c0(s32 b) {
             break;
         case 4:
             z = t[1];
-            func_020b144c(&mUnk_2d4, &z);
+            CopyVec(&mUnk_2d4, &z);
             v.z = 0x400;
             SetBillboardPosition(this, &v);
             break;
@@ -271,7 +271,7 @@ ModeDistselectInit::ModeDistselectInit() {
     ResetVramHeaps(gTextureVramMgr, 0x20000, 0x10000);
     SetRegionRanges(gRegionAllocator, 0, 0, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x10000);
     ResetRanges(gRangeAllocator);
-    func_020b1074(1, func_ov007_020fafb4);
+    SetIntrHandler(1, func_ov007_020fafb4);
 }
 
 static inline s32 func_ov007_020fab94_inline(CompressibleFile *f) {
@@ -298,17 +298,17 @@ ModeDistselect::ModeDistselect()
     mUnk_003c.mUnk_34 = data_ov007_020fb4d8.y;
     mUnk_003c.mUnk_38 = data_ov007_020fb4d8.z;
     mUnk_003c.mUnk_3c = data_ov007_020fb4d8.wComponent;
-    func_020b1468(&v, 0, 0, 0x1000);
+    SetVec(&v, 0, 0, 0x1000);
     SetCameraPosition(&mUnk_003c, &v);
-    func_020b1468(&w, 0, 0, 0);
+    SetVec(&w, 0, 0, 0);
     x.x = w.x;
     x.y = w.y;
     x.z = w.z;
-    func_020b144c(&mUnk_003c.mUnk_10, &x);
+    CopyVec(&mUnk_003c.mUnk_10, &x);
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/charmake_back.dat");
-    mUnk_3aa0 = func_020b20e8(func_ov007_020fab94_inline2(&f, 1));
+    mUnk_3aa0 = AllocBlock(func_ov007_020fab94_inline2(&f, 1));
     ReadFileData(&f, mUnk_3aa0, 0);
     DC_FlushRange(mUnk_3aa0, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_3aa0, GetFileDataSize(&f));
@@ -326,14 +326,14 @@ ModeDistselect::ModeDistselect()
 
 ModeDistselect::~ModeDistselect() {
     if (mUnk_3aa0 != 0) {
-        func_020b20b0(mUnk_3aa0);
+        FreeBlock(mUnk_3aa0);
         mUnk_3aa0 = 0;
     }
     if (func_02098a3c(data_020f4754, mUnk_329c) != 0) {
         delete mUnk_329c;
     }
     RemoveUnusedDataFiles(GetDataFileCache());
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
 }
 
 static inline s32 func_ov007_020fa4ac_inline(DistselectPlayer *p) {

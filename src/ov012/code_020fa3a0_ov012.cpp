@@ -100,7 +100,7 @@ ModeCheckSystemInit::ModeCheckSystemInit() {
     SetRegionRangesEx(gRegionAllocator, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x18000, 0x18000, 0x20000, 0x4000,
                       0x8000, 0x8000, 0xc000, 0xc000, 0x10000, 0x10000, 0x18000);
     ResetRanges(gRangeAllocator);
-    func_020b1074(1, ModeCheckSystemVBlank);
+    SetIntrHandler(1, ModeCheckSystemVBlank);
     EnableIntrWithVBlank(1);
     GX_VBlankIntr(1);
     u16 oldIme = reg_OS_IME;
@@ -115,7 +115,7 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
     mDelayTimer = 0;
     LoadSaveBlackBg();
     mUnk_603c = (void *) new PixelByte[GetBeaconDownloadWorkSize()];
-    mUnk_6040 = func_020b20e8(0xf000);
+    mUnk_6040 = AllocBlock(0xf000);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e584(3);
     data_020f18c8->mUnk_08.func_0201e584(2);
@@ -131,15 +131,15 @@ ModeCheckSystem::~ModeCheckSystem() {
         }
     }
     if (mUnk_603c != NULL) {
-        func_020b20b0(mUnk_603c);
+        FreeBlock(mUnk_603c);
     }
     if (mUnk_6040 != NULL) {
-        func_020b20b0(mUnk_6040);
+        FreeBlock(mUnk_6040);
     }
     if (mSaveBlackFile != NULL) {
-        func_020b20b0(mSaveBlackFile);
+        FreeBlock(mSaveBlackFile);
     }
-    func_020b1074(1, NULL);
+    SetIntrHandler(1, NULL);
     DC_FlushAll();
     IC_InvalidateAll();
     FS_UnloadOverlay(0, (s32) SDK_OVERLAY_OV015_ID);
@@ -414,7 +414,7 @@ void ModeCheckSystem::LoadSaveBlackBg() {
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/menu_saveblack.dat");
     if (mSaveBlackFile == NULL) {
-        mSaveBlackFile = func_020b20e8(GetSaveBlackBufferSize(&file, 1));
+        mSaveBlackFile = AllocBlock(GetSaveBlackBufferSize(&file, 1));
     }
     ReadFileData(&file, mSaveBlackFile, 0);
     DC_FlushRange(mSaveBlackFile, GetFileDataSize(&file));

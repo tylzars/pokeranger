@@ -20,7 +20,7 @@ void UnkStruct_020346f0::UpdateRunHalfwayState(Vec3 *step) {
     switch (mStep) {
         case 0:
             playerPos = *GetPlayerPosition();
-            func_020b144c(&halfway, &playerPos);
+            CopyVec(&halfway, &playerPos);
             halfway.x = (halfway.x + vfunc_76()->x) / 2;
             halfway.z = (halfway.z + vfunc_76()->z) / 2;
             mTargetX = halfway.x;

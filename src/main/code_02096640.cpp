@@ -25,7 +25,7 @@ TextPrinter::TextPrinter() {
 
 TextPrinter::~TextPrinter() {
     if (mOwnsPixels != FALSE) {
-        func_020b20b0(mPixels);
+        FreeBlock(mPixels);
     }
 }
 #pragma thumb off

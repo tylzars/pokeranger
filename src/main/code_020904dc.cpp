@@ -41,11 +41,11 @@ ShadowMgr::ShadowMgr() {
 }
 
 ShadowMgr::~ShadowMgr() {
-    func_020b20b0((void *) mUnk_94);
-    func_020b20b0(mUnk_84[3]);
-    func_020b20b0(mUnk_84[2]);
-    func_020b20b0(mUnk_84[1]);
-    func_020b20b0(mUnk_84[0]);
+    FreeBlock((void *) mUnk_94);
+    FreeBlock(mUnk_84[3]);
+    FreeBlock(mUnk_84[2]);
+    FreeBlock(mUnk_84[1]);
+    FreeBlock(mUnk_84[0]);
     gShadowMgr = NULL;
     __cxa_vec_cleanup((u8 *) mUnk_04, 4, 12, (void (*)(void *)) DestructTextureVram);
 }
@@ -97,28 +97,28 @@ void LoadShadowTextures(Unk020f4730 *mgr) {
     void *data;
     ClearDataFile(&table);
     InitAndOpenFile(&file, "shadow_ss.dat");
-    mgr->mUnk_84[0] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    mgr->mUnk_84[0] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[0];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_SS);
     OpenCompressibleFile(&file, "shadow_s.dat");
-    mgr->mUnk_84[1] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    mgr->mUnk_84[1] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[1];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_S);
     OpenCompressibleFile(&file, "shadow_m.dat");
-    mgr->mUnk_84[2] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    mgr->mUnk_84[2] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[2];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));
     LoadDataFileData(&table, data, GetFileDataSize(&file));
     SetupShadowTexture(mgr, (ShadowFile *) GetDataFileEntry(&table, 0), SHADOW_SIZE_M);
     OpenCompressibleFile(&file, "shadow_l.dat");
-    mgr->mUnk_84[3] = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    mgr->mUnk_84[3] = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
     data = mgr->mUnk_84[3];
     ReadFileData(&file, data, 0);
     DC_FlushRange(data, GetFileDataSize(&file));

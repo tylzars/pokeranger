@@ -31,9 +31,9 @@ static inline s32 PassesFrame(s32 prevFrame, s32 frame, s32 playRate, s32 mark) 
 static inline Vec3 GetFacingVector(s32 angle) {
     s32 sine;
     if (angle >= 0) {
-        sine = data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     } else {
-        sine = -data_020df688[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        sine = -gSinCosTable[(((-angle << 16) / 0x6488 & 0xffff) >> 4) * 2];
     }
     Vec3 direction;
     direction.x = -sine;
@@ -41,7 +41,7 @@ static inline Vec3 GetFacingVector(s32 angle) {
     if (angle < 0) {
         angle = -angle;
     }
-    direction.z = -data_020df688[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
+    direction.z = -gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     return direction;
 }
 
@@ -152,9 +152,9 @@ void UnkStruct_02007bc4::UpdateSounds() {
             angle = vfunc_138();
             facing = GetFacingVector(angle);
             move = mUnk_650;
-            if (func_020b126c(&move) > 0) {
+            if (GetVecLengthXZ(&move) > 0) {
                 move.y = 0;
-                func_020b132c(&move);
+                NormalizeVec(&move);
                 if (VEC_DotProduct(&facing, &move) < 0) {
                     if (n->vfunc_7(99) != 0) {
                         n->vfunc_4(0);

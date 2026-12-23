@@ -124,13 +124,13 @@ static inline Party *func_02009b68_inline4(s32 n) {
 static inline void func_02009b68_inline5(Vec3 *a, const Vec3 &b) {
     Vec3 c;
     c = b;
-    func_020b1434(a, &c);
+    AddToVec(a, &c);
 }
 
 static inline void func_02009b68_inline6(Vec3 *a, const Vec3 &b) {
     Vec3 c;
     c = b;
-    func_020b141c(a, &c);
+    SubtractFromVec(a, &c);
 }
 
 static inline void func_02009b68_inline7(Unk02003260A *a, const Vec3 &v) {
@@ -192,7 +192,7 @@ void func_02009b68(Unk02003260A *a) {
             } else if ((u32) (c - 34) > 1) {
                 v.y = 0;
             } else {
-                func_020b144c(&v, &a->mUnk_738);
+                CopyVec(&v, &a->mUnk_738);
             }
             s32 d = VEC_Mag(&a->mUnk_744);
             if (d > 0) {
@@ -200,9 +200,9 @@ void func_02009b68(Unk02003260A *a) {
                 if (i < 0) {
                     i = 0;
                 }
-                func_020b12fc(&a->mUnk_744, i);
+                ResizeVec(&a->mUnk_744, i);
                 if (i > 0) {
-                    func_020b1434(&v, &a->mUnk_744);
+                    AddToVec(&v, &a->mUnk_744);
                 }
             }
             func_02009b68_inline7(a, v);
@@ -214,7 +214,7 @@ void func_02009b68(Unk02003260A *a) {
         Vec3 p8;
         p8 = *q;
         func_02009b68_inline6(&p8, *a->vfunc_130());
-        s32 i = func_020b126c(&p8);
+        s32 i = GetVecLengthXZ(&p8);
         if (i <= 0) {
             return;
         }
@@ -324,7 +324,7 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             if (h > 20) {
                 Vec3 p1;
                 p1 = b;
-                func_020b144c(&f, &p1);
+                CopyVec(&f, &p1);
                 break;
             }
             Vec3 p2 = a->mUnk_2fc.mHitPos;
@@ -335,12 +335,12 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             m = p4;
             Vec3 p5;
             p5 = e;
-            func_020b141c(&m, &p5);
+            SubtractFromVec(&m, &p5);
             i = VEC_Mag(&m);
             if (i == 0) {
                 Vec3 p6;
                 p6 = e;
-                func_020b144c(&f, &p6);
+                CopyVec(&f, &p6);
                 break;
             }
             m.y = 0;
@@ -351,17 +351,17 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
             VEC_CrossProduct(&p7, &m, &p7);
             o = p7;
             j = VEC_Mag(&o);
-            func_020b13b4(&m, -0x1000);
+            ScaleVec(&m, -0x1000);
             if (l.z <= -0xf9c) {
                 j = func_02010c5c(a, &e, &m);
                 if (j == 0) {
                     Vec3 p8;
                     p8 = e;
-                    func_020b144c(&f, &p8);
+                    CopyVec(&f, &p8);
                 } else {
                     Vec3 p9;
                     p9 = e;
-                    func_020b144c(&f, &p9);
+                    CopyVec(&f, &p9);
                     f.x = e.x + (s32) (((s64) j * i + 0x800) >> 12);
                 }
             } else {
@@ -372,14 +372,14 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
                         Vec3 p12;
                         Vec3 p13;
                         p13 = m;
-                        p12 = *func_020b13b4(&p13, i);
+                        p12 = *ScaleVec(&p13, i);
                         p11 = e;
-                        p10 = *func_020b1434(&p11, &p12);
-                        func_020b144c(&f, &p10);
+                        p10 = *AddToVec(&p11, &p12);
+                        CopyVec(&f, &p10);
                     } else {
                         Vec3 p14;
                         p14 = e;
-                        func_020b144c(&f, &p14);
+                        CopyVec(&f, &p14);
                         break;
                     }
                 } else {
@@ -389,17 +389,17 @@ s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d) {
                     Vec3 p18;
                     Vec3 p19;
                     Vec3 p20;
-                    func_020b132c(&o);
+                    NormalizeVec(&o);
                     p16 = o;
                     VEC_CrossProduct(&p16, &l, &p16);
                     p15 = p16;
-                    func_020b144c(&m, &p15);
-                    func_020b132c(&m);
+                    CopyVec(&m, &p15);
+                    NormalizeVec(&m);
                     p20 = m;
-                    p19 = *func_020b13b4(&p20, i);
+                    p19 = *ScaleVec(&p20, i);
                     p18 = e;
-                    p17 = *func_020b1434(&p18, &p19);
-                    func_020b144c(&f, &p17);
+                    p17 = *AddToVec(&p18, &p19);
+                    CopyVec(&f, &p17);
                 }
             }
             h++;

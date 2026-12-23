@@ -279,7 +279,7 @@ void UnkStruct_02007bc4::EnterState37(Vec3 *goal) {
     func_02004204(0);
     offset = *goal;
     position = *vfunc_130();
-    func_020b141c(&offset, &position);
+    SubtractFromVec(&offset, &position);
     if (VEC_Mag(&offset) > 0) {
         func_020140ac(this, FX_Atan2(offset.x, offset.z));
     }

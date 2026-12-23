@@ -13,7 +13,7 @@
 
 Unk020011fc::Unk020011fc() : mUnk_04(), mUnk_0c(), mUnk_cc() {
     mUnk_146dc = 0;
-    u32 b = (u32) func_020b20e8(0x6df60);
+    u32 b = (u32) AllocBlock(0x6df60);
     b = b + (0x40 - (b & 0x3f));
     Unk020f500c *c = (Unk020f500c *) ::operator new(0xa8);
     if (c != 0) {

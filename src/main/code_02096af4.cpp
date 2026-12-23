@@ -41,7 +41,7 @@ KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     mUnk_50 = (s32) func_02029380((u8 *) "standObjDesc");
     func_02097aa8(this, 1);
     Vec3 v;
-    func_020b1468(&v, 0x100, 0x100, 0x800);
+    SetVec(&v, 0x100, 0x100, 0x800);
     func_02029efc(this, &v);
 }
 
@@ -299,12 +299,12 @@ FontData *func_02097440(FontData **a, s32 b) {
             r->mGlyphHeight = d;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_02097160_inline(&f) != 0) {
@@ -574,7 +574,7 @@ void func_02096d34(UnkStruct_02096d18 *a, s32 b, s32 c) {
     if (a->mUnk_35e0 == 0) {
         a->mUnk_35e0 = new KeyWaitObj;
     }
-    func_020b1468(&v, b, c, 0x800);
+    SetVec(&v, b, c, 0x800);
     func_02029efc(a->mUnk_35e0, &v);
     func_02097aa8(a->mUnk_35e0, 0);
 }
@@ -617,7 +617,7 @@ void ObjOpenWin::vfunc_08() {
     if (mUnk_54 != 0) {
         mUnk_84 = mUnk_84 - 1;
         if (mUnk_84 > 10) {
-            func_020b1434(&mUnk_58, &mUnk_64);
+            AddToVec(&mUnk_58, &mUnk_64);
             func_02029efc(this, &mUnk_58);
             mUnk_70 = mUnk_80;
             mUnk_74 = 0;

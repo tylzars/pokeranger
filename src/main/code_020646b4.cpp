@@ -25,7 +25,7 @@ CachedDataFile *InitLoadedDataFile(CachedDataFile *node, const char *path) {
     node->mFlags = 0;
     InitFile(&file);
     if (OpenCompressibleFile(&file, path) != 0) {
-        node->mData = func_020b20e8(((GetFileDataSize(&file) >> 2) + 1) << 2);
+        node->mData = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
         node->mSize = ((GetFileDataSize(&file) >> 2) + 1) << 2;
         ReadFileData(&file, node->mData, 0);
         DC_FlushRange(node->mData, GetFileDataSize(&file));
@@ -48,7 +48,7 @@ CachedDataFile *InitEmptyDataFile(CachedDataFile *node, u32 size, s32 flags) {
     node->mRefCount = 1;
     node->mFlags = flags;
     words = (size >> 2) + 1;
-    node->mData = func_020b20e8(words * 4);
+    node->mData = AllocBlock(words * 4);
     node->mSize = words << 2;
     return node;
 }

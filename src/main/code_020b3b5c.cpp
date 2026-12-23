@@ -197,7 +197,7 @@ s32 LoadSaveDirectory(SaveStore *store, s32 copy, ...) {
 s32 ProbeSaveFileEntry(SaveStore *store, SaveFileEntry *entry) {
     s32 offset;
     s32 isRead;
-    offset = GetSaveCopyOffset(store, entry, 0, 1);
+    offset = GetSaveCopyOffset(store, entry, 0, TRUE);
     isRead = ReadCardBackup(gCardBackup, entry->mOffset + offset, gSaveProbeBuffer, 4);
     if (isRead == 0) {
         return 4;
@@ -208,8 +208,8 @@ s32 ProbeSaveFileEntry(SaveStore *store, SaveFileEntry *entry) {
 s32 ReadSaveCopyHeader(SaveStore *store, SaveFileEntry *entry, void *header, s32 copy, ...) {
     u8 isRead;
     s32 offset;
-    offset = GetSaveCopyOffset(store, entry, copy, 1);
-    isRead = ReadCardBackup(gCardBackup, entry->mOffset + offset, header, 24);
+    offset = GetSaveCopyOffset(store, entry, copy, TRUE);
+    isRead = ReadCardBackup(gCardBackup, entry->mOffset + offset, header, SAVE_COPY_HEADER_SIZE);
     if (isRead == 0) {
         return 4;
     }
@@ -252,15 +252,15 @@ s32 LoadSaveCopyData(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *hea
     u8 isValid;
     s32 offset;
     s32 result;
-    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1);
-    result = ReadSaveBytes(store, offset + 24, entry->mDataSize, buffer);
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE);
+    result = ReadSaveBytes(store, offset + SAVE_COPY_HEADER_SIZE, entry->mDataSize, buffer);
     if (result == 0) {
         ScrambleData(store, dataKey, entry->mDataSize, buffer);
         isValid = IsDataCrcValid(store, header->mDataCrc, entry->mDataSize, buffer);
     }
     if (result != 0 || isValid == 0) {
         if ((entry->mFlags & SAVE_FILE_MIRRORED) != 0) {
-            offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 0);
+            offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, FALSE);
             result = ReadSaveBytes(store, offset, entry->mDataSize, buffer);
             if (result != 0) {
                 return result;
@@ -281,11 +281,11 @@ s32 LoadSaveCopyData(SaveStore *store, SaveFileEntry *entry, SaveCopyHeader *hea
 }
 
 void EraseSaveCopy(SaveStore *store, SaveFileEntry *entry, s32 copy, ...) {
-    u8 blank[24];
+    u8 blank[SAVE_COPY_HEADER_SIZE];
     s32 offset;
-    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1);
-    MI_CpuFill8(blank, 0, 24);
-    WriteCardBackup(gCardBackup, offset, blank, 24);
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE);
+    MI_CpuFill8(blank, 0, SAVE_COPY_HEADER_SIZE);
+    WriteCardBackup(gCardBackup, offset, blank, SAVE_COPY_HEADER_SIZE);
 }
 
 struct SaveFileCopyHeaderWords {
@@ -368,17 +368,17 @@ s32 ReadSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *buffer, Save
 void OnSaveBodyWritten(void *jobArg, ...) {
     SaveWriteJob *job = (SaveWriteJob *) jobArg;
     if (WriteSaveDirectoryIfAsked(job) != 0) {
-        job->mState = 0;
+        job->mState = SAVE_JOB_IDLE;
     } else {
-        job->mState = 4;
+        job->mState = SAVE_JOB_FAILED;
     }
 }
 
 s32 WriteSaveCopyTail(SaveStore *store, SaveFileEntry *entry, u8 *data, s32 copy, ...) {
     s32 offset;
     s32 size;
-    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1);
-    offset += 24;
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE);
+    offset += SAVE_COPY_HEADER_SIZE;
     offset += entry->mDataSize - 64;
     size = 64;
     data = data + entry->mDataSize - 64;
@@ -399,7 +399,7 @@ void WriteSaveCopyBodyAsync(SaveStore *store, SaveFileEntry *entry, void *data, 
     s32 offset;
     s32 size;
     store->mWriteJob.mOperation = 2;
-    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, 1) + 24;
+    offset = entry->mOffset + GetSaveCopyOffset(store, entry, copy, TRUE) + SAVE_COPY_HEADER_SIZE;
     size = entry->mDataSize;
     if (writeDirectory != 0) {
         store->mWriteJob.mWriteDirectory = 1;
@@ -407,7 +407,7 @@ void WriteSaveCopyBodyAsync(SaveStore *store, SaveFileEntry *entry, void *data, 
         store->mWriteJob.mWriteDirectory = 0;
     }
     ScrambleData(store, dataKey, size, data);
-    store->mWriteJob.mState = 2;
+    store->mWriteJob.mState = SAVE_JOB_WRITING;
     StartSaveBodyWrite((enum Unk020b3c88A) gCardBackup, offset, data, size, store);
 }
 

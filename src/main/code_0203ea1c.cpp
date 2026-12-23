@@ -193,7 +193,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             if (source != 0) {
                 direction = (Vec3 *) (&source->mUnk_0c);
                 t1 = *direction;
-                func_020b144c(&mUnk_6b0, &t1);
+                CopyVec(&mUnk_6b0, &t1);
                 mUnk_2be = 0;
                 SetState(59);
             }
@@ -243,8 +243,8 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             direction = (Vec3 *) (&source->mUnk_0c);
             directionCopy = *direction;
             t5 = directionCopy;
-            t4 = *func_020b1344(&t5, 0x4000);
-            func_020b144c(&mUnk_6b0, &t4);
+            t4 = *DivideVec(&t5, 0x4000);
+            CopyVec(&mUnk_6b0, &t4);
             mUnk_2be = 0;
             SetState(68);
             break;
@@ -279,7 +279,7 @@ void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {
             }
             direction = &mUnk_3b4;
             t6 = *direction;
-            func_020b144c(&mUnk_6b0, &t6);
+            CopyVec(&mUnk_6b0, &t6);
             mUnk_2be = 0;
             SetState(69);
             break;

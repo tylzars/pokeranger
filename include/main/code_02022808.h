@@ -148,7 +148,7 @@ public:
 
 struct Unk02022808O : Vec3 {
     Unk02022808O(s32 a, s32 b, s32 c) {
-        func_020b1468(this, a, b, c);
+        SetVec(this, a, b, c);
     }
 };
 

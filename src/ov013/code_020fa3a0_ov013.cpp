@@ -290,12 +290,12 @@ static inline Unk020f4fd0 *func_ov013_02100398_inline() {
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
-            r->mGlyphs = (u8 *) func_020b20e8(n);
+            r->mGlyphs = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mGlyphs, 0);
             DC_FlushRange(r->mGlyphs, n);
             OpenCompressibleFile(&f, s);
             n = GetFileDataSize(&f);
-            r->mWidths = (u8 *) func_020b20e8(n);
+            r->mWidths = (u8 *) AllocBlock(n);
             ReadFileData(&f, r->mWidths, 0);
             DC_FlushRange(r->mWidths, n);
             if (func_ov013_02100398_inline2(&f) != 0) {
@@ -329,7 +329,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
     } else {
         OpenCompressibleFile(&f, "mainmenu/DLminun.dat");
     }
-    mUnk_2b0 = func_020b20e8(func_ov013_02106d74_inline(&f, 1));
+    mUnk_2b0 = AllocBlock(func_ov013_02106d74_inline(&f, 1));
     ReadFileData(&f, mUnk_2b0, 0);
     DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
@@ -345,7 +345,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 a) {
 
 CommuCharCtrl::CommuChar::~CommuChar() {
     if (mUnk_2b0 != 0) {
-        func_020b20b0(mUnk_2b0);
+        FreeBlock(mUnk_2b0);
     }
 }
 
@@ -448,7 +448,7 @@ s32 CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
 UnkStruct_02106a30::UnkStruct_02106a30() {
     s32 i;
     s32 t = OS_GetTickLo();
-    mUnk_00 = new Unk020b2bfc(t | 1);
+    mUnk_00 = new RandomState(t | 1);
     for (i = 0; i < 2; i++) {
         mUnk_04[i] = new CommuCharCtrl::CommuChar(i);
         mUnk_0c[i] = 0;
@@ -553,7 +553,7 @@ static inline void func_ov013_02106340_inline(Vec3 *a, Vec3 *b) {
     c.x = b->x;
     c.y = b->y;
     c.z = b->z;
-    func_020b144c(a, &c);
+    CopyVec(a, &c);
 }
 
 void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
@@ -603,8 +603,8 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
                 func_ov013_02106340_inline(&w, mUnk_04[0]->vfunc_08());
             }
             for (i = 0; i < 10; i++) {
-                h = (func_020b2bd4(mUnk_00, 5) * 44 - 96) << 5;
-                e = (func_020b2bd4(mUnk_00, 4) * 24 - 44) << 5;
+                h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
+                e = (RandomBelow(mUnk_00, 4) * 24 - 44) << 5;
                 if (func_ov013_02106228(v.x, v.y, h, e, w.x, v.y, f, g) == 0) {
                     break;
                 }
@@ -646,8 +646,8 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
                     func_ov013_02106340_inline(&w, mUnk_04[0]->vfunc_08());
                 }
                 for (i = 0; i < 10; i++) {
-                    h = (func_020b2bd4(mUnk_00, 5) * 44 - 96) << 5;
-                    e = (func_020b2bd4(mUnk_00, 4) * 24 - 44) << 5;
+                    h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
+                    e = (RandomBelow(mUnk_00, 4) * 24 - 44) << 5;
                     if (func_ov013_02106228(v.x, v.y, h, e, w.x, v.y, j, k) == 0) {
                         break;
                     }
@@ -812,7 +812,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
     InitFile(&f);
     if (a == 0) {
         OpenCompressibleFile(&f, "mainmenu/DLmachine.dat");
-        mUnk_2b0 = func_020b20e8(func_ov013_02106090_inline(&f, 1));
+        mUnk_2b0 = AllocBlock(func_ov013_02106090_inline(&f, 1));
         ReadFileData(&f, mUnk_2b0, 0);
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
@@ -821,7 +821,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
         }
     } else {
         OpenCompressibleFile(&f, "mainmenu/DLmachine_hyouji.dat");
-        mUnk_2b0 = func_020b20e8(func_ov013_02106090_inline(&f, 1));
+        mUnk_2b0 = AllocBlock(func_ov013_02106090_inline(&f, 1));
         ReadFileData(&f, mUnk_2b0, 0);
         DC_FlushRange(mUnk_2b0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_2b0, GetFileDataSize(&f));
@@ -838,7 +838,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 a) {
 
 CommuMachineCtrl::CommuMachine::~CommuMachine() {
     if (mUnk_2b0 != 0) {
-        func_020b20b0(mUnk_2b0);
+        FreeBlock(mUnk_2b0);
     }
 }
 
@@ -1153,7 +1153,7 @@ UnkStruct_02105784::UnkStruct_02105784() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/tamago.dat");
-    mUnk_00 = func_020b20e8(func_ov013_02105784_inline(&f, 1));
+    mUnk_00 = AllocBlock(func_ov013_02105784_inline(&f, 1));
     ReadFileData(&f, mUnk_00, 0);
     DC_FlushRange(mUnk_00, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_00, GetFileDataSize(&f));
@@ -1179,7 +1179,7 @@ UnkStruct_02105784::~UnkStruct_02105784() {
         }
     }
     if (mUnk_00 != 0) {
-        func_020b20b0(mUnk_00);
+        FreeBlock(mUnk_00);
     }
 }
 
@@ -1326,7 +1326,7 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
         }
     }
     if (mUnk_1c != 0) {
-        func_020b20b0(mUnk_1c);
+        FreeBlock(mUnk_1c);
     }
 }
 
@@ -1370,7 +1370,7 @@ void CommuScrollBarCtrl::func_v0() {
     InitFile(&d);
     OpenCompressibleFile(&d, "mainmenu/icon_rnet_obj.dat");
     if (mUnk_1c == 0) {
-        mUnk_1c = func_020b20e8(func_ov013_02104e70_inline(&d, 1));
+        mUnk_1c = AllocBlock(func_ov013_02104e70_inline(&d, 1));
     }
     ReadFileData(&d, mUnk_1c, 0);
     DC_FlushRange(mUnk_1c, GetFileDataSize(&d));
@@ -1492,14 +1492,14 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 a) {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/charmake_cursor.dat");
-    mUnk_20 = func_020b20e8(func_ov013_02104e70_inline(&f, 1));
+    mUnk_20 = AllocBlock(func_ov013_02104e70_inline(&f, 1));
     ReadFileData(&f, mUnk_20, 0);
     DC_FlushRange(mUnk_20, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_20, GetFileDataSize(&f));
     q = FindDataFileEntry(&u, data_ov013_0210711c);
     mUnk_10 = new CommuSetString::CommuCursor((Unk02007048B *) q);
     OpenCompressibleFile(&f, "mainmenu/password_cursor.dat");
-    mUnk_24 = func_020b20e8(func_ov013_02104e70_inline(&f, 1));
+    mUnk_24 = AllocBlock(func_ov013_02104e70_inline(&f, 1));
     ReadFileData(&f, mUnk_24, 0);
     DC_FlushRange(mUnk_24, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_24, GetFileDataSize(&f));
@@ -1529,10 +1529,10 @@ UnkStruct_021048b0::~UnkStruct_021048b0() {
         delete mUnk_1c;
     }
     if (mUnk_20 != 0) {
-        func_020b20b0(mUnk_20);
+        FreeBlock(mUnk_20);
     }
     if (mUnk_24 != 0) {
-        func_020b20b0(mUnk_24);
+        FreeBlock(mUnk_24);
     }
 }
 
@@ -1668,7 +1668,7 @@ void CommuSetString::CommuCursor::func_ov013_021049ec(s32 a) {
     } else if (b < 0) {
         b += 0x200;
     }
-    func_020b1468(&v, (mUnk_2b0 - 128) << 5, (b - 96) << 5, mUnk_2b4);
+    SetVec(&v, (mUnk_2b0 - 128) << 5, (b - 96) << 5, mUnk_2b4);
     SetBillboardPosition(this, &v);
 }
 
@@ -1692,7 +1692,7 @@ void CommuSetString::CommuCursor::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d,
     } else {
         mUnk_84 &= ~1;
     }
-    func_020b1468(&v, (mUnk_2b0 - 128) << 5, (mUnk_2b2 - 96) << 5, mUnk_2b4);
+    SetVec(&v, (mUnk_2b0 - 128) << 5, (mUnk_2b2 - 96) << 5, mUnk_2b4);
     SetBillboardPosition(this, &v);
 }
 
@@ -1765,7 +1765,7 @@ ModeCommuInit::ModeCommuInit() {
     data_020f18c8->mUnk_08.func_0201e584(3);
     data_020f18c8->mUnk_08.func_0201e584(2);
     data_020f18c8->mUnk_08.func_0201e584(0x46);
-    func_020b1074(1, func_ov013_02104878);
+    SetIntrHandler(1, func_ov013_02104878);
     p = func_ov013_02104588_inline(::operator new(0x2c));
     data_ov013_021083e4 = p;
     FindOrLoadEffectFile(p->mUnk_0024.mCache, "ef/koori_pika_m.dat");
@@ -1776,7 +1776,7 @@ static inline void func_ov013_02103cf8_inline(Vec3 *a, Vec3 *b) {
     c.x = b->x;
     c.y = b->y;
     c.z = b->z;
-    func_020b144c(a, &c);
+    CopyVec(a, &c);
 }
 
 static inline u32 func_ov013_02103cf8_inline2(s32 n) {
@@ -1842,9 +1842,9 @@ ModeCommu::ModeCommu()
     s = OS_GetTickLo();
     OS_GetMacAddress(m);
     s *= m[3] * (m[2] * (m[0] * m[1]));
-    mUnk_bc30 = new Unk020b2bfc(s | 1);
+    mUnk_bc30 = new RandomState(s | 1);
     for (i = 0; i < reg_GX_VCOUNT; i++) {
-        func_020b2bfc(mUnk_bc30);
+        NextRandom(mUnk_bc30);
     }
     Vec4 t = {0xc00, -0xc00, -0x1000, 0x1000};
     mUnk_00ac.mUnk_40 = 2;
@@ -1853,10 +1853,10 @@ ModeCommu::ModeCommu()
     mUnk_00ac.mUnk_38 = t.z;
     mUnk_00ac.mUnk_3c = t.wComponent;
     Vec3 v;
-    func_020b1468(&v, 0, 0, 0x1000);
+    SetVec(&v, 0, 0, 0x1000);
     SetCameraPosition(&mUnk_00ac, &v);
     Vec3 w;
-    func_020b1468(&w, 0, 0, 0);
+    SetVec(&w, 0, 0, 0);
     func_ov013_02103cf8_inline(&mUnk_00ac.mUnk_10, &w);
     Vec4 u = {0x10f81, 0, 0, 0x20000};
     mUnk_010c.mUnk_40 = 2;
@@ -1883,16 +1883,16 @@ ModeCommu::ModeCommu()
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x1c00;
     if (mUnk_b400 == 0) {
-        mUnk_b400 = func_020b20e8(0x3000);
+        mUnk_b400 = AllocBlock(0x3000);
     }
     if (mUnk_b408 == 0) {
-        mUnk_b408 = func_020b20e8(0x4000);
+        mUnk_b408 = AllocBlock(0x4000);
     }
     if (mUnk_b40c == 0) {
-        mUnk_b40c = func_020b20e8(0x4800);
+        mUnk_b40c = AllocBlock(0x4800);
     }
     if (mUnk_b410 == 0) {
-        mUnk_b410 = func_020b20e8(0x3c00);
+        mUnk_b410 = AllocBlock(0x3c00);
     }
     func_ov013_02102fd0(0x00d50004);
     func_ov013_02102e28("mainmenu/menu_rnet4.dat");
@@ -1906,45 +1906,45 @@ ModeCommu::ModeCommu()
     reg_G2S_DB_BG1OFS = mUnk_bd66 & 0x1ff;
     mUnk_bc4c = GetCartridgeDataSize();
     if (mUnk_bc4c != 0) {
-        mUnk_bc48 = (u8 *) func_020b20e8(mUnk_bc4c);
+        mUnk_bc48 = (u8 *) AllocBlock(mUnk_bc4c);
         mUnk_bd6c = 5;
         mUnk_bd6d = 5;
     } else {
-        mUnk_bc54 = func_020b20e8(GetWirelessWorkSize());
+        mUnk_bc54 = AllocBlock(GetWirelessWorkSize());
         mUnk_bc58 = new Unk020fa440B;
         mUnk_bc5c = new Unk020fa440B;
-        mUnk_bc44 = func_020b20e8(func_ov013_02103cf8_inline2(1));
-        mUnk_bc48 = (u8 *) func_020b20e8(0xf000);
+        mUnk_bc44 = AllocBlock(func_ov013_02103cf8_inline2(1));
+        mUnk_bc48 = (u8 *) AllocBlock(0xf000);
         if (func_02015270(gGameData) != 0) {
             mUnk_bd90 = func_ov013_020fa61c();
             if (mUnk_bd90 < 22) {
-                if (func_020b2bd4(mUnk_bc30, 2) != 0) {
+                if (RandomBelow(mUnk_bc30, 2) != 0) {
                     mUnk_bd94 = 0;
                 } else {
                     mUnk_bd94 = 1;
                 }
-            } else if (func_020b2bd4(mUnk_bc30, 16) == 0) {
+            } else if (RandomBelow(mUnk_bc30, 16) == 0) {
                 mUnk_bd94 = 8;
             } else if (mUnk_bd90 < 43) {
-                if (func_020b2bd4(mUnk_bc30, 2) != 0) {
+                if (RandomBelow(mUnk_bc30, 2) != 0) {
                     mUnk_bd94 = 2;
                 } else {
                     mUnk_bd94 = 3;
                 }
             } else if (mUnk_bd90 < 64) {
-                if (func_020b2bd4(mUnk_bc30, 2) != 0) {
+                if (RandomBelow(mUnk_bc30, 2) != 0) {
                     mUnk_bd94 = 3;
                 } else {
                     mUnk_bd94 = 4;
                 }
             } else if (mUnk_bd90 < 83) {
-                if (func_020b2bd4(mUnk_bc30, 2) != 0) {
+                if (RandomBelow(mUnk_bc30, 2) != 0) {
                     mUnk_bd94 = 4;
                 } else {
                     mUnk_bd94 = 5;
                 }
             } else {
-                if (func_020b2bd4(mUnk_bc30, 2) != 0) {
+                if (RandomBelow(mUnk_bc30, 2) != 0) {
                     mUnk_bd94 = 6;
                 } else {
                     mUnk_bd94 = 7;
@@ -1986,13 +1986,13 @@ ModeCommu::~ModeCommu() {
         ::operator delete(mUnk_bd98);
     }
     if (mUnk_bc48 != 0) {
-        func_020b20b0(mUnk_bc48);
+        FreeBlock(mUnk_bc48);
     }
     if (mUnk_bc44 != 0) {
-        func_020b20b0(mUnk_bc44);
+        FreeBlock(mUnk_bc44);
     }
     if (mUnk_bc54 != 0) {
-        func_020b20b0(mUnk_bc54);
+        FreeBlock(mUnk_bc54);
     }
     if (mUnk_bc58 != 0) {
         ::operator delete(mUnk_bc58);
@@ -2001,10 +2001,10 @@ ModeCommu::~ModeCommu() {
         ::operator delete(mUnk_bc5c);
     }
     if (mUnk_bd30 != 0) {
-        func_020b20b0(mUnk_bd30);
+        FreeBlock(mUnk_bd30);
     }
     if (mUnk_bd58 != 0) {
-        func_020b20b0(mUnk_bd58);
+        FreeBlock(mUnk_bd58);
     }
     p = mUnk_b600;
     if (p != 0) {
@@ -2039,46 +2039,46 @@ ModeCommu::~ModeCommu() {
         delete mUnk_b5b0;
     }
     if (mUnk_b538 != 0) {
-        func_020b20b0(mUnk_b538);
+        FreeBlock(mUnk_b538);
     }
     if (mUnk_b53c != 0) {
-        func_020b20b0(mUnk_b53c);
+        FreeBlock(mUnk_b53c);
     }
     if (mUnk_b5cc != 0) {
-        func_020b20b0(mUnk_b5cc);
+        FreeBlock(mUnk_b5cc);
     }
     if (mUnk_b5c8 != 0) {
-        func_020b20b0(mUnk_b5c8);
+        FreeBlock(mUnk_b5c8);
     }
     if (mUnk_b5bc != 0) {
-        func_020b20b0(mUnk_b5bc);
+        FreeBlock(mUnk_b5bc);
     }
     if (mUnk_b5b8 != 0) {
-        func_020b20b0(mUnk_b5b8);
+        FreeBlock(mUnk_b5b8);
     }
     if (mUnk_b5b4 != 0) {
-        func_020b20b0(mUnk_b5b4);
+        FreeBlock(mUnk_b5b4);
     }
     if (mUnk_b400 != 0) {
-        func_020b20b0(mUnk_b400);
+        FreeBlock(mUnk_b400);
     }
     if (mUnk_b404 != 0) {
-        func_020b20b0(mUnk_b404);
+        FreeBlock(mUnk_b404);
     }
     if (mUnk_b408 != 0) {
-        func_020b20b0(mUnk_b408);
+        FreeBlock(mUnk_b408);
     }
     if (mUnk_b40c != 0) {
-        func_020b20b0(mUnk_b40c);
+        FreeBlock(mUnk_b40c);
     }
     if (mUnk_b410 != 0) {
-        func_020b20b0(mUnk_b410);
+        FreeBlock(mUnk_b410);
     }
     if (mUnk_b414 != 0) {
-        func_020b20b0(mUnk_b414);
+        FreeBlock(mUnk_b414);
     }
     if (mUnk_b418 != 0) {
-        func_020b20b0(mUnk_b418);
+        FreeBlock(mUnk_b418);
     }
     if (mUnk_bc30 != 0) {
         delete mUnk_bc30;
@@ -2092,7 +2092,7 @@ ModeCommu::~ModeCommu() {
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
     RemoveUnusedDataFiles(GetDataFileCache());
-    func_020b1074(1, 0);
+    SetIntrHandler(1, 0);
     data_020f18c8->mUnk_14605 = 1;
     data_020f18c8->mUnk_14604 = 1;
     DC_FlushAll();
@@ -2217,7 +2217,7 @@ void ModeCommu::func_ov013_02102fd0(u32 b) {
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet2.dat");
     if (mUnk_b404 == 0) {
-        mUnk_b404 = func_020b20e8(func_ov013_02102fd0_inline(&f, 1));
+        mUnk_b404 = AllocBlock(func_ov013_02102fd0_inline(&f, 1));
     }
     ReadFileData(&f, mUnk_b404, 0);
     DC_FlushRange(mUnk_b404, GetFileDataSize(&f));
@@ -2332,7 +2332,7 @@ void ModeCommu::func_ov013_02102af8() {
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet4.dat");
     if (mUnk_b414 == 0) {
-        mUnk_b414 = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+        mUnk_b414 = AllocBlock(func_ov013_02102570_inline(&f, 1));
     }
     ReadFileData(&f, mUnk_b414, 0);
     DC_FlushRange(mUnk_b414, GetFileDataSize(&f));
@@ -2344,7 +2344,7 @@ void ModeCommu::func_ov013_02102af8() {
     SetupBg(&mUnk_b4e4, p, 6, 0, 0);
     OpenCompressibleFile(&f, "mainmenu/menu_rnet_up.dat");
     if (mUnk_b418 == 0) {
-        mUnk_b418 = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+        mUnk_b418 = AllocBlock(func_ov013_02102570_inline(&f, 1));
     }
     ReadFileData(&f, mUnk_b418, 0);
     DC_FlushRange(mUnk_b418, GetFileDataSize(&f));
@@ -2368,29 +2368,29 @@ void ModeCommu::func_ov013_021029d0() {
     ClearDataFile(&u);
     InitFile(&f);
     if (mUnk_b538 == 0) {
-        mUnk_b538 = func_020b20e8(0xc0);
+        mUnk_b538 = AllocBlock(0xc0);
     }
     if (mUnk_b53c == 0) {
-        mUnk_b53c = func_020b20e8(0xc0);
+        mUnk_b53c = AllocBlock(0xc0);
     }
     OpenCompressibleFile(&f, data_ov013_0210734c);
-    p = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+    p = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, p, 0);
     DC_FlushRange(p, GetFileDataSize(&f));
     LoadDataFileData(&u, p, GetFileDataSize(&f));
     b = (BgDesc *) GetDataFileEntry(&u, 0);
     c = b->mPalette;
     MIi_CpuCopy16(c->mData, mUnk_b538, c->mSize);
-    func_020b20b0(p);
+    FreeBlock(p);
     OpenCompressibleFile(&f, data_ov013_02107368);
-    p = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+    p = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, p, 0);
     DC_FlushRange(p, GetFileDataSize(&f));
     LoadDataFileData(&u, p, GetFileDataSize(&f));
     b = (BgDesc *) GetDataFileEntry(&u, 0);
     c = b->mPalette;
     MIi_CpuCopy16(c->mData, mUnk_b53c, c->mSize);
-    func_020b20b0(p);
+    FreeBlock(p);
     if (func_ov013_02100398_inline2(&f) != 0) {
         FS_CloseFile(&f);
     }
@@ -2413,19 +2413,19 @@ void ModeCommu::func_ov013_02102570() {
     ClearDataFile(&u);
     InitFile(&f);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base1.dat");
-    mUnk_b5b8 = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5b8 = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5b8, 0);
     DC_FlushRange(mUnk_b5b8, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5b8, GetFileDataSize(&f));
     mUnk_b630 = (s32) GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base2.dat");
-    mUnk_b5bc = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5bc = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5bc, 0);
     DC_FlushRange(mUnk_b5bc, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5bc, GetFileDataSize(&f));
     mUnk_b634 = (s32) GetDataFileEntry(&u, 0);
     OpenCompressibleFile(&f, "mainmenu/icon_rnet_base3.dat");
-    mUnk_b5b4 = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5b4 = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5b4, 0);
     DC_FlushRange(mUnk_b5b4, 4);
     LoadDataFileData(&u, mUnk_b5b4, GetFileDataSize(&f));
@@ -2447,7 +2447,7 @@ void ModeCommu::func_ov013_02102570() {
         func_02029f5c(mUnk_b604[i], 1);
     }
     OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
-    mUnk_b5cc = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5cc = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5cc, 0);
     DC_FlushRange(mUnk_b5cc, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5cc, GetFileDataSize(&f));
@@ -2458,7 +2458,7 @@ void ModeCommu::func_ov013_02102570() {
     func_02029ee4(mUnk_b620, 2);
     func_02029f5c(mUnk_b620, 1);
     OpenCompressibleFile(&f, "mainmenu/wireless_strength.dat");
-    mUnk_b5c8 = func_020b20e8(func_ov013_02102570_inline(&f, 1));
+    mUnk_b5c8 = AllocBlock(func_ov013_02102570_inline(&f, 1));
     ReadFileData(&f, mUnk_b5c8, 0);
     DC_FlushRange(mUnk_b5c8, GetFileDataSize(&f));
     LoadDataFileData(&u, mUnk_b5c8, GetFileDataSize(&f));
@@ -2577,7 +2577,7 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet_base4.dat");
-        mUnk_b5c0 = func_020b20e8(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5c0 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
         ReadFileData(&f, mUnk_b5c0, 0);
         DC_FlushRange(mUnk_b5c0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5c0, GetFileDataSize(&f));
@@ -2609,7 +2609,7 @@ void ModeCommu::func_ov013_02101e78() {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet6.dat");
-        mUnk_b5c4 = func_020b20e8(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5c4 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
         ReadFileData(&f, mUnk_b5c4, 0);
         DC_FlushRange(mUnk_b5c4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5c4, GetFileDataSize(&f));
@@ -2646,7 +2646,7 @@ void ModeCommu::func_ov013_02101d70() {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet5.dat");
-        mUnk_b5d0 = func_020b20e8(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5d0 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
         ReadFileData(&f, mUnk_b5d0, 0);
         DC_FlushRange(mUnk_b5d0, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5d0, GetFileDataSize(&f));
@@ -2675,7 +2675,7 @@ void ModeCommu::func_ov013_02101c6c() {
         ClearDataFile(&u);
         InitFile(&f);
         OpenCompressibleFile(&f, "mainmenu/icon_rnet9_up.dat");
-        mUnk_b5d4 = func_020b20e8(func_ov013_02101c6c_inline(&f, 1));
+        mUnk_b5d4 = AllocBlock(func_ov013_02101c6c_inline(&f, 1));
         ReadFileData(&f, mUnk_b5d4, 0);
         DC_FlushRange(mUnk_b5d4, GetFileDataSize(&f));
         LoadDataFileData(&u, mUnk_b5d4, GetFileDataSize(&f));
@@ -2800,7 +2800,7 @@ void ModeCommu::func_ov013_02101a98() {
         mUnk_b5f8 = 0;
     }
     if (mUnk_b5c0 != 0) {
-        func_020b20b0(mUnk_b5c0);
+        FreeBlock(mUnk_b5c0);
         mUnk_b5c0 = 0;
     }
 }
@@ -2815,7 +2815,7 @@ void ModeCommu::func_ov013_02101a54() {
         mUnk_b5fc = 0;
     }
     if (mUnk_b5c4 != 0) {
-        func_020b20b0(mUnk_b5c4);
+        FreeBlock(mUnk_b5c4);
         mUnk_b5c4 = 0;
     }
 }
@@ -2826,7 +2826,7 @@ void ModeCommu::func_ov013_02101a1c() {
         mUnk_b624 = 0;
     }
     if (mUnk_b5d0 != 0) {
-        func_020b20b0(mUnk_b5d0);
+        FreeBlock(mUnk_b5d0);
         mUnk_b5d0 = 0;
     }
 }
@@ -2837,7 +2837,7 @@ void ModeCommu::func_ov013_021019e4() {
         mUnk_b628 = 0;
     }
     if (mUnk_b5d4 != 0) {
-        func_020b20b0(mUnk_b5d4);
+        FreeBlock(mUnk_b5d4);
         mUnk_b5d4 = 0;
     }
 }
@@ -3577,7 +3577,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             func_ov013_02102c84(1);
             func_ov013_02100398(GetKindText(gMessageTextMgr, 17, 0x00d50005));
             if (mUnk_bd30 == 0) {
-                mUnk_bd30 = (u16 **) func_020b20e8(0x1c);
+                mUnk_bd30 = (u16 **) AllocBlock(0x1c);
             }
             mUnk_bd78 = 0;
             for (i = 0; i < 7; i++) {
@@ -3718,7 +3718,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
                 func_ov013_02101adc();
                 func_ov013_020fa788(-1);
                 if (mUnk_bd30 != 0) {
-                    func_020b20b0(mUnk_bd30);
+                    FreeBlock(mUnk_bd30);
                     mUnk_bd30 = 0;
                 }
                 if (mUnk_b5b0 != 0) {
@@ -3970,12 +3970,12 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
                     mUnk_b688.mUnk_00.func_ov013_02105d88(0, mUnk_bd70);
                 }
                 if (mUnk_bd70 == 7 && mUnk_bc3c == 4) {
-                    Unk020b0aa8A s;
+                    SignedArchive s;
                     mUnk_bc4c = GetDownloadSize();
                     mUnk_b618->func_ov013_02106eb8(0);
-                    func_020b0bdc(&s, mUnk_bc48, mUnk_bc4c);
-                    if (func_020b0b0c(&s) && IsDownloadChecksumOk()) {
-                        func_ov013_020fa500((Unk020fa500B *) func_020b0b58(&s, 0));
+                    SetSignedArchive(&s, mUnk_bc48, mUnk_bc4c);
+                    if (VerifySignedArchive(&s) && IsDownloadChecksumOk()) {
+                        func_ov013_020fa500((Unk020fa500B *) GetArchiveEntryData(&s, 0));
                         StopBeaconDownload();
                         func_ov013_020fafb4(7);
                     } else {
@@ -4030,25 +4030,25 @@ FactoryBase *ModeCommu::func_ov013_020fe158(s32 b, s32 c) {
 FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
     switch (mUnk_bd6e) {
         case 0: {
-            Unk020b0aa8A s;
+            SignedArchive s;
             DataFile t;
             mUnk_bc50 = ReadCartridgeData(mUnk_bc48, 0);
             if (mUnk_bc50 == 0) {
                 func_ov013_020faf98(0);
                 break;
             }
-            func_020b0bdc(&s, mUnk_bc48, mUnk_bc4c);
-            if (func_020b0b0c(&s)) {
-                Unk020b0aa8B *p = (Unk020b0aa8B *) func_020b0b58(&s, 0);
-                u8 *q = func_020b0b58(&s, 0) + p->mUnk_10;
-                s32 r = p->mUnk_14;
+            SetSignedArchive(&s, mUnk_bc48, mUnk_bc4c);
+            if (VerifySignedArchive(&s)) {
+                ArchiveEntry *p = (ArchiveEntry *) GetArchiveEntryData(&s, 0);
+                u8 *q = GetArchiveEntryData(&s, 0) + p->mDataFileOffset;
+                s32 r = p->mDataFileSize;
                 u16 *u;
                 s32 i;
                 ClearDataFile(&t);
                 LoadDataFileData(&t, q, r);
                 mUnk_bd54 = IsDeliveryMissionUnlocked(
                     gGameData, func_ov013_020fa55c(FindDataFileEntry(&t, "scenariolist")) + DELIVERY_MISSION_FIRST_ID);
-                u = func_020b0b28(&s);
+                u = GetArchiveText(&s);
                 for (i = 0;; i++) {
                     mUnk_bc66[i] = u[i];
                     if (mUnk_bc66[i] == 0) {
@@ -4283,15 +4283,15 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
                 }
             }
             if (mUnk_bda0 == 0) {
-                Unk020b0aa8A t;
-                func_020b0bdc(&t, mUnk_bc48, mUnk_bc4c);
-                if (mUnk_bd9c != func_020b0bb0(&t)) {
+                SignedArchive t;
+                SetSignedArchive(&t, mUnk_bc48, mUnk_bc4c);
+                if (mUnk_bd9c != CountArchiveEntries(&t)) {
                     GameData *g = gGameData;
                     Unk020f187c *h;
-                    RegisterDeliveryMission(g, (Unk020155c8 *) func_020b0b58(&t, mUnk_bd9c));
+                    RegisterDeliveryMission(g, (Unk020155c8 *) GetArchiveEntryData(&t, mUnk_bd9c));
                     h = data_020f187c;
-                    s = func_02001d80(h, func_020b0b58(&t, mUnk_bd9c), func_020b0b78(&t, mUnk_bd9c),
-                                      func_020b0b3c(&t, mUnk_bd9c));
+                    s = func_02001d80(h, GetArchiveEntryData(&t, mUnk_bd9c), GetArchiveEntrySize(&t, mUnk_bd9c),
+                                      GetArchiveEntryName(&t, mUnk_bd9c));
                     mUnk_bd9c += 1;
                 } else {
                     mUnk_bd98 = (GameData *) ::operator new(0x260c);
@@ -4785,10 +4785,10 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 func_ov013_020fff18(12, mUnk_bd78);
                 mUnk_bd69 = 2;
                 if (mUnk_bd30 == 0) {
-                    mUnk_bd30 = (u16 **) func_020b20e8(mUnk_bd78 * 4);
+                    mUnk_bd30 = (u16 **) AllocBlock(mUnk_bd78 * 4);
                 }
                 if (mUnk_bd58 == 0) {
-                    mUnk_bd58 = (u32 *) func_020b20e8(mUnk_bd78 * 4);
+                    mUnk_bd58 = (u32 *) AllocBlock(mUnk_bd78 * 4);
                 }
                 for (i = 0; i < mUnk_bd78; i++) {
                     mUnk_bd58[i] = GetReadyPeerId(i);
@@ -4869,11 +4869,11 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 if (mUnk_bd69 == 0) {
                     func_ov013_02101adc();
                     if (mUnk_bd30 != 0) {
-                        func_020b20b0(mUnk_bd30);
+                        FreeBlock(mUnk_bd30);
                         mUnk_bd30 = 0;
                     }
                     if (mUnk_bd58 != 0) {
-                        func_020b20b0(mUnk_bd58);
+                        FreeBlock(mUnk_bd58);
                         mUnk_bd58 = 0;
                     }
                     func_ov013_021004f0(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
@@ -4918,11 +4918,11 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                 if (mUnk_bd69 == 0) {
                     func_ov013_02101adc();
                     if (mUnk_bd30 != 0) {
-                        func_020b20b0(mUnk_bd30);
+                        FreeBlock(mUnk_bd30);
                         mUnk_bd30 = 0;
                     }
                     if (mUnk_bd58 != 0) {
-                        func_020b20b0(mUnk_bd58);
+                        FreeBlock(mUnk_bd58);
                         mUnk_bd58 = 0;
                     }
                     func_ov013_021004f0(GetKindText(gMessageTextMgr, 0x11, 0xd50000));
@@ -5429,7 +5429,7 @@ FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
             mUnk_bd60 = 30;
             mUnk_bd6e = 1;
             mUnk_bc34 = new UnkStruct_021048b0(12);
-            mUnk_bc38 = (u16 *) func_020b20e8(26);
+            mUnk_bc38 = (u16 *) AllocBlock(26);
             z = 0;
             MIi_CpuClear16(z, mUnk_bc38, 26);
             func_ov013_02100b00(mUnk_bc38);
@@ -5507,7 +5507,7 @@ FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
             if (mUnk_b600->mUnk_64 == 0 && mUnk_bd69 == 0) {
                 delete mUnk_bc34;
                 mUnk_bc34 = 0;
-                func_020b20b0(mUnk_bc38);
+                FreeBlock(mUnk_bc38);
                 mUnk_b678.func_ov013_02106840(1);
                 reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
                 reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
@@ -5929,7 +5929,7 @@ void ModeCommu::func_ov013_020fa704(s32 a) {
 inline SubTextureObj::SubTextureObj() : Obj(0x60) {
     mUnk_54 = 0;
     mUnk_58 = 0x6400;
-    mUnk_4c = func_020b20e8(0x6400);
+    mUnk_4c = AllocBlock(0x6400);
 }
 
 s32 ModeCommu::func_ov013_020fa61c() {

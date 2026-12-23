@@ -109,7 +109,7 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
     }
     if (mKind == 2 && mMoveKind == 39 && (mUpdateFrames & 31) == 0) {
         Vec3 f;
-        func_020b1468(&f, 0, GetEffectHeight(), 4);
+        SetVec(&f, 0, GetEffectHeight(), 4);
         Vec3 *g = vfunc_76();
         Vec3 h;
         h.x = g->x;
@@ -149,13 +149,13 @@ void UnkStruct_020346f0::func_0203dde4(Vec3 *b) {
                 s32 g = vfunc_76()->x;
                 s32 h = vfunc_76()->z + 0x1000;
                 Vec3 i;
-                func_020b1468(&i, g, 0, h);
+                SetVec(&i, g, 0, h);
                 SpawnEffectPairAt(&i);
                 Vec3 j;
-                func_020b1468(&j, g - 0x2000, 0, h);
+                SetVec(&j, g - 0x2000, 0, h);
                 SpawnEffectPairAt(&j);
                 Vec3 k;
-                func_020b1468(&k, g + 0x2000, 0, h);
+                SetVec(&k, g + 0x2000, 0, h);
                 SpawnEffectPairAt(&k);
             }
         } else {
@@ -194,15 +194,15 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
                     g.z = f->z;
                     s32 h;
                     if (d >= 0) {
-                        h = data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        h = gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     } else {
-                        h = -data_020df688[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                        h = -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2];
                     }
                     g.x += -(e * h) >> 12;
                     if (d < 0) {
                         d = -d;
                     }
-                    g.z += -(e * data_020df688[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
+                    g.z += -(e * gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
                     Unk0206a318C i;
                     SpawnKindFlagEffect(&i, this, c, &g, 0, 0xffff);
                 }
@@ -251,15 +251,15 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
             i.z = h->z;
             s32 j;
             if (f >= 0) {
-                j = data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                j = gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                j = -data_020df688[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                j = -gSinCosTable[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             i.x += -(g * j) >> 12;
             if (f < 0) {
                 f = -f;
             }
-            i.z += -(g * data_020df688[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
+            i.z += -(g * gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1]) >> 12;
             Unk0206a318C k;
             SpawnPlainEffect(&k, this, 0x65, &i, 0, 0, 0xffff);
         }
@@ -324,7 +324,7 @@ void UnkStruct_020346f0::func_0203d8fc(int b) {
         }
         if (IsEffectAlive(&mUnk_554) != 0) {
             Vec3 g;
-            func_020b1468(&g, 0, mUnk_8a << 9, 0);
+            SetVec(&g, 0, mUnk_8a << 9, 0);
             SetEffectOffset(&mUnk_554, &g);
         }
     } else if (IsEffectAlive(&mUnk_554) != 0) {
@@ -378,15 +378,15 @@ void UnkStruct_020346f0::func_0203d758() {
             h = WrapRadians(mUnk_5ec + b * (0x6488 / mUnk_5f0));
             s32 i;
             if (h >= 0) {
-                i = data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                i = gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                i = -data_020df688[(((-h << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                i = -gSinCosTable[(((-h << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
             g.x += -(i * 0x3000) >> 12;
             if (h < 0) {
                 h = -h;
             }
-            g.z += -(data_020df688[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
+            g.z += -(gSinCosTable[(((h << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 0x1800) >> 12;
             Unk0206a318C *j = (Unk0206a318C *) ((u8 *) mUnk_574 + b * 8);
             g.y = GetEffectPos(j)->y;
             SetEffectPos(j, &g);

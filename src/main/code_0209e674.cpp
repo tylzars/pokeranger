@@ -129,7 +129,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             break;
         case 12:
             if (data_020f475c->mUnk_2c == 0) {
-                data_020f475c->mUnk_2c = func_020b2bd4(&data_020f44bc->mUnk_04, 0x00010000);
+                data_020f475c->mUnk_2c = RandomBelow(&data_020f44bc->mUnk_04, 0x00010000);
             }
             {
                 s32 v = data_020f475c->mUnk_2c;

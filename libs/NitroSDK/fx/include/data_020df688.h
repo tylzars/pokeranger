@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-extern const s16 data_020df688[0x2000];
+extern const s16 gSinCosTable[0x2000];
 
 #ifdef __cplusplus
 }

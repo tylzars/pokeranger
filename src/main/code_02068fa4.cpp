@@ -30,10 +30,10 @@ void func_020695b0(s32 a, s32 b, Vec3 *c) {
     s64 j;
     if (a < 0x800) {
         t = (s64) b * (a << 1) + 0x800 >> 12;
-        m = data_020df688[(t << 3 >> 4) * 2];
+        m = gSinCosTable[(t << 3 >> 4) * 2];
         i = ((t << 6 & 0xffff) >> 4) * 2;
-        e = data_020df688[i + 1];
-        j = (s64) data_020df688[i];
+        e = gSinCosTable[i + 1];
+        j = (s64) gSinCosTable[i];
         c->x = j * m + 0x800 >> 12;
         c->y = (s64) e * m + 0x800 >> 12;
         c->z = t;
@@ -43,10 +43,10 @@ void func_020695b0(s32 a, s32 b, Vec3 *c) {
         s32 u = 0x1000 - (a - 0x800 << 2);
         s32 f = ((s64) u << 18) + 0x800 >> 12;
         s32 g = (s64) f * b + 0x800 >> 12;
-        m = data_020df688[(b << 3 >> 4) * 2];
+        m = gSinCosTable[(b << 3 >> 4) * 2];
         i = ((0x40000 - f + g & 0xffff) >> 4) * 2;
-        d = data_020df688[i];
-        h = data_020df688[i + 1];
+        d = gSinCosTable[i];
+        h = gSinCosTable[i + 1];
         c->x = (s64) d * m + 0x800 >> 12;
         c->y = (s64) h * m + 0x800 >> 12;
         c->z = b;
@@ -56,8 +56,8 @@ void func_020695b0(s32 a, s32 b, Vec3 *c) {
         s32 u = a - 0x3000 & ~3;
         s32 f;
         i = ((u << 6 & 0xffff) >> 4) * 2;
-        m = data_020df688[(b << 3 >> 4) * 2];
-        f = (s64) m * data_020df688[i] + 0x800 >> 12;
+        m = gSinCosTable[(b << 3 >> 4) * 2];
+        f = (s64) m * gSinCosTable[i] + 0x800 >> 12;
         c->x = (s64) f * (0x1000 - u) + 0x800 >> 12;
         c->y = 0;
         c->z = b;
@@ -132,14 +132,14 @@ void func_020693b8(Unk02068fa4_H *p) {
 void func_02069260(Unk02068fa4_F *p) {
     Unk02068fa4_C *q = &p->mUnk_3c;
     s32 i;
-    Unk020b2bfc *r = &data_020f44bc->mUnk_04;
+    RandomState *r = &data_020f44bc->mUnk_04;
     s32 a;
     s32 b;
 
-    q->mUnk_0c += func_020b2bd4(r, 0x100) + 0x300;
-    q->mUnk_0e += func_020b2bd4(r, 0x200) + 0x400;
-    q->mUnk_10 += func_020b2bd4(r, 0x300) + 0x500;
-    q->mUnk_12 += func_020b2bd4(r, 0x400) + 0x700;
+    q->mUnk_0c += RandomBelow(r, 0x100) + 0x300;
+    q->mUnk_0e += RandomBelow(r, 0x200) + 0x400;
+    q->mUnk_10 += RandomBelow(r, 0x300) + 0x500;
+    q->mUnk_12 += RandomBelow(r, 0x400) + 0x700;
     for (i = 0; i < 16; i++) {
         Unk02068fa4_E *e = (Unk02068fa4_E *) ((u8 *) q + i * 14);
         e->mUnk_14 += e->mUnk_18;
@@ -149,10 +149,10 @@ void func_02069260(Unk02068fa4_F *p) {
                 e->mUnk_16 -= 16;
             }
         } else {
-            a = data_020df688[(q->mUnk_10 >> 4) * 2];
+            a = gSinCosTable[(q->mUnk_10 >> 4) * 2];
             e->mUnk_14 += a >> 8;
-            b = data_020df688[(q->mUnk_12 >> 4) * 2 + 1];
-            e->mUnk_16 -= ((b + 0x1800 + func_020b2bb8(r, 0x800)) << 8) >> 16;
+            b = gSinCosTable[(q->mUnk_12 >> 4) * 2 + 1];
+            e->mUnk_16 -= ((b + 0x1800 + RandomSigned(r, 0x800)) << 8) >> 16;
         }
     }
 }
@@ -181,19 +181,19 @@ void func_020691d4(Unk02068fa4 *p) {
 
 void func_02068fa4(Unk02068fa4 *p) {
     Unk02068fa4_B *q = &p->mUnk_3c;
-    Unk020b2bfc *r = &data_020f44bc->mUnk_04;
+    RandomState *r = &data_020f44bc->mUnk_04;
     u16 n;
     s32 t;
     s32 i;
 
-    q->mUnk_10 = func_020b2bfc(r) | 1;
+    q->mUnk_10 = NextRandom(r) | 1;
     q->mUnk_16 = 0x1000;
     if (!(q->mUnk_0d & 1)) {
-        q->mUnk_16 += (func_020b2bb8(r, 16) << 23) >> 16;
+        q->mUnk_16 += (RandomSigned(r, 16) << 23) >> 16;
     }
     q->mUnk_16 = ((s64) q->mUnk_16 * q->mUnk_18 + 0x800) >> 12;
     q->mUnk_c_4 = 0;
-    if (func_020b2bd4(r, 16) == 0) {
+    if (RandomBelow(r, 16) == 0) {
         q->mUnk_c_4 = 1;
     }
     if (q->mUnk_1c < 0x30000) {
@@ -225,8 +225,8 @@ void func_02068fa4(Unk02068fa4 *p) {
                     s32 y = q->mUnk_04;
                     s32 z = q->mUnk_08;
                     s32 k = (q->mUnk_12 >> 4) * 2;
-                    s32 c = data_020df688[k + 1];
-                    s32 d = data_020df688[k];
+                    s32 c = gSinCosTable[k + 1];
+                    s32 d = gSinCosTable[k];
                     x += MUL_FIXED12_ROUNDED(c, t);
                     z += MUL_FIXED12_ROUNDED(d, t);
                     e->mPosX = x;

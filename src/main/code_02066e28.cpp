@@ -92,7 +92,7 @@ void func_02067418(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) 
     PolygonEffect *p;
     s32 n;
     Unk02066ea4D *s;
-    Unk020b2bfc *r = &data_020f44bc->mUnk_04;
+    RandomState *r = &data_020f44bc->mUnk_04;
     p = FindFreePolygonEffect(b->mUnk_0000);
     if (p != 0) {
         data_020e826c++;
@@ -108,12 +108,12 @@ void func_02067418(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) 
         SetCharacterHandle(&p->mUnk_138, 0);
         s = (Unk02066ea4D *) p;
         for (n = 0; n < 16; n++) {
-            s->mUnk_50[n].mUnk_00 = func_020b2bb8(r, 64) << 6;
-            s->mUnk_50[n].mUnk_02 = (func_020b2bb8(r, 64) << 4) + 3584;
-            s->mUnk_50[n].mUnk_04 = func_020b2bb8(r, 16);
-            s->mUnk_50[n].mUnk_06 = func_020b2bb8(r, 24) + 16;
-            s->mUnk_50[n].mUnk_0a = func_020b2bd4(r, 0x1000) + 2048;
-            switch (func_020b2bd4(r, 6)) {
+            s->mUnk_50[n].mUnk_00 = RandomSigned(r, 64) << 6;
+            s->mUnk_50[n].mUnk_02 = (RandomSigned(r, 64) << 4) + 3584;
+            s->mUnk_50[n].mUnk_04 = RandomSigned(r, 16);
+            s->mUnk_50[n].mUnk_06 = RandomSigned(r, 24) + 16;
+            s->mUnk_50[n].mUnk_0a = RandomBelow(r, 0x1000) + 2048;
+            switch (RandomBelow(r, 6)) {
                 case 0:
                     s->mUnk_50[n].mUnk_08 = 31;
                     break;
@@ -146,10 +146,10 @@ void func_02067418(PolygonEffectRef *a, Unk020f46b0 *b, Unk02003260A *c, s32 d) 
             s->mUnk_50[n].mUnk_0c = 0;
         }
 
-        s->mUnk_48[0] = func_020b2bfc(r);
-        s->mUnk_48[1] = func_020b2bfc(r);
-        s->mUnk_48[2] = func_020b2bfc(r);
-        s->mUnk_48[3] = func_020b2bfc(r);
+        s->mUnk_48[0] = NextRandom(r);
+        s->mUnk_48[1] = NextRandom(r);
+        s->mUnk_48[2] = NextRandom(r);
+        s->mUnk_48[3] = NextRandom(r);
         SetCharacterHandle(&p->mUnk_138, c);
     }
     SetPolygonEffectRef(a, p);

@@ -146,7 +146,7 @@ void func_020af0d0(Unk020aef18B *a) {
         a->mUnk_58 = 0;
     }
     a->mUnk_54++;
-    c = a->mUnk_5c.z == 0 ? 0x4000 : 0;
+    c = a->mUnk_5c.z == DEMO_PEN_DOWN ? 0x4000 : 0;
     f = a->mUnk_5c.y;
     q = data_020f1878;
     q->mUnk_b2[0] = a->mUnk_5c.x;
@@ -155,7 +155,7 @@ void func_020af0d0(Unk020aef18B *a) {
     func_02029f10(&a->mUnk_00, data_020f1878->mUnk_54.mUnk_02, data_020f1878->mUnk_54.mUnk_04);
     d = (func_02001af8(&data_020f1878->mUnk_54) & 0x4000) != 0 ? 1 : 0;
     func_0202a148(&a->mUnk_00, d);
-    func_02029f5c(&a->mUnk_00, a->mUnk_5c.z == 2 ? 1 : 0);
+    func_02029f5c(&a->mUnk_00, a->mUnk_5c.z == DEMO_PEN_HIDDEN ? 1 : 0);
 }
 
 static inline Unk020aef18D func_020aed20_inline(Unk020a9b4cA *a) {
@@ -190,31 +190,31 @@ void func_020aef80(Unk020aef18B *a, s32 b) {
     a->mUnk_ac.mUnk_00 = a->mUnk_a0.mUnk_00;
     switch (b) {
         case 0:
-            func_020ad118(&a->mUnk_00, &a->mUnk_a0);
+            AddHayateDemo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 1:
-            func_020ac3ac(&a->mUnk_00, &a->mUnk_a0);
+            AddHeroineDemo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 10:
-            func_020ab8ac(&a->mUnk_00, &a->mUnk_a0);
+            AddDoctor20Demo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 11:
-            func_020a9b4c(&a->mUnk_00, &a->mUnk_a0);
+            AddDoctor48Demo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 21:
-            func_020a9a04(&a->mUnk_00, &a->mUnk_a0);
+            AddTapDemo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 22:
-            func_020a98b0(&a->mUnk_00, &a->mUnk_a0);
+            AddArcDemo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 23:
-            func_020a97cc(&a->mUnk_00, &a->mUnk_a0);
+            AddHoldDemo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 24:
-            func_020a9620(&a->mUnk_00, &a->mUnk_a0);
+            AddTapAndLiftDemo(&a->mUnk_00, &a->mUnk_a0);
             break;
         case 25:
-            func_020a9470(&a->mUnk_00, &a->mUnk_a0);
+            AddGlideDemo(&a->mUnk_00, &a->mUnk_a0);
             break;
     }
 }
@@ -224,7 +224,7 @@ DemoPen::DemoPen() : ObjBase(0, 0) {
     func_02029390(data_020ef55c);
     mUnk_50 = func_02029380(data_020ef54c);
     func_0202a088(this, (s32) mUnk_50, 0, 1);
-    func_020b1468(&v, 64, 64, 0x800);
+    SetVec(&v, 64, 64, 0x800);
     func_02029efc(this, &v);
 }
 

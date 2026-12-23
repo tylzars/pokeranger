@@ -119,7 +119,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *a) {
             q.y += 0x400;
         }
     }
-    func_020b1434(&q, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline2(a));
+    AddToVec(&q, (Vec3 *) &(const Vec3 &) func_01ff97a8_inline2(a));
     Vec3 w = q;
     s32 u = func_02009ad8(a);
     s32 e = 1;

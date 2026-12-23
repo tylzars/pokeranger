@@ -210,7 +210,7 @@ struct Trial {
     ~Trial();
 
     /* 000 */ s32 mPlayerIndex;
-    /* 004 */ Unk020b2bfc mRandom;
+    /* 004 */ RandomState mRandom;
     /* 00c */ s32 mTrialId;
     /* 010 */ s32 mNextTrialId;
     /* 014 */ TrialCommand *mCommands;

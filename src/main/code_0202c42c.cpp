@@ -112,7 +112,7 @@ Unk020f398c *func_0202c47c(Unk020f398c *a) {
     void *t;
     data_020f398c = a;
     InitAndOpenFile(&f, "pokemon/pokemon_csv");
-    a->mUnk_04 = func_020b20e8(func_0202c47c_inline2(&f, 1));
+    a->mUnk_04 = AllocBlock(func_0202c47c_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_04, 0);
     s = GetFileDataSize(&f);
     t = a->mUnk_04;
@@ -120,10 +120,10 @@ Unk020f398c *func_0202c47c(Unk020f398c *a) {
     LoadDataFileData(&u, t, s);
     a->mUnk_00 = (Unk020f398cB *) FindDataFileEntry(&u, "pokemon");
     OpenCompressibleFile(&f, "pokemon/typeline_csv.dat");
-    a->mUnk_08 = (u8 *) func_020b20e8(func_0202c47c_inline2(&f, 1));
+    a->mUnk_08 = (u8 *) AllocBlock(func_0202c47c_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_08, 0);
     OpenCompressibleFile(&f, "pokemon/experience_csv.dat");
-    a->mUnk_0c = func_020b20e8(func_0202c47c_inline2(&f, 1));
+    a->mUnk_0c = AllocBlock(func_0202c47c_inline2(&f, 1));
     ReadFileData(&f, a->mUnk_0c, 0);
     if (func_0202c47c_inline(&f)) {
         FS_CloseFile(&f);
@@ -133,9 +133,9 @@ Unk020f398c *func_0202c47c(Unk020f398c *a) {
 
 Unk020f398c *func_0202c454(Unk020f398c *a) {
     data_020f398c = 0;
-    func_020b20b0(a->mUnk_0c);
-    func_020b20b0(a->mUnk_08);
-    func_020b20b0(a->mUnk_04);
+    FreeBlock(a->mUnk_0c);
+    FreeBlock(a->mUnk_08);
+    FreeBlock(a->mUnk_04);
     a->mUnk_00 = 0;
     return a;
 }

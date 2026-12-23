@@ -14,7 +14,7 @@ void UnkStruct_020346f0::func_020418e0(int enable) {
         spawnPos.x = position->x;
         spawnPos.y = position->y;
         spawnPos.z = position->z;
-        func_020b1468(&offset, 0, 0, 1);
+        SetVec(&offset, 0, 0, 1);
         spawnPos.z = spawnPos.z + 0x200;
         SpawnPlainEffect(&effect, this, 201, &spawnPos, 0, &offset, 0xffff);
     } else {
@@ -31,7 +31,7 @@ void UnkStruct_020346f0::func_0204186c(int enable) {
         spawnPos.x = position->x;
         spawnPos.y = position->y;
         spawnPos.z = position->z;
-        func_020b1468(&offset, 0, 0, 1);
+        SetVec(&offset, 0, 0, 1);
         spawnPos.z = spawnPos.z + 0x200;
         SpawnPlainEffect(&effect, this, 202, &spawnPos, 0, &offset, 0xffff);
     } else {
