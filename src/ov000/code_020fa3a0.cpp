@@ -254,7 +254,7 @@ void ModeTitle::DrawMode() {
 
 void ModeTitle::SetMenu(s32 menu, s32 isFirstMenu) {
     Unk020737c8D carried;
-    func_0208ccec(&carried);
+    ClearMenuParams(&carried);
     if (mMenu != NULL) {
         mMenu->func_v8(&carried);
         delete mMenu;

@@ -467,22 +467,22 @@ void ModeDictionary::LoadListObjs() {
         mRowButtonDesc = FindDataFileEntry(&pack, descName = "standObjDesc");
     }
     if (mRowButtons[0] == NULL) {
-        button = &(new Unk0208e19c(0x800))->mUnk_00;
+        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mRowButtons[0] = button;
         func_0208e074(mRowButtons[0], mRowButtonDesc, 0, 0, 2, 1, 0);
         func_0208e140(mRowButtons[0], buttonX, 49);
-        func_0208e160(mRowButtons[0], 0);
-        func_0208e114(mRowButtons[0], 3, 1);
+        SetCursorObjAnim(mRowButtons[0], 0);
+        SetCursorObjPriority(mRowButtons[0], 3, 1);
         SetTouchObjArea(mRowButtons[0], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
         mRowButtons[0]->mTouchEnabled = TRUE;
     }
     for (i = 1; i < DICTIONARY_ROW_COUNT; i++) {
         if (mRowButtons[i] == NULL) {
-            button = &(new Unk0208e19c(*mRowButtons[0]))->mUnk_00;
+            button = &(new WhitePaletteCursorObj(*mRowButtons[0]))->mCursorObj;
             mRowButtons[i] = button;
             func_0208e140(mRowButtons[i], buttonX, i * 30 + 49);
-            func_0208e160(mRowButtons[i], i);
-            func_0208e114(mRowButtons[i], 3, 1);
+            SetCursorObjAnim(mRowButtons[i], i);
+            SetCursorObjPriority(mRowButtons[i], 3, 1);
             SetTouchObjArea(mRowButtons[i], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
             mRowButtons[i]->mTouchEnabled = TRUE;
         }
@@ -518,12 +518,12 @@ void ModeDictionary::LoadListObjs() {
         mBackButtonDesc = FindDataFileEntry(&pack, descName);
     }
     if (mBackButton == NULL) {
-        button = &(new Unk0208e19c(0x800))->mUnk_00;
+        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mBackButton = button;
         func_0208e074(mBackButton, mBackButtonDesc, 0, 2, 2, 1, 1);
         func_0208e140(mBackButton, 215, 20);
-        func_0208e160(mBackButton, 0);
-        func_0208e114(mBackButton, 0, 1);
+        SetCursorObjAnim(mBackButton, 0);
+        SetCursorObjPriority(mBackButton, 0, 1);
         SetTouchObjArea(mBackButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
         mBackButton->mTouchEnabled = TRUE;
     }

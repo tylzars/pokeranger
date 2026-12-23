@@ -1380,7 +1380,7 @@ void CommuScrollBarCtrl::func_v0() {
         mUnk_20[0] = p;
         SetObjDesc(mUnk_20[0], r, 2, 1);
         SetObjPosition(mUnk_20[0], 240, 50);
-        func_0208db1c(mUnk_20[0], 1);
+        SetScrollArrowRestAnim(mUnk_20[0], 1);
         SetTouchObjArea(mUnk_20[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
         mUnk_20[0]->mTouchEnabled = 1;
         SetTouchObjParked(mUnk_20[0], 1);
@@ -1389,21 +1389,21 @@ void CommuScrollBarCtrl::func_v0() {
     if (mUnk_20[1] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[1] = p;
-        func_0208db1c(mUnk_20[1], 3);
+        SetScrollArrowRestAnim(mUnk_20[1], 3);
         SetObjPosition(mUnk_20[1], 240, 36);
         SetTouchObjArea(mUnk_20[1], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
     }
     if (mUnk_20[2] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[2] = p;
-        func_0208db1c(mUnk_20[2], 4);
+        SetScrollArrowRestAnim(mUnk_20[2], 4);
         SetObjPosition(mUnk_20[2], 240, 138);
         SetTouchObjArea(mUnk_20[2], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
     }
     if (mUnk_20[3] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
         mUnk_20[3] = p;
-        func_0208db1c(mUnk_20[3], 0);
+        SetScrollArrowRestAnim(mUnk_20[3], 0);
         SetObjPosition(mUnk_20[3], 231, 29);
         SetTouchObjArea(mUnk_20[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
         func_02029ee4(mUnk_20[3], 3);
@@ -2429,13 +2429,13 @@ void ModeCommu::func_ov013_02102570() {
     DC_FlushRange(mUnk_b5b4, 4);
     LoadDataFileData(&u, mUnk_b5b4, GetFileDataSize(&f));
     t = GetDataFileEntry(&u, 0);
-    p = &(new Unk0208e19c(0x800))->mUnk_00;
+    p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
     mUnk_b600 = p;
     func_0208e074(mUnk_b600, t, 0, 2, 2, 1, 1);
     func_0208e140(mUnk_b600, 210, 13);
     SetTouchObjArea(mUnk_b600, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
     mUnk_b600->mTouchEnabled = 1;
-    func_0208e114(mUnk_b600, 0, 0);
+    SetCursorObjPriority(mUnk_b600, 0, 0);
     func_ov013_02101878(0x00d50015);
     mUnk_b648.func_v0();
     for (i = 0; i < 5; i++) {
@@ -2483,12 +2483,12 @@ void ModeCommu::func_ov013_02102570() {
 void ModeCommu::func_ov013_021023dc() {
     CursorObjBase *p;
     if (mUnk_b5d8[0] == 0) {
-        p = &(new Unk0208e19c(0x800))->mUnk_00;
+        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mUnk_b5d8[0] = p;
         func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
-        func_0208e160(mUnk_b5d8[0], 0);
-        func_0208e114(mUnk_b5d8[0], 2, 1);
+        SetCursorObjAnim(mUnk_b5d8[0], 0);
+        SetCursorObjPriority(mUnk_b5d8[0], 2, 1);
         SetTouchObjArea(mUnk_b5d8[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
         mUnk_b5d8[0]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5d8[0], 1);
@@ -2496,11 +2496,11 @@ void ModeCommu::func_ov013_021023dc() {
     }
     if (mUnk_bda2 != 0 && IsStampUndated(gGameData) != 0 && IsStampStateSet(gGameData) == 0) {
         if (mUnk_b5d8[1] == 0) {
-            p = &(new Unk0208e19c(*mUnk_b5d8[0]))->mUnk_00;
+            p = &(new WhitePaletteCursorObj(*mUnk_b5d8[0]))->mCursorObj;
             mUnk_b5d8[1] = p;
             func_0208e140(mUnk_b5d8[1], 0, 0xe0);
-            func_0208e160(mUnk_b5d8[1], 1);
-            func_0208e114(mUnk_b5d8[1], 2, 1);
+            SetCursorObjAnim(mUnk_b5d8[1], 1);
+            SetCursorObjPriority(mUnk_b5d8[1], 2, 1);
             SetTouchObjArea(mUnk_b5d8[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
             mUnk_b5d8[1]->mTouchEnabled = 1;
             func_0208e020(mUnk_b5d8[1], 1);
@@ -2515,23 +2515,23 @@ void ModeCommu::func_ov013_021023dc() {
 void ModeCommu::func_ov013_02102278() {
     CursorObjBase *p;
     if (mUnk_b5d8[0] == 0) {
-        p = &(new Unk0208e19c(0x800))->mUnk_00;
+        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mUnk_b5d8[0] = p;
         func_0208e074(mUnk_b5d8[0], mUnk_b630, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5d8[0], 0xd2, 13);
-        func_0208e160(mUnk_b5d8[0], 0);
-        func_0208e114(mUnk_b5d8[0], 2, 1);
+        SetCursorObjAnim(mUnk_b5d8[0], 0);
+        SetCursorObjPriority(mUnk_b5d8[0], 2, 1);
         SetTouchObjArea(mUnk_b5d8[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
         mUnk_b5d8[0]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5d8[0], 1);
         func_ov013_021016b4(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
     if (mUnk_b5d8[1] == 0) {
-        p = &(new Unk0208e19c(*mUnk_b5d8[0]))->mUnk_00;
+        p = &(new WhitePaletteCursorObj(*mUnk_b5d8[0]))->mCursorObj;
         mUnk_b5d8[1] = p;
         func_0208e140(mUnk_b5d8[1], 0, 0xe0);
-        func_0208e160(mUnk_b5d8[1], 1);
-        func_0208e114(mUnk_b5d8[1], 2, 1);
+        SetCursorObjAnim(mUnk_b5d8[1], 1);
+        SetCursorObjPriority(mUnk_b5d8[1], 2, 1);
         SetTouchObjArea(mUnk_b5d8[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
         mUnk_b5d8[1]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5d8[1], 1);
@@ -2544,23 +2544,23 @@ void ModeCommu::func_ov013_0210214c() {
     s32 i;
     CursorObjBase *p;
     if (mUnk_b5e4[0] == 0) {
-        p = &(new Unk0208e19c(0x800))->mUnk_00;
+        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mUnk_b5e4[0] = p;
         func_0208e074(mUnk_b5e4[0], mUnk_b634, 0, 0, 3, 1, 0);
         func_0208e140(mUnk_b5e4[0], 0xd2, 13);
-        func_0208e160(mUnk_b5e4[0], 0);
-        func_0208e114(mUnk_b5e4[0], 2, 1);
+        SetCursorObjAnim(mUnk_b5e4[0], 0);
+        SetCursorObjPriority(mUnk_b5e4[0], 2, 1);
         SetTouchObjArea(mUnk_b5e4[0], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
         mUnk_b5e4[0]->mTouchEnabled = 1;
         func_0208e020(mUnk_b5e4[0], 1);
     }
     for (i = 1; i < 5; i++) {
         if (mUnk_b5e4[i] == 0) {
-            p = &(new Unk0208e19c(*mUnk_b5e4[0]))->mUnk_00;
+            p = &(new WhitePaletteCursorObj(*mUnk_b5e4[0]))->mCursorObj;
             mUnk_b5e4[i] = p;
             func_0208e140(mUnk_b5e4[i], 0, 0xe0);
-            func_0208e160(mUnk_b5e4[i], i);
-            func_0208e114(mUnk_b5e4[i], 2, 1);
+            SetCursorObjAnim(mUnk_b5e4[i], i);
+            SetCursorObjPriority(mUnk_b5e4[i], 2, 1);
             SetTouchObjArea(mUnk_b5e4[i], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
             mUnk_b5e4[i]->mTouchEnabled = 1;
             func_0208e020(mUnk_b5e4[i], 1);
@@ -2586,13 +2586,13 @@ void ModeCommu::func_ov013_02101ff8(u32 b, s32 c, s32 d, u32 e) {
         }
     }
     if (mUnk_b5f8 == 0) {
-        p = &(new Unk0208e19c(0x800))->mUnk_00;
+        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mUnk_b5f8 = p;
         func_0208e074(mUnk_b5f8, mUnk_b638, 0, 2, 2, 1, 1);
         func_0208df64(mUnk_b5f8, 2, 2, -1);
         func_0208e140(mUnk_b5f8, c, d);
-        func_0208e160(mUnk_b5f8, 0);
-        func_0208e114(mUnk_b5f8, e, 0);
+        SetCursorObjAnim(mUnk_b5f8, 0);
+        SetCursorObjPriority(mUnk_b5f8, e, 0);
         SetTouchObjArea(mUnk_b5f8, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
         mUnk_b5f8->mTouchEnabled = 1;
         func_0208e020(mUnk_b5f8, 0);
@@ -2618,13 +2618,13 @@ void ModeCommu::func_ov013_02101e78() {
         }
     }
     if (mUnk_b5fc == 0) {
-        p = &(new Unk0208e19c(0x800))->mUnk_00;
+        p = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
         mUnk_b5fc = p;
         func_0208e074(mUnk_b5fc, mUnk_b63c, 0, 2, 2, 1, 1);
         func_0208df64(mUnk_b5fc, 2, 2, -1);
         func_0208e140(mUnk_b5fc, 0x80, 0x58 - mUnk_bd64);
-        func_0208e160(mUnk_b5fc, 0);
-        func_0208e114(mUnk_b5fc, 1, 0);
+        SetCursorObjAnim(mUnk_b5fc, 0);
+        SetCursorObjPriority(mUnk_b5fc, 1, 0);
         SetTouchObjArea(mUnk_b5fc, TOUCH_AREA_AT_OBJ, -48, -24, 48, 24);
         mUnk_b5fc->mTouchEnabled = 1;
         func_0208e020(mUnk_b5fc, 0);

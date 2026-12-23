@@ -669,7 +669,7 @@ void ModeNameselect::DrawMode() {
 
 void ModeNameselect::ChangeMenu(s32 menuId) {
     Unk020737c8D params;
-    func_0208ccec(&params);
+    ClearMenuParams(&params);
     if (mMenu != NULL) {
         mMenu->func_v8(&params);
         delete mMenu;
