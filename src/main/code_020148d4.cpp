@@ -410,7 +410,7 @@ u8 GetLevelCap(PlayerRecord *record) {
     } else if (rank > game->mRankMax) {
         rank = game->mRankMax;
     }
-    return (game->mRankTable + rank * 12 - 12)[5];
+    return (game->mRankTable + rank - 1)->mLevelCap;
 }
 
 u32 GetNextLevelExperience(PlayerRecord *record) {
@@ -514,7 +514,7 @@ LevelRow *GetLevelRowForExperience(PlayerRecord *record) {
 }
 
 void RefreshLevelStats(PlayerRecord *record) {
-    u8 *rankRow;
+    RankRow *rankRow;
     LevelRow *levelRow;
     s32 level;
     s32 rank;
@@ -525,7 +525,7 @@ void RefreshLevelStats(PlayerRecord *record) {
     } else if (rank > game->mRankMax) {
         rank = game->mRankMax;
     }
-    rankRow = game->mRankTable + rank * 12 - 12;
+    rankRow = game->mRankTable + rank - 1;
     level = record->mLevel;
     if (level < 1) {
         level = 1;
@@ -533,12 +533,12 @@ void RefreshLevelStats(PlayerRecord *record) {
         level = game->mLevelMax;
     }
     levelRow = game->mLevelTable + level - 1;
-    record->mReviveMax = gReviveMaxBonus + (rankRow[2] + record->mReviveMaxBonus);
-    record->mPokemonMax = gPokemonMaxBonus + (rankRow[3] + record->mPokemonMaxBonus);
-    record->mPartnerGaugeMax = rankRow[4];
+    record->mReviveMax = gReviveMaxBonus + (rankRow->mReviveMax + record->mReviveMaxBonus);
+    record->mPokemonMax = gPokemonMaxBonus + (rankRow->mPokemonMax + record->mPokemonMaxBonus);
+    record->mPartnerGaugeMax = rankRow->mPartnerGaugeMax;
     record->mHpMax = gHpMaxBonus + (levelRow->mHpMax + record->mHpMaxBonus);
     record->mLineLengthLimit = ComputeLineLengthLimit(levelRow);
-    record->mUnk_9e6 = levelRow->mUnk_08;
+    record->mShownLineLength = levelRow->mShownLineLength;
     SetReviveCount(record, record->mReviveCount);
     SetHp(record, record->mHp);
     SetPartnerGaugeFraction(record, record->mPartnerGaugeFraction);
@@ -3519,7 +3519,7 @@ GameData::GameData() : mUnk_56e0(0) {
     fileData = mGlobalFile;
     ClearDataFile(&dataFile);
     LoadDataFileData(&dataFile, fileData, fileDataSize);
-    mRankTable = FindDataFileEntry(&dataFile, "rankdata");
+    mRankTable = (RankRow *) FindDataFileEntry(&dataFile, "rankdata");
     mRankMax = *(u16 *) FindDataFileEntry(&dataFile, "rankdatamax");
     mLevelTable = (LevelRow *) FindDataFileEntry(&dataFile, "leveldata");
     mLevelMax = *(u16 *) FindDataFileEntry(&dataFile, "leveldatamax");

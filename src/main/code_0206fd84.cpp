@@ -4175,7 +4175,8 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     ClearTextBuffer(&menu->mTextPrinter);
     text = GetKindText(gMessageTextMgr, 22, 0xd40026);
     PrintText(&menu->mTextPrinter, text);
-    AppendNumberAt(0, textBuffer, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mUnk_9e6, 3, 0, 1);
+    AppendNumberAt(0, textBuffer, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mShownLineLength, 3, 0,
+                   1);
     menu->mTextPrinter.mPenX = 100;
     PrintText(&menu->mTextPrinter, textBuffer);
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
@@ -5498,7 +5499,7 @@ void MenuRangerTest::PrintDetail() {
     SetTextColors(&mTextPrinter, 1, 3, 2);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     EnumInt trialIndex1 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 12, gTrialData->mTable[trialIndex1].mUnk_18 != 0);
+    text = GetKindText(gMessageTextMgr, 12, gTrialData->mTable[trialIndex1].mNameTextId != 0);
     SetTextStart(&mTextPrinter, 0, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);
@@ -5508,7 +5509,7 @@ void MenuRangerTest::PrintDetail() {
     LoadBG1CharSub(mTextPrinter.mPixels, 0x20, pixelsSize1);
     SetTextBuffer(&mTextPrinter, 15, 2, mTextPixels);
     EnumInt trialIndex2 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 13, gTrialData->mTable[trialIndex2].mUnk_1c != 0);
+    text = GetKindText(gMessageTextMgr, 13, gTrialData->mTable[trialIndex2].mRankNameTextId != 0);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
@@ -5516,14 +5517,14 @@ void MenuRangerTest::PrintDetail() {
     LoadBG1CharSub(mTextPrinter.mPixels, 0x5e0, pixelsSize2);
     SetTextBuffer(&mTextPrinter, 15, 2, mTextPixels);
     EnumInt trialIndex3 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 14, gTrialData->mTable[trialIndex3].mUnk_20 != 0);
+    text = GetKindText(gMessageTextMgr, 14, gTrialData->mTable[trialIndex3].mTypeNameTextId != 0);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG1CharSub(mTextPrinter.mPixels, 0x9a0, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 26, 10, mTextPixels);
     EnumInt trialIndex4 = (EnumInt) mParams.mTrialIndex;
-    text = GetKindText(gMessageTextMgr, 15, gTrialData->mTable[trialIndex4].mUnk_24 != 0);
+    text = GetKindText(gMessageTextMgr, 15, gTrialData->mTable[trialIndex4].mTextId != 0);
     ClearTextBuffer(&mTextPrinter);
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);

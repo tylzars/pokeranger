@@ -19,13 +19,13 @@ void InitMapObjectRecord(void *mem) {
     record->mSpawnId = -1;
 }
 
-u8 *InitMapObjectRecords(u8 *table) {
+MapObjectRecordView *InitMapObjectRecords(MapObjectRecordView *table) {
     __cxa_vec_ctor(table, 128, 16, InitMapObjectRecord, NopMapObjectRecord);
     gMapObjectRecords = (MapObjectRecord *) table;
     return table;
 }
 
-u8 *ReleaseMapObjectRecords(u8 *table) {
+MapObjectRecordView *ReleaseMapObjectRecords(MapObjectRecordView *table) {
     gMapObjectRecords = NULL;
     __cxa_vec_cleanup(table, 128, 16, NopMapObjectRecord);
     return table;

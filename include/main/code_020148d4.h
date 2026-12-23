@@ -338,7 +338,7 @@ struct PlayerRecord {
         mLevel = 1;
         mReviveCount = 1;
         mHp = 1;
-        mUnk_9e6 = 100;
+        mShownLineLength = 100;
         mLineLengthLimit = 100;
         mReviveMax = 1;
         mHpMax = 1;
@@ -385,7 +385,7 @@ struct PlayerRecord {
     /* 0x9e1 */ u8 mPartnerGaugeMax;
     /* 0x9e2 */ u16 mReviveCount;
     /* 0x9e4 */ u16 mHp;
-    /* 0x9e6 */ u16 mUnk_9e6;
+    /* 0x9e6 */ u16 mShownLineLength;
     /* 0x9e8 */ u16 mLineLengthLimit;
     /* 0x9ea */ u16 mReviveMax;
     /* 0x9ec */ u16 mHpMax;
@@ -739,12 +739,21 @@ struct DeliveryMissionFile {
     /* 0x18 */ s32 mTextsOffset;
 };
 
+typedef struct RankRow {
+    /* 0 */ u8 pad_00[0x2];
+    /* 2 */ u8 mReviveMax;
+    /* 3 */ u8 mPokemonMax;
+    /* 4 */ u8 mPartnerGaugeMax;
+    /* 5 */ u8 mLevelCap;
+    /* 6 */ u8 pad_06[0x6];
+} RankRow;
+
 typedef struct LevelRow {
     /* 00 */ u16 mLevel;
     /* 02 */ u16 mHpMax;
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mLineLength;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mShownLineLength;
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ u32 mExperience;
 } LevelRow;
@@ -807,7 +816,7 @@ typedef struct GameData {
     /* 7429 */ u8 mUnk_7429;
     /* 742a */ u8 pad_742a[0x2];
     /* 742c */ void *mGlobalFile;
-    /* 7430 */ u8 *mRankTable;
+    /* 7430 */ RankRow *mRankTable;
     /* 7434 */ s32 mRankMax;
     /* 7438 */ LevelRow *mLevelTable;
     /* 743c */ s32 mLevelMax;

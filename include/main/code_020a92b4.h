@@ -20,10 +20,10 @@ typedef struct TrialTableEntry {
     /* 15 */ u8 mKeepsBestResults;
     /* 16 */ u8 mUseEndEffect;
     /* 17 */ u8 mKeepsDataFiles;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 18 */ s32 mNameTextId;
+    /* 1c */ s32 mRankNameTextId;
+    /* 20 */ s32 mTypeNameTextId;
+    /* 24 */ s32 mTextId;
 } TrialTableEntry;
 
 typedef struct TrialSummary {

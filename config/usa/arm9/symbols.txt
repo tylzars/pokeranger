@@ -4172,8 +4172,8 @@ _Z19RemoveMapObjectDataP15MapObjectRecordP18YakumonoObjectData kind:function(thu
 _Z22FindOrAddMapObjectDataP15MapObjectRecordii kind:function(thumb,size=0x42) addr:0x02095a44
 _Z17FindMapObjectDataP15MapObjectRecordii kind:function(thumb,size=0x2a) addr:0x02095a88
 _Z18NopMapObjectRecordPv kind:function(thumb,size=0x2) addr:0x02095ab4
-_Z23ReleaseMapObjectRecordsPh kind:function(thumb,size=0x20) addr:0x02095ab8
-_Z20InitMapObjectRecordsPh kind:function(thumb,size=0x2c) addr:0x02095ad8
+_Z23ReleaseMapObjectRecordsP19MapObjectRecordView kind:function(thumb,size=0x20) addr:0x02095ab8
+_Z20InitMapObjectRecordsP19MapObjectRecordView kind:function(thumb,size=0x2c) addr:0x02095ad8
 _Z19InitMapObjectRecordPv kind:function(thumb,size=0x10) addr:0x02095b04
 _Z19NopBlockHeapWrapperP9BlockHeap kind:function(arm,size=0xc) addr:0x02095b14
 _Z13ResetVramHeapP9BlockHeapj kind:function(arm,size=0x34) addr:0x02095b20

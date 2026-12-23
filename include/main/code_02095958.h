@@ -46,14 +46,14 @@ void RemoveMapObjectData(MapObjectRecord *record, YakumonoObjectData *data);
 YakumonoObjectData *FindOrAddMapObjectData(MapObjectRecord *record, s32 mapId, s32 index);
 
 void NopMapObjectRecord(void *mem);
-u8 *ReleaseMapObjectRecords(u8 *table);
-u8 *InitMapObjectRecords(u8 *table);
+MapObjectRecordView *ReleaseMapObjectRecords(MapObjectRecordView *table);
+MapObjectRecordView *InitMapObjectRecords(MapObjectRecordView *table);
 void InitMapObjectRecord(void *mem);
 
 inline MapObjectRecordView::MapObjectRecordView() {
-    InitMapObjectRecords((u8 *) this);
+    InitMapObjectRecords(this);
 }
 
 inline MapObjectRecordView::~MapObjectRecordView() {
-    ReleaseMapObjectRecords((u8 *) this);
+    ReleaseMapObjectRecords(this);
 }

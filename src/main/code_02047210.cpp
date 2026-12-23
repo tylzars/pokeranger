@@ -3043,7 +3043,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                 oldLevelRow = gGameData->mLevelTable + levelOrClock - 1;
                 newLevelRow = GetLevelRowForExperience(GetMapPlayerRecord(mPlayerIndex));
                 hpGainOrMemberIndex = newLevelRow->mHpMax - oldLevelRow->mHpMax;
-                k = newLevelRow->mUnk_08 - oldLevelRow->mUnk_08;
+                k = newLevelRow->mShownLineLength - oldLevelRow->mShownLineLength;
                 mSavedSoundSeqId = gModeMgr->GetSoundSeqId();
                 gModeMgr->StartSoundSeqById(SOUND_SEQ_ID(GROUP_POWERUP_FANFARE, SEQ_POWERUP_FANFARE), 0);
                 RequestCaptureMessage(this, 0x12e000b, 0, hpGainOrMemberIndex, k);
