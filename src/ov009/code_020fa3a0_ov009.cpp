@@ -65,7 +65,7 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
 ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     GameData *saveCopy;
     GameData *gameData;
-    mCurrentStateWord = 0;
+    mCurrentState = NULL;
     mSaveBuffer = (GameData *) ::operator new((sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
     saveCopy = mSaveBuffer;
     gameData = gGameData;

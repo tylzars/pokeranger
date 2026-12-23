@@ -96,14 +96,14 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
                             firstRow = endRow;
                             endRow = swapRow;
                         }
-                        originX = anim->mBounds.mTileRect[0];
-                        firstRow -= anim->mBounds.mTileRect[1];
+                        originX = anim->mBounds.mTileRect.mEdges[0];
+                        firstRow -= anim->mBounds.mTileRect.mEdges[1];
                         endCol -= originX;
                         firstCol -= originX;
                         rowBytes = anim->mDest.mTileBytes * (endCol - firstCol + 1);
-                        endRow -= anim->mBounds.mTileRect[1];
+                        endRow -= anim->mBounds.mTileRect.mEdges[1];
                         rowCount = endRow - firstRow + 1;
-                        sheetWidth = anim->mBounds.mTileRect[2] - originX + 1;
+                        sheetWidth = anim->mBounds.mTileRect.mEdges[2] - originX + 1;
                         for (row = 0; row < rowCount; row++) {
                             destOffset = anim->mDest.mTileBytes * (destCol + (destRow + row << 4));
                             dest = anim->mDest.mChars + destOffset;
@@ -211,15 +211,15 @@ BgAnimBounds ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileByt
                     case BG_ANIM_ROTATE_UP: {
                         u16 first = command->mFirstColor + (command->mPaletteRow << 4);
                         u16 last = command->mLastColor - command->mFirstColor + first;
-                        if (bounds.mFirstColor == -1) {
-                            bounds.mFirstColor = first;
-                            bounds.mLastColor = last;
+                        if (bounds.mColorRange[0] == -1) {
+                            bounds.mColorRange[0] = first;
+                            bounds.mColorRange[1] = last;
                         } else {
-                            if (bounds.mFirstColor > first) {
-                                bounds.mFirstColor = first;
+                            if (bounds.mColorRange[0] > first) {
+                                bounds.mColorRange[0] = first;
                             }
-                            if (bounds.mLastColor < last) {
-                                bounds.mLastColor = last;
+                            if (bounds.mColorRange[1] < last) {
+                                bounds.mColorRange[1] = last;
                             }
                         }
                         command++;
@@ -228,15 +228,15 @@ BgAnimBounds ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileByt
                     case BG_ANIM_ROTATE_DOWN: {
                         u16 first = command->mFirstColor + (command->mPaletteRow << 4);
                         u16 last = command->mLastColor - command->mFirstColor + first;
-                        if (bounds.mFirstColor == -1) {
-                            bounds.mFirstColor = first;
-                            bounds.mLastColor = last;
+                        if (bounds.mColorRange[0] == -1) {
+                            bounds.mColorRange[0] = first;
+                            bounds.mColorRange[1] = last;
                         } else {
-                            if (bounds.mFirstColor > first) {
-                                bounds.mFirstColor = first;
+                            if (bounds.mColorRange[0] > first) {
+                                bounds.mColorRange[0] = first;
                             }
-                            if (bounds.mLastColor < last) {
-                                bounds.mLastColor = last;
+                            if (bounds.mColorRange[1] < last) {
+                                bounds.mColorRange[1] = last;
                             }
                         }
                         command++;
@@ -249,23 +249,23 @@ BgAnimBounds ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileByt
                         s32 top = rectStart >> 4;
                         s32 right = rectEnd & 15;
                         s32 bottom = rectEnd >> 4;
-                        if (bounds.mTileRect[0] == -1) {
-                            bounds.mTileRect[0] = left;
-                            bounds.mTileRect[1] = top;
-                            bounds.mTileRect[2] = right;
-                            bounds.mTileRect[3] = bottom;
+                        if (bounds.mTileRect.mEdges[0] == -1) {
+                            bounds.mTileRect.mEdges[0] = left;
+                            bounds.mTileRect.mEdges[1] = top;
+                            bounds.mTileRect.mEdges[2] = right;
+                            bounds.mTileRect.mEdges[3] = bottom;
                         } else {
-                            if (bounds.mTileRect[0] > left) {
-                                bounds.mTileRect[0] = left;
+                            if (bounds.mTileRect.mEdges[0] > left) {
+                                bounds.mTileRect.mEdges[0] = left;
                             }
-                            if (bounds.mTileRect[1] > top) {
-                                bounds.mTileRect[1] = top;
+                            if (bounds.mTileRect.mEdges[1] > top) {
+                                bounds.mTileRect.mEdges[1] = top;
                             }
-                            if (bounds.mTileRect[2] < right) {
-                                bounds.mTileRect[2] = right;
+                            if (bounds.mTileRect.mEdges[2] < right) {
+                                bounds.mTileRect.mEdges[2] = right;
                             }
-                            if (bounds.mTileRect[3] < bottom) {
-                                bounds.mTileRect[3] = bottom;
+                            if (bounds.mTileRect.mEdges[3] < bottom) {
+                                bounds.mTileRect.mEdges[3] = bottom;
                             }
                         }
                         command++;
@@ -281,4 +281,4 @@ BgAnimBounds ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileByt
     return bounds;
 }
 
-const BgAnimBounds gEmptyBgAnimBounds = {{{-1, -1}}, {{-1, -1, -1, -1}}, {{-1, -1, -1, -1}}};
+const BgAnimBounds gEmptyBgAnimBounds = {{-1, -1}, {{-1, -1, -1, -1}}, {{-1, -1, -1, -1}}};

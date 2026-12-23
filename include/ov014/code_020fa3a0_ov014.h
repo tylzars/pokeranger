@@ -19,14 +19,6 @@ void ModeDictionaryVBlank();
 #define DICTIONARY_ENTRY_COUNT 80
 #define DICTIONARY_BODY_LINE_COUNT 9
 #define DICTIONARY_BODY_LINE_CHARS 19
-struct DictionaryParam {
-    /* 00 */ signed char mDetailState;
-    /* 01 */ signed char mSubBgIndex;
-    /* 02 */ u16 mNameId;
-    /* 04 */ u16 mBodyId;
-    /* 06 */ u16 mCaptionId;
-};
-
 class ModeDictionaryInit : public Mode {
 public:
     ModeDictionaryInit();
@@ -107,7 +99,7 @@ public:
     /* 9bf0 */ Obj *mZitenICNObj;
     /* 9bf4 */ DictionaryScrollBarCtrl mScrollBar;
     /* 9c28 */ void *mParamFile;
-    /* 9c2c */ DictionaryParam *mParamTable;
+    /* 9c2c */ DictionaryEntry *mParamTable;
     /* 9c30 */ u8 mEntryIds[DICTIONARY_ENTRY_COUNT];
     /* 9c80 */ u8 mEntryCount;
     /* 9c81 */ u8 pad_9c81[0x3];

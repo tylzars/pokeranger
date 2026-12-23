@@ -40,31 +40,32 @@ BOOL DoesCatchTypeMatch(const u8 *thrownName, const u8 *catchName, u32 *offsetOu
         if (charTwo != charOne) {
             return FALSE;
         }
-    L840:
-        do {
-            charTwo = *thrownName;
-            charOne = *cursor++;
-            if (charTwo != charOne) {
-                goto L898;
+        for (;;) {
+            for (;;) {
+                charTwo = *thrownName;
+                charOne = *cursor++;
+                if (charTwo != charOne) {
+                    break;
+                }
+                thrownName++;
+                if (charTwo == '!') {
+                    value = 0;
+                    while (*thrownName != '!') {
+                        value = value * 10 + *thrownName++ - '0';
+                    }
+                    *offsetOut = value;
+                    return TRUE;
+                }
             }
-            thrownName++;
-        } while (charTwo != '!');
-        value = 0;
-        while (*thrownName != '!') {
-            value = value * 10 + *thrownName++ - '0';
+            while (*thrownName++ != '!') {
+            }
+            while (*thrownName++ != '!') {
+            }
+            if (*thrownName == 0) {
+                return FALSE;
+            }
+            cursor = catchName + 1;
         }
-        *offsetOut = value;
-        return TRUE;
-    L898:
-        while (*thrownName++ != '!') {
-        }
-        while (*thrownName++ != '!') {
-        }
-        if (*thrownName == 0) {
-            return FALSE;
-        }
-        cursor = catchName + 1;
-        goto L840;
     }
     // Pointers and references: the handler may add qualifiers but not drop them.
     while (((charOne = *thrownName) == 'P' || charOne == 'R') && charOne == *cursor) {

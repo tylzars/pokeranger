@@ -43,61 +43,58 @@ s32 strcmp(const char *first, const char *second) {
     }
     leftAlign = (u32) left & 3;
     rightAlign = (u32) right & 3;
-    if (rightAlign != leftAlign) {
-        goto L_bytes;
-    }
-    if (leftAlign != 0) {
-        if (byteOne == 0) {
-            return 0;
-        }
-        leftAlign = 3 - leftAlign;
+    if (rightAlign == leftAlign) {
         if (leftAlign != 0) {
-            do {
-                byteTwo = *++left;
-                byteOne = *++right;
-                diff = byteTwo - byteOne;
-                if (diff != 0) {
-                    return diff;
-                }
-                if (byteTwo == 0) {
-                    return 0;
-                }
-                leftAlign--;
-            } while (leftAlign != 0);
+            if (byteOne == 0) {
+                return 0;
+            }
+            leftAlign = 3 - leftAlign;
+            if (leftAlign != 0) {
+                do {
+                    byteTwo = *++left;
+                    byteOne = *++right;
+                    diff = byteTwo - byteOne;
+                    if (diff != 0) {
+                        return diff;
+                    }
+                    if (byteTwo == 0) {
+                        return 0;
+                    }
+                    leftAlign--;
+                } while (leftAlign != 0);
+            }
+            left++;
+            right++;
         }
-        left++;
-        right++;
-    }
-    byteOne = *(u32 *) left;
-// Added to a word and masked, these flag a word that may hold a zero byte
-    magic = 0xfefefeff;
-    highBits = 0x80808080;
-    zeroBits = (byteOne + magic) & highBits;
-    rightWord = *(u32 *) right;
-    if (zeroBits != 0) {
-        goto L_tail;
-    }
-    if (byteOne != rightWord) {
-        goto L_back;
-    }
-    do {
-        byteOne = *(u32 *) (left += 4);
-        rightWord = *(u32 *) (right += 4);
+        byteOne = *(u32 *) left;
+        // Added to a word and masked, these flag a word that may hold a zero byte
+        magic = 0xfefefeff;
+        highBits = 0x80808080;
         zeroBits = (byteOne + magic) & highBits;
+        rightWord = *(u32 *) right;
         if (zeroBits != 0) {
             goto L_tail;
         }
-    } while (byteOne == rightWord);
-L_back:
-    left--;
-    right--;
-    goto L_bytes;
-L_tail:
-    byteOne = *left;
-    byteTwo = *right;
-    diff = byteOne - byteTwo;
-    if (diff != 0) {
-        return diff;
+        if (byteOne == rightWord) {
+            do {
+                byteOne = *(u32 *) (left += 4);
+                rightWord = *(u32 *) (right += 4);
+                zeroBits = (byteOne + magic) & highBits;
+                if (zeroBits != 0) {
+                    goto L_tail;
+                }
+            } while (byteOne == rightWord);
+        }
+        left--;
+        right--;
+        goto L_bytes;
+    L_tail:
+        byteOne = *left;
+        byteTwo = *right;
+        diff = byteOne - byteTwo;
+        if (diff != 0) {
+            return diff;
+        }
     }
 L_bytes:
     if (byteOne == 0) {

@@ -84,40 +84,40 @@ MapBg::MapBg(MapBgParams *params) {
         mCurrentPalette = mPaletteCopy;
         mCurrentScreenMap = mScreenMapCopy;
     } else if (((const MapBgParams *) &mParams)->mCellTiles == 0) {
-        mAnimBounds.mFirstColor = 0;
-        mAnimBounds.mLastColor = 0xff;
-        mAnimBounds.mTileRect[1] = 0;
-        mAnimBounds.mTileRect[0] = mAnimBounds.mTileRect[1];
-        mAnimBounds.mTileRect[2] = 15;
-        mAnimBounds.mTileRect[3] = 31;
-        mAnimBounds.mMapRect[1] = 0;
-        mAnimBounds.mMapRect[0] = mAnimBounds.mMapRect[1];
-        mAnimBounds.mMapRect[2] = mParams.mMapWidth - 1;
-        mAnimBounds.mMapRect[3] = mParams.mMapHeight - 1;
+        mAnimBounds.mColorRange[0] = 0;
+        mAnimBounds.mColorRange[1] = 0xff;
+        mAnimBounds.mTileRect.mEdges[1] = 0;
+        mAnimBounds.mTileRect.mEdges[0] = mAnimBounds.mTileRect.mEdges[1];
+        mAnimBounds.mTileRect.mEdges[2] = 15;
+        mAnimBounds.mTileRect.mEdges[3] = 31;
+        mAnimBounds.mMapRect.mEdges[1] = 0;
+        mAnimBounds.mMapRect.mEdges[0] = mAnimBounds.mMapRect.mEdges[1];
+        mAnimBounds.mMapRect.mEdges[2] = mParams.mMapWidth - 1;
+        mAnimBounds.mMapRect.mEdges[3] = mParams.mMapHeight - 1;
         // Copy only the parts the animations change, or everything when they write to copies.
         if (mParams.mAnimsWriteCopies != 0) {
             bounds = mAnimBounds;
         } else {
             bounds = ComputeBgAnimBounds(mParams.mAnimScripts, mParams.mMapWidth, mParams.mTileBytes);
         }
-        if (((const BgAnimBounds *) &bounds)->mTileRect[0] != -1) {
-            mAnimBounds.mTileRect[0] = bounds.mTileRect[0];
-            mAnimBounds.mTileRect[1] = bounds.mTileRect[1];
-            mAnimBounds.mTileRect[2] = bounds.mTileRect[2];
-            mAnimBounds.mTileRect[3] = bounds.mTileRect[3];
-            colsOrCell = mAnimBounds.mTileRect[2] - mAnimBounds.mTileRect[0] + 1;
-            rectRows = mAnimBounds.mTileRect[3] - mAnimBounds.mTileRect[1] + 1;
+        if (((const BgAnimBounds *) &bounds)->mTileRect.mEdges[0] != -1) {
+            mAnimBounds.mTileRect.mEdges[0] = bounds.mTileRect.mEdges[0];
+            mAnimBounds.mTileRect.mEdges[1] = bounds.mTileRect.mEdges[1];
+            mAnimBounds.mTileRect.mEdges[2] = bounds.mTileRect.mEdges[2];
+            mAnimBounds.mTileRect.mEdges[3] = bounds.mTileRect.mEdges[3];
+            colsOrCell = mAnimBounds.mTileRect.mEdges[2] - mAnimBounds.mTileRect.mEdges[0] + 1;
+            rectRows = mAnimBounds.mTileRect.mEdges[3] - mAnimBounds.mTileRect.mEdges[1] + 1;
             byteCount = mParams.mTileBytes;
             byteCount = byteCount * (colsOrCell * rectRows);
             mCharsCopy = (u8 *) AllocBlock(byteCount);
             if (colsOrCell == 16) {
-                MI_CpuCopy8(mParams.mChars +
-                                mParams.mTileBytes * (mAnimBounds.mTileRect[0] + mAnimBounds.mTileRect[1] * 16),
+                MI_CpuCopy8(mParams.mChars + mParams.mTileBytes * (mAnimBounds.mTileRect.mEdges[0] +
+                                                                   mAnimBounds.mTileRect.mEdges[1] * 16),
                             mCharsCopy, byteCount);
             } else {
                 for (value = 0; value < rectRows; value++) {
-                    MI_CpuCopy8(mParams.mChars + mParams.mTileBytes * (mAnimBounds.mTileRect[0] +
-                                                                       (mAnimBounds.mTileRect[1] + value) * 16),
+                    MI_CpuCopy8(mParams.mChars + mParams.mTileBytes * (mAnimBounds.mTileRect.mEdges[0] +
+                                                                       (mAnimBounds.mTileRect.mEdges[1] + value) * 16),
                                 mCharsCopy + mParams.mTileBytes * (value * colsOrCell),
                                 colsOrCell * mParams.mTileBytes);
                 }
@@ -126,33 +126,33 @@ MapBg::MapBg(MapBgParams *params) {
         } else {
             mCharsCopy = NULL;
         }
-        if (((const BgAnimBounds *) &bounds)->mFirstColor != -1) {
-            mAnimBounds.mFirstColor = bounds.mFirstColor;
-            mAnimBounds.mLastColor = bounds.mLastColor;
-            colorBytes = (mAnimBounds.mLastColor - mAnimBounds.mFirstColor + 1) * 2;
+        if (((const BgAnimBounds *) &bounds)->mColorRange[0] != -1) {
+            mAnimBounds.mColorRange[0] = bounds.mColorRange[0];
+            mAnimBounds.mColorRange[1] = bounds.mColorRange[1];
+            colorBytes = (mAnimBounds.mColorRange[1] - mAnimBounds.mColorRange[0] + 1) * 2;
             mPaletteCopy = (u16 *) AllocBlock(colorBytes * 2);
-            MI_CpuCopy8(mParams.mPalette + mAnimBounds.mFirstColor, mPaletteCopy, colorBytes);
+            MI_CpuCopy8(mParams.mPalette + mAnimBounds.mColorRange[0], mPaletteCopy, colorBytes);
             DC_FlushRange(mPaletteCopy, colorBytes);
         } else {
             mPaletteCopy = NULL;
         }
-        if (((const BgAnimBounds *) &bounds)->mMapRect[0] != -1) {
-            mAnimBounds.mMapRect[0] = bounds.mMapRect[0];
-            mAnimBounds.mMapRect[1] = bounds.mMapRect[1];
-            mAnimBounds.mMapRect[2] = bounds.mMapRect[2];
-            mAnimBounds.mMapRect[3] = bounds.mMapRect[3];
-            mapCols = mAnimBounds.mMapRect[2] - mAnimBounds.mMapRect[0] + 1;
-            mapRows = mAnimBounds.mMapRect[3] - mAnimBounds.mMapRect[1] + 1;
+        if (((const BgAnimBounds *) &bounds)->mMapRect.mEdges[0] != -1) {
+            mAnimBounds.mMapRect.mEdges[0] = bounds.mMapRect.mEdges[0];
+            mAnimBounds.mMapRect.mEdges[1] = bounds.mMapRect.mEdges[1];
+            mAnimBounds.mMapRect.mEdges[2] = bounds.mMapRect.mEdges[2];
+            mAnimBounds.mMapRect.mEdges[3] = bounds.mMapRect.mEdges[3];
+            mapCols = mAnimBounds.mMapRect.mEdges[2] - mAnimBounds.mMapRect.mEdges[0] + 1;
+            mapRows = mAnimBounds.mMapRect.mEdges[3] - mAnimBounds.mMapRect.mEdges[1] + 1;
             mapBytes = mapCols * mapRows * 2;
             mScreenMapCopy = (u16 *) AllocBlock(mapBytes * 2);
             if (mapCols == mParams.mMapWidth) {
                 MI_CpuCopy8(mParams.mScreenMap +
-                                (mAnimBounds.mMapRect[0] + mAnimBounds.mMapRect[1] * mParams.mMapWidth),
+                                (mAnimBounds.mMapRect.mEdges[0] + mAnimBounds.mMapRect.mEdges[1] * mParams.mMapWidth),
                             mScreenMapCopy, mapBytes);
             } else {
                 for (value = 0; value < mapRows; value++) {
-                    MI_CpuCopy8(mParams.mScreenMap +
-                                    (mAnimBounds.mMapRect[0] + mParams.mMapWidth * (mAnimBounds.mMapRect[1] + value)),
+                    MI_CpuCopy8(mParams.mScreenMap + (mAnimBounds.mMapRect.mEdges[0] +
+                                                      mParams.mMapWidth * (mAnimBounds.mMapRect.mEdges[1] + value)),
                                 mScreenMapCopy + value * mapCols, mapCols * 2);
                 }
             }

@@ -16,43 +16,40 @@ char *strcpy(char *dest, const char *src) {
     out = destBytes;
     srcAlign = (u32) srcBytes & 3;
     destAlign = (u32) destBytes & 3;
-    if (destAlign != srcAlign) {
-        goto L_bytes;
-    }
-    if (srcAlign != 0) {
-        *out = *srcBytes;
-        if (*out == 0) {
-            return dest;
-        }
-        srcAlign = 3 - srcAlign;
+    if (destAlign == srcAlign) {
         if (srcAlign != 0) {
-            do {
-                *++out = *++srcBytes;
-                if (*out == 0) {
-                    return dest;
-                }
-                srcAlign--;
-            } while (srcAlign != 0);
+            *out = *srcBytes;
+            if (*out == 0) {
+                return dest;
+            }
+            srcAlign = 3 - srcAlign;
+            if (srcAlign != 0) {
+                do {
+                    *++out = *++srcBytes;
+                    if (*out == 0) {
+                        return dest;
+                    }
+                    srcAlign--;
+                } while (srcAlign != 0);
+            }
+            out++;
+            srcBytes++;
         }
-        out++;
-        srcBytes++;
-    }
-    word = *(u32 *) srcBytes;
-// Added to a word and masked, these flag a word that may hold a zero byte
-    magic = 0xfefefeff;
-    highBits = 0x80808080;
-    zeroBits = (word + magic) & highBits;
-    if (zeroBits != 0) {
-        goto L_bytes;
-    }
-    out -= 4;
-    do {
-        *(u32 *) (out += 4) = word;
-        word = *(u32 *) (srcBytes += 4);
+        word = *(u32 *) srcBytes;
+        // Added to a word and masked, these flag a word that may hold a zero byte
+        magic = 0xfefefeff;
+        highBits = 0x80808080;
         zeroBits = (word + magic) & highBits;
-    } while (zeroBits == 0);
-    out += 4;
-L_bytes:
+        if (zeroBits == 0) {
+            out -= 4;
+            do {
+                *(u32 *) (out += 4) = word;
+                word = *(u32 *) (srcBytes += 4);
+                zeroBits = (word + magic) & highBits;
+            } while (zeroBits == 0);
+            out += 4;
+        }
+    }
     *out = *srcBytes;
     if (*out == 0) {
         return dest;

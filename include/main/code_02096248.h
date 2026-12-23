@@ -42,21 +42,9 @@ struct BgAnimRect {
 };
 
 struct BgAnimBounds {
-    union {
-        struct {
-            /* 00 */ s16 mFirstColor;
-            /* 02 */ s16 mLastColor;
-        };
-        /* 00 */ s16 mColorRange[2];
-    };
-    union {
-        /* 04 */ s16 mMapRect[4];
-        /* 04 */ BgAnimRect mMapRectBlock;
-    };
-    union {
-        /* 0c */ s16 mTileRect[4];
-        /* 0c */ BgAnimRect mTileRectBlock;
-    };
+    /* 00 */ s16 mColorRange[2];
+    /* 04 */ BgAnimRect mMapRect;
+    /* 0c */ BgAnimRect mTileRect;
 };
 
 struct BgAnimDest {

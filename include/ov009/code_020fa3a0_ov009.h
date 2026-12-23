@@ -40,10 +40,7 @@ public:
     /* 44 */ FontHolder mFont;
     /* 48 */ MessageTextMgr mMessages;
     /* 78 */ MessageWindowMgr mWindowMgr;
-    union {
-        /* e4 */ s32 mCurrentStateWord;
-        /* e4 */ State *mCurrentState;
-    };
+    /* e4 */ State *mCurrentState;
 };
 
 struct SaveMessageWindowCarrier {

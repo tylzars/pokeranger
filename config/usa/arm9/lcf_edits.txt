@@ -5001,7 +5001,7 @@ alias _ZN3HSN8HeapBase13func_020010dcEj _ZN3HSN7HeapExp14IsHeapEndBlockEPj 0
 alias _ZN3HSN8HeapBase13func_020010ecEj _ZN3HSN7HeapExp14IsAddressInUseEPj 0
 alias strchr _Z6strchrPci 0
 alias strncmp _Z7strncmpPKvPKcj 0
-alias RoundDecimal _Z12RoundDecimalP15FormattedDigitsi 0
+alias RoundDecimal _Z12RoundDecimalP13DecimalDigitsi 0
 alias FormatHexDouble _Z15FormatHexDoubledPh7FmtSpec 0
 alias FormatLongLong _Z14FormatLongLongxPh7FmtSpec 0
 alias FormatInteger _Z13FormatIntegeriPh7FmtSpec 0

@@ -109,7 +109,7 @@ struct PokemonMemberRecord {
     /* 0x28 */ s16 mPlayerIndex;
     /* 0x2a */ u8 mUnk_2a;
     /* 0x2b */ u8 pad_2b;
-    /* 0x2c */ s32 mUnk_2c;
+    /* 0x2c */ Pokemon *mUnk_2c;
 };
 
 struct PlayerMemberIds {
@@ -517,7 +517,7 @@ struct StoredPartyMember {
     };
     /* 0x30 */ union {
         u32 mPlayerSpawnId;
-        u32 mUnk_30;
+        Pokemon *mUnk_30;
     };
     /* 0x34 */ u8 mRidden;
     /* 0x35 */ u8 mNotRemovable;
@@ -531,60 +531,11 @@ struct StoredParty {
     union {
         u32 mUnk_raw[0x187];
         struct {
-            /* 0x000 */ u8 pad_rows[0x1c];
-            /* 0x01c */ StoredPartyMember mUnk_rows[24];
-        };
-        struct {
             /* 0x000 */ u8 mIsWritten;
             /* 0x001 */ u8 pad_001[0x1];
             /* 0x002 */ u16 mMemberCount;
             /* 0x004 */ u32 mPositionAndCameraGoal[6];
-            /* 0x01c */ u8 mFirstIsPlayer;
-            /* 0x01d */ u8 mFirstRecalled;
-            /* 0x01e */ u8 pad_01e[0x2];
-            /* 0x020 */ u16 mFirstPlayerIndex;
-            /* 0x022 */ u8 pad_022[0x2];
-            /* 0x024 */ u32 mFirstPlayerKind;
-            /* 0x028 */ u32 mFirstRideKind;
-            /* 0x02c */ u16 mFirstSleepStatus;
-            /* 0x02e */ u16 mFirstConditionFlag20Status;
-            /* 0x030 */ u16 mFirstConditionFlag80Status;
-            /* 0x032 */ u16 mFirstCondition4Timer;
-            /* 0x034 */ u16 mFirstSlowTimer;
-            /* 0x036 */ u16 mFirstStatusFlags;
-            /* 0x038 */ u32 mFirstPositionX;
-            /* 0x03c */ u32 mFirstPositionY;
-            /* 0x040 */ u32 mFirstPositionZ;
-            /* 0x044 */ u32 mFirstHeading;
-            /* 0x048 */ u32 mFirstPlayerType;
-            /* 0x04c */ u8 pad_04c[0x8];
-            /* 0x054 */ u16 mFirstTalkScriptId;
-            /* 0x056 */ u16 mFirstSpawnCharacterId;
-            /* 0x058 */ u32 mUnk_058;
-            /* 0x05c */ u8 mSecondIsPlayer;
-            /* 0x05d */ u8 mSecondRecalled;
-            /* 0x05e */ u8 pad_05e[0x2];
-            /* 0x060 */ u32 mSecondSpecies;
-            /* 0x064 */ u32 mSecondKind;
-            /* 0x068 */ u32 mSecondPokemonFlags;
-            /* 0x06c */ u32 mSecondPositionX;
-            /* 0x070 */ u32 mSecondPositionY;
-            /* 0x074 */ u32 mSecondPositionZ;
-            /* 0x078 */ u32 mSecondHeading;
-            /* 0x07c */ u32 mUnk_07c;
-            /* 0x080 */ u32 mUnk_080;
-            /* 0x084 */ s16 mSecondSpawnMapId;
-            /* 0x086 */ s16 mSecondSpawnId;
-            /* 0x088 */ u16 mSecondPlayerIndex;
-            /* 0x08a */ u8 pad_08a[0x2];
-            /* 0x08c */ u32 mUnk_08c;
-            /* 0x090 */ u8 mSecondRidden;
-            /* 0x091 */ u8 mSecondNotRemovable;
-            /* 0x092 */ u8 pad_092[0x2];
-            /* 0x094 */ u16 mSecondTalkScriptId;
-            /* 0x096 */ u16 mSecondSpawnCharacterId;
-            /* 0x098 */ u32 mUnk_098;
-            /* 0x09c */ u8 pad_09c[0x580];
+            /* 0x01c */ StoredPartyMember mUnk_rows[24];
         };
     };
 };

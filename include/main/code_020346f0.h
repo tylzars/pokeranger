@@ -81,16 +81,13 @@ struct CompeResult {
 
 struct CaptureResult {
     CaptureResult() {
-        mCharacter = 0;
+        mCharacterHandle.mCharacter = 0;
     }
 
     /* 00 */ s32 mPokemonId;
     /* 04 */ u8 mCaptured;
     /* 05 */ u8 pad_05[0x3];
-    union {
-        /* 08 */ s32 mCharacter;
-        /* 08 */ CharacterHandle mCharacterHandle;
-    };
+    /* 08 */ CharacterHandle mCharacterHandle;
 };
 
 struct TrialParams;

@@ -264,7 +264,7 @@ void ModeDictionary::LoadParams() {
         ReadFileData(&file, mParamFile, 0);
         DC_FlushRange(mParamFile, GetFileDataSize(&file));
         LoadDataFileData(&pack, mParamFile, GetFileDataSize(&file));
-        mParamTable = (DictionaryParam *) FindDataFileEntry(&pack, "dictionary_param");
+        mParamTable = (DictionaryEntry *) FindDataFileEntry(&pack, "dictionary_param");
         if (IsFileOpen(&file) != FALSE) {
             FS_CloseFile(&file);
         }
@@ -353,7 +353,7 @@ void ModeDictionary::SetupListPage() {
 void ModeDictionary::SetupDetailPage() {
     SetupBg(&mPageBg, mDetailBgDesc, 2, 0, 0);
     reg_G2_BG2OFS = 0;
-    PrintBody(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mBodyId));
+    PrintBody(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mBodyTextId));
 }
 
 void ModeDictionary::LoadSubBgByIndex(u32 index) {
@@ -700,7 +700,8 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             rowButton = mScroll % DICTIONARY_ROW_COUNT;
             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                 button = (rowButton + i) % DICTIONARY_ROW_COUNT;
-                PrintRowName(button, GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIds[mScroll + i]].mNameId));
+                PrintRowName(button,
+                             GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIds[mScroll + i]].mTitleTextId));
                 SetCursorObjParked(&mRowButtons[button]->mCursorObj, FALSE);
                 SetCursorObjPosition(&mRowButtons[button]->mCursorObj, GetObjX(&mRowButtons[0]->mCursorObj),
                                      i * 30 + 49);
@@ -715,9 +716,9 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             } else {
                 SetupScrollBar(&mScrollBar, 0, 0);
             }
-            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable->mCaptionId));
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable->mListTextId));
             SetupListPage();
-            LoadSubBgByIndex(mParamTable->mSubBgIndex);
+            LoadSubBgByIndex(mParamTable->mPictureIndex);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
             FadeInMainScreen(10);
             FadeInSubScreen(10);
@@ -758,7 +759,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
-                                                                    mParamTable[mEntryIds[mScroll + i]].mNameId));
+                                                                    mParamTable[mEntryIds[mScroll + i]].mTitleTextId));
                                 SetCursorObjParked(&mRowButtons[rowButton]->mCursorObj, FALSE);
                                 SetCursorObjPosition(&mRowButtons[rowButton]->mCursorObj,
                                                      GetObjX(&mRowButtons[0]->mCursorObj), i * 30 + 49);
@@ -774,7 +775,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                         } else {
                             // A single step only fills the row that comes into view.
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
-                                                             mParamTable[mEntryIds[oldScroll + 5]].mNameId));
+                                                             mParamTable[mEntryIds[oldScroll + 5]].mTitleTextId));
                             SetObjParked(
                                 mUnreadMarks[button],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
@@ -804,7 +805,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
-                                                                    mParamTable[mEntryIds[mScroll + i]].mNameId));
+                                                                    mParamTable[mEntryIds[mScroll + i]].mTitleTextId));
                                 SetCursorObjParked(&mRowButtons[rowButton]->mCursorObj, FALSE);
                                 SetCursorObjPosition(&mRowButtons[rowButton]->mCursorObj,
                                                      GetObjX(&mRowButtons[0]->mCursorObj), (i - 1) * 30 + 49);
@@ -819,7 +820,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                             }
                         } else {
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
-                                                             mParamTable[mEntryIds[oldScroll - 1]].mNameId));
+                                                             mParamTable[mEntryIds[oldScroll - 1]].mTitleTextId));
                             coord = GetObjX(&mRowButtons[0]->mCursorObj);
                             SetCursorObjPosition(&mRowButtons[button]->mCursorObj, (s16) coord, 19);
                             SetObjParked(
@@ -883,7 +884,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                         SetObjParked(mUnreadMarks[i], TRUE);
                     }
                     mScrollBar.SetParked(TRUE);
-                    SetState(mParamTable[mEntryIndex].mDetailState);
+                    SetState(mParamTable[mEntryIndex].mView);
                 }
             }
             break;
@@ -917,9 +918,9 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
     s32 touchY;
     switch (mStep) {
         case DICTIONARY_STEP_SETUP:
-            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mListTextId));
             SetupDetailPage();
-            LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
+            LoadSubBgByIndex(mParamTable[mEntryIndex].mPictureIndex);
             FadeInMainScreen(10);
             FadeInSubScreen(10);
             mStep = DICTIONARY_STEP_FADE_IN;
@@ -962,9 +963,9 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
     s32 touchY;
     switch (mStep) {
         case DICTIONARY_STEP_SETUP:
-            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mListTextId));
             SetupDetailPage();
-            LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
+            LoadSubBgByIndex(mParamTable[mEntryIndex].mPictureIndex);
             FadeInMainScreen(10);
             FadeInSubScreen(10);
             mStep = DICTIONARY_STEP_FADE_IN;
@@ -1007,9 +1008,9 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
     s32 touchY;
     switch (mStep) {
         case DICTIONARY_STEP_SETUP:
-            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mCaptionId));
+            PrintSubScreenHeading(GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIndex].mListTextId));
             SetupDetailPage();
-            LoadSubBgByIndex(mParamTable[mEntryIndex].mSubBgIndex);
+            LoadSubBgByIndex(mParamTable[mEntryIndex].mPictureIndex);
             FadeInMainScreen(10);
             FadeInSubScreen(10);
             mStep = DICTIONARY_STEP_FADE_IN;

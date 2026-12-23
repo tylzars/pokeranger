@@ -213,9 +213,9 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     s32 precision;
     u8 conversion;
     u8 alternate;
-    DigitOptions request;
+    DigitFormat request;
     FmtSpec expSpec;
-    FormattedDigits number;
+    DecimalDigits number;
     u8 *text;
     u8 *bytes;
     u8 swapped;
@@ -232,7 +232,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     if (precision > 0x1fd) {
         return NULL;
     }
-    request.mUnk_00 = 0;
+    request.mUnk_00[0] = 0;
     request.mDigitCount = 32;
     ComputeDoubleDigits(&request, value, &number);
     if (fabs(value) == 0.0) {
@@ -241,7 +241,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         return text;
     }
     if (number.mDigits[0] == 'I') {
-        if (number.mSign != 0) {
+        if (number.mSign[0] != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
                 strcpy((char *) text, "-INF");
@@ -259,7 +259,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         return text;
     }
     if (number.mDigits[0] == 'N') {
-        if (number.mSign != 0) {
+        if (number.mSign[0] != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
                 strcpy((char *) text, "-NAN");
@@ -336,7 +336,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         *--text = 'X';
     }
     *--text = '0';
-    if (number.mSign != 0) {
+    if (number.mSign[0] != 0) {
         *--text = '-';
     } else if (signMode == 1) {
         *--text = '+';
@@ -347,7 +347,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
 }
 
 // Rounds the digits to the given count, halves to even
-void RoundDecimal(FormattedDigits *number, s32 keep) {
+void RoundDecimal(DecimalDigits *number, s32 keep) {
     u8 *cursor;
     u8 *first;
     u8 *tail;
@@ -412,8 +412,8 @@ void RoundDecimal(FormattedDigits *number, s32 keep) {
 
 // Writes a double for the e, f and g conversions, backwards from the end of the buffer.
 u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
-    DigitOptions request;
-    FormattedDigits number;
+    DigitFormat request;
+    DecimalDigits number;
     u8 *text;
     s32 conversion;
     s32 precision;
@@ -435,7 +435,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     precision = (s32) spec.mPrec;
     alternate = spec.mAlt;
     signMode = spec.mSign;
-    request.mUnk_00 = 0;
+    request.mUnk_00[0] = 0;
     request.mDigitCount = 32;
     ComputeDoubleDigits(&request, value, &number);
     // Trim trailing zero digits.
@@ -467,7 +467,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             }
             return text;
         case 'N':
-            if (number.mSign != 0) {
+            if (number.mSign[0] != 0) {
                 text = bufferEnd - 5;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
                     strcpy((char *) text, "-NAN");
@@ -551,7 +551,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
                 *--text = '.';
             }
             *--text = number.mDigits[0];
-            if (number.mSign != 0) {
+            if (number.mSign[0] != 0) {
                 *--text = '-';
             } else if (signMode == 1) {
                 *--text = '+';
@@ -622,7 +622,7 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             } else {
                 *--text = '0';
             }
-            if (number.mSign != 0) {
+            if (number.mSign[0] != 0) {
                 *--text = '-';
             } else if (signMode == 1) {
                 *--text = '+';

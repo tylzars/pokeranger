@@ -14,11 +14,10 @@ CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
 
     walk.mInfo = *info;
     walk.mState = *state;
-    code = GetCurrentCode(&walk);
-    while (1) {
+    for (code = GetCurrentCode(&walk);; code = AdvanceUnwindAction(&walk)) {
         switch (code) {
             case EXCEPTION_ACTION_ACTIVE_CATCH:
-                goto done;
+                break;
             case 0:
             case EXCEPTION_ACTION_DESTROY_LOCAL:
             case EXCEPTION_ACTION_DESTROY_LOCAL_IF:
@@ -35,16 +34,15 @@ CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
             case 16:
             case 17:
             case 18:
-                break;
+                continue;
             case EXCEPTION_ACTION_BRANCH:
             case 14:
             default:
                 CallTerminateHandler();
-                goto done;
+                break;
         }
-        code = AdvanceUnwindAction(&walk);
+        break;
     }
-done:
     ReadPackedSigned(walk.mInfo.mAction + 1, &offset);
     record = (CatchRecord *) (walk.mState.mFramePointer + offset);
     state->mTypeName = record->mTypeName;
@@ -93,17 +91,16 @@ u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
 
     walk.mInfo = *info;
     walk.mState = *state;
-    code = GetCurrentCode(&walk);
-    while (1) {
+    for (code = GetCurrentCode(&walk);; code = AdvanceUnwindAction(&walk)) {
         switch (code) {
             case EXCEPTION_ACTION_CATCH_BLOCK:
                 cursor = walk.mInfo.mAction;
                 catchBlock.mTypeName = cursor[1] | cursor[2] << 8 | cursor[3] << 16 | cursor[4] << 24;
                 ReadPackedSigned(ReadPackedUnsigned(cursor + 5, &catchBlock.mCodeOffset), &catchBlock.mRecordOffset);
                 if (DoesCatchTypeMatch(state->mTypeName, (const u8 *) catchBlock.mTypeName, baseOffset) == FALSE) {
-                    break;
+                    continue;
                 }
-                goto done;
+                break;
             case EXCEPTION_ACTION_SPEC:
                 spec.mTypes = ReadPackedSigned(
                     ReadPackedUnsigned(ReadPackedUnsigned(walk.mInfo.mAction + 1, &spec.mTypeCount), &spec.mCodeOffset),
@@ -112,7 +109,7 @@ u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
                 if (IsTypeListed(state->mTypeName, &spec) == FALSE) {
                     EnterUnexpectedBlock(state, info, &spec, walk.mInfo.mAction);
                 }
-                break;
+                continue;
             case 0:
             case EXCEPTION_ACTION_DESTROY_LOCAL:
             case EXCEPTION_ACTION_DESTROY_LOCAL_IF:
@@ -129,16 +126,15 @@ u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
             case 17:
             case 18:
             case 19:
-                break;
+                continue;
             case EXCEPTION_ACTION_BRANCH:
             case 14:
             default:
                 CallTerminateHandler();
-                goto done;
+                break;
         }
-        code = AdvanceUnwindAction(&walk);
+        break;
     }
-done:
     return walk.mInfo.mAction;
 }
 

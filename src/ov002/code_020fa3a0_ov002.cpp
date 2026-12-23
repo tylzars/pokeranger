@@ -1024,9 +1024,9 @@ FactoryBase *ModeField::UpdateMode() {
         DetachAllPartiesFromSpawns();
         hasSavedSoundSeqs = 0;
         if (saveData->mSoundSeqs.mIsWritten != 0) {
-            mCurrentSoundSeqId = saveData->mSoundSeqs.mUnk_raw[1];
-            mBaseSoundSeqId = saveData->mSoundSeqs.mUnk_raw[2];
-            mOverrideSoundSeqId = saveData->mSoundSeqs.mUnk_raw[3];
+            mCurrentSoundSeqId = saveData->mSoundSeqs.mSoundSeqId;
+            mBaseSoundSeqId = saveData->mSoundSeqs.mBaseSoundSeqId;
+            mOverrideSoundSeqId = saveData->mSoundSeqs.mOverrideSoundSeqId;
             hasSavedSoundSeqs = 1;
             mMenuSaveEnabled = saveData->mSoundSeqs.mMenuSaveEnabled;
         }
@@ -9019,72 +9019,73 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
     SetProbeMap(probe, map);
     absZ = offset.z < 0 ? -offset.z : offset.z;
     absX = offset.x < 0 ? -offset.x : offset.x;
-    if (absX > absZ) {
-        if (offset.x > 0) {
-            posPlusX = *center;
-            CopyVec(&result, &posPlusX);
-            result.x += 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
+    do {
+        if (absX > absZ) {
+            if (offset.x > 0) {
+                posPlusX = *center;
+                CopyVec(&result, &posPlusX);
+                result.x += 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
+            } else {
+                posMinusX = *center;
+                CopyVec(&result, &posMinusX);
+                result.x -= 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
+            }
+            if (offset.z > 0) {
+                posPlusZ = *center;
+                CopyVec(&result, &posPlusZ);
+                result.z += 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
+            } else {
+                posMinusZ = *center;
+                CopyVec(&result, &posMinusZ);
+                result.z -= 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
             }
         } else {
-            posMinusX = *center;
-            CopyVec(&result, &posMinusX);
-            result.x -= 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
+            if (offset.z > 0) {
+                posPlusZ2 = *center;
+                CopyVec(&result, &posPlusZ2);
+                result.z += 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
+            } else {
+                posMinusZ2 = *center;
+                CopyVec(&result, &posMinusZ2);
+                result.z -= 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
+            }
+            if (offset.x > 0) {
+                posPlusX2 = *center;
+                CopyVec(&result, &posPlusX2);
+                result.x += 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
+            } else {
+                posMinusX2 = *center;
+                CopyVec(&result, &posMinusX2);
+                result.x -= 0x2000;
+                if (IsProbeAreaFree(probe, &result) != FALSE) {
+                    break;
+                }
             }
         }
-        if (offset.z > 0) {
-            posPlusZ = *center;
-            CopyVec(&result, &posPlusZ);
-            result.z += 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
-            }
-        } else {
-            posMinusZ = *center;
-            CopyVec(&result, &posMinusZ);
-            result.z -= 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
-            }
-        }
-    } else {
-        if (offset.z > 0) {
-            posPlusZ2 = *center;
-            CopyVec(&result, &posPlusZ2);
-            result.z += 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
-            }
-        } else {
-            posMinusZ2 = *center;
-            CopyVec(&result, &posMinusZ2);
-            result.z -= 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
-            }
-        }
-        if (offset.x > 0) {
-            posPlusX2 = *center;
-            CopyVec(&result, &posPlusX2);
-            result.x += 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
-            }
-        } else {
-            posMinusX2 = *center;
-            CopyVec(&result, &posMinusX2);
-            result.x -= 0x2000;
-            if (IsProbeAreaFree(probe, &result) != FALSE) {
-                goto done;
-            }
-        }
-    }
-    centerPos = *center;
-    CopyVec(&result, &centerPos);
-done:
+        centerPos = *center;
+        CopyVec(&result, &centerPos);
+    } while (0);
     NopMapCollProbe(probe);
     return result;
 }
@@ -10298,21 +10299,20 @@ BOOL FieldPlayer::StartQueuedScripts() {
 
     if (ran) {
         ClearQueuedScripts(TRUE);
-        goto done;
-    }
-    j = 0;
-    y = 0;
-    for (j = 0; j < FIELD_QUEUED_SCRIPT_MAX; j++) {
-        if (mQueuedScripts[j].mScript != 0 && mQueuedScripts[j].mLowPriority != 0) {
-            StartPartyScriptThread(gScriptMgr, mQueuedScripts[j].mScript, mPlayerIndex, mQueuedScripts[j].mOwner);
-            ran = TRUE;
-            mQueuedScripts[j].mScript = y;
-            mQueuedScripts[j].mOwner = 0;
-            mQueuedScripts[j].mLowPriority = y;
+    } else {
+        j = 0;
+        y = 0;
+        for (j = 0; j < FIELD_QUEUED_SCRIPT_MAX; j++) {
+            if (mQueuedScripts[j].mScript != 0 && mQueuedScripts[j].mLowPriority != 0) {
+                StartPartyScriptThread(gScriptMgr, mQueuedScripts[j].mScript, mPlayerIndex, mQueuedScripts[j].mOwner);
+                ran = TRUE;
+                mQueuedScripts[j].mScript = y;
+                mQueuedScripts[j].mOwner = 0;
+                mQueuedScripts[j].mLowPriority = y;
+            }
         }
     }
 
-done:
     return ran;
 }
 
