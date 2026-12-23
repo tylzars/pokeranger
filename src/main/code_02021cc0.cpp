@@ -83,18 +83,18 @@ inline void Anchor::func_02027860_inline(s32 a) {
     char s[32];
     CachedDataFile *p;
     sprintf(s, "anchor/anchor_%s.dat", data_020e3ec4[a]);
-    p = mUnk_2b0->mFile;
+    p = mDataFileRef->mFile;
     GetDataFileCache();
     if (p) {
         p->mFlags |= 1;
     }
-    func_02066aa8(this, s);
-    p = mUnk_2b0->mFile;
+    LoadEffectBaseFile(this, s);
+    p = mDataFileRef->mFile;
     GetDataFileCache();
     if (p) {
         p->mFlags &= ~1;
     }
-    mUnk_2b8 = func_02066a98(this, "standObjDesc");
+    mUnk_2b8 = FindEffectBaseEntry(this, "standObjDesc");
     SetBillboardDataAndRestart(this, mUnk_2b8);
 }
 
@@ -116,8 +116,8 @@ static inline void func_02027860_inline2(Vec3 *a, Vec3 *b) {
 inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
     Vec3 v0;
     AllocTextureVram(GetBillboardTexture(this), 0x2800, 0x200);
-    func_020669d8(this, 0x15);
-    func_020669d0(this, 0x1e);
+    SetEffectBasePolygonId(this, 0x15);
+    SetEffectBaseAlpha(this, 0x1e);
     func_02027860_inline(0);
     SetVec(&v0, 0, 0, 0x800);
     SetBillboardPosition(this, &v0);
@@ -126,10 +126,10 @@ inline Anchor::Anchor() : EffectBase((const void *) 0x898, 0) {
 inline LineFlash::LineFlash() : EffectBase("flash.dat") {
     Vec3 v1;
     GetBillboardTexture(this)->mFlags |= 0x20;
-    func_020669d8(this, 0x15);
-    func_020669d0(this, 0x1e);
-    mUnk_2b8 = func_02066a98(this, "standObjDesc");
-    mUnk_2bc = func_02066a98(this, "hideObjDesc");
+    SetEffectBasePolygonId(this, 0x15);
+    SetEffectBaseAlpha(this, 0x1e);
+    mUnk_2b8 = FindEffectBaseEntry(this, "standObjDesc");
+    mUnk_2bc = FindEffectBaseEntry(this, "hideObjDesc");
     SetBillboardDataAndRestart(this, mUnk_2b8);
     SetVec(&v1, 0, 0, 0x800);
     SetBillboardPosition(this, &v1);
@@ -2059,12 +2059,12 @@ void UpdateLineTouch(CaptureLine *line) {
         StopLineDrawFgm(line);
     }
     if (line->mUnk_1000 >= 0) {
-        data_020f4724->mUnk_0b4.mUnk_130 = 2;
+        data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_PART_OUT;
         if (data_020f4724->mUnk_208.mUnk_60 != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 3;
         }
     } else {
-        data_020f4724->mUnk_0b4.mUnk_130 = 3;
+        data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_BACK;
         if (data_020f4724->mUnk_208.mUnk_60 != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 1;
         }
@@ -2509,14 +2509,14 @@ void CaptureLine::Draw() {
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     DrawCaptureNumbers(&mUnk_5b48);
-    s32 anchorAlpha = func_020669bc(&mUnk_55cc);
+    s32 anchorAlpha = GetEffectBaseAlpha(&mUnk_55cc);
     if (anchorAlpha != 0) {
-        reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_55cc) << 24) | 0xc0 | ((anchorAlpha & 0xff) << 16);
+        reg_G3_POLYGON_ATTR = (GetEffectBasePolygonId(&mUnk_55cc) << 24) | 0xc0 | ((anchorAlpha & 0xff) << 16);
         mUnk_55cc.Draw();
     }
-    s32 flashAlpha = func_020669bc(&mUnk_5888);
+    s32 flashAlpha = GetEffectBaseAlpha(&mUnk_5888);
     if (flashAlpha != 0) {
-        reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_5888) << 24) | 0xc0 | ((flashAlpha & 0xff) << 16);
+        reg_G3_POLYGON_ATTR = (GetEffectBasePolygonId(&mUnk_5888) << 24) | 0xc0 | ((flashAlpha & 0xff) << 16);
         mUnk_5888.Draw();
     }
     DrawFlashAndLine(this);

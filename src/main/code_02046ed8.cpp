@@ -14,15 +14,15 @@
 static const Vec4 data_020dd980 = {-0xc00, 0xc00, 0x1000, -0x1000};
 
 TouchLine::TouchLine() : mHidden(0), mDragging(0), mHoldAfterDrag(0), mDragLocked(0), mHoldTimer(16), mDotPhase(0) {
-    func_02066aa8(&mTopBillboard, "fieldline/top.dat");
-    SetBillboardDataAndRestart(&mTopBillboard, func_02066a88(&mTopBillboard, 1));
-    func_020669d0(&mTopBillboard, 30);
+    LoadEffectBaseFile(&mTopBillboard, "fieldline/top.dat");
+    SetBillboardDataAndRestart(&mTopBillboard, GetEffectBaseEntry(&mTopBillboard, 1));
+    SetEffectBaseAlpha(&mTopBillboard, 30);
     mTopBillboard.mUnk_70.x = 0x1000;
     mTopBillboard.mUnk_70.y = 0x1000;
     mTopBillboard.mUnk_70.z = 0x1000;
-    func_02066aa8(&mBodyBillboard, "fieldline/body.dat");
-    SetBillboardDataAndRestart(&mBodyBillboard, func_02066a88(&mBodyBillboard, 0));
-    func_020669d0(&mBodyBillboard, 30);
+    LoadEffectBaseFile(&mBodyBillboard, "fieldline/body.dat");
+    SetBillboardDataAndRestart(&mBodyBillboard, GetEffectBaseEntry(&mBodyBillboard, 0));
+    SetEffectBaseAlpha(&mBodyBillboard, 30);
     mBodyBillboard.mUnk_70.x = 0x1000;
     mBodyBillboard.mUnk_70.y = 0x1000;
     mBodyBillboard.mUnk_70.z = 0x1000;
@@ -89,7 +89,7 @@ void TouchLine::Draw() {
     deltaY = startY - endDrawPos.y;
     lengthSquaredOrDirX = (s32) (((s64) deltaX * deltaX + 0x800) >> 12) + (s32) (((s64) deltaY * deltaY + 0x800) >> 12);
     if (lengthSquaredOrDirX > 40) {
-        func_02066a68(&mTopBillboard);
+        AdvanceEffectBase(&mTopBillboard);
         SetBillboardPosition(&mTopBillboard, &endDrawPos);
         mTopBillboard.Billboard::Draw();
     }
@@ -109,7 +109,7 @@ void TouchLine::Draw() {
         } else {
             mBodyBillboard.mUnk_87 = 2;
         }
-        func_02066a68(&mBodyBillboard);
+        AdvanceEffectBase(&mBodyBillboard);
         distance = 0x400;
         stepX = DivideFixed(lengthSquaredOrDirX, 0x8000);
         stepY = DivideFixed(dirY, 0x8000);

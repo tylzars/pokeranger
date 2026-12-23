@@ -617,7 +617,7 @@ extern "C" void SpawnLoopEffects(CaptureLine *line, Pokemon *pokemon) {
         }
     }
     if (pokemon->IgnoresLoops() == 0) {
-        func_02062d74(&data_020f4724->mUnk_0b4, &destX, &destY);
+        GetHpGaugeDiskPosition(&data_020f4724->mUnk_0b4, &destX, &destY);
         destX = originX + ((destX + 8) << 9);
         destY = originZ + ((destY + 3) << 9);
         SetVec(&destPos, destX, 0, destY);

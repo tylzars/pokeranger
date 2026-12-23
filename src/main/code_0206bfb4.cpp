@@ -62,7 +62,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     if (IsEffectInViewOrCull(effect) == 0) {
         return;
     }
-    alpha = func_020669bc(effect);
+    alpha = GetEffectBaseAlpha(effect);
     if (alpha == 0) {
         return;
     }
@@ -127,7 +127,7 @@ void AdvanceEffectAtPlayRate(EffectControl *effect) {
     playRateSum = &effect->mPlayRateSum;
     while (effect->mPlayRateSum >= 0x1000) {
         AdvanceEffectAnimAndEnd(effect);
-        func_02066a68(effect);
+        AdvanceEffectBase(effect);
         *playRateSum = *playRateSum - 0x1000;
     }
 }

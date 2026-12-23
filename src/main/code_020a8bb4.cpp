@@ -46,11 +46,11 @@ static inline s32 func_020a92d8_inline2(CompressibleFile *f) {
 
 inline DemoArrow::DemoArrow(char *path) : EffectBase(path) {
     Vec3 position;
-    mStandDesc = func_02066a98(this, "standObjDesc");
+    mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     SetBillboardDataAndRestart(this, mStandDesc);
     SetVec(&position, 0, 0, 0x800);
     SetBillboardPosition(this, &position);
-    func_020669d8(this, 21);
+    SetEffectBasePolygonId(this, 21);
 }
 
 Unk020f4fbc *func_020a92d8(Unk020f4fbc *data) {

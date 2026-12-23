@@ -811,30 +811,30 @@ extern u8 data_020e47a8[];
 extern u8 data_020e48a8[];
 extern const Unk020dc6ac data_020dc6ac[5];
 
-s32 func_02003260(CharacterMgr *a, u32 b, Vec3 *c, s32 d);
-s32 func_0200345c(CharacterMgr *a, u32 b);
-s32 func_02003568(CharacterMgr *a, u32 b);
-s32 func_02003674(CharacterMgr *a, u32 b, Vec3 *c);
-Unk02003260A *func_02003758(CharacterMgr *a, s32 b);
-s32 func_02003810(CharacterMgr *a, Unk02003260A *b);
-Unk02003260B *func_02003878(CharacterMgr *a);
+s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 radius);
+s32 FindYakumono(CharacterMgr *mgr, u32 characterId);
+s32 FindKind2Character(CharacterMgr *mgr, u32 characterId);
+s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position);
+Unk02003260A *FindCharacter(CharacterMgr *mgr, s32 characterId);
+s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Unk02003260A *character);
+Unk02003260B *FindFreeControl(CharacterMgr *mgr);
 inline void *operator new(unsigned long a, CharacterMgr *b) {
-    return func_02003878(b);
+    return FindFreeControl(b);
 }
-Unk02003260A *func_020038b0(CharacterMgr *a);
+Unk02003260A *TakeFreeCharacter(CharacterMgr *mgr);
 class UnkStruct_02053f40;
-void func_020038c8(CharacterMgr *a, UnkStruct_02053f40 *b, s32 c);
-void func_020039e0(CharacterMgr *a, Unk02003260A *b);
-void func_02003a20(CharacterMgr *a, Unk02003260A *b);
-void func_02003a4c(CharacterMgr *a, Unk02003260A *b);
-void func_02003a78(void *a);
+void UpdateCharacters(CharacterMgr *mgr, UnkStruct_02053f40 *views, s32 viewCount);
+void UnlinkCharacter(CharacterMgr *mgr, Unk02003260A *character);
+void AddFreeCharacter(CharacterMgr *mgr, Unk02003260A *character);
+void AddActiveCharacter(CharacterMgr *mgr, Unk02003260A *character);
+void NopCharacterColorFadeDestructor(void *a);
 void func_02003c88(Unk02003260B *a);
-void func_02003ca0(u32 *a);
+void ConstructCharacterHandle(u32 *handle);
 Unk02003260A *func_02003ca8(Unk02003260A *a);
-s32 func_02003ce0(Unk02003260A *a);
-s32 func_02003d04(Unk02003260A *a, u32 b, s32 c);
-void func_02003d4c(Unk02003260A *a, s32 b);
-s32 func_02003e48(Unk02003260A *a);
+s32 GetCharacterControlScriptId(Unk02003260A *character);
+s32 func_02003d04(Unk02003260A *character, u32 b, s32 force);
+void func_02003d4c(Unk02003260A *character, s32 paused);
+s32 func_02003e48(Unk02003260A *character);
 
 // callees without a header yet
 BOOL IsCharacterHandleValid(void *self);

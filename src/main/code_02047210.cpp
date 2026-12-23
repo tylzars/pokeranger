@@ -1561,7 +1561,7 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
                 s.mUnk_28 = mUnk_1af0;
                 s.mUnk_2c = 0;
                 s.mUnk_2a = 0;
-                p = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, this);
+                p = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
                 func_02004a24((UnkStruct_02007bc4 *) p);
                 SetCharacterHandle(&mUnk_1bc8[e].mUnk_00, p);
                 mUnk_1bc8[e].mUnk_08 = a->mUnk_34[e].mUnk_18;
@@ -1734,7 +1734,7 @@ Unk02003260A *func_0204e954(MapSnatch *a, s32 b, Vec3 *c, Unk02003260A *d) {
     if (d != 0) {
         d = (Unk02003260A *) new (d) Pokemon(&s, a);
     } else {
-        d = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, a);
+        d = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, a);
     }
     a->mUnk_1b2e = 0;
     return d;
@@ -2106,9 +2106,9 @@ void func_0204dbd8(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, a);
+    p = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, a);
     a->mUnk_1b70 = (Pokemon *) p;
-    a->mUnk_1b70->SetState109WithValue(data_020f4724->mUnk_0b4.mUnk_10a);
+    a->mUnk_1b70->SetState109WithValue(data_020f4724->mUnk_0b4.mPartnerGauge);
     func_0207082c(data_020f4724, 0);
     func_02070820(data_020f4724, 0);
     a->vfunc_52(1);
@@ -2134,7 +2134,7 @@ void func_0204dab4(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, a);
+    p = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, a);
     a->mUnk_1b70 = (Pokemon *) p;
     a->mUnk_1b70->SetState111();
     func_020707e8(data_020f4724);
@@ -2161,7 +2161,7 @@ void func_0204d968(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, a);
+    p = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, a);
     a->mUnk_1b70 = (Pokemon *) p;
     a->mUnk_1b70->SetState112();
     a->mUnk_1b82 = data_020f4724->mUnk_204;
@@ -2178,7 +2178,7 @@ void func_0204d8e0(MapSnatch *a) {
         Pokemon *p = a->mUnk_1cbc[i].mUnk_00;
         if (p != NULL) {
             if (a->mUnk_1cbc[i].mUnk_12 != 0) {
-                if (data_020f4724->mUnk_0b4.mUnk_10a > 0) {
+                if (data_020f4724->mUnk_0b4.mPartnerGauge > 0) {
                     p->SetState108();
                 } else {
                     p->LeaveState108();
@@ -2209,7 +2209,7 @@ void func_0204d7cc(MapSnatch *a) {
     s.mUnk_28 = a->mUnk_1af0;
     s.mUnk_2c = 0;
     s.mUnk_2a = 0;
-    p = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, a);
+    p = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, a);
     a->mUnk_1b70 = (Pokemon *) p;
     a->mUnk_1b70->SetState113();
     a->vfunc_52(1);
@@ -3079,7 +3079,7 @@ s32 MapSnatch::vfunc_2() {
             } else if (mUnk_1ba2 < 60) {
                 mUnk_1ba2 = mUnk_1ba2 + 1;
             } else if (mUnk_1ba2 == 60) {
-                data_020f18c8->vfunc_108(mUnk_1af0, data_020f4724->mUnk_0b4.mUnk_104, 0);
+                data_020f18c8->vfunc_108(mUnk_1af0, data_020f4724->mUnk_0b4.mHpMax, 0);
                 mUnk_1ba2 = 100;
             } else if (mUnk_1ba2 == 100) {
                 if (data_020f18c8->vfunc_109(mUnk_1af0) != 0) {
@@ -3480,8 +3480,8 @@ void MapSnatch::vfunc_6() {
         if (mUnk_1afd != 0) {
             p = mUnk_19e8;
             AdvanceCaptureNumbers(&p->mUnk_5b48);
-            func_02066a68(&p->mUnk_55cc);
-            func_02066a68(&p->mUnk_5888);
+            AdvanceEffectBase(&p->mUnk_55cc);
+            AdvanceEffectBase(&p->mUnk_5888);
         }
     }
 }
@@ -3586,7 +3586,7 @@ int func_0204a378(MapSnatch *a, s32 b) {
         v = p->func_02002340();
         if (a->mUnk_1cbc[a->mUnk_1cb0].mUnk_12 != 0) {
             v = p->func_020022a4();
-            if (data_020f4724->mUnk_0b4.mUnk_10a < 1) {
+            if (data_020f4724->mUnk_0b4.mPartnerGauge < 1) {
                 if (v == 191) {
                     r4 = 0xd6001e;
                 } else if (v == 193) {
@@ -3861,7 +3861,7 @@ void MapSnatch::vfunc_43(Unk0204efa8A *a) {
             s.mUnk_28 = mUnk_1af0;
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
-            p = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, this);
+            p = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, this);
             ((Pokemon *) p)->SetState15();
             for (j = 0; j < 8; j++) {
                 if (IsCharacterHandleValid(&mUnk_1bc8[j]) == 0) {
@@ -4465,7 +4465,7 @@ void MapMgr::func_020480ec(s32 a) {
             }
         }
     }
-    func_020038c8(&mUnk_56b8, mUnk_6b6c, 5);
+    UpdateCharacters(&mUnk_56b8, mUnk_6b6c, 5);
 }
 
 void MapMgr::func_020480dc() {

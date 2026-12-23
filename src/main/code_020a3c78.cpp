@@ -46,7 +46,7 @@ static inline ScreenPixel MakeScreenPixel(Unk020a3c78B y, s32 x) {
 
 // Walks the character to the point two units behind its heading
 s32 ScriptThread::ScriptWalkCharacterBack(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != 0) {
         s32 heading = character->vfunc_138() + 0x3244;
         Vec3 direction;
@@ -73,7 +73,7 @@ s32 ScriptThread::ScriptWalkCharacterBack(s32) {
 
 // Walks the character two units ahead along its heading
 s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != 0) {
         s32 heading = character->vfunc_138();
         Vec3 direction;
@@ -100,7 +100,7 @@ s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
 
 // The script stays on this command until the control is done
 s32 ScriptThread::ScriptWaitCharacterControl(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != 0) {
         if (character->vfunc_b0() == 0) {
             return 1;
@@ -110,7 +110,7 @@ s32 ScriptThread::ScriptWaitCharacterControl(s32) {
 }
 
 s32 ScriptThread::ScriptSetCharacterControlWait(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != 0) {
         func_02002e00(gCharacterMgr, character);
     }
@@ -118,7 +118,7 @@ s32 ScriptThread::ScriptSetCharacterControlWait(s32) {
 }
 
 s32 ScriptThread::ScriptHideCharacter(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != 0) {
         character->mUnk_418 = character->mUnk_418 | 0x200000;
         func_02004150((Character *) character, 1);
@@ -127,7 +127,7 @@ s32 ScriptThread::ScriptHideCharacter(s32) {
 }
 
 s32 ScriptThread::ScriptShowCharacter(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != 0) {
         character->mUnk_418 = character->mUnk_418 & 0xffdfffff;
         func_02004150((Character *) character, 0);
@@ -136,7 +136,7 @@ s32 ScriptThread::ScriptShowCharacter(s32) {
 }
 
 s32 ScriptThread::ScriptIsCharacterHidden(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != 0) {
         if (character->vfunc_08() == 3 || character->vfunc_08() == 4) {
             s32 isHidden = character->vfunc_d4();
@@ -155,7 +155,7 @@ s32 ScriptThread::ScriptIsCharacterHidden(s32) {
 s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
     s32 characterId = mUnk_34[mStackTop--];
     s32 isOnScreen = 0;
-    Unk02003260A *character = func_02003758(gCharacterMgr, characterId);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
     if (character != 0 && (character->mUnk_418 & 0xe000) == 0) {
         Map *map = character->mUnk_2f8;
         Vec3 *position = character->vfunc_130();

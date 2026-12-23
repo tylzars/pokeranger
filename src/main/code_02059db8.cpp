@@ -153,7 +153,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Map *map
         }
         slot->mCharacterId = object->mUnk_478;
         slot->mScriptId = scriptId;
-        func_02003810(gCharacterMgr, object);
+        FindOrAddCharacterHandle(gCharacterMgr, object);
     } else if (fourthMet == 0) {
         if (GetCharacterHandleKind(&slot->mCharacter) == 4) {
             return;

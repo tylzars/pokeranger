@@ -2694,7 +2694,7 @@ s32 MenuMiniMapBase::func_v2() {
                 break;
             case 5:
                 if (func_0208e8e8(&mUnk_592c) == 0) {
-                    if (func_02062700(&data_020f4724->mUnk_0b4) != 0) {
+                    if (IsHpGaugeParked(&data_020f4724->mUnk_0b4) != 0) {
                         func_020707e8(data_020f4724);
                     }
                     mUnk_599c = mUnk_59a0;
@@ -2710,7 +2710,7 @@ s32 MenuMiniMapBase::func_v2() {
                     }
                 }
                 if (func_0208e8e8(&mUnk_592c) == 0) {
-                    if (func_02062700(&data_020f4724->mUnk_0b4) != 0) {
+                    if (IsHpGaugeParked(&data_020f4724->mUnk_0b4) != 0) {
                         func_020707e8(data_020f4724);
                     }
                 }
@@ -15138,7 +15138,7 @@ MenuMgr::MenuMgr()
     func_020706f4(this);
     SetLineScrollEnabled(gLineScrollMgr, 1);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
-    func_02063534(&mUnk_0b4);
+    LoadHpGaugeFiles(&mUnk_0b4);
     func_0208ce24(&mUnk_208);
     func_02070750(this);
     func_0208ccec(&mUnk_2ac);
@@ -15174,7 +15174,7 @@ void func_02071104(MenuMgr *a) {
     HeapView *volatile c;
     HeapView *b;
     HeapView *d;
-    func_020629d0(&a->mUnk_0b4);
+    UpdateHpGauge(&a->mUnk_0b4);
     a->mUnk_208.func_v2();
     b = OFFSET_PTR(HeapView, a, 4);
     c = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
@@ -15518,52 +15518,52 @@ int func_020708b0(MenuMgr *a) {
 
 void func_0207089c(MenuMgr *a, s32 b, s32 c) {
     a->mUnk_204 = b;
-    func_02062970(&a->mUnk_0b4, b, c);
+    SetHpGaugeHpNow(&a->mUnk_0b4, b, c);
 }
 
 void func_02070884(MenuMgr *a, s32 b) {
     a->mUnk_204 = b;
-    func_02062958(&a->mUnk_0b4, a->mUnk_204);
+    SetHpGaugeHp(&a->mUnk_0b4, a->mUnk_204);
 }
 
 void func_02070878(MenuMgr *a, s32 b) {
-    func_02062940(&a->mUnk_0b4, b);
+    SetHpGaugeHpMax(&a->mUnk_0b4, b);
 }
 
 void func_0207085c(MenuMgr *a) {
     if (a->mUnk_204 > 0) {
         a->mUnk_204 = a->mUnk_204 - 1;
     }
-    func_0206292c(&a->mUnk_0b4);
+    DecrementHpGaugeHp(&a->mUnk_0b4);
 }
 
 void func_02070838(MenuMgr *a) {
     if (a->mUnk_204 < 90) {
         a->mUnk_204 = a->mUnk_204 + 1;
     }
-    func_02062958(&a->mUnk_0b4, a->mUnk_204);
+    SetHpGaugeHp(&a->mUnk_0b4, a->mUnk_204);
 }
 
 void func_0207082c(MenuMgr *a, s32 b) {
-    func_0206291c(&a->mUnk_0b4, b);
+    SetHpGaugePartnerValue(&a->mUnk_0b4, b);
 }
 
 void func_02070820(MenuMgr *a, s32 b) {
-    func_02062908(&a->mUnk_0b4, b);
+    SetHpGaugePartnerFraction(&a->mUnk_0b4, b);
 }
 
 void func_02070814(MenuMgr *a, s32 b) {
-    func_020628f8(&a->mUnk_0b4, b);
+    SetHpGaugePartnerMax(&a->mUnk_0b4, b);
 }
 
 void func_02070808(MenuMgr *a, s32 b) {
-    func_020627e0(&a->mUnk_0b4, b);
+    AddHpGaugePartnerFraction(&a->mUnk_0b4, b);
 }
 
 void func_020707e8(MenuMgr *a) {
-    func_02062ea0(&a->mUnk_0b4);
-    func_02062718(&a->mUnk_0b4, 0);
-    func_02063384(&a->mUnk_0b4);
+    SetupHpGaugeObjs(&a->mUnk_0b4);
+    SetHpGaugeParked(&a->mUnk_0b4, 0);
+    UpdateHpGaugePositions(&a->mUnk_0b4);
 }
 
 static inline u32 func_02070318_inline(CompressibleFile *f, s32 n) {
@@ -15575,9 +15575,9 @@ static inline s32 func_02070318_inline2(CompressibleFile *f) {
 }
 
 void func_020707c8(MenuMgr *a) {
-    func_02062718(OFFSET_PTR(Unk02063384, a, 0xb4), 1);
-    func_02063260(&a->mUnk_0b4);
-    func_02062d9c(&a->mUnk_0b4);
+    SetHpGaugeParked(OFFSET_PTR(InfoHpGauge, a, 0xb4), 1);
+    PlaceHpGaugeOffScreen(&a->mUnk_0b4);
+    ReleaseHpGaugeObjs(&a->mUnk_0b4);
 }
 
 static inline void *func_02070208_inline(YakumonoCsv *g, s32 n) {

@@ -46,7 +46,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
                 mUnk_34[++mStackTop] = -1;
                 break;
             }
-            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, GetMemberCharacter(p, x));
+            mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, GetMemberCharacter(p, x));
             break;
         }
         case 1: {
@@ -195,7 +195,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 22: {
-            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 PolygonEffectRef r;
                 SpawnRepeatingParticleEffect(&r, gPolygonEffectMgr, o, mUnk_34[mStackTop--]);
@@ -299,7 +299,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             s32 v = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mPartnerGaugeMax - 1;
             MenuMgr *t = data_020f4724;
             if (v >= 0) {
-                func_020628b8(OFFSET_PTR(Unk02063384, t, 0xb4), v);
+                StartHpGaugePartnerHop(OFFSET_PTR(InfoHpGauge, t, 0xb4), v);
             }
             mUnk_34[++mStackTop] = 0;
             break;

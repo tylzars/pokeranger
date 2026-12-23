@@ -157,13 +157,13 @@ void SetLineScrollEnabled(LineScrollMgr *mgr, s32 enabled) {
 
 s32 IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer) {
     if (layer == 2) {
-        s32 bgMode = func_02066774();
+        s32 bgMode = GetMainBgMode();
         if (bgMode != 0 && bgMode != 1 && bgMode != 3) {
             return TRUE;
         }
     }
     if (layer == 3) {
-        if (func_02066774() != 0) {
+        if (GetMainBgMode() != 0) {
             return TRUE;
         }
     }

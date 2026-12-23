@@ -15,8 +15,8 @@
 
 s32 ScriptThread::func_0209f828(s32) {
     s32 secondId = mUnk_34[mStackTop--];
-    Unk02003260A *first = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *second = func_02003758(gCharacterMgr, secondId);
+    Unk02003260A *first = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *second = FindCharacter(gCharacterMgr, secondId);
     if (first != NULL && second != NULL) {
         first->vfunc_4c((s32) second, 0);
         first->vfunc_58();
@@ -31,7 +31,7 @@ s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
     s32 altTextId = mUnk_34[mStackTop--];
     s32 speakerId = mUnk_34[mStackTop--];
     if (isWaiting == 0) {
-        Unk02003260A *speaker = func_02003758(gCharacterMgr, speakerId);
+        Unk02003260A *speaker = FindCharacter(gCharacterMgr, speakerId);
         if (speaker != NULL) {
             speaker->mUnk_418 &= 0xfffffc1f;
             speaker->mUnk_418 |= 0x100;
@@ -191,7 +191,7 @@ s32 ScriptThread::func_0209f2c4(s32) {
             break;
         }
         case 5: {
-            Unk02003260A *p = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *p = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (p != NULL) {
                 gScriptMgr->mUnk_460 = p->vfunc_30();
             }
@@ -240,9 +240,9 @@ s32 ScriptThread::func_0209f1a8(s32) {
     s32 lookupId = mUnk_34[mStackTop--];
     switch (operation) {
         case 0: {
-            s32 x = func_0200345c(gCharacterMgr, lookupId);
+            s32 x = FindYakumono(gCharacterMgr, lookupId);
             if (x != -1) {
-                Unk02003260A *p = func_02003758(gCharacterMgr, x);
+                Unk02003260A *p = FindCharacter(gCharacterMgr, x);
                 if (p != NULL) {
                     p->vfunc_c0(value);
                 }
@@ -250,7 +250,7 @@ s32 ScriptThread::func_0209f1a8(s32) {
             break;
         }
         case 1: {
-            Unk02003260A *p = func_02003758(gCharacterMgr, lookupId);
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
             if (p != NULL) {
                 if (p->vfunc_08() == 5) {
                     p->vfunc_c0(value);
@@ -259,28 +259,28 @@ s32 ScriptThread::func_0209f1a8(s32) {
             break;
         }
         case 2: {
-            Unk02003260A *p = func_02003758(gCharacterMgr, lookupId);
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
             if (p != NULL) {
                 p->mUnk_46c = value;
             }
             break;
         }
         case 3: {
-            Unk02003260A *p = func_02003758(gCharacterMgr, lookupId);
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
             if (p != NULL) {
                 RemoveCharacterScript(gCharacterMgr, p);
             }
             break;
         }
         case 4: {
-            Unk02003260A *p = func_02003758(gCharacterMgr, lookupId);
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
             if (p != NULL) {
                 SetCharacterScript(gCharacterMgr, p, CHARACTER_SCRIPT_WAIT);
             }
             break;
         }
         case 5: {
-            Unk02003260A *p = func_02003758(gCharacterMgr, lookupId);
+            Unk02003260A *p = FindCharacter(gCharacterMgr, lookupId);
             if (p != NULL) {
                 SetCharacterScript(gCharacterMgr, p, value);
             }

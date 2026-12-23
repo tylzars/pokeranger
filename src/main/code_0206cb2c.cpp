@@ -135,9 +135,9 @@ void AdvanceEffectAlpha(EffectControl *effect) {
         }
     }
     if (effect->mUnk_2f4_0 > effect->mUnk_2f0_0) {
-        func_020669d0(effect, effect->mUnk_2f0_0);
+        SetEffectBaseAlpha(effect, effect->mUnk_2f0_0);
     } else {
-        func_020669d0(effect, effect->mUnk_2f4_0);
+        SetEffectBaseAlpha(effect, effect->mUnk_2f4_0);
     }
 }
 

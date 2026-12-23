@@ -30,7 +30,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
     Vec3 pointPosition;
     s32 subCommand = mUnk_34[mStackTop--];
     operand = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, operand);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, operand);
     if (character == NULL) {
         mUnk_34[++mStackTop] = 0;
         return 3;
@@ -103,11 +103,11 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                     InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, characterId, -1),
                     leader->mUnk_2f8);
                 func_02002e00(gCharacterMgr, character);
-                mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
+                mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
                 break;
             }
             AddPlayerCharacter(&gGameData->mParties[mPartyIndex], character, -1);
-            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
+            mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
             break;
         case 12:
             mUnk_34[++mStackTop] = character->vfunc_24();
@@ -129,7 +129,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 17: {
-            Unk02003260A *other = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *other = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (character != NULL && other != NULL) {
                 fromPosition = *character->vfunc_130();
                 toPosition = *other->vfunc_130();

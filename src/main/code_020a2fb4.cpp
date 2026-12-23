@@ -34,7 +34,7 @@ s32 ScriptThread::func_020a3b44(s32) {
         c = 1;
     }
     s32 e = data_020df228[c];
-    Unk02003260A *u = func_02003758(gCharacterMgr, d);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, d);
     if (u != 0) {
         Map *q = u->mUnk_2f8;
         if (q != 0) {
@@ -64,7 +64,7 @@ s32 ScriptThread::func_020a3b40(s32) {
 
 s32 ScriptThread::func_020a3adc(s32) {
     s32 n = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         Vec3 v = GetMapPointPosition(gScriptMgr, n);
         u->vfunc_128(&v);
@@ -74,7 +74,7 @@ s32 ScriptThread::func_020a3adc(s32) {
 
 s32 ScriptThread::func_020a3a90(s32) {
     s32 n = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->vfunc_134(GetEighthTurnHeading(n));
     }
@@ -82,7 +82,7 @@ s32 ScriptThread::func_020a3a90(s32) {
 }
 
 s32 ScriptThread::func_020a3a50(s32) {
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         s32 v = u->vfunc_138();
         mStackTop = mStackTop + 1;
@@ -92,7 +92,7 @@ s32 ScriptThread::func_020a3a50(s32) {
 }
 
 s32 ScriptThread::func_020a3a18(s32) {
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2bf = u->mUnk_2bf & ~COLLISION_FLAG_ENABLED;
     }
@@ -100,7 +100,7 @@ s32 ScriptThread::func_020a3a18(s32) {
 }
 
 s32 ScriptThread::func_020a39e0(s32) {
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2bf = u->mUnk_2bf | COLLISION_FLAG_ENABLED;
     }
@@ -108,7 +108,7 @@ s32 ScriptThread::func_020a39e0(s32) {
 }
 
 s32 ScriptThread::func_020a3988(s32) {
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         s32 v = (u->mUnk_2bf & COLLISION_FLAG_ENABLED) ? 1 : 0;
         mStackTop = mStackTop + 1;
@@ -121,7 +121,7 @@ s32 ScriptThread::func_020a3988(s32) {
 }
 
 s32 ScriptThread::func_020a3954(s32) {
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2fc.mDisabled = 1;
     }
@@ -129,7 +129,7 @@ s32 ScriptThread::func_020a3954(s32) {
 }
 
 s32 ScriptThread::func_020a3920(s32) {
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         u->mUnk_2fc.mDisabled = 0;
     }
@@ -139,8 +139,8 @@ s32 ScriptThread::func_020a3920(s32) {
 s32 ScriptThread::func_020a3884(s32) {
     s32 n = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *v = func_02003758(gCharacterMgr, y);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *v = FindCharacter(gCharacterMgr, y);
     if (u != 0 && v != 0) {
         Vec3 a = *u->vfunc_130();
         Vec3 b = *v->vfunc_130();
@@ -157,8 +157,8 @@ s32 ScriptThread::func_020a3884(s32) {
 s32 ScriptThread::func_020a37e8(s32) {
     s32 n = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *v = func_02003758(gCharacterMgr, y);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *v = FindCharacter(gCharacterMgr, y);
     if (u != 0 && v != 0) {
         Vec3 a = *u->vfunc_130();
         Vec3 b = *v->vfunc_130();
@@ -174,7 +174,7 @@ s32 ScriptThread::func_020a37e8(s32) {
 
 s32 ScriptThread::func_020a375c(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *u = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
         Map *q = u->mUnk_2f8;
         if (q != 0) {
@@ -189,14 +189,14 @@ s32 ScriptThread::func_020a375c(s32) {
 }
 
 s32 ScriptThread::func_020a3710(s32) {
-    s32 v = func_02003810(gCharacterMgr, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0));
+    s32 v = FindOrAddCharacterHandle(gCharacterMgr, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0));
     mStackTop = mStackTop + 1;
     mUnk_34[mStackTop] = v;
     return 3;
 }
 
 s32 ScriptThread::func_020a36e0(s32) {
-    s32 v = func_02003568(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 v = FindKind2Character(gCharacterMgr, mUnk_34[mStackTop--]);
     mStackTop = mStackTop + 1;
     mUnk_34[mStackTop] = v;
     return 3;
@@ -210,7 +210,7 @@ s32 ScriptThread::func_020a36b0(s32) {
 }
 
 s32 ScriptThread::func_020a3680(s32) {
-    s32 v = func_0200345c(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 v = FindYakumono(gCharacterMgr, mUnk_34[mStackTop--]);
     mStackTop = mStackTop + 1;
     mUnk_34[mStackTop] = v;
     return 3;
@@ -261,7 +261,7 @@ s32 ScriptThread::func_020a344c(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     CharacterMgr *t = gCharacterMgr;
-    Unk02003260A *u = func_02003758(t, func_02003568(t, x));
+    Unk02003260A *u = FindCharacter(t, FindKind2Character(t, x));
     if (o != 0 && u != 0) {
         SetTurnToCharacterControl(gCharacterMgr, o, u, 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
@@ -277,7 +277,7 @@ s32 ScriptThread::func_020a33c8(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     CharacterMgr *t = gCharacterMgr;
-    Unk02003260A *u = func_02003758(t, func_02003568(t, x));
+    Unk02003260A *u = FindCharacter(t, FindKind2Character(t, x));
     if (o != 0 && u != 0) {
         SetKeepTurnedControl(gCharacterMgr, o, u, 0x6488);
         o->mUnk_418 = o->mUnk_418 | 2;
@@ -312,7 +312,7 @@ s32 ScriptThread::func_020a3224(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     CharacterMgr *t = gCharacterMgr;
-    Unk02003260A *u = func_02003758(t, func_02003568(t, x));
+    Unk02003260A *u = FindCharacter(t, FindKind2Character(t, x));
     if (o != 0 && u != 0) {
         Vec3 *q = o->vfunc_130();
         Vec3 a;

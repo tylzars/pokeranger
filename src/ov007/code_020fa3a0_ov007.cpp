@@ -77,7 +77,7 @@ inline EffectFadeBase::~EffectFadeBase() {}
 inline DistselectPlayer::~DistselectPlayer() {}
 
 inline void EffectFadeBase::func_v6() {
-    func_020669e0(this);
+    DrawEffectBase(this);
 }
 
 static inline void UpdateFadeAlpha(EffectFadeBase *effect) {
@@ -87,7 +87,7 @@ static inline void UpdateFadeAlpha(EffectFadeBase *effect) {
         if (effect->mFadeIn != 0) {
             alpha = 30 - alpha;
         }
-        func_020669d0(effect, alpha);
+        SetEffectBaseAlpha(effect, alpha);
     }
 }
 
@@ -105,14 +105,14 @@ DistselectPlayer::DistselectPlayer(s32 isHeroine) {
     mShrinkPerFrame = 0x1000;
     mShrinking = FALSE;
     mShrinkTimer = 0;
-    func_020669d8(this, 0x15);
-    func_020669d0(this, 0x1e);
+    SetEffectBasePolygonId(this, 0x15);
+    SetEffectBaseAlpha(this, 0x1e);
     if (isHeroine == FALSE) {
-        func_02066aa8(this, "mainmenu/icon_hero.dat");
+        LoadEffectBaseFile(this, "mainmenu/icon_hero.dat");
     } else {
-        func_02066aa8(this, "mainmenu/icon_heroine.dat");
+        LoadEffectBaseFile(this, "mainmenu/icon_heroine.dat");
     }
-    mStandDesc = func_02066a98(this, "standObjDesc");
+    mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
     SetBillboardDataAndRestart(this, mStandDesc);
     mUnk_84 &= ~1;
     SetBillboardPosition(this, gDistselectIconPositions[mIsHeroine]);
@@ -127,8 +127,8 @@ void DistselectPlayer::func_v4() {
 }
 
 void DistselectPlayer::func_v6() {
-    s32 alpha = func_020669bc(this);
-    s8 polygonId = func_020669c4(this);
+    s32 alpha = GetEffectBaseAlpha(this);
+    s8 polygonId = GetEffectBasePolygonId(this);
     if (alpha != 0) {
         SetZSortPolygonAttr(this, 0, 0, 3, polygonId, alpha, 0);
         DrawOrAddZSort(this, vfunc_08()->z, 3);
@@ -500,5 +500,5 @@ s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
 }
 
 inline void EffectFadeBase::func_v5() {
-    func_02066a68(this);
+    AdvanceEffectBase(this);
 }

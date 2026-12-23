@@ -78,7 +78,7 @@ Character::Character(Map *b) : CollCommon(0, (s32) this), MapAccess(b), MapColl(
     mUnk_470 = 0;
     mUnk_474 = 0;
     mUnk_478 = 0;
-    func_02003a4c(gCharacterMgr, (Unk02003260A *) this);
+    AddActiveCharacter(gCharacterMgr, (Unk02003260A *) this);
     mUnk_384.x = mUnk_384.y = mUnk_384.z = 0;
     mUnk_390.x = mUnk_390.y = mUnk_390.z = 0;
     mUnk_39c.x = mUnk_39c.y = mUnk_39c.z = 0;

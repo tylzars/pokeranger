@@ -38,7 +38,7 @@ s32 func_02003128(CharacterMgr *a, u32 b) {
             if (r->mUnk_04 != 0) {
                 if (r->vfunc_08() == 3 || r->vfunc_08() == 4) {
                     if (c == r->mUnk_478) {
-                        return func_02003810(a, r);
+                        return FindOrAddCharacterHandle(a, r);
                     }
                 }
             }
@@ -60,7 +60,7 @@ s32 func_02003128(CharacterMgr *a, u32 b) {
             if (r->mUnk_04 != 0) {
                 if (r->vfunc_08() == 3 || r->vfunc_08() == 4) {
                     if (b == r->vfunc_10()) {
-                        return func_02003810(a, r);
+                        return FindOrAddCharacterHandle(a, r);
                     }
                 }
             }
@@ -110,11 +110,11 @@ s32 func_0200305c(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_28 = 1;
             s.mUnk_2c = 0;
             s.mUnk_2a = 0;
-            r = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s, o);
+            r = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }
-            return func_02003810(a, r);
+            return FindOrAddCharacterHandle(a, r);
         }
     }
     return -1;
@@ -156,11 +156,11 @@ s32 func_02002fa4(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_04.z = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            r = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Yakumono(&s, o);
+            r = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&s, o);
             if (h != 0) {
                 r->mUnk_478 = h;
             }
-            return func_02003810(a, r);
+            return FindOrAddCharacterHandle(a, r);
         }
     }
     return -1;
@@ -211,11 +211,11 @@ s32 func_02002e90(CharacterMgr *a, u32 b, Vec3 *c) {
             s.mUnk_04.z = c->z;
             s.mUnk_10 = 0;
             s.mUnk_12 = -1;
-            r = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Item(&s, o, 0);
+            r = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Item(&s, o, 0);
             if (h != 0) {
                 r->mUnk_478 = h;
             }
-            return func_02003810(a, r);
+            return FindOrAddCharacterHandle(a, r);
         }
     }
     return -1;

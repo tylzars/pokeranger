@@ -221,7 +221,7 @@ void UpdateScreenShake(Unk020519ccE *shake) {
             view->mUnk_84 = patternOffset.z;
         }
         if (data_020f4724 != 0) {
-            func_0206323c(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), &patternOffset);
+            SetHpGaugeShakeOffset(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), &patternOffset);
         }
     } else {
         SetVec(&noPatternOffset, 0, 0, 0);
@@ -233,7 +233,7 @@ void UpdateScreenShake(Unk020519ccE *shake) {
             view->mUnk_84 = noPatternOffset.z;
         }
         if (data_020f4724 != 0) {
-            func_02063218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4));
+            ClearHpGaugeShakeOffset(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4));
         }
     }
     if (shake->mUnk_0054 != 0) {

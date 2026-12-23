@@ -465,7 +465,7 @@ s32 UpdateTrial(Trial *trial) {
         InputMgr *input = gInputMgr;
         input->mDemoPenPaused = (held != 0 || busy != 0) ? 1 : 0;
     }
-    func_02066a68(&trial->mArrow);
+    AdvanceEffectBase(&trial->mArrow);
     UpdatePinnedCharacters(trial);
     if (trial->mSucceeded != 0 && trial->mEndDone != 0) {
         return 4;
@@ -560,7 +560,7 @@ void UpdateHpRecovery(Trial *trial) {
             trial->mHpTimer--;
         } else {
             MenuMgr *menu = data_020f4724;
-            if (menu->mUnk_204 == menu->mUnk_0b4.mUnk_104) {
+            if (menu->mUnk_204 == menu->mUnk_0b4.mHpMax) {
                 trial->mPendingHp = 0;
                 trial->mHpTimer = 0;
                 changed = TRUE;
@@ -576,11 +576,11 @@ void UpdateHpRecovery(Trial *trial) {
     if (changed != 0) {
         if (trial->mPendingHp > 0) {
             if (trial->mHpEffectOn == 0) {
-                func_02062218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), 1);
+                SetHpGaugeEffectVisible(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), 1);
                 trial->mHpEffectOn = TRUE;
             }
         } else if (trial->mHpEffectOn != 0) {
-            func_02062218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), 0);
+            SetHpGaugeEffectVisible(OFFSET_PTR(InfoHpGauge, data_020f4724, 0xb4), 0);
             trial->mHpEffectOn = FALSE;
         }
     }

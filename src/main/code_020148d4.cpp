@@ -1321,7 +1321,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
     UnkStruct_02007bc4 *character = NULL;
     if (member->mKind == 2) {
         MapSpawnMgr *spawns;
-        character = (UnkStruct_02007bc4 *) new (func_020038b0(gCharacterMgr))
+        character = (UnkStruct_02007bc4 *) new (TakeFreeCharacter(gCharacterMgr))
             Player((Unk02003260D *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mUnk_00B.mPlayerKind == 2 && member->mData.mRecord.mUnk_00B.mIds.mSpawnId != -1) {
             spawns = map->mUnk_19e4;
@@ -1337,7 +1337,7 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Map *map) {
         }
     } else if (member->mKind == 1) {
         MapSpawnMgr *spawns;
-        character = (UnkStruct_02007bc4 *) new (func_020038b0(gCharacterMgr))
+        character = (UnkStruct_02007bc4 *) new (TakeFreeCharacter(gCharacterMgr))
             Pokemon((Unk02040018S *) &member->mData.mRecord, map);
         if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mUnk_04 &&
             member->mData.mRecord.mPokemon.mSpawnId != -1) {

@@ -71,9 +71,9 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             effect->mUnk_2f2_5 = row->mFadeFrameCount;
             effect->mUnk_2f4_0 = emitter->mAlphaMax;
             if (effect->mUnk_2f0_0 > effect->mUnk_2f4_0) {
-                func_020669d0(effect, effect->mUnk_2f4_0);
+                SetEffectBaseAlpha(effect, effect->mUnk_2f4_0);
             } else {
-                func_020669d0(effect, effect->mUnk_2f0_0);
+                SetEffectBaseAlpha(effect, effect->mUnk_2f0_0);
             }
             effect->mAnimId = 0;
             SetAnim(&effect->mAnim, effect->mUnk_30, effect->mAnimId);

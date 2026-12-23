@@ -1963,7 +1963,7 @@ typedef struct MenuMgr : public ModeFade {
     /* 0a8 */ SubTextureObj *mUnk_0a8;
     /* 0ac */ s32 mUnk_0ac;
     /* 0b0 */ s32 mUnk_0b0;
-    /* 0b4 */ Unk02063384 mUnk_0b4;
+    /* 0b4 */ InfoHpGauge mUnk_0b4;
     /* 204 */ s32 mUnk_204;
     /* 208 */ MenuCompeTimer mUnk_208;
     /* 270 */ u32 mUnk_270[7];

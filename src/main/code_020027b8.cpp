@@ -23,7 +23,7 @@ inline MapFgmHandle::MapFgmHandle() {
 }
 
 inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
-    return func_02003878(gCharacterMgr);
+    return FindFreeControl(gCharacterMgr);
 }
 
 inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)

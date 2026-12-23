@@ -599,7 +599,7 @@ s32 ScriptThread::ScriptShowSpeakerMessage(s32 step) {
     s32 messageId = mUnk_34[mStackTop--];
     s32 characterId = mUnk_34[mStackTop--];
     if (step == 0) {
-        Unk02003260A *character = func_02003758(gCharacterMgr, characterId);
+        Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
         if (character != NULL) {
             character->mUnk_418 &= 0xfffffc1f;
             character->mUnk_418 |= 0x100;
@@ -769,7 +769,7 @@ s32 ScriptThread::NopScriptCommand30(s32) {
 
 s32 ScriptThread::ScriptWalkToMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, character, &point);
@@ -780,7 +780,7 @@ s32 ScriptThread::ScriptWalkToMapPoint(s32) {
 
 s32 ScriptThread::ScriptRunToMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         Vec3 point = GetMapPointPosition(gScriptMgr, pointId);
         SetRunControl(gCharacterMgr, character, &point);
@@ -794,7 +794,7 @@ s32 ScriptThread::ScriptWalkPoints(s32) {
     Unk02003260A *character;
     s32 last = mUnk_34[mStackTop--];
     s32 first = mUnk_34[mStackTop--];
-    character = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         if (last == 0) {
             s32 i;
@@ -816,7 +816,7 @@ s32 ScriptThread::ScriptRunPoints(s32) {
     Unk02003260A *character;
     s32 last = mUnk_34[mStackTop--];
     s32 first = mUnk_34[mStackTop--];
-    character = (Unk02003260A *) func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    character = (Unk02003260A *) FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         if (last == 0) {
             s32 i;
@@ -836,7 +836,7 @@ s32 ScriptThread::ScriptRunPoints(s32) {
 
 s32 ScriptThread::ScriptTurnToHeading(s32) {
     s32 eighth = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         CharacterMgr *characterMgr = gCharacterMgr;
         SetTurnControl(characterMgr, character, GetEighthTurnHeading(eighth), 0x6488);
@@ -847,8 +847,8 @@ s32 ScriptThread::ScriptTurnToHeading(s32) {
 
 s32 ScriptThread::ScriptTurnToCharacter(s32) {
     s32 targetId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *target = func_02003758(gCharacterMgr, targetId);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetTurnToCharacterControl(gCharacterMgr, character, target, 0x6488);
         character->mUnk_418 = character->mUnk_418 | 2;
@@ -858,8 +858,8 @@ s32 ScriptThread::ScriptTurnToCharacter(s32) {
 
 s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
     s32 targetId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *target = func_02003758(gCharacterMgr, targetId);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *target = FindCharacter(gCharacterMgr, targetId);
     if (character != NULL && target != NULL) {
         SetKeepTurnedControl(gCharacterMgr, character, target, 0x6488);
         character->mUnk_418 = character->mUnk_418 | 2;
@@ -869,7 +869,7 @@ s32 ScriptThread::ScriptKeepTurnedToCharacter(s32) {
 
 s32 ScriptThread::ScriptWalkTowardHeading(s32) {
     s32 eighth = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         s32 angle = GetEighthTurnHeading(eighth);
         Vec3 offset;

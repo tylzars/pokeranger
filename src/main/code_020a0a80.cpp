@@ -53,7 +53,7 @@ s32 ScriptThread::ScriptPlaceNpcAtMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     s32 stackIndex = mStackTop--;
     CharacterMgr *mgr = gCharacterMgr;
-    Unk02003260A *npc = func_02003758(mgr, func_02003568(mgr, mUnk_34[stackIndex]));
+    Unk02003260A *npc = FindCharacter(mgr, FindKind2Character(mgr, mUnk_34[stackIndex]));
     Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     npc->vfunc_128(&position);
     return 3;
@@ -92,12 +92,12 @@ s32 ScriptThread::ScriptPlayStreamSound(s32) {
 
 s32 ScriptThread::ScriptSetCharacterScript(s32) {
     s32 scriptId = mUnk_34[mStackTop--];
-    SetCharacterScript(gCharacterMgr, func_02003758(gCharacterMgr, mUnk_34[mStackTop--]), scriptId);
+    SetCharacterScript(gCharacterMgr, FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]), scriptId);
     return 3;
 }
 
 s32 ScriptThread::ScriptRemoveCharacterScript(s32) {
-    RemoveCharacterScript(gCharacterMgr, func_02003758(gCharacterMgr, mUnk_34[mStackTop--]));
+    RemoveCharacterScript(gCharacterMgr, FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]));
     return 3;
 }
 
@@ -119,9 +119,9 @@ s32 ScriptThread::ScriptDeleteSpecies58Members(s32) {
 
 s32 ScriptThread::ScriptStartApproachAction(s32) {
     s32 yakumonoId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     CharacterMgr *mgr = gCharacterMgr;
-    Unk02003260A *yakumono = func_02003758(mgr, func_0200345c(mgr, yakumonoId));
+    Unk02003260A *yakumono = FindCharacter(mgr, FindYakumono(mgr, yakumonoId));
     if (character != NULL) {
         character->vfunc_4c((s32) yakumono, 0);
         character->vfunc_58();
@@ -130,7 +130,7 @@ s32 ScriptThread::ScriptStartApproachAction(s32) {
 }
 
 s32 ScriptThread::ScriptWaitApproachAction(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character->vfunc_60() != 0) {
         return 3;
     }
@@ -138,7 +138,7 @@ s32 ScriptThread::ScriptWaitApproachAction(s32) {
 }
 
 s32 ScriptThread::ScriptWaitActionControl(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL && character->vfunc_b0() == 0) {
         return 1;
     }
@@ -147,7 +147,7 @@ s32 ScriptThread::ScriptWaitActionControl(s32) {
 
 s32 ScriptThread::ScriptWalkCharacterToMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, character, &position);
@@ -158,7 +158,7 @@ s32 ScriptThread::ScriptWalkCharacterToMapPoint(s32) {
 
 s32 ScriptThread::ScriptRunCharacterToMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetRunControl(gCharacterMgr, character, &position);
@@ -170,7 +170,7 @@ s32 ScriptThread::ScriptRunCharacterToMapPoint(s32) {
 s32 ScriptThread::ScriptKeepPlayerTurnedToCharacter(s32) {
     s32 characterId = mUnk_34[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    Unk02003260A *character = func_02003758(gCharacterMgr, characterId);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
     if (player != NULL && character != NULL) {
         SetKeepTurnedControl(gCharacterMgr, player, character, 0x6488);
         player->mUnk_418 = player->mUnk_418 | 2;
@@ -180,7 +180,7 @@ s32 ScriptThread::ScriptKeepPlayerTurnedToCharacter(s32) {
 
 s32 ScriptThread::ScriptSetDirectionUnchecked(s32) {
     s32 direction = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     character->vfunc_134(GetEighthTurnHeading(direction));
     return 3;
 }
@@ -207,7 +207,7 @@ s32 ScriptThread::ScriptWaitScreenShake(s32) {
 s32 ScriptThread::ScriptWalkCharacterToPlayer(s32) {
     s32 characterId = mUnk_34[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    Unk02003260A *character = func_02003758(gCharacterMgr, characterId);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
     if (player != NULL && character != NULL) {
         Vec3 position = *player->vfunc_130();
         SetWalkControl(gCharacterMgr, character, &position);
@@ -224,7 +224,7 @@ s32 ScriptThread::ScriptDropValue(s32) {
 s32 ScriptThread::ScriptIsPartyMember(s32) {
     s32 stackIndex = mStackTop--;
     BOOL found = FALSE;
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[stackIndex]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[stackIndex]);
     if (character != NULL) {
         s32 count = gGameData->mParties[mPartyIndex].mMemberCount;
         s32 i;
@@ -243,7 +243,7 @@ s32 ScriptThread::ScriptRemovePartyMember(s32) {
     s32 count;
     s32 i;
     s32 characterId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, characterId);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, characterId);
     if (character != NULL) {
         count = gGameData->mParties[mPartyIndex].mMemberCount;
         for (i = 0; i < count; i++) {
@@ -261,7 +261,7 @@ s32 ScriptThread::ScriptRemovePartyMember(s32) {
 s32 ScriptThread::ScriptDeletePartyMember(s32) {
     s32 count;
     s32 i;
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         count = gGameData->mParties[mPartyIndex].mMemberCount;
         for (i = 0; i < count; i++) {
@@ -280,7 +280,7 @@ s32 ScriptThread::ScriptDeletePartyMember(s32) {
 
 s32 ScriptThread::ScriptSetCharacterHeadingToPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         Vec3 *positionPointer = character->vfunc_130();
         Vec3 position;
@@ -319,7 +319,7 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
     s32 characterId = mUnk_34[mStackTop--];
     Unk02003260A *character = NULL;
     if (characterId != -1) {
-        character = func_02003758(gCharacterMgr, characterId);
+        character = FindCharacter(gCharacterMgr, characterId);
     }
     if (character != NULL) {
         Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
@@ -354,11 +354,11 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
     Unk02003260A *first = NULL;
     Unk02003260A *second;
     if (firstId != -1) {
-        first = func_02003758(gCharacterMgr, firstId);
+        first = FindCharacter(gCharacterMgr, firstId);
     }
     second = NULL;
     if (secondId != -1) {
-        second = func_02003758(gCharacterMgr, secondId);
+        second = FindCharacter(gCharacterMgr, secondId);
     }
     if (first == NULL) {
         if (second == NULL) {
@@ -403,7 +403,7 @@ s32 ScriptThread::ScriptFindNearbyYakumono(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     s32 yakumonoId = mUnk_34[mStackTop--];
     Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
-    mUnk_34[++mStackTop] = func_02003260(gCharacterMgr, yakumonoId, &position, maxDistance);
+    mUnk_34[++mStackTop] = FindNearbyYakumono(gCharacterMgr, yakumonoId, &position, maxDistance);
     return 3;
 }
 
@@ -430,7 +430,7 @@ s32 ScriptThread::ScriptHideMapWeatherKiri3(s32) {
 
 s32 ScriptThread::ScriptSetHelpDoneScriptByIndex(s32) {
     s32 scriptId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL && character->vfunc_08() == 5) {
         character->vfunc_c0(scriptId);
     }
@@ -438,7 +438,7 @@ s32 ScriptThread::ScriptSetHelpDoneScriptByIndex(s32) {
 }
 
 s32 ScriptThread::ScriptGetCharacterKind(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     mUnk_34[++mStackTop] = character != NULL ? character->vfunc_08() : 0;
     return 3;
 }
@@ -460,7 +460,7 @@ s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
         &gGameData->mParties[mPartyIndex], InsertPokemonMember(&gGameData->mParties[mPartyIndex], &spawnData, 0, -1),
         player->mUnk_2f8);
     func_02002e00(gCharacterMgr, pokemon);
-    mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, pokemon);
+    mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, pokemon);
     return 3;
 }
 
@@ -468,9 +468,9 @@ s32 ScriptThread::ScriptSpawnNpc(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     s32 npcId = mUnk_34[mStackTop--];
     Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
-    s32 index = func_02003674(gCharacterMgr, npcId, &position);
+    s32 index = SpawnKind2Character(gCharacterMgr, npcId, &position);
     CharacterMgr *mgr = gCharacterMgr;
-    func_02002e00(mgr, func_02003758(mgr, index));
+    func_02002e00(mgr, FindCharacter(mgr, index));
     mUnk_34[++mStackTop] = index;
     return 3;
 }
@@ -492,7 +492,7 @@ s32 ScriptThread::ScriptCountPokemonMembers(s32) {
 
 s32 ScriptThread::ScriptSetCharacterTalkScript(s32) {
     s32 scriptId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         character->mUnk_46c = scriptId;
     }
@@ -534,7 +534,7 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
 }
 
 s32 ScriptThread::ScriptClearCharacterTalkScript(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         character->mUnk_46c = 0;
     }
@@ -542,7 +542,7 @@ s32 ScriptThread::ScriptClearCharacterTalkScript(s32) {
 }
 
 s32 ScriptThread::ScriptClearHelpDoneScriptByIndex(s32) {
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL && character->vfunc_08() == 5) {
         character->vfunc_c0(0);
     }
@@ -550,9 +550,9 @@ s32 ScriptThread::ScriptClearHelpDoneScriptByIndex(s32) {
 }
 
 s32 ScriptThread::ScriptClearHelpDoneScript(s32) {
-    s32 index = func_0200345c(gCharacterMgr, mUnk_34[mStackTop--]);
+    s32 index = FindYakumono(gCharacterMgr, mUnk_34[mStackTop--]);
     if (index != -1) {
-        Unk02003260A *yakumono = func_02003758(gCharacterMgr, index);
+        Unk02003260A *yakumono = FindCharacter(gCharacterMgr, index);
         if (yakumono != NULL) {
             yakumono->vfunc_c0(0);
         }
@@ -566,8 +566,8 @@ s32 ScriptThread::NopScriptCommandBB(s32) {
 
 s32 ScriptThread::ScriptTurnToEachOther(s32) {
     s32 secondId = mUnk_34[mStackTop--];
-    Unk02003260A *first = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Unk02003260A *second = func_02003758(gCharacterMgr, secondId);
+    Unk02003260A *first = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *second = FindCharacter(gCharacterMgr, secondId);
     if (first != NULL && second != NULL) {
         SetTurnToCharacterControl(gCharacterMgr, first, second, 0x6488);
         SetTurnToCharacterControl(gCharacterMgr, second, first, 0x6488);
@@ -579,11 +579,11 @@ s32 ScriptThread::ScriptTurnToEachOther(s32) {
 
 s32 ScriptThread::ScriptWaitBothCharacterControls(s32) {
     s32 secondId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL && character->vfunc_b0() == 0) {
         return 1;
     }
-    character = func_02003758(gCharacterMgr, secondId);
+    character = FindCharacter(gCharacterMgr, secondId);
     if (character != NULL && character->vfunc_b0() == 0) {
         return 1;
     }
@@ -599,7 +599,7 @@ s32 ScriptThread::ScriptResetCameraToPlayer(s32) {
 s32 ScriptThread::ScriptCameraToCharacter(s32) {
     s32 isFollowing = mUnk_34[mStackTop--];
     s32 frames = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
         UnkStruct_02053f40 *camera = data_020f18c8->vfunc_94(mPartyIndex);
         if (isFollowing != 0) {

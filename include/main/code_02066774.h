@@ -6,15 +6,15 @@
 struct CachedDataFileRef;
 struct PolygonEffectMgr;
 
-s32 func_02066774();
-void func_02066784(u32 *a, u32 *b);
-void func_020667c8(u32 *a, u32 *b);
-void func_0206680c(u32 *a, u32 *b);
-void func_02066850(u32 *a, u32 *b);
-void func_02066894(u32 *a, u32 *b);
-void func_020668d8(u32 *a, u32 *b);
-void func_0206691c(u32 *a, u32 *b);
-void func_02066960(u32 *a, u32 *b);
+s32 GetMainBgMode();
+void GetSubBg3Offset(u32 *outX, u32 *outY);
+void GetSubBg2Offset(u32 *outX, u32 *outY);
+void GetSubBg1Offset(u32 *outX, u32 *outY);
+void GetSubBg0Offset(u32 *outX, u32 *outY);
+void GetMainBg3Offset(u32 *outX, u32 *outY);
+void GetMainBg2Offset(u32 *outX, u32 *outY);
+void GetMainBg1Offset(u32 *outX, u32 *outY);
+void GetMainBg0Offset(u32 *outX, u32 *outY);
 
 class EffectBase : public Billboard {
 public:
@@ -23,18 +23,18 @@ public:
     EffectBase(char *b);
     virtual ~EffectBase();
 
-    /* 2b0 */ CachedDataFileRef *mUnk_2b0;
-    /* 2b4 */ s8 mUnk_2b4;
-    /* 2b5 */ u8 mUnk_2b5;
+    /* 2b0 */ CachedDataFileRef *mDataFileRef;
+    /* 2b4 */ s8 mPolygonId;
+    /* 2b5 */ u8 mAlpha;
 };
 
-void func_020669a4(EffectBase *a);
-u8 func_020669bc(EffectBase *a);
-s8 func_020669c4(EffectBase *a);
-void func_020669d0(EffectBase *a, s32 b);
-void func_020669d8(EffectBase *a, s32 b);
-void func_020669e0(EffectBase *a);
-void func_02066a68(EffectBase *a);
-Unk02007048B *func_02066a88(EffectBase *a, s32 b);
-Unk02007048B *func_02066a98(EffectBase *a, char *b);
-void func_02066aa8(EffectBase *a, char *b);
+void InitEffectBase(EffectBase *effect);
+u8 GetEffectBaseAlpha(EffectBase *effect);
+s8 GetEffectBasePolygonId(EffectBase *effect);
+void SetEffectBaseAlpha(EffectBase *effect, s32 alpha);
+void SetEffectBasePolygonId(EffectBase *effect, s32 polygonId);
+void DrawEffectBase(EffectBase *effect);
+void AdvanceEffectBase(EffectBase *effect);
+Unk02007048B *GetEffectBaseEntry(EffectBase *effect, s32 index);
+Unk02007048B *FindEffectBaseEntry(EffectBase *effect, char *name);
+void LoadEffectBaseFile(EffectBase *effect, char *path);

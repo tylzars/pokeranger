@@ -24,130 +24,130 @@
 #include "main/code_0202a140.h"
 
 InfoHpGaugePointObj::InfoHpGaugePointObj(u16 a) : InfoHpGaugeObj(a) {
-    mUnk_4c = 0x1000;
+    mScale = 0x1000;
     mUnk_50 = 0;
-    mUnk_51 = 0;
-    mUnk_52 = 0;
+    mState = HP_POINT_EMPTY;
+    mTimer = 0;
 }
 
 InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &a) : InfoHpGaugeObj(a) {
-    mUnk_4c = a.mUnk_4c;
+    mScale = a.mScale;
     mUnk_50 = a.mUnk_50;
-    mUnk_51 = a.mUnk_51;
-    mUnk_52 = a.mUnk_52;
+    mState = a.mState;
+    mTimer = a.mTimer;
 }
 
 void InfoHpGaugePointObj::vfunc_08() {
     s32 b[4];
-    switch (mUnk_51) {
-        case 0:
-        case 1:
+    switch (mState) {
+        case HP_POINT_EMPTY:
+        case HP_POINT_FULL:
             SetObjAnim(this, mUnk_50);
             break;
-        case 2:
-        case 3:
-        case 4:
-            mUnk_52 = mUnk_52 - 1;
-            if (mUnk_52 == 0) {
+        case HP_POINT_EMPTYING:
+        case HP_POINT_FILLING:
+        case HP_POINT_DROP_EMPTYING:
+            mTimer = mTimer - 1;
+            if (mTimer == 0) {
                 SetObjAttrBits(this, 0);
                 func_02029ee4(this, 1);
-                if (mUnk_51 == 4) {
-                    mUnk_51 = 5;
-                    mUnk_52 = 60;
-                } else if (mUnk_51 == 3) {
-                    mUnk_51 = 1;
+                if (mState == HP_POINT_DROP_EMPTYING) {
+                    mState = HP_POINT_DROP_EMPTIED;
+                    mTimer = 60;
+                } else if (mState == HP_POINT_FILLING) {
+                    mState = HP_POINT_FULL;
                     SetObjAnim(this, mUnk_50);
                 } else {
-                    mUnk_51 = 0;
+                    mState = HP_POINT_EMPTY;
                     SetObjAnim(this, mUnk_50);
                 }
             } else {
-                if (mUnk_52 >= 10) {
-                    mUnk_4c = mUnk_4c - 0x200;
-                    if (mUnk_4c < 0x800) {
-                        mUnk_4c = 0x800;
+                if (mTimer >= 10) {
+                    mScale = mScale - 0x200;
+                    if (mScale < 0x800) {
+                        mScale = 0x800;
                         SetObjAnim(this, 2);
                     }
                 } else {
-                    mUnk_4c = mUnk_4c + 0x200;
-                    if (mUnk_4c > 0x1000) {
-                        mUnk_4c = 0x1000;
+                    mScale = mScale + 0x200;
+                    if (mScale > 0x1000) {
+                        mScale = 0x1000;
                     }
-                    if (mUnk_51 == 4) {
+                    if (mState == HP_POINT_DROP_EMPTYING) {
                         SetObjAnim(this, 4);
                     } else {
                         SetObjAnim(this, mUnk_50);
                     }
                 }
                 __clear(b, 16);
-                b[0] = mUnk_4c;
-                b[3] = mUnk_4c;
+                b[0] = mScale;
+                b[3] = mScale;
                 FreeObjMatrix(this);
                 SetObjMatrix(this, b);
             }
             break;
-        case 5:
-            mUnk_52 = mUnk_52 - 1;
-            if (mUnk_52 == 0) {
-                mUnk_51 = 0;
+        case HP_POINT_DROP_EMPTIED:
+            mTimer = mTimer - 1;
+            if (mTimer == 0) {
+                mState = HP_POINT_EMPTY;
                 SetObjAnim(this, mUnk_50);
             }
             break;
     }
 }
 
-void func_020639a0(InfoHpGaugePointObj *a, int b, int c) {
-    if (a->mUnk_51 == 3) {
-        if (GetObjAnim(a) != 2) {
-            SetObjAnim(a, 1);
+void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual) {
+    if (point->mState == HP_POINT_FILLING) {
+        if (GetObjAnim(point) != 2) {
+            SetObjAnim(point, 1);
         }
-        if (b != 0) {
-            a->mUnk_51 = 4;
+        if (dropping != FALSE) {
+            point->mState = HP_POINT_DROP_EMPTYING;
         } else {
-            a->mUnk_51 = 2;
+            point->mState = HP_POINT_EMPTYING;
         }
     }
-    if (a->mUnk_51 == 1) {
-        if (c == 0) {
-            a->mUnk_51 = 0;
+    if (point->mState == HP_POINT_FULL) {
+        if (gradual == FALSE) {
+            point->mState = HP_POINT_EMPTY;
         } else {
-            a->mUnk_52 = 20;
-            if (b != 0) {
-                a->mUnk_51 = 4;
+            point->mTimer = 20;
+            if (dropping != FALSE) {
+                point->mState = HP_POINT_DROP_EMPTYING;
             } else {
-                a->mUnk_51 = 2;
+                point->mState = HP_POINT_EMPTYING;
             }
-            a->mUnk_4c = 0x1000;
-            SetObjAttrBits(a, 0x100);
-            func_02029ee4(a, 0);
-            SetObjAnim(a, 4);
+            point->mScale = 0x1000;
+            SetObjAttrBits(point, 0x100);
+            func_02029ee4(point, 0);
+            SetObjAnim(point, 4);
         }
     }
-    a->mUnk_50 = 1;
+    point->mUnk_50 = 1;
 }
 
-void func_02063924(InfoHpGaugePointObj *a, int b, int c) {
-    u8 s = a->mUnk_51;
-    if (s == 2 || s == 4) {
-        if (GetObjAnim(a) != 2) {
-            SetObjAnim(a, b);
+void FillHpPoint(InfoHpGaugePointObj *point, int b, int gradual) {
+    u8 state = point->mState;
+    if (state == HP_POINT_EMPTYING || state == HP_POINT_DROP_EMPTYING) {
+        if (GetObjAnim(point) != 2) {
+            SetObjAnim(point, b);
         }
-        a->mUnk_51 = 3;
-    } else if (s == 0 || s == 5) {
-        if (c == 0) {
-            a->mUnk_51 = 1;
+        point->mState = HP_POINT_FILLING;
+    } else if (state == HP_POINT_EMPTY || state == HP_POINT_DROP_EMPTIED) {
+        if (gradual == FALSE) {
+            point->mState = HP_POINT_FULL;
         } else {
-            a->mUnk_52 = 20;
-            a->mUnk_51 = 3;
-            a->mUnk_4c = 0x1000;
-            SetObjAttrBits(a, 0x100);
-            func_02029ee4(a, 0);
+            point->mTimer = 20;
+            point->mState = HP_POINT_FILLING;
+            point->mScale = 0x1000;
+            SetObjAttrBits(point, 0x100);
+            func_02029ee4(point, 0);
         }
     }
-    a->mUnk_50 = b;
+    point->mUnk_50 = b;
 }
 
-static inline s32 func_02063534_inline(CompressibleFile *f) {
+static inline s32 IsHpGaugeFileOpen(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
@@ -166,179 +166,181 @@ inline HSN::HeapExp::~HeapExp() {}
 inline HSN::HeapExpBuf::HeapExpBuf(u32 a)
     : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(a))), HeapExp((u32 *) get(), a) {}
 
-Unk02063384::Unk02063384()
-    : mUnk_000(0xf00), mUnk_038(0), mUnk_03c(0), mUnk_040(0), mUnk_044(0), mUnk_048(0), mUnk_04c(0), mUnk_050(0),
-      mUnk_054(0), mUnk_058(0), mUnk_05c(0), mUnk_070(0), mUnk_100(0), mUnk_102(-1), mUnk_104(0), mUnk_106(0),
-      mUnk_108(0), mUnk_109(0), mUnk_10a(0), mUnk_10b(0), mUnk_10c(0), mUnk_10d(-1), mUnk_10e(0), mUnk_110(0),
-      mUnk_118(0), mUnk_11a(0), mUnk_11c(0), mUnk_11e(0), mUnk_120(0), mUnk_124(0), mUnk_128(0), mUnk_12c(0),
-      mUnk_130(0), mUnk_144(0), mUnk_148(0), mUnk_149(8), mUnk_14a(0), mUnk_14b(0), mUnk_14c(0), mUnk_14d(0),
-      mUnk_14e(1), mUnk_14f(0) {
+InfoHpGauge::InfoHpGauge()
+    : mHeap(0xf00), mBaseDesc(0), mDiskDesc(0), mPointDesc(0), mBoostDesc(0), mBaseFile(NULL), mDiskFile(NULL),
+      mPointFile(NULL), mBoostFile(NULL), mBaseObj(NULL), mDiskObj(NULL), mEffectObj(NULL), mHp(0), mShownHp(-1),
+      mHpMax(0), mPrevHpMax(0), mPartnerGaugeFlashMask(0), mPartnerGaugeHopMask(0), mPartnerGauge(0),
+      mPrevPartnerGauge(0), mPartnerGaugeMax(0), mPrevPartnerGaugeMax(-1), mPrevPartnerGaugeFraction(0),
+      mPartnerGaugeFraction(0), mUnk_118(0), mUnk_11a(0), mSlideX(0), mSlideY(0), mShakeOffsetX(0), mShakeOffsetY(0),
+      mUnk_128(0), mPartnerGaugeHopOffset(0), mSlideState(HP_GAUGE_SLIDE_NONE), mLevelFgmId(0), mLevelFgmTimer(0),
+      mLevel(8), mHpStepTimer(0), mColorFrames(0), mEffectVisible(FALSE), mShakeOffsetSet(FALSE),
+      mDiskTouchEnabled(TRUE), mDropping(FALSE) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        mUnk_060[i] = 0;
-        mUnk_068[i] = 0;
+        mHpDigitObjs[i] = NULL;
+        mHpMaxDigitObjs[i] = NULL;
     }
-    for (i = 0; i < 15; i++) {
-        mUnk_074[i] = 0;
-        mUnk_0b0[i] = 0;
+    for (i = 0; i < HP_GAUGE_POINT_COUNT; i++) {
+        mPointObjs[i] = NULL;
+        mPointBaseObjs[i] = NULL;
     }
-    for (i = 0; i < 5; i++) {
-        mUnk_0ec[i] = 0;
-        mUnk_112[i] = 0;
+    for (i = 0; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
+        mPartnerGaugeObjs[i] = NULL;
+        mPartnerGaugeTimers[i] = 0;
     }
 }
 
 inline HSN::HeapExpBuf::~HeapExpBuf() {}
 
-Unk02063384::~Unk02063384() {
-    func_02062d9c(this);
-    FreeBlock(mUnk_054);
-    FreeBlock(mUnk_050);
-    FreeBlock(mUnk_04c);
-    FreeBlock(mUnk_048);
+InfoHpGauge::~InfoHpGauge() {
+    ReleaseHpGaugeObjs(this);
+    FreeBlock(mBoostFile);
+    FreeBlock(mPointFile);
+    FreeBlock(mDiskFile);
+    FreeBlock(mBaseFile);
 }
 
-void func_02063534(Unk02063384 *a) {
-    CompressibleFile f;
-    DataFile g;
-    InitFile(&f);
-    ClearDataFile(&g);
-    OpenCompressibleFile(&f, "menu/base.dat");
-    a->mUnk_048 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
-    ReadFileData(&f, a->mUnk_048, 0);
-    DC_FlushRange(a->mUnk_048, GetFileDataSize(&f));
-    LoadDataFileData(&g, a->mUnk_048, GetFileDataSize(&f));
-    a->mUnk_038 = (s32) GetDataFileEntry(&g, 0);
-    OpenCompressibleFile(&f, "menu/disk.dat");
-    a->mUnk_04c = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
-    ReadFileData(&f, a->mUnk_04c, 0);
-    DC_FlushRange(a->mUnk_04c, GetFileDataSize(&f));
-    LoadDataFileData(&g, a->mUnk_04c, GetFileDataSize(&f));
-    a->mUnk_03c = (s32) GetDataFileEntry(&g, 0);
-    OpenCompressibleFile(&f, "menu/point.dat");
-    a->mUnk_050 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
-    ReadFileData(&f, a->mUnk_050, 0);
-    DC_FlushRange(a->mUnk_050, GetFileDataSize(&f));
-    LoadDataFileData(&g, a->mUnk_050, GetFileDataSize(&f));
-    a->mUnk_040 = (Unk02063534B *) GetDataFileEntry(&g, 0);
-    a->mUnk_040->mUnk_0c->mUnk_04 = 0x60;
-    OpenCompressibleFile(&f, "menu/boost.dat");
-    a->mUnk_054 = AllocBlock(((GetFileDataSize(&f) >> 2) + 1) << 2);
-    ReadFileData(&f, a->mUnk_054, 0);
-    DC_FlushRange(a->mUnk_054, GetFileDataSize(&f));
-    LoadDataFileData(&g, a->mUnk_054, GetFileDataSize(&f));
-    a->mUnk_044 = (Unk02063534B *) GetDataFileEntry(&g, 0);
-    if (func_02063534_inline(&f)) {
-        FS_CloseFile(&f);
+void LoadHpGaugeFiles(InfoHpGauge *gauge) {
+    CompressibleFile file;
+    DataFile dataFile;
+    InitFile(&file);
+    ClearDataFile(&dataFile);
+    OpenCompressibleFile(&file, "menu/base.dat");
+    gauge->mBaseFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, gauge->mBaseFile, 0);
+    DC_FlushRange(gauge->mBaseFile, GetFileDataSize(&file));
+    LoadDataFileData(&dataFile, gauge->mBaseFile, GetFileDataSize(&file));
+    gauge->mBaseDesc = (s32) GetDataFileEntry(&dataFile, 0);
+    OpenCompressibleFile(&file, "menu/disk.dat");
+    gauge->mDiskFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, gauge->mDiskFile, 0);
+    DC_FlushRange(gauge->mDiskFile, GetFileDataSize(&file));
+    LoadDataFileData(&dataFile, gauge->mDiskFile, GetFileDataSize(&file));
+    gauge->mDiskDesc = (s32) GetDataFileEntry(&dataFile, 0);
+    OpenCompressibleFile(&file, "menu/point.dat");
+    gauge->mPointFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, gauge->mPointFile, 0);
+    DC_FlushRange(gauge->mPointFile, GetFileDataSize(&file));
+    LoadDataFileData(&dataFile, gauge->mPointFile, GetFileDataSize(&file));
+    gauge->mPointDesc = (Unk02063534B *) GetDataFileEntry(&dataFile, 0);
+    gauge->mPointDesc->mUnk_0c->mUnk_04 = 0x60;
+    OpenCompressibleFile(&file, "menu/boost.dat");
+    gauge->mBoostFile = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+    ReadFileData(&file, gauge->mBoostFile, 0);
+    DC_FlushRange(gauge->mBoostFile, GetFileDataSize(&file));
+    LoadDataFileData(&dataFile, gauge->mBoostFile, GetFileDataSize(&file));
+    gauge->mBoostDesc = (Unk02063534B *) GetDataFileEntry(&dataFile, 0);
+    if (IsHpGaugeFileOpen(&file)) {
+        FS_CloseFile(&file);
     }
 }
 
 enum Unk02063384A { Unk02063384A_0 };
 
-void func_02063384(Unk02063384 *a) {
-    Unk02063384A y6;
-    Unk02063384A y5;
-    Unk02063384A y4;
-    Unk02063384A w4;
-    Unk02063384A y3;
-    Unk02063384A w3;
-    Unk02063384A x2;
-    s32 y2;
-    Unk02063384A x5;
-    s32 x = a->mUnk_11c + a->mUnk_120;
-    s32 y = a->mUnk_11e + a->mUnk_124;
+void UpdateHpGaugePositions(InfoHpGauge *gauge) {
+    Unk02063384A segmentY;
+    Unk02063384A pointY;
+    Unk02063384A hpMaxY;
+    Unk02063384A hpMaxWideY;
+    Unk02063384A hpY;
+    Unk02063384A hpWideY;
+    Unk02063384A diskX;
+    s32 diskY;
+    Unk02063384A pointX;
+    s32 x = gauge->mSlideX + gauge->mShakeOffsetX;
+    s32 y = gauge->mSlideY + gauge->mShakeOffsetY;
     u32 i;
-    if (a->mUnk_058 == 0) {
+    if (gauge->mBaseObj == NULL) {
         return;
     }
-    SetObjPosition(a->mUnk_058, x + 26, y + 19);
-    y2 = y + 21;
-    x2 = (Unk02063384A) x;
-    x2 = (Unk02063384A) (x2 + 20);
-    SetObjPosition(a->mUnk_05c, x2, y2);
-    SetObjPosition(a->mUnk_070, x2, y2);
-    if (GetObjAnim(a->mUnk_060[0]) != 1) {
+    SetObjPosition(gauge->mBaseObj, x + 26, y + 19);
+    diskY = y + 21;
+    diskX = (Unk02063384A) x;
+    diskX = (Unk02063384A) (diskX + 20);
+    SetObjPosition(gauge->mDiskObj, diskX, diskY);
+    SetObjPosition(gauge->mEffectObj, diskX, diskY);
+    if (GetObjAnim(gauge->mHpDigitObjs[0]) != 1) {
         i = 0;
-        y3 = (Unk02063384A) y;
-        y3 = (Unk02063384A) (y3 + 17);
+        hpY = (Unk02063384A) y;
+        hpY = (Unk02063384A) (hpY + 17);
         for (; i < 2; i++) {
-            SetObjPosition(a->mUnk_060[i], x + (i * 10 + 15), y3);
+            SetObjPosition(gauge->mHpDigitObjs[i], x + (i * 10 + 15), hpY);
         }
     } else {
         i = 0;
-        w3 = (Unk02063384A) y;
-        w3 = (Unk02063384A) (w3 + 17);
+        hpWideY = (Unk02063384A) y;
+        hpWideY = (Unk02063384A) (hpWideY + 17);
         for (; i < 2; i++) {
-            SetObjPosition(a->mUnk_060[i], x + (i * 36 - 16), w3);
+            SetObjPosition(gauge->mHpDigitObjs[i], x + (i * 36 - 16), hpWideY);
         }
     }
-    if (GetObjAnim(a->mUnk_068[0]) != 11) {
+    if (GetObjAnim(gauge->mHpMaxDigitObjs[0]) != 11) {
         i = 0;
-        y4 = (Unk02063384A) y;
-        y4 = (Unk02063384A) (y4 + 31);
+        hpMaxY = (Unk02063384A) y;
+        hpMaxY = (Unk02063384A) (hpMaxY + 31);
         for (; i < 2; i++) {
-            SetObjPosition(a->mUnk_068[i], x + (i * 6 + 20), y4);
+            SetObjPosition(gauge->mHpMaxDigitObjs[i], x + (i * 6 + 20), hpMaxY);
         }
     } else {
         i = 0;
-        w4 = (Unk02063384A) y;
-        w4 = (Unk02063384A) (w4 + 31);
+        hpMaxWideY = (Unk02063384A) y;
+        hpMaxWideY = (Unk02063384A) (hpMaxWideY + 31);
         for (; i < 2; i++) {
-            SetObjPosition(a->mUnk_068[i], x + (i * 40 - 16), w4);
+            SetObjPosition(gauge->mHpMaxDigitObjs[i], x + (i * 40 - 16), hpMaxWideY);
         }
     }
     i = 0;
-    y5 = (Unk02063384A) y;
-    y5 = (Unk02063384A) (y5 + 10);
-    for (; i < 15; i++) {
-        x5 = (Unk02063384A) (x + (i * 12 + 50));
-        SetObjPosition(a->mUnk_074[i], x5, y5);
-        SetObjPosition(a->mUnk_0b0[i], x5, y5);
+    pointY = (Unk02063384A) y;
+    pointY = (Unk02063384A) (pointY + 10);
+    for (; i < HP_GAUGE_POINT_COUNT; i++) {
+        pointX = (Unk02063384A) (x + (i * 12 + 50));
+        SetObjPosition(gauge->mPointObjs[i], pointX, pointY);
+        SetObjPosition(gauge->mPointBaseObjs[i], pointX, pointY);
     }
     i = 0;
-    y6 = (Unk02063384A) y;
-    y6 = (Unk02063384A) (y6 + 28);
-    for (; i < 5; i++) {
-        if (a->mUnk_109 & (1 << i)) {
-            SetObjPosition(a->mUnk_0ec[i], x + (i * 36 + 57), y + 28 + a->mUnk_12c);
+    segmentY = (Unk02063384A) y;
+    segmentY = (Unk02063384A) (segmentY + 28);
+    for (; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
+        if (gauge->mPartnerGaugeHopMask & (1 << i)) {
+            SetObjPosition(gauge->mPartnerGaugeObjs[i], x + (i * 36 + 57), y + 28 + gauge->mPartnerGaugeHopOffset);
         } else {
-            SetObjPosition(a->mUnk_0ec[i], x + (i * 36 + 57), y6);
+            SetObjPosition(gauge->mPartnerGaugeObjs[i], x + (i * 36 + 57), segmentY);
         }
     }
 }
 
-void func_02063260(Unk02063384 *a) {
+void PlaceHpGaugeOffScreen(InfoHpGauge *gauge) {
     u32 i;
-    if (a->mUnk_058 == 0) {
+    if (gauge->mBaseObj == NULL) {
         return;
     }
-    SetObjPosition(a->mUnk_058, -10, -17);
-    SetObjPosition(a->mUnk_05c, -16, -15);
-    SetObjPosition(a->mUnk_070, -16, -16);
-    if (GetObjAnim(a->mUnk_060[0]) != 1) {
+    SetObjPosition(gauge->mBaseObj, -10, -17);
+    SetObjPosition(gauge->mDiskObj, -16, -15);
+    SetObjPosition(gauge->mEffectObj, -16, -16);
+    if (GetObjAnim(gauge->mHpDigitObjs[0]) != 1) {
         for (i = 0; i < 2; i++) {
-            SetObjPosition(a->mUnk_060[i], i * 10 - 21, -19);
+            SetObjPosition(gauge->mHpDigitObjs[i], i * 10 - 21, -19);
         }
     } else {
         for (i = 0; i < 2; i++) {
-            SetObjPosition(a->mUnk_060[i], i * 36 - 52, -19);
+            SetObjPosition(gauge->mHpDigitObjs[i], i * 36 - 52, -19);
         }
     }
-    if (GetObjAnim(a->mUnk_068[0]) != 11) {
+    if (GetObjAnim(gauge->mHpMaxDigitObjs[0]) != 11) {
         for (i = 0; i < 2; i++) {
-            SetObjPosition(a->mUnk_068[i], i * 6 - 16, -5);
+            SetObjPosition(gauge->mHpMaxDigitObjs[i], i * 6 - 16, -5);
         }
     } else {
         for (i = 0; i < 2; i++) {
-            SetObjPosition(a->mUnk_068[i], i * 40 - 52, -5);
+            SetObjPosition(gauge->mHpMaxDigitObjs[i], i * 40 - 52, -5);
         }
     }
-    for (i = 0; i < 15; i++) {
-        SetObjPosition(a->mUnk_074[i], i * 12 + 14, -26);
-        SetObjPosition(a->mUnk_0b0[i], i * 12 + 14, -26);
+    for (i = 0; i < HP_GAUGE_POINT_COUNT; i++) {
+        SetObjPosition(gauge->mPointObjs[i], i * 12 + 14, -26);
+        SetObjPosition(gauge->mPointBaseObjs[i], i * 12 + 14, -26);
     }
-    for (i = 0; i < 5; i++) {
-        SetObjPosition(a->mUnk_0ec[i], i * 36 + 21, -8);
+    for (i = 0; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
+        SetObjPosition(gauge->mPartnerGaugeObjs[i], i * 36 + 21, -8);
     }
 }
 
@@ -348,683 +350,688 @@ struct Unk02062ea0A {
     ~Unk02062ea0A() {}
 };
 
-void func_0206323c(Unk02063384 *a, Vec3 *b) {
-    a->mUnk_14d = 1;
-    a->mUnk_120 = b->x * 2;
-    a->mUnk_124 = b->z * 2;
+void SetHpGaugeShakeOffset(InfoHpGauge *gauge, Vec3 *shake) {
+    gauge->mShakeOffsetSet = TRUE;
+    gauge->mShakeOffsetX = shake->x * 2;
+    gauge->mShakeOffsetY = shake->z * 2;
 }
 
-void func_02063218(Unk02063384 *a) {
-    if (a->mUnk_14d != 0) {
-        a->mUnk_14d = 0;
-        a->mUnk_120 = 0;
-        a->mUnk_124 = 0;
+void ClearHpGaugeShakeOffset(InfoHpGauge *gauge) {
+    if (gauge->mShakeOffsetSet != FALSE) {
+        gauge->mShakeOffsetSet = FALSE;
+        gauge->mShakeOffsetX = 0;
+        gauge->mShakeOffsetY = 0;
     }
 }
 
-static s8 data_020e7da8[8][4] = {{8, 14, 22, 28}, {10, 18, 28, 36}, {8, 18, 38, 48}, {8, 18, 38, 48},
-                                 {8, 18, 38, 48}, {8, 18, 38, 48},  {8, 18, 38, 48}, {8, 18, 38, 48}};
+static s8 gHpGaugeColorFrames[8][4] = {{8, 14, 22, 28}, {10, 18, 28, 36}, {8, 18, 38, 48}, {8, 18, 38, 48},
+                                       {8, 18, 38, 48}, {8, 18, 38, 48},  {8, 18, 38, 48}, {8, 18, 38, 48}};
 
 static signed char data_020e7d3c[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4};
 
-void func_02062ea0(Unk02063384 *a) {
-    Unk02062ea0A c;
-    HeapView *b = (HeapView *) a;
-    c.v = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
-    HeapView *d;
+void SetupHpGaugeObjs(InfoHpGauge *gauge) {
+    Unk02062ea0A previousHeap;
+    HeapView *heapWord = (HeapView *) gauge;
+    previousHeap.v = ExchangeWord(&gHeapMgr->mCurrentHeap, &heapWord);
+    HeapView *restoreHeap;
     u32 i;
-    if (a->mUnk_0b0[0] == 0) {
-        a->mUnk_0b0[0] = new InfoHpGaugeObj(0);
-        SetObjDesc(a->mUnk_0b0[0], a->mUnk_038, 1, 1);
-        SetObjPosition(a->mUnk_0b0[0], 50, 10);
-        SetObjAnim(a->mUnk_0b0[0], data_020e7d3c[0]);
-        func_02029ee4(a->mUnk_0b0[0], 1);
-        for (i = 1; i < 15; i++) {
-            a->mUnk_0b0[i] = new InfoHpGaugeObj(*a->mUnk_0b0[0]);
-            SetObjPosition(a->mUnk_0b0[i], i * 12 + 50, 10);
-            SetObjAnim(a->mUnk_0b0[i], data_020e7d3c[i]);
-            func_02029ee4(a->mUnk_0b0[i], 1);
+    if (gauge->mPointBaseObjs[0] == NULL) {
+        gauge->mPointBaseObjs[0] = new InfoHpGaugeObj(0);
+        SetObjDesc(gauge->mPointBaseObjs[0], gauge->mBaseDesc, 1, TRUE);
+        SetObjPosition(gauge->mPointBaseObjs[0], 50, 10);
+        SetObjAnim(gauge->mPointBaseObjs[0], data_020e7d3c[0]);
+        func_02029ee4(gauge->mPointBaseObjs[0], 1);
+        for (i = 1; i < HP_GAUGE_POINT_COUNT; i++) {
+            gauge->mPointBaseObjs[i] = new InfoHpGaugeObj(*gauge->mPointBaseObjs[0]);
+            SetObjPosition(gauge->mPointBaseObjs[i], i * 12 + 50, 10);
+            SetObjAnim(gauge->mPointBaseObjs[i], data_020e7d3c[i]);
+            func_02029ee4(gauge->mPointBaseObjs[i], 1);
         }
-        if (a->mUnk_058 == 0) {
-            a->mUnk_058 = new InfoHpGaugeObj(*a->mUnk_0b0[0]);
-            SetObjPosition(a->mUnk_058, 26, 19);
-            SetObjAnim(a->mUnk_058, 0);
-            func_02029ee4(a->mUnk_058, 1);
+        if (gauge->mBaseObj == NULL) {
+            gauge->mBaseObj = new InfoHpGaugeObj(*gauge->mPointBaseObjs[0]);
+            SetObjPosition(gauge->mBaseObj, 26, 19);
+            SetObjAnim(gauge->mBaseObj, 0);
+            func_02029ee4(gauge->mBaseObj, 1);
         }
     }
-    if (a->mUnk_05c == 0) {
-        a->mUnk_05c = new InfoHpGaugeObj(0);
-        SetObjDesc(a->mUnk_05c, a->mUnk_03c, 1, 1);
-        SetObjPosition(a->mUnk_05c, 20, 21);
-        SetObjAnim(a->mUnk_05c, 0);
-        func_02029ee4(a->mUnk_05c, 1);
+    if (gauge->mDiskObj == NULL) {
+        gauge->mDiskObj = new InfoHpGaugeObj(0);
+        SetObjDesc(gauge->mDiskObj, gauge->mDiskDesc, 1, TRUE);
+        SetObjPosition(gauge->mDiskObj, 20, 21);
+        SetObjAnim(gauge->mDiskObj, 0);
+        func_02029ee4(gauge->mDiskObj, 1);
     }
-    if (a->mUnk_060[0] == 0) {
+    if (gauge->mHpDigitObjs[0] == NULL) {
         for (i = 0; i < 2; i++) {
-            a->mUnk_060[i] = new InfoHpGaugeObj(*a->mUnk_05c);
-            SetObjPosition(a->mUnk_060[i], i * 10 + 15, 17);
-            SetObjAnim(a->mUnk_060[i], 1);
-            func_02029ee4(a->mUnk_060[i], 1);
+            gauge->mHpDigitObjs[i] = new InfoHpGaugeObj(*gauge->mDiskObj);
+            SetObjPosition(gauge->mHpDigitObjs[i], i * 10 + 15, 17);
+            SetObjAnim(gauge->mHpDigitObjs[i], 1);
+            func_02029ee4(gauge->mHpDigitObjs[i], 1);
         }
         for (i = 0; i < 2; i++) {
-            a->mUnk_068[i] = new InfoHpGaugeObj(*a->mUnk_05c);
-            SetObjPosition(a->mUnk_068[i], i * 6 + 20, 31);
-            SetObjAnim(a->mUnk_068[i], 11);
-            func_02029ee4(a->mUnk_068[i], 1);
+            gauge->mHpMaxDigitObjs[i] = new InfoHpGaugeObj(*gauge->mDiskObj);
+            SetObjPosition(gauge->mHpMaxDigitObjs[i], i * 6 + 20, 31);
+            SetObjAnim(gauge->mHpMaxDigitObjs[i], 11);
+            func_02029ee4(gauge->mHpMaxDigitObjs[i], 1);
         }
     }
-    if (a->mUnk_074[0] == 0) {
-        a->mUnk_074[0] = new InfoHpGaugePointObj(0);
-        SetObjDesc(a->mUnk_074[0], (s32) a->mUnk_040, 3, 1);
-        SetObjPosition(a->mUnk_074[0], 50, 10);
-        func_02029ee4(a->mUnk_074[0], 1);
-        for (i = 1; i < 15; i++) {
-            if (a->mUnk_074[i] == 0) {
-                a->mUnk_074[i] = new InfoHpGaugePointObj(*a->mUnk_074[0]);
+    if (gauge->mPointObjs[0] == NULL) {
+        gauge->mPointObjs[0] = new InfoHpGaugePointObj(0);
+        SetObjDesc(gauge->mPointObjs[0], (s32) gauge->mPointDesc, 3, TRUE);
+        SetObjPosition(gauge->mPointObjs[0], 50, 10);
+        func_02029ee4(gauge->mPointObjs[0], 1);
+        for (i = 1; i < HP_GAUGE_POINT_COUNT; i++) {
+            if (gauge->mPointObjs[i] == NULL) {
+                gauge->mPointObjs[i] = new InfoHpGaugePointObj(*gauge->mPointObjs[0]);
             }
-            SetObjPosition(a->mUnk_074[i], i * 12 + 50, 10);
-            SetObjAnim(a->mUnk_074[i], 1);
-            func_02029ee4(a->mUnk_074[i], 1);
+            SetObjPosition(gauge->mPointObjs[i], i * 12 + 50, 10);
+            SetObjAnim(gauge->mPointObjs[i], 1);
+            func_02029ee4(gauge->mPointObjs[i], 1);
         }
     }
-    if (a->mUnk_0ec[0] == 0) {
-        a->mUnk_0ec[0] = new InfoHpGaugeObj(0x800);
-        SetObjDesc(a->mUnk_0ec[0], (s32) a->mUnk_044, 4, 1);
-        SetObjPosition(a->mUnk_0ec[0], 57, 28);
-        func_02029ee4(a->mUnk_0ec[0], 1);
-        SetObjParked(a->mUnk_0ec[0], 1);
+    if (gauge->mPartnerGaugeObjs[0] == NULL) {
+        gauge->mPartnerGaugeObjs[0] = new InfoHpGaugeObj(0x800);
+        SetObjDesc(gauge->mPartnerGaugeObjs[0], (s32) gauge->mBoostDesc, 4, TRUE);
+        SetObjPosition(gauge->mPartnerGaugeObjs[0], 57, 28);
+        func_02029ee4(gauge->mPartnerGaugeObjs[0], 1);
+        SetObjParked(gauge->mPartnerGaugeObjs[0], TRUE);
     }
-    for (i = 1; i < 5; i++) {
-        if (a->mUnk_0ec[i] == 0) {
-            a->mUnk_0ec[i] = new InfoHpGaugeObj(*a->mUnk_0ec[0]);
+    for (i = 1; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
+        if (gauge->mPartnerGaugeObjs[i] == NULL) {
+            gauge->mPartnerGaugeObjs[i] = new InfoHpGaugeObj(*gauge->mPartnerGaugeObjs[0]);
         }
-        SetObjPosition(a->mUnk_0ec[i], i * 36 + 57, 28);
-        SetObjAnim(a->mUnk_0ec[i], i);
-        func_02029ee4(a->mUnk_0ec[i], 1);
+        SetObjPosition(gauge->mPartnerGaugeObjs[i], i * 36 + 57, 28);
+        SetObjAnim(gauge->mPartnerGaugeObjs[i], i);
+        func_02029ee4(gauge->mPartnerGaugeObjs[i], 1);
     }
-    if (a->mUnk_070 == 0) {
-        a->mUnk_070 = new InfoHpGaugeObj(*a->mUnk_0b0[0]);
-        SetObjPosition(a->mUnk_070, 20, 21);
-        SetObjAnim(a->mUnk_070, 5);
-        SetObjParked(a->mUnk_070, 1);
+    if (gauge->mEffectObj == NULL) {
+        gauge->mEffectObj = new InfoHpGaugeObj(*gauge->mPointBaseObjs[0]);
+        SetObjPosition(gauge->mEffectObj, 20, 21);
+        SetObjAnim(gauge->mEffectObj, 5);
+        SetObjParked(gauge->mEffectObj, TRUE);
     }
-    d = c.v;
-    ExchangeWord(&gHeapMgr->mCurrentHeap, &d);
+    restoreHeap = previousHeap.v;
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &restoreHeap);
 }
 
-void func_02062d9c(Unk02063384 *a) {
+void ReleaseHpGaugeObjs(InfoHpGauge *gauge) {
     s32 i;
 
-    for (i = 0; i < 15; i++) {
-        if (a->mUnk_074[i] != 0) {
-            delete a->mUnk_074[i];
-            a->mUnk_074[i] = 0;
+    for (i = 0; i < HP_GAUGE_POINT_COUNT; i++) {
+        if (gauge->mPointObjs[i] != NULL) {
+            delete gauge->mPointObjs[i];
+            gauge->mPointObjs[i] = NULL;
         }
-        if (a->mUnk_0b0[i] != 0) {
-            delete a->mUnk_0b0[i];
-            a->mUnk_0b0[i] = 0;
-        }
-    }
-    for (i = 0; i < 5; i++) {
-        if (a->mUnk_0ec[i] != 0) {
-            delete a->mUnk_0ec[i];
-            a->mUnk_0ec[i] = 0;
+        if (gauge->mPointBaseObjs[i] != NULL) {
+            delete gauge->mPointBaseObjs[i];
+            gauge->mPointBaseObjs[i] = NULL;
         }
     }
-    if (a->mUnk_070 != 0) {
-        delete a->mUnk_070;
-        a->mUnk_070 = 0;
+    for (i = 0; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
+        if (gauge->mPartnerGaugeObjs[i] != NULL) {
+            delete gauge->mPartnerGaugeObjs[i];
+            gauge->mPartnerGaugeObjs[i] = NULL;
+        }
     }
-    if (a->mUnk_058 != 0) {
-        delete a->mUnk_058;
-        a->mUnk_058 = 0;
+    if (gauge->mEffectObj != NULL) {
+        delete gauge->mEffectObj;
+        gauge->mEffectObj = NULL;
+    }
+    if (gauge->mBaseObj != NULL) {
+        delete gauge->mBaseObj;
+        gauge->mBaseObj = NULL;
     }
     for (i = 0; i < 2; i++) {
-        if (a->mUnk_060[i] != 0) {
-            delete a->mUnk_060[i];
-            a->mUnk_060[i] = 0;
+        if (gauge->mHpDigitObjs[i] != NULL) {
+            delete gauge->mHpDigitObjs[i];
+            gauge->mHpDigitObjs[i] = NULL;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (a->mUnk_068[i] != 0) {
-            delete a->mUnk_068[i];
-            a->mUnk_068[i] = 0;
+        if (gauge->mHpMaxDigitObjs[i] != NULL) {
+            delete gauge->mHpMaxDigitObjs[i];
+            gauge->mHpMaxDigitObjs[i] = NULL;
         }
     }
-    if (a->mUnk_05c != 0) {
-        delete a->mUnk_05c;
-        a->mUnk_05c = 0;
+    if (gauge->mDiskObj != NULL) {
+        delete gauge->mDiskObj;
+        gauge->mDiskObj = NULL;
     }
 }
 
-void func_02062d74(Unk02063384 *a, s32 *b, s32 *c) {
-    if (a->mUnk_05c != 0) {
-        *b = GetObjX(a->mUnk_05c);
-        *c = GetObjY(a->mUnk_05c);
+void GetHpGaugeDiskPosition(InfoHpGauge *gauge, s32 *outX, s32 *outY) {
+    if (gauge->mDiskObj != NULL) {
+        *outX = GetObjX(gauge->mDiskObj);
+        *outY = GetObjY(gauge->mDiskObj);
     } else {
-        *b = 20;
-        *c = 21;
+        *outX = 20;
+        *outY = 21;
     }
 }
 
-s32 func_02062d28(Unk02063384 *a, s32 b, s32 c) {
+BOOL IsPointOnHpGaugeDisk(InfoHpGauge *gauge, s32 pointX, s32 pointY) {
     s32 x;
     s32 y;
 
-    if (a->mUnk_14e != 0 && a->mUnk_05c != 0) {
-        func_02062d74(a, &x, &y);
-        if (b >= x - 16 && b <= x + 16 && c >= y - 16 && c <= y + 16) {
-            return 1;
+    if (gauge->mDiskTouchEnabled != FALSE && gauge->mDiskObj != NULL) {
+        GetHpGaugeDiskPosition(gauge, &x, &y);
+        if (pointX >= x - 16 && pointX <= x + 16 && pointY >= y - 16 && pointY <= y + 16) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020629d0(Unk02063384 *a) {
-    s32 e = 1;
-    s32 f = 0;
-    s32 d;
+void UpdateHpGauge(InfoHpGauge *gauge) {
+    BOOL parked = TRUE;
+    BOOL redraw = FALSE;
+    BOOL copyColors;
     s32 i;
-    u8 m;
-    s32 k;
+    u8 prevLevel;
+    s32 prevHp;
 
-    if (a->mUnk_058 != 0) {
-        e = IsObjParked(a->mUnk_058);
+    if (gauge->mBaseObj != NULL) {
+        parked = IsObjParked(gauge->mBaseObj);
     }
-    for (i = 0; i < 5; i++) {
-        if (a->mUnk_112[i] != 0) {
-            a->mUnk_112[i]--;
-            if ((a->mUnk_108 & (1 << i)) != 0 && a->mUnk_112[i] == 0) {
-                a->mUnk_108 ^= 1 << i;
-                f = 1;
+    for (i = 0; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
+        if (gauge->mPartnerGaugeTimers[i] != 0) {
+            gauge->mPartnerGaugeTimers[i]--;
+            if ((gauge->mPartnerGaugeFlashMask & (1 << i)) != 0 && gauge->mPartnerGaugeTimers[i] == 0) {
+                gauge->mPartnerGaugeFlashMask ^= 1 << i;
+                redraw = TRUE;
             }
-            if ((a->mUnk_109 & (1 << i)) != 0) {
-                if (a->mUnk_112[i] == 0) {
-                    a->mUnk_109 ^= 1 << i;
-                    a->mUnk_12c = 0;
-                    f = 1;
-                } else if ((a->mUnk_112[i] >> 3 & 1) != 0) {
-                    a->mUnk_12c = -36;
+            if ((gauge->mPartnerGaugeHopMask & (1 << i)) != 0) {
+                if (gauge->mPartnerGaugeTimers[i] == 0) {
+                    gauge->mPartnerGaugeHopMask ^= 1 << i;
+                    gauge->mPartnerGaugeHopOffset = 0;
+                    redraw = TRUE;
+                } else if ((gauge->mPartnerGaugeTimers[i] >> 3 & 1) != 0) {
+                    gauge->mPartnerGaugeHopOffset = -36;
                 } else {
-                    a->mUnk_12c = 0;
+                    gauge->mPartnerGaugeHopOffset = 0;
                 }
             }
         }
     }
-    d = 0;
-    if (a->mUnk_104 != a->mUnk_106 && e == 0) {
-        func_02062244(a);
-        a->mUnk_149 = func_0206239c(a, a->mUnk_102 - 1);
-        d = 1;
+    copyColors = FALSE;
+    if (gauge->mHpMax != gauge->mPrevHpMax && parked == FALSE) {
+        RefreshHpMaxDigits(gauge);
+        gauge->mLevel = GetHpGaugeLevel(gauge, gauge->mShownHp - 1);
+        copyColors = TRUE;
     }
-    if (a->mUnk_14a != 0) {
-        a->mUnk_14a--;
+    if (gauge->mHpStepTimer != 0) {
+        gauge->mHpStepTimer--;
     } else {
-        if (a->mUnk_14f != 0) {
-            a->mUnk_14f = 0;
-            for (i = 0; i < 15; i++) {
-                if (a->mUnk_074[i] != 0) {
-                    if ((u8) (a->mUnk_074[i]->mUnk_51 + 252) <= 1) {
-                        a->mUnk_14f = 1;
+        if (gauge->mDropping != FALSE) {
+            gauge->mDropping = FALSE;
+            for (i = 0; i < HP_GAUGE_POINT_COUNT; i++) {
+                if (gauge->mPointObjs[i] != NULL) {
+                    if ((u8) (gauge->mPointObjs[i]->mState + 252) <= 1) {
+                        gauge->mDropping = TRUE;
                         break;
                     }
                 }
             }
         }
-        if (a->mUnk_100 != a->mUnk_102) {
-            if (a->mUnk_102 == -1) {
-                a->mUnk_102 = a->mUnk_100;
-                a->mUnk_149 = func_0206239c(a, a->mUnk_102 - 1);
-                if (e == 0) {
-                    func_020625b0(a, (u16) a->mUnk_102, (u16) a->mUnk_102, 1);
+        if (gauge->mHp != gauge->mShownHp) {
+            if (gauge->mShownHp == -1) {
+                gauge->mShownHp = gauge->mHp;
+                gauge->mLevel = GetHpGaugeLevel(gauge, gauge->mShownHp - 1);
+                if (parked == FALSE) {
+                    RefreshHpGaugePoints(gauge, (u16) gauge->mShownHp, (u16) gauge->mShownHp, TRUE);
                 }
-                d = 1;
+                copyColors = TRUE;
             } else {
-                k = (u16) a->mUnk_102;
-                if (a->mUnk_100 > a->mUnk_102) {
-                    a->mUnk_102 = a->mUnk_102 + 1;
-                    a->mUnk_14a = 6;
+                prevHp = (u16) gauge->mShownHp;
+                if (gauge->mHp > gauge->mShownHp) {
+                    gauge->mShownHp = gauge->mShownHp + 1;
+                    gauge->mHpStepTimer = 6;
                 } else {
-                    a->mUnk_102 = a->mUnk_102 - 1;
-                    if (a->mUnk_100 != a->mUnk_102) {
-                        a->mUnk_14f = 1;
+                    gauge->mShownHp = gauge->mShownHp - 1;
+                    if (gauge->mHp != gauge->mShownHp) {
+                        gauge->mDropping = TRUE;
                     }
-                    a->mUnk_14a = 3;
+                    gauge->mHpStepTimer = 3;
                 }
-                if (e == 0) {
-                    func_020625b0(a, k, (u16) a->mUnk_102, 1);
+                if (parked == FALSE) {
+                    RefreshHpGaugePoints(gauge, prevHp, (u16) gauge->mShownHp, TRUE);
                 }
-                d = 1;
-                if (a->mUnk_102 > 1) {
-                    m = a->mUnk_149;
-                    a->mUnk_149 = func_0206239c(a, a->mUnk_102 - 1);
-                    if (a->mUnk_149 < m) {
-                        if (a->mUnk_149 == 1) {
-                            a->mUnk_148 = 45;
-                            a->mUnk_144 = 89;
-                        } else if (a->mUnk_149 == 0) {
-                            a->mUnk_148 = 45;
-                            a->mUnk_144 = 90;
+                copyColors = TRUE;
+                if (gauge->mShownHp > 1) {
+                    prevLevel = gauge->mLevel;
+                    gauge->mLevel = GetHpGaugeLevel(gauge, gauge->mShownHp - 1);
+                    if (gauge->mLevel < prevLevel) {
+                        if (gauge->mLevel == HP_LEVEL_LOW) {
+                            gauge->mLevelFgmTimer = 45;
+                            gauge->mLevelFgmId = 89;
+                        } else if (gauge->mLevel == HP_LEVEL_LOWEST) {
+                            gauge->mLevelFgmTimer = 45;
+                            gauge->mLevelFgmId = 90;
                         }
                     }
                 }
             }
         }
     }
-    func_020623e4(a, (u16) a->mUnk_102, d);
-    if (a->mUnk_148 != 0) {
-        a->mUnk_148--;
-        if (a->mUnk_148 == 0 && a->mUnk_100 != 0) {
-            a->mUnk_134.func_v2(a->mUnk_144);
+    UpdateHpGaugeColors(gauge, (u16) gauge->mShownHp, copyColors);
+    if (gauge->mLevelFgmTimer != 0) {
+        gauge->mLevelFgmTimer--;
+        if (gauge->mLevelFgmTimer == 0 && gauge->mHp != 0) {
+            gauge->mFgmHandle.func_v2(gauge->mLevelFgmId);
         }
     }
-    if (f != 0 || a->mUnk_10c != a->mUnk_10d || a->mUnk_10a != a->mUnk_10b || a->mUnk_110 != a->mUnk_10e) {
-        a->mUnk_10d = a->mUnk_10c;
-        a->mUnk_10b = a->mUnk_10a;
-        a->mUnk_10e = a->mUnk_110;
-        if (e == 0) {
-            func_02062280(a, a->mUnk_10a);
+    if (redraw != FALSE || gauge->mPartnerGaugeMax != gauge->mPrevPartnerGaugeMax ||
+        gauge->mPartnerGauge != gauge->mPrevPartnerGauge ||
+        gauge->mPartnerGaugeFraction != gauge->mPrevPartnerGaugeFraction) {
+        gauge->mPrevPartnerGaugeMax = gauge->mPartnerGaugeMax;
+        gauge->mPrevPartnerGauge = gauge->mPartnerGauge;
+        gauge->mPrevPartnerGaugeFraction = gauge->mPartnerGaugeFraction;
+        if (parked == FALSE) {
+            RefreshHpGaugePartner(gauge, gauge->mPartnerGauge);
         }
     }
-    switch (a->mUnk_130) {
-        case 0:
-            a->mUnk_11e = 0;
-            a->mUnk_11c = a->mUnk_11e;
+    switch (gauge->mSlideState) {
+        case HP_GAUGE_SLIDE_NONE:
+            gauge->mSlideY = 0;
+            gauge->mSlideX = gauge->mSlideY;
             break;
-        case 1:
-            if (a->mUnk_11e > -36) {
-                a->mUnk_11e -= 3;
-                a->mUnk_11c -= 3;
+        case HP_GAUGE_SLIDE_OUT:
+            if (gauge->mSlideY > -36) {
+                gauge->mSlideY -= 3;
+                gauge->mSlideX -= 3;
             } else {
-                a->mUnk_11e = -36;
-                a->mUnk_11c = -36;
-                a->mUnk_130 = 4;
+                gauge->mSlideY = -36;
+                gauge->mSlideX = -36;
+                gauge->mSlideState = HP_GAUGE_SLIDE_HOLD;
             }
             break;
-        case 2:
-            if (a->mUnk_11e > -21) {
-                a->mUnk_11e -= 3;
-                a->mUnk_11c -= 3;
+        case HP_GAUGE_SLIDE_PART_OUT:
+            if (gauge->mSlideY > -21) {
+                gauge->mSlideY -= 3;
+                gauge->mSlideX -= 3;
             } else {
-                a->mUnk_11e = -21;
-                a->mUnk_11c = -21;
-                a->mUnk_130 = 4;
+                gauge->mSlideY = -21;
+                gauge->mSlideX = -21;
+                gauge->mSlideState = HP_GAUGE_SLIDE_HOLD;
             }
             break;
-        case 3:
-            if (a->mUnk_11e < 0) {
-                a->mUnk_11e += 3;
-                a->mUnk_11c += 3;
+        case HP_GAUGE_SLIDE_BACK:
+            if (gauge->mSlideY < 0) {
+                gauge->mSlideY += 3;
+                gauge->mSlideX += 3;
             } else {
-                a->mUnk_11e = 0;
-                a->mUnk_11c = 0;
-                a->mUnk_130 = 0;
+                gauge->mSlideY = 0;
+                gauge->mSlideX = 0;
+                gauge->mSlideState = HP_GAUGE_SLIDE_NONE;
             }
             break;
-        case 4:
+        case HP_GAUGE_SLIDE_HOLD:
             break;
     }
-    func_02063384(a);
+    UpdateHpGaugePositions(gauge);
 }
 
-void func_02062970(Unk02063384 *a, s32 b, s32 c) {
-    s32 d = 1;
+void SetHpGaugeHpNow(InfoHpGauge *gauge, s32 hitPoints, s32 hpMax) {
+    BOOL parked = TRUE;
 
-    if (a->mUnk_058 != 0) {
-        d = IsObjParked(a->mUnk_058);
+    if (gauge->mBaseObj != NULL) {
+        parked = IsObjParked(gauge->mBaseObj);
     }
-    func_02062958(a, b);
-    func_02062940(a, c);
-    a->mUnk_102 = a->mUnk_100;
-    if (d == 0) {
-        func_02062244(a);
-        func_020625b0(a, (u16) a->mUnk_102, (u16) a->mUnk_102, 1);
+    SetHpGaugeHp(gauge, hitPoints);
+    SetHpGaugeHpMax(gauge, hpMax);
+    gauge->mShownHp = gauge->mHp;
+    if (parked == FALSE) {
+        RefreshHpMaxDigits(gauge);
+        RefreshHpGaugePoints(gauge, (u16) gauge->mShownHp, (u16) gauge->mShownHp, TRUE);
     }
-    func_020623e4(a, (u16) a->mUnk_102, 1);
+    UpdateHpGaugeColors(gauge, (u16) gauge->mShownHp, TRUE);
 }
 
-void func_02062958(Unk02063384 *a, s32 b) {
-    if (b > 90) {
-        b = 90;
+void SetHpGaugeHp(InfoHpGauge *gauge, s32 hitPoints) {
+    if (hitPoints > HP_GAUGE_HP_MAX) {
+        hitPoints = HP_GAUGE_HP_MAX;
     }
-    if (b < 0) {
-        b = 0;
+    if (hitPoints < 0) {
+        hitPoints = 0;
     }
-    a->mUnk_100 = b;
+    gauge->mHp = hitPoints;
 }
 
-void func_02062940(Unk02063384 *a, s32 b) {
-    if (b > 90) {
-        b = 90;
+void SetHpGaugeHpMax(InfoHpGauge *gauge, s32 hpMax) {
+    if (hpMax > HP_GAUGE_HP_MAX) {
+        hpMax = HP_GAUGE_HP_MAX;
     }
-    if (b < 0) {
-        b = 0;
+    if (hpMax < 0) {
+        hpMax = 0;
     }
-    a->mUnk_104 = b;
+    gauge->mHpMax = hpMax;
 }
 
-void func_0206292c(Unk02063384 *a) {
-    if (a->mUnk_100 > 0) {
-        a->mUnk_100--;
+void DecrementHpGaugeHp(InfoHpGauge *gauge) {
+    if (gauge->mHp > 0) {
+        gauge->mHp--;
     }
 }
 
-void func_0206291c(Unk02063384 *a, u32 b) {
-    if (b > 5) {
-        b = 5;
+void SetHpGaugePartnerValue(InfoHpGauge *gauge, u32 value) {
+    if (value > PARTNER_GAUGE_SEGMENT_COUNT) {
+        value = PARTNER_GAUGE_SEGMENT_COUNT;
     }
-    a->mUnk_10a = b;
+    gauge->mPartnerGauge = value;
 }
 
-void func_02062908(Unk02063384 *a, u32 b) {
-    if (b > 100) {
-        b = 100;
+void SetHpGaugePartnerFraction(InfoHpGauge *gauge, u32 fraction) {
+    if (fraction > 100) {
+        fraction = 100;
     }
-    a->mUnk_110 = (u8) b;
+    gauge->mPartnerGaugeFraction = (u8) fraction;
 }
 
-void func_020628f8(Unk02063384 *a, u32 b) {
-    if (b > 5) {
-        b = 5;
+void SetHpGaugePartnerMax(InfoHpGauge *gauge, u32 max) {
+    if (max > PARTNER_GAUGE_SEGMENT_COUNT) {
+        max = PARTNER_GAUGE_SEGMENT_COUNT;
     }
-    a->mUnk_10c = b;
+    gauge->mPartnerGaugeMax = max;
 }
 
-void func_020628b8(Unk02063384 *a, s32 b) {
+void StartHpGaugePartnerHop(InfoHpGauge *gauge, s32 segment) {
     s32 i;
 
-    a->mUnk_109 |= 1 << b;
-    a->mUnk_112[b] = 120;
-    for (i = 0; i < 5; i++) {
-        if (a->mUnk_0ec[i] != 0) {
-            SetObjParked(a->mUnk_0ec[i], 1);
+    gauge->mPartnerGaugeHopMask |= 1 << segment;
+    gauge->mPartnerGaugeTimers[segment] = 120;
+    for (i = 0; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
+        if (gauge->mPartnerGaugeObjs[i] != NULL) {
+            SetObjParked(gauge->mPartnerGaugeObjs[i], TRUE);
         }
     }
 }
 
-void func_020627e0(Unk02063384 *a, s32 b) {
+void AddHpGaugePartnerFraction(InfoHpGauge *gauge, s32 amount) {
     s32 i;
-    s32 n;
+    s32 carry;
 
-    a->mUnk_110 += b;
-    a->mUnk_118 += 50;
-    if (a->mUnk_110 < 0) {
-        a->mUnk_10a += a->mUnk_110 / 100 - 1;
-        a->mUnk_110 = a->mUnk_110 % 100 + 100;
-        if (a->mUnk_10a < 0) {
-            a->mUnk_10a = 0;
-            a->mUnk_110 = 0;
+    gauge->mPartnerGaugeFraction += amount;
+    gauge->mUnk_118 += 50;
+    if (gauge->mPartnerGaugeFraction < 0) {
+        gauge->mPartnerGauge += gauge->mPartnerGaugeFraction / 100 - 1;
+        gauge->mPartnerGaugeFraction = gauge->mPartnerGaugeFraction % 100 + 100;
+        if (gauge->mPartnerGauge < 0) {
+            gauge->mPartnerGauge = 0;
+            gauge->mPartnerGaugeFraction = 0;
         }
-    } else if (a->mUnk_110 >= 100) {
-        n = a->mUnk_110 / 100;
-        a->mUnk_110 %= 100;
-        for (i = 0; i < n; i++) {
-            if (a->mUnk_10a + 1 > a->mUnk_10c) {
-                a->mUnk_10a = a->mUnk_10c;
-                a->mUnk_110 = 0;
+    } else if (gauge->mPartnerGaugeFraction >= 100) {
+        carry = gauge->mPartnerGaugeFraction / 100;
+        gauge->mPartnerGaugeFraction %= 100;
+        for (i = 0; i < carry; i++) {
+            if (gauge->mPartnerGauge + 1 > gauge->mPartnerGaugeMax) {
+                gauge->mPartnerGauge = gauge->mPartnerGaugeMax;
+                gauge->mPartnerGaugeFraction = 0;
                 break;
             }
-            a->mUnk_108 |= 1 << a->mUnk_10a;
-            a->mUnk_112[a->mUnk_10a] = 60;
-            a->mUnk_10a++;
+            gauge->mPartnerGaugeFlashMask |= 1 << gauge->mPartnerGauge;
+            gauge->mPartnerGaugeTimers[gauge->mPartnerGauge] = 60;
+            gauge->mPartnerGauge++;
         }
-    } else if (a->mUnk_10a >= a->mUnk_10c) {
-        a->mUnk_110 = 0;
+    } else if (gauge->mPartnerGauge >= gauge->mPartnerGaugeMax) {
+        gauge->mPartnerGaugeFraction = 0;
     }
 }
 
-void func_02062718(Unk02063384 *a, s32 b) {
-    u32 c;
-    if (a->mUnk_058 != 0) {
-        SetObjParked(a->mUnk_058, b);
-        SetObjParked(a->mUnk_05c, b);
-        if (b != 0) {
-            for (c = 0; c < 2; c++) {
-                SetObjParked(a->mUnk_060[c], 1);
+void SetHpGaugeParked(InfoHpGauge *view, s32 parked) {
+    u32 index;
+    if (view->mBaseObj != NULL) {
+        SetObjParked(view->mBaseObj, parked);
+        SetObjParked(view->mDiskObj, parked);
+        if (parked != FALSE) {
+            for (index = 0; index < 2; index++) {
+                SetObjParked(view->mHpDigitObjs[index], TRUE);
             }
-            for (c = 0; c < 2; c++) {
-                SetObjParked(a->mUnk_068[c], 1);
+            for (index = 0; index < 2; index++) {
+                SetObjParked(view->mHpMaxDigitObjs[index], TRUE);
             }
-            for (c = 0; c < 15; c++) {
-                SetObjParked(a->mUnk_0b0[c], 1);
-                SetObjParked(a->mUnk_074[c], 1);
+            for (index = 0; index < HP_GAUGE_POINT_COUNT; index++) {
+                SetObjParked(view->mPointBaseObjs[index], TRUE);
+                SetObjParked(view->mPointObjs[index], TRUE);
             }
-            for (c = 0; c < 5; c++) {
-                SetObjParked(a->mUnk_0ec[c], 1);
+            for (index = 0; index < PARTNER_GAUGE_SEGMENT_COUNT; index++) {
+                SetObjParked(view->mPartnerGaugeObjs[index], TRUE);
             }
-            SetObjParked(a->mUnk_070, 1);
+            SetObjParked(view->mEffectObj, TRUE);
         } else {
-            func_020625b0(a, (u16) a->mUnk_100, (u16) a->mUnk_100, 0);
-            func_020623e4(a, (u16) a->mUnk_100, 1);
-            func_02062280(a, a->mUnk_10a);
-            func_02062244(a);
+            RefreshHpGaugePoints(view, (u16) view->mHp, (u16) view->mHp, FALSE);
+            UpdateHpGaugeColors(view, (u16) view->mHp, TRUE);
+            RefreshHpGaugePartner(view, view->mPartnerGauge);
+            RefreshHpMaxDigits(view);
         }
     }
 }
 
-s32 func_02062700(Unk02063384 *a) {
-    if (a->mUnk_058 != 0) {
-        return IsObjParked(a->mUnk_058);
+BOOL IsHpGaugeParked(InfoHpGauge *gauge) {
+    if (gauge->mBaseObj != NULL) {
+        return IsObjParked(gauge->mBaseObj);
     }
-    return 1;
+    return TRUE;
 }
 
-void func_020625b0(Unk02063384 *a, u32 b, u32 c, s32 d) {
-    u32 f = c;
-    s32 n;
+void RefreshHpGaugePoints(InfoHpGauge *view, u32 prevHitPoints, u32 hitPoints, s32 gradual) {
+    u32 barHp = hitPoints;
+    s32 count;
     u32 i;
-    u32 g;
-    s32 z = 0;
-    s32 z0 = 0;
-    s32 z1 = 0;
+    u32 topIndex;
+    s32 zero = 0;
+    s32 baseParked = 0;
+    s32 pointParked = 0;
     s32 z2 = 0;
 
-    n = a->mUnk_104;
-    if (n > 15) {
-        n = 15;
+    count = view->mHpMax;
+    if (count > HP_GAUGE_POINT_COUNT) {
+        count = HP_GAUGE_POINT_COUNT;
     }
-    if (c >= 15) {
-        f = (u16) ((s32) c % 15);
-        if (f == 0) {
-            f = 15;
+    if (hitPoints >= HP_GAUGE_POINT_COUNT) {
+        barHp = (u16) ((s32) hitPoints % HP_GAUGE_POINT_COUNT);
+        if (barHp == 0) {
+            barHp = HP_GAUGE_POINT_COUNT;
         }
-        if ((s32) b / 15 == (s32) c / 15) {
-            if (b < c && f == 1) {
-                for (i = 0; i < n; i++) {
-                    func_020639a0(a->mUnk_074[i], z, z);
+        if ((s32) prevHitPoints / HP_GAUGE_POINT_COUNT == (s32) hitPoints / HP_GAUGE_POINT_COUNT) {
+            if (prevHitPoints < hitPoints && barHp == 1) {
+                for (i = 0; i < count; i++) {
+                    EmptyHpPoint(view->mPointObjs[i], zero, zero);
                 }
             }
-            if (b > c && f == 15) {
-                func_020639a0(a->mUnk_074[0], 0, 0);
-                for (i = 1; i < n; i++) {
-                    func_02063924(a->mUnk_074[i], 3, 0);
+            if (prevHitPoints > hitPoints && barHp == HP_GAUGE_POINT_COUNT) {
+                EmptyHpPoint(view->mPointObjs[0], 0, FALSE);
+                for (i = 1; i < count; i++) {
+                    FillHpPoint(view->mPointObjs[i], 3, FALSE);
                 }
             }
         }
     }
     i = 0;
-    g = f - 1;
-    for (; i < n; i++) {
-        SetObjParked(a->mUnk_0b0[i], z0);
-        SetObjParked(a->mUnk_074[i], z1);
-        if (i >= f) {
-            func_020639a0(a->mUnk_074[i], a->mUnk_14f, d);
-        } else if (i == g) {
-            func_02063924(a->mUnk_074[i], z2, d);
+    topIndex = barHp - 1;
+    for (; i < count; i++) {
+        SetObjParked(view->mPointBaseObjs[i], baseParked);
+        SetObjParked(view->mPointObjs[i], pointParked);
+        if (i >= barHp) {
+            EmptyHpPoint(view->mPointObjs[i], view->mDropping, gradual);
+        } else if (i == topIndex) {
+            FillHpPoint(view->mPointObjs[i], z2, gradual);
         } else {
-            func_02063924(a->mUnk_074[i], 3, d);
+            FillHpPoint(view->mPointObjs[i], 3, gradual);
         }
     }
-    for (; i < 15; i++) {
-        SetObjParked(a->mUnk_0b0[i], 1);
-        SetObjParked(a->mUnk_074[i], 1);
+    for (; i < HP_GAUGE_POINT_COUNT; i++) {
+        SetObjParked(view->mPointBaseObjs[i], TRUE);
+        SetObjParked(view->mPointObjs[i], TRUE);
     }
-    SetObjAnim(a->mUnk_060[0], (s32) c / 10 + 1);
-    SetObjAnim(a->mUnk_060[1], (s32) c % 10 + 1);
+    SetObjAnim(view->mHpDigitObjs[0], (s32) hitPoints / 10 + 1);
+    SetObjAnim(view->mHpDigitObjs[1], (s32) hitPoints % 10 + 1);
 }
 
-void func_020623e4(Unk02063384 *a, s32 b, s32 c) {
-    s32 d;
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 k;
-    s32 h;
+void UpdateHpGaugeColors(InfoHpGauge *view, s32 hitPoints, s32 copy) {
+    s32 colorSource;
+    s32 secondSource;
+    s32 paletteBase;
+    s32 level;
+    s32 barOffset;
+    s32 colorFrame;
 
-    if (a->mUnk_074[0] == 0) {
+    if (view->mPointObjs[0] == NULL) {
         return;
     }
-    if (b != 0) {
-        g = func_0206239c(a, b - 1);
+    if (hitPoints != 0) {
+        level = GetHpGaugeLevel(view, hitPoints - 1);
     } else {
-        g = func_0206239c(a, 0);
+        level = GetHpGaugeLevel(view, 0);
     }
-    if (g == 2) {
-        f = a->mUnk_040->mUnk_0c->mUnk_00;
-        d = f + 2;
-        e = f + 18;
-    } else if (g == 3) {
-        f = a->mUnk_040->mUnk_0c->mUnk_00;
-        d = f + 194;
-        e = f + 2;
-    } else if (g >= 4) {
-        k = (g - 4) * 64;
-        f = a->mUnk_040->mUnk_0c->mUnk_00;
-        d = f + 0x102 + k;
-        e = f + 194 + k;
-    } else if (g == 1) {
-        f = a->mUnk_040->mUnk_0c->mUnk_00;
-        d = f + 50;
-        e = f + 18;
+    if (level == HP_LEVEL_FIRST_BAR) {
+        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        colorSource = paletteBase + 2;
+        secondSource = paletteBase + 18;
+    } else if (level == 3) {
+        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        colorSource = paletteBase + 194;
+        secondSource = paletteBase + 2;
+    } else if (level >= 4) {
+        barOffset = (level - 4) * 64;
+        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        colorSource = paletteBase + 0x102 + barOffset;
+        secondSource = paletteBase + 194 + barOffset;
+    } else if (level == HP_LEVEL_LOW) {
+        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        colorSource = paletteBase + 50;
+        secondSource = paletteBase + 18;
     } else {
-        f = a->mUnk_040->mUnk_0c->mUnk_00;
-        d = f + 34;
-        e = f + 18;
+        paletteBase = view->mPointDesc->mUnk_0c->mUnk_00;
+        colorSource = paletteBase + 34;
+        secondSource = paletteBase + 18;
     }
-    if (c != 0) {
-        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 50, 14);
-        QueueCallThreeArgs(gCallQueue, 55, e, a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 18, 14);
-        QueueCallThreeArgs(gCallQueue, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 162,
-                           a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 34, 14);
-        QueueCallThreeArgs(gCallQueue, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 242,
-                           a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 66, 14);
+    if (copy != FALSE) {
+        QueueCallThreeArgs(gCallQueue, 55, colorSource, view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 50,
+                           14);
+        QueueCallThreeArgs(gCallQueue, 55, secondSource, view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 18,
+                           14);
+        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mUnk_0c->mUnk_00 + 162,
+                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 34, 14);
+        QueueCallThreeArgs(gCallQueue, 55, view->mPointDesc->mUnk_0c->mUnk_00 + 242,
+                           view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 66, 14);
     }
-    if (a->mUnk_14f != 0) {
-        a->mUnk_14b = 0;
+    if (view->mDropping != FALSE) {
+        view->mColorFrames = 0;
     }
-    if (a->mUnk_14b >= data_020e7da8[g][3]) {
-        a->mUnk_14b = 0;
+    if (view->mColorFrames >= gHpGaugeColorFrames[level][3]) {
+        view->mColorFrames = 0;
     } else {
-        h = a->mUnk_14b;
-        if (h == 0) {
-            c = 1;
-        } else if (a->mUnk_14b == data_020e7da8[g][0]) {
-            if (g >= 3) {
-                d += 16;
+        colorFrame = view->mColorFrames;
+        if (colorFrame == 0) {
+            copy = TRUE;
+        } else if (view->mColorFrames == gHpGaugeColorFrames[level][0]) {
+            if (level >= 3) {
+                colorSource += 16;
             } else {
-                d += 64;
+                colorSource += 64;
             }
-            c = 1;
-        } else if (h == data_020e7da8[g][1]) {
-            if (g >= 3) {
-                d += 32;
+            copy = TRUE;
+        } else if (colorFrame == gHpGaugeColorFrames[level][1]) {
+            if (level >= 3) {
+                colorSource += 32;
             } else {
-                d += 128;
+                colorSource += 128;
             }
-            c = 1;
-        } else if (h == data_020e7da8[g][2]) {
-            if (g >= 3) {
-                d += 16;
+            copy = TRUE;
+        } else if (colorFrame == gHpGaugeColorFrames[level][2]) {
+            if (level >= 3) {
+                colorSource += 16;
             } else {
-                d += 64;
+                colorSource += 64;
             }
-            c = 1;
+            copy = TRUE;
         }
-        a->mUnk_14b++;
+        view->mColorFrames++;
     }
-    if (c != 0) {
-        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mPaletteVram->mEntry->mBlock->mStart + 2, 14);
+    if (copy != FALSE) {
+        QueueCallThreeArgs(gCallQueue, 55, colorSource, view->mPointObjs[0]->mPaletteVram->mEntry->mBlock->mStart + 2,
+                           14);
     }
 }
 
-u8 func_0206239c(Unk02063384 *a, u16 b) {
-    s32 c;
-    if ((u32) b >= 15) {
-        return b / 15 + 2;
+u8 GetHpGaugeLevel(InfoHpGauge *view, u16 index) {
+    s32 half;
+    if ((u32) index >= HP_GAUGE_POINT_COUNT) {
+        return index / HP_GAUGE_POINT_COUNT + HP_LEVEL_FIRST_BAR;
     }
-    c = a->mUnk_104;
-    if (c > 15) {
-        c = 8;
+    half = view->mHpMax;
+    if (half > HP_GAUGE_POINT_COUNT) {
+        half = 8;
     } else {
-        c = c - (c >> 1);
+        half = half - (half >> 1);
     }
-    if (b > c) {
-        return 2;
+    if (index > half) {
+        return HP_LEVEL_FIRST_BAR;
     }
-    if (b > c - (c >> 1)) {
-        return 1;
+    if (index > half - (half >> 1)) {
+        return HP_LEVEL_LOW;
     }
-    return 0;
+    return HP_LEVEL_LOWEST;
 }
 
 static signed char data_020e7d60[20] = {0, 4, 8, 12, 0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15};
 
 enum Unk02062280A { Unk02062280A_0 };
 
-void func_02062280(Unk02063384 *a, u16 b) {
-    Unk02062280A g;
-    Unk02062280A e;
-    Unk02062280A h;
-    Unk02062280A k;
-    Unk02062280A m;
-    Unk02062280A n;
-    s32 c = a->mUnk_110 / 10 + 1;
-    s32 d = a->mUnk_044->mUnk_0c->mUnk_00;
-    e = (Unk02062280A) a->mUnk_0ec[0]->mPaletteVram->mEntry->mBlock->mStart;
-    s32 i = a->mUnk_10c - 1;
-    g = (Unk02062280A) (c * 2);
-    h = (Unk02062280A) d;
-    h = (Unk02062280A) (h + 0x20);
-    k = (Unk02062280A) ((16 - c) * 2);
-    m = (Unk02062280A) (e + g);
-    n = (Unk02062280A) (d + 0x40 + g);
-    s32 j;
+void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
+    Unk02062280A filledSize;
+    Unk02062280A destPalette;
+    Unk02062280A filledSource;
+    Unk02062280A restSize;
+    Unk02062280A restDest;
+    Unk02062280A restSource;
+    s32 filledColors = view->mPartnerGaugeFraction / 10 + 1;
+    s32 boostPalette = view->mBoostDesc->mUnk_0c->mUnk_00;
+    destPalette = (Unk02062280A) view->mPartnerGaugeObjs[0]->mPaletteVram->mEntry->mBlock->mStart;
+    s32 i = view->mPartnerGaugeMax - 1;
+    filledSize = (Unk02062280A) (filledColors * 2);
+    filledSource = (Unk02062280A) boostPalette;
+    filledSource = (Unk02062280A) (filledSource + 0x20);
+    restSize = (Unk02062280A) ((16 - filledColors) * 2);
+    restDest = (Unk02062280A) (destPalette + filledSize);
+    restSource = (Unk02062280A) (boostPalette + 0x40 + filledSize);
+    s32 row;
 
     for (; i >= 0; i--) {
-        j = i * 4;
-        SetObjParked(a->mUnk_0ec[i], 0);
-        if ((a->mUnk_108 & (1 << i)) != 0) {
-            SetObjAnim(a->mUnk_0ec[i], (data_020e7d60 + j)[3]);
-        } else if (i < b) {
-            SetObjAnim(a->mUnk_0ec[i], (data_020e7d60 + j)[1]);
-        } else if (i == b) {
-            QueueCallThreeArgs(gCallQueue, 55, h, e, g);
-            QueueCallThreeArgs(gCallQueue, 55, n, m, k);
-            SetObjAnim(a->mUnk_0ec[i], data_020e7d60[j]);
+        row = i * 4;
+        SetObjParked(view->mPartnerGaugeObjs[i], FALSE);
+        if ((view->mPartnerGaugeFlashMask & (1 << i)) != 0) {
+            SetObjAnim(view->mPartnerGaugeObjs[i], (data_020e7d60 + row)[3]);
+        } else if (i < filledCount) {
+            SetObjAnim(view->mPartnerGaugeObjs[i], (data_020e7d60 + row)[1]);
+        } else if (i == filledCount) {
+            QueueCallThreeArgs(gCallQueue, 55, filledSource, destPalette, filledSize);
+            QueueCallThreeArgs(gCallQueue, 55, restSource, restDest, restSize);
+            SetObjAnim(view->mPartnerGaugeObjs[i], data_020e7d60[row]);
         } else {
-            SetObjAnim(a->mUnk_0ec[i], (data_020e7d60 + j)[2]);
+            SetObjAnim(view->mPartnerGaugeObjs[i], (data_020e7d60 + row)[2]);
         }
     }
     for (; i >= 0; i--) {
-        SetObjParked(a->mUnk_0ec[i], 0);
+        SetObjParked(view->mPartnerGaugeObjs[i], FALSE);
     }
 }
 
-void func_02062244(Unk02063384 *a) {
-    a->mUnk_106 = a->mUnk_104;
-    SetObjAnim(a->mUnk_068[0], a->mUnk_104 / 10 + 11);
-    SetObjAnim(a->mUnk_068[1], a->mUnk_104 % 10 + 11);
+void RefreshHpMaxDigits(InfoHpGauge *view) {
+    view->mPrevHpMax = view->mHpMax;
+    SetObjAnim(view->mHpMaxDigitObjs[0], view->mHpMax / 10 + 11);
+    SetObjAnim(view->mHpMaxDigitObjs[1], view->mHpMax % 10 + 11);
 }
 
 inline InfoHpGaugeObj::~InfoHpGaugeObj() {}
 
-void func_02062218(Unk02063384 *a, s32 b) {
-    a->mUnk_14c = b;
-    if (a->mUnk_070 != 0) {
-        if (a->mUnk_14c != 0) {
-            SetObjParked(a->mUnk_070, 0);
+void SetHpGaugeEffectVisible(InfoHpGauge *gauge, s32 visible) {
+    gauge->mEffectVisible = visible;
+    if (gauge->mEffectObj != NULL) {
+        if (gauge->mEffectVisible != FALSE) {
+            SetObjParked(gauge->mEffectObj, FALSE);
         } else {
-            SetObjParked(a->mUnk_070, 1);
+            SetObjParked(gauge->mEffectObj, TRUE);
         }
     }
 }

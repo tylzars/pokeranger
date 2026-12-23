@@ -1957,7 +1957,7 @@ s32 ModeField::OnTouchPressed(s32 b, Unk020346f0D *c, TPTarget *d0) {
     if (func_020708cc(mUnk_bfa8, c->mUnk_00, c->mUnk_04) != 0) {
         return 0;
     }
-    if (func_02062d28(&mUnk_bfa8->mUnk_0b4, c->mUnk_00, c->mUnk_04) != 0) {
+    if (IsPointOnHpGaugeDisk(&mUnk_bfa8->mUnk_0b4, c->mUnk_00, c->mUnk_04) != 0) {
         return 0;
     }
     r = 0;
@@ -3450,7 +3450,7 @@ void ModeField::func_ov002_02106d2c() {
         mUnk_b9a2 = 20;
         if (mUnk_b99b == 0) {
             t = 1;
-            mUnk_bfa8->mUnk_0b4.mUnk_130 = t;
+            mUnk_bfa8->mUnk_0b4.mSlideState = t;
             mUnk_b99b = t;
             mUnk_b9a4 = 20;
         }
@@ -3458,8 +3458,8 @@ void ModeField::func_ov002_02106d2c() {
         if (mUnk_b99b != 0) {
             if (mUnk_b9a2 == 0) {
                 if (mUnk_bfa4[i]->mUnk_12 == 0) {
-                    t = 3;
-                    mUnk_bfa8->mUnk_0b4.mUnk_130 = t;
+                    t = HP_GAUGE_SLIDE_BACK;
+                    mUnk_bfa8->mUnk_0b4.mSlideState = t;
                     mUnk_b99b = 0;
                     func_020707e8(mUnk_bfa8);
                 }
@@ -3719,21 +3719,21 @@ void Unk020fb90c::func_ov002_021063cc() {
 void Unk020fb90c::func_ov002_02106240() {
     if (mUnk_63c > 0) {
         if (mUnk_640 == 0) {
-            if (data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mUnk_104) {
+            if (data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
                 mUnk_63c = 0;
                 mUnk_640 = 0;
             } else {
                 func_02070838(data_020f4724);
                 mUnk_24[mUnk_63c % 4].func_v2(0x3a);
                 mUnk_63c = mUnk_63c - 1;
-                if (mUnk_63c == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mUnk_104) {
+                if (mUnk_63c == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
                     if (mUnk_642 != 0) {
-                        func_02062218(&data_020f4724->mUnk_0b4, 0);
+                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
                     }
                     mUnk_640 = 0;
                 } else {
                     if (mUnk_642 != 0) {
-                        func_02062218(&data_020f4724->mUnk_0b4, 1);
+                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 1);
                     }
                     mUnk_640 = 10;
                 }
@@ -3741,9 +3741,9 @@ void Unk020fb90c::func_ov002_02106240() {
         } else {
             mUnk_640 = mUnk_640 - 1;
             if (mUnk_640 == 0) {
-                if (data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mUnk_104) {
+                if (data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
                     if (mUnk_642 != 0) {
-                        func_02062218(&data_020f4724->mUnk_0b4, 0);
+                        SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
                     }
                     mUnk_63c = 0;
                     mUnk_640 = 0;
@@ -3751,9 +3751,9 @@ void Unk020fb90c::func_ov002_02106240() {
                     func_02070838(data_020f4724);
                     mUnk_24[mUnk_63c % 4].func_v2(0x3a);
                     mUnk_63c = mUnk_63c - 1;
-                    if (mUnk_63c == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mUnk_104) {
+                    if (mUnk_63c == 0 || data_020f4724->mUnk_204 >= data_020f4724->mUnk_0b4.mHpMax) {
                         if (mUnk_642 != 0) {
-                            func_02062218(&data_020f4724->mUnk_0b4, 0);
+                            SetHpGaugeEffectVisible(&data_020f4724->mUnk_0b4, 0);
                         }
                         mUnk_640 = 0;
                     } else {
@@ -3838,12 +3838,12 @@ PlayStats *func_ov002_0210614c() {
     return gPlayStats;
 }
 
-s8 Unk02063384::func_ov002_02106140() {
-    return mUnk_10a;
+s8 InfoHpGauge::func_ov002_02106140() {
+    return mPartnerGauge;
 }
 
-s16 Unk02063384::func_ov002_02106134() {
-    return mUnk_110;
+s16 InfoHpGauge::GetPartnerGaugeFraction() {
+    return mPartnerGaugeFraction;
 }
 
 Unk020f398cC *PokemonDataTable::func_ov002_0210612c(s32 b) {
@@ -4788,7 +4788,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         case 16: {
             s32 h = a->mUnk_00->mUnk_bfa8->mUnk_204;
             s32 i = a->mUnk_00->mUnk_bfa8->mUnk_0b4.func_ov002_02106140();
-            s32 j = a->mUnk_00->mUnk_bfa8->mUnk_0b4.func_ov002_02106134();
+            s32 j = a->mUnk_00->mUnk_bfa8->mUnk_0b4.GetPartnerGaugeFraction();
             if (a->mUnk_1ec.mUnk_2a != 0 && h <= 0) {
                 if (func_ov002_021001a4_inline3(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c)) > 0) {
                     SetReviveCount(func_ov002_021001a4_inline4(gGameData, a->mUnk_0c),
@@ -5505,7 +5505,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (p != 0) {
                 p->mUnk_418 &= 0xfffffc1f;
                 p->mUnk_418 |= 0x100;
-                ShowCharacterMessage(6, func_02003810(gCharacterMgr, p), a->mUnk_ac);
+                ShowCharacterMessage(6, FindOrAddCharacterHandle(gCharacterMgr, p), a->mUnk_ac);
             } else {
                 ShowMessageWithArgs(6, a->mUnk_ac, 0, 0, 0, 0);
             }
@@ -5795,7 +5795,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 v4.mUnk_10 = 0;
                 v4.mUnk_12 = -1;
                 {
-                    HSN::FgmHandle *w = (HSN::FgmHandle *) new (func_020038b0(gCharacterMgr)) Yakumono(&v4, a->mUnk_1c);
+                    HSN::FgmHandle *w =
+                        (HSN::FgmHandle *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&v4, a->mUnk_1c);
                     a->mUnk_600 = w;
                 }
                 func_02007784(&a->mUnk_5f8B, (s32) a->mUnk_600, 0);
@@ -6879,7 +6880,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                     k.mUnk_04.z = v.z;
                     k.mUnk_10 = 0;
                     k.mUnk_12 = 0;
-                    a->mUnk_630 = new (func_020038b0(gCharacterMgr)) Item(&k, p->mUnk_2f8, p);
+                    a->mUnk_630 = new (TakeFreeCharacter(gCharacterMgr)) Item(&k, p->mUnk_2f8, p);
                 }
                 a->mUnk_08 = 1;
                 break;
@@ -7752,7 +7753,7 @@ void Unk020fb90c::func_ov002_020ff7ec() {
     mUnk_1d4 = 0;
     func_02070798(mUnk_00->mUnk_bfa8, gGameData->mKeyLayout);
     func_020707e8(mUnk_00->mUnk_bfa8);
-    mUnk_00->mUnk_bfa8->mUnk_0b4.mUnk_130 = 3;
+    mUnk_00->mUnk_bfa8->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_BACK;
     if (mUnk_00->mUnk_bfa8->mUnk_208.mUnk_60 != -1) {
         mUnk_00->mUnk_bfa8->mUnk_208.mUnk_61 = 1;
     }
@@ -8585,7 +8586,7 @@ s32 Unk020fb90c::func_ov002_020fe284(MapRecord *a, MapSnatch *b) {
         s48.mUnk_28 = 1;
         s48.mUnk_2c = 0;
         s48.mUnk_2a = 0;
-        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&s48, mUnk_1c);
+        Unk02003260A *o = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&s48, mUnk_1c);
         o->mUnk_418 |= 0x80000;
         o->mUnk_418 |= 0x200000;
         o->mUnk_418 |= 2;
@@ -9435,7 +9436,7 @@ void Unk020fb90c::func_ov002_020fc814() {
                     } else {
                         o = 0;
                     }
-                    s32 y = func_02003810(gCharacterMgr, o);
+                    s32 y = FindOrAddCharacterHandle(gCharacterMgr, o);
                     data_020f4754->mPokemonId1 = func_020076f8(&mUnk_44c);
                     ShowCharacterMessage(1, y, 0x012e0041);
                 } else if (mUnk_00->mUnk_b998 == 0) {
@@ -10659,7 +10660,7 @@ void UnkStruct_020fae10::func_ov002_020faa4c() {
         p = mUnk_04;
         p->mUnk_1a1c = 2;
         p->mUnk_1a20 = 20;
-        data_020f4724->mUnk_0b4.mUnk_130 = 1;
+        data_020f4724->mUnk_0b4.mSlideState = HP_GAUGE_SLIDE_OUT;
         if (data_020f4724->mUnk_208.mUnk_60 != -1) {
             data_020f4724->mUnk_208.mUnk_61 = 3;
         }
@@ -10793,7 +10794,7 @@ ModeField::TPTargetHpgauge::TPTargetHpgauge() {
 ModeField::TPTargetHpgauge::~TPTargetHpgauge() {}
 
 s32 ModeField::TPTargetHpgauge::func_v4(s32 a, s32 b) {
-    return func_02062d28(&data_020f4724->mUnk_0b4, a, b);
+    return IsPointOnHpGaugeDisk(&data_020f4724->mUnk_0b4, a, b);
 }
 
 s32 ModeField::TPTargetHpgauge::func_v70(s32 a, s32 b) {

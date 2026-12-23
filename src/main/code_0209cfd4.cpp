@@ -27,7 +27,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
     Unk02003260E e;
     switch (mUnk_34[mStackTop--]) {
         case 0: {
-            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 if (o->vfunc_08() == 1 || o->vfunc_08() == 2) {
                     ((UnkStruct_02007bc4 *) o)->func_02008308(0);
@@ -41,22 +41,22 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             UnkStruct_02007bc4 *q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
             v = GetMapPointPosition(gScriptMgr, x);
             q->vfunc_128(&v);
-            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, q);
+            mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, q);
             break;
         }
         case 2: {
             s32 x = mUnk_34[mStackTop--];
             u32 y = mUnk_34[mStackTop--];
             CharacterMgr *g = gCharacterMgr;
-            Unk02003260A *o = func_02003758(g, func_02003568(g, y));
+            Unk02003260A *o = FindCharacter(g, FindKind2Character(g, y));
             if (o == 0) {
                 v = GetMapPointPosition(gScriptMgr, x);
-                o = func_02003758(gCharacterMgr, func_02003674(gCharacterMgr, y, &v));
+                o = FindCharacter(gCharacterMgr, SpawnKind2Character(gCharacterMgr, y, &v));
                 func_02002e00(gCharacterMgr, o);
             }
             v = GetMapPointPosition(gScriptMgr, x);
             o->vfunc_128(&v);
-            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, o);
+            mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, o);
             break;
         }
         case 3: {
@@ -134,7 +134,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 13: {
-            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 MoveMemberToIndex(&gGameData->mParties[mPartyIndex], o, mUnk_34[mStackTop--]);
             }
@@ -159,13 +159,13 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             d.mUnk_2c = -1;
             d.mUnk_18 = v;
             d.mUnk_24 = 0;
-            Unk02003260A *o = (Unk02003260A *) new (func_020038b0(gCharacterMgr))
+            Unk02003260A *o = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr))
                 Player((Unk02003260D *) &d, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8);
-            mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, o);
+            mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, o);
             break;
         }
         case 16: {
-            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 ((UnkStruct_02007bc4 *) o)->func_02008364(o->vfunc_130(), 0, 0);
             }
@@ -173,9 +173,9 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 17: {
-            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
-                ((UnkStruct_02007bc4 *) o)->func_02008618(func_02003758(gCharacterMgr, mUnk_34[mStackTop--]));
+                ((UnkStruct_02007bc4 *) o)->func_02008618(FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]));
             }
             mUnk_34[++mStackTop] = 0;
             break;
@@ -206,7 +206,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
         case 22: {
             s32 x = mUnk_34[mStackTop--];
             if (x != -1) {
-                Unk02003260A *o = func_02003758(gCharacterMgr, x);
+                Unk02003260A *o = FindCharacter(gCharacterMgr, x);
                 if (o != 0) {
                     if (mUnk_34[mStackTop--] != 0) {
                         o->mUnk_2bf = o->mUnk_2bf | COLLISION_FLAG_SOLID;
@@ -221,7 +221,7 @@ s32 ScriptThread::func_0209cfd4(s32 b) {
             break;
         }
         case 23: {
-            Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+            Unk02003260A *o = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
             if (o != 0) {
                 ((UnkStruct_02007bc4 *) o)->func_02008298(mUnk_34[mStackTop--] != 0 ? 1 : 0);
             } else {

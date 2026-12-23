@@ -89,35 +89,35 @@ extern "C" void WriteShiftedBgOffset(s32 layer, s32 shiftX, s32 shiftY) {
     u32 x, y;
     switch (layer) {
         case 0:
-            func_02066960(&x, &y);
+            GetMainBg0Offset(&x, &y);
             reg_G2_BG0OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
         case 1:
-            func_0206691c(&x, &y);
+            GetMainBg1Offset(&x, &y);
             reg_G2_BG1OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
         case 2:
-            func_020668d8(&x, &y);
+            GetMainBg2Offset(&x, &y);
             reg_G2_BG2OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
         case 3:
-            func_02066894(&x, &y);
+            GetMainBg3Offset(&x, &y);
             reg_G2_BG3OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
         case 4:
-            func_02066850(&x, &y);
+            GetSubBg0Offset(&x, &y);
             reg_G2S_DB_BG0OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
         case 5:
-            func_0206680c(&x, &y);
+            GetSubBg1Offset(&x, &y);
             reg_G2S_DB_BG1OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
         case 6:
-            func_020667c8(&x, &y);
+            GetSubBg2Offset(&x, &y);
             reg_G2S_DB_BG2OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
         case 7:
-            func_02066784(&x, &y);
+            GetSubBg3Offset(&x, &y);
             reg_G2S_DB_BG3OFS = ((x + shiftX) & 0x1ff) | (((y + shiftY) << 16) & 0x1ff0000);
             break;
     }

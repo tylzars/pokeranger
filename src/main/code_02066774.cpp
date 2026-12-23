@@ -33,153 +33,153 @@ inline Billboard::~Billboard() {
 }
 
 EffectBase::EffectBase(char *b) {
-    func_020669a4(this);
-    func_02066aa8(this, b);
+    InitEffectBase(this);
+    LoadEffectBaseFile(this, b);
 }
 
 EffectBase::EffectBase(const void *b, s32 c) {
-    func_020669a4(this);
+    InitEffectBase(this);
     CachedDataFileRef *n = (CachedDataFileRef *) ::operator new(4);
-    if (n != 0) {
+    if (n != NULL) {
         n = CreateEmptyDataFileRef(n, b, c);
     }
-    mUnk_2b0 = n;
+    mDataFileRef = n;
 }
 
 EffectBase::EffectBase() {
-    func_020669a4(this);
+    InitEffectBase(this);
 }
 
 EffectBase::~EffectBase() {
-    CachedDataFileRef *p = mUnk_2b0;
-    if (p != 0) {
-        if (p != 0) {
+    CachedDataFileRef *p = mDataFileRef;
+    if (p != NULL) {
+        if (p != NULL) {
             ReleaseDataFileRef(p);
             ::operator delete(p);
         }
     }
 }
 
-void func_02066aa8(EffectBase *a, char *b) {
-    CachedDataFileRef *p = a->mUnk_2b0;
-    if (p != 0) {
-        CachedDataFile *q = p->mFile;
+void LoadEffectBaseFile(EffectBase *effect, char *path) {
+    CachedDataFileRef *ref = effect->mDataFileRef;
+    if (ref != NULL) {
+        CachedDataFile *file = ref->mFile;
         GetDataFileCache();
-        s32 f = q != 0 && (q->mFlags & 1) != 0;
-        if (f != 0) {
-            CachedDataFile *r = a->mUnk_2b0->mFile;
+        BOOL flagSet = file != NULL && (file->mFlags & 1) != 0;
+        if (flagSet != FALSE) {
+            CachedDataFile *reloadFile = effect->mDataFileRef->mFile;
             GetDataFileCache();
-            if (r == 0) {
+            if (reloadFile == NULL) {
                 return;
             }
-            ReloadDataFile(r, b);
+            ReloadDataFile(reloadFile, path);
             return;
         }
-        CachedDataFileRef *t = a->mUnk_2b0;
-        if (t != 0) {
-            ReleaseDataFileRef(t);
-            ::operator delete(t);
+        CachedDataFileRef *oldRef = effect->mDataFileRef;
+        if (oldRef != NULL) {
+            ReleaseDataFileRef(oldRef);
+            ::operator delete(oldRef);
         }
     }
-    CachedDataFileRef *n = (CachedDataFileRef *) ::operator new(4);
-    if (n != 0) {
-        n = LoadDataFileRef(n, b);
+    CachedDataFileRef *newRef = (CachedDataFileRef *) ::operator new(4);
+    if (newRef != NULL) {
+        newRef = LoadDataFileRef(newRef, path);
     }
-    a->mUnk_2b0 = n;
+    effect->mDataFileRef = newRef;
 }
 
-Unk02007048B *func_02066a98(EffectBase *a, char *b) {
-    return (Unk02007048B *) FindDataFileRefEntry(a->mUnk_2b0, b);
+Unk02007048B *FindEffectBaseEntry(EffectBase *effect, char *name) {
+    return (Unk02007048B *) FindDataFileRefEntry(effect->mDataFileRef, name);
 }
 
-Unk02007048B *func_02066a88(EffectBase *a, s32 b) {
-    return (Unk02007048B *) GetDataFileRefEntryByIndex(a->mUnk_2b0, b);
+Unk02007048B *GetEffectBaseEntry(EffectBase *effect, s32 index) {
+    return (Unk02007048B *) GetDataFileRefEntryByIndex(effect->mDataFileRef, index);
 }
 
-void func_02066a68(EffectBase *a) {
-    if (a->mUnk_2b5 != 0) {
-        AdvanceBillboardAnim(a);
+void AdvanceEffectBase(EffectBase *effect) {
+    if (effect->mAlpha != 0) {
+        AdvanceBillboardAnim(effect);
     }
 }
 
 enum Unk020669e0A {};
 
-static inline void func_020669e0_inline(Unk020669e0A x, Unk020669e0A y) {
-    reg_G3_POLYGON_ATTR = (x << 24) | 0xc0 | (y << 16);
+static inline void SetEffectPolygonAttr(Unk020669e0A polygonId, Unk020669e0A alpha) {
+    reg_G3_POLYGON_ATTR = (polygonId << 24) | 0xc0 | (alpha << 16);
 }
 
-void func_020669e0(EffectBase *a) {
-    if (a->mUnk_2b5 != 0) {
+void DrawEffectBase(EffectBase *effect) {
+    if (effect->mAlpha != 0) {
         reg_G3_DIF_AMB = 0x7fffffff;
         reg_G3_SPE_EMI = 0x7fff;
-        func_020669e0_inline((Unk020669e0A) a->mUnk_2b4, (Unk020669e0A) a->mUnk_2b5);
+        SetEffectPolygonAttr((Unk020669e0A) effect->mPolygonId, (Unk020669e0A) effect->mAlpha);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-        a->Draw();
+        effect->Draw();
     }
 }
 
-void func_020669d8(EffectBase *a, s32 b) {
-    a->mUnk_2b4 = b;
+void SetEffectBasePolygonId(EffectBase *effect, s32 polygonId) {
+    effect->mPolygonId = polygonId;
 }
 
-void func_020669d0(EffectBase *a, s32 b) {
-    a->mUnk_2b5 = b;
+void SetEffectBaseAlpha(EffectBase *effect, s32 alpha) {
+    effect->mAlpha = alpha;
 }
 
-s8 func_020669c4(EffectBase *a) {
-    return a->mUnk_2b4;
+s8 GetEffectBasePolygonId(EffectBase *effect) {
+    return effect->mPolygonId;
 }
 
-u8 func_020669bc(EffectBase *a) {
-    return a->mUnk_2b5;
+u8 GetEffectBaseAlpha(EffectBase *effect) {
+    return effect->mAlpha;
 }
 
-void func_020669a4(EffectBase *a) {
-    a->mUnk_2b0 = 0;
-    a->mUnk_2b5 = 30;
-    a->mUnk_2b4 = 0;
+void InitEffectBase(EffectBase *effect) {
+    effect->mDataFileRef = NULL;
+    effect->mAlpha = 30;
+    effect->mPolygonId = 0;
 }
 
-void func_02066960(u32 *a, u32 *b) {
-    *a = reg_G2_BG0OFS & 0x1ff;
-    *b = (reg_G2_BG0OFS & 0x1ff0000) >> 16;
+void GetMainBg0Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG0OFS & 0x1ff;
+    *outY = (reg_G2_BG0OFS & 0x1ff0000) >> 16;
 }
 
-void func_0206691c(u32 *a, u32 *b) {
-    *a = reg_G2_BG1OFS & 0x1ff;
-    *b = (reg_G2_BG1OFS & 0x1ff0000) >> 16;
+void GetMainBg1Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG1OFS & 0x1ff;
+    *outY = (reg_G2_BG1OFS & 0x1ff0000) >> 16;
 }
 
-void func_020668d8(u32 *a, u32 *b) {
-    *a = reg_G2_BG2OFS & 0x1ff;
-    *b = (reg_G2_BG2OFS & 0x1ff0000) >> 16;
+void GetMainBg2Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG2OFS & 0x1ff;
+    *outY = (reg_G2_BG2OFS & 0x1ff0000) >> 16;
 }
 
-void func_02066894(u32 *a, u32 *b) {
-    *a = reg_G2_BG3OFS & 0x1ff;
-    *b = (reg_G2_BG3OFS & 0x1ff0000) >> 16;
+void GetMainBg3Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG3OFS & 0x1ff;
+    *outY = (reg_G2_BG3OFS & 0x1ff0000) >> 16;
 }
 
-void func_02066850(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG0OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG0OFS & 0x1ff0000) >> 16;
+void GetSubBg0Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG0OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG0OFS & 0x1ff0000) >> 16;
 }
 
-void func_0206680c(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG1OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG1OFS & 0x1ff0000) >> 16;
+void GetSubBg1Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG1OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG1OFS & 0x1ff0000) >> 16;
 }
 
-void func_020667c8(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG2OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG2OFS & 0x1ff0000) >> 16;
+void GetSubBg2Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG2OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG2OFS & 0x1ff0000) >> 16;
 }
 
-void func_02066784(u32 *a, u32 *b) {
-    *a = reg_G2S_DB_BG3OFS & 0x1ff;
-    *b = (reg_G2S_DB_BG3OFS & 0x1ff0000) >> 16;
+void GetSubBg3Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG3OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG3OFS & 0x1ff0000) >> 16;
 }
 
-s32 func_02066774() {
+s32 GetMainBgMode() {
     return reg_GX_DISPCNT & 7;
 }

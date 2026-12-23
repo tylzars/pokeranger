@@ -29,7 +29,7 @@ Character::~Character() {
     }
     func_02002e6c(gCharacterMgr, (Unk02003260A *) this);
     RemoveCharacterScript(gCharacterMgr, (Unk02003260A *) this);
-    func_020039e0(gCharacterMgr, (Unk02003260A *) this);
-    func_02003a20(gCharacterMgr, (Unk02003260A *) this);
+    UnlinkCharacter(gCharacterMgr, (Unk02003260A *) this);
+    AddFreeCharacter(gCharacterMgr, (Unk02003260A *) this);
     ReleaseDataFileRef((CachedDataFileRef *) &mUnk_45c);
 }

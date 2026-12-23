@@ -720,7 +720,7 @@ class Unk020519ccF;
 class Unk020519ccG;
 class Unk020519ccH;
 class Unk020519ccK;
-struct Unk02063384;
+struct InfoHpGauge;
 struct Unk020f18b4;
 struct MenuMgr;
 struct StreamSound;

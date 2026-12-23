@@ -60,7 +60,7 @@ MessageWindow *SetupMessageWindow(u8 kind) {
 }
 
 MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId) {
-    Unk02003260A *speaker = func_02003758(gCharacterMgr, speakerId);
+    Unk02003260A *speaker = FindCharacter(gCharacterMgr, speakerId);
     MessageWindow *window = SetupMessageWindow(kind);
     if (speaker != NULL) {
         if (speaker->vfunc_08() == 3 || speaker->vfunc_08() == 4) {

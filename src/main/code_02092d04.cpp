@@ -176,7 +176,7 @@ void Yakumono::func_020023b8() {
                 s.mUnk_04.z = s.mUnk_04.z + (mCommandRunner.mOffsetZ << 9);
                 s.mUnk_10 = mSpawnMapId;
                 s.mUnk_12 = mSpawnId;
-                newYakumono = ::new (func_020038b0(gCharacterMgr)) Yakumono(&s, MapAccess::mUnk_00);
+                newYakumono = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&s, MapAccess::mUnk_00);
                 if (mCommandRunner.mCarriedCommands != 0) {
                     TryStartYakumonoCommands(newYakumono, 1, mCommandRunner.mCarriedCommands);
                 }
@@ -230,7 +230,8 @@ void Yakumono::func_020023b8() {
                     v3.mUnk_28 = 1;
                     v3.mUnk_2c = 0;
                     v3.mUnk_2a = 0;
-                    newPokemon = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&v3, MapAccess::mUnk_00);
+                    newPokemon =
+                        (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&v3, MapAccess::mUnk_00);
                     if (IsSelfSpawning(this)) {
                         ((Pokemon *) newPokemon)->SetState42();
                     } else if (mUnk_5d4[i].mUnk_1a == 1) {

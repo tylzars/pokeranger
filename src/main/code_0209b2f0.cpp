@@ -201,7 +201,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             s32 textFile = mUnk_34[mStackTop--];
             s32 speakerId = mUnk_34[mStackTop--];
             if (isWaiting == 0) {
-                Unk02003260A *speaker = func_02003758(gCharacterMgr, speakerId);
+                Unk02003260A *speaker = FindCharacter(gCharacterMgr, speakerId);
                 if (speaker != NULL) {
                     speaker->mUnk_418 &= 0xfffffc1f;
                     speaker->mUnk_418 |= 0x100;
@@ -254,7 +254,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
         case 4: {
             s32 x = mUnk_34[mStackTop--];
             UnkStruct_020f18c8 *modeMgr = data_020f18c8;
-            modeMgr->vfunc_103(func_02003758(gCharacterMgr, x));
+            modeMgr->vfunc_103(FindCharacter(gCharacterMgr, x));
             break;
         }
         case 5: {
@@ -392,7 +392,7 @@ s32 ScriptThread::ScriptStartMoveToMapPoint(s32) {
     s32 height = mUnk_34[mStackTop--];
     s32 callCount = mUnk_34[mStackTop--];
     s32 pointId = mUnk_34[mStackTop--];
-    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Unk02003260A *character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
     Vec3 position;
     position = GetMapPointPosition(gScriptMgr, pointId);
     position.y = height << 9;
@@ -569,16 +569,16 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         request.mUnk_28 = mPartyIndex;
         request.mUnk_2a = 0;
         Unk02003260A *character =
-            (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&request, leader->mUnk_2f8);
+            (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mUnk_2f8);
         func_02002e00(gCharacterMgr, character);
-        mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
+        mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
         character->mUnk_418 |= 0x80000;
         character->mUnk_478 = 0;
         return 3;
     }
     Unk02003260A *character;
     if (command <= 8) {
-        character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+        character = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--]);
         if (character == NULL) {
             mUnk_34[++mStackTop] = 0;
             return 3;
@@ -624,9 +624,9 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 if (character != NULL) {
                     character->vfunc_04();
                 }
-                character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&request, leader->mUnk_2f8);
+                character = (Unk02003260A *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&request, leader->mUnk_2f8);
                 func_02002e00(gCharacterMgr, character);
-                mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
+                mUnk_34[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, character);
                 character->mUnk_418 |= 0x80000;
                 character->mUnk_478 = oldValue;
                 if (request.mUnk_26 != -1) {
@@ -679,11 +679,11 @@ s32 ScriptThread::ScriptPushMidpoint(s32) {
     mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04;
     switch (command) {
         case 0: {
-            Vec3 *firstPosition = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
+            Vec3 *firstPosition = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
             basePosition.x = firstPosition->x;
             basePosition.y = firstPosition->y;
             basePosition.z = firstPosition->z;
-            Vec3 *secondPosition = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
+            Vec3 *secondPosition = FindCharacter(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
             s32 x = (secondPosition->x - basePosition.x) / 2;
             s32 z = (secondPosition->z - basePosition.z) / 2;
             mUnk_34[++mStackTop] = PushMapPointAtPosition(gScriptMgr, basePosition, x >> 9, z >> 9, mapId, mUnk_34[74]);
@@ -708,7 +708,7 @@ s32 ScriptThread::ScriptPushMidpoint(s32) {
 BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId) {
     s32 i;
     if (characterId != -1) {
-        if (func_02003758(gCharacterMgr, characterId) != NULL) {
+        if (FindCharacter(gCharacterMgr, characterId) != NULL) {
             for (i = 0; i < 8; i++) {
                 s32 entry = mgr->mPokemonEntries[i];
                 if (characterId == entry) {
@@ -812,7 +812,7 @@ void func_0209b7a8(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
     for (i = 0; i < entryCount; i++) {
         s32 entry = mgr->mPokemonEntries[i];
         if ((entry & 0xff000000) == 0) {
-            Unk02003260A *character = func_02003758(gCharacterMgr, entry);
+            Unk02003260A *character = FindCharacter(gCharacterMgr, entry);
             request.mPokemon.mUnk_00[i].mUnk_00 = character->vfunc_10();
             request.mPokemon.mUnk_00[i].mUnk_09 = 1;
             SetCharacterHandle(&request.mPokemon.mUnk_00[i].mUnk_0c, character);

@@ -719,9 +719,10 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const Unk0205d34cA *entries
     }
     mEntryCount = count;
     mEntries = entries;
-    mEntryHandles = (CharacterHandle *) __cxa_vec_new(mEntryCount, 8, 0, (void (*)(void *)) func_02003ca0, NULL);
+    mEntryHandles =
+        (CharacterHandle *) __cxa_vec_new(mEntryCount, 8, 0, (void (*)(void *)) ConstructCharacterHandle, NULL);
     for (i = 0; i < mEntryCount; i++) {
-        SetCharacterHandle(&mEntryHandles[i], func_02003758(gCharacterMgr, mEntries[i].mUnk_00));
+        SetCharacterHandle(&mEntryHandles[i], FindCharacter(gCharacterMgr, mEntries[i].mUnk_00));
     }
     for (i = 0; i < 9; i++) {
         mFires[i].mUnk_04 = gDragonFireTimingTable[i].mStartDelayFrameCount;
@@ -1168,7 +1169,7 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
         objectData->mYakumonoId = yakumonoId;
     }
     delete object;
-    created = ::new (func_020038b0(gCharacterMgr)) Yakumono(&spawn, mMap);
+    created = ::new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, mMap);
     created->mUnk_478 = characterId;
     SetSpawnSlotCharacter(spawnMgr, (Unk02003260A *) created, spawn.mUnk_12);
     return created;
@@ -1487,7 +1488,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mUnk_28 = 1;
         spawn.mUnk_2c = 0;
         spawn.mUnk_2a = 0;
-        laplace = (Pokemon *) new (func_020038b0(gCharacterMgr)) Pokemon(&spawn, map);
+        laplace = (Pokemon *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, map);
     } else {
         laplace->func_02002474(position);
     }
@@ -1515,7 +1516,7 @@ Pokemon *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     spawn.mUnk_04.z = position->z;
     spawn.mUnk_10 = 0;
     spawn.mUnk_12 = -1;
-    object = (Pokemon *) new (func_020038b0(gCharacterMgr)) Yakumono(&spawn, map);
+    object = (Pokemon *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, map);
     object->mDisabled = TRUE;
     object->mCharacterFlags |= 0x80000;
     object->mCharacterFlags |= 0x200000;
