@@ -4,16 +4,16 @@ _ZN11ModeWarning5StateD0Ev kind:function(thumb,size=0x14) addr:0x020fa568 weak
 _ZN11ModeWarningD0Ev kind:function(thumb,size=0x88) addr:0x020fa57c
 _ZN11ModeWarningD1Ev kind:function(thumb,size=0x80) addr:0x020fa604
 _ZN11ModeWarningC1Ev kind:function(thumb,size=0x2f0) addr:0x020fa684
-_ZN6State0D1Ev kind:function(thumb,size=0x14) addr:0x020fa974
-_ZN6State0D0Ev kind:function(thumb,size=0x1c) addr:0x020fa988
-_ZN6State1D1Ev kind:function(thumb,size=0x14) addr:0x020fa9a4
-_ZN6State1D0Ev kind:function(thumb,size=0x1c) addr:0x020fa9b8
-_ZN6State2D1Ev kind:function(thumb,size=0x14) addr:0x020fa9d4
-_ZN6State2D0Ev kind:function(thumb,size=0x1c) addr:0x020fa9e8
-_ZN11ModeWarning5StateD1Ev kind:function(thumb,size=0xc) addr:0x020faa04
-_ZN6State07func_v2Ev kind:function(thumb,size=0x78) addr:0x020faa10
-_ZN6State17func_v2Ev kind:function(thumb,size=0x8c) addr:0x020faa88
-_ZN6State27func_v2Ev kind:function(thumb,size=0x44) addr:0x020fab14
+_ZN6State0D1Ev kind:function(thumb,size=0x14) addr:0x020fa974 weak
+_ZN6State0D0Ev kind:function(thumb,size=0x1c) addr:0x020fa988 weak
+_ZN6State1D1Ev kind:function(thumb,size=0x14) addr:0x020fa9a4 weak
+_ZN6State1D0Ev kind:function(thumb,size=0x1c) addr:0x020fa9b8 weak
+_ZN6State2D1Ev kind:function(thumb,size=0x14) addr:0x020fa9d4 weak
+_ZN6State2D0Ev kind:function(thumb,size=0x1c) addr:0x020fa9e8 weak
+_ZN11ModeWarning5StateD1Ev kind:function(thumb,size=0xc) addr:0x020faa04 weak
+_ZN6State07func_v2Ev kind:function(thumb,size=0x78) addr:0x020faa10 weak
+_ZN6State17func_v2Ev kind:function(thumb,size=0x8c) addr:0x020faa88 weak
+_ZN6State27func_v2Ev kind:function(thumb,size=0x44) addr:0x020fab14 weak
 _ZN12Unk020af304BIhED2Ev kind:function(thumb,size=0x26) addr:0x020fab58 weak
 _ZN12Unk020af304BIhE7func_t6Ej kind:function(thumb,size=0x52) addr:0x020fab80 weak
 _ZN12Unk020af304BIhE7func_t5Ej12Unk020a9b4cG kind:function(thumb,size=0x2c) addr:0x020fabd4 weak
@@ -48,32 +48,32 @@ _Z19func_ov001_020feabci kind:function(thumb,size=0x18) addr:0x020feabc
 _Z19func_ov001_020fead4i kind:function(thumb,size=0x1c) addr:0x020fead4
 _Z13GetHighestBitj kind:function(arm,size=0xc) addr:0x020feaf0 local
 data_ov001_020feafc kind:data(any) addr:0x020feafc local
-@5833 kind:data(any) addr:0x020feb00 local
-@5853 kind:data(any) addr:0x020feb20 local
+@6455 kind:data(any) addr:0x020feb00 local
+@6475 kind:data(any) addr:0x020feb20 local
 data_ov001_020feb40 kind:data(any) addr:0x020feb40 local
 _ZTI11ModeWarning kind:data(any) addr:0x020febe0 weak
 _ZTS11ModeWarning kind:data(any) addr:0x020febec weak
 _ZTV11ModeWarning kind:data(any) addr:0x020febfc
 data_ov001_020fec04 kind:data(any) addr:0x020fec04
-@6087 kind:data(any) addr:0x020fede4 local
-@6088 kind:data(any) addr:0x020fedfc local
-@6089 kind:data(any) addr:0x020fee14 local
-_ZTV6State2 kind:data(any) addr:0x020fee2c
+@6686 kind:data(any) addr:0x020fede4 local
+@6687 kind:data(any) addr:0x020fedfc local
+@6688 kind:data(any) addr:0x020fee14 local
+_ZTV6State2 kind:data(any) addr:0x020fee2c weak
 data_ov001_020fee34 kind:data(any) addr:0x020fee34
-_ZTS6State2 kind:data(any) addr:0x020fee40
-_ZTI6State2 kind:data(any) addr:0x020fee48
-_ZTV6State1 kind:data(any) addr:0x020fee54
+_ZTS6State2 kind:data(any) addr:0x020fee40 weak
+_ZTI6State2 kind:data(any) addr:0x020fee48 weak
+_ZTV6State1 kind:data(any) addr:0x020fee54 weak
 data_ov001_020fee5c kind:data(any) addr:0x020fee5c
-_ZTS6State1 kind:data(any) addr:0x020fee68
-_ZTI6State1 kind:data(any) addr:0x020fee70
-_ZTV6State0 kind:data(any) addr:0x020fee7c
+_ZTS6State1 kind:data(any) addr:0x020fee68 weak
+_ZTI6State1 kind:data(any) addr:0x020fee70 weak
+_ZTV6State0 kind:data(any) addr:0x020fee7c weak
 data_ov001_020fee84 kind:data(any) addr:0x020fee84
-_ZTS6State0 kind:data(any) addr:0x020fee90
-_ZTI6State0 kind:data(any) addr:0x020fee98
-_ZTVN11ModeWarning5StateE kind:data(any) addr:0x020feea4
+_ZTS6State0 kind:data(any) addr:0x020fee90 weak
+_ZTI6State0 kind:data(any) addr:0x020fee98 weak
+_ZTVN11ModeWarning5StateE kind:data(any) addr:0x020feea4 weak
 data_ov001_020feeac kind:data(any) addr:0x020feeac
-_ZTSN11ModeWarning5StateE kind:data(any) addr:0x020feeb8
-_ZTIN11ModeWarning5StateE kind:data(any) addr:0x020feed0
+_ZTSN11ModeWarning5StateE kind:data(any) addr:0x020feeb8 weak
+_ZTIN11ModeWarning5StateE kind:data(any) addr:0x020feed0 weak
 _ZZN11Unk020af48cIhE14func_t8_inlineEjEs kind:data(any) addr:0x020feed8 weak
 data_ov001_020feef4 kind:data(any) addr:0x020feef4 local
 data_ov001_020feef8 kind:data(any) addr:0x020feef8 local

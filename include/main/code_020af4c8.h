@@ -19,7 +19,7 @@ template <class T> void Unk020af304B<T>::func_t6(u32 n) {
     if (n != 0) {
         func_t5(n, Unk020a9b4cG());
         Unk020a9b4cG();
-        func_020d342c(this->mUnk_00 + this->mUnk_04, 0, n * sizeof(T));
+        Unk020af48c<T>::func_t6_inline(this->mUnk_00 + this->mUnk_04, n);
         this->mUnk_04 += n;
     }
 }

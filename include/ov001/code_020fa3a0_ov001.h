@@ -22,3 +22,29 @@ public:
     virtual ~State() {}
     virtual s32 func_v2() = 0;
 };
+
+class State0 : public ModeWarning::State {
+public:
+    State0();
+    virtual s32 func_v2();
+
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+};
+
+class State1 : public ModeWarning::State {
+public:
+    State1();
+    virtual s32 func_v2();
+
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+};
+
+class State2 : public ModeWarning::State {
+public:
+    State2();
+    virtual s32 func_v2();
+
+    /* 04 */ u32 mUnk_04;
+};

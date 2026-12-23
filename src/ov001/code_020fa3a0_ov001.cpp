@@ -4,7 +4,7 @@
 #include "main/code_020a604c.h"
 #include "main/code_020346f0.h"
 #include "registers.h"
-#include "ov001/code_020fa974_ov001.h"
+#include "ov001/code_020fac00_ov001.h"
 #include "main/code_0201dba4.h"
 #include "main/code_0201f8d4.h"
 #include "main/code_0206fd84.h"
@@ -24,16 +24,68 @@
 #include "main/code_0201e754.h"
 #include "main/code_02047210.h"
 #include "main/code_020b27dc.h"
-#include "main/code_020af21c.h"
+#include "main/code_020af4c8.h"
 #include "main/code_02001418.h"
 #include "main/code_020b44a0.h"
 #include "code_020d2b04.h"
 #include "code_020d339c.h"
 #include "code_020d3544.h"
 #include "main/code_020d93b4.h"
+#include "main/code_020af21c.h"
 #include "main/code_020a5584.h"
 
-#pragma thumb on
+inline s32 State2::func_v2() {
+    mUnk_04++;
+    if (mUnk_04 == 270) {
+        StartMainScreenFadeToWhite(data_020f18c8, 30);
+        StartSubScreenFadeToWhite(data_020f18c8, 30);
+    }
+    return mUnk_04 > 300;
+}
+
+inline s32 State1::func_v2() {
+    if (mUnk_08 == 0) {
+        mUnk_04++;
+        if (mUnk_04 > 120 && ((mUnk_04 / 30) & 1)) {
+            reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 1;
+        } else {
+            reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x20;
+        }
+        if (mUnk_04 > 90 && (mUnk_04 > 0xe10 || data_020f1874->mUnk_10 != 0)) {
+            mUnk_08 = 1;
+            StartSubScreenFadeToWhite(data_020f18c8, 30);
+        }
+    } else {
+        mUnk_08++;
+        if (mUnk_08 > 30) {
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+
+inline s32 State0::func_v2() {
+    if (mUnk_08 == 0) {
+        mUnk_04++;
+        if ((mUnk_04 / 30) & 1) {
+            reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 1;
+        } else {
+            reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x20;
+        }
+        if (data_020f1874->mUnk_10 != 0) {
+            mUnk_08 = 1;
+            StartSubScreenFadeToWhite(data_020f18c8, 30);
+        }
+    } else {
+        mUnk_08++;
+        if (mUnk_08 > 30) {
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 inline State0::State0() : mUnk_04(0), mUnk_08(0) {
     VBlankIntrWait();
@@ -192,5 +244,3 @@ FactoryBase *ModeWarning::func_v118() {
 void ModeWarning::func_v119() {
     mUnk_34->func_ov001_020fac00();
 }
-
-#pragma thumb off

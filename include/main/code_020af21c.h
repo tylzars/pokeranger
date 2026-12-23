@@ -26,6 +26,9 @@ template <class T> struct Unk020af48c {
     static void func_020af21c_inline(T *a) {
         ::operator delete(a);
     }
+    static void func_t6_inline(T *a, u32 n) {
+        func_020d342c(a, 0, n * sizeof(T));
+    }
 };
 
 template <class T> inline const T &func_020af418_inline2(const T &a, const T &b) {
