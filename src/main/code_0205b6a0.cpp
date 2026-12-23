@@ -1488,7 +1488,7 @@ Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position) {
         spawn.mUnk_28 = 1;
         spawn.mUnk_2c = 0;
         spawn.mUnk_2a = 0;
-        laplace = (Pokemon *) new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, map);
+        laplace = new (TakeFreeCharacter(gCharacterMgr)) Pokemon(&spawn, map);
     } else {
         laplace->func_02002474(position);
     }
@@ -1507,16 +1507,16 @@ MapSpecialLaplace::MapSpecialLaplace(Map *a, s32 b) {
     }
 }
 
-Pokemon *SpawnZero1Yakumono(Map *map, Vec3 *position) {
+Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position) {
     Unk02040018R spawn;
-    Pokemon *object;
+    Yakumono *object;
     spawn.mUnk_00 = 0x59;
     spawn.mUnk_04.x = position->x;
     spawn.mUnk_04.y = position->y;
     spawn.mUnk_04.z = position->z;
     spawn.mUnk_10 = 0;
     spawn.mUnk_12 = -1;
-    object = (Pokemon *) new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, map);
+    object = new (TakeFreeCharacter(gCharacterMgr)) Yakumono(&spawn, map);
     object->mDisabled = TRUE;
     object->mCharacterFlags |= 0x80000;
     object->mCharacterFlags |= 0x200000;

@@ -26,7 +26,7 @@ class MapSpecial;
 struct MapArrows;
 struct Unk02003260A;
 class MapBg;
-struct Unk02096248F;
+struct BgAnimCommand;
 struct Unk02003260R;
 struct CharacterMgr;
 

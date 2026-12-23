@@ -45,10 +45,10 @@ extern "C" HitNormal GetHitNormal(MapColl *probe) {
     return (HitNormal &) normal;
 }
 
-static inline BOOL IsBgAnimAbsentOrHeld(Unk02096248F *command) {
+static inline BOOL IsBgAnimAbsentOrHeld(BgAnimCommand *command) {
     s32 idle = TRUE;
     if (command != NULL) {
-        if (command->mUnk_00 != 2) {
+        if (command->mOpcode != 2) {
             idle = FALSE;
         }
     }

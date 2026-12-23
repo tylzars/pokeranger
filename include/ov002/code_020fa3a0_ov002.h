@@ -406,7 +406,7 @@ struct Unk020fb90c {
     /* 07d */ u8 mUnk_7d;
     /* 07e */ u8 mUnk_7e;
     /* 07f */ u8 mUnk_7f;
-    /* 080 */ Unk02096248F *mUnk_80;
+    /* 080 */ BgAnimCommand *mUnk_80;
     /* 084 */ s16 mUnk_84;
     /* 086 */ s16 mUnk_86;
     union {

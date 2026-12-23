@@ -192,7 +192,7 @@ MapData::MapData(s32 mapId) {
             }
         }
     }
-    mUnk_035c = (s32) FindDataFileEntry(mUnk_0314, "anim_table");
+    mUnk_035c = (BgAnimCommand **) FindDataFileEntry(mUnk_0314, "anim_table");
     mUnk_0354 = FindDataFileEntry(mUnk_0314, "arrow_mapcoll");
     if (mUnk_0354 != NULL) {
         mUnk_0358 = *(s32 *) FindDataFileEntry(mUnk_0314, "arrow_mapcoll_max");

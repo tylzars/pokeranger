@@ -5,9 +5,7 @@
 
 struct RegionBlock;
 
-struct Unk02096248F {
-    /* 00 */ u16 mUnk_00;
-};
+struct BgAnimCommand;
 
 struct Unk02096248C {
     union {
@@ -30,7 +28,7 @@ struct Unk02096248C {
             /* 26 */ s16 mUnk_26;
             /* 28 */ s16 mUnk_28;
             /* 2a */ u8 pad_2a[0x2];
-            /* 2c */ s32 mUnk_2c;
+            /* 2c */ BgAnimCommand **mUnk_2c;
         };
         u32 mUnk_00x[12];
     };
@@ -72,8 +70,8 @@ struct Unk02096248E {
     /* 08 */ u32 mUnk_08;
     /* 0c */ Unk02096248D mUnk_0c;
     /* 20 */ Unk02096248H mUnk_20;
-    /* 30 */ Unk02096248F *mUnk_30;
-    /* 34 */ Unk02096248F *mUnk_34;
+    /* 30 */ BgAnimCommand *mUnk_30;
+    /* 34 */ BgAnimCommand *mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
 };

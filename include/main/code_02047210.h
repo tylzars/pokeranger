@@ -190,7 +190,11 @@ struct Unk020519ccJ {
     /* 02 */ s16 mUnk_02;
 };
 
-struct Unk02096248F;
+struct Unk020519ccI {
+    /* 00 */ Unk020519ccJ mUnk_00[5];
+};
+
+struct BgAnimCommand;
 
 struct Unk020519ccM {
     /* 00 */ s32 mUnk_00;
@@ -202,7 +206,7 @@ struct Unk020519ccM {
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ Unk02096248F *mUnk_10;
+    /* 10 */ BgAnimCommand *mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;
@@ -276,7 +280,7 @@ public:
     /* 0350 */ MapCollHeader *mUnk_0350;
     /* 0354 */ u8 *mUnk_0354;
     /* 0358 */ s32 mUnk_0358;
-    /* 035c */ s32 mUnk_035c;
+    /* 035c */ BgAnimCommand **mUnk_035c;
     /* 0360 */ s32 mUnk_0360;
     /* 0364 */ MapArrows *mUnk_0364;
 };
@@ -543,7 +547,7 @@ public:
     /* 1a3c */ u8 mUnk_1a3c;
     /* 1a3d */ u8 pad_1a3d[0x3];
     /* 1a40 */ HSN::FgmHandle mUnk_1a40;
-    /* 1a50 */ Unk020519ccJ mUnk_1a50[5];
+    /* 1a50 */ Unk020519ccI mUnk_1a50;
     /* 1a64 */ s32 mUnk_1a64;
     /* 1a68 */ Unk02003260P *mUnk_1a68;
     /* 1a6c */ s32 mUnk_1a6c;
@@ -960,8 +964,8 @@ void func_020503b4(Map *a, s32 b);
 
 struct Unk020dd9cc {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02[10];
-    /* 16 */ u16 mUnk_16[10];
+    /* 02 */ Unk020519ccI mUnk_02;
+    /* 16 */ Unk020519ccI mUnk_16;
 };
 
 s32 func_0204f568(s32 a);
@@ -982,19 +986,11 @@ void func_0204fbb4(Map *a, Unk0204fc00B *b);
 
 struct TerrainStepEffects;
 
-struct Unk0204fc68A {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08[4];
-};
-
 s32 func_0204fc68(Map *a, s32 b);
-u16 func_0204fca8(void *a, u32 b);
+u16 func_0204fca8(Map *a, u32 b);
 TerrainStepEffects func_0204fcc8(Map *a, s32 b);
 s32 func_0204fd08(Map *a, s32 b);
-Unk0204fc68A *func_0204fd28(void *a, u32 b);
+Unk02003260V *func_0204fd28(Map *a, u32 b);
 Vec3 func_0204fd64(Map *a);
 
 #include "main/code_02058450.h"

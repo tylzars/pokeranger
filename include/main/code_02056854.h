@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02096248F;
+struct BgAnimCommand;
 
 struct MapRecord {
     /* 00 */ char *mName;
@@ -18,5 +18,5 @@ struct MapRecord {
     /* 0f */ u8 mUnk_0f;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 pad_11[0x3];
-    /* 14 */ Unk02096248F *mUnk_14;
+    /* 14 */ BgAnimCommand *mUnk_14;
 };

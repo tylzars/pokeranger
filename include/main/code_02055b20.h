@@ -60,5 +60,5 @@ struct BgAnim {
 
 extern const Unk02096248D gEmptyBgAnimBounds;
 
-Unk02096248D ComputeBgAnimBounds(s32 scripts, s32 width, u32 tileBytes);
+Unk02096248D ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileBytes);
 s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset);

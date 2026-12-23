@@ -8210,7 +8210,7 @@ static inline Map *func_ov002_020feac0_inline(MapMgr *mapMgr, s32 b) {
 }
 
 static inline void func_ov002_020feac0_inline2(Unk020fb90c *a, s32 b, const char *c, const Vec3 &d, u8 e, u8 f,
-                                               Unk02096248F *g, u8 h) {
+                                               BgAnimCommand *g, u8 h) {
     a->mUnk_68 = b;
     func_020d59ac(a->mUnk_6c, c);
     a->mUnk_7d = e;

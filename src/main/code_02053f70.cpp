@@ -1,4 +1,5 @@
 #include "main/code_02053f70.h"
+#include "main/code_02055b20.h"
 #include "main/code_0201c9c4.h"
 #include "main/code_020b20e8.h"
 #include "main/code_02006e80.h"
@@ -444,10 +445,10 @@ s32 func_02054d9c(MapBg *a) {
 
 #pragma thumb off
 
-static inline s32 func_0205407c_inline(Unk02096248F *a) {
+static inline s32 func_0205407c_inline(BgAnimCommand *a) {
     s32 r = 1;
     if (a != 0) {
-        if (a->mUnk_00 != 2) {
+        if (a->mOpcode != 2) {
             r = 0;
         }
     }
@@ -817,7 +818,7 @@ void func_02054190(MapBg *a, u8 b) {
     }
 }
 
-s32 func_02054120(MapBg *a, Unk02096248F *b) {
+s32 func_02054120(MapBg *a, BgAnimCommand *b) {
     s32 i;
     for (i = 0; i < 16; i++) {
         if (func_0205407c_inline(a->mUnk_f8[i].mUnk_34)) {
@@ -831,9 +832,9 @@ s32 func_02054120(MapBg *a, Unk02096248F *b) {
 }
 
 s32 func_020540ec(MapBg *a, s32 b) {
-    Unk02096248F **t = (Unk02096248F **) a->mUnk_10.mUnk_2c;
+    BgAnimCommand **t = a->mUnk_10.mUnk_2c;
     if (t != 0) {
-        Unk02096248F *p = t[b];
+        BgAnimCommand *p = t[b];
         if (p != 0) {
             return func_02054120(a, p);
         }
@@ -841,7 +842,7 @@ s32 func_020540ec(MapBg *a, s32 b) {
     return -1;
 }
 
-void func_0205407c(MapBg *a, Unk02096248F *b) {
+void func_0205407c(MapBg *a, BgAnimCommand *b) {
     s32 i;
     for (i = 0; i < 16; i++) {
         if (!func_0205407c_inline(a->mUnk_f8[i].mUnk_34)) {
@@ -854,7 +855,7 @@ void func_0205407c(MapBg *a, Unk02096248F *b) {
     }
 }
 
-void func_02054070(MapBg *a, Unk02096248F *b) {
+void func_02054070(MapBg *a, BgAnimCommand *b) {
     func_02054120(a, b);
 }
 

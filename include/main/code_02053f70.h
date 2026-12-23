@@ -5,7 +5,7 @@
 #include "main/code_02096248.h"
 #include "main/code_02055b20.h"
 
-struct Unk02096248F;
+struct BgAnimCommand;
 class MapBg;
 
 typedef struct Unk020f44ccA {
@@ -42,10 +42,10 @@ union Unk02053f70D {
     /* 00 */ Unk02053f70C mUnk_00C;
 };
 
-void func_02054070(MapBg *a, Unk02096248F *b);
-void func_0205407c(MapBg *a, Unk02096248F *b);
+void func_02054070(MapBg *a, BgAnimCommand *b);
+void func_0205407c(MapBg *a, BgAnimCommand *b);
 s32 func_020540ec(MapBg *a, s32 b);
-s32 func_02054120(MapBg *a, Unk02096248F *b);
+s32 func_02054120(MapBg *a, BgAnimCommand *b);
 void func_02054190(MapBg *a, u8 b);
 void func_020541b8(MapBg *a, u16 b);
 void func_020541e0(MapBg *a);

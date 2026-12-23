@@ -186,9 +186,9 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
 }
 
 // Color range of the rotate commands and tile rectangle of the copy commands, over scripts 1 onward.
-Unk02096248D ComputeBgAnimBounds(s32 scripts, s32 width, u32 tileBytes) {
+Unk02096248D ComputeBgAnimBounds(BgAnimCommand **scripts, s32 width, u32 tileBytes) {
     Unk02096248D bounds = gEmptyBgAnimBounds;
-    BgAnimCommand **list = (BgAnimCommand **) scripts;
+    BgAnimCommand **list = scripts;
     s32 i;
     BgAnimCommand *command;
     if (list != NULL) {

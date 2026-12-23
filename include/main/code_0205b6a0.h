@@ -267,7 +267,7 @@ struct DragonFireTiming {
     /* 08 */ u16 mState4FrameCount;
 };
 
-Pokemon *SpawnZero1Yakumono(Map *map, Vec3 *position);
+Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position);
 Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position);
 
 struct SunlightSpot {
