@@ -1,45 +1,1567 @@
-#include "main/code_020346f0.h"
 #include "main/code_020a604c.h"
-#include "main/code_020a5c54.h"
-#include "main/code_020a6d18.h"
 #include "main/code_020a8bb4.h"
-#include "main/code_020a86a0.h"
-#include "main/code_020a7f7c.h"
+#include "main/code_020a6d18.h"
+#include "main/code_02006e80.h"
+#include "main/code_02001650.h"
+#include "main/code_02047210.h"
+#include "main/code_020148d4.h"
+#include "main/code_02002e00.h"
+#include "main/code_02002e6c.h"
+#include "main/code_02007818.h"
+#include "main/code_02048acc.h"
+#include "main/code_02066774.h"
+#include "main/code_02066e28.h"
+#include "main/code_0204307c.h"
+#include "main/code_0206fd84.h"
+#include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
-#include "main/code_020b7ccc.h"
-#include "main/code_020b2bd4.h"
+#include "main/code_020b46d8.h"
+#include "main/code_020b4f84.h"
+#include "main/code_020b4fb0.h"
+#include "main/code_020b5148.h"
+#include "main/code_02007010.h"
+#include "main/code_020070c8.h"
+#include "main/code_020b2bfc.h"
+#include "main/code_020b132c.h"
+#include "main/code_020a7f7c.h"
+#include "code_020c7d94.h"
+#include "file_archive_access_7.h"
+#include "main/code_020147d4.h"
+#include "main/code_0201dba4.h"
+#include "main/code_02001afc.h"
 #include "main/code_020b44a0.h"
+#include "main/code_020a86a0.h"
+#include "main/code_02098a3c.h"
+#include "main/code_0209abc0.h"
+#include "main/code_020a7828.h"
+#include "main/code_020a8684.h"
+#include "main/code_020b2bb8.h"
+#include "main/code_01ff8000.h"
+#include "main/code_02007bc4.h"
+#include "main/code_020b7ce0.h"
+#include "main/code_020b2bd4.h"
+#include "main/code_02003260G.h"
+#include "main/code_0201b854.h"
+#include "main/code_02092d04.h"
+#include "main/code_0209b0fc.h"
+#include "main/code_0202c42c.h"
+#include "main/code_020935ec.h"
+#include "main/code_0209b2f0.h"
+#include "main/code_0203f27c.h"
+#include "main/code_020346f0.h"
+#include "main/code_020a5c54.h"
+#include "main/code_020b7ccc.h"
 #include "main/code_020071b0.h"
 #include "main/code_0201a3d8.h"
 #include "main/code_0201f8d4.h"
 #include "main/code_0205f778.h"
 #include "main/code_020621d8.h"
-#include "main/code_02066774.h"
-#include "main/code_02066e28.h"
-#include "main/code_0206fd84.h"
-#include "main/code_0209abc0.h"
 #include "main/code_02053f40.h"
 #include "code_020cbe2c.h"
 #include "code_020be510.h"
 #include "code_020bfaf0.h"
-#include "file_archive_access_7.h"
 #include "main/code_02040018.h"
-#include "main/code_02047210.h"
-#include "main/code_02092d04.h"
 #include "main/code_02097f4c.h"
-#include "main/code_0209b0fc.h"
-#include "main/code_02007bc4.h"
 #include "main/code_02097e70.h"
-#include "main/code_02098a3c.h"
-#include "main/code_0209b2f0.h"
-#include "main/code_020148d4.h"
-#include "main/code_020147d4.h"
-#include "main/code_0201dba4.h"
-#include "main/code_020b7ce0.h"
-#include "main/code_020a7828.h"
-#include "main/code_0202c42c.h"
 
-#pragma thumb on
+inline DemoArrow::DemoArrow() : EffectBase("demo/arrow.dat") {
+    Vec3 position;
+    mStandDesc = FindEffectBaseEntry(this, "standObjDesc");
+    SetBillboardDataAndRestart(*this, mStandDesc);
+    SetVec(&position, 0, 0, 0x800);
+    SetBillboardPosition(*this, position);
+    SetEffectBasePolygonId(this, 21);
+}
+
+inline DemoArrow::~DemoArrow() {}
+
+void InitTrialFields(Trial *trial) {
+    Vec3 scale;
+    s32 i;
+    trial->mRandom.mValue = (s32) OS_GetTick() | 1;
+    trial->mRandom.mSeed = trial->mRandom.mValue;
+    trial->mPlayerIndex = 0;
+    trial->mTrialId = 0;
+    trial->mMap = NULL;
+    trial->mHasMap = FALSE;
+    trial->mKeepsBestResults = FALSE;
+    trial->mUnk_2f5 = 0;
+    trial->mSoundSeqId = 0xffff0000;
+    trial->mUseDemoPen = FALSE;
+    trial->mUsedDemoPen = FALSE;
+    trial->mArrow.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
+    SetVec(&scale, 0x10000, 0x10000, 0x1000);
+    trial->mArrow.mScale.x = scale.x;
+    trial->mArrow.mScale.y = scale.y;
+    trial->mArrow.mScale.z = scale.z;
+    for (i = 0; i < 16; i++) {
+        trial->mConditions[i].mUsed = FALSE;
+    }
+    ClearRemovedRecords(trial);
+    trial->mSpawnCount = 0;
+    trial->mTrialCaptureCount = 0;
+    trial->mLastPickGroup = NULL;
+    trial->mSpawnGroup = NULL;
+    trial->mSpawnInterval = 0;
+    trial->mRemovedPerCut = 0;
+    trial->mIntervalCut = 0;
+    trial->mMinSpawnInterval = 0;
+    trial->mCapturedSinceCutCount = 0;
+    trial->mPendingHp = 0;
+    trial->mHpTimer = 0;
+    trial->mHpEffectOn = FALSE;
+    trial->mExtraGroup = NULL;
+    trial->mScore = 0;
+    trial->mStartHp = -1;
+    trial->mStartTime = -1;
+    trial->mPlayFrames = 0;
+    trial->mCaptureCount = 0;
+    trial->mUnk_2f6 = 0;
+    trial->mEnding = FALSE;
+    trial->mEndDone = FALSE;
+    trial->mMapActionRunning = FALSE;
+    trial->mStarted = FALSE;
+    trial->mSpawnLimit = 5;
+    trial->mQuitState = QUIT_STATE_NONE;
+    trial->mNextTrialId = 0;
+}
+
+// Saves the map manager's random value; a fixed-seed trial then reseeds it with a constant.
+Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
+    TrialCharacter *character = mCharacters;
+    do {
+        character->mRef.mCharacter = NULL;
+        character++;
+    } while (character != &mCharacters[8]);
+    InitTrialFields(this);
+    mTrialId = params->mTrialId;
+    mPlayerIndex = params->mPlayerIndex;
+    mUnk_2e6 = params->mUnk_08;
+    mUseEndEffect = params->mUseEndEffect;
+    if (params->mCarriesProgress != 0) {
+        mScore = params->mCarriedProgress.mScore;
+        mStartTime = params->mCarriedProgress.mStartTime;
+        mStartHp = params->mCarriedProgress.mStartHp;
+        mPlayFrames = params->mCarriedProgress.mPlayFrames;
+        mCaptureCount = params->mCarriedProgress.mCaptureCount;
+    }
+    EnumInt commandsIndex = (EnumInt) params->mTrialId;
+    mCommands = gTrialData->mTable[commandsIndex].mCommands;
+    EnumInt bestResultsIndex = (EnumInt) params->mTrialId;
+    mKeepsBestResults = gTrialData->mTable[bestResultsIndex].mKeepsBestResults != 0 ? 1 : 0;
+    EnumInt statsIndex = (EnumInt) params->mTrialId;
+    mKeepsStats = gTrialData->mTable[statsIndex].mKeepsStats != 0 ? 1 : 0;
+    mSavedMapSeed = gMapMgr->mRandom.mValue;
+    EnumInt fixedSeedIndex = (EnumInt) params->mTrialId;
+    if (gTrialData->mTable[fixedSeedIndex].mUseFixedSeed != 0) {
+        MapMgr *mapMgr = gMapMgr;
+        RandomState *random = &mapMgr->mRandom;
+        random->mValue = 15;
+        random->mSeed = random->mValue;
+    }
+    ResetTrial(this);
+}
+
+Trial::~Trial() {
+    MapMgr *mapMgr = gMapMgr;
+    RandomState *random;
+    RandomState *sameRandom;
+    random = &mapMgr->mRandom;
+    sameRandom = random;
+    random->mValue = mSavedMapSeed;
+    sameRandom->mSeed = random->mValue;
+    if (mMap != NULL) {
+        ReleaseLoadedMap(gMapMgr, mMap);
+    }
+    ResetTrial(this);
+    gModeMgr->StartScreenTelop(0, 0);
+    if (mUseDemoPen != 0) {
+        SetDemoPenEnabled(gInputMgr, FALSE);
+    }
+}
+
+// Put every pinned character back at its stored x and z.
+void UpdatePinnedCharacters(Trial *trial) {
+    s32 i;
+    for (i = 0; i < trial->mCharacterCount; i++) {
+        Character *character = trial->mCharacters[i].mRef.GetCharacter();
+        if (character != NULL && trial->mCharacters[i].mPinned != 0) {
+            Vec3 position = *character->GetPosition();
+            position.x = trial->mCharacters[i].mPinX;
+            position.z = trial->mCharacters[i].mPinZ;
+            character->SetPosition(&position);
+        }
+    }
+}
+
+void PinCharacter(Trial *trial, Map *map, s32 slot) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Character *character = entry->mRef.GetCharacter();
+    if (character != NULL) {
+        SetWaitControl(gCharacterMgr, character);
+        trial->mCharacters[slot - 1].mPinned = TRUE;
+        trial->mCharacters[slot - 1].mPinX = character->GetPosition()->x;
+        trial->mCharacters[slot - 1].mPinZ = character->GetPosition()->z;
+    }
+}
+
+void MoveTrialCharacterToPoint(Trial *trial, Map *map, s32 slot, s32 offsetX, s32 offsetY, s32 commandArg3) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Character *character = entry->mRef.GetCharacter();
+    if (character != NULL) {
+        Vec3 position;
+        Vec3 origin = map->mOrigin;
+        position.x = origin.x;
+        position.y = origin.y;
+        position.z = origin.z;
+        position.x += (offsetX + 128) << 9;
+        position.z += (96 - offsetY) << 9;
+        RemoveActionControl(gCharacterMgr, character);
+        character->StartMoveToPointState(&position, commandArg3);
+        trial->mCharacters[slot - 1].mPinned = FALSE;
+    }
+}
+
+void UnpinCharacter(Trial *trial, Map *map, s32 slot) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Character *character = entry->mRef.GetCharacter();
+    if (character != NULL) {
+        RemoveActionControl(gCharacterMgr, character);
+        character->SetRecordEffectState();
+        trial->mCharacters[slot - 1].mPinned = FALSE;
+    }
+}
+
+void StartCharacterLeaving(Trial *trial, Map *map, s32 slot, s32 stateValue) {
+    TrialCharacter *entry = &trial->mCharacters[slot - 1];
+    Character *character = entry->mRef.GetCharacter();
+    if (character != NULL) {
+        RemoveActionControl(gCharacterMgr, character);
+        ((Pokemon *) character)->SetLeaveCenterEffectState(stateValue);
+        trial->mCharacters[slot - 1].mLeaving = TRUE;
+        trial->mCharacters[slot - 1].mPinned = FALSE;
+    }
+}
+
+BOOL IsNoCharacterLeaving(Trial *trial, Map *map) {
+    s32 i;
+    for (i = 0; i < trial->mCharacterCount; i++) {
+        if (IsCharacterHandleValid(&trial->mCharacters[i]) != FALSE && trial->mCharacters[i].mLeaving != 0) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+// Delete the characters that have finished leaving.
+void RemoveDepartedCharacters(Trial *trial) {
+    s32 i;
+    for (i = 0; i < trial->mCharacterCount; i++) {
+        TrialCharacter *entry = &trial->mCharacters[i];
+        Character *character = trial->mCharacters[i].mRef.GetCharacter();
+        if (character != NULL && trial->mCharacters[i].mLeaving != 0 &&
+            ((Pokemon *) character)->IsNotInLeaveCenterEffectState() != FALSE) {
+            trial->mCharacters[i].mLeaving = FALSE;
+            delete character;
+            SetCharacterHandle(&entry->mRef, NULL);
+        }
+    }
+}
+
+u32 GetSpeciesOrPartnerSpecies(Trial *trial, s32 speciesId) {
+    if (speciesId == PARTNER_SPECIES_ID) {
+        return GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[trial->mPlayerIndex]);
+    }
+    return speciesId;
+}
+
+// Runs one command of a trial and returns the command to run next
+TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
+    s32 value;
+    s32 slot;
+    Map *map;
+    InputMgr *input;
+    InputState *keys;
+    InputState *onKeys;
+    InputState *offKeys;
+    InputState *enabledKeys;
+    switch (command->mKind) {
+        case TRIAL_COMMAND_START:
+            trial->mStartPending = TRUE;
+            if (command->mVariant == TRIAL_START_ROUND) {
+                trial->mStartEffect = 8;
+                trial->mStartEffectArg = command->mArg1;
+            } else if (command->mVariant == TRIAL_START_COUNTDOWN_END) {
+                trial->mStartEffect = 9;
+                trial->mStartEffectArg = 0;
+            } else if (command->mVariant == TRIAL_START_COUNTDOWN) {
+                trial->mStartEffect = 1;
+                trial->mStartEffectArg = 0;
+            } else {
+                trial->mStartEffect = 0;
+            }
+            trial->mHoldTimer = 0;
+            command++;
+            break;
+
+        case TRIAL_COMMAND_HOLD:
+            if (command->mVariant == TRIAL_HOLD_TIMED) {
+                trial->mHoldTimer = command->mArg1;
+                trial->mHeld = FALSE;
+            } else if (command->mVariant == TRIAL_HOLD_UNTIL_RELEASED) {
+                trial->mHoldTimer = 0;
+                trial->mHeld = TRUE;
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                trial->mHoldTimer = 0;
+                trial->mHeld = FALSE;
+            }
+            command++;
+            break;
+
+        case TRIAL_COMMAND_WAIT:
+            trial->mCommandTimer = command->mArg1;
+            command++;
+            break;
+
+        case TRIAL_COMMAND_ACTION:
+            if (command->mVariant == ACTION_SUCCEED) {
+                trial->mSucceeded = TRUE;
+            } else if (command->mVariant == ACTION_FAIL) {
+                trial->mFailed = TRUE;
+            } else if (command->mVariant == ACTION_NEXT_TRIAL) {
+                trial->mNextTrialId = command->mArg1;
+                trial->mEndRequested = TRUE;
+            } else if (command->mVariant == ACTION_END) {
+                trial->mEndRequested = TRUE;
+            }
+            break;
+
+        case TRIAL_COMMAND_CONDITION:
+
+        case TRIAL_COMMAND_CONDITION_NOT:
+            AddTrialCondition(trial, command->mKind, command->mVariant, command->mArg1, command->mArg2, command->mArg3);
+            command++;
+            break;
+
+        case TRIAL_COMMAND_NOP:
+            command++;
+            break;
+
+        case TRIAL_COMMAND_TIMER:
+            if (command->mVariant == TRIAL_VARIANT_ON) {
+                trial->mUseTimer = TRUE;
+                trial->mTimeCountsUp = 0;
+                trial->mMap->SetTimeLimit(command->mArg1 * 60);
+                trial->mMap->SetTimeCountsUp(FALSE);
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                trial->mUseTimer = FALSE;
+                trial->mTimeCountsUp = 0;
+            } else if (command->mVariant == TRIAL_TIMER_COUNT_UP) {
+                trial->mUseTimer = FALSE;
+                trial->mTimeCountsUp = 1;
+                trial->mMap->SetTimeLimit(command->mArg1 * 60);
+                trial->mMap->SetTimeCountsUp(TRUE);
+            }
+            command++;
+            break;
+
+        case TRIAL_COMMAND_HP:
+            if (command->mVariant == TRIAL_VARIANT_ON) {
+                trial->mUseHp = TRUE;
+                value = command->mArg1;
+                if (value <= 0) {
+                    value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHpMax;
+                }
+                SetMenuHpGaugeHp(gMenuMgr, value);
+                SetMenuHpGaugeHpMax(gMenuMgr, value);
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                trial->mUseHp = FALSE;
+            } else if (command->mVariant == TRIAL_HP_SET_MAX) {
+                value = command->mArg1;
+                if (value == 0) {
+                    value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHpMax;
+                }
+                SetMenuHpGaugeHpMax(gMenuMgr, value);
+            } else if (command->mVariant == TRIAL_HP_SET) {
+                value = command->mArg1;
+                if (value == 0) {
+                    value = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHp;
+                }
+                SetMenuHpGaugeHp(gMenuMgr, value);
+            }
+            command++;
+
+        case TRIAL_COMMAND_MESSAGE:
+            if (command->mVariant != 21 && command->mVariant != 9 && command->mVariant != 10) {
+                if (command->mVariant == TRIAL_MESSAGE_SHOW) {
+                    ShowMessageWithArgs(6, command->mArg1, 0, 0, 0, 0);
+                    map = trial->mMap;
+                    map->mFgmFadeState = MAP_FGM_FADE_STATE_HALF;
+                    map->mFgmFadeTimer = 30;
+                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, FALSE);
+                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, FALSE);
+                } else if (command->mVariant == TRIAL_MESSAGE_CLOSE) {
+                    CloseMessageWindow(6);
+                    map = trial->mMap;
+                    map->mFgmFadeState = MAP_FGM_FADE_STATE_IN;
+                    map->mFgmFadeTimer = 30;
+                    gModeMgr->SetMenuItem19Enabled(trial->mPlayerIndex, TRUE);
+                    gModeMgr->SetMenuItem18Enabled(trial->mPlayerIndex, TRUE);
+                }
+            }
+            command++;
+            break;
+
+        case TRIAL_COMMAND_FIRST_CHARACTER:
+
+        case TRIAL_COMMAND_SECOND_CHARACTER:
+            slot = command->mKind - 22;
+            if (command->mVariant == TRIAL_CHARACTER_PIN) {
+                PinCharacter(trial, trial->mMap, slot);
+            } else if (command->mVariant == TRIAL_CHARACTER_MOVE_TO_POINT) {
+                MoveTrialCharacterToPoint(trial, trial->mMap, slot, command->mArg1, command->mArg2, command->mArg3);
+            } else if (command->mVariant == TRIAL_CHARACTER_UNPIN) {
+                UnpinCharacter(trial, trial->mMap, slot);
+            } else if (command->mVariant == TRIAL_CHARACTER_LEAVE) {
+                StartCharacterLeaving(trial, trial->mMap, slot, command->mArg1);
+            }
+            command++;
+            break;
+
+        case TRIAL_COMMAND_INPUT:
+            if (command->mVariant == TRIAL_VARIANT_OFF) {
+                gInputMgr->mInput.mDisabled = TRUE;
+                gInputMgr->mCaptureLineInput.mDisabled = TRUE;
+            } else if (command->mVariant == TRIAL_VARIANT_ON) {
+                input = gInputMgr;
+                keys = &input->mInput;
+                keys->mKeysDisabled = (input->mInput.mDisabled = FALSE);
+                input = gInputMgr;
+                keys = &input->mCaptureLineInput;
+                enabledKeys = keys;
+                keys->mKeysDisabled = (enabledKeys->mDisabled = FALSE);
+            } else if (command->mVariant == TRIAL_INPUT_DISABLE_KEYS) {
+                gInputMgr->mInput.mKeysDisabled = TRUE;
+                gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
+            } else if (command->mVariant == TRIAL_INPUT_DEMO_PEN_OFF) {
+                trial->mUseDemoPen = FALSE;
+                SetDemoPenEnabled(gInputMgr, FALSE);
+                input = gInputMgr;
+                keys = &input->mInput;
+                keys->mKeysDisabled = (input->mInput.mDisabled = FALSE);
+                input = gInputMgr;
+                keys = &input->mCaptureLineInput;
+                offKeys = keys;
+                keys->mKeysDisabled = (offKeys->mDisabled = FALSE);
+            } else if (command->mVariant == TRIAL_INPUT_DEMO_PEN_START) {
+                trial->mUseDemoPen = TRUE;
+                trial->mUsedDemoPen = TRUE;
+                SetDemoPenEnabled(gInputMgr, TRUE);
+                StartDemoPen(gInputMgr, command->mArg1);
+                input = gInputMgr;
+                keys = &input->mInput;
+                keys->mKeysDisabled = (input->mInput.mDisabled = FALSE);
+                input = gInputMgr;
+                keys = &input->mCaptureLineInput;
+                onKeys = keys;
+                keys->mKeysDisabled = (onKeys->mDisabled = FALSE);
+            }
+            command++;
+            break;
+
+        case TRIAL_COMMAND_SOUND:
+            if (command->mVariant == TRIAL_SOUND_START_SEQ) {
+                gModeMgr->StartSoundSeqById(command->mArg2, command->mArg3);
+            } else if (command->mVariant == TRIAL_SOUND_STOP_SEQ) {
+                gModeMgr->StopCurrentSoundSeq(command->mArg1);
+            }
+            command++;
+            break;
+
+        case TRIAL_COMMAND_REWIND:
+            if (command->mVariant == TRIAL_REWIND_TO_START) {
+                while ((command - 1)->mKind != TRIAL_COMMAND_START) {
+                    command--;
+                }
+            }
+            break;
+
+        case TRIAL_COMMAND_PICK_MESSAGE:
+            if (command->mVariant == TRIAL_VARIANT_ON) {
+                trial->mMap->SetPickMessageHidden(FALSE);
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                trial->mMap->SetPickMessageHidden(TRUE);
+            }
+            command++;
+            break;
+
+        case TRIAL_COMMAND_LINE_TYPE_TIMER:
+            if (command->mVariant == TRIAL_VARIANT_ON) {
+                trial->mMap->SetLineTypeTimerEnabled(TRUE);
+            } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                trial->mMap->SetLineTypeTimerEnabled(FALSE);
+            }
+            command++;
+            break;
+    }
+
+    return command;
+}
+
+void SkipTrialMapSetup(Trial *trial) {
+    TrialCommand *command;
+    trial->mHasMap = FALSE;
+    command = trial->mCommands;
+    while (command->mKind != 3) {
+        command++;
+    }
+    trial->mNextCommand = command;
+}
+
+// Runs a trial's map commands until another kind or a wait; returns the command it stopped at.
+TrialCommand *ExecTrialMapCommands(Trial *trial, TrialCommand *command) {
+    MapCreateParams params;
+    TrialSpawnPick picks[32];
+    s32 running;
+    s32 pickCount;
+    s32 j;
+    s16 effect;
+    s32 secondCount;
+    s32 maxLineLength;
+
+    // Spawns asked for by consecutive commands are collected and added together at the end.
+    running = TRUE;
+    params.mSpawnCount = 0;
+    params.mSecondSpawnCount = 0;
+    params.mUsesSmallEffectStore = running;
+    params.mNeedsAllAtOnce = 0;
+    params.mStartsDarkTinted = 0;
+    params.mStartsGrayTinted = 0;
+    params.mAddsTargetsToLineup = 0;
+    params.mExperienceEnabled = 0;
+    params.mClearMessageId = 0;
+    params.mIsReleaseMap = 0;
+    while (running) {
+        switch (command->mKind) {
+            case TRIAL_COMMAND_SPAWN:
+                // Spawns placed at random around the middle of the map.
+                if (command->mVariant == TRIAL_SPAWN_NEAR_MIDDLE ||
+                    command->mVariant == TRIAL_SPAWN_NEAR_MIDDLE_NO_REPEAT) {
+                    pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
+                    for (j = 0; j < pickCount; j++) {
+                        if (params.mSpawnCount < 8) {
+                            params.mSpawns[params.mSpawnCount].mSpecies = picks[j].mSpecies;
+                            params.mSpawns[params.mSpawnCount].mScore = picks[j].mScore;
+                            params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mTimeBonusSeconds * 60;
+                            params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
+                            params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
+                            params.mSpawns[params.mSpawnCount].mPosY = 0;
+                            params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
+                            params.mSpawns[params.mSpawnCount].mHeading = RADIANS_HALF_TURN;
+                            params.mSpawns[params.mSpawnCount].mStaysCounted = 0;
+                            params.mSpawnCount++;
+                        }
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_INTERVAL_GROUP) {
+                    // Start or stop a group that keeps spawning on an interval.
+                    if (command->mArg2 > 0) {
+                        trial->mSpawnGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
+                        trial->mSpawnTimer = 0;
+                        trial->mSpawnInterval = command->mArg2;
+                    } else {
+                        trial->mSpawnGroup = NULL;
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_EXTRA_GROUP) {
+                    if (command->mArg2 > 0) {
+                        trial->mExtraGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
+                        trial->mExtraInterval = command->mArg2;
+                        trial->mExtraRemaining = command->mArg3;
+                    } else {
+                        trial->mExtraGroup = NULL;
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_LINEUP) {
+                    // Pokemon for the lineup.
+                    secondCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
+                    for (j = 0; j < secondCount; j++) {
+                        if (params.mSpawnCount < 32) {
+                            params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = picks[j].mSpecies;
+                            params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
+                                command->mArg1 == PARTNER_SPECIES_ID ? 1 : 0;
+                            params.mSecondSpawns[params.mSecondSpawnCount].mMemberIndex = -1;
+                            params.mSecondSpawnCount++;
+                        }
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_PLACE_LAST) {
+                    // Move the spawn just added to a given position.
+                    if (params.mSpawnCount != 0) {
+                        params.mSpawns[params.mSpawnCount - 1].mPosX = command->mArg1 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPosY = command->mArg2 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPosZ = -command->mArg3 << 9;
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_NOP) {
+                } else if (command->mVariant == TRIAL_SPAWN_SPEED_UP) {
+                    trial->mRemovedPerCut = command->mArg1;
+                    trial->mIntervalCut = command->mArg2;
+                    trial->mMinSpawnInterval = command->mArg3;
+                    trial->mCapturedSinceCutCount = 0;
+                } else if (command->mVariant == TRIAL_SPAWN_DELETE_TARGETS) {
+                    if (command->mArg1 == 0) {
+                        trial->mMap->DeleteAllTargets();
+                    } else {
+                        trial->mMap->DeleteTargetsOfSpecies(command->mArg1);
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_LIMIT) {
+                    trial->mSpawnLimit = command->mArg1;
+                }
+                command++;
+                break;
+            case TRIAL_COMMAND_ARROW:
+                // Show the arrow at a screen position, turned to point the way the command says.
+                if (command->mVariant == TRIAL_ARROW_UP) {
+                    Vec3 upPos = trial->mMap->mOrigin;
+                    upPos.x += (command->mArg1 + 128) << 9;
+                    upPos.z += (96 - command->mArg2) << 9;
+                    SetBillboardPosition(trial->mArrow, upPos);
+                    trial->mArrow.mAngle = 0;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
+                    RestartBillboardAnim(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
+                    trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
+                    trial->mUnk_2d8 = 60;
+                } else if (command->mVariant == TRIAL_ARROW_DOWN) {
+                    Vec3 downPos = trial->mMap->mOrigin;
+                    downPos.x += (command->mArg1 + 128) << 9;
+                    downPos.z += (96 - command->mArg2) << 9;
+                    SetBillboardPosition(trial->mArrow, downPos);
+                    trial->mArrow.mAngle = -0x8000;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
+                    RestartBillboardAnim(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
+                    trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
+                    trial->mUnk_2d8 = 60;
+                } else if (command->mVariant == TRIAL_ARROW_RIGHT) {
+                    Vec3 rightPos = trial->mMap->mOrigin;
+                    rightPos.x += (command->mArg1 + 128) << 9;
+                    rightPos.z += (96 - command->mArg2) << 9;
+                    SetBillboardPosition(trial->mArrow, rightPos);
+                    trial->mArrow.mAngle = 0x4000;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
+                    RestartBillboardAnim(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
+                    trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
+                    trial->mUnk_2d8 = 60;
+                } else if (command->mVariant == TRIAL_ARROW_LEFT) {
+                    Vec3 leftPos = trial->mMap->mOrigin;
+                    leftPos.x += (command->mArg1 + 128) << 9;
+                    leftPos.z += (96 - command->mArg2) << 9;
+                    SetBillboardPosition(trial->mArrow, leftPos);
+                    trial->mArrow.mAngle = -0x4000;
+                    trial->mArrow.mDrawFlags &= ~BILLBOARD_FLAG_HIDDEN;
+                    RestartBillboardAnim(&trial->mArrow);
+                    AdvanceBillboardAnim(&trial->mArrow);
+                    trial->mArrow.mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
+                    trial->mUnk_2d8 = 60;
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                    trial->mArrow.mDrawFlags |= BILLBOARD_FLAG_HIDDEN;
+                }
+                command++;
+                break;
+            case TRIAL_COMMAND_ESCAPE_ICON:
+                if (command->mVariant == TRIAL_VARIANT_ON) {
+                    trial->mMap->SetMapIcon18Allowed(TRUE);
+                    trial->mMap->SetMapIcon18Locked(FALSE);
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                    trial->mMap->SetMapIcon18Allowed(FALSE);
+                    trial->mMap->SetMapIcon18Locked(TRUE);
+                }
+                command++;
+                break;
+            case TRIAL_COMMAND_LINE_AND_PARTNER:
+                if (command->mVariant == TRIAL_LINE_LENGTH_LIMIT) {
+                    maxLineLength = command->mArg1;
+                    if (maxLineLength == 0) {
+                        maxLineLength = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]]
+                                            .mLineLengthLimit;
+                    }
+                    trial->mMap->SetLineLengthLimit(maxLineLength);
+                } else if (command->mVariant == TRIAL_LINE_NEED_ALL_ON) {
+                    trial->mMap->SetLineNeedsAllAtOnce(TRUE);
+                } else if (command->mVariant == TRIAL_LINE_NEED_ALL_OFF) {
+                    trial->mMap->SetLineNeedsAllAtOnce(FALSE);
+                } else if (command->mVariant == TRIAL_PARTNER_GAUGE_VALUE) {
+                    SetMenuHpGaugePartnerValue(gMenuMgr, command->mArg1);
+                    SetMenuHpGaugePartnerFraction(gMenuMgr, command->mArg2);
+                } else if (command->mVariant == TRIAL_PARTNER_GAUGE_MAX) {
+                    SetMenuHpGaugePartnerMax(gMenuMgr, command->mArg1);
+                }
+                command++;
+                break;
+            case TRIAL_COMMAND_TIME_PENALTY:
+                if (command->mVariant == TRIAL_TIME_PENALTY_DISABLE) {
+                    trial->mMap->SetTimePenaltyEnabled(FALSE);
+                } else if (command->mVariant == TRIAL_TIME_PENALTY_ENABLE) {
+                    trial->mMap->SetTimePenaltyEnabled(TRUE);
+                }
+                command++;
+                break;
+            case TRIAL_COMMAND_MAP_EVENT:
+                // Commands that wait: ask the map to act, then come back to this command until it is done.
+                if (command->mVariant == TRIAL_MAP_EVENT_SHAKE) {
+                    if (trial->mMapActionRunning == 0) {
+                        trial->mMap->RequestShakeEvent();
+                        trial->mMapActionRunning = TRUE;
+                        running = FALSE;
+                    } else if (trial->mMap->IsShakeEventActive() != FALSE) {
+                        trial->mCommandTimer = 1;
+                        running = FALSE;
+                    } else {
+                        trial->mMapActionRunning = FALSE;
+                        command++;
+                    }
+                } else if (command->mVariant == TRIAL_MAP_EVENT_LEVEL_UP ||
+                           command->mVariant == TRIAL_MAP_EVENT_LEVEL_MAX) {
+                    if (trial->mMapActionRunning == 0) {
+                        if (command->mVariant == TRIAL_MAP_EVENT_LEVEL_UP) {
+                            effect = 13;
+                        } else if (command->mVariant == TRIAL_MAP_EVENT_LEVEL_MAX) {
+                            effect = 14;
+                        }
+                        trial->mMap->RequestTelopEnd(effect);
+                        trial->mMapActionRunning = TRUE;
+                        running = FALSE;
+                    } else if (trial->mMap->IsTelopEndActive() != FALSE) {
+                        trial->mCommandTimer = 1;
+                        running = FALSE;
+                    } else {
+                        trial->mMapActionRunning = FALSE;
+                        command++;
+                    }
+                }
+                break;
+            default:
+                running = FALSE;
+                break;
+        }
+    }
+    if (params.mSpawnCount != 0 || params.mSecondSpawnCount != 0) {
+        trial->mMap->AddCaptureSpawns(&params);
+        trial->mSpawnCount += params.mSpawnCount;
+    }
+    return command;
+}
+
+void SetupTrialMap(Trial *trial) {
+    MapCreateParams params;
+    TrialSpawnPick picks[32];
+    TrialSpawnPick secondPicks[32];
+    TrialCommand *command;
+    Pokemon *character;
+    TrialCommand *next;
+    InputState *input;
+    InputMgr *inputMgr;
+    s32 lineParam;
+    s32 i;
+    s32 pickCount;
+    s32 j;
+    s32 k;
+    u32 extraGroupId;
+    InputState *otherInput;
+    trial->mHasMap = TRUE;
+    lineParam = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mLineLengthLimit;
+    for (i = 0; i < 8; i++) {
+        trial->mCharacters[i].mPinned = FALSE;
+    }
+
+    params.mMapId = MAP_CGRASS_DEFAULT;
+    params.mUpdateMode = MAP_UPDATE_MODE_IN_VIEW;
+    params.mReusesLoadedMap = 0;
+    params.mIsFreeMode = 0;
+    params.mUnk_0e = 0;
+    params.mIsCompe = 0;
+    params.mTime = 60;
+    params.mPlayerIndex = trial->mPlayerIndex;
+    params.mSpawnCount = 0;
+    params.mSecondSpawnCount = 0;
+    params.mTimeCountsUp = 0;
+    params.mTimePenaltyEnabled = 0;
+    params.mScoringEnabled = 0;
+    params.mNeedsAllAtOnce = 0;
+    params.mIcon18Allowed = 0;
+    params.mIcon19Allowed = 0;
+    params.mStartsGrayTinted = 0;
+    params.mStartsDarkTinted = 0;
+    params.mAddsTargetsToLineup = 0;
+    params.mExperienceEnabled = 0;
+    params.mEndCheckDisabled = 1;
+    params.mCountsLoopStat = trial->mKeepsStats;
+    params.mClearMessageId = 0;
+    params.mIsReleaseMap = 0;
+    if (trial->mTrialId == TRIAL_PARTNER_M || trial->mTrialId == TRIAL_PARTNER_P || trial->mTrialId == TRIAL_PARTNER) {
+        params.mExperienceEnabled = 1;
+    }
+    SetMenuHpGaugeHp(gMenuMgr, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
+    SetMenuHpGaugeHpMax(gMenuMgr, gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHp);
+    SetMenuHpGaugePartnerValue(gMenuMgr, 0);
+    SetMenuHpGaugePartnerFraction(gMenuMgr, 0);
+    SetMenuHpGaugePartnerMax(gMenuMgr, 0);
+    command = trial->mCommands;
+    while (command->mKind != TRIAL_COMMAND_START) {
+        // runs the set-up commands up to the start command, then creates the map
+        switch (command->mKind) {
+            case TRIAL_COMMAND_MAP:
+                params.mMapId = command->mArg1;
+                command++;
+                break;
+
+            case TRIAL_COMMAND_INPUT:
+                if (command->mVariant == TRIAL_VARIANT_OFF) {
+                    gInputMgr->mInput.mDisabled = TRUE;
+                    gInputMgr->mCaptureLineInput.mDisabled = TRUE;
+                } else if (command->mVariant == TRIAL_VARIANT_ON) {
+                    inputMgr = gInputMgr;
+                    input = &inputMgr->mInput;
+                    input->mKeysDisabled = (inputMgr->mInput.mDisabled = 0);
+                    inputMgr = gInputMgr;
+                    otherInput = &inputMgr->mCaptureLineInput;
+                    input = otherInput;
+                    input->mKeysDisabled = (otherInput->mDisabled = 0);
+                } else if (command->mVariant == TRIAL_INPUT_DISABLE_KEYS) {
+                    gInputMgr->mInput.mKeysDisabled = TRUE;
+                    gInputMgr->mCaptureLineInput.mKeysDisabled = TRUE;
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_SOUND:
+                if (command->mVariant == TRIAL_SOUND_START_SEQ) {
+                    trial->mSoundSeqId = command->mArg2;
+                } else if (command->mVariant == TRIAL_SOUND_STOP_SEQ) {
+                    trial->mSoundSeqId = SOUND_SEQ_ID(GROUP_BGMOFF, SEQ_BGMOFF);
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_TIMER:
+                if (command->mVariant == TRIAL_VARIANT_ON) {
+                    trial->mUseTimer = TRUE;
+                    trial->mTimeCountsUp = FALSE;
+                    params.mTime = command->mArg1 * 60;
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                    trial->mUseTimer = FALSE;
+                    trial->mTimeCountsUp = FALSE;
+                    params.mTime = 0x1734;
+                } else if (command->mVariant == TRIAL_TIMER_COUNT_UP) {
+                    trial->mUseTimer = TRUE;
+                    trial->mTimeCountsUp = TRUE;
+                    params.mTime = command->mArg1 * 60;
+                    params.mTimeCountsUp = 1;
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_SCORE:
+                if (command->mVariant == TRIAL_VARIANT_ON) {
+                    params.mScoringEnabled = 1;
+                } else {
+                    params.mScoringEnabled = 0;
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_HP:
+                if (command->mVariant == TRIAL_VARIANT_ON) {
+                    trial->mUseHp = TRUE;
+                    k = command->mArg1;
+                    if (k <= 0) {
+                        k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mHpMax;
+                    }
+                    SetMenuHpGaugeHpNow(gMenuMgr, k, k);
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                    trial->mUseHp = FALSE;
+                } else if (command->mVariant == TRIAL_HP_SET_MAX) {
+                    k = command->mArg1;
+                    if (k == 0) {
+                        k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHpMax;
+                    }
+                    SetMenuHpGaugeHpMax(gMenuMgr, k);
+                } else if (command->mVariant == TRIAL_HP_SET) {
+                    k = command->mArg1;
+                    if (k == 0) {
+                        k = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mHp;
+                    }
+                    SetMenuHpGaugeHp(gMenuMgr, k);
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_PEN_ICON:
+                if (command->mVariant == TRIAL_VARIANT_ON) {
+                    params.mIcon19Allowed = 1;
+                    trial->mIcon19Allowed = TRUE;
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                    params.mIcon19Allowed = 0;
+                    trial->mIcon19Allowed = FALSE;
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_SPAWN:
+                if (command->mVariant == TRIAL_SPAWN_NEAR_MIDDLE ||
+                    command->mVariant == TRIAL_SPAWN_NEAR_MIDDLE_NO_REPEAT) {
+                    pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, picks, command->mArg3);
+                    for (j = 0; j < pickCount; j++) {
+                        if (params.mSpawnCount < 8) {
+                            params.mSpawns[params.mSpawnCount].mSpecies = picks[j].mSpecies;
+                            params.mSpawns[params.mSpawnCount].mScore = picks[j].mScore;
+                            params.mSpawns[params.mSpawnCount].mTimeBonus = picks[j].mTimeBonusSeconds * 60;
+                            params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
+                            params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
+                            params.mSpawns[params.mSpawnCount].mPosY = 0;
+                            params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
+                            params.mSpawns[params.mSpawnCount].mHeading = RADIANS_HALF_TURN;
+                            params.mSpawns[params.mSpawnCount].mStaysCounted = 0;
+                            params.mSpawnCount++;
+                        }
+                    }
+
+                } else if (command->mVariant == TRIAL_SPAWN_INTERVAL_GROUP) {
+                    if (command->mArg2 > 0) {
+                        trial->mSpawnGroup = gTrialData->mGroups + (command->mArg1 - FIRST_SPAWN_GROUP_ID);
+                        trial->mSpawnTimer = 0;
+                        trial->mSpawnInterval = command->mArg2;
+                    } else {
+                        trial->mSpawnGroup = NULL;
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_EXTRA_GROUP) {
+                    if (command->mArg2 > 0) {
+                        extraGroupId = command->mArg1;
+                        trial->mExtraGroup = gTrialData->mGroups + (extraGroupId - FIRST_SPAWN_GROUP_ID);
+                        trial->mExtraInterval = command->mArg2;
+                        trial->mExtraRemaining = command->mArg3;
+                    } else {
+                        trial->mExtraGroup = NULL;
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_LINEUP) {
+                    pickCount = PickTrialSpawns(trial, command->mVariant, command->mArg1, secondPicks, command->mArg3);
+                    for (j = 0; j < pickCount; j++) {
+                        if (params.mSpawnCount < 32) {
+                            params.mSecondSpawns[params.mSecondSpawnCount].mSpecies = secondPicks[j].mSpecies;
+                            params.mSecondSpawns[params.mSecondSpawnCount].mIsPartner =
+                                (command->mArg1 == PARTNER_SPECIES_ID) ? (1) : (0);
+                            params.mSecondSpawns[params.mSecondSpawnCount].mMemberIndex = -1;
+                            params.mSecondSpawnCount++;
+                        }
+                    }
+
+                } else if (command->mVariant == TRIAL_SPAWN_PLACE_LAST) {
+                    if (params.mSpawnCount != 0) {
+                        params.mSpawns[params.mSpawnCount - 1].mPosX = command->mArg1 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPosY = command->mArg2 << 9;
+                        params.mSpawns[params.mSpawnCount - 1].mPosZ = -command->mArg3 << 9;
+                    }
+                } else if (command->mVariant == TRIAL_SPAWN_NOP) {
+                } else if (command->mVariant == TRIAL_SPAWN_SPEED_UP) {
+                    trial->mRemovedPerCut = command->mArg1;
+                    trial->mIntervalCut = command->mArg2;
+                    trial->mMinSpawnInterval = command->mArg3;
+                    trial->mCapturedSinceCutCount = 0;
+                } else if (command->mVariant == TRIAL_SPAWN_LIMIT) {
+                    trial->mSpawnLimit = command->mArg1;
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_ESCAPE_ICON:
+                if (command->mVariant == TRIAL_VARIANT_ON) {
+                    params.mIcon18Allowed = 1;
+                } else if (command->mVariant == TRIAL_VARIANT_OFF) {
+                    params.mIcon18Allowed = 0;
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_LINE_AND_PARTNER:
+                if (command->mVariant == TRIAL_LINE_LENGTH_LIMIT) {
+                    if (command->mArg1 > 0) {
+                        lineParam = command->mArg1;
+                    }
+                } else if (command->mVariant == TRIAL_LINE_NEED_ALL_ON) {
+                    params.mNeedsAllAtOnce = 1;
+                } else if (command->mVariant == TRIAL_LINE_NEED_ALL_OFF) {
+                    params.mNeedsAllAtOnce = 0;
+                } else if (command->mVariant == TRIAL_PARTNER_GAUGE_VALUE) {
+                    SetMenuHpGaugePartnerValue(gMenuMgr, command->mArg1);
+                    SetMenuHpGaugePartnerFraction(gMenuMgr, command->mArg2);
+                } else if (command->mVariant == TRIAL_PARTNER_GAUGE_MAX) {
+                    SetMenuHpGaugePartnerMax(gMenuMgr, command->mArg1);
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_TIME_PENALTY:
+                if (command->mVariant == TRIAL_TIME_PENALTY_DISABLE) {
+                    params.mTimePenaltyEnabled = 0;
+                } else if (command->mArg1 == 52) {
+                    params.mTimePenaltyEnabled = 1;
+                }
+                command++;
+                break;
+
+            case TRIAL_COMMAND_FIRST_CHARACTER:
+
+            case TRIAL_COMMAND_SECOND_CHARACTER:
+                i = command->mKind - 22;
+                if (command->mVariant == TRIAL_CHARACTER_PIN) {
+                    trial->mCharacters[i - 1].mPinned = TRUE;
+                }
+                command++;
+                break;
+
+            default:
+                next = ExecTrialCommand(trial, command);
+                if (command != next) {
+                    command = next;
+                } else {
+                    next = ExecTrialMapCommands(trial, command);
+                    if (command != next) {
+                        command = next;
+                    } else {
+                        command++;
+                    }
+                }
+                break;
+        }
+    }
+
+    trial->mNextCommand = command;
+    if (trial->mStartHp != -1) {
+        SetMenuHpGaugeHp(gMenuMgr, trial->mStartHp);
+    }
+    if (trial->mStartTime != -1) {
+        params.mTime = trial->mStartTime;
+    }
+    trial->mMap = LoadCaptureMap(gMapMgr, &params);
+    trial->mMap->SetLineLengthLimit(lineParam);
+    trial->mCharacterCount = params.mSpawnCount;
+    j = 0;
+    character = trial->mMap->GetPokemonList()->mFirst;
+    while (character != NULL) {
+        k = trial->mCharacterCount - j - 1;
+        SetCharacterHandle(&trial->mCharacters[k].mRef, character);
+        trial->mCharacters[k].mLeaving = FALSE;
+        if (trial->mCharacters[k].mPinned != 0) {
+            SetWaitControl(gCharacterMgr, character);
+            trial->mCharacters[k].mPinX = character->GetPosition()->x;
+            trial->mCharacters[k].mPinZ = character->GetPosition()->z;
+        }
+        j++;
+        character = character->mNext;
+    }
+
+    trial->mUnk_2f5 = TRUE;
+}
+
+void StartTrial(Trial *trial) {
+    TrialCommand *command = trial->mCommands;
+    while (command->mKind != TRIAL_COMMAND_ACTION) {
+        if (command->mKind == TRIAL_COMMAND_MAP) {
+            break;
+        }
+        command++;
+    }
+    if (command->mVariant == TRIAL_MAP_FIELD) {
+        if (gModeMgr->IsSoundGroupLoadedBelowKind3(GROUP_FIELD_FGM) == FALSE) {
+            gModeMgr->UnloadSoundGroupsFromKind1();
+            gModeMgr->LoadKind1SoundGroup(GROUP_FIELD_FGM);
+        }
+        SkipTrialMapSetup(trial);
+    } else if (command->mVariant == TRIAL_MAP_CAPTURE) {
+        if (gModeMgr->IsSoundGroupLoadedBelowKind3(GROUP_CAPTURE_FGM) == FALSE) {
+            gModeMgr->UnloadSoundGroupsFromKind1();
+            gModeMgr->LoadKind1SoundGroup(GROUP_CAPTURE_FGM);
+        }
+        SetupTrialMap(trial);
+    }
+}
+
+void ResetTrial(Trial *trial) {
+    if (trial->mMap != NULL) {
+        ReleaseLoadedMap(gMapMgr, trial->mMap);
+        trial->mMap = NULL;
+    }
+    trial->mNextCommand = trial->mCommands;
+    trial->mUseTimer = FALSE;
+    trial->mTimeCountsUp = FALSE;
+    trial->mUseHp = FALSE;
+    trial->mIcon19Allowed = FALSE;
+    trial->mSucceeded = FALSE;
+    trial->mFailed = FALSE;
+    trial->mEndRequested = FALSE;
+    trial->mStartPending = FALSE;
+    trial->mStartEffectArg = 0;
+    trial->mStartTimer = 0;
+    trial->mHoldTimer = 0;
+    trial->mHeld = FALSE;
+    trial->mCommandTimer = 0;
+}
+
+s32 PickGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32 count) {
+    u8 taken[32];
+    s32 i;
+    s32 j;
+    s32 roll;
+    s32 pickIndex;
+    s32 weightLeft;
+    if (count >= group->mEntryCount) {
+        // when every entry is asked for, take them all and draw the rest
+        for (i = 0; i < group->mEntryCount; i++) {
+            picks[i].mSpecies = group->mEntries[i].mSpecies;
+            picks[i].mScore = group->mEntries[i].mScore;
+            picks[i].mTimeBonusSeconds = group->mEntries[i].mTimeBonusSeconds;
+        }
+        PickGroupEntries(trial, group, picks + group->mEntryCount, count - group->mEntryCount);
+    } else {
+        for (i = 0; i < 32; i++) {
+            taken[i] = 0;
+        }
+        weightLeft = group->mTotalWeight;
+        for (pickIndex = 0; pickIndex < count; pickIndex++) {
+            TrialGroupEntry *entries;
+            roll = RandomBelow(&trial->mRandom, weightLeft);
+            entries = group->mEntries;
+            for (j = 0; roll > 0; j++) {
+                if (taken[j] == 0) {
+                    roll -= entries[j].mWeight;
+                    if (roll <= 0) {
+                        break;
+                    }
+                }
+            }
+            picks[pickIndex].mSpecies = entries[j].mSpecies;
+            picks[pickIndex].mScore = entries[j].mScore;
+            picks[pickIndex].mTimeBonusSeconds = entries[j].mTimeBonusSeconds;
+            taken[j] = TRUE;
+            weightLeft -= entries[j].mWeight;
+        }
+    }
+    return count;
+}
+
+// Picks entries of a group by weight, without a repeat until another group is asked for.
+s32 PickUnusedGroupEntries(Trial *trial, TrialGroup *group, TrialSpawnPick *picks, s32 count) {
+    s32 unused[16];
+    TrialGroupEntry *entries;
+    s32 countOrRoll;
+    s32 i;
+    s32 j;
+    s32 weightSum;
+    s32 entryCount;
+    s32 flagIndex;
+    if (trial->mLastPickGroup != group) {
+        trial->mLastPickGroup = group;
+        for (flagIndex = 0; flagIndex < 16; flagIndex++) {
+            trial->mUsedEntries[flagIndex] = FALSE;
+        }
+    }
+    entries = group->mEntries;
+    countOrRoll = 0;
+    weightSum = 0;
+    i = 0;
+    entryCount = group->mEntryCount;
+    for (; i < entryCount; i++) {
+        if (trial->mUsedEntries[i] == 0) {
+            unused[countOrRoll] = i;
+            weightSum += entries[i].mWeight;
+            countOrRoll++;
+        }
+    }
+
+    if (count > countOrRoll) {
+        count = countOrRoll;
+    }
+    // When the whole group is asked for, all its entries are simply taken.
+    if (count >= entryCount) {
+        count = 0;
+        for (j = 0; j < group->mEntryCount; j++) {
+            if (trial->mUsedEntries[unused[j]] == 0) {
+                trial->mUsedEntries[unused[j]] = TRUE;
+                picks[count].mSpecies = entries[j].mSpecies;
+                picks[count].mScore = entries[j].mScore;
+                picks[count].mTimeBonusSeconds = entries[j].mTimeBonusSeconds;
+                count++;
+            }
+        }
+
+    } else {
+        for (i = 0; i < count; i++) {
+            TrialGroupEntry *entry;
+            countOrRoll = RandomBelow(&trial->mRandom, weightSum);
+            for (j = 0; countOrRoll > 0; j++) {
+                countOrRoll -= entries[unused[j]].mWeight;
+                if (countOrRoll <= 0) {
+                    break;
+                }
+            }
+
+            entryCount = unused[j];
+            entry = &entries[entryCount];
+            picks[i].mSpecies = entry->mSpecies;
+            picks[i].mScore = entry->mScore;
+            picks[i].mTimeBonusSeconds = entry->mTimeBonusSeconds;
+            weightSum -= entry->mWeight;
+            trial->mUsedEntries[entryCount] = TRUE;
+        }
+    }
+    return count;
+}
+
+s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *picks, s32 count) {
+    s32 i;
+    if (count > 32) {
+        count = 32;
+    }
+    // 236 is the partner's species, other ids below 1000 are one species, from 1000 on a weighted group
+    if (spawnId == 236) {
+        for (i = 0; i < count; i++) {
+            picks[i].mSpecies =
+                GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[trial->mPlayerIndex]);
+            picks[i].mScore = 0;
+            picks[i].mTimeBonusSeconds = 0;
+        }
+    } else if (spawnId < FIRST_SPAWN_GROUP_ID) {
+        for (i = 0; i < count; i++) {
+            picks[i].mSpecies = spawnId;
+            picks[i].mScore = 0;
+            picks[i].mTimeBonusSeconds = 0;
+        }
+    } else if (variant == TRIAL_SPAWN_NEAR_MIDDLE_NO_REPEAT) {
+        PickUnusedGroupEntries(trial, gTrialData->mGroups + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
+    } else {
+        PickGroupEntries(trial, gTrialData->mGroups + (spawnId - FIRST_SPAWN_GROUP_ID), picks, count);
+    }
+    return count;
+}
+
+// Keeps adding Pokemon to the trial's map at an interval, up to its limit of targets.
+void UpdateTrialSpawns(Trial *trial) {
+    TrialSpawnPick pick;
+    MapCreateParams params;
+    s32 number;
+    s32 unused;
+    if (trial->mSpawnGroup == NULL) {
+        return;
+    }
+    if (trial->mMap->IsTimerRunning() == FALSE) {
+        return;
+    }
+    number = trial->mMap->CountTargets();
+    if (number == 0) {
+        trial->mSpawnTimer = 0;
+    }
+    if (number < trial->mSpawnLimit) {
+        if (trial->mSpawnTimer != 0) {
+            trial->mSpawnTimer--;
+        } else {
+            TrialGroup *extraGroup;
+            trial->mSpawnTimer = trial->mSpawnInterval;
+            extraGroup = trial->mExtraGroup;
+            // Every so many spawns one comes from the extra group instead.
+            if (extraGroup != NULL && trial->mExtraRemaining != 0 &&
+                (trial->mSpawnCount + 1) % trial->mExtraInterval == 0) {
+                number = PickGroupEntries(trial, extraGroup, &pick, 1);
+                if (number > 0) {
+                    trial->mExtraRemaining--;
+                }
+            } else {
+                number = PickGroupEntries(trial, trial->mSpawnGroup, &pick, 1);
+            }
+            if (number > 0) {
+                params.mSpawnCount = 0;
+                params.mSecondSpawnCount = 0;
+                params.mStartsDarkTinted = 0;
+                params.mStartsGrayTinted = 0;
+                params.mAddsTargetsToLineup = 0;
+                params.mExperienceEnabled = 0;
+                params.mSpawns[params.mSpawnCount].mSpecies = pick.mSpecies;
+                params.mSpawns[params.mSpawnCount].mScore = pick.mScore;
+                params.mSpawns[params.mSpawnCount].mTimeBonus = pick.mTimeBonusSeconds * 60;
+                params.mSpawns[params.mSpawnCount].mPokemonFlags = 0;
+                params.mSpawns[params.mSpawnCount].mPosX = RandomSigned(&trial->mRandom, 96) << 9;
+                params.mSpawns[params.mSpawnCount].mPosY = 0;
+                params.mSpawns[params.mSpawnCount].mPosZ = RandomSigned(&trial->mRandom, 64) << 9;
+                params.mSpawns[params.mSpawnCount].mHeading = RADIANS_HALF_TURN;
+                params.mSpawnCount++;
+                trial->mMap->AddCaptureSpawns(&params);
+                trial->mSpawnCount += params.mSpawnCount;
+            }
+        }
+    }
+    // Each batch of captures shortens the interval, down to a minimum.
+    if (trial->mRemovedPerCut != 0) {
+        if (trial->mCapturedSinceCutCount >= trial->mRemovedPerCut) {
+            trial->mCapturedSinceCutCount -= trial->mRemovedPerCut;
+            trial->mSpawnInterval -= trial->mIntervalCut;
+            if (trial->mSpawnInterval < trial->mMinSpawnInterval) {
+                trial->mSpawnInterval = trial->mMinSpawnInterval;
+            }
+        }
+    }
+}
+
+// A condition whose command is already in use is not added again; a full list drops a new one.
+void AddTrialCondition(Trial *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, s32 arg3) {
+    TrialCondition condition;
+    s32 i;
+    condition.mAction = 0;
+    condition.mCommand.mKind = kind;
+    condition.mCommand.mVariant = variant;
+    condition.mCommand.mArg1 = arg1;
+    condition.mCommand.mArg2 = arg2;
+    condition.mCommand.mArg3 = arg3;
+    u16 newKind = condition.mCommand.mKind;
+    u16 newVariant = condition.mCommand.mVariant;
+    for (i = 0; i < 16; i++) {
+        if (trial->mConditions[i].mUsed == 1 && newKind == trial->mConditions[i].mCommand.mKind &&
+            newVariant == trial->mConditions[i].mCommand.mVariant &&
+            condition.mCommand.mArg1 == trial->mConditions[i].mCommand.mArg1 &&
+            condition.mCommand.mArg2 == trial->mConditions[i].mCommand.mArg2 &&
+            condition.mCommand.mArg3 == trial->mConditions[i].mCommand.mArg3) {
+            return;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        if (trial->mConditions[i].mUsed == 0) {
+            trial->mConditions[i].mUsed = TRUE;
+            trial->mConditions[i].mMet = FALSE;
+            trial->mConditions[i].mAction = condition.mAction;
+            *(TrialCommandView *) &trial->mConditions[i].mCommand = *(TrialCommandView *) &condition.mCommand;
+            return;
+        }
+    }
+}
+
+static inline PokemonDataEntry *GetTrialPokemonDataEntry(EnumInt index) {
+    return &gPokemonDataTable->mEntries[index];
+}
+
+// Marks the conditions met this call and gives each its action; TRUE when there is any.
+BOOL UpdateTrialConditions(Trial *trial) {
+    s32 newlyMet = FALSE;
+    TrialCondition *condition = trial->mConditions;
+    s32 i;
+    for (i = 0; i < 16; condition++, i++) {
+        s32 negated;
+        s32 speciesNo;
+        s32 indexOrYakumonoId;
+        s32 count;
+        s32 otherSpeciesNo;
+        s32 removedCount;
+        s32 removedSpeciesNo;
+        s32 activeCount;
+        s32 met;
+        Pokemon *character;
+        Yakumono *yakumono;
+        if (condition->mUsed == 0 || condition->mMet != 0) {
+            continue;
+        }
+        // kind 8 conditions are met when the test fails; the time and HP tests then compare with <=
+        negated = condition->mCommand.mKind == TRIAL_COMMAND_CONDITION_NOT ? 1 : 0;
+        switch (condition->mCommand.mVariant - TRIAL_CONDITION_FIRST) {
+            case TRIAL_CONDITION_SPECIES_CAPTURED:
+                for (speciesNo = GetTrialPokemonDataEntry((EnumInt) condition->mCommand.mArg1)->mRecord->mSpeciesNo,
+                    indexOrYakumonoId = 0;
+                     indexOrYakumonoId < 32; indexOrYakumonoId++) {
+                    if (speciesNo == trial->mRemovedRecords[indexOrYakumonoId].mSpeciesNo &&
+                        (negated ^ trial->mRemovedRecords[indexOrYakumonoId].mCaptured) != 0) {
+                        newlyMet = TRUE;
+                        condition->mMet = TRUE;
+                        condition->mAction = condition->mCommand.mArg2;
+                        break;
+                    }
+                }
+                break;
+            case TRIAL_CONDITION_SPECIES_CAPTURING:
+                otherSpeciesNo =
+                    gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
+                        .mRecord->mSpeciesNo;
+                character = trial->mMap->GetPokemonList()->mFirst;
+                for (; character != NULL; character = character->mNext) {
+                    if (character->mKind != POKEMON_KIND_ASSIST && otherSpeciesNo == character->GetNoInKind()) {
+                        met = (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) == 0 &&
+                                      character->mCaptureStarted != 0
+                                  ? 1
+                                  : 0;
+                        if ((negated ^ met) != 0) {
+                            newlyMet = TRUE;
+                            condition->mMet = TRUE;
+                            condition->mAction = condition->mCommand.mArg2;
+                            break;
+                        }
+                    }
+                }
+                break;
+            case TRIAL_CONDITION_CAPTURE_COUNT:
+                met = trial->mTrialCaptureCount >= condition->mCommand.mArg1 ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
+                }
+                break;
+            case TRIAL_CONDITION_CAPTURING_COUNT:
+                count = 0;
+                character = trial->mMap->GetPokemonList()->mFirst;
+                for (; character != NULL; character = character->mNext) {
+                    if (character->mKind != POKEMON_KIND_ASSIST && character->mCaptureStarted != 0) {
+                        count++;
+                    }
+                }
+                met = count >= condition->mCommand.mArg1 ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
+                }
+                break;
+            case TRIAL_CONDITION_SPECIES_CAPTURE_COUNT:
+                removedCount = 0;
+                removedSpeciesNo = GetTrialPokemonDataEntry((EnumInt) condition->mCommand.mArg1)->mRecord->mSpeciesNo;
+                for (indexOrYakumonoId = 0; indexOrYakumonoId < 32; indexOrYakumonoId++) {
+                    if (removedSpeciesNo == trial->mRemovedRecords[indexOrYakumonoId].mSpeciesNo &&
+                        trial->mRemovedRecords[indexOrYakumonoId].mCaptured != 0) {
+                        removedCount++;
+                    }
+                }
+                met = removedCount >= condition->mCommand.mArg2 ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg3;
+                }
+                break;
+            case TRIAL_CONDITION_IN_PLAY_COUNT:
+                count = 0;
+                character = trial->mMap->GetPokemonList()->mFirst;
+                for (; character != NULL; character = character->mNext) {
+                    if (character->mKind != POKEMON_KIND_ASSIST &&
+                        (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0) {
+                        count++;
+                    }
+                }
+                met = count >= condition->mCommand.mArg1 ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
+                }
+                break;
+            case TRIAL_CONDITION_SPECIES_IN_PLAY_COUNT:
+                activeCount = 0;
+                speciesNo = gPokemonDataTable->mEntries[GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)]
+                                .mRecord->mSpeciesNo;
+                character = trial->mMap->GetPokemonList()->mFirst;
+                for (; character != NULL; character = character->mNext) {
+                    if (character->mKind != POKEMON_KIND_ASSIST &&
+                        (character->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 &&
+                        speciesNo == character->GetNoInKind()) {
+                        activeCount++;
+                    }
+                }
+                met = activeCount >= condition->mCommand.mArg2 ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg3;
+                }
+                break;
+            case TRIAL_CONDITION_YAKUMONO_COUNT:
+                count = 0;
+                for (yakumono = trial->mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
+                    count++;
+                }
+                met = count >= condition->mCommand.mArg1 ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
+                }
+                break;
+            case TRIAL_CONDITION_YAKUMONO_ID_COUNT:
+                count = 0;
+                for (yakumono = trial->mMap->mYakumonoList.mHead; yakumono != NULL; yakumono = yakumono->mNext) {
+                    indexOrYakumonoId = yakumono->GetCharacterId();
+                    if (indexOrYakumonoId == GetSpeciesOrPartnerSpecies(trial, condition->mCommand.mArg1)) {
+                        count++;
+                    }
+                }
+                met = count >= condition->mCommand.mArg2 ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg2;
+                }
+                break;
+            case TRIAL_CONDITION_TIME:
+                if (trial->mMap->CountPendingScores() == 0) {
+                    if (negated == 0) {
+                        if (GetTrialTime(trial) >= condition->mCommand.mArg1 * 60) {
+                            newlyMet = TRUE;
+                            condition->mMet = TRUE;
+                            condition->mAction = condition->mCommand.mArg2;
+                        }
+                    } else {
+                        if (GetTrialTime(trial) <= condition->mCommand.mArg1 * 60) {
+                            newlyMet = TRUE;
+                            condition->mMet = TRUE;
+                            condition->mAction = condition->mCommand.mArg2;
+                        }
+                    }
+                }
+                break;
+            case TRIAL_CONDITION_HP:
+                count = trial->mPendingHp + gMenuMgr->mHp;
+                if (negated == 0) {
+                    if (count >= condition->mCommand.mArg1) {
+                        newlyMet = TRUE;
+                        condition->mMet = TRUE;
+                        condition->mAction = condition->mCommand.mArg2;
+                    }
+                } else {
+                    if (count <= condition->mCommand.mArg1) {
+                        newlyMet = TRUE;
+                        condition->mMet = TRUE;
+                        condition->mAction = condition->mCommand.mArg2;
+                    }
+                }
+                break;
+            case TRIAL_CONDITION_DEMO_PEN_FINISHED:
+                met = IsDemoPenFinished(gInputMgr);
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg1;
+                }
+                break;
+            case TRIAL_CONDITION_MESSAGE_CLOSED:
+                met = IsMessageWindowBusy(6) == FALSE ? 1 : 0;
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg1;
+                }
+                break;
+            case TRIAL_CONDITION_NONE_LEAVING:
+                met = IsNoCharacterLeaving(trial, trial->mMap);
+                if ((negated ^ met) != 0) {
+                    newlyMet = TRUE;
+                    condition->mMet = TRUE;
+                    condition->mAction = condition->mCommand.mArg1;
+                }
+                break;
+        }
+    }
+    return newlyMet;
+}
 
 // Of the met actions fail wins, then success, end, skip; skip jumps to a command of kind 9 or 6.
 BOOL ApplyTrialConditions(Trial *trial) {

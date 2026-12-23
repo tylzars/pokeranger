@@ -6421,7 +6421,7 @@ _ZTSN3HSN10InitializeE kind:data(any) addr:0x020e4194 weak
 _ZTIN3HSN10InitializeE kind:data(any) addr:0x020e41a8 weak
 _ZTSN3HSN9SingletonINS_10InitializeEEE kind:data(any) addr:0x020e41b4 weak
 _ZTIN3HSN9SingletonINS_10InitializeEEE kind:data(any) addr:0x020e41d8 weak
-@5499 kind:data(any) addr:0x020e41e0 local
+@6891 kind:data(any) addr:0x020e41e0 local
 gWrenTsdName kind:data(any) addr:0x020e41ec local
 gHazelTsdName kind:data(any) addr:0x020e41f8 local
 gSiskinTsdName kind:data(any) addr:0x020e4204 local
@@ -6607,9 +6607,9 @@ gMissionDir kind:data(any) addr:0x020e5224 local
 @6584 kind:data(any) addr:0x020e52f0 local
 @6586 kind:data(any) addr:0x020e52fc local
 @6587 kind:data(any) addr:0x020e5304 local
-@7651 kind:data(any) addr:0x020e5310 local
-@7652 kind:data(any) addr:0x020e532c local
-@7653 kind:data(any) addr:0x020e533c local
+@7687 kind:data(any) addr:0x020e5310 local
+@7688 kind:data(any) addr:0x020e532c local
+@7689 kind:data(any) addr:0x020e533c local
 _ZTI8BgHandle kind:data(any) addr:0x020e5340 weak
 _ZTS8BgHandle kind:data(any) addr:0x020e5348 weak
 _ZTV8BgHandle kind:data(any) addr:0x020e5354
@@ -6795,7 +6795,7 @@ _ZTS11CaptureLine kind:data(any) addr:0x020e62ac weak
 _ZTV11CaptureLine kind:data(any) addr:0x020e62cc
 data_020e62d4 kind:data(any) addr:0x020e62d4
 gLineDescNames kind:data(any) addr:0x020e62dc local
-@10796 kind:data(any) addr:0x020e6324 local
+@11148 kind:data(any) addr:0x020e6324 local
 _ZTV13CaptureEffect kind:data(any) addr:0x020e6330 weak
 data_020e6338 kind:data(any) addr:0x020e6338
 _ZTS13CaptureEffect kind:data(any) addr:0x020e6348 weak
