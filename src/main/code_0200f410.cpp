@@ -275,15 +275,12 @@ void Player::SetupBodyRadius() {
 }
 
 void Player::SetupProbeRadius() {
-    s32 radius = mCharacterData->mProbeRadius << 9;
-    MapColl::mUnroundedRadius = radius;
-    mRadius = AdjustProbeRadius(*this, radius);
+    SetRadius(mCharacterData->mProbeRadius << 9);
 }
 
 // Loads turn, speed and body size values for the kind of ride, or for being on foot.
 void Player::SetupMoveParams() {
     s32 rideKind = mRideKind;
-    s32 radius;
     mCollisionMask.mCollision = 6;
     if (rideKind == 1) {
         // The table values are in degrees, pixels and seconds; these become per-frame values.
@@ -296,9 +293,7 @@ void Player::SetupMoveParams() {
         mRunDecel = (mPlayerParams->mDodoRunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mDodoRunSpeedMax << 9) / 0x3c;
         mCollisionMask.mTerrain = 4;
-        radius = mPlayerParams->mDodoProbeRadius << 9;
-        MapColl::mUnroundedRadius = radius;
-        mRadius = AdjustProbeRadius(*this, radius);
+        SetRadius(mPlayerParams->mDodoProbeRadius << 9);
         mBodyRadius = mPlayerParams->mDodoBodyRadius << 9;
     } else if (rideKind == 2) {
         mBaseTurnPerFrame = (mPlayerParams->mDodorioTurnDegrees * 0x6488 / 0x168) / 0x3c;
@@ -310,9 +305,7 @@ void Player::SetupMoveParams() {
         mRunDecel = (mPlayerParams->mDodorioRunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mDodorioRunSpeedMax << 9) / 0x3c;
         mCollisionMask.mTerrain = 4;
-        radius = mPlayerParams->mDodorioProbeRadius << 9;
-        MapColl::mUnroundedRadius = radius;
-        mRadius = AdjustProbeRadius(*this, radius);
+        SetRadius(mPlayerParams->mDodorioProbeRadius << 9);
         mBodyRadius = mPlayerParams->mDodorioBodyRadius << 9;
     } else if (rideKind == 3) {
         mBaseTurnPerFrame = (mPlayerParams->mLaplaceTurnDegrees * 0x6488 / 0x168) / 0x3c;
@@ -324,9 +317,7 @@ void Player::SetupMoveParams() {
         mRunDecel = (mPlayerParams->mLaplaceRunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mLaplaceRunSpeedMax << 9) / 0x3c;
         mCollisionMask.mTerrain = -21;
-        radius = mPlayerParams->mLaplaceProbeRadius << 9;
-        MapColl::mUnroundedRadius = radius;
-        mRadius = AdjustProbeRadius(*this, radius);
+        SetRadius(mPlayerParams->mLaplaceProbeRadius << 9);
         mBodyRadius = mPlayerParams->mLaplaceBodyRadius << 9;
     } else if (rideKind == 4) {
         mBaseTurnPerFrame = 0xd6;
@@ -338,9 +329,7 @@ void Player::SetupMoveParams() {
         mRunDecel = (mPlayerParams->mRide4RunDecel << 9) / 0xe10;
         mRunSpeedMax = (mPlayerParams->mRide4RunSpeedMax << 9) / 0x3c;
         mCollisionMask.mTerrain = 4;
-        radius = mPlayerParams->mRide4ProbeRadius << 9;
-        MapColl::mUnroundedRadius = radius;
-        mRadius = AdjustProbeRadius(*this, radius);
+        SetRadius(mPlayerParams->mRide4ProbeRadius << 9);
         mBodyRadius = mPlayerParams->mRide4BodyRadius << 9;
     } else {
         mBaseTurnPerFrame = (mPlayerParams->mTurnDegrees * 0x6488 / 0x168) / 0x3c;

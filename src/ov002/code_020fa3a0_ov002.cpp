@@ -1969,7 +1969,7 @@ s32 ModeField::StopTouchWhileIdle(s32 playerIndex, TPTarget *touched) {
                     nextActionObject = releasedCharacter;
                     nextSelectedMember = NULL;
                 } else if (player->mPointedCharacter.GetCharacter() == releasedCharacter) {
-                    SetDragLocked((gGameData->mPlayerRecordIndices + 1)[player->mPlayerIndex], 1);
+                    SetDragLocked(gGameData->mPlayerInputIndices[player->mPlayerIndex], 1);
                     result = 1;
                 }
             } else {
@@ -2145,13 +2145,24 @@ s32 ModeField::StartTouchWhileOnPartyMap(s32 playerIndex, TPTarget *touched) {
     return result != 0 ? 2 : 0;
 }
 
+// The player a touch or pad input belongs to; 1 when it is nobody's.
+static inline s32 FindPlayerOfInput(s32 inputIndex) {
+    GameData *gameData = gGameData;
+    s32 playerIndex = 0;
+    s32 playerCount = gameData->mPlayerCount;
+    for (; playerIndex < playerCount; playerIndex++) {
+        if (inputIndex == gameData->mPlayerInputIndices[playerIndex]) {
+            return playerIndex;
+        }
+    }
+    return 1;
+}
+
 // Routes a new touch to its player, once the menu and the HP gauge have had their claim on it.
 s32 ModeField::OnTouchPressed(s32 inputIndex, ScreenPoint *touchPos, TPTarget *touched) {
     s32 result;
     s32 playerIndex;
-    GameData *gameData;
     FieldPlayer *player;
-    s32 playerCount;
     if (IsPointOnMenu(mMenuMgr, touchPos->mX, touchPos->mY) != FALSE) {
         return 0;
     }
@@ -2159,16 +2170,7 @@ s32 ModeField::OnTouchPressed(s32 inputIndex, ScreenPoint *touchPos, TPTarget *t
         return 0;
     }
     result = 0;
-    gameData = gGameData;
-    playerIndex = result;
-    playerCount = gameData->mPlayerCount;
-    for (; playerIndex < playerCount; playerIndex++) {
-        if (inputIndex == (gameData->mPlayerRecordIndices + 1)[playerIndex]) {
-            goto found;
-        }
-    }
-    playerIndex = 1;
-found:
+    playerIndex = FindPlayerOfInput(inputIndex);
     player = mPlayers[playerIndex];
     if (player != NULL) {
         if (player->mState == FIELD_PLAYER_STATE_IDLE) {
@@ -2186,7 +2188,7 @@ found:
         }
     }
     if (result & 1) {
-        UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[(gGameData->mPlayerRecordIndices + 1)[playerIndex]]);
+        UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[playerIndex]]);
     }
     return result;
 }
@@ -2194,19 +2196,8 @@ found:
 s32 ModeField::OnTouchDown(s32 inputIndex, TPTarget *touched) {
     s32 result = 0;
     s32 playerIndex;
-    GameData *gameData;
     FieldPlayer *player;
-    s32 playerCount;
-    gameData = gGameData;
-    playerIndex = result;
-    playerCount = gameData->mPlayerCount;
-    for (; playerIndex < playerCount; playerIndex++) {
-        if (inputIndex == (gameData->mPlayerRecordIndices + 1)[playerIndex]) {
-            goto found;
-        }
-    }
-    playerIndex = 1;
-found:
+    playerIndex = FindPlayerOfInput(inputIndex);
     player = mPlayers[playerIndex];
     if (player != NULL) {
         if (player->mState == FIELD_PLAYER_STATE_IDLE) {
@@ -2221,7 +2212,7 @@ found:
             result = UpdateTouchWhileInTrial(playerIndex, touched);
         }
         if (IsCharacterHandleValid(&player->mPressedCharacter) != FALSE) {
-            UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[(gGameData->mPlayerRecordIndices + 1)[playerIndex]]);
+            UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[playerIndex]]);
         }
     }
     return result;
@@ -2229,20 +2220,9 @@ found:
 
 s32 ModeField::OnTouchReleased(s32 inputIndex, TPTarget *touched) {
     s32 result = 0;
-    GameData *gameData;
     FieldPlayer *player;
     s32 playerIndex;
-    s32 playerCount;
-    gameData = gGameData;
-    playerIndex = result;
-    playerCount = gameData->mPlayerCount;
-    for (; playerIndex < playerCount; playerIndex++) {
-        if (inputIndex == (gameData->mPlayerRecordIndices + 1)[playerIndex]) {
-            goto found;
-        }
-    }
-    playerIndex = 1;
-found:
+    playerIndex = FindPlayerOfInput(inputIndex);
     player = mPlayers[playerIndex];
     if (player != NULL) {
         if (player->mState == FIELD_PLAYER_STATE_IDLE) {
@@ -3026,26 +3006,16 @@ void ModeField::StopCurrentSoundSeq(s32 fadeFrames) {
 CaptureRequest ModeField::MakeCaptureRequest(const Vec3 *center, Character *character) {
     CaptureRequest result;
     Map *map;
-    MapMgr *mapMgr;
     Pokemon *other;
     Vec3 offset;
     Vec3 centerCopy;
-    s32 mapIndex;
     s32 foundCount;
     s32 scale;
     s32 extent;
     s32 heading;
     s32 distance;
     s32 isNear;
-    mapMgr = gMapMgr;
-    for (mapIndex = 0; mapIndex < 4; mapIndex++) {
-        if (mapMgr->mMaps[mapIndex] != 0 && mapMgr->mMaps[mapIndex]->ContainsPoint(center) != FALSE) {
-            map = *(&mapMgr->mMaps[mapIndex]);
-            goto found;
-        }
-    }
-    map = NULL;
-found:
+    map = FindMapAtPosition(center);
     result.mPartyIndex = gGameData->mLocalPlayerIndex;
     result.mCaptureMapId = 0;
     result.mTimeLimit = -1;
@@ -9012,7 +8982,7 @@ void Pokemon::ReleasePokemonYakumonoAbility(Yakumono *yakumono) {
 
 // Free position next to a given one, on the side facing another.
 Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
-    MapColl probe;
+    MapColl probe(0x800);
     Vec3 offset;
     Vec3 result;
     Vec3 fromPos;
@@ -9027,16 +8997,6 @@ Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center) {
     Vec3 centerPos;
     s32 absX;
     s32 absZ;
-    probe.mDisabled = 0;
-    probe.mMap = NULL;
-    probe.mUnroundedRadius = 0x800;
-    probe.mRadius = AdjustProbeRadius(probe, 0x800);
-    probe.mCollisionMask.mCollision = 6;
-    probe.mCollisionMask.mTerrain = 0;
-    probe.mHit = 0;
-    probe.mStuck = 0;
-    probe.mHitCollision.mCollision = 0;
-    probe.mHitCollision.mTerrain = 0;
     offset.x = center->x;
     offset.y = center->y;
     offset.z = center->z;

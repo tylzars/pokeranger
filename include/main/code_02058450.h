@@ -39,6 +39,7 @@ class MapColl {
 public:
     MapColl() {}
     MapColl(s32 a);
+    void SetRadius(s32 radius);
 
     /* 00 */ u8 mDisabled;
     /* 04 */ s32 mUnroundedRadius;

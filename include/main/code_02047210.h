@@ -951,7 +951,7 @@ static inline Vec3 GetViewOrigin() {
     return z;
 }
 
-static inline Map *FindMapAtPosition(Vec3 *position) {
+static inline Map *FindMapAtPosition(const Vec3 *position) {
     MapMgr *mapMgr;
     s32 i;
 

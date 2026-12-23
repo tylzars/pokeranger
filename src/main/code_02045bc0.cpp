@@ -288,7 +288,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed,
     s32 i = 0;
     s32 playerCount = gameData->mPlayerCount;
     for (; i < playerCount; i++) {
-        if (player == (gameData->mPlayerRecordIndices + 1)[i]) {
+        if (player == gameData->mPlayerInputIndices[i]) {
             break;
         }
     }
@@ -366,7 +366,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed,
 static inline s32 FindTouchPartyIndex(s32 player) {
     s32 i;
     for (i = 0; i < (*(GameData **) &gGameData)->mPlayerCount; i++) {
-        if (player == ((*(GameData **) &gGameData)->mPlayerRecordIndices + 1)[i]) {
+        if (player == (*(GameData **) &gGameData)->mPlayerInputIndices[i]) {
             return i;
         }
     }
@@ -381,11 +381,11 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
     s32 i;
     i = FindTouchPartyIndex(player);
     if (i < 1) {
-        pressed = GetPressedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & KEY_TOUCH;
+        pressed = GetPressedKeys(&gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]]) & KEY_TOUCH;
         released =
-            GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & KEY_TOUCH;
-        down = GetHeldKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & KEY_TOUCH;
-        ScreenPoint touchPos = gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]].mTouchPos;
+            GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]]) & KEY_TOUCH;
+        down = GetHeldKeys(&gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]]) & KEY_TOUCH;
+        ScreenPoint touchPos = gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]].mTouchPos;
         ScreenPoint aheadPos;
         u32 blocked = IsPlayerTouchAllowed(this, player) == FALSE;
         s32 recordOffset = player * 0x8c;
@@ -410,12 +410,12 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
             down = pressed;
         }
         if (mPlayerStates[player].mKeyTouchLatch != 0) {
-            InputState *input = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
+            InputState *input = &gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]];
             u32 downKeys = GetHeldKeys(input);
             if (downKeys & GetTouchSubstituteKeyMask(input)) {
                 down |= KEY_TOUCH;
             } else {
-                InputState *releaseInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
+                InputState *releaseInput = &gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]];
                 if (GetReleasedKeys(releaseInput) & GetTouchSubstituteKeyMask(releaseInput)) {
                     mPlayerStates[player].mKeyTouchLatch = FALSE;
                     released |= KEY_TOUCH;
@@ -427,14 +427,14 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
         } else if (IsPriorityAllowed(*this, player, 4)) {
             if ((pressed | released | down) & KEY_TOUCH) {
                 DispatchTouch(this, player, &touchPos, pressed, down, released, FALSE, FALSE);
-            } else if (IsBit3KeyPressed(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]])) {
+            } else if (IsBit3KeyPressed(&gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]])) {
                 if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[i], 12)) {
                     if (IsPlayerMenuOpenAllowed(this, i)) {
                         DispatchTouch(this, player, &touchPos, pressed | KEY_TOUCH, down, released, TRUE, FALSE);
                     }
                 }
             } else {
-                InputState *pressInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
+                InputState *pressInput = &gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]];
                 u32 pressedKeys = GetPressedKeys(pressInput);
                 // The substitute key tries points farther and farther ahead until one takes it.
                 if ((pressedKeys & GetTouchSubstituteKeyMask(pressInput)) && blocked == 0) {
@@ -454,7 +454,7 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
             }
         } else {
             DispatchTouch(this, player, &touchPos, 0, 0,
-                          GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) &
+                          GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[gGameData->mPlayerInputIndices[i]]) &
                               KEY_TOUCH,
                           FALSE, FALSE);
         }

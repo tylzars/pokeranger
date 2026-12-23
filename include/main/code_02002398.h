@@ -36,6 +36,11 @@ inline MapColl::MapColl(s32 a) {
     mHitCollision.mTerrain = 0;
 }
 
+inline void MapColl::SetRadius(s32 radius) {
+    mUnroundedRadius = radius;
+    mRadius = AdjustProbeRadius(*this, radius);
+}
+
 // Character::mCharacterFlags
 #define CHARACTER_FLAG_NEAR_VIEW 1
 #define CHARACTER_FLAG_ALWAYS_UPDATE 2
