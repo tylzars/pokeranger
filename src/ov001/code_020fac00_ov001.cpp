@@ -51,12 +51,12 @@
 
 #pragma explicit_zero_data on
 
-static s32 data_ov001_020fef08 = 0;
-static s32 data_ov001_020fef10 = 0xfff;
+static s32 gWarningHopPhaseMin = 0;
+static s32 gWarningHopPhaseMax = 0xfff;
 
 #pragma explicit_zero_data reset
 
-static const u8 data_ov001_020feb40[128] = {
+static const u8 gWarningShineTexels[128] = {
     0x00, 0x08, 0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1, 0x00, 0x08, 0x10,
     0x20, 0x30, 0x40, 0x58, 0x68, 0x78, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1, 0x00, 0x08, 0x10, 0x20, 0x30, 0x40,
     0x58, 0x68, 0x78, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1, 0x00, 0x08, 0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81,
@@ -66,1089 +66,1122 @@ static const u8 data_ov001_020feb40[128] = {
     0x10, 0x20, 0x30, 0x40, 0x58, 0x68, 0x81, 0x91, 0xa1, 0xb9, 0xc9, 0xd9, 0xe9, 0xf1,
 };
 
-static Unk020fb6ccB *data_ov001_020ff620;
+// The intro now alive; billboards take their VRAM offsets from it.
+static WarningTitleIntro *gWarningTitleIntro;
 
-static inline s32 func_ov001_020fe8b8_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsWarningBillboardFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-s16 func_ov001_020fead4(s32 a) {
+// Cosine and sine of an angle of 0x10000 per turn.
+s16 WarningTitleCos(s32 a) {
     return gSinCosTable[(((a & 0xffff) >> 4) << 1) + 1];
 }
 
-s16 func_ov001_020feabc(s32 a) {
+s16 WarningTitleSin(s32 a) {
     return gSinCosTable[((a & 0xffff) >> 4) << 1];
 }
 
-Unk020fb59cC *Unk020fb59cC::func_ov001_020fea0c(s32 b, const void *c, s32 d, s32 e, const void *f, s32 g) {
-    u32 n;
-    mUnk_00 = b;
-    mUnk_04 = d;
-    mUnk_08 = e;
-    mUnk_0c = data_ov001_020ff620->mUnk_00;
-    mUnk_10 = f != 0 ? data_ov001_020ff620->mUnk_04 : -1;
+// Copies texels and an optional palette in memory to the next free texture and palette VRAM.
+WarningTitleBillboard *WarningTitleBillboard::Upload(s32 format, const void *texels, s32 width, s32 height,
+                                                     const void *palette, s32 paletteSize) {
+    u32 texSize;
+    mFormat = format;
+    mWidth = width;
+    mHeight = height;
+    mTexOffset = gWarningTitleIntro->mNextTexOffset;
+    mPlttOffset = palette != NULL ? gWarningTitleIntro->mNextPlttOffset : -1;
     VBlankIntrWait();
-    s32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (u32) (t[b] * (e * (2 << GetHighestBit(d - 1)))) >> 2;
+    s32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
+    texSize = (u32) (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
     GX_BeginLoadTex();
-    GX_LoadTex(c, data_ov001_020ff620->mUnk_00, n);
+    GX_LoadTex(texels, gWarningTitleIntro->mNextTexOffset, texSize);
     GX_EndLoadTex();
-    if (f != 0) {
+    if (palette != NULL) {
         GX_BeginLoadTexPltt();
-        LoadTexPltt(f, data_ov001_020ff620->mUnk_04, g);
+        LoadTexPltt(palette, gWarningTitleIntro->mNextPlttOffset, paletteSize);
         EndLoadTexPltt();
-        data_ov001_020ff620->mUnk_04 += g;
+        gWarningTitleIntro->mNextPlttOffset += paletteSize;
     }
-    data_ov001_020ff620->mUnk_00 += n;
+    gWarningTitleIntro->mNextTexOffset += texSize;
     return this;
 }
 
-Unk020fb59cC *Unk020fb59cC::func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32 e, const char *f, s32 g) {
-    CompressibleFile f1;
-    CompressibleFile f2;
-    u32 n;
-    u32 m;
-    void *p;
-    void *q;
-    mUnk_00 = b;
-    mUnk_04 = d;
-    mUnk_08 = e;
-    mUnk_0c = data_ov001_020ff620->mUnk_00;
-    mUnk_10 = f != 0 ? data_ov001_020ff620->mUnk_04 : -1;
+// Reads a texture and an optional palette file into the next free texture and palette VRAM.
+WarningTitleBillboard *WarningTitleBillboard::Load(s32 format, const char *texPath, s32 width, s32 height,
+                                                   const char *plttPath, s32 plttSize) {
+    CompressibleFile texFile;
+    CompressibleFile plttFile;
+    u32 texSize;
+    void *texels;
+    void *palette;
+    mFormat = format;
+    mWidth = width;
+    mHeight = height;
+    mTexOffset = gWarningTitleIntro->mNextTexOffset;
+    mPlttOffset = plttPath != NULL ? gWarningTitleIntro->mNextPlttOffset : -1;
     VBlankIntrWait();
-    s32 t[8] = {0, 4, 1, 2, 4, 0, 4, 8};
-    n = (u32) (t[b] * (e * (2 << GetHighestBit(d - 1)))) >> 2;
-    InitAndOpenFile(&f1, c);
-    p = AllocBlock(((GetFileDataSize(&f1) >> 2) + 1) << 2);
-    ReadFileData(&f1, p, 0);
-    DC_FlushRange(p, GetFileDataSize(&f1));
+    s32 halfBits[8] = {0, 4, 1, 2, 4, 0, 4, 8};
+    texSize = (u32) (halfBits[format] * (height * (2 << GetHighestBit(width - 1)))) >> 2;
+    InitAndOpenFile(&texFile, texPath);
+    texels = AllocBlock(((GetFileDataSize(&texFile) >> 2) + 1) << 2);
+    ReadFileData(&texFile, texels, 0);
+    DC_FlushRange(texels, GetFileDataSize(&texFile));
     GX_BeginLoadTex();
-    GX_LoadTex(p, data_ov001_020ff620->mUnk_00, n);
+    GX_LoadTex(texels, gWarningTitleIntro->mNextTexOffset, texSize);
     GX_EndLoadTex();
-    if (f != 0) {
-        InitAndOpenFile(&f2, f);
-        q = AllocBlock(((GetFileDataSize(&f2) >> 2) + 1) << 2);
-        ReadFileData(&f2, q, 0);
-        DC_FlushRange(q, GetFileDataSize(&f2));
+    if (plttPath != NULL) {
+        InitAndOpenFile(&plttFile, plttPath);
+        palette = AllocBlock(((GetFileDataSize(&plttFile) >> 2) + 1) << 2);
+        ReadFileData(&plttFile, palette, 0);
+        DC_FlushRange(palette, GetFileDataSize(&plttFile));
         GX_BeginLoadTexPltt();
-        LoadTexPltt(q, data_ov001_020ff620->mUnk_04, g);
+        LoadTexPltt(palette, gWarningTitleIntro->mNextPlttOffset, plttSize);
         EndLoadTexPltt();
-        data_ov001_020ff620->mUnk_04 += g;
-        FreeBlock(q);
-        if (func_ov001_020fe8b8_inline(&f2) != 0) {
-            FS_CloseFile(&f2);
+        gWarningTitleIntro->mNextPlttOffset += plttSize;
+        FreeBlock(palette);
+        if (IsWarningBillboardFileOpen(&plttFile) != 0) {
+            FS_CloseFile(&plttFile);
         }
     }
-    data_ov001_020ff620->mUnk_00 += n;
-    FreeBlock(p);
-    if (func_ov001_020fe8b8_inline(&f1) != 0) {
-        FS_CloseFile(&f1);
+    gWarningTitleIntro->mNextTexOffset += texSize;
+    FreeBlock(texels);
+    if (IsWarningBillboardFileOpen(&texFile) != 0) {
+        FS_CloseFile(&texFile);
     }
     return this;
 }
 
-static s32 data_ov001_020fef04 = -0x200;
+static s32 gWarningStarDepthMin = -0x200;
 
-static const u16 data_ov001_020feafc[2] = {0x7fff, 0x7fff};
+// Two white colours of the shine gradient.
+static const u16 gWarningShinePalette[2] = {COLOR15_WHITE, COLOR15_WHITE};
 
 #pragma explicit_zero_data on
 
-static s32 data_ov001_020fef0c = 0x8ca0;
-static s32 data_ov001_020feefc = 0x1000;
-static s32 data_ov001_020fef00 = 0;
-static s32 data_ov001_020feef4 = 0x1f;
-static s32 data_ov001_020feef8 = 0xc0000;
+static s32 gWarningIntroScaleMax = 0x8ca0;
+static s32 gWarningStarDepthMax = FIXED12_UNIT;
+static s32 gWarningFirstStarMin = 0;
+static s32 gWarningFadeAlphaMax = 0x1f;
+static s32 gWarningWaveTexTMax = 0xc0000;
 
 #pragma explicit_zero_data reset
 
-void Unk020fb59cC::func_ov001_020fe7d4(s32 b, s32 c, s32 d) {
-    s32 t1 = (b - 0x80000) / 128;
-    s32 t2 = -(c - 0x60000) / 96;
-    s32 r4 = (u32) (mUnk_04 << 12) >> 8;
-    s32 r2 = (u32) (mUnk_08 << 12) / 192;
+// Draws the whole texture centred on screen position (x, y), given in fx32 pixels.
+void WarningTitleBillboard::Draw(s32 x, s32 y, s32 z) {
+    s32 centerX = (x - 0x80000) / 128;
+    s32 centerY = -(y - 0x60000) / 96;
+    s32 halfWidth = (u32) (mWidth << 12) >> 8;
+    s32 halfHeight = (u32) (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 + r2) << 16);
-    reg_G3_VTX_16 = (u16) (s16) d;
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4);
-    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 + r2) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4) | ((u16) (s16) (mUnk_08 << 4) << 16);
-    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 - r2) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_08 << 4) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 - r2) << 16);
+    reg_G3_VTX_16 = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_VTX_16 = (u16) (s16) z;
+    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | ((u16) (s16) (mHeight << 4) << 16);
+    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_VTX_XY = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
 }
 
-void Unk020fb59cC::func_ov001_020fe6b8(s32 b, s32 c, s32 d, s32 e) {
-    s32 t1 = (b - 0x80000) / 128;
-    s32 t2 = -(c - 0x60000) / 96;
-    s32 r4 = (_ll_mul((s32) ((u32) (mUnk_04 << 12) >> 8), e) + 0x800) >> 12;
-    s32 r2 = (_ll_mul((s32) ((u32) (mUnk_08 << 12) / 192), e) + 0x800) >> 12;
+void WarningTitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
+    s32 centerX = (x - 0x80000) / 128;
+    s32 centerY = -(y - 0x60000) / 96;
+    s32 halfWidth = (_ll_mul((s32) ((u32) (mWidth << 12) >> 8), scale) + 0x800) >> 12;
+    s32 halfHeight = (_ll_mul((s32) ((u32) (mHeight << 12) / 192), scale) + 0x800) >> 12;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 + r2) << 16);
-    reg_G3_VTX_16 = (u16) (s16) d;
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4);
-    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 + r2) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_04 << 4) | ((u16) (s16) (mUnk_08 << 4) << 16);
-    reg_G3_VTX_XY = (u16) (s16) (t1 + r4) | ((u16) (s16) (t2 - r2) << 16);
-    reg_G3_TEXCOORD = (u16) (s16) (mUnk_08 << 4) << 16;
-    reg_G3_VTX_XY = (u16) (s16) (t1 - r4) | ((u16) (s16) (t2 - r2) << 16);
+    reg_G3_VTX_16 = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_VTX_16 = (u16) (s16) z;
+    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY + halfHeight) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4) | ((u16) (s16) (mHeight << 4) << 16);
+    reg_G3_VTX_XY = (u16) (s16) (centerX + halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_VTX_XY = (u16) (s16) (centerX - halfWidth) | ((u16) (s16) (centerY - halfHeight) << 16);
 }
 
-static inline const s32 &func_ov001_020fd6c8_inline(const s32 &x, const s32 &y) {
-    return x < y ? x : y;
+static inline const s32 &WarningTitleMin(const s32 &first, const s32 &second) {
+    return first < second ? first : second;
 }
 
-static inline const s32 &func_ov001_020fe050_inline(const s32 &x, const s32 &y) {
-    return x < y ? y : x;
+static inline const s32 &WarningTitleMax(const s32 &first, const s32 &second) {
+    return first < second ? second : first;
 }
 
-static inline void func_ov001_020fd744_inline(Unk020fb59cC *s, u32 k) {
-    reg_G3_TEXIMAGE_PARAM = func_ov001_020fd744_inline2((Unk020fd744) s->mUnk_00, GetHighestBit(s->mUnk_04 - 1) - 2,
-                                                        GetHighestBit(s->mUnk_08 - 1) - 2, s->mUnk_0c, k);
-    if (s->mUnk_10 != -1) {
-        s32 t = 0;
-        if (s->mUnk_00 == 2) {
-            t = 1;
+static inline void SetWarningTitleBillboardTexture(WarningTitleBillboard *billboard, u32 params) {
+    reg_G3_TEXIMAGE_PARAM =
+        MakeWarningTitleTexParam((WarningTitleTexFormat) billboard->mFormat, GetHighestBit(billboard->mWidth - 1) - 2,
+                                 GetHighestBit(billboard->mHeight - 1) - 2, billboard->mTexOffset, params);
+    if (billboard->mPlttOffset != -1) {
+        s32 shiftReduction = 0;
+        if (billboard->mFormat == 2) {
+            shiftReduction = 1;
         }
-        reg_G3_TEXPLTT_BASE = (u32) s->mUnk_10 >> (4 - t);
+        reg_G3_TEXPLTT_BASE = (u32) billboard->mPlttOffset >> (4 - shiftReduction);
     }
 }
 
-void func_ov001_020fe5ac(Unk020fb59cC *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h) {
-    f = (f - 0x80000) / 128;
-    g = -(g - 0x60000) / 96;
-    s32 q = Abs((d - b << 12) / 256);
-    s32 r0 = Abs((((s32) e - c) << 12) / 192);
-    u32 v1 = (u16) (s16) (c << 4) << 16;
-    u32 v2 = (u16) (s16) (b << 4);
-    reg_G3_TEXCOORD = v2 | v1;
-    u32 y1 = (u16) (s16) (g + r0) << 16;
-    u32 x1 = (u16) (s16) (f - q);
-    reg_G3_VTX_16 = x1 | y1;
-    reg_G3_VTX_16 = (u16) (s16) h;
-    u32 v3 = (u16) (s16) (d << 4);
-    reg_G3_TEXCOORD = v3 | v1;
-    u32 x2 = (u16) (s16) (f + q);
-    reg_G3_VTX_XY = x2 | y1;
-    u32 v4 = (u16) (s16) (e << 4) << 16;
-    reg_G3_TEXCOORD = v3 | v4;
-    u32 y2 = (u16) (s16) (g - r0) << 16;
-    reg_G3_VTX_XY = x2 | y2;
-    reg_G3_TEXCOORD = v2 | v4;
-    reg_G3_VTX_XY = x1 | y2;
+// Draws a texel rectangle of the texture centred on (x, y).
+void DrawWarningTitleBillboardPart(WarningTitleBillboard *billboard, s32 left, s16 top, s32 right, s16 bottom, s32 x,
+                                   s32 y, s32 z) {
+    x = (x - 0x80000) / 128;
+    y = -(y - 0x60000) / 96;
+    s32 halfWidth = Abs((right - left << 12) / 256);
+    s32 halfHeight = Abs((((s32) bottom - top) << 12) / 192);
+    u32 topCoord = (u16) (s16) (top << 4) << 16;
+    u32 leftCoord = (u16) (s16) (left << 4);
+    reg_G3_TEXCOORD = leftCoord | topCoord;
+    u32 topBits = (u16) (s16) (y + halfHeight) << 16;
+    u32 leftX = (u16) (s16) (x - halfWidth);
+    reg_G3_VTX_16 = leftX | topBits;
+    reg_G3_VTX_16 = (u16) (s16) z;
+    u32 rightCoord = (u16) (s16) (right << 4);
+    reg_G3_TEXCOORD = rightCoord | topCoord;
+    u32 rightX = (u16) (s16) (x + halfWidth);
+    reg_G3_VTX_XY = rightX | topBits;
+    u32 bottomCoord = (u16) (s16) (bottom << 4) << 16;
+    reg_G3_TEXCOORD = rightCoord | bottomCoord;
+    u32 bottomBits = (u16) (s16) (y - halfHeight) << 16;
+    reg_G3_VTX_XY = rightX | bottomBits;
+    reg_G3_TEXCOORD = leftCoord | bottomCoord;
+    reg_G3_VTX_XY = leftX | bottomBits;
 }
 
-void func_ov001_020fe460(Unk020fb59cC *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i) {
-    f = (f - 0x80000) / 128;
-    g = -(g - 0x60000) / 96;
-    s32 q = Abs((s32) ((_ll_mul((d - b << 12) / 256, i) + 0x800) >> 12));
-    s32 r1 = Abs((s32) ((_ll_mul((((s32) e - c) << 12) / 192, i) + 0x800) >> 12));
-    u32 v1 = (u16) (s16) (c << 4) << 16;
-    u32 v2 = (u16) (s16) (b << 4);
-    reg_G3_TEXCOORD = v2 | v1;
-    u32 y1 = (u16) (s16) (g + r1) << 16;
-    u32 x1 = (u16) (s16) (f - q);
-    reg_G3_VTX_16 = x1 | y1;
-    reg_G3_VTX_16 = (u16) (s16) h;
-    u32 v3 = (u16) (s16) (d << 4);
-    reg_G3_TEXCOORD = v3 | v1;
-    u32 x2 = (u16) (s16) (f + q);
-    reg_G3_VTX_XY = x2 | y1;
-    u32 v4 = (u16) (s16) (e << 4) << 16;
-    reg_G3_TEXCOORD = v3 | v4;
-    u32 y2 = (u16) (s16) (g - r1) << 16;
-    reg_G3_VTX_XY = x2 | y2;
-    reg_G3_TEXCOORD = v2 | v4;
-    reg_G3_VTX_XY = x1 | y2;
+void DrawWarningTitleBillboardPartScaled(WarningTitleBillboard *billboard, s32 left, s16 top, s32 right, s16 bottom,
+                                         s32 x, s32 y, s32 z, s32 scale) {
+    x = (x - 0x80000) / 128;
+    y = -(y - 0x60000) / 96;
+    s32 halfWidth = Abs((s32) ((_ll_mul((right - left << 12) / 256, scale) + 0x800) >> 12));
+    s32 halfHeight = Abs((s32) ((_ll_mul((((s32) bottom - top) << 12) / 192, scale) + 0x800) >> 12));
+    u32 topCoord = (u16) (s16) (top << 4) << 16;
+    u32 leftCoord = (u16) (s16) (left << 4);
+    reg_G3_TEXCOORD = leftCoord | topCoord;
+    u32 topBits = (u16) (s16) (y + halfHeight) << 16;
+    u32 leftX = (u16) (s16) (x - halfWidth);
+    reg_G3_VTX_16 = leftX | topBits;
+    reg_G3_VTX_16 = (u16) (s16) z;
+    u32 rightCoord = (u16) (s16) (right << 4);
+    reg_G3_TEXCOORD = rightCoord | topCoord;
+    u32 rightX = (u16) (s16) (x + halfWidth);
+    reg_G3_VTX_XY = rightX | topBits;
+    u32 bottomCoord = (u16) (s16) (bottom << 4) << 16;
+    reg_G3_TEXCOORD = rightCoord | bottomCoord;
+    u32 bottomBits = (u16) (s16) (y - halfHeight) << 16;
+    reg_G3_VTX_XY = rightX | bottomBits;
+    reg_G3_TEXCOORD = leftCoord | bottomCoord;
+    reg_G3_VTX_XY = leftX | bottomBits;
 }
 
-static inline s32 func_ov001_020fe120_inline(RandomState *r, u32 n) {
-    u32 a;
-    r->mValue *= RANDOM_MULTIPLIER;
-    a = r->mValue;
-    r->mValue *= RANDOM_MULTIPLIER;
-    return ((u64) ((a & 0xffff0000) | (r->mValue >> 16)) * n) >> 32;
+// A random number below limit, from two steps of the generator.
+static inline s32 WarningTitleRandom(RandomState *random, u32 limit) {
+    u32 high;
+    random->mValue *= RANDOM_MULTIPLIER;
+    high = random->mValue;
+    random->mValue *= RANDOM_MULTIPLIER;
+    return ((u64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
 }
 
-void Unk020fb6ccB::func_ov001_020fe120(s32 b) {
-    RandomState r;
-    s32 q;
-    s32 n;
-    s32 k;
-    u32 i;
-    s32 x;
-    s32 w;
-    s32 y;
-    s32 z;
-    s32 c;
-    Vec3 u;
-    Vec3 v;
-    Vec3 p;
+// One intro frame: stars burst out around the pokemonD picture.
+void WarningTitleIntro::Draw(s32 frame) {
+    RandomState random;
+    s32 phase;
+    s32 value;
+    s32 kind;
+    u32 star;
+    s32 burstClock;
+    s32 scale;
+    s32 first;
+    s32 work;
+    s32 zoom;
+    Vec3 axis;
+    Vec3 side;
+    Vec3 position;
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    func_ov001_020fd744_inline(&mUnk_1c, 0x200f0000);
+    SetWarningTitleBillboardTexture(&mStarC, 0x200f0000);
     reg_G3_POLYGON_ATTR = 0x021f00c0;
-    x = (b + 300) * (b + 300) * (b + 300) / 0x493e0;
-    y = (x - 250) / 50;
-    i = func_ov001_020fe050_inline(y, data_ov001_020fef00);
-    z = x / 50;
-    for (; i <= z; i++) {
-        r.mSeed = i * 130 + 0x10e1;
-        r.mValue = i * 130 + 0x10e1;
-        __clear(&p, 12);
-        n = func_ov001_020fe120_inline(&r, 0x10000);
-        u.x = func_ov001_020fead4(n);
-        u.y = func_ov001_020feabc(n);
-        u.z = RandomBelow(&r, 0x1000) - 0x800;
-        VEC_Normalize(&u, &u);
-        v.y = 0;
-        v.x = 0;
-        v.z = 0x1000;
-        VEC_CrossProduct(&u, &v, &v);
-        VEC_Normalize(&v, &v);
-        q = (u32) (x - i * 50 << 12) / 300;
-        n = 0x1000 - q << 8;
-        VEC_MultAdd(_ll_mul(func_ov001_020fead4(q = q * 5), n) + 0x800 >> 12, &u, &p, &p);
-        VEC_MultAdd(_ll_mul(func_ov001_020feabc(q), n) + 0x800 >> 12, &v, &p, &p);
-        if (n < 100000) {
-            n = func_ov001_020feabc((n << 14) / 100000);
+    burstClock = (frame + 300) * (frame + 300) * (frame + 300) / 0x493e0;
+    first = (burstClock - 250) / 50;
+    star = WarningTitleMax(first, gWarningFirstStarMin);
+    work = burstClock / 50;
+    for (; star <= work; star++) {
+        random.mSeed = star * 130 + 0x10e1;
+        random.mValue = star * 130 + 0x10e1;
+        __clear(&position, 12);
+        value = WarningTitleRandom(&random, 0x10000);
+        axis.x = WarningTitleCos(value);
+        axis.y = WarningTitleSin(value);
+        axis.z = RandomBelow(&random, FIXED12_UNIT) - 0x800;
+        VEC_Normalize(&axis, &axis);
+        side.y = 0;
+        side.x = 0;
+        side.z = FIXED12_UNIT;
+        VEC_CrossProduct(&axis, &side, &side);
+        VEC_Normalize(&side, &side);
+        phase = (u32) (burstClock - star * 50 << 12) / 300;
+        value = FIXED12_UNIT - phase << 8;
+        VEC_MultAdd(_ll_mul(WarningTitleCos(phase = phase * 5), value) + 0x800 >> 12, &axis, &position, &position);
+        VEC_MultAdd(_ll_mul(WarningTitleSin(phase), value) + 0x800 >> 12, &side, &position, &position);
+        if (value < 100000) {
+            value = WarningTitleSin((value << 14) / 100000);
         } else {
-            n = 0x1000;
+            value = FIXED12_UNIT;
         }
-        k = RandomBelow(&r, 4);
-        func_ov001_020fe050(k, p.x, p.y, p.z / 32, n);
+        kind = RandomBelow(&random, 4);
+        DrawStar(kind, position.x, position.y, position.z / 32, value);
     }
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x031f00c0;
-    w = (u32) (b << 12) / 300;
-    w = 0x1000 - w;
-    z = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(w))));
-    w = _ll_mul(FX_Sqrt(FX_Sqrt(w)), z) + 0x800 >> 12;
-    if (w > 0) {
-        w = InvertFixed(w);
+    scale = (u32) (frame << 12) / 300;
+    scale = FIXED12_UNIT - scale;
+    work = FX_Sqrt(FX_Sqrt(FX_Sqrt(FX_Sqrt(scale))));
+    scale = _ll_mul(FX_Sqrt(FX_Sqrt(scale)), work) + 0x800 >> 12;
+    if (scale > 0) {
+        scale = InvertFixed(scale);
     }
-    func_ov001_020fd744_inline(&mUnk_08, 0x200f0000);
-    w = func_ov001_020fd6c8_inline(data_ov001_020fef0c, w);
-    c = w - 0x1000;
-    reg_G3_MTX_SCALE = c / 4;
-    reg_G3_MTX_SCALE = c / 8;
-    reg_G3_MTX_SCALE = 0x1000;
-    reg_G3_COLOR = 0x7fff;
+    SetWarningTitleBillboardTexture(&mPokemonD, 0x200f0000);
+    scale = WarningTitleMin(gWarningIntroScaleMax, scale);
+    zoom = scale - FIXED12_UNIT;
+    reg_G3_MTX_SCALE = zoom / 4;
+    reg_G3_MTX_SCALE = zoom / 8;
+    reg_G3_MTX_SCALE = FIXED12_UNIT;
+    reg_G3_COLOR = COLOR15_WHITE;
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_08.func_ov001_020fe6b8(0x80000, 0x60000, -4, w);
+    mPokemonD.DrawScaled(0x80000, 0x60000, -4, scale);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 }
 
-void Unk020fb6ccB::func_ov001_020fe050(s32 b, s32 c, s32 d, s32 e, s32 f) {
-    u32 v1;
-    e = func_ov001_020fe050_inline(e, data_ov001_020fef04);
-    e = func_ov001_020fd6c8_inline(data_ov001_020feefc, e);
-    switch (b) {
+// One star in one of four colours; a greater depth draws it smaller.
+void WarningTitleIntro::DrawStar(s32 kind, s32 x, s32 y, s32 depth, s32 scale) {
+    u32 color;
+    depth = WarningTitleMax(depth, gWarningStarDepthMin);
+    depth = WarningTitleMin(gWarningStarDepthMax, depth);
+    switch (kind) {
         case 0:
-            v1 = 0x7fff;
+            color = COLOR15_WHITE;
             break;
         case 1:
-            v1 = 0x3dff;
+            color = 0x3dff;
             break;
         case 2:
-            v1 = 0x3fef;
+            color = 0x3fef;
             break;
         case 3:
-            v1 = 0x7def;
+            color = 0x7def;
             break;
     }
-    s32 r = InvertFixed(e * 4 + 0x1000);
+    s32 perspective = InvertFixed(depth * 4 + FIXED12_UNIT);
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_COLOR = v1;
-    mUnk_1c.func_ov001_020fe6b8(c + 0x80000, d + 0x60000, -1, (_ll_mul(r, f) + 0x800) >> 12);
+    reg_G3_COLOR = color;
+    mStarC.DrawScaled(x + 0x80000, y + 0x60000, -1, (_ll_mul(perspective, scale) + 0x800) >> 12);
     reg_G3_END_VTXS = 0;
 }
 
-void Back2::func_ov001_020fdd6c(s32 b) {
-    u32 r;
-    u32 s;
-    s32 t;
+// The scenery, the copyright line and the logo, with a shine that crosses now and then.
+void Back2::Draw(s32 frame) {
+    u32 shineTime;
+    u32 shineX;
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-    reg_G3_COLOR = 0x7fff;
-    func_v0(b);
-    func_ov001_020fd744_inline(&mUnk_68, 0x200f0000);
+    reg_G3_COLOR = COLOR15_WHITE;
+    DrawScenery(frame);
+    SetWarningTitleBillboardTexture(&mCopyright, 0x200f0000);
     reg_G3_POLYGON_ATTR = 0x001f00c0;
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_68.func_ov001_020fe7d4(0x80000, 0xb0000, -10);
+    mCopyright.Draw(0x80000, 0xb0000, -10);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x211f00c0;
-    func_ov001_020fd744_inline(&mUnk_18, 0x200f0000);
+    SetWarningTitleBillboardTexture(&mRangerLogoBack, 0x200f0000);
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_18.func_ov001_020fe7d4(0x89000, 0x42000, -9);
+    mRangerLogoBack.Draw(0x89000, 0x42000, -9);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x211f00c0;
-    func_ov001_020fd744_inline(&mUnk_04, 0x200f0000);
+    SetWarningTitleBillboardTexture(&mRangerLogo, 0x200f0000);
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_04.func_ov001_020fe7d4(0x92000, 0x44000, -10);
+    mRangerLogo.Draw(0x92000, 0x44000, -10);
     reg_G3_END_VTXS = 0;
-    func_ov001_020fd744_inline(&mUnk_54, 0x50000);
+    SetWarningTitleBillboardTexture(&mShine, 0x50000);
     reg_G3_POLYGON_ATTR = 0x211f40c0;
-    r = b - 0x1c2;
-    if (((r / 40) & 15) == 0) {
+    shineTime = frame - 0x1c2;
+    if (((shineTime / 40) & 15) == 0) {
         reg_G3_BEGIN_VTXS = 1;
-        s = r % 40 * 0x2328 / 40 - 0x1194;
+        shineX = shineTime % 40 * 0x2328 / 40 - 0x1194;
         reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_16 = (u16) (s16) (s - 0x52c);
+        reg_G3_VTX_16 = (u16) (s16) (shineX - 0x52c);
         reg_G3_VTX_16 = 0xfff6;
         reg_G3_TEXCOORD = 0x200;
-        reg_G3_VTX_XY = (u16) (s16) (s + 0x2d4);
+        reg_G3_VTX_XY = (u16) (s16) (shineX + 0x2d4);
         reg_G3_TEXCOORD = 0x00800200;
-        reg_G3_VTX_XY = (u16) (s16) (s + 0x52c) | 0x3e800000;
+        reg_G3_VTX_XY = (u16) (s16) (shineX + 0x52c) | 0x3e800000;
         reg_G3_TEXCOORD = 0x800000;
-        reg_G3_VTX_XY = (u16) (s16) (s - 0x2d4) | 0x3e800000;
+        reg_G3_VTX_XY = (u16) (s16) (shineX - 0x2d4) | 0x3e800000;
         reg_G3_END_VTXS = 0;
     }
 }
 
-void Land2::func_v0(u32 b) {
-    RandomState r;
-    s32 q;
-    s32 n;
-    s32 k;
+void Land2::DrawScenery(u32 frame) {
+    RandomState random;
     u32 i;
-    s32 s;
-    s32 e;
-    s32 d;
-    s32 g;
-    s32 h;
-    s32 j;
-    func_ov001_020fd744_inline(&mUnk_7c, 0xf0000);
+    s32 drift;
+    s32 onidrillFrame;
+    s32 angle;
+    s32 cosX;
+    s32 sinY;
+    s32 cosScale;
+    SetWarningTitleBillboardTexture(&mPokemonA, 0xf0000);
     reg_G3_POLYGON_ATTR = 0x001f00d0;
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_7c.func_ov001_020fe7d4(0x80000, 0x60000, 0);
+    mPokemonA.Draw(0x80000, 0x60000, 0);
     reg_G3_END_VTXS = 0;
-    func_ov001_020fda34(this, &mUnk_cc, 0x57, 0x12, 0x1000 - (func_ov001_020fead4(b * 0x1f40) + 0x1000) / 4);
-    func_ov001_020fda34(this, &mUnk_cc, 0xd8, 0x22, 0x1000 - (func_ov001_020fead4(b * 0x1b58) + 0x1000) / 4);
-    func_ov001_020fda34(this, &mUnk_e0, 0x28, 0x14, 0x1000 - (func_ov001_020fead4(b * 0x1770) + 0x1000) / 4);
-    func_ov001_020fda34(this, &mUnk_e0, 0xf, 0xa, 0x1000 - (func_ov001_020fead4(b * 0x1388) + 0x1000) / 4);
-    func_ov001_020fda34(this, &mUnk_e0, 0xf0, 0xf, 0x1000 - (func_ov001_020fead4(b * 0xfa0) + 0x1000) / 4);
-    s = b * 4;
-    r.mSeed = 1;
-    r.mValue = 1;
+    DrawWarningTitleBillboardAlpha(this, &mStarA, 0x57, 0x12,
+                                   FIXED12_UNIT - (WarningTitleCos(frame * 0x1f40) + FIXED12_UNIT) / 4);
+    DrawWarningTitleBillboardAlpha(this, &mStarA, 0xd8, 0x22,
+                                   FIXED12_UNIT - (WarningTitleCos(frame * 0x1b58) + FIXED12_UNIT) / 4);
+    DrawWarningTitleBillboardAlpha(this, &mStarB, 0x28, 0x14,
+                                   FIXED12_UNIT - (WarningTitleCos(frame * 0x1770) + FIXED12_UNIT) / 4);
+    DrawWarningTitleBillboardAlpha(this, &mStarB, 0xf, 0xa,
+                                   FIXED12_UNIT - (WarningTitleCos(frame * 0x1388) + FIXED12_UNIT) / 4);
+    DrawWarningTitleBillboardAlpha(this, &mStarB, 0xf0, 0xf,
+                                   FIXED12_UNIT - (WarningTitleCos(frame * 0xfa0) + FIXED12_UNIT) / 4);
+    drift = frame * 4;
+    random.mSeed = 1;
+    random.mValue = 1;
     for (i = 0; i < 12; i++) {
-        s32 x = RandomBelow(&r, 3);
-        s32 y = RandomBelow(&r, 0x6000);
-        s32 z = RandomBelow(&r, 0x8000);
-        func_ov001_020fd84c(x, y - 0x3000, (s + z) & 0xfff);
+        s32 cloudKind = RandomBelow(&random, 3);
+        s32 offsetX = RandomBelow(&random, 0x6000);
+        s32 phaseOffset = RandomBelow(&random, 0x8000);
+        DrawCloud(cloudKind, offsetX - 0x3000, (drift + phaseOffset) & 0xfff);
     }
-    d = b * 0x30;
-    e = (b >> 3) & 3;
-    if (((b >> 7) & 1) == 0) {
-        e = 4;
+    angle = frame * 0x30;
+    onidrillFrame = (frame >> 3) & 3;
+    if (((frame >> 7) & 1) == 0) {
+        onidrillFrame = 4;
     }
-    g = func_ov001_020fead4(d);
-    h = func_ov001_020feabc(d);
-    j = func_ov001_020fead4(d);
-    func_ov001_020fd744(e, (_ll_mul(g, 0x1770) + 0x800) >> 12, h - 0xfa0, -2, (0x1000 - j) / 2, 0x4000);
+    cosX = WarningTitleCos(angle);
+    sinY = WarningTitleSin(angle);
+    cosScale = WarningTitleCos(angle);
+    DrawOnidrill(onidrillFrame, (_ll_mul(cosX, 0x1770) + 0x800) >> 12, sinY - 0xfa0, -2, (FIXED12_UNIT - cosScale) / 2,
+                 ANGLE_QUARTER_TURN);
 }
 
-void func_ov001_020fda34(Land2 *a, Unk020fb59cC *b, s32 c, s32 d, s16 e) {
-    func_ov001_020fd744_inline(b, 0xf0000);
-    reg_G3_POLYGON_ATTR = (e * 31 / 0x1000 << 16) | 0x010000c0;
+// Draws a billboard at a pixel position with the given alpha, 0x1000 being opaque.
+void DrawWarningTitleBillboardAlpha(Land2 *owner, WarningTitleBillboard *billboard, s32 x, s32 y, s16 alpha) {
+    SetWarningTitleBillboardTexture(billboard, 0xf0000);
+    reg_G3_POLYGON_ATTR = (alpha * 31 / FIXED12_UNIT << 16) | 0x010000c0;
     reg_G3_BEGIN_VTXS = 1;
-    b->func_ov001_020fe7d4(c << 12, d << 12, -1);
+    billboard->Draw(x << 12, y << 12, -1);
     reg_G3_END_VTXS = 0;
 }
 
-void Land2::func_ov001_020fd84c(s32 b, s16 c, s16 d) {
-    Unk020fb59cC *s;
-    s32 r;
-    switch (b) {
+// One cloud; phase sets how far out and how large it is drawn.
+void Land2::DrawCloud(s32 kind, s16 offsetX, s16 phase) {
+    WarningTitleBillboard *s;
+    s32 perspective;
+    switch (kind) {
         case 0:
-            func_ov001_020fd744_inline(&mUnk_90, 0x200f0000);
+            SetWarningTitleBillboardTexture(&mCloudA, 0x200f0000);
             break;
         case 1:
-            func_ov001_020fd744_inline(&mUnk_a4, 0x200f0000);
+            SetWarningTitleBillboardTexture(&mCloudB, 0x200f0000);
             break;
         case 2:
-            func_ov001_020fd744_inline(&mUnk_b8, 0x200f0000);
+            SetWarningTitleBillboardTexture(&mCloudC, 0x200f0000);
             break;
     }
-    r = InvertFixed(d * 8 + 0x1000);
+    perspective = InvertFixed(phase * 8 + FIXED12_UNIT);
     reg_G3_POLYGON_ATTR = 0x011f00c0;
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_90.func_ov001_020fe6b8(((_ll_mul((c << 8) / 2, r) + 0x800) >> 12) + 0x80000, r * 150 + 0x32000, -r / 1000 - 1,
-                                r * 2);
+    mCloudA.DrawScaled(((_ll_mul((offsetX << 8) / 2, perspective) + 0x800) >> 12) + 0x80000,
+                       perspective * 150 + 0x32000, -perspective / 1000 - 1, perspective * 2);
     reg_G3_END_VTXS = 0;
 }
 
-void Land2::func_ov001_020fd744(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+// One frame of onidrill1, moved, scaled and turned.
+void Land2::DrawOnidrill(s32 frame, s32 x, s32 y, s32 z, s32 scale, s32 angle) {
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x011e00d0;
-    func_ov001_020fd744_inline(&mUnk_f4, 0x200c0000);
+    SetWarningTitleBillboardTexture(&mOnidrill1, 0x200c0000);
     reg_G3_MTX_MODE = 2;
-    reg_G3_MTX_TRANS = c;
-    reg_G3_MTX_TRANS = d;
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = 0;
-    G3_RotZ(func_ov001_020fead4(g), func_ov001_020feabc(g));
-    func_ov001_020fe460(&mUnk_f4, 0, b * 36, 36, (b + 1) * 36, 0x80000, 0x60000, e, f);
+    G3_RotZ(WarningTitleCos(angle), WarningTitleSin(angle));
+    DrawWarningTitleBillboardPartScaled(&mOnidrill1, 0, frame * 36, 36, (frame + 1) * 36, 0x80000, 0x60000, z, scale);
     G3X_InitMtxStack();
 }
 
-void func_ov001_020fd6c8(s32 a, s16 b, s16 c) {
-    s32 r7 = a * 200 + (b + c) * 0x960;
-    s32 r4 = c + 5;
-    s32 v = (c << 16) + (r4 * func_ov001_020feabc(r7) << 12) / 0x2800;
-    s32 r5 = func_ov001_020fd6c8_inline(data_ov001_020feef8, v);
-    u32 v1 = (u16) (s16) (((b << 16) + (r4 * func_ov001_020fead4(r7) << 12) / 0x2800) >> 8);
-    u32 v2 = (u16) (s16) (r5 >> 8) << 16;
-    reg_G3_TEXCOORD = v1 | v2;
+// Texture coordinate of one corner of the rippling background mesh.
+void SetWarningWaveTexCoord(s32 frame, s16 column, s16 row) {
+    s32 angle = frame * 200 + (column + row) * 0x960;
+    s32 amplitude = row + 5;
+    s32 texT = (row << 16) + (amplitude * WarningTitleSin(angle) << 12) / 0x2800;
+    s32 clampedT = WarningTitleMin(gWarningWaveTexTMax, texT);
+    u32 texSBits = (u16) (s16) (((column << 16) + (amplitude * WarningTitleCos(angle) << 12) / 0x2800) >> 8);
+    u32 texTBits = (u16) (s16) (clampedT >> 8) << 16;
+    reg_G3_TEXCOORD = texSBits | texTBits;
 }
 
-void Sea2::func_v0(u32 b) {
-    u32 s28;
-    s32 t5;
-    s32 t6;
-    s32 s40;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    s32 s56;
-    s32 s60;
-    u32 k;
-    s32 z0;
-    s32 z1;
-    s32 z2;
-    s32 t3;
-    s32 t1;
-    s32 t2;
-    s32 c1;
-    s32 c2;
-    u32 n;
-    s32 t4;
-    s32 i;
-    s32 j;
-    u32 m;
-    u32 b6;
-    RandomState r;
-    func_ov001_020fd744_inline(&mUnk_7c, 0xf0000);
+void Sea2::DrawScenery(u32 frame) {
+    u32 bubblePhase;
+    s32 bubbleX;
+    s32 bubbleY;
+    s32 driftAngle;
+    u32 topBits;
+    u32 bottomBits;
+    u32 vertex;
+    s32 swimAngle;
+    s32 swayAngle;
+    u32 bubble;
+    s32 startColumn;
+    s32 topZ;
+    s32 bottomZ;
+    s32 offsetX;
+    s32 randomA;
+    s32 randomB;
+    s32 cosine;
+    s32 sine;
+    u32 extraBubble;
+    s32 offsetY;
+    s32 row;
+    s32 column;
+    u32 swimmer;
+    u32 phase;
+    RandomState random;
+    SetWarningTitleBillboardTexture(&mPokemonB, 0xf0000);
     reg_G3_POLYGON_ATTR = 0x021f00d0;
-    z1 = 0;
-    z2 = 0;
-    z0 = 0;
-    for (i = 0; i < 12; i++) {
+    topZ = 0;
+    bottomZ = 0;
+    startColumn = 0;
+    for (row = 0; row < 12; row++) {
         reg_G3_BEGIN_VTXS = 3;
-        j = z0;
-        v1 = (u16) (s16) (((96 - i * 16) << 12) / 96) << 16;
-        v2 = (u16) (s16) (((96 - (i + 1) * 16) << 12) / 96) << 16;
+        column = startColumn;
+        topBits = (u16) (s16) (((96 - row * 16) << 12) / 96) << 16;
+        bottomBits = (u16) (s16) (((96 - (row + 1) * 16) << 12) / 96) << 16;
         do {
-            func_ov001_020fd6c8(b, j, i);
-            v3 = (u16) (s16) (((j * 16 - 128) << 12) / 128);
-            reg_G3_VTX_16 = v3 | v1;
-            reg_G3_VTX_16 = z1;
-            func_ov001_020fd6c8(b, j, i + 1);
-            v3 = v3 | v2;
-            reg_G3_VTX_16 = v3;
-            reg_G3_VTX_16 = z2;
-            j++;
-        } while (j < 17);
-        reg_G3_END_VTXS = z2;
+            SetWarningWaveTexCoord(frame, column, row);
+            vertex = (u16) (s16) (((column * 16 - 128) << 12) / 128);
+            reg_G3_VTX_16 = vertex | topBits;
+            reg_G3_VTX_16 = topZ;
+            SetWarningWaveTexCoord(frame, column, row + 1);
+            vertex = vertex | bottomBits;
+            reg_G3_VTX_16 = vertex;
+            reg_G3_VTX_16 = bottomZ;
+            column++;
+        } while (column < 17);
+        reg_G3_END_VTXS = bottomZ;
     }
-    func_ov001_020fd744_inline(&mUnk_90, 0x200f0000);
-    reg_G3_POLYGON_ATTR = ((func_ov001_020fead4(b * 0xfa0) + 0x1000) / 2 * 12 / 0x1000 + 19 << 16) | 0x010000c0;
+    SetWarningTitleBillboardTexture(&mLight, 0x200f0000);
+    reg_G3_POLYGON_ATTR =
+        ((WarningTitleCos(frame * 0xfa0) + FIXED12_UNIT) / 2 * 12 / FIXED12_UNIT + 19 << 16) | 0x010000c0;
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_90.func_ov001_020fe7d4(0x5e000, 0x55000, -1);
+    mLight.Draw(0x5e000, 0x55000, -1);
     reg_G3_END_VTXS = 0;
-    r.mSeed = 13;
-    r.mValue = 13;
-    s56 = b * 16;
-    c1 = func_ov001_020fead4(s56);
-    func_ov001_020fcf98(0, c1 * 2, -func_ov001_020feabc(s56) / 2, -2, 0x1000, 0x4000);
-    for (m = 0; m < 8; m++) {
-        t1 = func_ov001_020fe120_inline(&r, 0x9c4);
-        t2 = func_ov001_020fe120_inline(&r, 0x9c4);
-        t3 = func_ov001_020feabc(s56);
-        t4 = -func_ov001_020fead4(s56) / 2;
-        func_ov001_020fcf98(1, t2 + t3 * 2, t4 + t1, -1, 0x1000, 0xc000);
+    random.mSeed = 13;
+    random.mValue = 13;
+    swimAngle = frame * 16;
+    cosine = WarningTitleCos(swimAngle);
+    DrawMantainOrLovecass(0, cosine * 2, -WarningTitleSin(swimAngle) / 2, -2, FIXED12_UNIT, ANGLE_QUARTER_TURN);
+    for (swimmer = 0; swimmer < 8; swimmer++) {
+        randomA = WarningTitleRandom(&random, 0x9c4);
+        randomB = WarningTitleRandom(&random, 0x9c4);
+        offsetX = WarningTitleSin(swimAngle);
+        offsetY = -WarningTitleCos(swimAngle) / 2;
+        DrawMantainOrLovecass(1, randomB + offsetX * 2, offsetY + randomA, -1, FIXED12_UNIT, ANGLE_MINUS_QUARTER_TURN);
     }
-    s28 = b * 8;
+    bubblePhase = frame * 8;
     reg_G3_POLYGON_ATTR = 0x021f00c0;
-    k = 0;
-    while (k < 32) {
-        b6 = (s28 + RandomBelow(&r, 0x8000)) & 0xfff;
-        t1 = func_ov001_020fe120_inline(&r, 0x1f4000);
-        s60 = b6 * 500;
-        t5 = t1 + func_ov001_020fead4(s60) * 2;
-        t2 = func_ov001_020fe120_inline(&r, 0x1f4000);
-        t6 = t2 + func_ov001_020feabc(s60) * 2;
-        func_ov001_020fd128(t5, t6, b6, 0x1000 - RandomBelow(&r, 0x800));
-        n = 0;
-        s40 = b6 * 800;
-        for (; n < RandomBelow(&r, 4); n++) {
-            t1 = func_ov001_020fe120_inline(&r, 0x40);
-            t2 = func_ov001_020fe120_inline(&r, 0x40000);
-            t3 = func_ov001_020fe120_inline(&r, 0x40000);
-            c1 = func_ov001_020fead4(s40);
-            c2 = func_ov001_020feabc(s40);
-            func_ov001_020fd128(t5 + t3 - 0x20000 + c1 * 5, t6 + t2 - 0x20000 + c2 * 5, b6 + t1 - 32,
-                                (0x1000 - RandomBelow(&r, 0x800)) >> 2);
+    bubble = 0;
+    while (bubble < 32) {
+        phase = (bubblePhase + RandomBelow(&random, 0x8000)) & 0xfff;
+        randomA = WarningTitleRandom(&random, 0x1f4000);
+        swayAngle = phase * 500;
+        bubbleX = randomA + WarningTitleCos(swayAngle) * 2;
+        randomB = WarningTitleRandom(&random, 0x1f4000);
+        bubbleY = randomB + WarningTitleSin(swayAngle) * 2;
+        DrawBubble(bubbleX, bubbleY, phase, FIXED12_UNIT - RandomBelow(&random, 0x800));
+        extraBubble = 0;
+        driftAngle = phase * 800;
+        for (; extraBubble < RandomBelow(&random, 4); extraBubble++) {
+            randomA = WarningTitleRandom(&random, 0x40);
+            randomB = WarningTitleRandom(&random, 0x40000);
+            offsetX = WarningTitleRandom(&random, 0x40000);
+            cosine = WarningTitleCos(driftAngle);
+            sine = WarningTitleSin(driftAngle);
+            DrawBubble(bubbleX + offsetX - 0x20000 + cosine * 5, bubbleY + randomB - 0x20000 + sine * 5,
+                       phase + randomA - 32, (FIXED12_UNIT - RandomBelow(&random, 0x800)) >> 2);
         }
-        k++;
+        bubble++;
     }
 }
 
-void Sea2::func_ov001_020fd128(s32 b, s32 c, s32 d, s32 e) {
-    s32 f;
-    f = (s32) ((_ll_mul(InvertFixed(d * 8 + 0x1000), e) + 0x800) >> 12);
+// One bubble; phase sets its depth.
+void Sea2::DrawBubble(s32 x, s32 y, s32 phase, s32 size) {
+    s32 scale;
+    scale = (s32) ((_ll_mul(InvertFixed(phase * 8 + FIXED12_UNIT), size) + 0x800) >> 12);
     reg_G3_TEXIMAGE_PARAM =
-        func_ov001_020fd744_inline2((Unk020fd744) mUnk_a4.mUnk_00, GetHighestBit(mUnk_a4.mUnk_04 - 1) - 2,
-                                    GetHighestBit(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0x200f0000);
-    if (mUnk_a4.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_a4.mUnk_10 >> (4 - (mUnk_a4.mUnk_00 == 2 ? 1 : 0));
+        MakeWarningTitleTexParam((WarningTitleTexFormat) mBubble.mFormat, GetHighestBit(mBubble.mWidth - 1) - 2,
+                                 GetHighestBit(mBubble.mHeight - 1) - 2, mBubble.mTexOffset, 0x200f0000);
+    if (mBubble.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mBubble.mPlttOffset >> (4 - (mBubble.mFormat == 2 ? 1 : 0));
     }
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_a4.func_ov001_020fe6b8((s32) ((_ll_mul(b, f) + 0x800) >> 12) + 0x28000,
-                                (s32) ((_ll_mul(c, f) + 0x800) >> 12) + 0x28000, -3, f);
+    mBubble.DrawScaled((s32) ((_ll_mul(x, scale) + 0x800) >> 12) + 0x28000,
+                       (s32) ((_ll_mul(y, scale) + 0x800) >> 12) + 0x28000, -3, scale);
     reg_G3_END_VTXS = 0;
 }
 
-void Sea2::func_ov001_020fcf98(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    if (d > 0x400) {
+// One mantain (kind 0) or lovecass, turned by angle.
+void Sea2::DrawMantainOrLovecass(s32 kind, s32 x, s32 y, s32 depth, s32 scale, s32 angle) {
+    if (y > 0x400) {
         return;
     }
     G3X_InitMtxStack();
     reg_G3_POLYGON_ATTR = 0x021f00c0;
-    if (b == 0) {
+    if (kind == 0) {
         reg_G3_TEXIMAGE_PARAM =
-            func_ov001_020fd744_inline2((Unk020fd744) mUnk_e0.mUnk_00, GetHighestBit(mUnk_e0.mUnk_04 - 1) - 2,
-                                        GetHighestBit(mUnk_e0.mUnk_08 - 1) - 2, mUnk_e0.mUnk_0c, 0x200c0000);
-        if (mUnk_e0.mUnk_10 != -1) {
-            reg_G3_TEXPLTT_BASE = (u32) mUnk_e0.mUnk_10 >> (4 - (mUnk_e0.mUnk_00 == 2 ? 1 : 0));
+            MakeWarningTitleTexParam((WarningTitleTexFormat) mMantain.mFormat, GetHighestBit(mMantain.mWidth - 1) - 2,
+                                     GetHighestBit(mMantain.mHeight - 1) - 2, mMantain.mTexOffset, 0x200c0000);
+        if (mMantain.mPlttOffset != -1) {
+            reg_G3_TEXPLTT_BASE = (u32) mMantain.mPlttOffset >> (4 - (mMantain.mFormat == 2 ? 1 : 0));
         }
     } else {
         reg_G3_TEXIMAGE_PARAM =
-            func_ov001_020fd744_inline2((Unk020fd744) mUnk_cc.mUnk_00, GetHighestBit(mUnk_cc.mUnk_04 - 1) - 2,
-                                        GetHighestBit(mUnk_cc.mUnk_08 - 1) - 2, mUnk_cc.mUnk_0c, 0x200c0000);
-        if (mUnk_cc.mUnk_10 != -1) {
-            reg_G3_TEXPLTT_BASE = (u32) mUnk_cc.mUnk_10 >> (4 - (mUnk_cc.mUnk_00 == 2 ? 1 : 0));
+            MakeWarningTitleTexParam((WarningTitleTexFormat) mLovecass.mFormat, GetHighestBit(mLovecass.mWidth - 1) - 2,
+                                     GetHighestBit(mLovecass.mHeight - 1) - 2, mLovecass.mTexOffset, 0x200c0000);
+        if (mLovecass.mPlttOffset != -1) {
+            reg_G3_TEXPLTT_BASE = (u32) mLovecass.mPlttOffset >> (4 - (mLovecass.mFormat == 2 ? 1 : 0));
         }
     }
     reg_G3_MTX_MODE = 2;
-    reg_G3_MTX_TRANS = c;
-    reg_G3_MTX_TRANS = d;
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = 0;
-    G3_RotZ(func_ov001_020fead4(g), func_ov001_020feabc(g));
+    G3_RotZ(WarningTitleCos(angle), WarningTitleSin(angle));
     reg_G3_BEGIN_VTXS = 1;
-    if (b == 0) {
-        mUnk_e0.func_ov001_020fe6b8(0x80000, 0x60000, e, f);
+    if (kind == 0) {
+        mMantain.DrawScaled(0x80000, 0x60000, depth, scale);
     } else {
-        mUnk_cc.func_ov001_020fe6b8(0x80000, 0x60000, e, f);
+        mLovecass.DrawScaled(0x80000, 0x60000, depth, scale);
     }
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 }
 
-static inline const s32 &func_ov001_020fce5c_inline(const s32 &a, const s32 &b) {
-    return a < b ? a : b;
+static inline const s32 &WarningHopMin(const s32 &first, const s32 &second) {
+    return first < second ? first : second;
 }
 
-static inline const s32 &func_ov001_020fce5c_inline2(const s32 &a, const s32 &b) {
-    return a < b ? b : a;
+static inline const s32 &WarningHopMax(const s32 &first, const s32 &second) {
+    return first < second ? second : first;
 }
 
-void func_ov001_020fce5c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 *h) {
-    s32 s = e;
-    s32 t;
-    s32 r;
-    t = DivideFixed((e & 0xfff) - 0x200, 0xc00);
-    e = (e & 0xfffff000) |
-        func_ov001_020fce5c_inline2(func_ov001_020fce5c_inline(data_ov001_020fef10, t), data_ov001_020fef08);
-    *f = a + (s32) ((_ll_mul(c - a, s) + 0x800) >> 12);
-    r = (s32) ((_ll_mul((s & 0xfff) << 2, (s & 0xfff) - 0x1000) + 0x800) >> 12) / 0x100;
-    *g = b + (r + (s32) ((_ll_mul(d - b, s) + 0x800) >> 12));
-    e = e & 0xfff;
-    if (e < 0x55) {
-        *h = 0;
-    } else if (e < 0xaa) {
-        *h = 1;
-    } else if (e < 0x100) {
-        *h = 2;
-    } else if (e < 0xf00) {
-        *h = 3;
-    } else if (e < 0xf56) {
-        *h = 4;
-    } else if (e < 0xfab) {
-        *h = 5;
+void ComputeWarningTitleMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *outX, s32 *outY,
+                                 s32 *outFrame) {
+    s32 progress = time;
+    s32 fraction;
+    s32 arc;
+    fraction = DivideFixed((time & 0xfff) - 0x200, 0xc00);
+    time = (time & 0xfffff000) | WarningHopMax(WarningHopMin(gWarningHopPhaseMax, fraction), gWarningHopPhaseMin);
+    *outX = startX + (s32) ((_ll_mul(endX - startX, progress) + 0x800) >> 12);
+    arc = (s32) ((_ll_mul((progress & 0xfff) << 2, (progress & 0xfff) - FIXED12_UNIT) + 0x800) >> 12) / 0x100;
+    *outY = startY + (arc + (s32) ((_ll_mul(endY - startY, progress) + 0x800) >> 12));
+    time = time & 0xfff;
+    if (time < 0x55) {
+        *outFrame = 0;
+    } else if (time < 0xaa) {
+        *outFrame = 1;
+    } else if (time < 0x100) {
+        *outFrame = 2;
+    } else if (time < 0xf00) {
+        *outFrame = 3;
+    } else if (time < 0xf56) {
+        *outFrame = 4;
+    } else if (time < 0xfab) {
+        *outFrame = 5;
     } else {
-        *h = 6;
+        *outFrame = 6;
     }
 }
 
-static inline void func_ov001_020fbba8_inline(Unk020fd744 d, s32 c, s32 b, u32 a, u32 e) {
-    reg_G3_TEXIMAGE_PARAM = ((b << 23) | ((c << 20) | ((a >> 3) | (d << 26) | 0x40000000))) | (e << 16) | 0x20000000;
+static inline void SetWarningTitleTexParamWrap(WarningTitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset,
+                                               u32 params) {
+    reg_G3_TEXIMAGE_PARAM = ((sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000))) |
+                            (params << 16) | 0x20000000;
 }
 
-static inline void func_ov001_020fbba8_inline2(Unk020fd744 d, s32 c, s32 b, u32 a, u32 e) {
-    reg_G3_TEXIMAGE_PARAM = (b << 23) | ((c << 20) | ((a >> 3) | (d << 26) | 0x40000000)) | e;
+static inline void SetWarningForestTexParam(WarningTitleTexFormat format, s32 sizeS, s32 sizeT, u32 texOffset,
+                                            u32 params) {
+    reg_G3_TEXIMAGE_PARAM = (sizeT << 23) | ((sizeS << 20) | ((texOffset >> 3) | (format << 26) | 0x40000000)) | params;
 }
 
-static inline s32 func_ov001_020fbba8_inline3(s32 a, s32 b, s32 c) {
-    s32 q = (func_ov001_020fead4(a) + 0x1800) / 3;
-    s32 w = func_ov001_020fead4(b) + 0x1000;
-    s32 t = c;
-    if (t != 0) {
-        w /= t;
+static inline s32 GetWarningForestSway(s32 angle, s32 swingAngle, s32 divisor) {
+    s32 amplitude = (WarningTitleCos(angle) + 0x1800) / 3;
+    s32 swing = WarningTitleCos(swingAngle) + FIXED12_UNIT;
+    s32 checkedDivisor = divisor;
+    if (checkedDivisor != 0) {
+        swing /= checkedDivisor;
     }
-    return MUL_FIXED12_ROUNDED(w, q);
+    return MUL_FIXED12_ROUNDED(swing, amplitude);
 }
 
-void Forest2::func_v0(u32 b) {
-    func_ov001_020fbba8_inline2((Unk020fd744) mUnk_7c.mUnk_00, GetHighestBit(mUnk_7c.mUnk_04 - 1) - 2,
-                                GetHighestBit(mUnk_7c.mUnk_08 - 1) - 2, mUnk_7c.mUnk_0c, 0x000f0000);
-    if (mUnk_7c.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_7c.mUnk_10 >> (4 - (mUnk_7c.mUnk_00 == 2));
+void Forest2::DrawScenery(u32 frame) {
+    SetWarningForestTexParam((WarningTitleTexFormat) mPokemonC.mFormat, GetHighestBit(mPokemonC.mWidth - 1) - 2,
+                             GetHighestBit(mPokemonC.mHeight - 1) - 2, mPokemonC.mTexOffset, 0x000f0000);
+    if (mPokemonC.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mPokemonC.mPlttOffset >> (4 - (mPokemonC.mFormat == 2));
     }
     reg_G3_POLYGON_ATTR = 0x001f00d0;
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_7c.func_ov001_020fe7d4(0x80000, 0x60000, 0);
+    mPokemonC.Draw(0x80000, 0x60000, 0);
     reg_G3_END_VTXS = 0;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_POLYGON_ATTR = 0x001f00c0;
-    s32 d = b * 0x50;
+    s32 circleClock = frame * 0x50;
     reg_G3_POLYGON_ATTR = 0x041f00c0;
     reg_G3_MTX_MODE = 2;
-    s32 r = -func_ov001_020fead4(d) / 3 + 1000;
-    reg_G3_MTX_TRANS = func_ov001_020feabc(d) / 6;
-    reg_G3_MTX_TRANS = r;
+    s32 sway = -WarningTitleCos(circleClock) / 3 + 1000;
+    reg_G3_MTX_TRANS = WarningTitleSin(circleClock) / 6;
+    reg_G3_MTX_TRANS = sway;
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_SCALE = 0x800;
     reg_G3_MTX_SCALE = 0x800;
-    reg_G3_MTX_SCALE = 0x1000;
-    G3_RotZ(func_ov001_020feabc(d), func_ov001_020fead4(d));
+    reg_G3_MTX_SCALE = FIXED12_UNIT;
+    G3_RotZ(WarningTitleSin(circleClock), WarningTitleCos(circleClock));
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_180.mUnk_00, GetHighestBit(mUnk_180.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_180.mUnk_08 - 1) - 2, mUnk_180.mUnk_0c, 0xf);
-    if (mUnk_180.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_180.mUnk_10 >> (4 - (mUnk_180.mUnk_00 == 2));
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mOnidrill2.mFormat, GetHighestBit(mOnidrill2.mWidth - 1) - 2,
+                                GetHighestBit(mOnidrill2.mHeight - 1) - 2, mOnidrill2.mTexOffset, 0xf);
+    if (mOnidrill2.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mOnidrill2.mPlttOffset >> (4 - (mOnidrill2.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
-    func_ov001_020fe5ac(&mUnk_180, 0, 0, 0x20, 0x20, 0x80000, 0x60000, -4);
+    DrawWarningTitleBillboardPart(&mOnidrill2, 0, 0, 0x20, 0x20, 0x80000, 0x60000, -4);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
-    r = func_ov001_020fbba8_inline3(b * 0x190, b * 0x7d0, 0x3c);
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_a4.mUnk_00, GetHighestBit(mUnk_a4.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_a4.mUnk_08 - 1) - 2, mUnk_a4.mUnk_0c, 0xf);
-    if (mUnk_a4.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_a4.mUnk_10 >> (4 - (mUnk_a4.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 0x190, frame * 0x7d0, 0x3c);
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeA00.mFormat, GetHighestBit(mTreeA00.mWidth - 1) - 2,
+                                GetHighestBit(mTreeA00.mHeight - 1) - 2, mTreeA00.mTexOffset, 0xf);
+    if (mTreeA00.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeA00.mPlttOffset >> (4 - (mTreeA00.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_a4.func_ov001_020fe7d4(r * 100 + 0x32000, 0x3a000, -1);
+    mTreeA00.Draw(sway * 100 + 0x32000, 0x3a000, -1);
     reg_G3_END_VTXS = 0;
 
-    r = func_ov001_020fbba8_inline3(b * 0x190 + 100, b * 0x9c4, 0x3c) / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_b8.mUnk_00, GetHighestBit(mUnk_b8.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_b8.mUnk_08 - 1) - 2, mUnk_b8.mUnk_0c, 0xf);
-    if (mUnk_b8.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_b8.mUnk_10 >> (4 - (mUnk_b8.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 0x190 + 100, frame * 0x9c4, 0x3c) / 2;
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeA01.mFormat, GetHighestBit(mTreeA01.mWidth - 1) - 2,
+                                GetHighestBit(mTreeA01.mHeight - 1) - 2, mTreeA01.mTexOffset, 0xf);
+    if (mTreeA01.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeA01.mPlttOffset >> (4 - (mTreeA01.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
-    r *= 100;
-    mUnk_b8.func_ov001_020fe7d4(0xca000, r + 0x50000, -1);
+    sway *= 100;
+    mTreeA01.Draw(0xca000, sway + 0x50000, -1);
     reg_G3_END_VTXS = 0;
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_cc.mUnk_00, GetHighestBit(mUnk_cc.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_cc.mUnk_08 - 1) - 2, mUnk_cc.mUnk_0c, 0xf);
-    if (mUnk_cc.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_cc.mUnk_10 >> (4 - (mUnk_cc.mUnk_00 == 2));
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeB00.mFormat, GetHighestBit(mTreeB00.mWidth - 1) - 2,
+                                GetHighestBit(mTreeB00.mHeight - 1) - 2, mTreeB00.mTexOffset, 0xf);
+    if (mTreeB00.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeB00.mPlttOffset >> (4 - (mTreeB00.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_cc.func_ov001_020fe7d4(0x80000, 0x85000, -2);
+    mTreeB00.Draw(0x80000, 0x85000, -2);
     reg_G3_END_VTXS = 0;
 
-    r = func_ov001_020fbba8_inline3(b * 100, b * 0xfa0, 30) / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_e0.mUnk_00, GetHighestBit(mUnk_e0.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_e0.mUnk_08 - 1) - 2, mUnk_e0.mUnk_0c, 0xf);
-    if (mUnk_e0.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_e0.mUnk_10 >> (4 - (mUnk_e0.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 100, frame * 0xfa0, 30) / 2;
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeC00.mFormat, GetHighestBit(mTreeC00.mWidth - 1) - 2,
+                                GetHighestBit(mTreeC00.mHeight - 1) - 2, mTreeC00.mTexOffset, 0xf);
+    if (mTreeC00.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeC00.mPlttOffset >> (4 - (mTreeC00.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
-    r *= 100;
-    mUnk_e0.func_ov001_020fe7d4(0xe4000, r + 0x43000, -3);
+    sway *= 100;
+    mTreeC00.Draw(0xe4000, sway + 0x43000, -3);
     reg_G3_END_VTXS = 0;
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 25, b * 0x1194, 30) / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_f4.mUnk_00, GetHighestBit(mUnk_f4.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_f4.mUnk_08 - 1) - 2, mUnk_f4.mUnk_0c, 0xf);
-    if (mUnk_f4.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_f4.mUnk_10 >> (4 - (mUnk_f4.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 100 + 25, frame * 0x1194, 30) / 2;
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeC01.mFormat, GetHighestBit(mTreeC01.mWidth - 1) - 2,
+                                GetHighestBit(mTreeC01.mHeight - 1) - 2, mTreeC01.mTexOffset, 0xf);
+    if (mTreeC01.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeC01.mPlttOffset >> (4 - (mTreeC01.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
-    r *= 100;
-    mUnk_f4.func_ov001_020fe7d4(0x24000, r + 0x3c000, -3);
+    sway *= 100;
+    mTreeC01.Draw(0x24000, sway + 0x3c000, -3);
     reg_G3_END_VTXS = 0;
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_108.mUnk_00, GetHighestBit(mUnk_108.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_108.mUnk_08 - 1) - 2, mUnk_108.mUnk_0c, 0xf);
-    if (mUnk_108.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_108.mUnk_10 >> (4 - (mUnk_108.mUnk_00 == 2));
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeD00.mFormat, GetHighestBit(mTreeD00.mWidth - 1) - 2,
+                                GetHighestBit(mTreeD00.mHeight - 1) - 2, mTreeD00.mTexOffset, 0xf);
+    if (mTreeD00.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeD00.mPlttOffset >> (4 - (mTreeD00.mFormat == 2));
     }
     reg_G3_BEGIN_VTXS = 1;
-    r = func_ov001_020fbba8_inline3(b * 100, b * 0x1f40, 50) * 30 / 2;
+    sway = GetWarningForestSway(frame * 100, frame * 0x1f40, 50) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0xe74);
     reg_G3_MTX_TRANS = (-0x514);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (0xe74);
     reg_G3_MTX_TRANS = (0x514);
     reg_G3_MTX_TRANS = (0);
-    func_ov001_020fe5ac(&mUnk_108, 0, 0, 32, 24, 0x1a000, 0x7f000, -4);
+    DrawWarningTitleBillboardPart(&mTreeD00, 0, 0, 32, 24, 0x1a000, 0x7f000, -4);
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 5, b * 0x2134, 70) * 30 / 2;
+    sway = GetWarningForestSway(frame * 100 + 5, frame * 0x2134, 70) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0xc1c);
     reg_G3_MTX_TRANS = (-0x9c4);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (0xc1c);
     reg_G3_MTX_TRANS = (0x9c4);
     reg_G3_MTX_TRANS = (0);
-    func_ov001_020fe5ac(&mUnk_108, 16, 24, 42, 50, 0x27000, 0x98000, -4);
+    DrawWarningTitleBillboardPart(&mTreeD00, 16, 24, 42, 50, 0x27000, 0x98000, -4);
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 10, b * 0x1b58, 70) * 30 / 2;
+    sway = GetWarningForestSway(frame * 100 + 10, frame * 0x1b58, 70) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0x9c4);
     reg_G3_MTX_TRANS = (-0xbb8);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (0x9c4);
     reg_G3_MTX_TRANS = (0xbb8);
     reg_G3_MTX_TRANS = (0);
-    func_ov001_020fe5ac(&mUnk_108, 40, 30, 73, 55, 0x43000, 0xa2000, -4);
+    DrawWarningTitleBillboardPart(&mTreeD00, 40, 30, 73, 55, 0x43000, 0xa2000, -4);
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 15, b * 0x2328, 70) * 30 / 2;
+    sway = GetWarningForestSway(frame * 100 + 15, frame * 0x2328, 70) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0x7d0);
     reg_G3_MTX_TRANS = (-0xe10);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (0x7d0);
     reg_G3_MTX_TRANS = (0xe10);
     reg_G3_MTX_TRANS = (0);
-    func_ov001_020fe5ac(&mUnk_108, 55, 57, 77, 70, 0x4c000, 0xb2000, -4);
+    DrawWarningTitleBillboardPart(&mTreeD00, 55, 57, 77, 70, 0x4c000, 0xb2000, -4);
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 20, b * 0x251c, 70) * 30 / 2;
+    sway = GetWarningForestSway(frame * 100 + 20, frame * 0x251c, 70) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0x258);
     reg_G3_MTX_TRANS = (-0xed8);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (0x258);
     reg_G3_MTX_TRANS = (0xed8);
     reg_G3_MTX_TRANS = (0);
-    func_ov001_020fe5ac(&mUnk_108, 95, 61, 119, 72, 0x75000, 0xb5000, -4);
+    DrawWarningTitleBillboardPart(&mTreeD00, 95, 61, 119, 72, 0x75000, 0xb5000, -4);
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 25, b * 0x1770, 150) * 30 / 2;
+    sway = GetWarningForestSway(frame * 100 + 25, frame * 0x1770, 150) * 30 / 2;
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (0x1f4);
     reg_G3_MTX_TRANS = (-0xfa0);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (-0x1f4);
     reg_G3_MTX_TRANS = (0xfa0);
     reg_G3_MTX_TRANS = (0);
-    func_ov001_020fe5ac(&mUnk_108, 122, 49, 155, 78, 0x94000, 0xb3000, -4);
+    DrawWarningTitleBillboardPart(&mTreeD00, 122, 49, 155, 78, 0x94000, 0xb3000, -4);
     G3X_InitMtxStack();
     reg_G3_END_VTXS = 0;
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 5, b * 0xbb8, 80) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_11c.mUnk_00, GetHighestBit(mUnk_11c.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_11c.mUnk_08 - 1) - 2, mUnk_11c.mUnk_0c, 0xf);
-    if (mUnk_11c.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_11c.mUnk_10 >> (4 - (mUnk_11c.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 100 + 5, frame * 0xbb8, 80) * 30 / 2;
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeE00.mFormat, GetHighestBit(mTreeE00.mWidth - 1) - 2,
+                                GetHighestBit(mTreeE00.mHeight - 1) - 2, mTreeE00.mTexOffset, 0xf);
+    if (mTreeE00.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeE00.mPlttOffset >> (4 - (mTreeE00.mFormat == 2));
     }
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (0x9c4);
     reg_G3_MTX_TRANS = (-0xc80);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (-0x9c4);
     reg_G3_MTX_TRANS = (0xc80);
     reg_G3_MTX_TRANS = (0);
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_11c.func_ov001_020fe7d4(0xb1000, 0xa5000, -4);
+    mTreeE00.Draw(0xb1000, 0xa5000, -4);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 15, b * 0xbb8, 70) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_130.mUnk_00, GetHighestBit(mUnk_130.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_130.mUnk_08 - 1) - 2, mUnk_130.mUnk_0c, 0xf);
-    if (mUnk_130.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_130.mUnk_10 >> (4 - (mUnk_130.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 100 + 15, frame * 0xbb8, 70) * 30 / 2;
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeE01.mFormat, GetHighestBit(mTreeE01.mWidth - 1) - 2,
+                                GetHighestBit(mTreeE01.mHeight - 1) - 2, mTreeE01.mTexOffset, 0xf);
+    if (mTreeE01.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeE01.mPlttOffset >> (4 - (mTreeE01.mFormat == 2));
     }
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0x3e8);
     reg_G3_MTX_TRANS = (-0xbb8);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (0x3e8);
     reg_G3_MTX_TRANS = (0xbb8);
     reg_G3_MTX_TRANS = (0);
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_130.func_ov001_020fe7d4(0x70000, 0x9e000, -4);
+    mTreeE01.Draw(0x70000, 0x9e000, -4);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100, b * 0xdac, 80) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_144.mUnk_00, GetHighestBit(mUnk_144.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_144.mUnk_08 - 1) - 2, mUnk_144.mUnk_0c, 0xf);
-    if (mUnk_144.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_144.mUnk_10 >> (4 - (mUnk_144.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 100, frame * 0xdac, 80) * 30 / 2;
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeE02.mFormat, GetHighestBit(mTreeE02.mWidth - 1) - 2,
+                                GetHighestBit(mTreeE02.mHeight - 1) - 2, mTreeE02.mTexOffset, 0xf);
+    if (mTreeE02.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeE02.mPlttOffset >> (4 - (mTreeE02.mFormat == 2));
     }
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (0xd48);
     reg_G3_MTX_TRANS = (-0x320);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (-0xd48);
     reg_G3_MTX_TRANS = (0x320);
     reg_G3_MTX_TRANS = (0);
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_144.func_ov001_020fe7d4(0xc6000, 0x7d000, -4);
+    mTreeE02.Draw(0xc6000, 0x7d000, -4);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 
-    r = func_ov001_020fbba8_inline3(b * 100 + 25, b * 0xaf0, 50) * 30 / 2;
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_158.mUnk_00, GetHighestBit(mUnk_158.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_158.mUnk_08 - 1) - 2, mUnk_158.mUnk_0c, 0xf);
-    if (mUnk_158.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_158.mUnk_10 >> (4 - (mUnk_158.mUnk_00 == 2));
+    sway = GetWarningForestSway(frame * 100 + 25, frame * 0xaf0, 50) * 30 / 2;
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mTreeE03.mFormat, GetHighestBit(mTreeE03.mWidth - 1) - 2,
+                                GetHighestBit(mTreeE03.mHeight - 1) - 2, mTreeE03.mTexOffset, 0xf);
+    if (mTreeE03.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mTreeE03.mPlttOffset >> (4 - (mTreeE03.mFormat == 2));
     }
     reg_G3_MTX_MODE = 2;
     reg_G3_MTX_TRANS = (-0xd48);
     reg_G3_MTX_TRANS = (-0x1f4);
     reg_G3_MTX_TRANS = (0);
-    G3_RotZ(func_ov001_020feabc(r), func_ov001_020fead4(r));
+    G3_RotZ(WarningTitleSin(sway), WarningTitleCos(sway));
     reg_G3_MTX_TRANS = (0xd48);
     reg_G3_MTX_TRANS = (0x1f4);
     reg_G3_MTX_TRANS = (0);
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_158.func_ov001_020fe7d4(0x35000, 0x70000, -4);
+    mTreeE03.Draw(0x35000, 0x70000, -4);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 
-    s32 n = b + 0x9c;
-    u32 z, c;
-    s32 x = func_ov001_020fead4(n * 200) / 0x100 + 8;
-    s32 y = func_ov001_020fead4(n * 1000);
-    z = n * 4 + MUL_FIXED12_ROUNDED(y, x);
-    s32 l = func_ov001_020fead4(n * 200) / 0x80 + 8;
-    y = func_ov001_020fead4(n * 1000);
-    c = n * 2 + MUL_FIXED12_ROUNDED(y, l);
-    z = z * 10 / 10;
-    c = c * 10 / 10 % 0xc0;
-    func_ov001_020fba8c(z & 0xff, c, 0x1000, (s16) (n * 1000 + func_ov001_020feabc(n * 1000)));
+    s32 leafTime = frame + 0x9c;
+    u32 leafX, leafY;
+    s32 amplitudeX = WarningTitleCos(leafTime * 200) / 0x100 + 8;
+    s32 wave = WarningTitleCos(leafTime * 1000);
+    leafX = leafTime * 4 + MUL_FIXED12_ROUNDED(wave, amplitudeX);
+    s32 amplitudeY = WarningTitleCos(leafTime * 200) / 0x80 + 8;
+    wave = WarningTitleCos(leafTime * 1000);
+    leafY = leafTime * 2 + MUL_FIXED12_ROUNDED(wave, amplitudeY);
+    leafX = leafX * 10 / 10;
+    leafY = leafY * 10 / 10 % 0xc0;
+    DrawLeaf(leafX & 0xff, leafY, FIXED12_UNIT, (s16) (leafTime * 1000 + WarningTitleSin(leafTime * 1000)));
 
-    func_ov001_020fbba8_inline((Unk020fd744) mUnk_90.mUnk_00, GetHighestBit(mUnk_90.mUnk_04 - 1) - 2,
-                               GetHighestBit(mUnk_90.mUnk_08 - 1) - 2, mUnk_90.mUnk_0c, 0xf);
-    if (mUnk_90.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_90.mUnk_10 >> (4 - (mUnk_90.mUnk_00 == 2));
+    SetWarningTitleTexParamWrap((WarningTitleTexFormat) mSunLight.mFormat, GetHighestBit(mSunLight.mWidth - 1) - 2,
+                                GetHighestBit(mSunLight.mHeight - 1) - 2, mSunLight.mTexOffset, 0xf);
+    if (mSunLight.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mSunLight.mPlttOffset >> (4 - (mSunLight.mFormat == 2));
     }
-    reg_G3_POLYGON_ATTR = (((func_ov001_020fead4(b * 0x1f40) + 0x1000) / 2 * 7) / 0x1000 + 24) << 16 | 0xc0;
+    reg_G3_POLYGON_ATTR = (((WarningTitleCos(frame * 0x1f40) + FIXED12_UNIT) / 2 * 7) / FIXED12_UNIT + 24) << 16 | 0xc0;
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_COLOR = 0x7fff;
-    mUnk_90.func_ov001_020fe7d4(0x8c000, 0x6e000, -5);
+    reg_G3_COLOR = COLOR15_WHITE;
+    mSunLight.Draw(0x8c000, 0x6e000, -5);
     reg_G3_END_VTXS = 0;
     reg_G3_POLYGON_ATTR = 0x011f00c0;
-    s32 p1;
-    s32 p2;
-    s32 p3;
-    s16 h1 = b * 96 + 0xdcc6;
-    func_ov001_020fce5c(0xc0, 0x78, 0x40, 96, h1, &p1, &p2, &p3);
-    func_ov001_020fb964((s16) p1, (s16) p2, -3, 0x1000, (s16) p3, 0);
-    s16 h5 = d + 0xd477;
-    func_ov001_020fce5c(0x46, 0x9b, 0xaa, 0xa0, h5, &p1, &p2, &p3);
-    func_ov001_020fb964((s16) p1, (s16) p2, -3, 0x800, (s16) p3, 1);
-    h5 = d + 0xb3b2;
-    func_ov001_020fce5c(0xc0, 0x64, 0x74, 0xa0, h5, &p1, &p2, &p3);
-    func_ov001_020fb964((s16) p1, (s16) p2, -1, 0x800, (s16) p3, 0);
+    s32 hopX;
+    s32 hopY;
+    s32 hopFrame;
+    s16 hopTime = frame * 96 + 0xdcc6;
+    ComputeWarningTitleMankyHop(0xc0, 0x78, 0x40, 96, hopTime, &hopX, &hopY, &hopFrame);
+    DrawManky((s16) hopX, (s16) hopY, -3, FIXED12_UNIT, (s16) hopFrame, FALSE);
+    s16 slowHopTime = circleClock + 0xd477;
+    ComputeWarningTitleMankyHop(0x46, 0x9b, 0xaa, 0xa0, slowHopTime, &hopX, &hopY, &hopFrame);
+    DrawManky((s16) hopX, (s16) hopY, -3, 0x800, (s16) hopFrame, TRUE);
+    slowHopTime = circleClock + 0xb3b2;
+    ComputeWarningTitleMankyHop(0xc0, 0x64, 0x74, 0xa0, slowHopTime, &hopX, &hopY, &hopFrame);
+    DrawManky((s16) hopX, (s16) hopY, -1, 0x800, (s16) hopFrame, FALSE);
 }
 
-inline Unk020fb6ccB::Unk020fb6ccB() : mUnk_00(0), mUnk_04(0) {
-    data_ov001_020ff620 = this;
-    mUnk_08.func_ov001_020fe8b8(1, "/title/pokemonD_t.dat", 0x80, 0x80, "/title/pokemonD_p.dat", 0x40);
-    mUnk_1c.func_ov001_020fe8b8(1, "/title/starC_t.dat", 0x20, 0x20, "/title/starC_p.dat", 0x40);
+inline WarningTitleIntro::WarningTitleIntro() : mNextTexOffset(0), mNextPlttOffset(0) {
+    gWarningTitleIntro = this;
+    mPokemonD.Load(1, "/title/pokemonD_t.dat", 0x80, 0x80, "/title/pokemonD_p.dat", 0x40);
+    mStarC.Load(1, "/title/starC_t.dat", 0x20, 0x20, "/title/starC_p.dat", 0x40);
 }
 
-inline Unk020fb6ccB::~Unk020fb6ccB() {
-    data_ov001_020ff620 = 0;
+inline WarningTitleIntro::~WarningTitleIntro() {
+    gWarningTitleIntro = NULL;
 }
 
-void Forest2::func_ov001_020fba8c(s16 b, s16 c, s32 d, s32 e) {
+// The leaf, turned by angle.
+void Forest2::DrawLeaf(s16 x, s16 y, s32 scale, s32 angle) {
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = 0xd0000;
     reg_G3_MTX_TRANS = 0xb0000;
     reg_G3_MTX_TRANS = 0;
-    G3_RotZ(func_ov001_020feabc(e), func_ov001_020fead4(e));
+    G3_RotZ(WarningTitleSin(angle), WarningTitleCos(angle));
     reg_G3_MTX_TRANS = 0xfff30000;
     reg_G3_MTX_TRANS = 0xfff50000;
     reg_G3_MTX_TRANS = 0;
     reg_G3_TEXIMAGE_PARAM =
-        func_ov001_020fd744_inline2((Unk020fd744) mUnk_16c.mUnk_00, GetHighestBit(mUnk_16c.mUnk_04 - 1) - 2,
-                                    GetHighestBit(mUnk_16c.mUnk_08 - 1) - 2, mUnk_16c.mUnk_0c, 0x200f0000);
-    if (mUnk_16c.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_16c.mUnk_10 >> (4 - (mUnk_16c.mUnk_00 == 2 ? 1 : 0));
+        MakeWarningTitleTexParam((WarningTitleTexFormat) mLeaf00.mFormat, GetHighestBit(mLeaf00.mWidth - 1) - 2,
+                                 GetHighestBit(mLeaf00.mHeight - 1) - 2, mLeaf00.mTexOffset, 0x200f0000);
+    if (mLeaf00.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mLeaf00.mPlttOffset >> (4 - (mLeaf00.mFormat == 2 ? 1 : 0));
     }
     reg_G3_BEGIN_VTXS = 1;
-    mUnk_16c.func_ov001_020fe6b8(b << 12, c << 12, (-d * 5) / 0x1000, d);
+    mLeaf00.DrawScaled(x << 12, y << 12, (-scale * 5) / FIXED12_UNIT, scale);
     reg_G3_END_VTXS = 0;
     G3X_InitMtxStack();
 }
 
-void Forest2::func_ov001_020fb964(s16 b, s16 c, s32 d, s16 e, s32 f, u8 g) {
-    f = (s16) (6 - f % 7);
+// One of seven manky frames, mirrored when isFlipped.
+void Forest2::DrawManky(s16 x, s16 y, s32 depth, s16 scale, s32 hopFrame, u8 isFlipped) {
+    hopFrame = (s16) (6 - hopFrame % 7);
     reg_G3_TEXIMAGE_PARAM =
-        func_ov001_020fd744_inline2((Unk020fd744) mUnk_194.mUnk_00, GetHighestBit(mUnk_194.mUnk_04 - 1) - 2,
-                                    GetHighestBit(mUnk_194.mUnk_08 - 1) - 2, mUnk_194.mUnk_0c, 0x200f0000);
-    if (mUnk_194.mUnk_10 != -1) {
-        reg_G3_TEXPLTT_BASE = (u32) mUnk_194.mUnk_10 >> (4 - (mUnk_194.mUnk_00 == 2 ? 1 : 0));
+        MakeWarningTitleTexParam((WarningTitleTexFormat) mManky.mFormat, GetHighestBit(mManky.mWidth - 1) - 2,
+                                 GetHighestBit(mManky.mHeight - 1) - 2, mManky.mTexOffset, 0x200f0000);
+    if (mManky.mPlttOffset != -1) {
+        reg_G3_TEXPLTT_BASE = (u32) mManky.mPlttOffset >> (4 - (mManky.mFormat == 2 ? 1 : 0));
     }
     reg_G3_BEGIN_VTXS = 1;
-    if (g == 0) {
-        func_ov001_020fe460(&mUnk_194, 0, (s16) (f * 27), 0x23, (s16) ((f + 1) * 27), b << 12, c << 12, d, e);
+    if (isFlipped == FALSE) {
+        DrawWarningTitleBillboardPartScaled(&mManky, 0, (s16) (hopFrame * 27), 0x23, (s16) ((hopFrame + 1) * 27),
+                                            x << 12, y << 12, depth, scale);
     } else {
-        func_ov001_020fe460(&mUnk_194, 0x23, (s16) (f * 27), 0, (s16) ((f + 1) * 27), b << 12, c << 12, d, e);
+        DrawWarningTitleBillboardPartScaled(&mManky, 0x23, (s16) (hopFrame * 27), 0, (s16) ((hopFrame + 1) * 27),
+                                            x << 12, y << 12, depth, scale);
     }
     reg_G3_END_VTXS = 0;
 }
 
 inline Back2::Back2() {
-    mUnk_04.func_ov001_020fe8b8(1, "/title/ranger_logo_final_t.dat", 0xc4, 0x66, "/title/ranger_logo_final_p.dat",
-                                0x200);
-    mUnk_18.func_ov001_020fe8b8(1, "/title/ranger_logo_final_back_t.dat", 0xb5, 0x73,
-                                "/title/ranger_logo_final_back_p.dat", 0x200);
-    mUnk_2c.func_ov001_020fe8b8(1, "/title/title_main_back_t.dat", 0x82, 0x5a, "/title/title_main_back_p.dat", 0x40);
-    mUnk_40.func_ov001_020fe8b8(6, "/title/title_main_star_t.dat", 0xfd, 0x32, "/title/title_main_star_p.dat", 0x40);
-    mUnk_54.func_ov001_020fea0c(6, data_ov001_020feb40, 0x10, 8, data_ov001_020feafc, 0x10);
-    mUnk_68.func_ov001_020fe8b8(3, "/title/copyright_t.dat", 0x100, 0x20, "/title/copyright_p.dat", 0x20);
+    mRangerLogo.Load(1, "/title/ranger_logo_final_t.dat", 0xc4, 0x66, "/title/ranger_logo_final_p.dat", 0x200);
+    mRangerLogoBack.Load(1, "/title/ranger_logo_final_back_t.dat", 0xb5, 0x73, "/title/ranger_logo_final_back_p.dat",
+                         0x200);
+    mTitleMainBack.Load(1, "/title/title_main_back_t.dat", 0x82, 0x5a, "/title/title_main_back_p.dat", 0x40);
+    mTitleMainStar.Load(6, "/title/title_main_star_t.dat", 0xfd, 0x32, "/title/title_main_star_p.dat", 0x40);
+    mShine.Upload(6, gWarningShineTexels, 0x10, 8, gWarningShinePalette, 0x10);
+    mCopyright.Load(3, "/title/copyright_t.dat", 0x100, 0x20, "/title/copyright_p.dat", 0x20);
 }
 
 inline Land2::Land2() {
-    mUnk_7c.func_ov001_020fe8b8(4, "/title/pokemonA_t.dat", 0x100, 0xc0, "/title/pokemonA_p.dat", 0x200);
-    mUnk_90.func_ov001_020fe8b8(1, "/title/cloudA_t.dat", 0x6c, 0x2f, "/title/cloudA_p.dat", 0x40);
-    mUnk_a4.func_ov001_020fe8b8(1, "/title/cloudB_t.dat", 0x6c, 0x2f, "/title/cloudB_p.dat", 0x40);
-    mUnk_b8.func_ov001_020fe8b8(1, "/title/cloudC_t.dat", 0x6c, 0x2f, "/title/cloudC_p.dat", 0x40);
-    mUnk_cc.func_ov001_020fe8b8(1, "/title/starA_t.dat", 0x12, 0x17, "/title/starA_p.dat", 0x40);
-    mUnk_e0.func_ov001_020fe8b8(1, "/title/starB_t.dat", 6, 7, "/title/starB_p.dat", 0x40);
-    mUnk_f4.func_ov001_020fe8b8(1, "/title/onidrill1_t.dat", 0x24, 0xb4, "/title/onidrill1_p.dat", 0x40);
+    mPokemonA.Load(4, "/title/pokemonA_t.dat", 0x100, 0xc0, "/title/pokemonA_p.dat", 0x200);
+    mCloudA.Load(1, "/title/cloudA_t.dat", 0x6c, 0x2f, "/title/cloudA_p.dat", 0x40);
+    mCloudB.Load(1, "/title/cloudB_t.dat", 0x6c, 0x2f, "/title/cloudB_p.dat", 0x40);
+    mCloudC.Load(1, "/title/cloudC_t.dat", 0x6c, 0x2f, "/title/cloudC_p.dat", 0x40);
+    mStarA.Load(1, "/title/starA_t.dat", 0x12, 0x17, "/title/starA_p.dat", 0x40);
+    mStarB.Load(1, "/title/starB_t.dat", 6, 7, "/title/starB_p.dat", 0x40);
+    mOnidrill1.Load(1, "/title/onidrill1_t.dat", 0x24, 0xb4, "/title/onidrill1_p.dat", 0x40);
 }
 
 inline Sea2::Sea2() {
-    mUnk_7c.func_ov001_020fe8b8(4, "/title/pokemonB_t.dat", 256, 192, "/title/pokemonB_p.dat", 512);
-    mUnk_90.func_ov001_020fe8b8(6, "/title/light_t.dat", 128, 150, "/title/light_p.dat", 64);
-    mUnk_a4.func_ov001_020fe8b8(1, "/title/bubble_t.dat", 32, 32, "/title/bubble_p.dat", 64);
-    mUnk_b8.func_ov001_020fe8b8(1, "/title/fish_t.dat", 32, 16, "/title/fish_p.dat", 64);
-    mUnk_cc.func_ov001_020fe8b8(1, "/title/lovecass_t.dat", 16, 16, "/title/lovecass_p.dat", 64);
-    mUnk_e0.func_ov001_020fe8b8(1, "/title/mantain_t.dat", 32, 16, "/title/mantain_p.dat", 64);
+    mPokemonB.Load(4, "/title/pokemonB_t.dat", 256, 192, "/title/pokemonB_p.dat", 512);
+    mLight.Load(6, "/title/light_t.dat", 128, 150, "/title/light_p.dat", 64);
+    mBubble.Load(1, "/title/bubble_t.dat", 32, 32, "/title/bubble_p.dat", 64);
+    mFish.Load(1, "/title/fish_t.dat", 32, 16, "/title/fish_p.dat", 64);
+    mLovecass.Load(1, "/title/lovecass_t.dat", 16, 16, "/title/lovecass_p.dat", 64);
+    mMantain.Load(1, "/title/mantain_t.dat", 32, 16, "/title/mantain_p.dat", 64);
 }
 
 inline Forest2::Forest2() {
-    mUnk_7c.func_ov001_020fe8b8(4, "/title/pokemonC_t.dat", 256, 192, "/title/pokemonC_p.dat", 512);
-    mUnk_90.func_ov001_020fe8b8(6, "/title/sun_light_t.dat", 217, 160, "/title/sun_light_p.dat", 64);
-    mUnk_a4.func_ov001_020fe8b8(3, "/title/treeA_00_t.dat", 100, 116, "/title/treeA_00_p.dat", 32);
-    mUnk_b8.func_ov001_020fe8b8(3, "/title/treeA_01_t.dat", 108, 141, "/title/treeA_01_p.dat", 32);
-    mUnk_cc.func_ov001_020fe8b8(3, "/title/treeB_00_t.dat", 256, 118, "/title/treeB_00_p.dat", 32);
-    mUnk_e0.func_ov001_020fe8b8(3, "/title/treeC_00_t.dat", 57, 110, "/title/treeC_00_p.dat", 32);
-    mUnk_f4.func_ov001_020fe8b8(3, "/title/treeC_01_t.dat", 72, 119, "/title/treeC_01_p.dat", 32);
-    mUnk_108.func_ov001_020fe8b8(3, "/title/treeD_00_t.dat", 155, 78, "/title/treeD_00_p.dat", 32);
-    mUnk_11c.func_ov001_020fe8b8(3, "/title/treeE_00_t.dat", 55, 31, "/title/treeE_00_p.dat", 32);
-    mUnk_130.func_ov001_020fe8b8(3, "/title/treeE_01_t.dat", 45, 36, "/title/treeE_01_p.dat", 32);
-    mUnk_144.func_ov001_020fe8b8(3, "/title/treeE_02_t.dat", 80, 50, "/title/treeE_02_p.dat", 32);
-    mUnk_158.func_ov001_020fe8b8(3, "/title/treeE_03_t.dat", 74, 44, "/title/treeE_03_p.dat", 32);
-    mUnk_16c.func_ov001_020fe8b8(3, "/title/leaf_00_t.dat", 25, 22, "/title/leaf_00_p.dat", 32);
-    mUnk_180.func_ov001_020fe8b8(1, "/title/onidrill2_t.dat", 32, 32, "/title/onidrill2_p.dat", 64);
-    mUnk_194.func_ov001_020fe8b8(1, "/title/manky_t.dat", 35, 189, "/title/manky_p.dat", 64);
+    mPokemonC.Load(4, "/title/pokemonC_t.dat", 256, 192, "/title/pokemonC_p.dat", 512);
+    mSunLight.Load(6, "/title/sun_light_t.dat", 217, 160, "/title/sun_light_p.dat", 64);
+    mTreeA00.Load(3, "/title/treeA_00_t.dat", 100, 116, "/title/treeA_00_p.dat", 32);
+    mTreeA01.Load(3, "/title/treeA_01_t.dat", 108, 141, "/title/treeA_01_p.dat", 32);
+    mTreeB00.Load(3, "/title/treeB_00_t.dat", 256, 118, "/title/treeB_00_p.dat", 32);
+    mTreeC00.Load(3, "/title/treeC_00_t.dat", 57, 110, "/title/treeC_00_p.dat", 32);
+    mTreeC01.Load(3, "/title/treeC_01_t.dat", 72, 119, "/title/treeC_01_p.dat", 32);
+    mTreeD00.Load(3, "/title/treeD_00_t.dat", 155, 78, "/title/treeD_00_p.dat", 32);
+    mTreeE00.Load(3, "/title/treeE_00_t.dat", 55, 31, "/title/treeE_00_p.dat", 32);
+    mTreeE01.Load(3, "/title/treeE_01_t.dat", 45, 36, "/title/treeE_01_p.dat", 32);
+    mTreeE02.Load(3, "/title/treeE_02_t.dat", 80, 50, "/title/treeE_02_p.dat", 32);
+    mTreeE03.Load(3, "/title/treeE_03_t.dat", 74, 44, "/title/treeE_03_p.dat", 32);
+    mLeaf00.Load(3, "/title/leaf_00_t.dat", 25, 22, "/title/leaf_00_p.dat", 32);
+    mOnidrill2.Load(1, "/title/onidrill2_t.dat", 32, 32, "/title/onidrill2_p.dat", 64);
+    mManky.Load(1, "/title/manky_t.dat", 35, 189, "/title/manky_p.dat", 64);
 }
 
 UnkStruct_020fb6cc::UnkStruct_020fb6cc()
-    : mUnk_08(0), mUnk_0c(0), mUnk_0e(1), mUnk_0f(0), mUnk_14(0), mUnk_18(0), mUnk_1c(0) {
+    : mElapsedFrames(0), mSceneryKind(0), mPlaysFullCycle(TRUE), mUnk_0f(FALSE), mUnk_14(0), mUnk_18(0),
+      mUnk_1c(FALSE) {
     G3X_InitMtxStack();
     reg_G2_BLDCNT = 0;
     reg_G3_SWAP_BUFFERS = 2;
-    G3X_SetClearColor(0, 31, 0x7fff, 0x3f, 0);
+    G3X_SetClearColor(0, 31, COLOR15_WHITE, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_00 = new Unk020fb6ccB;
-    mUnk_04 = (Back2 *) AllocBlock(sizeof(Forest2));
-    new (mUnk_04) Land2;
+    mIntro = new WarningTitleIntro;
+    mScenery = (Back2 *) AllocBlock(sizeof(Forest2));
+    new (mScenery) Land2;
 }
 
 UnkStruct_020fb6cc::~UnkStruct_020fb6cc() {
-    FreeBlock(mUnk_04);
-    delete mUnk_00;
+    FreeBlock(mScenery);
+    delete mIntro;
     QueueCall(gCallQueue, 30);
     QueueCall(gCallQueue, 31);
     StopSharedStream(&mUnk_10, 10);
 }
 
-void UnkStruct_020fb6cc::func_ov001_020fad9c() {
-    u32 r6;
-    u32 r5;
-    s32 v;
-    s32 x;
-    s32 y;
+// Advances the cycle, changes scenery and runs the streamed sound.
+void UnkStruct_020fb6cc::Update() {
+    u32 lastFrames;
+    u32 frames;
+    BOOL isMicrophoneLoud;
+    s32 starTime;
+    s32 lastStarTime;
     if (mUnk_1c != 0) {
         PlaySharedStream(&mUnk_10, 0xe2, 1);
-        mUnk_1c = 0;
+        mUnk_1c = FALSE;
     }
     reg_GX_POWCNT;
-    mUnk_0e = ((reg_GX_POWCNT & 0x8000) >> 15) == 0 ? 1 : 0;
-    mUnk_0e = 1;
-    v = IsMicrophoneLoud(gMicrophoneHistory, 0x32);
-    r6 = mUnk_08;
-    mUnk_08 = mUnk_08 + (v != 0 ? 2 : 1);
-    if (mUnk_0e != 0) {
-        r5 = mUnk_08;
-        if (r5 % 0xc6c > 0x84 && r5 % 0xc6c < 0x12c) {
-            x = (u32) mUnk_08 % 0xc6c + 0x12c;
-            y = r6 % 0xc6c + 0x12c;
-            x = x * x * x / 0x493e0 / 50;
-            y = y * y * y / 0x493e0 / 50;
-            if (x != y) {
-                mUnk_20.SetVolume(0x7f);
-                mUnk_20.Play(0x50);
+    mPlaysFullCycle = ((reg_GX_POWCNT & 0x8000) >> 15) == 0 ? TRUE : FALSE;
+    mPlaysFullCycle = TRUE;
+    isMicrophoneLoud = IsMicrophoneLoud(gMicrophoneHistory, 0x32);
+    lastFrames = mElapsedFrames;
+    mElapsedFrames = mElapsedFrames + (isMicrophoneLoud != 0 ? 2 : 1);
+    if (mPlaysFullCycle != 0) {
+        frames = mElapsedFrames;
+        if (frames % 0xc6c > 0x84 && frames % 0xc6c < 0x12c) {
+            starTime = (u32) mElapsedFrames % 0xc6c + 0x12c;
+            lastStarTime = lastFrames % 0xc6c + 0x12c;
+            starTime = starTime * starTime * starTime / 0x493e0 / 50;
+            lastStarTime = lastStarTime * lastStarTime * lastStarTime / 0x493e0 / 50;
+            if (starTime != lastStarTime) {
+                mFgmHandle.SetVolume(0x7f);
+                mFgmHandle.Play(0x50);
             }
         }
-        if (r6 % 0xc6c < 0x12c && mUnk_08 % 0xc6c >= 0x12c) {
+        if (lastFrames % 0xc6c < 0x12c && mElapsedFrames % 0xc6c >= 0x12c) {
             SetWazaVolume(gWazaSound, 0x7f);
             PlayWazaSound(gWazaSound, 0x2012);
         }
-        if (r6 / 0xc6c != mUnk_08 / 0xc6c) {
-            mUnk_00->~Unk020fb6ccB();
-            new (mUnk_00) Unk020fb6ccB;
-            mUnk_0c = (mUnk_0c + 1) % 3;
-            switch (mUnk_0c) {
+        if (lastFrames / 0xc6c != mElapsedFrames / 0xc6c) {
+            mIntro->~WarningTitleIntro();
+            new (mIntro) WarningTitleIntro;
+            mSceneryKind = (mSceneryKind + 1) % 3;
+            switch (mSceneryKind) {
                 case 0:
-                    new (mUnk_04) Land2;
+                    new (mScenery) Land2;
                     break;
                 case 1:
-                    new (mUnk_04) Sea2;
+                    new (mScenery) Sea2;
                     break;
                 case 2:
-                    new (mUnk_04) Forest2;
+                    new (mScenery) Forest2;
                     break;
             }
         }
-        if ((r6 - 1) / 0xc6c != (mUnk_08 - 1) / 0xc6c) {
+        if ((lastFrames - 1) / 0xc6c != (mElapsedFrames - 1) / 0xc6c) {
             mUnk_18 = 60;
         }
-        if (IsSharedStreamPlaying(&mUnk_10) == 0 && (r6 - 1) % 0xc6c < 0x168 && (mUnk_08 - 1) % 0xc6c >= 0x168) {
-            mUnk_1c = 1;
+        if (IsSharedStreamPlaying(&mUnk_10) == 0 && (lastFrames - 1) % 0xc6c < 0x168 &&
+            (mElapsedFrames - 1) % 0xc6c >= 0x168) {
+            mUnk_1c = TRUE;
             mUnk_18 = 0;
             mUnk_14 = 0x7f;
         }
-    } else if (mUnk_0f == 0 && IsSharedStreamPlaying(&mUnk_10) == 0 && mUnk_08 % 0xc6c > 13) {
-        mUnk_1c = 1;
+    } else if (mUnk_0f == 0 && IsSharedStreamPlaying(&mUnk_10) == 0 && mElapsedFrames % 0xc6c > 13) {
+        mUnk_1c = TRUE;
         mUnk_18 = 0;
         mUnk_14 = 0x7f;
     }
@@ -1163,20 +1196,20 @@ void UnkStruct_020fb6cc::func_ov001_020fad9c() {
     }
 }
 
-void func_ov001_020facc4(s32 a, s16 b) {
-    s32 c;
-    s32 *p;
+void DrawWarningTitleFade(s32 isBlack, s16 strength) {
+    s32 alpha;
+    s32 *limit;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    c = (s32) ((_ll_mul(b, 31) + 0x800) >> 12);
-    p = &data_ov001_020feef4;
-    if (*p >= c) {
-        p = &c;
+    alpha = (s32) ((_ll_mul(strength, 31) + 0x800) >> 12);
+    limit = &gWarningFadeAlphaMax;
+    if (*limit >= alpha) {
+        limit = &alpha;
     }
-    if ((s16) *p != 0) {
-        reg_G3_POLYGON_ATTR = ((s16) *p << 16) | 0x0a0000c0;
+    if ((s16) *limit != 0) {
+        reg_G3_POLYGON_ATTR = ((s16) *limit << 16) | 0x0a0000c0;
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_COLOR = a != 0 ? 0 : 0x7fff;
+        reg_G3_COLOR = isBlack != 0 ? 0 : 0x7fff;
         reg_G3_VTX_16 = 0xf000f000;
         reg_G3_VTX_16 = 0xffec;
         reg_G3_VTX_XY = 0xf0001000;
@@ -1186,26 +1219,27 @@ void func_ov001_020facc4(s32 a, s16 b) {
     }
 }
 
-void UnkStruct_020fb6cc::func_ov001_020fac00() {
-    u32 r;
-    if (mUnk_0e != 0) {
-        r = mUnk_08 % 0xc6c;
-        if (r < 300) {
-            mUnk_00->func_ov001_020fe120(r);
-        } else if (r < 360) {
-            func_ov001_020facc4(0, 0x1000);
+// In the full cycle: intro, white screen, scenery fading in and at the end out to black; else scenery only.
+void UnkStruct_020fb6cc::Draw() {
+    u32 frame;
+    if (mPlaysFullCycle != 0) {
+        frame = mElapsedFrames % 0xc6c;
+        if (frame < 300) {
+            mIntro->Draw(frame);
+        } else if (frame < 360) {
+            DrawWarningTitleFade(FALSE, FIXED12_UNIT);
         } else {
-            mUnk_04->func_ov001_020fdd6c(r);
-            if (r < 90) {
-                func_ov001_020facc4(1, (s16) (((90 - r) << 12) / 90));
-            } else if (r >= 360 && r < 470) {
-                func_ov001_020facc4(0, (s16) (((470 - r) << 12) / 90));
-            } else if (r >= 0xc12 && r < 0xc6c) {
-                func_ov001_020facc4(1, (s16) (((r - 0xc12) << 12) / 90));
+            mScenery->Draw(frame);
+            if (frame < 90) {
+                DrawWarningTitleFade(TRUE, (s16) (((90 - frame) << 12) / 90));
+            } else if (frame >= 360 && frame < 470) {
+                DrawWarningTitleFade(FALSE, (s16) (((470 - frame) << 12) / 90));
+            } else if (frame >= 0xc12 && frame < 0xc6c) {
+                DrawWarningTitleFade(TRUE, (s16) (((frame - 0xc12) << 12) / 90));
             }
         }
     } else {
-        mUnk_04->func_ov001_020fdd6c(mUnk_08);
+        mScenery->Draw(mElapsedFrames);
     }
 }
 

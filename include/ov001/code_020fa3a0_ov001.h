@@ -14,7 +14,7 @@ public:
     virtual void DrawMode();
 
     /* 34 */ UnkStruct_020fb6cc *mUnk_34;
-    /* 38 */ State *mUnk_38;
+    /* 38 */ State *mCurrentState;
 };
 
 class ModeWarning::State {

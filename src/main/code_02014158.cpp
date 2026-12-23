@@ -15,223 +15,226 @@ inline Control::~Control() {
     mInUse = 0;
 }
 
-Unk020147b4A *func_020147b4(Unk020147b4A *a) {
-    FreeBlock(a->mUnk_00);
-    FreeBlock(a->mUnk_04);
-    gPlayerData = 0;
-    return a;
+Unk020147b4A *DestructPlayerData(Unk020147b4A *data) {
+    FreeBlock(data->mUnk_00);
+    FreeBlock(data->mUnk_04);
+    gPlayerData = NULL;
+    return data;
 }
 
-s32 func_020147b0() {
-    return 0;
+// Always false, so the faster walk on a held key never runs.
+BOOL IsFastWalkEnabled() {
+    return FALSE;
 }
 
-static inline Unk02001af4 *func_02014378_inline(PlayerPad *a) {
-    return &gInputMgr->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + a->mUnk_10 * 2 + 0x56e8);
+static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
+    return &gInputMgr->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + pad->mUnk_10 * 2 + 0x56e8);
 }
 
+// Turns the pad keys or the stylus position into this call's move.
 void PlayerPad::func_v2(Unk02003260A *a) {
     Unk02003260A *p = a;
-    Unk0201233cB w;
-    Unk0201233cB u;
-    Vec3 v;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 e;
+    Unk0201233cB screenPosCopy;
+    Unk0201233cB screenPos;
+    Vec3 direction;
+    s32 pressed;
+    s32 held;
+    s32 screenY;
+    s32 screenX;
     s32 f;
     s32 g;
-    s32 h;
+    s32 length;
     s32 i;
-    Unk02001af4 *t;
+    Unk02001af4 *keys;
     s32 k;
-    Map *q;
-    Unk0201233cB *j;
-    u16 l;
-    SetVec(&v, 0, 0, 0);
-    b = GetPressedKeys(func_02014378_inline(this)) & 0x4000;
-    t = func_02014378_inline(this);
-    k = (GetPressedKeys(t) & GetUpKeyMask(t)) != 0;
-    b |= (k) ? (0x40) : (0);
-    t = func_02014378_inline(this);
-    k = (GetPressedKeys(t) & GetDownKeyMask(t)) != 0;
-    b |= (k) ? (0x80) : (0);
-    t = func_02014378_inline(this);
-    k = (GetPressedKeys(t) & GetLeftKeyMask(t)) != 0;
-    b |= (k) ? (0x20) : (0);
-    t = func_02014378_inline(this);
-    k = (GetPressedKeys(t) & GetRightKeyMask(t)) != 0;
-    b |= (k) ? (0x10) : (0);
-    c = GetHeldKeys(func_02014378_inline(this)) & 0x4000;
-    t = func_02014378_inline(this);
-    k = (GetHeldKeys(t) & GetUpKeyMask(t)) != 0;
-    c |= (k) ? (0x40) : (0);
-    t = func_02014378_inline(this);
-    k = (GetHeldKeys(t) & GetDownKeyMask(t)) != 0;
-    c |= (k) ? (0x80) : (0);
-    t = func_02014378_inline(this);
-    k = (GetHeldKeys(t) & GetLeftKeyMask(t)) != 0;
-    c |= (k) ? (0x20) : (0);
-    t = func_02014378_inline(this);
-    k = (GetHeldKeys(t) & GetRightKeyMask(t)) != 0;
-    c |= (k) ? (0x10) : (0);
-    mUnk_18 = 0;
-    if (c != 0 && (mUnk_1a != 0 || (c & 0xf0) == 0)) {
-        if (mUnk_14 == 0 && (b & c) == 0) {
+    Map *map;
+    Unk0201233cB *screenPosPtr;
+    u16 touchY;
+    SetVec(&direction, 0, 0, 0);
+    pressed = GetPressedKeys(GetPlayerKeyState(this)) & 0x4000;
+    keys = GetPlayerKeyState(this);
+    k = (GetPressedKeys(keys) & GetUpKeyMask(keys)) != 0;
+    pressed |= (k) ? (0x40) : (0);
+    keys = GetPlayerKeyState(this);
+    k = (GetPressedKeys(keys) & GetDownKeyMask(keys)) != 0;
+    pressed |= (k) ? (0x80) : (0);
+    keys = GetPlayerKeyState(this);
+    k = (GetPressedKeys(keys) & GetLeftKeyMask(keys)) != 0;
+    pressed |= (k) ? (0x20) : (0);
+    keys = GetPlayerKeyState(this);
+    k = (GetPressedKeys(keys) & GetRightKeyMask(keys)) != 0;
+    pressed |= (k) ? (0x10) : (0);
+    held = GetHeldKeys(GetPlayerKeyState(this)) & 0x4000;
+    keys = GetPlayerKeyState(this);
+    k = (GetHeldKeys(keys) & GetUpKeyMask(keys)) != 0;
+    held |= (k) ? (0x40) : (0);
+    keys = GetPlayerKeyState(this);
+    k = (GetHeldKeys(keys) & GetDownKeyMask(keys)) != 0;
+    held |= (k) ? (0x80) : (0);
+    keys = GetPlayerKeyState(this);
+    k = (GetHeldKeys(keys) & GetLeftKeyMask(keys)) != 0;
+    held |= (k) ? (0x20) : (0);
+    keys = GetPlayerKeyState(this);
+    k = (GetHeldKeys(keys) & GetRightKeyMask(keys)) != 0;
+    held |= (k) ? (0x10) : (0);
+    mSteeredByTouch = FALSE;
+    if (held != 0 && (mUnk_1a != 0 || (held & 0xf0) == 0)) {
+        if (mPrevHeldKeys == 0 && (pressed & held) == 0) {
             if (mUnk_1b != 0) {
-                mUnk_1b = 0;
-                mUnk_19 = 0;
+                mUnk_1b = FALSE;
+                mUnk_19 = FALSE;
             } else {
-                mUnk_19 = 1;
+                mUnk_19 = TRUE;
             }
         }
     } else {
-        mUnk_1b = 0;
-        mUnk_19 = 0;
-        mUnk_1a = 0;
+        mUnk_1b = FALSE;
+        mUnk_19 = FALSE;
+        mUnk_1a = FALSE;
     }
     if (mUnk_19 != 0) {
-        c = 0;
+        held = 0;
     }
-    if ((c & 0x4000) != 0) {
-        q = p->mUnk_2f8;
-        if (q != 0) {
+    if ((held & 0x4000) != 0) {
+        map = p->mUnk_2f8;
+        if (map != NULL) {
             Vec3 *r = p->vfunc_130();
-            d = r->z - q->mUnk_1a10.z - q->mUnk_19ec.z >> 9;
-            e = r->y - q->mUnk_1a10.y - q->mUnk_19ec.y >> 9;
-            d = d - e;
-            e = (r->x - q->mUnk_1a10.x - q->mUnk_19ec.x >> 9) + 0x80;
-            u.mUnk_00 = e;
-            j = (Unk0201233cB *) (&u);
-            d = d + 0x60;
-            j->mUnk_04 = d;
-            ((Unk0201233cB *) (&w))->mUnk_00 = e;
-            ((Unk0201233cB *) (&w))->mUnk_04 = d;
-            l = gInputMgr->mUnk_1c.mTouchY;
-            v.x = gInputMgr->mUnk_1c.mTouchX - e << 12;
-            v.y = -(l - d) << 12;
-            mUnk_18 = 1;
+            screenY = r->z - map->mUnk_1a10.z - map->mUnk_19ec.z >> 9;
+            screenX = r->y - map->mUnk_1a10.y - map->mUnk_19ec.y >> 9;
+            screenY = screenY - screenX;
+            screenX = (r->x - map->mUnk_1a10.x - map->mUnk_19ec.x >> 9) + 0x80;
+            screenPos.mUnk_00 = screenX;
+            screenPosPtr = (Unk0201233cB *) (&screenPos);
+            screenY = screenY + 0x60;
+            screenPosPtr->mUnk_04 = screenY;
+            ((Unk0201233cB *) (&screenPosCopy))->mUnk_00 = screenX;
+            ((Unk0201233cB *) (&screenPosCopy))->mUnk_04 = screenY;
+            touchY = gInputMgr->mUnk_1c.mTouchY;
+            direction.x = gInputMgr->mUnk_1c.mTouchX - screenX << 12;
+            direction.y = -(touchY - screenY) << 12;
+            mSteeredByTouch = TRUE;
         }
     } else {
-        if ((c & 0x40) != 0) {
-            v.y = 0x1000;
-        } else if ((c & 0x80) != 0) {
-            v.y = -0x1000;
+        if ((held & 0x40) != 0) {
+            direction.y = 0x1000;
+        } else if ((held & 0x80) != 0) {
+            direction.y = -0x1000;
         }
-        if ((c & 0x10) != 0) {
-            v.x = 0x1000;
-        } else if ((c & 0x20) != 0) {
-            v.x = -0x1000;
+        if ((held & 0x10) != 0) {
+            direction.x = 0x1000;
+        } else if ((held & 0x20) != 0) {
+            direction.x = -0x1000;
         }
     }
-    if (v.x == 0 && v.y == 0) {
-        mUnk_08 = 0;
-        mUnk_0c = 0;
+    if (direction.x == 0 && direction.y == 0) {
+        mMoveX = 0;
+        mMoveY = 0;
     } else {
-        h = 0x1020;
-        if (func_020147b0() != 0 && (c & 0x100) != 0) {
-            h = h << 3;
+        length = 0x1020;
+        if (IsFastWalkEnabled() != 0 && (held & 0x100) != 0) {
+            length = length << 3;
         }
-        NormalizeVecXY(&v);
-        ScaleVec(&v, h);
-        mUnk_08 = v.x;
-        mUnk_0c = v.y;
+        NormalizeVecXY(&direction);
+        ScaleVec(&direction, length);
+        mMoveX = direction.x;
+        mMoveY = direction.y;
     }
-    if (mUnk_24 != 0) {
-        mUnk_24 = mUnk_24 - 1;
-        if (mUnk_24 == 0) {
-            mUnk_26 = 0;
-            mUnk_1c = 0;
+    if (mKeyChangeTimer != 0) {
+        mKeyChangeTimer = mKeyChangeTimer - 1;
+        if (mKeyChangeTimer == 0) {
+            mKeyChangeCount = 0;
+            mUnk_1c = FALSE;
         }
     }
-    if (c != 0 && (c ^ mUnk_20) != 0) {
-        if (mUnk_26 == 2) {
-            mUnk_1c = 1;
+    if (held != 0 && (held ^ mCountedKeys) != 0) {
+        if (mKeyChangeCount == 2) {
+            mUnk_1c = TRUE;
         } else {
-            mUnk_26 = mUnk_26 + 1;
+            mKeyChangeCount = mKeyChangeCount + 1;
         }
-        mUnk_20 = c;
-        mUnk_24 = 20;
+        mCountedKeys = held;
+        mKeyChangeTimer = 20;
     }
-    gModeMgr->vfunc_104(c == 0);
-    mUnk_14 = c;
+    gModeMgr->vfunc_104(held == 0);
+    mPrevHeldKeys = held;
 }
 
-void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 h;
-    s32 l;
-    s32 i;
-    h = d << 13;
-    if (h < 0) {
-        h = 0;
+// Sets the move of a party member that walks to its follow position.
+void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32 partyIndex, s32 order) {
+    BOOL needsFallback;
+    s32 memberIndex;
+    s32 distance;
+    s32 spacing;
+    s32 turn;
+    s32 heading;
+    spacing = order << 13;
+    if (spacing < 0) {
+        spacing = 0;
     }
-    Vec3 v = *b->vfunc_130();
-    Vec3 w;
-    Vec3 x;
-    f = b->vfunc_18c();
-    if (gGameData->mParties[c].IsMemberTrailClear(f) == 0) {
-        e = 1;
+    Vec3 followerPos = *follower->vfunc_130();
+    Vec3 toTarget;
+    Vec3 followerPosCopy;
+    memberIndex = follower->vfunc_18c();
+    if (gGameData->mParties[partyIndex].IsMemberTrailClear(memberIndex) == 0) {
+        needsFallback = TRUE;
     } else {
-        e = 0;
+        needsFallback = FALSE;
     }
-    gGameData->mParties[c].GetFlyingTrailPosition(f, &a->mUnk_30);
-    if (e != 0 || IsProbePointFree(&b->mUnk_2fc, &a->mUnk_30) == 0) {
-        gGameData->mParties[b->vfunc_34()].GetFlyingTrailPosition(f, &a->mUnk_30);
+    gGameData->mParties[partyIndex].GetFlyingTrailPosition(memberIndex, &control->mUnk_30);
+    if (needsFallback != 0 || IsProbePointFree(&follower->mUnk_2fc, &control->mUnk_30) == 0) {
+        gGameData->mParties[follower->vfunc_34()].GetFlyingTrailPosition(memberIndex, &control->mUnk_30);
     }
-    a->mUnk_3c = h;
-    a->mUnk_2c = 0;
-    a->mUnk_2d = 0;
-    a->mUnk_30.y = 0;
-    w.x = a->mUnk_30.x;
-    w.y = a->mUnk_30.y;
-    w.z = a->mUnk_30.z;
-    x.x = v.x;
-    x.y = v.y;
-    x.z = v.z;
-    SubtractFromVec(&w, &x);
-    g = VEC_Mag(&w);
-    if (a->mUnk_29 != 0) {
-        if (g < 0x800) {
-            a->mUnk_29 = 0;
+    control->mUnk_3c = spacing;
+    control->mUnk_2c = FALSE;
+    control->mUnk_2d = FALSE;
+    control->mUnk_30.y = 0;
+    toTarget.x = control->mUnk_30.x;
+    toTarget.y = control->mUnk_30.y;
+    toTarget.z = control->mUnk_30.z;
+    followerPosCopy.x = followerPos.x;
+    followerPosCopy.y = followerPos.y;
+    followerPosCopy.z = followerPos.z;
+    SubtractFromVec(&toTarget, &followerPosCopy);
+    distance = VEC_Mag(&toTarget);
+    if (control->mUnk_29 != 0) {
+        if (distance < 0x800) {
+            control->mUnk_29 = FALSE;
         }
-    } else if (g > 0xc00) {
-        a->mUnk_29 = 1;
-        a->mUnk_2b = 1;
+    } else if (distance > 0xc00) {
+        control->mUnk_29 = TRUE;
+        control->mUnk_2b = TRUE;
     }
-    i = FX_Atan2(-w.x, -w.z);
-    l = i - b->vfunc_138();
-    if (l > 0x3244) {
-        l = l - 0x6488;
-    } else if (l < -0x3244) {
-        l = l + 0x6488;
+    heading = FX_Atan2(-toTarget.x, -toTarget.z);
+    turn = heading - follower->vfunc_138();
+    if (turn > 0x3244) {
+        turn = turn - 0x6488;
+    } else if (turn < -0x3244) {
+        turn = turn + 0x6488;
     }
-    if (a->mUnk_29 == 0) {
-        a->mUnk_08 = 0;
-        a->mUnk_0c = 0;
+    if (control->mUnk_29 == 0) {
+        control->mMoveX = 0;
+        control->mMoveY = 0;
     } else {
-        if (l < 0) {
-            l = -l;
+        if (turn < 0) {
+            turn = -turn;
         }
-        if (l > 0x1922) {
-            ResizeVec(&w, 0x2aa);
-            a->mUnk_08 = w.x;
-            a->mUnk_0c = -w.z;
+        if (turn > 0x1922) {
+            ResizeVec(&toTarget, 0x2aa);
+            control->mMoveX = toTarget.x;
+            control->mMoveY = -toTarget.z;
         } else {
-            if (a->mUnk_2d == 0) {
-                g = a->mUnk_3c + g - h;
+            if (control->mUnk_2d == 0) {
+                distance = control->mUnk_3c + distance - spacing;
             }
-            if (g > 0x6000) {
-                ResizeVec(&w, 0x1400);
-            } else if (g > 0xc00) {
-                ResizeVec(&w, 0x1020);
+            if (distance > 0x6000) {
+                ResizeVec(&toTarget, 0x1400);
+            } else if (distance > 0xc00) {
+                ResizeVec(&toTarget, 0x1020);
             } else {
-                ResizeVec(&w, 0x955);
+                ResizeVec(&toTarget, 0x955);
             }
-            a->mUnk_08 = w.x;
-            a->mUnk_0c = -w.z;
+            control->mMoveX = toTarget.x;
+            control->mMoveY = -toTarget.z;
         }
     }
 }

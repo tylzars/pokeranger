@@ -3619,7 +3619,7 @@ s32 ScriptThread::ScriptExecCharacterScript(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_0209e674(s32 b) {
+s32 ScriptThread::func_0209e674(s32 isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
             s32 v = gGameData->mParties[mPartyIndex].mMemberCount;
@@ -3665,13 +3665,13 @@ s32 ScriptThread::func_0209e674(s32 b) {
         }
         case 3: {
             s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
-            func_02019214(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            NopRecordYakumonoSeen(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
             s32 v = GetListYakumonoIndex(mStack[mStackTop--]);
-            func_02019210(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
+            NopRecordYakumonoReaction(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex], v);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -3786,7 +3786,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             break;
         case 22: {
             Unk02003260A *o = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
-            if (o != 0) {
+            if (o != NULL) {
                 PolygonEffectRef r;
                 SpawnRepeatingParticleEffect(&r, gPolygonEffectMgr, o, mStack[mStackTop--]);
             }
@@ -3803,7 +3803,7 @@ s32 ScriptThread::func_0209e674(s32 b) {
             break;
         case 25: {
             s32 x = mStack[mStackTop--];
-            if (b == 0) {
+            if (isResumed == 0) {
                 SetDemoPenEnabled(gInputMgr, 1);
                 StartDemoPen(gInputMgr, x);
                 return 1;
@@ -3829,10 +3829,10 @@ s32 ScriptThread::func_0209e674(s32 b) {
         case 29: {
             s32 x = mStack[mStackTop--];
             mStack[++mStackTop] = 0;
-            if (b == 0) {
+            if (isResumed == 0) {
                 MessageWindow *p = mMessageWindow;
-                if (p != 0) {
-                    if (p != 0) {
+                if (p != NULL) {
+                    if (p != NULL) {
                         p->~MessageWindow();
                         ::operator delete(p);
                     }
@@ -3873,11 +3873,11 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mStack[++mStackTop] = 0;
             break;
         case 35: {
-            if (b == 0) {
+            if (isResumed == 0) {
                 func_02070aac(data_020f4724, 17, 128, 96, 0);
                 return 1;
             }
-            s32 v = data_020f4724->mUnk_09c != 0 ? data_020f4724->mUnk_09c->func_v19() : -1;
+            s32 v = data_020f4724->mUnk_09c != NULL ? data_020f4724->mUnk_09c->func_v19() : -1;
             if (v == -1) {
                 return 1;
             }
@@ -3938,14 +3938,14 @@ s32 ScriptThread::func_0209e674(s32 b) {
     return 3;
 }
 
-s32 ScriptThread::func_0209dfa0(s32 b) {
+s32 ScriptThread::func_0209dfa0(s32 isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            MissionState *d = gMissionState;
-            d->mUnk_18 = x;
-            d->mUnk_1c = y;
+            MissionState *missionState = gMissionState;
+            missionState->mUnk_18 = x;
+            missionState->mUnk_1c = y;
             mStack[++mStackTop] = 0;
             break;
         }
@@ -3956,121 +3956,121 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
             break;
         }
         case 2: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 0 ? 1 : 0) : 0;
-            mStack[++mStackTop] = v;
+            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mUnk_00 == 0 ? 1 : 0) : 0;
+            mStack[++mStackTop] = result;
             break;
         }
         case 3: {
             s32 x = mStack[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
-                r->mMissionRecords[x - 0x1000].mUnk_00 = 0;
-                SetProgressVariable(r);
+                record->mMissionRecords[x - 0x1000].mUnk_00 = 0;
+                SetProgressVariable(record);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 4: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 1 ? 1 : 0) : 0;
-            mStack[++mStackTop] = v;
+            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mUnk_00 == 1 ? 1 : 0) : 0;
+            mStack[++mStackTop] = result;
             break;
         }
         case 5: {
             s32 x = mStack[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
-                r->mMissionRecords[x - 0x1000].mUnk_00 = 1;
-                SetProgressVariable(r);
+                record->mMissionRecords[x - 0x1000].mUnk_00 = 1;
+                SetProgressVariable(record);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 6: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 2 ? 1 : 0) : 0;
-            mStack[++mStackTop] = v;
+            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mUnk_00 == 2 ? 1 : 0) : 0;
+            mStack[++mStackTop] = result;
             break;
         }
         case 7: {
             s32 x = mStack[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
-                r->mMissionRecords[x - 0x1000].mUnk_00 = 2;
-                SetProgressVariable(r);
+                record->mMissionRecords[x - 0x1000].mUnk_00 = 2;
+                SetProgressVariable(record);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 8: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 3 ? 1 : 0) : 0;
-            mStack[++mStackTop] = v;
+            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mUnk_00 == 3 ? 1 : 0) : 0;
+            mStack[++mStackTop] = result;
             break;
         }
         case 9: {
             s32 x = mStack[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
-                r->mMissionRecords[x - 0x1000].mUnk_00 = 3;
-                SetProgressVariable(r);
+                record->mMissionRecords[x - 0x1000].mUnk_00 = 3;
+                SetProgressVariable(record);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 10: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 4 ? 1 : 0) : 0;
-            mStack[++mStackTop] = v;
+            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mUnk_00 == 4 ? 1 : 0) : 0;
+            mStack[++mStackTop] = result;
             break;
         }
         case 11: {
             s32 x = mStack[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
-                r->mMissionRecords[x - 0x1000].mUnk_00 = 4;
-                SetProgressVariable(r);
+                record->mMissionRecords[x - 0x1000].mUnk_00 = 4;
+                SetProgressVariable(record);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 12: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mUnk_00 == 5 ? 1 : 0) : 0;
-            mStack[++mStackTop] = v;
+            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mUnk_00 == 5 ? 1 : 0) : 0;
+            mStack[++mStackTop] = result;
             break;
         }
         case 13: {
             s32 x = mStack[mStackTop--];
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             if (x > 0x1000) {
-                r->mMissionRecords[x - 0x1000].mUnk_00 = 5;
+                record->mMissionRecords[x - 0x1000].mUnk_00 = 5;
                 if (x > 0x1000) {
-                    r->mMissionRecords[x - 0x1000].mIsCompleted = 1;
-                    SetProgressVariable(r);
+                    record->mMissionRecords[x - 0x1000].mIsCompleted = 1;
+                    SetProgressVariable(record);
                 }
-                SetProgressVariable(r);
+                SetProgressVariable(record);
             }
             mStack[++mStackTop] = 0;
             break;
         }
         case 14: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
             s32 x = mStack[mStackTop--];
-            s32 v = x > 0x1000 ? (r->mMissionRecords[x - 0x1000].mIsCompleted != 0 ? 1 : 0) : 0;
-            mStack[++mStackTop] = v;
+            s32 result = x > 0x1000 ? (record->mMissionRecords[x - 0x1000].mIsCompleted != 0 ? 1 : 0) : 0;
+            mStack[++mStackTop] = result;
             break;
         }
         case 15: {
-            PlayerRecord *r = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
-            mStack[++mStackTop] = func_02018fcc(r) != 0x1000 ? 1 : 0;
+            PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
+            mStack[++mStackTop] = func_02018fcc(record) != 0x1000 ? 1 : 0;
             break;
         }
         case 16:
@@ -4094,7 +4094,7 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
         }
         case 20: {
             s32 x = mStack[mStackTop--];
-            if (b == 0) {
+            if (isResumed == 0) {
                 gModeMgr->vfunc_58(mPartyIndex, x);
                 return 1;
             }
@@ -4107,9 +4107,9 @@ s32 ScriptThread::func_0209dfa0(s32 b) {
         case 21: {
             s32 x = mStack[mStackTop--];
             s32 j = mStackTop--;
-            MissionState *d = gMissionState;
-            d->mRestartScriptId = mStack[j];
-            d->mRestartMessageId = x;
+            MissionState *missionState = gMissionState;
+            missionState->mRestartScriptId = mStack[j];
+            missionState->mRestartMessageId = x;
             mStack[++mStackTop] = 0;
             break;
         }

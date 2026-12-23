@@ -45,11 +45,11 @@ void UnkStruct_02007bc4::UpdateNpcCollision() {
 }
 
 s32 PlayerPad::func_v3() {
-    return mUnk_08;
+    return mMoveX;
 }
 
 s32 PlayerPad::func_v4() {
-    return mUnk_0c;
+    return mMoveY;
 }
 
 void UnkStruct_02007bc4::func_0200cedc() {
@@ -87,7 +87,7 @@ void UnkStruct_02007bc4::func_0200cedc() {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
+            SteerToFollowPosition(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
             mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
             mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }
@@ -100,7 +100,7 @@ void UnkStruct_02007bc4::func_0200cedc() {
             mUnk_3fc = 0;
             mUnk_400 = 0;
         } else {
-            func_0201417c(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
+            SteerToFollowPosition(((PlayerPad *) &mUnk_490), this, mUnk_558, memberIndex);
             mUnk_3fc = ((PlayerPad *) &mUnk_490)->func_v3();
             mUnk_400 = ((PlayerPad *) &mUnk_490)->func_v4();
         }

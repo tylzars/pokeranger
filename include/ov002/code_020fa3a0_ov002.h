@@ -817,7 +817,7 @@ struct Unk0210b9d8G : public PlayerData {
         LoadPlayerData(this);
     }
     ~Unk0210b9d8G() {
-        func_020147b4((Unk020147b4A *) this);
+        DestructPlayerData((Unk020147b4A *) this);
     }
 };
 

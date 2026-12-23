@@ -3,8 +3,8 @@
 #include "types.h"
 
 struct LoadedSoundGroup {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mKind;
+    /* 04 */ s32 mGroupNo;
 };
 
 class ModeSoundLoad {

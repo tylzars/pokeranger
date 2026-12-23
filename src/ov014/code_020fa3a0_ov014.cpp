@@ -213,8 +213,8 @@ ModeDictionary::ModeDictionary()
     }
     MI_CpuFill8(mEntryIds, 0, DICTIONARY_ENTRY_COUNT);
     for (i = 0; i < DICTIONARY_ENTRY_COUNT; i++) {
-        if (func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
-            func_020190dc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
+        if (IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
+            IsDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
             mEntryIds[mEntryCount++] = i + 1;
         }
     }
@@ -834,8 +834,8 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 func_0208e020(mRowButtons[button], FALSE);
                 func_0208e140(mRowButtons[button], GetObjX(mRowButtons[0]), i * 30 + 49);
                 SetObjParked(mUnreadMarks[button],
-                             func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                           mEntryIds[mScroll + i]) == 0
+                             IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                                     mEntryIds[mScroll + i]) == 0
                                  ? TRUE
                                  : FALSE);
             }
@@ -890,19 +890,20 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 func_0208e140(mRowButtons[rowButton], GetObjX(mRowButtons[0]), i * 30 + 49);
                                 func_0208e468(mRowButtons[rowButton], GetObjX(mRowButtons[i]), (i - 1) * 30 + 49, 0,
                                               10);
-                                SetObjParked(
-                                    mUnreadMarks[rowButton],
-                                    func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                  mEntryIds[mScroll + i]) == 0
-                                        ? TRUE
-                                        : FALSE);
+                                SetObjParked(mUnreadMarks[rowButton],
+                                             IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                         gGameData->mPlayerRecordIndices[0],
+                                                                     mEntryIds[mScroll + i]) == 0
+                                                 ? TRUE
+                                                 : FALSE);
                             }
                         } else {
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
                                                              mParamTable[mEntryIds[oldScroll + 5]].mNameId));
-                            SetObjParked(mUnreadMarks[button],
-                                         func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                       mEntryIds[mScroll + 5]) == 0);
+                            SetObjParked(
+                                mUnreadMarks[button],
+                                IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                                        mEntryIds[mScroll + 5]) == 0);
                             coord = GetObjX(mRowButtons[0]);
                             func_0208e140(mRowButtons[button], (s16) coord, 199);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
@@ -911,12 +912,12 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 func_0208e468(mRowButtons[rowButton], coord, (i - 1) * 30 + 49, 0, 10);
                                 func_0208e020(mRowButtons[rowButton], FALSE);
                                 if (button != rowButton) {
-                                    SetObjParked(
-                                        mUnreadMarks[rowButton],
-                                        func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                      mEntryIds[mScroll + i]) == 0
-                                            ? TRUE
-                                            : FALSE);
+                                    SetObjParked(mUnreadMarks[rowButton],
+                                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                             gGameData->mPlayerRecordIndices[0],
+                                                                         mEntryIds[mScroll + i]) == 0
+                                                     ? TRUE
+                                                     : FALSE);
                                 }
                             }
                         }
@@ -931,23 +932,24 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 func_0208e020(mRowButtons[rowButton], FALSE);
                                 func_0208e140(mRowButtons[rowButton], GetObjX(mRowButtons[0]), (i - 1) * 30 + 49);
                                 func_0208e468(mRowButtons[rowButton], GetObjX(mRowButtons[i]), i * 30 + 49, 0, 10);
-                                SetObjParked(
-                                    mUnreadMarks[rowButton],
-                                    func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                  mEntryIds[mScroll + i]) == 0
-                                        ? TRUE
-                                        : FALSE);
+                                SetObjParked(mUnreadMarks[rowButton],
+                                             IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                         gGameData->mPlayerRecordIndices[0],
+                                                                     mEntryIds[mScroll + i]) == 0
+                                                 ? TRUE
+                                                 : FALSE);
                             }
                         } else {
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
                                                              mParamTable[mEntryIds[oldScroll - 1]].mNameId));
                             coord = GetObjX(mRowButtons[0]);
                             func_0208e140(mRowButtons[button], (s16) coord, 19);
-                            SetObjParked(mUnreadMarks[button],
-                                         func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                       mEntryIds[mScroll - 1]) == 0
-                                             ? TRUE
-                                             : FALSE);
+                            SetObjParked(
+                                mUnreadMarks[button],
+                                IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                                        mEntryIds[mScroll - 1]) == 0
+                                    ? TRUE
+                                    : FALSE);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 coord = GetObjX(mRowButtons[i]);
@@ -955,12 +957,12 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                               0, 10);
                                 func_0208e020(mRowButtons[rowButton], FALSE);
                                 if (button != rowButton) {
-                                    SetObjParked(
-                                        mUnreadMarks[rowButton],
-                                        func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                      mEntryIds[mScroll + i]) == 0
-                                            ? TRUE
-                                            : FALSE);
+                                    SetObjParked(mUnreadMarks[rowButton],
+                                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                             gGameData->mPlayerRecordIndices[0],
+                                                                         mEntryIds[mScroll + i]) == 0
+                                                     ? TRUE
+                                                     : FALSE);
                                 }
                             }
                             mScroll--;
@@ -977,7 +979,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             if (mTappedRow != -1) {
                 func_0208df44(mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT], 0, 0, 1, 0, 0);
                 mEntryIndex = mEntryIds[mScroll + mTappedRow];
-                func_02019124(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mEntryIndex);
+                SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mEntryIndex);
                 mSoundPlayer.Play(29);
                 mStep = DICTIONARY_STEP_PICKED;
             } else {

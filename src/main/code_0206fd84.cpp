@@ -3643,7 +3643,7 @@ MenuPlayerSub::~MenuPlayerSub() {
 void func_0208a04c(MenuPlayerSub *a) {
     if (a->mUnk_4514 != 0) {
         if (a->mUnk_4515 == 0) {
-            if (func_02019164(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
+            if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
                 SetObjParked(a->mUnk_36b8, 0);
                 a->mUnk_4515 = 1;
             }
@@ -3767,7 +3767,7 @@ void func_02089abc(MenuPlayerSub *a) {
     func_02029ee4(a->mUnk_36b8, 1);
     SetObjPosition(a->mUnk_36b8, 234, 46);
     SetObjReverseParts(a->mUnk_36b8, 1);
-    if (func_02019164(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
+    if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
         SetObjParked(a->mUnk_36b8, 0);
         a->mUnk_4515 = 1;
     } else {
@@ -13968,8 +13968,8 @@ MenuDictionary::MenuDictionary(const Unk020737c8D &a)
     i = 1;
     p = &mUnk_7640;
     for (; i < 0x50; i++) {
-        if (func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
-            func_020190dc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
+        if (IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0 ||
+            IsDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], i) != 0) {
             u8 t = mUnk_7640;
             *p = *p + 1;
             mUnk_75f0[t] = i;
@@ -14831,8 +14831,9 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                 func_020721ec(this, m, GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[mUnk_764d + i]].mUnk_02));
                 func_0208e020(mUnk_7570[m], 0);
                 func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), i * 30 + 49);
-                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                         mUnk_75f0[mUnk_764d + i]) == 0);
+                SetObjParked(mUnk_7588[m],
+                             IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                                     mUnk_75f0[mUnk_764d + i]) == 0);
                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
             }
             if (mUnk_7640 > 5) {
@@ -14886,17 +14887,18 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                 func_0208e020(mUnk_7570[m], 0);
                                 func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), i * 30 + 49);
                                 func_0208e468(mUnk_7570[m], GetObjX(mUnk_7570[i]), (i - 1) * 30 + 49, 0, 10);
-                                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
-                                                                             gGameData->mPlayerRecordIndices[0],
-                                                                         mUnk_75f0[mUnk_764d + i]) == 0);
+                                SetObjParked(mUnk_7588[m],
+                                             IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                         gGameData->mPlayerRecordIndices[0],
+                                                                     mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
                             func_020721ec(this, n,
                                           GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[v6 + 5]].mUnk_02));
-                            SetObjParked(mUnk_7588[n],
-                                         func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                       mUnk_75f0[mUnk_764d + 5]) == 0);
+                            SetObjParked(mUnk_7588[n], IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                                   gGameData->mPlayerRecordIndices[0],
+                                                                               mUnk_75f0[mUnk_764d + 5]) == 0);
                             func_0208e140(mUnk_7570[n], (s16) GetObjX(mUnk_7570[0]), 199);
                             for (i = 0; i < 6; i++) {
                                 m = (mUnk_764d + i) % 6;
@@ -14904,9 +14906,10 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                               10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
-                                    SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
-                                                                                 gGameData->mPlayerRecordIndices[0],
-                                                                             mUnk_75f0[mUnk_764d + i]) == 0);
+                                    SetObjParked(mUnk_7588[m],
+                                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                             gGameData->mPlayerRecordIndices[0],
+                                                                         mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }
@@ -14923,29 +14926,31 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
                                 func_0208e020(mUnk_7570[m], 0);
                                 func_0208e140(mUnk_7570[m], GetObjX(mUnk_7570[0]), (i - 1) * 30 + 49);
                                 func_0208e468(mUnk_7570[m], GetObjX(mUnk_7570[i]), i * 30 + 49, 0, 10);
-                                SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
-                                                                             gGameData->mPlayerRecordIndices[0],
-                                                                         mUnk_75f0[mUnk_764d + i]) == 0);
+                                SetObjParked(mUnk_7588[m],
+                                             IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                         gGameData->mPlayerRecordIndices[0],
+                                                                     mUnk_75f0[mUnk_764d + i]) == 0);
                                 func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                             }
                         } else {
                             func_020721ec(this, n,
                                           GetKindText(gMessageTextMgr, 18, mUnk_75ec[mUnk_75f0[v6 - 1]].mUnk_02));
                             func_0208e140(mUnk_7570[n], (s16) func_020717f8_inline(mUnk_7570[0]), 19);
-                            SetObjParked(mUnk_7588[n],
-                                         func_02019100(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
-                                                       mUnk_75f0[mUnk_764d - 1]) == 0
-                                             ? 1
-                                             : 0);
+                            SetObjParked(mUnk_7588[n], IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                                   gGameData->mPlayerRecordIndices[0],
+                                                                               mUnk_75f0[mUnk_764d - 1]) == 0
+                                                           ? 1
+                                                           : 0);
                             for (i = 0; i < 6; i++) {
                                 m = (mUnk_764d + i) % 6;
                                 func_0208e468(mUnk_7570[m], func_020717f8_inline(mUnk_7570[i]), ((i + 1) % 6) * 30 + 49,
                                               0, 10);
                                 func_0208e020(mUnk_7570[m], 0);
                                 if (n != m) {
-                                    SetObjParked(mUnk_7588[m], func_02019100(gGameData->mPlayerRecords +
-                                                                                 gGameData->mPlayerRecordIndices[0],
-                                                                             mUnk_75f0[mUnk_764d + i]) == 0);
+                                    SetObjParked(mUnk_7588[m],
+                                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords +
+                                                                             gGameData->mPlayerRecordIndices[0],
+                                                                         mUnk_75f0[mUnk_764d + i]) == 0);
                                     func_0208e448(mUnk_7570[m], mUnk_7588[m], -93, 0);
                                 }
                             }
@@ -14963,7 +14968,8 @@ s32 MenuDictionary::func_020717f8(u16 a, u16 b) {
             if (mUnk_7644 != -1) {
                 mUnk_764c = mUnk_764d + mUnk_7644;
                 mUnk_764b = mUnk_75f0[mUnk_764c];
-                func_02019124(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mUnk_75f0[mUnk_764c]);
+                SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                       mUnk_75f0[mUnk_764c]);
                 func_0208df44(mUnk_7570[mUnk_764c % 6], 0, 0, 1, 0, 0);
                 mUnk_0050.Play(29);
                 mUnk_764a = 3;
@@ -15080,7 +15086,8 @@ s32 func_0207152c(MenuDictionary *a, u16 b, u16 c) {
         case 4:
             if (IsMainScreenFadeDone(a) != 0) {
                 if (IsSubScreenFadeDone(a) != 0) {
-                    func_02019124(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], a->mUnk_764b);
+                    SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
+                                           a->mUnk_764b);
                     func_02072b10(a);
                     func_020714f8(a, a->mUnk_75ec[a->mUnk_764b].mUnk_00);
                 }

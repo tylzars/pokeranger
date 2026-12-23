@@ -14,7 +14,7 @@ void AddStat(PlayStats *stats, u32 statId, u32 value) {
     if (type != STAT_TYPE_VALUE) {
         return;
     }
-    slot = &stats->mUnk_08[index];
+    slot = &stats->mValues[index];
     current = *slot;
     value = value + current;
     if (mode == 0 || (mode == STAT_KEEP_MAX && current < value) || (mode == STAT_KEEP_MIN && current > value)) {

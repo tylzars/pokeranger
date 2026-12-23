@@ -416,10 +416,10 @@ void func_02093704(Yakumono *yakumono, s32 partyIndex) {
         return;
     }
     player = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]];
-    func_02019210(player, yakumono->func_020022cc());
+    NopRecordYakumonoReaction(player, yakumono->func_020022cc());
     if (yakumono->mYakumonoData != 0 && yakumono->mYakumonoData->mUnk_00 != 0) {
-        func_02019210(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]],
-                      yakumono->mYakumonoData->mUnk_00);
+        NopRecordYakumonoReaction(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[partyIndex]],
+                                  yakumono->mYakumonoData->mUnk_00);
     }
 }
 

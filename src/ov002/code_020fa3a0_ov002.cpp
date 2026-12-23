@@ -3201,7 +3201,7 @@ s32 ModeField::ShowCharacterInMenu(s32 playerIndex, Pokemon *b) {
                 f3 = 1;
                 x = b->func_020022bc();
                 y = b->func_020022d0();
-                func_02019214(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], y);
+                NopRecordYakumonoSeen(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], y);
             }
             if (x != 0 && y != 0) {
                 if (f0 != 0) {

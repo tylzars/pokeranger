@@ -28,9 +28,9 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
     u32 i;
     u32 screenOffset;
     u32 j;
-    s32 x;
+    s32 endTile;
     u32 paletteOffset;
-    s32 z[2];
+    s32 byteCounts[2];
     u16 *rowMap;
     if (tileX > bgWidth) {
         return;
@@ -56,27 +56,27 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
             colSpans[2] = width - (colSpans[0] + 32);
         }
     } else if (tileX <= 32) {
-        x = tileX;
-        x += width;
-        if ((u32) x <= 32) {
+        endTile = tileX;
+        endTile += width;
+        if ((u32) endTile <= 32) {
             colSpans[1] = width;
         } else {
             colSpans[1] = 32 - tileX;
-            if ((u32) (x - 32) <= 32) {
-                colSpans[2] = x - 32;
+            if ((u32) (endTile - 32) <= 32) {
+                colSpans[2] = endTile - 32;
             } else {
                 colSpans[2] = 32;
-                colSpans[3] = x - 64;
+                colSpans[3] = endTile - 64;
             }
         }
     } else {
-        x = tileX;
-        x += width;
-        if ((u32) x <= 64) {
+        endTile = tileX;
+        endTile += width;
+        if ((u32) endTile <= 64) {
             colSpans[2] = width;
         } else {
             colSpans[2] = 64 - tileX;
-            colSpans[3] = x - 64;
+            colSpans[3] = endTile - 64;
         }
     }
     if (tileY < 0) {
@@ -88,27 +88,27 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
             rowSpans[2] = height - (rowSpans[0] + 32);
         }
     } else if (tileY <= 32) {
-        x = tileY;
-        x += height;
-        if ((u32) x <= 32) {
+        endTile = tileY;
+        endTile += height;
+        if ((u32) endTile <= 32) {
             rowSpans[1] = height;
         } else {
             rowSpans[1] = 32 - tileY;
-            if ((u32) (x - 32) <= 32) {
-                rowSpans[2] = x - 32;
+            if ((u32) (endTile - 32) <= 32) {
+                rowSpans[2] = endTile - 32;
             } else {
                 rowSpans[2] = 32;
-                rowSpans[3] = x - 64;
+                rowSpans[3] = endTile - 64;
             }
         }
     } else {
-        x = tileY;
-        x += height;
-        if ((u32) x <= 64) {
+        endTile = tileY;
+        endTile += height;
+        if ((u32) endTile <= 64) {
             rowSpans[2] = height;
         } else {
             rowSpans[2] = 64 - tileY;
-            rowSpans[3] = x - 64;
+            rowSpans[3] = endTile - 64;
         }
     }
     if (bgHeight != 64) {
@@ -129,24 +129,24 @@ void QueueBgScreenRect(Bg *background, u32 bgNumber, s32 tileX, s32 tileY, u16 *
             k++;
         }
         if (i >= rowSpans[0]) {
-            __clear(z, 8);
+            __clear(byteCounts, 8);
             if (colSpans[1] != 0) {
-                z[0] = colSpans[1] * 2;
-                QueueBgScreenMap(background, bgNumber, rowMap + colSpans[0], screenOffset, z[0]);
+                byteCounts[0] = colSpans[1] * 2;
+                QueueBgScreenMap(background, bgNumber, rowMap + colSpans[0], screenOffset, byteCounts[0]);
                 if (bgWidth == 64) {
                     if (colSpans[2] != 0) {
-                        z[1] = colSpans[2] * 2;
+                        byteCounts[1] = colSpans[2] * 2;
                         QueueBgScreenMap(
                             background, bgNumber, rowMap + (colSpans[0] + colSpans[1]),
                             AddScreenOffset(
                                 GetBgScreenOffset(background, bgNumber, tileX + colSpans[0] + colSpans[1], tileY + i),
                                 blockOffset),
-                            z[1]);
+                            byteCounts[1]);
                     }
                 }
             } else if (colSpans[2] != 0) {
-                z[0] = colSpans[2] * 2;
-                QueueBgScreenMap(background, bgNumber, rowMap, screenOffset, z[0]);
+                byteCounts[0] = colSpans[2] * 2;
+                QueueBgScreenMap(background, bgNumber, rowMap, screenOffset, byteCounts[0]);
             }
         }
     }

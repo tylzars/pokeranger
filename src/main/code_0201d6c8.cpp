@@ -452,7 +452,7 @@ BOOL ModeSoundLoad::IsSoundGroupLoadedBelowKind3(s32 groupNo) {
     s32 index = 0;
     s32 count = mGroupCount;
     for (; index < count; index++) {
-        if (mGroups[index].mUnk_00 != 3 && groupNo == mGroups[index].mUnk_04) {
+        if (mGroups[index].mKind != 3 && groupNo == mGroups[index].mGroupNo) {
             return TRUE;
         }
     }
@@ -463,7 +463,7 @@ BOOL ModeSoundLoad::IsSoundGroupLoadedAsKind(s32 kind, s32 groupNo) {
     s32 index = 0;
     s32 count = mGroupCount;
     for (; index < count; index++) {
-        if (kind == mGroups[index].mUnk_00 && groupNo == mGroups[index].mUnk_04) {
+        if (kind == mGroups[index].mKind && groupNo == mGroups[index].mGroupNo) {
             return TRUE;
         }
     }
@@ -474,7 +474,7 @@ BOOL ModeSoundLoad::IsSoundGroupLoaded(s32 groupNo) {
     s32 index = 0;
     s32 count = mGroupCount;
     for (; index < count; index++) {
-        if (groupNo == mGroups[index].mUnk_04) {
+        if (groupNo == mGroups[index].mGroupNo) {
             return TRUE;
         }
     }
@@ -502,7 +502,7 @@ void ModeSoundLoad::UnloadSoundGroupsFromKind(s32 kind) {
         mPendingHeapState = heapState;
         LoadSoundHeapState(gSound, mPendingHeapState);
         for (index = 0, count = mGroupCount; index < count; index++) {
-            if (kind == mGroups[index].mUnk_00) {
+            if (kind == mGroups[index].mKind) {
                 mGroupCount = index;
                 break;
             }
@@ -532,21 +532,21 @@ void ModeSoundLoad::ReloadSoundGroupsBeforeKind(s32 kind) {
     }
     ResetSoundGroups();
     for (index = 0; index < count; index++) {
-        if (kind == groups[index].mUnk_00) {
+        if (kind == groups[index].mKind) {
             return;
         }
-        switch (groups[index].mUnk_00) {
+        switch (groups[index].mKind) {
             case 0:
-                LoadKind0SoundGroup(groups[index].mUnk_04);
+                LoadKind0SoundGroup(groups[index].mGroupNo);
                 break;
             case 1:
-                LoadKind1SoundGroup(groups[index].mUnk_04);
+                LoadKind1SoundGroup(groups[index].mGroupNo);
                 break;
             case 2:
-                LoadKind2SoundGroup(groups[index].mUnk_04);
+                LoadKind2SoundGroup(groups[index].mGroupNo);
                 break;
             case 3:
-                LoadKind3SoundGroup(groups[index].mUnk_04);
+                LoadKind3SoundGroup(groups[index].mGroupNo);
                 break;
         }
     }
@@ -572,8 +572,8 @@ BOOL ModeSoundLoad::AddSoundGroup(s32 kind, s32 groupNo) {
             }
         }
         LoadSoundGroup(gSound, groupNo);
-        mGroups[mGroupCount].mUnk_00 = kind;
-        mGroups[mGroupCount].mUnk_04 = groupNo;
+        mGroups[mGroupCount].mKind = kind;
+        mGroups[mGroupCount].mGroupNo = groupNo;
         mGroupCount++;
         mPendingHeapState = -1;
     } else {

@@ -16,9 +16,9 @@ void SetStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
             UpdateTotalStats(stats, statId, entry);
         }
     } else if (type == 0x30000000) {
-        if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mUnk_f8[entry])[index] < value) ||
-            (mode == STAT_KEEP_MIN && (&stats->mUnk_f8[entry])[index] > value)) {
-            (&stats->mUnk_f8[entry])[index] = value;
+        if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mZukanStats[entry])[index] < value) ||
+            (mode == STAT_KEEP_MIN && (&stats->mZukanStats[entry])[index] > value)) {
+            (&stats->mZukanStats[entry])[index] = value;
             UpdateTotalStats(stats, statId, entry);
         }
     } else if (type == 0x40000000) {

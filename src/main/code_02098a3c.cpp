@@ -947,7 +947,7 @@ void MessageWindow::func_02099404() {
                 break;
             case 0xfff4:
                 mUnk_88 = mUnk_88 + 1;
-                func_02019144(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], *mUnk_88);
+                AddDictionaryEntry(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], *mUnk_88);
                 break;
             case 0xfff5: {
                 u32 h;

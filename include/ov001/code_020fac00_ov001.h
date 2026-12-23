@@ -8,38 +8,38 @@
 extern "C" void VBlankIntrWait();
 extern s16 gSinCosTable[];
 
-void func_ov001_020facc4(s32 a, s16 b);
+void DrawWarningTitleFade(s32 isBlack, s16 strength);
 
-struct Unk020fb59cC {
-    void func_ov001_020fe6b8(s32 b, s32 c, s32 d, s32 e);
-    void func_ov001_020fe7d4(s32 b, s32 c, s32 d);
-    Unk020fb59cC *func_ov001_020fe8b8(s32 b, const char *c, s32 d, s32 e, const char *f, s32 g);
-    Unk020fb59cC *func_ov001_020fea0c(s32 b, const void *c, s32 d, s32 e, const void *f, s32 g);
+struct WarningTitleBillboard {
+    void DrawScaled(s32 b, s32 c, s32 d, s32 e);
+    void Draw(s32 b, s32 c, s32 d);
+    WarningTitleBillboard *Load(s32 b, const char *c, s32 d, s32 e, const char *f, s32 g);
+    WarningTitleBillboard *Upload(s32 b, const void *c, s32 d, s32 e, const void *f, s32 g);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ s32 mFormat;
+    /* 04 */ s32 mWidth;
+    /* 08 */ s32 mHeight;
+    /* 0c */ s32 mTexOffset;
+    /* 10 */ s32 mPlttOffset;
 };
 
-enum Unk020fd744 { Unk020fd744_0, Unk020fd744_1, Unk020fd744_2 };
+enum WarningTitleTexFormat { Unk020fd744_0, Unk020fd744_1, Unk020fd744_2 };
 
-static inline u32 func_ov001_020fd744_inline2(Unk020fd744 f, s32 y, s32 x, u32 p, u32 k) {
+static inline u32 MakeWarningTitleTexParam(WarningTitleTexFormat f, s32 y, s32 x, u32 p, u32 k) {
     return ((x << 23) | ((y << 20) | ((p >> 3) | (f << 26) | 0x40000000))) | k;
 }
 
-class Unk020fb6ccB {
+class WarningTitleIntro {
 public:
-    Unk020fb6ccB();
-    ~Unk020fb6ccB();
-    void func_ov001_020fe050(s32 b, s32 c, s32 d, s32 e, s32 f);
-    void func_ov001_020fe120(s32 b);
+    WarningTitleIntro();
+    ~WarningTitleIntro();
+    void DrawStar(s32 b, s32 c, s32 d, s32 e, s32 f);
+    void Draw(s32 b);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk020fb59cC mUnk_08;
-    /* 1c */ Unk020fb59cC mUnk_1c;
+    /* 00 */ s32 mNextTexOffset;
+    /* 04 */ s32 mNextPlttOffset;
+    /* 08 */ WarningTitleBillboard mPokemonD;
+    /* 1c */ WarningTitleBillboard mStarC;
 };
 
 class Land2;
@@ -47,98 +47,101 @@ class Land2;
 class Back2 {
 public:
     Back2();
-    virtual void func_v0(u32 a) = 0;
-    void func_ov001_020fdd6c(s32 b);
+    virtual void DrawScenery(u32 a) = 0;
+    void Draw(s32 b);
 
-    /* 04 */ Unk020fb59cC mUnk_04;
-    /* 18 */ Unk020fb59cC mUnk_18;
-    /* 2c */ Unk020fb59cC mUnk_2c;
-    /* 40 */ Unk020fb59cC mUnk_40;
-    /* 54 */ Unk020fb59cC mUnk_54;
-    /* 68 */ Unk020fb59cC mUnk_68;
+    /* 04 */ WarningTitleBillboard mRangerLogo;
+    /* 18 */ WarningTitleBillboard mRangerLogoBack;
+    /* 2c */ WarningTitleBillboard mTitleMainBack;
+    /* 40 */ WarningTitleBillboard mTitleMainStar;
+    /* 54 */ WarningTitleBillboard mShine;
+    /* 68 */ WarningTitleBillboard mCopyright;
 };
 
 class Land2 : public Back2 {
 public:
     Land2();
-    virtual void func_v0(u32 b);
-    void func_ov001_020fd744(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-    void func_ov001_020fd84c(s32 b, s16 c, s16 d);
+    virtual void DrawScenery(u32 b);
+    void DrawOnidrill(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+    void DrawCloud(s32 b, s16 c, s16 d);
 
-    /* 7c */ Unk020fb59cC mUnk_7c;
-    /* 90 */ Unk020fb59cC mUnk_90;
-    /* a4 */ Unk020fb59cC mUnk_a4;
-    /* b8 */ Unk020fb59cC mUnk_b8;
-    /* cc */ Unk020fb59cC mUnk_cc;
-    /* e0 */ Unk020fb59cC mUnk_e0;
-    /* f4 */ Unk020fb59cC mUnk_f4;
+    /* 7c */ WarningTitleBillboard mPokemonA;
+    /* 90 */ WarningTitleBillboard mCloudA;
+    /* a4 */ WarningTitleBillboard mCloudB;
+    /* b8 */ WarningTitleBillboard mCloudC;
+    /* cc */ WarningTitleBillboard mStarA;
+    /* e0 */ WarningTitleBillboard mStarB;
+    /* f4 */ WarningTitleBillboard mOnidrill1;
 };
 
 class Sea2 : public Back2 {
 public:
     Sea2();
-    virtual void func_v0(u32 b);
-    void func_ov001_020fcf98(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-    void func_ov001_020fd128(s32 b, s32 c, s32 d, s32 e);
+    virtual void DrawScenery(u32 b);
+    void DrawMantainOrLovecass(s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+    void DrawBubble(s32 b, s32 c, s32 d, s32 e);
 
-    /* 7c */ Unk020fb59cC mUnk_7c;
-    /* 90 */ Unk020fb59cC mUnk_90;
-    /* a4 */ Unk020fb59cC mUnk_a4;
-    /* b8 */ Unk020fb59cC mUnk_b8;
-    /* cc */ Unk020fb59cC mUnk_cc;
-    /* e0 */ Unk020fb59cC mUnk_e0;
+    /* 7c */ WarningTitleBillboard mPokemonB;
+    /* 90 */ WarningTitleBillboard mLight;
+    /* a4 */ WarningTitleBillboard mBubble;
+    /* b8 */ WarningTitleBillboard mFish;
+    /* cc */ WarningTitleBillboard mLovecass;
+    /* e0 */ WarningTitleBillboard mMantain;
 };
 
 class Forest2 : public Back2 {
 public:
     Forest2();
-    virtual void func_v0(u32 b);
-    void func_ov001_020fb964(s16 b, s16 c, s32 d, s16 e, s32 f, u8 g);
-    void func_ov001_020fba8c(s16 b, s16 c, s32 d, s32 e);
+    virtual void DrawScenery(u32 b);
+    void DrawManky(s16 b, s16 c, s32 d, s16 e, s32 f, u8 g);
+    void DrawLeaf(s16 b, s16 c, s32 d, s32 e);
 
-    /* 7c */ Unk020fb59cC mUnk_7c;
-    /* 90 */ Unk020fb59cC mUnk_90;
-    /* a4 */ Unk020fb59cC mUnk_a4;
-    /* b8 */ Unk020fb59cC mUnk_b8;
-    /* cc */ Unk020fb59cC mUnk_cc;
-    /* e0 */ Unk020fb59cC mUnk_e0;
-    /* f4 */ Unk020fb59cC mUnk_f4;
-    /* 108 */ Unk020fb59cC mUnk_108;
-    /* 11c */ Unk020fb59cC mUnk_11c;
-    /* 130 */ Unk020fb59cC mUnk_130;
-    /* 144 */ Unk020fb59cC mUnk_144;
-    /* 158 */ Unk020fb59cC mUnk_158;
-    /* 16c */ Unk020fb59cC mUnk_16c;
-    /* 180 */ Unk020fb59cC mUnk_180;
-    /* 194 */ Unk020fb59cC mUnk_194;
+    /* 7c */ WarningTitleBillboard mPokemonC;
+    /* 90 */ WarningTitleBillboard mSunLight;
+    /* a4 */ WarningTitleBillboard mTreeA00;
+    /* b8 */ WarningTitleBillboard mTreeA01;
+    /* cc */ WarningTitleBillboard mTreeB00;
+    /* e0 */ WarningTitleBillboard mTreeC00;
+    /* f4 */ WarningTitleBillboard mTreeC01;
+    /* 108 */ WarningTitleBillboard mTreeD00;
+    /* 11c */ WarningTitleBillboard mTreeE00;
+    /* 130 */ WarningTitleBillboard mTreeE01;
+    /* 144 */ WarningTitleBillboard mTreeE02;
+    /* 158 */ WarningTitleBillboard mTreeE03;
+    /* 16c */ WarningTitleBillboard mLeaf00;
+    /* 180 */ WarningTitleBillboard mOnidrill2;
+    /* 194 */ WarningTitleBillboard mManky;
 };
 
 class UnkStruct_020fb6cc {
 public:
     UnkStruct_020fb6cc();
     ~UnkStruct_020fb6cc();
-    void func_ov001_020fac00();
-    void func_ov001_020fad9c();
+    void Draw();
+    void Update();
 
-    /* 00 */ Unk020fb6ccB *mUnk_00;
-    /* 04 */ Back2 *mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
+    /* 00 */ WarningTitleIntro *mIntro;
+    /* 04 */ Back2 *mScenery;
+    /* 08 */ u32 mElapsedFrames;
+    /* 0c */ u16 mSceneryKind;
+    /* 0e */ u8 mPlaysFullCycle;
     /* 0f */ u8 mUnk_0f;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
-    /* 20 */ HSN::FgmHandle mUnk_20;
+    /* 20 */ HSN::FgmHandle mFgmHandle;
 };
 
-void func_ov001_020fce5c(s32 a, s32 b, s32 c, s32 d, u32 e, s32 *f, s32 *g, s32 *h);
+void ComputeWarningTitleMankyHop(s32 startX, s32 startY, s32 endX, s32 endY, u32 time, s32 *outX, s32 *outY,
+                                 s32 *outFrame);
 
-void func_ov001_020fd6c8(s32 a, s16 b, s16 c);
-void func_ov001_020fda34(Land2 *a, Unk020fb59cC *b, s32 c, s32 d, s16 e);
-void func_ov001_020fe460(Unk020fb59cC *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h, s32 i);
-void func_ov001_020fe5ac(Unk020fb59cC *a, s32 b, s16 c, s32 d, s16 e, s32 f, s32 g, s32 h);
+void SetWarningWaveTexCoord(s32 frame, s16 column, s16 row);
+void DrawWarningTitleBillboardAlpha(Land2 *owner, WarningTitleBillboard *billboard, s32 x, s32 y, s16 alpha);
+void DrawWarningTitleBillboardPartScaled(WarningTitleBillboard *billboard, s32 left, s16 top, s32 right, s16 bottom,
+                                         s32 x, s32 y, s32 z, s32 scale);
+void DrawWarningTitleBillboardPart(WarningTitleBillboard *billboard, s32 left, s16 top, s32 right, s16 bottom, s32 x,
+                                   s32 y, s32 z);
 
-s16 func_ov001_020feabc(s32 a);
-s16 func_ov001_020fead4(s32 a);
+s16 WarningTitleSin(s32 a);
+s16 WarningTitleCos(s32 a);

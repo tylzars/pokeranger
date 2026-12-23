@@ -7,13 +7,13 @@ void SetStat(PlayStats *stats, u32 statId, u32 value) {
     u32 type = statId & STAT_TYPE_MASK;
     if (type == STAT_TYPE_VALUE) {
         if (mode != 0) {
-            if (mode != STAT_KEEP_MAX || stats->mUnk_08[index] >= value) {
-                if (mode != STAT_KEEP_MIN || stats->mUnk_08[index] <= value) {
+            if (mode != STAT_KEEP_MAX || stats->mValues[index] >= value) {
+                if (mode != STAT_KEEP_MIN || stats->mValues[index] <= value) {
                     return;
                 }
             }
         }
-        stats->mUnk_08[index] = value;
+        stats->mValues[index] = value;
         UpdateTotalStats(stats, statId, 0);
     }
 }

@@ -780,17 +780,17 @@ s32 ComputeLineLengthLimit(LevelRow *a);
 
 void func_02018864(PlayerRecord *a, s32 b);
 
-s32 func_02018fcc(PlayerRecord *a);
-s32 GetLeadingClearedTrialCount(PlayerRecord *a);
-s32 GetFirstUnclearedTrial(PlayerRecord *a);
-s32 func_020190dc(PlayerRecord *a, s32 b);
-s32 func_02019100(PlayerRecord *a, s32 b);
-void func_02019124(PlayerRecord *a, s32 b);
-void func_02019144(PlayerRecord *a, s32 b);
-u32 func_02019164(PlayerRecord *a);
+s32 func_02018fcc(PlayerRecord *record);
+s32 GetLeadingClearedTrialCount(PlayerRecord *record);
+s32 GetFirstUnclearedTrial(PlayerRecord *record);
+s32 IsDictionaryEntryRead(PlayerRecord *record, s32 entry);
+s32 IsDictionaryEntryUnread(PlayerRecord *record, s32 entry);
+void SetDictionaryEntryRead(PlayerRecord *record, s32 entry);
+void AddDictionaryEntry(PlayerRecord *record, s32 entry);
+u32 IsZukanComplete(PlayerRecord *record);
 
-void func_02019210(PlayerRecord *a, s32 b);
-void func_02019214(PlayerRecord *a, s32 b);
+void NopRecordYakumonoReaction(PlayerRecord *record, s32 yakumonoId);
+void NopRecordYakumonoSeen(PlayerRecord *record, s32 yakumonoId);
 
 #include "main/code_0201a5c8.h"
 
@@ -804,8 +804,8 @@ extern PlayStats *gPlayStats;
 s32 IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber);
 s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber);
 
-s32 IsYakumonoReactionSeen(PlayerRecord *a, u32 b);
-s32 IsYakumonoEntrySeen(PlayerRecord *a, u32 b);
+s32 IsYakumonoReactionSeen(PlayerRecord *record, u32 yakumonoId);
+s32 IsYakumonoEntrySeen(PlayerRecord *record, u32 yakumonoId);
 
 struct PlayStats;
 

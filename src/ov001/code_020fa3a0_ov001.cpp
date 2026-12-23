@@ -34,6 +34,7 @@
 #include "main/code_020af21c.h"
 #include "main/code_020a5584.h"
 
+// Third page: held for 270 frames, faded to white and finished after 300.
 inline s32 State2::func_v2() {
     mUnk_04++;
     if (mUnk_04 == 270) {
@@ -43,6 +44,7 @@ inline s32 State2::func_v2() {
     return mUnk_04 > 300;
 }
 
+// Second page: fades out on a press or after 3600 frames, not before 90.
 inline s32 State1::func_v2() {
     if (mUnk_08 == 0) {
         mUnk_04++;
@@ -65,6 +67,7 @@ inline s32 State1::func_v2() {
     return 0;
 }
 
+// First page: a window blinks until a press, then the sub screen fades out.
 inline s32 State0::func_v2() {
     if (mUnk_08 == 0) {
         mUnk_04++;
@@ -132,7 +135,7 @@ struct Unk020fa684A {
     }
     Unk020fa684B func_ov001_020fa684_inline3() {
         UnkStruct_020fb6cc *p = mUnk_00;
-        mUnk_00 = 0;
+        mUnk_00 = NULL;
         Unk020fa684B r;
         r.mUnk_00 = p;
         return r;
@@ -141,23 +144,23 @@ struct Unk020fa684A {
     UnkStruct_020fb6cc *mUnk_00;
 };
 
-static inline void func_ov001_020fa684_inline2(ModeWarning *t, Unk020fa684B a) {
-    UnkStruct_020fb6cc *b = a.mUnk_00;
-    UnkStruct_020fb6cc *o = t->mUnk_34;
-    if (o != a.mUnk_00) {
-        delete o;
-        t->mUnk_34 = b;
+static inline void func_ov001_020fa684_inline2(ModeWarning *mode, Unk020fa684B result) {
+    UnkStruct_020fb6cc *title = result.mUnk_00;
+    UnkStruct_020fb6cc *previous = mode->mUnk_34;
+    if (previous != result.mUnk_00) {
+        delete previous;
+        mode->mUnk_34 = title;
     }
 }
 
 ModeWarning::ModeWarning() {
-    State0 *p;
-    CompressibleFile f1;
-    CompressibleFile f2;
-    CompressibleFile f3;
-    mUnk_34 = 0;
-    p = new State0;
-    mUnk_38 = p;
+    State0 *state;
+    CompressibleFile charsFile;
+    CompressibleFile paletteFile;
+    CompressibleFile screenFile;
+    mUnk_34 = NULL;
+    state = new State0;
+    mCurrentState = state;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     QueueClearVideoMemory(*this);
     SetSubBgBank(*this, 4);
@@ -169,35 +172,35 @@ ModeWarning::ModeWarning() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x100;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffffe0ff) | 0x100;
     VBlankIntrWait();
-    InitAndOpenFile(&f1, "/title/warning_c.dat");
+    InitAndOpenFile(&charsFile, "/title/warning_c.dat");
     {
-        Unk020af304<u8> g1((GetFileDataSize(&f1) + 15) & ~15);
-        ReadFileData(&f1, g1.mUnk_00, 0);
-        DC_FlushRange(g1.mUnk_00, g1.mUnk_04);
-        LoadBG0CharSub(g1.mUnk_00, 0, g1.mUnk_04);
+        Unk020af304<u8> chars((GetFileDataSize(&charsFile) + 15) & ~15);
+        ReadFileData(&charsFile, chars.mUnk_00, 0);
+        DC_FlushRange(chars.mUnk_00, chars.mUnk_04);
+        LoadBG0CharSub(chars.mUnk_00, 0, chars.mUnk_04);
     }
-    if ((f1.mStat & 0x10) != 0 ? 1 : 0) {
-        FS_CloseFile(&f1);
+    if ((charsFile.mStat & 0x10) != 0 ? TRUE : FALSE) {
+        FS_CloseFile(&charsFile);
     }
-    InitAndOpenFile(&f2, "/title/warning_p.dat");
+    InitAndOpenFile(&paletteFile, "/title/warning_p.dat");
     {
-        Unk020af304<u8> g2((GetFileDataSize(&f2) + 15) & ~15);
-        ReadFileData(&f2, g2.mUnk_00, 0);
-        DC_FlushRange(g2.mUnk_00, g2.mUnk_04);
-        GXS_LoadBGPltt(g2.mUnk_00, 0, g2.mUnk_04);
+        Unk020af304<u8> palette((GetFileDataSize(&paletteFile) + 15) & ~15);
+        ReadFileData(&paletteFile, palette.mUnk_00, 0);
+        DC_FlushRange(palette.mUnk_00, palette.mUnk_04);
+        GXS_LoadBGPltt(palette.mUnk_00, 0, palette.mUnk_04);
     }
-    if ((f2.mStat & 0x10) != 0 ? 1 : 0) {
-        FS_CloseFile(&f2);
+    if ((paletteFile.mStat & 0x10) != 0 ? TRUE : FALSE) {
+        FS_CloseFile(&paletteFile);
     }
-    InitAndOpenFile(&f3, "/title/warning_s.dat");
+    InitAndOpenFile(&screenFile, "/title/warning_s.dat");
     {
-        Unk020af304<u8> g3((GetFileDataSize(&f3) + 15) & ~15);
-        ReadFileData(&f3, g3.mUnk_00, 0);
-        DC_FlushRange(g3.mUnk_00, g3.mUnk_04);
-        LoadBG0ScrSub(g3.mUnk_00, 0, g3.mUnk_04);
+        Unk020af304<u8> screenMap((GetFileDataSize(&screenFile) + 15) & ~15);
+        ReadFileData(&screenFile, screenMap.mUnk_00, 0);
+        DC_FlushRange(screenMap.mUnk_00, screenMap.mUnk_04);
+        LoadBG0ScrSub(screenMap.mUnk_00, 0, screenMap.mUnk_04);
     }
-    if ((f3.mStat & 0x10) != 0 ? 1 : 0) {
-        FS_CloseFile(&f3);
+    if ((screenFile.mStat & 0x10) != 0 ? TRUE : FALSE) {
+        FS_CloseFile(&screenFile);
     }
     gModeMgr->mUnk_08.ResetSoundGroups();
     gModeMgr->mUnk_08.LoadKind0SoundGroup(3);
@@ -219,28 +222,29 @@ ModeWarning::~ModeWarning() {
     reg_G2S_DB_BG0OFS = 0;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffff1fff;
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x20, 0);
-    if (mUnk_38 != 0) {
-        delete mUnk_38;
+    if (mCurrentState != NULL) {
+        delete mCurrentState;
     }
     delete mUnk_34;
 }
 
+// Steps the three pages in turn, then asks for the next mode; the title picture runs beside them.
 FactoryBase *ModeWarning::UpdateMode() {
-    if (mUnk_38->func_v2()) {
-        if (dynamic_cast<State0 *>(mUnk_38)) {
-            delete mUnk_38;
-            mUnk_38 = new State1;
-        } else if (dynamic_cast<State1 *>(mUnk_38)) {
-            delete mUnk_38;
-            mUnk_38 = new State2;
-        } else if (dynamic_cast<State2 *>(mUnk_38)) {
+    if (mCurrentState->func_v2()) {
+        if (dynamic_cast<State0 *>(mCurrentState)) {
+            delete mCurrentState;
+            mCurrentState = new State1;
+        } else if (dynamic_cast<State1 *>(mCurrentState)) {
+            delete mCurrentState;
+            mCurrentState = new State2;
+        } else if (dynamic_cast<State2 *>(mCurrentState)) {
             return gFactoryModeCopyright;
         }
     }
-    mUnk_34->func_ov001_020fad9c();
-    return 0;
+    mUnk_34->Update();
+    return NULL;
 }
 
 void ModeWarning::DrawMode() {
-    mUnk_34->func_ov001_020fac00();
+    mUnk_34->Draw();
 }

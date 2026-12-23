@@ -10,14 +10,15 @@ struct Unk020147b4A {
     /* 0x04 */ void *mUnk_04;
 };
 
-s32 func_020147b0();
-Unk020147b4A *func_020147b4(Unk020147b4A *a);
+BOOL IsFastWalkEnabled();
+Unk020147b4A *DestructPlayerData(Unk020147b4A *data);
 
 class PlayerPad : public Control {
 public:
     PlayerPad()
-        : mUnk_08(0), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_19(0), mUnk_1b(0), mUnk_1c(0), mUnk_20(0),
-          mUnk_24(0), mUnk_26(0), mUnk_28(1), mUnk_29(0), mUnk_2a(0), mUnk_2b(0), mUnk_40(0) {}
+        : mMoveX(0), mMoveY(0), mUnk_10(0), mPrevHeldKeys(0), mSteeredByTouch(0), mUnk_19(0), mUnk_1b(0), mUnk_1c(0),
+          mCountedKeys(0), mKeyChangeTimer(0), mKeyChangeCount(0), mUnk_28(1), mUnk_29(0), mUnk_2a(0), mUnk_2b(0),
+          mUnk_40(0) {}
     inline virtual ~PlayerPad();
     virtual void func_v2(Unk02003260A *a);
     virtual s32 func_v3();
@@ -25,19 +26,19 @@ public:
     virtual s32 func_v5();
 
     /* 05 */ u8 pad_05[0x3];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ s32 mMoveX;
+    /* 0c */ s32 mMoveY;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
+    /* 14 */ s32 mPrevHeldKeys;
+    /* 18 */ u8 mSteeredByTouch;
     /* 19 */ u8 mUnk_19;
     /* 1a */ u8 mUnk_1a;
     /* 1b */ u8 mUnk_1b;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+    /* 20 */ s32 mCountedKeys;
+    /* 24 */ u16 mKeyChangeTimer;
+    /* 26 */ u16 mKeyChangeCount;
     /* 28 */ u8 mUnk_28;
     /* 29 */ u8 mUnk_29;
     /* 2a */ u8 mUnk_2a;
@@ -50,4 +51,4 @@ public:
     /* 40 */ s32 mUnk_40;
 };
 
-void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d);
+void SteerToFollowPosition(PlayerPad *control, UnkStruct_02007bc4 *follower, s32 partyIndex, s32 order);
