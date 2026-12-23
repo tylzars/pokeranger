@@ -8514,11 +8514,11 @@ _ZTVN3HSN10ControllerE kind:data(any) addr:0x020f10d0
 gPadKeysFuncs kind:data(any) addr:0x020f10d8
 _ZTSN3HSN13ControllerStdE kind:data(any) addr:0x020f10e4 weak
 _ZTSN3HSN9SingletonINS_13ControllerStdEEE kind:data(any) addr:0x020f10fc weak
-@6963 kind:data(any) addr:0x020f1124 local
-@6964 kind:data(any) addr:0x020f1130 local
+@7341 kind:data(any) addr:0x020f1124 local
+@7342 kind:data(any) addr:0x020f1130 local
 gCatExtension kind:data(any) addr:0x020f1134 local
-@133 kind:data(any) addr:0x020f113c local
-@135 kind:data(any) addr:0x020f1144 local
+@251 kind:data(any) addr:0x020f113c local
+@253 kind:data(any) addr:0x020f1144 local
 _ZTVN3HSN9CameraStdE kind:data(any) addr:0x020f114c
 data_020f1154 kind:data(any) addr:0x020f1154
 _ZTVN3HSN6CameraE kind:data(any) addr:0x020f115c
