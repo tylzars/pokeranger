@@ -650,6 +650,7 @@ u16 *ExpandMessageTags(MessageArgs *args, u16 *source, u16 *dest) {
     return dest;
 }
 
+// Ids with bank 1000 come from the mission's loaded messages, others from their text file; returns the size.
 u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
     CompressibleFile file;
     TextFileBuffer buffer;
@@ -826,6 +827,7 @@ void MessageArgs::CopyMessageBranch(u16 **dest, u16 **source) {
     }
 }
 
+// Passes the branch's condition codes, then skips text up to the next condition code.
 void MessageArgs::SkipMessageBranch(u16 **source) {
     s32 done = 0;
     s32 zero = done;

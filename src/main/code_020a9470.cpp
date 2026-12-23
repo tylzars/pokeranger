@@ -312,6 +312,7 @@ BOOL ComLinear::AdvancePen(u32 step, Vec3 *point) {
     return FALSE;
 }
 
+// Step 0 records the start radius and angle; later steps move along two sweeps around the centre.
 BOOL ComArc::AdvancePen(u32 step, Vec3 *point) {
     s32 offsetX;
     s32 offsetY;

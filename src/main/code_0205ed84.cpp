@@ -63,6 +63,7 @@ void CopyScrollPathPoints(ScrollPathPointsHolder *points, s32 first, ScrollPathP
     }
 }
 
+// A zero speed ahead marks the path's end; the control points shift back so none lies past it.
 void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 fraction, Vec3 *position) {
     ScrollPathPoint control[4];
     ScrollPathPoint *current = points->mPoints + index;

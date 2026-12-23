@@ -160,6 +160,7 @@ u8 IsDataCrcValid(SaveStore *store, u16 expectedCrc, u32 size, void *data, ...) 
     return FALSE;
 }
 
+// Reads one directory copy: 0 when good, 4 when the read fails, 2 on a wrong magic, 6 on a bad CRC.
 s32 LoadSaveDirectory(SaveStore *store, s32 copy, ...) {
     u8 isMatch;
     SaveDirectory *directory;

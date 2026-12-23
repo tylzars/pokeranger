@@ -535,6 +535,7 @@ static inline s32 GetPrintGlyphAdvance(MessageWindow *window, s32 code) {
     return width;
 }
 
+// Draws nothing when the glyph would leave the window; keepPen leaves the pen where it was.
 void MessageWindow::PrintGlyph(s32 code, BOOL keepPen) {
     s32 penX = mPenX;
     s32 penY = mPenY;
@@ -577,6 +578,7 @@ void MessageWindow::Reset() {
     mWindowFlags |= MESSAGE_WINDOW_DIRTY;
 }
 
+// Scrolls the text up when another line would not fit, else moves the pen down.
 void MessageWindow::PrintNewline() {
     u8 penY = mPenY;
     s32 height = mTileHeight << 3;
@@ -1034,6 +1036,7 @@ void SetMessageWindowStyle(MessageWindow *window, u32 style) {
     }
 }
 
+// Writes the eight border tiles around the window, unless it has style 0 or is hidden and not forced.
 void WriteMessageBorderCells(MessageWindow *window, u16 *screenMap) {
     u32 palette;
     u32 firstTile;

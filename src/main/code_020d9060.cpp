@@ -24,6 +24,7 @@ u32 UnwindFrame(ThrowState *state, UnwindInfo *info) {
     return state->mFrame.mRegisters[14];
 }
 
+// Unpacks the frame header; without a frame pointer register the stack pointer serves as one.
 void ReadFrameHeader(ThrowState *state, UnwindInfo *info) {
     u8 *cursor;
     u32 flags;

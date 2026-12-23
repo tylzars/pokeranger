@@ -8,6 +8,7 @@ static inline s32 DivideEdgeWidth(s32 length, s32 width) {
     return FX_DivS32(width, length);
 }
 
+// Sets a point's two edge points and redoes the point before: from both steps, or from this one for point 0.
 void SetLineEdgePoints(CaptureLine *captureLine, LinePoint *points, s32 index, s32 halfWidth) {
     s32 normalX;
     s32 edgeX;

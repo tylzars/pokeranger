@@ -83,6 +83,7 @@ ModeSaveComplete::~ModeSaveComplete() {
     ::operator delete(mSaveBuffer);
 }
 
+// TRUE once no prompt icon is left; A or the yes icon confirms, B or the no icon cancels.
 BOOL ConfirmPrompt::UpdateConfirmPrompt() {
     u32 pressed;
     u8 icon;

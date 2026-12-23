@@ -638,6 +638,7 @@ ModeNameselect::~ModeNameselect() {
     RemoveUnusedDataFiles(GetDataFileCache());
 }
 
+// Runs the menu in this mode's heap; menu id 26 sets up the start mission and leaves for the field.
 FactoryBase *ModeNameselect::UpdateMode() {
     HSN::HeapExpBase *volatile previousHeap;
     HSN::HeapExpBase *heap;

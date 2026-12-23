@@ -60,6 +60,7 @@ void ResetLineScrollBgOffset(s32 layer) {
     setters[layer](0, 4);
 }
 
+// Writes only layers 2, 3, 6 and 7: the reference x from matrix and scroll, moved by shift.
 void WriteShiftedBgAffineX(s32 layer, s32 shift) {
     vu32 *reg = &reg_G2_BG3X;
     Matrix2x2 matrix;

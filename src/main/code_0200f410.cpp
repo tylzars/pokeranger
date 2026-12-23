@@ -1225,6 +1225,7 @@ BOOL Player::SetupFall() {
     return TRUE;
 }
 
+// Finds the first free spot toward +z, in coarse steps and then fine ones; FALSE if none is in reach.
 BOOL Player::FindFreeSpotBelow(Vec3 *spot) {
     s32 i;
     s32 mask = mCollisionMask.mCollision | 0x10000010;
@@ -1940,6 +1941,7 @@ void Player::EnterLadderState() {
     mTerrainEnabled = 1;
 }
 
+// The camera offset is taken from the ladder end before the player is moved partway toward it.
 void Player::EnterLadderUpState() {
     mState = PLAYER_STATE_LADDER_UP;
     mStateFrames = 0;

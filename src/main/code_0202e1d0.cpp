@@ -230,6 +230,7 @@ void Pokemon::UpdateHiddenRunState(Vec3 *velocity) {
     }
 }
 
+// Without a valid other object the state only ends; a transform also holds off actions for a while.
 void Pokemon::UpdateTransformState(Vec3 *velocity) {
     s32 time;
     u16 *unused;

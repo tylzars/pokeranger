@@ -117,6 +117,7 @@ BOOL Yakumono::HasFinishedApproachAction() {
     return TRUE;
 }
 
+// A spawn reaction override wins over the list entry; without either the value is 1.
 s32 Yakumono::GetReactionValue(s32 listId) {
     YakumonoReaction *reaction;
     if (MapAccess::mAccessMap != NULL) {

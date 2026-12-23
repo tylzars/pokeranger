@@ -3,6 +3,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
+// Binary search for the entry that covers address, ignoring bit 0 of its size; NULL when none does.
 UnwindEntry *SearchUnwindTable(UnwindEntry *table, s32 count, u32 address) {
     s32 low;
     s32 high;

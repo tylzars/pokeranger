@@ -13,6 +13,7 @@
 
 #pragma thumb off
 
+// Takes a free polygon effect for the beam, with hit areas when hitMask is set; ref gets NULL if none.
 void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *start, Vec3 *end, Character *owner,
                           s32 typeBits, u16 hitMask, s32 lifetime, s32 strength) {
     PolygonEffect *effect;

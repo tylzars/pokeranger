@@ -224,6 +224,7 @@ s32 FindNearestPlayerIndex(Vec3 *position, s32 range) {
     return nearestIndex;
 }
 
+// The first pick keeps the current heading; later ones come after a random wait, in eighth turns.
 void ScriptControlRandomDir::UpdateControl(Character *ownerAddress) {
     Character *character = ownerAddress;
     if (mPickTimer > 0) {
@@ -253,6 +254,7 @@ void ScriptControlRandomDir::UpdateControl(Character *ownerAddress) {
     }
 }
 
+// Only every second call looks, and never at player 1: its index also means that none is near.
 void ScriptControlLookPlayer::UpdateControl(Character *ownerAddress) {
     Character *character = ownerAddress;
     mCallCount = mCallCount + 1;

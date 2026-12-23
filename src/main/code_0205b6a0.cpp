@@ -405,6 +405,7 @@ void MapSpecial::SaveState(StoredMapSpecial *saved) {
     saved->mScriptFgmId = mScriptFgms[0].mFgmId;
 }
 
+// Restores the saved fields except mPaused.
 void MapSpecial::RestoreState(StoredMapSpecial *saved) {
     s32 i;
     mDisabled = saved->mDisabled;
@@ -1130,6 +1131,7 @@ void MapSpecialEnemybaseSensor::RestoreState(StoredMapSpecial *saved) {
     }
 }
 
+// Replaces the object with another Yakumono in place, keeping its spawn slot and recording the new id.
 Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumonoId) {
     MapSpawnMgr *spawnMgr = mMap->mSpawnMgr;
     u16 spawnCharacterId = object->mSpawnCharacterId;
@@ -1415,6 +1417,7 @@ void MapSpecialSeaTide::Update() {
     }
 }
 
+// The white kiri thickens as the view nears the sea tide point: full close by, none far off.
 void MapSpecialSeaTide::UpdateWeather() {
     if (gMapMgr->mMainCamera != NULL) {
         const Vec3 &lookAt = GetCameraLookAt(gMapMgr->mMainCamera);

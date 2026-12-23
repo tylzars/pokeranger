@@ -396,6 +396,7 @@ void ReceiveScanEndReply(WirelessMessage *message) {
     }
 }
 
+// Reply states 6 and 8 are ignored; a failed result or any state not handled here aborts.
 void ReceiveConnectReply(WirelessMessage *message) {
     NopWirelessState(message->mReplyState);
     if (message->mResultCode == 0) {
@@ -488,6 +489,7 @@ void ReceiveMpReply(WirelessMessage *message) {
     }
 }
 
+// While waiting, a reply with this transfer id ends it, or makes it ready again on a bad CRC or resend.
 void ReceiveTransferReply(WirelessMessage *message) {
     WirelessTransfer *transfer = GetTransfer();
     if (transfer->mState == TRANSFER_STATE_WAITING_REPLY) {
@@ -509,6 +511,7 @@ void ReceiveTransferReply(WirelessMessage *message) {
     }
 }
 
+// As parent, until the transfer is done, a ready packet marks its child for acks and restarts the timer.
 void ReceiveReadyPacket(WirelessMessage *message) {
     WirelessTransfer *transfer = GetTransfer();
     if (GetWirelessRole() == WIRELESS_ROLE_PARENT && transfer->mState != TRANSFER_STATE_DONE) {

@@ -5,6 +5,7 @@
 
 #pragma thumb on
 
+// The first trail zigzags in from +x to the start point, so the chain begins laid out on that side.
 void LayOutStartTrail(SegmentChain *chain, Vec3 *start) {
     Vec3 point = *start;
     u32 i;

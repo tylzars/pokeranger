@@ -276,6 +276,7 @@ void UpdateTrialSpawns(Trial *trial) {
     }
 }
 
+// A condition whose command is already in use is not added again; a full list drops a new one.
 void AddTrialCondition(Trial *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, s32 arg3) {
     TrialCondition condition;
     s32 i;
@@ -311,6 +312,7 @@ static inline PokemonDataEntry *GetTrialPokemonDataEntry(EnumInt index) {
     return &gPokemonDataTable->mEntries[index];
 }
 
+// Marks the conditions met this call and gives each its action; TRUE when there is any.
 BOOL UpdateTrialConditions(Trial *trial) {
     s32 newlyMet = FALSE;
     TrialCondition *condition = trial->mConditions;

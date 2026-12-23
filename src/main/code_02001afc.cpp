@@ -236,6 +236,7 @@ u32 AdvanceSaveRequests(SaveFileMgr *manager) {
     }
 }
 
+// Marks the store ready even when formatting fails, and returns 3 then, 0 otherwise.
 s32 SaveFileMgr::FormatSaveStoreIfNeeded() {
     if (mOpenState == SAVE_OPEN_NEEDS_FORMAT) {
         switch (FormatSaveStore(&mStore)) {
@@ -258,6 +259,7 @@ s32 SaveFileMgr::FormatSaveStoreIfNeeded() {
     return SAVE_FILE_RESULT_OK;
 }
 
+// Returns 0 ready, 1 needs formatting, 4 or 5 mount failed; only a failed mount is tried again.
 s32 SaveFileMgr::OpenSaveStore() {
     u32 state;
     if (mOpenState == SAVE_OPEN_CLOSED) {

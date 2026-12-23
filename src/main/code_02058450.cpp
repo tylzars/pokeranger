@@ -4,6 +4,7 @@
 
 #pragma thumb off
 
+// Here the cell argument holds a position: mCollision is the column and mTerrain the row.
 s32 GetCellTerrain(MapColl &probe, MapCellAttr *cell) {
     Map *map = probe.mMap;
     s32 terrain;

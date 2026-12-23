@@ -20,6 +20,7 @@ s32 AdjustProbeRadius(MapColl &probe, s32 value) {
     return value;
 }
 
+// Here the cell argument holds a position: mCollision is the column and mTerrain the row.
 s32 GetCellCollision(MapColl &probe, MapCellAttr *cell) {
     Map *map = probe.mMap;
     s32 collision;

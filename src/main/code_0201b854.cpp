@@ -105,6 +105,7 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
     return FALSE;
 }
 
+// Mission triggers come before the map's events; the first touch event that matches is started.
 BOOL CheckTouchTriggers(MissionState *missionState, s32 playerIndex, Map *map, Vec3 *position) {
     s32 mapId;
     s32 i;

@@ -4,6 +4,7 @@
 
 #pragma thumb on
 
+// Size and speed of the bob depend on the move kind; kind 37 draws a new random size each cycle.
 s32 Pokemon::NextBobOffset(s32 speed) {
     s32 offset;
     s32 quarter;

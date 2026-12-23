@@ -108,6 +108,7 @@ void AdvanceEffectArcDown(EffectControl *effect) {
     AdvanceEffectArcSpeed(effect);
 }
 
+// Slows evenly until half of its life is left, then speeds up evenly back the way it came.
 void AdvanceEffectOutAndBack(EffectControl *effect) {
     Vec3 pos = *effect->GetPosition();
     pos.x += effect->mVelocity.x;

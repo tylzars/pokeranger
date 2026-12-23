@@ -10,6 +10,7 @@
 
 #pragma thumb on
 
+// The point halfway to the player is taken once, at the start, and is not updated.
 void Pokemon::UpdateRunHalfwayState(Vec3 *step) {
     Vec3 halfway;
     s32 angle;

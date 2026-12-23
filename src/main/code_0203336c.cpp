@@ -656,6 +656,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
     }
 }
 
+// Drops to the ground, swaps between two facings and ends after mStateValue frames, never when 0.
 void Pokemon::UpdateState61(Vec3 *velocity) {
     switch (mStep) {
         case 0:
@@ -691,6 +692,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
     }
 }
 
+// As UpdateState61, but with no drop to the ground and no animation reset at the end.
 void Pokemon::UpdateState63(Vec3 *velocity) {
     switch (mStep) {
         case 0:

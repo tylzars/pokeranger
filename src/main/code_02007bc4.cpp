@@ -26,6 +26,7 @@ s32 Player::StopAndEnterFallHideState() {
     return 1;
 }
 
+// The jump gravity is capped at twice the deceleration that the move speed is derived from.
 s32 Player::StartLaunchToward(Vec3 *goal) {
     mVerticalVelocity = 0;
     ClearVelocity();

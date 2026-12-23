@@ -6,6 +6,7 @@
 
 #pragma thumb on
 
+// With advance set, the new animation starts a random number of steps in.
 void SetSegmentAnimation(SegmentChain *chain, s32 animSet, s32 index, BOOL advance) {
     Billboard *billboard;
     ObjDescEntry **animation;

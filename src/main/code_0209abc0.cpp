@@ -21,6 +21,7 @@ const WindowPreset gWindowPresets[8] = {
 
 const WindowPreset *gCurrentWindowPreset;
 
+// A window of this kind is reset and reused; a new one takes the player's style, kind 7 the preset's.
 MessageWindow *SetupMessageWindow(u8 kind) {
     HeapSettingsScope scope;
     MessageWindow *window;

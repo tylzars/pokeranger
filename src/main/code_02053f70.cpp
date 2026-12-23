@@ -694,6 +694,7 @@ void QueueBg3ScreenUpload(const void *src, s32 destOffset, s32 size) {
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_UPLOAD_MAIN_BG3_SCREEN_MAP, src, destOffset, size);
 }
 
+// Sets the load window, then fills the screen map with the first piece of mCurrentScreenMap, repeated.
 void QueueBlankMapBgScreenMap(MapBg *mapBg, s32 scrollX, s32 scrollY) {
     void (*queueScreenMap)(const void *, s32, s32);
     s32 i;
@@ -796,6 +797,7 @@ void SetMapBgScroll(MapBg *mapBg, s32 scrollX, s32 scrollY) {
     AdvanceMapBgScroll(mapBg);
 }
 
+// Rebuilds the tinted palette from the current one: multiplies by the tint, then inverts if set.
 void BuildMapBgPalette(MapBg *mapBg) {
     s32 count = mapBg->mParams.mPaletteSize >> 1;
     const u16 *source = (const u16 *) mapBg->mCurrentPalette;

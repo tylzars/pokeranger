@@ -15,6 +15,7 @@ void Player::EnterLaplaceJumpOnState() {
     SetupJumpTo(&position);
 }
 
+// Off terrain flag 4 the player is first moved in +x, and Laplace is brought to that spot.
 void Player::EnterLaplaceJumpOffState(Vec3 *goal) {
     Vec3 start;
     ReleaseRide();

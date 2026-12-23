@@ -21,6 +21,7 @@
 
 #pragma thumb on
 
+// Some move kinds always rest in the air, some only while above the ground, all others on the ground.
 s32 Pokemon::GetUnreactingRestState() {
     switch (mMoveKind) {
         case 15:
@@ -160,6 +161,7 @@ s32 Pokemon::PickFollowerTargetState() {
     return 0;
 }
 
+// Finds the nearest kind 1 Pokemon of a species not excluded, within the far distance; else NULL.
 Pokemon *Pokemon::FindNearestFollower() {
     Pokemon *nearest = NULL;
     s32 bestDistance = 0x7fffffff;

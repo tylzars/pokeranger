@@ -154,6 +154,7 @@ static inline BOOL IsHeadingAlongArrow(MapArrow *arrow, s32 heading, s32 angleZe
     return turnedAway;
 }
 
+// Marks each enabled arrow whose box holds the local player heading its way.
 void UpdateMapArrowFacing(MapArrows *arrows) {
     Player *actor = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
     Vec3 actorPos = *actor->GetPosition();

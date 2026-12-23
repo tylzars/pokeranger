@@ -513,6 +513,7 @@ void FadeOutMapWeatherKiri3(MapWeatherKiri3 *kiri, s32 frames) {
     kiri->mFadeFrameCount = frames;
 }
 
+// Steps the fade toward its goal and loads the kiri3 texture the first time it is visible.
 void UpdateMapWeatherKiri3(MapWeatherKiri3 *kiri) {
     s32 start;
     s32 ratio;
@@ -1048,6 +1049,7 @@ void MapWeatherSmokeWhite::Update() {
     MapWeatherSmoke::Update();
 }
 
+// The streaks start at random places and come in three speeds, the first ones fastest.
 MapWeatherKaze::MapWeatherKaze(Map *map) : mMap(map), mRandom(7) {
     s32 i;
     MapWeatherKaze *slot;

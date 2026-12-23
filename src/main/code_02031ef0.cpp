@@ -45,6 +45,7 @@
 
 #pragma thumb on
 
+// Swaps between two facings while falling; ends after mStateValue frames, never when that is 0.
 void Pokemon::UpdateState64(Vec3 *move) {
     s32 facing;
     ApplyFall(move);
@@ -357,6 +358,7 @@ void Pokemon::UpdateHitBounceState(Vec3 *move) {
     }
 }
 
+// Spins through the facings all along; the hit velocity pushes it only during the first of two waits.
 void Pokemon::UpdateState72(Vec3 *move) {
     u32 facing;
     ApplyFall(move);

@@ -165,6 +165,7 @@ void Pokemon::UpdateLaunchPlayerState(Vec3 *velocity) {
     }
 }
 
+// Reaching the player does not end it: only getting past the far distance or the timer does.
 void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
     Vec3 *playerPosition;
     switch (mStep) {
@@ -299,6 +300,7 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
     }
 }
 
+// Launches from below the ground, clipped until it is above it, and lands back with collision on.
 void Pokemon::UpdateEmergeState(Vec3 *velocity) {
     switch (mStep) {
         case 0:

@@ -7,6 +7,7 @@
 
 s32 gLastHitAreaId;
 
+// Moves a free area into use and returns its new serial, or 0 when none is free.
 s32 AddHitArea(HitAreaList *list, Character *owner, Vec3 *position, Vec3 *velocity, s32 extent, s32 scale,
                s32 strength) {
     HitArea *area = list[1].mHead;

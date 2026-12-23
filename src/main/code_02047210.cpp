@@ -799,6 +799,7 @@ void Map::DrawWhiteDimPolygon() {
     }
 }
 
+// Draws nothing and returns FALSE while its colour fade is fully transparent.
 BOOL Map::DrawCoverPolygon() {
     s32 alpha = mColorFades[4].mAlpha;
     if (alpha > 0) {
@@ -1603,6 +1604,7 @@ MapSnatch::~MapSnatch() {
     }
 }
 
+// Shows the queued message after its delay and drops it if message window 3 is still open then.
 void UpdateCaptureMessage(MapSnatch *mapSnatch) {
     u8 delay = mapSnatch->mMessageDelayTimer;
     if (delay != 0) {
@@ -1701,6 +1703,7 @@ PokemonList *MapSnatch::GetPokemonList() {
     return &mPokemonList;
 }
 
+// Builds a kind 3 Pokemon, in the given object's memory when one is passed.
 Pokemon *CreateLineupPokemon(MapSnatch *mapSnatch, s32 species, Vec3 *position, Pokemon *pokemon) {
     PokemonSpawnParams params;
     params.mSpecies = species;
@@ -2025,6 +2028,7 @@ void UpdateCaptureClock(MapSnatch *mapSnatch) {
     }
 }
 
+// Finishes captured ones that left play; stops after the first one it sends to the lineup.
 void MoveDoneTargetToLineup(MapSnatch *mapSnatch) {
     s32 i;
     MapCreateParams params;
@@ -4646,6 +4650,7 @@ static inline Map *FindLoadedMapById(MapMgr *mapMgr, s32 mapId) {
     return NULL;
 }
 
+// Gives a mission point's world position, or zero without mission data or when its map is not loaded.
 Vec3 GetMapMgrPointPosition(MapMgr *mapMgr, u32 pointId) {
     Vec3 position;
     SetVec(&position, 0, 0, 0);

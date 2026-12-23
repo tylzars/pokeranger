@@ -109,7 +109,7 @@ struct PokemonMemberRecord {
     /* 0x28 */ s16 mPlayerIndex;
     /* 0x2a */ u8 mUnk_2a;
     /* 0x2b */ u8 pad_2b;
-    /* 0x2c */ Pokemon *mUnk_2c;
+    /* 0x2c */ Pokemon *mSourcePokemon;
 };
 
 struct PlayerMemberIds {
@@ -517,7 +517,7 @@ struct StoredPartyMember {
     };
     /* 0x30 */ union {
         u32 mPlayerSpawnId;
-        Pokemon *mUnk_30;
+        Pokemon *mSourcePokemon;
     };
     /* 0x34 */ u8 mRidden;
     /* 0x35 */ u8 mNotRemovable;

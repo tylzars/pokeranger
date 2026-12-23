@@ -141,6 +141,7 @@ void *InitStaffrollEnd(void *end) {
     return end;
 }
 
+// Draws a textured quad centred on x, y from the screen centre, y up, with one texel a pixel.
 void DrawStaffrollQuad(s32 x, s32 y, s32 depth, s32 width, s32 height) {
     s32 halfHeight;
     s32 halfWidth;

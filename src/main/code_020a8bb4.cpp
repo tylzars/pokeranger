@@ -95,6 +95,7 @@ void InitTrialFields(Trial *trial) {
     trial->mNextTrialId = 0;
 }
 
+// Saves the map manager's random value; a fixed-seed trial then reseeds it with a constant.
 Trial::Trial(TrialParams *params) : mRandom(7), mArrow(), mSound() {
     TrialCharacter *character = mCharacters;
     do {

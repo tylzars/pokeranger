@@ -159,6 +159,7 @@ void DistselectPlayer::UpdateMove() {
     }
 }
 
+// Only the center move ends at the second position; the other kinds differ in fade and start depth.
 void DistselectPlayer::StartMove(s32 moveKind) {
     Vec3 *positions;
     u16 frames;

@@ -135,6 +135,7 @@ void AdvanceEffectAtPlayRate(EffectControl *effect) {
     }
 }
 
+// Variants outside 4 to 8 use the values of variant 7.
 void InitEffectArc(EffectControl *effect) {
     switch (effect->mVariant) {
         case 4:

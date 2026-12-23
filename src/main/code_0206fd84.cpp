@@ -1487,6 +1487,7 @@ BOOL IsAnyMenuIconOpen(MenuIconGroup *group) {
     return FALSE;
 }
 
+// Reads the file into the start of the icon itself and sets its object from standObjDesc.
 void LoadMenuTitleIcon(MenuTitleIcon *icon, const char *path) {
     DataFile data;
     CompressibleFile file;
@@ -1859,6 +1860,7 @@ void SetCursorObjParked(CursorObjBase *cursor, s32 parked) {
     }
 }
 
+// Does nothing when the cursor has a shadow; animId -1 takes the animation after the cursor's own.
 void CreateCursorObjShadow(CursorObjBase *cursor, s32 shadowOffsetX, s32 shadowOffsetY, s32 animId) {
     s32 y;
     s32 x;
@@ -2420,6 +2422,7 @@ MenuCompeTimer::~MenuCompeTimer() {
     }
 }
 
+// Shows the frames, at 60 a second, as minutes, seconds and hundredths.
 void SetMenuCompeTimerDigits(MenuCompeTimer *timer, s32 frames) {
     s32 subFrames;
     s32 hundredths;
@@ -2475,6 +2478,7 @@ void MenuCompeTimer::UpdateTimer() {
     }
 }
 
+// Loads the timer file from the timer's own heap, once.
 void LoadMenuCompeTimer(MenuCompeTimer *timer) {
     HSN::HeapExpBase *heaps[3];
     DataFile data;
@@ -3593,6 +3597,7 @@ s32 MenuMiniMapNormal::PrintList(BOOL forced) {
     return printed;
 }
 
+// Does nothing while the radar file is already loaded.
 void MenuMiniMapNormal::StartRadarAnim(s32 row) {
     DataFile data;
     CompressibleFile file;
@@ -3914,6 +3919,7 @@ void LoadPlayerSub(MenuPlayerSub *menu) {
     menu->SetSubVisiblePlanes(30);
 }
 
+// Loads the player menu and back layers; player kind 1 swaps in other palette colors.
 void LoadPlayerSubBgs(MenuPlayerSub *menu) {
     DataFile data;
     CompressibleFile file;
@@ -5967,6 +5973,7 @@ void MenuSetUpBase::SetMessageWindowStyleSetting(u8 style) {
     QueueMessageWindowStyleSample();
 }
 
+// Prints two labels into the create layer's tiles; only layers 2 and 7 get the upload.
 void MenuSetUpBase::PrintBgLabels() {
     FontHolder *holder;
     u32 pixelsSize;
@@ -7070,6 +7077,7 @@ void LoadPartyCountObjs(MenuPokemon *owner) {
     }
 }
 
+// The count leaves out the partner and those being released, and changes colour when over the limit.
 void UpdatePartyCountObjs(MenuPokemon *menu) {
     ModeMgr *modeMgr;
     s32 total;
@@ -7805,6 +7813,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     FreeBlock(textBuffer);
 }
 
+// Also prints the captured count on the first line, ahead of the entry's description.
 void MenuPokemonNewEntry::PrintDescription() {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     u32 *printedPixels;
@@ -9585,6 +9594,7 @@ void MenuFile::WaitPagePress() {
     }
 }
 
+// One button already in place ends the gather, whether or not the others have arrived.
 void MenuFile::GatherPageButtons() {
     MenuFilePageLayout *layout;
     s32 i;
@@ -9759,6 +9769,7 @@ void MenuFile::StartPageButtonsReturn() {
     mPageState = MENU_FILE_PAGE_STATE_RETURN_WAIT;
 }
 
+// Only buttons 1, 2 and the last are waited for before the next page state is picked.
 void MenuFile::WaitPageButtonsReturn() {
     MenuFilePageLayout *layout;
     s32 i;
@@ -10941,6 +10952,7 @@ BOOL MenuFile::IsFileYakumonoReactionSeen(s32 entry) {
     return FALSE;
 }
 
+// Sizes the buffer for the larger of the two files once, then loads the one for the list's kind.
 void MenuFile::LoadFileDetailBg() {
     DataFile dataFile;
     CompressibleFile file;
@@ -11598,6 +11610,7 @@ void CaptureNameWinObj::LoadNameWindow() {
     }
 }
 
+// Holds the first palette for a while, then flickers through the others and starts over.
 void CaptureNameWinObj::UpdateContents() {
     if (mFlashFrames == 0) {
         QueueSubObjPalette(mWindowObj, *mPalettes, 32);
@@ -11704,6 +11717,7 @@ void CaptureTimeWinObj::UpdateContents() {
     PlaceTimeDigits();
 }
 
+// Shows the frame count as two second digits, a separator and two digits for hundredths.
 void CaptureTimeWinObj::PlaceTimeDigits() {
     s32 y;
     s32 offsetX;
@@ -11781,6 +11795,7 @@ void CaptureExpWinObj::LoadExpWindow() {
     }
 }
 
+// Picks the window's icon from the line type and opens it; several line types open nothing.
 void CaptureExpWinObj::OpenExpWindowForKind(s32 x, s32 y, s32 delayTimer, s32 lineType, u8 animated) {
     switch (lineType) {
         case LINE_TYPE_NORMAL:
@@ -12402,6 +12417,7 @@ void ClearCaptureText(MenuCapture *owner) {
     LoadBG0CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&menu->mCapture1Bg)) + 0x200, menu->mTextPrinter.mPixelsSize);
 }
 
+// The label goes into the time window; both texts are blank when no Pokemon is shown.
 void PrintCaptureNames(MenuCapture *owner) {
     MenuCapture *menu = owner;
     FontHolder *holder;
@@ -12440,6 +12456,7 @@ void PrintCaptureNames(MenuCapture *owner) {
                                   menu->mTextPrinter.mPixelsSize);
 }
 
+// Moves two sub screen layers and the three windows by the offset's x and z.
 void MenuCapture::SetMenuWindowOffset(s32 *offset) {
     MenuCapture *menu = this;
     s32 offsetX;
@@ -12491,6 +12508,7 @@ void LoadCaptureBgPalette(MenuCapture *owner, s32 lineType) {
     }
 }
 
+// Line types with no palette index get the layer's own palette back.
 void LoadCaptureColorPalette(MenuCapture *owner, s32 lineType) {
     MenuCapture *menu = owner;
     DataFile data;
@@ -13722,6 +13740,7 @@ void LoadDictionaryZitenBg(MenuDictionary *menu) {
     }
 }
 
+// Loads each file once; only the title layer is set up here.
 void LoadDictionaryBgs(MenuDictionary *menu) {
     DataFile data;
     CompressibleFile file;
@@ -13902,6 +13921,7 @@ void CreateDictionaryRowButtons(MenuDictionary *menu) {
     }
 }
 
+// At the first or last entry the arrow that leads nowhere is placed off screen.
 void CreateDictionaryArrows(MenuDictionary *menu) {
     DataFile data;
     CompressibleFile file;

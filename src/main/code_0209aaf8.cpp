@@ -6,6 +6,7 @@
 
 #pragma thumb on
 
+// Unknown indexes count as main screen.
 BOOL IsMainScreenBg(u32 bgIndex) {
     switch (bgIndex) {
         case 0:

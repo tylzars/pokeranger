@@ -451,6 +451,7 @@ void GiveItemToPlayer(Item *item, Player *player) {
     }
 }
 
+// Kinds 0 to 2 give the item at once; 1 still rises to the player, 2 also asks the mode for it.
 void PickUpItem(Item *item, Player *player) {
     s32 pickupKind;
     s32 playerIndex;

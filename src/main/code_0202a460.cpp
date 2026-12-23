@@ -8,6 +8,7 @@
 
 #pragma thumb off
 
+// Removes the object from its list, which may be the parked one or the active one.
 void UnlinkObj(Obj *obj) {
     Obj *neighbor;
     Obj **list;

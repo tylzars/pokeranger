@@ -1,5 +1,6 @@
 #include "main/code_0203fd6c.h"
 
+// For kind 2, also sets whether hits and line hits are ignored in the new state.
 void Pokemon::SetState(s32 state) {
     mState = state;
     mStep = 0;

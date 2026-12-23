@@ -31,6 +31,7 @@ struct PlayerVec3 : public Vec3 {
     }
 };
 
+// Adds acceleration along the direction, brakes backward and sideways motion, and returns the new velocity.
 static inline Vec3 ComputeSteeredVelocity(Player *character, Vec3 *direction, const s32 &accel, const s32 &decel,
                                           s32 accelScale, s32 decelScale) {
     Vec3 velocity;

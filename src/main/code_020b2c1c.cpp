@@ -204,6 +204,7 @@ s32 FindOldestSaveCopy(SaveStore *store, SaveFileEntry *entry, u32 *outSaveCount
     return result;
 }
 
+// Rewrites a bad directory copy from the good one before writing; with both bad it formats and stops.
 s32 WriteSaveFileEntry(SaveStore *store, SaveFileEntry *entry, void *data, u8 async, u8 holdTail,
                        SaveCopyHeader *outHeader, ...) {
     s32 status;

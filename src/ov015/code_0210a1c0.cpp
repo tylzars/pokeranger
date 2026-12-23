@@ -24,6 +24,7 @@ u32 XorWithRandom(u32 seed, u32 size, u32 *data) {
     return seed;
 }
 
+// All after the link tag is scrambled when the beacon's link tag asks for it.
 void WirelessPacket::BuildPacket(void *data, u32 size, u32 resend, u32 transferId) {
     WirelessTag *tags = GetBeaconTags();
     mLinkTag.mProtocolId = tags[0].mProtocolId;

@@ -3,6 +3,7 @@
 
 #pragma thumb off
 
+// A strength of 0 takes the request's; without a request the emitter has no emit pattern.
 void InitEffectEmitter(EffectMgr *manager, u32 effectId, Character *owner, u16 targetMask, u16 strength,
                        EffectEmitter *emitter, EffectReqCsvRow *request) {
     emitter->mEffectId = effectId;

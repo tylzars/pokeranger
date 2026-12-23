@@ -979,6 +979,7 @@ u8 GetHpGaugeLevel(InfoHpGauge *view, u16 index) {
 
 static signed char gPartnerGaugeSegmentAnims[20] = {0, 4, 8, 12, 0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15};
 
+// mPartnerGaugeFlashMask overrides a segment; else it is filled, split at the fraction, or empty.
 void RefreshHpGaugePartner(InfoHpGauge *view, u16 filledCount) {
     u32 filledSize;
     u32 destPalette;

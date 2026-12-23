@@ -247,6 +247,7 @@ void StartYakumonoSpawnAction(Yakumono *yakumono) {
     }
 }
 
+// Gives a corner of the entry's cell rectangle as an offset with z negated; zero without one.
 Vec3 Yakumono::GetCellRectCorner(s32 corner) {
     Vec3 offset;
     YakumonoListEntry *entry;

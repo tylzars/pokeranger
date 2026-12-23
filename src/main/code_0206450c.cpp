@@ -2,6 +2,7 @@
 
 #pragma thumb on
 
+// Drops a reference; frees the file at zero only if set to delete on release and not to keep.
 void ReleaseCachedDataFile(DataFileCache *cache, CachedDataFile *node) {
     CachedDataFile *entry;
     u32 deleteBit = DATA_FILE_DELETE_ON_RELEASE;

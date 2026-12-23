@@ -1,5 +1,6 @@
 #include "main/code_0203fcf4.h"
 
+// Some move kinds always rest in the air, some only while above the ground, all others on the ground.
 s32 Pokemon::GetRestState() {
     switch (mMoveKind) {
         case 15:

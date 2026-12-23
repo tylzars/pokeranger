@@ -170,6 +170,7 @@ BOOL IsLineScrollLayerAffine(LineScrollMgr *mgr, s32 layer) {
     return FALSE;
 }
 
+// Starts a wave on every layer in the mask whose current scroll the priority may replace.
 void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 frequencyShift, s32 speed,
                          s32 offsetLimit, s32 priority) {
     u32 layer = 0;
@@ -192,6 +193,7 @@ void StartLineScrollWave(LineScrollMgr *mgr, u32 layerMask, s32 amplitude, s32 f
     }
 }
 
+// Only layers whose current scroll the priority may replace are set up, and they are left idle.
 void SetupLineScrollSplit(LineScrollMgr *mgr, u32 layerMask, s32 speed, s32 frameCount, s32 priority) {
     u32 layer = 0;
     for (; layer < LINE_SCROLL_LAYER_COUNT; layer++, layerMask >>= 1) {

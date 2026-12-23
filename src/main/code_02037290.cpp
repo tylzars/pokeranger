@@ -66,6 +66,7 @@ void Pokemon::UpdateTurnToFocusState(Vec3 *velocity) {
     }
 }
 
+// After landing and a short wait, kind 0 heads for the player and other kinds decide.
 void Pokemon::UpdateFallState(Vec3 *velocity) {
     u32 flags;
 

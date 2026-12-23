@@ -485,6 +485,7 @@ Character *CreateSavedCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryInde
     return character;
 }
 
+// A spawn slot's character is deleted and respawned by the slot before its saved state is restored.
 void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
     u32 i;
     s32 j;
@@ -620,6 +621,7 @@ s32 FindSpawnId(MapSpawnMgr *mgr, Character *character) {
     return -1;
 }
 
+// Ids below the character base index object slots; higher ids are searched in the character slots.
 Character *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId) {
     Character *character;
     s32 i;

@@ -199,6 +199,7 @@ void GameData::SetupNewGame() {
     delete saveData;
 }
 
+// Loading a save leaves a one-player game; the saved mission is taken only when one was written.
 void ApplySaveData(GameData *game, SaveData *save) {
     LoadPlayStats(gPlayStats, save);
     MI_CpuCopy8(save, &game->mSaveData, 0x30d4);
@@ -1090,7 +1091,7 @@ void SetupStartMembers(Party *party, BOOL withPartner) {
         party->mMembers[1].mData.mRecord.mPokemon.mSpawnMapId = -1;
         party->mMembers[1].mData.mRecord.mPokemon.mSpawnId = -1;
         party->mMembers[1].mData.mRecord.mPokemon.mPlayerIndex = party->mPlayerIndex;
-        party->mMembers[1].mData.mRecord.mPokemon.mUnk_2c = 0;
+        party->mMembers[1].mData.mRecord.mPokemon.mSourcePokemon = 0;
         party->mMembers[1].mData.mRidden = 0;
         party->mMembers[1].mSpawnCharacterId = SPAWN_CHARACTER_ID_PARTNER;
         party->mMembers[1].mTalkScriptId = 0;
@@ -1137,7 +1138,7 @@ void SaveParty(Party *party, SaveData *save) {
             save->mParty.mMembers[i].mPokemonPlayerIndex.mPlayerIndex =
                 party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex;
             save->mParty.mMembers[i].mPokemonPlayerIndex.mUnk_02 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a;
-            save->mParty.mMembers[i].mUnk_30 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c;
+            save->mParty.mMembers[i].mSourcePokemon = party->mMembers[i].mData.mRecord.mPokemon.mSourcePokemon;
             save->mParty.mMembers[i].mRidden = party->mMembers[i].mData.mRidden;
             save->mParty.mMembers[i].mNotRemovable = party->mMembers[i].mData.mNotRemovable;
         }
@@ -1187,7 +1188,7 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
             party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex =
                 save->mParty.mMembers[i].mPokemonPlayerIndex.mPlayerIndex;
             party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a = save->mParty.mMembers[i].mPokemonPlayerIndex.mUnk_02;
-            party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c = save->mParty.mMembers[i].mUnk_30;
+            party->mMembers[i].mData.mRecord.mPokemon.mSourcePokemon = save->mParty.mMembers[i].mSourcePokemon;
             party->mMembers[i].mData.mRidden = save->mParty.mMembers[i].mRidden;
             party->mMembers[i].mData.mNotRemovable = save->mParty.mMembers[i].mNotRemovable;
         }
@@ -1654,6 +1655,7 @@ static inline EnumInt IsPokemonMemberWithId(Party *party, u32 memberIndex, u32 s
     return isMatch;
 }
 
+// FALSE for non-Pokemon, the partner, member 0xff02, a member marked to stay and excluded species.
 BOOL IsRemovableMember(Party *party, u32 index) {
     PartyMember *member = &party->mMembers[index];
     s32 kind = member->mKind;
@@ -1810,7 +1812,7 @@ s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 
     party->mMembers[index].mData.mRecord.mPokemon.mSpawnId = source->mSpawnId;
     party->mMembers[index].mData.mRecord.mPokemon.mPlayerIndex = source->mPlayerIndex;
     party->mMembers[index].mData.mRecord.mPokemon.mUnk_2a = source->mUnk_2a;
-    party->mMembers[index].mData.mRecord.mPokemon.mUnk_2c = source->mUnk_2c;
+    party->mMembers[index].mData.mRecord.mPokemon.mSourcePokemon = source->mSourcePokemon;
     party->mMembers[index].mData.mRidden = FALSE;
     party->mMembers[index].mData.mNotRemovable = FALSE;
     party->mMembers[index].mSpawnCharacterId = tag;
@@ -2714,6 +2716,7 @@ void UpdateFollowSpacing(Party *party) {
     }
 }
 
+// Only followers away from the party position count; the first of them with no control ends it as TRUE.
 BOOL AreFollowerControlsDone(Party *party) {
     Vec3 origin = party->mPosition;
     s32 count = party->mMemberCount;
@@ -2809,6 +2812,7 @@ void StartFollowerRunsToPosition(Party *party, BOOL paceByDistance) {
     }
 }
 
+// After any return the trail restarts and the party counts as long since still.
 void ReturnRecalledFollowers(Party *party) {
     s32 anyReturned = 0;
     Vec3 leaderPos;
@@ -2893,6 +2897,7 @@ void UpdateParty(Party *party) {
     }
 }
 
+// Sends the player's HP and partner gauge to the HP gauge, zeros for the gauge without a partner.
 void SetMenuStatus(Party *party) {
     GameData *game = gGameData;
     SetMenuHpGaugeHp(gMenuMgr, (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mHp);
@@ -3389,7 +3394,7 @@ void GameData::SetupForMission(s32 missionId) {
     save->mParty.mMembers[1].mSpawnIds.mSpawnMapId = -1;
     save->mParty.mMembers[1].mSpawnIds.mSpawnId = -1;
     save->mParty.mMembers[1].mPokemonPlayerIndex.mPlayerIndex = 0;
-    save->mParty.mMembers[1].mUnk_30 = 0;
+    save->mParty.mMembers[1].mSourcePokemon = 0;
     save->mMissionState.mIsWritten = 1;
     save->mMissionState.mMissionId = missionId;
     save->mMissionState.mMissionInfoIndex = 0;

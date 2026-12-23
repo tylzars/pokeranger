@@ -414,6 +414,7 @@ static u16 gFieldSaveFrames;
 static s32 gHelpMessageIndex;
 static s32 gPokemonChangePauseDelayFrameCount;
 
+// Stores the arguments that the request kind uses; always TRUE.
 BOOL ModeField::RequestMenu(s32 request, s32 requestArg1, s32 requestArg2, s32 flag) {
     mMenuRequest = request;
     switch (request) {
@@ -806,6 +807,7 @@ void ModeField::RequestPlayerMapLoads() {
     }
 }
 
+// With a capture block script set, some species start it instead of a capture and FALSE is returned.
 BOOL ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *position, Character *character) {
     FieldPlayer **playerSlot = &mPlayers[playerIndex];
     s32 scriptId;
@@ -5275,8 +5277,7 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 fieldPlayer->mState = FIELD_PLAYER_STATE_KNOCKED_OUT;
                 break;
             }
-            if (fieldPlayer->mCaptureOwner.mForcedCapture != 0 &&
-                (fieldPlayer->mCaptureResults.mEndKind - 1) <= 2) {
+            if (fieldPlayer->mCaptureOwner.mForcedCapture != 0 && (fieldPlayer->mCaptureResults.mEndKind - 1) <= 2) {
                 Character *captured;
                 captured = fieldPlayer->mCaptureResults.mResults[0].mCharacterHandle.GetCharacter();
                 if (captured != NULL) {
@@ -8065,7 +8066,7 @@ void FieldPlayer::ApplyCaptureResult() {
                                 insertTag = 0;
                             }
                             newMember.mPlayerIndex = mPlayerIndex;
-                            newMember.mUnk_2c = 0;
+                            newMember.mSourcePokemon = 0;
                             newMember.mUnk_2a = 0;
                             MakeRoomInParty(mCaptureOwner.mPartyIndex);
                             k = InsertPokemonMember(&gGameData->mParties[mCaptureOwner.mPartyIndex], &newMember,
@@ -9755,6 +9756,7 @@ void FieldPlayer::AddLeavingMember(u32 memberIndex) {
     }
 }
 
+// 0 while any slot is filled; one not hidden out of play is deleted once it left or took too long.
 s32 FieldPlayer::UpdateLeavingCharacters() {
     s32 result = 1;
     s32 i = 0;
@@ -10130,6 +10132,7 @@ BOOL FieldPlayer::IsSaveDone() {
     return TRUE;
 }
 
+// Also refills the player's HP; maps with stat index 12 or 20 get the shorter compe time.
 void FieldPlayer::InitCompe(s32 mapId) {
     PlayerRecord *record;
     mCompeResult.mCompeTimeUp = 0;
@@ -10330,6 +10333,7 @@ void FieldPlayer::RequestAllStopFollowing() {
     }
 }
 
+// A higher jump index starts later: its frame count begins further below zero.
 void CharacterJump::Start(Character *character, Vec3 *endPos, s16 jumpIndex) {
     Vec3 *position;
     SetCharacterHandle(this, character);

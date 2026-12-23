@@ -131,6 +131,7 @@ s32 GetLoopFgm(CaptureLine *line, s32 loopIndex, s32 neededIndex) {
     return SE_KAKOMI01 + loopIndex;
 }
 
+// The count drops on each expiry even if its Pokemon can take no loop then; the handle goes at zero.
 void UpdateRepeatLoops(CaptureLine *line) {
     s32 looped = 0;
     s32 i;

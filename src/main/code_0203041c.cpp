@@ -25,6 +25,7 @@
 #include "main/code_0201dba4.h"
 #include "main/code_020b7ce0.h"
 
+// Finds the nearest kind 1 Pokemon of a species not excluded, within the far distance; else NULL.
 Pokemon *Pokemon::StateFindNearestFollower() {
     Pokemon *object;
     Pokemon *nearest = NULL;
@@ -274,6 +275,7 @@ void Pokemon::UpdateActionEffectState(Vec3 *velocity) {
     SetState(POKEMON_STATE_DECIDE);
 }
 
+// The point it runs to is kept ahead along the heading, so only the timer ends the run.
 void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
     switch (mStep) {
         case 0:

@@ -4,6 +4,7 @@
 
 #pragma thumb on
 
+// Takes the first sequence without a script; NULL when all are running.
 EffectSequence *StartEffectSequence(EffectSequencePool *pool, u32 scriptId, u8 hitMask, u8 hitStrength,
                                     Character *owner) {
     u32 i;

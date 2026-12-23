@@ -28,6 +28,7 @@ void Pokemon::SpawnRateEffect(s32 kind) {
     }
 }
 
+// The first effect is the same for all; the second is picked by size and drawn just in front.
 void Pokemon::SpawnEffect53Pair() {
     EffectHandle baseHandle;
     EffectHandle largeHandle;
@@ -49,6 +50,7 @@ void Pokemon::SpawnEffect53Pair() {
     }
 }
 
+// Small and middle sizes use the same two effects.
 void Pokemon::SpawnEffect5fPair() {
     EffectHandle largeHandle;
     EffectHandle largeSecondHandle;

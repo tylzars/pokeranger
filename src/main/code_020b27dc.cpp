@@ -173,6 +173,7 @@ void HSN::ControllerStd::UpdateController() {
     UpdateTouchSampler(&mTouchSampler);
 }
 
+// A change of keys repeats at once; held keys repeat after mRepeatDelay, then every mRepeatInterval.
 void HSN::ControllerStd::UpdateKeys(u16 keys) {
     u16 changed;
     changed = keys ^ mHeldKeys;

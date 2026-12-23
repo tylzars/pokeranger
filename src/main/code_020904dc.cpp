@@ -57,6 +57,7 @@ void DrawQueuedShadows(ShadowMgr *mgr) {
     }
 }
 
+// Per axis, a flag picks which span of the texture the corners use: the first or the one after it.
 void SetupShadowTexture(ShadowMgr *mgr, ShadowFile *file, s32 sizeClass) {
     ShadowHeader *header;
     TextureVram *texture;

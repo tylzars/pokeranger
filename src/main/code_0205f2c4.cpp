@@ -58,6 +58,7 @@ void AnimateMapWeather(MapWeatherSet *set) {
     }
 }
 
+// mLayersHidden hides all but the circle, noise and smoke.
 void DrawMapWeather(MapWeatherSet *set) {
     DrawMapWeatherWCircle(&set->mWCircle);
     DrawMapWeatherNoise(&set->mNoise);

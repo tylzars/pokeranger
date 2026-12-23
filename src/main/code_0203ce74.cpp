@@ -273,6 +273,7 @@ void UpdateFollowPoint(Pokemon *object) {
     }
 }
 
+// When off view and allowed to skip ahead, moves the member to its skip spot if that is off view too.
 int TryWarpOffView(Pokemon *object) {
     s32 range;
     if (object->IsInView() == FALSE) {

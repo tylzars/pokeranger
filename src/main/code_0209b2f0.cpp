@@ -1833,6 +1833,7 @@ s32 ScriptThread::ScriptDeletePokemon(s32) {
     return 3;
 }
 
+// Removes the first kind 4 member with the id, holds it in place and pushes its handle, else -1.
 s32 ScriptThread::ScriptRemoveFollowerMember(s32) {
     s32 i;
     s32 index;
@@ -2635,7 +2636,7 @@ s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
     spawnData.mPosition.mVec = *player->GetPosition();
     spawnData.mSpawnMapId = 0;
     spawnData.mSpawnId = -1;
-    spawnData.mUnk_2c = 0;
+    spawnData.mSourcePokemon = 0;
     spawnData.mKind = 1;
     spawnData.mPlayerIndex = mPartyIndex;
     spawnData.mUnk_2a = 0;
@@ -2885,6 +2886,7 @@ s32 ScriptThread::ScriptResetTrail(s32) {
     return 3;
 }
 
+// The selector picks HP, revives, their maximum or the amount used up; unknown ones push 0.
 s32 ScriptThread::ScriptGetPlayerHpOrRevives(s32) {
     s32 selector = mStack[mStackTop--];
     s32 value = 0;
@@ -2918,6 +2920,7 @@ s32 ScriptThread::ScriptGetPlayerHpOrRevives(s32) {
     return 3;
 }
 
+// Only HP and revives can be set; -1 sets them to the maximum.
 s32 ScriptThread::ScriptSetPlayerHpOrRevives(s32) {
     s32 selector = mStack[mStackTop--];
     s32 value = mStack[mStackTop--];
@@ -3152,7 +3155,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 spawnData.mPosition.mVec = *character->GetPosition();
                 spawnData.mSpawnMapId = character->GetSpawnMapId();
                 spawnData.mSpawnId = character->GetSpawnId();
-                spawnData.mUnk_2c = 0;
+                spawnData.mSourcePokemon = 0;
                 spawnData.mKind = 1;
                 spawnData.mPlayerIndex = mPartyIndex;
                 spawnData.mUnk_2a = 0;
@@ -5240,6 +5243,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
     return 3;
 }
 
+// Pushes a map point halfway between two characters or two map points, as the first value says.
 s32 ScriptThread::ScriptPushMidpoint(s32) {
     Vec3 basePosition;
     Vec3 firstPoint;

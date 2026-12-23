@@ -463,6 +463,7 @@ s32 Character::GetMoveInputHeading() {
     return FX_Atan2(-moveX, moveY);
 }
 
+// Turning it on checks only the hold flag; turning it off clears both flags and stops the effect.
 void SetCondition8EffectHold(Character *character, int enabled) {
     if (enabled) {
         if ((character->mConditionFlags & CONDITION_FLAG_CONDITION8_HOLD) == 0) {
@@ -489,6 +490,7 @@ void SetCondition8EffectHold(Character *character, int enabled) {
     }
 }
 
+// Turning it on does nothing while either condition 8 flag is set; turning it off clears both flags.
 void SetCondition8Effect(Character *character, int enabled) {
     if (enabled) {
         if ((*(const u16 *) &character->mConditionFlags & CONDITION_FLAGS_CONDITION8) <= 0) {
@@ -843,6 +845,7 @@ s32 GetCharacterOutlinePalette(Character *character) {
     return 0;
 }
 
+// A radius of 0 or less means a default extent; without a map every point counts as in view.
 BOOL Character::IsPointInView(Vec3 *position, s32 radius) {
     if (MapAccess::mAccessMap != 0) {
         Vec3 center = *position;
@@ -885,6 +888,7 @@ void UpdateCharacterInView(Character *character) {
     }
 }
 
+// When outlined, draws four more copies offset to each side in the outline palette.
 void Character::Draw() {
     u16 color;
     Vec3 *positionPtr;
@@ -1195,6 +1199,7 @@ s32 GetCharacterControlScriptId(Character *character) {
     return 0;
 }
 
+// Each character slot is built and deleted at once: the destructor is what puts it on the free list.
 CharacterMgr::CharacterMgr(u32 characterCount)
     : mCharacterCount(characterCount), mUsedHead(0), mFreeHead(0), mUnk_24(0), mUnk_28(-1) {
     u32 i;
@@ -1374,6 +1379,7 @@ Control *FindFreeControl(CharacterMgr *mgr) {
     return NULL;
 }
 
+// Returns the index of the character's handle, taking the first free one when it has none, or -1 when full.
 s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character) {
     CharacterHandle *handle;
     u32 i;

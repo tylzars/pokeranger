@@ -41,6 +41,7 @@
 
 #pragma thumb on
 
+// Of the met actions fail wins, then success, end, skip; skip jumps to a command of kind 9 or 6.
 BOOL ApplyTrialConditions(Trial *trial) {
     // one flag per met condition action: success, failure, skip, end
     s32 succeed = FALSE;
@@ -554,6 +555,7 @@ void AddRemovedRecord(Trial *trial, Pokemon *character, u8 flag) {
     }
 }
 
+// Pays out the pending HP a point at a time; what is left is dropped once HP is full.
 void UpdateHpRecovery(Trial *trial) {
     s32 changed = FALSE;
     if (trial->mPendingHp > 0) {

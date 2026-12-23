@@ -237,6 +237,7 @@ inline CaptureNumberMgr::~CaptureNumberMgr() {
     FreeBlock(mDigitFile);
 }
 
+// Gives the newest point's screen position through the camera's ortho extents; FALSE with no line.
 BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos) {
     s32 width;
     s32 height;
@@ -261,6 +262,7 @@ BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos) {
     return FALSE;
 }
 
+// Gives the first point's screen position through the camera's ortho extents; FALSE with no line.
 BOOL GetLineTailScreenPos(CaptureLine *line, s32 *screenPos) {
     s32 width;
     s32 height;
@@ -409,6 +411,7 @@ void SpawnYellowLineParticles(CaptureLine *line, Vec3 *mapPos) {
     }
 }
 
+// Unlike the yellow ones, these only fly up the screen.
 void SpawnCyanLineParticles(CaptureLine *line, Vec3 *mapPos) {
     Vec3 origin;
     s16 screenX;
@@ -1683,6 +1686,7 @@ void UpdateKooriLine(CaptureLine *line) {
     UpdateKooriPoints(line);
 }
 
+// Each point steps toward its end with a jittered heading, leaving effects; once near, it is dropped.
 void UpdateKooriPoints(CaptureLine *line) {
     s32 i;
     for (i = 0; i < 10; i++) {
@@ -1888,6 +1892,7 @@ void UpdateLineTypeEffects(CaptureLine *line) {
     }
 }
 
+// Only the first free slot is tried: a failed spawn is not retried in the next one.
 void SpawnLineTypeEffect(CaptureLine *line, Character *character, s32 effectId, Vec3 *pos, s32 lineType, s32 duration) {
     Vec3 spawnPos = *pos;
     EffectHandle effect;
@@ -1932,6 +1937,7 @@ void UpdateLineTypeTimerFgm(CaptureLine *line) {
     }
 }
 
+// Only types 7, 9, 11 and 13 act; 9 uses another effect for long loops, 13 restarts the Koori points.
 void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 loopLength) {
     Vec3 effectPos;
     Vec3 viewOrigin;
@@ -1972,6 +1978,7 @@ void SpawnLineLoopTypeEffect(CaptureLine *line, s32 centerX, s32 centerY, s32 lo
     }
 }
 
+// While touching, the anchor follows the touch point and the flash stays where the touch began.
 void UpdateLineBillboards(CaptureLine *line) {
     s32 x = line->mTouchX;
     s32 y = line->mTouchY;
@@ -2408,6 +2415,7 @@ void UpdateCaptureLine(CaptureLine *line) {
     line->mUpdateFrames++;
 }
 
+// mAddedLength grows by the distance to the newest point on every call, even when no point is added.
 void UpdateLinePoints(CaptureLine *line, s32 touchX, s32 touchY, s32 minDistance) {
     s32 segmentLength = 0;
     s32 previousHead = line->mHeadIndex;

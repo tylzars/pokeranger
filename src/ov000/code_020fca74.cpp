@@ -431,6 +431,7 @@ void Back::Draw(s32 frame) {
     }
 }
 
+// The clouds are scattered from a fixed seed every frame, so each keeps its place and only drifts.
 void Land::DrawScenery(u32 frame) {
     RandomState random;
     u32 i;

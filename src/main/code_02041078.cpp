@@ -1,5 +1,6 @@
 #include "main/code_02041078.h"
 
+// Facings 2 and 3 mirror the points of facings 1 and 0 in x.
 Vec3 Pokemon::GetFacingPointOffset(u32 facing) {
     Vec3 offset;
     PokemonAttackParams *record;

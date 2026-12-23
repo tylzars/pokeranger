@@ -2212,6 +2212,7 @@ void ModeCommu::LoadMainBg3(const char *path) {
     }
 }
 
+// A NULL file name leaves that layer as it is.
 void ModeCommu::LoadSubBg0And1(s32 index) {
     DataFile data;
     CompressibleFile file;
@@ -2499,6 +2500,7 @@ void ModeCommu::InitListButtons() {
     }
 }
 
+// Loads the art and creates the button once; the text is printed again on every call.
 void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
     DataFile data;
     CompressibleFile file;
@@ -2531,6 +2533,7 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
     PrintConfirmButtonText(textId);
 }
 
+// Creates the button once; every call prints its text again and shows the wireless icon beside it.
 void ModeCommu::InitStartButton() {
     DataFile data;
     CompressibleFile file;
@@ -2568,6 +2571,7 @@ void ModeCommu::InitStartButton() {
     }
 }
 
+// Creates the object once; the day count is printed again on every call.
 void ModeCommu::InitDayCountObj() {
     DataFile data;
     CompressibleFile file;
@@ -2893,6 +2897,7 @@ void ModeCommu::PrintYesNoText() {
         mTextPrinter.mPixelsSize);
 }
 
+// Prints 12 letters in three groups of four; nothing without the password keys.
 void ModeCommu::PrintPasswordText(u16 *text) {
     vu16 z;
     u16 letter[2];
@@ -5992,6 +5997,7 @@ s32 ModeCommu::ParseDeliveryIndex(u8 *text) {
     return number - 1;
 }
 
+// Copies the title text of the entry's first scenariolist mission into mDeliveryText.
 void ModeCommu::CopyDeliveryText(DeliveryMissionFile *entry) {
     DataFile data;
     u8 *dataPtr = (u8 *) entry + entry->mDataOffset;

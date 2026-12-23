@@ -354,6 +354,7 @@ void Pokemon::UpdateHiddenGroundEffect() {
     }
 }
 
+// Places the effects evenly on a flat ellipse around the shape position; each keeps its own height.
 void Pokemon::UpdateOrbitEffects() {
     s32 posX;
     s32 posY;

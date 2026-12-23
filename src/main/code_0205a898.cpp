@@ -424,6 +424,7 @@ Character *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Map *
     return NULL;
 }
 
+// Mode 1 or 2 starts it hidden and waiting; keeps only bit 0 of the species' capture count.
 Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degrees, Map *map, s32 slotId, s32 mode,
                       s32 direction) {
     PokemonSpawnParams params;
@@ -458,6 +459,7 @@ Pokemon *SpawnPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, s32 degre
     return character;
 }
 
+// Raised by height; mode 1 or 2 starts it hidden, to fall or to fall and attack.
 Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId, s32 mode,
                             s32 height) {
     Vec3 position = GetSpawnPosition(map, x, z);
@@ -493,6 +495,7 @@ Pokemon *SpawnRaisedPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map
     return character;
 }
 
+// Spawns it already jumping ahead in the direction and keeps bit 0 of the species' capture count.
 Pokemon *SpawnJumpAheadPokemon(MapSpawnSlot *slot, s32 pokemonId, s32 x, s32 z, Map *map, s32 slotId, s32 direction) {
     PokemonSpawnParams params;
     Pokemon *character;

@@ -2,6 +2,7 @@
 #include "main/code_0201a564.h"
 #include "main/code_0201a2bc.h"
 
+// Only two stats act: one's entries are summed into another stat, the other is copied to mPlayFrames.
 void UpdateTotalStats(PlayStats *stats, u32 statId, u32 entry) {
     u32 total;
     u32 highest;

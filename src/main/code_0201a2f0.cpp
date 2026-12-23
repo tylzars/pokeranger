@@ -1,6 +1,7 @@
 #include "main/code_0201a2f0.h"
 #include "main/code_0201a0ac.h"
 
+// The value is added before the keep test, so a keep-max or keep-min stat compares the sum.
 void AddStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
     u32 index;
     u32 type;

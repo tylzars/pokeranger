@@ -56,6 +56,7 @@ static inline void CopyBoundsPoint(Vec3 *dest, Vec3 source) {
     dest->z = source.z;
 }
 
+// Keeps the look-at point half a screen inside the map's edges; no clamp without a map.
 Vec3Result GetCameraLookAtInMap(MapCamera *camera, Map *map) {
     Vec3 point = GetCameraLookAt(camera);
     Vec3 low;

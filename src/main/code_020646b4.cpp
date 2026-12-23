@@ -9,6 +9,7 @@
 
 #pragma thumb on
 
+// Loads the file into a new block with one reference; mData stays NULL when it fails to open.
 CachedDataFile::CachedDataFile(const char *path) {
     CompressibleFile file;
     mPrev = NULL;

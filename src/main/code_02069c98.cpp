@@ -154,6 +154,7 @@ void EmitEffectsAllAround(EffectMgr *manager, EffectEmitter *emitter) {
     }
 }
 
+// Emits each effect upward at the velocity's length, tilted at random about z.
 void EmitEffectsUpward(EffectMgr *manager, EffectEmitter *emitter) {
     s32 speed = VEC_Mag(&emitter->mVelocity);
     s32 i = 0;

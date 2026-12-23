@@ -64,6 +64,7 @@ BOOL FlyingEffect::UpdateFlight() {
     return FALSE;
 }
 
+// Each flight draws a new arc at random: any direction in x and z, of a random size.
 void FlyingEffect::StartFlight(EffectMgr *mgr, Vec3 *startPos, Vec3 *targetPos) {
     EffectHandle effect;
     u16 angle;

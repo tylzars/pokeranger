@@ -708,6 +708,7 @@ void Pokemon::StartTurnToFocusState() {
     }
 }
 
+// Only from moving or ground rest; aims at a line end in sight, else at the given position.
 void Pokemon::StartChaseState(Vec3 *position) {
     s32 index;
     s32 index2;
@@ -1022,6 +1023,7 @@ void Pokemon::LeaveAttackAnimHoldState() {
     }
 }
 
+// Maps one numbering of kinds to another; 18 means that the kind is not listed.
 s32 RemapKind(s32 kind) {
     switch (kind) {
         case LINE_TYPE_DOKU:
