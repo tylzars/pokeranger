@@ -37,7 +37,7 @@ void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c) {
     u32 i;
     s32 d;
     Unk0206a318C e;
-    Unk0206a318B *f;
+    EffectEmitter *f;
     Unk020af558B *g;
     s32 h;
     s32 j;
@@ -61,9 +61,9 @@ void func_020af5cc(Unk020af558A *a, Unk02003260A *b, u32 c) {
         SetEffectHandle(&e, f);
         g = &a->mUnk_00[i];
         g->mUnk_00 = e;
-        SetEffectViewCull(g, h);
+        SetEffectViewCull(&g->mUnk_00_b, h);
         SetEffectAlphaMax(&g->mUnk_00_b, j);
-        SetEffectViewCull(g, k);
+        SetEffectViewCull(&g->mUnk_00_b, k);
     }
 }
 

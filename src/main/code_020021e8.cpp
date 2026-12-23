@@ -4,9 +4,8 @@
 
 #pragma thumb off
 
-BOOL SetAnim(void *player, u32 source, s32 animIndex) {
+BOOL SetAnim(void *player, Unk02007048B *table, s32 animIndex) {
     AnimPlayer *anim = (AnimPlayer *) player;
-    Unk02007048B *table = (Unk02007048B *) source;
     u32 velocity[2];
     u32 accel[2];
     s32 count;

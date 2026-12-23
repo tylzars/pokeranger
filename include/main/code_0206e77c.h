@@ -5,7 +5,7 @@
 
 struct Unk02024a4c;
 struct Unk020655e0;
-struct Unk020655e0B;
+class EffectControl;
 
 struct Unk0206e77c {
     /* 0x00 */ u16 mEffectId;
@@ -36,14 +36,14 @@ public:
 
     /* 0000 */ HitAreaPool *mUnk_0000;
     /* 0004 */ Unk0206e77c *mEmitters;
-    /* 0008 */ Unk020655e0B *mUnk_0008;
-    /* 000c */ Unk020655e0B *mActiveList;
-    /* 0010 */ Unk020655e0B *mUnk_0010;
+    /* 0008 */ EffectControl *mUnk_0008;
+    /* 000c */ EffectControl *mActiveList;
+    /* 0010 */ EffectControl *mUnk_0010;
     /* 0014 */ s32 mUnk_0014;
     /* 0018 */ u16 mUnk_0018;
     /* 001a */ u16 mEmitterCount;
-    /* 001c */ u16 mUnk_001c;
-    /* 001e */ u16 mUnk_001e;
+    /* 001c */ u16 mSpawnRequestCount;
+    /* 001e */ u16 mFreeCount;
     /* 0020 */ Unk02048accH *mUnk_0020;
     /* 0024 */ EffectFileStore mUnk_0024;
 };

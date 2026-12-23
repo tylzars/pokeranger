@@ -285,36 +285,36 @@ void SetCaptureDigits(CaptureNumberMgr *mgr, CaptureNumber *number, Vec3 *center
         StartDivide(value, 1000);
         PlaceCaptureDigits(mgr, number, center, 3, hasMark);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[3].mUnk_2a0, (u32) number->mDigits[3].mUnk_30, quotient);
+        SetAnim(&number->mDigits[3].mUnk_2a0, number->mDigits[3].mUnk_30, quotient);
         StartDivide(remainder, 100);
         AdvanceCaptureDigits(mgr, number, 3, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[2].mUnk_2a0, (u32) number->mDigits[2].mUnk_30, quotient);
+        SetAnim(&number->mDigits[2].mUnk_2a0, number->mDigits[2].mUnk_30, quotient);
         StartDivide(remainder, 10);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mUnk_2a0, (u32) number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mUnk_2a0, number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, remainder);
     } else if (value > 99) {
         StartDivide(value, 100);
         PlaceCaptureDigits(mgr, number, center, 2, hasMark);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[2].mUnk_2a0, (u32) number->mDigits[2].mUnk_30, quotient);
+        SetAnim(&number->mDigits[2].mUnk_2a0, number->mDigits[2].mUnk_30, quotient);
         StartDivide(remainder, 10);
         AdvanceCaptureDigits(mgr, number, 2, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mUnk_2a0, (u32) number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mUnk_2a0, number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, remainder);
     } else if (value > 9) {
         StartDivide(value, 10);
         PlaceCaptureDigits(mgr, number, center, 1, hasMark);
         AdvanceCaptureDigits(mgr, number, 1, scale);
         GetDivideResults(&quotient, &remainder);
-        SetAnim(&number->mDigits[1].mUnk_2a0, (u32) number->mDigits[1].mUnk_30, quotient);
-        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, remainder);
+        SetAnim(&number->mDigits[1].mUnk_2a0, number->mDigits[1].mUnk_30, quotient);
+        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, remainder);
     } else {
         PlaceCaptureDigits(mgr, number, center, 0, hasMark);
         AdvanceCaptureDigits(mgr, number, 0, scale);
-        SetAnim(&number->mDigits[0].mUnk_2a0, (u32) number->mDigits[0].mUnk_30, number->mValue);
+        SetAnim(&number->mDigits[0].mUnk_2a0, number->mDigits[0].mUnk_30, number->mValue);
     }
 }
 

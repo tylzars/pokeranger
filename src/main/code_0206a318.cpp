@@ -4,16 +4,16 @@
 
 static s32 gNextEffectSerial = 1;
 
-Unk0206a318B *AllocEffectEmitter(Unk0206a318 *manager) {
+EffectEmitter *AllocEffectEmitter(Unk0206a318 *manager) {
     u32 i;
     u32 count = manager->mUnk_1a;
     for (i = 0; i < count; i++) {
-        if (manager->mUnk_04[i].mUnk_00 == 0) {
+        if (manager->mUnk_04[i].mEffectId == 0) {
             s32 serial = gNextEffectSerial++;
             if (gNextEffectSerial == 0) {
                 gNextEffectSerial++;
             }
-            manager->mUnk_04[i].mUnk_4c = serial;
+            manager->mUnk_04[i].mSerial = serial;
             return &manager->mUnk_04[i];
         }
     }

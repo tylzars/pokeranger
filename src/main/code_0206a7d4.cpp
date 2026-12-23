@@ -3,8 +3,8 @@
 
 #pragma thumb off
 
-void InitEffectEmitter(s32 manager, u32 effectId, Unk02003260A *owner, u16 targetMask, u16 strength,
-                       EffectEmitter *emitter, Unk0206a7d4B *request) {
+void InitEffectEmitter(Unk020519ccH *manager, u32 effectId, Unk02003260A *owner, u16 targetMask, u16 strength,
+                       EffectEmitter *emitter, EffectReqCsvRow *request) {
     emitter->mEffectId = effectId;
     SetCharacterHandle(&emitter->mOwner, owner);
     emitter->mTargetMask = targetMask;
@@ -22,9 +22,9 @@ void InitEffectEmitter(s32 manager, u32 effectId, Unk02003260A *owner, u16 targe
     emitter->mHitCallback = NULL;
     if (request != NULL) {
         if (strength == 0) {
-            emitter->mUnk_3a = request->mUnk_2c;
+            emitter->mStrength = request->mStrength;
         } else {
-            emitter->mUnk_3a = strength;
+            emitter->mStrength = strength;
         }
         emitter->mEmitPattern = request->mEmitPattern;
         emitter->mEndSoundId = request->mEndSoundId;
@@ -32,7 +32,7 @@ void InitEffectEmitter(s32 manager, u32 effectId, Unk02003260A *owner, u16 targe
         emitter->mUseSoundQueue = request->mUseSoundQueue;
         emitter->mUnk_40 = request->mUnk_00_19;
     } else {
-        emitter->mUnk_3a = strength;
+        emitter->mStrength = strength;
         emitter->mEmitPattern = EFFECT_EMIT_NONE;
         emitter->mEndSoundId = 0xffff;
         emitter->mUnk_41_0 = 0;

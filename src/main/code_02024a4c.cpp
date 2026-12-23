@@ -33,10 +33,10 @@
 
 #pragma thumb off
 
-static inline void func_020253a4_inline(Unk0206a318C *e, Unk0206a318B *p) {
+static inline void func_020253a4_inline(Unk0206a318C *e, EffectEmitter *p) {
     e->mUnk_00 = p;
     if (p != 0) {
-        e->mUnk_04 = p->mUnk_4c;
+        e->mUnk_04 = p->mSerial;
     } else {
         e->mUnk_04 = 0;
     }

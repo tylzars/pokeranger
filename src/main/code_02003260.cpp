@@ -85,7 +85,7 @@ void func_02003d4c(Unk02003260A *a, s32 b) {
 
 s32 func_02003d04(Unk02003260A *a, u32 b, s32 c) {
     if ((a->mUnk_418 & 0x800) != 0 || c != 0) {
-        SetAnim(a->mUnk_2a8, (u32) a->mUnk_38, b);
+        SetAnim(a->mUnk_2a8, a->mUnk_38, b);
         a->mUnk_3f4 = b;
         a->mUnk_3f0 = 1;
     }

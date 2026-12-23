@@ -1,11 +1,12 @@
 #include "main/code_0206bd20.h"
 #include "main/code_0206bd90.h"
 #include "main/code_02003260.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
 void StopEffectByIdOwner(Unk020519ccH *manager, s16 effectId, s32 owner) {
-    Unk020655e0B *effect;
+    EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         s32 ownerRef;
         if (IsCharacterHandleValid(&effect->mUnk_34c) != 0) {

@@ -1,8 +1,9 @@
 #include "main/code_0206d444.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
-void RefreshEffectScale(Unk020655e0B *effect) {
+void RefreshEffectScale(EffectControl *effect) {
     s32 sizeX;
     s32 sizeY;
     s32 sizeZ;
@@ -21,7 +22,7 @@ void RefreshEffectScale(Unk020655e0B *effect) {
     } else {
         sizeZ = (s32) (((s64) effect->mUnk_2d4 * effect->mUnk_2ec + 0x800) >> 12);
     }
-    effect->mUnk_70 = sizeX;
-    effect->mUnk_74 = sizeY;
-    effect->mUnk_78 = sizeZ;
+    effect->mUnk_70.x = sizeX;
+    effect->mUnk_70.y = sizeY;
+    effect->mUnk_70.z = sizeZ;
 }

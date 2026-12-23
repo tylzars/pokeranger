@@ -16,7 +16,7 @@
 void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStruct_020346f0 *e, s32 f, u16 g, s32 h,
                    s32 i) {
     PolygonEffect *p;
-    Unk0206a318B *x;
+    EffectEmitter *x;
     Vec3 v;
     Unk0206a318C t;
     HitArea *q;
@@ -39,7 +39,7 @@ void func_020676ec(PolygonEffectRef *a, Unk020f46b0 *b, Vec3 *c, Vec3 *d, UnkStr
         x = 0;
         p->mUnk_130.mUnk_00 = x;
         if (x != 0) {
-            p->mUnk_130.mUnk_04 = x->mUnk_4c;
+            p->mUnk_130.mUnk_04 = x->mSerial;
         } else {
             p->mUnk_130.mUnk_04 = 0;
         }

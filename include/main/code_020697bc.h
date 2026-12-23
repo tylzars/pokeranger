@@ -15,10 +15,11 @@ typedef struct EffectReqCsvRow {
     /* 00 */ u32 mMoveKind : 4;
     /* 00 */ u32 mUnk_00_19 : 5;
     /* 03 */ u32 mPriority : 8;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mHitTypeBits;
     /* 08 */ s16 mHitOffsetX;
     /* 0a */ s16 mHitOffsetZ;
-    /* 0c */ char mUnk_0c[0x21];
+    /* 0c */ char mUnk_0c[0x20];
+    /* 2c */ u8 mStrength;
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 mUnk_2e;
     /* 2f */ u8 mEmitPattern;
@@ -28,9 +29,11 @@ typedef struct EffectReqCsvRow {
     /* 36 */ u16 mEndEffectId;
     /* 38 */ u32 mEndHitEffectId : 11;
     /* 38 */ u32 mChildEffectId : 11;
-    /* 38 */ u32 mUnk_38_22 : 10;
+    /* 38 */ u32 mUnk_38_22 : 7;
+    /* 38 */ u32 mUseSoundQueue : 1;
+    /* 38 */ u32 mUnk_38_30 : 2;
     /* 3c */ u16 mUnk_3c;
-    /* 3e */ u8 pad_3e[2];
+    /* 3e */ u16 mEndSoundId;
 } EffectReqCsvRow;
 
 typedef struct EffectCsvTables {

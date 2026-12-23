@@ -123,7 +123,7 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
-        SetAnim(&yakumono->mUnk_5c0->mUnk_2a0, (u32) yakumono->mUnk_5c0->mUnk_30, 1);
+        SetAnim(&yakumono->mUnk_5c0->mUnk_2a0, yakumono->mUnk_5c0->mUnk_30, 1);
         SetYakumonoAction(yakumono, 27);
         func_0200411c(user, 0);
     } else if (yakumono->mUnk_69c == 96 || yakumono->mUnk_69c == 203) {

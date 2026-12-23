@@ -15,7 +15,7 @@
 
 #pragma thumb off
 
-s32 AdvanceEffectEndCondition(Unk020655e0B *effect, s32 animEnding) {
+s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding) {
     BOOL isOver = FALSE;
     switch (effect->mUnk_33a_3) {
         case 0:
@@ -52,7 +52,7 @@ s32 AdvanceEffectEndCondition(Unk020655e0B *effect, s32 animEnding) {
     return isOver;
 }
 
-void AdvanceEffectSpin(Unk020655e0B *effect) {
+void AdvanceEffectSpin(EffectControl *effect) {
     switch (effect->mUnk_33b_0) {
         case 0:
             break;
@@ -69,7 +69,7 @@ void AdvanceEffectSpin(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectResize(Unk020655e0B *effect) {
+void AdvanceEffectResize(EffectControl *effect) {
     switch (effect->mUnk_33a_0) {
         case 0:
             break;
@@ -111,7 +111,7 @@ void AdvanceEffectResize(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectAlpha(Unk020655e0B *effect) {
+void AdvanceEffectAlpha(EffectControl *effect) {
     if (effect->mUnk_2f0_5 != 0) {
         effect->mUnk_2f0_5--;
     } else if (effect->mUnk_2f2_5 != 0) {
@@ -135,17 +135,17 @@ void AdvanceEffectAlpha(Unk020655e0B *effect) {
         }
     }
     if (effect->mUnk_2f4_0 > effect->mUnk_2f0_0) {
-        func_020669d0((EffectBase *) effect, effect->mUnk_2f0_0);
+        func_020669d0(effect, effect->mUnk_2f0_0);
     } else {
-        func_020669d0((EffectBase *) effect, effect->mUnk_2f4_0);
+        func_020669d0(effect, effect->mUnk_2f4_0);
     }
 }
 
-void SpawnTrailEffect(Unk020655e0B *effect) {
+void SpawnTrailEffect(EffectControl *effect) {
     UnkStruct_020346f0 *owner;
     if (effect->mUnk_2fc != 0) {
         if (RandomBelow(effect->mUnk_364->mRandom, 6) == 0) {
-            Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+            Vec3 pos = *effect->vfunc_08();
             pos.x += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
             pos.z += RandomSigned(effect->mUnk_364->mRandom, 0x1000);
             owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
@@ -154,27 +154,27 @@ void SpawnTrailEffect(Unk020655e0B *effect) {
     }
 }
 
-void SpawnEffectAtObject(Unk020655e0B *effect, u32 effectId, u16 targetMask) {
-    Unk0206a318B *child;
+void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
+    EffectEmitter *child;
     UnkStruct_020346f0 *owner;
-    Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+    Vec3 pos = *effect->vfunc_08();
     Vec3 direction;
     GetQuadrantDirection(&direction, effect->mUnk_2f6_0);
     owner = (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     child = SpawnEffect(effect->mUnk_364, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
         if (effect->mUnk_33b_4 == 1) {
-            child->mUnk_34 = effect->mUnk_2e8;
-            child->mUnk_36 = effect->mUnk_2ea;
-            child->mUnk_38 = effect->mUnk_2ec;
+            child->mScaleX = effect->mUnk_2e8;
+            child->mScaleY = effect->mUnk_2ea;
+            child->mScaleZ = effect->mUnk_2ec;
         }
         if (effect->mUnk_33b_6 == 1) {
-            child->mUnk_3e_7 = TRUE;
+            child->mCullDisabled = TRUE;
         }
     }
 }
 
-void FinishEffect(Unk020655e0B *effect) {
+void FinishEffect(EffectControl *effect) {
     StopActiveEffect(effect);
     if (effect->mUnk_330 != 0xffff) {
         QueueEffectSound(gEffectSoundQueue, effect->mUnk_330);
@@ -187,7 +187,7 @@ void FinishEffect(Unk020655e0B *effect) {
     }
 }
 
-void ShiftEffectHitArea(Unk020655e0B *effect) {
+void ShiftEffectHitArea(EffectControl *effect) {
     Unk0206e45c *area;
     if (effect->mUnk_302 != 0 && effect->mUnk_33a_6 != 0) {
         area = GetEffectHitArea(effect);
@@ -202,9 +202,9 @@ void ShiftEffectHitArea(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectAnimAndEnd(Unk020655e0B *effect) {
+void AdvanceEffectAnimAndEnd(EffectControl *effect) {
     BOOL isOver;
-    ((UnkStruct_0206cb2c *) effect)->func_v2();
+    effect->vfunc_08();
     isOver = FALSE;
     if (effect->mUnk_358 != NULL) {
         effect->mUnk_332 =
@@ -213,7 +213,7 @@ void AdvanceEffectAnimAndEnd(Unk020655e0B *effect) {
             effect->mUnk_358 = NULL;
         }
     }
-    s32 animEnding = IsAnimEnding(&effect->mUnk_2a0, (void *) effect->mUnk_30);
+    s32 animEnding = IsAnimEnding(&effect->mUnk_2a0, effect->mUnk_30);
     if (animEnding != 0) {
         if (effect->mUnk_338_4 == 1) {
             effect->mUnk_2a0.mFlags |= ANIM_FLAG_PAUSED;
@@ -241,7 +241,7 @@ void AdvanceEffectAnimAndEnd(Unk020655e0B *effect) {
 }
 
 // FALSE also marks the object to end
-s32 IsEffectInViewOrCull(Unk020655e0B *effect) {
+s32 IsEffectInViewOrCull(EffectControl *effect) {
     if (data_020f44bc == NULL) {
         return TRUE;
     }
@@ -249,7 +249,7 @@ s32 IsEffectInViewOrCull(Unk020655e0B *effect) {
         return TRUE;
     }
     Map *view = data_020f44bc->mUnk_6f30;
-    if (IsPointInMapView(view, ((UnkStruct_0206cb2c *) effect)->func_v2()) != 0) {
+    if (IsPointInMapView(view, effect->vfunc_08()) != 0) {
         return TRUE;
     }
     effect->mUnk_33b_5 = TRUE;

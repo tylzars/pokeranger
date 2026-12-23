@@ -16,6 +16,7 @@
 #include "main/code_02026444.h"
 #include "main/code_02027124.h"
 #include "main/code_02047210.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
@@ -149,7 +150,7 @@ void func_020242a0(CaptureLine *a) {
                 SetVec(&v, (x - k->mUnk_00_s) << 9, 0, (y - k->mUnk_02_s) << 9);
                 m = VEC_Mag(&v);
                 if (m > 0) {
-                    Unk020655e0B *p;
+                    EffectControl *p;
                     s32 i;
                     a->mUnk_dd50.x = x;
                     a->mUnk_dd50.y = y;
@@ -374,10 +375,10 @@ static inline Unk02023760A func_02023760_inline2(Map *a, Vec3 *b) {
     return c;
 }
 
-static inline void func_02023760_inline3(Unk0206a318C *a, Unk0206a318B *b) {
+static inline void func_02023760_inline3(Unk0206a318C *a, EffectEmitter *b) {
     a->mUnk_00 = b;
     if (b != 0) {
-        a->mUnk_04 = b->mUnk_4c;
+        a->mUnk_04 = b->mSerial;
     } else {
         a->mUnk_04 = 0;
     }

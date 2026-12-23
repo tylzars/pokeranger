@@ -11,7 +11,7 @@
 
 #pragma thumb off
 
-void SetEffectHitCallback(Unk020655e0B *effect, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
+void SetEffectHitCallback(EffectControl *effect, void (*callback)(Unk02024a4c *, Unk020655e0 *)) {
     Unk0206e45c *area;
     if (effect->mUnk_302 == 0) {
         return;
@@ -22,12 +22,12 @@ void SetEffectHitCallback(Unk020655e0B *effect, void (*callback)(Unk02024a4c *, 
     }
 }
 
-void ClearEffectSteering(Unk020655e0B *effect) {
+void ClearEffectSteering(EffectControl *effect) {
     effect->mUnk_339_6 = 0;
     effect->mUnk_324 = 0;
 }
 
-void SetEffectSteerDirection(Unk020655e0B *effect, Vec3 *direction, s32 turns) {
+void SetEffectSteerDirection(EffectControl *effect, Vec3 *direction, s32 turns) {
     effect->mUnk_339_6 = 1;
     effect->mUnk_318.x = direction->x;
     effect->mUnk_318.y = direction->y;
@@ -41,7 +41,7 @@ static inline s32 MulByInverseLength(s32 dot, s32 inverse) {
     return MUL_FIXED12_ROUNDED(dot, inverse);
 }
 
-void AdvanceEffectSteering(Unk020655e0B *effect) {
+void AdvanceEffectSteering(EffectControl *effect) {
     s32 invLenOrRate;
     s32 crossOrDist;
     s32 dot;
@@ -94,7 +94,7 @@ void AdvanceEffectSteering(Unk020655e0B *effect) {
                 return;
             }
             {
-                Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+                Vec3 pos = *effect->vfunc_08();
                 pos.x = effect->mUnk_318.x - pos.x;
                 pos.z = effect->mUnk_318.z - pos.z;
                 crossOrDist = FX_Sqrt(MUL_FIXED12_ROUNDED(pos.x, pos.x) + MUL_FIXED12_ROUNDED(pos.z, pos.z));

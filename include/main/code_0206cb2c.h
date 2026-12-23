@@ -11,22 +11,15 @@
 #define EFFECT_RESIZE_Y 2
 #define EFFECT_RESIZE_X 3
 
-class UnkStruct_0206cb2c {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual Vec3 *func_v2();
-};
+void func_0206c598(EffectControl *a);
 
-void func_0206c598(Unk020655e0B *a);
-
-s32 IsEffectInViewOrCull(Unk020655e0B *effect);
-void AdvanceEffectAnimAndEnd(Unk020655e0B *effect);
-void ShiftEffectHitArea(Unk020655e0B *effect);
-void FinishEffect(Unk020655e0B *effect);
-void SpawnEffectAtObject(Unk020655e0B *effect, u32 effectId, u16 targetMask);
-void SpawnTrailEffect(Unk020655e0B *effect);
-void AdvanceEffectAlpha(Unk020655e0B *effect);
-void AdvanceEffectResize(Unk020655e0B *effect);
-void AdvanceEffectSpin(Unk020655e0B *effect);
-s32 AdvanceEffectEndCondition(Unk020655e0B *effect, s32 animEnding);
+s32 IsEffectInViewOrCull(EffectControl *effect);
+void AdvanceEffectAnimAndEnd(EffectControl *effect);
+void ShiftEffectHitArea(EffectControl *effect);
+void FinishEffect(EffectControl *effect);
+void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask);
+void SpawnTrailEffect(EffectControl *effect);
+void AdvanceEffectAlpha(EffectControl *effect);
+void AdvanceEffectResize(EffectControl *effect);
+void AdvanceEffectSpin(EffectControl *effect);
+s32 AdvanceEffectEndCondition(EffectControl *effect, s32 animEnding);

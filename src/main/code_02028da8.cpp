@@ -64,7 +64,7 @@ void BillboardRef::SetRefData(Unk02007048B *data) {
 
 void BillboardRef::func_020291e0(s32 animIndex) {
     if (mBillboard != NULL) {
-        SetAnim(&mBillboard->mUnk_2a0, (u32) mBillboard->mUnk_30, animIndex);
+        SetAnim(&mBillboard->mUnk_2a0, mBillboard->mUnk_30, animIndex);
     }
 }
 

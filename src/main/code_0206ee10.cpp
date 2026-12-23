@@ -4,16 +4,16 @@
 
 void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale) {
     s32 serial;
-    Unk0206a318B *emitter;
+    EffectEmitter *emitter;
     BOOL isSame = FALSE;
     BOOL isUsed = FALSE;
     emitter = handle->mUnk_00;
-    if (emitter != NULL && emitter->mUnk_00 != 0) {
+    if (emitter != NULL && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
     if (isUsed) {
         serial = handle->mUnk_04;
-        if (emitter->mUnk_4c == serial) {
+        if (emitter->mSerial == serial) {
             isSame = TRUE;
         }
     }
@@ -21,8 +21,8 @@ void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale) {
         emitter = NULL;
     }
     if (emitter != NULL) {
-        emitter->mUnk_34 = scale;
-        emitter->mUnk_36 = scale;
-        emitter->mUnk_38 = scale;
+        emitter->mScaleX = scale;
+        emitter->mScaleY = scale;
+        emitter->mScaleZ = scale;
     }
 }

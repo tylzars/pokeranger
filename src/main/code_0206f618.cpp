@@ -58,7 +58,7 @@ void SetSequenceEffectId(EffectSequence *sequence, u8 *command) {
 
 void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
     Unk02003260A *owner;
-    Unk0206a318B *emitter;
+    EffectEmitter *emitter;
     Vec3 ownerPosition;
     Vec3 *position;
     if (IsCharacterHandleValid(&sequence->mOwner) != 0) {
@@ -80,9 +80,9 @@ void SpawnSequenceEffect(EffectSequence *sequence, Unk020519ccH *system) {
                               sequence->mHitTargetMask, sequence->mHitStrength, 6);
     }
     if (emitter != NULL) {
-        emitter->mUnk_3e_7 = 1;
+        emitter->mCullDisabled = 1;
         if (sequence->mEffectAngle != 0 && IsPolygonEffectId((u32) (u16) sequence->mEffectId) != 0) {
-            PolygonEffect *polygon = func_02066ea4(data_020f46b0->mUnk_0000, emitter->mUnk_10.x);
+            PolygonEffect *polygon = func_02066ea4(data_020f46b0->mUnk_0000, emitter->mOffset.x);
             s16 angle = sequence->mEffectAngle;
             if (polygon->mKind == 5) {
                 polygon->mUnk_48_h[1] = angle;

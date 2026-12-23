@@ -15,7 +15,7 @@
 void UnkStruct_020346f0::StopEffects() {
     PolygonEffect *p;
     PolygonEffect *q;
-    Unk0206a318B *r;
+    EffectEmitter *r;
     StopRecordEffect();
     p = mUnk_610.mEffect;
     if (!(p != NULL && mUnk_610.mId == p->mId && p->mPresent != 0)) {
@@ -36,7 +36,7 @@ void UnkStruct_020346f0::StopEffects() {
         r = NULL;
         mStateEffect.mUnk_00 = r;
         if (r != NULL) {
-            mStateEffect.mUnk_04 = r->mUnk_4c;
+            mStateEffect.mUnk_04 = r->mSerial;
         } else {
             mStateEffect.mUnk_04 = 0;
         }

@@ -4,62 +4,62 @@
 #include "main/code_02003260G.h"
 
 struct HitArea;
-struct Unk020655e0;
 class Unk020519ccH;
 
-typedef struct Unk0206a318B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ Vec3 mUnk_10;
-    /* 1c */ Vec3 mUnk_1c;
+// One spawned effect id: the slot its effect objects are made from
+typedef struct EffectEmitter {
+    /* 00 */ u16 mEffectId;
+    /* 02 */ u16 mAliveFrames;
+    /* 04 */ Vec3 mPos;
+    union {
+        /* 10 */ Vec3 mOffset;
+        /* 10 */ s32 mPolygonEffectId;
+    };
+    /* 1c */ Vec3 mVelocity;
     /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
+    /* 2a */ u16 mLifeFrameCount;
     /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ u8 mUnk_3a;
+    /* 2e */ u16 mTargetMask;
+    /* 30 */ s32 mAngle;
+    /* 34 */ s16 mScaleX;
+    /* 36 */ s16 mScaleY;
+    /* 38 */ s16 mScaleZ;
+    /* 3a */ u8 mStrength;
     /* 3b */ u8 mUnk_3b;
     /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d_0 : 4;
-    /* 3d */ u8 mUnk_3d_4 : 3;
-    /* 3d */ u8 mUnk_3d_7 : 1;
-    /* 3e */ u8 mUnk_3e_0 : 5;
-    /* 3e */ u8 mUnk_3e_5 : 1;
-    /* 3e */ u8 mUnk_3e_6 : 1;
-    /* 3e */ u8 mUnk_3e_7 : 1;
+    /* 3d */ u8 mEmitPattern : 4;
+    /* 3d */ u8 mEndKind : 3;
+    /* 3d */ u8 mUseAngle : 1;
+    /* 3e */ u8 mAlphaMax : 5;
+    /* 3e */ u8 mHidden : 1;
+    /* 3e */ u8 mHitAreaDisabled : 1;
+    /* 3e */ u8 mCullDisabled : 1;
     /* 3f */ u8 mUnk_3f;
     /* 40 */ u8 mUnk_40;
     /* 41 */ u8 mUnk_41_0 : 7;
-    /* 41 */ u8 mUnk_41_7 : 1;
-    /* 42 */ s16 mUnk_42;
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u8 pad_46[2];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ Unk02003260G mUnk_50;
-    union {
-        /* 58 */ struct Unk020655e0 *mUnk_58;
-        /* 58 */ class Unk020519ccH *mUnk_58_p;
-    };
-    /* 5c */ void (*mUnk_5c)(struct HitArea *, struct HitArea *);
-} Unk0206a318B;
+    /* 41 */ u8 mUseSoundQueue : 1;
+    /* 42 */ s16 mPlayRate;
+    /* 44 */ u16 mEndSoundId;
+    /* 46 */ u8 pad_46[0x2];
+    /* 48 */ s32 mPlayingSoundId;
+    /* 4c */ s32 mSerial;
+    /* 50 */ Unk02003260G mOwner;
+    /* 58 */ class Unk020519ccH *mManager;
+    /* 5c */ void (*mHitCallback)(struct HitArea *, struct HitArea *);
+} EffectEmitter;
 
 typedef struct Unk0206a318 {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk0206a318B *mUnk_04;
+    /* 04 */ EffectEmitter *mUnk_04;
     /* 08 */ u8 pad_08[0x12];
     /* 1a */ u16 mUnk_1a;
 } Unk0206a318;
 
 typedef struct Unk0206a318C {
-    /* 00 */ Unk0206a318B *mUnk_00;
+    /* 00 */ EffectEmitter *mUnk_00;
     /* 04 */ s32 mUnk_04;
 } Unk0206a318C;
 
-Unk0206a318B *AllocEffectEmitter(Unk0206a318 *manager);
+EffectEmitter *AllocEffectEmitter(Unk0206a318 *manager);
 void SetEmitterUniformScale(Unk0206a318C *handle, s32 scale);
-void SetEffectHandle(Unk0206a318C *handle, Unk0206a318B *emitter);
+void SetEffectHandle(Unk0206a318C *handle, EffectEmitter *emitter);

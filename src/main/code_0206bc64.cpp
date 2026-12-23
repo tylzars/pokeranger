@@ -1,9 +1,10 @@
 #include "main/code_0206bc64.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
 void RequestEffectFinishByOwner(Unk020519ccH *manager, s32 owner) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mUnk_339_0 != 0) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) ? effect->mUnk_34c : 0;

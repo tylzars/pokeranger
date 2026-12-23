@@ -8,4 +8,4 @@
 extern EffectColorAnimPool *gEffectColorAnimPool;
 extern EffectSoundRequest *gEffectSoundQueue;
 
-void StopActiveEffect(Unk020655e0B *effect);
+void StopActiveEffect(EffectControl *effect);

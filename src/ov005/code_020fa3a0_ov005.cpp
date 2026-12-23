@@ -442,7 +442,7 @@ NameselectSetString::NameselectCursor::NameselectCursor(Unk02007048B *b) {
     mUnk_2b0 = 0;
     mUnk_2b2 = 15;
     SetBillboardDataAndRestart(this, b);
-    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_2b0);
+    SetAnim(&mUnk_2a0, mUnk_30, mUnk_2b0);
     mUnk_84 |= 1;
 }
 
@@ -468,7 +468,7 @@ void NameselectSetString::NameselectCursor::func_ov005_020fc8f0(s8 a, s32 b, s32
     Vec3 v;
     mUnk_2b0 = a;
     mUnk_2b1 = e;
-    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_2b0);
+    SetAnim(&mUnk_2a0, mUnk_30, mUnk_2b0);
     if (mUnk_2b1 == 0) {
         mUnk_84 |= 1;
     } else {

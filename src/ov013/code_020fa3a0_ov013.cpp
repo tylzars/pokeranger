@@ -938,14 +938,14 @@ void UnkStruct_02105e88::func_ov013_02105de4(s32 a) {
 void CommuMachineCtrl::CommuMachine::func_ov013_02105d88(s32 a, s32 b) {
     mUnk_2a0.mFlags &= ~ANIM_FLAG_PAUSED;
     if (a == 1) {
-        SetAnim(&mUnk_2a0, (u32) mUnk_30, 0);
+        SetAnim(&mUnk_2a0, mUnk_30, 0);
         func_ov013_02105f08(a);
         return;
     }
     if (a != mUnk_2c4) {
         func_ov013_02105f08(a);
     }
-    SetAnim(&mUnk_2a0, (u32) mUnk_30, b);
+    SetAnim(&mUnk_2a0, mUnk_30, b);
 }
 
 CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
@@ -1023,7 +1023,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105adc() {
 void CommuEggCtrl::CommuEgg::func_ov013_02105aac(Unk02007048B *a) {
     ResetBillboardAnim(this);
     SetBillboardDataAndRestart(this, a);
-    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_304);
+    SetAnim(&mUnk_2a0, mUnk_30, mUnk_304);
 }
 
 void CommuEggCtrl::CommuEgg::func_ov013_02105a88(s32 a) {
@@ -1647,7 +1647,7 @@ CommuSetString::CommuCursor::CommuCursor(Unk02007048B *a) {
     mUnk_2b6 = 0;
     mUnk_2b8 = 15;
     SetBillboardDataAndRestart(this, a);
-    SetAnim(&mUnk_2a0, (u32) mUnk_30, 0);
+    SetAnim(&mUnk_2a0, mUnk_30, 0);
     mUnk_84 |= 1;
 }
 
@@ -1686,7 +1686,7 @@ void CommuSetString::CommuCursor::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d,
     mUnk_2b4 = d;
     mUnk_2b6 = a;
     mUnk_2b7 = e;
-    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_2b6);
+    SetAnim(&mUnk_2a0, mUnk_30, mUnk_2b6);
     if (mUnk_2b7 == 0) {
         mUnk_84 |= 1;
     } else {

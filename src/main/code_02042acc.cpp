@@ -15,10 +15,10 @@ void UnkStruct_020346f0::StopRecordEffect() {
             RemoveEffectEmittersByIdOwner(&mUnk_2f8->mUnk_19b0, 0x18f, (s32) this);
         }
     }
-    Unk0206a318B *p = NULL;
+    EffectEmitter *p = NULL;
     mRecordEffect.mUnk_00 = p;
     if (p != NULL) {
-        mRecordEffect.mUnk_04 = p->mUnk_4c;
+        mRecordEffect.mUnk_04 = p->mSerial;
     } else {
         mRecordEffect.mUnk_04 = 0;
     }

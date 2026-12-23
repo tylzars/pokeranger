@@ -4059,7 +4059,7 @@ inline s32 func_ov002_021001a4_inline17(Unk02001af4 *h) {
     return GetHeldKeys(h) & func_02001afc(h);
 }
 
-inline void func_ov002_021001a4_inline18(Unk0206a318B *a) {
+inline void func_ov002_021001a4_inline18(EffectEmitter *a) {
     Unk0206a318C w;
     SetEffectHandle(&w, a);
 }

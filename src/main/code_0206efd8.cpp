@@ -6,12 +6,12 @@
 BOOL IsEffectAlive(Unk0206a318C *handle) {
     BOOL isSame = FALSE;
     BOOL isUsed = FALSE;
-    Unk0206a318B *emitter = handle->mUnk_00;
-    if (emitter && emitter->mUnk_00 != 0) {
+    EffectEmitter *emitter = handle->mUnk_00;
+    if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mUnk_4c == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mUnk_04) {
             isSame = TRUE;
         }
     }
@@ -19,7 +19,7 @@ BOOL IsEffectAlive(Unk0206a318C *handle) {
         if (emitter == NULL) {
             return FALSE;
         }
-        return IsEffectAliveBySerial(emitter->mUnk_58, handle);
+        return IsEffectAliveBySerial(emitter->mManager, handle);
     }
     return TRUE;
 }

@@ -1,9 +1,10 @@
 #include "main/code_0206b59c.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
 void SetEffectScaleBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3 *scale) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             effect->mUnk_2e8 = scale->x;
@@ -16,7 +17,7 @@ void SetEffectScaleBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3 *s
 }
 
 s32 GetEffectScaleXBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             if (effect->mUnk_339_0 != 0) {
@@ -30,7 +31,7 @@ s32 GetEffectScaleXBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
 
 // Always 1.0: the walk reads no object
 s32 GetEffectAxisScaleBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 axis) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         effect = effect->mUnk_360;
     }
@@ -47,7 +48,7 @@ s32 GetEffectScaleZBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
 
 void SetEffectAlphaMaxBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 alpha) {
     u8 alphaByte = alpha;
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             effect->mUnk_2f4_0 = alphaByte;
@@ -57,7 +58,7 @@ void SetEffectAlphaMaxBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 
 }
 
 void SetEffectHiddenBySerial(Unk020519ccH *manager, Unk0206a318C *handle, s32 hidden) {
-    Unk020655e0B *effect;
+    EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+struct Unk02007048B;
 #include "main/code_02003260G.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_020b2bfc.h"
@@ -404,7 +406,7 @@ struct Unk02003260A {
     /* 0x030 */ s32 mUnk_30;
     /* 0x034 */ u8 mUnk_34;
     /* 0x035 */ u8 mUnk_35[0x3];
-    /* 0x038 */ void *mUnk_38;
+    /* 0x038 */ Unk02007048B *mUnk_38;
     /* 0x03c */ u8 mUnk_3c[0x8];
     /* 0x044 */ Unk02007558 mUnk_44;
     /* 0x058 */ u8 mUnk_58[0xc];

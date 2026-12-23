@@ -330,10 +330,10 @@ void UnkStruct_020346f0::UpdateClipAndShadow(int onClipTerrain) {
         }
     } else if (IsEffectAlive(&mUnk_554) != 0) {
         StopEffectBySerial(&mUnk_2f8->mUnk_19b0, &mUnk_554);
-        Unk0206a318B *cleared = NULL;
+        EffectEmitter *cleared = NULL;
         mUnk_554.mUnk_00 = cleared;
         if (cleared != 0) {
-            mUnk_554.mUnk_04 = cleared->mUnk_4c;
+            mUnk_554.mUnk_04 = cleared->mSerial;
         } else {
             mUnk_554.mUnk_04 = (s32) cleared;
         }

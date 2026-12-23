@@ -7,6 +7,6 @@
 void SetEffectPos(Unk0206a318C *handle, Vec3 *position) {
     SetEmitterPos(handle, position);
     if (handle->mUnk_00 != NULL) {
-        SetEffectPosBySerial(handle->mUnk_00->mUnk_58, handle, position);
+        SetEffectPosBySerial(handle->mUnk_00->mManager, handle, position);
     }
 }

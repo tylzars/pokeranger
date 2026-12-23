@@ -4,11 +4,12 @@
 #include "main/code_020655e0.h"
 #include "main/code_020697bc.h"
 #include "main/code_020346f0.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
 void RequestEffectFinishByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
@@ -21,7 +22,7 @@ void RequestEffectFinishByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner
 }
 
 void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, UnkStruct_020346f0 *owner, s32 alpha) {
-    Unk020655e0B *effect;
+    EffectControl *effect;
     s32 *ownerWord;
     u32 i;
     s32 ownerRef;
@@ -47,8 +48,8 @@ void SetEffectAlphaMaxByIdOwner(Unk020519ccH *manager, s32 effectId, UnkStruct_0
     }
 }
 
-Unk020655e0B *FindFirstEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
-    Unk020655e0B *effect;
+EffectControl *FindFirstEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
+    EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
@@ -61,9 +62,9 @@ Unk020655e0B *FindFirstEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 
     return NULL;
 }
 
-Unk020655e0B *FindNextEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
+EffectControl *FindNextEffectByIdOwner(Unk020519ccH *manager, s32 effectId, s32 owner) {
     s32 matches = 0;
-    Unk020655e0B *effect;
+    EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (effect->mUnk_339_0 != 0 && effect->mUnk_2b6 == effectId) {
             s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;

@@ -2,9 +2,9 @@
 
 #pragma thumb off
 
-void PlayEmitterSound(EffectEmitterView *emitter, EffectReqCsvRowView *requestRow) {
-    if (emitter->mUnk_41_7 == 0) {
-        emitter->mUnk_48 = PlayEffectSound((void *) gEffectSoundQueue, requestRow->mUnk_3c);
+void PlayEmitterSound(EffectEmitter *emitter, EffectReqCsvRow *requestRow) {
+    if (emitter->mUseSoundQueue == 0) {
+        emitter->mPlayingSoundId = PlayEffectSound((void *) gEffectSoundQueue, requestRow->mUnk_3c);
     } else {
         QueueEffectSound((EffectSoundRequest *) gEffectSoundQueue, requestRow->mUnk_3c);
     }

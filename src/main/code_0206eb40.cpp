@@ -8,12 +8,12 @@
 
 Vec3 *GetEffectPos(Unk0206a318C *handle) {
     if (handle->mUnk_00 != NULL) {
-        if (handle->mUnk_00 != NULL && handle->mUnk_00->mUnk_00 != 0 && handle->mUnk_00->mUnk_4c == handle->mUnk_04) {
-            if (IsSequenceEffectId(handle->mUnk_00->mUnk_00) == 0) {
-                return &handle->mUnk_00->mUnk_04;
+        if (handle->mUnk_00 != NULL && handle->mUnk_00->mEffectId != 0 && handle->mUnk_00->mSerial == handle->mUnk_04) {
+            if (IsSequenceEffectId(handle->mUnk_00->mEffectId) == 0) {
+                return &handle->mUnk_00->mPos;
             }
         }
-        return GetEffectPosBySerial(handle->mUnk_00->mUnk_58_p, handle);
+        return GetEffectPosBySerial(handle->mUnk_00->mManager, handle);
     }
     return NULL;
 }
@@ -22,7 +22,7 @@ Vec3 *GetEffectPos(Unk0206a318C *handle) {
 void PlaceFollowEffect(Unk0206a318C *handle, Vec3 *position) {
     SetEmitterPos(handle, position);
     if (handle->mUnk_00 != NULL) {
-        PlaceFollowEffectBySerial(handle->mUnk_00->mUnk_58_p, handle, position);
+        PlaceFollowEffectBySerial(handle->mUnk_00->mManager, handle, position);
     }
 }
 
@@ -30,6 +30,6 @@ void SetEffectOffset(void *rawHandle, const Vec3 *offset) {
     Unk0206a318C *handle = (Unk0206a318C *) rawHandle;
     SetEmitterOffset(handle, offset);
     if (handle->mUnk_00 != NULL) {
-        SetEffectOffsetBySerial(handle->mUnk_00->mUnk_58_p, handle, offset);
+        SetEffectOffsetBySerial(handle->mUnk_00->mManager, handle, offset);
     }
 }

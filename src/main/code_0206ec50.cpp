@@ -4,17 +4,17 @@
 #pragma thumb off
 
 void AimEffectAtPoint(Unk0206a318C *handle, Vec3 *point) {
-    Unk0206a318B *emitter;
+    EffectEmitter *emitter;
     BOOL isSame;
     BOOL isUsed;
     isSame = FALSE;
     isUsed = FALSE;
     emitter = handle->mUnk_00;
-    if (emitter && emitter->mUnk_00 != 0) {
+    if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mUnk_4c == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mUnk_04) {
             isSame = TRUE;
         }
     }

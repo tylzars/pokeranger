@@ -18,7 +18,7 @@ class Map;
 struct SegmentChain;
 struct Unk0204fc00B;
 struct HitArea;
-struct Unk0206a318B;
+struct EffectEmitter;
 struct Unk020f4734B;
 
 struct Yakumono;

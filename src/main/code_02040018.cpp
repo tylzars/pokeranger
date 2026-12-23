@@ -491,7 +491,7 @@ void func_02040018(Unk0206a318C *p, UnkStruct_020346f0 *a, u32 b, Vec3 *c, Vec3 
     if (b - 0x19c <= 1) {
         u = 4;
     }
-    Unk0206a318B *r = SpawnEffect(&a->mUnk_2f8->mUnk_19b0, b, a, c, d, e, f, u, a->mUnk_673, 1);
+    EffectEmitter *r = SpawnEffect(&a->mUnk_2f8->mUnk_19b0, b, a, c, d, e, f, u, a->mUnk_673, 1);
     SetEffectHandle(p, r);
     SetEffectViewCull(p, 0);
 }

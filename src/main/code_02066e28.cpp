@@ -57,10 +57,10 @@ static const char *data_020e8410[9] = {
     data_020e8338, data_020e8374, data_020e83a4, data_020e82f4,
 };
 
-static inline void func_02067214_inline(Unk0206a318C *e, Unk0206a318B *x) {
+static inline void func_02067214_inline(Unk0206a318C *e, EffectEmitter *x) {
     e->mUnk_00 = x;
     if (x != 0) {
-        e->mUnk_04 = x->mUnk_4c;
+        e->mUnk_04 = x->mSerial;
     } else {
         e->mUnk_04 = 0;
     }

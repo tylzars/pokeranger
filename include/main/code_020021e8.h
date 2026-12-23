@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020020d4.h"
 
+struct Unk02007048B;
+
 #define ANIM_CMD_FRAME 0x101
 #define ANIM_CMD_CELL 0x102
 #define ANIM_CMD_VELOCITY_X 0x103
@@ -26,4 +28,4 @@ struct Unk020021e8 {
     /* 0x00 */ AnimList *mAnimList;
 };
 
-BOOL SetAnim(void *player, u32 source, s32 animIndex);
+BOOL SetAnim(void *player, Unk02007048B *source, s32 animIndex);

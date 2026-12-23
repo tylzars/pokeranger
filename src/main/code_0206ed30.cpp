@@ -3,17 +3,17 @@
 #pragma thumb off
 
 void SetEmitterScale(Unk0206a318C *handle, Vec3 *scale) {
-    Unk0206a318B *emitter;
+    EffectEmitter *emitter;
     BOOL isSame;
     BOOL isUsed;
     isSame = FALSE;
     isUsed = FALSE;
     emitter = handle->mUnk_00;
-    if (emitter && emitter->mUnk_00 != 0) {
+    if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mUnk_4c == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mUnk_04) {
             isSame = TRUE;
         }
     }
@@ -21,24 +21,24 @@ void SetEmitterScale(Unk0206a318C *handle, Vec3 *scale) {
         emitter = NULL;
     }
     if (emitter) {
-        emitter->mUnk_34 = scale->x;
-        emitter->mUnk_36 = scale->y;
-        emitter->mUnk_38 = scale->z;
+        emitter->mScaleX = scale->x;
+        emitter->mScaleY = scale->y;
+        emitter->mScaleZ = scale->z;
     }
 }
 
 void SetEmitterAlphaMax(Unk0206a318C *handle, s32 alpha) {
-    Unk0206a318B *emitter;
+    EffectEmitter *emitter;
     BOOL isSame;
     BOOL isUsed;
     isSame = FALSE;
     isUsed = FALSE;
     emitter = handle->mUnk_00;
-    if (emitter && emitter->mUnk_00 != 0) {
+    if (emitter && emitter->mEffectId != 0) {
         isUsed = TRUE;
     }
     if (isUsed) {
-        if (emitter->mUnk_4c == handle->mUnk_04) {
+        if (emitter->mSerial == handle->mUnk_04) {
             isSame = TRUE;
         }
     }
@@ -46,6 +46,6 @@ void SetEmitterAlphaMax(Unk0206a318C *handle, s32 alpha) {
         emitter = NULL;
     }
     if (emitter) {
-        emitter->mUnk_3e_0 = (u8) alpha;
+        emitter->mAlphaMax = (u8) alpha;
     }
 }

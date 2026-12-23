@@ -9,9 +9,9 @@
 
 typedef struct Unk0206a944 {
     /* 00 */ HitAreaList *mHitAreas;
-    /* 04 */ Unk0206a318B *mEmitters;
-    /* 08 */ Unk020655e0B *mFreeList;
-    /* 0c */ Unk020655e0B *mActiveList;
+    /* 04 */ EffectEmitter *mEmitters;
+    /* 08 */ EffectControl *mFreeList;
+    /* 0c */ EffectControl *mActiveList;
     /* 10 */ u8 pad_10[0xa];
     /* 1a */ u16 mEmitterCount;
     /* 1c */ u8 pad_1c[2];
@@ -21,4 +21,4 @@ typedef struct Unk0206a944 {
     /* 28 */ EffectFileCache *mFileCache;
 } Unk0206a944;
 
-Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter);
+EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter);

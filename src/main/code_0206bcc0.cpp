@@ -1,9 +1,10 @@
 #include "main/code_0206bcc0.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
 void StopFollowEffectsByOwner(Unk020519ccH *manager, UnkStruct_020346f0 *owner) {
-    Unk020655e0B *effect;
+    EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         s32 ownerRef = IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0;
         if (ownerRef == (s32) owner) {

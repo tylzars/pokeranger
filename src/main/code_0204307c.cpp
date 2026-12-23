@@ -293,10 +293,10 @@ void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) 
             Vec3 position = *GetEffectPos(&mUnk_574[offset]);
             Unk0206a318C newEffect;
             StopEffect(&mUnk_574[offset]);
-            Unk0206a318B *cleared = 0;
+            EffectEmitter *cleared = 0;
             mUnk_574[offset].mUnk_00 = cleared;
             if (cleared != 0) {
-                mUnk_574[offset].mUnk_04 = cleared->mUnk_4c;
+                mUnk_574[offset].mUnk_04 = cleared->mSerial;
             } else {
                 mUnk_574[offset].mUnk_04 = (s32) cleared;
             }

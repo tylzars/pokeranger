@@ -21,32 +21,32 @@
 
 #pragma thumb off
 
-Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
+EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) {
     EffectReqCsvRow *request;
     Unk02007048B *chars;
     EffectCsvRow *row;
-    Unk020655e0B *effect;
+    EffectControl *effect;
     u32 endKind;
     u32 life;
 
     effect = manager->mFreeList;
     if (effect != NULL) {
-        request = GetEffectReqCsvRow(gEffectCsvTables, emitter->mUnk_00);
+        request = GetEffectReqCsvRow(gEffectCsvTables, emitter->mEffectId);
         chars = FindOrLoadEffectFile(manager->mFileCache, BuildEffectReqFilePath(gEffectCsvTables, request)->mText);
         if (chars != NULL) {
-            row = GetEffectCsvRow(gEffectCsvTables, emitter->mUnk_00);
+            row = GetEffectCsvRow(gEffectCsvTables, emitter->mEffectId);
             StartDivide(row->mHitExtentPercent << 12, 100);
-            if (emitter->mUnk_00 == 0x12a || emitter->mUnk_00 == 300) {
-                GetBillboardTexture((Billboard *) effect)->mFlags |= 0x20;
+            if (emitter->mEffectId == 0x12a || emitter->mEffectId == 300) {
+                GetBillboardTexture(effect)->mFlags |= 0x20;
             }
-            SetBillboardData((Billboard *) effect, chars);
-            ResetBillboardAnim((Billboard *) effect);
+            SetBillboardData(effect, chars);
+            ResetBillboardAnim(effect);
             effect->mUnk_84 &= ~1;
-            SetBillboardPosition(effect, &emitter->mUnk_04);
+            SetBillboardPosition(effect, &emitter->mPos);
             effect->mUnk_332 = 0x7fff;
             effect->mUnk_80 = 0;
-            effect->mUnk_2b6 = emitter->mUnk_00;
-            life = emitter->mUnk_2a;
+            effect->mUnk_2b6 = emitter->mEffectId;
+            life = emitter->mLifeFrameCount;
             if (life != 0xffff) {
                 effect->mUnk_2b8 = life;
                 effect->mUnk_2ba = life >> 1;
@@ -57,23 +57,23 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             }
             effect->mUnk_2bc = 0;
             effect->mUnk_2ee = row->mSpinSpeed;
-            effect->mUnk_2c0.x = emitter->mUnk_1c.x;
-            effect->mUnk_2c0.y = emitter->mUnk_1c.y;
-            effect->mUnk_2c0.z = emitter->mUnk_1c.z;
-            effect->mUnk_2d8.x = emitter->mUnk_10.x;
-            effect->mUnk_2d8.y = emitter->mUnk_10.y;
-            effect->mUnk_2d8.z = emitter->mUnk_10.z;
+            effect->mUnk_2c0.x = emitter->mVelocity.x;
+            effect->mUnk_2c0.y = emitter->mVelocity.y;
+            effect->mUnk_2c0.z = emitter->mVelocity.z;
+            effect->mUnk_2d8.x = emitter->mOffset.x;
+            effect->mUnk_2d8.y = emitter->mOffset.y;
+            effect->mUnk_2d8.z = emitter->mOffset.z;
             effect->mUnk_30c = GetDivideQuotient();
             StartDivide(row->mHitHoleExtentPercent << 12, 100);
             effect->mUnk_2f0_0 = row->mStartAlpha;
             effect->mUnk_2f2_0 = row->mEndAlpha;
             effect->mUnk_2f0_5 = row->mFadeDelayFrameCount;
             effect->mUnk_2f2_5 = row->mFadeFrameCount;
-            effect->mUnk_2f4_0 = emitter->mUnk_3e_0;
+            effect->mUnk_2f4_0 = emitter->mAlphaMax;
             if (effect->mUnk_2f0_0 > effect->mUnk_2f4_0) {
-                func_020669d0((EffectBase *) effect, effect->mUnk_2f4_0);
+                func_020669d0(effect, effect->mUnk_2f4_0);
             } else {
-                func_020669d0((EffectBase *) effect, effect->mUnk_2f0_0);
+                func_020669d0(effect, effect->mUnk_2f0_0);
             }
             effect->mUnk_2f6_0 = 0;
             SetAnim(&effect->mUnk_2a0, effect->mUnk_30, effect->mUnk_2f6_0);
@@ -87,27 +87,27 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
                 effect->mUnk_358 = StartEffectColorAnim(gEffectColorAnimPool, row->mColorAnimId - 1);
             }
             effect->mUnk_2f6_10 = request->mUnk_2d;
-            effect->mUnk_2f8 = request->mUnk_04;
+            effect->mUnk_2f8 = request->mHitTypeBits;
             effect->mUnk_2fc = request->mTrailEffectId;
             effect->mUnk_2fe = request->mEndEffectId;
             effect->mUnk_300 = request->mEndHitEffectId;
             effect->mUnk_314 = GetDivideQuotient();
             StartDivide(row->mEndSizePercent << 16, 100);
             effect->mUnk_2f4_5 = row->mResizeFrameCount;
-            effect->mUnk_2e8 = emitter->mUnk_34;
-            effect->mUnk_2ea = emitter->mUnk_36;
-            effect->mUnk_2ec = emitter->mUnk_38;
+            effect->mUnk_2e8 = emitter->mScaleX;
+            effect->mUnk_2ea = emitter->mScaleY;
+            effect->mUnk_2ec = emitter->mScaleZ;
             effect->mUnk_2d4 = effect->mUnk_314;
             effect->mUnk_2d0 = effect->mUnk_2d4;
             effect->mUnk_2cc = effect->mUnk_2d0;
             RefreshEffectScale(effect);
             ClearEffectSteering(effect);
-            effect->mUnk_328 = emitter->mUnk_42;
+            effect->mUnk_328 = emitter->mPlayRate;
             effect->mUnk_32a = 0;
-            effect->mUnk_32c = emitter->mUnk_48;
-            emitter->mUnk_48 = 0;
-            effect->mUnk_330 = emitter->mUnk_44;
-            emitter->mUnk_44 = 0xffff;
+            effect->mUnk_32c = emitter->mPlayingSoundId;
+            emitter->mPlayingSoundId = 0;
+            effect->mUnk_330 = emitter->mEndSoundId;
+            emitter->mEndSoundId = 0xffff;
             effect->mUnk_334 = 0;
             effect->mUnk_336 = row->mDepthLayer;
             effect->mUnk_337_0 = request->mUnk_00_11;
@@ -119,7 +119,7 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             effect->mUnk_339_3 = 0;
             effect->mUnk_33a_0 = row->mResizeKind;
             effect->mUnk_2e4 = GetDivideQuotient();
-            endKind = emitter->mUnk_3d_4;
+            endKind = emitter->mEndKind;
             if (endKind != 6) {
                 effect->mUnk_33a_3 = (u8) endKind;
             } else {
@@ -148,45 +148,45 @@ Unk020655e0B *SpawnEmitterEffect(Unk0206a944 *manager, Unk0206a318B *emitter) {
             } else {
                 effect->mUnk_33b_4 = FALSE;
             }
-            effect->mUnk_33b_3 = emitter->mUnk_3e_6;
+            effect->mUnk_33b_3 = emitter->mHitAreaDisabled;
             effect->mUnk_33b_5 = FALSE;
-            if (emitter->mUnk_3e_7 != 0 || row->mCullDisabled != 0) {
+            if (emitter->mCullDisabled != 0 || row->mCullDisabled != 0) {
                 effect->mUnk_33b_6 = TRUE;
             } else {
                 effect->mUnk_33b_6 = FALSE;
             }
             effect->mUnk_33f_0 = emitter->mUnk_41_0;
-            effect->mUnk_33f_7 = emitter->mUnk_41_7;
+            effect->mUnk_33f_7 = emitter->mUseSoundQueue;
             effect->mUnk_33e = emitter->mUnk_40;
             RemoveEffectFromList(effect, &manager->mFreeList);
             AddEffectToList(effect, &manager->mActiveList);
             manager->mFreeCount--;
             effect->mUnk_364 = manager;
-            Unk02003260G ownerRef = emitter->mUnk_50;
+            Unk02003260G ownerRef = emitter->mOwner;
             effect->mUnk_34c = (s32) ownerRef.mUnk_00;
             effect->mUnk_350 = ownerRef.mUnk_04;
             if (emitter != NULL) {
-                effect->mUnk_354 = emitter->mUnk_4c;
+                effect->mUnk_354 = emitter->mSerial;
             } else {
                 effect->mUnk_354 = 0;
             }
             func_0206c508(effect);
             AddEffectHitArea(manager, emitter, effect);
-            if (emitter->mUnk_3d_7 != 0) {
-                func_0206c440(effect, emitter->mUnk_30);
-            } else if (IsCharacterHandleValid(&emitter->mUnk_50) != 0) {
-                Unk02003260A *character = IsCharacterHandleValid(&emitter->mUnk_50) != 0 ? emitter->mUnk_50.mUnk_00 : 0;
+            if (emitter->mUseAngle != 0) {
+                func_0206c440(effect, emitter->mAngle);
+            } else if (IsCharacterHandleValid(&emitter->mOwner) != 0) {
+                Unk02003260A *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mUnk_00 : 0;
                 func_0206c2fc(effect, character->mUnk_2a8[1], character->mUnk_404);
             }
-            if (emitter->mUnk_3e_5 != 0) {
+            if (emitter->mHidden != 0) {
                 effect->mUnk_84 |= 1;
             }
             return effect;
         }
     }
-    if (emitter->mUnk_48 != 0) {
-        StopEffectSound(gEffectSoundQueue, emitter->mUnk_48, 0);
-        emitter->mUnk_48 = 0;
+    if (emitter->mPlayingSoundId != 0) {
+        StopEffectSound(gEffectSoundQueue, emitter->mPlayingSoundId, 0);
+        emitter->mPlayingSoundId = 0;
     }
     return NULL;
 }

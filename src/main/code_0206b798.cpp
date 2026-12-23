@@ -1,12 +1,13 @@
 #include "main/code_0206b798.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
 Vec3 *GetEffectPosBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_339_0 != 0) {
-            return effect->mUnk_00_v->mUnk_08(effect);
+            return effect->vfunc_08();
         }
         effect = effect->mUnk_360;
     }
@@ -14,7 +15,7 @@ Vec3 *GetEffectPosBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
 }
 
 void PlaceFollowEffectBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3 *anchor) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354 && effect->mUnk_337_4 == 9) {
             Vec3 pos = effect->mUnk_2d8;
@@ -28,7 +29,7 @@ void PlaceFollowEffectBySerial(Unk020519ccH *manager, Unk0206a318C *handle, Vec3
 }
 
 void SetEffectOffsetBySerial(Unk020519ccH *manager, Unk0206a318C *handle, const Vec3 *offset) {
-    Unk020655e0B *effect = manager->mActiveList;
+    EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (handle->mUnk_04 == effect->mUnk_354) {
             effect->mUnk_2d8.x = offset->x;

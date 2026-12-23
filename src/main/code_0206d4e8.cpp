@@ -10,13 +10,13 @@
 
 #pragma thumb off
 
-void UpdateEffectHitArea(Unk020655e0B *effect) {
+void UpdateEffectHitArea(EffectControl *effect) {
     Unk0206e45c *area;
     s32 extent;
     s32 holeExtent;
     s32 scale;
     if (effect->mUnk_302 != 0) {
-        Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+        Vec3 pos = *effect->vfunc_08();
         area = GetEffectHitArea(effect);
         if (area != NULL) {
             area->mUnk_48 = effect->mUnk_2f8;
@@ -54,7 +54,7 @@ void UpdateEffectHitArea(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceActiveEffect(Unk020655e0B *effect) {
+void AdvanceActiveEffect(EffectControl *effect) {
     switch (effect->mUnk_339_0) {
         case 0:
             return;
@@ -68,7 +68,7 @@ void AdvanceActiveEffect(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectArcSpeed(Unk020655e0B *effect) {
+void AdvanceEffectArcSpeed(EffectControl *effect) {
     effect->mUnk_348 += effect->mUnk_340;
     if (effect->mUnk_348 > 0) {
         effect->mUnk_340 -= effect->mUnk_344;
@@ -77,16 +77,16 @@ void AdvanceEffectArcSpeed(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectStraight(Unk020655e0B *effect) {
-    Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+void AdvanceEffectStraight(EffectControl *effect) {
+    Vec3 pos = *effect->vfunc_08();
     pos.x += effect->mUnk_2c0.x;
     pos.y += effect->mUnk_2c0.y;
     pos.z += effect->mUnk_2c0.z;
     SetBillboardPosition(effect, &pos);
 }
 
-void AdvanceEffectArcPos(Unk020655e0B *effect, s32 isUp) {
-    Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+void AdvanceEffectArcPos(EffectControl *effect, s32 isUp) {
+    Vec3 pos = *effect->vfunc_08();
     pos.x += effect->mUnk_2c0.x >> 1;
     pos.z += effect->mUnk_2c0.z >> 1;
     if (isUp != 0) {
@@ -97,18 +97,18 @@ void AdvanceEffectArcPos(Unk020655e0B *effect, s32 isUp) {
     SetBillboardPosition(effect, &pos);
 }
 
-void AdvanceEffectArcUp(Unk020655e0B *effect) {
+void AdvanceEffectArcUp(EffectControl *effect) {
     AdvanceEffectArcPos(effect, TRUE);
     AdvanceEffectArcSpeed(effect);
 }
 
-void AdvanceEffectArcDown(Unk020655e0B *effect) {
+void AdvanceEffectArcDown(EffectControl *effect) {
     AdvanceEffectArcPos(effect, FALSE);
     AdvanceEffectArcSpeed(effect);
 }
 
-void AdvanceEffectOutAndBack(Unk020655e0B *effect) {
-    Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+void AdvanceEffectOutAndBack(EffectControl *effect) {
+    Vec3 pos = *effect->vfunc_08();
     pos.x += effect->mUnk_2c0.x;
     pos.y += effect->mUnk_2c0.y;
     pos.z += effect->mUnk_2c0.z;
@@ -131,7 +131,7 @@ void AdvanceEffectOutAndBack(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectWave(Unk020655e0B *effect) {
+void AdvanceEffectWave(EffectControl *effect) {
     s32 wave;
     s32 offsetY;
     s32 phase;
@@ -154,20 +154,20 @@ void AdvanceEffectWave(Unk020655e0B *effect) {
         effect->mUnk_348 = phase - 0x6488;
     }
     AdvanceEffectStraight(effect);
-    effect->mUnk_50 += offsetY;
+    effect->mUnk_4c.y += offsetY;
 }
 
-void AdvanceEffectArcToGround(Unk020655e0B *effect) {
+void AdvanceEffectArcToGround(EffectControl *effect) {
     AdvanceEffectArcPos(effect, TRUE);
     effect->mUnk_348 += effect->mUnk_340;
-    if (effect->mUnk_348 > 0 || effect->mUnk_50 > 0) {
+    if (effect->mUnk_348 > 0 || effect->mUnk_4c.y > 0) {
         effect->mUnk_340 -= effect->mUnk_344;
     } else {
         effect->mUnk_339_3 = 2;
     }
 }
 
-void AdvanceEffectSlowing(Unk020655e0B *effect) {
+void AdvanceEffectSlowing(EffectControl *effect) {
     AdvanceEffectStraight(effect);
     effect->mUnk_2c0.x -= FX_DivS32(effect->mUnk_2c0.x, effect->mUnk_340);
     effect->mUnk_2c0.y -= FX_DivS32(effect->mUnk_2c0.y, effect->mUnk_340);
@@ -177,7 +177,7 @@ void AdvanceEffectSlowing(Unk020655e0B *effect) {
     }
 }
 
-void AddEffectAnimOffset(Unk020655e0B *effect, UnkStruct_020346f0 *owner, Vec3 *pos) {
+void AddEffectAnimOffset(EffectControl *effect, UnkStruct_020346f0 *owner, Vec3 *pos) {
     if (effect->mUnk_33b_7 == 0) {
         return;
     }
@@ -188,7 +188,7 @@ void AddEffectAnimOffset(Unk020655e0B *effect, UnkStruct_020346f0 *owner, Vec3 *
     }
 }
 
-void AdvanceEffectFollowOwner(Unk020655e0B *effect) {
+void AdvanceEffectFollowOwner(EffectControl *effect) {
     UnkStruct_020346f0 *owner =
         (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     if (owner != NULL) {
@@ -202,11 +202,11 @@ void AdvanceEffectFollowOwner(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectFollowOwnerXz(Unk020655e0B *effect) {
+void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
     UnkStruct_020346f0 *owner =
         (UnkStruct_020346f0 *) (IsCharacterHandleValid(&effect->mUnk_34c) != 0 ? effect->mUnk_34c : 0);
     if (owner != NULL) {
-        Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+        Vec3 pos = *effect->vfunc_08();
         Vec3 target = *owner->vfunc_76();
         target.x += effect->mUnk_2d8.x;
         target.y = pos.y;
@@ -217,14 +217,14 @@ void AdvanceEffectFollowOwnerXz(Unk020655e0B *effect) {
     }
 }
 
-void AdvanceEffectMotion(Unk020655e0B *effect) {
+void AdvanceEffectMotion(EffectControl *effect) {
     u32 i;
     s32 size;
     Unk020f4730 *shadows;
     Shadow *shadow;
     AdvanceEffectSteering(effect);
     if (effect->mUnk_33a_7 != 0 && gShadowMgr != NULL) {
-        Vec3 pos = *((UnkStruct_0206cb2c *) effect)->func_v2();
+        Vec3 pos = *effect->vfunc_08();
         size = effect->mUnk_2cc >> 4;
         if (effect->mUnk_2e8 != 0x1000) {
             size = MUL_FIXED12_ROUNDED(size, effect->mUnk_2e8);

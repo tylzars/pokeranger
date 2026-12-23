@@ -90,7 +90,7 @@ public:
 #include "main/code_020346f0.h"
 
 struct Unk0204efa8A;
-struct Unk020655e0B;
+class EffectControl;
 struct Unk0206e77c;
 class MapBg;
 class MapSpecial;

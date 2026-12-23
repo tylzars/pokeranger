@@ -3,10 +3,6 @@
 #include "types.h"
 #include "main/code_02007048.h"
 
-struct Unk020655e0B;
-
-void func_02066cec(Unk020655e0B *a);
-
 struct CachedDataFileRef;
 struct Unk020f46b0;
 

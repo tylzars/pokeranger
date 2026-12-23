@@ -10,11 +10,11 @@
 
 #pragma thumb off
 
-Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
-                          Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind) {
-    Unk0206a390 *manager = (Unk0206a390 *) managerPtr;
+EffectEmitter *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *owner, Vec3 *pos, Vec3 *direction,
+                           Vec3 *offset, u16 duration, u16 targetMask, u16 strength, int endKind) {
+    Unk020519ccH *manager = (Unk020519ccH *) managerPtr;
     EffectReqCsvRow *request;
-    Unk0206a318B *emitter;
+    EffectEmitter *emitter;
     u8 isSequence;
     Vec3 zeroVec;
     Vec3 scaled;
@@ -40,7 +40,7 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
         }
         if (manager->mFreeCount < manager->mSpawnRequestCount + 1) {
             manager->mSpawnRequestCount--;
-            if (StopLowPriorityEffect((Unk020519ccH *) managerPtr, request->mPriority) == 0) {
+            if (StopLowPriorityEffect(manager, request->mPriority) == 0) {
                 return NULL;
             }
         }
@@ -48,14 +48,13 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
     }
     emitter = AllocEffectEmitter((Unk0206a318 *) managerPtr);
     if (emitter != NULL) {
-        InitEffectEmitter((s32) managerPtr, effectId, (Unk02003260A *) owner, targetMask, strength,
-                          (EffectEmitter *) emitter, (Unk0206a7d4B *) request);
+        InitEffectEmitter(manager, effectId, (Unk02003260A *) owner, targetMask, strength, emitter, request);
         if (isSequence != 0) {
             if (StartEffectSequenceById(managerPtr, effectId, (Unk02003260A *) owner, targetMask,
                                         (SequenceEmitterView *) emitter) != 0) {
                 return emitter;
             }
-            emitter->mUnk_00 = 0;
+            emitter->mEffectId = 0;
             return NULL;
         }
         if (duration == 0xffff) {
@@ -70,8 +69,8 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
             lifeFrames = 0xffff;
         }
         emitter->mUnk_28 = emitFrames;
-        emitter->mUnk_2a = lifeFrames;
-        emitter->mUnk_3d_4 = (u8) endKind;
+        emitter->mLifeFrameCount = lifeFrames;
+        emitter->mEndKind = (u8) endKind;
         rawDirection = direction;
         __clear(&zeroVec, 12);
         if (pos == NULL) {
@@ -98,21 +97,20 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
             direction = &scaled;
         }
         if (IsPolygonEffectId((u32) (u16) effectId) != 0) {
-            if (CreateJaggedBeamEffect((s32) managerPtr, effectId, (Unk02003260A *) owner, pos, direction, emitFrames,
-                                       targetMask, (EffectEmitterView *) emitter,
-                                       (EffectReqCsvRowView *) request) != 0) {
+            if (CreateJaggedBeamEffect(manager, effectId, (Unk02003260A *) owner, pos, direction, emitFrames,
+                                       targetMask, emitter, request) != 0) {
                 if (request->mChildEffectId != 0) {
                     SetEffectHandle(&childHandle, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos,
                                                               rawDirection, NULL, 0xffff, 0, 0, 6));
                 }
                 return emitter;
             }
-            emitter->mUnk_00 = 0;
+            emitter->mEffectId = 0;
             return NULL;
         }
-        emitter->mUnk_04 = *pos;
-        emitter->mUnk_10 = *offset;
-        emitter->mUnk_1c = *direction;
+        emitter->mPos = *pos;
+        emitter->mOffset = *offset;
+        emitter->mVelocity = *direction;
         emitter->mUnk_2c = request->mUnk_2d;
         emitter->mUnk_3c = request->mUnk_2e;
         emitter->mUnk_3b = 0;
@@ -120,10 +118,10 @@ Unk0206a318B *SpawnEffect(void *managerPtr, u32 effectId, UnkStruct_020346f0 *ow
             SetEffectHandle(&childHandle2, SpawnEffect(managerPtr, request->mChildEffectId, owner, pos, rawDirection,
                                                        NULL, 0xffff, 0, 0, 6));
         }
-        emitter->mUnk_48 = 0;
+        emitter->mPlayingSoundId = 0;
         if (request->mUnk_3c != 0xffff) {
             if (IsPointInCurrentView(pos) != 0) {
-                PlayEmitterSound((EffectEmitterView *) emitter, (EffectReqCsvRowView *) request);
+                PlayEmitterSound(emitter, request);
             }
         }
         emitter->mUnk_3f = request->mPriority;

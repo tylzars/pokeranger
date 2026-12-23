@@ -289,7 +289,7 @@ public:
     void func_ov013_02105adc();
 
     /* 2b0 */ Unk0210570cB *mUnk_2b0;
-    /* 2b4 */ Unk0206a318B *mUnk_2b4;
+    /* 2b4 */ EffectEmitter *mUnk_2b4;
     /* 2b8 */ s32 mUnk_2b8;
     /* 2bc */ HSN::FgmHandle mUnk_2bc;
     /* 2cc */ s32 mUnk_2cc;

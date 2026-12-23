@@ -48,6 +48,7 @@
 #include "main/code_020b0820.h"
 #include "main/code_02002398.h"
 #include "main/code_02058918.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb on
 
@@ -581,7 +582,7 @@ void func_020af688(Unk020af558A *a) {
     s32 p1;
     s32 p2;
     s32 p3;
-    Unk020655e0B *f;
+    EffectControl *f;
     s32 i;
     s32 v1;
     s32 v2;
@@ -616,7 +617,7 @@ void func_020af688(Unk020af558A *a) {
             }
             p1 = 0x1000;
             p2 = 30;
-            p3 = f->mUnk_80;
+            p3 = (u16) f->mUnk_80;
             if (c < 30) {
                 d = 30 - c;
                 s += ((u32) (d * d) << 20) >> 16;

@@ -12,6 +12,7 @@
 #include "main/code_02041a04.h"
 #include "main/code_02041954.h"
 #include "main/code_0204186c.h"
+#include "main/code_0206e34c.h"
 
 // Applies the flags of an object that hit this one and enters the matching state.
 void UnkStruct_020346f0::ApplyHit(u32 flags, Unk020655e0 *source) {

@@ -3,10 +3,11 @@
 #include "main/code_0206e32c.h"
 #include "main/code_0206f9cc.h"
 #include "main/code_02065300.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
-void StopActiveEffect(Unk020655e0B *effect) {
+void StopActiveEffect(EffectControl *effect) {
     if (effect->mUnk_339_0 != 1) {
         return;
     }

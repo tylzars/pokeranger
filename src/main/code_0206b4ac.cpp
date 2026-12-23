@@ -1,10 +1,11 @@
 #include "main/code_0206b4ac.h"
 #include "main/code_0206e29c.h"
+#include "main/code_0206e34c.h"
 
 #pragma thumb off
 
 void StopEffectBySerial(Unk020519ccH *manager, Unk0206a318C *handle) {
-    Unk020655e0B *effect;
+    EffectControl *effect;
     u32 i;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mUnk_360) {
         if (handle->mUnk_04 == effect->mUnk_354) {
